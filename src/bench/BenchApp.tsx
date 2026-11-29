@@ -60,6 +60,8 @@ import { RouteNotice, useRoute } from "./RouteWatch.tsx";
 import { latOfSetup } from "../touch/route.ts";
 import { Chip, openingOf, voicing, type Sounding } from "../touch/chip.ts";
 import { barAt, barStart, beatOf, fugueById, keyAt, keyName, type TouchFugue, fugueOnly, cadenceName, everyNote, loadExtras, loadPiecePair, pieceReady } from "../touch/fugue.ts";
+import { bigLegend, type Family } from "../touch/families.ts";
+import { showFamilies } from "../touch/voice-inks.ts";
 import { arcOf } from "./arc.ts";
 import { laneNotes } from "../touch/lanes.ts";
 import { setTuning } from "../touch/tuning.ts";
@@ -441,6 +443,8 @@ export function BenchApp() {
   const bRun = useMemo(() => (bas && bStage ? basicsRun(bStage, bas.phase, bas.notches, bas.v ?? 0) : undefined), [bas?.act, bas?.stage, bas?.phase, bas?.notches, bas?.v]);
   const run = lesson?.run ?? bRun;
   const f = fugueById(run?.piece ?? pick.piece);
+  // D1095: a big chorus's colours by family while it is the piece shown (voice-inks.ts); every other piece sets none.
+  showFamilies(f.families);
   // D229: a prelude on HIGHWAY (a phone's five lanes, a computer's keys), a fugue in the mode chosen.
   // D237: the minimal page: a phone's prelude on HIGHWAY, its fugue on LADDER; a computer's both on HIGHWAY (keys).
   const proto = protoById(run ? run.proto : stageMode(f, platform, APP.lite ? (platform === "computer" ? "keys" : "ladder") : offered(pick.proto, platform, midi.length > 0)));
@@ -1740,7 +1744,7 @@ export function BenchApp() {
             )}
           </>
         }
-        legend={<>{playing && builds(f) && f.entries.length > 0 && <LegendMap game={game} />}<VoiceLegend names={f.voiceNames.map((n) => partKey(f.kind, n))} played={played} ink={(i) => inkOf(i, f.voices.length)} /></>}
+        legend={<>{playing && builds(f) && f.entries.length > 0 && <LegendMap game={game} />}<VoiceLegend names={f.voiceNames.map((n) => partKey(f.kind, n))} played={played} ink={(i) => inkOf(i, f.voices.length)} families={f.families} /></>}
       >
         <div className="tg-count" ref={count} aria-live="polite" />
         {/* D1083: Bach's own printed tempo word at a change of tempo (the tempo map's entries from his print only); nothing is rendered unless the piece has one. */}
@@ -2307,10 +2311,12 @@ export function BenchApp() {
  * ink ("VOCÊ · SOPRANO"; two voices played: the chip split between their colours). `names` as shown
  * (partKey: an Invention's Upper and Lower).
  */
-export function VoiceLegend({ names, played, ink, alone = false }: { names: string[]; played: number[]; ink: (i: number) => string; alone?: boolean }) {
+export function VoiceLegend({ names, played, ink, alone = false, families }: { names: string[]; played: number[]; ink: (i: number) => string; alone?: boolean; families?: Family[] }) {
   const mine = played.filter((i) => i < names.length);
   // D402: the tutorial before 1.5: your voice's label alone (the others named once another voice plays).
   const others = alone ? [] : names.map((_, i) => i).filter((i) => !mine.includes(i));
+  // D1095: a big chorus (ten lines or more): the sung voices and the continuo one by one, the instruments by group (families.ts legendGroups), so that it fits two lines.
+  const groups = bigLegend(names, families, names.map((_, i) => ink(i)), (i) => others.includes(i));
   const fill = mine.length > 1 ? `linear-gradient(90deg, ${mine.map((i, k) => `${ink(i)} ${(100 * k) / mine.length}% ${(100 * (k + 1)) / mine.length}%`).join(", ")})` : ink(mine[0] ?? 0);
   return (
     <>
@@ -2318,11 +2324,17 @@ export function VoiceLegend({ names, played, ink, alone = false }: { names: stri
         {/* D691: a voice with no name (BASICS's exercises): YOU alone, not "YOU · YOU". */}
         <span>{mine.some((i) => names[i]) ? tr("YOU · {voice}", { voice: mine.filter((i) => names[i]).map((i) => voiceName(names[i])).join(" + ") }) : tr("YOU")}</span>
       </span>
-      {others.map((i) => (
-        <span key={names[i]} className="tb-legend-other" style={{ color: ink(i), opacity: 0.6 }}>
-          ■ {voiceName(names[i])}
-        </span>
-      ))}
+      {groups
+        ? groups.map((g) => (
+            <span key={g.voices[0]} className="tb-legend-other" style={{ color: g.ink, opacity: 0.6 }}>
+              ■ {g.group ? g.label : voiceName(names[g.voices[0]])}
+            </span>
+          ))
+        : others.map((i) => (
+            <span key={names[i]} className="tb-legend-other" style={{ color: ink(i), opacity: 0.6 }}>
+              ■ {voiceName(names[i])}
+            </span>
+          ))}
     </>
   );
 }

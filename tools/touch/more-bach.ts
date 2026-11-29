@@ -25,6 +25,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parsePitch } from "../../src/music/pitch.ts";
 import { TPQ } from "../../src/wtc/kern.ts";
+import { BIG_CHORUS, familiesOf } from "../../src/touch/families.ts";
 import type { WtcPiece } from "../../src/wtc/corpus.ts";
 import { findEntriesByHead, findTransformed, line, subjectAndAnswer, type Note as Line } from "../../src/wtc/fugue.ts";
 import { readMidi } from "./midi.ts";
@@ -1218,6 +1219,43 @@ const FRENCH_SUITE_5: Spec[] = [
 const MASS_CREDIT = "MASS IN B MINOR: KUWITT (MUSESCORE, 2017, AFTER THE BACH-GESELLSCHAFT) · CC0";
 const MASS_FIRST: Spec[] = [
   {
+    // D1095, THE FIRST BIG CHORUS (the prototype of families, colours, legend, seats and the phone's order for ten lines or more):
+    // Kyrie eleison I, 4/4, 126 bars; the first four are Adagio, then the long fugue, Largo ed uno poco piano (the tempo map, data/tempi/tempo-maps.json).
+    // Thirteen independent lines in the file's score order, the continuo last: Flauto II, Oboe d'amore I-II, Fagotto I, Violino I-II, Viola,
+    // Soprano I-II, Alto, Tenore, Basso, Continuo. Flauto I is 95.5% the same notes as Oboe d'amore I (a doubling, D1088: silent on every sound
+    // for now); Flauto II (88.9% Oboe d'amore II's), Oboe d'amore II and Fagotto I (88% the continuo's) are under the 90% line: lines of their
+    // own. Left out as exact copies (test/d1095-big-chorus.test.ts): Fagotto II (part 13, identical to Fagotto I) and the continuo's second copy (39).
+    id: "bwv232-01",
+    collection: "mass",
+    number: 1,
+    title: "Mass in B minor, BWV 232: 1. Kyrie eleison I",
+    short: "KYRIE I",
+    bwv: "232/1",
+    key: "b",
+    dir: "mass-b-minor",
+    xmlDir: "pdmx",
+    mutopia: 0,
+    xml: "4266076.mxl",
+    xmlRead: { hidden: "rest", partTranspose: true },
+    xmlParts: [6, 7, 8, 12, 15, 16, 17, 24, 25, 26, 29, 31, 38],
+    xmlVoices: ["6:1:1", "7:1:1", "8:1:1", "12:1:1", "15:1:1", "16:1:1", "17:1:1", "24:1:1", "25:1:1", "26:1:1", "29:1:1", "31:1:1", "38:1:1"],
+    xmlRanges: [[1, 126]],
+    xmlByIndex: true,
+    keepOrnaments: true,
+    doublings: [{ part: 5, of: 1 }],
+    doublingDb: 6,
+    page: "https://musescore.com/user/660611/scores/4266076",
+    voiceNames: ["Flauto II", "Oboe d'amore I", "Oboe d'amore II", "Fagotto I", "Violino I", "Violino II", "Viola", "Soprano I", "Soprano II", "Alto", "Tenore", "Basso", "Continuo"],
+    entries: true,
+    // The long fugue's subject, 26 notes from Oboe d'amore I's bar 5 (the tenor's at bar 30 is the same notes), and its answer, Oboe d'amore II's from bar 7 (the alto's at bar 32);
+    // the finders alone take the Adagio's chord statement of the first bar instead (four entries, none of the fugue).
+    theme: { subject: [1, 5, 26], answer: [2, 7, 26] },
+    // The five sung voices and every instrument line (all of them lively: eighths and sixteenths throughout, the continuo's too: not even quarters).
+    playable: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    defaultVoice: 9,
+    credit: MASS_CREDIT,
+  },
+  {
     id: "bwv232-03",
     collection: "mass",
     number: 3,
@@ -2312,6 +2350,8 @@ export function build(s: Spec) {
     ...(s.defaultVoice !== undefined ? { defaultVoice: s.defaultVoice } : {}),
     ...(s.playable ? { playable: s.playable } : {}),
     ...(r.lyrics ? { lyrics: r.lyrics } : {}),
+    // D1095: a big chorus's lines by family (ten or more only: every other piece's data is as it was).
+    ...(s.voiceNames.length >= BIG_CHORUS ? { families: familiesOf(s.voiceNames) } : {}),
     // D1085: the sections the player may repeat once, in ticks (the print's bars in `fromBar`, `toBar`).
     ...(s.repeats
       ? {

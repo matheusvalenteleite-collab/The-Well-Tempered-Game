@@ -6,6 +6,7 @@
 import { lang, partName, pieceName, tr, trCanvas, voiceName } from "../i18n/index.ts";
 import { useEffect, useState, type ReactNode } from "react";
 import { fugueById } from "../touch/fugue.ts";
+import { showFamilies } from "../touch/voice-inks.ts";
 import { PIECE_SOUND } from "../touch/piece-sound.ts";
 import { creditFor, presetById } from "../touch/sound.ts";
 import { inkOf } from "../touch/MusicBox.tsx";
@@ -98,6 +99,8 @@ export function popSounds(id: string): (readonly [id: string, name: string, own:
  */
 export function PlayPop({ id, voice, singing, setVoice, play, close, learn, rules, sound, setSound, soundLocked, tuning, plain = false, children }: { id: string; voice: number; singing: readonly number[]; setVoice: (v: number) => void; play: () => void; close: () => void; learn?: () => void; rules?: RuleLevels; sound?: string; setSound?: (id: string) => void; soundLocked?: boolean; tuning?: string; plain?: boolean; children?: ReactNode }) {
   const f = fugueById(id);
+  // D1095: the voices named below in their families' colours where the piece is a big chorus (voice-inks.ts).
+  showFamilies(f.families);
   // D239: ? HOW TO PLAY: the mode's rules, folded under PLAY.
   const [help, setHelp] = useState(false);
   // D355: whether the sound has its own colours in this piece (the plans load on demand).

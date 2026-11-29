@@ -9,6 +9,7 @@
  * countersubject against each entry (tools/touch/analysis.ts).
  */
 import { PIECE_DATA as data, hydrate, isLoaded } from "./pieces-source.ts";
+import type { Family } from "./families.ts";
 import tutorialData from "../../data/touch/tutorial.json" with { type: "json" };
 // D343: the MORE BACH and CHORALES notes load on demand (extras-data.ts, loadExtras); their index (ids, collections) now.
 import extrasIndex from "../../data/touch/extras-index.json" with { type: "json" };
@@ -150,6 +151,12 @@ export interface TouchFugue {
    * "N VOICES" or the ensemble's layout (which go by voices.length).
    */
   bandVoices?: BandVoice[];
+  /**
+   * D1095: a big chorus's (ten lines or more) line by line family (families.ts: voice, wood, strings, brass, continuo), read from the
+   * lines' names: the colours, the legend, the seats and the phone's order of giving notes up go by it. Absent from every piece of nine
+   * lines or fewer.
+   */
+  families?: Family[];
 }
 
 /** D363: a band-only voice: the notes a voice's divisi adds to its line, sounding as `of`. */

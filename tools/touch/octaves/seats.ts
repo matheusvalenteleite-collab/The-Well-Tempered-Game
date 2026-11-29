@@ -26,6 +26,7 @@ import { AUDIT_SOUNDS } from "./audit.ts";
 import { COLLECTIONS } from "../stretch/collections.ts";
 import { TRIO_ID, trioLayout } from "../../../src/touch/trio.ts";
 import { WTC_FUGUES } from "./audit.ts";
+import { familyPatches } from "./family-seats.ts";
 
 type Slot = readonly [PatchId, number, number?];
 /**
@@ -292,7 +293,20 @@ export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
     const count = f.voices.length;
     if (count < 2) continue;
     const own = OWN_PIECES[sound]?.[f.id]?.[count];
-    let base: readonly Slot[] | undefined = own ?? (sound === TRIO_ID ? trioLayout(f, false).slots : p.by?.[count]);
+    // D1095: a big chorus (ten lines or more, TouchFugue.families) seats each line on an instrument of its family (family-seats.ts), whatever
+    // line-up the sound has for that many voices (SUPER 16-BIT's 13 is the harpsichord concertos'); a hand-made line-up (Preset.pieces) still wins.
+    const familial = !own && !!p.slots && f.families?.length === count;
+    let base: readonly Slot[] | undefined = own ?? (familial ? undefined : sound === TRIO_ID ? trioLayout(f, false).slots : p.by?.[count]);
+    if (familial) {
+      setPieceLayout(null);
+      const lines = f.voices.map((vs, v) => [...vs, ...(f.bandVoices ?? []).filter((x) => x.of === v && !x.as).flatMap((x) => x.notes)].map((n) => n[2]));
+      const ids = familyPatches(sound, f.families!, p.slots!, lines, excess, NEAR_TOL);
+      base = ids.map((id, v) => {
+        const row = p.by?.[count]?.[v];
+        const pan = row ? row[1] : +voicing(v, count).pan.toFixed(4);
+        return [id, pan] as Slot;
+      });
+    }
     if (!base) {
       // (No line-up of the preset's own for this many voices: its slots, each voice at the place the engine gives it.)
       setPieceLayout(null);
@@ -347,7 +361,8 @@ export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
     // D1088: a doubling instrument's seats (after the voices': BandVoice.as) kept as the line-up has them.
     slots.push(...base.slice(count));
     // D1000: a piece SEAT_LEVELS names keeps its row even where no seat moved (its level the only change).
-    if (changed || SEAT_LEVELS[sound]?.[f.id]) out[f.id] = { [count]: slots };
+    // D1095: and a big chorus's, always (its family seats are not the sound's default for that many voices).
+    if (changed || familial || SEAT_LEVELS[sound]?.[f.id]) out[f.id] = { [count]: slots };
   }
   setPieceLayout(null);
   return { seats: out, log };
