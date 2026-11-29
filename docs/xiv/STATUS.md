@@ -127,6 +127,10 @@ next, what the owner must decide.
   minute. **Correction:** PLAN-4R's candidate for 293-300 is C1's best bass voicing with S1 *at the twelfth* (clip 3),
   not at the octave (that is clip 5). `tsc` and `npm test` pass (quick tier 1741 of 1741).
 
+- **X19 (29 Nov 2026):** the owner did not enjoy the four-subject clips. Two completions from now on: **A, without
+  a fourth subject** (a triple fugue); **B, with the main theme** (its combinations reopened, more research first).
+  The research plan for B and the plan for A are proposed to the owner; awaiting his go-ahead.
+
 ## Next
 
 **Phases 5-6, as `PLAN-4R.md` §4 says:**
