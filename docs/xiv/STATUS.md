@@ -6,7 +6,7 @@ next, what the owner must decide.
 | phase | what | done by | status |
 |---|---|---|---|
 | 0 | Setup: the branch, the files brought over, STATUS and DECISIONS | Pro (S0) | done (29 Nov 2026) |
-| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' done (Riemann read from the notes; Tovey second-hand, X4); L2 done (`literature/sources-wolff.md`); L3 not started |
+| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' done (Riemann read from the notes; Tovey second-hand, X4); L2 done (`literature/sources-wolff.md`); L3 done (`literature/later.md`) |
 | 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | not started |
 | 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | not started |
 | 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | done (first account; `docs/xiv/MODELS.md`; its tool `tools/xiv/models.ts` runs on `claude/wtc-fugue-composition-1hbjfb`) |
@@ -64,9 +64,22 @@ next, what the owner must decide.
   The owner: "do the best", no further texts: X5 (start after bar 239), X6 (length 40-90 bars, weight on the
   shorter end), X7 (fragment x a hypothesis about the sources only).
 
+- **L3 (29 Nov 2026):** `docs/xiv/literature/later.md`. Read at the source: the 1754 Obituary (Mizler's print,
+  p. 168: "in allen **4** Stimmen", which settles L2's open point); Büsing BJ 2015 and 2016; Daniel BJ 2016 and
+  2018; MacKnight (*Diapason* 2022); Milka BJ 2014; Brückner 2016. Not read: Wilson 2014 (paywalled), Butler 2008,
+  Bergel 1985, Corten 1988 (Hughes's "Corten 1998" not found), Büsing 2023 (unverified). Findings:
+  - **The case against the main theme** rests on likeness to subject 1, drama, and one testable claim: the main
+    theme cannot stand in the bass (Büsing, Hughes). Daniel says it can, with subject 1 at the twelfth; Büsing
+    replies that Bach never does that. **For C1 to test.**
+  - **The Obituary** is read four ways; the "sections" reading is Eggebrecht's (1984) before Bergel's. Daniel argues
+    a four-subject mirror fugue is unworkable in Bach's style.
+  - **The length:** Butler 1983 (p. 55, verbatim via MacKnight) about 40; Hughes 47; MacKnight 49 (numerology);
+    Milka about 90; Daniel 350+ in all. The fork is whether the main theme gets a solo exposition. MacKnight's
+    charge that Butler miscounted is wrong.
+
 ## Next
 
-Any of L3, F1 (with the two doubtful statements, bars 157 and 218), then C1: its calibration (design section 4)
+Any of F1 (with the two doubtful statements, bars 157 and 218), then C1: its calibration (design section 4)
 on the fragment's own combinations and Riemann's ending (`data/xiv/completions/riemann.json`; the MusicXML is on
 the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
 
@@ -75,3 +88,8 @@ the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
 1. Write to the blog's author?
 2. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
    missing section, or the literature's proportion arguments?
+3. (L3) Give C1 the bass test as a prediction, with subject 1 at the octave and at the twelfth; keep the main theme
+   as the working fourth subject until then (X3 after C1)?
+4. (L3) No full mirror section (Daniel 2018): invert only as the fragment does?
+5. (L3, for 1r) A solo exposition of the main theme, or not? (It decides between about 40-60 and about 90+ bars
+   inside X6.)
