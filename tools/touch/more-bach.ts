@@ -1213,7 +1213,7 @@ const FRENCH_SUITE_5: Spec[] = [
  * CC0 full score (four files, 27 movements), each movement cut out by the file's measures (the bar numbers restart at each);
  * its invisible notes read as rests and its parts' transpositions applied (D1087); the continuo once (the file writes it
  * twice); the instruments doubling the voices as band-only voices on BAROQUE BAND's instruments under SOLO VOICES (D1088);
- * the Latin words in the music box (D1090). First slice: Kyrie II (D1091).
+ * the Latin words in the music box (D1090). First slice: Kyrie II (D1091); D1092: Gratias (no. 7) and Dona nobis pacem (no. 27), nine lines each (four voices, three trumpets, timpani, continuo).
  */
 const MASS_CREDIT = "MASS IN B MINOR: KUWITT (MUSESCORE, 2017, AFTER THE BACH-GESELLSCHAFT) · CC0";
 const MASS: Spec[] = [
@@ -1253,6 +1253,85 @@ const MASS: Spec[] = [
     voiceNames: ["Soprano", "Alto", "Tenore", "Basso", "Continuo"],
     entries: true,
     playable: [0, 1, 2, 3, 4],
+    defaultVoice: 1,
+    credit: MASS_CREDIT,
+  },
+  {
+    id: "bwv232-07",
+    collection: "mass",
+    number: 7,
+    title: "Mass in B minor, BWV 232: 7. Gratias agimus tibi",
+    short: "GRATIAS",
+    bwv: "232/7",
+    key: "D",
+    dir: "mass-b-minor",
+    xmlDir: "pdmx",
+    mutopia: 0,
+    xml: "4266076.mxl",
+    xmlRead: { hidden: "rest", partTranspose: true },
+    // D1092: Soprano, Alto, Tenore, Basso, Tromba I-III, Timpani (both transposing, +2), Continuo (the first of its two identical copies);
+    // each part a single layer (staff 1, voice 1).
+    xmlParts: [23, 26, 29, 31, 1, 2, 3, 4, 38],
+    xmlVoices: ["23:1:1", "26:1:1", "29:1:1", "31:1:1", "1:1:1", "2:1:1", "3:1:1", "4:1:1", "38:1:1"],
+    xmlRanges: [[510, 555]],
+    xmlByIndex: true,
+    keepOrnaments: true,
+    // Flutes I-II, oboe I and violins I with the soprano; oboe II and violins II with the alto; the viola with the tenor; bassoon I with the continuo (bassoon II and the continuo's second copy are copies, left out: test/d1092-gratias-dona.test.ts).
+    doublings: [
+      { part: 5, of: 0 },
+      { part: 6, of: 0 },
+      { part: 9, of: 0 },
+      { part: 15, of: 0 },
+      { part: 10, of: 1 },
+      { part: 16, of: 1 },
+      { part: 17, of: 2 },
+      { part: 12, of: 8 },
+    ],
+    doublingDb: 6,
+    page: "https://musescore.com/user/660611/scores/4266076",
+    voiceNames: ["Soprano", "Alto", "Tenore", "Basso", "Tromba I", "Tromba II", "Tromba III", "Timpani", "Continuo"],
+    entries: true,
+    // The four voices, Tromba I and the continuo; trumpets II-III and the timpani are sparse lines (not offered as the player's part).
+    playable: [0, 1, 2, 3, 4, 8],
+    defaultVoice: 1,
+    credit: MASS_CREDIT,
+  },
+  {
+    id: "bwv232-27",
+    collection: "mass",
+    number: 27,
+    title: "Mass in B minor, BWV 232: 27. Dona nobis pacem",
+    short: "DONA NOBIS PACEM",
+    bwv: "232/27",
+    key: "D",
+    dir: "mass-b-minor",
+    xmlDir: "pdmx",
+    mutopia: 0,
+    xml: "4822207.mxl",
+    xmlRead: { hidden: "rest", partTranspose: true },
+    // D1092: Soprano, Alto, Tenore, Basso, Tromba I-III, Timpani (both transposing, +2), Continuo (the first of its two identical copies);
+    // each part a single layer (staff 1, voice 1).
+    xmlParts: [23, 26, 29, 31, 1, 2, 3, 4, 38],
+    xmlVoices: ["23:1:1", "26:1:1", "29:1:1", "31:1:1", "1:1:1", "2:1:1", "3:1:1", "4:1:1", "38:1:1"],
+    xmlRanges: [[406, 451]],
+    xmlByIndex: true,
+    keepOrnaments: true,
+    // Flute I, oboe I and violins I with the soprano; flute II, oboe II and violins II with the alto; the viola with the tenor (no bassoons in this file's Dona; the continuo's second copy left out: test/d1092-gratias-dona.test.ts).
+    doublings: [
+      { part: 5, of: 0 },
+      { part: 9, of: 0 },
+      { part: 15, of: 0 },
+      { part: 6, of: 1 },
+      { part: 10, of: 1 },
+      { part: 16, of: 1 },
+      { part: 17, of: 2 },
+    ],
+    doublingDb: 6,
+    page: "https://musescore.com/user/660611/scores/4822207",
+    voiceNames: ["Soprano", "Alto", "Tenore", "Basso", "Tromba I", "Tromba II", "Tromba III", "Timpani", "Continuo"],
+    entries: true,
+    // The four voices, Tromba I and the continuo; trumpets II-III and the timpani are sparse lines (not offered as the player's part).
+    playable: [0, 1, 2, 3, 4, 8],
     defaultVoice: 1,
     credit: MASS_CREDIT,
   },

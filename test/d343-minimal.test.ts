@@ -139,7 +139,7 @@ test("D343: the MORE BACH and CHORALES notes load on demand; their index (ids, c
   const { CHORALE_IDS, MORE_SECTIONS } = await import("../src/bench/lite.ts");
   const { extrasLoaded, fugueById, loadExtras } = await import("../src/touch/fugue.ts");
   assert.equal(CHORALE_IDS.length, 370, "the tabs known before the notes");
-  assert.equal(MORE_SECTIONS.flatMap((s) => s.ids).length, 101 + 42 + 14 + 7 + 1); // D964: the Musical Offering whole (14 more). D751: the Four Duets; D753: the Chromatic Fugue; D754: BWV 951; D755: BWV 906; D756: BWV 998; D757: the Goldberg (31, Variation 26 to come); D1089: the Mass in B minor's Kyrie II (1)
+  assert.equal(MORE_SECTIONS.flatMap((s) => s.ids).length, 101 + 42 + 14 + 7 + 3); // D964: the Musical Offering whole (14 more). D751: the Four Duets; D753: the Chromatic Fugue; D754: BWV 951; D755: BWV 906; D756: BWV 998; D757: the Goldberg (31, Variation 26 to come); D1089: the Mass in B minor's Kyrie II (1); D1092: Gratias and Dona nobis pacem (2 more)
   await Promise.all([loadExtras(), loadExtras()]);
   assert.equal(extrasLoaded(), true);
   assert.equal(fugueById("chor001").id, "chor001");

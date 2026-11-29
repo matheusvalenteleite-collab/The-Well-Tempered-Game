@@ -375,6 +375,9 @@ function moreBachSounds(): Record<string, string> {
     "bwv228-2": "soloVoices",
     // D1088: Kyrie II on SOLO VOICES with the doubling instruments (BAROQUE BAND, 6 dB under the voices) on their own seats (sound.ts, 13 seats).
     "bwv232-03": "soloVoices",
+    // D1092: Gratias and Dona nobis pacem: provisional, ORCHESTRA & ORGAN (the owner dislikes SOLO VOICES; the owner is choosing; no line-up for the doublings: silent).
+    "bwv232-07": "orchestraOrgan",
+    "bwv232-27": "orchestraOrgan",
     "bwv54-3": "super16",
   });
   // D355 END
