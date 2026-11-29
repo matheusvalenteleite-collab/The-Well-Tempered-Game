@@ -6,7 +6,7 @@ next, what the owner must decide.
 | phase | what | done by | status |
 |---|---|---|---|
 | 0 | Setup: the branch, the files brought over, STATUS and DECISIONS | Pro (S0) | done (29 Nov 2026) |
-| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' done (Riemann read from the notes; Tovey second-hand, X4); L2, L3 not started |
+| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' done (Riemann read from the notes; Tovey second-hand, X4); L2 done (`literature/sources-wolff.md`); L3 not started |
 | 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | not started |
 | 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | not started |
 | 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | done (first account; `docs/xiv/MODELS.md`; its tool `tools/xiv/models.ts` runs on `claude/wtc-fugue-composition-1hbjfb`) |
@@ -50,9 +50,16 @@ next, what the owner must decide.
 
 - **X4:** Tovey dropped as too hard to source; known only from Kolneder's table. L1' closed.
 
+- **L2 (29 Nov 2026):** `docs/xiv/literature/sources-wolff.md`. Read in full: Wolff's 1975 article (*Current
+  Musicology* 19, open), Moroney's Henle critical report, Milka (BJ 2014), Daniel (BJ 2018), Büsing (BJ 2015).
+  The autograph is P 200, Beilage 3: five leaves, two staves, broken off at bar 239 on leaf 5 (c. 1749 per Henle).
+  The 1751 print ends at bar 233 and is not a primary source. Wolff argues fragment x and a quadruple fugue, and
+  no length. Butler gives at most about 40 missing bars (via Moroney), Milka about 90. Not read: Wolff 1991 and
+  his biographies, NBA VIII/2 KB, Kobayashi 1988, Butler 2008; Bach Digital was down.
+
 ## Next
 
-Any of L2, L3, F1 (with the two doubtful statements, bars 157 and 218), then C1: its calibration (design section 4)
+Any of L3, F1 (with the two doubtful statements, bars 157 and 218), then C1: its calibration (design section 4)
 on the fragment's own combinations and Riemann's ending (`data/xiv/completions/riemann.json`; the MusicXML is on
 the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
 
@@ -61,3 +68,6 @@ the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
 1. Write to the blog's author?
 2. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
    missing section, or the literature's proportion arguments?
+3. (L2) Plan the missing part between Butler's ≤ 40 bars and Milka's ≈ 90, or wait for Butler's text?
+4. (L2) Treat fragment x as a hypothesis about the sources only, leaving the length and the ending open?
+5. (L2) Supply Wolff's *Essays* pp. 259-281, or the NBA VIII/2 critical report pages on Beilage 3?
