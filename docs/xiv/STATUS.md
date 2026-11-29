@@ -158,6 +158,19 @@ next, what the owner must decide.
 
 ## Next
 
+**Now (the owner said go, 29 Nov 2026), one worker session:**
+1. **Tovey's completion made readable** with `tools/xiv/vecread.py` (keyboard score: two voices per staff, shared
+   noteheads, ties, beams), until Bach's bars 1-239 come out at least 97 % right voice-blind (`vecread_check.py`);
+   then a private listening page of his ending and his four-subject combinations, like Göncz's (CC BY-NC: nothing of
+   his notes committed).
+2. **C2, the second combination search**, modelled on the completers (Nottebohm, Riemann, Göncz): the theme entering
+   first on the bar line, the others at Bach's distances (S2 a beat or half a bar later, S1 and S3 as at 233); the
+   theme also augmented; no subject altered (the owner's question about licences is pending); judged on harmony as
+   well as intervals (full chords on strong beats, a bass that works as a bass, closeness to Bach's own triple);
+   the best few rendered on a fourth listening page with the P5a tools.
+3. Not yet: track A's plan (after the owner's reply on the pages).
+
+
 **Phases 5-6, as `PLAN-4R.md` §4 says:**
 
 - **Phase 5 (the means), Pro account:** (a) the listening page: done (P5a); **the owner's numbers awaited**, then
