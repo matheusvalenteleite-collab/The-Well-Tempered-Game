@@ -155,6 +155,11 @@ next, what the owner must decide.
   96 %) and played on a private page (in copyright, not committed): https://claude.ai/artifact/AdgGB6KkihAumywEDvmKGo.
   **Tovey's completion** not yet readable well enough (66 %): next session. Tovey's *Invertible Fugue* is his own
   separate finale, not on these subjects.
+- **The inventory (29 Nov 2026):** `INVENTORY.md`, one row per way of combining the subjects (A: without the theme,
+  19 rows; B: with it, 18 rows): who used it, the test, the owner's verdict, where it could go, a clip. Page (private):
+  https://claude.ai/artifact/5Y7sQKxmZ3KwcE2VsJaWqg; `tools/xiv/inventory.ts` (Bach's devices cut from the fragment;
+  three of Nottebohm's examples read by eye: the theme augmented with S1 inverted, its mirror, S3 augmented over the
+  theme). The untested rows (A14-A16, A18, B16, B17) passed to the C2 worker.
 
 ## Next
 
@@ -200,6 +205,8 @@ into the dev branch), never silently with XIV work:
 
 ## For the owner to decide
 
+0a. **(X19) Go through the inventory page** (https://claude.ai/artifact/5Y7sQKxmZ3KwcE2VsJaWqg) and say, row by row,
+   what you like and don't: it fills the inventory's owner column and replaces items 1a-1c below.
 1c. **(X19) Listen to Göncz's ending** (https://claude.ai/artifact/AdgGB6KkihAumywEDvmKGo): his rotating quadruple
    combinations.
 1b. **(X19) Listen to Riemann's ending** (`LISTEN-3.md` §1) and, if possible, the recordings in §2; and decide
