@@ -8,7 +8,7 @@ next, what the owner must decide.
 | 0 | Setup: the branch, the files brought over, STATUS and DECISIONS | Pro (S0) | done (29 Nov 2026) |
 | 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' done (Riemann read from the notes; Tovey second-hand, X4); L2, L3 not started |
 | 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | not started |
-| 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | not started |
+| 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | done (29 Nov 2026; `FRAGMENT.md`, `data/xiv/fragment.json`; X5) |
 | 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | done (first account; `docs/xiv/MODELS.md`; its tool `tools/xiv/models.ts` runs on `claude/wtc-fugue-composition-1hbjfb`) |
 | 4 | The combination tested: the subjects against each other | Pro (C1), designed with this account's review | design in (`COMBINE-DESIGN.md`); begins with the calibration (its section 4) |
 | 4r | Review: which combinations to build the ending on; the plan of the missing section | this account, with the owner | not started |
@@ -55,9 +55,22 @@ next, what the owner must decide.
 
 - **X4:** Tovey dropped as too hard to source; known only from Kolneder's table. L1' closed.
 
+- **F1 (29 Nov 2026):** `docs/xiv/FRAGMENT.md`, `data/xiv/fragment.json` (written by `tools/xiv/fragment.ts`);
+  `tools/xiv/bars.ts` prints any bars as text. Sections (I 1-114, II 114-193, III 193-233, then the combination from
+  233), 22 cadences, the key plan, the episodes (from 141 nearly all on S2's tail), the texture, every combination.
+  **All three subjects sound together, complete, from 235:3 to 239:1** (alto S2, tenor S3, bass S1, soprano free),
+  ending on a perfect cadence in D minor. M1 missed it because it used the game's length for subject 2 (7½
+  quarters, its head); read from all nine statements, **subject 2 runs from 114:2 to its arrival at 120:1, 23
+  quarters plus its last note (42 notes, about six bars)**. So `MODELS.md`'s row for the fragment is wrong on this
+  point (it also undercounts 1+2: five times, 147, 156, 167, 180, 233).
+- **X5, the doubtful statements:** `data/touch/aof-entries.txt` corrected **where sure**: 157 T (S1), 218 B (S3 on F),
+  213 A and 222 B (S3's head inverted) added; 98 S (S1 inverted) probable only, not added. 48 statements now; the
+  game's `pieces.json` rebuilt from the table and the D707 test's counts updated (the game shows the four as
+  entries; nothing audible changes). `npm test` and `tsc` pass.
+
 ## Next
 
-Any of L2, L3, F1 (with the two doubtful statements, bars 157 and 218), then C1: its calibration (design section 4)
+Any of L2, L3, then C1 (F1's finding: the triple combination exists once, S2-S3-S1 top to bottom; the untried placements, S3 above S2 and S1 above S3, come first): its calibration (design section 4)
 on the fragment's own combinations and Riemann's ending (`data/xiv/completions/riemann.json`; the MusicXML is on
 the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
 
@@ -66,3 +79,6 @@ the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
 1. Write to the blog's author?
 2. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
    missing section, or the literature's proportion arguments?
+3. (F1) Give subject 2 its full length in the game's table (`len=` on the 114 line)? It changes what the game shows
+   for its nine statements; not done.
+4. (F1) The bar-98 soprano stays out of the table as probable only: agree?

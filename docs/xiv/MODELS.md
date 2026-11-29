@@ -38,6 +38,8 @@ Bars and positions as a share of the piece. "All": every subject of the fugue so
 | Contrapunctus 10 (2 subjects) | 120 (4/4) | S1 b. 1; S2 b. 23 (18%) | 1+2 b. 44 (36%), 7 times | – | 1.9 |
 | **Contrapunctus 14, the fragment** | 239 (4/4) | S1 b. 1; S2 b. 114 (47% of the fragment); S3 b. 193 (80%) | 1+2 b. 148 (62%), at 148 and 234; 1+3 b. 235 | not reached before b. 239 by this count | – |
 
+**Corrected by F1 (X5):** subject 2 is 23 quarters plus its last note (114:2-120:1), not the 7½ used here. With it, 1+2 are combined five times (147, 156, 167, 180, 233) and **all three subjects sound together from 235:3 to 239:1** (`FRAGMENT.md`).
+
 ## Two ways of introducing a later subject
 
 1. **Its own exposition first, the combination afterwards.** The new subject is stated through the voices alone,

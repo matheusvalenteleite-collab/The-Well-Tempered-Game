@@ -35,7 +35,7 @@ const COUNTS: Record<string, [number, number, number, number, number, number]> =
   c15: [10, 0, 0, 4, 0, 0],
   c16: [8, 0, 0, 0, 0, 0],
   c17: [7, 0, 0, 0, 0, 0],
-  "14": [44, 9, 9, 5, 0, 0],
+  "14": [48, 9, 12, 7, 0, 0],
 };
 const tally = (f: TouchFugue): number[] => [
   f.entries.length,

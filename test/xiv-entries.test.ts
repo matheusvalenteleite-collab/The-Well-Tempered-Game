@@ -1,16 +1,17 @@
 /**
  * XIV L1' (X2): the subject finder (tools/xiv/entries.ts) reproduces the reviewed table of the fragment's
- * statements (D707), and finds nothing beyond it but the two statements it reports as doubts for F1
- * (bar 157 tenor, subject 1; bar 218 bass, subject 3 on F).
+ * statements (D707), and nothing beyond it. F1 (X5) added to the table the two statements it first found as
+ * doubts (bar 157 tenor, subject 1; bar 218 bass, subject 3 on F) and two loose inversions of subject 3's head
+ * (213 alto, 222 bass) that the finder's threshold misses, as it should: they keep only six notes.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { calibrate, findEntries, midiOfSpelled } from "../tools/xiv/entries.ts";
 
-test("the finder misses none of the fragment's 44 reviewed statements", () => {
+test("the finder finds the fragment's 48 reviewed statements but subject 3's two inverted heads, and nothing else", () => {
   const { missed, extra } = calibrate(true);
-  assert.equal(missed.length, 0);
-  assert.deepEqual(extra.map((h) => `${h.bar} ${h.line} ${h.theme}`), ["157 2 1", "218 3 3"]);
+  assert.deepEqual(missed.map((e) => e.bar), [213, 222]);
+  assert.equal(extra.length, 0);
 });
 
 test("the main theme is found, rectus and inverted, from its own pitches", () => {

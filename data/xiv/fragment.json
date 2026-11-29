@@ -1,0 +1,754 @@
+{
+ "source": "data/touch/pieces.json bwv1080-14 (Mutopia MIDI), statements per data/touch/aof-entries.txt (D707, X5); reading: docs/xiv/FRAGMENT.md",
+ "subject2_length": {
+  "first": "114:2",
+  "arrival": "120:1",
+  "quarters": 23,
+  "notes": 42,
+  "note": "plus its last note; the game's data has 7.5 quarters (the head)"
+ },
+ "sections": [
+  {
+   "n": "I",
+   "from": "1:3",
+   "to": "114:1",
+   "subject": "S1",
+   "begins": "bass alone",
+   "ends": "dominant pedal 112-113, perfect cadence in d 114:1"
+  },
+  {
+   "n": "II",
+   "from": "114:2",
+   "to": "193:1",
+   "subject": "S2, then S1+S2",
+   "begins": "alto alone 115-120",
+   "ends": "perfect cadence in g 193:1"
+  },
+  {
+   "n": "III",
+   "from": "193:2",
+   "to": "233:1",
+   "subject": "S3, strettos, S3 head inverted",
+   "begins": "tenor alone 194",
+   "ends": "half cadence in d 233:1 (bass Bb-A)"
+  },
+  {
+   "n": "III/IV",
+   "from": "233:2",
+   "to": "239 (breaks off)",
+   "subject": "S1+S2+S3",
+   "begins": "alto alone 233:2-3.5, voices enter one by one",
+   "ends": "perfect cadence in d 239:1; the fragment breaks off"
+  }
+ ],
+ "cadences": [
+  {
+   "bar": 13,
+   "key": "d",
+   "kind": "perfect",
+   "note": "weak"
+  },
+  {
+   "bar": 37,
+   "key": "d",
+   "kind": "perfect"
+  },
+  {
+   "bar": 44,
+   "key": "C",
+   "kind": "perfect",
+   "note": "elided with bass S1"
+  },
+  {
+   "bar": 48,
+   "key": "F",
+   "kind": "perfect",
+   "note": "weak, turned to V7 of Bb"
+  },
+  {
+   "bar": "61:3",
+   "key": "d",
+   "kind": "perfect",
+   "note": "dominant without bass; bass enters with S1"
+  },
+  {
+   "bar": 82,
+   "key": "d",
+   "kind": "half"
+  },
+  {
+   "bar": 86,
+   "key": "g",
+   "kind": "perfect",
+   "note": "weak, V6/4-i"
+  },
+  {
+   "bar": 101,
+   "key": "d",
+   "kind": "deceptive"
+  },
+  {
+   "bar": 109,
+   "key": "d",
+   "kind": "half"
+  },
+  {
+   "bar": 114,
+   "key": "d",
+   "kind": "perfect",
+   "note": "after dominant pedal; ends I"
+  },
+  {
+   "bar": 141,
+   "key": "a",
+   "kind": "perfect",
+   "note": "ends S2's exposition"
+  },
+  {
+   "bar": 147,
+   "key": "d",
+   "kind": "perfect",
+   "note": "weak, V6-i"
+  },
+  {
+   "bar": 154,
+   "key": "a",
+   "kind": "perfect"
+  },
+  {
+   "bar": 167,
+   "key": "Bb",
+   "kind": "perfect",
+   "note": "weak"
+  },
+  {
+   "bar": 178,
+   "key": "g",
+   "kind": "deceptive"
+  },
+  {
+   "bar": 179,
+   "key": "D",
+   "kind": "perfect",
+   "note": "on V of g, heard as a half close"
+  },
+  {
+   "bar": 193,
+   "key": "g",
+   "kind": "perfect",
+   "note": "ends II"
+  },
+  {
+   "bar": 208,
+   "key": "d",
+   "kind": "deceptive"
+  },
+  {
+   "bar": 217,
+   "key": "d",
+   "kind": "half"
+  },
+  {
+   "bar": 226,
+   "key": "c",
+   "kind": "perfect",
+   "note": "ends on C major (4-3)"
+  },
+  {
+   "bar": 233,
+   "key": "d",
+   "kind": "half",
+   "note": "Phrygian bass Bb-A; texture to one voice"
+  },
+  {
+   "bar": 239,
+   "key": "d",
+   "kind": "perfect",
+   "note": "the three subjects end together"
+  }
+ ],
+ "statements": [
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "B",
+   "from": "1:3",
+   "to": "6:3",
+   "first": "D3"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "T",
+   "from": "6:3",
+   "to": "11:3",
+   "first": "A3"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "A",
+   "from": "11:3",
+   "to": "16:3",
+   "first": "D4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "S",
+   "from": "16:3",
+   "to": "21:3",
+   "first": "A4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "T",
+   "from": "24:3",
+   "to": "29:3",
+   "first": "D3"
+  },
+  {
+   "subject": 1,
+   "inverted": true,
+   "voice": "A",
+   "from": "30:3",
+   "to": "35:3",
+   "first": "A4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "S",
+   "from": "37:3",
+   "to": "42:3",
+   "first": "A4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "A",
+   "from": "38:3",
+   "to": "43:3",
+   "first": "D4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "B",
+   "from": "43:3",
+   "to": "48:3",
+   "first": "G2"
+  },
+  {
+   "subject": 1,
+   "inverted": true,
+   "voice": "T",
+   "from": "55:3",
+   "to": "60:3",
+   "first": "D4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "B",
+   "from": "61:3",
+   "to": "66:3",
+   "first": "D3"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "S",
+   "from": "62:3",
+   "to": "67:3",
+   "first": "A4"
+  },
+  {
+   "subject": 1,
+   "inverted": true,
+   "voice": "A",
+   "from": "71:1",
+   "to": "76:1",
+   "first": "F4"
+  },
+  {
+   "subject": 1,
+   "inverted": true,
+   "voice": "T",
+   "from": "72:3",
+   "to": "77:3",
+   "first": "Bb3"
+  },
+  {
+   "subject": 1,
+   "inverted": true,
+   "voice": "S",
+   "from": "79:3",
+   "to": "84:3",
+   "first": "A5"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "A",
+   "from": "81:3",
+   "to": "86:3",
+   "first": "D4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "B",
+   "from": "89:3",
+   "to": "94:3",
+   "first": "Bb2"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "A",
+   "from": "92:3",
+   "to": "97:3",
+   "first": "G4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "T",
+   "from": "97:3",
+   "to": "102:3",
+   "first": "A3"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "A",
+   "from": "99:3",
+   "to": "104:3",
+   "first": "D4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "B",
+   "from": "105:4",
+   "to": "110:4",
+   "first": "D3"
+  },
+  {
+   "subject": 2,
+   "inverted": false,
+   "voice": "A",
+   "from": "114:2",
+   "to": "120:2",
+   "first": "F4"
+  },
+  {
+   "subject": 2,
+   "inverted": false,
+   "voice": "S",
+   "from": "121:2",
+   "to": "127:2",
+   "first": "C5"
+  },
+  {
+   "subject": 2,
+   "inverted": false,
+   "voice": "B",
+   "from": "128:2",
+   "to": "134:2",
+   "first": "F3"
+  },
+  {
+   "subject": 2,
+   "inverted": false,
+   "voice": "T",
+   "from": "135:2",
+   "to": "141:2",
+   "first": "C4"
+  },
+  {
+   "subject": 2,
+   "inverted": false,
+   "voice": "S",
+   "from": "147:2",
+   "to": "153:2",
+   "first": "F5"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "B",
+   "from": "148:3",
+   "to": "153:3",
+   "first": "D3"
+  },
+  {
+   "subject": 2,
+   "inverted": false,
+   "voice": "A",
+   "from": "156:2",
+   "to": "162:2",
+   "first": "C5"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "T",
+   "from": "157:3",
+   "to": "162:1.5",
+   "first": "A3"
+  },
+  {
+   "subject": 2,
+   "inverted": false,
+   "voice": "T",
+   "from": "167:2",
+   "to": "173:2",
+   "first": "A3"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "S",
+   "from": "169:3",
+   "to": "174:3",
+   "first": "F4"
+  },
+  {
+   "subject": 2,
+   "inverted": false,
+   "voice": "B",
+   "from": "180:2",
+   "to": "186:2",
+   "first": "Bb2"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "A",
+   "from": "182:3",
+   "to": "187:3",
+   "first": "G4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "S",
+   "from": "183:3",
+   "to": "188:3",
+   "first": "D5"
+  },
+  {
+   "subject": 3,
+   "inverted": false,
+   "voice": "T",
+   "from": "193:3",
+   "to": "197:2",
+   "first": "Bb3"
+  },
+  {
+   "subject": 3,
+   "inverted": false,
+   "voice": "A",
+   "from": "195:3",
+   "to": "199:2",
+   "first": "F4"
+  },
+  {
+   "subject": 3,
+   "inverted": false,
+   "voice": "S",
+   "from": "201:3",
+   "to": "205:2",
+   "first": "Bb4"
+  },
+  {
+   "subject": 3,
+   "inverted": false,
+   "voice": "B",
+   "from": "203:3",
+   "to": "207:2",
+   "first": "F3"
+  },
+  {
+   "subject": 3,
+   "inverted": false,
+   "voice": "T",
+   "from": "210:3",
+   "to": "214:2",
+   "first": "Bb3"
+  },
+  {
+   "subject": 3,
+   "inverted": true,
+   "voice": "A",
+   "from": "213:3",
+   "to": "216:3",
+   "first": "E4"
+  },
+  {
+   "subject": 3,
+   "inverted": false,
+   "voice": "S",
+   "from": "217:3",
+   "to": "221:2",
+   "first": "Bb4"
+  },
+  {
+   "subject": 3,
+   "inverted": false,
+   "voice": "B",
+   "from": "218:1",
+   "to": "222:4",
+   "first": "F3"
+  },
+  {
+   "subject": 3,
+   "inverted": true,
+   "voice": "B",
+   "from": "222:3",
+   "to": "225:3",
+   "first": "A2"
+  },
+  {
+   "subject": 3,
+   "inverted": false,
+   "voice": "T",
+   "from": "225:4",
+   "to": "229:3",
+   "first": "F3"
+  },
+  {
+   "subject": 3,
+   "inverted": false,
+   "voice": "A",
+   "from": "226:3",
+   "to": "230:2",
+   "first": "Bb4"
+  },
+  {
+   "subject": 2,
+   "inverted": false,
+   "voice": "A",
+   "from": "233:2",
+   "to": "239:2",
+   "first": "F4"
+  },
+  {
+   "subject": 1,
+   "inverted": false,
+   "voice": "B",
+   "from": "234:3",
+   "to": "239:3",
+   "first": "D3"
+  },
+  {
+   "subject": 3,
+   "inverted": false,
+   "voice": "T",
+   "from": "235:3",
+   "to": "239:2",
+   "first": "Bb3"
+  }
+ ],
+ "doubtful": [
+  {
+   "at": "157:3 T",
+   "verdict": "statement (S1 from A3)",
+   "added": true
+  },
+  {
+   "at": "218:1 B",
+   "verdict": "statement (S3 on F3, stretto)",
+   "added": true
+  },
+  {
+   "at": "213:3 A",
+   "verdict": "statement of S3's head, inverted",
+   "added": true
+  },
+  {
+   "at": "222:3 B",
+   "verdict": "statement of S3's head, inverted",
+   "added": true
+  },
+  {
+   "at": "98:2 S",
+   "verdict": "probable S1 inverted (head shortened, last note G for A)",
+   "added": false
+  }
+ ],
+ "triple": {
+  "from": "235:3",
+  "to": "239:1",
+  "alto": "S2 233:2",
+  "tenor": "S3 235:3",
+  "bass": "S1 234:3",
+  "soprano": "free",
+  "end": "all three end on 239:1, D minor (perfect cadence)"
+ },
+ "combinations": [
+  {
+   "at": "38:3",
+   "upper": "S1 S 37:3",
+   "lower": "S1 A 38:3",
+   "together_quarters": 16,
+   "lag_quarters": 4,
+   "semitones_between_first_notes": 7
+  },
+  {
+   "at": "62:3",
+   "upper": "S1 S 62:3",
+   "lower": "S1 B 61:3",
+   "together_quarters": 16,
+   "lag_quarters": 4,
+   "semitones_between_first_notes": 19
+  },
+  {
+   "at": "72:3",
+   "upper": "S1 inv A 71:1",
+   "lower": "S1 inv T 72:3",
+   "together_quarters": 14,
+   "lag_quarters": 6,
+   "semitones_between_first_notes": 7
+  },
+  {
+   "at": "81:3",
+   "upper": "S1 inv S 79:3",
+   "lower": "S1 A 81:3",
+   "together_quarters": 12,
+   "lag_quarters": 8,
+   "semitones_between_first_notes": 19
+  },
+  {
+   "at": "92:3",
+   "upper": "S1 A 92:3",
+   "lower": "S1 B 89:3",
+   "together_quarters": 8,
+   "lag_quarters": 12,
+   "semitones_between_first_notes": 21
+  },
+  {
+   "at": "99:3",
+   "upper": "S1 A 99:3",
+   "lower": "S1 T 97:3",
+   "together_quarters": 12,
+   "lag_quarters": 8,
+   "semitones_between_first_notes": 5
+  },
+  {
+   "at": "148:3",
+   "upper": "S2 S 147:2",
+   "lower": "S1 B 148:3",
+   "together_quarters": 19,
+   "lag_quarters": 5,
+   "semitones_between_first_notes": 27
+  },
+  {
+   "at": "157:3",
+   "upper": "S2 A 156:2",
+   "lower": "S1 T 157:3",
+   "together_quarters": 18.5,
+   "lag_quarters": 5,
+   "semitones_between_first_notes": 15
+  },
+  {
+   "at": "169:3",
+   "upper": "S1 S 169:3",
+   "lower": "S2 T 167:2",
+   "together_quarters": 15,
+   "lag_quarters": 9,
+   "semitones_between_first_notes": 8
+  },
+  {
+   "at": "182:3",
+   "upper": "S1 A 182:3",
+   "lower": "S2 B 180:2",
+   "together_quarters": 15,
+   "lag_quarters": 9,
+   "semitones_between_first_notes": 21
+  },
+  {
+   "at": "183:3",
+   "upper": "S1 S 183:3",
+   "lower": "S2 B 180:2",
+   "together_quarters": 11,
+   "lag_quarters": 13,
+   "semitones_between_first_notes": 28
+  },
+  {
+   "at": "183:3",
+   "upper": "S1 S 183:3",
+   "lower": "S1 A 182:3",
+   "together_quarters": 16,
+   "lag_quarters": 4,
+   "semitones_between_first_notes": 7
+  },
+  {
+   "at": "195:3",
+   "upper": "S3 A 195:3",
+   "lower": "S3 T 193:3",
+   "together_quarters": 7,
+   "lag_quarters": 8,
+   "semitones_between_first_notes": 7
+  },
+  {
+   "at": "203:3",
+   "upper": "S3 S 201:3",
+   "lower": "S3 B 203:3",
+   "together_quarters": 7,
+   "lag_quarters": 8,
+   "semitones_between_first_notes": 17
+  },
+  {
+   "at": "213:3",
+   "upper": "S3 inv A 213:3",
+   "lower": "S3 T 210:3",
+   "together_quarters": 3,
+   "lag_quarters": 12,
+   "semitones_between_first_notes": 6
+  },
+  {
+   "at": "218:1",
+   "upper": "S3 S 217:3",
+   "lower": "S3 B 218:1",
+   "together_quarters": 13,
+   "lag_quarters": 2,
+   "semitones_between_first_notes": 17
+  },
+  {
+   "at": "226:3",
+   "upper": "S3 A 226:3",
+   "lower": "S3 T 225:4",
+   "together_quarters": 12,
+   "lag_quarters": 3,
+   "semitones_between_first_notes": 17
+  },
+  {
+   "at": "234:3",
+   "upper": "S2 A 233:2",
+   "lower": "S1 B 234:3",
+   "together_quarters": 19,
+   "lag_quarters": 5,
+   "semitones_between_first_notes": 15
+  },
+  {
+   "at": "235:3",
+   "upper": "S2 A 233:2",
+   "lower": "S3 T 235:3",
+   "together_quarters": 15,
+   "lag_quarters": 9,
+   "semitones_between_first_notes": 7
+  },
+  {
+   "at": "235:3",
+   "upper": "S3 T 235:3",
+   "lower": "S1 B 234:3",
+   "together_quarters": 15,
+   "lag_quarters": 4,
+   "semitones_between_first_notes": 8
+  }
+ ]
+}
