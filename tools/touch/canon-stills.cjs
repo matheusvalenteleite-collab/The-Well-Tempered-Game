@@ -48,19 +48,24 @@ const SHOTS = [
   ['mo-6', 'bwv1079-6', 'MORE', 10.0, 76, 4],
   ['mo-3e', 'bwv1079-3e', 'MORE', 9.0, 60, 4],
   ['mo-9', 'bwv1079-9', 'MORE', 20.5, 84, 4],
+  // D1085: French Suite 5 (developer view: MORE); the REPEAT key shows in the Courante's first half (REPEAT_DEV=1 turns the developer switch on)
+  ['fs5-courante-repeat', 'bwv816-2', 'MORE', 15.3, 83, 3],
+  ['fs5-gigue', 'bwv816-7', 'MORE', 4.5, 99, 3],
 ];
 fs.mkdirSync(out, { recursive: true });
 let failed = 0;
 async function shot([file, id, tab, bar, bpm, qpb], W, H) {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
-  await ctx.addInitScript(() => {
+  await ctx.addInitScript((repeatDev) => {
     // every tab open (the owner's unlock, unlock.ts UNLOCK_KEY): MORE BACH's pieces too
     try { localStorage.setItem('tb-unlock-all', '1'); } catch {}
+    // D1085: the developer view's REPEAT (DEV) switch
+    try { if (repeatDev) localStorage.setItem('tg-repeat-dev-v1', 'on'); } catch {}
     window.__skip = 0;
     const d = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'currentTime');
     Object.defineProperty(BaseAudioContext.prototype, 'currentTime', { get() { return d.get.call(this) + window.__skip; } });
-  });
+  }, !!process.env.REPEAT_DEV);
   const p = await ctx.newPage();
   p.on('pageerror', (e) => console.log('ERR', e.message));
   await p.goto(URL + '?unlock=all');

@@ -3,6 +3,37 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## French Suite 5 (BWV 816): all seven dances in the developer view, DONE (D1085, D1086; not deployed)
+
+MORE tab, section FRENCH SUITE 5 (developer view only; nothing in the main game; the existing harpsichord, no new sound). Notes from verits99's CC0 file,
+each dance once through with the print's bar numbers; each half's repeat defined for the REPEAT button (which now takes several sections a piece).
+**Owner to try:** the dances on the thumbs (REPEAT (DEV) on to see the button in the first half); the tempi are my guesses (♩ 66, 84, 60, 100, 108, 56,
+132; the Gigue plays at 99 under the load cap). **Flags:** (1) the print's ornament signs are Mutopia's, which are sparse in the Courante (none), Gavotte
+(one) and Gigue (one), and not read from the print by eye; the file writes most ornaments out as notes (they sound as written), so only five signs are put
+on plain notes; (2) the second half of each dance (it ends where the piece ends) cannot be repeated yet: that needs the final slowing and a repeat of the
+last section (step R3 of the design); (3) no note was read against the print, only against Mutopia (SOURCE.md); (4) the Gavotte and Bourrée are 4/4 as the
+file has them (alla breve in print); (5) the middle voices that only fill in are not offered. **Next:** French Suite 6 and 3 are CC BY-SA on Mutopia (an owner
+question, D1078); the other suites follow the same import (`fs5` in more-bach.ts is the pattern); R3 for the second halves.
+
+## Tempo map: step 2 DONE behind a developer flag, off for players (D1083, D1084; not deployed)
+
+The clock now takes a tempo map by the print's bars; every timing window stays the same number of milliseconds wherever the music is
+(even across a change); click, drums, band, count-in, ornaments and REPEAT follow. Developer view: SETTINGS › TEMPO MAP (DEV); the
+test map is WTC I no. 2 (invented: slow at bar 3, easing back by bar 6). SLOW has a floor (my guess, two constants, for the owner's
+ear). **Resolved:** thumb-reach's REPEAT case failed only because its pauses outlasted the button's window (it closes a beat before the section ends); the pauses are shorter now and both sizes pass (the game was right). Bach's printed tempo words may show; none exists in the data yet. **Left:** first real piece with a map (needs the print's
+tempi and the owner's ear for the ratios), metre changes inside a piece, FAST's cap and difficulty per section, BAND TIME with a map.
+
+## REPEAT button: step 1 DONE behind a developer flag, off for players (D1081, D1082; not deployed)
+
+The proof passed in the real engine: the clock jumps back to a section's start once, with band, click, drums and the music box intact, and the second pass never counts toward the grade. The REPEAT key is built (innermost piston slot, printed repeat sign, appears in the second-last bar, lights, cancels, closes a beat before the end). Developer view: SETTINGS › REPEAT (DEV), test section WTC I no. 2 bars 2-5. Left for the next REPEAT steps (R1-R3 in the design): the repeat sign drawn at the section's end in the box and a smoother swap of the notes beyond it, first and second endings (forward jump), the final slowing for a repeatable last section, da capo written out, real sections for French Suite 5, takes recorder by pass, and the owner trying it on his thumbs. The owner should play it once (flag on) before the tempo-map work.
+
+## Keyboard suites in the developer game (owner's rulings 28 November 2026, D1078; research done, no build yet)
+
+Report: docs/research/KEYBOARD-SUITES.md. Owner: tempo changes inside a piece must be possible (no prohibition); first slice French
+Suite 5 (BWV 816); ornament signs from Mutopia by a cheap text route; no repeats in play, but a REPEAT thumb button in the last two
+bars (press = repeat, otherwise none); printed versions preferred; look harder for Partita sources. Open: bass lines, rhythm,
+how many suites, picture-worlds, rights (Partita 1 metadata oddity; CC BY-SA files only as a check).
+
 ## Strings: dragging should glide, not swell: DONE (D1073, WTC 3.40)
 
 The owner approved the glissando timed by the thumb after the listening page (D1072); `MECH.slideGlide` "speed" is the default
