@@ -1,6 +1,6 @@
 # Contrapunctus 14: decisions
 
-X-numbered, apart from the game's D numbers. Newest last. Next: X20.
+X-numbered, apart from the game's D numbers. Newest last. Next: X21.
 
 | # | date | decision |
 |---|---|---|
@@ -23,3 +23,4 @@ X-numbered, apart from the game's D numbers. Newest last. Next: X20.
 | X17 | 29 Nov 2026 | The owner accepts 4r (§2.3): **Nottebohm's article is worth fetching** (IMSLP, 207 KB, needs a human past the check), so that his combination is tested as he gives it and cited at first hand. Not blocking. |
 | X18 | 29 Nov 2026 | The owner accepts 4r (§2.4), **narrowing X10** (X15 having settled X9 for the main theme): **the missing part is about 70-100 bars, planned at about 80**, the fugue ending near bar 320, to `PLAN-4R.md` §3 (a second triple combination; the main theme alone; three quadruple combinations, the last in D minor with the theme in the bass; the close). X10's 50-60-bar triple-fugue alternative lapses. |
 | X19 | 29 Nov 2026 | The owner, after the listening page (P5a, `LISTEN-1.md`): **he did not enjoy the four-subject combinations**; more research is needed on how the four can be combined. **The work splits into two completions, pursued side by side:** (A) **a triple-fugue completion without a fourth subject** (X10's 50-60-bar alternative, lapsed under X18, revived as track A); (B) **a completion with the main theme as fourth subject** (X15, X18 and PLAN-4R §3 stand for track B only, and its quadruple combinations are reopened: none of C1's is accepted). X16 stands for both: nothing is fixed without the owner's ear. |
+| X20 | 29 Nov 2026 | The owner, after the inventory (`INVENTORY.md`): the ideas are worth more than one ending, so **several completions with differing constraints** will be made, each using what fits it, instead of packing everything into one. X19's two tracks (with and without the fourth subject) become members of this family. The list of completions and their constraints is drafted in `FAMILY.md`, to be revised with the owner's verdicts on the inventory. |

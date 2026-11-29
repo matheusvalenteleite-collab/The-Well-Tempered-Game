@@ -183,6 +183,9 @@ next, what the owner must decide.
   context (after 228-233) and with the theme brought out. Doubtful: the closeness term favours Bach's own lines; with
   S2 "half a bar" later it cannot stay on its beat, so three quarters was used (never in the top 100).
 
+- **X20 (29 Nov 2026):** several completions with differing constraints; first draft of the list in `FAMILY.md` (six:
+  Bach's own words, the triple developed, the quadruple fugue, the mirror, the learned ending, one page).
+
 ## Next
 
 **Now:** both tasks of 29 Nov done (Tovey readable and heard; C2 and its page). Next, after the owner's replies:
