@@ -697,7 +697,7 @@ export const HELD_BASS = false;
 /** D512: the consort's spiccato and pizzicato sets' gains (measured against the arco: DECISIONS D512). */
 export const CONSORT_STOP_GAIN = { violinSpicc: 3.5, violaSpicc: 2.47, celloSpicc: 2.93, violinPizz: 3.91, violaPizz: 1.75, celloPizz: 4.92 } as const;
 
-// D1095: the declared reaches of seven sets widened a little (harpsichord up 4, consortViola and consortViolaSpicc up 5, trialClarinet and bossaAltoFlute up 4, the two brassTrumpets up 5): the Mass's solo violin and flute lines climb to F#6-A6, which those sets would read 4-5 semitones from their top recording on sounds the movements do not play on. Data for the audits (D640's, D631's): the engine plays the written pitch; no sound changes.
+// D1094: the declared reaches of seven sets widened a little (harpsichord up 4, consortViola and consortViolaSpicc up 5, trialClarinet and bossaAltoFlute up 4, the two brassTrumpets up 5): the Mass's solo violin and flute lines climb to F#6-A6, which those sets would read 4-5 semitones from their top recording on sounds the movements do not play on. Data for the audits (D640's, D631's): the engine plays the written pitch; no sound changes.
 export const SAMPLED: Record<SampledId, SampledInstrument> = {
   harpsichord: { extend: { up: 4 }, set: "harpsichord", release: "harpsichordRel", plucked: true, gain: 1.8 },
   organ: { set: "pipeOrgan", low: "pipePedal", plucked: false, gain: 5 },
