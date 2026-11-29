@@ -3,6 +3,14 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Tempo map: step 2 DONE behind a developer flag, off for players (D1083, D1084; not deployed)
+
+The clock now takes a tempo map by the print's bars; every timing window stays the same number of milliseconds wherever the music is
+(even across a change); click, drums, band, count-in, ornaments and REPEAT follow. Developer view: SETTINGS › TEMPO MAP (DEV); the
+test map is WTC I no. 2 (invented: slow at bar 3, easing back by bar 6). SLOW has a floor (my guess, two constants, for the owner's
+ear). Bach's printed tempo words may show; none exists in the data yet. **Left:** first real piece with a map (needs the print's
+tempi and the owner's ear for the ratios), metre changes inside a piece, FAST's cap and difficulty per section, BAND TIME with a map.
+
 ## REPEAT button: step 1 DONE behind a developer flag, off for players (D1081, D1082; not deployed)
 
 The proof passed in the real engine: the clock jumps back to a section's start once, with band, click, drums and the music box intact, and the second pass never counts toward the grade. The REPEAT key is built (innermost piston slot, printed repeat sign, appears in the second-last bar, lights, cancels, closes a beat before the end). Developer view: SETTINGS › REPEAT (DEV), test section WTC I no. 2 bars 2-5. Left for the next REPEAT steps (R1-R3 in the design): the repeat sign drawn at the section's end in the box and a smoother swap of the notes beyond it, first and second endings (forward jump), the final slowing for a repeatable last section, da capo written out, real sections for French Suite 5, takes recorder by pass, and the owner trying it on his thumbs. The owner should play it once (flag on) before the tempo-map work.

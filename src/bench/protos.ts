@@ -51,6 +51,8 @@ export interface Options {
   until?: number;
   /** D1081, REPEAT (developer-only; MECH.repeat): a section the player may repeat once, ticks [from, to) (repeat.ts). */
   repeat?: { from: number; to: number };
+  /** D1083, THE TEMPO MAP (developer-only; MECH.tempoMap): the piece's tempo changes (tempo-map.ts), and the DEFAULT step's tempo (to know SLOW's share and its floor). */
+  tempoMap?: { spec: import("../touch/tempo-map.ts").TempoMapSpec; defaultBpm?: number };
   wait?: boolean;
   /** D686 (BASICS v2): the music waits only at the first note (the start of each new idea), then flows. */
   waitFirst?: boolean;

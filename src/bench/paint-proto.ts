@@ -46,7 +46,7 @@ export function paintProto(c: CanvasRenderingContext2D, w: number, h: number, g:
       bars(c, w, h, g, t);
       break;
     case "piano":
-      paintPiano(c, w, h, { kb: g.kb, now: g.now, tps: g.tps, voice: g.voice, count: g.f.voices.length, notes: g.notes, others: g.others, late: g.opt.late, held: g.heldCells(), grade: g.grade }, subject);
+      paintPiano(c, w, h, { kb: g.kb, now: g.now, tps: g.tpsNow, voice: g.voice, count: g.f.voices.length, notes: g.notes, others: g.others, late: g.opt.late, held: g.heldCells(), grade: g.grade }, subject);
       break;
     case "keys":
     case "highway":
@@ -230,7 +230,7 @@ function spaceNear(g: ProtoGame): number {
   for (let i = 0; i < notes.length; i++) {
     const n = notes[i];
     if (n.state !== "pending" || n.ride || n.on < g.now - g.opt.late) continue;
-    const s = (n.on - g.now) / g.tps;
+    const s = (n.on - g.now) / (g.tps * g.rate(n.on));
     if (s > 0.8) return 0;
     if (g.spaceGem(i)) return Math.max(0, Math.min(1, 1 - s / 0.8));
   }
@@ -285,10 +285,10 @@ function highway(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoGame
   // D216, KIMIKO: the road by her time (the seconds between, not the ticks): it scrolls steadily and
   // the notes come spaced as she plays them. The far end: the tick she plays AHEAD_S from now.
   const nowS = g.clock ? g.timeAt(g.now) : 0;
-  const ahead = g.clock ? g.tickAtTime(nowS + AHEAD_S) : g.now + AHEAD_S * g.tps;
+  const ahead = g.clock ? g.tickAtTime(nowS + AHEAD_S) : g.now + g.secT(AHEAD_S, g.now);
   // Depth (0 at the line, 1 at the horizon) to the screen: y, and the width's scale.
   const at = (tick: number) => {
-    const d = (g.clock ? g.timeAt(tick) - nowS : (tick - g.now) / g.tps) / AHEAD_S;
+    const d = (g.clock ? g.timeAt(tick) - nowS : (tick - g.now) / (g.tps * g.rate(tick))) / AHEAD_S;
     const s = 1 / (1 + 3 * Math.max(-0.2, d));
     const f = (s - 0.25) / 0.75;
     return { y: y0 + (y1 - y0) * f, k: 0.3 + 0.7 * f, d };
@@ -390,7 +390,7 @@ function highway(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoGame
   // D250, THE PEDAL: its lane lit from where it begins to where it ends, bright while held; named at its head.
   // D252: every pedal to come (G, then C), each in its own lane.
   for (const bp of g.pedals) {
-  if (!bp.done && bp.on - g.now < 2 * g.f.barTicks + AHEAD_S * g.tps) {
+  if (!bp.done && bp.on - g.now < 2 * g.f.barTicks + g.secT(AHEAD_S, g.now)) {
     const near = at(Math.max(bp.on, g.now));
     const far = at(Math.min(bp.end, ahead));
     if (near.d <= 1 && far.d >= near.d) {

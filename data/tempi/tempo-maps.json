@@ -1,0 +1,12 @@
+{
+  "_about": "D1083: tempo changes inside a piece, by the print's bar number (and beat). Each entry names its source: print (Bach's own), edition, recording, editorial, or dev-test (invented, for the tests). factor: from here the tempo is this share of the reference section's; ramp: moves evenly to `to` at the bar named. word: the printed tempo word, shown in play only for source print. Read only when the developer flag TEMPO MAP (DEV) is on (src/touch/tempo-map.ts).",
+  "maps": {
+    "wtc1f02": {
+      "reference": "the fugue's own tempo",
+      "entries": [
+        { "bar": 3, "factor": 0.6, "word": "Adagio", "source": "dev-test", "edition": "invented slowdown for testing, not Bach" },
+        { "bar": 5, "ramp": { "toBar": 6, "to": 1 }, "source": "dev-test", "edition": "invented gradual return for testing, not Bach" }
+      ]
+    }
+  }
+}
