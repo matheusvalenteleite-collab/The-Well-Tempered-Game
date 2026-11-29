@@ -90,13 +90,13 @@ let failed = 0;
     }) : null;
     let r = {};
     if (g) {
-      await t([{ x: g.left.x - 80, y: g.play[1] + (g.play[3] - g.play[1]) * 0.45, id: 1 }]); await p.waitForTimeout(150);
-      await t([{ x: g.left.x - 80, y: g.play[1] + (g.play[3] - g.play[1]) * 0.45, id: 1 }, { x: g.right.x, y: g.right.y, id: 2 }]); await p.waitForTimeout(150);
+      await t([{ x: g.left.x - 80, y: g.play[1] + (g.play[3] - g.play[1]) * 0.45, id: 1 }]); await p.waitForTimeout(40);
+      await t([{ x: g.left.x - 80, y: g.play[1] + (g.play[3] - g.play[1]) * 0.45, id: 1 }, { x: g.right.x, y: g.right.y, id: 2 }]); await p.waitForTimeout(40);
       r.lit = await lit('repeat-right'); r.holding = await on();
-      await t([{ x: g.left.x - 80, y: g.play[1] + (g.play[3] - g.play[1]) * 0.45, id: 1 }]); await p.waitForTimeout(150);
-      await t([{ x: g.left.x - 80, y: g.play[1] + (g.play[3] - g.play[1]) * 0.45, id: 1 }, { x: g.left.x, y: g.left.y, id: 3 }]); await p.waitForTimeout(150);
-      r.cancelled = !(await lit('repeat-left')); await t([]); await p.waitForTimeout(150);
-      await t([{ x: g.left.x, y: g.left.y, id: 4 }]); await p.waitForTimeout(150); await t([]); await p.waitForTimeout(100);
+      await t([{ x: g.left.x - 80, y: g.play[1] + (g.play[3] - g.play[1]) * 0.45, id: 1 }]); await p.waitForTimeout(40);
+      await t([{ x: g.left.x - 80, y: g.play[1] + (g.play[3] - g.play[1]) * 0.45, id: 1 }, { x: g.left.x, y: g.left.y, id: 3 }]); await p.waitForTimeout(40);
+      r.cancelled = !(await lit('repeat-left')); await t([]); await p.waitForTimeout(40);
+      await t([{ x: g.left.x, y: g.left.y, id: 4 }]); await p.waitForTimeout(40); await t([]); await p.waitForTimeout(30);
       r.litAgain = await lit('repeat-left');
       if (W === 932) await p.screenshot({ path: process.env.REPEAT_SHOT || 'repeat-key-932x430.png' });
     }
