@@ -35,7 +35,7 @@ integration. The two accounts never talk to each other directly: they share this
 | phase | what | done by | ends with |
 |---|---|---|---|
 | 0 | Setup: the branch, the files brought over, STATUS and DECISIONS | Pro (S0) | the branch pushed |
-| 1 | The literature: Tovey; Wolff and the autograph; the later literature and the existing completions | Pro (L1, L2, L3) | `docs/xiv/literature/*.md`, a verified list |
+| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | `docs/xiv/literature/*.md`, a verified list |
 | 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | X decisions for the owner |
 | 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | `docs/xiv/FRAGMENT.md`, `data/xiv/fragment.json` |
 | 3 | Bach's models: how his fugues on several subjects end (the 48, Contrapuncti 8-11, the Ricercar a 6) | Pro (M1) | `docs/xiv/MODELS.md` |
@@ -68,17 +68,21 @@ chat with this account (29 November) and kept below.
 >    (X-numbered decisions; X1: the plan and the division of labour of 29 November, as PLAN.md says).
 > 4. Check `npx tsc --noEmit -p .` still passes, commit, push, and reply with two lines: done, and the branch.
 
-### L1: Tovey
+### L1': the completions (replaces L1, X2)
 
 > Project: completing Bach's Contrapunctus 14; read `docs/xiv/PLAN.md` and `docs/xiv/STATUS.md` first and follow
-> the method there. Task L1: Donald Francis Tovey, *A Companion to "The Art of Fugue"* (Oxford University Press,
-> 1931), and his completion of Contrapunctus 14. Find it (the Internet Archive first); verify the edition. Write
-> `docs/xiv/literature/tovey.md`: what Tovey claims about the fragment (where it breaks off, the three subjects, the
-> fourth subject and its combination, the proportions, how the fugue was to end) with page numbers; how his
-> completion is built (sections, bars, which combinations, where, the final cadence), described in prose and
-> tables with bar numbers, no music copied beyond a few notes; what he argues from and how strong each argument is.
-> Separate what Tovey shows from what he conjectures. End with the questions it leaves for the owner. Update STATUS,
-> commit, push, and reply briefly with the three most important findings.
+> the method there. Task L1': the existing completions. (1) Tovey's (OUP 1931; IMSLP typesetting, PDF/Sibelius,
+> CC BY-NC): from the PDF, record bar by bar for the added bars which subject is in which voice, inverted or not, at
+> what pitch level, and the cadences; check against Kolneder's table (`docs/xiv/literature/completions.md`); do not
+> commit Tovey's file. (2) Riemann's (Augener; IMSLP MusicXML, CC BY): read it into notes with
+> `tools/xiv/entries.ts` and check its subject placement the same way. Derived facts go in
+> `data/xiv/completions/<name>.json`. (3) Verify the ten or so best-documented completions of the blog's catalogue
+> (who, when, where published, added bars, whether the main theme is a fourth subject) in
+> `docs/xiv/literature/completions.md`. Tovey's *Companion* itself (his arguments) is read when the owner supplies
+> the pages. Update STATUS, commit, push, reply briefly.
+
+(The original L1, Tovey alone, was: "Donald Francis Tovey, *A Companion to "The Art of Fugue"* (Oxford University
+Press, 1931), and his completion … what he argues from and how strong each argument is.")
 
 ### L2: Wolff and the autograph
 
@@ -92,17 +96,17 @@ chat with this account (29 November) and kept below.
 > list what the owner could supply (book scans) to settle it. Write `docs/xiv/literature/sources-wolff.md`, update
 > STATUS, commit, push, reply briefly with the main findings and what you could not read.
 
-### L3: the later literature and the completions
+### L3: the later literature
 
 > Project: completing Bach's Contrapunctus 14; read `docs/xiv/PLAN.md` and `docs/xiv/STATUS.md` first and follow
-> the method there. Task L3: everything after Tovey and Wolff that bears on completing the fugue, verified: among
+> the method there. Task L3 (narrowed by X2: the completions are L1'): the later literature after Tovey and Wolff
+> that bears on completing the fugue, verified: among
 > others Zoltán Göncz's articles (Studia Musicologica 1991; International Journal of Musicology 1996-98, to verify),
 > Anatoly Milka's book on the Art of Fugue (Routledge, 2016/2017, to verify), Daniel in the Bach-Jahrbuch (2018, to
 > verify), the Empirical Musicology Review exchange of 2023 on comparing completions (Paz et al., and the reply),
 > Matthew Dirst, *Bach's Art of Fugue and Musical Offering* (OUP 2023). `docs/wtc/LITERATURE-REVIEW.md` has rows
-> to start from. Then list the existing completions (by whom, when, published where, how long, whether built on the
-> quadruple combination), only those you can verify. Write `docs/xiv/literature/later.md` (tiered: read now /
-> consult / not relevant) and `docs/xiv/literature/completions.md`; end with the points on which the literature
+> to start from, and the blog's bibliography (`docs/xiv/literature/halfofthealphabet.md`). Write
+> `docs/xiv/literature/later.md` (tiered: read now / consult / not relevant); end with the points on which the literature
 > agrees and disagrees. Update STATUS, commit, push, reply with a short summary.
 
 ### F1: the fragment read

@@ -1,7 +1,8 @@
 # Contrapunctus 14: decisions
 
-X-numbered, apart from the game's D numbers. Newest last. Next: X2.
+X-numbered, apart from the game's D numbers. Newest last. Next: X3.
 
 | # | date | decision |
 |---|---|---|
 | X1 | 29 Nov 2026 | The plan and the division of labour, as `docs/xiv/PLAN.md` says: the sole aim for now is a musically good completion of Contrapunctus 14; the work lives on `claude/xiv-completion` in `docs/xiv/`, `data/xiv/`, `tools/xiv/` and never touches the game; most sessions run from the second (Pro) account (S0, L1-L3, F1, M1, C1), while this account keeps the judgement calls, the reviews (1r, 4r) and the integration; the accounts share only the repository and the owner relays; phases 5-6 are divided after 4r; the method is the fugue study's (knowledge first, every reference verified, Bach's practice the authority, the owner decides the rules, short sessions ending in STATUS). |
+| X2 | 29 Nov 2026 | L1 becomes **L1', the completions** (the owner, after the *Half of the Alphabet* report): Tovey's completion read from the IMSLP PDF, bar by bar for the added bars (subject, voice, inverted or not, pitch level, cadences), checked against Kolneder's table, without committing Tovey's file (CC BY-NC); Riemann's read into notes from the IMSLP MusicXML (CC BY) by a script in `tools/xiv/`; derived facts in `data/xiv/completions/<name>.json`; the blog's catalogue verified for the ten or so best-documented completions in `docs/xiv/literature/completions.md`. L3 is narrowed to the later literature. Phase 4 (C1) begins with a calibration on the fragment's own combinations and on Tovey's and Riemann's endings (`docs/xiv/COMBINE-DESIGN.md`, brought over from the first account's branch). |

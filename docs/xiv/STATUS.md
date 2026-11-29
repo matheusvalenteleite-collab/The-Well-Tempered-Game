@@ -6,11 +6,11 @@ next, what the owner must decide.
 | phase | what | done by | status |
 |---|---|---|---|
 | 0 | Setup: the branch, the files brought over, STATUS and DECISIONS | Pro (S0) | done (29 Nov 2026) |
-| 1 | The literature: Tovey; Wolff and the autograph; the later literature and the existing completions | Pro (L1, L2, L3) | under way: the blog read; L1 waiting for the owner (below) |
+| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' under way: the list verified; Tovey's and Riemann's files awaited (below) |
 | 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | not started |
 | 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | not started |
 | 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | not started |
-| 4 | The combination tested: the subjects against each other | Pro (C1), designed with this account's review | not started |
+| 4 | The combination tested: the subjects against each other | Pro (C1), designed with this account's review | design in (`COMBINE-DESIGN.md`); begins with the calibration (its section 4) |
 | 4r | Review: which combinations to build the ending on; the plan of the missing section | this account, with the owner | not started |
 | 5 | The means to write: a four-voice judge, cadences and harmony | to be divided after 4r | not started |
 | 6 | The completion: drafts, heard and judged | to be divided after 4r | not started |
@@ -27,12 +27,30 @@ next, what the owner must decide.
   verified as London: OUP / H. Milford, 1931 (LCCN 32016723); the Internet Archive copies are borrow-only and
   unread.
 
+- **L1' (29 Nov 2026, this account; X2):** `docs/xiv/literature/completions.md`: twelve completions checked at a
+  primary record (Riemann, Tovey, Busoni, Martin, Walcha, Göncz, Ghielmi, Korsyn, Moroney, Billeter, Frazier,
+  Jung), the rest listed as unverified. Göncz's own list settles his *IJM* dates as 1997 and 1998 (the blog is
+  wrong). `tools/xiv/entries.ts`: finds every statement of the four subjects in any text (rhythm-blind, templates
+  read from the fragment's and Contrapunctus 1's statements); calibrated on the fragment: all 44 reviewed
+  statements found, and two more the table lacks (bar 157 tenor, subject 1 from A; bar 218 bass, subject 3 on F),
+  **for F1 to settle**; `test/xiv-entries.test.ts`. PLAN: L1 replaced by L1', L3 narrowed to the later literature.
+  `docs/xiv/COMBINE-DESIGN.md` brought over from `claude/wtc-fugue-composition-1hbjfb`: phase 4 begins with its
+  calibration (section 4: the fragment's own combinations, then Tovey's and Riemann's endings).
+- **Blocked:** IMSLP serves files only after a human check (a captcha), which a session must not pass. The two
+  files are needed from the owner (below); then `data/xiv/completions/riemann.json` and `tovey.json`.
+
 ## Next
 
-L1 as the owner decides (question 1 below); otherwise any of L2, L3, F1, M1.
+1. When the files arrive: `node tools/xiv/entries.ts <riemann.mxl> 240` → `data/xiv/completions/riemann.json`,
+   checked against Kolneder's bars (241, 255, 261, 269, 279); Tovey's PDF read by eye for bars 240-317 →
+   `tovey.json`, checked against Kolneder's (240, 251, 263, 271, 280, 290, 306). Tovey's file is not committed.
+2. Otherwise any of L2, L3, F1 (with the two doubtful statements), M1.
 
 ## For the owner to decide
 
-1. Turn L1 into "the completions" (Tovey's and Riemann's from the IMSLP files, with the blog's catalogue)?
-2. Borrow Tovey's *Companion* from the Internet Archive and save the pages on the last fugue?
+1. **Download two files from IMSLP** (page "Die Kunst der Fuge, BWV 1080 (Bach, Johann Sebastian)", the
+   Contrapunctus 14 completions): Riemann's MusicXML `PMLP5843-fuga_4_soggetti_riemann.mxl` (#1026913) and
+   Tovey's PDF `PMLP05843-Bach_Contrapunctus_XIX_completed_Tovey_GOF.pdf` (#491623). Put them in your Google Drive
+   (the session can read it) or attach them in the chat.
+2. Borrow Tovey's *Companion* from the Internet Archive and save the pages on the last fugue and Appendix C?
 3. Write to the blog's author?
