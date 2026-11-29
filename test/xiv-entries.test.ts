@@ -1,6 +1,6 @@
 /**
  * XIV L1' (X2): the subject finder (tools/xiv/entries.ts) reproduces the reviewed table of the fragment's
- * statements (D707), and nothing beyond it. F1 (X5) added to the table the two statements it first found as
+ * statements (D707), and nothing beyond it. F1 (X8) added to the table the two statements it first found as
  * doubts (bar 157 tenor, subject 1; bar 218 bass, subject 3 on F) and two loose inversions of subject 3's head
  * (213 alto, 222 bass) that the finder's threshold misses, as it should: they keep only six notes.
  */

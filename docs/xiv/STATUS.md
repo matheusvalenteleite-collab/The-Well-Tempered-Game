@@ -6,9 +6,9 @@ next, what the owner must decide.
 | phase | what | done by | status |
 |---|---|---|---|
 | 0 | Setup: the branch, the files brought over, STATUS and DECISIONS | Pro (S0) | done (29 Nov 2026) |
-| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' done (Riemann read from the notes; Tovey second-hand, X4); L2, L3 not started |
+| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' done (Riemann read from the notes; Tovey second-hand, X4); L2 done (`literature/sources-wolff.md`); L3 done (`literature/later.md`) |
 | 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | not started |
-| 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | done (29 Nov 2026; `FRAGMENT.md`, `data/xiv/fragment.json`; X5) |
+| 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | done (29 Nov 2026; `FRAGMENT.md`, `data/xiv/fragment.json`; X8) |
 | 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | done (first account; `docs/xiv/MODELS.md`; its tool `tools/xiv/models.ts` runs on `claude/wtc-fugue-composition-1hbjfb`) |
 | 4 | The combination tested: the subjects against each other | Pro (C1), designed with this account's review | design in (`COMBINE-DESIGN.md`); begins with the calibration (its section 4) |
 | 4r | Review: which combinations to build the ending on; the plan of the missing section | this account, with the owner | not started |
@@ -55,6 +55,29 @@ next, what the owner must decide.
 
 - **X4:** Tovey dropped as too hard to source; known only from Kolneder's table. L1' closed.
 
+- **L2 (29 Nov 2026):** `docs/xiv/literature/sources-wolff.md`. Read in full: Wolff's 1975 article (*Current
+  Musicology* 19, open), Moroney's Henle critical report, Milka (BJ 2014), Daniel (BJ 2018), Büsing (BJ 2015).
+  The autograph is P 200, Beilage 3: five leaves, two staves, broken off at bar 239 on leaf 5 (c. 1749 per Henle).
+  The 1751 print ends at bar 233 and is not a primary source. Wolff argues fragment x and a quadruple fugue, and
+  no length. Butler gives at most about 40 missing bars (via Moroney), Milka about 90. Not read: Wolff 1991 and
+  his biographies, NBA VIII/2 KB, Kobayashi 1988, Butler 2008; Bach Digital was down.
+  The owner: "do the best", no further texts: X5 (start after bar 239), X6 (length 40-90 bars, weight on the
+  shorter end), X7 (fragment x a hypothesis about the sources only).
+
+- **L3 (29 Nov 2026):** `docs/xiv/literature/later.md`. Read at the source: the 1754 Obituary (Mizler's print,
+  p. 168: "in allen **4** Stimmen", which settles L2's open point); Büsing BJ 2015 and 2016; Daniel BJ 2016 and
+  2018; MacKnight (*Diapason* 2022); Milka BJ 2014; Brückner 2016. Not read: Wilson 2014 (paywalled), Butler 2008,
+  Bergel 1985, Corten 1988 (Hughes's "Corten 1998" not found), Büsing 2023 (unverified). Findings:
+  - **The case against the main theme** rests on likeness to subject 1, drama, and one testable claim: the main
+    theme cannot stand in the bass (Büsing, Hughes). Daniel says it can, with subject 1 at the twelfth; Büsing
+    replies that Bach never does that. **For C1 to test.**
+  - **The Obituary** is read four ways; the "sections" reading is Eggebrecht's (1984) before Bergel's. Daniel argues
+    a four-subject mirror fugue is unworkable in Bach's style.
+  - **The length:** Butler 1983 (p. 55, verbatim via MacKnight) about 40; Hughes 47; MacKnight 49 (numerology);
+    Milka about 90; Daniel 350+ in all. The fork is whether the main theme gets a solo exposition. MacKnight's
+    charge that Butler miscounted is wrong.
+
+
 - **F1 (29 Nov 2026):** `docs/xiv/FRAGMENT.md`, `data/xiv/fragment.json` (written by `tools/xiv/fragment.ts`);
   `tools/xiv/bars.ts` prints any bars as text. Sections (I 1-114, II 114-193, III 193-233, then the combination from
   233), 22 cadences, the key plan, the episodes (from 141 nearly all on S2's tail), the texture, every combination.
@@ -63,14 +86,15 @@ next, what the owner must decide.
   quarters, its head); read from all nine statements, **subject 2 runs from 114:2 to its arrival at 120:1, 23
   quarters plus its last note (42 notes, about six bars)**. So `MODELS.md`'s row for the fragment is wrong on this
   point (it also undercounts 1+2: five times, 147, 156, 167, 180, 233).
-- **X5, the doubtful statements:** `data/touch/aof-entries.txt` corrected **where sure**: 157 T (S1), 218 B (S3 on F),
+- **X8, the doubtful statements:** `data/touch/aof-entries.txt` corrected **where sure**: 157 T (S1), 218 B (S3 on F),
   213 A and 222 B (S3's head inverted) added; 98 S (S1 inverted) probable only, not added. 48 statements now; the
   game's `pieces.json` rebuilt from the table and the D707 test's counts updated (the game shows the four as
   entries; nothing audible changes). `npm test` and `tsc` pass.
 
 ## Next
 
-Any of L2, L3, then C1 (F1's finding: the triple combination exists once, S2-S3-S1 top to bottom; the untried placements, S3 above S2 and S1 above S3, come first): its calibration (design section 4)
+C1 (F1's finding: the triple combination exists once, S2-S3-S1 top to bottom; the untried placements, S3 above
+S2 and S1 above S3, come first, with L3's bass test): its calibration (design section 4)
 on the fragment's own combinations and Riemann's ending (`data/xiv/completions/riemann.json`; the MusicXML is on
 the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
 
@@ -79,6 +103,11 @@ the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
 1. Write to the blog's author?
 2. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
    missing section, or the literature's proportion arguments?
-3. (F1) Give subject 2 its full length in the game's table (`len=` on the 114 line)? It changes what the game shows
+3. (L3) Give C1 the bass test as a prediction, with subject 1 at the octave and at the twelfth; keep the main theme
+   as the working fourth subject until then (X3 after C1)?
+4. (L3) No full mirror section (Daniel 2018): invert only as the fragment does?
+5. (L3, for 1r) A solo exposition of the main theme, or not? (It decides between about 40-60 and about 90+ bars
+   inside X6.)
+6. (F1) Give subject 2 its full length in the game's table (`len=` on the 114 line)? It changes what the game shows
    for its nine statements; not done.
-4. (F1) The bar-98 soprano stays out of the table as probable only: agree?
+7. (F1) The bar-98 soprano stays out of the table as probable only: agree?

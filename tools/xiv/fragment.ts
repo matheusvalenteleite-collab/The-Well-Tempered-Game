@@ -1,6 +1,6 @@
 /**
  * XIV F1: writes data/xiv/fragment.json from the reviewed statements (data/touch/pieces.json, `bwv1080-14`, D707 as
- * corrected by X5) and the reading in docs/xiv/FRAGMENT.md (sections and cadences, typed from that reading).
+ * corrected by X8) and the reading in docs/xiv/FRAGMENT.md (sections and cadences, typed from that reading).
  * Statement spans: S1 and S3 as placed, S3 with its last note; S2 its full length, 24 quarters from its first note
  * (F1: 23 quarters to its arrival, plus that note), not the game's 7½. Usage: node tools/xiv/fragment.ts
  */
@@ -43,7 +43,7 @@ const cadences = [
   [233, "d", "half", "Phrygian bass Bb-A; texture to one voice"], [239, "d", "perfect", "the three subjects end together"],
 ].map(([bar, key, kind, note]) => ({ bar, key, kind, ...(note ? { note } : {}) }));
 const out = {
-  source: "data/touch/pieces.json bwv1080-14 (Mutopia MIDI), statements per data/touch/aof-entries.txt (D707, X5); reading: docs/xiv/FRAGMENT.md",
+  source: "data/touch/pieces.json bwv1080-14 (Mutopia MIDI), statements per data/touch/aof-entries.txt (D707, X8); reading: docs/xiv/FRAGMENT.md",
   subject2_length: { first: "114:2", arrival: "120:1", quarters: 23, notes: 42, note: "plus its last note; the game's data has 7.5 quarters (the head)" },
   sections,
   cadences,

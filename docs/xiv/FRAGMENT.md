@@ -34,7 +34,7 @@ every seven bars (114, 121, 128, 135), which leaves a one-bar link after a six-b
 quaver line (114:2-117:2), then two syncopated long notes (A4 at 117:3, B♭4 at 118:3, each 2½ beats), then a
 descending quaver run back to the start (119-120).
 
-## The doubtful statements, settled (X5)
+## The doubtful statements, settled (X8)
 
 | place | verdict | reason | in the table |
 |---|---|---|---|
