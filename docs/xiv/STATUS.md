@@ -10,7 +10,7 @@ next, what the owner must decide.
 | 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | done (29 Nov 2026; `REVIEW-1.md`; X9-X14) |
 | 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | done (29 Nov 2026; `FRAGMENT.md`, `data/xiv/fragment.json`; X8) |
 | 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | done (first account; `docs/xiv/MODELS.md`; its tool `tools/xiv/models.ts` runs on `claude/wtc-fugue-composition-1hbjfb`) |
-| 4 | The combination tested: the subjects against each other | Pro (C1), designed with this account's review | design in (`COMBINE-DESIGN.md`); begins with the calibration (its section 4) |
+| 4 | The combination tested: the subjects against each other | Pro (C1), designed with this account's review | C1 done (29 Nov 2026; `COMBINATIONS.md`, `tools/xiv/combine.ts`, `data/xiv/combinations.json`) |
 | 4r | Review: which combinations to build the ending on; the plan of the missing section | this account, with the owner | not started |
 | 5 | The means to write: a four-voice judge, cadences and harmony | to be divided after 4r | not started |
 | 6 | The completion: drafts, heard and judged | to be divided after 4r | not started |
@@ -105,7 +105,17 @@ next, what the owner must decide.
   bass (p. 235, S3's fifth note altered, the voices not all together). Unknown until the source is read: key,
   pitches, octaves, entry offsets, the exact syncopated rhythm, his other arrangements.
 
+- **C1 (29 Nov 2026):** the combination test built and calibrated (the fragment's five combinations pass clean;
+  Riemann's pass). Findings: the main theme fits Bach's triple (12x better than a control), best in its 14-note
+  form, best of all **in the bass** (against Büsing and Hughes); S3 above S2 works; S1 above S3 only at the twelfth;
+  Hughes's "only two layerings" refuted. See `COMBINATIONS.md`. Not run in this session: `tsc` and `npm test`
+  (the container had no node_modules); `node --test test/xiv-combine.test.ts` passes.
+
 ## Next
+
+**C1 follow-up:** run `npx tsc --noEmit -p .` and `npm test` with dependencies installed; a listening page of the
+top combinations; then **4r** (which combinations, the plan, X3 settled).
+
 
 **C0, to finish:** the owner puts the IMSLP PDF on the Drive (below); a short session fills the "to_check" fields
 of `data/xiv/nottebohm.json`. Then **C1** built to

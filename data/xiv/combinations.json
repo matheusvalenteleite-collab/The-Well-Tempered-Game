@@ -1,0 +1,4996 @@
+{
+ "note": "XIV C1 (docs/xiv/COMBINATIONS.md), written by tools/xiv/combine.ts. Tiers: fails (an error of the judge, after Bach's licences D132 and the calibration's four-voice rules); passes (licences only); clean (no licence); clean, no 6/4 (and no unprepared fourth over the lowest line on a strong beat). Counts are voicings: each octave placement (so each voice order) counted. Onsets in quarters from S1's; the bach-placed lists also as bars, S1 at 234:3. k: octaves from the form as read.",
+ "summary": {
+  "pairs": {
+   "S1+S2": {
+    "judged": 3709,
+    "passes": 3228,
+    "clean": 1646,
+    "cleanNo64": 1646,
+    "byOrder": {
+     "S2-S1": {
+      "judged": 1773,
+      "passes": 1518,
+      "clean": 829,
+      "cleanNo64": 829
+     },
+     "S1-S2": {
+      "judged": 1936,
+      "passes": 1710,
+      "clean": 817,
+      "cleanNo64": 817
+     }
+    }
+   },
+   "S1+S3": {
+    "judged": 1556,
+    "passes": 1070,
+    "clean": 469,
+    "cleanNo64": 469,
+    "byOrder": {
+     "S3-S1": {
+      "judged": 790,
+      "passes": 556,
+      "clean": 257,
+      "cleanNo64": 257
+     },
+     "S1-S3": {
+      "judged": 766,
+      "passes": 514,
+      "clean": 212,
+      "cleanNo64": 212
+     }
+    }
+   },
+   "S2+S3": {
+    "judged": 945,
+    "passes": 603,
+    "clean": 302,
+    "cleanNo64": 302,
+    "byOrder": {
+     "S3-S2": {
+      "judged": 489,
+      "passes": 325,
+      "clean": 167,
+      "cleanNo64": 167
+     },
+     "S2-S3": {
+      "judged": 456,
+      "passes": 278,
+      "clean": 135,
+      "cleanNo64": 135
+     }
+    }
+   },
+   "S1+S4": {
+    "judged": 4926,
+    "passes": 3514,
+    "clean": 1620,
+    "cleanNo64": 1620,
+    "byOrder": {
+     "S1-S4": {
+      "judged": 2610,
+      "passes": 1926,
+      "clean": 818,
+      "cleanNo64": 818
+     },
+     "S4-S1": {
+      "judged": 2316,
+      "passes": 1588,
+      "clean": 802,
+      "cleanNo64": 802
+     }
+    }
+   },
+   "S2+S4": {
+    "judged": 2888,
+    "passes": 1807,
+    "clean": 914,
+    "cleanNo64": 914,
+    "byOrder": {
+     "S4-S2": {
+      "judged": 1371,
+      "passes": 876,
+      "clean": 511,
+      "cleanNo64": 511
+     },
+     "S2-S4": {
+      "judged": 1517,
+      "passes": 931,
+      "clean": 403,
+      "cleanNo64": 403
+     }
+    }
+   },
+   "S3+S4": {
+    "judged": 1113,
+    "passes": 645,
+    "clean": 363,
+    "cleanNo64": 363,
+    "byOrder": {
+     "S3-S4": {
+      "judged": 606,
+      "passes": 356,
+      "clean": 214,
+      "cleanNo64": 214
+     },
+     "S4-S3": {
+      "judged": 507,
+      "passes": 289,
+      "clean": 149,
+      "cleanNo64": 149
+     }
+    }
+   }
+  },
+  "triple": {
+   "free": {
+    "judged": 31829,
+    "passes": 31829,
+    "clean": 4539,
+    "cleanNo64": 2057,
+    "note": "pairs without errors only",
+    "byOrder": {
+     "S1-S2-S3": {
+      "judged": 5597,
+      "passes": 5597,
+      "clean": 844,
+      "cleanNo64": 441
+     },
+     "S3-S1-S2": {
+      "judged": 6004,
+      "passes": 6004,
+      "clean": 903,
+      "cleanNo64": 434
+     },
+     "S1-S3-S2": {
+      "judged": 5938,
+      "passes": 5938,
+      "clean": 862,
+      "cleanNo64": 413
+     },
+     "S2-S1-S3": {
+      "judged": 4222,
+      "passes": 4222,
+      "clean": 502,
+      "cleanNo64": 275
+     },
+     "S3-S2-S1": {
+      "judged": 5841,
+      "passes": 5841,
+      "clean": 777,
+      "cleanNo64": 269
+     },
+     "S2-S3-S1": {
+      "judged": 4227,
+      "passes": 4227,
+      "clean": 651,
+      "cleanNo64": 225
+     }
+    }
+   },
+   "atBach": {
+    "judged": 105,
+    "passes": 105,
+    "clean": 40,
+    "cleanNo64": 25,
+    "byOrder": {
+     "S2-S3-S1 (S1 octave)": {
+      "judged": 13,
+      "passes": 13,
+      "clean": 13,
+      "cleanNo64": 13
+     },
+     "S3-S2-S1 (S1 octave)": {
+      "judged": 6,
+      "passes": 6,
+      "clean": 6,
+      "cleanNo64": 6
+     },
+     "S2-S1-S3 (S1 twelfth)": {
+      "judged": 12,
+      "passes": 12,
+      "clean": 4,
+      "cleanNo64": 4
+     },
+     "S1-S2-S3 (S1 twelfth)": {
+      "judged": 4,
+      "passes": 4,
+      "clean": 2,
+      "cleanNo64": 2
+     },
+     "S3-S1-S2 (S1 octave)": {
+      "judged": 16,
+      "passes": 16,
+      "clean": 6,
+      "cleanNo64": 0
+     },
+     "S1-S3-S2 (S1 octave)": {
+      "judged": 12,
+      "passes": 12,
+      "clean": 4,
+      "cleanNo64": 0
+     },
+     "S1-S3-S2 (S1 twelfth)": {
+      "judged": 8,
+      "passes": 8,
+      "clean": 4,
+      "cleanNo64": 0
+     },
+     "S3-S1-S2 (S1 twelfth)": {
+      "judged": 2,
+      "passes": 2,
+      "clean": 1,
+      "cleanNo64": 0
+     },
+     "S1-S2-S3 (S1 octave)": {
+      "judged": 12,
+      "passes": 12,
+      "clean": 0,
+      "cleanNo64": 0
+     },
+     "S2-S1-S3 (S1 octave)": {
+      "judged": 8,
+      "passes": 8,
+      "clean": 0,
+      "cleanNo64": 0
+     },
+     "S2-S3-S1 (S1 twelfth)": {
+      "judged": 8,
+      "passes": 8,
+      "clean": 0,
+      "cleanNo64": 0
+     },
+     "S3-S2-S1 (S1 twelfth)": {
+      "judged": 4,
+      "passes": 4,
+      "clean": 0,
+      "cleanNo64": 0
+     }
+    }
+   },
+   "untried": {
+    "s3AboveS2": {
+     "free": {
+      "judged": 17783,
+      "passes": 17783,
+      "clean": 2542,
+      "cleanNo64": 1116
+     },
+     "atBach": {
+      "judged": 48,
+      "passes": 48,
+      "clean": 21,
+      "cleanNo64": 6
+     }
+    },
+    "s1AboveS3": {
+     "free": {
+      "judged": 15757,
+      "passes": 15757,
+      "clean": 2208,
+      "cleanNo64": 1129
+     },
+     "atBach": {
+      "judged": 56,
+      "passes": 56,
+      "clean": 14,
+      "cleanNo64": 6
+     }
+    }
+   }
+  },
+  "four": {
+   "judged": 6533,
+   "passes": 6533,
+   "clean": 6533,
+   "cleanNo64": 1600,
+   "note": "pairs clean only",
+   "orders": 24,
+   "byOrder": {
+    "S3-S1-S2-S4": {
+     "judged": 404,
+     "passes": 404,
+     "clean": 404,
+     "cleanNo64": 189
+    },
+    "S1-S2-S3-S4": {
+     "judged": 426,
+     "passes": 426,
+     "clean": 426,
+     "cleanNo64": 187
+    },
+    "S1-S3-S2-S4": {
+     "judged": 299,
+     "passes": 299,
+     "clean": 299,
+     "cleanNo64": 157
+    },
+    "S2-S3-S1-S4": {
+     "judged": 353,
+     "passes": 353,
+     "clean": 353,
+     "cleanNo64": 118
+    },
+    "S3-S4-S1-S2": {
+     "judged": 406,
+     "passes": 406,
+     "clean": 406,
+     "cleanNo64": 102
+    },
+    "S3-S2-S1-S4": {
+     "judged": 296,
+     "passes": 296,
+     "clean": 296,
+     "cleanNo64": 96
+    },
+    "S2-S1-S3-S4": {
+     "judged": 207,
+     "passes": 207,
+     "clean": 207,
+     "cleanNo64": 96
+    },
+    "S3-S1-S4-S2": {
+     "judged": 446,
+     "passes": 446,
+     "clean": 446,
+     "cleanNo64": 87
+    },
+    "S1-S3-S4-S2": {
+     "judged": 375,
+     "passes": 375,
+     "clean": 375,
+     "cleanNo64": 81
+    },
+    "S3-S4-S2-S1": {
+     "judged": 428,
+     "passes": 428,
+     "clean": 428,
+     "cleanNo64": 74
+    },
+    "S2-S3-S4-S1": {
+     "judged": 379,
+     "passes": 379,
+     "clean": 379,
+     "cleanNo64": 59
+    },
+    "S1-S4-S2-S3": {
+     "judged": 264,
+     "passes": 264,
+     "clean": 264,
+     "cleanNo64": 54
+    },
+    "S3-S2-S4-S1": {
+     "judged": 407,
+     "passes": 407,
+     "clean": 407,
+     "cleanNo64": 46
+    },
+    "S2-S4-S3-S1": {
+     "judged": 214,
+     "passes": 214,
+     "clean": 214,
+     "cleanNo64": 30
+    },
+    "S4-S3-S2-S1": {
+     "judged": 168,
+     "passes": 168,
+     "clean": 168,
+     "cleanNo64": 30
+    },
+    "S1-S4-S3-S2": {
+     "judged": 200,
+     "passes": 200,
+     "clean": 200,
+     "cleanNo64": 29
+    },
+    "S4-S1-S2-S3": {
+     "judged": 197,
+     "passes": 197,
+     "clean": 197,
+     "cleanNo64": 29
+    },
+    "S4-S2-S1-S3": {
+     "judged": 156,
+     "passes": 156,
+     "clean": 156,
+     "cleanNo64": 29
+    },
+    "S4-S3-S1-S2": {
+     "judged": 138,
+     "passes": 138,
+     "clean": 138,
+     "cleanNo64": 28
+    },
+    "S4-S2-S3-S1": {
+     "judged": 185,
+     "passes": 185,
+     "clean": 185,
+     "cleanNo64": 26
+    },
+    "S1-S2-S4-S3": {
+     "judged": 229,
+     "passes": 229,
+     "clean": 229,
+     "cleanNo64": 19
+    },
+    "S4-S1-S3-S2": {
+     "judged": 110,
+     "passes": 110,
+     "clean": 110,
+     "cleanNo64": 17
+    },
+    "S2-S4-S1-S3": {
+     "judged": 116,
+     "passes": 116,
+     "clean": 116,
+     "cleanNo64": 12
+    },
+    "S2-S1-S4-S3": {
+     "judged": 130,
+     "passes": 130,
+     "clean": 130,
+     "cleanNo64": 5
+    }
+   },
+   "byTheme": {
+    "M14": {
+     "judged": 5777,
+     "passes": 5777,
+     "clean": 5777,
+     "cleanNo64": 1336
+    },
+    "M12": {
+     "judged": 579,
+     "passes": 579,
+     "clean": 579,
+     "cleanNo64": 216
+    },
+    "M12syn": {
+     "judged": 177,
+     "passes": 177,
+     "clean": 177,
+     "cleanNo64": 48
+    }
+   }
+  },
+  "bachTriplePlusTheme": {
+   "judged": 4640,
+   "passes": 1553,
+   "clean": 244,
+   "cleanNo64": 21,
+   "byTheme": {
+    "M14": {
+     "judged": 1472,
+     "passes": 683,
+     "clean": 170,
+     "cleanNo64": 21
+    },
+    "M12": {
+     "judged": 1584,
+     "passes": 421,
+     "clean": 41,
+     "cleanNo64": 0
+    },
+    "M12syn": {
+     "judged": 1584,
+     "passes": 449,
+     "clean": 33,
+     "cleanNo64": 0
+    }
+   },
+   "byOrder": {
+    "S3-S1-S2-S4": {
+     "judged": 308,
+     "passes": 99,
+     "clean": 9,
+     "cleanNo64": 6
+    },
+    "S2-S3-S1-S4": {
+     "judged": 292,
+     "passes": 111,
+     "clean": 35,
+     "cleanNo64": 4
+    },
+    "S1-S3-S2-S4": {
+     "judged": 220,
+     "passes": 83,
+     "clean": 12,
+     "cleanNo64": 4
+    },
+    "S2-S1-S3-S4": {
+     "judged": 292,
+     "passes": 100,
+     "clean": 21,
+     "cleanNo64": 2
+    },
+    "S1-S2-S3-S4": {
+     "judged": 176,
+     "passes": 66,
+     "clean": 9,
+     "cleanNo64": 2
+    },
+    "S1-S4-S2-S3": {
+     "judged": 168,
+     "passes": 38,
+     "clean": 2,
+     "cleanNo64": 2
+    },
+    "S1-S2-S4-S3": {
+     "judged": 192,
+     "passes": 78,
+     "clean": 4,
+     "cleanNo64": 1
+    },
+    "S2-S3-S4-S1": {
+     "judged": 288,
+     "passes": 93,
+     "clean": 24,
+     "cleanNo64": 0
+    },
+    "S2-S4-S3-S1": {
+     "judged": 192,
+     "passes": 61,
+     "clean": 22,
+     "cleanNo64": 0
+    },
+    "S4-S3-S2-S1": {
+     "judged": 96,
+     "passes": 40,
+     "clean": 14,
+     "cleanNo64": 0
+    },
+    "S3-S2-S4-S1": {
+     "judged": 132,
+     "passes": 50,
+     "clean": 12,
+     "cleanNo64": 0
+    },
+    "S3-S2-S1-S4": {
+     "judged": 124,
+     "passes": 49,
+     "clean": 12,
+     "cleanNo64": 0
+    },
+    "S4-S1-S3-S2": {
+     "judged": 192,
+     "passes": 64,
+     "clean": 8,
+     "cleanNo64": 0
+    },
+    "S1-S4-S3-S2": {
+     "judged": 180,
+     "passes": 63,
+     "clean": 8,
+     "cleanNo64": 0
+    },
+    "S1-S3-S4-S2": {
+     "judged": 192,
+     "passes": 59,
+     "clean": 8,
+     "cleanNo64": 0
+    },
+    "S4-S2-S3-S1": {
+     "judged": 96,
+     "passes": 29,
+     "clean": 8,
+     "cleanNo64": 0
+    },
+    "S3-S4-S2-S1": {
+     "judged": 120,
+     "passes": 25,
+     "clean": 8,
+     "cleanNo64": 0
+    },
+    "S3-S1-S4-S2": {
+     "judged": 216,
+     "passes": 66,
+     "clean": 7,
+     "cleanNo64": 0
+    },
+    "S3-S4-S1-S2": {
+     "judged": 168,
+     "passes": 44,
+     "clean": 7,
+     "cleanNo64": 0
+    },
+    "S4-S3-S1-S2": {
+     "judged": 120,
+     "passes": 47,
+     "clean": 6,
+     "cleanNo64": 0
+    },
+    "S2-S1-S4-S3": {
+     "judged": 264,
+     "passes": 97,
+     "clean": 4,
+     "cleanNo64": 0
+    },
+    "S4-S1-S2-S3": {
+     "judged": 240,
+     "passes": 84,
+     "clean": 2,
+     "cleanNo64": 0
+    },
+    "S2-S4-S1-S3": {
+     "judged": 252,
+     "passes": 70,
+     "clean": 1,
+     "cleanNo64": 0
+    },
+    "S4-S2-S1-S3": {
+     "judged": 120,
+     "passes": 37,
+     "clean": 1,
+     "cleanNo64": 0
+    }
+   },
+   "byS1Level": {
+    "octave": {
+     "judged": 2960,
+     "passes": 960,
+     "clean": 169,
+     "cleanNo64": 14
+    },
+    "twelfth": {
+     "judged": 1680,
+     "passes": 593,
+     "clean": 75,
+     "cleanNo64": 7
+    }
+   },
+   "failures": {
+    "appoggiatura M9 (S3/S4)": 409,
+    "appoggiatura M2 (S3/S4)": 350,
+    "appoggiatura M9 (S1/S4)": 292,
+    "appoggiatura M2 (S1/S4)": 288,
+    "appoggiatura M7 (S3/S4)": 218,
+    "dissonance M7 (S3/S4)": 210,
+    "appoggiatura m9 (S3/S4)": 184,
+    "appoggiatura M16 (S3/S4)": 180,
+    "dissonance m9 (S3/S4)": 179,
+    "appoggiatura m2 (S3/S4)": 162,
+    "dissonance m2 (S3/S4)": 142,
+    "dissonance M7 (S1/S4)": 132
+   },
+   "nottebohmN1": {
+    "order": "S2-S4-S3-S1 (top to bottom), S1 at Bach's level",
+    "byTheme": {
+     "M14": {
+      "judged": 48,
+      "passes": 22,
+      "clean": 18,
+      "cleanNo64": 0
+     },
+     "M12syn": {
+      "judged": 48,
+      "passes": 12,
+      "clean": 2,
+      "cleanNo64": 0
+     },
+     "M12": {
+      "judged": 48,
+      "passes": 12,
+      "clean": 2,
+      "cleanNo64": 0
+     }
+    },
+    "failuresM12": {
+     "appoggiatura M9 (S3/S4)": 8,
+     "appoggiatura A1 (S3/S4)": 6,
+     "appoggiatura M2 (S3/S4)": 6,
+     "appoggiatura M9 (S1/S4)": 5,
+     "appoggiatura M16 (S1/S4)": 5,
+     "appoggiatura M7 (S3/S4)": 4,
+     "dissonance M7 (S3/S4)": 4,
+     "unresolved A8 (S1/S4)": 3,
+     "appoggiatura A8 (S3/S4)": 2,
+     "unresolved d8 (S3/S4)": 2,
+     "dissonance d8 (S3/S4)": 2,
+     "dissonance m9 (S3/S4)": 2
+    },
+    "parallelsS2S4": {
+     "M14: no parallels S2-S4": {
+      "judged": 44,
+      "passes": 20,
+      "clean": 18,
+      "cleanNo64": 0
+     },
+     "M12syn: no parallels S2-S4": {
+      "judged": 36,
+      "passes": 12,
+      "clean": 2,
+      "cleanNo64": 0
+     },
+     "M12: no parallels S2-S4": {
+      "judged": 34,
+      "passes": 10,
+      "clean": 2,
+      "cleanNo64": 0
+     },
+     "M12: fifths/octaves S2-S4": {
+      "judged": 14,
+      "passes": 2,
+      "clean": 0,
+      "cleanNo64": 0
+     },
+     "M14: fifths/octaves S2-S4": {
+      "judged": 4,
+      "passes": 2,
+      "clean": 0,
+      "cleanNo64": 0
+     },
+     "M12syn: fifths/octaves S2-S4": {
+      "judged": 12,
+      "passes": 0,
+      "clean": 0,
+      "cleanNo64": 0
+     }
+    }
+   },
+   "hughes": {
+    "s2AboveS4": {
+     "judged": 2732,
+     "passes": 957,
+     "clean": 165,
+     "cleanNo64": 19
+    },
+    "s4AboveS2": {
+     "judged": 1908,
+     "passes": 596,
+     "clean": 79,
+     "cleanNo64": 2
+    },
+    "parallelsS2S4": {
+     "s2Above": 600,
+     "s4Above": 506
+    },
+    "s4InBass": {
+     "judged": 1412,
+     "passes": 508,
+     "clean": 98,
+     "cleanNo64": 18
+    },
+    "s4NotInBass": {
+     "judged": 3228,
+     "passes": 1045,
+     "clean": 146,
+     "cleanNo64": 3
+    },
+    "s1Twelfth": {
+     "S1 not in the bass": {
+      "judged": 1344,
+      "passes": 479,
+      "clean": 75,
+      "cleanNo64": 7
+     },
+     "S1 in the bass": {
+      "judged": 336,
+      "passes": 114,
+      "clean": 0,
+      "cleanNo64": 0
+     }
+    },
+    "layerings": {
+     "S2-S4-S3-S1, M14, S1 octave": {
+      "judged": 48,
+      "passes": 22,
+      "clean": 18,
+      "cleanNo64": 0
+     },
+     "S2-S3-S4-S1, M14, S1 octave": {
+      "judged": 56,
+      "passes": 25,
+      "clean": 16,
+      "cleanNo64": 0
+     },
+     "S2-S3-S4-S1, M12syn, S1 octave": {
+      "judged": 56,
+      "passes": 16,
+      "clean": 4,
+      "cleanNo64": 0
+     },
+     "S2-S3-S4-S1, M12, S1 octave": {
+      "judged": 56,
+      "passes": 10,
+      "clean": 4,
+      "cleanNo64": 0
+     },
+     "S2-S4-S3-S1, M12syn, S1 octave": {
+      "judged": 48,
+      "passes": 12,
+      "clean": 2,
+      "cleanNo64": 0
+     },
+     "S2-S4-S3-S1, M12, S1 octave": {
+      "judged": 48,
+      "passes": 12,
+      "clean": 2,
+      "cleanNo64": 0
+     },
+     "S2-S3-S4-S1, M14, S1 twelfth": {
+      "judged": 40,
+      "passes": 18,
+      "clean": 0,
+      "cleanNo64": 0
+     },
+     "S2-S3-S4-S1, M12syn, S1 twelfth": {
+      "judged": 40,
+      "passes": 12,
+      "clean": 0,
+      "cleanNo64": 0
+     },
+     "S2-S3-S4-S1, M12, S1 twelfth": {
+      "judged": 40,
+      "passes": 12,
+      "clean": 0,
+      "cleanNo64": 0
+     },
+     "S2-S4-S3-S1, M14, S1 twelfth": {
+      "judged": 16,
+      "passes": 7,
+      "clean": 0,
+      "cleanNo64": 0
+     },
+     "S2-S4-S3-S1, M12syn, S1 twelfth": {
+      "judged": 16,
+      "passes": 4,
+      "clean": 0,
+      "cleanNo64": 0
+     },
+     "S2-S4-S3-S1, M12, S1 twelfth": {
+      "judged": 16,
+      "passes": 4,
+      "clean": 0,
+      "cleanNo64": 0
+     }
+    }
+   },
+   "bassTest": {
+    "S1 octave, M14": {
+     "judged": 252,
+     "passes": 127,
+     "clean": 44,
+     "cleanNo64": 14
+    },
+    "S1 twelfth, M14": {
+     "judged": 144,
+     "passes": 72,
+     "clean": 18,
+     "cleanNo64": 4
+    },
+    "S1 twelfth, M12": {
+     "judged": 192,
+     "passes": 62,
+     "clean": 12,
+     "cleanNo64": 0
+    },
+    "S1 octave, M12syn": {
+     "judged": 316,
+     "passes": 99,
+     "clean": 10,
+     "cleanNo64": 0
+    },
+    "S1 octave, M12": {
+     "judged": 316,
+     "passes": 86,
+     "clean": 10,
+     "cleanNo64": 0
+    },
+    "S1 twelfth, M12syn": {
+     "judged": 192,
+     "passes": 62,
+     "clean": 4,
+     "cleanNo64": 0
+    }
+   },
+   "bassFourthsAt": {
+    "M12syn, 0 quarters after the theme's first note": 14,
+    "M12, 0 quarters after the theme's first note": 22,
+    "M14, 0 quarters after the theme's first note": 24,
+    "M14, 6 quarters after the theme's first note": 32,
+    "M12, 6 quarters after the theme's first note": 10,
+    "M14, 2 quarters after the theme's first note": 2,
+    "M14, 12 quarters after the theme's first note": 2,
+    "M12syn, 6 quarters after the theme's first note": 10,
+    "M12syn, 8 quarters after the theme's first note": 10,
+    "M12syn, 12 quarters after the theme's first note": 10
+   },
+   "control": {
+    "theme": {
+     "M14": {
+      "judged": 1472,
+      "passes": 683,
+      "clean": 170,
+      "cleanNo64": 21
+     },
+     "M12": {
+      "judged": 1584,
+      "passes": 421,
+      "clean": 41,
+      "cleanNo64": 0
+     }
+    },
+    "backwards": {
+     "RM12": {
+      "judged": 1584,
+      "passes": 956,
+      "clean": 14,
+      "cleanNo64": 1
+     },
+     "RM14": {
+      "judged": 1472,
+      "passes": 1189,
+      "clean": 6,
+      "cleanNo64": 0
+     }
+    }
+   }
+  }
+ },
+ "best": {
+  "bachTriplePlusTheme_perOrder": [
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 6,
+      "voice": "T"
+     }
+    ],
+    "order": "S1-S2-S4-S3",
+    "together": 13,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 11,
+    "faults": [],
+    "firstBeats": [
+     "6: C5 A4 A3 A2",
+     "8: C5 A4 E4 C3"
+    ],
+    "bars": [
+     "S1 real on A S 234:3 (+1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb B 235:3 (-1 oct)",
+     "M14 on A T 236:1"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on A",
+      "k": 1,
+      "on": 6,
+      "voice": "A"
+     }
+    ],
+    "order": "S1-S4-S2-S3",
+    "together": 13,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 11,
+    "faults": [],
+    "firstBeats": [
+     "6: C5 A4 A4 A2",
+     "8: E5 C5 A4 C3"
+    ],
+    "bars": [
+     "S1 real on A S 234:3 (+1 oct)",
+     "S2 on F T 233:2",
+     "S3 on Bb B 235:3 (-1 oct)",
+     "M14 on A A 236:1 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M14 on D",
+      "k": -1,
+      "on": 6,
+      "voice": "B"
+     }
+    ],
+    "order": "S1-S2-S3-S4",
+    "together": 13,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 11,
+    "faults": [],
+    "firstBeats": [
+     "6: C5 A4 A3 D2",
+     "8: C5 A4 C4 A2"
+    ],
+    "bars": [
+     "S1 real on A S 234:3 (+1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb T 235:3",
+     "M14 on D B 236:1 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "A"
+     },
+     {
+      "form": "M14 on D",
+      "k": -1,
+      "on": 6,
+      "voice": "B"
+     }
+    ],
+    "order": "S1-S3-S2-S4",
+    "together": 13,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 11,
+    "faults": [],
+    "firstBeats": [
+     "6: C5 A4 A4 D2",
+     "8: C5 C5 A4 A2"
+    ],
+    "bars": [
+     "S1 real on A S 234:3 (+1 oct)",
+     "S2 on F T 233:2",
+     "S3 on Bb A 235:3 (+1 oct)",
+     "M14 on D B 236:1 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on C",
+      "k": -1,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on D",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S3-S1-S2-S4",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 5,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: F4 D4 D4 D2",
+     "6: E4 E4 C4 A2"
+    ],
+    "bars": [
+     "S1 answer on A A 234:3",
+     "S2 on C T 233:2 (-1 oct)",
+     "S3 on F S 235:3",
+     "M14 on D B 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on C",
+      "k": 0,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on F",
+      "k": -1,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M14 on D",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S2-S1-S3-S4",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 5,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 D4 F3 D2",
+     "6: E5 C4 E3 A2"
+    ],
+    "bars": [
+     "S1 answer on A A 234:3",
+     "S2 on C S 233:2",
+     "S3 on F T 235:3 (-1 oct)",
+     "M14 on D B 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on C",
+      "k": 0,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 4,
+      "voice": "A"
+     },
+     {
+      "form": "M14 on D",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S2-S3-S1-S4",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 5,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 F4 D4 D2",
+     "6: E5 E4 C4 A2"
+    ],
+    "bars": [
+     "S1 answer on A T 234:3",
+     "S2 on C S 233:2",
+     "S3 on F A 235:3",
+     "M14 on D B 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on F",
+      "k": -1,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S1-S3-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 4,
+    "noChord": 1,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     10
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 E4 Bb3 G3",
+     "6: A5 C4 A3 A3"
+    ],
+    "bars": [
+     "S1 real on A A 234:3",
+     "S2 on F B 233:2 (-1 oct)",
+     "S3 on Bb T 235:3",
+     "M12syn on D S 235:3 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on F",
+      "k": -1,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 0,
+      "on": 4,
+      "voice": "A"
+     }
+    ],
+    "order": "S3-S4-S1-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 1,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     10
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: Bb4 E4 D4 G3",
+     "6: A4 A4 C4 A3"
+    ],
+    "bars": [
+     "S1 real on A T 234:3",
+     "S2 on F B 233:2 (-1 oct)",
+     "S3 on Bb S 235:3 (+1 oct)",
+     "M12syn on D A 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on F",
+      "k": -1,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "A"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S3-S1-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 4,
+    "noChord": 1,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     10
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 Bb4 E4 G3",
+     "6: A5 A4 C4 A3"
+    ],
+    "bars": [
+     "S1 real on A T 234:3",
+     "S2 on F B 233:2 (-1 oct)",
+     "S3 on Bb A 235:3 (+1 oct)",
+     "M12syn on D S 235:3 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": -1,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 0,
+      "on": 4,
+      "voice": "A"
+     }
+    ],
+    "order": "S1-S4-S3-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 1,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     10
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: E5 D4 Bb3 G3",
+     "6: C5 A4 A3 A3"
+    ],
+    "bars": [
+     "S1 real on A S 234:3 (+1 oct)",
+     "S2 on F B 233:2 (-1 oct)",
+     "S3 on Bb T 235:3",
+     "M12syn on D A 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": -1,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "A"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     }
+    ],
+    "order": "S1-S3-S4-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 1,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     10
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: E5 Bb4 D4 G3",
+     "6: C5 A4 A4 A3"
+    ],
+    "bars": [
+     "S1 real on A S 234:3 (+1 oct)",
+     "S2 on F B 233:2 (-1 oct)",
+     "S3 on Bb A 235:3 (+1 oct)",
+     "M12syn on D T 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on D",
+      "k": 2,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S2-S1-S3",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 2,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     8
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 G4 E4 Bb2",
+     "6: A5 A4 C4 A2"
+    ],
+    "bars": [
+     "S1 real on A T 234:3",
+     "S2 on F A 233:2",
+     "S3 on Bb B 235:3 (-1 oct)",
+     "M14 on D S 235:3 (+2 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M12 on D",
+      "k": -2,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S3-S2-S1-S4",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 2,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     4
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: Bb4 G4 E4 D2",
+     "6: A4 A4 C4 A2"
+    ],
+    "bars": [
+     "S1 real on A T 234:3",
+     "S2 on F A 233:2",
+     "S3 on Bb S 235:3 (+1 oct)",
+     "M12 on D B 235:3 (-2 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on F",
+      "k": 1,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on D",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     }
+    ],
+    "order": "S2-S1-S4-S3",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 2,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     8
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: G5 E4 D3 Bb2",
+     "6: A5 C4 A3 A2"
+    ],
+    "bars": [
+     "S1 real on A A 234:3",
+     "S2 on F S 233:2 (+1 oct)",
+     "S3 on Bb B 235:3 (-1 oct)",
+     "M14 on D T 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on F",
+      "k": 1,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on D",
+      "k": 1,
+      "on": 4,
+      "voice": "A"
+     }
+    ],
+    "order": "S2-S4-S1-S3",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 2,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     8
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: G5 E4 D4 Bb2",
+     "6: A5 A4 C4 A2"
+    ],
+    "bars": [
+     "S1 real on A T 234:3",
+     "S2 on F S 233:2 (+1 oct)",
+     "S3 on Bb B 235:3 (-1 oct)",
+     "M14 on D A 235:3 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on D",
+      "k": 2,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S1-S2-S3",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     8
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: E5 D5 G4 Bb2",
+     "6: A5 C5 A4 A2"
+    ],
+    "bars": [
+     "S1 real on A A 234:3 (+1 oct)",
+     "S2 on F T 233:2",
+     "S3 on Bb B 235:3 (-1 oct)",
+     "M14 on D S 235:3 (+2 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S2-S3-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 3,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     4
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 G4 Bb3 A2",
+     "6: A5 A4 A3 F2"
+    ],
+    "bars": [
+     "S1 on D B 234:3 (-1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb T 235:3",
+     "M12syn on D S 235:3 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M12syn on D",
+      "k": -1,
+      "on": 4,
+      "voice": "T"
+     }
+    ],
+    "order": "S3-S2-S4-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 3,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     4
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: Bb4 G4 D3 A2",
+     "6: A4 A4 A3 F2"
+    ],
+    "bars": [
+     "S1 on D B 234:3 (-1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb S 235:3 (+1 oct)",
+     "M12syn on D T 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "A"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S3-S2-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 3,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     4
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 Bb4 G4 A2",
+     "6: A5 A4 A4 F2"
+    ],
+    "bars": [
+     "S1 on D B 234:3 (-1 oct)",
+     "S2 on F T 233:2",
+     "S3 on Bb A 235:3 (+1 oct)",
+     "M12syn on D S 235:3 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 1,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "A"
+     },
+     {
+      "form": "M12syn on D",
+      "k": -1,
+      "on": 4,
+      "voice": "T"
+     }
+    ],
+    "order": "S2-S3-S4-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 3,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     4
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: G5 Bb3 D3 A2",
+     "6: A5 A3 A3 F2"
+    ],
+    "bars": [
+     "S1 on D B 234:3 (-1 oct)",
+     "S2 on F S 233:2 (+1 oct)",
+     "S3 on Bb A 235:3",
+     "M12syn on D T 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 1,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 0,
+      "on": 4,
+      "voice": "A"
+     }
+    ],
+    "order": "S2-S4-S3-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 3,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     4
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: G5 D4 Bb3 A2",
+     "6: A5 A4 A3 F2"
+    ],
+    "bars": [
+     "S1 on D B 234:3 (-1 oct)",
+     "S2 on F S 233:2 (+1 oct)",
+     "S3 on Bb T 235:3",
+     "M12syn on D A 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on C",
+      "k": -1,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on F",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on A",
+      "k": 1,
+      "on": 4,
+      "voice": "A"
+     }
+    ],
+    "order": "S3-S4-S2-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 3,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     14
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: F5 A4 D4 D3",
+     "6: E5 E5 E4 C3"
+    ],
+    "bars": [
+     "S1 answer on A B 234:3 (-1 oct)",
+     "S2 on C T 233:2 (-1 oct)",
+     "S3 on F S 235:3 (+1 oct)",
+     "M14 on A A 235:3 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on C",
+      "k": -2,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     }
+    ],
+    "order": "S3-S1-S4-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 3,
+    "bassFourths": 2,
+    "bassFourthsAt": [
+     10,
+     16
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: F4 D4 A3 D3",
+     "6: E4 E4 C4 E3"
+    ],
+    "bars": [
+     "S1 answer on A A 234:3",
+     "S2 on C B 233:2 (-2 oct)",
+     "S3 on F S 235:3",
+     "M14 on A T 235:3"
+    ]
+   }
+  ],
+  "bachTriplePlusTheme_perTheme": [
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 6,
+      "voice": "T"
+     }
+    ],
+    "order": "S1-S2-S4-S3",
+    "together": 13,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 11,
+    "faults": [],
+    "firstBeats": [
+     "6: C5 A4 A3 A2",
+     "8: C5 A4 E4 C3"
+    ],
+    "bars": [
+     "S1 real on A S 234:3 (+1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb B 235:3 (-1 oct)",
+     "M14 on A T 236:1"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on C",
+      "k": -1,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on D",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S3-S1-S2-S4",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 5,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: F4 D4 D4 D2",
+     "6: E4 E4 C4 A2"
+    ],
+    "bars": [
+     "S1 answer on A A 234:3",
+     "S2 on C T 233:2 (-1 oct)",
+     "S3 on F S 235:3",
+     "M14 on D B 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on F",
+      "k": -1,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S1-S3-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 4,
+    "noChord": 1,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     10
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 E4 Bb3 G3",
+     "6: A5 C4 A3 A3"
+    ],
+    "bars": [
+     "S1 real on A A 234:3",
+     "S2 on F B 233:2 (-1 oct)",
+     "S3 on Bb T 235:3",
+     "M12syn on D S 235:3 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on F",
+      "k": -1,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12 on D",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S1-S3-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 4,
+    "noChord": 2,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     10
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 E4 Bb3 G3",
+     "6: A5 C4 A3 A3"
+    ],
+    "bars": [
+     "S1 real on A A 234:3",
+     "S2 on F B 233:2 (-1 oct)",
+     "S3 on Bb T 235:3",
+     "M12 on D S 235:3 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S2-S3-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 3,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     4
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 G4 Bb3 A2",
+     "6: A5 A4 A3 F2"
+    ],
+    "bars": [
+     "S1 on D B 234:3 (-1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb T 235:3",
+     "M12syn on D S 235:3 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12 on D",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S2-S3-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 4,
+    "bassFourths": 2,
+    "bassFourthsAt": [
+     4,
+     14
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 G4 Bb3 A2",
+     "6: A5 A4 A3 F2"
+    ],
+    "bars": [
+     "S1 on D B 234:3 (-1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb T 235:3",
+     "M12 on D S 235:3 (+1 oct)"
+    ]
+   }
+  ],
+  "nottebohmN1": [
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 1,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12syn on D",
+      "k": 0,
+      "on": 4,
+      "voice": "A"
+     }
+    ],
+    "order": "S2-S4-S3-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 3,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     4
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: G5 D4 Bb3 A2",
+     "6: A5 A4 A3 F2"
+    ],
+    "bars": [
+     "S1 on D B 234:3 (-1 oct)",
+     "S2 on F S 233:2 (+1 oct)",
+     "S3 on Bb T 235:3",
+     "M12syn on D A 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on C",
+      "k": 0,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on F",
+      "k": -1,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 4,
+      "voice": "A"
+     }
+    ],
+    "order": "S2-S4-S3-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 3,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     14
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 A3 F3 D3",
+     "6: E5 E4 E3 C3"
+    ],
+    "bars": [
+     "S1 answer on A B 234:3 (-1 oct)",
+     "S2 on C S 233:2",
+     "S3 on F T 235:3 (-1 oct)",
+     "M14 on A A 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 1,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12 on D",
+      "k": 0,
+      "on": 4,
+      "voice": "A"
+     }
+    ],
+    "order": "S2-S4-S3-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 4,
+    "bassFourths": 2,
+    "bassFourthsAt": [
+     4,
+     14
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: G5 D4 Bb3 A2",
+     "6: A5 A4 A3 F2"
+    ],
+    "bars": [
+     "S1 on D B 234:3 (-1 oct)",
+     "S2 on F S 233:2 (+1 oct)",
+     "S3 on Bb T 235:3",
+     "M12 on D A 235:3"
+    ]
+   }
+  ],
+  "bassTest": [
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M14 on D",
+      "k": -1,
+      "on": 6,
+      "voice": "B"
+     }
+    ],
+    "order": "S1-S2-S3-S4",
+    "together": 13,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 11,
+    "faults": [],
+    "firstBeats": [
+     "6: C5 A4 A3 D2",
+     "8: C5 A4 C4 A2"
+    ],
+    "bars": [
+     "S1 real on A S 234:3 (+1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb T 235:3",
+     "M14 on D B 236:1 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on C",
+      "k": -1,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on D",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S3-S1-S2-S4",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 5,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: F4 D4 D4 D2",
+     "6: E4 E4 C4 A2"
+    ],
+    "bars": [
+     "S1 answer on A A 234:3",
+     "S2 on C T 233:2 (-1 oct)",
+     "S3 on F S 235:3",
+     "M14 on D B 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12syn on D",
+      "k": -2,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S1-S2-S3-S4",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     4
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: E5 G4 Bb3 D2",
+     "6: C5 A4 A3 A2"
+    ],
+    "bars": [
+     "S1 real on A S 234:3 (+1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb T 235:3",
+     "M12syn on D B 235:3 (-2 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M12 on D",
+      "k": -2,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S3-S2-S1-S4",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 2,
+    "noChord": 2,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     4
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: Bb4 G4 E4 D2",
+     "6: A4 A4 C4 A2"
+    ],
+    "bars": [
+     "S1 real on A T 234:3",
+     "S2 on F A 233:2",
+     "S3 on Bb S 235:3 (+1 oct)",
+     "M12 on D B 235:3 (-2 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M12 on D",
+      "k": -2,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S3-S2-S1-S4",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 4,
+    "bassFourths": 2,
+    "bassFourthsAt": [
+     4,
+     10
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: Bb4 G4 A3 D2",
+     "6: A4 A4 F3 A2"
+    ],
+    "bars": [
+     "S1 on D T 234:3",
+     "S2 on F A 233:2",
+     "S3 on Bb S 235:3 (+1 oct)",
+     "M12 on D B 235:3 (-2 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     },
+     {
+      "form": "M12syn on D",
+      "k": -2,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S3-S2-S1-S4",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 3,
+    "bassFourths": 4,
+    "bassFourthsAt": [
+     4,
+     10,
+     12,
+     16
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: Bb4 G4 A3 D2",
+     "6: A4 A4 F3 A2"
+    ],
+    "bars": [
+     "S1 on D T 234:3",
+     "S2 on F A 233:2",
+     "S3 on Bb S 235:3 (+1 oct)",
+     "M12syn on D B 235:3 (-2 oct)"
+    ]
+   }
+  ],
+  "tripleAtBach": [
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S2-S1-S3",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 0,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: G4 E4 Bb2",
+     "6: A4 C4 A2"
+    ],
+    "bars": [
+     "S1 real on A T 234:3",
+     "S2 on F A 233:2",
+     "S3 on Bb B 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S1-S2-S3",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 0,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: E5 G4 Bb2",
+     "6: C5 A4 A2"
+    ],
+    "bars": [
+     "S1 real on A S 234:3 (+1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb B 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on C",
+      "k": -1,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S3-S2-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: F4 D4 D3",
+     "6: E4 E4 C3"
+    ],
+    "bars": [
+     "S1 answer on A B 234:3 (-1 oct)",
+     "S2 on C T 233:2 (-1 oct)",
+     "S3 on F S 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on C",
+      "k": 0,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on F",
+      "k": -1,
+      "on": 4,
+      "voice": "T"
+     }
+    ],
+    "order": "S2-S3-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D5 F3 D3",
+     "6: E5 E3 C3"
+    ],
+    "bars": [
+     "S1 answer on A B 234:3 (-1 oct)",
+     "S2 on C S 233:2",
+     "S3 on F T 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on F",
+      "k": -1,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     }
+    ],
+    "order": "S1-S3-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 0,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     10
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: E4 Bb3 G3",
+     "6: C4 A3 A3"
+    ],
+    "bars": [
+     "S1 real on A A 234:3",
+     "S2 on F B 233:2 (-1 oct)",
+     "S3 on Bb T 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on F",
+      "k": -1,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S3-S1-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 0,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     10
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: Bb4 E4 G3",
+     "6: A4 C4 A3"
+    ],
+    "bars": [
+     "S1 real on A A 234:3",
+     "S2 on F B 233:2 (-1 oct)",
+     "S3 on Bb S 235:3 (+1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on C",
+      "k": -2,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on F",
+      "k": -1,
+      "on": 4,
+      "voice": "T"
+     }
+    ],
+    "order": "S1-S3-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 1,
+    "noChord": 1,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     16
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: D4 F3 D3",
+     "6: C4 E3 E3"
+    ],
+    "bars": [
+     "S1 answer on A A 234:3",
+     "S2 on C B 233:2 (-2 oct)",
+     "S3 on F T 235:3 (-1 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on C",
+      "k": -2,
+      "on": -5,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S3-S1-S2",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     16
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "4: F4 D4 D3",
+     "6: E4 C4 E3"
+    ],
+    "bars": [
+     "S1 answer on A A 234:3",
+     "S2 on C B 233:2 (-2 oct)",
+     "S3 on F S 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on C",
+      "k": -1,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on F",
+      "k": -2,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S1-S2-S3",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 1,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 2,
+    "bassFourthsAt": [
+     8,
+     12
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [
+     "licence appoggiatura P11 at 8 (S1/S3)"
+    ],
+    "firstBeats": [
+     "4: D4 D4 F2",
+     "6: E4 C4 E2"
+    ],
+    "bars": [
+     "S1 answer on A A 234:3",
+     "S2 on C T 233:2 (-1 oct)",
+     "S3 on F B 235:3 (-2 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on C",
+      "k": 0,
+      "on": -5,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on F",
+      "k": -2,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S2-S1-S3",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 1,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 2,
+    "bassFourthsAt": [
+     8,
+     12
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [
+     "licence appoggiatura P11 at 8 (S1/S3)"
+    ],
+    "firstBeats": [
+     "4: D5 D4 F2",
+     "6: E5 C4 E2"
+    ],
+    "bars": [
+     "S1 answer on A A 234:3",
+     "S2 on C S 233:2",
+     "S3 on F B 235:3 (-2 oct)"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     }
+    ],
+    "order": "S2-S3-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 2,
+    "forgiven": 0,
+    "noChord": 0,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     18
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [
+     "licence dissonance d12 at 14 (S1/S2)",
+     "licence dissonance P11 at 18 (S1/S3)"
+    ],
+    "firstBeats": [
+     "4: G4 Bb3 E3",
+     "6: A4 A3 C3"
+    ],
+    "bars": [
+     "S1 real on A B 234:3 (-1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb T 235:3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": -1,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 4,
+      "voice": "S"
+     }
+    ],
+    "order": "S3-S2-S1",
+    "together": 15,
+    "errors": 0,
+    "score": 0,
+    "licences": 2,
+    "forgiven": 0,
+    "noChord": 0,
+    "bassFourths": 1,
+    "bassFourthsAt": [
+     18
+    ],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [
+     "licence dissonance d12 at 14 (S1/S2)",
+     "licence dissonance P18 at 18 (S1/S3)"
+    ],
+    "firstBeats": [
+     "4: Bb4 G4 E3",
+     "6: A4 A4 C3"
+    ],
+    "bars": [
+     "S1 real on A B 234:3 (-1 oct)",
+     "S2 on F A 233:2",
+     "S3 on Bb S 235:3 (+1 oct)"
+    ]
+   }
+  ],
+  "fourFree_perOrder": [
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on F",
+      "k": 0,
+      "on": 7,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12syn on D",
+      "k": -2,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S1-S2-S3-S4",
+    "together": 13,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 7,
+    "faults": [],
+    "firstBeats": [
+     "8: C5 F4 C4 F2",
+     "10: D5 D4 B3 D2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 1,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on F",
+      "k": 1,
+      "on": 7,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 4,
+      "voice": "T"
+     },
+     {
+      "form": "M12syn on D",
+      "k": -2,
+      "on": 4,
+      "voice": "B"
+     }
+    ],
+    "order": "S2-S1-S3-S4",
+    "together": 13,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 7,
+    "faults": [],
+    "firstBeats": [
+     "8: F5 C5 C4 F2",
+     "10: D5 D5 B3 D2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on A",
+      "k": -1,
+      "on": 3,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 8,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 8,
+      "voice": "A"
+     }
+    ],
+    "order": "S3-S4-S1-S2",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: F4 A3 F3 A2",
+     "10: E4 E4 G3 G2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on A",
+      "k": -1,
+      "on": 3,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 8,
+      "voice": "A"
+     },
+     {
+      "form": "M14 on A",
+      "k": 1,
+      "on": 8,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S3-S1-S2",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: A4 F4 F3 A2",
+     "10: E5 E4 G3 G2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on Bb",
+      "k": 2,
+      "on": 1,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 8,
+      "voice": "A"
+     },
+     {
+      "form": "M14 on D",
+      "k": -1,
+      "on": 8,
+      "voice": "B"
+     }
+    ],
+    "order": "S2-S3-S1-S4",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: A4 F4 F3 D2",
+     "10: C5 E4 G3 A2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on Bb",
+      "k": 2,
+      "on": 1,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on F",
+      "k": 1,
+      "on": 8,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on D",
+      "k": -1,
+      "on": 8,
+      "voice": "B"
+     }
+    ],
+    "order": "S3-S2-S1-S4",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: F5 A4 F3 D2",
+     "10: E5 C5 G3 A2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on D",
+      "k": 1,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on A",
+      "k": -1,
+      "on": 3,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 8,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 8,
+      "voice": "T"
+     }
+    ],
+    "order": "S3-S1-S4-S2",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: F4 F4 A3 A2",
+     "10: G4 E4 E4 G2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on F",
+      "k": -2,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on Bb",
+      "k": 1,
+      "on": 7,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 8,
+      "voice": "A"
+     },
+     {
+      "form": "M14 on A",
+      "k": 1,
+      "on": 8,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S3-S2-S1",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: A4 F4 Bb3 A2",
+     "10: E5 E4 G3 Bb2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on F",
+      "k": -2,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on Bb",
+      "k": 1,
+      "on": 7,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on F",
+      "k": 1,
+      "on": 8,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on A",
+      "k": 1,
+      "on": 8,
+      "voice": "A"
+     }
+    ],
+    "order": "S3-S4-S2-S1",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: F5 A4 Bb3 A2",
+     "10: E5 E5 G3 Bb2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 inv on A",
+      "k": 0,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on A",
+      "k": 0,
+      "on": 5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 6,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 8,
+      "voice": "A"
+     }
+    ],
+    "order": "S1-S4-S2-S3",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: F4 A3 F3 A2",
+     "10: E4 E4 A3 C3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on F",
+      "k": -1,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on A",
+      "k": 0,
+      "on": -1,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 8,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on A",
+      "k": -1,
+      "on": 8,
+      "voice": "B"
+     }
+    ],
+    "order": "S3-S1-S2-S4",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "8: F4 Bb3 A3 A2",
+     "10: E4 C4 Bb3 E3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 inv on A",
+      "k": 0,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on A",
+      "k": 0,
+      "on": -1,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 6,
+      "voice": "A"
+     },
+     {
+      "form": "M12 on D",
+      "k": -2,
+      "on": 8,
+      "voice": "B"
+     }
+    ],
+    "order": "S1-S3-S2-S4",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "8: F4 Bb3 A3 D2",
+     "10: E4 C4 C4 A2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on A",
+      "k": 0,
+      "on": -5,
+      "voice": "T"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on A",
+      "k": 1,
+      "on": 6,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S1-S2-S3",
+    "together": 14,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 11,
+    "faults": [],
+    "firstBeats": [
+     "6: A4 C4 C4 A2",
+     "8: E5 C4 C4 C3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on A",
+      "k": 1,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 6,
+      "voice": "T"
+     }
+    ],
+    "order": "S1-S2-S4-S3",
+    "together": 14,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 11,
+    "faults": [],
+    "firstBeats": [
+     "6: C5 C5 A3 A2",
+     "8: C5 C5 E4 C3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 real on A",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on A",
+      "k": 1,
+      "on": -5,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on A",
+      "k": 1,
+      "on": 6,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S2-S1-S3",
+    "together": 14,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 1,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 11,
+    "faults": [],
+    "firstBeats": [
+     "6: C5 A4 C4 A2",
+     "8: E5 C5 C4 C3"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on A",
+      "k": -1,
+      "on": 3,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on F",
+      "k": -1,
+      "on": 8,
+      "voice": "T"
+     },
+     {
+      "form": "M14 on A",
+      "k": 1,
+      "on": 8,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S1-S3-S2",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: A4 C4 F3 A2",
+     "10: E5 D4 E3 G2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on A",
+      "k": -1,
+      "on": 3,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on F",
+      "k": -1,
+      "on": 8,
+      "voice": "T"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 8,
+      "voice": "A"
+     }
+    ],
+    "order": "S1-S4-S3-S2",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: C5 A3 F3 A2",
+     "10: D5 E4 E3 G2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 1,
+      "on": 0,
+      "voice": "S"
+     },
+     {
+      "form": "S2 on A",
+      "k": -1,
+      "on": 3,
+      "voice": "B"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 8,
+      "voice": "A"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 8,
+      "voice": "T"
+     }
+    ],
+    "order": "S1-S3-S4-S2",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: C5 F4 A3 A2",
+     "10: D5 E4 E4 G2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on F",
+      "k": -2,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on Bb",
+      "k": 2,
+      "on": 1,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on F",
+      "k": -1,
+      "on": 8,
+      "voice": "T"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 8,
+      "voice": "A"
+     }
+    ],
+    "order": "S2-S4-S3-S1",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: A4 A3 F3 A2",
+     "10: C5 E4 E3 Bb2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on F",
+      "k": -2,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on Bb",
+      "k": 2,
+      "on": 1,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on F",
+      "k": 0,
+      "on": 8,
+      "voice": "A"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 8,
+      "voice": "T"
+     }
+    ],
+    "order": "S2-S3-S4-S1",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: A4 F4 A3 A2",
+     "10: C5 E4 E4 Bb2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on F",
+      "k": -2,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on Bb",
+      "k": 2,
+      "on": 1,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on F",
+      "k": 1,
+      "on": 8,
+      "voice": "S"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 8,
+      "voice": "T"
+     }
+    ],
+    "order": "S3-S2-S4-S1",
+    "together": 12,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 2,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 8,
+    "faults": [],
+    "firstBeats": [
+     "8: F5 A4 A3 A2",
+     "10: E5 C5 E4 Bb2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "A"
+     },
+     {
+      "form": "S2 on C",
+      "k": 0,
+      "on": 7,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on A",
+      "k": 0,
+      "on": 6,
+      "voice": "T"
+     }
+    ],
+    "order": "S2-S1-S4-S3",
+    "together": 13,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 3,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 7,
+    "spread": 7,
+    "faults": [],
+    "firstBeats": [
+     "8: C5 E4 C4 C3",
+     "10: A4 D4 C4 B2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 answer on A",
+      "k": 0,
+      "on": 0,
+      "voice": "T"
+     },
+     {
+      "form": "S2 on C",
+      "k": 0,
+      "on": 7,
+      "voice": "S"
+     },
+     {
+      "form": "S3 on Bb",
+      "k": -1,
+      "on": 4,
+      "voice": "B"
+     },
+     {
+      "form": "M14 on A",
+      "k": 1,
+      "on": 6,
+      "voice": "A"
+     }
+    ],
+    "order": "S2-S4-S1-S3",
+    "together": 13,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 3,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 7,
+    "spread": 7,
+    "faults": [],
+    "firstBeats": [
+     "8: E5 C5 C4 C3",
+     "10: C5 A4 D4 B2"
+    ]
+   },
+   {
+    "subjects": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "placements": [
+     {
+      "form": "S1 on F",
+      "k": -2,
+      "on": 0,
+      "voice": "B"
+     },
+     {
+      "form": "S2 on A",
+      "k": 1,
+      "on": -3,
+      "voice": "A"
+     },
+     {
+      "form": "S3 on F",
+      "k": -1,
+      "on": 6,
+      "voice": "T"
+     },
+     {
+      "form": "M14 on A",
+      "k": 1,
+      "on": 6,
+      "voice": "S"
+     }
+    ],
+    "order": "S4-S2-S3-S1",
+    "together": 14,
+    "errors": 0,
+    "score": 0,
+    "licences": 0,
+    "forgiven": 0,
+    "noChord": 3,
+    "bassFourths": 0,
+    "bassFourthsAt": [],
+    "strongBeats": 8,
+    "spread": 9,
+    "faults": [],
+    "firstBeats": [
+     "6: Bb4 A4 F3 A2",
+     "8: E5 C5 E3 A2"
+    ]
+   }
+  ]
+ }
+}
