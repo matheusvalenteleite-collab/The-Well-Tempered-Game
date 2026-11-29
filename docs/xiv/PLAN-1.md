@@ -1,5 +1,27 @@
 # Completion 1, "Bach's own words": the plan (draft for the owner's ear)
 
+> **Version 2 (29 Nov 2026, X21): built only from Bach's own passages.** The owner judged the composed episode (§1
+> below) not good enough: episodes are now drawn from Bach's own. Completion 1 is rebuilt as a sequence of Bach's
+> passages of this fugue, each copied note for note (all four voices, his free voices included) and moved to another
+> key where needed; **no note is composed**. `tools/xiv/cento1.ts`; page (private):
+> https://claude.ai/artifact/EcUNJk3D6xKiWviyLZR2ET.
+>
+> | bars | Bach's passage | moved | what it does |
+> |---|---|---|---|
+> | 240-243 | 230-233, his episode before the triple | down a fourth | from the D minor cadence of 239 to the dominant of A minor (as at 230-233 it leads to the triple) |
+> | 243-249 | 233-239, the triple with his free soprano | down a fourth | the three subjects in A minor, joined to the episode exactly as Bach joins them |
+> | 250-255 | 188-193, his episode on S2's tail | as written | begins over A in the bass (where the A minor triple ends), cadences in G minor |
+> | 255-261 | 233-239, the triple with his free soprano | down a fifth | the three subjects in G minor (from the D minor text, so no B naturals) |
+> | 262-271 | 105-114, his close of section I | as written | S1 in the bass in D minor, the dominant held in the bass (112-113), a perfect cadence; the alto's G resolving to F (114:2) as the final chord's third |
+>
+> About 32 added bars. The joins: every voice moves by step or a small leap into the next passage, or re-enters after
+> rests (one exception, the tenor's sixth down at 240, after Bach's run). C1's judge finds faults only inside Bach's own
+> bars (105-114 and 188-193, where it is known to be stricter than Bach in free voices). The order of the plan below
+> (A minor before G minor) was changed so that the joins work. Open for the ear: the final chord (Bach's minor, or a
+> major third).
+
+## Version 1 (superseded)
+
 29 November 2026. FAMILY.md row 1 (X20): a triple fugue ending, **no fourth subject**, about 40 bars (what the
 autograph's last page could hold, Butler), using **only devices Bach uses in the fragment** (INVENTORY rows A1-A11),
 no subject altered. Skeleton: `tools/xiv/plan1.ts` → `data/xiv/plan1/`, a private page with the subject entries only:

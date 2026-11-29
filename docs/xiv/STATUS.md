@@ -196,6 +196,12 @@ next, what the owner must decide.
   **The same fault is in C2's G minor voicings (C2-3): to redo.** Tap-to-play on every page. Invertibility measured
   (`PLAN-1.md`): pairs invertible at the octave or twelfth; the three together not fully at the octave.
 
+- **X21 (29 Nov 2026):** the owner: episodes only from Bach's own (this fugue or the Art of Fugue), the work
+  restricted to subject-centred parts. **Completion 1 rebuilt as a cento of Bach's passages** (no note composed):
+  230-233 and 233-239 in A minor, 188-193, 233-239 in G minor, 105-114 as the close; about 32 bars
+  (`PLAN-1.md` version 2; `tools/xiv/cento1.ts`; page https://claude.ai/artifact/EcUNJk3D6xKiWviyLZR2ET). The composed
+  §1 (`tools/xiv/c1.ts`) withdrawn.
+
 ## Next
 
 **Now:** both tasks of 29 Nov done (Tovey readable and heard; C2 and its page). Next, after the owner's replies:

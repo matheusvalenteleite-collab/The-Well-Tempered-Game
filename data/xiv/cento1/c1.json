@@ -1,0 +1,76 @@
+{
+ "note": "XIV completion 1 (PLAN-1.md), written by tools/xiv/cento1.ts",
+ "passages": [
+  {
+   "name": "E1",
+   "from": "230:1",
+   "to": "233:2",
+   "semis": -5,
+   "land": "240:1",
+   "why": "Bach's episode before the triple (230-233), down a fourth: from the D minor cadence of 239 to the dominant of A minor (its alto joins Bach's last alto note by a third)"
+  },
+  {
+   "name": "T2",
+   "from": "233:2",
+   "to": "240:1",
+   "semis": -5,
+   "land": "243:2",
+   "why": "Bach's triple with his free soprano (233-239), down a fourth: the three subjects in A minor (joined to E1 exactly as Bach joins them, both moved together)"
+  },
+  {
+   "name": "E3",
+   "from": "188:1",
+   "to": "193:2",
+   "semis": 0,
+   "land": "250:1",
+   "why": "Bach's episode on S2's tail (188-193): it begins over A in the bass, where the A minor triple ends, and turns to a perfect cadence in G minor"
+  },
+  {
+   "name": "T4",
+   "from": "233:2",
+   "to": "240:1",
+   "semis": -7,
+   "land": "255:2",
+   "why": "Bach's triple with his free soprano, down a fifth: the three subjects in G minor"
+  },
+  {
+   "name": "C5",
+   "from": "105:1",
+   "to": "114:2",
+   "semis": 0,
+   "land": "262:1",
+   "why": "Bach's close of section I (105-114): S1 in the bass in D minor, the dominant held in the bass (112-113), a perfect cadence; it begins over G in the bass, where the G minor triple ends; the alto's G resolving to F on the last beat, as in Bach (114:2)"
+  }
+ ],
+ "judged": {
+  "errors": 11,
+  "licences": 7,
+  "faults": [
+   "licence dissonance M2 at 250:1 (S/A)",
+   "error appoggiatura M2 at 250:1 (S/A)",
+   "licence dissonance d5 at 266:1 (S/A)",
+   "error appoggiatura M14 at 240:1 (S/T)",
+   "error dissonance M14 at 240:1 (S/T)",
+   "error dissonance m16 at 268:1 (S/T)",
+   "licence dissonance M16 at 251:1 (S/B)",
+   "licence dissonance A11 at 262:1 (S/B)",
+   "error appoggiatura A11 at 262:1 (S/B)",
+   "error appoggiatura d11 at 250:1 (A/T)",
+   "error dissonance d11 at 250:1 (A/T)",
+   "licence dissonance M9 at 267:1 (A/T)",
+   "error appoggiatura m16 at 250:1 (A/B)",
+   "error dissonance m16 at 250:1 (A/B)",
+   "error appoggiatura M16 at 267:1 (A/B)",
+   "licence dissonance m14 at 270:1 (A/B)",
+   "licence dissonance M2 at 262:1 (T/B)",
+   "error appoggiatura M2 at 262:1 (T/B)"
+  ],
+  "joins": [
+   "240:1: S: E5@238:1 → E5@240:1; A: F4@239:1 → A4@240:1; T: D4@239:4.5 → F3@240:1 (leap -9); B: D3@239:1 → A2@240:1",
+   "243:2: S: G#4@243:1 → B4@243:3.5; A: B3@243:1.5 → C4@243:2; T: E3@243:1 → F3@245:3; B: E2@243:1 → A2@244:3",
+   "250:1: S: B4@248:1 → C5@250:1; A: C4@249:1 → Bb4@250:1 (leap 10); T: A3@249:4.5 → F#3@250:1; B: A2@249:1 → A2@250:1",
+   "255:2: S: G4@255:1 → A4@255:3.5; A: C4@254:4 → Bb3@255:2; T: G3@255:1 → Eb3@257:3; B: G2@255:1 → G2@256:3",
+   "262:1: S: A4@260:1 → C#5@262:1; A: Bb3@261:1 → E4@262:1; T: G3@261:4.5 → A3@262:1; B: G2@261:1 → G3@262:1 (leap 12)"
+  ]
+ }
+}

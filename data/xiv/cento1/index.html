@@ -1,0 +1,217 @@
+<title>Contrapunctus 14 Combinations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column of numbered clip cards under a sticky tempo bar; each card a piano roll and three big buttons. */
+:root {
+  --bg: #f3f5f7; --card: #ffffff; --fg: #1b2330; --muted: #5a6575; --line: #d6dce4; --accent: #23466e;
+  --s1: #2f6fb5; --s2: #c27a12; --s3: #2e8b57; --m: #c0304a; --free: #9aa3ae; --new: #7b4fc9; --grid: #e6eaef;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10151c; --card: #18202a; --fg: #e4e9ef; --muted: #98a3b1; --line: #2b3542; --accent: #8fb6e6;
+  --s1: #6aa6ec; --s2: #e6a23c; --s3: #5cc08a; --m: #f06b82; --free: #6c7684; --new: #b48cf2; --grid: #232c37; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10151c; --card: #18202a; --fg: #e4e9ef; --muted: #98a3b1; --line: #2b3542; --accent: #8fb6e6;
+  --s1: #6aa6ec; --s2: #e6a23c; --s3: #5cc08a; --m: #f06b82; --free: #6c7684; --new: #b48cf2; --grid: #232c37; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--card); }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+header.top { padding-block: 24px 8px; }
+h1 { font: 500 1.6rem/1.2 var(--display); margin: 0 0 8px; text-wrap: balance; }
+.intro { color: var(--muted); margin: 0; max-width: 62ch; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); margin-top: 16px; }
+.bar .in { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { font: 500 0.95rem var(--body); padding: 10px 14px; border: 0; background: transparent; color: var(--fg); min-height: 44px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--card); }
+.now { flex: 1 1 160px; min-width: 0; color: var(--muted); font-size: 0.9rem; }
+.stop { font: 600 0.95rem var(--body); padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 0.85rem var(--mono); color: var(--muted); margin-top: 12px; }
+.legend i { display: inline-block; width: 18px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+h2 { font: 500 1.15rem/1.3 var(--display); margin: 36px 0 4px; text-wrap: balance; }
+.gnote { color: var(--muted); margin: 0 0 12px; max-width: 62ch; font-size: 0.95rem; }
+.clips { display: grid; gap: 16px; }
+.clip { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.clip.playing { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.head { display: flex; gap: 14px; align-items: baseline; }
+.num { font: 500 2rem/1 var(--display); color: var(--accent); min-width: 2ch; font-variant-numeric: tabular-nums; }
+.line { font-weight: 500; min-width: 0; }
+.order { font: 0.85rem var(--mono); color: var(--muted); }
+.order b { font-weight: 500; }
+.meta { font: 0.8rem var(--mono); color: var(--muted); }
+.roll { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--bg); cursor: pointer; touch-action: manipulation; }
+.hint { font-size: 0.8rem; color: var(--muted); margin-top: -4px; }
+.btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.btns.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.btns button { font: 600 1rem var(--body); min-height: 56px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; padding: 8px; }
+.btns button.on { background: var(--accent); color: var(--card); border-color: var(--accent); }
+.btns button.solo { border-color: var(--m); color: var(--m); }
+.btns button.solo.on { background: var(--m); color: var(--card); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.see { font-size: 0.95rem; }
+.see a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.85rem; margin-top: 40px; max-width: 62ch; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1 id="h1">Contrapunctus 14: the combinations, by ear</h1>
+    <p class="intro" id="intro">Each clip is a combination of the subjects exactly as the combination test placed it, at the place of Bach's own triple (bar 233). Nothing is added. <b>Alone</b> plays the combination by itself; <b>In context</b> plays the fragment's bars 228-233 first, so it arrives as the continuation. Reply with the numbers you like.</p>
+    <div class="legend" id="legend"></div>
+  </header>
+</div>
+<div class="bar"><div class="in">
+  <div class="seg" role="group" aria-label="Tempo">
+    <button id="t-game" aria-pressed="true">Game tempo</button>
+    <button id="t-slow" aria-pressed="false">Slower (70%)</button>
+  </div>
+  <span class="now" id="now">Nothing playing</span>
+  <button class="stop" id="stop">Stop</button>
+</div></div>
+<div class="wrap" id="main"></div>
+<audio id="player" preload="none"></audio>
+
+<script>
+const DATA = {"tempo":90,"slow":0.7,"page":{"tab":"Completion 1","title":"Completion 1, Bach's own words","intro":"The first completion, built only from Bach's own passages of this fugue, each copied note for note and moved to another key where the plan needs it (docs/xiv/PLAN-1.md). <b>No note is composed</b>; the choices are which passages, in which keys, and where they join. The subjects in their colours, Bach's free voices grey. Tap the roll to play from any point. <b>Alone</b> starts at bar 237 (Bach's last bars); <b>In context</b> at bar 228.","groups":{"c1":["The whole ending, bars 240-271","Bach's episode before the triple (230-233) moved to A minor; his triple with its free soprano in A minor; his episode on the second subject's tail (188-193) to G minor; the triple in G minor; his close of section I (105-114): the first subject in the bass, the held dominant, the cadence."]}},"clips":[{"n":"1","group":"c1","line":"Bach's bars 237-239, then the completion (240-271)","order":"","tier":"C1's judge over the joins and passages: errors 11, licences 7","bars":[],"from":944,"to":1083,"ctxFrom":908,"hasTheme":false,"notes":[["S","free",74,944,1],["T","free",59,944,1.5],["B","free",55,944,4],["A","free",67,944.5,0.25],["A","free",66,944.75,0.25],["S","free",76,945,0.5],["A","free",67,945,0.5],["S","free",78,945.5,0.5],["A","free",69,945.5,0.5],["T","free",61,945.5,0.5],["S","free",79,946,0.5],["A","free",70,946,2.5],["T","free",62,946,3.5],["S","free",81,946.5,0.5],["S","free",82,947,0.5],["S","free",79,947.5,0.5],["S","free",76,948,1],["B","free",57,948,4],["A","free",69,948.5,0.5],["A","free",67,949,0.5],["A","free",65,949.5,0.5],["T","free",61,949.5,0.25],["T","free",59,949.75,0.25],["A","free",64,950,0.5],["T","free",61,950,2],["A","free",62,950.5,0.5],["A","free",64,951,0.5],["A","free",67,951.5,0.5],["A","free",65,952,1],["T","free",62,952,0.5],["B","free",50,952,1],["T","free",64,952.5,0.5],["T","free",62,953,0.5],["T","free",60,953.5,0.5],["T","free",59,954,0.5],["T","free",57,954.5,0.5],["T","free",59,955,0.5],["T","free",62,955.5,0.5],["S","free",76,956,0.5],["A","S3",69,956,0.5],["T","free",53,956,0.5],["B","free",45,956,4.5],["S","free",74,956.5,0.25],["A","S3",71,956.5,0.25],["T","free",57,956.5,0.5],["S","free",76,956.75,0.25],["A","S3",72,956.75,0.25],["S","free",77,957,1.5],["A","free",74,957,2],["T","free",50,957,0.5],["T","free",52,957.5,0.5],["T","free",53,958,0.5],["S","free",71,958.5,0.5],["T","free",50,958.5,0.5],["S","free",76,959,0.5],["A","free",68,959,1],["T","free",47,959,0.5],["S","free",74,959.5,0.5],["T","free",48,959.5,0.25],["T","free",50,959.75,0.25],["S","free",72,960,0.5],["A","free",69,960,0.5],["T","free",52,960,1],["S","free",71,960.5,0.25],["A","free",64,960.5,0.5],["B","free",47,960.5,0.25],["S","free",69,960.75,0.25],["B","free",48,960.75,0.25],["S","free",68,961,0.5],["A","free",65,961,1],["T","free",50,961,2],["B","free",47,961,0.5],["S","free",69,961.5,0.5],["B","free",45,961.5,0.5],["S","free",71,962,0.5],["A","free",64,962,2.5],["B","free",44,962,0.5],["S","free",69,962.5,0.25],["B","free",40,962.5,0.5],["S","free",71,962.75,0.25],["S","free",72,963,0.5],["T","free",48,963,1.5],["B","free",45,963,0.5],["S","free",71,963.5,0.5],["B","free",43,963.5,0.5],["S","free",69,964,1.5],["B","free",41,964,1],["A","free",62,964.5,0.5],["T","free",47,964.5,0.25],["T","free",45,964.75,0.25],["A","free",60,965,0.5],["T","free",52,965,2],["B","free",40,965,1],["S","free",68,965.5,0.5],["A","free",59,965.5,0.5],["S","free",69,966,0.5],["A","free",57,966,1],["B","free",41,966,2],["S","free",71,966.5,0.25],["S","free",72,966.75,0.25],["S","free",71,967,0.5],["T","free",50,967,1],["S","free",69,967.5,0.5],["S","free",68,968,1],["T","free",52,968,1],["B","free",40,968,1],["A","free",59,968.5,0.5],["A","S2",60,969,0.5],["A","S2",62,969.5,0.5],["A","S2",60,970,0.5],["S","free",71,970.5,0.5],["A","S2",59,970.5,0.5],["S","free",72,971,0.5],["A","S2",57,971,0.5],["S","free",74,971.5,0.5],["A","S2",56,971.5,0.5],["S","free",72,972,0.5],["A","S2",57,972,0.5],["S","free",71,972.5,0.5],["A","S2",52,972.5,0.5],["S","free",69,973,0.5],["A","S2",57,973,0.5],["S","free",68,973.5,0.5],["A","S2",59,973.5,0.5],["S","free",69,974,3],["A","S2",60,974,0.5],["B","S1",45,974,2],["A","S2",59,974.5,0.5],["A","S2",57,975,0.5],["A","S2",60,975.5,0.5],["A","S2",59,976,0.5],["B","S1",52,976,3],["A","S2",52,976.5,0.5],["S","free",68,977,0.5],["A","S2",59,977,0.5],["S","free",69,977.5,0.5],["A","S2",60,977.5,0.5],["S","free",71,978,3],["A","S2",62,978,0.5],["T","S3",53,978,2],["A","S2",60,978.5,0.25],["A","S2",59,978.75,0.25],["A","S2",60,979,0.5],["B","S1",50,979,1],["A","S2",62,979.5,0.5],["A","S2",64,980,0.5],["T","S3",52,980,2],["B","S1",48,980,4],["A","S2",62,980.5,0.5],["S","free",69,981,0.5],["A","S2",60,981,0.5],["S","free",71,981.5,0.5],["A","S2",62,981.5,0.5],["S","free",72,982,0.5],["A","S2",64,982,2.5],["T","S3",55,982,2],["S","free",74,982.5,0.5],["S","free",76,983,0.5],["S","free",72,983.5,0.5],["S","free",69,984,1],["T","S3",54,984,1.5],["B","S1",50,984,4],["A","S2",62,984.5,0.25],["A","S2",61,984.75,0.25],["S","free",71,985,0.5],["A","S2",62,985,0.5],["S","free",73,985.5,0.5],["A","S2",64,985.5,0.5],["T","S3",56,985.5,0.5],["S","free",74,986,0.5],["A","S2",65,986,2.5],["T","S3",57,986,3.5],["S","free",76,986.5,0.5],["S","free",77,987,0.5],["S","free",74,987.5,0.5],["S","free",71,988,1],["B","S1",52,988,4],["A","S2",64,988.5,0.5],["A","S2",62,989,0.5],["A","S2",60,989.5,0.5],["T","S3",56,989.5,0.25],["T","S3",54,989.75,0.25],["A","S2",59,990,0.5],["T","S3",56,990,2],["A","S2",57,990.5,0.5],["A","S2",59,991,0.5],["A","S2",62,991.5,0.5],["A","S2",60,992,1],["T","S3",57,992,0.5],["B","S1",45,992,1],["T","S3",59,992.5,0.5],["T","free",57,993,0.5],["T","free",55,993.5,0.5],["T","free",54,994,0.5],["T","free",52,994.5,0.5],["T","free",54,995,0.5],["T","free",57,995.5,0.5],["S","S1",72,996,4.5],["A","free",70,996,1],["T","free",54,996,1],["B","free",45,996,0.5],["B","free",50,996.5,0.5],["A","free",69,997,0.5],["B","free",48,997,0.5],["A","free",67,997.5,0.5],["B","free",46,997.5,0.5],["A","free",66,998,0.5],["B","free",45,998,0.5],["A","free",64,998.5,0.5],["B","free",43,998.5,0.5],["A","free",66,999,0.5],["B","free",45,999,0.5],["A","free",69,999.5,0.5],["B","free",48,999.5,0.5],["A","free",62,1000,2],["B","free",46,1000,2],["S","free",66,1000.5,0.5],["T","free",50,1000.5,0.5],["S","free",67,1001,0.5],["T","free",52,1001,0.5],["S","free",69,1001.5,0.5],["T","free",54,1001.5,0.5],["S","free",70,1002,0.5],["T","free",55,1002,2.5],["S","free",72,1002.5,0.5],["S","free",70,1003,0.5],["B","free",43,1003,1],["S","free",67,1003.5,0.5],["S","free",75,1004,4.5],["B","free",48,1004,2],["A","free",74,1004.5,0.5],["T","free",55,1004.5,0.5],["A","free",72,1005,0.5],["T","free",57,1005,0.5],["A","free",70,1005.5,0.5],["T","free",58,1005.5,0.5],["A","free",69,1006,0.5],["T","free",60,1006,0.5],["A","free",67,1006.5,0.5],["T","free",62,1006.5,0.5],["A","free",69,1007,0.5],["T","free",60,1007,0.5],["B","free",48,1007,1.5],["A","free",72,1007.5,0.5],["T","free",58,1007.5,0.5],["A","free",66,1008,4],["T","free",57,1008,1],["S","free",75,1008.5,0.5],["B","free",45,1008.5,0.5],["S","free",74,1009,0.5],["B","free",46,1009,0.5],["S","free",72,1009.5,0.5],["B","free",48,1009.5,0.5],["S","free",70,1010,0.5],["B","free",50,1010,0.5],["S","free",69,1010.5,0.5],["B","free",51,1010.5,0.5],["S","free",70,1011,0.5],["B","free",50,1011,0.5],["S","free",74,1011.5,0.5],["B","free",46,1011.5,0.5],["S","free",67,1012,1.5],["A","free",67,1012,0.5],["B","free",51,1012,1],["A","free",65,1012.5,0.5],["A","free",63,1013,1],["T","free",58,1013,1],["B","free",48,1013,1],["S","free",69,1013.5,0.5],["S","free",66,1014,1.5],["A","free",62,1014,1],["T","free",57,1014,0.5],["B","free",50,1014,2],["T","free",55,1014.5,0.5],["A","free",60,1015,2],["T","free",57,1015,1],["S","free",67,1015.5,0.5],["S","free",67,1016,1],["T","free",55,1016,1],["B","free",43,1016,1],["A","S2",58,1017,0.5],["A","S2",60,1017.5,0.5],["A","S2",58,1018,0.5],["S","free",69,1018.5,0.5],["A","S2",57,1018.5,0.5],["S","free",70,1019,0.5],["A","S2",55,1019,0.5],["S","free",72,1019.5,0.5],["A","S2",54,1019.5,0.5],["S","free",70,1020,0.5],["A","S2",55,1020,0.5],["S","free",69,1020.5,0.5],["A","S2",50,1020.5,0.5],["S","free",67,1021,0.5],["A","S2",55,1021,0.5],["S","free",66,1021.5,0.5],["A","S2",57,1021.5,0.5],["S","free",67,1022,3],["A","S2",58,1022,0.5],["B","S1",43,1022,2],["A","S2",57,1022.5,0.5],["A","S2",55,1023,0.5],["A","S2",58,1023.5,0.5],["A","S2",57,1024,0.5],["B","S1",50,1024,3],["A","S2",50,1024.5,0.5],["S","free",66,1025,0.5],["A","S2",57,1025,0.5],["S","free",67,1025.5,0.5],["A","S2",58,1025.5,0.5],["S","free",69,1026,3],["A","S2",60,1026,0.5],["T","S3",51,1026,2],["A","S2",58,1026.5,0.25],["A","S2",57,1026.75,0.25],["A","S2",58,1027,0.5],["B","S1",48,1027,1],["A","S2",60,1027.5,0.5],["A","S2",62,1028,0.5],["T","S3",50,1028,2],["B","S1",46,1028,4],["A","S2",60,1028.5,0.5],["S","free",67,1029,0.5],["A","S2",58,1029,0.5],["S","free",69,1029.5,0.5],["A","S2",60,1029.5,0.5],["S","free",70,1030,0.5],["A","S2",62,1030,2.5],["T","S3",53,1030,2],["S","free",72,1030.5,0.5],["S","free",74,1031,0.5],["S","free",70,1031.5,0.5],["S","free",67,1032,1],["T","S3",52,1032,1.5],["B","S1",48,1032,4],["A","S2",60,1032.5,0.25],["A","S2",59,1032.75,0.25],["S","free",69,1033,0.5],["A","S2",60,1033,0.5],["S","free",71,1033.5,0.5],["A","S2",62,1033.5,0.5],["T","S3",54,1033.5,0.5],["S","free",72,1034,0.5],["A","S2",63,1034,2.5],["T","S3",55,1034,3.5],["S","free",74,1034.5,0.5],["S","free",75,1035,0.5],["S","free",72,1035.5,0.5],["S","free",69,1036,1],["B","S1",50,1036,4],["A","S2",62,1036.5,0.5],["A","S2",60,1037,0.5],["A","S2",58,1037.5,0.5],["T","S3",54,1037.5,0.25],["T","S3",52,1037.75,0.25],["A","S2",57,1038,0.5],["T","S3",54,1038,2],["A","S2",55,1038.5,0.5],["A","S2",57,1039,0.5],["A","S2",60,1039.5,0.5],["A","S2",58,1040,1],["T","S3",55,1040,0.5],["B","S1",43,1040,1],["T","S3",57,1040.5,0.5],["T","free",55,1041,0.5],["T","free",53,1041.5,0.5],["T","free",52,1042,0.5],["T","free",50,1042.5,0.5],["T","free",52,1043,0.5],["T","free",55,1043.5,0.5],["S","free",73,1044,2],["A","free",64,1044,1],["T","free",57,1044,9],["B","free",55,1044,1],["A","free",69,1045,2],["B","free",53,1045,0.5],["B","free",52,1045.5,0.5],["S","free",74,1046,4],["B","free",53,1046,1],["A","free",67,1047,0.5],["B","S1",50,1047,1],["A","free",65,1047.5,0.5],["A","free",64,1048,1],["B","S1",57,1048,3],["A","free",62,1049,1],["S","free",73,1050,2],["A","free",64,1050,2],["B","S1",55,1051,1],["S","free",74,1052,1],["A","free",62,1052,1],["B","S1",53,1052,4],["S","free",69,1053,1],["A","free",65,1053,0.5],["T","free",62,1053,0.5],["A","free",64,1053.5,0.5],["T","free",61,1053.5,0.5],["S","free",74,1054,1],["A","free",65,1054,0.5],["T","free",62,1054,3],["A","free",67,1054.5,0.5],["S","free",72,1055,1],["A","free",69,1055,2],["S","free",70,1056,4.5],["B","S1",55,1056,4],["A","free",67,1057,0.5],["T","free",58,1057,1],["A","free",66,1057.5,0.5],["A","free",67,1058,1],["T","free",63,1058,1],["A","free",70,1059,1],["T","free",62,1059,2],["A","free",64,1060,2],["B","S1",57,1060,4],["S","free",69,1060.5,0.5],["S","free",76,1061,1],["T","free",61,1061,0.5],["T","free",59,1061.5,0.5],["S","free",81,1062,1],["T","free",61,1062,2],["S","free",79,1063,2],["A","free",76,1063,2],["T","free",62,1064,2],["B","S1",50,1064,2.5],["S","free",77,1065,0.5],["A","free",69,1065,1],["S","free",76,1065.5,0.5],["S","free",77,1066,1],["A","free",74,1066,3],["T","free",57,1066,3],["B","S1",48,1066.5,0.5],["S","free",74,1067,1],["B","free",46,1067,0.5],["B","free",45,1067.5,0.5],["S","free",82,1068,4],["B","free",43,1068,2.5],["A","free",76,1069,0.5],["T","free",50,1069,1],["A","free",77,1069.5,0.5],["A","free",76,1070,1],["T","free",55,1070,3],["B","free",45,1070.5,0.5],["A","free",74,1071,1],["B","free",46,1071,0.5],["B","free",43,1071.5,0.5],["S","free",76,1072,2],["A","free",73,1072,1],["B","free",45,1072,8],["A","free",69,1073,2],["T","free",53,1073,0.5],["T","free",52,1073.5,0.5],["S","free",74,1074,4],["T","free",53,1074,1],["A","free",67,1075,0.5],["T","free",50,1075,1],["A","free",65,1075.5,0.5],["A","free",67,1076,1],["T","free",52,1076,1],["A","free",64,1077,1.5],["T","free",53,1077,0.5],["T","free",55,1077.5,0.5],["S","free",73,1078,2],["T","free",57,1078,5],["A","free",65,1078.5,0.5],["A","free",67,1079,2],["S","free",74,1080,3],["B","free",50,1080,3],["A","free",65,1081,2]],"takes":[{"file":"c1-alone.mp3","mode":"alone","slow":false},{"file":"c1-context.mp3","mode":"context","slow":false},{"file":"c1-alone-slow.mp3","mode":"alone","slow":true},{"file":"c1-context-slow.mp3","mode":"context","slow":true}]}]};
+const COL = { S1: "var(--s1)", S2: "var(--s2)", S3: "var(--s3)", M: "var(--m)", free: "var(--free)", new: "var(--new)" };
+const NAME = { S1: "S1, first subject", S2: "S2, second subject", S3: "S3, third subject (B-A-C-H)", M: "M, the main theme", free: "Bach's free voice", ...(DATA.clips.some((c) => c.notes.some((n) => n[1] === "new")) ? { new: "new notes (the completion)" } : {}) };
+const PAGE = DATA.page || null;
+const GROUPS = PAGE ? PAGE.groups : {
+  ref: ["The reference", "Bach's own text, where the fragment combines its three subjects for the first and only time."],
+  a: ["A. Bach's triple plus the main theme", "The best clean voicing of each of the seven voice orders that reach the top tier. Clips 3 to 7 have the theme in the bass."],
+  b: ["B. The bass test", ""],
+  c: ["C. The triple in orders Bach did not use", "At Bach's alignment, without the theme: candidates for the second triple combination (bars 245-250)."],
+  d: ["D. Which form of the main theme", "One voice order, the theme on top, with the three subjects unchanged; only the theme's form differs."],
+  e: ["E. Nottebohm's combination", "His order as the later literature reports it; his article itself has not been read, so the alignment is reconstructed (second-hand)."],
+};
+const CONTEXT_FROM = DATA.contextFrom ?? (228 - 1) * 4;
+const $ = (id) => document.getElementById(id);
+if (PAGE) { $("h1").textContent = PAGE.title; $("intro").innerHTML = PAGE.intro; document.title = PAGE.tab || document.title; }
+const player = $("player");
+let slow = false, current = null; // { clip, mode, btn }
+
+document.getElementById("legend").innerHTML = Object.keys(NAME).map((k) => `<span><i style="background:${COL[k]}"></i>${NAME[k]}</span>`).join("");
+
+const VY = { S: 0, A: 1, T: 2, B: 3 };
+function roll(c) {
+  const W = 700, H = 280, padL = 4, padR = 4, top = 28, bot = 8;
+  const ns = c.notes;
+  const lo = Math.min(...ns.map((n) => n[2])) - 1, hi = Math.max(...ns.map((n) => n[2])) + 1;
+  const x = (t) => padL + ((t - c.from) / (c.to - c.from)) * (W - padL - padR);
+  const y = (m) => top + ((hi - m) / (hi - lo)) * (H - top - bot);
+  const nh = Math.max(5, (H - top - bot) / (hi - lo) - 0.5);
+  let s = `<svg class="roll" viewBox="0 0 ${W} ${H}" role="img" aria-label="Piano roll of clip ${c.n}">`;
+  for (let b = Math.ceil(c.from / 4) * 4; b <= c.to; b += 4) {
+    s += `<line x1="${x(b)}" x2="${x(b)}" y1="${top - 2}" y2="${H}" stroke="var(--grid)" stroke-width="1"/>`;
+    s += `<text x="${x(b) + 3}" y="20" font-family="var(--mono)" font-size="18" fill="var(--muted)">${b / 4 + 1}</text>`;
+  }
+  for (const [v, sub, m, at, dur] of ns) {
+    s += `<rect x="${x(at).toFixed(1)}" y="${(y(m) - nh / 2).toFixed(1)}" width="${Math.max(1.5, x(at + dur) - x(at) - 1).toFixed(1)}" height="${nh.toFixed(1)}" rx="1.5" fill="${COL[sub]}"><title>${sub} (${v})</title></rect>`;
+  }
+  // a label per line, at its first note
+  const seen = new Set();
+  for (const [v, sub, m, at] of ns) {
+    if (sub === "free" || seen.has(sub)) continue; seen.add(sub);
+    s += `<text x="${Math.min(x(at) + 2, W - 60)}" y="${y(m) - nh / 2 - 3}" font-family="var(--mono)" font-size="20" font-weight="500" fill="${COL[sub]}">${sub}</text>`;
+  }
+  s += `<line class="head-line" x1="0" x2="0" y1="${top - 2}" y2="${H}" stroke="var(--fg)" stroke-width="1.5" visibility="hidden"/>`;
+  return s + "</svg>";
+}
+
+function orderHtml(c) {
+  if (!c.order) return "";
+  return `top to bottom: ` + c.order.split(" / ").map((p) => `<b style="color:${COL[p.startsWith("M") ? "M" : p === "free" ? "free" : p]}">${p}</b>`).join(" / ");
+}
+
+const modesOf = (c) => [...new Set(c.takes.map((t) => t.mode))];
+function card(c) {
+  const el = document.createElement("article");
+  el.className = "clip"; el.id = `clip-${c.n}`;
+  const meta = c.bars.length ? `${c.tier} · ${c.bars.join(" · ")}` : "the fragment as written";
+  el.innerHTML = `<div class="head"><span class="num">${c.n}</span><div><div class="line">${c.line}</div><div class="order">${orderHtml(c)}</div></div></div>
+    ${roll(c)}
+    <div class="hint">Tap the roll to play from that point.</div>
+    <div class="btns ${modesOf(c).length === 3 ? "" : "two"}">
+      <button data-mode="alone">▶ Alone</button>
+      ${modesOf(c).includes("context") ? `<button data-mode="context">▶ In context</button>` : ""}
+      ${modesOf(c).includes("solo") ? `<button data-mode="solo" class="solo">▶ Solo the theme</button>` : ""}
+    </div>
+    <div class="meta">${meta}</div>`;
+  el.querySelectorAll("button[data-mode]").forEach((b) => b.addEventListener("click", () => play(c, b.dataset.mode, b, el)));
+  // Tap the roll: play from that point, in the mode already playing for this clip, else alone.
+  el.querySelector("svg.roll").addEventListener("click", (ev) => {
+    const r = ev.currentTarget.getBoundingClientRect();
+    const X = ((ev.clientX - r.left) / r.width) * 700;
+    const q = c.from + Math.max(0, Math.min(1, (X - 4) / 692)) * (c.to - c.from);
+    const mode = current && current.clip === c ? current.mode : "alone";
+    const btn = el.querySelector(`button[data-mode="${mode}"]`);
+    playFrom(c, mode, btn, el, q);
+  });
+  return el;
+}
+
+function fileOf(c, mode) { return c.takes.find((t) => t.mode === mode && t.slow === slow).file; }
+function stop() {
+  player.pause();
+  if (current) { current.btn.classList.remove("on"); current.el.classList.remove("playing"); current.btn.textContent = current.label; current.el.querySelector(".head-line").setAttribute("visibility", "hidden"); }
+  current = null; $("now").textContent = "Nothing playing";
+}
+function play(c, mode, btn, el) {
+  const same = current && current.clip === c && current.mode === mode;
+  stop();
+  if (same) return;
+  start(c, mode, btn, el, null);
+}
+/** Seconds into a take at which quarter q sounds (each render starts 0.25 s before its first note). */
+function secondsAt(c, mode, q) {
+  const spq = 60 / (DATA.tempo * (slow ? DATA.slow : 1));
+  return Math.max(0, (q - (mode === "context" ? (c.ctxFrom ?? CONTEXT_FROM) : c.from)) * spq + 0.25 - 0.15);
+}
+function playFrom(c, mode, btn, el, q) {
+  if (current && current.clip === c && current.mode === mode) { player.currentTime = secondsAt(c, mode, q); if (player.paused) player.play().catch(() => stop()); return; }
+  stop();
+  start(c, mode, btn, el, q);
+}
+function start(c, mode, btn, el, q) {
+  current = { clip: c, mode, btn, el, label: btn.textContent };
+  btn.classList.add("on"); el.classList.add("playing"); btn.textContent = "■ Stop";
+  player.src = fileOf(c, mode);
+  if (q !== null) player.addEventListener("loadedmetadata", () => { player.currentTime = secondsAt(c, mode, q); }, { once: true });
+  player.play().catch(() => stop());
+  $("now").textContent = `Clip ${c.n}, ${mode === "context" ? "in context" : mode === "solo" ? "theme solo" : "alone"}, ${slow ? "slower" : "game tempo"}`;
+}
+player.addEventListener("ended", stop);
+player.addEventListener("timeupdate", () => {
+  if (!current) return;
+  const c = current.clip, spq = 60 / (DATA.tempo * (slow ? DATA.slow : 1));
+  const q = (current.mode === "context" ? (c.ctxFrom ?? CONTEXT_FROM) : c.from) + (player.currentTime - 0.25) / spq;
+  const ln = current.el.querySelector(".head-line");
+  if (q < c.from || q > c.to) { ln.setAttribute("visibility", "hidden"); return; }
+  const X = 4 + ((q - c.from) / (c.to - c.from)) * 692;
+  ln.setAttribute("x1", X); ln.setAttribute("x2", X); ln.setAttribute("visibility", "visible");
+});
+$("stop").addEventListener("click", stop);
+function setTempo(s) { slow = s; $("t-game").setAttribute("aria-pressed", String(!s)); $("t-slow").setAttribute("aria-pressed", String(s)); stop(); }
+$("t-game").addEventListener("click", () => setTempo(false));
+$("t-slow").addEventListener("click", () => setTempo(true));
+
+const main = $("main");
+let last = null;
+for (const c of DATA.clips) {
+  if (c.group !== last) {
+    if (last === "a" && !PAGE) { // the bass test points to clips already above
+      const s = document.createElement("section");
+      s.innerHTML = `<h2>${GROUPS.b[0]}</h2><p class="gnote see">The main theme in the bass, as Büsing and Hughes say it cannot stand. Best with S1 at Bach's level: <a href="#clip-5">clip 5</a> (the triple on the dominant over the theme). Best with S1 a fifth higher, at the twelfth: <a href="#clip-3">clip 3</a>, the candidate the plan names for bars 293-300.</p>`;
+      main.appendChild(s);
+    }
+    const s = document.createElement("section");
+    s.innerHTML = `<h2>${GROUPS[c.group][0]}</h2><p class="gnote">${GROUPS[c.group][1]}</p><div class="clips"></div>`;
+    main.appendChild(s); last = c.group;
+  }
+  main.lastElementChild.querySelector(".clips").appendChild(card(c));
+}
+const f = document.createElement("footer");
+f.innerHTML = `One plain organ sound for every clip; the four voices at equal level, soprano and tenor a little left, alto and bass a little right. Game tempo is the game's for this fugue (${DATA.tempo} quarters a minute); slower is 70% of it. "Solo the theme" plays the clip alone with the main theme about 4 dB louder. Tiers are the combination test's: "clean, no 6/4" is its best.`;
+main.appendChild(f);
+</script>
