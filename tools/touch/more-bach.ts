@@ -36,7 +36,7 @@ import { parseExpert, placeExpert, type ExpertFugue } from "./expert.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const SRC = `${ROOT}data/sources/`;
 
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "concerto" | "motet" | "cantata";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "concerto" | "motet" | "cantata";
 
 interface Spec {
   /**
@@ -57,7 +57,25 @@ interface Spec {
    * work; a repeat the edition writes out, taken once): the bars numbered again from 1, the time signature the
    * first range's. Instead of fromBar/toBar.
    */
-  xmlRanges?: [from: number, to: number][];
+  xmlRanges?: [from: number, to: number, skip?: number][];
+  /**
+   * D1085: the bars numbered as the print numbers them (with `xmlByIndex`): in the order the ranges are put together, from 1 (from 0 with `xmlPickup`: the
+   * first range's first measure holds the upbeat alone), whatever the file's own numbers and written-out repeats; a range's third value is the ticks of
+   * its first measure left out (an upbeat written in the tail of a bar of rest).
+   */
+  xmlPrint?: true;
+  xmlPickup?: true;
+  /**
+   * D1085: the print's ornament signs from the Mutopia Project's public-domain LilyPond (data/sources/bach-suites-ornaments/): a sign is put on the
+   * file's note at the same place (the file's measure, the place in it, the pitch and the note's length) where the file has the note plain; where the
+   * file has the ornament written out as notes (or no such note) nothing is added: the notes stay as written, and always sound.
+   */
+  mutopiaSigns?: { movement: string; firstMeasure: number };
+  /**
+   * D1085: the sections the player may repeat once (REPEAT, D1081-D1082), by the print's bar numbers; `upbeat` the ticks of the next section's upbeat that
+   * the section's last bar holds at its end (the repeat goes back before it). Stored in the piece as `repeats`, in ticks.
+   */
+  repeats?: { fromBar: number; toBar: number; upbeat?: number; fromUpbeat?: boolean }[];
   /** D964: the file read transposed (the PDMX Musical Offering is written a semitone low, to sound at A = 415 Hz). */
   xmlTranspose?: { chromatic: number; diatonic: number };
   /**
@@ -1099,7 +1117,88 @@ const GOLDBERG: Spec[] = [
   }))(),
 ].sort((a, b) => a.number - b.number);
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...CONCERTO, ...VOCAL];
+/**
+ * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
+ * file (PDMX, score 764746, CC0; data/sources/bach-816/SOURCE.md). The file writes every repeat out (452 measures); each movement is put together
+ * as the print plays it ONCE through (each half once, the second ending's last bars, which carry the next half's upbeat), the bars numbered as the
+ * print numbers them (the upbeat bar 0), and the repeats the print has kept as `repeats` for the REPEAT button (D1081, D1082). Its ornament signs
+ * from Mutopia's public-domain LilyPond (`mutopiaSigns`); the notes are the file's, none added, the written-out ornaments always sound.
+ * `a` and `b`: the bars of the first and the second half; `P`: the upbeat's ticks (0: none); `bar`: the bar's ticks.
+ */
+const FS5_CREDIT = "PDMX · MUSESCORE SCORE 764746 BY VERITS99 · CC0 · SIGNS FROM THE MUTOPIA PROJECT (PUBLIC DOMAIN)";
+const fs5 = (o: {
+  id: string;
+  n: number;
+  name: string;
+  short: string;
+  start: number;
+  a: number;
+  b: number;
+  P: number;
+  bar: number;
+  voices: string[];
+  names: string[];
+  movement: string;
+  ranges?: [number, number, number?][];
+  playable?: number[];
+  defaultVoice?: number;
+}): Spec => {
+  const { start, a, b, P, bar } = o;
+  const g = (i: number) => start + i - 1;
+  // The file's measures (global numbers) for one pass through: each half's bars from its first time through, but its last bars from the
+  // second time (the last bar of the first half holds the upbeat to the second half).
+  const ranges: [number, number, number?][] =
+    o.ranges ??
+    (P
+      ? [[g(1), g(a), bar - P], [g(1 + 2 * a), g(1 + 2 * a)], [g(2 + 2 * a), g(2 * a + b - 1)], [g(2 * a + 2 * b), g(2 * a + 2 * b + 1)]]
+      : [[g(1), g(a)], [g(2 * a + 1), g(2 * a + b)]]);
+  return {
+    id: o.id,
+    collection: "suite",
+    number: o.n,
+    title: `French Suite No. 5 in G major, ${o.name}`,
+    short: o.short,
+    bwv: "816",
+    key: "G",
+    dir: "bach-816",
+    mutopia: 0,
+    xml: "764746.mxl",
+    xmlDir: "pdmx",
+    page: "https://musescore.com/user/13172/scores/764746",
+    xmlByIndex: true,
+    xmlPrint: true,
+    ...(P ? { xmlPickup: true as const } : {}),
+    xmlRanges: ranges,
+    xmlVoices: o.voices,
+    keepOrnaments: true,
+    mutopiaSigns: { movement: o.movement, firstMeasure: start },
+    repeats: [
+      { fromBar: P ? 0 : 1, toBar: a, ...(P ? { upbeat: P } : {}) },
+      { fromBar: a + 1, toBar: a + b, ...(P ? { upbeat: P, fromUpbeat: true } : {}) },
+    ],
+    voiceNames: o.names,
+    ...(o.playable ? { playable: o.playable } : {}),
+    ...(o.defaultVoice !== undefined ? { defaultVoice: o.defaultVoice } : {}),
+    entries: false,
+    credit: FS5_CREDIT,
+  };
+};
+// The voices offered, by the research's two-thumb fit (docs/research/KEYBOARD-SUITES.md): A (the Allemande, Courante, Sarabande, Bourrée, Gigue): the
+// soprano and the bass (each hand of a two-line dance; the Gigue's middle voice too, a real line of its own); B (the Gavotte, the Loure): the top
+// line only. The inner voices that only fill in (the middle voices of the Allemande, Sarabande, Gavotte and Loure) sound but are not offered.
+const THREE_PARTS = ["Soprano", "Middle voice", "Bass"];
+const FRENCH_SUITE_5: Spec[] = [
+  // The Allemande's first bar from the file's second time: its first time lacks a G3 (the middle voice's first note) that the second time, and Mutopia's print, have.
+  fs5({ id: "bwv816-1", n: 1, name: "Allemande", short: "ALLEMANDE", start: 1, a: 12, b: 12, P: 480, bar: 7680, movement: "allemande", voices: ["1:1", "1:2|1:3|2:2|2:3", "2:5|2:6"], names: THREE_PARTS, playable: [0, 2], ranges: [[1, 1], [14, 14], [3, 12], [25, 25], [26, 35], [48, 49]] }),
+  fs5({ id: "bwv816-2", n: 2, name: "Courante", short: "COURANTE", start: 50, a: 16, b: 16, P: 480, bar: 5760, movement: "courante", voices: ["1:1|1:2|1:3|1:5", "2:5|2:6"], names: TWO_HANDS, playable: [0, 1] }),
+  fs5({ id: "bwv816-3", n: 3, name: "Sarabande", short: "SARABANDE", start: 116, a: 16, b: 24, P: 0, bar: 5760, movement: "sarabande", voices: ["1:1", "2:5", "2:6"], names: THREE_PARTS, playable: [0, 2] }),
+  fs5({ id: "bwv816-4", n: 4, name: "Gavotte", short: "GAVOTTE", start: 197, a: 8, b: 16, P: 3840, bar: 7680, movement: "gavotte", voices: ["1:1", "1:2", "2:5"], names: THREE_PARTS, playable: [0] }),
+  fs5({ id: "bwv816-5", n: 5, name: "Bourrée", short: "BOURRÉE", start: 246, a: 10, b: 20, P: 1920, bar: 7680, movement: "bourree", voices: ["1:1", "2:5|2:6"], names: TWO_HANDS, playable: [0, 1] }),
+  fs5({ id: "bwv816-6", n: 6, name: "Loure", short: "LOURE", start: 307, a: 8, b: 8, P: 2880, bar: 11520, movement: "loure", voices: ["1:1|1:3|1:4", "1:2|2:2|1:5", "2:5|2:6"], names: THREE_PARTS, playable: [0] }),
+  fs5({ id: "bwv816-7", n: 7, name: "Gigue", short: "GIGUE", start: 340, a: 24, b: 32, P: 480, bar: 5760, movement: "gigue", voices: ["1:1|1:3", "1:2|1:4|1:5|2:1|2:2", "2:5|2:6"], names: THREE_PARTS, playable: [0, 1, 2] }),
+];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -1200,10 +1299,13 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   const bars: { n: number; on: number }[] = [];
   const lost = new Set<string>();
   let base = 0;
-  for (const [fb, tb] of s.xmlRanges!) {
-    const a = start(fb);
+  const placed: { fb: number; tb: number; a: number; z: number; base: number }[] = [];
+  for (const [fb, tb, skip] of s.xmlRanges!) {
+    const a = start(fb) + (skip ?? 0);
     const z = end(tb);
-    if (s.xmlByIndex) for (let i = fb; i <= tb; i++) bars.push({ n: i - first + 1, on: x.measures[i - 1].on - a + base });
+    placed.push({ fb, tb, a, z, base });
+    if (s.xmlByIndex && s.xmlPrint) for (let i = fb; i <= tb; i++) bars.push({ n: bars.length - (s.xmlPickup ? 1 : 0) + 1, on: Math.max(x.measures[i - 1].on, a) - a + base });
+    else if (s.xmlByIndex) for (let i = fb; i <= tb; i++) bars.push({ n: i - first + 1, on: x.measures[i - 1].on - a + base });
     else for (const b of x.bars) if (b.on >= a && b.on < z) bars.push({ n: bars.length + 1, on: b.on - a + base });
     if (s.keepOrnaments) {
       const marks = new Map<string, { on: number; midi: number; signs: string; graces: string[] }>();
@@ -1260,7 +1362,14 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   }
   for (const v of shaped) for (const n of v) spell[n[2]] ??= spellMidi(n[2], n[3]);
   const keep = s.keepOrnaments || s.foldTrills;
-  return { voices: shaped, spell, spelled, bars, meter, length: base, agree: { midiInLy: 0, lyInMidi: 0, midiNotes: 0, lyNotes: 0 }, ...(keep ? { orn, unplayed } : {}) };
+  const at = (measure: number, frac: number) => {
+    const m = x.measures[measure - 1];
+    if (!m) return null;
+    const abs = m.on + Math.round(frac * 4 * TPQ);
+    const p = placed.find((q) => measure >= q.fb && measure <= q.tb && abs >= q.a && abs < q.z);
+    return p ? abs - p.a + p.base : null;
+  };
+  return { voices: shaped, spell, spelled, bars, meter, length: base, agree: { midiInLy: 0, lyInMidi: 0, midiNotes: 0, lyNotes: 0 }, at, ...(keep ? { orn, unplayed } : {}) };
 }
 
 /** D341: a piece from a MusicXML edition: its parts as voices, its bars from `fromBar` to `toBar` (moved to begin at 0), checked against its MIDI (the piano reduction left out). */
@@ -1410,6 +1519,8 @@ export interface Read {
   /** D757: the ornaments kept (Spec.keepOrnaments): each note's onset and pitch, its kern signs, its appoggiaturas; and the signs the game cannot play. */
   orn?: { on: number; midi: number; signs: string; graces: string[] }[];
   unplayed?: { on: number; midi: number; sign: string }[];
+  /** D1085: a place in the file (a measure from 1, a fraction of a whole note into it) as a tick of the piece, or null where the piece does not hold it. */
+  at?: (measure: number, frac: number) => number | null;
 }
 
 /** D757: MusicXML's and LilyPond's ornament names as kern's signs (ornament-play.ts: the step read from the bar, upper case its default); others unplayed. */
@@ -1550,6 +1661,50 @@ export function applyOrnFixes(r: Read, fixes: NonNullable<Spec["ornFixes"]>) {
     if (x.graces) o.graces = x.graces;
   }
   r.orn = r.orn.filter((o) => o.signs || o.graces.length);
+}
+
+/**
+ * D1085: the print's ornament signs from the Mutopia list (Spec.mutopiaSigns), put on the file's plain notes. The sign names are the game's
+ * (KERN_SIGN); a sign the game cannot play (LilyPond's upprall) is listed, not put. Returns how each of the list's signs went.
+ */
+export function applyMutopiaSigns(s: Spec, r: Read): { put: number; written: number; unplayed: string[]; outside: number } {
+  const m = s.mutopiaSigns!;
+  const list = JSON.parse(readFileSync(`${SRC}bach-suites-ornaments/french-suite-5.ornaments.json`, "utf8")).movements[m.movement] as {
+    first_bar: number;
+    signs: [number, string, string, string[], boolean, string, string][];
+  };
+  const frac = (t: string) => {
+    const [a, b] = t.split("/").map(Number);
+    return b ? a / b : a;
+  };
+  const res = { put: 0, written: 0, unplayed: [] as string[], outside: 0 };
+  r.orn ??= [];
+  for (const [bar, , pitch, signs, small, place, len] of list.signs) {
+    if (small) continue;
+    const idx = m.firstMeasure + (bar - list.first_bar);
+    const on = r.at!(idx, frac(place));
+    if (on === null) {
+      res.outside++;
+      continue;
+    }
+    const midi = parsePitch(pitch).midi;
+    const dur = Math.round(frac(len) * 4 * TPQ);
+    // The file's plain note: a note of the pitch at the place whose length is the print's (else the ornament is written out, or the notes differ).
+    if (!r.voices.some((v) => v.some((n) => n[0] === on && n[2] === midi && n[1] === dur))) {
+      res.written++;
+      continue;
+    }
+    const g = signs.map((k) => KERN_SIGN[k] ?? "").join("");
+    if (!g || signs.some((k) => !KERN_SIGN[k])) {
+      res.unplayed.push(`${bar}:${pitch}:${signs.join("+")}`);
+      continue;
+    }
+    let o = r.orn.find((q) => q.on === on && q.midi === midi);
+    if (!o) r.orn.push((o = { on, midi, signs: "", graces: [] }));
+    o.signs = g;
+    res.put++;
+  }
+  return res;
 }
 
 // --- Analysis -------------------------------------------------------------------------------------
@@ -1884,6 +2039,7 @@ export function build(s: Spec) {
     r.voices = joinCanon(r.voices, s.canonJoin === true ? undefined : { ...s.canonJoin, delay: s.canonJoin.bars * barTicks }).voices;
   }
   if (s.ornFixes) applyOrnFixes(r, s.ornFixes);
+  if (s.mutopiaSigns) applyMutopiaSigns(s, r);
   const barTicks = ((Number(r.meter.split("/")[0]) * 4) / Number(r.meter.split("/")[1])) * TPQ;
   const piece = { tpq: TPQ, meter: r.meter, bars: r.bars, length: r.length, voices: r.voices, key: s.key };
   const speller = keySpeller(r.spelled);
@@ -1917,6 +2073,17 @@ export function build(s: Spec) {
     ...(s.defaultVoice !== undefined ? { defaultVoice: s.defaultVoice } : {}),
     ...(s.playable ? { playable: s.playable } : {}),
     ...(r.lyrics ? { lyrics: r.lyrics } : {}),
+    // D1085: the sections the player may repeat once, in ticks (the print's bars in `fromBar`, `toBar`).
+    ...(s.repeats
+      ? {
+          repeats: s.repeats.map((rp) => {
+            const at = (n: number) => r.bars.find((b) => b.n === n)?.on;
+            const from = at(rp.fromBar);
+            if (from === undefined) throw new Error(`${s.id}: no bar ${rp.fromBar} for a repeat`);
+            return { fromBar: rp.fromBar, toBar: rp.toBar, from: from - (rp.fromUpbeat ? (rp.upbeat ?? 0) : 0), to: at(rp.toBar + 1) !== undefined ? at(rp.toBar + 1)! - (rp.upbeat ?? 0) : r.length };
+          }),
+        }
+      : {}),
   };
   homeward(f);
   // A piece where nothing is read (the Canon per Augmentationem: no cadence found) is in its home key throughout.

@@ -369,6 +369,8 @@ function moreBachSounds(): Record<string, string> {
     "bwv998-1": "chorinho",
     "bwv998-2": "salsa",
     "bwv998-3": "gameboy",
+    // D1085: French Suite 5, all seven dances on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv816-${n}`, "harpsichordSampled"])),
     "bwv1043-2": "super16",
     "bwv228-2": "soloVoices",
     "bwv54-3": "super16",

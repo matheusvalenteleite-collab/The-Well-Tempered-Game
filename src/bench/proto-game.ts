@@ -992,9 +992,11 @@ export class ProtoGame {
       this.bandT = new BandTime(bandMode, host, waits, { t: this.anchorAt, tick: this.start, tps: this.tps });
     }
     // D1081: REPEAT (developer-only, MECH.repeat): one section that may be repeated once; not where the band waits, KIMIKO plays, the lessons wait, or a demonstration plays.
-    const rp = o.repeat;
-    if (MECH.repeat && rp && !this.bandT && !o.her && !o.wait && !o.waitFirst && !o.demo && rp.from >= from && rp.to > rp.from && rp.to + this.beat < this.end && (o.until === undefined || rp.to < o.until))
-      this.rep = { from: rp.from, to: rp.to, opens: repeatOpensAt(f, rp), latched: false, pass: 1, seam: null, s1: null, notes: [], perf: null, levels: 0 };
+    // D1085: a piece may have several sections (a dance's two halves), offered one after another: each one's button once the one before it is over.
+    const rps = o.repeat === undefined ? [] : Array.isArray(o.repeat) ? o.repeat : [o.repeat];
+    const rpOk = MECH.repeat && !this.bandT && !o.her && !o.wait && !o.waitFirst && !o.demo ? rps.filter((rp) => rp.from >= from && rp.to > rp.from && rp.to + this.beat < this.end && (o.until === undefined || rp.to < o.until)).sort((a, b) => a.from - b.from) : [];
+    this.repQueue = rpOk.slice(1).map((rp) => ({ from: rp.from, to: rp.to }));
+    if (rpOk.length) this.rep = this.newRepeatRun(rpOk[0]);
     // D250: THE PEDAL (the right hand's game only): its own lane, the figure around it, free at both ends.
     // D252: several, one after another; with both hands each in its own lane of the left thumb's.
     if (spans.length && this.tracks[0]?.voice === 0 && !line && (handsOn || this.tracks.length === 1)) {
@@ -1260,6 +1262,8 @@ export class ProtoGame {
     // D1081: the second pass over: its notes judged, its points set aside (first pass only, D1079). An unpressed button is gone with the section's end.
     if (this.rep?.pass === 2 && this.now >= this.rep.to) this.repeatSettle(false);
     else if (this.rep?.pass === 1 && !this.rep.latched && this.now >= this.rep.to) this.rep.pass = 3;
+    // D1085: the next section of the piece, once this one is over.
+    if (this.rep?.pass === 3 && this.repQueue.length) this.rep = this.newRepeatRun(this.repQueue.shift()!);
     // D332: runs whose last note was struck: their trend told (RUN ✗ re-judges the run rule's notes).
     if (this.runDue.length) this.runsDue();
     this.slurWaits();
@@ -5441,6 +5445,11 @@ export class ProtoGame {
   // ---- D1081, REPEAT (developer-only; the design: docs/research/TEMPO-AND-REPEAT-DESIGN.md) -----------------------------------
   /** The repeat in hand, or null (the flag off, or no section: the game is exactly as it was). */
   private rep: RepeatRun | null = null;
+  /** D1085: the sections after the one in hand. */
+  private repQueue: { from: number; to: number }[] = [];
+  private newRepeatRun(rp: { from: number; to: number }): RepeatRun {
+    return { from: rp.from, to: rp.to, opens: repeatOpensAt(this.f, rp), latched: false, pass: 1, seam: null, s1: null, notes: [], perf: null, levels: 0 };
+  }
   /** The scheduler's look-ahead (s). */
   private lookS(): number {
     return isPhone() ? 0.5 : 0.25;

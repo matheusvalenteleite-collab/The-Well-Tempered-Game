@@ -59,6 +59,12 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv988-24": [2],
   "bwv988-28": [2],
   "bwv988-30": [1, 2],
+  // D1085: French Suite 5: the notes the right hand's other layers write at once with the top line, and the left hand's extra bass notes (the voices offered only).
+  "bwv816-2": [0, 1],
+  "bwv816-5": [1],
+  "bwv816-6": [0],
+  "bwv816-7": [0, 1, 2],
+  "bwv816-1": [2],
 };
 const ALL = [...PIECES, ...MORE_BACH];
 const overlaps = (ns: TouchNote[]) => ns.some((n, i) => ns.some((m, j) => i !== j && m[0] < n[0] && n[0] < m[0] + m[1]));

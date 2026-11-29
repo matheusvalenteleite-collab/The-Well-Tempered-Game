@@ -3,6 +3,18 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## French Suite 5 (BWV 816): all seven dances in the developer view, DONE (D1085, D1086; not deployed)
+
+MORE tab, section FRENCH SUITE 5 (developer view only; nothing in the main game; the existing harpsichord, no new sound). Notes from verits99's CC0 file,
+each dance once through with the print's bar numbers; each half's repeat defined for the REPEAT button (which now takes several sections a piece).
+**Owner to try:** the dances on the thumbs (REPEAT (DEV) on to see the button in the first half); the tempi are my guesses (♩ 66, 84, 60, 100, 108, 56,
+132; the Gigue plays at 99 under the load cap). **Flags:** (1) the print's ornament signs are Mutopia's, which are sparse in the Courante (none), Gavotte
+(one) and Gigue (one), and not read from the print by eye; the file writes most ornaments out as notes (they sound as written), so only five signs are put
+on plain notes; (2) the second half of each dance (it ends where the piece ends) cannot be repeated yet: that needs the final slowing and a repeat of the
+last section (step R3 of the design); (3) no note was read against the print, only against Mutopia (SOURCE.md); (4) the Gavotte and Bourrée are 4/4 as the
+file has them (alla breve in print); (5) the middle voices that only fill in are not offered. **Next:** French Suite 6 and 3 are CC BY-SA on Mutopia (an owner
+question, D1078); the other suites follow the same import (`fs5` in more-bach.ts is the pattern); R3 for the second halves.
+
 ## Tempo map: step 2 DONE behind a developer flag, off for players (D1083, D1084; not deployed)
 
 The clock now takes a tempo map by the print's bars; every timing window stays the same number of milliseconds wherever the music is

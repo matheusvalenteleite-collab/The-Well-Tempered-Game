@@ -19,21 +19,29 @@ export interface RepeatSection {
 }
 
 /**
- * Made-up sections for trying the button (no piece has a printed repeat in play yet; French Suite 5 is not imported): the first bars
+ * Made-up sections for trying the button (D1085: French Suite 5's pieces carry their own printed repeats, `TouchFugue.repeats`): the first bars
  * of one short WTC fugue. Bars as the print numbers them, `toBar` the last bar inside the section.
  */
 export const TEST_REPEATS: Readonly<Record<string, { fromBar: number; toBar: number }>> = {
   wtc1f02: { fromBar: 2, toBar: 5 },
 };
 
-/** The section this piece repeats, or undefined: none unless the developer flag is on (MECH.repeat). */
+/**
+ * D1085: every section this piece repeats, in order (none unless the developer flag is on, MECH.repeat): a piece's own printed repeats
+ * (`TouchFugue.repeats`: French Suite 5's two halves of each dance, by the print's bars, each ending before the next half's upbeat), else the
+ * made-up test section. One that ends where the piece ends is not offered yet (the final slowing and a repeat of the last section are step R3 of
+ * the design, docs/research/TEMPO-AND-REPEAT-DESIGN.md): only a section that ends before the piece does can be repeated.
+ */
+export function repeatSectionsOf(f: TouchFugue): RepeatSection[] {
+  if (!MECH.repeat) return [];
+  const t = TEST_REPEATS[f.id];
+  const own = f.repeats ?? (t ? [{ fromBar: t.fromBar, toBar: t.toBar, from: barStart(f, t.fromBar), to: barStart(f, t.toBar + 1) }] : []);
+  return own.filter((r) => r.to > r.from && r.to < f.length).map((r) => ({ from: r.from, to: r.to }));
+}
+
+/** The first section this piece repeats, or undefined: none unless the developer flag is on (MECH.repeat). */
 export function repeatSectionOf(f: TouchFugue): RepeatSection | undefined {
-  if (!MECH.repeat) return undefined;
-  const r = TEST_REPEATS[f.id];
-  if (!r) return undefined;
-  const from = barStart(f, r.fromBar);
-  const to = barStart(f, r.toBar + 1);
-  return to > from && to < f.length ? { from, to } : undefined;
+  return repeatSectionsOf(f)[0];
 }
 
 /** The tick at which the REPEAT button appears: the start of the section's second-last bar (its first bar, in a one-bar section). */

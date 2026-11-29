@@ -136,6 +136,11 @@ export interface TouchFugue {
    */
   ornaments?: [voice: number, on: number, signs: string, written?: [number, number, number][] | null, graces?: string[]][];
   /**
+   * D1085: the sections the print repeats, each once more by the REPEAT button (D1081-D1082, developer-only): its bars as the print numbers them
+   * and the ticks [from, to) (a section's end is before the next section's upbeat, which its last bar holds).
+   */
+  repeats?: { fromBar: number; toBar: number; from: number; to: number }[];
+  /**
    * D363: the band-only voices: where an edition writes two notes at once in one voice (the kern
    * encodings' split spines in 14 of the 48, Mutopia's extra voices on a staff in Contrapunctus 5-7),
    * the voice (`voices[of]`) keeps one line and the rest is here, each list the notes of one voice's
@@ -170,7 +175,7 @@ export function everyNote(f: TouchFugue): TouchNote[] {
 }
 
 /** D340: the collections beyond the WTC. */
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "concerto" | "motet" | "cantata" | "chorale" | "hconcerto";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "concerto" | "motet" | "cantata" | "chorale" | "hconcerto";
 
 /** All 96, each prelude before its fugue, Book I then Book II. */
 export const PIECES = data as unknown as TouchFugue[];
