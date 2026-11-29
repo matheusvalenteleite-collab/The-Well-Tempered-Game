@@ -12,7 +12,7 @@ next, what the owner must decide.
 | 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | done (first account; `docs/xiv/MODELS.md`; its tool `tools/xiv/models.ts` runs on `claude/wtc-fugue-composition-1hbjfb`) |
 | 4 | The combination tested: the subjects against each other | Pro (C1), designed with this account's review | C1 done (29 Nov 2026; `COMBINATIONS.md`, `tools/xiv/combine.ts`, `data/xiv/combinations.json`) |
 | 4r | Review: which combinations to build the ending on; the plan of the missing section | this account, with the owner | done (29 Nov 2026; `PLAN-4R.md`; X15-X18) |
-| 5 | The means to write: a four-voice judge, cadences and harmony | to be divided after 4r | not started |
+| 5 | The means to write: a four-voice judge, cadences and harmony | Pro (P5a-c) | P5a done (29 Nov 2026; `LISTEN-1.md`, the listening page): **the owner's choice awaited**; P5b-c not started |
 | 6 | The completion: drafts, heard and judged | to be divided after 4r | not started |
 
 ## Last session
@@ -117,11 +117,22 @@ next, what the owner must decide.
   accepted all four: X15-X18** (X15 settles X9: the main theme, 14-note form, is the fourth subject; X18 narrows X10
   to about 80 bars).
 
+- **P5a (29 Nov 2026):** the listening page of C1's combinations (X16): `docs/xiv/LISTEN-1.md`; the page
+  `data/xiv/listen/index.html` with 84 MP3s (published privately: https://claude.ai/artifact/4eVtNa2svWo3yHG73Z2fzE);
+  `tools/xiv/listen.ts` (and its template `listen.html`), `data/xiv/listen/clips.json`, MIDI per clip;
+  `test/xiv-listen.test.ts` (each clip's notes, rendered and re-read from MIDI, are C1's placements exactly). Fifteen
+  clips: Bach's 233-239; the seven top-tier orders of the triple plus M14 (the bass test's two best are among them,
+  3 and 5); three orders of the triple for 245-250; one order with M14, M12, M12syn (X15 by ear); Nottebohm's order
+  (second-hand). Plain organ, synthesised offline (the game's renderers need its engine), at 90 and 63 quarters a
+  minute. **Correction:** PLAN-4R's candidate for 293-300 is C1's best bass voicing with S1 *at the twelfth* (clip 3),
+  not at the octave (that is clip 5). `tsc` and `npm test` pass (quick tier 1741 of 1741).
+
 ## Next
 
 **Phases 5-6, as `PLAN-4R.md` §4 says:**
 
-- **Phase 5 (the means), Pro account:** (a) the listening page of C1's top combinations (X16), first; (b) the
+- **Phase 5 (the means), Pro account:** (a) the listening page: done (P5a); **the owner's numbers awaited**, then
+  PLAN-4R §3 is fixed to them (as X-decisions); (b) the
   four-voice judge applied to whole passages, free voices included, calibrated on the whole fragment until Bach's
   text passes (C1 found it slightly stricter than Bach at 157 and 174); (c) a writer's format for the completion
   (four voices as notes, bar by bar, exported to MusicXML and MIDI, appended to the fragment to be played in
@@ -146,6 +157,10 @@ into the dev branch), never silently with XIV work:
 - The bar-98 soprano stays out.
 
 ## For the owner to decide
+
+1. **(X16) Listen and reply with numbers** (`LISTEN-1.md`, the page's link above): for 245-250 one of 8-10; for the
+   theme inside (270-287) one or two of 1, 2, 11; for 293-300 one of 3-7 (the plan names 3); for X15, 11 against 12
+   and 13; and whether the clips sound right as the continuation of 228-233.
 
 0. **(C0, X17) Download Nottebohm's article from IMSLP** (work page "J.S. Bach's letzte Fuge (Nottebohm, Gustav)",
    one PDF, 207 KB; it needs a human to pass the check) and put it on the Drive. Not blocking.
