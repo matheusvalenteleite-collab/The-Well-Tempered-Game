@@ -9,7 +9,7 @@ Fugue's main theme enters as a fourth subject. Where a fact rests only on the bl
 
 | completer | year | published where (checked at) | added bars | main theme as 4th subject | plan (what is known) |
 |---|---|---|---|---|---|
-| Hugo Riemann | 1894 (draft), edition 1895 or 1899 | His edition, London: Augener (IMSLP file page says 1895; Kolneder says 1899). Retyped as **MusicXML** on IMSLP (Ryoichi Kazumi, 2026, CC BY 4.0) | 49 (Kolneder) | yes: one combination of three, four of four (Kolneder: bars 241, 255, 261, 269, 279) | after Nottebohm's combination; no inversions (Pillney's criticism, via Kolneder). To read from the file. |
+| Hugo Riemann | 1894 (draft), edition 1895 or 1899 | His edition, London: Augener (IMSLP file page says 1895; Kolneder says 1899). Retyped as **MusicXML** on IMSLP (Ryoichi Kazumi, 2026, CC BY 4.0) | 49 (Kolneder) | yes: one combination of three, four of four (bars 240, 255, 261, 269, 279: **read from the file, all five agree with Kolneder voice for voice**) | `data/xiv/completions/riemann.json`. The main theme first at 255 (soprano, Contrapunctus 1's rhythm); no inversions; subject 2's head rewritten as a stepwise descent in every four-subject combination (Pillney's "unnecessary alteration"), its tail Bach's; ends with a perfect cadence in D over a two-bar tonic, a 4-3 suspension to a major last chord. |
 | Donald Francis Tovey | 1931 | Oxford University Press, 1931: his edition of the Art of Fugue, with the *Companion* (London: OUP / H. Milford, 1931, LCCN 32016723, the Internet Archive's catalogue record). Typeset on IMSLP (Gervais Frykman, 2017-18, CC BY-NC 4.0, "Published by OUP 1931") | 78 (Kolneder) | yes; the fourth combination "totally invertible", subject 1 "at the 12th" to the others (Tovey's contents page, as Kolneder quotes it) | combinations at bars 240, 251, 263, 271, 280, 290, 306, four of them inverted; ends in six voices (Kolneder). Separately, his own invertible fugue on four subjects (Appendix C), since he reads the Nekrolog as calling this fugue the penultimate. To check from the score. |
 | Ferruccio Busoni | 1910 | *Fantasia contrappuntistica* (several versions, 1910-12) | not a completion: a free work of about 670 bars around the fragment (blog) | yes, in its Fuga IV, but shaped around a chorale (Kolneder: only the order 2-3-4-1, twice) | Busoni's own composition; evidence of reception only. |
 | Bernhard Martin | 1948 | "Zwei Durchformungsmodi der Tripelfuge zum Fragment aus der 'Kunst der Fuge' …", *Bach-Jahrbuch* 37 (1940-48), pp. 36-82, DOI 10.13141/bjb.v19482398 (Crossref; open access) | two versions: 51 and 40 (Kolneder) | **no**: a triple fugue; Martin argued subject 1 is itself a variant of the main theme (*Die Musik* 1941, via Kolneder) | Kolneder gives the subject-per-voice tables of both. |
@@ -41,8 +41,7 @@ Eskeland (111), Kalevi Aho (144), Iliffe (94). They go into the list when a prim
 - **Inversion is the dividing practice**: Tovey, Ghielmi, Göncz and Green invert the subjects in the ending;
   Riemann and Walcha do not.
 
-## Not yet done (needs the two files; see STATUS)
+## Not yet done
 
-`data/xiv/completions/riemann.json` and `tovey.json`: every statement in the added bars (subject, voice,
-inverted or not, pitch level, bar and beat) and the cadences, by `tools/xiv/entries.ts` (Riemann, from the
-MusicXML) and by reading the PDF (Tovey), each checked against Kolneder's table above.
+`data/xiv/completions/tovey.json`: the owner's Drive holds Tovey's Sibelius file only, which cannot be read here;
+his PDF (IMSLP #491623) is needed, read by eye for bars 240-317 and checked against Kolneder's table above.

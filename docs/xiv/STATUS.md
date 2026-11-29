@@ -6,10 +6,10 @@ next, what the owner must decide.
 | phase | what | done by | status |
 |---|---|---|---|
 | 0 | Setup: the branch, the files brought over, STATUS and DECISIONS | Pro (S0) | done (29 Nov 2026) |
-| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' under way: the list verified; Tovey's and Riemann's files awaited (below) |
+| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' under way: the list verified, Riemann's read; Tovey's PDF awaited (below) |
 | 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | not started |
 | 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | not started |
-| 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | not started |
+| 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | done (first account; `docs/xiv/MODELS.md`; its tool `tools/xiv/models.ts` runs on `claude/wtc-fugue-composition-1hbjfb`) |
 | 4 | The combination tested: the subjects against each other | Pro (C1), designed with this account's review | design in (`COMBINE-DESIGN.md`); begins with the calibration (its section 4) |
 | 4r | Review: which combinations to build the ending on; the plan of the missing section | this account, with the owner | not started |
 | 5 | The means to write: a four-voice judge, cadences and harmony | to be divided after 4r | not started |
@@ -39,18 +39,27 @@ next, what the owner must decide.
 - **Blocked:** IMSLP serves files only after a human check (a captcha), which a session must not pass. The two
   files are needed from the owner (below); then `data/xiv/completions/riemann.json` and `tovey.json`.
 
+- **L1', Riemann (29 Nov 2026):** read from the IMSLP MusicXML (via the owner's Drive; not committed):
+  `data/xiv/completions/riemann.json`. 49 added bars (to 288); all five combinations agree with Kolneder voice
+  for voice (240, 255, 261, 269, 279); no inversions; subject 2's head rewritten in each four-subject combination;
+  a perfect cadence in D with a major last chord. The finder now also finds subject 2 by its tail (a rewritten
+  head). Tovey: the Drive holds his Sibelius file only, unreadable here; his PDF is still needed.
+- **X3:** the fourth-subject question waits for the literature review (1r).
+- **M1** brought over from the first account's branch: `docs/xiv/MODELS.md`, `tools/xiv/models.ts` (the tool runs
+  on `claude/wtc-fugue-composition-1hbjfb`, whose notes it uses).
+
 ## Next
 
-1. When the files arrive: `node tools/xiv/entries.ts <riemann.mxl> 240` → `data/xiv/completions/riemann.json`,
-   checked against Kolneder's bars (241, 255, 261, 269, 279); Tovey's PDF read by eye for bars 240-317 →
-   `tovey.json`, checked against Kolneder's (240, 251, 263, 271, 280, 290, 306). Tovey's file is not committed.
+1. When Tovey's PDF arrives: read by eye for bars 240-317 → `data/xiv/completions/tovey.json`, checked against
+   Kolneder's (240, 251, 263, 271, 280, 290, 306). Tovey's file is not committed.
 2. Otherwise any of L2, L3, F1 (with the two doubtful statements), M1.
 
 ## For the owner to decide
 
-1. **Download two files from IMSLP** (page "Die Kunst der Fuge, BWV 1080 (Bach, Johann Sebastian)", the
-   Contrapunctus 14 completions): Riemann's MusicXML `PMLP5843-fuga_4_soggetti_riemann.mxl` (#1026913) and
-   Tovey's PDF `PMLP05843-Bach_Contrapunctus_XIX_completed_Tovey_GOF.pdf` (#491623). Put them in your Google Drive
-   (the session can read it) or attach them in the chat.
+1. **Put Tovey's PDF in your Drive** (IMSLP #491623, `PMLP05843-Bach_Contrapunctus_XIX_completed_Tovey_GOF.pdf`,
+   or the portrait one, #509563); the Sibelius file you uploaded cannot be read here.
 2. Borrow Tovey's *Companion* from the Internet Archive and save the pages on the last fugue and Appendix C?
 3. Write to the blog's author?
+4. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
+   missing section, or the literature's proportion arguments?
+5. (M1) Whether the fourth-subject question can wait for 1r: **decided, X3 (yes).**

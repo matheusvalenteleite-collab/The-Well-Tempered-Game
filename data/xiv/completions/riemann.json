@@ -1,0 +1,329 @@
+{
+ "completer": "Hugo Riemann",
+ "source": {
+  "edition": "J. S. Bach, Die Kunst der Fuge, ed. Hugo Riemann (London: Augener, 1895 per IMSLP; 1899 per Kolneder)",
+  "file": "IMSLP #1026913, PMLP5843-fuga_4_soggetti_riemann.mxl, retyped by Ryoichi Kazumi (2026), CC BY 4.0",
+  "note": "The file is not committed; these facts were derived from it by tools/xiv/entries.ts (X2)."
+ },
+ "bars": {
+  "bach": "1-239",
+  "total": 288,
+  "added": 49,
+  "meter_as_written": "2/2 (same bar numbers as the fragment)"
+ },
+ "fragment_check": "bars 1-239 of the file give the same 44 statements as the reviewed table, plus the two the finder reports in the fragment itself (157 T S1, 218 B S3)",
+ "statements_added_bars": [
+  {
+   "bar": 240,
+   "beat_quarters": 1,
+   "voice": "S",
+   "subject": 2,
+   "inverted": false,
+   "from": "C5"
+  },
+  {
+   "bar": 241,
+   "beat_quarters": 2,
+   "voice": "T",
+   "subject": 1,
+   "inverted": false,
+   "from": "A3"
+  },
+  {
+   "bar": 242,
+   "beat_quarters": 2,
+   "voice": "A",
+   "subject": 3,
+   "inverted": false,
+   "from": "F4"
+  },
+  {
+   "bar": 255,
+   "beat_quarters": 0,
+   "voice": "S",
+   "subject": 4,
+   "inverted": false,
+   "from": "D5"
+  },
+  {
+   "bar": 256,
+   "beat_quarters": 0,
+   "voice": "A",
+   "subject": 2,
+   "inverted": false,
+   "from": "D4",
+   "head_rewritten": true
+  },
+  {
+   "bar": 256,
+   "beat_quarters": 2,
+   "voice": "B",
+   "subject": 1,
+   "inverted": false,
+   "from": "D3"
+  },
+  {
+   "bar": 257,
+   "beat_quarters": 2,
+   "voice": "T",
+   "subject": 3,
+   "inverted": false,
+   "from": "Bb3"
+  },
+  {
+   "bar": 261,
+   "beat_quarters": 1,
+   "voice": "T",
+   "subject": 4,
+   "inverted": false,
+   "from": "A3"
+  },
+  {
+   "bar": 262,
+   "beat_quarters": 0,
+   "voice": "S",
+   "subject": 2,
+   "inverted": false,
+   "from": "A4",
+   "head_rewritten": true
+  },
+  {
+   "bar": 262,
+   "beat_quarters": 2,
+   "voice": "A",
+   "subject": 1,
+   "inverted": false,
+   "from": "A3"
+  },
+  {
+   "bar": 263,
+   "beat_quarters": 2,
+   "voice": "B",
+   "subject": 3,
+   "inverted": false,
+   "from": "F3"
+  },
+  {
+   "bar": 269,
+   "beat_quarters": 0,
+   "voice": "B",
+   "subject": 4,
+   "inverted": false,
+   "from": "G2"
+  },
+  {
+   "bar": 270,
+   "beat_quarters": 0,
+   "voice": "T",
+   "subject": 2,
+   "inverted": false,
+   "from": "G3",
+   "head_rewritten": true
+  },
+  {
+   "bar": 270,
+   "beat_quarters": 2,
+   "voice": "A",
+   "subject": 1,
+   "inverted": false,
+   "from": "D4"
+  },
+  {
+   "bar": 271,
+   "beat_quarters": 2,
+   "voice": "S",
+   "subject": 3,
+   "inverted": false,
+   "from": "Eb4"
+  },
+  {
+   "bar": 279,
+   "beat_quarters": 0,
+   "voice": "T",
+   "subject": 4,
+   "inverted": false,
+   "from": "D4"
+  },
+  {
+   "bar": 280,
+   "beat_quarters": 0,
+   "voice": "B",
+   "subject": 2,
+   "inverted": false,
+   "from": "D3",
+   "head_rewritten": true
+  },
+  {
+   "bar": 280,
+   "beat_quarters": 2,
+   "voice": "A",
+   "subject": 1,
+   "inverted": false,
+   "from": "D4"
+  },
+  {
+   "bar": 281,
+   "beat_quarters": 2,
+   "voice": "S",
+   "subject": 3,
+   "inverted": false,
+   "from": "Bb4"
+  }
+ ],
+ "combinations": [
+  {
+   "bar": 240,
+   "voices": {
+    "S": 2,
+    "A": 3,
+    "T": 1,
+    "B": null
+   },
+   "kolneder": "241: 2,3,1,-",
+   "agrees": true
+  },
+  {
+   "bar": 255,
+   "voices": {
+    "S": 4,
+    "A": 2,
+    "T": 3,
+    "B": 1
+   },
+   "kolneder": "255: 4,2,3,1",
+   "agrees": true
+  },
+  {
+   "bar": 261,
+   "voices": {
+    "S": 2,
+    "A": 1,
+    "T": 4,
+    "B": 3
+   },
+   "kolneder": "261: 2,1,4,3",
+   "agrees": true
+  },
+  {
+   "bar": 269,
+   "voices": {
+    "S": 3,
+    "A": 1,
+    "T": 2,
+    "B": 4
+   },
+   "kolneder": "269: 3,1,2,4",
+   "agrees": true
+  },
+  {
+   "bar": 279,
+   "voices": {
+    "S": 3,
+    "A": 1,
+    "T": 4,
+    "B": 2
+   },
+   "kolneder": "279: 3,1,4,2",
+   "agrees": true
+  }
+ ],
+ "observations": [
+  "No subject is inverted in the added bars (as Pillney and Kolneder say).",
+  "Subject 2's head is rewritten in all four four-subject combinations: Bach's F-G-F-E-D-C#-D (bar 114) becomes a stepwise descent G-A-Bb-A-G-F-E-D (bar 255, alto); the tail from the 7th note is Bach's. Pillney (1936, via Kolneder) calls it 'the unattractive and also unnecessary alteration of the second fugue subject'.",
+  "The main theme (subject 4) enters first at bar 255 in the soprano, in Contrapunctus 1's rhythm (half notes: D5 A5 F5 D5 C#5 D5 E5 ...), then at 261 (T, from A), 269 (B, from G: G minor), 279 (T, from D).",
+  "Each four-subject combination has the same layout: subject 4 at the bar line (261: on beat 2), subject 2 at once with its rewritten head (its Bach tail from the next bar), subject 1 a bar and a half after subject 4, subject 3 a bar later still; the combinations follow at 6-10 bar intervals.",
+  "No four-subject combination before 255; bars 243-254 are free (Riemann labels 246 'Coda | Divert. 9').",
+  "Ending: a perfect cadence in D, bass A2 (bar 286) to D2 (bar 287) held two bars, the tenor's G3-F#3 a 4-3 suspension over the tonic: a major (Picardy) last chord, D2 A3 D4 F#3 with the soprano on D4."
+ ],
+ "riemann_labels_from_230": [
+  [
+   230,
+   [
+    "Divert. 8"
+   ]
+  ],
+  [
+   233,
+   [
+    "*"
+   ]
+  ],
+  [
+   234,
+   [
+    "D.",
+    "IX."
+   ]
+  ],
+  [
+   238,
+   [
+    "**"
+   ]
+  ],
+  [
+   241,
+   [
+    "Comes 2"
+   ]
+  ],
+  [
+   246,
+   [
+    "Coda",
+    "Divert. 9"
+   ]
+  ],
+  [
+   255,
+   [
+    "E.",
+    "X.",
+    "Dux princ."
+   ]
+  ],
+  [
+   261,
+   [
+    "cresc.",
+    "Comes 2"
+   ]
+  ],
+  [
+   267,
+   [
+    "pf"
+   ]
+  ],
+  [
+   271,
+   [
+    "Tema 3 in G"
+   ]
+  ],
+  [
+   275,
+   [
+    "Divert. 10"
+   ]
+  ],
+  [
+   281,
+   [
+    "Dux 3"
+   ]
+  ],
+  [
+   285,
+   [
+    "assai"
+   ]
+  ],
+  [
+   286,
+   [
+    "rit."
+   ]
+  ]
+ ]
+}

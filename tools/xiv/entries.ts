@@ -22,6 +22,8 @@ export interface Hit {
   line: number;
   theme: 1 | 2 | 3 | 4;
   inverted: boolean;
+  /** False where only subject 2's tail matched (the head rewritten). */
+  head: boolean;
   on: number;
   bar: number;
   /** Quarters after the bar line. */
@@ -33,9 +35,12 @@ export interface Hit {
 }
 
 /** How many intervals of each subject are compared (the distinctive head; S2's tail is often varied). */
-const SPAN: Record<number, number> = { 1: 6, 2: 9, 3: 8, 4: 7 };
+const SPAN: Record<number, number> = { 1: 6, 2: 9, 3: 8, 4: 7, 5: 8 };
 /** Mismatched intervals allowed. The main theme's head is scalewise and common in free lines: exact but one. */
-const LOOSE: Record<number, number> = { 1: 2, 2: 2, 3: 2, 4: 1 };
+const LOOSE: Record<number, number> = { 1: 2, 2: 2, 3: 2, 4: 1, 5: 1 };
+/** Theme 5 is subject 2 read from its 7th note (its tail): a completer may rewrite the head (Riemann does,
+ * from bar 255); such a hit is reported as subject 2 with `head: false`, its onset the tail's. */
+const TAIL = 6;
 
 interface Piece {
   id: string;
@@ -77,7 +82,9 @@ export function templates(): Map<number, number[][]> {
     }
   };
   for (const e of load("pieces.json", "bwv1080-14").entries) {
-    add(e.theme ?? 1, e.notes.map((n) => [n[0], n[1], n[2]] as Note), e.inverted);
+    const ns = e.notes.map((n) => [n[0], n[1], n[2]] as Note);
+    add(e.theme ?? 1, ns, e.inverted);
+    if (e.theme === 2) add(5, ns.slice(TAIL), e.inverted);
   }
   for (const e of load("more-bach.json", "bwv1080-01").entries) add(4, e.notes.map((n) => [n[0], n[1], n[2]] as Note));
   return t;
@@ -113,7 +120,7 @@ export function findEntries(lines: Note[][], bars: { n: number; on: number }[], 
           if (best === Infinity) continue;
           const on = ns[i][0];
           const b = barOf(on);
-          hits.push({ line, theme: theme as Hit["theme"], inverted, on, bar: b.n, beat: (on - b.on) / tpq, start: ps[i], cost: best });
+          hits.push({ line, theme: (theme === 5 ? 2 : theme) as Hit["theme"], head: theme !== 5, inverted, on, bar: b.n, beat: (on - b.on) / tpq, start: ps[i], cost: best });
         }
       }
     }
@@ -122,7 +129,8 @@ export function findEntries(lines: Note[][], bars: { n: number; on: number }[], 
   // Keep one hit per (line, theme) within a subject's span: the cheapest.
   hits.sort((a, b) => a.cost - b.cost || a.on - b.on);
   const kept: Hit[] = [];
-  for (const h of hits) if (!kept.some((k) => k.line === h.line && k.theme === h.theme && Math.abs(k.on - h.on) < tpq * 4)) kept.push(h);
+  for (const h of [...hits.filter((x) => x.head), ...hits.filter((x) => !x.head)])
+    if (!kept.some((k) => k.line === h.line && k.theme === h.theme && Math.abs(k.on - h.on) < tpq * (h.head && k.head ? 4 : 8))) kept.push(h);
   return kept.sort((a, b) => a.on - b.on || a.line - b.line);
 }
 
@@ -137,7 +145,7 @@ export function midiOfSpelled(p: string): number {
   return (Number(m[3]) + 1) * 12 + base + alt;
 }
 const fmt = (h: Hit, names: string[]) =>
-  `${h.bar}+${h.beat} ${names[h.line] ?? h.line} S${h.theme}${h.inverted ? " inv" : ""} from ${pitchName(h.start)}${h.cost ? ` (cost ${h.cost})` : ""}`;
+  `${h.bar}+${h.beat} ${names[h.line] ?? h.line} S${h.theme}${h.head ? "" : " (tail; head rewritten)"}${h.inverted ? " inv" : ""} from ${pitchName(h.start)}${h.cost ? ` (cost ${h.cost})` : ""}`;
 
 export function calibrate(quiet = false) {
   const p = load("pieces.json", "bwv1080-14");
