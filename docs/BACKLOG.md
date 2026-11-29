@@ -7,8 +7,10 @@ DECISIONS.md (or delete it) when it is done or dropped.
 
 Built on the dev branch: the reader fixes (D1087), voices with the band (D1088: SOLO VOICES singing, BAROQUE BAND's instruments
 doubling them 6 dB under, measured in the engine), the section MASS IN B MINOR (D1089), the Latin words (D1090), Kyrie II (D1091).
-**Waiting for the owner:** round 3 of public/dev/mass-kyrie-sound/ (the real game): (1) does G1 sound as A1 did? (2) the continuo
-played by the band's cello and harpsichord (G1) or sung (G2)? It is a sound change: nothing leaves the developer view before a yes.
+Deployed as WTC 3.43 (developer view only). **Owner (29 Nov, after 3.43): "I didn't like A1 though. I'm not the biggest fan of
+solo voices"; trying the other sounds, will say later; "continue with the rest of mass in b minor".** Until then Kyrie II keeps
+SOLO VOICES as its default (on any other sound the doublings are silent: the five lines alone). The Mass's default sound waits for
+the owner's pick; the doubling design (D1088) stays available for whichever sound is chosen.
 **Next:** Gratias and Dona nobis pacem (the transposing trumpets), then an aria; before any big chorus (10-20 lines), the
 more-than-eight-voices test of the engine and the music box, including the phone's voice cap (D1088: Kyrie II with its eight
 doublings already reaches it; the doublings give way first). Flutes play on BAROQUE BAND's oboe (it has no flute): say if that
