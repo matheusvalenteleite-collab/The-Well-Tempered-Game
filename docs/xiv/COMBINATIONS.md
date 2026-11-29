@@ -3,6 +3,13 @@
 `tools/xiv/combine.ts` (subjects from `tools/xiv/subjects.ts`), data in `data/xiv/combinations.json`, test
 `test/xiv-combine.test.ts`. Built to `COMBINE-DESIGN.md`; 29 November 2026.
 
+> **Correction (29 Nov 2026, C0 read at first hand, `literature/nottebohm.md` §2):** everything here labelled
+> Nottebohm rests on second-hand reports that were wrong on two points. His main combination uses the theme
+> **unsyncopated**, entering **first** (233:1, before S2); the "syncopation" is a one-bar change for another
+> arrangement and keeps the theme on the beat from its F, so `M12syn` is not his form. This search required all four
+> subjects together for three bars and never placed the theme before S2, so **it never tested his alignment**.
+> Prediction 1's Nottebohm details and the `nottebohmN1` lists are void until redone.
+
 ## Changes to the design (recorded)
 - Onsets keep each subject's metric phase (half-note steps only; no quarter shifts against the pulse).
 - Levels: every level Bach combines a subject at in the fragment (S1 on D, A (answer and real), F, G, inverted on

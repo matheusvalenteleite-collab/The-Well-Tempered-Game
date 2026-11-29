@@ -2,48 +2,111 @@
  "author": "Gustav Nottebohm",
  "title": "J. S. Bach's letzte Fuge",
  "reference": "Musik-Welt (ed. Max Goldstein, Berlin) 1 (1880/81), no. 20 (5 March 1881), pp. 232-236; no. 21 (12 March 1881), pp. 244-246",
- "status": "second-hand: the article was not opened (IMSLP re-edition behind a human check; RIPM subscription). Fields marked null or 'to_check' must be filled from the source before C1 treats this as Nottebohm's own text. See docs/xiv/literature/nottebohm.md.",
+ "status": "read at first hand (29 Nov 2026) in Rechtsteiner's IMSLP re-edition (Offenbach 2005, rev. 2014; text in the 1881 spelling, examples re-engraved, obvious misprints silently corrected; CC BY-NC, not committed). The 1881 print (RIPM) unread. See docs/xiv/literature/nottebohm.md section 2. The second-hand fields of the earlier version are corrected below.",
  "read_via": [
+  "Rechtsteiner's re-edition (IMSLP348435), pages 1-11",
   "O. Büsing, Bach-Jahrbuch 101 (2015), pp. 193-203 (verbatim, with Nottebohm's page numbers; reprints his p. 235 example as Beispiel 6)",
   "T. Daniel, Bach-Jahrbuch 102 (2016), pp. 45-55 (verbatim quotations, Nottebohm pp. 232-234, 246)"
  ],
  "combinations": [
   {
    "id": "N1",
-   "nottebohm_page": 234,
-   "kind": "main example: the main theme added to Bach's triple combination",
+   "page": "re-edition p. 2 (1881: p. 234)",
+   "kind": "Example 1: Bach's triple at 233-239 with the free soprano dropped, S2 an octave higher, the main theme added",
+   "key": "D minor",
    "voices_top_to_bottom": [
-    {"voice": 1, "subject": 2, "inverted": false, "from": null, "entry_offset_quarters": null},
-    {"voice": 2, "subject": 4, "inverted": false, "from": null, "entry_offset_quarters": null, "form": "Contrapunctus 1's (to_check)", "change": "syncopated: delayed by an eighth from its C sharp (beats 3-4 of its third bar), to avoid fifths"},
-    {"voice": 3, "subject": 3, "inverted": false, "from": null, "entry_offset_quarters": null},
-    {"voice": 4, "subject": 1, "inverted": false, "from": null, "entry_offset_quarters": null}
+    {
+     "voice": "S",
+     "subject": 2,
+     "from": "233:2",
+     "notes": "Bach's alto from 233:2, an octave higher"
+    },
+    {
+     "voice": "A",
+     "subject": 4,
+     "from": "233:1",
+     "form": "Contrapunctus 1's, unchanged (= tools/xiv/subjects.ts 'M12 on D'): D4 A4 F4 D4 C#4 D4 E4 F4 G4 F4 E4 D4"
+    },
+    {
+     "voice": "T",
+     "subject": 3,
+     "from": "235:3",
+     "notes": "Bach's tenor"
+    },
+    {
+     "voice": "B",
+     "subject": 1,
+     "from": "234:3",
+     "notes": "Bach's bass"
+    }
    ],
    "free_voices": 0,
-   "key": null,
-   "key_inferred": "D minor (Bach's complex at 233-239; the C sharp of the main theme) - to_check",
-   "faults_named_by_nottebohm": ["parallel fifths in bar 3 between voices 1 and 2 without the syncopation"],
-   "sources_for_this_row": "order: Büsing p. 193-194; syncopation: Daniel n. 11, Büsing p. 194; fifths: Daniel p. 51 n. 10"
+   "judged_by_C1_judge": "no error, no licence; 1 fourth over the bass; 2 of 10 strong beats without a full chord (tier: clean)",
+   "corrects": "the earlier second-hand record: the theme is not syncopated here, and it enters first (233:1), half a bar before S2; C1 required all four together for 3 bars and so never placed it"
   },
   {
-   "id": "N2",
-   "nottebohm_page": 235,
-   "kind": "one of several further arrangements: the main theme in the bass",
+   "id": "N1a",
+   "page": "re-edition p. 3",
+   "kind": "the bar-3 change, for exchanging voices 1 and 2 (theme above S2), to avoid fifths",
+   "form": "theme's C# held 2.5 quarters (tied an eighth), D a quarter, E an eighth; F back on the beat. Not C1's M12syn (which delays every later note)."
+  },
+  {
+   "id": "N0",
+   "page": "re-edition p. 3, footnote 1",
+   "kind": "the arrangement he thinks Bach most likely used first ('Nebenversetzung'): each subject in the voice and level of its first entry",
    "voices_top_to_bottom": [
-    {"voice": 1, "subject": 3, "inverted": false, "from": null, "entry_offset_quarters": null, "change": "fifth note altered (Büsing)", "note": "enters in the third bar; never overlaps the bass's statement"},
-    {"voice": 2, "subject": null, "note": "to_check (Büsing's reprint: a voice in the treble staff)"},
-    {"voice": 3, "subject": 2, "inverted": false, "from": null, "entry_offset_quarters": null},
-    {"voice": 4, "subject": 4, "inverted": false, "from": "F (as reprinted by Büsing; octave to_check)", "entry_offset_quarters": 0, "note": "its last note omitted ('u.s.w.')"}
+    {
+     "voice": "S",
+     "subject": 4
+    },
+    {
+     "voice": "A",
+     "subject": 2
+    },
+    {
+     "voice": "T",
+     "subject": 3
+    },
+    {
+     "voice": "B",
+     "subject": 1
+    }
    ],
-   "key": "F major as reprinted by Büsing (to_check)",
-   "faults_named_by_others": ["not all four voices sound together", "S3 and the main theme drift apart", "in D minor it reaches a minor II chord (Büsing pp. 199)"]
+   "note": "= Bach's 233-239 as written with the theme in the free soprano; needs N1a's bar-3 change. Rechtsteiner's endnote e writes it out with the 14-note theme on D5 from 233:1 (the editor's, not Nottebohm's).",
+   "judged_by_C1_judge": "theme unchanged on D5: clean (same counts as N1)"
   }
  ],
  "other_claims": [
-  {"page": 232, "claim": "no trace of the main theme in the fragment (accepting Spitta's premise, against his conclusion)"},
-  {"page": 233, "claim": "four subjects were planned, the fourth the main theme of the whole work"},
-  {"page": 233, "claim": "the main theme may appear in smaller note values, as in Contrapunctus 5"},
-  {"page": 234, "claim": "exchanging subjects 1 and 2 at the octave gives inverted ninths Bach would have avoided; double counterpoint at the twelfth mentioned in passing; double counterpoint at the tenth between subjects 1 and 2 (Daniel n. 15)"},
-  {"page": "235-236, 244-246", "claim": "further combinations with inversion, displacement, augmentation (Daniel p. 53); details to_check"},
-  {"page": 246, "claim": "the main theme was the cantus firmus over which the first three subjects were invented"}
- ]
+  {
+   "page": "2",
+   "claim": "the plain theme gives 'small frictions and harshnesses', almost always only in its bar 3; Bach may have varied it (smaller values as in Cp 5); some combinations offered with reservation"
+  },
+  {
+   "page": "5",
+   "claim": "combinations without eighth-note motion would be of little use in the fugue; S2 brings motion"
+  },
+  {
+   "page": "7",
+   "claim": "Bach would probably have used the theme in augmentation"
+  },
+  {
+   "page": "8",
+   "claim": "the main theme was the cantus firmus over which the three subjects were invented; the fugue was to be the last of the work"
+  }
+ ],
+ "voice_orders": {
+  "note": "p. 3, in subject numbers top to bottom (converted from his voice numbers; see nottebohm.md)",
+  "unconditional": [
+   "2-3-4-1",
+   "3-2-4-1",
+   "2-4-1-3",
+   "2-1-4-3"
+  ],
+  "conditional": [
+   "1-2-4-3",
+   "3-1-2-4",
+   "4-3-1-2"
+  ]
+ },
+ "examples_catalogue": "27 examples (pp. 2-8), catalogued in nottebohm.md section 2; exact transcription of each still to do"
 }

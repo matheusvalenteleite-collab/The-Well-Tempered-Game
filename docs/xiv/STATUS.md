@@ -130,6 +130,14 @@ next, what the owner must decide.
 - **X19 (29 Nov 2026):** the owner did not enjoy the four-subject clips. Two completions from now on: **A, without
   a fourth subject** (a triple fugue); **B, with the main theme** (its combinations reopened, more research first).
   The research plan for B and the plan for A are proposed to the owner; awaiting his go-ahead.
+- **C0 done (29 Nov 2026), Nottebohm read at first hand** (the owner's IMSLP file, Rechtsteiner's re-edition; not
+  committed): `literature/nottebohm.md` §2, `data/xiv/nottebohm.json`. **The second-hand reports were wrong:** his main
+  combination is Bach's 233-239 with the soprano dropped, S2 an octave up and the theme **unchanged, entering first
+  (233:1)**; the "syncopation" is a one-bar change for another arrangement. C1 never tested his alignment (it required
+  four voices together for three bars), so the listening page had none of his combinations (`COMBINATIONS.md`
+  corrected). He himself says the plain theme rubs, mostly in its bar 3, expects Bach to have varied it or used it
+  **augmented**, and gives 27 examples (inversion, stretto, augmentation; the theme in the bass in three).
+  `literature/to-fetch.md`: what the owner should fetch next (Tovey's PDF and Göncz's score first).
 
 ## Next
 
@@ -166,8 +174,8 @@ into the dev branch), never silently with XIV work:
    theme inside (270-287) one or two of 1, 2, 11; for 293-300 one of 3-7 (the plan names 3); for X15, 11 against 12
    and 13; and whether the clips sound right as the continuation of 228-233.
 
-0. **(C0, X17) Download Nottebohm's article from IMSLP** (work page "J.S. Bach's letzte Fuge (Nottebohm, Gustav)",
-   one PDF, 207 KB; it needs a human to pass the check) and put it on the Drive. Not blocking.
+0. ~~(C0, X17) Nottebohm's article~~ done. **Fetch the sources in `literature/to-fetch.md`**, Tovey's PDF and Göncz's
+   score first.
 
 (M1's question, whether Bach's triple fugues or the proportion arguments weigh most, is answered by 4r: the plan
 follows Bach's models and the fragment's own rhythm of sections, X18.)
