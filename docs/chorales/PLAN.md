@@ -285,3 +285,14 @@ The owner asked for all four steps in order, without conferring.
 - The surface (12 October 2026): the lower voices figured beat by beat with Bach's own figures (figures.ts),
   replacing the five-kind diminution for the generator's settings; short notes now at Bach's rate (v2 on the
   bench). The old diminution stays for the game's level 6 and its reports.
+
+## The generator page (29 November 2026)
+
+A page of its own (generator/index.html, src/generator; build: vite.generator.config.ts, then
+tools/build-generator-artifact.mjs, which gathers the recorded instruments beside it), published on claude.ai as
+"Bach Generators" (https://claude.ai/artifact/URBk8Nx3RRXtVpxXTdoVku). First screen: the chorale generator; the
+fugue, canon and unfinished-fugue generators announced. The chorale generator (src/chorale/generate/studio.ts): ten
+hymns (their settings kept out of the models), any key that keeps the melody in a soprano's compass, three stages
+(plain; harmony near the plain at Bach's rate of licences, cadences kept; Bach's figures), each for the whole or one
+phrase, the others kept (joint.ts `pin` and `bias`, the bass line's `pin`, voices.ts `pin`). Sound: the WTC
+screen's controls with light instruments only (modelled, or recorded sets under 1.3 MB: about 3 MB in all).

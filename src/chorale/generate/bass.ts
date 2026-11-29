@@ -166,9 +166,14 @@ export class BassModel {
 
   /** The bass as pitches: the octave of every degree chosen for the likeliest line (Viterbi over
    *  octaves), below the melody, within LOW..HIGH. */
-  line(m: Melody, k: Key, chain: string[], chords: string[]): Bass {
+  line(m: Melody, k: Key, chain: string[], chords: string[], pin?: (number | null)[]): Bass {
     const parts = chain.map(split);
     const cands = parts.map((p, i) => {
+      const kept = pin?.[i];
+      if (kept != null) {
+        const at = degreePitches(p.deg, k, LOW, HIGH).filter((x) => x.midi === kept);
+        if (at.length) return at;
+      }
       const top = m.notes[i].midi !== undefined ? m.notes[i].midi! - 3 : HIGH;
       const all = degreePitches(p.deg, k, LOW, HIGH);
       const below = all.filter((x) => x.midi <= top);

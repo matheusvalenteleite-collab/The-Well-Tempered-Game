@@ -30,9 +30,15 @@ export class Joint {
   private readonly T: number;
   private readonly lineWeight: number;
   private readonly daring?: DaringOption;
+  private readonly pin?: (string | null)[];
+  private readonly bias?: (i: number, chord: string, bass: string) => number;
 
-  /** With `daring`, the chords and bass moves that are Bach's licences are raised (daring.ts). */
-  constructor(h: HarmonyModel, b: BassModel, m: Melody, T = 1, lineWeight = 0, daring?: DaringOption) {
+  /** With `daring`, the chords and bass moves that are Bach's licences are raised (daring.ts). `o.pin`:
+   *  the pair ("chord|degree:position") kept at a note, null where it is free (a phrase written again
+   *  between phrases kept); `o.bias`: a factor on each pair's probability (a preference for given chords). */
+  constructor(h: HarmonyModel, b: BassModel, m: Melody, T = 1, lineWeight = 0, daring?: DaringOption, o: { pin?: (string | null)[]; bias?: (i: number, chord: string, bass: string) => number } = {}) {
+    this.pin = o.pin;
+    this.bias = o.bias;
     this.h = h;
     this.b = b;
     this.m = m;
@@ -67,8 +73,15 @@ export class Joint {
       const from = pb === "start" ? "start" : pb.slice(0, pb.indexOf(":"));
       // with daring, each pair tilted by 2^(its licences' weighted shares): the chain then draws
       // settings in proportion to their probability times the tilt of all their choices
+      const pin = this.pin?.[i];
       for (const [c, p] of this.hRow(i, pc, f))
-        for (const [x, q] of this.bRow(i, c, pb)) out.set(`${c}${SEP}${x}`, dx ? p * q * 2 ** bits(dx.weights, dx.lex.step(this.m.mode, this.m.notes[i].deg, pc, c, x, from)) : p * q);
+        for (const [x, q] of this.bRow(i, c, pb)) {
+          if (pin && pin !== `${c}${SEP}${x}`) continue;
+          const v = dx ? p * q * 2 ** bits(dx.weights, dx.lex.step(this.m.mode, this.m.notes[i].deg, pc, c, x, from)) : p * q;
+          out.set(`${c}${SEP}${x}`, this.bias ? v * this.bias(i, c, x) : v);
+        }
+      // a kept pair the models would not choose after this one: kept all the same
+      if (pin && !out.size) out.set(pin, 1e-12);
       this.rows.set(k, out);
       return out;
     };
@@ -76,6 +89,7 @@ export class Joint {
 
   private states(fixed: Fixed) {
     return (i: number) => {
+      if (this.pin?.[i]) return [this.pin[i]!];
       const cs = fixed[i] ? [fixed[i]!] : this.h.allowed(this.m.mode, this.m.notes[i].deg);
       return cs.flatMap((c) => this.b.allowed(this.m.mode, c).map((x) => `${c}${SEP}${x}`));
     };

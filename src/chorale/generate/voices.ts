@@ -209,6 +209,8 @@ export interface VoiceOptions {
    *  beats of the soprano's high point: Bach's alto rises with the melody's climax (its high point there in 26
    *  of 60 held-out chorales; the generator's, 17). */
   climax?: number;
+  /** The alto and tenor kept at a slot (null where free): a phrase written again between phrases kept. */
+  pin?: ({ alto: string; tenor: string } | null)[];
 }
 export const WEIGHTS: Required<Pick<VoiceOptions, "habits" | "moves" | "warnings">> = { habits: 1, moves: 1, warnings: 1 };
 /** The weights that make the search's probabilities match how often Bach writes each voicing, fitted on
@@ -290,6 +292,15 @@ function pairsAt(vm: VoiceModel, s: Slot, o: VoiceOptions, relax: number): Pair[
   return out;
 }
 
+/** The pairs at slot i, or only the kept one where `o.pin` keeps it (found among them, else as it is). */
+function layerAt(vm: VoiceModel, s: Slot, i: number, o: VoiceOptions): Pair[] {
+  const kept = o.pin?.[i];
+  const all = pairs(vm, s, o);
+  if (!kept) return all;
+  const same = all.filter((p) => p.alto === kept.alto && p.tenor === kept.tenor);
+  return same.length ? same : [{ alto: kept.alto, tenor: kept.tenor, a: midiOf(kept.alto), t: midiOf(kept.tenor), cost: 0 }];
+}
+
 /** Moves by direction and size: held; step up, down (1-2 semitones); third up, down (3-4); fourth or fifth
  *  up, down (5-7); larger up, down. */
 /** The alto's and tenor's motion against each other: 0 both hold, 1 oblique, 2 similar, 3 contrary. */
@@ -360,7 +371,7 @@ function moveCost(vm: VoiceModel, s0: Slot, s1: Slot, p: Pair, q: Pair, o: Voice
 
 /** The chain over pairs: each row's probabilities 2^-(cost), raised to 1/T. */
 function stepper(vm: VoiceModel, slots: Slot[], T: number, o: VoiceOptions): { step: Step; states: (i: number) => string[]; layers: Map<string, Pair>[] } {
-  const layers = slots.map((s) => new Map(pairs(vm, s, o).map((p) => [keyOf(p), p])));
+  const layers = slots.map((s, i) => new Map(layerAt(vm, s, i, o).map((p) => [keyOf(p), p])));
   const memo = new Map<string, Map<string, number>>();
   const step: Step = (i, prev) => {
     const k = `${i}${KEY}${KEY}${prev}`;
@@ -428,7 +439,7 @@ export function voiceSurprise(vm: VoiceModel, slots: Slot[], i: number, alto: (s
 export function refineLines(vm: VoiceModel, slots: Slot[], start: InnerVoices, o: VoiceOptions = {}, rounds = 2, w = 1, w3 = 1): InnerVoices {
   let alto = [...start.alto],
     tenor = [...start.tenor];
-  const layers = slots.map((s) => pairs(vm, s, o));
+  const layers = slots.map((s, i) => layerAt(vm, s, i, o));
   const same = (x: string, y: string) => midiOf(x) === midiOf(y) && letterOf(x) === letterOf(y);
   const n = slots.length;
   if (n < 4) return start;
@@ -459,7 +470,7 @@ export function refineLines(vm: VoiceModel, slots: Slot[], start: InnerVoices, o
       // at such a beat the voice holding the resolution's note may take the root or fifth instead (Bach leaves
       // the third out while the soprano suspends it): the variants added to the candidates
       early.forEach((pcE, i) => {
-        if (pcE === null) return;
+        if (pcE === null || o.pin?.[i]) return;
         const sl = slots[i];
         const others = [sl.root, ...sl.above.filter(([, r]) => r === "fifth" || r === "root").map(([l]) => l)].map((l) => pcOf(l));
         const add: Pair[] = [];
@@ -539,7 +550,8 @@ export function refineLines(vm: VoiceModel, slots: Slot[], start: InnerVoices, o
  *  alto's high point with the soprano's in 22 of 60 chorales (Bach 26, without the climax reward 17). */
 export const VOICING: VoiceOptions = { habits: 1, line: LINE, contrary: 1.3, run: 2.5, climax: 4 };
 
-export function writeVoices(vm: VoiceModel, slots: Slot[], o: VoiceOptions = VOICING): InnerVoices | null {
-  const iv = innerVoices(vm, slots, undefined, 1, o);
+/** `r`: the joint search's path drawn at temperature T (a different start for the re-writing each time), else the cheapest. */
+export function writeVoices(vm: VoiceModel, slots: Slot[], o: VoiceOptions = VOICING, r?: () => number, T = 1): InnerVoices | null {
+  const iv = innerVoices(vm, slots, r, T, o);
   return iv && refineLines(vm, slots, iv, o);
 }
