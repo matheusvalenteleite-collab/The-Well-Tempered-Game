@@ -19,7 +19,7 @@ import { LIP_VIB, TREMULANT_SWAY, lipVib, swayHold, tremulantAt } from "./shake-
 type TremulantParts = { out: AudioNode; lfo: OscillatorNode; amp: GainNode; pitch: GainNode };
 import { BRIGHT_SPAN, breathGain, breathTone, breathVib, bowGain, bowTone, dutyGain, dutyWaveAt, fingerVib, type Duty, GUITAR_VIB, brassEdgeDb, brassMix, brassOf, BRASS_EDGE, BRASS_NEUTRAL, swellBrass, swellGain, formantAt, holdMode, landing, touchLevelDb, messaGain, pulseRms, pulseWave, touchKind, tremRate, vibDepth, wahAt, widthOf, BLOOM_CENTS, BLOOM_DEFAULT, BLOOM_MOVE, BLOOM_STILL, LUTE_TAU, TOUCH_NEUTRAL, TOUCH_TAU, VOWEL_CLOSED, WAH_Q, type HoldMode } from "./touch-expr.ts";
 import { deskSeatFor, BACKING_HIGHPASS_HZ, chipMeter, BACKING_LEVEL, backingOn, bowEntry, chipVolume, dutyStep, DUTY_UP_DB, expressiveAll, registerAll, STEPPED_SOUNDS, swellToneDb, toneAll, toneLevelDb, TONE_DB_SPAN, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, giveWayFall, type GiveWay, CONSONANTS, PATCHES, grooveHits, grooveNow, harmonicsOf, type FxKind, isShaped, preset, patchFor, placeFor, sampledNow, samplePitchesNow, seatPitchesOf, pieceLayoutNow, pieceLevel, pieceLineUp, setPieceLayout, SHAPES, VOWELS, type Drum, type Kit, type Patch, type ShapedWave, type Wave } from "./sound.ts";
-import { type Plan, type PlanSlim, BOW_LAYER_GAIN, bowSetsOf, holdOff, setZones, BOSSA_KIT_FILES, BOSSA_KIT_MIDIS, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_MIDIS, BRUSH_SET, LATIN_FILES, LATIN_SET, latinMidis, ROCK_KIT_MIDIS, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, KIT_VOICES, kitMidi, TIMP_MIDIS, TIMP_SET, fileOf, type KitSet, chainOf, folderOf, loaded, loadedMidis, loadOne, nearestSample, noteInfo, planFor, rateFor, SAMPLED, setFor, setUnreachable, speakFrom, MAX_SHIFT_ANY, type Loaded, type SampledInstrument, loadPlanStaged } from "./sampled.ts";
+import { type Plan, type PlanSlim, BOW_LAYER_GAIN, bowSetsOf, holdOff, setZones, BOSSA_KIT_FILES, BOSSA_KIT_MIDIS, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_MIDIS, BRUSH_SET, LATIN_FILES, LATIN_SET, latinMidis, ROCK_KIT_MIDIS, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, KIT_VOICES, kitMidi, TIMP_MIDIS, TIMP_SET, fileOf, type KitSet, chainOf, folderOf, loaded, loadedMidis, loadOne, nearestSample, noteInfo, sustainLoop, planFor, rateFor, SAMPLED, setFor, setUnreachable, speakFrom, MAX_SHIFT_ANY, type Loaded, type SampledInstrument, loadPlanStaged } from "./sampled.ts";
 import { SmoothClock } from "./headphones.ts";
 import { hasRoom, liveRoom, roomReverb, ROOMS, type RoomId } from "./room.ts";
 import { brushBeat, type BrushSweep, type Fill } from "./jazz-drums.ts";
@@ -127,7 +127,7 @@ export const isPhone = () => typeof navigator !== "undefined" && navigator.maxTo
  * as the new one starts. A computer's is far above what a fugue asks; a phone's above what a four-voice
  * fugue with its ornaments, the riders and the rings of plucked notes usually reach.
  */
-export const VOICE_CAP = { phone: 32, computer: 64, phoneSustained: 18 };
+export const VOICE_CAP = { phone: 32, computer: 64, phoneSustained: 18, phoneChorus: 28 };
 /**
  * D313, SOLO VOICES' passages (chip.ts chainOn): crossfaded over `xf` s (its gains set at `points` + 1
  * points); the best of `tries` places drawn, each within the first `spread` s of the steady stretch, so it lasts at least
@@ -861,7 +861,7 @@ export class Bag {
 }
 
 /** D210: a note not yet ended: when it began, whether it is the player's, whether it was let go to make room. */
-type Live = { at: number; until: number; lead: boolean; stolen: boolean; sd: Sounding; w: number; spare?: true };
+type Live = { at: number; until: number; lead: boolean; stolen: boolean; sd: Sounding; w: number; spare?: number };
 
 export interface Voicing {
   timbre: Timbre;
@@ -940,8 +940,12 @@ export interface Play {
   accent?: number;
   /** D179: the player's own voice: it never dies away quickly, stands a little forward, has a touch of chorus and vibrato. */
   lead?: boolean;
-  /** D1088: a doubling instrument's note (BandVoice.as): at the cap let go before any other (its voice sounds the same note). */
-  spare?: boolean;
+  /**
+   * D1088 → D1096: a note the cap lets go before the others, by priority (the higher first, the oldest of its priority): 2 a doubling
+   * instrument's (BandVoice.as: its voice sounds the same note), 1 an accompanying instrument's in a big chorus (families.ts SPARE_*).
+   * None: a sung voice, the continuo, anything of a smaller piece; the player's own (`lead`) is never let go.
+   */
+  spare?: number;
   /**
    * D720, MY FUGUE: a take of the player's played back as one voice of several: its sound the lead's as it was
    * recorded, but routed as the band's (not the player's own bus, whose lift and balance are the live voice's).
@@ -1331,12 +1335,16 @@ export class Chip {
   visual = 0;
   /** D210: the notes not yet ended (oldest first), and how many may sound at once. */
   private voices: Live[] = [];
+  /** D1096: a big chorus (10+ lines, TouchFugue.families) playing: on a phone a larger cap (VOICE_CAP.phoneChorus). */
+  bigChorus = false;
   get cap(): number {
-    return this.phone ? (sustainedSampled() ? VOICE_CAP.phoneSustained : VOICE_CAP.phone) : VOICE_CAP.computer;
+    // D1096: a big chorus's sung lines, continuo and the player's own alone pass 18 at times (an organ's note counts its pipes):
+    // for those pieces alone a phone holds 28 sustained notes; every other piece as before.
+    return this.phone ? (sustainedSampled() ? (this.bigChorus ? VOICE_CAP.phoneChorus : VOICE_CAP.phoneSustained) : VOICE_CAP.phone) : VOICE_CAP.computer;
   }
   /** D210: how many notes were let go early to keep within the cap (for the measurements); D211: how many failed to start. */
   stolen = 0;
-  /** D1088: of those, notes that were not a doubling instrument's (Play.spare). */
+  /** D1088: of those, notes that were not a doubling instrument's (Play.spare); D1096: nor an accompanying instrument's of a big chorus: a sung voice's, the continuo's, a small piece's. */
   stolenOwn = 0;
   failed = 0;
 
@@ -2156,7 +2164,7 @@ export class Chip {
     // until its nodes report their end: where a browser is slow to report it (or never does), the
     // count grew past the cap and every new note cut the oldest still sounding: the long notes of
     // the other voices went silent and the fugue sounded as if on one monophonic instrument.
-    const entry: Live = { at: t, until: Math.max(t, at + dur) + 0.4, lead: !!p.lead, stolen: false, sd, w: bag.weight, ...(p.spare ? { spare: true as const } : {}) };
+    const entry: Live = { at: t, until: Math.max(t, at + dur) + 0.4, lead: !!p.lead, stolen: false, sd, w: bag.weight, ...(p.spare ? { spare: p.spare } : {}) };
     this.voices.push(entry);
     bag.onDone = () => {
       const i = this.voices.indexOf(entry);
@@ -2391,8 +2399,9 @@ export class Chip {
     let n = this.sounding(t);
     while (n >= this.cap) {
       let old: Live | null = null;
-      // D1088: a doubling instrument's note first (the oldest), then the oldest of the others.
-      for (const v of this.voices) if (!v.stolen && v.spare && v.until > t && (!old || v.at < old.at)) old = v;
+      // D1088: a doubling instrument's note first (the oldest); D1096: then an accompanying instrument's in a big chorus (spare 1);
+      // then the oldest of the others (a sung voice, the continuo), never the player's own.
+      for (const v of this.voices) if (!v.stolen && v.spare && v.until > t && (!old || v.spare > old.spare! || (v.spare === old.spare && v.at < old.at))) old = v;
       if (!old) for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && (!old || v.at < old.at)) old = v;
       if (!old) return;
       old.stolen = true;
@@ -2859,6 +2868,32 @@ export class Chip {
       // D249: on a phone a sustained note's extra pipes count against the cap.
       if (this.phone && !plucked) bag.weight = srcs.length;
     }
+    // D1095: a plucked string's long note held: past its pluck, the recording handed to a loop of its own ringing
+    // tone (sampled.ts sustainLoop), falling slowly (SampledInstrument.sustain); a short note the recording alone.
+    let sustained = false;
+    const su = inst.sustain;
+    if (su && plucked && !p.lute && !p.choirs && (p.lead || end - t >= su.min)) {
+      const lp = sustainLoop(ctx, rec, near, su.at, su.earliest);
+      const rate = srcs[0].src.playbackRate.value;
+      const c0 = lp ? t + lp.from / rate : Infinity;
+      if (lp && c0 + su.xf < end) {
+        const ls = bag.src(ctx.createBufferSource());
+        ls.buffer = lp.buffer;
+        ls.loop = true;
+        ls.playbackRate.value = rate;
+        const lg = bag.add(ctx.createGain());
+        lg.gain.setValueAtTime(0, t);
+        lg.gain.setValueAtTime(0, c0);
+        lg.gain.linearRampToValueAtTime(1, c0 + su.xf);
+        lg.gain.exponentialRampToValueAtTime(10 ** ((-su.dbPerS * 60) / 20), c0 + su.xf + 60);
+        g0.gain.setValueAtTime(1, c0);
+        g0.gain.linearRampToValueAtTime(0, c0 + su.xf);
+        ls.connect(lg).connect(mix);
+        ls.start(c0, 0);
+        srcs.push({ src: ls, set, m: near, mult: 1 });
+        sustained = true;
+      }
+    }
     let src: AudioNode = mix;
     // D1058: a bowed note's bow changes (Sounding.bow "change": bow.ts bowChangeShape) on their own gain.
     const artic = bl ? bag.add(ctx.createGain()) : null;
@@ -3231,7 +3266,7 @@ export class Chip {
       for (const l of lfos) halt(l, s + f.gone + 0.05);
     };
     // D184: damped at the written end (a lead note's end is its longest hold), unless it has died away first.
-    if (plucked && end > t + life) {
+    if (plucked && !sustained && end > t + life) {
       for (const x of srcs) halt(x.src, t + life + 0.05);
       for (const l of lfos) halt(l, t + life + 0.1);
     } else if (p.give && pt.bow && !plucked) giveWay(Math.max(t + 0.02, end - (p.tie ?? 0)), p.give);

@@ -1,3 +1,5 @@
+import { familyInks, type Family, BIG_CHORUS } from "./families.ts";
+
 /**
  * The voices' colours, top voice first, for two to five voices (and, D1093, nine or more): the box's notes (MusicBox.tsx) and, D670, the
  * birds of the Inventions and Sinfonias' setting (stage-bg.ts), so each bird is its voice's own colour.
@@ -12,6 +14,20 @@ const INKS: Record<number, string[]> = {
   // every voice past the fourth had. Six to eight voices keep what they had (the four, the rest ivory), nothing there changes.
   9: ["#5cb2ff", "#ff8c4a", "#c78bff", "#5fe08a", "#ff6f91", "#7fe3e0", "#b8e04a", "#d9a066", "#ecead9"],
 };
+
+/**
+ * D1096: a big chorus (ten lines or more) is coloured by family (families.ts familyInks) while it is the piece shown: the game and the
+ * screens that name its voices set it (`showFamilies`: ProtoGame, BenchApp, Selection, PlayPop), every other piece sets none. Kept apart
+ * from the piece's number of lines, which another piece (a harpsichord concerto of thirteen) shares: the table applies only to the piece
+ * that set it. A piece of nine lines or fewer never sets one: its colours are the tables above, as they were.
+ */
+let shown: { families: readonly Family[]; inks: string[] } | null = null;
+export function showFamilies(families: readonly Family[] | undefined): void {
+  if (!families || families.length < BIG_CHORUS) shown = null;
+  else if (!shown || shown.families !== families) shown = { families, inks: familyInks(families) };
+}
+
 export function inkOf(voice: number, count: number): string {
+  if (shown && count === shown.inks.length) return shown.inks[voice] ?? "#ecead9";
   return (INKS[count >= 9 ? 9 : count] ?? INKS[4])[voice] ?? "#ecead9";
 }

@@ -17,6 +17,7 @@ import { FugueAbout } from "./FugueAbout.tsx";
 import type { Performed } from "./HearSubject.tsx";
 import { lang, partName, pieceName, tr, type Lang } from "../i18n/index.ts";
 import { extrasLoaded, fugueById, loadExtras } from "../touch/fugue.ts";
+import { showFamilies } from "../touch/voice-inks.ts";
 import { fugueName } from "../touch/fugue-names.ts";
 import { fugueOfPrelude, preludeOfFugue, preludeReady, worldOf } from "../touch/prelude-plan.ts";
 import { inkOf } from "../touch/MusicBox.tsx";
@@ -389,6 +390,8 @@ export function shortPart(name: string): string {
  * voices, its best (D463: no secrets for now), the voice to play, TEMPO and SOUND, HEAR THE SUBJECT (design studio, D463). */
 function Chosen({ piece, voice, singing, setVoice, hear, best, scores, bestOld, scoresOld, tempo, sound, subject, drums, pair }: SelectionProps & { best: Readonly<Record<string, string>>; scores: Readonly<Record<string, number>>; bestOld: Readonly<Record<string, string>>; scoresOld: Readonly<Record<string, number>>; /** D980: a WTC key's two pieces, PRELUDE | FUGUE. */ pair?: { fugue: string; prelude: string; choose: (id: string) => void } }) {
   const f = fugueById(piece);
+  // D1096: the voices named below in their families' colours where the piece is a big chorus (voice-inks.ts).
+  showFamilies(f.families);
   const lv = liteLevel(piece);
   const wtc = /^wtc[12][fp]\d\d$/.test(piece);
   const name = pieceTitle(piece);

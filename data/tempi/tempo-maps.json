@@ -8,6 +8,13 @@
         { "bar": 5, "ramp": { "toBar": 6, "to": 1 }, "source": "dev-test", "edition": "invented gradual return for testing, not Bach" }
       ]
     },
+    "bwv232-01": {
+      "reference": "the fugue's own tempo (the Largo ed uno poco piano, quarter note 66)",
+      "entries": [
+        { "bar": 1, "factor": 0.606, "word": "Adagio", "source": "edition", "edition": "D1096: the word is in kuwitt's file (after the Bach-Gesellschaft) at bar 1; the pace (quarter note 40) is ours" },
+        { "bar": 5, "factor": 1, "word": "Largo ed uno poco piano", "source": "edition", "edition": "D1096: the words are in kuwitt's file at bar 5, where the long fugue begins; the pace (quarter note 66) is ours" }
+      ]
+    },
     "bwv232-10": {
       "reference": "the aria's own tempo (dotted quarter 50)",
       "entries": [
