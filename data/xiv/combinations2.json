@@ -1,0 +1,8963 @@
+{
+ "note": "XIV C2 (docs/xiv/COMBINATIONS-2.md), written by tools/xiv/combine2.ts. Every voicing of the frame: the theme first on a bar line (time 0, placed at 233:1), S2 1 or 3 quarters later, S1 and S3 at Bach's distances from S2 (233-235). k: octaves from the form as read. Scores: higher is better (formula in `weights`).",
+ "frame": {
+  "distancesFromS2": {
+   "S1": 5,
+   "S3": 9,
+   "s2At": 929
+  },
+  "s2AfterTheme": [
+   1,
+   3
+  ],
+  "levels": [
+   {
+    "key": "d",
+    "what": "Bach's level at 233 (tonic): theme on D, S2 on F, S1 on D, S3 on B flat",
+    "s2": "S2 on F",
+    "s3": "S3 on Bb",
+    "s1": [
+     "S1 on D (octave)",
+     "S1 answer on A (twelfth)",
+     "S1 real on A (twelfth)"
+    ],
+    "themes": [
+     "M12 on D",
+     "M14 on D",
+     "M12aug on D",
+     "M14aug on D"
+    ]
+   },
+   {
+    "key": "a",
+    "what": "the dominant level (Riemann 261): theme on A, S2 on C, S1 on A, S3 on F",
+    "s2": "S2 on C",
+    "s3": "S3 on F",
+    "s1": [
+     "S1 answer on A (octave)",
+     "S1 real on A (octave)",
+     "S1 real on E (twelfth)"
+    ],
+    "themes": [
+     "M12 answer on A",
+     "M12 real on A",
+     "M14 on A",
+     "M12aug answer on A",
+     "M12aug real on A",
+     "M14aug on A"
+    ]
+   },
+   {
+    "key": "g",
+    "what": "the subdominant level (Riemann 269): theme on G, S2 on B flat, S1 on G, S3 on E flat",
+    "s2": "S2 on Bb",
+    "s3": "S3 on Eb",
+    "s1": [
+     "S1 on G (octave)",
+     "S1 on D (twelfth)"
+    ],
+    "themes": [
+     "M12 on G",
+     "M14 on G",
+     "M12aug on G",
+     "M14aug on G"
+    ]
+   }
+  ]
+ },
+ "weights": {
+  "triads": 15,
+  "bass": 30,
+  "closeness": 30,
+  "errors": 10,
+  "licences": 2,
+  "bassFourths": 0,
+  "crossed": 0.25,
+  "formula": "score = 15·triads + 30·bass + 30·closeness − 10·(C1 errors, outer-voice parallels double) − 2·licences − 0.25·(quarters crossed); the unprepared 6/4 counts through bass (0 on that beat). Ranks: 1 + the number of voicings scoring strictly higher (ties share a rank)."
+ },
+ "bachTarget": {
+  "sonority": {
+   "root": 0.3,
+   "six": 0,
+   "sixfour": 0,
+   "seventh": 0.1,
+   "incomplete": 0.2,
+   "nonchord": 0.4
+  },
+  "overBass": [
+   0.16326530612244897,
+   0.04081632653061224,
+   0.02040816326530612,
+   0.12244897959183673,
+   0.22448979591836735,
+   0.061224489795918366,
+   0,
+   0.22448979591836735,
+   0,
+   0.061224489795918366,
+   0.061224489795918366,
+   0.02040816326530612
+  ],
+  "dissStrong": 0.5,
+  "dissWeak": 0.2222222222222222,
+  "strong": 10,
+  "weak": 9
+ },
+ "counts": {
+  "voicings": 5836,
+  "tiers": {
+   "fails": 3407,
+   "passes": 1857,
+   "clean": 542,
+   "clean, no 6/4": 30
+  },
+  "byTheme": {
+   "M12": {
+    "voicings": 1656,
+    "inTop100": 57,
+    "best": 1
+   },
+   "M14": {
+    "voicings": 1262,
+    "inTop100": 43,
+    "best": 11
+   },
+   "M14aug": {
+    "voicings": 1262,
+    "inTop100": 0,
+    "best": 1182
+   },
+   "M12aug": {
+    "voicings": 1656,
+    "inTop100": 0,
+    "best": 1374
+   }
+  },
+  "byLevel": {
+   "d": {
+    "voicings": 1832,
+    "inTop100": 35
+   },
+   "a": {
+    "voicings": 2148,
+    "inTop100": 45
+   },
+   "g": {
+    "voicings": 1856,
+    "inTop100": 20
+   }
+  },
+  "byS2After": {
+   "1": {
+    "voicings": 2918,
+    "inTop100": 100
+   },
+   "3": {
+    "voicings": 2918,
+    "inTop100": 0
+   }
+  },
+  "themeVoiceInTop100": {
+   "S": 14,
+   "A": 22,
+   "T": 17,
+   "B": 47
+  }
+ },
+ "calibration": {
+  "inFrame": [
+   {
+    "id": "N1",
+    "what": "Nottebohm's Example 1 (nottebohm.json N1): S2 S (Bach's alto +8ve), M12 A from 233:1, S3 T, S1 B",
+    "rank": 59,
+    "of": 5836,
+    "percentile": 1,
+    "ranks": {
+     "score": 59,
+     "withoutCloseness": 179,
+     "harmonyOnly": 131,
+     "harmonyWithoutCloseness": 473
+    },
+    "order": "S2/M/S3/S1",
+    "key": "d",
+    "s1": "octave",
+    "theme": "M12 on D",
+    "s2after": 1,
+    "parts": [
+     {
+      "voice": "S",
+      "subject": "S2",
+      "form": "S2 on F",
+      "k": 1,
+      "on": 1,
+      "at": "233:2",
+      "first": "F5"
+     },
+     {
+      "voice": "A",
+      "subject": "M",
+      "form": "M12 on D",
+      "k": 0,
+      "on": 0,
+      "at": "233:1",
+      "first": "D4"
+     },
+     {
+      "voice": "T",
+      "subject": "S3",
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 10,
+      "at": "235:3",
+      "first": "Bb3"
+     },
+     {
+      "voice": "B",
+      "subject": "S1",
+      "form": "S1 on D",
+      "k": 0,
+      "on": 6,
+      "at": "234:3",
+      "first": "D3"
+     }
+    ],
+    "verdict": {
+     "score": 55.986,
+     "harmony": 55.986,
+     "errors": 0,
+     "c1score": 0,
+     "licences": 0,
+     "bassFourths": 1,
+     "noChord": 2,
+     "crossed": 0,
+     "triads": 0.5,
+     "bass": 0.74,
+     "closeness": 0.876,
+     "strongBeats": 10,
+     "sixFours": 0,
+     "tier": "clean",
+     "faults": []
+    }
+   },
+   {
+    "id": "R255",
+    "what": "Riemann 255 (= Nottebohm's N0): M12 S on D5, S2 A, S3 T, S1 B; Bach's S2 in place of Riemann's rewritten head",
+    "rank": 59,
+    "of": 5836,
+    "percentile": 1,
+    "ranks": {
+     "score": 59,
+     "withoutCloseness": 179,
+     "harmonyOnly": 131,
+     "harmonyWithoutCloseness": 473
+    },
+    "order": "M/S2/S3/S1",
+    "key": "d",
+    "s1": "octave",
+    "theme": "M12 on D",
+    "s2after": 1,
+    "parts": [
+     {
+      "voice": "S",
+      "subject": "M",
+      "form": "M12 on D",
+      "k": 1,
+      "on": 0,
+      "at": "233:1",
+      "first": "D5"
+     },
+     {
+      "voice": "A",
+      "subject": "S2",
+      "form": "S2 on F",
+      "k": 0,
+      "on": 1,
+      "at": "233:2",
+      "first": "F4"
+     },
+     {
+      "voice": "T",
+      "subject": "S3",
+      "form": "S3 on Bb",
+      "k": 0,
+      "on": 10,
+      "at": "235:3",
+      "first": "Bb3"
+     },
+     {
+      "voice": "B",
+      "subject": "S1",
+      "form": "S1 on D",
+      "k": 0,
+      "on": 6,
+      "at": "234:3",
+      "first": "D3"
+     }
+    ],
+    "verdict": {
+     "score": 55.986,
+     "harmony": 55.986,
+     "errors": 0,
+     "c1score": 0,
+     "licences": 0,
+     "bassFourths": 1,
+     "noChord": 2,
+     "crossed": 0,
+     "triads": 0.5,
+     "bass": 0.74,
+     "closeness": 0.876,
+     "strongBeats": 10,
+     "sixFours": 0,
+     "tier": "clean",
+     "faults": []
+    }
+   },
+   {
+    "id": "R269",
+    "what": "Riemann 269, G minor: S3 S on E flat 4, S1 A on D4 (the twelfth), S2 T on B flat 3, M12 B on G2; Bach's S2 and S3",
+    "rank": 172,
+    "of": 5836,
+    "percentile": 2.9,
+    "ranks": {
+     "score": 172,
+     "withoutCloseness": 98,
+     "harmonyOnly": 103,
+     "harmonyWithoutCloseness": 58
+    },
+    "order": "S3/S1/S2/M",
+    "key": "g",
+    "s1": "twelfth",
+    "theme": "M12 on G",
+    "s2after": 1,
+    "parts": [
+     {
+      "voice": "S",
+      "subject": "S3",
+      "form": "S3 on Eb",
+      "k": 0,
+      "on": 10,
+      "at": "235:3",
+      "first": "Eb4"
+     },
+     {
+      "voice": "A",
+      "subject": "S1",
+      "form": "S1 on D",
+      "k": 1,
+      "on": 6,
+      "at": "234:3",
+      "first": "D4"
+     },
+     {
+      "voice": "T",
+      "subject": "S2",
+      "form": "S2 on Bb",
+      "k": 1,
+      "on": 1,
+      "at": "233:2",
+      "first": "Bb3"
+     },
+     {
+      "voice": "B",
+      "subject": "M",
+      "form": "M12 on G",
+      "k": -2,
+      "on": 0,
+      "at": "233:1",
+      "first": "G2"
+     }
+    ],
+    "verdict": {
+     "score": 54.082,
+     "harmony": 56.582,
+     "errors": 0,
+     "c1score": 0,
+     "licences": 0,
+     "bassFourths": 1,
+     "noChord": 0,
+     "crossed": 10,
+     "triads": 0.6,
+     "bass": 0.83,
+     "closeness": 0.756,
+     "strongBeats": 10,
+     "sixFours": 0,
+     "tier": "clean",
+     "faults": []
+    }
+   },
+   {
+    "id": "R279",
+    "what": "Riemann 279: S3 S on B flat 4, S1 A on D4, M12 T on D4, S2 B on F3; Bach's S2",
+    "rank": 1128,
+    "of": 5836,
+    "percentile": 19.3,
+    "ranks": {
+     "score": 1128,
+     "withoutCloseness": 1044,
+     "harmonyOnly": 1777,
+     "harmonyWithoutCloseness": 1716
+    },
+    "order": "S3/S1/M/S2",
+    "key": "d",
+    "s1": "octave",
+    "theme": "M12 on D",
+    "s2after": 1,
+    "parts": [
+     {
+      "voice": "S",
+      "subject": "S3",
+      "form": "S3 on Bb",
+      "k": 1,
+      "on": 10,
+      "at": "235:3",
+      "first": "Bb4"
+     },
+     {
+      "voice": "A",
+      "subject": "S1",
+      "form": "S1 on D",
+      "k": 1,
+      "on": 6,
+      "at": "234:3",
+      "first": "D4"
+     },
+     {
+      "voice": "T",
+      "subject": "M",
+      "form": "M12 on D",
+      "k": 0,
+      "on": 0,
+      "at": "233:1",
+      "first": "D4"
+     },
+     {
+      "voice": "B",
+      "subject": "S2",
+      "form": "S2 on F",
+      "k": -1,
+      "on": 1,
+      "at": "233:2",
+      "first": "F3"
+     }
+    ],
+    "verdict": {
+     "score": 39.516,
+     "harmony": 43.641,
+     "errors": 0,
+     "c1score": 0,
+     "licences": 2,
+     "bassFourths": 3,
+     "noChord": 2,
+     "crossed": 0.5,
+     "triads": 0.5,
+     "bass": 0.5,
+     "closeness": 0.705,
+     "strongBeats": 10,
+     "sixFours": 2,
+     "tier": "passes",
+     "faults": [
+      "licence appoggiatura P11 at 235:1",
+      "licence dissonance P11 at 235:1"
+     ]
+    }
+   }
+  ],
+  "riemann261": {
+   "what": "Riemann 261 (outside the frame: the theme, his tonal answer of Contrapunctus 1's form, on beat 2 together with S2): M12 answer T on A3, S2 S on C5, S1 real on A A, S3 B on F3; Bach's S2 and S3",
+   "wouldRank": 3396,
+   "of": 5836,
+   "ranks": {
+    "score": 3396,
+    "withoutCloseness": 3587,
+    "harmonyOnly": 2342,
+    "harmonyWithoutCloseness": 2436
+   },
+   "order": "S2/S1/M/S3",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 0,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "A3"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    }
+   ],
+   "verdict": {
+    "score": 16.832,
+    "harmony": 41.207,
+    "errors": 2,
+    "c1score": 2,
+    "licences": 2,
+    "bassFourths": 2,
+    "noChord": 3,
+    "crossed": 1.5,
+    "triads": 0.5,
+    "bass": 0.44,
+    "closeness": 0.684,
+    "strongBeats": 10,
+    "sixFours": 2,
+    "tier": "fails",
+    "faults": [
+     "licence appoggiatura P4 at 236:3",
+     "error unresolved A2 at 235:2",
+     "error appoggiatura A2 at 235:3",
+     "licence appoggiatura P4 at 236:3"
+    ]
+   }
+  },
+  "bachTriple": {
+   "what": "Bach's own triple 233-239 (S2 A, S1 B, S3 T, subjects only), among every triple voicing of the frame (no theme)",
+   "rank": 8,
+   "of": 434,
+   "ranks": {
+    "score": 8,
+    "withoutCloseness": 113,
+    "harmonyOnly": 9,
+    "harmonyWithoutCloseness": 191
+   },
+   "verdict": {
+    "score": 53.941,
+    "harmony": 53.941,
+    "errors": 0,
+    "c1score": 0,
+    "licences": 0,
+    "bassFourths": 0,
+    "noChord": 2,
+    "crossed": 0,
+    "triads": 0.5,
+    "bass": 0.675,
+    "closeness": 0.873,
+    "strongBeats": 8,
+    "sixFours": 0,
+    "tier": "clean, no 6/4",
+    "faults": []
+   }
+  }
+ },
+ "top": [
+  {
+   "rank": 1,
+   "order": "S1/S3/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "E5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 58.046,
+   "harmony": 58.046,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.805,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 1,
+   "order": "S1/S3/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "E5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 58.046,
+   "harmony": 58.046,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.805,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 3,
+   "order": "S3/S1/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 57.921,
+   "harmony": 58.046,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0.5,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.805,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 3,
+   "order": "S3/S1/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 57.921,
+   "harmony": 58.046,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0.5,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.805,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 5,
+   "order": "S1/S3/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 57.671,
+   "harmony": 58.046,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1.5,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.805,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 5,
+   "order": "S1/S3/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 57.671,
+   "harmony": 58.046,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1.5,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.805,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 7,
+   "order": "S1/S3/S2/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    }
+   ],
+   "score": 57.546,
+   "harmony": 58.046,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 2,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.805,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 7,
+   "order": "S1/S3/S2/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "D2"
+    }
+   ],
+   "score": 57.546,
+   "harmony": 58.046,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 2,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.805,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 9,
+   "order": "S1/S2/S3/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    }
+   ],
+   "score": 57.438,
+   "harmony": 57.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.775,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 9,
+   "order": "S1/S2/S3/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "D2"
+    }
+   ],
+   "score": 57.438,
+   "harmony": 57.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.775,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 11,
+   "order": "S1/S3/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 57.332,
+   "harmony": 57.332,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.781,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 11,
+   "order": "S3/S1/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 57.332,
+   "harmony": 57.332,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.781,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 13,
+   "order": "S2/S1/S3/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 57.188,
+   "harmony": 57.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.775,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 13,
+   "order": "S2/S1/S3/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 57.188,
+   "harmony": 57.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.775,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 13,
+   "order": "S2/S1/S3/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    }
+   ],
+   "score": 57.188,
+   "harmony": 57.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.775,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 13,
+   "order": "S2/S1/S3/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "D2"
+    }
+   ],
+   "score": 57.188,
+   "harmony": 57.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.775,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 17,
+   "order": "S1/S3/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "E5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    }
+   ],
+   "score": 57.148,
+   "harmony": 58.273,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 4.5,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.812,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 18,
+   "order": "S1/S3/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "E5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 57.131,
+   "harmony": 57.131,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.774,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 19,
+   "order": "S2/S3/M/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.079,
+   "harmony": 57.079,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.813,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 19,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.079,
+   "harmony": 57.079,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.813,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 19,
+   "order": "M/S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.079,
+   "harmony": 57.079,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.813,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 19,
+   "order": "S3/M/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.079,
+   "harmony": 57.079,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.813,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 23,
+   "order": "S1/S2/S3/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 2,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "G3"
+    }
+   ],
+   "score": 57.065,
+   "harmony": 57.065,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.762,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 23,
+   "order": "S1/S2/S3/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 2,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 57.065,
+   "harmony": 57.065,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.762,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 23,
+   "order": "S1/S2/S3/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 2,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 57.065,
+   "harmony": 57.065,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.762,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 26,
+   "order": "M/S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.038,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 26,
+   "order": "S2/S3/M/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.038,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 26,
+   "order": "M/S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.038,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 26,
+   "order": "S2/S3/M/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.038,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 26,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.038,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 26,
+   "order": "S3/M/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.038,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 26,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.038,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 26,
+   "order": "S3/M/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.038,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 34,
+   "order": "S3/S1/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    }
+   ],
+   "score": 57.023,
+   "harmony": 58.273,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 5,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.812,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 35,
+   "order": "S3/S1/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 57.006,
+   "harmony": 57.131,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0.5,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.774,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 36,
+   "order": "S1/S3/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 56.832,
+   "harmony": 57.332,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 2,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.781,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 36,
+   "order": "S1/S3/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb5"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 56.832,
+   "harmony": 57.332,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 2,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.781,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 38,
+   "order": "S2/S1/S3/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 2,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb4"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 56.815,
+   "harmony": 57.065,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.762,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 39,
+   "order": "S1/S3/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    }
+   ],
+   "score": 56.773,
+   "harmony": 58.273,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 6,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.812,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 40,
+   "order": "S1/S3/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 56.756,
+   "harmony": 57.131,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1.5,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.774,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 41,
+   "order": "S1/S3/S2/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    }
+   ],
+   "score": 56.631,
+   "harmony": 57.131,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 2,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.774,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 41,
+   "order": "S1/S3/S2/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D2"
+    }
+   ],
+   "score": 56.631,
+   "harmony": 57.131,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 2,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.774,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 43,
+   "order": "S1/S3/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M12 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on G",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 56.582,
+   "harmony": 56.582,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.756,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 43,
+   "order": "S3/S1/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M12 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on G",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 56.582,
+   "harmony": 56.582,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.756,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 45,
+   "order": "S1/S3/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "G3"
+    }
+   ],
+   "score": 56.465,
+   "harmony": 57.465,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 4,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.785,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 45,
+   "order": "S3/S1/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "G3"
+    }
+   ],
+   "score": 56.465,
+   "harmony": 57.465,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 4,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.785,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 47,
+   "order": "S1/S2/S3/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    }
+   ],
+   "score": 56.438,
+   "harmony": 56.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.741,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 47,
+   "order": "S1/S2/S3/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D2"
+    }
+   ],
+   "score": 56.438,
+   "harmony": 56.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.741,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 49,
+   "order": "S2/S1/S3/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 56.188,
+   "harmony": 56.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.741,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 49,
+   "order": "S2/S1/S3/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    }
+   ],
+   "score": 56.188,
+   "harmony": 56.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.741,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 49,
+   "order": "S2/S1/S3/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D2"
+    }
+   ],
+   "score": 56.188,
+   "harmony": 56.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.741,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 52,
+   "order": "S1/S2/S3/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M12 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 2,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on G",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "G3"
+    }
+   ],
+   "score": 56.155,
+   "harmony": 56.155,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.732,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 52,
+   "order": "S1/S2/S3/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M12 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 2,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on G",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 56.155,
+   "harmony": 56.155,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.732,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 52,
+   "order": "S1/S2/S3/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M12 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 2,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on G",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 56.155,
+   "harmony": 56.155,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.732,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 55,
+   "order": "S1/S3/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M12 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on G",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 56.082,
+   "harmony": 56.582,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 2,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.756,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 55,
+   "order": "S1/S3/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M12 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb5"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on G",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 56.082,
+   "harmony": 56.582,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 2,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.756,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 57,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 56.079,
+   "harmony": 57.079,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 4,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.813,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 57,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 56.079,
+   "harmony": 57.079,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 4,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.813,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S2/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/M/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S2/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S3/S2/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/M/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S2/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 2,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/M/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S3/S2/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S3/M/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S3/M/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S3/S2/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S3/S2/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S2/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 2,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S3/S2/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 2,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/M/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S3/M/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S3/S2/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 2,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/S3/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 93,
+   "order": "S1/S3/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "G3"
+    }
+   ],
+   "score": 55.965,
+   "harmony": 57.465,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 6,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.785,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 93,
+   "order": "S1/S3/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 2,
+     "on": 6,
+     "at": "234:3",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb5"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "G3"
+    }
+   ],
+   "score": 55.965,
+   "harmony": 57.465,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 6,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.785,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 95,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.913,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 4.5,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 95,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.913,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 4.5,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 95,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.913,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 4.5,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 95,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 real on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 real on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 55.913,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 4.5,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 99,
+   "order": "S2/S1/S3/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M12 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 2,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb4"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on G",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 55.905,
+   "harmony": 56.155,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.732,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 100,
+   "order": "S1/S2/M/S3",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    }
+   ],
+   "score": 55.688,
+   "harmony": 57.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 7,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.775,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  }
+ ],
+ "bestPerOrder": [
+  {
+   "rank": 1,
+   "order": "S1/S3/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "E5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 58.046,
+   "tier": "clean"
+  },
+  {
+   "rank": 3,
+   "order": "S3/S1/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 57.921,
+   "tier": "clean"
+  },
+  {
+   "rank": 9,
+   "order": "S1/S2/S3/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    }
+   ],
+   "score": 57.438,
+   "tier": "clean"
+  },
+  {
+   "rank": 13,
+   "order": "S2/S1/S3/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 57.188,
+   "tier": "clean"
+  },
+  {
+   "rank": 19,
+   "order": "S2/M/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.079,
+   "tier": "clean, no 6/4"
+  },
+  {
+   "rank": 19,
+   "order": "S2/S3/M/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.079,
+   "tier": "clean, no 6/4"
+  },
+  {
+   "rank": 19,
+   "order": "S3/M/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.079,
+   "tier": "clean, no 6/4"
+  },
+  {
+   "rank": 19,
+   "order": "M/S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.079,
+   "tier": "clean, no 6/4"
+  },
+  {
+   "rank": 59,
+   "order": "M/S2/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "tier": "clean"
+  },
+  {
+   "rank": 59,
+   "order": "S3/S2/M/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D2"
+    }
+   ],
+   "score": 55.986,
+   "tier": "clean"
+  },
+  {
+   "rank": 100,
+   "order": "S1/S2/M/S3",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    }
+   ],
+   "score": 55.688,
+   "tier": "clean"
+  },
+  {
+   "rank": 101,
+   "order": "S1/S3/M/S2",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F3"
+    }
+   ],
+   "score": 55.648,
+   "tier": "clean"
+  },
+  {
+   "rank": 101,
+   "order": "S3/S1/M/S2",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "A3"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F3"
+    }
+   ],
+   "score": 55.648,
+   "tier": "clean"
+  },
+  {
+   "rank": 103,
+   "order": "S2/S3/S1/M",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 55.608,
+   "tier": "clean"
+  },
+  {
+   "rank": 112,
+   "order": "S2/S1/M/S3",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    }
+   ],
+   "score": 55.438,
+   "tier": "clean"
+  },
+  {
+   "rank": 145,
+   "order": "S3/S2/S1/M",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "D2"
+    }
+   ],
+   "score": 54.508,
+   "tier": "clean"
+  },
+  {
+   "rank": 201,
+   "order": "S1/M/S3/S2",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F3"
+    }
+   ],
+   "score": 52.9,
+   "tier": "clean"
+  },
+  {
+   "rank": 208,
+   "order": "M/S3/S1/S2",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb4"
+    },
+    {
+     "voice": "T",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F3"
+    }
+   ],
+   "score": 52.893,
+   "tier": "clean"
+  },
+  {
+   "rank": 225,
+   "order": "S3/M/S1/S2",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "E3"
+    },
+    {
+     "voice": "B",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -2,
+     "on": 1,
+     "at": "233:2",
+     "first": "C3"
+    }
+   ],
+   "score": 52.768,
+   "tier": "clean"
+  },
+  {
+   "rank": 258,
+   "order": "M/S1/S3/S2",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "A3"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F3"
+    }
+   ],
+   "score": 52.4,
+   "tier": "clean"
+  },
+  {
+   "rank": 288,
+   "order": "M/S2/S1/S3",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    }
+   ],
+   "score": 51.986,
+   "tier": "clean"
+  },
+  {
+   "rank": 288,
+   "order": "S2/M/S1/S3",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    }
+   ],
+   "score": 51.986,
+   "tier": "clean"
+  },
+  {
+   "rank": 430,
+   "order": "S1/M/S2/S3",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "E5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    }
+   ],
+   "score": 50.098,
+   "tier": "passes"
+  },
+  {
+   "rank": 486,
+   "order": "M/S1/S2/S3",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 2,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    }
+   ],
+   "score": 49.348,
+   "tier": "passes"
+  }
+ ],
+ "picks": [
+  {
+   "rank": 1,
+   "order": "S1/S3/S2/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "E5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": -2,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 58.046,
+   "harmony": 58.046,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.805,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 9,
+   "order": "S1/S2/S3/M",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    }
+   ],
+   "score": 57.438,
+   "harmony": 57.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.775,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 11,
+   "order": "S3/S1/S2/M",
+   "key": "g",
+   "s1": "twelfth",
+   "theme": "M14 on G",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on Eb",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "Eb5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on Bb",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on G",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "G2"
+    }
+   ],
+   "score": 57.332,
+   "harmony": 57.332,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.83,
+   "closeness": 0.781,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 19,
+   "order": "S2/S3/M/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.079,
+   "harmony": 57.079,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.813,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 26,
+   "order": "M/S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M12 answer on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 answer on A",
+     "k": 0,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 57.038,
+   "harmony": 57.038,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.6,
+   "bass": 0.79,
+   "closeness": 0.811,
+   "strongBeats": 10,
+   "sixFours": 1,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 49,
+   "order": "S2/S1/S3/M",
+   "key": "a",
+   "s1": "twelfth",
+   "theme": "M14 on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S1",
+     "form": "S1 real on E",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "E4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "M",
+     "form": "M14 on A",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A2"
+    }
+   ],
+   "score": 56.188,
+   "harmony": 56.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 1,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.741,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "M/S2/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D5"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 59,
+   "order": "S2/M/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": "M14 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 1,
+     "on": 1,
+     "at": "233:2",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14 on D",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 55.986,
+   "harmony": 55.986,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.74,
+   "closeness": 0.876,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 100,
+   "order": "S1/S2/M/S3",
+   "key": "d",
+   "s1": "twelfth",
+   "theme": "M12 on D",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A4"
+    },
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "M",
+     "form": "M12 on D",
+     "k": -1,
+     "on": 0,
+     "at": "233:1",
+     "first": "D3"
+    },
+    {
+     "voice": "B",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    }
+   ],
+   "score": 55.688,
+   "harmony": 57.438,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 1,
+   "noChord": 0,
+   "crossed": 7,
+   "triads": 0.6,
+   "bass": 0.84,
+   "closeness": 0.775,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "clean",
+   "faults": []
+  },
+  {
+   "rank": 1182,
+   "order": "S3/M/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": "M14aug on A",
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "A",
+     "subject": "M",
+     "form": "M14aug on A",
+     "k": 1,
+     "on": 0,
+     "at": "233:1",
+     "first": "A4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 38.775,
+   "harmony": 42.775,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 2,
+   "bassFourths": 2,
+   "noChord": 4,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.5,
+   "closeness": 0.676,
+   "strongBeats": 10,
+   "sixFours": 0,
+   "tier": "passes",
+   "faults": [
+    "licence appoggiatura m7 at 236:3",
+    "licence parallel octaves at 238:4"
+   ]
+  }
+ ],
+ "triplesTop": [
+  {
+   "rank": 1,
+   "order": "S2/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": null,
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "A3"
+    }
+   ],
+   "score": 56.01,
+   "harmony": 56.01,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.8,
+   "closeness": 0.817,
+   "strongBeats": 8,
+   "sixFours": 0,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 1,
+   "order": "S2/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": null,
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 56.01,
+   "harmony": 56.01,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.8,
+   "closeness": 0.817,
+   "strongBeats": 8,
+   "sixFours": 0,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 1,
+   "order": "S2/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": null,
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 56.01,
+   "harmony": 56.01,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.8,
+   "closeness": 0.817,
+   "strongBeats": 8,
+   "sixFours": 0,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 1,
+   "order": "S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": null,
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 56.01,
+   "harmony": 56.01,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.8,
+   "closeness": 0.817,
+   "strongBeats": 8,
+   "sixFours": 0,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 1,
+   "order": "S2/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": null,
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": -1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 56.01,
+   "harmony": 56.01,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.8,
+   "closeness": 0.817,
+   "strongBeats": 8,
+   "sixFours": 0,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 1,
+   "order": "S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": null,
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 56.01,
+   "harmony": 56.01,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.8,
+   "closeness": 0.817,
+   "strongBeats": 8,
+   "sixFours": 0,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 1,
+   "order": "S3/S2/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": null,
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 1,
+     "on": 10,
+     "at": "235:3",
+     "first": "F5"
+    },
+    {
+     "voice": "T",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": -1,
+     "on": 1,
+     "at": "233:2",
+     "first": "C4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 answer on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 56.01,
+   "harmony": 56.01,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 1,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.8,
+   "closeness": 0.817,
+   "strongBeats": 8,
+   "sixFours": 0,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 8,
+   "order": "S2/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": null,
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "A3"
+    }
+   ],
+   "score": 53.941,
+   "harmony": 53.941,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.675,
+   "closeness": 0.873,
+   "strongBeats": 8,
+   "sixFours": 0,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 8,
+   "order": "S2/S3/S1",
+   "key": "d",
+   "s1": "octave",
+   "theme": null,
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "A",
+     "subject": "S2",
+     "form": "S2 on F",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "F4"
+    },
+    {
+     "voice": "T",
+     "subject": "S3",
+     "form": "S3 on Bb",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "Bb3"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 on D",
+     "k": 0,
+     "on": 6,
+     "at": "234:3",
+     "first": "D3"
+    }
+   ],
+   "score": 53.941,
+   "harmony": 53.941,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.675,
+   "closeness": 0.873,
+   "strongBeats": 8,
+   "sixFours": 0,
+   "tier": "clean, no 6/4",
+   "faults": []
+  },
+  {
+   "rank": 8,
+   "order": "S2/S3/S1",
+   "key": "a",
+   "s1": "octave",
+   "theme": null,
+   "s2after": 1,
+   "parts": [
+    {
+     "voice": "S",
+     "subject": "S2",
+     "form": "S2 on C",
+     "k": 0,
+     "on": 1,
+     "at": "233:2",
+     "first": "C5"
+    },
+    {
+     "voice": "A",
+     "subject": "S3",
+     "form": "S3 on F",
+     "k": 0,
+     "on": 10,
+     "at": "235:3",
+     "first": "F4"
+    },
+    {
+     "voice": "B",
+     "subject": "S1",
+     "form": "S1 real on A",
+     "k": -1,
+     "on": 6,
+     "at": "234:3",
+     "first": "A2"
+    }
+   ],
+   "score": 53.941,
+   "harmony": 53.941,
+   "errors": 0,
+   "c1score": 0,
+   "licences": 0,
+   "bassFourths": 0,
+   "noChord": 2,
+   "crossed": 0,
+   "triads": 0.5,
+   "bass": 0.675,
+   "closeness": 0.873,
+   "strongBeats": 8,
+   "sixFours": 0,
+   "tier": "clean, no 6/4",
+   "faults": []
+  }
+ ]
+}

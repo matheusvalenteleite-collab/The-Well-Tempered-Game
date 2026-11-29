@@ -7,7 +7,11 @@
  *   Riemann (1895; IMSLP 1026913, retyped by Ryoichi Kazumi, CC BY 4.0): his whole ending (240-288), and each of his
  *   four quadruple combinations (255, 261, 269, 279) with the five bars before it as context.
  *
+ *   Göncz and Tovey (--goncz, --tovey): read from their PDFs by tools/xiv/vecread.py; private pages, written to --out
+ *   (never to the repository: CC BY-NC).
+ *
  * usage: node tools/xiv/listen3.ts <riemann.mxl> [--no-audio]
+ *        node tools/xiv/listen3.ts <tovey.json> --tovey --out <dir outside the repository> [--no-audio]
  */
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -55,12 +59,15 @@ export function readCompletion(path: string): { notes: LNote[]; statements: { vo
   return { notes: notes.sort((a, b) => a.at - b.at || b.midi - a.midi), statements: hits.map((h) => ({ voice: voiceOf(h.line), subject: h.theme, bar: h.bar, beat: h.beat, head: h.head, on: h.on / TPQ + shift })) };
 }
 
-/** A completion read by tools/xiv/vecread.py (JSON: voices 0-3 = S A T B, times in quarters from 1:1). */
-export function readVecJson(path: string): LNote[] {
+/** A completion read by tools/xiv/vecread.py (JSON: voices 0-3 = S A T B, times in quarters from 1:1). Notes the
+ * reader could not fit into four voices (voice 4: chords added at cadences) are played, as free notes of the voice
+ * nearest in pitch. `loose` (from bar `looseFrom` on) widens the subject finder for a completer's own inversions. */
+export function readVecJson(path: string, loose: Partial<Record<number, number>> = {}, looseFrom = Infinity): LNote[] {
   const d = JSON.parse(readFileSync(path, "utf8")) as { bars: [number, number][]; notes: [number, number, number, number][] };
   const lines = [0, 1, 2, 3].map((v) => d.notes.filter((n) => n[0] === v).map((n) => [n[1] * TPQ, n[2] * TPQ, n[3]] as [number, number, number]).sort((a, b) => a[0] - b[0]));
   const bars = d.bars.map(([n, on]) => ({ n, on: on * TPQ }));
-  const hits = findEntries(lines, bars, TPQ);
+  const fromOn = (bars.find((b) => b.n === looseFrom)?.on ?? Infinity) - 1e-6;
+  const hits = [...findEntries(lines, bars, TPQ).filter((h) => h.on < fromOn), ...(fromOn < Infinity ? findEntries(lines, bars, TPQ, loose).filter((h) => h.on >= fromOn) : [])];
   const len: Record<number, number> = { 1: formLength(forms().find((f) => f.name === "S1 on D")!.notes), 2: formLength(forms().find((f) => f.name === "S2 on F")!.notes), 3: formLength(forms().find((f) => f.name === "S3 on Bb")!.notes), 4: formLength(forms().find((f) => f.name === "M14 on D")!.notes) };
   const notes: LNote[] = [];
   lines.forEach((l, li) => {
@@ -70,6 +77,11 @@ export function readVecJson(path: string): LNote[] {
       notes.push({ voice: VOICES[li], subject: h ? ((h.theme === 4 ? "M" : `S${h.theme}`) as Subj) : "free", midi, at, dur: dur / TPQ });
     }
   });
+  for (const [, on, dur, midi] of d.notes.filter((n) => n[0] >= 4)) {
+    const sounding = notes.filter((n) => n.at <= on + 1e-9 && n.at + n.dur > on + 1e-9);
+    const near = sounding.sort((a, b) => Math.abs(a.midi - midi) - Math.abs(b.midi - midi))[0];
+    notes.push({ voice: near?.voice ?? "A", subject: "free", midi, at: on, dur });
+  }
   return notes.sort((a, b) => a.at - b.at || b.midi - a.midi);
 }
 
@@ -120,6 +132,28 @@ export function buildGoncz(jsonPath: string): Clip3[] {
   return clips;
 }
 
+/** Tovey's completion (Frykman's keyboard typesetting, IMSLP 509563, read by vecread.py): the whole ending, and his
+ * five quadruple combinations, each labelled in the print by its kind of invertible counterpoint (263 "Orig.
+ * Inversus", 271 "12th Rectus", 280 "12th Inversus", 290 and 306 "Orig. Rectus"). */
+export function buildTovey(jsonPath: string): Clip3[] {
+  const t = readVecJson(jsonPath, { 4: 3 }, 240);
+  const src = "Tovey (1931), typeset by Gervais Frykman (IMSLP 509563, CC BY-NC), read from the PDF";
+  const end = Math.max(...t.map((n) => n.at + n.dur));
+  const clips: Clip3[] = [{ label: "T0", group: "tovey", line: "Tovey's whole ending, bars 240-317, after Bach's last bars", order: "all voices as he wrote them", source: src, from: q(240, 1), to: end, ctxFrom: q(233, 1), hasTheme: true, notes: cut(t, q(240, 1), end + 1), context: cut(t, q(233, 1), q(240, 1)) }];
+  const combos: [string, number, number, string][] = [
+    ["T1", q(263, 1), q(271, 1), "all four inverted, the theme in the alto (bar 263, his 'Orig. Inversus')"],
+    ["T2", q(271, 1), q(280, 1), "the theme in the bass, the others at the twelfth (bar 271, '12th Rectus')"],
+    ["T3", q(280, 1), q(290, 1), "all four inverted, the theme in the tenor, at the twelfth (bar 280, '12th Inversus')"],
+    ["T4", q(290, 1), q(298, 1), "the theme in the tenor, the original layout (bar 290, 'Orig. Rectus')"],
+    ["T5", q(306, 1), end + 1, "his last: the theme on top, to the end (bar 306, 'Orig. Rectus')"],
+  ];
+  for (const [label, from, to, line] of combos) {
+    const notes = cut(t, from, to);
+    clips.push({ label, group: "tovey", line: `Tovey: ${line}`, order: orderAt(t, from + 12), source: `${src}; bars ${where(from)}-${where(to)}`, from, to: Math.max(...notes.map((n) => n.at + n.dur)), ctxFrom: from - 20, hasTheme: true, notes, context: cut(t, from - 20, from) });
+  }
+  return clips;
+}
+
 export const takesOf3 = (c: Clip3) => {
   const t: { file: string; mode: "alone" | "context" | "solo"; slow: boolean }[] = [];
   for (const slow of [false, true]) for (const mode of ["alone", "context", "solo"] as const) t.push({ file: `${c.label}-${mode}${slow ? "-slow" : ""}.mp3`, mode, slow });
@@ -142,12 +176,21 @@ const PAGE_GONCZ = {
   groups: { goncz: ["Zoltán Göncz (1992)", "90 added bars. From bar 268 a 'permutational matrix': four quadruple combinations seven bars apart, the main theme in a different voice each time (soprano, bass, tenor, alto), each entering on the bar line with the second subject a beat later; a last combination at 312."] },
 };
 
+const PAGE_TOVEY = {
+  tab: "Tovey's Completion",
+  title: "Contrapunctus 14: Tovey's ending, by ear",
+  intro: "Donald Francis Tovey's completion (1931), played from Gervais Frykman's typeset keyboard score in the same plain organ sound as the other pages. The notes were read from the PDF by program (checked on Bach's bars: 98% of notes right, 95% in the right voice), so an odd note may be wrong, most likely in the dense last bars. For private listening only (the typesetting is CC BY-NC). Reply with the labels you like.",
+  groups: { tovey: ["Donald Francis Tovey (1931)", "78 added bars. Tovey builds the ending on invertible counterpoint and labels each combination in the score: the three subjects at the twelfth (240, 'rectus'; 251, 'inversus'), then five quadruple combinations with the main theme: 263 all inverted, 271 the theme in the bass, 280 all inverted again, 290 and 306 the original layout, the last with the theme on top. In each the theme enters first, on the bar line, the second subject a beat later."] },
+};
+
 async function main() {
   const [path] = process.argv.slice(2).filter((a) => !a.startsWith("--"));
   const goncz = process.argv.includes("--goncz");
-  const OUT3 = goncz ? process.argv[process.argv.indexOf("--out") + 1] : OUT3_DEFAULT;
-  const clips = goncz ? buildGoncz(path) : buildClips3(path);
+  const tovey = process.argv.includes("--tovey");
+  const OUT3 = goncz || tovey ? process.argv[process.argv.indexOf("--out") + 1] : OUT3_DEFAULT;
+  const clips = goncz ? buildGoncz(path) : tovey ? buildTovey(path) : buildClips3(path);
   if (goncz) Object.assign(PAGE, PAGE_GONCZ);
+  if (tovey) Object.assign(PAGE, PAGE_TOVEY);
   mkdirSync(`${OUT3}/midi`, { recursive: true });
   for (const c of clips) writeFileSync(`${OUT3}/midi/${c.label}.mid`, writeMidi(c.notes, c.from, TEMPO));
   writeFileSync(`${OUT3}/clips.json`, JSON.stringify({ note: "XIV P5a'' (docs/xiv/LISTEN-3.md), written by tools/xiv/listen3.ts from the completers' files (not committed). Times in quarters from 1:1.", tempo: TEMPO, slow: SLOW, clips: clips.map((c) => ({ ...c, takes: takesOf3(c) })) }, null, 0).replace(/\{"voice"/g, '\n{"voice"'));

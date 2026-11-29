@@ -5,9 +5,15 @@ glyphs with exact positions; staff lines, stems, bar lines and beams are vector 
 notes: voice, onset and duration in quarters from bar 1, MIDI pitch.
 
 It is checked, not trusted: the completions it is used on print Bach's bars 1-239 before their own, so their notes
-there must reproduce the fragment (tools/xiv/vecread-check.ts compares them with data/touch/pieces.json).
+there must reproduce the fragment (tools/xiv/vecread_check.py compares them with data/touch/pieces.json).
 
 Needs pdfminer.six (pip install pdfminer.six; not a dependency of the game).
+
+Keyboard scores (--voices-per-staff 2, e.g. Tovey's): each staff's stem-up and stem-down lines are timed separately,
+then the notes are dealt to 2 x staves voices by stem direction and staff first, smallest leaps second. Notes beyond
+that many voices (cadential chords) are kept as voice 2 x staves. Checked on Tovey (98.5 % of Bach's notes voice-blind,
+95.5 % per voice) and Göncz (unchanged by the keyboard work). VECREAD_DEBUG_BAR=n prints one bar's events to stderr;
+"barpos" in the output says where each bar is printed (page, x, y), for checking by eye.
 
 usage: python3 tools/xiv/vecread.py <score.pdf> --staves N [--voices-per-staff 1|2] [--bar 4] [--first-bar 1] > notes.json
 Output: {"bars": [[n, onset], ...], "notes": [[voice, onset, dur, midi], ...], "warnings": [...]}
@@ -26,6 +32,8 @@ ACC = {"#": 1, "b": -1, "n": 0, "Ü": 2, "º": -2}
 # Clef glyph -> (diatonic step of the line the glyph's origin sits on). Steps: C4 = 28 (7 * octave + letter index).
 CLEFS = {"&": 7 * 4 + 4, "V": 7 * 3 + 4, "?": 7 * 3 + 3, "B": 7 * 4 + 0}
 LETTER_PC = [0, 2, 4, 5, 7, 9, 11]
+import os
+DEBUG_BAR = int(os.environ.get("VECREAD_DEBUG_BAR", "0"))
 
 
 def walk(o, chars, lines, shapes):
@@ -60,6 +68,12 @@ def origin(c):
     return c.matrix[4], c.matrix[5]
 
 
+UNUSED, STEM_PENALTY = float(os.environ.get('VR_UNUSED', '8')), float(os.environ.get("VR_STEM", "25"))
+
+
+OVERFLOW = []
+
+
 def separate(notes, nv):
     """Voices for a keyboard score: at each onset the new notes, highest first, go to the free voices (those whose
     last note has ended) so that pitch order is kept against the voices still sounding and the leaps are smallest."""
@@ -75,6 +89,11 @@ def separate(notes, nv):
         busy = {v: last[v][0] for v in range(nv) if v not in free}
         best, bc = None, 1e18
         if len(new) > len(free):
+            # More notes than free voices (a chord added at a cadence, or a voice misread): the extra notes are kept as
+            # voice nv (an "extra" line) rather than dropped; they are counted in the warnings.
+            for n in new[len(free):]:
+                n[0] = nv
+            OVERFLOW.append((on, len(new) - len(free)))
             new = new[: len(free)]
         for combo in combinations(free, len(new)):
             cost = 0.0
@@ -82,7 +101,12 @@ def separate(notes, nv):
                 if last[v] is not None:
                     cost += abs(n[3] - last[v][0])
                 else:
-                    cost += abs(n[3] - [74, 65, 58, 50, 74, 65, 58, 50][v % 8]) / 2
+                    cost += abs(n[3] - [74, 65, 58, 50, 74, 65, 58, 50][v % 8]) / 2 + UNUSED
+                # Keyboard layout: staff k's stem-up line is voice 2k, its stem-down line voice 2k + 1.
+                if len(n) > 8 and n[6] is not None:
+                    d = "up" if "up" in n[8:] else "dn" if "dn" in n[8:] else None
+                    if d is not None and v != 2 * n[6] + (0 if d == "up" else 1):
+                        cost += STEM_PENALTY
                 for bv, bp in busy.items():
                     if bv < v and n[3] > bp:
                         cost += 40
@@ -100,6 +124,7 @@ def read(path, nstaves, vps, barlen, first_bar):
     warnings = []
     notes_out = []  # (voice, onset, dur, midi, tie_fwd, tie_back)
     bars_out = []
+    barpos = []  # [bar, page, x0, x1, y_top, y_bottom]: where each bar is printed (for checking by eye)
     bar_no = first_bar
     tie_carry = {}  # voice -> midi of a note tied over a system break
     main_size = None
@@ -185,6 +210,7 @@ def read(path, nstaves, vps, barlen, first_bar):
                     keysig[k][step % 7] = ACC[c.get_text()]
             # Beams: straight shapes wider than a space, not arcs.
             beams = []
+            flat_ties = []
             seen = set()
             for sh in shapes:
                 if not in_sys((sh.y0 + sh.y1) / 2) or sh.x1 - sh.x0 < 0.8 * s:
@@ -195,6 +221,10 @@ def read(path, nstaves, vps, barlen, first_bar):
                     continue
                 if len(pts) > 6:
                     continue  # an arc: tie or slur
+                if sh.y1 - sh.y0 < 0.3 * s and len({round(p[1], 1) for p in pts}) <= 1:
+                    flat_ties.append(sh)  # a tie or slur flattened to its end points (Sibelius/Opus exports)
+                    seen.add(key)
+                    continue
                 if sh.y1 - sh.y0 > 0.6 * (sh.x1 - sh.x0) + 2.5:
                     continue
                 seen.add(key)
@@ -205,9 +235,11 @@ def read(path, nstaves, vps, barlen, first_bar):
                     right = [p for p in pts if p[0] > max(xs) - 0.5]
                     yl = sum(p[1] for p in left) / len(left)
                     yr = sum(p[1] for p in right) / len(right)
+                    th = (max(p[1] for p in left) - min(p[1] for p in left)) / 2
                 else:
                     yl = yr = (sh.y0 + sh.y1) / 2
-                beams.append((sh.x0, sh.x1, yl, yr))
+                    th = (sh.y1 - sh.y0) / 2
+                beams.append((sh.x0, sh.x1, yl, yr, th))
             arcs = []
             for sh in shapes:
                 pts = getattr(sh, "pts", [])
@@ -218,6 +250,21 @@ def read(path, nstaves, vps, barlen, first_bar):
                         arcs.append(sh)
             stems = [l for l in vl if not any(abs(l.x0 - bx) < 1 for bx in sysbars)]
 
+            # Accidentals to heads: each glyph to the nearest head to its right at its height; in a chord the
+            # accidentals stack in columns, so a glyph further left is accepted when another accidental lies between.
+            acc_of = {}
+            accs = [c for c in sc if c.get_text() in ACC]
+            for c in accs:
+                cx, cy = origin(c)
+                cands = [h for h in heads if abs(origin(h)[1] - cy) < 0.3 * s and -0.6 < h.x0 - c.x1 < 3.6 * s]
+                if not cands:
+                    continue
+                h = min(cands, key=lambda h: h.x0)
+                gap = h.x0 - c.x1
+                stacked = any(d is not c and c.x1 - 0.5 < origin(d)[0] < h.x0 for d in accs if abs(origin(d)[1] - cy) < 4 * s)
+                if gap < 1.8 * s or stacked:
+                    if id(h) not in acc_of or gap < 1.8 * s:
+                        acc_of[id(h)] = ACC[c.get_text()]
             # Events per staff.
             events = defaultdict(list)  # staff -> list of dict
             for h in heads:
@@ -226,41 +273,57 @@ def read(path, nstaves, vps, barlen, first_bar):
                 if k is None:
                     continue
                 w = h.x1 - h.x0
-                # Stem: a vertical line at the head's left or right edge with one end at the head.
-                stem, up = None, None
+                # Stems: a vertical line at the head's right edge running up from it (or through it, in a chord), or
+                # at its left edge running down. A head with both is shared by two voices (one note each).
+                found = []
+                tol = max(1.2, 0.45 * s)
                 for l in stems:
-                    if abs(l.x0 - h.x1) < 1.2 and abs(l.y0 - hy) < 0.8 * s and l.y1 > hy + s:
-                        stem, up = l, True
-                        break
-                    if abs(l.x0 - h.x0) < 1.2 and abs(l.y1 - hy) < 0.8 * s and l.y0 < hy - s:
-                        stem, up = l, False
-                        break
-                base = HEADS[h.get_text()]
-                nflag = 0
-                if base == 1.0 and stem is not None:
-                    end = stem.y1 if up else stem.y0
-                    sx = stem.x0
-                    for (bx0, bx1, yl, yr) in beams:
-                        if bx0 - 1 <= sx <= bx1 + 1:
-                            y = yl + (yr - yl) * ((sx - bx0) / max(bx1 - bx0, 1e-6))
-                            if abs(y - end) < 3.2 * s and ((up and y <= end + s) or (not up and y >= end - s)):
-                                nflag += 1
-                    for c in sc:
-                        t = c.get_text()
-                        cx, cy = origin(c)
-                        if up and t in FLAGS_UP and abs(cx - sx) < 1.5 * s and abs(cy - end) < 2 * s:
-                            nflag = max(nflag, FLAGS_UP[t])
-                        if not up and t in FLAGS_DN and abs(cx - sx) < 1.5 * s and abs(cy - end) < 2 * s:
-                            nflag = max(nflag, FLAGS_DN[t])
-                dur = base / (2 ** nflag)
-                ndots = sum(1 for c in sc if c.get_text() == "." and h.x1 + 0.3 < origin(c)[0] < h.x1 + 2.2 * s and abs(origin(c)[1] - hy) <= 0.6 * s)
-                dur = dur * (1.5 if ndots == 1 else 1.75 if ndots >= 2 else 1)
-                # Local accidental: a glyph just left of the head at the same height.
-                acc = None
-                for c in sc:
-                    if c.get_text() in ACC and 0 < h.x0 - c.x1 < 1.8 * s and abs(origin(c)[1] - hy) < 0.3 * s:
-                        acc = ACC[c.get_text()]
-                events[k].append({"kind": "note", "x": hx, "y": hy, "dur": dur, "up": up, "acc": acc, "w": w, "h": h})
+                    if abs(l.x0 - h.x1) < tol and l.y0 - 0.8 * s < hy < l.y1 - s and not any(f[1] for f in found):
+                        found.append((l, True))
+                    elif abs(l.x0 - h.x0) < tol and l.y0 + s < hy < l.y1 + 0.8 * s and not any(f[1] is False for f in found):
+                        found.append((l, False))
+                if not found:
+                    found = [(None, None)]
+                for stem, up in found:
+                    base = HEADS[h.get_text()]
+                    nflag = 0
+                    if base == 1.0 and stem is not None:
+                        end = stem.y1 if up else stem.y0
+                        sx = stem.x0
+                        # Beams: the first at the stem's end, each further one a beam spacing inward from the last
+                        # (a beam of another voice crossing near the stem is not counted).
+                        # A stem is drawn to its beam's far edge (the top edge for a stem up), so the first beam is the
+                        # one whose far edge meets the stem's end; a beam merely crossing the stem is another voice's.
+                        ys = []
+                        for (bx0, bx1, yl, yr, th) in beams:
+                            if bx0 - 1 <= sx <= bx1 + 1:
+                                yc = yl + (yr - yl) * ((sx - bx0) / max(bx1 - bx0, 1e-6))
+                                ys.append(yc + th if up else yc - th)
+                        ref, first = end, True
+                        while True:
+                            if first:
+                                inward = [y for y in ys if abs(y - ref) < 0.3 * s]
+                            else:
+                                inward = [y for y in ys if 0.3 * s < (ref - y if up else y - ref) < 1.25 * s]
+                            if not inward:
+                                break
+                            y = min(inward, key=lambda y: abs(y - ref))
+                            ys.remove(y)
+                            nflag += 1
+                            ref, first = y, False
+                        for c in sc:
+                            t = c.get_text()
+                            cx, cy = origin(c)
+                            if up and t in FLAGS_UP and abs(cx - sx) < 1.5 * s and abs(cy - end) < 2 * s:
+                                nflag = max(nflag, FLAGS_UP[t])
+                            if not up and t in FLAGS_DN and abs(cx - sx) < 1.5 * s and abs(cy - end) < 2 * s:
+                                nflag = max(nflag, FLAGS_DN[t])
+                    dur = base / (2 ** nflag)
+                    ndots = sum(1 for c in sc if c.get_text() == "." and h.x1 + 0.3 < origin(c)[0] < h.x1 + 2.2 * s and abs(origin(c)[1] - hy) <= 0.6 * s)
+                    dur = dur * (1.5 if ndots == 1 else 1.75 if ndots >= 2 else 1)
+                    # Local accidental: a glyph just left of the head at the same height (assigned below).
+                    acc = acc_of.get(id(h))
+                    events[k].append({"kind": "note", "x": hx, "y": hy, "dur": dur, "up": up, "acc": acc, "w": w, "h": h})
             wbr = [origin(c) for c in sc if c.get_text() == WHOLE_BAR_REST]
             for c in sc:
                 t = c.get_text()
@@ -345,6 +408,23 @@ def read(path, nstaves, vps, barlen, first_bar):
                         one, t1 = stream(sev)
                         ups, tu = stream([e for e in sev if up_of(e)])
                         dns, td = stream([e for e in sev if not up_of(e)])
+                        # Stemless notes and rests (wholes, rests placed between the voices): try them in either line
+                        # when the guess by height leaves the two lines unequal to the bar.
+                        loose = [e for e in sev if e.get("up") is None]
+                        if not (abs(tu - barlen) < 1e-6 and abs(td - barlen) < 1e-6) and 0 < len(loose) <= 6:
+                            from itertools import product
+                            for pick in product((True, False), repeat=len(loose)):
+                                side = {id(e): p for e, p in zip(loose, pick)}
+                                sd = lambda e: side.get(id(e), e.get("up"))
+                                u2, a2 = stream([e for e in sev if sd(e)])
+                                d2, b2 = stream([e for e in sev if not sd(e)])
+                                if abs(a2 - barlen) < 1e-6 and abs(b2 - barlen) < 1e-6:
+                                    ups, tu, dns, td = u2, a2, d2, b2
+                                    break
+                        if DEBUG_BAR == bar_no:
+                            print(f"bar {bar_no} staff {k}: one {t1} up {tu} down {td}", file=sys.stderr)
+                            for e in sev:
+                                print("   ", e["kind"], round(e["x"], 1), round(e["y"], 1), e["dur"], e.get("up"), e.get("acc"), file=sys.stderr)
                         if abs(tu - barlen) < 1e-6 and (abs(td - barlen) < 1e-6 or not dns) and ups and dns:
                             for e, t in ups + dns:
                                 solved[id(e)] = t
@@ -383,17 +463,29 @@ def read(path, nstaves, vps, barlen, first_bar):
                 for k in range(nstaves):
                     inforce = {}
                     for e in sorted([e for e in events[k] if xa < e["x"] < xb and e["kind"] == "note"], key=lambda e: e["x"]):
-                        if e.get("step") is None or e.get("t") is None:
+                        if e.get("step") is None:
                             continue
                         st = e["step"]
                         if e["acc"] is not None:
                             inforce[st] = e["acc"]
+                        if e.get("t") is None:
+                            continue
                         alt = inforce.get(st, keysig[k].get(st % 7, 0))
                         midi = 12 * (st // 7 + 1) + LETTER_PC[st % 7] + alt
                         v = k if vps == 1 else -1
-                        notes_out.append([v, onset0 + e["t"], e["dur"], midi, e["x"], e["y"], k, pno])
+                        notes_out.append([v, onset0 + e["t"], e["dur"], midi, e["x"], e["y"], k, pno] + (["up"] if e.get("up") is True else ["dn"] if e.get("up") is False else []))
                 bars_out.append([bar_no, onset0])
+                barpos.append([bar_no, pno, xa, xb, top + 6 * s, bot - 6 * s])
                 bar_no += 1
+            # Flattened ties: the note just right of a flat curve's end, at about its height, is tied back.
+            for a in flat_ties:
+                k = staff_of(a.y0)
+                if k is None:
+                    continue
+                for n in notes_out:
+                    if n[7] == pno and n[6] == k and -0.5 < n[4] - a.x1 < 2.5 * s and abs(n[5] - a.y0) < 1.6 * s and n[4] > a.x0 + s:
+                        if "tieback" not in n[8:]:
+                            n.append("tieback")
             # Ties: arcs from one head to the next head at the same pitch in the same staff.
             for a in arcs:
                 k = staff_of((a.y0 + a.y1) / 2)
@@ -406,8 +498,20 @@ def read(path, nstaves, vps, barlen, first_bar):
                     for R in right:
                         if L[3] == R[3] and abs(L[1] + L[2] - R[1]) < 1e-6:
                             L.append("tie")
+    # Tied-back notes extend the note of the same pitch in the same staff that ends where they begin.
+    keep = []
+    for n in sorted(notes_out, key=lambda n: n[1]):
+        if "tieback" in n[8:]:
+            prev = [m for m in keep if m[6] == n[6] and m[3] == n[3] and abs(m[1] + m[2] - n[1]) < 1e-6]
+            if prev:
+                prev[0][2] += n[2]
+                continue
+        keep.append(n)
+    notes_out[:] = keep
     if vps == 2:
         separate(notes_out, nstaves * 2)
+        for on, k in OVERFLOW:
+            warnings.append(f"bar {int(on // barlen) + first_bar}: {k} note(s) beyond {nstaves * 2} voices, kept as voice {nstaves * 2}")
     # Merge tied notes (the second note extends the first), per voice.
     notes_out.sort(key=lambda n: (n[0], n[1]))
     merged = []
@@ -418,7 +522,7 @@ def read(path, nstaves, vps, barlen, first_bar):
             prev[:] = prev[:8] + [x for x in n[8:]]
             continue
         merged.append(n)
-    return {"bars": bars_out, "notes": [[n[0], n[1], n[2], n[3]] for n in merged], "warnings": warnings}
+    return {"bars": bars_out, "barpos": barpos, "notes": [[n[0], n[1], n[2], n[3]] for n in merged], "warnings": warnings}
 
 
 if __name__ == "__main__":

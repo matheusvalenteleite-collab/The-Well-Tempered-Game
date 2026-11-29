@@ -161,20 +161,32 @@ next, what the owner must decide.
   three of Nottebohm's examples read by eye: the theme augmented with S1 inverted, its mirror, S3 augmented over the
   theme). The untested rows (A14-A16, A18, B16, B17) passed to the C2 worker.
 
+- **Tovey readable (29 Nov 2026):** `tools/xiv/vecread.py` taught the keyboard layout (stems, beams of crossing voices,
+  flat ties, accidentals, shared heads, voices by stem and staff). On Bach's bars Tovey's score now reads **98.5 % right
+  voice-blind, 95.5 % in the right voice** (was 66 %); Göncz's reading unchanged (99.0 % in pitch class). Tovey labels
+  each combination in his print ("Orig."/"12th", "Rectus"/"Inversus"): the triple at the twelfth at 240 and 251, then
+  **five quadruple combinations, 263, 271, 280, 290, 306**, the theme first on the bar line and S2 a beat later, as in
+  Nottebohm, Riemann and Göncz. Facts in `data/xiv/completions/tovey.json` (no notes; CC BY-NC); `entries.ts` takes an
+  optional wider tolerance (used for Tovey's diatonically inverted theme, from bar 240 only); `listen3.ts --tovey`.
+  **Private page:** https://claude.ai/artifact/N7ZtLsLhvRJ9KJrN2upkud (T0 the whole ending, T1-T5 the five
+  combinations). `LISTEN-3.md` §5.
+- **C2 (29 Nov 2026):** the second combination search, modelled on the completers (`COMBINATIONS-2.md`,
+  `tools/xiv/combine2.ts`, `data/xiv/combinations2.json`, `test/xiv-combine2.test.ts`): the theme first on the bar line,
+  S2 a quarter (or three) later, S1 and S3 at Bach's distances from S2 at 233-235; three levels (D minor, the dominant,
+  G minor), S1 at the octave or twelfth, M12/M14 and both augmented; every voice order and octave in range; no note
+  altered. 5,836 voicings, judged by C1's judge plus harmony (full chords on strong beats, the bass as a bass, closeness
+  to Bach's 233-239). Calibration: Nottebohm's N1 and Riemann's 255 rank 59th (top 1 %), Riemann 269 172nd, Bach's
+  triple 8th of 434 triples; Riemann 261 and 279 rank low because he rewrote S2's head there and C2 uses Bach's S2
+  unaltered. The search prefers **the theme in the bass**; the augmented theme does badly in this frame (best 1,182nd).
+  **Fourth listening page** (`LISTEN-4.md`, `tools/xiv/listen4.ts`, `data/xiv/listen4/`):
+  https://claude.ai/artifact/Si7utJ9sA365itts1BQGEQ, Bach's 233-239 and ten voicings C2-1 to C2-10, each alone, in
+  context (after 228-233) and with the theme brought out. Doubtful: the closeness term favours Bach's own lines; with
+  S2 "half a bar" later it cannot stay on its beat, so three quarters was used (never in the top 100).
+
 ## Next
 
-**Now (the owner said go, 29 Nov 2026), one worker session:**
-1. **Tovey's completion made readable** with `tools/xiv/vecread.py` (keyboard score: two voices per staff, shared
-   noteheads, ties, beams), until Bach's bars 1-239 come out at least 97 % right voice-blind (`vecread_check.py`);
-   then a private listening page of his ending and his four-subject combinations, like Göncz's (CC BY-NC: nothing of
-   his notes committed).
-2. **C2, the second combination search**, modelled on the completers (Nottebohm, Riemann, Göncz): the theme entering
-   first on the bar line, the others at Bach's distances (S2 a beat or half a bar later, S1 and S3 as at 233); the
-   theme also augmented; no subject altered (the owner's question about licences is pending); judged on harmony as
-   well as intervals (full chords on strong beats, a bass that works as a bass, closeness to Bach's own triple);
-   the best few rendered on a fourth listening page with the P5a tools.
-3. Not yet: track A's plan (after the owner's reply on the pages).
-
+**Now:** both tasks of 29 Nov done (Tovey readable and heard; C2 and its page). Next, after the owner's replies:
+track A's plan (the triple-fugue ending), and for track B the combinations the owner picks from pages 3 and 4.
 
 **Phases 5-6, as `PLAN-4R.md` §4 says:**
 
@@ -207,6 +219,12 @@ into the dev branch), never silently with XIV work:
 
 0a. **(X19) Go through the inventory page** (https://claude.ai/artifact/5Y7sQKxmZ3KwcE2VsJaWqg) and say, row by row,
    what you like and don't: it fills the inventory's owner column and replaces items 1a-1c below.
+1e. **(X19) Listen to C2's ten voicings** (https://claude.ai/artifact/Si7utJ9sA365itts1BQGEQ, `LISTEN-4.md`) and reply
+   with clip numbers: is the theme better in the bass (C2-1 to C2-4) or above (C2-5 to C2-9)? Is the augmented theme
+   (C2-10) worth its own search? And the pending question: may a subject be altered (as Riemann alters S2's head)?
+1d. **(X19) Listen to Tovey's ending** (https://claude.ai/artifact/N7ZtLsLhvRJ9KJrN2upkud): T0 whole, T1-T5 his five
+   quadruple combinations, two of them with all four subjects inverted.
+
 1c. **(X19) Listen to Göncz's ending** (https://claude.ai/artifact/AdgGB6KkihAumywEDvmKGo): his rotating quadruple
    combinations.
 1b. **(X19) Listen to Riemann's ending** (`LISTEN-3.md` §1) and, if possible, the recordings in §2; and decide

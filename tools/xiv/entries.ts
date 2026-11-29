@@ -90,8 +90,10 @@ export function templates(): Map<number, number[][]> {
   return t;
 }
 
-/** Every statement in the lines; overlapping hits of the same theme in a line are kept once (the cheapest). */
-export function findEntries(lines: Note[][], bars: { n: number; on: number }[], tpq: number): Hit[] {
+/** Every statement in the lines; overlapping hits of the same theme in a line are kept once (the cheapest).
+ * `loose` overrides LOOSE per theme (Tovey inverts diatonically: his main theme inverted differs from the chromatic
+ * mirror by a semitone on three of its seven intervals). */
+export function findEntries(lines: Note[][], bars: { n: number; on: number }[], tpq: number, looseOverride: Partial<Record<number, number>> = {}): Hit[] {
   const T = templates();
   const hits: Hit[] = [];
   const barOf = (on: number) => {
@@ -104,7 +106,7 @@ export function findEntries(lines: Note[][], bars: { n: number; on: number }[], 
     const ps = ns.map((n) => n[2]);
     const iv = ivs(ps);
     for (const [theme, list] of T) {
-        const loose = LOOSE[theme];
+        const loose = looseOverride[theme] ?? LOOSE[theme];
       for (const inverted of [false, true]) {
         for (let i = 0; i + SPAN[theme] <= iv.length; i++) {
           let best = Infinity;
