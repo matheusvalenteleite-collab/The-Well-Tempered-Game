@@ -249,7 +249,7 @@ const PAN: Record<Voice, number> = { S: -0.35, A: 0.25, T: -0.25, B: 0.35 };
 const LEVEL = 0.26;
 export const SOLO_GAIN = 1.6; // about +4 dB on the main theme
 
-function render(notes: LNote[], from: number, bpm: number, solo: boolean): [Float32Array, Float32Array] {
+export function render(notes: LNote[], from: number, bpm: number, solo: boolean): [Float32Array, Float32Array] {
   const spq = 60 / bpm;
   const end = Math.max(...notes.map((n) => n.at + n.dur));
   const len = Math.ceil(((end - from) * spq + 2.2) * SR);
@@ -297,7 +297,7 @@ function room(L: Float32Array, R: Float32Array) {
   for (let i = 0; i < L.length; i++) { L[i] = L[i] * 0.9 + wl[i] * 0.14; R[i] = R[i] * 0.9 + wr[i] * 0.14; }
 }
 
-function wav(L: Float32Array, R: Float32Array): Buffer {
+export function wav(L: Float32Array, R: Float32Array): Buffer {
   const n = L.length, b = Buffer.alloc(44 + n * 4);
   b.write("RIFF", 0); b.writeUInt32LE(36 + n * 4, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(2, 22);
   b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 4, 28); b.writeUInt16LE(4, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(n * 4, 40);

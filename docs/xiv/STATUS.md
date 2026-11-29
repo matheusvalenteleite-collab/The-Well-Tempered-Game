@@ -138,6 +138,12 @@ next, what the owner must decide.
   corrected). He himself says the plain theme rubs, mostly in its bar 3, expects Bach to have varied it or used it
   **augmented**, and gives 27 examples (inversion, stretto, augmentation; the theme in the bass in three).
   `literature/to-fetch.md`: what the owner should fetch next (Tovey's PDF and Göncz's score first).
+- **P5a' (29 Nov 2026):** the second listening page, Nottebohm's own combinations as printed (`LISTEN-2.md`;
+  https://claude.ai/artifact/DQdyPZaXEcd6qcPuwm4s8S): Bach's 233-239; N1 his main one (theme first, in the alto); N2
+  Bach's text with the theme on top (his guess at Bach's first combination); N3 with his bar-3 change; N4 with the
+  14-note theme (the editor's); N5 the theme augmented under S2 and S3. `tools/xiv/listen2.ts`,
+  `test/xiv-listen2.test.ts`; the P5a template now takes a page title and groups (page 1 unchanged). **The owner's
+  choice awaited.**
 
 ## Next
 
@@ -169,6 +175,9 @@ into the dev branch), never silently with XIV work:
 - The bar-98 soprano stays out.
 
 ## For the owner to decide
+
+1a. **(X19) Listen to Nottebohm's combinations and reply with labels** (`LISTEN-2.md`): is any of N1-N5 a way in
+   for track B, and does the augmented theme (N5) sound better?
 
 1. **(X16) Listen and reply with numbers** (`LISTEN-1.md`, the page's link above): for 245-250 one of 8-10; for the
    theme inside (270-287) one or two of 1, 2, 11; for 293-300 one of 3-7 (the plan names 3); for X15, 11 against 12

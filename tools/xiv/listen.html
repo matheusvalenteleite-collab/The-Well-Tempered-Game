@@ -55,8 +55,8 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 40px; max-width: 6
 
 <div class="wrap">
   <header class="top">
-    <h1>Contrapunctus 14: the combinations, by ear</h1>
-    <p class="intro">Each clip is a combination of the subjects exactly as the combination test placed it, at the place of Bach's own triple (bar 233). Nothing is added. <b>Alone</b> plays the combination by itself; <b>In context</b> plays the fragment's bars 228-233 first, so it arrives as the continuation. Reply with the numbers you like.</p>
+    <h1 id="h1">Contrapunctus 14: the combinations, by ear</h1>
+    <p class="intro" id="intro">Each clip is a combination of the subjects exactly as the combination test placed it, at the place of Bach's own triple (bar 233). Nothing is added. <b>Alone</b> plays the combination by itself; <b>In context</b> plays the fragment's bars 228-233 first, so it arrives as the continuation. Reply with the numbers you like.</p>
     <div class="legend" id="legend"></div>
   </header>
 </div>
@@ -75,7 +75,8 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 40px; max-width: 6
 const DATA = /*CLIPS*/null;
 const COL = { S1: "var(--s1)", S2: "var(--s2)", S3: "var(--s3)", M: "var(--m)", free: "var(--free)" };
 const NAME = { S1: "S1, first subject", S2: "S2, second subject", S3: "S3, third subject (B-A-C-H)", M: "M, the main theme", free: "Bach's free voice" };
-const GROUPS = {
+const PAGE = DATA.page || null;
+const GROUPS = PAGE ? PAGE.groups : {
   ref: ["The reference", "Bach's own text, where the fragment combines its three subjects for the first and only time."],
   a: ["A. Bach's triple plus the main theme", "The best clean voicing of each of the seven voice orders that reach the top tier. Clips 3 to 7 have the theme in the bass."],
   b: ["B. The bass test", ""],
@@ -83,8 +84,9 @@ const GROUPS = {
   d: ["D. Which form of the main theme", "One voice order, the theme on top, with the three subjects unchanged; only the theme's form differs."],
   e: ["E. Nottebohm's combination", "His order as the later literature reports it; his article itself has not been read, so the alignment is reconstructed (second-hand)."],
 };
-const CONTEXT_FROM = (228 - 1) * 4;
+const CONTEXT_FROM = DATA.contextFrom ?? (228 - 1) * 4;
 const $ = (id) => document.getElementById(id);
+if (PAGE) { $("h1").textContent = PAGE.title; $("intro").innerHTML = PAGE.intro; document.title = PAGE.tab || document.title; }
 const player = $("player");
 let slow = false, current = null; // { clip, mode, btn }
 
@@ -171,7 +173,7 @@ const main = $("main");
 let last = null;
 for (const c of DATA.clips) {
   if (c.group !== last) {
-    if (last === "a") { // the bass test points to clips already above
+    if (last === "a" && !PAGE) { // the bass test points to clips already above
       const s = document.createElement("section");
       s.innerHTML = `<h2>${GROUPS.b[0]}</h2><p class="gnote see">The main theme in the bass, as Büsing and Hughes say it cannot stand. Best with S1 at Bach's level: <a href="#clip-5">clip 5</a> (the triple on the dominant over the theme). Best with S1 a fifth higher, at the twelfth: <a href="#clip-3">clip 3</a>, the candidate the plan names for bars 293-300.</p>`;
       main.appendChild(s);
