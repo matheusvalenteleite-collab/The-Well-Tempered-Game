@@ -746,6 +746,7 @@ export class ProtoGame {
     this.f = f;
     // D1095: a big chorus is drawn in its families' colours (voice-inks.ts); any other piece in the voices' own.
     showFamilies(f.families);
+    chip.bigChorus = !!f.families;
     // D445: a prelude's crowd more patient (D259).
     this.listeners = new Crowd(f.kind === "prelude" ? CROWD_LEAVE_PRELUDE : CROWD_LEAVE);
     this.crowd = this.listeners.meter();

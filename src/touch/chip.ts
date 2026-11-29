@@ -127,7 +127,7 @@ export const isPhone = () => typeof navigator !== "undefined" && navigator.maxTo
  * as the new one starts. A computer's is far above what a fugue asks; a phone's above what a four-voice
  * fugue with its ornaments, the riders and the rings of plucked notes usually reach.
  */
-export const VOICE_CAP = { phone: 32, computer: 64, phoneSustained: 18 };
+export const VOICE_CAP = { phone: 32, computer: 64, phoneSustained: 18, phoneChorus: 28 };
 /**
  * D313, SOLO VOICES' passages (chip.ts chainOn): crossfaded over `xf` s (its gains set at `points` + 1
  * points); the best of `tries` places drawn, each within the first `spread` s of the steady stretch, so it lasts at least
@@ -1335,8 +1335,12 @@ export class Chip {
   visual = 0;
   /** D210: the notes not yet ended (oldest first), and how many may sound at once. */
   private voices: Live[] = [];
+  /** D1095: a big chorus (10+ lines, TouchFugue.families) playing: on a phone a larger cap (VOICE_CAP.phoneChorus). */
+  bigChorus = false;
   get cap(): number {
-    return this.phone ? (sustainedSampled() ? VOICE_CAP.phoneSustained : VOICE_CAP.phone) : VOICE_CAP.computer;
+    // D1095: a big chorus's sung lines, continuo and the player's own alone pass 18 at times (an organ's note counts its pipes):
+    // for those pieces alone a phone holds 28 sustained notes; every other piece as before.
+    return this.phone ? (sustainedSampled() ? (this.bigChorus ? VOICE_CAP.phoneChorus : VOICE_CAP.phoneSustained) : VOICE_CAP.phone) : VOICE_CAP.computer;
   }
   /** D210: how many notes were let go early to keep within the cap (for the measurements); D211: how many failed to start. */
   stolen = 0;
