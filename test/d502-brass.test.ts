@@ -109,7 +109,8 @@ test("D502, D631: the compass and its reach (3 semitones past the recordings; D6
   const reach = (id: keyof typeof PATCHES) => reachOf(inst(id), inst(id).set);
   // The trumpet E3-C#6 recorded: C#3 to E6, and D633's extension to C3 (II/21's alto on the second trumpet).
   // D640: and to B2 and F6 (the other playable pieces, every note read within 5: tools/touch/stretch/collections.ts -x).
-  assert.deepEqual(reach("bachTrumpet"), { lo: 47, hi: 89 });
+  // D1094: and to F#6 (the Mass's Laudamus te, Domine Deus and Benedictus: a solo violin and flute to F#6-A6, 5 over the trumpet's top recording).
+  assert.deepEqual(reach("bachTrumpet"), { lo: 47, hi: 90 });
   // The horn F2-F5: D2 to G#5, and D633's extensions to C2 (PET SOUNDS' II/2) and A5 (BACH BRASS's II/1, the alto; II/15's
   // soprano, which wanted B5, is on the trumpet since its run went back to the bass and alto, tools/wtc/corrections.ts).
   // D640: and to A#5 (MORE BACH's).

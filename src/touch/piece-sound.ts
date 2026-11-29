@@ -378,6 +378,8 @@ function moreBachSounds(): Record<string, string> {
     // D1092: Gratias and Dona nobis pacem: provisional, ORCHESTRA & ORGAN (the owner dislikes SOLO VOICES; the owner is choosing; no line-up for the doublings: silent).
     "bwv232-07": "orchestraOrgan",
     "bwv232-27": "orchestraOrgan",
+    // D1094: the arias and smaller choruses: the same provisional sound (the owner choosing the Mass's); no line-up for the doublings (silent).
+    ...Object.fromEntries(["02", "06", "08", "10", "11", "13", "15", "16", "19", "20", "24", "26"].map((n) => [`bwv232-${n}`, "orchestraOrgan"])),
     "bwv54-3": "super16",
   });
   // D355 END

@@ -6,7 +6,8 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fugueById, countInStart } from "../src/touch/fugue.ts";
+// D1094: loadExtras: the Mass's Confiteor and Qui sedes have maps (the MORE BACH notes load on demand: the validator needs them).
+import { fugueById, countInStart, loadExtras } from "../src/touch/fugue.ts";
 import type { Chip } from "../src/touch/chip.ts";
 import { MECH } from "../src/bench/mechanics.ts";
 import { ProtoGame } from "../src/bench/proto-game.ts";
@@ -14,6 +15,8 @@ import { KEY_ROWS, protoById } from "../src/bench/protos.ts";
 import { ritard } from "../src/touch/phrasing.ts";
 import { buildTempoMap, sectionBpm, tickOfBar, validateTempoMaps, TEMPO_MAPS, tempoMapOf, type TempoMapSpec } from "../src/touch/tempo-map.ts";
 import { applyTempoMap, tempoMapSpecOf, tempoMapStored } from "../src/bench/tempo-map-flag.ts";
+
+await loadExtras();
 
 // The game plays with ABSOLUTE windows (mechanics.ts CLASSIC: 250 ms either side); the Lab's RELATIVE ones are tried at the end.
 MECH.timing = "absolute";
