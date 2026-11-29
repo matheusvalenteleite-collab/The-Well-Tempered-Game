@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kyrie II Sound Listening</title>
+<style>
+  :root { --bg: #0b0d18; --card: #141833; --fg: #ece6cf; --muted: #9aa1c8; --line: #2a3160; --gold: #f4e9a8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 6px; color: var(--gold); }
+  h2 { font-size: 17px; margin: 28px 0 8px; color: var(--gold); }
+  p { margin: 6px 0; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tag { font-weight: 700; font-size: 20px; color: var(--gold); width: 28px; }
+  .name { font-weight: 600; }
+  button { min-width: 92px; min-height: 40px; border-radius: 8px; border: 1px solid var(--gold); background: transparent; color: var(--fg); font-size: 15px; cursor: pointer; }
+  button.on { background: var(--gold); color: #111; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 10px; cursor: pointer; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 2px; }
+  .blind .name, .blind .note { visibility: hidden; }
+  label { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mass in B minor: which sound for Kyrie II?</h1>
+  <p>Kyrie II (no. 3), bars 1 to 16: the fugue's opening, the bass first, then tenor (bar 3), alto (bar 9) and soprano (bar 11). The same notes on eight of the game's own sounds, played by the real engine through the phone mix, with Herr Bach playing the alto as a player would.</p>
+  <p class="muted">All clips are matched in loudness, so you compare colour, not volume. The five lines only (soprano, alto, tenor, bass, continuo): in the score the flutes, oboes d'amore, strings and bassoons double these voices, and whether the band should add them is part of the choice. Tempo: half note = 72 (my guess; about 53 seconds). Nothing in the game changes: this page only.</p>
+  <p><label><input type="checkbox" id="blind"> Hide the names (listen blind; untick to see them)</label></p>
+  <div id="clips"></div>
+
+  <h2>What to decide</h2>
+  <p><b>1.</b> Which sound for Kyrie II (and, likely, the Mass's choruses)? Your favourite one or two letters are enough.</p>
+  <p><b>2.</b> Should the band also play the instruments that double the voices (a richer, orchestral sound), or the five lines alone?</p>
+  <p class="muted">Notes from kuwitt's CC0 score (musescore.com, 2017). Research files: data/sources/mass-b-minor/.</p>
+</main>
+<script>
+const CLIPS = [
+  ['soloVoices', 'SOLO VOICES', "The choir sound BWV 228's motet uses."],
+  ['vocalSynth', 'VOCAL SYNTH', 'A synthesized choir.'],
+  ['orchestraOrgan', 'ORCHESTRA & ORGAN', 'Strings and organ, as at the start of a piece (its later stages add the organ).'],
+  ['baroqueBand', 'BAROQUE BAND', 'A period band.'],
+  ['stringConsort', 'STRING CONSORT', 'Strings alone.'],
+  ['chamberOrgan', 'CHAMBER ORGAN', "The chorales' sound."],
+  ['super16', 'SUPER 16-BIT', "The cantata BWV 54's sound."],
+  ['bachBrass', 'BACH BRASS', 'A brass choir.'],
+];
+let cur = null;
+const root = document.getElementById('clips');
+CLIPS.forEach(([id, name, note], i) => {
+  const c = document.createElement('div'); c.className = 'card';
+  c.innerHTML = `<div class="head"><span class="tag">${'ABCDEFGH'[i]}</span><button>Play</button><span class="name">${name}</span></div><p class="muted note">${note}</p><div class="bar"><i></i></div>`;
+  const a = new Audio(`${id}.mp3`); a.preload = 'none';
+  const btn = c.querySelector('button'), fill = c.querySelector('.bar i');
+  btn.onclick = () => {
+    if (cur && cur.a !== a) { cur.a.pause(); cur.btn.classList.remove('on'); cur.btn.textContent = 'Play'; }
+    if (a.paused) { a.play(); btn.classList.add('on'); btn.textContent = 'Pause'; cur = { a, btn }; } else { a.pause(); btn.classList.remove('on'); btn.textContent = 'Play'; }
+  };
+  a.ontimeupdate = () => { fill.style.width = a.duration ? (100 * a.currentTime / a.duration) + '%' : '0'; };
+  a.onended = () => { btn.classList.remove('on'); btn.textContent = 'Play'; };
+  c.querySelector('.bar').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); if (a.duration) a.currentTime = a.duration * (e.clientX - r.left) / r.width; };
+  root.appendChild(c);
+});
+document.getElementById('blind').onchange = (e) => document.body.classList.toggle('blind', e.target.checked);
+</script>
+</body>
+</html>

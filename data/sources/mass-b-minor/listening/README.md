@@ -1,0 +1,14 @@
+# How the Kyrie II listening page was made (public/dev/mass-kyrie-sound/; 29 November 2026; no game code changed)
+
+1. `python3 -I strip_hidden.py ../pdmx/4266076.mxl <scratch>/clean/p1.xml`: kuwitt's Part 1 without its 372 invisible
+   placeholder notes (the game's reader would play them; a reader fix is for the build).
+2. `node --experimental-strip-types kyrie2.ts <scratch>` (from the repository root): Kyrie II made in memory by
+   `tools/touch/more-bach.ts`'s own `build()`: measures 212-270 of the file (`xmlRanges` by index), the five lines S, A, T, B,
+   continuo (parts 23, 26, 29, 31, 38); the doubling instruments left out of this test. 59 bars, 4/2, 15 entries found.
+   Writes `<scratch>/out/kyrie2-piece.json`. (The script reaches the scratch folder by a relative path from data/sources/.)
+3. `npx vite --port 5321 --strictPort`, then `node render-kyrie.cjs 5321 <piece.json> <out> 72 16 soloVoices vocalSynth
+   orchestraOrgan baroqueBand stringConsort chamberOrgan super16 bachBrass`: bars 1-16 at half note = 72 through the real
+   engine offline (tools/touch/audition/render.cjs's way: `registerPieces`, a phone context, Herr Bach's demonstration on the
+   alto, no drums), stereo.
+4. Each clip matched to -20 LUFS integrated (ffmpeg ebur128; measured as encoded: -20.5 to -20.6), a limiter at -1 dBFS, a
+   1.5 s fade-out, MP3 96 kbps stereo.

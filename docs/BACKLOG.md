@@ -11,7 +11,9 @@ with CCARH's Bach-Gesellschaft encoding; two more free witnesses (sangerforum CC
 build the MusicXML reader must skip invisible notes (750 placeholders) and apply a part's transposition (trumpets, horn).
 **Owner's rulings (29 Nov): Kyrie II first; rights option (a), kuwitt's CC0 file credited to kuwitt; the Latin words shown
 in the music box (as D347).** The main account takes the D-number when it builds. Later (29 Nov): **section name MASS IN B MINOR; the
-big choruses included** (every line; needs a test of more than eight voices first). Still open: the sound (a listening page first).
+big choruses included** (every line; needs a test of more than eight voices first). **Listening page for the sound made (29 Nov): public/dev/mass-kyrie-sound/** (Kyrie II bars 1-16 on eight of the game's
+sounds, matched loudness; how it was made: data/sources/mass-b-minor/listening/). Waiting for the owner's ear: which sound,
+and whether the band adds the instruments that double the voices.
 ## French Suite 5 (BWV 816): all seven dances in the developer view, DONE (D1085, D1086; not deployed)
 
 MORE tab, section FRENCH SUITE 5 (developer view only; nothing in the main game; the existing harpsichord, no new sound). Notes from verits99's CC0 file,
