@@ -8,7 +8,7 @@ DECISIONS.md (or delete it) when it is done or dropped.
 The clock now takes a tempo map by the print's bars; every timing window stays the same number of milliseconds wherever the music is
 (even across a change); click, drums, band, count-in, ornaments and REPEAT follow. Developer view: SETTINGS › TEMPO MAP (DEV); the
 test map is WTC I no. 2 (invented: slow at bar 3, easing back by bar 6). SLOW has a floor (my guess, two constants, for the owner's
-ear). Bach's printed tempo words may show; none exists in the data yet. **Left:** first real piece with a map (needs the print's
+ear). **Found, not mine:** thumb-reach's REPEAT case at 667x375 fails ("pressed once more: lit false") on the unchanged REPEAT commit too (8ea5320b); 932x430 and every other case pass. Bach's printed tempo words may show; none exists in the data yet. **Left:** first real piece with a map (needs the print's
 tempi and the owner's ear for the ratios), metre changes inside a piece, FAST's cap and difficulty per section, BAND TIME with a map.
 
 ## REPEAT button: step 1 DONE behind a developer flag, off for players (D1081, D1082; not deployed)
