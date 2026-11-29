@@ -40,3 +40,15 @@ Bach's own triple fugues, which the repository already has.
 
 Not worth fetching now: Walcha's completion (in copyright, a performer's), Kolneder 1977 (his table is already used
 second-hand), the NBA critical report (L2 settled the sources).
+
+## Direct IMSLP links (29 Nov 2026; each opens IMSLP's download page, which asks a human to wait or click)
+
+| what | link |
+|---|---|
+| Tovey's completion, score (portrait), Frykman's typesetting of OUP 1931 | https://imslp.org/wiki/Special:ImagefromIndex/509563 |
+| the same, landscape | https://imslp.org/wiki/Special:ImagefromIndex/491623 |
+| Tovey, *Invertible Fugue on Four Subjects*, rectus | https://imslp.org/wiki/Special:ImagefromIndex/1009432 |
+| the same, inversus | https://imslp.org/wiki/Special:ImagefromIndex/1009433 |
+| Göncz's completion, typeset by Hideo Kamioka (2020; scored for flute quartet, four lines) | https://imslp.org/wiki/Special:ImagefromIndex/646382 |
+| Cauê Muratt's completion (2017, public domain), optional | https://imslp.org/wiki/Special:ImagefromIndex/489643 |
+| Rechtsteiner's study of the work's plan, optional | https://imslp.org/wiki/Special:ImagefromIndex/348434 |
