@@ -2077,7 +2077,8 @@ export const PRESETS: Preset[] = [
       1: [["a2Guitar", 0]],
       2: [["a2Guitar", 0], ["a2Bass", 0]],
       3: [["a2Moog", 0], ["a2Guitar", 0], ["a2Bass", 0]],
-      4: [["a2Moog", 0], ["a2Guitar", 0], ["a2Hammond", 0], ["a2Bass", 0]],
+      // D1097: the Hammond on the tenor of four +3 dB (measured on a phone: 8.5 LU under the loudest voice, the harpsichord 4.3).
+      4: [["a2Moog", 0], ["a2Guitar", 0], ["a2Hammond", 0, 1.41], ["a2Bass", 0]],
       5: [["a2Moog", 0], ["a2Guitar", 0], ["a2Trumpet", 0], ["a2Hammond", 0], ["a2Bass", 0]],
     },
     chain: BAND_CHAINS.abbeyRoad,
@@ -2157,7 +2158,8 @@ export const PRESETS: Preset[] = [
       1: [["bsLead", 0]],
       2: [["bsLead", 0.24], ["bsBass", -0.06]],
       3: [["bsLead", 0.27], ["bsSeq", -0.3], ["bsBass", 0]],
-      4: [["bsLead", 0.27, 1.2], ["bsSeq", -0.3], ["bsStrings", 0.13], ["bsBass", 0]],
+      // D1097: the strings pad on the tenor of four +3 dB (measured on a phone: 9.0 LU under the loudest voice, the harpsichord 4.7).
+      4: [["bsLead", 0.27, 1.2], ["bsSeq", -0.3], ["bsStrings", 0.13, 1.41], ["bsBass", 0]],
       5: [["bsLead", 0.27, 1.2], ["bsSeq", -0.3, 0.9], ["bsStrings", 0.13], ["bsSeq", 0.3, 0.84], ["bsBass", 0]],
     },
   },
