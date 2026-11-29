@@ -150,6 +150,11 @@ next, what the owner must decide.
   the owner can hear directly; Billeter's, Martin's and Jung's scores downloaded (Billeter's is a short **quadruple**
   ending: `completions.md` corrected; Martin's two triple endings are the models for track A). Transcribing them needs
   the owner's permission to run an optical music reader (refused by the permission system), or slow work by eye.
+- **IMSLP downloads read (29 Nov 2026):** `LISTEN-3.md` §5. A reader for vector score PDFs (`tools/xiv/vecread.py`,
+  checked against Bach's bars). **Göncz's completion** read (99 % of Bach's bars right in pitch class; octaves rebuilt,
+  96 %) and played on a private page (in copyright, not committed): https://claude.ai/artifact/AdgGB6KkihAumywEDvmKGo.
+  **Tovey's completion** not yet readable well enough (66 %): next session. Tovey's *Invertible Fugue* is his own
+  separate finale, not on these subjects.
 
 ## Next
 
@@ -182,6 +187,8 @@ into the dev branch), never silently with XIV work:
 
 ## For the owner to decide
 
+1c. **(X19) Listen to Göncz's ending** (https://claude.ai/artifact/AdgGB6KkihAumywEDvmKGo): his rotating quadruple
+   combinations.
 1b. **(X19) Listen to Riemann's ending** (`LISTEN-3.md` §1) and, if possible, the recordings in §2; and decide
    whether to allow the optical music reader (§4) so that Billeter's, Martin's and Jung's endings can be heard too.
 1a. **(X19) Listen to Nottebohm's combinations and reply with labels** (`LISTEN-2.md`): is any of N1-N5 a way in

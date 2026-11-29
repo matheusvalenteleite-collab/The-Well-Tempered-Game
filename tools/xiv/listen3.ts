@@ -20,6 +20,7 @@ import { render, wav, writeMidi, TEMPO, SLOW, type LNote, type Voice, type Subj 
 
 const root = (p: string) => fileURLToPath(new URL(`../../${p}`, import.meta.url));
 export const OUT3 = root("data/xiv/listen3");
+const OUT3_DEFAULT = OUT3;
 const TPQ = 1920;
 const VOICES: Voice[] = ["S", "A", "T", "B"];
 
@@ -54,6 +55,24 @@ export function readCompletion(path: string): { notes: LNote[]; statements: { vo
   return { notes: notes.sort((a, b) => a.at - b.at || b.midi - a.midi), statements: hits.map((h) => ({ voice: voiceOf(h.line), subject: h.theme, bar: h.bar, beat: h.beat, head: h.head, on: h.on / TPQ + shift })) };
 }
 
+/** A completion read by tools/xiv/vecread.py (JSON: voices 0-3 = S A T B, times in quarters from 1:1). */
+export function readVecJson(path: string): LNote[] {
+  const d = JSON.parse(readFileSync(path, "utf8")) as { bars: [number, number][]; notes: [number, number, number, number][] };
+  const lines = [0, 1, 2, 3].map((v) => d.notes.filter((n) => n[0] === v).map((n) => [n[1] * TPQ, n[2] * TPQ, n[3]] as [number, number, number]).sort((a, b) => a[0] - b[0]));
+  const bars = d.bars.map(([n, on]) => ({ n, on: on * TPQ }));
+  const hits = findEntries(lines, bars, TPQ);
+  const len: Record<number, number> = { 1: formLength(forms().find((f) => f.name === "S1 on D")!.notes), 2: formLength(forms().find((f) => f.name === "S2 on F")!.notes), 3: formLength(forms().find((f) => f.name === "S3 on Bb")!.notes), 4: formLength(forms().find((f) => f.name === "M14 on D")!.notes) };
+  const notes: LNote[] = [];
+  lines.forEach((l, li) => {
+    for (const [on, dur, midi] of l) {
+      const at = on / TPQ;
+      const h = hits.find((x) => x.line === li && at >= x.on / TPQ - (x.head ? 0 : 3) - 1e-9 && at < x.on / TPQ - (x.head ? 0 : 3) + len[x.theme] - 1e-9);
+      notes.push({ voice: VOICES[li], subject: h ? ((h.theme === 4 ? "M" : `S${h.theme}`) as Subj) : "free", midi, at, dur: dur / TPQ });
+    }
+  });
+  return notes.sort((a, b) => a.at - b.at || b.midi - a.midi);
+}
+
 export interface Clip3 { label: string; group: string; line: string; order: string; source: string; from: number; to: number; ctxFrom: number; hasTheme: boolean; notes: LNote[]; context: LNote[] }
 
 const cut = (ns: LNote[], from: number, to: number) => ns.filter((n) => n.at >= from - 1e-9 && n.at < to - 1e-9).map((n) => ({ ...n, dur: Math.min(n.dur, to - n.at) }));
@@ -80,6 +99,27 @@ export function buildClips3(riemannPath: string): Clip3[] {
   return clips;
 }
 
+/** Göncz's completion (Kamioka's typesetting, read by vecread.py, transposed back and its octaves reconstructed): the
+ * whole ending and his four quadruple combinations, the theme in each voice in turn (268, 275, 282, 289), and his last. */
+export function buildGoncz(jsonPath: string): Clip3[] {
+  const g = readVecJson(jsonPath);
+  const src = "Göncz (1992), typeset by Hideo Kamioka for flute quartet (IMSLP 646382, CC BY-NC), read from the PDF; transposed back to D minor, registers reconstructed";
+  const end = Math.max(...g.map((n) => n.at + n.dur));
+  const clips: Clip3[] = [{ label: "G0", group: "goncz", line: "Göncz's whole ending, bars 240-329, after Bach's last bars", order: "all four voices as he wrote them", source: src, from: q(240, 1), to: end, ctxFrom: q(233, 1), hasTheme: true, notes: cut(g, q(240, 1), end + 1), context: cut(g, q(233, 1), q(240, 1)) }];
+  const combos: [string, number, number, string][] = [
+    ["G1", q(268, 1), q(275, 1), "the theme on top (bar 268)"],
+    ["G2", q(275, 1), q(282, 1), "the theme in the bass (bar 275)"],
+    ["G3", q(282, 1), q(289, 1), "the theme in the tenor (bar 282)"],
+    ["G4", q(289, 1), q(296, 1), "the theme in the alto (bar 289)"],
+    ["G5", q(312, 1), end + 1, "his last combination, the theme on top, to the end (bar 312)"],
+  ];
+  for (const [label, from, to, line] of combos) {
+    const notes = cut(g, from, to);
+    clips.push({ label, group: "goncz", line: `Göncz: ${line}`, order: orderAt(g, from + 12), source: `${src}; bars ${where(from)}-${where(to)}`, from, to: Math.max(...notes.map((n) => n.at + n.dur)), ctxFrom: from - 20, hasTheme: true, notes, context: cut(g, from - 20, from) });
+  }
+  return clips;
+}
+
 export const takesOf3 = (c: Clip3) => {
   const t: { file: string; mode: "alone" | "context" | "solo"; slow: boolean }[] = [];
   for (const slow of [false, true]) for (const mode of ["alone", "context", "solo"] as const) t.push({ file: `${c.label}-${mode}${slow ? "-slow" : ""}.mp3`, mode, slow });
@@ -95,9 +135,19 @@ const PAGE = {
   },
 };
 
+const PAGE_GONCZ = {
+  tab: "Göncz's Completion",
+  title: "Contrapunctus 14: Göncz's ending, by ear",
+  intro: "Zoltán Göncz's completion (1992), played from Hideo Kamioka's typeset score in the same plain organ sound as the other pages. Kamioka arranged it for flute quartet, a fifth higher and with some lines moved by an octave; it is transposed back to D minor here and the octaves are reconstructed by rule (checked on Bach's bars: 96% of notes in the right octave, so an occasional note may sit an octave off). For private listening only (in copyright). Reply with the labels you like.",
+  groups: { goncz: ["Zoltán Göncz (1992)", "90 added bars. From bar 268 a 'permutational matrix': four quadruple combinations seven bars apart, the main theme in a different voice each time (soprano, bass, tenor, alto), each entering on the bar line with the second subject a beat later; a last combination at 312."] },
+};
+
 async function main() {
   const [path] = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-  const clips = buildClips3(path);
+  const goncz = process.argv.includes("--goncz");
+  const OUT3 = goncz ? process.argv[process.argv.indexOf("--out") + 1] : OUT3_DEFAULT;
+  const clips = goncz ? buildGoncz(path) : buildClips3(path);
+  if (goncz) Object.assign(PAGE, PAGE_GONCZ);
   mkdirSync(`${OUT3}/midi`, { recursive: true });
   for (const c of clips) writeFileSync(`${OUT3}/midi/${c.label}.mid`, writeMidi(c.notes, c.from, TEMPO));
   writeFileSync(`${OUT3}/clips.json`, JSON.stringify({ note: "XIV P5a'' (docs/xiv/LISTEN-3.md), written by tools/xiv/listen3.ts from the completers' files (not committed). Times in quarters from 1:1.", tempo: TEMPO, slow: SLOW, clips: clips.map((c) => ({ ...c, takes: takesOf3(c) })) }, null, 0).replace(/\{"voice"/g, '\n{"voice"'));
