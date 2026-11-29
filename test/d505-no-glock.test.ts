@@ -63,8 +63,8 @@ test("D505, D631: every recorded set's reach over its top recording MAX_SHIFT_AN
     const r = reachOf(inst, setFor(inst, 60));
     assert.equal(r.hi - ms[ms.length - 1], inst.extend?.up ?? inst.maxShift ?? MAX_SHIFT_ANY, id);
   }
-  // The harpsichord's top: F6 the last string; G6 (2 over) within its reach.
-  assert.equal(reachOf(SAMPLED.harpsichord, "harpsichord").hi, 92);
+  // The harpsichord's top: F6 the last string; G6 (2 over) within its reach. D1094: and to A6 (the Mass's Laudamus te, a solo violin: its top note, once; 4 over F6).
+  assert.equal(reachOf(SAMPLED.harpsichord, "harpsichord").hi, 93);
 });
 
 test("D505: the harpsichord's choirs and a stand-in never read a string more than MAX_SHIFT_ANY off; a loaded neighbour before the synthesized stand-in", () => {

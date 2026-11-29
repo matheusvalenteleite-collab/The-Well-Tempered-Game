@@ -1216,7 +1216,7 @@ const FRENCH_SUITE_5: Spec[] = [
  * the Latin words in the music box (D1090). First slice: Kyrie II (D1091); D1092: Gratias (no. 7) and Dona nobis pacem (no. 27), nine lines each (four voices, three trumpets, timpani, continuo).
  */
 const MASS_CREDIT = "MASS IN B MINOR: KUWITT (MUSESCORE, 2017, AFTER THE BACH-GESELLSCHAFT) · CC0";
-const MASS: Spec[] = [
+const MASS_FIRST: Spec[] = [
   {
     id: "bwv232-03",
     collection: "mass",
@@ -1336,6 +1336,79 @@ const MASS: Spec[] = [
     credit: MASS_CREDIT,
   },
 ];
+
+/**
+ * D1094, THE ARIAS AND THE SMALLER CHORUSES (the Mass's movements of at most nine independent lines), each a piece of its own: the same
+ * file, reader and credit as above; `range` the file's measures by index; the lines by the file's part numbers in score order (kuwitt's
+ * file, top to bottom), the continuo last (part 38; part 39 is its identical second copy, left out); a part that is the same notes as
+ * another (colla parte: oboes d'amore with the violins, the second violins of Et incarnatus) a doubling, silent on every sound as D1092's
+ * (no line-up seats them); an exact copy of another part (the violins in unison in Christe and Agnus Dei) left out, as the continuo's
+ * copy is (test/d1094-mass-arias.test.ts). A movement that begins with an upbeat is numbered from bar 0 as the print numbers it (xmlPrint, xmlPickup).
+ * Not imported: Qui tollis (no. 9, eleven lines) and Crucifixus (no. 17, ten): more than nine, to come with the big choruses (D1093).
+ */
+interface MassMovement {
+  n: number;
+  name: string;
+  short: string;
+  key: string;
+  file: "4266076.mxl" | "4522056.mxl" | "4822207.mxl";
+  range: [number, number];
+  /** The first measure holds an upbeat alone (the print's bar 0). */
+  pickup?: true;
+  /** Part numbers and names of the lines, in score order, the continuo last. */
+  lines: [part: number, name: string][];
+  doublings?: { part: number; of: number }[];
+  playable: number[];
+  defaultVoice: number;
+  entries: boolean;
+}
+const massMovement = (m: MassMovement): Spec => ({
+  id: `bwv232-${String(m.n).padStart(2, "0")}`,
+  collection: "mass",
+  number: m.n,
+  title: `Mass in B minor, BWV 232: ${m.n}. ${m.name}`,
+  short: m.short,
+  bwv: `232/${m.n}`,
+  key: m.key,
+  dir: "mass-b-minor",
+  xmlDir: "pdmx",
+  mutopia: 0,
+  xml: m.file,
+  xmlRead: { hidden: "rest", partTranspose: true },
+  // D1094: each part a single layer (staff 1, voice 1: the file's notes in the bars, none dropped: test/d1094-mass-arias.test.ts).
+  xmlParts: m.lines.map((l) => l[0]),
+  xmlVoices: m.lines.map((l) => `${l[0]}:1:1`),
+  xmlRanges: [m.range],
+  xmlByIndex: true,
+  ...(m.pickup ? { xmlPrint: true as const, xmlPickup: true as const } : {}),
+  keepOrnaments: true,
+  ...(m.doublings ? { doublings: m.doublings, doublingDb: 6 } : {}),
+  page: `https://musescore.com/user/660611/scores/${m.file.replace(".mxl", "")}`,
+  voiceNames: m.lines.map((l) => l[1]),
+  entries: m.entries,
+  playable: m.playable,
+  defaultVoice: m.defaultVoice,
+  credit: MASS_CREDIT,
+});
+// D1094 (Et in unum): oboe d'amore I is the same notes as violin I (100%), a doubling; oboe II only 89.6% violin II's (under the 90% rule): a voice of its own.
+// D1094: entries true where the finder finds at least two (Benedictus and Agnus Dei: none, a violin obbligato over the voice: false).
+const MASS_MOVEMENTS: MassMovement[] = [
+  { n: 2, name: "Christe eleison", short: "CHRISTE", key: "D", file: "4266076.mxl", range: [127, 211], lines: [[15, "Violino I"], [18, "Soprano I"], [19, "Soprano II"], [38, "Continuo"]], playable: [0, 1, 2, 3], defaultVoice: 1, entries: true },
+  { n: 6, name: "Laudamus te", short: "LAUDAMUS TE", key: "A", file: "4266076.mxl", range: [447, 509], pickup: true, lines: [[14, "Violino solo"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [19, "Soprano II"], [38, "Continuo"]], playable: [0, 1, 2, 3, 4, 5], defaultVoice: 4, entries: true },
+  { n: 8, name: "Domine Deus", short: "DOMINE DEUS", key: "G", file: "4266076.mxl", range: [556, 650], lines: [[5, "Flauto traverso"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [18, "Soprano I"], [21, "Tenore"], [38, "Continuo"]], playable: [0, 1, 2, 3, 4, 5, 6], defaultVoice: 4, entries: true },
+  { n: 10, name: "Qui sedes ad dexteram Patris", short: "QUI SEDES", key: "b", file: "4266076.mxl", range: [702, 788], pickup: true, lines: [[7, "Oboe d'amore"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [20, "Alto"], [38, "Continuo"]], playable: [0, 1, 2, 3, 4, 5], defaultVoice: 4, entries: true },
+  { n: 11, name: "Quoniam tu solus sanctus", short: "QUONIAM", key: "D", file: "4266076.mxl", range: [789, 915], lines: [[0, "Corno da caccia"], [12, "Fagotto I"], [13, "Fagotto II"], [22, "Basso"], [38, "Continuo"]], playable: [0, 1, 2, 3, 4], defaultVoice: 3, entries: true },
+  // The Credo is in A mixolydian, written with D major's signature: the key D (the signature's, for the ornaments' scale).
+  { n: 13, name: "Credo in unum Deum", short: "CREDO", key: "D", file: "4522056.mxl", range: [1, 45], lines: [[15, "Violino I"], [16, "Violino II"], [24, "Soprano I"], [25, "Soprano II"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]], playable: [0, 1, 2, 3, 4, 5, 6], defaultVoice: 4, entries: true },
+  { n: 15, name: "Et in unum Dominum", short: "ET IN UNUM", key: "G", file: "4522056.mxl", range: [130, 209], lines: [[8, "Oboe d'amore II"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [18, "Soprano I"], [20, "Alto"], [38, "Continuo"]], doublings: [{ part: 7, of: 1 }], playable: [0, 1, 2, 3, 4, 5, 6], defaultVoice: 4, entries: true },
+  { n: 16, name: "Et incarnatus est", short: "ET INCARNATUS", key: "b", file: "4522056.mxl", range: [210, 258], lines: [[15, "Violino I"], [24, "Soprano I"], [25, "Soprano II"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]], doublings: [{ part: 16, of: 0 }], playable: [0, 1, 2, 3, 4, 5], defaultVoice: 3, entries: true },
+  { n: 19, name: "Et in Spiritum sanctum", short: "ET IN SPIRITUM", key: "A", file: "4522056.mxl", range: [443, 586], lines: [[7, "Oboe d'amore I"], [8, "Oboe d'amore II"], [22, "Basso"], [38, "Continuo"]], playable: [0, 1, 2, 3], defaultVoice: 2, entries: true },
+  { n: 20, name: "Confiteor unum baptisma", short: "CONFITEOR", key: "f#", file: "4522056.mxl", range: [587, 731], lines: [[24, "Soprano I"], [25, "Soprano II"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]], playable: [0, 1, 2, 3, 4, 5], defaultVoice: 2, entries: true },
+  { n: 24, name: "Benedictus", short: "BENEDICTUS", key: "b", file: "4822207.mxl", range: [150, 207], pickup: true, lines: [[14, "Violino solo"], [21, "Tenore"], [38, "Continuo"]], playable: [0, 1, 2], defaultVoice: 1, entries: false },
+  { n: 26, name: "Agnus Dei", short: "AGNUS DEI", key: "g", file: "4822207.mxl", range: [357, 405], lines: [[15, "Violino I"], [20, "Alto"], [38, "Continuo"]], playable: [0, 1, 2], defaultVoice: 1, entries: false },
+];
+const MASS_D1094: Spec[] = MASS_MOVEMENTS.map(massMovement);
+const MASS: Spec[] = [...MASS_FIRST, ...MASS_D1094].sort((a, b) => a.number - b.number);
 
 export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS];
 

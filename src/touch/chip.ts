@@ -2859,7 +2859,7 @@ export class Chip {
       // D249: on a phone a sustained note's extra pipes count against the cap.
       if (this.phone && !plucked) bag.weight = srcs.length;
     }
-    // D1094: a plucked string's long note held: past its pluck, the recording handed to a loop of its own ringing
+    // D1095: a plucked string's long note held: past its pluck, the recording handed to a loop of its own ringing
     // tone (sampled.ts sustainLoop), falling slowly (SampledInstrument.sustain); a short note the recording alone.
     let sustained = false;
     const su = inst.sustain;

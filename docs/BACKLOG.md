@@ -18,7 +18,9 @@ Deployed as WTC 3.43 (developer view only). **Owner (29 Nov, after 3.43): "I did
 solo voices"; trying the other sounds, will say later; "continue with the rest of mass in b minor".** Until then Kyrie II keeps
 SOLO VOICES as its default (on any other sound the doublings are silent: the five lines alone). Gratias and Dona nobis pacem added
 (D1092, nine lines, provisionally on ORCHESTRA & ORGAN, whose trumpets are violins); nine voices work (D1093). **Before the big
-choruses (10-20 lines):** seating, colours/legend and the phone's note cap need a design shown to the owner (D1093). Next: the arias. The Mass's default sound waits for
+choruses (10-20 lines):** seating, colours/legend and the phone's note cap need a design shown to the owner (D1093). The arias and smaller
+choruses done (D1094: twelve movements). Left: Kyrie I, Gloria/Et in terra, Qui tollis, Cum Sancto, Patrem, Crucifixus, Et resurrexit,
+Et expecto, Sanctus, Osanna (10-20 lines each). Check Qui sedes's Adagio (bar 73, kuwitt's file) against the print. The Mass's default sound waits for
 the owner's pick; the doubling design (D1088) stays available for whichever sound is chosen.
 **Next:** Gratias and Dona nobis pacem (the transposing trumpets), then an aria; before any big chorus (10-20 lines), the
 more-than-eight-voices test of the engine and the music box, including the phone's voice cap (D1088: Kyrie II with its eight

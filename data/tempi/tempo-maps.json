@@ -7,6 +7,18 @@
         { "bar": 3, "factor": 0.6, "word": "Adagio", "source": "dev-test", "edition": "invented slowdown for testing, not Bach" },
         { "bar": 5, "ramp": { "toBar": 6, "to": 1 }, "source": "dev-test", "edition": "invented gradual return for testing, not Bach" }
       ]
+    },
+    "bwv232-10": {
+      "reference": "the aria's own tempo (dotted quarter 50)",
+      "entries": [
+        { "bar": 73, "factor": 0.7, "word": "Adagio", "source": "edition", "edition": "D1094: the word is in kuwitt's file (after the Bach-Gesellschaft) at bar 73; the pace (dotted quarter 35) is ours" }
+      ]
+    },
+    "bwv232-20": {
+      "reference": "the Confiteor's own tempo (half note 76)",
+      "entries": [
+        { "bar": 121, "factor": 0.5, "word": "Adagio", "source": "edition", "edition": "D1094: the word is in kuwitt's file (after the Bach-Gesellschaft) at bar 121, 'et expecto'; the pace (half note 38) is ours" }
+      ]
     }
   }
 }
