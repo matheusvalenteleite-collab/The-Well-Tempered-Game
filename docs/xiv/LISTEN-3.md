@@ -78,7 +78,7 @@ bar lines and beams vector shapes) and `tools/xiv/vecread_check.py`, which check
 | file | result |
 |---|---|
 | **Göncz**, typeset by Hideo Kamioka for flute quartet (IMSLP 646382) | **read.** Kamioka transposes up a fifth (the alto flute a further fourth) and moves some lines by an octave; transposed back, Bach's bars come out **99.0 % right in onset, voice and pitch class** (2595 of 2620 notes). Octaves rebuilt by a voice-leading rule, checked on Bach's bars: 96.2 % in the right octave. **Page, private (in copyright, not committed):** https://claude.ai/artifact/AdgGB6KkihAumywEDvmKGo: G0 his whole ending (240-329), G1-G4 his four quadruple combinations (268, 275, 282, 289: the theme on top, in the bass, the tenor, the alto in turn, his "permutational matrix"), G5 his last (312 to the end). |
-| **Tovey's completion**, Frykman's typesetting (IMSLP 509563), keyboard score | **not yet readable well enough:** 317 bars (239 + 78, as Kolneder says), but only 66 % of Bach's notes recovered: two voices per staff, voices sharing noteheads, ties and some beams drawn in a way the reader misses. A contained task for a later session; the check is built in. |
+| **Tovey's completion**, Frykman's typesetting (IMSLP 509563), keyboard score | **read (29 Nov 2026, second pass):** the reader now handles the keyboard layout (stems found where the font's advance width overshoots the drawn head; beams told apart from another voice's beam crossing the stem; ties drawn as flat curves; accidentals touching their heads or stacked in chords; heads shared by two voices; whole notes and rests placed in whichever line fills the bar; the four voices separated by stem direction and staff, then by smallest leaps). Bach's bars: **98.5 % right voice-blind, 95.5 % in the right voice** (was 66 %); Göncz's reading unchanged (99.0 % in pitch class). Facts (not notes) in `data/xiv/completions/tovey.json`. **Page, private (CC BY-NC, not committed):** https://claude.ai/artifact/N7ZtLsLhvRJ9KJrN2upkud: T0 his whole ending (240-317), T1-T5 his five quadruple combinations (263, 271, 280, 290, 306). |
 | Tovey, *Invertible Fugue on Four Subjects* (rectus, inversus) | read (string-quartet layout, 3/2), but the subject finder finds none of Contrapunctus 14's subjects in it: Tovey's own separate finale on other subjects (the Obituary's "last fugue"), not a completion of this one. Set aside. |
 | Muratt's completion (2017, public domain), keyboard score | not attempted (the same keyboard difficulty as Tovey's). |
 | Rechtsteiner, *Alles geordnet mit Maß, Zahl und Gewicht* (study, 120 pp.) | downloaded; not yet read (his 372-bar plan). |
@@ -86,3 +86,13 @@ bar lines and beams vector shapes) and `tools/xiv/vecread_check.py`, which check
 **What Göncz shows, for the plan:** like Nottebohm and Riemann, he brings the theme in **on the bar line, the second
 subject a beat later**; his four quadruple combinations come at regular seven-bar intervals, rotating the theme
 through all four voices, after triple combinations at 240, 252 and 260.
+
+**What Tovey shows** (`data/xiv/completions/tovey.json`): he labels every combination in the print by its kind of
+invertible counterpoint: Bach's 233 "Orig Rectus"; 240 "12th Rectus" and 251 "12th Inversus" (the triple at the
+twelfth, upright and inverted); then **five quadruple combinations**, 263 "Orig. Inversus" (all four inverted, the theme
+in the alto), 271 "12th Rectus" (the theme in the bass), 280 "12th Inversus" (all inverted, the theme in the tenor), 290
+and 306 "Orig. Rectus" (the theme in the tenor, then on top). As with Nottebohm, Riemann and Göncz, **the theme enters
+first, on the bar line, and the second subject a beat later**. His inversions are diatonic, so the subject finder had to
+be widened for the inverted theme (from bar 240 only); it still misses a few subjects at the twelfth (S1 and S3 at 240 and
+271, S3 at 251, S1 at 290, S2 at 306), which play uncoloured on the page. Bar 316 (thirty-seconds against chords) is the
+likeliest place for a misread note.

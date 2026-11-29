@@ -1,0 +1,250 @@
+{
+ "completer": "Donald Francis Tovey",
+ "source": {
+  "edition": "J. S. Bach, The Art of Fugue, ed. Tovey (London: Oxford University Press, 1931)",
+  "file": "IMSLP #509563, Bach_Contrapumctus_XIX_completed_Tovey_GF.pdf, typeset by Gervais Frykman (Sibelius 7, 2018), CC BY-NC 4.0; a keyboard score (two staves, two voices each)",
+  "note": "The file is not committed (CC BY-NC); these facts were derived from it by tools/xiv/vecread.py and tools/xiv/entries.ts (X2). The reader's check on Bach's bars 1-239: 98.5% of notes right voice-blind, 95.5% in the right voice (vecread_check.py)."
+ },
+ "bars": {
+  "bach": "1-239",
+  "total": 317,
+  "added": 78,
+  "meter_as_written": "4/4 (same bar numbers as the fragment)"
+ },
+ "labels_in_print": {
+  "233": "Orig Rectus",
+  "238": "Bach breaks off",
+  "262": "Alto Tacet",
+  "240": "12th Rectus",
+  "251": "12th Inversus",
+  "263": "Orig. Inversus",
+  "271": "12th Rectus",
+  "280": "12th Inversus",
+  "290": "Orig. Rectus",
+  "306": "Orig. Rectus"
+ },
+ "statements_added_bars": [
+  {
+   "bar": 240,
+   "beat_quarters": 1,
+   "voice": "T",
+   "subject": 2,
+   "inverted": false,
+   "from": "C4"
+  },
+  {
+   "bar": 251,
+   "beat_quarters": 1,
+   "voice": "S",
+   "subject": 2,
+   "inverted": true,
+   "from": "C5"
+  },
+  {
+   "bar": 252,
+   "beat_quarters": 2,
+   "voice": "A",
+   "subject": 1,
+   "inverted": true,
+   "from": "A4"
+  },
+  {
+   "bar": 263,
+   "beat_quarters": 0,
+   "voice": "A",
+   "subject": 4,
+   "inverted": true,
+   "from": "A4"
+  },
+  {
+   "bar": 263,
+   "beat_quarters": 1,
+   "voice": "B",
+   "subject": 2,
+   "inverted": true,
+   "from": "F3"
+  },
+  {
+   "bar": 264,
+   "beat_quarters": 2,
+   "voice": "S",
+   "subject": 1,
+   "inverted": true,
+   "from": "A5"
+  },
+  {
+   "bar": 265,
+   "beat_quarters": 3,
+   "voice": "T",
+   "subject": 3,
+   "inverted": true,
+   "from": "C#4"
+  },
+  {
+   "bar": 271,
+   "beat_quarters": 0,
+   "voice": "B",
+   "subject": 4,
+   "inverted": false,
+   "from": "A2"
+  },
+  {
+   "bar": 271,
+   "beat_quarters": 1,
+   "voice": "T",
+   "subject": 2,
+   "inverted": false,
+   "from": "Bb3"
+  },
+  {
+   "bar": 280,
+   "beat_quarters": 0,
+   "voice": "T",
+   "subject": 4,
+   "inverted": true,
+   "from": "A3"
+  },
+  {
+   "bar": 280,
+   "beat_quarters": 1,
+   "voice": "A",
+   "subject": 2,
+   "inverted": true,
+   "from": "F4"
+  },
+  {
+   "bar": 281,
+   "beat_quarters": 2,
+   "voice": "B",
+   "subject": 1,
+   "inverted": true,
+   "from": "D3"
+  },
+  {
+   "bar": 282,
+   "beat_quarters": 2,
+   "voice": "S",
+   "subject": 3,
+   "inverted": true,
+   "from": "C#5"
+  },
+  {
+   "bar": 290,
+   "beat_quarters": 0,
+   "voice": "T",
+   "subject": 4,
+   "inverted": false,
+   "from": "A3"
+  },
+  {
+   "bar": 290,
+   "beat_quarters": 1,
+   "voice": "S",
+   "subject": 2,
+   "inverted": false,
+   "from": "C5"
+  },
+  {
+   "bar": 292,
+   "beat_quarters": 2,
+   "voice": "A",
+   "subject": 3,
+   "inverted": false,
+   "from": "F4"
+  },
+  {
+   "bar": 306,
+   "beat_quarters": 0,
+   "voice": "S",
+   "subject": 4,
+   "inverted": false,
+   "from": "D5"
+  },
+  {
+   "bar": 307,
+   "beat_quarters": 2,
+   "voice": "B",
+   "subject": 1,
+   "inverted": false,
+   "from": "D3"
+  },
+  {
+   "bar": 308,
+   "beat_quarters": 2,
+   "voice": "T",
+   "subject": 3,
+   "inverted": false,
+   "from": "Bb3"
+  }
+ ],
+ "finder_note": "From bar 240 the finder is widened for the main theme (three semitone mismatches allowed, not one): Tovey inverts it diatonically. Widened so on Bach's own bars it gives three false hits (51, 109, 158), so a lone theme hit away from Tovey's labelled combinations would be doubtful; the two it adds (263 A, 280 T) are where his labels say all four are inverted. Subjects the finder misses where Tovey's labels put a combination (S1 and S3 at 240-242 and 271, S3 at 251, S1 at 290, S2 at 306) are probably his tonal adjustments at the twelfth or reading errors; not checked by eye.",
+ "combinations": [
+  {
+   "bar": 240,
+   "label": "12th Rectus",
+   "subjects": "S2 (tenor) found; S1, S3 not found by the finder",
+   "with_theme": false
+  },
+  {
+   "bar": 251,
+   "label": "12th Inversus",
+   "subjects": "S2 inv (soprano), S1 inv (alto) found",
+   "with_theme": false
+  },
+  {
+   "bar": 263,
+   "label": "Orig. Inversus",
+   "voices": {
+    "S": "1 inv",
+    "A": "4 inv",
+    "T": "3 inv",
+    "B": "2 inv"
+   },
+   "with_theme": true
+  },
+  {
+   "bar": 271,
+   "label": "12th Rectus",
+   "voices": {
+    "T": "2",
+    "B": "4"
+   },
+   "unfound": "S1, S3 (at the twelfth)",
+   "with_theme": true
+  },
+  {
+   "bar": 280,
+   "label": "12th Inversus",
+   "voices": {
+    "S": "3 inv",
+    "A": "2 inv",
+    "T": "4 inv",
+    "B": "1 inv"
+   },
+   "with_theme": true
+  },
+  {
+   "bar": 290,
+   "label": "Orig. Rectus",
+   "voices": {
+    "S": "2",
+    "A": "3",
+    "T": "4"
+   },
+   "unfound": "S1",
+   "with_theme": true
+  },
+  {
+   "bar": 306,
+   "label": "Orig. Rectus",
+   "voices": {
+    "S": "4",
+    "T": "3",
+    "B": "1"
+   },
+   "unfound": "S2",
+   "with_theme": true
+  }
+ ],
+ "ending": "bars 315-317 over a tonic pedal; a D major last chord in six notes (Kolneder: six voices at the end)"
+}
