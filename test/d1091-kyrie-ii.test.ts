@@ -133,3 +133,23 @@ test("D1088: the doubling notes merge on SOLO VOICES (the three identical oboe s
     setPreset("chip");
   }
 });
+
+test("D1088: a doubling seat plays its instrument alone, and each instrument loads its own seats' notes only", async () => {
+  const { doublingPatch, samplePitchesNow, PATCHES } = await import("../src/touch/sound.ts");
+  await loadExtras();
+  const f = fugueById("bwv232-03");
+  // BAROQUE BAND's cello brings its harpsichord; on the bassoon's seat it must not (the harpsichord would play the bass singer's line).
+  assert.ok(PATCHES.bandCello.double);
+  assert.equal(doublingPatch("bandCello").double, undefined);
+  assert.equal(doublingPatch("bandCello"), doublingPatch("bandCello"));
+  setPreset("soloVoices");
+  setPieceLayout(pieceLineUp("soloVoices", f));
+  // The viola (the tenor's doubling alone) loads the tenor's pitches, not the choir's.
+  const tenor = new Set(f.voices[2].map((n) => n[2]));
+  const viola = samplePitchesNow(PATCHES.bandViola.sample!)!;
+  assert.ok(viola.length > 0 && viola.every((m) => tenor.has(m)));
+  // Another piece (no doubling seats): planned as before.
+  setPieceLayout(pieceLineUp("soloVoices", fugueById("bwv228-2")));
+  assert.equal(samplePitchesNow(PATCHES.singS.sample!), null);
+  setPieceLayout(null);
+});

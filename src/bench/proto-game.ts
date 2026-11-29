@@ -101,7 +101,7 @@ import { LATIN_SOUNDS, latinPlan } from "../touch/latin-drums.ts";
 import { reveal } from "./reveal.ts";
 import { arcOf, handsAt, liftAt, lineAt, pedalSpans, type Arc } from "./arc.ts";
 import { BAND_GROWTH, PIECE_GROWTH, growthAt, lengthCaps, unisonAt, unisonLate, unisonSpans, type GrowthSpec, type MuteSpec, type UnisonSpan, type UnisonSpec } from "../touch/band-growth.ts";
-import { busoniReaches, doublingSeat, expressiveAll, PATCHES, patchIdFor, pieceLineUp, preset, registerAll, setPieceLayout, toneAll } from "../touch/sound.ts";
+import { busoniReaches, doublingPatch, doublingSeat, expressiveAll, PATCHES, patchIdFor, pieceLineUp, preset, registerAll, setPieceLayout, toneAll } from "../touch/sound.ts";
 import { bandTrimDb, entryGain, isSoloPiece, liftGain, playerToneDb, soloLiftDb, soloTrimDb } from "../touch/player-lift.ts";
 import type { Side } from "../touch/thumbs.ts";
 import { accompaniment, subjectMarks, type OtherNote } from "../touch/voice-mode.ts";
@@ -1391,7 +1391,7 @@ export class ProtoGame {
       const muted = !!(mt && gw0?.veiled && sv.v.patch === PATCHES[mt.from] && n.midi >= mt.compass[0] && n.midi <= mt.compass[1]);
       const vv0 = muted ? { ...sv.v, patch: PATCHES[mt!.to] } : sv.v;
       const { bass: _bass, ...vvd } = vv0;
-      const vv = dseat ? { ...vvd, patch: PATCHES[dseat[0]], pan: n.as!.pan ?? dseat[1], gain: dseat[2] ?? 1 } : vv0;
+      const vv = dseat ? { ...vvd, patch: doublingPatch(dseat[0]), pan: n.as!.pan ?? dseat[1], gain: dseat[2] ?? 1 } : vv0;
       // D508: the band's balance: the voice's trim, and its subject's entry a little forward (not where Busoni's palette brings it out).
       const bal = (this.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, this.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (this.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1);
       const prev = this.lastOther.get(n.voice);

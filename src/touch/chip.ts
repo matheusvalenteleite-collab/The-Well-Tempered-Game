@@ -18,7 +18,7 @@ import { LIP_VIB, TREMULANT_SWAY, lipVib, swayHold, tremulantAt } from "./shake-
 /** D1076: the tremulant stage Chip.touchTremulant makes: the chain's end, its LFO, the two depth gains. */
 type TremulantParts = { out: AudioNode; lfo: OscillatorNode; amp: GainNode; pitch: GainNode };
 import { BRIGHT_SPAN, breathGain, breathTone, breathVib, bowGain, bowTone, dutyGain, dutyWaveAt, fingerVib, type Duty, GUITAR_VIB, brassEdgeDb, brassMix, brassOf, BRASS_EDGE, BRASS_NEUTRAL, swellBrass, swellGain, formantAt, holdMode, landing, touchLevelDb, messaGain, pulseRms, pulseWave, touchKind, tremRate, vibDepth, wahAt, widthOf, BLOOM_CENTS, BLOOM_DEFAULT, BLOOM_MOVE, BLOOM_STILL, LUTE_TAU, TOUCH_NEUTRAL, TOUCH_TAU, VOWEL_CLOSED, WAH_Q, type HoldMode } from "./touch-expr.ts";
-import { deskSeatFor, BACKING_HIGHPASS_HZ, chipMeter, BACKING_LEVEL, backingOn, bowEntry, chipVolume, dutyStep, DUTY_UP_DB, expressiveAll, registerAll, STEPPED_SOUNDS, swellToneDb, toneAll, toneLevelDb, TONE_DB_SPAN, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, giveWayFall, type GiveWay, CONSONANTS, PATCHES, grooveHits, grooveNow, harmonicsOf, type FxKind, isShaped, preset, patchFor, placeFor, sampledNow, pieceLayoutNow, pieceLevel, pieceLineUp, setPieceLayout, SHAPES, VOWELS, type Drum, type Kit, type Patch, type ShapedWave, type Wave } from "./sound.ts";
+import { deskSeatFor, BACKING_HIGHPASS_HZ, chipMeter, BACKING_LEVEL, backingOn, bowEntry, chipVolume, dutyStep, DUTY_UP_DB, expressiveAll, registerAll, STEPPED_SOUNDS, swellToneDb, toneAll, toneLevelDb, TONE_DB_SPAN, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, giveWayFall, type GiveWay, CONSONANTS, PATCHES, grooveHits, grooveNow, harmonicsOf, type FxKind, isShaped, preset, patchFor, placeFor, sampledNow, samplePitchesNow, seatPitchesOf, pieceLayoutNow, pieceLevel, pieceLineUp, setPieceLayout, SHAPES, VOWELS, type Drum, type Kit, type Patch, type ShapedWave, type Wave } from "./sound.ts";
 import { type Plan, type PlanSlim, BOW_LAYER_GAIN, bowSetsOf, holdOff, setZones, BOSSA_KIT_FILES, BOSSA_KIT_MIDIS, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_MIDIS, BRUSH_SET, LATIN_FILES, LATIN_SET, latinMidis, ROCK_KIT_MIDIS, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, KIT_VOICES, kitMidi, TIMP_MIDIS, TIMP_SET, fileOf, type KitSet, chainOf, folderOf, loaded, loadedMidis, loadOne, nearestSample, noteInfo, planFor, rateFor, SAMPLED, setFor, setUnreachable, speakFrom, MAX_SHIFT_ANY, type Loaded, type SampledInstrument, loadPlanStaged } from "./sampled.ts";
 import { SmoothClock } from "./headphones.ts";
 import { hasRoom, liveRoom, roomReverb, ROOMS, type RoomId } from "./room.ts";
@@ -1197,7 +1197,8 @@ export function soundPlans(pitches: number[], lead: number[], style: string | nu
     const inst = SAMPLED[id];
     const s = slimOf(inst);
     // (A slimmed band plans no octave doubles of the player's line: ORGANO PLENO's, D181, is the organ's alone.)
-    return planFor(inst, pitches, sl ? [] : lead)
+    // D1088: in a line-up with doubling seats, the instrument's own seats' pitches alone (sound.ts samplePitchesNow).
+    return planFor(inst, samplePitchesNow(id) ?? pitches, sl ? [] : lead)
       .filter((e) => !off.has(e.set))
       .map((e) => (s ? { ...e, slim: s } : e));
   });
@@ -1255,6 +1256,8 @@ export interface Opening {
   piece?: string;
   count: number;
   notes: readonly (readonly [voice: number, midi: number])[];
+  /** D1088: each seat's pitches where the piece has doubling seats (sound.ts seatPitchesOf), for its line-up's plans. */
+  seats?: readonly (readonly number[])[];
 }
 export function openingOf(f: TouchFugue, bars = 2): Opening {
   const start = Math.min(...f.voices.flat().map((n) => n[0]));
@@ -1264,7 +1267,8 @@ export function openingOf(f: TouchFugue, bars = 2): Opening {
   f.voices.forEach((vs, v) => {
     for (const n of vs) if (n[0] < until && !notes.some(([w, m]) => w === v && m === n[2])) notes.push([v, n[2]]);
   });
-  return { piece: f.id, count: f.voices.length, notes };
+  const seats = seatPitchesOf(f);
+  return { piece: f.id, count: f.voices.length, notes, ...(seats ? { seats } : {}) };
 }
 
 
@@ -2602,7 +2606,7 @@ export class Chip {
     // D578: a piece's own line-up on the sound (Preset.pieces) before its recordings are planned (its own alone loaded);
     // another piece's let go.
     if (opening?.piece) {
-      const own = pieceLineUp(preset().id, { id: opening.piece, voices: { length: opening.count } as unknown[] });
+      const own = pieceLineUp(preset().id, { id: opening.piece, voices: { length: opening.count } as unknown[] }, opening.seats);
       if (own) setPieceLayout(own);
       else if (pieceLayoutNow()?.only) setPieceLayout(null);
       this.pieceLevel({ id: opening.piece });
