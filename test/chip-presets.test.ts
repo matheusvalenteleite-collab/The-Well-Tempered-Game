@@ -13,8 +13,8 @@ test("D292, D294, D297, D302, D304: the players' sounds are the five (ANALOG SYN
   // D510: LUTE, CLAVICHORD and NOCTURNE 32-BIT withdrawn: a stored choice on the nearest kept sound.
   assert.deepEqual(["lute", "clavichord", "nocturne32", "trialClavichord"].map(playerSound), ["harpsichordSampled", "pianoSampled", "super16", "pianoSampled"]);
   const ids = PRESETS.map((p) => p.id);
-  // D340: the MORE BACH and CHORALES tabs' exceptions, asked for: the chorales and the Ricercar a 6 on PIPE ORGAN, BWV 1043 on SUPER 16-BIT's strings. D348: and the harpsichord concertos on its harpsichord and strings. D1088: and the Mass's Kyrie II on SOLO VOICES. D1092: Gratias and Dona nobis pacem on ORCHESTRA & ORGAN, provisional (the owner choosing).
-  const D340 = /^(chor\d{3}|bwv1043-\d|bwv1079-ric6|bwv1079-8[a-d]|bwv228-\d|bwv54-\d|bwv232-(03|07|27)|bwv10(5[2-9]|6[0-5])-\d)$/;
+  // D340: the MORE BACH and CHORALES tabs' exceptions, asked for: the chorales and the Ricercar a 6 on PIPE ORGAN, BWV 1043 on SUPER 16-BIT's strings. D348: and the harpsichord concertos on its harpsichord and strings. D1088: and the Mass's Kyrie II on SOLO VOICES. D1092: Gratias and Dona nobis pacem on ORCHESTRA & ORGAN, provisional (the owner choosing). D1094: and the Mass's other movements (bwv232-NN).
+  const D340 = /^(chor\d{3}|bwv1043-\d|bwv1079-ric6|bwv1079-8[a-d]|bwv228-\d|bwv54-\d|bwv232-\d\d|bwv10(5[2-9]|6[0-5])-\d)$/;
   // D355: and the pieces given a sound of their own (tools/touch/colour-plans), on any of the fifteen.
   // D980: a ready prelude on its fugue's sound, by its fugue's plan.
   for (const [piece, id] of Object.entries(PIECE_SOUND).filter(([p]) => !D340.test(p) && !COLOURS[p] && !(preludeReady(p) && COLOURS[fugueOfPrelude(p)]))) assert.ok(ids.slice(0, 5).includes(id), `${piece}: ${id} (D297: never a period preset)`);

@@ -70,6 +70,9 @@ const WITH_BAND: Record<string, number[]> = {
   // D1092: Gratias (flutes I-II, oboe I, violins I; oboe II, violins II; viola; bassoon I with the continuo, voice 8) and Dona nobis pacem (no bassoons).
   "bwv232-07": [0, 0, 0, 0, 1, 1, 2, 8],
   "bwv232-27": [0, 0, 0, 1, 1, 1, 2],
+  // D1094: Et in unum (oboe d'amore I with violin I, voice 1) and Et incarnatus (violin II with violin I, voice 0).
+  "bwv232-15": [1],
+  "bwv232-16": [0],
 };
 const ALL = [...PIECES, ...MORE_BACH];
 const overlaps = (ns: TouchNote[]) => ns.some((n, i) => ns.some((m, j) => i !== j && m[0] < n[0] && n[0] < m[0] + m[1]));

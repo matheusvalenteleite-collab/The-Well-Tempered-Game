@@ -686,8 +686,9 @@ export const JAZZ_BASS_HARD_ABOVE = 1.6;
 /** D512: the consort's spiccato and pizzicato sets' gains (measured against the arco: DECISIONS D512). */
 export const CONSORT_STOP_GAIN = { violinSpicc: 3.5, violaSpicc: 2.47, celloSpicc: 2.93, violinPizz: 3.91, violaPizz: 1.75, celloPizz: 4.92 } as const;
 
+// D1094: the declared reaches of seven sets widened a little (harpsichord up 4, consortViola and consortViolaSpicc up 5, trialClarinet and bossaAltoFlute up 4, the two brassTrumpets up 5): the Mass's solo violin and flute lines climb to F#6-A6, which those sets would read 4-5 semitones from their top recording on sounds the movements do not play on. Data for the audits (D640's, D631's): the engine plays the written pitch; no sound changes.
 export const SAMPLED: Record<SampledId, SampledInstrument> = {
-  harpsichord: { set: "harpsichord", release: "harpsichordRel", plucked: true, gain: 1.8 },
+  harpsichord: { extend: { up: 4 }, set: "harpsichord", release: "harpsichordRel", plucked: true, gain: 1.8 },
   organ: { set: "pipeOrgan", low: "pipePedal", plucked: false, gain: 5 },
   // D292: the grand piano, struck (it dies away by itself, damped at the written end), one layer only
   // (12 of Salamander's 16, forte: its hammer and overtones carry on a phone's speaker; layer 7 is 5 dB
@@ -734,7 +735,7 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D358: SUPER 16-BIT's continuo cello; STRING CONSORT's violin, viola and cello (D510: LUTE's strings withdrawn; the guitar's folder stays, the Lab's). Gains set by measurement (each voice alone, gated loudness).
   cello16: { set: "cello16", plucked: false, gain: 2.2 },
   consortViolin: { set: "consortViolin", plucked: false, gain: 2.2 },
-  consortViola: { set: "consortViola", plucked: false, gain: 2.2, bowLayers: { pp: "violaSoloPp", ff: "violaSoloFf", spicc: "consortViolaSpicc" } },
+  consortViola: { extend: { up: 5 }, set: "consortViola", plucked: false, gain: 2.2, bowLayers: { pp: "violaSoloPp", ff: "violaSoloFf", spicc: "consortViolaSpicc" } },
   consortCello: { extend: { up: 5 }, set: "consortCello", plucked: false, gain: 2.2 },
   // D1011: STRING CONSORT's own (TinySOL, every two or three semitones: the violin G3-C#7, the cello C2-D#5, read 5 over as the old
   // cello was). Gains matched to the recordings they replace (the mean level of a chromatic scale over the voices' own range, each
@@ -748,7 +749,7 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // and damped at the written end; retuned 2-3 semitones at most (recorded every minor or major third), then an octave
   // nearer. Gains measured against the arco (DECISIONS D512: the same phrase, the voice alone, through the phone model too).
   consortViolinSpicc: { extend: { down: 5 }, set: "consortViolinSpicc", plucked: true, gain: CONSORT_STOP_GAIN.violinSpicc, layer: 2, maxShift: 2 },
-  consortViolaSpicc: { extend: { down: 5 }, set: "consortViolaSpicc", plucked: true, gain: CONSORT_STOP_GAIN.violaSpicc, layer: 2, maxShift: 3 },
+  consortViolaSpicc: { extend: { up: 5, down: 5 }, set: "consortViolaSpicc", plucked: true, gain: CONSORT_STOP_GAIN.violaSpicc, layer: 2, maxShift: 3 },
   consortCelloSpicc: { extend: { up: 5, down: 5 }, set: "consortCelloSpicc", plucked: true, gain: CONSORT_STOP_GAIN.celloSpicc, layer: 2, maxShift: 3 },
   consortViolinPizz: { extend: { up: 5, down: 5 }, set: "consortViolinPizz", plucked: true, gain: CONSORT_STOP_GAIN.violinPizz, layer: 2, maxShift: 2 },
   consortViolaPizz: { extend: { up: 5, down: 5 }, set: "consortViolaPizz", plucked: true, gain: CONSORT_STOP_GAIN.violaPizz, layer: 2, maxShift: 3 },
@@ -759,7 +760,7 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // within them (at most 3.5 semitones), 5 under G2 to D2, the bass's rarer notes under D2 an octave up).
   trialOboe: { extend: { down: 6 }, set: "trialOboe", plucked: false, gain: 2.2, maxShift: 4 },
   trialFlute: { extend: { down: 5 }, set: "trialFlute", plucked: false, gain: 2.2, maxShift: 3 },
-  trialClarinet: { extend: { down: 7 }, set: "trialClarinet", plucked: false, gain: 2.2, maxShift: 2 },
+  trialClarinet: { extend: { up: 4, down: 7 }, set: "trialClarinet", plucked: false, gain: 2.2, maxShift: 2 },
   trialHorn: { extend: { up: 6, down: 5 }, set: "trialHorn", zones: [{ set: "trialHornMid", lo: 63, hi: 72 }], plucked: false, gain: 2.2, maxShift: 3 },
   trialBassoon: { set: "trialBassoon", zones: [{ set: "trialBassoonLow", lo: 0, hi: 37 }], plucked: false, gain: 2.2, maxShift: 5 },
   trialTrumpet: { set: "trialTrumpet", plucked: false, gain: 2.2, maxShift: 2 },
@@ -774,12 +775,12 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D502, BACH BRASS (every minor third: 1.5 semitones at most to the nearest). `maxShift` (D405) 3 past the compass,
   // then an octave nearer: the trumpet under C#3 and over E6, the horn under D2 and over G#5, the trombone under C#2 and
   // over D#5, the bass under G1 and over A#4 (the folds: test/d502-brass.test.ts).
-  brassTrumpet: { extend: { up: 4, down: 5 }, set: "brassTrumpet", plucked: false, gain: 2.2, maxShift: 3, blend: { set: "brassTrumpetP" } },
+  brassTrumpet: { extend: { up: 5, down: 5 }, set: "brassTrumpet", plucked: false, gain: 2.2, maxShift: 3, blend: { set: "brassTrumpetP" } },
   brassHorn: { extend: { up: 5, down: 5 }, set: "brassHorn", plucked: false, gain: 2.2, maxShift: 3, blend: { set: "brassHornP" } },
   brassTrombone: { extend: { up: 5, down: 5 }, set: "brassTrombone", plucked: false, gain: 2.2, maxShift: 3, blend: { set: "brassTromboneP" } },
   brassBass: { extend: { up: 6, down: 5 }, set: "brassBass", plucked: false, gain: 2.2, maxShift: 3, blend: { set: "brassBassP" } },
   // D609: BACH BRASS v3's trumpet and tenor trombone on their mf sets (the piano layers as before: one layer under BAND_SLIM).
-  brassTrumpetMf: { extend: { up: 4, down: 5 }, set: "brassTrumpetMf", plucked: false, gain: 2.2, maxShift: 3, blend: { set: "brassTrumpetP" } },
+  brassTrumpetMf: { extend: { up: 5, down: 5 }, set: "brassTrumpetMf", plucked: false, gain: 2.2, maxShift: 3, blend: { set: "brassTrumpetP" } },
   brassTromboneMf: { extend: { up: 5, down: 5 }, set: "brassTromboneMf", plucked: false, gain: 2.2, maxShift: 3, blend: { set: "brassTromboneP" } },
   // D614: the straight mute's one layer (B-flat 3 to A5, every 2-5 semitones).
   brassTrumpetMute: { set: "brassTrumpetMute", plucked: false, gain: 2.2, maxShift: 3 },
@@ -809,7 +810,7 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   bossaGuitar: { extend: { up: 5, down: 5 }, set: "bossaGuitar", plucked: true, gain: 2.2, soft: { set: "bossaGuitarSoft", below: 0.794, gain: 1 }, pedal: { short: 0.2, shortTau: 0.04, tau: 0.1 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 2 },
   // D547, BOSSA NOVA v2: the alto flute (every minor third: 1.5 semitones at most to the nearest, 3 past its compass, then an
   // octave nearer) and the tenor saxophone (every minor third Cs3-G5), each held on its made loop.
-  bossaAltoFlute: { extend: { down: 5 }, set: "bossaAltoFlute", plucked: false, gain: 2.2, maxShift: 3 },
+  bossaAltoFlute: { extend: { up: 4, down: 5 }, set: "bossaAltoFlute", plucked: false, gain: 2.2, maxShift: 3 },
   bossaSax: { extend: { up: 5, down: 4 }, set: "bossaSax", plucked: false, gain: 2.2, maxShift: 3 },
   // D588, VAUDEVILLE's xylophone: struck, ringing out (a short note stopped by the next stroke's damping: `pedal`), retuned
   // up to 6 semitones below its lowest recording (G4: the soprano's C#4 at most; the bar's pitch, darker and longer, a marimba's
