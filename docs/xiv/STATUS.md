@@ -6,7 +6,7 @@ next, what the owner must decide.
 | phase | what | done by | status |
 |---|---|---|---|
 | 0 | Setup: the branch, the files brought over, STATUS and DECISIONS | Pro (S0) | done (29 Nov 2026) |
-| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' under way: the list verified, Riemann's read; Tovey's PDF awaited (below) |
+| 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' done (Riemann read from the notes; Tovey second-hand, X4); L2, L3 not started |
 | 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | not started |
 | 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | not started |
 | 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | done (first account; `docs/xiv/MODELS.md`; its tool `tools/xiv/models.ts` runs on `claude/wtc-fugue-composition-1hbjfb`) |
@@ -48,18 +48,16 @@ next, what the owner must decide.
 - **M1** brought over from the first account's branch: `docs/xiv/MODELS.md`, `tools/xiv/models.ts` (the tool runs
   on `claude/wtc-fugue-composition-1hbjfb`, whose notes it uses).
 
+- **X4:** Tovey dropped as too hard to source; known only from Kolneder's table. L1' closed.
+
 ## Next
 
-1. When Tovey's PDF arrives: read by eye for bars 240-317 → `data/xiv/completions/tovey.json`, checked against
-   Kolneder's (240, 251, 263, 271, 280, 290, 306). Tovey's file is not committed.
-2. Otherwise any of L2, L3, F1 (with the two doubtful statements), M1.
+Any of L2, L3, F1 (with the two doubtful statements, bars 157 and 218), then C1: its calibration (design section 4)
+on the fragment's own combinations and Riemann's ending (`data/xiv/completions/riemann.json`; the MusicXML is on
+the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
 
 ## For the owner to decide
 
-1. **Put Tovey's PDF in your Drive** (IMSLP #491623, `PMLP05843-Bach_Contrapunctus_XIX_completed_Tovey_GOF.pdf`,
-   or the portrait one, #509563); the Sibelius file you uploaded cannot be read here.
-2. Borrow Tovey's *Companion* from the Internet Archive and save the pages on the last fugue and Appendix C?
-3. Write to the blog's author?
-4. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
+1. Write to the blog's author?
+2. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
    missing section, or the literature's proportion arguments?
-5. (M1) Whether the fourth-subject question can wait for 1r: **decided, X3 (yes).**

@@ -41,7 +41,7 @@ Eskeland (111), Kalevi Aho (144), Iliffe (94). They go into the list when a prim
 - **Inversion is the dividing practice**: Tovey, Ghielmi, Göncz and Green invert the subjects in the ending;
   Riemann and Walcha do not.
 
-## Not yet done
+## Tovey (X4)
 
-`data/xiv/completions/tovey.json`: the owner's Drive holds Tovey's Sibelius file only, which cannot be read here;
-his PDF (IMSLP #491623) is needed, read by eye for bars 240-317 and checked against Kolneder's table above.
+Not read from the notes: the owner dropped the search for his PDF and *Companion*. His plan stands as Kolneder
+reports it (the row above), second-hand, and is cited as such.
