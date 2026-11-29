@@ -1,6 +1,6 @@
 # Contrapunctus 14: decisions
 
-X-numbered, apart from the game's D numbers. Newest last. Next: X15.
+X-numbered, apart from the game's D numbers. Newest last. Next: X19.
 
 | # | date | decision |
 |---|---|---|
@@ -18,3 +18,7 @@ X-numbered, apart from the game's D numbers. Newest last. Next: X15.
 | X12 | 29 Nov 2026 | The owner accepts 1r (§3.4): **before C1, Nottebohm 1881 is read** (C0, one short session, open on IMSLP); C1 tests his combination as he gives it, not as others report it. |
 | X13 | 29 Nov 2026 | The owner accepts 1r (§3.5): **X8's four statements in `data/touch/aof-entries.txt` (and the rebuilt `pieces.json`) stand, and subject 2 gets its full length in the game's table, but both reach the game only through its own merge process** (the game's tests and the owner's approval when this branch is merged), not silently. The bar-98 soprano stays out. |
 | X14 | 29 Nov 2026 | The owner accepts 1r (§3.6): **the blog's author is not written to now.** |
+| X15 | 29 Nov 2026 | The owner accepts 4r (`PLAN-4R.md` §2.1), **settling X9**: **the main theme is the fourth subject, in its 14-note form** (Contrapunctus 5's), as a completer's choice supported by C1 (it fits Bach's triple combination far above chance; every top-tier voicing uses the 14-note form; its best place is the bass, 18 of 21 top-tier voicings), not as a claim about Bach's intent. |
+| X16 | 29 Nov 2026 | The owner accepts 4r (§2.2): **hear before choosing.** A listening page of C1's top combinations (Bach's triple plus the main theme in each voice order; the bass test; the triple in its untried orders) comes before any of them is fixed in the plan; no combination is chosen without the owner's ear. The next step. |
+| X17 | 29 Nov 2026 | The owner accepts 4r (§2.3): **Nottebohm's article is worth fetching** (IMSLP, 207 KB, needs a human past the check), so that his combination is tested as he gives it and cited at first hand. Not blocking. |
+| X18 | 29 Nov 2026 | The owner accepts 4r (§2.4), **narrowing X10** (X15 having settled X9 for the main theme): **the missing part is about 70-100 bars, planned at about 80**, the fugue ending near bar 320, to `PLAN-4R.md` §3 (a second triple combination; the main theme alone; three quadruple combinations, the last in D minor with the theme in the bass; the close). X10's 50-60-bar triple-fugue alternative lapses. |

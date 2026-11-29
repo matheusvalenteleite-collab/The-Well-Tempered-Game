@@ -11,7 +11,7 @@ next, what the owner must decide.
 | 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | done (29 Nov 2026; `FRAGMENT.md`, `data/xiv/fragment.json`; X8) |
 | 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | done (first account; `docs/xiv/MODELS.md`; its tool `tools/xiv/models.ts` runs on `claude/wtc-fugue-composition-1hbjfb`) |
 | 4 | The combination tested: the subjects against each other | Pro (C1), designed with this account's review | C1 done (29 Nov 2026; `COMBINATIONS.md`, `tools/xiv/combine.ts`, `data/xiv/combinations.json`) |
-| 4r | Review: which combinations to build the ending on; the plan of the missing section | this account, with the owner | not started |
+| 4r | Review: which combinations to build the ending on; the plan of the missing section | this account, with the owner | done (29 Nov 2026; `PLAN-4R.md`; X15-X18) |
 | 5 | The means to write: a four-voice judge, cadences and harmony | to be divided after 4r | not started |
 | 6 | The completion: drafts, heard and judged | to be divided after 4r | not started |
 
@@ -111,19 +111,27 @@ next, what the owner must decide.
   Hughes's "only two layerings" refuted. See `COMBINATIONS.md`. Not run in this session: `tsc` and `npm test`
   (the container had no node_modules); `node --test test/xiv-combine.test.ts` passes.
 
+- **C1 follow-up (29 Nov 2026):** `npx tsc --noEmit -p .` and `npm test` run with dependencies installed: both pass (tsc clean; quick tier 1734 of 1734, the two XIV test files among them). Nothing to fix.
+- **4r (29 Nov 2026, first account; brought over from `claude/wtc-fugue-composition-1hbjfb`):** `docs/xiv/PLAN-4R.md`:
+  what C1 settles, four decisions, the plan of bars 239-310 (about 80 bars), and who does phases 5-6. **The owner
+  accepted all four: X15-X18** (X15 settles X9: the main theme, 14-note form, is the fourth subject; X18 narrows X10
+  to about 80 bars).
+
 ## Next
 
-**C1 follow-up:** run `npx tsc --noEmit -p .` and `npm test` with dependencies installed; a listening page of the
-top combinations; then **4r** (which combinations, the plan, X3 settled).
+**Phases 5-6, as `PLAN-4R.md` §4 says:**
 
-
-**C0, to finish:** the owner puts the IMSLP PDF on the Drive (below); a short session fills the "to_check" fields
-of `data/xiv/nottebohm.json`. Then **C1** built to
-`COMBINE-DESIGN.md`, with these predictions to test: Hughes's layering rules (II above IV; IV not in the bass; I at
-the twelfth except in the bass; the two rectus layerings II-IV-III-I and II-III-IV-I); Büsing's and Daniel's bass
-test; Nottebohm's own combination; the untried placements of the fragment (S3 above S2, S1 above S3); the main theme
-in its original rhythm and its 14-note form. Semitone inversion only if the owner wants to hear it (X11: no mirror).
-Phase 4r (the plan of the missing part) follows C1, and settles the fourth subject (X9) and the length (X10).
+- **Phase 5 (the means), Pro account:** (a) the listening page of C1's top combinations (X16), first; (b) the
+  four-voice judge applied to whole passages, free voices included, calibrated on the whole fragment until Bach's
+  text passes (C1 found it slightly stricter than Bach at 157 and 174); (c) a writer's format for the completion
+  (four voices as notes, bar by bar, exported to MusicXML and MIDI, appended to the fragment to be played in
+  context).
+- **Phase 6 (the completion), section by section in the order of `PLAN-4R.md` §3:** the Pro account drafts each
+  section (subjects placed as planned, then the free voices and episodes, judged clean) and commits it with a MIDI
+  file; this account reviews it briefly (style, voice-leading, the plan); the owner listens and approves before the
+  next section. Drafts are judged against the fragment's own habits (F1), not only the rules.
+- **C0, still open, not blocking (X17):** the owner puts Nottebohm's IMSLP PDF on the Drive; a short session fills
+  `data/xiv/nottebohm.json`'s "to_check" fields and C1 tests his combination as he gives it.
 
 ## Game changes waiting for the game's own merge process (X13)
 
@@ -139,9 +147,8 @@ into the dev branch), never silently with XIV work:
 
 ## For the owner to decide
 
-0. **(C0) Download Nottebohm's article from IMSLP** (work page "J.S. Bach's letzte Fuge (Nottebohm, Gustav)",
-   one PDF, 207 KB; it needs a human to pass the check) and put it on the Drive. Or: let C1 start with the
-   second-hand version (order and syncopation known, pitches and offsets not).
+0. **(C0, X17) Download Nottebohm's article from IMSLP** (work page "J.S. Bach's letzte Fuge (Nottebohm, Gustav)",
+   one PDF, 207 KB; it needs a human to pass the check) and put it on the Drive. Not blocking.
 
-1. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
-   missing section, or the literature's proportion arguments? (Now for 4r, inside X10's two figures.)
+(M1's question, whether Bach's triple fugues or the proportion arguments weigh most, is answered by 4r: the plan
+follows Bach's models and the fragment's own rhythm of sections, X18.)
