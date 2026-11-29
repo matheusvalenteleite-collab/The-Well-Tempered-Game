@@ -95,9 +95,20 @@ next, what the owner must decide.
   what the literature and the fragment establish, the two open questions (the fourth subject, the length) and six
   decisions. **The owner accepted all six as recommended: X9-X14** (X10 revises X6).
 
+- **C0 (29 Nov 2026), partly done, blocked on the source:** `docs/xiv/literature/nottebohm.md`,
+  `data/xiv/nottebohm.json`. Reference verified (*Musik-Welt* 1, no. 20, 5 March 1881, pp. 232-236; no. 21,
+  12 March 1881, pp. 244-246; ed. Max Goldstein, Berlin). **The article was not opened:** IMSLP's file (a 2005
+  typeset re-edition by Rechtsteiner, not the 1881 print) is behind the human check; the 1881 print is only in
+  RIPM (subscription). From Büsing 2015 and Daniel 2016, which quote him with page numbers: his main combination
+  (p. 234) is four voices, top to bottom **S2, main theme, S3, S1**, no free voice; the main theme **syncopated**
+  (delayed an eighth from its C sharp) to avoid **fifths in bar 3**; a further version with the main theme in the
+  bass (p. 235, S3's fifth note altered, the voices not all together). Unknown until the source is read: key,
+  pitches, octaves, entry offsets, the exact syncopated rhythm, his other arrangements.
+
 ## Next
 
-(From `REVIEW-1.md` §4.) **C0:** Nottebohm 1881 read (one short session; X12). Then **C1** built to
+**C0, to finish:** the owner puts the IMSLP PDF on the Drive (below); a short session fills the "to_check" fields
+of `data/xiv/nottebohm.json`. Then **C1** built to
 `COMBINE-DESIGN.md`, with these predictions to test: Hughes's layering rules (II above IV; IV not in the bass; I at
 the twelfth except in the bass; the two rectus layerings II-IV-III-I and II-III-IV-I); Büsing's and Daniel's bass
 test; Nottebohm's own combination; the untried placements of the fragment (S3 above S2, S1 above S3); the main theme
@@ -117,6 +128,10 @@ into the dev branch), never silently with XIV work:
 - The bar-98 soprano stays out.
 
 ## For the owner to decide
+
+0. **(C0) Download Nottebohm's article from IMSLP** (work page "J.S. Bach's letzte Fuge (Nottebohm, Gustav)",
+   one PDF, 207 KB; it needs a human to pass the check) and put it on the Drive. Or: let C1 start with the
+   second-hand version (order and syncopation known, pitches and offsets not).
 
 1. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
    missing section, or the literature's proportion arguments? (Now for 4r, inside X10's two figures.)

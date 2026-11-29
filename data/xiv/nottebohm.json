@@ -1,0 +1,49 @@
+{
+ "author": "Gustav Nottebohm",
+ "title": "J. S. Bach's letzte Fuge",
+ "reference": "Musik-Welt (ed. Max Goldstein, Berlin) 1 (1880/81), no. 20 (5 March 1881), pp. 232-236; no. 21 (12 March 1881), pp. 244-246",
+ "status": "second-hand: the article was not opened (IMSLP re-edition behind a human check; RIPM subscription). Fields marked null or 'to_check' must be filled from the source before C1 treats this as Nottebohm's own text. See docs/xiv/literature/nottebohm.md.",
+ "read_via": [
+  "O. Büsing, Bach-Jahrbuch 101 (2015), pp. 193-203 (verbatim, with Nottebohm's page numbers; reprints his p. 235 example as Beispiel 6)",
+  "T. Daniel, Bach-Jahrbuch 102 (2016), pp. 45-55 (verbatim quotations, Nottebohm pp. 232-234, 246)"
+ ],
+ "combinations": [
+  {
+   "id": "N1",
+   "nottebohm_page": 234,
+   "kind": "main example: the main theme added to Bach's triple combination",
+   "voices_top_to_bottom": [
+    {"voice": 1, "subject": 2, "inverted": false, "from": null, "entry_offset_quarters": null},
+    {"voice": 2, "subject": 4, "inverted": false, "from": null, "entry_offset_quarters": null, "form": "Contrapunctus 1's (to_check)", "change": "syncopated: delayed by an eighth from its C sharp (beats 3-4 of its third bar), to avoid fifths"},
+    {"voice": 3, "subject": 3, "inverted": false, "from": null, "entry_offset_quarters": null},
+    {"voice": 4, "subject": 1, "inverted": false, "from": null, "entry_offset_quarters": null}
+   ],
+   "free_voices": 0,
+   "key": null,
+   "key_inferred": "D minor (Bach's complex at 233-239; the C sharp of the main theme) - to_check",
+   "faults_named_by_nottebohm": ["parallel fifths in bar 3 between voices 1 and 2 without the syncopation"],
+   "sources_for_this_row": "order: Büsing p. 193-194; syncopation: Daniel n. 11, Büsing p. 194; fifths: Daniel p. 51 n. 10"
+  },
+  {
+   "id": "N2",
+   "nottebohm_page": 235,
+   "kind": "one of several further arrangements: the main theme in the bass",
+   "voices_top_to_bottom": [
+    {"voice": 1, "subject": 3, "inverted": false, "from": null, "entry_offset_quarters": null, "change": "fifth note altered (Büsing)", "note": "enters in the third bar; never overlaps the bass's statement"},
+    {"voice": 2, "subject": null, "note": "to_check (Büsing's reprint: a voice in the treble staff)"},
+    {"voice": 3, "subject": 2, "inverted": false, "from": null, "entry_offset_quarters": null},
+    {"voice": 4, "subject": 4, "inverted": false, "from": "F (as reprinted by Büsing; octave to_check)", "entry_offset_quarters": 0, "note": "its last note omitted ('u.s.w.')"}
+   ],
+   "key": "F major as reprinted by Büsing (to_check)",
+   "faults_named_by_others": ["not all four voices sound together", "S3 and the main theme drift apart", "in D minor it reaches a minor II chord (Büsing pp. 199)"]
+  }
+ ],
+ "other_claims": [
+  {"page": 232, "claim": "no trace of the main theme in the fragment (accepting Spitta's premise, against his conclusion)"},
+  {"page": 233, "claim": "four subjects were planned, the fourth the main theme of the whole work"},
+  {"page": 233, "claim": "the main theme may appear in smaller note values, as in Contrapunctus 5"},
+  {"page": 234, "claim": "exchanging subjects 1 and 2 at the octave gives inverted ninths Bach would have avoided; double counterpoint at the twelfth mentioned in passing; double counterpoint at the tenth between subjects 1 and 2 (Daniel n. 15)"},
+  {"page": "235-236, 244-246", "claim": "further combinations with inversion, displacement, augmentation (Daniel p. 53); details to_check"},
+  {"page": 246, "claim": "the main theme was the cantus firmus over which the first three subjects were invented"}
+ ]
+}
