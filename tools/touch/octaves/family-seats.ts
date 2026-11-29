@@ -1,5 +1,5 @@
 /**
- * D1095, THE SEATS BY FAMILY (a big chorus, ten lines or more: TouchFugue.families, src/touch/families.ts): without it every line past a
+ * D1096, THE SEATS BY FAMILY (a big chorus, ten lines or more: TouchFugue.families, src/touch/families.ts): without it every line past a
  * sound's fourth falls on the sound's last instrument (sound.ts slotOf), thirteen lines on one cello. Here each line takes an instrument
  * of its own family on the sound, in the range it needs:
  *   - a sung line the sound's choir seat for its place among the sung lines (the sound's slots, top to bottom: five sung voices, its five slots);

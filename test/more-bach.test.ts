@@ -26,7 +26,7 @@ const lastBar = (id: string) => fugueById(id).bars.at(-1)!.n;
 const GOLD = 31;
 /** D1085: French Suite 5's seven dances. */
 const SUITE = 7;
-/** D1089: the Mass in B minor: Kyrie II. D1092: and Gratias and Dona nobis pacem. D1094: and twelve more movements (the arias and smaller choruses). D1095: and Kyrie I, the first big chorus. */
+/** D1089: the Mass in B minor: Kyrie II. D1092: and Gratias and Dona nobis pacem. D1094: and twelve more movements (the arias and smaller choruses). D1096: and Kyrie I, the first big chorus. */
 const MASS = 16;
 
 test("D340: MORE BACH: the Art of Fugue (11 contrapuncti, 2 mirror fugues each rectus and inversus, 4 canons), 2 ricercars, 15 inventions, 15 sinfonias, 3 concerto movements", () => {

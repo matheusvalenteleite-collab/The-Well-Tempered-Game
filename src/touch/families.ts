@@ -1,5 +1,5 @@
 /**
- * D1095, THE BIG CHORUS (the Mass's 10-20-line movements, prototype: Kyrie I): what a piece of ten or more lines needs beyond the
+ * D1096, THE BIG CHORUS (the Mass's 10-20-line movements, prototype: Kyrie I): what a piece of ten or more lines needs beyond the
  * nine-voice design (D1093). Every line belongs to a FAMILY, read from its name (the Mass's score names): the sung voices, the
  * woodwinds, the strings, the brass (the timpani with them), the continuo. The family decides
  *   - the line's colour in the music box (`familyInks`: the sung voices keep their bright colours, each instrument family one
@@ -148,7 +148,7 @@ export function bigLegend(names: readonly string[], families: readonly Family[] 
 // ---- the phone's order ------------------------------------------------------------------------------------------------------
 
 /**
- * D1095: the order in which the phone's note cap gives notes up (chip.ts Play.spare; higher goes first): the doubling instruments
+ * D1096: the order in which the phone's note cap gives notes up (chip.ts Play.spare; higher goes first): the doubling instruments
  * (D1088) first, as before; then the accompanying instruments of a big chorus (woodwinds, strings, brass); never a sung voice, the
  * continuo, or the player's own line. Zero: not to be given up (before the cap the oldest of those goes, as it always did).
  */

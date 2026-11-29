@@ -443,7 +443,7 @@ export function BenchApp() {
   const bRun = useMemo(() => (bas && bStage ? basicsRun(bStage, bas.phase, bas.notches, bas.v ?? 0) : undefined), [bas?.act, bas?.stage, bas?.phase, bas?.notches, bas?.v]);
   const run = lesson?.run ?? bRun;
   const f = fugueById(run?.piece ?? pick.piece);
-  // D1095: a big chorus's colours by family while it is the piece shown (voice-inks.ts); every other piece sets none.
+  // D1096: a big chorus's colours by family while it is the piece shown (voice-inks.ts); every other piece sets none.
   showFamilies(f.families);
   // D229: a prelude on HIGHWAY (a phone's five lanes, a computer's keys), a fugue in the mode chosen.
   // D237: the minimal page: a phone's prelude on HIGHWAY, its fugue on LADDER; a computer's both on HIGHWAY (keys).
@@ -2315,7 +2315,7 @@ export function VoiceLegend({ names, played, ink, alone = false, families }: { n
   const mine = played.filter((i) => i < names.length);
   // D402: the tutorial before 1.5: your voice's label alone (the others named once another voice plays).
   const others = alone ? [] : names.map((_, i) => i).filter((i) => !mine.includes(i));
-  // D1095: a big chorus (ten lines or more): the sung voices and the continuo one by one, the instruments by group (families.ts legendGroups), so that it fits two lines.
+  // D1096: a big chorus (ten lines or more): the sung voices and the continuo one by one, the instruments by group (families.ts legendGroups), so that it fits two lines.
   const groups = bigLegend(names, families, names.map((_, i) => ink(i)), (i) => others.includes(i));
   const fill = mine.length > 1 ? `linear-gradient(90deg, ${mine.map((i, k) => `${ink(i)} ${(100 * k) / mine.length}% ${(100 * (k + 1)) / mine.length}%`).join(", ")})` : ink(mine[0] ?? 0);
   return (

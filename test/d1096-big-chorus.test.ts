@@ -1,5 +1,5 @@
 /**
- * D1095: THE FIRST BIG CHORUS: the Mass in B minor, BWV 232, 1. Kyrie eleison I (kuwitt's CC0 Part 1 file, data/sources/mass-b-minor/pdmx/
+ * D1096: THE FIRST BIG CHORUS: the Mass in B minor, BWV 232, 1. Kyrie eleison I (kuwitt's CC0 Part 1 file, data/sources/mass-b-minor/pdmx/
  * 4266076.mxl, measures 1-126 by index): thirteen independent lines, the one doubling, the copies left out, the tempo map (Adagio, then
  * Largo); and the design for ten lines or more: colours by family, the legend by family, the seats by family, the phone's order of giving
  * notes up (accompanying instruments before anything sung, never the continuo or the player's line); and that a piece of nine lines or fewer
@@ -40,7 +40,7 @@ const FROM = score.measures[0].on;
 const TO = score.measures[126]?.on ?? score.length;
 const cut = (part: number) => score.parts[part].notes.filter((n) => n[0] >= FROM && n[0] < TO);
 
-test("D1095: Kyrie I: 4/4, 126 bars, the key b; thirteen lines in the file's score order, the continuo last; the Mass's section", () => {
+test("D1096: Kyrie I: 4/4, 126 bars, the key b; thirteen lines in the file's score order, the continuo last; the Mass's section", () => {
   assert.equal(f().collection, "mass");
   assert.equal(f().number, 1);
   assert.equal(f().short, "KYRIE I");
@@ -68,7 +68,7 @@ test("D1095: Kyrie I: 4/4, 126 bars, the key b; thirteen lines in the file's sco
   assert.equal(PIECE_SOUND[ID], "orchestraOrgan");
 });
 
-test("D1095: Kyrie I: the Adagio's four bars and the Largo's tempo map (editorial: quarter 40, then 66), the reference the Largo", () => {
+test("D1096: Kyrie I: the Adagio's four bars and the Largo's tempo map (editorial: quarter 40, then 66), the reference the Largo", () => {
   assert.equal(score.measures[0].words?.[0].startsWith("Adagio"), true);
   assert.equal(score.measures[4].words?.[0].startsWith("Largo ed uno poco piano"), true);
   assert.equal(MORE_TEMPO[ID].unit, "♩");
@@ -89,7 +89,7 @@ test("D1095: Kyrie I: the Adagio's four bars and the Largo's tempo map (editoria
   assert.ok(m.entries.every((e) => e.source !== "print"));
 });
 
-test("D1095: Kyrie I: Flauto I is the one doubling (95.5% Oboe d'amore I's notes); Fagotto II and the continuo's copy are exact copies, left out; no other kept line is 90% another's", () => {
+test("D1096: Kyrie I: Flauto I is the one doubling (95.5% Oboe d'amore I's notes); Fagotto II and the continuo's copy are exact copies, left out; no other kept line is 90% another's", () => {
   const sp = spec();
   assert.deepEqual(sp.doublings, [{ part: 5, of: 1 }]);
   assert.equal(sp.doublingDb, 6);
@@ -124,7 +124,7 @@ test("D1095: Kyrie I: Flauto I is the one doubling (95.5% Oboe d'amore I's notes
   assert.ok(sh(6, 8) > 0.88 && sh(12, 38) > 0.87, "Flauto II in Oboe d'amore II, Fagotto I in the continuo: just under 90%");
 });
 
-test("D1095: Kyrie I: the five sung voices and every instrument line are the player's, the alto first; 45 entries of the long fugue's subject; words in the five voices only", () => {
+test("D1096: Kyrie I: the five sung voices and every instrument line are the player's, the alto first; 45 entries of the long fugue's subject; words in the five voices only", () => {
   assert.deepEqual(f().playable, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   assert.equal(f().defaultVoice, 9);
   assert.equal(f().voiceNames[9], "Alto");
@@ -139,7 +139,7 @@ test("D1095: Kyrie I: the five sung voices and every instrument line are the pla
 
 // ---- families and colours ---------------------------------------------------------------------------------------------------
 
-test("D1095: the families are read from the lines' names and stored for ten lines or more only: Kyrie I has them, every other piece's data has none", () => {
+test("D1096: the families are read from the lines' names and stored for ten lines or more only: Kyrie I has them, every other piece's data has none", () => {
   assert.equal(familyOfName("Soprano I"), "voice");
   assert.equal(familyOfName("Soprano II"), "voice");
   assert.equal(familyOfName("Alto"), "voice");
@@ -169,7 +169,7 @@ test("D1095: the families are read from the lines' names and stored for ten line
   assert.equal(BIG_CHORUS, 10);
 });
 
-/** The colours of a piece of nine lines or fewer, as they were before D1095 (voice-inks.ts then). */
+/** The colours of a piece of nine lines or fewer, as they were before D1096 (voice-inks.ts then). */
 const LEGACY: Record<number, string[]> = {
   2: ["#5cb2ff", "#5fe08a"],
   3: ["#5cb2ff", "#ff8c4a", "#5fe08a"],
@@ -179,11 +179,11 @@ const LEGACY: Record<number, string[]> = {
 };
 const legacyInk = (v: number, count: number) => (LEGACY[count >= 9 ? 9 : count] ?? LEGACY[4])[v] ?? "#ecead9";
 
-test("D1095: the colours of a piece of nine lines or fewer are unchanged (every count from one to nine, every voice); ten, eleven and twelve with no family piece the same", () => {
+test("D1096: the colours of a piece of nine lines or fewer are unchanged (every count from one to nine, every voice); ten, eleven and twelve with no family piece the same", () => {
   for (let n = 1; n <= 12; n++) for (let v = 0; v < n + 2; v++) assert.equal(inkOf(v, n), legacyInk(v, n), `${n} voices, voice ${v}`);
 });
 
-test("D1095: Kyrie I's colours by family: the sung voices keep their bright colours, the woodwinds one hue (khaki), the strings another (teal), the continuo the ivory; the shades light to dark in score order", () => {
+test("D1096: Kyrie I's colours by family: the sung voices keep their bright colours, the woodwinds one hue (khaki), the strings another (teal), the continuo the ivory; the shades light to dark in score order", () => {
   showFamilies(f().families);
   const inks = Array.from({ length: 13 }, (_, v) => inkOf(v, 13));
   assert.deepEqual(inks, familyInks(FAMILIES));
@@ -222,7 +222,7 @@ test("D1095: Kyrie I's colours by family: the sung voices keep their bright colo
   showFamilies(undefined);
 });
 
-test("D1095: the family colours belong to the piece shown: the harpsichord concertos of ten lines or more keep their own colours, before and after Kyrie I is shown", () => {
+test("D1096: the family colours belong to the piece shown: the harpsichord concertos of ten lines or more keep their own colours, before and after Kyrie I is shown", () => {
   const concertos = MORE_BACH.filter((p) => p.voices.length >= BIG_CHORUS && p.id !== ID);
   assert.ok(concertos.some((p) => p.voices.length === 13), "one of thirteen lines, as Kyrie I");
   for (const c of concertos) {
@@ -243,7 +243,7 @@ test("D1095: the family colours belong to the piece shown: the harpsichord conce
 
 // ---- the legend -------------------------------------------------------------------------------------------------------------
 
-test("D1095: Kyrie I's legend by family: the voices one by one, the instruments by group with their lines; the player's own line is the chip's, not named twice", () => {
+test("D1096: Kyrie I's legend by family: the voices one by one, the instruments by group with their lines; the player's own line is the chip's, not named twice", () => {
   const inks = familyInks(FAMILIES);
   const words = (played: number[]) => bigLegend(NAMES, FAMILIES, inks, (i) => !played.includes(i))!.map((g) => g.label);
   assert.deepEqual(words([9]), ["FLUTE", "OBOES D'AMORE 2", "BASSOON", "STRINGS 3", "SOPRANO I", "SOPRANO II", "TENORE", "BASSO", "CONTINUO"]);
@@ -274,7 +274,7 @@ test("D1095: Kyrie I's legend by family: the voices one by one, the instruments 
 
 // ---- the seats --------------------------------------------------------------------------------------------------------------
 
-test("D1095: the seats by family: on every sound Kyrie I has thirteen seats, strings on the sound's strings, woodwinds on its winds, the choir on its choir seats, the continuo on its bass, not all on the last slot", async () => {
+test("D1096: the seats by family: on every sound Kyrie I has thirteen seats, strings on the sound's strings, woodwinds on its winds, the choir on its choir seats, the continuo on its bass, not all on the last slot", async () => {
   const { SEATS } = await import("../src/touch/seats/more-bach.ts");
   const { presetById } = await import("../src/touch/sound.ts");
   const sounds = Object.keys(SEATS).filter((s) => SEATS[s][ID]);
@@ -315,7 +315,7 @@ test("D1095: the seats by family: on every sound Kyrie I has thirteen seats, str
 
 // ---- the phone's order ------------------------------------------------------------------------------------------------------
 
-test("D1095: the order the phone's cap gives notes up: doublings first, then accompanying instruments (oldest first), then the oldest of the rest; never the player's own line", () => {
+test("D1096: the order the phone's cap gives notes up: doublings first, then accompanying instruments (oldest first), then the oldest of the rest; never the player's own line", () => {
   assert.equal(SPARE_DOUBLING, 2);
   assert.equal(SPARE_INSTRUMENT, 1);
   assert.equal(givesWay("wood"), 1);
@@ -394,7 +394,7 @@ function sparesOf(id: string, player: number[], sounding: number[], seconds: num
   return out;
 }
 
-test("D1095: in play, Kyrie I's accompanying instruments carry the priority 1; its sung voices and continuo none; the player's line is never let go; a piece of nine lines gives no instrument the new priority", () => {
+test("D1096: in play, Kyrie I's accompanying instruments carry the priority 1; its sung voices and continuo none; the player's line is never let go; a piece of nine lines gives no instrument the new priority", () => {
   const family = (fam: Family) => FAMILIES.map((x, v) => (x === fam ? v : -1)).filter((v) => v >= 0);
   assert.deepEqual([...sparesOf(ID, [9], family("wood"), 40)], [SPARE_INSTRUMENT], "woodwinds");
   assert.deepEqual([...sparesOf(ID, [9], family("strings"), 40)], [SPARE_INSTRUMENT], "strings");

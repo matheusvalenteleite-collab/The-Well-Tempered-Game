@@ -16,7 +16,7 @@ const INKS: Record<number, string[]> = {
 };
 
 /**
- * D1095: a big chorus (ten lines or more) is coloured by family (families.ts familyInks) while it is the piece shown: the game and the
+ * D1096: a big chorus (ten lines or more) is coloured by family (families.ts familyInks) while it is the piece shown: the game and the
  * screens that name its voices set it (`showFamilies`: ProtoGame, BenchApp, Selection, PlayPop), every other piece sets none. Kept apart
  * from the piece's number of lines, which another piece (a harpsichord concerto of thirteen) shares: the table applies only to the piece
  * that set it. A piece of nine lines or fewer never sets one: its colours are the tables above, as they were.

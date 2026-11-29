@@ -99,7 +99,7 @@ export function popSounds(id: string): (readonly [id: string, name: string, own:
  */
 export function PlayPop({ id, voice, singing, setVoice, play, close, learn, rules, sound, setSound, soundLocked, tuning, plain = false, children }: { id: string; voice: number; singing: readonly number[]; setVoice: (v: number) => void; play: () => void; close: () => void; learn?: () => void; rules?: RuleLevels; sound?: string; setSound?: (id: string) => void; soundLocked?: boolean; tuning?: string; plain?: boolean; children?: ReactNode }) {
   const f = fugueById(id);
-  // D1095: the voices named below in their families' colours where the piece is a big chorus (voice-inks.ts).
+  // D1096: the voices named below in their families' colours where the piece is a big chorus (voice-inks.ts).
   showFamilies(f.families);
   // D239: ? HOW TO PLAY: the mode's rules, folded under PLAY.
   const [help, setHelp] = useState(false);

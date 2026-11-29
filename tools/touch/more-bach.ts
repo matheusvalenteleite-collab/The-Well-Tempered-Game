@@ -1219,12 +1219,12 @@ const FRENCH_SUITE_5: Spec[] = [
 const MASS_CREDIT = "MASS IN B MINOR: KUWITT (MUSESCORE, 2017, AFTER THE BACH-GESELLSCHAFT) · CC0";
 const MASS_FIRST: Spec[] = [
   {
-    // D1095, THE FIRST BIG CHORUS (the prototype of families, colours, legend, seats and the phone's order for ten lines or more):
+    // D1096, THE FIRST BIG CHORUS (the prototype of families, colours, legend, seats and the phone's order for ten lines or more):
     // Kyrie eleison I, 4/4, 126 bars; the first four are Adagio, then the long fugue, Largo ed uno poco piano (the tempo map, data/tempi/tempo-maps.json).
     // Thirteen independent lines in the file's score order, the continuo last: Flauto II, Oboe d'amore I-II, Fagotto I, Violino I-II, Viola,
     // Soprano I-II, Alto, Tenore, Basso, Continuo. Flauto I is 95.5% the same notes as Oboe d'amore I (a doubling, D1088: silent on every sound
     // for now); Flauto II (88.9% Oboe d'amore II's), Oboe d'amore II and Fagotto I (88% the continuo's) are under the 90% line: lines of their
-    // own. Left out as exact copies (test/d1095-big-chorus.test.ts): Fagotto II (part 13, identical to Fagotto I) and the continuo's second copy (39).
+    // own. Left out as exact copies (test/d1096-big-chorus.test.ts): Fagotto II (part 13, identical to Fagotto I) and the continuo's second copy (39).
     id: "bwv232-01",
     collection: "mass",
     number: 1,
@@ -2350,7 +2350,7 @@ export function build(s: Spec) {
     ...(s.defaultVoice !== undefined ? { defaultVoice: s.defaultVoice } : {}),
     ...(s.playable ? { playable: s.playable } : {}),
     ...(r.lyrics ? { lyrics: r.lyrics } : {}),
-    // D1095: a big chorus's lines by family (ten or more only: every other piece's data is as it was).
+    // D1096: a big chorus's lines by family (ten or more only: every other piece's data is as it was).
     ...(s.voiceNames.length >= BIG_CHORUS ? { families: familiesOf(s.voiceNames) } : {}),
     // D1085: the sections the player may repeat once, in ticks (the print's bars in `fromBar`, `toBar`).
     ...(s.repeats

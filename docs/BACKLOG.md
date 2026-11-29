@@ -3,6 +3,23 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Inner voices on a phone: alto and tenor measured (29 November 2026; corrections proposed, not made)
+
+A player: "for one ensemble, the tenor line was not loud enough". Every piece with 3-6 voices (146, the chorales not) on its
+own sound and on the sampled harpsichord as the neutral reference, each voice alone through the phone model (D645's tool):
+docs/audits/inner-voices/ (SUMMARY.md, results.csv). Systematic: BERLIN SCHOOL's strings pad on the tenor of four (median
+9.0 LU under the loudest voice, neutral 4.7; Art of Fugue 12 inverted 13.0) and ABBEY ROAD's Hammond on the tenor of four
+(8.5 against 4.3, two pieces). Proposed: +3 dB each in that seat, after the owner listens. Single pieces only (alto):
+TOMITA Contrapunctus 14, PIANO I/8, BAROQUE BAND I/9, SALSA Goldberg 28, VAUDEVILLE the trio sonata; SUPER 16-BIT's
+inner voices on the six-voice concertos 6-11 LU under. PSYCH's tenor (D1070) is not quiet alone (4-5 LU): masked by the fuzz.
+
+## Clavier-Übung II: the French Overture (BWV 831) and the Italian Concerto (BWV 971) (parked 29 November 2026)
+
+A player's suggestion (BWV 831); the owner: put both in the backlog, don't work on them now. Whole works, from the 1735
+print (its ornaments and its dotting as printed). **Decided:** the print's forte/piano marks (the Echo above all, and the
+Italian Concerto's) are played as a change of instrument, as on a two-manual harpsichord (another manual or registration),
+never as a change of loudness (the standing rule: loudness is never tied to the score).
+
 ## Mass in B minor (BWV 232): Kyrie II in the developer view (D1087-D1091, 29 November 2026; not deployed)
 
 Built on the dev branch: the reader fixes (D1087), voices with the band (D1088: SOLO VOICES singing, BAROQUE BAND's instruments
@@ -14,7 +31,7 @@ SOLO VOICES as its default (on any other sound the doublings are silent: the fiv
 choruses (10-20 lines):** seating, colours/legend and the phone's note cap need a design shown to the owner (D1093). The arias and smaller
 choruses done (D1094: twelve movements). Left: Kyrie I, Gloria/Et in terra, Qui tollis, Cum Sancto, Patrem, Crucifixus, Et resurrexit,
 Et expecto, Sanctus, Osanna (10-20 lines each). Check Qui sedes's Adagio (bar 73, kuwitt's file) against the print.
-**Kyrie I built as the big choruses' prototype (D1095, WTC 3.46): waiting for the owner to try it (colours, legend, sound, phone
+**Kyrie I built as the big choruses' prototype (D1096, WTC 3.46): waiting for the owner to try it (colours, legend, sound, phone
 smoothness) before the other nine.** ORCHESTRA & ORGAN cuts sung notes on a phone in big choruses (its organ): the Mass's sound pick decides. The Mass's default sound waits for
 the owner's pick; the doubling design (D1088) stays available for whichever sound is chosen.
 **Next:** Gratias and Dona nobis pacem (the transposing trumpets), then an aria; before any big chorus (10-20 lines), the

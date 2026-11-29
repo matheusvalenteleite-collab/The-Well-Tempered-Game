@@ -152,7 +152,7 @@ export interface TouchFugue {
    */
   bandVoices?: BandVoice[];
   /**
-   * D1095: a big chorus's (ten lines or more) line by line family (families.ts: voice, wood, strings, brass, continuo), read from the
+   * D1096: a big chorus's (ten lines or more) line by line family (families.ts: voice, wood, strings, brass, continuo), read from the
    * lines' names: the colours, the legend, the seats and the phone's order of giving notes up go by it. Absent from every piece of nine
    * lines or fewer.
    */

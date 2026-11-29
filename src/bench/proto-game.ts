@@ -744,7 +744,7 @@ export class ProtoGame {
    */
   constructor(f: TouchFugue, voices: number | number[], from: number, proto: Proto, o: Options & { bpm: number; clock?: Clock }, chip: Chip) {
     this.f = f;
-    // D1095: a big chorus is drawn in its families' colours (voice-inks.ts); any other piece in the voices' own.
+    // D1096: a big chorus is drawn in its families' colours (voice-inks.ts); any other piece in the voices' own.
     showFamilies(f.families);
     chip.bigChorus = !!f.families;
     // D445: a prelude's crowd more patient (D259).
@@ -1432,7 +1432,7 @@ export class ProtoGame {
           this.manualSeen[n.voice] = key;
         }
       }
-      // D1088 → D1095: what the phone's cap lets go first (chip.ts makeRoom): a doubling instrument's note, then an accompanying instrument's in a big chorus (never a sung voice's or the continuo's).
+      // D1088 → D1096: what the phone's cap lets go first (chip.ts makeRoom): a doubling instrument's note, then an accompanying instrument's in a big chorus (never a sung voice's or the continuo's).
       const spare = n.as ? SPARE_DOUBLING : givesWay(this.f.families?.[n.voice]);
       const uni = n.as ? {} : this.unisonPlay(n.voice, n.on, vv.pan ?? 0);
       const fdb = fm ? 10 ** (fm.db / 20) : 1;
