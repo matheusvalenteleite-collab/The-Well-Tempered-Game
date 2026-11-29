@@ -1,0 +1,192 @@
+<title>Contrapunctus 14 Combinations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column of numbered clip cards under a sticky tempo bar; each card a piano roll and three big buttons. */
+:root {
+  --bg: #f3f5f7; --card: #ffffff; --fg: #1b2330; --muted: #5a6575; --line: #d6dce4; --accent: #23466e;
+  --s1: #2f6fb5; --s2: #c27a12; --s3: #2e8b57; --m: #c0304a; --free: #9aa3ae; --grid: #e6eaef;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10151c; --card: #18202a; --fg: #e4e9ef; --muted: #98a3b1; --line: #2b3542; --accent: #8fb6e6;
+  --s1: #6aa6ec; --s2: #e6a23c; --s3: #5cc08a; --m: #f06b82; --free: #6c7684; --grid: #232c37; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10151c; --card: #18202a; --fg: #e4e9ef; --muted: #98a3b1; --line: #2b3542; --accent: #8fb6e6;
+  --s1: #6aa6ec; --s2: #e6a23c; --s3: #5cc08a; --m: #f06b82; --free: #6c7684; --grid: #232c37; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--card); }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+header.top { padding-block: 24px 8px; }
+h1 { font: 500 1.6rem/1.2 var(--display); margin: 0 0 8px; text-wrap: balance; }
+.intro { color: var(--muted); margin: 0; max-width: 62ch; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); margin-top: 16px; }
+.bar .in { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { font: 500 0.95rem var(--body); padding: 10px 14px; border: 0; background: transparent; color: var(--fg); min-height: 44px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--card); }
+.now { flex: 1 1 160px; min-width: 0; color: var(--muted); font-size: 0.9rem; }
+.stop { font: 600 0.95rem var(--body); padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 0.85rem var(--mono); color: var(--muted); margin-top: 12px; }
+.legend i { display: inline-block; width: 18px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+h2 { font: 500 1.15rem/1.3 var(--display); margin: 36px 0 4px; text-wrap: balance; }
+.gnote { color: var(--muted); margin: 0 0 12px; max-width: 62ch; font-size: 0.95rem; }
+.clips { display: grid; gap: 16px; }
+.clip { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.clip.playing { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.head { display: flex; gap: 14px; align-items: baseline; }
+.num { font: 500 2rem/1 var(--display); color: var(--accent); min-width: 2ch; font-variant-numeric: tabular-nums; }
+.line { font-weight: 500; min-width: 0; }
+.order { font: 0.85rem var(--mono); color: var(--muted); }
+.order b { font-weight: 500; }
+.meta { font: 0.8rem var(--mono); color: var(--muted); }
+.roll { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--bg); }
+.btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.btns.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.btns button { font: 600 1rem var(--body); min-height: 56px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; padding: 8px; }
+.btns button.on { background: var(--accent); color: var(--card); border-color: var(--accent); }
+.btns button.solo { border-color: var(--m); color: var(--m); }
+.btns button.solo.on { background: var(--m); color: var(--card); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.see { font-size: 0.95rem; }
+.see a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.85rem; margin-top: 40px; max-width: 62ch; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1 id="h1">Contrapunctus 14: the combinations, by ear</h1>
+    <p class="intro" id="intro">Each clip is a combination of the subjects exactly as the combination test placed it, at the place of Bach's own triple (bar 233). Nothing is added. <b>Alone</b> plays the combination by itself; <b>In context</b> plays the fragment's bars 228-233 first, so it arrives as the continuation. Reply with the numbers you like.</p>
+    <div class="legend" id="legend"></div>
+  </header>
+</div>
+<div class="bar"><div class="in">
+  <div class="seg" role="group" aria-label="Tempo">
+    <button id="t-game" aria-pressed="true">Game tempo</button>
+    <button id="t-slow" aria-pressed="false">Slower (70%)</button>
+  </div>
+  <span class="now" id="now">Nothing playing</span>
+  <button class="stop" id="stop">Stop</button>
+</div></div>
+<div class="wrap" id="main"></div>
+<audio id="player" preload="none"></audio>
+
+<script>
+const DATA = {"tempo":90,"slow":0.7,"page":{"tab":"Completion 1 Skeleton","title":"Completion 1, Bach's own words: the skeleton","intro":"The plan of the first completion (docs/xiv/PLAN-1.md), heard as a skeleton: <b>only the subject entries</b>, where the plan puts them; the episodes and the free voices are not written yet, so there are gaps and bare stretches. Listen for the shape: the order of events, the keys, the spacing, how long it is. <b>In context</b> starts at bar 228 of Bach's fragment.","groups":{"sk":["The skeleton","Bar 240 to about 278: the triple in A minor, in G minor, the third subject in close imitation, the last triple in D minor, the first subject in close imitation for the close."]}},"clips":[{"n":"1","group":"sk","line":"Completion 1's skeleton: the subject entries only, bars 240-278","order":"","tier":"plan, not music yet","bars":[],"from":956,"to":1106,"ctxFrom":908,"hasTheme":false,"notes":[["S","S2",72,969,0.5],["S","S2",74,969.5,0.5],["S","S2",72,970,0.5],["S","S2",71,970.5,0.5],["S","S2",69,971,0.5],["S","S2",68,971.5,0.5],["S","S2",69,972,0.5],["S","S2",64,972.5,0.5],["S","S2",69,973,0.5],["S","S2",71,973.5,0.5],["S","S2",72,974,0.5],["B","S1",45,974,2],["S","S2",71,974.5,0.5],["S","S2",69,975,0.5],["S","S2",72,975.5,0.5],["S","S2",71,976,0.5],["B","S1",52,976,3],["S","S2",64,976.5,0.5],["S","S2",71,977,0.5],["S","S2",72,977.5,0.5],["S","S2",74,978,0.5],["A","S3",65,978,2],["S","S2",72,978.5,0.25],["S","S2",71,978.75,0.25],["S","S2",72,979,0.5],["B","S1",50,979,1],["S","S2",74,979.5,0.5],["S","S2",76,980,0.5],["A","S3",64,980,2],["B","S1",48,980,4],["S","S2",74,980.5,0.5],["S","S2",72,981,0.5],["S","S2",74,981.5,0.5],["S","S2",76,982,2.5],["A","S3",67,982,2],["A","S3",66,984,1.5],["B","S1",50,984,4],["S","S2",74,984.5,0.25],["S","S2",73,984.75,0.25],["S","S2",74,985,0.5],["S","S2",76,985.5,0.5],["A","S3",68,985.5,0.5],["S","S2",77,986,2.5],["A","S3",69,986,3.5],["B","S1",52,988,4],["S","S2",76,988.5,0.5],["S","S2",74,989,0.5],["S","S2",72,989.5,0.5],["A","S3",68,989.5,0.25],["A","S3",66,989.75,0.25],["S","S2",71,990,0.5],["A","S3",68,990,2],["S","S2",69,990.5,0.5],["S","S2",71,991,0.5],["S","S2",74,991.5,0.5],["S","S2",72,992,0.5],["A","S3",69,992,1],["B","S1",45,992,2],["S","S2",81,992.5,0.5],["S","S2",70,1009,0.5],["S","S2",72,1009.5,0.5],["S","S2",70,1010,0.5],["S","S2",69,1010.5,0.5],["S","S2",67,1011,0.5],["S","S2",66,1011.5,0.5],["S","S2",67,1012,0.5],["S","S2",62,1012.5,0.5],["S","S2",67,1013,0.5],["S","S2",69,1013.5,0.5],["S","S2",70,1014,0.5],["B","S1",43,1014,2],["S","S2",69,1014.5,0.5],["S","S2",67,1015,0.5],["S","S2",70,1015.5,0.5],["S","S2",69,1016,0.5],["B","S1",50,1016,3],["S","S2",62,1016.5,0.5],["S","S2",69,1017,0.5],["S","S2",71,1017.5,0.5],["S","S2",72,1018,0.5],["T","S3",51,1018,2],["S","S2",71,1018.5,0.25],["S","S2",69,1018.75,0.25],["S","S2",71,1019,0.5],["B","S1",48,1019,1],["S","S2",72,1019.5,0.5],["S","S2",74,1020,0.5],["T","S3",50,1020,2],["B","S1",47,1020,4],["S","S2",72,1020.5,0.5],["S","S2",71,1021,0.5],["S","S2",72,1021.5,0.5],["S","S2",74,1022,2.5],["T","S3",53,1022,2],["T","S3",52,1024,1.5],["B","S1",48,1024,4],["S","S2",72,1024.5,0.25],["S","S2",71,1024.75,0.25],["S","S2",72,1025,0.5],["S","S2",74,1025.5,0.5],["T","S3",54,1025.5,0.5],["S","S2",75,1026,2.5],["T","S3",55,1026,3.5],["B","S1",50,1028,4],["S","S2",74,1028.5,0.5],["S","S2",72,1029,0.5],["S","S2",70,1029.5,0.5],["T","S3",54,1029.5,0.25],["T","S3",52,1029.75,0.25],["S","S2",69,1030,0.5],["T","S3",54,1030,2],["S","S2",67,1030.5,0.5],["S","S2",69,1031,0.5],["S","S2",72,1031.5,0.5],["S","S2",71,1032,1],["T","S3",55,1032,2],["B","S1",43,1032,1],["S","S2",72,1033,2],["S","S3",70,1036,2],["S","S3",69,1038,2],["B","S3",53,1038,2],["S","S3",72,1040,2],["B","S3",52,1040,2],["S","S3",71,1042,1.5],["B","S3",55,1042,2],["S","S3",73,1043.5,0.5],["S","S3",74,1044,3.5],["B","S3",54,1044,1.5],["B","S3",56,1045.5,0.5],["B","S3",57,1046,3.5],["S","S3",73,1047.5,0.25],["S","S3",71,1047.75,0.25],["S","S3",73,1048,2],["B","S3",56,1049.5,0.25],["B","S3",54,1049.75,0.25],["S","S3",74,1050,2],["B","S3",56,1050,2],["B","S3",57,1052,1],["S","S2",77,1057,0.5],["S","S2",79,1057.5,0.5],["S","S2",77,1058,0.5],["S","S2",76,1058.5,0.5],["S","S2",74,1059,0.5],["S","S2",73,1059.5,0.5],["S","S2",74,1060,0.5],["S","S2",69,1060.5,0.5],["S","S2",74,1061,0.5],["S","S2",76,1061.5,0.5],["S","S2",77,1062,0.5],["B","S1",50,1062,2],["S","S2",76,1062.5,0.5],["S","S2",74,1063,0.5],["S","S2",77,1063.5,0.5],["S","S2",76,1064,0.5],["B","S1",57,1064,3],["S","S2",69,1064.5,0.5],["S","S2",76,1065,0.5],["S","S2",77,1065.5,0.5],["S","S2",79,1066,0.5],["T","S3",58,1066,2],["S","S2",77,1066.5,0.25],["S","S2",76,1066.75,0.25],["S","S2",77,1067,0.5],["B","S1",55,1067,1],["S","S2",79,1067.5,0.5],["S","S2",81,1068,0.5],["T","S3",57,1068,2],["B","S1",53,1068,4],["S","S2",79,1068.5,0.5],["S","S2",77,1069,0.5],["S","S2",79,1069.5,0.5],["S","S2",81,1070,2.5],["T","S3",60,1070,2],["T","S3",59,1072,1.5],["B","S1",55,1072,4],["S","S2",79,1072.5,0.25],["S","S2",78,1072.75,0.25],["S","S2",79,1073,0.5],["S","S2",81,1073.5,0.5],["T","S3",61,1073.5,0.5],["S","S2",82,1074,2.5],["T","S3",62,1074,3.5],["B","S1",57,1076,4],["S","S2",81,1076.5,0.5],["S","S2",79,1077,0.5],["S","S2",77,1077.5,0.5],["T","S3",61,1077.5,0.25],["T","S3",59,1077.75,0.25],["S","S2",76,1078,0.5],["T","S3",61,1078,2],["S","S2",74,1078.5,0.5],["S","S2",76,1079,0.5],["S","S2",79,1079.5,0.5],["S","S2",77,1080,0.5],["T","S3",62,1080,2],["B","S1",50,1080,2],["S","S2",76,1080.5,0.5],["S","S1",69,1082,2],["S","S1",74,1084,3],["A","S1",62,1086,2],["S","S1",74,1087,1],["S","S1",72,1088,4],["A","S1",69,1088,3],["A","S1",67,1091,1],["S","S1",74,1092,4],["A","S1",65,1092,4],["S","S1",76,1096,4],["A","S1",67,1096,4],["S","S1",69,1100,2],["A","S1",69,1100,4],["A","S1",62,1104,2]],"takes":[{"file":"skeleton-alone.mp3","mode":"alone","slow":false},{"file":"skeleton-context.mp3","mode":"context","slow":false},{"file":"skeleton-alone-slow.mp3","mode":"alone","slow":true},{"file":"skeleton-context-slow.mp3","mode":"context","slow":true}]}]};
+const COL = { S1: "var(--s1)", S2: "var(--s2)", S3: "var(--s3)", M: "var(--m)", free: "var(--free)" };
+const NAME = { S1: "S1, first subject", S2: "S2, second subject", S3: "S3, third subject (B-A-C-H)", M: "M, the main theme", free: "Bach's free voice" };
+const PAGE = DATA.page || null;
+const GROUPS = PAGE ? PAGE.groups : {
+  ref: ["The reference", "Bach's own text, where the fragment combines its three subjects for the first and only time."],
+  a: ["A. Bach's triple plus the main theme", "The best clean voicing of each of the seven voice orders that reach the top tier. Clips 3 to 7 have the theme in the bass."],
+  b: ["B. The bass test", ""],
+  c: ["C. The triple in orders Bach did not use", "At Bach's alignment, without the theme: candidates for the second triple combination (bars 245-250)."],
+  d: ["D. Which form of the main theme", "One voice order, the theme on top, with the three subjects unchanged; only the theme's form differs."],
+  e: ["E. Nottebohm's combination", "His order as the later literature reports it; his article itself has not been read, so the alignment is reconstructed (second-hand)."],
+};
+const CONTEXT_FROM = DATA.contextFrom ?? (228 - 1) * 4;
+const $ = (id) => document.getElementById(id);
+if (PAGE) { $("h1").textContent = PAGE.title; $("intro").innerHTML = PAGE.intro; document.title = PAGE.tab || document.title; }
+const player = $("player");
+let slow = false, current = null; // { clip, mode, btn }
+
+document.getElementById("legend").innerHTML = Object.keys(NAME).map((k) => `<span><i style="background:${COL[k]}"></i>${NAME[k]}</span>`).join("");
+
+const VY = { S: 0, A: 1, T: 2, B: 3 };
+function roll(c) {
+  const W = 700, H = 280, padL = 4, padR = 4, top = 28, bot = 8;
+  const ns = c.notes;
+  const lo = Math.min(...ns.map((n) => n[2])) - 1, hi = Math.max(...ns.map((n) => n[2])) + 1;
+  const x = (t) => padL + ((t - c.from) / (c.to - c.from)) * (W - padL - padR);
+  const y = (m) => top + ((hi - m) / (hi - lo)) * (H - top - bot);
+  const nh = Math.max(5, (H - top - bot) / (hi - lo) - 0.5);
+  let s = `<svg class="roll" viewBox="0 0 ${W} ${H}" role="img" aria-label="Piano roll of clip ${c.n}">`;
+  for (let b = Math.ceil(c.from / 4) * 4; b <= c.to; b += 4) {
+    s += `<line x1="${x(b)}" x2="${x(b)}" y1="${top - 2}" y2="${H}" stroke="var(--grid)" stroke-width="1"/>`;
+    s += `<text x="${x(b) + 3}" y="20" font-family="var(--mono)" font-size="18" fill="var(--muted)">${b / 4 + 1}</text>`;
+  }
+  for (const [v, sub, m, at, dur] of ns) {
+    s += `<rect x="${x(at).toFixed(1)}" y="${(y(m) - nh / 2).toFixed(1)}" width="${Math.max(1.5, x(at + dur) - x(at) - 1).toFixed(1)}" height="${nh.toFixed(1)}" rx="1.5" fill="${COL[sub]}"><title>${sub} (${v})</title></rect>`;
+  }
+  // a label per line, at its first note
+  const seen = new Set();
+  for (const [v, sub, m, at] of ns) {
+    if (sub === "free" || seen.has(sub)) continue; seen.add(sub);
+    s += `<text x="${Math.min(x(at) + 2, W - 60)}" y="${y(m) - nh / 2 - 3}" font-family="var(--mono)" font-size="20" font-weight="500" fill="${COL[sub]}">${sub}</text>`;
+  }
+  s += `<line class="head-line" x1="0" x2="0" y1="${top - 2}" y2="${H}" stroke="var(--fg)" stroke-width="1.5" visibility="hidden"/>`;
+  return s + "</svg>";
+}
+
+function orderHtml(c) {
+  if (!c.order) return "";
+  return `top to bottom: ` + c.order.split(" / ").map((p) => `<b style="color:${COL[p.startsWith("M") ? "M" : p === "free" ? "free" : p]}">${p}</b>`).join(" / ");
+}
+
+const modesOf = (c) => [...new Set(c.takes.map((t) => t.mode))];
+function card(c) {
+  const el = document.createElement("article");
+  el.className = "clip"; el.id = `clip-${c.n}`;
+  const meta = c.bars.length ? `${c.tier} · ${c.bars.join(" · ")}` : "the fragment as written";
+  el.innerHTML = `<div class="head"><span class="num">${c.n}</span><div><div class="line">${c.line}</div><div class="order">${orderHtml(c)}</div></div></div>
+    ${roll(c)}
+    <div class="btns ${modesOf(c).length === 3 ? "" : "two"}">
+      <button data-mode="alone">▶ Alone</button>
+      ${modesOf(c).includes("context") ? `<button data-mode="context">▶ In context</button>` : ""}
+      ${modesOf(c).includes("solo") ? `<button data-mode="solo" class="solo">▶ Solo the theme</button>` : ""}
+    </div>
+    <div class="meta">${meta}</div>`;
+  el.querySelectorAll("button[data-mode]").forEach((b) => b.addEventListener("click", () => play(c, b.dataset.mode, b, el)));
+  return el;
+}
+
+function fileOf(c, mode) { return c.takes.find((t) => t.mode === mode && t.slow === slow).file; }
+function stop() {
+  player.pause();
+  if (current) { current.btn.classList.remove("on"); current.el.classList.remove("playing"); current.btn.textContent = current.label; current.el.querySelector(".head-line").setAttribute("visibility", "hidden"); }
+  current = null; $("now").textContent = "Nothing playing";
+}
+function play(c, mode, btn, el) {
+  const same = current && current.clip === c && current.mode === mode;
+  stop();
+  if (same) return;
+  current = { clip: c, mode, btn, el, label: btn.textContent };
+  btn.classList.add("on"); el.classList.add("playing"); btn.textContent = "■ Stop";
+  player.src = fileOf(c, mode);
+  player.play().catch(() => stop());
+  $("now").textContent = `Clip ${c.n}, ${mode === "context" ? "in context" : mode === "solo" ? "theme solo" : "alone"}, ${slow ? "slower" : "game tempo"}`;
+}
+player.addEventListener("ended", stop);
+player.addEventListener("timeupdate", () => {
+  if (!current) return;
+  const c = current.clip, spq = 60 / (DATA.tempo * (slow ? DATA.slow : 1));
+  const q = (current.mode === "context" ? (c.ctxFrom ?? CONTEXT_FROM) : c.from) + (player.currentTime - 0.25) / spq;
+  const ln = current.el.querySelector(".head-line");
+  if (q < c.from || q > c.to) { ln.setAttribute("visibility", "hidden"); return; }
+  const X = 4 + ((q - c.from) / (c.to - c.from)) * 692;
+  ln.setAttribute("x1", X); ln.setAttribute("x2", X); ln.setAttribute("visibility", "visible");
+});
+$("stop").addEventListener("click", stop);
+function setTempo(s) { slow = s; $("t-game").setAttribute("aria-pressed", String(!s)); $("t-slow").setAttribute("aria-pressed", String(s)); stop(); }
+$("t-game").addEventListener("click", () => setTempo(false));
+$("t-slow").addEventListener("click", () => setTempo(true));
+
+const main = $("main");
+let last = null;
+for (const c of DATA.clips) {
+  if (c.group !== last) {
+    if (last === "a" && !PAGE) { // the bass test points to clips already above
+      const s = document.createElement("section");
+      s.innerHTML = `<h2>${GROUPS.b[0]}</h2><p class="gnote see">The main theme in the bass, as Büsing and Hughes say it cannot stand. Best with S1 at Bach's level: <a href="#clip-5">clip 5</a> (the triple on the dominant over the theme). Best with S1 a fifth higher, at the twelfth: <a href="#clip-3">clip 3</a>, the candidate the plan names for bars 293-300.</p>`;
+      main.appendChild(s);
+    }
+    const s = document.createElement("section");
+    s.innerHTML = `<h2>${GROUPS[c.group][0]}</h2><p class="gnote">${GROUPS[c.group][1]}</p><div class="clips"></div>`;
+    main.appendChild(s); last = c.group;
+  }
+  main.lastElementChild.querySelector(".clips").appendChild(card(c));
+}
+const f = document.createElement("footer");
+f.innerHTML = `One plain organ sound for every clip; the four voices at equal level, soprano and tenor a little left, alto and bass a little right. Game tempo is the game's for this fugue (${DATA.tempo} quarters a minute); slower is 70% of it. "Solo the theme" plays the clip alone with the main theme about 4 dB louder. Tiers are the combination test's: "clean, no 6/4" is its best.`;
+main.appendChild(f);
+</script>

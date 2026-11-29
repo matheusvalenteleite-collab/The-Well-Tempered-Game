@@ -186,6 +186,10 @@ next, what the owner must decide.
 - **X20 (29 Nov 2026):** several completions with differing constraints; first draft of the list in `FAMILY.md` (six:
   Bach's own words, the triple developed, the quadruple fugue, the mirror, the learned ending, one page).
 
+- **Completion 1 begun (29 Nov 2026):** `PLAN-1.md`, the plan of "Bach's own words" (about 39 bars: the triple
+  in A minor, G minor, D minor in Bach's order; S3's stretto; S1's stretto for the close); its skeleton (subject
+  entries only) on a private page; `tools/xiv/plan1.ts`. **The owner's ear on the shape awaited**, then §1.
+
 ## Next
 
 **Now:** both tasks of 29 Nov done (Tovey readable and heard; C2 and its page). Next, after the owner's replies:
