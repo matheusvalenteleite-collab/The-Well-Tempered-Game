@@ -8,7 +8,7 @@ Research prototype, run on French Suite 5 (BWV 816) only. Not part of the game b
 1. Downloads Mutopia's zipped .ly files (piece id 99) into DIR (a scratch folder, NOT the repo), records the
    file hashes and the licence the piece page states.
 2. Reads each movement's .ly with the repo's own LilyPond reader (tools/wtc/lily.py), repeats unfolded, and writes
-   OUT/french-suite-5.ornaments.json: per movement a plain list of [bar, voice, pitch, sign(s), small-note?],
+   OUT/french-suite-5.ornaments.json: per movement a plain list of [bar, voice, pitch, sign(s), small-note?, place in bar, length],
    one row per sign.
 3. With --musicxml (verits99's whole-suite MuseScore file, CC0 via PDMX), cuts that file into movements by the
    typesetter's words and reports how the two line up (by bar and pitch), in OUT/french-suite-5.alignment.json.
@@ -70,7 +70,7 @@ def read_ly(path: Path) -> dict:
     for n in s.notes:
         on = F(n["onset"])
         k = max(0, bisect_right(onsets, on) - 1)
-        notes.append({"bar": s.measures[k]["number"], "in": on - onsets[k], "midi": n["midi"], "pitch": n["pitch"],
+        notes.append({"bar": s.measures[k]["number"], "in": on - onsets[k], "dur": F(n["duration"]), "midi": n["midi"], "pitch": n["pitch"],
                       "voice": f'{n["staff"]}:{n["voice"]}', "grace": bool(n["grace"]), "orn": n.get("orn") or [], "gk": n.get("grace_kind")})
     return {"notes": notes, "bars": len(s.measures), "first_bar": first, "partial": str(s.partial or 0), "warnings": s.warnings}
 
@@ -208,7 +208,8 @@ def main() -> None:
     for m in MOVEMENTS:
         d = read_ly(work / "ly" / "french-suite-5-lys" / f"french-suite-5-{m}.ly")
         lys[m] = d
-        rows = [[n["bar"], n["voice"], n["pitch"], n["orn"] or ["small-note:" + str(n["gk"] or "grace")], n["grace"]]
+        # D1085: the sixth value is the note's place in its bar and the seventh its length, as fractions of a whole note (a small note: the place of the note it leads to)
+        rows = [[n["bar"], n["voice"], n["pitch"], n["orn"] or ["small-note:" + str(n["gk"] or "grace")], n["grace"], str(n["in"]), str(n["dur"])]
                 for n in d["notes"] if n["orn"] or n["grace"]]
         result["movements"][m] = {"bars_unfolded": d["bars"], "first_bar": d["first_bar"], "signs": rows}
     (out / "french-suite-5.ornaments.json").write_text(json.dumps(result, separators=(",", ":")), encoding="utf-8")

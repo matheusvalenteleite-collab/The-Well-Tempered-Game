@@ -216,6 +216,8 @@ export interface PhraseContext {
   bass?: number;
   /** D309: seconds a tick at the playing tempo (else a beat of half a second). */
   spt?: number;
+  /** D1083: seconds a tick at a tick, where a tempo map moves the tempo (else `spt` everywhere). */
+  sptAt?: (tick: number) => number;
   /** D309: every note of the piece, every voice (suspensions, the piano's levels: from the score, never from the player's part). */
   score?: readonly OtherNote[];
   /** D309: the piece's cadences (fugue.ts cadences). */
@@ -232,8 +234,8 @@ export interface PhraseContext {
 }
 
 /** D309: the context of a piece at a tempo (quarter notes a minute), for phrase(). */
-export function phraseContext(f: TouchFugue, bpm: number, marks?: Marks, whole?: WholePlan | null): PhraseContext {
-  return { ...(marks ? { marks } : {}), ...(whole ? { whole } : {}), bass: f.voices.length - 1, spt: 60 / (bpm * f.tpq), score: accompaniment(f, 0, -1), cadences: f.cadences ?? [], bar: f.barTicks, quaver: f.tpq / 2, character: characterOf(f.id) };
+export function phraseContext(f: TouchFugue, bpm: number, marks?: Marks, whole?: WholePlan | null, rate?: (tick: number) => number): PhraseContext {
+  return { ...(marks ? { marks } : {}), ...(whole ? { whole } : {}), ...(rate ? { sptAt: (t: number) => 60 / (bpm * f.tpq * rate(t)) } : {}), bass: f.voices.length - 1, spt: 60 / (bpm * f.tpq), score: accompaniment(f, 0, -1), cadences: f.cadences ?? [], bar: f.barTicks, quaver: f.tpq / 2, character: characterOf(f.id) };
 }
 
 /** D309: each voice's way under a style (the synthesized sounds by their patches). */
@@ -254,6 +256,8 @@ export function phrase(notes: readonly OtherNote[], beat: number, inBar: (tick: 
   const kinds = art.kinds ?? kindsFor(style, bass + 1);
   const kindOf = (v: number): Kind => kinds[Math.min(v, kinds.length - 1)] ?? "organ";
   const spt = art.spt ?? 0.5 / beat;
+  // D1083: under a tempo map a tick lasts what the music's speed there makes it (no map: `spt`, as before).
+  const sptOf = (tick: number) => (art.sptAt ? art.sptAt(tick) : spt);
   const score = art.score ?? notes;
   const harmony = suspensions(score, beat, inBar);
   const cadOn = new Set((art.cadences ?? []).map((c) => c.on));
@@ -340,7 +344,7 @@ export function phrase(notes: readonly OtherNote[], beat: number, inBar: (tick: 
     } else if (style === "harpsichord" || style === "organ") level = 1;
     // A reading's detached note's gap at most GAP_BEATS of a beat.
     const apart = (share: number) => Math.max(share, 1 - (GAP_BEATS * beat) / n.dur);
-    const gapped = (gap: number) => Math.max(1 - GAP_MAX_SHARE, 1 - gap / (n.dur * spt));
+    const gapped = (gap: number) => Math.max(1 - GAP_MAX_SHARE, 1 - gap / (n.dur * sptOf(n.on)));
     let a: Art;
     let hold = 1;
     overS[i] = OVERLAP_S;
@@ -353,7 +357,7 @@ export function phrase(notes: readonly OtherNote[], beat: number, inBar: (tick: 
         if (after!.midi === n.midi) a = "syllable";
         else if (n.voice !== bass && cadOn.has(n.on)) {
           a = "nonlegato";
-          const ioi = (after!.on - n.on) * spt;
+          const ioi = (after!.on - n.on) * sptOf(n.on);
           hold = gapped(Math.max(BREATH.min / 1000, Math.min(BREATH.max / 1000, (1 - BREATH.f) * ioi)));
         } else a = "join";
       } else if (style === "switched" && inBass(n, SWITCHED.bass)) {
@@ -367,7 +371,7 @@ export function phrase(notes: readonly OtherNote[], beat: number, inBar: (tick: 
         const key = `${n.voice}:${n.on}`;
         const d = decide(kind, {
           interval,
-          ioi: (after!.on - n.on) * spt,
+          ioi: (after!.on - n.on) * sptOf(n.on),
           bass: n.voice === bass,
           arrival: prev !== undefined && Math.abs(n.midi - notes[prev].midi) >= 5 && Math.abs(interval) >= 1 && Math.abs(interval) <= 2,
           resolution: harmony.dissonance.has(key) && harmony.resolution.has(`${after!.voice}:${after!.on}`),
@@ -415,7 +419,7 @@ export function phrase(notes: readonly OtherNote[], beat: number, inBar: (tick: 
           if (a === "join") a = "nonlegato";
           hold = Math.min(hold, PHRASE_BREATH_HOLD);
         }
-        if (g.caesura) (a = "nonlegato"), (hold = Math.max(0.4, Math.min(hold, 1 - CAESURA_S / (n.dur * spt))));
+        if (g.caesura) (a = "nonlegato"), (hold = Math.max(0.4, Math.min(hold, 1 - CAESURA_S / (n.dur * sptOf(n.on)))));
       }
       if (g?.spread) nudge += g.spread;
       if (style === "piano" || wide) {

@@ -1337,3 +1337,6 @@
 
 /* D1054: while a piece's notes are fetched (a slow connection, a tap before they were brought quietly): a dim, see-through shield that takes the taps. */
 .tb-fetching { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.28); cursor: progress; touch-action: none; }
+
+/* D1083: Bach's own printed tempo word at a change of tempo (tempo map, developer-only; rendered only for a piece whose map has one): small, steady, over no thumb, a slow fade only. */
+.tb-tempo-word { position: absolute; z-index: 12; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 50%; transform: translateX(-50%); pointer-events: none; font-style: italic; font-weight: 600; font-size: 14px; line-height: 1; letter-spacing: 0.04em; color: var(--tg-fg); opacity: 0; transition: opacity 600ms ease; }

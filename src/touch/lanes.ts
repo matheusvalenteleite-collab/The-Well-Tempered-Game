@@ -63,6 +63,13 @@ export interface LaneOptions {
    * early); the next note's early window gives way by as much.
    */
   lean?: (on: number) => number;
+  /**
+   * D1083 (the tempo map): `early`, `late` and `floor` are ticks at the reference tempo, that is, steady time. `span(on, x, back)` is
+   * how many score ticks `x` of steady time reach from a note's onset, after it (or before it if `back`), through whatever tempo
+   * changes lie there. A window is that, so it lasts the same number of milliseconds wherever the music is, even across a change.
+   * Absent: one tempo, as before.
+   */
+  span?: (on: number, x: number, back: boolean) => number;
 }
 
 export function options(tpq: number, bpm: number, level: Level): LaneOptions {
@@ -214,7 +221,8 @@ function struckOnsets(notes: LaneNote[]): number[] {
 }
 /** A note's window: the options', or (D290, split) no wider than halfway to its neighbours. */
 export function windowOf(notes: LaneNote[], n: LaneNote, o: LaneOptions): { early: number; late: number } {
-  if (!o.split) return { early: o.early, late: o.late };
+  const sp = (on: number, x: number, back: boolean) => (o.span ? o.span(on, x, back) : x);
+  if (!o.split) return { early: sp(n.on, o.early, true), late: sp(n.on, o.late, false) };
   const xs = struckOnsets(notes);
   let lo = 0;
   let hi = xs.length - 1;
@@ -223,14 +231,14 @@ export function windowOf(notes: LaneNote[], n: LaneNote, o: LaneOptions): { earl
     if (xs[mid] < n.on) lo = mid + 1;
     else hi = mid;
   }
-  const floor = o.floor ?? 0;
+  const floor = sp(n.on, o.floor ?? 0, false);
   const prev = lo > 0 ? xs[lo - 1] : undefined;
   const next = xs[lo] === n.on ? xs[lo + 1] : xs[lo];
   // D325b: a note's late side: halfway to the next, or as far as its lean asks (the next keeping its floor).
-  const lateOf = (on: number, nx: number) => Math.max(floor, Math.min(o.late, Math.max((nx - on) / 2, Math.min(o.lean?.(on) ?? 0, nx - on - floor))));
+  const lateOf = (on: number, nx: number) => Math.max(floor, Math.min(sp(on, o.late, false), Math.max((nx - on) / 2, Math.min(o.lean?.(on) ?? 0, nx - on - floor))));
   return {
-    early: prev === undefined ? o.early : Math.max(floor, Math.min(o.early, (n.on - prev) / 2, n.on - prev - lateOf(prev, n.on))),
-    late: next === undefined ? o.late : lateOf(n.on, next),
+    early: prev === undefined ? sp(n.on, o.early, true) : Math.max(floor, Math.min(sp(n.on, o.early, true), (n.on - prev) / 2, n.on - prev - lateOf(prev, n.on))),
+    late: next === undefined ? sp(n.on, o.late, false) : lateOf(n.on, next),
   };
 }
 
@@ -260,7 +268,7 @@ export function strikeNext(notes: LaneNote[], t: number, o: LaneOptions, minAfte
   const xs = struckOnsets(notes);
   for (let k = 0; k + 1 < xs.length && best < 0; k++) {
     const prev = xs[k], on = xs[k + 1];
-    if (t <= prev || t >= on || t < on - o.early) continue;
+    if (t <= prev || t >= on || t < on - (o.span ? o.span(on, o.early, true) : o.early)) continue;
     if (!notes.some((n) => n.on === prev && n.state === "hit" && n.at !== undefined && t - n.at >= Math.max(minAfter, (on - prev) / 4))) continue;
     notes.forEach((n, i) => {
       if (best < 0 && n.on === on && n.state === "pending" && !n.ride && ok(i)) best = i;
@@ -278,10 +286,10 @@ export function release(notes: LaneNote[], i: number, t: number) {
 }
 
 /** Scoring notes whose window has passed unplayed become misses. Returns how many. */
-export function sweep(notes: LaneNote[], now: number, o: LaneOptions): number {
+export function sweep(notes: LaneNote[], now: number, o: LaneOptions, grace?: (on: number) => number): number {
   let missed = 0;
   for (const n of notes)
-    if (n.state === "pending" && !n.ride && now > n.on + o.late) {
+    if (n.state === "pending" && !n.ride && now - (grace ? grace(n.on) : 0) > n.on + (o.span ? o.span(n.on, o.late, false) : o.late)) {
       Object.assign(n, { state: "miss", at: now });
       missed++;
     }

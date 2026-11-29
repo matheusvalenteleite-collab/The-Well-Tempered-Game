@@ -36,7 +36,8 @@ import { builds } from "./journey.ts";
 import { floorOf, ladderGeometry, MusicBox, rollFoot, rollRect, inkOf, type Frame } from "../touch/MusicBox.tsx";
 import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
 import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveTilt, tiltStored } from "./new-mech.ts";
-import { repeatSectionOf, repeatStored, saveRepeat } from "./repeat.ts";
+import { repeatSectionsOf, repeatStored, saveRepeat } from "./repeat.ts";
+import { saveTempoMap, tempoMapSpecOf, tempoMapStored } from "./tempo-map-flag.ts";
 import { RepeatKey } from "./RepeatKey.tsx";
 import { TestScenes } from "./TestScenes.tsx";
 import { keepPendingScene, takePendingScene, type TestScene } from "./test-scenes.ts";
@@ -638,6 +639,7 @@ export function BenchApp() {
     setHudKey(k);
   };
   const count = useRef<HTMLDivElement>(null);
+  const tempoWordRef = useRef<HTMLDivElement>(null);
   const legendRef = useRef<HTMLDivElement>(null);
   /** D391: the side bar's translation of the whole reading's word in force on the player's line (set by the frame loop). */
   const glossRef = useRef<HTMLParagraphElement>(null);
@@ -767,7 +769,7 @@ export function BenchApp() {
     if (APP.lite && !run && !prac && !lt) saveLastVoice(f.id, voice);
     // D720: MY FUGUE's takes behind (theirs the voices muted in the band).
     const backs = lt ? listenBacking.current : (overTakes.current ?? []);
-    const g = new ProtoGame(f, played, lt ? lt.from : prac ? prac.from : from, proto, { bpm: lt ? (listenBpm.current ?? lt.bpm) : bpm, legato: pick.legato, easy: run?.easy ?? easyOf(proto.id), fail: run ? run.fail : true, her: kimiko, bt: APP.lite ? btLite(ch.ctx) : hp.btFor(lag), scale: false, ...(run ? { until: run.until, wait: run.wait, solo: run.solo, coach: run.coach, demo: watching, guide: !watching && run.proto === "ladder" && lesson?.pl === "mobile", ...(run.click ? { click: run.click } : {}), ...(run.demoStyle ? { demoStyle: run.demoStyle } : {}), ...(run.quiet ? { quiet: run.quiet } : {}), ...(run.tut ?? {}), ...(bStage ? { dress: BASICS_DRESS } : {}) } : {}), reading, ornHint: run ? !!run.ornHint : !hintSeen.includes("ornament"), ...(clock ? { clock } : {}), ...(prac ? practiceOptions(prac) : {}), ...(lt ? { fail: false, until: lt.until, ornHint: false } : {}), ...(backs.length ? { mute: backs.map((t) => t.voice) } : {}), ...(lt && backs.length ? { until: f.length } : {}), ...(!run && !prac && !lt && !watching && !kimiko && !bStage && !backs.length && repeatSectionOf(f) ? { repeat: repeatSectionOf(f) } : {}) }, ch);
+    const g = new ProtoGame(f, played, lt ? lt.from : prac ? prac.from : from, proto, { bpm: lt ? (listenBpm.current ?? lt.bpm) : bpm, legato: pick.legato, easy: run?.easy ?? easyOf(proto.id), fail: run ? run.fail : true, her: kimiko, bt: APP.lite ? btLite(ch.ctx) : hp.btFor(lag), scale: false, ...(run ? { until: run.until, wait: run.wait, solo: run.solo, coach: run.coach, demo: watching, guide: !watching && run.proto === "ladder" && lesson?.pl === "mobile", ...(run.click ? { click: run.click } : {}), ...(run.demoStyle ? { demoStyle: run.demoStyle } : {}), ...(run.quiet ? { quiet: run.quiet } : {}), ...(run.tut ?? {}), ...(bStage ? { dress: BASICS_DRESS } : {}) } : {}), reading, ornHint: run ? !!run.ornHint : !hintSeen.includes("ornament"), ...(clock ? { clock } : {}), ...(prac ? practiceOptions(prac) : {}), ...(lt ? { fail: false, until: lt.until, ornHint: false } : {}), ...(backs.length ? { mute: backs.map((t) => t.voice) } : {}), ...(lt && backs.length ? { until: f.length } : {}), ...(!run && !prac && !lt && !watching && !kimiko && !bStage && !backs.length && repeatSectionsOf(f).length ? { repeat: repeatSectionsOf(f) } : {}), ...(!run && !prac && !lt && !watching && !kimiko && !bStage && !backs.length && tempoMapSpecOf(f.id) ? { tempoMap: { spec: tempoMapSpecOf(f.id)!, defaultBpm: tempi ? tempi.default : tempoOf(f.id) } } : {}) }, ch);
     // D457: LISTEN: the take as the player's voice.
     if (lt) g.listen = new TakePlayer(lt);
     // D720: MY FUGUE: the other voices' takes, and the mixer (the takes', the band's, the live voice's levels).
@@ -872,21 +874,23 @@ export function BenchApp() {
     const b = beatOf(f);
     const auto = { id: 9000, held: null as { id: number; end: number } | null, last: -1 };
     // D377: the box's zoom for this round (its width fixed; its range eased rarely; drawing and touch alike).
-    const box = prac ? zoomBox(prac.from, g.tps) : { ...boxPlan, bars: zoomBox(from, g.tps).bars };
+    // D1083: the tempo map: the box is sized for the tempo where play begins (no map: g.tps).
+    const tpsFrom = g.tps * g.rate(prac ? prac.from : from);
+    const box = prac ? zoomBox(prac.from, tpsFrom) : { ...boxPlan, bars: zoomBox(from, tpsFrom).bars };
     const aheadTicks = (1 - BOX_PLAYHEAD) * box.bars * f.barTicks;
     // D399: the opening narrowed only if its way back out falls at a seam of the player's line.
-    const zoomer = new BoxZoom(box.plan, prac ? prac.from : from, b.ticks, box.on, g.tps, aheadTicks);
+    const zoomer = new BoxZoom(box.plan, prac ? prac.from : from, b.ticks, box.on, tpsFrom, aheadTicks);
     let raf = 0;
     const loop = () => {
       rec?.frame();
       const ended = g.step();
       const done = ended;
       const ms = performance.now();
-      zoomer.update(g.now, ms, g.tps, aheadTicks);
+      zoomer.update(g.now, ms, g.tpsNow, aheadTicks);
       const zv = zoomer.view(ms);
       frame.current = {
         now: g.viewNow,
-        tps: g.tps,
+        tps: g.tpsNow,
         key: bStage ? f.key : g.keyNow(),
         barTicks: f.barTicks,
         beatTicks: b.ticks,
@@ -917,7 +921,7 @@ export function BenchApp() {
         // D314: the ornament's first-time hint as one comes; the reading's marks explained at the start.
         banner: g.ornHintOn && g.ornamentNear() ? tr("A SIGN OVER A NOTE: TOUCH IT, THEN SHAKE YOUR THUMB") : undefined,
         // D327: on the two bars the legend stands in the right side bar (SideLegend), off the first subject.
-        ...(proto.layout === "bars" ? {} : { legendUntil: from + LEGEND_S * g.tps }),
+        ...(proto.layout === "bars" ? {} : { legendUntil: from + LEGEND_S * tpsFrom }),
       };
       keyShown(frame.current.key);
       // D442, THE REVEAL: Glenn's word for each new step, from a bar before it to a bar and a half into it.
@@ -927,7 +931,7 @@ export function BenchApp() {
         if (ahead?.cue && hintRef.current.textContent !== ahead.cue) hintRef.current.textContent = ahead.cue;
         hintRef.current.style.opacity = ahead ? "1" : "0";
       } else if (hintRef.current && proto.layout === "bars") placeHint(hintRef.current, g, from, false);
-      if (legendRef.current) legendRef.current.style.opacity = String(Math.max(0, Math.min(1, (from + LEGEND_S * g.tps - g.now) / (2 * g.tps))));
+      if (legendRef.current) legendRef.current.style.opacity = String(Math.max(0, Math.min(1, (from + LEGEND_S * tpsFrom - g.now) / (2 * tpsFrom))));
       // D391: the word in force on the player's line, translated in the side bar (changed only when another word is passed).
       if (glossRef.current && marks.whole) {
         const ws = (marks.whole.lines[0]?.words ?? []).filter((w) => !w.tempo); // D1080: no tempo words
@@ -943,6 +947,11 @@ export function BenchApp() {
       // D249: the centre holds the count-in only; the combo is by the score (paint-proto.ts scoreboard).
       // D379: no big count digit over his demonstration in a tutorial WATCH (it hid the first note and his arrow).
       if (count.current) count.current.textContent = g.countIn() ? String(g.countIn()) : "";
+      if (tempoWordRef.current) {
+        const word = g.tempoWord() ?? "";
+        if (tempoWordRef.current.textContent !== word) tempoWordRef.current.textContent = word;
+        tempoWordRef.current.style.opacity = word ? "0.85" : "0";
+      }
       if (done) {
         // D376: THE EXPRESSION LAB's take kept.
         keepGlenn(false);
@@ -1093,7 +1102,7 @@ export function BenchApp() {
     let first = Infinity;
     for (const t of g.tracks) for (const n of t.notes) if (n.on >= from) { first = Math.min(first, n.on); break; }
     for (const n of g.others) if (n.on >= from && n.on < first) first = n.on;
-    const k = first === Infinity ? 0 : Math.max(0, Math.min(1, (first - g.now) / (0.6 * g.tps)));
+    const k = first === Infinity ? 0 : Math.max(0, Math.min(1, (first - g.now) / (0.6 * g.tpsNow)));
     el.style.opacity = String(k);
     if (k === 0 && !hintGone.current) {
       hintGone.current = true;
@@ -1734,6 +1743,8 @@ export function BenchApp() {
         legend={<>{playing && builds(f) && f.entries.length > 0 && <LegendMap game={game} />}<VoiceLegend names={f.voiceNames.map((n) => partKey(f.kind, n))} played={played} ink={(i) => inkOf(i, f.voices.length)} /></>}
       >
         <div className="tg-count" ref={count} aria-live="polite" />
+        {/* D1083: Bach's own printed tempo word at a change of tempo (the tempo map's entries from his print only); nothing is rendered unless the piece has one. */}
+        {MECH.tempoMap && tempoMapSpecOf(f.id)?.entries.some((e) => e.source === "print" && e.word) && <div className="tb-tempo-word" ref={tempoWordRef} aria-hidden="true" />}
         {phase.kind === "talk" && lesson && (
           <BachTalk key={`${lesson.n}-${phase.next}-${phase.lines[0]?.text}`} title={`${TRACKS[lesson.pl][lesson.n].title} · ${tr(TRACKS[lesson.pl][lesson.n].english)}`} lines={phase.lines} onLine={demo} onDone={() => talkDone(phase.next)} choices={phase.next === "again" ? againChoices() : undefined} />
         )}
@@ -2034,6 +2045,17 @@ export function BenchApp() {
                 value={repeatStored() ? "on" : "off"}
                 set={(v: "on" | "off") => {
                   saveRepeat(v === "on");
+                  window.location.reload();
+                }}
+              />
+              {/* D1083: THE TEMPO MAP (the developer view only, OFF by default; the made-up slowdown of the test fugue, WTC I no. 2, bars 3-6): the page reloads. */}
+              <Choice
+                id="tempomap-dev"
+                label="TEMPO MAP (DEV)"
+                options={[["off", "OFF"], ["on", "ON · TEST FUGUE SLOWS AT BAR 3"]]}
+                value={tempoMapStored() ? "on" : "off"}
+                set={(v: "on" | "off") => {
+                  saveTempoMap(v === "on");
                   window.location.reload();
                 }}
               />
