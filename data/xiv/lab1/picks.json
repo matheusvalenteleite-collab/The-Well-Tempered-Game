@@ -1,0 +1,194 @@
+[
+ {
+  "subject": "S1",
+  "kind": "both upright",
+  "distance": 3,
+  "interval": 5,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S1",
+  "kind": "both upright",
+  "distance": 3,
+  "interval": 12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S1",
+  "kind": "both inverted",
+  "distance": 1,
+  "interval": 17,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S1",
+  "kind": "both inverted",
+  "distance": 3,
+  "interval": -12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S1",
+  "kind": "upright, then inverted",
+  "distance": 2,
+  "interval": -5,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S1",
+  "kind": "upright, then inverted",
+  "distance": 1,
+  "interval": 12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S2",
+  "kind": "both upright",
+  "distance": 1,
+  "interval": 7,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S2",
+  "kind": "both upright",
+  "distance": 1,
+  "interval": 12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S2",
+  "kind": "both inverted",
+  "distance": 1,
+  "interval": 7,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S2",
+  "kind": "both inverted",
+  "distance": 1,
+  "interval": 12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S2",
+  "kind": "inverted, then upright",
+  "distance": 3,
+  "interval": -5,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S2",
+  "kind": "upright, then inverted",
+  "distance": 3,
+  "interval": 12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S3",
+  "kind": "both upright",
+  "distance": 2,
+  "interval": -5,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S3",
+  "kind": "both upright",
+  "distance": 1,
+  "interval": 12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S3",
+  "kind": "both inverted",
+  "distance": 1,
+  "interval": 7,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S3",
+  "kind": "both inverted",
+  "distance": 1,
+  "interval": 12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S3",
+  "kind": "upright, then inverted",
+  "distance": 1,
+  "interval": 5,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "S3",
+  "kind": "upright, then inverted",
+  "distance": 5,
+  "interval": 12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "M12",
+  "kind": "both upright",
+  "distance": 1,
+  "interval": 7,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "M12",
+  "kind": "both upright",
+  "distance": 1,
+  "interval": -12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "M12",
+  "kind": "both inverted",
+  "distance": 5,
+  "interval": 7,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "M12",
+  "kind": "both inverted",
+  "distance": 1,
+  "interval": 12,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "M12",
+  "kind": "upright, then inverted",
+  "distance": 4,
+  "interval": -7,
+  "licences": 0,
+  "faults": []
+ },
+ {
+  "subject": "M12",
+  "kind": "upright, then inverted",
+  "distance": 2,
+  "interval": 12,
+  "licences": 0,
+  "faults": []
+ }
+]

@@ -202,6 +202,11 @@ next, what the owner must decide.
   (`PLAN-1.md` version 2; `tools/xiv/cento1.ts`; page https://claude.ai/artifact/EcUNJk3D6xKiWviyLZR2ET). The composed
   §1 (`tools/xiv/c1.ts`) withdrawn.
 
+- **X22 (29 Nov 2026):** no full completion for now; the laboratory of combinations (`LAB.md`). **Experiment 1,
+  strettos:** each subject in stretto with itself, upright, inverted and mixed (Bach's mirror of Contrapuncti 12-13),
+  24 clean strettos on a page: https://claude.ai/artifact/BUGAbYz2DAj2rTaqrB1wET; `tools/xiv/lab.ts`. **The owner's ear
+  awaited**, then three- and four-voice strettos (experiment 2) and augmentation (3).
+
 ## Next
 
 **Now:** both tasks of 29 Nov done (Tovey readable and heard; C2 and its page). Next, after the owner's replies:
