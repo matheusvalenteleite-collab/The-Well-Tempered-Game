@@ -150,3 +150,42 @@ Press, 1931), and his completion … what he argues from and how strong each arg
 > literature describes comes out, whether it is the only one, and the next best. Commit the tool with a test.
 > Before writing code, put a one-page design in `docs/xiv/COMBINE-DESIGN.md`, commit it, and stop: the owner will
 > have it reviewed. Update STATUS, push, reply briefly.
+
+### P5a: the listening page of the combinations (phase 5a, X16)
+
+> Project: completing Bach's Contrapunctus 14 on `claude/xiv-completion`; read `docs/xiv/STATUS.md`,
+> `docs/xiv/PLAN-4R.md` (§2-3), `docs/xiv/COMBINATIONS.md` and `docs/xiv/DECISIONS.md` (X15-X18) first. Task P5a:
+> a listening page from which the owner chooses, by ear, the combinations the ending is built on (X16: nothing is
+> fixed in the plan before he has heard it). Nothing here touches the game (X1): no files under `public/` or `src/`.
+>
+> **The clips** (about 16, no more): (0) the reference: Bach's own bars 233-239 from the fragment as written (the
+> triple, soprano free). Then from `data/xiv/combinations.json`, `best`: (a) Bach's triple plus the main theme, the
+> best clean voicing of each of the seven voice orders that reach the top tier (`bachTriplePlusTheme_perOrder`);
+> (b) the bass test: the best M14-in-the-bass voicing with S1 at the octave and the best with S1 at the twelfth
+> (`bassTest`), the first being PLAN-4R's candidate for bars 293-300; (c) the triple in its untried orders at
+> Bach's alignment, the best of S3-S2-S1 and of S1 above S3 at the twelfth (`tripleAtBach`), the candidates for
+> bars 245-250; (d) for X15 by ear, one order heard with M14, M12 and M12syn (`bachTriplePlusTheme_perTheme`); (e)
+> Nottebohm's order S2-M-S3-S1, its best clean voicing, marked as reconstructed second-hand (C0). Each combination
+> exactly as C1 placed it (forms, levels, octaves, onsets); **no note added or changed**; where a voice has no
+> subject (the free soprano in 0 only) it is Bach's text. Each clip is played twice on the page: alone (from the
+> first entry to the last subject's end) and **in context**, preceded by the fragment's bars 228-233 so the ear
+> hears it arrive as the continuation (the clip's first bars replacing 233-239).
+>
+> **The sound:** one plain, sustained keyboard-organ timbre, the same for every clip, the four voices at equal
+> level and panned slightly apart (S and T a little left, A and B a little right, or similar) so the lines can be
+> followed; the fragment's tempo as the game plays it (`data/touch/pieces.json`, `bwv1080-14`) and a slower version
+> (about 70%). Render to MP3 offline with the project's existing render tooling where it fits (see how the clips of
+> `public/dev/strings-slide/` and `tools/touch/*/render.cjs` were made); no live synthesis in the page.
+>
+> **The page:** `data/xiv/listen/index.html` with its MP3s beside it, published as a private Artifact for the owner
+> (it must work on a phone: big play buttons, one playing at a time). Per clip: a number, one line in plain words
+> (e.g. "the main theme in the bass, under Bach's triple"), the voice order top to bottom, and a small piano roll of
+> the four voices with each subject in its own colour (labels are fine here: this is not the game). Under each, a
+> "solo the theme" button that plays the same clip with the main theme a little louder, so it can be traced. No
+> ratings stored; the owner replies with numbers.
+>
+> Also write `docs/xiv/LISTEN-1.md`: the clip list with each clip's data (from `combinations.json`: placements,
+> bars, tier, faults), and what each is the candidate for in PLAN-4R §3. Check the rendering once by ear-free means
+> (each clip's notes, re-read from the MIDI or the render's note list, match `combinations.json` exactly; a test in
+> `test/xiv-listen.test.ts`). Run `npx tsc --noEmit -p .` and `npm test`. Update STATUS (P5a done; the owner's
+> choice awaited), commit, push, and reply in three lines with the Artifact's link.
