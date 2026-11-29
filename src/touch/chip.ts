@@ -861,7 +861,7 @@ export class Bag {
 }
 
 /** D210: a note not yet ended: when it began, whether it is the player's, whether it was let go to make room. */
-type Live = { at: number; until: number; lead: boolean; stolen: boolean; sd: Sounding; w: number };
+type Live = { at: number; until: number; lead: boolean; stolen: boolean; sd: Sounding; w: number; spare?: true };
 
 export interface Voicing {
   timbre: Timbre;
@@ -940,6 +940,8 @@ export interface Play {
   accent?: number;
   /** D179: the player's own voice: it never dies away quickly, stands a little forward, has a touch of chorus and vibrato. */
   lead?: boolean;
+  /** D1088: a doubling instrument's note (BandVoice.as): at the cap let go before any other (its voice sounds the same note). */
+  spare?: boolean;
   /**
    * D720, MY FUGUE: a take of the player's played back as one voice of several: its sound the lead's as it was
    * recorded, but routed as the band's (not the player's own bus, whose lift and balance are the live voice's).
@@ -1330,6 +1332,8 @@ export class Chip {
   }
   /** D210: how many notes were let go early to keep within the cap (for the measurements); D211: how many failed to start. */
   stolen = 0;
+  /** D1088: of those, notes that were not a doubling instrument's (Play.spare). */
+  stolenOwn = 0;
   failed = 0;
 
   /** D722: `offline`, a render's context (RECORD YOUR FUGUE's MP3): the chip plays into it, faster than real time. */
@@ -2148,7 +2152,7 @@ export class Chip {
     // until its nodes report their end: where a browser is slow to report it (or never does), the
     // count grew past the cap and every new note cut the oldest still sounding: the long notes of
     // the other voices went silent and the fugue sounded as if on one monophonic instrument.
-    const entry: Live = { at: t, until: Math.max(t, at + dur) + 0.4, lead: !!p.lead, stolen: false, sd, w: bag.weight };
+    const entry: Live = { at: t, until: Math.max(t, at + dur) + 0.4, lead: !!p.lead, stolen: false, sd, w: bag.weight, ...(p.spare ? { spare: true as const } : {}) };
     this.voices.push(entry);
     bag.onDone = () => {
       const i = this.voices.indexOf(entry);
@@ -2383,9 +2387,12 @@ export class Chip {
     let n = this.sounding(t);
     while (n >= this.cap) {
       let old: Live | null = null;
-      for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && (!old || v.at < old.at)) old = v;
+      // D1088: a doubling instrument's note first (the oldest), then the oldest of the others.
+      for (const v of this.voices) if (!v.stolen && v.spare && v.until > t && (!old || v.at < old.at)) old = v;
+      if (!old) for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && (!old || v.at < old.at)) old = v;
       if (!old) return;
       old.stolen = true;
+      if (!old.spare) this.stolenOwn++;
       try {
         old.sd.stop(t);
       } catch {

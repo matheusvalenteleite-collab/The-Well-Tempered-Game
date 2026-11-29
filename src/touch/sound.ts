@@ -1804,6 +1804,23 @@ export const PRESETS: Preset[] = [
       // D351: six voices, the Ricercar a 6 sung at its SLOW tempo (soprano, mezzo, alto, tenor, baritone, bass).
       6: [["singS", -0.2], ["singS2", -0.12], ["singA", -0.04], ["singT", 0.04], ["singT", 0.12, 0.9], ["singB", 0.2]],
     },
+    // D1088, VOICES WITH THE BAND (the owner's A1, 29 Nov 2026): the Mass's Kyrie II, the four voices sung in a row, the
+    // continuo on BAROQUE BAND's cello with its harpsichord, and after the five voices' seats the instruments doubling them
+    // (TouchFugue.bandVoices' `as.seat`, more-bach.ts Spec.doublings' order): flutes I-II and oboe d'amore I with the
+    // soprano, oboe d'amore II with the alto, violins I with the soprano, II with the alto, the viola with the tenor, the
+    // bassoon with the bass, the band behind and wider than the singers. Levels measured in the engine (16 bars, ebur128,
+    // 29 Nov 2026): BAROQUE BAND's instruments sit far above these singers at their own levels, so the continuo is set about
+    // 3 dB over one singer (the bass clear on a phone) and the eight doublings together 6 dB under the five lines (the A1 mix;
+    // BandVoice.as.gain 0.501 with these seat levels).
+    pieces: {
+      "bwv232-03": {
+        5: [
+          ["singS", -0.18], ["singA", -0.06], ["singT", 0.06], ["singB", 0.18], ["bandCello", 0.04, 0.22],
+          ["bandOboe", -0.3, 0.43], ["bandOboe", -0.24, 0.43], ["bandOboe", -0.12, 0.43], ["bandOboe", 0.02, 0.43],
+          ["bandViolin", -0.4, 0.56], ["bandViolin", -0.16, 0.56], ["bandViola", 0.2, 0.66], ["bandCello", 0.34, 0.5],
+        ],
+      },
+    },
   },
   // D297, TOMITA (a niche pick, lush; the owner: "Sometimes a lush one might be nice to have as a more
   // niche pick"): the whistle, the flute, the choir and the strings in a space echo and a long reverb,
@@ -2714,6 +2731,14 @@ export function pieceLineUp(presetId: string, f: { id: string; voices: readonly 
   return slots ? { preset: presetId, count: f.voices.length, slots, only: true } : null;
 }
 export const pieceLayoutNow = () => pieceLayout;
+/**
+ * D1088: a doubling instrument's seat (BandVoice.as.seat: after the voices') in the piece's own line-up on the sound now, or null
+ * where the line-up seats none (the doubling then not sounded). Its recordings load with the line-up's (sampledNow).
+ */
+export function doublingSeat(seat: number, count: number): Slot | null {
+  const l = pieceLayout;
+  return l && l.preset === current.id && l.count === count && seat >= count ? (l.slots[seat] ?? null) : null;
+}
 /** D593: a fugue's own level on a sound (Preset.levels: `gain`, and on a phone `phoneGain` too), 1 where it has none. */
 export function pieceLevel(presetId: string, pieceId: string, phone: boolean): number {
   const l = presetById(presetId).levels?.[pieceId];

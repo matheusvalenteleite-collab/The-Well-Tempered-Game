@@ -26,6 +26,8 @@ const lastBar = (id: string) => fugueById(id).bars.at(-1)!.n;
 const GOLD = 31;
 /** D1085: French Suite 5's seven dances. */
 const SUITE = 7;
+/** D1089: the Mass in B minor: Kyrie II. */
+const MASS = 1;
 
 test("D340: MORE BACH: the Art of Fugue (11 contrapuncti, 2 mirror fugues each rectus and inversus, 4 canons), 2 ricercars, 15 inventions, 15 sinfonias, 3 concerto movements", () => {
   // D341: and the motet BWV 228 (two sections) and the cantata BWV 54 (movements 1 and 3), from IMSLP.
@@ -34,9 +36,9 @@ test("D340: MORE BACH: the Art of Fugue (11 contrapuncti, 2 mirror fugues each r
   // D757: and the Goldberg Variations (the Aria and the variations).
   // D964: and the Musical Offering whole: the ten canons, the Fuga canonica (counted with them) and the trio sonata's four movements.
   const MO_NEW = 14;
-  assert.equal(MORE_BACH.length, 69 + MO_NEW + GOLD + 42 + SUITE);
-  assert.deepEqual([count("aof"), count("mo"), count("inv"), count("sin"), count("duet"), count("keyboard"), count("goldberg"), count("suite"), count("concerto"), count("motet"), count("cantata"), count("hconcerto")], [19, 2 + MO_NEW, 15, 15, 4, 7, GOLD, SUITE, 3, 2, 2, 42]);
-  assert.equal(new Set(MORE_BACH.map((f) => f.id)).size, 69 + MO_NEW + GOLD + 42 + SUITE);
+  assert.equal(MORE_BACH.length, 69 + MO_NEW + GOLD + 42 + SUITE + MASS);
+  assert.deepEqual([count("aof"), count("mo"), count("inv"), count("sin"), count("duet"), count("keyboard"), count("goldberg"), count("suite"), count("concerto"), count("motet"), count("cantata"), count("mass"), count("hconcerto")], [19, 2 + MO_NEW, 15, 15, 4, 7, GOLD, SUITE, 3, 2, 2, MASS, 42]);
+  assert.equal(new Set(MORE_BACH.map((f) => f.id)).size, 69 + MO_NEW + GOLD + 42 + SUITE + MASS);
   for (const f of MORE_BACH) {
     assert.equal(fugueById(f.id), f);
     assert.equal(f.voices.length, f.voiceNames.length, f.id);
@@ -83,7 +85,7 @@ test("D340: what the pipeline computes for the WTC: entries in the fugues, inven
     assert.ok(f.keys.length > 0 && f.keys.every((k, i) => i === 0 || f.keys[i - 1].on <= k.on), `${f.id}: keys`);
     assert.ok(f.cadences.every((c) => c.on >= 0 && c.on <= f.length), f.id);
     const t = MORE_TEMPO[f.id];
-    assert.ok(t && t.normal >= 40 && t.normal <= 120 && tempoOf(f.id) === (OPENING_STEP[f.id] === "fast" ? fastTempo(t) : t.normal) && standardTempo(f.id) === t.median, `${f.id}: tempo`);
+    assert.ok(t && t.normal >= 40 && t.normal <= 144 /* D1091: Kyrie II, 𝅗𝅥 = 72 in 4/2, is 144 quarter notes a minute */ && tempoOf(f.id) === (OPENING_STEP[f.id] === "fast" ? fastTempo(t) : t.normal) && standardTempo(f.id) === t.median, `${f.id}: tempo`);
     assert.ok(PIECE_SOUND[f.id], `${f.id}: sound`);
     assert.ok(["antico", "neutral", "lively"].includes(characterOf(f.id)));
   }
@@ -143,8 +145,8 @@ test("D340: the tabs: BOOK I, BOOK II, MORE BACH (its five sections, Contrapunct
   // D727: THE ART OF FUGUE its own tab (its pieces still kept in MORE_SECTIONS' first, shown under AOF).
   assert.deepEqual(LITE_TABS.map(([t]) => t), ["I", "II", "AOF", "INV", "GOLD", "MORE", "CHORALES"]);
   // D751: and the Four Duets after the Sinfonias.
-  assert.deepEqual(MORE_SECTIONS.map((s) => s.title), ["ART OF FUGUE", "MUSICAL OFFERING", "INVENTIONS", "SINFONIAS", "FOUR DUETS", "FANTASIAS AND FUGUES", "GOLDBERG VARIATIONS", "FRENCH SUITE 5", "CONCERTO", "HARPSICHORD CONCERTOS", "MOTET", "CANTATA"]);
-  assert.deepEqual(MORE_SECTIONS.map((s) => s.ids.length), [20, 16, 15, 15, 4, 7, GOLD, 7, 3, 42, 2, 2]);
+  assert.deepEqual(MORE_SECTIONS.map((s) => s.title), ["ART OF FUGUE", "MUSICAL OFFERING", "INVENTIONS", "SINFONIAS", "FOUR DUETS", "FANTASIAS AND FUGUES", "GOLDBERG VARIATIONS", "FRENCH SUITE 5", "CONCERTO", "HARPSICHORD CONCERTOS", "MOTET", "CANTATA", "MASS IN B MINOR"]);
+  assert.deepEqual(MORE_SECTIONS.map((s) => s.ids.length), [20, 16, 15, 15, 4, 7, GOLD, 7, 3, 42, 2, 2, MASS]);
   assert.equal(MORE_SECTIONS[0].ids.at(-1), "bwv1080-14");
   // D964: the Musical Offering whole, as one work: the ricercars first, the canons, the trio sonata's four movements.
   assert.deepEqual(MORE_SECTIONS[1].ids, ["bwv1079-ric3", "bwv1079-ric6", "bwv1079-3a", "bwv1079-3b", "bwv1079-3c", "bwv1079-3d", "bwv1079-3e", "bwv1079-4", "bwv1079-2", "bwv1079-9", "bwv1079-6", "bwv1079-7", "bwv1079-8a", "bwv1079-8b", "bwv1079-8c", "bwv1079-8d"]);

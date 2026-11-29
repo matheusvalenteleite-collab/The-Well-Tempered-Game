@@ -65,6 +65,8 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv816-6": [0],
   "bwv816-7": [0, 1, 2],
   "bwv816-1": [2],
+  // D1088: the Mass's Kyrie II: the flutes, oboes d'amore, violins, viola and bassoon doubling the voices (band-only voices on their own seats).
+  "bwv232-03": [0, 0, 0, 1, 0, 1, 2, 3],
 };
 const ALL = [...PIECES, ...MORE_BACH];
 const overlaps = (ns: TouchNote[]) => ns.some((n, i) => ns.some((m, j) => i !== j && m[0] < n[0] && n[0] < m[0] + m[1]));

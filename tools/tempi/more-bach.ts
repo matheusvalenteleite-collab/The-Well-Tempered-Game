@@ -93,6 +93,8 @@ const REFERENCE: Record<string, number> = {
   // dance on harpsichord recordings: the Allemande about ♩ 60-72, the Courante ♩ 80-92, the Sarabande ♩ 54-60, the Gavotte 𝅗𝅥 about 50-56,
   // the Bourrée 𝅗𝅥 about 52-58, the Loure ♩ 54-60, the Gigue ♩. about 66-76 in 12/16: three quarters a bar at ♩ 132).
   "bwv816-1": 66, "bwv816-2": 84, "bwv816-3": 60, "bwv816-4": 100, "bwv816-5": 108, "bwv816-6": 56, "bwv816-7": 132,
+  // D1091: Kyrie II of the Mass in B minor (4/2; the listening page's tempo, half note = 72, i.e. 144 quarter notes a minute).
+  "bwv232-03": 144 /* 𝅗𝅥 = 72 */,
   // The Concerto for Two Violins: moderate, historically informed (period bands play I at about ♩ = 100-112,
   // II at ♩. = 40-46, III at ♩ = 126-144).
   "bwv1043-1": 96, "bwv1043-2": 60 /* ♩. = 40 */, "bwv1043-3": 120,

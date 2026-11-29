@@ -79,6 +79,8 @@ const SECTION_OF: readonly [Collection, string][] = [
   // D341: the motet BWV 228 and the cantata BWV 54 (IMSLP editions, non-commercial licences).
   ["motet", "MOTET"],
   ["cantata", "CANTATA"],
+  // D1089: the Mass in B minor (BWV 232), developer view only; Kyrie II first (the other movements follow).
+  ["mass", "MASS IN B MINOR"],
 ];
 export const MORE_SECTIONS: readonly { id: Collection; title: string; ids: string[] }[] = SECTION_OF.map(([id, title]) => ({
   id,

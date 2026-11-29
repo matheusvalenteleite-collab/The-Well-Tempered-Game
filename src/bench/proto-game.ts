@@ -101,7 +101,7 @@ import { LATIN_SOUNDS, latinPlan } from "../touch/latin-drums.ts";
 import { reveal } from "./reveal.ts";
 import { arcOf, handsAt, liftAt, lineAt, pedalSpans, type Arc } from "./arc.ts";
 import { BAND_GROWTH, PIECE_GROWTH, growthAt, lengthCaps, unisonAt, unisonLate, unisonSpans, type GrowthSpec, type MuteSpec, type UnisonSpan, type UnisonSpec } from "../touch/band-growth.ts";
-import { busoniReaches, expressiveAll, PATCHES, patchIdFor, pieceLineUp, preset, registerAll, setPieceLayout, toneAll } from "../touch/sound.ts";
+import { busoniReaches, doublingSeat, expressiveAll, PATCHES, patchIdFor, pieceLineUp, preset, registerAll, setPieceLayout, toneAll } from "../touch/sound.ts";
 import { bandTrimDb, entryGain, isSoloPiece, liftGain, playerToneDb, soloLiftDb, soloTrimDb } from "../touch/player-lift.ts";
 import type { Side } from "../touch/thumbs.ts";
 import { accompaniment, subjectMarks, type OtherNote } from "../touch/voice-mode.ts";
@@ -941,7 +941,19 @@ export class ProtoGame {
     // D302: the others joined and detached, the reading's marks on every entry of the subject.
     // D309: each instrument's table, the fugue's character, the piano's levels from the whole score (never the player's part).
     // D385: a whole-piece reading's marks on every voice (its slurs, dots, joins), its plan (dynamics, palettes) on the piano.
-    this.shapes = phrase(this.others, this.beat, (t) => inBar(f, t), subjectMarks(f).subject, undefined, phraseContext(f, this.bpm, this.whole ? wholeMarks(this.whole) : readingMarks(f.entries, o.reading ?? null), this.whole, this.tmap ? (t) => this.rate(t) : undefined));
+    // D1088: doubling instruments on the same instrument, note, onset, length and level (the Kyrie's flutes and oboe d'amore I,
+    // all on the band's oboe with the soprano) sound as one note of their summed gain at their mean seat: the same sound,
+    // fewer voices (a phone holds 18 sustained notes at once, chip.ts VOICE_CAP). A doubling the sound seats nowhere is left out.
+    if (this.others.some((n) => n.as)) this.others = mergeDoublings(this.others, f.voices.length);
+    const shapeOf = (ns: OtherNote[]) => phrase(ns, this.beat, (t) => inBar(f, t), subjectMarks(f).subject, undefined, phraseContext(f, this.bpm, this.whole ? wholeMarks(this.whole) : readingMarks(f.entries, o.reading ?? null), this.whole, this.tmap ? (t) => this.rate(t) : undefined));
+    // D1088: a doubling instrument's notes (OtherNote.as) phrased as a line of their own, each instrument apart (with the voice
+    // they double they would read as its chords and change its joins); every other note as before.
+    if (this.others.some((n) => n.as)) {
+      const groups = new Map<number, number[]>();
+      this.others.forEach((n, i) => groups.set(n.as ? n.as.seat : -1, [...(groups.get(n.as ? n.as.seat : -1) ?? []), i]));
+      this.shapes = new Array(this.others.length);
+      for (const idx of groups.values()) shapeOf(idx.map((i) => this.others[i])).forEach((sh, k) => (this.shapes[idx[k]] = sh));
+    } else this.shapes = shapeOf(this.others);
     // Waiting (the lessons): no count-in, the clock stops at each note until it is struck.
     // D338: the count-in by time (at most about 4 s, at least two beats), not whole bars.
     // D373: the tutorial's count-in in whole beats ("I count four, then you begin").
@@ -1353,6 +1365,9 @@ export class ProtoGame {
       if (!this.rep?.seam && n.on < this.now - this.beat) continue;
       // D326: a voice muted (TOOLS) is not sounded.
       if (this.o.mute?.includes(n.voice)) continue;
+      // D1088: a doubling instrument's note on its seat in the piece's own line-up on this sound; none there, not sounded.
+      const dseat = n.as ? doublingSeat(n.as.seat, this.f.voices.length) : null;
+      if (n.as && !dseat) continue;
       // D250: the bass's pedal sounds only while the player holds it.
       const bp = this.bassPedal;
       if (bp && n.midi === bp.midi && n.on >= bp.on && n.on < bp.end && bp.id === null) continue;
@@ -1374,9 +1389,11 @@ export class ProtoGame {
       // D614: a veiled episode's trumpet on its mute (within the mute's recordings), the lowpass off it where the spec says.
       const mt = this.mute;
       const muted = !!(mt && gw0?.veiled && sv.v.patch === PATCHES[mt.from] && n.midi >= mt.compass[0] && n.midi <= mt.compass[1]);
-      const vv = muted ? { ...sv.v, patch: PATCHES[mt!.to] } : sv.v;
+      const vv0 = muted ? { ...sv.v, patch: PATCHES[mt!.to] } : sv.v;
+      const { bass: _bass, ...vvd } = vv0;
+      const vv = dseat ? { ...vvd, patch: PATCHES[dseat[0]], pan: n.as!.pan ?? dseat[1], gain: dseat[2] ?? 1 } : vv0;
       // D508: the band's balance: the voice's trim, and its subject's entry a little forward (not where Busoni's palette brings it out).
-      const bal = (this.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, this.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (this.labGain?.[n.voice] ?? 1);
+      const bal = (this.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, this.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (this.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1);
       const prev = this.lastOther.get(n.voice);
       // D363: a band-only voice's note (a divisi) sounds as its parent but is not its line: no ornament of the line's, not its line's last note.
       if (!n.band) this.lastOther.set(n.voice, n.midi);
@@ -1410,7 +1427,7 @@ export class ProtoGame {
           this.manualSeen[n.voice] = key;
         }
       }
-      const uni = this.unisonPlay(n.voice, n.on, vv.pan ?? 0);
+      const uni = n.as ? {} : this.unisonPlay(n.voice, n.on, vv.pan ?? 0);
       const fdb = fm ? 10 ** (fm.db / 20) : 1;
       // D504: the continuo on the bass's note where the piece's script has it (an ornamented note: the bass alone).
       const ct = parts.length === 1 && !n.band ? (this.continuo?.at(n.on, n.voice) ?? null) : null;
@@ -1425,11 +1442,11 @@ export class ProtoGame {
         const art = { ...(q === 0 && jn.legato ? { legato: true, from: jn.from } : {}), ...(last && jn.tie ? { tie: jn.tie } : {}), ...(last && jn.final ? { final: true } : {}), ...(last && jn.apart ? { apart: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.dampMul ? { dampMul: jn.dampMul } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}) };
         const tdb = ptr?.db[q] ?? 0;
         const tr = ptr ? { vel: (jn.vel ?? 0) + tdb, dampMul: Math.max(PIANO_TRILL.dampMul, jn.dampMul ?? 1), altSample: ptr.partner[q] } : {};
-        const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, this.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}) });
+        const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, this.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...(n.as ? { spare: true } : {}) });
         if (sd) this.band.push({ sd, until: pat + plen + (last ? ext : 0) + 0.6, end: pat + plen + (last ? ext : 0) });
         if (sd && last && ext) this.bandT!.hold(hx, sd, orn ? pon + pdur : n.on + n.dur * sh.hold, sh.over + sh.nudge);
       }
-      for (const sd of this.subj.layers(ch, sv.sn, n.midi, at, len + ext, vv, follow(sh, this.feel) * (this.labGain?.[n.voice] ?? 1))) {
+      for (const sd of n.as ? [] : this.subj.layers(ch, sv.sn, n.midi, at, len + ext, vv, follow(sh, this.feel) * (this.labGain?.[n.voice] ?? 1))) {
         this.band.push({ sd, until: at + len + ext + 0.8, end: at + len + ext });
         if (ext) this.bandT!.hold(hx, sd, n.on + n.dur * sh.hold, sh.over + sh.nudge);
       }
@@ -5899,4 +5916,29 @@ export class ProtoGame {
     ].filter(Boolean);
     return [...head, ...this.diag].join("\n");
   }
+}
+
+/** D1088: the doubling instruments' notes (OtherNote.as) on one instrument, note, onset, length and seat level merged into one (gains summed, seats' pans averaged); those seated nowhere on this sound dropped; the rest as they are. */
+export function mergeDoublings(others: OtherNote[], count: number): OtherNote[] {
+  const out: OtherNote[] = [];
+  const at = new Map<string, { n: OtherNote; pans: number[] }>();
+  for (const n of others) {
+    if (!n.as) {
+      out.push(n);
+      continue;
+    }
+    const seat = doublingSeat(n.as.seat, count);
+    if (!seat) continue;
+    const k = `${seat[0]}:${seat[2] ?? 1}:${n.on}:${n.dur}:${n.midi}`;
+    const m = at.get(k);
+    if (m) {
+      m.pans.push(seat[1]);
+      m.n.as = { ...m.n.as!, gain: m.n.as!.gain + n.as.gain, pan: m.pans.reduce((a, b) => a + b, 0) / m.pans.length };
+      continue;
+    }
+    const c: OtherNote = { ...n, as: { ...n.as, pan: seat[1] } };
+    at.set(k, { n: c, pans: [seat[1]] });
+    out.push(c);
+  }
+  return out;
 }

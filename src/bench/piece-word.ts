@@ -34,6 +34,9 @@ export function pieceWord(f: Pick<TouchFugue, "id" | "kind" | "collection" | "sh
       return "SINFONIA";
     case "motet":
       return /fugue/i.test(f.title) ? "FUGA" : "MOTETTE";
+    case "mass":
+      // D1089: the Mass in B minor: Kyrie II is a fugue.
+      return "FUGA";
     case "cantata":
       return "ARIA";
     case "concerto":

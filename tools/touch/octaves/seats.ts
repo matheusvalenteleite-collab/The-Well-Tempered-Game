@@ -344,6 +344,8 @@ export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
       const lv = SEAT_LEVELS[sound]?.[f.id]?.[v] ?? seat[2];
       slots.push(lv !== undefined ? [pick, seat[1], lv] : [pick, seat[1]]);
     }
+    // D1088: a doubling instrument's seats (after the voices': BandVoice.as) kept as the line-up has them.
+    slots.push(...base.slice(count));
     // D1000: a piece SEAT_LEVELS names keeps its row even where no seat moved (its level the only change).
     if (changed || SEAT_LEVELS[sound]?.[f.id]) out[f.id] = { [count]: slots };
   }
