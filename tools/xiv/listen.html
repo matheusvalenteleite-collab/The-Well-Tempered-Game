@@ -5,15 +5,15 @@
 /* Layout: one column of numbered clip cards under a sticky tempo bar; each card a piano roll and three big buttons. */
 :root {
   --bg: #f3f5f7; --card: #ffffff; --fg: #1b2330; --muted: #5a6575; --line: #d6dce4; --accent: #23466e;
-  --s1: #2f6fb5; --s2: #c27a12; --s3: #2e8b57; --m: #c0304a; --free: #9aa3ae; --grid: #e6eaef;
+  --s1: #2f6fb5; --s2: #c27a12; --s3: #2e8b57; --m: #c0304a; --free: #9aa3ae; --new: #7b4fc9; --grid: #e6eaef;
   --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #10151c; --card: #18202a; --fg: #e4e9ef; --muted: #98a3b1; --line: #2b3542; --accent: #8fb6e6;
-  --s1: #6aa6ec; --s2: #e6a23c; --s3: #5cc08a; --m: #f06b82; --free: #6c7684; --grid: #232c37; color-scheme: dark } }
+  --s1: #6aa6ec; --s2: #e6a23c; --s3: #5cc08a; --m: #f06b82; --free: #6c7684; --new: #b48cf2; --grid: #232c37; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #10151c; --card: #18202a; --fg: #e4e9ef; --muted: #98a3b1; --line: #2b3542; --accent: #8fb6e6;
-  --s1: #6aa6ec; --s2: #e6a23c; --s3: #5cc08a; --m: #f06b82; --free: #6c7684; --grid: #232c37; color-scheme: dark }
+  --s1: #6aa6ec; --s2: #e6a23c; --s3: #5cc08a; --m: #f06b82; --free: #6c7684; --new: #b48cf2; --grid: #232c37; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--card); }
 .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
@@ -74,8 +74,8 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 40px; max-width: 6
 
 <script>
 const DATA = /*CLIPS*/null;
-const COL = { S1: "var(--s1)", S2: "var(--s2)", S3: "var(--s3)", M: "var(--m)", free: "var(--free)" };
-const NAME = { S1: "S1, first subject", S2: "S2, second subject", S3: "S3, third subject (B-A-C-H)", M: "M, the main theme", free: "Bach's free voice" };
+const COL = { S1: "var(--s1)", S2: "var(--s2)", S3: "var(--s3)", M: "var(--m)", free: "var(--free)", new: "var(--new)" };
+const NAME = { S1: "S1, first subject", S2: "S2, second subject", S3: "S3, third subject (B-A-C-H)", M: "M, the main theme", free: "Bach's free voice", ...(DATA.clips.some((c) => c.notes.some((n) => n[1] === "new")) ? { new: "new notes (the completion)" } : {}) };
 const PAGE = DATA.page || null;
 const GROUPS = PAGE ? PAGE.groups : {
   ref: ["The reference", "Bach's own text, where the fragment combines its three subjects for the first and only time."],

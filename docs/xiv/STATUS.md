@@ -190,6 +190,12 @@ next, what the owner must decide.
   in A minor, G minor, D minor in Bach's order; S3's stretto; S1's stretto for the close); its skeleton (subject
   entries only) on a private page; `tools/xiv/plan1.ts`. **The owner's ear on the shape awaited**, then §1.
 
+- **Completion 1, §1 written (29 Nov 2026):** the episode 239-243 (`PLAN-1.md` "Written so far"; page
+  https://claude.ai/artifact/8fqKc91U8CqfJUJhP66j5J). **Skeleton fixed:** the G minor triple used Bach's S2 of 180 and
+  S1 of 182, whose B naturals are wrong in G minor (the owner heard them); now the D minor statements moved up a fourth.
+  **The same fault is in C2's G minor voicings (C2-3): to redo.** Tap-to-play on every page. Invertibility measured
+  (`PLAN-1.md`): pairs invertible at the octave or twelfth; the three together not fully at the octave.
+
 ## Next
 
 **Now:** both tasks of 29 Nov done (Tovey readable and heard; C2 and its page). Next, after the owner's replies:

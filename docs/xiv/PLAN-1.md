@@ -11,8 +11,10 @@ https://claude.ai/artifact/1RkBsTgB8RDsXpkpjtf8tv.
   any other order would be a device he did not use here. What may change is the **key and the spacing**.
 - **Keys the fragment visits:** D minor, A minor, G minor (also F and B flat in passing).
 - **Each subject in a form Bach writes:** S1 on A in its real form (A-E-…) when it meets S2, as Bach has it at 157;
-  S1's tonal answer (A-D-…) in the stretto of the close, as Bach has it at 37. S3 on E flat (for G minor) is S3 moved
-  to a new key, the one form not read from a statement.
+  S1's tonal answer (A-D-…) in the stretto of the close, as Bach has it at 37. For G minor all three subjects are Bach's D minor
+  statements moved up a fourth (S2 from 114, S1 from bar 1, S3 from 193). **Not** his own statements on those notes
+  (S2 on B flat at 180, S1 on G at 182): there he is heading for C minor and writes B naturals, which in G minor are
+  wrong notes (the owner heard them in the first skeleton; fixed 29 Nov).
 - **Episodes on S2's tail** (the material of almost every episode since 141), S3's head inverted, suspension chains.
 - **The close as in Bach's triple fugues** (MODELS.md): overlapping statements, the dominant held in the bass, a short
   tonic close within a few bars.
@@ -37,3 +39,29 @@ fourth over the bass** (`data/xiv/plan1/skeleton.json`).
 1. **The shape** (from the skeleton): three triples (A minor, G minor, D minor), S3's stretto between, S1's stretto
    for the close; about 39 bars.
 2. Then the writing begins, section by section, each heard before the next: §1 first (it has to continue Bach's 239).
+
+## Written so far
+
+- **§1, the episode (239-243):** `tools/xiv/c1.ts`; page (private): https://claude.ai/artifact/8fqKc91U8CqfJUJhP66j5J.
+  Bach's tenor run of 239 (S2's tail) carried on as a sequence falling a step a bar in the soprano, the alto joining in
+  thirds; the bass C-A | F-B♭ | A-E | A: in A minor, III - VI - (G minor over B♭) - i - V7 - i, the B♭-A step echoing
+  the fragment's Phrygian cadence at 233; the soprano's A over E a 4-3 into the dominant. C1's judge over Bach's last
+  bars and the new notes: no error; one licence (the alto's seventh over the dominant approached by leap, as Bach often
+  writes in inner voices). The page plays it from 237, then the second subject arriving in A minor.
+
+## Are the subjects invertible? (the owner's question, 29 Nov)
+
+Measured at Bach's own spacing of 233 (S2, then S1 five quarters later, S3 nine), pair by pair, with C1's judge:
+
+| pair | Bach's order at 233 | swapped at the octave | swapped at the twelfth |
+|---|---|---|---|
+| S2 / S1 | S2 above: clean | S1 above: one licence (a dissonant eleventh); Bach himself puts S1 above S2 only at other spacings (167, 180) | clean |
+| S3 / S1 | S3 above: clean | S1 above: clean | clean |
+| S2 / S3 | S2 above: clean | S3 above: clean | clean |
+
+So **in pairs, yes**: each pair works both ways, at the octave or the twelfth. **As a set of three, not fully at the
+octave:** with all three sounding (C1), only Bach's order and S3 / S2 / S1 come out clean; any order with S1 above S3
+needs S1 at the twelfth, because at the octave the fourths between S1 and S3 fall over the bass as 6/4 chords. That
+is invertible counterpoint (voices exchanged). **Melodic inversion** (the subjects upside down) has not been tested
+systematically: Bach inverts S1 and S3's opening; Tovey inverts the whole triple and all four subjects (at the
+twelfth); Nottebohm had to alter S3 in one of his inversions. Not needed for completion 1.

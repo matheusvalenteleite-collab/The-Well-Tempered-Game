@@ -65,7 +65,7 @@ inverted. Track A can be built almost entirely from it, plus the triple in its n
 | B14 | the theme in stretto with itself; inverted; in both motions at once | Nottebohm; Bach in Contrapuncti 5 and 10 | to transcribe | | the close | later |
 | B15 | invertible quadruple combinations, upright and inverted, at the octave and the twelfth, the theme in each voice | **Tovey 263-306** (five) | Tovey's text | | the ending's backbone (an alternative to Göncz's rotation) | Tovey page: T1-T5 |
 | B16 | **the augmented theme against all three subjects** | C2 (its best: rank 1,182 of 5,836, licences only) | weak | | the climax of the ending? | C2 page: C2-10 |
-| B17 | the theme first, every voice and three keys (D minor, the dominant, G minor), Bach's spacings | C2 (5,836 voicings): **its best put the theme in the bass** | C2's ranking | | every quadruple combination | C2 page: C2-1 to C2-9 |
+| B17 | the theme first, every voice and three keys (D minor, the dominant, G minor), Bach's spacings | C2 (5,836 voicings): **its best put the theme in the bass** | C2's ranking | | every quadruple combination | C2 page: C2-1 to C2-9. **Warning:** C2's G minor voicings (C2-3) use Bach's S2 on B flat from 180, which has B naturals (he is heading for C minor there): wrong notes in G minor; to be redone with the D minor statement moved up a fourth |
 | B18 | the theme's bar 3 adjusted (C♯ held), or S2's opening rewritten | Nottebohm, Riemann | licences | the owner to decide | | B5; N3 on page 2 |
 
 **What the B rows show:** four independent completers (Tovey too) bring the theme in **first**, on the bar line, with S2 a

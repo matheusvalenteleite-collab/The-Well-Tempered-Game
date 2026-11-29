@@ -1,0 +1,217 @@
+<title>Contrapunctus 14 Combinations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column of numbered clip cards under a sticky tempo bar; each card a piano roll and three big buttons. */
+:root {
+  --bg: #f3f5f7; --card: #ffffff; --fg: #1b2330; --muted: #5a6575; --line: #d6dce4; --accent: #23466e;
+  --s1: #2f6fb5; --s2: #c27a12; --s3: #2e8b57; --m: #c0304a; --free: #9aa3ae; --new: #7b4fc9; --grid: #e6eaef;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10151c; --card: #18202a; --fg: #e4e9ef; --muted: #98a3b1; --line: #2b3542; --accent: #8fb6e6;
+  --s1: #6aa6ec; --s2: #e6a23c; --s3: #5cc08a; --m: #f06b82; --free: #6c7684; --new: #b48cf2; --grid: #232c37; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10151c; --card: #18202a; --fg: #e4e9ef; --muted: #98a3b1; --line: #2b3542; --accent: #8fb6e6;
+  --s1: #6aa6ec; --s2: #e6a23c; --s3: #5cc08a; --m: #f06b82; --free: #6c7684; --new: #b48cf2; --grid: #232c37; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--card); }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+header.top { padding-block: 24px 8px; }
+h1 { font: 500 1.6rem/1.2 var(--display); margin: 0 0 8px; text-wrap: balance; }
+.intro { color: var(--muted); margin: 0; max-width: 62ch; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); margin-top: 16px; }
+.bar .in { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { font: 500 0.95rem var(--body); padding: 10px 14px; border: 0; background: transparent; color: var(--fg); min-height: 44px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--card); }
+.now { flex: 1 1 160px; min-width: 0; color: var(--muted); font-size: 0.9rem; }
+.stop { font: 600 0.95rem var(--body); padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 0.85rem var(--mono); color: var(--muted); margin-top: 12px; }
+.legend i { display: inline-block; width: 18px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+h2 { font: 500 1.15rem/1.3 var(--display); margin: 36px 0 4px; text-wrap: balance; }
+.gnote { color: var(--muted); margin: 0 0 12px; max-width: 62ch; font-size: 0.95rem; }
+.clips { display: grid; gap: 16px; }
+.clip { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.clip.playing { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.head { display: flex; gap: 14px; align-items: baseline; }
+.num { font: 500 2rem/1 var(--display); color: var(--accent); min-width: 2ch; font-variant-numeric: tabular-nums; }
+.line { font-weight: 500; min-width: 0; }
+.order { font: 0.85rem var(--mono); color: var(--muted); }
+.order b { font-weight: 500; }
+.meta { font: 0.8rem var(--mono); color: var(--muted); }
+.roll { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--bg); cursor: pointer; touch-action: manipulation; }
+.hint { font-size: 0.8rem; color: var(--muted); margin-top: -4px; }
+.btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.btns.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.btns button { font: 600 1rem var(--body); min-height: 56px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; padding: 8px; }
+.btns button.on { background: var(--accent); color: var(--card); border-color: var(--accent); }
+.btns button.solo { border-color: var(--m); color: var(--m); }
+.btns button.solo.on { background: var(--m); color: var(--card); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.see { font-size: 0.95rem; }
+.see a { color: var(--accent); }
+footer { color: var(--muted); font-size: 0.85rem; margin-top: 40px; max-width: 62ch; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1 id="h1">Contrapunctus 14: the combinations, by ear</h1>
+    <p class="intro" id="intro">Each clip is a combination of the subjects exactly as the combination test placed it, at the place of Bach's own triple (bar 233). Nothing is added. <b>Alone</b> plays the combination by itself; <b>In context</b> plays the fragment's bars 228-233 first, so it arrives as the continuation. Reply with the numbers you like.</p>
+    <div class="legend" id="legend"></div>
+  </header>
+</div>
+<div class="bar"><div class="in">
+  <div class="seg" role="group" aria-label="Tempo">
+    <button id="t-game" aria-pressed="true">Game tempo</button>
+    <button id="t-slow" aria-pressed="false">Slower (70%)</button>
+  </div>
+  <span class="now" id="now">Nothing playing</span>
+  <button class="stop" id="stop">Stop</button>
+</div></div>
+<div class="wrap" id="main"></div>
+<audio id="player" preload="none"></audio>
+
+<script>
+const DATA = {"tempo":90,"slow":0.7,"page":{"tab":"Completion 1","title":"Completion 1, Bach's own words: the music so far","intro":"The first completion, written section by section (docs/xiv/PLAN-1.md). <b>Bach's notes are grey; the new notes are purple</b>; the subjects in their colours. Tap the roll to play from any point. <b>Alone</b> starts at bar 237 (Bach's last bars), <b>In context</b> at bar 228.","groups":{"c1":["Section 1: the episode, bars 239-243","Bach's tenor breaks off on the second subject's running tail; the episode carries that figure on as a falling sequence (soprano, the alto joining in thirds), over a bass that moves to A minor through B flat to A, the step of the fragment's own half cadence. It ends where the second subject enters in A minor (bar 243, section 2)."]}},"clips":[{"n":"§1","group":"c1","line":"Bach's bars 237-239, then the episode (239-243) and the second subject arriving in A minor","order":"","tier":"C1's judge on the new notes and the join: errors 0, licences 2","bars":[],"from":944,"to":973,"ctxFrom":908,"hasTheme":false,"notes":[["S","free",74,944,1],["T","free",59,944,1.5],["B","free",55,944,4],["A","free",67,944.5,0.25],["A","free",66,944.75,0.25],["S","free",76,945,0.5],["A","free",67,945,0.5],["S","free",78,945.5,0.5],["A","free",69,945.5,0.5],["T","free",61,945.5,0.5],["S","free",79,946,0.5],["A","free",70,946,2.5],["T","free",62,946,3.5],["S","free",81,946.5,0.5],["S","free",82,947,0.5],["S","free",79,947.5,0.5],["S","free",76,948,1],["B","free",57,948,4],["A","free",69,948.5,0.5],["A","free",67,949,0.5],["A","free",65,949.5,0.5],["T","free",61,949.5,0.25],["T","free",59,949.75,0.25],["A","free",64,950,0.5],["T","free",61,950,2],["A","free",62,950.5,0.5],["A","free",64,951,0.5],["A","free",67,951.5,0.5],["A","free",65,952,1],["T","free",62,952,0.5],["B","free",50,952,1],["T","free",64,952.5,0.5],["T","free",62,953,0.5],["T","free",60,953.5,0.5],["T","free",59,954,0.5],["T","free",57,954.5,0.5],["T","free",59,955,0.5],["T","free",62,955.5,0.5],["S","new",79,956,0.5],["T","new",64,956,4],["B","new",48,956,2],["S","new",77,956.5,0.5],["S","new",76,957,0.5],["S","new",74,957.5,0.5],["S","new",72,958,0.5],["A","new",69,958,2],["B","new",45,958,2],["S","new",71,958.5,0.5],["S","new",72,959,0.5],["S","new",76,959.5,0.5],["S","new",77,960,0.5],["A","new",74,960,0.5],["T","new",57,960,2],["B","new",41,960,2],["S","new",76,960.5,0.5],["A","new",72,960.5,0.5],["S","new",74,961,0.5],["A","new",70,961,0.5],["S","new",72,961.5,0.5],["A","new",69,961.5,0.5],["S","new",70,962,0.5],["A","new",67,962,0.5],["T","new",62,962,2],["B","new",46,962,2],["S","new",69,962.5,0.5],["A","new",65,962.5,0.5],["S","new",70,963,0.5],["A","new",67,963,0.5],["S","new",74,963.5,0.5],["A","new",70,963.5,0.5],["S","new",76,964,0.5],["A","new",72,964,1],["T","new",60,964,2],["B","new",45,964,2],["S","new",74,964.5,0.5],["S","new",72,965,0.5],["A","new",69,965,1],["S","new",71,965.5,0.5],["S","new",69,966,0.5],["A","new",62,966,2],["T","new",59,966,2],["B","new",40,966,2],["S","new",68,966.5,0.5],["S","new",69,967,0.5],["S","new",72,967.5,0.5],["A","new",60,968,1],["T","new",57,968,1],["B","new",45,968,1],["S","S2",72,969,0.5],["S","S2",74,969.5,0.5],["S","S2",72,970,0.5],["S","S2",71,970.5,0.5],["S","S2",69,971,0.5],["S","S2",68,971.5,0.5],["S","S2",69,972,0.5],["S","S2",64,972.5,0.5]],"takes":[{"file":"s1-alone.mp3","mode":"alone","slow":false},{"file":"s1-context.mp3","mode":"context","slow":false},{"file":"s1-alone-slow.mp3","mode":"alone","slow":true},{"file":"s1-context-slow.mp3","mode":"context","slow":true}]}]};
+const COL = { S1: "var(--s1)", S2: "var(--s2)", S3: "var(--s3)", M: "var(--m)", free: "var(--free)", new: "var(--new)" };
+const NAME = { S1: "S1, first subject", S2: "S2, second subject", S3: "S3, third subject (B-A-C-H)", M: "M, the main theme", free: "Bach's free voice", ...(DATA.clips.some((c) => c.notes.some((n) => n[1] === "new")) ? { new: "new notes (the completion)" } : {}) };
+const PAGE = DATA.page || null;
+const GROUPS = PAGE ? PAGE.groups : {
+  ref: ["The reference", "Bach's own text, where the fragment combines its three subjects for the first and only time."],
+  a: ["A. Bach's triple plus the main theme", "The best clean voicing of each of the seven voice orders that reach the top tier. Clips 3 to 7 have the theme in the bass."],
+  b: ["B. The bass test", ""],
+  c: ["C. The triple in orders Bach did not use", "At Bach's alignment, without the theme: candidates for the second triple combination (bars 245-250)."],
+  d: ["D. Which form of the main theme", "One voice order, the theme on top, with the three subjects unchanged; only the theme's form differs."],
+  e: ["E. Nottebohm's combination", "His order as the later literature reports it; his article itself has not been read, so the alignment is reconstructed (second-hand)."],
+};
+const CONTEXT_FROM = DATA.contextFrom ?? (228 - 1) * 4;
+const $ = (id) => document.getElementById(id);
+if (PAGE) { $("h1").textContent = PAGE.title; $("intro").innerHTML = PAGE.intro; document.title = PAGE.tab || document.title; }
+const player = $("player");
+let slow = false, current = null; // { clip, mode, btn }
+
+document.getElementById("legend").innerHTML = Object.keys(NAME).map((k) => `<span><i style="background:${COL[k]}"></i>${NAME[k]}</span>`).join("");
+
+const VY = { S: 0, A: 1, T: 2, B: 3 };
+function roll(c) {
+  const W = 700, H = 280, padL = 4, padR = 4, top = 28, bot = 8;
+  const ns = c.notes;
+  const lo = Math.min(...ns.map((n) => n[2])) - 1, hi = Math.max(...ns.map((n) => n[2])) + 1;
+  const x = (t) => padL + ((t - c.from) / (c.to - c.from)) * (W - padL - padR);
+  const y = (m) => top + ((hi - m) / (hi - lo)) * (H - top - bot);
+  const nh = Math.max(5, (H - top - bot) / (hi - lo) - 0.5);
+  let s = `<svg class="roll" viewBox="0 0 ${W} ${H}" role="img" aria-label="Piano roll of clip ${c.n}">`;
+  for (let b = Math.ceil(c.from / 4) * 4; b <= c.to; b += 4) {
+    s += `<line x1="${x(b)}" x2="${x(b)}" y1="${top - 2}" y2="${H}" stroke="var(--grid)" stroke-width="1"/>`;
+    s += `<text x="${x(b) + 3}" y="20" font-family="var(--mono)" font-size="18" fill="var(--muted)">${b / 4 + 1}</text>`;
+  }
+  for (const [v, sub, m, at, dur] of ns) {
+    s += `<rect x="${x(at).toFixed(1)}" y="${(y(m) - nh / 2).toFixed(1)}" width="${Math.max(1.5, x(at + dur) - x(at) - 1).toFixed(1)}" height="${nh.toFixed(1)}" rx="1.5" fill="${COL[sub]}"><title>${sub} (${v})</title></rect>`;
+  }
+  // a label per line, at its first note
+  const seen = new Set();
+  for (const [v, sub, m, at] of ns) {
+    if (sub === "free" || seen.has(sub)) continue; seen.add(sub);
+    s += `<text x="${Math.min(x(at) + 2, W - 60)}" y="${y(m) - nh / 2 - 3}" font-family="var(--mono)" font-size="20" font-weight="500" fill="${COL[sub]}">${sub}</text>`;
+  }
+  s += `<line class="head-line" x1="0" x2="0" y1="${top - 2}" y2="${H}" stroke="var(--fg)" stroke-width="1.5" visibility="hidden"/>`;
+  return s + "</svg>";
+}
+
+function orderHtml(c) {
+  if (!c.order) return "";
+  return `top to bottom: ` + c.order.split(" / ").map((p) => `<b style="color:${COL[p.startsWith("M") ? "M" : p === "free" ? "free" : p]}">${p}</b>`).join(" / ");
+}
+
+const modesOf = (c) => [...new Set(c.takes.map((t) => t.mode))];
+function card(c) {
+  const el = document.createElement("article");
+  el.className = "clip"; el.id = `clip-${c.n}`;
+  const meta = c.bars.length ? `${c.tier} · ${c.bars.join(" · ")}` : "the fragment as written";
+  el.innerHTML = `<div class="head"><span class="num">${c.n}</span><div><div class="line">${c.line}</div><div class="order">${orderHtml(c)}</div></div></div>
+    ${roll(c)}
+    <div class="hint">Tap the roll to play from that point.</div>
+    <div class="btns ${modesOf(c).length === 3 ? "" : "two"}">
+      <button data-mode="alone">▶ Alone</button>
+      ${modesOf(c).includes("context") ? `<button data-mode="context">▶ In context</button>` : ""}
+      ${modesOf(c).includes("solo") ? `<button data-mode="solo" class="solo">▶ Solo the theme</button>` : ""}
+    </div>
+    <div class="meta">${meta}</div>`;
+  el.querySelectorAll("button[data-mode]").forEach((b) => b.addEventListener("click", () => play(c, b.dataset.mode, b, el)));
+  // Tap the roll: play from that point, in the mode already playing for this clip, else alone.
+  el.querySelector("svg.roll").addEventListener("click", (ev) => {
+    const r = ev.currentTarget.getBoundingClientRect();
+    const X = ((ev.clientX - r.left) / r.width) * 700;
+    const q = c.from + Math.max(0, Math.min(1, (X - 4) / 692)) * (c.to - c.from);
+    const mode = current && current.clip === c ? current.mode : "alone";
+    const btn = el.querySelector(`button[data-mode="${mode}"]`);
+    playFrom(c, mode, btn, el, q);
+  });
+  return el;
+}
+
+function fileOf(c, mode) { return c.takes.find((t) => t.mode === mode && t.slow === slow).file; }
+function stop() {
+  player.pause();
+  if (current) { current.btn.classList.remove("on"); current.el.classList.remove("playing"); current.btn.textContent = current.label; current.el.querySelector(".head-line").setAttribute("visibility", "hidden"); }
+  current = null; $("now").textContent = "Nothing playing";
+}
+function play(c, mode, btn, el) {
+  const same = current && current.clip === c && current.mode === mode;
+  stop();
+  if (same) return;
+  start(c, mode, btn, el, null);
+}
+/** Seconds into a take at which quarter q sounds (each render starts 0.25 s before its first note). */
+function secondsAt(c, mode, q) {
+  const spq = 60 / (DATA.tempo * (slow ? DATA.slow : 1));
+  return Math.max(0, (q - (mode === "context" ? (c.ctxFrom ?? CONTEXT_FROM) : c.from)) * spq + 0.25 - 0.15);
+}
+function playFrom(c, mode, btn, el, q) {
+  if (current && current.clip === c && current.mode === mode) { player.currentTime = secondsAt(c, mode, q); if (player.paused) player.play().catch(() => stop()); return; }
+  stop();
+  start(c, mode, btn, el, q);
+}
+function start(c, mode, btn, el, q) {
+  current = { clip: c, mode, btn, el, label: btn.textContent };
+  btn.classList.add("on"); el.classList.add("playing"); btn.textContent = "■ Stop";
+  player.src = fileOf(c, mode);
+  if (q !== null) player.addEventListener("loadedmetadata", () => { player.currentTime = secondsAt(c, mode, q); }, { once: true });
+  player.play().catch(() => stop());
+  $("now").textContent = `Clip ${c.n}, ${mode === "context" ? "in context" : mode === "solo" ? "theme solo" : "alone"}, ${slow ? "slower" : "game tempo"}`;
+}
+player.addEventListener("ended", stop);
+player.addEventListener("timeupdate", () => {
+  if (!current) return;
+  const c = current.clip, spq = 60 / (DATA.tempo * (slow ? DATA.slow : 1));
+  const q = (current.mode === "context" ? (c.ctxFrom ?? CONTEXT_FROM) : c.from) + (player.currentTime - 0.25) / spq;
+  const ln = current.el.querySelector(".head-line");
+  if (q < c.from || q > c.to) { ln.setAttribute("visibility", "hidden"); return; }
+  const X = 4 + ((q - c.from) / (c.to - c.from)) * 692;
+  ln.setAttribute("x1", X); ln.setAttribute("x2", X); ln.setAttribute("visibility", "visible");
+});
+$("stop").addEventListener("click", stop);
+function setTempo(s) { slow = s; $("t-game").setAttribute("aria-pressed", String(!s)); $("t-slow").setAttribute("aria-pressed", String(s)); stop(); }
+$("t-game").addEventListener("click", () => setTempo(false));
+$("t-slow").addEventListener("click", () => setTempo(true));
+
+const main = $("main");
+let last = null;
+for (const c of DATA.clips) {
+  if (c.group !== last) {
+    if (last === "a" && !PAGE) { // the bass test points to clips already above
+      const s = document.createElement("section");
+      s.innerHTML = `<h2>${GROUPS.b[0]}</h2><p class="gnote see">The main theme in the bass, as Büsing and Hughes say it cannot stand. Best with S1 at Bach's level: <a href="#clip-5">clip 5</a> (the triple on the dominant over the theme). Best with S1 a fifth higher, at the twelfth: <a href="#clip-3">clip 3</a>, the candidate the plan names for bars 293-300.</p>`;
+      main.appendChild(s);
+    }
+    const s = document.createElement("section");
+    s.innerHTML = `<h2>${GROUPS[c.group][0]}</h2><p class="gnote">${GROUPS[c.group][1]}</p><div class="clips"></div>`;
+    main.appendChild(s); last = c.group;
+  }
+  main.lastElementChild.querySelector(".clips").appendChild(card(c));
+}
+const f = document.createElement("footer");
+f.innerHTML = `One plain organ sound for every clip; the four voices at equal level, soprano and tenor a little left, alto and bass a little right. Game tempo is the game's for this fugue (${DATA.tempo} quarters a minute); slower is 70% of it. "Solo the theme" plays the clip alone with the main theme about 4 dB louder. Tiers are the combination test's: "clean, no 6/4" is its best.`;
+main.appendChild(f);
+</script>

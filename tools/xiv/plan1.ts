@@ -21,7 +21,13 @@ const at = (s: string) => { const [b, beat] = s.split(":").map(Number); return q
 function form(name: string): Form {
   const f = forms().find((x) => x.name === name);
   if (f) return f;
-  if (name === "S3 on Eb") { const s3 = forms().find((x) => x.name === "S3 on Bb")!; return { ...s3, name, notes: s3.notes.map((n) => ({ ...n, pitch: transposeSpelled(n.pitch, 3, 5) })) }; }
+  // Moved up a fourth from Bach's D minor statements (S2 from 114, S1 from bar 1, S3 from 193), so that G minor keeps the
+  // minor. Bach's own statements on these notes (S2 on B flat at 180, S1 on G at 182) carry B naturals: there he is
+  // heading for C minor, and in G minor they would be wrong notes.
+  const up4 = (src: string) => { const b = forms().find((x) => x.name === src)!; return { ...b, name, notes: b.notes.map((n) => ({ ...n, pitch: transposeSpelled(n.pitch, 3, 5) })) }; };
+  if (name === "S3 on Eb") return up4("S3 on Bb");
+  if (name === "S2 on Bb (g)") return up4("S2 on F");
+  if (name === "S1 on G (g)") return up4("S1 on D");
   throw new Error(name);
 }
 
@@ -33,8 +39,8 @@ export const ENTRIES: Entry[] = [
   { section: "2", form: "S1 real on A", voice: "B", k: -1, from: "244:3" },
   { section: "2", form: "S3 on F", voice: "A", k: 0, from: "245:3" },
   // §4 the triple in G minor, Bach's order.
-  { section: "4", form: "S2 on Bb", voice: "S", k: 2, from: "253:2" },
-  { section: "4", form: "S1 on G", voice: "B", k: -2, from: "254:3" },
+  { section: "4", form: "S2 on Bb (g)", voice: "S", k: 1, from: "253:2" },
+  { section: "4", form: "S1 on G (g)", voice: "B", k: -1, from: "254:3" },
   { section: "4", form: "S3 on Eb", voice: "T", k: -1, from: "255:3" },
   // §5 S3 in stretto half a bar apart, at Bach's own levels of 217-218 (soprano on B flat, bass on F).
   { section: "5", form: "S3 on Bb", voice: "S", k: 1, from: "260:1" },

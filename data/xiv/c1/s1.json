@@ -1,0 +1,31 @@
+{
+ "note": "XIV completion 1, section 1 (PLAN-1.md), written by tools/xiv/c1.ts",
+ "judged": {
+  "errors": 0,
+  "licences": 2,
+  "faults": [
+   "licence appoggiatura m14 at 242:3 (A/B)",
+   "licence dissonance m14 at 242:3 (A/B)"
+  ],
+  "noChord": 1,
+  "strongBeats": 9
+ },
+ "episode": {
+  "S": [
+   "240:1",
+   "G5/.5 F5/.5 E5/.5 D5/.5 C5/.5 B4/.5 C5/.5 E5/.5  F5/.5 E5/.5 D5/.5 C5/.5 Bb4/.5 A4/.5 Bb4/.5 D5/.5  E5/.5 D5/.5 C5/.5 B4/.5 A4/.5 G#4/.5 A4/.5 C5/.5"
+  ],
+  "A": [
+   "240:3",
+   "A4/2  D5/.5 C5/.5 Bb4/.5 A4/.5 G4/.5 F4/.5 G4/.5 Bb4/.5  C5/1 A4/1 D4/2  C4/1"
+  ],
+  "T": [
+   "240:1",
+   "E4/4  A3/2 D4/2  C4/2 B3/2  A3/1"
+  ],
+  "B": [
+   "240:1",
+   "C3/2 A2/2  F2/2 Bb2/2  A2/2 E2/2  A2/1"
+  ]
+ }
+}
