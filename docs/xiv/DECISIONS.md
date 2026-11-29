@@ -1,6 +1,6 @@
 # Contrapunctus 14: decisions
 
-X-numbered, apart from the game's D numbers. Newest last. Next: X9.
+X-numbered, apart from the game's D numbers. Newest last. Next: X15.
 
 | # | date | decision |
 |---|---|---|
@@ -12,3 +12,9 @@ X-numbered, apart from the game's D numbers. Newest last. Next: X9.
 | X6 | 29 Nov 2026 | Chosen (L2): **the length of the missing part is planned between about 40 and about 90 bars, with the weight on the shorter end.** Butler's ≤ 40 (six engraved pages, as Moroney reports it) rests on the print's layout; Milka's ≈ 90 rests on pages reserved for a rectus + inversus mirror fugue, which Daniel (BJ 2018) shows unworkable, so it is the outer bound only. Phase 1r fixes a figure against Bach's models (M1) and Hughes's proportions; no wait for Butler's text. |
 | X7 | 29 Nov 2026 | Chosen (L2): **Wolff's "fragment x" is a hypothesis about the sources only.** It supports opening the missing part at once with the combination of the subjects (Wolff's Diagram 1), as bars 233-239 begin to do; it fixes neither the length nor the ending (Milka). The owner supplies no further texts: L2 closes with what is read; what is unverified stays marked so; Bach Digital may be retried by any session, at no cost to the owner. |
 | X8 | 29 Nov 2026 | F1 settles the fragment's doubtful statements (asked by the owner, after the finder and Hughes, *Accident or Design?* For the owner 5): **added to `data/touch/aof-entries.txt`**, as sure: 157 T (S1 from A3, every pitch exact), 218 B (S3 on F3, every interval exact, a stretto with 217 S), 213 A and 222 B (S3's head inverted step for step in its own rhythm, six notes); **not added**, probable only: 98 S (S1 inverted, head shortened, last note changed). The fragment's table: 48 statements (was 44); `pieces.json` rebuilt, the D707 counts updated. Subject 2's length is read as 23 quarters plus its last note (114:2-120:1), not the game's 7½: by it all three subjects sound together 235:3-239:1. The game's S2 length is left for the owner (FRAGMENT.md, For the owner 1). |
+| X9 | 29 Nov 2026 | The owner accepts 1r (`REVIEW-1.md` §3.1, as recommended): **the main theme stays the working fourth subject**; the question is decided after C1, whose bass test (main theme in the bass; subject 1 at the octave and at the twelfth) is the deciding evidence. (Settles X3's wait for 1r.) |
+| X10 | 29 Nov 2026 | The owner accepts 1r (§3.2), **revising X6**: **no fixed length yet.** If C1 supports the main theme: the structural plan, about 70-100 bars, the main theme entering alone first. If not: a triple-fugue ending, about 50-60 bars. This replaces X6's "weight on the shorter end"; X6's outer bounds give way to these two figures. |
+| X11 | 29 Nov 2026 | The owner accepts 1r (§3.3): **no full mirror section; inversion only as the fragment uses it** (S1 inverted, S3's head inverted, in single entries or strettos). |
+| X12 | 29 Nov 2026 | The owner accepts 1r (§3.4): **before C1, Nottebohm 1881 is read** (C0, one short session, open on IMSLP); C1 tests his combination as he gives it, not as others report it. |
+| X13 | 29 Nov 2026 | The owner accepts 1r (§3.5): **X8's four statements in `data/touch/aof-entries.txt` (and the rebuilt `pieces.json`) stand, and subject 2 gets its full length in the game's table, but both reach the game only through its own merge process** (the game's tests and the owner's approval when this branch is merged), not silently. The bar-98 soprano stays out. |
+| X14 | 29 Nov 2026 | The owner accepts 1r (§3.6): **the blog's author is not written to now.** |

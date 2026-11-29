@@ -7,7 +7,7 @@ next, what the owner must decide.
 |---|---|---|---|
 | 0 | Setup: the branch, the files brought over, STATUS and DECISIONS | Pro (S0) | done (29 Nov 2026) |
 | 1 | The literature: the completions (L1', X2); Wolff and the autograph; the later literature | Pro (L1', L2, L3) | L1' done (Riemann read from the notes; Tovey second-hand, X4); L2 done (`literature/sources-wolff.md`); L3 done (`literature/later.md`) |
-| 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | not started |
+| 1r | Review: what is established (was a fourth subject planned? how long was the fugue to be?) | this account | done (29 Nov 2026; `REVIEW-1.md`; X9-X14) |
 | 2 | The fragment read: sections, cadences, key plan, how the subjects are combined so far | Pro (F1) | done (29 Nov 2026; `FRAGMENT.md`, `data/xiv/fragment.json`; X8) |
 | 3 | Bach's models: how his fugues on several subjects end | Pro (M1) | done (first account; `docs/xiv/MODELS.md`; its tool `tools/xiv/models.ts` runs on `claude/wtc-fugue-composition-1hbjfb`) |
 | 4 | The combination tested: the subjects against each other | Pro (C1), designed with this account's review | design in (`COMBINE-DESIGN.md`); begins with the calibration (its section 4) |
@@ -91,23 +91,32 @@ next, what the owner must decide.
   game's `pieces.json` rebuilt from the table and the D707 test's counts updated (the game shows the four as
   entries; nothing audible changes). `npm test` and `tsc` pass.
 
+- **1r (29 Nov 2026, first account; brought over from `claude/wtc-fugue-composition-1hbjfb`):** `docs/xiv/REVIEW-1.md`:
+  what the literature and the fragment establish, the two open questions (the fourth subject, the length) and six
+  decisions. **The owner accepted all six as recommended: X9-X14** (X10 revises X6).
+
 ## Next
 
-C1 (F1's finding: the triple combination exists once, S2-S3-S1 top to bottom; the untried placements, S3 above
-S2 and S1 above S3, come first, with L3's bass test): its calibration (design section 4)
-on the fragment's own combinations and Riemann's ending (`data/xiv/completions/riemann.json`; the MusicXML is on
-the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
+(From `REVIEW-1.md` §4.) **C0:** Nottebohm 1881 read (one short session; X12). Then **C1** built to
+`COMBINE-DESIGN.md`, with these predictions to test: Hughes's layering rules (II above IV; IV not in the bass; I at
+the twelfth except in the bass; the two rectus layerings II-IV-III-I and II-III-IV-I); Büsing's and Daniel's bass
+test; Nottebohm's own combination; the untried placements of the fragment (S3 above S2, S1 above S3); the main theme
+in its original rhythm and its 14-note form. Semitone inversion only if the owner wants to hear it (X11: no mirror).
+Phase 4r (the plan of the missing part) follows C1, and settles the fourth subject (X9) and the length (X10).
+
+## Game changes waiting for the game's own merge process (X13)
+
+These are game changes made on, or approved for, this branch. They reach the game **only through its own merge
+process** (the game's checks, `npm run test:full` among them, and the owner's approval when this branch is merged
+into the dev branch), never silently with XIV work:
+
+- **`data/touch/aof-entries.txt`:** X8's four added statements (157 T, 218 B, 213 A, 222 B), with the rebuilt
+  `pieces.json` and the D707 test's counts. Already on this branch.
+- **Subject 2's full length** in the game's table (`len=` on the 114 line: 23 quarters plus its last note, not
+  7½): approved (X13), **not yet made**; to be made, with `pieces.json` rebuilt, as part of that merge.
+- The bar-98 soprano stays out.
 
 ## For the owner to decide
 
-1. Write to the blog's author?
-2. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
-   missing section, or the literature's proportion arguments?
-3. (L3) Give C1 the bass test as a prediction, with subject 1 at the octave and at the twelfth; keep the main theme
-   as the working fourth subject until then (X3 after C1)?
-4. (L3) No full mirror section (Daniel 2018): invert only as the fragment does?
-5. (L3, for 1r) A solo exposition of the main theme, or not? (It decides between about 40-60 and about 90+ bars
-   inside X6.)
-6. (F1) Give subject 2 its full length in the game's table (`len=` on the 114 line)? It changes what the game shows
-   for its nine statements; not done.
-7. (F1) The bar-98 soprano stays out of the table as probable only: agree?
+1. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
+   missing section, or the literature's proportion arguments? (Now for 4r, inside X10's two figures.)
