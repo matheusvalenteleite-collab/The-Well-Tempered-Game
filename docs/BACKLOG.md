@@ -15,6 +15,7 @@ big choruses included** (every line; needs a test of more than eight voices firs
 sounds, matched loudness; how it was made: data/sources/mass-b-minor/listening/). **Owner (29 Nov): A, SOLO VOICES, with the doubling instruments.**
 Round 2 on the same page: SOLO VOICES with the doubling instruments on BAROQUE BAND, ORCHESTRA & ORGAN or STRING CONSORT,
 softer or level (a mock-up: two renders mixed; the game cannot yet play two sounds in one piece, so the build needs that).
+**Owner (29 Nov): A1, SOLO VOICES with BAROQUE BAND doubling the voices, 6 dB under them.** Handed to the main account.
 ## French Suite 5 (BWV 816): all seven dances in the developer view, DONE (D1085, D1086; not deployed)
 
 MORE tab, section FRENCH SUITE 5 (developer view only; nothing in the main game; the existing harpsichord, no new sound). Notes from verits99's CC0 file,

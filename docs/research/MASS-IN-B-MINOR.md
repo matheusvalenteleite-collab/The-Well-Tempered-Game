@@ -157,7 +157,7 @@ What this means for play:
   VOCAL SYNTH, ORCHESTRA & ORGAN, BAROQUE BAND, STRING CONSORT, CHAMBER ORGAN, SUPER 16-BIT and BACH BRASS, matched in
   loudness, the five lines only. **Owner: A, SOLO VOICES, and yes to the doubling instruments.** Round 2 on the same page:
   the voices with the instruments on BAROQUE BAND, ORCHESTRA & ORGAN or STRING CONSORT, 6 dB under or level (a mock-up of two
-  renders mixed: the game would need a voices-plus-band layout, a sound change, to play it). Waiting for the owner's pick.
+  renders mixed: the game would need a voices-plus-band layout, a sound change, to play it). **Owner: A1** (SOLO VOICES with BAROQUE BAND doubling, 6 dB under the voices).
 
 ## 6. Questions for the owner
 
