@@ -12,3 +12,12 @@
    alto, no drums), stereo.
 4. Each clip matched to -20 LUFS integrated (ffmpeg ebur128; measured as encoded: -20.5 to -20.6), a limiter at -1 dBFS, a
    1.5 s fade-out, MP3 96 kbps stereo.
+
+## Round 2 (29 November 2026, after the owner chose A, SOLO VOICES, and asked for the doubling instruments)
+
+5. `kyrie2-instr.ts`: the same bars, the instruments that double the voices (flutes I-II, oboes d'amore I-II, violins I-II,
+   viola, bassoons; parts 5, 6, 7, 8, 15, 16, 17, 12; the second bassoon, identical to the first, left out), rendered alone on
+   BAROQUE BAND, ORCHESTRA & ORGAN and STRING CONSORT (`render-kyrie.cjs`, the same settings).
+6. A mock-up, since the game cannot yet play two sounds in one piece: SOLO VOICES' render plus an instruments' render, the
+   instruments set 6 dB under the voices (by integrated loudness) or level with them, the sum matched to -20 LUFS as before.
+   Bass band (under 200 Hz) against the whole: -18.2 dB voices alone, -14.6 to -16.7 dB with the instruments (the bassoons).

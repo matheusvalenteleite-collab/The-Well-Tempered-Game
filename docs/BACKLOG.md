@@ -12,8 +12,9 @@ build the MusicXML reader must skip invisible notes (750 placeholders) and apply
 **Owner's rulings (29 Nov): Kyrie II first; rights option (a), kuwitt's CC0 file credited to kuwitt; the Latin words shown
 in the music box (as D347).** The main account takes the D-number when it builds. Later (29 Nov): **section name MASS IN B MINOR; the
 big choruses included** (every line; needs a test of more than eight voices first). **Listening page for the sound made (29 Nov): public/dev/mass-kyrie-sound/** (Kyrie II bars 1-16 on eight of the game's
-sounds, matched loudness; how it was made: data/sources/mass-b-minor/listening/). Waiting for the owner's ear: which sound,
-and whether the band adds the instruments that double the voices.
+sounds, matched loudness; how it was made: data/sources/mass-b-minor/listening/). **Owner (29 Nov): A, SOLO VOICES, with the doubling instruments.**
+Round 2 on the same page: SOLO VOICES with the doubling instruments on BAROQUE BAND, ORCHESTRA & ORGAN or STRING CONSORT,
+softer or level (a mock-up: two renders mixed; the game cannot yet play two sounds in one piece, so the build needs that).
 ## French Suite 5 (BWV 816): all seven dances in the developer view, DONE (D1085, D1086; not deployed)
 
 MORE tab, section FRENCH SUITE 5 (developer view only; nothing in the main game; the existing harpsichord, no new sound). Notes from verits99's CC0 file,
