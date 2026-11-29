@@ -1247,6 +1247,8 @@
    The legend 34 px tall where it holds the map, so the ladder's floor rises 18 px with it (D473: every row stays above). */
 .tb-legend-map { display: none; }
 .tb-bars .tg-box-wide > .tg-legend:has(.tb-legend-map) { height: 34px; flex-wrap: wrap; align-content: flex-end; row-gap: 2px; }
+/* D1093: nine or more lines (the chip and eight others): the legend on two lines (one line cut the last names off at 667 px). Eight or fewer: as before. */
+.tb-bars .tg-box-wide > .tg-legend:has(> :nth-child(9)) { height: 25px; flex-wrap: wrap; align-content: flex-end; row-gap: 1px; }
 .tb-bars .tg-box-wide > .tg-legend .tb-legend-map { display: block; flex: 0 0 100%; height: 16px; }
 
 /* D457, D458: RECORD YOUR FUGUE: SAVE on the score card; the fugue's SAVED PERFORMANCES over the pop-up. */

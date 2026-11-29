@@ -95,6 +95,8 @@ const REFERENCE: Record<string, number> = {
   "bwv816-1": 66, "bwv816-2": 84, "bwv816-3": 60, "bwv816-4": 100, "bwv816-5": 108, "bwv816-6": 56, "bwv816-7": 132,
   // D1091: Kyrie II of the Mass in B minor (4/2; the listening page's tempo, half note = 72, i.e. 144 quarter notes a minute).
   "bwv232-03": 144 /* 𝅗𝅥 = 72 */,
+  // D1092: Gratias and Dona nobis pacem (alla breve, 4/2; editorial, half note = 60, i.e. 120 quarter notes a minute).
+  "bwv232-07": 120 /* 𝅗𝅥 = 60 */, "bwv232-27": 120 /* 𝅗𝅥 = 60 */,
   // The Concerto for Two Violins: moderate, historically informed (period bands play I at about ♩ = 100-112,
   // II at ♩. = 40-46, III at ♩ = 126-144).
   "bwv1043-1": 96, "bwv1043-2": 60 /* ♩. = 40 */, "bwv1043-3": 120,
