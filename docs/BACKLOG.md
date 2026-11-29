@@ -3,6 +3,13 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Clavier-Übung II: the French Overture (BWV 831) and the Italian Concerto (BWV 971) (parked 29 November 2026)
+
+A player's suggestion (BWV 831); the owner: put both in the backlog, don't work on them now. Whole works, from the 1735
+print (its ornaments and its dotting as printed). **Decided:** the print's forte/piano marks (the Echo above all, and the
+Italian Concerto's) are played as a change of instrument, as on a two-manual harpsichord (another manual or registration),
+never as a change of loudness (the standing rule: loudness is never tied to the score).
+
 ## Code audit, Phase 2 (paused 23 November 2026; the owner is out of tokens)
 
 Report: docs/audits/CODE-AUDIT-PHASE1.md. Owner decisions: "delete all retired features outright"; "the older

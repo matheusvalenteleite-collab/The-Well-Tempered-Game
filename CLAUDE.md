@@ -30,6 +30,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 ## Released and pending (as of 24 Nov 2026)
 - **Live:** WTC 3.27.
 - **Merged on dev, not yet deployed:** Canons batch B (#496) and the Musical Offering voicing (#498). Deploy these first when work resumes.
+- **Waiting for the owner's ear:** D1070, the jazz double bass holding its long notes (listening page https://claude.ai/artifact/79j51Jn8cMWg6nFgRaRk9p), on dev but OFF (`HELD_BASS` in src/touch/sampled.ts); turn on only after approval.
 - **Open, unmerged:**
   - #499, retiring FLUTE & HARP and ZELENKA: conflicts with dev, and II/23 needs the owner's pick;
   - #474, prelude ABOUT notes: the owner hasn't read them;

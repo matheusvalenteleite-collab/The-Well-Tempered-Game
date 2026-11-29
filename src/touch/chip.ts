@@ -14,7 +14,7 @@ import { heldChange, isPedal, liveRegistration, onLiveRegistration, organPatchOf
 import { bandRegistration, coloured, type Colour } from "./colour.ts";
 import { BRIGHT_SPAN, breathGain, breathTone, breathVib, bowGain, bowTone, dutyGain, dutyWaveAt, fingerVib, type Duty, GUITAR_VIB, brassEdgeDb, brassMix, brassOf, BRASS_EDGE, BRASS_NEUTRAL, swellBrass, swellGain, formantAt, holdMode, landing, touchLevelDb, messaGain, pulseRms, pulseWave, touchKind, tremRate, vibDepth, wahAt, widthOf, BLOOM_CENTS, BLOOM_DEFAULT, BLOOM_MOVE, BLOOM_STILL, LUTE_TAU, TOUCH_NEUTRAL, TOUCH_TAU, VOWEL_CLOSED, WAH_Q, type HoldMode } from "./touch-expr.ts";
 import { deskSeatFor, BACKING_HIGHPASS_HZ, chipMeter, BACKING_LEVEL, backingOn, bowEntry, chipVolume, dutyStep, DUTY_UP_DB, expressiveAll, registerAll, STEPPED_SOUNDS, swellToneDb, toneAll, toneLevelDb, TONE_DB_SPAN, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, giveWayFall, type GiveWay, CONSONANTS, PATCHES, grooveHits, grooveNow, harmonicsOf, type FxKind, isShaped, preset, patchFor, placeFor, sampledNow, pieceLayoutNow, pieceLevel, pieceLineUp, setPieceLayout, SHAPES, VOWELS, type Drum, type Kit, type Patch, type ShapedWave, type Wave } from "./sound.ts";
-import { type Plan, type PlanSlim, holdOff, setZones, BOSSA_KIT_FILES, BOSSA_KIT_MIDIS, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_MIDIS, BRUSH_SET, LATIN_FILES, LATIN_SET, latinMidis, ROCK_KIT_MIDIS, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, KIT_VOICES, kitMidi, TIMP_MIDIS, TIMP_SET, fileOf, type KitSet, chainOf, folderOf, loaded, loadedMidis, loadOne, nearestSample, noteInfo, planFor, rateFor, SAMPLED, setFor, setUnreachable, speakFrom, MAX_SHIFT_ANY, type Loaded, type SampledInstrument, loadPlanStaged } from "./sampled.ts";
+import { type Plan, type PlanSlim, holdOff, setZones, BOSSA_KIT_FILES, BOSSA_KIT_MIDIS, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_MIDIS, BRUSH_SET, LATIN_FILES, LATIN_SET, latinMidis, ROCK_KIT_MIDIS, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, KIT_VOICES, kitMidi, TIMP_MIDIS, TIMP_SET, fileOf, type KitSet, chainOf, folderOf, loaded, loadedMidis, loadOne, nearestSample, noteInfo, sustainLoop, planFor, rateFor, SAMPLED, setFor, setUnreachable, speakFrom, MAX_SHIFT_ANY, type Loaded, type SampledInstrument, loadPlanStaged } from "./sampled.ts";
 import { SmoothClock } from "./headphones.ts";
 import { hasRoom, liveRoom, roomReverb, ROOMS, type RoomId } from "./room.ts";
 import { brushBeat, type BrushSweep, type Fill } from "./jazz-drums.ts";
@@ -2645,6 +2645,32 @@ export class Chip {
       // D249: on a phone a sustained note's extra pipes count against the cap.
       if (this.phone && !plucked) bag.weight = srcs.length;
     }
+    // D1070: a plucked string's long note held: past its pluck, the recording handed to a loop of its own ringing
+    // tone (sampled.ts sustainLoop), falling slowly (SampledInstrument.sustain); a short note the recording alone.
+    let sustained = false;
+    const su = inst.sustain;
+    if (su && plucked && !p.lute && !p.choirs && (p.lead || end - t >= su.min)) {
+      const lp = sustainLoop(ctx, rec, near, su.at, su.earliest);
+      const rate = srcs[0].src.playbackRate.value;
+      const c0 = lp ? t + lp.from / rate : Infinity;
+      if (lp && c0 + su.xf < end) {
+        const ls = bag.src(ctx.createBufferSource());
+        ls.buffer = lp.buffer;
+        ls.loop = true;
+        ls.playbackRate.value = rate;
+        const lg = bag.add(ctx.createGain());
+        lg.gain.setValueAtTime(0, t);
+        lg.gain.setValueAtTime(0, c0);
+        lg.gain.linearRampToValueAtTime(1, c0 + su.xf);
+        lg.gain.exponentialRampToValueAtTime(10 ** ((-su.dbPerS * 60) / 20), c0 + su.xf + 60);
+        g0.gain.setValueAtTime(1, c0);
+        g0.gain.linearRampToValueAtTime(0, c0 + su.xf);
+        ls.connect(lg).connect(mix);
+        ls.start(c0, 0);
+        srcs.push({ src: ls, set, m: near, mult: 1 });
+        sustained = true;
+      }
+    }
     let src: AudioNode = mix;
     // D346, SOLO VOICES on a phone's speaker (the owner: "too warm and distorted … just a little bit less"):
     // the singers a little lower into the limiter and its soft clip (PHONE_VOICES.trim) and the low mids a
@@ -3003,7 +3029,7 @@ export class Chip {
       for (const l of lfos) halt(l, s + f.gone + 0.05);
     };
     // D184: damped at the written end (a lead note's end is its longest hold), unless it has died away first.
-    if (plucked && end > t + life) {
+    if (plucked && !sustained && end > t + life) {
       for (const x of srcs) halt(x.src, t + life + 0.05);
       for (const l of lfos) halt(l, t + life + 0.1);
     } else if (p.give && pt.bow && !plucked) giveWay(Math.max(t + 0.02, end - (p.tie ?? 0)), p.give);

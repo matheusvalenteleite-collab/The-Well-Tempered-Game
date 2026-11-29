@@ -593,6 +593,13 @@ export interface SampledInstrument {
    * string), a longer one with `tau` (the pedal let up as the next note sounds: a little ring into it).
    */
   pedal?: { short: number; shortTau: number; tau: number };
+  /**
+   * D1070, a plucked string's long note held (a player: "the bass line diminishes when playing long notes"): a note
+   * of at least `min` s (the player's own always) passes, `at` dB under its peak (no earlier than `earliest` s), from
+   * the recording into a loop of its own ringing tone (sustainLoop: whole periods, its envelope evened), over `xf` s,
+   * then falls `dbPerS` dB a second until let go. A shorter note is the recording alone, as before.
+   */
+  sustain?: { min: number; at: number; earliest: number; xf: number; dbPerS: number };
   /** D297: the key-up noise's level against the note (0.9 if not given). */
   relGain?: number;
   /**
@@ -654,6 +661,10 @@ export const TRIO_SHORT_S = 0.16;
 
 /** D510: the band's level from which the jazz bass plays its ff recordings (+4.1 dB). */
 export const JAZZ_BASS_HARD_ABOVE = 1.6;
+/** D1070: the double bass pizzicato's long note held (SampledInstrument.sustain): from half a second, 6 dB under its peak, then 6 dB a second. */
+export const JAZZ_BASS_SUSTAIN = { min: 0.5, at: 6, earliest: 0.15, xf: 0.12, dbPerS: 6 } as const;
+/** D1070: off until the owner has heard it (the listening page); true sets the hold on the double bass. */
+export const HELD_BASS = false;
 /** D512: the consort's spiccato and pizzicato sets' gains (measured against the arco: DECISIONS D512). */
 export const CONSORT_STOP_GAIN = { violinSpicc: 3.5, violaSpicc: 2.47, celloSpicc: 2.93, violinPizz: 3.91, violaPizz: 1.75, celloPizz: 4.92 } as const;
 
@@ -763,7 +774,7 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D522, CHORINHO: the classical guitar (recorded every minor third or so, B1-A#5), plucked, its fingers' damping by the note's
   // length (a short note stopped at once, a longer one let ring a little into the next), retuned 3 semitones at most.
   choroGuitar: { extend: { up: 5, down: 5 }, set: "choroGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 3 },
-  jazzBass: { extend: { up: 6, down: 4 }, set: "jazzBass", plucked: true, gain: 2.2, hard: { set: "jazzBassHard", above: JAZZ_BASS_HARD_ABOVE, gain: 1 }, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 },
+  jazzBass: { extend: { up: 6, down: 4 }, set: "jazzBass", plucked: true, gain: 2.2, hard: { set: "jazzBassHard", above: JAZZ_BASS_HARD_ABOVE, gain: 1 }, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3, ...(HELD_BASS ? { sustain: JAZZ_BASS_SUSTAIN } : {}) },
   // D523, ABBEY ROAD (and D525, KRAUTROCK): the Gretsch (cleanGuitar/, every minor third E2-D6), the second electric
   // guitar (eguitar/, every minor third C#2-C6), the picked bass (rickBass/, every minor third E1-G3): plucked strings,
   // dying away by themselves, damped at the written end by the fretting hand (a short note at once, a longer one ringing
@@ -1495,3 +1506,66 @@ function slimFor(set: string, slim: PlanSlim | undefined) {
 
 /** Ask for one note's recording (a note played before the plan reached it). */
 export const loadOne = (ctx: BaseAudioContext, set: string, m: number) => void loadNote(ctx, set, m, 0);
+
+/**
+ * D1070: a recording's ringing tone made to loop (SampledInstrument.sustain): from the first moment (after `earliest`
+ * s) its level is `atDb` under its peak, a stretch of whole periods (the period found by autocorrelation near the
+ * note's pitch) of about 0.25 s, its envelope evened to its level where it starts, its last fifth crossfaded into
+ * its start. `from`: where the loop begins in the recording (s after the onset); `gain`: its level against the
+ * recording there (1: the same). Made once a recording, kept.
+ */
+const sustainLoops = new WeakMap<AudioBuffer, { buffer: AudioBuffer; from: number } | null>();
+export function sustainLoop(ctx: BaseAudioContext, rec: Loaded, midi: number, atDb: number, earliest: number): { buffer: AudioBuffer; from: number } | null {
+  const had = sustainLoops.get(rec.buffer);
+  if (had !== undefined) return had;
+  const b = rec.buffer, sr = b.sampleRate, n = b.length, chs = b.numberOfChannels;
+  const x = new Float32Array(n);
+  for (let c = 0; c < chs; c++) {
+    const d = b.getChannelData(c);
+    for (let i = 0; i < n; i++) x[i] += d[i] / chs;
+  }
+  // the envelope: RMS over 20 ms hops
+  const hop = Math.round(sr * 0.02), m = Math.floor(n / hop), env = new Float32Array(m);
+  for (let k = 0; k < m; k++) {
+    let e = 0;
+    for (let i = k * hop; i < (k + 1) * hop; i++) e += x[i] * x[i];
+    env[k] = Math.sqrt(e / hop);
+  }
+  let pk = 0;
+  for (let k = 1; k < m; k++) if (env[k] > env[pk]) pk = k;
+  const thr = env[pk] * 10 ** (-atDb / 20);
+  let k0 = Math.max(pk + 1, Math.ceil((Math.round(rec.onset * sr) + earliest * sr) / hop));
+  while (k0 < m - 1 && env[k0] > thr) k0++;
+  const i0 = k0 * hop;
+  // the period, near the pitch's (the recording's own, before retuning: its name, a few cents either way)
+  const f0 = 440 * 2 ** ((midi - 69) / 12), p0 = sr / f0;
+  const win = Math.round(sr * 0.08);
+  let per = Math.round(p0), best = -Infinity;
+  for (let q = Math.floor(p0 * 0.97); q <= Math.ceil(p0 * 1.03); q++) {
+    let c = 0, e1 = 0, e2 = 0;
+    for (let i = i0; i < i0 + win && i + q < n; i++) (c += x[i] * x[i + q]), (e1 += x[i] * x[i]), (e2 += x[i + q] * x[i + q]);
+    const r = c / Math.sqrt(e1 * e2 + 1e-12);
+    if (r > best) (best = r), (per = q);
+  }
+  const periods = Math.max(2, Math.round((0.25 * sr) / per)), len = periods * per, xf = Math.round(len / 5);
+  if (i0 + len + xf >= n || env[k0] < 1e-5) {
+    sustainLoops.set(rec.buffer, null);
+    return null;
+  }
+  // evened: each sample over the envelope (interpolated), at the level where the loop starts
+  const envAt = (i: number) => {
+    const u = i / hop - 0.5, k = Math.max(0, Math.min(m - 2, Math.floor(u))), f = Math.max(0, Math.min(1, u - k));
+    return env[k] * (1 - f) + env[k + 1] * f + 1e-9;
+  };
+  const ref = envAt(i0);
+  const out = ctx.createBuffer(1, len, sr), y = out.getChannelData(0);
+  for (let i = 0; i < len; i++) y[i] = (x[i0 + i] * ref) / envAt(i0 + i);
+  // the stretch just past the loop's end crossfaded into its start (equal power): the seam one period-true join
+  for (let i = 0; i < xf; i++) {
+    const a = Math.sin((Math.PI / 2) * (i / xf)), tail = (x[i0 + len + i] * ref) / envAt(i0 + len + i);
+    y[i] = y[i] * a + tail * Math.cos((Math.PI / 2) * (i / xf));
+  }
+  const r = { buffer: out, from: i0 / sr - rec.onset };
+  sustainLoops.set(rec.buffer, r);
+  return r;
+}
