@@ -3,6 +3,16 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Inner voices on a phone: alto and tenor measured (29 November 2026; corrections proposed, not made)
+
+A player: "for one ensemble, the tenor line was not loud enough". Every piece with 3-6 voices (146, the chorales not) on its
+own sound and on the sampled harpsichord as the neutral reference, each voice alone through the phone model (D645's tool):
+docs/audits/inner-voices/ (SUMMARY.md, results.csv). Systematic: BERLIN SCHOOL's strings pad on the tenor of four (median
+9.0 LU under the loudest voice, neutral 4.7; Art of Fugue 12 inverted 13.0) and ABBEY ROAD's Hammond on the tenor of four
+(8.5 against 4.3, two pieces). Proposed: +3 dB each in that seat, after the owner listens. Single pieces only (alto):
+TOMITA Contrapunctus 14, PIANO I/8, BAROQUE BAND I/9, SALSA Goldberg 28, VAUDEVILLE the trio sonata; SUPER 16-BIT's
+inner voices on the six-voice concertos 6-11 LU under. PSYCH's tenor (D1070) is not quiet alone (4-5 LU): masked by the fuzz.
+
 ## Clavier-Übung II: the French Overture (BWV 831) and the Italian Concerto (BWV 971) (parked 29 November 2026)
 
 A player's suggestion (BWV 831); the owner: put both in the backlog, don't work on them now. Whole works, from the 1735
