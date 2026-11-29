@@ -10,6 +10,9 @@
  * D348: each note's staff and voice too (a keyboard part's two staves: the harpsichord concertos), the
  * first part's measures (onset, number, whether implicit, a time signature set there), and a
  * transposition (the PDMX editions "at A = 415 Hz" are written a semitone low: read back up).
+ * D1087 (kuwitt's Mass in B minor, by `XmlRead`): notes marked invisible (`print-object="no"`: placeholders in the
+ * rests) read as rests, and each part's own `<transpose>` (written in C, sounding in D: the trumpets and timpani +2,
+ * the corno da caccia -10) applied. Both off unless asked: other editions' hidden notes are left as they were read.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -108,7 +111,23 @@ export function transposed(step: string, alter: number, octave: number, t: Trans
   return [LETTERS[k], a, o];
 }
 
-export function readMusicXml(path: string, transpose?: Transpose): XmlScore {
+/** D1087: how a file is read: its invisible notes as rests (`hidden: "rest"`), its parts' own transpositions applied (`partTranspose`). */
+export interface XmlRead {
+  hidden?: "rest";
+  partTranspose?: boolean;
+}
+
+/** D1087: a part's `<transpose>` (chromatic, diatonic, octave-change) as one Transpose, added to the file's. */
+function partShift(body: string, base: Transpose | undefined): Transpose | undefined {
+  const tr = tag(body, "transpose");
+  if (tr === undefined) return base;
+  const oct = Number(tag(tr, "octave-change") ?? 0);
+  const chromatic = Number(tag(tr, "chromatic") ?? 0) + 12 * oct + (base?.chromatic ?? 0);
+  const diatonic = Number(tag(tr, "diatonic") ?? 0) + 7 * oct + (base?.diatonic ?? 0);
+  return chromatic || diatonic ? { chromatic, diatonic } : undefined;
+}
+
+export function readMusicXml(path: string, fileTranspose?: Transpose, how: XmlRead = {}): XmlScore {
   const t = xmlText(path);
   const names = new Map<string, string>();
   for (const m of t.matchAll(/<score-part id="([^"]+)">([\s\S]*?)<\/score-part>/g)) names.set(m[1], (tag(m[2], "part-name") ?? m[1]).trim());
@@ -130,6 +149,7 @@ export function readMusicXml(path: string, transpose?: Transpose): XmlScore {
     const pmeasures: XmlMeasure[] = [];
     let divisions = 1;
     let at = 0;
+    let transpose = fileTranspose;
     for (const mm of pm[2].matchAll(/<measure\b([^>]*)>([\s\S]*?)<\/measure>/g)) {
       const num = Number(/number="([^"]+)"/.exec(mm[1])?.[1]);
       const start = at;
@@ -143,9 +163,13 @@ export function readMusicXml(path: string, transpose?: Transpose): XmlScore {
       if (words.length) ms.words = words;
       pmeasures.push(ms);
       // The measure's elements in order.
-      for (const em of mm[2].matchAll(/<(attributes|note|backup|forward)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
-        const [, kind, body] = em;
+      for (const em of mm[2].matchAll(/<(attributes|note|backup|forward)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+        const [, kind, attrs, raw] = em;
+        // D1087: an invisible note is a rest (it keeps its time; nothing sounds).
+        const body = how.hidden === "rest" && kind === "note" && /print-object="no"/.test(attrs) && !/<rest\b/.test(raw) ? raw.replace(/<pitch>[\s\S]*?<\/pitch>/, "<rest/>").replace(/<lyric\b[\s\S]*?<\/lyric>/g, "").replace(/<ornaments>[\s\S]*?<\/ornaments>/g, "") : raw;
+        if (how.hidden === "rest" && body !== raw && /<grace\b/.test(body)) continue;
         if (kind === "attributes") {
+          if (how.partTranspose && /<transpose\b/.test(body)) transpose = partShift(body, fileTranspose);
           const d = tag(body, "divisions");
           if (d) divisions = Number(d);
           const beats = tag(body, "beats");

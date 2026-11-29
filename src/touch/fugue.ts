@@ -156,6 +156,13 @@ export interface TouchFugue {
 export interface BandVoice {
   of: number;
   notes: TouchNote[];
+  /**
+   * D1088: an instrument doubling the voice `of` (the Mass's flutes, oboes d'amore, strings and bassoons colla parte): it
+   * sounds on seat `seat` of the piece's own line-up on the sound (Preset.pieces, the seats after the voices'), at `gain`
+   * (6 dB under), whoever plays `of`; on a sound whose line-up for the piece has no such seat, not at all (the voice it
+   * doubles already sounds those notes).
+   */
+  as?: { seat: number; gain: number };
 }
 
 /** D363: the band-only notes of voice v (none in most pieces). */
@@ -175,7 +182,7 @@ export function everyNote(f: TouchFugue): TouchNote[] {
 }
 
 /** D340: the collections beyond the WTC. */
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "concerto" | "motet" | "cantata" | "chorale" | "hconcerto";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "concerto" | "motet" | "cantata" | "chorale" | "hconcerto" | "mass";
 
 /** All 96, each prelude before its fugue, Book I then Book II. */
 export const PIECES = data as unknown as TouchFugue[];

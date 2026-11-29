@@ -1788,7 +1788,9 @@ export const PRESETS: Preset[] = [
     id: "soloVoices",
     name: "SOLO VOICES",
     // D560: held to the budget (25 MB): BAND_SLIM; 30.0 → 10.6 MB.
-    slim: BAND_SLIM,
+    // D1088: the band's oboe, violin and viola, on SOLO VOICES only the Mass's doubling seats (6 dB under a voice singing the
+    // same note), a zone every 4 semitones (Kyrie II's line-up 26.4 → within the 25 MB); the singers and the continuo as before.
+    slim: { ...BAND_SLIM, strides: { baroqueOboe: 4, consortViolin: 4, consortViola: 4 } },
     slots: ["singS", "singS2", "singA", "singT", "singB"],
     room: 0,
     fx: "plate",
@@ -1803,6 +1805,23 @@ export const PRESETS: Preset[] = [
       8: [["singS", -0.3], ["singA", -0.2], ["singT", -0.15], ["singB", -0.1], ["singS", 0.3], ["singA", 0.2], ["singT", 0.15], ["singB", 0.1]],
       // D351: six voices, the Ricercar a 6 sung at its SLOW tempo (soprano, mezzo, alto, tenor, baritone, bass).
       6: [["singS", -0.2], ["singS2", -0.12], ["singA", -0.04], ["singT", 0.04], ["singT", 0.12, 0.9], ["singB", 0.2]],
+    },
+    // D1088, VOICES WITH THE BAND (the owner's A1, 29 Nov 2026): the Mass's Kyrie II, the four voices sung in a row, the
+    // continuo on BAROQUE BAND's cello with its harpsichord, and after the five voices' seats the instruments doubling them
+    // (TouchFugue.bandVoices' `as.seat`, more-bach.ts Spec.doublings' order): flutes I-II and oboe d'amore I with the
+    // soprano, oboe d'amore II with the alto, violins I with the soprano, II with the alto, the viola with the tenor, the
+    // bassoon with the bass, the band behind and wider than the singers. Levels measured in the engine (16 bars, ebur128,
+    // 29 Nov 2026): BAROQUE BAND's instruments sit far above these singers at their own levels, so the continuo is set about
+    // 3 dB over one singer (the bass clear on a phone) and the eight doublings together 6 dB under the five lines (the A1 mix;
+    // BandVoice.as.gain 0.501 with these seat levels).
+    pieces: {
+      "bwv232-03": {
+        5: [
+          ["singS", -0.18], ["singA", -0.06], ["singT", 0.06], ["singB", 0.18], ["bandCello", 0.04, 0.22],
+          ["bandOboe", -0.3, 0.43], ["bandOboe", -0.24, 0.43], ["bandOboe", -0.12, 0.43], ["bandOboe", 0.02, 0.43],
+          ["bandViolin", -0.4, 0.56], ["bandViolin", -0.16, 0.56], ["bandViola", 0.2, 0.66], ["bandCello", 0.34, 0.5],
+        ],
+      },
     },
   },
   // D297, TOMITA (a niche pick, lush; the owner: "Sometimes a lush one might be nice to have as a more
@@ -2699,21 +2718,74 @@ export function sampledNow(): SampledId[] {
  * D504: a piece's own layout for a preset (Preset.alts, chosen by trio.ts trioLayout from the piece's ranges): for
  * that preset and that number of voices, in place of `by`'s. Set when a piece starts (proto-game.ts); null: none.
  */
-let pieceLayout: { preset: string; count: number; slots: readonly Slot[]; only?: boolean } | null = null;
-export function setPieceLayout(l: { preset: string; count: number; slots: readonly Slot[]; only?: boolean } | null) {
+let pieceLayout: { preset: string; count: number; slots: readonly Slot[]; only?: boolean; pitches?: readonly (readonly number[])[] } | null = null;
+export function setPieceLayout(l: { preset: string; count: number; slots: readonly Slot[]; only?: boolean; pitches?: readonly (readonly number[])[] } | null) {
   pieceLayout = l;
+}
+/**
+ * D1088: each seat's pitches in a piece with doubling seats (BandVoice.as): the voice's own notes and its divisi on its seat,
+ * each doubling instrument's on its own; null for any other piece (its instruments planned over all its pitches, as before).
+ */
+export function seatPitchesOf(f: { voices: readonly unknown[]; bandVoices?: readonly { of: number; notes: readonly (readonly number[])[]; as?: { seat: number } }[] }): number[][] | null {
+  if (!f.bandVoices?.some((b) => b.as) || !Array.isArray(f.voices[0])) return null;
+  const out: Set<number>[] = [];
+  const add = (seat: number, notes: readonly (readonly number[])[]) => notes.forEach((n) => (out[seat] ??= new Set()).add(n[2]));
+  (f.voices as readonly (readonly (readonly number[])[])[]).forEach((v, i) => add(i, v));
+  for (const b of f.bandVoices) add(b.as ? b.as.seat : b.of, b.notes);
+  return Array.from({ length: out.length }, (_, i) => [...(out[i] ?? [])].sort((a, b) => a - b));
+}
+/**
+ * D1088: the pitches a recorded instrument plays in the piece's own line-up now, where the line-up has doubling seats (more
+ * seats than voices, `pitches` set): the union of the seats it sounds on (as the seat's patch, its double or its continuo);
+ * null otherwise. A line-up of thirteen seats then loads each instrument's zones for its own notes, not the whole choir's.
+ */
+export function samplePitchesNow(id: SampledId): number[] | null {
+  const l = pieceLayout;
+  if (!l?.pitches || l.preset !== current.id || l.slots.length <= l.count) return null;
+  const out = new Set<number>();
+  l.slots.forEach(([pid], seat) => {
+    const p: Patch = PATCHES[pid];
+    // (A doubling seat plays its instrument alone: doublingPatch.)
+    const plays = seat >= l.count ? [p] : [p, p.double?.patch, ...(p.continuo ?? []).map((c) => c.patch)];
+    if (plays.some((q) => q?.sample === id)) for (const m of l.pitches![seat] ?? []) out.add(m);
+  });
+  return [...out];
 }
 /**
  * D578: a piece's own line-up on a sound (Preset.pieces), as setPieceLayout takes it (`only`: its recordings alone loaded,
  * sampledNow), or null where the piece has none.
  */
-export function pieceLineUp(presetId: string, f: { id: string; voices: readonly unknown[] }): { preset: string; count: number; slots: readonly Slot[]; only: true } | null {
+export function pieceLineUp(presetId: string, f: { id: string; voices: readonly unknown[]; bandVoices?: readonly { of: number; notes: readonly (readonly number[])[]; as?: { seat: number } }[] }, seatPitches?: readonly (readonly number[])[]): { preset: string; count: number; slots: readonly Slot[]; only: true; pitches?: readonly (readonly number[])[] } | null {
   // D86x: a piece trial's line-up on its sound (PIECE_TRIALS), in place of the sound's own.
   const tr = pieceTrial ? PIECE_TRIALS[pieceTrial] : null;
   const slots = (tr && tr.sound === presetById(presetId).id ? tr.pieces[f.id]?.[f.voices.length] : undefined) ?? presetById(presetId).pieces?.[f.id]?.[f.voices.length];
-  return slots ? { preset: presetId, count: f.voices.length, slots, only: true } : null;
+  if (!slots) return null;
+  // D1088: a line-up with doubling seats: each seat's pitches (from the piece, or as the opening carries them).
+  const pitches = slots.length > f.voices.length ? (seatPitches ?? seatPitchesOf(f)) : null;
+  return { preset: presetId, count: f.voices.length, slots, only: true, ...(pitches ? { pitches } : {}) };
 }
 export const pieceLayoutNow = () => pieceLayout;
+/**
+ * D1088: a doubling instrument's seat (BandVoice.as.seat: after the voices') in the piece's own line-up on the sound now, or null
+ * where the line-up seats none (the doubling then not sounded). Its recordings load with the line-up's (sampledNow).
+ */
+const DOUBLING_PATCHES = new Map<PatchId, Patch>();
+/**
+ * D1088: a doubling seat's instrument alone: without its own doubling or continuo (BAROQUE BAND's cello brings its harpsichord:
+ * on the bassoon's seat that would put the harpsichord on the bass singer's line, notes the score does not give it). One object per patch.
+ */
+export function doublingPatch(id: PatchId): Patch {
+  let p = DOUBLING_PATCHES.get(id);
+  if (!p) {
+    const { double: _d, continuo: _c, ...rest } = PATCHES[id] as Patch;
+    DOUBLING_PATCHES.set(id, (p = rest as Patch));
+  }
+  return p;
+}
+export function doublingSeat(seat: number, count: number): Slot | null {
+  const l = pieceLayout;
+  return l && l.preset === current.id && l.count === count && seat >= count ? (l.slots[seat] ?? null) : null;
+}
 /** D593: a fugue's own level on a sound (Preset.levels: `gain`, and on a phone `phoneGain` too), 1 where it has none. */
 export function pieceLevel(presetId: string, pieceId: string, phone: boolean): number {
   const l = presetById(presetId).levels?.[pieceId];
