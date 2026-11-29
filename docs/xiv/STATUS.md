@@ -61,6 +61,8 @@ next, what the owner must decide.
   The 1751 print ends at bar 233 and is not a primary source. Wolff argues fragment x and a quadruple fugue, and
   no length. Butler gives at most about 40 missing bars (via Moroney), Milka about 90. Not read: Wolff 1991 and
   his biographies, NBA VIII/2 KB, Kobayashi 1988, Butler 2008; Bach Digital was down.
+  The owner: "do the best", no further texts: X5 (start after bar 239), X6 (length 40-90 bars, weight on the
+  shorter end), X7 (fragment x a hypothesis about the sources only).
 
 ## Next
 
@@ -73,6 +75,3 @@ the owner's Drive, IMSLP #1026913); Tovey's plan only as Kolneder's table (X4).
 1. Write to the blog's author?
 2. (M1) Should Bach's triple fugues of the first kind (WTC II/14, Contrapunctus 8) weigh most in planning the
    missing section, or the literature's proportion arguments?
-3. (L2) Plan the missing part between Butler's ≤ 40 bars and Milka's ≈ 90, or wait for Butler's text?
-4. (L2) Treat fragment x as a hypothesis about the sources only, leaving the length and the ending open?
-5. (L2) Supply Wolff's *Essays* pp. 259-281, or the NBA VIII/2 critical report pages on Beilage 3?

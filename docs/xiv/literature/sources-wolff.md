@@ -186,7 +186,7 @@ extraordinary length". The proportion arguments I found are others':
   - the hands of the two added notes and the errata (Agricola or J. C. F. Bach; leaf 4 or 5);
   - Wolff 1991, his "Compositional History" essay, his biographies.
 
-## What the owner could supply
+## What the owner could supply (declined, X7)
 
 1. Wolff, *Bach: Essays on His Life and Music* (Harvard, 1991): pp. 259-281, the two Art of Fugue essays. These are
    the 1991 revision of W75 and his compositional history. (On the Internet Archive as a borrow-only copy,
@@ -201,6 +201,9 @@ extraordinary length". The proportion arguments I found are others':
    when the server is up.
 
 ## Decisions for the owner
+
+**Decided** (the owner, 29 Nov: "do the best"; no further texts): X5, X6, X7 in `docs/xiv/DECISIONS.md`. The
+questions as asked:
 
 1. **Which length argument to plan with?**
    - Butler's page count gives a missing part of at most about 40 bars;
