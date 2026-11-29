@@ -10,8 +10,8 @@ A complete CC0 full score of all 27 movements with the Latin words (kuwitt, muse
 with CCARH's Bach-Gesellschaft encoding; two more free witnesses (sangerforum CC0, Mutopia CC BY-SA) agree as closely. Before any
 build the MusicXML reader must skip invisible notes (750 placeholders) and apply a part's transposition (trumpets, horn).
 **Owner's rulings (29 Nov): Kyrie II first; rights option (a), kuwitt's CC0 file credited to kuwitt; the Latin words shown
-in the music box (as D347).** The main account takes the D-number when it builds. Still open: the 10-20-line choruses, the
-sound (a listening page first), the MORE BACH section name.
+in the music box (as D347).** The main account takes the D-number when it builds. Later (29 Nov): **section name MASS IN B MINOR; the
+big choruses included** (every line; needs a test of more than eight voices first). Still open: the sound (a listening page first).
 ## French Suite 5 (BWV 816): all seven dances in the developer view, DONE (D1085, D1086; not deployed)
 
 MORE tab, section FRENCH SUITE 5 (developer view only; nothing in the main game; the existing harpsichord, no new sound). Notes from verits99's CC0 file,

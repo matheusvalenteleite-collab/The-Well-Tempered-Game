@@ -149,7 +149,11 @@ What this means for play:
 - **Rights: option (a)**: kuwitt's file used as CC0, crediting kuwitt (suggested credit line, in the style of BWV 228's:
   "MASS IN B MINOR: KUWITT (MUSESCORE, 2017, AFTER THE BACH-GESELLSCHAFT) · CC0").
 - **Words: yes**, the Latin in the music box, as for BWV 54 and 228 (D347).
-- Still open: the big choruses (question 3), the sound (question 5, a listening page first), the section name (question 6).
+- **Section name: MASS IN B MINOR** (29 November 2026).
+- **The big choruses are included too** (29 November 2026): all 27 movements, the 10-20-line choruses with every line (no
+  line dropped: whole works). This needs the engine and the music box tested for more than eight voices first; Kyrie II
+  stays the first slice.
+- Still open: the sound (question 5, a listening page first).
 
 ## 6. Questions for the owner
 
