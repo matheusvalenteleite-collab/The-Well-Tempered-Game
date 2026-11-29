@@ -143,6 +143,14 @@ What this means for play:
   credit line; card picture; sound trial with a listening page; tests like BWV 228's. Small to medium; the riskiest part is
   the sound of a choir, as before.
 
+## Owner's rulings (29 November 2026; recorded here without a D-number: the main account numbers them when it builds)
+
+- **First slice: Kyrie II** (no. 3), as suggested.
+- **Rights: option (a)**: kuwitt's file used as CC0, crediting kuwitt (suggested credit line, in the style of BWV 228's:
+  "MASS IN B MINOR: KUWITT (MUSESCORE, 2017, AFTER THE BACH-GESELLSCHAFT) · CC0").
+- **Words: yes**, the Latin in the music box, as for BWV 54 and 228 (D347).
+- Still open: the big choruses (question 3), the sound (question 5, a listening page first), the section name (question 6).
+
 ## 6. Questions for the owner
 
 1. First slice: Kyrie II as suggested, or an aria first (Quoniam, Agnus Dei, Benedictus)?

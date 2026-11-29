@@ -9,8 +9,9 @@ Report: docs/research/MASS-IN-B-MINOR.md (branch `claude/mass-in-b-minor-researc
 A complete CC0 full score of all 27 movements with the Latin words (kuwitt, musescore.com, via PDMX) agrees 97-100% per line
 with CCARH's Bach-Gesellschaft encoding; two more free witnesses (sangerforum CC0, Mutopia CC BY-SA) agree as closely. Before any
 build the MusicXML reader must skip invisible notes (750 placeholders) and apply a part's transposition (trumpets, horn).
-Suggested first slice: Kyrie II (five lines, 59 bars). Open for the owner: first slice, rights (kuwitt may derive from CCARH;
-precedent BWV 228 CC BY-NC), the 10-20-line choruses, words in the music box, the sound (a listening page first).
+**Owner's rulings (29 Nov): Kyrie II first; rights option (a), kuwitt's CC0 file credited to kuwitt; the Latin words shown
+in the music box (as D347).** The main account takes the D-number when it builds. Still open: the 10-20-line choruses, the
+sound (a listening page first), the MORE BACH section name.
 
 ## REPEAT button: step 1 DONE behind a developer flag, off for players (D1081, D1082; not deployed)
 
