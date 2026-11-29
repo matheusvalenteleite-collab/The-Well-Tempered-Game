@@ -10,16 +10,139 @@ print (its ornaments and its dotting as printed). **Decided:** the print's forte
 Italian Concerto's) are played as a change of instrument, as on a two-manual harpsichord (another manual or registration),
 never as a change of loudness (the standing rule: loudness is never tied to the score).
 
-## Code audit, Phase 2 (paused 23 November 2026; the owner is out of tokens)
+## Mass in B minor (BWV 232): Kyrie II in the developer view (D1087-D1091, 29 November 2026; not deployed)
 
-Report: docs/audits/CODE-AUDIT-PHASE1.md. Owner decisions: "delete all retired features outright"; "the older
-counterpoint app is not a product anymore and should stop being published"; start with the quick safe wins. The job was
-handed to the design studio session (rows D1050-D1069), then stopped at once; any WIP is on its branches, unreviewed.
-Order: A delete retired features (MANUAL, TWO HANDS, unoffered readings, FILM, SYNTH_LAYERS_SOUND, five unused skins);
-B lazy-load lamejs and developer-only code (not the pieces.json split yet); C stop publishing index.html, root redirects to
-play.html; D quick/full test tiers; E JSON type declarations so tsc runs without the 4096 MB flag; F x.tmp.ts, merged
-branches (list to the board before deleting), DECISIONS.md split. Owner to do: set GitHub's default branch to the dev branch.
-Merged but not yet released (deploy when work resumes): Canons batch B (#496), the Musical Offering voicing (#498).
+Built on the dev branch: the reader fixes (D1087), voices with the band (D1088: SOLO VOICES singing, BAROQUE BAND's instruments
+doubling them 6 dB under, measured in the engine), the section MASS IN B MINOR (D1089), the Latin words (D1090), Kyrie II (D1091).
+Deployed as WTC 3.43 (developer view only). **Owner (29 Nov, after 3.43): "I didn't like A1 though. I'm not the biggest fan of
+solo voices"; trying the other sounds, will say later; "continue with the rest of mass in b minor".** Until then Kyrie II keeps
+SOLO VOICES as its default (on any other sound the doublings are silent: the five lines alone). Gratias and Dona nobis pacem added
+(D1092, nine lines, provisionally on ORCHESTRA & ORGAN, whose trumpets are violins); nine voices work (D1093). **Before the big
+choruses (10-20 lines):** seating, colours/legend and the phone's note cap need a design shown to the owner (D1093). Next: the arias. The Mass's default sound waits for
+the owner's pick; the doubling design (D1088) stays available for whichever sound is chosen.
+**Next:** Gratias and Dona nobis pacem (the transposing trumpets), then an aria; before any big chorus (10-20 lines), the
+more-than-eight-voices test of the engine and the music box, including the phone's voice cap (D1088: Kyrie II with its eight
+doublings already reaches it; the doublings give way first). Flutes play on BAROQUE BAND's oboe (it has no flute): say if that
+should change.
+
+## Mass in B minor (BWV 232) for MORE BACH: research only, second account, no D-number (28 November 2026; no build)
+
+Report: docs/research/MASS-IN-B-MINOR.md (branch `claude/mass-in-b-minor-research`); files in data/sources/mass-b-minor/.
+A complete CC0 full score of all 27 movements with the Latin words (kuwitt, musescore.com, via PDMX) agrees 97-100% per line
+with CCARH's Bach-Gesellschaft encoding; two more free witnesses (sangerforum CC0, Mutopia CC BY-SA) agree as closely. Before any
+build the MusicXML reader must skip invisible notes (750 placeholders) and apply a part's transposition (trumpets, horn).
+**Owner's rulings (29 Nov): Kyrie II first; rights option (a), kuwitt's CC0 file credited to kuwitt; the Latin words shown
+in the music box (as D347).** The main account takes the D-number when it builds. Later (29 Nov): **section name MASS IN B MINOR; the
+big choruses included** (every line; needs a test of more than eight voices first). **Listening page for the sound made (29 Nov): public/dev/mass-kyrie-sound/** (Kyrie II bars 1-16 on eight of the game's
+sounds, matched loudness; how it was made: data/sources/mass-b-minor/listening/). **Owner (29 Nov): A, SOLO VOICES, with the doubling instruments.**
+Round 2 on the same page: SOLO VOICES with the doubling instruments on BAROQUE BAND, ORCHESTRA & ORGAN or STRING CONSORT,
+softer or level (a mock-up: two renders mixed; the game cannot yet play two sounds in one piece, so the build needs that).
+**Owner (29 Nov): A1, SOLO VOICES with BAROQUE BAND doubling the voices, 6 dB under them.** Handed to the main account.
+## French Suite 5 (BWV 816): all seven dances in the developer view, DONE (D1085, D1086; not deployed)
+
+MORE tab, section FRENCH SUITE 5 (developer view only; nothing in the main game; the existing harpsichord, no new sound). Notes from verits99's CC0 file,
+each dance once through with the print's bar numbers; each half's repeat defined for the REPEAT button (which now takes several sections a piece).
+**Owner to try:** the dances on the thumbs (REPEAT (DEV) on to see the button in the first half); the tempi are my guesses (♩ 66, 84, 60, 100, 108, 56,
+132; the Gigue plays at 99 under the load cap). **Flags:** (1) the print's ornament signs are Mutopia's, which are sparse in the Courante (none), Gavotte
+(one) and Gigue (one), and not read from the print by eye; the file writes most ornaments out as notes (they sound as written), so only five signs are put
+on plain notes; (2) the second half of each dance (it ends where the piece ends) cannot be repeated yet: that needs the final slowing and a repeat of the
+last section (step R3 of the design); (3) no note was read against the print, only against Mutopia (SOURCE.md); (4) the Gavotte and Bourrée are 4/4 as the
+file has them (alla breve in print); (5) the middle voices that only fill in are not offered. **Next:** French Suite 6 and 3 are CC BY-SA on Mutopia (an owner
+question, D1078); the other suites follow the same import (`fs5` in more-bach.ts is the pattern); R3 for the second halves.
+
+## Tempo map: step 2 DONE behind a developer flag, off for players (D1083, D1084; not deployed)
+
+The clock now takes a tempo map by the print's bars; every timing window stays the same number of milliseconds wherever the music is
+(even across a change); click, drums, band, count-in, ornaments and REPEAT follow. Developer view: SETTINGS › TEMPO MAP (DEV); the
+test map is WTC I no. 2 (invented: slow at bar 3, easing back by bar 6). SLOW has a floor (my guess, two constants, for the owner's
+ear). **Resolved:** thumb-reach's REPEAT case failed only because its pauses outlasted the button's window (it closes a beat before the section ends); the pauses are shorter now and both sizes pass (the game was right). Bach's printed tempo words may show; none exists in the data yet. **Left:** first real piece with a map (needs the print's
+tempi and the owner's ear for the ratios), metre changes inside a piece, FAST's cap and difficulty per section, BAND TIME with a map.
+
+## REPEAT button: step 1 DONE behind a developer flag, off for players (D1081, D1082; not deployed)
+
+The proof passed in the real engine: the clock jumps back to a section's start once, with band, click, drums and the music box intact, and the second pass never counts toward the grade. The REPEAT key is built (innermost piston slot, printed repeat sign, appears in the second-last bar, lights, cancels, closes a beat before the end). Developer view: SETTINGS › REPEAT (DEV), test section WTC I no. 2 bars 2-5. Left for the next REPEAT steps (R1-R3 in the design): the repeat sign drawn at the section's end in the box and a smoother swap of the notes beyond it, first and second endings (forward jump), the final slowing for a repeatable last section, da capo written out, real sections for French Suite 5, takes recorder by pass, and the owner trying it on his thumbs. The owner should play it once (flag on) before the tempo-map work.
+
+## Keyboard suites in the developer game (owner's rulings 28 November 2026, D1078; research done, no build yet)
+
+Report: docs/research/KEYBOARD-SUITES.md. Owner: tempo changes inside a piece must be possible (no prohibition); first slice French
+Suite 5 (BWV 816); ornament signs from Mutopia by a cheap text route; no repeats in play, but a REPEAT thumb button in the last two
+bars (press = repeat, otherwise none); printed versions preferred; look harder for Partita sources. Open: bass lines, rhythm,
+how many suites, picture-worlds, rights (Partita 1 metadata oddity; CC BY-SA files only as a check).
+
+## Strings: dragging should glide, not swell: DONE (D1073, WTC 3.40)
+
+The owner approved the glissando timed by the thumb after the listening page (D1072); `MECH.slideGlide` "speed" is the default
+on STRING CONSORT, BAROQUE BAND and ORCHESTRA & ORGAN. Left open: whether the lute's long-leap glissando (D426) should follow.
+
+## PSYCH guitar: plain at the tap, effects by gesture (owner, 28 November 2026; APPROVED to prototype; no work yet)
+
+The owner: "the psych guitar seems too much at its basic sound. Things like delay and big effects ought to be such that you can
+add them by doing horizontal and vertical things, but not immediately on by simply tapping". Today the fuzz is baked into the
+recording (k2Fuzz, sample rockGuitar2). Sketch shown to the owner: tap = plain, slightly crunchy guitar; a long hold grows a
+delay/echo; sideways sway brings in fuzz in proportion, back-and-forth adds wah (bend/vibrato kept); slide = the glide, smeared by
+the echo if on; lift = effects fade with the note. Vertical on a held note stays the ornaments. Colour and sustain only, never
+level (D508). Sound change: prototype + A/B listening page before it ships.
+
+## Instrument gestures, by batches (agreed 24 November 2026; the owner is short of tokens)
+
+**A strong priority** (the owner, after playing 3.35: "having horizontal and vertical dynamics that can really let
+the player improvise on sound is something that should be a strong priority of us ... I'm rediscovering the game,
+and it rocks"). Batch 2's guitar hands (D1061-D1064, D1066) are live since WTC 3.37; the next is Batch 3 once the owner has
+played them.
+
+**Testing (WTC 3.38, D1069-D1070):** the developer view's SETTINGS › TEST SCENES. Measured: the hard pick is slight on every guitar
+(+0.9 to +2.2 dB in 2-5 kHz over the first 100 ms) and the pick's place nearly lost on the fuzz (+1.8 dB edge to edge, +5 on a
+clean guitar): a stronger flick, and a stronger place on the fuzz, would be sound changes (a listening page first) if the owner
+wants them.
+
+**Tilt, PARKED for research (D1071):** on the owner's phone lean and steer did nothing he could hear, and steering rotated the
+screen and stopped the game (the page must not rotate or pause on a steer; investigate the sensor reading on a real
+iPhone/Android before any retry). Off for every player since WTC 3.38; the developer view's TILT (PARKED) switch turns it on
+(the code kept: src/touch/tilt.ts, the bloom and stompboxes in chip.ts). Kept for a retry, the per-family table once approved:
+other guitars lean wah, steer neck/bridge pickup; flute lean rolling in/out, steer flattement; brass lean bell up/down, steer mute;
+strings lean bow contact point, steer no vibrato / mute; organ lean swell, steer flute / reed; harpsichord steer one manual /
+coupled; piano steer soft / sustain pedal; voices lean vowel, steer chest / head; synths lean mod wheel, steer glide off / chorus;
+GAME BOY steer pulse / wave channel.
+
+Batch 1 is done and live in WTC 3.35 (D1055-D1059: STRING CONSORT bowed by the held thumb, the Lab's OLD/NEW chooser, the
+developer view's NEW MECHANICS switch, MECH.bow); since WTC 3.36 the main game's default for STRING CONSORT (D1060, the owner approved after playing it).
+From now on new mechanics go in the developer view only (MECH flags), not the New Lab's free play.
+Batch 2 (D1061-D1064, D1066): every guitar's pick place, hard pick, bend (a quarter tone), hammer-on/pull-off, glide
+(`src/touch/guitar.ts`, `src/bench/guitaring.ts`, MECH.guitar), play.html's default for every player ("directly to main game, I
+believe you"); the developer view's GUITAR HANDS switch turns it off. Left open: a guitar slide over more than a fifth is a fresh
+pick, not a glide.
+The common frame per family: on one note (landing place, landing flick, held back-and-forth sway, held
+one-way push), between notes (tap with a gap, thumb-to-thumb join, set-and-release, slide); vertical shakes
+stay the ornaments. Horizontal responses continuous wherever possible (no classifier). Never adds notes.
+- **Batch 3** voices and winds; **4** brass, organ, harpsichord, piano; **5** synths and chips (designs to
+  draft per family in the frame above, the owner to approve each).
+- **Then: a USER'S MANUAL** with playable animations: the game and the music box shown, arrows drawn on or
+  around the notes in sync with the thumbs' vertical and horizontal movements, extending over time as the
+  sound does. Not started; after the mechanics are approved.
+- **Open from Batch 1:** low cello notes
+  swing about ±4 dB on headphones (fine on the phone model); PASSAGE bowing not driven live; BAROQUE BAND and
+  ORCHESTRA & ORGAN strings not bowed (no pp/ff layers).
+
+## Two-thumb test bench (`prototypes/bow-test2/`): sounds button (added 24 November 2026, not started)
+
+The owner: add a sounds button to the touch-area prototype that switches between instruments, and bring in
+some of the main game's good sounds and playing knowledge. Three instruments: one synth, one flute (the
+game's flute), one piano (the game's piano). Use what the main game has learnt about playing, so the
+prototype plays better. The prototype is throwaway (its own folder, not part of the game); the standing rule
+on sound changes (the owner listens first) applies if anything moves into the game.
+
+## Code audit, Phase 2 (quick wins done 24 November 2026; the rest not started)
+
+Report: docs/audits/CODE-AUDIT-PHASE1.md. Done and live (WTC 3.28-3.33; D1050-D1053): deploy of #496/#498; quick/full test tiers
+and hand-written JSON types (tsc needs no memory flag); the retired features deleted (MANUAL, TWO HANDS, unoffered readings,
+FILM, SYNTH_LAYERS_SOUND, five skins); index.html is a redirect and the counterpoint app is no longer published
+(`counterpoint.html`, developer only); lamejs and Glenn's film load when used; x.tmp.ts gone; DECISIONS.md split.
+The play page's first download went from 1.67 to 1.41 MB compressed, the whole site's code from 10.6 to about 5.3 MB.
+Also done (WTC 3.34, D1054): `pieces.json` split into stubs plus one chunk of notes per piece (play page first download 1.41 → 0.93 MB compressed).
+Still open, by payoff: split the giant files (stage-bg, sound, chip, BenchApp); frame rate on a real
+phone; rename bench to game; Prettier and ESLint; `public/scans` (3 MB) deleted (D1075; the old app's only);
+`public/sheet` (11 MB) deleted with the SHEET display modes (D1077, WTC 3.41). Owner to do: run `tools/delete-merged-branches.sh` (see docs/audits/MERGED-BRANCHES.md); set GitHub's default
+branch to the dev branch.
 
 ## Paused on 23 November 2026 (the owner: "I don't want to spend any tokens right now on these things, so add them to backlog")
 
@@ -30,12 +153,16 @@ All worker sessions were stopped at the owner's request; resume only when the ow
   sound with the print's exact pitches and times: brass lip trill, GAME BOY pitch-command trill, SWITCHED-ON legato
   trill, guitar softer re-strike (hammer-on). Then winds and voices; strings' one-bow trill later; organ tremulant
   and brass lip vibrato onto sway. The owner: "Instrument shakes are good, I like them."
+  **Status (28 Nov):** the four are built behind `SHAKE_PROTO` (off), D1074; listening page `public/dev/shake-slur/` (A today,
+  B slurred, per instrument) waits for the owner's ear. Nothing flips until he has listened.
+  **Status (28 Nov, later):** the rest is built behind the same switch, D1076: winds (oboe, flute, bassoon), sung voices (SOLO VOICES,
+  VOCAL SYNTH), the strings' one-bow trill, and, onto the sway, PIPE ORGAN's tremulant and BACH BRASS's lip vibrato (instead of
+  today's swell). Listening page `public/dev/shake-slur2/` (six trills, two sways; A today, B proposed). Nothing skipped. Waits
+  for the owner's ear; defaults stay off.
 - **Crab canon morph, option A ("the turn"), APPROVED.** The Canons prototype on `claude/crab-proto` (D977,
   `play.html?fm=crab`): each forward segment appears as a contour over its landing and turns back to front as it
   drops, colour in step. The owner: "I like the crab canon suggestion, build A."
-- **Retiring FLUTE & HARP and ZELENKA (D1037), PR #499, open and unmerged.** It conflicts with dev (#496, #498):
-  `data/touch/colour-plans.json` (regenerate with its tool) and `test/d805-berlin-school.test.ts`; explain the test
-  count (1849 against 1864). II/23: BERLIN SCHOOL unless the owner prefers VOCAL SYNTH (clip on the retirement page).
+- **Retiring FLUTE & HARP and ZELENKA: DROPPED (D1067).** Both stay; PR #499 closed. A player loves ZELENKA TRIO and BACH BRASS.
 - **Prelude II/1's plucked bass line on a sustaining instrument:** an A/B the owner wants to hear ("Maybe yes. Try it out."). Not started.
 - **Strings.** Synthesized strings REJECTED ("I hate the synthesized strings, they're pointless"); STRING CONSORT
   stays as it is. BAROQUE BAND keeps its old violin and cello with the new oboe; the sampled strings still need a

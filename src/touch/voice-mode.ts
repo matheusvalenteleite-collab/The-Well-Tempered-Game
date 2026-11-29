@@ -77,8 +77,8 @@ export interface OtherNote {
   voice: number;
   /** D363: a band-only voice's note (TouchFugue.bandVoices), `voice` its parent's: the band's whoever plays the parent. */
   band?: true;
-  /** D862, TWO HANDS: a written note of a played hand the game plays for the player (a chord's other notes, a quick note between): drawn faint. */
-  aid?: true;
+  /** D1088: a doubling instrument's note (BandVoice.as): its seat in the piece's line-up, its gain; `pan` where several are merged into one (proto-game.ts mergeDoublings). */
+  as?: { seat: number; gain: number; pan?: number };
 }
 
 /**
@@ -92,7 +92,7 @@ export function accompaniment(f: TouchFugue, from: number, played: number): Othe
     if (v === played) return;
     for (const [on, dur, midi, step] of notes) if (on >= from) out.push({ on, dur, midi, step, voice: v });
   });
-  for (const b of f.bandVoices ?? []) for (const [on, dur, midi, step] of b.notes) if (on >= from) out.push({ on, dur, midi, step, voice: b.of, band: true });
+  for (const b of f.bandVoices ?? []) for (const [on, dur, midi, step] of b.notes) if (on >= from) out.push({ on, dur, midi, step, voice: b.of, band: true, ...(b.as ? { as: b.as } : {}) });
   return out.sort((a, b) => a.on - b.on);
 }
 

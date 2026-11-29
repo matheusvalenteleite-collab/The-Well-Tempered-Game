@@ -92,8 +92,9 @@ test("D347: no words on the instruments; only the sung pieces have any", () => {
   const sung = (id: string) => fugueById(id).voices.map((_, v) => !!lyricsOf(fugueById(id), v));
   assert.deepEqual(sung("bwv54-1"), [false, false, false, false, true, false], "violins, violas, alto, continuo");
   assert.deepEqual(sung("bwv54-3"), [false, false, true, false], "violins, violas, alto, continuo");
+  // D1090: and the Mass in B minor's Kyrie II (the four singers; the continuo none); D1092: Gratias and Dona nobis pacem (the four singers, the five other lines none).
   for (const f of [...MORE_BACH, ...PIECES, ...TUTORIAL_PIECES]) {
-    if (["bwv228-1", "bwv228-2", "bwv54-1", "bwv54-3"].includes(f.id)) assert.equal(f.lyrics?.length, f.voices.length, f.id);
+    if (["bwv228-1", "bwv228-2", "bwv54-1", "bwv54-3", "bwv232-03", "bwv232-07", "bwv232-27"].includes(f.id)) assert.equal(f.lyrics?.length, f.voices.length, f.id);
     else assert.equal(f.lyrics, undefined, f.id);
   }
 });

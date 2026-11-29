@@ -12,9 +12,14 @@ import { hz } from "./tuning.ts";
 import { consortNote, consortStop, hasConsortStops } from "./consort-stops.ts";
 import { heldChange, isPedal, liveRegistration, onLiveRegistration, organPatchOf, registeredNote, terraceStops, LUTE_LP, type Registered, type Registration } from "./registration.ts";
 import { bandRegistration, coloured, type Colour } from "./colour.ts";
+import { BOW_ATTACK, bowChangeShape, layerMix } from "./bow.ts";
+import { BLOOM, FUZZ_GUITAR, HARD_PICK, LEFT_HAND, PICK, STOMP, bloomOf, fuzzCurve, isGuitarSample, pickLanding, pickTone, type GuitarCmd, type GuitarPlay } from "./guitar.ts";
+import { LIP_VIB, TREMULANT_SWAY, lipVib, swayHold, tremulantAt } from "./shake-voice.ts";
+/** D1076: the tremulant stage Chip.touchTremulant makes: the chain's end, its LFO, the two depth gains. */
+type TremulantParts = { out: AudioNode; lfo: OscillatorNode; amp: GainNode; pitch: GainNode };
 import { BRIGHT_SPAN, breathGain, breathTone, breathVib, bowGain, bowTone, dutyGain, dutyWaveAt, fingerVib, type Duty, GUITAR_VIB, brassEdgeDb, brassMix, brassOf, BRASS_EDGE, BRASS_NEUTRAL, swellBrass, swellGain, formantAt, holdMode, landing, touchLevelDb, messaGain, pulseRms, pulseWave, touchKind, tremRate, vibDepth, wahAt, widthOf, BLOOM_CENTS, BLOOM_DEFAULT, BLOOM_MOVE, BLOOM_STILL, LUTE_TAU, TOUCH_NEUTRAL, TOUCH_TAU, VOWEL_CLOSED, WAH_Q, type HoldMode } from "./touch-expr.ts";
-import { deskSeatFor, BACKING_HIGHPASS_HZ, chipMeter, BACKING_LEVEL, backingOn, bowEntry, chipVolume, dutyStep, DUTY_UP_DB, expressiveAll, registerAll, STEPPED_SOUNDS, swellToneDb, toneAll, toneLevelDb, TONE_DB_SPAN, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, giveWayFall, type GiveWay, CONSONANTS, PATCHES, grooveHits, grooveNow, harmonicsOf, type FxKind, isShaped, preset, patchFor, placeFor, sampledNow, pieceLayoutNow, pieceLevel, pieceLineUp, setPieceLayout, SHAPES, VOWELS, type Drum, type Kit, type Patch, type ShapedWave, type Wave } from "./sound.ts";
-import { type Plan, type PlanSlim, holdOff, setZones, BOSSA_KIT_FILES, BOSSA_KIT_MIDIS, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_MIDIS, BRUSH_SET, LATIN_FILES, LATIN_SET, latinMidis, ROCK_KIT_MIDIS, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, KIT_VOICES, kitMidi, TIMP_MIDIS, TIMP_SET, fileOf, type KitSet, chainOf, folderOf, loaded, loadedMidis, loadOne, nearestSample, noteInfo, sustainLoop, planFor, rateFor, SAMPLED, setFor, setUnreachable, speakFrom, MAX_SHIFT_ANY, type Loaded, type SampledInstrument, loadPlanStaged } from "./sampled.ts";
+import { deskSeatFor, BACKING_HIGHPASS_HZ, chipMeter, BACKING_LEVEL, backingOn, bowEntry, chipVolume, dutyStep, DUTY_UP_DB, expressiveAll, registerAll, STEPPED_SOUNDS, swellToneDb, toneAll, toneLevelDb, TONE_DB_SPAN, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, giveWayFall, type GiveWay, CONSONANTS, PATCHES, grooveHits, grooveNow, harmonicsOf, type FxKind, isShaped, preset, patchFor, placeFor, sampledNow, samplePitchesNow, seatPitchesOf, pieceLayoutNow, pieceLevel, pieceLineUp, setPieceLayout, SHAPES, VOWELS, type Drum, type Kit, type Patch, type ShapedWave, type Wave } from "./sound.ts";
+import { type Plan, type PlanSlim, BOW_LAYER_GAIN, bowSetsOf, holdOff, setZones, BOSSA_KIT_FILES, BOSSA_KIT_MIDIS, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_MIDIS, BRUSH_SET, LATIN_FILES, LATIN_SET, latinMidis, ROCK_KIT_MIDIS, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, KIT_VOICES, kitMidi, TIMP_MIDIS, TIMP_SET, fileOf, type KitSet, chainOf, folderOf, loaded, loadedMidis, loadOne, nearestSample, noteInfo, sustainLoop, planFor, rateFor, SAMPLED, setFor, setUnreachable, speakFrom, MAX_SHIFT_ANY, type Loaded, type SampledInstrument, loadPlanStaged } from "./sampled.ts";
 import { SmoothClock } from "./headphones.ts";
 import { hasRoom, liveRoom, roomReverb, ROOMS, type RoomId } from "./room.ts";
 import { brushBeat, type BrushSweep, type Fill } from "./jazz-drums.ts";
@@ -856,7 +861,7 @@ export class Bag {
 }
 
 /** D210: a note not yet ended: when it began, whether it is the player's, whether it was let go to make room. */
-type Live = { at: number; until: number; lead: boolean; stolen: boolean; sd: Sounding; w: number };
+type Live = { at: number; until: number; lead: boolean; stolen: boolean; sd: Sounding; w: number; spare?: true };
 
 export interface Voicing {
   timbre: Timbre;
@@ -892,6 +897,13 @@ export interface Play {
    * as the player's two-thumb join), not D358's soft stroke.
    */
   bowChange?: boolean;
+  /**
+   * D1055 (MECH.bow, THE NEW LAB): the player's held bowed note is bowed (src/touch/bow.ts): its colour (the pp, mf and ff
+   * recordings, SampledInstrument.bowLayers) and its bow changes follow the thumb (Sounding.bow); the number the colour it starts
+   * at (0 today's; a join that carries the bow on, the bow's). Unset: not bowed, every note as before. D1016's contact point is not
+   * applied to a bowed note (the bow replaces it).
+   */
+  bow?: number;
   /** D429: the band's bowed note giving way, at the next note's onset (its end less `tie`), as a bow change or a slur (giveWay). */
   give?: GiveWay;
   /**
@@ -908,6 +920,8 @@ export interface Play {
   tie?: number;
   /** D302: joined from this pitch (MIDI): a singing voice glides from it (VOCAL SYNTH; the rest ignore it). */
   from?: number;
+  /** D1072: a recorded note entering `cents` off its pitch and gliding to it (an exponential approach, time constant `tau` s): a bowed string's slide into the note. */
+  glideIn?: { cents: number; tau: number };
   /** D302: the last note before a rest (a phrase's end): a singing voice falls off it (VOCAL SYNTH). */
   final?: boolean;
   /**
@@ -926,6 +940,8 @@ export interface Play {
   accent?: number;
   /** D179: the player's own voice: it never dies away quickly, stands a little forward, has a touch of chorus and vibrato. */
   lead?: boolean;
+  /** D1088: a doubling instrument's note (BandVoice.as): at the cap let go before any other (its voice sounds the same note). */
+  spare?: boolean;
   /**
    * D720, MY FUGUE: a take of the player's played back as one voice of several: its sound the lead's as it was
    * recorded, but routed as the band's (not the player's own bus, whose lift and balance are the live voice's).
@@ -1032,6 +1048,14 @@ export interface Play {
    * (Play.vel: touch-expr.ts brassOf). Only an instrument with two layers (SampledInstrument.blend) hears it.
    */
   brass?: number;
+  /**
+   * D1061-D1065 (MECH.guitar, MECH.tilt; set by the game's touchNote, guitaring.ts): the player's guitar note played by the
+   * guitarist's hands (guitar.ts): the landing the pick's place (Play.pick), the sideways push a bend (Sounding.bend), a hard pick
+   * (Sounding.guitar), a join's hammer-on or pull-off (`lh`), PSYCH's stompbox and the amp's feedback. Unset: as before (D1014).
+   */
+  guitar?: GuitarPlay;
+  /** D1061: the pick's place (0 near the neck, the soft edge .. 1 near the bridge, the strong edge), from the landing (landed). */
+  pick?: number;
 }
 
 /** D252, D322: notes sounding as one (the coupling's octave, the pedal's 16'): the second `shift` semitones from the first. */
@@ -1040,11 +1064,13 @@ function together([main, twin]: [Sounding, Sounding], shift = -12): Sounding {
   return {
     stop: (t, how) => both.forEach((x) => x.stop(t, how)),
     bend: (cents) => both.forEach((x) => x.bend(cents)),
-    glide: (m, tau) => (main.glide?.(m, tau), twin.glide?.(m + shift, tau)),
+    glide: (m, tau, at) => (main.glide?.(m, tau, at), twin.glide?.(m + shift, tau, at)),
     muffle: () => both.forEach((x) => x.muffle?.()),
     dyn: (l) => both.forEach((x) => x.dyn?.(l)),
     shape: (x) => both.forEach((y) => y.shape?.(x)),
     trim: (l, at, until) => both.forEach((x) => x.trim?.(l, at, until)),
+    bow: (c) => both.forEach((x) => x.bow?.(c)),
+    guitar: (c) => both.forEach((x) => x.guitar?.(c)),
   };
 }
 
@@ -1054,11 +1080,13 @@ function togetherAll(list: [Sounding, number][]): Sounding {
   return {
     stop: (t, how) => all.forEach((x, i) => (i === 0 ? x.stop(t, how) : x.stop(t))),
     bend: (cents) => all.forEach((x) => x.bend(cents)),
-    glide: (m, tau) => list.forEach(([x, sh]) => x.glide?.(m + sh, tau)),
+    glide: (m, tau, at) => list.forEach(([x, sh]) => x.glide?.(m + sh, tau, at)),
     muffle: () => all.forEach((x) => x.muffle?.()),
     dyn: (l) => all.forEach((x) => x.dyn?.(l)),
     shape: (x) => all[0].shape?.(x),
     trim: (l, at, until) => all.forEach((x) => x.trim?.(l, at, until)),
+    bow: (c) => all[0].bow?.(c),
+    guitar: (c) => all[0].guitar?.(c),
   };
 }
 /** D504: the harpsichord's octave below on a strong beat, against its unison (a left hand's lower note, a little lighter). */
@@ -1106,7 +1134,7 @@ export interface Sounding {
   /** Bend the note by some cents (the thumb's sideways wobble). */
   bend: (cents: number) => void;
   /** Glide to another pitch without a new attack (a held thumb slid on: glissando). D376: `tau`, the glide's time constant (s; the slide's own, glenn.ts slideGlideTau), else the sound's. */
-  glide?: (midi: number, tau?: number) => void;
+  glide?: (midi: number, tau?: number, at?: number) => void;
   /** Darken and soften it (a wrong gesture: Bach's note, but muffled). */
   muffle?: () => void;
   /** D179: the note's dynamic now (1 as struck), changed smoothly while it sounds (a swell, a diminuendo). */
@@ -1115,7 +1143,13 @@ export interface Sounding {
   shape?: (s: number) => void;
   /** D335 (the lab's DYNAMICS, the recorded instruments): the note's level set to `level` (a factor, 1 as struck) by a linear ramp from `at` to `until` (s, the audio clock): a strike read after the onset. */
   trim?: (level: number, at: number, until: number) => void;
+  /** D1055: a bowed note's answer to its bow (Play.bow; src/touch/bow.ts): its colour, a bow change, the bite, the spiccato's end. */
+  bow?: (cmd: BowCmd) => void;
+  /** D1061, D1065: a guitar note's answer to the hands and the amp (Play.guitar): the hard pick, the lean's feedback. */
+  guitar?: (cmd: GuitarCmd) => void;
 }
+/** D1055: what the bow asks of a bowed note (chip.ts sampledNote). */
+export type BowCmd = { kind: "colour"; c: number } | { kind: "change"; aud: number } | { kind: "bite" } | { kind: "spicc" };
 
 /** The part of an AudioParam rampTrim uses (a test's fake has it too). */
 export interface TrimParam {
@@ -1156,14 +1190,15 @@ export function soundPlans(pitches: number[], lead: number[], style: string | nu
   const off = sl?.oneLayer ? new Set(now.flatMap((id) => layers(SAMPLED[id])).filter((set) => !sl.keep?.includes(set))) : new Set<string>();
   for (const id of Object.keys(SAMPLED) as (keyof typeof SAMPLED)[]) {
     const inst = SAMPLED[id];
-    for (const set of [inst.set, ...layers(inst), inst.above?.set, inst.low, ...(inst.zones ?? []).map((z) => z.set)].filter((s): s is string => !!s)) setZones(set, sl?.stride && now.includes(id) ? (sl.strides?.[set] ?? sl.stride) : null);
+    for (const set of [inst.set, ...layers(inst), ...bowSetsOf(inst), inst.above?.set, inst.low, ...(inst.zones ?? []).map((z) => z.set)].filter((s): s is string => !!s)) setZones(set, sl?.stride && now.includes(id) ? (sl.strides?.[set] ?? sl.stride) : null);
   }
   holdOff(off);
   const used = now.map((id) => {
     const inst = SAMPLED[id];
     const s = slimOf(inst);
     // (A slimmed band plans no octave doubles of the player's line: ORGANO PLENO's, D181, is the organ's alone.)
-    return planFor(inst, pitches, sl ? [] : lead)
+    // D1088: in a line-up with doubling seats, the instrument's own seats' pitches alone (sound.ts samplePitchesNow).
+    return planFor(inst, samplePitchesNow(id) ?? pitches, sl ? [] : lead)
       .filter((e) => !off.has(e.set))
       .map((e) => (s ? { ...e, slim: s } : e));
   });
@@ -1173,11 +1208,13 @@ export function soundPlans(pitches: number[], lead: number[], style: string | nu
     ...used,
     // (A layer held off is let go too: the original's soft grand, say, still held from the sound before.)
     ...[...off].filter((set) => !wanted.has(set)).map((set) => [{ set, notes: [] }]),
+    // D1056: the bow's layers of an instrument that plays, let go when bowing is not wanted (or this instrument plays no notes there).
+    ...[...new Set(now.flatMap((id) => bowSetsOf(SAMPLED[id])))].filter((set) => !wanted.has(set)).map((set) => [{ set, notes: [] }]),
     ...(Object.keys(SAMPLED) as (keyof typeof SAMPLED)[])
       .filter((id) => !now.includes(id))
       .map((id) => {
         const inst = SAMPLED[id];
-        return [inst.set, inst.soft?.set, inst.hard?.set, inst.short?.set, inst.blend?.set, inst.release, inst.low, inst.above?.set, ...(inst.zones ?? []).map((z) => z.set)].filter((s): s is string => !!s && !wanted.has(s)).map((set) => ({ set, notes: [] }));
+        return [inst.set, inst.soft?.set, inst.hard?.set, inst.short?.set, inst.blend?.set, ...bowSetsOf(inst), inst.release, inst.low, inst.above?.set, ...(inst.zones ?? []).map((z) => z.set)].filter((s): s is string => !!s && !wanted.has(s)).map((set) => ({ set, notes: [] }));
       }),
   ];
   // D503: JAZZ QUARTET's brush kit (all of it: 19 short files), let go under any other sound.
@@ -1219,6 +1256,8 @@ export interface Opening {
   piece?: string;
   count: number;
   notes: readonly (readonly [voice: number, midi: number])[];
+  /** D1088: each seat's pitches where the piece has doubling seats (sound.ts seatPitchesOf), for its line-up's plans. */
+  seats?: readonly (readonly number[])[];
 }
 export function openingOf(f: TouchFugue, bars = 2): Opening {
   const start = Math.min(...f.voices.flat().map((n) => n[0]));
@@ -1228,7 +1267,8 @@ export function openingOf(f: TouchFugue, bars = 2): Opening {
   f.voices.forEach((vs, v) => {
     for (const n of vs) if (n[0] < until && !notes.some(([w, m]) => w === v && m === n[2])) notes.push([v, n[2]]);
   });
-  return { piece: f.id, count: f.voices.length, notes };
+  const seats = seatPitchesOf(f);
+  return { piece: f.id, count: f.voices.length, notes, ...(seats ? { seats } : {}) };
 }
 
 
@@ -1296,6 +1336,8 @@ export class Chip {
   }
   /** D210: how many notes were let go early to keep within the cap (for the measurements); D211: how many failed to start. */
   stolen = 0;
+  /** D1088: of those, notes that were not a doubling instrument's (Play.spare). */
+  stolenOwn = 0;
   failed = 0;
 
   /** D722: `offline`, a render's context (RECORD YOUR FUGUE's MP3): the chip plays into it, faster than real time. */
@@ -1582,11 +1624,12 @@ export class Chip {
     return {
       stop: (t, how) => ((h.done = true), h.sd.stop(t, how)),
       bend: (c) => ((h.bend = c), h.sd.bend(c)),
-      glide: sd.glide && ((m, tau) => ((h.midi = m), h.sd.glide?.(m, tau))),
+      glide: sd.glide && ((m, tau, at) => ((h.midi = m), h.sd.glide?.(m, tau, at))),
       muffle: () => ((h.muffled = true), h.sd.muffle?.()),
       dyn: (l) => ((h.dyn = l), h.sd.dyn?.(l)),
       shape: (s) => ((h.shape = s), h.sd.shape?.(s)),
       trim: (l, a, u) => h.sd.trim?.(l, a, u),
+      bow: (c) => h.sd.bow?.(c),
     };
   }
 
@@ -1782,12 +1825,14 @@ export class Chip {
     if (!kind) return [{ ...p, hold: "none" }, v];
     const pt = v.patch ?? null;
     const pulse = !pt && v.timbre !== "triangle";
-    const l0 = landing(kind, p.touch ?? TOUCH_NEUTRAL, midi, pt, pulse, { lineDb: p.lineDb, accentDb: p.accentDb, ...(p.hairpin ? { hairpin: true } : {}) });
+    // D1061 (Play.guitar): a guitar's landing the pick's place (guitar.ts pickLanding), its sideways hold the bend (D1062, Sounding.bend).
+    const gtr = !!p.guitar && isGuitarSample(pt?.sample);
+    const l0 = gtr ? pickLanding(p.touch ?? TOUCH_NEUTRAL, { lineDb: p.lineDb, accentDb: p.accentDb }) : landing(kind, p.touch ?? TOUCH_NEUTRAL, midi, pt, pulse, { lineDb: p.lineDb, accentDb: p.accentDb, ...(p.hairpin ? { hairpin: true } : {}) });
     // D349: the pedal has no echo manual (an organist's feet stay on the one pedalboard); D511: the swell box's brightness it has.
     const l = kind === "organ" && isPedal(pt) ? (l0.tone ? { tone: l0.tone } : {}) : l0;
     const inst = pt?.sample ? SAMPLED[pt.sample] : null;
     const plucked = inst ? inst.plucked : pt ? pt.amp.s === 0 : false;
-    const q: Play = { ...p, hold: holdMode(kind, pt, plucked, preset().id) };
+    const q: Play = { ...p, hold: gtr ? "bend" : swayHold(kind, holdMode(kind, pt, plucked, preset().id)) };
     if (l.level !== undefined) q.level = (p.level ?? 1) * l.level;
     // D511: the landing's level on every offered sound (TOUCH_LEVEL_DB), from where the thumb landed (`own`: not moved by the reading's tone).
     const tl = touchLevelDb(preset().id, own ?? TOUCH_NEUTRAL);
@@ -1799,7 +1844,7 @@ export class Chip {
     if (l.bright !== undefined) q.bright = l.bright;
     // D385: the piano's colour by the level struck (the line's and the zone's), when the note has none of its own.
     if (l.vel !== undefined && p.vel === undefined) q.vel = l.vel + 20 * Math.log10(Math.max(1e-3, p.level ?? 1));
-    for (const k of ["layer", "lp", "lute", "pw", "pwContinuous", "fmScale", "strike", "open", "echo", "soft", "brass"] as const) if (l[k] !== undefined) (q as Record<string, unknown>)[k] = l[k];
+    for (const k of ["layer", "lp", "lute", "pw", "pwContinuous", "fmScale", "strike", "open", "echo", "soft", "brass", "pick"] as const) if (l[k] !== undefined) (q as Record<string, unknown>)[k] = l[k];
     // The classic chip: the pulse of that width (its level by the chip's own table: voiceNote).
     if (pulse && l.pw !== undefined) v = { ...v, timbre: pulseWave(l.pw) };
     return [q, v];
@@ -1856,6 +1901,123 @@ export class Chip {
     return out;
   }
 
+  /** D1065: the feedback's tone: harmonic-rich (partials at 1/n^1.4), built once. */
+  private fbWave: PeriodicWave | null = null;
+  private feedbackWave(): PeriodicWave {
+    if (this.fbWave) return this.fbWave;
+    const n = 14;
+    const real = new Float32Array(n);
+    const imag = new Float32Array(n);
+    for (let k = 1; k < n; k++) imag[k] = 1 / k ** 1.4;
+    return (this.fbWave = this.ctx.createPeriodicWave(real, imag));
+  }
+  /** D1065: the fuzz's and the boost's curves, built once. */
+  private curves = new Map<string, Float32Array<ArrayBuffer>>();
+  private curveOf(drive: number, bias: number): Float32Array<ArrayBuffer> {
+    const k = `${drive}:${bias}`;
+    let c = this.curves.get(k);
+    if (!c) this.curves.set(k, (c = fuzzCurve(drive, bias)));
+    return c;
+  }
+  /**
+   * D1061-D1065, a guitar note's own stage (Play.guitar; guitar.ts): `fbIn` where the amp's feedback joins the string; the pick's
+   * place (a high shelf, the bridge's twang, the neck's warmth: pickTone; the middle no change); the snap (a high shelf at 0 dB,
+   * raised by a hard pick, Sounding.guitar, and a pull-off's own); `acc` the hard pick's little accent; PSYCH's stompbox
+   * (Play.guitar.stomp: the vibe's four swept phase stages, the fuzz's clip, on the fuzz guitar the treble boost), each levelled.
+   */
+  private guitarStage(src: AudioNode, p: Play, pt: Patch, t: number, bag: Bag): { out: AudioNode; fbIn: GainNode; snap: BiquadFilterNode; acc: GainNode; oscs: AudioScheduledSourceNode[] } {
+    const ctx = this.ctx;
+    const oscs: AudioScheduledSourceNode[] = [];
+    const fbIn = bag.add(ctx.createGain());
+    src.connect(fbIn);
+    let out: AudioNode = fbIn;
+    const biq = (type: BiquadFilterType, hz: number, db: number, q = 0.7071) => {
+      const f = bag.add(ctx.createBiquadFilter());
+      f.type = type;
+      f.frequency.value = hz;
+      f.gain.value = db;
+      f.Q.value = q;
+      out = out.connect(f);
+      return f;
+    };
+    if (p.pick !== undefined) {
+      const tn = pickTone(p.pick);
+      if (tn.shelf) biq("highshelf", PICK.shelfHz, tn.shelf);
+      if (tn.twang) biq("peaking", PICK.twangHz, tn.twang, PICK.twangQ);
+      if (tn.warm) biq("peaking", PICK.warmHz, tn.warm, PICK.warmQ);
+    }
+    const snap = biq("highshelf", HARD_PICK.snapHz, 0);
+    if (p.guitar?.lh === "pull") {
+      // D1063: the pull-off's small snap (the finger plucking the string as it leaves it).
+      snap.gain.setValueAtTime(LEFT_HAND.pull.snapDb, t);
+      snap.gain.setTargetAtTime(0, t + 0.004, LEFT_HAND.pull.snapTau);
+    }
+    const acc = bag.add(ctx.createGain());
+    out = out.connect(acc);
+    const st = p.guitar?.stomp;
+    if (st === "fuzz" && pt.sample === FUZZ_GUITAR) {
+      // D1065: on the fuzz guitar the treble boost into its fuzz: more bite and drive, levelled.
+      const b = STOMP.boost;
+      biq("highshelf", b.shelfHz, b.shelfDb);
+      const pre = bag.add(ctx.createGain());
+      pre.gain.value = b.drive;
+      const ws = bag.add(ctx.createWaveShaper());
+      ws.curve = this.curveOf(1.5, 0);
+      ws.oversample = "2x";
+      const post = bag.add(ctx.createGain());
+      post.gain.value = 10 ** (b.trimDb / 20);
+      out = out.connect(pre).connect(ws).connect(post);
+    } else if (st === "fuzz") {
+      // D1065: the Fuzz Face: a germanium clip, asymmetric, its top rolled off, levelled.
+      const z = STOMP.fuzz;
+      const ws = bag.add(ctx.createWaveShaper());
+      ws.curve = this.curveOf(z.drive, z.bias);
+      ws.oversample = "2x";
+      out = out.connect(ws);
+      biq("lowpass", z.lp, 0);
+      const post = bag.add(ctx.createGain());
+      post.gain.value = 10 ** (z.trimDb / 20);
+      out = out.connect(post);
+    } else if (st === "vibe") {
+      // D1065: the Uni-Vibe: four phase stages swept together by one slow LFO (on the clock's phase: one pedal for every note), mixed
+      // with the dry string; the level throbbing a little with it.
+      const vb = STOMP.vibe;
+      const lfo = bag.src(ctx.createOscillator());
+      lfo.frequency.value = vb.rate;
+      oscs.push(lfo);
+      const dry = bag.add(ctx.createGain());
+      dry.gain.value = 1 - vb.wet;
+      const wet = bag.add(ctx.createGain());
+      wet.gain.value = vb.wet;
+      out.connect(dry);
+      let w: AudioNode = out;
+      for (const hz of vb.stages) {
+        const ap = bag.add(ctx.createBiquadFilter());
+        ap.type = "allpass";
+        ap.frequency.value = hz;
+        ap.Q.value = 0.5;
+        const d = bag.add(ctx.createGain());
+        d.gain.value = hz * vb.depth;
+        lfo.connect(d).connect(ap.frequency);
+        w = w.connect(ap);
+      }
+      w.connect(wet);
+      const sum = bag.add(ctx.createGain());
+      dry.connect(sum);
+      wet.connect(sum);
+      const throb = bag.add(ctx.createGain());
+      const th = (1 - 10 ** (-vb.throbDb / 20)) / 2;
+      throb.gain.value = (1 - th) * 10 ** (vb.trimDb / 20);
+      const td = bag.add(ctx.createGain());
+      td.gain.value = th * 10 ** (vb.trimDb / 20);
+      lfo.connect(td).connect(throb.gain);
+      out = sum.connect(throb);
+      const period = 1 / vb.rate;
+      lfo.start(Math.max(ctx.currentTime, t - (t - Math.floor(t / period) * period)));
+    }
+    return { out, fbIn, snap, acc, oscs };
+  }
+
   /** D311: the player's note's expression stage: the landing's lowpass, and for holding a swell (messa di voce) or a wah's peak (at rest, none). */
   private touchStage(src: AudioNode, p: Play, f0: number, bag: Bag): { out: AudioNode; messa?: GainNode; wah?: { node: BiquadFilterNode; f0: number }; breath?: { gain: GainNode; shelf: BiquadFilterNode }; bowed?: boolean } {
     const ctx = this.ctx;
@@ -1886,7 +2048,8 @@ export class Chip {
     // D504: a wind's swell (touch-expr.ts "breath"): the level and, with it, the brightness (a high shelf).
     let breath: { gain: GainNode; shelf: BiquadFilterNode } | undefined;
     // D1016: the bow's contact point (touch-expr.ts "bow") on the breath's two nodes, its own ranges (touchShape).
-    if (p.hold === "breath" || p.hold === "bow") {
+    // D1055: a bowed note (Play.bow) has its bow instead (Sounding.bow): no contact point.
+    if (p.hold === "breath" || (p.hold === "bow" && p.bow === undefined)) {
       const gain = bag.add(ctx.createGain());
       gain.gain.value = 1;
       const shelf = bag.add(ctx.createBiquadFilter());
@@ -1896,7 +2059,7 @@ export class Chip {
       out = out.connect(gain).connect(shelf);
       breath = { gain, shelf };
     }
-    return { out, messa, wah, breath, ...(p.hold === "bow" ? { bowed: true } : {}) };
+    return { out, messa, wah, breath, ...(p.hold === "bow" && breath ? { bowed: true } : {}) };
   }
 
   /** D311: the player's vibrato (in place of the voice's own): `base` cents after `delay`, its depth then the thumb's (vibDepth). */
@@ -1917,8 +2080,28 @@ export class Chip {
     return depth;
   }
 
+  /**
+   * D1076: the organ's tremulant under the thumb's sway (shake-voice.ts "tremulant"): an LFO at the tremulant's rate shaking the
+   * level about its own (the gain's mean stays 1) and the pitch a little, both at depth 0 until the thumb sways (touchShape).
+   * Returns the chain's new end and the two depth gains; the LFO is for `lfos` (stopped with the note).
+   */
+  private touchTremulant(src: AudioNode, t: number, bag: Bag): TremulantParts {
+    const lfo = bag.src(this.ctx.createOscillator());
+    lfo.frequency.value = TREMULANT_SWAY.rate;
+    const amp = bag.add(this.ctx.createGain());
+    const tg = bag.add(this.ctx.createGain());
+    const pitch = bag.add(this.ctx.createGain());
+    amp.gain.value = 0;
+    tg.gain.value = 1;
+    pitch.gain.value = 0;
+    lfo.connect(amp).connect(tg.gain);
+    lfo.connect(pitch);
+    lfo.start(t);
+    return { out: src.connect(tg), lfo, amp, pitch };
+  }
+
   /** D311: a held note's answer to the thumb's sideways move (Sounding.shape), from the parts it has. */
-  private touchShape(parts: { messa?: GainNode; wah?: { node: BiquadFilterNode; f0: number }; vib?: { depth: GainNode; base: number; finger?: boolean }; trem?: { lfo: OscillatorNode; rate: number }; breath?: { gain: GainNode; shelf: BiquadFilterNode }; bowed?: boolean; breathVib?: GainNode; swell?: boolean; blend?: { forte: GainNode; piano: GainNode; b0: number } }, live: () => boolean): (s: number) => void {
+  private touchShape(parts: { messa?: GainNode; wah?: { node: BiquadFilterNode; f0: number }; vib?: { depth: GainNode; base: number; finger?: boolean; lip?: boolean }; tremulant?: { amp: GainNode; pitch: GainNode }; trem?: { lfo: OscillatorNode; rate: number }; breath?: { gain: GainNode; shelf: BiquadFilterNode }; bowed?: boolean; breathVib?: GainNode; swell?: boolean; blend?: { forte: GainNode; piano: GainNode; b0: number } }, live: () => boolean): (s: number) => void {
     const ctx = this.ctx;
     return (s: number) => {
       if (!live()) return;
@@ -1940,7 +2123,13 @@ export class Chip {
         parts.wah.node.frequency.setTargetAtTime(w.hz, now, TOUCH_TAU);
         parts.wah.node.gain.setTargetAtTime(w.db, now, TOUCH_TAU);
       }
-      if (parts.vib) retarget(parts.vib.depth.gain, parts.vib.finger ? fingerVib(s) : vibDepth(parts.vib.base, s), now);
+      if (parts.vib) retarget(parts.vib.depth.gain, parts.vib.lip ? lipVib(s) : parts.vib.finger ? fingerVib(s) : vibDepth(parts.vib.base, s), now);
+      // D1076: the organ's tremulant brought in by the sway (the level shaken about its own, a slight pitch wobble with it).
+      if (parts.tremulant) {
+        const k = tremulantAt(s);
+        parts.tremulant.amp.gain.setTargetAtTime(TREMULANT_SWAY.depth * 0.5 * k, now, TOUCH_TAU);
+        parts.tremulant.pitch.gain.setTargetAtTime(TREMULANT_SWAY.cents * k, now, TOUCH_TAU);
+      }
       if (parts.trem) parts.trem.lfo.frequency.setTargetAtTime(tremRate(parts.trem.rate, s), now, TOUCH_TAU);
     };
   }
@@ -1967,7 +2156,7 @@ export class Chip {
     // until its nodes report their end: where a browser is slow to report it (or never does), the
     // count grew past the cap and every new note cut the oldest still sounding: the long notes of
     // the other voices went silent and the fugue sounded as if on one monophonic instrument.
-    const entry: Live = { at: t, until: Math.max(t, at + dur) + 0.4, lead: !!p.lead, stolen: false, sd, w: bag.weight };
+    const entry: Live = { at: t, until: Math.max(t, at + dur) + 0.4, lead: !!p.lead, stolen: false, sd, w: bag.weight, ...(p.spare ? { spare: true as const } : {}) };
     this.voices.push(entry);
     bag.onDone = () => {
       const i = this.voices.indexOf(entry);
@@ -2202,9 +2391,12 @@ export class Chip {
     let n = this.sounding(t);
     while (n >= this.cap) {
       let old: Live | null = null;
-      for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && (!old || v.at < old.at)) old = v;
+      // D1088: a doubling instrument's note first (the oldest), then the oldest of the others.
+      for (const v of this.voices) if (!v.stolen && v.spare && v.until > t && (!old || v.at < old.at)) old = v;
+      if (!old) for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && (!old || v.at < old.at)) old = v;
       if (!old) return;
       old.stolen = true;
+      if (!old.spare) this.stolenOwn++;
       try {
         old.sd.stop(t);
       } catch {
@@ -2393,8 +2585,8 @@ export class Chip {
       bend: (cents: number) => {
         if (!stopped) o.detune.setTargetAtTime(cents + (p.detune ?? 0), ctx.currentTime, 0.02);
       },
-      glide: (to: number, tau?: number) => {
-        if (!stopped) o.frequency.setTargetAtTime(hz(to), ctx.currentTime, tau ?? 0.025);
+      glide: (to: number, tau?: number, at?: number) => {
+        if (!stopped) o.frequency.setTargetAtTime(hz(to), Math.max(ctx.currentTime, at ?? 0), tau ?? 0.025);
       },
       muffle: () => {
         if (stopped || !dull) return;
@@ -2414,7 +2606,7 @@ export class Chip {
     // D578: a piece's own line-up on the sound (Preset.pieces) before its recordings are planned (its own alone loaded);
     // another piece's let go.
     if (opening?.piece) {
-      const own = pieceLineUp(preset().id, { id: opening.piece, voices: { length: opening.count } as unknown[] });
+      const own = pieceLineUp(preset().id, { id: opening.piece, voices: { length: opening.count } as unknown[] }, opening.seats);
       if (own) setPieceLayout(own);
       else if (pieceLayoutNow()?.only) setPieceLayout(null);
       this.pieceLevel({ id: opening.piece });
@@ -2574,7 +2766,10 @@ export class Chip {
     // D510: on a phone a recording's own trim (sampled.ts JAZZ_PHONE_DB: the jazz bass's plucks evened through the phone model).
     // D523: and everywhere a recording's own (sampled.ts ROCK_DB: the guitars' and the bass's plucks evened).
     const trimDb = (noteInfo(set, near)?.db ?? 0) + (this.phone ? (noteInfo(set, near)?.phoneDb ?? 0) : 0);
-    const peak = pt.level * v.gain * (p.level ?? 1) * 0.5 * inst.gain * layer * (plucked ? 1 + (p.accent ?? 0) * 0.19 : 1) * (trimDb ? 10 ** (trimDb / 20) : 1);
+    // D1063: a guitar's join by the left hand (Play.guitar.lh): no pick; the recording entered past it (`lhSkip`), softer (guitar.ts LEFT_HAND).
+    const lh = plucked && p.guitar?.lh ? p.guitar.lh : undefined;
+    const lhSkip = lh ? Math.max(0, p.guitar?.skip ?? LEFT_HAND.minSkip) : 0;
+    const peak = pt.level * v.gain * (p.level ?? 1) * 0.5 * inst.gain * layer * (plucked ? 1 + (p.accent ?? 0) * 0.19 : 1) * (trimDb ? 10 ** (trimDb / 20) : 1) * (lh ? 10 ** (LEFT_HAND[lh].db / 20) : 1);
     const mix = bag.add(ctx.createGain());
     // D249: ORGANO PLENO's three sources brought back to about one note's level.
     if (p.pleno) mix.gain.value = PLENO_SCALE;
@@ -2587,6 +2782,12 @@ export class Chip {
       const src = bag.src(ctx.createBufferSource());
       src.buffer = r.buffer;
       src.playbackRate.value = rateFor(set, m, baseHz * mult) * 2 ** ((p.detune ?? 0) / 1200);
+      // D1072: a slide into the note: from the pitch slid from to its own.
+      if (p.glideIn && p.glideIn.cents && p.glideIn.tau > 0) {
+        const r0 = src.playbackRate.value;
+        src.playbackRate.setValueAtTime(r0 * 2 ** (p.glideIn.cents / 1200), t);
+        src.playbackRate.setTargetAtTime(r0, t, p.glideIn.tau);
+      }
       const loop = noteInfo(set, m)?.loop;
       const chain = plucked ? undefined : chainOf(set);
       if (loop && !plucked && !chain) {
@@ -2606,13 +2807,26 @@ export class Chip {
       } else src.connect(g).connect(mix);
       // Joined on the organ (legato): the pipe already speaking, past its attack. D358: a bowed string's a new stroke (Patch.bow).
       // D357: a new note on a recorded pipe enters its speech near where it sounds (SampledInstrument.speak).
-      const from = r.onset + (p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? 0 : speakFrom(inst, r));
+      const from = r.onset + (p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? lhSkip : speakFrom(inst, r));
       src.start(t + (choir?.delay ?? 0), from);
       srcs.push({ src, set, m, mult });
       if (chain) this.chainOn(src, g, gain, r, chain, t, from, end + 0.5, midi, 440 * 2 ** ((m - 69) / 12), pt.syllable ? scoopShift(p.legato && p.from !== undefined ? (p.from - midi) * 100 : -pt.syllable.scoop, (p.legato && p.from !== undefined ? Math.sign(midi - p.from) || 1 : 1) * pt.syllable.over, p.legato ? 0.08 : 0.07) : 0, mix, bag, (s) => srcs.push({ src: s, set, m, mult }));
       return g;
     };
     const g0 = play(set, near, rec, 1, 1);
+    // D1055/D1056: a bowed note (Play.bow): the same instrument's pp and ff recordings beside its mf, at the same pitch, entered
+    // alike, crossfaded at equal power by the bow (bow.ts layerMix; at colour 0 the mf alone, today's); a layer not yet loaded is
+    // asked for and its side left at today's colour.
+    const bl = p.bow !== undefined && !plucked && inst.bowLayers ? inst.bowLayers : null;
+    let bowL: { mf: GainNode; pp?: GainNode; ff?: GainNode } | null = null;
+    if (bl) {
+      const lay = (ls: string) => {
+        const r = loaded(ls, near);
+        if (!r) return void loadOne(ctx, ls, near);
+        return play(ls, near, r, 1, 0);
+      };
+      bowL = { mf: g0, pp: lay(bl.pp), ff: lay(bl.ff) };
+    }
     // D502, BACH BRASS: the second dynamic layer (SampledInstrument.blend: the piano recording at the same pitch) with
     // the forte, crossfaded by the note's brassiness (the player's landing, else the band's reading's level), at equal
     // power (touch-expr.ts brassMix); the forte alone until the piano layer has loaded.
@@ -2645,7 +2859,7 @@ export class Chip {
       // D249: on a phone a sustained note's extra pipes count against the cap.
       if (this.phone && !plucked) bag.weight = srcs.length;
     }
-    // D1070: a plucked string's long note held: past its pluck, the recording handed to a loop of its own ringing
+    // D1094: a plucked string's long note held: past its pluck, the recording handed to a loop of its own ringing
     // tone (sampled.ts sustainLoop), falling slowly (SampledInstrument.sustain); a short note the recording alone.
     let sustained = false;
     const su = inst.sustain;
@@ -2672,6 +2886,9 @@ export class Chip {
       }
     }
     let src: AudioNode = mix;
+    // D1058: a bowed note's bow changes (Sounding.bow "change": bow.ts bowChangeShape) on their own gain.
+    const artic = bl ? bag.add(ctx.createGain()) : null;
+    if (artic) src = mix.connect(artic);
     // D346, SOLO VOICES on a phone's speaker (the owner: "too warm and distorted … just a little bit less"):
     // the singers a little lower into the limiter and its soft clip (PHONE_VOICES.trim) and the low mids a
     // little thinner (a gentle dip where the small speaker booms); a computer as before.
@@ -2682,7 +2899,7 @@ export class Chip {
       dip.frequency.value = PHONE_VOICES.dipHz;
       dip.Q.value = PHONE_VOICES.dipQ;
       dip.gain.value = PHONE_VOICES.dipDb;
-      src = mix.connect(dip);
+      src = src.connect(dip);
     }
     // D365: on a phone, an instrument's upper partials lifted where its small speaker hears them (Patch.phoneLift:
     // STRING CONSORT's cello, its bow and overtones carrying the bass line; never its fundamental), whoever plays it.
@@ -2775,6 +2992,9 @@ export class Chip {
     // D311: the player's touch: the lute stop's or the echo manual's or a closed vowel's lowpass; a singer's swell.
     const xs = p.hold ? this.touchStage(src, p, baseHz, bag) : null;
     if (xs) src = xs.out;
+    // D1061-D1065: the guitarist's hands and the amp (Play.guitar): the pick's place, the hard pick's snap, the pull-off's, PSYCH's stompbox; the feedback joins at `sum`.
+    const gs = p.guitar && isGuitarSample(pt.sample) ? this.guitarStage(src, p, pt, t, bag) : null;
+    if (gs) src = gs.out;
     // D322: the organ's tremulant on a recorded pipe (the pedal): the level shaken (Patch.trem), as patchNote does.
     let tremLfo: OscillatorNode | null = null;
     if (pt.trem && !plucked) {
@@ -2787,6 +3007,12 @@ export class Chip {
       tremLfo.connect(depth).connect(tg.gain);
       src = src.connect(tg);
       tremLfo.start(t);
+    }
+    // D1076: a recorded pipe's tremulant brought in by the player's sway (shake-voice.ts "tremulant", behind SHAKE_PROTO).
+    let trX: TremulantParts | null = null;
+    if (p.hold === "tremulant" && !plucked) {
+      trX = this.touchTremulant(src, t, bag);
+      src = trX.out;
     }
     // D503: the vibraphone's motor (Patch.motor; the recordings are motor off): the level beaten at its rate, struck
     // notes too, the beating coming in over `rise` after the strike; the LFO started on the clock's phase (one motor for
@@ -2816,7 +3042,7 @@ export class Chip {
     // then, held, an exponential fall toward silence (the SNES's sustain that is not one); a joined
     // (legato) note comes in at the sustain. Without `rec`, the recording's own envelope, as before.
     const re = pt.rec;
-    const atk = re && !(p.legato && !plucked) ? re.a + (p.soft ?? 0) * (plucked ? 0.01 : 0.08) : plucked ? 0.002 + (p.soft ?? 0) * 0.01 : p.legato ? (entry ? entry.still + entry.a : 0.015) : 0.01 + (p.soft ?? 0) * 0.08;
+    const atk = re && !(p.legato && !plucked) ? re.a + (p.soft ?? 0) * (plucked ? 0.01 : 0.08) : plucked ? (lh ? LEFT_HAND[lh].attack : 0.002 + (p.soft ?? 0) * 0.01) : p.legato ? (entry ? entry.still + entry.a : 0.015) : 0.01 + (p.soft ?? 0) * 0.08;
     const top = re && p.legato && !plucked ? peak * re.s : peak;
     if (entry?.still) {
       // D427, the bow change: the bow still a moment at the reversal (gripping, `floor`), then the stroke's bite and its accent.
@@ -2861,7 +3087,7 @@ export class Chip {
     // D525: KRAUTROCK's guitar into the band's tape echo (Patch.echo).
     if (pt.echo) this.echoSend(pan ?? dyn, pt.echo, bag);
     // D182, a trill: the step above and back, about eight times a second (the rate's square wave).
-    const lfos: AudioScheduledSourceNode[] = [...(tremLfo ? [tremLfo] : []), ...(motor ? [motor.lfo] : [])];
+    const lfos: AudioScheduledSourceNode[] = [...(tremLfo ? [tremLfo] : []), ...(trX ? [trX.lfo] : []), ...(motor ? [motor.lfo] : []), ...(gs ? gs.oscs : [])];
     // D305, SOLO VOICES: a long note's messa di voce (Patch.syllable.messa, dB; from its length alone);
     // joined to the next (tie), back to its level by then (no step into the next).
     const messa = pt.syllable?.messa ?? 0;
@@ -2911,6 +3137,7 @@ export class Chip {
     }
     // D213: the subject's vibrato (a plucked string's only a shimmer); where a recording's detune exists.
     const det = srcs.map((x) => x.src.detune).filter((d): d is AudioParam => !!d);
+    if (trX) for (const d of det) trX.pitch.connect(d);
     this.vibrato(det, t, end, plucked ? Math.min(3, p.vib ?? 0) : (p.vib ?? 0), bag, lfos);
     // D302: TRACKER's tone portamento into a joined note (Patch.slide).
     if (pt.slide && !pt.syllable && p.legato && p.from !== undefined && p.from !== midi)
@@ -2940,7 +3167,8 @@ export class Chip {
     // D311: the player's held recording: its vibrato's depth the thumb's (the patch's own the base).
     // D1014: a held guitar's finger vibrato (touch-expr.ts "finger", plucked as it is): none until the thumb sways.
     const finger = p.hold === "finger";
-    const xvib = finger ? this.touchVibrato(det, t, 0, 0, GUITAR_VIB.rate, bag, lfos) : p.hold === "vibrato" && !plucked ? this.touchVibrato(det, t, pt.vib?.depth ?? 0, pt.vib?.delay ?? 0.3, pt.vib?.rate ?? 5.5, bag, lfos) : null;
+    const lip = p.hold === "lip";
+    const xvib = finger ? this.touchVibrato(det, t, 0, 0, GUITAR_VIB.rate, bag, lfos) : lip ? this.touchVibrato(det, t, 0, 0, LIP_VIB.rate, bag, lfos) : p.hold === "vibrato" && !plucked ? this.touchVibrato(det, t, pt.vib?.depth ?? 0, pt.vib?.delay ?? 0.3, pt.vib?.rate ?? 5.5, bag, lfos) : null;
     // D504: a wind's swell held (touch-expr.ts "breath"): on a patch with a vibrato (oboe II), more of it as it swells (none at rest).
     const bvib = p.hold === "breath" && pt.vib && !plucked ? this.touchVibrato(det, t, 0, pt.vib.delay, pt.vib.rate, bag, lfos) : null;
     // D297: the patch's own vibrato on a held recording (its rate, depth and delay: each voice's its own, R4).
@@ -2957,7 +3185,7 @@ export class Chip {
       lfo.start(t);
     }
     // The recording's own end, in the context's time (a plucked note dies away by then).
-    const life = (noteInfo(set, near)?.len ?? 4) / Math.max(0.25, srcs[0].src.playbackRate.value) - rec.onset;
+    const life = (noteInfo(set, near)?.len ?? 4) / Math.max(0.25, srcs[0].src.playbackRate.value) - rec.onset - lhSkip;
     let thunk: GainNode | null = null;
     /** The note's own release (time constant, s): the recording's, a damper's (the bass slower), else 30 ms. */
     // D339: a piano's dampers by register (SampledInstrument.damper; 0: an undamped string, left to ring).
@@ -3046,12 +3274,132 @@ export class Chip {
     let stopped = false;
     let cents = 0;
     let muffled = false;
-    const shape = p.hold ? this.touchShape({ ...xs, vib: xvib ? { depth: xvib, base: finger ? 0 : (pt.vib?.depth ?? 0), finger } : undefined, ...(bvib ? { breathVib: bvib } : {}), swell: p.hold === "swell", blend, trem: p.hold === "trem" ? motor : undefined }, () => !stopped) : undefined;
-    const retune = (tc: number) => {
+    const shape = p.hold ? this.touchShape({ ...xs, vib: xvib ? { depth: xvib, base: finger || lip ? 0 : (pt.vib?.depth ?? 0), finger, lip } : undefined, ...(bvib ? { breathVib: bvib } : {}), ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}), swell: p.hold === "swell", blend: lip ? undefined : blend, trem: p.hold === "trem" ? motor : undefined }, () => !stopped) : undefined;
+    const retune = (tc: number, at?: number) => {
       const off = 2 ** ((cents + (p.detune ?? 0) + (muffled ? -35 : 0)) / 1200);
-      for (const x of srcs) x.src.playbackRate.setTargetAtTime(rateFor(x.set, x.m, baseHz * x.mult) * off, ctx.currentTime, tc);
+      for (const x of srcs) x.src.playbackRate.setTargetAtTime(rateFor(x.set, x.m, baseHz * x.mult) * off, Math.max(ctx.currentTime, at ?? 0), tc);
+      // D1065: the feedback at the string's pitch, bent and slid with it.
+      if (fb) (fb.o1.frequency.setTargetAtTime(baseHz * off, Math.max(ctx.currentTime, at ?? 0), tc), fb.o2.frequency.setTargetAtTime(2 * baseHz * off, Math.max(ctx.currentTime, at ?? 0), tc));
+    };
+    // D1065: LEAN's feedback (PSYCH's guitars, Play.guitar.amp): made when first wanted, a harmonic-rich tone at the note's pitch and its octave into `sum`.
+    let fb: { o1: OscillatorNode; o2: OscillatorNode; g1: GainNode; g2: GainNode; on: boolean } | null = null;
+    const guitarCmd = (cmd: GuitarCmd) => {
+      if (stopped || !gs) return;
+      const now = ctx.currentTime;
+      if (cmd.kind === "hard") {
+        // D1061: the hard pick: a brighter front and a little more attack, falling back.
+        gs.snap.gain.cancelScheduledValues(now);
+        gs.snap.gain.setValueAtTime(HARD_PICK.snapDb, now);
+        gs.snap.gain.setTargetAtTime(0, now + 0.005, HARD_PICK.snapTau);
+        gs.acc.gain.cancelScheduledValues(now);
+        gs.acc.gain.setTargetAtTime(10 ** (HARD_PICK.accentDb / 20), now, 0.003);
+        gs.acc.gain.setTargetAtTime(1, now + 0.012, HARD_PICK.accentTau);
+        return;
+      }
+      if (!p.guitar?.amp) return;
+      const b = bloomOf(cmd.v, now - t);
+      if (!fb) {
+        if (b.level <= 0) return;
+        const off = 2 ** ((cents + (p.detune ?? 0)) / 1200);
+        const mk = (f: number) => {
+          const o = bag.src(ctx.createOscillator());
+          o.setPeriodicWave(this.feedbackWave());
+          o.frequency.value = f;
+          const g = bag.add(ctx.createGain());
+          g.gain.value = 0;
+          o.connect(g).connect(gs.fbIn);
+          o.start(now);
+          lfos.push(o);
+          return [o, g] as const;
+        };
+        const [o1, g1] = mk(baseHz * off);
+        const [o2, g2] = mk(2 * baseHz * off);
+        fb = { o1, o2, g1, g2, on: false };
+      }
+      const total = b.level * BLOOM.ref;
+      const up = b.level > 0;
+      const tau = up ? BLOOM.rise / 3 / Math.max(0.35, cmd.v) : BLOOM.fall / 3;
+      fb.g1.gain.setTargetAtTime(total * (1 - b.octave), now, tau);
+      fb.g2.gain.setTargetAtTime(total * b.octave, now, tau * 1.5);
+      fb.on = up;
+    };
+    // D1055-D1058: the bow on this note (bow.ts): the colour (the layers' gains, held under a bite until it settles), a bow change
+    // (artic), the bite (the ff's front), the spiccato's end (the consort's spiccato recording from where the note is, the arco out).
+    let bowC = p.bow ?? 0;
+    let biteEnd = 0;
+    const setMix = (c: number, at: number, tau: number) => {
+      if (!bowL) return;
+      const x = (c < 0 && !bowL.pp) || (c > 0 && !bowL.ff) ? 0 : c;
+      const m = layerMix(x);
+      const one = (gn: GainNode | undefined, val: number) => {
+        if (!gn) return;
+        gn.gain.cancelScheduledValues(at);
+        gn.gain.setTargetAtTime(val, at, tau);
+      };
+      one(bowL.mf, m.mf);
+      one(bowL.pp, m.pp * BOW_LAYER_GAIN);
+      one(bowL.ff, m.ff * BOW_LAYER_GAIN);
+    };
+    if (bowL) {
+      const m = layerMix((bowC < 0 && !bowL.pp) || (bowC > 0 && !bowL.ff) ? 0 : bowC);
+      bowL.mf.gain.value = m.mf;
+      if (bowL.pp) bowL.pp.gain.value = m.pp * BOW_LAYER_GAIN;
+      if (bowL.ff) bowL.ff.gain.value = m.ff * BOW_LAYER_GAIN;
+    }
+    const bowCmd = (cmd: BowCmd) => {
+      if (stopped || !bowL) return;
+      const now = ctx.currentTime;
+      if (cmd.kind === "colour") {
+        bowC = cmd.c;
+        if (now < biteEnd) setMix(bowC, biteEnd, BOW_ATTACK.biteTau);
+        else setMix(bowC, now, 0.02);
+      } else if (cmd.kind === "bite") {
+        if (!bowL.ff) return;
+        setMix(1, now, 0.004);
+        biteEnd = now + BOW_ATTACK.biteS;
+        setMix(bowC, biteEnd, BOW_ATTACK.biteTau);
+      } else if (cmd.kind === "change" && artic) {
+        const sh = bowChangeShape(cmd.aud);
+        const a = artic.gain;
+        a.cancelScheduledValues(now);
+        a.setTargetAtTime(sh.floor, now, 0.003);
+        const up = now + 0.009 + sh.still;
+        a.setTargetAtTime(10 ** (sh.accentDb / 20), up, sh.a / 3);
+        if (sh.accentDb) a.setTargetAtTime(1, up + sh.a, sh.accentS / 3);
+      } else if (cmd.kind === "spicc") {
+        const sp = bl?.spicc ? SAMPLED[bl.spicc] : null;
+        const sset = sp?.set;
+        const sn = sset ? nearestSample(sset, midi) : null;
+        const sr = sset && sn !== null ? loaded(sset, sn) : undefined;
+        if (!sp || !sset || sn === null || !sr) {
+          if (sset && sn !== null) loadOne(ctx, sset, sn);
+          return;
+        }
+        const rate = rateFor(sset, sn, baseHz) * 2 ** ((cents + (p.detune ?? 0)) / 1200);
+        const left = (noteInfo(sset, sn)?.len ?? 1) - sr.onset - (now - t) * rate;
+        if (left < 0.06) return;
+        stopped = true;
+        const s2 = bag.src(ctx.createBufferSource());
+        s2.buffer = sr.buffer;
+        s2.playbackRate.value = rate;
+        const sg = bag.add(ctx.createGain());
+        sg.gain.setValueAtTime(0, now);
+        sg.gain.setTargetAtTime(sp.gain / inst.gain, now, 0.004);
+        s2.connect(sg).connect(mix);
+        s2.start(now, sr.onset + (now - t) * rate);
+        for (const gn of [bowL.mf, bowL.pp, bowL.ff]) if (gn) (gn.gain.cancelScheduledValues(now), gn.gain.setTargetAtTime(0, now, 0.006));
+        for (const x of srcs) halt(x.src, now + 0.06);
+        const ring = left / rate;
+        if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(now);
+        else (g.gain.cancelScheduledValues(now), g.gain.setValueAtTime(levelAt(now), now));
+        g.gain.setTargetAtTime(0, now + ring, 0.02);
+        halt(s2, now + ring + 0.15);
+        for (const l of lfos) halt(l, now + ring + 0.2);
+      }
     };
     return {
+      ...(bowL ? { bow: bowCmd } : {}),
+      ...(gs ? { guitar: guitarCmd } : {}),
       shape,
       stop: (when = ctx.currentTime, how?: GiveWay) => {
         if (stopped || when >= end) return;
@@ -3066,11 +3414,11 @@ export class Chip {
         cents = c;
         retune(0.02);
       },
-      glide: (to: number, tau?: number) => {
+      glide: (to: number, tau?: number, at?: number) => {
         if (stopped) return;
         // D510, D631: the slide's target at its written pitch, as the note itself (voiceNote: no octave fold).
         baseHz = hz(soundingPitch(v.patch, to));
-        retune(tau ?? 0.025);
+        retune(tau ?? 0.025, at);
       },
       muffle: () => {
         if (stopped || !dull) return;
@@ -3441,6 +3789,14 @@ export class Chip {
       src = src.connect(tg);
       lfo.start(t);
     }
+    // D1076: the organ's tremulant brought in by the player's sway (shake-voice.ts "tremulant", behind SHAKE_PROTO).
+    let trX: TremulantParts | undefined;
+    if (p.hold === "tremulant" && !pluck) {
+      trX = this.touchTremulant(src, t, bag);
+      src = trX.out;
+      lfos.push(trX.lfo);
+      for (const o of tuned) trX.pitch.connect(o.detune);
+    }
     // D311: the player's vibrato, its depth the thumb's (the patch's own the base).
     // D1015: a duty-stepped pulse keeps the player's vibrato as it was, its depth no longer the thumb's (touch-expr.ts "duty").
     const xvib = p.hold === "vibrato" || p.hold === "duty" ? this.touchVibrato(tuned.map((o) => o.detune), t, pt.vib?.depth ?? 0, pt.vib?.delay ?? 0.3, pt.vib?.rate ?? 5.5, bag, lfos) : null;
@@ -3513,7 +3869,7 @@ export class Chip {
     for (const o of tuned) (o.start(t), halt(o, last));
     if (breath) (breath.start(t), halt(breath, last));
     let stopped = false;
-    const shape0 = p.hold ? this.touchShape({ ...xs, vib: xvib ? { depth: xvib, base: pt.vib?.depth ?? 0 } : undefined, trem: xtrem }, () => !stopped) : undefined;
+    const shape0 = p.hold ? this.touchShape({ ...xs, vib: xvib ? { depth: xvib, base: pt.vib?.depth ?? 0 } : undefined, trem: xtrem, ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}) }, () => !stopped) : undefined;
     // D1015: the duty step (the wave swapped as the console's duty register is written; the patch's own vibrato as it was).
     const shape = duties.length
       ? (s: number) => {
@@ -3547,11 +3903,11 @@ export class Chip {
         for (const [i, o] of oscs.entries()) o.detune.setTargetAtTime((pt.osc[i].detune ?? 0) + (p.detune ?? 0) + cents, ctx.currentTime, 0.02);
         for (const m of mods) m.o.detune.setTargetAtTime((p.detune ?? 0) + m.det + cents, ctx.currentTime, 0.02);
       },
-      glide: (to: number, tau?: number) => {
+      glide: (to: number, tau?: number, at?: number) => {
         if (stopped) return;
-        const f = hz(to);
-        for (const [i, o] of oscs.entries()) o.frequency.setTargetAtTime(f * 2 ** (pt.osc[i].octave ?? 0), ctx.currentTime, tau ?? 0.025);
-        for (const m of mods) m.o.frequency.setTargetAtTime(f * m.ratio, ctx.currentTime, tau ?? 0.025);
+        const f = hz(to), w = Math.max(ctx.currentTime, at ?? 0);
+        for (const [i, o] of oscs.entries()) o.frequency.setTargetAtTime(f * 2 ** (pt.osc[i].octave ?? 0), w, tau ?? 0.025);
+        for (const m of mods) m.o.frequency.setTargetAtTime(f * m.ratio, w, tau ?? 0.025);
       },
       muffle: () => {
         if (stopped || !dull) return;
@@ -3738,8 +4094,8 @@ export class Chip {
       bend: (cents: number) => {
         if (!stopped) o.detune.setTargetAtTime(det0 + cents, ctx.currentTime, 0.02);
       },
-      glide: (to: number, tau?: number) => {
-        if (!stopped) o.frequency.setTargetAtTime(hz(to), ctx.currentTime, tau ?? 0.03);
+      glide: (to: number, tau?: number, at?: number) => {
+        if (!stopped) o.frequency.setTargetAtTime(hz(to), Math.max(ctx.currentTime, at ?? 0), tau ?? 0.03);
       },
       dyn: (level: number) => {
         if (!stopped) dyn.gain.setTargetAtTime(Math.max(0.05, level), ctx.currentTime, 0.06);

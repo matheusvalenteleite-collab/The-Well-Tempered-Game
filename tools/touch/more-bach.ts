@@ -28,7 +28,7 @@ import { TPQ } from "../../src/wtc/kern.ts";
 import type { WtcPiece } from "../../src/wtc/corpus.ts";
 import { findEntriesByHead, findTransformed, line, subjectAndAnswer, type Note as Line } from "../../src/wtc/fugue.ts";
 import { readMidi } from "./midi.ts";
-import { hyphensOf, readMusicXml, type XmlPart, type XmlScore } from "./musicxml.ts";
+import { hyphensOf, readMusicXml, type XmlPart, type XmlRead, type XmlScore } from "./musicxml.ts";
 import { buildEntries, findCadences, homeward, keySpeller, type Note, type RawEntry } from "./analysis.ts";
 import { splitDivisi } from "./divisi.ts";
 import { parseExpert, placeExpert, type ExpertFugue } from "./expert.ts";
@@ -36,7 +36,7 @@ import { parseExpert, placeExpert, type ExpertFugue } from "./expert.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const SRC = `${ROOT}data/sources/`;
 
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "concerto" | "motet" | "cantata";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "concerto" | "motet" | "cantata" | "mass";
 
 interface Spec {
   /**
@@ -57,9 +57,37 @@ interface Spec {
    * work; a repeat the edition writes out, taken once): the bars numbered again from 1, the time signature the
    * first range's. Instead of fromBar/toBar.
    */
-  xmlRanges?: [from: number, to: number][];
+  xmlRanges?: [from: number, to: number, skip?: number][];
+  /**
+   * D1085: the bars numbered as the print numbers them (with `xmlByIndex`): in the order the ranges are put together, from 1 (from 0 with `xmlPickup`: the
+   * first range's first measure holds the upbeat alone), whatever the file's own numbers and written-out repeats; a range's third value is the ticks of
+   * its first measure left out (an upbeat written in the tail of a bar of rest).
+   */
+  xmlPrint?: true;
+  xmlPickup?: true;
+  /**
+   * D1085: the print's ornament signs from the Mutopia Project's public-domain LilyPond (data/sources/bach-suites-ornaments/): a sign is put on the
+   * file's note at the same place (the file's measure, the place in it, the pitch and the note's length) where the file has the note plain; where the
+   * file has the ornament written out as notes (or no such note) nothing is added: the notes stay as written, and always sound.
+   */
+  mutopiaSigns?: { movement: string; firstMeasure: number };
+  /**
+   * D1085: the sections the player may repeat once (REPEAT, D1081-D1082), by the print's bar numbers; `upbeat` the ticks of the next section's upbeat that
+   * the section's last bar holds at its end (the repeat goes back before it). Stored in the piece as `repeats`, in ticks.
+   */
+  repeats?: { fromBar: number; toBar: number; upbeat?: number; fromUpbeat?: boolean }[];
   /** D964: the file read transposed (the PDMX Musical Offering is written a semitone low, to sound at A = 415 Hz). */
   xmlTranspose?: { chromatic: number; diatonic: number };
+  /** D1087: kuwitt's Mass: invisible notes read as rests, each part's own transposition applied (musicxml.ts XmlRead). */
+  xmlRead?: XmlRead;
+  /**
+   * D1088: the instruments doubling the voices (the Mass's choral fugues: flutes, oboes d'amore, strings, bassoons colla
+   * parte), each a whole part of the file (by index) in the same bars: a band-only voice of the voice it doubles (`of`),
+   * sounding on the seat after the voices' in the piece's own line-up on a sound (Preset.pieces: SOLO VOICES' Kyrie II,
+   * BAROQUE BAND's instruments), in this order, `doublingDb` under the voices; silent on a sound that seats none.
+   */
+  doublings?: { part: number; of: number }[];
+  doublingDb?: number;
   /**
    * D964: written-out trills folded back into their main note with a trill sign (the game adds no notes): a run of four
    * or more notes of a thirty-second or less, each where the last ends, alternating between neighbours a semitone or a
@@ -1099,7 +1127,217 @@ const GOLDBERG: Spec[] = [
   }))(),
 ].sort((a, b) => a.number - b.number);
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...CONCERTO, ...VOCAL];
+/**
+ * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
+ * file (PDMX, score 764746, CC0; data/sources/bach-816/SOURCE.md). The file writes every repeat out (452 measures); each movement is put together
+ * as the print plays it ONCE through (each half once, the second ending's last bars, which carry the next half's upbeat), the bars numbered as the
+ * print numbers them (the upbeat bar 0), and the repeats the print has kept as `repeats` for the REPEAT button (D1081, D1082). Its ornament signs
+ * from Mutopia's public-domain LilyPond (`mutopiaSigns`); the notes are the file's, none added, the written-out ornaments always sound.
+ * `a` and `b`: the bars of the first and the second half; `P`: the upbeat's ticks (0: none); `bar`: the bar's ticks.
+ */
+const FS5_CREDIT = "PDMX · MUSESCORE SCORE 764746 BY VERITS99 · CC0 · SIGNS FROM THE MUTOPIA PROJECT (PUBLIC DOMAIN)";
+const fs5 = (o: {
+  id: string;
+  n: number;
+  name: string;
+  short: string;
+  start: number;
+  a: number;
+  b: number;
+  P: number;
+  bar: number;
+  voices: string[];
+  names: string[];
+  movement: string;
+  ranges?: [number, number, number?][];
+  playable?: number[];
+  defaultVoice?: number;
+}): Spec => {
+  const { start, a, b, P, bar } = o;
+  const g = (i: number) => start + i - 1;
+  // The file's measures (global numbers) for one pass through: each half's bars from its first time through, but its last bars from the
+  // second time (the last bar of the first half holds the upbeat to the second half).
+  const ranges: [number, number, number?][] =
+    o.ranges ??
+    (P
+      ? [[g(1), g(a), bar - P], [g(1 + 2 * a), g(1 + 2 * a)], [g(2 + 2 * a), g(2 * a + b - 1)], [g(2 * a + 2 * b), g(2 * a + 2 * b + 1)]]
+      : [[g(1), g(a)], [g(2 * a + 1), g(2 * a + b)]]);
+  return {
+    id: o.id,
+    collection: "suite",
+    number: o.n,
+    title: `French Suite No. 5 in G major, ${o.name}`,
+    short: o.short,
+    bwv: "816",
+    key: "G",
+    dir: "bach-816",
+    mutopia: 0,
+    xml: "764746.mxl",
+    xmlDir: "pdmx",
+    page: "https://musescore.com/user/13172/scores/764746",
+    xmlByIndex: true,
+    xmlPrint: true,
+    ...(P ? { xmlPickup: true as const } : {}),
+    xmlRanges: ranges,
+    xmlVoices: o.voices,
+    keepOrnaments: true,
+    mutopiaSigns: { movement: o.movement, firstMeasure: start },
+    repeats: [
+      { fromBar: P ? 0 : 1, toBar: a, ...(P ? { upbeat: P } : {}) },
+      { fromBar: a + 1, toBar: a + b, ...(P ? { upbeat: P, fromUpbeat: true } : {}) },
+    ],
+    voiceNames: o.names,
+    ...(o.playable ? { playable: o.playable } : {}),
+    ...(o.defaultVoice !== undefined ? { defaultVoice: o.defaultVoice } : {}),
+    entries: false,
+    credit: FS5_CREDIT,
+  };
+};
+// The voices offered, by the research's two-thumb fit (docs/research/KEYBOARD-SUITES.md): A (the Allemande, Courante, Sarabande, Bourrée, Gigue): the
+// soprano and the bass (each hand of a two-line dance; the Gigue's middle voice too, a real line of its own); B (the Gavotte, the Loure): the top
+// line only. The inner voices that only fill in (the middle voices of the Allemande, Sarabande, Gavotte and Loure) sound but are not offered.
+const THREE_PARTS = ["Soprano", "Middle voice", "Bass"];
+const FRENCH_SUITE_5: Spec[] = [
+  // The Allemande's first bar from the file's second time: its first time lacks a G3 (the middle voice's first note) that the second time, and Mutopia's print, have.
+  fs5({ id: "bwv816-1", n: 1, name: "Allemande", short: "ALLEMANDE", start: 1, a: 12, b: 12, P: 480, bar: 7680, movement: "allemande", voices: ["1:1", "1:2|1:3|2:2|2:3", "2:5|2:6"], names: THREE_PARTS, playable: [0, 2], ranges: [[1, 1], [14, 14], [3, 12], [25, 25], [26, 35], [48, 49]] }),
+  fs5({ id: "bwv816-2", n: 2, name: "Courante", short: "COURANTE", start: 50, a: 16, b: 16, P: 480, bar: 5760, movement: "courante", voices: ["1:1|1:2|1:3|1:5", "2:5|2:6"], names: TWO_HANDS, playable: [0, 1] }),
+  fs5({ id: "bwv816-3", n: 3, name: "Sarabande", short: "SARABANDE", start: 116, a: 16, b: 24, P: 0, bar: 5760, movement: "sarabande", voices: ["1:1", "2:5", "2:6"], names: THREE_PARTS, playable: [0, 2] }),
+  fs5({ id: "bwv816-4", n: 4, name: "Gavotte", short: "GAVOTTE", start: 197, a: 8, b: 16, P: 3840, bar: 7680, movement: "gavotte", voices: ["1:1", "1:2", "2:5"], names: THREE_PARTS, playable: [0] }),
+  fs5({ id: "bwv816-5", n: 5, name: "Bourrée", short: "BOURRÉE", start: 246, a: 10, b: 20, P: 1920, bar: 7680, movement: "bourree", voices: ["1:1", "2:5|2:6"], names: TWO_HANDS, playable: [0, 1] }),
+  fs5({ id: "bwv816-6", n: 6, name: "Loure", short: "LOURE", start: 307, a: 8, b: 8, P: 2880, bar: 11520, movement: "loure", voices: ["1:1|1:3|1:4", "1:2|2:2|1:5", "2:5|2:6"], names: THREE_PARTS, playable: [0] }),
+  fs5({ id: "bwv816-7", n: 7, name: "Gigue", short: "GIGUE", start: 340, a: 24, b: 32, P: 480, bar: 5760, movement: "gigue", voices: ["1:1|1:3", "1:2|1:4|1:5|2:1|2:2", "2:5|2:6"], names: THREE_PARTS, playable: [0, 1, 2] }),
+];
+
+/**
+ * D1087-D1091, THE MASS IN B MINOR, BWV 232 (data/sources/mass-b-minor/SOURCE.md; docs/research/MASS-IN-B-MINOR.md): kuwitt's
+ * CC0 full score (four files, 27 movements), each movement cut out by the file's measures (the bar numbers restart at each);
+ * its invisible notes read as rests and its parts' transpositions applied (D1087); the continuo once (the file writes it
+ * twice); the instruments doubling the voices as band-only voices on BAROQUE BAND's instruments under SOLO VOICES (D1088);
+ * the Latin words in the music box (D1090). First slice: Kyrie II (D1091); D1092: Gratias (no. 7) and Dona nobis pacem (no. 27), nine lines each (four voices, three trumpets, timpani, continuo).
+ */
+const MASS_CREDIT = "MASS IN B MINOR: KUWITT (MUSESCORE, 2017, AFTER THE BACH-GESELLSCHAFT) · CC0";
+const MASS: Spec[] = [
+  {
+    id: "bwv232-03",
+    collection: "mass",
+    number: 3,
+    title: "Mass in B minor, BWV 232: 3. Kyrie eleison II",
+    short: "KYRIE II",
+    bwv: "232/3",
+    key: "f#",
+    dir: "mass-b-minor",
+    xmlDir: "pdmx",
+    mutopia: 0,
+    xml: "4266076.mxl",
+    xmlRead: { hidden: "rest", partTranspose: true },
+    // Soprano, Alto, Tenore, Basso, Continuo (the first of its two identical copies).
+    xmlParts: [23, 26, 29, 31, 38],
+    xmlVoices: ["23:1:1", "26:1:1", "29:1:1", "31:1:1", "38:1:1"],
+    xmlRanges: [[212, 270]],
+    xmlByIndex: true,
+    keepOrnaments: true,
+    // Flutes I-II, oboe d'amore I and violins I with the soprano; oboe d'amore II and violins II with the alto; the viola
+    // with the tenor; bassoon I with the bass (bassoon II, in unison with it throughout, its copy: test/d1091-kyrie-ii.test.ts).
+    doublings: [
+      { part: 5, of: 0 },
+      { part: 6, of: 0 },
+      { part: 7, of: 0 },
+      { part: 8, of: 1 },
+      { part: 15, of: 0 },
+      { part: 16, of: 1 },
+      { part: 17, of: 2 },
+      { part: 12, of: 3 },
+    ],
+    doublingDb: 6,
+    page: "https://musescore.com/user/660611/scores/4266076",
+    voiceNames: ["Soprano", "Alto", "Tenore", "Basso", "Continuo"],
+    entries: true,
+    playable: [0, 1, 2, 3, 4],
+    defaultVoice: 1,
+    credit: MASS_CREDIT,
+  },
+  {
+    id: "bwv232-07",
+    collection: "mass",
+    number: 7,
+    title: "Mass in B minor, BWV 232: 7. Gratias agimus tibi",
+    short: "GRATIAS",
+    bwv: "232/7",
+    key: "D",
+    dir: "mass-b-minor",
+    xmlDir: "pdmx",
+    mutopia: 0,
+    xml: "4266076.mxl",
+    xmlRead: { hidden: "rest", partTranspose: true },
+    // D1092: Soprano, Alto, Tenore, Basso, Tromba I-III, Timpani (both transposing, +2), Continuo (the first of its two identical copies);
+    // each part a single layer (staff 1, voice 1).
+    xmlParts: [23, 26, 29, 31, 1, 2, 3, 4, 38],
+    xmlVoices: ["23:1:1", "26:1:1", "29:1:1", "31:1:1", "1:1:1", "2:1:1", "3:1:1", "4:1:1", "38:1:1"],
+    xmlRanges: [[510, 555]],
+    xmlByIndex: true,
+    keepOrnaments: true,
+    // Flutes I-II, oboe I and violins I with the soprano; oboe II and violins II with the alto; the viola with the tenor; bassoon I with the continuo (bassoon II and the continuo's second copy are copies, left out: test/d1092-gratias-dona.test.ts).
+    doublings: [
+      { part: 5, of: 0 },
+      { part: 6, of: 0 },
+      { part: 9, of: 0 },
+      { part: 15, of: 0 },
+      { part: 10, of: 1 },
+      { part: 16, of: 1 },
+      { part: 17, of: 2 },
+      { part: 12, of: 8 },
+    ],
+    doublingDb: 6,
+    page: "https://musescore.com/user/660611/scores/4266076",
+    voiceNames: ["Soprano", "Alto", "Tenore", "Basso", "Tromba I", "Tromba II", "Tromba III", "Timpani", "Continuo"],
+    entries: true,
+    // The four voices, Tromba I and the continuo; trumpets II-III and the timpani are sparse lines (not offered as the player's part).
+    playable: [0, 1, 2, 3, 4, 8],
+    defaultVoice: 1,
+    credit: MASS_CREDIT,
+  },
+  {
+    id: "bwv232-27",
+    collection: "mass",
+    number: 27,
+    title: "Mass in B minor, BWV 232: 27. Dona nobis pacem",
+    short: "DONA NOBIS PACEM",
+    bwv: "232/27",
+    key: "D",
+    dir: "mass-b-minor",
+    xmlDir: "pdmx",
+    mutopia: 0,
+    xml: "4822207.mxl",
+    xmlRead: { hidden: "rest", partTranspose: true },
+    // D1092: Soprano, Alto, Tenore, Basso, Tromba I-III, Timpani (both transposing, +2), Continuo (the first of its two identical copies);
+    // each part a single layer (staff 1, voice 1).
+    xmlParts: [23, 26, 29, 31, 1, 2, 3, 4, 38],
+    xmlVoices: ["23:1:1", "26:1:1", "29:1:1", "31:1:1", "1:1:1", "2:1:1", "3:1:1", "4:1:1", "38:1:1"],
+    xmlRanges: [[406, 451]],
+    xmlByIndex: true,
+    keepOrnaments: true,
+    // Flute I, oboe I and violins I with the soprano; flute II, oboe II and violins II with the alto; the viola with the tenor (no bassoons in this file's Dona; the continuo's second copy left out: test/d1092-gratias-dona.test.ts).
+    doublings: [
+      { part: 5, of: 0 },
+      { part: 9, of: 0 },
+      { part: 15, of: 0 },
+      { part: 6, of: 1 },
+      { part: 10, of: 1 },
+      { part: 16, of: 1 },
+      { part: 17, of: 2 },
+    ],
+    doublingDb: 6,
+    page: "https://musescore.com/user/660611/scores/4822207",
+    voiceNames: ["Soprano", "Alto", "Tenore", "Basso", "Tromba I", "Tromba II", "Tromba III", "Timpani", "Continuo"],
+    entries: true,
+    // The four voices, Tromba I and the continuo; trumpets II-III and the timpani are sparse lines (not offered as the player's part).
+    playable: [0, 1, 2, 3, 4, 8],
+    defaultVoice: 1,
+    credit: MASS_CREDIT,
+  },
+];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -1199,11 +1437,18 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   const voices: Note[][] = s.xmlVoices.map(() => []);
   const bars: { n: number; on: number }[] = [];
   const lost = new Set<string>();
+  const doubled: Note[][] = [];
+  const sung: { on: number; end: number; text: string; joined: boolean }[][] = [];
+  let hyp: ReturnType<typeof hyphensOf> | null = null;
+  const hy = () => (hyp ??= hyphensOf(x.parts, s.joins));
   let base = 0;
-  for (const [fb, tb] of s.xmlRanges!) {
-    const a = start(fb);
+  const placed: { fb: number; tb: number; a: number; z: number; base: number }[] = [];
+  for (const [fb, tb, skip] of s.xmlRanges!) {
+    const a = start(fb) + (skip ?? 0);
     const z = end(tb);
-    if (s.xmlByIndex) for (let i = fb; i <= tb; i++) bars.push({ n: i - first + 1, on: x.measures[i - 1].on - a + base });
+    placed.push({ fb, tb, a, z, base });
+    if (s.xmlByIndex && s.xmlPrint) for (let i = fb; i <= tb; i++) bars.push({ n: bars.length - (s.xmlPickup ? 1 : 0) + 1, on: Math.max(x.measures[i - 1].on, a) - a + base });
+    else if (s.xmlByIndex) for (let i = fb; i <= tb; i++) bars.push({ n: i - first + 1, on: x.measures[i - 1].on - a + base });
     else for (const b of x.bars) if (b.on >= a && b.on < z) bars.push({ n: bars.length + 1, on: b.on - a + base });
     if (s.keepOrnaments) {
       const marks = new Map<string, { on: number; midi: number; signs: string; graces: string[] }>();
@@ -1241,6 +1486,26 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
       spelled.push(n[2]);
       voices[vi].push([n[0] - a + base, Math.min(n[1], z - n[0]), p.midi, p.diatonic]);
     }
+    // D1088: the doubling instruments' notes in the same bars, every one of the part's.
+    (s.doublings ?? []).forEach((d, di) => {
+      for (const n of x.parts[d.part].notes) {
+        if (n[0] < a || n[0] >= z) continue;
+        const p = parsePitch(n[2]);
+        spell[p.midi] ??= n[2];
+        (doubled[di] ??= []).push([n[0] - a + base, Math.min(n[1], z - n[0]), p.midi, p.diatonic]);
+      }
+    });
+    // D1088 (D347): the words of a voice read from one sung part ("part:staff:voice", the Mass's choir), in the same bars.
+    for (const [vi, v] of s.xmlVoices.entries()) {
+      const layers = v.split("|").map((l) => l.split(":"));
+      if (layers.length !== 1 || layers[0].length !== 3) continue;
+      const [pi, , voice] = layers[0].map(String);
+      const pt = x.parts[Number(pi)];
+      pt.lyrics.forEach((l, k) => {
+        if (l.on < a || l.on >= z || l.voice !== voice) return;
+        (sung[vi] ??= []).push({ on: l.on - a + base, end: Math.min(l.end, z) - a + base, text: l.text, joined: hy().joined[Number(pi)][k] });
+      });
+    }
     base += z - a;
   }
   if (lost.size) throw new Error(`${s.id}: MusicXML layers ${[...lost].join(", ")} not in ${s.xmlVoices.join(", ")}`);
@@ -1260,13 +1525,21 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   }
   for (const v of shaped) for (const n of v) spell[n[2]] ??= spellMidi(n[2], n[3]);
   const keep = s.keepOrnaments || s.foldTrills;
-  return { voices: shaped, spell, spelled, bars, meter, length: base, agree: { midiInLy: 0, lyInMidi: 0, midiNotes: 0, lyNotes: 0 }, ...(keep ? { orn, unplayed } : {}) };
+  const at = (measure: number, frac: number) => {
+    const m = x.measures[measure - 1];
+    if (!m) return null;
+    const abs = m.on + Math.round(frac * 4 * TPQ);
+    const p = placed.find((q) => measure >= q.fb && measure <= q.tb && abs >= q.a && abs < q.z);
+    return p ? abs - p.a + p.base : null;
+  };
+  const lyrics = sung.some((l) => l?.length) ? s.xmlVoices.map((_, vi) => packLyrics(sung[vi] ?? [])) : null;
+  return { voices: shaped, spell, spelled, bars, meter, length: base, agree: { midiInLy: 0, lyInMidi: 0, midiNotes: 0, lyNotes: 0 }, at, ...(keep ? { orn, unplayed } : {}), ...(lyrics ? { lyrics } : {}), ...(s.doublings ? { doubled: s.doublings.map((_, di) => sortVoice(doubled[di] ?? [])) } : {}) };
 }
 
 /** D341: a piece from a MusicXML edition: its parts as voices, its bars from `fromBar` to `toBar` (moved to begin at 0), checked against its MIDI (the piano reduction left out). */
 export function readXmlPiece(s: Spec): Read {
   const dir = `${SRC}${s.dir}/${s.xmlDir ?? "imslp"}/`;
-  const x = readMusicXml(`${dir}${s.xml}`, s.xmlTranspose);
+  const x = readMusicXml(`${dir}${s.xml}`, s.xmlTranspose, s.xmlRead);
   const from = s.fromBar ? x.bars.find((b) => b.n === s.fromBar)!.on : 0;
   const toBar = s.toBar;
   const to = toBar ? (x.bars.find((b) => b.n === toBar + 1)?.on ?? x.length) : x.length;
@@ -1407,9 +1680,13 @@ export interface Read {
   agree: { midiInLy: number; lyInMidi: number; midiNotes: number; lyNotes: number };
   /** D347: each voice's words (packLyrics), where any voice is sung. */
   lyrics?: (number | string)[][];
+  /** D1088: each doubling instrument's notes (Spec.doublings), in its order. */
+  doubled?: Note[][];
   /** D757: the ornaments kept (Spec.keepOrnaments): each note's onset and pitch, its kern signs, its appoggiaturas; and the signs the game cannot play. */
   orn?: { on: number; midi: number; signs: string; graces: string[] }[];
   unplayed?: { on: number; midi: number; sign: string }[];
+  /** D1085: a place in the file (a measure from 1, a fraction of a whole note into it) as a tick of the piece, or null where the piece does not hold it. */
+  at?: (measure: number, frac: number) => number | null;
 }
 
 /** D757: MusicXML's and LilyPond's ornament names as kern's signs (ornament-play.ts: the step read from the bar, upper case its default); others unplayed. */
@@ -1550,6 +1827,50 @@ export function applyOrnFixes(r: Read, fixes: NonNullable<Spec["ornFixes"]>) {
     if (x.graces) o.graces = x.graces;
   }
   r.orn = r.orn.filter((o) => o.signs || o.graces.length);
+}
+
+/**
+ * D1085: the print's ornament signs from the Mutopia list (Spec.mutopiaSigns), put on the file's plain notes. The sign names are the game's
+ * (KERN_SIGN); a sign the game cannot play (LilyPond's upprall) is listed, not put. Returns how each of the list's signs went.
+ */
+export function applyMutopiaSigns(s: Spec, r: Read): { put: number; written: number; unplayed: string[]; outside: number } {
+  const m = s.mutopiaSigns!;
+  const list = JSON.parse(readFileSync(`${SRC}bach-suites-ornaments/french-suite-5.ornaments.json`, "utf8")).movements[m.movement] as {
+    first_bar: number;
+    signs: [number, string, string, string[], boolean, string, string][];
+  };
+  const frac = (t: string) => {
+    const [a, b] = t.split("/").map(Number);
+    return b ? a / b : a;
+  };
+  const res = { put: 0, written: 0, unplayed: [] as string[], outside: 0 };
+  r.orn ??= [];
+  for (const [bar, , pitch, signs, small, place, len] of list.signs) {
+    if (small) continue;
+    const idx = m.firstMeasure + (bar - list.first_bar);
+    const on = r.at!(idx, frac(place));
+    if (on === null) {
+      res.outside++;
+      continue;
+    }
+    const midi = parsePitch(pitch).midi;
+    const dur = Math.round(frac(len) * 4 * TPQ);
+    // The file's plain note: a note of the pitch at the place whose length is the print's (else the ornament is written out, or the notes differ).
+    if (!r.voices.some((v) => v.some((n) => n[0] === on && n[2] === midi && n[1] === dur))) {
+      res.written++;
+      continue;
+    }
+    const g = signs.map((k) => KERN_SIGN[k] ?? "").join("");
+    if (!g || signs.some((k) => !KERN_SIGN[k])) {
+      res.unplayed.push(`${bar}:${pitch}:${signs.join("+")}`);
+      continue;
+    }
+    let o = r.orn.find((q) => q.on === on && q.midi === midi);
+    if (!o) r.orn.push((o = { on, midi, signs: "", graces: [] }));
+    o.signs = g;
+    res.put++;
+  }
+  return res;
 }
 
 // --- Analysis -------------------------------------------------------------------------------------
@@ -1884,6 +2205,7 @@ export function build(s: Spec) {
     r.voices = joinCanon(r.voices, s.canonJoin === true ? undefined : { ...s.canonJoin, delay: s.canonJoin.bars * barTicks }).voices;
   }
   if (s.ornFixes) applyOrnFixes(r, s.ornFixes);
+  if (s.mutopiaSigns) applyMutopiaSigns(s, r);
   const barTicks = ((Number(r.meter.split("/")[0]) * 4) / Number(r.meter.split("/")[1])) * TPQ;
   const piece = { tpq: TPQ, meter: r.meter, bars: r.bars, length: r.length, voices: r.voices, key: s.key };
   const speller = keySpeller(r.spelled);
@@ -1917,6 +2239,17 @@ export function build(s: Spec) {
     ...(s.defaultVoice !== undefined ? { defaultVoice: s.defaultVoice } : {}),
     ...(s.playable ? { playable: s.playable } : {}),
     ...(r.lyrics ? { lyrics: r.lyrics } : {}),
+    // D1085: the sections the player may repeat once, in ticks (the print's bars in `fromBar`, `toBar`).
+    ...(s.repeats
+      ? {
+          repeats: s.repeats.map((rp) => {
+            const at = (n: number) => r.bars.find((b) => b.n === n)?.on;
+            const from = at(rp.fromBar);
+            if (from === undefined) throw new Error(`${s.id}: no bar ${rp.fromBar} for a repeat`);
+            return { fromBar: rp.fromBar, toBar: rp.toBar, from: from - (rp.fromUpbeat ? (rp.upbeat ?? 0) : 0), to: at(rp.toBar + 1) !== undefined ? at(rp.toBar + 1)! - (rp.upbeat ?? 0) : r.length };
+          }),
+        }
+      : {}),
   };
   homeward(f);
   // A piece where nothing is read (the Canon per Augmentationem: no cadence found) is in its home key throughout.
@@ -1924,7 +2257,7 @@ export function build(s: Spec) {
   // D363: each voice the player may take made one line, after the readings above (as extract.ts does
   // for the 48): Mutopia's extra voices on a staff at the cadences (Contrapunctus 5, 6) and in
   // Contrapunctus 7's last bars go to a band-only voice sounding as the staff's (tools/touch/divisi.ts).
-  const band: { of: number; notes: Note[] }[] = [];
+  const band: { of: number; notes: Note[]; as?: { seat: number; gain: number } }[] = [];
   f.voices = f.voices.map((v, vi) => {
     if (s.playable && !s.playable.includes(vi)) return v;
     const subject = new Set(entries.filter((e) => e.voice === vi).flatMap((e) => e.notes.filter((n) => n[3] === 0).map((n) => `${n[0]}:${n[2]}`)));
@@ -1947,6 +2280,9 @@ export function build(s: Spec) {
     ornaments.push(o.graces.length ? [vi, o.on, o.signs, null, o.graces] : [vi, o.on, o.signs, null]);
   }
   ornaments.sort((p, q) => p[1] - q[1] || p[0] - q[0]);
+  // D1088: the doubling instruments, band-only voices of the voices they double, on an instrument of their own, `doublingDb` under the voices.
+  const gain = Math.round(10 ** (-(s.doublingDb ?? 6) / 20) * 1000) / 1000;
+  for (const [di, d] of (s.doublings ?? []).entries()) band.push({ of: d.of, notes: r.doubled![di], as: { seat: f.voices.length + di, gain } });
   const g = ornaments.length ? { ...f, ornaments } : f;
   return { f: band.length ? { ...g, bandVoices: band } : g, agree: r.agree, unplayed: r.unplayed ?? [], ornLost: (r.orn?.length ?? 0) - ornaments.length };
 }

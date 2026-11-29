@@ -15,6 +15,7 @@ import { BREAKS_OFF } from "../touch/tempi.ts";
 import { pianoTrill, PIANO_TRILL, TRILL_CHARACTERS, trillCharacter, type PianoTrill } from "../touch/piano-trill.ts";
 import { contextSteps, fallingSecondAfter, freeOrnamentParts, keySignature, nachschlagAt, ornamentMark, ornamentsOf, realiseHeld, realiseNote, shakeOf, twoLegKind, type Ornament, type Shake } from "../touch/ornament-play.ts";
 import { ornamentPlay } from "../touch/ornament-level.ts";
+import { shakeVoice } from "../touch/shake-voice.ts";
 import { ShakeReader, shakeThresholds, type FreeKind, type Gesture, type ShakeThresholds } from "../touch/free-ornament.ts";
 import { freeTally, type FreeTally } from "./free-summary.ts";
 import { ornamentUnit, trillUnit } from "../music/ornaments.ts";
@@ -34,6 +35,12 @@ import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type 
 import { echoHalves, repeatHalves } from "./echo.ts";
 // D317, THE LAB: the judging parameters (defaults the constants below) and the event tap.
 import { MECH, ownFreshSeconds, relMs } from "./mechanics.ts";
+import { repeatOpensAt, type RepeatView } from "./repeat.ts";
+import { buildTempoMap, type TempoMap } from "../touch/tempo-map.ts";
+import { BowHand, bowedNow } from "./bowing.ts";
+import { GuitarHand, guitarNow, guitarPlay, guitarSlide } from "./guitaring.ts";
+import { LEFT_HAND, lhOf, lhSkip } from "../touch/guitar.ts";
+import { joinOf, type OutBow } from "../touch/bow.ts";
 import { Crowd, CROWD_LEAVE, CROWD_LEAVE_PRELUDE, GOOD_TIMING, GOOD_WORTH, PERFORMANCE_WEIGHTS, REVOKED_SPAN_S, STRAY_SPAN_S, STRAY_WORTH, STREAK_STEPS, STREAK_STEP_NOTES, streakFactor, WRONG_WORTH } from "./scoring.ts";
 /** D445: an entry's points, whole (paid by the share of its notes right). */
 const ENTRY_POINTS = 20;
@@ -41,7 +48,7 @@ import { couleFill, couleTiming, exprFamily, GLENN, isKeyboard, joinedByEar, joi
 import { between, dragFamily, dragFill, fillNoteMs, glideAt, glideMs, scaleOfKey } from "./drag.ts";
 import type { LabEvent, LadderWhy, LegatoWhy } from "./lab/events.ts";
 import { findRuns, runTrend, type Run } from "./runs.ts";
-import type { LensStats } from "./manual/lens.ts";
+import type { LensStats } from "./basics/lens.ts";
 /** D247: the smallest row (CSS px) LADDER judges a touch by (the voice's range filled rows of about 18 to 24). */
 export const LADDER_ROW_MIN = 18;
 /** D314: a free ornament's sign rising from its note (a pale gold: a flourish, not a score). */
@@ -82,19 +89,19 @@ import { oneLine } from "../touch/one-line.ts";
 import { chordOf, laneNotes, options, release, strike, strikeNext, sweep, windowOf, type LaneNote, type LaneOptions } from "../touch/lanes.ts";
 import type { Keyboard } from "../touch/piano.ts";
 import { holdValue, strengthOf, TOUCH_NEUTRAL, touchKind } from "../touch/touch-expr.ts";
-import { follow, joins, phrase, phraseContext, ritard, styleOf, withHolds, withSpeed, type Shape } from "../touch/phrasing.ts";
+import { follow, joins, phrase, phraseContext, ritard, styleOf, withHolds, withSpeed, type Shape, type Warp } from "../touch/phrasing.ts";
 import { metricPlace, phraseArchDb, PLAYER_ACCENT_DB, slurShapeDb, wholeMarks, wholePlan, type WholePlan } from "../touch/whole-reading.ts";
 import { wholeAsks, type BoxMark } from "../touch/whole-marks.ts";
 import { dbToLevel } from "../touch/practice.ts";
 import { ladderMove, slideWay } from "./ladder-rule.ts";
 import { SLIDE, SLIDE_CUE, SLIDE_IN, slideReach, type SlideMiss } from "./slide-rule.ts";
-import { slideGesture, slideSoundFor } from "./slide-sound.ts";
+import { BOWED_SAMPLES, GLISS, glissMs, slideGesture, slideSoundFor } from "./slide-sound.ts";
 import { fillsFor } from "../touch/jazz-drums.ts";
 import { LATIN_SOUNDS, latinPlan } from "../touch/latin-drums.ts";
 import { reveal } from "./reveal.ts";
 import { arcOf, handsAt, liftAt, lineAt, pedalSpans, type Arc } from "./arc.ts";
 import { BAND_GROWTH, PIECE_GROWTH, growthAt, lengthCaps, unisonAt, unisonLate, unisonSpans, type GrowthSpec, type MuteSpec, type UnisonSpan, type UnisonSpec } from "../touch/band-growth.ts";
-import { busoniReaches, expressiveAll, PATCHES, patchIdFor, pieceLineUp, preset, registerAll, setPieceLayout, toneAll } from "../touch/sound.ts";
+import { busoniReaches, doublingPatch, doublingSeat, expressiveAll, PATCHES, patchIdFor, pieceLineUp, preset, registerAll, setPieceLayout, toneAll } from "../touch/sound.ts";
 import { bandTrimDb, entryGain, isSoloPiece, liftGain, playerToneDb, soloLiftDb, soloTrimDb } from "../touch/player-lift.ts";
 import type { Side } from "../touch/thumbs.ts";
 import { accompaniment, subjectMarks, type OtherNote } from "../touch/voice-mode.ts";
@@ -111,7 +118,6 @@ import { CLEAN_INK, HELD_INK, holdBonus, LEGATO_INK, legatoGapMs, releaseVerdict
 import { firstAtOrAfter } from "../touch/visible.ts";
 import { afterCadence, artBonus, broadenClose, artRoom, dissonantAt, graceMs, heldBounds, holdOf, strongBeat, touchStyle, TouchSense, valueClass, type Grace } from "./intention.ts";
 import { scaleFits, scaleKeys, keyPitch, SCALE_LANES, type ScaleKey } from "./scale-keys.ts";
-import { handPart, meterOf } from "../touch/two-hands.ts";
 import { lineKey, subjectLine, type LineEntry, type Stretto, type SubjectLine } from "./subject-line.ts";
 import { BAR, barAcross, barDynamic, contourCue, contourOk, dynamic, HOME_LANES, keyPlace, planLanes, levelOf, moves, stepNear, stepPitch, type Move, type Options, type Proto, laneOk, isRepeat } from "./protos.ts";
 
@@ -166,6 +172,21 @@ export interface Performed {
  */
 export const BT_EARLY_MS = 20;
 export const BT_LATE_MS = 25;
+/** D1081, REPEAT: the run of a repeat (ProtoGame.rep): pass 1 first, 2 repeated, 3 over; the seam between the scheduler's jump and the clock's. */
+interface RepeatRun {
+  from: number;
+  to: number;
+  opens: number;
+  latched: boolean;
+  pass: 1 | 2 | 3;
+  seam: { te: number; at: number; tick: number } | null;
+  /** The grade's counters as the first pass left them. */
+  s1: Map<string, number> | null;
+  /** The section's notes as the first pass left them (and the objects). */
+  notes: { n: LaneNote; was: LaneNote }[];
+  perf: Map<string, Performed> | null;
+  levels: number;
+}
 /** D299: the player's own note in BLUETOOTH MODE, scheduled ahead ("track:onset"). */
 interface Armed {
   k: number;
@@ -180,6 +201,8 @@ interface Armed {
   /** When (audio clock) the record may be dropped. */
   until: number;
 }
+/** D1083: a printed tempo word stays on the screen this long (s) from where it stands. */
+const TEMPO_WORD_S = 4;
 /** D191: notes gone by are swept as missed this long (s) after their window closes: a frame's grace. */
 export const SWEEP_GRACE_S = 0.035;
 /** A thumb let go moving upwards at least this fast (px per ms), over this far (px): a swoosh. */
@@ -233,6 +256,10 @@ function wasAt(trail: readonly { t: number; y: number }[]): number | undefined {
 
 interface Held {
   side: Side;
+  /** D1055 (MECH.bow): the thumb's bow on the notes it holds (bowing.ts). */
+  bow?: BowHand;
+  /** D1061 (MECH.guitar): the thumb's hands on the guitar notes it holds (guitaring.ts). */
+  guitar?: GuitarHand;
   /** The voice it plays (TWO VOICES: the left thumb the first, the right the second). */
   k: number;
   /** Where it landed, and where it last played a note (for the next slide). */
@@ -260,7 +287,7 @@ interface Held {
    * the note's end ([onset, length, MIDI] in ticks, the realisation's), the next to sound, the tick of
    * the last leg (it settles on the main note MECH.trillStopMs after it), and whether it has settled.
    */
-  trill?: { parts: [number, number, number][]; next: number; last: number; main: number; v: ReturnType<typeof voicing>; play: Play; settled: boolean; live: { sd: Sounding; end: number }[]; nachschlag?: boolean; rec?: Performed; piano?: PianoTrill };
+  trill?: { parts: [number, number, number][]; next: number; last: number; main: number; v: ReturnType<typeof voicing>; play: Play; settled: boolean; live: { sd: Sounding; end: number }[]; nachschlag?: boolean; rec?: Performed; piano?: PianoTrill; carrier?: Sounding; tau?: number; hammer?: { level: number; lp: number } };
   /** D385: the landing on a written trill struck its upper note (the piano: no main note first). */
   upperStruck?: boolean;
   /** D272: its note is one the reading wants short (staccato): judged so at its end. */
@@ -326,6 +353,9 @@ interface Held {
   /** D321: the last time (ms) the thumb was still where it last played (a drag's start), and the drag's length at its slide (ms). */
   still?: number;
   dragMs?: number;
+  /** D1072: the last slide's travel (rows) and time (ms), for the strings' glide timed by the thumb (MECH.slideGlide "speed"). */
+  slidRows?: number;
+  slidMs?: number;
   /** D376 (MECH.glenn): when the thumb was last still where it last played (ms on the audio clock: a replay's own). */
   gStillMs?: number;
   /** D376: a slide near its note (within half a row), for the stop rule: where and when. */
@@ -637,6 +667,61 @@ export class ProtoGame {
   private readonly shapes: Shape[];
   private held = new Map<number, Held>();
   private readonly rit: ReturnType<typeof ritard> = { warp: (t: number) => t, unwarp: (w: number) => w };
+  /**
+   * D1083, THE TEMPO MAP (developer-only; null: one tempo, the game exactly as it was). The map is one more stretch of `rit`
+   * (the clock, the band, the click, the drums, the count-in all follow it). Every window in milliseconds is turned into ticks
+   * THROUGH the map's own line (`spanAt`: how many score ticks so much steady time reaches from a note, forward or back, across
+   * any change), so it lasts the same real time wherever the music is: `ticksOf(ms, tick)`, `secT`, `earlyAt`, `lateAt`.
+   * `rate(tick)` is the local speed (for what is timed by tempo, not by a span: `bpmAt`, `tpsNow`).
+   */
+  readonly tmap: TempoMap | null = null;
+  rate(tick: number): number {
+    return this.tmap ? this.tmap.rateAt(tick) : 1;
+  }
+  /** The map's own line (steady time against score ticks, without the final slowing and the fermatas), built when first asked. */
+  private plainMap: Warp | null = null;
+  private mapLine(): Warp {
+    return (this.plainMap ??= this.tmap!.over({ warp: (t) => t, unwarp: (w) => w }, this.f.length));
+  }
+  /** Score ticks that `x` reference ticks of steady time reach from `tick`, after it (before it if `back`); no map: `x`. */
+  spanAt(tick: number, x: number, back = false): number {
+    if (!this.tmap) return x;
+    const w = this.mapLine();
+    const a = w.warp(tick);
+    return back ? tick - w.unwarp(a - x) : w.unwarp(a + x) - tick;
+  }
+  /** Milliseconds as ticks from a tick (no map: exactly `(ms / 1000) * this.tps`). */
+  ticksOf(ms: number, tick: number, back = false): number {
+    return this.spanAt(tick, (ms / 1000) * this.tps, back);
+  }
+  /** Seconds as ticks from a tick (no map: exactly `seconds * this.tps`). */
+  secT(seconds: number, tick: number): number {
+    return this.spanAt(tick, seconds * this.tps);
+  }
+  /** Steady seconds at a tick on the tempo map's own line (no map: `tick / this.tps`): the axis a run's landings are fitted on. */
+  secOf(tick: number): number {
+    return this.tmap ? this.mapLine().warp(tick) / this.tps : tick / this.tps;
+  }
+  /** Ticks a second here, now: the reference's times the rate at the clock (what the box's fades and approach times are counted in). */
+  get tpsNow(): number {
+    return this.tps * this.rate(this.now);
+  }
+  /** The tempo at a tick, quarter notes a minute (no map: `bpm`). */
+  bpmAt(tick: number): number {
+    return this.bpm * this.rate(tick);
+  }
+  /** The window early / late of a note at a tick (this.opt's are at the reference tempo, a window's steady time). */
+  earlyAt(tick: number): number {
+    return this.spanAt(tick, this.opt.early, true);
+  }
+  lateAt(tick: number): number {
+    return this.spanAt(tick, this.opt.late);
+  }
+  /** D1083: the printed word (Bach's own only: source "print") for a few seconds from the tick it stands at, else null. Never a word of an edition, of Busoni, or of a test. */
+  tempoWord(): string | null {
+    const w = this.tmap?.wordSince(this.now);
+    return w && this.now - w.from <= this.secT(TEMPO_WORD_S, w.from) ? w.word : null;
+  }
   /** D385: the whole-piece reading's plan (BUSONI), or null. */
   readonly whole: WholePlan | null = null;
   /** D216, KIMIKO (D219: WITH KIMIKO ISHIZAKA, a switch in LADDER and SUBJECT): her clock (her-clock.ts), the game on Kimiko Ishizaka's time. */
@@ -658,8 +743,7 @@ export class ProtoGame {
   constructor(f: TouchFugue, voices: number | number[], from: number, proto: Proto, o: Options & { bpm: number; clock?: Clock }, chip: Chip) {
     this.f = f;
     // D445: a prelude's crowd more patient (D259).
-    // D862: TWO HANDS's crowd remembers each hand's notes as one voice's (twice the notes, twice the memory).
-    this.listeners = new Crowd(f.kind === "prelude" || o.twoHands ? CROWD_LEAVE_PRELUDE : CROWD_LEAVE, o.twoHands ? 2 : 1);
+    this.listeners = new Crowd(f.kind === "prelude" ? CROWD_LEAVE_PRELUDE : CROWD_LEAVE);
     this.crowd = this.listeners.meter();
     this.proto = proto;
     this.startTick = from;
@@ -724,6 +808,14 @@ export class ProtoGame {
       // D710: none where the text breaks off (Contrapunctus 14).
       if ((o.until === undefined || o.until >= f.length) && !BREAKS_OFF.has(f.id)) this.rit = end ? ritard(f.length, f.barTicks, end.from, end.end) : ritard(f.length, f.barTicks);
       if (this.whole?.fermatas.length) this.rit = withHolds(this.rit, this.whole.fermatas);
+      // D1083: the tempo map, one more stretch of the same clock (developer-only: o.tempoMap is set only with MECH.tempoMap).
+      if (o.tempoMap && MECH.tempoMap && MECH.bandTime === "fixed" && !f.bandTime) {
+        const m = buildTempoMap(f, o.tempoMap.spec, { refBpm: o.bpm, defaultBpm: o.tempoMap.defaultBpm });
+        if (m.moves) {
+          this.tmap = m;
+          this.rit = m.over(this.rit, f.length);
+        }
+      }
     }
     // D250: a prelude's arc (arc.ts): its tempo rising subtly, its notes passing to the player by section.
     const arc = o.her || proto.id === "subject" ? undefined : arcOf(f);
@@ -744,10 +836,6 @@ export class ProtoGame {
     this.hands = handsOn;
     const lhMine = (on: number) => handsOn && handsAt(f, arc, on) !== null && !inPedal(on);
     const voiceList = handsOn ? [0, 1] : Array.isArray(voices) ? voices : [voices];
-    // D862, TWO HANDS (the prototype): the left hand's voice the left thumb's (track 0), the right hand's the right's (track 1).
-    const twoHands = !!o.twoHands && !line && !handsOn && voiceList.length === 2;
-    this.twoHands = twoHands;
-    const meter = twoHands ? meterOf(f, o.bpm, (t) => inBar(f, t)) : null;
     // D258: the right hand's line handed to another voice for some bars (Prelude 4's climax: the bass).
     const tov = arc?.takeover && !handsOn && !line && f.kind === "prelude" && voiceList.join() === "0" ? arc.takeover : null;
     const take = tov ? { voice: tov.voice, on: barStart(f, tov.from), end: barStart(f, tov.to) } : null;
@@ -758,7 +846,7 @@ export class ProtoGame {
     // D261: the player's own voice's notes given to the others (each thumb only its top or bass notes).
     const movedOut = new Set<string>();
     // D442, THE REVEAL: on a phone, the prelude's plan picks the player's notes from both hands, bar by bar.
-    const rv = !line && !handsOn && !twoHands && f.kind === "prelude" && arc?.reveal ? reveal(f, arc.reveal) : null;
+    const rv = !line && !handsOn && f.kind === "prelude" && arc?.reveal ? reveal(f, arc.reveal) : null;
     this.tracks = line ? this.lineTracks(line) : voiceList.map((v) => {
       if (rv && v === 0) {
         const inSpan = (on: number) => on >= from && (o.until === undefined || on < o.until);
@@ -775,10 +863,7 @@ export class ProtoGame {
         const traces = new Map([...rv.traces].filter(([on]) => inSpan(on)));
         return { voice: 0, notes, moves: moves(notes, this.beat), traces: traces.size ? traces : undefined };
       }
-      // D862: a hand's outer line, thinned to HANDS_MAX_RATE a second; its other notes the game's (drawn faint: `aid`).
-      const hand = twoHands ? handPart(f.voices[v].filter(([on]) => on >= from && (o.until === undefined || on < o.until)), v === voiceList[0] ? "left" : "right", meter!) : null;
-      if (hand) for (const [on, , midi] of hand.game) movedOut.add(lineKey(v, on, midi)), this.aidKeys.add(lineKey(v, on, midi));
-      const src = hand ? hand.mine : take && v === 0 ? [...f.voices[0].filter(([on]) => !inTake(on)), ...f.voices[take.voice].filter(([on]) => inTake(on))].sort((a, b) => a[0] - b[0] || b[2] - a[2]) : f.voices[v];
+      const src = take && v === 0 ? [...f.voices[0].filter(([on]) => !inTake(on)), ...f.voices[take.voice].filter(([on]) => inTake(on))].sort((a, b) => a[0] - b[0] || b[2] - a[2]) : f.voices[v];
       const notes = laneNotes(
         src.filter(([on]) => on >= from && (o.until === undefined || on < o.until) && (!handsOn || v !== 1 || lhMine(on))),
         this.beat,
@@ -786,7 +871,7 @@ export class ProtoGame {
       );
       if (take && v === 0) for (const n of notes) if (inTake(n.on)) n.voice = take.voice;
       // D261: each thumb only its notes: the top of each half bar (right), the bass at its start (left).
-      const pick = f.kind === "prelude" && !line && !twoHands ? (v === 0 ? arc?.strike?.rh : handsOn && v === 1 ? arc?.strike?.lh : undefined) : undefined;
+      const pick = f.kind === "prelude" && !line ? (v === 0 ? arc?.strike?.rh : handsOn && v === 1 ? arc?.strike?.lh : undefined) : undefined;
       const traces = new Map<number, { on: number; dur: number; midi: number }[]>();
       if (pick) {
         const groups = new Map<number, LaneNote[]>();
@@ -832,7 +917,7 @@ export class ProtoGame {
       }
       // D258, SWEEP: a note of a quarter or more begun with the inner voice under it becomes a chord, spread upward when struck.
       let sweeps: Set<number> | undefined;
-      if (arc?.sweeps && f.kind === "prelude" && v === 0 && !handsOn && !twoHands) {
+      if (arc?.sweeps && f.kind === "prelude" && v === 0 && !handsOn) {
         sweeps = new Set();
         const inner = f.voices[1] ?? [];
         for (let i = notes.length - 1; i >= 0; i--) {
@@ -853,17 +938,27 @@ export class ProtoGame {
     [{ voice: this.voice, notes: this.notes, moves: this.moves }] = this.tracks;
     const played = this.tracks.map((t) => t.voice);
     this.others = o.solo || o.her ? [] : line ? accompaniment(f, from, -1).filter((n) => !line.keys.has(lineKey(n.voice, n.on, n.midi)) && (o.until === undefined || n.on < o.until)) : handsOn ? accompaniment(f, from, -1).filter((n) => (movedOut.has(lineKey(n.voice, n.on, n.midi)) || (n.voice !== 0 && !(n.voice === 1 && lhMine(n.on)))) && (o.until === undefined || n.on < o.until)) : accompaniment(f, from, take || movedOut.size ? -1 : played[0]).filter((n) => (n.band || (take && inTake(n.on) ? n.voice !== take.voice : !played.includes(n.voice) || movedOut.has(lineKey(n.voice, n.on, n.midi)))) && !sweepKeys.has(lineKey(n.voice, n.on, n.midi)) && (o.until === undefined || n.on < o.until));
-    // D862: the notes the game plays for a hand (TWO HANDS), marked so the box draws them faint.
-    if (this.aidKeys.size) this.others = this.others.map((n) => (this.aidKeys.has(lineKey(n.voice, n.on, n.midi)) ? { ...n, aid: true } : n));
     // D302: the others joined and detached, the reading's marks on every entry of the subject.
     // D309: each instrument's table, the fugue's character, the piano's levels from the whole score (never the player's part).
     // D385: a whole-piece reading's marks on every voice (its slurs, dots, joins), its plan (dynamics, palettes) on the piano.
-    this.shapes = phrase(this.others, this.beat, (t) => inBar(f, t), subjectMarks(f).subject, undefined, phraseContext(f, this.bpm, this.whole ? wholeMarks(this.whole) : readingMarks(f.entries, o.reading ?? null), this.whole));
+    // D1088: doubling instruments on the same instrument, note, onset, length and level (the Kyrie's flutes and oboe d'amore I,
+    // all on the band's oboe with the soprano) sound as one note of their summed gain at their mean seat: the same sound,
+    // fewer voices (a phone holds 18 sustained notes at once, chip.ts VOICE_CAP). A doubling the sound seats nowhere is left out.
+    if (this.others.some((n) => n.as)) this.others = mergeDoublings(this.others, f.voices.length);
+    const shapeOf = (ns: OtherNote[]) => phrase(ns, this.beat, (t) => inBar(f, t), subjectMarks(f).subject, undefined, phraseContext(f, this.bpm, this.whole ? wholeMarks(this.whole) : readingMarks(f.entries, o.reading ?? null), this.whole, this.tmap ? (t) => this.rate(t) : undefined));
+    // D1088: a doubling instrument's notes (OtherNote.as) phrased as a line of their own, each instrument apart (with the voice
+    // they double they would read as its chords and change its joins); every other note as before.
+    if (this.others.some((n) => n.as)) {
+      const groups = new Map<number, number[]>();
+      this.others.forEach((n, i) => groups.set(n.as ? n.as.seat : -1, [...(groups.get(n.as ? n.as.seat : -1) ?? []), i]));
+      this.shapes = new Array(this.others.length);
+      for (const idx of groups.values()) shapeOf(idx.map((i) => this.others[i])).forEach((sh, k) => (this.shapes[idx[k]] = sh));
+    } else this.shapes = shapeOf(this.others);
     // Waiting (the lessons): no count-in, the clock stops at each note until it is struck.
     // D338: the count-in by time (at most about 4 s, at least two beats), not whole bars.
     // D373: the tutorial's count-in in whole beats ("I count four, then you begin").
     // D413: his demonstration (a WATCH: Bach plays) counted in by nobody: a short silent lead, then he begins.
-    this.start = o.wait || o.waitFirst ? from - this.beat : o.demo ? from - this.demoLead() : o.countBeats ? from - o.countBeats * this.beat : countInStart(f, from, this.tps);
+    this.start = o.wait || o.waitFirst ? from - this.beat : o.demo ? from - this.demoLead() : o.countBeats ? from - o.countBeats * this.beat : countInStart(f, from, this.tps * this.rate(from));
     this.entry = from;
     this.end = (o.until ?? f.length) + this.beat;
     this.opt = options(f.tpq, this.bpm, "easy");
@@ -872,10 +967,11 @@ export class ProtoGame {
     // D329: RELATIVE timing (the lab's): the windows scaled by the passage's usual time between struck notes (its median).
     {
       const ons = [...new Set((this.tracks[0]?.notes ?? []).filter((n) => !n.ride).map((n) => n.on))].sort((a, b) => a - b);
-      const gaps = ons.slice(1).map((o, j) => (o - ons[j]) / perMs).sort((a, b) => a - b);
+      const gaps = ons.slice(1).map((o, j) => (o - ons[j]) / (perMs * this.rate(ons[j]))).sort((a, b) => a - b);
       this.ioiMedian = gaps.length ? gaps[gaps.length >> 1] : MECH.refIoiMs;
     }
-    this.opt = { ...this.opt, early: relMs(MECH.earlyMs, this.ioiMedian) * perMs, late: relMs(MECH.lateMs, this.ioiMedian) * perMs };
+    // D1083: these ticks are at the reference tempo; each note's window is them times the music's rate at its onset (lanes.ts LaneOptions.rate).
+    this.opt = { ...this.opt, early: relMs(MECH.earlyMs, this.ioiMedian) * perMs, late: relMs(MECH.lateMs, this.ioiMedian) * perMs, ...(this.tmap ? { span: (on: number, x: number, back: boolean) => this.spanAt(on, x, back) } : {}) };
     // D290: on the phone's ladder each note's window stops halfway to its neighbours (60 ms at least).
     if (proto.id === "ladder") this.opt = { ...this.opt, split: MECH.splitHalfway, floor: (relMs(MECH.splitFloorMs, this.ioiMedian) / 60000) * f.tpq * this.bpm };
     // D373: THE TUTORIAL's lenient windows (Parts 1–2: twice the game's), the halfway split kept.
@@ -907,6 +1003,12 @@ export class ProtoGame {
       };
       this.bandT = new BandTime(bandMode, host, waits, { t: this.anchorAt, tick: this.start, tps: this.tps });
     }
+    // D1081: REPEAT (developer-only, MECH.repeat): one section that may be repeated once; not where the band waits, KIMIKO plays, the lessons wait, or a demonstration plays.
+    // D1085: a piece may have several sections (a dance's two halves), offered one after another: each one's button once the one before it is over.
+    const rps = o.repeat === undefined ? [] : Array.isArray(o.repeat) ? o.repeat : [o.repeat];
+    const rpOk = MECH.repeat && !this.bandT && !o.her && !o.wait && !o.waitFirst && !o.demo ? rps.filter((rp) => rp.from >= from && rp.to > rp.from && rp.to + this.beat < this.end && (o.until === undefined || rp.to < o.until)).sort((a, b) => a.from - b.from) : [];
+    this.repQueue = rpOk.slice(1).map((rp) => ({ from: rp.from, to: rp.to }));
+    if (rpOk.length) this.rep = this.newRepeatRun(rpOk[0]);
     // D250: THE PEDAL (the right hand's game only): its own lane, the figure around it, free at both ends.
     // D252: several, one after another; with both hands each in its own lane of the left thumb's.
     if (spans.length && this.tracks[0]?.voice === 0 && !line && (handsOn || this.tracks.length === 1)) {
@@ -998,6 +1100,9 @@ export class ProtoGame {
   /** D491: the clock running behind the still box during the count after a pause (a touch is judged by it: the first note's early window whole). */
   private runningTickAt(t: number) {
     if (this.bandT) return this.rit.unwarp(this.bandT.wAt(t));
+    // D1081: before a repeat's jump is reached, the clock as it was (the scheduler has already run on into the repeated section).
+    const sm = this.rep?.seam;
+    if (sm && t < sm.te) return this.rit.unwarp(this.rit.warp(sm.tick) + (t - sm.at) * this.tps);
     return this.rit.unwarp(this.rit.warp(this.anchorTick) + (t - this.anchorAt) * this.tps);
   }
   /** The tick sounding at a time on the audio clock (D216: KIMIKO paints its road by time). */
@@ -1072,12 +1177,36 @@ export class ProtoGame {
   }
   /** A touch's sound (D494: in BLUETOOTH MODE too: D299's silent touch over a scheduled note withdrawn). */
   private touchNote(...args: Parameters<Chip["note"]>): Sounding {
+    // D1055 (MECH.bow): the player's note bowed (Play.bow); D1058: a join whose bow carries on enters as a slur under the note before.
+    if (bowedNow()) {
+      const p = args[4] ?? {};
+      const nx = this.bowNext && this.bowNext.ev === this.evTs ? this.bowNext : null;
+      args[4] = { ...p, bow: nx ? nx.colour : 0, ...(nx && p.legato ? { slur: true } : {}) };
+    }
+    // D1061-D1065 (MECH.guitar): the player's guitar note played by the guitarist's hands (Play.guitar: guitaring.ts guitarPlay).
+    const gp = args[3]?.patch;
+    if (guitarNow(gp)) {
+      const p = args[4] ?? {};
+      args[4] = { ...p, guitar: guitarPlay(gp, p.guitar) };
+      // D1063: a fresh pick's time, for the left hand's joins after it (the string's ring).
+      if (!p.guitar?.lh) this.gtrPickAt = Math.max(args[1], this.chip.ctx.currentTime);
+    }
     const sd = this.chip.note(...args);
     // D457: a take being recorded keeps every sound of the player's voice as it is asked for.
     return this.takeRec ? this.takeRec.note(args[0], args[1], args[2], args[3], args[4] ?? {}, sd) : sd;
   }
   /** D457, RECORD YOUR FUGUE: the player's voice recorded as it is played (takes/take.ts); null: not recorded. */
   takeRec: TakeRecorder | null = null;
+  /** D1063: when the player's guitar was last picked (the audio clock), for a join's left hand (lhSkip). */
+  private gtrPickAt = -1;
+  /** D1058: the join being sounded carries the bow on (its colour), for the event `ev` (touchNote). */
+  private bowNext: { ev: number | null; colour: number } | null = null;
+  /** D1055: the sounds a held thumb's bow reaches (its notes; in BLUETOOTH MODE the note it scored). */
+  private bowSounds(h: Held): Sounding[] {
+    return h.armed?.state === "hit" ? [...h.sounds, ...h.armed.own] : h.sounds;
+  }
+  /** D1058: each voice's bow as its thumb lifted (a handover's join), and when (ms, evMs). */
+  private lastBow: (OutBow & { ms: number })[] = [];
   /** D457: a recorder on this game's clocks (the tick a time sounds at; the headphone delay). */
   takeRecorder(): TakeRecorder {
     const ch = this.chip;
@@ -1128,6 +1257,10 @@ export class ProtoGame {
     // D308: paused: the clock held where it stopped, nothing scheduled, nothing judged.
     if (this.pausedAt !== null) return false;
     this.evTs = null;
+    // D1055: a bow that stopped eases back (read on the clock: a still thumb sends nothing).
+    for (const h of this.held.values()) if (h.bow && !h.passive) h.bow.tick(this.evMs(), this.bowSounds(h));
+    // D1065: the tilt's lean on the held guitar notes (their feedback), read on the clock.
+    for (const h of this.held.values()) if (h.guitar && !h.passive) h.guitar.tick(this.evMs(), this.bowSounds(h));
     // D376 (MECH.glenn): over-legato's ringing notes past their cap let go.
     if (this.rings.items.length) this.rings.frame(ch.ctx.currentTime);
     // D345: sounds past their own schedule let go even where the browser never reports their end.
@@ -1135,7 +1268,14 @@ export class ProtoGame {
     this.bandT?.frame(ch.heard());
     // D491: the count after a pause over: the clock runs on from the pause point.
     if (this.goAt !== null && ch.heard() >= this.goAt) (this.holdTick = null), (this.goAt = null);
+    // D1081, REPEAT: the clock reached the jump (the section's end, heard): the first pass is judged and set aside.
+    if (this.rep?.seam && ch.heard() >= this.rep.seam.te) this.repeatLand();
     this.now = this.tickAt(ch.heard());
+    // D1081: the second pass over: its notes judged, its points set aside (first pass only, D1079). An unpressed button is gone with the section's end.
+    if (this.rep?.pass === 2 && this.now >= this.rep.to) this.repeatSettle(false);
+    else if (this.rep?.pass === 1 && !this.rep.latched && this.now >= this.rep.to) this.rep.pass = 3;
+    // D1085: the next section of the piece, once this one is over.
+    if (this.rep?.pass === 3 && this.repQueue.length) this.rep = this.newRepeatRun(this.repQueue.shift()!);
     // D332: runs whose last note was struck: their trend told (RUN ✗ re-judges the run rule's notes).
     if (this.runDue.length) this.runsDue();
     this.slurWaits();
@@ -1148,7 +1288,7 @@ export class ProtoGame {
     if (this.o.demo) this.demoRun();
     // D252, LIFT: the doublings as the music grows (a 4′ from a quarter of the way, a 16′ from two thirds).
     if (this.arc?.lift) {
-      const l = this.liftNow(this.now + this.tps * 0.5);
+      const l = this.liftNow(this.now + this.secT(0.5, this.now));
       ch.coupling = { up: l > 0.25 ? 0.18 + 0.27 * Math.min(1, (l - 0.25) / 0.75) : 0, down: l > 0.66 ? 0.4 * Math.min(1, (l - 0.66) / 0.34) : 0, split: 48 };
     }
     // D686: BASICS's ideas wait at their first note only (the notes before it struck: none), then the music flows.
@@ -1165,7 +1305,12 @@ export class ProtoGame {
     // D223: what is drawn runs the screen's own delay ahead of the clock as heard (none: the same).
     this.viewNow = ch.visual && !this.o.wait ? this.tickAt(ch.heard() + ch.visual) : this.now;
     // D211: a phone schedules further ahead (a frame held up by the screen or the collector must not leave the others late).
-    let horizon = Math.min(this.tickAt(ch.ctx.currentTime + (isPhone() ? 0.5 : 0.25)), this.end);
+    let horizon = Math.min(this.tickAt(ch.ctx.currentTime + this.lookS()), this.end);
+    // D1081, REPEAT pressed: the scheduler reaches the section's end: the clock goes back to its start, so the notes ahead are the repeated bars'.
+    if (this.rep && this.rep.pass === 1 && !this.rep.seam && this.rep.latched && horizon >= this.rep.to) {
+      this.repeatSeam();
+      horizon = Math.min(this.tickAt(ch.ctx.currentTime + this.lookS()), this.end);
+    }
     // D328: nothing scheduled past a point where the band may wait for the player (and FOLLOWS: each beat's tempo set as it is reached).
     if (this.bandT) horizon = this.bandT.plan(horizon, [...this.held.values()].some((h) => !h.wait));
     while (this.nextBeat <= horizon) {
@@ -1217,9 +1362,12 @@ export class ProtoGame {
     }
     while (this.nextOther < this.others.length && this.others[this.nextOther].on <= horizon) {
       const n = this.others[this.nextOther++];
-      if (n.on < this.now - this.beat) continue;
+      if (!this.rep?.seam && n.on < this.now - this.beat) continue;
       // D326: a voice muted (TOOLS) is not sounded.
       if (this.o.mute?.includes(n.voice)) continue;
+      // D1088: a doubling instrument's note on its seat in the piece's own line-up on this sound; none there, not sounded.
+      const dseat = n.as ? doublingSeat(n.as.seat, this.f.voices.length) : null;
+      if (n.as && !dseat) continue;
       // D250: the bass's pedal sounds only while the player holds it.
       const bp = this.bassPedal;
       if (bp && n.midi === bp.midi && n.on >= bp.on && n.on < bp.end && bp.id === null) continue;
@@ -1241,15 +1389,17 @@ export class ProtoGame {
       // D614: a veiled episode's trumpet on its mute (within the mute's recordings), the lowpass off it where the spec says.
       const mt = this.mute;
       const muted = !!(mt && gw0?.veiled && sv.v.patch === PATCHES[mt.from] && n.midi >= mt.compass[0] && n.midi <= mt.compass[1]);
-      const vv = muted ? { ...sv.v, patch: PATCHES[mt!.to] } : sv.v;
+      const vv0 = muted ? { ...sv.v, patch: PATCHES[mt!.to] } : sv.v;
+      const { bass: _bass, ...vvd } = vv0;
+      const vv = dseat ? { ...vvd, patch: doublingPatch(dseat[0]), pan: n.as!.pan ?? dseat[1], gain: dseat[2] ?? 1 } : vv0;
       // D508: the band's balance: the voice's trim, and its subject's entry a little forward (not where Busoni's palette brings it out).
-      const bal = (this.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, this.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (this.labGain?.[n.voice] ?? 1);
+      const bal = (this.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, this.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (this.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1);
       const prev = this.lastOther.get(n.voice);
       // D363: a band-only voice's note (a divisi) sounds as its parent but is not its line: no ornament of the line's, not its line's last note.
       if (!n.band) this.lastOther.set(n.voice, n.midi);
       // D205: an ornamented note sounds its ornament (its parts on the audio clock), its main note last.
       const orn = n.band ? undefined : this.ornaments.get(`${n.voice}:${n.on}`);
-      let parts = orn ? realiseHeld(this.f, orn, n.on, n.dur, sh.hold, n.midi, prev, this.bpm) : [[n.on, 0, n.midi] as [number, number, number]];
+      let parts = orn ? realiseHeld(this.f, orn, n.on, n.dur, sh.hold, n.midi, prev, this.bpmAt(n.on)) : [[n.on, 0, n.midi] as [number, number, number]];
       // D385: on the piano a trill is a pianist's (piano-trill.ts): unsnapped, its upper notes lighter and uneven,
       // overlapped with the dampers half-seated, the two pitches from two recordings; from the main note where
       // a whole-piece reading plays it (Busoni's own realisation).
@@ -1277,7 +1427,7 @@ export class ProtoGame {
           this.manualSeen[n.voice] = key;
         }
       }
-      const uni = this.unisonPlay(n.voice, n.on, vv.pan ?? 0);
+      const uni = n.as ? {} : this.unisonPlay(n.voice, n.on, vv.pan ?? 0);
       const fdb = fm ? 10 ** (fm.db / 20) : 1;
       // D504: the continuo on the bass's note where the piece's script has it (an ornamented note: the bass alone).
       const ct = parts.length === 1 && !n.band ? (this.continuo?.at(n.on, n.voice) ?? null) : null;
@@ -1292,12 +1442,12 @@ export class ProtoGame {
         const art = { ...(q === 0 && jn.legato ? { legato: true, from: jn.from } : {}), ...(last && jn.tie ? { tie: jn.tie } : {}), ...(last && jn.final ? { final: true } : {}), ...(last && jn.apart ? { apart: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.dampMul ? { dampMul: jn.dampMul } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}) };
         const tdb = ptr?.db[q] ?? 0;
         const tr = ptr ? { vel: (jn.vel ?? 0) + tdb, dampMul: Math.max(PIANO_TRILL.dampMul, jn.dampMul ?? 1), altSample: ptr.partner[q] } : {};
-        const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, this.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}) });
-        if (sd) this.band.push({ sd, until: pat + plen + (last ? ext : 0) + 0.6 });
+        const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, this.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...(n.as ? { spare: true } : {}) });
+        if (sd) this.band.push({ sd, until: pat + plen + (last ? ext : 0) + 0.6, end: pat + plen + (last ? ext : 0) });
         if (sd && last && ext) this.bandT!.hold(hx, sd, orn ? pon + pdur : n.on + n.dur * sh.hold, sh.over + sh.nudge);
       }
-      for (const sd of this.subj.layers(ch, sv.sn, n.midi, at, len + ext, vv, follow(sh, this.feel) * (this.labGain?.[n.voice] ?? 1))) {
-        this.band.push({ sd, until: at + len + ext + 0.8 });
+      for (const sd of n.as ? [] : this.subj.layers(ch, sv.sn, n.midi, at, len + ext, vv, follow(sh, this.feel) * (this.labGain?.[n.voice] ?? 1))) {
+        this.band.push({ sd, until: at + len + ext + 0.8, end: at + len + ext });
         if (ext) this.bandT!.hold(hx, sd, n.on + n.dur * sh.hold, sh.over + sh.nudge);
       }
     }
@@ -1305,48 +1455,16 @@ export class ProtoGame {
     // voice sounds only from a touch, under any audio setting (the owner: "it was playing the first note of
     // the player's voice automatically even if I didn't tap").
     if (this.band.length > 64) this.band = this.band.filter((b) => b.until > ch.ctx.currentTime);
-    if (this.bandPerformed.length > 32) this.bandPerformed = this.bandPerformed.filter((p) => p.end > this.now - 2 * this.tps);
+    if (this.bandPerformed.length > 32) this.bandPerformed = this.bandPerformed.filter((p) => p.end > this.now - this.secT(2, this.now));
     this.tieStep();
     this.trills();
     this.shakeFrames();
     // D364: a prepared note whose note before is still held past its PERFECT window: the hold-over armed.
     this.holdOvers();
-    // Notes gone by unplayed: missed, a frame's grace late (D191: a tap at the window's very end,
-    // handled after the frame, was refused); each one missed (a chord once) a slip.
-    const grace = SWEEP_GRACE_S * this.tps;
-    let missed = 0;
     // D457: a take played back: shown as it was judged, nothing judged now.
     if (this.listen) this.listenStep(horizon);
     for (const b of this.backing) this.playTake(b, horizon);
-    // D334: MECH.prepLate "lift": a note a thumb is still prepared on waits for the other thumb's lift.
-    const kept = new Set<LaneNote>();
-    if (MECH.prepare && MECH.prepLate === "lift") for (const h of this.held.values()) if (h.wait?.prep) for (const j of chordOf(this.tracks[h.k].notes, h.wait.i)) kept.add(this.tracks[h.k].notes[j]);
-    // D364: an armed hold-over waits for the lift until its share of the note (then missed, as without it).
-    for (const h of this.held.values()) {
-      const ho = h.wait?.prep?.hold;
-      if (ho && ho.at >= 0 && this.now <= ho.until) kept.add(this.tracks[h.k].notes[h.wait!.i]);
-    }
-    // D491: a note already due when the game was paused keeps a whole late window from the pause point.
-    const od = this.overdue;
-    if (od && this.now > od.until) this.overdue = null;
-    else if (od) for (const t of this.tracks) for (const n of t.notes) if (n.state === "pending" && n.on < od.at) kept.add(n);
-    for (const t of this.listen ? [] : this.tracks) {
-      const ons = new Set<number>();
-      for (const n of t.notes) if (n.state === "pending" && !n.ride && !kept.has(n) && this.now - grace > n.on + this.opt.late) ons.add(n.on);
-      if (!ons.size) continue;
-      for (const on of ons) this.diagNote("MISS", this.tracks.indexOf(t), on, undefined, t.notes.findIndex((n) => n.on === on));
-      for (const on of ons) this.runMissed(this.tracks.indexOf(t), t.notes.findIndex((n) => n.on === on));
-      for (const on of ons) this.slideMissed(this.tracks.indexOf(t), t.notes.findIndex((n) => n.on === on));
-      if (this.tap) for (const on of ons) this.tap({ kind: "miss", tick: on, track: this.tracks.indexOf(t), i: t.notes.findIndex((n) => n.on === on), midi: t.notes.find((n) => n.on === on)?.midi ?? 0 });
-      // D262's traced line, its first note missed: D494, no longer played by itself (only touches sound the player's voice).
-      sweep(kept.size ? t.notes.filter((n) => !kept.has(n)) : t.notes, this.now - grace, this.opt);
-      missed += ons.size;
-    }
-    if (missed) {
-      for (let s = 0; s < missed; s++) this.slip(0);
-      // D419 (the audit): MISS on the bar whose turn it was (it showed on the right bar always).
-      this.grade = { text: "MISS", at: performance.now(), side: this.thumbNext() ?? undefined };
-    }
+    this.sweepMisses(this.now);
     this.judgeEntries();
     this.judgeStrettos();
     this.judgeCadences();
@@ -1355,7 +1473,8 @@ export class ProtoGame {
     for (const h of this.held.values()) if (h.open && this.overstays(h)) this.judgeEnd(h, this.now);
     // D198: the crowd lost: the run ends here (not in the lessons, nor with NO FAIL).
     if (this.o.fail && this.crowd <= 0 && this.failedAt === null) {
-      this.failedAt = this.now;
+      // D1081: lost in a repeat's second pass: the grade is the first pass's, the rest of the piece unplayed.
+      this.failedAt = this.rep?.pass === 2 ? this.repeatSettle(true) : this.now;
       this.stopAll();
       return true;
     }
@@ -1372,9 +1491,49 @@ export class ProtoGame {
     return false;
   }
 
+  /**
+   * The notes gone by unplayed, missed (the step's sweep). D1081: `now` and `before` let REPEAT's jump finish the section's
+   * notes at its end (the clock is then at the section's start): only notes starting before `before` are judged.
+   */
+  private sweepMisses(now: number, before = Infinity) {
+    // Notes gone by unplayed: missed, a frame's grace late (D191: a tap at the window's very end,
+    // handled after the frame, was refused); each one missed (a chord once) a slip.
+    const grace = (on: number) => this.secT(SWEEP_GRACE_S, on);
+    let missed = 0;
+    // D334: MECH.prepLate "lift": a note a thumb is still prepared on waits for the other thumb's lift.
+    const kept = new Set<LaneNote>();
+    if (MECH.prepare && MECH.prepLate === "lift") for (const h of this.held.values()) if (h.wait?.prep) for (const j of chordOf(this.tracks[h.k].notes, h.wait.i)) kept.add(this.tracks[h.k].notes[j]);
+    // D364: an armed hold-over waits for the lift until its share of the note (then missed, as without it).
+    for (const h of this.held.values()) {
+      const ho = h.wait?.prep?.hold;
+      if (ho && ho.at >= 0 && this.now <= ho.until) kept.add(this.tracks[h.k].notes[h.wait!.i]);
+    }
+    // D491: a note already due when the game was paused keeps a whole late window from the pause point.
+    const od = this.overdue;
+    if (od && this.now > od.until) this.overdue = null;
+    else if (od) for (const t of this.tracks) for (const n of t.notes) if (n.state === "pending" && n.on < od.at) kept.add(n);
+    for (const t of this.listen ? [] : this.tracks) {
+      const ons = new Set<number>();
+      for (const n of t.notes) if (n.state === "pending" && !n.ride && !kept.has(n) && now - grace(n.on) > n.on + this.lateAt(n.on) && n.on < before) ons.add(n.on);
+      if (!ons.size) continue;
+      for (const on of ons) this.diagNote("MISS", this.tracks.indexOf(t), on, undefined, t.notes.findIndex((n) => n.on === on));
+      for (const on of ons) this.runMissed(this.tracks.indexOf(t), t.notes.findIndex((n) => n.on === on));
+      for (const on of ons) this.slideMissed(this.tracks.indexOf(t), t.notes.findIndex((n) => n.on === on));
+      if (this.tap) for (const on of ons) this.tap({ kind: "miss", tick: on, track: this.tracks.indexOf(t), i: t.notes.findIndex((n) => n.on === on), midi: t.notes.find((n) => n.on === on)?.midi ?? 0 });
+      // D262's traced line, its first note missed: D494, no longer played by itself (only touches sound the player's voice).
+      sweep(t.notes.filter((n) => !kept.has(n) && n.on < before), this.tmap ? now : now - grace(0), this.opt, this.tmap ? grace : undefined);
+      missed += ons.size;
+    }
+    if (missed) {
+      for (let s = 0; s < missed; s++) this.slip(0);
+      // D419 (the audit): MISS on the bar whose turn it was (it showed on the right bar always).
+      this.grade = { text: "MISS", at: performance.now(), side: this.thumbNext() ?? undefined };
+    }
+  }
+
   /** D413: the silent moment before his demonstration begins (at most a beat, about half a second), in ticks. */
   private demoLead(): number {
-    return Math.min(this.beat, DEMO_LEAD_S * this.tps);
+    return Math.min(this.beat, this.secT(DEMO_LEAD_S, this.entry));
   }
 
   countIn(): number {
@@ -1396,9 +1555,9 @@ export class ProtoGame {
   next(k = 0): number {
     const notes = this.tracks[k].notes;
     // D345: from the first note not yet too late (the notes in time order), not from the piece's first each frame.
-    for (let i = firstAtOrAfter(notes, this.now - this.opt.late); i < notes.length; i++) {
+    for (let i = firstAtOrAfter(notes, this.now - this.opt.late * (this.tmap ? this.tmap.maxRate : 1)); i < notes.length; i++) {
       const n = notes[i];
-      if (n.state === "pending" && !n.ride && n.on >= this.now - this.opt.late && !(i > 0 && notes[i - 1].on === n.on)) return i;
+      if (n.state === "pending" && !n.ride && n.on >= this.now - this.lateAt(n.on) && !(i > 0 && notes[i - 1].on === n.on)) return i;
     }
     return -1;
   }
@@ -1407,7 +1566,7 @@ export class ProtoGame {
   private nearestPending(k: number, t: number): number {
     let best = -1;
     this.tracks[k].notes.forEach((n, i) => {
-      if (n.state !== "pending" || n.ride || t < n.on - this.opt.early || t > n.on + this.opt.late) return;
+      if (n.state !== "pending" || n.ride || t < n.on - this.earlyAt(n.on) || t > n.on + this.lateAt(n.on)) return;
       if (best < 0 || Math.abs(t - n.on) < Math.abs(t - this.tracks[k].notes[best].on)) best = i;
     });
     return best;
@@ -1458,7 +1617,7 @@ export class ProtoGame {
       return { at: n.on, dur: n.dur, step: n.step, d, join: rn?.join ?? null, short: rn?.short ?? null, accent: rn?.accent ?? null, shake: o ? shakeOf(o) : null };
     });
     // D370: the thumbs by the music's intent (fingering.ts planFingerings: the best plan).
-    const touches = planTouches(planNotes, { overlap: this.f.tpq / 16, slides: this.o.coach === "slide", sec: 1 / this.tps });
+    const touches = planTouches(planNotes, { overlap: this.f.tpq / 16, slides: this.o.coach === "slide", sec: 1 / (this.tps * this.rate(this.entry)) });
     const planned = touches.map((t) => ({ ...t, i: heads[t.i].i }));
     // D379 (6.7, over-legato): the thumbs taking turns, each note held on past the next strike (a third of the gap), so it rings (D376).
     if (this.o.coach === "ring")
@@ -1475,10 +1634,10 @@ export class ProtoGame {
         t.side = one;
         t.slid = false;
         const next = planned[p + 1];
-        if (next) t.off = Math.min(t.off, next.on - Math.max(this.f.tpq / 16, 0.07 * this.tps));
+        if (next) t.off = Math.min(t.off, next.on - Math.max(this.f.tpq / 16, this.secT(0.07, next.on)));
       });
     // D409: the plan's sparse marks (fingering.ts suggestionMarks), on the thumbs as finally given (6.7's turns), keyed by the track's note.
-    this.marksMemo = new Map(suggestionMarks(planNotes, planned, { sec: 1 / this.tps }).map((m) => [m.i, m]));
+    this.marksMemo = new Map(suggestionMarks(planNotes, planned, { sec: 1 / (this.tps * this.rate(this.entry)) }).map((m) => [m.i, m]));
     return (this.planMemo = planned);
   }
   private planMemo: Touch[] | null = null;
@@ -1518,7 +1677,7 @@ export class ProtoGame {
           // or D424's portamento along the move).
           const prevOn = plan[p - 1].on;
           const from = prevOn + DEMO_SLIDE_FROM * (t.on - prevOn);
-          const steps = Math.max(3, Math.min(24, Math.round(((t.on - from) / this.tps) * DEMO_SLIDE_FPS)));
+          const steps = Math.max(3, Math.min(24, Math.round(((t.on - from) / (this.tps * this.rate(t.on))) * DEMO_SLIDE_FPS)));
           const way: { y0?: number } = {};
           for (let k = 1; k <= steps; k++)
             q.push({
@@ -1547,7 +1706,7 @@ export class ProtoGame {
           const sh = t.shake;
           // D353: the legs as quick as the contour reader asks (each within half its mordent leg), from the landing.
           const span = Math.max(this.f.tpq / 8, (t.off - t.on) * 0.6);
-          const leg = Math.min(span / (sh.need + 1), ((0.5 * this.shakeTh().Lm) / 1000) * this.tps);
+          const leg = Math.min(span / (sh.need + 1), this.ticksOf(0.5 * this.shakeTh().Lm, t.on));
           for (let m = 1; m <= sh.need; m++)
             q.push({ tick: t.on + leg * m, act: () => this.move(id, { side: t.side, x: xOf(t.side, t.d), y: this.drawnY({ step: t.step, midi: demoNotes[t.i]?.midi ?? 0 }) - (m % 2 ? sh.first : 0) * this.ladderRow, w: W, h: H }, performance.now()) });
         }
@@ -1573,7 +1732,7 @@ export class ProtoGame {
       plan.forEach((t, p) => {
         t.side = "right";
         const next = plan[p + 1];
-        if (next && !next.slid) t.off = Math.min(t.off, next.on - Math.max(this.f.tpq / 16, 0.07 * this.tps));
+        if (next && !next.slid) t.off = Math.min(t.off, next.on - Math.max(this.f.tpq / 16, this.secT(0.07, next.on)));
       });
     // D364, "appoggiatura": prepared throughout (as "prepared"), and where a note takes the hold-over
     // (holdOverAt) the thumb on the note before holds it past the beat to the textbook half of the note
@@ -1623,8 +1782,9 @@ export class ProtoGame {
       const idx = this.readingIndex();
       const rd = this.o.reading;
       const notes = this.tracks[0].notes;
-      const gap = (0.04 * this.tps) | 0;
+      const gapAt = (on: number) => (0.04 * this.tps * this.rate(on)) | 0;
       plan.forEach((t, p) => {
+        const gap = gapAt(t.on);
         const place = idx.get(`0:${notes[t.i].on}`);
         if (place === undefined || !rd.notes[place]?.accent || t.slid) return;
         if (MECH.glenn) {
@@ -1643,6 +1803,7 @@ export class ProtoGame {
     if (style === "lean" || style === "breath" || style === "broaden") {
       const want = style === "lean" ? "agogic" : style;
       const tickPerMs = this.tps / 1000;
+      const perMsAt = (on: number) => tickPerMs * this.rate(on);
       plan.forEach((t, p) => {
         if (t.slid || p === 0) return;
         const gr = this.graceFor(0, t.i);
@@ -1650,7 +1811,7 @@ export class ProtoGame {
         const perf = this.relAt(MECH.perfectMs, 0, t.i);
         if (gr.ms < perf + 20) return;
         const late = (perf + gr.ms) / 2;
-        t.land = t.on + late * tickPerMs;
+        t.land = t.on + late * perMsAt(t.on);
         t.off = Math.max(t.off, t.land + this.f.tpq / 8);
         // The note before held on to the late strike where it was joined (the lean is in time, not a gap).
         const prev = plan[p - 1];
@@ -1743,7 +1904,7 @@ export class ProtoGame {
   private runsOf(k: number): { rule: Map<number, Run>; member: Map<number, Run> } {
     const key = `${MECH.runMinNotes}:${MECH.runIoiMs}`;
     if (this.runsMemo?.key !== key) {
-      const rule = this.tracks.map((t) => findRuns(t.notes, (a, b) => ((b - a) / this.tps) * 1000, MECH.runMinNotes, MECH.runIoiMs));
+      const rule = this.tracks.map((t) => findRuns(t.notes, (a, b) => ((b - a) / (this.tps * this.rate((a + b) / 2))) * 1000, MECH.runMinNotes, MECH.runIoiMs));
       const member = rule.map((m) => {
         const all = new Map(m);
         for (const r of m.values()) all.set(r.notes[0], r);
@@ -1785,7 +1946,7 @@ export class ProtoGame {
       for (const j of run.notes) this.runAccepted.delete(`${k}:${j}`);
     }
     const pts = this.runPts.get(key) ?? [];
-    pts.push({ t: this.now / this.tps, y });
+    pts.push({ t: this.secOf(this.now), y });
     this.runPts.set(key, pts);
     if (i === run.last) this.runDue.push({ k, run });
   }
@@ -1920,7 +2081,7 @@ export class ProtoGame {
         const R = this.ladderRow;
         const asked = stepPitch(this.rows.stepAt(c.y), n);
         // D317: the lab's parameters (MECH: by default D286's, D289's and D296's constants), and why (the tap).
-        const fresh = (t?: { tick: number; moved?: boolean }) => !!t && !t.moved && this.now - t.tick <= ownFreshSeconds(this.beat / this.tps) * this.tps;
+        const fresh = (t?: { tick: number; moved?: boolean }) => !!t && !t.moved && this.now - t.tick <= ownFreshSeconds(this.beat / (this.tps * this.rate(t.tick))) * this.tps * this.rate(t.tick);
         const own = this.lastBySide[c.side];
         if (m.size < 0 || !own || !fresh(own)) {
           this.ladderWhy = { ref: "free", freeWhy: m.size < 0 ? "first note" : !own ? "first touch" : own.moved ? "moved since" : "too old" };
@@ -2074,6 +2235,10 @@ export class ProtoGame {
     const h: Held = { across: c.x / Math.max(1, c.w), side: c.side, k: this.line ? this.rowTrack(c, ts) : this.hands && this.road ? this.touchTrack(this.laneOfX(c.x, c.w), ts) : this.trackOf(c.side), x0: c.x, ax: c.x, ay: c.y, note: -1, chord: [], sounds: [], midi: 0, cell: this.cellAt(c), d0: d, trail: [{ t: ts, y: c.y }], t0: ts, row: c.y >= c.h - PAD_SPLIT ? 1 : 0 };
     // D311: where across it landed (the attack); BLUETOOTH MODE's next notes of the voice take it too.
     h.land = this.landAt(c);
+    // D1055 (MECH.bow): the thumb's bow from its landing (its place along its own bar, in px).
+    if (bowedNow() && this.proto.layout === "bars") h.bow = new BowHand(this.evMs(), h.land * c.w * BAR, c.w * BAR);
+    // D1061 (MECH.guitar): the thumb's pick and bend from its landing (strength across its bar).
+    if (MECH.guitar && this.proto.layout === "bars" && guitarNow(voicing(this.tracks[h.k].voice, this.f.voices.length, true).patch)) h.guitar = new GuitarHand(this.evMs(), h.land, c.w * BAR);
     this.lastLand[h.k] = h.land;
     this.landNow[c.side] = h.land;
     // D425: the strike's strength, given (the demonstration) or read from the motion sensor just after the touchdown.
@@ -2146,7 +2311,7 @@ export class ProtoGame {
     // D261: where each thumb plays only its own notes (Prelude 1's tops and bass), the gaps between
     // them are not rests: only a line's first note is free; the rest follow its contour lane by lane.
     if (this.arc?.strike && this.f.kind === "prelude") return t.notes.findIndex((x) => !x.ride) === i;
-    return this.restBefore(i, k) >= this.restMin;
+    return this.restBefore(i, k) >= this.restMinAt(this.tracks[k].notes[i]?.on ?? this.now);
   }
   /** D217: the rest before note i (from the end of whatever sounded last, the riding notes included), in ticks; Infinity for the first. */
   private restBefore(i: number, k: number): number {
@@ -2157,8 +2322,8 @@ export class ProtoGame {
     for (let q = i - 1; q >= 0 && notes[q].on >= notes[j].on; q--) if (notes[q].on < notes[i].on) end = Math.max(end, notes[q].on + notes[q].dur);
     return notes[i].on - end;
   }
-  private get restMin(): number {
-    return this.beat / this.tps < 0.5 ? Math.max(this.beat, this.f.barTicks / 2) : this.beat;
+  private restMinAt(tick: number): number {
+    return this.beat / (this.tps * this.rate(tick)) < 0.5 ? Math.max(this.beat, this.f.barTicks / 2) : this.beat;
   }
   /**
    * D217: a note where the lanes may recentre without an open bar: after a long note (a beat or more)
@@ -2217,7 +2382,7 @@ export class ProtoGame {
     if (p.at !== undefined && this.msOf(Math.min(p.at, tk), Math.max(p.at, tk)) < MECH.slurRollMinMs) return null;
     // D329: RELATIVE, the share alone (no cap in ms).
     const share = MECH.slurEarlyShare * (notes[next].on - p.on);
-    const reach = MECH.timing === "relative" ? share : Math.min((MECH.slurEarlyMaxMs / 1000) * this.tps, share);
+    const reach = MECH.timing === "relative" ? share : Math.min(this.ticksOf(MECH.slurEarlyMaxMs, notes[next].on), share);
     return { i: next, open: notes[next].on - reach };
   }
   /** D318: thumbs waiting, down, for the note they landed early for (slurNext): each strikes it as its time comes. */
@@ -2276,7 +2441,7 @@ export class ProtoGame {
     const prevSide = this.lastTouch?.side;
     this.play(id, h, w.i, v, false, h.d0);
     // D329: its own takeover window (D318 read the double contact's), RELATIVE scaled by the note's time between notes.
-    if (v.ok && takeable) this.slid = { kind: "wait", k: h.k, i: w.i, id, holder: h, tick: at, until: notes[w.i].on + (this.relAt(MECH.waitTakeMs, h.k, w.i) / 1000) * this.tps, own, trail, chain, prevSide };
+    if (v.ok && takeable) this.slid = { kind: "wait", k: h.k, i: w.i, id, holder: h, tick: at, until: notes[w.i].on + this.ticksOf(this.relAt(MECH.waitTakeMs, h.k, w.i), notes[w.i].on), own, trail, chain, prevSide };
   }
 
   /**
@@ -2304,7 +2469,7 @@ export class ProtoGame {
     // From prepShare of the way from the other thumb's strike (or the note before's onset, if earlier) to
     // the note: 1, from that strike, less a frame (the two thumbs in the same frame: the owner's 0–9 ms).
     const from = Math.min(p.on, p.at ?? p.on);
-    const open = notes[next].on - MECH.prepShare * (notes[next].on - from) - (PREP_FRAME_MS / 1000) * this.tps;
+    const open = notes[next].on - MECH.prepShare * (notes[next].on - from) - this.ticksOf(PREP_FRAME_MS, notes[next].on, true);
     return tk >= open ? next : -1;
   }
   /** D334: how the prepared note now sounding was sounded ("pull-off", "press"); a landing while the other holds is a "hammer-on". */
@@ -2399,7 +2564,7 @@ export class ProtoGame {
       const i = w.wait!.i;
       const n = notes[i];
       if (n?.state !== "pending") continue;
-      const perfect = n.on + (this.relAt(MECH.perfectMs, w.k, i) / 1000) * this.tps;
+      const perfect = n.on + this.ticksOf(this.relAt(MECH.perfectMs, w.k, i), n.on);
       if (this.now < perfect) continue;
       const b = this.before(i, w.k);
       const holder = [...this.held.values()].find((o) => o !== w && o.k === w.k && !o.wait && o.sounds.length && b >= 0 && chordOf(notes, b).includes(o.note));
@@ -2509,7 +2674,7 @@ export class ProtoGame {
     // D331: the next note, when this touch fell on the near side of the halfway line of one already struck
     // (not while the same thumb's earlier contact is still down: a roll).
     if (i < 0 && at.c && ![...this.held.values()].some((o) => o !== h && o.side === h.side && o.k === h.k)) {
-      i = strikeNext(notesK, tk, wo, (MECH.doubleMs / 1000) * this.tps);
+      i = strikeNext(notesK, tk, wo, this.ticksOf(MECH.doubleMs, tk));
       if (i >= 0) for (const j of chordOf(notesK, i)) notesK[j].via ??= "touch";
     }
     // D334, PREPARED (B+): a landing B would call a stray, while the other thumb holds the note before,
@@ -2584,6 +2749,10 @@ export class ProtoGame {
       for (const s of h.sounds) s.shape?.(sv);
       if (h.armed?.state === "hit") for (const s of h.armed.own) s.shape?.(sv);
     }
+    // D1055: the bow (MECH.bow): the thumb's motion along its own bar.
+    if (h.bow && !h.passive && this.proto.layout === "bars") h.bow.move(this.evMs(), this.landAt(c) * c.w * BAR, this.bowSounds(h));
+    // D1061, D1062: the guitar's hard pick and bend (MECH.guitar): the thumb across its own bar from its landing.
+    if (h.guitar && !h.passive && this.proto.layout === "bars") h.guitar.move(this.evMs(), this.landAt(c), this.bowSounds(h));
     const t = this.tickOf(ts);
     // D318: down early for its note: where it is now judges it; it slides nowhere meanwhile.
     if (h.wait) {
@@ -2724,12 +2893,12 @@ export class ProtoGame {
       o.sounded = true;
       h.ornRead = true;
       if (o.kind === "trill") {
-        const nachschlag = !o.signs.includes("R") && nachschlagAt(this.f, n.on, o.main, n.dur, this.bpm);
-        const parts = freeOrnamentParts(this.f, "trill", n.on, o.main, t, o.by, this.bpm, o.signs, { nachschlag });
+        const nachschlag = !o.signs.includes("R") && nachschlagAt(this.f, n.on, o.main, n.dur, this.bpmAt(n.on));
+        const parts = freeOrnamentParts(this.f, "trill", n.on, o.main, t, o.by, this.bpmAt(n.on), o.signs, { nachschlag });
         if (parts.length) this.startTrill(h, parts, t, o.main, o.v, o.play, this.perform(h, "trill", false), nachschlag);
       } else {
         const kind: FreeKind = o.kind === "mordent" ? "mordent" : o.kind === "turn" ? "turn" : "short";
-        const parts = freeOrnamentParts(this.f, kind, n.on, o.main, t, o.by, this.bpm, o.signs, { prevMidi: o.prevMidi });
+        const parts = freeOrnamentParts(this.f, kind, n.on, o.main, t, o.by, this.bpmAt(n.on), o.signs, { prevMidi: o.prevMidi });
         if (parts.length) this.soundParts(h, parts, t, o.v, o.play, this.perform(h, kind, false));
       }
     } else if (more && o.kind === "trill" && h.trill) this.trillOn(h, t);
@@ -2747,7 +2916,7 @@ export class ProtoGame {
   }
   /** D353: the contour reader's thresholds at the tempo played (the beat of the metre, MECH's ORNAMENTS). */
   private shakeTh(): ShakeThresholds {
-    return shakeThresholds(this.beat / this.tps, this.ladderRow);
+    return shakeThresholds(this.beat / (this.tps * this.rate(this.now)), this.ladderRow);
   }
   /**
    * D314, FREE ORNAMENTS: on LADDER a held note struck right, alone, still due and without a written
@@ -2795,7 +2964,8 @@ export class ProtoGame {
     while (j < notes.length && notes[j].on === n.on) j++;
     if (notes[j]?.ride) return false;
     // Room for the quickest two-leg gesture and a mordent's two notes (I.2.1 §19: the more notes, the longer the note).
-    const unitMs = (60000 / this.bpm) * ornamentUnit(this.bpm / 2);
+    const bpmHere = this.bpmAt(n.on);
+    const unitMs = (60000 / bpmHere) * ornamentUnit(bpmHere / 2);
     return this.msOf(n.on, n.on + n.dur) >= 2 * FREE_LEG_MIN_MS + 2 * unitMs;
   }
   /** D353: what the free reader read: a two-leg form named (or the turn after the note), a trill; a further leg keeps a trill going. */
@@ -2827,10 +2997,10 @@ export class ProtoGame {
     let nachschlag = false;
     if (kind === "trill") {
       // D353: no room for four trill notes and the Nachschlag: the turn, "when time is short" (I.2.4 §9).
-      if (end - t < 6 * trillUnit(60 / this.bpm, MECH.trillPerSecond) * this.f.tpq) kind = "turn";
-      else nachschlag = nachschlagAt(this.f, n.on, n.midi, n.dur, this.bpm);
+      if (end - t < 6 * trillUnit(60 / this.bpmAt(n.on), MECH.trillPerSecond) * this.f.tpq) kind = "turn";
+      else nachschlag = nachschlagAt(this.f, n.on, n.midi, n.dur, this.bpmAt(n.on));
     }
-    const parts = freeOrnamentParts(this.f, kind, n.on, n.midi, t, end, this.bpm, undefined, { nachschlag });
+    const parts = freeOrnamentParts(this.f, kind, n.on, n.midi, t, end, this.bpmAt(n.on), undefined, { nachschlag });
     if (!parts.length) return;
     const tone = h.tone!;
     h.ornRead = true;
@@ -2851,12 +3021,23 @@ export class ProtoGame {
     const now = this.chip.ctx.currentTime;
     if (h.trill) h.trill.settled = true;
     play = ornamentPlay(v, play);
+    // D1040 draft: the shake's own voice (shake-voice.ts): one note carrying the ornament's pitches (a slur), or each its own attack.
+    const sv = shakeVoice(preset().id, v.patch);
+    const carrier = sv?.kind === "slur" ? h.sounds.find((x) => x.glide) : undefined;
+    if (sv?.kind === "slur" && carrier) {
+      for (const sd of h.sounds) if (sd !== carrier) sd.stop(now + 0.02);
+      for (const [pon, , pm] of parts) carrier.glide!(pm, sv.tau, now + Math.max(0, this.timeAt(pon) - this.timeAt(t)));
+      h.sounds = [carrier];
+      rec.parts.push(...parts);
+      return;
+    }
     for (const sd of h.sounds) sd.stop(now + 0.02);
     h.sounds = parts.map(([pon, pdur, pm], k) => {
       const at = now + Math.max(0, this.timeAt(pon) - this.timeAt(t));
       const last = k === parts.length - 1;
       // The Schneller's last note detached (I.2.8 §3: "never tied and never slurred").
-      return this.touchNote(pm, at, last ? HOLD_MAX : Math.max(0.03, this.timeAt(pon + pdur) - this.timeAt(pon)), v, { ...play, legato: !(last && detachLast) });
+      const hammer = sv?.kind === "hammer" && k > 0 ? { level: (play.level ?? 1) * sv.level, lp: Math.min(play.lp ?? Infinity, sv.lp) } : {};
+      return this.touchNote(pm, at, last ? HOLD_MAX : Math.max(0.03, this.timeAt(pon + pdur) - this.timeAt(pon)), v, { ...play, ...hammer, legato: !(last && detachLast) });
     });
     rec.parts.push(...parts);
   }
@@ -2880,22 +3061,30 @@ export class ProtoGame {
     // D385: on the piano a pianist's trill (piano-trill.ts); begun after the landing struck its upper note
     // (upperStruck), it goes on from the main note, and the upper note rings into it (no dry cut).
     const ptr = this.pianoTrillOf(parts, main, h.upperStruck || this.whole ? "main" : "upper", nachschlag);
-    for (const sd of h.sounds) sd.stop(now + (ptr ? PIANO_TRILL.overlap : 0.02));
-    h.sounds = [];
+    // D1040 draft: the shake's own voice (shake-voice.ts): a slur keeps the sounding note and moves its pitch.
+    const sv = ptr ? null : shakeVoice(preset().id, v.patch);
+    const carrier = sv?.kind === "slur" ? h.sounds.find((x) => x.glide) : undefined;
+    for (const sd of h.sounds) if (sd !== carrier) sd.stop(now + (ptr ? PIANO_TRILL.overlap : 0.02));
+    h.sounds = carrier ? [carrier] : [];
     h.upperStruck = false;
-    h.trill = { parts: ptr?.parts ?? parts, next: 0, last: t, main, v, play: ornamentPlay(v, play), settled: false, live: [], nachschlag, rec, ...(ptr ? { piano: ptr } : {}) };
+    h.trill = { parts: ptr?.parts ?? parts, next: 0, last: t, main, v, play: ornamentPlay(v, play), settled: false, live: carrier ? [{ sd: carrier, end: Infinity }] : [], nachschlag, rec, ...(ptr ? { piano: ptr } : {}), ...(carrier && sv?.kind === "slur" ? { carrier, tau: sv.tau } : {}), ...(sv?.kind === "hammer" ? { hammer: { level: sv.level, lp: sv.lp } } : {}) };
     this.trillStep(h, t);
   }
   /** D385: a trill's realisation as a pianist plays it, on the piano only (undefined elsewhere, or no room). */
   private pianoTrillOf(parts: [number, number, number][], main: number, start: "upper" | "main", nachschlag?: boolean): PianoTrill | undefined {
     if (styleOf(preset().id) !== "piano" || parts.length < 4) return undefined;
-    return pianoTrill(parts, main, this.tps, { start, nachschlag: nachschlag ?? parts.some((x) => x[2] < main), character: trillCharacter(this.beat / this.tps) });
+    const tpsHere = this.tps * this.rate(parts[0][0]);
+    return pianoTrill(parts, main, tpsHere, { start, nachschlag: nachschlag ?? parts.some((x) => x[2] < main), character: trillCharacter(this.beat / tpsHere) });
   }
   /** D385: a trill note's Play on the piano: its dB, the dampers half-seated, the other recording for its pitch. */
   private trillPlay(r: NonNullable<Held["trill"]>, i: number, play: Play): Play {
     const p = r.piano;
     if (!p || i >= p.db.length) return play;
     return { ...play, level: (play.level ?? 1) * 10 ** (p.db[i] / 20), dampMul: PIANO_TRILL.dampMul, altSample: p.partner[i] };
+  }
+  /** D1040 draft: a hammered trill note's Play (shake-voice.ts "hammer"): softer and darker than the pluck. */
+  private hammerPlay(r: NonNullable<Held["trill"]>): Partial<Play> {
+    return r.hammer ? { level: (r.play.level ?? 1) * r.hammer.level, lp: Math.min(r.play.lp ?? Infinity, r.hammer.lp) } : {};
   }
   /** D319: a leg of the shake: the trill goes on. */
   private trillOn(h: Held, t: number) {
@@ -2916,7 +3105,7 @@ export class ProtoGame {
       h.sounds = r.live.map((x) => x.sd);
     };
     // Settled when the shaking stopped (or the note was judged ended under the thumb).
-    if (r.next < r.parts.length && (!h.open || (MECH.trillFollowsShake && now - r.last > (MECH.trillStopMs / 1000) * this.tps))) {
+    if (r.next < r.parts.length && (!h.open || (MECH.trillFollowsShake && now - r.last > this.ticksOf(MECH.trillStopMs, now)))) {
       // The shaking stopped: the main note, held, from the end of the trill's note now sounding.
       const prev = r.parts[r.next - 1];
       let from = prev ? Math.max(now, prev[0] + prev[1]) : now;
@@ -2932,25 +3121,33 @@ export class ProtoGame {
           const at = audioAt(from);
           const len = Math.max(0.03, this.timeAt(from + g) - this.timeAt(from));
           const ov = r.piano ? PIANO_TRILL.overlap : 0;
+          if (r.carrier) {
+            r.carrier.glide!(pm, r.tau, at);
+            r.rec?.parts.push([from, g, pm]);
+            from += g;
+            continue;
+          }
           keep(this.touchNote(pm, at, len + ov, r.v, r.piano ? { ...r.play, legato: true, dampMul: PIANO_TRILL.dampMul, level: (r.play.level ?? 1) * 10 ** (PIANO_TRILL.auxDb / 20) } : { ...r.play, legato: true }), at + len + ov);
           r.rec?.parts.push([from, g, pm]);
           from += g;
         }
       }
       const at = audioAt(from);
-      keep(this.touchNote(r.main, at, HOLD_MAX, r.v, { ...r.play, legato: true }), at + HOLD_MAX);
+      if (r.carrier) r.carrier.glide!(r.main, r.tau, at);
+      else keep(this.touchNote(r.main, at, HOLD_MAX, r.v, { ...r.play, ...this.hammerPlay(r), legato: true }), at + HOLD_MAX);
       r.rec?.parts.push([from, Math.max(1, end - from), r.main]);
       r.next = r.parts.length;
       r.settled = true;
       return;
     }
-    const ahead = now + TRILL_AHEAD_S * this.tps;
+    const ahead = now + this.secT(TRILL_AHEAD_S, now);
     while (r.next < r.parts.length && r.parts[r.next][0] <= ahead) {
       const [pon, pdur, pm] = r.parts[r.next];
       const last = r.next === r.parts.length - 1;
       const at = audioAt(pon);
       const len = (last ? HOLD_MAX : Math.max(0.03, this.timeAt(pon + pdur) - this.timeAt(pon))) + (r.piano?.over[r.next] ?? 0);
-      keep(this.touchNote(pm, at, len, r.v, this.trillPlay(r, r.next, { ...r.play, legato: true })), at + len);
+      if (r.carrier) r.carrier.glide!(pm, r.tau, at);
+      else keep(this.touchNote(pm, at, len, r.v, this.trillPlay(r, r.next, { ...r.play, ...(r.next > 0 ? this.hammerPlay(r) : {}), legato: true })), at + len);
       r.rec?.parts.push([pon, pdur, pm]);
       r.next++;
     }
@@ -3154,6 +3351,11 @@ export class ProtoGame {
    * the slide arrives (play). Only the sound: the slide's judging (D376/D378) is unchanged. `y` null (a
    * shake took the thumb, no slide to make): back to the note held. Keyboards, the lute: never (touchFamily null).
    */
+  /** D1072: the track's voice a bowed string (the consort's recorded violin, viola, cello: STRING CONSORT, BAROQUE BAND, ORCHESTRA & ORGAN). */
+  private bowedString(k: number): boolean {
+    const pt = voicing(this.tracks[k].voice, this.f.voices.length, true).patch;
+    return !!pt?.bow && BOWED_SAMPLES.has(pt.sample ?? "");
+  }
   private slideTrack(h: Held, y: number | null | undefined) {
     const sd = h.sounds.length === 1 ? h.sounds[0] : undefined;
     // D438, D501: only where the slide sound is "instruments" (the strings', the voices', the lute's under "auto"; "d486" sounds the gesture at arrival: slideColour).
@@ -3161,6 +3363,8 @@ export class ProtoGame {
     // D426: the lute's slide over a fourth or more a glissando along the string (glenn.ts luteSlur), followed the same way.
     const lute = keyboardSlide(preset().id) === "slur";
     if (!sd?.glide || !(touchFamily(preset().id) || lute) || h.note < 0) return void (h.bent = undefined);
+    // D1072 (MECH.slideGlide "speed"): a bowed string's note slid from stays in tune while the thumb travels (the glide is the arriving note's).
+    if (MECH.slideGlide === "speed" && this.bowedString(h.k)) return void (h.bent = undefined);
     let m = h.midi;
     const notes = this.tracks[h.k].notes;
     const gl = typeof y === "number" && MECH.slides && !h.orn && !h.wait && h.chord.length === 1 ? this.glennLead(h, this.evMs()) : null;
@@ -3202,7 +3406,8 @@ export class ProtoGame {
     if (h.coule) return void (h.coule.i !== i && (h.coule.dead = true));
     const cur = notes[h.note];
     const fill = couleFill(cur, gl.n, (l) => this.alterAt(gl.n.on, l));
-    const unit = (60 / this.bpm) * ornamentUnit(this.bpm / 2);
+    const bpmHere = this.bpmAt(gl.n.on);
+    const unit = (60 / bpmHere) * ornamentUnit(bpmHere / 2);
     const at = couleTiming(fill.length, { now: this.timeAt(this.now), departOn: this.timeAt(cur.on), arriveOn: this.timeAt(gl.n.on), unit });
     if (!at || !h.tone) return;
     h.coule = { i, notes: fill, at, next: 0, v: h.tone.v, play: { ...h.tone.play, legato: true } };
@@ -3295,7 +3500,7 @@ export class ProtoGame {
   bandPerformed: Performed[] = [];
   /** D353: the ornaments the box draws now (the overlay): the band's and the player's, until faded (a second after their note). */
   overlay(): Performed[] {
-    const gone = this.now - 1.2 * this.tps;
+    const gone = this.now - this.secT(1.2, this.now);
     const out: Performed[] = this.bandPerformed.filter((p) => p.end > gone && p.parts[0][0] <= this.now);
     for (const p of this.performed.values()) if (p.end > gone && p.parts.length && p.parts[0][0] <= this.now) out.push(p);
     return out;
@@ -3347,7 +3552,7 @@ export class ProtoGame {
     // In the rest before it (after whatever sounded last), and not too long before it.
     const rest = this.restBefore(i, h.k);
     if (rest <= 0 || tk < n.on - rest) return false;
-    const lead = Math.max(SLIDE_IN.leadMs, (SLIDE_IN.leadBeats * this.beat * 1000) / this.tps);
+    const lead = Math.max(SLIDE_IN.leadMs, (SLIDE_IN.leadBeats * this.beat * 1000) / (this.tps * this.rate(n.on)));
     if (this.msOf(tk, n.on) > lead) return false;
     if ([...this.held.values()].some((o) => o !== h && o.slideIn?.i === i)) return false;
     const target = this.drawnY(n);
@@ -3426,7 +3631,7 @@ export class ProtoGame {
     // D208: only onto the next note still to play, and not before its time is near (half the early window).
     const notes = this.tracks[h.k].notes;
     const next = notes.findIndex((n) => n.state === "pending" && !n.ride);
-    if (next < 0 || t < notes[next].on - this.opt.early / 2) return false;
+    if (next < 0 || t < notes[next].on - this.earlyAt(notes[next].on) / 2) return false;
     const i = strike(notes, t, this.leanOpt(h.k), (j) => chordOf(notes, next).includes(j) && !h.chord.includes(j) && this.verdict(j, { c }, h.k).ok);
     if (i < 0) return false;
     // D318: as it was before the slide, should the other thumb land on the note at once (slideTaken).
@@ -3434,6 +3639,9 @@ export class ProtoGame {
     const trail = this.trailBySide[h.side]?.length ?? 0;
     const chain = this.chain;
     this.tap?.({ kind: "slide", tick: t, track: h.k, i, side: h.side, movedPx: h.ay - c.y });
+    h.slidRows = Math.abs(h.ay - c.y) / Math.max(1, this.ladderRow);
+    // (On the audio clock, D376's still moment: a replay's and a render's own.)
+    h.slidMs = h.gStillMs !== undefined ? this.evMs() - h.gStillMs : h.dragMs;
     h.ay = c.y;
     notes[i].via = "slide";
     // D426, THE PIANO'S HAIRPIN: the slid note's loudness from where the thumb is across the strip now (play: Play.hairpin).
@@ -3494,7 +3702,8 @@ export class ProtoGame {
   private slideColour(h: Held, i: number, to: number, expr: Play, v: ReturnType<typeof voicing>, fresh = false): boolean {
     const n = this.tracks[h.k].notes[i];
     if (!n || this.ornaments.has(`${this.voiceOf(h.k, i)}:${n.on}`)) return false;
-    const g = slideGesture(preset().id, h.midi, to, this.msOf(n.on, n.on + n.dur), scaleOfKey(keyAt(this.f, n.on)), MECH.upThird, v.patch);
+    // D1064 (MECH.guitar): a guitar's slide a quick glide, settled early in the note, up to a fifth (guitaring.ts guitarSlide).
+    const g = guitarNow(v.patch) ? guitarSlide(h.midi, to, this.msOf(n.on, n.on + n.dur)) : slideGesture(preset().id, h.midi, to, this.msOf(n.on, n.on + n.dur), scaleOfKey(keyAt(this.f, n.on)), MECH.upThird, v.patch);
     this.slideGestures.push({ i, name: g.name, from: h.midi, to });
     if (this.slideGestures.length > 64) this.slideGestures.shift();
     if (g.kind === "plain") return false;
@@ -3653,6 +3862,15 @@ export class ProtoGame {
     // D488: a landing inside the window lifted before its note without sliding in: struck from its landing.
     if (h.slideIn?.inWin && !h.slideIn.wait && this.tracks[h.k].notes[h.slideIn.i]?.state === "pending" && h.slideIn.best < SLIDE.tryShare * h.slideIn.need) this.slideInPlain(id, h);
     this.held.delete(id);
+    // D1057: a flick lifted at once ends on the spiccato (the stops after it then do nothing); D1058: its bow kept for a handover's join.
+    if (h.bow && !h.passive && !cancelled) {
+      const ms = this.evMs();
+      h.bow.lift(ms, this.bowSounds(h));
+      const out = h.bow.out(ms);
+      if (out) this.lastBow[h.k] = { ...out, ms };
+    }
+    // D1062: a bent string let back as it is let go.
+    if (h.guitar && !h.passive && !cancelled) h.guitar.lift(this.bowSounds(h));
     // D486: lifted on its way to a slide's note (or waiting on it, early): told if the note then goes by unplayed.
     const si = h.slideIn;
     if (si && !cancelled && this.tracks[h.k].notes[si.i]?.state === "pending" && (si.wait || si.best >= SLIDE.tryShare * si.need)) this.slLifted.push({ h, k: h.k, on: si.on, why: si.wait ? "early" : "lifted" });
@@ -3895,6 +4113,8 @@ export class ProtoGame {
       if (db) expr = { ...expr, level: (expr.level ?? 1) * dbToLevel(db), ...(hardFam === "bowed" || hardFam === "sung" ? { accent: Math.max(expr.accent ?? 0, 0.3) } : {}) };
     } else if (byTap) hardLate = true;
     const pitches = v.ok || v.wrong === undefined ? chord.map((j) => notes[j].midi) : [v.wrong];
+    // D1072: a bowed string's slide under MECH.slideGlide "enter" or "speed": the arriving note's own (below), not the sound going on.
+    const strSlide = slide && MECH.glenn && MECH.slideGlide !== "follow" && !piano && h.sounds.length === 1 && pitches.length === 1 && this.bowedString(h.k);
     // D213: the subject's effect under the note (the note's own sound below, its last made).
     for (const sd of h.fx ?? []) sd.stop();
     const n1 = notes[i];
@@ -3920,7 +4140,7 @@ export class ProtoGame {
       h.bent = undefined;
       h.tone = { v: sv?.v ?? voiceV, play: { ...expr, legato: true } };
       this.tap?.({ kind: "drag", tick: this.now, track: h.k, i, side: h.side, from: h.midi, to: pitches[0], how: ls.gliss ? "gliss" : "slur", ms: LUTE_SLUR.hammerS * 1000, dragMs: h.dragMs ?? 0 });
-    } else if (slide && !piano && !kbSlide && h.sounds.length === 1 && pitches.length === 1) {
+    } else if (slide && !piano && !kbSlide && h.sounds.length === 1 && pitches.length === 1 && !strSlide) {
       // D376 (MECH.glenn): the glide timed by the slide (a quarter of its time, 10–90 ms). D424: on strings,
       // voices and synths the portamento has followed the thumb (slideTrack): it lands on the note now (a
       // slide begun before its phase, not followed, glides over its own travel as before).
@@ -3938,6 +4158,13 @@ export class ProtoGame {
       let legato = slide || (MECH.joinedSound && over && !piano && v.ok);
       // D427: a JOIN, HANDOFF or OVERLAP on the strings: a new bow (glenn.ts joinedSound), its change heard.
       const bowChange = touchFam === "strings" && !setRelease && !slide;
+      // D1058 (MECH.bow): the bow giving way, moving: the new note enters under it as a slur and is decided after (bowing.ts).
+      let bowCarry: OutBow | null = null;
+      const bowing = bowChange && bowedNow() && !!h.bow;
+      // D1063 (MECH.guitar): a join on a guitar is the left hand's (no pick): going up a hammer-on, down a pull-off, a set-and-release
+      // a pull-off (guitar.ts lhOf); the note given way to stops at once (one string), not ringing on. Not a slide, a chord or an ornament.
+      const gJoin = guitarNow((sv?.v ?? voiceV).patch) && !slide && pitches.length === 1 && !(v.ok && this.ornaments.has(`${this.voiceOf(h.k, i)}:${notes[i].on}`));
+      let gFrom: number | undefined;
       for (const [hid, o] of this.held) {
         if (hid === id || o.k !== h.k) continue;
         o.passive = true;
@@ -3946,6 +4173,12 @@ export class ProtoGame {
         legato = true;
         // D334: a PRESS while the other thumb holds: over-legato, both sound until it lifts.
         if (this.gesture === "press") continue;
+        if (gJoin && lhOf(o.midi, pitches[0], setRelease)) {
+          gFrom = o.midi;
+          for (const sd of o.sounds) sd.stop(this.chip.ctx.currentTime + LEFT_HAND.stopS);
+          o.sounds = [];
+          continue;
+        }
         // D376 (MECH.glenn): over-legato: on harpsichord, lute and piano the note given way to rings until its
         // thumb lifts (at least the old join, or inside a slide's slur its ring; at most the cap).
         if (MECH.glenn) {
@@ -3954,7 +4187,12 @@ export class ProtoGame {
           const min = gPos > 1 && cap > 0 ? slurRingS(pid) : GLENN.minRingS;
           if (cap > 0) this.rings.add({ k: h.k, holder: o, stops: o.sounds, min: now + min, max: now + Math.max(cap, min) });
           // D427: on a bowed string a two-thumb join is a bow change: the note given way to stops at the change (chip.ts giveWay).
-          else if (bowChange) for (const sd of o.sounds) sd.stop(now, "bow");
+          else if (bowChange) {
+            const out = bowing ? (o.bow?.out(this.evMs()) ?? null) : null;
+            const carry = !!out && joinOf(out, 0, 0).kind === "pending";
+            if (carry) bowCarry = out;
+            for (const sd of o.sounds) sd.stop(now, carry ? "slur" : "bow");
+          }
           else for (const sd of o.sounds) sd.stop(now + min);
           o.sounds = [];
           continue;
@@ -3963,6 +4201,15 @@ export class ProtoGame {
         for (const sd of o.sounds) sd.stop(this.chip.ctx.currentTime + (slurAt === "mid" || slurAt === "last" ? slurHandoverS(preset().id) : 0.03));
         o.sounds = [];
       }
+      // D1058: a handover (the bow lifted a moment ago, within the legato gap): its bow as it lifted.
+      if (bowing && !bowCarry && legato) {
+        const lb = this.lastBow[h.k];
+        if (lb && this.evMs() - lb.ms <= 250 && joinOf(lb, 0, 0).kind === "pending") bowCarry = lb;
+      }
+      if (bowCarry && h.bow) {
+        h.bow.joined(bowCarry, this.evMs());
+        this.bowNext = { ev: this.evTs, colour: bowCarry.colour };
+      } else this.bowNext = null;
       // D205: an ornamented note, struck right, plays its ornament from the moment it is struck, then holds its main note.
       const n0 = notes[i];
       const orn = v.ok && pitches.length === 1 ? this.ornaments.get(`${this.voiceOf(h.k, i)}:${n0.on}`) : undefined;
@@ -3979,7 +4226,7 @@ export class ProtoGame {
           // D385: on the piano a landing on a written trill strikes its upper note at once (Bach's start: no main
           // note first while the shake is read), leaned, then the main note; the shake's trill goes on from there.
           const up = n0.midi + contextSteps(this.f, n0.on, n0.midi, orn.signs).stepAbove(n0.midi);
-          const lean = PIANO_TRILL.lean / TRILL_CHARACTERS[trillCharacter(this.beat / this.tps)].rate0;
+          const lean = PIANO_TRILL.lean / TRILL_CHARACTERS[trillCharacter(this.beat / (this.tps * this.rate(n0.on)))].rate0;
           const leanS = Math.min(lean, Math.max(0.05, (this.timeAt(n0.on + n0.dur) - this.timeAt(n0.on)) / 3));
           h.sounds = [this.touchNote(up, now, leanS + PIANO_TRILL.overlap, v, { ...play, level: (play.level ?? 1) * 10 ** (PIANO_TRILL.leanDb / 20), dampMul: PIANO_TRILL.dampMul, altSample: n0.midi }), this.touchNote(n0.midi, now + leanS, HOLD_MAX, v, { ...play, legato: true, dampMul: PIANO_TRILL.dampMul, altSample: up })];
           h.upperStruck = true;
@@ -3990,7 +4237,7 @@ export class ProtoGame {
       } else if (orn) {
         const t0 = this.chip.ctx.currentTime;
         const prev = this.before(i, h.k);
-        const parts = realiseNote(this.f, orn, n0.on, n0.dur, n0.midi, prev >= 0 ? notes[prev].midi : undefined, this.bpm);
+        const parts = realiseNote(this.f, orn, n0.on, n0.dur, n0.midi, prev >= 0 ? notes[prev].midi : undefined, this.bpmAt(n0.on));
         // D353: the overlay draws it as it sounds (the player's, written).
         this.performed.set(`${h.k}:${i}`, { kind: /[TtODU]/.test(orn.signs) ? "trill" : /[Mm]/.test(orn.signs) ? "mordent" : /[S$J]/.test(orn.signs) ? "turn" : "short", free: false, band: false, voice: this.voiceOf(h.k, i), step: n0.step, midi: n0.midi, on: n0.on, end: n0.on + n0.dur, parts: parts.map(([pon, pdur, pm]) => [pon - n0.on + this.now, pdur, pm] as [number, number, number]) });
         h.sounds = parts.map(([pon, pdur, pmidi], k) => {
@@ -4014,7 +4261,22 @@ export class ProtoGame {
         // D424: not on a SET-AND-RELEASE (the slur on one vowel: no consonant, no new onset).
         const rearticulate = MECH.glenn && fam === "sung" && !slide && legato && !piano && !(touchFam && setRelease);
         const play: Play = rearticulate ? { ...expr, legato: false, soft: Math.max(expr.soft ?? 0, GLENN.rearticSoft) } : joinPlay(expr, legato);
-        h.sounds = pitches.map((m) => this.touchNote(m, this.chip.ctx.currentTime, HOLD_MAX, sv?.v ?? voiceV, play));
+        // D1063: the guitar's left hand on a join (the note before held by the other thumb, or let go within the legato gap).
+        const gLh = gJoin && legato ? lhOf(gFrom ?? (pv >= 0 && notes[pv].state === "hit" ? notes[pv].midi : undefined), pitches[0], setRelease) : null;
+        const now = this.chip.ctx.currentTime;
+        let gPlay: Play = gLh ? { ...play, legato: true, guitar: { lh: gLh, skip: lhSkip(this.gtrPickAt >= 0 ? now - this.gtrPickAt : 0) } } : play;
+        // D1072 (MECH.slideGlide): a bowed string's slide: the arriving note entered as a slur with its own sound and level, from
+        // the pitch the sound has reached ("enter": the portamento that followed the thumb) or from the note slid from ("speed": the
+        // glide into the note timed by the thumb's speed, slide-sound.ts glissMs).
+        if (strSlide) {
+          const n = notes[i];
+          const fromM = MECH.slideGlide === "speed" ? h.midi : (h.bent ?? h.midi);
+          const ms = MECH.slideGlide === "speed" ? glissMs((h.slidRows ?? 1) / Math.max(0.01, (h.slidMs ?? 100) / 1000), this.msOf(n.on, n.on + n.dur)) : SLIDE_TRACK_TAU * 1000 * 3.5;
+          gPlay = { ...gPlay, legato: true, slur: true, ...(fromM !== pitches[0] ? { glideIn: { cents: (fromM - pitches[0]) * 100, tau: (ms * GLISS.tauPer) / 1000 } } : {}) };
+          this.tap?.({ kind: "drag", tick: this.now, track: h.k, i, side: h.side, from: h.midi, to: pitches[0], how: "glide", ms, dragMs: h.slidMs ?? 0 });
+          h.bent = undefined;
+        }
+        h.sounds = pitches.map((m) => this.touchNote(m, now, HOLD_MAX, sv?.v ?? voiceV, gPlay));
       }
       h.tone = { v: sv?.v ?? voiceV, play: { ...expr, legato: !piano } };
       dynAns?.sounded?.(h.sounds, this.chip.ctx.currentTime);
@@ -4677,10 +4939,6 @@ export class ProtoGame {
   readonly arc: Arc | undefined;
   /** D252: both hands played (the right hand track 0, the left track 1), each in its own lanes. */
   readonly hands: boolean = false;
-  /** D862, TWO HANDS: the left hand track 0 (the left thumb), the right track 1 (the right thumb), each judged on its own. */
-  readonly twoHands: boolean = false;
-  /** D862: the hands' written notes the game plays (a chord's others, the inner voice, the quick notes between), as lineKey. */
-  readonly aidKeys = new Set<string>();
   /** D252: a hand's lanes: the left hand the leftmost (two on a phone, four on the computer's keys), the right the rest. */
   laneRegion(k: number): { from: number; count: number } {
     const split = this.road ? 2 : 4;
@@ -4711,7 +4969,7 @@ export class ProtoGame {
   /** D254: a hand has a note to strike within the window about now. */
   private dueAt(k: number, ts: number): boolean {
     const tk = this.tickOf(ts);
-    return !!this.tracks[k]?.notes.some((n) => n.state === "pending" && !n.ride && tk >= n.on - this.opt.early && tk <= n.on + this.opt.late);
+    return !!this.tracks[k]?.notes.some((n) => n.state === "pending" && !n.ride && tk >= n.on - this.earlyAt(n.on) && tk <= n.on + this.lateAt(n.on));
   }
   /** D252: the row a note asks for (rows: the repeat of a figure within its bar on the lower row, 1), else 0. */
   rowOf(i: number, k = 0): 0 | 1 {
@@ -4774,7 +5032,7 @@ export class ProtoGame {
     // Not while a note is due in that lane (the last before the pedal; D254: the right hand's, in any lane).
     const k = this.laneTrack(lane);
     const lanes = this.lanesOf(k);
-    const due = this.tracks[k].notes.some((n, i) => n.state === "pending" && !n.ride && (k === 0 && this.hands ? true : lanes[i] === lane) && n.on <= this.now + this.opt.early && n.on >= this.now - this.opt.late);
+    const due = this.tracks[k].notes.some((n, i) => n.state === "pending" && !n.ride && (k === 0 && this.hands ? true : lanes[i] === lane) && n.on <= this.now + this.earlyAt(n.on) && n.on >= this.now - this.lateAt(n.on));
     if (due) return false;
     this.startPedal(p, id);
     if (this.arc?.charge && p !== this.pedalList[0]) this.arrive();
@@ -4876,7 +5134,7 @@ export class ProtoGame {
       const j = notes.findIndex((n, q) => q > h.note && n.state === "pending" && !n.ride);
       const n = notes[j];
       // Only when the window to strike it again has gone by (a thumb lifting late and striking it again is not tied).
-      if (!n || n.midi !== notes[h.note].midi || this.now < n.on + this.opt.late) continue;
+      if (!n || n.midi !== notes[h.note].midi || this.now < n.on + this.lateAt(n.on)) continue;
       if (h.open) this.judgeEnd(h, n.on);
       Object.assign(n, { state: "hit", at: n.on });
       h.note = j;
@@ -5132,10 +5390,10 @@ export class ProtoGame {
   private overdueTick(k: number, tk: number): number {
     const od = this.overdue;
     if (!od || tk > od.until) return tk;
-    const n = this.tracks[k].notes.find((x) => x.state === "pending" && !x.ride && x.on < od.at && x.on >= od.at - this.opt.late - SWEEP_GRACE_S * this.tps);
+    const n = this.tracks[k].notes.find((x) => x.state === "pending" && !x.ride && x.on < od.at && x.on >= od.at - this.lateAt(x.on) - this.secT(SWEEP_GRACE_S, x.on));
     if (!n) return tk;
     const shifted = n.on + (tk - od.at);
-    return shifted >= n.on - this.opt.early && shifted <= n.on + this.opt.late ? shifted : tk;
+    return shifted >= n.on - this.earlyAt(n.on) && shifted <= n.on + this.lateAt(n.on) ? shifted : tk;
   }
   get paused(): boolean {
     return this.pausedAt !== null;
@@ -5154,7 +5412,10 @@ export class ProtoGame {
    */
   pause() {
     if (this.pausedAt !== null || this.failedAt !== null || this.now > this.end) return;
-    this.now = this.tickAt(this.chip.heard());
+    // D1081: paused between the scheduler's jump and the clock's: the jump is made now (the pause point is the section's start).
+    const landed = this.rep?.seam ? this.rep.from : null;
+    if (landed !== null) this.repeatLand();
+    this.now = landed ?? this.tickAt(this.chip.heard());
     this.pausedAt = Math.max(this.now, this.start);
     // D491: a count under way (paused again during it) starts afresh on the next resume.
     this.goAt = null;
@@ -5189,13 +5450,149 @@ export class ProtoGame {
     this.goAt = this.timeAt(at);
     this.countEach = (this.rit.warp(at) - this.rit.warp(at - per)) / this.tps;
     this.nextBeat = from;
-    this.overdue = { at, until: at + this.opt.late };
+    this.overdue = { at, until: at + this.lateAt(at) };
     this.now = this.tickAt(this.chip.heard());
     const firstAt = <T extends { on: number }>(xs: T[]) => {
       const i = xs.findIndex((n) => n.on >= at);
       return i < 0 ? xs.length : i;
     };
     this.nextOther = firstAt(this.others);
+  }
+
+  // ---- D1081, REPEAT (developer-only; the design: docs/research/TEMPO-AND-REPEAT-DESIGN.md) -----------------------------------
+  /** The repeat in hand, or null (the flag off, or no section: the game is exactly as it was). */
+  private rep: RepeatRun | null = null;
+  /** D1085: the sections after the one in hand. */
+  private repQueue: { from: number; to: number }[] = [];
+  private newRepeatRun(rp: { from: number; to: number }): RepeatRun {
+    return { from: rp.from, to: rp.to, opens: repeatOpensAt(this.f, rp), latched: false, pass: 1, seam: null, s1: null, notes: [], perf: null, levels: 0 };
+  }
+  /** The scheduler's look-ahead (s). */
+  private lookS(): number {
+    return isPhone() ? 0.5 : 0.25;
+  }
+  /** The tick after which REPEAT can no longer be pressed or cancelled: a beat before the section's end, or the look-ahead (plus a frame) before it if that is sooner. */
+  repeatClosesAt(): number {
+    const r = this.rep;
+    if (!r) return -Infinity;
+    return Math.min(r.to - this.beat, this.tickAt(this.timeAt(r.to) - this.lookS() - 0.05));
+  }
+  /** Which pass the repeat is in: 1 the first (or no repeat taken), 2 the repeated, 3 over (taken or not). 0: no repeat in this game. */
+  get repeatPass(): number {
+    return this.rep?.pass ?? 0;
+  }
+  /** The section as ticks, or null. */
+  get repeatSection(): { from: number; to: number } | null {
+    return this.rep ? { from: this.rep.from, to: this.rep.to } : null;
+  }
+  /** What the button shows: offered from the second-last bar to the closing beat, lit once pressed, else nothing. */
+  repeatView(): RepeatView {
+    const r = this.rep;
+    if (!r || r.pass !== 1 || r.seam || this.pausedAt !== null) return "none";
+    const t = this.tickAt(this.chip.heard());
+    if (t < r.opens || t >= this.repeatClosesAt()) return "none";
+    return r.latched ? "latched" : "offered";
+  }
+  /** The button pressed: lights; pressed again before the closing beat it cancels. Returns whether it counted. */
+  pressRepeat(): boolean {
+    const r = this.rep;
+    if (!r || this.repeatView() === "none") return false;
+    r.latched = !r.latched;
+    return true;
+  }
+  /**
+   * Stage one of the jump, when the scheduler's horizon reaches the section's end: from there the clock runs from the section's start (the
+   * seam keeps the clock as it was until the end is heard), the band's notes still sounding past the end are cut at it, the beat, the band's
+   * notes and the ornaments drawn go on from the start. Nothing past the end was scheduled; nothing of the first pass is scheduled twice.
+   */
+  private repeatSeam() {
+    const r = this.rep!;
+    const te = this.timeAt(r.to);
+    r.seam = { te, at: this.anchorAt, tick: this.anchorTick };
+    this.anchorAt = te;
+    this.anchorTick = r.from;
+    for (const b of this.band) if (b.end !== undefined && b.end > te + 1e-3) b.sd.stop(te);
+    const i = this.others.findIndex((n) => n.on >= r.from);
+    this.nextOther = i < 0 ? this.others.length : i;
+    this.nextBeat = this.start + Math.ceil((r.from - this.start) / this.beat - 1e-6) * this.beat;
+    // The line each voice came from at the section's start, as the first time.
+    this.lastOther.clear();
+    for (const n of this.others) if (n.on < r.from && !n.band) this.lastOther.set(n.voice, n.midi);
+    this.bandPerformed = this.bandPerformed.filter((p) => p.on < r.from);
+  }
+  /**
+   * Stage two, when the section's end is heard: the thumbs let go (at the end), the first pass finished and judged (its entries, its
+   * strettos, the notes not yet struck missed), its score kept, and the section's notes made ready to be played again.
+   */
+  private repeatLand() {
+    const r = this.rep!;
+    const sm = r.seam!;
+    this.now = r.to;
+    const ts = this.wall() - (this.chip.heard() - sm.te) * 1000 - 1;
+    for (const id of [...this.held.keys()]) this.up(id, ts);
+    this.sweepMisses(Infinity, r.to);
+    this.judgeEntries();
+    this.judgeStrettos();
+    this.judgeCadences();
+    r.s1 = this.gradeCounters();
+    r.perf = new Map(this.performed);
+    r.levels = this.levels.length;
+    r.notes = [];
+    for (const t of this.tracks)
+      for (const n of t.notes)
+        if (n.on >= r.from && n.on < r.to) {
+          r.notes.push({ n, was: { ...n } });
+          for (const k of ["at", "via", "off", "up", "joinedIn", "slideFrom", "held", "wrong"] as const) delete n[k];
+          n.state = "pending";
+        }
+    for (const [k, p] of [...this.performed]) if (p.on >= r.from && p.on < r.to) this.performed.delete(k);
+    this.slLifted = [];
+    this.runDue = [];
+    r.seam = null;
+    r.pass = 2;
+    this.now = this.tickAt(this.chip.heard());
+  }
+  /**
+   * Stage three, when the second pass reaches the section's end (or the run is lost in it): its notes judged, then everything it earned
+   * taken back (score, points, timing, touch, thumbs, ornaments) and the section's notes given back as the first pass left them, so
+   * that the grade is the first pass's alone (D1079). Returns the tick a lost run counts as failed at: the section's end.
+   */
+  private repeatSettle(failed: boolean): number {
+    const r = this.rep!;
+    if (!failed) {
+      this.sweepMisses(Infinity, r.to);
+      this.judgeEntries();
+      this.judgeStrettos();
+    }
+    const first = r.s1 ?? new Map<string, number>();
+    const groups = this.counterGroups();
+    for (const path of new Set([...first.keys(), ...this.gradeCounters().keys()])) {
+      const [g, k] = path.split("|");
+      (groups[g] as Record<string, number>)[k] = first.get(path) ?? 0;
+    }
+    for (const { n, was: w } of r.notes) {
+      for (const k of Object.keys(n) as (keyof LaneNote)[]) if (!(k in w)) delete (n as Partial<LaneNote>)[k];
+      Object.assign(n, w);
+    }
+    for (const [k, p] of [...this.performed]) if (p.on >= r.from && p.on < r.to) this.performed.delete(k);
+    for (const [k, p] of r.perf ?? []) if (p.on >= r.from && p.on < r.to) this.performed.set(k, p);
+    const keep = this.levels.filter((e, i) => i < r.levels || e.on < r.from || e.on >= r.to);
+    this.levels.length = 0;
+    this.levels.push(...keep);
+    r.pass = 3;
+    return r.to;
+  }
+  /** The counters the grade is made of, by name ("group|key"). */
+  private counterGroups(): Record<string, Record<string, unknown>> {
+    const self = this as unknown as Record<string, unknown>;
+    return { self, earned: this.earned, style: this.style, graces: this.graces, art: this.art as unknown as Record<string, unknown>, laneTally: this.laneTally, thumbs: this.thumbs, shakes: this.shakes, joined: this.styleBy.joined, apart: this.styleBy.apart, short: this.styleBy.short, accent: this.styleBy.accent };
+  }
+  private gradeCounters(): Map<string, number> {
+    const m = new Map<string, number>();
+    const groups = this.counterGroups();
+    for (const k of ["score", "perfects", "goods", "stray", "slides"]) m.set(`self|${k}`, Number(groups.self[k]) || 0);
+    for (const [g, box] of Object.entries(groups)) if (g !== "self") for (const [k, v] of Object.entries(box)) if (typeof v === "number") m.set(`${g}|${k}`, v);
+    return m;
   }
 
   releaseAll(ts: number) {
@@ -5205,7 +5602,7 @@ export class ProtoGame {
   }
 
   /** The others' notes sounding or to sound (stopped on quitting; D184). */
-  private band: { sd: Sounding; until: number }[] = [];
+  private band: { sd: Sounding; until: number; end?: number }[] = [];
 
   stopAll() {
     // D457: a take played back stopped with the rest.
@@ -5243,24 +5640,21 @@ export class ProtoGame {
   }
   results(): RunResults {
     const r = { right: 0, wrong: 0, missed: 0, stray: this.stray, of: 0, score: Math.floor(this.score), grade: "", captured: this.entries.filter((e) => e.state === "captured").length, entries: this.entries.length, maxStreak: this.maxStreak };
-    // D862, TWO HANDS: each hand's tally too.
-    const hands = this.tracks.map(() => ({ right: 0, of: 0 }));
-    for (const [k, { notes }] of this.tracks.entries())
+    for (const { notes } of this.tracks)
       notes.forEach((n, i) => {
         // D191: the riding notes are not counted.
         if ((i > 0 && notes[i - 1].on === n.on) || n.ride) return;
         // A failed run: only the notes before the end count.
         if (this.failedAt !== null && n.on > this.failedAt) return;
         r.of++;
-        hands[k].of++;
-        if (n.state === "hit") r.right++, hands[k].right++;
+        if (n.state === "hit") r.right++;
         else if (n.wrong) r.wrong++;
         else r.missed++;
       });
     const failed = this.failedAt !== null;
     const art = { ...this.art, touch: this.sense.touch };
     const progress = failed ? this.progressAt(this.failedAt as number) : 1;
-    const sheet = scoreSheet({ ...r, art, earned: { ...this.earned }, perfects: this.perfects, goods: this.goods, failed, progress, style: { ...this.style }, graces: { ...this.graces }, entryShares: this.entryShares(), ...(this.twoHands ? { hands } : {}) });
+    const sheet = scoreSheet({ ...r, art, earned: { ...this.earned }, perfects: this.perfects, goods: this.goods, failed, progress, style: { ...this.style }, graces: { ...this.graces }, entryShares: this.entryShares() });
     // D445: the grade follows from the performance alone.
     r.grade = sheet.grade;
     const lens = this.lens?.stats({ ...r, art, thumbs: this.thumbs });
@@ -5522,4 +5916,29 @@ export class ProtoGame {
     ].filter(Boolean);
     return [...head, ...this.diag].join("\n");
   }
+}
+
+/** D1088: the doubling instruments' notes (OtherNote.as) on one instrument, note, onset, length and seat level merged into one (gains summed, seats' pans averaged); those seated nowhere on this sound dropped; the rest as they are. */
+export function mergeDoublings(others: OtherNote[], count: number): OtherNote[] {
+  const out: OtherNote[] = [];
+  const at = new Map<string, { n: OtherNote; pans: number[] }>();
+  for (const n of others) {
+    if (!n.as) {
+      out.push(n);
+      continue;
+    }
+    const seat = doublingSeat(n.as.seat, count);
+    if (!seat) continue;
+    const k = `${seat[0]}:${seat[2] ?? 1}:${n.on}:${n.dur}:${n.midi}`;
+    const m = at.get(k);
+    if (m) {
+      m.pans.push(seat[1]);
+      m.n.as = { ...m.n.as!, gain: m.n.as!.gain + n.as.gain, pan: m.pans.reduce((a, b) => a + b, 0) / m.pans.length };
+      continue;
+    }
+    const c: OtherNote = { ...n, as: { ...n.as, pan: seat[1] } };
+    at.set(k, { n: c, pans: [seat[1]] });
+    out.push(c);
+  }
+  return out;
 }

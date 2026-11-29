@@ -11,7 +11,6 @@
  */
 import { ornamentMark } from "../touch/ornament-play.ts";
 import { ARROW_PIXELS, inkOf, type Arrow } from "../touch/MusicBox.tsx";
-import { paperInk } from "./sheet-view.ts";
 import { paintPiano } from "../touch/paint-piano.ts";
 import { barStart, type TouchFugue } from "../touch/fugue.ts";
 import { APPROACH_MS, CROWD_START, OWN_FRESH_S, PHONE_LINE, type ProtoGame } from "./proto-game.ts";
@@ -40,24 +39,14 @@ function tokens() {
   return { shine: tok("--tg-shine"), gold: tok("--tg-gold"), wrong: tok("--tg-wrong"), fg: tok("--tg-fg"), muted: tok("--tg-muted"), grid: tok("--tg-grid"), barline: tok("--tg-barline"), miss: tok("--tg-miss") };
 }
 
-/**
- * D298: the SHEET mode's look for the bars (sheet-view.ts draws the page between them): paper, dark ink,
- * no pitch names; the same marks as the box's (the coming note's light, the way to go, the last touch).
- */
-let paper = false;
-export function setPaperLook(on: boolean) {
-  paper = on;
-}
-export const PAPER_TOK: Tok = { shine: "#8a6a12", gold: "#9a7410", wrong: "#b3261e", fg: "#1d1d1f", muted: "#8a857a", grid: "#e4e0d6", barline: "#d6d1c4", miss: "#b3261e" };
-
 export function paintProto(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoGame, subject: Set<string>) {
-  const t = paper && g.proto.layout === "bars" ? PAPER_TOK : tokens();
+  const t = tokens();
   switch (g.proto.id) {
     case "ladder":
       bars(c, w, h, g, t);
       break;
     case "piano":
-      paintPiano(c, w, h, { kb: g.kb, now: g.now, tps: g.tps, voice: g.voice, count: g.f.voices.length, notes: g.notes, others: g.others, late: g.opt.late, held: g.heldCells(), grade: g.grade }, subject);
+      paintPiano(c, w, h, { kb: g.kb, now: g.now, tps: g.tpsNow, voice: g.voice, count: g.f.voices.length, notes: g.notes, others: g.others, late: g.opt.late, held: g.heldCells(), grade: g.grade }, subject);
       break;
     case "keys":
     case "highway":
@@ -105,7 +94,7 @@ function scoreboard(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoG
   // D218: the legato chain under way. D445: ORGANO PLENO no longer doubles the points (its light and banner stay).
   if (g.chain >= 2) label(c, `LEGATO ×${g.chain}`, x, bars ? h * 0.12 + 30 + below : desk ? y + 16 + below : y + 32 + below, LEGATO_INK, 6);
   // CON FUOCO: embers rising along the edges while the run lasts.
-  if (g.streak >= 24 && !paper) {
+  if (g.streak >= 24) {
     const now = performance.now() / 1000;
     for (let k = 0; k < 18; k++) {
       const phase = (now * (0.4 + (k % 5) * 0.1) + k * 0.37) % 1;
@@ -241,7 +230,7 @@ function spaceNear(g: ProtoGame): number {
   for (let i = 0; i < notes.length; i++) {
     const n = notes[i];
     if (n.state !== "pending" || n.ride || n.on < g.now - g.opt.late) continue;
-    const s = (n.on - g.now) / g.tps;
+    const s = (n.on - g.now) / (g.tps * g.rate(n.on));
     if (s > 0.8) return 0;
     if (g.spaceGem(i)) return Math.max(0, Math.min(1, 1 - s / 0.8));
   }
@@ -296,10 +285,10 @@ function highway(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoGame
   // D216, KIMIKO: the road by her time (the seconds between, not the ticks): it scrolls steadily and
   // the notes come spaced as she plays them. The far end: the tick she plays AHEAD_S from now.
   const nowS = g.clock ? g.timeAt(g.now) : 0;
-  const ahead = g.clock ? g.tickAtTime(nowS + AHEAD_S) : g.now + AHEAD_S * g.tps;
+  const ahead = g.clock ? g.tickAtTime(nowS + AHEAD_S) : g.now + g.secT(AHEAD_S, g.now);
   // Depth (0 at the line, 1 at the horizon) to the screen: y, and the width's scale.
   const at = (tick: number) => {
-    const d = (g.clock ? g.timeAt(tick) - nowS : (tick - g.now) / g.tps) / AHEAD_S;
+    const d = (g.clock ? g.timeAt(tick) - nowS : (tick - g.now) / (g.tps * g.rate(tick))) / AHEAD_S;
     const s = 1 / (1 + 3 * Math.max(-0.2, d));
     const f = (s - 0.25) / 0.75;
     return { y: y0 + (y1 - y0) * f, k: 0.3 + 0.7 * f, d };
@@ -401,7 +390,7 @@ function highway(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoGame
   // D250, THE PEDAL: its lane lit from where it begins to where it ends, bright while held; named at its head.
   // D252: every pedal to come (G, then C), each in its own lane.
   for (const bp of g.pedals) {
-  if (!bp.done && bp.on - g.now < 2 * g.f.barTicks + AHEAD_S * g.tps) {
+  if (!bp.done && bp.on - g.now < 2 * g.f.barTicks + g.secT(AHEAD_S, g.now)) {
     const near = at(Math.max(bp.on, g.now));
     const far = at(Math.min(bp.end, ahead));
     if (near.d <= 1 && far.d >= near.d) {
@@ -926,51 +915,6 @@ function coming(g: ProtoGame, k = 0): { i: number; p: number } | null {
   return { i, p: Math.max(0, Math.min(1, 1 - dt / approach)) };
 }
 
-/**
- * D862, TWO HANDS: each bar is its hand's and nothing else's: tinted in the hand's colour (the left warm, the right
- * cool, voice-inks.ts HAND_INK, as its blocks in the box), its inner edge a broad stripe of it, named (LEFT HAND,
- * RIGHT HAND), lit only by its own hand's coming note, with a band of light from that note to it.
- */
-function handsLight(c: CanvasRenderingContext2D, w: number, h: number, bw: number, g: ProtoGame, t: Tok) {
-  const rows = g.rows;
-  if (!rows) return;
-  const sides = [
-    { k: 0, side: "left" as const, x: 0 },
-    { k: 1, side: "right" as const, x: w - bw },
-  ];
-  for (const s of sides) {
-    const tr = g.tracks[s.k];
-    if (!tr) continue;
-    const ink = inkOf(tr.voice, g.f.voices.length);
-    c.fillStyle = ink;
-    c.globalAlpha = 0.14;
-    c.fillRect(s.x, 0, bw, h);
-    c.globalAlpha = 0.9;
-    c.fillRect(s.side === "left" ? bw - 7 : w - bw, 0, 7, h);
-    c.globalAlpha = 1;
-    // Low on the bar, over the stops: clear of the count-in digit and the performance meter at its top.
-    label(c, s.side === "left" ? "LEFT HAND" : "RIGHT HAND", s.x + bw / 2, h - 48, ink, 9);
-    const nx = coming(g, s.k);
-    if (!nx) continue;
-    const n = tr.notes[nx.i];
-    const y = rows.yOf(n.step);
-    c.fillStyle = ink;
-    c.globalAlpha = 0.05 + 0.2 * nx.p * nx.p;
-    c.fillRect(s.x, 0, bw, h);
-    if (!paper) {
-      const xn = Math.max(bw, Math.min(w - bw, rows.xOf(n.on)));
-      c.globalAlpha = 0.14 + 0.32 * nx.p;
-      if (s.side === "left") c.fillRect(bw, y - rows.rowH, xn - bw, 2 * rows.rowH);
-      else c.fillRect(xn, y - rows.rowH, w - bw - xn, 2 * rows.rowH);
-    }
-    c.globalAlpha = 1;
-    const own = g.lastBySide[s.side];
-    const sy = own && g.now - own.tick <= OWN_FRESH_S * g.tps ? own.y : y;
-    if (n.long) label(c, "HOLD", s.x + bw / 2, sy, t.fg, 7);
-  }
-  c.globalAlpha = 1;
-}
-
 /** A lit place: the colour rising as the beat comes, two bars meeting on it. */
 function light(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, p: number, ink: string, t: Tok) {
   c.fillStyle = ink;
@@ -992,7 +936,7 @@ export function label(c: CanvasRenderingContext2D, text: string, x: number, y: n
   // D283: the game's words in the language chosen.
   const word = trCanvas(text);
   // D415: over the music now running under the bars, each word ringed in the bars' dark (read over a note).
-  if (!paper) {
+  {
     const a = c.globalAlpha;
     c.globalAlpha = a * 0.85;
     c.strokeStyle = "#140e12";
@@ -1023,8 +967,8 @@ function thumbSigns(c: CanvasRenderingContext2D, w: number, h: number, bw: numbe
   if (!first.locked && down.length) Object.assign(first, { side: down[0].side, locked: true, flip: down[0].side !== plan[0].side });
   const flip = !!first.flip;
   const notes = g.tracks[0].notes;
-  const ink = paper ? "#2a2216" : t.fg;
-  const back = paper ? "#f6f5f1" : "#121a34";
+  const ink = t.fg;
+  const back = "#121a34";
   const r = Math.max(2.5, Math.min(4, rows.rowH * 0.35));
   for (const p of plan) {
     const n = notes[p.i];
@@ -1074,13 +1018,9 @@ function bars(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoGame, t
     { x: 0, inner: bw, k: 0 },
     { x: w - bw, inner: w - bw, k: g.tracks.length > 1 ? 1 : 0 },
   ];
-  const inkFor = paper ? paperInk : inkOf;
+  const inkFor = inkOf;
   for (const [n, s] of sides.entries()) {
-    if (paper) {
-      // D298: the sheet's bars: paper (the play area's own background, bench.css: not filled each frame), a hairline by the page.
-      c.fillStyle = t.barline;
-      c.fillRect(n ? s.x : bw - 1, 0, 1, h);
-    } else {
+    {
       // The bar: warm and dark, a little lighter towards its strong side (D314: the phone's edge, or the box's by STRONG_SIDE).
       const grad = c.createLinearGradient(s.inner, 0, n ? w : 0, 0);
       // D415 (the owner: "we don't need the buttons to be opaque at all to know what to do with them"): the bar
@@ -1129,9 +1069,7 @@ function bars(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoGame, t
   const rows = g.rows;
   if (g.proto.id === "ladder" && rows) {
     // D296: no pitch names on the bars (the bars are not a scale: the way matters, not the spot).
-    // D862, TWO HANDS: each bar lit by its own hand's coming note (handsLight).
-    if (g.twoHands) handsLight(c, w, h, bw, g, t);
-    const nx = g.twoHands ? null : coming(g);
+    const nx = coming(g);
     if (nx) {
       const n = g.notes[nx.i];
       const m = g.moves[nx.i];
@@ -1145,10 +1083,10 @@ function bars(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoGame, t
         c.fillStyle = ink;
         // D415: over the music the bar no longer floods with the note's colour (it hid what runs under it): a
         // faint wash, and a line of light along its inner edge, by the box, brightening as the note comes.
-        c.globalAlpha = paper ? 0.04 + 0.14 * nx.p * nx.p : 0.04 + 0.1 * nx.p * nx.p;
+        c.globalAlpha = 0.04 + 0.1 * nx.p * nx.p;
         // D308: lit to the screen's foot (a dark strip of 24 px was left under it, the owner: "a useless border").
         c.fillRect(s.x, 0, bw, h);
-        if (!paper) {
+        {
           c.fillStyle = t.shine;
           c.globalAlpha = 0.1 + 0.6 * nx.p * nx.p;
           c.fillRect(s.x === 0 ? bw - STRIP_EDGE - 2 : s.x + STRIP_EDGE, 0, 2, h);
@@ -1183,8 +1121,8 @@ function bars(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoGame, t
       // D280: with the guide, the thumbs below take its place.
       // D460: the coaching's drawn thumb (a skin-coloured thumb, against the standing rule) gone: ● ○ under the notes say it.
       if (g.o.coach === "dynamics") dynamicsCoach(c, w, h, bw, n.on < g.f.barTicks, t);
-      // A soft trail from the note in the box out to the bars (D298: not over the sheet).
-      if (!paper) {
+      // A soft trail from the note in the box out to the bars.
+      {
         const xn = Math.max(bw, Math.min(w - bw, rows.xOf(n.on)));
         c.fillStyle = ink;
         c.globalAlpha = 0.12 + 0.3 * nx.p;

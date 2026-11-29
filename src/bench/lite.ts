@@ -71,12 +71,16 @@ const SECTION_OF: readonly [Collection, string][] = [
   ["keyboard", "FANTASIAS AND FUGUES"],
   // D757: the Goldberg Variations, BWV 988 (in MORE BACH first, the owner: "If I like it, it'll be promoted").
   ["goldberg", "GOLDBERG VARIATIONS"],
+  // D1085: the keyboard suites (developer view only: the MORE tab is behind the unlock), the first French Suite 5, BWV 816.
+  ["suite", "FRENCH SUITE 5"],
   ["concerto", "CONCERTO"],
   // D348: BWV 1052-1058 and 1060-1065, every movement (D351: and BWV 1059 as a reconstruction) (tools/touch/concertos.ts; MuseScore editions, CC0).
   ["hconcerto", "HARPSICHORD CONCERTOS"],
   // D341: the motet BWV 228 and the cantata BWV 54 (IMSLP editions, non-commercial licences).
   ["motet", "MOTET"],
   ["cantata", "CANTATA"],
+  // D1089: the Mass in B minor (BWV 232), developer view only; Kyrie II first (the other movements follow).
+  ["mass", "MASS IN B MINOR"],
 ];
 export const MORE_SECTIONS: readonly { id: Collection; title: string; ids: string[] }[] = SECTION_OF.map(([id, title]) => ({
   id,

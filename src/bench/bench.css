@@ -787,33 +787,6 @@
 .tb-manual .tb-step-n { white-space: nowrap; }
 .tb-step-name small { display: block; margin-top: 4px; font-size: 6px; line-height: 1.5; color: var(--tg-muted); }
 
-/* D298: the SHEET mode: the box a white page (sheet-view.ts), its words in a book face, the count-in in ink. */
-html.tb-paper .tg-box { background: #fff; border-color: #d6d1c4; box-shadow: none; }
-html.tb-paper .tg-roll { background: #fff; box-shadow: none; }
-html.tb-paper .tg-roll::after { display: none; }
-html.tb-paper .tg-roll canvas { image-rendering: auto; }
-html.tb-paper .tg-hud, html.tb-paper .tg-legend { background: #fff; box-shadow: none; font-family: Georgia, "Times New Roman", serif; font-size: 12px; letter-spacing: 0.05em; }
-html.tb-paper .tg-hud-title { color: #1d1d1f; }
-html.tb-paper .tg-hud-bar { color: #6b665c; font-style: italic; }
-html.tb-paper .tg-x { color: #1d1d1f; background: #f6f5f1; border-color: #d6d1c4; box-shadow: none; }
-html.tb-paper .tg-count { color: #1d1d1f; text-shadow: none; font-family: Georgia, "Times New Roman", serif; font-size: 64px; }
-html.tb-paper .tb-you { color: #1d1d1f; }
-html.tb-paper, html.tb-paper body, html.tb-paper .tb-bars, html.tb-paper .tb-bars .tg-play { background: #f6f5f1; }
-/* The page over the box's canvas: a strip of tiles and marks moved by a transform only; the playhead and the clefs' column fixed. */
-.tb-sheet-page { position: absolute; inset: 0; overflow: hidden; background: #fff; pointer-events: none; }
-.tb-sheet-strip { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
-.tg-roll .tb-sheet-strip canvas, .tg-roll .tb-sheet-strip img { position: absolute; top: 0; image-rendering: auto; }
-.tb-sheet-marks { position: absolute; left: 0; top: 0; overflow: visible; }
-.tb-sheet-word { font-family: Georgia, "Times New Roman", serif; font-style: italic; stroke: #fff; stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
-.tb-sheet-miss { fill: none; stroke: #b3261e; stroke-width: 1.4px; stroke-linecap: round; }
-.tb-sheet-headpaper { position: absolute; left: 0; top: 0; height: 100%; background: #fff; }
-.tb-sheet-headpaper::after { content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: 6px; background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0)); }
-/* D300: the music played stays in sight, a shade lighter; the open score's mark of the player's staff. */
-.tb-sheet-past { position: absolute; left: 0; top: 0; height: 100%; background: rgba(255, 255, 255, 0.2); }
-.tb-sheet-mine { position: absolute; left: 0; width: 3px; display: none; }
-.tg-roll .tb-sheet-headpaper canvas { display: block; image-rendering: auto; }
-.tb-sheet-playhead { position: absolute; width: 1.2px; margin-left: -0.6px; opacity: 0.55; }
-.tb-display .tg-seg { flex-wrap: wrap; }
 /*
  * D308: the result over the whole screen, not in the music box (it sat in the box's upper part, the play
  * area under it empty, the sheet clipped): centred in the safe area, scrolling only if it must.
@@ -878,8 +851,6 @@ html.tb-paper, html.tb-paper body, html.tb-paper .tb-bars, html.tb-paper .tb-bar
 .tb-has-side-stops .tb-side-legend-whole p { margin-bottom: 1px; }
 .tb-has-side-stops .tb-side-gloss { bottom: calc(var(--tb-stop-rows-right, var(--tb-stop-rows, 1)) * 47px + env(safe-area-inset-bottom, 0px) + 6px); }
 .tb-side-gloss:empty { display: none; }
-html.tb-paper .tb-side-gloss { color: #2a2216; background: rgba(246, 245, 241, 0.92); }
-html.tb-paper .tb-side-legend { color: #2a2216; background: rgba(246, 245, 241, 0.92); box-shadow: 0 0 0 1px #c9c2b4; }
 .tb-sheet-free { margin: 2px 0 0; font-family: var(--tg-pixel); font-size: 6px; letter-spacing: 0.04em; color: #d8c27a; }
 .tb-tuning-select { max-width: 560px; }
 
@@ -972,6 +943,14 @@ html.tb-paper .tb-side-legend { color: #2a2216; background: rgba(246, 245, 241, 
 .tb-lang-set .tg-seg button { text-transform: none; }
 .tb-owner-set { display: grid; gap: 14px; padding: 12px; border: 2px dashed var(--tg-barline); }
 .tb-owner-head { margin: 0; font-family: var(--tg-pixel); font-size: 7px; letter-spacing: 0.1em; color: var(--tg-muted); }
+/* D1069: TEST SCENES (the developer view): a fold of one-tap scenes, each its name and one line of what to try. */
+.tb-scenes { display: grid; gap: 8px; }
+.tb-scenes-fold { justify-self: start; min-height: 40px; padding: 8px 12px; font-family: var(--tg-pixel); font-size: 8px; color: var(--tg-fg); background: transparent; border: 2px solid var(--tg-muted); cursor: pointer; }
+.tb-scenes-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tb-scene { width: 100%; min-height: 44px; display: grid; gap: 4px; padding: 8px 10px; text-align: left; color: var(--tg-fg); background: transparent; border: 1px solid var(--tg-barline); cursor: pointer; }
+.tb-scene.ready { border-color: var(--tg-fg); }
+.tb-scene-name { font-family: var(--tg-pixel); font-size: 7px; line-height: 1.6; letter-spacing: 0.04em; }
+.tb-scene-line { font: 12px/1.35 system-ui, sans-serif; color: var(--tg-muted); }
 .tb-lock-again { justify-self: start; min-height: 40px; padding: 8px 12px; font-family: var(--tg-pixel); font-size: 8px; color: var(--tg-fg); background: transparent; border: 2px solid var(--tg-muted); cursor: pointer; }
 .tb-set-version { margin: 4px 0 0; text-align: center; }
 .tb-version-tap { display: inline-block; padding: 10px 14px; font-family: var(--tg-pixel); font-size: 7px; color: var(--tg-muted); opacity: 0.7; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -1058,6 +1037,15 @@ html.tb-paper .tb-side-legend { color: #2a2216; background: rgba(246, 245, 241, 
 .tb-stops-side .tg-piston-n { font-size: 8px; }
 .tb-stops-side.tb-consort { row-gap: 2px; }
 .tb-consort .tg-piston { height: 13px; padding: 0 1px; border-width: 1px; border-radius: 3px; box-shadow: none; }
+/* D1081, REPEAT (developer-only): the button in the pistons' innermost slot at each bar's foot (the slot nearest the middle), the
+   strip's own width and height (a third of the bar less its gaps, 28 px), over a piston if there is one. Steady: it fades in, never flashes. */
+.tb-repeat { --tb-rep-s: calc((100% - var(--tg-sal) - var(--tg-sar)) * var(--tb-bar) - 12px); position: absolute; z-index: 13; bottom: calc(env(safe-area-inset-bottom, 0px) + 2px); box-sizing: border-box; width: calc((var(--tb-rep-s) - 8px) / 3); height: 28px; margin: 0; padding: 1px; display: flex; align-items: center; justify-content: center; font: inherit; color: var(--tg-fg); background: color-mix(in srgb, var(--tg-bg) 85%, transparent); border: 2px solid var(--tg-fg); border-radius: 5px; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35); cursor: pointer; touch-action: none; animation: tb-repeat-in 150ms ease-out; }
+.tb-repeat-left { left: calc(var(--tg-sal) + 6px + var(--tb-rep-s) - (var(--tb-rep-s) - 8px) / 3); }
+.tb-repeat-right { right: calc(var(--tg-sar) + 6px + var(--tb-rep-s) - (var(--tb-rep-s) - 8px) / 3); }
+.tb-repeat svg { display: block; width: 70%; max-width: 28px; height: auto; max-height: 20px; }
+.tb-repeat.on { color: var(--tg-bg); background: var(--tg-shine); border-color: var(--tg-shine); }
+@keyframes tb-repeat-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tb-repeat { animation: none; } }
 /* D420: what each piston holds, in the piece's pop-up (folded). */
 .tb-pop-pistons { margin: 6px 0; text-align: left; }
 .tb-pop-pistons summary { cursor: pointer; font-family: var(--tg-pixel); font-size: 8px; line-height: 1.6; color: var(--tg-fg); }
@@ -1066,7 +1054,7 @@ html.tb-paper .tb-side-legend { color: #2a2216; background: rgba(246, 245, 241, 
 .tb-pop-piston .tg-stop { height: 30px; }
 .tb-pop-piston-more { padding-left: 38px; }
 /* D415: translucent with the bars (the stage shows through); a lit piston stays solid. */
-html:not(.tb-paper) .tb-stops-side .tg-piston:not(.on) { background: color-mix(in srgb, var(--tg-bg) 55%, transparent); }
+.tb-stops-side .tg-piston:not(.on) { background: color-mix(in srgb, var(--tg-bg) 55%, transparent); }
 
 /* D369: the voice legend: the player's voice a chip of its own (its colour block and VOCÊ: …), the others after it, dimmer. */
 .tg-legend:has(.tb-you-chip) { align-items: center; overflow: visible; }
@@ -1075,7 +1063,6 @@ html:not(.tb-paper) .tb-stops-side .tg-piston:not(.on) { background: color-mix(i
 .tb-legend-other { line-height: 1.6; padding-top: 2px; }
 /* D371 (the report's 8 A): the chip filled with the voice's colour (inline), its words in dark ink; on paper too. */
 .tb-you-chip { color: #14101a; border-color: rgba(0, 0, 0, 0.35) !important; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45); }
-html.tb-paper .tb-you-chip { color: #14101a; }
 
 /* D373, THE TUTORIAL's selection screen (Mario's tut-select): the play screen's three columns, nothing scrolls. */
 .tb-tut { --tb-tut-side: calc((100vw - var(--tg-sal) - var(--tg-sar)) * var(--tb-bar)); position: fixed; inset: 0; z-index: 60; display: grid; grid-template-columns: calc(var(--tg-sal) + var(--tb-tut-side)) 1fr calc(var(--tg-sar) + var(--tb-tut-side)); height: 100dvh; overflow: hidden; background: #141a33; color: var(--tg-fg); font-family: var(--tg-pixel); }
@@ -1133,12 +1120,6 @@ html.tb-paper .tb-you-chip { color: #14101a; }
 .tb-tut-langs button.on { color: var(--tg-gold); }
 
 /* D373: a lesson on the play screen: his words over the foot of the box, between the strips (the layout never moves). */
-.tb-bach.tb-bach-low { position: fixed; inset: auto calc(var(--tg-sar) + (100vw - var(--tg-sal) - var(--tg-sar)) * var(--tb-bar) + 6px) 30px calc(var(--tg-sal) + (100vw - var(--tg-sal) - var(--tg-sar)) * var(--tb-bar) + 6px); z-index: 30; max-height: 62vh; overflow: auto; padding: 7px 10px; gap: 10px; border-width: 2px; border-radius: 6px; box-shadow: none; }
-.tb-bach-low .tb-bach-face { width: 36px; height: 40px; }
-.tb-bach-low .tb-bach-line { font-size: 13px; line-height: 1.35; }
-.tb-bach-low .tb-bach-title { font-size: 6px; }
-.tb-bach-low .tb-bach-choices { gap: 6px; }
-.tb-bach-low .tb-bach-choice { padding: 7px 10px; }
 .tb-course-chrome { position: fixed; inset: 0; z-index: 25; pointer-events: none; }
 .tb-caption { position: fixed; left: calc(var(--tg-sal) + (100vw - var(--tg-sal) - var(--tg-sar)) * var(--tb-bar) + 6px); right: calc(var(--tg-sar) + (100vw - var(--tg-sal) - var(--tg-sar)) * var(--tb-bar) + 6px); bottom: 30px; display: flex; gap: 8px; align-items: center; padding: 5px 9px; background: rgba(10, 9, 14, 0.82); border: 2px solid rgba(243, 215, 138, 0.75); border-radius: 6px; }
 .tb-caption .tb-bach-face { width: 26px; height: 29px; flex: none; }
@@ -1266,6 +1247,8 @@ html.tb-paper .tb-you-chip { color: #14101a; }
    The legend 34 px tall where it holds the map, so the ladder's floor rises 18 px with it (D473: every row stays above). */
 .tb-legend-map { display: none; }
 .tb-bars .tg-box-wide > .tg-legend:has(.tb-legend-map) { height: 34px; flex-wrap: wrap; align-content: flex-end; row-gap: 2px; }
+/* D1093: nine or more lines (the chip and eight others): the legend on two lines (one line cut the last names off at 667 px). Eight or fewer: as before. */
+.tb-bars .tg-box-wide > .tg-legend:has(> :nth-child(9)) { height: 25px; flex-wrap: wrap; align-content: flex-end; row-gap: 1px; }
 .tb-bars .tg-box-wide > .tg-legend .tb-legend-map { display: block; flex: 0 0 100%; height: 16px; }
 
 /* D457, D458: RECORD YOUR FUGUE: SAVE on the score card; the fugue's SAVED PERFORMANCES over the pop-up. */
@@ -1342,7 +1325,6 @@ html.tb-paper .tb-you-chip { color: #14101a; }
 .basics2-go { color: #2a2216; background: var(--tg-shine); border: 0; box-shadow: 2px 2px 0 #b8322a; }
 .basics2-skip { color: var(--tg-fg); background: transparent; border: 1px solid #78789f; }
 /* D1004: the old tutorial, a small link under BASICS (developer view only). */
-.sel-basics-old { display: block; margin-top: 6px; padding: 6px 8px; min-height: 32px; width: 100%; text-align: left; font-size: 10px !important; line-height: 1.2 !important; letter-spacing: 0.08em; color: var(--tg-dim, #a59c88); background: transparent; border: 1px dashed currentColor; border-radius: 2px; cursor: pointer; }
 .basics2-cliplayer { cursor: pointer; }
 /* D991: the clip loops until touched; TOUCH TO PLAY over its empty top, breathing (1.6 s: slower than once a second). */
 .basics2-clipwrap { position: relative; display: inline-block; }
@@ -1354,3 +1336,9 @@ html.tb-paper .tb-you-chip { color: #14101a; }
 .basics2-hintlayer { background: rgba(10, 8, 16, 0.5); cursor: pointer; }
 .basics2-hint { margin: 0; padding: 10px 14px; max-width: min(520px, 100%); font-family: var(--tg-pixel); font-size: 9px; line-height: 1.7; color: #2a2216; background: var(--tg-shine); box-shadow: 2px 2px 0 #b8322a; text-align: center; }
 @media (max-height: 400px) { .basics2-card { padding: 10px; gap: 10px; } .basics2-glenn { width: 44px; } .basics2-line { font-size: 7px; } }
+
+/* D1054: while a piece's notes are fetched (a slow connection, a tap before they were brought quietly): a dim, see-through shield that takes the taps. */
+.tb-fetching { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.28); cursor: progress; touch-action: none; }
+
+/* D1083: Bach's own printed tempo word at a change of tempo (tempo map, developer-only; rendered only for a piece whose map has one): small, steady, over no thumb, a slow fade only. */
+.tb-tempo-word { position: absolute; z-index: 12; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 50%; transform: translateX(-50%); pointer-events: none; font-style: italic; font-weight: 600; font-size: 14px; line-height: 1; letter-spacing: 0.04em; color: var(--tg-fg); opacity: 0; transition: opacity 600ms ease; }

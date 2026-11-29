@@ -256,6 +256,17 @@ export const MECH_DEFAULTS = {
   upThird: "schleifer" as "coule" | "schleifer",
   /** "connect", a keyboard's fill notes: at the trill's speed, or the drag's time shared out. */
   fillTiming: "trill" as "trill" | "drag",
+  /**
+   * D1072, THE BOWED STRINGS' SLIDE (the owner: "the dragging in string instruments is giving a volume boost ... should be
+   * glissando, and how fast one drags dictates whether the glissando is super quick (as an attack) or more like gradual").
+   * "follow" (today's, D424): the note slid from follows the thumb and goes on as the note slid on to, at its own level (up to
+   * 4 dB over the same notes joined). "enter": the same portamento, then the arriving note enters under it as a slur with its
+   * own sound and level (as joined). "speed": the note slid from stays in tune while the thumb travels; the arriving note
+   * enters as a slur at its written time from the pitch slid from and glides in over a time set by the thumb's speed (a fast
+   * drag a quick slide, almost an attack; a slow one gradual), never over a quarter of the note (slide-sound.ts glissMs).
+   * Bowed strings only (Patch.bow STRING_BOW: STRING CONSORT, BAROQUE BAND, ORCHESTRA & ORGAN). D1073: "speed" the default (the owner heard it and approved).
+   */
+  slideGlide: "speed" as "follow" | "enter" | "speed",
   // INTENTION (D325: the musicians' panel; intention.ts).
   /** A hold within this share of the player's recent median (same kind of note) is a consistent touch. */
   touchTolerance: 0.15,
@@ -301,6 +312,20 @@ export const MECH_DEFAULTS = {
   // the Lab (preset A, or this switch off); a recorded set that does not name it meant off (CLASSIC_VALUES).
   /** Glenn's mechanics: real over-legato, a keyboard slide begins a slur, slides and shakes told apart, joins judged by ear, a new bow against a slur. */
   glenn: true,
+  // THE BOW (D1055-D1058: src/touch/bow.ts, src/bench/bowing.ts). Off: the game as it was, every note and join as before.
+  /** STRING CONSORT bowed by the held thumb's sideways motion: its speed the colour, its start the attack, its direction the bow changes and slurs. On only in THE NEW LAB (lab.html?lab=new) and the developer view's NEW MECHANICS (lockMech). */
+  bow: false,
+  // THE GUITARIST'S HANDS AND THE AMP (D1061-D1066: src/touch/guitar.ts, src/touch/tilt.ts, src/bench/guitaring.ts). Off: every guitar as before.
+  /** Every fretted, plucked guitar played by the thumb: the landing the pick's place, a flick a hard pick, a sideways push a bend (a quarter tone at most), a join a hammer-on or a pull-off, a slide a glide. play.html's default (D1066: new-mech.ts applyGuitarTilt); off in the Lab. */
+  guitar: false,
+  /** PSYCH's guitars and the phone's tilt: leaning toward the amp a held note's feedback; steering a stompbox (left the vibe, right the fuzz). play.html's default (D1066); off in the Lab. */
+  tilt: false,
+  // REPEAT (D1081: src/bench/repeat.ts): developer-only, off for every player; the developer view's REPEAT (DEV) switch turns it on.
+  /** A section of a piece may be repeated once by a REPEAT button in its second-last bar (the clock jumps back to its start). Off: nothing changes, nothing is drawn. */
+  repeat: false,
+  // THE TEMPO MAP (D1083: src/touch/tempo-map.ts, data/tempi/tempo-maps.json): developer-only, off for every player; the developer view's TEMPO MAP (DEV) switch turns it on.
+  /** A piece that changes tempo by the print's bars plays them (the clock stretched by the map, every window still N ms wherever the music is). Off: one tempo, nothing changes, nothing is drawn. */
+  tempoMap: false,
 };
 
 export type Mech = { -readonly [K in keyof typeof MECH_DEFAULTS]: (typeof MECH_DEFAULTS)[K] };
@@ -343,8 +368,17 @@ export function asRecorded<T extends Partial<Record<string, unknown>>>(m: T | un
 /** The parameters in force (the lab changes them; the game never does). */
 export const MECH: Mech = { ...MECH_DEFAULTS };
 
+/** D1055: parameters set by the page, not the Lab's MECHANICS panel (no control: THE OLD LAB as it was; THE NEW LAB holds the bow on). */
+export const PAGE_MECH: readonly MechKey[] = ["bow", "guitar", "tilt", "repeat", "tempoMap"];
+/** D1055: parameters a page holds whatever a preset, a reset or a stored setting says (THE NEW LAB's bow; the developer view's NEW MECHANICS). */
+const MECH_LOCK: Partial<Mech> = {};
+export function lockMech(values: Partial<Mech>) {
+  Object.assign(MECH_LOCK, values);
+  Object.assign(MECH, MECH_LOCK);
+}
+
 export function resetMech() {
-  Object.assign(MECH, MECH_DEFAULTS);
+  Object.assign(MECH, MECH_DEFAULTS, MECH_LOCK);
 }
 
 /** Sets some parameters (unknown keys ignored; values coerced to the default's type). Returns the keys set. */
@@ -359,6 +393,7 @@ export function setMech(values: Partial<Record<string, unknown>>): MechKey[] {
     (MECH as Record<string, unknown>)[key] = val;
     set.push(key);
   }
+  Object.assign(MECH, MECH_LOCK);
   return set;
 }
 
@@ -506,6 +541,7 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "pressMovePx", group: "PREPARED", label: "Press: moves by", help: "The resting thumb moved down or inward by more than this from where it settled.", kind: "number", min: 1, max: 15, step: 0.5, unit: "px" },
   { key: "pressSettleMs", group: "PREPARED", label: "Press: settles over", help: "Where the thumb is this long after landing is where a press is measured from.", kind: "number", min: 0, max: 200, step: 10, unit: "ms" },
   { key: "dragMeaning", group: "DRAG", label: "A drag means", help: "A held thumb slid on to the next note (free play: another row). Connect: a glide on a sound that bends; on a keyboard a coulé across a third, a Schleifer into a note from below (D321). Counts as joined for the legato chain, earns nothing more.", kind: "choice", options: [["join", "Joined, earns nothing, breaks the chain (D218)"], ["connect", "Connect: glide, coulé, Schleifer (D321)"]] },
+  { key: "slideGlide", group: "DRAG", label: "Strings' slide", help: "D1072 (a listening page first): follow, today's (the slid note keeps the level of the note slid from); enter, the same glide, the arriving note entering with its own level; speed, the glide into the arriving note timed by the thumb's speed (fast: quick; slow: gradual; at most a quarter of the note).", kind: "choice", options: [["follow", "Follow (today's)"], ["enter", "Enter at its own level"], ["speed", "Glide timed by the thumb"]] },
   { key: "glideMaxShare", group: "DRAG", label: "Glide at most", help: "In a passage the glide lasts the drag's time, at most this share of the note it arrives on.", kind: "number", min: 0.1, max: 1, step: 0.05 },
   { key: "upThird", group: "DRAG", label: "Keyboard, up a third", help: "Dragged up a third on a keyboard: the Schleifer (the held note struck again, the step, the note) or the passing note (coulé).", kind: "choice", options: [["schleifer", "Schleifer"], ["coule", "Coulé (passing note)"]] },
   { key: "fillTiming", group: "DRAG", label: "Fill notes' speed", help: "A keyboard's coulé or Schleifer: at the trill's speed, or the drag's own time shared out.", kind: "choice", options: [["trill", "The trill's speed"], ["drag", "The drag's time"]] },
