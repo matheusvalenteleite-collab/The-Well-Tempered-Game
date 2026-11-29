@@ -249,7 +249,7 @@ const PAN: Record<Voice, number> = { S: -0.35, A: 0.25, T: -0.25, B: 0.35 };
 const LEVEL = 0.26;
 export const SOLO_GAIN = 1.6; // about +4 dB on the main theme
 
-export function render(notes: LNote[], from: number, bpm: number, solo: boolean): [Float32Array, Float32Array] {
+export function render(notes: LNote[], from: number, bpm: number, solo: boolean, gain = 1): [Float32Array, Float32Array] {
   const spq = 60 / bpm;
   const end = Math.max(...notes.map((n) => n.at + n.dur));
   const len = Math.ceil(((end - from) * spq + 2.2) * SR);
@@ -261,7 +261,7 @@ export function render(notes: LNote[], from: number, bpm: number, solo: boolean)
     const s0 = Math.round(((n.at - from) * spq + 0.25) * SR);
     // A short break before the next note (the organ's articulation; repeated notes stay audible). Sound only.
     const hold = Math.max(0.06 * SR, n.dur * spq * SR - 0.03 * SR);
-    const g = LEVEL * (solo && n.subject === "M" ? SOLO_GAIN : 1);
+    const g = gain * LEVEL * (solo && n.subject === "M" ? SOLO_GAIN : 1);
     const a = (PAN[n.voice] + 1) * (Math.PI / 4);
     const gl = g * Math.cos(a), gr = g * Math.sin(a);
     const inc = (f * TABLE) / SR;

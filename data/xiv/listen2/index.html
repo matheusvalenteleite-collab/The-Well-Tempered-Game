@@ -158,7 +158,7 @@ player.addEventListener("ended", stop);
 player.addEventListener("timeupdate", () => {
   if (!current) return;
   const c = current.clip, spq = 60 / (DATA.tempo * (slow ? DATA.slow : 1));
-  const q = (current.mode === "context" ? CONTEXT_FROM : c.from) + (player.currentTime - 0.25) / spq;
+  const q = (current.mode === "context" ? (c.ctxFrom ?? CONTEXT_FROM) : c.from) + (player.currentTime - 0.25) / spq;
   const ln = current.el.querySelector(".head-line");
   if (q < c.from || q > c.to) { ln.setAttribute("visibility", "hidden"); return; }
   const X = 4 + ((q - c.from) / (c.to - c.from)) * 692;

@@ -144,6 +144,12 @@ next, what the owner must decide.
   14-note theme (the editor's); N5 the theme augmented under S2 and S3. `tools/xiv/listen2.ts`,
   `test/xiv-listen2.test.ts`; the P5a template now takes a page title and groups (page 1 unchanged). **The owner's
   choice awaited.**
+- **P5a'' (29 Nov 2026), other completions:** `LISTEN-3.md`. Riemann's ending played from his MusicXML in our sound
+  (https://claude.ai/artifact/Wv82fjwqoALTWBmCX9TMDB: the whole ending and his four quadruple combinations;
+  `tools/xiv/listen3.ts`, `test/xiv-listen3.test.ts`); recordings of Tovey, Walcha, Moroney, Göncz, Rogg and others
+  the owner can hear directly; Billeter's, Martin's and Jung's scores downloaded (Billeter's is a short **quadruple**
+  ending: `completions.md` corrected; Martin's two triple endings are the models for track A). Transcribing them needs
+  the owner's permission to run an optical music reader (refused by the permission system), or slow work by eye.
 
 ## Next
 
@@ -176,6 +182,8 @@ into the dev branch), never silently with XIV work:
 
 ## For the owner to decide
 
+1b. **(X19) Listen to Riemann's ending** (`LISTEN-3.md` §1) and, if possible, the recordings in §2; and decide
+   whether to allow the optical music reader (§4) so that Billeter's, Martin's and Jung's endings can be heard too.
 1a. **(X19) Listen to Nottebohm's combinations and reply with labels** (`LISTEN-2.md`): is any of N1-N5 a way in
    for track B, and does the augmented theme (N5) sound better?
 
