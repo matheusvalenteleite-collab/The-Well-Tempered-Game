@@ -36,6 +36,11 @@ next, what the owner must decide.
   **for F1 to settle**; `test/xiv-entries.test.ts`. PLAN: L1 replaced by L1', L3 narrowed to the later literature.
   `docs/xiv/COMBINE-DESIGN.md` brought over from `claude/wtc-fugue-composition-1hbjfb`: phase 4 begins with its
   calibration (section 4: the fragment's own combinations, then Tovey's and Riemann's endings).
+- **Hughes's thesis (29 Nov 2026, first account):** *Accident or Design?* (DMA, Auckland 2006) read to its p. 163
+  of about 190 (the text extraction stops there): `docs/xiv/literature/accident-or-design.md`. Strong against Wolff's
+  fragment x; its exact 47 bars do not hold (one ratio extrapolated, a miscounted page fit); its combination rules
+  go to C1 as predictions; it assumes, not argues, the main theme as fourth subject (X3). Questions for the owner at
+  its end.
 - **Blocked:** IMSLP serves files only after a human check (a captcha), which a session must not pass. The two
   files are needed from the owner (below); then `data/xiv/completions/riemann.json` and `tovey.json`.
 
