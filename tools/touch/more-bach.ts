@@ -1703,7 +1703,7 @@ const SCHUEBLER: Spec[] = [
     mutopia: 925,
     ly: "Womut.ly",
     mid: "Womut.mid",
-    // D1129: the lines by pitch, the bass last (the phone's bass, chip.ts voicing): the hymn at 4 Fuß sounds above the left hand at 16 Fuß.
+    // D1134: the lines by pitch, the bass last (the phone's bass, chip.ts voicing): the hymn at 4 Fuß sounds above the left hand at 16 Fuß.
     lyVoices: ["staff1", "staff3", "staff2"],
     octaves: { 1: 1, 2: -1 },
     voiceNames: ["Right hand", "Pedal (hymn)", "Left hand"],
@@ -1728,7 +1728,7 @@ const SCHUEBLER: Spec[] = [
     ly: "bwv647.ly",
     mid: "bwv647.mid",
     unfold: true,
-    // D1129: the lines by pitch, the bass last: the hymn at 4 Fuß sounds above the left hand's bass.
+    // D1134: the lines by pitch, the bass last: the hymn at 4 Fuß sounds above the left hand's bass.
     lyVoices: ["right/v2", "right/v1", "pedal/v4", "left/v3"],
     octaves: { 2: 1 },
     voiceNames: ["Right hand, upper", "Right hand, lower", "Pedal (hymn)", "Left hand"],
@@ -1803,7 +1803,7 @@ const SCHUEBLER: Spec[] = [
     mutopia: 726,
     ly: "bwv650.ly",
     mid: "bwv650.mid",
-    // D1129: the lines by pitch, the bass last: the hymn at 4 Fuß sounds above the left hand's bass.
+    // D1134: the lines by pitch, the bass last: the hymn at 4 Fuß sounds above the left hand's bass.
     lyVoices: ["right/v1", "pedal/v5|pedal/v6|pedal/v7|pedal/v8", "left/v2|left/v3|left/v4"],
     octaves: { 1: 1 },
     keepOrnaments: true,

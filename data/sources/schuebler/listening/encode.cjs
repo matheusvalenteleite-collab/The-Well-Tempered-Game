@@ -1,4 +1,4 @@
-// D1129: render.cjs's clips (stereo f32, 32 kHz) as public/dev/schuebler-organ/<name>.mp3: matched to -20 LUFS integrated (full range,
+// D1134: render.cjs's clips (stereo f32, 32 kHz) as public/dev/schuebler-organ/<name>.mp3: matched to -20 LUFS integrated (full range,
 // ffmpeg ebur128; the mass-kyrie page's way), a limiter at -1 dBFS, a 1.5 s fade-out, MP3 96 kbps stereo; measured again as encoded.
 // usage: node encode.cjs <render dir> <out dir> <name>...
 const { execFileSync, spawnSync } = require('child_process');

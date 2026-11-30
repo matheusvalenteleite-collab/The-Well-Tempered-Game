@@ -267,7 +267,7 @@ export const PRESETS: Preset[] = [
     room: 0,
     fx: "cathedral",
     also: ["orgPleno", "orgPedalPleno"],
-    // D1129: the Schübler Chorales (developer view only), registered as historically informed organists and Bach's stop marks (D1110): one colour per
+    // D1134: the Schübler Chorales (developer view only), registered as historically informed organists and Bach's stop marks (D1110): one colour per
     // manual, each line at its marked octave (the notes moved by the import, so the pedal here sounds as written: orgSubbass, no 16′ of its own).
     // PROPOSED, not chosen: the owner listens first (public/dev/schuebler-organ/). The obbligato a flute 8' and 4', the hymn the Trompete (a solo
     // reed; 646, 647, 650's at 4 Fuß in the pedal), a second manual's line the Principal, the pedal Subbass 16' with Octavbass 8'. Levels set once

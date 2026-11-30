@@ -1,4 +1,4 @@
-# How the Schübler registration listening page was made (public/dev/schuebler-organ/; 30 November 2026; D1129)
+# How the Schübler registration listening page was made (public/dev/schuebler-organ/; 30 November 2026; D1134)
 
 1. `npx vite --port 5321 --strictPort` (the dev server: render.cjs imports the game's own modules).
 2. `node render.cjs 5321 clips.json <scratch>/r` and `node render.cjs 5321 solos.json <scratch>/r` (and `solos2.json`, 646 and 647):

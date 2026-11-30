@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# D1129: loudness of the Schübler renders (render.cjs's .f32, stereo 32 kHz), full range and through the phone model of
+# D1134: loudness of the Schübler renders (render.cjs's .f32, stereo 32 kHz), full range and through the phone model of
 # tools/touch/bass-phone/measure.py (mono, two 2nd-order 600 Hz high-passes; ffmpeg ebur128 integrated, LUFS).
 # For each clip with solo renders: each line alone and the bass gap (the loudest other line alone minus the bass alone, LU).
 # usage: python3 -I measure.py <renders dir>

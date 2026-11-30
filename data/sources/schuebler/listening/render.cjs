@@ -1,4 +1,4 @@
-// D1129: the Schübler listening page's clips (public/dev/schuebler-organ/) through the real engine offline (render-kyrie.cjs's way, data/sources/mass-b-minor/
+// D1134: the Schübler listening page's clips (public/dev/schuebler-organ/) through the real engine offline (render-kyrie.cjs's way, data/sources/mass-b-minor/
 // listening/): the piece from data/touch/more-bach.json, PIPE ORGAN with the clip's line-up put in as the piece's own (Preset.pieces), Herr Bach's
 // demonstration on the player's voice, a phone context. `solo`: that line alone (every other seat 80 dB down), for the bass check (D1046).
 // usage: node render.cjs <port> <clips.json> <outDir>   (writes <name>.f32 stereo 32 kHz and <name>.json)
