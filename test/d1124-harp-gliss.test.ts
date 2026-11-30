@@ -18,8 +18,8 @@ const C_MAJOR = () => 0;
 // Steps as protos.ts numbers them (C4 = 28: naturalOf(28) = 60).
 const n = (step: number, midi: number) => ({ step, midi });
 
-test("D1124: the switch off by default (today's harp until the owner has listened), offered in the Lab", () => {
-  assert.equal(MECH_DEFAULTS.harpGliss, false);
+test("D1124, D1138: the switch on by default (the owner listened: \"Love the harp glissando\"), offered in the Lab", () => {
+  assert.equal(MECH_DEFAULTS.harpGliss, true);
   assert.ok(MECH_SPEC.some((r) => r.key === "harpGliss"));
   assert.ok(isHarp(PATCHES.seaHarp));
   for (const id of ["seaFlute", "seaViola", "seaCello", "harpsiSampled"]) assert.equal(isHarp((PATCHES as Record<string, { sample?: string }>)[id]), false, id);
