@@ -1,0 +1,259 @@
+{
+ "piece": "BWV 582 Passacaglia and Fugue in C minor",
+ "file": "data/sources/bach-582/mutopia/741/bwv582.ly",
+ "owner_rulings": {
+  "one_piece": true,
+  "fugue": "double fugue: subject + countersubject 1 marked; countersubject 2 not",
+  "sound": "organ, historically informed: one plenum colour for the whole work; optionally a lighter second-manual colour for the manual-only variations 11, 13-15; pedal 16'; listening page first"
+ },
+ "fixes": [
+  "strip the byte-order mark before lily_json",
+  "voices left/v6 and left/v14 are one tenor line (they take turns by variation) except variation 20 (both sound: 5 voices); merge, and give v14's notes in var. 20 to a band-only voice (D363)",
+  "~30 chord notes in short voices: band-only (D363)",
+  "Adagio in bar 291 and the fermata on bar 285's rest: tempo map (D1078)"
+ ],
+ "voices": {
+  "S": "right/v1",
+  "A": "right/v2",
+  "T": "left/v6 + left/v14",
+  "B": "pedal/v15"
+ },
+ "ground": "C | G Eb | F G | Ab F | G D | Eb B | C F | G | C (pedal, upbeat + 8 bars of 3/4)",
+ "ground_statements": [
+  {
+   "stmt": 0,
+   "name": "theme",
+   "bars": [
+    0,
+    8
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "pedal"
+  },
+  {
+   "stmt": 1,
+   "name": "var 1",
+   "bars": [
+    9,
+    16
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 2,
+   "name": "var 2",
+   "bars": [
+    17,
+    24
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 3,
+   "name": "var 3",
+   "bars": [
+    25,
+    32
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "T"
+  },
+  {
+   "stmt": 4,
+   "name": "var 4",
+   "bars": [
+    33,
+    40
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 5,
+   "name": "var 5",
+   "bars": [
+    41,
+    48
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 6,
+   "name": "var 6",
+   "bars": [
+    49,
+    56
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 7,
+   "name": "var 7",
+   "bars": [
+    57,
+    64
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 8,
+   "name": "var 8",
+   "bars": [
+    65,
+    72
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 9,
+   "name": "var 9",
+   "bars": [
+    73,
+    80
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 10,
+   "name": "var 10",
+   "bars": [
+    81,
+    88
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 11,
+   "name": "var 11",
+   "bars": [
+    89,
+    96
+   ],
+   "ground_in": "S",
+   "pedal_plays": false,
+   "suggested_player_line": "T"
+  },
+  {
+   "stmt": 12,
+   "name": "var 12",
+   "bars": [
+    97,
+    104
+   ],
+   "ground_in": "S",
+   "pedal_plays": true,
+   "suggested_player_line": "pedal"
+  },
+  {
+   "stmt": 13,
+   "name": "var 13",
+   "bars": [
+    105,
+    112
+   ],
+   "ground_in": "A",
+   "pedal_plays": false,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 14,
+   "name": "var 14",
+   "bars": [
+    113,
+    120
+   ],
+   "ground_in": "T",
+   "pedal_plays": false,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 15,
+   "name": "var 15",
+   "bars": [
+    121,
+    128
+   ],
+   "ground_in": "broken",
+   "pedal_plays": false,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 16,
+   "name": "var 16",
+   "bars": [
+    129,
+    136
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "T"
+  },
+  {
+   "stmt": 17,
+   "name": "var 17",
+   "bars": [
+    137,
+    144
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 18,
+   "name": "var 18",
+   "bars": [
+    145,
+    152
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 19,
+   "name": "var 19",
+   "bars": [
+    153,
+    160
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  },
+  {
+   "stmt": 20,
+   "name": "var 20",
+   "bars": [
+    161,
+    168
+   ],
+   "ground_in": "pedal",
+   "pedal_plays": true,
+   "suggested_player_line": "S"
+  }
+ ],
+ "ground_display": "draw each statement as subject 1 (the same colour as the fugue's subject) in whichever voice carries it; 'broken' (var 15) = no entry",
+ "default_player_line": "S (busy in 14 of 20 variations; also a fugue voice)",
+ "fugue_entries": "docs/research/handoff/bwv582-fugue-entries.txt",
+ "checks": "PDMX 4820047 (CC0) 98.8-99.4% per line at same onset/pitch; Mutopia 1775 quartet 99.8-100% by pitch class"
+}
