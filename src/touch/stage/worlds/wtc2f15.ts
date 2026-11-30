@@ -1,4 +1,4 @@
-/** The world of wtc2f15. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc2f15. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { dots, lit, roundTree, sprite, sway, type World } from "../draw.ts";
 import { hash, wrap } from "../kit.ts";
 import { HOPPER, HOPPER_UP, PERSON, PIGEON } from "../sprites.ts";

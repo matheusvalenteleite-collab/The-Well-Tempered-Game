@@ -1,4 +1,4 @@
-/** The world of wtc1f17. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f17. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, lit, sway, texture, type World } from "../draw.ts";
 import { DIARIST, wallpaper } from "../sprites.ts";
 import { hash, mix, rgba, wrap } from "../kit.ts";

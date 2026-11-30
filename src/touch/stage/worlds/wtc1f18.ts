@@ -1,4 +1,4 @@
-/** The world of wtc1f18. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f18. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, lit, skyline, sway, texture, type World } from "../draw.ts";
 import { hash, mix, rgba } from "../kit.ts";
 import { CAT_SIT, SLEEPER, tiles } from "../sprites.ts";

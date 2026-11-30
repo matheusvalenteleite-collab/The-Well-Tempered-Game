@@ -1,5 +1,5 @@
 /**
- * D1126 (code audit, Phase 2): stage-bg.ts was split into src/touch/stage/ (move only). Tests that read the stages'
+ * D1128 (code audit, Phase 2): stage-bg.ts was split into src/touch/stage/ (move only). Tests that read the stages'
  * source text read the hub and every file of the split, one after the other.
  */
 import { readFileSync, readdirSync } from "node:fs";

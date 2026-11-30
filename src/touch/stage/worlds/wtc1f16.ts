@@ -1,4 +1,4 @@
-/** The world of wtc1f16. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f16. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, lit, sprite, sway, texture, type World } from "../draw.ts";
 import { CHESS, KNIGHT_PATH, panels } from "../sprites.ts";
 

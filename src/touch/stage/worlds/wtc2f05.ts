@@ -1,4 +1,4 @@
-/** The world of wtc2f05. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc2f05. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, stone, sway, texture, type World } from "../draw.ts";
 import { hash } from "../kit.ts";
 

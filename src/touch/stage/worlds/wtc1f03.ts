@@ -1,4 +1,4 @@
-/** The world of wtc1f03. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f03. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { clouds, fillTex, light, lit, sway, texture, type World } from "../draw.ts";
 import { hash, wrap } from "../kit.ts";
 import { grass, HOOD, HOOD_THROW, KID } from "../sprites.ts";

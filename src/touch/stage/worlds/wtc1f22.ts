@@ -1,4 +1,4 @@
-/** The world of wtc1f22. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f22. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, sprite, stone, sway, texture, type World } from "../draw.ts";
 import { hash, wrap } from "../kit.ts";
 import { BEARER, cobbles } from "../sprites.ts";

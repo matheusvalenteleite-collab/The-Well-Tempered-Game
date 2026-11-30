@@ -1,4 +1,4 @@
-/** The world of wtc2f10. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc2f10. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { light, lit, sprite, sway, type World } from "../draw.ts";
 import { hash } from "../kit.ts";
 import { CROOK, PERSON } from "../sprites.ts";

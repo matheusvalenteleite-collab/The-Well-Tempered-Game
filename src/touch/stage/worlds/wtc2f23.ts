@@ -1,4 +1,4 @@
-/** The world of wtc2f23. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc2f23. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, lit, sway, texture, type World } from "../draw.ts";
 import { grass, KNEELER } from "../sprites.ts";
 import { hash, mix, rgba } from "../kit.ts";

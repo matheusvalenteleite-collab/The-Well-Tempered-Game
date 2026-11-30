@@ -1,0 +1,118 @@
+[
+ {
+  "name": "bwv582-open-A",
+  "piece": "bwv582",
+  "fromBar": 0,
+  "toBar": 12,
+  "voice": 0,
+  "lineup": null
+ },
+ {
+  "name": "bwv582-fugue-A",
+  "piece": "bwv582",
+  "fromBar": 169,
+  "toBar": 180,
+  "voice": 0,
+  "lineup": null
+ },
+ {
+  "name": "bwv582-open-B",
+  "piece": "bwv582",
+  "fromBar": 0,
+  "toBar": 12,
+  "voice": 0,
+  "lineup": [
+   [
+    "orgPleno",
+    0.05
+   ],
+   [
+    "orgPleno",
+    -0.02
+   ],
+   [
+    "orgPleno",
+    0.02
+   ],
+   [
+    "orgPedalPleno",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "bwv582-fugue-B",
+  "piece": "bwv582",
+  "fromBar": 169,
+  "toBar": 180,
+  "voice": 0,
+  "lineup": [
+   [
+    "orgPleno",
+    0.05
+   ],
+   [
+    "orgPleno",
+    -0.02
+   ],
+   [
+    "orgPleno",
+    0.02
+   ],
+   [
+    "orgPedalPleno",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "bwv582-v10-12-pleno",
+  "piece": "bwv582",
+  "fromBar": 81,
+  "toBar": 104,
+  "voice": 0,
+  "lineup": [
+   [
+    "orgPleno",
+    0.05
+   ],
+   [
+    "orgPleno",
+    -0.02
+   ],
+   [
+    "orgPleno",
+    0.02
+   ],
+   [
+    "orgPedalPleno",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "bwv582-v10-12-light",
+  "piece": "bwv582",
+  "fromBar": 81,
+  "toBar": 104,
+  "voice": 0,
+  "lineup": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedalPleno",
+    0
+   ]
+  ]
+ }
+]

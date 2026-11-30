@@ -1,4 +1,4 @@
-/** The world of wtc1f10. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f10. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, lit, sway, texture, type World } from "../draw.ts";
 import { grass, HORSE_A, HORSE_B } from "../sprites.ts";
 import { wrap } from "../kit.ts";

@@ -1,4 +1,4 @@
-/** The world of wtc1f20. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f20. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { light, sway, type World } from "../draw.ts";
 import { mix, wrap } from "../kit.ts";
 

@@ -1,4 +1,4 @@
-/** The world of wtc2f21. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc2f21. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, sprite, sway, texture, type World } from "../draw.ts";
 import { BABY, BABY_SLEEP, wallpaper } from "../sprites.ts";
 import { hash } from "../kit.ts";

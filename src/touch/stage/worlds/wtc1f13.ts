@@ -1,4 +1,4 @@
-/** The world of wtc1f13. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f13. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, specks, sprite, sway, texture, type World } from "../draw.ts";
 import { caustic, FISH } from "../sprites.ts";
 import { hash, wrap } from "../kit.ts";

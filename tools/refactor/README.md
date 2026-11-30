@@ -14,7 +14,7 @@
      at most 1 unit apart (Chromium's own run-to-run rounding).
    - tsc, `npm run test:full`, `npx vite build`, thumb-reach.
 
-## stage-bg.ts (D1126)
+## stage-bg.ts (D1128)
 The worlds were one object literal (`WORLDS`); `node tools/refactor/unfold-table.cjs src/touch/stage-bg.ts WORLDS World` first
 turns each entry into its own top-level `const wtc1f01: World = (k) => {…};` (indent two spaces less, nothing else),
 then split.cjs with spec-stage-bg.json gives one file per world in `src/touch/stage/worlds/`. Proof:

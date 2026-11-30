@@ -1,4 +1,4 @@
-/** The world of wtc2f02. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc2f02. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, lit, roundTree, sway, texture, type World } from "../draw.ts";
 import { hash, wrap } from "../kit.ts";
 import { grass, PERSON } from "../sprites.ts";

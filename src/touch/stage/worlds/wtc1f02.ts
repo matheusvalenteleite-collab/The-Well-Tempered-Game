@@ -1,4 +1,4 @@
-/** The world of wtc1f02. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f02. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, lit, solid, specks, sprite, sway, texture, type World } from "../draw.ts";
 import { BAT_A, BAT_B, IMP, IMP_PAL, IMP_UP } from "../sprites.ts";
 import { hash, wrap } from "../kit.ts";

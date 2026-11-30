@@ -1,4 +1,4 @@
-/** The world of wtc1f06. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f06. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { light, lit, pine, sway, type World } from "../draw.ts";
 import { hash, wrap } from "../kit.ts";
 import { PILGRIM, RAIDER } from "../sprites.ts";

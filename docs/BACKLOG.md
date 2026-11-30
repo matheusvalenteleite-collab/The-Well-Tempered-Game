@@ -3,13 +3,15 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## Orgelbüchlein (BWV 599-644): BUILDING, Christmas first (30 November 2026)
+## Orgelbüchlein (BWV 599-644): Christmas built (D1126), organ colours waiting for the owner's ear (30 November 2026)
 
 Research merged (docs/research/ORGELBUECHLEIN.md, handoff/orgelbuechlein-pieces.json); rulings D1114-D1116, D1118: MORE BACH by season in Bach's order, the player on the inner lines and pedal (hymn only in 614, 622, 639, 641), each prelude linked to its hymn in CHORALES; Christmas (603-612) first, then the other seasons; organ, one colour per line, after a listening page.
+**Now:** the ten Christmas preludes are on dev on PIPE ORGAN's default; the colours page https://claude.ai/artifact/QZEJLo7RfFYxZnWuAGCDnH waits for the owner's A/B/C. After the choice: the line-ups (chamberOrgan `pieces`) and the player's starting piston matched to its line's colour. Next season: Advent (599-602).
 
-## Passacaglia and Fugue in C minor (BWV 582): BUILDING after the Christmas slice (30 November 2026)
+## Passacaglia and Fugue in C minor (BWV 582): built (D1127), organ colours waiting for the owner's ear (30 November 2026)
 
 Research merged (docs/research/PASSACAGLIA-582.md, handoff/bwv582-*); rulings D1117-D1118: one piece, the fugue a double fugue (subject and first countersubject), full organ throughout (perhaps a lighter manual for variations 11, 13-15), after a listening page.
+**Now:** on dev on PIPE ORGAN's default; the page https://claude.ai/artifact/Tmnf9C6eaoShHjXhWiv4T6 waits for the owner (A or B; the lighter manual for 11, 13-15 or not: a manual change inside a piece needs new engine work). Also open: the Adagio/fermata (the tempo map, developer-only).
 
 ## PSYCH's tenor guitar (30 November 2026; done: A, the lighter crunch, D1106)
 
@@ -189,7 +191,7 @@ The play page's first download went from 1.67 to 1.41 MB compressed, the whole s
 Also done (WTC 3.34, D1054): `pieces.json` split into stubs plus one chunk of notes per piece (play page first download 1.41 → 0.93 MB compressed).
 Giant files (the owner, 30 Nov: "yes" to sound.ts first, then chip.ts and stage-bg.ts; Prettier and ESLint only on files as
 they are touched; the bench-to-game rename dropped): sound.ts split, move only (D1119; tools/refactor/); stage-bg.ts split,
-one file per world (D1126). Next: chip.ts (the owner: go ahead; one 4,300-line class, so its parts become functions:
+one file per world (D1128). Next: chip.ts (the owner: go ahead; one 4,300-line class, so its parts become functions:
 proof by audio renders), then proto-game.ts and BenchApp. Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
 `public/sheet` (11 MB) deleted with the SHEET display modes (D1077, WTC 3.41). Owner to do: run `tools/delete-merged-branches.sh` (see docs/audits/MERGED-BRANCHES.md); set GitHub's default
 branch to the dev branch.

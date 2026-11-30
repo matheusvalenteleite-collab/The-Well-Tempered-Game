@@ -1,4 +1,4 @@
-/** The world of wtc1f01. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f01. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { fillTex, light, lit, sprite, sway, texture, type World } from "../draw.ts";
 import { SINGER, velvet } from "../sprites.ts";
 import { hash, wrap } from "../kit.ts";

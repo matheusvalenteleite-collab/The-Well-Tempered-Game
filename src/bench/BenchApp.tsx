@@ -118,6 +118,7 @@ import { setUnlocked, unlocked } from "./unlock.ts";
 import { VersionTap } from "./Secret.tsx";
 import { UPRIGHT_QUERY } from "./Sideways.tsx";
 import { PlayPop, POP_SOUNDS, popTitle } from "./PlayPop.tsx";
+import { hymnLink } from "./hymn-links.ts";
 import { forgetStep, isWtcFugue, nextStep, openingStep, readSteps, saveStep, stepBeat, stepTempi, stepWord, tempoOpen, type TempoStep } from "./tempo-steps.ts";
 import { ToolsButton, ToolsPanel } from "./ToolsPanel.tsx";
 import { mineGain, practiceOptions, practiceRun, readTools, type PracticeRun, type ToolsState } from "./practice.ts";
@@ -2207,6 +2208,15 @@ export function BenchApp() {
               ● {tr("SAVED PERFORMANCES ({n})", { n: takeCount[f.id] ?? 0 })}
             </button>
           )}
+          {APP.lite && !lesson && (() => {
+            // D1115: the hymn first: an Orgelbüchlein prelude's plain hymn in CHORALES, and the hymn's prelude back.
+            const link = hymnLink(f.id, liteExtra);
+            return link ? (
+              <button type="button" id="pop-hymn" className="tb-pop-help tb-pop-hymn" onClick={() => open(link.to)}>
+                ♪ {tr(link.kind === "hymn" ? "THE HYMN FIRST" : "ITS ORGAN PRELUDE")} · {popTitle(link.to)}
+              </button>
+            ) : null;
+          })()}
           {herHere && <HerSwitch pick={pick} setPick={setPick} />}
           {kimiko && <p className="tg-card-sub tb-her">{herLine(hm ? herState(hm) : null)}</p>}
           {kimiko && <p className="tg-card-sub tb-her-credit">{HER_CREDIT}</p>}

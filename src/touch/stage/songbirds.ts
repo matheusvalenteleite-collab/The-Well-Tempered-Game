@@ -1,4 +1,4 @@
-/** The Inventions' songbirds. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The Inventions' songbirds. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { inkOf } from "../voice-inks.ts";
 import { type C3, hash, Kit, mix, rgba, wrap } from "./kit.ts";
 import { entryState } from "./figure.ts";

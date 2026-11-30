@@ -1,4 +1,4 @@
-/** Entries' state and the figure drawn for them. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** Entries' state and the figure drawn for them. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { Kit } from "./kit.ts";
 
 /**

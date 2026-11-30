@@ -1,4 +1,4 @@
-/** The worlds' pixel characters and the textures they stand on. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The worlds' pixel characters and the textures they stand on. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { type Pal, specks } from "./draw.ts";
 import { hash } from "./kit.ts";
 

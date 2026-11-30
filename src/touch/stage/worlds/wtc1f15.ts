@@ -1,4 +1,4 @@
-/** The world of wtc1f15. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
+/** The world of wtc1f15. Moved from stage-bg.ts (code audit, Phase 2, D1128); move only. */
 import { dots, fillTex, light, specks, sway, texture, type World } from "../draw.ts";
 import { type C3, mix, rgba } from "../kit.ts";
 
