@@ -117,6 +117,19 @@ The proof passed in the real engine: the clock jumps back to a section's start o
 
 ## Keyboard suites in the developer game (owner's rulings 28 November 2026, D1078; research done, no build yet)
 
+**Order (owner, 30 November 2026):** "finish means all those works are completed and deployed. so we finish organ works first,
+then start with the suites. but you can do preliminary work on suites already to speed up process." So: no suite build or
+deploy until every organ work (all Orgelbüchlein seasons, all of Clavier-Übung III, BWV 582's open tempo points) is built and
+live. Preliminary work allowed now: sources, alignment of the ornament signs, reading the print, owner's rulings, designs;
+nothing in shared game code while the organ and audit sessions are working in it.
+**NEXT AFTER THE ORGAN WORKS (owner, 30 November 2026):** "when [the organ works are] finished, I'd like you to start the same type of
+research, plan, design, implementation etc. workflow for the remaining keyboard suites in partitas, english suites, french suites."
+Scope: the six Partitas (BWV 825-830), six English Suites (BWV 806-811), the other five French Suites (BWV 812-815, 817); French
+Suite 5 is built (D1085-D1086). Same pipeline as the organ: research per collection (sources, print, ornaments) building on
+KEYBOARD-SUITES.md and KEYBOARD-SUITES-SOURCES.md, rulings to the owner, a picker area like ORGAN's (D1131), listening pages
+before any sound choice, then build collection by collection. Settle D1078's open questions first (bass lines, rhythm, picture-
+worlds, rights incl. CC BY-SA). The suites need REPEAT R3 (second halves) and the tempo map out of the developer view.
+
 Report: docs/research/KEYBOARD-SUITES.md. Owner: tempo changes inside a piece must be possible (no prohibition); first slice French
 Suite 5 (BWV 816); ornament signs from Mutopia by a cheap text route; no repeats in play, but a REPEAT thumb button in the last two
 bars (press = repeat, otherwise none); printed versions preferred; look harder for Partita sources. Open: bass lines, rhythm,

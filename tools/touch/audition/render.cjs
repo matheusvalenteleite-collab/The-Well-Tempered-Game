@@ -12,6 +12,8 @@
 // usage: PORT=<port> node tools/touch/audition/render.cjs <out dir> [sound ...]
 const { chromium } = require(process.env.PLAYWRIGHT || '/opt/node-tools/node_modules/playwright');
 const fs = require('fs');
+const { SRC } = require('../render-check/standin.cjs');
+const OLD = !!process.env.OLD; // OLD=1: the harness as it was (the demonstration on the soprano), to measure its wrong notes
 const PORT = process.env.PORT || '5300';
 const [outDir, ...only] = process.argv.slice(2);
 const PHRASE = { piece: 'wtc1f02', fromBar: 7, toBar: 8, secs: 3.5, voice: 0 };
@@ -46,13 +48,14 @@ const OPTS = {
     const fetched = {};
     p.on('requestfinished', (q) => { const m = /\/samples\/([^/]+)\//.exec(q.url()); if (m) fetched[(q.url().startsWith(`http://localhost:${PORT}`) ? '' : 'remote:') + m[1]] = (fetched[m[1]] ?? 0) + 1; });
     await p.goto(`http://localhost:${PORT}/bench.html`);
+    await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([sound, PH, SR, OPT]) => {
+    const r = await p.evaluate(async ([sound, PH, SR, OPT, OLD]) => {
       const N = 512, dt = N / SR;
       const { fugueById, barStart } = await import('/src/touch/fugue.ts');
       const chipM = await import('/src/touch/chip.ts');
-      const { setPreset, setBacking } = await import('/src/touch/sound.ts');
+      const { setPreset, setBacking, presetById } = await import('/src/touch/sound.ts');
       const { drumStyleFor, setDrumStyle } = await import('/src/touch/drum-library.ts');
       const { ProtoGame } = await import('/src/bench/proto-game.ts');
       const { protoById, easyOf } = await import('/src/bench/protos.ts');
@@ -62,6 +65,14 @@ const OPTS = {
       await loadColours().catch(() => {});
       const f = fugueById(PH.piece);
       setPreset(sound);
+      // D1142: every real line by the band (D1140's fix): the demonstration is on a silent stand-in line, the sound's own line-up for the piece
+      // with a silent seat added. (The classic chip and GAME BOY have no line-up of their own: the stand-in's one note lies before the phrase.)
+      const n0 = f.voices.length, voice = OLD ? PH.voice : n0;
+      if (!OLD) {
+        const pr = presetById(sound), trio = await import('/src/touch/trio.ts');
+        const base = sound === trio.TRIO_ID ? trio.trioLayout(f).slots : pr.pieces?.[f.id]?.[n0] ?? pr.by?.[n0];
+        window.__wtc.standIn(f, pr, base);
+      }
       setBacking(true);
       setDrumStyle(f.id, 'home');
       const drums = drumStyleFor(f.id, sound);
@@ -75,7 +86,7 @@ const OPTS = {
       const ch = new chipM.Chip();
       window.AudioContext = Real;
       ch.lag = 0;
-      await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[PH.voice].map((n) => n[2]), chipM.openingOf(f));
+      await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[voice].map((n) => n[2]), chipM.openingOf(f));
       const kit = [];
       { const o2 = ch.scheduleKitHit.bind(ch); ch.scheduleKitHit = (e, snd) => { const before = ch.kitEvents.at(-1); o2(e, snd); const x = ch.kitEvents.at(-1); if (x && x !== before) kit.push([+x.when.toFixed(3), x.piece]); }; }
       const proto = protoById('ladder');
@@ -97,8 +108,9 @@ const OPTS = {
         }
         plan.strokes.sort((a, b) => a.tick - b.tick);
       }
-      const g = new ProtoGame(f, [PH.voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true }, ch);
+      const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true }, ch);
       g.wall = () => 0;
+      const log = window.__wtc.watch(ch);
       // ORCHESTRA & ORGAN's last stage for the audition (OPT.stage), every note read at it.
       if (OPT.stage === 'last') { const { STAGE_MAX } = await import('/src/touch/stage.ts'); g.stage = { at: () => STAGE_MAX }; }
       { const st = g.notes.map((n) => n.step), mid = (Math.min(...st) + Math.max(...st)) / 2, rowH = 12, y0 = 200 + mid * rowH; g.rows = { yOf: (s) => y0 - s * rowH, stepAt: (y) => Math.round((y0 - y) / rowH), rowH, xOf: () => 0 }; }
@@ -120,8 +132,9 @@ const OPTS = {
       let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const inWin = kit.filter(([w]) => w >= first - 0.01 && w < first + PH.secs);
-      return { sound, drums, bpm, opts: OPT, harmony, timp: inWin.filter(([, x]) => x === 'timp').map(([w]) => +(w - first).toFixed(2)), stageAt: g.stage ? g.stage.at(from) : null, first: +first.toFixed(3), strokes: kit.filter(([w]) => w >= first - 0.01 && w < first + PH.secs).length, pieces: [...new Set(kit.filter(([w]) => w >= first - 0.01 && w < first + PH.secs).map(([, x]) => x))], stolen: ch.stolen, failed: ch.failed, sr: SR, pcm: btoa(s) };
-    }, [sound, PHRASE, SR, OPTS[sound] ?? {}]);
+      const check = window.__wtc.check(f, g, log, from, until, OLD ? [PH.voice] : [...Array(n0).keys()], first + PH.secs);
+      return { check, sound, drums, bpm, opts: OPT, harmony, timp: inWin.filter(([, x]) => x === 'timp').map(([w]) => +(w - first).toFixed(2)), stageAt: g.stage ? g.stage.at(from) : null, first: +first.toFixed(3), strokes: kit.filter(([w]) => w >= first - 0.01 && w < first + PH.secs).length, pieces: [...new Set(kit.filter(([w]) => w >= first - 0.01 && w < first + PH.secs).map(([, x]) => x))], stolen: ch.stolen, failed: ch.failed, sr: SR, pcm: btoa(s) };
+    }, [sound, PHRASE, SR, OPTS[sound] ?? {}, OLD]);
     fs.writeFileSync(`${outDir}/${sound}.f32`, Buffer.from(r.pcm, 'base64'));
     delete r.pcm;
     fs.writeFileSync(`${outDir}/${sound}.json`, JSON.stringify({ ...r, fetched, phrase: PHRASE }));
