@@ -81,6 +81,8 @@ interface Spec {
    * game's own signs (KERN_SIGN; with `keepOrnaments`). A figure that no sign names stays as written (unrealiseOrnaments' report lists it).
    */
   signsFrom?: { xml: string; xmlDir?: string };
+  /** D1102: the print's signs on notes the band took (a divisi's inner notes) kept and played by the band (BandVoice.orn); else dropped, as before. */
+  bandOrnaments?: true;
   /**
    * D1085: the sections the player may repeat once (REPEAT, D1081-D1082), by the print's bar numbers; `upbeat` the ticks of the next section's upbeat that
    * the section's last bar holds at its end (the repeat goes back before it). Stored in the piece as `repeats`, in ticks.
@@ -1573,6 +1575,8 @@ const LITTLE_PRELUDES: Spec[] = [
     xmlVoices: ["1:1|1:2|1:3|1:4", "2:5|2:6|2:7"],
     keepOrnaments: true,
     signsFrom: { xml: "4883686.mxl" },
+    // D1102: four signs (bars 13, 15, 39, 42) fall on inner notes the band plays: played there ("written trills are always played").
+    bandOrnaments: true,
     fixes: BWV930_FIXES,
     // Each half once more by REPEAT: bars 1-16 and 17-42 (no upbeat, no endings).
     repeats: [
@@ -2586,7 +2590,7 @@ export function build(s: Spec) {
   // D363: each voice the player may take made one line, after the readings above (as extract.ts does
   // for the 48): Mutopia's extra voices on a staff at the cadences (Contrapunctus 5, 6) and in
   // Contrapunctus 7's last bars go to a band-only voice sounding as the staff's (tools/touch/divisi.ts).
-  const band: { of: number; notes: Note[]; as?: { seat: number; gain: number } }[] = [];
+  const band: { of: number; notes: Note[]; as?: { seat: number; gain: number }; orn?: [on: number, midi: number, signs: string][] }[] = [];
   f.voices = f.voices.map((v, vi) => {
     if (s.playable && !s.playable.includes(vi)) return v;
     const subject = new Set(entries.filter((e) => e.voice === vi).flatMap((e) => e.notes.filter((n) => n[3] === 0).map((n) => `${n[0]}:${n[2]}`)));
@@ -2605,6 +2609,11 @@ export function build(s: Spec) {
   const ornaments: [number, number, string, null, string[]?][] = [];
   for (const o of r.orn ?? []) {
     const vi = f.voices.findIndex((v) => v.some((n) => n[0] === o.on && n[2] === o.midi));
+    // D1102: where the piece asks (`bandOrnaments`), a sign on a note the band took stays on it, played by the band (BandVoice.orn).
+    if (vi < 0 && s.bandOrnaments && o.signs) {
+      const b = band.find((x) => !x.as && x.notes.some((n) => n[0] === o.on && n[2] === o.midi));
+      if (b) (b.orn ??= []).push([o.on, o.midi, o.signs]);
+    }
     if (vi < 0) continue;
     ornaments.push(o.graces.length ? [vi, o.on, o.signs, null, o.graces] : [vi, o.on, o.signs, null]);
   }

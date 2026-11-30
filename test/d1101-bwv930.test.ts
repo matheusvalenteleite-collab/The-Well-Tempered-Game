@@ -243,3 +243,15 @@ function pitchOf(name: string): number {
   const acc = m[2].includes("#") ? m[2].length : -m[2].length;
   return 12 * (Number(m[3]) + 1) + base + acc;
 }
+
+test("D1102: the four signs on the band's inner notes (bars 13, 15, 39, 42) are kept and reach the band's notes; all 22 sound", async () => {
+  const { fugueById, loadExtras } = await import("../src/touch/fugue.ts");
+  const { accompaniment } = await import("../src/touch/voice-mode.ts");
+  await loadExtras();
+  const f = fugueById("bwv930");
+  const bandSigns = (f.bandVoices ?? []).flatMap((b) => b.orn ?? []);
+  assert.equal(bandSigns.length, 4);
+  assert.equal((f.ornaments ?? []).length + bandSigns.length, 22);
+  // Played by the band whoever plays either hand: each sign on its band note.
+  for (const player of [0, 1]) assert.equal(accompaniment(f, 0, player).filter((n) => n.band && n.orn).length, 4);
+});

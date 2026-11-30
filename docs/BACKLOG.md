@@ -5,7 +5,7 @@ DECISIONS.md (or delete it) when it is done or dropped.
 
 ## Re-measure every band with its bus compressor out (30 November 2026; not started)
 
-D1101: the solo measure (D645's tool, the inner-voice audit) sends each voice alone through the band's bus compressor,
+D1104: the solo measure (D645's tool, the inner-voice audit) sends each voice alone through the band's bus compressor,
 which squeezes it as it never is in the band; the true balance is the voices alone with the bus compressor out. On ABBEY
 ROAD that showed Goldberg 4's Hammond over-raised (withdrawn) and the bass 6.6/6.1 LU under (past D645's 6). To do:
 every sound with a compressor on its bus (ABBEY ROAD, PSYCH/KRAUTROCK and the others in band-fx.ts BAND_CHAINS), every
@@ -43,7 +43,7 @@ Et expecto, Sanctus, Osanna (10-20 lines each). Check Qui sedes's Adagio (bar 73
 WTC 3.47; Gloria/Et in terra and Sanctus/Pleni two pieces each: no metre change inside a piece).** Open: the Mass's sound; the phone
 still cuts sung notes in the densest choruses (Osanna, Pleni, Cum Sancto) at the cap of 28 (D1100): owner's phone test first.
 **BWV 930 in the developer view (D1101, WTC 3.48)** (research: docs/research/BWV-930.md). Waiting for the owner: the print page
-(IMSLP's BG/NBA scan, to Drive) to settle four readings and the ornament signs (four inner-voice signs now sound plain: D1101), and
+(IMSLP's BG/NBA scan, to Drive) to settle four readings (the printed signs accepted, all 22 sounding: D1102), and
 the tempo (quarter = 120 provisional). ORCHESTRA & ORGAN cuts sung notes on a phone in big choruses (its organ): the Mass's sound pick decides. The Mass's default sound waits for
 the owner's pick; the doubling design (D1088) stays available for whichever sound is chosen.
 **Next:** Gratias and Dona nobis pacem (the transposing trumpets), then an aria; before any big chorus (10-20 lines), the

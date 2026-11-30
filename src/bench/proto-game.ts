@@ -1403,7 +1403,8 @@ export class ProtoGame {
       // D363: a band-only voice's note (a divisi) sounds as its parent but is not its line: no ornament of the line's, not its line's last note.
       if (!n.band) this.lastOther.set(n.voice, n.midi);
       // D205: an ornamented note sounds its ornament (its parts on the audio clock), its main note last.
-      const orn = n.band ? undefined : this.ornaments.get(`${n.voice}:${n.on}`);
+      // D1102: a band-only note's own sign (BandVoice.orn: BWV 930's inner notes) played as a line's is.
+      const orn = n.band ? (n.orn ? { signs: n.orn, graces: [] } : undefined) : this.ornaments.get(`${n.voice}:${n.on}`);
       let parts = orn ? realiseHeld(this.f, orn, n.on, n.dur, sh.hold, n.midi, prev, this.bpmAt(n.on)) : [[n.on, 0, n.midi] as [number, number, number]];
       // D385: on the piano a trill is a pianist's (piano-trill.ts): unsnapped, its upper notes lighter and uneven,
       // overlapped with the dampers half-seated, the two pitches from two recordings; from the main note where

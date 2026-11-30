@@ -79,6 +79,8 @@ export interface OtherNote {
   band?: true;
   /** D1088: a doubling instrument's note (BandVoice.as): its seat in the piece's line-up, its gain; `pan` where several are merged into one (proto-game.ts mergeDoublings). */
   as?: { seat: number; gain: number; pan?: number };
+  /** D1102: a band-only note's own ornament signs (BandVoice.orn). */
+  orn?: string;
 }
 
 /**
@@ -92,7 +94,14 @@ export function accompaniment(f: TouchFugue, from: number, played: number): Othe
     if (v === played) return;
     for (const [on, dur, midi, step] of notes) if (on >= from) out.push({ on, dur, midi, step, voice: v });
   });
-  for (const b of f.bandVoices ?? []) for (const [on, dur, midi, step] of b.notes) if (on >= from) out.push({ on, dur, midi, step, voice: b.of, band: true, ...(b.as ? { as: b.as } : {}) });
+  for (const b of f.bandVoices ?? []) {
+    const orn = b.orn ? new Map(b.orn.map(([on, midi, signs]) => [`${on}:${midi}`, signs])) : null;
+    for (const [on, dur, midi, step] of b.notes) {
+      if (on < from) continue;
+      const signs = orn?.get(`${on}:${midi}`);
+      out.push({ on, dur, midi, step, voice: b.of, band: true, ...(b.as ? { as: b.as } : {}), ...(signs ? { orn: signs } : {}) });
+    }
+  }
   return out.sort((a, b) => a.on - b.on);
 }
 

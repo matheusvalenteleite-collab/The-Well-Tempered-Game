@@ -690,9 +690,9 @@ export const TRIO_SHORT_S = 0.16;
 
 /** D510: the band's level from which the jazz bass plays its ff recordings (+4.1 dB). */
 export const JAZZ_BASS_HARD_ABOVE = 1.6;
-/** D1095: the double bass pizzicato's long note held (SampledInstrument.sustain): from half a second, 6 dB under its peak, then 3 dB a second (D1100: the owner, "I like held bass notes. Choose the best": the slower of the three fades). */
+/** D1095: the double bass pizzicato's long note held (SampledInstrument.sustain): from half a second, 6 dB under its peak, then 3 dB a second (D1103: the owner, "I like held bass notes. Choose the best": the slower of the three fades). */
 export const JAZZ_BASS_SUSTAIN = { min: 0.5, at: 6, earliest: 0.15, xf: 0.12, dbPerS: 3 } as const;
-/** D1095: the hold on the double bass (D1100: on, the owner having heard it). */
+/** D1095: the hold on the double bass (D1103: on, the owner having heard it). */
 export const HELD_BASS = true;
 /** D512: the consort's spiccato and pizzicato sets' gains (measured against the arco: DECISIONS D512). */
 export const CONSORT_STOP_GAIN = { violinSpicc: 3.5, violaSpicc: 2.47, celloSpicc: 2.93, violinPizz: 3.91, violaPizz: 1.75, celloPizz: 4.92 } as const;
