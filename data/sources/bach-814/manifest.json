@@ -1,0 +1,816 @@
+{
+ "suite": "French Suite No. 3 in B minor",
+ "bwv": 814,
+ "generated": "2026-11-30",
+ "generator": "tools/suites/sources_pass.py",
+ "notes_source": {
+  "kind": "verits99",
+  "id": "762581"
+ },
+ "files": [
+  {
+   "file": "pdmx/762581.mxl",
+   "sha256": "9c0dd97c757c6295",
+   "metadata": "pdmx/762581.metadata.json",
+   "role": "notes (D1148 (1))",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "id": 762581,
+   "title": "BWV 814: French Suite III (A = 415 Hz)",
+   "user": "verits99",
+   "user_id": 13172,
+   "url": "https://musescore.com/user/13172/scores/762581",
+   "updated": "2019-12-03",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "(not stored: CC BY-SA) bach-french-suite-3-allemande.ly, bach-french-suite-3-courante.ly, bach-french-suite-3-gavotte.ly, bach-french-suite-3-gigue.ly, bach-french-suite-3-menuet.ly, bach-french-suite-3-sarabande.ly, bach-french-suite-3-trio.ly",
+   "role": "check only (CC BY-SA, never shipped)",
+   "licence": "Creative Commons Attribution-ShareAlike 4.0",
+   "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=100",
+   "source_named_by_mutopia": "Bach-Gesellschaft, 1863",
+   "last_updated_on_mutopia": "2018/Mar/10",
+   "mutopia_id": "Mutopia-2018/03/10-100",
+   "download_sha256": "52b10e9d03860d99"
+  },
+  {
+   "file": "pdmx-signs/5938339.mxl",
+   "sha256": "19ec3b20c2ef0025",
+   "metadata": "pdmx-signs/5938339.metadata.json",
+   "role": "signs (Sarabande)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "inverted-mordent": 3,
+    "mordent": 1,
+    "trill-mark": 1
+   },
+   "id": 5938339,
+   "title": "Bach, French Suite III Sarabande",
+   "user": "jadr",
+   "user_id": 31901603,
+   "url": "https://musescore.com/user/31901603/scores/5938339",
+   "updated": "2020-01-22",
+   "musescore_is_public_domain_flag": true
+  }
+ ],
+ "da_capo_in_print_not_written_out_in_file": [],
+ "harpsichord_sound_twin": {
+  "id": "1185486",
+  "title": "BWV 814: French Suite III (A = 415 Hz) - Harpsichord sound",
+  "measures": 514,
+  "measures_in_main": 514,
+  "bars_with_identical_notes": 514
+ },
+ "da_capo_note": "print directs per the standard lists (not verified against the print); 'written_da_capo_of' marks a copy the file writes out",
+ "variants": [],
+ "movements": [
+  {
+   "name": "Allemande",
+   "file_measures": [
+    0,
+    49
+   ],
+   "file_measure_count": 49,
+   "metres_in_file": [
+    {
+     "file_measure": 0,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      0,
+      12
+     ],
+     "file_first_pass": [
+      0,
+      13
+     ],
+     "file_second_pass": [
+      13,
+      25
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      12
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 12,
+     "print_bars": [
+      13,
+      24
+     ],
+     "file_first_pass": [
+      25,
+      37
+     ],
+     "file_second_pass": [
+      37,
+      49
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      24
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 600,
+    "2:5": 482
+   },
+   "notes_counted": 1116,
+   "fit": {
+    "chords_pct": 1,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.4,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-100": {
+     "source": "mutopia-100",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 98.6,
+     "agree_pitchclass_pct": 98.6,
+     "bars_in_source": 49,
+     "notes_in_source": 1022,
+     "notes_agreeing": 1008,
+     "signs_once_through": 8,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-100.check.json"
+    }
+   }
+  },
+  {
+   "name": "Courante",
+   "file_measures": [
+    49,
+    107
+   ],
+   "file_measure_count": 58,
+   "metres_in_file": [
+    {
+     "file_measure": 49,
+     "metre": "6/4"
+    },
+    {
+     "file_measure": 106,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 28,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      0,
+      12
+     ],
+     "file_first_pass": [
+      49,
+      62
+     ],
+     "file_second_pass": [
+      62,
+      74
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      12
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      13,
+      28
+     ],
+     "file_first_pass": [
+      74,
+      90
+     ],
+     "file_second_pass": [
+      90,
+      106
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      28
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    106
+   ],
+   "layers": {
+    "1:1": 530,
+    "1:2": 126,
+    "2:5": 480
+   },
+   "notes_counted": 1216,
+   "fit": {
+    "chords_pct": 9,
+    "busiest_hand": 3.5,
+    "bass_per_beat": 1.52,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-100": {
+     "source": "mutopia-100",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 97.7,
+     "agree_pitchclass_pct": 97.7,
+     "bars_in_source": 57,
+     "notes_in_source": 1036,
+     "notes_agreeing": 1012,
+     "signs_once_through": 12,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-100.check.json"
+    }
+   }
+  },
+  {
+   "name": "Sarabande",
+   "file_measures": [
+    107,
+    156
+   ],
+   "file_measure_count": 49,
+   "metres_in_file": [
+    {
+     "file_measure": 107,
+     "metre": "3/4"
+    },
+    {
+     "file_measure": 155,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      107,
+      115
+     ],
+     "file_second_pass": [
+      115,
+      123
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      9,
+      24
+     ],
+     "file_first_pass": [
+      123,
+      139
+     ],
+     "file_second_pass": [
+      139,
+      155
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    155
+   ],
+   "layers": {
+    "1:1": 356,
+    "2:5": 270,
+    "2:6": 72
+   },
+   "notes_counted": 812,
+   "fit": {
+    "chords_pct": 19,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.11,
+    "fit_guess": "B"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-100": {
+     "source": "mutopia-100",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 97.2,
+     "agree_pitchclass_pct": 97.4,
+     "bars_in_source": 48,
+     "notes_in_source": 704,
+     "notes_agreeing": 684,
+     "signs_once_through": 1,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-100.check.json"
+    },
+    "jadr-5938339": {
+     "source": "jadr-5938339",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 24,
+     "movement_measures_in_verits99": 49,
+     "bars_unmatched": 0,
+     "notes_in_source": 356,
+     "notes_agreeing": 350,
+     "agree_pct": 98.3,
+     "agree_pitchclass_pct": 98.6,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      4,
+      10,
+      22,
+      24
+     ],
+     "bars_differing_in_a_sign_bar": [
+      7,
+      9
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 5,
+     "small_notes_once_through": 2,
+     "signs_by_kind": {
+      "prall": 3,
+      "mordent": 1,
+      "trill": 1
+     },
+     "signs_by_status": {
+      "plain-note-in-x": 4,
+      "small-note-not-in-x": 2,
+      "written-out-in-x": 1
+     },
+     "signs_raw_rows": 7,
+     "uploader": "jadr",
+     "score_id": "5938339",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 3,
+      "mordent": 1,
+      "trill-mark": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "Anglaise",
+   "file_measures": [
+    156,
+    221
+   ],
+   "file_measure_count": 65,
+   "metres_in_file": [
+    {
+     "file_measure": 156,
+     "metre": "4/4"
+    },
+    {
+     "file_measure": 220,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 32,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      156,
+      164
+     ],
+     "file_second_pass": [
+      164,
+      172
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 24,
+     "print_bars": [
+      9,
+      32
+     ],
+     "file_first_pass": [
+      172,
+      196
+     ],
+     "file_second_pass": [
+      196,
+      220
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    220
+   ],
+   "layers": {
+    "1:1": 414,
+    "2:5": 246,
+    "2:6": 88
+   },
+   "notes_counted": 804,
+   "fit": {
+    "chords_pct": 16,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 1.19,
+    "fit_guess": "B"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-100": {
+     "source": "mutopia-100",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 98.1,
+     "agree_pitchclass_pct": 98.1,
+     "bars_in_source": 64,
+     "notes_in_source": 754,
+     "notes_agreeing": 740,
+     "signs_once_through": 1,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-100.check.json"
+    }
+   }
+  },
+  {
+   "name": "Menuet",
+   "file_measures": [
+    221,
+    293
+   ],
+   "file_measure_count": 72,
+   "metres_in_file": [
+    {
+     "file_measure": 221,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 36,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 16,
+     "print_bars": [
+      1,
+      16
+     ],
+     "file_first_pass": [
+      221,
+      237
+     ],
+     "file_second_pass": [
+      237,
+      253
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      16
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 20,
+     "print_bars": [
+      17,
+      36
+     ],
+     "file_first_pass": [
+      253,
+      273
+     ],
+     "file_second_pass": [
+      273,
+      293
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 374,
+    "2:5": 271
+   },
+   "notes_counted": 645,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 1.25,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-100": {
+     "source": "mutopia-100",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 86.1,
+     "agree_pitchclass_pct": 91.0,
+     "bars_in_source": 72,
+     "notes_in_source": 648,
+     "notes_agreeing": 558,
+     "signs_once_through": 0,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-100.check.json"
+    }
+   }
+  },
+  {
+   "name": "Trio",
+   "file_measures": [
+    293,
+    341
+   ],
+   "file_measure_count": 48,
+   "metres_in_file": [
+    {
+     "file_measure": 293,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      293,
+      301
+     ],
+     "file_second_pass": [
+      301,
+      309
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      9,
+      24
+     ],
+     "file_first_pass": [
+      309,
+      325
+     ],
+     "file_second_pass": [
+      325,
+      341
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 214,
+    "1:2": 104,
+    "2:5": 124
+   },
+   "notes_counted": 466,
+   "fit": {
+    "chords_pct": 30,
+    "busiest_hand": 2.25,
+    "bass_per_beat": 0.92,
+    "fit_guess": "B"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-100": {
+     "source": "mutopia-100",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 99.5,
+     "agree_pitchclass_pct": 99.5,
+     "bars_in_source": 48,
+     "notes_in_source": 436,
+     "notes_agreeing": 434,
+     "signs_once_through": 0,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-100.check.json"
+    }
+   }
+  },
+  {
+   "name": "Menuet da capo",
+   "file_measures": [
+    341,
+    377
+   ],
+   "file_measure_count": 36,
+   "metres_in_file": [
+    {
+     "file_measure": 341,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 36,
+   "halves": [],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      341,
+      377
+     ],
+     "print_bars": [
+      1,
+      36
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 187,
+    "2:5": 134
+   },
+   "notes_counted": 321,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 1.24,
+    "fit_guess": "A"
+   },
+   "halves_found": false,
+   "expects_halves": false,
+   "bars_not_in_a_written_out_repeat": 36,
+   "structure_search": "strict",
+   "halves_status": "free movement (no halves expected)",
+   "tempo_candidates": [],
+   "written_da_capo_of": {
+    "movement": "Menuet",
+    "notes_agreeing_pct": 100.0,
+    "bars_matched": 36,
+    "bars_in_da_capo": 36
+   }
+  },
+  {
+   "name": "Gigue",
+   "file_measures": [
+    377,
+    514
+   ],
+   "file_measure_count": 137,
+   "metres_in_file": [
+    {
+     "file_measure": 377,
+     "metre": "3/8"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 68,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 34,
+     "print_bars": [
+      0,
+      34
+     ],
+     "file_first_pass": [
+      377,
+      412
+     ],
+     "file_second_pass": [
+      412,
+      446
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      34
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 34,
+     "print_bars": [
+      35,
+      68
+     ],
+     "file_first_pass": [
+      446,
+      480
+     ],
+     "file_second_pass": [
+      480,
+      514
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      68
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 676,
+    "2:5": 644
+   },
+   "notes_counted": 1320,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 3.11,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-100": {
+     "source": "mutopia-100",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 99.2,
+     "agree_pitchclass_pct": 99.2,
+     "bars_in_source": 137,
+     "notes_in_source": 1284,
+     "notes_agreeing": 1274,
+     "signs_once_through": 2,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-100.check.json"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "piece": 100,
+ "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=100",
+ "urls": [
+  "https://www.mutopiaproject.org/ftp/BachJS/BWV814/french-suite-3/french-suite-3-lys.zip"
+ ],
+ "licence": "Creative Commons Attribution-ShareAlike 4.0",
+ "source": "Bach-Gesellschaft, 1863",
+ "typeset_by": "not read",
+ "last_updated": "2018/Mar/10",
+ "music_id": "Mutopia-2018/03/10-100",
+ "download_sha256": "52b10e9d03860d99e0a485693716544cf880cb8409cdac9731b7d5a87e916e24"
+}

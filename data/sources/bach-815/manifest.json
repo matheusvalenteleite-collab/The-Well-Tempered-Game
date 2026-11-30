@@ -1,0 +1,594 @@
+{
+ "suite": "French Suite No. 4 in E-flat major",
+ "bwv": 815,
+ "generated": "2026-11-30",
+ "generator": "tools/suites/sources_pass.py",
+ "notes_source": {
+  "kind": "verits99",
+  "id": "762891"
+ },
+ "files": [
+  {
+   "file": "pdmx/762891.mxl",
+   "sha256": "a9ca65e1b95b65af",
+   "metadata": "pdmx/762891.metadata.json",
+   "role": "notes (D1148 (1))",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "id": 762891,
+   "title": "BWV 815: French Suite IV (A = 415 Hz)",
+   "user": "verits99",
+   "user_id": 13172,
+   "url": "https://musescore.com/user/13172/scores/762891",
+   "updated": "2019-12-03",
+   "musescore_is_public_domain_flag": true
+  }
+ ],
+ "da_capo_in_print_not_written_out_in_file": [],
+ "harpsichord_sound_twin": {
+  "id": "1185491",
+  "title": "BWV 815: French Suite IV (A = 415 Hz) - Harpsichord sound",
+  "measures": 407,
+  "measures_in_main": 407,
+  "bars_with_identical_notes": 407
+ },
+ "da_capo_note": "print directs per the standard lists (not verified against the print); 'written_da_capo_of' marks a copy the file writes out",
+ "variants": [],
+ "movements": [
+  {
+   "name": "Allemande",
+   "file_measures": [
+    0,
+    41
+   ],
+   "file_measure_count": 41,
+   "metres_in_file": [
+    {
+     "file_measure": 0,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 20,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 10,
+     "print_bars": [
+      0,
+      10
+     ],
+     "file_first_pass": [
+      0,
+      11
+     ],
+     "file_second_pass": [
+      11,
+      21
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      10
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 10,
+     "print_bars": [
+      11,
+      20
+     ],
+     "file_first_pass": [
+      21,
+      31
+     ],
+     "file_second_pass": [
+      31,
+      41
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      20
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 486,
+    "1:2": 174,
+    "2:5": 212
+   },
+   "notes_counted": 966,
+   "fit": {
+    "chords_pct": 13,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 1.43,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": []
+  },
+  {
+   "name": "Courante",
+   "file_measures": [
+    41,
+    115
+   ],
+   "file_measure_count": 74,
+   "metres_in_file": [
+    {
+     "file_measure": 41,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 36,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 16,
+     "print_bars": [
+      0,
+      16
+     ],
+     "file_first_pass": [
+      41,
+      58
+     ],
+     "file_second_pass": [
+      58,
+      74
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      16
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 20,
+     "print_bars": [
+      17,
+      36
+     ],
+     "file_first_pass": [
+      74,
+      94
+     ],
+     "file_second_pass": [
+      94,
+      114
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      36
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    114
+   ],
+   "layers": {
+    "1:1": 598,
+    "2:5": 414
+   },
+   "notes_counted": 1068,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 3.0,
+    "bass_per_beat": 1.86,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": []
+  },
+  {
+   "name": "Sarabande",
+   "file_measures": [
+    115,
+    164
+   ],
+   "file_measure_count": 49,
+   "metres_in_file": [
+    {
+     "file_measure": 115,
+     "metre": "3/4"
+    },
+    {
+     "file_measure": 163,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      115,
+      123
+     ],
+     "file_second_pass": [
+      123,
+      131
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      9,
+      24
+     ],
+     "file_first_pass": [
+      131,
+      147
+     ],
+     "file_second_pass": [
+      147,
+      163
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    163
+   ],
+   "layers": {
+    "1:1": 336,
+    "1:2": 100,
+    "2:5": 230
+   },
+   "notes_counted": 732,
+   "fit": {
+    "chords_pct": 19,
+    "busiest_hand": 3.5,
+    "bass_per_beat": 1.69,
+    "fit_guess": "B"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": []
+  },
+  {
+   "name": "Gavotte",
+   "file_measures": [
+    164,
+    209
+   ],
+   "file_measure_count": 45,
+   "metres_in_file": [
+    {
+     "file_measure": 164,
+     "metre": "4/4"
+    },
+    {
+     "file_measure": 208,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 22,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      164,
+      172
+     ],
+     "file_second_pass": [
+      172,
+      180
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      1,
+      8
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 14,
+     "print_bars": [
+      9,
+      22
+     ],
+     "file_first_pass": [
+      180,
+      194
+     ],
+     "file_second_pass": [
+      194,
+      208
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    208
+   ],
+   "layers": {
+    "1:1": 320,
+    "2:5": 264
+   },
+   "notes_counted": 586,
+   "fit": {
+    "chords_pct": 1,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 1.46,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": []
+  },
+  {
+   "name": "Menuet",
+   "file_measures": [
+    209,
+    242
+   ],
+   "file_measure_count": 33,
+   "metres_in_file": [
+    {
+     "file_measure": 209,
+     "metre": "3/4"
+    },
+    {
+     "file_measure": 241,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 16,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      209,
+      217
+     ],
+     "file_second_pass": [
+      217,
+      225
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      8
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 8,
+     "print_bars": [
+      9,
+      16
+     ],
+     "file_first_pass": [
+      225,
+      233
+     ],
+     "file_second_pass": [
+      233,
+      241
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      16
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    241
+   ],
+   "layers": {
+    "1:1": 274,
+    "2:5": 138
+   },
+   "notes_counted": 412,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 5.0,
+    "bass_per_beat": 1.38,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": []
+  },
+  {
+   "name": "Air",
+   "file_measures": [
+    242,
+    287
+   ],
+   "file_measure_count": 45,
+   "metres_in_file": [
+    {
+     "file_measure": 242,
+     "metre": "4/4"
+    },
+    {
+     "file_measure": 286,
+     "metre": "6/8"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 22,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 6,
+     "print_bars": [
+      1,
+      6
+     ],
+     "file_first_pass": [
+      242,
+      248
+     ],
+     "file_second_pass": [
+      248,
+      254
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      6
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      7,
+      22
+     ],
+     "file_first_pass": [
+      254,
+      270
+     ],
+     "file_second_pass": [
+      270,
+      286
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    286
+   ],
+   "layers": {
+    "1:1": 566,
+    "2:5": 307
+   },
+   "notes_counted": 941,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 1.72,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": []
+  },
+  {
+   "name": "Gigue",
+   "file_measures": [
+    287,
+    407
+   ],
+   "file_measure_count": 120,
+   "metres_in_file": [
+    {
+     "file_measure": 287,
+     "metre": "6/8"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 60,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 26,
+     "print_bars": [
+      1,
+      26
+     ],
+     "file_first_pass": [
+      287,
+      313
+     ],
+     "file_second_pass": [
+      313,
+      339
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 34,
+     "print_bars": [
+      27,
+      60
+     ],
+     "file_first_pass": [
+      339,
+      373
+     ],
+     "file_second_pass": [
+      373,
+      407
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 808,
+    "2:5": 674
+   },
+   "notes_counted": 1586,
+   "fit": {
+    "chords_pct": 3,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 1.87,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": []
+  }
+ ]
+}
