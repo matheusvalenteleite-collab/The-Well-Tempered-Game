@@ -3,7 +3,7 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## Inner voices on a phone: alto and tenor measured (29 November 2026; the two weak tenors raised, D1097; single pieces open)
+## Inner voices on a phone: alto and tenor measured (29-30 November 2026; done: D1097-D1099, see docs/audits/inner-voices/AFTER.md)
 
 A player: "for one ensemble, the tenor line was not loud enough". Every piece with 3-6 voices (146, the chorales not) on its
 own sound and on the sampled harpsichord as the neutral reference, each voice alone through the phone model (D645's tool):
