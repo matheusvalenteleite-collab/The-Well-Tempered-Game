@@ -37,7 +37,7 @@ import { parseExpert, placeExpert, type ExpertFugue } from "./expert.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const SRC = `${ROOT}data/sources/`;
 
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "schuebler" | "concerto" | "motet" | "cantata" | "mass";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "schuebler" | "concerto" | "motet" | "cantata" | "mass" | "cu3";
 
 interface Spec {
   /**
@@ -53,6 +53,16 @@ interface Spec {
    * writes them, several joined by "|" (a line written in more than one layer, or moving staff).
    */
   xmlVoices?: string[];
+  /**
+   * D1129: the voices given note by note (data/sources/<dir>/<xmlDir>/<xmlVoiceMap>, JSON), where the edition's layers do not follow the lines
+   * (the St Anne fugue: a line moves between layers and staves). `bars` holds, for each bar as numbered (xmlByIndex/xmlPrint), the voice of each of
+   * the kept parts' notes in that bar, in VOICE_MAP_ORDER (onset, staff, layer, pitch high to low, length); -1: a note left out, the same onset and
+   * pitch another layer already writes (a doubled notehead). Written by a tool from a second witness (tools/touch/st-anne-voices.ts): only the voice
+   * indices are stored. Instead of xmlVoices.
+   */
+  xmlVoiceMap?: string;
+  /** D1129: the metre changes inside the piece, by the print's bar numbers and time signatures (the first on bar 1): stored as `meters` in ticks, the first the piece's `meter`. */
+  meters?: { bar: number; meter: string }[];
   /**
    * D756: the bars taken, as ranges of the file's bar numbers joined in order (a movement of a file holding a whole
    * work; a repeat the edition writes out, taken once): the bars numbered again from 1, the time signature the
@@ -1886,7 +1896,99 @@ const PASSACAGLIA: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA];
+/**
+ * D1129: the St Anne fugue, BWV 552/2 (Clavier-Übung III; data/sources/clavier-uebung-3/SOURCE.md, docs/research/CLAVIER-UEBUNG-III.md §3), from PDMX's
+ * MuseScore 5081094 (CC0, kept as fetched): the fugue is the file's measures 206-322 (the prelude's 205 first), numbered afresh 1-117 as printed. Five
+ * lines, Soprano, Alto, Tenor, Bass (the manuals) and Pedal, given note by note from a voice map (Spec.xmlVoiceMap; tools/touch/st-anne-voices.ts) as
+ * the file's layers do not follow them; the pedal, written at 16-foot pitch (down to C1), read an octave up. Three metres: 4/2 (bars 1-36), 6/4
+ * (37-81, manuals only: the pedal holds section I's last chord in bar 37 and is silent to bar 81), 12/8 (82-117). The file corrected where it
+ * disagrees with the Bach-Gesellschaft print (Band 3, pp. 254-260): ST_ANNE_FIXES, each in data/sources/clavier-uebung-3/ST-ANNE-FIXES.md.
+ */
+const ST_ANNE_FIXES: NonNullable<Spec["fixes"]> = [
+  { voice: 3, bar: 33, at: "0", from: "Eb4", length: "3/4" },
+  { voice: 3, bar: 34, at: "7/4", from: "D4", to: "Eb4" },
+  { voice: 0, bar: 36, at: "1/2", from: "F5", to: "Eb5" },
+  { voice: 2, bar: 36, at: "1/2", from: "G4", length: "1/2" },
+  { voice: 2, bar: 41, at: "1/2", until: "5/8", pitch: "Bb3", remove: true },
+  { voice: 3, bar: 41, at: "3/4", from: "G3", to: "Ab3" },
+  { voice: 3, bar: 46, at: "0", from: "Bb3", tie: true },
+  { voice: 3, bar: 46, at: "1/2", until: "5/8", pitch: "Bb3", remove: true },
+  { voice: 2, bar: 48, at: "11/8", from: "Eb4", to: "D4" },
+  { voice: 1, bar: 52, at: "3/4", from: "G4", tie: true },
+  { voice: 1, bar: 53, at: "0", from: "G4", tie: true },
+  { voice: 1, bar: 67, at: "0", from: "F4", tie: true },
+  { voice: 2, bar: 68, at: "0", add: "E3", dur: "1/4" },
+  { voice: 2, bar: 68, at: "1/4", add: "F3", dur: "1/4" },
+  { voice: 3, bar: 68, at: "1/4", from: "F3", length: "3/4" },
+  { voice: 2, bar: 68, at: "3/4", from: "F3", to: "G3", length: "1/2" },
+  { voice: 1, bar: 70, at: "0", from: "Bb4", to: "G4" },
+  { voice: 2, bar: 73, at: "1/4", from: "C4", length: "1/2" },
+  { voice: 2, bar: 73, at: "1/2", from: "B3", start: "3/4" },
+  { voice: 1, bar: 74, at: "0", add: "C5", dur: "1/2" },
+  { voice: 1, bar: 74, at: "1/2", add: "Bb4", dur: "1/4" },
+  { voice: 1, bar: 78, at: "3/8", from: "Eb5", to: "C5" },
+  { voice: 2, bar: 81, at: "9/8", until: "5/4", pitch: "D4", remove: true },
+  { voice: 2, bar: 85, at: "3/8", until: "1/2", pitch: "D4", remove: true },
+  { voice: 2, bar: 85, at: "9/8", until: "5/4", pitch: "Bb3", remove: true },
+  { voice: 2, bar: 86, at: "17/16", from: "Eb4", to: "D4" },
+  { voice: 2, bar: 89, at: "3/16", until: "1/4", pitch: "D4", remove: true },
+  { voice: 2, bar: 89, at: "11/8", until: "23/16", pitch: "D4", remove: true },
+  { voice: 1, bar: 90, at: "0", from: "Eb5", tie: true },
+  { voice: 2, bar: 90, at: "5/8", until: "11/16", pitch: "Bb3", remove: true },
+  { voice: 2, bar: 91, at: "0", from: "Eb4", tie: true },
+  { voice: 2, bar: 94, at: "3/8", until: "7/16", pitch: "Bb3", remove: true },
+  { voice: 2, bar: 96, at: "7/8", until: "1", pitch: "D4", remove: true },
+  { voice: 0, bar: 99, at: "3/8", from: "D5", to: "Db5" },
+  { voice: 2, bar: 102, at: "5/16", until: "3/8", pitch: "B3", remove: true },
+  { voice: 2, bar: 102, at: "21/16", until: "11/8", pitch: "D4", remove: true },
+  { voice: 2, bar: 103, at: "1/8", until: "1/4", pitch: "Bb3", remove: true },
+  { voice: 0, bar: 103, at: "5/16", from: "Bb4", to: "A4" },
+  { voice: 2, bar: 103, at: "17/16", until: "9/8", pitch: "Bb3", remove: true },
+  { voice: 1, bar: 113, at: "9/8", from: "Bb4", tie: true },
+  { voice: 0, bar: 114, at: "5/16", from: "Bb4", to: "C5" },
+];
+const ST_ANNE: Spec[] = [
+  {
+    id: "bwv552-2",
+    collection: "cu3",
+    number: 1,
+    title: "Prelude and Fugue in E-flat major \"St Anne\", Fugue",
+    short: "FUGUE",
+    bwv: "552/2",
+    key: "Eb",
+    dir: "clavier-uebung-3",
+    mutopia: 0,
+    xml: "5081094.mxl",
+    xmlDir: "pdmx",
+    page: "https://musescore.com/user/5199981/scores/5081094",
+    xmlRanges: [[206, 322]],
+    xmlByIndex: true,
+    xmlPrint: true,
+    xmlVoiceMap: "bwv552-2-voices.json",
+    octaves: { 4: 1 },
+    meters: [
+      { bar: 1, meter: "4/2" },
+      { bar: 37, meter: "6/4" },
+      { bar: 82, meter: "12/8" },
+    ],
+    keepOrnaments: true,
+    // D1129: the print's signs (D206): bar 81's short trill on D5 is PDMX's alone; the last bar's second sign is the Doppelt-Cadence from below with its mordent (D870), not a mordent.
+    ornFixes: [
+      { bar: 81, at: "1", pitch: "D5", signs: "" },
+      { bar: 117, at: "3/8", pitch: "D5", signs: "DR" },
+    ],
+    fixes: ST_ANNE_FIXES,
+    voiceNames: ["Soprano", "Alto", "Tenor", "Bass", "Pedal"],
+    entries: true,
+    // D1129: the tenor offered first (the busiest line: it opens the fugue and runs in quavers and semiquavers through II and III); the pedal not
+    // offered: it rests through the whole of section II (bars 38-81) and is mostly the first subject in long notes.
+    defaultVoice: 2,
+    playable: [0, 1, 2, 3],
+    credit: "PDMX · MUSESCORE SCORE 5081094 BY USER 5199981, CORRECTED FROM THE BACH-GESELLSCHAFT PRINT · CC0",
+  },
+];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...ST_ANNE];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -1952,9 +2054,30 @@ function spellMidi(midi: number, dia: number): string {
   return `${letter}${acc > 0 ? "#".repeat(acc) : "b".repeat(-acc)}${oct}`;
 }
 
+/**
+ * D1129: the order a bar's notes are listed in a voice map (Spec.xmlVoiceMap): by onset, then staff, then the layer (MusicXML's voice, as a number),
+ * then pitch from high to low, then length from long to short.
+ */
+export const VOICE_MAP_ORDER = (p: XmlPart["notes"][number], q: XmlPart["notes"][number]) =>
+  p[0] - q[0] || p[3] - q[3] || Number(p[4]) - Number(q[4]) || parsePitch(q[2]).midi - parsePitch(p[2]).midi || q[1] - p[1];
+/** D1129: each note's voice from the piece's voice map (Spec.xmlVoiceMap), the notes of one range given with their bar's number. */
+function voiceMapped(s: Spec, notes: XmlPart["notes"], barOf: (n: XmlPart["notes"][number]) => number): Map<XmlPart["notes"][number], number> {
+  const file = JSON.parse(readFileSync(`${SRC}${s.dir}/${s.xmlDir ?? "imslp"}/${s.xmlVoiceMap}`, "utf8")) as { bars: Record<string, number[]> };
+  const byBar = new Map<number, XmlPart["notes"]>();
+  for (const n of notes) (byBar.get(barOf(n)) ?? byBar.set(barOf(n), []).get(barOf(n))!).push(n);
+  const out = new Map<XmlPart["notes"][number], number>();
+  for (const [b, ns] of byBar) {
+    const vs = file.bars[String(b)];
+    if (!vs || vs.length !== ns.length) throw new Error(`${s.id}: the voice map has ${vs?.length ?? 0} notes in bar ${b}, the file ${ns.length}`);
+    ns.sort(VOICE_MAP_ORDER).forEach((n, i) => out.set(n, vs[i]));
+  }
+  return out;
+}
+
 /** D756: a movement from a file holding the whole work (Spec.xmlRanges), its voices from one part's layers (xmlVoices). */
 function readXmlRanges(s: Spec, x: XmlScore): Read {
-  if (!s.xmlVoices) throw new Error(`${s.id}: xmlRanges wants xmlVoices`);
+  if (!s.xmlVoices && !s.xmlVoiceMap) throw new Error(`${s.id}: xmlRanges wants xmlVoices or xmlVoiceMap`);
+  const nv = s.xmlVoices?.length ?? s.voiceNames.length;
   // D964: layers from several parts, named "part:staff:voice" (the part by its index in the file); one part's as "staff:voice".
   const keptParts = s.xmlParts ?? [0];
   const partOf = new Map<XmlPart["notes"][number], number>();
@@ -1978,7 +2101,7 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
     unrealised = u.report;
   }
   // A layer may be qualified by the (new) bars where it is that voice ("2:5@3-10"): those read before the plain ones.
-  const rules = s.xmlVoices.flatMap((v, vi) =>
+  const rules = (s.xmlVoices ?? []).flatMap((v, vi) =>
     v.split("|").map((l) => {
       const [layer, span] = l.split("@");
       const [a, b] = span ? span.split("-").map(Number) : [0, 0];
@@ -2000,7 +2123,7 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   const unplayed: NonNullable<Read["unplayed"]> = [];
   const spell: Record<number, string> = {};
   const spelled: string[] = [];
-  const voices: Note[][] = s.xmlVoices.map(() => []);
+  const voices: Note[][] = Array.from({ length: nv }, () => []);
   const bars: { n: number; on: number }[] = [];
   const lost = new Set<string>();
   const doubled: Note[][] = [];
@@ -2038,10 +2161,13 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
       }
       orn.push(...marks.values());
     }
+    // D1129: the voices note by note (Spec.xmlVoiceMap), each bar's notes in VOICE_MAP_ORDER.
+    const mapped = s.xmlVoiceMap ? voiceMapped(s, part.filter((n) => n[0] >= a && n[0] < z), (n) => bars.filter((b) => b.on <= n[0] - a + base).at(-1)!.n) : null;
     for (const n of part) {
       if (n[0] < a || n[0] >= z) continue;
       bar = bars.filter((b) => b.on <= n[0] - a + base).at(-1)!.n;
-      const vi = home(n);
+      const vi = mapped ? mapped.get(n)! : home(n);
+      if (vi < 0 && mapped) continue;
       if (vi < 0 && s.xmlDrop?.some((l) => l === layerOf(n, l))) continue;
       if (vi < 0) {
         lost.add(`${keptParts.length > 1 ? `${partOf.get(n)}:` : ""}${n[3]}:${n[4]}`);
@@ -2062,7 +2188,7 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
       }
     });
     // D1088 (D347): the words of a voice read from one sung part ("part:staff:voice", the Mass's choir), in the same bars.
-    for (const [vi, v] of s.xmlVoices.entries()) {
+    for (const [vi, v] of (s.xmlVoices ?? []).entries()) {
       const layers = v.split("|").map((l) => l.split(":"));
       if (layers.length !== 1 || layers[0].length !== 3) continue;
       const [pi, , voice] = layers[0].map(String);
@@ -2074,7 +2200,7 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
     }
     base += z - a;
   }
-  if (lost.size) throw new Error(`${s.id}: MusicXML layers ${[...lost].join(", ")} not in ${s.xmlVoices.join(", ")}`);
+  if (lost.size) throw new Error(`${s.id}: MusicXML layers ${[...lost].join(", ")} not in ${(s.xmlVoices ?? []).join(", ")}`);
   const a0 = start(s.xmlRanges![0][0]);
   const meter = [...x.measures].filter((m) => m.on <= a0 && m.time).at(-1)?.time ?? x.meter;
   let shaped = voices.map(sortVoice);
@@ -2098,7 +2224,7 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
     const p = placed.find((q) => measure >= q.fb && measure <= q.tb && abs >= q.a && abs < q.z);
     return p ? abs - p.a + p.base : null;
   };
-  const lyrics = sung.some((l) => l?.length) ? s.xmlVoices.map((_, vi) => packLyrics(sung[vi] ?? [])) : null;
+  const lyrics = sung.some((l) => l?.length) ? Array.from({ length: nv }, (_, vi) => packLyrics(sung[vi] ?? [])) : null;
   return { voices: shaped, spell, spelled, bars, meter, length: base, agree: { midiInLy: 0, lyInMidi: 0, midiNotes: 0, lyNotes: 0 }, at, ...(unrealised ? { unrealised } : {}), ...(keep ? { orn, unplayed } : {}), ...(lyrics ? { lyrics } : {}), ...(s.doublings ? { doubled: s.doublings.map((_, di) => sortVoice(doubled[di] ?? [])) } : {}) };
 }
 
@@ -2602,6 +2728,9 @@ for (const [id, ex] of F906_998_TABLE) AOF_TABLE.set(id, ex);
 /** D1117: and BWV 582's (data/touch/582-entries.txt: the ground's statements, the fugue's subject and first countersubject). */
 export const BWV582_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/582-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
 for (const [id, ex] of BWV582_TABLE) AOF_TABLE.set(id, ex);
+/** D1129: and the St Anne fugue's (data/touch/552-entries.txt: its three subjects, subject 1's returns in sections II and III). */
+export const BWV552_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/552-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
+for (const [id, ex] of BWV552_TABLE) AOF_TABLE.set(id, ex);
 export function tableEntries(
   id: string,
   piece: { tpq: number; meter: string; bars: { n: number; on: number }[]; length: number; voices: Note[][]; key: string },
@@ -2895,6 +3024,13 @@ export function build(s: Spec) {
   if (s.ornFixes) applyOrnFixes(r, s.ornFixes);
   if (s.mutopiaSigns) applyMutopiaSigns(s, r);
   if (s.ret) applyReturn(r, s.ret);
+  // D1129: the metre changes (Spec.meters), each at its bar's tick; the first is the piece's meter.
+  const meters = s.meters?.map((m) => {
+    const on = r.bars.find((b) => b.n === m.bar)?.on;
+    if (on === undefined) throw new Error(`${s.id}: no bar ${m.bar} for a metre change`);
+    return { on, meter: m.meter };
+  });
+  if (meters) r.meter = meters[0].meter;
   const barTicks = ((Number(r.meter.split("/")[0]) * 4) / Number(r.meter.split("/")[1])) * TPQ;
   const piece = { tpq: TPQ, meter: r.meter, bars: r.bars, length: r.length, voices: r.voices, key: s.key };
   const speller = keySpeller(r.spelled);
@@ -2927,6 +3063,7 @@ export function build(s: Spec) {
     source: s.page ?? `https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=${s.mutopia}`,
     ...(s.defaultVoice !== undefined ? { defaultVoice: s.defaultVoice } : {}),
     ...(s.playable ? { playable: s.playable } : {}),
+    ...(meters ? { meters } : {}),
     ...(r.lyrics ? { lyrics: r.lyrics } : {}),
     // D1096: a big chorus's lines by family (ten or more only: every other piece's data is as it was).
     ...(s.voiceNames.length >= BIG_CHORUS ? { families: familiesOf(s.voiceNames) } : {}),

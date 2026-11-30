@@ -33,6 +33,14 @@
       "entries": [
         { "bar": 121, "factor": 0.5, "word": "Adagio", "source": "edition", "edition": "D1094: the word is in kuwitt's file (after the Bach-Gesellschaft) at bar 121, 'et expecto'; the pace (half note 38) is ours" }
       ]
+    },
+    "bwv552-2": {
+      "reference": "section I (4/2, stile antico): half note 56",
+      "own": true,
+      "entries": [
+        { "bar": 37, "factor": 1.25, "source": "editorial", "edition": "D1138: setting 3 on the listening page (public/dev/st-anne/), chosen at the owner's \"choose the best\": section II (6/4), quarter notes a quarter faster" },
+        { "bar": 82, "factor": 1.1, "source": "editorial", "edition": "D1138: section III (12/8), quarter notes a tenth faster than section I's" }
+      ]
     }
   }
 }

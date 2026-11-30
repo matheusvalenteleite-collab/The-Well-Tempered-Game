@@ -1,0 +1,55 @@
+# BWV 552/2, THE ST ANNE FUGUE (D1129): the table its entries are built from (tools/touch/more-bach.ts places it with tools/touch/expert.ts
+# placeExpert, as the other tables). Three subjects: subject 1, the stile antico subject in long notes (Bb G C Bb Eb D Eb; section I,
+# 4/2, bars 1-36), returning in sections II and III against the others, there in shorter, syncopated values (placed `at`, seven notes);
+# subject 2 (t2), the flowing quaver subject of section II (6/4, bar 37 on); subject 3 (t3), the 12/8 subject of section III (bar 82 on).
+# Read off the notes (tools/touch: interval scans of the five lines), not checked against a published analysis.
+# Five voices: the letters are the table grammar's for five (expert.ts): S1 = Soprano, S2 = Alto, A = Tenor, T = Bass (manual), B = Pedal.
+# Bars as printed (1-117); "+q" quarter notes after the barline.
+
+== bwv552-2 | PDMX5081094 multi
+1 A n=7
+3 T ans n=7
+7 S1 n=7
+9 S2 ans n=7
+14 B n=7
+21+2 S2 n=7
+21+6 S1 at n=7
+22+4 T n=7
+26+4 S1 at n=7
+27+2 S2 at n=7
+31 B n=7
+37+1 T t2 len=12
+39+1 A t2 ans
+43+1 S2 t2
+45+1 S1 t2 ans
+53+1 S2 t2
+59+1 T t2
+59+4 A at n=7
+61+4 A t2
+62+1 S2 at n=7
+67+4 S1 t2
+69+1 S2 at n=7
+73+1 A ans at n=7
+74+3 S2 at n=7
+77+1 T at n=7
+82+1.5 T t3 len=6
+83+1.5 A t3 ans
+85+1.5 S2 t3
+86+1.5 T t3
+87+4.5 S1 t3
+88+4.5 S1 at n=7
+90+4.5 A at n=7
+91+1.5 S1 t3
+93+4.5 B at n=7
+97+1.5 T t3
+101+1.5 B ans at n=7
+103+1.5 S2 at n=7
+104+4.5 B t3
+105+4.5 T t3
+107+1.5 S1 t3
+108+1.5 B at n=7
+108+4.5 S1 at n=7
+111+1.5 S2 t3
+112+1.5 A t3
+113+1.5 T t3
+114+1.5 B at n=7

@@ -971,8 +971,9 @@ export class ProtoGame {
     // D338: the count-in by time (at most about 4 s, at least two beats), not whole bars.
     // D373: the tutorial's count-in in whole beats ("I count four, then you begin").
     // D413: his demonstration (a WATCH: Bach plays) counted in by nobody: a short silent lead, then he begins.
-    this.start = o.wait || o.waitFirst ? from - this.beat : o.demo ? from - this.demoLead() : o.countBeats ? from - o.countBeats * this.beat : countInStart(f, from, this.tps * this.rate(from));
+    // D1129: the entry first: the demonstration's lead (demoLead) is measured at it, on a tempo map's rate.
     this.entry = from;
+    this.start = o.wait || o.waitFirst ? from - this.beat : o.demo ? from - this.demoLead() : o.countBeats ? from - o.countBeats * this.beat : countInStart(f, from, this.tps * this.rate(from));
     this.end = (o.until ?? f.length) + this.beat;
     this.opt = options(f.tpq, this.bpm, "easy");
     // D317: the windows the lab's (MECH; by default options' 250 ms either side).
