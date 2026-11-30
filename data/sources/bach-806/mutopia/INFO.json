@@ -1,0 +1,13 @@
+{
+ "piece": 86,
+ "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=86",
+ "urls": [
+  "https://www.mutopiaproject.org/ftp/BachJS/BWV806/bach-english-suite-1-bourree-2/bach-english-suite-1-bourree-2.ly"
+ ],
+ "licence": "Public Domain",
+ "source": "Bach-Gesellschaft",
+ "typeset_by": "not read",
+ "last_updated": "2008/Jun/17",
+ "music_id": "Mutopia-2008/06/17-86",
+ "download_sha256": "b4f562407a62ec40a081d30d251a6703184d401e922bb75040b20799bcca7f42"
+}

@@ -1,0 +1,50 @@
+# Source: Bach, English Suite No. 1 in A major, BWV 806 (sources pass, D1148)
+
+Fetched 30 November 2026 from PDMX, "PDMX: A Large-Scale Public Domain MusicXML Dataset for Symbolic Music Processing" (Zenodo, 2025-06-01, DOI 10.5281/zenodo.15571083; the dataset CC BY 4.0), by `tools/suites/pdmx_fetch.py`. Cut into movements, halves and bars by `tools/suites/sources_pass.py`; the result is `manifest.json` next to this file (a manifest, **not game data**: nothing here is loaded by the game).
+
+## Files kept
+
+| file | role | licence | what it is |
+|---|---|---|---|
+| `pdmx/770056.mxl` | notes (D1148 (1)) | cc-zero (PDMX record; license_conflict=False) | BWV 806: English Suite I (A = 415 Hz) by verits99 (user 13172), updated 2019-12-03 |
+| `mutopia/bach-english-suite-1-bourree-1.ly` | signs | Public Domain | Bach-Gesellschaft; Mutopia Mutopia-2011/06/15-85, last updated 2011/Jun/15 |
+| `mutopia/bach-english-suite-1-bourree-2.ly` | signs | Public Domain | Bach-Gesellschaft; Mutopia Mutopia-2008/06/17-86, last updated 2008/Jun/17 |
+
+MuseScore's own pages answered 403 to this machine, so the licence was **not re-read live**; the record is the dataset's (`license`, `license_conflict`). verits99's file: score page https://musescore.com/user/13172/scores/770056.
+
+The same user's twin "BWV 806: English Suite I (A = 415 Hz) - Harpsichord sound" (score 1184646) was compared with the main file: 655 of 655 measures hold identical notes (655 measures in the twin); it is not kept.
+
+## The file's measures and the print's bars
+
+(Halves found by comparing the file's measures with each other, as for BWV 816 (D1085); **not read from the print by eye**. A half is listed by its bars once through; bar 0 is an upbeat. The same lists, with the file's measure numbers (from 0), are in `manifest.json`.)
+
+| movement | the file's measures (from 0) | written | once through (print bars) | halves, first time through | metre in file | layers (staff:voice, share of notes) |
+|---|---|---|---|---|---|---|
+| Prelude | 0-36 | 37 | 37 | none written out | 12/8 | 1:1 45%, 1:2 22%, 2:5 34% |
+| Allemande | 37-101 | 65 | 32 + upbeat | 16 (bars 0-16) + 16 (bars 17-32) | 4/4 | 1:1 41%, 1:2 19%, 2:5 28%, 2:6 13% |
+| Courante I | 102-142 | 41 | 20 + upbeat | 10 (bars 0-10) + 10 (bars 11-20) | 6/4 | 1:1 62%, 2:5 24%, 2:6 14% |
+| Courante II | 143-191 | 49 | 24 + upbeat | 8 (bars 0-8) + 16 (bars 9-24) | 6/4 | 1:1 61%, 1:2 9%, 2:5 30% |
+| Double I | 192-240 | 49 | 24 + upbeat | 8 (bars 0-8) + 16 (bars 9-24) | 3/2 | 1:1 59%, 2:5 41% |
+| Double II | 241-290 | 50 | 24 + upbeat | 8 (bars 0-8) + 16 (bars 9-24) | 3/2 | 1:1 65%, 2:5 35% |
+| Sarabande | 291-354 | 64 | 32 | 8 (bars 1-8) + 24 (bars 9-32) | 3/4 | 1:1 49%, 1:2 22%, 2:5 28% |
+| Bourree I | 355-451 | 97 | 48 + upbeat | 16 (bars 0-16) + 32 (bars 17-48) | 4/4, 3/4 | 1:1 58%, 2:5 42% |
+| Bourree II | 452-524 | 73 | 37 | 16 (bars 1-16) + 20 (bars 17-36) | 1/4, 4/4, 3/4 | 1:1 49%, 2:5 51% |
+| Bourree I da capo | 525-573 | 49 | 49 | none written out | 1/4, 4/4 | 1:1 59%, 2:5 41% |
+| Gigue | 574-654 | 81 | 40 + upbeat | 16 (bars 0-16) + 24 (bars 17-40) | 6/8 | 1:1 52%, 2:5 48% |
+
+**Da capo written out in the file:** Bourree I da capo is a copy of Bourree I (100.0% of its notes agree in bar, place and pitch).
+
+## Second sources and signs
+
+| movement | second source | role | notes agreeing | signs once through | small notes | bars differing | bars not matched |
+|---|---|---|---|---|---|---|---|
+| Bourree I | mutopia-85 | signs | 96.5% (1070 of 1109 notes; 97 bars in the source) | 18 | 2 | 47 | 38 |
+| Bourree II | mutopia-86 | signs | 98.6% (856 of 868 notes; 73 bars in the source) | 1 | 0 | 16, 17, 20, 26, 37 | - |
+
+("bars differing": print bars where the two files disagree and no sign explains it; "bars not matched": a bar of the second source that found no bar in verits99's, listed after the print bar it follows.)
+
+## Not verified
+
+- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- The licence on MuseScore's own page (403 from this machine).
+- Which version of the text the typesetter followed; the movement words are the typesetter's.

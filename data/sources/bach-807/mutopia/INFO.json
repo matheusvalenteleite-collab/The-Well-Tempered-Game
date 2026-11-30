@@ -1,0 +1,13 @@
+{
+ "piece": 84,
+ "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=84",
+ "urls": [
+  "https://www.mutopiaproject.org/ftp/BachJS/BWV807/bach-english-suite-2-prelude/bach-english-suite-2-prelude.ly"
+ ],
+ "licence": "Public Domain",
+ "source": "Bach-Gesellschaft",
+ "typeset_by": "not read",
+ "last_updated": "2008/Jun/17",
+ "music_id": "Mutopia-2008/06/17-84",
+ "download_sha256": "2312455f176d82c2b55466835401fded3a5811ea28c421e0d8fea9bd5b9f4f8d"
+}

@@ -1,0 +1,1223 @@
+{
+ "suite": "English Suite No. 3 in G minor",
+ "bwv": 808,
+ "generated": "2026-11-30",
+ "generator": "tools/suites/sources_pass.py",
+ "notes_source": {
+  "kind": "verits99",
+  "id": "774921"
+ },
+ "files": [
+  {
+   "file": "pdmx/774921.mxl",
+   "sha256": "4baa4032103f0ea1",
+   "metadata": "pdmx/774921.metadata.json",
+   "role": "notes (D1148 (1))",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "id": 774921,
+   "title": "BWV 808: English Suite III (A = 415 Hz)",
+   "user": "verits99",
+   "user_id": 13172,
+   "url": "https://musescore.com/user/13172/scores/774921",
+   "updated": "2019-12-03",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "pdmx-signs/3629956.mxl",
+   "sha256": "2cc6d5c3492983b3",
+   "metadata": "pdmx-signs/3629956.metadata.json",
+   "role": "signs (whole suite)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "mordent": 8,
+    "inverted-mordent": 39,
+    "trill-mark": 19,
+    "wavy-line": 10,
+    "turn": 2,
+    "inverted-turn": 3
+   },
+   "id": 3629956,
+   "title": "J.S. Bach - English Suite no.3 in G minor, BWV 808",
+   "user": "priolin",
+   "user_id": 17868851,
+   "url": "https://musescore.com/user/17868851/scores/3629956",
+   "updated": "2021-08-24",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "pdmx-signs/3607621.mxl",
+   "sha256": "c137b1c3065aeb2d",
+   "metadata": "pdmx-signs/3607621.metadata.json",
+   "role": "signs (Allemande)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "inverted-mordent": 6,
+    "mordent": 3,
+    "trill-mark": 2
+   },
+   "id": 3607621,
+   "title": "J.S. Bach - English Suite no.3 - Allemande, BWV 808",
+   "user": "priolin",
+   "user_id": 17868851,
+   "url": "https://musescore.com/user/17868851/scores/3607621",
+   "updated": "2021-08-17",
+   "musescore_is_public_domain_flag": true
+  }
+ ],
+ "da_capo_in_print_not_written_out_in_file": [],
+ "harpsichord_sound_twin": {
+  "id": "1184906",
+  "title": "BWV 808: English Suite III (A = 415 Hz) - Harpsichord sound",
+  "measures": 602,
+  "measures_in_main": 602,
+  "bars_with_identical_notes": 602
+ },
+ "da_capo_note": "print directs per the standard lists (not verified against the print); 'written_da_capo_of' marks a copy the file writes out",
+ "variants": [],
+ "movements": [
+  {
+   "name": "Prelude",
+   "file_measures": [
+    0,
+    213
+   ],
+   "file_measure_count": 213,
+   "metres_in_file": [
+    {
+     "file_measure": 0,
+     "metre": "3/8"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 213,
+   "halves": [],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      0,
+      213
+     ],
+     "print_bars": [
+      1,
+      213
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 989,
+    "1:2": 446,
+    "2:5": 783
+   },
+   "notes_counted": 2408,
+   "fit": {
+    "chords_pct": 20,
+    "busiest_hand": 4.25,
+    "bass_per_beat": 2.51,
+    "fit_guess": "B"
+   },
+   "halves_found": false,
+   "expects_halves": false,
+   "bars_not_in_a_written_out_repeat": 213,
+   "structure_search": "strict",
+   "halves_status": "free movement (no halves expected)",
+   "tempo_candidates": [],
+   "sources": {
+    "priolin-3629956": {
+     "source": "priolin-3629956",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 213,
+     "movement_measures_in_verits99": 213,
+     "bars_unmatched": 0,
+     "notes_in_source": 2255,
+     "notes_agreeing": 2215,
+     "agree_pct": 98.2,
+     "agree_pitchclass_pct": 98.3,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      6,
+      15,
+      40,
+      43,
+      45,
+      49,
+      76,
+      82,
+      83,
+      99,
+      114,
+      128,
+      132,
+      139,
+      147,
+      148,
+      149,
+      161,
+      164,
+      168,
+      172,
+      186,
+      187,
+      195,
+      197,
+      210
+     ],
+     "bars_differing_in_a_sign_bar": [
+      22,
+      32,
+      66,
+      88,
+      98,
+      160,
+      162,
+      163,
+      166,
+      167,
+      170,
+      171,
+      202,
+      212
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 15,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "mordent": 2,
+      "prall": 7,
+      "trill": 3,
+      "wavy-line": 6
+     },
+     "signs_by_status": {
+      "written-out-in-x": 9,
+      "plain-note-in-x": 3,
+      "plain-note-in-x-other-octave": 3
+     },
+     "signs_raw_rows": 15,
+     "uploader": "priolin",
+     "score_id": "3629956",
+     "ornament_tags_in_file": {
+      "mordent": 8,
+      "inverted-mordent": 39,
+      "trill-mark": 19,
+      "wavy-line": 10,
+      "turn": 2,
+      "inverted-turn": 3
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Allegro"
+       ],
+       "print_bar": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Allemande",
+   "file_measures": [
+    213,
+    262
+   ],
+   "file_measure_count": 49,
+   "metres_in_file": [
+    {
+     "file_measure": 213,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      0,
+      12
+     ],
+     "file_first_pass": [
+      213,
+      226
+     ],
+     "file_second_pass": [
+      226,
+      238
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      12
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 12,
+     "print_bars": [
+      13,
+      24
+     ],
+     "file_first_pass": [
+      238,
+      250
+     ],
+     "file_second_pass": [
+      250,
+      262
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      24
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 604,
+    "1:2": 124,
+    "2:5": 484
+   },
+   "notes_counted": 1312,
+   "fit": {
+    "chords_pct": 10,
+    "busiest_hand": 4.5,
+    "bass_per_beat": 2.66,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "priolin-3629956": {
+     "source": "priolin-3629956",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 26,
+     "movement_measures_in_verits99": 49,
+     "bars_unmatched": 1,
+     "notes_in_source": 594,
+     "notes_agreeing": 575,
+     "agree_pct": 96.8,
+     "agree_pitchclass_pct": 96.8,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      8,
+      9,
+      12,
+      15,
+      24
+     ],
+     "bars_differing_in_a_sign_bar": [
+      5,
+      6,
+      11,
+      14,
+      16,
+      19,
+      21,
+      22,
+      23
+     ],
+     "bars_not_matched_after_print_bar": [
+      12
+     ],
+     "signs_once_through": 11,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 6,
+      "mordent": 3,
+      "trill": 2
+     },
+     "signs_by_status": {
+      "written-out-in-x": 6,
+      "plain-note-in-x": 5
+     },
+     "signs_raw_rows": 11,
+     "uploader": "priolin",
+     "score_id": "3629956",
+     "ornament_tags_in_file": {
+      "mordent": 8,
+      "inverted-mordent": 39,
+      "trill-mark": 19,
+      "wavy-line": 10,
+      "turn": 2,
+      "inverted-turn": 3
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Allegro moderato"
+       ],
+       "print_bar": 0
+      }
+     ]
+    },
+    "priolin-3607621": {
+     "source": "priolin-3607621",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 26,
+     "movement_measures_in_verits99": 49,
+     "bars_unmatched": 1,
+     "notes_in_source": 594,
+     "notes_agreeing": 575,
+     "agree_pct": 96.8,
+     "agree_pitchclass_pct": 96.8,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      8,
+      9,
+      12,
+      15,
+      24
+     ],
+     "bars_differing_in_a_sign_bar": [
+      5,
+      6,
+      11,
+      14,
+      16,
+      19,
+      21,
+      22,
+      23
+     ],
+     "bars_not_matched_after_print_bar": [
+      12
+     ],
+     "signs_once_through": 11,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 6,
+      "mordent": 3,
+      "trill": 2
+     },
+     "signs_by_status": {
+      "written-out-in-x": 6,
+      "plain-note-in-x": 5
+     },
+     "signs_raw_rows": 11,
+     "uploader": "priolin",
+     "score_id": "3607621",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 6,
+      "mordent": 3,
+      "trill-mark": 2
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Allegro moderato"
+       ],
+       "print_bar": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Courante",
+   "file_measures": [
+    262,
+    328
+   ],
+   "file_measure_count": 66,
+   "metres_in_file": [
+    {
+     "file_measure": 262,
+     "metre": "3/2"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 32,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 16,
+     "print_bars": [
+      0,
+      16
+     ],
+     "file_first_pass": [
+      262,
+      279
+     ],
+     "file_second_pass": [
+      279,
+      295
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      16
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      17,
+      32
+     ],
+     "file_first_pass": [
+      295,
+      311
+     ],
+     "file_second_pass": [
+      311,
+      327
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      32
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    327
+   ],
+   "layers": {
+    "1:1": 806,
+    "1:2": 176,
+    "2:5": 442
+   },
+   "notes_counted": 1506,
+   "fit": {
+    "chords_pct": 4,
+    "busiest_hand": 4.5,
+    "bass_per_beat": 1.13,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "priolin-3629956": {
+     "source": "priolin-3629956",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 34,
+     "movement_measures_in_verits99": 66,
+     "bars_unmatched": 1,
+     "notes_in_source": 565,
+     "notes_agreeing": 542,
+     "agree_pct": 95.9,
+     "agree_pitchclass_pct": 95.9,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      2,
+      9,
+      12,
+      16,
+      20,
+      32
+     ],
+     "bars_differing_in_a_sign_bar": [
+      4,
+      5,
+      10,
+      15,
+      19,
+      22,
+      23,
+      25,
+      28,
+      29,
+      31
+     ],
+     "bars_not_matched_after_print_bar": [
+      16
+     ],
+     "signs_once_through": 14,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 6,
+      "trill": 7,
+      "turn": 1
+     },
+     "signs_by_status": {
+      "written-out-in-x": 13,
+      "plain-note-in-x": 1
+     },
+     "signs_raw_rows": 14,
+     "uploader": "priolin",
+     "score_id": "3629956",
+     "ornament_tags_in_file": {
+      "mordent": 8,
+      "inverted-mordent": 39,
+      "trill-mark": 19,
+      "wavy-line": 10,
+      "turn": 2,
+      "inverted-turn": 3
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Allegro vivace"
+       ],
+       "print_bar": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Sarabande",
+   "file_measures": [
+    328,
+    376
+   ],
+   "file_measure_count": 48,
+   "metres_in_file": [
+    {
+     "file_measure": 328,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 48,
+   "halves": [],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      328,
+      376
+     ],
+     "print_bars": [
+      1,
+      48
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 388,
+    "1:2": 97,
+    "2:5": 172
+   },
+   "notes_counted": 784,
+   "fit": {
+    "chords_pct": 16,
+    "busiest_hand": 5.75,
+    "bass_per_beat": 1.27,
+    "fit_guess": "C"
+   },
+   "halves_found": false,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 48,
+   "structure_search": "strict",
+   "halves_status": "not found (the file may write each half once, or vary its repeats)",
+   "tempo_candidates": [],
+   "sources": {
+    "priolin-3629956": {
+     "source": "priolin-3629956",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 49,
+     "movement_measures_in_verits99": 48,
+     "bars_unmatched": 9,
+     "notes_in_source": 551,
+     "notes_agreeing": 430,
+     "agree_pct": 78.0,
+     "agree_pitchclass_pct": 78.2,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      1,
+      2,
+      4,
+      5,
+      24,
+      33
+     ],
+     "bars_differing_in_a_sign_bar": [
+      3,
+      7,
+      19,
+      21,
+      22,
+      23,
+      25,
+      27,
+      28,
+      31,
+      35,
+      36,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      47
+     ],
+     "bars_not_matched_after_print_bar": [
+      32,
+      48
+     ],
+     "signs_once_through": 25,
+     "small_notes_once_through": 15,
+     "signs_by_kind": {
+      "prall": 15,
+      "turn": 1,
+      "mordent": 3,
+      "trill": 3,
+      "reverse turn": 3
+     },
+     "signs_by_status": {
+      "written-out-in-x": 14,
+      "small-note-in-x": 10,
+      "small-note-not-in-x": 1,
+      "plain-note-in-x": 2,
+      "bar-not-matched": 13
+     },
+     "signs_raw_rows": 40,
+     "uploader": "priolin",
+     "score_id": "3629956",
+     "ornament_tags_in_file": {
+      "mordent": 8,
+      "inverted-mordent": 39,
+      "trill-mark": 19,
+      "wavy-line": 10,
+      "turn": 2,
+      "inverted-turn": 3
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Andante sostenuto"
+       ],
+       "print_bar": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Gavotte I",
+   "file_measures": [
+    376,
+    445
+   ],
+   "file_measure_count": 69,
+   "metres_in_file": [
+    {
+     "file_measure": 376,
+     "metre": "4/4"
+    },
+    {
+     "file_measure": 444,
+     "metre": "2/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 35,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      376,
+      384
+     ],
+     "file_second_pass": [
+      384,
+      392
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      1
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 26,
+     "print_bars": [
+      9,
+      34
+     ],
+     "file_first_pass": [
+      392,
+      418
+     ],
+     "file_second_pass": [
+      418,
+      444
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      9
+     ]
+    }
+   ],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      444,
+      445
+     ],
+     "print_bars": [
+      35,
+      35
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 554,
+    "2:5": 436
+   },
+   "notes_counted": 990,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 2.75,
+    "bass_per_beat": 1.58,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 1,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "priolin-3629956": {
+     "source": "priolin-3629956",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 36,
+     "movement_measures_in_verits99": 69,
+     "bars_unmatched": 6,
+     "notes_in_source": 368,
+     "notes_agreeing": 327,
+     "agree_pct": 88.9,
+     "agree_pitchclass_pct": 88.9,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      3,
+      4,
+      5,
+      15,
+      17,
+      19,
+      22,
+      23,
+      27
+     ],
+     "bars_differing_in_a_sign_bar": [
+      34
+     ],
+     "bars_not_matched_after_print_bar": [
+      8,
+      15,
+      19
+     ],
+     "signs_once_through": 3,
+     "small_notes_once_through": 2,
+     "signs_by_kind": {
+      "prall": 3,
+      "trill": 2,
+      "wavy-line": 4
+     },
+     "signs_by_status": {
+      "bar-not-matched": 4,
+      "plain-note-in-x": 1
+     },
+     "signs_raw_rows": 5,
+     "uploader": "priolin",
+     "score_id": "3629956",
+     "ornament_tags_in_file": {
+      "mordent": 8,
+      "inverted-mordent": 39,
+      "trill-mark": 19,
+      "wavy-line": 10,
+      "turn": 2,
+      "inverted-turn": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "Gavotte II",
+   "file_measures": [
+    445,
+    478
+   ],
+   "file_measure_count": 33,
+   "metres_in_file": [
+    {
+     "file_measure": 445,
+     "metre": "2/4"
+    },
+    {
+     "file_measure": 446,
+     "metre": "4/4"
+    },
+    {
+     "file_measure": 477,
+     "metre": "2/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 17,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 4,
+     "print_bars": [
+      1,
+      4
+     ],
+     "file_first_pass": [
+      445,
+      449
+     ],
+     "file_second_pass": [
+      449,
+      453
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      1
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 12,
+     "print_bars": [
+      5,
+      16
+     ],
+     "file_first_pass": [
+      453,
+      465
+     ],
+     "file_second_pass": [
+      465,
+      477
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      5
+     ]
+    }
+   ],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      477,
+      478
+     ],
+     "print_bars": [
+      17,
+      17
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 194,
+    "2:5": 132,
+    "2:6": 36
+   },
+   "notes_counted": 366,
+   "fit": {
+    "chords_pct": 17,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 1.03,
+    "fit_guess": "B"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 1,
+   "structure_search": "relaxed (bars alike at 70%, 70% of a block)",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "priolin-3629956": {
+     "source": "priolin-3629956",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 18,
+     "movement_measures_in_verits99": 33,
+     "bars_unmatched": 1,
+     "notes_in_source": 160,
+     "notes_agreeing": 151,
+     "agree_pct": 94.4,
+     "agree_pitchclass_pct": 95.6,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      5,
+      7,
+      13,
+      17
+     ],
+     "bars_differing_in_a_sign_bar": [],
+     "bars_not_matched_after_print_bar": [
+      4
+     ],
+     "signs_once_through": 0,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {},
+     "signs_by_status": {},
+     "signs_raw_rows": 0,
+     "uploader": "priolin",
+     "score_id": "3629956",
+     "ornament_tags_in_file": {
+      "mordent": 8,
+      "inverted-mordent": 39,
+      "trill-mark": 19,
+      "wavy-line": 10,
+      "turn": 2,
+      "inverted-turn": 3
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "L'istesso tempo"
+       ],
+       "print_bar": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Gavotte I da capo",
+   "file_measures": [
+    478,
+    513
+   ],
+   "file_measure_count": 35,
+   "metres_in_file": [
+    {
+     "file_measure": 478,
+     "metre": "2/4"
+    },
+    {
+     "file_measure": 479,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 35,
+   "halves": [],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      478,
+      513
+     ],
+     "print_bars": [
+      1,
+      35
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 277,
+    "2:5": 218
+   },
+   "notes_counted": 495,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 2.75,
+    "bass_per_beat": 1.57,
+    "fit_guess": "A"
+   },
+   "halves_found": false,
+   "expects_halves": false,
+   "bars_not_in_a_written_out_repeat": 35,
+   "structure_search": "strict",
+   "halves_status": "free movement (no halves expected)",
+   "tempo_candidates": [],
+   "written_da_capo_of": {
+    "movement": "Gavotte I",
+    "notes_agreeing_pct": 100.0,
+    "bars_matched": 35,
+    "bars_in_da_capo": 35
+   },
+   "sources": {
+    "priolin-3629956": {
+     "source": "priolin-3629956",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 0,
+     "movement_measures_in_verits99": 35,
+     "bars_unmatched": 0,
+     "notes_in_source": 0,
+     "notes_agreeing": 0,
+     "agree_pct": null,
+     "agree_pitchclass_pct": null,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [],
+     "bars_differing_in_a_sign_bar": [],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 0,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {},
+     "signs_by_status": {},
+     "signs_raw_rows": 0,
+     "uploader": "priolin",
+     "score_id": "3629956",
+     "ornament_tags_in_file": {
+      "mordent": 8,
+      "inverted-mordent": 39,
+      "trill-mark": 19,
+      "wavy-line": 10,
+      "turn": 2,
+      "inverted-turn": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "Gigue",
+   "file_measures": [
+    513,
+    602
+   ],
+   "file_measure_count": 89,
+   "metres_in_file": [
+    {
+     "file_measure": 513,
+     "metre": "12/8"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 44,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 20,
+     "print_bars": [
+      0,
+      20
+     ],
+     "file_first_pass": [
+      513,
+      534
+     ],
+     "file_second_pass": [
+      534,
+      554
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      20
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 24,
+     "print_bars": [
+      21,
+      44
+     ],
+     "file_first_pass": [
+      554,
+      578
+     ],
+     "file_second_pass": [
+      578,
+      602
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      44
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 846,
+    "2:5": 714
+   },
+   "notes_counted": 1814,
+   "fit": {
+    "chords_pct": 6,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 1.41,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "priolin-3629956": {
+     "source": "priolin-3629956",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 46,
+     "movement_measures_in_verits99": 89,
+     "bars_unmatched": 1,
+     "notes_in_source": 836,
+     "notes_agreeing": 829,
+     "agree_pct": 99.2,
+     "agree_pitchclass_pct": 99.2,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      2,
+      10,
+      13,
+      20,
+      25
+     ],
+     "bars_differing_in_a_sign_bar": [
+      11,
+      28,
+      29,
+      44
+     ],
+     "bars_not_matched_after_print_bar": [
+      20
+     ],
+     "signs_once_through": 4,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 2,
+      "trill": 2
+     },
+     "signs_by_status": {
+      "written-out-in-x": 4
+     },
+     "signs_raw_rows": 4,
+     "uploader": "priolin",
+     "score_id": "3629956",
+     "ornament_tags_in_file": {
+      "mordent": 8,
+      "inverted-mordent": 39,
+      "trill-mark": 19,
+      "wavy-line": 10,
+      "turn": 2,
+      "inverted-turn": 3
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Molto allegro"
+       ],
+       "print_bar": 0
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
