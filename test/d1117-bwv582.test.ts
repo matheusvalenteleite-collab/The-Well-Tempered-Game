@@ -14,8 +14,9 @@ await loadExtras();
 const f = fugueById("bwv582");
 const barOf = (on: number) => f.bars.filter((b) => b.on <= on).at(-1)!.n;
 
-test("D1117: one piece, the last of FANTASIAS AND FUGUES, four voices, 292 bars, on PIPE ORGAN", () => {
-  assert.equal(MORE_SECTIONS.find((s) => s.id === "keyboard")!.ids.at(-1), "bwv582");
+test("D1117: one piece, in ORGAN › PRELUDES AND FUGUES (D1131; before, the last of FANTASIAS AND FUGUES), four voices, 292 bars, on PIPE ORGAN", () => {
+  assert.deepEqual(MORE_SECTIONS.find((s) => s.id === "organpf")!.ids, ["bwv582"]);
+  assert.ok(!MORE_SECTIONS.find((s) => s.id === "keyboard")!.ids.includes("bwv582"));
   assert.equal(f.voices.length, 4);
   assert.equal(f.bars.at(-1)!.n, 292);
   assert.equal(f.bars[0].n, 0);

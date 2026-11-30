@@ -1,0 +1,26 @@
+/** D1131: one ORGAN area in MORE BACH, its contents folders (a second level); NEXT stays within the sub-folder. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { areaOf, liteNextOrder, MORE_AREAS, MORE_SECTIONS, moreSectionOf } from "../src/bench/lite.ts";
+import { foldsOf } from "../src/bench/LiteGrid.tsx";
+
+test("D1131: ORGAN holds the organ collections as sub-folders; the Four Duets stay outside it (D751)", () => {
+  const organ = MORE_AREAS.find((a) => a.id === "organ")!;
+  assert.equal(organ.title, "ORGAN");
+  assert.deepEqual(organ.sections.slice(-3), ["schuebler", "orgel", "organpf"]);
+  assert.equal(areaOf("duet"), null);
+  assert.equal(areaOf("keyboard"), null);
+  for (const id of organ.sections) assert.equal(areaOf(id)?.id, "organ");
+});
+
+test("D1131: a piece in a sub-folder opens its area and its folder; NEXT stays within the sub-folder", () => {
+  const orgel = MORE_SECTIONS.find((s) => s.id === "orgel")!.ids;
+  assert.deepEqual(foldsOf(orgel[0]), ["area-organ", "more-orgel"]);
+  assert.deepEqual(liteNextOrder(orgel[0]), orgel);
+  assert.deepEqual(liteNextOrder("bwv582"), ["bwv582"]);
+  assert.equal(moreSectionOf("bwv582")?.id, "organpf");
+  // outside an area, the whole MORE tab as before
+  const duet = MORE_SECTIONS.find((s) => s.id === "duet")!.ids[0];
+  assert.deepEqual(foldsOf(duet), ["more-duet"]);
+  assert.ok(liteNextOrder(duet).length > 4);
+});

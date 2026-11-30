@@ -60,7 +60,9 @@ export const BOOK_TWO_SEEN = "book2-open";
 // D489: Book II open from the start, so there is no "just earned" note.
 export const bookTwoNews = (_st: Pick<LiteState, "beaten" | "seen"> = readLite()): boolean => false;
 /** D340: the MORE BACH tab's sections, in order, each its pieces (Contrapunctus 14, the unfinished fugue of pieces.json, closes the Art of Fugue). */
-const SECTION_OF: readonly [Collection, string][] = [
+/** D1131: a section's id: a collection, or a folder made of pieces taken from one ("organpf": BWV 582 from FANTASIAS AND FUGUES). */
+export type SectionId = Collection | "organpf";
+const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, string, readonly string[]])[] = [
   ["aof", "ART OF FUGUE"],
   ["mo", "MUSICAL OFFERING"],
   ["inv", "INVENTIONS"],
@@ -75,6 +77,8 @@ const SECTION_OF: readonly [Collection, string][] = [
   ["schuebler", "SCHÜBLER CHORALES"],
   // D1114-D1116: the Orgelbüchlein in Bach's order by church season; the first slice Christmas (BWV 603-612), so the section is named for it until the other seasons come.
   ["orgel", "ORGELBÜCHLEIN: CHRISTMAS"],
+  // D1131: the organ's free works (the preludes and fugues; for now the Passacaglia and Fugue, BWV 582, D1127), inside ORGAN.
+  ["organpf", "PRELUDES AND FUGUES", ["bwv582"]],
   // D757: the Goldberg Variations, BWV 988 (in MORE BACH first, the owner: "If I like it, it'll be promoted").
   ["goldberg", "GOLDBERG VARIATIONS"],
   // D1085: the keyboard suites (developer view only: the MORE tab is behind the unlock), the first French Suite 5, BWV 816.
@@ -88,11 +92,22 @@ const SECTION_OF: readonly [Collection, string][] = [
   // D1089: the Mass in B minor (BWV 232), developer view only; Kyrie II first (the other movements follow).
   ["mass", "MASS IN B MINOR"],
 ];
-export const MORE_SECTIONS: readonly { id: Collection; title: string; ids: string[] }[] = SECTION_OF.map(([id, title]) => ({
+const TAKEN = new Set(SECTION_OF.flatMap((x) => x[2] ?? []));
+export const MORE_SECTIONS: readonly { id: SectionId; title: string; ids: string[] }[] = SECTION_OF.map(([id, title, take]) => ({
   id,
   title,
-  ids: [...MORE_INDEX.filter(([, c]) => c === id).map(([f]) => f), ...(id === "aof" ? ["bwv1080-14"] : [])],
+  ids: take ? MORE_INDEX.filter(([f]) => take.includes(f)).map(([f]) => f) : [...MORE_INDEX.filter(([f, c]) => c === id && !TAKEN.has(f)).map(([f]) => f), ...(id === "aof" ? ["bwv1080-14"] : [])],
 }));
+/**
+ * D1131: areas of the MORE tab whose contents are folders: ORGAN holds the organ works, each collection a sub-folder,
+ * in the owner's order (CLAVIER-ÜBUNG III, the Schübler chorales, the Orgelbüchlein, the preludes and fugues). An area
+ * is listed where its first section stands in SECTION_OF; a sub-folder with no pieces yet is not shown.
+ */
+export const MORE_AREAS: readonly { id: string; title: string; sections: readonly SectionId[] }[] = [{ id: "organ", title: "ORGAN", sections: ["schuebler", "orgel", "organpf"] }];
+/** D1131: the area a section sits in, if any. */
+export const areaOf = (section: SectionId) => MORE_AREAS.find((a) => a.sections.includes(section)) ?? null;
+/** D1131: the MORE tab's section a piece is listed in (not the sections with their own tabs). */
+export const moreSectionOf = (id: string) => MORE_SECTIONS.find((x) => !OWN_TAB_SECTIONS.includes(x.id) && x.ids.includes(id)) ?? null;
 // D343: from the index (the notes load on demand: fugue.ts loadExtras).
 export const CHORALE_IDS: readonly string[] = CHORALE_INDEX;
 /** D727: THE ART OF FUGUE's twenty pieces in the edition's order (Contrapuncti 1–11, 12 and 13 rectus and inversus, the four canons, the unfinished 14). */
@@ -114,7 +129,8 @@ export function liteNextOrder(id: string, fuguesOnly = false): string[] {
   if (/^wtc[12]p\d\d$/.test(id)) return [id, id.replace("p", "f")];
   const tab = liteTabOf(id);
   // D343: Book I's last fugue ends the list for the friends (Book II behind the unlock; D382: or once earned).
-  return tab === "CHORALES" ? [...CHORALE_IDS] : tab === "AOF" ? [...AOF_IDS] : tab === "INV" ? [...INV_IDS] : tab === "GOLD" ? [...GOLD_IDS] : tab === "MORE" ? MORE_SECTIONS.filter((s) => !OWN_TAB_SECTIONS.includes(s.id)).flatMap((s) => s.ids) : liteAll(fuguesOnly).filter((x) => x.startsWith("wtc1") || bookTwoOpen());
+  // D1131: inside an area (ORGAN), NEXT stays within the sub-folder.
+  return tab === "CHORALES" ? [...CHORALE_IDS] : tab === "AOF" ? [...AOF_IDS] : tab === "INV" ? [...INV_IDS] : tab === "GOLD" ? [...GOLD_IDS] : tab === "MORE" && moreSectionOf(id) && areaOf(moreSectionOf(id)!.id) ? [...moreSectionOf(id)!.ids] : tab === "MORE" ? MORE_SECTIONS.filter((s) => !OWN_TAB_SECTIONS.includes(s.id)).flatMap((s) => s.ids) : liteAll(fuguesOnly).filter((x) => x.startsWith("wtc1") || bookTwoOpen());
 }
 
 /**
