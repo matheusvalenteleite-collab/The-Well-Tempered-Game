@@ -186,3 +186,56 @@ Then **622 and 639** on their own (the ornamented hymns, famous, the best solo l
 Durations (estimated from usual tempi, not recordings); the ornament signs against the Bach-Gesellschaft print; the eight
 "no match" tunes against a hymnal; the "probably" matches (601, 623, 627, 628, 632) by ear; the 32 files never compared with a
 second edition (Mutopia is the only clean source for them).
+
+## 7. The owner's rulings (30 November 2026)
+
+1. **Presentation: by church season, in Bach's order.** This is also the canonical order: it is the order of Bach's autograph
+   (Berlin, Mus. ms. Bach P 283), planned as a book for the whole church year (164 titles planned, 46 written), and the order
+   every complete edition and recording follows. Eight groups, as in section 4.
+2. **The player's part: the inner lines and the pedal; the hymn line only where it is ornamented** (614, 622, 639, 641).
+   **The plain hymns by themselves, as a way in:** the owner would like the player to be able to get to know a hymn before its
+   ornamented prelude, which is "sophisticated music and sometimes hard to understand". All four ornamented preludes already
+   have their hymn in the CHORALES tab, words included: 614 → chorale no. 314 (BWV 289), 622 → nos. 201 and 306 (BWV 402), 639 →
+   no. 071 (BWV 177/5), 641 → nos. 068 and 247 (BWV 431, 432; by title, to be checked by ear). So "the hymn first" needs no new
+   source: a link from the prelude's card to its chorale (and back), for these four at least, and for all 38 that have one.
+3. **First slice: Christmas (BWV 603-612).**
+4. **Sound: organ, following historically informed practice** (as ruled for the Schübler chorales,
+   `docs/research/SCHUEBLER.md` §9 on `claude/schuebler-research-pzwxs4`): where Bach or historically informed organists put a
+   line on another manual or stop, the game does too. PIPE ORGAN, or new organ colours.
+
+## 8. Registration: what Bach marked, and common practice
+
+**What the files show of Bach's own marks** (Metzger typeset most of his files from the autograph and copied its headings; the
+autograph itself **not seen** by this session):
+
+| BWV | mark | meaning for the game |
+|---|---|---|
+| 600 | "Man. Princip. 8 fs.", "Ped. Tromp. 8 fs." | **Bach's own registration:** the manuals on a Principal 8′, the canonic tenor (the hymn) on a **trumpet 8′ in the pedal**, sounding as written. A web search found the Principal 8′ also in a Berlin copy; the trumpet mark **not confirmed** beyond Metzger's file |
+| 604, 605, 610, 619, 624, 629, 634, 641 | "à 2 Clav. (e/&) Ped." | two manuals: the hymn on one (a solo colour), the other lines on the other |
+| 622 | "à deux claviers" (Pouillon, after Fauré's edition, from the autograph's "a 2 Clav. & Ped."); "Adagio assai", and **"Adagiosissimo"** near the end | two manuals (the ornamented hymn on a solo colour); **a tempo change inside the piece** (D1078) |
+| 639 | "à deux claviers et pédale" (Pouillon) | a trio: the ornamented hymn on one manual, the running line on another, pedal |
+| 610 | "Largo" | the tempo word |
+| 611 | "Choral in Alto" | the hymn in the alto |
+| 618, 620, 629, 634 | "Canone alla Quinta" / "in Canone all'Ottava" / "in Canone" (618 also "Adagio") | the canons as named |
+
+The others carry no mark in these files; Bach's autograph should be read for the rest (links below). The French titles in
+Gréco's and Pouillon's files ("à un clavier et pédale", a registration in 609's Pouillon file) come from Fauré's 1917-1920
+edition: **editorial, not Bach's**, so not followed.
+
+**Common practice of historically informed organists** (a summary of general knowledge, **not checked recording by
+recording**, as in the Schübler report): a prelude marked "a 2 Clav." gives the hymn a solo colour that carries (a reed such
+as Trompete, Krummhorn or Regal, or a Sesquialtera / Cornet), the accompanying lines a quieter 8′ (flutes, Gedackt,
+sometimes with a 4′), the pedal a soft 16′ and 8′; one-manual preludes on one plenum or a single colour, with the pedal coupled
+or its own 16′+8′; the colour set once for the piece, never changed with the music's loudness (so it agrees with D508). For the
+game: **one organ colour per line, fixed for the piece,** chosen from these; in 600 Bach's own (Principal 8′, pedal trumpet 8′).
+The owner hears it first (a listening page: the Christmas slice on PIPE ORGAN and on two or three line-colour sets).
+
+**Also found while checking:** Gréco's file of 614 (and three places in 639, one in 625) writes ornaments as drawn symbols the
+game's reader does not see (614: 9 signs, of which the reader counted 1): a build must read them, or take them from the print.
+
+**Links for the owner** (downloads that need a human click; IMSLP shows a preview, the whole file comes from its "Download"
+button after its wait/human check):
+- The Orgelbüchlein's IMSLP page (the autograph facsimile and the Bach-Gesellschaft edition, Band 25.2, 1893):
+  https://imslp.org/wiki/Orgelb%C3%BCchlein,_BWV_599-644_(Bach,_Johann_Sebastian)
+- The autograph is Berlin, Staatsbibliothek, Mus. ms. Bach P 283: search "P 283" at https://www.bach-digital.de (Bach Digital
+  was unreachable from the Schübler session; **link not tested here**).

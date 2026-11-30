@@ -189,3 +189,31 @@ section 3). Rough effort: medium; the riskiest parts are the sound and whether 1
 The duration (estimated from usual tempi, about ♩ = 66-80); the keys of the entries and the altered countersubjects against a
 published analysis; the ~35 bars where PDMX differs and the 11 notes where the quartet differs, against the print; the
 ornament signs against the print.
+
+## 9. The owner's rulings (30 November 2026)
+
+1. **One piece** (passacaglia and fugue together, about 13 minutes).
+2. **The fugue as a double fugue:** the subject (subject 1) and the first countersubject (subject 2), always paired; the second
+   countersubject not marked.
+3. **Sound: organ, following historically informed practice** (as for the Schübler chorales: where historically informed
+   organists put a line on another manual or stop, the game does too).
+
+## 10. Registration: sources and practice
+
+- **No autograph survives;** the work is known from copies, the one closest to Bach's lost autograph in the Andreas Bach Book
+  (copied by his elder brother Johann Christoph, c. 1706-1713). No stop marks are known from Bach. Forkel (1802) lists it as a
+  Passacaglia "with pedal", and one modern study treats it as playable on the pedal clavichord (Speerstra, *Bach and the
+  Pedal Clavichord*, Cambridge, ch. "J. S. Bach's Passacaglia in C minor, BWV 582: a case study"): a practice instrument, so
+  the organ remains the usual choice.
+- **Common historically informed practice** (general knowledge, **not checked recording by recording**): the full principal
+  chorus (organo pleno) throughout, with the pedal's 16′ reed or principal; variations 11 and 13-15, which have no pedal, often
+  played on a second manual of a lighter colour (and the hymn-like variation 12 back on the main one); the fugue on the pleno.
+  Changing stops every variation (with swells) is a 19th- and 20th-century habit, not Bach's, and the game would not follow it
+  (and loudness tied to the music breaks D508). So for the game: **one plenum colour for the whole work**, perhaps a second,
+  lighter manual colour for the manual-only variations 11 and 13-15 (a manual change, as an organist makes it), the pedal
+  with its own 16′. The owner hears it first (a listening page: plenum alone against plenum with the manual change).
+- Links for the owner: IMSLP's page (Bach-Gesellschaft Band 15, 1867, and later editions):
+  https://imslp.org/wiki/Passacaglia_in_C_minor,_BWV_582_(Bach,_Johann_Sebastian)
+
+Sources for this section: [Cambridge, Bach and the Pedal Clavichord](https://cambridge.org/core/books/bach-and-the-pedal-clavichord/j-s-bachs-passacaglia-in-c-minor-bwv-582-a-case-study/FE0371C518F8286DF8CBB4B64C046D30),
+[Wikipedia, BWV 582](https://Www.wikipedia.org/wiki/BWV_582), [Netherlands Bach Society, BWV 582](https://www.bachvereniging.nl/en/bwv/bwv-582).
