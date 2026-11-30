@@ -42,9 +42,10 @@ test("D340: MORE BACH: the Art of Fugue (11 contrapuncti, 2 mirror fugues each r
   // D757: and the Goldberg Variations (the Aria and the variations).
   // D964: and the Musical Offering whole: the ten canons, the Fuga canonica (counted with them) and the trio sonata's four movements.
   const MO_NEW = 14;
-  assert.equal(MORE_BACH.length, 70 + MO_NEW + GOLD + 42 + SUITE + LITTLE + ORGEL + SCHUEBLER + MASS);
+  // D1129: and the St Anne fugue (Clavier-Übung III).
+  assert.equal(MORE_BACH.length, 70 + MO_NEW + GOLD + 42 + SUITE + LITTLE + ORGEL + SCHUEBLER + MASS + 1);
   assert.deepEqual([count("aof"), count("mo"), count("inv"), count("sin"), count("duet"), count("keyboard"), count("goldberg"), count("suite"), count("little"), count("orgel"), count("schuebler"), count("concerto"), count("motet"), count("cantata"), count("mass"), count("hconcerto")], [19, 2 + MO_NEW, 15, 15, 4, 8, GOLD, SUITE, LITTLE, ORGEL, SCHUEBLER, 3, 2, 2, MASS, 42]);
-  assert.equal(new Set(MORE_BACH.map((f) => f.id)).size, 70 + MO_NEW + GOLD + 42 + SUITE + LITTLE + ORGEL + SCHUEBLER + MASS);
+  assert.equal(new Set(MORE_BACH.map((f) => f.id)).size, 70 + MO_NEW + GOLD + 42 + SUITE + LITTLE + ORGEL + SCHUEBLER + MASS + 1);
   for (const f of MORE_BACH) {
     assert.equal(fugueById(f.id), f);
     assert.equal(f.voices.length, f.voiceNames.length, f.id);
@@ -151,8 +152,8 @@ test("D340: the tabs: BOOK I, BOOK II, MORE BACH (its five sections, Contrapunct
   // D727: THE ART OF FUGUE its own tab (its pieces still kept in MORE_SECTIONS' first, shown under AOF).
   assert.deepEqual(LITE_TABS.map(([t]) => t), ["I", "II", "AOF", "INV", "GOLD", "MORE", "CHORALES"]);
   // D751: and the Four Duets after the Sinfonias.
-  assert.deepEqual(MORE_SECTIONS.map((s) => s.title), ["ART OF FUGUE", "MUSICAL OFFERING", "INVENTIONS", "SINFONIAS", "FOUR DUETS", "FANTASIAS AND FUGUES", "LITTLE PRELUDES", "SCHÜBLER CHORALES", "ORGELBÜCHLEIN: CHRISTMAS", "PRELUDES AND FUGUES", "GOLDBERG VARIATIONS", "FRENCH SUITE 5", "CONCERTO", "HARPSICHORD CONCERTOS", "MOTET", "CANTATA", "MASS IN B MINOR"]);
-  assert.deepEqual(MORE_SECTIONS.map((s) => s.ids.length), [20, 16, 15, 15, 4, 7, LITTLE, SCHUEBLER, ORGEL, 1, GOLD, 7, 3, 42, 2, 2, MASS]);
+  assert.deepEqual(MORE_SECTIONS.map((s) => s.title), ["ART OF FUGUE", "MUSICAL OFFERING", "INVENTIONS", "SINFONIAS", "FOUR DUETS", "FANTASIAS AND FUGUES", "LITTLE PRELUDES", "SCHÜBLER CHORALES", "ORGELBÜCHLEIN: CHRISTMAS", "CLAVIER-ÜBUNG III", "PRELUDES AND FUGUES", "GOLDBERG VARIATIONS", "FRENCH SUITE 5", "CONCERTO", "HARPSICHORD CONCERTOS", "MOTET", "CANTATA", "MASS IN B MINOR"]);
+  assert.deepEqual(MORE_SECTIONS.map((s) => s.ids.length), [20, 16, 15, 15, 4, 7, LITTLE, SCHUEBLER, ORGEL, 1, 1, GOLD, 7, 3, 42, 2, 2, MASS]);
   assert.equal(MORE_SECTIONS[0].ids.at(-1), "bwv1080-14");
   // D964: the Musical Offering whole, as one work: the ricercars first, the canons, the trio sonata's four movements.
   assert.deepEqual(MORE_SECTIONS[1].ids, ["bwv1079-ric3", "bwv1079-ric6", "bwv1079-3a", "bwv1079-3b", "bwv1079-3c", "bwv1079-3d", "bwv1079-3e", "bwv1079-4", "bwv1079-2", "bwv1079-9", "bwv1079-6", "bwv1079-7", "bwv1079-8a", "bwv1079-8b", "bwv1079-8c", "bwv1079-8d"]);

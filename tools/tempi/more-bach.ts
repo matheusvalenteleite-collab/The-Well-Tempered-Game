@@ -99,6 +99,9 @@ const REFERENCE: Record<string, number> = {
   "bwv603": 110 /* 𝅗𝅥 = 55 */, "bwv604": 50, "bwv605": 72, "bwv606": 56, "bwv607": 120 /* 𝅗𝅥 = 60 */, "bwv608": 150 /* 𝅗𝅥 = 75 */,
   // D1117: the Passacaglia and Fugue in C minor (editorial, ♩ = 72: the research's usual range ♩ = 66-80; one tempo for both halves).
   "bwv582": 72,
+  // D1129: the St Anne fugue (editorial: section I's alla breve 4/2 at 𝅗𝅥 = 56, i.e. 112 quarter notes a minute, as organists commonly take the
+  // stile antico); sections II and III by the piece's own tempo map (data/tempi/tempo-maps.json), the proportions the owner's choice by ear (D1130).
+  "bwv552-2": 112 /* 𝅗𝅥 = 56 */,
   "bwv609": 60, "bwv610": 40, "bwv611": 60, "bwv612": 100,
   // D1120: the Schübler Chorales (editorial, quarter notes a minute; the print has no tempo words): Wachet auf ♩ = 66 (organists commonly take it about 60-72).
   "bwv645": 66,

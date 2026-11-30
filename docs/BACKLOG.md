@@ -3,13 +3,17 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## Clavier-Übung III (BWV 552, 669-689) (30 November 2026; rulings D1129-D1133)
+## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue built (D1134), waiting for the owner's ear (30 November 2026; rulings D1129-D1133)
 
 Clavier-Übung III: research done (docs/research/CLAVIER-UEBUNG-III.md); St Anne fugue first, organ sound heard first; one
-ORGAN area with sub-folders. The picker fix (D1132) is live (WTC 3.54). **ORGAN area (D1131) built on dev, not deployed until the owner
-has seen the prototype** (docs/research/organ-area-prototype-667.png; its CLAVIER-ÜBUNG III card a stand-in): ORGAN ›
-CLAVIER-ÜBUNG III, SCHÜBLER CHORALES, ORGELBÜCHLEIN: CHRISTMAS, PRELUDES AND FUGUES (BWV 582 moved there from FANTASIAS
-AND FUGUES). Then the St Anne fugue (BWV 552/2) with its listening page. Later: the Prelude BWV 552/1, the chorale preludes (676, 677 first).
+ORGAN area with sub-folders. The picker fix (D1132) is live (WTC 3.54).
+**On dev, not deployed:** the ORGAN area (D1131: CLAVIER-ÜBUNG III, SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES with
+BWV 582 moved there; prototype docs/research/organ-area-prototype-667.png) and the St Anne fugue (D1134) on PIPE ORGAN's default.
+**Waiting for the owner:** (1) the ORGAN area, yes or no; (2) the listening page https://claude.ai/artifact/XHWt2DEHtgPpw7EVuo78FQ:
+A (PIPE ORGAN) or B (full organ), and tempo 1, 2 or 3 (data/tempi/tempo-maps.json `bwv552-2` factors: 1 = 1.5/0.75, 2 = 1/1,
+3 = 1.25/1.1, now 3). After the pick: set the line-up (B: chamberOrgan `pieces` as the page's jobs.json) and the factors, then deploy.
+Later: the Prelude BWV 552/1 (chords over 7 layers to rebuild, D363); the chorale preludes (676, 677 first; 675, 687 repeats;
+684-689 Commons MIDI only). Open questions at that build: the slow stile antico lines as the player's? a pedal cantus as "bass"?
 
 ## Orgelbüchlein (BWV 599-644): Christmas built (D1126), organ colours waiting for the owner's ear (30 November 2026)
 

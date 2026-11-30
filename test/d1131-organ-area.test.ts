@@ -1,13 +1,13 @@
 /** D1131: one ORGAN area in MORE BACH, its contents folders (a second level); NEXT stays within the sub-folder. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { areaOf, liteNextOrder, MORE_AREAS, MORE_SECTIONS, moreSectionOf } from "../src/bench/lite.ts";
-import { foldsOf } from "../src/bench/LiteGrid.tsx";
+import { areaOf, foldsOf, liteNextOrder, MORE_AREAS, MORE_SECTIONS, moreSectionOf } from "../src/bench/lite.ts";
 
 test("D1131: ORGAN holds the organ collections as sub-folders; the Four Duets stay outside it (D751)", () => {
   const organ = MORE_AREAS.find((a) => a.id === "organ")!;
   assert.equal(organ.title, "ORGAN");
-  assert.deepEqual(organ.sections.slice(-3), ["schuebler", "orgel", "organpf"]);
+  assert.deepEqual(organ.sections, ["cu3", "schuebler", "orgel", "organpf"]);
+  assert.deepEqual(MORE_SECTIONS.find((s) => s.id === "cu3")!.ids, ["bwv552-2"]);
   assert.equal(areaOf("duet"), null);
   assert.equal(areaOf("keyboard"), null);
   for (const id of organ.sections) assert.equal(areaOf(id)?.id, "organ");

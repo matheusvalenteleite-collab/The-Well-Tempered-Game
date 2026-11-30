@@ -77,6 +77,8 @@ const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, 
   ["schuebler", "SCHÜBLER CHORALES"],
   // D1114-D1116: the Orgelbüchlein in Bach's order by church season; the first slice Christmas (BWV 603-612), so the section is named for it until the other seasons come.
   ["orgel", "ORGELBÜCHLEIN: CHRISTMAS"],
+  // D1129, D1131: Clavier-Übung III (the German Organ Mass), inside ORGAN (listed there first, MORE_AREAS); the first the St Anne fugue, BWV 552/2.
+  ["cu3", "CLAVIER-ÜBUNG III"],
   // D1131: the organ's free works (the preludes and fugues; for now the Passacaglia and Fugue, BWV 582, D1127), inside ORGAN.
   ["organpf", "PRELUDES AND FUGUES", ["bwv582"]],
   // D757: the Goldberg Variations, BWV 988 (in MORE BACH first, the owner: "If I like it, it'll be promoted").
@@ -103,7 +105,7 @@ export const MORE_SECTIONS: readonly { id: SectionId; title: string; ids: string
  * in the owner's order (CLAVIER-ÜBUNG III, the Schübler chorales, the Orgelbüchlein, the preludes and fugues). An area
  * is listed where its first section stands in SECTION_OF; a sub-folder with no pieces yet is not shown.
  */
-export const MORE_AREAS: readonly { id: string; title: string; sections: readonly SectionId[] }[] = [{ id: "organ", title: "ORGAN", sections: ["schuebler", "orgel", "organpf"] }];
+export const MORE_AREAS: readonly { id: string; title: string; sections: readonly SectionId[] }[] = [{ id: "organ", title: "ORGAN", sections: ["cu3", "schuebler", "orgel", "organpf"] }];
 /** D1131: the area a section sits in, if any. */
 export const areaOf = (section: SectionId) => MORE_AREAS.find((a) => a.sections.includes(section)) ?? null;
 /** D1131: the MORE tab's section a piece is listed in (not the sections with their own tabs). */
@@ -531,4 +533,20 @@ export function liteVoice(f: TouchFugue, singing: readonly number[], finished: b
   // D980: a prelude's voice chosen too (D251's fixed part withdrawn on play.html: the voice picker offers PRELUDE_PLAN's).
   if (last !== undefined && singing.includes(last)) return last;
   return defaultVoice(f, singing, { fresh: !finished });
+}
+
+/** D1132: the picker's folders (kept on the device by LiteGrid). */
+/** The folder a piece of MORE BACH or CHORALES is listed in ("more-<section>", "chorales-<hundred>"), or null. */
+export function foldOf(id: string): string | null {
+  const k = CHORALE_IDS.indexOf(id);
+  if (k >= 0) return `chorales-${Math.floor(k / 100) + 1}`;
+  const s = moreSectionOf(id);
+  return s ? `more-${s.id}` : null;
+}
+/** D1131: every folder to open to show a piece: its area's ("area-organ") and its own. */
+export function foldsOf(id: string): string[] {
+  const f = foldOf(id);
+  const s = moreSectionOf(id);
+  const a = s ? areaOf(s.id) : null;
+  return [...(a ? [`area-${a.id}`] : []), ...(f ? [f] : [])];
 }
