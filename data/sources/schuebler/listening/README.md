@@ -20,3 +20,6 @@ C (orgFlute, orgCornet, orgSubbass) -36.1 / -38.3 / -38.1, gap 2.0 · 649 -31.0 
 stand-in rows). render.cjs now gives him a silent stand-in line and the band plays every real line; each line alone was checked
 note by note against the score (pitch measured). Restart the dev server before rendering: one that reloaded mid-run ignored seat levels.
 Phone bass gaps now: 645 A 9.0, B 4.8, C 0.8; 646 6.4; 647 4.1; 648 5.3; 649 5.4; 650 5.0.
+
+**D1142 (30 Nov 2026).** 646's left hand +4 dB (was +3; solos2.json): its phone bass gap 6.4 → 5.4. 650's hymn retimed to the MIDI's
+rhythm (the importer's `rhythmFromMidi`); 650 and its solos re-rendered on a freshly started dev server: gap 4.9; 650.mp3 re-encoded.

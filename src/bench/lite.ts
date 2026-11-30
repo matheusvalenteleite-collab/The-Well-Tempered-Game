@@ -73,11 +73,11 @@ const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, 
   ["keyboard", "FANTASIAS AND FUGUES"],
   // D1101: the little preludes (developer view only: the MORE tab is behind the unlock), the first the Prelude in G minor, BWV 930.
   ["little", "LITTLE PRELUDES"],
-  // D1109, D1120: the Schübler Chorales, BWV 645-650 (developer view only: the MORE tab is behind the unlock), real names.
+  // D1109, D1120: the Schübler Chorales, BWV 645-650, real names; D1142: for players (registration B), inside ORGAN.
   ["schuebler", "SCHÜBLER CHORALES"],
   // D1114-D1116: the Orgelbüchlein in Bach's order by church season; the first slice Christmas (BWV 603-612), so the section is named for it until the other seasons come.
   ["orgel", "ORGELBÜCHLEIN: CHRISTMAS"],
-  // D1129, D1131: Clavier-Übung III (the German Organ Mass), inside ORGAN (listed there first, MORE_AREAS); the first the St Anne fugue, BWV 552/2.
+  // D1129, D1131: Clavier-Übung III (the German Organ Mass), inside ORGAN (listed there first, MORE_AREAS); the St Anne prelude and fugue, BWV 552/1 and 552/2 (D1144: the prelude first, by its place in the book).
   ["cu3", "CLAVIER-ÜBUNG III"],
   // D1131: the organ's free works (the preludes and fugues; for now the Passacaglia and Fugue, BWV 582, D1127), inside ORGAN.
   ["organpf", "PRELUDES AND FUGUES", ["bwv582"]],
