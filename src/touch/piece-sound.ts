@@ -381,7 +381,7 @@ function moreBachSounds(): Record<string, string> {
     "bwv552-2": "chamberOrgan",
     // D1144: and its prelude, on the same full organ.
     "bwv552-1": "chamberOrgan",
-    // D1143: Clavier-Übung III's "Allein Gott" trio (676) and fughetta (677) on PIPE ORGAN (their proposed line-ups in presets.ts `pieces`, for the owner's ear).
+    // D1143: Clavier-Übung III's "Allein Gott" trio (676) and fughetta (677) on PIPE ORGAN (their line-ups, chosen D1146, in presets.ts `pieces`, for the owner's ear).
     "bwv676": "chamberOrgan",
     "bwv677": "chamberOrgan",
     // D1120: the Schübler Chorales on the PIPE ORGAN (organ works; the registration, one colour per manual, D1110, chosen by the owner by ear on the listening page).
