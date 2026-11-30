@@ -3,6 +3,12 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Clavier-Übung III (BWV 552, 669-689) (30 November 2026; rulings D1129-D1133)
+
+Clavier-Übung III: research done (docs/research/CLAVIER-UEBUNG-III.md); St Anne fugue first, organ sound heard first; one
+ORGAN area with sub-folders. The picker fix (D1132) is merged. Next: the ORGAN area prototype (a second folder level),
+then the St Anne fugue (BWV 552/2) with its listening page. Later: the Prelude BWV 552/1, the chorale preludes (676, 677 first).
+
 ## Orgelbüchlein (BWV 599-644): Christmas built (D1126), organ colours waiting for the owner's ear (30 November 2026)
 
 Research merged (docs/research/ORGELBUECHLEIN.md, handoff/orgelbuechlein-pieces.json); rulings D1114-D1116, D1118: MORE BACH by season in Bach's order, the player on the inner lines and pedal (hymn only in 614, 622, 639, 641), each prelude linked to its hymn in CHORALES; Christmas (603-612) first, then the other seasons; organ, one colour per line, after a listening page.

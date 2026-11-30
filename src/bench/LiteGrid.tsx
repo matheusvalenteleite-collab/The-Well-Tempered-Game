@@ -29,7 +29,7 @@ export function storeTab(t: LiteTab) {
   }
 }
 /**
- * The owner, 30 November 2026 (a D-number to take at merge): back from a piece, the MORE BACH and CHORALES lists
+ * The owner, 30 November 2026 (D1132): back from a piece, the MORE BACH and CHORALES lists
  * open as the player left them: the folders they had opened stay open (kept on the device), the folder holding the
  * piece just chosen opens, and the list returns to where it was scrolled (this visit), not to the top, all closed.
  */
