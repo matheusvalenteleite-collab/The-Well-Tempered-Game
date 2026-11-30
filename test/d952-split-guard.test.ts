@@ -17,6 +17,8 @@ const KNOWN: Record<string, [number, string]> = {
   "bwv1063-1": [6, "three harpsichords' hands answering each other (imitation)"],
   wtc1p21: [5, "the toccata's runs passed hand to hand, as written (bars 8, 12, 14, 19, 20)"],
   wtc2p07: [5, "the falling runs continued from hand to hand, as written (bars 56-60)"],
+  // D1120: read in the notes: five in variation 15 (bars 120-128), where Bach breaks the ground up among the voices; the rest voices re-entering near the note another left (bars 75, 255, 269, 271). Metzger's file keeps each line on its own voice.
+  bwv582: [9, "variation 15's ground broken among the voices, and fugue voices re-entering near another's last note"],
   "bwv998-2": [5, "broken-chord episodes passing between the fugue's voices (bars 55, 63)"],
 };
 
