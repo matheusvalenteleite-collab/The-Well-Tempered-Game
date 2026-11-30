@@ -320,7 +320,7 @@ export const PATCHES = {
   orgPedal8: P({ osc: [{ wave: "stopPrincipal", gain: 0.85 }, { wave: "stopPrincipal", octave: 1, gain: 0.28 }], chiff: { level: 0.12, time: 0.045, at: 2 }, breath: 0.004, amp: { a: 0.04, d: 0.05, s: 1, r: 0.08 }, send: ORGAN_SEND, hp: 28, level: 0.27, pipe: { case: 0.1, cents: 0.4, phoneOsc: [{ wave: "stopPrincipal", octave: 1, gain: 0.15 }, { wave: "stopPrincipal", octave: 2, gain: 0.35 }] } }),
   orgPedalSoft: P({ osc: [{ wave: "stopGedackt", octave: -1, gain: 0.8 }, { wave: "stopGedackt", gain: 0.55 }, { wave: "sine", octave: 1, gain: 0.16 }], chiff: { level: 0.14, time: 0.04, at: 3 }, breath: 0.004, amp: { a: 0.035, d: 0.05, s: 1, r: 0.08 }, send: ORGAN_SEND, hp: 28, level: 0.27, pipe: { case: 0.1, cents: 0.4, phoneOsc: [{ wave: "sine", octave: 1, gain: 0.15 }, { wave: "stopGedackt", octave: 2, gain: 0.4 }] } }),
   /**
-   * D1134, THE SCHÜBLER CHORALES' REGISTRATION (proposed, on the listening page public/dev/schuebler-organ/; the owner chooses by ear, D1110):
+   * D1134, THE SCHÜBLER CHORALES' REGISTRATION (B on the listening page public/dev/schuebler-organ/, chosen D1142):
    * orgSubbass, the pedal for a line whose notes are already an octave down ("Pedal 16 Fuß": the import moves them, Spec.octaves): Subbass 16'
    * (stopped, at the note) and Octavbass 8' (a principal, the octave above: the bass a phone hears), on a phone the upper ranks as orgPedalSoft's
    * (the same pitches). Not one of PIPE ORGAN's registered patches (registration.ts): the 16′ button never doubles it down to 32'.
