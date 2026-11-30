@@ -1,0 +1,323 @@
+{
+"dir": "stage",
+"d": "D1128",
+"chunks": [
+{
+"line": 1,
+"file": null
+},
+{
+"line": 45,
+"file": "kit.ts",
+"about": "The painter's kit (Kit) and its small helpers."
+},
+{
+"line": 342,
+"file": "draw.ts",
+"about": "Shared drawing helpers: trees, skylines, clouds, sprites, textures, light."
+},
+{
+"line": 503,
+"file": "sprites.ts",
+"about": "The worlds' pixel characters and the textures they stand on."
+},
+{
+"line": 1104,
+"file": "worlds/wtc1f01.ts",
+"about": "The world of wtc1f01."
+},
+{
+"line": 1183,
+"file": "worlds/wtc1f02.ts",
+"about": "The world of wtc1f02."
+},
+{
+"line": 1272,
+"file": "worlds/wtc1f03.ts",
+"about": "The world of wtc1f03."
+},
+{
+"line": 1376,
+"file": "worlds/wtc1f04.ts",
+"about": "The world of wtc1f04."
+},
+{
+"line": 1440,
+"file": "worlds/wtc1f05.ts",
+"about": "The world of wtc1f05."
+},
+{
+"line": 1513,
+"file": "worlds/wtc1f06.ts",
+"about": "The world of wtc1f06."
+},
+{
+"line": 1577,
+"file": "worlds/wtc1f07.ts",
+"about": "The world of wtc1f07."
+},
+{
+"line": 1635,
+"file": "worlds/wtc1f08.ts",
+"about": "The world of wtc1f08."
+},
+{
+"line": 1695,
+"file": "worlds/wtc1f09.ts",
+"about": "The world of wtc1f09."
+},
+{
+"line": 1748,
+"file": "worlds/wtc1f10.ts",
+"about": "The world of wtc1f10."
+},
+{
+"line": 1779,
+"file": "worlds/wtc1f11.ts",
+"about": "The world of wtc1f11."
+},
+{
+"line": 1842,
+"file": "worlds/wtc1f12.ts",
+"about": "The world of wtc1f12."
+},
+{
+"line": 2005,
+"file": "worlds/wtc1f13.ts",
+"about": "The world of wtc1f13."
+},
+{
+"line": 2065,
+"file": "worlds/wtc1f14.ts",
+"about": "The world of wtc1f14."
+},
+{
+"line": 2112,
+"file": "worlds/wtc1f15.ts",
+"about": "The world of wtc1f15."
+},
+{
+"line": 2259,
+"file": "worlds/wtc1f16.ts",
+"about": "The world of wtc1f16."
+},
+{
+"line": 2368,
+"file": "worlds/wtc1f17.ts",
+"about": "The world of wtc1f17."
+},
+{
+"line": 2426,
+"file": "worlds/wtc1f18.ts",
+"about": "The world of wtc1f18."
+},
+{
+"line": 2468,
+"file": "worlds/wtc1f19.ts",
+"about": "The world of wtc1f19."
+},
+{
+"line": 2521,
+"file": "worlds/wtc1f20.ts",
+"about": "The world of wtc1f20."
+},
+{
+"line": 2575,
+"file": "worlds/wtc1f21.ts",
+"about": "The world of wtc1f21."
+},
+{
+"line": 2623,
+"file": "worlds/wtc1f22.ts",
+"about": "The world of wtc1f22."
+},
+{
+"line": 2677,
+"file": "worlds/wtc1f23.ts",
+"about": "The world of wtc1f23."
+},
+{
+"line": 2737,
+"file": "worlds/wtc1f24.ts",
+"about": "The world of wtc1f24."
+},
+{
+"line": 2885,
+"file": "worlds/wtc2f01.ts",
+"about": "The world of wtc2f01."
+},
+{
+"line": 2953,
+"file": "worlds/wtc2f02.ts",
+"about": "The world of wtc2f02."
+},
+{
+"line": 3013,
+"file": "worlds/wtc2f03.ts",
+"about": "The world of wtc2f03."
+},
+{
+"line": 3047,
+"file": "worlds/wtc2f04.ts",
+"about": "The world of wtc2f04."
+},
+{
+"line": 3138,
+"file": "worlds/wtc2f05.ts",
+"about": "The world of wtc2f05."
+},
+{
+"line": 3204,
+"file": "worlds/wtc2f06.ts",
+"about": "The world of wtc2f06."
+},
+{
+"line": 3300,
+"file": "worlds/wtc2f07.ts",
+"about": "The world of wtc2f07."
+},
+{
+"line": 3355,
+"file": "worlds/wtc2f08.ts",
+"about": "The world of wtc2f08."
+},
+{
+"line": 3418,
+"file": "worlds/wtc2f09.ts",
+"about": "The world of wtc2f09."
+},
+{
+"line": 3470,
+"file": "worlds/wtc2f10.ts",
+"about": "The world of wtc2f10."
+},
+{
+"line": 3537,
+"file": "worlds/wtc2f11.ts",
+"about": "The world of wtc2f11."
+},
+{
+"line": 3583,
+"file": "worlds/wtc2f12.ts",
+"about": "The world of wtc2f12."
+},
+{
+"line": 3643,
+"file": "worlds/wtc2f13.ts",
+"about": "The world of wtc2f13."
+},
+{
+"line": 3699,
+"file": "worlds/wtc2f14.ts",
+"about": "The world of wtc2f14."
+},
+{
+"line": 3757,
+"file": "worlds/wtc2f15.ts",
+"about": "The world of wtc2f15."
+},
+{
+"line": 3816,
+"file": "worlds/wtc2f16.ts",
+"about": "The world of wtc2f16."
+},
+{
+"line": 3871,
+"file": "worlds/wtc2f17.ts",
+"about": "The world of wtc2f17."
+},
+{
+"line": 3917,
+"file": "worlds/wtc2f18.ts",
+"about": "The world of wtc2f18."
+},
+{
+"line": 3978,
+"file": "worlds/wtc2f19.ts",
+"about": "The world of wtc2f19."
+},
+{
+"line": 4031,
+"file": "worlds/wtc2f20.ts",
+"about": "The world of wtc2f20."
+},
+{
+"line": 4085,
+"file": "worlds/wtc2f21.ts",
+"about": "The world of wtc2f21."
+},
+{
+"line": 4146,
+"file": "worlds/wtc2f22.ts",
+"about": "The world of wtc2f22."
+},
+{
+"line": 4196,
+"file": "worlds/wtc2f23.ts",
+"about": "The world of wtc2f23."
+},
+{
+"line": 4253,
+"file": "worlds/wtc2f24.ts",
+"about": "The world of wtc2f24."
+},
+{
+"line": 4304,
+"file": null
+},
+{
+"line": 4355,
+"file": "scripts.ts",
+"about": "The worlds' scripts: weather, light and look by piece."
+},
+{
+"line": 4591,
+"file": "figure.ts",
+"about": "Entries' state and the figure drawn for them."
+},
+{
+"line": 4648,
+"file": "constellation.ts",
+"about": "The Art of Fugue's constellation."
+},
+{
+"line": 4729,
+"file": "songbirds.ts",
+"about": "The Inventions' songbirds."
+},
+{
+"line": 4825,
+"file": "gallery.ts",
+"about": "The Duets' gallery."
+},
+{
+"line": 4923,
+"file": "lighthouse.ts",
+"about": "The Chromatic Fantasia's lighthouse."
+},
+{
+"line": 5013,
+"file": "lagoon.ts",
+"about": "The Albinoni fugue's lagoon."
+},
+{
+"line": 5081,
+"file": "scaffold.ts",
+"about": "BWV 906's scaffold."
+},
+{
+"line": 5175,
+"file": "workshop.ts",
+"about": "BWV 998's workshop."
+},
+{
+"line": 5284,
+"file": "night-watch.ts",
+"about": "The Goldberg canons' night watch."
+},
+{
+"line": 5425,
+"file": null
+}
+]
+}

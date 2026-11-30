@@ -246,6 +246,14 @@ export const PATCHES = {
   sidSaw: P({ osc: [{ wave: "saw" }], filter: { freq: 4000, hz: true, q: 0.7 }, amp: { a: 0.002, d: 0.3, s: 0.55, r: 0.04 }, level: 0.5 }),
   sidTri: P({ osc: [{ wave: "triangle", gain: 0.6 }, { wave: "fmBell", gain: 0.6 }], amp: { a: 0.004, d: 0.3, s: 0.75, r: 0.05 }, level: 0.29 }),
   sidBass: P({ osc: [{ wave: "saw" }], pwm: { width: 0.35, depth: 0, rate: 0 }, filter: { freq: 1400, hz: true, q: 3, env: 2.5, envDecay: 0.12 }, hp: 120, amp: { a: 0.002, d: 0.3, s: 0.7, r: 0.04 }, level: 0.45 }),
+  // D1125: SID 64's family timbres for the big choruses' listening page (10+ lines, seated by family in tools/touch/octaves/family-seats.ts;
+  // no other piece uses them): the chip's own waves, a simple tone for each family, so that thirteen to twenty lines stay clear.
+  sidVoice: P({ osc: [{ wave: "triangle", gain: 0.7 }, { wave: "triangle", octave: 1, gain: 0.45 }], amp: { a: 0.04, d: 0.3, s: 0.85, r: 0.09 }, vib: { depth: 8, rate: 5.4, delay: 0.4 }, level: 0.52 }),
+  sidString: P({ osc: [{ wave: "saw" }], pwm: { width: 0.3, depth: 0.08, rate: 0.9 }, filter: { freq: 4200, hz: true, q: 0.7 }, amp: { a: 0.02, d: 0.3, s: 0.8, r: 0.06 }, vib: { depth: 8, rate: 5.2, delay: 0.4 }, level: 0.414 }),
+  sidWind: P({ osc: [{ wave: "square" }], filter: { freq: 1900, hz: true, q: 0.6 }, amp: { a: 0.025, d: 0.2, s: 0.85, r: 0.06 }, vib: { depth: 7, rate: 5, delay: 0.4 }, level: 0.162 }),
+  sidBrass: P({ osc: [{ wave: "saw" }], pwm: { width: 0.2, depth: 0.04, rate: 1.6 }, filter: { freq: 3.2, q: 1.2, env: 2.2, envDecay: 0.08 }, amp: { a: 0.006, d: 0.2, s: 0.85, r: 0.04 }, scoop: { cents: 30, time: 0.03 }, level: 0.4 }),
+  sidTimp: P({ osc: [{ wave: "triangle" }, { wave: "saw", octave: 1, gain: 0.3 }], filter: { freq: 14, q: 0.7, env: 3, envDecay: 0.06 }, amp: { a: 0.002, d: 0.5, s: 0, r: 0.06 }, scoop: { cents: 300, time: 0.04 }, level: 0.57 }),
+  sidFloor: P({ osc: [{ wave: "saw" }], pwm: { width: 0.4, depth: 0.08, rate: 0.6 }, filter: { freq: 2000, hz: true, q: 1.2, env: 1.5, envDecay: 0.1 }, hp: 80, amp: { a: 0.004, d: 0.3, s: 0.8, r: 0.04 }, level: 0.59 }),
   // PIPE ORGAN (D302: CHAMBER ORGAN remade; the owner: "real bad too, flat and dull. Why would anyone
   // choose it?!"): an organ registered as an organist registers a trio or a fugue's lines apart, each
   // voice its own registration, in a church. The plenum (Principal 8', Octave 4', Superoctave 2' and a
@@ -312,14 +320,14 @@ export const PATCHES = {
   orgPedal8: P({ osc: [{ wave: "stopPrincipal", gain: 0.85 }, { wave: "stopPrincipal", octave: 1, gain: 0.28 }], chiff: { level: 0.12, time: 0.045, at: 2 }, breath: 0.004, amp: { a: 0.04, d: 0.05, s: 1, r: 0.08 }, send: ORGAN_SEND, hp: 28, level: 0.27, pipe: { case: 0.1, cents: 0.4, phoneOsc: [{ wave: "stopPrincipal", octave: 1, gain: 0.15 }, { wave: "stopPrincipal", octave: 2, gain: 0.35 }] } }),
   orgPedalSoft: P({ osc: [{ wave: "stopGedackt", octave: -1, gain: 0.8 }, { wave: "stopGedackt", gain: 0.55 }, { wave: "sine", octave: 1, gain: 0.16 }], chiff: { level: 0.14, time: 0.04, at: 3 }, breath: 0.004, amp: { a: 0.035, d: 0.05, s: 1, r: 0.08 }, send: ORGAN_SEND, hp: 28, level: 0.27, pipe: { case: 0.1, cents: 0.4, phoneOsc: [{ wave: "sine", octave: 1, gain: 0.15 }, { wave: "stopGedackt", octave: 2, gain: 0.4 }] } }),
   /**
-   * D1124, THE SCHÜBLER CHORALES' REGISTRATION (proposed, on the listening page public/dev/schuebler-organ/; the owner chooses by ear, D1110):
+   * D1129, THE SCHÜBLER CHORALES' REGISTRATION (proposed, on the listening page public/dev/schuebler-organ/; the owner chooses by ear, D1110):
    * orgSubbass, the pedal for a line whose notes are already an octave down ("Pedal 16 Fuß": the import moves them, Spec.octaves): Subbass 16'
    * (stopped, at the note) and Octavbass 8' (a principal, the octave above: the bass a phone hears), on a phone the upper ranks as orgPedalSoft's
    * (the same pitches). Not one of PIPE ORGAN's registered patches (registration.ts): the 16′ button never doubles it down to 32'.
    */
   orgSubbass: P({ osc: [{ wave: "stopGedackt", gain: 0.8 }, { wave: "stopPrincipal", octave: 1, gain: 0.42 }, { wave: "sine", octave: 2, gain: 0.1 }], chiff: { level: 0.13, time: 0.04, at: 3 }, breath: 0.004, amp: { a: 0.035, d: 0.05, s: 1, r: 0.08 }, send: ORGAN_SEND, hp: 24, level: 0.27, pipe: { case: 0.1, cents: 0.4, phoneOsc: [{ wave: "sine", octave: 2, gain: 0.15 }, { wave: "stopGedackt", octave: 3, gain: 0.4 }] } }),
   /**
-   * D1124: the Cornet (a solo mixture for a cantus firmus, the Sesquialtera's family: Gedackt 8', Flöte 4', Nasard 2 2/3', Blockflöte 2', Terz 1 3/5',
+   * D1129: the Cornet (a solo mixture for a cantus firmus, the Sesquialtera's family: Gedackt 8', Flöte 4', Nasard 2 2/3', Blockflöte 2', Terz 1 3/5',
    * the upper ranks a few cents off, a flute's chiff): the hymn's alternative colour on the listening page.
    */
   orgCornet: P({ osc: [{ wave: "stopGedackt", gain: 0.62 }, { wave: "sine", octave: 1, detune: 0.8, gain: 0.3 }, { wave: "sine", octave: Math.log2(3), detune: -1.5, gain: 0.24 }, { wave: "sine", octave: 2, detune: 1.1, gain: 0.17 }, { wave: "sine", octave: Math.log2(5), detune: -2.2, gain: 0.15 }], chiff: { level: 0.2, time: 0.025, at: 3 }, breath: 0.006, amp: { a: 0.018, d: 0.05, s: 1, r: 0.06 }, send: ORGAN_SEND, level: 0.3, pipe: { case: 0.12, cents: 0.6 } }),
@@ -364,6 +372,15 @@ export const PATCHES = {
   solNasal: P({ osc: [{ wave: "saw" }], pwm: { width: 0.12, depth: 0.07, rate: 0.35, clock: true }, filter: { freq: 7, q: 2, env: 1.8, envDecay: 0.04, poles: 4 }, amp: { a: 0.004, d: 0.2, s: 0.85, r: 0.04 }, vib: { depth: 5, rate: 4.6, delay: 0.5 }, drift: { cents: 3, rate: 0.13 }, level: 0.5 }),
   solBloop: P({ osc: [{ wave: "square" }, { wave: "saw", gain: 0.5 }, { wave: "saw", detune: 7, gain: 0.25 }], filter: { freq: 6, q: 7, env: 4, envDecay: 0.07, poles: 4 }, amp: { a: 0.002, d: 0.3, s: 0.6, r: 0.04 }, drift: { cents: 3, rate: 0.07 }, autopan: { rate: 0.23, depth: 0.1 }, level: 0.2 }),
   solBass: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: 8, gain: 0.35 }, { wave: "square", octave: -1, gain: 0.4 }, { wave: "triangle", octave: 1, gain: 0.12 }], filter: { freq: 1400, hz: true, q: 1.4, env: 5, envDecay: 0.08, poles: 4 }, drive: 0.6, hp: 45, amp: { a: 0.002, d: 0.22, s: 0.45, r: 0.05 }, drift: { cents: 2, rate: 0.05 }, level: 0.336 }),
+  // D1125: SWITCHED-ON's family timbres for the big choruses' listening page (10+ lines, seated by family in tools/touch/octaves/family-seats.ts;
+  // no other piece uses them): simple Carlos-like tones, dry, one for each family: a soft round voice, a reedy string, a hollow flute-like wind,
+  // an edged brass with a quick attack, a short pitched thump, a firm round bass.
+  anaVoice: P({ osc: [{ wave: "triangle", gain: 0.7 }, { wave: "sine", octave: 1, gain: 0.4 }], filter: { freq: 3.2, q: 0.8, env: 0.8, envDecay: 0.2 }, amp: { a: 0.07, d: 0.3, s: 0.85, r: 0.14 }, vib: { depth: 5, rate: 5, delay: 0.45 }, drift: { cents: 3, rate: 0.11 }, level: 0.425 }),
+  anaString: P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "pulse25", gain: 0.4 }], filter: { freq: 3.8, q: 1.6, env: 1.5, envDecay: 0.2, poles: 4 }, amp: { a: 0.05, d: 0.3, s: 0.8, r: 0.1 }, vib: { depth: 4.5, rate: 5.2, delay: 0.5 }, drift: { cents: 3, rate: 0.13 }, level: 0.473 }),
+  anaWind: P({ osc: [{ wave: "square", gain: 0.7 }, { wave: "triangle", octave: 1, gain: 0.15 }], filter: { freq: 2.4, q: 0.7 }, amp: { a: 0.04, d: 0.2, s: 0.85, r: 0.08 }, breath: 0.03, vib: { depth: 4.5, rate: 4.8, delay: 0.5 }, drift: { cents: 3, rate: 0.17 }, level: 0.234 }),
+  anaBrass: P({ osc: [{ wave: "saw", gain: 0.8 }, { wave: "pulse25", gain: 0.3 }], filter: { freq: 2.2, q: 1.8, env: 3.5, envDecay: 0.09, poles: 4 }, drive: 0.4, amp: { a: 0.012, d: 0.2, s: 0.85, r: 0.06 }, scoop: { cents: 30, time: 0.03 }, drift: { cents: 3, rate: 0.09 }, level: 0.302 }),
+  anaTimp: P({ osc: [{ wave: "triangle" }, { wave: "saw", octave: 1, gain: 0.3 }], filter: { freq: 14, q: 0.7, env: 3, envDecay: 0.06 }, amp: { a: 0.002, d: 0.5, s: 0, r: 0.08 }, scoop: { cents: 120, time: 0.05 }, level: 0.57 }),
+  anaBass: P({ osc: [{ wave: "triangle", gain: 0.6 }, { wave: "saw" }, { wave: "pulse50", octave: 1, gain: 0.4 }], filter: { freq: 1800, hz: true, q: 1, env: 3, envDecay: 0.1, poles: 4 }, hp: 50, amp: { a: 0.006, d: 0.3, s: 0.8, r: 0.05 }, drift: { cents: 2, rate: 0.05 }, level: 0.37 }),
   // MODULAR (D297, a niche pick: the fatter 1970s modular and Minimoog sound): two sawtooths a few cents
   // apart in the sustained voices (a thickness that blurs the lines a little: allowed in a niche pick),
   // deeper resonance sweeps, a bouncy filter-envelope bass. Top down: a fat resonant lead, a narrow

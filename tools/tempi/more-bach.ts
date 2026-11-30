@@ -95,6 +95,11 @@ const REFERENCE: Record<string, number> = {
   "bwv816-1": 66, "bwv816-2": 84, "bwv816-3": 60, "bwv816-4": 100, "bwv816-5": 108, "bwv816-6": 56, "bwv816-7": 132,
   // D1101: the Prelude in G minor, BWV 930 (editorial, quarter notes a minute: the print has no tempo word; the file's Presto ♩ = 184 is its typesetter's, too fast for the right hand's leaps).
   "bwv930": 120,
+  // D1116: the Orgelbüchlein, Christmas (editorial, quarter notes a minute, the research's usual tempi: docs/research/ORGELBUECHLEIN.md §3; 610 Bach's Largo, ♩ = 40, the game's floor).
+  "bwv603": 110 /* 𝅗𝅥 = 55 */, "bwv604": 50, "bwv605": 72, "bwv606": 56, "bwv607": 120 /* 𝅗𝅥 = 60 */, "bwv608": 150 /* 𝅗𝅥 = 75 */,
+  // D1117: the Passacaglia and Fugue in C minor (editorial, ♩ = 72: the research's usual range ♩ = 66-80; one tempo for both halves).
+  "bwv582": 72,
+  "bwv609": 60, "bwv610": 40, "bwv611": 60, "bwv612": 100,
   // D1120: the Schübler Chorales (editorial, quarter notes a minute; the print has no tempo words): Wachet auf ♩ = 66 (organists commonly take it about 60-72).
   "bwv645": 66,
   // D1122: Ach bleib bei uns ♩ = 66; Kommst du nun, Jesu (9/8) ♩. = 56 (the file's own MIDI ♩. = 60; organists about 50-60).

@@ -13,3 +13,12 @@
      each sound's mix before and after, on a freshly started dev server; `python3 tools/refactor/wavdiff.py a b`:
      at most 1 unit apart (Chromium's own run-to-run rounding).
    - tsc, `npm run test:full`, `npx vite build`, thumb-reach.
+
+## stage-bg.ts (D1128)
+The worlds were one object literal (`WORLDS`); `node tools/refactor/unfold-table.cjs src/touch/stage-bg.ts WORLDS World` first
+turns each entry into its own top-level `const wtc1f01: World = (k) => {…};` (indent two spaces less, nothing else),
+then split.cjs with spec-stage-bg.json gives one file per world in `src/touch/stage/worlds/`. Proof:
+`PORT=5300 node tools/refactor/stage-hash.cjs` (dev server on 5300) paints every piece's stage at four moments and in
+QUIET, random and clocks seeded, and prints a pixel hash per piece; before and after identical.
+`node tools/refactor/world-compare.cjs <old stage-bg.ts>`: each world's code and comments as before, whitespace aside.
+Tests that read the stages' source use test/stage-src.ts.

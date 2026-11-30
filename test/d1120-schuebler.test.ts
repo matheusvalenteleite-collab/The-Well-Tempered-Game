@@ -119,7 +119,7 @@ test("D1122: the lines: 649 the hymn on top (the band's), the left hand's three 
   assert.deepEqual(f9.voiceNames, ["Right hand (hymn)", "Left hand", "Pedal"]);
   assert.deepEqual(f9.playable, [1]);
   assert.equal(f9.defaultVoice, 1);
-  // D1124: the lines by pitch, the bass last.
+  // D1129: the lines by pitch, the bass last.
   assert.deepEqual(f0.voiceNames, ["Right hand", "Pedal (hymn)", "Left hand"]);
   assert.deepEqual(f0.playable, [0, 2]);
   assert.equal(f0.defaultVoice, 0);
@@ -164,7 +164,7 @@ test("D1123: 646, 647, 648: the lines at their stops' octaves, the hymn never of
   for (const id of ["bwv646", "bwv647", "bwv648"]) assert.equal(PIECE_SOUND[id], "chamberOrgan");
 });
 
-test("D1124: PIPE ORGAN's proposed line-ups for the six (one colour per manual; the pedal at 16 Fuß on orgSubbass, which adds no 16' of its own); the bass last", async () => {
+test("D1129: PIPE ORGAN's proposed line-ups for the six (one colour per manual; the pedal at 16 Fuß on orgSubbass, which adds no 16' of its own); the bass last", async () => {
   const { presetById, PATCHES } = await import("../src/touch/sound.ts");
   const pr = presetById("chamberOrgan");
   for (const id of ["bwv645", "bwv646", "bwv647", "bwv648", "bwv649", "bwv650"]) {

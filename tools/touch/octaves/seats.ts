@@ -26,7 +26,7 @@ import { AUDIT_SOUNDS } from "./audit.ts";
 import { COLLECTIONS } from "../stretch/collections.ts";
 import { TRIO_ID, trioLayout } from "../../../src/touch/trio.ts";
 import { WTC_FUGUES } from "./audit.ts";
-import { familyPatches } from "./family-seats.ts";
+import { familyPatches, familyPlace, FAMILY_PLACES } from "./family-seats.ts";
 
 type Slot = readonly [PatchId, number, number?];
 /**
@@ -286,13 +286,16 @@ export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
   const cands = [...new Set([...Object.values(p.by ?? {}).flatMap((sl) => (sl ?? []).map((x) => x[0])), ...(p.slots ?? [])])].filter((id): id is PatchId => !!id && !!PATCHES[id as PatchId]?.sample);
   const out: Record<string, Record<number, Slot[]>> = {};
   const log: string[] = [];
-  if (!cands.length) return { seats: out, log };
+  // D1125: a synthesized sound with family seats (family-seats.ts) has no recordings to stretch, but its big choruses are still seated.
+  const synthFamilies = !cands.length && !!FAMILY_PLACES[sound];
+  if (!cands.length && !synthFamilies) return { seats: out, log };
   // (The band's bass instruments: an upper voice takes one only where no other serves.)
   const basses = new Set(Object.values(p.by ?? {}).map((sl) => sl?.[sl.length - 1]?.[0]).filter(Boolean));
   for (const f of pieces) {
     const count = f.voices.length;
     if (count < 2) continue;
     const own = OWN_PIECES[sound]?.[f.id]?.[count];
+    if (synthFamilies && !(f.families?.length === count)) continue;
     // D1096: a big chorus (ten lines or more, TouchFugue.families) seats each line on an instrument of its family (family-seats.ts), whatever
     // line-up the sound has for that many voices (SUPER 16-BIT's 13 is the harpsichord concertos'); a hand-made line-up (Preset.pieces) still wins.
     const familial = !own && !!p.slots && f.families?.length === count;
@@ -300,8 +303,16 @@ export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
     if (familial) {
       setPieceLayout(null);
       const lines = f.voices.map((vs, v) => [...vs, ...(f.bandVoices ?? []).filter((x) => x.of === v && !x.as).flatMap((x) => x.notes)].map((n) => n[2]));
-      const ids = familyPatches(sound, f.families!, p.slots!, lines, excess, NEAR_TOL);
+      const ids = familyPatches(sound, f.families!, p.slots!, lines, excess, NEAR_TOL, f.voiceNames);
+      // D1125: a synthesized sound with its own places for the families (family-seats.ts FAMILY_PLACES): their pan and level.
+      const rank: Record<string, number> = {};
+      const total: Record<string, number> = {};
+      for (const fam of f.families!) total[fam] = (total[fam] ?? 0) + 1;
       base = ids.map((id, v) => {
+        const fam = f.families![v];
+        const k = (rank[fam] = (rank[fam] ?? -1) + 1);
+        const place = FAMILY_PLACES[sound] ? familyPlace(sound, fam, k, total[fam]) : null;
+        if (place) return (place.gain !== undefined ? [id, place.pan, place.gain] : [id, place.pan]) as Slot;
         const row = p.by?.[count]?.[v];
         const pan = row ? row[1] : +voicing(v, count).pan.toFixed(4);
         return [id, pan] as Slot;

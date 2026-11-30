@@ -37,7 +37,7 @@ import { parseExpert, placeExpert, type ExpertFugue } from "./expert.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const SRC = `${ROOT}data/sources/`;
 
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "schuebler" | "concerto" | "motet" | "cantata" | "mass";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "schuebler" | "concerto" | "motet" | "cantata" | "mass";
 
 interface Spec {
   /**
@@ -1703,7 +1703,7 @@ const SCHUEBLER: Spec[] = [
     mutopia: 925,
     ly: "Womut.ly",
     mid: "Womut.mid",
-    // D1124: the lines by pitch, the bass last (the phone's bass, chip.ts voicing): the hymn at 4 Fuß sounds above the left hand at 16 Fuß.
+    // D1129: the lines by pitch, the bass last (the phone's bass, chip.ts voicing): the hymn at 4 Fuß sounds above the left hand at 16 Fuß.
     lyVoices: ["staff1", "staff3", "staff2"],
     octaves: { 1: 1, 2: -1 },
     voiceNames: ["Right hand", "Pedal (hymn)", "Left hand"],
@@ -1728,7 +1728,7 @@ const SCHUEBLER: Spec[] = [
     ly: "bwv647.ly",
     mid: "bwv647.mid",
     unfold: true,
-    // D1124: the lines by pitch, the bass last: the hymn at 4 Fuß sounds above the left hand's bass.
+    // D1129: the lines by pitch, the bass last: the hymn at 4 Fuß sounds above the left hand's bass.
     lyVoices: ["right/v2", "right/v1", "pedal/v4", "left/v3"],
     octaves: { 2: 1 },
     voiceNames: ["Right hand, upper", "Right hand, lower", "Pedal (hymn)", "Left hand"],
@@ -1803,7 +1803,7 @@ const SCHUEBLER: Spec[] = [
     mutopia: 726,
     ly: "bwv650.ly",
     mid: "bwv650.mid",
-    // D1124: the lines by pitch, the bass last: the hymn at 4 Fuß sounds above the left hand's bass.
+    // D1129: the lines by pitch, the bass last: the hymn at 4 Fuß sounds above the left hand's bass.
     lyVoices: ["right/v1", "pedal/v5|pedal/v6|pedal/v7|pedal/v8", "left/v2|left/v3|left/v4"],
     octaves: { 1: 1 },
     keepOrnaments: true,
@@ -1819,7 +1819,74 @@ const SCHUEBLER: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...SCHUEBLER];
+/**
+ * D1114-D1116: THE ORGELBÜCHLEIN (BWV 599-644), a MORE BACH section in Bach's order, by church season; the first slice Christmas,
+ * BWV 603-612 (docs/research/ORGELBUECHLEIN.md; build data docs/research/handoff/orgelbuechlein-pieces.json; sources
+ * data/sources/orgelbuechlein/SOURCE.md): Mutopia's LilyPond files (Urs Metzger's from the autograph or Peters; Gérard Gréco's from
+ * the Bach-Gesellschaft). Four voices each, top first; the hymn never offered (D1115: the inner lines and the pedal, a line too
+ * sparse to play left out, as the handoff's `offer_to_player`); the hymn's repeated Stollen played out (605, 610, 612: `unfold`);
+ * 609's pedal an octave up (its "bass_8" clef); 608 a double canon at the octave (soprano with the pedal's tenor, alto with the
+ * left hand's bass), the voices as the file has them. Not fugues (no entries).
+ */
+const OB_BYSA25 = (bwv: string, id: string) => `BWV ${bwv}: GÉRARD GRÉCO, MUTOPIA PROJECT ${id} (AFTER THE BACH-GESELLSCHAFT EDITION) · CC BY-SA 2.5`;
+const OB_METZGER = (bwv: string, id: string, lic: string) => `BWV ${bwv}: URS METZGER, MUTOPIA PROJECT ${id} · ${lic}`;
+const obPiece = (o: Pick<Spec, "number" | "title" | "bwv" | "key" | "lyDir" | "ly" | "lyVoices" | "playable" | "defaultVoice" | "credit"> & Partial<Spec>): Spec => ({
+  id: `bwv${o.bwv}`,
+  collection: "orgel",
+  short: o.title.toUpperCase(),
+  dir: "orgelbuechlein",
+  mutopia: 0,
+  voiceNames: ["Soprano", "Alto", "Tenor", "Bass"],
+  entries: false,
+  keepOrnaments: true,
+  page: "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS&Title=BWV" + o.bwv,
+  ...o,
+});
+const ORGELBUECHLEIN: Spec[] = [
+  obPiece({ number: 5, title: "Puer natus in Bethlehem", bwv: "603", key: "F", lyDir: "mutopia/BWV603/Puer_natus_est", ly: "Puer_natus_est.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], playable: [1, 2], defaultVoice: 2, credit: OB_BYSA25("603", "NO. 725") }),
+  obPiece({ number: 6, title: "Gelobet seist du, Jesu Christ", bwv: "604", key: "C", lyDir: "mutopia/BWV604/bwv604", ly: "bwv604.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 2, credit: OB_METZGER("604", "NO. 772", "PUBLIC DOMAIN") }),
+  obPiece({ number: 7, title: "Der Tag, der ist so freudenreich", bwv: "605", key: "G", lyDir: "mutopia/BWV605/bwv605", ly: "bwv605.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("605", "NO. 773", "PUBLIC DOMAIN") }),
+  obPiece({ number: 8, title: "Vom Himmel hoch, da komm ich her", bwv: "606", key: "D", lyDir: "mutopia/BWV606/bwv606", ly: "bwv606.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("606", "NO. 704", "PUBLIC DOMAIN") }),
+  obPiece({ number: 9, title: "Vom Himmel kam der Engel Schar", bwv: "607", key: "g", lyDir: "mutopia/BWV607/Vom_Himmel_kam_der_Engel_Schaar", ly: "Vom_Himmel_kam_der_Engel_Schaar.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], playable: [2], defaultVoice: 2, credit: OB_BYSA25("607", "NO. 850") }),
+  obPiece({ number: 10, title: "In dulci jubilo", bwv: "608", key: "A", lyDir: "mutopia/BWV608/In_dulci_jubilo", ly: "In_dulci_jubilo.ly", lyVoices: ["dessus:1", "dessus:2", "pedale", "basse"], playable: [1, 3], defaultVoice: 1, credit: OB_BYSA25("608", "NO. 729") }),
+  obPiece({ number: 11, title: "Lobt Gott, ihr Christen allzugleich", bwv: "609", key: "G", lyDir: "mutopia/BWV609/bwv609", ly: "bwv609.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, octaves: { 3: 1 }, credit: OB_METZGER("609", "NO. 705", "PUBLIC DOMAIN") }),
+  obPiece({ number: 12, title: "Jesu, meine Freude", bwv: "610", key: "c", lyDir: "mutopia/BWV610/bwv610", ly: "bwv610.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("610", "NO. 706", "PUBLIC DOMAIN") }),
+  obPiece({ number: 13, title: "Christum wir sollen loben schon", bwv: "611", key: "a", lyDir: "mutopia/BWV611/bwv611", ly: "bwv611.ly", lyVoices: ["right/v2", "right/v1", "left/v5", "pedal"], lyAside: { "right/v3": "right/v2", "right/v4": "right/v1" }, playable: [0, 2, 3], defaultVoice: 0, credit: OB_METZGER("611", "NO. 1081", "CC BY-SA 3.0") }),
+  obPiece({ number: 14, title: "Wir Christenleut", bwv: "612", key: "d", lyDir: "mutopia/BWV612/bwv612", ly: "bwv612.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, unfold: true, credit: OB_METZGER("612", "NO. 1083", "CC BY-SA 3.0") }),
+];
+
+/**
+ * D1117: THE PASSACAGLIA AND FUGUE IN C MINOR, BWV 582, one piece (the owner, 30 Nov 2026), in FANTASIAS AND FUGUES (docs/research/PASSACAGLIA-582.md;
+ * build data docs/research/handoff/bwv582-piece.json; data/sources/bach-582/SOURCE.md): Urs Metzger's Mutopia LilyPond (no. 741, from Peters 8656, public
+ * domain), 292 bars of 3/4 after the upbeat (bar 0): the ground alone, twenty variations, the "Thema fugatum" from bar 169. Four voices: the right hand's
+ * two lines, the tenor (left/v6, with left/v14 where it takes the line in turn; in variation 20, where both sound, v14 is the band's, D363) and the pedal;
+ * the few chord notes in short voices of their own go to their staff's line (the band's where they sound with it). Its entries (data/touch/582-entries.txt):
+ * the ground's 21 statements in the passacaglia as subject 1, wherever the ground is (the pedal, then the soprano, alto and tenor in variations 11-14;
+ * none in variation 15, where it is broken up), and the fugue's as a double fugue (D1117): the subject (subject 1) and the first countersubject (subject 2).
+ */
+const PASSACAGLIA: Spec[] = [
+  {
+    id: "bwv582",
+    collection: "keyboard",
+    number: 8,
+    title: "Passacaglia and Fugue in C minor, BWV 582",
+    short: "PASSACAGLIA AND FUGUE IN C MINOR",
+    bwv: "582",
+    key: "c",
+    dir: "bach-582",
+    mutopia: 741,
+    ly: "bwv582.ly",
+    lyVoices: ["right/v1", "right/v2", "left/v6", "pedal/v15"],
+    lyAside: { "left/v14": "left/v6", "right/v3": "right/v1", "right/v5": "right/v2", "left/v7": "left/v6", "left/v8": "left/v6", "left/v9": "left/v6", "left/v10": "left/v6", "left/v12": "left/v6", "left/v13": "left/v6", "pedal/v16": "pedal/v15", "pedal/v17": "pedal/v15" },
+    voiceNames: ["Soprano", "Alto", "Tenor", "Bass"],
+    entries: true,
+    keepOrnaments: true,
+    defaultVoice: 0,
+    credit: "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM EDITION PETERS 8656 · PUBLIC DOMAIN",
+  },
+];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -2532,6 +2599,9 @@ for (const [id, ex] of MO_TABLE) AOF_TABLE.set(id, ex);
 /** D780: and BWV 906's and 998's (data/touch/906-998-entries.txt, the same grammar and ways). */
 export const F906_998_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/906-998-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
 for (const [id, ex] of F906_998_TABLE) AOF_TABLE.set(id, ex);
+/** D1117: and BWV 582's (data/touch/582-entries.txt: the ground's statements, the fugue's subject and first countersubject). */
+export const BWV582_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/582-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
+for (const [id, ex] of BWV582_TABLE) AOF_TABLE.set(id, ex);
 export function tableEntries(
   id: string,
   piece: { tpq: number; meter: string; bars: { n: number; on: number }[]; length: number; voices: Note[][]; key: string },

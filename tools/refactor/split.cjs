@@ -31,7 +31,7 @@ for (const im of imports) {
 const uses = spec.chunks.map(() => ({ local: new Map(), ext: new Map() }));
 function visit(node, k) {
   if (ts.isIdentifier(node)) {
-    const sym = chk.getSymbolAtLocation(node);
+    const sym = ts.isShorthandPropertyAssignment(node.parent) && node.parent.name === node ? chk.getShorthandAssignmentValueSymbol(node.parent) : chk.getSymbolAtLocation(node);
     if (sym && sym.declarations) for (const d of sym.declarations) {
       if (d.getSourceFile() !== sf) continue;
       const n = node.text;
@@ -87,7 +87,7 @@ for (const s of stmts) { const t = src.slice(prevEnd, s.end); pieces2[chunkOf(s)
 fs.mkdirSync(path.resolve(base, spec.dir), { recursive: true });
 spec.chunks.forEach((c, k) => {
   if (!c.file) return;
-  const abs = path.resolve(base, spec.dir, c.file);
+  const abs = path.resolve(base, spec.dir, c.file); fs.mkdirSync(path.dirname(abs), { recursive: true });
   const head = `/** ${c.about} Moved from ${path.basename(file)} (code audit, Phase 2, ${spec.d}); move only. */\n`;
   fs.writeFileSync(abs, head + importBlock(abs, k) + '\n' + pieces2[k].join('').replace(/^\n+/, '\n') + '\n');
 });

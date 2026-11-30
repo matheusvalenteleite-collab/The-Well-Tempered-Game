@@ -44,7 +44,7 @@ import { joinOf, type OutBow } from "../touch/bow.ts";
 import { Crowd, CROWD_LEAVE, CROWD_LEAVE_PRELUDE, GOOD_TIMING, GOOD_WORTH, PERFORMANCE_WEIGHTS, REVOKED_SPAN_S, STRAY_SPAN_S, STRAY_WORTH, STREAK_STEPS, STREAK_STEP_NOTES, streakFactor, WRONG_WORTH } from "./scoring.ts";
 /** D445: an entry's points, whole (paid by the share of its notes right). */
 const ENTRY_POINTS = 20;
-import { couleFill, couleTiming, exprFamily, GLENN, isKeyboard, joinedByEar, joinedSound, keyboardSlide, LUTE_SLUR, luteSlur, nextStrongBeat, overHoldS, RingList, SLIDE_TRACK_TAU, slideGlideTau, slidePhase, slidePitch, SlideSlur, slurRingS, touchFamily } from "./glenn.ts";
+import { couleFill, couleTiming, exprFamily, GLENN, isKeyboard, joinedByEar, joinedSound, keyboardSlide, nextStrongBeat, overHoldS, RingList, SLIDE_TRACK_TAU, slideGlideTau, slidePhase, slidePitch, SlideSlur, slurRingS, touchFamily } from "./glenn.ts";
 import { between, dragFamily, dragFill, fillNoteMs, glideAt, glideMs, scaleOfKey } from "./drag.ts";
 import type { LabEvent, LadderWhy, LegatoWhy } from "./lab/events.ts";
 import { findRuns, runTrend, type Run } from "./runs.ts";
@@ -96,6 +96,7 @@ import { dbToLevel } from "../touch/practice.ts";
 import { ladderMove, slideWay } from "./ladder-rule.ts";
 import { SLIDE, SLIDE_CUE, SLIDE_IN, slideReach, type SlideMiss } from "./slide-rule.ts";
 import { BOWED_SAMPLES, GLISS, glissMs, slideGesture, slideSoundFor } from "./slide-sound.ts";
+import { HARP_GLISS, harpDue, harpGliss, harpNow, harpPassed, harpSpread } from "./harp-gliss.ts";
 import { fillsFor } from "../touch/jazz-drums.ts";
 import { LATIN_SOUNDS, latinPlan } from "../touch/latin-drums.ts";
 import { reveal } from "./reveal.ts";
@@ -396,6 +397,12 @@ interface Held {
    * they sound; `dead` once the slide was given up (no more of them).
    */
   coule?: { i: number; notes: number[]; at: number[]; next: number; v: ReturnType<typeof voicing>; play: Play; dead?: boolean };
+  /**
+   * D1124, THE HARP'S GLISSANDO (MECH.harpGliss): a slide over a fourth or more under way on the harp: its arrival note (track
+   * index) and the note slid from, the strings it sweeps (MIDI, in travel order), how many have sounded and how many the thumb
+   * has passed, when the last were sounded (the audio clock); the sweep's start and the time by which it is over (the game's clock, timeAt).
+   */
+  harp?: { i: number; from: number; notes: number[]; done: number; reach: number; last: number; t0: number; end: number };
 }
 
 /**
@@ -2792,8 +2799,8 @@ export class ProtoGame {
       }
     }
     // D314: any other held note: a shake along the bar is a free ornament (and, once begun, no slide).
-    if (this.freeShake(h, c, t)) return void (this.slideTrack(h, null), this.couleTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
-    if (MECH.glenn && this.proto.id === "ladder" && this.rows) return void (this.slideTrack(h, gl && c.y), this.couleTrack(h, gl && c.y), this.glennSlide(id, h, c, t, ms, gl));
+    if (this.freeShake(h, c, t)) return void (this.slideTrack(h, null), this.couleTrack(h, null), this.harpTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
+    if (MECH.glenn && this.proto.id === "ladder" && this.rows) return void (this.slideTrack(h, gl && c.y), this.couleTrack(h, gl && c.y), this.harpTrack(h, gl && c.y), this.glennSlide(id, h, c, t, ms, gl));
     if (this.proto.id === "ladder" && this.rows) {
       // D208: a slide plays on only after a deliberate travel: a thumb's contact point wanders as it rolls
       // and lifts, and that wander took the next note from the other thumb. D289: the travel is the
@@ -3177,7 +3184,7 @@ export class ProtoGame {
       if (h.wait?.prep?.read) h.wait.prep.read.tick(ms);
       if (h.slidePend) this.trySlide(id, h, ms);
     }
-    if (MECH.glenn) (this.glennFrames(ms), this.couleFrames());
+    if (MECH.glenn) (this.glennFrames(ms), this.couleFrames(), this.harpFrames());
   }
   /** D353: slides wait for confirmation where a shake is read (LADDER on a phone, the gestures on, not BLUETOOTH MODE). */
   private slideGuarded(): boolean {
@@ -3368,9 +3375,7 @@ export class ProtoGame {
     const sd = h.sounds.length === 1 ? h.sounds[0] : undefined;
     // D438, D501: only where the slide sound is "instruments" (the strings', the voices', the lute's under "auto"; "d486" sounds the gesture at arrival: slideColour).
     if (slideSoundFor(preset().id) !== "instruments") return void (h.bent = undefined);
-    // D426: the lute's slide over a fourth or more a glissando along the string (glenn.ts luteSlur), followed the same way.
-    const lute = keyboardSlide(preset().id) === "slur";
-    if (!sd?.glide || !(touchFamily(preset().id) || lute) || h.note < 0) return void (h.bent = undefined);
+    if (!sd?.glide || !touchFamily(preset().id) || h.note < 0) return void (h.bent = undefined);
     // D1072 (MECH.slideGlide "speed"): a bowed string's note slid from stays in tune while the thumb travels (the glide is the arriving note's).
     if (MECH.slideGlide === "speed" && this.bowedString(h.k)) return void (h.bent = undefined);
     let m = h.midi;
@@ -3381,7 +3386,7 @@ export class ProtoGame {
     // turned on the note (its second leg counted, or a shake read: the pitch back to the note held).
     const shaking = h.free?.note === h.note && (h.free.r.count > 1 || !!h.free.r.kind);
     const going = !!gl && (gl.phase || (h.gStillMs !== undefined && this.evMs() - h.gStillMs >= GLENN.slideConfirmMs));
-    if (gl && going && !shaking && typeof y === "number" && chordOf(notes, notes.indexOf(gl.n)).length === 1 && !(h.slideDir && gl.want !== h.slideDir) && !(lute && !luteSlur(h.midi, gl.n.midi).gliss))
+    if (gl && going && !shaking && typeof y === "number" && chordOf(notes, notes.indexOf(gl.n)).length === 1 && !(h.slideDir && gl.want !== h.slideDir))
       m = slidePitch(h.midi, gl.n.midi, h.ay, gl.target, y, MECH.slideMinPx, GLENN.slideReachRows * this.ladderRow);
     const was = h.bent ?? h.midi;
     if (Math.abs(m - was) < 0.01) return;
@@ -3439,14 +3444,76 @@ export class ProtoGame {
       }
     }
   }
-  /** D426: a letter's alteration (semitones; 0 C … 6 B) at tick `on`: the latest note on it in its bar, in any voice, else the key signature. */
-  private alterAt(on: number, letter: number): number {
+  /**
+   * D1124, THE HARP'S GLISSANDO (MECH.harpGliss; FLUTE & HARP's harp): while the thumb slides toward a note a fourth or more away,
+   * the strings between (harp-gliss.ts harpGliss: one per letter, as the pedals stand at the arrival) sound as the thumb passes
+   * each on its way to where the slide arrives (slideReach: the strings evenly over the first HARP_GLISS.by of it), but none
+   * before its time (harpSound: the sweep spread over the time left before the note is due), spread over the time between frames, each HARP_GLISS.db under the note slid from's level, left to its own decay (never stopped by the strikes after it). Seen going as
+   * the coulé is (in the slide phase, or after D376's confirmation; not while a shake turns on the note). Only the sound: never
+   * judged; the arrival is plucked and judged as before (slideTo). `y` null: a shake took the thumb, no more strings.
+   */
+  private harpTrack(h: Held, y: number | null | undefined) {
+    if (!h.tone || !harpNow(h.tone.v.patch) || h.note < 0) return void (h.harp = undefined);
+    const notes = this.tracks[h.k].notes;
+    const gl = typeof y === "number" && MECH.slides && !h.orn && !h.wait && h.chord.length === 1 ? this.glennLead(h, this.evMs()) : null;
+    const shaking = h.free?.note === h.note && (h.free.r.count > 1 || !!h.free.r.kind);
+    const going = !!gl && (gl.phase || (h.gStillMs !== undefined && this.evMs() - h.gStillMs >= GLENN.slideConfirmMs));
+    if (!gl || !going || shaking || typeof y !== "number" || chordOf(notes, notes.indexOf(gl.n)).length !== 1 || (h.slideDir && gl.want !== h.slideDir)) return;
+    const i = notes.indexOf(gl.n);
+    // Kept while the slide from this note to that one lasts (a string sounded once is not sounded again if the thumb pauses or turns).
+    if (!h.harp || h.harp.i !== i || h.harp.from !== h.note) {
+      const t0 = this.timeAt(this.now);
+      h.harp = { i, from: h.note, notes: harpGliss(notes[h.note], gl.n, (l) => this.alterAt(gl.n.on, l, true)), done: 0, reach: 0, last: this.chip.ctx.currentTime, t0, end: Math.max(t0, Math.min(this.timeAt(gl.n.on), this.timeAt(this.glennOpen(h.k, gl.n))) - HARP_GLISS.leadS) };
+    }
+    if (!h.harp.notes.length) return;
+    // The thumb's way to where the game takes the slide as arrived and plucks the note (slide-rule.ts slideReach), a resting
+    // thumb's wander aside: every string passed before it.
+    const r = this.reachOf(h, y, gl);
+    const dead = MECH.slideMinPx / 2;
+    h.harp.reach = Math.max(h.harp.reach, harpPassed(h.harp.notes.length, (r.travel - dead) / Math.max(1, r.need - dead)));
+    this.harpSound(h);
+  }
+  /** D1124: each frame, a glissando under way kept on as its time comes (harpSound). */
+  private harpFrames() {
+    for (const h of this.held.values()) {
+      const hg = h.harp;
+      if (!hg) continue;
+      if (this.tracks[h.k].notes[hg.i]?.state !== "pending" || h.passive || h.handed || h.note !== hg.from) {
+        h.harp = undefined;
+        continue;
+      }
+      this.harpSound(h);
+    }
+  }
+  /**
+   * D1124: the glissando's strings the thumb has passed, but none before its time (harp-gliss.ts harpDue: the sweep spread from
+   * its start to just before the note is due, so a slow drag sweeps slowly and the sweep ends as the note comes), sounded now,
+   * spread over the time since the last (harpSpread), each HARP_GLISS.db under the note slid from.
+   */
+  private harpSound(h: Held) {
+    const hg = h.harp;
+    if (!hg || !h.tone) return;
+    const passed = Math.min(hg.reach, harpDue(hg.notes.length, hg.t0, hg.end, this.timeAt(this.now)));
+    const now = this.chip.ctx.currentTime;
+    if (passed > hg.done) {
+      const offs = harpSpread(passed - hg.done, now - hg.last);
+      const play: Play = { ...h.tone.play, legato: false, accent: 0, level: (h.tone.play.level ?? 1) * 10 ** (HARP_GLISS.db / 20) };
+      for (let k = 0; k < offs.length; k++) this.touchNote(hg.notes[hg.done + k], now + offs[k], HARP_GLISS.stringS, h.tone.v, play);
+      hg.done = passed;
+    }
+    hg.last = now;
+  }
+  /**
+   * D426: a letter's alteration (semitones; 0 C … 6 B) at tick `on`: the latest note on it in its bar, in any voice, else the key
+   * signature. D1124 (`local`): else the signature of the key at that moment (fugue.ts keyAt: a harp's pedals set for it).
+   */
+  private alterAt(on: number, letter: number, local = false): number {
     const barOn = [...this.f.bars].reverse().find((b) => b.on <= on)?.on ?? 0;
     let best: [number, number] | null = null;
     for (const v of this.f.voices) for (const n of v) if (n[0] >= barOn && n[0] <= on && ((n[3] % 7) + 7) % 7 === letter && (!best || n[0] >= best[0])) best = [n[0], n[2]];
     const nat = [0, 2, 4, 5, 7, 9, 11][letter];
     if (best) return ((((best[1] % 12) + 12) % 12) - nat + 18) % 12 - 6;
-    return keySignature(this.f.key)["CDEFGAB"[letter]] ?? 0;
+    return keySignature(local ? keyAt(this.f, on) : this.f.key)["CDEFGAB"[letter]] ?? 0;
   }
   /** D376: a slide arrived early sounds from here: half the note's PERFECT window before it. */
   private glennOpen(k: number, n: LaneNote): number {
@@ -4123,6 +4190,8 @@ export class ProtoGame {
     const pitches = v.ok || v.wrong === undefined ? chord.map((j) => notes[j].midi) : [v.wrong];
     // D1072: a bowed string's slide under MECH.slideGlide "enter" or "speed": the arriving note's own (below), not the sound going on.
     const strSlide = slide && MECH.glenn && MECH.slideGlide !== "follow" && !piano && h.sounds.length === 1 && pitches.length === 1 && this.bowedString(h.k);
+    // D1124 (MECH.harpGliss): the harp's slide a fresh pluck (after the glissando's strings, harpTrack), never a glide or a grace.
+    const harpSlide = slide && harpNow((sv?.v ?? voiceV).patch) && pitches.length === 1 && !(v.ok && this.ornaments.has(`${this.voiceOf(h.k, i)}:${notes[i].on}`));
     // D213: the subject's effect under the note (the note's own sound below, its last made).
     for (const sd of h.fx ?? []) sd.stop();
     const n1 = notes[i];
@@ -4132,22 +4201,27 @@ export class ProtoGame {
     // on a keyboard the coulé or the Schleifer into the note (dragConnect); else the slide glides on as before.
     // D376 (MECH.glenn): over-legato's notes given way to before the last ring no further (never past the next note but one).
     if (MECH.glenn) this.rings.strike(h.k, this.chip.ctx.currentTime);
-    if (slide && !kbSlide && MECH.dragMeaning === "connect" && pitches.length === 1 && this.dragConnect(h, i, pitches[0], expr, sv?.v ?? voiceV)) {
+    if (harpSlide) {
+      // D1124 (MECH.harpGliss), THE HARP'S SLIDE: the note slid on to plucked afresh (no pitch slide, no slur: a harpist's), the
+      // string slid from left ringing; over a fourth or more the glissando's strings have sounded on the way (harpTrack).
+      const now = this.chip.ctx.currentTime;
+      for (const sd of h.sounds) sd.stop(now + HARP_GLISS.ringS);
+      for (const [, o] of this.held) {
+        if (o === h || o.k !== h.k) continue;
+        o.passive = true;
+        for (const sd of o.sounds) sd.stop(now + HARP_GLISS.ringS);
+        o.sounds = [];
+      }
+      const play: Play = { ...expr, legato: true };
+      h.sounds = [this.touchNote(pitches[0], now, HOLD_MAX, sv?.v ?? voiceV, play)];
+      h.tone = { v: sv?.v ?? voiceV, play };
+      this.tap?.({ kind: "drag", tick: this.now, track: h.k, i, side: h.side, from: h.midi, to: pitches[0], how: h.harp?.done ? "gliss" : "pluck", ...(h.harp?.done ? { fill: h.harp.notes.slice(0, h.harp.done) } : {}), dragMs: h.dragMs ?? 0 });
+      h.harp = undefined;
+    } else if (slide && !kbSlide && MECH.dragMeaning === "connect" && pitches.length === 1 && this.dragConnect(h, i, pitches[0], expr, sv?.v ?? voiceV)) {
       /* sounded */
     } else if (((slide && slideSoundFor(pid) === "d486") || (!slide && h.slideInFrom !== undefined)) && MECH.glenn && !piano && v.ok && pitches.length === 1 && this.slideColour(h, i, pitches[0], expr, sv?.v ?? voiceV, !slide)) {
       /* D486: the slide's own gesture, by instrument (slide-sound.ts; D501: where the slide sound is "d486"). D488's slide-in from
          silence has no counterpart in the instruments session's sounds: its gesture in both modes. */
-    } else if (kbSlide && slideSoundFor(pid) === "instruments" && keyboardSlide(pid) === "slur" && h.sounds.length === 1 && pitches.length === 1 && h.sounds[0].glide && !(v.ok && this.ornaments.has(`${this.voiceOf(h.k, i)}:${notes[i].on}`))) {
-      // D426, THE LUTE'S LEFT-HAND SLUR (D438, D501: where the slide sound is "instruments", the lute's own under "auto"): no new pluck; the sounding course goes on at the new pitch (the recording
-      // retuned: a hammer of about 10 ms), about 3 dB under; over a fourth or more the pitch has followed the
-      // thumb along the string (slideTrack's glissando) and lands on the note now (glenn.ts luteSlur).
-      const ls = luteSlur(h.midi, pitches[0]);
-      const sd = h.sounds[0];
-      sd.glide?.(pitches[0], h.bent !== undefined ? SLIDE_TRACK_TAU : ls.tau);
-      sd.dyn?.(ls.level);
-      h.bent = undefined;
-      h.tone = { v: sv?.v ?? voiceV, play: { ...expr, legato: true } };
-      this.tap?.({ kind: "drag", tick: this.now, track: h.k, i, side: h.side, from: h.midi, to: pitches[0], how: ls.gliss ? "gliss" : "slur", ms: LUTE_SLUR.hammerS * 1000, dragMs: h.dragMs ?? 0 });
     } else if (slide && !piano && !kbSlide && h.sounds.length === 1 && pitches.length === 1 && !strSlide) {
       // D376 (MECH.glenn): the glide timed by the slide (a quarter of its time, 10–90 ms). D424: on strings,
       // voices and synths the portamento has followed the thumb (slideTrack): it lands on the note now (a
@@ -4189,6 +4263,12 @@ export class ProtoGame {
         }
         // D376 (MECH.glenn): over-legato: on harpsichord, lute and piano the note given way to rings until its
         // thumb lifts (at least the old join, or inside a slide's slur its ring; at most the cap).
+        // D1124 (MECH.harpGliss): a join on the harp a fresh pluck, the string given way to left ringing (a harp's strings ring on).
+        if (harpNow((sv?.v ?? voiceV).patch)) {
+          for (const sd of o.sounds) sd.stop(this.chip.ctx.currentTime + HARP_GLISS.ringS);
+          o.sounds = [];
+          continue;
+        }
         if (MECH.glenn) {
           const now = this.chip.ctx.currentTime;
           const cap = overHoldS(pid);
