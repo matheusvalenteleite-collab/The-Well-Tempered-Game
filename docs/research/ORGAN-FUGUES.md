@@ -4,6 +4,17 @@ Research only, written 28-30 November 2026 by the second account's session (bran
 built, no game code changed, no decision number taken. Method and layout follow `docs/research/ORGAN-TRIO-SONATAS.md`. BWV 552
 is left to the Clavier-Übung III session. Files and checks: `data/sources/organ-fugues/SOURCE.md`.
 
+## The owner's rulings (30 November 2026)
+
+- **The five:** BWV 578, 542, 537, 543 (prelude and fugue) and 544, as suggested in section 5.
+- **Both sounds to hear first:** organ and a brass band, on a listening page, before either becomes the default.
+- **Historically accurate organ performance** to guide the sound: section 7 (what Bach's organs and playing were like, and what
+  that means for the game's organ and brass).
+- **IMSLP files:** the owner downloads them by hand and puts them in Google Drive; the precise links are in section 8.
+
+Open still: questions 3-6 of section 6 (the 543 prelude's line, the fugues without sources, the pedal as a player's part, the
+section's name).
+
 ## Summary
 
 1. **The fugues suit the game well: four real voices (one has five layers), the pedal one of them**, entering one at a time,
@@ -123,15 +134,92 @@ Musical Offering's, and a sound choice with a listening page.
 
 ## 6. Questions for the owner
 
-1. Organ sound, a brass or wind band, or both to hear first?
-2. Start with the five above, or with 578 alone as a test?
+1. ~~Sound~~: both, organ and brass, to hear first (ruled 30 Nov; section 7).
+2. ~~Slice~~: the five (ruled 30 Nov).
 3. BWV 543's prelude: worth the work of a "single line" part, or the fugue only for now?
 4. The fugues without free sources (532, 538, 547, 548 are the famous ones): download IMSLP files by hand (a few clicks each, some
    are arrangements or NonCommercial), or leave them for now?
 5. Is the pedal offered as a player's part where it is lively (541, 542, 543, 549), and left to the band where it is plain?
 6. MORE BACH section name: ORGAN FUGUES, or other?
 
+## 7. The historical organ, for the sound choice (researched 30 November 2026)
+
+What Bach's organs sounded like and how he played them, against what the game's PIPE ORGAN does now (`src/touch/registration.ts`,
+`instrument-tuning.ts`; D322, D327, D349, D357). Sources: Forkel's biography (1802; Terry's translation, 1920, archive.org
+`johannsebastianb00forkuoft`), Spitta's *Bach* (English, 1884-99, vol. 1, archive.org `johannsebastianb01spituoft`, which prints
+Bach's own organ plans), Haynes, *A History of Performing Pitch* (2002; its chapters "Germany 1700-1730: Cammerton, Chorton,
+Cornet-ton" and "Sebastian Bach and Pitch", DOI 10.5040/9798216407690.ch-006; **the chapter's text not read here**), and Boren 2021
+on the Thomaskirche's acoustics (already used by D349). Wikipedia, Bach Digital and the scholarly search sites blocked or
+rate-limited this session; points marked *(lit.)* are general organ scholarship, **not verified against a text**.
+
+| | Bach's practice | the game's PIPE ORGAN now | for the listening page |
+|---|---|---|---|
+| **Registration of a fugue** | Full organ. Forkel: after improvising on solo stops, "last came a Fugue, with full Organ". BWV 544 is headed *pro Organo pleno* (in the Peters text Mutopia follows). The *plenum* = the principal chorus (16', 8', 4', 2', quint) crowned by mixtures *(lit.)*. One registration for the whole fugue: these organs had no swell box *(lit.)*. | default PRINCIPAL (Principal 8' + Octave 4'): lighter than a plenum. Its MIXTURE stop (VCSL's recorded Principal-to-Mixture chorus) is the plenum. | **the historical clip on MIXTURE**, unchanged from the first bar to the last; PRINCIPAL as now for comparison. For 578 a lighter chorus is also usual today *(lit.)*: hear both. |
+| **The pedal** | Weight and a reed. Bach's plan for Mühlhausen (1708, printed by Spitta): a 32-foot wood Untersatz, "which gives to the whole organ the greatest weight", and the Posaune (pedal trombone) rebuilt "by which means a much greater gravity of tone can be got". His Arnstadt organ (1703) had a pedal Posaune too. Forkel: Bach tested a new organ by drawing every stop, "to find out whether the instrument had good lungs". | Subbass 16', Octavbass 8', Choralbass 4' (flue pipes only); under MIXTURE, VCSL's recorded pedal. | the pedal of the plenum **with a 16' reed** (the game has a Trompete; a Posaune 16' would be new, or the Trompete an octave down: to test by ear). Balance by the bass-phone check (D1046): the pedal audible, never louder than the rule allows. |
+| **Pitch** | Church organs stood at **Chorton**, higher than chamber pitch; in Leipzig about a semitone above today's A = 440, i.e. near A = 465 *(Haynes's subject; the figure from general knowledge)*. Bach's cantatas were written out a tone apart for organ and for strings because of it *(lit.)*. | A = 415 ("baroque pitch", Kammerton): about **a whole tone lower** than Bach's Leipzig organs. D327's own note says "Chorton for the organ". | **clip at A = 465 against A = 415.** The music sounds a tone higher and brighter at 465. A pitch change for the organ is a sound change: the owner decides by ear. |
+| **Temperament** | A circulating well temperament, not meantone: these fugues need every key. Example from our files: 544's subject begins B-A♯-B and its answer F♯-E♯-F♯; a meantone organ has no in-tune A♯ or E♯. Bach is reported (Kirnberger, via Marpurg) to have tuned all major thirds a little sharp *(lit.)*; Silbermann's organs, which Bach played, used a milder, meantone-like tuning that the two reportedly disagreed about *(lit.)*. | Werckmeister III (1691) at 415. | **keep Werckmeister III.** It is a defensible choice, and no change is needed. (Neidhardt's temperaments, used in Leipzig's circle, are an alternative: not needed for a first test.) |
+| **Touch** | Notes distinct, "neither too long nor too short" (Forkel on Bach's touch; the same applies to the organ, he says, with a different style). The modern unbroken legato is a 19th-century ideal *(lit.)*. A pipe speaks with a short noise at its start (the "chiff") *(lit.)*. | D302's "legato and detached" (every sound); D349 gives each joined note its own pipe attack. | the band's voices slightly detached at the historical clip. The owner's rule is untouched: the **player's** legato is still the thumb-to-thumb pass (CLAUDE.md); this concerns only how the band's notes end. |
+| **Room** | The Thomaskirche, occupied, about 2.3 s of reverberation (Boren 2021). Arnstadt and Mühlhausen were smaller churches *(lit.)*. | CHURCH, 2.6 s (1.7 s on a phone). | as now. |
+| **Wind** | Wedge bellows worked by hand: the wind (and so the pitch) gives slightly under full chords *(lit.)*. | steady wind. | optional and subtle; it would change pitch, never loudness (the loudness rule, D508). Not for the first page. |
+| **Tempo** | None marked in these five. | editorial (as for the trio sonatas). | moderate editorial tempi; the same in every clip so only the sound differs. |
+
+**The brass band, historically.** Organ fugues on brass are a 20th-century arrangement tradition (the PDMX arrangements of 542
+and 578 for brass, clarinets and saxophones show how common it is). Bach's own brass were Leipzig's town musicians: the trumpet,
+and **the cornett with alto, tenor and bass trombones**, the consort that doubled the chorale voices in his cantatas and played
+from the church towers *(lit.)*. Such brass played with the organ, at Chorton *(lit.)*. The game has:
+- **BACH BRASS**: University of Iowa recordings of a modern trumpet, horn, tenor and bass trombone (D502, D579, D613), A = 415,
+  Vallotti. The pedal line (MIDI 36-62 in our files) lies within the bass trombone's recordings (from B♭1).
+- **Synthesized cornett and sackbut patches** (`sound.ts` `cornetto`, `sackbut`; no recordings). A recorded cornett was not
+  looked for here. The cornett's usual compass stops near A5; 578's top line reaches C6, so a few notes would sit above it.
+
+**Suggested listening page** (for whoever builds it; nothing built here). The same excerpts in every clip: 578, bars 1-22 (all
+four entries, the pedal's last), and 544, bars 1-12 (its A♯s, a test of the tuning). Clips:
+1. PIPE ORGAN as now (PRINCIPAL, Werckmeister III, A = 415, CHURCH).
+2. The historical organ: MIXTURE plenum with a reed in the pedal, Werckmeister III, **A = 465**, the band slightly detached, CHURCH.
+3. As 2, but at A = 415 (so the owner hears the pitch alone).
+4. BACH BRASS as now (A = 415).
+5. A town-musicians' consort: cornett and three trombones (the game's synthesized cornett until a recording is found), at A = 465
+   with the organ's tuning.
+
+The owner picks the organ clip and the brass clip; nothing ships before (CLAUDE.md: no sound change without listening).
+
+## 8. Files for the owner to download (IMSLP), for Google Drive
+
+Each link opens the IMSLP file page; its download button leads through IMSLP's "verify you are human" step. Every file was
+checked to exist (IMSLP's API, 30 Nov). Suggested Drive folder: **WTC sources / organ-fugues**, keeping the file names as they are.
+
+**Needed: the Bach-Gesellschaft print (1867-91, public domain)**, to read the ornament signs and settle the few notes where our
+files disagree (as for the WTC fugues, D206):
+
+| for | file page | what |
+|---|---|---|
+| BWV 537 | https://imslp.org/wiki/File:BWV0537.pdf | BG vol. 15, pp. 128-135 |
+| BWV 542 | https://imslp.org/wiki/File:BWV0542.pdf | BG vol. 15, pp. 177-186 |
+| BWV 543 | https://imslp.org/wiki/File:PMLP111731-BWV_543_last_page.pdf | BG vol. 15, pp. 189-198, **its last page missing** |
+| BWV 544 | https://imslp.org/wiki/File:BWV0544.pdf | BG vol. 15, pp. 199-211 |
+| BWV 578 | https://imslp.org/wiki/File:Bach_-_BGA_-_BWV_578.pdf | BG vol. 38, pp. 116-120 |
+
+**For 543's missing last page** (a private check only: a modern edition, the Neue Bach-Ausgabe, 1972; IMSLP marks it public
+domain, which may not hold in Europe, so never a source for the game, D366):
+https://imslp.org/wiki/File:PMLP111731-Bach-orgelwerke05_praeludium-et-fuga-A-minor_BWV543_pp186-197.pdf
+
+**Useful: two typeset editions that may hold machine-readable notes** (a second witness where we have only one file):
+
+| for | file page | by, licence |
+|---|---|---|
+| BWV 544 | https://imslp.org/wiki/File:PMLP111732-bach_prelfug544_typeset.zip | Jean-Pierre Coulon, 2019, CC BY-SA 4.0 (the only second witness for 544; probably LilyPond, **not verified**) |
+| BWV 543 | https://imslp.org/wiki/File:PMLP111731-bach_bwv543.zip | "Kapurai" after the BG, 2015, CC BY 4.0 (a third witness) |
+
+Work pages, for anything else: https://imslp.org/wiki/Prelude_and_Fugue_in_A_minor,_BWV_543_(Bach,_Johann_Sebastian) and the
+same pattern for the others (e.g. `Fugue_in_G_minor,_BWV_578_(Bach,_Johann_Sebastian)`,
+`Fantasia_and_Fugue_in_G_minor,_BWV_542_(Bach,_Johann_Sebastian)`).
+
+Nothing else is needed for the five: 578, 542 and 537 already have clean free files, checked against second witnesses.
+
 ## Not verified (nothing above rests on it)
 
 Authorship beyond IMSLP's two flags (577, 539's arrangement); voices and lengths of the works without sources (marked *lit.*);
 whether 541's and 533's lower MIDI agreement (80-86%) hides errors in the scores; every entry list against the print; durations.
+For section 7: Haynes's pitch figures (the chapter not read), the Kirnberger report on Bach's tuning, Silbermann's temperament,
+the plenum's usual make-up and reeds, the town musicians' brass at Chorton: general scholarship, to be confirmed from the texts
+if a decision rests on them.
