@@ -3,6 +3,14 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Re-measure every band with its bus compressor out (30 November 2026; not started)
+
+D1101: the solo measure (D645's tool, the inner-voice audit) sends each voice alone through the band's bus compressor,
+which squeezes it as it never is in the band; the true balance is the voices alone with the bus compressor out. On ABBEY
+ROAD that showed Goldberg 4's Hammond over-raised (withdrawn) and the bass 6.6/6.1 LU under (past D645's 6). To do:
+every sound with a compressor on its bus (ABBEY ROAD, PSYCH/KRAUTROCK and the others in band-fx.ts BAND_CHAINS), every
+voice alone, compressor out; then the bass (D645) and the inner voices against the harpsichord again, and refits.
+
 ## Inner voices on a phone: alto and tenor measured (29-30 November 2026; done: D1097-D1099, see docs/audits/inner-voices/AFTER.md)
 
 A player: "for one ensemble, the tenor line was not loud enough". Every piece with 3-6 voices (146, the chorales not) on its
