@@ -69,3 +69,9 @@ print** (Zella, c. 1748; Staatsbibliothek Berlin scan, RISM B 464), the Bach-Ges
 (Durand 1920), Riemenschneider (Ditson 1942), NBA IV/1 (Löhlein, 1983), Dupré; Pierre Gouin's typeset urtext PDFs of 645, 647,
 649, 650 (CC BY-SA 4.0); for the cantatas only PDFs (BGA scans; typeset editions mostly CC BY-NC). CPDL could not be reached
 from this session (the network refused it).
+
+## Import plan
+
+`import-plan.json`: for each piece the file, the fixes, which reader voices make which line, each line's octave (from
+Bach's stop marks), its organ colour group, whether it may be the player's part, repeats and the dal-segno returns (exact
+quarters), ornaments, credit, and the links to the game's chorales and to the cantatas. Written for the building session.
