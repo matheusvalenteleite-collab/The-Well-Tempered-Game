@@ -34,6 +34,15 @@ export function pieceWord(f: Pick<TouchFugue, "id" | "kind" | "collection" | "sh
       return "SINFONIA";
     case "motet":
       return /fugue/i.test(f.title) ? "FUGA" : "MOTETTE";
+    case "keyboard":
+      // D1117: the Passacaglia and Fugue opens with its passacaglia.
+      return f.id === "bwv582" ? "PASSACAGLIA" : "FUGA";
+    case "orgel":
+      // D1114: the Orgelbüchlein's chorale preludes (Bach's own heading in the autograph names each by its hymn).
+      return "CHORAL";
+    case "schuebler":
+      // D1120: the Schübler Chorales (Bach's print: "Sechs Choräle von verschiedener Art").
+      return "CHORAL";
     case "little":
       // D1101: LITTLE PRELUDES.
       return "PRAELUDIUM";

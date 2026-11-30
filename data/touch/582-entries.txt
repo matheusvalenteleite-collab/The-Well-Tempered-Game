@@ -1,0 +1,51 @@
+# BWV 582, THE PASSACAGLIA AND FUGUE IN C MINOR (D1117): the table its entries are built from (tools/touch/more-bach.ts places it with
+# tools/touch/expert.ts placeExpert, as the other tables). Subject 1 is the ground (C | G Eb | F G | Ab F | G D | Eb B | C F | G | C, an upbeat
+# and eight bars of 3/4): its 21 statements in the passacaglia, wherever the ground is (the pedal; the soprano in variations 11 and 12, the
+# alto in 13, the tenor in 14; none in variation 15, where it is broken up). The fugue ("Thema fugatum", bar 169 on) is a DOUBLE FUGUE (the
+# owner's ruling): its subject is the ground's first half from its second note (G Eb F G Ab F G: "at n=7", the seven notes from the bar's first beat), subject 2 the first countersubject, entering half a
+# beat after it; the second countersubject is not marked. The fugue's lines are the research's (docs/research/handoff/bwv582-fugue-entries.txt,
+# read off the notes; not checked against a published analysis). Bars as the whole piece numbers them (the upbeat is bar 0).
+
+== bwv582 | Mutopia741 multi
+0 B len=24   # the ground alone (theme 1 read here)
+8+2 B   # variation 1
+16+2 B   # variation 2
+24+2 B   # variation 3
+32+2 B   # variation 4
+40+2 B   # variation 5
+48+2 B   # variation 6
+56+2 B   # variation 7
+64+2 B   # variation 8
+72+2 B   # variation 9
+80+2 B   # variation 10
+88+2 S   # variation 11
+96+2 S   # variation 12
+104+2 A   # variation 13
+112+2 T   # variation 14
+128+2 B   # variation 16
+136+2 B   # variation 17
+144+2 B   # variation 18
+152+2 B   # variation 19
+160+2 B   # variation 20
+169+0 A at n=7
+169+0.5 T t2 len=11.5
+174+0 S ans at n=7
+174+0.5 A t2
+181+0 B at n=7
+181+0.5 S t2
+186+0 T ans at n=7
+186+0.5 B t2
+192+0 A at n=7
+192+0.5 T t2
+198+0 T at n=7
+209+0 A at n=7
+221+0 B ans at n=7
+221+0.5 A t2
+234+0 T at n=7
+234+0.5 B t2
+246+0 S ans at n=7
+246+0.5 T t2
+256+0 B at n=7
+256+0.5 A t2
+272+0 S at n=7
+272+0.5 A t2

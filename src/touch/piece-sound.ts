@@ -373,6 +373,19 @@ function moreBachSounds(): Record<string, string> {
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv816-${n}`, "harpsichordSampled"])),
     // D1101: the Prelude in G minor, BWV 930, on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
     "bwv930": "harpsichordSampled",
+    // D1118: the Orgelbüchlein's Christmas preludes on PIPE ORGAN, its default registration (as the chorales: no new voicing). The line-by-line colours (one a line, Bach's marks) wait for the owner's listening page.
+    ...Object.fromEntries(["603", "604", "605", "606", "607", "608", "609", "610", "611", "612"].map((n) => [`bwv${n}`, "chamberOrgan"])),
+    // D1117, D1118: the Passacaglia and Fugue on PIPE ORGAN, its default registration until the owner has heard the plenum (the listening page).
+    "bwv582": "chamberOrgan",
+    // D1120: the Schübler Chorales on the PIPE ORGAN (organ works; the registration, one colour per manual, D1110, chosen by the owner by ear on the listening page).
+    "bwv645": "chamberOrgan",
+    // D1122: and 649, 650.
+    "bwv649": "chamberOrgan",
+    "bwv650": "chamberOrgan",
+    // D1123: and 646, 647, 648.
+    "bwv646": "chamberOrgan",
+    "bwv647": "chamberOrgan",
+    "bwv648": "chamberOrgan",
     "bwv1043-2": "super16",
     "bwv228-2": "soloVoices",
     // D1088: Kyrie II on SOLO VOICES with the doubling instruments (BAROQUE BAND, 6 dB under the voices) on their own seats (sound.ts, 13 seats).

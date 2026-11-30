@@ -1,0 +1,209 @@
+[
+ {
+  "name": "bwv604-A",
+  "piece": "bwv604",
+  "fromBar": 1,
+  "toBar": 6,
+  "voice": 2,
+  "lineup": null
+ },
+ {
+  "name": "bwv604-B",
+  "piece": "bwv604",
+  "fromBar": 1,
+  "toBar": 6,
+  "voice": 2,
+  "lineup": [
+   [
+    "orgTrompete",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgPedalSoft",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "bwv604-C",
+  "piece": "bwv604",
+  "fromBar": 1,
+  "toBar": 6,
+  "voice": 2,
+  "lineup": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgPedalSoft",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "bwv610-A",
+  "piece": "bwv610",
+  "fromBar": 1,
+  "toBar": 4,
+  "voice": 1,
+  "lineup": null
+ },
+ {
+  "name": "bwv610-B",
+  "piece": "bwv610",
+  "fromBar": 1,
+  "toBar": 4,
+  "voice": 1,
+  "lineup": [
+   [
+    "orgTrompete",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgPedalSoft",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "bwv610-C",
+  "piece": "bwv610",
+  "fromBar": 1,
+  "toBar": 4,
+  "voice": 1,
+  "lineup": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgPedalSoft",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "bwv606-A",
+  "piece": "bwv606",
+  "fromBar": 1,
+  "toBar": 6,
+  "voice": 1,
+  "lineup": null
+ },
+ {
+  "name": "bwv606-C",
+  "piece": "bwv606",
+  "fromBar": 1,
+  "toBar": 6,
+  "voice": 1,
+  "lineup": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgPedalSoft",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "bwv608-A",
+  "piece": "bwv608",
+  "fromBar": 1,
+  "toBar": 12,
+  "voice": 1,
+  "lineup": null
+ },
+ {
+  "name": "bwv608-B",
+  "piece": "bwv608",
+  "fromBar": 1,
+  "toBar": 12,
+  "voice": 1,
+  "lineup": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPedal8",
+    0.02
+   ],
+   [
+    "orgPrincipal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "bwv608-C",
+  "piece": "bwv608",
+  "fromBar": 1,
+  "toBar": 12,
+  "voice": 1,
+  "lineup": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgPedal8",
+    0.02
+   ],
+   [
+    "orgFlute",
+    0
+   ]
+  ]
+ }
+]

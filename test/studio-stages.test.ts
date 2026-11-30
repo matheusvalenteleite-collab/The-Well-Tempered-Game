@@ -5,6 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { stageSource, worldSource } from "./stage-src.ts";
 import { STAGE_IDS, hasStage, paintStage } from "../src/touch/stage-bg.ts";
 import { fugueById } from "../src/touch/fugue.ts";
 
@@ -35,7 +36,7 @@ test("all 48 fugues have a world of their own, and only they; the Art of Fugue i
   for (let v = 0; v <= 30; v++) assert.ok(hasStage(`bwv988-${String(v).padStart(2, "0")}`), `bwv988 ${v}`);
   // D980: a prelude in its fugue's world (above); nothing for no piece.
   assert.ok(hasStage("wtc1p01") && !hasStage(undefined));
-  const s = src("src/touch/stage-bg.ts");
+  const s = stageSource();
   assert.ok(!/^  "bwv1080-/m.test(s), "no per-piece Art of Fugue world or script");
   assert.match(s, /test: \(id\) => id\.startsWith\("bwv1080-"\), world: constellation/);
   assert.match(s, /test: \(id\) => INV_ID\.test\(id\), world: songbirds/);
@@ -80,7 +81,7 @@ test("each world draws at the opening, the middle and the close, in FULL and QUI
 });
 
 test("the veil keeps the music readable (heavier in QUIET and over daylight); drawing only, never judged", () => {
-  const s = src("src/touch/stage-bg.ts");
+  const s = stageSource();
   // D475: an episode's veil heavier, an entry's lighter, the climax lifting the edges (never the middle band past 30%).
   assert.match(s, /const a = \(mode === "quiet" \? 0\.62 : 0\.4\) \+ \(BRIGHT\.has\(f\.id\) \? 0\.14 : 0\) \+ \(sc \? 0\.12 \* ce\.calm - 0\.04 \* \(1 - ce\.calm\) : 0\);/);
   assert.match(s, /gr\.addColorStop\(0\.5, `rgba\(8,8,16,\$\{a \* \(1 - 0\.3 \* lift\)\}\)`\);/);
@@ -91,7 +92,7 @@ test("the veil keeps the music readable (heavier in QUIET and over daylight); dr
 });
 
 test("D464: the worlds follow the music: an entry in the other mode turns the light, the rain grows, strettos and cadences show", () => {
-  const s = src("src/touch/stage-bg.ts");
+  const s = stageSource();
   assert.match(s, /spans: f\.entries\.map\(\(e\) => \(\{ on: e\.on, end: e\.end, other: isMinor\(e\.key\) !== home, voice: e\.voice \}\)\)/);
   assert.match(s, /if \(k\.turn > 0\.01\) \{\s*if \(k\.homeMinor\)/);
   assert.match(s, /k\.rain\(Math\.round\(25 \+ 120 \* \(0\.2 \+ 0\.8 \* k\.p\) \* \(0\.55 \+ 0\.45 \* k\.busy\) \* \(1 - 0\.7 \* k\.turn\)\)/);
@@ -101,17 +102,16 @@ test("D464: the worlds follow the music: an entry in the other mode turns the li
 });
 
 test("D464: the characters wander on their own clock, not on the play line", () => {
-  const s = src("src/touch/stage-bg.ts");
+  const s = stageSource();
   assert.match(s, /wander\(period: number, phase = 0, from = 0\.14, to = 0\.86\)/);
   for (const id of ["wtc1f02", "wtc1f09", "wtc1f18", "wtc2f15", "wtc2f19"]) {
-    const at = s.indexOf(`  ${id}: (k) => {`);
-    const body = s.slice(at, s.indexOf("\n  },\n", at));
+    const body = worldSource(id);
     assert.ok(body.includes("k.wander(") && !body.includes("k.xOf(k.now())"), id);
   }
 });
 
 test("D475: every world has its script of acts, and the director reads the form (form-points.ts)", async () => {
-  const s = src("src/touch/stage-bg.ts");
+  const s = stageSource();
   const { STAGE_IDS } = await import("../src/touch/stage-bg.ts");
   for (const id of STAGE_IDS) assert.ok(new RegExp(`\\n  "?${id}"?: (sk\\(|\\{\\n    acts:)`).test(s.slice(s.indexOf("const SCRIPTS"))), `${id} has no script`);
   assert.match(s, /const fa = fm \? formAt\(fm, now\) : null;/);
