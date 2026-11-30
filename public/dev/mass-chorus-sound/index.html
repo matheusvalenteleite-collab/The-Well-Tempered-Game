@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mass Chorus Sound Listening</title>
+<style>
+  :root { --bg: #0b0d18; --card: #141833; --fg: #ece6cf; --muted: #9aa1c8; --line: #2a3160; --gold: #f4e9a8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 6px; color: var(--gold); }
+  h2 { font-size: 17px; margin: 28px 0 8px; color: var(--gold); }
+  p { margin: 6px 0; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tag { font-weight: 700; font-size: 20px; color: var(--gold); min-width: 34px; }
+  .name { font-weight: 600; }
+  button { min-width: 92px; min-height: 40px; border-radius: 8px; border: 1px solid var(--gold); background: transparent; color: var(--fg); font-size: 15px; cursor: pointer; }
+  button.on { background: var(--gold); color: #111; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 10px; cursor: pointer; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 2px; }
+  .blind .name, .blind .note { visibility: hidden; }
+  label { font-size: 14px; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  th, td { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mass in B minor: which sound for the big choruses?</h1>
+  <p>Ten of the Mass's choruses have between 10 and 20 lines (the Kyrie I, Gloria, Qui tollis, Cum Sancto Spiritu, Patrem omnipotentem, Crucifixus, Et resurrexit, Et expecto, Sanctus and Pleni sunt coeli, Osanna; with the Et in terra pax, twelve pieces in the game). Today they all start on ORCHESTRA &amp; ORGAN, provisionally. You suggested a conservative instrument that keeps many voices clear, with simpler synthesized sounds. Here are four candidates on the same notes, played by the real engine through the phone mix, with Herr Bach playing the alto as a player would.</p>
+  <p class="muted">All clips are matched in loudness (so you compare colour, not volume) and run about one minute (Kyrie) and 18 seconds (Osanna). Nothing in the game changes: this page only.</p>
+
+  <h2>What the four are</h2>
+  <p><b>1. SWITCHED-ON with family timbres (new).</b> The warm analog-synthesizer sound of the Switched-On Bach records, but each family of the score has its own simple tone: the sung voices a soft round tone (a gentle triangle), the strings a brighter reedy tone (a filtered sawtooth), the woodwinds a hollow flute-like tone (a soft square wave), the trumpets a bright edged tone with a quick attack, the timpani a short pitched thump, the continuo a firm round bass. Dry, no added room.</p>
+  <p><b>2. SID 64 with family timbres (new).</b> The same idea in the Commodore 64's chip waves: a triangle for the voices, a moving-width pulse for the strings, a plain square for the winds, a sharper pulse for the trumpets, a thump for the timpani, a firm pulse bass.</p>
+  <p><b>3. CLASSIC CHIP, as it is.</b> The plain chip (its pulse waves and triangle), no family distinction: lines beyond the fourth all share the chip's inner voice.</p>
+  <p><b>4. ORCHESTRA &amp; ORGAN, as it is now.</b> The current provisional default, for comparison.</p>
+  <p class="muted">Where each family sits in 1 and 2: the sung voices in the middle, the strings to the left, the winds to the right, the trumpets and timpani behind on the right, the continuo in the middle.</p>
+
+  <p><label><input type="checkbox" id="blind"> Hide the names (listen blind; untick to see them)</label></p>
+
+  <h2>Kyrie I (bars 50 to 65, the fugue with all thirteen lines sounding)</h2>
+  <div id="kyrie"></div>
+  <h2>Osanna (bars 80 to 95, up to twenty lines in two choirs)</h2>
+  <div id="osanna"></div>
+
+  <h2>What I measured (whole pieces, on a phone)</h2>
+  <p>"Notes cut" are notes the phone has to let go of when too many sound at once (the phone's limit is 32 at a time on these sounds). "Sung or continuo cut" are the ones that matter: a voice's or the bass's own notes.</p>
+  <div id="stats"></div>
+  <p class="muted">The share of the sound under 200 Hz (the bass) against the whole is in the table: it is about the same on all four, so the bass stays audible in each.</p>
+
+  <h2>What to decide</h2>
+  <p>Which sound becomes the default of the big choruses: 1 (SWITCHED-ON), 2 (SID 64), 3 (CLASSIC CHIP) or 4 (ORCHESTRA &amp; ORGAN)? Listen to the Osanna first: twenty lines is where clarity is hardest. The smaller movements keep their own choice, to be settled afterwards. Nothing ships on this page; it waits for your ear.</p>
+  <p class="muted">Notes from kuwitt's CC0 score (musescore.com, 2017). How the clips were made: data/sources/mass-b-minor/listening/README-round4.md.</p>
+</main>
+<script>
+const KYRIE = [
+  ['K1', 'SWITCHED-ON, family timbres', 'Soft round voices, reedy strings, hollow winds, edged trumpets, firm bass.'],
+  ['K2', 'SID 64, family timbres', 'The chip waves, a tone per family.'],
+  ['K3', 'CLASSIC CHIP', 'As it is.'],
+  ['K4', 'ORCHESTRA & ORGAN', 'As it is now (the provisional default).'],
+];
+const OSANNA = [
+  ['O1', 'SWITCHED-ON, family timbres', 'Soft round voices, reedy strings, hollow winds, edged trumpets, thumping timpani, firm bass.'],
+  ['O2', 'SID 64, family timbres', 'The chip waves, a tone per family.'],
+  ['O3', 'CLASSIC CHIP', 'As it is.'],
+  ['O4', 'ORCHESTRA & ORGAN', 'As it is now (the provisional default).'],
+];
+let cur = null;
+function card(rootId, list) { const root = document.getElementById(rootId); list.forEach(([id, name, note]) => {
+  const c = document.createElement('div'); c.className = 'card';
+  c.innerHTML = `<div class="head"><span class="tag">${id}</span><button>Play</button><span class="name">${name}</span></div><p class="muted note">${note}</p><div class="bar"><i></i></div>`;
+  const a = new Audio(`${id}.mp3`); a.preload = 'none';
+  const btn = c.querySelector('button'), fill = c.querySelector('.bar i');
+  btn.onclick = () => {
+    if (cur && cur.a !== a) { cur.a.pause(); cur.btn.classList.remove('on'); cur.btn.textContent = 'Play'; }
+    if (a.paused) { a.play(); btn.classList.add('on'); btn.textContent = 'Pause'; cur = { a, btn }; } else { a.pause(); btn.classList.remove('on'); btn.textContent = 'Play'; }
+  };
+  a.ontimeupdate = () => { fill.style.width = a.duration ? (100 * a.currentTime / a.duration) + '%' : '0'; };
+  a.onended = () => { btn.classList.remove('on'); btn.textContent = 'Play'; };
+  c.querySelector('.bar').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); if (a.duration) a.currentTime = a.duration * (e.clientX - r.left) / r.width; };
+  root.appendChild(c);
+}); }
+card('kyrie', KYRIE);
+card('osanna', OSANNA);
+document.getElementById('blind').onchange = (e) => document.body.classList.toggle('blind', e.target.checked);
+const STATS = [["K1", "SWITCHED-ON, family timbres", 17, 0, -5.6], ["K2", "SID 64, family timbres", 24, 0, -6.4], ["K3", "CLASSIC CHIP", 5, 0, -8.2], ["K4", "ORCHESTRA & ORGAN", 2483, 813, -9.6], ["O1", "SWITCHED-ON, family timbres", 1878, 0, -8.4], ["O2", "SID 64, family timbres", 1979, 0, -9.1], ["O3", "CLASSIC CHIP", 1896, 0, -11.6], ["O4", "ORCHESTRA & ORGAN", 2462, 5, -11.5]];
+document.getElementById('stats').innerHTML = '<table><tr><th>Clip</th><th>Sound</th><th>Notes cut (whole piece)</th><th>Sung or continuo cut</th><th>Bass under 200 Hz</th></tr>' + STATS.map((s) => `<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]} dB</td></tr>`).join('') + '</table>';
+</script>
+</body>
+</html>
