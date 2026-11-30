@@ -16,10 +16,9 @@ cantus as "bass"? The 1739 print, if the owner wants the signs checked: https://
 Research merged (docs/research/ORGELBUECHLEIN.md, handoff/orgelbuechlein-pieces.json); rulings D1114-D1116, D1118: MORE BACH by season in Bach's order, the player on the inner lines and pedal (hymn only in 614, 622, 639, 641), each prelude linked to its hymn in CHORALES; Christmas (603-612) first, then the other seasons; organ, one colour per line, after a listening page.
 **Now:** the owner liked B and C (https://claude.ai/artifact/QZEJLo7RfFYxZnWuAGCDnH) and asked for whichever fits each piece: done (D1136), on dev, not yet deployed. Next season: Advent (599-602), registered the same way.
 
-## Passacaglia and Fugue in C minor (BWV 582): built (D1127), organ colours waiting for the owner's ear (30 November 2026)
+## Passacaglia and Fugue in C minor (BWV 582): built (D1127), the full organ throughout (D1139) (30 November 2026)
 
-Research merged (docs/research/PASSACAGLIA-582.md, handoff/bwv582-*); rulings D1117-D1118: one piece, the fugue a double fugue (subject and first countersubject), full organ throughout (perhaps a lighter manual for variations 11, 13-15), after a listening page.
-**Now:** on dev on PIPE ORGAN's default; the page https://claude.ai/artifact/Tmnf9C6eaoShHjXhWiv4T6 (corrected 30 Nov: its first clips were on the piano by mistake) waits for the owner (A or B; the lighter manual for 11, 13-15 or not: a manual change inside a piece needs new engine work). Also open: the Adagio/fermata (the tempo map, developer-only).
+Research: docs/research/PASSACAGLIA-582.md; rulings D1117-D1118. The owner chose B on https://claude.ai/artifact/Tmnf9C6eaoShHjXhWiv4T6: the plenum throughout, no lighter manual for 11, 13-15. On dev, not deployed. Still open: the Adagio of bar 291 and the fermata of bar 285 (the tempo map).
 
 ## PSYCH's tenor guitar (30 November 2026; done: A, the lighter crunch, D1106)
 

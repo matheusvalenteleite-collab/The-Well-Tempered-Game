@@ -45,3 +45,13 @@ test("D1117: the fugue a double fugue: twelve subjects of seven notes, each from
   assert.equal(s2.length, 10);
   assert.ok(!f.entries.some((e) => e.theme === 3), "the second countersubject not marked");
 });
+
+test("D1139: on the full organ throughout (the owner's B): the manuals on the plenum, the pedal the plenum's; the player starts on piston III", async () => {
+  const { register } = await import("node:module");
+  register("./tsx-hooks.mjs", import.meta.url);
+  const { presetById, PATCHES } = await import("../src/touch/sound.ts");
+  assert.deepEqual(presetById("chamberOrgan").pieces!.bwv582![4]!.map(([p]) => p), ["orgPleno", "orgPleno", "orgPleno", "orgPedalPleno"]);
+  const { startPiston } = await import("../src/touch/RegistrationStops.tsx");
+  const { defaultPistons } = await import("../src/touch/registration.ts");
+  assert.equal(startPiston("bwv582", "chamberOrgan", 0, defaultPistons("chamberOrgan"), PATCHES.orgPleno), 2);
+});
