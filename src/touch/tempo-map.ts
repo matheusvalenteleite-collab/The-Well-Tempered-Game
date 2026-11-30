@@ -32,6 +32,11 @@ export interface TempoEntry {
 export interface TempoMapSpec {
   /** Which section's tempo is the piece's tempo record (the reference: factor 1). */
   reference?: string;
+  /**
+   * D1129: the piece's own sections, played with the developer switch off too: a piece that changes metre (the St Anne fugue,
+   * 4/2, 6/4, 12/8) has no tempo for its later sections without its map. Only such pieces carry it.
+   */
+  own?: true;
   entries: TempoEntry[];
 }
 
@@ -46,7 +51,7 @@ export const FACTOR_MAX = 5;
 export function tickOfBar(f: TouchFugue, bar: number, beat = 1): number | null {
   const i = f.bars.findIndex((x) => x.n === bar);
   if (i < 0) return null;
-  const at = f.bars[i].on + (beat - 1) * beatOf(f).ticks;
+  const at = f.bars[i].on + (beat - 1) * beatOf(f, f.bars[i].on).ticks; // D1129: the beat of the bar's own metre
   const end = i + 1 < f.bars.length ? f.bars[i + 1].on : f.length;
   return beat >= 1 && at < end ? at : null;
 }

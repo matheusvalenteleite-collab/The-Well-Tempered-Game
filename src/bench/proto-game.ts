@@ -31,7 +31,7 @@ import { acrossBar, planTouches, suggestionMarks, type PlanNote, type SuggestMar
 import { LEVEL_D, readingMarks, slurRole, type SlurRole } from "../touch/readings.ts";
 import { accentHeld, accentSeparated, accentTimely, accentWeighted, type AccentBy, type AccentWhy } from "./accent.ts";
 import { HARD_RAMP_MS, hardDb, hardForAccent, StrikeSlot, type HardFamily, type StrikeSource } from "../touch/hard-tap.ts";
-import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type TouchFugue } from "../touch/fugue.ts";
+import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, meterAt, type TouchFugue } from "../touch/fugue.ts";
 import { echoHalves, repeatHalves } from "./echo.ts";
 // D317, THE LAB: the judging parameters (defaults the constants below) and the event tap.
 import { MECH, ownFreshSeconds, relMs } from "./mechanics.ts";
@@ -821,7 +821,8 @@ export class ProtoGame {
       if ((o.until === undefined || o.until >= f.length) && !BREAKS_OFF.has(f.id)) this.rit = end ? ritard(f.length, f.barTicks, end.from, end.end) : ritard(f.length, f.barTicks);
       if (this.whole?.fermatas.length) this.rit = withHolds(this.rit, this.whole.fermatas);
       // D1083: the tempo map, one more stretch of the same clock (developer-only: o.tempoMap is set only with MECH.tempoMap).
-      if (o.tempoMap && MECH.tempoMap && MECH.bandTime === "fixed" && !f.bandTime) {
+      // D1129: a piece's own map (its metre changes) whatever the switch.
+      if (o.tempoMap && (MECH.tempoMap || o.tempoMap.spec.own) && MECH.bandTime === "fixed" && !f.bandTime) {
         const m = buildTempoMap(f, o.tempoMap.spec, { refBpm: o.bpm, defaultBpm: o.tempoMap.defaultBpm });
         if (m.moves) {
           this.tmap = m;
@@ -1326,42 +1327,48 @@ export class ProtoGame {
     // D328: nothing scheduled past a point where the band may wait for the player (and FOLLOWS: each beat's tempo set as it is reached).
     if (this.bandT) horizon = this.bandT.plan(horizon, [...this.held.values()].some((h) => !h.wait));
     while (this.nextBeat <= horizon) {
+      // D1129: in a piece that changes metre (the St Anne fugue), the beat and the bar's beats of the metre in force at this beat.
+      const local = this.f.meters?.length ? beatOf(this.f, this.nextBeat) : null;
+      const B = local?.ticks ?? this.beat;
+      const PB = local?.perBar ?? this.perBar;
       // D491: the count after a pause clicked, the beats back on the bar's grid (the first at or after the pause point).
       if (this.snapBeat !== null && this.nextBeat >= this.snapBeat - 1e-6) {
-        this.nextBeat = this.start + Math.ceil((this.snapBeat - this.start) / this.beat - 1e-6) * this.beat;
+        const base = local ? Math.max(this.start, this.f.meters!.filter((m) => m.on <= this.snapBeat!).at(-1)?.on ?? this.start) : this.start;
+        const SB = local ? beatOf(this.f, this.snapBeat).ticks : this.beat;
+        this.nextBeat = base + Math.ceil((this.snapBeat - base) / SB - 1e-6) * SB;
         this.snapBeat = null;
         continue;
       }
       // Beats gone by while the clock ran unwatched (a hidden tab): not played late in a burst.
       if (this.timeAt(this.nextBeat) < ch.ctx.currentTime - 0.03) {
-        this.nextBeat += this.beat;
+        this.nextBeat += B;
         continue;
       }
       // The beat's place in its bar, by the bars as written (D184: counted from the count-in, a bar of
       // three put the downbeat on its last beat).
-      const n = Math.round((this.nextBeat - this.start) / this.beat);
-      const inBarBeat = Math.round(inBar(this.f, this.nextBeat) / this.beat) % this.perBar;
+      const n = Math.round((this.nextBeat - this.start) / B);
+      const inBarBeat = Math.round(inBar(this.f, this.nextBeat) / B) % PB;
       const accent = inBarBeat === 0;
       // D177: past the count-in, a band's rhythm section plays the beat instead of the click.
-      const compound = this.beat !== this.f.tpq * (4 / Number(this.f.meter.split("/")[1]));
+      const compound = B !== this.f.tpq * (4 / Number(meterAt(this.f, this.nextBeat).split("/")[1]));
       // D941: and no beat while BASICS waits at its first note: the player's first touch is beat one, the beat after it.
       if (this.o.wait || (this.o.waitFirst && (this.now < this.entry || this.notes[0]?.state === "pending"))) {
-        this.nextBeat += this.beat;
+        this.nextBeat += B;
         continue;
       }
       // The beat's length as it sounds (D191: the final ritard included, the drums' off-beats with it).
-      const beatS = this.timeAt(this.nextBeat + this.beat) - this.timeAt(this.nextBeat);
+      const beatS = this.timeAt(this.nextBeat + B) - this.timeAt(this.nextBeat);
       // D216, KIMIKO: her recording alone keeps the time: no band, no click past a quiet count-in.
       const kimiko = !!this.o.her;
       if (kimiko && this.nextBeat >= this.entry) {
-        this.nextBeat += this.beat;
+        this.nextBeat += B;
         continue;
       }
       // D308: the bar of count-in after a pause clicks as the first count-in does (no band).
       const counting = this.nextBeat < this.entry || (this.resumeAt !== null && this.nextBeat < this.resumeAt);
       // D503: and what the rhythm section may follow: the tick and the beat (JAZZ QUARTET's scripted fills), the piece, Busoni's level here;
       // D521: the piece itself (BOSSA NOVA's drums read its form). D520/D522: SALSA's and CHORINHO's plan (latin-drums.ts: the pulse, the entries, the moments).
-      const band = !counting && (!this.o.solo || !!this.o.band) && !kimiko && ch.groove?.(this.timeAt(this.nextBeat), beatS, inBarBeat, Math.floor(n / this.perBar), this.perBar, compound, { tick: this.nextBeat, beat: this.beat, fills: fillsFor(this.f, this.beat, this.perBar), end: this.f.length, dynDb: this.bandDynAt(this.nextBeat), piece: this.f, ...(LATIN_SOUNDS[preset().id] ? { latin: latinPlan(this.f, this.beat, this.perBar) } : {}) });
+      const band = !counting && (!this.o.solo || !!this.o.band) && !kimiko && ch.groove?.(this.timeAt(this.nextBeat), beatS, inBarBeat, Math.floor(n / PB), PB, compound, { tick: this.nextBeat, beat: B, fills: fillsFor(this.f, B, PB), end: this.f.length, dynDb: this.bandDynAt(this.nextBeat), piece: this.f, ...(LATIN_SOUNDS[preset().id] ? { latin: latinPlan(this.f, B, PB) } : {}) });
       // D342: a drill's click (THE MANUAL), fading out where it asks.
       const ck = this.o.click;
       // D346: past the count-in, no click at all (the owner: "this metronome beating in every piece"); only a drill asks for one.
@@ -1370,7 +1377,7 @@ export class ProtoGame {
       // D413: his demonstration clicks no count-in (nor the bar after a pause).
       const clickGain = counting && this.o.demo ? 0 : counting || !ck ? (counting ? (kimiko ? 0.05 : 0.12) : 0) : this.nextBeat < ck.full ? ckGain : this.nextBeat >= ck.gone ? 0 : ckGain * (1 - (this.nextBeat - ck.full) / Math.max(1, ck.gone - ck.full));
       if (!band && clickGain > 0.004) ch.tick(this.timeAt(this.nextBeat), accent, clickGain);
-      this.nextBeat += this.beat;
+      this.nextBeat += B;
     }
     while (this.nextOther < this.others.length && this.others[this.nextOther].on <= horizon) {
       const n = this.others[this.nextOther++];

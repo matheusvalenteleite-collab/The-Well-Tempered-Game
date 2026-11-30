@@ -267,6 +267,19 @@ export const PRESETS: Preset[] = [
     room: 0,
     fx: "cathedral",
     also: ["orgPleno", "orgPedalPleno"],
+    // D1134: the Schübler Chorales (developer view only), registered as historically informed organists and Bach's stop marks (D1110): one colour per
+    // manual, each line at its marked octave (the notes moved by the import, so the pedal here sounds as written: orgSubbass, no 16′ of its own).
+    // PROPOSED, not chosen: the owner listens first (public/dev/schuebler-organ/). The obbligato a flute 8' and 4', the hymn the Trompete (a solo
+    // reed; 646, 647, 650's at 4 Fuß in the pedal), a second manual's line the Principal, the pedal Subbass 16' with Octavbass 8'. Levels set once
+    // per piece: 648's "Dextra forte" +2 dB; the bass +2 dB (648) and +3 dB (646, its left hand at 16 Fuß) to stay within 6 LU on a phone (D1046).
+    pieces: {
+      bwv645: { 3: [["orgFlute", 0.06], ["orgTrompete", -0.06], ["orgSubbass", 0]] },
+      bwv646: { 3: [["orgFlute", 0.06], ["orgTrompete", -0.02], ["orgPrincipal", -0.06, 1.41]] },
+      bwv647: { 4: [["orgFlute", 0.06], ["orgFlute", 0.03], ["orgTrompete", -0.02], ["orgPrincipal", -0.06]] },
+      bwv648: { 4: [["orgTrompete", 0.06, 1.26], ["orgFlute", -0.02], ["orgFlute", -0.04], ["orgSubbass", 0, 1.26]] },
+      bwv649: { 3: [["orgTrompete", 0.06], ["orgPrincipal", -0.06], ["orgSubbass", 0]] },
+      bwv650: { 3: [["orgFlute", 0.06], ["orgTrompete", -0.02], ["orgPrincipal", -0.06]] },
+    },
     by: {
       2: [["orgPrincipal", 0.04], ["orgPedal", 0]],
       3: [["orgPrincipal", 0.05], ["orgPrincipal", -0.03], ["orgPedal", 0]],
