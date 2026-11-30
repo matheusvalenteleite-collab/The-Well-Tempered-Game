@@ -304,8 +304,14 @@ export const PRESETS: Preset[] = [
       // by me at the owner's "choose the best"): the principal chorus with its mixture on the manuals, the pedal with its reed and 16′, one
       // colour throughout (no change of level with the sections: loudness is never tied to the score).
       "bwv552-2": { 5: [["orgPleno", 0.08], ["orgPleno", -0.04], ["orgPleno", 0.04], ["orgPleno", -0.08], ["orgPedalPleno", 0]] },
-      // D1141: the St Anne prelude ("Praeludium pro Organo pleno") on the fugue's full organ, one colour throughout: its echoes' "piano"/"forte" are registration, and loudness is never tied to the score.
+      // D1144: the St Anne prelude ("Praeludium pro Organo pleno") on the fugue's full organ, one colour throughout: its echoes' "piano"/"forte" are registration, and loudness is never tied to the score.
       "bwv552-1": { 5: [["orgPleno", 0.08], ["orgPleno", -0.04], ["orgPleno", 0.04], ["orgPleno", -0.08], ["orgPedalPleno", 0]] },
+      // D1143: Clavier-Übung III's "Allein Gott" settings, PROPOSED, not chosen (the owner listens first: public/dev/cu3-chorales/), registered as
+      // historically informed organists do (D1110, D1118). 676 "a 2 Clav. e Pedale": each manual its own colour, fixed for the piece: the right hand a
+      // flute 8′ and 4′, the left hand the Principal 8′ (the two lines cross: two colours keep them apart), the pedal soft, Subbass 16′ with Gedackt 8′.
+      // 677 manualiter (no pedal): one colour, the flutes, on all three lines (the bass on the manual's flute too, not a pedal stop).
+      bwv676: { 3: [["orgFlute", 0.06], ["orgPrincipal", -0.06], ["orgPedalSoft", 0]] },
+      bwv677: { 3: [["orgFlute", 0.05], ["orgFlute", -0.03], ["orgFlute", 0]] },
     },
     by: {
       2: [["orgPrincipal", 0.04], ["orgPedal", 0]],

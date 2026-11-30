@@ -58,7 +58,7 @@ interface Spec {
    * (the St Anne fugue: a line moves between layers and staves). `bars` holds, for each bar as numbered (xmlByIndex/xmlPrint), the voice of each of
    * the kept parts' notes in that bar, in VOICE_MAP_ORDER (onset, staff, layer, pitch high to low, length); -1: a note left out, the same onset and
    * pitch another layer already writes (a doubled notehead). Written by a tool from a second witness (tools/touch/st-anne-voices.ts): only the voice
-   * indices are stored. Instead of xmlVoices. D1141: 10 + v, a chord tone kept as line v's band-only note (the St Anne prelude's map, written by
+   * indices are stored. Instead of xmlVoices. D1144: 10 + v, a chord tone kept as line v's band-only note (the St Anne prelude's map, written by
    * tools/touch/st-anne-prelude-voices.ts from the notes alone).
    */
   xmlVoiceMap?: string;
@@ -1949,7 +1949,7 @@ const ST_ANNE_FIXES: NonNullable<Spec["fixes"]> = [
   { voice: 0, bar: 114, at: "5/16", from: "Bb4", to: "C5" },
 ];
 /**
- * D1141: the St Anne prelude, BWV 552/1 ("Praeludium pro Organo pleno"), from the same PDMX file: its measures 1-205, 2/2 as printed (C-barré). Five
+ * D1144: the St Anne prelude, BWV 552/1 ("Praeludium pro Organo pleno"), from the same PDMX file: its measures 1-205, 2/2 as printed (C-barré). Five
  * lines, Soprano, Alto, Tenor, Bass (the manuals) and Pedal, from a voice map (bwv552-1-voices.json, written by tools/touch/st-anne-prelude-voices.ts:
  * PDMX's chords spread over layers that come and go, and no second witness exists): the pedal staff is the pedal; the manual notes divided into four
  * steady lines, each one note at a time; a chord's fifth manual note (where the free lines cannot take it) kept as a chord tone, a band-only note of
@@ -1958,7 +1958,7 @@ const ST_ANNE_FIXES: NonNullable<Spec["fixes"]> = [
  * pp. 173-183): ST_ANNE_PRELUDE_FIXES, each in data/sources/clavier-uebung-3/ST-ANNE-PRELUDE-FIXES.md.
  */
 /**
- * D1141: a run the print writes in thirty-seconds (a tirata: three after a held note, or four after a rest) where PDMX fills the beat with sixteenths:
+ * D1144: a run the print writes in thirty-seconds (a tirata: three after a held note, or four after a rest) where PDMX fills the beat with sixteenths:
  * the run's `pitches`, PDMX's from sixteenth `first` of the bar, moved to end on the beat (`first` + their number), each a thirty-second; the held note
  * (`held`: its pitch and sixteenth) held on to the run, as the French overture plays the print's dotted figures.
  */
@@ -2020,7 +2020,7 @@ const ST_ANNE: Spec[] = [
     xmlVoiceMap: "bwv552-1-voices.json",
     octaves: { 4: 1 },
     keepOrnaments: true,
-    // D1141: the print's one short trill where PDMX writes the sign twice on the note (bars 12 and 185), its one trill in bar 104.
+    // D1144: the print's one short trill where PDMX writes the sign twice on the note (bars 12 and 185), its one trill in bar 104.
     ornFixes: [
       { bar: 12, at: "1/2", pitch: "Eb4", signs: "W" },
       { bar: 185, at: "1/2", pitch: "Eb4", signs: "W" },
@@ -2036,7 +2036,7 @@ const ST_ANNE: Spec[] = [
   {
     id: "bwv552-2",
     collection: "cu3",
-    // D1141: its place in the 1739 book (the prelude opens it, 1; the fugue closes it, 27).
+    // D1144: its place in the 1739 book (the prelude opens it, 1; the fugue closes it, 27).
     number: 27,
     title: "Prelude and Fugue in E-flat major \"St Anne\", Fugue",
     short: "FUGUE",
@@ -2074,7 +2074,79 @@ const ST_ANNE: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...ST_ANNE];
+/**
+ * D1143: Clavier-Übung III's two "Allein Gott in der Höh sei Ehr" settings after the Kyrie (the 1739 book's 9th and 10th pieces), from Urs Metzger's
+ * Mutopia LilyPond (Edition Peters 8661; data/sources/clavier-uebung-3/SOURCE.md), kept as fetched. 676, the trio "a 2 Clav. e Pedale": three moving
+ * lines, the hymn paraphrased in the upper two (no long-note cantus), checked note by note against PDMX's MuseScore 5910867 (CC0): 2,353 of 2,358
+ * notes agree, the five others read in the Bach-Gesellschaft print (Band 3, pp. 199-204), Mutopia right in all five. 677, the fughetta (manualiter),
+ * read against the print bar by bar: no difference. The signs as the print has them (CU3_676_ORN; data/sources/clavier-uebung-3/CU3-676-677-FIXES.md).
+ */
+const CU3_METZGER = (no: number) => `MUTOPIA PROJECT NO. ${no} · TYPESET BY URS METZGER FROM EDITION PETERS 8661 · CC BY-SA 3.0`;
+// The print's cadential sign (a hook from below, the wavy line, a stroke: Bach's Doppelt-Cadence und Mordant, D870) where Mutopia writes other signs or none;
+// at 65 and 102 the print shows the hook and the wavy line without the stroke (the Doppelt-Cadence alone); 48 the wavy line with the stroke (Trillo und Mordant);
+// 117's sign is the pedal's F♯ (Mutopia sets it on the left hand's A). Bars: 0 the upbeat, then 1-126.
+const CU3_676_ORN: NonNullable<Spec["ornFixes"]> = [
+  { bar: 15, at: "3/8", pitch: "A4", voice: 1, signs: "DR" },
+  { bar: 32, at: "3/8", pitch: "F#4", voice: 1, signs: "DR" },
+  { bar: 48, at: "3/8", pitch: "A4", voice: 0, signs: "TR" },
+  { bar: 65, at: "3/8", pitch: "F#4", voice: 0, signs: "D" },
+  { bar: 81, at: "3/8", pitch: "G#4", voice: 0, signs: "DR" },
+  { bar: 90, at: "3/8", pitch: "A4", voice: 1, signs: "DR" },
+  { bar: 102, at: "3/8", pitch: "F#4", voice: 1, signs: "D" },
+  { bar: 107, at: "3/8", pitch: "C#5", voice: 0, signs: "DR" },
+  { bar: 117, at: "3/8", pitch: "A4", voice: 1, signs: "" },
+  { bar: 117, at: "3/8", pitch: "F#3", voice: 2, signs: "DR" },
+  { bar: 121, at: "3/8", pitch: "F#4", voice: 0, signs: "DR" },
+];
+const CU3_CHORALES: Spec[] = [
+  {
+    id: "bwv676",
+    collection: "cu3",
+    number: 9,
+    title: "Allein Gott in der Höh sei Ehr, BWV 676",
+    short: "ALLEIN GOTT IN DER HÖH SEI EHR · A 2 CLAV. E PEDALE",
+    bwv: "676",
+    key: "G",
+    dir: "clavier-uebung-3",
+    lyDir: "mutopia/BWV676",
+    mutopia: 1327,
+    ly: "bwv676.ly",
+    mid: "bwv676.mid",
+    lyVoices: ["right/v1", "left/v2", "pedal"],
+    keepOrnaments: true,
+    ornByVoice: true,
+    ornFixes: CU3_676_ORN,
+    voiceNames: ["Right hand", "Left hand", "Pedal"],
+    // D1143: every line offered, the right hand first. The pedal too: a walking bass in quavers and crotchets with octave leaps all through (1.3
+    // notes a quarter), never the hymn in long notes; only the last four bars hold one note.
+    playable: [0, 1, 2],
+    defaultVoice: 0,
+    entries: false,
+    credit: CU3_METZGER(1327),
+  },
+  {
+    id: "bwv677",
+    collection: "cu3",
+    number: 10,
+    title: "Fughetta super: Allein Gott in der Höh sei Ehr, BWV 677",
+    short: "FUGHETTA SUPER: ALLEIN GOTT IN DER HÖH SEI EHR",
+    bwv: "677",
+    key: "A",
+    dir: "clavier-uebung-3",
+    lyDir: "mutopia/BWV677",
+    mutopia: 1372,
+    ly: "bwv677.ly",
+    mid: "bwv677.mid",
+    lyVoices: ["upper/v1", "upper/v2", "lower/v3"],
+    keepOrnaments: true,
+    voiceNames: THREE,
+    defaultVoice: 0,
+    entries: true,
+    credit: CU3_METZGER(1372),
+  },
+];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES].sort((a, b) => a.number - b.number) /* D1143, D1144: Clavier-Übung III in the 1739 book's order */];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -2253,7 +2325,7 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
       if (n[0] < a || n[0] >= z) continue;
       bar = bars.filter((b) => b.on <= n[0] - a + base).at(-1)!.n;
       const code = mapped ? mapped.get(n)! : home(n);
-      // D1141: a voice map's 10 + v: a chord tone of line v, kept and sounding as its band-only note (BAND_ONLY, D363).
+      // D1144: a voice map's 10 + v: a chord tone of line v, kept and sounding as its band-only note (BAND_ONLY, D363).
       const banded = !!mapped && code >= BAND_CODE;
       const vi = banded ? code - BAND_CODE : code;
       if (vi < 0 && mapped) continue;
@@ -2452,7 +2524,7 @@ const mean = (v: Note[]) => v.reduce((t, n) => t + n[2], 0) / Math.max(1, v.leng
 const sortVoice = (v: Note[]) => v.sort((a, b) => a[0] - b[0] || b[2] - a[2]);
 /** D363: the notes read from a voice of their own within a staff ("staff1/v2"), given to the staff's voice: its sub-line, not its own. */
 const ASIDE = new WeakSet<Note>();
-/** D1141: the notes a voice map gives a line as chord tones (10 + the line): its band-only notes outright (D363), whatever the divisi rule would keep. */
+/** D1144: the notes a voice map gives a line as chord tones (10 + the line): its band-only notes outright (D363), whatever the divisi rule would keep. */
 const BAND_ONLY = new WeakSet<Note>();
 const BAND_CODE = 10;
 
@@ -3180,7 +3252,7 @@ export function build(s: Spec) {
   // for the 48): Mutopia's extra voices on a staff at the cadences (Contrapunctus 5, 6) and in
   // Contrapunctus 7's last bars go to a band-only voice sounding as the staff's (tools/touch/divisi.ts).
   const band: { of: number; notes: Note[]; as?: { seat: number; gain: number }; orn?: [on: number, midi: number, signs: string][] }[] = [];
-  // D1141: a voice map's chord tones (BAND_ONLY) leave their line first, band-only notes sounding as it.
+  // D1144: a voice map's chord tones (BAND_ONLY) leave their line first, band-only notes sounding as it.
   f.voices = f.voices.map((v, vi) => {
     const out = v.filter((n) => BAND_ONLY.has(n));
     if (!out.length) return v;

@@ -1,5 +1,5 @@
 /**
- * D1141: the St Anne prelude's voice map (data/sources/clavier-uebung-3/pdmx/bwv552-1-voices.json, Spec.xmlVoiceMap in more-bach.ts).
+ * D1144: the St Anne prelude's voice map (data/sources/clavier-uebung-3/pdmx/bwv552-1-voices.json, Spec.xmlVoiceMap in more-bach.ts).
  * PDMX's file (MuseScore 5081094, CC0) writes the prelude's chords over up to seven layers that come and go, so the lines cannot be read by layer,
  * and no second witness of the prelude exists to match them with (as the fugue's, tools/touch/st-anne-voices.ts). This tool rebuilds the five
  * lines from the notes themselves: the pedal is the pedal staff (one layer, one line throughout); the manual notes are divided into four steady
@@ -28,7 +28,7 @@ const PEDAL = 4;
 const BAND = 10;
 
 type XNote = XmlPart["notes"][number];
-/** D1141: PDMX's notes the print does not have (bar, sixteenths into it, pitch, layer): ST-ANNE-PRELUDE-FIXES.md. */
+/** D1144: PDMX's notes the print does not have (bar, sixteenths into it, pitch, layer): ST-ANNE-PRELUDE-FIXES.md. */
 const PRINT_LACKS: [bar: number, sixteenths: number, pitch: string, layer: string][] = [
   [22, 0, "D4", "1:3"],
   [22, 11, "D4", "1:3"],
@@ -200,7 +200,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (let b = 1; b <= LAST; b++) bars[String(b)] = notes.filter((n) => barOf(n[0]) === b).sort(VOICE_MAP_ORDER).map((n) => voice.get(n)!);
   const out = {
     about:
-      "D1141: the line of each note of 5081094.mxl's part P1 in the St Anne prelude (file measures 1-205), by bar: 0 Soprano, 1 Alto, 2 Tenor, 3 Bass (the manuals), 4 Pedal; 10 + a line: a chord tone sounding as that line's band-only note (D363); -1 left out, a second notehead of one key. In each bar the notes in more-bach.ts VOICE_MAP_ORDER (onset, staff, layer, pitch high to low, length long to short). Written by tools/touch/st-anne-prelude-voices.ts.",
+      "D1144: the line of each note of 5081094.mxl's part P1 in the St Anne prelude (file measures 1-205), by bar: 0 Soprano, 1 Alto, 2 Tenor, 3 Bass (the manuals), 4 Pedal; 10 + a line: a chord tone sounding as that line's band-only note (D363); -1 left out, a second notehead of one key. In each bar the notes in more-bach.ts VOICE_MAP_ORDER (onset, staff, layer, pitch high to low, length long to short). Written by tools/touch/st-anne-prelude-voices.ts.",
     bars,
   };
   writeFileSync(`${DIR}bwv552-1-voices.json`, JSON.stringify(out).replace(/\],"/g, '],\n"') + "\n");

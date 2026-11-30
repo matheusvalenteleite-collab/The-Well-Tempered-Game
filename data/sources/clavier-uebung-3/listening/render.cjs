@@ -5,6 +5,7 @@
 // registration left at its default (stops null: every voice sounds its line-up's colour). Stereo, 32 kHz, raw float32 interleaved.
 // usage: PORT=<port> node render.cjs <jobs.json> <out dir>
 //   jobs.json: [{ name, piece, fromBar, toBar, voice, lineup: [[patch, pan, level?], ...] | null, factors?: [number, number], bpm? }]
+// D1143: also the chorale preludes 676 and 677 (jobs-676-677.json; their page public/dev/cu3-chorales/).
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs');
 const PORT = process.env.PORT || '5321';
@@ -26,7 +27,16 @@ const SR = 32000;
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras();
-      const f = fm.fugueById(J.piece);
+      // D1140's finding (data/sources/schuebler/listening/render.cjs): Herr Bach's demonstration, judged against this harness's stand-in rows,
+      // sounded wrong notes. So every real line is the band's, as written, and he plays a silent stand-in line (one note, its seat 120 dB down).
+      const f0 = fm.fugueById(J.piece);
+      const piece = JSON.parse(JSON.stringify(f0));
+      piece.id = `${f0.id}-band`;
+      piece.voices.push([[f0.voices[0][0][0], 1, 60, 0]]);
+      if (piece.voiceNames) piece.voiceNames.push('stand-in');
+      fm.registerPieces([piece]);
+      const f = fm.fugueById(piece.id);
+      const n0 = f0.voices.length;
       const chipM = await import('/src/touch/chip.ts');
       const snd = await import('/src/touch/sound.ts');
       const { ProtoGame } = await import('/src/bench/proto-game.ts');
@@ -34,12 +44,13 @@ const SR = 32000;
       const { tempoOf } = await import('/src/touch/tempi.ts');
       const tm = await import('/src/touch/tempo-map.ts');
       const pr = snd.presetById('chamberOrgan');
-      if (J.lineup) pr.pieces = { ...(pr.pieces ?? {}), [f.id]: { [f.voices.length]: J.lineup } };
+      // D1143: `lineup: null` is PIPE ORGAN's default (any line-up the piece has in presets.ts left out), as the A of an A/B.
+      pr.pieces = { ...(pr.pieces ?? {}), [f.id]: { [f.voices.length]: [...(J.lineup ?? pr.by[n0]), ['orgFlute', 0, 1e-6]] } };
       snd.setPreset('chamberOrgan');
       snd.setBacking(true);
-      const bpm = J.bpm ?? tempoOf(f.id);
+      const bpm = J.bpm ?? tempoOf(f0.id);
       const from = fm.barStart(f, J.fromBar), until = J.toBar ? fm.barStart(f, J.toBar + 1) : f.length;
-      let spec = tm.tempoMapOf(f.id);
+      let spec = tm.tempoMapOf(f0.id);
       if (spec && J.factors) spec = { ...spec, entries: spec.entries.map((e, i) => ({ ...e, factor: J.factors[i] ?? e.factor })) };
       const minF = Math.min(1, ...(spec?.entries ?? []).map((e) => e.factor ?? 1));
       const dur = ((until - from) / f.tpq) * 60 / bpm / minF + 8;
@@ -49,9 +60,9 @@ const SR = 32000;
       const ch = new chipM.Chip();
       window.AudioContext = Real;
       ch.lag = 0;
-      await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[J.voice].map((n) => n[2]), chipM.openingOf(f));
+      await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[n0].map((n) => n[2]), chipM.openingOf(f));
       const proto = protoById('ladder');
-      const g = new ProtoGame(f, [J.voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, ornHint: false, scale: false, demo: true, ...(spec ? { tempoMap: { spec, defaultBpm: bpm } } : {}) }, ch);
+      const g = new ProtoGame(f, [n0], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, ornHint: false, scale: false, demo: true, ...(spec ? { tempoMap: { spec, defaultBpm: bpm } } : {}) }, ch);
       g.wall = () => 0;
       { const st = g.notes.map((n) => n.step), mid = (Math.min(...st) + Math.max(...st)) / 2, rowH = 12, y0 = 200 + mid * rowH; g.rows = { yOf: (s) => y0 - s * rowH, stepAt: (y) => Math.round((y0 - y) / rowH), rowH, xOf: () => 0 }; }
       const first = g.timeAt(from);
@@ -72,7 +83,7 @@ const SR = 32000;
       const u8 = new Uint8Array(st.buffer);
       let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
-      const patches = (pr.pieces?.[f.id]?.[f.voices.length] ?? pr.by[f.voices.length]).map((x) => x[0]);
+      const patches = pr.pieces[f.id][f.voices.length].slice(0, n0).map((x) => x[0]);
       return { bpm, factors: spec?.entries.map((e) => e.factor), secs: +(n / SR).toFixed(2), patches, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
     }, [job, SR]);
     fs.writeFileSync(`${outDir}/${job.name}.f32`, Buffer.from(r.pcm, 'base64'));

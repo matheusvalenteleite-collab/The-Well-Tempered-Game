@@ -1,5 +1,5 @@
 /**
- * D1141: the St Anne prelude, BWV 552/1 ("Praeludium pro Organo pleno"), from PDMX's MuseScore 5081094 (CC0, its measures 1-205), its five lines from
+ * D1144: the St Anne prelude, BWV 552/1 ("Praeludium pro Organo pleno"), from PDMX's MuseScore 5081094 (CC0, its measures 1-205), its five lines from
  * the voice map (bwv552-1-voices.json, written by tools/touch/st-anne-prelude-voices.ts), corrected from the Bach-Gesellschaft print
  * (ST_ANNE_PRELUDE_FIXES; data/sources/clavier-uebung-3/ST-ANNE-PRELUDE-FIXES.md): 205 bars in 2/2, five single lines, a chord's fifth manual note a
  * band-only note, every note of the file sounding but a second notehead on one key, the print's ornaments, no level marks.
@@ -22,7 +22,7 @@ const at = (v: number, n: number, sixteenths: number) => f.voices[v].filter((x) 
 const midi = (p: string) => parsePitch(p).midi;
 const band = f.bandVoices ?? [];
 
-test("D1141: one piece of five voices, 205 bars in 2/2, the first of Clavier-Übung III (the fugue the 27th)", () => {
+test("D1144: one piece of five voices, 205 bars in 2/2, the first of Clavier-Übung III (the fugue the 27th)", () => {
   assert.equal(f.collection, "cu3");
   assert.equal(f.bwv, "552/1");
   assert.equal(f.key, "Eb");
@@ -40,7 +40,7 @@ test("D1141: one piece of five voices, 205 bars in 2/2, the first of Clavier-Üb
   assert.equal(f.entries.length, 0);
 });
 
-test("D1141: each of the five voices one line (no two notes of a voice at once); the pedal an octave up, nothing under C2", () => {
+test("D1144: each of the five voices one line (no two notes of a voice at once); the pedal an octave up, nothing under C2", () => {
   for (const [vi, v] of f.voices.entries())
     for (let i = 1; i < v.length; i++) assert.ok(v[i][0] >= v[i - 1][0] + v[i - 1][1], `voice ${vi} at ${v[i][0]}`);
   assert.equal(Math.min(...f.voices[4].map((n) => n[2])), midi("C2"));
@@ -49,7 +49,7 @@ test("D1141: each of the five voices one line (no two notes of a voice at once);
   for (const v of [0, 1, 2, 3]) assert.ok(f.voices[v].length > 650, `voice ${v}: ${f.voices[v].length}`);
 });
 
-test("D1141: every note of the file sounds (the chord tones as band-only notes), but a second notehead on one key and the fixes' removals and ties", () => {
+test("D1144: every note of the file sounds (the chord tones as band-only notes), but a second notehead on one key and the fixes' removals and ties", () => {
   const x = readMusicXml("data/sources/clavier-uebung-3/pdmx/5081094.mxl");
   const file = x.parts[0].notes.filter((n) => n[0] < x.measures[205].on);
   assert.equal(file.length, 3625);
@@ -81,7 +81,7 @@ test("D1141: every note of the file sounds (the chord tones as band-only notes),
   assert.deepEqual(new Map([...have].sort((a, b) => a[0] - b[0])), new Map([...want].filter(([, c]) => c > 0).sort((a, b) => a[0] - b[0])));
 });
 
-test("D1141: the corrections from the Bach-Gesellschaft print applied", () => {
+test("D1144: the corrections from the Bach-Gesellschaft print applied", () => {
   // bar 1: B♭4 held, then A♭4 G4 F4 in thirty-seconds into beat 3
   assert.deepEqual(f.voices[0].filter((n) => n[0] >= bar(1) && n[0] < bar(1) + 8 * s16).map((n) => [(n[0] - bar(1)) / s16, n[1] / s16, n[2]]), [
     [0, 6.5, midi("Bb4")],
@@ -107,7 +107,7 @@ test("D1141: the corrections from the Bach-Gesellschaft print applied", () => {
   assert.ok(f.voices[0].some((n) => n[0] === bar(184) + 8 * s16 && n[2] === midi("D5") && n[1] === 16 * s16));
 });
 
-test("D1141: the print's ornament signs (D206): single signs, the four appoggiaturas of the echoes", () => {
+test("D1144: the print's ornament signs (D206): single signs, the four appoggiaturas of the echoes", () => {
   const orn = f.ornaments ?? [];
   assert.equal(orn.length, 49);
   assert.ok(orn.every((o) => !/WW|TT/.test(o[2])));
@@ -120,7 +120,7 @@ test("D1141: the print's ornament signs (D206): single signs, the four appoggiat
   assert.equal(orn.filter((o) => o[4]?.length).length, 4);
 });
 
-test("D1141: no level marks: the echoes' piano and forte are registration, the prelude on the fugue's full organ, one colour", () => {
+test("D1144: no level marks: the echoes' piano and forte are registration, the prelude on the fugue's full organ, one colour", () => {
   assert.ok(!("levels" in f) && !("dynamics" in f));
   assert.ok(band.every((b) => !("as" in b) || b.as === undefined));
   assert.equal(PIECE_SOUND["bwv552-1"], "chamberOrgan");

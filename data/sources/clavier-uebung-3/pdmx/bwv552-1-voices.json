@@ -1,4 +1,4 @@
-{"about":"D1141: the line of each note of 5081094.mxl's part P1 in the St Anne prelude (file measures 1-205), by bar: 0 Soprano, 1 Alto, 2 Tenor, 3 Bass (the manuals), 4 Pedal; 10 + a line: a chord tone sounding as that line's band-only note (D363); -1 left out, a second notehead of one key. In each bar the notes in more-bach.ts VOICE_MAP_ORDER (onset, staff, layer, pitch high to low, length long to short). Written by tools/touch/st-anne-prelude-voices.ts.","bars":{"1":[0,1,2,3,4,0,0,0,0,0,1,2,3,4],
+{"about":"D1144: the line of each note of 5081094.mxl's part P1 in the St Anne prelude (file measures 1-205), by bar: 0 Soprano, 1 Alto, 2 Tenor, 3 Bass (the manuals), 4 Pedal; 10 + a line: a chord tone sounding as that line's band-only note (D363); -1 left out, a second notehead of one key. In each bar the notes in more-bach.ts VOICE_MAP_ORDER (onset, staff, layer, pitch high to low, length long to short). Written by tools/touch/st-anne-prelude-voices.ts.","bars":{"1":[0,1,2,3,4,0,0,0,0,0,1,2,3,4],
 "2":[0,1,2,3,4,0,4,4,4],
 "3":[0,4,0,0,0,0,0,1,2,12,3,4],
 "4":[0,1,2,12,3,4,0,1,-1,4,4,4],

@@ -1,0 +1,60 @@
+[
+ {
+  "name": "cu3-676-A",
+  "piece": "bwv676",
+  "fromBar": 0,
+  "toBar": 13,
+  "voice": 0,
+  "lineup": null
+ },
+ {
+  "name": "cu3-676-B",
+  "piece": "bwv676",
+  "fromBar": 0,
+  "toBar": 13,
+  "voice": 0,
+  "lineup": [
+   [
+    "orgFlute",
+    0.06
+   ],
+   [
+    "orgPrincipal",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-677-A",
+  "piece": "bwv677",
+  "fromBar": 1,
+  "toBar": 10,
+  "voice": 0,
+  "lineup": null
+ },
+ {
+  "name": "cu3-677-B",
+  "piece": "bwv677",
+  "fromBar": 1,
+  "toBar": 10,
+  "voice": 0,
+  "lineup": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.03
+   ],
+   [
+    "orgFlute",
+    0
+   ]
+  ]
+ }
+]
