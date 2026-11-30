@@ -13,6 +13,7 @@ import { fugueById } from "../src/touch/fugue.ts";
 import { ProtoGame } from "../src/bench/proto-game.ts";
 import { protoById } from "../src/bench/protos.ts";
 import { btAuto, btOn, btSeen, btWarnGate, latencyOf } from "../src/touch/headphones.ts";
+import { chipSource } from "./chip-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const AIRPODS = 0.18;
@@ -108,7 +109,7 @@ test("D494: play.html wires the warning before PLAY and the TUTORIAL; nothing is
   const warn = src("src/bench/BtWarn.tsx");
   for (const id of ["bt-warn-play", "bt-warn-settings"]) assert.ok(warn.includes(`id="${id}"`), id);
   assert.match(warn, /btWarnGate/);
-  assert.doesNotMatch(src("src/touch/chip.ts"), /this\.lag \?\? \(this\.ctx\.outputLatency/, "no outputLatency taken off by itself");
+  assert.doesNotMatch(chipSource(), /this\.lag \?\? \(this\.ctx\.outputLatency/, "no outputLatency taken off by itself");
   const watch = src("src/bench/RouteWatch.tsx");
   assert.doesNotMatch(watch, /kind === "drop"|kind === "restore"/);
   assert.match(watch, /noteRoute\(reported\)/);

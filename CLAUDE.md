@@ -5,7 +5,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 ## Where things are
 - **Dev branch:** `claude/wtc-touchscreen-game-pzwxs4`. **Deploy branch (GitHub Pages):** `claude/fux-gradus-two-voice-dataset-ouu87h`; deploy = PR dev → deploy branch, merged.
 - **Live site:** https://matheusvalenteleite-collab.github.io/The-Well-Tempered-Game/play.html. The version mark is in `src/bench/version.ts` ("WTC x.yy"); bump it by 0.01 per deploy.
-- **docs/DECISIONS.md** is the index; the log is split by number into `docs/decisions/` (`grep -n "^| D123 " docs/decisions/*.md`). Every decision is a D-number row; the code cites them (`D123`). Take new numbers from the end of the newest range file (next: D1129) and say which.
+- **docs/DECISIONS.md** is the index; the log is split by number into `docs/decisions/` (`grep -n "^| D123 " docs/decisions/*.md`). Every decision is a D-number row; the code cites them (`D123`). Take new numbers from the end of the newest range file (next: D1136) and say which.
 - **docs/BACKLOG.md:** what is approved, parked or paused, newest first. Read it before starting.
 - **docs/audits/CODE-AUDIT-PHASE1.md:** the code audit. Phase 2's quick wins are done (D1050-D1053); what remains is in BACKLOG. **docs/PROJECT-BRIEF.md:** a two-page description of the game to paste into Claude chat.
 
@@ -35,7 +35,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - **Owner's top priority (24 Nov):** horizontal and vertical gestures that let the player improvise on the sound ("I'm rediscovering the game, and it rocks"). Batch 2's guitar hands are live (the tilt retired, D1071); the owner is testing guitars (TEST SCENES). Next in BACKLOG: the strings' slide as glissando (a listening page), then PSYCH's guitar plain at the tap with effects by gesture (approved to prototype); Batch 3 after ("Instrument gestures, by batches").
 - **Owner to do:** run `sh tools/delete-merged-branches.sh` from a computer with push rights (211 merged branches, see `docs/audits/MERGED-BRANCHES.md`); set GitHub's default branch to the dev branch.
 - **On dev, waiting for the owner's ear (30 Nov 2026):** the Orgelbüchlein's Christmas preludes (D1126) and BWV 582 (D1127), on PIPE ORGAN's default; their organ-colour pages are linked in BACKLOG.
-- **On dev, waiting for the owner (30 Nov 2026):** the ORGAN area in MORE BACH (D1131) and the St Anne fugue (D1134); its listening page https://claude.ai/artifact/XHWt2DEHtgPpw7EVuo78FQ (sound A/B, tempo 1/2/3). Deploy only after the owner's answer.
+- **On dev, waiting for the owner (30 Nov 2026):** the ORGAN area in MORE BACH (D1131) and the St Anne fugue (D1137); its listening page https://claude.ai/artifact/XHWt2DEHtgPpw7EVuo78FQ (sound A/B, tempo 1/2/3). Deploy only after the owner's answer.
 - **Open, unmerged:**
   - #474, prelude ABOUT notes: the owner hasn't read them;
   - older studio PRs #182, #374, #380: stale, to triage.

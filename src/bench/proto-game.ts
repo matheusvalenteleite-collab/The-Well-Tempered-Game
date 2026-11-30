@@ -1437,7 +1437,10 @@ export class ProtoGame {
       const bowOut: Play = bowed && jn.tie ? { give: place === "first" || place === "mid" ? "slur" : "bow" } : {};
       // D355: the band's colour where the note starts (colour.ts).
       // D513: and the form's (a subject zone, an episode, the climax): its shelf, room and registration, its level below.
-      const fm = this.form?.at(preset().id, n.on) ?? null;
+      // D1136: a piece with its own organ line-up (Preset.pieces: the Orgelbüchlein, BWV 582) keeps each line's colour fixed for the piece, as
+      // historically informed organists register it (D1118): the form's registration (flutes, principals, plenum by section) stands aside there.
+      const fm0 = this.form?.at(preset().id, n.on) ?? null;
+      const fm = fm0?.colour.reg && preset().id === "chamberOrgan" && preset().pieces?.[this.f.id] ? { ...fm0, colour: { ...fm0.colour, reg: undefined } } : fm0;
       const gw = gw0 && muted && !mt!.lp ? { ...gw0, colour: { tone: gw0.colour.tone } } : gw0;
       const cl = withForm(withForm(this.colour?.at(n.on, n.voice) ?? null, fm?.colour ?? null), gw?.colour ?? null);
       // D602: a manual's change in the script reported to the studio as it sounds (a voice to the other manual, a stop drawn).

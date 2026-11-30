@@ -31,6 +31,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 <main>
   <h1>Passacaglia and Fugue in C minor: the organ</h1>
   <p>Three passages of BWV 582, played by the game's own engine on PIPE ORGAN (Herr Bach plays the soprano). Press another letter while it plays and the music carries on from the same place. All clips are matched in loudness.</p>
+  <p class="muted"><b>Corrected 30 Nov:</b> the first version of this page played the piano by mistake (a fault in how the clips were made, not in the game). All clips are now on the organ.</p>
   <p class="muted">A is how the game plays it today. B is the full organ (organo pleno), as historically informed organists play the whole work: one colour throughout. The last pair asks about the one change they often make, a lighter second manual for the manual-only variations (11, 13-15).</p>
   <div id="list"></div>
   <p class="muted">What I would like to hear back: A or B for the whole work; and, if B, whether variations 11 and 13-15 go to the lighter manual (P or M).</p>
@@ -38,11 +39,11 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 <script>
 const PIECES = [
   { id: "bwv582-open", title: "The ground and variations 1-2 (bars 0-12)", note: "The pedal alone states the ground, then the manuals enter.", opts: [
-    ["A", "Today: the manuals on the Principal 8\u2032 (and 4\u2032), the pedal 16\u2032 + 8\u2032."],
+    ["A", "Today: the game changes stops with the form (the flutes, the principals, the full organ at the climax)."],
     ["B", "Full organ: the principal chorus with its mixture on the manuals, the pedal with its reed and 16\u2032."]] },
   { id: "bwv582-fugue", title: "The fugue's opening (bars 169-180)", note: "The subject in the alto with its countersubject in the tenor, then the soprano's answer.", opts: [
-    ["A", "Today: Principal 8\u2032, pedal 16\u2032 + 8\u2032."],
-    ["B", "Full organ."]] },
+    ["A", "Today: the game changes stops with the form (here the principals for the entries)."],
+    ["B", "Full organ, fixed for the whole piece."]] },
   { id: "bwv582-v10-12", title: "Variations 10, 11 and 12 (bars 81-104)", note: "Variation 11 has no pedal: the ground moves to the soprano. Both clips are on the full organ; listen at about 0:20 and 0:40.", opts: [
     ["P", "Full organ throughout, variation 11 included."],
     ["M", "Variation 11 on a lighter second manual (the principals without the mixture), back to the full organ for variation 12."]] },

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Schübler Organ Listening</title>
+<style>
+  :root { --bg: #0b0d18; --card: #141833; --fg: #ece6cf; --muted: #9aa1c8; --line: #2a3160; --gold: #f4e9a8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 6px; color: var(--gold); }
+  h2 { font-size: 17px; margin: 28px 0 8px; color: var(--gold); }
+  p { margin: 6px 0; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tag { font-weight: 700; font-size: 20px; color: var(--gold); min-width: 34px; }
+  .name { font-weight: 600; }
+  button { min-width: 92px; min-height: 40px; border-radius: 8px; border: 1px solid var(--gold); background: transparent; color: var(--fg); font-size: 15px; cursor: pointer; }
+  button.on { background: var(--gold); color: #111; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 10px; cursor: pointer; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 2px; }
+  .blind .name, .blind .note { visibility: hidden; }
+  label { font-size: 14px; color: var(--muted); }
+  ul { margin: 6px 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Schübler Chorales: how should the organ be registered?</h1>
+  <p>Your ruling (D1110): follow historically informed organists and Bach's own stop marks. Each hand and the pedal play on their own keyboard, so each line gets its own colour, and each line sounds at the octave Bach marked (the pedal "16 Fuß" an octave down, "4 Fuß" an octave up). These clips are the real game engine through the phone mix, with Herr Bach playing the part offered to you first.</p>
+  <p class="muted">Every clip is matched in loudness, so you compare colour, not volume. Nothing in the game changes until you choose: the six chorales stay in the developer view.</p>
+
+  <h2>1. "Wachet auf" (BWV 645): the opening and the first line of the hymn</h2>
+  <p>Bars 1 to 16 at quarter = 66 (about a minute). The right hand plays the famous tune of the opening. The hymn enters in the left hand at bar 13 (about 46 seconds in). The pedal plays the bass.</p>
+  <p><label><input type="checkbox" id="blind"> Hide the names (listen blind; untick to see them)</label></p>
+  <div id="c645"></div>
+
+  <h2>2. My recommended registration in three more chorales</h2>
+  <p>The same rule each time: a flute or principal for the lively line, the trumpet for the hymn, a soft 16-foot pedal.</p>
+  <div id="others"></div>
+
+  <h2>The bass on a phone</h2>
+  <p class="muted">Your rule: the bass stays audible. I measured each line alone through the phone model (how far under the loudest other line the bass sits; the game's limit is about 6). A: 10.1, too weak (the plain organ's pedal disappears on a phone). B: 3.8. C: 2.0. 649: 4.7. 650: 4.0. 648: 5.7, after raising its pedal 2 dB (the loud "forte" hymn had pushed it to 7.7). Not on this page, 646: 5.4 after raising its left hand (the bass there, at 16 Fuß) 3 dB; 647: 4.9. Each hymn's loudness is set once for the whole piece, never by the score.</p>
+
+  <h2>What to decide</h2>
+  <ul>
+    <li><b>For "Wachet auf": A, B or C?</b> My recommendation is <b>B</b>.</li>
+    <li><b>The other chorales:</b> do 649, 650 and 648 sound right with the same choice? If you choose C, I will put the cornet on the hymn in all six instead of the trumpet.</li>
+    <li><b>648's "Dextra forte":</b> the hymn is 2 dB louder than the other lines for the whole piece, because Bach asked for a strong stop. Is that enough, too much, or not wanted?</li>
+  </ul>
+  <p class="muted">Notes from Mutopia's LilyPond files: 645 typeset by Bart Golsteijn (Mutopia no. 601, CC BY-SA 2.5); 648, 649, 650 by Urs Metzger (public domain). Ornaments checked against the Neue Bach-Ausgabe. How the clips were made: data/sources/schuebler/listening/README.md.</p>
+</main>
+<script>
+const C645 = [
+  ['645-A-principal', 'A: PIPE ORGAN as it is', 'All three lines on the same Principal stop, the game\'s organ as it plays the chorales today (the pedal at its marked octave, nothing added under it). One colour for everything: the hymn does not stand out from the right hand.'],
+  ['645-B-trompete', 'B: flute, trumpet, soft pedal (recommended)', 'Right hand on a flute (Gedackt 8\' with a 4\' flute), the hymn on the trumpet stop (the one you liked in D357), the pedal on a soft Subbass 16\' with an 8\' principal. Each keyboard its own colour, as organists play it; the hymn carries clearly across the right hand.'],
+  ['645-C-cornet', 'C: flute, cornet, soft pedal', 'As B, but the hymn on a cornet (a solo mixture of five flute pipes per note: the "Sesquialtera" colour). Softer and more hollow than the trumpet, a French and North German favourite for a hymn tune.'],
+];
+const OTHERS = [
+  ['649', '649 "Ach bleib bei uns", bars 9 to 19', 'The hymn on top on the trumpet, the cello-like left hand (your part) on the Principal, the pedal soft 16\'. The hymn enters at bar 15 (about 24 seconds in).'],
+  ['650', '650 "Kommst du nun, Jesu", bars 1 to 16', 'The violin-like right hand (your part) on the flute, the bass in the left hand on the Principal, the hymn in the pedal at 4 Fuß on the trumpet (an octave up, in the middle of the texture). The hymn enters at bar 13 (about 40 seconds in).'],
+  ['648', '648 "Meine Seele", bars 1 to 16: "Dextra forte"', 'Bach wrote "Dextra forte": the right hand plays the hymn alone, on a strong stop. Here the trumpet, 2 dB louder than the other lines for the whole piece. Alto and tenor (Bach\'s "Sinistra", both in the left hand) share one flute colour; the pedal soft 16\'. The hymn enters at bar 9 (about 24 seconds in).'],
+];
+let cur = null;
+function card(rootId, list, letters) { const root = document.getElementById(rootId); list.forEach(([id, name, note], i) => {
+  const c = document.createElement('div'); c.className = 'card';
+  c.innerHTML = `<div class="head"><span class="tag">${letters[i]}</span><button>Play</button><span class="name">${name}</span></div><p class="muted note">${note}</p><div class="bar"><i></i></div>`;
+  const a = new Audio(`${id}.mp3`); a.preload = 'none';
+  const btn = c.querySelector('button'), fill = c.querySelector('.bar i');
+  btn.onclick = () => {
+    if (cur && cur.a !== a) { cur.a.pause(); cur.btn.classList.remove('on'); cur.btn.textContent = 'Play'; }
+    if (a.paused) { a.play(); btn.classList.add('on'); btn.textContent = 'Pause'; cur = { a, btn }; } else { a.pause(); btn.classList.remove('on'); btn.textContent = 'Play'; }
+  };
+  a.ontimeupdate = () => { fill.style.width = a.duration ? (100 * a.currentTime / a.duration) + '%' : '0'; };
+  a.onended = () => { btn.classList.remove('on'); btn.textContent = 'Play'; };
+  c.querySelector('.bar').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); if (a.duration) a.currentTime = a.duration * (e.clientX - r.left) / r.width; };
+  root.appendChild(c);
+}); }
+card('c645', C645, ['A', 'B', 'C']);
+card('others', OTHERS, ['649', '650', '648']);
+document.getElementById('blind').onchange = (e) => document.body.classList.toggle('blind', e.target.checked);
+</script>
+</body>
+</html>

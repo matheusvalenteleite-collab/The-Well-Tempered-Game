@@ -11,7 +11,7 @@ import { presetById } from "../touch/sound.ts";
 import { Emblem } from "./FuguePicker.tsx";
 import { keyLabel } from "./emblem.ts";
 import { pieceWord } from "./piece-word.ts";
-import { areaOf, BEFORE_JUDGING, bestScore, CHORALE_IDS, foldsOf, OWN_TAB_SECTIONS, liteAll, liteExtra, liteLevel, liteTabOf, liteTabs, MORE_SECTIONS, startHere, type LiteTab } from "./lite.ts";
+import { areaOf, BEFORE_JUDGING, bestScore, CHORALE_IDS, foldOf, foldsOf, OWN_TAB_SECTIONS, liteAll, liteExtra, liteLevel, liteTabOf, liteTabs, MORE_SECTIONS, startHere, type LiteTab } from "./lite.ts";
 import { popTitle } from "./PlayPop.tsx";
 import { keyTint } from "../touch/MusicBox.tsx";
 
@@ -55,6 +55,9 @@ const storedFolds = (): string[] => {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
 };
 const storedScroll = (): Record<string, number> => readJson<Record<string, number>>(() => sessionStorage, SCROLL_KEY, {});
+// D1131: the folders a piece is listed in (lite.ts, so that tests can import them without the .tsx).
+export { foldOf, foldsOf };
+
 export function storedTab(): LiteTab {
   try {
     const v = localStorage.getItem(TAB_KEY);

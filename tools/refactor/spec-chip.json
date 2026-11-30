@@ -1,0 +1,80 @@
+{
+"dir": "chip",
+"d": "D1135",
+"chunks": [
+{
+"line": 37,
+"file": "timbre.ts",
+"about": "Timbre, the tremulant parts, the room of a sound."
+},
+{
+"line": 44,
+"file": "basics.ts",
+"about": "The engine's small helpers and constants: sounding pitch, voice caps, phone levels, the soft clip."
+},
+{
+"line": 168,
+"file": "rooms.ts",
+"about": "Echoes and rooms (REVERBS)."
+},
+{
+"line": 260,
+"file": "drum-kits.ts",
+"about": "The recorded drum kits (jazz, pet, bossa, brush, KIT_DRUMS)."
+},
+{
+"line": 371,
+"file": "texture.ts",
+"about": "Texture gain: onsets, held notes, accents."
+},
+{
+"line": 451,
+"file": "kit-mix.ts",
+"about": "The kits' sources, mixes and files; the score mix."
+},
+{
+"line": 633,
+"file": "meters.ts",
+"about": "Meters and the music's kind."
+},
+{
+"line": 660,
+"file": "band-kits.ts",
+"about": "The Latin and rock kits and grooves."
+},
+{
+"line": 729,
+"file": "envelopes.ts",
+"about": "Band echo, hall, the chip envelopes and sweeps."
+},
+{
+"line": 753,
+"file": "bag.ts",
+"about": "Bag."
+},
+{
+"line": 859,
+"file": "play-types.ts",
+"about": "Play, voicing and envelope types; held notes."
+},
+{
+"line": 1093,
+"file": "damping.ts",
+"about": "Damping, lifts, releases; sounding notes and trims."
+},
+{
+"line": 1178,
+"file": "plans.ts",
+"about": "Sound plans and openings."
+},
+{
+"line": 1274,
+"file": null
+},
+{
+"line": 5611,
+"file": "curves.ts",
+"about": "Voicing, impulses, the dark hall, curves, a silent wav."
+}
+]
+}

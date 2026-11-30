@@ -25,6 +25,7 @@ import { rowsOf } from "../src/bench/lab/replay.ts";
 import { UNIT_S, type LabLog, type LabPassage } from "../src/bench/lab/log.ts";
 import { FUOCO_NOTES, type ProtoGame } from "../src/bench/proto-game.ts";
 import { synthRun } from "../tools/lab/lab-synth.ts";
+import { chipSource } from "./chip-src.ts";
 
 const II18: LabPassage = { piece: "wtc2f18", voice: 0, fromBar: 1, toBar: 8, bpm: 83, tempoPct: 100, proto: "ladder", wait: false, bt: false, reading: null };
 
@@ -130,7 +131,7 @@ test("D482: the same touches sound the same whatever the score state (streak, co
 });
 
 test("D482: the sound engine has no zone, no drive, no chime and no run-grown drums; the game names no score state in a call to it", () => {
-  const chip = readFileSync(new URL("../src/touch/chip.ts", import.meta.url), "utf8");
+  const chip = chipSource();
   assert.ok(!/\bzone\s*\(/.test(chip), "no chip.zone");
   assert.ok(!/\bzoneNow\b|\bwireDrive\b|\bdriveOn\b/.test(chip), "no CON FUOCO drive");
   assert.ok(!/\bchime\s*\(/.test(chip), "no lane chime");
