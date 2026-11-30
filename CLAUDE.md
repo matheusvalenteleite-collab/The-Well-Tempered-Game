@@ -5,7 +5,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 ## Where things are
 - **Dev branch:** `claude/wtc-touchscreen-game-pzwxs4`. **Deploy branch (GitHub Pages):** `claude/fux-gradus-two-voice-dataset-ouu87h`; deploy = PR dev → deploy branch, merged.
 - **Live site:** https://matheusvalenteleite-collab.github.io/The-Well-Tempered-Game/play.html. The version mark is in `src/bench/version.ts` ("WTC x.yy"); bump it by 0.01 per deploy.
-- **docs/DECISIONS.md** is the index; the log is split by number into `docs/decisions/` (`grep -n "^| D123 " docs/decisions/*.md`). Every decision is a D-number row; the code cites them (`D123`). Take new numbers from the end of the newest range file (next: D1108) and say which.
+- **docs/DECISIONS.md** is the index; the log is split by number into `docs/decisions/` (`grep -n "^| D123 " docs/decisions/*.md`). Every decision is a D-number row; the code cites them (`D123`). Take new numbers from the end of the newest range file (next: D1109) and say which.
 - **docs/BACKLOG.md:** what is approved, parked or paused, newest first. Read it before starting.
 - **docs/audits/CODE-AUDIT-PHASE1.md:** the code audit. Phase 2's quick wins are done (D1050-D1053); what remains is in BACKLOG. **docs/PROJECT-BRIEF.md:** a two-page description of the game to paste into Claude chat.
 
@@ -19,6 +19,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - Legato = passing a note from thumb to thumb; never teach hold-and-lift. Don't offer dull lines as the player's part.
 - Live hit-tests at 932×430 and 667×375. Invented names only for the WTC pieces. MORE BACH stays behind the ricercar.
 - **No sound change ships without the owner listening** (a listening page with A/B clips); pure level refits that fix a rule violation may ship without that.
+- **Classical instruments play only as their players can** (a lute's long leap is a fresh pluck, a harp never slides); synthesized sounds are free to try anything (D1108).
 - ZELENKA TRIO, FLUTE & HARP and BACH BRASS stay (D1067; a player's favourites). "Drag"/"slide" = vertical, "sway" = sideways (D1068).
 - Plan and show prototypes before a big build. When the owner says "choose the best", choose, and say what you chose.
 
