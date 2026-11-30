@@ -30,7 +30,7 @@ function signsOf(id: string): string[] {
 test("D1120: SCHÜBLER CHORALES, a section of the MORE tab after LITTLE PRELUDES, real titles; not among the 96", () => {
   const sec = MORE_SECTIONS.find((s) => s.id === ("schuebler" as never))!;
   assert.equal(sec.title, "SCHÜBLER CHORALES");
-  assert.deepEqual(sec.ids, ["bwv645", "bwv649", "bwv650"]);
+  assert.deepEqual(sec.ids, ["bwv645", "bwv646", "bwv647", "bwv648", "bwv649", "bwv650"]);
   const titles = MORE_SECTIONS.map((s) => s.title);
   assert.equal(titles.indexOf("SCHÜBLER CHORALES"), titles.indexOf("LITTLE PRELUDES") + 1);
   for (const id of sec.ids) {
@@ -137,4 +137,28 @@ test("D1122: the lines: 649 the hymn on top (the band's), the left hand's three 
 test("D1121: 649 has no signs (the NBA: none); 650's as the print has them (bar 30's trill on C is Mutopia's: gone), the return's bar 4 trill again in bar 57", () => {
   assert.deepEqual(signsOf("bwv649"), []);
   assert.deepEqual(signsOf("bwv650"), ["4+0 v0 F#4 T", "15+0 v2 F#4 T", "17+0 v2 F#4 T", "27+0 v2 F#4 T", "53+0 v2 A4 T", "57+0 v0 F#4 T"]);
+});
+
+test("D1123: 646, 647, 648: the lines at their stops' octaves, the hymn never offered, 647's repeat always played; 646 and 647 no signs, 648's as the NBA", () => {
+  const f6 = fugueById("bwv646"), f7 = fugueById("bwv647"), f8 = fugueById("bwv648");
+  const range = (f: ReturnType<typeof fugueById>, v: number) => [Math.min(...f.voices[v].map((n) => n[2])), Math.max(...f.voices[v].map((n) => n[2]))];
+  // 646: "2. Clav. 16 Fuß" (the left hand an octave down), "Ped. 4 Fuß" (the hymn an octave up).
+  assert.deepEqual([range(f6, 0), range(f6, 1), range(f6, 2)], [[55, 76], [26, 52], [64, 74]]);
+  assert.deepEqual(f6.playable, [0, 1]);
+  assert.equal(f6.bars.length, 33);
+  // 647: the repeat unfolded (50 bars), the hymn at 4 Fuß.
+  assert.equal(f7.bars.at(-1)!.n, 50);
+  assert.equal(f7.repeats, undefined);
+  assert.deepEqual(range(f7, 3), [55, 67]);
+  assert.deepEqual(f7.playable, [0, 1, 2]);
+  assert.equal(f7.defaultVoice, 0);
+  // 648: the hymn (20 notes) the band's; alto, tenor (first) and the pedal at 16 Fuß offered.
+  assert.deepEqual(f8.voices.map((v) => v.length), [20, 122, 129, 155]);
+  assert.deepEqual(f8.playable, [1, 2, 3]);
+  assert.equal(f8.defaultVoice, 2);
+  assert.deepEqual(range(f8, 3), [24, 50]);
+  assert.deepEqual(signsOf("bwv646"), []);
+  assert.deepEqual(signsOf("bwv647"), []);
+  assert.deepEqual(signsOf("bwv648"), ["14+1.5 v1 E4 T", "23+2 v2 D4 QE4", "23+2.5 v2 B3 QC4"]);
+  for (const id of ["bwv646", "bwv647", "bwv648"]) assert.equal(PIECE_SOUND[id], "chamberOrgan");
 });

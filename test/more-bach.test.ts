@@ -29,7 +29,7 @@ const SUITE = 7;
 /** D1101: LITTLE PRELUDES: the Prelude in G minor, BWV 930. */
 const LITTLE = 1;
 /** D1120: the Schübler Chorales (BWV 645 first; D1122: 649, 650; D1123: 646-648). */
-const SCHUEBLER = 3;
+const SCHUEBLER = 6;
 /** D1089: the Mass in B minor: Kyrie II. D1092: and Gratias and Dona nobis pacem. D1094: and twelve more movements (the arias and smaller choruses). D1096: and Kyrie I, the first big chorus. D1100: and the eleven remaining choruses (the Sanctus in two pieces; the Osanna's written-out repeat, no. 25, counted once): 27 pieces. */
 const MASS = 27;
 
@@ -48,7 +48,7 @@ test("D340: MORE BACH: the Art of Fugue (11 contrapuncti, 2 mirror fugues each r
     assert.equal(f.voices.length, f.voiceNames.length, f.id);
     // (BWV 228's second section: choir II sings only its last six bars. D348: a concerto's band may rest a movement, or nearly: the strings in BWV 1061's Adagio, a harpsichord's inner notes; the voices offered sound.)
     if (f.collection === "hconcerto") assert.ok(f.playable!.every((v) => f.voices[v].length > 20), `${f.id}: every voice offered sounds`);
-    else assert.ok(f.voices.every((v) => v.length > (f.id === "bwv228-2" ? 15 : 20)), `${f.id}: every voice sounds`);
+    else assert.ok(f.voices.every((v) => v.length > (f.id === "bwv228-2" ? 15 : f.id === "bwv648" ? 19 : 20)), `${f.id}: every voice sounds`); // D1123: BWV 648's hymn is twenty long notes (the Magnificat tone)
     assert.ok(f.bars.length > 10 && f.length > 0 && f.credit && (f.source?.includes("mutopiaproject.org") || f.source?.includes("imslp.org") || f.source?.includes("musescore.com") || f.source?.includes("archive.org/download/bach-gesellschaft-ausgabe")), f.id); // D755: BWV 906, transcribed from the Bach-Gesellschaft print
     // The notes sorted, inside the piece, on staff steps that agree with their pitch (C4 = 28).
     for (const v of f.voices) for (let i = 0; i < v.length; i++) {

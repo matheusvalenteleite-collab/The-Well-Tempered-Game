@@ -378,6 +378,10 @@ function moreBachSounds(): Record<string, string> {
     // D1122: and 649, 650.
     "bwv649": "chamberOrgan",
     "bwv650": "chamberOrgan",
+    // D1123: and 646, 647, 648.
+    "bwv646": "chamberOrgan",
+    "bwv647": "chamberOrgan",
+    "bwv648": "chamberOrgan",
     "bwv1043-2": "super16",
     "bwv228-2": "soloVoices",
     // D1088: Kyrie II on SOLO VOICES with the doubling instruments (BAROQUE BAND, 6 dB under the voices) on their own seats (sound.ts, 13 seats).
