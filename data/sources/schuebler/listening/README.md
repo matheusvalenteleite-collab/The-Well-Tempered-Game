@@ -1,0 +1,17 @@
+# How the Schübler registration listening page was made (public/dev/schuebler-organ/; 30 November 2026; D1124)
+
+1. `npx vite --port 5321 --strictPort` (the dev server: render.cjs imports the game's own modules).
+2. `node render.cjs 5321 clips.json <scratch>/r` and `node render.cjs 5321 solos.json <scratch>/r` (and `solos2.json`, 646 and 647):
+   each clip from data/touch/more-bach.json through the real engine offline (the Mass page's render-kyrie.cjs way), PIPE ORGAN with the
+   clip's line-up put in as the piece's own (Preset.pieces), Herr Bach's demonstration on the voice offered first, a phone context,
+   stereo f32 at 32 kHz. ProtoGame's `bpm` counts quarter notes in every metre (650 at 83 = dotted quarter 55; 648 at 60 = dotted quarter 40).
+   A `solo` clip is one line alone (every other seat 80 dB down, every note still played).
+3. `python3 -I measure.py <scratch>/r`: each render's loudness full range and through the phone model (tools/touch/bass-phone/measure.py's:
+   mono, two 600 Hz high-passes, ebur128), and for each clip the bass gap (the loudest other line alone minus the bass alone, LU).
+4. `node encode.cjs <scratch>/r public/dev/schuebler-organ 645-A-principal 645-B-trompete 645-C-cornet 649 650 648`: -20 LUFS integrated,
+   a limiter at -1 dBFS, a 1.5 s fade-out, MP3 96 kbps stereo.
+
+Measured (phone LUFS of each line alone, top line first; bass gap):
+645 A (Principal ×2, orgPedal8) -31.9 / -37.3 / -42.0, gap 10.1 · B (orgFlute, orgTrompete, orgSubbass) -36.2 / -34.3 / -38.1, gap 3.8 ·
+C (orgFlute, orgCornet, orgSubbass) -36.1 / -38.3 / -38.1, gap 2.0 · 649 -31.0 / -32.3 / -35.7, gap 4.7 · 650 -32.4 / -32.2 / -36.2, gap 4.0 ·
+648 (hymn +2 dB, pedal +2 dB) -29.6 / -37.1 / -38.0 / -35.3, gap 5.7 (7.7 before the pedal's +2) · 646 (left hand +3 dB) gap 5.4 (8.3 before) · 647 gap 4.9.
