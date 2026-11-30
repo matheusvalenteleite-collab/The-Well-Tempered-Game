@@ -6,8 +6,10 @@ DECISIONS.md (or delete it) when it is done or dropped.
 ## Clavier-Übung III (BWV 552, 669-689) (30 November 2026; rulings D1129-D1133)
 
 Clavier-Übung III: research done (docs/research/CLAVIER-UEBUNG-III.md); St Anne fugue first, organ sound heard first; one
-ORGAN area with sub-folders. The picker fix (D1132) is merged. Next: the ORGAN area prototype (a second folder level),
-then the St Anne fugue (BWV 552/2) with its listening page. Later: the Prelude BWV 552/1, the chorale preludes (676, 677 first).
+ORGAN area with sub-folders. The picker fix (D1132) is live (WTC 3.54). **ORGAN area (D1131) built on dev, not deployed until the owner
+has seen the prototype** (docs/research/organ-area-prototype-667.png; its CLAVIER-ÜBUNG III card a stand-in): ORGAN ›
+CLAVIER-ÜBUNG III, SCHÜBLER CHORALES, ORGELBÜCHLEIN: CHRISTMAS, PRELUDES AND FUGUES (BWV 582 moved there from FANTASIAS
+AND FUGUES). Then the St Anne fugue (BWV 552/2) with its listening page. Later: the Prelude BWV 552/1, the chorale preludes (676, 677 first).
 
 ## Orgelbüchlein (BWV 599-644): Christmas built (D1126), organ colours waiting for the owner's ear (30 November 2026)
 
