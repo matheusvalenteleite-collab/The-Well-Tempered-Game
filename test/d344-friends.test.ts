@@ -1,13 +1,13 @@
 /** D344 (WTC 1.57): one reading a fugue for the friends, HOW TO PLAY in three levels, DRUMS as a backing track. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { FUGUES, fugueById, beatOf } from "../src/touch/fugue.ts";
 import { RULE_LEVELS, RULES } from "../src/bench/lite.ts";
 import { PT } from "../src/i18n/pt.ts";
 import { ES } from "../src/i18n/es.ts";
 import { BACKING_GROOVE, BACKING_LEVEL, BACKING_HIGHPASS_HZ, grooveHits, grooveNow, presetById, PRESETS, setBacking, setDrums, setPreset } from "../src/touch/sound.ts";
 import { PIECE_SOUND, soundFor } from "../src/touch/piece-sound.ts";
+import { gameSource } from "./game-src.ts";
 
 const book1 = FUGUES.filter((f) => f.book === 1).map((f) => f.id);
 
@@ -63,6 +63,6 @@ test("D344: DRUMS (the friends' backing) plays under every Book I fugue's sound,
 });
 
 test("D344: the game's judging never reads the drums", () => {
-  const src = readFileSync("src/bench/proto-game.ts", "utf8");
+  const src = gameSource();
   assert.doesNotMatch(src, /backingOn|grooveNow|setBacking/);
 });

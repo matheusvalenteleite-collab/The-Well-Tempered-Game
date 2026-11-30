@@ -201,7 +201,8 @@ Also done (WTC 3.34, D1054): `pieces.json` split into stubs plus one chunk of no
 Giant files (the owner, 30 Nov: "yes" to sound.ts first, then chip.ts and stage-bg.ts; Prettier and ESLint only on files as
 they are touched; the bench-to-game rename dropped): sound.ts split, move only (D1119; tools/refactor/); stage-bg.ts split,
 one file per world (D1128). chip.ts split, its big methods moved out as functions
-(D1135). Next (not started, to ask the owner): proto-game.ts (the game engine, 6,000 lines) and BenchApp.tsx. Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
+(D1135). proto-game.ts split, its big methods moved out as functions (D1145). Left:
+BenchApp.tsx (one 2,000-line React component: splitting it means new hooks and sub-components, not a move). Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
 `public/sheet` (11 MB) deleted with the SHEET display modes (D1077, WTC 3.41). Owner to do: run `tools/delete-merged-branches.sh` (see docs/audits/MERGED-BRANCHES.md); set GitHub's default
 branch to the dev branch.
 

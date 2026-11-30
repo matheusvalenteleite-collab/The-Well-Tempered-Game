@@ -1,0 +1,11 @@
+{"dir":"game","d":"D1145","groups":[
+{"file":"step.ts","about":"The game's frame step and the sweep of missed notes.","methods":["step","sweepMisses"]},
+{"file":"demo.ts","about":"The demo: its run and its plan.","methods":["demoRun","demoPlan"]},
+{"file":"verdict.ts","about":"Judging: the run's end, a note's verdict, the entries, the piece's end, the results.","methods":["runEnd","verdict","judgeEntries","judgeEnd","results"]},
+{"file":"touch-input.ts","about":"The thumbs: down, strike, move, up; preparations, holds and slurs.","methods":["down","strikeWith","move","up","prepareFor","prepLift","holdOvers","prepPress","slurNext","slurWaits"]},
+{"file":"ornaments.ts","about":"Ornaments: their legs, free ornaments and gestures, the sounding parts, trill steps.","methods":["ornamentLegs","freeReadable","freeGesture","freeOrnament","soundParts","trillStep"]},
+{"file":"slides.ts","about":"Slides: missed, Glenn's, tracks (slide, coulé, harp), slide-ins, drags, colours, taken.","methods":["slideMissed","glennSlide","slideTrack","couleTrack","harpTrack","glennFrames","slideInStart","slideInFire","slideTo","dragConnect","slideColour","slideTaken"]},
+{"file":"play.ts","about":"Playing a note (play).","methods":["play"]},
+{"file":"lanes.ts","about":"Lanes, the pedal and the arcs' cues.","methods":["lanesOf","pedalTake","arcCues","arcCues2","pedalStep"]},
+{"file":"repeat.ts","about":"Resume, repeats and stopping.","methods":["resume","repeatLand","repeatSettle","stopAll"]}
+]}

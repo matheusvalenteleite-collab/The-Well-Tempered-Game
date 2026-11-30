@@ -6,6 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { gameSource } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const store = new Map<string, string>();
@@ -41,7 +42,7 @@ test("D506: the game's pages gate the sensor, the calibration and the settings r
   assert.match(app, /if \(platform === "mobile" && MECH\.hardTap\) g\.strikes = motionStrikes/);
   assert.equal((app.match(/\{platform === "mobile" && MECH\.hardTap && <HardTapSetting \/>\}/g) ?? []).length, 2);
   assert.doesNotMatch(app, /\{platform === "mobile" && <HardTapSetting \/>\}/);
-  assert.match(src("src/bench/proto-game.ts"), /const strike = !MECH\.hardTap \? undefined :/);
+  assert.match(gameSource(), /const strike = !MECH\.hardTap \? undefined :/);
 });
 
 test("D506: the texts say the strong zone (D387's wording), translated", async () => {

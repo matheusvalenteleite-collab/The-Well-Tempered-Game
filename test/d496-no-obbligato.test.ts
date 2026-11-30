@@ -12,6 +12,7 @@ import { HOWTO } from "../src/bench/howto-text.ts";
 import { PT } from "../src/i18n/pt.ts";
 import { ES } from "../src/i18n/es.ts";
 import { BAND_ENTRY_DB, PLAYER_ENTRY_DB } from "../src/touch/player-lift.ts";
+import { gameSource } from "./game-src.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const src = (p: string) => readFileSync(join(root, p), "utf8");
@@ -24,7 +25,7 @@ test("D496: no OBBLIGATO in the game's code: its modules gone, no offer, boost, 
     assert.doesNotMatch(s, /from "\.\/(obbligato|ObbligatoOffer)(\.tsx?)?"/, f);
     assert.doesNotMatch(s, /tb-obbligato|obbligatoOn|acceptOffer|offerEffect|voiceFx|VOICE_FX|recordedOnly|OBB_TINGE|\bboosts\b|\blayerOf\b/, f);
   }
-  const g = src("src/bench/proto-game.ts");
+  const g = gameSource();
   assert.doesNotMatch(g, /\boffer\b\s*:/, "no offer on the game");
   assert.doesNotMatch(g, /obbStep|obbFx|obbPlans|obbGrade/);
   assert.doesNotMatch(src("src/bench/protos.ts"), /obbligato\?|obbRng/);

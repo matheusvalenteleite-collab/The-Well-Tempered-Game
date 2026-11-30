@@ -26,6 +26,7 @@ import { UNIT_S, type LabLog, type LabPassage } from "../src/bench/lab/log.ts";
 import { FUOCO_NOTES, type ProtoGame } from "../src/bench/proto-game.ts";
 import { synthRun } from "../tools/lab/lab-synth.ts";
 import { chipSource } from "./chip-src.ts";
+import { gameSource } from "./game-src.ts";
 
 const II18: LabPassage = { piece: "wtc2f18", voice: 0, fromBar: 1, toBar: 8, bpm: 83, tempoPct: 100, proto: "ladder", wait: false, bt: false, reading: null };
 
@@ -139,7 +140,7 @@ test("D482: the sound engine has no zone, no drive, no chime and no run-grown dr
   const sound = readFileSync(new URL("../src/touch/sound.ts", import.meta.url), "utf8");
   assert.ok(!/export function layerHits/.test(sound), "no drums grown by the run");
   // Every call the game makes into the engine, its arguments free of the score's state.
-  const game = readFileSync(new URL("../src/bench/proto-game.ts", import.meta.url), "utf8");
+  const game = gameSource();
   const calls = game.match(/this\.chip\.[a-zA-Z]+\??\.?\([^;]*\)/g) ?? [];
   assert.ok(calls.length > 3);
   for (const c of calls) assert.ok(!/\b(streak|combo|mult|crowd|hits|score|pleno|zone|accuracy|perfects|chain)\b/.test(c), c);
