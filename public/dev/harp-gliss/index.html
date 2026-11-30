@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Harp Slide Listening</title>
+<style>
+  :root { --bg: #0b0d18; --card: #141833; --fg: #ece6cf; --muted: #9aa1c8; --line: #2a3160; --gold: #f4e9a8; --mark: #7eb2ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 6px; color: var(--gold); }
+  h2 { font-size: 17px; margin: 28px 0 8px; color: var(--gold); }
+  p { margin: 6px 0; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tag { font-weight: 700; font-size: 20px; color: var(--gold); min-width: 34px; }
+  .name { font-weight: 600; }
+  button { min-width: 84px; min-height: 40px; border-radius: 8px; border: 1px solid var(--gold); background: transparent; color: var(--fg); font-size: 15px; cursor: pointer; }
+  button.on { background: var(--gold); color: #111; }
+  .bar { position: relative; height: 6px; background: var(--line); border-radius: 3px; margin-top: 10px; cursor: pointer; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 3px; }
+  .bar b { position: absolute; top: -4px; width: 2px; height: 14px; background: var(--mark); }
+  .pair { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  ul { margin: 6px 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The harp: what should a slide do?</h1>
+  <p>FLUTE &amp; HARP, with you on the harp. A harpist cannot bend a note, slur two notes or slide from one pitch to the next: each string gives one pitch, plucked. What a harpist <i>can</i> do when the music leaps is a <b>glissando</b>: the hand sweeps across the strings between the two notes, each string sounding (the notes of the scale, as the pedals are set for the key), quick and light, and lands on the next note, which is plucked as usual.</p>
+  <p>Today the game does something no harpist could on some leaps: on a leap down it slides the pitch of the plucked string (a whoop), and on a leap up it adds two full-strength grace notes and plucks the written note a little late.</p>
+  <p class="muted">Each passage is played twice by the game itself (the real engine, phone sound), with a thumb dragging up or down on the leaps of a fourth or more and passing the other notes thumb to thumb. <b>A</b> is today; <b>B</b> is the harpist's way. Each is given with the whole trio, then with your harp alone, so it is easy to hear. All clips are matched in loudness. The blue marks on each bar show where the thumb slid.</p>
+
+  <div id="clips"></div>
+
+  <h2>What B does, exactly</h2>
+  <ul>
+    <li><b>A slide over a fourth or more:</b> the strings between the two notes sound one after another as your thumb moves, in the direction it moves (a quick drag, a quick sweep; a slow drag, a slower one), each about 10 dB softer than a plucked note, left to ring and die away. Then the note you slid to is plucked on time, as usual.</li>
+    <li><b>A slide over a second or a third:</b> there is nothing to sweep, so the next note is simply plucked again.</li>
+    <li><b>Passing a note from thumb to thumb:</b> the new string is plucked and the one before is left ringing for a moment (today it is stopped as the new one sounds). A harp's strings ring on unless the harpist damps them.</li>
+    <li>Never a pitch slide on the harp. The notes of the sweep come only from your gesture: they are not added to the score, and the written notes are unchanged.</li>
+  </ul>
+
+  <h2>What to decide</h2>
+  <p><b>1.</b> Should the harp's slide be the harpist's glissando (B) in the game?</p>
+  <p><b>2.</b> If yes: is the sweep's loudness right (about 10 dB under the plucked notes), and should the string before ring on when you pass the note from thumb to thumb?</p>
+  <p class="muted">Nothing in the game changes yet: B is behind a switch in the Lab (DRAG › Harp's slide), off. The lute has no sound in the game since it was withdrawn; its old, unused long-leap glissando has been removed (a lutist plucks a long leap afresh).</p>
+</main>
+<script>
+const PASSAGES = [
+  ['p1', 'Fugue II/18 (G sharp minor), bars 5 to 9', 'The harp has the middle line. Three leaps of a fourth, slid upward with a quick drag (about 0.15 s).'],
+  ['p2', 'Fugue II/18, bars 35 to 38', 'Wider leaps: up a seventh, down a sixth, up a sixth (quick drags).'],
+  ['p3', 'Fugue I/17 (A flat major), bars 1 to 3', 'The subject in the harp. Leaps of a fifth, a sixth and a fourth, with a slow drag (about 0.4 s): a slower sweep.'],
+];
+let clips = {};
+let cur = null;
+function player(file, label, slid, secs) {
+  const c = document.createElement('div');
+  c.innerHTML = `<div class="head"><button>Play</button><span class="name">${label}</span></div><div class="bar"><i></i></div>`;
+  const a = new Audio(`${file}.mp3`); a.preload = 'none';
+  const btn = c.querySelector('button'), fill = c.querySelector('.bar i'), bar = c.querySelector('.bar');
+  for (const t of slid || []) { const m = document.createElement('b'); m.style.left = (100 * (t + 0.05) / secs) + '%'; bar.appendChild(m); }
+  btn.onclick = () => {
+    if (cur && cur.a !== a) { cur.a.pause(); cur.btn.classList.remove('on'); cur.btn.textContent = 'Play'; }
+    if (a.paused) { a.play(); btn.classList.add('on'); btn.textContent = 'Pause'; cur = { a, btn }; } else { a.pause(); btn.classList.remove('on'); btn.textContent = 'Play'; }
+  };
+  a.ontimeupdate = () => { fill.style.width = a.duration ? (100 * a.currentTime / a.duration) + '%' : '0'; };
+  a.onended = () => { btn.classList.remove('on'); btn.textContent = 'Play'; };
+  bar.onclick = (e) => { const r = bar.getBoundingClientRect(); const d = a.duration || secs; a.currentTime = d * (e.clientX - r.left) / r.width; };
+  return c;
+}
+function build() {
+  const root = document.getElementById('clips');
+  PASSAGES.forEach(([id, title, note], k) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<div class="head"><span class="tag">${k + 1}</span><span class="name">${title}</span></div><p class="muted">${note}</p><div class="pair"></div>`;
+    const pair = c.querySelector('.pair');
+    const info = clips[`A-${id}`] || {};
+    const secs = { p1: 10.7, p2: 9.7, p3: 12.2 }[id];
+    pair.appendChild(player(`A-${id}`, 'A, today: the trio', info.slid, secs));
+    pair.appendChild(player(`B-${id}`, 'B, the glissando: the trio', info.slid, secs));
+    pair.appendChild(player(`A-${id}-solo`, 'A, today: the harp alone', info.slid, secs));
+    pair.appendChild(player(`B-${id}-solo`, 'B, the glissando: the harp alone', info.slid, secs));
+    root.appendChild(c);
+  });
+}
+fetch('clips.json').then((r) => r.json()).then((j) => { clips = j; }).catch(() => {}).finally(build);
+</script>
+</body>
+</html>

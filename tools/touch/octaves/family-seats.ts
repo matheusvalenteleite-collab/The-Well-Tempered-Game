@@ -15,7 +15,7 @@
 import type { PatchId } from "../../../src/touch/sound.ts";
 import type { Family } from "../../../src/touch/families.ts";
 
-type Lists = Partial<Record<"wood" | "strings" | "brass" | "continuo", readonly PatchId[]>>;
+type Lists = Partial<Record<"voice" | "timpani" | "wood" | "strings" | "brass" | "continuo", readonly PatchId[]>>;
 
 /**
  * Per sound, each family's instruments from the highest to the lowest range. Only sounds with instruments of the family are listed; the
@@ -43,13 +43,38 @@ export const FAMILY_SEATS: Readonly<Record<string, Lists>> = {
   chorinho: { wood: ["c2Flute", "c2Flute", "c2Clarinet", "c2Clarinet"] },
   bossaNova: { wood: ["b2Flute", "b2Flute", "b2Sax", "b2Sax"] },
   vaudeville: { wood: ["vdClarinet", "vdClarinet", "vdClarinet", "vdBassoon"], brass: ["vdTuba"] },
+  // D1125 (the listening page for the Mass's big choruses on synthesized sounds; no default changes): SWITCHED-ON and SID 64 seat each family on a
+  // simple timbre of its own (sound.ts anaVoice… / sidVoice…): the sung voices a soft round tone, the strings a reedy one, the winds a hollow
+  // flute-like one, the brass (the timpani with them) an edged one, the continuo a firm round bass. One timbre a family, the timpani (a brass line by name) a short thump of their own.
+  analog: { timpani: ["anaTimp"], voice: ["anaVoice"], wood: ["anaWind"], strings: ["anaString"], brass: ["anaBrass"], continuo: ["anaBass"] },
+  sid64: { timpani: ["sidTimp"], voice: ["sidVoice"], wood: ["sidWind"], strings: ["sidString"], brass: ["sidBrass"], continuo: ["sidFloor"] },
 };
+
+/**
+ * D1125: a synthesized sound's own places for the families (pan, level), an orderly spread: the sung voices in the middle (close together),
+ * the strings to the left, the winds to the right, the brass (the timpani with them) behind on the right, the continuo in the middle. Only the
+ * sounds listed; every other sound keeps the pan of the sound's own voicing (chip.ts voicing). `rear` is the level of the instruments behind.
+ */
+export const FAMILY_PLACES: Readonly<Record<string, { voice: readonly [number, number]; strings: readonly [number, number]; wood: readonly [number, number]; brass: readonly [number, number]; continuo: number; rear: number }>> = {
+  analog: { voice: [-0.14, 0.14], strings: [-0.6, -0.25], wood: [0.25, 0.6], brass: [0.6, 0.8], continuo: 0, rear: 0.84 },
+  sid64: { voice: [-0.14, 0.14], strings: [-0.6, -0.25], wood: [0.25, 0.6], brass: [0.6, 0.8], continuo: 0, rear: 0.84 },
+};
+
+/** D1125: the seat (pan, level) of the k-th of n lines of a family on a sound with FAMILY_PLACES, else null (the sound's own voicing). */
+export function familyPlace(sound: string, fam: Family, k: number, n: number): { pan: number; gain?: number } | null {
+  const pl = FAMILY_PLACES[sound];
+  if (!pl) return null;
+  if (fam === "continuo") return { pan: pl.continuo };
+  const [a, b] = pl[fam];
+  const pan = n <= 1 ? (a + b) / 2 : a + ((b - a) * k) / (n - 1);
+  return { pan: +pan.toFixed(4), ...(fam === "brass" ? { gain: pl.rear } : {}) };
+}
 
 /**
  * A sound with no list for a family (or none at all): the family's instruments are the sound's own upper line-up (its slots, top to bottom):
  * the woodwinds its top two, the strings its upper four, the brass its top one (its brightest instrument), the continuo its bass.
  */
-export function fallbackLists(slots: readonly PatchId[]): Required<Lists> {
+export function fallbackLists(slots: readonly PatchId[]): Required<Omit<Lists, "voice" | "timpani">> {
   return { wood: slots.slice(0, 2), strings: slots.slice(0, 4), brass: slots.slice(0, 1), continuo: [slots[slots.length - 1]] };
 }
 
@@ -58,18 +83,22 @@ export function fallbackLists(slots: readonly PatchId[]): Required<Lists> {
  * `excess(id, line)` how far the line leaves the instrument's reach (0 covered; seats.ts), `near` the tolerance within which an
  * instrument covers (seats.ts NEAR_TOL).
  */
-export function familyPatches(sound: string, families: readonly Family[], slots: readonly PatchId[], lines: readonly (readonly number[])[], excess: (id: PatchId, line: readonly number[]) => number, near: number): PatchId[] {
+export function familyPatches(sound: string, families: readonly Family[], slots: readonly PatchId[], lines: readonly (readonly number[])[], excess: (id: PatchId, line: readonly number[]) => number, near: number, names: readonly string[] = []): PatchId[] {
   const own = FAMILY_SEATS[sound] ?? {};
   const fb = fallbackLists(slots);
-  const lists = { wood: own.wood ?? fb.wood, strings: own.strings ?? fb.strings, brass: own.brass ?? fb.brass, continuo: own.continuo ?? fb.continuo };
-  const every = [...new Set([...lists.wood, ...lists.strings, ...lists.brass, ...lists.continuo, ...slots])];
+  const lists = { voice: own.voice ?? [], wood: own.wood ?? fb.wood, strings: own.strings ?? fb.strings, brass: own.brass ?? fb.brass, continuo: own.continuo ?? fb.continuo };
+  const every = [...new Set([...(own.timpani ?? []), ...lists.voice, ...lists.wood, ...lists.strings, ...lists.brass, ...lists.continuo, ...slots])];
   const sung = families.filter((f) => f === "voice").length;
   const rank = { voice: 0, wood: 0, strings: 0, brass: 0, continuo: 0 };
   return families.map((fam, v) => {
     const k = rank[fam]++;
+    // D1125: a synthesized sound's timpani line (a brass line named Timpani) its thump.
+    if (fam === "brass" && own.timpani && /^timpani/i.test(names[v] ?? "")) return own.timpani[0];
+    // D1125: a synthesized sound's one voice timbre for every sung line.
+    if (fam === "voice" && own.voice) return own.voice[0];
     // The choir: the sound's choir seats, top to bottom (five sung voices: its five slots, one each).
     if (fam === "voice") return slots[sung <= 1 ? 0 : Math.round((k * (slots.length - 1)) / (sung - 1))];
-    const list = lists[fam];
+    const list = lists[fam] as readonly PatchId[];
     const line = lines[v];
     const covers = (id: PatchId) => !line.length || Math.abs(excess(id, line)) <= near;
     // The family's list from the line's place in it (then back to the top), then every instrument of the sound, else the one missing least.

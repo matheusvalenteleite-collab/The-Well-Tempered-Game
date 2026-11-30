@@ -43,7 +43,7 @@ import type { Patch } from "../touch/sound.ts";
  * D438, THE TWO SLIDE SOUNDS. "d486": each instrument's slide gesture above (proto-game.ts slideColour).
  * "instruments": the instruments session's slide sounds instead (D424's portamento following the thumb,
  * proto-game.ts slideTrack; D426's coulé fill on the harpsichord and organ, couleTrack; the lute's left-hand
- * slur and glissando, glenn.ts luteSlur); never both on one note. The detection is D486's in either
+ * slur and glissando, D426, removed by D1124); never both on one note. The detection is D486's in either
  * (slide-rule.ts), and the piano's hairpin (D426, a level) plays in both. D488's slide-in keeps its own
  * gesture (slideColour) in every mode.
  *
