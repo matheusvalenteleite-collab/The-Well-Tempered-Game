@@ -89,7 +89,7 @@ For the game: mostly **one virtuoso line passed between the hands and the feet**
 single-line pieces (a prelude, the lute pieces) rather than a fugue: the player could take "the line" (whichever hand or the pedal
 has the running notes), which needs the line to be joined from the layers by hand (where it moves between staves), and the final
 chords divided (D363). The two pedal solos are a gift for a pedal player. Two passages (bar 23, bars 37-45) have several layers at once and need
-(bars 23 and 37-45, chords and doubled notes in the file). No tempo change inside it. **Rough work: medium**, mostly that joining.
+checking (chords and doubled notes in the file). No tempo change inside it. **Rough work: medium**, mostly that joining.
 
 ## 4. Fit with the owner's rules
 
