@@ -41,10 +41,12 @@ extracted from its `mxl.tar.gz` and `metadata.tar.gz`. Search of `PDMX.csv` (tit
 
 | BWV | MuseScore score | by (MuseScore user) | licence | contents |
 |---|---|---|---|---|
-| 552, Prelude and Fugue, whole | 5081094 (2018) | user 5199981 ("Professional production score" series) | CC0 | 322 bars, three staves (see the report for the reading) |
+| 552, Prelude and Fugue, whole | 5081094 (2018) | user 5199981 ("Professional production score" series; the username in the metadata file replaced, being offensive) | CC0 | 322 bars (prelude 205, fugue 117, numbered afresh); three staves; pedal written an octave low (16′) |
 | 670 | 6118778 (2020) | user 30015827 | CC0 | 61 bars; seven parts = the four lines, some copied at other octaves (registration); P1 staff 1 voices 1-2, P4, P6 are the lines |
 | 675 | 5897641 (2019) | user 84251 | CC0 | 50 bars; two parts, the second at sounding pitch, the first an octave up (a 4′ copy) |
 | 676 | 5910867 (2019) | user 84251 | CC0 | 127 bars; part P1 holds the three lines (staff 1 voice 1, staff 2 voice 5, staff 3 voice 9); P2-P7 are octave copies |
+
+**552/2 against the Humdrum kern (below): 2541 of 2562 notes agree (99.2%)**, PDMX pedal read an octave up.
 
 Checked against Mutopia (independent typesetting): **670: 1140 of 1141 notes agree in onset and pitch** (99.7-100% per
 voice; one note in the soprano and one cantus note to settle by the print). **676: 99.8% in every line** (2340 of 2345

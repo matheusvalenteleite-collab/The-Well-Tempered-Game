@@ -14,7 +14,7 @@ Nothing was built, no game code changed, no decision number taken. Follows `docs
    editions, mostly **CC BY-SA** (a credit line, as for the Duet in E minor). PDMX has **St Anne whole (CC0)** and three
    chorales (CC0) that **agree with Mutopia 99.8-99.9%** where both exist (670, 676). The remaining five (684, 685, 686,
    688, 689) exist only as **Wikimedia Commons MIDI labelled public domain**, usable but each line doubled at other octaves.
-   For the St Anne fugue a second, independent encoding (Humdrum, from Novello) exists as a cross-check.
+   For the St Anne fugue a second, independent encoding (Humdrum, from Novello) agrees with PDMX on 99.2% of notes.
 3. **The chorale melody is the band's, not the player's** (as asked). In 13 of the 21 the hymn tune is sounded whole in long
    notes in one voice (soprano, tenor, alto, pedal, or a canon of two voices); the player takes one of the moving lines
    around it. In the other 8 (the small fughettas, 680, 676) the tune is only quoted in the counterpoint, so every line is
@@ -33,7 +33,7 @@ Nothing was built, no game code changed, no decision number taken. Follows `docs
 | pieces | best source | rights | how checked | notes |
 |---|---|---|---|---|
 | 669-683, 687 (16 chorales) | Mutopia (Urs Metzger), Peters 8660-8662; 687 from Wolfram's Bach-Album | CC BY-SA 3.0 (683: 4.0; 687: public domain) | read whole by the game's reader; each file's own MIDI holds 99-100% of its notes | 675 and 687 have printed repeats with two endings |
-| 552, Prelude and Fugue | PDMX, MuseScore 5081094 (2018) | CC0 | see section 3 | the only full score file found |
+| 552, Prelude and Fugue | PDMX, MuseScore 5081094 (2018) | CC0 | fugue against the Humdrum file: 99.2% | the only full score file found; pedal written an octave low |
 | 552/2, fugue only | Humdrum kern, from the Novello edition, "double-entry error detection & correction" | no licence stated: cross-check only (D366) | read: 117 bars, five voices | from a public course repository |
 | 670, 675, 676 | PDMX (MuseScore 6118778, 5897641, 5910867) | CC0 | against Mutopia: 670 1140/1141 notes; 676 99.8% each line; 675 96-99% in pitch order (repeat written differently) | an independent second witness |
 | 684, 685, 686, 688, 689 | Wikimedia Commons "Organ-BWV684.mid" etc. | "Public domain" as recorded by a third-party collection; **not verified on Commons** (blocked here) | read: step-entered, one track per line, every line copied at 2-3 octaves | the only files found; no second witness |
@@ -110,10 +110,21 @@ players and editors choose differently (often the bar or half-bar kept nearly co
 owner should choose the proportions by ear. Section I's lines are slow; the player's parts come alive in II and III.
 The returning first subject in long notes is cantus-like there: band, not player.
 
-**The prelude (552/1)**, 4/4, 205 bars: a French-overture theme (dotted rhythms, full chords), an echo theme, and a
-semiquaver fugal episode, alternating like a concerto; five-part chords in the overture sections must be divided (D363).
-**PDMX's file (MuseScore 5081094, CC0) is still being extracted (a 1.9 GB archive, twice cut off); its reading follows in a
-later commit of this report.**
+**PDMX's file (MuseScore 5081094, CC0), read by the game's MusicXML reader:** one organ part, prelude and fugue in one
+score (322 bars: prelude 205, then the fugue's bar numbers start again at 1). Its time signatures are exactly the three
+sections above (8/4 = 4/2 at fugue bar 1, 6/4 at 37, 12/8 at 82). **Against the Humdrum encoding, the fugue agrees on 2541
+of 2562 notes in onset and pitch (99.2%)**, once PDMX's pedal is read an octave up (it is written at 16′ pitch, down to
+C1, below the pedalboard). About 20 notes to settle by the print, scattered (bars 33-36, 41, 48, 68-81, 86-114), and a few
+more PDMX-only notes in the last four bars (a fuller final chord). Voices move between the layers of PDMX's three staves,
+so a build must assign lines by the Humdrum file's five voices or by hand, not by layer.
+Ornament signs in PDMX: 43 inverted mordents, 6 mordents, 4 trills, 4 graces (to check against the print, D206).
+
+**The prelude (552/1)**, 2/2 in PDMX, 205 bars, about 3,600 notes: a French-overture theme (dotted rhythms, full chords),
+an echo theme and a semiquaver fugal theme, alternating like a concerto. No metre or tempo change. PDMX spreads the chords
+over up to seven layers, so few chords sit inside one layer, but those layers come and go (two carry only 3 and 32 notes):
+the lines must be rebuilt as steady parts before play, the chord tones divided (D363). PDMX writes **"piano"/"forte" at
+the echo passages** (bars 34-40, 113-119): registration, and the game must not tie loudness to them (the owner's rule).
+No second witness found for the prelude.
 
 ## 4. Fit with the owner's rules
 
