@@ -196,6 +196,44 @@ tenor of 645. No words or tags drawn in play (the owner's rule); this belongs on
 6. First slice BWV 645 alone, or 645 + 649 + 650?
 7. May someone (you, with a click) download the original 1748 print from IMSLP for the ornament check of 646, 647 and 649?
 
+## 9. The owner's rulings (30 November 2026) and the registration
+
+The owner agreed with every suggestion above, and on sound: **follow historically informed organists: if they put this or
+that line on a different manual or stop, the game does too.** It may be the game's PIPE ORGAN, or new organ colours.
+Also a standing request: **whenever the owner must download something, give the exact link.**
+
+What Bach's own markings say (web search, 30 Nov: Bach Digital's catalogue and the Oxford chapter on the Schübler print;
+Bach Digital itself and Wikipedia could not be opened from this session, so the wording is **not read first-hand**):
+
+| | in the print (or Bach's own handwritten entries in his copies) | what that means for the game |
+|---|---|---|
+| 645 | "Dextra 8 Fuss", "Sinistra 8 Fuss", "Pedal 16 Fuss" (printed; in Mutopia's file); Bach added manual/pedal/pitch marks in his Princeton copy (not yet seen) | obbligato and hymn on **two different manuals** (two colours, same octave); pedal an octave below written |
+| 646 | manual I 8′, manual II 16′, pedal 4′ (printed) | RH as written; **LH an octave lower**; **hymn in the pedal an octave higher** |
+| 647 | pedal 4′ (printed) | hymn in the pedal an octave higher; the manuals' marks to read off the print |
+| 648 | Bach added manual/pedal/pitch marks in his Princeton copy (what they are: not found) | to read |
+| 649 | none found | to read; pedal 16′ by usage |
+| 650 | Princeton copy, Bach's hand: hymn in the pedal "4 Fuß und eine Oktav tiefer"; **but his Vienna copy accepts the hymn in the left hand and the bass in the pedal** | two authentic layouts; the game can follow one (pedal 4′ is the better-known one) |
+
+General practice of historically informed organists (my summary of common knowledge, **not checked recording by
+recording**): "à 2 Clav. e Pedale" means each hand on its own keyboard, so each line has its own colour; the hymn usually
+gets a solo colour that carries (a reed such as a Trompete or Krummhorn, or a Sesquialtera/cornet-like mixture), the
+obbligato a flute or principal 8′ (sometimes with a 4′), the pedal a soft 16′ + 8′. For the game: one organ colour per line,
+chosen from these, and each line at its marked octave. The owner hears it before it ships (a listening page with the hymn
+on two or three candidate colours).
+
+Next research step for registration: the print itself (links below), and if the owner wants, a short list of named
+recordings (e.g. on period organs) with their registrations from the booklets.
+
+## 10. Links for the owner (downloads that need a human click)
+
+- **The original print, Zella c. 1748** (the source for the ornament signs and the stop marks):
+  https://imslp.org/wiki/File:PMLP10093-Bach_-_Sechs_Chorale_von_verschiedener_Art,_auf_einer_Orgel_mit_2_Clavieren_und_Pedal_vorzuspielen.pdf
+- The Bach-Gesellschaft edition (1878), a clean modern-clef check:
+  https://imslp.org/wiki/File:Bach_-_BGA_-_BWV_645-650.pdf
+- The IMSLP work page (all editions): https://imslp.org/wiki/6_Chor%C3%A4le_von_verschiedener_Art,_BWV_645-650_(Bach,_Johann_Sebastian)
+- Bach Digital, the Vienna copy with Bach's handwritten corrections (may show page images):
+  https://www.bach-digital.de/receive/BachDigitalSource_source_00000136
+
 ## Not verified (nothing above rests on it)
 
 The original print's stop marks for 646, 647 and 650 (the 4′ pedal); the cantata movements' scorings and keys (from the
