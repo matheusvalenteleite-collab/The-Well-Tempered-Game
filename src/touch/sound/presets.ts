@@ -304,6 +304,8 @@ export const PRESETS: Preset[] = [
       // by me at the owner's "choose the best"): the principal chorus with its mixture on the manuals, the pedal with its reed and 16′, one
       // colour throughout (no change of level with the sections: loudness is never tied to the score).
       "bwv552-2": { 5: [["orgPleno", 0.08], ["orgPleno", -0.04], ["orgPleno", 0.04], ["orgPleno", -0.08], ["orgPedalPleno", 0]] },
+      // D1141: the St Anne prelude ("Praeludium pro Organo pleno") on the fugue's full organ, one colour throughout: its echoes' "piano"/"forte" are registration, and loudness is never tied to the score.
+      "bwv552-1": { 5: [["orgPleno", 0.08], ["orgPleno", -0.04], ["orgPleno", 0.04], ["orgPleno", -0.08], ["orgPedalPleno", 0]] },
     },
     by: {
       2: [["orgPrincipal", 0.04], ["orgPedal", 0]],
