@@ -11,9 +11,15 @@ const SR = 32000;
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  for (const c of clips) {
+  for (let c of clips) {
     if (fs.existsSync(`${outDir}/${c.name}.json`)) continue;
     const piece = JSON.parse(JSON.stringify(all.find((x) => x.id === c.id)));
+    // D1140: every line by the band. The demonstration (Herr Bach on the offered line, judged against this harness's stand-in rows)
+    // sounded wrong notes in the first clips; the band plays the score as written. The game needs one line of the player's, so a
+    // silent stand-in line (one note, its seat 120 dB down) is added and given to him.
+    piece.voices.push([[piece.voices[0][0][0], 1, 60, 0]]);
+    if (piece.voiceNames) piece.voiceNames.push('stand-in');
+    c = { ...c, voice: piece.voices.length - 1, slots: [...c.slots, ['orgFlute', 0, 1e-6]] };
     // A line alone: every other seat 80 dB down (the notes all played, so the game runs as it does).
     if (c.solo !== undefined) c.slots = c.slots.map((sl, i) => (i === c.solo ? sl : [sl[0], sl[1], (sl[2] ?? 1) * 1e-4]));
     const ctx = await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
