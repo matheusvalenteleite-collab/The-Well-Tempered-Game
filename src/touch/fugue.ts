@@ -170,6 +170,8 @@ export interface BandVoice {
    * doubles already sounds those notes).
    */
   as?: { seat: number; gain: number };
+  /** D1102: the print's ornament signs on this band-only voice's notes, by onset and pitch (the band plays them as it plays a line's). */
+  orn?: [on: number, midi: number, signs: string][];
 }
 
 /** D363: the band-only notes of voice v (none in most pieces). */

@@ -10,7 +10,7 @@ grep -n "^| D123 " docs/decisions/*.md
 
 Rows are numbered D0, D1, ... Some carry a letter (D325b, D499b-d, D725b, D726b: a later addition to that decision) and are filed under their number. Rows are in the order they were written, so a number may sit a little out of place within its range. D130–D139 were left free (see the row in `D0100-D0199.md`). The chorale mode has its own series, C1–C37, and the P series (P1–P26: problems and fixes) sits beside it; both are in `C-and-P.md`.
 
-**New rows:** take the next D number from the end of the newest range file (`docs/decisions/D1000-D1099.md`; start `D1100-D1199.md` when it passes D1099), append the row there, and say which number you took. `test/decisions-index.test.ts` checks that each row is in the file of its range and that this index lists every file.
+**New rows:** take the next D number from the end of the newest range file (`docs/decisions/D1100-D1199.md`; start `D1200-D1299.md` when it passes D1199), append the row there, and say which number you took. `test/decisions-index.test.ts` checks that each row is in the file of its range and that this index lists every file.
 
 | numbers | file | rows |
 |---|---|---|
@@ -26,5 +26,5 @@ Rows are numbered D0, D1, ... Some carry a letter (D325b, D499b-d, D725b, D726b:
 | D800–D899 | [D0800-D0899.md](decisions/D0800-D0899.md) | 60 |
 | D900–D999 | [D0900-D0999.md](decisions/D0900-D0999.md) | 69 |
 | D1000–D1099 | [D1000-D1099.md](decisions/D1000-D1099.md) | 67 |
-| D1100–D1199 | [D1100-D1199.md](decisions/D1100-D1199.md) | 2 |
+| D1100–D1199 | [D1100-D1199.md](decisions/D1100-D1199.md) | 4 |
 | C1–C37, P1–P26 | [C-and-P.md](decisions/C-and-P.md) | 63 |
