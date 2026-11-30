@@ -1,0 +1,3473 @@
+[
+ {
+  "bwv": "599",
+  "no": 1,
+  "title": "Nun komm, der Heiden Heiland",
+  "season": "Advent",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV599/bwv599/bwv599.ly",
+  "metre": "4/4",
+  "est_duration": "1:00",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     66,
+     76
+    ],
+    "per_quarter": 0.9,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     59,
+     72
+    ],
+    "per_quarter": 1.73,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T1",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     57,
+     65
+    ],
+    "per_quarter": 0.72,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T2",
+    "file_voice": "left/v4",
+    "staff": "left",
+    "range": [
+     44,
+     69
+    ],
+    "per_quarter": 1.65,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     38,
+     60
+    ],
+    "per_quarter": 1.45,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor028",
+   "chor170"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "600",
+  "no": 2,
+  "title": "Gott, durch deine Güte",
+  "season": "Advent",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV600/bwv600/bwv600.ly",
+  "metre": "3/2",
+  "est_duration": "1:34",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     60,
+     77
+    ],
+    "per_quarter": 0.32,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     52,
+     74
+    ],
+    "per_quarter": 1.92,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "staff4",
+    "staff": "staff4",
+    "range": [
+     48,
+     65
+    ],
+    "per_quarter": 0.29,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     36,
+     62
+    ],
+    "per_quarter": 0.96,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": "soprano and tenor (on the pedal), at the octave, a bar apart",
+  "chorales": [
+   "chor018"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": {
+   "manuals": "Principal 8 (Bach)",
+   "pedal (tenor canon, hymn)": "Trompete 8, as written (Bach)"
+  },
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "601",
+  "no": 3,
+  "title": "Herr Christ, der einig Gotts Sohn",
+  "season": "Advent",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV601/bwv601/bwv601.ly",
+  "metre": "4/4",
+  "est_duration": "1:21",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     66,
+     76
+    ],
+    "per_quarter": 0.94,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     57,
+     73
+    ],
+    "per_quarter": 2.59,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     42,
+     66
+    ],
+    "per_quarter": 3.06,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "staff4",
+    "staff": "staff4",
+    "range": [
+     39,
+     61
+    ],
+    "per_quarter": 2.15,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor303"
+  ],
+  "chorale_match_unsure": true,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "strip byte-order mark before lily_json",
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "602",
+  "no": 4,
+  "title": "Lob sei dem allmächtigen Gott",
+  "season": "Advent",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV602/bwv602/bwv602.ly",
+  "metre": "4/4",
+  "est_duration": "0:43",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     65,
+     74
+    ],
+    "per_quarter": 0.89,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     57,
+     76
+    ],
+    "per_quarter": 3.28,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     48,
+     67
+    ],
+    "per_quarter": 2.78,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "staff4",
+    "staff": "staff4",
+    "range": [
+     38,
+     57
+    ],
+    "per_quarter": 2.39,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "strip byte-order mark before lily_json"
+  ]
+ },
+ {
+  "bwv": "603",
+  "no": 5,
+  "title": "Puer natus in Bethlehem",
+  "season": "Christmas",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV603/Puer_natus_est/Puer_natus_est.ly",
+  "metre": "3/2",
+  "est_duration": "0:53",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "dessus:1",
+    "staff": "dessus",
+    "range": [
+     65,
+     72
+    ],
+    "per_quarter": 0.33,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "dessus:2",
+    "staff": "dessus",
+    "range": [
+     50,
+     69
+    ],
+    "per_quarter": 1.51,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "basse",
+    "staff": "basse",
+    "range": [
+     41,
+     62
+    ],
+    "per_quarter": 1.65,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedale",
+    "staff": "pedale",
+    "range": [
+     38,
+     62
+    ],
+    "per_quarter": 0.8,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor012"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "604",
+  "no": 6,
+  "title": "Gelobet seist du, Jesu Christ",
+  "season": "Christmas",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV604/bwv604/bwv604.ly",
+  "metre": "4/4",
+  "est_duration": "0:55",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     62,
+     76
+    ],
+    "per_quarter": 1.14,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     54,
+     71
+    ],
+    "per_quarter": 1.5,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     48,
+     65
+    ],
+    "per_quarter": 1.66,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "staff4",
+    "staff": "staff4",
+    "range": [
+     36,
+     59
+    ],
+    "per_quarter": 1.89,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor051",
+   "chor160",
+   "chor288"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": "2 manuals + pedal",
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "strip byte-order mark before lily_json"
+  ]
+ },
+ {
+  "bwv": "605",
+  "no": 7,
+  "title": "Der Tag, der ist so freudenreich",
+  "season": "Christmas",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV605/bwv605/bwv605.ly",
+  "metre": "4/4",
+  "est_duration": "1:20",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     60,
+     76
+    ],
+    "per_quarter": 0.9,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     54,
+     71
+    ],
+    "per_quarter": 2.67,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     47,
+     67
+    ],
+    "per_quarter": 1.98,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "staff4",
+    "staff": "staff4",
+    "range": [
+     36,
+     55
+    ],
+    "per_quarter": 1.46,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor158"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": "2 manuals + pedal",
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "strip byte-order mark before lily_json",
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "606",
+  "no": 8,
+  "title": "Vom Himmel hoch, da komm ich her",
+  "season": "Christmas",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV606/bwv606/bwv606.ly",
+  "metre": "4/4",
+  "est_duration": "0:43",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     62,
+     74
+    ],
+    "per_quarter": 1.18,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     50,
+     71
+    ],
+    "per_quarter": 2.73,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     38,
+     67
+    ],
+    "per_quarter": 2.75,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     38,
+     59
+    ],
+    "per_quarter": 1.45,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor344",
+   "chor046"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "607",
+  "no": 9,
+  "title": "Vom Himmel kam der Engel Schar",
+  "season": "Christmas",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV607/Vom_Himmel_kam_der_Engel_Schaar/Vom_Himmel_kam_der_Engel_Schaar.ly",
+  "metre": "3/2",
+  "est_duration": "0:54",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "dessus:1",
+    "staff": "dessus",
+    "range": [
+     67,
+     77
+    ],
+    "per_quarter": 0.32,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "dessus:2",
+    "staff": "dessus",
+    "range": [
+     57,
+     74
+    ],
+    "per_quarter": 0.83,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "basse",
+    "staff": "basse",
+    "range": [
+     41,
+     79
+    ],
+    "per_quarter": 3.19,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedale",
+    "staff": "pedale",
+    "range": [
+     36,
+     60
+    ],
+    "per_quarter": 0.81,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "608",
+  "no": 10,
+  "title": "In dulci jubilo",
+  "season": "Christmas",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV608/In_dulci_jubilo/In_dulci_jubilo.ly",
+  "metre": "3/2",
+  "est_duration": "1:29",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "dessus:1",
+    "staff": "dessus",
+    "range": [
+     66,
+     81
+    ],
+    "per_quarter": 0.43,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "dessus:2",
+    "staff": "dessus",
+    "range": [
+     57,
+     76
+    ],
+    "per_quarter": 1.2,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "pedale",
+    "staff": "pedale",
+    "range": [
+     54,
+     66
+    ],
+    "per_quarter": 0.29,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "basse",
+    "staff": "basse",
+    "range": [
+     40,
+     64
+    ],
+    "per_quarter": 1.2,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": "double canon at the octave: soprano with tenor (pedal), alto with bass, a bar apart",
+  "chorales": [
+   "chor143"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "609",
+  "no": 11,
+  "title": "Lobt Gott, ihr Christen allzugleich",
+  "season": "Christmas",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV609/bwv609/bwv609.ly",
+  "metre": "4/4",
+  "est_duration": "0:40",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     67,
+     76
+    ],
+    "per_quarter": 1.12,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     55,
+     74
+    ],
+    "per_quarter": 3.33,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     47,
+     71
+    ],
+    "per_quarter": 3.05,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     26,
+     50
+    ],
+    "per_quarter": 1.68,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 12
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor054",
+   "chor276",
+   "chor342"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "pedal +12 (bass_8 clef)"
+  ]
+ },
+ {
+  "bwv": "610",
+  "no": 12,
+  "title": "Jesu, meine Freude",
+  "season": "Christmas",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV610/bwv610/bwv610.ly",
+  "metre": "4/4",
+  "est_duration": "2:07",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     60,
+     75
+    ],
+    "per_quarter": 0.75,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     53,
+     68
+    ],
+    "per_quarter": 2.83,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     46,
+     63
+    ],
+    "per_quarter": 2.8,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     60
+    ],
+    "per_quarter": 2.45,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor263",
+   "chor138",
+   "chor324",
+   "chor283",
+   "chor356",
+   "chor096"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": "2 manuals + pedal",
+  "registration": null,
+  "tempo_note": "Largo (marked)",
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "611",
+  "no": 13,
+  "title": "Christum wir sollen loben schon",
+  "season": "Christmas",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV611/bwv611/bwv611.ly",
+  "metre": "4/4",
+  "est_duration": "1:00",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     62,
+     84
+    ],
+    "per_quarter": 3.1,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     62,
+     72
+    ],
+    "per_quarter": 1.0,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v5",
+    "staff": "left",
+    "range": [
+     38,
+     70
+    ],
+    "per_quarter": 2.88,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     60
+    ],
+    "per_quarter": 1.73,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor056"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "612",
+  "no": 14,
+  "title": "Wir Christenleut",
+  "season": "Christmas",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV612/bwv612/bwv612.ly",
+  "metre": "4/4",
+  "est_duration": "1:22",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     67,
+     74
+    ],
+    "per_quarter": 0.45,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     55,
+     72
+    ],
+    "per_quarter": 2.64,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     43,
+     62
+    ],
+    "per_quarter": 1.7,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     58
+    ],
+    "per_quarter": 1.08,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor321",
+   "chor360",
+   "chor055"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "613",
+  "no": 15,
+  "title": "Helft mir Gotts Güte preisen",
+  "season": "New Year",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV613/bwv613/bwv613.ly",
+  "metre": "4/4",
+  "est_duration": "0:56",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     71,
+     78
+    ],
+    "per_quarter": 0.95,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     57,
+     76
+    ],
+    "per_quarter": 2.32,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     45,
+     64
+    ],
+    "per_quarter": 2.22,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     40,
+     59
+    ],
+    "per_quarter": 1.6,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor099",
+   "chor123",
+   "chor088"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "614",
+  "no": 16,
+  "title": "Das alte Jahr vergangen ist",
+  "season": "New Year",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV614/Das_alte_Jahr/Das_alte_Jahr.ly",
+  "metre": "4/4",
+  "est_duration": "2:00",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "dessus:1",
+    "staff": "dessus",
+    "range": [
+     62,
+     78
+    ],
+    "per_quarter": 2.6,
+    "hymn": true,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "dessus:2",
+    "staff": "dessus",
+    "range": [
+     57,
+     69
+    ],
+    "per_quarter": 1.9,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "basse",
+    "staff": "basse",
+    "range": [
+     50,
+     67
+    ],
+    "per_quarter": 1.38,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedale",
+    "staff": "pedale",
+    "range": [
+     36,
+     57
+    ],
+    "per_quarter": 1.17,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor314"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": true,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "ornaments drawn as \\markup musicglyph: read them (614: 9, 639: 3, 625: 1)"
+  ]
+ },
+ {
+  "bwv": "615",
+  "no": 17,
+  "title": "In dir ist Freude",
+  "season": "New Year",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV615/bwv615/bwv615.ly",
+  "metre": "3/2",
+  "est_duration": "2:31",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v4",
+    "staff": "right",
+    "range": [
+     62,
+     81
+    ],
+    "per_quarter": 0.95,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     57,
+     76
+    ],
+    "per_quarter": 0.47,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T1",
+    "file_voice": "left/v5",
+    "staff": "left",
+    "range": [
+     38,
+     71
+    ],
+    "per_quarter": 0.65,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T2",
+    "file_voice": "left/v6",
+    "staff": "left",
+    "range": [
+     43,
+     67
+    ],
+    "per_quarter": 0.79,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     38,
+     62
+    ],
+    "per_quarter": 0.67,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "616",
+  "no": 18,
+  "title": "Mit Fried und Freud ich fahr dahin",
+  "season": "Purification",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV616/bwv616/bwv616.ly",
+  "metre": "4/4",
+  "est_duration": "1:00",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v4",
+    "staff": "right",
+    "range": [
+     60,
+     77
+    ],
+    "per_quarter": 1.23,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     52,
+     72
+    ],
+    "per_quarter": 3.0,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v5",
+    "staff": "left",
+    "range": [
+     43,
+     65
+    ],
+    "per_quarter": 3.45,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     59
+    ],
+    "per_quarter": 1.95,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor049",
+   "chor325"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "617",
+  "no": 19,
+  "title": "Herr Gott, nun schleuß den Himmel auf",
+  "season": "Purification",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV617/bwv617/bwv617.ly",
+  "metre": "6/4",
+  "est_duration": "1:19",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     68,
+     77
+    ],
+    "per_quarter": 0.44,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     62,
+     72
+    ],
+    "per_quarter": 0.47,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v5",
+    "staff": "left",
+    "range": [
+     43,
+     77
+    ],
+    "per_quarter": 3.99,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     40,
+     62
+    ],
+    "per_quarter": 1.72,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "618",
+  "no": 20,
+  "title": "O Lamm Gottes, unschuldig",
+  "season": "Passiontide",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV618/bwv618/bwv618.ly",
+  "metre": "4/4",
+  "est_duration": "2:24",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     64,
+     82
+    ],
+    "per_quarter": 3.44,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     55,
+     69
+    ],
+    "per_quarter": 0.57,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "pedal/v4",
+    "staff": "pedal",
+    "range": [
+     48,
+     62
+    ],
+    "per_quarter": 0.57,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     36,
+     62
+    ],
+    "per_quarter": 3.4,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": "tenor (pedal) and alto, at the fifth, a half note apart",
+  "chorales": [
+   "chor165"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": "Adagio (marked)",
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "619",
+  "no": 21,
+  "title": "Christe, du Lamm Gottes",
+  "season": "Passiontide",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV619/bwv619/bwv619.ly",
+  "metre": "3/2",
+  "est_duration": "1:00",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     72,
+     79
+    ],
+    "per_quarter": 0.19,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     64,
+     81
+    ],
+    "per_quarter": 0.67,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0,
+    "note": "no clearly good line in this prelude: the best one offered (owner: whole book)"
+   },
+   {
+    "name": "T1",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     53,
+     69
+    ],
+    "per_quarter": 0.59,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T2",
+    "file_voice": "left/v4",
+    "staff": "left",
+    "range": [
+     53,
+     60
+    ],
+    "per_quarter": 0.19,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     26,
+     48
+    ],
+    "per_quarter": 0.55,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 12
+   }
+  ],
+  "canon": "tenor and soprano, at the twelfth, a bar apart",
+  "chorales": [],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": "2 manuals + pedal",
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "pedal +12 (bass_8 clef)"
+  ]
+ },
+ {
+  "bwv": "620",
+  "no": 22,
+  "title": "Christus, der uns selig macht",
+  "season": "Passiontide",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV620/bwv620/bwv620.ly",
+  "metre": "4/4",
+  "est_duration": "1:40",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     61,
+     76
+    ],
+    "per_quarter": 0.84,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     50,
+     74
+    ],
+    "per_quarter": 2.22,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     45,
+     62
+    ],
+    "per_quarter": 2.18,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     37,
+     52
+    ],
+    "per_quarter": 0.66,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": "soprano and pedal, at two octaves, a bar apart",
+  "chorales": [
+   "chor198",
+   "chor307",
+   "chor113"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "621",
+  "no": 23,
+  "title": "Da Jesus an dem Kreuze stund",
+  "season": "Passiontide",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV621/Da_Jesus_an_dem_Kreuze_stund/Da_Jesus_an_dem_Kreuze_stund.ly",
+  "metre": "4/4",
+  "est_duration": "0:55",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "dessus:1",
+    "staff": "dessus",
+    "range": [
+     62,
+     74
+    ],
+    "per_quarter": 1.09,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "dessus:2",
+    "staff": "dessus",
+    "range": [
+     55,
+     69
+    ],
+    "per_quarter": 2.48,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "basse",
+    "staff": "basse",
+    "range": [
+     43,
+     65
+    ],
+    "per_quarter": 3.25,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedale",
+    "staff": "pedale",
+    "range": [
+     36,
+     59
+    ],
+    "per_quarter": 1.48,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "622",
+  "no": 24,
+  "title": "O Mensch, bewein dein Sünde groß",
+  "season": "Passiontide",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV622/OMenschMut/OMenschMut.ly",
+  "metre": "4/4",
+  "est_duration": "5:20",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "staff1",
+    "staff": "staff1",
+    "range": [
+     58,
+     82
+    ],
+    "per_quarter": 3.05,
+    "hymn": true,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "staff2:2",
+    "staff": "staff2",
+    "range": [
+     53,
+     70
+    ],
+    "per_quarter": 2.05,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "staff2:1",
+    "staff": "staff2",
+    "range": [
+     46,
+     67
+    ],
+    "per_quarter": 2.19,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "staff3",
+    "staff": "staff3",
+    "range": [
+     36,
+     58
+    ],
+    "per_quarter": 1.8,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor201",
+   "chor306"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": true,
+  "manuals": "2 manuals + pedal",
+  "registration": null,
+  "tempo_note": "Adagio assai; Adagiosissimo near the end: tempo change (D1078)",
+  "fixes": []
+ },
+ {
+  "bwv": "623",
+  "no": 25,
+  "title": "Wir danken dir, Herr Jesu Christ",
+  "season": "Passiontide",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV623/bwv623/bwv623.ly",
+  "metre": "3/4",
+  "est_duration": "0:45",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     64,
+     76
+    ],
+    "per_quarter": 0.72,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     59,
+     71
+    ],
+    "per_quarter": 2.07,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     50,
+     67
+    ],
+    "per_quarter": 1.96,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     59
+    ],
+    "per_quarter": 1.78,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor189"
+  ],
+  "chorale_match_unsure": true,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "624",
+  "no": 26,
+  "title": "Hilf Gott, dass mir's gelinge",
+  "season": "Passiontide",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV624/bwv624/bwv624.ly",
+  "metre": "4/4",
+  "est_duration": "1:04",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     62,
+     74
+    ],
+    "per_quarter": 0.94,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     55,
+     69
+    ],
+    "per_quarter": 0.98,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     43,
+     80
+    ],
+    "per_quarter": 5.97,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     42,
+     62
+    ],
+    "per_quarter": 1.59,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": "soprano and alto, at the fifth, a half note apart",
+  "chorales": [
+   "chor199",
+   "chor302"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": "2 manuals + pedal",
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "625",
+  "no": 27,
+  "title": "Christ lag in Todesbanden",
+  "season": "Easter",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV625/Christ_lag_in_Todesbanden/Christ_lag_in_Todesbanden.ly",
+  "metre": "4/4",
+  "est_duration": "1:17",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "dessus/v1",
+    "staff": "dessus",
+    "range": [
+     62,
+     77
+    ],
+    "per_quarter": 1.11,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "dessus/v2",
+    "staff": "dessus",
+    "range": [
+     53,
+     71
+    ],
+    "per_quarter": 2.44,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "basse/v3",
+    "staff": "basse",
+    "range": [
+     47,
+     65
+    ],
+    "per_quarter": 2.52,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal/v4",
+    "staff": "pedal",
+    "range": [
+     38,
+     58
+    ],
+    "per_quarter": 1.97,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor015",
+   "chor184",
+   "chor261",
+   "chor371"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "ornaments drawn as \\markup musicglyph: read them (614: 9, 639: 3, 625: 1)",
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "626",
+  "no": 28,
+  "title": "Jesus Christus, unser Heiland, der den Tod",
+  "season": "Easter",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV626/bwv626/bwv626.ly",
+  "metre": "12/8",
+  "est_duration": "0:54",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     64,
+     74
+    ],
+    "per_quarter": 0.67,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     57,
+     69
+    ],
+    "per_quarter": 1.04,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     45,
+     64
+    ],
+    "per_quarter": 1.24,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0,
+    "note": "no clearly good line in this prelude: the best one offered (owner: whole book)"
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     38,
+     59
+    ],
+    "per_quarter": 1.07,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor174"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "627",
+  "no": 29,
+  "title": "Christ ist erstanden",
+  "season": "Easter",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV627/bwv627/bwv627.ly",
+  "metre": "4/4",
+  "est_duration": "3:44",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     60,
+     74
+    ],
+    "per_quarter": 0.49,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     53,
+     70
+    ],
+    "per_quarter": 1.96,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     45,
+     64
+    ],
+    "per_quarter": 1.98,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     57
+    ],
+    "per_quarter": 1.68,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor197"
+  ],
+  "chorale_match_unsure": true,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "628",
+  "no": 30,
+  "title": "Erstanden ist der heil'ge Christ",
+  "season": "Easter",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV628/bwv628/bwv628.ly",
+  "metre": "3/2",
+  "est_duration": "0:48",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     59,
+     76
+    ],
+    "per_quarter": 0.38,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     50,
+     73
+    ],
+    "per_quarter": 1.03,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     38,
+     66
+    ],
+    "per_quarter": 1.72,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     38,
+     57
+    ],
+    "per_quarter": 0.31,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor176"
+  ],
+  "chorale_match_unsure": true,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "629",
+  "no": 31,
+  "title": "Erschienen ist der herrliche Tag",
+  "season": "Easter",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV629/bwv629/bwv629.ly",
+  "metre": "3/2",
+  "est_duration": "0:57",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     60,
+     74
+    ],
+    "per_quarter": 0.39,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "left/v2",
+    "staff": "left",
+    "range": [
+     50,
+     69
+    ],
+    "per_quarter": 1.15,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     45,
+     65
+    ],
+    "per_quarter": 1.24,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     50
+    ],
+    "per_quarter": 0.34,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": "soprano and pedal, at two octaves, a bar apart",
+  "chorales": [
+   "chor017"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": "2 manuals + pedal",
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "630",
+  "no": 32,
+  "title": "Heut triumphieret Gottes Sohn",
+  "season": "Easter",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV630/bwv630/bwv630.ly",
+  "metre": "3/2",
+  "est_duration": "1:17",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     66,
+     77
+    ],
+    "per_quarter": 0.34,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     57,
+     72
+    ],
+    "per_quarter": 1.25,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     49,
+     67
+    ],
+    "per_quarter": 1.17,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     38,
+     62
+    ],
+    "per_quarter": 0.65,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor079"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "631",
+  "no": 33,
+  "title": "Komm, Gott Schöpfer, Heiliger Geist",
+  "season": "Pentecost",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV631a/bwv631a/bwv631a.ly",
+  "metre": "12/8",
+  "est_duration": "0:40",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     65,
+     76
+    ],
+    "per_quarter": 0.67,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     55,
+     72
+    ],
+    "per_quarter": 2.29,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     48,
+     64
+    ],
+    "per_quarter": 2.6,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     55
+    ],
+    "per_quarter": 0.67,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor187"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "632",
+  "no": 34,
+  "title": "Herr Jesu Christ, dich zu uns wend",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV632/bwv632/bwv632.ly",
+  "metre": "4/4",
+  "est_duration": "1:02",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     64,
+     74
+    ],
+    "per_quarter": 0.75,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     53,
+     77
+    ],
+    "per_quarter": 2.41,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v6",
+    "staff": "left",
+    "range": [
+     36,
+     69
+    ],
+    "per_quarter": 2.63,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     60
+    ],
+    "per_quarter": 1.41,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor136"
+  ],
+  "chorale_match_unsure": true,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "633",
+  "no": 35,
+  "title": "Liebster Jesu, wir sind hier",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV633/bwv633/bwv633.ly",
+  "metre": "4/4",
+  "est_duration": "1:15",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     64,
+     76
+    ],
+    "per_quarter": 0.95,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     59,
+     71
+    ],
+    "per_quarter": 0.95,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T1",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     50,
+     69
+    ],
+    "per_quarter": 1.78,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T2",
+    "file_voice": "left/v4",
+    "staff": "left",
+    "range": [
+     49,
+     64
+    ],
+    "per_quarter": 1.43,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     40,
+     61
+    ],
+    "per_quarter": 1.3,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": "soprano and alto, at the fifth (a fourth below), a half note apart (the \"distinctius\" version)",
+  "chorales": [
+   "chor131",
+   "chor328"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "634",
+  "no": 36,
+  "title": "Liebster Jesu, wir sind hier",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV634/bwv634/bwv634.ly",
+  "metre": "4/4",
+  "est_duration": "1:15",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     64,
+     76
+    ],
+    "per_quarter": 1.05,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     59,
+     71
+    ],
+    "per_quarter": 1.02,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "T1",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     56,
+     69
+    ],
+    "per_quarter": 1.62,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T2",
+    "file_voice": "left/v4",
+    "staff": "left",
+    "range": [
+     52,
+     64
+    ],
+    "per_quarter": 1.35,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     40,
+     61
+    ],
+    "per_quarter": 1.27,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": "soprano and alto, as 633 (the earlier version)",
+  "chorales": [
+   "chor131",
+   "chor328"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": "2 manuals + pedal",
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "635",
+  "no": 37,
+  "title": "Dies sind die heilgen zehn Gebot",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV635/bwv635/bwv635.ly",
+  "metre": "2/2",
+  "est_duration": "0:45",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     65,
+     74
+    ],
+    "per_quarter": 0.46,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     55,
+     72
+    ],
+    "per_quarter": 2.85,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     46,
+     67
+    ],
+    "per_quarter": 2.44,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     60
+    ],
+    "per_quarter": 2.01,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor127"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "636",
+  "no": 38,
+  "title": "Vater unser im Himmelreich",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV636/bwv636/bwv636.ly",
+  "metre": "4/4",
+  "est_duration": "0:51",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     62,
+     77
+    ],
+    "per_quarter": 1.08,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     57,
+     70
+    ],
+    "per_quarter": 2.19,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     45,
+     67
+    ],
+    "per_quarter": 2.25,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     38,
+     57
+    ],
+    "per_quarter": 1.96,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor267",
+   "chor047",
+   "chor110"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "637",
+  "no": 39,
+  "title": "Durch Adams Fall ist ganz verderbt",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV637/Durch_Adams_fall/Durch_Adams_fall.ly",
+  "metre": "4/4",
+  "est_duration": "1:18",
+  "voices": [
+   {
+    "name": "S+A (chords, split)",
+    "file_voice": "dessus",
+    "staff": "dessus",
+    "range": [
+     54,
+     76
+    ],
+    "per_quarter": 2.85,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0,
+    "note": "soprano = hymn, alto = good line once split"
+   },
+   {
+    "name": "T",
+    "file_voice": "basse",
+    "staff": "basse",
+    "range": [
+     47,
+     65
+    ],
+    "per_quarter": 3.11,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedale",
+    "staff": "pedale",
+    "range": [
+     36,
+     60
+    ],
+    "per_quarter": 0.95,
+    "hymn": false,
+    "offer_to_player": false,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor100",
+   "chor126"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "split dessus chords into S and A (D363 or by pitch)",
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "638",
+  "no": 40,
+  "title": "Es ist das Heil uns kommen her",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV638/bwv638/bwv638.ly",
+  "metre": "4/4",
+  "est_duration": "0:47",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     61,
+     76
+    ],
+    "per_quarter": 1.3,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     54,
+     71
+    ],
+    "per_quarter": 2.34,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     49,
+     67
+    ],
+    "per_quarter": 3.23,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     38,
+     57
+    ],
+    "per_quarter": 1.86,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor004",
+   "chor290",
+   "chor335"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "639",
+  "no": 41,
+  "title": "Ich ruf zu dir, Herr Jesu Christ",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV639/Ich_ruf_zu_dir/Ich_ruf_zu_dir.ly",
+  "metre": "4/4",
+  "est_duration": "2:24",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "dessus",
+    "staff": "dessus",
+    "range": [
+     63,
+     77
+    ],
+    "per_quarter": 1.35,
+    "hymn": true,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "M",
+    "file_voice": "basse",
+    "staff": "basse",
+    "range": [
+     51,
+     72
+    ],
+    "per_quarter": 3.99,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedale",
+    "staff": "pedale",
+    "range": [
+     38,
+     60
+    ],
+    "per_quarter": 1.99,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor071"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": true,
+  "manuals": "2 manuals + pedal",
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "ornaments drawn as \\markup musicglyph: read them (614: 9, 639: 3, 625: 1)",
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "640",
+  "no": 42,
+  "title": "In dich hab ich gehoffet, Herr",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV640/In_dich_habe_ich_gehoffet/In_dich_habe_ich_gehoffet.ly",
+  "metre": "4/4",
+  "est_duration": "0:44",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "dessus:1",
+    "staff": "dessus",
+    "range": [
+     63,
+     76
+    ],
+    "per_quarter": 1.07,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "dessus:2",
+    "staff": "dessus",
+    "range": [
+     52,
+     71
+    ],
+    "per_quarter": 2.15,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "basse",
+    "staff": "basse",
+    "range": [
+     47,
+     66
+    ],
+    "per_quarter": 2.49,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedale",
+    "staff": "pedale",
+    "range": [
+     40,
+     59
+    ],
+    "per_quarter": 1.85,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "641",
+  "no": 43,
+  "title": "Wenn wir in höchsten Nöten sein",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV641/bwv641/bwv641.ly",
+  "metre": "4/4",
+  "est_duration": "2:15",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     62,
+     81
+    ],
+    "per_quarter": 4.37,
+    "hymn": true,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     55,
+     69
+    ],
+    "per_quarter": 1.66,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     48,
+     64
+    ],
+    "per_quarter": 1.72,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     38,
+     60
+    ],
+    "per_quarter": 1.63,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor068",
+   "chor247"
+  ],
+  "chorale_match_unsure": true,
+  "ornamented_hymn": true,
+  "manuals": "2 manuals + pedal",
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ },
+ {
+  "bwv": "642",
+  "no": 44,
+  "title": "Wer nur den lieben Gott lässt walten",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV642/bwv642/bwv642.ly",
+  "metre": "4/4",
+  "est_duration": "1:04",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     64,
+     76
+    ],
+    "per_quarter": 0.88,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     56,
+     72
+    ],
+    "per_quarter": 3.77,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     45,
+     69
+    ],
+    "per_quarter": 4.35,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     57
+    ],
+    "per_quarter": 1.85,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor062",
+   "chor339",
+   "chor112",
+   "chor146",
+   "chor104"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "643",
+  "no": 45,
+  "title": "Alle Menschen müssen sterben",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV643/bwv643/bwv643.ly",
+  "metre": "4/4",
+  "est_duration": "1:04",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     62,
+     74
+    ],
+    "per_quarter": 0.98,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     54,
+     71
+    ],
+    "per_quarter": 2.64,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     47,
+     67
+    ],
+    "per_quarter": 2.86,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     38,
+     57
+    ],
+    "per_quarter": 2.28,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": [
+   "printed repeat: read --as-written; REPEAT button (D1081)"
+  ]
+ },
+ {
+  "bwv": "644",
+  "no": 46,
+  "title": "Ach wie nichtig, ach wie flüchtig",
+  "season": "Christian life",
+  "file": "data/sources/orgelbuechlein/mutopia/BWV644/bwv644/bwv644.ly",
+  "metre": "4/4",
+  "est_duration": "0:48",
+  "voices": [
+   {
+    "name": "S",
+    "file_voice": "right/v2",
+    "staff": "right",
+    "range": [
+     67,
+     75
+    ],
+    "per_quarter": 1.05,
+    "hymn": true,
+    "offer_to_player": false,
+    "octave_fix": 0
+   },
+   {
+    "name": "A",
+    "file_voice": "right/v1",
+    "staff": "right",
+    "range": [
+     54,
+     74
+    ],
+    "per_quarter": 3.38,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "T",
+    "file_voice": "left/v3",
+    "staff": "left",
+    "range": [
+     43,
+     68
+    ],
+    "per_quarter": 3.3,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   },
+   {
+    "name": "B",
+    "file_voice": "pedal",
+    "staff": "pedal",
+    "range": [
+     36,
+     60
+    ],
+    "per_quarter": 1.43,
+    "hymn": false,
+    "offer_to_player": true,
+    "octave_fix": 0
+   }
+  ],
+  "canon": null,
+  "chorales": [
+   "chor048"
+  ],
+  "chorale_match_unsure": false,
+  "ornamented_hymn": false,
+  "manuals": null,
+  "registration": null,
+  "tempo_note": null,
+  "fixes": []
+ }
+]

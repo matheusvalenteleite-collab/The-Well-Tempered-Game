@@ -1,0 +1,30 @@
+# BWV 582's fugue ("Thema fugatum", bars 169-292 of the whole piece), in data/wtc/expert-entries.txt's grammar (D493).
+# Owner's ruling (30 Nov 2026): a DOUBLE FUGUE: subject 1 = the subject (the ground's first half), subject 2 (t2) = the
+# first countersubject; the second countersubject is NOT marked. Bars as the whole piece numbers them (Mutopia 741, upbeat =
+# bar 0). Voices: S = right/v1, A = right/v2, T = left/v6, B = pedal/v15. Found by this research session from the notes
+# (subject: intervals within a semitone + its 2:1 rhythm; t2: exact first eight notes); NOT checked against a published
+# analysis. Where t2 is "not found intact", a build's own finder or the score decides.
+
+== bwv582-fugue | G multi
+169 A
+169+0.5 T t2
+174 S ans
+174+0.5 A t2
+181 B
+181+0.5 S t2
+186 T ans
+186+0.5 B t2
+192 A
+192+0.5 T t2
+198 T            # E-flat major; t2 not found intact
+209 A            # B-flat major; t2 not found intact
+221 B ans        # G minor
+221+0.5 A t2
+234 T
+234+0.5 B t2
+246 S ans
+246+0.5 T t2
+256 B            # F minor
+256+0.5 A t2
+272 S
+272+0.5 A t2

@@ -1,0 +1,106 @@
+{
+  "about": "Import plan for the Schübler Chorales (BWV 645-650), for the session that builds them into MORE BACH. Research output, not read by the game. Report: docs/research/SCHUEBLER.md. Voice ids are those printed by tools/touch/lily_json.py on these files. 'octave' = semitones to add to the written pitch so the line sounds where Bach's stop marks put it (16 Fuß = -12, 4 Fuß = +12). 'colour' = which organ manual/stop group the line belongs to: lines with different colours must sound different (the owner: follow historically informed registration, 30 Nov 2026); the actual sounds are chosen by ear on a listening page. 'offer' = may be the player's part.",
+  "owner_rulings_2026_11_30": [
+    "Registration follows historically informed organists and Bach's stop marks: one colour per manual, each line at its marked octave; PIPE ORGAN or new organ colours, chosen by ear on a listening page first.",
+    "The hymn's repeated first part (645, 647) is always played (it is the tune's own form), not left to the REPEAT button.",
+    "The dal-segno return (649, 650) is always played out.",
+    "The hymn line is the band's, not offered to the player.",
+    "First slice BWV 645, then 649 and 650, then 646-648.",
+    "Whenever the owner must download something, give the exact link."
+  ],
+  "section": "SCHÜBLER CHORALES (MORE BACH, behind the ricercar; real names)",
+  "pieces": [
+    {
+      "bwv": "645", "title": "Wachet auf, ruft uns die Stimme", "key": "E flat major", "metre": "4/4", "anacrusis": "1/8",
+      "file": "mutopia/BWV645/bwv645.ly", "score": 0, "fixes": [],
+      "licence": "CC BY-SA 2.5",
+      "credit": "BWV 645: Bart Golsteijn, Mutopia Project no. 601 (after the Bach-Gesellschaft edition) · CC BY-SA 2.5",
+      "print_marks": "à 2 Clav. et Pedal; Canto fermo in Tenore; Dextra 8 Fuß; Sinistra 8 Fuß; Pedal 16 Fuß",
+      "lines": [
+        {"name": "Right hand (obbligato)", "voices": ["upper"], "octave": 0, "colour": "manual A", "offer": true, "default": true},
+        {"name": "Left hand (hymn, tenor)", "voices": ["lower"], "octave": 0, "colour": "manual B (solo)", "offer": false},
+        {"name": "Pedal", "voices": ["pedal"], "octave": -12, "colour": "pedal", "offer": true}
+      ],
+      "repeats": "one \\repeat volta 2 with two endings, unfolded by the reader (74 bars, 296.5 quarters); play it always",
+      "ornaments": "in the file: 9 trills, 3 double mordents, 2 prallup, 20 appoggiaturas; to compare bar by bar with the NBA at the build",
+      "chorale_link": [179], "cantata": "BWV 140/4 (a CC0 file of it is data/sources/schuebler/pdmx/457396.mxl, A = 415 Hz)",
+      "checked": "obbligato 99.2-100% and pedal 98.9-99.6% against two independent PDMX files; hymn 99.0% against cantata 140/4"
+    },
+    {
+      "bwv": "646", "title": "Wo soll ich fliehen hin (Auf meinen lieben Gott)", "key": "E minor", "metre": "4/4",
+      "file": "mutopia/BWV646/Womut.ly", "score": 0, "fixes": [],
+      "licence": "Public domain (typesetter Pierre Pouillon, after Fauré's Durand edition)",
+      "print_marks": "à 2 Clav. et Pedal; 1. Clav. 8 Fuß; 2. Clav. 16 Fuß; Ped. 4 Fuß",
+      "lines": [
+        {"name": "Right hand", "voices": ["staff1"], "octave": 0, "colour": "manual A (8 Fuß)", "offer": true, "default": true},
+        {"name": "Left hand", "voices": ["staff2"], "octave": -12, "colour": "manual B (16 Fuß)", "offer": true},
+        {"name": "Pedal (hymn)", "voices": ["staff3"], "octave": 12, "colour": "pedal 4 Fuß (solo)", "offer": false}
+      ],
+      "repeats": "none", "ornaments": "none (confirmed in the NBA); the file's fingering marks are Fauré's, to be ignored",
+      "note": "the left hand at 16 Fuß is the lowest line (bass): check it stays audible (D1046); the hymn at 4 Fuß sits inside the right hand's range about half the time, so its colour must stand apart",
+      "chorale_link": [281, 331, 25, 304], "cantata": "none known (model lost)"
+    },
+    {
+      "bwv": "647", "title": "Wer nur den lieben Gott lässt walten", "key": "C minor (two-flat signature in the print)", "metre": "4/4",
+      "file": "mutopia/BWV647/bwv647.ly", "score": 0, "fixes": ["strip the byte-order mark at the start of the file"],
+      "licence": "Public domain (typesetter Urs Metzger, after the Peters Bach-Album)",
+      "print_marks": "Pedal 4 Fuß (manuals unmarked)",
+      "lines": [
+        {"name": "Right hand, upper duet line", "voices": ["right/v2"], "octave": 0, "colour": "manual A", "offer": true, "default": true},
+        {"name": "Right hand, lower duet line", "voices": ["right/v1"], "octave": 0, "colour": "manual A", "offer": true},
+        {"name": "Left hand (bass)", "voices": ["left/v3"], "octave": 0, "colour": "manual B", "offer": true},
+        {"name": "Pedal (hymn)", "voices": ["pedal/v4"], "octave": 12, "colour": "pedal 4 Fuß (solo)", "offer": false}
+      ],
+      "repeats": "one \\repeat volta 2 with two endings, unfolded (50 bars); play it always",
+      "ornaments": "none (confirmed in the NBA)",
+      "chorale_link": [62, 104, 112, 146, 339], "cantata": "BWV 93/4"
+    },
+    {
+      "bwv": "648", "title": "Meine Seele erhebt den Herren", "key": "D minor", "metre": "6/8",
+      "file": "mutopia/BWV648/bwv648.ly", "score": 0, "fixes": ["strip the byte-order mark at the start of the file"],
+      "licence": "Public domain (typesetter Urs Metzger, after the Peters Bach-Album)",
+      "print_marks": "à 2 Clav. et Pedal; Pedale; Sinistra (both duet lines in the left hand); Dextra forte (the hymn alone in the right hand, on a strong stop)",
+      "lines": [
+        {"name": "Hymn (Dextra forte)", "voices": ["right/v2"], "octave": 0, "colour": "manual A, strong solo", "offer": false},
+        {"name": "Alto", "voices": ["right/v1"], "octave": 0, "colour": "manual B (Sinistra)", "offer": true},
+        {"name": "Tenor", "voices": ["left/v3"], "octave": 0, "colour": "manual B (Sinistra)", "offer": true, "default": true},
+        {"name": "Pedal", "voices": ["pedal"], "octave": -12, "colour": "pedal", "offer": true}
+      ],
+      "repeats": "none",
+      "ornaments": "in the file: 1 trill, 2 appoggiaturas; to compare with the NBA at the build",
+      "note": "Mutopia (Peters) puts the alto in the right hand; Bach's print gives it to the left hand with the tenor, hence the colours above. The pedal is written up to D4; 16 Fuß is usual but unmarked (owner's ear).",
+      "chorale_link": [358], "cantata": "BWV 10/5 (its closing chorale is the game's no. 358)"
+    },
+    {
+      "bwv": "649", "title": "Ach bleib bei uns, Herr Jesu Christ", "key": "B flat major", "metre": "4/4",
+      "file": "mutopia/BWV649/bwv649.ly", "score": 0, "fixes": [],
+      "licence": "Public domain (typesetter Urs Metzger, after Peters 8661)",
+      "print_marks": "none",
+      "lines": [
+        {"name": "Right hand (hymn)", "voices": ["right/v3"], "octave": 0, "colour": "manual A (solo)", "offer": false},
+        {"name": "Left hand (cello-piccolo line)", "voices": ["left/v4", "left/v5", "left/v6"], "octave": 0, "colour": "manual B", "offer": true, "default": true},
+        {"name": "Pedal", "voices": ["pedal"], "octave": -12, "colour": "pedal", "offer": false}
+      ],
+      "return": {"what": "dal Segno ... Fine, printed in score 0 only as words", "from_bar": 3, "to": "bar 15, downbeat (Fine, fermata)", "quarters": 49, "how": "append the notes of score 0 with onsets from quarter 8 through quarter 56 inclusive (quarter 56 = the downbeat of bar 15, the final note), each moved by +176 so the return starts at quarter 184; checked: 382 of 384 notes of LilyPond's own MIDI-score return match; total 59 bars, as the NBA writes it out"},
+      "ornaments": "none (confirmed in the NBA)",
+      "note": "the three left-hand voices are one line in three stretches: merge. The reader warns '\\partial at 57/4 ignored'; the hymn's timing is right (checked against LilyPond's own MIDI). Pedal at -12 keeps the cello line above the bass (at written pitch it dips below 16% of the time).",
+      "chorale_link": [177], "cantata": "BWV 6/3"
+    },
+    {
+      "bwv": "650", "title": "Kommst du nun, Jesu, vom Himmel herunter", "key": "G major", "metre": "9/8",
+      "file": "mutopia/BWV650/bwv650.ly", "score": 0, "fixes": ["write \\tempo 4. = 56 and \\tempo 4. = 48 (the file has a space before the dot, MIDI-only slowing near the end), or drop those two tempo marks"],
+      "licence": "Public domain (typesetter Urs Metzger, after the Peters Bach-Album)",
+      "print_marks": "Ped. 4 Fuß; Bach's own Princeton copy: hymn in the pedal '4 Fuß und eine Oktav tiefer'",
+      "lines": [
+        {"name": "Right hand (violin line)", "voices": ["right/v1"], "octave": 0, "colour": "manual A", "offer": true, "default": true},
+        {"name": "Left hand (bass)", "voices": ["left/v2", "left/v3", "left/v4"], "octave": 0, "colour": "manual B", "offer": true},
+        {"name": "Pedal (hymn)", "voices": ["pedal/v5", "pedal/v6", "pedal/v7", "pedal/v8"], "octave": 12, "colour": "pedal 4 Fuß (solo)", "offer": false}
+      ],
+      "return": {"what": "dal Segno ... Fine", "from_bar": 2, "to": "bar 13, downbeat (Fine, fermata)", "quarters": 54, "how": "append the notes of score 0 with onsets from quarter 4.5 through quarter 54 inclusive (quarter 54 = the downbeat of bar 13, the final note), each moved by +238.5 so the return starts at quarter 243; checked: all 441 notes of LilyPond's own MIDI-score return match"},
+      "ornaments": "in the file: 2 trills in the right hand, the hymn's trills (pedal/v6-v8 are one-note trill voices: merge into the hymn line, written trills always played); to compare with the NBA at the build",
+      "note": "left/v3 and left/v4 are one-bar chips of the bass: merge. The NBA notes that the print's own notation of this piece is discussed in its critical report.",
+      "chorale_link": [90], "cantata": "BWV 137/2"
+    }
+  ],
+  "rights_reminder": "Mutopia 646-650 PD, 645 CC BY-SA 2.5 (credit + share-alike, as the Inventions and Duets already do). The NBA IV/1 scan (1983, in the owner's Google Drive) is a check only, never shipped (D366)."
+}
