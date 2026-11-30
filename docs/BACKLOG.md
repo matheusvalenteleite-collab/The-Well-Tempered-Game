@@ -122,6 +122,9 @@ then start with the suites. but you can do preliminary work on suites already to
 deploy until every organ work (all Orgelbüchlein seasons, all of Clavier-Übung III, BWV 582's open tempo points) is built and
 live. Preliminary work allowed now: sources, alignment of the ornament signs, reading the print, owner's rulings, designs;
 nothing in shared game code while the organ and audit sessions are working in it.
+**Settled (D1147, D1148):** tempo changes Bach requires are on for every player (D1147); the open questions chosen at the
+owner's "choose the best" (D1148: sources, signs read against the print, bass lines, rhythm, da capos, one picture per suite,
+a KEYBOARD SUITES area). Organ: BWV 582's Adagio (bar 291) can now have its map.
 **NEXT AFTER THE ORGAN WORKS (owner, 30 November 2026):** "when [the organ works are] finished, I'd like you to start the same type of
 research, plan, design, implementation etc. workflow for the remaining keyboard suites in partitas, english suites, french suites."
 Scope: the six Partitas (BWV 825-830), six English Suites (BWV 806-811), the other five French Suites (BWV 812-815, 817); French

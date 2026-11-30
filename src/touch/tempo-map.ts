@@ -34,7 +34,9 @@ export interface TempoMapSpec {
   reference?: string;
   /**
    * D1129: the piece's own sections, played with the developer switch off too: a piece that changes metre (the St Anne fugue,
-   * 4/2, 6/4, 12/8) has no tempo for its later sections without its map. Only such pieces carry it.
+   * 4/2, 6/4, 12/8) has no tempo for its later sections without its map.
+   * D1147: likewise every tempo change Bach's text requires (his Adagio, Largo, a new section's pace): on for every player.
+   * Only a map without `own` (the invented test map) stays behind the developer switch.
    */
   own?: true;
   entries: TempoEntry[];
