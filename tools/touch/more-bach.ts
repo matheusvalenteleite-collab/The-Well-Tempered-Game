@@ -37,7 +37,7 @@ import { parseExpert, placeExpert, type ExpertFugue } from "./expert.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const SRC = `${ROOT}data/sources/`;
 
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "concerto" | "motet" | "cantata" | "mass";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "concerto" | "motet" | "cantata" | "mass";
 
 interface Spec {
   /**
@@ -74,6 +74,13 @@ interface Spec {
    * file has the ornament written out as notes (or no such note) nothing is added: the notes stay as written, and always sound.
    */
   mutopiaSigns?: { movement: string; firstMeasure: number };
+  /**
+   * D1101: the print's ornament signs from a second MusicXML file (data/sources/<dir>/<xmlDir>/<xml>, its measures one to one with the main file's bars as
+   * taken: BWV 930's TempoValued) where the main file writes its ornaments out as short notes: at each sign, the main file's written-out figure (a run of
+   * notes in one layer, a thirty-second or less among them, filling the signed note's length) is replaced by ONE main note carrying the sign, as the
+   * game's own signs (KERN_SIGN; with `keepOrnaments`). A figure that no sign names stays as written (unrealiseOrnaments' report lists it).
+   */
+  signsFrom?: { xml: string; xmlDir?: string };
   /**
    * D1085: the sections the player may repeat once (REPEAT, D1081-D1082), by the print's bar numbers; `upbeat` the ticks of the next section's upbeat that
    * the section's last bar holds at its end (the repeat goes back before it). Stored in the piece as `repeats`, in ticks.
@@ -155,7 +162,7 @@ interface Spec {
    * D751: the edition corrected where it disagrees with the Bach-Gesellschaft print (read from the print: SOURCE.md):
    * a voice's nth note of a bar given another pitch, or held on from the note before (a tie the edition broke).
    */
-  fixes?: ({ voice: number; bar: number; nth: number; to?: string; tie?: true } | { voice: number; bar: number; at: string; from: string; to?: string; tie?: true; start?: string; length?: string; strike?: true } | { voice: number; bar: number; at: string; add: string; dur: string } | { voice: number; bar: number; at: string; until: string; toVoice?: number; remove?: true; pitch?: string; chord?: true })[];
+  fixes?: ({ voice: number; bar: number; nth: number; to?: string; tie?: true } | { voice: number; bar: number; at: string; from: string; to?: string; tie?: true; start?: string; length?: string; strike?: true } | { voice: number; bar: number; at: string; add: string; dur: string; chord?: true } | { voice: number; bar: number; at: string; until: string; toVoice?: number; remove?: true; pitch?: string; chord?: true })[];
   /** The voices the player may take (all where unset). */
   playable?: number[];
   /**
@@ -1528,7 +1535,57 @@ const MASS_CHORUSES: MassMovement[] = [
 ];
 const MASS: Spec[] = [...MASS_FIRST, ...MASS_D1094, ...MASS_CHORUSES.map(massMovement)].sort((a, b) => a.number - b.number);
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS];
+/**
+ * D1101: LITTLE PRELUDES, a new section (developer view only: the MORE tab), its first piece the Prelude in G minor, BWV 930 (docs/research/BWV-930.md,
+ * data/sources/bach-930/SOURCE.md). The notes are MuseScore user verits99's CC0 file (PDMX, score 131315), which writes both passes out (84 bars): the print's 42 bars
+ * once through are its bars 1-16 and 33-58, numbered from 1. That file also writes the ornaments out as 128 short notes; the owner's rule is that ornaments
+ * come from the print as signs and notes are never added, so each figure is replaced by ONE main note carrying the sign that TempoValued's public-domain file
+ * (score 4883686, the print's 22 signs: `signsFrom`) puts there. The two files' four differing notes are settled below, none yet against the print.
+ * Two voices, the right hand and the left hand, every layer kept (the inner held notes of bars 12-16 and 40-42 sound with their hand by the divisi rule, D363);
+ * each half repeated by REPEAT (D1081-D1086, off by default); not a fugue.
+ */
+const BWV930_FIXES: NonNullable<Spec["fixes"]> = [
+  // D1101, unverified: the four places where the two files' notes differ (bars 9, 16, 20, 28), the readings that look right by the hands' patterns; to check against the print.
+  // Bar 9, left hand: verits99's reading kept (D2 at the half bar, C3 at its last eighth; TempoValued has D2 a thirty-second-and-a-half earlier, over the D3 still held): no fix needed.
+  // Bar 16, last chord of the first half: TempoValued's inner D4 (from the middle of the bar to the barline) added to verits99's chord. Unverified: TempoValued's reading, to check against the print.
+  { voice: 0, bar: 16, at: "3/8", add: "D4", dur: "3/8", chord: true },
+  // Bar 20, the right hand's last eighth but one: verits99's D5 kept (the broken chord G-B-D-F; TempoValued has C5): no fix needed. Unverified: verits99's reading, to check against the print.
+  // Bar 28, left hand's last eighth: TempoValued's Eb2 for verits99's C2 (the arpeggio C-Eb-G-C-G-Eb). Unverified: TempoValued's reading, to check against the print.
+  { voice: 1, bar: 28, at: "5/8", from: "C2", to: "Eb2" },
+];
+const LITTLE_PRELUDES: Spec[] = [
+  {
+    id: "bwv930",
+    collection: "little",
+    number: 1,
+    title: "Prelude in G minor, BWV 930",
+    short: "PRELUDE IN G MINOR",
+    bwv: "930",
+    key: "g",
+    dir: "bach-930",
+    mutopia: 0,
+    xml: "131315.mxl",
+    xmlDir: "pdmx",
+    page: "https://musescore.com/user/13172/scores/131315",
+    // The file's two passes are identical: the print once through is its bars 1-16 and 33-58.
+    xmlRanges: [[1, 16], [33, 58]],
+    // The right hand's layers (the running eighths and the inner held notes), the left hand's.
+    xmlVoices: ["1:1|1:2|1:3|1:4", "2:5|2:6|2:7"],
+    keepOrnaments: true,
+    signsFrom: { xml: "4883686.mxl" },
+    fixes: BWV930_FIXES,
+    // Each half once more by REPEAT: bars 1-16 and 17-42 (no upbeat, no endings).
+    repeats: [
+      { fromBar: 1, toBar: 16 },
+      { fromBar: 17, toBar: 42 },
+    ],
+    voiceNames: TWO_HANDS,
+    entries: false,
+    credit: "PRELUDE: VERITS99 (MUSESCORE, PDMX) · CC0; ORNAMENT SIGNS AFTER TEMPOVALUED (MUSESCORE) · PUBLIC DOMAIN",
+  },
+];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -1600,8 +1657,25 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   // D964: layers from several parts, named "part:staff:voice" (the part by its index in the file); one part's as "staff:voice".
   const keptParts = s.xmlParts ?? [0];
   const partOf = new Map<XmlPart["notes"][number], number>();
-  const part = keptParts.flatMap((pi) => x.parts[pi].notes.map((n) => (partOf.set(n, pi), n)));
+  let part = keptParts.flatMap((pi) => x.parts[pi].notes.map((n) => (partOf.set(n, pi), n)));
   part.sort((p, q) => p[0] - q[0]);
+  // D1101: the written-out ornaments replaced by the print's signs (Spec.signsFrom), before the notes are read into voices.
+  let signsPut: XmlPart["ornaments"] = [];
+  let unrealised: UnrealiseReport | undefined;
+  if (s.signsFrom) {
+    const sx = readMusicXml(`${SRC}${s.dir}/${s.signsFrom.xmlDir ?? s.xmlDir ?? "imslp"}/${s.signsFrom.xml}`);
+    const spans = s.xmlRanges!.map(([fb, tb, skip]) => {
+      const a = (s.xmlByIndex ? x.measures[fb - 1] : x.bars.find((m) => m.n === fb))!.on + (skip ?? 0);
+      const z = (s.xmlByIndex ? x.measures[tb]?.on : x.bars.find((m) => m.n === tb + 1)?.on) ?? x.length;
+      return { fb, tb, a, z };
+    });
+    const fileBars = spans.flatMap((p) => (s.xmlByIndex ? x.measures.slice(p.fb - 1, p.tb).map((m) => m.on) : x.bars.filter((b) => b.on >= p.a && b.on < p.z).map((b) => b.on)));
+    const u = unrealiseOrnaments(part, sx, fileBars, (on) => spans.some((p) => on >= p.a && on < p.z));
+    for (const n of u.notes) if (!partOf.has(n)) partOf.set(n, keptParts[0]);
+    part = u.notes;
+    signsPut = u.signs;
+    unrealised = u.report;
+  }
   // A layer may be qualified by the (new) bars where it is that voice ("2:5@3-10"): those read before the plain ones.
   const rules = s.xmlVoices.flatMap((v, vi) =>
     v.split("|").map((l) => {
@@ -1648,7 +1722,7 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
         if (!marks.has(k)) marks.set(k, { on: on - a + base, midi: parsePitch(pitch).midi, signs: "", graces: [] });
         return marks.get(k)!;
       };
-      for (const o of keptParts.flatMap((pi) => x.parts[pi].ornaments))
+      for (const o of [...keptParts.flatMap((pi) => x.parts[pi].ornaments), ...signsPut])
         if (o.on >= a && o.on < z)
           for (const g of o.signs) {
             if (KERN_SIGN[g]) mark(o.on, o.pitch).signs += KERN_SIGN[g];
@@ -1724,7 +1798,7 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
     return p ? abs - p.a + p.base : null;
   };
   const lyrics = sung.some((l) => l?.length) ? s.xmlVoices.map((_, vi) => packLyrics(sung[vi] ?? [])) : null;
-  return { voices: shaped, spell, spelled, bars, meter, length: base, agree: { midiInLy: 0, lyInMidi: 0, midiNotes: 0, lyNotes: 0 }, at, ...(keep ? { orn, unplayed } : {}), ...(lyrics ? { lyrics } : {}), ...(s.doublings ? { doubled: s.doublings.map((_, di) => sortVoice(doubled[di] ?? [])) } : {}) };
+  return { voices: shaped, spell, spelled, bars, meter, length: base, agree: { midiInLy: 0, lyInMidi: 0, midiNotes: 0, lyNotes: 0 }, at, ...(unrealised ? { unrealised } : {}), ...(keep ? { orn, unplayed } : {}), ...(lyrics ? { lyrics } : {}), ...(s.doublings ? { doubled: s.doublings.map((_, di) => sortVoice(doubled[di] ?? [])) } : {}) };
 }
 
 /** D341: a piece from a MusicXML edition: its parts as voices, its bars from `fromBar` to `toBar` (moved to begin at 0), checked against its MIDI (the piano reduction left out). */
@@ -1878,6 +1952,8 @@ export interface Read {
   unplayed?: { on: number; midi: number; sign: string }[];
   /** D1085: a place in the file (a measure from 1, a fraction of a whole note into it) as a tick of the piece, or null where the piece does not hold it. */
   at?: (measure: number, frac: number) => number | null;
+  /** D1101: how the written-out ornaments were taken away (Spec.signsFrom). */
+  unrealised?: UnrealiseReport;
 }
 
 /** D757: MusicXML's and LilyPond's ornament names as kern's signs (ornament-play.ts: the step read from the bar, upper case its default); others unplayed. */
@@ -2018,6 +2094,65 @@ export function applyOrnFixes(r: Read, fixes: NonNullable<Spec["ornFixes"]>) {
     if (x.graces) o.graces = x.graces;
   }
   r.orn = r.orn.filter((o) => o.signs || o.graces.length);
+}
+
+/**
+ * D1101: written-out ornaments taken away, the print's signs put in their place (Spec.signsFrom). `notes`: the main file's notes (file ticks); `sx`: the file with the
+ * signs, its measures running as `fileBars` (the main file's onset of each print bar, in order); `inside`: whether a main-file onset is one of the bars taken. For each
+ * sign: the signed note's length D is read in the sign file; in the main file the layer holding a run of notes from the same onset to the same end (D later), one of them a
+ * thirty-second or less, is the written-out figure: its notes become ONE note, the sign's pitch (a sign on a chord's other note: the figure's last note's pitch, "byPlace"),
+ * the whole length D, with the sign's MusicXML names (read as KERN_SIGN reads them). A sign with no such figure, or two, is reported; a short note left over inside the
+ * bars is reported as a figure no sign names (it stays as written).
+ */
+export interface UnrealiseReport {
+  figures: { bar: number; at: number; pitch: string; main: string; signs: string[]; notes: number; length: number; layer: string; byPlace: boolean }[];
+  noFigure: { bar: number; at: number; pitch: string; signs: string[]; why: string }[];
+  leftover: { bar: number; at: number; pitch: string; length: number; layer: string }[];
+}
+export function unrealiseOrnaments(notes: XmlPart["notes"], sx: XmlScore, fileBars: number[], inside: (on: number) => boolean, short = TPQ / 8): { notes: XmlPart["notes"]; signs: XmlPart["ornaments"]; report: UnrealiseReport } {
+  let out = notes.slice();
+  const signs: XmlPart["ornaments"] = [];
+  const report: UnrealiseReport = { figures: [], noFigure: [], leftover: [] };
+  const lastAtOrBefore = (ons: number[], on: number) => ons.reduce((k, o, i) => (o <= on ? i : k), -1);
+  const barOf = (on: number) => lastAtOrBefore(fileBars, on);
+  const listed = sx.parts.flatMap((p) => p.ornaments.map((o) => ({ o, p }))).sort((q, r) => q.o.on - r.o.on);
+  for (const { o, p } of listed) {
+    const mi = lastAtOrBefore(sx.measures.map((m) => m.on), o.on);
+    const within = o.on - sx.measures[mi].on;
+    const info = { bar: mi + 1, at: within, pitch: o.pitch, signs: o.signs };
+    if (fileBars[mi] === undefined) {
+      report.noFigure.push({ ...info, why: "no such bar in the main file" });
+      continue;
+    }
+    const on = fileBars[mi] + within;
+    const held = p.notes.find((n) => n[0] === o.on && n[2] === o.pitch);
+    if (!held) {
+      report.noFigure.push({ ...info, why: "the sign's note is not in its part" });
+      continue;
+    }
+    const end = on + held[1];
+    const layers = new Map<string, XmlPart["notes"]>();
+    for (const n of out) if (n[0] >= on && n[0] < end) layers.set(`${n[3]}:${n[4]}`, [...(layers.get(`${n[3]}:${n[4]}`) ?? []), n]);
+    const cands = [...layers.entries()]
+      .map(([layer, ns]) => ({ layer, ns: ns.sort((q, r) => q[0] - r[0]) }))
+      .filter(({ ns }) => ns.length > 1 && ns[0][0] === on && ns.every((n, i) => i === 0 || n[0] === ns[i - 1][0] + ns[i - 1][1]) && ns.at(-1)![0] + ns.at(-1)![1] === end && ns.some((n) => n[1] <= short));
+    const withPitch = cands.filter(({ ns }) => ns.some((n) => n[2] === o.pitch));
+    const pick = withPitch.length === 1 ? withPitch[0] : withPitch.length === 0 && cands.length === 1 ? cands[0] : null;
+    if (!pick) {
+      report.noFigure.push({ ...info, why: `${cands.length} figures in the signed note's place, ${withPitch.length} on its pitch` });
+      continue;
+    }
+    const byPlace = withPitch.length === 0;
+    const main = byPlace ? pick.ns.at(-1)![2] : o.pitch;
+    out = out.filter((n) => !pick.ns.includes(n));
+    const [, , , staff, voice] = pick.ns[0];
+    out.push([on, held[1], main, staff, voice]);
+    signs.push({ on, pitch: main, staff, voice, signs: o.signs });
+    report.figures.push({ ...info, main, notes: pick.ns.length, length: held[1], layer: pick.layer, byPlace });
+  }
+  out.sort((q, r) => q[0] - r[0]);
+  for (const n of out) if (n[1] <= short && inside(n[0])) report.leftover.push({ bar: barOf(n[0]) + 1, at: n[0] - fileBars[barOf(n[0])], pitch: n[2], length: n[1], layer: `${n[3]}:${n[4]}` });
+  return { notes: out, signs, report };
 }
 
 /**
@@ -2273,7 +2408,8 @@ export function applyFixes(r: Pick<Read, "voices" | "bars" | "length" | "spell">
       if ("add" in x) {
         const p = parsePitch(x.add);
         const end = on + place(x.dur) - from;
-        if (v.some((n) => n[0] < end && n[0] + n[1] > on)) throw new Error(`fix: bar ${x.bar} ${x.at}: voice ${x.voice} not silent for ${x.add}`);
+        // D1101: `chord`: an inner note added to a chord the voice's layers already sound (the voice is not silent there).
+        if (!x.chord && v.some((n) => n[0] < end && n[0] + n[1] > on)) throw new Error(`fix: bar ${x.bar} ${x.at}: voice ${x.voice} not silent for ${x.add}`);
         v.push([on, end - on, p.midi, p.diatonic]);
         v.sort((m, n) => m[0] - n[0] || n[2] - m[2]);
         r.spell[p.midi] ??= x.add;

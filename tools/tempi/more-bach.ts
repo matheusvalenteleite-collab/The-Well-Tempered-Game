@@ -93,6 +93,8 @@ const REFERENCE: Record<string, number> = {
   // dance on harpsichord recordings: the Allemande about ♩ 60-72, the Courante ♩ 80-92, the Sarabande ♩ 54-60, the Gavotte 𝅗𝅥 about 50-56,
   // the Bourrée 𝅗𝅥 about 52-58, the Loure ♩ 54-60, the Gigue ♩. about 66-76 in 12/16: three quarters a bar at ♩ 132).
   "bwv816-1": 66, "bwv816-2": 84, "bwv816-3": 60, "bwv816-4": 100, "bwv816-5": 108, "bwv816-6": 56, "bwv816-7": 132,
+  // D1101: the Prelude in G minor, BWV 930 (editorial, quarter notes a minute: the print has no tempo word; the file's Presto ♩ = 184 is its typesetter's, too fast for the right hand's leaps).
+  "bwv930": 120,
   // D1096: Kyrie I (4/4; the long fugue's Largo ed uno poco piano, editorial ♩ = 66: the reference; its first four bars are an Adagio at ♩ = 40, by the tempo map).
   "bwv232-01": 66 /* ♩ = 66 */,
   // D1100: the remaining choruses (editorial, quarter notes a minute, the beat in the comment): Gloria 3/8 (♩. = 60), Et in terra pax ♩ = 72, Qui tollis ♩ = 54, Cum Sancto 3/4 ♩ = 100,

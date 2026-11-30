@@ -410,6 +410,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv232-23": { 20: [["vdClarinet", 0.45], ["vdClarinet", 0.4026], ["vdClarinet", 0.3553], ["vdTuba", 0.3079], ["vdClarinet", 0.2605], ["vdClarinet", 0.2132], ["vdClarinet", 0.1658], ["vdClarinet", 0.1184], ["vdClarinet", 0.0711], ["vdClarinet", 0.0237], ["vdClarinet", -0.0237], ["vdXylo", -0.0711], ["vdClarinet", -0.1184], ["vdClarinet", -0.1658], ["vdBassoon", -0.2132], ["vdClarinet", -0.2605], ["vdBassoon", -0.3079], ["vdBassoon", -0.3553], ["vdTuba", -0.4026], ["vdTuba", -0.45]] },
     "bwv232-26": { 3: [["vdClarinet", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.04]] },
     "bwv232-27": { 9: [["vdXylo", 0.45], ["vdClarinet", 0.3375], ["vdClarinet", 0.225], ["vdBassoon", 0.1125], ["vdClarinet", 0], ["vdClarinet", -0.1125], ["vdClarinet", -0.225], ["vdTuba", -0.3375], ["vdTuba", -0.45]] },
+    bwv930: { 2: [["vdClarinet", -0.12], ["vdBassoon", 0.1]] },
   },
   fluteHarp: {
     "bwv1080-c15": { 2: [["seaHarp", -0.14], ["seaCello", 0.12]] },

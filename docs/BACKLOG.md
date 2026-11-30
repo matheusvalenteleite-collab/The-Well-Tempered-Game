@@ -34,7 +34,9 @@ Et expecto, Sanctus, Osanna (10-20 lines each). Check Qui sedes's Adagio (bar 73
 **Kyrie I built as the big choruses' prototype (D1096, WTC 3.46); the owner then: "Build all the rest": the Mass complete (D1100,
 WTC 3.47; Gloria/Et in terra and Sanctus/Pleni two pieces each: no metre change inside a piece).** Open: the Mass's sound; the phone
 still cuts sung notes in the densest choruses (Osanna, Pleni, Cum Sancto) at the cap of 28 (D1100): owner's phone test first.
-**BWV 930 next** (research: docs/research/BWV-930.md): the owner asked for the print page (IMSLP) and the starting tempo. ORCHESTRA & ORGAN cuts sung notes on a phone in big choruses (its organ): the Mass's sound pick decides. The Mass's default sound waits for
+**BWV 930 in the developer view (D1101, WTC 3.48)** (research: docs/research/BWV-930.md). Waiting for the owner: the print page
+(IMSLP's BG/NBA scan, to Drive) to settle four readings and the ornament signs (four inner-voice signs now sound plain: D1101), and
+the tempo (quarter = 120 provisional). ORCHESTRA & ORGAN cuts sung notes on a phone in big choruses (its organ): the Mass's sound pick decides. The Mass's default sound waits for
 the owner's pick; the doubling design (D1088) stays available for whichever sound is chosen.
 **Next:** Gratias and Dona nobis pacem (the transposing trumpets), then an aria; before any big chorus (10-20 lines), the
 more-than-eight-voices test of the engine and the music box, including the phone's voice cap (D1088: Kyrie II with its eight

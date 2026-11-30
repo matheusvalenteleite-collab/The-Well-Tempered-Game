@@ -371,6 +371,8 @@ function moreBachSounds(): Record<string, string> {
     "bwv998-3": "gameboy",
     // D1085: French Suite 5, all seven dances on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv816-${n}`, "harpsichordSampled"])),
+    // D1101: the Prelude in G minor, BWV 930, on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
+    "bwv930": "harpsichordSampled",
     "bwv1043-2": "super16",
     "bwv228-2": "soloVoices",
     // D1088: Kyrie II on SOLO VOICES with the doubling instruments (BAROQUE BAND, 6 dB under the voices) on their own seats (sound.ts, 13 seats).

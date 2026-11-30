@@ -147,6 +147,7 @@
   "bwv232-24": {"normal":55,"median":60,"slow":30,"unit":"♩","unitBpm":{"normal":55,"slow":30},"n":0,"iqr":[60,60],"range":[60,60],"busiest":5.5,"flag":"editorial"},
   "bwv232-26": {"normal":50,"median":50,"slow":32,"unit":"♩","unitBpm":{"normal":50,"slow":32},"n":0,"iqr":[50,50],"range":[50,50],"busiest":2.1,"flag":"editorial"},
   "bwv232-27": {"normal":120,"median":120,"slow":74,"unit":"𝅗𝅥","unitBpm":{"normal":60,"slow":37},"n":0,"iqr":[120,120],"range":[120,120],"busiest":4,"flag":"editorial"},
+  "bwv930": {"normal":120,"median":120,"slow":74,"unit":"♩","unitBpm":{"normal":120,"slow":74},"n":0,"iqr":[120,120],"range":[120,120],"busiest":4,"flag":"editorial"},
   "chor001": {"normal":60,"median":60,"slow":38,"unit":"♩","unitBpm":{"normal":60,"slow":38},"n":0,"iqr":[60,60],"range":[60,60],"busiest":1.5,"flag":"editorial"},
   "chor002": {"normal":60,"median":60,"slow":38,"unit":"♩","unitBpm":{"normal":60,"slow":38},"n":0,"iqr":[60,60],"range":[60,60],"busiest":2,"flag":"editorial"},
   "chor003": {"normal":60,"median":60,"slow":38,"unit":"♩","unitBpm":{"normal":60,"slow":38},"n":0,"iqr":[60,60],"range":[60,60],"busiest":2,"flag":"editorial"},

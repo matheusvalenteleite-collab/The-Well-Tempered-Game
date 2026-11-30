@@ -69,6 +69,8 @@ const SECTION_OF: readonly [Collection, string][] = [
   ["duet", "FOUR DUETS"],
   // D753: single keyboard works (the Chromatic Fugue, BWV 903; D754: the Fugue on a Theme by Albinoni, BWV 951; D755: the Fantasia and unfinished Fugue in C minor, BWV 906; D756: the Prelude, Fugue and Allegro in E-flat, BWV 998).
   ["keyboard", "FANTASIAS AND FUGUES"],
+  // D1101: the little preludes (developer view only: the MORE tab is behind the unlock), the first the Prelude in G minor, BWV 930.
+  ["little", "LITTLE PRELUDES"],
   // D757: the Goldberg Variations, BWV 988 (in MORE BACH first, the owner: "If I like it, it'll be promoted").
   ["goldberg", "GOLDBERG VARIATIONS"],
   // D1085: the keyboard suites (developer view only: the MORE tab is behind the unlock), the first French Suite 5, BWV 816.
