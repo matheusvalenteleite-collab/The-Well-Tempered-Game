@@ -3,12 +3,11 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138); the prelude, 676 and 677 on dev (D1143, D1144)
+## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138); the prelude, 676 and 677 live (D1143, D1144, D1149, WTC 3.58)
 
 Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III (in the 1739
 book's order: Prelude 1, 676, 677, Fugue 27), SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES (BWV 582).
-**Waiting for the owner:** A or B for 676 and for 677 on https://claude.ai/artifact/UpQQ3h9ML1DVs3k2sb1UFa (B is in the code now;
-A = remove their line-ups from chamberOrgan `pieces`). Then deploy all three (the prelude is on the fugue's chosen full organ).
+**Done (D1149, WTC 3.58):** 676 and 677 on registration B; the prelude, 676 and 677 live.
 **Unchecked:** the prelude's bars 95-110 (the archive.org BG 3 scan lacks p. 178): a scan of BG 3 or the 1739 print from
 https://imslp.org/wiki/Clavier-%C3%9Cbung_III_(Bach,_Johann_Sebastian) would close it; 676's bar 17 mark and bars 65/102's signs likewise.
 Next: the small settings (672-674, 679, 681, 683, 685), then the large cantus settings once the owner has heard a band-played cantus.
@@ -123,6 +122,9 @@ then start with the suites. but you can do preliminary work on suites already to
 deploy until every organ work (all Orgelbüchlein seasons, all of Clavier-Übung III, BWV 582's open tempo points) is built and
 live. Preliminary work allowed now: sources, alignment of the ornament signs, reading the print, owner's rulings, designs;
 nothing in shared game code while the organ and audit sessions are working in it.
+**Settled (D1147, D1148):** tempo changes Bach requires are on for every player (D1147); the open questions chosen at the
+owner's "choose the best" (D1148: sources, signs read against the print, bass lines, rhythm, da capos, one picture per suite,
+a KEYBOARD SUITES area). Organ: BWV 582's Adagio (bar 291) can now have its map.
 **NEXT AFTER THE ORGAN WORKS (owner, 30 November 2026):** "when [the organ works are] finished, I'd like you to start the same type of
 research, plan, design, implementation etc. workflow for the remaining keyboard suites in partitas, english suites, french suites."
 Scope: the six Partitas (BWV 825-830), six English Suites (BWV 806-811), the other five French Suites (BWV 812-815, 817); French
