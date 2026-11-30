@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fugueById } from "../src/touch/fugue.ts";
 import { BOOK1_CAST, castOf, effectOf, FALLBACK_FX, FX_BUILT, NOTE_WEIGHT, ONLY_FX, OTHERS_SCALE } from "../src/touch/subject-cast.ts";
+import { GAME_FILES } from "./game-src.ts";
 
 test("the cast names all 24 fugues of Book I, I/4 with three effects (RAYS, RIPPLE, FIRE)", () => {
   for (let i = 1; i <= 24; i++) assert.ok(BOOK1_CAST[`wtc1f${String(i).padStart(2, "0")}`]?.length, `I/${i}`);
@@ -48,7 +49,7 @@ test("drawing only: the cast and weights reach neither the sound, the judge nor 
   const fx = readFileSync(new URL("../src/touch/box-fx.ts", import.meta.url), "utf8");
   const body = fx.slice(fx.indexOf("export function subjectFx"), fx.indexOf("/** A pixel star"));
   assert.ok(body.length > 100 && !/\.state\b|"hit"|"miss"/.test(body), "the effects never look at hit or miss");
-  for (const p of ["src/touch/sound.ts", "src/bench/proto-game.ts", "src/touch/phrasing.ts"]) {
+  for (const p of ["src/touch/sound.ts", ...GAME_FILES, "src/touch/phrasing.ts"]) {
     assert.ok(!readFileSync(new URL(`../${p}`, import.meta.url), "utf8").includes("subject-cast"), p);
   }
 });

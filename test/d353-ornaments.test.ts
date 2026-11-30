@@ -18,6 +18,7 @@ import { outcomes, replay } from "../src/bench/lab/replay.ts";
 import { parseLog, type LabLog } from "../src/bench/lab/log.ts";
 import { parseStudy } from "../src/bench/lab/study.ts";
 import type { LabEvent } from "../src/bench/lab/events.ts";
+import { gameSource } from "./game-src.ts";
 
 test("D353: MORE BACH's Inventions and Sinfonias find their 314 written ornaments, each on its note (D875: Sinfonia 5's 93 from the Bach-Gesellschaft print, Invention 3's two turns on tied notes, Sinfonia 7's unprinted trill gone; D877: Invention 9's mordent in bar 33; D366: the Mutopia editions' own signs, less three the BGA does not print and plus two it does (docs/audits/ORNAMENTS-NON-WTC.md); 310 from the kern encodings before, Sinfonia 5's ornamented version among them)", async () => {
   await loadExtras();
@@ -414,7 +415,7 @@ test("D353: after an ornament the thumb's reference returns to its landing; the 
 });
 
 test("D353: PRESS disabled on a resting thumb whose shake is read", () => {
-  const src = readFileSync(new URL("../src/bench/proto-game.ts", import.meta.url), "utf8");
+  const src = gameSource();
   assert.match(src, /if \(!p\.read\?\.kind\) this\.prepPress\(id, h, c, ts\);/);
 });
 

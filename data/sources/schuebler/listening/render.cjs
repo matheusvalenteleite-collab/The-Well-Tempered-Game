@@ -17,6 +17,7 @@ const SR = 32000;
     // D1140: every line by the band. The demonstration (Herr Bach on the offered line, judged against this harness's stand-in rows)
     // sounded wrong notes in the first clips; the band plays the score as written. The game needs one line of the player's, so a
     // silent stand-in line (one note, its seat 120 dB down) is added and given to him.
+    piece.id = `${piece.id}-band`; // registered afresh (the game's own copy of the piece has no stand-in line)
     piece.voices.push([[piece.voices[0][0][0], 1, 60, 0]]);
     if (piece.voiceNames) piece.voiceNames.push('stand-in');
     c = { ...c, voice: piece.voices.length - 1, slots: [...c.slots, ['orgFlute', 0, 1e-6]] };

@@ -73,6 +73,8 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv611": [3],
   // D1117: BWV 582: the chord notes in short voices of their own, and the tenor's second line in variation 20 (left/v14).
   "bwv582": [0, 1, 2, 3],
+  // D1144: the St Anne prelude: a chord's fifth manual note, a band-only note of the line nearest it (bwv552-1-voices.json's 10 + a line).
+  "bwv552-1": [1, 2, 3],
   // D1088: the Mass's Kyrie II: the flutes, oboes d'amore, violins, viola and bassoon doubling the voices (band-only voices on their own seats).
   "bwv232-03": [0, 0, 0, 1, 0, 1, 2, 3],
   // D1096: Kyrie I (flute I with oboe d'amore I, voice 1).

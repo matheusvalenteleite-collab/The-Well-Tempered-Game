@@ -22,6 +22,7 @@ import { instrumentTuning } from "../src/touch/instrument-tuning.ts";
 import { TOUCH_KINDS, TOUCH_LEVEL_DB } from "../src/touch/touch-expr.ts";
 import { PT } from "../src/i18n/pt.ts";
 import { ES } from "../src/i18n/es.ts";
+import { gameSource } from "./game-src.ts";
 
 const ctxOf = installFakeAudio(0, true);
 
@@ -147,7 +148,7 @@ test("D590: any other fugue on ORCHESTRA & ORGAN takes its stages from its form:
 test("D590: by the music only: the stage script reads the piece, never the player's score (no verdict in stage.ts)", () => {
   const src = readFileSync(new URL("../src/touch/stage.ts", import.meta.url), "utf8");
   assert.ok(!/score\b.*player|streak|accuracy|verdict|right|wrong/.test(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "")));
-  const game = readFileSync(new URL("../src/bench/proto-game.ts", import.meta.url), "utf8");
+  const game = gameSource();
   // The band's notes and the player's take the stage where they start.
   assert.ok(game.includes("this.stage.at(n.on)") && game.includes("this.stage?.at(notes[i].on)"));
 });

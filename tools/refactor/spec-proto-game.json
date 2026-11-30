@@ -1,0 +1,8 @@
+{"dir":"game","d":"D1145","chunks":[
+{"line":86,"file":"constants.ts","about":"The game's timing and touch constants."},
+{"line":146,"file":"types.ts","about":"The game's small types: performed notes, repeats, contacts, key presses, rows."},
+{"line":258,"file":"held.ts","about":"A held note (Held), preparations, traces, marks and lane grades."},
+{"line":449,"file":"scoring.ts","about":"Dynamics asks and answers, tracks, verdicts, run results, slips and sweeps."},
+{"line":583,"file":null},
+{"line":6018,"file":"doublings.ts","about":"Doublings merged (mergeDoublings)."}
+]}

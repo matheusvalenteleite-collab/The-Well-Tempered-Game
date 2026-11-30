@@ -33,3 +33,10 @@ output>`. Proof: `node tools/refactor/method-compare.cjs <old chip.ts> Chip src/
 parameters, return type and body (comments aside) the method's, `this` read `self`. Audio: render-seeded.cjs (render.cjs
 with Math.random seeded), the 25 sounds and 8 with DRUMS, backing and own kit on, before and after: within the
 renderer's own run-to-run noise (at most 1-2 units of 32768). Tests that read the engine's source use test/chip-src.ts.
+
+## proto-game.ts (D1145)
+As chip.ts: `python3 tools/refactor/hoist-imports.py src/bench/proto-game.ts`, split.cjs with spec-proto-game.json, then
+extract-methods.cjs with spec-proto-game-methods.json (ProtoGame's 47 biggest methods into src/bench/game/), fix-unused.cjs.
+Proof: method-compare.cjs (47 functions, 0 differ), 33 renders (render-seeded.cjs drives ProtoGame) before and after within
+the renderer's noise (a first render after a cold dev server can differ in a second of drums; re-render to confirm), the
+full tests. Tests that read the game's or the engine's source use test/game-src.ts (gameSource, GAME_FILES, CHIP_FILES).

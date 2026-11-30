@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { fugueById } from "../src/touch/fugue.ts";
 import { entrySpans } from "../src/touch/voice-mode.ts";
 import { entryLanes } from "../src/touch/box-fx.ts";
+import { GAME_FILES } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -47,7 +48,7 @@ test("the entry marks never look at hit or miss, and the variant is a drawing ch
   assert.ok(body.length > 500 && !/\.state\b|"hit"|"miss"/.test(body));
   const box = src("src/touch/MusicBox.tsx");
   assert.match(box, /FLAG_VARIANT: FlagVariant/);
-  for (const p of ["src/bench/proto-game.ts", "src/touch/lanes.ts", "src/touch/engine.ts", "src/touch/piece-sound.ts"]) assert.ok(!/flagv|FLAG_VARIANT|entryMarks/.test(src(p)), p);
+  for (const p of [...GAME_FILES, "src/touch/lanes.ts", "src/touch/engine.ts", "src/touch/piece-sound.ts"]) assert.ok(!/flagv|FLAG_VARIANT|entryMarks/.test(src(p)), p);
 });
 
 test("YOU breathes slowly (at most 1 Hz), on the wall clock, never on right or wrong", () => {

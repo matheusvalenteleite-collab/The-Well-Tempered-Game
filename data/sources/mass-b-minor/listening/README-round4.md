@@ -32,3 +32,5 @@ Whole piece on a phone (cap 32 for the synthesized sounds, 28 for ORCHESTRA & OR
 
 (The Osanna's cut notes are accompanying instruments and doublings, which give way first, D1096.) Bass band against the whole: Kyrie
 -5.6 / -6.4 / -8.2 / -9.6 dB, Osanna -8.4 / -9.1 / -11.6 / -11.5 dB, in the table's order: audible on all.
+
+**Re-rendered (D1146).** K1-K4 and O1-O4 re-rendered with every real line by the band (silent stand-in line for the demonstration). The table above is the old measure: now Kyrie I notes cut 1 / 1 / 1 / 92 (sung/continuo 0 / 0 / 0 / 31), Osanna 1995 / 2042 / 1993 / 2508 (sung/continuo 0 / 0 / 0 / 1); bass band -6.5 / -7.0 / -7.8 / -10.1 (Kyrie), -9.4 / -9.7 / -11.2 / -12.1 (Osanna). Most of the old ORCHESTRA & ORGAN cuts were the demonstration's retriggers.

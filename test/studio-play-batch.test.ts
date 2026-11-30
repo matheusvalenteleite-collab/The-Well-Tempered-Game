@@ -6,6 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { gameSource } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -24,7 +25,7 @@ test("D471: the pistons back at the bars' feet (D469's move undone), acting on p
 test("slides drawn in the box: from the note slid from, or from a slide-in's start", () => {
   assert.match(src("src/touch/MusicBox.tsx"), /if \(n\.state !== "hit" \|\| n\.via !== "slide"\) continue;/);
   assert.match(src("src/touch/MusicBox.tsx"), /if \(n\.slideFrom !== undefined\)/);
-  assert.match(src("src/bench/proto-game.ts"), /notes\[i\]\.slideFrom = this\.rows \? this\.rows\.stepAt\(si\.y0\) : undefined;/);
+  assert.match(gameSource(), /notes\[i\]\.slideFrom = this\.rows \? this\.rows\.stepAt\(si\.y0\) : undefined;/);
 });
 
 test("the title bar: the fugue's name before its title; the map in the music box's foot (D651)", () => {

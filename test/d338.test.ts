@@ -11,6 +11,7 @@ import { accentHeld, accentSeparated, accentTimely, accentVerdict } from "../src
 import { MECH, MECH_DEFAULTS, withMech } from "../src/bench/mechanics.ts";
 import { rushLine, rushWord, timingThirds } from "../src/bench/lab/rush.ts";
 import type { LabEvent } from "../src/bench/lab/events.ts";
+import { gameSource } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -23,7 +24,7 @@ test("D338: HOW TO PLAY no longer promises points for a written ornament (en, pt
   assert.ok(!/TRINADO ✓ e pontos/.test(src("src/i18n/pt.ts")));
   assert.ok(!/TRINO ✓ y puntos/.test(src("src/i18n/es.ts")));
   // The engine: a written ornament shaken earns nothing (test/d314-ornaments.test.ts plays it).
-  assert.ok(!/this\.shakes\.hit\+\+;\s*this\.earn\(/.test(src("src/bench/proto-game.ts")));
+  assert.ok(!/this\.shakes\.hit\+\+;\s*this\.earn\(/.test(gameSource()));
 });
 
 // ---- 2. The accent by time ----

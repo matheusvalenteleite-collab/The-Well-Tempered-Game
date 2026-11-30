@@ -21,3 +21,5 @@
 6. A mock-up, since the game cannot yet play two sounds in one piece: SOLO VOICES' render plus an instruments' render, the
    instruments set 6 dB under the voices (by integrated loudness) or level with them, the sum matched to -20 LUFS as before.
    Bass band (under 200 Hz) against the whole: -18.2 dB voices alone, -14.6 to -16.7 dB with the instruments (the bassoons).
+
+**Re-rendered (D1146, 30 Nov 2026).** render-kyrie.cjs and render-chorus.cjs now give Herr Bach a silent stand-in line (tools/touch/render-check/standin.cjs) and the band plays every real line; his taps against the harness's stand-in rows had sounded wrong notes (Kyrie I alto 65-70% right). The 8 sound clips are re-encoded; the band/ and game/ mock-ups are not redone. `OLD=1` renders the old way, for the measure. Render on a server that does not reload (a git worktree).
