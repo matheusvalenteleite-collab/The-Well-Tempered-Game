@@ -165,6 +165,12 @@ game's flute), one piano (the game's piano). Use what the main game has learnt a
 prototype plays better. The prototype is throwaway (its own folder, not part of the game); the standing rule
 on sound changes (the owner listens first) applies if anything moves into the game.
 
+## Schübler Chorales (BWV 645-650): BUILDING (30 November 2026)
+
+Research merged (docs/research/SCHUEBLER.md, data/sources/schuebler/); the owner's rulings D1109-D1113. Order 645, then 649
+and 650, then 646-648; organ registration by a listening page first. **Later idea, not now:** a "cantata version" beside 645,
+from verits99's CC0 file of cantata 140/4 (data/sources/schuebler/pdmx/457396.mxl; it matches the organ piece within about 1%).
+
 ## Code audit, Phase 2 (quick wins done 24 November 2026; the rest not started)
 
 Report: docs/audits/CODE-AUDIT-PHASE1.md. Done and live (WTC 3.28-3.33; D1050-D1053): deploy of #496/#498; quick/full test tiers
