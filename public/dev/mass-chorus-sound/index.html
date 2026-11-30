@@ -88,7 +88,7 @@ function card(rootId, list) { const root = document.getElementById(rootId); list
 card('kyrie', KYRIE);
 card('osanna', OSANNA);
 document.getElementById('blind').onchange = (e) => document.body.classList.toggle('blind', e.target.checked);
-const STATS = [["K1", "SWITCHED-ON, family timbres", 17, 0, -5.6], ["K2", "SID 64, family timbres", 24, 0, -6.4], ["K3", "CLASSIC CHIP", 5, 0, -8.2], ["K4", "ORCHESTRA & ORGAN", 2483, 813, -9.6], ["O1", "SWITCHED-ON, family timbres", 1878, 0, -8.4], ["O2", "SID 64, family timbres", 1979, 0, -9.1], ["O3", "CLASSIC CHIP", 1896, 0, -11.6], ["O4", "ORCHESTRA & ORGAN", 2462, 5, -11.5]];
+const STATS = [["K1", "SWITCHED-ON, family timbres", 1, 0, -6.5], ["K2", "SID 64, family timbres", 1, 0, -7.0], ["K3", "CLASSIC CHIP", 1, 0, -7.8], ["K4", "ORCHESTRA & ORGAN", 92, 31, -10.1], ["O1", "SWITCHED-ON, family timbres", 1995, 0, -9.4], ["O2", "SID 64, family timbres", 2042, 0, -9.7], ["O3", "CLASSIC CHIP", 1993, 0, -11.2], ["O4", "ORCHESTRA & ORGAN", 2508, 1, -12.1]];
 document.getElementById('stats').innerHTML = '<table><tr><th>Clip</th><th>Sound</th><th>Notes cut (whole piece)</th><th>Sung or continuo cut</th><th>Bass under 200 Hz</th></tr>' + STATS.map((s) => `<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]} dB</td></tr>`).join('') + '</table>';
 </script>
 </body>

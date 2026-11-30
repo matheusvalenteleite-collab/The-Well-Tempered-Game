@@ -7,6 +7,8 @@
 //   jobs.json: [{ name, piece, fromBar, toBar, voice, lineup: [[patch, pan, level?], ...] | null, factors?: [number, number], bpm? }]
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs');
+const { SRC } = require('../../../../tools/touch/render-check/standin.cjs');
+const OLD = !!process.env.OLD; // OLD=1: the harness as it was (the demonstration on a real line), to measure its wrong notes
 const PORT = process.env.PORT || '5321';
 const [jobsFile, outDir] = process.argv.slice(2);
 const jobs = JSON.parse(fs.readFileSync(jobsFile, 'utf8'));
@@ -20,9 +22,10 @@ const SR = 32000;
     const p = await ctx.newPage();
     p.on('pageerror', (e) => console.error('pageerror', job.name, e.message));
     await p.goto(`http://localhost:${PORT}/bench.html`);
+    await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([J, SR]) => {
+    const r = await p.evaluate(async ([J, SR, OLD]) => {
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras();
@@ -34,7 +37,14 @@ const SR = 32000;
       const { tempoOf } = await import('/src/touch/tempi.ts');
       const tm = await import('/src/touch/tempo-map.ts');
       const pr = snd.presetById('chamberOrgan');
-      if (J.lineup) pr.pieces = { ...(pr.pieces ?? {}), [f.id]: { [f.voices.length]: J.lineup } };
+      // D1142: every real line by the band (D1140's fix); the demonstration is on a silent stand-in line. A job with no line-up: the sound's own default
+      // (`by`), as when the clips were made, the form's registration still in force (the piece's own entry, which would stand it aside, hidden from the game).
+      const n0 = f.voices.length, voice = OLD ? J.voice : n0;
+      const base = J.lineup ?? pr.by[n0];
+      if (!OLD) {
+        window.__wtc.standIn(f, pr, base);
+        if (!J.lineup) { const e = pr.pieces[f.id]; delete pr.pieces[f.id]; Object.defineProperty(pr.pieces, f.id, { enumerable: true, configurable: true, get: () => (new Error().stack.includes('pieceLineUp') ? e : undefined) }); }
+      } else if (J.lineup) pr.pieces = { ...(pr.pieces ?? {}), [f.id]: { [n0]: J.lineup } };
       snd.setPreset('chamberOrgan');
       snd.setBacking(true);
       const bpm = J.bpm ?? tempoOf(f.id);
@@ -49,10 +59,14 @@ const SR = 32000;
       const ch = new chipM.Chip();
       window.AudioContext = Real;
       ch.lag = 0;
-      await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[J.voice].map((n) => n[2]), chipM.openingOf(f));
+      await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[voice].map((n) => n[2]), chipM.openingOf(f));
       const proto = protoById('ladder');
-      const g = new ProtoGame(f, [J.voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, ornHint: false, scale: false, demo: true, ...(spec ? { tempoMap: { spec, defaultBpm: bpm } } : {}) }, ch);
+      const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, ornHint: false, scale: false, demo: true, ...(spec ? { tempoMap: { spec, defaultBpm: bpm } } : {}) }, ch);
+      // Every note checked: an organ stop, never another sound's instrument (the first BWV 582 clips came out on the piano).
+      const odd = new Set();
+      { const o = ch.single.bind(ch); ch.single = (m, at, d, v, p) => { const named = Object.entries(snd.PATCHES).find(([, q]) => q === v.patch)?.[0]; if (!v.patch || (named && !named.startsWith('org'))) odd.add(named ?? 'none'); /* an unnamed patch is an organ rank: a plenum pedal's 16', a merged registration */ return o(m, at, d, v, p); }; }
       g.wall = () => 0;
+      const log = window.__wtc.watch(ch);
       { const st = g.notes.map((n) => n.step), mid = (Math.min(...st) + Math.max(...st)) / 2, rowH = 12, y0 = 200 + mid * rowH; g.rows = { yOf: (s) => y0 - s * rowH, stepAt: (y) => Math.round((y0 - y) / rowH), rowH, xOf: () => 0 }; }
       const first = g.timeAt(from);
       const secsMusic = g.timeAt(until) - first;
@@ -65,6 +79,7 @@ const SR = 32000;
       };
       ac.suspend(dt).then(tick);
       const buf = await ac.startRendering();
+      if (snd.preset().id !== 'chamberOrgan' || odd.size) throw new Error('not on the organ: ' + snd.preset().id + ' ' + [...odd].join(','));
       const L = buf.getChannelData(0), R = buf.getChannelData(1);
       const i0 = Math.round(first * SR), n = Math.min(L.length - i0, Math.round((secsMusic + 3) * SR));
       const st = new Float32Array(2 * n);
@@ -72,9 +87,10 @@ const SR = 32000;
       const u8 = new Uint8Array(st.buffer);
       let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
-      const patches = (pr.pieces?.[f.id]?.[f.voices.length] ?? pr.by[f.voices.length]).map((x) => x[0]);
-      return { bpm, factors: spec?.entries.map((e) => e.factor), secs: +(n / SR).toFixed(2), patches, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
-    }, [job, SR]);
+      const check = window.__wtc.check(f, g, log, from, until, OLD ? [J.voice] : [...Array(n0).keys()]);
+      const patches = base.map((x) => x[0]);
+      return { check, bpm, factors: spec?.entries.map((e) => e.factor), secs: +(n / SR).toFixed(2), patches, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
+    }, [job, SR, OLD]);
     fs.writeFileSync(`${outDir}/${job.name}.f32`, Buffer.from(r.pcm, 'base64'));
     delete r.pcm;
     fs.writeFileSync(`${outDir}/${job.name}.json`, JSON.stringify({ ...r, job }));

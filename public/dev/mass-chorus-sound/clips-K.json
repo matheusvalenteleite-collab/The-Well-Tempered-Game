@@ -1,0 +1,54 @@
+{
+ "K1": {
+  "sound": "analog",
+  "lufs": -20,
+  "peakDb": -10.3,
+  "gainDb": -3.2,
+  "bassShareDb": -6.5,
+  "stolen": 1,
+  "stolenOwn": 0,
+  "failed": 0,
+  "cap": 32,
+  "bpm": 66,
+  "bytes": 711117
+ },
+ "K2": {
+  "sound": "sid64",
+  "lufs": -20,
+  "peakDb": -11,
+  "gainDb": -3.8,
+  "bassShareDb": -7,
+  "stolen": 1,
+  "stolenOwn": 0,
+  "failed": 0,
+  "cap": 32,
+  "bpm": 66,
+  "bytes": 711117
+ },
+ "K3": {
+  "sound": "chip",
+  "lufs": -20,
+  "peakDb": -10.1,
+  "gainDb": -3.8,
+  "bassShareDb": -7.8,
+  "stolen": 1,
+  "stolenOwn": 0,
+  "failed": 0,
+  "cap": 32,
+  "bpm": 66,
+  "bytes": 711117
+ },
+ "K4": {
+  "sound": "orchestraOrgan",
+  "lufs": -20,
+  "peakDb": -10.4,
+  "gainDb": -3.1,
+  "bassShareDb": -10.1,
+  "stolen": 92,
+  "stolenOwn": 31,
+  "failed": 0,
+  "cap": 28,
+  "bpm": 66,
+  "bytes": 711117
+ }
+}
