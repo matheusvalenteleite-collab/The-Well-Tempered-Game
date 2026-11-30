@@ -188,8 +188,9 @@ FILM, SYNTH_LAYERS_SOUND, five skins); index.html is a redirect and the counterp
 The play page's first download went from 1.67 to 1.41 MB compressed, the whole site's code from 10.6 to about 5.3 MB.
 Also done (WTC 3.34, D1054): `pieces.json` split into stubs plus one chunk of notes per piece (play page first download 1.41 → 0.93 MB compressed).
 Giant files (the owner, 30 Nov: "yes" to sound.ts first, then chip.ts and stage-bg.ts; Prettier and ESLint only on files as
-they are touched; the bench-to-game rename dropped): sound.ts split, move only (D1119; tools/refactor/). Next: chip.ts, then
-stage-bg.ts, then proto-game.ts and BenchApp. Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
+they are touched; the bench-to-game rename dropped): sound.ts split, move only (D1119; tools/refactor/); stage-bg.ts split,
+one file per world (D1124). Next: chip.ts (the owner: go ahead; one 4,300-line class, so its parts become functions:
+proof by audio renders), then proto-game.ts and BenchApp. Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
 `public/sheet` (11 MB) deleted with the SHEET display modes (D1077, WTC 3.41). Owner to do: run `tools/delete-merged-branches.sh` (see docs/audits/MERGED-BRANCHES.md); set GitHub's default
 branch to the dev branch.
 
