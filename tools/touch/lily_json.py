@@ -24,7 +24,7 @@ def main() -> None:
     as_written = "--as-written" in sys.argv
     path = Path(args[0])
     score = int(args[1]) if len(args) > 1 else 0
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
     if as_written:
         text = re.sub(r"\\repeat\s+volta\s+\d+", r"\\repeat volta 1", text)
     s = lily.parse(text, str(path), path.parent, score)
