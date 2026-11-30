@@ -1547,12 +1547,12 @@ const MASS: Spec[] = [...MASS_FIRST, ...MASS_D1094, ...MASS_CHORUSES.map(massMov
  * each half repeated by REPEAT (D1081-D1086, off by default); not a fugue.
  */
 const BWV930_FIXES: NonNullable<Spec["fixes"]> = [
-  // D1101, unverified: the four places where the two files' notes differ (bars 9, 16, 20, 28), the readings that look right by the hands' patterns; to check against the print.
-  // Bar 9, left hand: verits99's reading kept (D2 at the half bar, C3 at its last eighth; TempoValued has D2 a thirty-second-and-a-half earlier, over the D3 still held): no fix needed.
-  // Bar 16, last chord of the first half: TempoValued's inner D4 (from the middle of the bar to the barline) added to verits99's chord. Unverified: TempoValued's reading, to check against the print.
+  // D1101: the four places where the two files' notes differ (bars 9, 16, 20, 28); D1107: each reading below checked against the NBA (V/5), as printed.
+  // Bar 9, left hand: verits99's reading kept (D2 at the half bar, C3 at its last eighth; TempoValued has D2 a thirty-second-and-a-half earlier, over the D3 still held): no fix needed. D1107: as the NBA prints it (D3, D2 on beat 2, C3 at the last eighth).
+  // Bar 16, last chord of the first half: TempoValued's inner D4 (from the middle of the bar to the barline) added to verits99's chord. D1107: as the NBA prints it (D4 dotted quarter).
   { voice: 0, bar: 16, at: "3/8", add: "D4", dur: "3/8", chord: true },
-  // Bar 20, the right hand's last eighth but one: verits99's D5 kept (the broken chord G-B-D-F; TempoValued has C5): no fix needed. Unverified: verits99's reading, to check against the print.
-  // Bar 28, left hand's last eighth: TempoValued's Eb2 for verits99's C2 (the arpeggio C-Eb-G-C-G-Eb). Unverified: TempoValued's reading, to check against the print.
+  // Bar 20, the right hand's last eighth but one: verits99's D5 kept (the broken chord G-B-D-F; TempoValued has C5): no fix needed. D1107: as the NBA prints it.
+  // Bar 28, left hand's last eighth: TempoValued's Eb2 for verits99's C2 (the arpeggio C-Eb-G-C-G-Eb). D1107: as the NBA prints it.
   { voice: 1, bar: 28, at: "5/8", from: "C2", to: "Eb2" },
 ];
 const LITTLE_PRELUDES: Spec[] = [
@@ -1578,6 +1578,32 @@ const LITTLE_PRELUDES: Spec[] = [
     // D1102: four signs (bars 13, 15, 39, 42) fall on inner notes the band plays: played there ("written trills are always played").
     bandOrnaments: true,
     fixes: BWV930_FIXES,
+    // D1107: the signs as the print gives them (NBA V/5, the owner's scan, 30 Nov 2026): the same 22 places, but the second file names mordent and
+    // short trill the other way round (Bach's mordent has the stroke: M; the plain short wavy line: W), bar 11's editorial trill on C5 is the hooked
+    // Doppelt-Cadence from below (D, in brackets in the NBA), and bar 42's mordent is on the right hand's D4, not the left hand's G3.
+    ornFixes: [
+      { bar: 3, at: "0", pitch: "G3", signs: "M" },
+      { bar: 11, at: "0", pitch: "Bb4", signs: "W" },
+      { bar: 11, at: "1/4", pitch: "C5", signs: "D" },
+      { bar: 13, at: "0", pitch: "A3", signs: "W" },
+      { bar: 15, at: "1/4", pitch: "F#4", signs: "W" },
+      { bar: 17, at: "0", pitch: "D3", signs: "M" },
+      { bar: 19, at: "0", pitch: "G3", signs: "M" },
+      { bar: 21, at: "0", pitch: "C4", signs: "M" },
+      { bar: 26, at: "0", pitch: "G3", signs: "M" },
+      { bar: 27, at: "0", pitch: "C3", signs: "M" },
+      { bar: 28, at: "0", pitch: "C5", signs: "M" },
+      { bar: 30, at: "0", pitch: "Bb4", signs: "M" },
+      { bar: 31, at: "0", pitch: "F3", signs: "M" },
+      { bar: 32, at: "0", pitch: "Eb5", signs: "M" },
+      { bar: 34, at: "0", pitch: "G5", signs: "W" },
+      { bar: 39, at: "0", pitch: "F#2", signs: "W" },
+      { bar: 39, at: "1/2", pitch: "G4", signs: "M" },
+      { bar: 40, at: "1/4", pitch: "A4", signs: "M" },
+      { bar: 40, at: "1/4", pitch: "D3", signs: "M" },
+      { bar: 42, at: "0", pitch: "G3", signs: "" },
+      { bar: 42, at: "0", pitch: "D4", signs: "M" },
+    ],
     // Each half once more by REPEAT: bars 1-16 and 17-42 (no upbeat, no endings).
     repeats: [
       { fromBar: 1, toBar: 16 },
@@ -1585,7 +1611,7 @@ const LITTLE_PRELUDES: Spec[] = [
     ],
     voiceNames: TWO_HANDS,
     entries: false,
-    credit: "PRELUDE: VERITS99 (MUSESCORE, PDMX) · CC0; ORNAMENT SIGNS AFTER TEMPOVALUED (MUSESCORE) · PUBLIC DOMAIN",
+    credit: "PRELUDE: VERITS99 (MUSESCORE, PDMX) · CC0; CHECKED AGAINST THE NEUE BACH-AUSGABE",
   },
 ];
 
