@@ -822,7 +822,11 @@ export const KRAUT2_TRIM_DB = -11.2;
  * so each band's whole stands where it did on the phone model.
  */
 export const KRAUT2_BUS_THRESHOLD = -11;
-export const KRAUT2_FUZZ_DB = 5;
+/** D1106: the gain after the fuzz, 15.6 dB (was 5): 14.1 with its drive eased (KRAUT2_FUZZ_IN_DB, KRAUT2_FUZZ_DRIVE) for the level as it was, and 1.5 more (D1105's measure: the fuzz seat 2-4 LU past the harpsichord). */
+export const KRAUT2_FUZZ_DB = 15.6;
+/** D1106, PSYCH's tenor guitar a lighter crunch (the owner's pick, "go with recommended options"): less into the fuzz (was 22 dB, drive 6), each note's start heard. */
+export const KRAUT2_FUZZ_IN_DB = 10;
+export const KRAUT2_FUZZ_DRIVE = 2.5;
 /**
  * D1010: a gentle top's Q, as the Web Audio API reads a lowpass's Q (in dB: the resonance 10^(Q/20)): a Butterworth's (a
  * resonance of 1/sqrt 2), flat under the corner and no peak. Preset.top's (chip.ts bandChain); D1012: D931's tops too (their
@@ -870,7 +874,7 @@ export const BAND_CHAINS = {
       // D575 (the owner: "the guitar is becoming too wet and hard to understand the voice"): the echo a colour behind it,
       // not a second guitar: its repeats KRAUT_ECHO's (mix and feedback down, the repeats darker and thinner than the line).
       // D931: the fuzz's place in the band kept as the bus's 1176 eased (KRAUT2_FUZZ_DB).
-      guitar: [{ kind: "gain", db: 22 }, { kind: "fuzz", drive: 6, tone: 2600, level: 0.06 }, { kind: "gain", db: KRAUT2_FUZZ_DB }, { kind: "place", pan: 0.4 }, { kind: "echo", time: 0.36, beats: 0.75, ...KRAUT_ECHO, pan: -0.6, wow: { rate: 0.55, depth: 0.0011 } }],
+      guitar: [{ kind: "gain", db: KRAUT2_FUZZ_IN_DB }, { kind: "fuzz", drive: KRAUT2_FUZZ_DRIVE, tone: 2600, level: 0.06 }, { kind: "gain", db: KRAUT2_FUZZ_DB }, { kind: "place", pan: 0.4 }, { kind: "echo", time: 0.36, beats: 0.75, ...KRAUT_ECHO, pan: -0.6, wow: { rate: 0.55, depth: 0.0011 } }],
       // D575: the Minimoog-style lead (sound.ts k2Synth): a little presence, the tape, a little left (the organ's seat).
       synth: [{ kind: "eq", bands: [{ type: "peaking", hz: 1800, db: 1.5, q: 1 }, { type: "lowpass", hz: 7500, q: 0.6 }] }, { kind: "tape", drive: 1.3, rolloff: 9000 }, { kind: "place", pan: -0.3 }],
       clean: [{ kind: "phaser", rate: 0.6, hz: 1100, sweep: 1800, mix: 0.5 }, { kind: "gain", db: KRAUT2_CLEAN_DB }, { kind: "place", pan: 0.55 }],

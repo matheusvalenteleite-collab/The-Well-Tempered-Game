@@ -3,7 +3,7 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## PSYCH's tenor guitar: listening page, waiting for the owner (30 November 2026)
+## PSYCH's tenor guitar (30 November 2026; done: A, the lighter crunch, D1106)
 
 The fuzz guitar on the tenor of four (I/20: 6.8 LU under the loudest voice with the bus compressor out, the harpsichord
 6.0) blurs into the band. Page: https://claude.ai/artifact/TYduJC9ujkDP8AXfirD3rD (I/20 from the tenor's entry, the band
@@ -11,7 +11,7 @@ on it and the player on it). A, recommended: lighter crunch (band-fx.ts krautroc
 fuzz drive 6 -> 2.5, the gain after it 5 -> 14.1 dB, level-matched); B: clean guitar (k2Clean on the tenor of four, seat
 level 0.75); C: the fuzz +3 dB (seat level 1.41). Nothing changed until the owner picks.
 
-## Re-measure every band with its bus compressor out (30 November 2026; done: D1105, WTC 3.51; PSYCH's fuzz seat waits for the tenor guitar pick)
+## Re-measure every band with its bus compressor out (30 November 2026; done: D1105, D1106, WTC 3.51)
 
 D1104: the solo measure (D645's tool, the inner-voice audit) sends each voice alone through the band's bus compressor,
 which squeezes it as it never is in the band; the true balance is the voices alone with the bus compressor out. On ABBEY
