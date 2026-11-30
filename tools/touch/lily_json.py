@@ -25,6 +25,10 @@ def main() -> None:
     path = Path(args[0])
     score = int(args[1]) if len(args) > 1 else 0
     text = path.read_text(encoding="utf-8-sig", errors="replace")
+    # D1119: "\\tempo 4 . = 56" (Schübler 650's MIDI-only slowing, a space before the dot) read as "\\tempo 4. = 56".
+    text = re.sub(r"(\\tempo\s+\d+)\s+\.", r"\1.", text)
+    # D1120: a sign written on a tied continuation restrikes the note there (tools/wtc/lily.py SIGN_SPLITS_TIE).
+    lily.SIGN_SPLITS_TIE = "--sign-splits-tie" in sys.argv
     if as_written:
         text = re.sub(r"\\repeat\s+volta\s+\d+", r"\\repeat volta 1", text)
     s = lily.parse(text, str(path), path.parent, score)

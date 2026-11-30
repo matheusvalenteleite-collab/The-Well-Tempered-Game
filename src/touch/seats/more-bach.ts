@@ -174,6 +174,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv232-23": { 20: [["bandOboe", 0.45], ["bandViolin", 0.4026], ["bandViolin", 0.3553], ["bandCello", 0.3079], ["bandOboe", 0.2605], ["bandOboe", 0.2132], ["bandOboe", 0.1658], ["bandOboe", 0.1184], ["bandViolin", 0.0711], ["bandViolin", 0.0237], ["bandViola", -0.0237], ["bandViolin", -0.0711], ["bandViolin", -0.1184], ["bandViolin", -0.1658], ["bandCello", -0.2132], ["bandOboe", -0.2605], ["bandViola", -0.3079], ["bandViola", -0.3553], ["bandCello", -0.4026], ["bandCello", -0.45]] },
     "bwv232-24": { 3: [["bandViolin", -0.18, 1.11], ["bandViola", 0.1, 0.85], ["bandCello", 0.05]] },
     "bwv232-27": { 9: [["bandViolin", 0.45], ["bandViolin", 0.3375], ["bandViola", 0.225], ["bandCello", 0.1125], ["bandOboe", 0], ["bandOboe", -0.1125], ["bandOboe", -0.225], ["bandCello", -0.3375], ["bandCello", -0.45]] },
+    bwv645: { 3: [["bandViolin", -0.18, 1.11], ["bandViola", 0.1, 0.85], ["bandCello", 0.05]] },
   },
   oboeTrio: {
     "bwv1080-07": { 4: [["trioOboe1", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
@@ -227,6 +228,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv232-22b": { 17: [["trioOboe1", 0.45], ["trioOboe2", 0.3937], ["trioOboe2", 0.3375], ["trioBassoon", 0.2813], ["trioOboe1", 0.225], ["trioOboe1", 0.1688], ["trioOboe2", 0.1125], ["trioOboe1", 0.0563], ["trioOboe2", 0], ["trioCello", -0.0563], ["trioOboe1", -0.1125], ["trioOboe2", -0.1688], ["trioHarpsi", -0.225], ["trioHarpsi", -0.2813], ["trioBassoon", -0.3375], ["trioCello", -0.3937], ["trioCello", -0.45]] },
     "bwv232-23": { 20: [["trioOboe1", 0.45], ["trioOboe2", 0.4026], ["trioOboe2", 0.3553], ["trioBassoon", 0.3079], ["trioOboe1", 0.2605], ["trioOboe1", 0.2132], ["trioOboe2", 0.1658], ["trioOboe1", 0.1184], ["trioOboe1", 0.0711], ["trioOboe2", 0.0237], ["trioCello", -0.0237], ["trioOboe1", -0.0711], ["trioOboe2", -0.1184], ["trioHarpsi", -0.1658], ["trioHarpsi", -0.2132], ["trioHarpsi", -0.2605], ["trioBassoon", -0.3079], ["trioBassoon", -0.3553], ["trioCello", -0.4026], ["trioCello", -0.45]] },
     "bwv232-27": { 9: [["trioOboe1", -0.2], ["trioOboe2", 0.2], ["trioHarpsi", -0.08], ["trioBassoon", 0.1], ["trioOboe2", 0], ["trioOboe2", 0], ["trioOboe2", 0], ["trioCello", 0], ["trioCello", 0]] },
+    bwv645: { 3: [["trioOboe1", -0.18], ["trioHarpsi", 0.18], ["trioBassoon", 0.06]] },
   },
   bachBrass: {
     "bwv1080-c15": { 2: [["bachHorn", -0.1], ["bachBass", 0.08]] },
@@ -411,6 +413,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv232-26": { 3: [["vdClarinet", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.04]] },
     "bwv232-27": { 9: [["vdXylo", 0.45], ["vdClarinet", 0.3375], ["vdClarinet", 0.225], ["vdBassoon", 0.1125], ["vdClarinet", 0], ["vdClarinet", -0.1125], ["vdClarinet", -0.225], ["vdTuba", -0.3375], ["vdTuba", -0.45]] },
     bwv930: { 2: [["vdClarinet", -0.12], ["vdBassoon", 0.1]] },
+    bwv645: { 3: [["vdClarinet", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.04]] },
   },
   fluteHarp: {
     "bwv1080-c15": { 2: [["seaHarp", -0.14], ["seaCello", 0.12]] },
@@ -609,6 +612,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv232-23": { 20: [["trialFlute", 0.45], ["trialFlute", 0.4026], ["trialHorn", 0.3553], ["trialHorn", 0.3079], ["trialFlute", 0.2605], ["trialOboe", 0.2132], ["trialOboe", 0.1658], ["trialFlute", 0.1184], ["trialOboe", 0.0711], ["trialClarinet", 0.0237], ["trialHorn", -0.0237], ["trialFlute", -0.0711], ["trialOboe", -0.1184], ["trialClarinet", -0.1658], ["trialHorn", -0.2132], ["trialClarinet", -0.2605], ["trialHorn", -0.3079], ["trialHorn", -0.3553], ["trialBassoon", -0.4026], ["trialBassoon", -0.45]] },
     "bwv232-24": { 3: [["trialFlute", -0.18], ["trialClarinet", 0], ["trialBassoon", 0.18]] },
     "bwv232-27": { 9: [["trialFlute", 0.45], ["trialOboe", 0.3375], ["trialClarinet", 0.225], ["trialHorn", 0.1125], ["trialOboe", 0], ["trialOboe", -0.1125], ["trialOboe", -0.225], ["trialBassoon", -0.3375], ["trialBassoon", -0.45]] },
+    bwv645: { 3: [["trialFlute", -0.18], ["trialClarinet", 0], ["trialBassoon", 0.18]] },
   },
   super16: {
     "bwv1080-c15": { 2: [["s16Harpsi", 0.25], ["s16Bassoon", -0.1]] },

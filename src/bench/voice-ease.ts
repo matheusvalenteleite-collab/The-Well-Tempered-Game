@@ -151,4 +151,5 @@ export const VOICE_SCORES: Readonly<Record<string, readonly number[]>> = {
   "bwv816-6": [5.53, 3.39, 5.54],
   "bwv816-7": [12.04, 10.5, 12.2],
   "bwv930": [7.15, 7.38],
+  "bwv645": [5.89, 3.15, 4.43],
 };

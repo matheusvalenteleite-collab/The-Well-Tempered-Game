@@ -28,6 +28,8 @@ const GOLD = 31;
 const SUITE = 7;
 /** D1101: LITTLE PRELUDES: the Prelude in G minor, BWV 930. */
 const LITTLE = 1;
+/** D1119: the Schübler Chorales (BWV 645 first; D1121: 649, 650; D1122: 646-648). */
+const SCHUEBLER = 1;
 /** D1089: the Mass in B minor: Kyrie II. D1092: and Gratias and Dona nobis pacem. D1094: and twelve more movements (the arias and smaller choruses). D1096: and Kyrie I, the first big chorus. D1100: and the eleven remaining choruses (the Sanctus in two pieces; the Osanna's written-out repeat, no. 25, counted once): 27 pieces. */
 const MASS = 27;
 
@@ -38,9 +40,9 @@ test("D340: MORE BACH: the Art of Fugue (11 contrapuncti, 2 mirror fugues each r
   // D757: and the Goldberg Variations (the Aria and the variations).
   // D964: and the Musical Offering whole: the ten canons, the Fuga canonica (counted with them) and the trio sonata's four movements.
   const MO_NEW = 14;
-  assert.equal(MORE_BACH.length, 69 + MO_NEW + GOLD + 42 + SUITE + LITTLE + MASS);
-  assert.deepEqual([count("aof"), count("mo"), count("inv"), count("sin"), count("duet"), count("keyboard"), count("goldberg"), count("suite"), count("little"), count("concerto"), count("motet"), count("cantata"), count("mass"), count("hconcerto")], [19, 2 + MO_NEW, 15, 15, 4, 7, GOLD, SUITE, LITTLE, 3, 2, 2, MASS, 42]);
-  assert.equal(new Set(MORE_BACH.map((f) => f.id)).size, 69 + MO_NEW + GOLD + 42 + SUITE + LITTLE + MASS);
+  assert.equal(MORE_BACH.length, 69 + MO_NEW + GOLD + 42 + SUITE + LITTLE + SCHUEBLER + MASS);
+  assert.deepEqual([count("aof"), count("mo"), count("inv"), count("sin"), count("duet"), count("keyboard"), count("goldberg"), count("suite"), count("little"), count("schuebler"), count("concerto"), count("motet"), count("cantata"), count("mass"), count("hconcerto")], [19, 2 + MO_NEW, 15, 15, 4, 7, GOLD, SUITE, LITTLE, SCHUEBLER, 3, 2, 2, MASS, 42]);
+  assert.equal(new Set(MORE_BACH.map((f) => f.id)).size, 69 + MO_NEW + GOLD + 42 + SUITE + LITTLE + SCHUEBLER + MASS);
   for (const f of MORE_BACH) {
     assert.equal(fugueById(f.id), f);
     assert.equal(f.voices.length, f.voiceNames.length, f.id);
@@ -80,7 +82,7 @@ test("D340: MORE BACH's voices and bars, as the editions have them (and the seco
 test("D340: what the pipeline computes for the WTC: entries in the fugues, inventions and sinfonias (none in the canons and the concerto), cadences, keys, tempi, sounds, characters", () => {
   for (const f of MORE_BACH) {
     // D707: the canons too (their dux and comes, data/touch/aof-entries.txt).
-    const fugal = !["concerto", "hconcerto"].includes(f.collection!) && (f.collection !== "goldberg" || f.id === "bwv988-10") && f.collection !== "suite" && f.collection !== "little" /* D1101: not fugal */ && !["bwv228-1", "bwv54-1", "bwv1079-8a", "bwv1079-8c", "bwv232-24", "bwv232-26", "bwv232-17", "bwv232-18", "bwv232-22"].includes(f.id); // D1100: and the Crucifixus, Et resurrexit and the Sanctus (not fugal: the finder's few are incidental, none given). D1094: the Mass's Benedictus and Agnus Dei (a violin obbligato over a voice: no entries, entries false). D964: the trio sonata's Largo and Andante are no fugues. D755, D756: BWV 906's Fantasia, BWV 998's Prelude and Allegro are no fugues; D780: their motive's returns their entries (data/touch/906-998-entries.txt)
+    const fugal = !["concerto", "hconcerto"].includes(f.collection!) && (f.collection !== "goldberg" || f.id === "bwv988-10") && f.collection !== "suite" && f.collection !== "little" /* D1101: not fugal */ && f.collection !== "schuebler" /* D1119: chorale preludes, not fugal */ && !["bwv228-1", "bwv54-1", "bwv1079-8a", "bwv1079-8c", "bwv232-24", "bwv232-26", "bwv232-17", "bwv232-18", "bwv232-22"].includes(f.id); // D1100: and the Crucifixus, Et resurrexit and the Sanctus (not fugal: the finder's few are incidental, none given). D1094: the Mass's Benedictus and Agnus Dei (a violin obbligato over a voice: no entries, entries false). D964: the trio sonata's Largo and Andante are no fugues. D755, D756: BWV 906's Fantasia, BWV 998's Prelude and Allegro are no fugues; D780: their motive's returns their entries (data/touch/906-998-entries.txt)
     if (fugal) assert.ok(f.entries.length >= 2, `${f.id}: ${f.entries.length} entries`);
     else assert.equal(f.entries.length, 0, f.id);
     for (const e of f.entries) assert.ok(f.voices[e.voice].some((n) => n[0] === e.on), `${f.id}: entry at ${e.on} on a note`);
@@ -147,8 +149,8 @@ test("D340: the tabs: BOOK I, BOOK II, MORE BACH (its five sections, Contrapunct
   // D727: THE ART OF FUGUE its own tab (its pieces still kept in MORE_SECTIONS' first, shown under AOF).
   assert.deepEqual(LITE_TABS.map(([t]) => t), ["I", "II", "AOF", "INV", "GOLD", "MORE", "CHORALES"]);
   // D751: and the Four Duets after the Sinfonias.
-  assert.deepEqual(MORE_SECTIONS.map((s) => s.title), ["ART OF FUGUE", "MUSICAL OFFERING", "INVENTIONS", "SINFONIAS", "FOUR DUETS", "FANTASIAS AND FUGUES", "LITTLE PRELUDES", "GOLDBERG VARIATIONS", "FRENCH SUITE 5", "CONCERTO", "HARPSICHORD CONCERTOS", "MOTET", "CANTATA", "MASS IN B MINOR"]);
-  assert.deepEqual(MORE_SECTIONS.map((s) => s.ids.length), [20, 16, 15, 15, 4, 7, LITTLE, GOLD, 7, 3, 42, 2, 2, MASS]);
+  assert.deepEqual(MORE_SECTIONS.map((s) => s.title), ["ART OF FUGUE", "MUSICAL OFFERING", "INVENTIONS", "SINFONIAS", "FOUR DUETS", "FANTASIAS AND FUGUES", "LITTLE PRELUDES", "SCHÜBLER CHORALES", "GOLDBERG VARIATIONS", "FRENCH SUITE 5", "CONCERTO", "HARPSICHORD CONCERTOS", "MOTET", "CANTATA", "MASS IN B MINOR"]);
+  assert.deepEqual(MORE_SECTIONS.map((s) => s.ids.length), [20, 16, 15, 15, 4, 7, LITTLE, SCHUEBLER, GOLD, 7, 3, 42, 2, 2, MASS]);
   assert.equal(MORE_SECTIONS[0].ids.at(-1), "bwv1080-14");
   // D964: the Musical Offering whole, as one work: the ricercars first, the canons, the trio sonata's four movements.
   assert.deepEqual(MORE_SECTIONS[1].ids, ["bwv1079-ric3", "bwv1079-ric6", "bwv1079-3a", "bwv1079-3b", "bwv1079-3c", "bwv1079-3d", "bwv1079-3e", "bwv1079-4", "bwv1079-2", "bwv1079-9", "bwv1079-6", "bwv1079-7", "bwv1079-8a", "bwv1079-8b", "bwv1079-8c", "bwv1079-8d"]);

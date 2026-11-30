@@ -90,6 +90,8 @@ class LilyError(Exception):
 # --------------------------------------------------------------------------------------------
 
 STEPS = "CDEFGAB"
+# D1120: a sign on a tied continuation starts a note there (Parser.event); off by default, so no other piece's reading changes.
+SIGN_SPLITS_TIE = False
 PCS = (0, 2, 4, 5, 7, 9, 11)
 
 
@@ -1298,7 +1300,10 @@ class _Player:
             # D871: a turn written on a tied note's continuation (over the second note) starts a note there, so that
             # it is played where it is written (the tie-merge kept only the first note's signs); a trill carried
             # over the tie (a long note's wavy line) stays one note, as before.
-            if prev is not None and any(o in ("turn", "reverseturn") for o in orn):
+            # D1120: and, where the reader is asked (SIGN_SPLITS_TIE, lily_json.py --sign-splits-tie: the Schübler chorales), any sign
+            # written on the continuation but a trill line's start (a trill on a tied note's second half, `g8~ g16\\trill`, BWV 645):
+            # the note restruck there, the sign on it, where it is written (before, such a sign was lost in the merge). No note is added.
+            if prev is not None and (any(o in ("turn", "reverseturn") for o in orn) or (SIGN_SPLITS_TIE and any(o != "startTrillSpan" for o in orn))):
                 for d in (self.pending, self.pending_part):
                     for k2 in [k2 for k2, v in d.items() if v is prev]:
                         del d[k2]
