@@ -267,6 +267,13 @@ export const MECH_DEFAULTS = {
    * Bowed strings only (Patch.bow STRING_BOW: STRING CONSORT, BAROQUE BAND, ORCHESTRA & ORGAN). D1073: "speed" the default (the owner heard it and approved).
    */
   slideGlide: "speed" as "follow" | "enter" | "speed",
+  /**
+   * D1120, THE HARP'S SLIDE (D1108: a classical instrument plays only as its players can): on FLUTE & HARP's harp a slide over a
+   * fourth or more sounds a harpist's glissando (the strings between, as the pedals stand, timed by the thumb, lighter than the
+   * struck notes), a shorter one a fresh pluck; a join a fresh pluck with the string before left ringing; never a pitch slide.
+   * Off: today's (src/bench/harp-gliss.ts). Waiting for the owner's ear (public/dev/harp-gliss/).
+   */
+  harpGliss: false,
   // INTENTION (D325: the musicians' panel; intention.ts).
   /** A hold within this share of the player's recent median (same kind of note) is a consistent touch. */
   touchTolerance: 0.15,
@@ -542,6 +549,7 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "pressSettleMs", group: "PREPARED", label: "Press: settles over", help: "Where the thumb is this long after landing is where a press is measured from.", kind: "number", min: 0, max: 200, step: 10, unit: "ms" },
   { key: "dragMeaning", group: "DRAG", label: "A drag means", help: "A held thumb slid on to the next note (free play: another row). Connect: a glide on a sound that bends; on a keyboard a coulé across a third, a Schleifer into a note from below (D321). Counts as joined for the legato chain, earns nothing more.", kind: "choice", options: [["join", "Joined, earns nothing, breaks the chain (D218)"], ["connect", "Connect: glide, coulé, Schleifer (D321)"]] },
   { key: "slideGlide", group: "DRAG", label: "Strings' slide", help: "D1072 (a listening page first): follow, today's (the slid note keeps the level of the note slid from); enter, the same glide, the arriving note entering with its own level; speed, the glide into the arriving note timed by the thumb's speed (fast: quick; slow: gradual; at most a quarter of the note).", kind: "choice", options: [["follow", "Follow (today's)"], ["enter", "Enter at its own level"], ["speed", "Glide timed by the thumb"]] },
+  { key: "harpGliss", group: "DRAG", label: "Harp's slide", help: "D1120 (a listening page first): on FLUTE & HARP's harp a slide over a fourth or more a harpist's glissando (the strings between, timed by the thumb, lighter), a shorter one a fresh pluck; a join a fresh pluck, the string before ringing on. Off: today's.", kind: "bool" },
   { key: "glideMaxShare", group: "DRAG", label: "Glide at most", help: "In a passage the glide lasts the drag's time, at most this share of the note it arrives on.", kind: "number", min: 0.1, max: 1, step: 0.05 },
   { key: "upThird", group: "DRAG", label: "Keyboard, up a third", help: "Dragged up a third on a keyboard: the Schleifer (the held note struck again, the step, the note) or the passing note (coulé).", kind: "choice", options: [["schleifer", "Schleifer"], ["coule", "Coulé (passing note)"]] },
   { key: "fillTiming", group: "DRAG", label: "Fill notes' speed", help: "A keyboard's coulé or Schleifer: at the trill's speed, or the drag's own time shared out.", kind: "choice", options: [["trill", "The trill's speed"], ["drag", "The drag's time"]] },
