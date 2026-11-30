@@ -37,7 +37,7 @@ import { parseExpert, placeExpert, type ExpertFugue } from "./expert.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const SRC = `${ROOT}data/sources/`;
 
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "concerto" | "motet" | "cantata" | "mass";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "schuebler" | "concerto" | "motet" | "cantata" | "mass";
 
 interface Spec {
   /**
@@ -83,8 +83,6 @@ interface Spec {
   signsFrom?: { xml: string; xmlDir?: string };
   /** D1102: the print's signs on notes the band took (a divisi's inner notes) kept and played by the band (BandVoice.orn); else dropped, as before. */
   bandOrnaments?: true;
-  /** D1114: the printed repeats played out (the LilyPond read with each \\repeat volta unfolded, the bars numbered on through the repeat): the Orgelbüchlein's hymn Stollen, sung twice (as D1111 for the Schübler chorales). */
-  unfold?: true;
   /**
    * D1085: the sections the player may repeat once (REPEAT, D1081-D1082), by the print's bar numbers; `upbeat` the ticks of the next section's upbeat that
    * the section's last bar holds at its end (the repeat goes back before it). Stored in the piece as `repeats`, in ticks.
@@ -110,8 +108,22 @@ interface Spec {
   foldTrills?: true;
   /** D964: layers left out on purpose (an editor's continuo realization: the game plays Bach's bass alone). */
   xmlDrop?: string[];
-  /** D964: voices moved by octaves (a canon's solution as printed: the Canon a 4's lower entries, the crab canon at the unison). */
+  /**
+   * D964: voices moved by octaves (a canon's solution as printed: the Canon a 4's lower entries, the crab canon at the unison).
+   * D1120: and a LilyPond piece's lines at the octave Bach's stop marks give them (an organ line at 16 Fuß an octave down, at 4 Fuß an octave up), its signs and appoggiaturas with it.
+   */
   octaves?: Record<number, number>;
+  /** D1120: the LilyPond read with each \\repeat volta unfolded (both passes played, always: the Schübler hymns' repeated first part, D1111), not once as printed. */
+  unfold?: true;
+  /** D1121: a sign written on a tied note's continuation restrikes the note there, the sign on it (tools/wtc/lily.py SIGN_SPLITS_TIE): BWV 645's trills on tied-in notes. */
+  signSplitsTie?: true;
+  /** D1121: each sign kept on the voice the edition writes it in (BWV 645 bar 20: the hymn's appoggiatura on the E♭ the right hand also strikes), not the first voice holding that note. */
+  ornByVoice?: true;
+  /**
+   * D1122: a dal-segno return written out (D1111: always played): the notes (and their signs) with onsets from quarter `from` through quarter `through`
+   * inclusive, each moved by `shift` quarters, appended; the bars they fall in numbered on from the last.
+   */
+  ret?: { from: number; through: number; shift: number };
   /** D964: the last bar ends on its first chord: the voices named keep only the notes they strike at its start, the others are silent in it. */
   endChord?: number[];
   /** D757: xmlRanges counted by the file's measures (from 1), not their written numbers (the Goldberg's restart and repeat); the bars keep their place in the piece (a first ending left out leaves a gap). */
@@ -119,7 +131,7 @@ interface Spec {
   /** D757: the edition's ornament signs and appoggiaturas kept, as kern's signs on their notes (TouchFugue.ornaments): never written out. */
   keepOrnaments?: boolean;
   /** D757: ornaments the print gives otherwise: at a bar's place and pitch, the signs set ("" none) and/or the appoggiaturas ("Q"/"q" + pitch). */
-  ornFixes?: { bar: number; at: string; pitch: string; signs?: string; graces?: string[] }[];
+  ornFixes?: { bar: number; at: string; pitch: string; signs?: string; graces?: string[]; voice?: number }[];
   fromBar?: number;
   toBar?: number;
   page?: string;
@@ -1618,6 +1630,193 @@ const LITTLE_PRELUDES: Spec[] = [
 ];
 
 /**
+ * D1109, D1120: THE SCHÜBLER CHORALES, BWV 645-650, a section of their own (SCHÜBLER CHORALES, real names; developer view: the MORE tab), from Mutopia's
+ * LilyPond files (data/sources/schuebler/SOURCE.md; the plan data/sources/schuebler/import-plan.json; docs/research/SCHUEBLER.md). Each line at the
+ * octave Bach's stop marks give it (`octaves`: 16 Fuß an octave down, 4 Fuß an octave up, D1110); the hymn (cantus firmus) the band's, never offered (D1112);
+ * the hymn's repeated first part unfolded and the dal-segno return written out, always played (D1111: no REPEAT); the signs as Mutopia has them (to be
+ * checked against the NBA, D1109). Not fugues.
+ */
+const SCHUEBLER_DIR = "schuebler";
+const SCHUEBLER: Spec[] = [
+  {
+    id: "bwv645",
+    collection: "schuebler",
+    number: 1,
+    title: "Wachet auf, ruft uns die Stimme, BWV 645",
+    short: "WACHET AUF, RUFT UNS DIE STIMME",
+    bwv: "645",
+    key: "Eb",
+    dir: SCHUEBLER_DIR,
+    lyDir: "mutopia/BWV645",
+    mutopia: 601,
+    ly: "bwv645.ly",
+    mid: "bwv645.mid",
+    unfold: true,
+    signSplitsTie: true,
+    lyVoices: ["upper", "lower", "pedal"],
+    // "Dextra 8 Fuß", "Sinistra 8 Fuß" (the hymn, "Canto fermo in Tenore"), "Pedal 16 Fuß".
+    octaves: { 2: -1 },
+    keepOrnaments: true,
+    // Mutopia's \\prallup (a wavy line hooked up at its end; bar 8, and bar 29 in the repeat) read as the short trill W, as the WTC's reader reads it
+    // (tools/wtc/sources.ts): a written trill is always played. The sign itself is left as Mutopia has it (the NBA check, D1109).
+    ornByVoice: true,
+    ornFixes: [
+      { bar: 8, at: "7/8", pitch: "Eb5", signs: "W" },
+      { bar: 29, at: "7/8", pitch: "Eb5", signs: "W" },
+      // D1121: the signs as the 1748 print has them (the NBA IV/1, read bar by bar: docs/research/SCHUEBLER-NBA-ORNAMENTS.md). The game's bars run
+      // 0 (the upbeat), 1-20 = the NBA's 1-20, 21-22 the first ending (its 21a, then bar 1 again), 23-41 = the NBA's 2-20, 42 the second ending
+      // (its 21b), 43-74 = the NBA's 22-53. Signs only: no note added, moved or removed.
+      // The hymn's trill on F in both endings (NBA 21; Mutopia omits it).
+      { bar: 21, at: "3/4", pitch: "F3", voice: 1, signs: "T" },
+      { bar: 42, at: "3/4", pitch: "F3", voice: 1, signs: "T" },
+      // NBA 10 (both passes): no appoggiatura before the E♭ (the NBA's italic tr is its editor's).
+      { bar: 10, at: "1/4", pitch: "Eb4", voice: 0, graces: [] },
+      { bar: 31, at: "1/4", pitch: "Eb4", voice: 0, graces: [] },
+      // NBA 27: a trill on the E♭, not an appoggiatura F before it.
+      { bar: 48, at: "1/4", pitch: "Eb4", voice: 0, signs: "T", graces: [] },
+      // NBA 12 (both passes) and NBA 18 (both, the hymn): the print's tr where Mutopia has a double mordent: the game already reads that as its trill T (D873).
+      // NBA 29: a trill on the A♮ with no appoggiatura before the bar's G.
+      { bar: 50, at: "0", pitch: "G3", voice: 0, graces: [] },
+      // NBA 30: an appoggiatura C before the B♭ (beat 3), not a trill on it.
+      { bar: 51, at: "1/2", pitch: "Bb3", voice: 0, signs: "", graces: ["QC4"] },
+      // NBA 48: an appoggiatura B♭ before the A♭ (beat 1), not a trill on it.
+      { bar: 69, at: "0", pitch: "Ab4", voice: 0, signs: "", graces: ["QBb4"] },
+    ],
+    voiceNames: ["Right hand", "Left hand (hymn)", "Pedal"],
+    playable: [0, 2],
+    defaultVoice: 0,
+    entries: false,
+    credit: "MUTOPIA PROJECT NO. 601 · TYPESET BY BART GOLSTEIJN FROM THE BACH-GESELLSCHAFT EDITION · CC BY-SA 2.5",
+  },
+  // D1123: BWV 646, "Wo soll ich fliehen hin" ("1. Clav. 8 Fuß; 2. Clav. 16 Fuß; Ped. 4 Fuß"): the right hand as written (offered first), the left hand an
+  // octave down (offered; the lowest line, the bass), the hymn in the pedal an octave up (the band's). No signs (the NBA: none; the file's marks are Fauré's fingering).
+  {
+    id: "bwv646",
+    collection: "schuebler",
+    number: 2,
+    title: "Wo soll ich fliehen hin (Auf meinen lieben Gott), BWV 646",
+    short: "WO SOLL ICH FLIEHEN HIN",
+    bwv: "646",
+    key: "e",
+    dir: SCHUEBLER_DIR,
+    lyDir: "mutopia/BWV646",
+    mutopia: 925,
+    ly: "Womut.ly",
+    mid: "Womut.mid",
+    lyVoices: ["staff1", "staff2", "staff3"],
+    octaves: { 1: -1, 2: 1 },
+    voiceNames: ["Right hand", "Left hand", "Pedal (hymn)"],
+    playable: [0, 1],
+    defaultVoice: 0,
+    entries: false,
+    credit: "MUTOPIA PROJECT · TYPESET BY PIERRE POUILLON FROM FAURÉ'S EDITION (DURAND) · PUBLIC DOMAIN",
+  },
+  // D1123: BWV 647, "Wer nur den lieben Gott lässt walten" ("Pedal 4 Fuß"): the right hand's two duet lines (the upper offered first) and the left hand's bass,
+  // all offered, the hymn in the pedal an octave up (the band's); the repeat unfolded and always played (D1111: 50 bars). No signs (the NBA: none).
+  {
+    id: "bwv647",
+    collection: "schuebler",
+    number: 3,
+    title: "Wer nur den lieben Gott lässt walten, BWV 647",
+    short: "WER NUR DEN LIEBEN GOTT LÄSST WALTEN",
+    bwv: "647",
+    key: "c",
+    dir: SCHUEBLER_DIR,
+    lyDir: "mutopia/BWV647",
+    mutopia: 728,
+    ly: "bwv647.ly",
+    mid: "bwv647.mid",
+    unfold: true,
+    lyVoices: ["right/v2", "right/v1", "left/v3", "pedal/v4"],
+    octaves: { 3: 1 },
+    voiceNames: ["Right hand, upper", "Right hand, lower", "Left hand", "Pedal (hymn)"],
+    playable: [0, 1, 2],
+    defaultVoice: 0,
+    entries: false,
+    credit: "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM THE PETERS BACH-ALBUM · PUBLIC DOMAIN",
+  },
+  // D1123: BWV 648, "Meine Seele erhebt den Herren" ("Dextra forte": the hymn alone in the right hand, on a strong stop; "Sinistra": the alto and the tenor in
+  // the left hand, one manual): the hymn the band's; alto, tenor (offered first) and pedal offered; the pedal at 16 Fuß (usual, unmarked). The signs agree with the NBA.
+  {
+    id: "bwv648",
+    collection: "schuebler",
+    number: 4,
+    title: "Meine Seele erhebt den Herren, BWV 648",
+    short: "MEINE SEELE ERHEBT DEN HERREN",
+    bwv: "648",
+    key: "d",
+    dir: SCHUEBLER_DIR,
+    lyDir: "mutopia/BWV648",
+    mutopia: 742,
+    ly: "bwv648.ly",
+    mid: "bwv648.mid",
+    lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"],
+    octaves: { 3: -1 },
+    keepOrnaments: true,
+    ornByVoice: true,
+    voiceNames: ["Right hand (hymn)", "Alto", "Tenor", "Pedal"],
+    playable: [1, 2, 3],
+    defaultVoice: 2,
+    entries: false,
+    credit: "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM THE PETERS BACH-ALBUM · PUBLIC DOMAIN",
+  },
+  // D1122: BWV 649, "Ach bleib bei uns, Herr Jesu Christ" (print marks none): the hymn on top (the right hand, the band's), the cello-piccolo line in the left hand
+  // (Mutopia's three stretches of it merged: the player's), the pedal at 16 Fuß (by usage: at written pitch the left hand dips under it). The dal-segno return
+  // written out (the plan's `return.how`): quarters 8-56 again from 184, the Fine on the downbeat of bar 15 (59 bars, as the NBA writes it out).
+  {
+    id: "bwv649",
+    collection: "schuebler",
+    number: 5,
+    title: "Ach bleib bei uns, Herr Jesu Christ, BWV 649",
+    short: "ACH BLEIB BEI UNS, HERR JESU CHRIST",
+    bwv: "649",
+    key: "Bb",
+    dir: SCHUEBLER_DIR,
+    lyDir: "mutopia/BWV649",
+    mutopia: 1185,
+    ly: "bwv649.ly",
+    mid: "bwv649.mid",
+    lyVoices: ["right/v3", "left/v4|left/v5|left/v6", "pedal"],
+    octaves: { 2: -1 },
+    ret: { from: 8, through: 56, shift: 176 },
+    voiceNames: ["Right hand (hymn)", "Left hand", "Pedal"],
+    playable: [1],
+    defaultVoice: 1,
+    entries: false,
+    credit: "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM EDITION PETERS 8661 · PUBLIC DOMAIN",
+  },
+  // D1122: BWV 650, "Kommst du nun, Jesu, vom Himmel herunter" ("Ped. 4 Fuß"): the violin line in the right hand (the player's first), the bass in the left hand
+  // (its two one-bar chips merged; offered), the hymn in the pedal an octave up (4 Fuß; its one-note trill voices merged into it; the band's). The dal-segno
+  // return written out: quarters 4.5-54 again from 243 (the NBA's bars 55-66 = 2-13, the fermata on the last).
+  {
+    id: "bwv650",
+    collection: "schuebler",
+    number: 6,
+    title: "Kommst du nun, Jesu, vom Himmel herunter, BWV 650",
+    short: "KOMMST DU NUN, JESU, VOM HIMMEL HERUNTER",
+    bwv: "650",
+    key: "G",
+    dir: SCHUEBLER_DIR,
+    lyDir: "mutopia/BWV650",
+    mutopia: 726,
+    ly: "bwv650.ly",
+    mid: "bwv650.mid",
+    lyVoices: ["right/v1", "left/v2|left/v3|left/v4", "pedal/v5|pedal/v6|pedal/v7|pedal/v8"],
+    octaves: { 2: 1 },
+    keepOrnaments: true,
+    ornByVoice: true,
+    // D1121: the NBA check (docs/research/SCHUEBLER-NBA-ORNAMENTS.md): bar 30's trill on the right hand's quarter C is Mutopia's, not the print's. Every other sign agrees.
+    ornFixes: [{ bar: 30, at: "3/4", pitch: "C5", voice: 0, signs: "" }],
+    ret: { from: 4.5, through: 54, shift: 238.5 },
+    voiceNames: ["Right hand", "Left hand", "Pedal (hymn)"],
+    playable: [0, 1],
+    defaultVoice: 0,
+    entries: false,
+    credit: "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM THE PETERS BACH-ALBUM · PUBLIC DOMAIN",
+  },
+];
+
+/**
  * D1114-D1116: THE ORGELBÜCHLEIN (BWV 599-644), a MORE BACH section in Bach's order, by church season; the first slice Christmas,
  * BWV 603-612 (docs/research/ORGELBUECHLEIN.md; build data docs/research/handoff/orgelbuechlein-pieces.json; sources
  * data/sources/orgelbuechlein/SOURCE.md): Mutopia's LilyPond files (Urs Metzger's from the autograph or Peters; Gérard Gréco's from
@@ -1684,7 +1883,7 @@ const PASSACAGLIA: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...PASSACAGLIA];
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -2003,9 +2202,10 @@ const ticks = (f: string) => {
   return Math.round((n / d) * 4 * TPQ);
 };
 
-export function readLy(path: string, score = 0, asWritten = true): LyScore {
+export function readLy(path: string, score = 0, asWritten = true, signSplitsTie = false): LyScore {
   const args = ["-I", `${ROOT}tools/touch/lily_json.py`, path, String(score)];
   if (asWritten) args.push("--as-written");
+  if (signSplitsTie) args.push("--sign-splits-tie");
   return JSON.parse(execFileSync("python3", args, { encoding: "utf8", maxBuffer: 64 << 20 }));
 }
 
@@ -2047,7 +2247,7 @@ export interface Read {
   /** D1088: each doubling instrument's notes (Spec.doublings), in its order. */
   doubled?: Note[][];
   /** D757: the ornaments kept (Spec.keepOrnaments): each note's onset and pitch, its kern signs, its appoggiaturas; and the signs the game cannot play. */
-  orn?: { on: number; midi: number; signs: string; graces: string[] }[];
+  orn?: { on: number; midi: number; signs: string; graces: string[]; voice?: number }[];
   unplayed?: { on: number; midi: number; sign: string }[];
   /** D1085: a place in the file (a measure from 1, a fraction of a whole note into it) as a tick of the piece, or null where the piece does not hold it. */
   at?: (measure: number, frac: number) => number | null;
@@ -2067,7 +2267,7 @@ const KERN_SIGN: Record<string, string> = { "trill-mark": "T", trill: "T", start
 
 export function readPiece(s: Spec): Read {
   const dir = s.lyDir ? `${SRC}${s.dir}/${s.lyDir}/` : `${SRC}${s.dir}/mutopia/${s.mutopia}/`;
-  const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold) : null;
+  const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1") : null;
   const m = s.mid ? readMidi(readFileSync(`${dir}${s.mid}`)) : null;
   const k = m ? TPQ / m.division : 1;
   const midiNotes = m ? m.tracks.filter((t) => t.notes.length).map((t) => t.notes.map(([on, dur, midi]) => [Math.round(on * k), Math.round(dur * k), midi] as const)) : [];
@@ -2120,7 +2320,21 @@ export function readPiece(s: Spec): Read {
       ),
     );
     if (!s.lyVoices) voices.sort((a, b) => mean(b) - mean(a));
+    // D1120: the lines at their stops' octave (Spec.octaves), spelled an octave off (the signs moved with them below).
+    if (s.lyVoices)
+      for (const [vi, k] of Object.entries(s.octaves ?? {}))
+        voices[Number(vi)] = voices[Number(vi)].map((n) => {
+          const x: Note = [n[0], n[1], n[2] + 12 * k, n[3] + 7 * k];
+          if (ASIDE.has(n)) ASIDE.add(x);
+          spell[x[2]] ??= spellMidi(x[2], x[3]);
+          return x;
+        });
   }
+  /** D1120: a LilyPond stream's octave move (Spec.octaves, by the voice it belongs to). */
+  const octaveOf = (v: string) => {
+    const i = s.lyVoices?.findIndex((id) => id.split("|").includes(v)) ?? -1;
+    return 12 * (i >= 0 ? (s.octaves?.[i] ?? 0) : 0);
+  };
   if (voices.length !== s.voiceNames.length) throw new Error(`${s.id}: ${voices.length} voices, ${s.voiceNames.length} names`);
   const length = Math.max(...voices.flat().map((n) => n[0] + n[1]));
 
@@ -2152,20 +2366,23 @@ export function readPiece(s: Spec): Read {
   if (s.keepOrnaments && ly) {
     const marks = new Map<string, { on: number; midi: number; signs: string; graces: string[] }>();
     const unplayed: NonNullable<Read["unplayed"]> = [];
-    const mark = (on: number, midi: number) => {
-      const k = `${on}:${midi}`;
-      if (!marks.has(k)) marks.set(k, { on, midi, signs: "", graces: [] });
+    const ids = s.lyVoices ?? [];
+    const vOf = (v: string) => (s.ornByVoice ? ids.findIndex((id) => id.split("|").includes(v)) : -1);
+    const mark = (on: number, midi: number, v = -1) => {
+      const k = `${on}:${midi}${v >= 0 ? `:${v}` : ""}`;
+      if (!marks.has(k)) marks.set(k, { on, midi, signs: "", graces: [], ...(v >= 0 ? { voice: v } : {}) });
       return marks.get(k)!;
     };
     for (const n of lyNotes)
       for (const g of n.orn ?? []) {
-        if (KERN_SIGN[g]) mark(ticks(n.on), n.midi).signs += KERN_SIGN[g];
-        else unplayed.push({ on: ticks(n.on), midi: n.midi, sign: g });
+        if (KERN_SIGN[g]) mark(ticks(n.on), n.midi + octaveOf(n.voice), vOf(n.voice)).signs += KERN_SIGN[g];
+        else unplayed.push({ on: ticks(n.on), midi: n.midi + octaveOf(n.voice), sign: g });
       }
     for (const g of ly.notes.filter((n) => n.grace)) {
       const host = lyNotes.filter((n) => n.on === g.on && n.voice === g.voice).sort((p, q) => q.midi - p.midi)[0];
       if (!host) throw new Error(`${s.id}: an appoggiatura ${g.pitch} with no note at ${g.on}`);
-      mark(ticks(host.on), host.midi).graces.push(`${g.graceKind === "acciaccatura" ? "q" : "Q"}${g.pitch}`);
+      const k = octaveOf(host.voice) / 12;
+      mark(ticks(host.on), host.midi + 12 * k, vOf(host.voice)).graces.push(`${g.graceKind === "acciaccatura" ? "q" : "Q"}${k ? g.pitch.replace(/-?\d+$/, (o) => String(Number(o) + k)) : g.pitch}`);
     }
     // The mirror fugues (read from their MIDI): the LilyPond holds both forms, the inversus after the rectus: an
     // ornament on no note of this form is looked for one form later (the inversus's own place).
@@ -2186,9 +2403,10 @@ export function applyOrnFixes(r: Read, fixes: NonNullable<Spec["ornFixes"]>) {
     const [a, b] = x.at.split("/").map(Number);
     const on = from + Math.round((b ? a / b : a) * 4 * TPQ);
     const midi = parsePitch(x.pitch).midi;
-    if (!r.voices.some((v) => v.some((n) => n[0] === on && n[2] === midi))) throw new Error(`orn fix: no ${x.pitch} at ${x.at} of bar ${x.bar}`);
-    let o = r.orn.find((m) => m.on === on && m.midi === midi);
-    if (!o) r.orn.push((o = { on, midi, signs: "", graces: [] }));
+    if (!r.voices.some((v, vi) => (x.voice === undefined || vi === x.voice) && v.some((n) => n[0] === on && n[2] === midi))) throw new Error(`orn fix: no ${x.pitch} at ${x.at} of bar ${x.bar}`);
+    // D1121: `voice`: the sign of that voice's note (a unison's other voice keeps its own).
+    let o = r.orn.find((m) => m.on === on && m.midi === midi && (x.voice === undefined || m.voice === undefined || m.voice === x.voice));
+    if (!o) r.orn.push((o = { on, midi, signs: "", graces: [], ...(x.voice !== undefined ? { voice: x.voice } : {}) }));
     if (x.signs !== undefined) o.signs = x.signs;
     if (x.graces) o.graces = x.graces;
   }
@@ -2626,10 +2844,46 @@ export function joinCanon(voices: Note[][], canon?: { delay: number; steps: numb
   return { voices: [top, line, sort(low)], toLine: line.length - rh2.length, toBass: low.length - bass.length };
 }
 
+/**
+ * D1122: a dal-segno return written out (Spec.ret): every voice's notes struck from quarter `from` through quarter `through` (inclusive),
+ * each moved on by `shift` quarters, appended (with their signs and appoggiaturas, and a divisi note's place); the bars they fall in
+ * numbered on from the last bar. Returns the notes added and the notes held on over the sign.
+ */
+export function applyReturn(r: Read, ret: NonNullable<Spec["ret"]>): { added: number; held: number } {
+  const [a, z, d] = [ret.from * TPQ, ret.through * TPQ, ret.shift * TPQ];
+  if (!Number.isInteger(a) || !Number.isInteger(z) || !Number.isInteger(d)) throw new Error("ret: not on the tick grid");
+  let added = 0;
+  let held = 0;
+  r.voices = r.voices.map((v) => {
+    const copies = v
+      .filter((n) => n[0] >= a && n[0] <= z)
+      .map((n) => {
+        const x: Note = [n[0] + d, n[1], n[2], n[3]];
+        if (ASIDE.has(n)) ASIDE.add(x);
+        return x;
+      });
+    added += copies.length;
+    // A note held across the sign (struck before `from`, still sounding there) is held on into the return from the note that ends
+    // where the return begins, when that note is the same pitch (649's pedal B♭, tied over the sign in bar 3): no note added.
+    for (const n of v.filter((n) => n[0] < a && n[0] + n[1] > a)) {
+      const end = v.find((m) => m[0] + m[1] === a + d && m[2] === n[2]);
+      if (!end) throw new Error(`ret: ${n[2]} held across the sign at ${a} with nothing to hold on from`);
+      end[1] += n[0] + n[1] - a;
+      held++;
+    }
+    return sortVoice([...v, ...copies]);
+  });
+  if (r.orn) r.orn = [...r.orn, ...r.orn.filter((o) => o.on >= a && o.on <= z).map((o) => ({ ...o, on: o.on + d, graces: [...o.graces] }))];
+  const last = r.bars.at(-1)!.n;
+  const again = r.bars.filter((b) => b.on >= a && b.on <= z).map((b, i) => ({ n: last + 1 + i, on: b.on + d }));
+  if (again[0]?.on !== Math.max(r.length, r.bars.at(-1)!.on)) throw new Error(`ret: the return at ${again[0]?.on} does not follow the end ${r.length}`);
+  r.bars = [...r.bars, ...again];
+  r.length = Math.max(...r.voices.flat().map((n) => n[0] + n[1]));
+  return { added, held };
+}
+
 export function build(s: Spec) {
   const r = s.xml ? readXmlPiece(s) : readPiece(s);
-  // D1114: a voice the LilyPond writes an octave off the print (a "bass_8" clef, which only changes the drawing): moved (the MusicXML path does its own).
-  if (!s.xml) for (const [vi, k] of Object.entries(s.octaves ?? {})) r.voices[Number(vi)] = r.voices[Number(vi)].map((n) => [n[0], n[1], n[2] + 12 * k, n[3] + 7 * k] as Note);
   if (s.fixes) applyFixes(r, s.fixes);
   if (s.canonJoin) {
     const barTicks = ((Number(r.meter.split("/")[0]) * 4) / Number(r.meter.split("/")[1])) * TPQ;
@@ -2637,6 +2891,7 @@ export function build(s: Spec) {
   }
   if (s.ornFixes) applyOrnFixes(r, s.ornFixes);
   if (s.mutopiaSigns) applyMutopiaSigns(s, r);
+  if (s.ret) applyReturn(r, s.ret);
   const barTicks = ((Number(r.meter.split("/")[0]) * 4) / Number(r.meter.split("/")[1])) * TPQ;
   const piece = { tpq: TPQ, meter: r.meter, bars: r.bars, length: r.length, voices: r.voices, key: s.key };
   const speller = keySpeller(r.spelled);
@@ -2708,7 +2963,9 @@ export function build(s: Spec) {
   // D757: the ornaments kept, each on the voice now holding its note (one the band took is the band's: not kept).
   const ornaments: [number, number, string, null, string[]?][] = [];
   for (const o of r.orn ?? []) {
-    const vi = f.voices.findIndex((v) => v.some((n) => n[0] === o.on && n[2] === o.midi));
+    const has = (v: Note[]) => v.some((n) => n[0] === o.on && n[2] === o.midi);
+    // D1121: a sign read with its voice (Spec.ornByVoice) stays on that voice where it still holds the note.
+    const vi = o.voice !== undefined && has(f.voices[o.voice]) ? o.voice : f.voices.findIndex(has);
     // D1102: where the piece asks (`bandOrnaments`), a sign on a note the band took stays on it, played by the band (BandVoice.orn).
     if (vi < 0 && s.bandOrnaments && o.signs) {
       const b = band.find((x) => !x.as && x.notes.some((n) => n[0] === o.on && n[2] === o.midi));

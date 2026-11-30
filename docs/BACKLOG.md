@@ -3,12 +3,12 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## Orgelbüchlein (BWV 599-644): Christmas built (D1119), organ colours waiting for the owner's ear (30 November 2026)
+## Orgelbüchlein (BWV 599-644): Christmas built (D1124), organ colours waiting for the owner's ear (30 November 2026)
 
 Research merged (docs/research/ORGELBUECHLEIN.md, handoff/orgelbuechlein-pieces.json); rulings D1114-D1116, D1118: MORE BACH by season in Bach's order, the player on the inner lines and pedal (hymn only in 614, 622, 639, 641), each prelude linked to its hymn in CHORALES; Christmas (603-612) first, then the other seasons; organ, one colour per line, after a listening page.
 **Now:** the ten Christmas preludes are on dev on PIPE ORGAN's default; the colours page https://claude.ai/artifact/QZEJLo7RfFYxZnWuAGCDnH waits for the owner's A/B/C. After the choice: the line-ups (chamberOrgan `pieces`) and the player's starting piston matched to its line's colour. Next season: Advent (599-602).
 
-## Passacaglia and Fugue in C minor (BWV 582): built (D1120), organ colours waiting for the owner's ear (30 November 2026)
+## Passacaglia and Fugue in C minor (BWV 582): built (D1125), organ colours waiting for the owner's ear (30 November 2026)
 
 Research merged (docs/research/PASSACAGLIA-582.md, handoff/bwv582-*); rulings D1117-D1118: one piece, the fugue a double fugue (subject and first countersubject), full organ throughout (perhaps a lighter manual for variations 11, 13-15), after a listening page.
 **Now:** on dev on PIPE ORGAN's default; the page https://claude.ai/artifact/Tmnf9C6eaoShHjXhWiv4T6 waits for the owner (A or B; the lighter manual for 11, 13-15 or not: a manual change inside a piece needs new engine work). Also open: the Adagio/fermata (the tempo map, developer-only).
@@ -181,7 +181,7 @@ Research merged (docs/research/SCHUEBLER.md, data/sources/schuebler/); the owner
 and 650, then 646-648; organ registration by a listening page first. **Later idea, not now:** a "cantata version" beside 645,
 from verits99's CC0 file of cantata 140/4 (data/sources/schuebler/pdmx/457396.mxl; it matches the organ piece within about 1%).
 
-## Code audit, Phase 2 (quick wins done 24 November 2026; the rest not started)
+## Code audit, Phase 2 (quick wins done 24 November 2026; giant-file splits under way 30 November)
 
 Report: docs/audits/CODE-AUDIT-PHASE1.md. Done and live (WTC 3.28-3.33; D1050-D1053): deploy of #496/#498; quick/full test tiers
 and hand-written JSON types (tsc needs no memory flag); the retired features deleted (MANUAL, TWO HANDS, unoffered readings,
@@ -189,8 +189,9 @@ FILM, SYNTH_LAYERS_SOUND, five skins); index.html is a redirect and the counterp
 (`counterpoint.html`, developer only); lamejs and Glenn's film load when used; x.tmp.ts gone; DECISIONS.md split.
 The play page's first download went from 1.67 to 1.41 MB compressed, the whole site's code from 10.6 to about 5.3 MB.
 Also done (WTC 3.34, D1054): `pieces.json` split into stubs plus one chunk of notes per piece (play page first download 1.41 → 0.93 MB compressed).
-Still open, by payoff: split the giant files (stage-bg, sound, chip, BenchApp); frame rate on a real
-phone; rename bench to game; Prettier and ESLint; `public/scans` (3 MB) deleted (D1075; the old app's only);
+Giant files (the owner, 30 Nov: "yes" to sound.ts first, then chip.ts and stage-bg.ts; Prettier and ESLint only on files as
+they are touched; the bench-to-game rename dropped): sound.ts split, move only (D1119; tools/refactor/). Next: chip.ts, then
+stage-bg.ts, then proto-game.ts and BenchApp. Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
 `public/sheet` (11 MB) deleted with the SHEET display modes (D1077, WTC 3.41). Owner to do: run `tools/delete-merged-branches.sh` (see docs/audits/MERGED-BRANCHES.md); set GitHub's default
 branch to the dev branch.
 

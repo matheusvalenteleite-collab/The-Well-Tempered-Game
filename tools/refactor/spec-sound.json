@@ -1,0 +1,14 @@
+{"dir":"sound","d":"D1119","chunks":[
+{"line":12,"file":"waves.ts","about":"Wave shapes (D209) and their harmonics."},
+{"line":158,"file":"patch-types.ts","about":"The patch's types (Osc, Patch, Sing) and the sung vowels and consonants."},
+{"line":466,"file":"patch-tuning.ts","about":"The patches' shared settings: room sends, phone lifts, shelves, tonguing and bowing."},
+{"line":827,"file":"patches.ts","about":"Every patch (PATCHES)."},
+{"line":1496,"file":"presets.ts","about":"The sounds (PRESETS), their seats, the trial sounds, and the octave seats merged in."},
+{"line":2291,"file":"trials.ts","about":"Trial sounds per piece (PIECE_TRIALS) and the one set for this piece."},
+{"line":2318,"file":"piece-levels.ts","about":"Per-piece levels on each sound (the Art of Fugue, Inventions, Goldberg, Musical Offering...)."},
+{"line":2448,"file":"expression.ts","about":"Which sounds take Busoni's dynamics, tone and register; the chip's volume and duty steps."},
+{"line":2519,"file":"credits.ts","about":"Retired and withdrawn sounds and the recordings' credits."},
+{"line":2644,"file":null},
+{"line":2862,"file":"grooves.ts","about":"The band's drum grooves (grooveHits)."},
+{"line":3084,"file":null}
+]}
