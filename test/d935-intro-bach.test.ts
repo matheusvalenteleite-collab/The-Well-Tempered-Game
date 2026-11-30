@@ -8,6 +8,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { chipSource } from "./chip-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -149,7 +150,7 @@ test("D935: no note from a recording that dies away quickly: B3 and C4 from A3, 
   assert.ok(played.every((n, i) => n.p.fromSample !== 60 || notes_[i].orn === "aux"));
   assert.ok(m.introPitches().includes(57) && m.introPitches().includes(63), "loaded first");
   // The engine reads Play.fromSample where it picks the recording.
-  const src2 = src("src/touch/chip.ts");
+  const src2 = chipSource();
   assert.match(src2, /if \(p\.fromSample !== undefined && nearestSample\(main, p\.fromSample\) === p\.fromSample && Math\.abs\(p\.fromSample - midi\) <= \(inst\.maxShift \?\? MAX_SHIFT_ANY\)\) near = p\.fromSample;/);
   setPreset("chip");
 });

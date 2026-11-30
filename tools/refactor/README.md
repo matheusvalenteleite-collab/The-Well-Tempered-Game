@@ -22,3 +22,14 @@ then split.cjs with spec-stage-bg.json gives one file per world in `src/touch/st
 QUIET, random and clocks seeded, and prints a pixel hash per piece; before and after identical.
 `node tools/refactor/world-compare.cjs <old stage-bg.ts>`: each world's code and comments as before, whitespace aside.
 Tests that read the stages' source use test/stage-src.ts.
+
+## chip.ts (D1135)
+Its helpers split as above (split.cjs, spec-chip.json; the file's imports first hoisted to the top, and its `export { TOP_Q }`
+written `export { TOP_Q } from "./band-fx.ts"`). Then `node tools/refactor/extract-methods.cjs src/touch/chip.ts Chip
+tools/refactor/spec-chip-methods.json --write` moves the class's big methods out as functions `name(self, …)`: the body as
+before, every `this` that means the engine written `self`; the method a one-line call. tsc then names the members that
+must lose `private` and the imports the hub no longer uses: `node tools/refactor/fix-unused.cjs src/touch/chip.ts <tsc
+output>`. Proof: `node tools/refactor/method-compare.cjs <old chip.ts> Chip src/touch/chip/<files>`: every function's
+parameters, return type and body (comments aside) the method's, `this` read `self`. Audio: render-seeded.cjs (render.cjs
+with Math.random seeded), the 25 sounds and 8 with DRUMS, backing and own kit on, before and after: within the
+renderer's own run-to-run noise (at most 1-2 units of 32768). Tests that read the engine's source use test/chip-src.ts.

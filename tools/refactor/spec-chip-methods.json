@@ -1,0 +1,9 @@
+{"dir":"chip","d":"D1135","groups":[
+{"file":"sampled-note.ts","about":"A recorded instrument's note (sampledNote).","methods":["sampledNote"]},
+{"file":"patch-note.ts","about":"A synthesized patch's note (patchNote).","methods":["patchNote"]},
+{"file":"sing-note.ts","about":"A sung note (singNote).","methods":["singNote"]},
+{"file":"voice-note.ts","about":"A voice's note, chosen by its sound (voiceNote, noteNow).","methods":["voiceNote","noteNow"]},
+{"file":"drums.ts","about":"Drums: a hit, the grooves, the kits, the world's beat, the pet's hit, the swoosh.","methods":["drum","groove","kit","worldBeat","petHit","swoosh"]},
+{"file":"sfx.ts","about":"Sound effects: the world's sounds, curves, toons and layers.","methods":["sfxSound","curveSound","toon","layer"]},
+{"file":"chains.ts","about":"The band's effect chains, the effects input and the guitars' and touch stages.","methods":["bandChain","chainOn","fxInput","guitarStage","touchStage"]}
+]}

@@ -11,7 +11,6 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { FakeAudioContext, FakeParam, FakeSource, installFakeAudio } from "./fake-audio.ts";
 import { Chip, soundingPitch, voicing } from "../src/touch/chip.ts";
 import { fugueById } from "../src/touch/fugue.ts";
@@ -21,6 +20,7 @@ import { PATCHES, patchIdFor, pieceLineUp, presetById, setPieceLayout, setPreset
 import { hz } from "../src/touch/tuning.ts";
 import { AUDIT_SOUNDS, WTC_FUGUES, auditSound } from "../tools/touch/octaves/audit.ts";
 import { allExtensions } from "../tools/touch/stretch/collections.ts";
+import { chipSource } from "./chip-src.ts";
 
 const ctxOf = installFakeAudio(0, true);
 FakeAudioContext.prototype.decodeAudioData = function (this: FakeAudioContext) {
@@ -28,12 +28,11 @@ FakeAudioContext.prototype.decodeAudioData = function (this: FakeAudioContext) {
   b.getChannelData(0)[100] = 0.5;
   return Promise.resolve(b);
 } as never;
-const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("D631: no octave fold left in the pitch path: every patch plays the written pitch; the folds are gone", () => {
   for (const [id, pt] of Object.entries(PATCHES)) for (let m = 12; m <= 120; m++) assert.equal(soundingPitch(pt, m), m, `${id} ${m}`);
   for (const name of ["foldInto", "foldDown", "guardedPitch"]) assert.equal((sampled as Record<string, unknown>)[name], undefined, `sampled.ts ${name} withdrawn`);
-  const chip = src("src/touch/chip.ts");
+  const chip = chipSource();
   assert.doesNotMatch(chip, /inCompass\(/, "no compass fold in the engine (D504's)");
   assert.doesNotMatch(chip, /foldInto|guardedPitch|foldDown/);
 });
