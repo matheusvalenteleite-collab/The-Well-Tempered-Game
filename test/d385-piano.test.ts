@@ -26,6 +26,7 @@ import { setPreset } from "../src/touch/sound.ts";
 import { PATCHES } from "../src/touch/sound.ts";
 import { trillUnit } from "../src/music/ornaments.ts";
 import { allReadingsOf } from "./book-readings.ts";
+import { gameSource } from "./game-src.ts";
 
 /** D392: BUSONI for every fugue of Book I (D385 began with five: I/1, I/2, I/8, I/16, I/24). */
 const BOOK_I = Array.from({ length: 24 }, (_, i) => `wtc1f${String(i + 1).padStart(2, "0")}`);
@@ -153,7 +154,7 @@ test("D385: D293 removed: the phrasing no longer knows the subject's level (with
   }
   assert.doesNotMatch(src("src/touch/phrasing.ts"), /the subject's notes brought down/);
   // Kept: loudness never tied to right or wrong (the player's note sounds by its place, never by its verdict).
-  assert.match(src("src/bench/proto-game.ts"), /Never by the verdict: the place in the music, not right or wrong/);
+  assert.match(gameSource(), /Never by the verdict: the place in the music, not right or wrong/);
 });
 
 test("D385: the player's line takes the reading's level on the piano (Play.lineDb), its accents and marcatos weighted in the strong zone", () => {

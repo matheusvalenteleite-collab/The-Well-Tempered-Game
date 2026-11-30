@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { stageSource, worldSource } from "./stage-src.ts";
 import { STAGE_IDS, hasStage, paintStage } from "../src/touch/stage-bg.ts";
 import { fugueById } from "../src/touch/fugue.ts";
+import { GAME_FILES } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -86,7 +87,7 @@ test("the veil keeps the music readable (heavier in QUIET and over daylight); dr
   assert.match(s, /const a = \(mode === "quiet" \? 0\.62 : 0\.4\) \+ \(BRIGHT\.has\(f\.id\) \? 0\.14 : 0\) \+ \(sc \? 0\.12 \* ce\.calm - 0\.04 \* \(1 - ce\.calm\) : 0\);/);
   assert.match(s, /gr\.addColorStop\(0\.5, `rgba\(8,8,16,\$\{a \* \(1 - 0\.3 \* lift\)\}\)`\);/);
   assert.ok(!/state|"hit"|"miss"|score|grade/.test(s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")), "nothing reads right or wrong");
-  for (const p of ["src/bench/proto-game.ts", "src/touch/engine.ts"]) assert.ok(!/stage-bg/.test(src(p)), p);
+  for (const p of [...GAME_FILES, "src/touch/engine.ts"]) assert.ok(!/stage-bg/.test(src(p)), p);
   assert.match(src("src/touch/MusicBox.tsx"), /!fr\.floor && hasStage\(fr\.piece\) && paintStage\(/);
   assert.match(src("src/bench/BenchApp.tsx"), /<Choice id="stage" label="STAGE"/);
 });

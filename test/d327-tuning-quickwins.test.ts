@@ -15,6 +15,7 @@ import { freeLine, freeTally } from "../src/bench/free-summary.ts";
 import { TUTORIAL_LESSONS } from "../src/bench/lessons.ts";
 import { legendLines } from "../src/bench/side-notes.ts";
 import { useLang } from "../src/i18n/index.ts";
+import { gameSource } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -78,7 +79,7 @@ test("D327: the free ornaments on the score sheet, each note once, no points", (
   useLang("en");
   // The game keeps what each note's shake became (a short trill turned trill counts as one trill): D353,
   // in the performed ornaments the box's overlay draws.
-  const game = src("src/bench/proto-game.ts");
+  const game = gameSource();
   assert.match(game, /this\.performed\.set\(`\$\{h\.k\}:\$\{h\.note\}`, rec\)/);
   assert.match(game, /free: freeTally\(\[\.\.\.this\.performed\.values\(\)\]\.filter\(\(p\) => p\.free\)/);
 });

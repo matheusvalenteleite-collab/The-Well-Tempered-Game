@@ -13,6 +13,7 @@ import { membership, paleOf, raiseOf, RAISE_FADE_MS, themeOf } from "../src/touc
 import { SubjectCues } from "../src/touch/subject-fx.ts";
 // D670: the box's voice inks in their own module (voice-inks.ts), loadable here.
 import { inkOf } from "../src/touch/voice-inks.ts";
+import { GAME_FILES, CHIP_FILES } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const barOn = (f: TouchFugue, n: number) => f.bars.find((b) => b.n === n)!.on;
@@ -139,7 +140,7 @@ test("the voice raised: up over 150 ms before the entry, held, down over 150 ms 
 });
 
 test("drawing only: the sound, the loudness and the score never read the subject's colours", () => {
-  for (const p of ["src/bench/proto-game.ts", "src/touch/lanes.ts", "src/touch/chip.ts", "src/touch/subject-fx.ts", "src/touch/piece-sound.ts", "src/touch/engine.ts", "src/bench/articulation.ts", "src/bench/practice.ts"]) {
+  for (const p of [...GAME_FILES, "src/touch/lanes.ts", ...CHIP_FILES, "src/touch/subject-fx.ts", "src/touch/piece-sound.ts", "src/touch/engine.ts", "src/bench/articulation.ts", "src/bench/practice.ts"]) {
     assert.ok(!/subject-hue/.test(src(p)), p);
   }
   // Only painters import it.

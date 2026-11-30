@@ -3,13 +3,16 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138, WTC 3.56)
+## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138); the prelude, 676 and 677 on dev (D1143, D1144)
 
-Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III, SCHÜBLER
-CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES (BWV 582). The St Anne fugue on the full organ, tempo setting 3 (D1138, "choose the best").
-Next: the Prelude BWV 552/1 (chords over 7 layers to rebuild, D363; no second witness); the chorale preludes (676, 677 first;
-675, 687 repeats; 684-689 Commons MIDI only). Open questions at that build: the slow stile antico lines as the player's? a pedal
-cantus as "bass"? The 1739 print, if the owner wants the signs checked: https://imslp.org/wiki/Clavier-%C3%9Cbung_III_(Bach,_Johann_Sebastian)
+Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III (in the 1739
+book's order: Prelude 1, 676, 677, Fugue 27), SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES (BWV 582).
+**Waiting for the owner:** A or B for 676 and for 677 on https://claude.ai/artifact/UpQQ3h9ML1DVs3k2sb1UFa (B is in the code now;
+A = remove their line-ups from chamberOrgan `pieces`). Then deploy all three (the prelude is on the fugue's chosen full organ).
+**Unchecked:** the prelude's bars 95-110 (the archive.org BG 3 scan lacks p. 178): a scan of BG 3 or the 1739 print from
+https://imslp.org/wiki/Clavier-%C3%9Cbung_III_(Bach,_Johann_Sebastian) would close it; 676's bar 17 mark and bars 65/102's signs likewise.
+Next: the small settings (672-674, 679, 681, 683, 685), then the large cantus settings once the owner has heard a band-played cantus.
+Open questions at that build: the slow stile antico lines as the player's? a pedal cantus as "bass"? 684-689 from Commons MIDI?
 
 ## Orgelbüchlein (BWV 599-644): Christmas built and registered (D1126, D1136); next season Advent (30 November 2026)
 
@@ -115,6 +118,14 @@ The proof passed in the real engine: the clock jumps back to a section's start o
 
 ## Keyboard suites in the developer game (owner's rulings 28 November 2026, D1078; research done, no build yet)
 
+**NEXT AFTER THE ORGAN WORKS (owner, 30 November 2026):** "when [the organ works are] finished, I'd like you to start the same type of
+research, plan, design, implementation etc. workflow for the remaining keyboard suites in partitas, english suites, french suites."
+Scope: the six Partitas (BWV 825-830), six English Suites (BWV 806-811), the other five French Suites (BWV 812-815, 817); French
+Suite 5 is built (D1085-D1086). Same pipeline as the organ: research per collection (sources, print, ornaments) building on
+KEYBOARD-SUITES.md and KEYBOARD-SUITES-SOURCES.md, rulings to the owner, a picker area like ORGAN's (D1131), listening pages
+before any sound choice, then build collection by collection. Settle D1078's open questions first (bass lines, rhythm, picture-
+worlds, rights incl. CC BY-SA). The suites need REPEAT R3 (second halves) and the tempo map out of the developer view.
+
 Report: docs/research/KEYBOARD-SUITES.md. Owner: tempo changes inside a piece must be possible (no prohibition); first slice French
 Suite 5 (BWV 816); ornament signs from Mutopia by a cheap text route; no repeats in play, but a REPEAT thumb button in the last two
 bars (press = repeat, otherwise none); printed versions preferred; look harder for Partita sources. Open: bass lines, rhythm,
@@ -202,7 +213,8 @@ Also done (WTC 3.34, D1054): `pieces.json` split into stubs plus one chunk of no
 Giant files (the owner, 30 Nov: "yes" to sound.ts first, then chip.ts and stage-bg.ts; Prettier and ESLint only on files as
 they are touched; the bench-to-game rename dropped): sound.ts split, move only (D1119; tools/refactor/); stage-bg.ts split,
 one file per world (D1128). chip.ts split, its big methods moved out as functions
-(D1135). Next (not started, to ask the owner): proto-game.ts (the game engine, 6,000 lines) and BenchApp.tsx. Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
+(D1135). proto-game.ts split, its big methods moved out as functions (D1145). Left:
+BenchApp.tsx (one 2,000-line React component: splitting it means new hooks and sub-components, not a move). Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
 `public/sheet` (11 MB) deleted with the SHEET display modes (D1077, WTC 3.41). Owner to do: run `tools/delete-merged-branches.sh` (see docs/audits/MERGED-BRANCHES.md); set GitHub's default
 branch to the dev branch.
 

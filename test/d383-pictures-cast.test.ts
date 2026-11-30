@@ -13,6 +13,7 @@ import { FUGUE_NAMES, fugueName } from "../src/touch/fugue-names.ts";
 import { fugueById } from "../src/touch/fugue.ts";
 import { BOOK1_CAST, BOOK2_CAST, CAST, castOf, effectOf, EFFECTS, FX_BUILT, ONLY_FX, type SubjectEffect } from "../src/touch/subject-cast.ts";
 import { FX_RECTS, subjectFx, type Span } from "../src/touch/box-fx.ts";
+import { GAME_FILES, CHIP_FILES } from "./game-src.ts";
 
 const THE_48 = [1, 2].flatMap((b) => Array.from({ length: 24 }, (_, i) => `wtc${b}f${String(i + 1).padStart(2, "0")}`));
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -154,7 +155,7 @@ test("drawing only: the effects never look at right or wrong, allocate nothing a
   assert.ok(!/new |\[\]|\{\s*\}|`|\.map\(|\.filter\(|\.slice\(|\+ ?"/.test(code), "no allocation in the frame's loop (no arrays, objects, template strings or string sums)");
   const cast = src("src/touch/subject-cast.ts").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
   assert.ok(!/state|hit|miss|gain|velocity|volume/i.test(cast), "no note states or loudness in the cast");
-  for (const p of ["src/touch/sound.ts", "src/touch/sampled.ts", "src/touch/piece-sound.ts", "src/touch/chip.ts", "src/touch/engine.ts", "src/touch/phrasing.ts", "src/bench/proto-game.ts", "src/bench/glenn.ts"]) {
+  for (const p of ["src/touch/sound.ts", "src/touch/sampled.ts", "src/touch/piece-sound.ts", ...CHIP_FILES, "src/touch/engine.ts", "src/touch/phrasing.ts", ...GAME_FILES, "src/bench/glenn.ts"]) {
     const s = src(p);
     assert.ok(!s.includes("subject-cast") && !s.includes("pictures-data") && !s.includes("fugue-names"), `${p} knows nothing of the effects, pictures or names`);
   }

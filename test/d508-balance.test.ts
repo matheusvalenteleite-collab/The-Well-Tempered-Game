@@ -7,7 +7,6 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { fugueById, loadExtras } from "../src/touch/fugue.ts";
 import { PIECE_SOUND } from "../src/touch/piece-sound.ts";
 import { playerSound, setPreset } from "../src/touch/sound.ts";
@@ -16,6 +15,7 @@ import { OWN_LOUD } from "../src/touch/player-lift-data.ts";
 import { ProtoGame } from "../src/bench/proto-game.ts";
 import { protoById } from "../src/bench/protos.ts";
 import type { Chip, Play } from "../src/touch/chip.ts";
+import { gameSource } from "./game-src.ts";
 
 const WTC = [1, 2].flatMap((b) => Array.from({ length: 24 }, (_, i) => `wtc${b}f${String(i + 1).padStart(2, "0")}`));
 // D718: and the Art of Fugue's 20 on their own sounds (MORE BACH's pieces: registered by loadExtras).
@@ -164,7 +164,7 @@ test("D508: the player's note forward in its own entry, by the note's place (rig
   const free = f.voices[0].find(([on]) => !f.entries.some((x) => x.voice === 0 && x.on <= on && on < x.end))!;
   assert.equal(bal({ level: 1 }, 0, free[0]).level ?? 1, 1);
   // In the touch path it is not behind the verdict (v.ok): loudness never tied to right or wrong.
-  const src = readFileSync(new URL("../src/bench/proto-game.ts", import.meta.url), "utf8");
+  const src = gameSource();
   const at = src.indexOf("if (!this.o.her) expr = this.balanced(expr, this.voiceOf(h.k, i), notes[i].on);");
   assert.ok(at > 0);
   assert.ok(!/v\.ok/.test(src.slice(at, at + 90)));

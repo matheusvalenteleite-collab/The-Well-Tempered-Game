@@ -15,6 +15,7 @@ import { PLAYER_ACCENT_DB } from "../src/touch/whole-reading.ts";
 import { MotionReader, tapPeak, windowEnd, type MotionSample } from "../src/touch/motion.ts";
 import { DEFAULT_HARD_CAL, HARD_ACCENT_FROM, HARD_CAL_KEY, HARD_RAMP_MS, HARD_WEIGHT_FROM, hardCalibration, hardDb, hardForAccent, hardForWeight, loadHardCal, logStrength, motionStrikes, peakAt, saveHardCal, StrikeSlot, type StrikeSource } from "../src/touch/hard-tap.ts";
 import { logStrength as labLogStrength } from "../src/bench/lab/dynamics.ts";
+import { gameSource } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const near = (a: number, b: number, eps = 1e-6, m?: string) => assert.ok(Math.abs(a - b) <= eps, `${m ?? ""} ${a} ≠ ${b}`);
@@ -249,7 +250,7 @@ test("D425: the slot: read once, answered at once when known; Herr Bach's demons
   s.set(0.1);
   s.on((v) => got.push(v));
   assert.deepEqual(got, [0.8, 0.8]);
-  const pg = src("src/bench/proto-game.ts");
+  const pg = gameSource();
   // D506 (deliberately): only with the Lab's hard tap on.
   assert.match(pg, /const strike = !MECH\.hardTap \? undefined : this\.asksAccent\(0, t\.i\) \? 1 : 0\.25;/);
   assert.match(src("src/bench/BenchApp.tsx"), /void askMotion\(\);\n    const ch = ensureChip\(\);/, "asked on the PLAY tap");

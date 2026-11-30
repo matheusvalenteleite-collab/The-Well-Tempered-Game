@@ -5,6 +5,8 @@
 // registration left at its default (stops null: every voice sounds its line-up's colour). Stereo, 32 kHz, raw float32 interleaved.
 // usage: PORT=<port> node render.cjs <jobs.json> <out dir>
 //   jobs.json: [{ name, piece, fromBar, toBar, voice, lineup: [[patch, pan, level?], ...] | null, factors?: [number, number], bpm? }]
+// D1143: also the chorale preludes 676 and 677 (jobs-676-677.json; their page public/dev/cu3-chorales/).
+// D1146: every real line by the band by the shared stand-in (tools/touch/render-check/standin.cjs), the piece's own id kept.
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs');
 const { SRC } = require('../../../../tools/touch/render-check/standin.cjs');

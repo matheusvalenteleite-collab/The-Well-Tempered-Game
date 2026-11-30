@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { markLegend } from "../src/touch/readings.ts";
 import { cadenceName } from "../src/touch/fugue.ts";
 import { LEGATO_INK } from "../src/bench/articulation.ts";
+import { gameSource } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -23,7 +24,7 @@ test("the legend: LEGATO as the judge hears it (no gap, no overlap required), DE
 });
 
 test("SHORT means one thing: the dot done is SHORT ✓, the fault TOO SOON", () => {
-  const g = src("src/bench/proto-game.ts");
+  const g = gameSource();
   assert.ok(g.includes('"SHORT ✓"') && !g.includes('"STACCATO ✓"'));
   assert.ok(g.includes('text: "TOO SOON"') && !/text: "SHORT"/.test(g));
 });
@@ -50,7 +51,7 @@ test("colours: the reading's touch signs gold, never a voice's ink; the success 
 
 test("the drawn join is the judge's; DETACHED asked only where the score has no rest; a cadence never says PERFECT", () => {
   assert.match(src("src/touch/MusicBox.tsx"), /nx\.at <= n\.up \|\| nx\.joinedIn/);
-  const g = src("src/bench/proto-game.ts");
+  const g = gameSource();
   assert.match(g, /if \(!slide\) notes\[i\]\.joinedIn = over;/);
   assert.match(g, /askJoin === false && this\.joinedAt\(i, h\.k\)\) this\.styled\(!over, at, "DETACHED ✓"\)/);
   assert.equal(cadenceName({ on: 0, bar: 1, key: "g", kind: "perfect" }), "FULL CADENCE · G MINOR");
@@ -65,5 +66,5 @@ test("the thumbs: ● ○ under the notes from the plan, each bar's sign; no arr
   assert.ok(!p.includes("function thumbCoach") && !p.includes("#f2c9a0"), "no skin-coloured thumb");
   assert.ok(!p.includes('"LEFT THUMB" : "RIGHT THUMB"'));
   // Drawing only: the judge never reads the signs.
-  assert.ok(!/thumbSigns|FIRST_SIDE/.test(src("src/bench/proto-game.ts")));
+  assert.ok(!/thumbSigns|FIRST_SIDE/.test(gameSource()));
 });

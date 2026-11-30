@@ -26,6 +26,7 @@ import { COLOURS } from "../tools/touch/colour-plans/index.ts";
 import { instrumentTuning } from "../src/touch/instrument-tuning.ts";
 import { PT } from "../src/i18n/pt.ts";
 import { ES } from "../src/i18n/es.ts";
+import { gameSource } from "./game-src.ts";
 
 register("./tsx-hooks.mjs", import.meta.url);
 const { POP_SOUNDS } = await import("../src/bench/PlayPop.tsx");
@@ -239,7 +240,7 @@ test("D504: the fallback from the structure: the bass's entries, the stretti and
 test("D504: no score in it: the script reads the piece alone, and the game asks it by the note's onset and voice only", () => {
   const src = readFileSync(new URL("../src/touch/trio.ts", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
   assert.doesNotMatch(src, /score|streak|combo|multiplier|accuracy|crowd|hits|grade|verdict|judge/i);
-  const game = readFileSync(new URL("../src/bench/proto-game.ts", import.meta.url), "utf8");
+  const game = gameSource();
   const calls = [...game.matchAll(/this\.continuo\?\.at\((n\.on, voice|n\.on, n\.voice|notes\[i\]\.on, this\.voiceOf\(h\.k, i\))?/g)];
   // D494: two (the touch, the band); BLUETOOTH MODE's scheduling of the player's notes withdrawn.
   assert.equal(calls.length, 2);

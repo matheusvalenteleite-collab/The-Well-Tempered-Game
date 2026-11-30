@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { FUGUES, fugueById, type TouchFugue } from "../src/touch/fugue.ts";
 import { CLIMAX_DB, EPISODE_DB, FORM_REG, MIN_EPISODES, MIN_EPISODE_SHARE, SUBJECT_DB, arcDb, clearContrast, formAt, formColour, formOf, withForm } from "../src/touch/fugue-form.ts";
+import { gameSource } from "./game-src.ts";
 
 const WTC = FUGUES.filter((f) => /^wtc/.test(f.id));
 
@@ -107,7 +108,7 @@ test("D513: no layer where the contrast is not clear; a colour plan's stops win 
 });
 
 test("D513: the band's notes take the form (proto-game.ts): its colour merged with the plan's, its level on the band's only", () => {
-  const src = readFileSync("src/bench/proto-game.ts", "utf8");
+  const src = gameSource();
   assert.match(src, /this\.form = new FormLayer\(f\)/);
   assert.match(src, /withForm\(this\.colour\?\.at\(n\.on, n\.voice\) \?\? null, fm\?\.colour \?\? null\)/);
   assert.match(src, /\* fdb, \.\.\.\(cl \? \{ colour: cl \} : \{\}\)/);
