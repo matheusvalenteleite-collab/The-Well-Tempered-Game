@@ -1,4 +1,4 @@
-/** The world of wtc2f24. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The world of wtc2f24. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { arches, fillTex, light, lit, sway, texture, type World } from "../draw.ts";
 import { DANCER, parquet, PARTNER, wallpaper } from "../sprites.ts";
 

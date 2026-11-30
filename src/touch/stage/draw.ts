@@ -1,4 +1,4 @@
-/** Shared drawing helpers: trees, skylines, clouds, sprites, textures, light. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** Shared drawing helpers: trees, skylines, clouds, sprites, textures, light. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { type C3, hash, Kit, wrap } from "./kit.ts";
 
 export type World = (k: Kit) => void;

@@ -1,4 +1,4 @@
-/** The world of wtc1f14. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The world of wtc1f14. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { fillTex, light, lit, sway, texture, type World } from "../draw.ts";
 import { PIERROT, PIERROT_REACH, velvet } from "../sprites.ts";
 import { hash } from "../kit.ts";

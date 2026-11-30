@@ -1,4 +1,4 @@
-/** The world of wtc2f01. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The world of wtc2f01. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { light, lit, sway, type World } from "../draw.ts";
 import { hash, wrap } from "../kit.ts";
 import { RUNNER_A, RUNNER_B } from "../sprites.ts";

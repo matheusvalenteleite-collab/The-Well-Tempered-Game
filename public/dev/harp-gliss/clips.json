@@ -1,0 +1,158 @@
+{
+ "A-p1-solo": {
+  "piece": "wtc2f18",
+  "player": 1,
+  "lufs": -20,
+  "peakDb": -4.4,
+  "gainDb": 4.1,
+  "slid": [
+   1.446,
+   2.169,
+   5.783
+  ],
+  "bytes": 129357
+ },
+ "A-p1": {
+  "piece": "wtc2f18",
+  "player": 1,
+  "lufs": -20,
+  "peakDb": -5,
+  "gainDb": 3.5,
+  "slid": [
+   1.446,
+   2.169,
+   5.783
+  ],
+  "bytes": 129357
+ },
+ "A-p2-solo": {
+  "piece": "wtc2f18",
+  "player": 1,
+  "lufs": -20,
+  "peakDb": -4.3,
+  "gainDb": 10.3,
+  "slid": [
+   0.723,
+   2.53,
+   3.614
+  ],
+  "bytes": 117549
+ },
+ "A-p2": {
+  "piece": "wtc2f18",
+  "player": 1,
+  "lufs": -20,
+  "peakDb": -6.4,
+  "gainDb": 8.1,
+  "slid": [
+   0.723,
+   2.53,
+   3.614
+  ],
+  "bytes": 117549
+ },
+ "A-p3-solo": {
+  "piece": "wtc1f17",
+  "player": 2,
+  "lufs": -20,
+  "peakDb": -4.3,
+  "gainDb": 7.5,
+  "slid": [
+   1.667,
+   3.333,
+   7.778
+  ],
+  "bytes": 147501
+ },
+ "A-p3": {
+  "piece": "wtc1f17",
+  "player": 2,
+  "lufs": -20,
+  "peakDb": -3.1,
+  "gainDb": 5.7,
+  "slid": [
+   1.667,
+   3.333,
+   7.778
+  ],
+  "bytes": 147501
+ },
+ "B-p1-solo": {
+  "piece": "wtc2f18",
+  "player": 1,
+  "lufs": -20,
+  "peakDb": -5,
+  "gainDb": 3.7,
+  "slid": [
+   1.446,
+   2.169,
+   5.783
+  ],
+  "bytes": 129357
+ },
+ "B-p1": {
+  "piece": "wtc2f18",
+  "player": 1,
+  "lufs": -20,
+  "peakDb": -5.4,
+  "gainDb": 3.2,
+  "slid": [
+   1.446,
+   2.169,
+   5.783
+  ],
+  "bytes": 129357
+ },
+ "B-p2-solo": {
+  "piece": "wtc2f18",
+  "player": 1,
+  "lufs": -20,
+  "peakDb": -5.6,
+  "gainDb": 8.9,
+  "slid": [
+   0.723,
+   2.53,
+   3.614
+  ],
+  "bytes": 117549
+ },
+ "B-p2": {
+  "piece": "wtc2f18",
+  "player": 1,
+  "lufs": -20,
+  "peakDb": -5.5,
+  "gainDb": 7.3,
+  "slid": [
+   0.723,
+   2.53,
+   3.614
+  ],
+  "bytes": 117549
+ },
+ "B-p3-solo": {
+  "piece": "wtc1f17",
+  "player": 2,
+  "lufs": -20,
+  "peakDb": -5.5,
+  "gainDb": 6.8,
+  "slid": [
+   1.667,
+   3.333,
+   7.778
+  ],
+  "bytes": 147501
+ },
+ "B-p3": {
+  "piece": "wtc1f17",
+  "player": 2,
+  "lufs": -20,
+  "peakDb": -3.4,
+  "gainDb": 5.2,
+  "slid": [
+   1.667,
+   3.333,
+   7.778
+  ],
+  "bytes": 147501
+ }
+}

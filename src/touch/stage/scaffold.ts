@@ -1,4 +1,4 @@
-/** BWV 906's scaffold. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** BWV 906's scaffold. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { inkOf } from "../voice-inks.ts";
 import { Kit, mix, rgba } from "./kit.ts";
 import { fillTex, light, stone, texture } from "./draw.ts";

@@ -1,4 +1,4 @@
-/** The world of wtc1f08. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The world of wtc1f08. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { cypress, fillTex, light, lit, NIGHT, stone, sway, texture, type World } from "../draw.ts";
 import { grass, PILGRIM, PILGRIM_B } from "../sprites.ts";
 import { hash, mix, rgba, wrap } from "../kit.ts";

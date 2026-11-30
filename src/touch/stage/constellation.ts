@@ -1,4 +1,4 @@
-/** The Art of Fugue's constellation. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The Art of Fugue's constellation. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { type C3, hash, Kit, mix, rgba } from "./kit.ts";
 import { entryState, figure } from "./figure.ts";
 import { light } from "./draw.ts";

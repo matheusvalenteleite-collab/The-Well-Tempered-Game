@@ -1,4 +1,4 @@
-/** The world of wtc1f04. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The world of wtc1f04. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { clouds, DUSK_L, DUSK_T, fillTex, light, lit, NIGHT, sway, texture, type World } from "../draw.ts";
 import { grass, KNEELER } from "../sprites.ts";
 import { hash, rgba } from "../kit.ts";

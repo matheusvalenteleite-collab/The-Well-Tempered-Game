@@ -330,16 +330,15 @@ export function slidePitch(from: number, to: number, y0: number, yTo: number, y:
  *   HARPSICHORD, ORGAN, THE COULÉ: a slide over a third or more fills in the scale steps between
  *     (couleFill), played quickly just before the arrival so the arrival stays on time (couleTiming); a
  *     slide over a step stays the plain join (D376: struck on arrival).
- *   LUTE, THE LEFT-HAND SLUR: the next note without a new pluck: the sounding course retuned (a quick
- *     hammer, about 10 ms), about 3 dB under; over a fourth or more a glissando along the string, the pitch
- *     following the thumb (slidePitch, as D424's portamento), and no pluck (luteSlur).
+ *   (LUTE, THE LEFT-HAND SLUR: D510 withdrew the lute; D1124 removed its dormant slur and long-leap glissando, which no
+ *     sound could reach and which D1108 forbids: a lutist's long leap is a fresh pluck. A lute brought back would take
+ *     the faithful rule: a hammer-on or pull-off up to a tone, a short slide up to a minor third, beyond it a fresh pluck.)
  */
-export type KeyboardSlide = "hairpin" | "coule" | "slur";
+export type KeyboardSlide = "hairpin" | "coule";
 /** D426: what a slide does on a sound (null: D424's families, TRAVERSO, any other: as before). */
 export function keyboardSlide(presetId: string): KeyboardSlide | null {
   if (presetId === "pianoSampled") return "hairpin";
   if (presetId === "harpsichordSampled" || presetId === "chamberOrgan" || presetId === "organSampled") return "coule";
-  // ("slur": the lute's, D426; D510: no sound takes it since the lute was withdrawn, the mechanism kept in proto-game.ts.)
   return null;
 }
 
@@ -383,15 +382,4 @@ export function couleTiming(n: number, o: { now: number; departOn: number; arriv
   const each = (o.arriveOn - start) / n;
   if (!(each >= COULE_MIN_S)) return null;
   return Array.from({ length: n }, (_, k) => start + k * each);
-}
-
-/** D426: the lute's left-hand slur: about 3 dB under a pluck, a hammer of about 10 ms, a glissando from a fourth (5 semitones) up. */
-export const LUTE_SLUR = { db: -3, hammerS: 0.01, glissFrom: 5 } as const;
-/**
- * D426: the lute's slide from `from` to `to` (MIDI): never a new pluck; its level (a factor on the
- * sounding course, Sounding.dyn) and the pitch's time constant (a third of the hammer: 95% there in
- * 10 ms); over a fourth or more a glissando (the pitch has followed the thumb: slidePitch).
- */
-export function luteSlur(from: number, to: number): { pluck: false; gliss: boolean; level: number; tau: number } {
-  return { pluck: false, gliss: Math.abs(to - from) >= LUTE_SLUR.glissFrom, level: 10 ** (LUTE_SLUR.db / 20), tau: LUTE_SLUR.hammerS / 3 };
 }

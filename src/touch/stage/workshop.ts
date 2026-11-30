@@ -1,4 +1,4 @@
-/** BWV 998's workshop. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** BWV 998's workshop. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { inkOf } from "../voice-inks.ts";
 import { type C3, hash, Kit, mix, rgba, wrap } from "./kit.ts";
 import { fillTex, light, texture } from "./draw.ts";

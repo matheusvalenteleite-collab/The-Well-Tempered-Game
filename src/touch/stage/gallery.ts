@@ -1,4 +1,4 @@
-/** The Duets' gallery. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The Duets' gallery. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { inkOf } from "../voice-inks.ts";
 import { type C3, hash, Kit, mix, rgba } from "./kit.ts";
 import { fillTex, light, stone, texture } from "./draw.ts";

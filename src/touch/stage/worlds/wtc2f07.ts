@@ -1,4 +1,4 @@
-/** The world of wtc2f07. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The world of wtc2f07. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { fillTex, light, lit, stone, sway, texture, type World } from "../draw.ts";
 import { wrap } from "../kit.ts";
 import { ORGANIST, panels } from "../sprites.ts";

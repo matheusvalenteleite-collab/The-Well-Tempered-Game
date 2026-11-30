@@ -1,4 +1,4 @@
-/** The world of wtc2f19. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The world of wtc2f19. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { clouds, fillTex, light, lit, sway, texture, type World } from "../draw.ts";
 import { hash, mix, rgba } from "../kit.ts";
 import { grass, PILGRIM, PILGRIM_B } from "../sprites.ts";

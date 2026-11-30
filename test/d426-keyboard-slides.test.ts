@@ -8,7 +8,7 @@
 import { withSlideSound } from "../src/bench/slide-sound.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { COULE_MIN_S, couleFill, couleTiming, keyboardSlide, LUTE_SLUR, luteSlur } from "../src/bench/glenn.ts";
+import { COULE_MIN_S, couleFill, couleTiming, keyboardSlide } from "../src/bench/glenn.ts";
 import { MECH } from "../src/bench/mechanics.ts";
 import { replay } from "../src/bench/lab/replay.ts";
 import type { LabPassage } from "../src/bench/lab/log.ts";
@@ -90,17 +90,7 @@ test("D426: the coulé's timing: the travel shared out, at most the ornament uni
   assert.ok(COULE_MIN_S > 0.02 && COULE_MIN_S < 0.04);
 });
 
-test("D426: the lute's left-hand slur: never a pluck; about 3 dB under; a 10 ms hammer; a glissando from a fourth", () => {
-  const s = luteSlur(60, 63);
-  assert.equal(s.pluck, false);
-  assert.equal(s.gliss, false);
-  assert.ok(Math.abs(20 * Math.log10(s.level) - LUTE_SLUR.db) < 1e-9 && LUTE_SLUR.db === -3);
-  assert.ok(s.tau * 3 <= 0.0101 && s.tau > 0, "95% there in about 10 ms");
-  assert.equal(luteSlur(60, 64).gliss, false);
-  assert.equal(luteSlur(60, 65).gliss, true, "a fourth");
-  assert.equal(luteSlur(67, 60).gliss, true, "a fifth down");
-  assert.equal(luteSlur(60, 65).pluck, false);
-});
+// D1124: the lute's left-hand slur and long-leap glissando (luteSlur) removed: no sound could reach them (D510) and D1108 forbids the glissando.
 
 // ---- The engine, driven by synthetic thumbs (tools/lab/lab-synth.ts), the player's sounds recorded. ----
 

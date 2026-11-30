@@ -1,4 +1,4 @@
-/** The world of wtc1f21. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The world of wtc1f21. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { light, lit, sway, type World } from "../draw.ts";
 import { PUPPET_A, PUPPET_B } from "../sprites.ts";
 

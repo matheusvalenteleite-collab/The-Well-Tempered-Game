@@ -1,0 +1,240 @@
+[
+ {
+  "name": "A-p1",
+  "piece": "wtc2f18",
+  "sound": "fluteHarp",
+  "player": 1,
+  "fromBar": 5,
+  "secs": 9.5,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": false
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  }
+ },
+ {
+  "name": "B-p1",
+  "piece": "wtc2f18",
+  "sound": "fluteHarp",
+  "player": 1,
+  "fromBar": 5,
+  "secs": 9.5,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": true
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  }
+ },
+ {
+  "name": "A-p2",
+  "piece": "wtc2f18",
+  "sound": "fluteHarp",
+  "player": 1,
+  "fromBar": 35,
+  "secs": 8.5,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": false
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  }
+ },
+ {
+  "name": "B-p2",
+  "piece": "wtc2f18",
+  "sound": "fluteHarp",
+  "player": 1,
+  "fromBar": 35,
+  "secs": 8.5,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": true
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  }
+ },
+ {
+  "name": "A-p3",
+  "piece": "wtc1f17",
+  "sound": "fluteHarp",
+  "player": 2,
+  "fromBar": 1,
+  "secs": 11,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": false
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  },
+  "slideMs": 380
+ },
+ {
+  "name": "B-p3",
+  "piece": "wtc1f17",
+  "sound": "fluteHarp",
+  "player": 2,
+  "fromBar": 1,
+  "secs": 11,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": true
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  },
+  "slideMs": 380
+ },
+ {
+  "name": "A-p1-solo",
+  "piece": "wtc2f18",
+  "sound": "fluteHarp",
+  "player": 1,
+  "fromBar": 5,
+  "secs": 9.5,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": false
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  },
+  "solo": "player"
+ },
+ {
+  "name": "B-p1-solo",
+  "piece": "wtc2f18",
+  "sound": "fluteHarp",
+  "player": 1,
+  "fromBar": 5,
+  "secs": 9.5,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": true
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  },
+  "solo": "player"
+ },
+ {
+  "name": "A-p2-solo",
+  "piece": "wtc2f18",
+  "sound": "fluteHarp",
+  "player": 1,
+  "fromBar": 35,
+  "secs": 8.5,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": false
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  },
+  "solo": "player"
+ },
+ {
+  "name": "B-p2-solo",
+  "piece": "wtc2f18",
+  "sound": "fluteHarp",
+  "player": 1,
+  "fromBar": 35,
+  "secs": 8.5,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": true
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  },
+  "solo": "player"
+ },
+ {
+  "name": "A-p3-solo",
+  "piece": "wtc1f17",
+  "sound": "fluteHarp",
+  "player": 2,
+  "fromBar": 1,
+  "secs": 11,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": false
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  },
+  "solo": "player",
+  "slideMs": 380
+ },
+ {
+  "name": "B-p3-solo",
+  "piece": "wtc1f17",
+  "sound": "fluteHarp",
+  "player": 2,
+  "fromBar": 1,
+  "secs": 11,
+  "slides": true,
+  "slideMin": 5,
+  "join": true,
+  "mech": {
+   "harpGliss": true
+  },
+  "sway": {
+   "shape": "arch",
+   "amp": 0,
+   "minDur": 99
+  },
+  "solo": "player",
+  "slideMs": 380
+ }
+]

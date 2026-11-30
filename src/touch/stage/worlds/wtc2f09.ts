@@ -1,4 +1,4 @@
-/** The world of wtc2f09. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The world of wtc2f09. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { dots, fillTex, light, sprite, stone, sway, texture, type World } from "../draw.ts";
 import { hash } from "../kit.ts";
 import { PERSON, SEATED } from "../sprites.ts";

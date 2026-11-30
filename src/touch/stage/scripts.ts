@@ -1,4 +1,4 @@
-/** The worlds' scripts: weather, light and look by piece. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The worlds' scripts: weather, light and look by piece. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { type C3, hash, Kit, mix, rgba, wrap } from "./kit.ts";
 
 /**

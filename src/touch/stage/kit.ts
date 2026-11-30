@@ -1,4 +1,4 @@
-/** The painter's kit (Kit) and its small helpers. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The painter's kit (Kit) and its small helpers. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 export type C3 = readonly [number, number, number];
 export const rgba = (c: C3, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 export const mix = (a: C3, b: C3, t: number): C3 => [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];

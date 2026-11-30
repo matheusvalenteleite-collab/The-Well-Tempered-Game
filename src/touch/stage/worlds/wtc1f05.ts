@@ -1,4 +1,4 @@
-/** The world of wtc1f05. Moved from stage-bg.ts (code audit, Phase 2, D1124); move only. */
+/** The world of wtc1f05. Moved from stage-bg.ts (code audit, Phase 2, D1126); move only. */
 import { fillTex, light, sprite, stone, sway, texture, type World } from "../draw.ts";
 import { TRUMPETER } from "../sprites.ts";
 import { hash, wrap } from "../kit.ts";
