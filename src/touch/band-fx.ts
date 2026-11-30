@@ -896,7 +896,9 @@ export const BAND_CHAINS = {
       moog: [{ kind: "tape", drive: 1.3 }, { kind: "gain", db: ABBEY2_MOOG_DB }],
       brass: [{ kind: "adt", delay: 0.014, depth: 0.0012, rate: 0.5, spread: 0.4, level: 0.7 }, { kind: "comp", model: "fairchild" }, { kind: "place", pan: 0.6 }],
       // D931: on a phone 1 dB up (the bus tape's harmonics, what a phone heard of it, gone): within D645's 6 LU.
-      bass: [{ kind: "eq", bands: [{ type: "peaking", hz: 150, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 1600, q: 0.7 }] }, { kind: "gain", db: 0, phoneDb: 1 }],
+      // D1105: on a phone 3.2 dB up (was 1): measured with the bus's Fairchild out of the measure (D1104), the bass 6.2-7.2 LU
+      // under the loudest voice in II/15's prelude, I/16, Goldberg 4 and BWV 790 (past D645's 6); now within about 5.
+      bass: [{ kind: "eq", bands: [{ type: "peaking", hz: 150, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 1600, q: 0.7 }] }, { kind: "gain", db: 0, phoneDb: 3.2 }],
     },
     // D931: no bus tape (its drive 2.2 shaved about 5 dB off the band's transients) and the Fairchild eased
     // (ABBEY2_BUS_THRESHOLD): the tape's bump and its top kept as EQ, the top rolled lower (ABBEY2_TOP).
