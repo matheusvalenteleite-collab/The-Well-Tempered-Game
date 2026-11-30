@@ -532,3 +532,18 @@ export function liteVoice(f: TouchFugue, singing: readonly number[], finished: b
   if (last !== undefined && singing.includes(last)) return last;
   return defaultVoice(f, singing, { fresh: !finished });
 }
+
+/** The folder a piece of MORE BACH or CHORALES is listed in ("more-<section>", "chorales-<hundred>"), or null. */
+export function foldOf(id: string): string | null {
+  const k = CHORALE_IDS.indexOf(id);
+  if (k >= 0) return `chorales-${Math.floor(k / 100) + 1}`;
+  const s = moreSectionOf(id);
+  return s ? `more-${s.id}` : null;
+}
+/** D1131: every folder to open to show a piece: its area's ("area-organ") and its own. */
+export function foldsOf(id: string): string[] {
+  const f = foldOf(id);
+  const s = moreSectionOf(id);
+  const a = s ? areaOf(s.id) : null;
+  return [...(a ? [`area-${a.id}`] : []), ...(f ? [f] : [])];
+}
