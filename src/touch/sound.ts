@@ -2077,7 +2077,8 @@ export const PRESETS: Preset[] = [
       1: [["a2Guitar", 0]],
       2: [["a2Guitar", 0], ["a2Bass", 0]],
       3: [["a2Moog", 0], ["a2Guitar", 0], ["a2Bass", 0]],
-      4: [["a2Moog", 0], ["a2Guitar", 0], ["a2Hammond", 0], ["a2Bass", 0]],
+      // D1097: the Hammond on the tenor of four +3 dB (measured on a phone: 8.5 LU under the loudest voice, the harpsichord 4.3).
+      4: [["a2Moog", 0], ["a2Guitar", 0], ["a2Hammond", 0, 1.41], ["a2Bass", 0]],
       5: [["a2Moog", 0], ["a2Guitar", 0], ["a2Trumpet", 0], ["a2Hammond", 0], ["a2Bass", 0]],
     },
     chain: BAND_CHAINS.abbeyRoad,
@@ -2157,7 +2158,8 @@ export const PRESETS: Preset[] = [
       1: [["bsLead", 0]],
       2: [["bsLead", 0.24], ["bsBass", -0.06]],
       3: [["bsLead", 0.27], ["bsSeq", -0.3], ["bsBass", 0]],
-      4: [["bsLead", 0.27, 1.2], ["bsSeq", -0.3], ["bsStrings", 0.13], ["bsBass", 0]],
+      // D1097: the strings pad on the tenor of four +3 dB (measured on a phone: 9.0 LU under the loudest voice, the harpsichord 4.7).
+      4: [["bsLead", 0.27, 1.2], ["bsSeq", -0.3], ["bsStrings", 0.13, 1.41], ["bsBass", 0]],
       5: [["bsLead", 0.27, 1.2], ["bsSeq", -0.3, 0.9], ["bsStrings", 0.13], ["bsSeq", 0.3, 0.84], ["bsBass", 0]],
     },
   },
@@ -2758,12 +2760,45 @@ export function samplePitchesNow(id: SampledId): number[] | null {
 export function pieceLineUp(presetId: string, f: { id: string; voices: readonly unknown[]; bandVoices?: readonly { of: number; notes: readonly (readonly number[])[]; as?: { seat: number } }[] }, seatPitches?: readonly (readonly number[])[]): { preset: string; count: number; slots: readonly Slot[]; only: true; pitches?: readonly (readonly number[])[] } | null {
   // D86x: a piece trial's line-up on its sound (PIECE_TRIALS), in place of the sound's own.
   const tr = pieceTrial ? PIECE_TRIALS[pieceTrial] : null;
-  const slots = (tr && tr.sound === presetById(presetId).id ? tr.pieces[f.id]?.[f.voices.length] : undefined) ?? presetById(presetId).pieces?.[f.id]?.[f.voices.length];
+  const pr = presetById(presetId);
+  const trim = PIECE_VOICE_DB[pr.id]?.[f.id];
+  let slots = (tr && tr.sound === pr.id ? tr.pieces[f.id]?.[f.voices.length] : undefined) ?? pr.pieces?.[f.id]?.[f.voices.length] ?? (trim ? pr.by?.[f.voices.length] : undefined);
   if (!slots) return null;
+  // D1098: a voice measured weak on its sound in one piece (PIECE_VOICE_DB), its seat's level raised there.
+  if (trim) slots = slots.map((sl, v): Slot => (trim[v] ? [sl[0], sl[1], (sl[2] ?? 1) * 10 ** (trim[v] / 20)] : sl));
   // D1088: a line-up with doubling seats: each seat's pitches (from the piece, or as the opening carries them).
   const pitches = slots.length > f.voices.length ? (seatPitches ?? seatPitchesOf(f)) : null;
   return { preset: presetId, count: f.voices.length, slots, only: true, ...(pitches ? { pitches } : {}) };
 }
+/**
+ * D1098, INNER VOICES ON A PHONE (a player: "the tenor line was not enough loud"; docs/audits/inner-voices/): an alto or tenor
+ * whose gap under the loudest voice alone (phone model, the band on it) exceeded the same piece's on the sampled harpsichord
+ * by 3 LU or more, in one piece: its seat raised by that excess less 1.5 dB, at most 6 (dB, by preset, piece and voice).
+ * D1099: and the bass so (the standing rule: the bass stays audible) where it sat 6 LU or more under, outside the 48 fugues
+ * (D645 measures those whole). Some seats answer less than their dB (a band's lane compressing them): measured after.
+ */
+export const PIECE_VOICE_DB: Readonly<Record<string, Readonly<Record<string, Readonly<Record<number, number>>>>>> = {
+  pianoSampled: { wtc1f08: { 1: 3.5 } }, // alto 7.5 LU under (harpsichord 2.3)
+  baroqueBand: { wtc1f09: { 1: 1.5 } }, // alto 7.5 (4.5)
+  tomita: { "bwv1080-14": { 1: 6 } }, // alto 8.5 (0.5)
+  berlinSchool: {
+    "bwv1080-12i": { 2: 4 }, // tenor 13.0 (4.7), less D1097's 3
+    "bwv1080-12r": { 3: 3.5 }, // D1099: bass 7.0 (2.1)
+  },
+  abbeyRoad: { "bwv988-04": { 2: 6 } }, // tenor 9.2 (3.3), less D1097's 3; the organ's lane compresses it (+1.5: 7.6), so the most
+  vaudeville: { "bwv1079-4": { 1: 3.5 } }, // alto 7.0 (2.0)
+  salsa: {
+    "bwv988-28": { 1: 3 }, // alto 7.1 (2.7)
+    "bwv998-2": { 2: 2.5 }, // D1099: bass 6.3 (2.2)
+  },
+  super16: {
+    "bwv1043-1": { 2: 3, 3: 1.5, 4: 1.5 }, // 7.0 (2.4), 7.0 (3.8), 8.9 (5.7)
+    "bwv1043-2": { 1: 3.5 }, // 7.8 (2.8)
+    "bwv1043-3": { 2: 2 }, // 7.0 (3.6)
+    "bwv54-1": { 1: 1.5, 2: 1.5, 3: 2.5, 4: 2, 5: 3 }, // 6.5 (3.4), 8.2 (5.1), 11.4 (7.3), 8.1 (4.7); D1099: bass 8.4 (3.8)
+    "bwv54-3": { 2: 4.5 }, // tenor 7.3 (1.4)
+  },
+};
 export const pieceLayoutNow = () => pieceLayout;
 /**
  * D1088: a doubling instrument's seat (BandVoice.as.seat: after the voices') in the piece's own line-up on the sound now, or null

@@ -26,8 +26,8 @@ const lastBar = (id: string) => fugueById(id).bars.at(-1)!.n;
 const GOLD = 31;
 /** D1085: French Suite 5's seven dances. */
 const SUITE = 7;
-/** D1089: the Mass in B minor: Kyrie II. D1092: and Gratias and Dona nobis pacem. D1094: and twelve more movements (the arias and smaller choruses). D1096: and Kyrie I, the first big chorus. */
-const MASS = 16;
+/** D1089: the Mass in B minor: Kyrie II. D1092: and Gratias and Dona nobis pacem. D1094: and twelve more movements (the arias and smaller choruses). D1096: and Kyrie I, the first big chorus. D1100: and the eleven remaining choruses (the Sanctus in two pieces; the Osanna's written-out repeat, no. 25, counted once): 27 pieces. */
+const MASS = 27;
 
 test("D340: MORE BACH: the Art of Fugue (11 contrapuncti, 2 mirror fugues each rectus and inversus, 4 canons), 2 ricercars, 15 inventions, 15 sinfonias, 3 concerto movements", () => {
   // D341: and the motet BWV 228 (two sections) and the cantata BWV 54 (movements 1 and 3), from IMSLP.
@@ -78,14 +78,14 @@ test("D340: MORE BACH's voices and bars, as the editions have them (and the seco
 test("D340: what the pipeline computes for the WTC: entries in the fugues, inventions and sinfonias (none in the canons and the concerto), cadences, keys, tempi, sounds, characters", () => {
   for (const f of MORE_BACH) {
     // D707: the canons too (their dux and comes, data/touch/aof-entries.txt).
-    const fugal = !["concerto", "hconcerto"].includes(f.collection!) && (f.collection !== "goldberg" || f.id === "bwv988-10") && f.collection !== "suite" && !["bwv228-1", "bwv54-1", "bwv1079-8a", "bwv1079-8c", "bwv232-24", "bwv232-26"].includes(f.id); // D1094: the Mass's Benedictus and Agnus Dei (a violin obbligato over a voice: no entries, entries false). D964: the trio sonata's Largo and Andante are no fugues. D755, D756: BWV 906's Fantasia, BWV 998's Prelude and Allegro are no fugues; D780: their motive's returns their entries (data/touch/906-998-entries.txt)
+    const fugal = !["concerto", "hconcerto"].includes(f.collection!) && (f.collection !== "goldberg" || f.id === "bwv988-10") && f.collection !== "suite" && !["bwv228-1", "bwv54-1", "bwv1079-8a", "bwv1079-8c", "bwv232-24", "bwv232-26", "bwv232-17", "bwv232-18", "bwv232-22"].includes(f.id); // D1100: and the Crucifixus, Et resurrexit and the Sanctus (not fugal: the finder's few are incidental, none given). D1094: the Mass's Benedictus and Agnus Dei (a violin obbligato over a voice: no entries, entries false). D964: the trio sonata's Largo and Andante are no fugues. D755, D756: BWV 906's Fantasia, BWV 998's Prelude and Allegro are no fugues; D780: their motive's returns their entries (data/touch/906-998-entries.txt)
     if (fugal) assert.ok(f.entries.length >= 2, `${f.id}: ${f.entries.length} entries`);
     else assert.equal(f.entries.length, 0, f.id);
     for (const e of f.entries) assert.ok(f.voices[e.voice].some((n) => n[0] === e.on), `${f.id}: entry at ${e.on} on a note`);
     assert.ok(f.keys.length > 0 && f.keys.every((k, i) => i === 0 || f.keys[i - 1].on <= k.on), `${f.id}: keys`);
     assert.ok(f.cadences.every((c) => c.on >= 0 && c.on <= f.length), f.id);
     const t = MORE_TEMPO[f.id];
-    assert.ok(t && t.normal >= 40 && t.normal <= 152 /* D1091: Kyrie II, 𝅗𝅥 = 72 in 4/2, is 144 quarter notes a minute; D1094: the Confiteor, 𝅗𝅥 = 76 in 2/2, 152 */ && tempoOf(f.id) === (OPENING_STEP[f.id] === "fast" ? fastTempo(t) : t.normal) && standardTempo(f.id) === t.median, `${f.id}: tempo`);
+    assert.ok(t && t.normal >= 40 && t.normal <= 165 /* D1100: Patrem, 𝅗𝅥 = 80 in 2/2, is 160 quarter notes a minute, Et expecto 165 (𝅗𝅥 = 83);  D1091: Kyrie II, 𝅗𝅥 = 72 in 4/2, is 144 quarter notes a minute; D1094: the Confiteor, 𝅗𝅥 = 76 in 2/2, 152 */ && tempoOf(f.id) === (OPENING_STEP[f.id] === "fast" ? fastTempo(t) : t.normal) && standardTempo(f.id) === t.median, `${f.id}: tempo`);
     assert.ok(PIECE_SOUND[f.id], `${f.id}: sound`);
     assert.ok(["antico", "neutral", "lively"].includes(characterOf(f.id)));
   }

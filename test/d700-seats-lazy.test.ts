@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { CHORALE_INDEX, MORE_INDEX, fugueById, loadExtras } from "../src/touch/fugue.ts";
 import { OCTAVE_SEATS } from "../src/touch/octave-seats.ts";
-import { pieceLineUp, presetById } from "../src/touch/sound.ts";
+import { PIECE_VOICE_DB, pieceLineUp, presetById } from "../src/touch/sound.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const chunks = ["more-bach", "concertos", "chorales"] as const;
@@ -51,7 +51,10 @@ test("D700: an extras piece is found only once its seats are merged: before load
       for (const [pid, byCount] of Object.entries(fs)) {
         const p = fugueById(pid);
         assert.equal(p.id, pid, `${pid} registered`);
-        assert.deepEqual(pieceLineUp(s, p)?.slots, byCount[p.voices.length], `${s} ${pid}`);
+        // D1098: with a voice's trim in that piece (PIECE_VOICE_DB) its seat's level raised.
+        const trim = PIECE_VOICE_DB[s]?.[pid];
+        const want = (byCount[p.voices.length] as readonly (readonly [string, number, number?])[] | undefined)?.map((sl, v) => (trim?.[v] ? [sl[0], sl[1], (sl[2] ?? 1) * 10 ** (trim[v] / 20)] : sl));
+        assert.deepEqual(pieceLineUp(s, p)?.slots, want, `${s} ${pid}`);
       }
   }
 });

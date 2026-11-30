@@ -15,6 +15,13 @@
         { "bar": 5, "factor": 1, "word": "Largo ed uno poco piano", "source": "edition", "edition": "D1096: the words are in kuwitt's file at bar 5, where the long fugue begins; the pace (quarter note 66) is ours" }
       ]
     },
+    "bwv232-21": {
+      "reference": "the movement's own tempo (the Vivace e Allegro, half note 84)",
+      "entries": [
+        { "bar": 1, "factor": 0.286, "word": "Adagio", "source": "edition", "edition": "D1100: the Confiteor's Adagio (kuwitt's file, after the Bach-Gesellschaft, at its bar 121) ends in this bar, the half cadence on A that leads in; the pace (quarter note 48) is ours" },
+        { "bar": 2, "factor": 1, "word": "Vivace e Allegro", "source": "edition", "edition": "D1100: the words are in kuwitt's file at bar 2, where the chorus begins; the pace (half note 84) is ours" }
+      ]
+    },
     "bwv232-10": {
       "reference": "the aria's own tempo (dotted quarter 50)",
       "entries": [
