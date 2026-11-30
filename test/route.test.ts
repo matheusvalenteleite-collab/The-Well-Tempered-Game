@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { latencyOf, setupKey } from "../src/touch/headphones.ts";
 import { latOfSetup, REREAD_MS, routeDecision, routeSign, tells, type RouteInput, type RouteSignal } from "../src/touch/route.ts";
+import { chipSource } from "./chip-src.ts";
 
 /** A mocked AudioContext: its reported output latency, changed by the "route". */
 class MockCtx {
@@ -88,7 +89,7 @@ test("D381: play.html wires the watch, its notice and chip translated, and the k
   const app = src("src/bench/BenchApp.tsx");
   assert.match(app, /useRoute\(/);
   assert.match(app, /<RouteNotice /);
-  assert.match(src("src/touch/chip.ts"), /get keepAliveAudio\(\)/);
+  assert.match(chipSource(), /get keepAliveAudio\(\)/);
   const watch = src("src/bench/RouteWatch.tsx");
   for (const ev of ["devicechange", "statechange", "visibilitychange", '"pause"']) assert.ok(watch.includes(ev), ev);
   for (const d of ["pt", "es"]) {

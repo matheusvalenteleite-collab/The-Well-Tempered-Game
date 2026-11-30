@@ -103,7 +103,7 @@ export function pistonLabel(presetId: string, contents: readonly StopId[], short
   return shown.length ? shown.map(shortLabel).join("+") : presetId === "harpsichordSampled" ? "8′" : tr("PRINC.");
 }
 
-/** D1135: an organ line's colour as the stops that sound it (the flutes, the principals, the plenum; the pedal's by its family). */
+/** D1136: an organ line's colour as the stops that sound it (the flutes, the principals, the plenum; the pedal's by its family). */
 const OWN_LINE_STOPS: Readonly<Record<string, StopId[]>> = {
   orgFlute: ["flute"],
   orgPrincipal: ["principal"],
@@ -114,7 +114,7 @@ const OWN_LINE_STOPS: Readonly<Record<string, StopId[]>> = {
 };
 /** D420: the piston the run starts on: the colour plan's registration at bar 1 for the player's voice (pistonFor), else II. */
 export function startPiston(piece: string, presetId: string, voice: number, pistons: Pistons, patch?: Patch | null): number {
-  // D1135: a piece with its own organ line-up (one colour per line, D1118): the piston whose stops are the player's line's colour.
+  // D1136: a piece with its own organ line-up (one colour per line, D1118): the piston whose stops are the player's line's colour.
   const own = presetId === "chamberOrgan" && patch ? OWN_LINE_STOPS[organPatchOf(patch) ?? ""] : undefined;
   if (own && presetById(presetId).pieces?.[piece]) return pistonFor(presetId, pistons, own);
   const plan = planOf(piece, presetId);

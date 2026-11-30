@@ -153,7 +153,7 @@ export const BAND_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3, oneLayer: 
 export const KEYS_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3 };
 /* (D351's concertoLayouts, the concertos' layouts on NOCTURNE 32-BIT and TRACKER, gone with them: D510, D890.) */
 
-/** D1135: the Orgelbüchlein's line-ups on PIPE ORGAN (soprano, alto, tenor, pedal; the pans as the organ's own four). */
+/** D1136: the Orgelbüchlein's line-ups on PIPE ORGAN (soprano, alto, tenor, pedal; the pans as the organ's own four). */
 const OB_PRINCIPALS = [["orgPrincipal", 0.05], ["orgPrincipal", -0.02], ["orgPrincipal", 0.02], ["orgPedal", 0]] as const;
 const OB_FLUTES = [["orgFlute", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
 const OB_REED_SOLO = [["orgTrompete", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
@@ -270,7 +270,7 @@ export const PRESETS: Preset[] = [
     slots: ["orgPrincipal", "orgPrincipal", "orgPrincipal", "orgPrincipal", "orgPedal"],
     room: 0,
     fx: "cathedral",
-    // D1135: the Orgelbüchlein's Christmas preludes registered one colour per line, fixed for the piece, as historically informed organists do
+    // D1136: the Orgelbüchlein's Christmas preludes registered one colour per line, fixed for the piece, as historically informed organists do
     // (D1118; the owner liked both B and C on the listening page and asked for whichever fits each piece). Soprano, alto, tenor, bass (pedal).
     // "à 2 Clav." (604, 605, 610): the hymn on its own manual, a solo colour; the other lines on the flutes, the pedal soft. The one-manual
     // preludes on one colour: the principals for the festive ones (603, 608, 609, 612), the flutes for the gentler ones (606, 607, 611).

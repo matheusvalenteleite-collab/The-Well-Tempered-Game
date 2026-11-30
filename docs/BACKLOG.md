@@ -11,10 +11,10 @@ has seen the prototype** (docs/research/organ-area-prototype-667.png; its CLAVIE
 CLAVIER-ÜBUNG III, SCHÜBLER CHORALES, ORGELBÜCHLEIN: CHRISTMAS, PRELUDES AND FUGUES (BWV 582 moved there from FANTASIAS
 AND FUGUES). Then the St Anne fugue (BWV 552/2) with its listening page. Later: the Prelude BWV 552/1, the chorale preludes (676, 677 first).
 
-## Orgelbüchlein (BWV 599-644): Christmas built and registered (D1126, D1135); next season Advent (30 November 2026)
+## Orgelbüchlein (BWV 599-644): Christmas built and registered (D1126, D1136); next season Advent (30 November 2026)
 
 Research merged (docs/research/ORGELBUECHLEIN.md, handoff/orgelbuechlein-pieces.json); rulings D1114-D1116, D1118: MORE BACH by season in Bach's order, the player on the inner lines and pedal (hymn only in 614, 622, 639, 641), each prelude linked to its hymn in CHORALES; Christmas (603-612) first, then the other seasons; organ, one colour per line, after a listening page.
-**Now:** the owner liked B and C (https://claude.ai/artifact/QZEJLo7RfFYxZnWuAGCDnH) and asked for whichever fits each piece: done (D1135), on dev, not yet deployed. Next season: Advent (599-602), registered the same way.
+**Now:** the owner liked B and C (https://claude.ai/artifact/QZEJLo7RfFYxZnWuAGCDnH) and asked for whichever fits each piece: done (D1136), on dev, not yet deployed. Next season: Advent (599-602), registered the same way.
 
 ## Passacaglia and Fugue in C minor (BWV 582): built (D1127), organ colours waiting for the owner's ear (30 November 2026)
 
@@ -201,8 +201,8 @@ The play page's first download went from 1.67 to 1.41 MB compressed, the whole s
 Also done (WTC 3.34, D1054): `pieces.json` split into stubs plus one chunk of notes per piece (play page first download 1.41 → 0.93 MB compressed).
 Giant files (the owner, 30 Nov: "yes" to sound.ts first, then chip.ts and stage-bg.ts; Prettier and ESLint only on files as
 they are touched; the bench-to-game rename dropped): sound.ts split, move only (D1119; tools/refactor/); stage-bg.ts split,
-one file per world (D1128). Next: chip.ts (the owner: go ahead; one 4,300-line class, so its parts become functions:
-proof by audio renders), then proto-game.ts and BenchApp. Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
+one file per world (D1128). chip.ts split, its big methods moved out as functions
+(D1135). Next (not started, to ask the owner): proto-game.ts (the game engine, 6,000 lines) and BenchApp.tsx. Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
 `public/sheet` (11 MB) deleted with the SHEET display modes (D1077, WTC 3.41). Owner to do: run `tools/delete-merged-branches.sh` (see docs/audits/MERGED-BRANCHES.md); set GitHub's default
 branch to the dev branch.
 
