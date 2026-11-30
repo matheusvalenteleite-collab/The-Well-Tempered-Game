@@ -65,6 +65,8 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv816-6": [0],
   "bwv816-7": [0, 1, 2],
   "bwv816-1": [2],
+  // D1101: BWV 930's Prelude: the inner held notes of bars 12-16 and 40-42 in the right hand's other layers, and the left hand's held low notes under its running line (the voices offered only).
+  "bwv930": [0, 1],
   // D1088: the Mass's Kyrie II: the flutes, oboes d'amore, violins, viola and bassoon doubling the voices (band-only voices on their own seats).
   "bwv232-03": [0, 0, 0, 1, 0, 1, 2, 3],
   // D1096: Kyrie I (flute I with oboe d'amore I, voice 1).
