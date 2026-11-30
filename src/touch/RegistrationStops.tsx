@@ -19,7 +19,7 @@
  * voice, else II. Each press is kept for the run (recordStopChange: the piston and each stop it moved).
  */
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
-import type { Patch } from "./sound.ts";
+import { presetById, type Patch } from "./sound.ts";
 import { tr } from "../i18n/index.ts";
 import {
   actsOn,
@@ -42,6 +42,7 @@ import {
   togglePiston,
   DEFAULT_PISTONS,
   DEFAULT_REG,
+  organPatchOf,
   type Pistons,
   type Registration,
   type StopId,
@@ -102,8 +103,20 @@ export function pistonLabel(presetId: string, contents: readonly StopId[], short
   return shown.length ? shown.map(shortLabel).join("+") : presetId === "harpsichordSampled" ? "8′" : tr("PRINC.");
 }
 
+/** D1128: an organ line's colour as the stops that sound it (the flutes, the principals, the plenum; the pedal's by its family). */
+const OWN_LINE_STOPS: Readonly<Record<string, StopId[]>> = {
+  orgFlute: ["flute"],
+  orgPrincipal: ["principal"],
+  orgPleno: ["principal", "mixture"],
+  orgPedalSoft: ["flute", "sub16"],
+  orgPedal: ["principal", "sub16"],
+  orgPedalPleno: ["principal", "mixture", "sub16"],
+};
 /** D420: the piston the run starts on: the colour plan's registration at bar 1 for the player's voice (pistonFor), else II. */
-export function startPiston(piece: string, presetId: string, voice: number, pistons: Pistons): number {
+export function startPiston(piece: string, presetId: string, voice: number, pistons: Pistons, patch?: Patch | null): number {
+  // D1128: a piece with its own organ line-up (one colour per line, D1118): the piston whose stops are the player's line's colour.
+  const own = presetId === "chamberOrgan" && patch ? OWN_LINE_STOPS[organPatchOf(patch) ?? ""] : undefined;
+  if (own && presetById(presetId).pieces?.[piece]) return pistonFor(presetId, pistons, own);
   const plan = planOf(piece, presetId);
   if (!plan) return HOME_PISTON;
   let reg: StopId[] | undefined;
@@ -134,11 +147,11 @@ export function RegistrationStops({ presetId, patch, piece, voice = 0, barNow, s
       setLit(i);
       setLiveRegistration(presetId, r);
     };
-    draw(coloursLoaded() ? startPiston(piece, presetId, voice, pistons.current) : HOME_PISTON);
+    draw(coloursLoaded() ? startPiston(piece, presetId, voice, pistons.current, patch) : HOME_PISTON);
     let gone = false;
     if (!coloursLoaded())
       void loadColours().then(
-        () => !gone && !pressed.current && draw(startPiston(piece, presetId, voice, pistons.current)),
+        () => !gone && !pressed.current && draw(startPiston(piece, presetId, voice, pistons.current, patch)),
         () => {},
       );
     const off = onLiveRegistration((id, next) => {

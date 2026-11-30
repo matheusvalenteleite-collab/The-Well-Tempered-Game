@@ -153,6 +153,10 @@ export const BAND_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3, oneLayer: 
 export const KEYS_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3 };
 /* (D351's concertoLayouts, the concertos' layouts on NOCTURNE 32-BIT and TRACKER, gone with them: D510, D890.) */
 
+/** D1129: the Orgelbüchlein's line-ups on PIPE ORGAN (soprano, alto, tenor, pedal; the pans as the organ's own four). */
+const OB_PRINCIPALS = [["orgPrincipal", 0.05], ["orgPrincipal", -0.02], ["orgPrincipal", 0.02], ["orgPedal", 0]] as const;
+const OB_FLUTES = [["orgFlute", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
+const OB_REED_SOLO = [["orgTrompete", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
 export const PRESETS: Preset[] = [
   // D209: the game's own sound: 2A03-like pulses of three widths over a triangle (on a phone, D291, a pulse bass).
   // D436: +2.8 dB, and on a phone +3 dB more (it stood 5.8 dB under the median there, 2.8 on a computer).
@@ -266,6 +270,23 @@ export const PRESETS: Preset[] = [
     slots: ["orgPrincipal", "orgPrincipal", "orgPrincipal", "orgPrincipal", "orgPedal"],
     room: 0,
     fx: "cathedral",
+    // D1129: the Orgelbüchlein's Christmas preludes registered one colour per line, fixed for the piece, as historically informed organists do
+    // (D1118; the owner liked both B and C on the listening page and asked for whichever fits each piece). Soprano, alto, tenor, bass (pedal).
+    // "à 2 Clav." (604, 605, 610): the hymn on its own manual, a solo colour; the other lines on the flutes, the pedal soft. The one-manual
+    // preludes on one colour: the principals for the festive ones (603, 608, 609, 612), the flutes for the gentler ones (606, 607, 611).
+    // 608's pedal carries the hymn's canon at tenor pitch: its 8′ alone (no 16′ an octave under it).
+    pieces: {
+      bwv603: { 4: OB_PRINCIPALS },
+      bwv604: { 4: OB_REED_SOLO },
+      bwv605: { 4: OB_REED_SOLO },
+      bwv606: { 4: OB_FLUTES },
+      bwv607: { 4: OB_FLUTES },
+      bwv608: { 4: [["orgPrincipal", 0.05], ["orgPrincipal", -0.02], ["orgPedal8", 0.02], ["orgPrincipal", 0]] },
+      bwv609: { 4: OB_PRINCIPALS },
+      bwv610: { 4: [["orgPrincipal", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] },
+      bwv611: { 4: OB_FLUTES },
+      bwv612: { 4: OB_PRINCIPALS },
+    },
     also: ["orgPleno", "orgPedalPleno"],
     by: {
       2: [["orgPrincipal", 0.04], ["orgPedal", 0]],
