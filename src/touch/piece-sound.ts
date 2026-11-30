@@ -375,7 +375,7 @@ function moreBachSounds(): Record<string, string> {
     "bwv930": "harpsichordSampled",
     // D1118: the Orgelbüchlein's Christmas preludes on PIPE ORGAN, its default registration (as the chorales: no new voicing). The line-by-line colours (one a line, Bach's marks) wait for the owner's listening page.
     ...Object.fromEntries(["603", "604", "605", "606", "607", "608", "609", "610", "611", "612"].map((n) => [`bwv${n}`, "chamberOrgan"])),
-    // D1117, D1118: the Passacaglia and Fugue on PIPE ORGAN, its default registration until the owner has heard the plenum (the listening page).
+    // D1117, D1118, D1139: the Passacaglia and Fugue on PIPE ORGAN, the full organ throughout (its line-up in sound/presets.ts).
     "bwv582": "chamberOrgan",
     // D1129, D1130: the St Anne fugue on PIPE ORGAN, on the full organ (D1138: its line-up in presets.ts `pieces`).
     "bwv552-2": "chamberOrgan",

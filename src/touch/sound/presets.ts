@@ -298,6 +298,8 @@ export const PRESETS: Preset[] = [
       bwv610: { 4: [["orgPrincipal", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] },
       bwv611: { 4: OB_FLUTES },
       bwv612: { 4: OB_PRINCIPALS },
+      // D1139: BWV 582, the Passacaglia and Fugue, on the full organ throughout (the owner: B), one colour, no change of manual.
+      bwv582: { 4: [["orgPleno", 0.05], ["orgPleno", -0.02], ["orgPleno", 0.02], ["orgPedalPleno", 0]] },
       // D1138: the St Anne fugue on the full organ (B on its listening page; Bach's heading "Fuga a 5 con pedale pro Organo pleno"; chosen
       // by me at the owner's "choose the best"): the principal chorus with its mixture on the manuals, the pedal with its reed and 16′, one
       // colour throughout (no change of level with the sections: loudness is never tied to the score).
