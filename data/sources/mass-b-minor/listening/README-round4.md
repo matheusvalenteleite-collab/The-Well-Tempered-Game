@@ -1,4 +1,4 @@
-# Round 4: the big choruses on synthesized sounds (D1110; 30 November 2026; public/dev/mass-chorus-sound/)
+# Round 4: the big choruses on synthesized sounds (D1119; 30 November 2026; public/dev/mass-chorus-sound/)
 
 The owner's wish: for the Mass's pieces with many voices, a conservative sound that keeps polyphony clear, "simpler synthesized
 sounds". Nothing is a default; the page only compares four sounds on two passages.

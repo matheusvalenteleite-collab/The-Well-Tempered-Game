@@ -1,4 +1,4 @@
-// D1110, ROUND 4: render-chorus.cjs's passages encoded as the page's clips: each matched to -20 LUFS integrated (ffmpeg ebur128, full band,
+// D1119, ROUND 4: render-chorus.cjs's passages encoded as the page's clips: each matched to -20 LUFS integrated (ffmpeg ebur128, full band,
 // stereo; measured again as decoded and corrected, up to four passes, to within 0.3 LU), a limiter at -1 dBFS, a 1.5 s fade-out,
 // MP3 96 kbps stereo (lame, 32 kHz). Also the bass band's share: the power under 200 Hz against the whole, before the matching (dB).
 // usage: node encode-chorus.cjs <render dir> <out dir> <prefix> <sound:tag> ...   e.g. K analog:K1 sid64:K2 chip:K3 orchestraOrgan:K4

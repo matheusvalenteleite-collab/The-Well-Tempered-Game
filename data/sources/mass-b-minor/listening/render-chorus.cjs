@@ -1,4 +1,4 @@
-// D1110, ROUND 4: a Mass chorus rendered whole through the real engine offline (tools/touch/audition/render.cjs's way and render-kyrie.cjs's: the
+// D1119, ROUND 4: a Mass chorus rendered whole through the real engine offline (tools/touch/audition/render.cjs's way and render-kyrie.cjs's: the
 // piece from the game's own data, a phone context, Herr Bach's demonstration on the alto, no drums), one sound at a time. Writes
 // <out>/<sound>.f32 (stereo float, 32 kHz: the passage's bars `fromBar`..`toBar` and 2.5 s after) and <out>/<sound>.json (the passage's
 // seconds, the whole piece's stolen / stolenOwn / failed notes and the cap the chip held on a phone).
