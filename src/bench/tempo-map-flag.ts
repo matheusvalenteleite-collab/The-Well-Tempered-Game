@@ -28,7 +28,8 @@ export function applyTempoMap(): boolean {
   if (on) lockMech({ tempoMap: true });
   return on;
 }
-/** The map this piece plays, or undefined: none unless the developer flag is on (MECH.tempoMap). */
+/** The map this piece plays, or undefined: none unless the developer flag is on (MECH.tempoMap), or the map is the piece's own (D1129: its metre changes). */
 export function tempoMapSpecOf(id: string): TempoMapSpec | undefined {
-  return MECH.tempoMap ? tempoMapOf(id) : undefined;
+  const m = tempoMapOf(id);
+  return MECH.tempoMap || m?.own ? m : undefined;
 }
