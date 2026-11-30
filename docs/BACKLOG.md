@@ -3,6 +3,14 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Orgelbüchlein (BWV 599-644): BUILDING, Christmas first (30 November 2026)
+
+Research merged (docs/research/ORGELBUECHLEIN.md, handoff/orgelbuechlein-pieces.json); rulings D1114-D1116, D1118: MORE BACH by season in Bach's order, the player on the inner lines and pedal (hymn only in 614, 622, 639, 641), each prelude linked to its hymn in CHORALES; Christmas (603-612) first, then the other seasons; organ, one colour per line, after a listening page.
+
+## Passacaglia and Fugue in C minor (BWV 582): BUILDING after the Christmas slice (30 November 2026)
+
+Research merged (docs/research/PASSACAGLIA-582.md, handoff/bwv582-*); rulings D1117-D1118: one piece, the fugue a double fugue (subject and first countersubject), full organ throughout (perhaps a lighter manual for variations 11, 13-15), after a listening page.
+
 ## PSYCH's tenor guitar (30 November 2026; done: A, the lighter crunch, D1106)
 
 The fuzz guitar on the tenor of four (I/20: 6.8 LU under the loudest voice with the bus compressor out, the harpsichord
