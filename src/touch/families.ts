@@ -25,6 +25,8 @@ export function familyOfName(name: string): Family | null {
   if (/^(soprano|alto|tenore|basso)\b/.test(n)) return "voice";
   if (/^(flauto|oboe|fagotto)\b/.test(n)) return "wood";
   if (/^(tromba|corno|timpani)\b/.test(n)) return "brass";
+  // D1098: Qui tollis's one bass line, the cello with the continuo (the continuo's notes all the cello's): the bass, the continuo's seat and colour.
+  if (/^violoncello e continuo\b/.test(n)) return "continuo";
   if (/^(violino|viola|violoncello)\b/.test(n)) return "strings";
   if (/^continuo\b/.test(n)) return "continuo";
   return null;
@@ -72,8 +74,20 @@ export function shadesOf(family: "wood" | "strings" | "brass", n: number): strin
   return Array.from({ length: n }, (_, i) => hslHex(hue, sat, n === 1 ? (hi + lo) / 2 : hi + ((lo - hi) * i) / (n - 1)));
 }
 
+/**
+ * D1098: the second choir of a double-choir chorus (the Osanna: eight sung lines, SATB and SATB) in the first choir's colours, darker: the
+ * same hue for the same part of each choir (the two sopranos blue, the two altos orange…), the second choir's the deeper shade. Eight
+ * sung lines is the sign (no other big chorus has more than six); Kyrie I (five) and the rest are as D1096 made them.
+ */
+export const CHOIR_II_SHADE = 0.66;
+export function darker(hex: string, k = CHOIR_II_SHADE): string {
+  const c = (i: number) => Math.round(parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16) * k).toString(16).padStart(2, "0");
+  return `#${c(0)}${c(1)}${c(2)}`;
+}
+
 /** A big chorus's colour for each line, from its families: sung voices their own, each instrument family its shades in score order, the continuo ivory. */
 export function familyInks(families: readonly Family[]): string[] {
+  const sung = families.filter((f) => f === "voice").length;
   const shades = {
     wood: shadesOf("wood", families.filter((f) => f === "wood").length),
     strings: shadesOf("strings", families.filter((f) => f === "strings").length),
@@ -83,7 +97,8 @@ export function familyInks(families: readonly Family[]): string[] {
   return families.map((f) => {
     if (f === "continuo") return CONTINUO_INK;
     const k = next[f]++;
-    return f === "voice" ? SUNG_INKS[Math.min(k, SUNG_INKS.length - 1)] : shades[f][k];
+    if (f === "voice") return sung === 8 ? (k < 4 ? SUNG_INKS[k] : darker(SUNG_INKS[k - 4])) : SUNG_INKS[Math.min(k, SUNG_INKS.length - 1)];
+    return shades[f][k];
   });
 }
 
@@ -92,7 +107,9 @@ export function familyInks(families: readonly Family[]): string[] {
 /** The instrument a line plays, for the legend's groups: its name without the number ("Oboe d'amore II" → oboe d'amore). */
 const STEMS: readonly [RegExp, { stem: string; one: string; many: string }][] = [
   [/^flauto/i, { stem: "flute", one: "FLUTE", many: "FLUTES" }],
-  [/^oboe/i, { stem: "oboe", one: "OBOE D'AMORE", many: "OBOES D'AMORE" }],
+  // D1098: the Mass's oboes are plain ones in the movements of its trumpets and timpani, oboes d'amore in the others (Kyrie I).
+  [/^oboe d'amore/i, { stem: "oboe d'amore", one: "OBOE D'AMORE", many: "OBOES D'AMORE" }],
+  [/^oboe/i, { stem: "oboe", one: "OBOE", many: "OBOES" }],
   [/^fagotto/i, { stem: "bassoon", one: "BASSOON", many: "BASSOONS" }],
   [/^tromba/i, { stem: "trumpet", one: "TRUMPET", many: "TRUMPETS" }],
   [/^corno/i, { stem: "horn", one: "HORN", many: "HORNS" }],
@@ -110,6 +127,8 @@ export interface LegendGroup {
   ink: string;
   /** An instrument group (its words are `label`), not a voice or the continuo named one by one. */
   group: boolean;
+  /** D1098: a choir named as one (the Osanna's CHOIR I, CHOIR II): its singers' colours, each one a swatch. */
+  swatches?: string[];
 }
 
 /**
@@ -131,10 +150,50 @@ export function legendGroups(names: readonly string[], families: readonly Family
     }
     out.push({ key, label: s && s.stem !== "strings" ? s.one : name.toUpperCase(), voices: [v], family: fam, ink: inks[v], group: !!s });
   });
-  return out.map(({ key: k, ...g }) => {
+  const named = out.map(({ key: k, ...g }) => {
     const s = STEMS.find(([, x]) => x.stem === k)?.[1];
     return s && g.voices.length > 1 ? { ...g, label: `${s.many} ${g.voices.length}` } : g;
   });
+  // D1098: a double choir (eight sung lines: the Osanna): the eight singers by name would take a third row at 667 px, so the singers other than
+  // the player's are named by choir, CHOIR I and CHOIR II (the first and the second four sung lines), each with its singers' colours.
+  const sungAll = families.flatMap((f, v) => (f === "voice" ? [v] : []));
+  // D1098: six or seven sung lines (the Sanctus, the Pleni sunt coeli: two sopranos, two altos), the voices of one kind named together ("SOPRANOS 2") with their colours; a kind of one is named by itself.
+  if (sungAll.length === 6 || sungAll.length === 7) {
+    const kinds: [RegExp, string][] = [[/^soprano/i, "SOPRANOS"], [/^alto/i, "ALTOS"], [/^tenore/i, "TENORS"], [/^basso/i, "BASSES"]];
+    const out2: LegendGroup[] = [];
+    for (const g of named) {
+      const k = g.family === "voice" ? kinds.find(([re]) => re.test(names[g.voices[0]])) : undefined;
+      const prior = k ? out2.find((x) => x.swatches && x.label.startsWith(k[1])) ?? out2.find((x) => !x.group && x.family === "voice" && k[0].test(names[x.voices[0]])) : undefined;
+      if (!k || !prior) {
+        out2.push(g);
+        continue;
+      }
+      const i = out2.indexOf(prior);
+      const sw = prior.swatches ?? [prior.ink];
+      const voices = [...prior.voices, ...g.voices];
+      out2[i] = { label: `${k[1]} ${voices.length}`, voices, family: "voice", ink: prior.ink, group: true, swatches: [...sw, g.ink] };
+    }
+    return out2;
+  }
+  if (sungAll.length !== 8) return named;
+  const choir = (v: number) => (sungAll.indexOf(v) < 4 ? 0 : 1);
+  const merged: LegendGroup[] = [];
+  const at = new Map<number, number>();
+  for (const g of named) {
+    if (g.family !== "voice") {
+      merged.push(g);
+      continue;
+    }
+    const c = choir(g.voices[0]);
+    if (!at.has(c)) {
+      at.set(c, merged.length);
+      merged.push({ label: c === 0 ? "CHOIR I" : "CHOIR II", voices: [], family: "voice", ink: g.ink, group: true, swatches: [] });
+    }
+    const m = merged[at.get(c)!];
+    m.voices.push(...g.voices);
+    m.swatches!.push(g.ink);
+  }
+  return merged;
 }
 
 /**

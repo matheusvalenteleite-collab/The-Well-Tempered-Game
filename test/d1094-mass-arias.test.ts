@@ -224,8 +224,8 @@ test("D1094: the Confiteor's Adagio (bar 121, 'et expecto') and the Qui sedes' (
   }
 });
 
-test("D1094: Qui tollis (no. 9, eleven lines) and the Crucifixus (no. 17, ten) are not imported: more than nine independent lines (D1093: the big choruses wait for their own design)", () => {
-  assert.ok(!SPECS.some((s) => ["bwv232-09", "bwv232-17"].includes(s.id)));
+test("D1094: Qui tollis (no. 9, eleven parts) and the Crucifixus (no. 17, ten lines): the file's parts (D1098 imported both with the big choruses: test/d1097-mass-choruses.test.ts)", () => {
+  assert.ok(["bwv232-09", "bwv232-17"].every((id) => SPECS.some((s) => s.id === id)), "D1098: now imported");
   const s = readMusicXml(`${DIR}4266076.mxl`, undefined, { hidden: "rest", partTranspose: true });
   const lines = (file: string, a: number, b: number) => {
     const x = file === "4266076.mxl" ? s : readMusicXml(`${DIR}${file}`, undefined, { hidden: "rest", partTranspose: true });

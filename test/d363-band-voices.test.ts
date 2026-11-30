@@ -75,6 +75,12 @@ const WITH_BAND: Record<string, number[]> = {
   // D1094: Et in unum (oboe d'amore I with violin I, voice 1) and Et incarnatus (violin II with violin I, voice 0).
   "bwv232-15": [1],
   "bwv232-16": [0],
+  // D1098: the remaining choruses: Gloria (flute I with oboe I, voice 4; bassoon I with the continuo, voice 14), Qui tollis (the continuo with the cello's bass line, voice 9), Cum Sancto (flute I with oboe I, voice 5;
+  // oboe II with flute II, voice 4; both bassoons with the continuo, voice 14), Et expecto (oboe I with violin I, voice 7).
+  "bwv232-04": [4, 14],
+  "bwv232-09": [9],
+  "bwv232-12": [5, 4, 14, 14],
+  "bwv232-21": [7],
 };
 const ALL = [...PIECES, ...MORE_BACH];
 const overlaps = (ns: TouchNote[]) => ns.some((n, i) => ns.some((m, j) => i !== j && m[0] < n[0] && n[0] < m[0] + m[1]));
@@ -87,7 +93,8 @@ test("D363: the band-only voices are D361's divisi exactly: 18 voices of 12 of t
   for (const f of ALL)
     for (const b of f.bandVoices ?? []) {
       assert.ok(b.of >= 0 && b.of < f.voices.length && b.notes.length > 0, `${f.id} band voice of ${b.of}`);
-      assert.ok(!f.playable || f.playable.includes(b.of), `${f.id}: its parent a voice the player may take`);
+      // D1098: a doubling's parent (BandVoice.as) may be a line no one is offered: Qui tollis's cello-and-continuo bass (even crotchets, repeated notes: dull), whose continuo part is its doubling.
+      assert.ok(b.as || !f.playable || f.playable.includes(b.of), `${f.id}: its parent a voice the player may take`);
     }
 });
 

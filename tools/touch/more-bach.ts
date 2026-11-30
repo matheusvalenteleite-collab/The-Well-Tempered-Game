@@ -66,6 +66,8 @@ interface Spec {
    */
   xmlPrint?: true;
   xmlPickup?: true;
+  /** D1098: the print's number of the bar before the first (with `xmlByIndex`): the bars numbered from this + 1 (Et in terra pax from 101, the Pleni sunt coeli from 48), where the movement is part of a larger one. Unset: from 1. */
+  xmlBarBase?: number;
   /**
    * D1085: the print's ornament signs from the Mutopia Project's public-domain LilyPond (data/sources/bach-suites-ornaments/): a sign is put on the
    * file's note at the same place (the file's measure, the place in it, the pitch and the note's length) where the file has the note plain; where the
@@ -1389,8 +1391,16 @@ interface MassMovement {
   name: string;
   short: string;
   key: string;
-  file: "4266076.mxl" | "4522056.mxl" | "4822207.mxl";
+  file: "4266076.mxl" | "4522056.mxl" | "4745926.mxl" | "4822207.mxl";
   range: [number, number];
+  /** D1098: the id's letter where a movement is two pieces ("b": bwv232-22b, the Pleni sunt coeli). */
+  idSuffix?: string;
+  /** D1098: the print's number of the bar before the first (the movement is the tail of a larger one: Et in terra pax 100, the Pleni 47). */
+  barBase?: number;
+  /** D1098: a part's layers where they are not "staff 1, voice 1" alone (a note of another voice written in the same staff: Cum Sancto's Tromba I). */
+  layers?: Record<number, string>;
+  /** D1098: the fugue's subject and answer by hand (Spec.theme), where the finder misses it. */
+  theme?: Spec["theme"];
   /** The first measure holds an upbeat alone (the print's bar 0). */
   pickup?: true;
   /** Part numbers and names of the lines, in score order, the continuo last. */
@@ -1401,7 +1411,7 @@ interface MassMovement {
   entries: boolean;
 }
 const massMovement = (m: MassMovement): Spec => ({
-  id: `bwv232-${String(m.n).padStart(2, "0")}`,
+  id: `bwv232-${String(m.n).padStart(2, "0")}${m.idSuffix ?? ""}`,
   collection: "mass",
   number: m.n,
   title: `Mass in B minor, BWV 232: ${m.n}. ${m.name}`,
@@ -1415,9 +1425,11 @@ const massMovement = (m: MassMovement): Spec => ({
   xmlRead: { hidden: "rest", partTranspose: true },
   // D1094: each part a single layer (staff 1, voice 1: the file's notes in the bars, none dropped: test/d1094-mass-arias.test.ts).
   xmlParts: m.lines.map((l) => l[0]),
-  xmlVoices: m.lines.map((l) => `${l[0]}:1:1`),
+  xmlVoices: m.lines.map((l) => m.layers?.[l[0]] ?? `${l[0]}:1:1`),
   xmlRanges: [m.range],
   xmlByIndex: true,
+  ...(m.barBase ? { xmlBarBase: m.barBase } : {}),
+  ...(m.theme ? { theme: m.theme } : {}),
   ...(m.pickup ? { xmlPrint: true as const, xmlPickup: true as const } : {}),
   keepOrnaments: true,
   ...(m.doublings ? { doublings: m.doublings, doublingDb: 6 } : {}),
@@ -1446,7 +1458,75 @@ const MASS_MOVEMENTS: MassMovement[] = [
   { n: 26, name: "Agnus Dei", short: "AGNUS DEI", key: "g", file: "4822207.mxl", range: [357, 405], lines: [[15, "Violino I"], [20, "Alto"], [38, "Continuo"]], playable: [0, 1, 2], defaultVoice: 1, entries: false },
 ];
 const MASS_D1094: Spec[] = MASS_MOVEMENTS.map(massMovement);
-const MASS: Spec[] = [...MASS_FIRST, ...MASS_D1094].sort((a, b) => a.number - b.number);
+
+/**
+ * D1098, THE REMAINING CHORUSES (the Mass complete): Gloria (4), Et in terra pax (5), Qui tollis (9), Cum Sancto (12), Patrem (14), Crucifixus (17),
+ * Et resurrexit (18), Et expecto (21), Sanctus and Pleni sunt coeli (22, two pieces), Osanna (23): ten to twenty lines each, so each has the
+ * big-chorus design of D1096 (families, colours, legend, seats, the phone's order). Cut from kuwitt's files by measure as the others (the part
+ * numbers are the file's, in score order, the continuo last); a part that is the same notes as an exact copy of another is read once, a part
+ * 90% or more another's a doubling (D1088, silent on every sound for now: where two parts are each other's 90%, the woodwind of the pair
+ * the doubling, the violins and the voices kept). Every copy and doubling is proved in test/d1097-mass-choruses.test.ts. The Osanna written
+ * out again (no. 25, file measures 208-356) is the same music to the note and the word (the test proves it): counted once (D1089), not made.
+ *
+ * The time signature changes inside two stretches of the file (Gloria 3/8 into Et in terra pax 4/4; the Sanctus's 4/4 into the Pleni sunt coeli's
+ * 3/8): the game carries one metre to a piece (its bar lines, beat and grid are one bar length), so each is cut at the change into two pieces, as
+ * BWV 228's two halves; the bars keep the print's numbers (Et in terra pax from 101, the Pleni from 48: `barBase`).
+ */
+const MASS_CHORUSES: MassMovement[] = [
+  // Part 1 file. Gloria: 3/8, 100 bars. Flute I 98.9% oboe I's notes (the pair a doubling: the flute), flute II exactly oboe II (a copy, left out), bassoon I
+  // 100% the continuo's (a doubling), bassoon II exactly bassoon I (a copy).
+  { n: 4, name: "Gloria in excelsis Deo", short: "GLORIA", key: "D", file: "4266076.mxl", range: [271, 370],
+    lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [9, "Oboe I"], [10, "Oboe II"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [24, "Soprano I"], [25, "Soprano II"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]],
+    doublings: [{ part: 5, of: 4 }, { part: 12, of: 14 }], playable: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], defaultVoice: 11, entries: true },
+  // Et in terra pax: 4/4, bars 101-176 of the print. The flutes are exactly the oboes (copies, left out); bassoon II exactly bassoon I; bassoon I 87.4% the continuo's: a line.
+  { n: 5, name: "Et in terra pax", short: "ET IN TERRA PAX", key: "D", file: "4266076.mxl", range: [371, 446], barBase: 100,
+    lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [9, "Oboe I"], [10, "Oboe II"], [12, "Fagotto I"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [24, "Soprano I"], [25, "Soprano II"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]],
+    playable: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], defaultVoice: 12, entries: true,
+    // The finder reads the first notes of the oboes and violins (two, ten and six notes in different voices); the movement is a fugue on the voices' "et in terra pax" subject, here as Violino I's from bar 102 (twelve notes: the sopranos' at bar 101 follow a chord) and Oboe I's answer from bar 103; twelve notes: nine marks every sequence of its head, fifteen finds only the instruments).
+    theme: { subject: [7, 102, 12], answer: [4, 103, 12] } },
+  // Qui tollis: 3/4, an upbeat (bar 0), 50 bars; the cello and the continuo differ (the continuo's 70 notes are all in the cello's 148: a doubling), so the one bass line is named for both.
+  { n: 9, name: "Qui tollis peccata mundi", short: "QUI TOLLIS", key: "b", file: "4266076.mxl", range: [651, 701], pickup: true,
+    lines: [[5, "Flauto I"], [6, "Flauto II"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [25, "Soprano II"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [37, "Violoncello e Continuo"]],
+    doublings: [{ part: 38, of: 9 }], playable: [0, 1, 2, 3, 4, 5, 6, 7, 8], defaultVoice: 6, entries: true },
+  // Cum Sancto Spiritu: 3/4, 128 bars. Flute I and oboe I 93% each other's (the flute the doubling), oboe II 90.3% flute II's (the oboe the doubling), both bassoons 92.6% the continuo's;
+  // Tromba I's first note is written in a second voice of its staff (1:1:2).
+  { n: 12, name: "Cum Sancto Spiritu", short: "CUM SANCTO", key: "D", file: "4266076.mxl", range: [916, 1043], layers: { 1: "1:1:1|1:1:2" },
+    lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [6, "Flauto II"], [9, "Oboe I"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [24, "Soprano I"], [25, "Soprano II"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]],
+    doublings: [{ part: 5, of: 5 }, { part: 10, of: 4 }, { part: 12, of: 14 }, { part: 13, of: 14 }], playable: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], defaultVoice: 11, entries: true,
+    // The finder finds 107 statements of short figures; the fugue's subject, Soprano II's head (six notes of the sixteen) and Soprano I's answer at bar 3, is given.
+    theme: { subject: [10, 1, 6], answer: [9, 3, 6] } },
+  // Part 2 file. Patrem omnipotentem: 2/2, 84 bars; no doublings (oboe I and violin I 84-90% each other: lines of their own).
+  { n: 14, name: "Patrem omnipotentem", short: "PATREM", key: "D", file: "4522056.mxl", range: [46, 129],
+    lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [9, "Oboe I"], [10, "Oboe II"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [23, "Soprano"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]],
+    playable: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], defaultVoice: 10, entries: true,
+    // The finder finds two; the ritornello's head (Oboe I's first five notes, E-C#-A-F#-E), which the voices take up (Soprano at bar 2, Tenore at 9), and its return at bar 6.
+    theme: { subject: [4, 1, 5], answer: [4, 6, 5] } },
+  { n: 17, name: "Crucifixus", short: "CRUCIFIXUS", key: "e", file: "4522056.mxl", range: [259, 311],
+    lines: [[5, "Flauto I"], [6, "Flauto II"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [25, "Soprano II"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]],
+    playable: [0, 1, 2, 3, 4, 5, 6, 7, 8], defaultVoice: 6, entries: false },  // tried: the finder finds five (violin and flute figures); not a fugue (a chaconne on a ground bass): none
+  { n: 18, name: "Et resurrexit", short: "ET RESURREXIT", key: "D", file: "4522056.mxl", range: [312, 442],
+    lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [5, "Flauto I"], [6, "Flauto II"], [9, "Oboe I"], [10, "Oboe II"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [24, "Soprano I"], [25, "Soprano II"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]],
+    playable: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], defaultVoice: 13, entries: false }, // tried: the finder finds none
+  // Et expecto resurrectionem: bar 1 is the Adagio's last chord (the voices and the continuo), the Vivace e Allegro begins at bar 2; 2/2 (the Confiteor's signature, not written again), 106 bars.
+  // Oboe I and violin I 95% each other's (the oboe the doubling).
+  { n: 21, name: "Et expecto resurrectionem", short: "ET EXPECTO", key: "D", file: "4522056.mxl", range: [732, 837],
+    lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [5, "Flauto I"], [6, "Flauto II"], [10, "Oboe II"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [24, "Soprano I"], [25, "Soprano II"], [26, "Alto"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]],
+    doublings: [{ part: 9, of: 7 }], playable: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], defaultVoice: 12, entries: true },
+  // Part 3 file. Sanctus: 4/4, bars 1-47 (the Pleni sunt coeli's 3/8 begins at bar 48).
+  { n: 22, name: "Sanctus", short: "SANCTUS", key: "D", file: "4745926.mxl", range: [1, 47],
+    lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [9, "Oboe I"], [10, "Oboe II"], [11, "Oboe III"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [24, "Soprano I"], [25, "Soprano II"], [27, "Alto I"], [28, "Alto II"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]],
+    playable: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], defaultVoice: 12, entries: false }, // not fugal: the finder's 18 are the chords' repeated thirds
+  { n: 22, idSuffix: "b", barBase: 47, name: "Pleni sunt coeli", short: "PLENI SUNT COELI", key: "D", file: "4745926.mxl", range: [48, 168],
+    lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [9, "Oboe I"], [10, "Oboe II"], [11, "Oboe III"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [24, "Soprano I"], [25, "Soprano II"], [27, "Alto I"], [28, "Alto II"], [29, "Tenore"], [31, "Basso"], [38, "Continuo"]],
+    playable: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], defaultVoice: 12, entries: true,
+    // The finder takes whole passages as the subject; the fugato's subject is Tenore's twelve notes from bar 48 and its answer Alto II's from bar 54 (a fourth above).
+    theme: { subject: [14, 48, 12], answer: [13, 54, 12] } },
+  // Part 4 file. Osanna: 3/8, 149 bars, double choir (S I A I T I B I = parts 24, 27, 30, 32; S II A II T II B II = 33-36).
+  { n: 23, name: "Osanna in excelsis", short: "OSANNA", key: "D", file: "4822207.mxl", range: [1, 149],
+    lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [5, "Flauto I"], [6, "Flauto II"], [9, "Oboe I"], [10, "Oboe II"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [24, "Soprano I"], [27, "Alto I"], [30, "Tenore I"], [32, "Basso I"], [33, "Soprano II"], [34, "Alto II"], [35, "Tenore II"], [36, "Basso II"], [38, "Continuo"]],
+    playable: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], defaultVoice: 12, entries: true },
+];
+const MASS: Spec[] = [...MASS_FIRST, ...MASS_D1094, ...MASS_CHORUSES.map(massMovement)].sort((a, b) => a.number - b.number);
 
 export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS];
 
@@ -1558,8 +1638,8 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
     const a = start(fb) + (skip ?? 0);
     const z = end(tb);
     placed.push({ fb, tb, a, z, base });
-    if (s.xmlByIndex && s.xmlPrint) for (let i = fb; i <= tb; i++) bars.push({ n: bars.length - (s.xmlPickup ? 1 : 0) + 1, on: Math.max(x.measures[i - 1].on, a) - a + base });
-    else if (s.xmlByIndex) for (let i = fb; i <= tb; i++) bars.push({ n: i - first + 1, on: x.measures[i - 1].on - a + base });
+    if (s.xmlByIndex && s.xmlPrint) for (let i = fb; i <= tb; i++) bars.push({ n: bars.length - (s.xmlPickup ? 1 : 0) + 1 + (s.xmlBarBase ?? 0), on: Math.max(x.measures[i - 1].on, a) - a + base });
+    else if (s.xmlByIndex) for (let i = fb; i <= tb; i++) bars.push({ n: i - first + 1 + (s.xmlBarBase ?? 0), on: x.measures[i - 1].on - a + base });
     else for (const b of x.bars) if (b.on >= a && b.on < z) bars.push({ n: bars.length + 1, on: b.on - a + base });
     if (s.keepOrnaments) {
       const marks = new Map<string, { on: number; midi: number; signs: string; graces: string[] }>();

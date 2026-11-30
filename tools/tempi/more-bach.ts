@@ -95,6 +95,11 @@ const REFERENCE: Record<string, number> = {
   "bwv816-1": 66, "bwv816-2": 84, "bwv816-3": 60, "bwv816-4": 100, "bwv816-5": 108, "bwv816-6": 56, "bwv816-7": 132,
   // D1096: Kyrie I (4/4; the long fugue's Largo ed uno poco piano, editorial ♩ = 66: the reference; its first four bars are an Adagio at ♩ = 40, by the tempo map).
   "bwv232-01": 66 /* ♩ = 66 */,
+  // D1098: the remaining choruses (editorial, quarter notes a minute, the beat in the comment): Gloria 3/8 (♩. = 60), Et in terra pax ♩ = 72, Qui tollis ♩ = 54, Cum Sancto 3/4 ♩ = 100,
+  // Patrem 2/2 𝅗𝅥 = 80, Crucifixus 3/2 𝅗𝅥 = 40, Et resurrexit 3/4 ♩ = 100, Et expecto 2/2 (Vivace e Allegro) 𝅗𝅥 = 84, Sanctus ♩ = 63, Pleni sunt coeli 3/8 ♩. = 66, Osanna 3/8 ♩. = 66.
+  "bwv232-04": 90 /* ♩. = 60 */, "bwv232-05": 72 /* ♩ = 72 */, "bwv232-09": 54 /* ♩ = 54 */, "bwv232-12": 100 /* ♩ = 100 */,
+  "bwv232-14": 160 /* 𝅗𝅥 = 80 */, "bwv232-17": 80 /* 𝅗𝅥 = 40 */, "bwv232-18": 100 /* ♩ = 100 */, "bwv232-21": 168 /* 𝅗𝅥 = 84 */,
+  "bwv232-22": 63 /* ♩ = 63 */, "bwv232-22b": 99 /* ♩. = 66 */, "bwv232-23": 99 /* ♩. = 66 */,
   // D1091: Kyrie II of the Mass in B minor (4/2; the listening page's tempo, half note = 72, i.e. 144 quarter notes a minute).
   "bwv232-03": 144 /* 𝅗𝅥 = 72 */,
   // D1092: Gratias and Dona nobis pacem (alla breve, 4/2; editorial, half note = 60, i.e. 120 quarter notes a minute).
