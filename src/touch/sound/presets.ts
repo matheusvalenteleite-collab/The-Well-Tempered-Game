@@ -276,14 +276,14 @@ export const PRESETS: Preset[] = [
     // preludes on one colour: the principals for the festive ones (603, 608, 609, 612), the flutes for the gentler ones (606, 607, 611).
     // 608's pedal carries the hymn's canon at tenor pitch: its 8′ alone (no 16′ an octave under it).
     also: ["orgPleno", "orgPedalPleno"],
-    // D1134: the Schübler Chorales (developer view only), registered as historically informed organists and Bach's stop marks (D1110): one colour per
+    // D1134, D1142: the Schübler Chorales, registered as historically informed organists and Bach's stop marks (D1110): one colour per
     // manual, each line at its marked octave (the notes moved by the import, so the pedal here sounds as written: orgSubbass, no 16′ of its own).
-    // PROPOSED, not chosen: the owner listens first (public/dev/schuebler-organ/). The obbligato a flute 8' and 4', the hymn the Trompete (a solo
+    // B on the listening page (public/dev/schuebler-organ/), chosen at the owner's "choose the best" (D1142). The obbligato a flute 8' and 4', the hymn the Trompete (a solo
     // reed; 646, 647, 650's at 4 Fuß in the pedal), a second manual's line the Principal, the pedal Subbass 16' with Octavbass 8'. Levels set once
-    // per piece: 648's "Dextra forte" +2 dB; the bass +2 dB (648) and +3 dB (646, its left hand at 16 Fuß) to stay within 6 LU on a phone (D1046).
+    // per piece: 648's "Dextra forte" +2 dB; the bass +2 dB (648) and +4 dB (646, its left hand at 16 Fuß; D1142: was +3, 6.4 LU) to stay within 6 LU on a phone (D1046).
     pieces: {
       bwv645: { 3: [["orgFlute", 0.06], ["orgTrompete", -0.06], ["orgSubbass", 0]] },
-      bwv646: { 3: [["orgFlute", 0.06], ["orgTrompete", -0.02], ["orgPrincipal", -0.06, 1.41]] },
+      bwv646: { 3: [["orgFlute", 0.06], ["orgTrompete", -0.02], ["orgPrincipal", -0.06, 1.58]] },
       bwv647: { 4: [["orgFlute", 0.06], ["orgFlute", 0.03], ["orgTrompete", -0.02], ["orgPrincipal", -0.06]] },
       bwv648: { 4: [["orgTrompete", 0.06, 1.26], ["orgFlute", -0.02], ["orgFlute", -0.04], ["orgSubbass", 0, 1.26]] },
       bwv649: { 3: [["orgTrompete", 0.06], ["orgPrincipal", -0.06], ["orgSubbass", 0]] },

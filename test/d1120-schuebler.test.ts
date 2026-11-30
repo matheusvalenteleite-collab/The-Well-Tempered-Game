@@ -182,3 +182,21 @@ test("D1134: PIPE ORGAN's proposed line-ups for the six (one colour per manual; 
   }
   assert.ok(!PATCHES.orgSubbass.osc.some((o) => (o.octave ?? 0) < 0), "orgSubbass sounds at the note (the import moved it)");
 });
+
+test("D1142: 650's hymn in the rhythm organists play and the Mutopia editors' MIDI writes (pedalMidi: the 3/4 dotted figures assimilated to the 9/8); same notes, same count", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { readMidi } = await import("../tools/touch/midi.ts");
+  const m = readMidi(readFileSync(new URL("../data/sources/schuebler/mutopia/BWV650/bwv650.mid", import.meta.url)));
+  const ped = m.tracks.filter((t) => t.notes.length)[0].notes;
+  assert.equal(ped.length, 65);
+  const f = fugueById("bwv650");
+  const hymn = f.voices[1];
+  assert.equal(hymn.length, 66); // 65 and the dal-segno return's G (quarter 54, again at 292.5)
+  const at = new Set(ped.map(([on, , midi]) => `${(on / m.division) * f.tpq}:${midi % 12}`));
+  // The return (from quarter 243) is quarters 4.5-54 again, 238.5 quarters on.
+  const off = hymn.filter(([on, , midi]) => !at.has(`${on >= 243 * f.tpq ? on - 238.5 * f.tpq : on}:${midi % 12}`));
+  assert.deepEqual(off, []);
+  // Every hymn note on the 9/8's eighth-note grid but the written 32nds (bars 13 and 23) and bar 14's written sixteenth G.
+  const offGrid = hymn.filter(([on]) => on % (f.tpq / 2) !== 0).map(([on]) => on / f.tpq);
+  assert.deepEqual(offGrid, [58.25, 58.375, 62.75, 103.25, 103.375]);
+});

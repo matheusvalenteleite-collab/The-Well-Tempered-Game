@@ -135,6 +135,12 @@ interface Spec {
    * inclusive, each moved by `shift` quarters, appended; the bars they fall in numbered on from the last.
    */
   ret?: { from: number; through: number; shift: number };
+  /**
+   * D1142: a line's rhythm taken from the edition's own MIDI file, note for note (the same notes, the same pitches, in order; only onsets and lengths
+   * change; checked): BWV 650's 4-Fuß hymn, notated in 3/4 against the hands' 9/8 (\\times 3/2), its dotted figures assimilated to the 9/8 as organists
+   * play them and as the Mutopia editors' `pedalMidi` writes them. `track`: the MIDI track's index among those with notes.
+   */
+  rhythmFromMidi?: { voice: number; track: number };
   /** D964: the last bar ends on its first chord: the voices named keep only the notes they strike at its start, the others are silent in it. */
   endChord?: number[];
   /** D757: xmlRanges counted by the file's measures (from 1), not their written numbers (the Goldberg's restart and repeat); the bars keep their place in the piece (a first ending left out leaves a gap). */
@@ -1821,6 +1827,9 @@ const SCHUEBLER: Spec[] = [
     ornByVoice: true,
     // D1121: the NBA check (docs/research/SCHUEBLER-NBA-ORNAMENTS.md): bar 30's trill on the right hand's quarter C is Mutopia's, not the print's. Every other sign agrees.
     ornFixes: [{ bar: 30, at: "3/4", pitch: "C5", voice: 0, signs: "" }],
+    // D1142: the hymn's rhythm as organists play it and as the Mutopia editors' own MIDI (pedalMidi) writes it: the print's 3/4 dotted figures against
+    // the 9/8 assimilated (dotted eighth + sixteenth = quarter + eighth within the dotted-quarter beat); 21 of its 65 notes moved, none added.
+    rhythmFromMidi: { voice: 1, track: 0 },
     ret: { from: 4.5, through: 54, shift: 238.5 },
     voiceNames: ["Right hand", "Pedal (hymn)", "Left hand"],
     playable: [0, 2],
@@ -3180,6 +3189,31 @@ export function applyReturn(r: Read, ret: NonNullable<Spec["ret"]>): { added: nu
   return { added, held };
 }
 
+/**
+ * D1142: Spec.rhythmFromMidi: the voice's notes retimed to the MIDI track's, one to one in order (no note added or removed; the counts and
+ * every pitch must agree, else the import stops), its signs moved with their notes. Returns the notes whose onset moved.
+ */
+export function rhythmFromMidi(s: Spec, r: Read, at: NonNullable<Spec["rhythmFromMidi"]>): number {
+  const dir = s.lyDir ? `${SRC}${s.dir}/${s.lyDir}/` : `${SRC}${s.dir}/mutopia/${s.mutopia}/`;
+  const m = readMidi(readFileSync(`${dir}${s.mid}`));
+  const k = TPQ / m.division;
+  const track = m.tracks.filter((t) => t.notes.length)[at.track].notes;
+  const v = r.voices[at.voice];
+  if (track.length !== v.length) throw new Error(`${s.id}: rhythmFromMidi: ${v.length} notes, the MIDI track ${track.length}`);
+  let moved = 0;
+  v.forEach((n, i) => {
+    const [on, dur, midi] = track[i];
+    if (midi !== n[2]) throw new Error(`${s.id}: rhythmFromMidi: note ${i} is ${n[2]}, the MIDI's ${midi}`);
+    const [newOn, newDur] = [Math.round(on * k), Math.round(dur * k)];
+    for (const o of r.orn ?? []) if (o.on === n[0] && o.midi === n[2] && (o.voice === undefined || o.voice === at.voice)) o.on = newOn;
+    if (newOn !== n[0]) moved++;
+    n[0] = newOn;
+    n[1] = newDur;
+  });
+  sortVoice(v);
+  return moved;
+}
+
 export function build(s: Spec) {
   const r = s.xml ? readXmlPiece(s) : readPiece(s);
   if (s.fixes) applyFixes(r, s.fixes);
@@ -3189,6 +3223,7 @@ export function build(s: Spec) {
   }
   if (s.ornFixes) applyOrnFixes(r, s.ornFixes);
   if (s.mutopiaSigns) applyMutopiaSigns(s, r);
+  if (s.rhythmFromMidi) rhythmFromMidi(s, r, s.rhythmFromMidi);
   if (s.ret) applyReturn(r, s.ret);
   // D1129: the metre changes (Spec.meters), each at its bar's tick; the first is the piece's meter.
   const meters = s.meters?.map((m) => {
