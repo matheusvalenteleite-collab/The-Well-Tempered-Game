@@ -43,6 +43,9 @@ export function pieceWord(f: Pick<TouchFugue, "id" | "kind" | "collection" | "sh
     case "schuebler":
       // D1120: the Schübler Chorales (Bach's print: "Sechs Choräle von verschiedener Art").
       return "CHORAL";
+    case "cu3":
+      // D1141: Clavier-Übung III: the St Anne prelude (Bach's heading "Praeludium pro Organo pleno"); its fugue FUGA.
+      return f.short === "PRELUDE" ? "PRAELUDIUM" : "FUGA";
     case "little":
       // D1101: LITTLE PRELUDES.
       return "PRAELUDIUM";
