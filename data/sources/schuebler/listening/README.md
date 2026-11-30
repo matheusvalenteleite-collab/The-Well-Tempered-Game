@@ -15,3 +15,8 @@ Measured (phone LUFS of each line alone, top line first; bass gap):
 645 A (Principal ×2, orgPedal8) -31.9 / -37.3 / -42.0, gap 10.1 · B (orgFlute, orgTrompete, orgSubbass) -36.2 / -34.3 / -38.1, gap 3.8 ·
 C (orgFlute, orgCornet, orgSubbass) -36.1 / -38.3 / -38.1, gap 2.0 · 649 -31.0 / -32.3 / -35.7, gap 4.7 · 650 -32.4 / -32.2 / -36.2, gap 4.0 ·
 648 (hymn +2 dB, pedal +2 dB) -29.6 / -37.1 / -38.0 / -35.3, gap 5.7 (7.7 before the pedal's +2) · 646 (left hand +3 dB) gap 5.4 (8.3 before) · 647 gap 4.9.
+
+**Re-rendered (D1140, 30 Nov 2026).** The first clips had wrong notes in Herr Bach's line (his taps misjudged against this harness's
+stand-in rows). render.cjs now gives him a silent stand-in line and the band plays every real line; each line alone was checked
+note by note against the score (pitch measured). Restart the dev server before rendering: one that reloaded mid-run ignored seat levels.
+Phone bass gaps now: 645 A 9.0, B 4.8, C 0.8; 646 6.4; 647 4.1; 648 5.3; 649 5.4; 650 5.0.
