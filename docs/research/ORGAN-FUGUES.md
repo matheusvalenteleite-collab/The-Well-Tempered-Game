@@ -10,7 +10,8 @@ is left to the Clavier-Übung III session. Files and checks: `data/sources/organ
 - **Both sounds to hear first:** organ and a brass band, on a listening page, before either becomes the default.
 - **Historically accurate organ performance** to guide the sound: section 7 (what Bach's organs and playing were like, and what
   that means for the game's organ and brass).
-- **IMSLP files:** the owner downloads them by hand and puts them in Google Drive; the precise links are in section 8.
+- **IMSLP files:** the owner downloads them by hand and puts them in Google Drive; the precise links are in section 8. Done 30 Nov
+  (the Neue Bach-Ausgabe scans of all five; nothing more for now): the check is section 9.
 
 Open still: questions 3-6 of section 6 (the 543 prelude's line, the fugues without sources, the pedal as a player's part, the
 section's name).
@@ -215,6 +216,23 @@ same pattern for the others (e.g. `Fugue_in_G_minor,_BWV_578_(Bach,_Johann_Sebas
 `Fantasia_and_Fugue_in_G_minor,_BWV_542_(Bach,_Johann_Sebastian)`).
 
 Nothing else is needed for the five: 578, 542 and 537 already have clean free files, checked against second witnesses.
+
+## 9. The five checked against the Neue Bach-Ausgabe (30 November 2026)
+
+The owner put IMSLP's scans of the Neue Bach-Ausgabe (NBA IV/5-6, Kilian) in Google Drive. A modern critical edition, better than
+the 1867 print for this purpose; **used only as a private check, never as the game's source** (D366). Every place where our files
+disagree with another witness was read in the scan (detail, with every bar: `data/sources/organ-fugues/check/NBA-CHECK.md`).
+
+| fugue | source for the game | verdict | to do when building |
+|---|---|---|---|
+| **578** | PDMX 4197871 (CC0) | **confirmed**: right at all 15 disputed bars | ornaments: add a short trill (b. 2), two trills become mordents (b. 27 pedal, b. 65) |
+| **542** | Mutopia (PD) | **confirmed**: right at all 8 disputed bars read (of 16) | add the trill on b. 77's long G |
+| **537** | PDMX 2699226 (PD) | **usable with 8 note fixes** (b. 32, 34, 41, 65, 91, 115, 122) | the fixes (D751's `fixes`), the b. 102 trill moved to the top note |
+| **543** | PDMX 5081090 (CC0) | **not yet usable**: 58 bars where both MIDI files disagree with it; the 3 sampled all went the MIDIs' way | read the 58 bars in the print (about an hour; the list is ready), or get the CC BY typeset file later |
+| **544** | Mutopia (CC BY-SA) | **spot-checked** (b. 35-36, 88: exact) | none known |
+
+So the build can start with **578, 542, 537 and 544**, and 543 follows once its 58 bars are read. The game's existing correction
+mechanism (`fixes` in `tools/touch/more-bach.ts`, D751) takes the fixes as they are listed.
 
 ## Not verified (nothing above rests on it)
 
