@@ -7,7 +7,7 @@ DECISIONS.md (or delete it) when it is done or dropped.
 
 Clavier-Übung III: research done (docs/research/CLAVIER-UEBUNG-III.md); St Anne fugue first, organ sound heard first; one
 ORGAN area with sub-folders. The picker fix (D1132) is live (WTC 3.54).
-**On dev, not deployed:** the ORGAN area (D1131: CLAVIER-ÜBUNG III, SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES with
+**The ORGAN area went out with WTC 3.55 (another session's deploy; developer view only), before the owner saw the prototype; on dev, not deployed: the St Anne fugue.** The area (D1131: CLAVIER-ÜBUNG III, SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES with
 BWV 582 moved there; prototype docs/research/organ-area-prototype-667.png) and the St Anne fugue (D1137) on PIPE ORGAN's default.
 **Waiting for the owner:** (1) the ORGAN area, yes or no; (2) the listening page https://claude.ai/artifact/XHWt2DEHtgPpw7EVuo78FQ:
 A (PIPE ORGAN) or B (full organ), and tempo 1, 2 or 3 (data/tempi/tempo-maps.json `bwv552-2` factors: 1 = 1.5/0.75, 2 = 1/1,
