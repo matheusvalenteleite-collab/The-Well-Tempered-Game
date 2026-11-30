@@ -35,7 +35,7 @@ export function pieceWord(f: Pick<TouchFugue, "id" | "kind" | "collection" | "sh
     case "motet":
       return /fugue/i.test(f.title) ? "FUGA" : "MOTETTE";
     case "schuebler":
-      // D1119: the Schübler Chorales (Bach's print: "Sechs Choräle von verschiedener Art").
+      // D1120: the Schübler Chorales (Bach's print: "Sechs Choräle von verschiedener Art").
       return "CHORAL";
     case "little":
       // D1101: LITTLE PRELUDES.

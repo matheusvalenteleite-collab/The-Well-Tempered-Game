@@ -179,7 +179,7 @@ Research merged (docs/research/SCHUEBLER.md, data/sources/schuebler/); the owner
 and 650, then 646-648; organ registration by a listening page first. **Later idea, not now:** a "cantata version" beside 645,
 from verits99's CC0 file of cantata 140/4 (data/sources/schuebler/pdmx/457396.mxl; it matches the organ piece within about 1%).
 
-## Code audit, Phase 2 (quick wins done 24 November 2026; the rest not started)
+## Code audit, Phase 2 (quick wins done 24 November 2026; giant-file splits under way 30 November)
 
 Report: docs/audits/CODE-AUDIT-PHASE1.md. Done and live (WTC 3.28-3.33; D1050-D1053): deploy of #496/#498; quick/full test tiers
 and hand-written JSON types (tsc needs no memory flag); the retired features deleted (MANUAL, TWO HANDS, unoffered readings,
@@ -187,8 +187,9 @@ FILM, SYNTH_LAYERS_SOUND, five skins); index.html is a redirect and the counterp
 (`counterpoint.html`, developer only); lamejs and Glenn's film load when used; x.tmp.ts gone; DECISIONS.md split.
 The play page's first download went from 1.67 to 1.41 MB compressed, the whole site's code from 10.6 to about 5.3 MB.
 Also done (WTC 3.34, D1054): `pieces.json` split into stubs plus one chunk of notes per piece (play page first download 1.41 → 0.93 MB compressed).
-Still open, by payoff: split the giant files (stage-bg, sound, chip, BenchApp); frame rate on a real
-phone; rename bench to game; Prettier and ESLint; `public/scans` (3 MB) deleted (D1075; the old app's only);
+Giant files (the owner, 30 Nov: "yes" to sound.ts first, then chip.ts and stage-bg.ts; Prettier and ESLint only on files as
+they are touched; the bench-to-game rename dropped): sound.ts split, move only (D1119; tools/refactor/). Next: chip.ts, then
+stage-bg.ts, then proto-game.ts and BenchApp. Still open: frame rate on a real phone (needs the owner's phone); `public/scans` (3 MB) deleted (D1075; the old app's only);
 `public/sheet` (11 MB) deleted with the SHEET display modes (D1077, WTC 3.41). Owner to do: run `tools/delete-merged-branches.sh` (see docs/audits/MERGED-BRANCHES.md); set GitHub's default
 branch to the dev branch.
 

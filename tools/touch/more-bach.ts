@@ -110,17 +110,17 @@ interface Spec {
   xmlDrop?: string[];
   /**
    * D964: voices moved by octaves (a canon's solution as printed: the Canon a 4's lower entries, the crab canon at the unison).
-   * D1119: and a LilyPond piece's lines at the octave Bach's stop marks give them (an organ line at 16 Fuß an octave down, at 4 Fuß an octave up), its signs and appoggiaturas with it.
+   * D1120: and a LilyPond piece's lines at the octave Bach's stop marks give them (an organ line at 16 Fuß an octave down, at 4 Fuß an octave up), its signs and appoggiaturas with it.
    */
   octaves?: Record<number, number>;
-  /** D1119: the LilyPond read with each \\repeat volta unfolded (both passes played, always: the Schübler hymns' repeated first part, D1111), not once as printed. */
+  /** D1120: the LilyPond read with each \\repeat volta unfolded (both passes played, always: the Schübler hymns' repeated first part, D1111), not once as printed. */
   unfold?: true;
-  /** D1120: a sign written on a tied note's continuation restrikes the note there, the sign on it (tools/wtc/lily.py SIGN_SPLITS_TIE): BWV 645's trills on tied-in notes. */
+  /** D1121: a sign written on a tied note's continuation restrikes the note there, the sign on it (tools/wtc/lily.py SIGN_SPLITS_TIE): BWV 645's trills on tied-in notes. */
   signSplitsTie?: true;
-  /** D1120: each sign kept on the voice the edition writes it in (BWV 645 bar 20: the hymn's appoggiatura on the E♭ the right hand also strikes), not the first voice holding that note. */
+  /** D1121: each sign kept on the voice the edition writes it in (BWV 645 bar 20: the hymn's appoggiatura on the E♭ the right hand also strikes), not the first voice holding that note. */
   ornByVoice?: true;
   /**
-   * D1121: a dal-segno return written out (D1111: always played): the notes (and their signs) with onsets from quarter `from` through quarter `through`
+   * D1122: a dal-segno return written out (D1111: always played): the notes (and their signs) with onsets from quarter `from` through quarter `through`
    * inclusive, each moved by `shift` quarters, appended; the bars they fall in numbered on from the last.
    */
   ret?: { from: number; through: number; shift: number };
@@ -1630,7 +1630,7 @@ const LITTLE_PRELUDES: Spec[] = [
 ];
 
 /**
- * D1109, D1119: THE SCHÜBLER CHORALES, BWV 645-650, a section of their own (SCHÜBLER CHORALES, real names; developer view: the MORE tab), from Mutopia's
+ * D1109, D1120: THE SCHÜBLER CHORALES, BWV 645-650, a section of their own (SCHÜBLER CHORALES, real names; developer view: the MORE tab), from Mutopia's
  * LilyPond files (data/sources/schuebler/SOURCE.md; the plan data/sources/schuebler/import-plan.json; docs/research/SCHUEBLER.md). Each line at the
  * octave Bach's stop marks give it (`octaves`: 16 Fuß an octave down, 4 Fuß an octave up, D1110); the hymn (cantus firmus) the band's, never offered (D1112);
  * the hymn's repeated first part unfolded and the dal-segno return written out, always played (D1111: no REPEAT); the signs as Mutopia has them (to be
@@ -1663,7 +1663,7 @@ const SCHUEBLER: Spec[] = [
     ornFixes: [
       { bar: 8, at: "7/8", pitch: "Eb5", signs: "W" },
       { bar: 29, at: "7/8", pitch: "Eb5", signs: "W" },
-      // D1120: the signs as the 1748 print has them (the NBA IV/1, read bar by bar: docs/research/SCHUEBLER-NBA-ORNAMENTS.md). The game's bars run
+      // D1121: the signs as the 1748 print has them (the NBA IV/1, read bar by bar: docs/research/SCHUEBLER-NBA-ORNAMENTS.md). The game's bars run
       // 0 (the upbeat), 1-20 = the NBA's 1-20, 21-22 the first ending (its 21a, then bar 1 again), 23-41 = the NBA's 2-20, 42 the second ending
       // (its 21b), 43-74 = the NBA's 22-53. Signs only: no note added, moved or removed.
       // The hymn's trill on F in both endings (NBA 21; Mutopia omits it).
@@ -2127,7 +2127,7 @@ export function readPiece(s: Spec): Read {
       ),
     );
     if (!s.lyVoices) voices.sort((a, b) => mean(b) - mean(a));
-    // D1119: the lines at their stops' octave (Spec.octaves), spelled an octave off (the signs moved with them below).
+    // D1120: the lines at their stops' octave (Spec.octaves), spelled an octave off (the signs moved with them below).
     if (s.lyVoices)
       for (const [vi, k] of Object.entries(s.octaves ?? {}))
         voices[Number(vi)] = voices[Number(vi)].map((n) => {
@@ -2137,7 +2137,7 @@ export function readPiece(s: Spec): Read {
           return x;
         });
   }
-  /** D1119: a LilyPond stream's octave move (Spec.octaves, by the voice it belongs to). */
+  /** D1120: a LilyPond stream's octave move (Spec.octaves, by the voice it belongs to). */
   const octaveOf = (v: string) => {
     const i = s.lyVoices?.findIndex((id) => id.split("|").includes(v)) ?? -1;
     return 12 * (i >= 0 ? (s.octaves?.[i] ?? 0) : 0);
@@ -2211,7 +2211,7 @@ export function applyOrnFixes(r: Read, fixes: NonNullable<Spec["ornFixes"]>) {
     const on = from + Math.round((b ? a / b : a) * 4 * TPQ);
     const midi = parsePitch(x.pitch).midi;
     if (!r.voices.some((v, vi) => (x.voice === undefined || vi === x.voice) && v.some((n) => n[0] === on && n[2] === midi))) throw new Error(`orn fix: no ${x.pitch} at ${x.at} of bar ${x.bar}`);
-    // D1120: `voice`: the sign of that voice's note (a unison's other voice keeps its own).
+    // D1121: `voice`: the sign of that voice's note (a unison's other voice keeps its own).
     let o = r.orn.find((m) => m.on === on && m.midi === midi && (x.voice === undefined || m.voice === undefined || m.voice === x.voice));
     if (!o) r.orn.push((o = { on, midi, signs: "", graces: [], ...(x.voice !== undefined ? { voice: x.voice } : {}) }));
     if (x.signs !== undefined) o.signs = x.signs;
@@ -2649,7 +2649,7 @@ export function joinCanon(voices: Note[][], canon?: { delay: number; steps: numb
 }
 
 /**
- * D1121: a dal-segno return written out (Spec.ret): every voice's notes struck from quarter `from` through quarter `through` (inclusive),
+ * D1122: a dal-segno return written out (Spec.ret): every voice's notes struck from quarter `from` through quarter `through` (inclusive),
  * each moved on by `shift` quarters, appended (with their signs and appoggiaturas, and a divisi note's place); the bars they fall in
  * numbered on from the last bar. Returns the notes added.
  */
@@ -2759,7 +2759,7 @@ export function build(s: Spec) {
   const ornaments: [number, number, string, null, string[]?][] = [];
   for (const o of r.orn ?? []) {
     const has = (v: Note[]) => v.some((n) => n[0] === o.on && n[2] === o.midi);
-    // D1120: a sign read with its voice (Spec.ornByVoice) stays on that voice where it still holds the note.
+    // D1121: a sign read with its voice (Spec.ornByVoice) stays on that voice where it still holds the note.
     const vi = o.voice !== undefined && has(f.voices[o.voice]) ? o.voice : f.voices.findIndex(has);
     // D1102: where the piece asks (`bandOrnaments`), a sign on a note the band took stays on it, played by the band (BandVoice.orn).
     if (vi < 0 && s.bandOrnaments && o.signs) {

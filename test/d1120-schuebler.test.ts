@@ -1,8 +1,8 @@
 /**
- * D1109, D1119-D1121: THE SCHÜBLER CHORALES (BWV 645-650), a section of the developer view's MORE tab (SCHÜBLER CHORALES, real names), from Mutopia's
+ * D1109, D1120-D1122: THE SCHÜBLER CHORALES (BWV 645-650), a section of the developer view's MORE tab (SCHÜBLER CHORALES, real names), from Mutopia's
  * LilyPond files (data/sources/schuebler/import-plan.json): each line at its stop's octave (D1110), the hymn the band's (D1112), the hymn's repeated first
  * part unfolded and the dal-segno returns written out, always played (D1111), the signs as the 1748 print has them (the NBA check,
- * docs/research/SCHUEBLER-NBA-ORNAMENTS.md, D1120).
+ * docs/research/SCHUEBLER-NBA-ORNAMENTS.md, D1121).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -27,7 +27,7 @@ function signsOf(id: string): string[] {
   });
 }
 
-test("D1119: SCHÜBLER CHORALES, a section of the MORE tab after LITTLE PRELUDES, real titles; not among the 96", () => {
+test("D1120: SCHÜBLER CHORALES, a section of the MORE tab after LITTLE PRELUDES, real titles; not among the 96", () => {
   const sec = MORE_SECTIONS.find((s) => s.id === ("schuebler" as never))!;
   assert.equal(sec.title, "SCHÜBLER CHORALES");
   assert.deepEqual(sec.ids, ["bwv645"]);
@@ -42,7 +42,7 @@ test("D1119: SCHÜBLER CHORALES, a section of the MORE tab after LITTLE PRELUDES
   assert.equal(MORE_BACH.filter((x) => x.collection === ("schuebler" as never)).length, sec.ids.length);
 });
 
-test("D1119: BWV 645, Wachet auf: three lines (the right hand offered first, the pedal at 16 Fuß, the hymn never offered), the repeat played always, the CC BY-SA credit", () => {
+test("D1120: BWV 645, Wachet auf: three lines (the right hand offered first, the pedal at 16 Fuß, the hymn never offered), the repeat played always, the CC BY-SA credit", () => {
   const f = fugueById("bwv645");
   assert.equal(f.title, "Wachet auf, ruft uns die Stimme, BWV 645");
   assert.equal(f.key, "Eb");
@@ -65,7 +65,7 @@ test("D1119: BWV 645, Wachet auf: three lines (the right hand offered first, the
   assert.equal(MORE_TEMPO["bwv645"].median, 66);
 });
 
-test("D1120: BWV 645's signs as the 1748 print has them (the NBA, docs/research/SCHUEBLER-NBA-ORNAMENTS.md)", () => {
+test("D1121: BWV 645's signs as the 1748 print has them (the NBA, docs/research/SCHUEBLER-NBA-ORNAMENTS.md)", () => {
   // Game bars: 0 the upbeat, 1-20 = NBA 1-20, 21-22 the first ending (NBA 21, then bar 1 again), 23-41 = NBA 2-20, 42 the second ending (NBA 21), 43-74 = NBA 22-53.
   assert.deepEqual(signsOf("bwv645"), [
     "7+2 v0 Eb4 QF4", "8+2 v0 Eb4 QF4", "8+3.5 v0 Eb5 W", "9+1 v0 Bb4 T", "11+1 v0 D4 T", "12+0 v0 G3 QA3", "12+1 v0 A3 T",
@@ -78,7 +78,7 @@ test("D1120: BWV 645's signs as the 1748 print has them (the NBA, docs/research/
   ]);
 });
 
-test("D1120: the reader restrikes a tied note under a sign only where asked (BWV 645); by default a sign on a continuation merges as before", () => {
+test("D1121: the reader restrikes a tied note under a sign only where asked (BWV 645); by default a sign on a continuation merges as before", () => {
   const path = new URL("../data/sources/schuebler/mutopia/BWV645/bwv645.ly", import.meta.url).pathname;
   const count = (ly: ReturnType<typeof readLy>) => ly.notes.filter((n) => n.voice === "upper" && !n.grace).length;
   assert.equal(count(readLy(path, 0, false)), 664);

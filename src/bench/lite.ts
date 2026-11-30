@@ -71,7 +71,7 @@ const SECTION_OF: readonly [Collection, string][] = [
   ["keyboard", "FANTASIAS AND FUGUES"],
   // D1101: the little preludes (developer view only: the MORE tab is behind the unlock), the first the Prelude in G minor, BWV 930.
   ["little", "LITTLE PRELUDES"],
-  // D1109, D1119: the Schübler Chorales, BWV 645-650 (developer view only: the MORE tab is behind the unlock), real names.
+  // D1109, D1120: the Schübler Chorales, BWV 645-650 (developer view only: the MORE tab is behind the unlock), real names.
   ["schuebler", "SCHÜBLER CHORALES"],
   // D757: the Goldberg Variations, BWV 988 (in MORE BACH first, the owner: "If I like it, it'll be promoted").
   ["goldberg", "GOLDBERG VARIATIONS"],
