@@ -19,6 +19,7 @@ const SR = 32000;
     const p = await ctx.newPage();
     p.on('pageerror', (e) => console.error('pageerror', job.name, e.message));
     await p.goto(`http://localhost:${PORT}/bench.html`);
+    // The game's own start-up (its title music, on the piano) can take over the sound if the render waits too long: every note is checked below.
     await p.waitForTimeout(1500);
     const t0 = Date.now();
     const r = await p.evaluate(async ([J, SR]) => {
@@ -46,11 +47,16 @@ const SR = 32000;
       window.AudioContext = Real;
       ch.lag = 0;
       await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[J.voice].map((n) => n[2]), chipM.openingOf(f));
+      snd.setPreset('chamberOrgan');
+      if (snd.preset().id !== 'chamberOrgan') throw new Error('not on the organ: ' + snd.preset().id);
       const proto = protoById('ladder');
       const g = new ProtoGame(f, [J.voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, ornHint: false, scale: false, demo: true }, ch);
       g.wall = () => 0;
       { const st = g.notes.map((n) => n.step), mid = (Math.min(...st) + Math.max(...st)) / 2, rowH = 12, y0 = 200 + mid * rowH; g.rows = { yOf: (s) => y0 - s * rowH, stepAt: (y) => Math.round((y0 - y) / rowH), rowH, xOf: () => 0 }; }
       const first = g.timeAt(from);
+      // Every note checked: an organ stop, never another sound's instrument (the first BWV 582 clips came out on the piano).
+      const odd = new Set();
+      { const o = ch.single.bind(ch); ch.single = (m, at, d, v, p) => { const named = Object.entries(snd.PATCHES).find(([, q]) => q === v.patch)?.[0]; if (!v.patch || (named && !named.startsWith('org'))) odd.add(named ?? 'none'); /* an unnamed patch is an organ rank: a plenum pedal's 16', a merged registration */ return o(m, at, d, v, p); }; }
       let k = 1, done = false;
       const tick = () => {
         if (!done) done = g.step();
@@ -60,6 +66,7 @@ const SR = 32000;
       };
       ac.suspend(dt).then(tick);
       const buf = await ac.startRendering();
+      if (snd.preset().id !== 'chamberOrgan' || odd.size) throw new Error('not on the organ: ' + snd.preset().id + ' ' + [...odd].join(','));
       const L = buf.getChannelData(0), R = buf.getChannelData(1);
       const i0 = Math.round(first * SR), n = Math.min(L.length - i0, Math.round((secsMusic + 3) * SR));
       const st = new Float32Array(2 * n);
