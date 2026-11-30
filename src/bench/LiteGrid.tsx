@@ -4,14 +4,14 @@
  * START HERE; a ✓ on each piece finished; one line saying how many more open the next tier; a small ⚙.
  */
 import { lang, LANGS, pieceName, tr, type Lang } from "../i18n/index.ts";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
 import { extrasLoaded, fugueById, loadExtras } from "../touch/fugue.ts";
 import { PIECE_SOUND } from "../touch/piece-sound.ts";
 import { presetById } from "../touch/sound.ts";
 import { Emblem } from "./FuguePicker.tsx";
 import { keyLabel } from "./emblem.ts";
 import { pieceWord } from "./piece-word.ts";
-import { BEFORE_JUDGING, bestScore, CHORALE_IDS, OWN_TAB_SECTIONS, liteAll, liteExtra, liteLevel, liteTabOf, liteTabs, MORE_SECTIONS, startHere, type LiteTab } from "./lite.ts";
+import { areaOf, BEFORE_JUDGING, bestScore, CHORALE_IDS, moreSectionOf, OWN_TAB_SECTIONS, liteAll, liteExtra, liteLevel, liteTabOf, liteTabs, MORE_SECTIONS, startHere, type LiteTab } from "./lite.ts";
 import { popTitle } from "./PlayPop.tsx";
 import { keyTint } from "../touch/MusicBox.tsx";
 
@@ -28,6 +28,48 @@ export function storeTab(t: LiteTab) {
     /* this visit only */
   }
 }
+/**
+ * The owner, 30 November 2026 (D1132): back from a piece, the MORE BACH and CHORALES lists
+ * open as the player left them: the folders they had opened stay open (kept on the device), the folder holding the
+ * piece just chosen opens, and the list returns to where it was scrolled (this visit), not to the top, all closed.
+ */
+const FOLD_KEY = "tb-lite-folds-v1";
+const SCROLL_KEY = "tb-lite-scroll-v1";
+function readJson<T>(store: () => Storage, key: string, empty: T): T {
+  try {
+    const v = JSON.parse(store().getItem(key) ?? "null");
+    return v && typeof v === "object" ? (v as T) : empty;
+  } catch {
+    return empty;
+  }
+}
+function writeJson(store: () => Storage, key: string, value: unknown) {
+  try {
+    store().setItem(key, JSON.stringify(value));
+  } catch {
+    /* this visit only */
+  }
+}
+const storedFolds = (): string[] => {
+  const v = readJson<unknown>(() => localStorage, FOLD_KEY, []);
+  return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+};
+const storedScroll = (): Record<string, number> => readJson<Record<string, number>>(() => sessionStorage, SCROLL_KEY, {});
+/** The folder a piece of MORE BACH or CHORALES is listed in ("more-<section>", "chorales-<hundred>"), or null. */
+export function foldOf(id: string): string | null {
+  const k = CHORALE_IDS.indexOf(id);
+  if (k >= 0) return `chorales-${Math.floor(k / 100) + 1}`;
+  const s = moreSectionOf(id);
+  return s ? `more-${s.id}` : null;
+}
+/** D1131: every folder to open to show a piece: its area's ("area-organ") and its own. */
+export function foldsOf(id: string): string[] {
+  const f = foldOf(id);
+  const s = moreSectionOf(id);
+  const a = s ? areaOf(s.id) : null;
+  return [...(a ? [`area-${a.id}`] : []), ...(f ? [f] : [])];
+}
+
 export function storedTab(): LiteTab {
   try {
     const v = localStorage.getItem(TAB_KEY);
@@ -105,12 +147,68 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
   const last = current && (liteAll(fuguesOnly).includes(current) || liteExtra(current)) && shown(liteTabOf(current)) ? current : null;
   const [tab, setTab] = useState<LiteTab>(() => (asked && shown(asked) ? asked : last ? liteTabOf(last) : storedTab()));
   const list = useRef<HTMLDivElement>(null);
+  // The owner, 30 Nov 2026: the folders as the player left them, and the chosen piece's folder open.
+  const [folds, setFolds] = useState<ReadonlySet<string>>(() => {
+    const s = new Set(storedFolds());
+    for (const f of current ? foldsOf(current) : []) s.add(f);
+    return s;
+  });
+  const toggle = (id: string) => (e: SyntheticEvent<HTMLDetailsElement>) => {
+    const open = e.currentTarget.open;
+    setFolds((was) => {
+      if (was.has(id) === open) return was;
+      const s = new Set(was);
+      if (open) s.add(id);
+      else s.delete(id);
+      writeJson(() => localStorage, FOLD_KEY, [...s]);
+      return s;
+    });
+  };
+  // D350: a MORE BACH collection folded (the owner: "foldable … to ease up navigation"), its count on the fold.
+  const section = (s: (typeof MORE_SECTIONS)[number]) => (
+    <details key={s.id} className="tb-lite-section tb-lite-fold" aria-label={s.title} open={folds.has(`more-${s.id}`)} onToggle={toggle(`more-${s.id}`)}>
+      <summary className="tb-lite-book" id={`section-${s.id}`}>
+        {tr(s.title)} <span className="tb-lite-fold-n">· {s.ids.length}</span>
+      </summary>
+      <ol className="tb-lite-list">
+        {s.ids.map((id, i) => (
+          <ExtraCard key={id} id={id} n={i + 1} done={won.has(id)} grade={best[id]} score={bestScore(scores, id)} open={open} hear={hear} sound={soundOf?.(id)} />
+        ))}
+      </ol>
+    </details>
+  );
+  // Remember where the list was scrolled, per tab (this visit), and return there once the tab's cards are drawn.
+  const restored = useRef<string | null>(null);
+  const extraTabShown = tab === "MORE" || tab === "CHORALES";
+  const drawn = !extraTabShown || extrasLoaded();
   useLayoutEffect(() => {
-    if (!last) return;
-    const card = document.getElementById(`card-${last}`);
     const box = list.current;
-    if (card && box) box.scrollTop = Math.max(0, card.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 2 + card.clientHeight / 2);
-  }, []);
+    if (!box || !drawn || restored.current === tab) return;
+    restored.current = tab;
+    const at = storedScroll()[tab];
+    if (typeof at === "number" && at > 0) {
+      box.scrollTop = at;
+      return;
+    }
+    // D295: else the list opens on the chosen piece (its card in view), not at the top.
+    if (!last || liteTabOf(last) !== tab) return;
+    const card = document.getElementById(`card-${last}`);
+    if (card) box.scrollTop = Math.max(0, card.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 2 + card.clientHeight / 2);
+  });
+  useEffect(() => {
+    const box = list.current;
+    if (!box) return;
+    let frame = 0;
+    const save = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (restored.current !== tab) return;
+        writeJson(() => sessionStorage, SCROLL_KEY, { ...storedScroll(), [tab]: Math.round(box.scrollTop) });
+      });
+    };
+    box.addEventListener("scroll", save, { passive: true });
+    return () => (cancelAnimationFrame(frame), box.removeEventListener("scroll", save));
+  }, [tab]);
   const pick = (t: LiteTab) => {
     setTab(t);
     try {
@@ -166,19 +264,21 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
         // D340: MORE BACH, in sections; each card as Book I's (the picture, the name, the voices, the level, the sound).
         <>
           {/* D727, D750: THE ART OF FUGUE and THE INVENTIONS AND SINFONIAS have their own tabs. */}
-          {MORE_SECTIONS.filter((s) => !OWN_TAB_SECTIONS.includes(s.id)).map((s) => (
-            // D350: each collection folded (the owner: "foldable … to ease up navigation"), its count on the fold.
-            <details key={s.id} className="tb-lite-section tb-lite-fold" aria-label={s.title}>
-              <summary className="tb-lite-book" id={`section-${s.id}`}>
-                {tr(s.title)} <span className="tb-lite-fold-n">· {s.ids.length}</span>
-              </summary>
-              <ol className="tb-lite-list">
-                {s.ids.map((id, i) => (
-                  <ExtraCard key={id} id={id} n={i + 1} done={won.has(id)} grade={best[id]} score={bestScore(scores, id)} open={open} hear={hear} sound={soundOf?.(id)} />
-                ))}
-              </ol>
-            </details>
-          ))}
+          {MORE_SECTIONS.filter((s) => !OWN_TAB_SECTIONS.includes(s.id) && s.ids.length > 0).map((s) => {
+            // D1131: an area (ORGAN) stands where its first section would, its sub-folders inside it.
+            const a = areaOf(s.id);
+            if (!a) return section(s);
+            const inside = a.sections.map((x) => MORE_SECTIONS.find((m) => m.id === x)).filter((m): m is (typeof MORE_SECTIONS)[number] => !!m && m.ids.length > 0);
+            if (inside[0] !== s) return null;
+            return (
+              <details key={`area-${a.id}`} className="tb-lite-section tb-lite-fold tb-lite-area" aria-label={a.title} open={folds.has(`area-${a.id}`)} onToggle={toggle(`area-${a.id}`)}>
+                <summary className="tb-lite-book" id={`area-${a.id}`}>
+                  {tr(a.title)} <span className="tb-lite-fold-n">· {inside.length}</span>
+                </summary>
+                <div className="tb-lite-area-in">{inside.map(section)}</div>
+              </details>
+            );
+          })}
           <Credits lines={MORE_CREDITS} />
         </>
       )}
@@ -188,7 +288,7 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
           <p className="tb-lite-line tb-lite-chorale-note">{tr("ANY VOICE · THE BAND WAITS FOR YOU AFTER EACH FERMATA")}</p>
           {/* D350: the chorales folded by the hundred (1–100, 101–200, …). */}
           {chunks(CHORALE_IDS, 100).map((ids, k) => (
-            <details key={k} className="tb-lite-section tb-lite-fold" id={`chorales-${k + 1}`}>
+            <details key={k} className="tb-lite-section tb-lite-fold" id={`chorales-${k + 1}`} open={folds.has(`chorales-${k + 1}`)} onToggle={toggle(`chorales-${k + 1}`)}>
               <summary className="tb-lite-book">
                 {fugueById(ids[0]).number}–{fugueById(ids[ids.length - 1]).number}
               </summary>

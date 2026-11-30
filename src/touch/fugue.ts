@@ -77,6 +77,8 @@ export interface TouchFugue {
   key: string;
   bwv: string;
   meter: string;
+  /** D1129: metre changes inside a piece (the St Anne fugue: 4/2, 6/4, 12/8): from each tick on, its metre; the first on 0 is `meter`. */
+  meters?: { on: number; meter: string }[];
   tpq: number;
   length: number;
   barTicks: number;
@@ -301,10 +303,16 @@ export function shortName(f: TouchFugue): string {
  * The beat the music is counted in (D167): a quarter in 4/4, a half in 2/2, a dotted quarter in 6/8,
  * a dotted eighth in 12/16. Its length in ticks and how many there are in a bar.
  */
-export function beatOf(f: TouchFugue): { ticks: number; perBar: number } {
-  const [num, den] = f.meter.split("/").map(Number);
+export function beatOf(f: TouchFugue, tick?: number): { ticks: number; perBar: number } {
+  const [num, den] = meterAt(f, tick).split("/").map(Number);
   const unit = (f.tpq * 4) / den;
   return num % 3 === 0 && num > 3 ? { ticks: unit * 3, perBar: num / 3 } : { ticks: unit, perBar: num };
+}
+
+/** D1129: the metre in force at a tick (a piece's `meters`), the piece's own where none is given or none changes. */
+export function meterAt(f: Pick<TouchFugue, "meter" | "meters">, tick?: number): string {
+  if (tick === undefined || !f.meters?.length) return f.meter;
+  return f.meters.filter((m) => m.on <= tick).at(-1)?.meter ?? f.meter;
 }
 
 /** D188: fugues only for now; a prelude asked for gives its fugue. */
@@ -351,7 +359,14 @@ export function inBar(f: TouchFugue, tick: number): number {
  * before `from`; given the tempo (ticks a second), D338's count by time (countInBeats).
  */
 export function countInStart(f: TouchFugue, from: number, tps?: number): number {
-  const { ticks, perBar } = beatOf(f);
+  // D1129: the beat of the metre in force where play starts (a later section of a piece that changes metre).
+  const { ticks, perBar } = beatOf(f, from);
+  if (f.meters?.length && from > 0) {
+    const m = f.meters.filter((x) => x.on <= from).at(-1);
+    const base = m ? Math.max(m.on, f.bars[0]?.on ?? 0) : f.bars[0]?.on ?? 0;
+    const onGrid = base + Math.floor((from - base) / ticks) * ticks;
+    return onGrid - (tps ? countInBeats(f, tps, from) : perBar * Math.ceil(4 / perBar)) * ticks;
+  }
   const first = f.bars[0]?.on ?? 0;
   const onGrid = first + Math.floor((from - first) / ticks) * ticks;
   return onGrid - (tps ? countInBeats(f, tps) : perBar * Math.ceil(4 / perBar)) * ticks;
@@ -369,8 +384,8 @@ export const COUNT_IN_MAX_S = 4;
  * than the aim (a quick 3/8 or 2/4) it counts whole bars instead, up to COUNT_IN_MAX_S and never more
  * than the old count (whole bars of at least four beats). `tps`: ticks a second at the start.
  */
-export function countInBeats(f: TouchFugue, tps: number): number {
-  const { ticks, perBar } = beatOf(f);
+export function countInBeats(f: TouchFugue, tps: number, from?: number): number {
+  const { ticks, perBar } = beatOf(f, from);
   const old = perBar * Math.ceil(4 / perBar);
   const beatS = ticks / tps;
   if (!(beatS > 0) || !Number.isFinite(beatS)) return old;

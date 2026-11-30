@@ -68,7 +68,7 @@ test("D1115: each prelude links to its plain hymn in CHORALES, and every chorale
   }
 });
 
-test("D1129: each Christmas prelude on PIPE ORGAN in its own line-up, one colour per line: the hymn of 604 and 605 on the Trompete, 610's on the Principal, over the flutes", async () => {
+test("D1135: each Christmas prelude on PIPE ORGAN in its own line-up, one colour per line: the hymn of 604 and 605 on the Trompete, 610's on the Principal, over the flutes", async () => {
   const { presetById, PATCHES } = await import("../src/touch/sound.ts");
   const pr = presetById("chamberOrgan");
   const ids = (id: string) => pr.pieces![id]![4]!.map(([p]) => p);
@@ -83,7 +83,7 @@ test("D1129: each Christmas prelude on PIPE ORGAN in its own line-up, one colour
   for (const id of IDS) for (const p of ids(id)) assert.ok(PATCHES[p], `${id}: ${p}`);
 });
 
-test("D1129: the player's starting piston sounds the player's line's colour (I the flutes, II the principals); elsewhere as before", async () => {
+test("D1135: the player's starting piston sounds the player's line's colour (I the flutes, II the principals); elsewhere as before", async () => {
   const { PATCHES } = await import("../src/touch/sound.ts");
   const { startPiston } = await import("../src/touch/RegistrationStops.tsx");
   const { defaultPistons, HOME_PISTON } = await import("../src/touch/registration.ts");
