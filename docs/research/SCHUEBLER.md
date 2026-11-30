@@ -165,8 +165,8 @@ tenor of 645. No words or tags drawn in play (the owner's rule); this belongs on
   safer to choose one octave per line and leave doubling to the instrument's own sound.
 - **Repeats (D1078):** the owner ruled "no repeats in play" with a REPEAT button, for the suites. Here the repeat is the
   hymn's form, not a dance's binary repeat; I recommend playing it always (question 2). The dal-segno return is not optional.
-- **Ornaments from the print:** Mutopia has signs only in 645 (rich), 648 and 650 (few). 646, 647 and 649 have none in the
-  files; the original print should be read for them before a build.
+- **Ornaments from the print:** Mutopia has signs only in 645 (rich), 648 and 650 (few). 646, 647 and 649 have none, and
+  the NBA confirms they have none (section 9).
 - **The bass audible:** the pedal at 16′ (645's print asks for it); the usual bass-phone check (D1046).
 - **Sound:** organ pieces, and the owner found the old organ trio "horrible" (D437); the cantata instruments (STRING CONSORT,
   BAROQUE BAND, a violin) are the natural alternative. A listening page first.
@@ -218,9 +218,12 @@ own markings; plus, for Bach's handwritten additions, Bach Digital and the Oxfor
 Note on loudness: "Dextra forte" in 648 is a stop choice (a louder colour for the hymn), fixed for the whole piece; it is not a
 loudness that follows the score, so it does not conflict with the owner's rule (the colour is set once, as an organist does).
 
-The NBA also prints ornament signs (e.g. 650 bar 4 a trill in the right hand) and the 646 manual/pedal layout; the
-ornament check of 646, 647 and 649 against it is the next step (it can be done from this scan; the 1748 print remains the
-first authority).
+**Ornament check (30 November, read in the NBA scan, every bar):** **646, 647 and 649 carry no ornament signs in the NBA
+either.** So Mutopia's files are complete on this point and nothing needs adding; "ornaments from the print" means none
+for these three. (The NBA's only extras there are dotted slurs, which mark an editor's suggestion, not Bach's.) The NBA also
+**writes 649's return out in full** (59 bars, ending on a fermata), which confirms that the dal-segno return is part of the
+piece and how long it runs. 645, 648 and 650 keep the signs Mutopia has; a bar-by-bar check of those three against the NBA
+is left for the build.
 
 General practice of historically informed organists (my summary of common knowledge, **not checked recording by
 recording**): "à 2 Clav. e Pedale" means each hand on its own keyboard, so each line has its own colour; the hymn usually
