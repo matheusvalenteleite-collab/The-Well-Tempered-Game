@@ -382,7 +382,7 @@ function moreBachSounds(): Record<string, string> {
     ...Object.fromEntries(["02", "06", "08", "10", "11", "13", "15", "16", "19", "20", "24", "26"].map((n) => [`bwv232-${n}`, "orchestraOrgan"])),
     // D1096: Kyrie I, the first big chorus (13 lines, seated by family on every sound: seats/more-bach.ts): the same provisional sound (D1092); the one doubling (flute I) silent.
     "bwv232-01": "orchestraOrgan",
-    // D1098: the remaining choruses (the Mass complete): the same provisional sound (D1092), the doublings silent; seated by family on every sound (seats/more-bach.ts).
+    // D1100: the remaining choruses (the Mass complete): the same provisional sound (D1092), the doublings silent; seated by family on every sound (seats/more-bach.ts).
     ...Object.fromEntries(["04", "05", "09", "12", "14", "17", "18", "21", "22", "22b", "23"].map((n) => [`bwv232-${n}`, "orchestraOrgan"])),
     "bwv54-3": "super16",
   });

@@ -25,7 +25,7 @@ export function familyOfName(name: string): Family | null {
   if (/^(soprano|alto|tenore|basso)\b/.test(n)) return "voice";
   if (/^(flauto|oboe|fagotto)\b/.test(n)) return "wood";
   if (/^(tromba|corno|timpani)\b/.test(n)) return "brass";
-  // D1098: Qui tollis's one bass line, the cello with the continuo (the continuo's notes all the cello's): the bass, the continuo's seat and colour.
+  // D1100: Qui tollis's one bass line, the cello with the continuo (the continuo's notes all the cello's): the bass, the continuo's seat and colour.
   if (/^violoncello e continuo\b/.test(n)) return "continuo";
   if (/^(violino|viola|violoncello)\b/.test(n)) return "strings";
   if (/^continuo\b/.test(n)) return "continuo";
@@ -75,7 +75,7 @@ export function shadesOf(family: "wood" | "strings" | "brass", n: number): strin
 }
 
 /**
- * D1098: the second choir of a double-choir chorus (the Osanna: eight sung lines, SATB and SATB) in the first choir's colours, darker: the
+ * D1100: the second choir of a double-choir chorus (the Osanna: eight sung lines, SATB and SATB) in the first choir's colours, darker: the
  * same hue for the same part of each choir (the two sopranos blue, the two altos orange…), the second choir's the deeper shade. Eight
  * sung lines is the sign (no other big chorus has more than six); Kyrie I (five) and the rest are as D1096 made them.
  */
@@ -107,7 +107,7 @@ export function familyInks(families: readonly Family[]): string[] {
 /** The instrument a line plays, for the legend's groups: its name without the number ("Oboe d'amore II" → oboe d'amore). */
 const STEMS: readonly [RegExp, { stem: string; one: string; many: string }][] = [
   [/^flauto/i, { stem: "flute", one: "FLUTE", many: "FLUTES" }],
-  // D1098: the Mass's oboes are plain ones in the movements of its trumpets and timpani, oboes d'amore in the others (Kyrie I).
+  // D1100: the Mass's oboes are plain ones in the movements of its trumpets and timpani, oboes d'amore in the others (Kyrie I).
   [/^oboe d'amore/i, { stem: "oboe d'amore", one: "OBOE D'AMORE", many: "OBOES D'AMORE" }],
   [/^oboe/i, { stem: "oboe", one: "OBOE", many: "OBOES" }],
   [/^fagotto/i, { stem: "bassoon", one: "BASSOON", many: "BASSOONS" }],
@@ -127,7 +127,7 @@ export interface LegendGroup {
   ink: string;
   /** An instrument group (its words are `label`), not a voice or the continuo named one by one. */
   group: boolean;
-  /** D1098: a choir named as one (the Osanna's CHOIR I, CHOIR II): its singers' colours, each one a swatch. */
+  /** D1100: a choir named as one (the Osanna's CHOIR I, CHOIR II): its singers' colours, each one a swatch. */
   swatches?: string[];
 }
 
@@ -154,10 +154,10 @@ export function legendGroups(names: readonly string[], families: readonly Family
     const s = STEMS.find(([, x]) => x.stem === k)?.[1];
     return s && g.voices.length > 1 ? { ...g, label: `${s.many} ${g.voices.length}` } : g;
   });
-  // D1098: a double choir (eight sung lines: the Osanna): the eight singers by name would take a third row at 667 px, so the singers other than
+  // D1100: a double choir (eight sung lines: the Osanna): the eight singers by name would take a third row at 667 px, so the singers other than
   // the player's are named by choir, CHOIR I and CHOIR II (the first and the second four sung lines), each with its singers' colours.
   const sungAll = families.flatMap((f, v) => (f === "voice" ? [v] : []));
-  // D1098: six or seven sung lines (the Sanctus, the Pleni sunt coeli: two sopranos, two altos), the voices of one kind named together ("SOPRANOS 2") with their colours; a kind of one is named by itself.
+  // D1100: six or seven sung lines (the Sanctus, the Pleni sunt coeli: two sopranos, two altos), the voices of one kind named together ("SOPRANOS 2") with their colours; a kind of one is named by itself.
   if (sungAll.length === 6 || sungAll.length === 7) {
     const kinds: [RegExp, string][] = [[/^soprano/i, "SOPRANOS"], [/^alto/i, "ALTOS"], [/^tenore/i, "TENORS"], [/^basso/i, "BASSES"]];
     const out2: LegendGroup[] = [];

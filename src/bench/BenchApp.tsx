@@ -2329,7 +2329,7 @@ export function VoiceLegend({ names, played, ink, alone = false, families }: { n
             <span key={g.voices[0]} className="tb-legend-other" style={{ color: g.ink, opacity: 0.6 }}>
               {g.swatches ? null : "■ "}
               {g.swatches ? <span style={{ color: "#ecead9" }}>{g.label}</span> : g.group ? g.label : voiceName(names[g.voices[0]])}
-              {/* D1098: a choir named as one (the Osanna's): its singers' colours after it. */}
+              {/* D1100: a choir named as one (the Osanna's): its singers' colours after it. */}
               {g.swatches?.map((c, k) => (
                 <span key={k} style={{ color: c }}> ■</span>
               ))}

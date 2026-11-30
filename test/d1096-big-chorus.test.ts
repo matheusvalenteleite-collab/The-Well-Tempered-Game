@@ -27,7 +27,7 @@ import { FAMILY_SEATS, familyPatches } from "../tools/touch/octaves/family-seats
 await loadExtras();
 const DIR = new URL("../data/sources/mass-b-minor/pdmx/", import.meta.url).pathname;
 const ID = "bwv232-01";
-/** D1098: the Mass's other big choruses, in the data's order (test/d1097-mass-choruses.test.ts). */
+/** D1100: the Mass's other big choruses, in the data's order (test/d1097-mass-choruses.test.ts). */
 const MASS_CHORUSES = ["bwv232-04", "bwv232-05", "bwv232-09", "bwv232-12", "bwv232-14", "bwv232-17", "bwv232-18", "bwv232-21", "bwv232-22", "bwv232-22b", "bwv232-23"];
 const f = () => fugueById(ID);
 const spec = () => SPECS.find((s) => s.id === ID)!;
@@ -163,7 +163,7 @@ test("D1096: the families are read from the lines' names and stored for ten line
   assert.deepEqual(spec().voiceNames.map((n) => familyOfName(n)), FAMILIES);
   // No other piece in MORE BACH (the Mass's nine-line Gratias and Dona included) has families; none has ten lines or more.
   const withFamilies = MORE_BACH.filter((p) => p.families).map((p) => p.id);
-  // D1098: and the ten-to-twenty-line choruses that followed it (the Mass's: Gloria, Et in terra pax, Qui tollis, Cum Sancto, Patrem, Crucifixus, Et resurrexit, Et expecto, Sanctus, Pleni sunt coeli, Osanna).
+  // D1100: and the ten-to-twenty-line choruses that followed it (the Mass's: Gloria, Et in terra pax, Qui tollis, Cum Sancto, Patrem, Crucifixus, Et resurrexit, Et expecto, Sanctus, Pleni sunt coeli, Osanna).
   assert.deepEqual(withFamilies, [ID, ...MASS_CHORUSES]);
   // The only other pieces of ten lines or more are the harpsichord concertos for three and four harpsichords (concertos.ts: their own data, untouched, no families).
   assert.deepEqual(MORE_BACH.filter((p) => p.voices.length >= BIG_CHORUS && p.id !== ID && !MASS_CHORUSES.includes(p.id)).map((p) => p.id.replace(/-\d$/, "")).filter((v, i, a) => a.indexOf(v) === i), ["bwv1060", "bwv1061", "bwv1062", "bwv1063", "bwv1064", "bwv1065"]);

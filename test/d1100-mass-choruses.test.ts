@@ -1,5 +1,5 @@
 /**
- * D1098: THE MASS IN B MINOR COMPLETE: the eleven remaining choruses (Gloria, Et in terra pax, Qui tollis, Cum Sancto, Patrem, Crucifixus,
+ * D1100: THE MASS IN B MINOR COMPLETE: the eleven remaining choruses (Gloria, Et in terra pax, Qui tollis, Cum Sancto, Patrem, Crucifixus,
  * Et resurrexit, Et expecto, Sanctus and Pleni sunt coeli, Osanna), each a big chorus (D1096: families, legend, seats). Per piece: its
  * shape, its lines in the file's score order, every note of them read, the exact copies proved identical and left out, the doublings proved
  * 90% or more another line's; the lines offered; the families; the Osanna's written-out repeat (no. 25) identical to no. 23; the two
@@ -67,7 +67,7 @@ for (const m of M_) {
   const f = () => fugueById(m.id);
   const spec = () => SPECS.find((x) => x.id === m.id)!;
 
-  test(`D1098: ${m.id}: shape (${m.meter}, ${m.bars} bars from ${m.first}), the lines in the file's score order, every note of them read, the next movement follows`, () => {
+  test(`D1100: ${m.id}: shape (${m.meter}, ${m.bars} bars from ${m.first}), the lines in the file's score order, every note of them read, the next movement follows`, () => {
     const { s, cut } = cutOf(m);
     assert.equal(f().collection, "mass");
     assert.equal(f().meter, m.meter);
@@ -92,7 +92,7 @@ for (const m of M_) {
     assert.equal(f().entries.length, m.entries === "none" ? 0 : m.entries);
   });
 
-  test(`D1098: ${m.id}: the exact copies are identical to their kept part, left out; the doublings share 90% or more of their line's notes; no two kept lines are 90% each other's`, () => {
+  test(`D1100: ${m.id}: the exact copies are identical to their kept part, left out; the doublings share 90% or more of their line's notes; no two kept lines are 90% each other's`, () => {
     const { cut } = cutOf(m);
     const key = (p: number) => cut(p).map((n) => [n[0], n[1], n[2]]);
     for (const [c, of] of m.copies) assert.deepEqual(key(c), key(of), `part ${c} is part ${of}`);
@@ -118,7 +118,7 @@ for (const m of M_) {
       }
   });
 
-  test(`D1098: ${m.id}: families, words on the singers only, the tempo (reference ${m.ref}, NORMAL ${m.normal})`, () => {
+  test(`D1100: ${m.id}: families, words on the singers only, the tempo (reference ${m.ref}, NORMAL ${m.normal})`, () => {
     assert.deepEqual(f().families, familiesOf(f().voiceNames));
     f().voiceNames.forEach((n, v) => {
       const sung = familyOfName(n) === "voice";
@@ -130,7 +130,7 @@ for (const m of M_) {
   });
 }
 
-test("D1098: Gloria and Et in terra pax: one stretch of the file (measures 271-446, bars 1-176 of the print) in two pieces, cut where the 3/8 gives way to 4/4; Et in terra pax's bars are numbered as the print numbers them", () => {
+test("D1100: Gloria and Et in terra pax: one stretch of the file (measures 271-446, bars 1-176 of the print) in two pieces, cut where the 3/8 gives way to 4/4; Et in terra pax's bars are numbered as the print numbers them", () => {
   const s = score("4266076.mxl");
   assert.equal(s.measures[270].time, "3/8");
   assert.equal(s.measures[370].time, "4/4");
@@ -149,7 +149,7 @@ test("D1098: Gloria and Et in terra pax: one stretch of the file (measures 271-4
   }
 });
 
-test("D1098: Sanctus (bars 1-47, 4/4) and Pleni sunt coeli (bars 48-168, 3/8, numbered from 48): one stretch of the file's Part 3, two pieces for the change of metre at bar 48", () => {
+test("D1100: Sanctus (bars 1-47, 4/4) and Pleni sunt coeli (bars 48-168, 3/8, numbered from 48): one stretch of the file's Part 3, two pieces for the change of metre at bar 48", () => {
   const s = score("4745926.mxl");
   assert.equal(s.measures[0].time, "4/4");
   assert.equal(s.measures[47].n, "48");
@@ -161,7 +161,7 @@ test("D1098: Sanctus (bars 1-47, 4/4) and Pleni sunt coeli (bars 48-168, 3/8, nu
   assert.equal(fugueById("bwv232-22b").meter, "3/8");
 });
 
-test("D1098: Et expecto: bar 1 is the Adagio's last chord, the Vivace e Allegro begins at bar 2 (2/2, the Confiteor's signature); the tempo map", () => {
+test("D1100: Et expecto: bar 1 is the Adagio's last chord, the Vivace e Allegro begins at bar 2 (2/2, the Confiteor's signature); the tempo map", () => {
   const s = score("4522056.mxl");
   assert.equal(s.measures[731].n, "1");
   assert.equal(s.measures[732].words?.[0].startsWith("Vivace e Allegro"), true);
@@ -171,7 +171,7 @@ test("D1098: Et expecto: bar 1 is the Adagio's last chord, the Vivace e Allegro 
   assert.ok(m.entries.every((e) => e.source === "edition"));
 });
 
-test("D1098: the Osanna written out again (no. 25, file measures 208-356) is the first (no. 23, measures 1-149) to the note, the word and the bar: counted once, no piece made (D1089)", () => {
+test("D1100: the Osanna written out again (no. 25, file measures 208-356) is the first (no. 23, measures 1-149) to the note, the word and the bar: counted once, no piece made (D1089)", () => {
   const s = score("4822207.mxl");
   const a1 = s.measures[0].on, z1 = s.measures[149].on, a2 = s.measures[207].on, z2 = s.measures[356].on;
   assert.equal(z1 - a1, z2 - a2);
@@ -198,7 +198,7 @@ test("D1098: the Osanna written out again (no. 25, file measures 208-356) is the
   assert.ok(!SPECS.some((x) => x.collection === "mass" && x.number === 25));
 });
 
-test("D1098: the Osanna's colours: the second choir in the first choir's colours, darker; the legend (YOU chip and the groups) names the instruments by group and the singers one by one", () => {
+test("D1100: the Osanna's colours: the second choir in the first choir's colours, darker; the legend (YOU chip and the groups) names the instruments by group and the singers one by one", () => {
   const f = fugueById("bwv232-23");
   const inks = familyInks(f.families!);
   for (let k = 0; k < 4; k++) {
@@ -223,7 +223,7 @@ test("D1098: the Osanna's colours: the second choir in the first choir's colours
   assert.equal(bigLegend(five.voiceNames, five.families, familyInks(five.families!), () => true)!.filter((x) => x.family === "voice").length, 5, "five singers: by name as D1096");
 });
 
-test("D1098: Qui tollis's bass is one line named for the cello and the continuo (the continuo's 70 notes all the cello's): the continuo family; a dull line, not offered; the continuo part its doubling", () => {
+test("D1100: Qui tollis's bass is one line named for the cello and the continuo (the continuo's 70 notes all the cello's): the continuo family; a dull line, not offered; the continuo part its doubling", () => {
   assert.equal(familyOfName("Violoncello e Continuo"), "continuo");
   assert.equal(familyOfName("Violoncello"), "strings");
   const f = fugueById("bwv232-09");
@@ -236,7 +236,7 @@ test("D1098: Qui tollis's bass is one line named for the cello and the continuo 
   assert.ok(cut(38).every((n) => cello.has(`${n[0]}:${n[2]}`)));
 });
 
-test("D1098: the Mass is complete: every movement but the repeat is a piece (the Sanctus in two), all in the section's order", () => {
+test("D1100: the Mass is complete: every movement but the repeat is a piece (the Sanctus in two), all in the section's order", () => {
   const ids = SPECS.filter((s) => s.collection === "mass").map((s) => s.id);
   const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27];
   assert.deepEqual(ids, nums.flatMap((n) => [`bwv232-${String(n).padStart(2, "0")}`, ...(n === 22 ? ["bwv232-22b"] : [])]));

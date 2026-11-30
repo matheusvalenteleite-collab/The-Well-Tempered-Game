@@ -66,7 +66,7 @@ interface Spec {
    */
   xmlPrint?: true;
   xmlPickup?: true;
-  /** D1098: the print's number of the bar before the first (with `xmlByIndex`): the bars numbered from this + 1 (Et in terra pax from 101, the Pleni sunt coeli from 48), where the movement is part of a larger one. Unset: from 1. */
+  /** D1100: the print's number of the bar before the first (with `xmlByIndex`): the bars numbered from this + 1 (Et in terra pax from 101, the Pleni sunt coeli from 48), where the movement is part of a larger one. Unset: from 1. */
   xmlBarBase?: number;
   /**
    * D1085: the print's ornament signs from the Mutopia Project's public-domain LilyPond (data/sources/bach-suites-ornaments/): a sign is put on the
@@ -1393,13 +1393,13 @@ interface MassMovement {
   key: string;
   file: "4266076.mxl" | "4522056.mxl" | "4745926.mxl" | "4822207.mxl";
   range: [number, number];
-  /** D1098: the id's letter where a movement is two pieces ("b": bwv232-22b, the Pleni sunt coeli). */
+  /** D1100: the id's letter where a movement is two pieces ("b": bwv232-22b, the Pleni sunt coeli). */
   idSuffix?: string;
-  /** D1098: the print's number of the bar before the first (the movement is the tail of a larger one: Et in terra pax 100, the Pleni 47). */
+  /** D1100: the print's number of the bar before the first (the movement is the tail of a larger one: Et in terra pax 100, the Pleni 47). */
   barBase?: number;
-  /** D1098: a part's layers where they are not "staff 1, voice 1" alone (a note of another voice written in the same staff: Cum Sancto's Tromba I). */
+  /** D1100: a part's layers where they are not "staff 1, voice 1" alone (a note of another voice written in the same staff: Cum Sancto's Tromba I). */
   layers?: Record<number, string>;
-  /** D1098: the fugue's subject and answer by hand (Spec.theme), where the finder misses it. */
+  /** D1100: the fugue's subject and answer by hand (Spec.theme), where the finder misses it. */
   theme?: Spec["theme"];
   /** The first measure holds an upbeat alone (the print's bar 0). */
   pickup?: true;
@@ -1460,7 +1460,7 @@ const MASS_MOVEMENTS: MassMovement[] = [
 const MASS_D1094: Spec[] = MASS_MOVEMENTS.map(massMovement);
 
 /**
- * D1098, THE REMAINING CHORUSES (the Mass complete): Gloria (4), Et in terra pax (5), Qui tollis (9), Cum Sancto (12), Patrem (14), Crucifixus (17),
+ * D1100, THE REMAINING CHORUSES (the Mass complete): Gloria (4), Et in terra pax (5), Qui tollis (9), Cum Sancto (12), Patrem (14), Crucifixus (17),
  * Et resurrexit (18), Et expecto (21), Sanctus and Pleni sunt coeli (22, two pieces), Osanna (23): ten to twenty lines each, so each has the
  * big-chorus design of D1096 (families, colours, legend, seats, the phone's order). Cut from kuwitt's files by measure as the others (the part
  * numbers are the file's, in score order, the continuo last); a part that is the same notes as an exact copy of another is read once, a part
