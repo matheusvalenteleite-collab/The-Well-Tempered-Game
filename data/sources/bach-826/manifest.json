@@ -1,0 +1,902 @@
+{
+ "suite": "Partita No. 2 in C minor",
+ "bwv": 826,
+ "generated": "2026-11-30",
+ "generator": "tools/suites/sources_pass.py",
+ "notes_source": {
+  "kind": "verits99",
+  "id": "787496"
+ },
+ "files": [
+  {
+   "file": "pdmx/787496.mxl",
+   "sha256": "4f5b68f0721c4a1e",
+   "metadata": "pdmx/787496.metadata.json",
+   "role": "notes (D1148 (1))",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "id": 787496,
+   "title": "BWV 826: Partita II (A = 415 Hz)",
+   "user": "verits99",
+   "user_id": 13172,
+   "url": "https://musescore.com/user/13172/scores/787496",
+   "updated": "2019-12-03",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "mutopia/21hub.ly, 22hub.ly",
+   "role": "signs",
+   "licence": "Public Domain",
+   "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=602",
+   "source_named_by_mutopia": "Bach-Gesellschaft",
+   "last_updated_on_mutopia": "2006/Aug/21",
+   "mutopia_id": "Mutopia-2006/08/21-602",
+   "download_sha256": "17b45df84a7459f4"
+  },
+  {
+   "file": "pdmx-signs/6296123.mxl",
+   "sha256": "01cddac410a6c538",
+   "metadata": "pdmx-signs/6296123.metadata.json",
+   "role": "signs (whole suite)",
+   "licence": "cc-zero (PDMX record; license_conflict=True)",
+   "ornament_tags_in_file": {
+    "trill-mark": 1,
+    "wavy-line": 2,
+    "inverted-mordent": 20,
+    "mordent": 4
+   },
+   "id": 6296123,
+   "title": "Bach - 6 Partitas - 2",
+   "user": "markpearse",
+   "user_id": 788211,
+   "url": "https://musescore.com/user/788211/scores/6296123",
+   "updated": "2020-08-20",
+   "musescore_is_public_domain_flag": true
+  }
+ ],
+ "da_capo_in_print_not_written_out_in_file": [],
+ "harpsichord_sound_twin": {
+  "id": "1188126",
+  "title": "BWV 826: Partita II (A = 415 Hz) - Harpsichord sound",
+  "measures": 560,
+  "measures_in_main": 560,
+  "bars_with_identical_notes": 560
+ },
+ "da_capo_note": "print directs per the standard lists (not verified against the print); 'written_da_capo_of' marks a copy the file writes out",
+ "variants": [],
+ "movements": [
+  {
+   "name": "Sinfonia",
+   "file_measures": [
+    0,
+    91
+   ],
+   "file_measure_count": 91,
+   "metres_in_file": [
+    {
+     "file_measure": 0,
+     "metre": "4/4"
+    },
+    {
+     "file_measure": 29,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 91,
+   "halves": [],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      0,
+      91
+     ],
+     "print_bars": [
+      1,
+      91
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 1166,
+    "2:5": 716
+   },
+   "notes_counted": 2032,
+   "fit": {
+    "chords_pct": 3,
+    "busiest_hand": 6.0,
+    "bass_per_beat": 2.26,
+    "fit_guess": "C"
+   },
+   "halves_found": false,
+   "expects_halves": false,
+   "bars_not_in_a_written_out_repeat": 91,
+   "structure_search": "strict",
+   "halves_status": "free movement (no halves expected)",
+   "tempo_candidates": [
+    {
+     "kind": "metronome",
+     "file_measure": 7,
+     "print_bar": 8,
+     "pass": 1,
+     "marks": [
+      "quarter=60",
+      "sound=60"
+     ]
+    },
+    {
+     "kind": "metre",
+     "file_measure": 29,
+     "print_bar": 30,
+     "pass": 1,
+     "from": "4/4",
+     "to": "3/4"
+    },
+    {
+     "kind": "word",
+     "file_measure": 29,
+     "print_bar": 30,
+     "pass": 1,
+     "text": "Allegro"
+    },
+    {
+     "kind": "metronome",
+     "file_measure": 29,
+     "print_bar": 30,
+     "pass": 1,
+     "marks": [
+      "sound=132"
+     ]
+    }
+   ],
+   "sources": {
+    "mutopia-602": {
+     "source": "mutopia-602",
+     "role": "signs",
+     "licence": "Public Domain",
+     "bars_in_source": 91,
+     "movement_measures_in_verits99": 91,
+     "bars_unmatched": 0,
+     "notes_in_source": 1933,
+     "notes_agreeing": 142,
+     "agree_pct": 7.3,
+     "agree_pitchclass_pct": 97.7,
+     "bars_matching_but_an_octave_off": 75,
+     "bars_differing_not_explained_by_a_sign": [
+      1,
+      5,
+      21,
+      25,
+      28,
+      41,
+      52,
+      59,
+      68,
+      70,
+      82,
+      84
+     ],
+     "bars_differing_in_a_sign_bar": [
+      23,
+      29,
+      77,
+      90
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 4,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 4
+     },
+     "signs_by_status": {
+      "written-out-in-x": 4
+     },
+     "signs_raw_rows": 4,
+     "mutopia_bars_in_file": 91,
+     "tempo_words_in_ly": [],
+     "ly_file": "21hub.ly",
+     "ly_warnings": []
+    },
+    "markpearse-6296123": {
+     "source": "markpearse-6296123",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 91,
+     "movement_measures_in_verits99": 91,
+     "bars_unmatched": 0,
+     "notes_in_source": 1933,
+     "notes_agreeing": 1894,
+     "agree_pct": 98.0,
+     "agree_pitchclass_pct": 98.0,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      1,
+      3,
+      41,
+      52,
+      59,
+      62,
+      75,
+      84
+     ],
+     "bars_differing_in_a_sign_bar": [
+      5,
+      23,
+      29,
+      77,
+      90
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 6,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "trill": 1,
+      "wavy-line": 2,
+      "prall": 4
+     },
+     "signs_by_status": {
+      "plain-note-in-x": 1,
+      "written-out-in-x": 5
+     },
+     "signs_raw_rows": 6,
+     "uploader": "markpearse",
+     "score_id": "6296123",
+     "ornament_tags_in_file": {
+      "trill-mark": 1,
+      "wavy-line": 2,
+      "inverted-mordent": 20,
+      "mordent": 4
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Grave. Adagio."
+       ],
+       "print_bar": 1
+      },
+      {
+       "text": [
+        "Andante."
+       ],
+       "print_bar": 8
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Allemande",
+   "file_measures": [
+    91,
+    156
+   ],
+   "file_measure_count": 65,
+   "metres_in_file": [
+    {
+     "file_measure": 91,
+     "metre": "2/2"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 32,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 16,
+     "print_bars": [
+      0,
+      16
+     ],
+     "file_first_pass": [
+      91,
+      108
+     ],
+     "file_second_pass": [
+      108,
+      124
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      16
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      17,
+      32
+     ],
+     "file_first_pass": [
+      124,
+      140
+     ],
+     "file_second_pass": [
+      140,
+      156
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      32
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 914,
+    "2:5": 778
+   },
+   "notes_counted": 1808,
+   "fit": {
+    "chords_pct": 4,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.93,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-602": {
+     "source": "mutopia-602",
+     "role": "signs",
+     "licence": "Public Domain",
+     "bars_in_source": 33,
+     "movement_measures_in_verits99": 65,
+     "bars_unmatched": 0,
+     "notes_in_source": 848,
+     "notes_agreeing": 833,
+     "agree_pct": 98.2,
+     "agree_pitchclass_pct": 98.2,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      3,
+      5,
+      7,
+      11,
+      16,
+      19,
+      20,
+      26
+     ],
+     "bars_differing_in_a_sign_bar": [
+      2,
+      9,
+      10,
+      31
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 5,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 5
+     },
+     "signs_by_status": {
+      "written-out-in-x": 5
+     },
+     "signs_raw_rows": 5,
+     "mutopia_bars_in_file": 33,
+     "tempo_words_in_ly": [],
+     "ly_file": "22hub.ly",
+     "ly_warnings": []
+    },
+    "markpearse-6296123": {
+     "source": "markpearse-6296123",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 34,
+     "movement_measures_in_verits99": 65,
+     "bars_unmatched": 1,
+     "notes_in_source": 847,
+     "notes_agreeing": 832,
+     "agree_pct": 98.2,
+     "agree_pitchclass_pct": 98.2,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      4,
+      5,
+      6,
+      7,
+      16,
+      26
+     ],
+     "bars_differing_in_a_sign_bar": [
+      2,
+      9,
+      10,
+      31
+     ],
+     "bars_not_matched_after_print_bar": [
+      16
+     ],
+     "signs_once_through": 5,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 5
+     },
+     "signs_by_status": {
+      "written-out-in-x": 5
+     },
+     "signs_raw_rows": 5,
+     "uploader": "markpearse",
+     "score_id": "6296123",
+     "ornament_tags_in_file": {
+      "trill-mark": 1,
+      "wavy-line": 2,
+      "inverted-mordent": 20,
+      "mordent": 4
+     }
+    }
+   }
+  },
+  {
+   "name": "Courante",
+   "file_measures": [
+    156,
+    206
+   ],
+   "file_measure_count": 50,
+   "metres_in_file": [
+    {
+     "file_measure": 156,
+     "metre": "3/2"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      0,
+      12
+     ],
+     "file_first_pass": [
+      156,
+      169
+     ],
+     "file_second_pass": [
+      169,
+      181
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      12
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 12,
+     "print_bars": [
+      13,
+      24
+     ],
+     "file_first_pass": [
+      181,
+      193
+     ],
+     "file_second_pass": [
+      193,
+      205
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      24
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    205
+   ],
+   "layers": {
+    "1:1": 634,
+    "1:2": 248,
+    "2:5": 330
+   },
+   "notes_counted": 1368,
+   "fit": {
+    "chords_pct": 11,
+    "busiest_hand": 4.25,
+    "bass_per_beat": 1.33,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "markpearse-6296123": {
+     "source": "markpearse-6296123",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 26,
+     "movement_measures_in_verits99": 50,
+     "bars_unmatched": 1,
+     "notes_in_source": 524,
+     "notes_agreeing": 501,
+     "agree_pct": 95.6,
+     "agree_pitchclass_pct": 95.6,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      2,
+      5,
+      7,
+      8,
+      9,
+      12,
+      24
+     ],
+     "bars_differing_in_a_sign_bar": [
+      4,
+      6,
+      10,
+      11,
+      13,
+      14,
+      16,
+      19,
+      22,
+      23
+     ],
+     "bars_not_matched_after_print_bar": [
+      12
+     ],
+     "signs_once_through": 12,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 9,
+      "mordent": 3
+     },
+     "signs_by_status": {
+      "written-out-in-x": 9,
+      "plain-note-in-x": 3
+     },
+     "signs_raw_rows": 12,
+     "uploader": "markpearse",
+     "score_id": "6296123",
+     "ornament_tags_in_file": {
+      "trill-mark": 1,
+      "wavy-line": 2,
+      "inverted-mordent": 20,
+      "mordent": 4
+     }
+    }
+   }
+  },
+  {
+   "name": "Sarabande",
+   "file_measures": [
+    206,
+    255
+   ],
+   "file_measure_count": 49,
+   "metres_in_file": [
+    {
+     "file_measure": 206,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      206,
+      214
+     ],
+     "file_second_pass": [
+      214,
+      222
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      9,
+      24
+     ],
+     "file_first_pass": [
+      222,
+      238
+     ],
+     "file_second_pass": [
+      238,
+      254
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    254
+   ],
+   "layers": {
+    "1:1": 514,
+    "2:5": 380
+   },
+   "notes_counted": 908,
+   "fit": {
+    "chords_pct": 4,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.49,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "markpearse-6296123": {
+     "source": "markpearse-6296123",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 24,
+     "movement_measures_in_verits99": 49,
+     "bars_unmatched": 0,
+     "notes_in_source": 430,
+     "notes_agreeing": 423,
+     "agree_pct": 98.4,
+     "agree_pitchclass_pct": 98.4,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      3,
+      9,
+      10,
+      11,
+      12,
+      19
+     ],
+     "bars_differing_in_a_sign_bar": [
+      4
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 1,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 1
+     },
+     "signs_by_status": {
+      "written-out-in-x": 1
+     },
+     "signs_raw_rows": 1,
+     "uploader": "markpearse",
+     "score_id": "6296123",
+     "ornament_tags_in_file": {
+      "trill-mark": 1,
+      "wavy-line": 2,
+      "inverted-mordent": 20,
+      "mordent": 4
+     }
+    }
+   }
+  },
+  {
+   "name": "Rondeaux",
+   "file_measures": [
+    255,
+    368
+   ],
+   "file_measure_count": 113,
+   "metres_in_file": [
+    {
+     "file_measure": 255,
+     "metre": "3/8"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 112,
+   "halves": [],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      255,
+      368
+     ],
+     "print_bars": [
+      1,
+      null
+     ]
+    }
+   ],
+   "empty_measures": [
+    367
+   ],
+   "layers": {
+    "1:1": 427,
+    "2:5": 325
+   },
+   "notes_counted": 813,
+   "fit": {
+    "chords_pct": 1,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 1.95,
+    "fit_guess": "A"
+   },
+   "halves_found": false,
+   "expects_halves": false,
+   "bars_not_in_a_written_out_repeat": 112,
+   "structure_search": "strict",
+   "halves_status": "free movement (no halves expected)",
+   "tempo_candidates": [],
+   "sources": {
+    "markpearse-6296123": {
+     "source": "markpearse-6296123",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 112,
+     "movement_measures_in_verits99": 113,
+     "bars_unmatched": 0,
+     "notes_in_source": 781,
+     "notes_agreeing": 776,
+     "agree_pct": 99.4,
+     "agree_pitchclass_pct": 99.4,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      33,
+      81,
+      86,
+      88
+     ],
+     "bars_differing_in_a_sign_bar": [
+      1
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 1,
+     "small_notes_once_through": 1,
+     "signs_by_kind": {
+      "prall": 1
+     },
+     "signs_by_status": {
+      "written-out-in-x": 1,
+      "small-note-not-in-x": 1
+     },
+     "signs_raw_rows": 2,
+     "uploader": "markpearse",
+     "score_id": "6296123",
+     "ornament_tags_in_file": {
+      "trill-mark": 1,
+      "wavy-line": 2,
+      "inverted-mordent": 20,
+      "mordent": 4
+     }
+    }
+   }
+  },
+  {
+   "name": "Capriccio",
+   "file_measures": [
+    368,
+    560
+   ],
+   "file_measure_count": 192,
+   "metres_in_file": [
+    {
+     "file_measure": 368,
+     "metre": "2/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 96,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 48,
+     "print_bars": [
+      1,
+      48
+     ],
+     "file_first_pass": [
+      368,
+      416
+     ],
+     "file_second_pass": [
+      416,
+      464
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 48,
+     "print_bars": [
+      49,
+      96
+     ],
+     "file_first_pass": [
+      464,
+      512
+     ],
+     "file_second_pass": [
+      512,
+      560
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 940,
+    "1:2": 566,
+    "2:5": 892
+   },
+   "notes_counted": 2514,
+   "fit": {
+    "chords_pct": 15,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.42,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": false,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "free movement; written-out repeats found, check",
+   "tempo_candidates": [],
+   "sources": {
+    "markpearse-6296123": {
+     "source": "markpearse-6296123",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 96,
+     "movement_measures_in_verits99": 192,
+     "bars_unmatched": 0,
+     "notes_in_source": 1189,
+     "notes_agreeing": 1186,
+     "agree_pct": 99.7,
+     "agree_pitchclass_pct": 99.7,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      6,
+      18,
+      46,
+      65
+     ],
+     "bars_differing_in_a_sign_bar": [
+      47
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 1,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "mordent": 1
+     },
+     "signs_by_status": {
+      "plain-note-in-x": 1
+     },
+     "signs_raw_rows": 1,
+     "uploader": "markpearse",
+     "score_id": "6296123",
+     "ornament_tags_in_file": {
+      "trill-mark": 1,
+      "wavy-line": 2,
+      "inverted-mordent": 20,
+      "mordent": 4
+     }
+    }
+   }
+  }
+ ]
+}

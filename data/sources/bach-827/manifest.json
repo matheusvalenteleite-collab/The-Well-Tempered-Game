@@ -1,0 +1,1510 @@
+{
+ "suite": "Partita No. 3 in A minor",
+ "bwv": 827,
+ "generated": "2026-11-30",
+ "generator": "tools/suites/sources_pass.py",
+ "notes_source": {
+  "kind": "verits99",
+  "id": "789831"
+ },
+ "files": [
+  {
+   "file": "pdmx/789831.mxl",
+   "sha256": "405ea216f91b96f2",
+   "metadata": "pdmx/789831.metadata.json",
+   "role": "notes (D1148 (1))",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "id": 789831,
+   "title": "BWV 827: Partita III (A = 415 Hz)",
+   "user": "verits99",
+   "user_id": 13172,
+   "url": "https://musescore.com/user/13172/scores/789831",
+   "updated": "2019-12-03",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "pdmx-signs/5581664.mxl",
+   "sha256": "772f3b47ad665f3f",
+   "metadata": "pdmx-signs/5581664.metadata.json",
+   "role": "signs (Fantasia)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "inverted-mordent": 5
+   },
+   "id": 5581664,
+   "title": "J.S. Bach Partita No.3  1. Fantasia, BWV 827",
+   "user": "pental",
+   "user_id": 4887176,
+   "url": "https://musescore.com/user/4887176/scores/5581664",
+   "updated": "2021-04-15",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "pdmx-signs/5583855.mxl",
+   "sha256": "f9622f9430ccd3c4",
+   "metadata": "pdmx-signs/5583855.metadata.json",
+   "role": "signs (Allemande)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "mordent": 5,
+    "inverted-mordent": 9
+   },
+   "id": 5583855,
+   "title": "J.S. Bach Partita No.3   2. Allemande",
+   "user": "pental",
+   "user_id": 4887176,
+   "url": "https://musescore.com/user/4887176/scores/5583855",
+   "updated": "2021-04-15",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "pdmx-signs/5584492.mxl",
+   "sha256": "22b5d738613bcf0a",
+   "metadata": "pdmx-signs/5584492.metadata.json",
+   "role": "signs (Corrente)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "inverted-mordent": 2,
+    "mordent": 6
+   },
+   "id": 5584492,
+   "title": "J.S. Bach Partita No.3   3. Courante",
+   "user": "pental",
+   "user_id": 4887176,
+   "url": "https://musescore.com/user/4887176/scores/5584492",
+   "updated": "2021-04-15",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "pdmx-signs/5585386.mxl",
+   "sha256": "a22bc47080963ef1",
+   "metadata": "pdmx-signs/5585386.metadata.json",
+   "role": "signs (Sarabande)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "mordent": 18
+   },
+   "id": 5585386,
+   "title": "J.S. Bach Partita No.3   4. Sarabande",
+   "user": "pental",
+   "user_id": 4887176,
+   "url": "https://musescore.com/user/4887176/scores/5585386",
+   "updated": "2021-04-15",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "pdmx-signs/5586577.mxl",
+   "sha256": "aec8b17567fd9c8d",
+   "metadata": "pdmx-signs/5586577.metadata.json",
+   "role": "signs (Burlesca)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "inverted-mordent": 11
+   },
+   "id": 5586577,
+   "title": "J.S. Bach Partita No.3   5. Burlesca",
+   "user": "pental",
+   "user_id": 4887176,
+   "url": "https://musescore.com/user/4887176/scores/5586577",
+   "updated": "2021-04-15",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "pdmx-signs/5586917.mxl",
+   "sha256": "3c6b57be92436b4b",
+   "metadata": "pdmx-signs/5586917.metadata.json",
+   "role": "signs (Scherzo)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "mordent": 4
+   },
+   "id": 5586917,
+   "title": "J.S. Bach Partita No.3   6. Scherzo",
+   "user": "pental",
+   "user_id": 4887176,
+   "url": "https://musescore.com/user/4887176/scores/5586917",
+   "updated": "2021-04-15",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "pdmx-signs/5592036.mxl",
+   "sha256": "ea3b35c7a3e0c070",
+   "metadata": "pdmx-signs/5592036.metadata.json",
+   "role": "signs (Gigue)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "inverted-mordent": 2
+   },
+   "id": 5592036,
+   "title": "J.S. Bach Partita No.3   7. Gigue",
+   "user": "pental",
+   "user_id": 4887176,
+   "url": "https://musescore.com/user/4887176/scores/5592036",
+   "updated": "2021-04-15",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "pdmx-signs/6302392.mxl",
+   "sha256": "4db39871e1ec4c5d",
+   "metadata": "pdmx-signs/6302392.metadata.json",
+   "role": "signs (whole suite)",
+   "licence": "cc-zero (PDMX record; license_conflict=True)",
+   "ornament_tags_in_file": {
+    "inverted-mordent": 31,
+    "mordent": 33
+   },
+   "id": 6302392,
+   "title": "Bach, Johann Sebastian, Partita 3 in A minor BWV 827",
+   "user": "pental",
+   "user_id": 4887176,
+   "url": "https://musescore.com/user/4887176/scores/6302392",
+   "updated": "2021-04-30",
+   "musescore_is_public_domain_flag": true
+  }
+ ],
+ "da_capo_in_print_not_written_out_in_file": [],
+ "harpsichord_sound_twin": {
+  "id": "1188141",
+  "title": "BWV 827: Partita III (A = 415 Hz) - Harpsichord sound",
+  "measures": 570,
+  "measures_in_main": 570,
+  "bars_with_identical_notes": 570
+ },
+ "da_capo_note": "print directs per the standard lists (not verified against the print); 'written_da_capo_of' marks a copy the file writes out",
+ "variants": [],
+ "movements": [
+  {
+   "name": "Fantasia",
+   "file_measures": [
+    0,
+    120
+   ],
+   "file_measure_count": 120,
+   "metres_in_file": [
+    {
+     "file_measure": 0,
+     "metre": "3/8"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 120,
+   "halves": [],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      0,
+      120
+     ],
+     "print_bars": [
+      1,
+      120
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 640,
+    "2:5": 480
+   },
+   "notes_counted": 1120,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.61,
+    "fit_guess": "A"
+   },
+   "halves_found": false,
+   "expects_halves": false,
+   "bars_not_in_a_written_out_repeat": 120,
+   "structure_search": "strict",
+   "halves_status": "free movement (no halves expected)",
+   "tempo_candidates": [],
+   "sources": {
+    "pental-seven-files": {
+     "source": "pental-seven-files",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 120,
+     "movement_measures_in_verits99": 120,
+     "bars_unmatched": 0,
+     "notes_in_source": 1062,
+     "notes_agreeing": 1044,
+     "agree_pct": 98.3,
+     "agree_pitchclass_pct": 98.3,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      11,
+      31,
+      44,
+      47,
+      55,
+      70,
+      85,
+      101,
+      102
+     ],
+     "bars_differing_in_a_sign_bar": [
+      52,
+      54,
+      65,
+      78,
+      96
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 5,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 5
+     },
+     "signs_by_status": {
+      "written-out-in-x": 5
+     },
+     "signs_raw_rows": 5,
+     "uploader": "pental",
+     "score_id": "5581664",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 5
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Allegro moderato."
+       ],
+       "print_bar": 1
+      }
+     ]
+    },
+    "pental-whole-6302392": {
+     "source": "pental-whole-6302392",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 121,
+     "movement_measures_in_verits99": 120,
+     "bars_unmatched": 1,
+     "notes_in_source": 1069,
+     "notes_agreeing": 1045,
+     "agree_pct": 97.8,
+     "agree_pitchclass_pct": 97.8,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      11,
+      31,
+      47,
+      55,
+      70,
+      85,
+      101,
+      102
+     ],
+     "bars_differing_in_a_sign_bar": [
+      52,
+      54,
+      65,
+      78,
+      96
+     ],
+     "bars_not_matched_after_print_bar": [
+      120
+     ],
+     "signs_once_through": 6,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 5,
+      "mordent": 1
+     },
+     "signs_by_status": {
+      "written-out-in-x": 5,
+      "bar-not-matched": 1
+     },
+     "signs_raw_rows": 6,
+     "uploader": "pental",
+     "score_id": "6302392",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 31,
+      "mordent": 33
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Moderato"
+       ],
+       "print_bar": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Allemande",
+   "file_measures": [
+    120,
+    153
+   ],
+   "file_measure_count": 33,
+   "metres_in_file": [
+    {
+     "file_measure": 120,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 17,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      120,
+      128
+     ],
+     "file_second_pass": [
+      128,
+      136
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      1
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 8,
+     "print_bars": [
+      9,
+      16
+     ],
+     "file_first_pass": [
+      136,
+      144
+     ],
+     "file_second_pass": [
+      144,
+      152
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      9
+     ]
+    }
+   ],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      152,
+      153
+     ],
+     "print_bars": [
+      17,
+      17
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 620,
+    "1:2": 264,
+    "2:5": 296,
+    "2:6": 136
+   },
+   "notes_counted": 1382,
+   "fit": {
+    "chords_pct": 13,
+    "busiest_hand": 8.5,
+    "bass_per_beat": 2.79,
+    "fit_guess": "C"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 1,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "pental-seven-files": {
+     "source": "pental-seven-files",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 18,
+     "movement_measures_in_verits99": 33,
+     "bars_unmatched": 1,
+     "notes_in_source": 584,
+     "notes_agreeing": 544,
+     "agree_pct": 93.2,
+     "agree_pitchclass_pct": 93.2,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      1,
+      4,
+      11,
+      12,
+      14,
+      15
+     ],
+     "bars_differing_in_a_sign_bar": [
+      1,
+      3,
+      5,
+      6,
+      7,
+      8,
+      10,
+      16
+     ],
+     "bars_not_matched_after_print_bar": [
+      1
+     ],
+     "signs_once_through": 14,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "mordent": 5,
+      "prall": 9
+     },
+     "signs_by_status": {
+      "plain-note-in-x": 4,
+      "written-out-in-x": 10
+     },
+     "signs_raw_rows": 14,
+     "uploader": "pental",
+     "score_id": "5583855",
+     "ornament_tags_in_file": {
+      "mordent": 5,
+      "inverted-mordent": 9
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Andante."
+       ],
+       "print_bar": 1
+      }
+     ]
+    },
+    "pental-whole-6302392": {
+     "source": "pental-whole-6302392",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 18,
+     "movement_measures_in_verits99": 33,
+     "bars_unmatched": 2,
+     "notes_in_source": 580,
+     "notes_agreeing": 537,
+     "agree_pct": 92.6,
+     "agree_pitchclass_pct": 92.6,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      1,
+      2,
+      4,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17
+     ],
+     "bars_differing_in_a_sign_bar": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      10,
+      16
+     ],
+     "bars_not_matched_after_print_bar": [
+      1,
+      17
+     ],
+     "signs_once_through": 15,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 11,
+      "mordent": 4
+     },
+     "signs_by_status": {
+      "written-out-in-x": 12,
+      "plain-note-in-x": 3
+     },
+     "signs_raw_rows": 15,
+     "uploader": "pental",
+     "score_id": "6302392",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 31,
+      "mordent": 33
+     }
+    }
+   }
+  },
+  {
+   "name": "Corrente",
+   "file_measures": [
+    153,
+    267
+   ],
+   "file_measure_count": 114,
+   "metres_in_file": [
+    {
+     "file_measure": 153,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 56,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 20,
+     "print_bars": [
+      0,
+      20
+     ],
+     "file_first_pass": [
+      153,
+      174
+     ],
+     "file_second_pass": [
+      174,
+      194
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      20
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 36,
+     "print_bars": [
+      21,
+      56
+     ],
+     "file_first_pass": [
+      194,
+      230
+     ],
+     "file_second_pass": [
+      230,
+      266
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      56
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    266
+   ],
+   "layers": {
+    "1:1": 1128,
+    "2:5": 872
+   },
+   "notes_counted": 2036,
+   "fit": {
+    "chords_pct": 1,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.51,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "pental-seven-files": {
+     "source": "pental-seven-files",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 58,
+     "movement_measures_in_verits99": 114,
+     "bars_unmatched": 1,
+     "notes_in_source": 925,
+     "notes_agreeing": 907,
+     "agree_pct": 98.1,
+     "agree_pitchclass_pct": 98.3,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      10,
+      12,
+      16,
+      20,
+      23,
+      28,
+      34,
+      44
+     ],
+     "bars_differing_in_a_sign_bar": [
+      3,
+      24,
+      30,
+      32,
+      40,
+      54,
+      55
+     ],
+     "bars_not_matched_after_print_bar": [
+      20
+     ],
+     "signs_once_through": 8,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 2,
+      "mordent": 6
+     },
+     "signs_by_status": {
+      "plain-note-in-x": 5,
+      "plain-note-in-x-other-octave": 1,
+      "written-out-in-x": 2
+     },
+     "signs_raw_rows": 8,
+     "uploader": "pental",
+     "score_id": "5584492",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 2,
+      "mordent": 6
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Allegro."
+       ],
+       "print_bar": 0
+      }
+     ]
+    },
+    "pental-whole-6302392": {
+     "source": "pental-whole-6302392",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 58,
+     "movement_measures_in_verits99": 114,
+     "bars_unmatched": 2,
+     "notes_in_source": 924,
+     "notes_agreeing": 905,
+     "agree_pct": 97.9,
+     "agree_pitchclass_pct": 98.2,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      10,
+      12,
+      16,
+      20,
+      23,
+      34,
+      44
+     ],
+     "bars_differing_in_a_sign_bar": [
+      3,
+      24,
+      30,
+      32,
+      40,
+      54,
+      55
+     ],
+     "bars_not_matched_after_print_bar": [
+      20,
+      56
+     ],
+     "signs_once_through": 9,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 2,
+      "mordent": 7
+     },
+     "signs_by_status": {
+      "plain-note-in-x": 5,
+      "plain-note-in-x-other-octave": 1,
+      "written-out-in-x": 2,
+      "bar-not-matched": 1
+     },
+     "signs_raw_rows": 9,
+     "uploader": "pental",
+     "score_id": "6302392",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 31,
+      "mordent": 33
+     }
+    }
+   }
+  },
+  {
+   "name": "Sarabande",
+   "file_measures": [
+    267,
+    324
+   ],
+   "file_measure_count": 57,
+   "metres_in_file": [
+    {
+     "file_measure": 267,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 29,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      1,
+      12
+     ],
+     "file_first_pass": [
+      267,
+      279
+     ],
+     "file_second_pass": [
+      279,
+      291
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      1
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      13,
+      28
+     ],
+     "file_first_pass": [
+      291,
+      307
+     ],
+     "file_second_pass": [
+      307,
+      323
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      13,
+      23
+     ]
+    }
+   ],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      323,
+      324
+     ],
+     "print_bars": [
+      29,
+      29
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 610,
+    "1:2": 226,
+    "2:5": 488
+   },
+   "notes_counted": 1349,
+   "fit": {
+    "chords_pct": 19,
+    "busiest_hand": 5.75,
+    "bass_per_beat": 2.85,
+    "fit_guess": "C"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 1,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "pental-seven-files": {
+     "source": "pental-seven-files",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 30,
+     "movement_measures_in_verits99": 57,
+     "bars_unmatched": 2,
+     "notes_in_source": 564,
+     "notes_agreeing": 515,
+     "agree_pct": 91.3,
+     "agree_pitchclass_pct": 91.3,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      1,
+      5,
+      10,
+      16,
+      20,
+      21,
+      24
+     ],
+     "bars_differing_in_a_sign_bar": [
+      2,
+      3,
+      4,
+      9,
+      11,
+      12,
+      15,
+      17,
+      18,
+      19,
+      23,
+      25,
+      26,
+      27,
+      28
+     ],
+     "bars_not_matched_after_print_bar": [
+      1
+     ],
+     "signs_once_through": 18,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "mordent": 18
+     },
+     "signs_by_status": {
+      "bar-not-matched": 2,
+      "plain-note-in-x": 6,
+      "written-out-in-x": 10
+     },
+     "signs_raw_rows": 18,
+     "uploader": "pental",
+     "score_id": "5585386",
+     "ornament_tags_in_file": {
+      "mordent": 18
+     }
+    },
+    "pental-whole-6302392": {
+     "source": "pental-whole-6302392",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 29,
+     "movement_measures_in_verits99": 57,
+     "bars_unmatched": 1,
+     "notes_in_source": 562,
+     "notes_agreeing": 516,
+     "agree_pct": 91.8,
+     "agree_pitchclass_pct": 91.8,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      1,
+      5,
+      16,
+      21,
+      24
+     ],
+     "bars_differing_in_a_sign_bar": [
+      2,
+      3,
+      4,
+      9,
+      10,
+      11,
+      12,
+      15,
+      17,
+      18,
+      19,
+      23,
+      25,
+      26,
+      27,
+      28
+     ],
+     "bars_not_matched_after_print_bar": [
+      1
+     ],
+     "signs_once_through": 18,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "mordent": 18
+     },
+     "signs_by_status": {
+      "plain-note-in-x": 7,
+      "written-out-in-x": 10,
+      "bar-not-matched": 1
+     },
+     "signs_raw_rows": 18,
+     "uploader": "pental",
+     "score_id": "6302392",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 31,
+      "mordent": 33
+     }
+    }
+   }
+  },
+  {
+   "name": "Burlesca",
+   "file_measures": [
+    324,
+    404
+   ],
+   "file_measure_count": 80,
+   "metres_in_file": [
+    {
+     "file_measure": 324,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 40,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 16,
+     "print_bars": [
+      1,
+      16
+     ],
+     "file_first_pass": [
+      324,
+      340
+     ],
+     "file_second_pass": [
+      340,
+      356
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      16
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 24,
+     "print_bars": [
+      17,
+      40
+     ],
+     "file_first_pass": [
+      356,
+      380
+     ],
+     "file_second_pass": [
+      380,
+      404
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      17
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 635,
+    "1:2": 140,
+    "2:5": 433
+   },
+   "notes_counted": 1318,
+   "fit": {
+    "chords_pct": 7,
+    "busiest_hand": 4.25,
+    "bass_per_beat": 1.9,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "pental-seven-files": {
+     "source": "pental-seven-files",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 41,
+     "movement_measures_in_verits99": 80,
+     "bars_unmatched": 0,
+     "notes_in_source": 606,
+     "notes_agreeing": 587,
+     "agree_pct": 96.9,
+     "agree_pitchclass_pct": 96.9,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      10,
+      12,
+      21,
+      26,
+      28
+     ],
+     "bars_differing_in_a_sign_bar": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      9,
+      11,
+      17,
+      19
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 11,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 11
+     },
+     "signs_by_status": {
+      "written-out-in-x": 11
+     },
+     "signs_raw_rows": 11,
+     "uploader": "pental",
+     "score_id": "5586577",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 11
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Allegro."
+       ],
+       "print_bar": 1
+      }
+     ]
+    },
+    "pental-whole-6302392": {
+     "source": "pental-whole-6302392",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 41,
+     "movement_measures_in_verits99": 80,
+     "bars_unmatched": 0,
+     "notes_in_source": 605,
+     "notes_agreeing": 588,
+     "agree_pct": 97.2,
+     "agree_pitchclass_pct": 97.2,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      12,
+      26,
+      28
+     ],
+     "bars_differing_in_a_sign_bar": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      9,
+      11,
+      17,
+      19
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 11,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 11
+     },
+     "signs_by_status": {
+      "written-out-in-x": 11
+     },
+     "signs_raw_rows": 11,
+     "uploader": "pental",
+     "score_id": "6302392",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 31,
+      "mordent": 33
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Allegro."
+       ],
+       "print_bar": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Scherzo",
+   "file_measures": [
+    404,
+    469
+   ],
+   "file_measure_count": 65,
+   "metres_in_file": [
+    {
+     "file_measure": 404,
+     "metre": "2/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 32,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      0,
+      12
+     ],
+     "file_first_pass": [
+      404,
+      417
+     ],
+     "file_second_pass": [
+      417,
+      429
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      12
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 20,
+     "print_bars": [
+      13,
+      32
+     ],
+     "file_first_pass": [
+      429,
+      449
+     ],
+     "file_second_pass": [
+      449,
+      469
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      32
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 478,
+    "2:5": 316
+   },
+   "notes_counted": 794,
+   "fit": {
+    "chords_pct": 7,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 1.86,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "pental-seven-files": {
+     "source": "pental-seven-files",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 34,
+     "movement_measures_in_verits99": 65,
+     "bars_unmatched": 2,
+     "notes_in_source": 382,
+     "notes_agreeing": 367,
+     "agree_pct": 96.1,
+     "agree_pitchclass_pct": 96.1,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      2,
+      4,
+      14,
+      28
+     ],
+     "bars_differing_in_a_sign_bar": [
+      19,
+      20,
+      32
+     ],
+     "bars_not_matched_after_print_bar": [
+      11
+     ],
+     "signs_once_through": 4,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "mordent": 4
+     },
+     "signs_by_status": {
+      "bar-not-matched": 1,
+      "written-out-in-x": 1,
+      "plain-note-in-x": 2
+     },
+     "signs_raw_rows": 4,
+     "uploader": "pental",
+     "score_id": "5586917",
+     "ornament_tags_in_file": {
+      "mordent": 4
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Allegro vivace."
+       ],
+       "print_bar": 0
+      }
+     ]
+    },
+    "pental-whole-6302392": {
+     "source": "pental-whole-6302392",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 34,
+     "movement_measures_in_verits99": 65,
+     "bars_unmatched": 2,
+     "notes_in_source": 382,
+     "notes_agreeing": 369,
+     "agree_pct": 96.6,
+     "agree_pitchclass_pct": 96.6,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      2,
+      4,
+      14,
+      32
+     ],
+     "bars_differing_in_a_sign_bar": [
+      19,
+      20
+     ],
+     "bars_not_matched_after_print_bar": [
+      11
+     ],
+     "signs_once_through": 3,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "mordent": 3
+     },
+     "signs_by_status": {
+      "bar-not-matched": 1,
+      "written-out-in-x": 1,
+      "plain-note-in-x": 1
+     },
+     "signs_raw_rows": 3,
+     "uploader": "pental",
+     "score_id": "6302392",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 31,
+      "mordent": 33
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Allegro vivace."
+       ],
+       "print_bar": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Gigue",
+   "file_measures": [
+    469,
+    570
+   ],
+   "file_measure_count": 101,
+   "metres_in_file": [
+    {
+     "file_measure": 469,
+     "metre": "12/8"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 50,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 24,
+     "print_bars": [
+      0,
+      24
+     ],
+     "file_first_pass": [
+      469,
+      494
+     ],
+     "file_second_pass": [
+      494,
+      518
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      24
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 26,
+     "print_bars": [
+      25,
+      50
+     ],
+     "file_first_pass": [
+      518,
+      544
+     ],
+     "file_second_pass": [
+      544,
+      570
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      50
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 733,
+    "1:2": 391,
+    "2:2": 184,
+    "2:5": 760
+   },
+   "notes_counted": 2196,
+   "fit": {
+    "chords_pct": 12,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 1.48,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "pental-seven-files": {
+     "source": "pental-seven-files",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 52,
+     "movement_measures_in_verits99": 101,
+     "bars_unmatched": 1,
+     "notes_in_source": 997,
+     "notes_agreeing": 975,
+     "agree_pct": 97.8,
+     "agree_pitchclass_pct": 98.2,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      3,
+      6,
+      8,
+      12,
+      13,
+      14,
+      15,
+      18,
+      23,
+      24,
+      40,
+      41,
+      42,
+      43
+     ],
+     "bars_differing_in_a_sign_bar": [
+      27,
+      44
+     ],
+     "bars_not_matched_after_print_bar": [
+      24
+     ],
+     "signs_once_through": 2,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 2
+     },
+     "signs_by_status": {
+      "written-out-in-x": 2
+     },
+     "signs_raw_rows": 2,
+     "uploader": "pental",
+     "score_id": "5592036",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 2
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Molto Allegro."
+       ],
+       "print_bar": 0
+      }
+     ]
+    },
+    "pental-whole-6302392": {
+     "source": "pental-whole-6302392",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero with licence conflict flag",
+     "bars_in_source": 52,
+     "movement_measures_in_verits99": 101,
+     "bars_unmatched": 1,
+     "notes_in_source": 996,
+     "notes_agreeing": 977,
+     "agree_pct": 98.1,
+     "agree_pitchclass_pct": 98.5,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      3,
+      6,
+      8,
+      12,
+      13,
+      14,
+      15,
+      18,
+      24,
+      42,
+      43
+     ],
+     "bars_differing_in_a_sign_bar": [
+      27,
+      44
+     ],
+     "bars_not_matched_after_print_bar": [
+      24
+     ],
+     "signs_once_through": 2,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 2
+     },
+     "signs_by_status": {
+      "written-out-in-x": 2
+     },
+     "signs_raw_rows": 2,
+     "uploader": "pental",
+     "score_id": "6302392",
+     "ornament_tags_in_file": {
+      "inverted-mordent": 31,
+      "mordent": 33
+     },
+     "tempo_words_in_file": [
+      {
+       "text": [
+        "Molto Allegro."
+       ],
+       "print_bar": 0
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

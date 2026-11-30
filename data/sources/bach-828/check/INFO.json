@@ -1,0 +1,13 @@
+{
+ "piece": 2114,
+ "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2114",
+ "urls": [
+  "https://www.mutopiaproject.org/ftp/BachJS/BWV828/4-Partita/4-Partita-lys.zip"
+ ],
+ "licence": "Creative Commons Attribution-ShareAlike 4.0",
+ "source": "First edition by J. S. Bach - 'In Verlegung des Autoris'",
+ "typeset_by": "not read",
+ "last_updated": "2016/Apr/20",
+ "music_id": "Mutopia-2016/04/20-2114",
+ "download_sha256": "7d499fb6e4146ada8fc0633cee835081b7f6fa03df0385aaf267ffe6a339c6df"
+}

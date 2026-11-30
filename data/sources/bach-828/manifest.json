@@ -1,0 +1,721 @@
+{
+ "suite": "Partita No. 4 in D major",
+ "bwv": 828,
+ "generated": "2026-11-30",
+ "generator": "tools/suites/sources_pass.py",
+ "notes_source": {
+  "kind": "verits99",
+  "id": "790836"
+ },
+ "files": [
+  {
+   "file": "pdmx/790836.mxl",
+   "sha256": "3aad9cf39594ebb9",
+   "metadata": "pdmx/790836.metadata.json",
+   "role": "notes (D1148 (1))",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "id": 790836,
+   "title": "BWV 828: Partita IV (A = 415 Hz)",
+   "user": "verits99",
+   "user_id": 13172,
+   "url": "https://musescore.com/user/13172/scores/790836",
+   "updated": "2019-12-03",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "(not stored: CC BY-SA) bwv828.ly",
+   "role": "check only (CC BY-SA, never shipped)",
+   "licence": "Creative Commons Attribution-ShareAlike 4.0",
+   "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2114",
+   "source_named_by_mutopia": "First edition by J. S. Bach - 'In Verlegung des Autoris'",
+   "last_updated_on_mutopia": "2016/Apr/20",
+   "mutopia_id": "Mutopia-2016/04/20-2114",
+   "download_sha256": "7d499fb6e4146ada"
+  }
+ ],
+ "da_capo_in_print_not_written_out_in_file": [],
+ "harpsichord_sound_twin": {
+  "id": "1188146",
+  "title": "BWV 828: Partita IV (A = 415 Hz) - Harpsichord sound",
+  "measures": 754,
+  "measures_in_main": 754,
+  "bars_with_identical_notes": 754
+ },
+ "da_capo_note": "print directs per the standard lists (not verified against the print); 'written_da_capo_of' marks a copy the file writes out",
+ "variants": [],
+ "movements": [
+  {
+   "name": "Ouverture",
+   "file_measures": [
+    0,
+    128
+   ],
+   "file_measure_count": 128,
+   "metres_in_file": [
+    {
+     "file_measure": 0,
+     "metre": "2/2"
+    },
+    {
+     "file_measure": 35,
+     "metre": "9/8"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 110,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 18,
+     "print_bars": [
+      1,
+      18
+     ],
+     "file_first_pass": [
+      0,
+      18
+     ],
+     "file_second_pass": [
+      18,
+      36
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      18
+     ]
+    }
+   ],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      36,
+      128
+     ],
+     "print_bars": [
+      19,
+      110
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 1421,
+    "1:2": 406,
+    "2:5": 976
+   },
+   "notes_counted": 3145,
+   "fit": {
+    "chords_pct": 10,
+    "busiest_hand": 4.25,
+    "bass_per_beat": 1.78,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": false,
+   "bars_not_in_a_written_out_repeat": 92,
+   "structure_search": "strict",
+   "halves_status": "free movement; written-out repeats found, check",
+   "tempo_candidates": [
+    {
+     "kind": "word",
+     "file_measure": 0,
+     "print_bar": 1,
+     "pass": 1,
+     "text": "Adagio"
+    },
+    {
+     "kind": "metre",
+     "file_measure": 35,
+     "print_bar": 18,
+     "pass": 2,
+     "from": "2/2",
+     "to": "9/8"
+    },
+    {
+     "kind": "word",
+     "file_measure": 35,
+     "print_bar": 18,
+     "pass": 2,
+     "text": "Allegro"
+    },
+    {
+     "kind": "metronome",
+     "file_measure": 35,
+     "print_bar": 18,
+     "pass": 2,
+     "marks": [
+      "sound=132"
+     ]
+    }
+   ],
+   "sources": {
+    "mutopia-2114": {
+     "source": "mutopia-2114",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 80.2,
+     "agree_pitchclass_pct": 80.2,
+     "bars_in_source": 130,
+     "notes_in_source": 2757,
+     "notes_agreeing": 2212,
+     "signs_once_through": 27,
+     "small_notes_once_through": 7,
+     "detail": "check/mutopia-2114.check.json"
+    }
+   }
+  },
+  {
+   "name": "Allemande",
+   "file_measures": [
+    128,
+    241
+   ],
+   "file_measure_count": 113,
+   "metres_in_file": [
+    {
+     "file_measure": 128,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 56,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 24,
+     "print_bars": [
+      0,
+      24
+     ],
+     "file_first_pass": [
+      128,
+      153
+     ],
+     "file_second_pass": [
+      153,
+      177
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      24
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 32,
+     "print_bars": [
+      25,
+      56
+     ],
+     "file_first_pass": [
+      177,
+      209
+     ],
+     "file_second_pass": [
+      209,
+      241
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      56
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 1950,
+    "2:5": 596,
+    "2:6": 374
+   },
+   "notes_counted": 3044,
+   "fit": {
+    "chords_pct": 7,
+    "busiest_hand": 5.5,
+    "bass_per_beat": 1.83,
+    "fit_guess": "C"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-2114": {
+     "source": "mutopia-2114",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 84.9,
+     "agree_pitchclass_pct": 84.9,
+     "bars_in_source": 113,
+     "notes_in_source": 2686,
+     "notes_agreeing": 2281,
+     "signs_once_through": 7,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-2114.check.json"
+    }
+   }
+  },
+  {
+   "name": "Courante",
+   "file_measures": [
+    241,
+    322
+   ],
+   "file_measure_count": 81,
+   "metres_in_file": [
+    {
+     "file_measure": 241,
+     "metre": "3/2"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 40,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 16,
+     "print_bars": [
+      0,
+      16
+     ],
+     "file_first_pass": [
+      241,
+      258
+     ],
+     "file_second_pass": [
+      258,
+      274
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      16
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 24,
+     "print_bars": [
+      17,
+      40
+     ],
+     "file_first_pass": [
+      274,
+      298
+     ],
+     "file_second_pass": [
+      298,
+      322
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      40
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 968,
+    "2:5": 588
+   },
+   "notes_counted": 1912,
+   "fit": {
+    "chords_pct": 12,
+    "busiest_hand": 3.0,
+    "bass_per_beat": 1.37,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-2114": {
+     "source": "mutopia-2114",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 67.7,
+     "agree_pitchclass_pct": 68.3,
+     "bars_in_source": 81,
+     "notes_in_source": 1714,
+     "notes_agreeing": 1161,
+     "signs_once_through": 27,
+     "small_notes_once_through": 12,
+     "detail": "check/mutopia-2114.check.json"
+    }
+   }
+  },
+  {
+   "name": "Aria",
+   "file_measures": [
+    322,
+    428
+   ],
+   "file_measure_count": 106,
+   "metres_in_file": [
+    {
+     "file_measure": 322,
+     "metre": "2/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 52,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 16,
+     "print_bars": [
+      0,
+      16
+     ],
+     "file_first_pass": [
+      322,
+      339
+     ],
+     "file_second_pass": [
+      339,
+      355
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      16
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 36,
+     "print_bars": [
+      17,
+      52
+     ],
+     "file_first_pass": [
+      355,
+      391
+     ],
+     "file_second_pass": [
+      391,
+      427
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      52
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    427
+   ],
+   "layers": {
+    "1:1": 628,
+    "2:5": 484
+   },
+   "notes_counted": 1196,
+   "fit": {
+    "chords_pct": 10,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.09,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-2114": {
+     "source": "mutopia-2114",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 98.2,
+     "agree_pitchclass_pct": 98.2,
+     "bars_in_source": 105,
+     "notes_in_source": 1134,
+     "notes_agreeing": 1114,
+     "signs_once_through": 7,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-2114.check.json"
+    }
+   }
+  },
+  {
+   "name": "Sarabande",
+   "file_measures": [
+    428,
+    505
+   ],
+   "file_measure_count": 77,
+   "metres_in_file": [
+    {
+     "file_measure": 428,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 38,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      1,
+      12
+     ],
+     "file_first_pass": [
+      428,
+      440
+     ],
+     "file_second_pass": [
+      440,
+      452
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 26,
+     "print_bars": [
+      13,
+      38
+     ],
+     "file_first_pass": [
+      452,
+      478
+     ],
+     "file_second_pass": [
+      478,
+      504
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    504
+   ],
+   "layers": {
+    "1:1": 1098,
+    "2:5": 432
+   },
+   "notes_counted": 1570,
+   "fit": {
+    "chords_pct": 3,
+    "busiest_hand": 7.0,
+    "bass_per_beat": 1.81,
+    "fit_guess": "C"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-2114": {
+     "source": "mutopia-2114",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 99.3,
+     "agree_pitchclass_pct": 99.3,
+     "bars_in_source": 76,
+     "notes_in_source": 1492,
+     "notes_agreeing": 1482,
+     "signs_once_through": 4,
+     "small_notes_once_through": 1,
+     "detail": "check/mutopia-2114.check.json"
+    }
+   }
+  },
+  {
+   "name": "Menuet",
+   "file_measures": [
+    505,
+    562
+   ],
+   "file_measure_count": 57,
+   "metres_in_file": [
+    {
+     "file_measure": 505,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 28,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      505,
+      513
+     ],
+     "file_second_pass": [
+      513,
+      521
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 20,
+     "print_bars": [
+      9,
+      28
+     ],
+     "file_first_pass": [
+      521,
+      541
+     ],
+     "file_second_pass": [
+      541,
+      561
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    561
+   ],
+   "layers": {
+    "1:1": 406,
+    "2:5": 234,
+    "2:6": 104
+   },
+   "notes_counted": 766,
+   "fit": {
+    "chords_pct": 16,
+    "busiest_hand": 3.0,
+    "bass_per_beat": 1.4,
+    "fit_guess": "B"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-2114": {
+     "source": "mutopia-2114",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 89.4,
+     "agree_pitchclass_pct": 89.6,
+     "bars_in_source": 58,
+     "notes_in_source": 670,
+     "notes_agreeing": 599,
+     "signs_once_through": 6,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-2114.check.json"
+    }
+   }
+  },
+  {
+   "name": "Gigue",
+   "file_measures": [
+    562,
+    754
+   ],
+   "file_measure_count": 192,
+   "metres_in_file": [
+    {
+     "file_measure": 562,
+     "metre": "9/16"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 96,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 48,
+     "print_bars": [
+      1,
+      48
+     ],
+     "file_first_pass": [
+      562,
+      610
+     ],
+     "file_second_pass": [
+      610,
+      658
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 48,
+     "print_bars": [
+      49,
+      96
+     ],
+     "file_first_pass": [
+      658,
+      706
+     ],
+     "file_second_pass": [
+      706,
+      754
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      67,
+      68,
+      81
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 1046,
+    "1:2": 410,
+    "2:5": 1031
+   },
+   "notes_counted": 2570,
+   "fit": {
+    "chords_pct": 12,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.28,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-2114": {
+     "source": "mutopia-2114",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 98.7,
+     "agree_pitchclass_pct": 98.7,
+     "bars_in_source": 192,
+     "notes_in_source": 2374,
+     "notes_agreeing": 2343,
+     "signs_once_through": 0,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-2114.check.json"
+    }
+   }
+  }
+ ]
+}

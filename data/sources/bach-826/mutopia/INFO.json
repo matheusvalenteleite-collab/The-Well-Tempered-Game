@@ -1,0 +1,13 @@
+{
+ "piece": 602,
+ "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=602",
+ "urls": [
+  "https://www.mutopiaproject.org/ftp/BachJS/BWV826/2-Partita/2-Partita-lys.zip"
+ ],
+ "licence": "Public Domain",
+ "source": "Bach-Gesellschaft",
+ "typeset_by": "not read",
+ "last_updated": "2006/Aug/21",
+ "music_id": "Mutopia-2006/08/21-602",
+ "download_sha256": "17b45df84a7459f425f624b2030a713740ecb3dc98246904ff1e4848020fc30d"
+}
