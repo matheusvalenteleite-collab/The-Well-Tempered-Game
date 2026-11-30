@@ -102,6 +102,11 @@ const REFERENCE: Record<string, number> = {
   // D1129: the St Anne fugue (editorial: section I's alla breve 4/2 at 𝅗𝅥 = 56, i.e. 112 quarter notes a minute, as organists commonly take the
   // stile antico); sections II and III by the piece's own tempo map (data/tempi/tempo-maps.json), the proportions the owner's choice by ear (D1130).
   "bwv552-2": 112 /* 𝅗𝅥 = 56 */,
+  // D1140: Clavier-Übung III's "Allein Gott" settings (editorial; the print has no tempo words): the trio 676 in 6/8 at ♩. = 56 (84 quarter notes a
+  // minute: about 4½ minutes, as organists commonly take it, an easy-going pastorale, not a gigue); the fughetta 677 at ♩ = 76 (about a minute, its
+  // detached quavers clear; Mutopia's own MIDI tempo too).
+  "bwv676": 84 /* ♩. = 56 */,
+  "bwv677": 76,
   "bwv609": 60, "bwv610": 40, "bwv611": 60, "bwv612": 100,
   // D1120: the Schübler Chorales (editorial, quarter notes a minute; the print has no tempo words): Wachet auf ♩ = 66 (organists commonly take it about 60-72).
   "bwv645": 66,

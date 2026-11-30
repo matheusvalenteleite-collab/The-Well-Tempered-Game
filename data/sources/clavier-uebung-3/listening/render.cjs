@@ -5,6 +5,7 @@
 // registration left at its default (stops null: every voice sounds its line-up's colour). Stereo, 32 kHz, raw float32 interleaved.
 // usage: PORT=<port> node render.cjs <jobs.json> <out dir>
 //   jobs.json: [{ name, piece, fromBar, toBar, voice, lineup: [[patch, pan, level?], ...] | null, factors?: [number, number], bpm? }]
+// D1140: also the chorale preludes 676 and 677 (jobs-676-677.json; their page public/dev/cu3-chorales/).
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs');
 const PORT = process.env.PORT || '5321';
@@ -34,7 +35,9 @@ const SR = 32000;
       const { tempoOf } = await import('/src/touch/tempi.ts');
       const tm = await import('/src/touch/tempo-map.ts');
       const pr = snd.presetById('chamberOrgan');
+      // D1140: `lineup: null` is PIPE ORGAN's default (any line-up the piece has in presets.ts left out), as the A of an A/B.
       if (J.lineup) pr.pieces = { ...(pr.pieces ?? {}), [f.id]: { [f.voices.length]: J.lineup } };
+      else if (pr.pieces?.[f.id]) { const { [f.id]: _, ...rest } = pr.pieces; pr.pieces = rest; }
       snd.setPreset('chamberOrgan');
       snd.setBacking(true);
       const bpm = J.bpm ?? tempoOf(f.id);

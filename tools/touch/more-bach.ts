@@ -1988,7 +1988,79 @@ const ST_ANNE: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...ST_ANNE];
+/**
+ * D1140: Clavier-Übung III's two "Allein Gott in der Höh sei Ehr" settings after the Kyrie (the 1739 book's 9th and 10th pieces), from Urs Metzger's
+ * Mutopia LilyPond (Edition Peters 8661; data/sources/clavier-uebung-3/SOURCE.md), kept as fetched. 676, the trio "a 2 Clav. e Pedale": three moving
+ * lines, the hymn paraphrased in the upper two (no long-note cantus), checked note by note against PDMX's MuseScore 5910867 (CC0): 2,353 of 2,358
+ * notes agree, the five others read in the Bach-Gesellschaft print (Band 3, pp. 199-204), Mutopia right in all five. 677, the fughetta (manualiter),
+ * read against the print bar by bar: no difference. The signs as the print has them (CU3_676_ORN; data/sources/clavier-uebung-3/CU3-676-677-FIXES.md).
+ */
+const CU3_METZGER = (no: number) => `MUTOPIA PROJECT NO. ${no} · TYPESET BY URS METZGER FROM EDITION PETERS 8661 · CC BY-SA 3.0`;
+// The print's cadential sign (a hook from below, the wavy line, a stroke: Bach's Doppelt-Cadence und Mordant, D870) where Mutopia writes other signs or none;
+// at 65 and 102 the print shows the hook and the wavy line without the stroke (the Doppelt-Cadence alone); 48 the wavy line with the stroke (Trillo und Mordant);
+// 117's sign is the pedal's F♯ (Mutopia sets it on the left hand's A). Bars: 0 the upbeat, then 1-126.
+const CU3_676_ORN: NonNullable<Spec["ornFixes"]> = [
+  { bar: 15, at: "3/8", pitch: "A4", voice: 1, signs: "DR" },
+  { bar: 32, at: "3/8", pitch: "F#4", voice: 1, signs: "DR" },
+  { bar: 48, at: "3/8", pitch: "A4", voice: 0, signs: "TR" },
+  { bar: 65, at: "3/8", pitch: "F#4", voice: 0, signs: "D" },
+  { bar: 81, at: "3/8", pitch: "G#4", voice: 0, signs: "DR" },
+  { bar: 90, at: "3/8", pitch: "A4", voice: 1, signs: "DR" },
+  { bar: 102, at: "3/8", pitch: "F#4", voice: 1, signs: "D" },
+  { bar: 107, at: "3/8", pitch: "C#5", voice: 0, signs: "DR" },
+  { bar: 117, at: "3/8", pitch: "A4", voice: 1, signs: "" },
+  { bar: 117, at: "3/8", pitch: "F#3", voice: 2, signs: "DR" },
+  { bar: 121, at: "3/8", pitch: "F#4", voice: 0, signs: "DR" },
+];
+const CU3_CHORALES: Spec[] = [
+  {
+    id: "bwv676",
+    collection: "cu3",
+    number: 9,
+    title: "Allein Gott in der Höh sei Ehr, BWV 676",
+    short: "ALLEIN GOTT IN DER HÖH SEI EHR · A 2 CLAV. E PEDALE",
+    bwv: "676",
+    key: "G",
+    dir: "clavier-uebung-3",
+    lyDir: "mutopia/BWV676",
+    mutopia: 1327,
+    ly: "bwv676.ly",
+    mid: "bwv676.mid",
+    lyVoices: ["right/v1", "left/v2", "pedal"],
+    keepOrnaments: true,
+    ornByVoice: true,
+    ornFixes: CU3_676_ORN,
+    voiceNames: ["Right hand", "Left hand", "Pedal"],
+    // D1140: every line offered, the right hand first. The pedal too: a walking bass in quavers and crotchets with octave leaps all through (1.3
+    // notes a quarter), never the hymn in long notes; only the last four bars hold one note.
+    playable: [0, 1, 2],
+    defaultVoice: 0,
+    entries: false,
+    credit: CU3_METZGER(1327),
+  },
+  {
+    id: "bwv677",
+    collection: "cu3",
+    number: 10,
+    title: "Fughetta super: Allein Gott in der Höh sei Ehr, BWV 677",
+    short: "FUGHETTA SUPER: ALLEIN GOTT IN DER HÖH SEI EHR",
+    bwv: "677",
+    key: "A",
+    dir: "clavier-uebung-3",
+    lyDir: "mutopia/BWV677",
+    mutopia: 1372,
+    ly: "bwv677.ly",
+    mid: "bwv677.mid",
+    lyVoices: ["upper/v1", "upper/v2", "lower/v3"],
+    keepOrnaments: true,
+    voiceNames: THREE,
+    defaultVoice: 0,
+    entries: true,
+    credit: CU3_METZGER(1372),
+  },
+];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...ST_ANNE, ...CU3_CHORALES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its

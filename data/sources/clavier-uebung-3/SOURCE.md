@@ -2,6 +2,8 @@
 
 Fetched 28-30 November 2026 by the second account's research session (report: docs/research/CLAVIER-UEBUNG-III.md).
 The four Duets BWV 802-805, also from Clavier-Übung III, are already in the game: their files are in `data/sources/bach-duets/`.
+In the game now (tools/touch/more-bach.ts): the St Anne fugue from PDMX 5081094 (D1129, ST-ANNE-FIXES.md); BWV 676 and 677 from Mutopia (D1140,
+CU3-676-677-FIXES.md; their listening page public/dev/cu3-chorales/, rendered by listening/render.cjs from listening/jobs-676-677.json).
 
 ## Mutopia (LilyPond, with each edition's own MIDI and its .rdf record), `mutopia/BWV<n>/`
 
