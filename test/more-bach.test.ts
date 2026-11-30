@@ -29,7 +29,7 @@ const SUITE = 7;
 /** D1101: LITTLE PRELUDES: the Prelude in G minor, BWV 930. */
 const LITTLE = 1;
 /** D1120: the Schübler Chorales (BWV 645 first; D1122: 649, 650; D1123: 646-648). */
-const SCHUEBLER = 1;
+const SCHUEBLER = 3;
 /** D1089: the Mass in B minor: Kyrie II. D1092: and Gratias and Dona nobis pacem. D1094: and twelve more movements (the arias and smaller choruses). D1096: and Kyrie I, the first big chorus. D1100: and the eleven remaining choruses (the Sanctus in two pieces; the Osanna's written-out repeat, no. 25, counted once): 27 pieces. */
 const MASS = 27;
 

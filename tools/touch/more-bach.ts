@@ -1688,6 +1688,60 @@ const SCHUEBLER: Spec[] = [
     entries: false,
     credit: "MUTOPIA PROJECT NO. 601 · TYPESET BY BART GOLSTEIJN FROM THE BACH-GESELLSCHAFT EDITION · CC BY-SA 2.5",
   },
+  // D1122: BWV 649, "Ach bleib bei uns, Herr Jesu Christ" (print marks none): the hymn on top (the right hand, the band's), the cello-piccolo line in the left hand
+  // (Mutopia's three stretches of it merged: the player's), the pedal at 16 Fuß (by usage: at written pitch the left hand dips under it). The dal-segno return
+  // written out (the plan's `return.how`): quarters 8-56 again from 184, the Fine on the downbeat of bar 15 (59 bars, as the NBA writes it out).
+  {
+    id: "bwv649",
+    collection: "schuebler",
+    number: 5,
+    title: "Ach bleib bei uns, Herr Jesu Christ, BWV 649",
+    short: "ACH BLEIB BEI UNS, HERR JESU CHRIST",
+    bwv: "649",
+    key: "Bb",
+    dir: SCHUEBLER_DIR,
+    lyDir: "mutopia/BWV649",
+    mutopia: 1185,
+    ly: "bwv649.ly",
+    mid: "bwv649.mid",
+    lyVoices: ["right/v3", "left/v4|left/v5|left/v6", "pedal"],
+    octaves: { 2: -1 },
+    ret: { from: 8, through: 56, shift: 176 },
+    voiceNames: ["Right hand (hymn)", "Left hand", "Pedal"],
+    playable: [1],
+    defaultVoice: 1,
+    entries: false,
+    credit: "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM EDITION PETERS 8661 · PUBLIC DOMAIN",
+  },
+  // D1122: BWV 650, "Kommst du nun, Jesu, vom Himmel herunter" ("Ped. 4 Fuß"): the violin line in the right hand (the player's first), the bass in the left hand
+  // (its two one-bar chips merged; offered), the hymn in the pedal an octave up (4 Fuß; its one-note trill voices merged into it; the band's). The dal-segno
+  // return written out: quarters 4.5-54 again from 243 (the NBA's bars 55-66 = 2-13, the fermata on the last).
+  {
+    id: "bwv650",
+    collection: "schuebler",
+    number: 6,
+    title: "Kommst du nun, Jesu, vom Himmel herunter, BWV 650",
+    short: "KOMMST DU NUN, JESU, VOM HIMMEL HERUNTER",
+    bwv: "650",
+    key: "G",
+    dir: SCHUEBLER_DIR,
+    lyDir: "mutopia/BWV650",
+    mutopia: 726,
+    ly: "bwv650.ly",
+    mid: "bwv650.mid",
+    lyVoices: ["right/v1", "left/v2|left/v3|left/v4", "pedal/v5|pedal/v6|pedal/v7|pedal/v8"],
+    octaves: { 2: 1 },
+    keepOrnaments: true,
+    ornByVoice: true,
+    // D1121: the NBA check (docs/research/SCHUEBLER-NBA-ORNAMENTS.md): bar 30's trill on the right hand's quarter C is Mutopia's, not the print's. Every other sign agrees.
+    ornFixes: [{ bar: 30, at: "3/4", pitch: "C5", voice: 0, signs: "" }],
+    ret: { from: 4.5, through: 54, shift: 238.5 },
+    voiceNames: ["Right hand", "Left hand", "Pedal (hymn)"],
+    playable: [0, 1],
+    defaultVoice: 0,
+    entries: false,
+    credit: "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM THE PETERS BACH-ALBUM · PUBLIC DOMAIN",
+  },
 ];
 
 export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...SCHUEBLER];
@@ -2651,12 +2705,13 @@ export function joinCanon(voices: Note[][], canon?: { delay: number; steps: numb
 /**
  * D1122: a dal-segno return written out (Spec.ret): every voice's notes struck from quarter `from` through quarter `through` (inclusive),
  * each moved on by `shift` quarters, appended (with their signs and appoggiaturas, and a divisi note's place); the bars they fall in
- * numbered on from the last bar. Returns the notes added.
+ * numbered on from the last bar. Returns the notes added and the notes held on over the sign.
  */
-export function applyReturn(r: Read, ret: NonNullable<Spec["ret"]>): number {
+export function applyReturn(r: Read, ret: NonNullable<Spec["ret"]>): { added: number; held: number } {
   const [a, z, d] = [ret.from * TPQ, ret.through * TPQ, ret.shift * TPQ];
   if (!Number.isInteger(a) || !Number.isInteger(z) || !Number.isInteger(d)) throw new Error("ret: not on the tick grid");
   let added = 0;
+  let held = 0;
   r.voices = r.voices.map((v) => {
     const copies = v
       .filter((n) => n[0] >= a && n[0] <= z)
@@ -2666,6 +2721,14 @@ export function applyReturn(r: Read, ret: NonNullable<Spec["ret"]>): number {
         return x;
       });
     added += copies.length;
+    // A note held across the sign (struck before `from`, still sounding there) is held on into the return from the note that ends
+    // where the return begins, when that note is the same pitch (649's pedal B♭, tied over the sign in bar 3): no note added.
+    for (const n of v.filter((n) => n[0] < a && n[0] + n[1] > a)) {
+      const end = v.find((m) => m[0] + m[1] === a + d && m[2] === n[2]);
+      if (!end) throw new Error(`ret: ${n[2]} held across the sign at ${a} with nothing to hold on from`);
+      end[1] += n[0] + n[1] - a;
+      held++;
+    }
     return sortVoice([...v, ...copies]);
   });
   if (r.orn) r.orn = [...r.orn, ...r.orn.filter((o) => o.on >= a && o.on <= z).map((o) => ({ ...o, on: o.on + d, graces: [...o.graces] }))];
@@ -2674,7 +2737,7 @@ export function applyReturn(r: Read, ret: NonNullable<Spec["ret"]>): number {
   if (again[0]?.on !== Math.max(r.length, r.bars.at(-1)!.on)) throw new Error(`ret: the return at ${again[0]?.on} does not follow the end ${r.length}`);
   r.bars = [...r.bars, ...again];
   r.length = Math.max(...r.voices.flat().map((n) => n[0] + n[1]));
-  return added;
+  return { added, held };
 }
 
 export function build(s: Spec) {

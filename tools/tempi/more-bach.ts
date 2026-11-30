@@ -97,6 +97,8 @@ const REFERENCE: Record<string, number> = {
   "bwv930": 120,
   // D1120: the Schübler Chorales (editorial, quarter notes a minute; the print has no tempo words): Wachet auf ♩ = 66 (organists commonly take it about 60-72).
   "bwv645": 66,
+  // D1122: Ach bleib bei uns ♩ = 66; Kommst du nun, Jesu (9/8) ♩. = 56 (the file's own MIDI ♩. = 60; organists about 50-60).
+  "bwv649": 66, "bwv650": 84 /* ♩. = 56 */,
   // D1096: Kyrie I (4/4; the long fugue's Largo ed uno poco piano, editorial ♩ = 66: the reference; its first four bars are an Adagio at ♩ = 40, by the tempo map).
   "bwv232-01": 66 /* ♩ = 66 */,
   // D1100: the remaining choruses (editorial, quarter notes a minute, the beat in the comment): Gloria 3/8 (♩. = 60), Et in terra pax ♩ = 72, Qui tollis ♩ = 54, Cum Sancto 3/4 ♩ = 100,

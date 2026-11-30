@@ -30,7 +30,7 @@ function signsOf(id: string): string[] {
 test("D1120: SCHÜBLER CHORALES, a section of the MORE tab after LITTLE PRELUDES, real titles; not among the 96", () => {
   const sec = MORE_SECTIONS.find((s) => s.id === ("schuebler" as never))!;
   assert.equal(sec.title, "SCHÜBLER CHORALES");
-  assert.deepEqual(sec.ids, ["bwv645"]);
+  assert.deepEqual(sec.ids, ["bwv645", "bwv649", "bwv650"]);
   const titles = MORE_SECTIONS.map((s) => s.title);
   assert.equal(titles.indexOf("SCHÜBLER CHORALES"), titles.indexOf("LITTLE PRELUDES") + 1);
   for (const id of sec.ids) {
@@ -83,4 +83,58 @@ test("D1121: the reader restrikes a tied note under a sign only where asked (BWV
   const count = (ly: ReturnType<typeof readLy>) => ly.notes.filter((n) => n.voice === "upper" && !n.grace).length;
   assert.equal(count(readLy(path, 0, false)), 664);
   assert.equal(count(readLy(path, 0, false, true)), 668);
+});
+
+/** The notes of every voice struck in [a, b] quarters, as "voice:onset:pitch" with the onset moved by `by` quarters. */
+const struck = (id: string, a: number, b: number, by = 0) => {
+  const f = fugueById(id);
+  return f.voices.flatMap((v, vi) => v.filter((n) => n[0] >= a * f.tpq && n[0] <= b * f.tpq).map((n) => `${vi}:${n[0] / f.tpq + by}:${n[2]}`)).sort();
+};
+
+test("D1122: BWV 649 and 650's dal-segno returns written out exactly as the plan's `return.how` (D1111: always played): 649 quarters 8-56 again from 184 (59 bars), 650 quarters 4.5-54 again from 243 (66 bars)", () => {
+  const f9 = fugueById("bwv649");
+  assert.equal(f9.bars.length, 59);
+  assert.equal(f9.bars.at(-1)!.n, 59);
+  assert.equal(f9.length / f9.tpq, 233);
+  // 192 notes again, each written once (LilyPond's MIDI score plays the return with octave doublings: the plan's 384 = 2 × 192; matched by onset and
+  // pitch class there, as for 650's 441 = 224 notes once and their doublings); 731 + 192 = 923.
+  assert.deepEqual(struck("bwv649", 184, 232), struck("bwv649", 8, 56, 176));
+  assert.equal(struck("bwv649", 184, 232).length, 192);
+  assert.deepEqual(f9.voices.map((v) => v.length), [36, 674, 213]);
+  // The pedal's B♭ held across the sign (bar 2 into bar 3) is held on into the return from bar 46's B♭: three quarters, no note added.
+  const p = f9.voices[2].find((n) => n[0] === 182 * f9.tpq)!;
+  assert.equal(p[1], 3 * f9.tpq);
+  const f0 = fugueById("bwv650");
+  assert.equal(f0.meter, "9/8");
+  assert.equal(f0.bars.length, 66);
+  assert.deepEqual(struck("bwv650", 243, 292.5), struck("bwv650", 4.5, 54, 238.5));
+  assert.equal(struck("bwv650", 243, 292.5).length, 224);
+  assert.deepEqual(f0.voices.map((v) => v.length), [803, 438, 66]);
+  assert.equal(f9.repeats, undefined);
+  assert.equal(f0.repeats, undefined);
+});
+
+test("D1122: the lines: 649 the hymn on top (the band's), the left hand's three stretches one line (offered), the pedal at 16 Fuß; 650 the violin line and the bass offered, the hymn in the pedal at 4 Fuß", () => {
+  const f9 = fugueById("bwv649"), f0 = fugueById("bwv650");
+  assert.deepEqual(f9.voiceNames, ["Right hand (hymn)", "Left hand", "Pedal"]);
+  assert.deepEqual(f9.playable, [1]);
+  assert.equal(f9.defaultVoice, 1);
+  assert.deepEqual(f0.voiceNames, ["Right hand", "Left hand", "Pedal (hymn)"]);
+  assert.deepEqual(f0.playable, [0, 1]);
+  assert.equal(f0.defaultVoice, 0);
+  const range = (f: ReturnType<typeof fugueById>, v: number) => [Math.min(...f.voices[v].map((n) => n[2])), Math.max(...f.voices[v].map((n) => n[2]))];
+  // 649's pedal (written F2-D4) an octave down: never over the cello line's lowest (G2).
+  assert.deepEqual(range(f9, 2), [29, 50]);
+  assert.deepEqual(range(f9, 1), [43, 72]);
+  // 650's hymn (written D4-D5) an octave up, in the alto register.
+  assert.deepEqual(range(f0, 2), [62, 74]);
+  assert.equal(f9.credit, "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM EDITION PETERS 8661 · PUBLIC DOMAIN");
+  assert.equal(f0.credit, "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM THE PETERS BACH-ALBUM · PUBLIC DOMAIN");
+  assert.equal(MORE_TEMPO["bwv649"].median, 66);
+  assert.equal(MORE_TEMPO["bwv650"].median, 84);
+});
+
+test("D1121: 649 has no signs (the NBA: none); 650's as the print has them (bar 30's trill on C is Mutopia's: gone), the return's bar 4 trill again in bar 57", () => {
+  assert.deepEqual(signsOf("bwv649"), []);
+  assert.deepEqual(signsOf("bwv650"), ["4+0 v0 F#4 T", "15+0 v2 F#4 T", "17+0 v2 F#4 T", "27+0 v2 F#4 T", "53+0 v2 A4 T", "57+0 v0 F#4 T"]);
 });
