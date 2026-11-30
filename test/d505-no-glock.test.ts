@@ -6,15 +6,14 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { installFakeAudio } from "./fake-audio.ts";
 import { Chip, TICK, voicing, type Voicing } from "../src/touch/chip.ts";
 import { PATCHES, PRESETS, setPreset, type Patch } from "../src/touch/sound.ts";
 import { GENERIC, playFx, SYNTH_LAYERS, TAILORED, type SubjectFx } from "../src/touch/subject-fx.ts";
 import { MAX_SHIFT_ANY, reachOf, SAMPLED, sampledMidis, setFor } from "../src/touch/sampled.ts";
+import { chipSource } from "./chip-src.ts";
 
 const ctxOf = installFakeAudio(0, true);
-const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const OWN = new Set<Patch>(Object.values(PATCHES));
 const ALL_FX: SubjectFx[] = [GENERIC, ...Object.values(TAILORED).flatMap((t) => [t[1], t[2], t[3], t.inverted, t.augmented].filter((x): x is SubjectFx => !!x))];
 
@@ -50,7 +49,7 @@ test("D505: the count-in's click is band-passed noise, no oscillator (the old sq
   assert.ok(ctx.totalMade() > before, "it sounds");
   assert.equal(ctx.made.get("oscillator") ?? 0, osc, "no oscillator");
   assert.ok(TICK.q < 2 && TICK.decay <= 0.02, "broad and short: no pitch to ring");
-  assert.doesNotMatch(src("src/touch/chip.ts"), /accent \? 2093 : 1568/);
+  assert.doesNotMatch(chipSource(), /accent \? 2093 : 1568/);
 });
 
 // D631 (the owner: "no note may sound in a different octave from the one written"): D505's upward fold withdrawn. What it
@@ -68,7 +67,7 @@ test("D505, D631: every recorded set's reach over its top recording MAX_SHIFT_AN
 });
 
 test("D505: the harpsichord's choirs and a stand-in never read a string more than MAX_SHIFT_ANY off; a loaded neighbour before the synthesized stand-in", () => {
-  const chip = src("src/touch/chip.ts");
+  const chip = chipSource();
   assert.match(chip, /loadedMidis\(set\)\.includes\(x\) && Math\.abs\(x - m\) <= MAX_SHIFT_ANY/);
   assert.doesNotMatch(chip, /Math\.abs\(x - m\) <= 12/);
   assert.equal((chip.match(/const nb = nearestSample\(main, midi, \(m\) => m !== near && Math\.abs\(m - midi\) <= \(inst\.maxShift \?\? MAX_SHIFT_ANY\) && !!loaded\(main, m\)\);/g) ?? []).length, 2);

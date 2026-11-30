@@ -1,0 +1,73 @@
+/** The Latin and rock kits and grooves. Moved from chip.ts (code audit, Phase 2, D1135); move only. */
+import type { LatinBand, LatinPiece } from "../latin-drums.ts";
+import type { KitPiece as RockPiece, RockStyle } from "../rock-drums.ts";
+
+/**
+ * D520 SALSA's and D522 CHORINHO's percussion (chip.ts Chip.latin, latin-drums.ts): the kit's `level` (measured: where
+ * JAZZ QUARTET's brushes sit under their band, the bass heard through a phone's speaker), a phone's share, the cut under
+ * `hp` Hz (the bass's room: the surdo and the tumba keep their thump above it), the share of the room (`send`); each
+ * piece's level (the recordings evened in the build) and its seat (`pan`, seen from the room: salsa's congas right of
+ * the band's middle, the bongos left, the timbales behind a little left, the clave in the middle; chorinho's pandeiro
+ * in the middle, the tamborim left, the agogo right, the ganza left, the surdo behind).
+ */
+export const LATIN_KIT: { level: number; phone: number; hp: number; send: number; band: Readonly<Record<LatinBand, number>>; pieces: Readonly<Record<LatinPiece, readonly [level: number, pan: number]>> } = {
+  level: 0.54,
+  phone: 1.57,
+  hp: 90,
+  send: 0.1,
+  // Each band's share (D522: CHORINHO's regional measured 1.4 dB under where JAZZ's brushes sit). D923: SALSA's bells, clave
+  // and cáscara (its brightest, its own pieces) softer (bell 0.42, bellLow 0.45, timbalBell 0.38, cascara 0.45 before), its
+  // share 1 dB under (1 before).
+  band: { salsa: 0.89, chorinho: 1.17 },
+  pieces: {
+    conga: [0.9, 0.22],
+    slap: [0.8, 0.22],
+    tumba: [0.9, 0.3],
+    bongoHi: [0.7, -0.24],
+    bongoMute: [0.55, -0.24],
+    bongoLo: [0.7, -0.2],
+    bell: [0.34, -0.2],
+    bellLow: [0.38, -0.2],
+    timbalBell: [0.32, -0.1],
+    clave: [0.45, 0.04],
+    hembra: [0.75, -0.12],
+    macho: [0.7, -0.08],
+    rimshot: [0.7, -0.1],
+    cascara: [0.36, -0.1],
+    pandJingle: [0.5, 0.04],
+    pandHit: [0.55, 0.04],
+    pandBass: [0.9, 0.04],
+    pandSlap: [0.75, 0.04],
+    surdo: [1, 0],
+    tamborim: [0.5, -0.2],
+    agogoHi: [0.3, 0.22],
+    agogoLo: [0.32, 0.22],
+    ganza: [0.35, -0.24],
+  },
+};
+/** D520/D522: the band a groove's percussion is. */
+export const LATIN_GROOVE: Readonly<Record<string, LatinBand>> = { salsaBand: "salsa", choroBand: "chorinho" };
+/**
+ * D523, ABBEY ROAD's drums, and D525, KRAUTROCK's (chip.ts Chip.rockDrums: rock-drums.ts on Big Rusty Drums): each piece's
+ * level against the others (the recordings first evened to `ref` LUFS: ROCK_KIT_RMS), the kit's `level` (measured: as
+ * far under its band as JAZZ QUARTET's brushes under theirs, the D523 and D525 rows), a phone's `phone` share, the cut
+ * under `hp` Hz (the bass's room: the kick's thump kept, its boom not), the share of the preset's room (`send`), the
+ * seats (`pan`, seen from the room: the kit behind, a little left, the hi-hat left of it, the floor tom right), and the
+ * strokes' own variation (`vary`: each stroke's level within ±`db` dB and its pitch within ±`cents`, a hash of its time:
+ * no two strokes the same recording played the same, as no drummer strikes twice alike). `styles`: each band's own.
+ */
+export const ROCK_DRUMS = {
+  ref: -30,
+  hp: 45,
+  vary: { db: 1, cents: 8 },
+  // D931: the cymbals softer (hat 0.34, openhat 0.32, crash 0.42, ride 0.3 before): the kit's top, the mix's most over 7 kHz.
+  pieces: { kick: 0.7, snare: 0.62, rim: 0.5, hat: 0.28, openhat: 0.27, crash: 0.34, ride: 0.25, tomHigh: 0.55, tomLow: 0.6 } as Record<RockPiece, number>,
+  pan: { kick: -0.06, snare: -0.08, rim: -0.08, hat: -0.2, openhat: -0.2, crash: 0.06, ride: 0.1, tomHigh: -0.12, tomLow: 0.08 } as Record<RockPiece, number>,
+  styles: {
+    // D931: each 1.5 dB under (1 before): the bands calmer.
+    abbey: { level: 0.84, phone: 1.8, send: 0.14 },
+    motorik: { level: 0.84, phone: 1.25, send: 0.08 },
+  } as Record<RockStyle, { level: number; phone: number; send: number }>,
+};
+/** D523: the groove each rock band's drums play (sound.ts Preset.groove), by style. */
+export const ROCK_GROOVES: Readonly<Record<string, RockStyle>> = { abbeyRock: "abbey", motorik: "motorik" };

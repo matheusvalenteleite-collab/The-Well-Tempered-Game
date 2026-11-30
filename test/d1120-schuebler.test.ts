@@ -109,7 +109,7 @@ test("D1122: BWV 649 and 650's dal-segno returns written out exactly as the plan
   assert.equal(f0.bars.length, 66);
   assert.deepEqual(struck("bwv650", 243, 292.5), struck("bwv650", 4.5, 54, 238.5));
   assert.equal(struck("bwv650", 243, 292.5).length, 224);
-  assert.deepEqual(f0.voices.map((v) => v.length), [803, 438, 66]);
+  assert.deepEqual(f0.voices.map((v) => v.length), [803, 66, 438]);
   assert.equal(f9.repeats, undefined);
   assert.equal(f0.repeats, undefined);
 });
@@ -119,15 +119,16 @@ test("D1122: the lines: 649 the hymn on top (the band's), the left hand's three 
   assert.deepEqual(f9.voiceNames, ["Right hand (hymn)", "Left hand", "Pedal"]);
   assert.deepEqual(f9.playable, [1]);
   assert.equal(f9.defaultVoice, 1);
-  assert.deepEqual(f0.voiceNames, ["Right hand", "Left hand", "Pedal (hymn)"]);
-  assert.deepEqual(f0.playable, [0, 1]);
+  // D1134: the lines by pitch, the bass last.
+  assert.deepEqual(f0.voiceNames, ["Right hand", "Pedal (hymn)", "Left hand"]);
+  assert.deepEqual(f0.playable, [0, 2]);
   assert.equal(f0.defaultVoice, 0);
   const range = (f: ReturnType<typeof fugueById>, v: number) => [Math.min(...f.voices[v].map((n) => n[2])), Math.max(...f.voices[v].map((n) => n[2]))];
   // 649's pedal (written F2-D4) an octave down: never over the cello line's lowest (G2).
   assert.deepEqual(range(f9, 2), [29, 50]);
   assert.deepEqual(range(f9, 1), [43, 72]);
   // 650's hymn (written D4-D5) an octave up, in the alto register.
-  assert.deepEqual(range(f0, 2), [62, 74]);
+  assert.deepEqual(range(f0, 1), [62, 74]);
   assert.equal(f9.credit, "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM EDITION PETERS 8661 · PUBLIC DOMAIN");
   assert.equal(f0.credit, "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM THE PETERS BACH-ALBUM · PUBLIC DOMAIN");
   assert.equal(MORE_TEMPO["bwv649"].median, 66);
@@ -136,21 +137,21 @@ test("D1122: the lines: 649 the hymn on top (the band's), the left hand's three 
 
 test("D1121: 649 has no signs (the NBA: none); 650's as the print has them (bar 30's trill on C is Mutopia's: gone), the return's bar 4 trill again in bar 57", () => {
   assert.deepEqual(signsOf("bwv649"), []);
-  assert.deepEqual(signsOf("bwv650"), ["4+0 v0 F#4 T", "15+0 v2 F#4 T", "17+0 v2 F#4 T", "27+0 v2 F#4 T", "53+0 v2 A4 T", "57+0 v0 F#4 T"]);
+  assert.deepEqual(signsOf("bwv650"), ["4+0 v0 F#4 T", "15+0 v1 F#4 T", "17+0 v1 F#4 T", "27+0 v1 F#4 T", "53+0 v1 A4 T", "57+0 v0 F#4 T"]);
 });
 
 test("D1123: 646, 647, 648: the lines at their stops' octaves, the hymn never offered, 647's repeat always played; 646 and 647 no signs, 648's as the NBA", () => {
   const f6 = fugueById("bwv646"), f7 = fugueById("bwv647"), f8 = fugueById("bwv648");
   const range = (f: ReturnType<typeof fugueById>, v: number) => [Math.min(...f.voices[v].map((n) => n[2])), Math.max(...f.voices[v].map((n) => n[2]))];
   // 646: "2. Clav. 16 Fuß" (the left hand an octave down), "Ped. 4 Fuß" (the hymn an octave up).
-  assert.deepEqual([range(f6, 0), range(f6, 1), range(f6, 2)], [[55, 76], [26, 52], [64, 74]]);
-  assert.deepEqual(f6.playable, [0, 1]);
+  assert.deepEqual([range(f6, 0), range(f6, 1), range(f6, 2)], [[55, 76], [64, 74], [26, 52]]);
+  assert.deepEqual(f6.playable, [0, 2]);
   assert.equal(f6.bars.length, 33);
   // 647: the repeat unfolded (50 bars), the hymn at 4 Fuß.
   assert.equal(f7.bars.at(-1)!.n, 50);
   assert.equal(f7.repeats, undefined);
-  assert.deepEqual(range(f7, 3), [55, 67]);
-  assert.deepEqual(f7.playable, [0, 1, 2]);
+  assert.deepEqual(range(f7, 2), [55, 67]);
+  assert.deepEqual(f7.playable, [0, 1, 3]);
   assert.equal(f7.defaultVoice, 0);
   // 648: the hymn (20 notes) the band's; alto, tenor (first) and the pedal at 16 Fuß offered.
   assert.deepEqual(f8.voices.map((v) => v.length), [20, 122, 129, 155]);
@@ -161,4 +162,23 @@ test("D1123: 646, 647, 648: the lines at their stops' octaves, the hymn never of
   assert.deepEqual(signsOf("bwv647"), []);
   assert.deepEqual(signsOf("bwv648"), ["14+1.5 v1 E4 T", "23+2 v2 D4 QE4", "23+2.5 v2 B3 QC4"]);
   for (const id of ["bwv646", "bwv647", "bwv648"]) assert.equal(PIECE_SOUND[id], "chamberOrgan");
+});
+
+test("D1134: PIPE ORGAN's proposed line-ups for the six (one colour per manual; the pedal at 16 Fuß on orgSubbass, which adds no 16' of its own); the bass last", async () => {
+  const { presetById, PATCHES } = await import("../src/touch/sound.ts");
+  const pr = presetById("chamberOrgan");
+  for (const id of ["bwv645", "bwv646", "bwv647", "bwv648", "bwv649", "bwv650"]) {
+    const f = fugueById(id);
+    const seats = pr.pieces?.[id]?.[f.voices.length];
+    assert.ok(seats && seats.length === f.voices.length, id);
+    for (const [p] of seats!) assert.ok(PATCHES[p], `${id}: ${p}`);
+    // The hymn on the Trompete, never on a line the player is offered.
+    const hymn = f.voiceNames.findIndex((n) => /hymn/.test(n));
+    assert.equal(seats![hymn][0], "orgTrompete", id);
+    assert.ok(!f.playable!.includes(hymn), id);
+    // The last line is the lowest (the phone's bass seat).
+    const low = (v: number) => Math.min(...f.voices[v].map((n) => n[2]));
+    assert.ok(f.voices.every((_, v) => low(v) >= low(f.voices.length - 1)), id);
+  }
+  assert.ok(!PATCHES.orgSubbass.osc.some((o) => (o.octave ?? 0) < 0), "orgSubbass sounds at the note (the import moved it)");
 });

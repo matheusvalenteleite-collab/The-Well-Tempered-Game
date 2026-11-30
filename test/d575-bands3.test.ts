@@ -99,7 +99,7 @@ test("D578: JAZZ QUARTET's I/6 without the piano (its own line-up, its recording
   // Only JAZZ QUARTET (I/6), SID 64 (II/6's alto on the triangle, D603) and BACH BRASS (I/24's and II/17's altos on the second trumpet, D613) have a piece's own line-up.
   // (D632: written here; the seats by range, octave-seats.ts, are merged into Preset.pieces beside them.)
   // D912: and SUPER 16-BIT (BWV 54's layered alto). D1088: and SOLO VOICES (the Mass's Kyrie II, thirteen seats).
-  assert.deepEqual(PRESETS.filter((p) => OWN_PIECES[p.id]).map((p) => p.id).sort(), ["bachBrass", "jazzQuartet", "sid64", "soloVoices", "super16"]);
+  assert.deepEqual(PRESETS.filter((p) => OWN_PIECES[p.id]).map((p) => p.id).sort(), ["bachBrass", "chamberOrgan", "jazzQuartet", "sid64", "soloVoices", "super16"]); // D1134: and PIPE ORGAN (the Schübler Chorales' proposed registration; D1136: the Orgelbüchlein's)
   const b = presetBudget("jazzQuartet", ["wtc1f06"]);
   assert.ok(b.mb < PRESET_MB, `${b.mb}`);
   assert.ok(PATCHES.jqGuitar.sample === "rockGuitar", "the guitar kept (the A/B)");
