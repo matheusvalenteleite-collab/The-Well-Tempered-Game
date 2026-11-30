@@ -68,14 +68,16 @@ const OPTS = {
       // D1142: every real line by the band (D1140's fix): the demonstration is on a silent stand-in line, the sound's own line-up for the piece
       // with a silent seat added. (The classic chip and GAME BOY have no line-up of their own: the stand-in's one note lies before the phrase.)
       const n0 = f.voices.length, voice = OLD ? PH.voice : n0;
+      // D1147: the drums chosen before the stand-in line is added (with it the piece has one more voice and its home drums change:
+      // the organ and band timpani went missing).
+      setBacking(true);
+      setDrumStyle(f.id, 'home');
+      const drums = drumStyleFor(f.id, sound);
       if (!OLD) {
         const pr = presetById(sound), trio = await import('/src/touch/trio.ts');
         const base = sound === trio.TRIO_ID ? trio.trioLayout(f).slots : pr.pieces?.[f.id]?.[n0] ?? pr.by?.[n0];
         window.__wtc.standIn(f, pr, base);
       }
-      setBacking(true);
-      setDrumStyle(f.id, 'home');
-      const drums = drumStyleFor(f.id, sound);
       const bpm = tempoOf(f.id);
       const reading = playReading(f.id);
       const from = barStart(f, PH.fromBar), until = barStart(f, PH.toBar + 1);

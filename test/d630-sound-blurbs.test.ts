@@ -63,11 +63,14 @@ test("D630: the clips under 1 MB in all, each matched to -23 LUFS on the phone m
   assert.ok(total < 1024 * 1024, `${total} bytes`);
 });
 
-test("D630: ORCHESTRA & ORGAN's clip at its last stage; the timpani sounds' clips with their tonic strokes", () => {
-  const c = CLIPS.clips as Record<string, { notes?: string[]; timpAt?: number[] }>;
+test("D630: ORCHESTRA & ORGAN's clip at its last stage; a timpani clip's strokes on the tonic, never on a clash", () => {
+  // D1147: re-rendered with the game's drums as they are now (D891: PIPE ORGAN's timpani withdrawn; the bands' homes a side drum),
+  // so no clip need carry timpani; where one does, its strokes are the arrival's (one to three, none on a clash).
+  const c = CLIPS.clips as Record<string, { notes?: string[]; timpAt?: number[]; drums?: string }>;
   assert.match(c.orchestraOrgan.notes?.join(" ") ?? "", /full complement/);
-  for (const id of ["chamberOrgan", "baroqueBand", "orchestraOrgan"]) {
-    assert.ok((c[id].timpAt?.length ?? 0) >= 1 && (c[id].timpAt?.length ?? 0) <= 3, id);
-    assert.ok(!/clash/.test(c[id].notes?.join(" ") ?? ""), `${id}: a stroke on a clash`);
+  for (const [id, x] of Object.entries(c)) {
+    if (x.drums !== "timpani") continue;
+    assert.ok((x.timpAt?.length ?? 0) >= 1 && (x.timpAt?.length ?? 0) <= 3, id);
+    assert.ok(!/clash/.test(x.notes?.join(" ") ?? ""), `${id}: a stroke on a clash`);
   }
 });
