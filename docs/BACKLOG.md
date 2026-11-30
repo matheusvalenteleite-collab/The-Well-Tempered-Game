@@ -3,7 +3,15 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## Re-measure every band with its bus compressor out (30 November 2026; not started)
+## PSYCH's tenor guitar (30 November 2026; done: A, the lighter crunch, D1106)
+
+The fuzz guitar on the tenor of four (I/20: 6.8 LU under the loudest voice with the bus compressor out, the harpsichord
+6.0) blurs into the band. Page: https://claude.ai/artifact/TYduJC9ujkDP8AXfirD3rD (I/20 from the tenor's entry, the band
+on it and the player on it). A, recommended: lighter crunch (band-fx.ts krautrock guitar lane: input gain 22 -> 10 dB,
+fuzz drive 6 -> 2.5, the gain after it 5 -> 14.1 dB, level-matched); B: clean guitar (k2Clean on the tenor of four, seat
+level 0.75); C: the fuzz +3 dB (seat level 1.41). Nothing changed until the owner picks.
+
+## Re-measure every band with its bus compressor out (30 November 2026; done: D1105, D1106, WTC 3.51)
 
 D1104: the solo measure (D645's tool, the inner-voice audit) sends each voice alone through the band's bus compressor,
 which squeezes it as it never is in the band; the true balance is the voices alone with the bus compressor out. On ABBEY
@@ -42,7 +50,7 @@ Et expecto, Sanctus, Osanna (10-20 lines each). Check Qui sedes's Adagio (bar 73
 **Kyrie I built as the big choruses' prototype (D1096, WTC 3.46); the owner then: "Build all the rest": the Mass complete (D1100,
 WTC 3.47; Gloria/Et in terra and Sanctus/Pleni two pieces each: no metre change inside a piece).** Open: the Mass's sound; the phone
 still cuts sung notes in the densest choruses (Osanna, Pleni, Cum Sancto) at the cap of 28 (D1100): owner's phone test first.
-**BWV 930 in the developer view (D1101, WTC 3.48)** (research: docs/research/BWV-930.md). Waiting for the owner: the print page
+**BWV 930 in the developer view (D1101, WTC 3.48); checked against the NBA (D1107): the four readings as printed, the signs corrected.** (research: docs/research/BWV-930.md). Done: the print page
 (IMSLP's BG/NBA scan, to Drive) to settle four readings (the printed signs accepted, all 22 sounding: D1102), and
 the tempo (quarter = 120 provisional). ORCHESTRA & ORGAN cuts sung notes on a phone in big choruses (its organ): the Mass's sound pick decides. The Mass's default sound waits for
 the owner's pick; the doubling design (D1088) stays available for whichever sound is chosen.

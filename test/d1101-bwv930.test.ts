@@ -35,7 +35,6 @@ const spec = SPECS.find((s) => s.id === "bwv930")!;
 const at = (bar: number, unit: number, midi: number) => everyNote(f).filter((n) => n[0] === (bar - 1) * BAR + unit * U && n[2] === midi);
 const inVoice = (v: number, bar: number, unit: number, midi: number) => f.voices[v].filter((n) => n[0] === (bar - 1) * BAR + unit * U && n[2] === midi);
 const signs = readMusicXml(new URL("data/sources/bach-930/pdmx/4883686.mxl", ROOT).pathname);
-const SIGN = new Map([["trill-mark", "T"], ["mordent", "M"], ["inverted-mordent", "W"]]);
 
 test("D1101: the Prelude in G minor is the one piece of a new section, LITTLE PRELUDES, in the MORE tab only; the real title, no invented name", () => {
   assert.deepEqual(MORE_BACH.filter((x) => x.collection === ("little" as never)).map((x) => x.id), ["bwv930"]);
@@ -52,7 +51,7 @@ test("D1101: the Prelude in G minor is the one piece of a new section, LITTLE PR
   assert.equal(f.short, "PRELUDE IN G MINOR");
   assert.equal(f.bwv, "930");
   assert.equal(f.key, "g");
-  assert.equal(f.credit, "PRELUDE: VERITS99 (MUSESCORE, PDMX) · CC0; ORNAMENT SIGNS AFTER TEMPOVALUED (MUSESCORE) · PUBLIC DOMAIN");
+  assert.equal(f.credit, "PRELUDE: VERITS99 (MUSESCORE, PDMX) · CC0; CHECKED AGAINST THE NEUE BACH-AUSGABE");
   assert.equal(f.source, "https://musescore.com/user/13172/scores/131315");
   assert.equal(pieceWord(f), "PRAELUDIUM");
 });
@@ -99,33 +98,15 @@ test("D1101: the ornaments: all 128 written-out short notes are gone, each of th
   assert.equal(at(3, 1, 54).length + at(3, 2, 55).length, 0, "no F#3 and no second G3");
 });
 
-test("D1101: the 22 signs of the print (TempoValued's file) sit on their notes: 3 trills, 6 mordents, 13 inverted mordents, as the game's signs T, M, W", () => {
+test("D1101, D1107: the 22 signs where the print has them, as the NBA (V/5) prints them: Bach's mordent (the stroke) M, the short wavy line W, the long Trillo T, bar 11's bracketed Doppelt-Cadence from below D", () => {
   assert.equal(signs.parts.reduce((t, p) => t + p.ornaments.length, 0), 22);
-  const found: string[] = [];
-  const onBand: string[] = [];
-  const r = readXmlPiece(spec);
-  for (const fg of r.unrealised!.figures) {
-    const letter = SIGN.get(fg.signs[0])!;
-    assert.equal(fg.signs.length, 1);
-    const on = (fg.bar - 1) * BAR + fg.at;
-    const midi = everyNote(f).find((n) => n[0] === on && n[1] === fg.length && /* the main note's pitch */ true && n[2] === pitchOf(fg.main))?.[2];
-    assert.ok(midi !== undefined, `bar ${fg.bar}: the main note ${fg.main} of the whole length is there`);
-    const sign = (f.ornaments ?? []).find(([, o, , w]) => o === on && w === null && f.voices.some((v) => v.some((n) => n[0] === on && n[2] === midi)));
-    // The sign is on a note the player's voice holds; one the band took (the divisi rule: the held bass under a trill, the inner notes) is the band's, which plays plain (engine.ts).
-    const mine = f.voices.findIndex((v) => v.some((n) => n[0] === on && n[2] === midi));
-    if (mine >= 0) {
-      assert.ok((f.ornaments ?? []).some(([v, o, g]) => v === mine && o === on && g === letter), `bar ${fg.bar} ${fg.main}: sign ${letter}`);
-      found.push(letter);
-    } else onBand.push(`${fg.bar}:${fg.main}:${letter}`);
-    void sign;
-  }
-  const count = (l: string[], k: string) => l.filter((x) => x === k).length;
-  assert.deepEqual(["T", "M", "W"].map((k) => count(found, k)), [3, 4, 11]);
-  assert.deepEqual(onBand.sort(), ["13:A3:M", "15:F#4:M", "39:G4:W", "42:G3:W"].sort(), "four signs sit on notes the band's divisi took");
-  assert.equal(found.length + onBand.length, 22);
-  assert.equal((f.ornaments ?? []).length, 18);
-  // Every sign is the game's own letter (no sign the game cannot play).
-  assert.ok((f.ornaments ?? []).every(([, , g]) => ["T", "M", "W"].includes(g)));
+  const N = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+  const nm = (m: number) => `${N[m % 12]}${Math.floor(m / 12) - 1}`;
+  const got: string[] = [];
+  for (const [v, on, g] of f.ornaments ?? []) got.push(`${Math.floor(on / BAR) + 1} ${nm(f.voices[v].find((n) => n[0] === on)![2])} ${g}`);
+  for (const b of f.bandVoices ?? []) for (const [on, midi, g] of b.orn ?? []) got.push(`${Math.floor(on / BAR) + 1} ${nm(midi)} ${g}`);
+  const NBA = ["3 G3 M", "11 Bb4 W", "11 C5 D", "13 A3 W", "15 F#4 W", "17 D3 M", "19 G3 M", "21 C4 M", "26 G3 M", "27 C3 M", "28 C5 M", "30 Bb4 M", "30 Bb4 T", "31 F3 M", "32 Eb5 M", "32 Eb5 T", "34 G5 W", "39 F#2 W", "39 G4 M", "40 A4 M", "40 D3 M", "42 D4 M"];
+  assert.deepEqual(got.sort(), [...NBA].sort());
 });
 
 test("D1101: the four places where the two files' notes differ (bars 9, 16, 20, 28) are settled as the research's 'looks right' readings; all unverified against the print", () => {
@@ -149,7 +130,7 @@ test("D1101: the four places where the two files' notes differ (bars 9, 16, 20, 
   assert.equal(inVoice(1, 28, 20, 36).length, 0);
   // The unverified readings are marked as such in the code.
   const src = readFileSync(new URL("tools/touch/more-bach.ts", ROOT), "utf8");
-  assert.equal((src.match(/Unverified: [^.]*to check against the print/g) ?? []).length, 3);
+  assert.equal((src.match(/D1107: as the NBA prints it/g) ?? []).length, 4);
 });
 
 test("D1101: after the signs and the four readings the file's notes agree with TempoValued's: every note of that file but three (bars 9 and 20, verits99's readings kept)", () => {
