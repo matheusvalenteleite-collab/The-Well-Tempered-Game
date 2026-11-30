@@ -10,7 +10,7 @@
 // or slow drag), arriving on time, ten moves) while
 // the line keeps one way, else it lifts and the other thumb strikes; no sway. `solo: "player"` mutes the band
 // (ProtoGame's own mute), else the whole mix. Writes <out>/<name>.wav (mono, (L+R)/2) and <name>.json (the notes swayed).
-// D1120: `slideMin` slides only the leaps of at least that many semitones; `join` holds each legato note until the
+// D1124: `slideMin` slides only the leaps of at least that many semitones; `join` holds each legato note until the
 // other thumb takes the next (a JOIN, thumb to thumb).
 // usage: PORT=<port> node tools/touch/gesture/render.cjs <out dir> <jobs.json>
 //   `sway.ons` (D1070): only the notes beginning at these ticks are shaken (the ornaments' own); `shake3` turns the shake's own voices on.
@@ -92,7 +92,7 @@ fs.mkdirSync(outDir, { recursive: true });
           const n = notes[ni], prev = notes[ni - 1];
           const dir = Math.sign(n.step - prev.step);
           const a = g.timeAt(prev.on), on = g.timeAt(n.on), from = Math.max(a + 0.05, on - (job.slideMs !== undefined ? job.slideMs / 1000 : 0.4 * (on - a)));
-          // D1120: `slideMin` (semitones): only the leaps at least that wide are slid (one way per thumb, as the game asks), the rest joined by the other thumb.
+          // D1124: `slideMin` (semitones): only the leaps at least that wide are slid (one way per thumb, as the game asks), the rest joined by the other thumb.
           if (dir && prev.on + prev.dur >= n.on && (!job.slideMin || Math.abs(n.midi - prev.midi) >= job.slideMin) && (!held.dir || held.dir === dir) && on < tEnd && now >= from) {
             held.e = Math.max(held.e, on + 0.01);
             const k = Math.min(1, Math.ceil(((now - from) / Math.max(1e-3, on - from)) * 10) / 10);
@@ -107,7 +107,7 @@ fs.mkdirSync(outDir, { recursive: true });
           const y = g.rows.yOf(n.step);
           g.down(id2, { side, x: xOf(side, job.land ?? 0.5), y, w: W, h: H }, 0);
           if (held) g.up(held.id, 0);
-          // D1120: `join`: a note the next follows legato is held until the other thumb takes the next (a JOIN, thumb to thumb).
+          // D1124: `join`: a note the next follows legato is held until the other thumb takes the next (a JOIN, thumb to thumb).
           const nx = notes[ni];
           const a = g.timeAt(n.on), e = job.join && nx && n.on + n.dur >= nx.on ? g.timeAt(nx.on) + 0.05 : g.timeAt(n.on + n.dur) - 0.02;
           held = { id: id2, side, y, a, e, sway: !job.slides && e - a >= sw.minDur && (!sw.ons || sw.ons.includes(n.on)) };

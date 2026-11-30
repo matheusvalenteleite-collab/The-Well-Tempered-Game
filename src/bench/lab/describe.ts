@@ -90,7 +90,7 @@ export function describe(piece: string, e: LabEvent): string[] {
       const name = (m: number) => pitchName(piece, m);
       const took = e.dragMs !== undefined ? ` · the drag took ${Math.round(e.dragMs)} ms` : "";
       if (e.how === "glide") return [`${at} ↝ ${dragLine(name, e.from, e.to, { glideMs: e.ms ?? 0 })}${took}`];
-      // D1120: the harp's slide (MECH.harpGliss): a glissando across the strings between, or a fresh pluck.
+      // D1124: the harp's slide (MECH.harpGliss): a glissando across the strings between, or a fresh pluck.
       if (e.how === "gliss" || e.how === "pluck") return [`${at} ↝ DRAG: harp ${e.how === "gliss" ? `glissando${e.fill?.length ? ` (${e.fill.length} strings)` : ""}` : "fresh pluck"} (${name(e.from)} → ${name(e.to)})${took}`];
       return [`${at} ↝ ${dragLine(name, e.from, e.to, { fill: { kind: e.how, notes: e.fill ?? [] } })}${took}`];
     }

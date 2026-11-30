@@ -1,5 +1,5 @@
 /**
- * D1121: THE BIG CHORUSES ON THE TWO SYNTHESIZED SOUNDS (a listening page, public/dev/mass-chorus-sound/; no default changes): SWITCHED-ON
+ * D1125: THE BIG CHORUSES ON THE TWO SYNTHESIZED SOUNDS (a listening page, public/dev/mass-chorus-sound/; no default changes): SWITCHED-ON
  * ("analog") and SID 64 seat every line of the Mass's ten-to-twenty-line choruses on a simple timbre of its family (sound.ts anaVoice… and
  * sidVoice…, tools/touch/octaves/family-seats.ts FAMILY_SEATS and FAMILY_PLACES), in an orderly spread: the voices in the middle, the strings
  * left, the winds right, the brass (and the timpani) behind on the right, the continuo in the middle. Nothing else uses the new patches.
@@ -20,7 +20,7 @@ const NEW: Record<string, Record<string, PatchId>> = {
   sid64: { voice: "sidVoice", wood: "sidWind", strings: "sidString", brass: "sidBrass", timp: "sidTimp", continuo: "sidFloor" },
 };
 
-test("D1121: the family timbres are synthesized (no recordings), dry, and used by no preset's own slots", () => {
+test("D1125: the family timbres are synthesized (no recordings), dry, and used by no preset's own slots", () => {
   for (const ids of Object.values(NEW))
     for (const id of Object.values(ids)) {
       assert.ok(PATCHES[id], id);
@@ -35,7 +35,7 @@ test("D1121: the family timbres are synthesized (no recordings), dry, and used b
   for (const p of ["analog", "sid64"]) for (const id of presetById(p).slots!) assert.ok(!own.has(id), `${p}'s slots`);
 });
 
-test("D1121: every line of the twelve big choruses seated on its family's timbre; the spread: voices middle, strings left, winds right, brass behind right, continuo middle", () => {
+test("D1125: every line of the twelve big choruses seated on its family's timbre; the spread: voices middle, strings left, winds right, brass behind right, continuo middle", () => {
   for (const sound of ["analog", "sid64"]) {
     const ids = NEW[sound];
     for (const id of MASS) {
@@ -62,7 +62,7 @@ test("D1121: every line of the twelve big choruses seated on its family's timbre
   assert.equal(familyPlace("orchestraOrgan", "wood", 0, 3), null, "the other sounds keep their own voicing");
 });
 
-test("D1121: on a phone the synthesized sounds hold the larger cap (VOICE_CAP.phone, 32) even for a big chorus; the sustained recordings' chorus cap stays 28", () => {
+test("D1125: on a phone the synthesized sounds hold the larger cap (VOICE_CAP.phone, 32) even for a big chorus; the sustained recordings' chorus cap stays 28", () => {
   installFakeAudio(5, true);
   const chip = new Chip();
   chip.bigChorus = true;

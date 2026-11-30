@@ -398,7 +398,7 @@ interface Held {
    */
   coule?: { i: number; notes: number[]; at: number[]; next: number; v: ReturnType<typeof voicing>; play: Play; dead?: boolean };
   /**
-   * D1120, THE HARP'S GLISSANDO (MECH.harpGliss): a slide over a fourth or more under way on the harp: its arrival note (track
+   * D1124, THE HARP'S GLISSANDO (MECH.harpGliss): a slide over a fourth or more under way on the harp: its arrival note (track
    * index) and the note slid from, the strings it sweeps (MIDI, in travel order), how many have sounded and how many the thumb
    * has passed, when the last were sounded (the audio clock); the sweep's start and the time by which it is over (the game's clock, timeAt).
    */
@@ -3445,7 +3445,7 @@ export class ProtoGame {
     }
   }
   /**
-   * D1120, THE HARP'S GLISSANDO (MECH.harpGliss; FLUTE & HARP's harp): while the thumb slides toward a note a fourth or more away,
+   * D1124, THE HARP'S GLISSANDO (MECH.harpGliss; FLUTE & HARP's harp): while the thumb slides toward a note a fourth or more away,
    * the strings between (harp-gliss.ts harpGliss: one per letter, as the pedals stand at the arrival) sound as the thumb passes
    * each on its way to where the slide arrives (slideReach: the strings evenly over the first HARP_GLISS.by of it), but none
    * before its time (harpSound: the sweep spread over the time left before the note is due), spread over the time between frames, each HARP_GLISS.db under the note slid from's level, left to its own decay (never stopped by the strikes after it). Seen going as
@@ -3473,7 +3473,7 @@ export class ProtoGame {
     h.harp.reach = Math.max(h.harp.reach, harpPassed(h.harp.notes.length, (r.travel - dead) / Math.max(1, r.need - dead)));
     this.harpSound(h);
   }
-  /** D1120: each frame, a glissando under way kept on as its time comes (harpSound). */
+  /** D1124: each frame, a glissando under way kept on as its time comes (harpSound). */
   private harpFrames() {
     for (const h of this.held.values()) {
       const hg = h.harp;
@@ -3486,7 +3486,7 @@ export class ProtoGame {
     }
   }
   /**
-   * D1120: the glissando's strings the thumb has passed, but none before its time (harp-gliss.ts harpDue: the sweep spread from
+   * D1124: the glissando's strings the thumb has passed, but none before its time (harp-gliss.ts harpDue: the sweep spread from
    * its start to just before the note is due, so a slow drag sweeps slowly and the sweep ends as the note comes), sounded now,
    * spread over the time since the last (harpSpread), each HARP_GLISS.db under the note slid from.
    */
@@ -3505,7 +3505,7 @@ export class ProtoGame {
   }
   /**
    * D426: a letter's alteration (semitones; 0 C … 6 B) at tick `on`: the latest note on it in its bar, in any voice, else the key
-   * signature. D1120 (`local`): else the signature of the key at that moment (fugue.ts keyAt: a harp's pedals set for it).
+   * signature. D1124 (`local`): else the signature of the key at that moment (fugue.ts keyAt: a harp's pedals set for it).
    */
   private alterAt(on: number, letter: number, local = false): number {
     const barOn = [...this.f.bars].reverse().find((b) => b.on <= on)?.on ?? 0;
@@ -4190,7 +4190,7 @@ export class ProtoGame {
     const pitches = v.ok || v.wrong === undefined ? chord.map((j) => notes[j].midi) : [v.wrong];
     // D1072: a bowed string's slide under MECH.slideGlide "enter" or "speed": the arriving note's own (below), not the sound going on.
     const strSlide = slide && MECH.glenn && MECH.slideGlide !== "follow" && !piano && h.sounds.length === 1 && pitches.length === 1 && this.bowedString(h.k);
-    // D1120 (MECH.harpGliss): the harp's slide a fresh pluck (after the glissando's strings, harpTrack), never a glide or a grace.
+    // D1124 (MECH.harpGliss): the harp's slide a fresh pluck (after the glissando's strings, harpTrack), never a glide or a grace.
     const harpSlide = slide && harpNow((sv?.v ?? voiceV).patch) && pitches.length === 1 && !(v.ok && this.ornaments.has(`${this.voiceOf(h.k, i)}:${notes[i].on}`));
     // D213: the subject's effect under the note (the note's own sound below, its last made).
     for (const sd of h.fx ?? []) sd.stop();
@@ -4202,7 +4202,7 @@ export class ProtoGame {
     // D376 (MECH.glenn): over-legato's notes given way to before the last ring no further (never past the next note but one).
     if (MECH.glenn) this.rings.strike(h.k, this.chip.ctx.currentTime);
     if (harpSlide) {
-      // D1120 (MECH.harpGliss), THE HARP'S SLIDE: the note slid on to plucked afresh (no pitch slide, no slur: a harpist's), the
+      // D1124 (MECH.harpGliss), THE HARP'S SLIDE: the note slid on to plucked afresh (no pitch slide, no slur: a harpist's), the
       // string slid from left ringing; over a fourth or more the glissando's strings have sounded on the way (harpTrack).
       const now = this.chip.ctx.currentTime;
       for (const sd of h.sounds) sd.stop(now + HARP_GLISS.ringS);
@@ -4263,7 +4263,7 @@ export class ProtoGame {
         }
         // D376 (MECH.glenn): over-legato: on harpsichord, lute and piano the note given way to rings until its
         // thumb lifts (at least the old join, or inside a slide's slur its ring; at most the cap).
-        // D1120 (MECH.harpGliss): a join on the harp a fresh pluck, the string given way to left ringing (a harp's strings ring on).
+        // D1124 (MECH.harpGliss): a join on the harp a fresh pluck, the string given way to left ringing (a harp's strings ring on).
         if (harpNow((sv?.v ?? voiceV).patch)) {
           for (const sd of o.sounds) sd.stop(this.chip.ctx.currentTime + HARP_GLISS.ringS);
           o.sounds = [];

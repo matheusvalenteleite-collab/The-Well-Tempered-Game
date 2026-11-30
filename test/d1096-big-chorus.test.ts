@@ -280,7 +280,7 @@ test("D1096: Kyrie I's legend by family: the voices one by one, the instruments 
 test("D1096: the seats by family: on every sound Kyrie I has thirteen seats, strings on the sound's strings, woodwinds on its winds, the choir on its choir seats, the continuo on its bass, not all on the last slot", async () => {
   const { SEATS } = await import("../src/touch/seats/more-bach.ts");
   const { presetById } = await import("../src/touch/sound.ts");
-  // (D1121: SWITCHED-ON and SID 64's family timbres are tested in test/d1121-chorus-synth-seats.test.ts.)
+  // (D1125: SWITCHED-ON and SID 64's family timbres are tested in test/d1125-chorus-synth-seats.test.ts.)
   const sounds = Object.keys(SEATS).filter((s) => SEATS[s][ID] && !FAMILY_PLACES[s]);
   // (The synthesized sounds with no recorded instrument have no rows: every sound the seats generator covers.)
   assert.equal(sounds.length, 18, `${sounds.length} sounds`);

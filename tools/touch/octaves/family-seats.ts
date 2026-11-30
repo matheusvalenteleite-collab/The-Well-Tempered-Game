@@ -43,7 +43,7 @@ export const FAMILY_SEATS: Readonly<Record<string, Lists>> = {
   chorinho: { wood: ["c2Flute", "c2Flute", "c2Clarinet", "c2Clarinet"] },
   bossaNova: { wood: ["b2Flute", "b2Flute", "b2Sax", "b2Sax"] },
   vaudeville: { wood: ["vdClarinet", "vdClarinet", "vdClarinet", "vdBassoon"], brass: ["vdTuba"] },
-  // D1121 (the listening page for the Mass's big choruses on synthesized sounds; no default changes): SWITCHED-ON and SID 64 seat each family on a
+  // D1125 (the listening page for the Mass's big choruses on synthesized sounds; no default changes): SWITCHED-ON and SID 64 seat each family on a
   // simple timbre of its own (sound.ts anaVoice… / sidVoice…): the sung voices a soft round tone, the strings a reedy one, the winds a hollow
   // flute-like one, the brass (the timpani with them) an edged one, the continuo a firm round bass. One timbre a family, the timpani (a brass line by name) a short thump of their own.
   analog: { timpani: ["anaTimp"], voice: ["anaVoice"], wood: ["anaWind"], strings: ["anaString"], brass: ["anaBrass"], continuo: ["anaBass"] },
@@ -51,7 +51,7 @@ export const FAMILY_SEATS: Readonly<Record<string, Lists>> = {
 };
 
 /**
- * D1121: a synthesized sound's own places for the families (pan, level), an orderly spread: the sung voices in the middle (close together),
+ * D1125: a synthesized sound's own places for the families (pan, level), an orderly spread: the sung voices in the middle (close together),
  * the strings to the left, the winds to the right, the brass (the timpani with them) behind on the right, the continuo in the middle. Only the
  * sounds listed; every other sound keeps the pan of the sound's own voicing (chip.ts voicing). `rear` is the level of the instruments behind.
  */
@@ -60,7 +60,7 @@ export const FAMILY_PLACES: Readonly<Record<string, { voice: readonly [number, n
   sid64: { voice: [-0.14, 0.14], strings: [-0.6, -0.25], wood: [0.25, 0.6], brass: [0.6, 0.8], continuo: 0, rear: 0.84 },
 };
 
-/** D1121: the seat (pan, level) of the k-th of n lines of a family on a sound with FAMILY_PLACES, else null (the sound's own voicing). */
+/** D1125: the seat (pan, level) of the k-th of n lines of a family on a sound with FAMILY_PLACES, else null (the sound's own voicing). */
 export function familyPlace(sound: string, fam: Family, k: number, n: number): { pan: number; gain?: number } | null {
   const pl = FAMILY_PLACES[sound];
   if (!pl) return null;
@@ -92,9 +92,9 @@ export function familyPatches(sound: string, families: readonly Family[], slots:
   const rank = { voice: 0, wood: 0, strings: 0, brass: 0, continuo: 0 };
   return families.map((fam, v) => {
     const k = rank[fam]++;
-    // D1121: a synthesized sound's timpani line (a brass line named Timpani) its thump.
+    // D1125: a synthesized sound's timpani line (a brass line named Timpani) its thump.
     if (fam === "brass" && own.timpani && /^timpani/i.test(names[v] ?? "")) return own.timpani[0];
-    // D1121: a synthesized sound's one voice timbre for every sung line.
+    // D1125: a synthesized sound's one voice timbre for every sung line.
     if (fam === "voice" && own.voice) return own.voice[0];
     // The choir: the sound's choir seats, top to bottom (five sung voices: its five slots, one each).
     if (fam === "voice") return slots[sung <= 1 ? 0 : Math.round((k * (slots.length - 1)) / (sung - 1))];

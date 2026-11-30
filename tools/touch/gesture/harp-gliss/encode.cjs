@@ -1,4 +1,4 @@
-// D1120, THE HARP'S SLIDE: render.cjs's clips (jobs.json: A today, B the harpist's glissando, each with the band and the harp alone)
+// D1124, THE HARP'S SLIDE: render.cjs's clips (jobs.json: A today, B the harpist's glissando, each with the band and the harp alone)
 // encoded for public/dev/harp-gliss/: each matched to -20 LUFS integrated (ffmpeg ebur128; measured again as decoded and corrected,
 // up to four passes, to within 0.3 LU), a limiter at -1 dBFS, a 1.5 s fade-out, MP3 96 kbps mono. Writes <out>/clips.json too
 // (the measured loudness and the seconds where the thumb slid).

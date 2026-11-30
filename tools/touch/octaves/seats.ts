@@ -286,7 +286,7 @@ export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
   const cands = [...new Set([...Object.values(p.by ?? {}).flatMap((sl) => (sl ?? []).map((x) => x[0])), ...(p.slots ?? [])])].filter((id): id is PatchId => !!id && !!PATCHES[id as PatchId]?.sample);
   const out: Record<string, Record<number, Slot[]>> = {};
   const log: string[] = [];
-  // D1121: a synthesized sound with family seats (family-seats.ts) has no recordings to stretch, but its big choruses are still seated.
+  // D1125: a synthesized sound with family seats (family-seats.ts) has no recordings to stretch, but its big choruses are still seated.
   const synthFamilies = !cands.length && !!FAMILY_PLACES[sound];
   if (!cands.length && !synthFamilies) return { seats: out, log };
   // (The band's bass instruments: an upper voice takes one only where no other serves.)
@@ -304,7 +304,7 @@ export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
       setPieceLayout(null);
       const lines = f.voices.map((vs, v) => [...vs, ...(f.bandVoices ?? []).filter((x) => x.of === v && !x.as).flatMap((x) => x.notes)].map((n) => n[2]));
       const ids = familyPatches(sound, f.families!, p.slots!, lines, excess, NEAR_TOL, f.voiceNames);
-      // D1121: a synthesized sound with its own places for the families (family-seats.ts FAMILY_PLACES): their pan and level.
+      // D1125: a synthesized sound with its own places for the families (family-seats.ts FAMILY_PLACES): their pan and level.
       const rank: Record<string, number> = {};
       const total: Record<string, number> = {};
       for (const fam of f.families!) total[fam] = (total[fam] ?? 0) + 1;

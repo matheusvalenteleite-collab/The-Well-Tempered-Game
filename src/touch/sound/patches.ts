@@ -246,7 +246,7 @@ export const PATCHES = {
   sidSaw: P({ osc: [{ wave: "saw" }], filter: { freq: 4000, hz: true, q: 0.7 }, amp: { a: 0.002, d: 0.3, s: 0.55, r: 0.04 }, level: 0.5 }),
   sidTri: P({ osc: [{ wave: "triangle", gain: 0.6 }, { wave: "fmBell", gain: 0.6 }], amp: { a: 0.004, d: 0.3, s: 0.75, r: 0.05 }, level: 0.29 }),
   sidBass: P({ osc: [{ wave: "saw" }], pwm: { width: 0.35, depth: 0, rate: 0 }, filter: { freq: 1400, hz: true, q: 3, env: 2.5, envDecay: 0.12 }, hp: 120, amp: { a: 0.002, d: 0.3, s: 0.7, r: 0.04 }, level: 0.45 }),
-  // D1121: SID 64's family timbres for the big choruses' listening page (10+ lines, seated by family in tools/touch/octaves/family-seats.ts;
+  // D1125: SID 64's family timbres for the big choruses' listening page (10+ lines, seated by family in tools/touch/octaves/family-seats.ts;
   // no other piece uses them): the chip's own waves, a simple tone for each family, so that thirteen to twenty lines stay clear.
   sidVoice: P({ osc: [{ wave: "triangle", gain: 0.7 }, { wave: "triangle", octave: 1, gain: 0.45 }], amp: { a: 0.04, d: 0.3, s: 0.85, r: 0.09 }, vib: { depth: 8, rate: 5.4, delay: 0.4 }, level: 0.52 }),
   sidString: P({ osc: [{ wave: "saw" }], pwm: { width: 0.3, depth: 0.08, rate: 0.9 }, filter: { freq: 4200, hz: true, q: 0.7 }, amp: { a: 0.02, d: 0.3, s: 0.8, r: 0.06 }, vib: { depth: 8, rate: 5.2, delay: 0.4 }, level: 0.414 }),
@@ -360,7 +360,7 @@ export const PATCHES = {
   solNasal: P({ osc: [{ wave: "saw" }], pwm: { width: 0.12, depth: 0.07, rate: 0.35, clock: true }, filter: { freq: 7, q: 2, env: 1.8, envDecay: 0.04, poles: 4 }, amp: { a: 0.004, d: 0.2, s: 0.85, r: 0.04 }, vib: { depth: 5, rate: 4.6, delay: 0.5 }, drift: { cents: 3, rate: 0.13 }, level: 0.5 }),
   solBloop: P({ osc: [{ wave: "square" }, { wave: "saw", gain: 0.5 }, { wave: "saw", detune: 7, gain: 0.25 }], filter: { freq: 6, q: 7, env: 4, envDecay: 0.07, poles: 4 }, amp: { a: 0.002, d: 0.3, s: 0.6, r: 0.04 }, drift: { cents: 3, rate: 0.07 }, autopan: { rate: 0.23, depth: 0.1 }, level: 0.2 }),
   solBass: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: 8, gain: 0.35 }, { wave: "square", octave: -1, gain: 0.4 }, { wave: "triangle", octave: 1, gain: 0.12 }], filter: { freq: 1400, hz: true, q: 1.4, env: 5, envDecay: 0.08, poles: 4 }, drive: 0.6, hp: 45, amp: { a: 0.002, d: 0.22, s: 0.45, r: 0.05 }, drift: { cents: 2, rate: 0.05 }, level: 0.336 }),
-  // D1121: SWITCHED-ON's family timbres for the big choruses' listening page (10+ lines, seated by family in tools/touch/octaves/family-seats.ts;
+  // D1125: SWITCHED-ON's family timbres for the big choruses' listening page (10+ lines, seated by family in tools/touch/octaves/family-seats.ts;
   // no other piece uses them): simple Carlos-like tones, dry, one for each family: a soft round voice, a reedy string, a hollow flute-like wind,
   // an edged brass with a quick attack, a short pitched thump, a firm round bass.
   anaVoice: P({ osc: [{ wave: "triangle", gain: 0.7 }, { wave: "sine", octave: 1, gain: 0.4 }], filter: { freq: 3.2, q: 0.8, env: 0.8, envDecay: 0.2 }, amp: { a: 0.07, d: 0.3, s: 0.85, r: 0.14 }, vib: { depth: 5, rate: 5, delay: 0.45 }, drift: { cents: 3, rate: 0.11 }, level: 0.425 }),

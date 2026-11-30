@@ -330,7 +330,7 @@ export function slidePitch(from: number, to: number, y0: number, yTo: number, y:
  *   HARPSICHORD, ORGAN, THE COULÉ: a slide over a third or more fills in the scale steps between
  *     (couleFill), played quickly just before the arrival so the arrival stays on time (couleTiming); a
  *     slide over a step stays the plain join (D376: struck on arrival).
- *   (LUTE, THE LEFT-HAND SLUR: D510 withdrew the lute; D1120 removed its dormant slur and long-leap glissando, which no
+ *   (LUTE, THE LEFT-HAND SLUR: D510 withdrew the lute; D1124 removed its dormant slur and long-leap glissando, which no
  *     sound could reach and which D1108 forbids: a lutist's long leap is a fresh pluck. A lute brought back would take
  *     the faithful rule: a hammer-on or pull-off up to a tone, a short slide up to a minor third, beyond it a fresh pluck.)
  */

@@ -1,5 +1,5 @@
 /**
- * D1120, THE HARP'S SLIDE AS A HARPIST'S GLISSANDO (MECH.harpGliss, off by default until the owner has listened): the strings
+ * D1124, THE HARP'S SLIDE AS A HARPIST'S GLISSANDO (MECH.harpGliss, off by default until the owner has listened): the strings
  * strictly between the two notes, one per letter as the pedals stand, in the direction of travel; nothing to sweep under a
  * fourth (a fresh pluck); never a glide on the harp; the string slid from left ringing. And the lute's dormant glide gone.
  */
@@ -18,7 +18,7 @@ const C_MAJOR = () => 0;
 // Steps as protos.ts numbers them (C4 = 28: naturalOf(28) = 60).
 const n = (step: number, midi: number) => ({ step, midi });
 
-test("D1120: the switch off by default (today's harp until the owner has listened), offered in the Lab", () => {
+test("D1124: the switch off by default (today's harp until the owner has listened), offered in the Lab", () => {
   assert.equal(MECH_DEFAULTS.harpGliss, false);
   assert.ok(MECH_SPEC.some((r) => r.key === "harpGliss"));
   assert.ok(isHarp(PATCHES.seaHarp));
@@ -35,7 +35,7 @@ test("D1120: the switch off by default (today's harp until the owner has listene
   }
 });
 
-test("D1120: the strings strictly between, one per letter as the pedals stand, in the direction of travel", () => {
+test("D1124: the strings strictly between, one per letter as the pedals stand, in the direction of travel", () => {
   // C4 up to G4 (a fifth): D E F.
   assert.deepEqual(harpGliss(n(28, 60), n(32, 67), C_MAJOR), [62, 64, 65]);
   // G4 down to C4: F E D (the hand's way).
@@ -53,7 +53,7 @@ test("D1120: the strings strictly between, one per letter as the pedals stand, i
   }
 });
 
-test("D1120: a second or a third has nothing to sweep (a fresh pluck); a fourth is the first glissando", () => {
+test("D1124: a second or a third has nothing to sweep (a fresh pluck); a fourth is the first glissando", () => {
   assert.deepEqual(harpGliss(n(28, 60), n(29, 62), C_MAJOR), []);
   assert.deepEqual(harpGliss(n(28, 60), n(30, 64), C_MAJOR), [], "a major third");
   assert.deepEqual(harpGliss(n(30, 64), n(28, 60), C_MAJOR), [], "a third down");
@@ -62,7 +62,7 @@ test("D1120: a second or a third has nothing to sweep (a fresh pluck); a fourth 
   assert.ok(HARP_GLISS.db <= -9 && HARP_GLISS.db >= -12, "noticeably quieter than a pluck");
 });
 
-test("D1120: the strings sound as the hand passes them, spread over the time between moves", () => {
+test("D1124: the strings sound as the hand passes them, spread over the time between moves", () => {
   assert.equal(harpPassed(3, 0), 0);
   assert.equal(harpPassed(3, -0.2), 0, "the other way: none");
   assert.equal(harpPassed(3, (HARP_GLISS.by / 3) * 0.99), 0);
@@ -87,7 +87,7 @@ test("D1120: the strings sound as the hand passes them, spread over the time bet
   assert.ok(harpSpread(2, 5).at(-1)! <= HARP_GLISS.spreadMaxS, "a slow move: within the longest spread");
 });
 
-test("D1120 (D1108): the lute's dormant long-leap glissando is gone", () => {
+test("D1124 (D1108): the lute's dormant long-leap glissando is gone", () => {
   assert.equal((glenn as Record<string, unknown>).luteSlur, undefined);
   assert.equal((glenn as Record<string, unknown>).LUTE_SLUR, undefined);
   assert.equal(glenn.keyboardSlide("lute"), null);
@@ -136,7 +136,7 @@ function run(harpGlissOn: boolean, pick: (a: M, b: M) => boolean, dur = 0.25) {
 const leap = (a: M, b: M) => Math.abs(a.midi - b.midi) >= 7 && Math.abs(a.step - b.step) >= 4;
 const third = (a: M, b: M) => Math.abs(a.step - b.step) === 2 && Math.abs(a.midi - b.midi) <= 4;
 
-test("D1120: on the harp a slide over a leap sweeps the strings between (lighter), then plucks the note; no glide", () => {
+test("D1124: on the harp a slide over a leap sweeps the strings between (lighter), then plucks the note; no glide", () => {
   const on = run(true, leap);
   const glides = on.heard.flatMap((h) => h.glides);
   assert.deepEqual(glides, [], "never a pitch slide on the harp");
@@ -157,14 +157,14 @@ test("D1120: on the harp a slide over a leap sweeps the strings between (lighter
   assert.ok(a.stop !== undefined && a.stop >= b.at + HARP_GLISS.ringS - 0.02, "the string slid from left ringing");
 });
 
-test("D1120: the switch off, the harp's slide as today (no strings swept)", () => {
+test("D1124: the switch off, the harp's slide as today (no strings swept)", () => {
   const off = run(false, leap);
   const on = run(true, leap);
   assert.ok(off.heard.length < on.heard.length, `${off.heard.length} sounds off, ${on.heard.length} on`);
   assert.equal(off.heard.filter((h) => (h.p.level ?? 1) < 0.5 * (off.heard[0].p.level ?? 1)).length, 0);
 });
 
-test("D1120: a slide over a third on the harp: a fresh pluck, nothing swept, no grace, no glide", () => {
+test("D1124: a slide over a third on the harp: a fresh pluck, nothing swept, no grace, no glide", () => {
   const r = run(true, third);
   assert.equal(r.heard.length, 2, `${r.heard.map((h) => h.midi)}`);
   assert.deepEqual(r.heard.flatMap((h) => h.glides), []);

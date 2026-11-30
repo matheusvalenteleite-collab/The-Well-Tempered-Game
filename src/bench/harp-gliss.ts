@@ -1,5 +1,5 @@
 /**
- * D1120, THE HARP'S SLIDE AS A HARPIST'S GLISSANDO (behind MECH.harpGliss, off: today's). D1108's rule: a classical instrument
+ * D1124, THE HARP'S SLIDE AS A HARPIST'S GLISSANDO (behind MECH.harpGliss, off: today's). D1108's rule: a classical instrument
  * plays only as its players can. A harpist cannot bend, slur or slide a pitch; the hand can sweep across the strings, each
  * string sounding as the pedals set it. FLUTE & HARP's harp (the recording `seaHarp`, the only classical plucked instrument
  * the game has) therefore answers the player's gestures so:
@@ -37,13 +37,13 @@ export const HARP_GLISS = {
   ringS: 0.8,
 } as const;
 
-/** D1120: the harp (FLUTE & HARP's recording). */
+/** D1124: the harp (FLUTE & HARP's recording). */
 export const isHarp = (patch: { sample?: string } | null | undefined): boolean => patch?.sample === "seaHarp";
-/** D1120: the harpist's gestures in force for this voice's patch (MECH.harpGliss, under Glenn's mechanics). */
+/** D1124: the harpist's gestures in force for this voice's patch (MECH.harpGliss, under Glenn's mechanics). */
 export const harpNow = (patch: { sample?: string } | null | undefined): boolean => MECH.glenn && MECH.harpGliss && isHarp(patch);
 
 /**
- * D1120: the strings a slide from `from` to `to` sweeps: those strictly between, in the order the hand travels, one per
+ * D1124: the strings a slide from `from` to `to` sweeps: those strictly between, in the order the hand travels, one per
  * letter, each `alter`ed as the pedals stand (semitones, by letter 0 C … 6 B). Under a fourth: none (a fresh pluck).
  */
 export function harpGliss(from: { step: number; midi: number }, to: { step: number; midi: number }, alter: (letter: number) => number): number[] {
@@ -52,7 +52,7 @@ export function harpGliss(from: { step: number; midi: number }, to: { step: numb
 }
 
 /**
- * D1120: how many of the glissando's `n` strings the hand has passed, the thumb `u` of its way (0 at the note slid from, 1 where
+ * D1124: how many of the glissando's `n` strings the hand has passed, the thumb `u` of its way (0 at the note slid from, 1 where
  * the game takes the slide as arrived and plucks the note: slide-rule.ts slideReach): the strings spread evenly over the first
  * `HARP_GLISS.by` of that way, so the last has sounded before the arrival.
  */
@@ -62,7 +62,7 @@ export function harpPassed(n: number, u: number): number {
 }
 
 /**
- * D1120: how many of the `n` strings may have sounded by time `now`, the sweep begun at `t0` and to be over by `end` (s, one
+ * D1124: how many of the `n` strings may have sounded by time `now`, the sweep begun at `t0` and to be over by `end` (s, one
  * clock): a slow drag's sweep spread over the time before the note slid to, not bunched as the thumb sets off; past `end`
  * (a late slide), all of them as the thumb passes them.
  */
@@ -73,7 +73,7 @@ export function harpDue(n: number, t0: number, end: number, now: number): number
   return n === 1 ? 1 : Math.min(n, 1 + Math.floor(((n - 1) * (now - t0)) / (end - t0) + 1e-9));
 }
 
-/** D1120: the onsets (s after now) of `n` strings passed between two moves `dtS` apart: spread over that time, each at least minGapS apart. */
+/** D1124: the onsets (s after now) of `n` strings passed between two moves `dtS` apart: spread over that time, each at least minGapS apart. */
 export function harpSpread(n: number, dtS: number): number[] {
   if (n <= 0) return [];
   const span = Math.max(0, Math.min(HARP_GLISS.spreadMaxS, Number.isFinite(dtS) ? dtS : 0));

@@ -90,7 +90,7 @@ test("D426: the coulé's timing: the travel shared out, at most the ornament uni
   assert.ok(COULE_MIN_S > 0.02 && COULE_MIN_S < 0.04);
 });
 
-// D1120: the lute's left-hand slur and long-leap glissando (luteSlur) removed: no sound could reach them (D510) and D1108 forbids the glissando.
+// D1124: the lute's left-hand slur and long-leap glissando (luteSlur) removed: no sound could reach them (D510) and D1108 forbids the glissando.
 
 // ---- The engine, driven by synthetic thumbs (tools/lab/lab-synth.ts), the player's sounds recorded. ----
 
