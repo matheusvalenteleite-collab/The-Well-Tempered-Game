@@ -162,7 +162,31 @@ entries, tempi, a sound with a listening page.
 After either: the Kyrie trilogy small settings (672-674) and 679, 681, 683, 685 as short pieces; the large cantus
 settings once the owner has heard how a band-played cantus feels.
 
-## 6. Questions for the owner
+## 6a. The owner's rulings (30 November 2026; decision numbers to be taken at merge)
+
+1. **First slice: the St Anne fugue.** It waits on D1078's tempo map (metre changes at bars 37 and 82).
+2. **Sound: organ, heard first** (a listening page with A/B clips before it ships).
+3. **One area for all the organ works, with subdivisions.** MORE BACH gets a single ORGAN area holding, in time, the organ
+   works as sub-folders: CLAVIER-ÜBUNG III (St Anne, the chorale preludes large and small), and later the Schübler
+   chorales, the Orgelbüchlein, the preludes and fugues, the trio sonatas (docs/research/ORGAN-TRIO-SONATAS.md) and so on.
+   Today MORE BACH's folders are one level deep (`lite.ts` SECTION_OF); this needs a second level (an area folder whose
+   contents are folders). The four Duets stay where they are: they are harpsichord duets from the same print, not organ
+   works (a cross-reference line inside CLAVIER-ÜBUNG III could point to them).
+4. **The picker reworked (done on this branch, see below).** IMSLP: the owner will download files by hand when asked.
+
+## 6b. The MORE BACH picker (built on this branch at the owner's request, 30 November 2026)
+
+- **Coming back from a piece, the list is as the player left it:** the folders they opened stay open (kept on the device),
+  the folder holding the piece just played opens, and the list returns to where it was scrolled (for the visit). Before,
+  the phone's selection screen rebuilt the list closed and at the top. `src/bench/LiteGrid.tsx` (`foldOf`, the
+  folds and scroll memory), `src/bench/Selection.tsx` (passes the chosen piece to the list). Also for CHORALES' folders.
+- **The folder headings closer together:** 68 px from heading to heading before, 48 px now (each still a 44-px tap target),
+  `src/bench/bench.css`.
+- Checked: tsc, `npm test` (1709 pass), vite build, thumb-reach ok; live at 932×430 and 667×375 (two folders opened, the
+  list scrolled, the page left and reopened: both folders open, the scroll position back).
+- Needs a D-number and the usual deploy (version bump) by the main account.
+
+## 6. Questions for the owner (as first asked; 1, 2 and 5 answered above)
 
 1. First slice: the St Anne fugue (waits on D1078's tempo map), or 676 + 677 now?
 2. Sound: organ, or a consort (strings, ZELENKA TRIO, BAROQUE BAND) for the trios, harpsichord for the fughettas? Hear first?

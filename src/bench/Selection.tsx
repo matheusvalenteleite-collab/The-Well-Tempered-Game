@@ -252,7 +252,7 @@ export function Selection(p: SelectionProps) {
             {tr("LOADING…")}
           </p>
         ) : (
-          <LiteGrid key={tab} bare book={tab} soundOf={p.soundOf} beaten={beaten} best={best} scores={scores} bestOld={bestOld} scoresOld={scoresOld} open={p.open} hear={p.hear} settings={p.settings} fuguesOnly />
+          <LiteGrid key={tab} bare book={tab} current={piece} soundOf={p.soundOf} beaten={beaten} best={best} scores={scores} bestOld={bestOld} scoresOld={scoresOld} open={p.open} hear={p.hear} settings={p.settings} fuguesOnly />
         )}
       </section>
       <aside className="sel-col sel-right" id="sel-right">
