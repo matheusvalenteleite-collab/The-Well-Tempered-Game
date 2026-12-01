@@ -698,6 +698,198 @@
     "G4",
     "E4"
    ]
+  },
+  {
+   "movement": "Corrente",
+   "bar": 12,
+   "staff": "L",
+   "pos_read": "?",
+   "pitch_read": "?",
+   "sign": "stroke",
+   "sure": false,
+   "note": "a faint wavy mark right after a left-hand note in the third bar of p.124 system 3; probably a speck; p.124",
+   "status": "ambiguous (3 notes)",
+   "candidates": [
+    [
+     "B3",
+     0.0
+    ],
+    [
+     "B2",
+     0.5
+    ],
+    [
+     "Eb3",
+     1.0
+    ]
+   ]
+  },
+  {
+   "movement": "Corrente",
+   "bar": 28,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "F#4",
+   "sign": "prall",
+   "sure": true,
+   "note": "short trill; verits99 writes G4 F#4 out; markpearse has it on F#4; p.124",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "F#4",
+   "in_bar_quarters": 0.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Corrente",
+   "bar": 116,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "fermatas over and under the final chord (the print's last bar, with a repeat sign); p.127",
+   "status": "on verits99's chord",
+   "pitches": [
+    "E4",
+    "G4",
+    "B4",
+    "E5"
+   ]
+  },
+  {
+   "movement": "Air",
+   "bar": 3,
+   "staff": "R",
+   "pos_read": "3",
+   "pitch_read": "B5",
+   "sign": "prall",
+   "sure": true,
+   "note": "three-humped short trill over the quarter B5 (verits99 writes B5 A5 B5 A5 B5 A5 out; markpearse has it on A5); pitch unsure; the only ornament on the page",
+   "status": "on verits99's note",
+   "pitch": "B5",
+   "in_bar_quarters": 3.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Air",
+   "bar": 32,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "fermatas over and under the final bar",
+   "status": "on verits99's chord",
+   "pitches": [
+    "E5"
+   ]
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 1,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "B3",
+   "sign": "small",
+   "sure": true,
+   "note": "small printed note B3 before the chord (verits99 has it as a grace); p.129",
+   "status": "pitch not in verits99's bar",
+   "verits99_at_pos": [
+    "G4",
+    "C4",
+    "E4",
+    "C3",
+    "E3",
+    "A3",
+    "A2"
+   ]
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 4,
+   "staff": "R",
+   "pos_read": "1",
+   "pitch_read": "Eb5",
+   "sign": "prall",
+   "sure": true,
+   "note": "three-humped trill over the Eb5 (verits99 writes Eb5 E5 Eb5 C#5.. out; markpearse has the sign on Eb5); p.129",
+   "status": "on verits99's note",
+   "pitch": "Eb5",
+   "in_bar_quarters": 1.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 4,
+   "staff": "R",
+   "pos_read": "2",
+   "pitch_read": "chord",
+   "sign": "arpeggio",
+   "sure": true,
+   "note": "wavy line before the chord A5 F#5 Eb5 B4; markpearse has no arpeggios; p.129",
+   "status": "on verits99's chord",
+   "pitches": [
+    "A5",
+    "B4",
+    "Eb5",
+    "F#5"
+   ]
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 8,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "A5",
+   "sign": "prall",
+   "sure": true,
+   "note": "three-humped trill over the first chord's top (verits99 writes B5 A5 B5 A5 B5 A5 out; markpearse A5); p.129",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "A5",
+   "in_bar_quarters": 0.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 10,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "arpeggio",
+   "sure": true,
+   "note": "one wavy line through both staves before the chord; p.129",
+   "status": "on verits99's chord",
+   "pitches": [
+    "G4",
+    "Bb3",
+    "C#4"
+   ]
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 10,
+   "staff": "L",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "arpeggio",
+   "sure": true,
+   "note": "the same line, left hand; p.129",
+   "status": "on verits99's chord",
+   "pitches": [
+    "Bb2",
+    "C#3",
+    "E3",
+    "E2"
+   ]
   }
  ]
 }
