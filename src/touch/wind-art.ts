@@ -55,6 +55,10 @@ export type WindId =
   | "bossaSax"
   | "jazzSax"
   | "baroqueOboe"
+  | "baroqueFlute"
+  | "baroqueBassoon"
+  | "baroqueTrumpet"
+  | "baroqueHorn"
   | "classicalFlute"
   | "classicalOboe"
   | "classicalClarinet"
@@ -106,6 +110,13 @@ export const WINDS: Record<WindId, WindArt> = {
   jazzSax: { family: "swing", vib: { fast: v(10, 0.03, 5.5, 0.35, 0.3, 0.8), moderate: v(14, 0.04, 5.3, 0.3, 0.35, 0.6), slow: v(16, 0.05, 5, 0.28, 0.35, 0.5) } },
   // A flattement (a finger's: the pitch only, no air) on the long notes, more of them at a slower pace.
   baroqueOboe: { family: "baroque", vib: { fast: null, moderate: v(6, 0, 4.5, 0.3, 0.4, 1.2), slow: v(8, 0, 4.5, 0.25, 0.4, 0.9) } },
+  // D1275 (trial), CAPELLA's orchestra, tongued as Baroque players in pairs (the baroque family's patterns). The traverso's
+  // flattement (Hotteterre's finger vibrato: the pitch only, slower and lighter than the oboe's) on the long notes alone; the
+  // bassoon, the natural trumpet and the horn straight (VSCO's and Iowa's recordings are themselves without vibrato).
+  baroqueFlute: { family: "baroque", vib: { fast: null, moderate: v(5, 0, 4, 0.35, 0.45, 1.2), slow: v(7, 0, 4, 0.3, 0.45, 0.9) } },
+  baroqueBassoon: { family: "baroque", vib: NONE },
+  baroqueTrumpet: { family: "baroque", brass: true, vib: NONE },
+  baroqueHorn: { family: "baroque", brass: true, vib: NONE },
   classicalFlute: { family: "classical", vib: { fast: v(8, 0.06, 5.4, 0.18, 0.25, 0.45), moderate: v(10, 0.07, 5.2, 0.15, 0.25, 0.35), slow: v(12, 0.08, 5, 0.12, 0.3, 0.3) } },
   // VSCO's oboe carries its own vibrato in its recordings: nothing added.
   classicalOboe: { family: "classical", vib: NONE },
