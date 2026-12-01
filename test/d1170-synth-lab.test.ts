@@ -119,3 +119,17 @@ test("D1180: the smooth stop: a listening-page switch, off by default; a stopped
   }
   STOP_LAB.smooth = false;
 });
+
+test("D1190: released to players: the hands' mode is the players' three unless a device says otherwise; applySynth turns MECH.synth on", async () => {
+  const { synthMode, applySynth } = await import("../src/bench/new-mech.ts");
+  const { MECH, resetMech } = await import("../src/bench/mechanics.ts");
+  const { HANDS_SCOPE, handsOf } = await import("../src/touch/synth-hands.ts");
+  assert.equal(synthMode(), "players");
+  resetMech();
+  assert.equal(applySynth(), true);
+  assert.equal(MECH.synth, true);
+  assert.equal(HANDS_SCOPE.all, false);
+  assert.equal(handsOf("analog"), "switchedOn");
+  assert.equal(handsOf("chip"), undefined);
+  resetMech();
+});

@@ -363,7 +363,7 @@ export const MECH_DEFAULTS = {
   guitar: false,
   /** PSYCH's guitars and the phone's tilt: leaning toward the amp a held note's feedback; steering a stompbox (left the vibe, right the fuzz). play.html's default (D1066); off in the Lab. */
   tilt: false,
-  // THE SYNTHESIZERS' AND CHIPS' HANDS (D1158-D1159: src/touch/synth-hands.ts, src/bench/synthing.ts, src/touch/chip/hands.ts). Developer-only, off for every player.
+  // THE SYNTHESIZERS' AND CHIPS' HANDS (D1158-D1159: src/touch/synth-hands.ts, src/bench/synthing.ts, src/touch/chip/hands.ts). D1190: play.html's default for SWITCHED-ON, GAME BOY and TOMITA (new-mech.ts applySynth); off in the Lab.
   /** Batch 3: the player's notes on SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH (then the rest): a flick the attack's bite, a push the tone knob, a shake the motion. Only the developer view's SYNTH & CHIP HANDS switch turns it on. */
   synth: false,
   // REPEAT (D1081: src/bench/repeat.ts): developer-only, off for every player; the developer view's REPEAT (DEV) switch turns it on.

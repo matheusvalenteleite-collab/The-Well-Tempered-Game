@@ -35,7 +35,8 @@ import { resetLive } from "../touch/music-events.ts";
 import { builds } from "./journey.ts";
 import { floorOf, ladderGeometry, MusicBox, rollFoot, rollRect, inkOf, type Frame } from "../touch/MusicBox.tsx";
 import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
-import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSynth, saveTilt, synthStored, tiltStored } from "./new-mech.ts";
+import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSynth, saveTilt, synthMode, tiltStored } from "./new-mech.ts";
+import { handsOf } from "../touch/synth-hands.ts";
 import { repeatSectionsOf, repeatStored, saveRepeat } from "./repeat.ts";
 import { saveTempoMap, tempoMapSpecOf, tempoMapStored } from "./tempo-map-flag.ts";
 import { RepeatKey } from "./RepeatKey.tsx";
@@ -1184,10 +1185,11 @@ export function BenchApp() {
   const [scene, setScene] = useState<TestScene | null>(null);
   const [sceneReady] = useState(() => (APP.lite && full ? (takePendingScene()?.id ?? null) : null));
   const runScene = (s: TestScene) => {
-    const off = s.mech === "bow" ? !MECH.bow : s.mech === "synth" ? !MECH.synth : !MECH.guitar;
+    // D1190: a synth scene's sound not in the hands now (the switch off, or a lab-only sound): the switch to ALL SIX.
+    const off = s.mech === "bow" ? !MECH.bow : s.mech === "synth" ? !MECH.synth || !handsOf(s.sound) : !MECH.guitar;
     if (off) {
       if (s.mech === "bow") saveNewMech(true);
-      else if (s.mech === "synth") saveSynth(true);
+      else if (s.mech === "synth") saveSynth("all");
       else saveGuitarTilt(true);
       keepPendingScene(s.id);
       window.location.reload();
@@ -2033,14 +2035,14 @@ export function BenchApp() {
                   window.location.reload();
                 }}
               />
-              {/* D1158-D1159: SYNTH & CHIP HANDS (MECH.synth, Batch 3: SWITCHED-ON, CLASSIC CHIP, SID 64, VOCAL SYNTH), the developer view only, OFF by default; the page reloads. */}
+              {/* D1158-D1159, D1190: SYNTH & CHIP HANDS (MECH.synth): every player has SWITCHED-ON's, GAME BOY's and TOMITA's; ALL SIX adds round one's CLASSIC CHIP, SID 64 and VOCAL SYNTH (the lab); OFF none; the page reloads. */}
               <Choice
                 id="synth-hands"
                 label="SYNTH & CHIP HANDS"
-                options={[["off", "OFF"], ["on", "ON · FLICK, PUSH, SHAKE"]]}
-                value={synthStored() ? "on" : "off"}
-                set={(v: "on" | "off") => {
-                  saveSynth(v === "on");
+                options={[["off", "OFF"], ["players", "PLAYERS' THREE"], ["all", "ALL SIX (LAB)"]]}
+                value={synthMode()}
+                set={(v: "off" | "players" | "all") => {
+                  saveSynth(v);
                   window.location.reload();
                 }}
               />

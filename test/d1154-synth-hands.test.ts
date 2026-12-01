@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FakeAudioContext, type FakeNode, installFakeAudio } from "./fake-audio.ts";
-import { CLASSIC_DUTY_TRIM, HANDS, HANDS_BUILT, HANDS_OF, handsOf, HandsTracker, PUSH_TRIM, pushOf, pushTrimDb } from "../src/touch/synth-hands.ts";
+import { CLASSIC_DUTY_TRIM, HANDS, HANDS_BUILT, HANDS_OF, HANDS_RELEASED, HANDS_SCOPE, handsOf, HandsTracker, PUSH_TRIM, pushOf, pushTrimDb } from "../src/touch/synth-hands.ts";
 import { Chip, voicing } from "../src/touch/chip.ts";
 import { setPreset } from "../src/touch/sound.ts";
 import { MECH, MECH_DEFAULTS, PAGE_MECH, lockMech, resetMech } from "../src/bench/mechanics.ts";
@@ -92,10 +92,15 @@ test("D1158: the push: nothing within 2% of the bar, then evenly to full at half
   assert.equal(pushOf(NaN), 0);
 });
 
-test("D1158/D1170: the sounds: only the six built ones have hands; every Batch 3 preset is mapped", () => {
+test("D1158/D1170/D1190: the sounds: only the six built ones have hands, the players only the released three; every Batch 3 preset is mapped", () => {
   assert.deepEqual([...HANDS_BUILT].sort(), ["classic", "gameboy", "sid", "switchedOn", "tomita", "vocal"]);
+  assert.deepEqual([...HANDS_RELEASED].sort(), ["gameboy", "switchedOn", "tomita"]);
+  for (const id of ["analog", "gameboy", "tomita"]) assert.ok(handsOf(id), id);
+  for (const id of ["chip", "sid64", "vocalSynth"]) assert.equal(handsOf(id), undefined, `${id}: the lab's only`);
+  HANDS_SCOPE.all = true;
   for (const id of ["analog", "chip", "sid64", "vocalSynth", "gameboy", "tomita"]) assert.ok(handsOf(id), id);
   for (const id of ["berlinSchool", "super16", "pianoSampled", "krautrock"]) assert.equal(handsOf(id), undefined, id);
+  HANDS_SCOPE.all = false;
   assert.equal(Object.keys(HANDS_OF).length, 8);
 });
 
@@ -227,5 +232,7 @@ test("D1069/D1158: TEST SCENES for each sound built: a scene with the switch (ME
   const { TEST_SCENES } = await import("../src/bench/test-scenes.ts");
   const synth = TEST_SCENES.filter((s) => s.mech === "synth");
   assert.deepEqual(synth.map((s) => s.sound).sort(), ["analog", "chip", "gameboy", "sid64", "tomita", "vocalSynth"]);
+  HANDS_SCOPE.all = true;
   for (const s of synth) assert.ok(handsOf(s.sound), `${s.id}: a built sound`);
+  HANDS_SCOPE.all = false;
 });
