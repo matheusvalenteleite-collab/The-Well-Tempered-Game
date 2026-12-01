@@ -18,3 +18,15 @@ another session messages it (the remote tools' send_message); the owner never ne
 **The waiting page** (every listening page waiting for the owner): https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz
 **Standing words of the owner (1 Dec):** "wherever there's doubt choose best"; he talks only to the coordinator ("i don't wanna talk to multiple sessions"); "make everybody proceed with their work"; he never
 presses anything on GitHub (sessions merge their own deploy PRs by the API, D1196); a sound change still ships after he has heard it.
+
+## How sessions are run (coordinator's audit, 1 Dec 2026, evening; the owner: "you're the coordinator … strive for optimally efficient workflow")
+- **One project per session.** A session that has picked up several unrelated jobs is split. 1 Dec: the Baroque ensemble with
+  singers (ORCHESTRA & ORGAN toward HIP, the singing voices, the Mass's articulation D1189) leaves the instrument research session
+  for a dedicated session, "Baroque ensemble and singers (Mass)", decision numbers D1270-D1279.
+- **Fresh sessions, not marathons.** Cost per turn grows with a session's context. When a session passes about 400-500k tokens of
+  context, or finishes a milestone, it writes a handoff (in BACKLOG or its project doc), pushes, tells the coordinator, and the
+  coordinator starts a fresh one. 1 Dec: the organ session (≈760k) hands off after its Clavier-Übung III batch.
+- **Model by kind of work.** Design, sound judgement, research the owner will hear: the strongest model. Routine imports of pieces
+  already designed, print reading, refits, merges and deploys: a lighter model (Sonnet) or lower effort. The print-reading session
+  is on Sonnet; the organ list's successor will be too.
+- **Reporting:** every working session reports only to the coordinator, only when something is ready to hear or decide.
