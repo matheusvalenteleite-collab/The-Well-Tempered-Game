@@ -88,3 +88,33 @@ export function saveTilt(on: boolean) {
     /* this visit only */
   }
 }
+
+/**
+ * D1154-D1157, SYNTH & CHIP HANDS (Batch 3: the synthesizers' and chips' flick, push and shake; MECH.synth): developer-only, OFF for
+ * every player. Only an unlocked device that switched it on (the developer view's SETTINGS, kept as "on", SYNTH_KEY) has it, from the
+ * page's next load. (BERLIN SCHOOL and its lingering knob, D1153 (3), are not built yet: no switch for them.)
+ */
+export const SYNTH_KEY = "tg-synth-hands-v1";
+const kept = (key: string): boolean => {
+  try {
+    return typeof localStorage !== "undefined" && localStorage.getItem(key) === "on";
+  } catch {
+    return false;
+  }
+};
+const keep = (key: string, on: boolean) => {
+  try {
+    if (on) localStorage.setItem(key, "on");
+    else localStorage.removeItem(key);
+  } catch {
+    /* this visit only */
+  }
+};
+export const synthStored = (): boolean => kept(SYNTH_KEY);
+export const saveSynth = (on: boolean) => keep(SYNTH_KEY, on);
+/** At the page's start (play.html): the synthesizers' and chips' hands on only for an unlocked device that switched them on. */
+export function applySynth(): boolean {
+  const on = unlocked() && synthStored();
+  if (on) lockMech({ synth: true });
+  return on;
+}

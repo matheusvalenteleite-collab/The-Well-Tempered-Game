@@ -496,7 +496,7 @@ export class Chip {
     const l = kind === "organ" && isPedal(pt) ? (l0.tone ? { tone: l0.tone } : {}) : l0;
     const inst = pt?.sample ? SAMPLED[pt.sample] : null;
     const plucked = inst ? inst.plucked : pt ? pt.amp.s === 0 : false;
-    const q: Play = { ...p, hold: gtr ? "bend" : swayHold(kind, holdMode(kind, pt, plucked, preset().id)) };
+    const q: Play = { ...p, hold: gtr ? "bend" : p.hands ? "hands" : swayHold(kind, holdMode(kind, pt, plucked, preset().id)) };
     if (l.level !== undefined) q.level = (p.level ?? 1) * l.level;
     // D511: the landing's level on every offered sound (TOUCH_LEVEL_DB), from where the thumb landed (`own`: not moved by the reading's tone).
     const tl = touchLevelDb(preset().id, own ?? TOUCH_NEUTRAL);

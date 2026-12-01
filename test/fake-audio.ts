@@ -137,7 +137,8 @@ export class FakeSource extends FakeNode {
   offset = 0;
   start(at = 0, offset = 0) {
     if (this.startAt !== null) throw new Error("started twice");
-    this.offset = offset;
+    // D1154: a constant source's `offset` is its parameter (a FakeParam), not the buffer's start.
+    if (typeof (this.offset as unknown) === "number") this.offset = offset;
     this.startAt = Math.max(at, this.ctx.currentTime);
     // A recording not looped ends by itself at its end (at the rate it was started at).
     const buffer = this.buffer as { duration: number } | undefined;

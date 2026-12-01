@@ -28,7 +28,8 @@ test("D1069: every test scene names a real piece, sound, voice and bars, the voi
     const from = f.bars.find((b) => b.n === s.fromBar)!.on;
     const to = f.bars.find((b) => b.n === s.toBar + 1)?.on ?? f.length;
     assert.ok(f.voices[s.voice].filter((n) => n[0] >= from && n[0] < to).length >= 4, `${s.id}: the voice plays in the bars`);
-    const slot = (p!.by as Record<number, [string, number][]>)[count]?.[s.voice]?.[0];
+    // CLASSIC CHIP (D1154) has no patches: its voices are the plain pulses and the triangle.
+    const slot = (p!.by as Record<number, [string, number][]> | undefined)?.[count]?.[s.voice]?.[0] ?? (p!.id === "chip" ? "chip" : undefined);
     assert.ok(slot, `${s.id}: the sound seats ${count} voices`);
     const sample = (PATCHES as Record<string, { sample?: string }>)[slot]?.sample;
     if (s.mech === "guitarTilt") assert.ok(sample && GUITAR_SAMPLES.has(sample), `${s.id}: ${slot} is a guitar`);

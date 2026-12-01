@@ -2,6 +2,7 @@
 import type { Registration } from "../registration.ts";
 import type { GiveWay } from "../sound.ts";
 import type { GuitarCmd } from "../guitar.ts";
+import type { SynthCmd } from "../synth-hands.ts";
 import { TOUCH_TAU } from "../touch-expr.ts";
 import type { Play, Voicing } from "./play-types.ts";
 
@@ -63,6 +64,8 @@ export interface Sounding {
   bow?: (cmd: BowCmd) => void;
   /** D1061, D1065: a guitar note's answer to the hands and the amp (Play.guitar): the hard pick, the lean's feedback. */
   guitar?: (cmd: GuitarCmd) => void;
+  /** D1154: a synthesizer's or chip's note's answer to the hands (Play.hands; src/touch/synth-hands.ts): the flick, the push, the shake. */
+  synth?: (cmd: SynthCmd) => void;
 }
 /** D1055: what the bow asks of a bowed note (chip.ts sampledNote). */
 export type BowCmd = { kind: "colour"; c: number } | { kind: "change"; aud: number } | { kind: "bite" } | { kind: "spicc" };
