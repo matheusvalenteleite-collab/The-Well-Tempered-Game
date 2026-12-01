@@ -75,7 +75,7 @@ test("the files: each piece's recordings on both pandeiros; the jingles not cut 
   assert.ok(CHORO_PROTO_PIECES.flatMap((p) => PD2_FILES[p]!.flat()).every((m) => !a.has(m)));
 });
 
-test("D1180: the \"pandeiro\" choice plays the regional's light percussion from the first bars; PANDEIRO 2 as before", () => {
+test("D1181: the \"pandeiro\" choice plays the regional's light percussion from the first bars; PANDEIRO 2 as before", () => {
   assert.equal(CHORO_MODES.pandeiro.ensemble, true);
   assert.ok(!CHORO_MODES.pandeiro2.ensemble && !CHORO_TODAY.ensemble);
   for (const id of ["wtc2p01", "wtc2f01"]) {
@@ -91,7 +91,7 @@ test("D1180: the \"pandeiro\" choice plays the regional's light percussion from 
   assert.ok(!hits.some((h) => h.piece === "tamborim" && !h.role && h.tick < plan.bar1 + 8 * 8 * plan.pulse));
 });
 
-test("D1180: the balance (\"pandeiro\" only): the pandeiro and the surdo under the band, the ganzá past the master's soften", () => {
+test("D1181: the balance (\"pandeiro\" only): the pandeiro and the surdo under the band, the ganzá past the master's soften", () => {
   assert.ok((CHORO_ENSEMBLE.db.pdTip ?? 0) <= -3 && (CHORO_ENSEMBLE.db.pdBass ?? 0) <= -3 && (CHORO_ENSEMBLE.db.surdo ?? 0) <= -3);
   assert.ok((CHORO_ENSEMBLE.lp.ganza ?? 0) >= 8000);
   assert.equal(LATIN_LP.ganza, undefined, "off: the ganzá as it was");

@@ -57,6 +57,15 @@ const SECTIONS = [
       ['tom11-air', 'Whistle · air', 'The whistle with the breath as air.', 'tom11-today'],
     ] },
   ] },
+  { id: 'click', name: 'THE LOW CLICK', where: 'What I found: it is a bug. When the thumb moves to the next note, the engine stops the old one with a browser call meant to freeze its level and fade it out; with most synthesized sounds the browser freezes the wrong level and the old note is cut off in a few milliseconds. The cut is the click, with a low thump, heard at the next note\'s attack. It affects most synthesized sounds (about 48 of 75 voices checked), loudest on sounds with a slow fade such as TOMITA\'s flute. The fix works the level out itself and fades from there. Loudness unchanged.', ref: 'click-flute-today', groups: [
+    { name: 'TOMITA\'s flute: today against the fix', how: 'Fugue I/11, the middle voice alone. Listen at each change of note.', clips: [
+      ['click-flute-smooth', 'Flute · fixed', 'The old note fades as it should: the low thump at the change about 23 dB quieter (measured).'],
+    ] },
+    { name: 'SWITCHED-ON: today against the fix', how: 'Fugue II/20, top voice, bars 6 to 8.', clips: [
+      ['click-son-today', 'Today', 'As now.', 'click-son-today'],
+      ['click-son-smooth', 'Fixed', 'The same with the fix (the thump about 8 dB quieter: a shorter fade by design).', 'click-son-today'],
+    ] },
+  ] },
 ];
 
 const levels = {};
@@ -132,7 +141,7 @@ const body = `
 <main>
   <div class="lede">
     <h1>Batch 3, round three</h1>
-    <p>Your picks are built in, and what you found shy is redone, louder in character, not in volume. Each gesture now has a showcase: one long note where the gesture grows from nothing to its hardest, so you hear every stage. Then the same gesture in a passage. Last, the low hiss you heard: what it is and a fix to compare.</p>
+    <p>Your picks are built in, and what you found shy is redone, louder in character, not in volume. Each gesture now has a showcase: one long note where the gesture grows from nothing to its hardest, so you hear every stage. Then the same gesture in a passage. Last, the low hiss and the low click you heard: what each is and a fix to compare.</p>
     <p class="muted">Every clip is matched in loudness to its TODAY through the phone model, so what you hear is colour and motion, not volume. The phone mix throughout (the iPhone speaker's mix): on headphones the bass sits lighter than it will on the phone. None of this is in the game for players; it sits behind the developer view's SYNTH &amp; CHIP HANDS switch.</p>
   </div>
 ${SECTIONS.map(section).join('')}
@@ -143,6 +152,7 @@ ${SECTIONS.map(section).join('')}
       <li>GAME BOY's stutter-to-arpeggiator: the steps and their speed.</li>
       <li>TOMITA: the throw, the distance, the swoop, the rotary: keep, change or drop each.</li>
       <li>The breath as air: better, worse, or no difference? If better, it can go to every synthesized sound with breath (the instrument project would check each).</li>
+      <li>The click fix: if it sounds right, it should go to every synthesized sound (it is a bug fix).</li>
     </ol>
   </section>
 </main>

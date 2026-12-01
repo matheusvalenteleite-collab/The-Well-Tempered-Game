@@ -70,11 +70,11 @@ export const PD2_LEVELS: Readonly<Partial<Record<LatinPiece, readonly [level: nu
   pdSlap: [1.6, 0.04],
 };
 /**
- * D1180, CHORINHO's percussion as a regional's light percussion (MECH.choroPerc "pandeiro" only; the owner on D1176's B: the
+ * D1181, CHORINHO's percussion as a regional's light percussion (MECH.choroPerc "pandeiro" only; the owner on D1176's B: the
  * pandeiro "sitting too high in the mix. Percussion should not overtake the music"): each piece's change (dB) on its
  * LATIN_KIT level, and the pieces given their own top (Hz) and joined past the master's soften as the pandeiro is
  * (PD_AROUND_SOFTEN: the ganzá is its 5-12 kHz, 88-92 % of its energy; the soften took 11-12 dB of it). Measured on II/1's
- * prelude and fugue (phone): see the D1180 row.
+ * prelude and fugue (phone): see the D1181 row.
  */
 export const CHORO_ENSEMBLE: { db: Readonly<Partial<Record<LatinPiece, number>>>; lp: Readonly<Partial<Record<LatinPiece, number>>> } = {
   db: { pdBass: -4, pdTip: -4, pdHeel: -4, pdSlap: -4, surdo: -5, tamborim: 4, agogoHi: 9, agogoLo: 9, ganza: 12 },

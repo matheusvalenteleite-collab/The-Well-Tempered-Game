@@ -487,7 +487,7 @@ function latinBeatRaw(band: LatinBand, plan: LatinPlan, tick: number, beat: numb
       const hits = choroPulse(p % 8, bar, stage, fullP).map((h) => ({ ...h, vel: h.vel * kP }));
       // D522's surdo as the regional's pandeiro hears it (a prelude's as under an entry)
       for (const [piece, pulses, vel, damp] of fullP ? (arc ? choroFull(rows, arc.stage) : rows.full) : rows.quiet) if (piece === "surdo" && pulses.includes(p)) hits.push({ piece, at: 0, vel: vel * kP, ...(damp ? { damp } : {}) });
-      // D1180 (the "pandeiro" choice): the regional's light percussion heard from the first bar (choroEnsemble), at the pandeiro's level of the moment
+      // D1181 (the "pandeiro" choice): the regional's light percussion heard from the first bar (choroEnsemble), at the pandeiro's level of the moment
       const others: readonly Row[] = opts.ensemble ? choroEnsemble(rows, stage, fullP) : !arc ? rows[full ? "full" : "quiet"] : full ? choroFull(rows, arc.stage) : arc.stage >= 3 ? [...rows.quiet, ...rows.full.filter((r) => r[0] === "tamborim").map((r) => [r[0], r[1], r[2] * 0.7] as Row)] : rows.quiet;
       const kO = opts.ensemble ? kP : k;
       for (const [piece, pulses, vel, damp] of others) {
@@ -553,7 +553,7 @@ function choroFull(rows: { full: readonly Row[]; quiet: readonly Row[] }, stage:
  */
 export interface ChoroOpts {
   pandeiro: boolean;
-  /** D1180: the tamborim, the agogô and the ganzá played from the first bar, lightly (choroEnsemble), and the whole mixed
+  /** D1181: the tamborim, the agogô and the ganzá played from the first bar, lightly (choroEnsemble), and the whole mixed
    * under the band (band-kits.ts CHORO_ENSEMBLE). */
   ensemble?: boolean;
 }
@@ -565,7 +565,7 @@ export const CHORO_MODES: Readonly<Record<string, ChoroOpts>> = {
   pandeiro2: { pandeiro: true },
 };
 /**
- * D1180, the regional's light percussion around the pandeiro (the owner on D1176's B: "I couldn't hear any agogo and ganzá
+ * D1181, the regional's light percussion around the pandeiro (the owner on D1176's B: "I couldn't hear any agogo and ganzá
  * and tamborim"; measured: the prelude, with no subject, never had the tamborim or the agogô, and the ganzá 34 dB under the
  * pandeiro; in II/1's first minute, the exposition, they played only in the fills and on the landings, D604's arc letting
  * them in from the second act, the tamborim's groove in the last 12 s only). With the switch's "pandeiro": under an entry

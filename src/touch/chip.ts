@@ -1434,7 +1434,7 @@ export class Chip {
     const src = bag.src(ctx.createBufferSource());
     src.buffer = rec.buffer;
     const g = bag.add(ctx.createGain());
-    // D1180: the "pandeiro" choice's balance (CHORO_ENSEMBLE: the pandeiro and the surdo under the band, the light parts heard).
+    // D1181: the "pandeiro" choice's balance (CHORO_ENSEMBLE: the pandeiro and the surdo under the band, the light parts heard).
     const ens = MECH.choroPerc === "pandeiro" ? CHORO_ENSEMBLE : undefined;
     const k = LATIN_KIT.level * (this.phone ? LATIN_KIT.phone : 1) * share * lv * vel * 10 ** ((ens?.db[piece] ?? 0) / 20);
     g.gain.setValueAtTime(k, t);
