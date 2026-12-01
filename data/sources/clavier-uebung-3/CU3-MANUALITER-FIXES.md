@@ -74,3 +74,17 @@ render.cjs `solo` clips, phone model of measure.py): **672 5.4, 673 5.4, 674 5.3
 
 Listening page: `public/dev/cu3-manualiter/` (clips from `listening/clips-manualiter.json` rendered with the Schübler harness: the Clavier-Übung III harness `listening/render.cjs` stopped
 working on 30 Nov/1 Dec with "not on the organ: chamberOrgan pianoSampled" even for 676 and 677's own jobs: not looked into).
+
+## 684, 686, 688 (D1203) and 689's bar 66, closed (1 Dec 2026)
+
+Sources: Commons MIDI `commons-midi/Organ-BWV684.mid`, `686`, `688` (listed public domain, not verified on Commons), read against the Bach-Gesellschaft print (same PDF as above:
+684 pp. 224-227 = PDF 240-243, 686 pp. 229-231 = PDF 245-247, 688 pp. 234-237 = PDF 250-254). Reader options used (tools/touch/more-bach.ts): `midiTracks` (the copy at the print's octave, chosen from the
+clefs and staff lines of the first bars: 684 tracks [0, 3, 7, 9], 686 [0-5], 688 [1, 4, 7] with the upper line moved up an octave, `midiShift`: the file has no copy at its octave), `midiCut`
+(684's dal segno and 686's repeat read once, the second ending), `midiKeepOrder`, `midiSpell` (684 in C minor, 686 in E minor).
+- 686's two passes differ at bar 17 (the first strikes the tied F5 twice); the print ties it (read at 400 dpi): the second pass is kept. 684's two passes are identical (checked bar by bar).
+- 688's last chord: the file rolls it as three thirty-seconds and holds it; the print has a crotchet chord D4 F♯4 A4 D5 over D2 and two crotchet rests: put as printed.
+- Signs: every page of the three looked through at 170 dpi: none (the small hooks are quavers tied across a system break; 688's mark in bar 5 is a sharp). So there are none to play.
+- Compared note against print: bars 1-8 of each (688's bar 30, the left hand in the treble clef, too) and the last systems of 684 and 686; the rest by contour only.
+- **689 bar 66, closed:** the print has three lines in the upper staff (a top line C♯/D♭5, E♭5, a minim F5, a crotchet E♮5; two lines of quavers under it) and a tied whole F3 below: the MIDI's second line of quavers
+  sits in the alto's track and is made the band's note of the alto by the splitter. The notes sounded are the print's (checked by contour); only the line the second quavers belong to (the tenor's) is not kept.
+- Still open (blocked): the prelude's bars 95-110 (BG p. 178 missing from archive.org's scan; IMSLP's 1739 print and other scans sit behind a bot check this session cannot pass) and 676's bar 17 mark and bars 65/102's strokes.
