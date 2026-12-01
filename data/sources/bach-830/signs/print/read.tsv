@@ -101,3 +101,22 @@ Sarabande	36	R	0	chord	fermata	y	fermatas over and under the final chord; p.130
 # --- Tempo di Gavotta (BG 3 pp. 131-132; the heading reads "Tempo di Gavotta." (a tempo word), cut time, an upbeat; 32 bars by verits99's numbering with the first ending omitted). markpearse has no signs here.
 Tempo di Gavotta	22	R	?	?	prall	n	BAR GUESSED (21 or 22); one short trill on p.132, first bar of the second system, over the right hand's note in the bar's last third (about D4); the bar number is not placed (verits99's bar 21 or 22); markpearse has no sign in this movement; verits99 has no written-out ornament here
 Tempo di Gavotta	32	R	0	?	fermata	y	fermata over and under the final bar (a half-note chord); p.132
+# --- Gigue (BG 3 pp. 133-136, heading "Gique."; no tempo word; 52 bars, p.133 = 1-13, p.134 = 14-26, p.135 = 27-38, p.136 = 39-52). Seventh run: signs counted per page against markpearse and verits99's written-out runs (13 signs seen: 4 + 3 + 3 + 3). Rows marked n: not seen in the print.
+Gigue	2	R	6	?	prall	y	print-only (markpearse lacks it); verits99 writes a 16-note trill out; p.133
+Gigue	4	R	6	C#5	prall	y	p.133
+Gigue	8	L	6	E3	prall	y	markpearse lacks it; verits99 writes it out; p.133
+Gigue	13	L	?	?	prall	n	a squiggle left of the left-hand chord in the page's last bar, probably a short trill or arpeggio; neither source has it; p.133
+Gigue	15	R	3	Bb5	prall	y	p.134
+Gigue	15	L	2	C#4	prall	y	p.134
+Gigue	26	L	6	E3	prall	y	markpearse lacks it; verits99 writes it out; p.134
+Gigue	28	R	6	C#4	prall	y	p.135; the print puts it on the lower staff
+Gigue	29	L	6	C3	prall	y	p.135
+Gigue	32	R	6	E4	prall	y	markpearse lacks it; verits99 writes it out; p.135
+Gigue	39	R	2	F#5	prall	y	p.136
+Gigue	47	L	6	F2	prall	y	p.136
+Gigue	48	L	6	E2	prall	y	p.136
+Gigue	52	R	0	chord	fermata	y	fermatas over and under the final chord; p.136
+Gigue	21	L	6	F#3	prall	n	markpearse's sign; not seen in the print (count of signs per page agrees without it)
+Gigue	30	L	6	C3	prall	n	verits99 writes a trill out here; no sign seen in the print
+Gigue	46	R	6	F#4	prall	n	markpearse's sign; not seen
+Gigue	50	R	6	E4	prall	n	verits99 writes a trill out here; no sign seen
