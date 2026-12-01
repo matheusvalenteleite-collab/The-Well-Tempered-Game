@@ -1,5 +1,5 @@
 /**
- * D1169, BATCH 3 ROUND TWO: the candidates (src/touch/synth-lab.ts), the flick's direction, the round-two trims (nothing at rest), and the
+ * D1170, BATCH 3 ROUND TWO: the candidates (src/touch/synth-lab.ts), the flick's direction, the round-two trims (nothing at rest), and the
  * engine on the fake context: every candidate of SWITCHED-ON, GAME BOY and TOMITA answers the flick, the push and the shake without
  * throwing, and a note without Play.hands is as before.
  */
@@ -12,7 +12,7 @@ import { BOLD_TRIM, boldTrimDb } from "../src/touch/chip/hands-bold.ts";
 import { Chip, voicing } from "../src/touch/chip.ts";
 import { setPreset } from "../src/touch/sound.ts";
 
-test("D1169: the lab: setLab sets a candidate and puts the rest back to the defaults", () => {
+test("D1170: the lab: setLab sets a candidate and puts the rest back to the defaults", () => {
   setLab({ son: { push: "phaser" } });
   assert.equal(SYNTH_LAB.son.push, "phaser");
   assert.equal(SYNTH_LAB.son.flick, LAB_DEFAULTS.son.flick);
@@ -23,7 +23,7 @@ test("D1169: the lab: setLab sets a candidate and puts the rest back to the defa
   assert.deepEqual(SYNTH_LAB, LAB_DEFAULTS);
 });
 
-test("D1169: the sample-and-hold's random is the same every time", () => {
+test("D1170: the sample-and-hold's random is the same every time", () => {
   const a = seeded(42), b = seeded(42);
   for (let i = 0; i < 10; i++) {
     const x = a();
@@ -32,7 +32,7 @@ test("D1169: the sample-and-hold's random is the same every time", () => {
   }
 });
 
-test("D1169: the flick's direction: toward the strong side +1, toward the soft side -1", () => {
+test("D1170: the flick's direction: toward the strong side +1, toward the soft side -1", () => {
   for (const [sign, want] of [[1, 1], [-1, -1]] as const) {
     const tr = new HandsTracker(0, 0.5, 200);
     let dir: number | undefined;
@@ -45,7 +45,7 @@ test("D1169: the flick's direction: toward the strong side +1, toward the soft s
   }
 });
 
-test("D508/D1169: the round-two trims: nothing at rest, linear to half, within 6 dB", () => {
+test("D508/D1170: the round-two trims: nothing at rest, linear to half, within 6 dB", () => {
   for (const k of Object.keys(BOLD_TRIM)) for (const phone of [true, false]) {
     assert.equal(boldTrimDb(k, 0, phone, false), 0, k);
     const t = BOLD_TRIM[k][phone ? "phone" : "full"];
@@ -81,7 +81,7 @@ const LABS: [string, string, Parameters<typeof setLab>[0]][] = [
   ["tomita", "tomita", {}],
 ];
 for (const [preset, kind, lab] of LABS) {
-  test(`D1169: ${preset} ${JSON.stringify(lab)}: without Play.hands no answer; with it every gesture answered`, async () => {
+  test(`D1170: ${preset} ${JSON.stringify(lab)}: without Play.hands no answer; with it every gesture answered`, async () => {
     setLab(lab);
     for (const v of [0, 4]) {
       const off = await note(preset, v, {});

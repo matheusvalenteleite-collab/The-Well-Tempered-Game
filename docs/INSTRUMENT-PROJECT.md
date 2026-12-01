@@ -13,6 +13,11 @@ tied to the score; the bass stays audible). Plan and show prototypes (listening 
 - **Researched articulation is a priority (the owner).** PSYCH's B clip (WTC II/22, researched articulation: Busoni's marks, a
   character, the instrument's table) "sounds much better, even in band instruments"; the A clips, which are pieces without it, sound
   stiffer. Extend researched articulation beyond the WTC fugues and the Art of Fugue.
+  - **A general articulation layer, prototyped on BWV 578 (D1164, D1169; the organ fugues' listening harness):** E, by the music (a
+    repeated note apart, a leap a little apart, a step nearly joined: the owner, "much greater than what we initially had"); S, the
+    subject articulated alike at every entry (from the game's entries); M, strong and weak beats by length only. Written for any
+    instrument; a build would carry it out per instrument (key release, bow, tongue). Next candidates: dissonance and resolution
+    joined, a breath before an entry, the room and the tempo setting the amount.
   - Covered today: the 48 WTC fugues (Busoni's whole-piece reading, D385-D394; per-fugue character, D309; instrument tables
     from 84 piano performances of 29 fugues, D309) and the Art of Fugue's 19 pieces (the print's slurs and dots, D871; not
     Contrapunctus XIV, the unfinished fugue). Everything else has only the generic instrument tables (practice.ts) and the
@@ -145,7 +150,8 @@ a switch that is off by default. Workers report findings and clips, never progre
 | item | workstream | status |
 |---|---|---|
 | CHORINHO II/1 prelude articulation | 1 | round 1 page https://claude.ai/artifact/BWu1hTEt5EjL5JvhtNxRP8 (D1166) |
-| CHORINHO pandeiro, surdo, subject-only cuíca | 2 | prototype behind MECH.choroPerc, off (D1168); page https://claude.ai/artifact/1Gf6JF6q1hKpEzXupBu3vx |
+| CHORINHO pandeiro | 2 | the owner on D1168: the rhythm "much more chorinho and infectious", kept; the pandeiro sounds like a drum kit (lead: its jingles cut at 4-5 kHz); the bossa surdo and the cuíca dropped (neither belongs to a choro regional; the cuíca is rhythmic, not a marker); fix under way |
+| CHORINHO flute: "puffed" blows (wtc2p01's near-solo opening), PSYCH's flute smooth; research choro flute playing (Pixinguinha, Altamiro Carrilho) | 1/3 | lead: c2Flute re-tongues every joined note inside the recordings' slow swell (WIND_TONGUE), PSYCH's does not; study and prototype under way |
 | CHORINHO guitar over flute (headphones) | 3 | measured: the bandolim's plucks (~12 dB sharper attacks), +1.3-2 LU level; the phone mix (any touchscreen, headphones too) lifts the 7-string; candidates flute +3 dB, onset fix, a headphones setting (round 1) |
 | PSYCH flute's late first notes | 3 | found: not loading; the flute recordings E4 and C4 swell in slowly (160-220 ms); candidate: skip the swell (speak 0.02 on trialFlute), touches CHORINHO's flute too (round 1) |
 | PSYCH soprano and alto buried; the alto's character | 3/4 | waiting |
@@ -164,7 +170,7 @@ a switch that is off by default. Workers report findings and clips, never progre
 | SWITCHED-ON I/7 prelude: articulation study; into the main game | 1 | priority piece |
 | trills and ornaments on every instrument (I/7 fugue; D1164) | 1 | study (cross-cutting) |
 | BERLIN SCHOOL: top voice; a DUB instrument? | 4 | the owner decides |
-| TOMITA: echo by gameplay; balance; the bass | 3/4 | the echo by gameplay taken by the Batch 3 gestures session (D1169: the push sets the echo's presence, behind MECH.synth); balance and bass: study |
+| TOMITA: echo by gameplay; balance; the bass | 3/4 | the echo by gameplay taken by the Batch 3 gestures session (D1170: the push sets the echo's presence, behind MECH.synth); balance and bass: study |
 | VOCAL SYNTH and SOLO VOICES (II/10 on SOLO VOICES) | 4 | study (big); waits until after the CHORINHO, PSYCH and fault rounds (the owner) |
 | every other instrument | | the owner's input awaited |
 

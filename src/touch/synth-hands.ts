@@ -19,7 +19,7 @@ import { HOLD_SPAN } from "./touch-expr.ts";
 /** The eight sounds' designs (GESTURES-MAP §4). */
 export type HandsKind = "switchedOn" | "classic" | "sid" | "vocal" | "berlin" | "tomita" | "gameboy" | "super16";
 /** Which of them are built so far (D1158-D1159: the first four; the rest as the parts carry over). */
-// D1169: GAME BOY and TOMITA added (round two, synth-lab.ts).
+// D1170: GAME BOY and TOMITA added (round two, synth-lab.ts).
 export const HANDS_BUILT: ReadonlySet<HandsKind> = new Set<HandsKind>(["switchedOn", "classic", "sid", "vocal", "gameboy", "tomita"]);
 /** Each preset's design (by its id). */
 export const HANDS_OF: Readonly<Record<string, HandsKind>> = {
@@ -52,7 +52,7 @@ export const HANDS = { dead: 0.02, span: HOLD_SPAN, tau: 0.08, shakeTau: 0.25, j
 /** What the reader says at a moment: the flick once (first reading only), the push (-1 toward the soft side .. 1 toward the strong), the shake (0..1). */
 export interface HandsRead {
   flick: boolean;
-  /** D1169: the flick's way (+1 toward the strong side, -1 toward the soft), when `flick`. */
+  /** D1170: the flick's way (+1 toward the strong side, -1 toward the soft), when `flick`. */
   dir?: number;
   push: number;
   shake: number;
@@ -147,9 +147,9 @@ export type SynthCmd = { kind: "flick"; dir?: number } | { kind: "push"; v: numb
 /** What the engine is asked for a player's note (Play.hands): the design. */
 export interface HandsPlay {
   kind: HandsKind;
-  /** D1169: the beat (s a quarter note) the gate, the sample-and-hold and the echo keep time by. */
+  /** D1170: the beat (s a quarter note) the gate, the sample-and-hold and the echo keep time by. */
   beat?: number;
-  /** D1169: the pitches the band sounds while the note lasts (from `at` s after its start), for GAME BOY's arpeggio; and whether the piece is a fugue. */
+  /** D1170: the pitches the band sounds while the note lasts (from `at` s after its start), for GAME BOY's arpeggio; and whether the piece is a fugue. */
   chord?: { at: number; m: number[] }[];
   fugue?: boolean;
 }

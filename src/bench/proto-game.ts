@@ -727,7 +727,7 @@ export class ProtoGame {
     return this.takeRec ? this.takeRec.note(args[0], args[1], args[2], args[3], args[4] ?? {}, sd) : sd;
   }
   /**
-   * D1169: what round two's hands keep time and harmony by: the beat (s a quarter at the note's tick), whether the piece is a fugue,
+   * D1170: what round two's hands keep time and harmony by: the beat (s a quarter at the note's tick), whether the piece is a fugue,
    * and (GAME BOY's arpeggio) the pitches the band's voices sound while the note lasts, from the score, each change with its time.
    */
   handsCtx(hp: HandsPlay, midi: number, at: number, dur: number): HandsPlay {

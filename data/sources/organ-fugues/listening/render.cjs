@@ -24,14 +24,49 @@ const SR = 32000;
     // The band's touch: each note released early (`detached`: that fraction of its length, at most a sixteenth).
     // `articulate: "music"` (D1164): each note released by what follows it in its line, as organists articulate a fugue: a repeated note
     // a quarter of its length early (at most an eighth), a leap 15% (at most a sixteenth), a step 5% (at most a thirty-second); a note
-    // before a rest as written.
-    if (c.articulate === 'music') piece.voices = piece.voices.map((v) => v.map(([on, dur, m, d], i) => {
-      const nx = v[i + 1];
-      if (!nx || nx[0] > on + dur) return [on, dur, m, d];
-      const iv = Math.abs(nx[2] - m);
-      const [k, cap] = iv === 0 ? [0.25, 0.5] : iv > 2 ? [0.15, 0.25] : [0.05, 0.125];
-      return [on, Math.max(Math.round(dur * 0.5), dur - Math.min(Math.round(dur * k), piece.tpq * cap)), m, d];
-    }));
+    // before a rest as written. D1169: `meterArt`: a note on a strong beat (the bar's first or its middle) released half as much, one off the
+    // beat 1.3 times as much (length only, never loudness). `subjectArt`: the subject articulated once, as an organist plans it (a note of a
+    // quarter or more 25%, at most an eighth; a quicker note 5%, but 20% where it closes its beat, a small breath; a repeated note 25%), that
+    // articulation given to every entry at the same places (by its time from the entry's start), the rest of the music by the rules above.
+    if (c.articulate === 'music') {
+      const T = piece.tpq, bar = piece.barTicks ?? 4 * T;
+      const barOn = (t) => piece.bars.filter((b) => b.on <= t).at(-1)?.on ?? 0;
+      const metre = (on) => { const x = on - barOn(on); return x % (bar / 2) === 0 ? 0.5 : x % T === 0 ? 1 : 1.3; };
+      const rel = (dur, k, cap, m) => Math.max(Math.round(dur * 0.5), dur - Math.min(Math.round(dur * k * m), Math.round(T * cap * m)));
+      const ruleE = (v, i) => {
+        const [on, dur, m] = v[i]; const nx = v[i + 1];
+        if (!nx || nx[0] > on + dur) return null;
+        const iv = Math.abs(nx[2] - m);
+        return iv === 0 ? [0.25, 0.5] : iv > 2 ? [0.15, 0.25] : [0.05, 0.125];
+      };
+      // The subject's plan, from its first statement: offset from the entry's start -> [share, cap].
+      let plan = null;
+      if (c.subjectArt && piece.entries?.length) {
+        const e0 = piece.entries[0];
+        plan = new Map();
+        e0.notes.forEach(([on, dur, m], i) => {
+          const nx = e0.notes[i + 1];
+          if (!nx) return;
+          const closesBeat = (on + dur - e0.on) % T === 0;
+          const k = nx[2] === m ? [0.25, 0.5] : dur >= T ? [0.25, 0.5] : closesBeat ? [0.2, 0.125] : [0.05, 0.125];
+          plan.set(on - e0.on, k);
+        });
+      }
+      const inEntry = new Map();
+      if (plan) for (const e of piece.entries) for (const n of e.notes) { const k = plan.get(n[0] - e.on); if (k) inEntry.set(`${e.voice}:${n[0]}`, k); }
+      let byPlan = 0, byRule = 0;
+      piece.voices = piece.voices.map((v, vi) => v.map((n, i) => {
+        const [on, dur, m, d] = n;
+        const nx = v[i + 1];
+        if (!nx || nx[0] > on + dur) return n;
+        const kp = inEntry.get(`${vi}:${on}`);
+        const k = kp ?? ruleE(v, i);
+        if (!k) return n;
+        if (kp) byPlan++; else byRule++;
+        return [on, rel(dur, k[0], k[1], c.meterArt ? metre(on) : 1), m, d];
+      }));
+      console.log(c.name, 'articulated: by the subject plan', byPlan, 'by the rules', byRule, plan ? `(plan ${plan.size} places, ${piece.entries.length} entries)` : '');
+    }
     if (c.detached) piece.voices = piece.voices.map((v) => v.map(([on, dur, m, d]) => [on, Math.max(Math.round(dur * 0.5), dur - Math.min(Math.round(dur * c.detached), piece.tpq * (c.detachedMax ?? 0.25))), m, d]));
     const real = piece.voices.length;
     piece.voices.push([[piece.voices[0][0][0], 1, 60, 0]]);

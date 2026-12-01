@@ -278,7 +278,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     sidF.Q.value = 0.7;
     src = src.connect(sidF);
   }
-  // D1169: round two's nodes (SWITCHED-ON's ladder, multimode filter or phaser, its gate or ring; GAME BOY's crusher and gate).
+  // D1170: round two's nodes (SWITCHED-ON's ladder, multimode filter or phaser, its gate or ring; GAME BOY's crusher and gate).
   const hLfos: AudioScheduledSourceNode[] = [];
   const bold = hk === "switchedOn" || hk === "gameboy" || hk === "tomita";
   const hch = hk === "switchedOn" || hk === "gameboy" ? handsChain(self, hk, src, { pt, f0, t, base: pt.filter ? Math.min(16000, (pt.filter.hz ? pt.filter.freq : f0 * pt.filter.freq) * bright) : Math.min(16000, f0 * 6), peak, bag, lfos: hLfos }) : null;

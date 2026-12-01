@@ -92,7 +92,7 @@ test("D1158: the push: nothing within 2% of the bar, then evenly to full at half
   assert.equal(pushOf(NaN), 0);
 });
 
-test("D1158/D1169: the sounds: only the six built ones have hands; every Batch 3 preset is mapped", () => {
+test("D1158/D1170: the sounds: only the six built ones have hands; every Batch 3 preset is mapped", () => {
   assert.deepEqual([...HANDS_BUILT].sort(), ["classic", "gameboy", "sid", "switchedOn", "tomita", "vocal"]);
   for (const id of ["analog", "chip", "sid64", "vocalSynth", "gameboy", "tomita"]) assert.ok(handsOf(id), id);
   for (const id of ["berlinSchool", "super16", "pianoSampled", "krautrock"]) assert.equal(handsOf(id), undefined, id);

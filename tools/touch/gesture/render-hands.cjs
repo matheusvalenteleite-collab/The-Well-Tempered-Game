@@ -97,12 +97,12 @@ fs.mkdirSync(outDir, { recursive: true });
         else if (held && held.long && hd.gesture !== 'none') {
           const land = job.land ?? 0.5, u = now - held.a;
           let s = land;
-          // D1169: flickDir 'alt' flicks toward the strong side on one flicked note and the soft on the next; 'soft' always soft
+          // D1170: flickDir 'alt' flicks toward the strong side on one flicked note and the soft on the next; 'soft' always soft
           const fs = hd.flickDir === 'soft' ? -1 : hd.flickDir === 'alt' && held.k % 4 === 0 ? -1 : 1;
           if (hd.gesture === 'flick') { if (held.k % 2 === 0) s = u < 0.045 ? land + fs * (hd.amp ?? 0.2) * Math.min(1, u / 0.03) : land + fs * (hd.amp ?? 0.2); }
-          // D1169: 'sweep': out and back over the note's length (a slow knob turn), one way then the other
+          // D1170: 'sweep': out and back over the note's length (a slow knob turn), one way then the other
           else if (hd.gesture === 'sweep') { const dir = held.k % 2 ? 1 : -1; const len = held.e - held.a; s = u < 0.06 ? land : land + dir * (hd.amp ?? 0.45) * Math.sin(Math.PI * Math.min(1, (u - 0.06) / Math.max(0.2, len - 0.1))); }
-          // D1169: 'amps' cycles the shake's width note by note (gentle, harder, hardest)
+          // D1170: 'amps' cycles the shake's width note by note (gentle, harder, hardest)
           else if (hd.gesture === 'shake' && hd.amps) { const am = hd.amps[(held.k - 1) % hd.amps.length]; s = u < 0.1 ? land : land + am * Math.sin(2 * Math.PI * (hd.rate ?? 4.5) * (u - 0.1)); }
           else if (hd.gesture === 'push') { const dir = held.k % 2 ? 1 : -1; s = u < 0.08 ? land : land + dir * (hd.amp ?? 0.4) * Math.min(1, (u - 0.08) / 0.3); }
           else if (hd.gesture === 'shake') { s = u < 0.1 ? land : land + (hd.amp ?? 0.1) * Math.sin(2 * Math.PI * (hd.rate ?? 4.5) * (u - 0.1)); }
