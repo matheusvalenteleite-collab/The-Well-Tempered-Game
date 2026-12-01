@@ -85,7 +85,7 @@ W.__play = async (o: { sound: string; piece: string; voice: number; fromBar: num
   const from = barStart(f, o.fromBar);
   const until = barStart(f, o.toBar + 1);
   const proto = protoById("ladder");
-  const g = new ProtoGame(f, [o.voice], from, proto, { bpm: tempoOf(f.id), legato: false, easy: easyOf(proto.id), fail: false, until, reading: playReading(f.id), ornHint: false, scale: false, demo: true } as never, ch);
+  const g = new ProtoGame(f, [o.voice], from, proto, { bpm: tempoOf(f.id), legato: false, easy: easyOf(proto.id), fail: false, until, reading: playReading(f.id, o.sound), ornHint: false, scale: false, demo: true } as never, ch);
   const st = g.notes.map((n: { step: number }) => n.step);
   const mid = (Math.min(...st) + Math.max(...st)) / 2;
   const rowH = 14;

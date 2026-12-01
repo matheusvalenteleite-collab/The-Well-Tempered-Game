@@ -121,7 +121,7 @@ function fugueFacts(id: string, stage: Record<string, string>) {
   const pts = pointsOf(f);
   const sf = soundFormOf(f);
   const bach = bachVoice(f, defaults(id));
-  const reading = wholeReadingOf(id)?.whole ?? null;
+  const reading = wholeReadingOf(id, sound)?.whole ?? null;
   const leads = busoniLeads(reading, busoniReaches(sound));
   const plan = col?.plans[sound] ?? [];
   const bal = balanceOf(id, sound, n);
