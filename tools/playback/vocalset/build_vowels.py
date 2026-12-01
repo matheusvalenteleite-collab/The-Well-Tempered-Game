@@ -11,7 +11,7 @@ build_sustain.py (D313) with the vowel a parameter and three changes:
     env LEVEL_DB overrides), not RMS 0.12.
 Writes OUT_DIR/vox<Part>_<vowel>/<note>.mp3 and report-<part>-<vowel>.json (takes, shifts, K-level).
 """
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 
 for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")  # (BLAS threads contending made each short dot product ~1000 times slower)
@@ -27,7 +27,7 @@ args = sys.argv[1:]
 SEGS, OUT, VOWEL = args[0], args[1], args[2]
 ONLY = args[3:]
 MODE = "chain"
-SAMPLES = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "public", "samples"))
+SAMPLES = os.environ.get("SAMPLES_DIR") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "public", "samples"))
 # part: (folder prefix, VocalSet singer, existing set, lowest, highest)
 VPARTS = {"Sop": ("voxSop", "f7", "soloSoprano", 60, 81), "Alt": ("voxAlt", "f8", "soloAlto", 53, 74),
           "Ten": ("voxTen", "m3", "soloTenor", 47, 69), "Bas": ("voxBas", "m8", "soloBass", 38, 66)}
@@ -341,6 +341,63 @@ def vowel_ok(cands, wav):
     return keep, float(np.median(dist)), float(lim), len(cands)
 
 
+
+# Fill mode (build_fill.py's use of this script): FROM=f2,f9 NOTES=Gs5,A5 [EQ=0] python -I build_vowels.py SEGS.json OUT VOWEL Sop
+# builds only those notes, from those singers' takes, level-matched as above and eased toward the main singer's
+# notes on the same vowel (`fill_eq`: a mild, smooth EQ, never a formant shift).
+FROM = [x for x in os.environ.get("FROM", "").split(",") if x]
+FILL_NOTES = [x for x in os.environ.get("NOTES", "").split(",") if x]
+FILL_NEIGH = [x for x in os.environ.get("NEIGH_EXCLUDE", "").split(",") if x]
+
+
+def WHO(main):
+    return FROM or [main]
+
+
+def band_spec(y, lo=200, hi=7000, n=26):
+    """Long-term power spectrum of y in n bands equally spaced in log frequency (dB): smooth enough not to see harmonics."""
+    S = np.abs(np.fft.rfft(y * np.hanning(len(y)))) ** 2
+    f = np.fft.rfftfreq(len(y), 1 / SR)
+    edges = np.geomspace(lo, hi, n + 1)
+    return np.array([10 * np.log10(S[(f >= a) & (f < b)].mean() + 1e-12) for a, b in zip(edges[:-1], edges[1:])]), edges
+
+
+def fill_reference(folder, notes):
+    """Per target note: the mean band spectrum of the main singer's published notes of this vowel within 5
+    semitones (not themselves being replaced), each normalized to its own mean level."""
+    d = f"{SAMPLES}/{folder}"
+    have = {}
+    for fn in os.listdir(d):
+        if fn.endswith(".mp3") and fn != "pack.mp3" and fn[:-4] not in FILL_NEIGH + FILL_NOTES:
+            mm = NAMES.index(re.match(r"[A-G]s?", fn)[0]) + 12 * (int(re.search(r"\d", fn)[0]) + 1)
+            y, _ = librosa.load(f"{d}/{fn}", sr=SR, mono=True)
+            sp, _ = band_spec(y[int(0.2 * SR):int(3.1 * SR)])
+            have[mm] = sp - sp.mean()
+    ref = {}
+    for m in notes:
+        near = sorted(have, key=lambda k: abs(k - m))[:3]
+        ref[m] = (np.mean([have[k] for k in near], axis=0), [name(k) for k in near])
+    return ref
+
+
+def fill_eq(out, ref, on=True, strength=0.7, limit=3.0):
+    """out eased toward ref (band spectrum, mean-removed): the gain per band = strength x (ref - out), within +-limit dB,
+    interpolated smoothly over log frequency and applied as a zero-phase filter over the whole note."""
+    sp, edges = band_spec(out[int(0.2 * SR):int(3.1 * SR)])
+    target, near = ref
+    before = float(np.sqrt(((sp - sp.mean() - target) ** 2).mean()))
+    g = np.clip(strength * (target - (sp - sp.mean())), -limit, limit) if on else np.zeros_like(sp)
+    centers = np.sqrt(edges[:-1] * edges[1:])
+    X = np.fft.rfft(out)
+    f = np.fft.rfftfreq(len(out), 1 / SR)
+    gain_db = np.interp(np.log(np.maximum(f, 1)), np.log(centers), g)
+    out2 = np.fft.irfft(X * 10 ** (gain_db / 20), len(out))
+    sp2, _ = band_spec(out2[int(0.2 * SR):int(3.1 * SR)])
+    after = float(np.sqrt(((sp2 - sp2.mean() - target) ** 2).mean()))
+    return out2, dict(eq_ref=near, eq_max_db=round(float(np.abs(g).max()), 2), eq_rms_db=round(float(np.sqrt((g ** 2).mean())), 2),
+                      dist_before_db=round(before, 2), dist_after_db=round(after, 2),
+                      eq_curve_db=[round(float(x), 1) for x in g])
+
 segs = json.load(open(SEGS))
 os.makedirs(OUT, exist_ok=True)
 wavs = {}
@@ -363,7 +420,7 @@ for part, (pref, who, solo, lo, hi) in VPARTS.items():
     cands = []
     for p, ss in segs.items():
         b = os.path.basename(p)
-        if b.split("_")[0] != who or not b.endswith(f"_{VOWEL}.wav"):
+        if b.split("_")[0] not in WHO(who) or not b.endswith(f"_{VOWEL}.wav"):
             continue
         for s in ss:
             if s["t1"] - s["t0"] >= 0.4:
@@ -374,6 +431,9 @@ for part, (pref, who, solo, lo, hi) in VPARTS.items():
     notes = list(range(lo, hi + 1, 2))
     if notes[-1] != hi:
         notes.append(hi)
+    if FILL_NOTES:  # fill mode: only these notes, from FROM's singers, eased toward the main singer's neighbours
+        notes = [m for m in notes if name(m) in FILL_NOTES]
+        eqref = fill_reference(folder, notes)
     rows = []
     cache = {}
     for m in notes:
@@ -417,6 +477,9 @@ for part, (pref, who, solo, lo, hi) in VPARTS.items():
         f = int(0.03 * SR)
         out[:f] *= np.linspace(0, 1, f)
         out[-int(0.1 * SR):] *= np.linspace(1, 0, int(0.1 * SR))
+        eqinfo = {}
+        if FILL_NOTES:
+            out, eqinfo = fill_eq(out, eqref[m], os.environ.get("EQ", "1") != "0")
         # the same K-weighted loudness (over 0.2-3.1 s, as the existing sets were measured) for every note
         g = 10 ** ((tgt - kdb(out[int(0.2 * SR):int(3.1 * SR)])) / 20)
         out = out * g
@@ -436,6 +499,6 @@ for part, (pref, who, solo, lo, hi) in VPARTS.items():
         wob, spread = wobble_db(out[int(0.2 * SR):int(3.1 * SR)])
         shifts = [m - s["midi"] for p, s, d in chosen]
         rows.append(dict(note=name(m), takes=[f"{os.path.basename(p)[:-4]}@{s['t0']:.1f}s:{name(s['midi'])}" for p, s, d in chosen],
-                         shifts=shifts, min_abs_shift=min(abs(x) for x in shifts), level_wobble_db=round(wob, 2), spread_db=round(spread, 2)))
+                         shifts=shifts, min_abs_shift=min(abs(x) for x in shifts), level_wobble_db=round(wob, 2), spread_db=round(spread, 2), **eqinfo))
         print(folder, name(m), f"{len(chosen)} takes shifts {shifts}", f"wobble {wob:.2f} dB", flush=True)
     json.dump(rows, open(f"{OUT}/report-{part}-{VOWEL}.json", "w"), indent=1)
