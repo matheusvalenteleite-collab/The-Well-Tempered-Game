@@ -4,6 +4,7 @@ import { bowEntry, CONSONANTS, type GiveWay, giveWayFall, type Patch } from "../
 import { BOW_LAYER_GAIN, chainOf, loaded, type Loaded, loadOne, nearestSample, noteInfo, rateFor, SAMPLED, type SampledInstrument, speakFrom, sustainLoop } from "../sampled.ts";
 import { MECH } from "../../bench/mechanics.ts";
 import { choroFluteOn, choroSkip, choroTongue, choroVib, speaksOn } from "../choro-flute.ts";
+import { windOf, windTongue, windVib } from "../wind-art.ts";
 /** D1164: an organist's trill note enters its recorded speech this far past where a struck note does (s: MECH.organTrillEntry), and rises over TRILL_KEY_ATTACK (s). */
 export const TRILL_KEY_ATTACK = 0.012;
 import type { Bag } from "./bag.ts";
@@ -53,10 +54,14 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // D1174, D1177: CHORINHO's flute: a joined note not slurred a flautist's legato tongue (not a string's bow change), the piece's
   // style's (choro-flute.ts choroTongue), and every tongued note entered where its recording speaks (choroSkip).
   // D1177: PSYCH's flute (Patch.speaks): a detached note entered where its recording speaks; its joined notes as they were.
-  const cf = !plucked && !p.trillKey && choroFluteOn(pt);
+  const cf0 = !plucked && !p.trillKey && choroFluteOn(pt);
+  // D1182 (MECH.windArt "piece"): every other wind as its players play it (wind-art.ts): its tongue (a soft one where Play.softTongue), its
+  // onsets where its recording speaks, its vibrato by its tradition; the same paths as CHORINHO's flute.
+  const wa = !plucked && !p.trillKey && !cf0 ? windOf(pt) : null;
+  const cf = cf0 || !!wa;
   const sp = !plucked && !p.trillKey && !p.legato && speaksOn(pt);
   const entry0 = bowEntry(pt.bow, p, plucked);
-  const entry = cf && entry0 && !p.slur ? { skip: 0, ...choroTongue() } : entry0;
+  const entry = cf && entry0 && !p.slur ? { skip: 0, ...(wa ? windTongue(wa, !!p.softTongue) : choroTongue()) } : entry0;
   const play = (set: string, m: number, r: Loaded, mult: number, gain: number, choir?: { delay: number; shelf: number }) => {
     const src = bag.src(ctx.createBufferSource());
     src.buffer = r.buffer;
@@ -475,7 +480,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   }
   // D1177: a flautist's vibrato on a note long enough for it, by the piece's style (choro-flute.ts choroVib: none on the short notes, a little varied
   // from note to note), the air and the pitch together, after it has spoken.
-  const cv = cf && !xvib ? choroVib(end - t, midi * 7919 + Math.round(at * 1000)) : null;
+  const cv = cf && !xvib ? (wa ? windVib(wa, end - t, midi * 7919 + Math.round(at * 1000)) : choroVib(end - t, midi * 7919 + Math.round(at * 1000))) : null;
   if (cv) {
     const lfo = bag.src(ctx.createOscillator());
     lfos.push(lfo);

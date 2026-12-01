@@ -122,17 +122,25 @@ export const setChoroStyle = (s: ChoroStyle): void => void (now = s);
 export const choroStyleNow = (): ChoroStyle => now;
 
 /**
+ * D1182: a running note's place in its group (four of its value from the beat, three in a compound beat; wind-art.ts reads it too):
+ * 0 the group's first; -1 not a running note (no value, or worth half a beat or more).
+ */
+export function runIndex(pos: number, dur: number, beat: number): number {
+  if (!(dur > 0) || dur * 2 >= beat) return -1;
+  let g = beat;
+  while (g / dur > 4 && Math.round(g / dur) % 2 === 0) g /= 2;
+  return Math.floor(((pos % g) + 0.5) / dur);
+}
+
+/**
  * Whether a JOINED note is tongued (else slurred from the note before). `pos`: ticks since its bar began (fugue.ts inBar);
  * `dur`: its written value; `beat`: the beat's ticks (fugue.ts beatOf). MECH.choroFlute "choro"/"choroVib" (D1174's prototype,
  * kept for comparison): tongued on every eighth's place.
  */
 export function choroTongued(pos: number, dur: number, beat: number, tpq: number, style: ChoroStyle = now): boolean {
   if (MECH.choroFlute === "choro" || MECH.choroFlute === "choroVib") return pos % Math.max(1, Math.round(tpq / 2)) === 0;
-  if (!(dur > 0) || dur * 2 >= beat) return true;
-  let g = beat;
-  while (g / dur > 4 && Math.round(g / dur) % 2 === 0) g /= 2;
-  const i = Math.floor(((pos % g) + 0.5) / dur);
-  if (i === 0) return true;
+  const i = runIndex(pos, dur, beat);
+  if (i <= 0) return true;
   return style === "fast" ? i !== 1 : style === "moderate" ? i >= 3 : false;
 }
 

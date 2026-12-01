@@ -57,6 +57,8 @@ export interface Play {
    * as the player's two-thumb join), not D358's soft stroke.
    */
   bowChange?: boolean;
+  /** D1182 (MECH.windArt): a wind's joined note given a soft legato tongue (wind-art.ts SOFT: the baroque "ru", a classical player's legato tongue), not its full tongue. */
+  softTongue?: boolean;
   /**
    * D1055 (MECH.bow, THE NEW LAB): the player's held bowed note is bowed (src/touch/bow.ts): its colour (the pp, mf and ff
    * recordings, SampledInstrument.bowLayers) and its bow changes follow the thumb (Sounding.bow); the number the colour it starts
