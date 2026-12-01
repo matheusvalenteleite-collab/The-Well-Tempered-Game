@@ -160,8 +160,16 @@ export function marksHas(marks: Iterable<MarkNote>): Record<MarkKind, boolean> {
 export const WHOLE_DEFAULT = "busoni";
 /** D871: a piece with no BUSONI reading is played by its print's marks where it has them (the Art of Fugue: "print"). */
 export const WHOLE_FALLBACK = "print";
-export const wholeReadingOf = (id: string): Reading | null =>
-  readingsOf(id).find((r) => r.id === WHOLE_DEFAULT && r.whole) ?? readingsOf(id).find((r) => r.id === WHOLE_FALLBACK && r.whole) ?? null;
+/**
+ * D1187: a piece with neither is played by its PERIOD RULES reading where it has one (C.P.E. Bach's and Türk's rules applied
+ * to the notes: WTC II prelude 1, approved by the owner, D1166, D1186). A prelude's reading has no subject marks (`notes`,
+ * `slurs` empty: no first entry); the whole reading is played and asked note by note as any other.
+ */
+export const WHOLE_PERIOD = "period";
+export const wholeReadingOf = (id: string): Reading | null => {
+  const rs = readingsOf(id);
+  return rs.find((r) => r.id === WHOLE_DEFAULT && r.whole) ?? rs.find((r) => r.id === WHOLE_FALLBACK && r.whole) ?? rs.find((r) => r.id === WHOLE_PERIOD && r.whole) ?? null;
+};
 /**
  * D393 (WTC 1.90; the owner: "leave only Busoni's reading in the game for now. It's the default, and can be
  * turned off in settings"): play.html offers no reading but BUSONI's. D1050 (code audit A): the books' readings
@@ -188,6 +196,7 @@ export function setBusoniOn(on: boolean) {
  * fugue has one (all 48 fugues since D394, WTC 1.91) and the switch is on; else none (a fugue with no whole
  * reading; the switch off): the player's own articulation, the plain band, no marks in the box. The piano's own features (D385–D389)
  * stay the piano's; the others take what they already support (articulation, slurs, the box, the ending).
+ * D1187: THE PRINT's and PERIOD RULES' readings follow the same switch (off: no reading on any piece).
  */
 export const playReading = (id: string): Reading | null => (busoniOn() ? wholeReadingOf(id) : null);
 /** The level a reading asks for at a bar (the last named at or before it; cresc and dim pass). */

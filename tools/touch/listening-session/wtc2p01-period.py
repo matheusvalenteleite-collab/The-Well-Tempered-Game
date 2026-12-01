@@ -6,7 +6,8 @@ summarised: C.P.E. Bach, Versuch I (1753), ch. 3; Türk, Klavierschule (1789), c
      C.P.E. Bach's "neither slurred nor detached nor held: half the value");
   3. longer notes, and sixteenths by leap: no mark (the instrument's own table);
   4. a light beat-led weight ("leggiero": the downbeat leaned on, the off-beats lighter).
-No dynamics, no tempo. Written to docs/wtc/readings/busoni-preludes/wtc2p01-period.json for the listening page only."""
+No dynamics, no tempo. D1187: the owner approved it (D1186); written to docs/wtc/readings/period/wtc2p01-period.json,
+which tools/touch/readings.ts loads as the piece's PERIOD RULES reading (readings.ts WHOLE_PERIOD)."""
 import json
 P = json.load(open('data/touch/pieces.json')); f = [p for p in P if p['id'] == 'wtc2p01'][0]
 S, E = 480, 960
@@ -28,5 +29,5 @@ out = {'format': 'wtc-reading/2 (whole piece)', 'piece': 'wtc2p01', 'title': 'Pr
        'tempo': {'text': 'leggiero', 'changes': [], 'notes': []}, 'character': 'leggiero (rule 4)',
        'marks': marks, 'slurs': slurs, 'dyn': [], 'hairpins': [], 'text': [], 'breaths': [], 'voicing': [], 'rules': [],
        'sections': [], 'ornaments': [], 'caveats': ['No edition prints this: rules applied mechanically to every voice; a trial for the ear.']}
-json.dump(out, open('docs/wtc/readings/busoni-preludes/wtc2p01-period.json', 'w'), indent=1)
+json.dump(out, open('docs/wtc/readings/period/wtc2p01-period.json', 'w'), indent=1)
 print(len(marks), 'marks', len(slurs), 'pairs')
