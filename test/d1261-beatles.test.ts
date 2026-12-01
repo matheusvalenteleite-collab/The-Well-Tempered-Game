@@ -5,8 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PATCHES, presetById } from "../src/touch/sound.ts";
-import { BAND_CHAINS } from "../src/touch/band-fx.ts";
-import { BEATLES_BY, applyBeatles } from "../src/bench/beatles.ts";
+import { BEATLES_BY, BEATLES_LANES, applyBeatles } from "../src/bench/beatles.ts";
 
 test("D1261: with no unlock and no switch the Beatles line-up is not applied", () => {
   const before = presetById("abbeyRoad").by;
@@ -20,7 +19,7 @@ test("D1261: every patch and lane of the line-up exists, one player a voice", ()
     for (const sl of slots) {
       assert.ok(PATCHES[sl[0]], sl[0]);
       const lane = (PATCHES[sl[0]] as { lane?: string }).lane;
-      if (lane) assert.ok(lane in (BAND_CHAINS.abbeyRoad.lanes ?? {}), `${sl[0]} lane ${lane}`);
+      if (lane) assert.ok(lane in BEATLES_LANES || ["guitar", "brass", "bass"].includes(lane), `${sl[0]} lane ${lane}`);
     }
   }
 });

@@ -6,6 +6,7 @@
  * George Martin's); Paul's bass with its long notes held (the double bass's hold, D1095, which the owner chose, D1103). The trumpet
  * stays on five voices. On only on an unlocked device whose BEATLES switch is on; the page reloads. Notes none added.
  */
+import { BAND_CHAINS } from "../touch/band-fx.ts";
 import { PRESETS } from "../touch/sound/presets.ts";
 import type { Slot } from "../touch/sound/presets.ts";
 import { unlocked } from "./unlock.ts";
@@ -26,6 +27,14 @@ export function saveBeatles(on: boolean) {
     /* this visit only */
   }
 }
+/**
+ * The two lanes the line-up adds (John's hollow-body guitar right with a little crunch; the piano a little right). They take the place
+ * of the Moog's and the organ's lanes, which the line-up does not use: the band's chain stays within CHAIN_CAP (D540).
+ */
+export const BEATLES_LANES = {
+  john: [{ kind: "eq", bands: [{ type: "peaking", hz: 1200, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 5200, q: 0.7 }] }, { kind: "tape", drive: 1.9 }, { kind: "place", pan: 0.7 }],
+  keys: [{ kind: "tape", drive: 1.3, rolloff: 7500 }, { kind: "place", pan: 0.25 }],
+} as const;
 /** The Beatles' line-up by voice count (top voice first). */
 export const BEATLES_BY: Readonly<Record<number, readonly Slot[]>> = {
   1: [["a2Guitar", 0]],
@@ -41,6 +50,10 @@ export function applyBeatles(): boolean {
     const ab = PRESETS.find((p) => p.id === "abbeyRoad");
     if (ab) {
       ab.by = BEATLES_BY;
+      const lanes = BAND_CHAINS.abbeyRoad.lanes as Record<string, unknown>;
+      delete lanes.moog;
+      delete lanes.organ;
+      Object.assign(lanes, BEATLES_LANES);
       // The pieces with seats of their own (the many-voice pieces, I/4's five): the same players in the same seats.
       const as: Record<string, string> = { a2Moog: "a2Guitar", a2Guitar: "a3John", a2Hammond: "a3Keys", a2Bass: "a3Bass" };
       if (ab.pieces) {
