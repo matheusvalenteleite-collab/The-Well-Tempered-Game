@@ -3,7 +3,7 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass and the many-voice pieces (owner, 1 December 2026)
+## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass, the vocal works and the orchestral music (owner, 1 December 2026; plan approved, D1251)
 
 The owner: "we still should attempt to have a canonic baroque instrument able to play through all of these pieces in a style close to
 historically accurate preformance. the closest we have so far is the orchestra + organ instrument. but it is very low quality so far,
@@ -21,6 +21,12 @@ The owner: today's style, an improved version still to be worked out, not the pe
 from both: D1188, `readings.ts` NOT_PERIOD, which also withholds it from ORCHESTRA & ORGAN, FLUTE & HARP, BACH BRASS and the
 WIND QUINTET trial). "Piano is a modern instrument and sounds better with today's style … but will not be identical to the
 period rules"; STRING CONSORT "to my ears is more like a modern string quartet". A listening page before any build.
+
+## Low priority: Clavier-Übung III's six large hymn settings, less boring (owner, 1 December 2026; D1250)
+
+The owner: "the hymns are sounding ok. the only issue is that they're quite boring. but making them sound better is not a high
+priority task". BWV 669, 670, 671, 678, 680, 682 (D1202) approved as they are. Later: livelier registration, tempo and
+articulation within the print and Bach's headings; a listening page first.
 
 ## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
 
@@ -80,16 +86,17 @@ The owner: "in many pieces of the Mass in B minor there are repeated colours for
 For the Mass in B minor above all, and every piece with many voices.
 1. **Subjects never hidden: DONE (D1220).** Where lines cross or interlock, a voice carrying the subject is drawn in front of every other
    band voice; only the player's own voice may cover it. Visual only, no sound change.
-2. **The player's voice a little more distinct** (any seat the player picks), so it reads clearly against the others without
-   standing over the music. Analysis first: D508 already sets the player's level to the band's own and +2 dB in its
-   entries, and the standing rule allows only a subtle loudness effect on the player's voice, so the likely means are
-   timbral (a touch of brightness, placement, attack) rather than level. A switch, on/off, before play and in the pause
-   menu. A sound change: a listening page with A/B clips before it ships.
+2. **DONE (D1223-D1224, 1 Dec 2026, on dev, not deployed): CLEAR VOICE.** The player's line a little more distinct by its
+   colour, its loudness held (presence +5 dB at 2.8 kHz, the bottom -4 dB under 300 Hz but never on the lowest line, a
+   little nearer the middle, each path's makeup); the switch in the selection's right column, MORE BACH's pop-up and the
+   pause, on by default from five lines. Listening page public/dev/player-distinct/ (OFF, A, B, C) for the owner's ear.
 3. **How long until the player's voice returns: the filling gauge (D1171), BUILT (D1221).** During a rest of 5 seconds or more,
    a thin ring in the player's colour, where the next note will arrive, fills with the music's clock and is full exactly
    at the entry; no numbers, words or blinking. Checked on the built game (Kyrie I, the alto).
 4. **The Mass's voice colours too alike: DONE (D1222).** Audited (docs/audits/mass-colours/): six to eight lines no longer share
    one ivory; the instrument families' shades tuned against the Mass; lines that sit together now ΔE00 14.9+ apart (were 0-5).
+**Where it stands (paused 1 Dec evening):** all four built and on dev, not deployed. Open: the owner's ear on CLEAR VOICE's
+page (…/dev/player-distinct/ once deployed); then deploy. Nothing else pending in this item.
 
 ## THE INSTRUMENT RESEARCH PROJECT (opened 1 December 2026, D1165; the owner's top priority after the gestures)
 
