@@ -24,6 +24,23 @@ for (const [lab, preset, kind, voices, midis, xp] of SOUNDS) for (const v of voi
   jobs.push(J(`${n}-shake`, preset, v, { touch: 0.5, hands: h }, { every: [0.1, { kind: 'shake', e: 1 }] }));
   jobs.push(J(`${n}-shake.5`, preset, v, { touch: 0.5, hands: h }, { every: [0.1, { kind: 'shake', e: 0.5 }] }));
 }
+// D1168, round two: SET=bold measures the candidates of synth-lab.ts instead (each job carries its `lab`).
+if (process.env.SET === 'bold') {
+  jobs.length = 0;
+  const B = [['son', 'analog', 'switchedOn', [0, 4]], ['gb', 'gameboy', 'gameboy', [0, 4]], ['tom', 'tomita', 'tomita', [0, 4]]];
+  for (const [lab, preset, kind, voices] of B) for (const v of voices) {
+    MIDIS_NOW = undefined; XP = {};
+    const n = `${lab}${v}`; const h = { kind };
+    jobs.push(J(`${n}-today`, preset, v, { touch: 0.5 }));
+    const pushes = lab === 'son' ? [['ladder', { son: { push: 'ladder' } }], ['big', { son: { push: 'ladder', big: true } }], ['morph', { son: { push: 'morph' } }], ['phaser', { son: { push: 'phaser' } }]] : [[lab === 'gb' ? 'dutyCrush' : 'echo', {}]];
+    for (const [pn, L] of pushes) {
+      jobs.push(J(`${n}-${pn}-rest`, preset, v, { touch: 0.5, hands: h }, { lab: L }));
+      for (const pv of [1, 0.5, -0.5, -1]) jobs.push(J(`${n}-${pn}-push${pv > 0 ? '+' : ''}${pv}`, preset, v, { touch: 0.5, hands: h }, { lab: L, cmds: [[0.05, { kind: 'push', v: pv }]] }));
+    }
+    const shakes = lab === 'son' ? [['graded', { son: { shake: 'graded' } }], ['ring', { son: { shake: 'ring' } }]] : lab === 'gb' ? [['same', { gb: { shake: 'same' } }]] : [['wheel', {}]];
+    for (const [sn, L] of shakes) for (const e of [0.3, 0.6, 1]) jobs.push(J(`${n}-${sn}-shake${e}`, preset, v, { touch: 0.5, hands: h }, { lab: L, every: [0.1, { kind: 'shake', e }] }));
+  }
+}
 const only = process.env.ONLY;
 const run = only ? jobs.filter((j) => only.split(',').some((o) => j.name.includes(o))) : jobs;
 (async () => {
@@ -39,6 +56,7 @@ const run = only ? jobs.filter((j) => only.split(',').some((o) => j.name.include
       const { fugueById } = await import('/src/touch/fugue.ts');
       const chipM = await import('/src/touch/chip.ts'); const snd = await import('/src/touch/sound.ts');
       const f = fugueById('wtc1f01'); snd.setPreset(job.preset); snd.setBacking(false);
+      { const lab = await import('/src/touch/synth-lab.ts'); lab.setLab(job.lab || {}); }
       const midis = job.midis || [52, 57, 62, 67, 72]; const gap = job.dur + 0.4; const dur = midis.length * gap + 0.6;
       const Real = window.AudioContext; let ac = null;
       window.AudioContext = function () { ac = new OfflineAudioContext(2, Math.ceil(SR * dur), SR); return ac; };

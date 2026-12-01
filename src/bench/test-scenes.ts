@@ -51,6 +51,8 @@ const SWITCHED = { piece: "wtc2f20", sound: "analog", voice: 0, mech: "synth" as
 const CHIP = { piece: "wtc2f17", sound: "chip", voice: 0, mech: "synth" as const };
 const SID = { piece: "wtc1f24", sound: "sid64", voice: 0, mech: "synth" as const };
 const VOCAL = { piece: "wtc1f12", sound: "vocalSynth", voice: 0, mech: "synth" as const };
+const GAMEBOY = { piece: "wtc2f04", sound: "gameboy", voice: 0, mech: "synth" as const };
+const TOMITA = { piece: "bwv1080-14", sound: "tomita", voice: 3, mech: "synth" as const };
 
 export const TEST_SCENES: readonly TestScene[] = [
   { id: "clean-pick", name: "CLEAN GUITAR · PICK PLACE", ...CLEAN_II8, fromBar: 1, toBar: 3, tempo: 100, line: "The guitar alone: on bar 1's repeated D sharps land near the inner edge (bright, by the bridge), then the outer edge (warm, by the neck)." },
@@ -62,10 +64,12 @@ export const TEST_SCENES: readonly TestScene[] = [
   { id: "bossa-nylon", name: "BOSSA NOVA · NYLON GUITAR", piece: "wtc1f10", sound: "bossaNova", voice: 1, mech: "guitarTilt", fromBar: 14, toBar: 19, tempo: 50, line: "The lower voice, two parts, half speed: quavers in bars 15 and 17 for place and flick; the scales of 16, 18-19 thumb to thumb (pull-offs)." },
   { id: "consort-bow-long", name: "STRING CONSORT · BOW, LONG NOTES", ...CONSORT, fromBar: 29, toBar: 34, tempo: 100, line: "Long notes in bars 30-34: sway the held thumb sideways; faster is fuller, slower lighter; turn back for a bow change." },
   { id: "consort-bow-joins", name: "STRING CONSORT · BOW, JOINS", ...CONSORT, fromBar: 20, toBar: 25, tempo: 100, line: "Stepwise quarters, bars 21-25: join thumb to thumb; keep the sway going the same way for a slur, the other way for a new bow." },
-  { id: "switched-hands", name: "SWITCHED-ON · FLICK, PUSH, SHAKE", ...SWITCHED, fromBar: 5, toBar: 8, tempo: 100, line: "Four long notes in bar 6-7: land with a sideways flick (a resonant spit); hold and push (the filter knob) or shake (the mod wheel's vibrato)." },
+  { id: "switched-hands", name: "SWITCHED-ON · FLICK, PUSH, SHAKE", ...SWITCHED, fromBar: 5, toBar: 8, tempo: 100, line: "Long notes in bars 6-7: flick to glide in (strong side) or bloom open (soft); push turns the ladder filter; shake harder and harder." },
   { id: "chip-hands", name: "CLASSIC CHIP · FLICK, PUSH, SHAKE", ...CHIP, fromBar: 4, toBar: 7, tempo: 100, line: "The long notes of bars 5-7: a flick is a pitch blip; hold and push steps the pulse width; shake is a tracker vibrato, faster as you shake harder." },
   { id: "sid-hands", name: "SID 64 · FLICK, PUSH, SHAKE", ...SID, fromBar: 17, toBar: 20, tempo: 100, line: "Quarter notes among the runs: a flick is a click at the attack; hold and push sweeps the chip's filter; shake is the pulse-width shimmer." },
   { id: "vocal-hands", name: "VOCAL SYNTH · FLICK, PUSH, SHAKE", ...VOCAL, fromBar: 12, toBar: 15, tempo: 100, line: "Long notes all through: a flick is a crisper syllable; hold and push turns the vowel (one way ee, the other oo); shake is the singer's vibrato." },
+  { id: "gameboy-hands", name: "GAME BOY · FLICK, PUSH, SHAKE", ...GAMEBOY, fromBar: 5, toBar: 8, tempo: 100, line: "Long notes in bars 5-8: a flick sets off the echo; push narrows the pulse one way, crushes it the other; shake: tremolo, then a stutter." },
+  { id: "tomita-hands", name: "TOMITA · ECHO BY PUSH", ...TOMITA, fromBar: 17, toBar: 21, tempo: 100, line: "The unfinished fugue's bass: push a held note toward the strong side for more echo, toward the soft side for none." },
   { id: "consort-slide", name: "STRING CONSORT · SLIDE", ...CONSORT, fromBar: 40, toBar: 45, tempo: 100, line: "Bars 41-45: keep the thumb down and drag it up or down to the next note (the slide the strings' fix is about)." },
 ];
 

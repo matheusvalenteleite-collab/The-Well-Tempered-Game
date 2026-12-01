@@ -7,6 +7,8 @@
  * them; the metronome is a quiet tick.
  */
 import { backingOn, chipMeter, chipVolume, type Drum, DUTY_UP_DB, dutyStep, expressiveAll, type FxKind, type GiveWay, harmonicsOf, isShaped, type Kit, type Patch, PATCHES, pieceLayoutNow, pieceLevel, pieceLineUp, preset, sampledNow, setPieceLayout, type ShapedWave, SHAPES, TONE_DB_SPAN, toneLevelDb, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, type Wave } from "./sound.ts";
+import { HANDS_OF } from "./synth-hands.ts";
+import { vcfLoad } from "./chip/vcf.ts";
 import { emitMusic, setOutputLevel } from "./music-events.ts";
 import { type BandChain } from "./band-fx.ts";
 import { SmoothClock } from "./headphones.ts";
@@ -763,13 +765,14 @@ export class Chip {
   }
 
   /** D297: a note's send to its preset's own effect (Patch.send), one gain; nothing where the preset has none. */
-  fxSend(from: AudioNode, amount: number | undefined, bag: Bag) {
-    if (!amount) return;
+  fxSend(from: AudioNode, amount: number | undefined, bag: Bag): GainNode | null {
+    if (!amount) return null;
     const into = this.fxInput();
-    if (!into) return;
+    if (!into) return null;
     const g = bag.add(this.ctx.createGain());
     g.gain.value = amount;
     from.connect(g).connect(into);
+    return g;
   }
 
   /** D297: the period presets' effect now (Preset.fx), built at its first note, its nodes (the input first, the return last). */
@@ -881,6 +884,8 @@ export class Chip {
    * before their recording arrives are synthesized.
    */
   prepare(pitches: number[], lead: number[] = [], opening?: Opening): Promise<void> {
+    // D1168: SWITCHED-ON's analog filters (an audio worklet) loaded where the sound has hands (used only under MECH.synth).
+    const vcf = HANDS_OF[preset().id] ? vcfLoad(this.ctx) : Promise.resolve(false);
     const phone = typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
     // D578: a piece's own line-up on the sound (Preset.pieces) before its recordings are planned (its own alone loaded);
     // another piece's let go.
@@ -894,7 +899,7 @@ export class Chip {
     const staged = plans.map((plan) => loadPlanStaged(this.ctx, plan, phone));
     // D542: the opening's zones (the first bars' recordings) awaited apart: the first notes with real samples.
     this.openingReady = Promise.all(staged.map((x) => x.first)).then(() => {});
-    return Promise.all(staged.map((x) => x.all)).then(() => {});
+    return Promise.all([...staged.map((x) => x.all), vcf]).then(() => {});
   }
   /** D542: the last prepare's opening zones loaded (resolved at once where no `opening` was given). */
   openingReady: Promise<void> = Promise.resolve();

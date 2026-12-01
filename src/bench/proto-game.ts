@@ -49,6 +49,7 @@ import { hardForAccent, type StrikeSource } from "../touch/hard-tap.ts";
 import { bowedNow } from "./bowing.ts";
 import { guitarNow, guitarPlay } from "./guitaring.ts";
 import { handsPlay } from "./synthing.ts";
+import type { HandsPlay } from "../touch/synth-hands.ts";
 import { type TakePlayer, TakeRecorder } from "./takes/take.ts";
 import { type OutBow } from "../touch/bow.ts";
 import { type BoxMark, wholeAsks } from "../touch/whole-marks.ts";
@@ -720,10 +721,27 @@ export class ProtoGame {
     }
     // D1158-D1159 (MECH.synth): the player's note on a synthesizer or chip played by the thumb's hands (Play.hands: synthing.ts).
     const hp = handsPlay();
-    if (hp) args[4] = { ...(args[4] ?? {}), hands: hp };
+    if (hp) args[4] = { ...(args[4] ?? {}), hands: this.handsCtx(hp, args[0], args[1], args[2]) };
     const sd = this.chip.note(...args);
     // D457: a take being recorded keeps every sound of the player's voice as it is asked for.
     return this.takeRec ? this.takeRec.note(args[0], args[1], args[2], args[3], args[4] ?? {}, sd) : sd;
+  }
+  /**
+   * D1168: what round two's hands keep time and harmony by: the beat (s a quarter at the note's tick), whether the piece is a fugue,
+   * and (GAME BOY's arpeggio) the pitches the band's voices sound while the note lasts, from the score, each change with its time.
+   */
+  handsCtx(hp: HandsPlay, midi: number, at: number, dur: number): HandsPlay {
+    const tk = this.tickAt(at);
+    const out: HandsPlay = { ...hp, beat: 60 / Math.max(20, this.bpmAt(tk)), fugue: this.f.kind === "fugue" && this.f.entries.length > 0 };
+    if (hp.kind !== "gameboy") return out;
+    const span = Math.max(1, dur * this.tps * this.rate(tk));
+    const cuts = new Set<number>([tk]);
+    const notes = this.f.voices.flatMap((v) => v.filter((n) => n[0] < tk + span && n[0] + n[1] > tk));
+    for (const n of notes) if (n[0] > tk) cuts.add(n[0]);
+    out.chord = [...cuts]
+      .sort((a, b) => a - b)
+      .map((c) => ({ at: Math.max(0, this.timeAt(c) - this.timeAt(tk)), m: notes.filter((n) => n[0] <= c && n[0] + n[1] > c && n[2] !== midi).map((n) => n[2]) }));
+    return out;
   }
   /** D457, RECORD YOUR FUGUE: the player's voice recorded as it is played (takes/take.ts); null: not recorded. */
   takeRec: TakeRecorder | null = null;

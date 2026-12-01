@@ -92,10 +92,10 @@ test("D1158: the push: nothing within 2% of the bar, then evenly to full at half
   assert.equal(pushOf(NaN), 0);
 });
 
-test("D1158: the sounds: only the four built ones have hands; every Batch 3 preset is mapped", () => {
-  assert.deepEqual([...HANDS_BUILT].sort(), ["classic", "sid", "switchedOn", "vocal"]);
-  for (const id of ["analog", "chip", "sid64", "vocalSynth"]) assert.ok(handsOf(id), id);
-  for (const id of ["gameboy", "tomita", "berlinSchool", "super16", "pianoSampled", "krautrock"]) assert.equal(handsOf(id), undefined, id);
+test("D1158/D1168: the sounds: only the six built ones have hands; every Batch 3 preset is mapped", () => {
+  assert.deepEqual([...HANDS_BUILT].sort(), ["classic", "gameboy", "sid", "switchedOn", "tomita", "vocal"]);
+  for (const id of ["analog", "chip", "sid64", "vocalSynth", "gameboy", "tomita"]) assert.ok(handsOf(id), id);
+  for (const id of ["berlinSchool", "super16", "pianoSampled", "krautrock"]) assert.equal(handsOf(id), undefined, id);
   assert.equal(Object.keys(HANDS_OF).length, 8);
 });
 
@@ -143,8 +143,8 @@ test("D1158: MECH.synth is off by default and kept by the page; nothing answers 
   lockMech({ synth: true });
   assert.equal(handsNow(), "switchedOn");
   assert.deepEqual(handsPlay(), { kind: "switchedOn" });
-  setPreset("gameboy");
-  assert.equal(handsNow(), undefined, "GAME BOY not built yet");
+  setPreset("super16");
+  assert.equal(handsNow(), undefined, "SUPER 16-BIT not built yet");
   lockMech({ synth: false });
   resetMech();
   assert.equal(MECH.synth, false);
@@ -159,7 +159,7 @@ test("D1158: SynthHand: a flick waits for its note to sound (150 ms), the push a
   for (let t = 8; t <= 30; t += 8) (x += 0.024), h.move(t, x, silent);
   const s = mk();
   h.move(60, x, [s as never]);
-  assert.deepEqual(got.filter((c) => (c as { kind: string }).kind === "flick"), [{ kind: "flick" }]);
+  assert.deepEqual(got.filter((c) => (c as { kind: string }).kind === "flick"), [{ kind: "flick", dir: 1 }]);
   got.length = 0;
   for (let t = 68; t <= 140; t += 8) h.move(t, x, [s as never]);
   for (let t = 148; t <= 900; t += 8) h.move(t, x + 0.3 * Math.min(1, (t - 148) / 300), [s as never]);
@@ -226,6 +226,6 @@ test("D508/D1158: the measured loudness: every gesture within 1.5 LU of today's 
 test("D1069/D1158: TEST SCENES for each sound built: a scene with the switch (MECH.synth) on the sound's own piece", async () => {
   const { TEST_SCENES } = await import("../src/bench/test-scenes.ts");
   const synth = TEST_SCENES.filter((s) => s.mech === "synth");
-  assert.deepEqual(synth.map((s) => s.sound).sort(), ["analog", "chip", "sid64", "vocalSynth"]);
+  assert.deepEqual(synth.map((s) => s.sound).sort(), ["analog", "chip", "gameboy", "sid64", "tomita", "vocalSynth"]);
   for (const s of synth) assert.ok(handsOf(s.sound), `${s.id}: a built sound`);
 });

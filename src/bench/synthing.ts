@@ -25,6 +25,7 @@ export class SynthHand {
   private push = 0;
   private shake = 0;
   private flickAt = -1;
+  private flickDir = 1;
   private last: Sounding | undefined;
   constructor(tMs: number, x: number, barPx: number) {
     this.tr = new HandsTracker(tMs, x, barPx);
@@ -32,7 +33,7 @@ export class SynthHand {
   /** The thumb at strength `x` (0..1 across its bar) at tMs. */
   move(tMs: number, x: number, sounds: readonly Sounding[]) {
     const r = this.tr.move(tMs, x);
-    if (r.flick) this.flickAt = tMs;
+    if (r.flick) (this.flickAt = tMs), (this.flickDir = r.dir ?? 1);
     this.send(tMs, r, sounds);
   }
   /** Each frame: a thumb still, the shake falling away, the push settling. */
@@ -42,7 +43,7 @@ export class SynthHand {
   private send(tMs: number, r: { push: number; shake: number }, sounds: readonly Sounding[]) {
     const some = sounds.some((s) => s.synth);
     if (this.flickAt >= 0 && some) {
-      if (tMs - this.flickAt <= 150) for (const s of sounds) s.synth?.({ kind: "flick" });
+      if (tMs - this.flickAt <= 150) for (const s of sounds) s.synth?.({ kind: "flick", dir: this.flickDir });
       this.flickAt = -1;
     }
     if (!some) return;

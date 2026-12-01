@@ -19,7 +19,8 @@ import { HOLD_SPAN } from "./touch-expr.ts";
 /** The eight sounds' designs (GESTURES-MAP §4). */
 export type HandsKind = "switchedOn" | "classic" | "sid" | "vocal" | "berlin" | "tomita" | "gameboy" | "super16";
 /** Which of them are built so far (D1158-D1159: the first four; the rest as the parts carry over). */
-export const HANDS_BUILT: ReadonlySet<HandsKind> = new Set<HandsKind>(["switchedOn", "classic", "sid", "vocal"]);
+// D1168: GAME BOY and TOMITA added (round two, synth-lab.ts).
+export const HANDS_BUILT: ReadonlySet<HandsKind> = new Set<HandsKind>(["switchedOn", "classic", "sid", "vocal", "gameboy", "tomita"]);
 /** Each preset's design (by its id). */
 export const HANDS_OF: Readonly<Record<string, HandsKind>> = {
   analog: "switchedOn",
@@ -51,6 +52,8 @@ export const HANDS = { dead: 0.02, span: HOLD_SPAN, tau: 0.08, shakeTau: 0.25, j
 /** What the reader says at a moment: the flick once (first reading only), the push (-1 toward the soft side .. 1 toward the strong), the shake (0..1). */
 export interface HandsRead {
   flick: boolean;
+  /** D1168: the flick's way (+1 toward the strong side, -1 toward the soft), when `flick`. */
+  dir?: number;
   push: number;
   shake: number;
 }
@@ -88,8 +91,10 @@ export class HandsTracker {
     this.sp.push(tMs, this.x * this.barPx);
     const dt = tMs - this.t0;
     let flick = false;
+    let dir = 0;
     if (!this.told && dt <= HARD_PICK.attackMs && this.sp.estimate(tMs) / this.barPx >= HARD_PICK.flick) {
       this.flicked = this.told = flick = true;
+      dir = this.x >= this.ref ? 1 : -1;
       this.settled = false;
       this.unsettledUntil = this.t0 + HANDS.settleMs;
     }
@@ -101,7 +106,7 @@ export class HandsTracker {
       this.ext = r.prev;
       if (this.settled && swing >= HANDS.swingMin) this.energy += Math.min(1, swing / HANDS.swingFull) * HANDS.gain;
     }
-    return { flick, ...this.advance(tMs) };
+    return { flick, ...(flick ? { dir } : {}), ...this.advance(tMs) };
   }
   /** Time passing with the thumb still (or between its events). */
   tick(tMs: number): { push: number; shake: number } {
@@ -137,11 +142,16 @@ export function pushOf(dx: number): number {
 }
 
 /** What a note is told while it sounds (Sounding.synth). */
-export type SynthCmd = { kind: "flick" } | { kind: "push"; v: number } | { kind: "shake"; e: number };
+export type SynthCmd = { kind: "flick"; dir?: number } | { kind: "push"; v: number } | { kind: "shake"; e: number };
 
 /** What the engine is asked for a player's note (Play.hands): the design. */
 export interface HandsPlay {
   kind: HandsKind;
+  /** D1168: the beat (s a quarter note) the gate, the sample-and-hold and the echo keep time by. */
+  beat?: number;
+  /** D1168: the pitches the band sounds while the note lasts (from `at` s after its start), for GAME BOY's arpeggio; and whether the piece is a fugue. */
+  chord?: { at: number; m: number[] }[];
+  fugue?: boolean;
 }
 
 // ---- The designs' numbers (GESTURES-MAP §4; the starting points of the prototype, trimmed by tools/touch/gesture/calib-synth.cjs) ----
