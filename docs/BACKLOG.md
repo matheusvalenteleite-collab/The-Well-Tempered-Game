@@ -3,6 +3,22 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Next batch: drums offered on every piece, the organ pieces included (owner, 1 December 2026)
+
+The owner: "why no possibility of activating drums and choosing for organ pieces? add it, and to any other pieces which have no
+drums possibility". What the code does today (read 1 Dec, not yet checked on the owner's phone):
+1. **The developer view hides DRUMS on every piece.** BenchApp passes the DRUMS on/off and STYLE knobs to the selection screen
+   only when the device is not unlocked (`drums={!full ? … : undefined}`, D344: "the friends' drums on play.html"); an unlocked
+   device (the owner's) sees no drums control at all, and `applyLiteDrums` runs only for players. Fix: show them there too.
+2. **The organ's HOME is NO DRUMS** (D891 withdrew the PIPE ORGAN's timpani and field drums; drum-library.ts `chamberOrgan:
+   ["none", "frame", "swell"]`), and 79 pieces are set to NO DRUMS by piece (drum-library.ts, D892-D894: slow canons, the Musical
+   Offering, Contrapunctus 3, 10-13 …). A player can still choose a style in the full grid, but the quick choices offer little.
+   Fix: keep NO DRUMS as the HOME where it was chosen, but give every piece, organ ones included, a few fitting styles in its
+   quick list (for the organ: the frame drum, the swell, a processional march, a slow ballad kit, something modern to
+   contrast), and check that no piece or sound leaves the DRUMS knobs out.
+3. **To check on a phone first:** which of the two the owner meets, and whether any other screen (MORE BACH's picker, the
+   ORGAN area, the lessons) leaves drums out. A listening page for the organ styles before they become quick choices.
+
 ## HIGH PRIORITY: the Mass in B minor's articulation and performance (owner, 1 December 2026)
 
 The owner: "one key thing that we need to add to backlog with high priority is improving articulation and performance of the mass in b minor."
