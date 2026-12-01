@@ -300,3 +300,44 @@ playing the followed voice (the demonstration's picture, the band's sound), as a
 
 Estimated size: Phase 0 small-to-medium (the engine option and carry-in are contained; the box redraw is small); Phase 1 medium
 (a new screen in the play layout, the scrubber, tests); Phase 2 medium; Phase 3 small.
+
+---
+
+## Phase 1 handoff (1 Dec 2026, evening; the planning session at ~300k tokens hands phase 1 to a fresh session)
+
+**Where things stand.** Approved (D1291): design A, LISTEN on every piece a player can see, any time, never scored; section names
+only in the LISTEN panel, fading. Phase 0 is on dev (D1291-D1293): `Options.allBand` (nobody plays; every voice the band's; the
+played voice's track marked played; a short silent lead; no click; drums' bars kept across a jump), `Options.carry` (held notes
+carried into a jump), `Chip.jumpOut()`/`jumpIn()` (the output's gate). Tests: `test/d1291-listen-engine.test.ts`. The jump page
+(D1294, https://claude.ai/artifact/Xtf8KcPHXEEmgnck6tUfa6) waits for the owner's ear; build the jump as **B** unless the owner
+picks A or C: `jumpOut(0.06)`; after 60 ms `game.stopAll()`; build the game at the bar with `{ allBand: true, carry: true, fail: false }`;
+`jumpIn(g.timeAt(bar) - 0.04, 0.03)` (opened at once, the stopped notes' tails come back as a bump: measured). C = carry without
+the gate calls. Decision numbers left: D1295-D1299 (then ask the coordinator).
+
+**Phase 1: the MVP, in the developer view only (`full` in BenchApp.tsx:403); players get nothing until the owner has tried it.**
+1. **The engine** (`src/bench/listen.ts`, new, modelled on `src/bench/soundlab/lab-engine.ts:215-298`): play, pause (stopAll,
+   keep the tick), seek(tick) = the jump above, the end (back to the selection, nothing recorded). Pure helpers, unit-tested:
+   sections (`f.sections` where more than one, else `formOf(f).seams` from `src/touch/form-points.ts:38`, else cadences, else
+   none), bar↔tick (`barStart`, `barAt` in `src/touch/fugue.ts:326`, `:402`), the scrubber's position↔bar (snap to bars), previous
+   section (within 2 s of a section's start: the one before).
+2. **The entry**: ♪ LISTEN beside ▶ PLAY (`Selection.tsx:282`; the mockup's selection screen), developer view only for now.
+   "LISTEN" is translated already (`pt.ts:608`, `es.ts:608`).
+3. **The screen** (design A, the mockup): BenchApp's own play screen and frame loop (`BenchApp.tsx:898-935`, `frame.current`)
+   with a LISTEN phase; the pads' columns replaced by the transport: left, the voices to follow (the voice inks) and ⏮/⏭ SECTION;
+   right, BAR n / N and the section name (fading after 3 s without a touch), ❚❚/▶ large, ▶ PLAY FROM HERE, ✕; the map scrubber
+   along the foot of the box (each voice a thin line, entries brighter, sections as segments; drag shows the bar and section,
+   the jump on release). Every control at least 44 px tall. No words drawn on the roll; nothing flashes.
+4. **The box behind a jump**: the game holds only the notes from the jump on. Draw LISTEN's box from the whole piece: the followed
+   voice's notes (state "hit" before now) and `accompaniment(f, 0, followed)` for the others, built once per piece and voice;
+   the frame's `others` must not include the followed voice (allBand puts it in the band: it would be drawn twice).
+5. **Changing the voice to follow** rebuilds at the current tick (the same jump, or without the fade if paused).
+6. **PLAY FROM HERE**: from bar 1, the ordinary scored PLAY; from any other bar, an unscored run to the end from the start of the
+   current bar (one bar back if within its first beat), the followed voice played, same sound and tempo, with the usual count-in
+   (`practiceRun`/`practiceOptions`, `src/bench/practice.ts:118-128`, as the run's options; nothing recorded).
+7. **Tests** (phase 1): sections for every piece (in order, within the piece, none empty for a fugue); scrubber↔bar round trips;
+   PLAY FROM HERE's bar, voice, tempo, unscored unless bar 1; LISTEN records nothing (bests, seals, takes, `recordLite`
+   `BenchApp.tsx:1024-1036` untouched); no text drawn on the box in LISTEN; i18n keys in pt and es; extend
+   `tools/touch/thumb-reach.cjs` with a LISTEN check at 932×430 and 667×375 (each control hit at its centre, ≥ 44 px, none over the
+   box). Before every push: tsc, `npm run test:full`, `npx vite build`, thumb-reach (CLAUDE.md).
+8. **Report** to the coordinator when it is in the developer view for the owner to try (with what to tap: a piece, ♪ LISTEN, a
+   jump, PLAY FROM HERE), and nothing to players.
