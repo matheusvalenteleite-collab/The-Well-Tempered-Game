@@ -2,9 +2,8 @@
  * D1199: PSYCH's fuzz guitar's own pedalboard, one per player note (psych-fx.ts has the design and the numbers). Where the band
  * lane's fuzz stood (after the note's level and the player's level), so a full push is today's tap exactly:
  *
- *   in ─┬─ the lane's crunch (in gain, hp, clip, dc, tone, level, out gain) ── xC ─┐
- *       └─ the fuzz (the same, driven hard) ── xF ─┴─ wah (peak, top) ── trim ── out ─┬─ lane
- *                                                                                    the echo (a ping-pong tape, its wet by the hold) ─┘
+ *   in ─┬─ the lane's crunch (in gain, hp, clip, dc, tone, level, out gain) ── xC ─┬─ wah (dry ⇄ swept band) ─┬─ lane
+ *       └─ the fuzz (the same, driven hard) ─────────────────────────── xF ─┘                          └─ the echo (its return by the hold) ─ lane
  * The crossfade's gains are equal-power (xC = cos, xF = sin); the fuzz levelled to the plain tap (FUZZ.outDb).
  */
 import { fuzzCurve } from "../band-fx.ts";
@@ -68,12 +67,14 @@ export function psychFxNote(ctx: BaseAudioContext, bag: Bag, t: number, lane: Au
   const sum = G(1);
   cOut.connect(xC).connect(sum);
   fOut.connect(xF).connect(sum);
-  // The wah: a resonant peak and its top, both at 0 depth flat (no peak, the top out of the way).
-  const pk = F("peaking", wahHz(0.5), WAH.q, 0);
-  const top = F("lowpass", 18000, 0.6);
-  const wTrim = G(1);
+  // The wah after the pedals (a fuzz into a Cry Baby): the guitar giving way to a swept resonant band as the shake grows (equal
+  // power). (Before them, Hendrix's order, the fuzz's clip flattened the sweep: measured, D1240.)
+  const wDry = G(1);
+  const bp = F("bandpass", wahHz(0.5), WAH.q);
+  const wWet = G(0);
   const out = G(1);
-  sum.connect(pk).connect(top).connect(wTrim).connect(out);
+  sum.connect(wDry).connect(out);
+  sum.connect(bp).connect(wWet).connect(out);
   out.connect(lane);
   // The echo: TOMITA's throw (chip/hands-bold.ts throwOn) for a guitar, its wet by the hold.
   const wet = G(0);
@@ -96,7 +97,10 @@ export function psychFxNote(ctx: BaseAudioContext, bag: Bag, t: number, lane: Au
   L.fb.connect(R.d);
   R.fb.connect(L.d);
   out.connect(L.d);
-  wet.connect(lane);
+  // D1240: the echo's return ducked while the wah talks (WAH.duck at full depth): its repeats, of earlier places of the pedal, would
+  // smear the sweep.
+  const duck = G(1);
+  wet.connect(duck).connect(lane);
   const wow = bag.src(ctx.createOscillator());
   wow.frequency.value = ECHO.wowHz;
   const wg = G(ECHO.wowS);
@@ -133,11 +137,10 @@ export function psychFxNote(ctx: BaseAudioContext, bag: Bag, t: number, lane: Au
         ret(xF.gain, Math.sin((fuzzNow * Math.PI) / 2), now, FUZZ_STEP.tau);
       }
       const w = Math.max(0, Math.min(1, r.wah));
-      const hz = wahHz(r.pos);
-      ret(pk.gain, WAH.peakDb * w, now, WAH.tau);
-      pk.frequency.setTargetAtTime(hz, now, WAH.pedalTau);
-      top.frequency.setTargetAtTime(Math.min(18000, 18000 * (1 - w) + hz * 3 * w), now, WAH.pedalTau);
-      ret(wTrim.gain, db(WAH.trimDb * w), now, WAH.tau);
+      ret(wDry.gain, Math.cos((w * Math.PI) / 2), now, WAH.tau);
+      ret(wWet.gain, Math.sin((w * Math.PI) / 2) * db(WAH.makeupDb), now, WAH.tau);
+      bp.frequency.setTargetAtTime(wahHz(r.pos), now, WAH.pedalTau);
+      ret(duck.gain, 1 - WAH.duck * w, now, WAH.tau * 3);
     },
     lift(s: number) {
       if (s >= lifted) return;

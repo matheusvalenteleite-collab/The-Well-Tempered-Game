@@ -220,7 +220,7 @@ export class LabEngine {
     const f = this.f;
     const t0 = performance.now();
     const bach = bachVoice(f, this.s);
-    const reading = this.s.busoni ? wholeReadingOf(f.id) : null;
+    const reading = this.s.busoni ? wholeReadingOf(f.id, soundOf(this.s)) : null;
     this.opts = { bpm: bpmOf(f.id, this.s.tempo), legato: false, fail: false, demo: true, ornHint: false, reading, mute: [] };
     const g = new ProtoGame(f, [bach], from, protoById("ladder"), this.opts, ch);
     g.rows = rowsFor(f);
