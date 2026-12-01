@@ -3,6 +3,22 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
+
+The owner: "the piano in jazz quartet's special mechanics might involve blues-y and jazz-y things, like blues notes, licks."
+To design with the gesture map (docs/design/GESTURES-MAP.md: flick, push, shake on a held note; joins and slides between notes).
+Two rules shape it, to put to the owner with the design:
+- **A piano cannot bend** (classical instruments play only as their players can, D1108; a jazz pianist is no exception): the
+  blue note on a piano is the crushed note (the minor third struck with the major and let go, the "crush"), the slide off a
+  neighbour key, the rolled chord, a tremolo between two notes, the ghosted repeat; not a pitch bend.
+- **Never add notes:** a lick, a crush or a grace note adds notes Bach did not write. Options as with GAME BOY's arpeggio (D1178,
+  the owner's ruling for that sound): (a) only pitches the band is sounding at that moment; (b) the same pitch only (swing,
+  ghost repeats, accents, the push as a touch from soft to hard, the shake as a tremolo with the next written note); (c) an
+  explicit exception for JAZZ QUARTET's piano, the owner's call.
+Possible grammar: the flick a crushed blue note into the written one (needs (c)) or a hard accent (b); the push from a soft,
+voiced touch to a bright, percussive one; the shake a tremolo or a rolled voicing of the band's chord (a); a join swung (the
+second note late and lighter). A listening page with candidates before any build.
+
 ## Next batch: drums offered on every piece, the organ pieces included (owner, 1 December 2026)
 
 The owner: "why no possibility of activating drums and choosing for organ pieces? add it, and to any other pieces which have no
