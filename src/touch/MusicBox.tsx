@@ -30,6 +30,7 @@ import type { OtherNote } from "./voice-mode.ts";
 import { firstSounding } from "./visible.ts";
 import { ladderHeight, ladderRows, touchRows, type StepRange } from "./box-zoom.ts";
 import { membership, paleOf } from "./subject-hue.ts";
+import { restGauge } from "./rest-gauge.ts";
 
 /** CSS pixels per canvas pixel: the chunkiness of the 8-bit look. */
 const PX = 2;
@@ -513,7 +514,15 @@ export function paintClassic(c: HTMLCanvasElement, cssW: number, cssH: number, f
   // D478 (design studio; the owner: "use shadows and light intelligently"): over the world, the music that is not the
   // subject casts shadow, and the subject lights the world round it (brighter on the note sounding). With the stage only.
   if (staged && spans && stageMode() !== "off") lightAndShadow(g, fr, spans, otherIdx!, { t0, span, w, h, xOf, yOf, hOf, bh });
-  for (let oi = firstSounding(fr.others, t0, span); oi < fr.others.length; oi++) {
+  // D1220 (the owner, 1 Dec 2026: "a subject is never occluded by another voice, except player's voice"): the band's notes in
+  // two passes, every other note first, then the subject's notes (D478's drawing) over them, so that where lines cross or
+  // interlock the subject is in front of every band voice; the player's notes are drawn after both, as before.
+  const subjectLater = SUBJECT_LATER;
+  subjectLater.length = 0;
+  const firstOther = firstSounding(fr.others, t0, span);
+  for (let pass = 0; pass < 2; pass++)
+  for (let j = pass ? 0 : firstOther; pass ? j < subjectLater.length : j < fr.others.length; j++) {
+    const oi = pass ? subjectLater[j] : j;
     const o = fr.others[oi];
     const x1 = xOf(o.on);
     if (x1 > w) break;
@@ -522,6 +531,10 @@ export function paintClassic(c: HTMLCanvasElement, cssW: number, cssH: number, f
     const oh = hOf(o.step);
     const full = oh === bh;
     const si = otherIdx ? otherIdx[oi] : -1;
+    if (!pass && si >= 0 && full && spans![si].form !== "counter") {
+      subjectLater.push(oi);
+      continue;
+    }
     const sounding = fr.now >= o.on && fr.now < o.on + o.dur;
     const voiceInk = inkOf(o.voice, fr.count);
     const bw = Math.max(1, x2 - x1 - 1);
@@ -911,6 +924,39 @@ export function paintClassic(c: HTMLCanvasElement, cssW: number, cssH: number, f
       seg(g, xs, ys, xn + 1, yn, 2, 1);
       g.globalAlpha = 1;
     }
+  // D1171, D1221: the return gauge: in a long rest of the player's voice, a ring at the playhead where its next note will arrive,
+  // filling with the music's clock (rest-gauge.ts). Not in a lesson's box (fr.floor).
+  if (!fr.floor) {
+    const gauge = restGauge(playedLists, fr.now, fr.tps, fr.barTicks);
+    if (gauge) {
+      const n = gauge.next;
+      const gy = yOf(n.step) - altOf(n.step, n.midi) * shift + bh / 2;
+      const r = Math.max(7, Math.round(bh * 1.4));
+      const ink = inkOf(n.voice ?? fr.voice, fr.count);
+      const top = -Math.PI / 2;
+      g.save();
+      // A dark edge under the ring, so it reads over the band's notes and any world; the track faint; the fill in the voice's ink.
+      g.globalAlpha = gauge.alpha * 0.6;
+      g.strokeStyle = "#000";
+      g.lineWidth = 4;
+      g.beginPath();
+      g.arc(playX, gy, r, 0, Math.PI * 2);
+      g.stroke();
+      g.globalAlpha = gauge.alpha * 0.3;
+      g.strokeStyle = ink;
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(playX, gy, r, 0, Math.PI * 2);
+      g.stroke();
+      if (gauge.fill > 0) {
+        g.globalAlpha = gauge.alpha;
+        g.beginPath();
+        g.arc(playX, gy, r, top, top + gauge.fill * Math.PI * 2);
+        g.stroke();
+      }
+      g.restore();
+    }
+  }
   // D372: the subject's effect over the player's own subject notes, then each entry's mark (the design
   // studio: the tabs and words, only where no note is; FLAG_VARIANT).
   if (spans) {
@@ -1246,6 +1292,8 @@ const SUBJECT_RIM = "#f3d26b";
 /** D372: the voices played (the effects' passes), kept. */
 const PLAYED_VOICES = [0, 0];
 const PLAYED_LISTS: (readonly LaneNote[] | null)[] = [null, null];
+/** D1220: the band's subject notes in view, drawn in a second pass over the other notes. */
+const SUBJECT_LATER: number[] = [];
 /**
  * The design studio: the entry marks' variant (box-fx.ts entryMarks), `?flagv=a|b|c` in the page's
  * address (`o` D372's flag, for comparison); TAB (a) unless asked.
