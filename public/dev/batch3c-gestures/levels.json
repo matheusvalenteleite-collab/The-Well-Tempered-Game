@@ -166,5 +166,33 @@
    "full": -26.9
   },
   "gainDb": 0
+ },
+ "click-flute-today": {
+  "before": {
+   "phone": -37.2,
+   "full": -26.2
+  },
+  "gainDb": 0
+ },
+ "click-flute-smooth": {
+  "before": {
+   "phone": -36.7,
+   "full": -25.7
+  },
+  "gainDb": -0.5
+ },
+ "click-son-today": {
+  "before": {
+   "phone": -32.5,
+   "full": -29.2
+  },
+  "gainDb": 0
+ },
+ "click-son-smooth": {
+  "before": {
+   "phone": -32.3,
+   "full": -29.1
+  },
+  "gainDb": -0.2
  }
 }

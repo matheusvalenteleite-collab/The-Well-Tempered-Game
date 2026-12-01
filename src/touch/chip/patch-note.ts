@@ -12,7 +12,7 @@ import type { TremulantParts } from "./timbre.ts";
 import type { Chip } from "../chip.ts";
 import { handsPatch, type PatchParts } from "./hands.ts";
 import { handsBold, handsChain } from "./hands-bold.ts";
-import { BREATH_LAB } from "../synth-lab.ts";
+import { BREATH_LAB, STOP_LAB } from "../synth-lab.ts";
 import { SID } from "../synth-hands.ts";
 
 /**
@@ -471,7 +471,14 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
       if (stopped) return;
       stopped = true;
       const s = Math.max(when, t + 0.02);
-      if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(s);
+      if (STOP_LAB.smooth && !tail && !st) {
+        // D1179 (a switch, off): the level the envelope has at s, from its own schedule (cancelAndHoldAtTime held the wrong one).
+        const pk = peak * (1 + (p.accent ?? 0) * 0.7);
+        let lv = p.legato && !pluck ? (sus || peak * 0.7) * Math.min(1, (s - t) / 0.02) : s < t + a ? (pk * (s - t)) / a : sus + (pk - sus) * Math.exp(-(s - t - a) / (pt.amp.d / 3));
+        if (s >= relAt) lv = sus * Math.max(0, 1 - (s - relAt) / Math.max(1e-3, end - relAt));
+        g.gain.cancelScheduledValues(s);
+        g.gain.setValueAtTime(Math.max(0, lv), s);
+      } else if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(s);
       else (g.gain.cancelScheduledValues(s), g.gain.setValueAtTime(sus || peak * 0.3, s));
       g.gain.linearRampToValueAtTime(0, s + Math.max(0.02, p.legato ? 0.02 : pt.amp.r));
       for (const o of tuned) halt(o, s + pt.amp.r + 0.1);
