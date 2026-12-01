@@ -109,15 +109,13 @@ test("D1178: the breath's air: a listening-page switch, off by default", async (
   BREATH_LAB.air = false;
 });
 
-test("D1180: the smooth stop: a listening-page switch, off by default; a stopped note with it on still stops", async () => {
+test("D1180/D1194: the smooth stop: on by default (approved); a stopped note with it on still stops", async () => {
   const { STOP_LAB } = await import("../src/touch/synth-lab.ts");
-  assert.equal(STOP_LAB.smooth, false);
-  STOP_LAB.smooth = true;
+  assert.equal(STOP_LAB.smooth, true);
   for (const preset of ["tomita", "analog", "gameboy"]) {
     const sd = await note(preset, 0, {});
     assert.doesNotThrow(() => sd.stop(1.5));
   }
-  STOP_LAB.smooth = false;
 });
 
 test("D1190: released to players: the hands' mode is the players' three unless a device says otherwise; applySynth turns MECH.synth on", async () => {

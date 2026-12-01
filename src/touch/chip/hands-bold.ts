@@ -208,6 +208,9 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
   const ctx = self.ctx;
   const kind = a.p.hands!.kind;
   const beat = clamp(a.p.hands?.beat ?? 0.5, 0.15, 2);
+  // D1197: the music's own beat grid (a beat's time on the audio clock, Play.hands.grid): the rhythmic patterns fall on the
+  // piece's sixteenths and eighths, not on wherever the thumb landed (the note's start, as before, where the game gives none).
+  const grid = Number.isFinite(a.p.hands?.grid) ? (a.p.hands!.grid as number) : a.t;
   const prev = PREV.get(self);
   PREV.set(self, { midi: a.midi, at: a.t });
   const fromCents = prev && a.t - prev.at < 4 && prev.midi !== a.midi ? clamp((prev.midi - a.midi) * 100, -LAB.scoop.maxCents, LAB.scoop.maxCents) : LAB.scoop.fallback;
@@ -234,7 +237,8 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
     const r = seeded(a.midi * 131 + Math.round(a.t * 10));
     const step = beat / 4;
     const now = ctx.currentTime;
-    for (let x = now, k = 0; x < Math.min(a.end, now + 30) && k < 400; x += step, k++) s.offset.setValueAtTime(r() * 2 - 1, x);
+    s.offset.setValueAtTime(r() * 2 - 1, now);
+    for (let x = grid + Math.ceil((now - grid) / step - 1e-6) * step, k = 0; x < Math.min(a.end, now + 30) && k < 400; x += step, k++) s.offset.setValueAtTime(r() * 2 - 1, x);
     snh = a.bag.add(ctx.createGain());
     snh.gain.value = 0;
     s.connect(snh);
@@ -251,10 +255,10 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
     if (!s) return null;
     const step = beat / 4;
     const now = ctx.currentTime;
-    // aligned to the note's start
-    const k0 = Math.ceil((now - a.t) / step);
+    // aligned to the beat grid (D1197)
+    const k0 = Math.ceil((now - grid) / step - 1e-6);
     for (let k = k0; k < k0 + 400; k++) {
-      const x = a.t + k * step;
+      const x = grid + k * step;
       if (x > Math.min(a.end, now + 30)) break;
       if (stutter) {
         s.offset.setValueAtTime(1, x);
@@ -327,9 +331,9 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
     const s = offset(self, a.bag, a.t, a.lfos);
     if (!s) return null;
     const now = ctx.currentTime;
-    const k0 = Math.ceil((now - a.t) / step - 1e-6);
+    const k0 = Math.ceil((now - grid) / step - 1e-6);
     for (let k = k0; k < k0 + 600; k++) {
-      const x = a.t + k * step;
+      const x = grid + k * step;
       if (x > Math.min(a.end, now + 30)) break;
       s.offset.setValueAtTime(1, x);
       s.offset.setTargetAtTime(0, x + 0.003, tau);
@@ -350,9 +354,11 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
     const s = offset(self, a.bag, a.t, a.lfos);
     if (!s) return null;
     const now = ctx.currentTime;
-    const k0 = Math.ceil((now - a.t) / step - 1e-6);
+    // the arpeggiator on the grid; the chip's blur (1/30 s) from the note's start
+    const g0 = name === "blur" ? a.t : grid;
+    const k0 = Math.ceil((now - g0) / step - 1e-6);
     for (let k = k0; k < k0 + 900; k++) {
-      const x = a.t + k * step;
+      const x = g0 + k * step;
       if (x > Math.min(a.end, now + 30)) break;
       const tt = tonesAt(x);
       s.offset.setValueAtTime((tt[k % tt.length] - a.midi) * 100, x);

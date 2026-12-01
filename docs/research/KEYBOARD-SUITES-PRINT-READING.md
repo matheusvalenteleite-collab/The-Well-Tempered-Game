@@ -173,7 +173,12 @@ Sign sources: pental's seven files and pental's whole-suite file (both carry sig
 - **Fantasia** (p. 70-71): the print has 5 signs, the two pental sources have the same 5 (bars 52, 54, 65, 78, 96): agreed, accepted. Fermata at the end.
 - **Allemande** (pp. 72-73): the print's signs are many (the pental lists have 15 rows) and the bar-1 sign on the first E5 is there; counts per system look consistent with pental-seven. The two pental files differ in two places: bar 1 (the whole-suite file lacks the sign the print has) and bar 7 (the whole-suite file has two signs, Eb5 and C#5, the seven-file lacks). I could not place bar 7's by eye; **open**.
 - **Courante** (pp. 74-75): both pental sources agree (6 signs: bars 24, 30, 32, 40, 54, 55); the print shows signs in those places. Heading "Courante", 3/4, no tempo word.
-- **Not viewed:** Sarabande (31 signs), Burlesca, Scherzo (the whole-suite file lacks one sign, bar 32 A4, that the seven-file has), Gigue; Partitas 4 and 5; French and English Suites.
+- **Sarabande** (pp. 76-77, 3/4; triplet sixteenths are marked "3" in the print): about 30 short trills, matching pental's 31 rows by count. **Naming:** pental labels these "mordent", but the print's sign is the plain short wavy line with no stroke (the same as the Allemande's, Courante's and Scherzo's): **in Partita 3 pental's "mordent" is the print's short trill (prall).** The build must not play them as true mordents.
+- **Burlesca** (p. 77, 3/4): about 18 short trills, matching pental (both files agree).
+- **Scherzo** (p. 79, 2/4): signs seen at bars 19 and 20 (agree with pental) and one at the end of the first half (about bar 12) **that neither pental file lists**; pental-seven's bar 32 A4 sign is **not in the print** (none seen in the last system). Open: bar 12's place.
+- **Gigue** (pp. 80-81, 12/8; BG heads it "Gique."): one short trill (bar 44, matches both pental files) and the final fermata.
+- **Tempo words:** none in Partita 3 (Fantasia, Allemande, Courante, Sarabande, Burlesca, Scherzo, Gigue); metres 3/8, C, 3/4, 3/4, 3/4, 2/4, 12/8.
+- **Not viewed:** Partitas 4 and 5; the French and English Suites.
 
 ## Partita 6 (BWV 830): BG 3 pp. 116-136, PDF = page + 16
 
