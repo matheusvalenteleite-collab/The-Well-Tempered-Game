@@ -22,6 +22,8 @@
  * edition's work and year (EDITION_FILES).
  * D394 (WTC 1.91): BUSONI for all 24 fugues of Book II too, from his Book II volume (Breitkopf & Härtel,
  * 1915: EDITIONS' `book2`), except II/7 and II/15, which he printed in his Book I volume (Schirmer, 1894).
+ * D1187: PERIOD RULES (docs/wtc/readings/period/), the treatises' rules applied by rule, for a piece with neither (WTC II
+ * prelude 1); a prelude has no first entry, so its subject marks are empty.
  * Run: node tools/touch/readings.ts
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -108,7 +110,12 @@ const EDITIONS = [
   },
   // D871: the Art of Fugue's printed marks (tools/touch/aof-print.ts): played where a piece has no BUSONI reading.
   { id: "print", author: "THE PRINT", work: "Die Kunst der Fuge, Bach-Gesellschaft Band 25.1 (ed. W. Rust, 1878)", year: 1878 },
+  // D1187: the treatises' rules applied by rule (no edition prints them): played where a piece has neither BUSONI nor THE PRINT
+  // (today WTC II prelude 1, approved by the owner, D1166, D1186). A prelude has no first entry: its subject marks are empty.
+  { id: "period", author: "PERIOD RULES", work: "C.P.E. Bach (1753) and Türk (1789), applied by rule", year: 1789 },
 ];
+/** D1187: the pieces a whole-piece reading may name: a piece with no subject (a prelude) is read with no subject marks. */
+const PIECE_IDS = new Set<string>(([...JSON.parse(readFileSync("data/touch/pieces.json", "utf8")), ...JSON.parse(readFileSync("data/touch/more-bach.json", "utf8"))] as { id: string }[]).map((p) => p.id));
 /** D392: a file read from another volume of the edition than the edition's own (its work and year). */
 const EDITION_FILES: Record<string, { work: string; year: number }> = {
   "wtc1f07-busoni.json": { work: "Das wohltemperierte Klavier, Zweiter Teil (Breitkopf & Härtel, 1915), as Fuga VII*", year: 1915 },
@@ -128,7 +135,9 @@ for (const ed of EDITIONS) {
     if (!/^wtc-reading\/2/.test(B.format)) throw new Error(`${file}: not a whole-piece reading`);
     const id = B.piece as string;
     const first = FIRST_ENTRY.get(id);
-    if (!first) throw new Error(`${file}: no first entry for ${id}`);
+    // D1187: a piece with no first entry (a prelude) is accepted, its subject marks (`notes`, `slurs`) empty: HEAR THE SUBJECT,
+    // the judge's subject places and the books' views read nothing; the whole reading plays and is asked note by note as before.
+    if (!first && !PIECE_IDS.has(id)) throw new Error(`${file}: no piece ${id}`);
     const whole = {
       heading: B.tempo?.text ?? null,
       // Changes of pace (rall., allargando): only an ending's slowing is played (whole-reading.ts endingOf); the rest kept as words.
@@ -146,10 +155,10 @@ for (const ed of EDITIONS) {
     // The subject's marks, derived from the first entry (the README's "superset" rule): a slur joined inside, the
     // dot, wedge and marcato short, portato detached (as the books' extractions code it), tenuto neither (full
     // value, not a join the thumbs are asked for), the accent and marcato accented.
-    const ons = first.notes.map((n) => n[0]);
-    const arts = (on: number) => new Set((B.marks ?? []).filter((m: Any) => m.v === first.voice && m.on === on).flatMap((m: Any) => String(m.art).split("+")));
+    const ons = first ? first.notes.map((n) => n[0]) : [];
+    const arts = (on: number) => new Set((B.marks ?? []).filter((m: Any) => m.v === first?.voice && m.on === on).flatMap((m: Any) => String(m.art).split("+")));
     const slurs = (B.slurs ?? [])
-      .filter((x: Any) => x.v === first.voice && x.kind === "slur")
+      .filter((x: Any) => first && x.v === first.voice && x.kind === "slur")
       .map((x: Any) => [ons.findIndex((on) => on >= x.from), ons.findLastIndex((on) => on <= x.to)])
       .filter(([a, b]: number[]) => a >= 0 && b > a);
     const inSlur = (i: number) => slurs.some(([a, b]: number[]) => i >= a && i < b);
@@ -169,11 +178,12 @@ for (const ed of EDITIONS) {
       tempo: null,
       tempoText: B.tempo?.text ?? null,
       character: B.character ?? null,
-      basis: "explicit",
+      // D1187: PERIOD RULES are rules applied to the notes, not an edition's marks.
+      basis: ed.id === "period" ? "rule" : "explicit",
       quote: null,
       notes,
       legato: false,
-      slurs: slurs.map(([from, to]: number[]) => ({ v: first.voice, from, to })),
+      slurs: slurs.map(([from, to]: number[]) => ({ v: first!.voice, from, to })),
       level: null,
       shape: null,
       plan: [],
@@ -185,4 +195,4 @@ for (const ed of EDITIONS) {
 }
 writeFileSync("data/touch/readings.json", JSON.stringify(out));
 const ids = Object.keys(out).sort();
-console.log(`${ids.length} fugues with a reading:`, ids.map((id) => `${id.slice(-2)}:${out[id].length}`).join(" "));
+console.log(`${ids.length} pieces with a reading:`, ids.map((id) => `${id.slice(-2)}:${out[id].length}`).join(" "));

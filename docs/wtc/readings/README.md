@@ -50,3 +50,13 @@ Choices, conservatively:
 - Where a slur was never placed on the notes (Bodky's "wave figure" pairs in I/13, his "falling second
   of bar 4" in II/13), nothing is invented: legato only.
 - A slur running past the end of an author's example ends on our last note.
+
+## Period rules (D1187)
+
+`period/` holds readings no edition prints: the 18th-century keyboard treatises' general rules (C.P.E. Bach, *Versuch* I, 1753,
+ch. 3; Türk, *Klavierschule*, 1789, ch. 6) applied by rule to the game's notes, in the whole-piece format (wtc-reading/2). Today
+one: WTC II prelude 1 (`wtc2p01-period.json`, by `tools/touch/listening-session/wtc2p01-period.py`: stepwise sixteenths slurred
+in pairs, eighths portato by step and staccato by leap, "leggiero" as the heading), chosen by the owner by ear (D1166, D1186).
+tools/touch/readings.ts loads it as PERIOD RULES (`period`, basis "rule"), played where a piece has neither BUSONI nor THE PRINT
+(src/touch/readings.ts `WHOLE_PERIOD`). A prelude has no first entry, so its subject marks are empty. `busoni-preludes/` stays
+research, not loaded.
