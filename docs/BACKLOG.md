@@ -187,15 +187,27 @@ level (D508). Sound change: prototype + A/B listening page before it ships.
 
 ## Instrument gestures, by batches (agreed 24 November 2026; the owner is short of tokens)
 
-**Batch order changed (D1152, 1 Dec 2026):** Batch 3 is now the synthesizers and chips; 4 voices and winds; 5 brass, organ,
-harpsichord, piano. Step 1 (the gesture map and Batch 3's design) done: docs/design/GESTURES-MAP.md; its five decisions chosen (D1153). Step 2, the build behind a developer
-switch: **done for SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH (D1158-D1159, 1 Dec 2026, not deployed)**: the developer view's
-SETTINGS › SYNTH & CHIP HANDS (`MECH.synth`, off for every player), a TEST SCENE for each, and the listening page
-public/dev/batch3-gestures/ (today's sound, then flick, push, shake, levelled to the same phone-model loudness). **The owner has listened: the gestures were too shy; the next step and his comments are in docs/design/BATCH3-NEXT.md (read it first).** **Round two (D1170, 1 Dec 2026): bolder candidates for SWITCHED-ON, GAME BOY and TOMITA (synth-lab.ts) and the listening page https://claude.ai/artifact/NjKbW2cKQvesVwpv7vh7oA; the owner picked (ladder, scoop; echo, duty and crush; arpeggios on every GAME BOY piece). **Released to players (D1190): SWITCHED-ON, GAME BOY and TOMITA, on at play.html's load; CLASSIC CHIP, SID 64, VOCAL SYNTH the lab's. Next: SUPER 16-BIT and BERLIN SCHOOL (the DUB question the owner's).** **Round three (D1178): graded2, the GAME BOY stutter-to-arpeggiator, TOMITA rebuilt (throw, distance, swoop, rotary), the breath as air; page https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs, waiting for the owner.** SID 64, VOCAL SYNTH and CLASSIC CHIP's sound wait for the instrument project (docs/INSTRUMENT-PROJECT.md).** Earlier: waiting for the
-owner's ears, then: keep, strengthen or drop each gesture. **Not built: GAME BOY, SUPER 16-BIT, BERLIN SCHOOL (the plain push and
-option B, the lingering knob) and TOMITA (the echo push held within 1 LU, else the phaser's depth)**; the reader and the engine's parts
-are there to reuse (GESTURES-MAP status). Loudness caveat: VOCAL SYNTH's push is levelled by a model (a closed vowel is 5-10 dB quieter
-on a phone), so a phone on headphones hears it louder than the phone model says; look at that when the owner has heard it.
+**Batch order changed (D1152, 1 Dec 2026):** Batch 3 is the synthesizers and chips; 4 voices and winds; 5 brass, organ, harpsichord,
+piano. Design: docs/design/GESTURES-MAP.md (D1152-D1153).
+**Batch 3 status (1 Dec 2026):**
+- **Released to players (D1190, WTC 3.61):** SWITCHED-ON (flick the scoop, push the Moog ladder, shake vibrato → sample-and-hold →
+  gate), GAME BOY (flick the echo, push duty and crush, shake a stutter growing into the arpeggiator over the band's sounding notes,
+  every piece), TOMITA (flick the swoop, push the tape-echo throw / the distance, shake theremin → rotary → whirl). Rounds: D1158-D1159,
+  D1170, D1178; code src/touch/synth-lab.ts, src/touch/chip/hands-bold.ts, vcf.ts; tools tools/touch/gesture/ (showcase.cjs, render-hands.cjs,
+  calib-synth.cjs SET=bold, batch3c-page.cjs). The developer view's SYNTH & CHIP HANDS: OFF · PLAYERS' THREE · ALL SIX (LAB).
+- **Lab only:** CLASSIC CHIP, SID 64, VOCAL SYNTH (round one's, not approved); they wait for the instrument project (SID 64's
+  rebuild or retirement, a new voice engine, CLASSIC CHIP's voices), then a bolder round like round three.
+- **Not built:** SUPER 16-BIT; BERLIN SCHOOL (the owner decides whether it becomes or spawns a DUB instrument: echo throws and
+  drop-outs by gesture would reuse TOMITA's throw).
+- **Oversights to fix next (found 1 Dec):** (1) the gate, the stutter, the sample-and-hold and the arpeggiator keep time from the
+  note's start, not the beat: lock them to the game's beat phase; (2) not measured on a real phone: TOMITA's throw (a ping-pong echo
+  per note, ringing 5 s) and SWITCHED-ON's ladder (an audio worklet per note) may cost frames in fast passages; (3) players are not
+  told the gestures exist (no words in play): the USER'S MANUAL below; (4) the owner has heard them, not yet played them.
+- **Engine faults found on the way, handed to the instrument project:** the low click when a synthesized note is stopped (D1180,
+  `STOP_LAB.smooth`, off) and the breath as a low rush (D1178, `BREATH_LAB.air`, off); both wait for the owner's ear
+  (https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs).
+- **Next in gestures, proposed:** the beat lock; PSYCH's guitar plain at the tap with effects by gesture (approved 28 Nov, below;
+  reuse the throw the owner liked); BERLIN SCHOOL; SUPER 16-BIT.
 
 **A strong priority** (the owner, after playing 3.35: "having horizontal and vertical dynamics that can really let
 the player improvise on sound is something that should be a strong priority of us ... I'm rediscovering the game,
