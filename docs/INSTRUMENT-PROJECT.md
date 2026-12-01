@@ -144,8 +144,8 @@ a switch that is off by default. Workers report findings and clips, never progre
 
 | item | workstream | status |
 |---|---|---|
-| CHORINHO II/1 prelude articulation | 1 | round 1: A/B/C rendered (D1166) |
-| CHORINHO pandeiro, surdo, subject-only cuíca | 2 | study and prototype under way (round 1) |
+| CHORINHO II/1 prelude articulation | 1 | round 1 page https://claude.ai/artifact/BWu1hTEt5EjL5JvhtNxRP8 (D1166) |
+| CHORINHO pandeiro, surdo, subject-only cuíca | 2 | prototype behind MECH.choroPerc, off (D1168); page https://claude.ai/artifact/1Gf6JF6q1hKpEzXupBu3vx |
 | CHORINHO guitar over flute (headphones) | 3 | measured: the bandolim's plucks (~12 dB sharper attacks), +1.3-2 LU level; the phone mix (any touchscreen, headphones too) lifts the 7-string; candidates flute +3 dB, onset fix, a headphones setting (round 1) |
 | PSYCH flute's late first notes | 3 | found: not loading; the flute recordings E4 and C4 swell in slowly (160-220 ms); candidate: skip the swell (speak 0.02 on trialFlute), touches CHORINHO's flute too (round 1) |
 | PSYCH soprano and alto buried; the alto's character | 3/4 | waiting |

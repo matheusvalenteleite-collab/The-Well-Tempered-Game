@@ -198,6 +198,38 @@ export function organistTrill(parts: [number, number, number][], on: number, dur
 }
 
 /**
+ * D1168, A TRILL'S TIMELINE IN SECONDS (the organ's keys, the brass player's lips: chip/trill-shape.ts): from `start` to `end` (the
+ * written note), the upper note U first, leaned on for `lean` s, then U and N alternating at `rate` notes a second (with `grow`, from
+ * grow.from a second, rising evenly to `rate` over grow.over s: long trills begun slowly, as players commonly do), each note's length
+ * moved by up to ±`jitter` of itself (a hand's unevenness; the same every time: a fixed sequence), until the settle (TRILL_SETTLE of the
+ * note, the closing's note before it); the alternation ends on U before the main note (or on N before a closing L); then the main note
+ * (after L N where `L` is given) held to `end`. Pitches only the trill's own (and a written closing).
+ */
+export function trillPlan(start: number, end: number, U: number, N: number, L: number | null, rate: number, opts: { lean?: number; grow?: { from: number; over: number }; jitter?: number } = {}): { pitch: number; on: number; off: number }[] {
+  const lean = opts.lean ?? 1.6 / rate;
+  const settleAt = end - (end - start) * TRILL_SETTLE - (L !== null ? 1 / rate : 0);
+  const ev: { pitch: number; on: number; off: number }[] = [{ pitch: U, on: start, off: start + lean }];
+  let t = start + lean;
+  for (let k = 1; ; k++) {
+    const r = opts.grow && t - start - lean < opts.grow.over ? opts.grow.from + (rate - opts.grow.from) * ((t - start - lean) / opts.grow.over) : rate;
+    const wob = opts.jitter ? opts.jitter * Math.sin(k * 2.399 + 0.7) : 0;
+    const d = (1 / r) * (1 + wob);
+    if (t + d > settleAt && ev.length >= 3) break;
+    ev.push({ pitch: k % 2 === 1 ? N : U, on: t, off: t + d });
+    t += d;
+  }
+  // Ends on U before the held N (an odd count), or on N before the closing L (even).
+  while (ev.length > 1 && (ev.length % 2 === 1) === (L !== null)) ev.pop();
+  t = ev[ev.length - 1].off;
+  if (L !== null) {
+    ev.push({ pitch: L, on: t, off: t + 1 / rate });
+    t += 1 / rate;
+  }
+  ev.push({ pitch: N, on: t, off: end });
+  return ev;
+}
+
+/**
  * D278: how an ornament is played on a phone: the thumb shaken on the struck note, its first move up
  * (an upper note: the trill, the short trill, the turn) or down (the mordent), so many moves to finish
  * it; null for grace notes alone (they play themselves). D353: read by the contour reader, either way

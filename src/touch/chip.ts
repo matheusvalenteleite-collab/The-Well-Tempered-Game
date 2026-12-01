@@ -14,14 +14,15 @@ import { type BandChain } from "./band-fx.ts";
 import { SmoothClock } from "./headphones.ts";
 import { heldChange, isPedal, liveRegistration, onLiveRegistration, organPatchOf, type Registration } from "./registration.ts";
 import { bandRegistration } from "./colour.ts";
-import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument } from "./sampled.ts";
+import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, CUICA_HZ, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument } from "./sampled.ts";
 import { bowGain, bowTone, brassMix, breathGain, breathTone, breathVib, BRIGHT_SPAN, fingerVib, holdMode, landing, messaGain, pulseWave, swellBrass, swellGain, TOUCH_NEUTRAL, TOUCH_TAU, touchKind, touchLevelDb, tremRate, vibDepth, wahAt, widthOf } from "./touch-expr.ts";
 import { fuzzCurve, isGuitarSample, pickLanding } from "./guitar.ts";
 import { lipVib, swayHold, TREMULANT_SWAY, tremulantAt } from "./shake-voice.ts";
 import { type RoomId } from "./room.ts";
 import { drumPiece, drumStyleFor } from "./drum-library.ts";
 import { type KitHit, type KitPiece } from "./drum-presets.ts";
-import { type LatinBand, latinBeat, type LatinPiece, LOUD_FROM } from "./latin-drums.ts";
+import { CHORO_MODES, CHORO_TODAY, type LatinBand, latinBeat, type LatinPiece, LOUD_FROM } from "./latin-drums.ts";
+import { MECH } from "../bench/mechanics.ts";
 import { BREAKS_OFF } from "./tempi.ts";
 import type { TouchFugue } from "./fugue.ts";
 import { tailorBrushes } from "./drum-tailor.ts";
@@ -40,7 +41,7 @@ import { BAND_ECHO, SWEEP_EVERY_S } from "./chip/envelopes.ts";
 import { type Opening, soundPlans } from "./chip/plans.ts";
 import { BOSSA_DRUMS, BRUSH_RMS, type BrushKit, type GrooveContext, JAZZ_DRUMS, KIT_DRUMS, PET_DRUMS } from "./chip/drum-kits.ts";
 import { drumFilesFor, type KitEvent, PHONE_LOW_CURVE, type SfxScheduled } from "./chip/kit-mix.ts";
-import { LATIN_KIT, ROCK_DRUMS } from "./chip/band-kits.ts";
+import { LATIN_HP, LATIN_KIT, LATIN_LP, ROCK_DRUMS } from "./chip/band-kits.ts";
 import { ACCENT_MAX, firstOnset, lastOnset, RING_SHARE, ROLL_SHARE, sfxShare, textureGain } from "./chip/texture.ts";
 import { sampledNote } from "./chip/sampled-note.ts";
 import { patchNote } from "./chip/patch-note.ts";
@@ -526,7 +527,7 @@ export class Chip {
    */
   piped(midi: number, v: Voicing, pt: Patch, p: Play): [Voicing, Patch, Play] {
     const pp = pt.pipe!;
-    const side = (((midi % 12) + 12) % 12) % 2 === 0 ? -1 : 1;
+    const side = p.pipeSide ?? ((((midi % 12) + 12) % 12) % 2 === 0 ? -1 : 1);
     const h = Math.sin(midi * 12.9898 + 4.1414) * 43758.5453;
     const cents = ((h - Math.floor(h)) * 2 - 1) * pp.cents;
     const pt2 = this.phone && pp.phoneOsc ? { ...pt, osc: [...pt.osc, ...pp.phoneOsc] } : pt;
@@ -1400,16 +1401,19 @@ export class Chip {
    * LATIN_KIT, under its cut, in the band's room at a little of its send.
    */
   latin(band: LatinBand, at: number, beatS: number, cx: GrooveContext, style: string = band === "salsa" ? "salsa" : "choro") {
-    for (const h of latinBeat(band, cx.latin!, cx.tick, cx.beat, cx.dynDb ?? 0, beatS)) this.scheduleKitHit({ voice: "latin", style, piece: h.piece, tick: cx.tick + h.at * cx.beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => this.latinHit(h.piece, w, v, h.damp, LATIN_KIT.band[band]));
+    // PROTOTYPE (MECH.choroPerc, off by default): CHORINHO's new pandeiro, the bossa's surdo, the cuica (latin-drums.ts choroPulse).
+    const opts = band === "chorinho" ? (CHORO_MODES[MECH.choroPerc] ?? CHORO_TODAY) : CHORO_TODAY;
+    for (const h of latinBeat(band, cx.latin!, cx.tick, cx.beat, cx.dynDb ?? 0, beatS, opts)) this.scheduleKitHit({ voice: "latin", style, piece: h.piece, tick: cx.tick + h.at * cx.beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => (h.piece === "bossaKick" ? this.bossaHit("kick", w, v * LATIN_KIT.pieces.bossaKick[0]) : this.latinHit(h.piece, w, v, h.damp, LATIN_KIT.band[band], h.pc)));
   }
 
-  private latinHit(piece: LatinPiece, at: number, vel: number, damp?: number, share = 1) {
+  private latinHit(piece: LatinPiece, at: number, vel: number, damp?: number, share = 1, pc?: number) {
     this.latinLog.push({ piece, at, vel });
     if (this.latinLog.length > 1024) this.latinLog.splice(0, 512);
     const ctx = this.ctx;
     const t = Math.max(at, ctx.currentTime);
     const layers = LATIN_FILES[piece];
     const row = layers[vel >= LOUD_FROM ? layers.length - 1 : 0];
+    if (!row?.length) return;
     const m = row[this.latinRr++ % row.length];
     const rec = loaded(LATIN_SET, m);
     if (!rec) {
@@ -1420,20 +1424,36 @@ export class Chip {
     const bag = new Bag();
     const src = bag.src(ctx.createBufferSource());
     src.buffer = rec.buffer;
+    // PROTOTYPE: the cuica's stroke moved to the nearest pitch of the pitch class asked (the entry's key's fifth).
+    const hz = CUICA_HZ[m];
+    if (pc !== undefined && hz) {
+      const midi = 69 + 12 * Math.log2(hz / 440);
+      const shift = ((((pc - Math.round(midi)) % 12) + 18) % 12) - 6 + (Math.round(midi) - midi);
+      src.playbackRate.value = 2 ** (shift / 12);
+    }
     const g = bag.add(ctx.createGain());
     const k = LATIN_KIT.level * (this.phone ? LATIN_KIT.phone : 1) * share * lv * vel;
     g.gain.setValueAtTime(k, t);
     if (damp) g.gain.setTargetAtTime(0, t + damp, 0.03);
     const hp = bag.add(ctx.createBiquadFilter());
     hp.type = "highpass";
-    hp.frequency.value = LATIN_KIT.hp;
+    hp.frequency.value = LATIN_HP[piece] ?? LATIN_KIT.hp;
     hp.Q.value = 0.7;
     src.connect(g).connect(hp);
     let out: AudioNode = hp;
+    // PROTOTYPE (MECH.choroPerc): the new pandeiro's jingles under LATIN_LP (the regional's broadcast colour, D548; no hiss).
+    const top = LATIN_LP[piece];
+    if (top) {
+      const lp = bag.add(ctx.createBiquadFilter());
+      lp.type = "lowpass";
+      lp.frequency.value = top;
+      lp.Q.value = 0.6;
+      out = out.connect(lp);
+    }
     if (ctx.createStereoPanner) {
       const p = bag.add(ctx.createStereoPanner());
       p.pan.value = pan;
-      out = hp.connect(p);
+      out = out.connect(p);
     }
     out.connect(this.master);
     this.fxSend(out, LATIN_KIT.send, bag);

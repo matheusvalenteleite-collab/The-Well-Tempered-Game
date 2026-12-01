@@ -2,6 +2,7 @@
 import type { Play, Voicing } from "./play-types.ts";
 import type { Patch } from "../sound.ts";
 import type { Bag } from "./bag.ts";
+import { trillGate } from "./trill-shape.ts";
 import type { Sounding } from "./damping.ts";
 import { halt, oneInstrument } from "./basics.ts";
 import { hz } from "../tuning.ts";
@@ -383,13 +384,19 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   }
   const pan = ctx.createStereoPanner ? bag.add(ctx.createStereoPanner()) : null;
   const dyn = bag.add(ctx.createGain());
+  // D1168: a trill's gates (the organ's keys), between the envelope and the dynamics.
+  const gate = trillGate(ctx, bag, p, t);
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
     // D302, TOMITA's theatrical stereo: the voice wandering slowly about its place (within ±0.35, a phone's mix).
     const ap = pt.autopan;
     if (ap) clocked(pan.pan, t, end + pt.amp.r, (x) => Math.max(-0.35, Math.min(0.35, v.pan + ap.depth * Math.sin(2 * Math.PI * ap.rate * x))));
-    src.connect(g).connect(dyn).connect(pan).connect(self.busOf(p, pt));
-  } else src.connect(g).connect(dyn).connect(self.busOf(p, pt));
+    src.connect(g);
+    (gate ? (g.connect(gate), gate) : g).connect(dyn).connect(pan).connect(self.busOf(p, pt));
+  } else {
+    src.connect(g);
+    (gate ? (g.connect(gate), gate) : g).connect(dyn).connect(self.busOf(p, pt));
+  }
   self.send(pan ?? dyn, p.room, bag);
   // D297: the preset's own effect (the echo, the hall), from this voice's patch.
   const fxG = self.fxSend(pan ?? dyn, pt.send, bag);

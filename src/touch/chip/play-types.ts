@@ -35,6 +35,16 @@ export interface Play {
    * anyway (a harpsichord joins by holding the note before: `tie`).
    */
   legato?: boolean;
+  /** D1168: a trill's key-downs on this note (s): its level open from `on`, shut at `off` (unset: held to the note's end); `gateTau` the opening's and the closing's time constants. */
+  gates?: { on: number; off?: number }[];
+  gateTau?: { a: number; r: number };
+  /** D1168: a lip trill's pitch moves (s, cents from the note written), each a glide of `stepGlide` s, the level dipping `dipDb` at each of `dips` (s). */
+  steps?: { at: number; cents: number }[];
+  stepGlide?: number;
+  dips?: number[];
+  dipDb?: number;
+  /** D1168: an organ note's side of the case set (-1, 1), not the pitch's own: a trill's two pipes heard where its main note is. */
+  pipeSide?: number;
   /** D1164: an organist's trill note (a key pressed while the other is let go): its pipe entered past the recording's slow build, a short soft onset. */
   trillKey?: boolean;
   /**
