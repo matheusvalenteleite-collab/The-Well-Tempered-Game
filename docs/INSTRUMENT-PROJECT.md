@@ -252,6 +252,76 @@ orchestra and singers"). This session keeps everything else in the tracker.
   orchestra's winds benefit; ZELENKA TRIO and BAROQUE BAND are the period-instrument references in the game.
 - A plan study was started here and stopped unfinished at the split: nothing from it was committed.
 
+## CAPELLA's singers: where things stand (Baroque singers session, 1-2 Dec 2026; D1270-D1274)
+
+**What exists** (all on dev; a listening-page PROTOTYPE, not offered: `presets.ts` PROTOTYPES, which the every-sound test sweeps leave out):
+CAPELLA (soloists), CAPELLA CHOIR (three to a part), CAPELLA 440 (comparison) for Kyrie I (`bwv232-01`) and Cum Sancto (`bwv232-12`)
+(`capellaPreset`, the seats; the orchestra's patches are the Baroque orchestra session's, `capella.ts` CAPELLA_ORCHESTRA).
+- The words: `src/touch/vox.ts` (German Latin read into vowel, onset, coda), `src/touch/sung.ts` (Play.sung per note: syllable,
+  first/last, breath; the phrase's shape PHRASE; `pieceVowels`), `src/touch/chip/vox-cons.ts` (consonants and breath around the
+  vowel; the unvoiced from the singer's recorded cuts, `chip/vox-cons-load.ts`, `vox-cons-data.ts`), the vowel set chosen in
+  `chip/voice-note.ts` (SampledInstrument.vowels), the choir's twins there too (Patch.vox.section), runs as one tone in
+  `bench/game/step.ts` (`voxRun`, VOX_RUN; Play.steps/dips), the run's vibrato and fall in `chip/sampled-note.ts`.
+- Recordings: `public/samples/voxSop_a` … `voxBas_u` (VocalSet f7, f8, m3, m8 on five vowels; 16 extremes from other singers,
+  `tools/playback/vocalset/build_vowels.py`, `build_fill.py`); `voxCons_S/A/T/B` (`build_cons.py`, `cons-table.json`).
+- Renders: `tools/touch/listening-session/render.cjs` with TUNING=1 DRUMS=none MIX=phone|computer MUTE=instruments UNSET SETS;
+  articulation C = READING=docs/wtc/readings/mass/<piece>-words.json ARTIC=subject,metre,words (Cum Sancto's by `mass-print.py`).
+  **Restart vite before every render batch** (a stale module renders a fallback sound silently).
+- Pages: 1 https://claude.ai/artifact/V4siGzCXW5qSZL2nDoXWjK (the owner: "definitely in the right direction … far way to go"),
+  2 https://claude.ai/artifact/XUtjbAfeMEhraFJzy5uHUM (singers round 2; judge the singers only: the orchestra under them is being
+  redone by the orchestra session, D1276).
+- Rulings: D1271 phrasing for the band's singers only; D1272 soloists and choir both, A = 415 default and today's pitch by TUNING;
+  D1274 memory ceiling about 60 MB for CAPELLA, three conditions (loads only when chosen; the figure on each page; not shipped until
+  a whole big chorus has run on the owner's iPhone); D1253 (coordinator) the non-commercial choir datasets usable, credited.
+- Measured memory (budget.ts, phone): about 89 MB Kyrie I, 112 MB Cum Sancto slimmed; the singers' vowels 60-75 MB of it.
+
+**In progress at handoff:** a section choir per part from the Choral Singing Dataset (four singers of a part mixed into one sample:
+a real choir at one singer's memory; `public/samples/voxChoir*`, `tools/playback/choir/`), and measured vibrato curves from VocalSet
+(`src/touch/vox-vibrato-data.ts`, to replace the sine vibrato in sampled-note.ts's pt.vib block for vox patches). Not yet wired.
+
+**Next, in order:** wire the vibrato curves and the section choir (CAPELLA CHOIR's patches on the voxChoir sets, no twins);
+page 3 with the orchestra session's rebuilt orchestra; slim to the ceiling (the singers: shorter notes, stride where the ear
+allows); the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
+(push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
+default by piece (choir in the big choruses, soloists in arias); then the other movements and cantatas.
+
+## CAPELLA's orchestra: where things stand (Baroque orchestra session, 1 Dec 2026; D1275-D1277)
+
+**What it is now (D1277, `src/touch/sound/capella.ts` CAPELLA_ORCHESTRA; trial, not offered):** ORCHESTRA & ORGAN's own strings
+(VSO2 violins, TinySOL viola mf, the Freesound cello; STRING_BOW; its room, send 0.16) with two changes: Bach's own winds on the
+wind lines (the flute VSO2's, the oboes and oboes d'amore on ZELENKA's brighter Iowa oboe, ZELENKA's bassoon), each at the loudness
+of the string it replaces and lifted 8 dB over 2.5 kHz; and quick notes more detached (music-articulation.ts `short` 0.3, by the
+metre; render with `ARTIC=subject,metre,words,short`). Trumpets (BACH BRASS's Iowa non-vibrato), horn and timpani for the trumpet
+choruses and the Quoniam. A = 415 (CAPELLA's pitch). Slim: BAND_SLIM (as ORCHESTRA & ORGAN), the orchestra 25 MB of Cum Sancto.
+
+**How it got there.** D1275 (a "period" orchestra: least-vibrato pp strings, swells, a dark straight flute and darkened oboes,
+violone 16′, organ on the bass, a wetter church) lost to today's ORCHESTRA & ORGAN by the owner's ear ("the older version actually
+had better polyphony … better articulation, its brighter sound helps polyphony"). The diagnosis by measurement (D1276): the dark
+winds lost 10-20 dB of 2-5 kHz presence on their lines; the pp strings spoke slower with shallower gaps and carried rumble under
+200 Hz; the room was 1.5 times wetter. The lesson: for a sampled orchestra on a phone, "period" clarity comes from articulation
+(detached quick notes, real gaps, quick onsets), bright recordings, a dry room and a light bass, never from soft or dark recordings.
+A one-change-at-a-time page from A (https://claude.ai/artifact/Fkbr6SgsNnkgSZ5QhAiQ6E) was built; the owner said "choose best",
+so each change was kept or dropped by measurement (D1277).
+
+**Measurements (Kyrie I bars 12-16, each line rendered alone; tools in this session's scratchpad, method in D1276/D1277):** against
+ORCHESTRA & ORGAN, 2-5 kHz share -9.8 dB against -9.5, centroid 872 Hz against 811, the upper lines heard clear of the others 45% of
+the time against 40%, deeper gaps and quicker onsets on every upper line, each line within 1 dB of today's loudness. Cum Sancto
+bars 1-20 on a phone: 9 notes cut early with soloists, 69 with the choir (58 of them the choir's extra bass singers, 11 orchestral
+doublings, a trumpet note and a timpani ring; never a principal singer, the continuo or a bass-line note).
+
+**Unused, kept:** the VSCO non-vibrato violone and flute sets (capViolone, capFluteNV; D1275), `Patch.sub` (a line an octave below),
+the wind-art rows baroqueFlute/Bassoon/Trumpet/Horn.
+
+**Next:**
+1. The owner's verdict on the joint CAPELLA page (the singers session assembles it with this orchestra).
+2. The line-up by piece for Bach's other vocal and orchestral works: the cantatas, the Passions, the Magnificat, the orchestral
+   suites, the Brandenburgs. CAPELLA's seats are per piece (presets.ts capellaPreset `pieces`, the singers session's file); the
+   orchestra's patches cover strings, flutes, oboes, oboes d'amore, bassoon, trumpets, horn and timpani. Missing: recorders, oboe da
+   caccia, violino piccolo, viola da gamba, lute, harpsichord continuo for the secular works (the game's own harpsichord can serve),
+   and the Brandenburgs' solo instruments. The rule from D1277 applies: bright, quick-speaking recordings; measure each line against
+   today's sound before the owner listens.
+3. Memory: the singers' vowel sets (78 MB) are what keeps CAPELLA over D1274's ~60 MB.
+
 ## ABBEY ROAD as "the Beatles playing Bach": the analysis and the plan (2 Dec 2026, D1260)
 
 **Today** (D544, `abbeyRoad`): by voice count 1 guitar; 2 guitar, bass; 3 Moog, guitar, bass; 4 Moog, guitar, Hammond (tenor, +3 dB), bass;

@@ -19,16 +19,9 @@ import type { TouchFugue } from "./fugue.ts";
 import { lyricsOf, type Syllable } from "./lyrics.ts";
 
 /** D1173: the pieces and the sounds the articulation is the owner's pick for (SM on PIPE ORGAN and BACH BRASS: the organ fugues). */
-export const MUSIC_ARTICULATION: Readonly<Record<string, { subject: boolean; metre: boolean; words?: boolean; sounds: readonly string[] }>> = Object.fromEntries(
+export const MUSIC_ARTICULATION: Readonly<Record<string, { subject: boolean; metre: boolean; words?: boolean; short?: number; sounds: readonly string[] }>> = Object.fromEntries(
   ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, { subject: true, metre: true, sounds: ["chamberOrgan", "bachBrass"] }]),
 );
-
-/**
- * D1276 (listening prototype only; inert at 0): an instrument line's short notes (under a quarter) let go this share of their length more
- * (by the metre as M: half on a strong beat, 1.3 times off the beat; never past half the note). Set only by the orchestra session's
- * renders (tools/touch/listening-session/render.cjs TWEAK); the game never sets it.
- */
-export const ARTIC_TRIAL = { short: 0 };
 
 const DIPHTHONG = /ae|au|oe|ei|eu/i;
 /**
@@ -61,7 +54,7 @@ export function latinStress(syls: readonly Pick<Syllable, "text" | "joined">[]):
 }
 
 /** Each line's note (voice:onset) and its articulated length (ticks), where it changes. */
-export function musicLengths(f: TouchFugue, o: { subject: boolean; metre: boolean; words?: boolean }): Map<string, number> {
+export function musicLengths(f: TouchFugue, o: { subject: boolean; metre: boolean; words?: boolean; short?: number }): Map<string, number> {
   const T = f.tpq;
   const bar = f.barTicks ?? 4 * T;
   const barOn = (t: number) => {
@@ -111,7 +104,9 @@ export function musicLengths(f: TouchFugue, o: { subject: boolean; metre: boolea
       }
       const k = inEntry.get(`${vi}:${on}`) ?? (iv === 0 ? [0.25, 0.5] : iv > 2 ? [0.15, 0.25] : [0.05, 0.125]);
       let d = rel(dur, k[0], k[1], o.metre ? metre(on) : 1);
-      if (ARTIC_TRIAL.short && dur < T) d = Math.min(d, Math.max(Math.round(dur * 0.5), dur - Math.round(dur * ARTIC_TRIAL.short * (o.metre ? metre(on) : 1))));
+      // D1277, CAPELLA's orchestra (`short`): an instrument line's quick notes (under a quarter) let go that share of their length
+      // more (by the metre as M; never past half the note): the treatises' light, detached short notes (Quantz 1752, L. Mozart 1756).
+      if (o.short && dur < T) d = Math.min(d, Math.max(Math.round(dur * 0.5), dur - Math.round(dur * o.short * (o.metre ? metre(on) : 1))));
       if (d !== dur) out.set(`${vi}:${on}`, d);
     });
   });

@@ -14,6 +14,7 @@ import { type BandChain } from "./band-fx.ts";
 import { SmoothClock } from "./headphones.ts";
 import { heldChange, isPedal, liveRegistration, onLiveRegistration, organPatchOf, type Registration } from "./registration.ts";
 import { bandRegistration } from "./colour.ts";
+import { loadConsCuts } from "./chip/vox-cons-load.ts";
 import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument, setVowelsWanted, TAMB_FILES } from "./sampled.ts";
 import { bowGain, bowTone, brassMix, breathGain, breathTone, breathVib, BRIGHT_SPAN, fingerVib, holdMode, landing, messaGain, pulseWave, swellBrass, swellGain, TOUCH_NEUTRAL, TOUCH_TAU, touchKind, touchLevelDb, tremRate, vibDepth, wahAt, widthOf } from "./touch-expr.ts";
 import { fuzzCurve, isGuitarSample, pickLanding } from "./guitar.ts";
@@ -978,7 +979,10 @@ export class Chip {
     const staged = plans.map((plan) => loadPlanStaged(this.ctx, plan, phone));
     // D542: the opening's zones (the first bars' recordings) awaited apart: the first notes with real samples.
     this.openingReady = Promise.all(staged.map((x) => x.first)).then(() => {});
-    return Promise.all([...staged.map((x) => x.all), vcf]).then(() => {});
+    // D1273: the singers' recorded consonants, for a sound with singers who sing the words (Patch.vox).
+    const cons = [...new Set(Object.values(PATCHES).filter((pt) => pt.vox && pt.sample && SAMPLED[pt.sample as keyof typeof SAMPLED]?.cons).map((pt) => SAMPLED[pt.sample as keyof typeof SAMPLED].cons!))];
+    const wantCons = (preset()?.slots ?? []).some((id) => !!id && !!(PATCHES[id as keyof typeof PATCHES] as Patch | null | undefined)?.vox);
+    return Promise.all([...staged.map((x) => x.all), vcf, ...(wantCons ? cons.map((f) => loadConsCuts(this.ctx, f)) : [])]).then(() => {});
   }
   /** D542: the last prepare's opening zones loaded (resolved at once where no `opening` was given). */
   openingReady: Promise<void> = Promise.resolve();

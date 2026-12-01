@@ -856,6 +856,9 @@ function capellaPreset(id: string, name: string, choir: boolean): Preset {
     slots: [S, A, T, B, "capContinuo"],
     room: 0,
     fx: "cathedral",
+    // D1277 (the orchestra session; the singers session's permission for this line): BAND_SLIM (24 kHz mono, one dynamic layer, a
+    // recording every 3 semitones) for the orchestra; the singers' vowel sets every 2 semitones.
+    slim: { ...BAND_SLIM, strides: Object.fromEntries(["voxSop", "voxAlt", "voxTen", "voxBas"].flatMap((v) => ["a", "e", "i", "o", "u"].map((x) => [`${v}_${x}`, 2]))) },
     by: {
       1: [[S, 0]],
       2: [[S, -0.1], ["capContinuo", 0.06]],
