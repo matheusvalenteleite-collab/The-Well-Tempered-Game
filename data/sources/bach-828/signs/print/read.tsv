@@ -16,10 +16,21 @@ Ouverture	16	L	2	E4	grace	y	small note before the chord (verits99 has it as a gr
 # --- Ouverture p. 83 (PDF 99): bars 17 to 33. METRE CHANGE: the second ending ("2.") opens the fast section in 9/8 (a thick double bar with repeat dots after the first ending, then "9/8"); no tempo word. BAR COUNT: the two endings share bar 18 (first ending 18, the 9/8 "2." bar 18 too), so p. 83's systems are bars 19-22, 23-25, 26-28, 29-31 and p. 84 starts at 32. verits99's numbers do NOT follow this everywhere from p. 84 on (its bar 34 is the print's second system's first bar): bars here are the print's, matching must be by pitch and position.
 Ouverture	17	R	3	A5	prall	y	over the half-bar's dotted note, before the first ending; verits99 writes out A5/Ab5 (2-3.4)
 Ouverture	24	R	3.5	E5	prall	y	over the middle beamed group near the bar's end (9/8); verits99 writes out E5/D5 from 3.5, play the sign
-# --- Ouverture p. 84 (PDF 100): bars 32-55, 9/8, no tempo word. Only three wavy signs on the page; the rest is plain.
+# --- Ouverture p. 84 (PDF 100): bars 32-54, 9/8, no tempo word. Only three wavy signs on the page; the rest is plain.
 Ouverture	32	R	3	G#4/A4	prall	y	over the sharped note at the bar's last beat; verits99 writes out A4/Ab4
 Ouverture	33	R	3	G#4/A4	prall	y	same figure one bar later
 Ouverture	37	R	3	E5	prall	n	second system, second bar, over the first note of the last group; verits99's written-out D5/C#5 at 3 is probably this one
 Ouverture	36	R	0	C#4	grace	n	a small note before the first note of the second system (appoggiatura)
 Ouverture	40	R	0	?	grace	n	a small note at the start of the third system
-Ouverture	54	R	3	D5	grace	n	a small note before the D5 in the last system's second bar
+Ouverture	53	R	3	D5	grace	n	a small note before the D5 in the last system's second bar
+# --- Ouverture pp. 85-86 (PDF 101-102): bars 55-73 and 74-93 by the print's count. NO wavy sign on either page (checked at page scale, where p. 82's signs show clearly). Only small notes (appoggiaturas) and accidentals: p. 85 third system second bar (62) and fourth system third bar (66) have a small note each; p. 86 none placed.
+Ouverture	62	R	3	F#5	grace	n	small note, p. 85 third system, second bar
+Ouverture	66	R	3	?	grace	n	small note, p. 85 fourth system, third bar
+# --- Ouverture p. 87 (PDF 103): bars 94-112, the movement ends on a fermata chord (both hands). Count note: the print's count reaches 112; verits99's last bar is 110, so verits99's numbers drift by up to two bars in the second half: match by pitch and position.
+Ouverture	94	R	3	E4	prall	y	over the quarter at beat 3; verits99 writes out E4/D4 (3-3.875)
+Ouverture	95	R	3	D4	prall	y	same figure; verits99 has NO written-out trill at 3 in its bar 95 (it differs: print wins, play the sign)
+Ouverture	96	R	3	C#4	prall	y	same figure again
+Ouverture	103	R	3.5	E4	prall	n	over the first note of the second beamed pair
+Ouverture	111	R	3	chord	prall	n	over the top of the chord at beat 3 of the bar before the last
+Ouverture	112	R, L	0	final chord	fermata	y	end of the Ouverture
+Ouverture	110	R	0	?	grace	n	a small note in the last system's second bar (right hand) and one in the left hand
