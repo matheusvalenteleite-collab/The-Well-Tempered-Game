@@ -524,7 +524,7 @@ export class Chip {
    */
   piped(midi: number, v: Voicing, pt: Patch, p: Play): [Voicing, Patch, Play] {
     const pp = pt.pipe!;
-    const side = (((midi % 12) + 12) % 12) % 2 === 0 ? -1 : 1;
+    const side = p.pipeSide ?? ((((midi % 12) + 12) % 12) % 2 === 0 ? -1 : 1);
     const h = Math.sin(midi * 12.9898 + 4.1414) * 43758.5453;
     const cents = ((h - Math.floor(h)) * 2 - 1) * pp.cents;
     const pt2 = this.phone && pp.phoneOsc ? { ...pt, osc: [...pt.osc, ...pp.phoneOsc] } : pt;

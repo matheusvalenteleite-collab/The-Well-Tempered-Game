@@ -6,7 +6,7 @@ import { doublingPatch, doublingSeat, PATCHES, preset } from "../../touch/sound.
 import { musicLive, type Play, voicing } from "../../touch/chip.ts";
 import { growthAt } from "../../touch/band-growth.ts";
 import { entryGain } from "../../touch/player-lift.ts";
-import { organistTrill, realiseHeld } from "../../touch/ornament-play.ts";
+import { organistTrill, realiseHeld, trillPlan } from "../../touch/ornament-play.ts";
 /** D1164: an organist's trill note held this long (s) into the next (the keys passed finger to finger). */
 const TRILL_KEY_OVERLAP = 0.015;
 import { follow, joins } from "../../touch/phrasing.ts";
@@ -180,7 +180,10 @@ export function step(self: ProtoGame): boolean {
     let parts = orn ? realiseHeld(self.f, orn, n.on, n.dur, sh.hold, n.midi, prev, self.bpmAt(n.on)) : [[n.on, 0, n.midi] as [number, number, number]];
     // D1164: the organist's trill on an organ stop, the lip trill on BACH BRASS (MECH.organTrill, MECH.brassTrill): rebuilt unsnapped at their speed.
     const isTrill = !!orn && /[TtODU]/.test(orn.signs) && parts.length >= 4;
-    const trillMode = isTrill && vv.patch?.pipe && MECH.organTrill !== "now" ? "organ" : isTrill && MECH.brassTrill === "lip" && vv.patch?.sample?.startsWith("brass") ? "lip" : null;
+    const trillMode = isTrill && vv.patch?.pipe && (MECH.organTrill === "organist" || MECH.organTrill === "grow") ? "organ" : isTrill && MECH.brassTrill === "lip" && vv.patch?.sample?.startsWith("brass") ? "lip" : null;
+    // D1168: the trill made as the instrument makes it (chip/trill-shape.ts): the organ's two pipes gated by their keys, the brass's one tone moved by the lips.
+    const made = isTrill && vv.patch?.pipe && (MECH.organTrill === "keys" || MECH.organTrill === "keysGrow") ? "keys" : isTrill && (MECH.brassTrill === "lips" || MECH.brassTrill === "lipsGrow") && vv.patch?.sample?.startsWith("brass") ? "lips" : null;
+    const madeFrom = made ? { U: parts[0][2], L: parts[parts.length - 2][2] < n.midi ? parts[parts.length - 2][2] : null } : null;
     if (trillMode) {
       const perSec = trillMode === "organ" ? MECH.organTrillPerSecond : MECH.brassTrillPerSecond;
       const unit = (self.f.tpq * self.bpmAt(n.on)) / 60 / perSec;
@@ -225,7 +228,38 @@ export function step(self: ProtoGame): boolean {
     // D504: the continuo on the bass's note where the piece's script has it (an ornamented note: the bass alone).
     const ct = parts.length === 1 && !n.band ? (self.continuo?.at(n.on, n.voice) ?? null) : null;
     const sg = self.stage ? self.stage.at(n.on) : null;
-    for (const [q, [pon, pdur, pmidi]] of parts.entries()) {
+    if (made && madeFrom) {
+      const start = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge);
+      const end = self.timeAt(n.on + n.dur * sh.hold) + sh.nudge;
+      const grow = MECH.organTrill === "keysGrow" || MECH.brassTrill === "lipsGrow" ? { from: MECH.trillGrowFrom, over: MECH.trillGrowOver } : undefined;
+      const ev = trillPlan(start, end, madeFrom.U, n.midi, madeFrom.L, made === "keys" ? MECH.organTrillPerSecond : MECH.brassTrillPerSecond, { grow, jitter: MECH.trillJitter });
+      const held = ev[ev.length - 1];
+      const common: Play = { ...sv.play, ...(jn.tie ? { tie: jn.tie } : {}), ...(jn.final ? { final: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}), level: follow(sh, self.feel) * (sv.play.level ?? 1) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (jn.roomMul ?? 1) * gw.roomMul } : {}), ...(sg ? { stage: sg } : {}), ...(spare ? { spare } : {}) };
+      const tail = sh.over + ext;
+      if (made === "keys") {
+        // One pipe a pitch, held on its loop the whole trill (entered where it speaks steadily), opened at each key-down, shut at each key-up;
+        // both heard on the main note's side of the case. The main note's last key held to the note's end.
+        const side = ((n.midi % 12) + 12) % 12 % 2 === 0 ? -1 : 1;
+        for (const pitch of [...new Set(ev.map((e) => e.pitch))]) {
+          const mine = ev.filter((e) => e.pitch === pitch);
+          const on = mine[0].on;
+          const off = mine.includes(held) ? end + tail : mine[mine.length - 1].off + 0.05;
+          const gates = mine.map((e) => (e === held ? { on: e.on } : { on: e.on, off: e.off - 0.004 }));
+          const sd = ch.note(pitch, on, off - on, vv, { ...common, legato: true, retake: true, gates, gateTau: { a: 0.018, r: 0.01 }, pipeSide: side });
+          if (sd) {
+            self.band.push({ sd, until: off + 0.6, end: off });
+            if (mine.includes(held) && ext) self.bandT!.hold(hx, sd, n.on + n.dur * sh.hold, sh.over + sh.nudge);
+          }
+        }
+      } else {
+        // One tone, from the upper note, moved between the notes by the lips (a short glide, the level dipping a little through each).
+        const sd = ch.note(n.midi, start, end + tail - start, vv, { ...common, ...(jn.legato ? { legato: true, from: jn.from } : {}), ...bowIn, steps: ev.map((e) => ({ at: e.on, cents: (e.pitch - n.midi) * 100 })), dips: ev.slice(1).map((e) => e.on), stepGlide: 0.018, dipDb: 3 });
+        if (sd) {
+          self.band.push({ sd, until: end + tail + 0.6, end: end + tail });
+          if (ext) self.bandT!.hold(hx, sd, n.on + n.dur * sh.hold, sh.over + sh.nudge);
+        }
+      }
+    } else for (const [q, [pon, pdur, pmidi]] of parts.entries()) {
       const pat = orn ? Math.max(ch.ctx.currentTime, self.timeAt(pon) + sh.nudge) : at;
       const last = q === parts.length - 1;
       const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : trillMode === "organ" ? TRILL_KEY_OVERLAP : 0) : len;
