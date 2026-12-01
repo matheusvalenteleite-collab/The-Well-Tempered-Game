@@ -1,5 +1,7 @@
 # Batch 3, next step: the owner's reactions and what to do (handoff, 1 Dec 2026)
 
+> **DONE, kept for the record (1 Dec 2026).** Rounds two and three answered these comments (D1170, D1178); the owner picked, and SWITCHED-ON, GAME BOY and TOMITA were released to players (D1190, WTC 3.61). The voice analysis this file asks for moved to the instrument project (docs/INSTRUMENT-PROJECT.md: VOCAL SYNTH and SOLO VOICES), as did SID 64 and CLASSIC CHIP's sound. What is left of Batch 3 is in docs/BACKLOG.md, "Instrument gestures, by batches".
+
 Read this, then `CLAUDE.md`, `docs/BACKLOG.md` ("Instrument gestures, by batches"), `docs/design/GESTURES-MAP.md` and decision rows D1152, D1153, D1158, D1159.
 
 ## Where things stand
