@@ -76,3 +76,15 @@ Aria	21	R	0	?	prall	y
 Aria	24	R	0	?	prall (slurred to the next note)	y	fourth system, second bar; the sign sits over the first of a slurred pair
 Aria	28	R	0	?	prall	y	p. 95 first system, over the first eighth (the sign is small)
 Aria	40	R, L	0	final chord	fermata	y	end of the Aria, with the repeat sign
+# --- Sarabande (heading "Sarabande."; pp. 95-97, PDF 111-113), 3/4, no tempo word, no upbeat. First half bars 1-12 (repeat at the end of p. 95), second half 13 to about 38 (p. 96, p. 97's first two systems; fermata and repeat at the end of p. 97's second system). Four plain short trills only, all on the opening figure and its returns (the dotted eighth at beat 3 of bars 1, 13, 29, and one at bar 15). Zoomed: all four are plain wavy lines. Also on p. 96 a figured-bass "6" printed above the left hand of the second bar of the second half (bar 14): a continuo figure, not a sign to play. Bar numbers after 13 are approximate (counted by systems).
+Sarabande	1	R	2	C#5	prall	y	zoomed; dotted eighth at beat 3
+Sarabande	13	R	2	C#5	prall	y	opening figure returns after the repeat
+Sarabande	15	R	0.5	?	prall	y	over the first beamed group's second note (partly cut at the system's top in my crop)
+Sarabande	29	R	2	C#5	prall	y	the opening figure again, last system of p. 96
+Sarabande	38	R, L	0	final chord	fermata	y	end of the Sarabande (with the repeat sign, p. 97 second system)
+# --- Menuet (BG heads it "Menuet."; pp. 97-98, PDF 113-114), 3/4, no tempo word. First half 8 bars (p. 97 third system, repeat at its end). The signs here sit over a quarter note and show the note's stem crossing them (checked zoomed: stems, not strokes), so they are plain short trills. Second-half bar numbers are approximate (counted by systems of p. 97).
+Menuet	1	R	0	F#5	prall	y	zoomed
+Menuet	2	R	0	A5? (top of the chord)	prall	y	zoomed; over the half bar's first note
+Menuet	4	R	0	E5	prall (long, four humps, slurred)	y	zoomed; the wavy line is followed by a slur to the next note
+Menuet	5	R	0	F#5	prall	y	zoomed; the opening figure again
+Menuet	21	R	0	F#5	prall	y	p. 97 fifth system, last bar; zoomed (the same figure again)
