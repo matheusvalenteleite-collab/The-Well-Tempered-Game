@@ -68,7 +68,7 @@ const INJECT = process.env.READING ? (() => {
       if (INJECT) (await import('/src/touch/readings.ts')).READINGS[f.id] = [INJECT];
       // D1187: NO_READING=1 renders the piece with no reading (a before/after against the game's).
       if (NO_READING) (await import('/src/touch/readings.ts')).READINGS[f.id] = [];
-      const reading = playReading(f.id);
+      const reading = playReading(f.id, sound); // D1188: the sound decides a PERIOD RULES reading
       const Real = window.AudioContext; let ac = null;
       window.AudioContext = function () { ac = new OfflineAudioContext(2, Math.ceil(SR * dur), SR); return ac; };
       const ch = new chipM.Chip(); window.AudioContext = Real; ch.lag = 0;

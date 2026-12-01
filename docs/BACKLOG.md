@@ -3,6 +3,13 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## A modern articulation for PIANO and STRING CONSORT (the owner, 1 December 2026; not started)
+
+The owner: today's style, an improved version still to be worked out, not the period rules (D1187's period reading is withheld
+from both: D1188, `readings.ts` NOT_PERIOD, which also withholds it from ORCHESTRA & ORGAN, FLUTE & HARP, BACH BRASS and the
+WIND QUINTET trial). "Piano is a modern instrument and sounds better with today's style … but will not be identical to the
+period rules"; STRING CONSORT "to my ears is more like a modern string quartet". A listening page before any build.
+
 ## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
 
 The owner: "the piano in jazz quartet's special mechanics might involve blues-y and jazz-y things, like blues notes, licks."
