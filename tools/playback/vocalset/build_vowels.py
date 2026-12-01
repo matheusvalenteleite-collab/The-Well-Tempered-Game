@@ -381,27 +381,28 @@ for part, (pref, who, solo, lo, hi) in VPARTS.items():
             p, s, d = c
             straight = "/straight/" in p
             return abs(m - s["midi"]) * 0.7 + s["vib"] / 4 + s["wander"] / 10 - min(d, 2.5) * 0.5 - (0.5 if straight else 0)
-        near = [c for c in cands if abs(c[1]["midi"] - m) <= MAX_SHIFT]
-        if len(near) < 2:
-            near = [c for c in cands if abs(c[1]["midi"] - m) <= WIDE_SHIFT]
-        near.sort(key=cost)
-        steady = [c for c in near if c[1]["vib"] <= 15]
-        if len(steady) >= 2:
-            near = steady + [c for c in near if 15 < c[1]["vib"] <= 25]
-        chosen, pool = [], []
-        for p, s, d in near:
-            if len(chosen) == POOL:
+        for lim_s in (MAX_SHIFT, WIDE_SHIFT, 9):  # (a note short of takes within 4 semitones reaches 7, then 9)
+            near = [c for c in cands if abs(c[1]["midi"] - m) <= lim_s]
+            near.sort(key=cost)
+            steady = [c for c in near if c[1]["vib"] <= 15]
+            if len(steady) >= 2:
+                near = steady + [c for c in near if 15 < c[1]["vib"] <= 25]
+            chosen, pool = [], []
+            for p, s, d in near:
+                if len(chosen) == POOL:
+                    break
+                key = (p, s["t0"], m)
+                if key not in cache:
+                    y = wav(p)
+                    a = y[int((s["t0"] + 0.03) * SR): int((s["t1"] - 0.03) * SR)]
+                    a = steady_pitch(a, s["midi"])
+                    a = shift(a, m - s["midi"])
+                    cache[key] = norm(a) if sound(a, hz(m)) else None
+                if cache[key] is not None:
+                    chosen.append((p, s, d))
+                    pool.append(cache[key])
+            if len(pool) >= 2:
                 break
-            key = (p, s["t0"], m)
-            if key not in cache:
-                y = wav(p)
-                a = y[int((s["t0"] + 0.03) * SR): int((s["t1"] - 0.03) * SR)]
-                a = steady_pitch(a, s["midi"])
-                a = shift(a, m - s["midi"])
-                cache[key] = norm(a) if sound(a, hz(m)) else None
-            if cache[key] is not None:
-                chosen.append((p, s, d))
-                pool.append(cache[key])
         if len(pool) < 2:
             raise SystemExit(f"{folder} {name(m)}: only {len(pool)} usable takes")
         pool = matched(pool)
@@ -423,9 +424,16 @@ for part, (pref, who, solo, lo, hi) in VPARTS.items():
         if peak > 0.97:
             print(f"  WARNING {folder} {name(m)} peak {peak:.2f}", flush=True)
             out = out * (0.97 / peak)
+        dst = f"{OUT}/{folder}/{name(m)}.mp3"
+        for it in range(2):  # (the MP3 is measured as the game hears it, decoded: the second pass fixes the codec's own offset)
+            sf.write(f"{TMP}/n.wav", out, SR, subtype="PCM_16")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{TMP}/n.wav", "-ac", "1", "-b:a", "96k", "-metadata", "comment=build_vowels.py", dst], check=True)
+            if it == 0:
+                dec, _ = librosa.load(dst, sr=SR, mono=True)
+                out = out * 10 ** ((tgt - kdb(dec[int(0.2 * SR):int(3.1 * SR)])) / 20)
+                if np.abs(out).max() > 0.97:
+                    out = out * (0.97 / np.abs(out).max())
         wob, spread = wobble_db(out[int(0.2 * SR):int(3.1 * SR)])
-        sf.write(f"{TMP}/n.wav", out, SR, subtype="PCM_16")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{TMP}/n.wav", "-ac", "1", "-b:a", "96k", "-metadata", "comment=build_vowels.py", f"{OUT}/{folder}/{name(m)}.mp3"], check=True)
         shifts = [m - s["midi"] for p, s, d in chosen]
         rows.append(dict(note=name(m), takes=[f"{os.path.basename(p)[:-4]}@{s['t0']:.1f}s:{name(s['midi'])}" for p, s, d in chosen],
                          shifts=shifts, min_abs_shift=min(abs(x) for x in shifts), level_wobble_db=round(wob, 2), spread_db=round(spread, 2)))
