@@ -45,3 +45,25 @@ Allemande	30	R	1	?	prall	n	same system, second bar
 Allemande	39	R	3.5	C#5	prall	n	last system of p. 90, second bar, near the end
 # p. 91: no wavy sign; final fermata at the end of the page (right hand and left hand).
 Allemande	52	R, L	0	final chord	fermata	y	end of the Allemande (bar number approximate)
+# --- Courante (heading "Courante."; pp. 92-93, PDF 108-109), 40 bars: first half 1-16 (repeat sign in the fifth system of p. 92), second half 17-40, final fermata. An upbeat. The time signature's lower figure is blurred in the scan (3/4 or 3/2; the bars hold three quarter-note beats, so 3/4): to be checked against the note data. No tempo word. Bars counted by the print; positions in quarters from the bar start (three to the bar).
+Courante	1	R	2	B4	prall	y	zoomed; plain wavy line (the vertical line is the stem)
+Courante	4	R	0	C#5	prall	y	zoomed
+Courante	5	R	1	B4	mordent	y	zoomed: wavy line WITH a diagonal stroke, the only one on pp. 92-93
+Courante	6	R	2	G#5	prall	y	zoomed
+Courante	7	R	0	G#5	prall	y	zoomed
+Courante	8	R	1	?	prall	y	over the eighth group of beat 2
+Courante	8	R	2	F#5	prall	y	zoomed
+Courante	10	R	0.5	?	prall	y	over the group's first eighth, near the bar's start
+Courante	11	R	1	B4	prall	n	over the first note of the eighth group (fourth system)
+Courante	11	L	0	A3	prall	n	left hand, first group of the bar
+Courante	15	R	2	?	prall	y	over the eighth pair near the bar's end
+Courante	20	R	2	E5	prall	n	over the quarter at beat 2
+Courante	12	R	2	?	grace	n	small note (appoggiatura) at beat 3; there are more in bars 13, 14 and 17 (upbeat), same kind
+Courante	21	R	0	C#5	prall	y	p. 93 first system
+Courante	22	R	0	B4	prall	y	
+Courante	33	R	1	?	prall	y	p. 93 fourth system, last bar
+Courante	34	R	1	B3	prall	n	over the lower voice's eighth group (fifth system's first bar)
+Courante	35	R	1	E5	prall	y	over the first eighth group
+Courante	35	L	0	?	prall	y	left hand, 16th group at the start
+Courante	39	R	2.5	?	prall	y	over the eighth pair, last system's third bar
+Courante	40	R, L	0	final chord	fermata	y	end of the Courante (with a repeat sign)
