@@ -713,6 +713,14 @@ export const JAZZ_BASS_HARD_ABOVE = 1.6;
 export const JAZZ_BASS_SUSTAIN = { min: 0.5, at: 6, earliest: 0.15, xf: 0.12, dbPerS: 3 } as const;
 /** D1095: the hold on the double bass (D1103: on, the owner having heard it). */
 export const HELD_BASS = true;
+/**
+ * D1281 (a listening-page switch; "held" is today's, D1103): the plucked double bass's long note. "plain": the recording alone
+ * (no hold). "natural": the hold as a real pizzicato rings on: handed over later (10 dB under the pluck, not 6), falling 8 dB a
+ * second for its first second and 3 dB after, its tone darkening (a lowpass on the loop from 8 to 3 times the pitch, about a
+ * second): a long note still carries the harmony to its end, but fades and darkens as a plucked string does, not a steady hum.
+ */
+export const BASS_LAB: { mode: "held" | "plain" | "natural" } = { mode: "held" };
+export const NATURAL_BASS = { at: 10, fastDbPerS: 8, fastS: 1, dbPerS: 3, lpFrom: 8, lpTo: 3, lpMinHz: 250, lpTau: 0.45 } as const;
 /** D512: the consort's spiccato and pizzicato sets' gains (measured against the arco: DECISIONS D512). */
 export const CONSORT_STOP_GAIN = { violinSpicc: 3.5, violaSpicc: 2.47, celloSpicc: 2.93, violinPizz: 3.91, violaPizz: 1.75, celloPizz: 4.92 } as const;
 
@@ -1579,8 +1587,11 @@ export const loadOne = (ctx: BaseAudioContext, set: string, m: number) => void l
  * its start. `from`: where the loop begins in the recording (s after the onset); `gain`: its level against the
  * recording there (1: the same). Made once a recording, kept.
  */
-const sustainLoops = new WeakMap<AudioBuffer, { buffer: AudioBuffer; from: number } | null>();
+// Keyed by the buffer, then by the level the loop starts at (D1281: the "natural" hold starts lower).
+const sustainLoopsBy = new Map<number, WeakMap<AudioBuffer, { buffer: AudioBuffer; from: number } | null>>();
 export function sustainLoop(ctx: BaseAudioContext, rec: Loaded, midi: number, atDb: number, earliest: number): { buffer: AudioBuffer; from: number } | null {
+  let sustainLoops = sustainLoopsBy.get(atDb);
+  if (!sustainLoops) sustainLoopsBy.set(atDb, (sustainLoops = new WeakMap()));
   const had = sustainLoops.get(rec.buffer);
   if (had !== undefined) return had;
   const b = rec.buffer, sr = b.sampleRate, n = b.length, chs = b.numberOfChannels;

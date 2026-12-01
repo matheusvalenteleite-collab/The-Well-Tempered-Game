@@ -1,7 +1,7 @@
 /** A recorded instrument's note (sampledNote). Moved out of Chip (chip.ts) as functions of the engine (code audit, Phase 2, D1135): each body as before, `this` written `self`; the method a one-line call. */
 import type { Play, Voicing } from "./play-types.ts";
 import { bowEntry, CONSONANTS, type GiveWay, giveWayFall, type Patch } from "../sound.ts";
-import { BOW_LAYER_GAIN, chainOf, loaded, type Loaded, loadOne, nearestSample, noteInfo, rateFor, SAMPLED, type SampledInstrument, speakFrom, sustainLoop } from "../sampled.ts";
+import { BASS_LAB, BOW_LAYER_GAIN, chainOf, NATURAL_BASS, loaded, type Loaded, loadOne, nearestSample, noteInfo, rateFor, SAMPLED, type SampledInstrument, speakFrom, sustainLoop } from "../sampled.ts";
 import { MECH } from "../../bench/mechanics.ts";
 import { choroFluteOn, choroSkip, choroTongue, choroVib, speaksOn } from "../choro-flute.ts";
 import { windOf, windTongue, windVib } from "../wind-art.ts";
@@ -154,8 +154,9 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // tone (sampled.ts sustainLoop), falling slowly (SampledInstrument.sustain); a short note the recording alone.
   let sustained = false;
   const su = inst.sustain;
-  if (su && plucked && !p.lute && !p.choirs && (p.lead || end - t >= su.min)) {
-    const lp = sustainLoop(ctx, rec, near, su.at, su.earliest);
+  const nat = BASS_LAB.mode === "natural";
+  if (su && BASS_LAB.mode !== "plain" && plucked && !p.lute && !p.choirs && (p.lead || end - t >= su.min)) {
+    const lp = sustainLoop(ctx, rec, near, nat ? NATURAL_BASS.at : su.at, su.earliest);
     const rate = srcs[0].src.playbackRate.value;
     const c0 = lp ? t + lp.from / rate : Infinity;
     if (lp && c0 + su.xf < end) {
@@ -167,10 +168,23 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
       lg.gain.setValueAtTime(0, t);
       lg.gain.setValueAtTime(0, c0);
       lg.gain.linearRampToValueAtTime(1, c0 + su.xf);
-      lg.gain.exponentialRampToValueAtTime(10 ** ((-su.dbPerS * 60) / 20), c0 + su.xf + 60);
+      let out: AudioNode = lg;
+      if (nat) {
+        // D1281 "natural": faster at first, then the slow fall; the loop's tone darkening as a plucked string's does.
+        const N = NATURAL_BASS, t1 = c0 + su.xf + N.fastS, at1 = 10 ** ((-N.fastDbPerS * N.fastS) / 20);
+        lg.gain.exponentialRampToValueAtTime(at1, t1);
+        lg.gain.exponentialRampToValueAtTime(at1 * 10 ** ((-N.dbPerS * 60) / 20), t1 + 60);
+        const f0 = 440 * 2 ** ((midi - 69) / 12), lpf = bag.add(ctx.createBiquadFilter());
+        lpf.type = "lowpass";
+        lpf.Q.value = 0.5;
+        lpf.frequency.setValueAtTime(Math.max(N.lpMinHz, f0 * N.lpFrom), c0);
+        lpf.frequency.setTargetAtTime(Math.max(N.lpMinHz, f0 * N.lpTo), c0, N.lpTau);
+        out = lg.connect(lpf);
+      } else lg.gain.exponentialRampToValueAtTime(10 ** ((-su.dbPerS * 60) / 20), c0 + su.xf + 60);
       g0.gain.setValueAtTime(1, c0);
       g0.gain.linearRampToValueAtTime(0, c0 + su.xf);
-      ls.connect(lg).connect(mix);
+      ls.connect(lg);
+      out.connect(mix);
       ls.start(c0, 0);
       srcs.push({ src: ls, set, m: near, mult: 1 });
       sustained = true;
