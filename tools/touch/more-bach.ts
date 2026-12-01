@@ -2254,7 +2254,7 @@ const CU3_MANUALITER: Spec[] = [
   // BG Band 3, pp. 224-227, 229-231, 234-237: the clefs and lines of the first systems), the file's other octave copies left out.
   {
     id: "bwv684", collection: "cu3", number: 17, title: "Christ unser Herr zum Jordan kam, BWV 684", short: "CHRIST UNSER HERR ZUM JORDAN KAM · CANTO FERMO IN PEDALE",
-    bwv: "684", key: "c", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV684.mid", fromMidi: true, midiKeepOrder: true, midiTracks: [0, 3, 7, 9], midiPartial: 0,
+    bwv: "684", key: "c", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV684.mid", fromMidi: true, midiKeepOrder: true, midiSpell: ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"], midiTracks: [0, 3, 7, 9], midiPartial: 0,
     // The file plays the printed repeat (a dal segno at bar 7) out: bars 1-22, the first ending 23, bars 7-22 again (identical, checked), the second ending 40: read once, the second ending (D1078 (4)).
     midiCut: [[23, 39]],
     page: "https://commons.wikimedia.org/wiki/File:Organ-BWV684.mid", keepOrnaments: false,
@@ -2262,7 +2262,7 @@ const CU3_MANUALITER: Spec[] = [
   },
   {
     id: "bwv686", collection: "cu3", number: 19, title: "Aus tiefer Not schrei ich zu dir, BWV 686", short: "AUS TIEFER NOT SCHREI ICH ZU DIR · A 6, IN ORGANO PLENO CON PEDALE DOPPIO",
-    bwv: "686", key: "e", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV686.mid", fromMidi: true, midiKeepOrder: true, midiTracks: [0, 1, 2, 3, 4, 5], midiPartial: 0,
+    bwv: "686", key: "e", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV686.mid", fromMidi: true, midiKeepOrder: true, midiSpell: ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "Bb", "B"], midiTracks: [0, 1, 2, 3, 4, 5], midiPartial: 0,
     // The file plays the printed repeat out (bars 2-21, the first ending 22, bars 2-21 again, the second ending 43): read once, the second ending (D1078 (4)); the second pass is the one cut to (the first has bar 17's tied F5 struck twice, the print ties it).
     midiCut: [[2, 22]],
     page: "https://commons.wikimedia.org/wiki/File:Organ-BWV686.mid", keepOrnaments: false,
@@ -2271,6 +2271,15 @@ const CU3_MANUALITER: Spec[] = [
   {
     id: "bwv688", collection: "cu3", number: 21, title: "Jesus Christus unser Heiland, BWV 688", short: "JESUS CHRISTUS UNSER HEILAND · CANTO FERMO IN PEDALE",
     bwv: "688", key: "d", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV688.mid", fromMidi: true, midiKeepOrder: true, midiTracks: [1, 4, 7], midiShift: { 0: 1 }, midiPartial: 0,
+    // The last bar: the print ends on a chord of crotchets (D4 F♯4 A4 D5 above, D2 below), then two crotchet rests; the file rolls the chord as three
+    // thirty-seconds and holds the top note for three quarters.
+    fixes: [
+      { voice: 0, bar: 118, at: "0", until: "1/4", remove: true },
+      { voice: 0, bar: 118, at: "0", add: "D5", dur: "1/4" }, { voice: 0, bar: 118, at: "0", add: "A4", dur: "1/4", chord: true },
+      { voice: 0, bar: 118, at: "0", add: "F#4", dur: "1/4", chord: true }, { voice: 0, bar: 118, at: "0", add: "D4", dur: "1/4", chord: true },
+      { voice: 1, bar: 118, at: "0", from: "D2", length: "1/4" },
+    ],
+    endAtLastNote: true,
     page: "https://commons.wikimedia.org/wiki/File:Organ-BWV688.mid", keepOrnaments: false,
     voiceNames: ["Upper voice", "Lower voice", "Pedal (hymn)"], playable: [0, 1], defaultVoice: 0, entries: false, credit: CU3_COMMONS(688),
   },
