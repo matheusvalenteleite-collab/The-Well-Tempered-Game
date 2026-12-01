@@ -16,9 +16,10 @@ movements, signs only); second run 1 December 2026 (the rest of Partita 2, and i
 | (d) spot checks where two sources agree | Partitas 1 and 5 (15 movements): about 3 movements |
 
 **Done so far: Partita 2 whole** (6 movements, 14 printed pages, 379 bars; every sign and every disagreement bar
-except three, below). **Remaining:** about 200 pages: Partita 6 (pp. 116 on) next, then Partitas 1, 3, 4, 5, the
-French Suites, the English Suites. At this run's pace (one partita with its disagreement bars per run) that is
-about 15 more runs.
+except three, below) **and Partita 6's Allemanda** (2 pages, 20 bars). **Remaining:** about 200 pages: the rest of
+Partita 6 (Toccata pp. 116-121, then Corrente, Air, Sarabande, Tempo di Gavotta, Gigue, pp. 124 on), then Partitas
+1, 3, 4, 5, the French Suites, the English Suites. At this run's pace (one partita with its disagreement bars per
+run) that is about 15 more runs.
 
 ## Summary (plain English)
 
@@ -34,7 +35,11 @@ about 15 more runs.
     again); Allemande 6, Courante 24, Courante 9 (unsure) (the print ties where verits99 strikes again).
   - **Ornaments verits99 writes out that the print does not have** (to be played plain, never add notes): Allemande
     10 and 26, Courante 2 and probably 16, Rondeau 33 and 88; and a small note in Rondeau 83 that belongs in bar 85.
-- **Signs, all six movements:** Sarabande one short trill (bar 4); Rondeau one (bar 1 only; the refrain's later
+- **Partita 6's Allemanda** (files in `data/sources/bach-830/signs/print/`): 19 sign rows (six arpeggios, six short
+  trills, two mordents, an appoggiatura, a fermata; markpearse has none of the arpeggios); verits99 wrong in 6 of the
+  14 disagreement bars (bars 2, 5, 10, 12, 15, 19: an accidental each time, markpearse right), an extra note in bar
+  10, ornaments written out the print lacks in bars 4 and 17, a small note the print lacks in bar 2.
+- **Signs, Partita 2's six movements:** Sarabande one short trill (bar 4); Rondeau one (bar 1 only; the refrain's later
   entries are plain) and an appoggiatura in bar 85; Capriccio one mordent (bar 47); fermatas at every end.
 - **Tempo words and metre:** Partita 2: only the Sinfonia's (first run). Sarabande 3/4, Rondeau 3/8 (BG heads it
   "Rondeau."), Capriccio 2/4: no words, no changes. Partita 6 Toccata: no word, ¢ throughout (first run).
@@ -130,7 +135,16 @@ every case. A verits99 pattern worth knowing for the other suites: it often repe
 (Sinfonia 52, Courante 5), drops an accidental that holds through the bar (Sinfonia 41, 52, Sarabande 19), and
 misreads a staff when the clef changes (Sinfonia 59).
 
+## Partita 6 (BWV 830): BG 3 pp. 116-136, PDF = page + 16
+
+Allemanda (pp. 122-123): signs in `read.tsv`, disagreement bars in `notes.tsv`. BG heads it "Allemande". Common time,
+no tempo word. The Toccata (pp. 116-121) is the next movement to read; its last page was looked at only for the
+ending (fermata on the final chord).
+
 ## Unsure list (not guessed)
+
+Partita 6:
+- Allemanda 13: the rhythm of beat 3's small group of notes (E5 D5 G#5 A5).
 
 Second run:
 - Sinfonia 29: the inner voice's Bb4 at 1.625 or 1.75 (a rhythm detail).
