@@ -490,13 +490,14 @@ export function BenchApp() {
   // D373: a tutorial step's own marks (its reading, placed on the passage's notes).
   // D385: on the piano BUSONI's whole-piece reading is the default where it exists (readings.ts bestReading).
   // D393: only BUSONI's, on every instrument, unless Settings' BUSONI'S MARKINGS is off.
+  // D1187: a prelude too where it has a reading (WTC II/1's PERIOD RULES); playReading is null for every other prelude.
   const [busoni, setBusoni] = useState(busoniOn);
   // D462: the fugue's world behind the box (stage-bg.ts): FULL, QUIET or OFF.
   const [stageBg, setStageBg] = useState(stageBgMode);
   // D970: the canons' rolling ribbon, MORPH (the default) or OFF.
   const [canons, setCanons] = useState(canonsMode);
   const [sfx, setSfx] = useState(sfxOn);
-  const reading = run?.tut?.reading ? run.tut.reading : run?.reading ? (run.reading === "busoni" && !busoni ? null : (readingsOf(run.piece).find((x) => x.id === run.reading) ?? null)) : APP.lite && !run && f.kind === "fugue" ? (busoni ? playReading(f.id) : null) : null;
+  const reading = run?.tut?.reading ? run.tut.reading : run?.reading ? (run.reading === "busoni" && !busoni ? null : (readingsOf(run.piece).find((x) => x.id === run.reading) ?? null)) : APP.lite && !run ? (busoni ? playReading(f.id, soundNow) : null) : null;
   // D327: the tuning in force: the sound's own (INSTRUMENT DEFAULT) or the one chosen; the samples retuned by tuning.ts hz() (sampled.ts rateFor).
   // D379: a tutorial step's own temperament (the fugue track's comparison), at the baroque A.
   const tuning = run?.tuning ? { id: run.tuning, a: 415 } : resolveTuning(tuningPref, soundNow, f.id);

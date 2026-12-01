@@ -33,7 +33,10 @@ test("D393, D394: BUSONI on by default for all 48 fugues on every instrument; th
   for (const f of bare) assert.equal(playReading(f.id), null, `${f.id}: no reading`);
   // The play page takes the reading by playReading, not by the sound (every instrument alike).
   const app = src("src/bench/BenchApp.tsx");
-  assert.match(app, /f\.kind === "fugue" \? \(busoni \? playReading\(f\.id\) : null\) : null;/);
+  // D1187: not only a fugue: a prelude with a reading (II/1's PERIOD RULES) too. D1188: the sound passed (it withholds
+  // only a PERIOD RULES reading, on PIANO and STRING CONSORT: BUSONI stays on every instrument, checked below).
+  assert.match(app, /APP\.lite && !run \? \(busoni \? playReading\(f\.id, soundNow\) : null\) : null;/);
+  for (const snd of ["pianoSampled", "stringConsort", "harpsichordSampled", "chip"]) for (const id of ALL) assert.equal(playReading(id, snd)?.id, "busoni", `${id} on ${snd}`);
   setBusoniOn(false);
   assert.equal(busoniOn(), false);
   assert.equal(store.get("tb-busoni-v1"), "off", "persisted");

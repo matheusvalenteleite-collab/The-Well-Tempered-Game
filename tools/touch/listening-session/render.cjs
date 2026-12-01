@@ -4,7 +4,10 @@ const { SRC } = require('/home/user/The-Well-Tempered-Game/tools/touch/render-ch
 const PORT = process.env.PORT || '5300', SR = 32000, MAXS = +(process.env.MAXS || 70);
 const [outDir, ...only] = process.argv.slice(2);
 const list = JSON.parse(fs.readFileSync(process.env.LIST || (__dirname + '/pieces-A.json'), 'utf8'));
-const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '';
+const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '', NO_READING = !!process.env.NO_READING;
+// D1189: FROM_BAR / TO_BAR render a passage (bars inclusive; else bar 1 to MAXS); ARTIC=subject,metre,words gives the piece the band's
+// articulation by the music (src/touch/music-articulation.ts, D1173; words: D1189) on this render's sound only (the game untouched).
+const PAD = process.env.PAD || 0, FROM_BAR = +(process.env.FROM_BAR || 0), TO_BAR = +(process.env.TO_BAR || 0), ARTIC = process.env.ARTIC ? Object.fromEntries(process.env.ARTIC.split(',').map((k) => [k, true])) : null;
 // D1166: READING=<wtc-reading/2 file> plays the piece by that reading (injected for this render only; the game is untouched).
 const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
 const INJECT = process.env.READING ? (() => {
@@ -31,7 +34,7 @@ const INJECT = process.env.READING ? (() => {
     await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT]) => {
+    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD]) => {
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras(); await fm.loadPiece(id);
@@ -61,12 +64,16 @@ const INJECT = process.env.READING ? (() => {
       // last bar ending within MAXS seconds (at least one bar), else the whole piece
       let toBar = 1; const nb = f.bars?.length ?? 9999;
       for (let b = 1; b < nb; b++) { const e = fm.barStart(f, b + 1); if (e === undefined || Number.isNaN(e)) break; if (tsec(e) > MAXS) break; toBar = b; if (e >= f.length) break; }
+      if (TO_BAR) toBar = TO_BAR;
       const until = Math.min(f.length, fm.barStart(f, toBar + 1) ?? f.length);
-      const from = 0;
-      const secs = tsec(until);
-      const dur = secs + 6;
+      const from = FROM_BAR > 1 ? fm.barStart(f, FROM_BAR) : 0;
+      if (ARTIC) (await import('/src/touch/music-articulation.ts')).MUSIC_ARTICULATION[f.id] = { subject: !!ARTIC.subject, metre: !!ARTIC.metre, words: !!ARTIC.words, sounds: [sound] };
+      const secs = tsec(until - from);
+      const dur = secs + 6 + +(PAD || 0); // D1189: PAD=<s> where a tempo map runs slower than the piece's tempo
       if (INJECT) (await import('/src/touch/readings.ts')).READINGS[f.id] = [INJECT];
-      const reading = playReading(f.id);
+      // D1187: NO_READING=1 renders the piece with no reading (a before/after against the game's).
+      if (NO_READING) (await import('/src/touch/readings.ts')).READINGS[f.id] = [];
+      const reading = playReading(f.id, sound); // D1188: the sound decides a PERIOD RULES reading
       const Real = window.AudioContext; let ac = null;
       window.AudioContext = function () { ac = new OfflineAudioContext(2, Math.ceil(SR * dur), SR); return ac; };
       const ch = new chipM.Chip(); window.AudioContext = Real; ch.lag = 0;
@@ -88,8 +95,8 @@ const INJECT = process.env.READING ? (() => {
       const u8 = new Uint8Array(st.buffer); let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
-      return { reading: reading ? reading.work : null, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
-    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT]).catch((e) => ({ error: String(e) }));
+      return { reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${id}${SUF}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
     fs.writeFileSync(`${outDir}/${id}${SUF}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));

@@ -152,7 +152,7 @@ a switch that is off by default. Workers report findings and clips, never progre
 | item | workstream | status |
 |---|---|---|
 | Mass in B minor: articulation and performance (HIGH PRIORITY, the owner; docs/BACKLOG.md) | 1 | research, a reading per movement, A/B pages; not started (its big choruses now default to SWITCHED-ON, CLASSIC CHIP or SID 64 by movement, D1192) |
-| CHORINHO II/1 prelude articulation | 1 | round 1 page https://claude.ai/artifact/BWu1hTEt5EjL5JvhtNxRP8 (D1166); round 2: A/B/C re-rendered with D1177's flute and D1185's balance (bars 1-14, phone mix). The flute's slur-or-tongue stays its own by-the-piece pattern under any reading (step.ts: a reading's slurs do not reach CHORINHO's flute); a reading changes which of its notes are joined, their length and weight: of 127 flute notes, detached/slurred/tongued-in-legato A 51/29/47, B 4/53/70 (Busoni's "legato" joins nearly all; notes +1.9 dB), C 65/29/33 (its pair slurs' short last notes and portato eighths detach 14 more; eighths 0.23 s against 0.28; notes -0.8 dB); page https://claude.ai/artifact/TsS7tff92NQajUxDq3ciJo |
+| CHORINHO II/1 prelude articulation | 1 | round 1 page https://claude.ai/artifact/BWu1hTEt5EjL5JvhtNxRP8 (D1166); round 2: A/B/C re-rendered with D1177's flute and D1185's balance (bars 1-14, phone mix). The flute's slur-or-tongue stays its own by-the-piece pattern under any reading (step.ts: a reading's slurs do not reach CHORINHO's flute); a reading changes which of its notes are joined, their length and weight: of 127 flute notes, detached/slurred/tongued-in-legato A 51/29/47, B 4/53/70 (Busoni's "legato" joins nearly all; notes +1.9 dB), C 65/29/33 (its pair slurs' short last notes and portato eighths detach 14 more; eighths 0.23 s against 0.28; notes -0.8 dB); page https://claude.ai/artifact/TsS7tff92NQajUxDq3ciJo; **the owner approved C (D1186): built as the game's reading, PERIOD RULES (D1187, docs/wtc/readings/period/), the piece's default while Settings' markings switch is on; checked on the harpsichord, PIANO and STRING CONSORT (no note lost; −0.3/−1.0/−0.6 LU); before/after clips waiting for the owner's ear before it ships**; **by the sound since D1188 (the owner, 1 Dec: not on PIANO and STRING CONSORT, modern instruments in today's style): withheld also on ORCHESTRA & ORGAN, FLUTE & HARP, BACH BRASS and the WIND QUINTET trial (modern concert instruments); taken on the harpsichord, the organ, the period bands (BAROQUE BAND, ZELENKA TRIO, TRAVERSO), SOLO VOICES, CHORINHO and the other popular bands, the consoles and the synthesizers (`readings.ts` NOT_PERIOD); a modern articulation for PIANO and STRING CONSORT in BACKLOG** |
 | CHORINHO pandeiro | 2 | the owner chose B (D1176's MeanRaccoon pandeiro with its jingles), then: too high in the mix, and no tamborim, agogô or ganzá heard. D1181 ("pandeiro" choice, still off for players): the pandeiro 4 dB and the surdo 5 dB down (the whole percussion 3 dB under B, -16.7 LU under the band), the tamborim, agogô and ganzá from the first bar, light (they had played only in fills, or never in a prelude; the ganzá 34 dB under the pandeiro). Clips A/B/P and each part alone; page https://claude.ai/artifact/DFRBUS99TPoxyABpEzbv4v. **Approved** ("new balance is great") and made the game's (D1183; PANDEIRO 2 withdrawn). The tamborim to be bettered (the owner: "look for a better recording"): D1184, a real tamborim (MeanRaccoon's, Freesound 844752, CC0) behind `MECH.choroTamborim` (OLD by default), its level matched; clips old/new waiting for the owner's ear (scratchpad tamborim-clips) |
 | CHORINHO on the Canon perpetuus (BWV 1079/9) | note | the owner: "sounded really cool with those chorinho instruments" |
 | CHORINHO flute: "puffed" blows (wtc2p01's near-solo opening); choro flute playing (Carrilho) | 1/3 | done (D1177, on dev): played by the piece (fast slur two/tongue two and drier, moderate slur three/tongue one, slow more legato; vibrato on long notes by the style); the game's default, OFF in the developer view; confirmation clips; next: the other winds the same way (later job); APPROVED by the owner (1 Dec: "Ship flutes! I loved all new versions"); to be released with the next batch of approved work (the owner chose to wait) |
@@ -181,6 +181,45 @@ a switch that is off by default. Workers report findings and clips, never progre
 | TOMITA: echo by gameplay; balance; the bass | 3/4 | the echo by gameplay taken by the Batch 3 gestures session (D1170: the push sets the echo's presence, behind MECH.synth); balance and bass: study |
 | VOCAL SYNTH and SOLO VOICES (II/10 on SOLO VOICES) | 4 | study (big); waits until after the CHORINHO, PSYCH and fault rounds (the owner) |
 | every other instrument | | the owner's input awaited |
+
+## Handoff to the Baroque ensemble session (1 Dec 2026)
+
+The coordinator split off one project for a dedicated session (decision numbers D1270-D1279): **(a) ORCHESTRA & ORGAN rebuilt toward
+historically informed performance, (b) the VOCAL SYNTH / SOLO VOICES study (singers that sound like singers), (c) the Mass in B minor's
+articulation**. The owner's words: docs/BACKLOG.md's TOP PRIORITY item ("a canonic baroque instrument able to play through all of these
+pieces in a style close to historically accurate performance … integrate the voices/singing … to clearly mark the difference between
+orchestra and singers"). This session keeps everything else in the tracker.
+
+**The Mass's articulation, done so far**
+- Study and plan: `docs/research/MASS-B-MINOR-ARTICULATION.md` (sources: the 1733 Dresden parts, D-Dl Mus.2405-D-21, public domain,
+  https://digital.slub-dresden.de/id278110185; the autograph P 180 not seen, Bach Digital was down; editions: Smend NBA II/1 1954, Rifkin
+  Breitkopf 2006, Wolf Bärenreiter 2010, Leisinger Carus: a private check only, D366; per-movement plan; order after Kyrie I: Et in terra
+  pax, Qui sedes, the trumpet choruses).
+- The owner's rulings (1 Dec): Bach's p/f played as modest terraced loudness (as Busoni's levels in the fugues); the Domine Deus keeps
+  the later score's even notes (no Lombard rhythm).
+- **Kyrie I prototype (D1189)**: page https://claude.ai/artifact/59xjhHfqwQkxmuEbwxLA2M (bars 1-12 and 28-40: A today on SWITCHED-ON,
+  B the print's marks, C B + the words rule + D1169's SM on unmarked instrument notes, D C on ORCHESTRA & ORGAN, with A on ORCHESTRA &
+  ORGAN as reference; the owner's pick pending, via the coordinator).
+  - The print's marks: `docs/wtc/readings/mass/bwv232-01-print.json` (618 slurs and 6 p/f kept where kuwitt's CC0 encoding of the 1856
+    BGA and CCARH's MuseData agree; CCARH is rights-reserved, a check only; Dresden violin I bars 1-13 checked by eye: every printed slur
+    there), built by `tools/touch/listening-session/mass-kyrie1-print.py`; `docs/wtc/readings/mass/README.md`.
+  - The words rule: `docs/wtc/readings/mass/bwv232-01-words.json` (the print + 369 melismas joined) and `src/touch/music-articulation.ts`'s
+    `words` option (a new syllable a fresh start, a stressed syllable held a little longer, never louder; a rough Latin stress rule). The
+    game has the full Latin underlay for the Mass's sung lines.
+  - Renders: `tools/touch/listening-session/render.cjs` (READING=, NO_READING=1, FROM_BAR, TO_BAR, PAD, ARTIC); the clips were in this
+    session's scratchpad (ephemeral): the page holds them.
+  - Nothing is loaded by the game yet: the readings sit outside the editions tools/touch/readings.ts reads.
+- Related: the Mass's big choruses default to SWITCHED-ON, CLASSIC CHIP or SID 64 by movement (D1192); the Mass's voice colours (BACKLOG);
+  the period reading's sound gate (D1188, `readings.ts` NOT_PERIOD: ORCHESTRA & ORGAN is among the modern sounds that do not take the
+  period rules; revisit when it becomes a HIP ensemble).
+
+**ORCHESTRA & ORGAN and the singers: what is known**
+- The owner: ORCHESTRA & ORGAN "very low quality", "not in love with the instrument as a whole", but impressed by the clarity of I/8's
+  middle voices (this file, "Per instrument"); VOCAL SYNTH and SOLO VOICES: "some voices sometimes human … many more often sound like
+  artificial instruments"; II/10 on SOLO VOICES "a machine that is broken": quick runs artificial, no vowels.
+- The winds' joined-note fault (a string's bow change at every join) was fixed for every sampled wind (D1182, default D1183): check the
+  orchestra's winds benefit; ZELENKA TRIO and BAROQUE BAND are the period-instrument references in the game.
+- A plan study was started here and stopped unfinished at the split: nothing from it was committed.
 
 ## Where things stand (1 Dec 2026)
 

@@ -19,6 +19,18 @@ was 5 dB out on single notes); the other pushes' trims are tables by side and cl
 computer (a dark filter is quieter on a phone, louder on a computer). The sway no longer does what it did on these four sounds while
 the switch is on (the wah, D311's messa and the vibrato's depth by distance are replaced by the three gestures).
 
+**Standing principle for every batch (D1240, the owner, 1 Dec 2026, on PSYCH's wah: "shaking horizontally is the hardest mechanic
+to do, among the horizontal and vertical ones. so it's gotta have a more noticeable effect"): THE SHAKE GIVES THE MOST NOTICEABLE
+EFFECT OF THE THREE GESTURES on every instrument.** It responds fast (a modest shake is the whole effect, not a full one), its
+motion is in the hand's own rhythm, and it is measured against the flick and the push on the phone model (the timbre's swing at the
+shake's rate, tools/touch/gesture/; PSYCH's wah: a brightness swing of 12-19 dB at the shake's rate against the fuzz's 9 dB change
+and the bare vibrato's 4-6). Its loudness still within D508 (measured level with the still note).
+
+**Reusable idea (D1240, approved by the owner on PSYCH's page: "i really like it ... can be redeployed for some other
+instruments"): the HOLD GROWS AN ECHO** (a tape echo regenerating from the attack, its return opened by the hold: taps stay dry,
+long notes bloom and ring after the lift; psych-fx.ts ECHO). Where it suits an instrument that lacks a gesture, proposed batch by
+batch; classical instruments only where their players' rooms could (D1108).
+
 ## In one paragraph
 
 Every sound already answers the thumb: where it lands sets a colour (D311, D511), a held sideways move shapes the held
