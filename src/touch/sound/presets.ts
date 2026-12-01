@@ -155,7 +155,7 @@ export const KEYS_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3 };
 
 /** D1136: the Orgelbüchlein's line-ups on PIPE ORGAN (soprano, alto, tenor, pedal; the pans as the organ's own four). */
 const OB_PRINCIPALS = [["orgPrincipal", 0.05], ["orgPrincipal", -0.02], ["orgPrincipal", 0.02], ["orgPedal", 0]] as const;
-/** D1158: Clavier-Übung III's manualiter settings of four lines, registration B: the flutes on every line, the bass at the level the phone measurement sets (D645). */
+/** D1160: Clavier-Übung III's manualiter settings of four lines, registration B: the flutes on every line, the bass at the level the phone measurement sets (D645). */
 const CU3_FLUTES_4_B = (bass: number) => [["orgFlute", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgFlute", -0.05, bass]] as const;
 const OB_FLUTES = [["orgFlute", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
 const OB_REED_SOLO = [["orgTrompete", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
@@ -328,9 +328,9 @@ export const PRESETS: Preset[] = [
       bwv676: { 3: [["orgFlute", 0.06], ["orgPrincipal", -0.06], ["orgPedalSoft", 0]] },
       // D1149: B chosen for both (the owner: "choose best"); 677's bass +1 dB (5.8 LU under the loudest line, D645's 6: a margin).
       bwv677: { 3: [["orgFlute", 0.05], ["orgFlute", -0.03], ["orgFlute", 0, 1.12]] },
-      // D1158: the ten manualiter settings (no pedal) in registration B, as 677's: one colour, the flutes, on every moving line (the bass on the manual's flute too);
+      // D1160: the ten manualiter settings (no pedal) in registration B, as 677's: one colour, the flutes, on every moving line (the bass on the manual's flute too);
       // where a hymn is in one voice (675 the alto, 683 and 687 the soprano: the band's, never the player's) it takes the Principal 8′, as organists put a
-      // cantus on a manual of its own (676's two colours, D1143). The bass levels are the phone measurement's (D645, D1158).
+      // cantus on a manual of its own (676's two colours, D1143). The bass levels are the phone measurement's (D645, D1160).
       bwv672: { 4: CU3_FLUTES_4_B(1.46) },
       bwv673: { 4: CU3_FLUTES_4_B(1.46) },
       bwv674: { 4: CU3_FLUTES_4_B(1.55) },

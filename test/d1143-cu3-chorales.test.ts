@@ -45,7 +45,7 @@ test("D1143: 676 and 677 in CLAVIER-ÜBUNG III after the St Anne fugue, in the 1
     assert.equal(PIECE_SOUND[id], "chamberOrgan");
   }
   assert.equal(pieceWord(fugueById("bwv552-2")), "FUGA");
-  assert.equal(MORE_BACH.filter((x) => x.collection === "cu3").length, 14); // D1144: and the prelude; D1158: and the ten manualiter settings
+  assert.equal(MORE_BACH.filter((x) => x.collection === "cu3").length, 14); // D1144: and the prelude; D1160: and the ten manualiter settings
   assert.equal(pieceWord(fugueById("bwv552-1")), "PRAELUDIUM");
 });
 

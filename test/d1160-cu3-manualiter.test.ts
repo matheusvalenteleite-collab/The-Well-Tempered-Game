@@ -1,5 +1,5 @@
 /**
- * D1158: Clavier-Übung III's ten manualiter settings (BWV 672, 673, 674, 675, 679, 681, 683, 685, 687, 689) in MORE BACH › ORGAN › CLAVIER-ÜBUNG III, in the
+ * D1160: Clavier-Übung III's ten manualiter settings (BWV 672, 673, 674, 675, 679, 681, 683, 685, 687, 689) in MORE BACH › ORGAN › CLAVIER-ÜBUNG III, in the
  * 1739 book's order, from Urs Metzger's Mutopia LilyPond (Peters 8660-8662; 687 Wolfram's Bach-Album) and, for 685 and 689, the Wikimedia Commons organ MIDI read
  * against the Bach-Gesellschaft print (data/sources/clavier-uebung-3/CU3-MANUALITER-FIXES.md). Registration B on PIPE ORGAN, the bass at the phone gap.
  */
@@ -32,7 +32,7 @@ const has = (id: string, v: number, n: number, quarters: number, pitch: string) 
 };
 const signs = (id: string) => (fugueById(id).ornaments ?? []).map(([v, on, s, , g]) => `${v}@${on / fugueById(id).tpq}${s ? " " + s : ""}${g ? " " + g.join("") : ""}`);
 
-test("D1158: the cu3 folder holds the prelude, the settings in the 1739 book's order and the fugue; CHORAL on every card; PIPE ORGAN", () => {
+test("D1160: the cu3 folder holds the prelude, the settings in the 1739 book's order and the fugue; CHORAL on every card; PIPE ORGAN", () => {
   const sec = MORE_SECTIONS.find((s) => s.id === "cu3")!;
   assert.deepEqual(sec.ids, ["bwv552-1", "bwv672", "bwv673", "bwv674", "bwv675", "bwv676", "bwv677", "bwv679", "bwv681", "bwv683", "bwv685", "bwv687", "bwv689", "bwv552-2"]);
   assert.deepEqual(IDS.map((id) => fugueById(id).number), [5, 6, 7, 8, 12, 14, 16, 18, 20, 22]); // by place in the book (676 = 9, 677 = 10, the fugue 27)
@@ -49,7 +49,7 @@ test("D1158: the cu3 folder holds the prelude, the settings in the 1739 book's o
   assert.equal(MORE_BACH.filter((x) => x.collection === "cu3").length, 14);
 });
 
-test("D1158: shapes: voices, bars, metre and the lines the player may take (a hymn in one voice is the band's)", () => {
+test("D1160: shapes: voices, bars, metre and the lines the player may take (a hymn in one voice is the band's)", () => {
   const shape: Record<string, [meter: string, voices: number[], bars: number, playable: number[] | undefined, def: number]> = {
     bwv672: ["3/4", [79, 102, 106, 81], 32, undefined, 0],
     bwv673: ["6/8", [142, 130, 112, 89], 30, undefined, 0],
@@ -75,7 +75,7 @@ test("D1158: shapes: voices, bars, metre and the lines the player may take (a hy
   assert.deepEqual(fugueById("bwv687").voiceNames, ["Soprano (hymn)", "Alto", "Tenor", "Bass"]);
 });
 
-test("D1158: credits: Mutopia's typesetter and edition with the licence; Commons for 685 and 689", () => {
+test("D1160: credits: Mutopia's typesetter and edition with the licence; Commons for 685 and 689", () => {
   assert.equal(fugueById("bwv672").credit, "MUTOPIA PROJECT NO. 1279 · TYPESET BY URS METZGER FROM EDITION PETERS 8662 · CC BY-SA 3.0");
   assert.equal(fugueById("bwv675").credit, "MUTOPIA PROJECT NO. 1326 · TYPESET BY URS METZGER FROM EDITION PETERS 8661 · CC BY-SA 3.0");
   assert.equal(fugueById("bwv683").credit, "MUTOPIA PROJECT NO. 1626 · TYPESET BY URS METZGER FROM EDITION PETERS 8660 · CC BY-SA 4.0");
@@ -84,7 +84,7 @@ test("D1158: credits: Mutopia's typesetter and edition with the licence; Commons
   assert.equal(fugueById("bwv689").source, "https://commons.wikimedia.org/wiki/File:Organ-BWV689.mid");
 });
 
-test("D1158: 675 and 687 once through, the second ending (the first ending's figure is not played; the repeat is the player's choice, not live)", () => {
+test("D1160: 675 and 687 once through, the second ending (the first ending's figure is not played; the repeat is the player's choice, not live)", () => {
   // 675: the second ending "a8 f" (A3, F3 in the soprano) then rests; the first ending's upbeat figure (bars of f' g a4. ...) is not there.
   assert.deepEqual(bar("bwv675", 0, 19), ["A3@0:0.5", "F3@0.5:0.5"]);
   assert.equal(fugueById("bwv675").repeats, undefined);
@@ -93,7 +93,7 @@ test("D1158: 675 and 687 once through, the second ending (the first ending's fig
   assert.ok(has("bwv687", 1, 29, 0, "Bb3") && has("bwv687", 1, 29, 0.5, "F#4") && has("bwv687", 1, 29, 1, "D4") && has("bwv687", 1, 29, 1.5, "G4"));
 });
 
-test("D1158: 685's six short trills are the print's minims with the sign W (the MIDI's sixteen written-out notes folded back), the appoggiatura a sign, the last bass note A2", () => {
+test("D1160: 685's six short trills are the print's minims with the sign W (the MIDI's sixteen written-out notes folded back), the appoggiatura a sign, the last bass note A2", () => {
   assert.deepEqual(signs("bwv685"), ["0@2 W", "0@8 W", "2@14 W", "2@20 W", "0@34 QG5", "2@62 W", "1@71 W"]); // quarters from the start: bars 1, 3, 5, 7, 12 (the grace), 21, 24
   const f = fugueById("bwv685");
   assert.equal(f.ornaments!.filter(([, , s]) => s === "W").length, 6);
@@ -106,7 +106,7 @@ test("D1158: 685's six short trills are the print's minims with the sign W (the 
   for (const v of fugueById("bwv685").voices) assert.ok(!v.some((x, i) => i > 3 && x[1] <= fugueById("bwv685").tpq / 8 && v[i - 1][1] <= fugueById("bwv685").tpq / 8 && v[i - 2][1] <= fugueById("bwv685").tpq / 8 && v[i - 3][1] <= fugueById("bwv685").tpq / 8), "no run of written-out thirty-seconds left");
 });
 
-test("D1158: 689 as the print has its bar 15 and its last bar (a chord of crotchets, then rests)", () => {
+test("D1160: 689 as the print has its bar 15 and its last bar (a chord of crotchets, then rests)", () => {
   assert.deepEqual(bar("bwv689", 3, 15), ["C3@1:1", "F3@2:0.5", "G3@2.5:0.5", "Ab3@3:0.5", "G3@3.5:0.5"]);
   const f = fugueById("bwv689");
   assert.equal(f.key, "f");
@@ -115,7 +115,7 @@ test("D1158: 689 as the print has its bar 15 and its last bar (a chord of crotch
   assert.deepEqual(f.bandVoices!.map((b) => [b.of, b.notes.length]), [[0, 7]]); // the soprano's second line in bar 66 and the chord's C5
 });
 
-test("D1158: the registration: flutes on every moving line, the Principal on a hymn in one voice, the bass within D645's 6 LU on the phone (measured 5.2-5.4)", () => {
+test("D1160: the registration: flutes on every moving line, the Principal on a hymn in one voice, the bass within D645's 6 LU on the phone (measured 5.2-5.4)", () => {
   const pieces = presetById("chamberOrgan").pieces!;
   for (const id of IDS) assert.ok(pieces[id], id);
   assert.deepEqual(pieces.bwv675![3]!.map((s) => s[0]), ["orgFlute", "orgPrincipal", "orgFlute"]); // the cantus in the alto on a manual of its own

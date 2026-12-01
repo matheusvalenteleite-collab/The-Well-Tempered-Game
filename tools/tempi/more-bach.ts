@@ -112,7 +112,7 @@ const REFERENCE: Record<string, number> = {
   // detached quavers clear; Mutopia's own MIDI tempo too).
   "bwv676": 84 /* ♩. = 56 */,
   "bwv677": 76,
-  // D1158: the manualiter settings (editorial, quarter notes a minute; the print has no tempo words; ten pieces from about a minute to four): the small Kyries 672
+  // D1160: the manualiter settings (editorial, quarter notes a minute; the print has no tempo words; ten pieces from about a minute to four): the small Kyries 672
   // ♩ = 72, 673 (6/8) ♩. = 50, 674 (9/8) ♩. = 60; 675's triplet runs ♩ = 72; the fughetta 679 (12/8) ♩. = 72; 681's French overture ♩ = 66; 683 (6/8, the hymn in
   // dotted crotchets) ♩. = 40; 685 ♩ = 60; 687 (Wolfram's 2/4: the hymn in minims) ♩ = 60; the fugue 689 ♩ = 66 (about four minutes).
   "bwv672": 72, "bwv673": 75 /* ♩. = 50 */, "bwv674": 90 /* ♩. = 60 */, "bwv675": 72, "bwv679": 108 /* ♩. = 72 */, "bwv681": 66, "bwv683": 60 /* ♩. = 40 */,

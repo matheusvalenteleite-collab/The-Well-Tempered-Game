@@ -180,15 +180,15 @@ interface Spec {
   /** Voices from the MIDI tracks (the LilyPond read for spelling and checking only). */
   fromMidi?: boolean;
   /**
-   * D1158: with `fromMidi`, the tracks that are the lines, by index among the tracks holding notes (a line the file copies at other octaves, as the
+   * D1160: with `fromMidi`, the tracks that are the lines, by index among the tracks holding notes (a line the file copies at other octaves, as the
    * Wikimedia Commons organ MIDI does for BWV 685 and 689: one copy of each, at the octave the print writes it).
    */
   midiTracks?: number[];
-  /** D1158: with `fromMidi` and no LilyPond, the quarter notes of the upbeat the print opens with (bar 0), the bars then counted from it as the print counts them. */
+  /** D1160: with `fromMidi` and no LilyPond, the quarter notes of the upbeat the print opens with (bar 0), the bars then counted from it as the print counts them. */
   midiPartial?: number;
-  /** D1158: the piece ends with its last note after the fixes (a final chord the print writes shorter than the MIDI holds it; the rests after it are not kept). */
+  /** D1160: the piece ends with its last note after the fixes (a final chord the print writes shorter than the MIDI holds it; the rests after it are not kept). */
   endAtLastNote?: true;
-  /** D1158: with `fromMidi` and no LilyPond, how each pitch class is spelled (twelve names from C: BWV 689's F minor writes A♭ and D♭, not G♯ and C♯). */
+  /** D1160: with `fromMidi` and no LilyPond, how each pitch class is spelled (twelve names from C: BWV 689's F minor writes A♭ and D♭, not G♯ and C♯). */
   midiSpell?: string[];
   /** The LilyPond voices in score order (top first), where the reader names more than the piece has. */
   lyVoices?: string[];
@@ -2132,7 +2132,7 @@ const CU3_676_ORN: NonNullable<Spec["ornFixes"]> = [
   { bar: 121, at: "3/8", pitch: "F#4", voice: 0, signs: "DR" },
 ];
 /**
- * D1158: the manualiter settings (672-675, 679, 681, 683, 685, 687, 689), in the 1739 book's order, from Urs Metzger's Mutopia LilyPond (Edition Peters 8660-8662;
+ * D1160: the manualiter settings (672-675, 679, 681, 683, 685, 687, 689), in the 1739 book's order, from Urs Metzger's Mutopia LilyPond (Edition Peters 8660-8662;
  * 687 from Wolfram's Bach-Album), kept as fetched; 685 and 689 from the Wikimedia Commons organ MIDI (data/sources/clavier-uebung-3/commons-midi: step-entered,
  * each line copied at other octaves, one copy of each read), every bar of both read against the Bach-Gesellschaft print (Band 3, pp. 228, 239-241;
  * data/sources/clavier-uebung-3/CU3-MANUALITER-FIXES.md). 675 and 687 carry a printed repeat with two endings: read once through, the second ending (the reader's
@@ -2191,7 +2191,7 @@ const CU3_MANUALITER: Spec[] = [
     bwv: "685", key: "d", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV685.mid", fromMidi: true, midiTracks: [0, 3, 6], midiPartial: 1,
     page: "https://commons.wikimedia.org/wiki/File:Organ-BWV685.mid", keepOrnaments: true,
     // The MIDI plays each of the print's six short trill signs (the small wavy line over a minim) written out as thirty-seconds with an approach and a
-    // termination (sixteen notes, two quarters); the print has the plain minim and the sign (the game adds no notes, D1158): the run is one minim
+    // termination (sixteen notes, two quarters); the print has the plain minim and the sign (the game adds no notes, D1160): the run is one minim
     // again, the main note the lower one of the shake (the MIDI starts on the upper note), the sign W. Bars as the print has them (0 the upbeat).
     fixes: [
       { voice: 0, bar: 1, at: "1/4", until: "3/4", remove: true }, { voice: 0, bar: 1, at: "1/4", add: "A4", dur: "1/2" },
@@ -2586,7 +2586,7 @@ const ORGAN_FUGUES: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER].sort((a, b) => a.number - b.number) /* D1143, D1144, D1158: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
