@@ -5,7 +5,7 @@ DECISIONS.md (or delete it) when it is done or dropped.
 
 ## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
 
-Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). A new MORE BACH section, ORGAN FUGUES, behind the ricercar. Before it ships: the owner hears the listening page (organ and brass) and sees the 543 prelude's single-line prototype. 533/536 and the rest wait.
+Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). Built (D1151): MORE BACH › ORGAN › ORGAN FUGUES, on dev, not deployed. **Waiting for the owner:** the organ (1, 2 or 3) and the brass (4 or 5) on https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (D1152); the 543 prelude's line, yes or no, on https://claude.ai/artifact/A63rehWvda6cb37Rj5Z7U2 (D1153). 533/536 and the rest wait.
 
 ## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138); the prelude, 676 and 677 live (D1143, D1144, D1149, WTC 3.58)
 

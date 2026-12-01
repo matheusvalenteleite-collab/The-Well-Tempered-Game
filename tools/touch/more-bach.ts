@@ -2261,6 +2261,53 @@ const BWV543_FIXES: NonNullable<Spec["fixes"]> = [
     }),
   ),
 ];
+/**
+ * D1151: BWV 543's prelude (the same PDMX file, bars 1-53), NOT in the game yet: the owner sees a prototype of its single running line first
+ * (tools/touch/bwv543-prelude-line.ts; public/dev/bwv543-prelude/). Its layers as four streams (the line is joined from them by the prototype),
+ * the pedal an octave up, NBA-CHECK's eleven fixes (stray doubled notes, three wrong notes; no ornament signs in the prelude).
+ */
+export const BWV543_PRELUDE: Spec = {
+  id: "bwv543-1",
+  collection: "ofugue",
+  number: 3,
+  title: "Prelude and Fugue in A minor, BWV 543, Prelude",
+  short: "PRELUDE IN A MINOR",
+  bwv: "543/1",
+  key: "a",
+  dir: OF_DIR,
+  mutopia: 0,
+  xml: "BWV543-5081090.mxl",
+  xmlDir: "pdmx",
+  page: "https://musescore.com/score/5081090",
+  xmlRanges: [[1, 53]],
+  xmlByIndex: true,
+  xmlPrint: true,
+  xmlVoices: ["1:1", "1:2|1:3|1:4", "2:5|2:6|2:7|2:8", "3:9"],
+  octaves: { 3: 1 },
+  fixes: [
+    { voice: 0, bar: 5, at: q(2 + 2 / 3), until: q(3), pitch: "D4", remove: true },
+    { voice: 0, bar: 6, at: q(1 + 1 / 6), until: q(1.5), pitch: "D4", remove: true },
+    { voice: 0, bar: 6, at: q(2 + 2 / 3), until: q(3), pitch: "D4", remove: true },
+    { voice: 0, bar: 14, at: q(2.5), from: "C4", to: "D4" },
+    { voice: 0, bar: 14, at: q(3.5), from: "C4", to: "E4" },
+    { voice: 0, bar: 14, at: q(4.5), from: "C4", to: "E4" },
+    { voice: 2, bar: 16, at: q(3 + 1 / 6), until: q(3.5), pitch: "Bb3", remove: true },
+    { voice: 2, bar: 16, at: q(4 + 1 / 6), until: q(4.5), pitch: "Bb3", remove: true },
+    { voice: 2, bar: 21, at: q(2 + 1 / 6), from: "A3", to: "B3" },
+    { voice: 2, bar: 21, at: q(2 + 1 / 3), from: "D4", to: "E4" },
+    { voice: 0, bar: 31, at: q(2), until: q(2.75), pitch: "D4", remove: true },
+    { voice: 0, bar: 34, at: q(1), until: q(1.5), pitch: "D4", remove: true },
+    { voice: 2, bar: 35, at: q(2.625), until: q(2.75), pitch: "B3", remove: true },
+    { voice: 2, bar: 35, at: q(2.875), until: q(3), pitch: "B3", remove: true },
+    { voice: 0, bar: 36, at: q(3), from: "B4", to: "A4" },
+    { voice: 3, bar: 43, at: q(1.5), from: "E2", to: "D2" },
+    { voice: 0, bar: 44, at: q(1.5), from: "G4", to: "G#4" },
+    { voice: 2, bar: 44, at: q(2.25), until: q(2.5), pitch: "B3", remove: true },
+  ],
+  voiceNames: ["Right hand", "Right hand 2", "Left hand", "Pedal"],
+  entries: false,
+  credit: OF_PDMX(5081090, "USER 5199981"),
+};
 const ORGAN_FUGUES: Spec[] = [
   {
     id: "bwv537",
@@ -2344,6 +2391,9 @@ const ORGAN_FUGUES: Spec[] = [
     ornFixes: [{ bar: 151, at: q(2.5), pitch: "A4", signs: "" }],
     voiceNames: ["Soprano", "Alto", "Tenor", "Pedal"],
     entries: true,
+    // D1151: the subject's head (its first 18 notes, a bar and a half) given by hand: the whole 50-note subject misses the pedal's entry (bar 26,
+    // its running figure simplified for the feet); with the head, ten entries: S1 A6 T15 P26 S44 T61 A78 P95 T96 T131.
+    theme: { subject: [0, 1, 18], answer: [1, 6, 18] },
     defaultVoice: 0,
     // D1151: the pedal lively (1.3 notes a quarter, the subject, a solo near the end): offered.
     credit: OF_PDMX(5081090, "USER 5199981"),
