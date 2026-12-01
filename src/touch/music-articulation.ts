@@ -23,6 +23,13 @@ export const MUSIC_ARTICULATION: Readonly<Record<string, { subject: boolean; met
   ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, { subject: true, metre: true, sounds: ["chamberOrgan", "bachBrass"] }]),
 );
 
+/**
+ * D1276 (listening prototype only; inert at 0): an instrument line's short notes (under a quarter) let go this share of their length more
+ * (by the metre as M: half on a strong beat, 1.3 times off the beat; never past half the note). Set only by the orchestra session's
+ * renders (tools/touch/listening-session/render.cjs TWEAK); the game never sets it.
+ */
+export const ARTIC_TRIAL = { short: 0 };
+
 const DIPHTHONG = /ae|au|oe|ei|eu/i;
 /**
  * D1189: the stressed syllable of each word of a sung line (indices into `syls`), by the Latin rule, roughly: two syllables, the
@@ -103,7 +110,8 @@ export function musicLengths(f: TouchFugue, o: { subject: boolean; metre: boolea
         return;
       }
       const k = inEntry.get(`${vi}:${on}`) ?? (iv === 0 ? [0.25, 0.5] : iv > 2 ? [0.15, 0.25] : [0.05, 0.125]);
-      const d = rel(dur, k[0], k[1], o.metre ? metre(on) : 1);
+      let d = rel(dur, k[0], k[1], o.metre ? metre(on) : 1);
+      if (ARTIC_TRIAL.short && dur < T) d = Math.min(d, Math.max(Math.round(dur * 0.5), dur - Math.round(dur * ARTIC_TRIAL.short * (o.metre ? metre(on) : 1))));
       if (d !== dur) out.set(`${vi}:${on}`, d);
     });
   });
