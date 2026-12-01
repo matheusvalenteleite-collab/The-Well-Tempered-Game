@@ -24,3 +24,17 @@ Praeludium	19	R	2.5	Bb4	prall	y	Mutopia Bb4
 Praeludium	20	R	0.5	Bb4	prall	y	Mutopia Bb4
 Praeludium	21	R	0	chord	fermata	y	final chord
 Praeludium	21	L	0	chord	fermata	y
+# --- Allemande (p. 47-48, PDF 64-65): no tempo word. Three bars to a system on p. 47; the first half is 18 bars (not 16) and the second 20 by my count of the print (manifest says 16+16: its halves look misplaced; bar numbers below are the print's and agree with Mutopia's at 12, 14, 15, 27, 29, 30).
+Allemande	12	R	0	E4	prall	y	three-humped, over the low E natural at the bar's start
+Allemande	12	R	3.5	A4	prall	y	over the last eighth (Mutopia A4)
+Allemande	14	R	3.5	E5	prall	y	over the bar's last eighth
+Allemande	15	R	1.5	G5	prall	y
+Allemande	15	R	3.5	Bb5	prall	y
+Allemande	27	L	0	B3	prall	y	three-humped, over the left hand's first note (tonic64 B3; Mutopia none)
+Allemande	27	R	3.5	Eb4	prall	y	over the last eighth
+Allemande	29	R	3.5	B4	prall	y
+Allemande	30	R	1.5	D5	prall	y
+Allemande	30	R	3.5	F5	prall	y
+Allemande	33	R	?	?	stroke	n	a faint curl above the first beat's run; no source has a sign here
+Allemande	38	R	0	chord	fermata	y	end of the second half (with the repeat sign)
+Allemande	38	L	0	chord	fermata	y

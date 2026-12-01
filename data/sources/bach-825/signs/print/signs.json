@@ -393,6 +393,248 @@
     "Bb1",
     "Bb2"
    ]
+  },
+  {
+   "movement": "Allemande",
+   "bar": 12,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "E4",
+   "sign": "prall",
+   "sure": true,
+   "note": "three-humped, over the low E natural at the bar's start",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "E4",
+   "in_bar_quarters": 0.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Allemande",
+   "bar": 12,
+   "staff": "R",
+   "pos_read": "3.5",
+   "pitch_read": "A4",
+   "sign": "prall",
+   "sure": true,
+   "note": "over the last eighth (Mutopia A4)",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "A4",
+   "in_bar_quarters": 3.625,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Allemande",
+   "bar": 14,
+   "staff": "R",
+   "pos_read": "3.5",
+   "pitch_read": "E5",
+   "sign": "prall",
+   "sure": true,
+   "note": "over the bar's last eighth",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "E5",
+   "in_bar_quarters": 3.625,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Allemande",
+   "bar": 15,
+   "staff": "R",
+   "pos_read": "1.5",
+   "pitch_read": "G5",
+   "sign": "prall",
+   "sure": true,
+   "note": "",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "G5",
+   "in_bar_quarters": 1.625,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Allemande",
+   "bar": 15,
+   "staff": "R",
+   "pos_read": "3.5",
+   "pitch_read": "Bb5",
+   "sign": "prall",
+   "sure": true,
+   "note": "",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "Bb5",
+   "in_bar_quarters": 3.625,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Allemande",
+   "bar": 27,
+   "staff": "L",
+   "pos_read": "0",
+   "pitch_read": "B3",
+   "sign": "prall",
+   "sure": true,
+   "note": "three-humped, over the left hand's first note (tonic64 B3; Mutopia none)",
+   "status": "on verits99's note",
+   "pitch": "B3",
+   "in_bar_quarters": 0.0,
+   "dur_quarters": 1.0,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Allemande",
+   "bar": 27,
+   "staff": "R",
+   "pos_read": "3.5",
+   "pitch_read": "Eb4",
+   "sign": "prall",
+   "sure": true,
+   "note": "over the last eighth",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "Eb4",
+   "in_bar_quarters": 3.625,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Allemande",
+   "bar": 29,
+   "staff": "R",
+   "pos_read": "3.5",
+   "pitch_read": "B4",
+   "sign": "prall",
+   "sure": true,
+   "note": "",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "B4",
+   "in_bar_quarters": 3.625,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Allemande",
+   "bar": 30,
+   "staff": "R",
+   "pos_read": "1.5",
+   "pitch_read": "D5",
+   "sign": "prall",
+   "sure": true,
+   "note": "",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "D5",
+   "in_bar_quarters": 1.625,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Allemande",
+   "bar": 30,
+   "staff": "R",
+   "pos_read": "3.5",
+   "pitch_read": "F5",
+   "sign": "prall",
+   "sure": true,
+   "note": "",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "F5",
+   "in_bar_quarters": 3.625,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Allemande",
+   "bar": 33,
+   "staff": "R",
+   "pos_read": "?",
+   "pitch_read": "?",
+   "sign": "stroke",
+   "sure": false,
+   "note": "a faint curl above the first beat's run; no source has a sign here",
+   "status": "ambiguous (16 notes)",
+   "candidates": [
+    [
+     "D5",
+     0.0
+    ],
+    [
+     "F5",
+     0.25
+    ],
+    [
+     "Bb4",
+     0.5
+    ],
+    [
+     "A4",
+     0.75
+    ],
+    [
+     "Bb4",
+     1.0
+    ],
+    [
+     "D5",
+     1.25
+    ],
+    [
+     "F5",
+     1.5
+    ],
+    [
+     "G5",
+     1.75
+    ]
+   ]
+  },
+  {
+   "movement": "Allemande",
+   "bar": 38,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "end of the second half (with the repeat sign)",
+   "status": "on verits99's chord",
+   "pitches": [
+    "D5"
+   ]
+  },
+  {
+   "movement": "Allemande",
+   "bar": 38,
+   "staff": "L",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "",
+   "status": "on verits99's chord",
+   "pitches": [
+    "Bb3"
+   ]
   }
  ]
 }
