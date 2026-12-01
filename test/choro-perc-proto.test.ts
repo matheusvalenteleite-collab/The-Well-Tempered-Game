@@ -75,8 +75,8 @@ test("the files: each piece's recordings; the jingles not cut (D1176: a top at 1
 });
 
 const NOTE = (m: number) => `${["C", "Cs", "D", "Ds", "E", "F", "Fs", "G", "Gs", "A", "As", "B"][m % 12]}${Math.floor(m / 12) - 1}`;
-test("D1184: the real tamborim, behind its own switch (\"old\" by default): open and muted, soft and firm takes, its own files", () => {
-  assert.equal(MECH_DEFAULTS.choroTamborim, "old");
+test("D1184: the real tamborim, behind its own switch (\"new\" by default since D1186): open and muted, soft and firm takes, its own files", () => {
+  assert.equal(MECH_DEFAULTS.choroTamborim, "new"); // D1186: the owner's yes
   const kit = new Set(Object.values(LATIN_FILES).flat(2));
   const mine = Object.values(TAMB_FILES).flat(2);
   assert.equal(new Set(mine).size, mine.length);
@@ -95,6 +95,7 @@ test("D1184: the real tamborim, behind its own switch (\"old\" by default): open
   // credited: the pandeiro now (D1183), the tamborim's line ready for when it ships
   assert.match(CHORINHO_CREDIT, /PANDEIRO: FREESOUND 844751, MEANRACCOON · CC0/);
   assert.match(CHORINHO_TAMBORIM_CREDIT, /844752/);
+  assert.match(CHORINHO_CREDIT, /TAMBORIM: FREESOUND 844752/); // D1186: shipped
 });
 
 test("D1181: the \"pandeiro\" choice plays the regional's light percussion from the first bars; \"off\" keeps D604's arc", () => {
