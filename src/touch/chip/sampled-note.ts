@@ -1,7 +1,7 @@
 /** A recorded instrument's note (sampledNote). Moved out of Chip (chip.ts) as functions of the engine (code audit, Phase 2, D1135): each body as before, `this` written `self`; the method a one-line call. */
 import type { Play, Voicing } from "./play-types.ts";
 import { bowEntry, CONSONANTS, type GiveWay, giveWayFall, type Patch } from "../sound.ts";
-import { BOW_LAYER_GAIN, chainOf, loaded, type Loaded, loadOne, nearestSample, noteInfo, rateFor, SAMPLED, type SampledInstrument, speakFrom, sustainLoop } from "../sampled.ts";
+import { BASS_LAB, BOW_LAYER_GAIN, chainOf, NATURAL_BASS, loaded, type Loaded, loadOne, nearestSample, noteInfo, rateFor, SAMPLED, type SampledInstrument, speakFrom, sustainLoop } from "../sampled.ts";
 import { MECH } from "../../bench/mechanics.ts";
 import { choroFluteOn, choroSkip, choroTongue, choroVib, speaksOn } from "../choro-flute.ts";
 import { windOf, windTongue, windVib } from "../wind-art.ts";
@@ -24,6 +24,7 @@ import type { TremulantParts } from "./timbre.ts";
 import { LIP_VIB } from "../shake-voice.ts";
 import { BOW_ATTACK, bowChangeShape, layerMix } from "../bow.ts";
 import type { Chip } from "../chip.ts";
+import { voxCoda, voxOnset } from "./vox-cons.ts";
 
 /**
  * D190: a note on a recorded instrument: the nearest recording, retuned by its playback rate to the
@@ -37,6 +38,8 @@ import type { Chip } from "../chip.ts";
  */
 export function sampledNote(self: Chip, midi: number, at: number, dur: number, v: Voicing, pt: Patch, p: Play, inst: SampledInstrument, set: string, near: number, rec: Loaded, bag: Bag): Sounding {
   if (pt.pipe) [v, pt, p] = self.piped(midi, v, pt, p);
+  // D1270 (trial), CAPELLA's singers: a syllable begun on its vowel (no consonant) a soft onset of the voice, not a stroke.
+  if (pt.vox && p.sung?.first && !p.legato && !p.sung.onset.length) p = { ...p, soft: Math.max(p.soft ?? 0, 0.45) };
   if (pt.one) [v, p] = oneInstrument(midi, v, pt.one, p, inst.plucked);
   const ctx = self.ctx;
   const t = Math.max(at, ctx.currentTime);
@@ -68,6 +71,8 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   const sp = !plucked && !p.trillKey && !p.legato && speaksOn(pt);
   const entry0 = bowEntry(pt.bow, p, plucked);
   const entry = cf && entry0 && !p.slur ? { skip: 0, ...(wa ? windTongue(wa, !!p.softTongue) : choroTongue()) } : entry0;
+  // D1270: a singer's run: the voice moves to the next note as quickly as the run asks (a fifth of the note, 25-70 ms), not 80 ms.
+  const voxGlide = pt.vox ? Math.max(0.025, Math.min(0.07, (end - t) * 0.2)) : 0.08;
   const play = (set: string, m: number, r: Loaded, mult: number, gain: number, choir?: { delay: number; shelf: number }) => {
     const src = bag.src(ctx.createBufferSource());
     src.buffer = r.buffer;
@@ -99,9 +104,9 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     // D357: a new note on a recorded pipe enters its speech near where it sounds (SampledInstrument.speak).
     // D1164: an organist's trill note: the pipe's speech entered past its slow build (TRILL_KEY_SKIP s), a short soft onset.
     const from = r.onset + ((cf && !p.slur) || sp ? choroSkip(r.speech, !!p.legato) : p.trillKey && !plucked ?speakFrom(inst, r) + MECH.organTrillEntry : p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? lhSkip : speakFrom(inst, r));
-    src.start(t + (choir?.delay ?? 0), from);
+    src.start(t + (choir?.delay ?? 0), from + (p.voxTwin ? (p.voxTwin * 0.61) % 1.1 : 0));
     srcs.push({ src, set, m, mult });
-    if (chain) self.chainOn(src, g, gain, r, chain, t, from, end + 0.5, midi, 440 * 2 ** ((m - 69) / 12), pt.syllable ? scoopShift(p.legato && p.from !== undefined ? (p.from - midi) * 100 : -pt.syllable.scoop, (p.legato && p.from !== undefined ? Math.sign(midi - p.from) || 1 : 1) * pt.syllable.over, p.legato ? 0.08 : 0.07) : 0, mix, bag, (s) => srcs.push({ src: s, set, m, mult }));
+    if (chain) self.chainOn(src, g, gain, r, chain, t, from, end + 0.5, midi, 440 * 2 ** ((m - 69) / 12), pt.syllable ? scoopShift(p.legato && p.from !== undefined ? (p.from - midi) * 100 : -pt.syllable.scoop, (p.legato && p.from !== undefined ? Math.sign(midi - p.from) || 1 : 1) * pt.syllable.over, p.legato ? voxGlide : 0.07) : 0, mix, bag, (s) => srcs.push({ src: s, set, m, mult }));
     return g;
   };
   const g0 = play(set, near, rec, 1, 1);
@@ -154,8 +159,9 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // tone (sampled.ts sustainLoop), falling slowly (SampledInstrument.sustain); a short note the recording alone.
   let sustained = false;
   const su = inst.sustain;
-  if (su && plucked && !p.lute && !p.choirs && (p.lead || end - t >= su.min)) {
-    const lp = sustainLoop(ctx, rec, near, su.at, su.earliest);
+  const nat = BASS_LAB.mode === "natural";
+  if (su && BASS_LAB.mode !== "plain" && plucked && !p.lute && !p.choirs && (p.lead || end - t >= su.min)) {
+    const lp = sustainLoop(ctx, rec, near, nat ? NATURAL_BASS.at : su.at, su.earliest);
     const rate = srcs[0].src.playbackRate.value;
     const c0 = lp ? t + lp.from / rate : Infinity;
     if (lp && c0 + su.xf < end) {
@@ -167,10 +173,23 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
       lg.gain.setValueAtTime(0, t);
       lg.gain.setValueAtTime(0, c0);
       lg.gain.linearRampToValueAtTime(1, c0 + su.xf);
-      lg.gain.exponentialRampToValueAtTime(10 ** ((-su.dbPerS * 60) / 20), c0 + su.xf + 60);
+      let out: AudioNode = lg;
+      if (nat) {
+        // D1281 "natural": faster at first, then the slow fall; the loop's tone darkening as a plucked string's does.
+        const N = NATURAL_BASS, t1 = c0 + su.xf + N.fastS, at1 = 10 ** ((-N.fastDbPerS * N.fastS) / 20);
+        lg.gain.exponentialRampToValueAtTime(at1, t1);
+        lg.gain.exponentialRampToValueAtTime(at1 * 10 ** ((-N.dbPerS * 60) / 20), t1 + 60);
+        const f0 = 440 * 2 ** ((midi - 69) / 12), lpf = bag.add(ctx.createBiquadFilter());
+        lpf.type = "lowpass";
+        lpf.Q.value = 0.5;
+        lpf.frequency.setValueAtTime(Math.max(N.lpMinHz, f0 * N.lpFrom), c0);
+        lpf.frequency.setTargetAtTime(Math.max(N.lpMinHz, f0 * N.lpTo), c0, N.lpTau);
+        out = lg.connect(lpf);
+      } else lg.gain.exponentialRampToValueAtTime(10 ** ((-su.dbPerS * 60) / 20), c0 + su.xf + 60);
       g0.gain.setValueAtTime(1, c0);
       g0.gain.linearRampToValueAtTime(0, c0 + su.xf);
-      ls.connect(lg).connect(mix);
+      ls.connect(lg);
+      out.connect(mix);
       ls.start(c0, 0);
       srcs.push({ src: ls, set, m: near, mult: 1 });
       sustained = true;
@@ -239,7 +258,16 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   }
   // D302, SOLO VOICES: a new syllable's consonant: the voice opening from a lowpass (CONSONANTS.open),
   // softer at first; joined, none (the vowel goes on).
-  const syl = pt.syllable && !p.legato ? CONSONANTS[pt.syllable.cons] : null;
+  const syl = pt.syllable && !p.legato && !pt.vox ? CONSONANTS[pt.syllable.cons] : null;
+  // D1270: a sung syllable's closing nasal (vox-cons.ts voxCoda) closes this lowpass on the voice.
+  let voxClose: BiquadFilterNode | null = null;
+  if (pt.vox && p.sung?.last && p.sung.coda.some((c) => c === "m" || c === "n")) {
+    voxClose = bag.add(ctx.createBiquadFilter());
+    voxClose.type = "lowpass";
+    voxClose.frequency.value = 16000;
+    voxClose.Q.value = 0.6;
+    src = src.connect(voxClose);
+  }
   if (syl) {
     const lp = bag.add(ctx.createBiquadFilter());
     lp.type = "lowpass";
@@ -384,6 +412,12 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     src.connect(g);
     into.connect(dyn).connect(outTo);
   }
+  // D1270 (trial): the sung syllable's consonants and the breath (vox-cons.ts), into the note's dynamics.
+  if (pt.vox && p.sung) {
+    const vc = { self, bag, out: dyn, t, end, peak: top, f0: baseHz, buffer: rec.buffer, rate: srcs[0].src.playbackRate.value, steady: rec.onset + 0.45, consDb: pt.vox.cons - (p.voxTwin ? 4 : 0), breath: p.voxTwin ? -99 : pt.vox.breath };
+    voxOnset(vc, p.sung);
+    voxCoda(vc, p.sung, voxClose);
+  }
   self.send(pan ?? dyn, p.room, bag);
   // D297: the preset's own effect (the echo, the hall), from this voice's patch.
   // D385: a whole-piece reading's palette (Play.roomMul): more or less of the room.
@@ -459,11 +493,13 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     const dir = p.legato && p.from !== undefined ? Math.sign(midi - p.from) || 1 : 1;
     for (const d of det) {
       d.setValueAtTime(from, t);
-      d.linearRampToValueAtTime(dir * sy.over, t + (p.legato ? 0.08 : 0.07));
-      d.setTargetAtTime(0, t + (p.legato ? 0.08 : 0.07), 0.045);
+      d.linearRampToValueAtTime(dir * sy.over, t + (p.legato ? voxGlide : 0.07));
+      d.setTargetAtTime(0, t + (p.legato ? voxGlide : 0.07), pt.vox ? voxGlide * 0.5 : 0.045);
       if (p.final && !p.tie && sy.fall && end - t > 0.35) {
-        d.setValueAtTime(0, Math.max(t + 0.25, end - 0.16));
-        d.linearRampToValueAtTime(-sy.fall, end);
+        // D1273: after a run's steps, the fall from the last note's pitch.
+        const c0 = p.steps?.length ? p.steps[p.steps.length - 1].cents : 0;
+        d.setValueAtTime(c0, Math.max(t + 0.25, end - 0.16, p.steps?.length ? p.steps[p.steps.length - 1].at + 0.1 : 0));
+        d.linearRampToValueAtTime(c0 - sy.fall, end);
       }
     }
     // D304: no synthesized burst on a recorded voice (the d's, 2 ms of noise at 3.5 kHz on every new
@@ -478,14 +514,16 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // D504: a wind's swell held (touch-expr.ts "breath"): on a patch with a vibrato (oboe II), more of it as it swells (none at rest).
   const bvib = p.hold === "breath" && pt.vib && !plucked ? self.touchVibrato(det, t, 0, pt.vib.delay, pt.vib.rate, bag, lfos) : null;
   // D297: the patch's own vibrato on a held recording (its rate, depth and delay: each voice's its own, R4).
-  if (!xvib && pt.vib && pt.vib.depth > 0 && !plucked && det.length && end - t > pt.vib.delay + 0.1) {
+  // D1273: a singer's run (Play.steps on a vox patch): the vibrato only once the run has reached its last note.
+  const vibFrom = pt.vox && p.steps?.length ? Math.max(t, p.steps[p.steps.length - 1].at) : t;
+  if (!xvib && pt.vib && pt.vib.depth > 0 && !plucked && det.length && end - vibFrom > pt.vib.delay + 0.1) {
     const lfo = bag.src(ctx.createOscillator());
     lfos.push(lfo);
     lfo.frequency.value = pt.vib.rate;
     const depth = bag.add(ctx.createGain());
     depth.gain.setValueAtTime(0, t);
-    depth.gain.setValueAtTime(0, t + pt.vib.delay);
-    depth.gain.linearRampToValueAtTime(pt.vib.depth, t + pt.vib.delay + 0.25);
+    depth.gain.setValueAtTime(0, vibFrom + pt.vib.delay);
+    depth.gain.linearRampToValueAtTime(pt.vib.depth, vibFrom + pt.vib.delay + 0.25);
     lfo.connect(depth);
     for (const d of det) depth.connect(d);
     lfo.start(t);

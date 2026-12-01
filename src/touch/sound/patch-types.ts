@@ -101,6 +101,12 @@ export interface Patch {
    */
   syllable?: { cons: Sing["cons"]; scoop: number; over: number; fall: number; messa?: number };
   /**
+   * D1270 (trial), CAPELLA's singers: a recorded singer who sings the words (Play.sung: the syllable's vowel from its own recording
+   * set, SampledInstrument.vowels; its consonants made around it, chip/vox-cons.ts; the breath before a phrase). `section`: the part
+   * sung by a small choir: `n` more singers on the same recordings (each its own passages, a few cents and ms apart, a little softer).
+   */
+  vox?: { breath: number; cons: number; section?: { n: number; cents: number; lateMs: number; db: number; pan: number } };
+  /**
    * D349, PIPE ORGAN: a pipe of one organ (chip.ts): a joined note's pipe still speaks (its own attack
    * and chiff: another pipe, not the same one going on; the organist joins by the release); the note
    * placed in the case by its key, not its voice (`case`: the C side, C D E F♯ G♯ A♯, that much to the
@@ -179,6 +185,8 @@ export interface Patch {
    * pluck is heard as its own entrance, not a blur in the cello's attack); `phoneLevel` its level on a phone, where it differs.
    */
   double?: { patch: Patch; level: number; phoneLevel?: number; pan?: number; late?: number };
+  /** D1275 (trial), CAPELLA's continuo: the violone's 16′, the line an octave below on its own instrument (chip/voice-note.ts). */
+  sub?: { patch: Patch; level: number; phoneLevel?: number; pan?: number; late?: number };
   /**
    * D503, the vibraphone's motor (chip.ts sampledNote; the Iowa recordings are motor off): the resonators' discs
    * turning, the level beaten at `rate` Hz down to 1 - `depth`, coming in over `rise` s after the strike (the bar's

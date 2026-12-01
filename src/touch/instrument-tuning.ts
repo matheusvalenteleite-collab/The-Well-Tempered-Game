@@ -50,6 +50,10 @@ export const INSTRUMENT_TUNING: Readonly<Record<string, TuningAt>> = {
   fluteHarp: { id: "equal", a: 440 },
   // D590: ORCHESTRA & ORGAN: the strings, the winds and the church's organ at A = 440, equal (a modern orchestra with its organ).
   orchestraOrgan: { id: "equal", a: 440 },
+  // D1270 (trial): CAPELLA at Kammerton, A = 415, Vallotti (as the period bands); CAPELLA 440 the same at today's pitch, for comparison.
+  capella: { id: "vallotti", a: 415 },
+  capellaChoir: { id: "vallotti", a: 415 },
+  capella440: { id: "vallotti", a: 440 },
 };
 /** Every other sound (the consoles, the synthesizers): equal temperament, A = 440. */
 export const TUNING_FALLBACK: TuningAt = { id: "equal", a: 440 };

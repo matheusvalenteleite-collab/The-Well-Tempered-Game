@@ -8,6 +8,37 @@ owner's input on the instruments not yet discussed (the rest of the 25). Standin
 sound change ships without the owner listening; classical instruments play only as their players can, D1108; loudness never
 tied to the score; the bass stays audible). Plan and show prototypes (listening pages) before building.
 
+
+## PRIORITY ORDER (the owner and the coordinator, 1 Dec 2026, late evening; supersedes the tracker's order)
+
+The owner: "i made the other account focus solely on GUITAR ENSEMBLE for now (the successor of BOSSA NOVA, MUZAK was put to low or
+no priority, i lost faith in it). next in priority on instrument research and development should be: ABBEY ROAD as 'the Beatles
+playing Bach': replace the organ. VAUDEVILLE reworked into ACCORDION. JAZZ QUARTET's piano: blues and jazz gestures … Ideas from here
+might also affect the solo PIANO instrument, on which we haven't worked for a long time, and thus, currently lacks mechanic
+sophistication vis a vis gameplay's new features. FLUTE & HARP … a smaller set of well-tuned ensembles, keeping ZELENKA TRIO, FLUTE &
+HARP and BACH BRASS. you decide the rest of the order with the things i haven't mentioned."
+
+- **Separate tracks:** CAPELLA (the Baroque ensemble and singers, the Mass; two sessions, top priority). The other account: GUITAR
+  ENSEMBLE only (BOSSA NOVA's successor). MUZAK: low or no priority.
+- **This account's instrument queue, in order** (the owner's four first, then the coordinator's order):
+  1. ABBEY ROAD as "the Beatles playing Bach" (replace the organ; the analysis over all its pieces, the owner's notes above).
+  2. VAUDEVILLE reworked into ACCORDION.
+  3. JAZZ QUARTET's piano: blues and jazz hands (BACKLOG; the piano cannot bend, never add notes: options for the owner), and from
+     it the solo PIANO brought up to the game's newer mechanics (gestures, joins), with its modern articulation (BACKLOG, D1188).
+  4. FLUTE & HARP and the ensembles: a smaller set of well-tuned ensembles (ZELENKA TRIO, FLUTE & HARP, BACH BRASS stay, D1067).
+  5. Cheap faults, swept in one round: the click check on CHORINHO's winds and BACH BRASS; the breath as air; PSYCH's buried soprano
+     and alto; SUPER 16-BIT's loud harpsichord and shy I/19 voice.
+  6. STRING CONSORT's modern articulation (BACKLOG, with the piano's).
+  7. SWITCHED-ON's I/7 prelude: articulation, into the main game.
+  8. "Hold grows an echo" (TOMITA, BERLIN SCHOOL, SUPER 16-BIT, ABBEY ROAD's guitars; GESTURES-NEXT.md item 2), with BERLIN
+     SCHOOL's dub question put to the owner.
+  9. The synths and chips: CLASSIC CHIP's voices, TOMITA's balance and bass, SID 64 rebuilt or retired.
+  10. Cross-cutting: trills and ornaments on every instrument; the 2-, 3-, 4-voice audit.
+  11. Drums offered on every piece, the organ included (BACKLOG).
+  12. Prelude II/1's plucked bass on a sustaining instrument (an A/B).
+  Then the gesture batches still to come (voices and winds; brass, organ, harpsichord, piano), and the USER'S MANUAL.
+- Open for the owner: the harpsichord, slim or full.
+
 ## Across the project
 
 - **Researched articulation is a priority (the owner).** PSYCH's B clip (WTC II/22, researched articulation: Busoni's marks, a
@@ -157,14 +188,14 @@ a switch that is off by default. Workers report findings and clips, never progre
 | CHORINHO on the Canon perpetuus (BWV 1079/9) | note | the owner: "sounded really cool with those chorinho instruments" |
 | CHORINHO flute: "puffed" blows (wtc2p01's near-solo opening); choro flute playing (Carrilho) | 1/3 | done (D1177, on dev): played by the piece (fast slur two/tongue two and drier, moderate slur three/tongue one, slow more legato; vibrato on long notes by the style); the game's default, OFF in the developer view; confirmation clips; next: the other winds the same way (later job); APPROVED by the owner (1 Dec: "Ship flutes! I loved all new versions"); to be released with the next batch of approved work (the owner chose to wait) |
 | every wind instrument: the flute's lessons (joined notes under one breath, tongued as players tongue, onsets where the recording speaks, vibrato by the piece) | 1/3 | done (D1182, D1183: `MECH.windArt` BY THE PIECE the default): CHORINHO's clarinet (choro), VAUDEVILLE's clarinet (ragtime), BOSSA NOVA's alto flute and sax (bossa), FLUTE & HARP's alto flute (classical), JAZZ QUARTET's sax (swing), BAROQUE BAND's oboe (baroque), the WIND QUINTET trials (classical; heard by no player); the joined notes' string bow change gone (dips 8-18 dB → 2.5-8 dB), the clarinets' late onsets fixed; ZELENKA TRIO unchanged (its own join); page https://claude.ai/artifact/1UQ2mZhGgCpH1N6wWPBZUc. **Approved** ("all winds are sounding much better as well") and made the game's (D1183); OFF in the developer view the old sound |
-| synthesized breath noise ("a weird low hiss" on low notes: patchNote's noise band-passed at twice the pitch; ~30 patches: TOMITA, synth flutes, organ pipes, sing*) | 3 | found by the Batch 3 session (D1178); candidate BREATH_LAB.air on its page https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs; if approved, rolled out here sound by sound; D1191: TOMITA's flute and whistle given the air (Patch.breathAir) and their breath cut to 18% (the owner: "still too much air"); the other ~28 breath patches are this project's to roll out; PAUSED 1 Dec evening (the coordinator thinned the sessions): the rollout to the ~28 other breath patches not begun (a worker had only started listing them; nothing kept); next: `Patch.breathAir` per patch, the breath at least 18 dB under the band in every band (D1191's method), clips old/new, decision D1210 |
-| a click and low thump when a synthesized note is stopped (Chrome's cancelAndHoldAtTime: the old note cut ~95% in 10 ms; 48 of 75 synthesized voices: SWITCHED-ON, SID 64, TOMITA, BERLIN SCHOOL, BACH BRASS, CHORINHO's flute and clarinet stand-ins, SALSA's brass, ...) | 3 | found by the Batch 3 session (D1180); candidate STOP_LAB.smooth, on the same page; if approved, rolled out here with checks; live for every player since WTC 3.63 (D1194, the gesture session); the check on CHORINHO's flute and clarinet and BACH BRASS not yet done (PAUSED with the breath rollout) |
+| synthesized breath noise ("a weird low hiss" on low notes: patchNote's noise band-passed at twice the pitch; ~30 patches: TOMITA, synth flutes, organ pipes, sing*) | 3 | found by the Batch 3 session (D1178); candidate BREATH_LAB.air on its page https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs; if approved, rolled out here sound by sound; D1191: TOMITA's flute and whistle given the air (Patch.breathAir) and their breath cut to 18% (the owner: "still too much air"); the other ~28 breath patches are this project's to roll out; PAUSED 1 Dec evening (the coordinator thinned the sessions): the rollout to the ~28 other breath patches not begun (a worker had only started listing them; nothing kept); next: `Patch.breathAir` per patch, the breath at least 18 dB under the band in every band (D1191's method), clips old/new, decision D1210; **2 Dec (the other account, D1280): far fewer than thought: seven unused patches deleted, the singers' breath the voices' own, anaWind only in the Mass; PIPE ORGAN's breath measured inaudible (36-68 dB under) and left; TRAVERSO A/B/C (C: air, 40% of the breath) on round 3's page https://claude.ai/artifact/LNUnJBTMUf6dennhD3AjSW, waiting for the owner's pick** |
+| a click and low thump when a synthesized note is stopped (Chrome's cancelAndHoldAtTime: the old note cut ~95% in 10 ms; 48 of 75 synthesized voices: SWITCHED-ON, SID 64, TOMITA, BERLIN SCHOOL, BACH BRASS, CHORINHO's flute and clarinet stand-ins, SALSA's brass, ...) | 3 | found by the Batch 3 session (D1180); candidate STOP_LAB.smooth, on the same page; if approved, rolled out here with checks; live for every player since WTC 3.63 (D1194, the gesture session); the check on CHORINHO's flute and clarinet and BACH BRASS not yet done (PAUSED with the breath rollout); **checked 2 Dec (D1280): on CHORINHO's flute and clarinet and BACH BRASS no difference and no click added; done** |
 | CHORINHO guitar over flute (headphones) | 3 | done (D1185, on dev, the game's default): re-measured with D1177's flute on six pieces (phone path, speaker model, computer path): level in loudness but the bandolim's plucks 5-15 dB sharper at the attack; the flute's seat +2 dB (+3 dB took the 7-string past D645's 6 LU on the speaker model; a softer pick edge changed little and dulled the steel); clips before/after (the Canon perpetuus) for the owner's ear; a HEADPHONES setting still a candidate |
 | PSYCH flute's late first notes | 3 | done (D1177, on dev): detached notes entered where the recording speaks (Patch.speaks on k2Tron), nothing else on PSYCH changed; the owner's yes (round 1, question 2); clip I/20 new vs old |
 | CHORINHO flute "puffed" (II/1) | 1/3 | found (D1174): every joined note was a string's bow change; the owner loved B and C; made the game's by the piece (D1177) |
 | PSYCH soprano and alto buried; the alto's character | 3/4 | waiting |
-| BOSSA NOVA drum hiss; held bass (D1095/D1103) | 2/3 | next round |
-| GUITAR QUARTET and MUZAK | 4 | study, after round 2 |
+| BOSSA NOVA drum hiss; held bass (D1095/D1103) | 2/3 | round 3 (the other account, 2 Dec): the hiss found (D1282: a prelude read as one long episode, the brush's stir throughout; `BOSSA_LAB.noEntries`, off); the bass (D1281: the hold's loop a steady tone; `BASS_LAB.mode` plain/natural, off); page https://claude.ai/artifact/LNUnJBTMUf6dennhD3AjSW (drums A/B, bass A/B/C, C proposed), waiting for the owner's pick; then build the picks (one line each: the switch's default). **The owner (2 Dec): "i'm not a fan of the bossa nova bass. maybe by trying to fix it we're actually losing time … what it needs is modification. i'm also not a fan of the guitars in bossa nova, they're so artificial." So the bass fix is parked (`BASS_LAB` stays "held"); the bass and the guitars go to BOSSA NOVA's redesign (new instruments, with GUITAR QUARTET and MUZAK)** |
+| GUITAR QUARTET and MUZAK | 4 | GUITAR QUARTET: study approved (D1283, 2 Dec): four classical guitars, the bottom a seven/eight-string playing the bass where written; round 4 page https://claude.ai/artifact/Q1tmcB6KLUDjq8hCtYCjsX (D1284): Meatbass rejected ("horrible"), removed; CHORINHO's classical guitar preferred but "robotic and artificial"; next: a better guitar recording (Carlos Vaquero's chromatic, string-by-string packs: CC BY-NC 4.0, the owner to accept the non-commercial terms) and the guitarists' hands. MUZAK: low priority (the owner: "we don't need a muzak sound") |
 | ABBEY ROAD as the Beatles | 4 | study, after round 2 |
 | VAUDEVILLE into ACCORDION | 4 | study (repertoire, recordings) |
 | FLUTE & HARP and the other ensembles | 4 | comparison study |
@@ -221,7 +252,69 @@ orchestra and singers"). This session keeps everything else in the tracker.
   orchestra's winds benefit; ZELENKA TRIO and BAROQUE BAND are the period-instrument references in the game.
 - A plan study was started here and stopped unfinished at the split: nothing from it was committed.
 
-## Where things stand (1 Dec 2026)
+## ABBEY ROAD as "the Beatles playing Bach": the analysis and the plan (2 Dec 2026, D1260)
+
+**Today** (D544, `abbeyRoad`): by voice count 1 guitar; 2 guitar, bass; 3 Moog, guitar, bass; 4 Moog, guitar, Hammond (tenor, +3 dB), bass;
+5 Moog, guitar, trumpet, Hammond, bass; the rock kit. The Gretsch (George's, left) is the only guitar; v1 (D523) had two guitars
+(Gretsch and Karoryfer's electric) and a rock piano; v2 dropped them for the Moog and the Hammond.
+
+**What the pieces ask of each seat** (data/touch, every piece the sound can play; seat 0 = top; median MIDI, lowest-highest):
+| voices | pieces | seat 0 | seat 1 | seat 2 | seat 3 |
+|---|---|---|---|---|---|
+| 2 | 66 | 70-71 (38-86) | 53-54 (33-86) | | |
+| 3 | 111 | 72-73 (38-90) | 64-66 (36-86) | 53 (24-86) | |
+| 4 | 83 (+370 chorales) | 71-73 (45-86) | 65-67 (38-84) | 58-59 (36-86) | 50-51 (24-81) |
+| 5 | 11 | 72-76 | 67-69 | 61-63 | 55-56, bass 50 (36-63) |
+The bass seat dips below E2 (a guitar's lowest string) in 407 of 711 pieces and below the bass guitar's E1 (28) in only three
+(BWV 645, 646, 648: C1-D1), so a bass guitar covers the whole repertoire; the top seat passes C6 only in 17 of the extra pieces (the
+guitar's top E6 is 88); a guitar covers the other seats' whole range. The 4-voice tenor (median A#3) is the seat the Hammond
+fills, and the one the inner-voices audit found weakest (8.5 LU under the loudest voice, 4.3 for the harpsichord).
+The chorales (370, always four voices) take the same four seats.
+
+**What fits "The Beatles" and what does not** (the instruments by the idea; the facts about the records to be checked against
+Lewisohn, *The Complete Beatles Recording Sessions*, 1988, and Babiuk, *Beatles Gear*, 2001, before the page claims any of them):
+- **Bass (Paul)**: keep, and play it as he does: melodic and legato, round flatwound tone with the upper partials of a
+  Rickenbacker or a Höfner, a pick on the early records and fingers on the later; his notes run into each other (a short slide
+  between joined notes is allowed on an electric bass; no note added). Today's bass is recorded as a short picked note that decays
+  (rockBass); the owner's notes ask for more of McCartney: the hold and the join.
+- **Guitars (George, John)**: two guitars of two characters. George's, the top voice: singing sustain, vibrato and slow bends (the
+  lead of the late records: a Les Paul or Stratocaster, a Leslie, a volume swell); the Gretsch is George of 1963-65, not of 1969.
+  John's, the second voice: the hollow-body (Casino) rhythm player, a cleaner or lightly crunching picked line, right of the
+  stereo image. Both exist as recordings (Gretsch; Karoryfer's electric); the difference is the amp, the pick and the joining.
+- **The Moog**: the 1969 record's (Because, Here Comes the Sun, I Want You). It fits Abbey Road, not a quartet of four men; keep
+  it as the *fifth-voice* colour or drop it for the top voice: a question for the owner, not for me.
+- **The Hammond (the fourth instrument; the owner: fits least)**: Billy Preston's organ is a guest, not a Beatle. Candidates
+  for the tenor: (a) **rock piano**, Paul's or George Martin's (Lady Madonna, Golden Slumbers; v1's abPiano on the Salamander grand,
+  brighter); (b) **the Mellotron** (Strawberry Fields; PSYCH already has a synthesized Mellotron flute, D543); (c) **an electric
+  piano** (Preston's on Get Back; v1's FM piano); (d) **strings** as George Martin scored them (Eleanor Rigby: a double quartet; a
+  cello on the tenor). The piano is the one that sounds a *tenor line* clearly (percussive onset: the audit's weak seat).
+- **The trumpet (five voices only)**: "Penny Lane"'s piccolo trumpet (David Mason, 1967, who played it in the manner of the
+  Brandenburg Concerto 2 that Paul heard on the radio) is the one Beatles' Baroque trumpet: a piccolo trumpet in the soprano seat.
+- **Ringo's kit (the drums)**: a Ludwig kit, tuned low, damped heads (a tea towel on the snare), left-handed feel (the fills fall
+  across the toms the other way), a laid-back, behind-the-beat time. The kit is already the rock kit (abbeyRock); to check: the
+  snare damped and the toms low, the time slightly late.
+
+**The plan** (one listening page, A against B/C/D; phone and headphones mixes):
+1. A: today's ABBEY ROAD. B: the Beatles: George (top), John (second), the fourth instrument the **rock piano**, Paul's bass (joined
+   notes, longer hold). C: as B with the **Mellotron strings** on the tenor. D: as B with an **electric piano** on the tenor.
+   (Moog and trumpet as in A on the five-voice piece.)
+2. Pieces: a 3-voice (I/2 fugue), the 4-voice Goldberg 4 and I/16 (the weak-tenor pieces), a 5-voice (I/4), a chorale, a prelude with
+   a long bass line (Prelude I/1) so Paul's bass is heard alone.
+3. The questions for the owner: which fourth instrument; the Moog in or out; the guitars' two characters.
+Constraints held throughout: no notes added; loudness never by the score; the bass audible on a phone (D645's 6 LU).
+
+## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
+
+Round 3 page https://claude.ai/artifact/LNUnJBTMUf6dennhD3AjSW (TRAVERSO's breath A/B/C; BOSSA NOVA's prelude drums A/B; its fugue bass
+A/B/C): waiting for the owner. To build a pick: TRAVERSO, `breathAir: true` on `traverso` and `organFlute` (C: their breath × 0.4); the
+drums, `BOSSA_LAB.noEntries` true; the bass, `BASS_LAB.mode` to the pick (it reaches JAZZ QUARTET and SALSA too). Render: dev server
+on its own port, `PRE=<js>` and `DRUMS=none` in tools/touch/listening-session/render.cjs; restart the server after editing a module that
+PRE imports (Vite's hot reload otherwise gives the page a second copy of it). Next in order: PSYCH's soprano and alto, SUPER 16-BIT's
+harpsichord, the few-voice/many-voice audit, CLASSIC CHIP's voices, then the redesigns. **Before them (the owner, 2 Dec: "start study
+now, tracker order later"): GUITAR QUARTET (D1283-D1284), round 4's page above; a sketch preset is made in the render's PRE (PRESETS.push,
+a copy of a patch), nothing in the game yet.**
+
+## Where things stood (1 Dec 2026)
 
 **Paused 1 Dec, ~19:45 UTC, at the coordinator's request (usage limit).** Done and live (3.62-3.63) or on dev: see the tracker. Waiting for the owner via the coordinator: the Kyrie I page (handed to the Baroque ensemble session). This session's next items when resumed: the breath-as-air rollout and the click check (D1210 on), then BOSSA NOVA's drum hiss and held bass, PSYCH's soprano and alto, SUPER 16-BIT's harpsichord, the few-voice/many-voice audit, CLASSIC CHIP's voices, BERLIN SCHOOL/DUB, ABBEY ROAD, GUITAR QUARTET and MUZAK, ACCORDION, FLUTE & HARP vs the ensembles, BWV 903's trills, the harpsichord.
 

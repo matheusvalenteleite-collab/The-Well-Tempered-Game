@@ -476,7 +476,8 @@ export class ProtoGame {
     });
     [{ voice: this.voice, notes: this.notes, moves: this.moves }] = this.tracks;
     const played = this.tracks.map((t) => t.voice);
-    this.others = o.solo || o.her ? [] : line ? accompaniment(f, from, -1).filter((n) => !line.keys.has(lineKey(n.voice, n.on, n.midi)) && (o.until === undefined || n.on < o.until)) : handsOn ? accompaniment(f, from, -1).filter((n) => (movedOut.has(lineKey(n.voice, n.on, n.midi)) || (n.voice !== 0 && !(n.voice === 1 && lhMine(n.on)))) && (o.until === undefined || n.on < o.until)) : accompaniment(f, from, take || movedOut.size ? -1 : played[0]).filter((n) => (n.band || (take && inTake(n.on) ? n.voice !== take.voice : !played.includes(n.voice) || movedOut.has(lineKey(n.voice, n.on, n.midi)))) && !sweepKeys.has(lineKey(n.voice, n.on, n.midi)) && (o.until === undefined || n.on < o.until));
+    // D1291, LISTEN: every voice the band's (the played voice too); D1292: the notes sounding at the start carried in.
+    this.others = o.allBand ? accompaniment(f, from, -1, !!o.carry).filter((n) => o.until === undefined || n.on < o.until) : o.solo || o.her ? [] : line ? accompaniment(f, from, -1).filter((n) => !line.keys.has(lineKey(n.voice, n.on, n.midi)) && (o.until === undefined || n.on < o.until)) : handsOn ? accompaniment(f, from, -1).filter((n) => (movedOut.has(lineKey(n.voice, n.on, n.midi)) || (n.voice !== 0 && !(n.voice === 1 && lhMine(n.on)))) && (o.until === undefined || n.on < o.until)) : accompaniment(f, from, take || movedOut.size ? -1 : played[0]).filter((n) => (n.band || (take && inTake(n.on) ? n.voice !== take.voice : !played.includes(n.voice) || movedOut.has(lineKey(n.voice, n.on, n.midi)))) && !sweepKeys.has(lineKey(n.voice, n.on, n.midi)) && (o.until === undefined || n.on < o.until));
     // D302: the others joined and detached, the reading's marks on every entry of the subject.
     // D309: each instrument's table, the fugue's character, the piano's levels from the whole score (never the player's part).
     // D385: a whole-piece reading's marks on every voice (its slurs, dots, joins), its plan (dynamics, palettes) on the piano.
@@ -509,7 +510,10 @@ export class ProtoGame {
     // D413: his demonstration (a WATCH: Bach plays) counted in by nobody: a short silent lead, then he begins.
     // D1129: the entry first: the demonstration's lead (demoLead) is measured at it, on a tempo map's rate.
     this.entry = from;
-    this.start = o.wait || o.waitFirst ? from - this.beat : o.demo ? from - this.demoLead() : o.countBeats ? from - o.countBeats * this.beat : countInStart(f, from, this.tps * this.rate(from));
+    // D1291: LISTEN begins after a short silent lead (a beat, at most 0.3 s), wherever it starts (no count-in: nobody has to come
+    // in); the drums' bars counted from one beat before the piece, so a run begun mid-piece plays the same bar of the pattern.
+    this.barBase = o.allBand ? -this.beat : null;
+    this.start = o.allBand ? from - Math.min(this.beat, 0.3 * this.tps * this.rate(from)) : o.wait || o.waitFirst ? from - this.beat : o.demo ? from - this.demoLead() : o.countBeats ? from - o.countBeats * this.beat : countInStart(f, from, this.tps * this.rate(from));
     this.end = (o.until ?? f.length) + this.beat;
     this.opt = options(f.tpq, this.bpm, "easy");
     // D317: the windows the lab's (MECH; by default options' 250 ms either side).
@@ -535,7 +539,8 @@ export class ProtoGame {
     this.anchorAt = chip.ctx.currentTime + 0.15;
     this.anchorTick = this.start;
     // D413: the beats kept on the passage's grid under his shorter lead (one before the first sounding, unheard).
-    this.nextBeat = o.demo && !o.wait ? this.entry - this.beat : this.start;
+    // D1291: LISTEN's beats on the grid too (its lead may be shorter than a beat).
+    this.nextBeat = (o.demo || o.allBand) && !o.wait ? this.entry - this.beat : this.start;
     // D328, THE LAB's BAND TIME (band-time.ts): the band waits for the player, or follows; never in the game (MECH.bandTime "fixed").
     // D340: a chorale's band WAITS (its own `bandTime`) after each fermata, as at a cadence, whatever MECH says.
     const bandMode = MECH.bandTime !== "fixed" ? MECH.bandTime : (f.bandTime ?? "fixed");
@@ -2544,6 +2549,8 @@ export class ProtoGame {
   countEach = 1;
   /** D491: the count's clicks done at this tick, the beats return to the bar's grid. */
   snapBeat: number | null = null;
+  /** D1291, LISTEN: the tick the drums count their bars from (the start of a whole run), so a run begun mid-piece keeps the pattern's bar; null: the run's own start. */
+  barBase: number | null = null;
   /** D491: the notes already due at the pause point (onsets before it) keep a late window from it, until this tick. */
   overdue: { at: number; until: number } | null = null;
   /**

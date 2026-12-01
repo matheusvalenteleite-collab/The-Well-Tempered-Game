@@ -14,7 +14,7 @@ import { type BandChain } from "./band-fx.ts";
 import { SmoothClock } from "./headphones.ts";
 import { heldChange, isPedal, liveRegistration, onLiveRegistration, organPatchOf, type Registration } from "./registration.ts";
 import { bandRegistration } from "./colour.ts";
-import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument, TAMB_FILES } from "./sampled.ts";
+import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument, setVowelsWanted, TAMB_FILES } from "./sampled.ts";
 import { bowGain, bowTone, brassMix, breathGain, breathTone, breathVib, BRIGHT_SPAN, fingerVib, holdMode, landing, messaGain, pulseWave, swellBrass, swellGain, TOUCH_NEUTRAL, TOUCH_TAU, touchKind, touchLevelDb, tremRate, vibDepth, wahAt, widthOf } from "./touch-expr.ts";
 import { fuzzCurve, isGuitarSample, pickLanding } from "./guitar.ts";
 import { lipVib, swayHold, TREMULANT_SWAY, tremulantAt } from "./shake-voice.ts";
@@ -73,6 +73,26 @@ export { voicing, darkHall, clocked, stairCurve } from "./chip/curves.ts";
 export class Chip {
   readonly ctx: AudioContext;
   master: GainNode;
+  /** D1293: the output's last stage (gain 1), for LISTEN's jumps only: everything, room and recordings included, faded out and back in. */
+  gate!: GainNode;
+  /** D1293: a jump begins: the whole output faded out over `s` seconds (no click); the time (audio clock) it is silent. */
+  jumpOut(s = 0.06): number {
+    const g = this.gate.gain;
+    const t = this.ctx.currentTime;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(0, t + s);
+    return t + s;
+  }
+  /** D1293: a jump lands: the output faded back in from `at` (audio clock) over `s` seconds. */
+  jumpIn(at = this.ctx.currentTime, s = 0.03) {
+    const g = this.gate.gain;
+    const t = Math.max(at, this.ctx.currentTime);
+    g.cancelScheduledValues(this.ctx.currentTime);
+    g.setValueAtTime(0, this.ctx.currentTime);
+    g.setValueAtTime(0, t);
+    g.linearRampToValueAtTime(1, t + s);
+  }
   /** D1176: the master's level past its soften (a sound with its own top: the new pandeiro). */
   private afterSoften: GainNode;
   bus: AudioNode;
@@ -145,6 +165,10 @@ export class Chip {
   stolen = 0;
   /** D1088: of those, notes that were not a doubling instrument's (Play.spare); D1096: nor an accompanying instrument's of a big chorus: a sung voice's, the continuo's, a small piece's. */
   stolenOwn = 0;
+  /** D1270: own notes (a voice's, the continuo's) cut before their written end. */
+  stolenSounding = 0;
+  /** D1270: any note cut before its written end. */
+  stolenAnySounding = 0;
   failed = 0;
 
   /** D722: `offline`, a render's context (RECORD YOUR FUGUE's MP3): the chip plays into it, faster than real time. */
@@ -188,7 +212,10 @@ export class Chip {
     const ceiling = (this.ceiling = ctx.createWaveShaper());
     ceiling.curve = softClipCurve();
     ceiling.oversample = "4x";
-    this.master.connect(soften).connect(squeeze).connect(limit).connect(trim).connect(ceilIn).connect(ceiling).connect(ctx.destination);
+    // D1293: the very last stage a gate at 1 (nothing heard changes), closed and opened only by LISTEN's jumps (jumpOut, jumpIn).
+    const gate = (this.gate = ctx.createGain());
+    gate.gain.value = 1;
+    this.master.connect(soften).connect(squeeze).connect(limit).connect(trim).connect(ceilIn).connect(ceiling).connect(gate).connect(ctx.destination);
     // D1176: the way in after the master's soften (the room's return comes in there too): a sound with its own top (the new pandeiro's jingles).
     this.afterSoften = ctx.createGain();
     this.afterSoften.gain.value = this.master.gain.value;
@@ -911,6 +938,9 @@ export class Chip {
       if (!old) return;
       old.stolen = true;
       if (!old.spare) this.stolenOwn++;
+      // D1270: a sung voice's or the continuo's note cut while it still sounds (not in its release): what the cap really costs.
+      if (!old.spare && old.end > t) this.stolenSounding++;
+      if (old.end > t) this.stolenAnySounding++;
       try {
         old.sd.stop(t);
       } catch {
@@ -942,6 +972,8 @@ export class Chip {
       else if (pieceLayoutNow()?.only) setPieceLayout(null);
       this.pieceLevel({ id: opening.piece });
     }
+    // D1273: a singer's vowel sets only for the vowels this piece sings.
+    setVowelsWanted(opening?.vowels);
     const plans = soundPlans(pitches, lead, backingOn() ? this.drumStyle() : null, opening);
     const staged = plans.map((plan) => loadPlanStaged(this.ctx, plan, phone));
     // D542: the opening's zones (the first bars' recordings) awaited apart: the first notes with real samples.

@@ -1,0 +1,56 @@
+<title>LISTEN Jumps</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: one column; a card per instrument with three players (A, B, C) side by side, stacked on a phone. */
+:root { --bg: #f3f1ec; --fg: #1d1a22; --muted: #5d5866; --line: #d8d3ca; --card: #fbfaf7; --accent: #b8322a;
+  --disp: "Press Start 2P", ui-monospace, monospace; --body: "IBM Plex Sans", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #14121a; --fg: #ece8f2; --muted: #a59fb0; --line: #34303d; --card: #1b1823; --accent: #ff7a6e; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #14121a; --fg: #ece8f2; --muted: #a59fb0; --line: #34303d; --card: #1b1823; --accent: #ff7a6e; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 28px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 18px/1.4 var(--disp); margin: 0 0 10px; }
+h2 { font-size: 16px; margin: 0 0 2px; }
+p { max-width: 68ch; }
+.muted { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.card { background: var(--card); border: 1px solid var(--line); padding: 14px 16px; margin: 14px 0; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.row > div { min-width: 0; }
+@media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+.tag { font: 9px/1 var(--disp); color: var(--accent); margin-bottom: 6px; }
+audio { width: 100%; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+dt { font: 9px/1.8 var(--disp); color: var(--accent); }
+dd { margin: 0; }
+.q { border-left: 3px solid var(--accent); padding: 6px 0 6px 14px; margin: 22px 0; }
+</style>
+<div class="wrap">
+<h1>LISTEN: the jump</h1>
+<p>When the listener drags LISTEN's slider and lets go, the music jumps to another bar. Each clip plays about five seconds, jumps, and plays on for about eight. Every line is played by the game (nobody plays). The jump lands on the bar where the most notes are held across the bar line, so the difference shows.</p>
+<div class="card"><dl>
+<dt>A</dt><dd><b>Today's jump</b> (the developer SOUND LAB's): everything stops at once, and the notes still held at the new bar are lost (the tie or suspension is missing until the next note).</dd>
+<dt>B</dt><dd><b>Proposed:</b> the sound fades out in 60 ms, half a second of silence, then the new bar comes in with the held notes sounding.</dd>
+<dt>C</dt><dd><b>Held notes only:</b> as A (the room's echo dies away naturally), but with B's held notes at the new bar.</dd>
+</dl></div>
+<div id="cases"></div>
+<div class="q"><b>Question:</b> which jump should LISTEN use, A, B or C? Recommended: <b>B</b> (a clean skip, as in a media player, with nothing missing where it lands). If none is right, say what is wrong (too abrupt, too long a silence, the echo missed).</div>
+<p class="muted">Rendered by the game itself (tools/touch/listen-mode/render-jumps.cjs, D1294), each clip at the same loudness. A machine check: every note after each jump sounded at its time; B and C sounded every held note at the landing, A none.</p>
+</div>
+<script>
+const CASES = [
+  ["piano", "Piano", "WTC Book I, Fugue 1 in C major (the game's piano)", 4, 7, 1],
+  ["organ", "Organ", "Fugue in G minor BWV 578 (the chamber organ)", 10, 20, 1],
+  ["strings", "Strings", "WTC Book I, Fugue 4 in C♯ minor (STRING CONSORT)", 20, 102, 4],
+  ["harpsichord", "Harpsichord", "WTC Book II, Fugue 9 in E major (the harpsichord)", 8, 40, 2],
+  ["mass", "Mass", "Mass in B minor, Kyrie I (SWITCHED-ON, its sound in the game)", 30, 53, 5],
+];
+const el = document.getElementById("cases");
+for (const [k, name, what, from, to, held] of CASES) {
+  const d = document.createElement("div");
+  d.className = "card";
+  d.innerHTML = `<h2>${name}</h2><p class="muted">${what}: from bar ${from}, jump to bar ${to} (${held} note${held > 1 ? "s" : ""} held across its bar line)</p><div class="row">${["A", "B", "C"].map((v) => `<div><div class="tag">${v}</div><audio controls preload="none" src="${k}-${v}.mp3"></audio></div>`).join("")}</div>`;
+  el.append(d);
+}
+// One clip at a time.
+document.addEventListener("play", (e) => { for (const a of document.querySelectorAll("audio")) if (a !== e.target) a.pause(); }, true);
+</script>

@@ -7,6 +7,7 @@ import type { GuitarPlay } from "../guitar.ts";
 import type { HandsPlay } from "../synth-hands.ts";
 import type { Sounding } from "./damping.ts";
 import type { Timbre } from "./timbre.ts";
+import type { SungSyllable } from "../vox.ts";
 
 /** D210: a note not yet ended: when it began, whether it is the player's, whether it was let go to make room. */
 export type Live = { at: number; until: number; end: number; lead: boolean; stolen: boolean; sd: Sounding; w: number; spare?: number };
@@ -228,6 +229,14 @@ export interface Play {
   hands?: HandsPlay;
   /** D1061: the pick's place (0 near the neck, the soft edge .. 1 near the bridge, the strong edge), from the landing (landed). */
   pick?: number;
+  /**
+   * D1270 (trial), CAPELLA's singers (vox.ts): the syllable this note sings: its vowel (the recording set), and whether the note
+   * begins it (`first`: its onset consonants sung before the beat) and ends it (`last`: its coda sung at the note's end); a
+   * melisma's inner notes neither. `breath`: the singer breathes before it (a new phrase after a rest).
+   */
+  sung?: SungSyllable & { first: boolean; last: boolean; breath?: boolean; phraseDb?: number };
+  /** D1270: this note is a section's further singer (Patch.vox.section): its number (1, 2, ...): entered elsewhere in its recording, no breath of its own. */
+  voxTwin?: number;
 }
 
 /** D252, D322: notes sounding as one (the coupling's octave, the pedal's 16'): the second `shift` semitones from the first. */
