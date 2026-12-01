@@ -222,7 +222,7 @@ how many suites, picture-worlds, rights (Partita 1 metadata oddity; CC BY-SA fil
 The owner approved the glissando timed by the thumb after the listening page (D1072); `MECH.slideGlide` "speed" is the default
 on STRING CONSORT, BAROQUE BAND and ORCHESTRA & ORGAN. Left open: whether the lute's long-leap glissando (D426) should follow.
 
-## PSYCH guitar: plain at the tap, effects by gesture (owner, 28 November 2026; APPROVED to prototype; no work yet)
+## PSYCH guitar: plain at the tap, effects by gesture (owner, 28 November 2026; PROTOTYPE BUILT 1 Dec, D1199: behind PSYCH_FX.on, waiting for the owner's ear: https://claude.ai/artifact/LGkwWeeV5GhQVmVA29Kt7m; on approval, a developer switch and play.html's default as D1190)
 
 The owner: "the psych guitar seems too much at its basic sound. Things like delay and big effects ought to be such that you can
 add them by doing horizontal and vertical things, but not immediately on by simply tapping". Today the fuzz is baked into the

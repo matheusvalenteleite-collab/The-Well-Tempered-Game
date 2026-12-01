@@ -13,6 +13,12 @@ import { type BowCmd, dampMulFor, LIFT_TAU, rampTrim, RELEASE_MAX_S, type Soundi
 import { halt, oneInstrument, organSwell, PHONE_VOICES, PLENO_SCALE, scoopShift, soundingPitch } from "./basics.ts";
 import { BLOOM, bloomOf, type GuitarCmd, HARD_PICK, isGuitarSample, LEFT_HAND } from "../guitar.ts";
 import { hz } from "../tuning.ts";
+import { type FxNote, psychFxNote } from "./psych-fx-note.ts";
+
+/** D1199: the last player note with PSYCH's pedalboard (a join carries its fuzz and echo on: fxCarry). */
+const FX_LAST = new WeakMap<object, FxNote>();
+/** D1199: where the last pedalboard stands now (a join's carry). */
+const fxCarry = (chip: object, now: number): { fuzz: number; echo: number } => FX_LAST.get(chip)?.state(now) ?? { fuzz: 0, echo: 0 };
 import { BRASS_EDGE, BRASS_NEUTRAL, brassEdgeDb, brassMix, brassOf, GUITAR_VIB, LUTE_TAU } from "../touch-expr.ts";
 import type { TremulantParts } from "./timbre.ts";
 import { LIP_VIB } from "../shake-voice.ts";
@@ -364,13 +370,19 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // D1172: a trill's gates (the organ's keys) or dips (the lips' slur), between the envelope and the dynamics.
   const gate = trillGate(ctx, bag, p, t);
   const into = gate ? (g.connect(gate), gate) : g;
+  // D1199: PSYCH's fuzz guitar's own pedalboard (psych-fx.ts), in the lane's fuzz's place, into the lane "guitarFx".
+  const fxLane = gs && p.guitar?.fx && p.lead ? self.chain?.lane("guitarFx") : null;
+  // A join (the left hand's, no new pick) carries the pedals on from the note before; a fresh pick starts plain.
+  const fxN = fxLane ? psychFxNote(ctx, bag, t, fxLane, self.mine.gain.value, p.guitar!.fx!.beat ?? 0.5, p.guitar!.lh ? fxCarry(self, t) : { fuzz: 0, echo: 0 }) : null;
+  if (fxN) FX_LAST.set(self, fxN);
+  const outTo = fxN ? fxN.input : self.busOf(p, pt);
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
     src.connect(g);
-    into.connect(dyn).connect(pan).connect(self.busOf(p, pt));
+    into.connect(dyn).connect(pan).connect(outTo);
   } else {
     src.connect(g);
-    into.connect(dyn).connect(self.busOf(p, pt));
+    into.connect(dyn).connect(outTo);
   }
   self.send(pan ?? dyn, p.room, bag);
   // D297: the preset's own effect (the echo, the hall), from this voice's patch.
@@ -511,6 +523,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   const ownTau = re ? Math.max(0.005, re.r / 3) : dm ? damp || UNDAMPED_TAU : plucked ? 0.012 + 0.02 * Math.max(0, Math.min(1, (72 - midi) / 36)) : 0.03;
   /** `handover`: let go as the next note of its voice is struck (a legato's overlap), not lifted alone. */
   const letGo = (s: number, tie = 0, lift = false, handover = false) => {
+    fxN?.lift(s);
     if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(s);
     else (g.gain.cancelScheduledValues(s), g.gain.setValueAtTime(levelAt(s), s)); // flat after the attack, unless Patch.rec shapes it
     // D302: a held note joined to the next goes over the crossfade (`tie`), not its own release.
@@ -613,6 +626,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
       gs.acc.gain.setTargetAtTime(1, now + 0.012, HARD_PICK.accentTau);
       return;
     }
+    if (cmd.kind === "fx") return fxN?.cmd(cmd);
     if (!p.guitar?.amp) return;
     const b = bloomOf(cmd.v, now - t);
     if (!fb) {

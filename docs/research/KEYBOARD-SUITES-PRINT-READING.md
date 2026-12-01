@@ -180,6 +180,10 @@ Sign sources: pental's seven files and pental's whole-suite file (both carry sig
 - **Tempo words:** none in Partita 3 (Fantasia, Allemande, Courante, Sarabande, Burlesca, Scherzo, Gigue); metres 3/8, C, 3/4, 3/4, 3/4, 2/4, 12/8.
 - **Not viewed:** Partitas 4 and 5; the French and English Suites.
 
+## Partita 4 (BWV 828), ninth run: page map only (1 December 2026); no signs read
+
+BG 3 pp. 82-101, PDF = page + 16 (98-117), seen at contact-sheet size: Ouverture pp. 82-87 (heading "Ouverture."; a slow opening and a fast fugal section, with a metre change, not read), Allemande pp. 88-91, Courante pp. 92-93, Aria pp. 94-95 (second half starts on 94-95), Sarabande pp. 95-97, Menuet pp. 97-98 (heading "Menuet."), Gigue pp. 98-101 (heading "Gique."). **Why no signs:** the only sign source is Mutopia's share-alike file, which the repo does not store, so there is nothing to count against and D1151 (a) calls for every sign to be read by eye (about 20 pages). That is a run of its own, like Partita 6. First look (p. 82, Ouverture, bars 1-17 or so): about 12 short trills on the page, over the slow section's dotted chords, cut time (¢), no tempo word on the page heading; not placed bar by bar. The Ouverture alone is dense enough (pp. 82-87) to need a session of its own.
+
 ## Partita 6 (BWV 830): BG 3 pp. 116-136, PDF = page + 16
 
 Allemanda (pp. 122-123): signs in `read.tsv`, disagreement bars in `notes.tsv`. BG heads it "Allemande". Common time,

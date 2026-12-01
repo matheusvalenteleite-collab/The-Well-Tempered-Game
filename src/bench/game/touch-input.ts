@@ -5,7 +5,7 @@ import { PAD_SPLIT, SWEEP_STEP } from "./scoring.ts";
 import { bowedNow, BowHand } from "../bowing.ts";
 import { BAR, dynamic, levelOf } from "../protos.ts";
 import { MECH } from "../mechanics.ts";
-import { GuitarHand, guitarNow } from "../guitaring.ts";
+import { fxNow, GuitarHand, guitarNow } from "../guitaring.ts";
 import { handsNow, SynthHand } from "../synthing.ts";
 import { voicing } from "../../touch/chip.ts";
 import { StrikeSlot } from "../../touch/hard-tap.ts";
@@ -37,7 +37,7 @@ export function down(self: ProtoGame, id: number, c: Contact, ts: number) {
   // D1055 (MECH.bow): the thumb's bow from its landing (its place along its own bar, in px).
   if (bowedNow() && self.proto.layout === "bars") h.bow = new BowHand(self.evMs(), h.land * c.w * BAR, c.w * BAR);
   // D1061 (MECH.guitar): the thumb's pick and bend from its landing (strength across its bar).
-  if (MECH.guitar && self.proto.layout === "bars" && guitarNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch)) h.guitar = new GuitarHand(self.evMs(), h.land, c.w * BAR);
+  if (MECH.guitar && self.proto.layout === "bars" && guitarNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch)) h.guitar = new GuitarHand(self.evMs(), h.land, c.w * BAR, fxNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch));
   // D1158 (MECH.synth): the thumb's flick, push and shake on a synthesizer's or chip's note (synthing.ts).
   if (MECH.synth && self.proto.layout === "bars" && handsNow()) h.synth = new SynthHand(self.evMs(), h.land, c.w * BAR);
   self.lastLand[h.k] = h.land;

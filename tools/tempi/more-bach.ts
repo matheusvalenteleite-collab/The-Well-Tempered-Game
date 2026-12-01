@@ -162,7 +162,9 @@ const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2
  * back at 72 with shared runs"): NORMAL is the reference; the runs too quick for the player are shared with the band instead (the
  * player strikes every other note, the band sounds the ones between: src/bench/shared-runs.ts).
  */
-const NEVER_SLOWED = new Set(["bwv543-2"]);
+// D1201: and the organ works the busiest rule had slowed (the owner, 1 Dec 2026: "proceed with the organ works"; the rule above): the
+// Orgelbüchlein's 607, 612, 616, 617, the Schübler 650, Clavier-Übung III's 675 and 676.
+const NEVER_SLOWED = new Set(["bwv543-2", "bwv607", "bwv612", "bwv616", "bwv617", "bwv650", "bwv675", "bwv676"]);
 /** The chorales: the chorale mode's ♩ = 60; a chorale in 3/2 at 𝅗𝅥 = 40. */
 const choraleRef = (p: Piece) => (p.meter === "3/2" ? 80 : 60);
 
