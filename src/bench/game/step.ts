@@ -106,7 +106,8 @@ export function step(self: ProtoGame): boolean {
     }
     // The beat's place in its bar, by the bars as written (D184: counted from the count-in, a bar of
     // three put the downbeat on its last beat).
-    const n = Math.round((self.nextBeat - self.start) / B);
+    // D1291: LISTEN counts from the start of a whole run (barBase), so a jump keeps the pattern's bar.
+    const n = Math.round((self.nextBeat - (self.barBase ?? self.start)) / B);
     const inBarBeat = Math.round(inBar(self.f, self.nextBeat) / B) % PB;
     const accent = inBarBeat === 0;
     // D177: past the count-in, a band's rhythm section plays the beat instead of the click.
@@ -135,7 +136,8 @@ export function step(self: ProtoGame): boolean {
     // D369: the lessons' metronome (LESSON_CLICK) softer than the count-in, on every beat of the take.
     const ckGain = ck?.gain ?? 0.12;
     // D413: his demonstration clicks no count-in (nor the bar after a pause).
-    const clickGain = counting && self.o.demo ? 0 : counting || !ck ? (counting ? (kimiko ? 0.05 : 0.12) : 0) : self.nextBeat < ck.full ? ckGain : self.nextBeat >= ck.gone ? 0 : ckGain * (1 - (self.nextBeat - ck.full) / Math.max(1, ck.gone - ck.full));
+    // D1291: nor LISTEN (nobody to count in).
+    const clickGain = counting && (self.o.demo || self.o.allBand) ? 0 : counting || !ck ? (counting ? (kimiko ? 0.05 : 0.12) : 0) : self.nextBeat < ck.full ? ckGain : self.nextBeat >= ck.gone ? 0 : ckGain * (1 - (self.nextBeat - ck.full) / Math.max(1, ck.gone - ck.full));
     if (!band && clickGain > 0.004) ch.tick(self.timeAt(self.nextBeat), accent, clickGain);
     self.nextBeat += B;
   }
@@ -319,6 +321,8 @@ export function step(self: ProtoGame): boolean {
   self.holdOvers();
   // D457: a take played back: shown as it was judged, nothing judged now.
   if (self.listen) self.listenStep(horizon);
+  // D1291, LISTEN: the band sounds the played voice; its track (drawn as the player's) marked played as each note's time comes.
+  if (self.o.allBand) for (const t of self.tracks) for (const n of t.notes) if (n.state === "pending" && n.on <= self.now) (n.state = "hit"), (n.at = n.on);
   for (const b of self.backing) self.playTake(b, horizon);
   self.sweepMisses(self.now);
   self.judgeEntries();

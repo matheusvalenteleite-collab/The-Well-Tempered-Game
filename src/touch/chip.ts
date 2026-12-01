@@ -73,6 +73,26 @@ export { voicing, darkHall, clocked, stairCurve } from "./chip/curves.ts";
 export class Chip {
   readonly ctx: AudioContext;
   master: GainNode;
+  /** D1293: the output's last stage (gain 1), for LISTEN's jumps only: everything, room and recordings included, faded out and back in. */
+  gate!: GainNode;
+  /** D1293: a jump begins: the whole output faded out over `s` seconds (no click); the time (audio clock) it is silent. */
+  jumpOut(s = 0.06): number {
+    const g = this.gate.gain;
+    const t = this.ctx.currentTime;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(0, t + s);
+    return t + s;
+  }
+  /** D1293: a jump lands: the output faded back in from `at` (audio clock) over `s` seconds. */
+  jumpIn(at = this.ctx.currentTime, s = 0.03) {
+    const g = this.gate.gain;
+    const t = Math.max(at, this.ctx.currentTime);
+    g.cancelScheduledValues(this.ctx.currentTime);
+    g.setValueAtTime(0, this.ctx.currentTime);
+    g.setValueAtTime(0, t);
+    g.linearRampToValueAtTime(1, t + s);
+  }
   /** D1176: the master's level past its soften (a sound with its own top: the new pandeiro). */
   private afterSoften: GainNode;
   bus: AudioNode;
@@ -188,7 +208,10 @@ export class Chip {
     const ceiling = (this.ceiling = ctx.createWaveShaper());
     ceiling.curve = softClipCurve();
     ceiling.oversample = "4x";
-    this.master.connect(soften).connect(squeeze).connect(limit).connect(trim).connect(ceilIn).connect(ceiling).connect(ctx.destination);
+    // D1293: the very last stage a gate at 1 (nothing heard changes), closed and opened only by LISTEN's jumps (jumpOut, jumpIn).
+    const gate = (this.gate = ctx.createGain());
+    gate.gain.value = 1;
+    this.master.connect(soften).connect(squeeze).connect(limit).connect(trim).connect(ceilIn).connect(ceiling).connect(gate).connect(ctx.destination);
     // D1176: the way in after the master's soften (the room's return comes in there too): a sound with its own top (the new pandeiro's jingles).
     this.afterSoften = ctx.createGain();
     this.afterSoften.gain.value = this.master.gain.value;

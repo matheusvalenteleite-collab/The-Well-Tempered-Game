@@ -6,7 +6,9 @@ this might help novice players who don't know bach beforehand, get acquainted wi
 draggable thing like a media player, allowing one to skip and jump to other sections etc throughout whole piece. … a lot of
 planning and structuring … before any builds. do it professionally."
 
-**Status:** analysis and designs only. Nothing is built in `src/` until the owner approves a design through the coordinator.
+**Status:** approved (D1291: design A; Q2 and Q3 yes). Phase 0 (the engine, D1291-D1293) done; its listening page of jumps
+(D1294, https://claude.ai/artifact/Xtf8KcPHXEEmgnck6tUfa6) waits for the owner's ear. Phase 1 (the MVP, developer view) next.
+Phase 0 moved one item to phase 1: the music box drawn behind a jump (a drawing matter of LISTEN's screen).
 Mockups (three designs, drawn at phone size): https://claude.ai/artifact/1ZmRJSegLaoeCZVoescKew (source:
 `docs/design/listen-mode-mockups.html`).
 

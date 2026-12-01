@@ -81,6 +81,8 @@ export interface OtherNote {
   as?: { seat: number; gain: number; pan?: number };
   /** D1102: a band-only note's own ornament signs (BandVoice.orn). */
   orn?: string;
+  /** D1292: begun before the run's start tick and still sounding there: sounded from the start tick for what is left of it (LISTEN's jumps). */
+  carried?: true;
 }
 
 /**
@@ -88,16 +90,25 @@ export interface OtherNote {
  * voices' notes, every one (the played voice's divisi too), each as its parent voice (`band` set):
  * whoever filters the band by the voices played keeps them.
  */
-export function accompaniment(f: TouchFugue, from: number, played: number): OtherNote[] {
+export function accompaniment(f: TouchFugue, from: number, played: number, carry = false): OtherNote[] {
   const out: OtherNote[] = [];
+  // D1292: with `carry`, a note begun before `from` and sounding past it is kept, from `from` for what is left of it (no ornament: its
+  // signs belong to its onset). Only LISTEN asks it (Options.carry); every other run starts with the notes begun at or after `from`.
+  const held = (on: number, dur: number) => carry && on < from && on + dur > from;
   f.voices.forEach((notes, v) => {
     if (v === played) return;
-    for (const [on, dur, midi, step] of notes) if (on >= from) out.push({ on, dur, midi, step, voice: v });
+    for (const [on, dur, midi, step] of notes) {
+      if (on >= from) out.push({ on, dur, midi, step, voice: v });
+      else if (held(on, dur)) out.push({ on: from, dur: on + dur - from, midi, step, voice: v, carried: true });
+    }
   });
   for (const b of f.bandVoices ?? []) {
     const orn = b.orn ? new Map(b.orn.map(([on, midi, signs]) => [`${on}:${midi}`, signs])) : null;
     for (const [on, dur, midi, step] of b.notes) {
-      if (on < from) continue;
+      if (on < from) {
+        if (held(on, dur)) out.push({ on: from, dur: on + dur - from, midi, step, voice: b.of, band: true, carried: true, ...(b.as ? { as: b.as } : {}) });
+        continue;
+      }
       const signs = orn?.get(`${on}:${midi}`);
       out.push({ on, dur, midi, step, voice: b.of, band: true, ...(b.as ? { as: b.as } : {}), ...(signs ? { orn: signs } : {}) });
     }
