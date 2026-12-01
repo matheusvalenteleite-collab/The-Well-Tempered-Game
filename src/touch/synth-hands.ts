@@ -32,10 +32,17 @@ export const HANDS_OF: Readonly<Record<string, HandsKind>> = {
   gameboy: "gameboy",
   super16: "super16",
 };
-/** The design a preset's player notes have under MECH.synth, or undefined (not a Batch 3 sound, or not built yet). */
+/**
+ * D1190 (WTC 3.61): the sounds whose hands every player has (the owner, 1 Dec 2026, after round three: "release to players"):
+ * SWITCHED-ON, GAME BOY, TOMITA. The others built (CLASSIC CHIP, SID 64, VOCAL SYNTH: round one's, not approved) only where
+ * HANDS_SCOPE.all is set (the developer view's SYNTH & CHIP HANDS · ALL SIX).
+ */
+export const HANDS_RELEASED: ReadonlySet<HandsKind> = new Set<HandsKind>(["switchedOn", "gameboy", "tomita"]);
+export const HANDS_SCOPE: { all: boolean } = { all: false };
+/** The design a preset's player notes have under MECH.synth, or undefined (not a Batch 3 sound, not built, or not released). */
 export const handsOf = (presetId: string | undefined): HandsKind | undefined => {
   const k = presetId ? HANDS_OF[presetId] : undefined;
-  return k && HANDS_BUILT.has(k) ? k : undefined;
+  return k && HANDS_BUILT.has(k) && (HANDS_SCOPE.all || HANDS_RELEASED.has(k)) ? k : undefined;
 };
 
 const clamp01 = (x: number) => (Number.isFinite(x) ? Math.max(0, Math.min(1, x)) : 0.5);

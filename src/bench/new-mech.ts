@@ -5,6 +5,7 @@
  * D1060 (WTC 3.36): the owner ("I like new mechanics, it can ship to main game as default for string instruments"): the bow is
  * play.html's default for every player; the developer view's switch now turns it OFF (kept as "off"), unlocked devices only.
  */
+import { HANDS_SCOPE } from "../touch/synth-hands.ts";
 import { lockMech } from "./mechanics.ts";
 import { setBowLayersWanted } from "../touch/sampled.ts";
 import { unlocked } from "./unlock.ts";
@@ -90,31 +91,34 @@ export function saveTilt(on: boolean) {
 }
 
 /**
- * D1158-D1159, SYNTH & CHIP HANDS (Batch 3: the synthesizers' and chips' flick, push and shake; MECH.synth): developer-only, OFF for
- * every player. Only an unlocked device that switched it on (the developer view's SETTINGS, kept as "on", SYNTH_KEY) has it, from the
- * page's next load. (BERLIN SCHOOL and its lingering knob, D1153 (3), are not built yet: no switch for them.)
+ * D1158-D1159, SYNTH & CHIP HANDS (Batch 3: the synthesizers' and chips' flick, push and shake; MECH.synth). D1190 (WTC 3.61, the
+ * owner: "release to players"): on for every player at play.html's load for SWITCHED-ON, GAME BOY and TOMITA (synth-hands.ts
+ * HANDS_RELEASED), as the guitars' hands (D1066). An unlocked device's switch (SYNTH_KEY): "off" none; absent the players' three;
+ * "all" every built sound (CLASSIC CHIP, SID 64, VOCAL SYNTH too: round one's, for the lab; the old "on" read as "all").
  */
 export const SYNTH_KEY = "tg-synth-hands-v1";
-const kept = (key: string): boolean => {
+export type SynthMode = "off" | "players" | "all";
+export function synthMode(): SynthMode {
   try {
-    return typeof localStorage !== "undefined" && localStorage.getItem(key) === "on";
+    const v = typeof localStorage === "undefined" ? null : localStorage.getItem(SYNTH_KEY);
+    return v === "off" ? "off" : v === "all" || v === "on" ? "all" : "players";
   } catch {
-    return false;
+    return "players";
   }
-};
-const keep = (key: string, on: boolean) => {
+}
+export function saveSynth(mode: SynthMode) {
   try {
-    if (on) localStorage.setItem(key, "on");
-    else localStorage.removeItem(key);
+    if (mode === "players") localStorage.removeItem(SYNTH_KEY);
+    else localStorage.setItem(SYNTH_KEY, mode);
   } catch {
     /* this visit only */
   }
-};
-export const synthStored = (): boolean => kept(SYNTH_KEY);
-export const saveSynth = (on: boolean) => keep(SYNTH_KEY, on);
-/** At the page's start (play.html): the synthesizers' and chips' hands on only for an unlocked device that switched them on. */
+}
+/** At the page's start (play.html): the hands on for every player (the released three); an unlocked device as its switch says. */
 export function applySynth(): boolean {
-  const on = unlocked() && synthStored();
+  const mode: SynthMode = unlocked() ? synthMode() : "players";
+  HANDS_SCOPE.all = mode === "all";
+  const on = mode !== "off";
   if (on) lockMech({ synth: true });
   return on;
 }

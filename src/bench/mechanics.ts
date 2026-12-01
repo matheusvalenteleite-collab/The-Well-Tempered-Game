@@ -363,7 +363,7 @@ export const MECH_DEFAULTS = {
   guitar: false,
   /** PSYCH's guitars and the phone's tilt: leaning toward the amp a held note's feedback; steering a stompbox (left the vibe, right the fuzz). play.html's default (D1066); off in the Lab. */
   tilt: false,
-  // THE SYNTHESIZERS' AND CHIPS' HANDS (D1158-D1159: src/touch/synth-hands.ts, src/bench/synthing.ts, src/touch/chip/hands.ts). Developer-only, off for every player.
+  // THE SYNTHESIZERS' AND CHIPS' HANDS (D1158-D1159: src/touch/synth-hands.ts, src/bench/synthing.ts, src/touch/chip/hands.ts). D1190: play.html's default for SWITCHED-ON, GAME BOY and TOMITA (new-mech.ts applySynth); off in the Lab.
   /** Batch 3: the player's notes on SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH (then the rest): a flick the attack's bite, a push the tone knob, a shake the motion. Only the developer view's SYNTH & CHIP HANDS switch turns it on. */
   synth: false,
   // REPEAT (D1081: src/bench/repeat.ts): developer-only, off for every player; the developer view's REPEAT (DEV) switch turns it on.
@@ -377,6 +377,9 @@ export const MECH_DEFAULTS = {
   choroPerc: "off" as "off" | "pandeiro" | "pandeiro2",
   // CHORINHO'S FLUTE (D1174, the game's since D1177: src/touch/choro-flute.ts): played as a choro flautist plays it, by the piece; PSYCH's flute's detached notes entered where they speak.
   choroFlute: "piece" as "piece" | "off" | "choro" | "choroVib",
+  // EVERY WIND BY THE PIECE (D1182, src/touch/wind-art.ts): off until the owner has listened. "off" the old sound (a joined note a string's bow change, a detached one in its breath swell).
+  /** "piece": each wind tongued and slurred as its players do, by the piece's style, entered where its recording speaks, its vibrato as its tradition asks. */
+  windArt: "off" as "off" | "piece",
 };
 
 export type Mech = { -readonly [K in keyof typeof MECH_DEFAULTS]: (typeof MECH_DEFAULTS)[K] };
@@ -623,6 +626,7 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "bandDriftMaxMs", group: "BAND TIME", label: "Following: drift cap", help: "FOLLOWS: how far the band may fall behind (or run ahead of) the written time by its tempo; it is pulled back toward it and gives way no further.", kind: "number", min: 50, max: 1000, step: 25, unit: "ms" },
   { key: "choroPerc", group: "BAND TIME", label: "CHORINHO's percussion (prototype)", help: "A prototype for the owner's listening: OFF is the game's. PANDEIRO: a recorded pandeiro played as a regional's (the thumb's bass muted then ringing, the fingertips and the heel with their jingles, the tresillo's accents, samba's early third and fourth sixteenths, varied by the fugue's acts). PANDEIRO 2: the same on a second pandeiro's recording, to compare. Never tied to your notes.", kind: "choice", options: [["off", "OFF (the game's)"], ["pandeiro", "PANDEIRO"], ["pandeiro2", "PANDEIRO 2"]] },
   { key: "choroFlute", group: "BAND TIME", label: "CHORINHO's flute", help: "D1177: BY THE PIECE is the game's: CHORINHO's flute tongued and slurred as a choro flautist plays (fast pieces slur two/tongue two, drier, little vibrato; moderate slur three/tongue one; slow ones more legato, more vibrato on the long notes), every note entered where its recording speaks, and PSYCH's flute's detached notes too. OFF: the old sound, for comparison. B and C: D1174's prototype (tongued on every eighth; C with its vibrato). Never a note added.", kind: "choice", options: [["piece", "BY THE PIECE (the game's)"], ["off", "OFF (the old sound)"], ["choro", "B (prototype)"], ["choroVib", "C (prototype + vibrato)"]] },
+  { key: "windArt", group: "BAND TIME", label: "Every wind by the piece (D1182)", help: "OFF is the game's for now. BY THE PIECE: CHORINHO's clarinet, VAUDEVILLE's clarinet, BOSSA NOVA's alto flute and sax, FLUTE & HARP's alto flute, JAZZ QUARTET's sax, BAROQUE BAND's oboe and the WIND QUINTET trials tongued and slurred as their players do (choro, baroque, swing, bossa, classical), each note entered where its recording speaks (no breath swell), a joined note no longer a string's bow change, vibrato as each tradition asks. Never a note added.", kind: "choice", options: [["off", "OFF (the old sound)"], ["piece", "BY THE PIECE"]] },
   { key: "glenn", group: "MECHANICS", label: "Glenn's mechanics (off: CLASSIC)", help: "D378: the game's since WTC 1.83; off, MECHANICS: CLASSIC, the game before it. D376: on harpsichord, lute and piano the note left rings until its thumb lifts (at most 400 ms, the piano 250); a slide on a keyboard strikes the next note and begins a slur to the next detach or strong beat; a slide arrives within 0.15 row, a shake's legs alternate; joined means a gap of 25 ms or less; an accent needs no hold; on strings, winds and voices two thumbs re-articulate and a slide glides, timed by the thumb.", kind: "bool" },
   { key: "cancel", group: "CANCELS", label: "A touch the phone takes back", help: "iOS sometimes cancels a touch when the other thumb lands.", kind: "choice", options: [["overlap", "Rings on while the other thumb is down (D308)"], ["always", "Always rings to its end (D293)"], ["lift", "Counts as a lift"]] },
 ];
