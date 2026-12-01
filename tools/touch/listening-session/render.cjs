@@ -7,7 +7,7 @@ const list = JSON.parse(fs.readFileSync(process.env.LIST || (__dirname + '/piece
 const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '', NO_READING = !!process.env.NO_READING;
 // D1189: FROM_BAR / TO_BAR render a passage (bars inclusive; else bar 1 to MAXS); ARTIC=subject,metre,words gives the piece the band's
 // articulation by the music (src/touch/music-articulation.ts, D1173; words: D1189) on this render's sound only (the game untouched).
-const PAD = process.env.PAD || 0, FROM_BAR = +(process.env.FROM_BAR || 0), TO_BAR = +(process.env.TO_BAR || 0), ARTIC = process.env.ARTIC ? Object.fromEntries(process.env.ARTIC.split(',').map((k) => [k, true])) : null;
+const TUNING = !!process.env.TUNING, MUTE = process.env.MUTE || '', PAD = process.env.PAD || 0, FROM_BAR = +(process.env.FROM_BAR || 0), TO_BAR = +(process.env.TO_BAR || 0), ARTIC = process.env.ARTIC ? Object.fromEntries(process.env.ARTIC.split(',').map((k) => [k, true])) : null;
 // D1166: READING=<wtc-reading/2 file> plays the piece by that reading (injected for this render only; the game is untouched).
 const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
 const INJECT = process.env.READING ? (() => {
@@ -27,14 +27,15 @@ const INJECT = process.env.READING ? (() => {
   for (const [sound, id, force] of list) {
     if (only.length && !only.includes(id)) continue;
     if (fs.existsSync(`${outDir}/${id}${SUF}.json`)) continue;
-    const ctx = await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
+    // D1270: MIX=computer renders the computer's mix (headphones: no touch, so not the phone's), else the phone's.
+    const ctx = await b.newContext(process.env.MIX === 'computer' ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
     const p = await ctx.newPage();
     p.on('pageerror', (e) => console.error('pageerror', id, e.message));
     await p.goto(`http://localhost:${PORT}/bench.html`);
     await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD]) => {
+    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE]) => {
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras(); await fm.loadPiece(id);
@@ -52,6 +53,8 @@ const INJECT = process.env.READING ? (() => {
       const { loadColours } = await import('/src/touch/colour.ts');
       await loadColours().catch(() => {});
       setPreset(sound); setBacking(true); setDrumStyle(f.id, 'home');
+      // D1270: TUNING=game renders at the sound's own tuning (INSTRUMENT DEFAULT, as the game sets it: CAPELLA at A = 415); else as before.
+      if (TUNING) { const T = await import('/src/touch/instrument-tuning.ts'); const tu = T.resolveTuning('instrument', sound, f.id); (await import('/src/touch/tuning.ts')).setTuning(tu.id, tu.a); }
       const drums = drumStyleFor(f.id, sound);
       const pr = presetById(sound); if (UNSLIM) pr.slim = undefined; const trio = await import('/src/touch/trio.ts');
       const n0 = f.voices.length;
@@ -79,7 +82,7 @@ const INJECT = process.env.READING ? (() => {
       const ch = new chipM.Chip(); window.AudioContext = Real; ch.lag = 0;
       await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[voice].map((n) => n[2]), chipM.openingOf(f));
       const proto = protoById('ladder');
-      const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true }, ch);
+      const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true, ...(MUTE ? { mute: MUTE === 'instruments' ? f.voices.map((_, i) => i).filter((i) => i < n0 && !f.families?.[i]?.startsWith('voice')) : MUTE.split(',').map(Number) } : {}) }, ch);
       g.wall = () => 0;
       const log = window.__wtc.watch(ch);
       { const st = g.notes.map((n) => n.step), mid = (Math.min(...st) + Math.max(...st)) / 2, rowH = 12, y0 = 200 + mid * rowH; g.rows = { yOf: (s) => y0 - s * rowH, stepAt: (y) => Math.round((y0 - y) / rowH), rowH, xOf: () => 0 }; }
@@ -96,7 +99,7 @@ const INJECT = process.env.READING ? (() => {
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
       return { reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
-    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD]).catch((e) => ({ error: String(e) }));
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${id}${SUF}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
     fs.writeFileSync(`${outDir}/${id}${SUF}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));

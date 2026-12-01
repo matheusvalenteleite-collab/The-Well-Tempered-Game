@@ -21,6 +21,7 @@ import { PIANO_TRILL } from "../../touch/piano-trill.ts";
 import { SWEEP_GRACE_S } from "./types.ts";
 import { chordOf, type LaneNote, sweep } from "../../touch/lanes.ts";
 import type { ProtoGame } from "../proto-game.ts";
+import { sungAt } from "../../touch/sung.ts";
 
 /** One frame: the beat (or the band) and the others scheduled ahead; the window panned; notes gone by marked missed. True at the end. */
 export function step(self: ProtoGame): boolean {
@@ -296,9 +297,12 @@ export function step(self: ProtoGame): boolean {
       const tk = q > 0 && trillMode === "organ" ? { trillKey: true } : q > 0 && trillMode === "lip" ? { legato: true, slur: true, from: parts[q - 1][2] } : null;
       const tj = tk ? tk : q > 0 && MECH.organTrillJoined && !!vv.patch?.pipe && !!orn && /[TtODU]/.test(orn.signs) ? { legato: true, retake: true, from: parts[q - 1][2] } : {};
       const art = { ...(q === 0 && jn.legato ? { legato: true, from: jn.from } : {}), ...tj, ...(last && jn.tie ? { tie: jn.tie } : {}), ...(last && jn.final ? { final: true } : {}), ...(last && jn.apart ? { apart: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.dampMul ? { dampMul: jn.dampMul } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}) };
+      // D1270 (trial): a singer who sings the words (Patch.vox): the syllable this part of the note sings (sung.ts), its onset on the first part only, its coda on the last.
+      const sg0 = vv.patch?.vox && !n.band ? sungAt(self.f, n.voice, n.on) : undefined;
+      const sung = sg0 ? { sung: { ...sg0, first: sg0.first && q === 0, last: sg0.last && last, breath: sg0.breath && q === 0 } } : {};
       const tdb = ptr?.db[q] ?? 0;
       const tr = ptr ? { vel: (jn.vel ?? 0) + tdb, dampMul: Math.max(PIANO_TRILL.dampMul, jn.dampMul ?? 1), altSample: ptr.partner[q] } : {};
-      const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, self.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...(!last ? { spare: SPARE_ORNAMENT } : spare ? { spare } : {}) });
+      const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, self.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...sung, ...(!last ? { spare: SPARE_ORNAMENT } : spare ? { spare } : {}) });
       if (sd) self.band.push({ sd, until: pat + plen + (last ? ext : 0) + 0.6, end: pat + plen + (last ? ext : 0) });
       if (sd && last && ext) self.bandT!.hold(hx, sd, orn ? pon + pdur : n.on + n.dur * sh.hold, sh.over + sh.nudge);
     }
