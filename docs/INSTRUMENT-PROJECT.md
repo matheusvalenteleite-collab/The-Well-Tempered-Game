@@ -145,7 +145,7 @@ loudness-matched), the owner's picks, then the builds of what was picked, all lo
 each with a narrow brief, its own worktree, a dev server port of its own (5320, 5330; the coordinator 5300), and no sound change outside
 a switch that is off by default. Workers report findings and clips, never progress. Research workers cite sources; nothing invented.
 
-**Decision numbers:** this project takes D1181-D1189, then D1200 on (the Batch 3 gestures session D1190-D1199; agreed 1 Dec).
+**Decision numbers:** this project takes D1181-D1189, then D1210 on (the Batch 3 gestures session D1190-D1199, the organ fugues session D1200-D1209; agreed 1 Dec).
 
 **Tracker** (update with every round):
 
