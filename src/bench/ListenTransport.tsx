@@ -5,13 +5,18 @@ import { useEffect, useRef, useState, type MutableRefObject, type PointerEvent a
 import { tr } from "../i18n/index.ts";
 import { barAt, type TouchFugue } from "../touch/fugue.ts";
 import { inkOf } from "../touch/voice-inks.ts";
-import { mapOf, scrubTick, sectionAt, sectionsOf } from "./listen.ts";
+import { mapOf, scrubTick, sectionAt, sectionsOf, type ListenSpeed } from "./listen.ts";
+import { stepWord } from "./tempo-steps.ts";
 
 export interface ListenView {
   bar: number;
   playing: boolean;
   section: string;
   voice: number;
+  /** D1300: the speed, the section looped (and whether the piece has sections to loop). */
+  speed: ListenSpeed;
+  loop: boolean;
+  canLoop: boolean;
   /** The section's name shown (fades three seconds after the last touch or section change). */
   named: boolean;
 }
@@ -140,6 +145,8 @@ export function ListenSides(p: {
   next: () => void;
   toggle: () => void;
   playHere: () => void;
+  speed: () => void;
+  loop: () => void;
   close: () => void;
   touched: () => void;
 }) {
@@ -180,6 +187,14 @@ export function ListenSides(p: {
         <button type="button" id="ls-play" className="ls-btn ls-big" aria-label={view.playing ? tr("PAUSE") : tr("LISTEN")} onClick={p.toggle}>
           {view.playing ? "❚❚" : "▶"}
         </button>
+        <div className="ls-row">
+          <button type="button" id="ls-speed" className="ls-btn ls-small" aria-label={tr("SPEED")} onClick={p.speed}>
+            {view.speed === "study" ? tr("STUDY 0.5×") : stepWord(view.speed)}
+          </button>
+          <button type="button" id="ls-loop" className={`ls-btn ls-small${view.loop ? " on" : ""}`} aria-pressed={view.loop} disabled={!view.canLoop} onClick={p.loop}>
+            ⟲ {tr("LOOP")}
+          </button>
+        </div>
         <button type="button" id="ls-here" className="ls-btn ls-here" onClick={p.playHere}>
           ▶ {tr("PLAY FROM HERE")}
         </button>
