@@ -40,7 +40,6 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - **Waiting for the owner's ear:** one page lists every undecided listening page with its link: https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (kept by the gesture session; update it when one is decided). Emptied on 1 Dec evening: the owner approved everything on it and said "wherever there's doubt choose best" (D1196).
 - **Owner to do:** run `sh tools/delete-merged-branches.sh` from a computer with push rights (211 merged branches, see `docs/audits/MERGED-BRANCHES.md`); set GitHub's default branch to the dev branch.
 - **Live since 3.55-3.56:** the Orgelbüchlein's Christmas preludes (D1126), registered piece by piece (D1136), and BWV 582 (D1127) in the ORGAN area. **On dev, not yet deployed:** BWV 582 on the full organ throughout (D1139); the Schübler Chorales for players in MORE BACH › ORGAN, registration B, 646's bass raised, 650's hymn in the 9/8 rhythm (D1142).
-- **On dev, not deployed (1 Dec, evening):** TOMITA's flute and whistle breath as air, much less of it (D1191); the Mass's big choruses on SWITCHED-ON, CLASSIC CHIP and SID 64 by movement (D1192); the ornament slurs for every player (D1193). Off, waiting for the owner's ear: the click fix (D1180, `STOP_LAB.smooth`) and the breath as air on the other sounds (D1178).
 - **Open, unmerged:**
   - #474, prelude ABOUT notes: the owner hasn't read them;
   - older studio PRs #182, #374, #380: stale, to triage.
