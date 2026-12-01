@@ -1,15 +1,18 @@
 /**
- * PROTOTYPE (MECH.choroPerc, off by default): CHORINHO's percussion with a real pandeiro (latin-drums.ts choroPulse; D1168,
- * D1176: the bossa's surdo and the cuica withdrawn). Off, nothing changes; on, the pandeiro's pattern, its accents and its
- * early third and fourth sixteenths, on one recording or the other; never the player's notes.
+ * MECH.choroPerc (the game's "pandeiro" since D1183): CHORINHO's percussion with a real pandeiro (latin-drums.ts choroPulse;
+ * D1168, D1176: the bossa's surdo and the cuica withdrawn; D1181 the balance). "off" is still D522's, the old sound; on, the
+ * pandeiro's pattern, its accents and its early third and fourth sixteenths; never the player's notes. D1184: the real
+ * tamborim behind MECH.choroTamborim ("old" by default).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CHORO_MODES, CHORO_TODAY, choroPulse, latinBeat, latinPlan } from "../src/touch/latin-drums.ts";
 import { beatOf, fugueById } from "../src/touch/fugue.ts";
 import { MECH, MECH_DEFAULTS } from "../src/bench/mechanics.ts";
-import { CHORO_PROTO_PIECES, LATIN_FILES, PD2_FILES } from "../src/touch/sampled.ts";
-import { CHORO_ENSEMBLE, LATIN_LP, PD2_LEVELS } from "../src/touch/chip/band-kits.ts";
+import { CHORO_PROTO_PIECES, LATIN_FILES, TAMB_FILES } from "../src/touch/sampled.ts";
+import { CHORO_ENSEMBLE, LATIN_KIT, LATIN_LP, TAMB_NEW } from "../src/touch/chip/band-kits.ts";
+import { SAMPLE_MANIFEST } from "../src/audio/sample-manifest.ts";
+import { CHORINHO_CREDIT, CHORINHO_TAMBORIM_CREDIT } from "../src/touch/sound/credits.ts";
 
 const planOf = (id: string) => {
   const f = fugueById(id);
@@ -23,9 +26,10 @@ const beatsOf = (id: string, mode: keyof typeof CHORO_MODES) => {
   return { f, beat, plan, hits: out };
 };
 
-test("the switch is off by default, and off is today's percussion stroke for stroke", () => {
-  assert.equal(MECH_DEFAULTS.choroPerc, "off");
-  assert.equal(MECH.choroPerc, "off");
+test("D1183: the pandeiro is the game's; \"off\" is still D522's percussion stroke for stroke", () => {
+  assert.equal(MECH_DEFAULTS.choroPerc, "pandeiro");
+  assert.equal(MECH.choroPerc, "pandeiro");
+  assert.equal(CHORO_MODES.off, CHORO_TODAY);
   const { f, beat, plan } = planOf("wtc2f01");
   for (let t = 0; t < f.length; t += beat) assert.deepEqual(latinBeat("chorinho", plan, t, beat, 0, 0.7, CHORO_TODAY), latinBeat("chorinho", plan, t, beat, 0, 0.7));
 });
@@ -36,7 +40,7 @@ test("on: the real pandeiro's strokes replace D522's stand-ins, fills and landin
   assert.ok(!hits.some((h) => h.piece.startsWith("pand")));
   // D522's surdo stays (the bossa's bass drum and the cuica withdrawn, D1176)
   assert.ok(hits.some((h) => h.piece === "surdo"));
-  assert.deepEqual(Object.keys(CHORO_MODES).sort(), ["off", "pandeiro", "pandeiro2"]);
+  assert.deepEqual(Object.keys(CHORO_MODES).sort(), ["off", "pandeiro"]);
 });
 
 test("the pattern: the thumb's bass muted on 1, ringing on 2; the third and fourth sixteenths a little early", () => {
@@ -63,21 +67,39 @@ test("the pattern: the thumb's bass muted on 1, ringing on 2; the third and four
   assert.ok(tip.some((a) => a < 0.75 && a > 0.7), JSON.stringify(tip));
 });
 
-test("the files: each piece's recordings on both pandeiros; the jingles not cut (D1176: a top at 10 kHz or over)", () => {
+test("the files: each piece's recordings; the jingles not cut (D1176: a top at 10 kHz or over)", () => {
   for (const p of CHORO_PROTO_PIECES) {
     assert.ok(LATIN_FILES[p].flat().length >= 2, p);
-    assert.ok((PD2_FILES[p]?.flat().length ?? 0) >= 2, p);
-    assert.ok(PD2_LEVELS[p], p);
     assert.ok((LATIN_LP[p] ?? 20000) >= 10000, p);
   }
-  // no file shared between the two recordings
-  const a = new Set(CHORO_PROTO_PIECES.flatMap((p) => LATIN_FILES[p].flat()));
-  assert.ok(CHORO_PROTO_PIECES.flatMap((p) => PD2_FILES[p]!.flat()).every((m) => !a.has(m)));
 });
 
-test("D1181: the \"pandeiro\" choice plays the regional's light percussion from the first bars; PANDEIRO 2 as before", () => {
+const NOTE = (m: number) => `${["C", "Cs", "D", "Ds", "E", "F", "Fs", "G", "Gs", "A", "As", "B"][m % 12]}${Math.floor(m / 12) - 1}`;
+test("D1184: the real tamborim, behind its own switch (\"old\" by default): open and muted, soft and firm takes, its own files", () => {
+  assert.equal(MECH_DEFAULTS.choroTamborim, "old");
+  const kit = new Set(Object.values(LATIN_FILES).flat(2));
+  const mine = Object.values(TAMB_FILES).flat(2);
+  assert.equal(new Set(mine).size, mine.length);
+  for (const k of ["open", "muted"] as const) {
+    assert.equal(TAMB_FILES[k].length, 2, k);
+    for (const row of TAMB_FILES[k]) assert.ok(row.length >= 2, k);
+  }
+  for (const m of mine) {
+    assert.ok(!kit.has(m), `file ${m} is the kit's`);
+    assert.ok(SAMPLE_MANIFEST.latinPerc!.notes.includes(NOTE(m)), `file ${m} in the manifest`);
+  }
+  // D1183: D1176's second pandeiro's files (102-120) gone but for those the tamborim took
+  for (let m = 114; m <= 120; m++) assert.ok(!SAMPLE_MANIFEST.latinPerc!.notes.includes(NOTE(m)), `file ${m} gone`);
+  // its seat D522's tamborim's
+  assert.equal(TAMB_NEW[1], LATIN_KIT.pieces.tamborim[1]);
+  // credited: the pandeiro now (D1183), the tamborim's line ready for when it ships
+  assert.match(CHORINHO_CREDIT, /PANDEIRO: FREESOUND 844751, MEANRACCOON · CC0/);
+  assert.match(CHORINHO_TAMBORIM_CREDIT, /844752/);
+});
+
+test("D1181: the \"pandeiro\" choice plays the regional's light percussion from the first bars; \"off\" keeps D604's arc", () => {
   assert.equal(CHORO_MODES.pandeiro.ensemble, true);
-  assert.ok(!CHORO_MODES.pandeiro2.ensemble && !CHORO_TODAY.ensemble);
+  assert.ok(!CHORO_TODAY.ensemble);
   for (const id of ["wtc2p01", "wtc2f01"]) {
     const { plan, hits } = beatsOf(id, "pandeiro");
     // the tamborim, the agogô and the ganzá in the groove of the first 16 bars (before: the prelude never had the first
@@ -86,8 +108,8 @@ test("D1181: the \"pandeiro\" choice plays the regional's light percussion from 
     for (const p of ["tamborim", "agogo", "ganza"]) assert.ok(early.some((h) => h.piece.startsWith(p)), `${id}: ${p} in the groove from the start`);
     assert.ok(Math.max(...early.filter((h) => h.piece === "tamborim").map((h) => h.vel)) < 0.5, `${id}: the tamborim light`);
   }
-  // PANDEIRO 2 keeps D604's arc: no tamborim groove in the fugue's exposition
-  const { plan, hits } = beatsOf("wtc2f01", "pandeiro2");
+  // "off" keeps D604's arc: no tamborim groove in the fugue's exposition
+  const { plan, hits } = beatsOf("wtc2f01", "off");
   assert.ok(!hits.some((h) => h.piece === "tamborim" && !h.role && h.tick < plan.bar1 + 8 * 8 * plan.pulse));
 });
 

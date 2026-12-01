@@ -1,12 +1,11 @@
-"""PROTOTYPE (MECH.choroPerc, off by default): CHORINHO's new pandeiro, added to latinPerc beside D522's kit (D1168, D1176).
+"""CHORINHO's pandeiro (MECH.choroPerc "pandeiro", the game's since D1183), added to latinPerc beside D522's kit (D1168, D1176).
 
-Two recordings of a real pandeiro, each cut stroke by stroke (the downloads are data, never code; the Freesound previews
-were used, the originals need a login and are to replace them before release):
-  SET A (MECH.choroPerc "pandeiro", files 12-30)   "pandeiro A collection" by MeanRaccoon, CC0 1.0:
+A real pandeiro's recording cut stroke by stroke (the download is data, never code; the Freesound preview was used, the
+original needs a login and is to replace it before release):
+  files 12-30: "pandeiro A collection" by MeanRaccoon, CC0 1.0:
             https://freesound.org/people/MeanRaccoon/sounds/844751/ (one pandeiro, stroke by stroke, Zoom H2).
-  SET B (MECH.choroPerc "pandeiro2", files 102-120) "pandeiro.wav" by biancamartini, CC0 1.0:
-            https://freesound.org/people/biancamartini/sounds/430766/ (a pandeiro played, 170 s; its single strokes cut
-            where the next comes late enough).
+D1183: D1176's second pandeiro (biancamartini's, Freesound 430766, files 102-120, the switch's "pandeiro2") withdrawn with its
+files; 102-113 are now D1184's tamborim (build_choro_tamborim.py).
 D1176 (the owner, on D1168's page: "more like a drum kit than a pandeiro"): a pandeiro is its jingles (platinelas) sounding
 with every stroke over a small, tight head. D1168 took MeanRaccoon's thumb strokes from 0.9-45 s, where the jingles do not
 sound (1-3 % of the energy over 5 kHz: a lone low drum, 136 Hz, ringing 0.2 s); the same recording's 60-82 s has thumb
@@ -17,12 +16,12 @@ Each stroke cut 2 ms before its strike, high-passed (the bass 70 Hz, the rest 90
 takes brought to the kit's reference loudness on average (K-weighted over the first 0.15 s, as build_latin.py: measured
 on the kit's own pandBass file), each take keeping its own level within +-3 dB of the piece's (no two strokes alike).
 
-Usage: python3 -I build_choro_perc.py <MeanRaccoon 844751.mp3> <biancamartini 430766.mp3> <public/samples>"""
+Usage: python3 -I build_choro_perc.py <MeanRaccoon 844751.mp3> <public/samples>"""
 import sys, os, subprocess
 import numpy as np
 from scipy.signal import butter, sosfilt
 
-PAND, PAND2, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+PAND, OUT = sys.argv[1], sys.argv[2]
 SR = 44100
 NAMES = ["C", "Cs", "D", "Ds", "E", "F", "Fs", "G", "Gs", "A", "As", "B"]
 
@@ -75,19 +74,13 @@ def cut(x, t, length, fade, lo, nxt=None):
     return y
 
 
-# piece: (soft takes, loud takes) as onset times (s); (length, fade, high-pass). Set B's: (onset, the next stroke's onset).
+# piece: (soft takes, loud takes) as onset times (s), or (onset, the next stroke's onset); (length, fade, high-pass).
 SETS = [
     (PAND, {"pdBass": 12, "pdTip": 18, "pdHeel": 24, "pdSlap": 28}, {
         "pdBass": ([69.689, 74.960, 80.208], [60.180, 62.589, 65.051], (0.3, 0.22, 70)),
         "pdTip": ([85.339, 92.572, 99.817], [82.779, 94.935, 102.191], (0.3, 0.15, 90)),
         "pdHeel": ([109.819, 114.654], [116.953, 119.798], (0.4, 0.2, 90)),
         "pdSlap": ([127.460, 136.411, 142.292], [], (0.4, 0.2, 90)),
-    }),
-    (PAND2, {"pdBass": 102, "pdTip": 108, "pdHeel": 114, "pdSlap": 118}, {
-        "pdBass": ([(95.713, 96.108), (110.736, 111.177), (12.904, 13.798)], [(30.772, 31.393), (26.372, 26.982), (40.786, 41.239)], (0.3, 0.22, 70)),
-        "pdTip": ([(11.802, 12.411), (14.704, 15.360), (15.807, 15.975)], [(18.315, 18.953), (18.953, 20.213), (12.411, 12.614)], (0.3, 0.15, 90)),
-        "pdHeel": ([(75.732, 76.254), (107.648, 108.159)], [(39.793, 40.228), (62.514, 62.897)], (0.4, 0.2, 90)),
-        "pdSlap": ([(52.843, 53.302), (92.404, 92.781), (150.924, 151.330)], [], (0.4, 0.2, 90)),
     }),
 ]
 ys, files, lens = {}, {}, {}

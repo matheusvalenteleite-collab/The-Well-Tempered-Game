@@ -43,7 +43,7 @@ export const LATIN_KIT: { level: number; phone: number; hp: number; send: number
     agogoHi: [0.3, 0.22],
     agogoLo: [0.32, 0.22],
     ganza: [0.35, -0.24],
-    // PROTOTYPE (MECH.choroPerc): the real pandeiro in the middle, a little forward of D522's (D1176: levels with its jingles).
+    // MECH.choroPerc "pandeiro" (D1183): the real pandeiro in the middle, a little forward of D522's (D1176: levels with its jingles).
     pdBass: [0.45, 0.04],
     pdTip: [2.75, 0.04],
     pdHeel: [1.7, 0.04],
@@ -62,15 +62,14 @@ export const LATIN_LP: Readonly<Partial<Record<LatinPiece, number>>> = { pdTip: 
 export const PD_AROUND_SOFTEN = true;
 /** D1176: the new pandeiro's shelf where its band is slimmed (chip.ts latinHit): its jingles' octave given back. */
 export const PD_SLIM_SHELF = { hz: 7000, db: 6 } as const;
-/** PROTOTYPE (D1176, MECH.choroPerc "pandeiro2"): the second recording's levels and seats (else LATIN_KIT.pieces). */
-export const PD2_LEVELS: Readonly<Partial<Record<LatinPiece, readonly [level: number, pan: number]>>> = {
-  pdBass: [0.32, 0.04],
-  pdTip: [1.46, 0.04],
-  pdHeel: [2.0, 0.04],
-  pdSlap: [1.6, 0.04],
-};
 /**
- * D1181, CHORINHO's percussion as a regional's light percussion (MECH.choroPerc "pandeiro" only; the owner on D1176's B: the
+ * D1184 (MECH.choroTamborim "new"): the real tamborim's level and seat (in place of LATIN_KIT.pieces.tamborim; CHORO_ENSEMBLE's
+ * change on it as on D522's). Matched in the mix so only the sound changes: the tamborim alone, II/1's prelude and fugue on a
+ * phone, the same loudness as D522's (the D1184 row).
+ */
+export const TAMB_NEW: readonly [level: number, pan: number] = [0.69, -0.2];
+/**
+ * D1181, CHORINHO's percussion as a regional's light percussion (MECH.choroPerc "pandeiro", the game's since D1183; the owner on D1176's B: the
  * pandeiro "sitting too high in the mix. Percussion should not overtake the music"): each piece's change (dB) on its
  * LATIN_KIT level, and the pieces given their own top (Hz) and joined past the master's soften as the pandeiro is
  * (PD_AROUND_SOFTEN: the ganzá is its 5-12 kHz, 88-92 % of its energy; the soften took 11-12 dB of it). Measured on II/1's
