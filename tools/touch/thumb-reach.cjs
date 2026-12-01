@@ -105,6 +105,60 @@ let failed = 0;
     console.log(`${W}x${H} REPEAT key (flag on): ${ok ? 'ok' : 'FAIL'}${g ? ` (key ${g.left.w} x ${g.left.h} px at the foot of each bar, inner edge ${g.left.inner}/${g.right.inner}; a touch on it hits it; pressed while the other thumb holds: lit ${r.lit}, thumb still holding ${r.holding}; pressed again: cancelled ${r.cancelled}; pressed once more: lit ${r.litAgain})` : ' (the key never appeared)'}`);
     await b.close();
   }
+  // D1295, LISTEN (phase 1, the developer view): on I/1 (four voices) and the Mass-sized worst case, at both small sizes: every control of the
+  // transport is hit at its centre (the element at that point is the control), at least 44 px each way, the columns' controls clear of the
+  // box (the middle), the scrubber inside the box's foot; a touch on the scrubber's middle jumps there (the bar moves toward the middle).
+  // LISTEN keeps nothing: the device's stored state is the same after a jump and ✕ as before ♪ LISTEN (but the piece last opened).
+  for (const [W, H] of [[932, 430], [667, 375]]) for (const id of ['wtc1f01', 'wtc2f09']) {
+    const b = await chromium.launch();
+    const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(() => { try { localStorage.setItem('tb-unlock-all', '1'); } catch (e) {} });
+    const p = await ctx.newPage();
+    p.on('pageerror', e => console.log('ERR', e.message));
+    await p.goto(URL + '?unlock=all');
+    for (let i = 0; i < 30 && (await p.$('#intro')); i++) { await p.mouse.click(W / 2, H / 2); await p.waitForTimeout(1200); } await p.waitForTimeout(500);
+    const x = await p.$('#install-hint-x'); if (x) await x.click().catch(() => {});
+    if (id.startsWith('wtc2')) { await p.click('#tab-book-II').catch(() => {}); await p.waitForTimeout(400); }
+    await p.click('#tile-' + id); await p.waitForTimeout(300);
+    const stored = () => p.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!/pick|last|seen|opened/i.test(k)) o[k] = localStorage.getItem(k); } return JSON.stringify(o); });
+    const before = await stored();
+    await p.click('#sel-listen'); await p.waitForTimeout(2500);
+    const geo = await p.evaluate(() => {
+      const box = document.querySelector('.tg-box').getBoundingClientRect();
+      const out = [];
+      for (const e of document.querySelectorAll('.ls-btn, .ls-map')) {
+        const r = e.getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const hit = document.elementFromPoint(cx, cy);
+        out.push({ id: e.id, w: r.width, h: r.height, hit: !!hit && (hit === e || e.contains(hit)), l: r.left, r: r.right, t: r.top, b: r.bottom, map: e.id === 'ls-map' });
+      }
+      return { box: { l: box.left, r: box.right, t: box.top, b: box.bottom }, out, name: document.getElementById('ls-name').className };
+    });
+    const bad = [];
+    for (const c of geo.out) {
+      if (c.w < 44 || c.h < 44) bad.push(c.id + ' small ' + Math.round(c.w) + 'x' + Math.round(c.h));
+      if (!c.hit) bad.push(c.id + ' not hit');
+      if (c.t < 0 || c.b > H || c.l < 0 || c.r > W) bad.push(c.id + ' off screen');
+      if (c.map ? (c.l < geo.box.l - 1 || c.r > geo.box.r + 1) : (c.r > geo.box.l + 1 && c.l < geo.box.r - 1)) bad.push(c.id + (c.map ? ' outside the box' : ' over the box'));
+    }
+    const m = geo.out.find((c) => c.map);
+    const bar0 = await p.evaluate(() => document.getElementById('ls-bar').textContent);
+    const cdp = await ctx.newCDPSession(p);
+    const tt = (pts) => cdp.send('Input.dispatchTouchEvent', { type: pts.length ? 'touchStart' : 'touchEnd', touchPoints: pts });
+    await tt([{ x: m.l + (m.r - m.l) * 0.5, y: (m.t + m.b) / 2, id: 1 }]); await p.waitForTimeout(80); await tt([]); await p.waitForTimeout(1500);
+    const bar1 = await p.evaluate(() => document.getElementById('ls-bar').textContent);
+    const n = (s) => Number(/BAR (\d+)/.exec(s)[1]);
+    const tot = Number(/\/ (\d+)/.exec(bar1)[1]);
+    if (Math.abs(n(bar1) - Math.round(tot / 2)) > Math.max(2, tot * 0.1)) bad.push(`scrubber middle -> ${bar1} (was ${bar0})`);
+    await p.waitForTimeout(3600);
+    const faded = await p.evaluate(() => !document.getElementById('ls-name').classList.contains('on'));
+    if (!faded) bad.push('the section name did not fade');
+    await p.click('#ls-close'); await p.waitForTimeout(800);
+    const after = await stored();
+    if (after !== before) bad.push('LISTEN changed the stored state');
+    if (bad.length) failed++;
+    console.log(`${W}x${H} LISTEN ${id}: ${bad.length ? 'FAIL ' + bad.join('; ') : 'ok'} (${geo.out.length} controls, each hit at its centre and 44 px or more; the scrubber's middle -> ${bar1})`);
+    await b.close();
+  }
   console.log(failed ? `thumb-reach: ${failed} FAILED` : 'thumb-reach: ok');
   process.exit(failed ? 1 : 0);
 })();

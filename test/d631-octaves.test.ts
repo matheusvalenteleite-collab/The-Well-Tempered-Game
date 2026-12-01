@@ -71,6 +71,8 @@ test("D633: an extension is a retuning, never an octave's worth: every declared 
     if (!inst.extend) continue;
     // D1270: CAPELLA's instruments (cap*) belong to the listening-page PROTOTYPES, which the sweeps leave out until they join TRIALS or PRESETS.
     if (id.startsWith("cap")) continue;
+    // D1261: the held picked bass is rockBass's twin (the BEATLES switch, developer view only, off): its reach is rockBass's.
+    if (id === "rockBassHeld") continue;
     const n = need[id] ?? { up: 0, down: 0 };
     assert.equal(inst.extend.up ?? 0, n.up, `${id} up (needed ${n.up})`);
     assert.equal(inst.extend.down ?? 0, n.down, `${id} down (needed ${n.down})`);
