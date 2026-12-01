@@ -60,7 +60,14 @@ export type TuningPref = "instrument" | TuningAt;
 export const instrumentTuning = (sound: string): TuningAt => INSTRUMENT_TUNING[sound] ?? INSTRUMENT_TUNING[RETIRED[sound] ?? ""] ?? TUNING_FALLBACK;
 
 /** The tuning in force for a sound under a choice. */
-export const resolveTuning = (pref: TuningPref, sound: string): TuningAt => (pref === "instrument" ? instrumentTuning(sound) : pref);
+/**
+ * D1171: a piece's own tuning on a sound, where it differs from the sound's: the organ fugues on PIPE ORGAN at Chorton, A = 465, Werckmeister
+ * III (the owner's pick, D1156: the pitch of Bach's Leipzig organs, about a semitone above today's 440).
+ */
+export const PIECE_TUNING: Readonly<Record<string, Readonly<Record<string, TuningAt>>>> = Object.fromEntries(
+  ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, { chamberOrgan: { id: "werckmeister", a: 465 } }]),
+);
+export const resolveTuning = (pref: TuningPref, sound: string, piece?: string): TuningAt => (pref === "instrument" ? ((piece ? PIECE_TUNING[piece]?.[sound] : undefined) ?? instrumentTuning(sound)) : pref);
 
 /** A stored value read as a choice (anything unknown: INSTRUMENT DEFAULT). */
 export function tuningPrefOf(v: unknown): TuningPref {

@@ -337,6 +337,11 @@ export const PATCHES = {
    * (C3: the octave below 59 dB under the fundamental), so the bass of the plenum had no 16' at all and
    * in the tenor's register (I/2's subject from C4, the manual's recordings above B3) none under it.
    */
+  /**
+   * D1171: a Posaune 16′ for the organ fugues' pedal (the owner's pick on the listening page, D1156): the Trompete's reed (stopTrompete) an
+   * octave down, its high-pass opened to the 16′'s compass (24 Hz), its compass shelf level; under the plenum's own pedal (orgPedalPleno).
+   */
+  orgPosaune16: P({ osc: [{ wave: "stopTrompete", gain: 0.84 }, { wave: "stopTrompete", detune: 1.2, gain: 0.21 }], filter: { freq: 5000, hz: true, q: 0.9, env: 2.2, envDecay: 0.04 }, chiff: { level: 0.12, time: 0.014, at: 11 }, amp: { a: 0.01, d: 0.05, s: 1, r: 0.06 }, send: ORGAN_SEND, hp: 24, level: 0.3, pipe: { case: 0.12, cents: 0.6 }, reed: { bloom: { cents: 14, time: 0.007 }, rattle: { depth: 0.35, rate: 38, time: 0.035 }, formant: 1400, q: 1.1, db: 4, compass: { low: 0, high: -4 } } }),
   orgPedalPleno: P({ osc: [{ wave: "stopPosaune" }], amp: { a: 0.03, d: 0.05, s: 1, r: 0.08 }, send: ORGAN_SEND, level: 0.245, sample: "organPedal", pipe: { case: 0.1, cents: 0 }, under: P({ osc: [{ wave: "stopGedackt", gain: 1 }, { wave: "sine", octave: 1, gain: 0.12 }], chiff: { level: 0.1, time: 0.045, at: 2 }, amp: { a: 0.045, d: 0.05, s: 1, r: 0.08 }, send: ORGAN_SEND, hp: 24, level: 0.16, pipe: { case: 0.1, cents: 0.4 } }) }),
   // SWITCHED-ON (D297: ANALOG SYNTH remade; the owner: "lackluster compared to Carlos' memorable
   // sounds"), after Switched-On Bach's timbres: a modular's sawtooths and squares through the 24 dB

@@ -12,6 +12,7 @@
  * no note rides (D191's riders, D229's prelude riders and D253's repeated bass are gone).
  */
 import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type TouchFugue } from "../touch/fugue.ts";
+import { MUSIC_ARTICULATION, musicLengths } from "../touch/music-articulation.ts";
 import { chordOf, type LaneNote, laneNotes, type LaneOptions, options, strike, windowOf } from "../touch/lanes.ts";
 import { barAcross, barDynamic, contourCue, HOME_LANES, isRepeat, keyPlace, levelOf, type Move, moves, type Options, type Proto } from "./protos.ts";
 import { accompaniment, type OtherNote, subjectMarks } from "../touch/voice-mode.ts";
@@ -472,6 +473,16 @@ export class ProtoGame {
     // all on the band's oboe with the soprano) sound as one note of their summed gain at their mean seat: the same sound,
     // fewer voices (a phone holds 18 sustained notes at once, chip.ts VOICE_CAP). A doubling the sound seats nowhere is left out.
     if (this.others.some((n) => n.as)) this.others = mergeDoublings(this.others, f.voices.length);
+    // D1171: the band's articulation by the music where it is the owner's pick (music-articulation.ts: the organ fugues on PIPE ORGAN and
+    // BACH BRASS, SM): each note shortened before the phrasing reads it (a doubling of a line, the pedal's 16′ reed, as its line).
+    const ma = MUSIC_ARTICULATION[f.id];
+    if (ma && ma.sounds.includes(preset().id)) {
+      const lens = musicLengths(f, ma);
+      this.others = this.others.map((n) => {
+        const d = lens.get(`${n.voice}:${n.on}`);
+        return d === undefined ? n : { ...n, dur: d };
+      });
+    }
     const shapeOf = (ns: OtherNote[]) => phrase(ns, this.beat, (t) => inBar(f, t), subjectMarks(f).subject, undefined, phraseContext(f, this.bpm, this.whole ? wholeMarks(this.whole) : readingMarks(f.entries, o.reading ?? null), this.whole, this.tmap ? (t) => this.rate(t) : undefined));
     // D1088: a doubling instrument's notes (OtherNote.as) phrased as a line of their own, each instrument apart (with the voice
     // they double they would read as its chords and change its joins); every other note as before.
