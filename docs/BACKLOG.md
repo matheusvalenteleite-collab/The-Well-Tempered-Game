@@ -245,8 +245,7 @@ piano. Design: docs/design/GESTURES-MAP.md (D1152-D1153).
   rebuild or retirement, a new voice engine, CLASSIC CHIP's voices), then a bolder round like round three.
 - **Not built:** SUPER 16-BIT; BERLIN SCHOOL (the owner decides whether it becomes or spawns a DUB instrument: echo throws and
   drop-outs by gesture would reuse TOMITA's throw).
-- **Oversights to fix next (found 1 Dec):** (1) the gate, the stutter, the sample-and-hold and the arpeggiator keep time from the
-  note's start, not the beat: lock them to the game's beat phase; (2) not measured on a real phone: TOMITA's throw (a ping-pong echo
+- **Oversights to fix next (found 1 Dec):** (1) DONE (D1197): the gate, the stutter, the sample-and-hold and the arpeggiator on the beat grid; (2) not measured on a real phone: TOMITA's throw (a ping-pong echo
   per note, ringing 5 s) and SWITCHED-ON's ladder (an audio worklet per note) may cost frames in fast passages; (3) players are not
   told the gestures exist (no words in play): the USER'S MANUAL below; (4) the owner has heard them, not yet played them.
 - **Engine faults found on the way, handed to the instrument project:** the low click when a synthesized note is stopped (D1180,

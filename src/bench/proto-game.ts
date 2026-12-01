@@ -754,7 +754,8 @@ export class ProtoGame {
    */
   handsCtx(hp: HandsPlay, midi: number, at: number, dur: number): HandsPlay {
     const tk = this.tickAt(at);
-    const out: HandsPlay = { ...hp, beat: 60 / Math.max(20, this.bpmAt(tk)), fugue: this.f.kind === "fugue" && this.f.entries.length > 0 };
+    // D1197: the beat at or before the note, on the audio clock (the grid the gestures' rhythms keep).
+    const out: HandsPlay = { ...hp, beat: 60 / Math.max(20, this.bpmAt(tk)), grid: this.timeAt(Math.floor(tk / this.f.tpq) * this.f.tpq), fugue: this.f.kind === "fugue" && this.f.entries.length > 0 };
     if (hp.kind !== "gameboy") return out;
     const span = Math.max(1, dur * this.tps * this.rate(tk));
     const cuts = new Set<number>([tk]);

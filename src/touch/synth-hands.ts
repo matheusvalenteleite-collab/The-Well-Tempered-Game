@@ -156,6 +156,8 @@ export interface HandsPlay {
   kind: HandsKind;
   /** D1170: the beat (s a quarter note) the gate, the sample-and-hold and the echo keep time by. */
   beat?: number;
+  /** D1197: a beat's time on the audio clock (the grid the patterns fall on: beat × k from it). */
+  grid?: number;
   /** D1170: the pitches the band sounds while the note lasts (from `at` s after its start), for GAME BOY's arpeggio; and whether the piece is a fugue. */
   chord?: { at: number; m: number[] }[];
   fugue?: boolean;
