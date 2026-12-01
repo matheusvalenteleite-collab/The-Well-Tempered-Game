@@ -6,7 +6,7 @@
  * apart left to right; a soft filter takes the edge off and a small room (a generated reverb) carries
  * them; the metronome is a quiet tick.
  */
-import { backingOn, chipMeter, chipVolume, type Drum, DUTY_UP_DB, dutyStep, expressiveAll, type FxKind, type GiveWay, harmonicsOf, isShaped, type Kit, type Patch, PATCHES, pieceLayoutNow, pieceLevel, pieceLineUp, preset, setPieceLayout, type ShapedWave, SHAPES, TONE_DB_SPAN, toneLevelDb, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, type Wave } from "./sound.ts";
+import { backingOn, chipMeter, chipVolume, type Drum, DUTY_UP_DB, dutyStep, expressiveAll, type FxKind, type GiveWay, harmonicsOf, isShaped, type Kit, type Patch, PATCHES, pieceLayoutNow, pieceLevel, pieceLineUp, preset, sampledNow, setPieceLayout, type ShapedWave, SHAPES, TONE_DB_SPAN, toneLevelDb, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, type Wave } from "./sound.ts";
 import { emitMusic, setOutputLevel } from "./music-events.ts";
 import { type BandChain } from "./band-fx.ts";
 import { SmoothClock } from "./headphones.ts";
@@ -130,7 +130,9 @@ export class Chip {
   get cap(): number {
     // D1096: a big chorus's sung lines, continuo and the player's own alone pass 18 at times (an organ's note counts its pipes):
     // for those pieces alone a phone holds 28 sustained notes; every other piece as before.
-    return this.phone ? (sustainedSampled() ? (this.bigChorus ? VOICE_CAP.phoneChorus : VOICE_CAP.phoneSustained) : VOICE_CAP.phone) : VOICE_CAP.computer;
+    // D1164: and the full organ (its recorded plenum: each note three pipes, the note, its 4' and its 16'): four lines and the pedal reached 18
+    // with nothing ringing on, and each new note cut one still sounding (BWV 578's trill cut at every note of the other lines).
+    return this.phone ? (sustainedSampled() ? (this.bigChorus || sampledNow().includes("organPleno") ? VOICE_CAP.phoneChorus : VOICE_CAP.phoneSustained) : VOICE_CAP.phone) : VOICE_CAP.computer;
   }
   /** D210: how many notes were let go early to keep within the cap (for the measurements); D211: how many failed to start. */
   stolen = 0;
@@ -692,7 +694,7 @@ export class Chip {
     // until its nodes report their end: where a browser is slow to report it (or never does), the
     // count grew past the cap and every new note cut the oldest still sounding: the long notes of
     // the other voices went silent and the fugue sounded as if on one monophonic instrument.
-    const entry: Live = { at: t, until: Math.max(t, at + dur) + 0.4, lead: !!p.lead, stolen: false, sd, w: bag.weight, ...(p.spare ? { spare: p.spare } : {}) };
+    const entry: Live = { at: t, end: Math.max(t, at + dur), until: Math.max(t, at + dur) + 0.4, lead: !!p.lead, stolen: false, sd, w: bag.weight, ...(p.spare ? { spare: p.spare } : {}) };
     this.voices.push(entry);
     bag.onDone = () => {
       const i = this.voices.indexOf(entry);
@@ -850,9 +852,11 @@ export class Chip {
     let n = this.sounding(t);
     while (n >= this.cap) {
       let old: Live | null = null;
+      // D1164: first a note already past its written end (in its release, counted 0.4 s on), the oldest: never a note still sounding while one is only ringing out.
+      for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && v.end <= t && (!old || v.at < old.at)) old = v;
       // D1088: a doubling instrument's note first (the oldest); D1096: then an accompanying instrument's in a big chorus (spare 1);
       // then the oldest of the others (a sung voice, the continuo), never the player's own.
-      for (const v of this.voices) if (!v.stolen && v.spare && v.until > t && (!old || v.spare > old.spare! || (v.spare === old.spare && v.at < old.at))) old = v;
+      if (!old) for (const v of this.voices) if (!v.stolen && v.spare && v.until > t && (!old || v.spare > old.spare! || (v.spare === old.spare && v.at < old.at))) old = v;
       if (!old) for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && (!old || v.at < old.at)) old = v;
       if (!old) return;
       old.stolen = true;

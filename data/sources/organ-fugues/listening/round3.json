@@ -1,0 +1,328 @@
+[
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"from": 17,
+"to": 22,
+"name": "r3-T0",
+"mech": {
+"organTrill": "now"
+}
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"from": 17,
+"to": 22,
+"name": "r3-T1",
+"mech": {
+"organTrill": "organist",
+"organTrillPerSecond": 7.5,
+"organTrillEntry": 0.16
+}
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"from": 17,
+"to": 22,
+"name": "r3-T2",
+"mech": {
+"organTrill": "grow",
+"organTrillPerSecond": 7.5,
+"organTrillEntry": 0.16
+}
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"from": 17,
+"to": 22,
+"name": "r3-T3",
+"mech": {
+"organTrill": "organist",
+"organTrillPerSecond": 6.5,
+"organTrillEntry": 0.16
+}
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"name": "r3-C",
+"from": 1,
+"to": 22,
+"mech": {
+"organTrill": "organist",
+"organTrillPerSecond": 7.5,
+"organTrillEntry": 0.16
+}
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"name": "r3-E",
+"from": 1,
+"to": 22,
+"articulate": "music",
+"mech": {
+"organTrill": "organist",
+"organTrillPerSecond": 7.5,
+"organTrillEntry": 0.16
+}
+},
+{
+"name": "r3-brass-now",
+"slots": [
+[
+"bachTrumpet",
+-0.18
+],
+[
+"bachHorn",
+-0.06
+],
+[
+"bachTrombone",
+0.08
+],
+[
+"bachBass",
+0.12
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"vallotti",
+415
+],
+"id": "bwv578",
+"from": 17,
+"to": 22,
+"bpm": 72,
+"noDrums": true,
+"mech": {
+"organTrill": "now",
+"brassTrill": "now"
+}
+},
+{
+"name": "r3-brass-lip",
+"slots": [
+[
+"bachTrumpet",
+-0.18
+],
+[
+"bachHorn",
+-0.06
+],
+[
+"bachTrombone",
+0.08
+],
+[
+"bachBass",
+0.12
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"vallotti",
+415
+],
+"id": "bwv578",
+"from": 17,
+"to": 22,
+"bpm": 72,
+"noDrums": true,
+"mech": {
+"organTrill": "now",
+"brassTrill": "lip",
+"brassTrillPerSecond": 7
+}
+}
+]

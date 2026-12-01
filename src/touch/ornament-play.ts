@@ -7,7 +7,7 @@
  * computer's keys the ornamented note, once struck, plays its ornament and holds its main note.
  */
 import ornamentsData from "../../data/wtc/ornaments.json" with { type: "json" };
-import { keySteps, mordentUnit, ornamentUnit, realise, trillUnit } from "../music/ornaments.ts";
+import { keySteps, mordentUnit, ornamentUnit, realise, TRILL_SETTLE, trillUnit } from "../music/ornaments.ts";
 import { MECH } from "../bench/mechanics.ts";
 import { parsePitch } from "../music/pitch.ts";
 import { beatOf, type TouchFugue, type TouchNote } from "./fugue.ts";
@@ -157,6 +157,44 @@ export function realiseHeld(f: TouchFugue, o: Ornament, on: number, dur: number,
   const last = parts[parts.length - 1];
   last[1] = Math.max(Math.round(last[1] / 2), Math.round(last[1] - dur * (1 - hold)));
   return parts;
+}
+
+/**
+ * D1164, THE ORGANIST'S TRILL (MECH.organTrill): a band note's trill rebuilt from its realisation (`parts`, ticks: the upper note first,
+ * then alternating, perhaps the closing step below, the main note last): the upper note held `lean` units, then even notes of `unit`
+ * ticks (with `grow`, the first six from 1.5 units falling to one), the alternation filling the note but for its settle (TRILL_SETTLE,
+ * as before), ending on the upper note before the main note (or on the main note before a closing step below); then the main note (or
+ * the closing step and the main note) held to the note's end. No note but the trill's two (and a written closing) is added.
+ */
+export function organistTrill(parts: [number, number, number][], on: number, dur: number, unit: number, grow: boolean, lean = 1.6): [number, number, number][] {
+  if (parts.length < 4) return parts;
+  const N = parts[parts.length - 1][2];
+  const U = parts[0][2];
+  const closing = parts[parts.length - 2][2] < N;
+  const L = closing ? parts[parts.length - 2][2] : N;
+  const span = dur * (1 - TRILL_SETTLE) - (closing ? unit : 0);
+  const lens: number[] = [];
+  let t = 0;
+  for (let k = 0; ; k++) {
+    const u = k === 0 ? unit * lean : grow && k <= 6 ? unit * (1.5 - (0.5 * (k - 1)) / 6) : unit;
+    if (t + u > span && lens.length >= 3) break;
+    lens.push(u);
+    t += u;
+  }
+  // The alternation ends on U before N (odd count), or on N before the closing step below (even).
+  while (lens.length > 1 && (lens.length % 2 === 1) === closing) t -= lens.pop()!;
+  const out: [number, number, number][] = [];
+  let at = on;
+  lens.forEach((u, k) => {
+    out.push([Math.round(at), Math.max(1, Math.round(u)), k % 2 === 0 ? U : N]);
+    at += u;
+  });
+  if (closing) {
+    out.push([Math.round(at), Math.max(1, Math.round(unit)), L]);
+    at += unit;
+  }
+  out.push([Math.round(at), Math.max(1, Math.round(on + dur - at)), N]);
+  return out;
 }
 
 /**

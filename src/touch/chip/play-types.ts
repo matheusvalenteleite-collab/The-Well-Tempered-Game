@@ -9,7 +9,7 @@ import type { Sounding } from "./damping.ts";
 import type { Timbre } from "./timbre.ts";
 
 /** D210: a note not yet ended: when it began, whether it is the player's, whether it was let go to make room. */
-export type Live = { at: number; until: number; lead: boolean; stolen: boolean; sd: Sounding; w: number; spare?: number };
+export type Live = { at: number; until: number; end: number; lead: boolean; stolen: boolean; sd: Sounding; w: number; spare?: number };
 
 export interface Voicing {
   timbre: Timbre;
@@ -35,6 +35,8 @@ export interface Play {
    * anyway (a harpsichord joins by holding the note before: `tie`).
    */
   legato?: boolean;
+  /** D1164: an organist's trill note (a key pressed while the other is let go): its pipe entered past the recording's slow build, a short soft onset. */
+  trillKey?: boolean;
   /**
    * D424: joined as a slur (SET-AND-RELEASE, a slide): with `legato`, a bowed string's same bow, no new
    * stroke (Patch.bow skipped: the recording entered past its attack, 0.25 s, as a slur's).

@@ -22,6 +22,16 @@ const SR = 32000;
     piece.id = `${piece.id}-band`; // registered afresh (the game's own copy of the piece has no stand-in line)
     if (c.bandMute) delete piece.bandVoices;
     // The band's touch: each note released early (`detached`: that fraction of its length, at most a sixteenth).
+    // `articulate: "music"` (D1164): each note released by what follows it in its line, as organists articulate a fugue: a repeated note
+    // a quarter of its length early (at most an eighth), a leap 15% (at most a sixteenth), a step 5% (at most a thirty-second); a note
+    // before a rest as written.
+    if (c.articulate === 'music') piece.voices = piece.voices.map((v) => v.map(([on, dur, m, d], i) => {
+      const nx = v[i + 1];
+      if (!nx || nx[0] > on + dur) return [on, dur, m, d];
+      const iv = Math.abs(nx[2] - m);
+      const [k, cap] = iv === 0 ? [0.25, 0.5] : iv > 2 ? [0.15, 0.25] : [0.05, 0.125];
+      return [on, Math.max(Math.round(dur * 0.5), dur - Math.min(Math.round(dur * k), piece.tpq * cap)), m, d];
+    }));
     if (c.detached) piece.voices = piece.voices.map((v) => v.map(([on, dur, m, d]) => [on, Math.max(Math.round(dur * 0.5), dur - Math.min(Math.round(dur * c.detached), piece.tpq * (c.detachedMax ?? 0.25))), m, d]));
     const real = piece.voices.length;
     piece.voices.push([[piece.voices[0][0][0], 1, 60, 0]]);

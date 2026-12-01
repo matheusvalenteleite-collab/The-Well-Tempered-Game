@@ -390,7 +390,8 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   if (pt.chiff && !p.legato) {
     // D297, CHAMBER ORGAN: the pipe's chiff: band-passed noise about the `at`th harmonic, past the
     // envelope (the pipe's slower speech), up in 3 ms and gone within `time`.
-    const ch = pt.chiff;
+    // D1164: an organist's trill note speaks lightly (a third of the chiff).
+    const ch = p.trillKey ? { ...pt.chiff, level: pt.chiff.level / 3 } : pt.chiff;
     const nz = bag.src(self.noise());
     const bp = bag.add(ctx.createBiquadFilter());
     bp.type = "bandpass";

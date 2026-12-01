@@ -6,7 +6,9 @@ import { doublingPatch, doublingSeat, PATCHES, preset } from "../../touch/sound.
 import { musicLive, type Play, voicing } from "../../touch/chip.ts";
 import { growthAt } from "../../touch/band-growth.ts";
 import { entryGain } from "../../touch/player-lift.ts";
-import { realiseHeld } from "../../touch/ornament-play.ts";
+import { organistTrill, realiseHeld } from "../../touch/ornament-play.ts";
+/** D1164: an organist's trill note held this long (s) into the next (the keys passed finger to finger). */
+const TRILL_KEY_OVERLAP = 0.015;
 import { follow, joins } from "../../touch/phrasing.ts";
 import { MECH } from "../mechanics.ts";
 import { wholeAsks } from "../../touch/whole-marks.ts";
@@ -176,6 +178,16 @@ export function step(self: ProtoGame): boolean {
     // D1102: a band-only note's own sign (BandVoice.orn: BWV 930's inner notes) played as a line's is.
     const orn = n.band ? (n.orn ? { signs: n.orn, graces: [] } : undefined) : self.ornaments.get(`${n.voice}:${n.on}`);
     let parts = orn ? realiseHeld(self.f, orn, n.on, n.dur, sh.hold, n.midi, prev, self.bpmAt(n.on)) : [[n.on, 0, n.midi] as [number, number, number]];
+    // D1164: the organist's trill on an organ stop, the lip trill on BACH BRASS (MECH.organTrill, MECH.brassTrill): rebuilt unsnapped at their speed.
+    const isTrill = !!orn && /[TtODU]/.test(orn.signs) && parts.length >= 4;
+    const trillMode = isTrill && vv.patch?.pipe && MECH.organTrill !== "now" ? "organ" : isTrill && MECH.brassTrill === "lip" && vv.patch?.sample?.startsWith("brass") ? "lip" : null;
+    if (trillMode) {
+      const perSec = trillMode === "organ" ? MECH.organTrillPerSecond : MECH.brassTrillPerSecond;
+      const unit = (self.f.tpq * self.bpmAt(n.on)) / 60 / perSec;
+      parts = organistTrill(parts, n.on, n.dur, unit, trillMode === "organ" && MECH.organTrill === "grow");
+      const last = parts[parts.length - 1];
+      if (sh.hold < 1) last[1] = Math.max(Math.round(last[1] / 2), Math.round(last[1] - n.dur * (1 - sh.hold)));
+    }
     // D385: on the piano a trill is a pianist's (piano-trill.ts): unsnapped, its upper notes lighter and uneven,
     // overlapped with the dampers half-seated, the two pitches from two recordings; from the main note where
     // a whole-piece reading plays it (Busoni's own realisation).
@@ -216,12 +228,14 @@ export function step(self: ProtoGame): boolean {
     for (const [q, [pon, pdur, pmidi]] of parts.entries()) {
       const pat = orn ? Math.max(ch.ctx.currentTime, self.timeAt(pon) + sh.nudge) : at;
       const last = q === parts.length - 1;
-      const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : 0) : len;
+      const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : trillMode === "organ" ? TRILL_KEY_OVERLAP : 0) : len;
       // D302: an ornament's first note joined from the note before as the note was; its last joined to the next.
       // D339: the piano's colour by its level (Play.vel) on every part.
       // D385: a whole-piece reading's palette (the dampers, the room) on every part.
       // D1163: on an organ stop (MECH.organTrillJoined) a trill's later notes joined too (the pipe speaking on, past its onset).
-      const tj = q > 0 && MECH.organTrillJoined && !!vv.patch?.pipe && !!orn && /[TtODU]/.test(orn.signs) ? { legato: true, retake: true, from: parts[q - 1][2] } : {};
+      // D1164: the organist's trill: each later note a key passed finger to finger (its pipe speaking briefly, a moment's overlap); the lip trill slurred.
+      const tk = q > 0 && trillMode === "organ" ? { trillKey: true } : q > 0 && trillMode === "lip" ? { legato: true, slur: true, from: parts[q - 1][2] } : null;
+      const tj = tk ? tk : q > 0 && MECH.organTrillJoined && !!vv.patch?.pipe && !!orn && /[TtODU]/.test(orn.signs) ? { legato: true, retake: true, from: parts[q - 1][2] } : {};
       const art = { ...(q === 0 && jn.legato ? { legato: true, from: jn.from } : {}), ...tj, ...(last && jn.tie ? { tie: jn.tie } : {}), ...(last && jn.final ? { final: true } : {}), ...(last && jn.apart ? { apart: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.dampMul ? { dampMul: jn.dampMul } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}) };
       const tdb = ptr?.db[q] ?? 0;
       const tr = ptr ? { vel: (jn.vel ?? 0) + tdb, dampMul: Math.max(PIANO_TRILL.dampMul, jn.dampMul ?? 1), altSample: ptr.partner[q] } : {};
