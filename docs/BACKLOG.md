@@ -3,6 +3,10 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Mass in B minor: two voices drawn in the same or nearly the same colour (owner, 1 December 2026)
+
+The owner: "in many pieces of the Mass in B minor there are repeated colours for two voices, or almost the same colours, for example alto and continuo, or alto and tenor". To do: audit every movement's voice colours (src/touch/colour.ts and the colour plans, tools/touch/colour-plans/, data/touch/colour-plans.json; test/d355-colour-plans.test.ts) for pairs too alike to tell apart on a phone (measure the difference, not by eye alone), then the rest of MORE BACH's many-voice pieces; fix so that every voice sounding together has a distinct colour. Not started.
+
 ## Many-voice pieces: subjects drawn on top, the player's voice distinct, "your voice returns in …" (owner, 1 December 2026; next batch)
 
 For the Mass in B minor above all, and every piece with many voices.
