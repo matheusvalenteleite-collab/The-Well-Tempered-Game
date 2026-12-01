@@ -67,3 +67,12 @@ Courante	35	R	1	E5	prall	y	over the first eighth group
 Courante	35	L	0	?	prall	y	left hand, 16th group at the start
 Courante	39	R	2.5	?	prall	y	over the eighth pair, last system's third bar
 Courante	40	R, L	0	final chord	fermata	y	end of the Courante (with a repeat sign)
+# --- Aria (heading "Aria."; pp. 94-95, PDF 110-111), 2/4, upbeat (a quarter note), no tempo word, 40 bars by the print: first half bars 1-16 (repeat at the end of p. 94's third system), second half 17-40 (repeat and fermata at the end of p. 95's second system). Only seven wavy signs, all on the first note of a bar (position 0), all plain short trills; the opening figure (bars 1, 4, 8) and its return after the repeat (bars 17, 21, 24, 28). Bars counted from the first full bar after the upbeat.
+Aria	1	R	0	?	prall	y	zoomed, first note of the bar, over the opening figure
+Aria	4	R	0	?	prall	y	same figure
+Aria	8	R	0	?	prall	y	same figure, second system
+Aria	17	R	0	?	prall	y	second half's first full bar
+Aria	21	R	0	?	prall	y	
+Aria	24	R	0	?	prall (slurred to the next note)	y	fourth system, second bar; the sign sits over the first of a slurred pair
+Aria	28	R	0	?	prall	y	p. 95 first system, over the first eighth (the sign is small)
+Aria	40	R, L	0	final chord	fermata	y	end of the Aria, with the repeat sign
