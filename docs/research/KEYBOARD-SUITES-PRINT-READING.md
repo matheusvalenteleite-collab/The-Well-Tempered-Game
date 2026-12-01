@@ -161,6 +161,12 @@ misreads a staff when the clef changes (Sinfonia 59).
 - **Not read:** the Gigue's 12 bars where the two note sources really differ (21, 23, 24, 31, 33, 38, 42, 43, 44, 46, 51, 52), and the Corrente's bars 54 and 97, the Sarabande's 5, 12, 15, 17, 18, the Air's bar 24 (see `notes.tsv`).
 - **Partita 6 signs:** Toccata 22 trills, Allemanda 19 rows, Corrente 1 trill, Air 1 trill, Sarabande 27 trills and 4 arpeggios, Gavotta 1 trill, Gigue 13 trills; fermatas at the end of every movement.
 
+## Rulings by "choose best" (owner, 1 December 2026; no D-number taken: a session that may take one should record these)
+
+1. **Tempo di Gavotta (Partita 6):** the printed dotted rhythm, not verits99's triplets (the print never asks for triplets; never alter the print).
+2. **Slashed stems, Corrente bars 113-115 and the Air's first ending:** read as the print's repeat shorthand; the build keeps verits99's written-out notes and neither adds nor removes any. Not verified bar by bar that the expansion matches; to be checked when the build reaches those bars.
+3. **Order of the remaining reading:** rest of Partita 3, Partitas 4 and 5 (spot checks), then the suites without a sign source first (English 4-6, French 2 and 4), then the others.
+
 ## Partita 3 (BWV 827), eighth run (1 December 2026): spot check only (D1151 (d)); nothing entered in `read.tsv`
 
 Sign sources: pental's seven files and pental's whole-suite file (both carry signs; `print_signs.py signs 827 "Movement"` lists them). BG 3 pp. 70-76 viewed, PDF 86-92 (pp. 70-75 looked at: Fantasia, Allemande, Courante; Sarabande to Gigue not yet viewed).
