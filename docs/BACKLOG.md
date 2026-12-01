@@ -36,6 +36,15 @@ from both: D1188, `readings.ts` NOT_PERIOD, which also withholds it from ORCHEST
 WIND QUINTET trial). "Piano is a modern instrument and sounds better with today's style … but will not be identical to the
 period rules"; STRING CONSORT "to my ears is more like a modern string quartet". A listening page before any build.
 
+## Low priority (owner, 1 December 2026): the French and English Suites' print reading; the Orgelbüchlein's completion; organ work halted after Clavier-Übung III
+
+The owner: "Let's make [the print reading split] low priority for now, as well as any work on the french and english suites";
+"orgelbuchlein completion is now low priority. after finishing clavier ubung iii we can put organ work on a halt to focus on other
+things like instruments." The print-reading session paused with its handoff (docs/research/KEYBOARD-SUITES-PRINT-READING.md); the
+organ session finishes CU III (684, 686, 688 approved by ear, their ornaments; 689 bar 66; the prelude's bars 95-110; 676's signs)
+and stops. Not yet planned at all: the other preludes and fugues (533, 536 …), the toccatas, the trio sonatas, the Leipzig
+chorales, the fantasias.
+
 ## Low priority: Clavier-Übung III's six large hymn settings, less boring (owner, 1 December 2026; D1250)
 
 The owner: "the hymns are sounding ok. the only issue is that they're quite boring. but making them sound better is not a high
