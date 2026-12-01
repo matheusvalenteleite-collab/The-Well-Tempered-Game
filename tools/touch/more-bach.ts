@@ -37,7 +37,7 @@ import { parseExpert, placeExpert, type ExpertFugue } from "./expert.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const SRC = `${ROOT}data/sources/`;
 
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "schuebler" | "concerto" | "motet" | "cantata" | "mass" | "cu3";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "schuebler" | "concerto" | "motet" | "cantata" | "mass" | "cu3" | "ofugue";
 
 interface Spec {
   /**
@@ -128,6 +128,8 @@ interface Spec {
   unfold?: true;
   /** D1121: a sign written on a tied note's continuation restrikes the note there, the sign on it (tools/wtc/lily.py SIGN_SPLITS_TIE): BWV 645's trills on tied-in notes. */
   signSplitsTie?: true;
+  /** D1154: ornaments and fermatas the edition draws as `^\\markup{\\musicglyph #"scripts.mordent"}` read as the signs they draw (tools/wtc/lily.py MARKUP_ORNAMENTS): Gréco's BWV 614, nine drawn ornaments the reader did not see. */
+  markupOrnaments?: true;
   /** D1121: each sign kept on the voice the edition writes it in (BWV 645 bar 20: the hymn's appoggiatura on the E♭ the right hand also strikes), not the first voice holding that note. */
   ornByVoice?: true;
   /**
@@ -178,15 +180,15 @@ interface Spec {
   /** Voices from the MIDI tracks (the LilyPond read for spelling and checking only). */
   fromMidi?: boolean;
   /**
-   * D1151: with `fromMidi`, the tracks that are the lines, by index among the tracks holding notes (a line the file copies at other octaves, as the
+   * D1158: with `fromMidi`, the tracks that are the lines, by index among the tracks holding notes (a line the file copies at other octaves, as the
    * Wikimedia Commons organ MIDI does for BWV 685 and 689: one copy of each, at the octave the print writes it).
    */
   midiTracks?: number[];
-  /** D1151: with `fromMidi` and no LilyPond, the quarter notes of the upbeat the print opens with (bar 0), the bars then counted from it as the print counts them. */
+  /** D1158: with `fromMidi` and no LilyPond, the quarter notes of the upbeat the print opens with (bar 0), the bars then counted from it as the print counts them. */
   midiPartial?: number;
-  /** D1151: the piece ends with its last note after the fixes (a final chord the print writes shorter than the MIDI holds it; the rests after it are not kept). */
+  /** D1158: the piece ends with its last note after the fixes (a final chord the print writes shorter than the MIDI holds it; the rests after it are not kept). */
   endAtLastNote?: true;
-  /** D1151: with `fromMidi` and no LilyPond, how each pitch class is spelled (twelve names from C: BWV 689's F minor writes A♭ and D♭, not G♯ and C♯). */
+  /** D1158: with `fromMidi` and no LilyPond, how each pitch class is spelled (twelve names from C: BWV 689's F minor writes A♭ and D♭, not G♯ and C♯). */
   midiSpell?: string[];
   /** The LilyPond voices in score order (top first), where the reader names more than the piece has. */
   lyVoices?: string[];
@@ -1874,6 +1876,11 @@ const obPiece = (o: Pick<Spec, "number" | "title" | "bwv" | "key" | "lyDir" | "l
   ...o,
 });
 const ORGELBUECHLEIN: Spec[] = [
+  // D1154: Advent, BWV 599-602 (Bach's first four).
+  obPiece({ number: 1, title: "Nun komm, der Heiden Heiland", bwv: "599", key: "a", lyDir: "mutopia/BWV599/bwv599", ly: "bwv599.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "left/v4", "pedal"], lyAside: { "left/v6": "pedal", "left/v5": "left/v4" }, voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [1, 3, 4], defaultVoice: 1, credit: "BWV 599: PIERRE POUILLON, MUTOPIA PROJECT NO. 713 (AFTER THE PETERS BACH-ALBUM) · PUBLIC DOMAIN" }),
+  obPiece({ number: 2, title: "Gott, durch deine Güte", bwv: "600", key: "F", lyDir: "mutopia/BWV600/bwv600", ly: "bwv600.ly", lyVoices: ["right/v2", "right/v1", "staff4", "left/v3"], playable: [1], defaultVoice: 1, credit: OB_METZGER("600", "NO. 769", "PUBLIC DOMAIN") }),
+  obPiece({ number: 3, title: "Herr Christ, der einig Gotts Sohn", bwv: "601", key: "A", lyDir: "mutopia/BWV601/bwv601", ly: "bwv601.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("601", "NO. 770", "PUBLIC DOMAIN") }),
+  obPiece({ number: 4, title: "Lob sei dem allmächtigen Gott", bwv: "602", key: "F", lyDir: "mutopia/BWV602/bwv602", ly: "bwv602.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("602", "NO. 771", "PUBLIC DOMAIN") }),
   obPiece({ number: 5, title: "Puer natus in Bethlehem", bwv: "603", key: "F", lyDir: "mutopia/BWV603/Puer_natus_est", ly: "Puer_natus_est.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], playable: [1, 2], defaultVoice: 2, credit: OB_BYSA25("603", "NO. 725") }),
   obPiece({ number: 6, title: "Gelobet seist du, Jesu Christ", bwv: "604", key: "C", lyDir: "mutopia/BWV604/bwv604", ly: "bwv604.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 2, credit: OB_METZGER("604", "NO. 772", "PUBLIC DOMAIN") }),
   obPiece({ number: 7, title: "Der Tag, der ist so freudenreich", bwv: "605", key: "G", lyDir: "mutopia/BWV605/bwv605", ly: "bwv605.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("605", "NO. 773", "PUBLIC DOMAIN") }),
@@ -1884,6 +1891,12 @@ const ORGELBUECHLEIN: Spec[] = [
   obPiece({ number: 12, title: "Jesu, meine Freude", bwv: "610", key: "c", lyDir: "mutopia/BWV610/bwv610", ly: "bwv610.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("610", "NO. 706", "PUBLIC DOMAIN") }),
   obPiece({ number: 13, title: "Christum wir sollen loben schon", bwv: "611", key: "a", lyDir: "mutopia/BWV611/bwv611", ly: "bwv611.ly", lyVoices: ["right/v2", "right/v1", "left/v5", "pedal"], lyAside: { "right/v3": "right/v2", "right/v4": "right/v1" }, playable: [0, 2, 3], defaultVoice: 0, credit: OB_METZGER("611", "NO. 1081", "CC BY-SA 3.0") }),
   obPiece({ number: 14, title: "Wir Christenleut", bwv: "612", key: "d", lyDir: "mutopia/BWV612/bwv612", ly: "bwv612.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, unfold: true, credit: OB_METZGER("612", "NO. 1083", "CC BY-SA 3.0") }),
+  // D1154: New Year (BWV 613-615) and Candlemas (616, 617).
+  obPiece({ number: 15, title: "Helft mir Gotts Güte preisen", bwv: "613", key: "b", lyDir: "mutopia/BWV613/bwv613", ly: "bwv613.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("613", "NO. 1084", "CC BY-SA 3.0") }),
+  obPiece({ number: 16, title: "Das alte Jahr vergangen ist", bwv: "614", key: "a", lyDir: "mutopia/BWV614/Das_alte_Jahr", ly: "Das_alte_Jahr.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], playable: [0, 1, 2], defaultVoice: 1, markupOrnaments: true, credit: OB_BYSA25("614", "NO. 849") }),
+  obPiece({ number: 17, title: "In dir ist Freude", bwv: "615", key: "G", lyDir: "mutopia/BWV615/bwv615", ly: "bwv615.ly", lyVoices: ["right/v4", "right/v1|right/v2", "left/v5", "left/v6", "pedal"], lyAside: { "right/v3": "right/v1|right/v2" }, voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [0, 3], defaultVoice: 0, unfold: true, credit: OB_METZGER("615", "NO. 1088", "CC BY-SA 3.0") }),
+  obPiece({ number: 18, title: "Mit Fried und Freud ich fahr dahin", bwv: "616", key: "a", lyDir: "mutopia/BWV616/bwv616", ly: "bwv616.ly", lyVoices: ["right/v4", "right/v1|right/v2", "left/v5", "pedal"], lyAside: { "right/v3": "right/v1|right/v2" }, playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("616", "NO. 1089", "CC BY-SA 3.0") }),
+  obPiece({ number: 19, title: "Herr Gott, nun schleuß den Himmel auf", bwv: "617", key: "a", lyDir: "mutopia/BWV617/bwv617", ly: "bwv617.ly", lyVoices: ["right/v2|right/v3", "right/v1", "left/v5", "pedal"], lyAside: { "right/v4": "right/v1" }, playable: [2, 3], defaultVoice: 2, unfold: true, credit: OB_METZGER("617", "NO. 1100", "CC BY-SA 3.0") }),
 ];
 
 /**
@@ -2119,7 +2132,7 @@ const CU3_676_ORN: NonNullable<Spec["ornFixes"]> = [
   { bar: 121, at: "3/8", pitch: "F#4", voice: 0, signs: "DR" },
 ];
 /**
- * D1151: the manualiter settings (672-675, 679, 681, 683, 685, 687, 689), in the 1739 book's order, from Urs Metzger's Mutopia LilyPond (Edition Peters 8660-8662;
+ * D1158: the manualiter settings (672-675, 679, 681, 683, 685, 687, 689), in the 1739 book's order, from Urs Metzger's Mutopia LilyPond (Edition Peters 8660-8662;
  * 687 from Wolfram's Bach-Album), kept as fetched; 685 and 689 from the Wikimedia Commons organ MIDI (data/sources/clavier-uebung-3/commons-midi: step-entered,
  * each line copied at other octaves, one copy of each read), every bar of both read against the Bach-Gesellschaft print (Band 3, pp. 228, 239-241;
  * data/sources/clavier-uebung-3/CU3-MANUALITER-FIXES.md). 675 and 687 carry a printed repeat with two endings: read once through, the second ending (the reader's
@@ -2178,7 +2191,7 @@ const CU3_MANUALITER: Spec[] = [
     bwv: "685", key: "d", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV685.mid", fromMidi: true, midiTracks: [0, 3, 6], midiPartial: 1,
     page: "https://commons.wikimedia.org/wiki/File:Organ-BWV685.mid", keepOrnaments: true,
     // The MIDI plays each of the print's six short trill signs (the small wavy line over a minim) written out as thirty-seconds with an approach and a
-    // termination (sixteen notes, two quarters); the print has the plain minim and the sign (the game adds no notes, D1151): the run is one minim
+    // termination (sixteen notes, two quarters); the print has the plain minim and the sign (the game adds no notes, D1158): the run is one minim
     // again, the main note the lower one of the shake (the MIDI starts on the upper note), the sign W. Bars as the print has them (0 the upbeat).
     fixes: [
       { voice: 0, bar: 1, at: "1/4", until: "3/4", remove: true }, { voice: 0, bar: 1, at: "1/4", add: "A4", dur: "1/2" },
@@ -2274,7 +2287,306 @@ const CU3_CHORALES: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER].sort((a, b) => a.number - b.number) /* D1143, D1144: Clavier-Übung III in the 1739 book's order */];
+
+/**
+ * D1155: the first organ fugues (docs/research/ORGAN-FUGUES.md; the owner's rulings 30 Nov - 1 Dec 2026), MORE BACH › ORGAN › ORGAN FUGUES, in BWV
+ * order: 537, 542, 543 (the fugue; the prelude waits for its single-line prototype), 544, 578. Sources (data/sources/organ-fugues/SOURCE.md): PDMX
+ * 2699226, 5081090, 4197871 (CC0 / public domain) and Mutopia's 542 (public domain) and 544 (CC BY-SA 3.0), kept as fetched; corrected where they
+ * disagree with the Neue Bach-Ausgabe, read as a private check only (D366; check/NBA-CHECK.md: the fixes and signs below are its lists). PDMX's
+ * pedals of 537 and 543 are written at 16-foot pitch: read an octave up (578's is written at pitch).
+ */
+const OF_DIR = "organ-fugues";
+const OF_PDMX = (id: number, who: string) => `PDMX · MUSESCORE SCORE ${id} BY ${who}, CORRECTED FROM THE NEUE BACH-AUSGABE · ${id === 2699226 ? "PUBLIC DOMAIN" : "CC0"}`;
+/** A beat of the NBA-CHECK lists (quarters from 1) as a place in the bar (whole notes): "2.5" -> "3/8". */
+const q = (beat: number) => `${Math.round((beat - 1) * 48)}/192`;
+// D1155: BWV 537 (NBA-CHECK: file bar N = NBA bar N-1; here the bars are numbered as the NBA, the upbeat bar 0). Voices: 0 soprano, 1 alto, 2 tenor, 3 pedal.
+const BWV537_FIXES: NonNullable<Spec["fixes"]> = [
+  { voice: 2, bar: 31, at: q(2), from: "E3", to: "Eb3" },
+  { voice: 2, bar: 33, at: q(2), from: "G#3", to: "G3" },
+  { voice: 1, bar: 40, at: q(2.5), from: "G#4", to: "A4" },
+  { voice: 1, bar: 64, at: q(2), from: "A4", to: "Bb4" },
+  { voice: 1, bar: 64, at: q(3), from: "A4", to: "C5" },
+  // the three high notes after it are strays (the left hand's line E♭4 D4 C4 B♭3 A3 is the tenor's)
+  { voice: 1, bar: 64, at: q(3.5), until: q(5), remove: true },
+  { voice: 0, bar: 90, at: q(1.5), from: "B4", to: "Bb4" },
+  { voice: 3, bar: 114, at: q(4), from: "B2", to: "Bb2" },
+  { voice: 0, bar: 121, at: q(1.5), from: "Eb5", to: "F5" },
+  { voice: 0, bar: 121, at: q(2), from: "D5", to: "Eb5" },
+  { voice: 0, bar: 121, at: q(2.5), from: "C5", to: "D5" },
+  { voice: 0, bar: 121, at: q(3), from: "D5", to: "Eb5" },
+];
+// D1155: BWV 543's fugue (6/8; NBA-CHECK's bars as numbered from the fugue's first, beats in quarters).
+const BWV543_FIXES: NonNullable<Spec["fixes"]> = [
+  // Notes a step or a third off.
+  { voice: 0, bar: 19, at: q(2), from: "E5", to: "C5" },
+  { voice: 0, bar: 19, at: q(2.25), from: "F5", to: "D5" },
+  { voice: 2, bar: 19, at: q(2.5), from: "C4", to: "D4" },
+  { voice: 2, bar: 19, at: q(2.75), from: "B3", to: "C4" },
+  { voice: 2, bar: 19, at: q(3), from: "C4", to: "D4" },
+  { voice: 2, bar: 19, at: q(3.75), from: "C4", to: "D4" },
+  { voice: 1, bar: 19, at: q(3.75), from: "B4", to: "A4" },
+  // Bar 26: the alto strikes E4 on the downbeat (a semiquaver); bar 27: its E4 tied over from bar 26.
+  { voice: 1, bar: 26, at: q(1), from: "E4", strike: true },
+  // (the file writes the alto's last quaver of bar 26 in the left hand's layer: moved to the alto, then held into bar 27)
+  { voice: 2, bar: 26, at: q(3.5), until: q(3.75), pitch: "E4", toVoice: 1 },
+  { voice: 1, bar: 26, at: q(3.5), from: "E4", tie: true },
+  { voice: 1, bar: 27, at: q(1), from: "E4", tie: true },
+  { voice: 1, bar: 31, at: q(1), from: "A4", length: "3/8", to: "B4" },
+  { voice: 1, bar: 31, at: q(2.5), add: "A4", dur: "1/8" },
+  { voice: 3, bar: 32, at: q(1.75), from: "C3", to: "C#3" },
+  { voice: 2, bar: 59, at: q(1), from: "D4", to: "B3" },
+  { voice: 2, bar: 59, at: q(1.25), from: "C4", to: "A3" },
+  { voice: 2, bar: 59, at: q(1.5), from: "D4", to: "B3" },
+  { voice: 0, bar: 78, at: q(3.75), from: "E5", to: "F5" },
+  { voice: 0, bar: 87, at: q(2.75), from: "B4", to: "A4" },
+  { voice: 0, bar: 87, at: q(3.25), from: "B4", to: "A4" },
+  { voice: 0, bar: 87, at: q(3.75), from: "B4", to: "A4" },
+  { voice: 0, bar: 109, at: q(1.25), from: "C5", to: "A4" },
+  { voice: 1, bar: 121, at: q(3.5), from: "D4", to: "E4" },
+  { voice: 2, bar: 122, at: q(1), from: "D3", length: "3/8", to: "F3" },
+  { voice: 3, bar: 122, at: q(3.75), from: "G2", to: "A2" },
+  { voice: 1, bar: 132, at: q(1.5), from: "G4", to: "E4" },
+  { voice: 0, bar: 135, at: q(3), from: "F5", to: "E5" },
+  { voice: 2, bar: 135, at: q(3.75), from: "G#3", to: "D3" },
+  { voice: 0, bar: 136, at: q(2.5), from: "C#5", to: "C5" },
+  { voice: 0, bar: 136, at: q(3), from: "F5", to: "F#5" },
+  { voice: 0, bar: 136, at: q(3.5), from: "C#5", to: "C5" },
+  { voice: 2, bar: 138, at: q(1.75), from: "C3", to: "E3" },
+  // Stray doubled notes (a hidden second layer in the file).
+  { voice: 1, bar: 49, at: q(1.5), until: q(1.75), pitch: "D4", remove: true },
+  { voice: 2, bar: 51, at: q(1.5), until: q(1.75), pitch: "B3", remove: true },
+  { voice: 1, bar: 51, at: q(1.75), until: q(2), pitch: "D#4", remove: true },
+  ...[63, 64, 65].map((bar) => ({ voice: 2, bar, at: q(3.5), until: q(3.75), pitch: "B3", remove: true as const })),
+  ...([[66, "G4"], [67, "A4"], [68, "B4"]] as const).flatMap(([bar, next]) => [
+    { voice: 1, bar, at: q(3.5), until: q(3.75), pitch: "D4", remove: true as const },
+    { voice: 1, bar, at: q(3.75), from: next, start: q(3.5) },
+  ]),
+  { voice: 2, bar: 83, at: q(3), until: q(3.25), pitch: "Bb3", remove: true },
+  { voice: 2, bar: 84, at: q(3), until: q(3.25), pitch: "B3", remove: true },
+  { voice: 1, bar: 85, at: q(3), from: "D4", tie: true },
+  ...[91, 92, 93].flatMap((bar) => [
+    { voice: 2, bar, at: q(1.25), until: q(1.5), pitch: "B3", remove: true as const },
+    { voice: 1, bar, at: q(1.5), until: q(1.75), pitch: "D4", remove: true as const },
+    { voice: 2, bar, at: q(1.75), until: q(2), pitch: "B3", remove: true as const },
+    { voice: 1, bar, at: q(2), until: q(2.25), pitch: "D4", remove: true as const },
+  ]),
+  { voice: 2, bar: 94, at: q(1.25), until: q(1.5), pitch: "B3", remove: true },
+  ...[114, 120, 121].map((bar) => ({ voice: 1, bar, at: q(1.5), until: q(1.75), pitch: "D4", remove: true as const })),
+  // Bar 69: the soprano's C5 held to 1.75 (the file's E5 tied in from bar 68 instead), then E5 D5 C5 B4 A4 B4 half a beat later than the file has them.
+  { voice: 0, bar: 68, at: q(2.5), from: "E5", length: "3/8" },
+  ...([[2.5, "B4"], [2.25, "A4"], [2, "B4"], [1.75, "C5"], [1.5, "D5"], [1.25, "E5"]] as const).flatMap(([b, pitch]) => [
+    { voice: 0, bar: 69, at: q(b), from: pitch, length: "3/16" },
+    { voice: 0, bar: 69, at: q(b), from: pitch, start: q(b + 0.5) },
+  ]),
+  { voice: 0, bar: 69, at: q(1), add: "C5", dur: "3/16" },
+  // Bar 150: from 2.5 three sextuplet groups (six notes to an eighth: G♯3 B3 E4 D♯4 B4 F4), not thirty-seconds spilling into the last bar; the
+  // file's B3s beside each group's E4 are not printed.
+  ...[0, 1, 2].map((g) => ({ voice: 2, bar: 150, at: q(2.75 + 0.75 * g), until: q(2.875 + 0.75 * g), pitch: "B3", remove: true as const })),
+  ...[0, 1, 2].flatMap((g) =>
+    (["G#3", "B3", "E4", "D#4", "B4", "F4"] as const).flatMap((pitch, j) => {
+      const voice = j < 2 ? 2 : 0;
+      const at = q(2.5 + 0.75 * g + 0.125 * j);
+      return [
+        { voice, bar: 150, at, from: pitch, start: q(2.5 + 0.5 * g + j / 12) },
+        { voice, bar: 150, at: q(2.5 + 0.5 * g + j / 12), from: pitch, length: "1/48" },
+      ];
+    }),
+  ),
+];
+/**
+ * D1155: BWV 543's prelude (the same PDMX file, bars 1-53), NOT in the game yet: the owner sees a prototype of its single running line first
+ * (tools/touch/bwv543-prelude-line.ts; public/dev/bwv543-prelude/). Its layers as four streams (the line is joined from them by the prototype),
+ * the pedal an octave up, NBA-CHECK's eleven fixes (stray doubled notes, three wrong notes; no ornament signs in the prelude).
+ */
+export const BWV543_PRELUDE: Spec = {
+  id: "bwv543-1",
+  collection: "ofugue",
+  number: 3,
+  title: "Prelude and Fugue in A minor, BWV 543, Prelude",
+  short: "PRELUDE IN A MINOR",
+  bwv: "543/1",
+  key: "a",
+  dir: OF_DIR,
+  mutopia: 0,
+  xml: "BWV543-5081090.mxl",
+  xmlDir: "pdmx",
+  page: "https://musescore.com/score/5081090",
+  xmlRanges: [[1, 53]],
+  xmlByIndex: true,
+  xmlPrint: true,
+  xmlVoices: ["1:1", "1:2|1:3|1:4", "2:5|2:6|2:7|2:8", "3:9"],
+  octaves: { 3: 1 },
+  fixes: [
+    { voice: 0, bar: 5, at: q(2 + 2 / 3), until: q(3), pitch: "D4", remove: true },
+    { voice: 0, bar: 6, at: q(1 + 1 / 6), until: q(1.5), pitch: "D4", remove: true },
+    { voice: 0, bar: 6, at: q(2 + 2 / 3), until: q(3), pitch: "D4", remove: true },
+    { voice: 0, bar: 14, at: q(2.5), from: "C4", to: "D4" },
+    { voice: 0, bar: 14, at: q(3.5), from: "C4", to: "E4" },
+    { voice: 0, bar: 14, at: q(4.5), from: "C4", to: "E4" },
+    { voice: 2, bar: 16, at: q(3 + 1 / 6), until: q(3.5), pitch: "Bb3", remove: true },
+    { voice: 2, bar: 16, at: q(4 + 1 / 6), until: q(4.5), pitch: "Bb3", remove: true },
+    { voice: 2, bar: 21, at: q(2 + 1 / 6), from: "A3", to: "B3" },
+    { voice: 2, bar: 21, at: q(2 + 1 / 3), from: "D4", to: "E4" },
+    { voice: 0, bar: 31, at: q(2), until: q(2.75), pitch: "D4", remove: true },
+    { voice: 0, bar: 34, at: q(1), until: q(1.5), pitch: "D4", remove: true },
+    { voice: 2, bar: 35, at: q(2.625), until: q(2.75), pitch: "B3", remove: true },
+    { voice: 2, bar: 35, at: q(2.875), until: q(3), pitch: "B3", remove: true },
+    { voice: 0, bar: 36, at: q(3), from: "B4", to: "A4" },
+    { voice: 3, bar: 43, at: q(1.5), from: "E2", to: "D2" },
+    { voice: 0, bar: 44, at: q(1.5), from: "G4", to: "G#4" },
+    { voice: 2, bar: 44, at: q(2.25), until: q(2.5), pitch: "B3", remove: true },
+  ],
+  voiceNames: ["Right hand", "Right hand 2", "Left hand", "Pedal"],
+  entries: false,
+  credit: OF_PDMX(5081090, "USER 5199981"),
+};
+const ORGAN_FUGUES: Spec[] = [
+  {
+    id: "bwv537",
+    collection: "ofugue",
+    number: 1,
+    title: "Fantasia and Fugue in C minor, BWV 537, Fugue",
+    short: "FUGUE IN C MINOR",
+    bwv: "537",
+    key: "c",
+    dir: OF_DIR,
+    mutopia: 0,
+    xml: "BWV537-2699226.mxl",
+    xmlDir: "pdmx",
+    page: "https://musescore.com/score/2699226",
+    xmlRanges: [[49, 179]],
+    xmlByIndex: true,
+    xmlPrint: true,
+    xmlPickup: true,
+    xmlVoices: ["1:1", "1:2|1:3", "2:5|2:6", "3:9"],
+    octaves: { 3: 1 },
+    keepOrnaments: true,
+    fixes: BWV537_FIXES,
+    // D1155: NBA bars 101-102: the trill on the top note E♭5, not on the alto's G4 (the left hand's C4 keeps its own).
+    ornFixes: [
+      { bar: 101, at: "0", pitch: "G4", signs: "" },
+      { bar: 101, at: "0", pitch: "Eb5", signs: "T" },
+    ],
+    voiceNames: ["Soprano", "Alto", "Tenor", "Pedal"],
+    entries: true,
+    defaultVoice: 0,
+    // D1155: the pedal plain (0.5 notes a quarter): the band's.
+    playable: [0, 1, 2],
+    credit: OF_PDMX(2699226, "SAMUEL RICKE"),
+  },
+  {
+    id: "bwv542",
+    collection: "ofugue",
+    number: 2,
+    title: "Fantasia and Fugue in G minor \"Great\", BWV 542, Fugue",
+    short: "FUGUE IN G MINOR \"GREAT\"",
+    bwv: "542",
+    key: "g",
+    dir: OF_DIR,
+    lyDir: "mutopia/BWV542",
+    mutopia: 984,
+    ly: "bwv542.ly",
+    score: 2,
+    lyVoices: ["right/v1", "right/v6", "left/v9", "pedalFuga/v10"],
+    lyAside: { "right/v2": "right/v1", "right/v3": "right/v1", "right/v5": "right/v6", "right/v4": "right/v6", "right/v7": "left/v9", "right/v8": "left/v9" },
+    keepOrnaments: true,
+    // D1155: the print's trill over bar 77's long G5 (NBA-CHECK), which Mutopia lacks.
+    ornFixes: [{ bar: 77, at: "0", pitch: "G5", signs: "T" }],
+    voiceNames: ["Soprano", "Alto", "Tenor", "Pedal"],
+    entries: true,
+    defaultVoice: 0,
+    // D1155: the pedal lively (1.4 notes a quarter, the subject): offered.
+    credit: "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM EDITION PETERS 8657 · PUBLIC DOMAIN",
+  },
+  {
+    id: "bwv543-2",
+    collection: "ofugue",
+    number: 4,
+    title: "Prelude and Fugue in A minor, BWV 543, Fugue",
+    short: "FUGUE IN A MINOR",
+    bwv: "543/2",
+    key: "a",
+    dir: OF_DIR,
+    mutopia: 0,
+    xml: "BWV543-5081090.mxl",
+    xmlDir: "pdmx",
+    page: "https://musescore.com/score/5081090",
+    xmlRanges: [[54, 204]],
+    xmlByIndex: true,
+    xmlPrint: true,
+    // D1155: the left hand's two layers are alto and tenor where the right hand has no second line (the alto crossing below: 27, 71-77, 125-126).
+    xmlVoices: ["1:1", "1:2|1:3|1:4|2:6@27|2:5@71-77|2:5@125-126", "2:5|2:6|2:7", "3:9"],
+    octaves: { 3: 1 },
+    keepOrnaments: true,
+    fixes: BWV543_FIXES,
+    // D1155: bar 151's "mordent" is the print's closing fermata (NBA-CHECK): no sign.
+    ornFixes: [{ bar: 151, at: q(2.5), pitch: "A4", signs: "" }],
+    voiceNames: ["Soprano", "Alto", "Tenor", "Pedal"],
+    entries: true,
+    // D1155: the subject's head (its first 18 notes, a bar and a half) given by hand: the whole 50-note subject misses the pedal's entry (bar 26,
+    // its running figure simplified for the feet); with the head, ten entries: S1 A6 T15 P26 S44 T61 A78 P95 T96 T131.
+    theme: { subject: [0, 1, 18], answer: [1, 6, 18] },
+    defaultVoice: 0,
+    // D1155: the pedal lively (1.3 notes a quarter, the subject, a solo near the end): offered.
+    credit: OF_PDMX(5081090, "USER 5199981"),
+  },
+  {
+    id: "bwv544",
+    collection: "ofugue",
+    number: 5,
+    title: "Prelude and Fugue in B minor, BWV 544, Fugue",
+    short: "FUGUE IN B MINOR",
+    bwv: "544",
+    key: "b",
+    dir: OF_DIR,
+    lyDir: "mutopia/BWV544",
+    mutopia: 1624,
+    ly: "bwv544.ly",
+    score: 1,
+    lyVoices: ["rightFuga/v1", "rightFuga/v2", "leftFuga/v3", "pedal"],
+    lyAside: { "leftFuga/v4": "leftFuga/v3", "leftFuga/v5": "leftFuga/v3", "leftFuga/v6": "leftFuga/v3" },
+    keepOrnaments: true,
+    voiceNames: ["Soprano", "Alto", "Tenor", "Pedal"],
+    entries: true,
+    defaultVoice: 0,
+    // D1155: the pedal walking (1.0 notes a quarter, mostly the subject in long notes): the band's.
+    playable: [0, 1, 2],
+    credit: "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM EDITION PETERS 8657 · CC BY-SA 3.0",
+  },
+  {
+    id: "bwv578",
+    collection: "ofugue",
+    number: 6,
+    title: "Fugue in G minor \"Little\", BWV 578",
+    short: "FUGUE IN G MINOR \"LITTLE\"",
+    bwv: "578",
+    key: "g",
+    dir: OF_DIR,
+    mutopia: 0,
+    xml: "BWV578-4197871.mxl",
+    xmlDir: "pdmx",
+    page: "https://musescore.com/score/4197871",
+    xmlRanges: [[1, 68]],
+    xmlByIndex: true,
+    xmlPrint: true,
+    xmlVoices: ["1:1", "1:2|2:2", "2:5|1:5", "3:9"],
+    keepOrnaments: true,
+    // D1155: the NBA's signs (NBA-CHECK): a short trill added on bar 2's A4; the pedal's D3 in bar 27 and bar 65's D4 mordents, not trills.
+    ornFixes: [
+      { bar: 2, at: q(2), pitch: "A4", signs: "W" },
+      { bar: 27, at: q(4), pitch: "D3", signs: "M" },
+      { bar: 65, at: q(3), pitch: "D4", signs: "M" },
+    ],
+    voiceNames: ["Soprano", "Alto", "Tenor", "Pedal"],
+    entries: true,
+    defaultVoice: 0,
+    // D1155: the pedal moderate (0.9 notes a quarter, the subject once, in its last entry): the band's.
+    playable: [0, 1, 2],
+    credit: OF_PDMX(4197871, "ANTOINE PORTES"),
+  },
+];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER].sort((a, b) => a.number - b.number) /* D1143, D1144, D1158: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -2622,10 +2934,11 @@ const ticks = (f: string) => {
   return Math.round((n / d) * 4 * TPQ);
 };
 
-export function readLy(path: string, score = 0, asWritten = true, signSplitsTie = false): LyScore {
+export function readLy(path: string, score = 0, asWritten = true, signSplitsTie = false, markupOrnaments = false): LyScore {
   const args = ["-I", `${ROOT}tools/touch/lily_json.py`, path, String(score)];
   if (asWritten) args.push("--as-written");
   if (signSplitsTie) args.push("--sign-splits-tie");
+  if (markupOrnaments) args.push("--markup-ornaments");
   return JSON.parse(execFileSync("python3", args, { encoding: "utf8", maxBuffer: 64 << 20 }));
 }
 
@@ -2690,7 +3003,7 @@ const KERN_SIGN: Record<string, string> = { "trill-mark": "T", trill: "T", start
 
 export function readPiece(s: Spec): Read {
   const dir = s.lyDir ? `${SRC}${s.dir}/${s.lyDir}/` : `${SRC}${s.dir}/mutopia/${s.mutopia}/`;
-  const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1") : null;
+  const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1", s.markupOrnaments ?? false) : null;
   const m = s.mid ? readMidi(readFileSync(`${dir}${s.mid}`)) : null;
   const k = m ? TPQ / m.division : 1;
   const midiNotes = m ? m.tracks.filter((t) => t.notes.length).filter((_, i) => !s.midiTracks || s.midiTracks.includes(i)).map((t) => t.notes.map(([on, dur, midi]) => [Math.round(on * k), Math.round(dur * k), midi] as const)) : [];

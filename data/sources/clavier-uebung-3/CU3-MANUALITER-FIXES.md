@@ -1,4 +1,4 @@
-# The ten manualiter settings (BWV 672-675, 679, 681, 683, 685, 687, 689): what was read, and what was settled by the Bach-Gesellschaft print (D1151)
+# The ten manualiter settings (BWV 672-675, 679, 681, 683, 685, 687, 689): what was read, and what was settled by the Bach-Gesellschaft print (D1158)
 
 Pieces and their places in the 1739 book (the game numbers them by place: Prelude 1, 669-671 = 2-4, **672 = 5, 673 = 6, 674 = 7, 675 = 8**, 676 = 9, 677 = 10, 678 = 11,
 **679 = 12**, 680 = 13, **681 = 14**, 682 = 15, **683 = 16**, 684 = 17, **685 = 18**, 686 = 19, **687 = 20**, 688 = 21, **689 = 22**, the Duets 23-26, the fugue 27).

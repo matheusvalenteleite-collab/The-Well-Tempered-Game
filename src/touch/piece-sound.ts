@@ -374,17 +374,19 @@ function moreBachSounds(): Record<string, string> {
     // D1101: the Prelude in G minor, BWV 930, on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
     "bwv930": "harpsichordSampled",
     // D1118: the Orgelbüchlein's Christmas preludes on PIPE ORGAN, its default registration (as the chorales: no new voicing). The line-by-line colours (one a line, Bach's marks) wait for the owner's listening page.
-    ...Object.fromEntries(["603", "604", "605", "606", "607", "608", "609", "610", "611", "612"].map((n) => [`bwv${n}`, "chamberOrgan"])),
+    ...Object.fromEntries(["599", "600", "601", "602", "603", "604", "605", "606", "607", "608", "609", "610", "611", "612", "613", "614", "615", "616", "617"].map((n) => [`bwv${n}`, "chamberOrgan"])), // D1154: and Advent, New Year, Candlemas
     // D1117, D1118, D1139: the Passacaglia and Fugue on PIPE ORGAN, the full organ throughout (its line-up in sound/presets.ts).
     "bwv582": "chamberOrgan",
     // D1129, D1130: the St Anne fugue on PIPE ORGAN, on the full organ (D1138: its line-up in presets.ts `pieces`).
     "bwv552-2": "chamberOrgan",
     // D1144: and its prelude, on the same full organ.
     "bwv552-1": "chamberOrgan",
+    // D1155: the organ fugues on PIPE ORGAN, its default registration, until the owner has heard the listening page (the plenum at Chorton; BACH BRASS).
+    ...Object.fromEntries(["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, "chamberOrgan"])),
     // D1143: Clavier-Übung III's "Allein Gott" trio (676) and fughetta (677) on PIPE ORGAN (their line-ups, chosen D1149, in presets.ts `pieces`, for the owner's ear).
     "bwv676": "chamberOrgan",
     "bwv677": "chamberOrgan",
-    // D1151: and the ten manualiter settings of Clavier-Übung III, on the same organ (registration B, presets.ts `pieces`).
+    // D1158: and the ten manualiter settings of Clavier-Übung III, on the same organ (registration B, presets.ts `pieces`).
     ...Object.fromEntries(["672", "673", "674", "675", "679", "681", "683", "685", "687", "689"].map((n) => [`bwv${n}`, "chamberOrgan"])),
     // D1120: the Schübler Chorales on the PIPE ORGAN (organ works; the registration, one colour per manual, D1110, chosen by the owner by ear on the listening page).
     "bwv645": "chamberOrgan",

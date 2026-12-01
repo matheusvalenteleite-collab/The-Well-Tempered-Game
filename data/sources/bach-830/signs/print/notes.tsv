@@ -1,0 +1,29 @@
+# Partita 6 (BWV 830): the bars where the note sources disagree, read in BG 3 by eye (PDF = page + 16). D1151 (b).
+# columns: movement	bar	staff	pos	print	verits99	verdict	sure	note   (verdicts as in bach-826/signs/print/notes.tsv; extra = verits99 has a note the print lacks)
+Allemanda	1	R	0.5	G5 (tied)	G5	tie	y	the chord's G5 is tied to the next G5 (markpearse ties it)
+Allemanda	2	L	1.5	B2	C3	wrong-note	y	E3 E3 D#3 B2 (as markpearse)
+Allemanda	3	L	3.375	F#2	F#2	agrees	y	below the staff (markpearse G2 wrong)
+Allemanda	4	R	0	E4	E4	agrees	y	chord D5 B4 E4 (markpearse F#4 wrong)
+Allemanda	5	R	3.375	A4	Bb4	wrong-note	y	a natural sign (the next note has a sharp: G#4); as markpearse
+Allemanda	8	R	3.75	G5	G5	layout	y	verits99's first pass ends with the upbeat G5 for the repeat; the print has no such note in bar 8
+Allemanda	9	R	0	Eb5	Eb5	agrees	y	the chord's D#5 has a sharp (markpearse D5 wrong); the second half's upbeat is F#5
+Allemanda	10	R	0	-	F#4	extra	y	the lower voice has a 32nd rest here
+Allemanda	10	L	2.625	F3	F#3	wrong-note	y	natural sign (as markpearse)
+Allemanda	12	L	2	G#3	G3	wrong-note	y	the sharp on beat 1's second eighth holds (markpearse Ab3)
+Allemanda	13	R	2.4375	E5 D5 G#5 A5	E5 D5 G#5 A5	?	n	the rhythm of beat 3's small group (verits99 and markpearse place it differently); not read with confidence
+Allemanda	15	L	1	D#2	D2	wrong-note	y	a sharp, below the staff (markpearse Eb2)
+Allemanda	18	L	1	F#3	F#3	agrees	y	on the F line (markpearse G3 wrong)
+Allemanda	19	R	2.875	A#3	A3	wrong-note	y	a sharp before the note on the second ledger line (markpearse Bb3)
+Allemanda	20	R	3.75	F#5	F#5	layout	y	verits99's first pass ends with the upbeat for the repeat of the second half
+# --- Toccata (BG 3 pp. 117-121, fourth run; markpearse is the only second source; bars 1-16 and the other bars where the two agree not re-read). Page 116's bars (1-16) were looked at in the third run; their disagreement bars are not yet read.
+Toccata	18	L, R	0.375; 0.875	F4, F5 (natural sign seen; the arpeggio is the diminished seventh D F G# B D F G#)	F#4, F#5	wrong-note	y	markpearse right; p.117
+Toccata	25	R	2	not read (the print's chord and what is printed after it)	E5 Eb5 E5 Eb5 E5 Eb5 written out	unread	n	markpearse has Eb5 prall with a grace E5; the print has a wavy sign near here (read.tsv, unsure)
+Toccata	26-31, 41, 53, 54, 64, 69, 70, 78, 82, 83	R, L	0 and/or 2	a plain eighth with the short-trill sign (read.tsv), no written-out notes	verits99 writes a four-note trill out (upper note, main note, upper, main)	written-out-ornament	y	markpearse has the sign on the main note (one step below verits99's first note); read.tsv uses markpearse's pitch; the build should play the sign, not verits99's notes
+Toccata	34	R	1	an eighth rest (no note)	G4	extra	n	verits99 has a note the print lacks; markpearse has none
+Toccata	40	L	2.5	C#3 (sharp seen before the note)	C#3	agrees	n	markpearse C3 wrong
+Toccata	45	L	1.75	D3 (no accidental seen)	Eb3	wrong-note	n	markpearse right if no sharp; the sign may be faint
+Toccata	50	R	0	G4 (dotted eighth, tied from bar 49's last G4)	G4	tie	n	markpearse omits the tied note
+Toccata	65	R	1	A4	A4	agrees	y	markpearse B4 wrong
+Toccata	81	L	2.25	C#2 (sharp seen below the staff)	C2	wrong-note	y	markpearse right
+Toccata	90	L	2; 3	not read (chord notes G3 or F#3)	G3 at 2, F#3 at 3	unread	n	markpearse F#3 at 2 only
+Toccata	105	L	1.87	Bb3 probable (a natural follows in the next group)	Bb3	agrees	n	markpearse B3
