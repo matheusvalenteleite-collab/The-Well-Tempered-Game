@@ -34,3 +34,14 @@ Ouverture	103	R	3.5	E4	prall	n	over the first note of the second beamed pair
 Ouverture	111	R	3	chord	prall	n	over the top of the chord at beat 3 of the bar before the last
 Ouverture	112	R, L	0	final chord	fermata	y	end of the Ouverture
 Ouverture	110	R	0	?	grace	n	a small note in the last system's second bar (right hand) and one in the left hand
+# --- Allemande (BG heads it "Allemande."; pp. 88-91, PDF 104-107), common time, upbeat, no tempo word; sixteenth triplets are marked "3" in the print and verits99 has them as triplets (positions 0.1667). First half bars 1-24 (pp. 88-89, repeat at the end of p. 89), second half 25 to the end (pp. 90-91), final fermata.
+Allemande	4	R	1	G4	prall	n	only wavy sign of p. 88 (second system's first bar); verits99 writes out G4/F#4 from beat 2; the sign sits over the note at beat 2
+# p. 89: no wavy sign at all (triplet figures only).
+Allemande	28	R	0	E5	prall (long, two humps)	n	first of three signs in the fourth bar of p. 90's first system
+Allemande	28	R	1	F#5	prall	y	verits99 writes out F#5/E5 at 1-1.25
+Allemande	28	R	2.5	G5	prall	y	verits99 writes out G5/F#5 at 2.5-2.75
+Allemande	29	R	1	?	prall	n	p. 90 second system, first bar
+Allemande	30	R	1	?	prall	n	same system, second bar
+Allemande	39	R	3.5	C#5	prall	n	last system of p. 90, second bar, near the end
+# p. 91: no wavy sign; final fermata at the end of the page (right hand and left hand).
+Allemande	52	R, L	0	final chord	fermata	y	end of the Allemande (bar number approximate)
