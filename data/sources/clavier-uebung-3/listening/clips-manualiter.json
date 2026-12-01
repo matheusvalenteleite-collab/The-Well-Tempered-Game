@@ -1,0 +1,510 @@
+[
+ {
+  "name": "cu3-672-A",
+  "id": "bwv672",
+  "from": 1,
+  "to": 11,
+  "bpm": 72,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-672-B",
+  "id": "bwv672",
+  "from": 1,
+  "to": 11,
+  "bpm": 72,
+  "voice": 0,
+  "slots": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgFlute",
+    -0.05,
+    1.46
+   ]
+  ]
+ },
+ {
+  "name": "cu3-673-A",
+  "id": "bwv673",
+  "from": 1,
+  "to": 11,
+  "bpm": 75,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-673-B",
+  "id": "bwv673",
+  "from": 1,
+  "to": 11,
+  "bpm": 75,
+  "voice": 0,
+  "slots": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgFlute",
+    -0.05,
+    1.46
+   ]
+  ]
+ },
+ {
+  "name": "cu3-674-A",
+  "id": "bwv674",
+  "from": 1,
+  "to": 9,
+  "bpm": 90,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-674-B",
+  "id": "bwv674",
+  "from": 1,
+  "to": 9,
+  "bpm": 90,
+  "voice": 0,
+  "slots": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgFlute",
+    -0.05,
+    1.55
+   ]
+  ]
+ },
+ {
+  "name": "cu3-675-A",
+  "id": "bwv675",
+  "from": 1,
+  "to": 8,
+  "bpm": 55,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-675-B",
+  "id": "bwv675",
+  "from": 1,
+  "to": 8,
+  "bpm": 55,
+  "voice": 0,
+  "slots": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgFlute",
+    0,
+    1.29
+   ]
+  ]
+ },
+ {
+  "name": "cu3-679-A",
+  "id": "bwv679",
+  "from": 0,
+  "to": 8,
+  "bpm": 108,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-679-B",
+  "id": "bwv679",
+  "from": 0,
+  "to": 8,
+  "bpm": 108,
+  "voice": 0,
+  "slots": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgFlute",
+    -0.05,
+    1.57
+   ]
+  ]
+ },
+ {
+  "name": "cu3-681-A",
+  "id": "bwv681",
+  "from": 0,
+  "to": 8,
+  "bpm": 66,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-681-B",
+  "id": "bwv681",
+  "from": 0,
+  "to": 8,
+  "bpm": 66,
+  "voice": 0,
+  "slots": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.03
+   ],
+   [
+    "orgFlute",
+    0,
+    1.17
+   ]
+  ]
+ },
+ {
+  "name": "cu3-683-A",
+  "id": "bwv683",
+  "from": 0,
+  "to": 9,
+  "bpm": 60,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-683-B",
+  "id": "bwv683",
+  "from": 0,
+  "to": 9,
+  "bpm": 60,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05,
+    0.8
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgFlute",
+    -0.05,
+    1.7
+   ]
+  ]
+ },
+ {
+  "name": "cu3-685-A",
+  "id": "bwv685",
+  "from": 0,
+  "to": 9,
+  "bpm": 60,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-685-B",
+  "id": "bwv685",
+  "from": 0,
+  "to": 9,
+  "bpm": 60,
+  "voice": 0,
+  "slots": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.03
+   ],
+   [
+    "orgFlute",
+    0,
+    1.55
+   ]
+  ]
+ },
+ {
+  "name": "cu3-687-A",
+  "id": "bwv687",
+  "from": 1,
+  "to": 13,
+  "bpm": 60,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-687-B",
+  "id": "bwv687",
+  "from": 1,
+  "to": 13,
+  "bpm": 60,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05,
+    0.8
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgFlute",
+    -0.05,
+    1.95
+   ]
+  ]
+ },
+ {
+  "name": "cu3-689-A",
+  "id": "bwv689",
+  "from": 1,
+  "to": 8,
+  "bpm": 66,
+  "voice": 0,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ]
+ },
+ {
+  "name": "cu3-689-B",
+  "id": "bwv689",
+  "from": 1,
+  "to": 8,
+  "bpm": 66,
+  "voice": 0,
+  "slots": [
+   [
+    "orgFlute",
+    0.05
+   ],
+   [
+    "orgFlute",
+    -0.02
+   ],
+   [
+    "orgFlute",
+    0.02
+   ],
+   [
+    "orgFlute",
+    -0.05,
+    1.82
+   ]
+  ]
+ }
+]

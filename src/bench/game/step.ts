@@ -28,6 +28,8 @@ export function step(self: ProtoGame): boolean {
   for (const h of self.held.values()) if (h.bow && !h.passive) h.bow.tick(self.evMs(), self.bowSounds(h));
   // D1065: the tilt's lean on the held guitar notes (their feedback), read on the clock.
   for (const h of self.held.values()) if (h.guitar && !h.passive) h.guitar.tick(self.evMs(), self.bowSounds(h));
+  // D1158: the synthesizer's and chip's shake falling away on a still thumb, its push settling (read on the clock).
+  for (const h of self.held.values()) if (h.synth && !h.passive) h.synth.tick(self.evMs(), self.bowSounds(h));
   // D376 (MECH.glenn): over-legato's ringing notes past their cap let go.
   if (self.rings.items.length) self.rings.frame(ch.ctx.currentTime);
   // D345: sounds past their own schedule let go even where the browser never reports their end.
@@ -218,7 +220,7 @@ export function step(self: ProtoGame): boolean {
       // D302: an ornament's first note joined from the note before as the note was; its last joined to the next.
       // D339: the piano's colour by its level (Play.vel) on every part.
       // D385: a whole-piece reading's palette (the dampers, the room) on every part.
-      // D1158: on an organ stop (MECH.organTrillJoined) a trill's later notes joined too (the pipe speaking on, past its onset).
+      // D1163: on an organ stop (MECH.organTrillJoined) a trill's later notes joined too (the pipe speaking on, past its onset).
       const tj = q > 0 && MECH.organTrillJoined && !!vv.patch?.pipe && !!orn && /[TtODU]/.test(orn.signs) ? { legato: true, retake: true, from: parts[q - 1][2] } : {};
       const art = { ...(q === 0 && jn.legato ? { legato: true, from: jn.from } : {}), ...tj, ...(last && jn.tie ? { tie: jn.tie } : {}), ...(last && jn.final ? { final: true } : {}), ...(last && jn.apart ? { apart: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.dampMul ? { dampMul: jn.dampMul } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}) };
       const tdb = ptr?.db[q] ?? 0;

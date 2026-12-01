@@ -79,6 +79,10 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv582": [0, 1, 2, 3],
   // D1144: the St Anne prelude: a chord's fifth manual note, a band-only note of the line nearest it (bwv552-1-voices.json's 10 + a line).
   "bwv552-1": [1, 2, 3],
+  // D1160: 675's soprano plays two lines for a bar (a stem-up and a stem-down voice), 681's bass its chord notes (bars 11-15), 689's soprano its second line and the last chord's C5.
+  "bwv675": [0],
+  "bwv681": [2],
+  "bwv689": [0],
   // D1155: the organ fugues: the chord notes at the closes and a few doubled notes where the edition's layers cross (543).
   "bwv537": [1, 2],
   "bwv542": [2],

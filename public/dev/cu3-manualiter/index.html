@@ -1,0 +1,226 @@
+<title>Manualiter Organ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<style>
+/* Layout: one column of pieces; each piece a row of registration buttons sharing one playhead, so A/B/C switch in place. */
+:root {
+  --bg: #f3f1ec; --fg: #23201b; --muted: #6c665b; --line: #d8d2c4; --card: #fbfaf7; --accent: #7a3b1d;
+  --display: "Cormorant Garamond", Georgia, serif; --body: "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #16140f; --fg: #ece6d6; --muted: #a39b88; --line: #3a352b; --card: #1f1c16; --accent: #e0a070; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #16140f; --fg: #ece6d6; --muted: #a39b88; --line: #3a352b; --card: #1f1c16; --accent: #e0a070; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+main { max-width: 720px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+h1 { font: 600 2rem/1.1 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 600 1.35rem/1.2 var(--display); margin: 0; }
+p { margin: 0; max-width: 65ch; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.piece { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+button { font: 600 1rem var(--body); min-width: 52px; min-height: 44px; border-radius: 6px; border: 1.5px solid var(--accent); background: transparent; color: var(--fg); cursor: pointer; }
+button.on { background: var(--accent); color: var(--bg); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.opt span { min-width: 0; font-size: 0.92rem; padding-top: 2px; }
+.ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.bar { flex: 1; min-width: 120px; height: 6px; background: var(--line); border-radius: 3px; cursor: pointer; position: relative; }
+.bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); border-radius: 3px; }
+.t { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
+<main>
+  <h1>Clavier-Übung III, the small settings: the organ's colours</h1>
+  <p>The opening of each piece played by the game's own engine (every line played by the band exactly as written). Press the other letter while it plays: the music carries on from the same place. The clips are matched in loudness.</p>
+  <p class="muted">A is PIPE ORGAN as the game plays the organ works today. B is registration B, as for BWV 676 and 677 (D1149): these ten are "manualiter" (hands only, no pedal), so one colour, the flutes, on the moving lines; where the hymn sits in one voice (675, 683, 687) it has a manual of its own, the Principal. The bass is raised until it sits within 6 LU of the loudest line on a phone (measured 5.2 to 5.4).</p>
+  <div id="list"></div>
+  <p class="muted">What I would like to hear back: A or B for each piece, and for the three hymn settings whether the hymn should have its own colour or share the flutes.</p>
+</main>
+<script>
+const PIECES = [
+ {
+  "id": "cu3-672",
+  "title": "BWV 672, Kyrie, Gott Vater (bars 1-11)",
+  "note": "Four lines in a gentle 3/4, entering one after another (tenor, bass, alto, soprano); the hymn is only quoted in the counterpoint.",
+  "opts": [
+   [
+    "A",
+    "Today: PIPE ORGAN as the game plays the organ works (every manual line on the Principal 8′, the lowest on the pedal 16′)."
+   ],
+   [
+    "B",
+    "Registration B, hands only: every line on the flutes (8′ + 4′), the bass in the hands too, no pedal."
+   ]
+  ]
+ },
+ {
+  "id": "cu3-673",
+  "title": "BWV 673, Christe, aller Welt Trost (bars 1-11)",
+  "note": "Four lines in 6/8, in running quavers and semiquavers, entering from the top down.",
+  "opts": [
+   [
+    "A",
+    "Today: PIPE ORGAN as the game plays the organ works (every manual line on the Principal 8′, the lowest on the pedal 16′)."
+   ],
+   [
+    "B",
+    "Registration B, hands only: every line on the flutes (8′ + 4′), the bass in the hands too, no pedal."
+   ]
+  ]
+ },
+ {
+  "id": "cu3-674",
+  "title": "BWV 674, Kyrie, Gott heiliger Geist (bars 1-9)",
+  "note": "Four lines in a flowing 9/8; the lines enter from the top down.",
+  "opts": [
+   [
+    "A",
+    "Today: PIPE ORGAN as the game plays the organ works (every manual line on the Principal 8′, the lowest on the pedal 16′)."
+   ],
+   [
+    "B",
+    "Registration B, hands only: every line on the flutes (8′ + 4′), the bass in the hands too, no pedal."
+   ]
+  ]
+ },
+ {
+  "id": "cu3-675",
+  "title": "BWV 675, Allein Gott, trio with the hymn in the alto (bars 1-8)",
+  "note": "The soprano and the bass run in triplets round the hymn, which the alto sings in long notes from bar 5. The hymn is the band's, never your part.",
+  "opts": [
+   [
+    "A",
+    "Today: PIPE ORGAN as the game plays the organ works (every manual line on the Principal 8′, the lowest on the pedal 16′)."
+   ],
+   [
+    "B",
+    "Registration B, hands only: the alto's hymn on the Principal 8′ against the flutes; the bass on a flute too, no pedal."
+   ]
+  ]
+ },
+ {
+  "id": "cu3-679",
+  "title": "BWV 679, Dies sind die heil'gen zehn Gebot, fughetta (bars 0-8)",
+  "note": "Four voices in 12/8: the subject enters in the tenor, then the alto, soprano and bass.",
+  "opts": [
+   [
+    "A",
+    "Today: PIPE ORGAN as the game plays the organ works (every manual line on the Principal 8′, the lowest on the pedal 16′)."
+   ],
+   [
+    "B",
+    "Registration B, hands only: every line on the flutes (8′ + 4′), the bass in the hands too, no pedal."
+   ]
+  ]
+ },
+ {
+  "id": "cu3-681",
+  "title": "BWV 681, Wir glauben all an einen Gott, fughetta (bars 0-8)",
+  "note": "Three lines in the French overture's dotted style.",
+  "opts": [
+   [
+    "A",
+    "Today: PIPE ORGAN as the game plays the organ works (every manual line on the Principal 8′, the lowest on the pedal 16′)."
+   ],
+   [
+    "B",
+    "Registration B, hands only: every line on the flutes (8′ + 4′), the bass in the hands too, no pedal."
+   ]
+  ]
+ },
+ {
+  "id": "cu3-683",
+  "title": "BWV 683, Vater unser, the hymn in the soprano (bars 0-9)",
+  "note": "The soprano has the hymn in plain dotted notes (the band's); alto, tenor and bass accompany it in running lines. The player takes one of those three.",
+  "opts": [
+   [
+    "A",
+    "Today: PIPE ORGAN as the game plays the organ works (every manual line on the Principal 8′, the lowest on the pedal 16′)."
+   ],
+   [
+    "B",
+    "Registration B, hands only: the soprano's hymn on the Principal 8′ (a little under, 2 dB), the other three on the flutes; the bass on a flute too, no pedal."
+   ]
+  ]
+ },
+ {
+  "id": "cu3-685",
+  "title": "BWV 685, Christ unser Herr zum Jordan kam, fughetta (bars 0-9)",
+  "note": "Three lines in 3/4; the hymn's first line enters in each in turn, with its inversion.",
+  "opts": [
+   [
+    "A",
+    "Today: PIPE ORGAN as the game plays the organ works (every manual line on the Principal 8′, the lowest on the pedal 16′)."
+   ],
+   [
+    "B",
+    "Registration B, hands only: every line on the flutes (8′ + 4′), the bass in the hands too, no pedal."
+   ]
+  ]
+ },
+ {
+  "id": "cu3-687",
+  "title": "BWV 687, Aus tiefer Not, the hymn in the soprano (bars 1-13)",
+  "note": "Four voices: the hymn in long notes in the soprano (the band's); alto, tenor and bass move in quavers and semiquavers beneath it.",
+  "opts": [
+   [
+    "A",
+    "Today: PIPE ORGAN as the game plays the organ works (every manual line on the Principal 8′, the lowest on the pedal 16′)."
+   ],
+   [
+    "B",
+    "Registration B, hands only: the soprano's hymn on the Principal 8′ (a little under, 2 dB), the other three on the flutes; the bass on a flute too, no pedal."
+   ]
+  ]
+ },
+ {
+  "id": "cu3-689",
+  "title": "BWV 689, Fuga super: Jesus Christus unser Heiland (bars 1-8)",
+  "note": "A fugue in four voices: the subject, the hymn's first line, enters in the tenor, then the alto, the soprano, the bass.",
+  "opts": [
+   [
+    "A",
+    "Today: PIPE ORGAN as the game plays the organ works (every manual line on the Principal 8′, the lowest on the pedal 16′)."
+   ],
+   [
+    "B",
+    "Registration B, hands only: every line on the flutes (8′ + 4′), the bass in the hands too, no pedal."
+   ]
+  ]
+ }
+];
+const KEY = { P: "pleno", M: "manual" };
+const list = document.getElementById("list");
+list.style.display = "grid"; list.style.gap = "14px";
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+let current = null;
+for (const p of PIECES) {
+  const el = document.createElement("section");
+  el.className = "piece";
+  el.innerHTML = `<h2>${p.title}</h2><p class="muted">${p.note}</p><div class="opts"></div><div class="ctl"><button type="button" id="${p.id}-stop">■</button><div class="bar"><i></i></div><span class="t">0:00</span></div>`;
+  const audio = new Audio(); audio.preload = "none";
+  let pick = null;
+  const opts = el.querySelector(".opts"), bar = el.querySelector(".bar"), fill = bar.querySelector("i"), t = el.querySelector(".t");
+  const btns = [];
+  for (const [k, text] of p.opts) {
+    const row = document.createElement("div"); row.className = "opt";
+    const b = document.createElement("button"); b.type = "button"; b.id = `${p.id}-${k}`; b.textContent = k;
+    b.onclick = () => {
+      const at = pick && !p.restart ? audio.currentTime : 0;
+      if (current && current !== audio) current.pause();
+      current = audio; pick = k;
+      btns.forEach((x) => x.classList.toggle("on", x === b));
+      audio.src = `${p.id}-${KEY[k] ?? k}.mp3`;
+      audio.addEventListener("loadedmetadata", () => { audio.currentTime = Math.min(at, audio.duration - 0.2); audio.play(); }, { once: true });
+      audio.load();
+    };
+    btns.push(b);
+    const s = document.createElement("span"); s.textContent = text;
+    row.append(b, s); opts.append(row);
+  }
+  el.querySelector(`#${p.id}-stop`).onclick = () => { audio.pause(); audio.currentTime = 0; pick = null; btns.forEach((x) => x.classList.remove("on")); };
+  audio.ontimeupdate = () => { if (audio.duration) { fill.style.width = `${(100 * audio.currentTime) / audio.duration}%`; t.textContent = fmt(audio.currentTime); } };
+  bar.onclick = (e) => { if (audio.duration) audio.currentTime = ((e.offsetX) / bar.clientWidth) * audio.duration; };
+  list.append(el);
+}
+document.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => document.querySelectorAll("audio").forEach(() => {})));
+</script>

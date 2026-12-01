@@ -4,6 +4,7 @@ import type { HoldMode } from "../touch-expr.ts";
 import type { Registered } from "../registration.ts";
 import type { Colour } from "../colour.ts";
 import type { GuitarPlay } from "../guitar.ts";
+import type { HandsPlay } from "../synth-hands.ts";
 import type { Sounding } from "./damping.ts";
 import type { Timbre } from "./timbre.ts";
 
@@ -205,6 +206,12 @@ export interface Play {
    * (Sounding.guitar), a join's hammer-on or pull-off (`lh`), PSYCH's stompbox and the amp's feedback. Unset: as before (D1014).
    */
   guitar?: GuitarPlay;
+  /**
+   * D1158-D1159 (MECH.synth, the developer view only; set by the game's touchNote, synthing.ts): the player's note on a synthesizer or
+   * a chip played by the thumb's hands (synth-hands.ts): the flick the attack's bite, the push the tone knob, the shake the motion
+   * (Sounding.synth). Unset: as before (D311).
+   */
+  hands?: HandsPlay;
   /** D1061: the pick's place (0 near the neck, the soft edge .. 1 near the bridge, the strong edge), from the landing (landed). */
   pick?: number;
 }
@@ -222,6 +229,7 @@ export function together([main, twin]: [Sounding, Sounding], shift = -12): Sound
     trim: (l, at, until) => both.forEach((x) => x.trim?.(l, at, until)),
     bow: (c) => both.forEach((x) => x.bow?.(c)),
     guitar: (c) => both.forEach((x) => x.guitar?.(c)),
+    synth: (c) => both.forEach((x) => x.synth?.(c)),
   };
 }
 
@@ -238,5 +246,6 @@ export function togetherAll(list: [Sounding, number][]): Sounding {
     trim: (l, at, until) => all.forEach((x) => x.trim?.(l, at, until)),
     bow: (c) => all[0].bow?.(c),
     guitar: (c) => all[0].guitar?.(c),
+    synth: (c) => all[0].synth?.(c),
   };
 }

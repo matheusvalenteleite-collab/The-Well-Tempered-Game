@@ -5,17 +5,18 @@ DECISIONS.md (or delete it) when it is done or dropped.
 
 ## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
 
-Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). Built (D1155): MORE BACH › ORGAN › ORGAN FUGUES, on dev, not deployed. The owner chose organ 2 and brass 4 without percussion (D1156 page); the 543 prelude's line "fine for now" (D1157). **Waiting for the owner (D1158):** X/Y (the trill) and A-D (clearer voices) on https://claude.ai/artifact/Kq1d6G4Ye3JX8pE57V3XGt; then build the chosen organ (plenum, 16′ reed, articulation, A = 465) for the five. Open: the 543 fugue's tempo is lowered for playability (dotted crotchet 55, not 72); the owner rules out slowing for playability. 533/536 and the rest wait.
+Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). Built (D1155): MORE BACH › ORGAN › ORGAN FUGUES, on dev, not deployed. The owner chose organ 2 and brass 4 without percussion (D1156 page); the 543 prelude's line "fine for now" (D1157). **Waiting for the owner (D1163):** X/Y (the trill) and A-D (clearer voices) on https://claude.ai/artifact/Kq1d6G4Ye3JX8pE57V3XGt; then build the chosen organ (plenum, 16′ reed, articulation, A = 465) for the five. Open: the 543 fugue's tempo is lowered for playability (dotted crotchet 55, not 72); the owner rules out slowing for playability. 533/536 and the rest wait.
 
-## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138); the prelude, 676 and 677 live (D1143, D1144, D1149, WTC 3.58)
+## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue and prelude, 676, 677 live (D1137, D1138, D1143, D1144, D1149, WTC 3.58); the ten manualiter settings built on dev (D1160-D1162, 1 December 2026)
 
-Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III (in the 1739
-book's order: Prelude 1, 676, 677, Fugue 27), SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES (BWV 582).
-**Done (D1149, WTC 3.58):** 676 and 677 on registration B; the prelude, 676 and 677 live.
-**Unchecked:** the prelude's bars 95-110 (the archive.org BG 3 scan lacks p. 178): a scan of BG 3 or the 1739 print from
+Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III (in the 1739 book's order), SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES (BWV 582).
+**Built on dev, not deployed (D1160):** 672, 673, 674, 675, 679, 681, 683, 685, 687, 689, registration B on the flutes (hymn voices on the Principal, my choice, D1161). **Waits for the owner:** the listening page
+(public/dev/cu3-manualiter/) and a yes to deploy. **Open at that build:** 689 is not proven bar by bar against the print (bar 66's two upper lines may be on the wrong tracks; data/sources/clavier-uebung-3/CU3-MANUALITER-FIXES.md
+lists what was read and what not): a second source or a full read of pp. 239-241 would close it; 685 and 689 come from Commons MIDI whose licence is listed, not verified (https://commons.wikimedia.org/wiki/File:Organ-BWV685.mid,
+https://commons.wikimedia.org/wiki/File:Organ-BWV689.mid); 675's and 681's signs as Peters typeset them, not re-read; the Clavier-Übung III listening harness stopped working (D1162).
+**Unchecked from before:** the prelude's bars 95-110 (the archive.org BG 3 scan lacks p. 178): a scan of BG 3 or the 1739 print from
 https://imslp.org/wiki/Clavier-%C3%9Cbung_III_(Bach,_Johann_Sebastian) would close it; 676's bar 17 mark and bars 65/102's signs likewise.
-Next: the small settings (672-674, 679, 681, 683, 685), then the large cantus settings once the owner has heard a band-played cantus.
-Open questions at that build: the slow stile antico lines as the player's? a pedal cantus as "bass"? 684-689 from Commons MIDI?
+Next: the large cantus settings (669-671, 678, 680, 682, 684, 686, 688) once the owner has heard a band-played cantus; 684, 686, 688 are Commons MIDI only (the same read-against-the-print route as 685, 689).
 
 ## Orgelbüchlein (BWV 599-644): Advent, Christmas, New Year and Candlemas built and registered (D1126, D1136, D1154, live in WTC 3.60); next season Passiontide (1 December 2026)
 
@@ -166,7 +167,13 @@ level (D508). Sound change: prototype + A/B listening page before it ships.
 
 **Batch order changed (D1152, 1 Dec 2026):** Batch 3 is now the synthesizers and chips; 4 voices and winds; 5 brass, organ,
 harpsichord, piano. Step 1 (the gesture map and Batch 3's design) done: docs/design/GESTURES-MAP.md; its five decisions chosen (D1153). Step 2, the build behind a developer
-switch, started 1 Dec 2026 (a worker session).
+switch: **done for SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH (D1158-D1159, 1 Dec 2026, not deployed)**: the developer view's
+SETTINGS › SYNTH & CHIP HANDS (`MECH.synth`, off for every player), a TEST SCENE for each, and the listening page
+public/dev/batch3-gestures/ (today's sound, then flick, push, shake, levelled to the same phone-model loudness). **Waiting for the
+owner's ears**, then: keep, strengthen or drop each gesture. **Not built: GAME BOY, SUPER 16-BIT, BERLIN SCHOOL (the plain push and
+option B, the lingering knob) and TOMITA (the echo push held within 1 LU, else the phaser's depth)**; the reader and the engine's parts
+are there to reuse (GESTURES-MAP status). Loudness caveat: VOCAL SYNTH's push is levelled by a model (a closed vowel is 5-10 dB quieter
+on a phone), so a phone on headphones hears it louder than the phone model says; look at that when the owner has heard it.
 
 **A strong priority** (the owner, after playing 3.35: "having horizontal and vertical dynamics that can really let
 the player improvise on sound is something that should be a strong priority of us ... I'm rediscovering the game,

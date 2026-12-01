@@ -213,7 +213,7 @@ export function bigLegend(names: readonly string[], families: readonly Family[] 
  */
 export const SPARE_DOUBLING = 2;
 /**
- * D1158: an ornament's inner note (a trill's, a turn's: every part but the last, the main note held on), let go first at the phone's
+ * D1163: an ornament's inner note (a trill's, a turn's: every part but the last, the main note held on), let go first at the phone's
  * cap: its own sound is over or nearly so (it counts 0.4 s past its end). Before, at the cap the oldest notes went, the other lines'
  * held notes: BWV 578's long trill (bars 19-21, 64 notes) cut the alto, tenor and pedal in pulses for seven seconds.
  */

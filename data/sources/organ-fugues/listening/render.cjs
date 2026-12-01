@@ -61,10 +61,10 @@ const SR = 32000;
       pr.pieces = { ...(pr.pieces ?? {}), [piece.id]: { [f.voices.length]: c.slots } };
       setPreset(PRESET);
       setBacking(true);
-      // `mech`: developer switches for the clip (D1158's organTrillJoined).
+      // `mech`: developer switches for the clip (D1163's organTrillJoined).
       const { MECH } = await import('/src/bench/mechanics.ts');
       Object.assign(MECH, c.mech ?? {});
-      // `noDrums`: the piece without percussion (D1158: the organ fugues on BACH BRASS; the harness's renamed piece needs it set by hand).
+      // `noDrums`: the piece without percussion (D1163: the organ fugues on BACH BRASS; the harness's renamed piece needs it set by hand).
       if (c.noDrums) { const dl = await import('/src/touch/drum-library.ts'); dl.setDrumStyle(piece.id, dl.NO_DRUMS); }
       const { setTuning } = await import('/src/touch/tuning.ts');
       setTuning(c.tuning[0], c.tuning[1]);

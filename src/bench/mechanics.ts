@@ -275,7 +275,7 @@ export const MECH_DEFAULTS = {
    */
   harpGliss: true,
   /**
-   * D1158, THE ORGAN'S TRILL JOINED (developer-only, off, waiting for the owner's ear): on an organ stop (Patch.pipe) a trill's notes after
+   * D1163, THE ORGAN'S TRILL JOINED (developer-only, off, waiting for the owner's ear): on an organ stop (Patch.pipe) a trill's notes after
    * the first enter joined (legato: the pipe already speaking, past its onset), as the first already did. Off: each trill note a fresh
    * pipe onset; on a long trill (BWV 578 bars 19-21, 64 notes) the held note never reached full voice (the soprano 6-9 dB down).
    */
@@ -333,6 +333,9 @@ export const MECH_DEFAULTS = {
   guitar: false,
   /** PSYCH's guitars and the phone's tilt: leaning toward the amp a held note's feedback; steering a stompbox (left the vibe, right the fuzz). play.html's default (D1066); off in the Lab. */
   tilt: false,
+  // THE SYNTHESIZERS' AND CHIPS' HANDS (D1158-D1159: src/touch/synth-hands.ts, src/bench/synthing.ts, src/touch/chip/hands.ts). Developer-only, off for every player.
+  /** Batch 3: the player's notes on SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH (then the rest): a flick the attack's bite, a push the tone knob, a shake the motion. Only the developer view's SYNTH & CHIP HANDS switch turns it on. */
+  synth: false,
   // REPEAT (D1081: src/bench/repeat.ts): developer-only, off for every player; the developer view's REPEAT (DEV) switch turns it on.
   /** A section of a piece may be repeated once by a REPEAT button in its second-last bar (the clock jumps back to its start). Off: nothing changes, nothing is drawn. */
   repeat: false,
@@ -382,7 +385,7 @@ export function asRecorded<T extends Partial<Record<string, unknown>>>(m: T | un
 export const MECH: Mech = { ...MECH_DEFAULTS };
 
 /** D1055: parameters set by the page, not the Lab's MECHANICS panel (no control: THE OLD LAB as it was; THE NEW LAB holds the bow on). */
-export const PAGE_MECH: readonly MechKey[] = ["bow", "guitar", "tilt", "repeat", "tempoMap"];
+export const PAGE_MECH: readonly MechKey[] = ["bow", "guitar", "tilt", "synth", "repeat", "tempoMap"];
 /** D1055: parameters a page holds whatever a preset, a reset or a stored setting says (THE NEW LAB's bow; the developer view's NEW MECHANICS). */
 const MECH_LOCK: Partial<Mech> = {};
 export function lockMech(values: Partial<Mech>) {
@@ -555,7 +558,7 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "pressSettleMs", group: "PREPARED", label: "Press: settles over", help: "Where the thumb is this long after landing is where a press is measured from.", kind: "number", min: 0, max: 200, step: 10, unit: "ms" },
   { key: "dragMeaning", group: "DRAG", label: "A drag means", help: "A held thumb slid on to the next note (free play: another row). Connect: a glide on a sound that bends; on a keyboard a coulé across a third, a Schleifer into a note from below (D321). Counts as joined for the legato chain, earns nothing more.", kind: "choice", options: [["join", "Joined, earns nothing, breaks the chain (D218)"], ["connect", "Connect: glide, coulé, Schleifer (D321)"]] },
   { key: "slideGlide", group: "DRAG", label: "Strings' slide", help: "D1072 (a listening page first): follow, today's (the slid note keeps the level of the note slid from); enter, the same glide, the arriving note entering with its own level; speed, the glide into the arriving note timed by the thumb's speed (fast: quick; slow: gradual; at most a quarter of the note).", kind: "choice", options: [["follow", "Follow (today's)"], ["enter", "Enter at its own level"], ["speed", "Glide timed by the thumb"]] },
-  { key: "organTrillJoined", group: "DRAG", label: "Organ trill joined", help: "D1158 (off, for the owner's ear): on the organ a trill's notes after the first enter joined, the held note at full voice. Off: each trill note a fresh pipe onset.", kind: "bool" },
+  { key: "organTrillJoined", group: "DRAG", label: "Organ trill joined", help: "D1163 (off, for the owner's ear): on the organ a trill's notes after the first enter joined, the held note at full voice. Off: each trill note a fresh pipe onset.", kind: "bool" },
   { key: "harpGliss", group: "DRAG", label: "Harp's slide", help: "D1124, D1141 (on for every player since the owner listened): on FLUTE & HARP's harp a slide over a fourth or more a harpist's glissando (the strings between, timed by the thumb, lighter), a shorter one a fresh pluck; a join a fresh pluck, the string before ringing on. Off: the old harp.", kind: "bool" },
   { key: "glideMaxShare", group: "DRAG", label: "Glide at most", help: "In a passage the glide lasts the drag's time, at most this share of the note it arrives on.", kind: "number", min: 0.1, max: 1, step: 0.05 },
   { key: "upThird", group: "DRAG", label: "Keyboard, up a third", help: "Dragged up a third on a keyboard: the Schleifer (the held note struck again, the step, the note) or the passing note (coulé).", kind: "choice", options: [["schleifer", "Schleifer"], ["coule", "Coulé (passing note)"]] },
