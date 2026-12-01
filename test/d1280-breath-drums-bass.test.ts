@@ -29,3 +29,4 @@ test("D1282: a plan's level scales the whole pattern; the quiet pattern stirs, t
   assert.equal(low.hits.length, full.hits.length);
   for (const [i, h] of low.hits.entries()) assert.ok(Math.abs(h.vel - full.hits[i].vel * NO_FORM_LEVEL) < 1e-9);
 });
+
