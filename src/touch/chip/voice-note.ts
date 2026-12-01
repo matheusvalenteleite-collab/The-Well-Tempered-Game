@@ -304,6 +304,21 @@ export function noteNow(self: Chip, midi: number, at: number, dur: number, v: Vo
   // seat and a moment late (its pluck heard as its own entrance); a slur's or a joined note's too (a harpsichordist
   // plays every note of the line: no bow to change).
   const dbl = v.patch?.double;
+  // D1275 (trial), CAPELLA's continuo: the violone's 16' (Patch.sub), the line's every note an octave below on its own
+  // instrument and seat, with the double (the chamber organ) where there is one; a bowed line, so a slur stays a slur.
+  const sub = v.patch?.sub;
+  if (sub && p.couple !== false) {
+    const main = self.coupled(midi, at, dur, v, p);
+    const parts: [Sounding, number][] = [[main, 0]];
+    const lvl = (x: { level: number; phoneLevel?: number }) => (p.level ?? 1) * (self.phone ? (x.phoneLevel ?? x.level) : x.level);
+    if (dbl) {
+      const late = dbl.late ?? 0;
+      parts.push([self.single(midi, at + late, Math.max(0.03, dur - late), { ...v, patch: dbl.patch, ...(dbl.pan !== undefined ? { pan: dbl.pan } : {}) }, { ...p, couple: false, slur: false, bowChange: false, give: undefined, legato: false, level: lvl(dbl) }), 0]);
+    }
+    const late = sub.late ?? 0;
+    parts.push([self.single(midi - 12, at + late, Math.max(0.03, dur - late), { ...v, patch: sub.patch, ...(sub.pan !== undefined ? { pan: sub.pan } : {}) }, { ...p, couple: false, give: undefined, level: lvl(sub) }), -12]);
+    return togetherAll(parts);
+  }
   if (dbl && p.couple !== false) {
     const main = self.coupled(midi, at, dur, v, p);
     const late = dbl.late ?? 0;

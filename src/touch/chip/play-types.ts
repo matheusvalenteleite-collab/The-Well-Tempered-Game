@@ -234,7 +234,7 @@ export interface Play {
    * begins it (`first`: its onset consonants sung before the beat) and ends it (`last`: its coda sung at the note's end); a
    * melisma's inner notes neither. `breath`: the singer breathes before it (a new phrase after a rest).
    */
-  sung?: SungSyllable & { first: boolean; last: boolean; breath?: boolean };
+  sung?: SungSyllable & { first: boolean; last: boolean; breath?: boolean; phraseDb?: number };
   /** D1270: this note is a section's further singer (Patch.vox.section): its number (1, 2, ...): entered elsewhere in its recording, no breath of its own. */
   voxTwin?: number;
 }

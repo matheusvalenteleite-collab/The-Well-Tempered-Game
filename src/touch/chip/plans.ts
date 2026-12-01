@@ -82,6 +82,8 @@ export function soundPlans(pitches: number[], lead: number[], style: string | nu
   return plans;
 }
 /** D542: the opening's notes (Chip.prepare `opening`): each voice's (voice, pitch) of its first `bars` bars of sound. */
+import { pieceVowels } from "../sung.ts";
+
 export interface Opening {
   /** D578: the piece (its own line-up on the sound, Preset.pieces, set before its recordings are planned). */
   piece?: string;
@@ -89,6 +91,8 @@ export interface Opening {
   notes: readonly (readonly [voice: number, midi: number])[];
   /** D1088: each seat's pitches where the piece has doubling seats (sound.ts seatPitchesOf), for its line-up's plans. */
   seats?: readonly (readonly number[])[];
+  /** D1273: the vowels the piece's words sing (sung.ts pieceVowels): a singer's other vowel sets are not loaded. Absent: every vowel. */
+  vowels?: readonly string[];
 }
 export function openingOf(f: TouchFugue, bars = 2): Opening {
   const start = Math.min(...f.voices.flat().map((n) => n[0]));
@@ -99,5 +103,6 @@ export function openingOf(f: TouchFugue, bars = 2): Opening {
     for (const n of vs) if (n[0] < until && !notes.some(([w, m]) => w === v && m === n[2])) notes.push([v, n[2]]);
   });
   const seats = seatPitchesOf(f);
-  return { piece: f.id, count: f.voices.length, notes, ...(seats ? { seats } : {}) };
+  const vowels = pieceVowels(f);
+  return { piece: f.id, count: f.voices.length, notes, ...(seats ? { seats } : {}), ...(vowels ? { vowels } : {}) };
 }
