@@ -498,7 +498,7 @@ export function BenchApp() {
   const reading = run?.tut?.reading ? run.tut.reading : run?.reading ? (run.reading === "busoni" && !busoni ? null : (readingsOf(run.piece).find((x) => x.id === run.reading) ?? null)) : APP.lite && !run && f.kind === "fugue" ? (busoni ? playReading(f.id) : null) : null;
   // D327: the tuning in force: the sound's own (INSTRUMENT DEFAULT) or the one chosen; the samples retuned by tuning.ts hz() (sampled.ts rateFor).
   // D379: a tutorial step's own temperament (the fugue track's comparison), at the baroque A.
-  const tuning = run?.tuning ? { id: run.tuning, a: 415 } : resolveTuning(tuningPref, soundNow);
+  const tuning = run?.tuning ? { id: run.tuning, a: 415 } : resolveTuning(tuningPref, soundNow, f.id);
   useEffect(() => {
     // (WITH KIMIKO her pitch is set while she plays; this one put back after.)
     if (phase.kind !== "play" || !hm) setTuning(tuning.id, tuning.a);
@@ -2078,7 +2078,7 @@ export function BenchApp() {
                 }}
               />
               {/* D327: the tuning, INSTRUMENT DEFAULT first. */}
-              <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow)} />
+              <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow, f.id)} />
               {/* D317: THE LAB, for the owner only (once opened, or ?lab in the address). */}
               {labLinkOn() && (
                 <a className="tb-lab-link" id="lab-link" href="./lab.html">
@@ -2112,7 +2112,7 @@ export function BenchApp() {
           <From f={f} pick={pick} setPick={setPick} from={from} />
           <SoundFold key={kimiko ? "her" : "all"} value={soundNow} set={setSound} own={kimiko ? undefined : PIECE_SOUND[f.id]} />
           {kimiko && <p className="tg-panel-note tb-note">WITH KIMIKO: this sets your voice only; equal temperament at her A.</p>}
-          <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow)} />
+          <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow, f.id)} />
           <HeadphonesFold hp={hp} lag={lag} setLag={setLag} chip={ensureChip} />
           {/* D425: the hard tap's calibration (a phone with a motion sensor). */}
           {platform === "mobile" && MECH.hardTap && <HardTapSetting />}

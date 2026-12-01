@@ -150,11 +150,11 @@ a switch that is off by default. Workers report findings and clips, never progre
 | item | workstream | status |
 |---|---|---|
 | CHORINHO II/1 prelude articulation | 1 | round 1 page https://claude.ai/artifact/BWu1hTEt5EjL5JvhtNxRP8 (D1166) |
-| CHORINHO pandeiro | 2 | the owner on D1172: the rhythm "much more chorinho and infectious", kept; the pandeiro sounds like a drum kit (lead: its jingles cut at 4-5 kHz); the bossa surdo and the cuíca dropped (neither belongs to a choro regional; the cuíca is rhythmic, not a marker); fix under way |
+| CHORINHO pandeiro | 2 | the owner on D1168: the rhythm "much more chorinho and infectious", kept; the pandeiro sounds like a drum kit (lead: its jingles cut at 4-5 kHz); the bossa surdo and the cuíca dropped (neither belongs to a choro regional; the cuíca is rhythmic, not a marker); fix under way |
 | CHORINHO flute: "puffed" blows (wtc2p01's near-solo opening), PSYCH's flute smooth; research choro flute playing (Pixinguinha, Altamiro Carrilho) | 1/3 | lead: c2Flute re-tongues every joined note inside the recordings' slow swell (WIND_TONGUE), PSYCH's does not; study and prototype under way |
 | CHORINHO guitar over flute (headphones) | 3 | measured: the bandolim's plucks (~12 dB sharper attacks), +1.3-2 LU level; the phone mix (any touchscreen, headphones too) lifts the 7-string; candidates flute +3 dB, onset fix, a headphones setting (round 1) |
 | PSYCH flute's late first notes | 3 | found: not loading; the flute recordings E4 and C4 swell in slowly (160-220 ms); candidate: skip the swell (speak 0.02 on trialFlute), touches CHORINHO's flute too (round 1) |
-| CHORINHO flute "puffed" (II/1) | 1/3 | found (D1173): every joined note was a string's bow change (-15 dB, 20 ms into the recordings' slow swell; median dip 16 dB), detached notes the whole swell; PSYCH's flute slurs. Prototype `MECH.choroFlute` (off): choro tonguing (Coelho and Koidin 2005), onset fix, optional vibrato; clips A/B/C waiting for the owner's ear |
+| CHORINHO flute "puffed" (II/1) | 1/3 | found (D1174): every joined note was a string's bow change (-15 dB, 20 ms into the recordings' slow swell; median dip 16 dB), detached notes the whole swell; PSYCH's flute slurs. Prototype `MECH.choroFlute` (off): choro tonguing (Coelho and Koidin 2005), onset fix, optional vibrato; clips A/B/C waiting for the owner's ear |
 | PSYCH soprano and alto buried; the alto's character | 3/4 | waiting |
 | BOSSA NOVA drum hiss; held bass (D1095/D1103) | 2/3 | next round |
 | GUITAR QUARTET and MUZAK | 4 | study, after round 2 |

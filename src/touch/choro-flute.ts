@@ -1,8 +1,8 @@
 /**
- * PROTOTYPE (MECH.choroFlute, off by default; D1173): CHORINHO's flute (PATCHES.c2Flute, Patch.choroFlute) played as a choro
+ * PROTOTYPE (MECH.choroFlute, off by default; D1174): CHORINHO's flute (PATCHES.c2Flute, Patch.choroFlute) played as a choro
  * flautist plays it. With the switch off nothing here is read and nothing audible changes.
  *
- * The fault it answers (measured, D1173): the flute's joined notes were a string player's BOW CHANGE (Patch.bow = WIND_TONGUE has
+ * The fault it answers (measured, D1174): the flute's joined notes were a string player's BOW CHANGE (Patch.bow = WIND_TONGUE has
  * no `join`, so bowEntry fell back to STRING_BOW_CHANGE: the note before stopped in 30 ms, the new one held 12 ms at 0.18 of its
  * level, -15 dB, and entered 20 ms into a recording that swells in slowly), a dip of a median 17 dB at every joined note of
  * II/1's line; its detached notes entered at the recording's very start, and the recordings E4 and C4 (the line's low notes)
@@ -26,7 +26,7 @@ import type { Patch } from "./sound/patch-types.ts";
 export const CHORO_FLUTE = {
   /** A tongued note after a silence enters its recording this long before it speaks (Loaded.speech: -6 dB of its steady level: a little of its onset kept)... */
   before: 0.012,
-  /** ...a tongued note in a joined line this long after (the air never stopped: none of the recording's swell from silence; measured, D1173). */
+  /** ...a tongued note in a joined line this long after (the air never stopped: none of the recording's swell from silence; measured, D1174). */
   after: 0.02,
   /** ...and never further in than this (s; a slur's own entry). */
   maxSkip: 0.25,

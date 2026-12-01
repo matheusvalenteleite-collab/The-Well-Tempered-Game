@@ -219,6 +219,12 @@ interface Spec {
   canonJoin?: true | { bars: number; steps: number; contrary?: true; strict?: true };
   /** The edition's typesetter and licence, for the credit line. */
   credit: string;
+  /**
+   * D1173: the pedal's 16′ reed (the organ fugues' plenum, the owner's pick D1156/D1173): the voice's notes an octave down as a band-only
+   * voice on the seat after the voices (BandVoice.as), sounding only where the sound's line-up for the piece seats it (PIPE ORGAN's
+   * `pieces`: a Posaune 16′); registration, not added notes.
+   */
+  reed16?: number;
 }
 
 const AOF_CREDIT = "MUTOPIA PROJECT · TYPESET BY ARNAUD GOSSART FROM BREITKOPF & HÄRTEL 1885 · PUBLIC DOMAIN";
@@ -2444,6 +2450,7 @@ const ORGAN_FUGUES: Spec[] = [
   {
     id: "bwv537",
     collection: "ofugue",
+    reed16: 3,
     number: 1,
     title: "Fantasia and Fugue in C minor, BWV 537, Fugue",
     short: "FUGUE IN C MINOR",
@@ -2477,6 +2484,7 @@ const ORGAN_FUGUES: Spec[] = [
   {
     id: "bwv542",
     collection: "ofugue",
+    reed16: 3,
     number: 2,
     title: "Fantasia and Fugue in G minor \"Great\", BWV 542, Fugue",
     short: "FUGUE IN G MINOR \"GREAT\"",
@@ -2501,6 +2509,7 @@ const ORGAN_FUGUES: Spec[] = [
   {
     id: "bwv543-2",
     collection: "ofugue",
+    reed16: 3,
     number: 4,
     title: "Prelude and Fugue in A minor, BWV 543, Fugue",
     short: "FUGUE IN A MINOR",
@@ -2533,6 +2542,7 @@ const ORGAN_FUGUES: Spec[] = [
   {
     id: "bwv544",
     collection: "ofugue",
+    reed16: 3,
     number: 5,
     title: "Prelude and Fugue in B minor, BWV 544, Fugue",
     short: "FUGUE IN B MINOR",
@@ -2556,6 +2566,7 @@ const ORGAN_FUGUES: Spec[] = [
   {
     id: "bwv578",
     collection: "ofugue",
+    reed16: 3,
     number: 6,
     title: "Fugue in G minor \"Little\", BWV 578",
     short: "FUGUE IN G MINOR \"LITTLE\"",
@@ -3759,6 +3770,8 @@ export function build(s: Spec) {
   // D1088: the doubling instruments, band-only voices of the voices they double, on an instrument of their own, `doublingDb` under the voices.
   const gain = Math.round(10 ** (-(s.doublingDb ?? 6) / 20) * 1000) / 1000;
   for (const [di, d] of (s.doublings ?? []).entries()) band.push({ of: d.of, notes: r.doubled![di], as: { seat: f.voices.length + di, gain } });
+  // D1173: the pedal's 16′ reed on its own seat (Spec.reed16).
+  if (s.reed16 !== undefined) band.push({ of: s.reed16, notes: r.voices[s.reed16].map((n) => [n[0], n[1], n[2] - 12, n[3] - 7] as Note), as: { seat: f.voices.length + (s.doublings?.length ?? 0), gain: 1 } });
   const g = ornaments.length ? { ...f, ornaments } : f;
   return { f: band.length ? { ...g, bandVoices: band } : g, agree: r.agree, unplayed: r.unplayed ?? [], ornLost: (r.orn?.length ?? 0) - ornaments.length };
 }

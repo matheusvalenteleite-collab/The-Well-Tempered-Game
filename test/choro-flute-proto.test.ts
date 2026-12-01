@@ -1,5 +1,5 @@
 /**
- * PROTOTYPE (MECH.choroFlute, off by default; D1173): CHORINHO's flute played as a choro flautist plays it (choro-flute.ts).
+ * PROTOTYPE (MECH.choroFlute, off by default; D1174): CHORINHO's flute played as a choro flautist plays it (choro-flute.ts).
  * Off, nothing is read; on, only CHORINHO's flute: tongued on the eighths' places, slurred between, every tongued note
  * entered where its recording speaks (after a silence a little before, in a joined line a little after).
  */
@@ -36,7 +36,7 @@ test("the tongue on the eighths' places, the sixteenths between slurred", () => 
 });
 
 test("a tongued note enters where its recording speaks, never in its swell from silence, never past a slur's entry", () => {
-  // The recordings E4 and C4 speak at 155 and 215 ms (measured, D1173).
+  // The recordings E4 and C4 speak at 155 and 215 ms (measured, D1174).
   assert.ok(Math.abs(choroSkip(0.155) - (0.155 - CHORO_FLUTE.before)) < 1e-9);
   assert.ok(Math.abs(choroSkip(0.155, true) - (0.155 + CHORO_FLUTE.after)) < 1e-9);
   assert.ok(choroSkip(0.4, true) <= CHORO_FLUTE.maxSkip);

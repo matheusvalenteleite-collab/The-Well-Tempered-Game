@@ -182,7 +182,7 @@ export function step(self: ProtoGame): boolean {
     // D1164: the organist's trill on an organ stop, the lip trill on BACH BRASS (MECH.organTrill, MECH.brassTrill): rebuilt unsnapped at their speed.
     const isTrill = !!orn && /[TtODU]/.test(orn.signs) && parts.length >= 4;
     const trillMode = isTrill && vv.patch?.pipe && (MECH.organTrill === "organist" || MECH.organTrill === "grow") ? "organ" : isTrill && MECH.brassTrill === "lip" && vv.patch?.sample?.startsWith("brass") ? "lip" : null;
-    // D1168: the trill made as the instrument makes it (chip/trill-shape.ts): the organ's two pipes gated by their keys, the brass's one tone moved by the lips.
+    // D1172: the trill made as the instrument makes it (chip/trill-shape.ts): the organ's two pipes gated by their keys, the brass's one tone moved by the lips.
     const made = isTrill && vv.patch?.pipe && (MECH.organTrill === "keys" || MECH.organTrill === "keysGrow") ? "keys" : isTrill && (MECH.brassTrill === "lips" || MECH.brassTrill === "lipsGrow") && vv.patch?.sample?.startsWith("brass") ? "lips" : null;
     const madeFrom = made ? { U: parts[0][2], L: parts[parts.length - 2][2] < n.midi ? parts[parts.length - 2][2] : null } : null;
     if (trillMode) {
@@ -204,7 +204,7 @@ export function step(self: ProtoGame): boolean {
     // same bow (a slur), any other join a new bow (bow change); its give-way to the next likewise.
     const bowed = !!vv.patch?.bow && MECH.glenn;
     const place = bowed && self.whole ? wholeAsks(self.whole).get(`${n.voice}:${n.on}`)?.slur : undefined;
-    // PROTOTYPE (MECH.choroFlute, off by default; D1173): CHORINHO's flute tongued on the pulse, slurred between (choro-flute.ts).
+    // PROTOTYPE (MECH.choroFlute, off by default; D1174): CHORINHO's flute tongued on the pulse, slurred between (choro-flute.ts).
     const choro = bowed && choroFluteOn(vv.patch);
     const tongued = (tick: number) => choroTongued(tick, self.f.tpq);
     const bowIn: Play = choro ? (jn.legato ? (tongued(n.on) ? { bowChange: true } : { slur: true }) : {}) : bowed && jn.legato ? (place === "mid" || place === "last" ? { slur: true } : { bowChange: true }) : {};

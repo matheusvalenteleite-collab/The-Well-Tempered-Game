@@ -198,7 +198,7 @@ export function organistTrill(parts: [number, number, number][], on: number, dur
 }
 
 /**
- * D1168, A TRILL'S TIMELINE IN SECONDS (the organ's keys, the brass player's lips: chip/trill-shape.ts): from `start` to `end` (the
+ * D1172, A TRILL'S TIMELINE IN SECONDS (the organ's keys, the brass player's lips: chip/trill-shape.ts): from `start` to `end` (the
  * written note), the upper note U first, leaned on for `lean` s, then U and N alternating at `rate` notes a second (with `grow`, from
  * grow.from a second, rising evenly to `rate` over grow.over s: long trills begun slowly, as players commonly do), each note's length
  * moved by up to ±`jitter` of itself (a hand's unevenness; the same every time: a fixed sequence), until the settle (TRILL_SETTLE of the
