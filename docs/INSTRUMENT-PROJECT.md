@@ -145,6 +145,8 @@ loudness-matched), the owner's picks, then the builds of what was picked, all lo
 each with a narrow brief, its own worktree, a dev server port of its own (5320, 5330; the coordinator 5300), and no sound change outside
 a switch that is off by default. Workers report findings and clips, never progress. Research workers cite sources; nothing invented.
 
+**Decision numbers:** this project takes D1181-D1189, then D1200 on (the Batch 3 gestures session D1190-D1199; agreed 1 Dec).
+
 **Tracker** (update with every round):
 
 | item | workstream | status |
@@ -155,6 +157,7 @@ a switch that is off by default. Workers report findings and clips, never progre
 | CHORINHO flute: "puffed" blows (wtc2p01's near-solo opening); choro flute playing (Carrilho) | 1/3 | done (D1177, on dev): played by the piece (fast slur two/tongue two and drier, moderate slur three/tongue one, slow more legato; vibrato on long notes by the style); the game's default, OFF in the developer view; confirmation clips; next: the other winds the same way (later job); APPROVED by the owner (1 Dec: "Ship flutes! I loved all new versions"); to be released with the next batch of approved work (the owner chose to wait) |
 | every wind instrument: the flute's lessons (joined notes under one breath, tongued as players tongue, onsets where the recording speaks, vibrato by the piece) | 1/3 | approved by the owner (1 Dec): after the flute ships; CHORINHO's clarinet, BOSSA NOVA's alto flute and sax, FLUTE & HARP's flute, JAZZ QUARTET's sax, BAROQUE BAND's oboe, VAUDEVILLE's clarinet, the trials; each by ear |
 | synthesized breath noise ("a weird low hiss" on low notes: patchNote's noise band-passed at twice the pitch; ~30 patches: TOMITA, synth flutes, organ pipes, sing*) | 3 | found by the Batch 3 session (D1178); candidate BREATH_LAB.air on its page https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs; if approved, rolled out here sound by sound |
+| a click and low thump when a synthesized note is stopped (Chrome's cancelAndHoldAtTime: the old note cut ~95% in 10 ms; 48 of 75 synthesized voices: SWITCHED-ON, SID 64, TOMITA, BERLIN SCHOOL, BACH BRASS, CHORINHO's flute and clarinet stand-ins, SALSA's brass, ...) | 3 | found by the Batch 3 session (D1180); candidate STOP_LAB.smooth, on the same page; if approved, rolled out here with checks |
 | CHORINHO guitar over flute (headphones) | 3 | measured: the bandolim's plucks (~12 dB sharper attacks), +1.3-2 LU level; the phone mix (any touchscreen, headphones too) lifts the 7-string; candidates flute +3 dB, onset fix, a headphones setting (round 1) |
 | PSYCH flute's late first notes | 3 | done (D1177, on dev): detached notes entered where the recording speaks (Patch.speaks on k2Tron), nothing else on PSYCH changed; the owner's yes (round 1, question 2); clip I/20 new vs old |
 | CHORINHO flute "puffed" (II/1) | 1/3 | found (D1174): every joined note was a string's bow change; the owner loved B and C; made the game's by the piece (D1177) |
