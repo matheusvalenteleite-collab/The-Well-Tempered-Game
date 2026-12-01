@@ -1,7 +1,7 @@
 {
  "suite": "Partita No. 1 in B-flat major",
  "bwv": 825,
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "generator": "tools/suites/sources_pass.py",
  "notes_source": {
   "kind": "mutopia",
@@ -989,10 +989,10 @@
      "movement_measures_in_verits99": 57,
      "bars_unmatched": 0,
      "notes_in_source": 514,
-     "notes_agreeing": 364,
-     "agree_pct": 70.8,
+     "notes_agreeing": 480,
+     "agree_pct": 93.4,
      "agree_pitchclass_pct": 93.6,
-     "bars_matching_but_an_octave_off": 8,
+     "bars_matching_but_an_octave_off": 0,
      "bars_differing_not_explained_by_a_sign": [
       5,
       7,
@@ -1723,10 +1723,10 @@
      "movement_measures_in_verits99": 96,
      "bars_unmatched": 3,
      "notes_in_source": 324,
-     "notes_agreeing": 3,
-     "agree_pct": 0.9,
+     "notes_agreeing": 194,
+     "agree_pct": 59.9,
      "agree_pitchclass_pct": 59.9,
-     "bars_matching_but_an_octave_off": 3,
+     "bars_matching_but_an_octave_off": 0,
      "bars_differing_not_explained_by_a_sign": [
       2,
       3,

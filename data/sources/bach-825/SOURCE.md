@@ -52,7 +52,7 @@ The same user's twin "BWV 825: Partita I (A = 415 Hz) - harpsichord sound" (scor
 | Corrente | mutopia-474 | notes + signs | 83.8% (698 of 833 notes; 61 bars in the source) | 11 | 0 | 1, 2, 3, 4, 6, 8, 10, 11 ... (+29) | - |
 | Corrente | tonic64-p1 | signs (MuseScore file; D1148 (2)) | 94.7% (793 of 837 notes; 62 bars in the source) | 17 | 2 | 16, 28, 59, 67, 68, 71, 76, 84 | 28 |
 | Corrente | markpearse-6288669 | signs (MuseScore file; D1148 (2)) | 84.4% (703 of 833 notes; 62 bars in the source) | 13 | 0 | 1, 2, 3, 4, 6, 8, 10, 11 ... (+27) | 28 |
-| Sarabande | mutopia-474 | notes + signs | 70.8% (93.6% ignoring octave: 8 bars an octave off, a reader or source offset, not verified which) (364 of 514 notes; 28 bars in the source) | 15 | 0 | 5, 7, 13, 14, 15, 20, 22, 23 | - |
+| Sarabande | mutopia-474 | notes + signs | 93.4% (480 of 514 notes; 28 bars in the source) | 15 | 0 | 5, 7, 13, 14, 15, 20, 22, 23 | - |
 | Sarabande | tonic64-p1 | signs (MuseScore file; D1148 (2)) | 78.3% (477 of 609 notes; 28 bars in the source) | 16 | 13 | 5, 7, 13, 14, 23 | 23 |
 | Sarabande | markpearse-6288669 | signs (MuseScore file; D1148 (2)) | 92.2% (472 of 512 notes; 28 bars in the source) | 15 | 0 | 5, 7, 12, 13, 14, 15, 20, 22 ... (+1) | - |
 | Menuet I | mutopia-474 | notes + signs | 100.0% (697 of 697 notes; 76 bars in the source) | 0 | 0 | - | - |
@@ -64,7 +64,7 @@ The same user's twin "BWV 825: Partita I (A = 415 Hz) - harpsichord sound" (scor
 | Menuet I da capo | mutopia-474 | notes + signs | - (0 of 0 notes; 0 bars in the source) | 0 | 0 | - | - |
 | Menuet I da capo | tonic64-p1 | signs (MuseScore file; D1148 (2)) | - (0 of 0 notes; 0 bars in the source) | 0 | 0 | - | - |
 | Menuet I da capo | markpearse-6288669 | signs (MuseScore file; D1148 (2)) | - (0 of 0 notes; 0 bars in the source) | 0 | 0 | - | - |
-| Giga | mutopia-474 | notes + signs | 0.9% (59.9% ignoring octave: 3 bars an octave off, a reader or source offset, not verified which) (3 of 324 notes; 48 bars in the source) | 2 | 0 | 2, 3, 6, 8, 9, 10, 11, 12 ... (+34) | 3, 6 |
+| Giga | mutopia-474 | notes + signs | 59.9% (194 of 324 notes; 48 bars in the source) | 2 | 0 | 2, 3, 6, 8, 9, 10, 11, 12 ... (+34) | 3, 6 |
 | Giga | tonic64-p1 | signs (MuseScore file; D1148 (2)) | 98.4% (557 of 566 notes; 48 bars in the source) | 2 | 0 | 4, 6 | - |
 | Giga | markpearse-6288669 | signs (MuseScore file; D1148 (2)) | 98.4% (557 of 566 notes; 48 bars in the source) | 2 | 0 | 4, 6 | - |
 

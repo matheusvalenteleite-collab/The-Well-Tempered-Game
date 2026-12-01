@@ -1,7 +1,7 @@
 {
  "suite": "Partita No. 2 in C minor",
  "bwv": 826,
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "generator": "tools/suites/sources_pass.py",
  "notes_source": {
   "kind": "verits99",
@@ -158,10 +158,10 @@
      "movement_measures_in_verits99": 91,
      "bars_unmatched": 0,
      "notes_in_source": 1933,
-     "notes_agreeing": 142,
-     "agree_pct": 7.3,
+     "notes_agreeing": 1888,
+     "agree_pct": 97.7,
      "agree_pitchclass_pct": 97.7,
-     "bars_matching_but_an_octave_off": 75,
+     "bars_matching_but_an_octave_off": 0,
      "bars_differing_not_explained_by_a_sign": [
       1,
       5,

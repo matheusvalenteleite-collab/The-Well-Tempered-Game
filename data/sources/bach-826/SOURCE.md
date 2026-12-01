@@ -31,7 +31,7 @@ The same user's twin "BWV 826: Partita II (A = 415 Hz) - Harpsichord sound" (sco
 
 | movement | second source | role | notes agreeing | signs once through | small notes | bars differing | bars not matched |
 |---|---|---|---|---|---|---|---|
-| Sinfonia | mutopia-602 | signs | 7.3% (97.7% ignoring octave: 75 bars an octave off, a reader or source offset, not verified which) (142 of 1933 notes; 91 bars in the source) | 4 | 0 | 1, 5, 21, 25, 28, 41, 52, 59 ... (+4) | - |
+| Sinfonia | mutopia-602 | signs | 97.7% (1888 of 1933 notes; 91 bars in the source) | 4 | 0 | 1, 5, 21, 25, 28, 41, 52, 59 ... (+4) | - |
 | Sinfonia | markpearse-6296123 | signs (MuseScore file; D1148 (2)) | 98.0% (1894 of 1933 notes; 91 bars in the source) | 6 | 0 | 1, 3, 41, 52, 59, 62, 75, 84 | - |
 | Allemande | mutopia-602 | signs | 98.2% (833 of 848 notes; 33 bars in the source) | 5 | 0 | 3, 5, 7, 11, 16, 19, 20, 26 | - |
 | Allemande | markpearse-6296123 | signs (MuseScore file; D1148 (2)) | 98.2% (832 of 847 notes; 34 bars in the source) | 5 | 0 | 4, 5, 6, 7, 16, 26 | 16 |

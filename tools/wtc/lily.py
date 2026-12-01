@@ -32,7 +32,8 @@ What is read
 ------------
 Pitches in Dutch (the default), Italian (do re mi, -d sharp, -b flat), English, German and
 Spanish names, chosen by \\include "italiano.ly" and the like or by \\language. Absolute
-octaves, \\relative (with or without a starting pitch), \\fixed, \\absolute, \\transpose and
+octaves, \\relative (with or without a starting pitch; without one, from f, or from middle C in a file
+whose \\version is older than 2.17.15, as LilyPond then read it), \\fixed, \\absolute, \\transpose and
 \\modalTranspose. They are resolved as LilyPond resolves them, when the expression is read:
 \\relative takes each note to the octave nearest the previous one by letter (a fourth or less),
 ' and , moving it from there; a chord's notes are taken one from the next, and its first note is
@@ -516,6 +517,14 @@ class Parser:
         self.last_dur = F(1, 4)
         self.scores: list = []
         self.warnings: list[str] = []
+        self.version: tuple[int, ...] | None = None  # the file's \\version, once read
+
+    def set_version(self, text: str) -> None:
+        """Note the file's \\version: a bare \\relative means \\relative c' before 2.17.15."""
+        try:
+            self.version = tuple(int(x) for x in re.findall(r"\d+", text)[:3])
+        except ValueError:
+            pass
 
     # token helpers --------------------------------------------------------------------------
     def peek(self, k: int = 0) -> Tok | None:
@@ -612,6 +621,8 @@ class Parser:
                 v = self.expect("str")
                 if t.value == "language":
                     self.set_language(v.value)
+                else:
+                    self.set_version(v.value)
             elif t.kind == "cmd" and t.value in ("book", "bookpart"):
                 self.i += 1
                 self.expect("sym", "{")  # read its contents as top-level material
@@ -941,6 +952,10 @@ class Parser:
             return copy.deepcopy(self.vars[c])
         if c == "relative":
             ref = Pitch(3, 0, 0)  # f: the first note is as written, in absolute octaves
+            if self.version is not None and self.version < (2, 17, 15):
+                # Before LilyPond 2.17.15 a bare \relative started from middle C (convert-ly's
+                # rule for 2.17.15 writes it out as \relative c'); Mutopia's older files rely on it.
+                ref = Pitch(0, 0, 1)
             if self.is_pitch(self.peek()):
                 ref = self.parse_pitch()
             body = self.parse_music()
@@ -1055,6 +1070,8 @@ class Parser:
             v = self.expect("str")
             if c == "language":
                 self.set_language(v.value)
+            elif c == "version":
+                self.set_version(v.value)
             return None
         if c == "tempo":
             if self.at("str"):
