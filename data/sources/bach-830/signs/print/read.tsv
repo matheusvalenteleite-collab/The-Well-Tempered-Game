@@ -1,6 +1,7 @@
 # Partita 6 (BWV 830), signs read by eye from the Bach-Gesellschaft print, Band 3 (1853); archive.org PDF = printed page + 16.
 # movement	bar	staff	pos	pitch	sign	sure	note
-# --- Toccata (pp. 116-121): no tempo word, cut time throughout (first run); its signs not yet read.
+# --- Toccata (pp. 116-121): no tempo word, cut time throughout (first run). Page 116 (PDF 132) looked at in the third run; pages 117-121 not yet read.
+# Page 116 has NO wavy ornament sign at all. It has (a) chords whose half-note stems are drawn with a heavy double slash (bars 1, 2, 5-6 of the opening, again before the fugal middle): a repeated-chord (tremolo) abbreviation, not a trill; (b) a small slashed note before a note at the end of bar 7 and bar ~14 (acciaccatura); (c) the page ends in a smudge at the left hand, no sign. Not entered as signs: the build must decide what (a) means (see the report's question).
 # --- Allemanda (BG heads it "Allemande"; pp. 122-123, PDF 138-139), common time, no tempo word.
 Allemanda	2	R	0	E4	none	y	no small note before the D#4 (verits99 has a small E4 here)
 Allemanda	2	R	3	chord	arpeggio	y	wavy line before the chord B4 G4 E4

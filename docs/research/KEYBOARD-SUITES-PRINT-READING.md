@@ -141,6 +141,10 @@ Allemanda (pp. 122-123): signs in `read.tsv`, disagreement bars in `notes.tsv`. 
 no tempo word. The Toccata (pp. 116-121) is the next movement to read; its last page was looked at only for the
 ending (fermata on the final chord).
 
+Toccata page 116 (third run): no wavy sign on the whole page; the half-note chords carry a double slash through the stem (a
+repeated-chord / tremolo abbreviation) and there are small slashed notes. **Question for the owner:** how are the slashed chords to
+be played (as written-out repetition, as a sustained chord, or left as the file has them)? Nothing is entered until you say.
+
 ## Partita 1 (BWV 825): BG 3 pp. 46-55, PDF pages 62-71 (all eight movements read)
 
 File: `data/sources/bach-825/signs/print/read.tsv`. Method: each system cropped at 300 dpi and read whole (signs show clearly); positions
