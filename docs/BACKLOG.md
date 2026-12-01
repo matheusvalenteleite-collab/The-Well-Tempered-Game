@@ -3,15 +3,16 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138); the prelude, 676 and 677 live (D1143, D1144, D1149, WTC 3.58)
+## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue and prelude, 676, 677 live (D1137, D1138, D1143, D1144, D1149, WTC 3.58); the ten manualiter settings built on dev (D1151-D1153, 1 December 2026)
 
-Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III (in the 1739
-book's order: Prelude 1, 676, 677, Fugue 27), SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES (BWV 582).
-**Done (D1149, WTC 3.58):** 676 and 677 on registration B; the prelude, 676 and 677 live.
-**Unchecked:** the prelude's bars 95-110 (the archive.org BG 3 scan lacks p. 178): a scan of BG 3 or the 1739 print from
+Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III (in the 1739 book's order), SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES (BWV 582).
+**Built on dev, not deployed (D1151):** 672, 673, 674, 675, 679, 681, 683, 685, 687, 689, registration B on the flutes (hymn voices on the Principal, my choice, D1152). **Waits for the owner:** the listening page
+(public/dev/cu3-manualiter/) and a yes to deploy. **Open at that build:** 689 is not proven bar by bar against the print (bar 66's two upper lines may be on the wrong tracks; data/sources/clavier-uebung-3/CU3-MANUALITER-FIXES.md
+lists what was read and what not): a second source or a full read of pp. 239-241 would close it; 685 and 689 come from Commons MIDI whose licence is listed, not verified (https://commons.wikimedia.org/wiki/File:Organ-BWV685.mid,
+https://commons.wikimedia.org/wiki/File:Organ-BWV689.mid); 675's and 681's signs as Peters typeset them, not re-read; the Clavier-Übung III listening harness stopped working (D1153).
+**Unchecked from before:** the prelude's bars 95-110 (the archive.org BG 3 scan lacks p. 178): a scan of BG 3 or the 1739 print from
 https://imslp.org/wiki/Clavier-%C3%9Cbung_III_(Bach,_Johann_Sebastian) would close it; 676's bar 17 mark and bars 65/102's signs likewise.
-Next: the small settings (672-674, 679, 681, 683, 685), then the large cantus settings once the owner has heard a band-played cantus.
-Open questions at that build: the slow stile antico lines as the player's? a pedal cantus as "bass"? 684-689 from Commons MIDI?
+Next: the large cantus settings (669-671, 678, 680, 682, 684, 686, 688) once the owner has heard a band-played cantus; 684, 686, 688 are Commons MIDI only (the same read-against-the-print route as 685, 689).
 
 ## Orgelbüchlein (BWV 599-644): Christmas built and registered (D1126, D1136); next season Advent (30 November 2026)
 

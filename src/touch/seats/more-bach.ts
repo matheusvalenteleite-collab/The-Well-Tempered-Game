@@ -85,8 +85,10 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv232-27": { 9: [["s2Trumpet", 0.45], ["s2Trombone", 0.3375], ["s2Trombone", 0.225], ["s2Tres", 0.1125], ["s2Trumpet", 0], ["s2Trumpet", -0.1125], ["s2Trumpet", -0.225], ["s2Bass", -0.3375], ["s2Bass", -0.45]] },
     bwv582: { 4: [["s2Trumpet", -0.22], ["s2Trumpet", -0.08], ["s2Tres", 0.24], ["s2Bass", 0.02]] },
     "bwv552-1": { 5: [["s2Trumpet", -0.24], ["s2Trumpet", -0.12], ["s2Trombone", -0.02], ["s2Tres", 0.24], ["s2Bass", 0.04]] },
+    bwv673: { 4: [["s2Trumpet", -0.22], ["s2Trumpet", -0.08], ["s2Tres", 0.24], ["s2Bass", 0.02]] },
     bwv676: { 3: [["s2Trumpet", -0.22], ["s2Trumpet", -0.08], ["s2Bass", 0.02]] },
     bwv677: { 3: [["s2Trumpet", -0.22], ["s2Trumpet", -0.08], ["s2Bass", 0.02]] },
+    bwv679: { 4: [["s2Trumpet", -0.22], ["s2Trumpet", -0.08], ["s2Tres", 0.24], ["s2Bass", 0.02]] },
     "bwv552-2": { 5: [["s2Trumpet", -0.24], ["s2Trumpet", -0.12], ["s2Trombone", -0.02], ["s2Tres", 0.24], ["s2Bass", 0.04]] },
   },
   abbeyRoad: {
@@ -322,6 +324,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv232-22": { 17: [["c2Flute", 0.45], ["c2Flute", 0.3937], ["c2Flute", 0.3375], ["c2Bandolim", 0.2813], ["c2Flute", 0.225], ["c2Flute", 0.1688], ["c2Clarinet", 0.1125], ["c2Flute", 0.0563], ["c2Bandolim", 0], ["c2Bandolim", -0.0563], ["c2Flute", -0.1125], ["c2Bandolim", -0.1688], ["c2Bandolim", -0.225], ["c2Bandolim", -0.2813], ["c2Cavaco", -0.3375], ["c27", -0.3937], ["c27", -0.45]] },
     "bwv232-22b": { 17: [["c2Flute", 0.45], ["c2Flute", 0.3937], ["c2Flute", 0.3375], ["c2Bandolim", 0.2813], ["c2Flute", 0.225], ["c2Flute", 0.1688], ["c2Clarinet", 0.1125], ["c2Flute", 0.0563], ["c2Bandolim", 0], ["c2Bandolim", -0.0563], ["c2Flute", -0.1125], ["c2Bandolim", -0.1688], ["c2Bandolim", -0.225], ["c2Bandolim", -0.2813], ["c2Cavaco", -0.3375], ["c27", -0.3937], ["c27", -0.45]] },
     "bwv232-23": { 20: [["c2Flute", 0.45], ["c2Flute", 0.4026], ["c2Flute", 0.3553], ["c2Bandolim", 0.3079], ["c2Flute", 0.2605], ["c2Flute", 0.2132], ["c2Clarinet", 0.1658], ["c2Clarinet", 0.1184], ["c2Flute", 0.0711], ["c2Bandolim", 0.0237], ["c2Bandolim", -0.0237], ["c2Flute", -0.0711], ["c2Bandolim", -0.1184], ["c2Bandolim", -0.1658], ["c2Bandolim", -0.2132], ["c2Bandolim", -0.2605], ["c2Cavaco", -0.3079], ["c2Cavaco", -0.3553], ["c27", -0.4026], ["c27", -0.45]] },
+    bwv675: { 3: [["c2Cavaco", -0.16], ["c2Bandolim", 0.12], ["c27", -0.04]] },
     bwv676: { 3: [["c2Cavaco", -0.16], ["c2Bandolim", 0.12], ["c27", -0.04]] },
   },
   bossaNova: {
@@ -442,6 +445,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     bwv650: { 3: [["vdClarinet", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.04]] },
     bwv582: { 4: [["vdClarinet", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.06], ["vdTuba", -0.04]] },
     "bwv552-1": { 5: [["vdXylo", -0.18], ["vdClarinet", 0.16], ["vdBassoon", -0.06, 0.9], ["vdBassoon", 0.08], ["vdTuba", -0.02]] },
+    bwv675: { 3: [["vdClarinet", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.04]] },
     bwv676: { 3: [["vdClarinet", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.04]] },
   },
   fluteHarp: {
@@ -661,8 +665,10 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     bwv649: { 3: [["trialFlute", -0.18], ["trialHorn", 0], ["trialBassoon", 0.18]] },
     bwv582: { 4: [["trialFlute", -0.2], ["trialClarinet", -0.07], ["trialHorn", 0.07], ["trialBassoon", 0.2]] },
     "bwv552-1": { 5: [["trialFlute", -0.22], ["trialOboe", -0.08], ["trialHorn", 0.08], ["trialHorn", 0.22], ["trialBassoon", 0.14]] },
+    bwv675: { 3: [["trialClarinet", -0.18], ["trialOboe", 0], ["trialBassoon", 0.18]] },
     bwv676: { 3: [["trialOboe", -0.18], ["trialClarinet", 0], ["trialBassoon", 0.18]] },
     bwv677: { 3: [["trialFlute", -0.18], ["trialClarinet", 0], ["trialBassoon", 0.18]] },
+    bwv679: { 4: [["trialFlute", -0.2], ["trialOboe", -0.07], ["trialHorn", 0.07], ["trialBassoon", 0.2]] },
   },
   super16: {
     "bwv1080-c15": { 2: [["s16Harpsi", 0.25], ["s16Bassoon", -0.1]] },

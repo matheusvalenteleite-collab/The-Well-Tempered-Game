@@ -177,6 +177,17 @@ interface Spec {
   mid?: string;
   /** Voices from the MIDI tracks (the LilyPond read for spelling and checking only). */
   fromMidi?: boolean;
+  /**
+   * D1151: with `fromMidi`, the tracks that are the lines, by index among the tracks holding notes (a line the file copies at other octaves, as the
+   * Wikimedia Commons organ MIDI does for BWV 685 and 689: one copy of each, at the octave the print writes it).
+   */
+  midiTracks?: number[];
+  /** D1151: with `fromMidi` and no LilyPond, the quarter notes of the upbeat the print opens with (bar 0), the bars then counted from it as the print counts them. */
+  midiPartial?: number;
+  /** D1151: the piece ends with its last note after the fixes (a final chord the print writes shorter than the MIDI holds it; the rests after it are not kept). */
+  endAtLastNote?: true;
+  /** D1151: with `fromMidi` and no LilyPond, how each pitch class is spelled (twelve names from C: BWV 689's F minor writes A♭ and D♭, not G♯ and C♯). */
+  midiSpell?: string[];
   /** The LilyPond voices in score order (top first), where the reader names more than the piece has. */
   lyVoices?: string[];
   /** D755: a stream holding a voice's second line for a few bars (its chords), given to that voice as its own extra notes (D363's sub-line). */
@@ -2107,6 +2118,114 @@ const CU3_676_ORN: NonNullable<Spec["ornFixes"]> = [
   { bar: 117, at: "3/8", pitch: "F#3", voice: 2, signs: "DR" },
   { bar: 121, at: "3/8", pitch: "F#4", voice: 0, signs: "DR" },
 ];
+/**
+ * D1151: the manualiter settings (672-675, 679, 681, 683, 685, 687, 689), in the 1739 book's order, from Urs Metzger's Mutopia LilyPond (Edition Peters 8660-8662;
+ * 687 from Wolfram's Bach-Album), kept as fetched; 685 and 689 from the Wikimedia Commons organ MIDI (data/sources/clavier-uebung-3/commons-midi: step-entered,
+ * each line copied at other octaves, one copy of each read), every bar of both read against the Bach-Gesellschaft print (Band 3, pp. 228, 239-241;
+ * data/sources/clavier-uebung-3/CU3-MANUALITER-FIXES.md). 675 and 687 carry a printed repeat with two endings: read once through, the second ending (the reader's
+ * `\repeat volta 1` already takes it), the repeat not played (D1078: REPEAT is the player's choice and not live for players; the endings are R1-R3).
+ */
+const CU3_MUTOPIA = (no: number, ed: string, lic = "CC BY-SA 3.0") => `MUTOPIA PROJECT NO. ${no} · TYPESET BY URS METZGER FROM ${ed} · ${lic}`;
+const CU3_COMMONS = (n: number) => `WIKIMEDIA COMMONS · ORGAN-BWV${n}.MID, LISTED AS PUBLIC DOMAIN · READ AGAINST THE BACH-GESELLSCHAFT PRINT`;
+const CU3_MANUALITER: Spec[] = [
+  {
+    id: "bwv672", collection: "cu3", number: 5, title: "Kyrie, Gott Vater in Ewigkeit, BWV 672", short: "KYRIE, GOTT VATER IN EWIGKEIT · ALIO MODO",
+    bwv: "672", key: "e", dir: "clavier-uebung-3", lyDir: "mutopia/BWV672", mutopia: 1279, ly: "bwv672.ly", mid: "bwv672.mid",
+    lyVoices: ["upper/v1", "upper/v2", "upper/v3", "lower/v4"], keepOrnaments: true, voiceNames: FOUR, defaultVoice: 0, entries: false,
+    credit: CU3_MUTOPIA(1279, "EDITION PETERS 8662"),
+  },
+  {
+    id: "bwv673", collection: "cu3", number: 6, title: "Christe, aller Welt Trost, BWV 673", short: "CHRISTE, ALLER WELT TROST · ALIO MODO",
+    bwv: "673", key: "e", dir: "clavier-uebung-3", lyDir: "mutopia/BWV673", mutopia: 1280, ly: "bwv673.ly", mid: "bwv673.mid",
+    lyVoices: ["upper/v1", "upper/v2", "lower/v4", "lower/v3"], keepOrnaments: true, voiceNames: FOUR, defaultVoice: 0, entries: false,
+    credit: CU3_MUTOPIA(1280, "EDITION PETERS 8662"),
+  },
+  {
+    id: "bwv674", collection: "cu3", number: 7, title: "Kyrie, Gott heiliger Geist, BWV 674", short: "KYRIE, GOTT HEILIGER GEIST · ALIO MODO",
+    bwv: "674", key: "e", dir: "clavier-uebung-3", lyDir: "mutopia/BWV674", mutopia: 1281, ly: "bwv674.ly", mid: "bwv674.mid",
+    lyVoices: ["upper/v1", "upper/v2", "lower/v3", "lower/v4"], keepOrnaments: true, voiceNames: FOUR, defaultVoice: 0, entries: false,
+    credit: CU3_MUTOPIA(1281, "EDITION PETERS 8662"),
+  },
+  {
+    id: "bwv675", collection: "cu3", number: 8, title: "Allein Gott in der Höh sei Ehr, BWV 675", short: "ALLEIN GOTT IN DER HÖH SEI EHR · A 3, CANTO FERMO IN ALTO",
+    bwv: "675", key: "F", dir: "clavier-uebung-3", lyDir: "mutopia/BWV675", mutopia: 1326, ly: "bwv675.ly", mid: "bwv675.mid",
+    lyVoices: ["upper/v1|upper/v2", "upper/v4", "lower/v5"], lyAside: { "upper/v3": "upper/v1|upper/v2" }, keepOrnaments: true,
+    voiceNames: ["Soprano", "Alto (hymn)", "Bass"], playable: [0, 2], defaultVoice: 0, entries: false,
+    credit: CU3_MUTOPIA(1326, "EDITION PETERS 8661"),
+  },
+  {
+    id: "bwv679", collection: "cu3", number: 12, title: "Fughetta super: Dies sind die heil'gen zehn Gebot, BWV 679", short: "FUGHETTA SUPER: DIESS SIND DIE HEIL'GEN ZEHN GEBOT",
+    bwv: "679", key: "G", dir: "clavier-uebung-3", lyDir: "mutopia/BWV679", mutopia: 1374, ly: "bwv679.ly", mid: "bwv679.mid",
+    lyVoices: ["upper/v1", "upper/v2", "lower/v3", "lower/v4"], keepOrnaments: true, voiceNames: FOUR, defaultVoice: 0, entries: true,
+    credit: CU3_MUTOPIA(1374, "EDITION PETERS 8661"),
+  },
+  {
+    id: "bwv681", collection: "cu3", number: 14, title: "Fughetta super: Wir glauben all an einen Gott, BWV 681", short: "FUGHETTA SUPER: WIR GLAUBEN ALL AN EINEN GOTT",
+    bwv: "681", key: "e", dir: "clavier-uebung-3", lyDir: "mutopia/BWV681", mutopia: 1377, ly: "bwv681.ly", mid: "bwv681.mid",
+    lyVoices: ["upper/v1", "upper/v7", "lower/v8"],
+    lyAside: { "upper/v2": "upper/v1", "upper/v3": "upper/v1", "upper/v4": "upper/v1", "upper/v5": "upper/v1", "upper/v6": "upper/v1", "lower/v9": "lower/v8", "lower/v10": "lower/v8", "lower/v11": "lower/v8", "lower/v12": "lower/v8", "lower/v13": "lower/v8", "lower/v14": "lower/v8", "lower/v15": "lower/v8" },
+    keepOrnaments: true, voiceNames: THREE, defaultVoice: 0, entries: true,
+    credit: CU3_MUTOPIA(1377, "EDITION PETERS 8662"),
+  },
+  {
+    id: "bwv683", collection: "cu3", number: 16, title: "Vater unser im Himmelreich, BWV 683", short: "VATER UNSER IM HIMMELREICH · ALIO MODO",
+    bwv: "683", key: "d", dir: "clavier-uebung-3", lyDir: "mutopia/BWV683", mutopia: 1626, ly: "bwv683.ly", mid: "bwv683.mid",
+    lyVoices: ["soprano", "alto", "tenor", "bass"], keepOrnaments: true, voiceNames: ["Soprano (hymn)", "Alto", "Tenor", "Bass"], playable: [1, 2, 3], defaultVoice: 1, entries: false,
+    credit: CU3_MUTOPIA(1626, "EDITION PETERS 8660", "CC BY-SA 4.0"),
+  },
+  {
+    id: "bwv685", collection: "cu3", number: 18, title: "Christ unser Herr zum Jordan kam, BWV 685", short: "CHRIST UNSER HERR ZUM JORDAN KAM · ALIO MODO",
+    bwv: "685", key: "d", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV685.mid", fromMidi: true, midiTracks: [0, 3, 6], midiPartial: 1,
+    page: "https://commons.wikimedia.org/wiki/File:Organ-BWV685.mid", keepOrnaments: true,
+    // The MIDI plays each of the print's six short trill signs (the small wavy line over a minim) written out as thirty-seconds with an approach and a
+    // termination (sixteen notes, two quarters); the print has the plain minim and the sign (the game adds no notes, D1151): the run is one minim
+    // again, the main note the lower one of the shake (the MIDI starts on the upper note), the sign W. Bars as the print has them (0 the upbeat).
+    fixes: [
+      { voice: 0, bar: 1, at: "1/4", until: "3/4", remove: true }, { voice: 0, bar: 1, at: "1/4", add: "A4", dur: "1/2" },
+      { voice: 0, bar: 3, at: "1/4", until: "3/4", remove: true }, { voice: 0, bar: 3, at: "1/4", add: "B4", dur: "1/2" },
+      { voice: 2, bar: 5, at: "1/4", until: "3/4", remove: true }, { voice: 2, bar: 5, at: "1/4", add: "E3", dur: "1/2" },
+      { voice: 2, bar: 7, at: "1/4", until: "3/4", remove: true }, { voice: 2, bar: 7, at: "1/4", add: "C#3", dur: "1/2" },
+      { voice: 2, bar: 21, at: "1/4", until: "3/4", remove: true }, { voice: 2, bar: 21, at: "1/4", add: "G3", dur: "1/2" },
+      { voice: 1, bar: 24, at: "1/4", until: "3/4", remove: true }, { voice: 1, bar: 24, at: "1/4", add: "B3", dur: "1/2" },
+      // Bar 12: the print's small note (a long appoggiatura from below, G5) before the dotted crotchet A5: the MIDI plays it as a sixteenth taken from the A5;
+      // one dotted crotchet again and the grace as a sign (the print's note, not an added one).
+      { voice: 0, bar: 12, at: "0", until: "3/8", remove: true }, { voice: 0, bar: 12, at: "0", add: "A5", dur: "3/8" },
+      // The final bass note: the print has the bass on A2 (the open staff's lower note of the octave pair; the A3 above it is the alto's, written in the bass
+      // staff); the MIDI has A3, an octave up (the line's last leap was E2-A3).
+      { voice: 2, bar: 27, at: "0", from: "A3", to: "A2" },
+    ],
+    ornFixes: [
+      { bar: 1, at: "1/4", pitch: "A4", voice: 0, signs: "W" }, { bar: 3, at: "1/4", pitch: "B4", voice: 0, signs: "W" },
+      { bar: 5, at: "1/4", pitch: "E3", voice: 2, signs: "W" }, { bar: 7, at: "1/4", pitch: "C#3", voice: 2, signs: "W" },
+      { bar: 21, at: "1/4", pitch: "G3", voice: 2, signs: "W" }, { bar: 24, at: "1/4", pitch: "B3", voice: 1, signs: "W" },
+      { bar: 12, at: "0", pitch: "A5", voice: 0, graces: ["QG5"] },
+    ],
+    voiceNames: THREE, defaultVoice: 0, entries: true, credit: CU3_COMMONS(685),
+  },
+  {
+    id: "bwv687", collection: "cu3", number: 20, title: "Aus tiefer Not schrei ich zu dir, BWV 687", short: "AUS TIEFER NOTH SCHREI' ICH ZU DIR · A 4, ALIO MODO",
+    bwv: "687", key: "f#", dir: "clavier-uebung-3", lyDir: "mutopia/BWV687", mutopia: 694, ly: "bwv687.ly", mid: "bwv687.mid",
+    lyVoices: ["upper/v1|upper/v4", "upper/v2|upper/v3", "lower/v5|lower/v6", "lower/v10"],
+    lyAside: { "lower/v7": "lower/v10", "lower/v8": "lower/v10", "lower/v9": "lower/v10" }, keepOrnaments: true, voiceNames: ["Soprano (hymn)", "Alto", "Tenor", "Bass"], playable: [1, 2, 3], defaultVoice: 1, entries: false,
+    credit: CU3_MUTOPIA(694, "WOLFRAM'S BACH-ALBUM, C. F. PETERS", "PUBLIC DOMAIN"),
+  },
+  {
+    id: "bwv689", collection: "cu3", number: 22, title: "Fuga super: Jesus Christus unser Heiland, BWV 689", short: "FUGA SUPER: JESUS CHRISTUS UNSER HEILAND",
+    bwv: "689", key: "f", endAtLastNote: true, dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV689.mid", fromMidi: true, midiTracks: [0, 3, 6, 9], midiPartial: 0, midiSpell: ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"],
+    page: "https://commons.wikimedia.org/wiki/File:Organ-BWV689.mid", keepOrnaments: false,
+    fixes: [
+      // Bar 15, the bass: the print has a crotchet C3 (beat 2) and the group F3 G3 A♭3 G3; the MIDI has two quavers C2, C3 there and F3 for the last G3.
+      { voice: 3, bar: 15, at: "1/4", until: "1/2", remove: true }, { voice: 3, bar: 15, at: "1/4", add: "C3", dur: "1/4" },
+      { voice: 3, bar: 15, at: "7/8", from: "F3", to: "G3" },
+      // The last bar: the print ends on a chord of crotchets (F5, C5, A♮4 above, F2 below), then a crotchet rest and a minim rest; the MIDI holds it a semibreve.
+      { voice: 0, bar: 67, at: "0", from: "F5", length: "1/4" }, { voice: 0, bar: 67, at: "0", from: "C5", length: "1/4" },
+      { voice: 1, bar: 67, at: "0", from: "A4", length: "1/4" }, { voice: 3, bar: 67, at: "0", from: "F2", length: "1/4" },
+      // The tenor's F3 held from bar 62 is tied to the chord's first crotchet (the MIDI holds it to the bar's end).
+      { voice: 2, bar: 62, at: "0", from: "F3", length: "21/4" },
+    ],
+    voiceNames: FOUR, defaultVoice: 0, entries: true, credit: CU3_COMMONS(689),
+  },
+];
 const CU3_CHORALES: Spec[] = [
   {
     id: "bwv676",
@@ -2155,7 +2274,7 @@ const CU3_CHORALES: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES].sort((a, b) => a.number - b.number) /* D1143, D1144: Clavier-Übung III in the 1739 book's order */];
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER].sort((a, b) => a.number - b.number) /* D1143, D1144: Clavier-Übung III in the 1739 book's order */];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -2574,7 +2693,7 @@ export function readPiece(s: Spec): Read {
   const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1") : null;
   const m = s.mid ? readMidi(readFileSync(`${dir}${s.mid}`)) : null;
   const k = m ? TPQ / m.division : 1;
-  const midiNotes = m ? m.tracks.filter((t) => t.notes.length).map((t) => t.notes.map(([on, dur, midi]) => [Math.round(on * k), Math.round(dur * k), midi] as const)) : [];
+  const midiNotes = m ? m.tracks.filter((t) => t.notes.length).filter((_, i) => !s.midiTracks || s.midiTracks.includes(i)).map((t) => t.notes.map(([on, dur, midi]) => [Math.round(on * k), Math.round(dur * k), midi] as const)) : [];
   const lyNotes = ly ? ly.notes.filter((n) => !n.grace && n.dur !== "0/1") : [];
   // Spelling: the LilyPond's, by onset and pitch (then by pitch alone, the commonest).
   const byAttack = new Map<string, string>();
@@ -2585,7 +2704,7 @@ export function readPiece(s: Spec): Read {
     const c = byMidi.get(n.midi)!;
     c.set(n.pitch, (c.get(n.pitch) ?? 0) + 1);
   }
-  const NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#", "A", "Bb", "B"];
+  const NAMES = s.midiSpell ?? ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#", "A", "Bb", "B"];
   const spellOf = (on: number, midi: number) =>
     byAttack.get(`${on}:${midi}`) ?? [...(byMidi.get(midi)?.entries() ?? [])].sort((a, b) => b[1] - a[1])[0]?.[0] ?? `${NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`;
   const spell: Record<number, string> = {};
@@ -2650,7 +2769,7 @@ export function readPiece(s: Spec): Read {
     meter = ly.times[0]?.text ?? "4/4";
   } else {
     const t = m!.times.map((x) => ({ ...x, tick: Math.round(x.tick * k) }));
-    bars = barsFrom(t, length);
+    bars = barsFrom(t, length, (s.midiPartial ?? 0) * TPQ);
     meter = `${t[0]?.num ?? 4}/${t[0]?.den ?? 4}`;
   }
 
@@ -3217,6 +3336,7 @@ export function rhythmFromMidi(s: Spec, r: Read, at: NonNullable<Spec["rhythmFro
 export function build(s: Spec) {
   const r = s.xml ? readXmlPiece(s) : readPiece(s);
   if (s.fixes) applyFixes(r, s.fixes);
+  if (s.endAtLastNote) r.length = Math.max(...r.voices.flat().map((n) => n[0] + n[1]));
   if (s.canonJoin) {
     const barTicks = ((Number(r.meter.split("/")[0]) * 4) / Number(r.meter.split("/")[1])) * TPQ;
     r.voices = joinCanon(r.voices, s.canonJoin === true ? undefined : { ...s.canonJoin, delay: s.canonJoin.bars * barTicks }).voices;

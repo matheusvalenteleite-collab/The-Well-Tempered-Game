@@ -34,7 +34,7 @@ const has = (id: string, v: number, bar: number, quarters: number, pitch: string
 
 test("D1143: 676 and 677 in CLAVIER-ÜBUNG III after the St Anne fugue, in the 1739 book's order; CHORAL on the card (the fugue keeps FUGA); PIPE ORGAN", () => {
   const sec = MORE_SECTIONS.find((s) => s.id === "cu3")!;
-  assert.deepEqual(sec.ids, ["bwv552-1", "bwv676", "bwv677", "bwv552-2"]); // D1144: the prelude first, the fugue last (27)
+  assert.deepEqual(sec.ids, ["bwv552-1", "bwv672", "bwv673", "bwv674", "bwv675", "bwv676", "bwv677", "bwv679", "bwv681", "bwv683", "bwv685", "bwv687", "bwv689", "bwv552-2"]); // D1144: the prelude first, the fugue last (27)
   assert.deepEqual([fugueById("bwv676").number, fugueById("bwv677").number], [9, 10]);
   for (const id of ["bwv676", "bwv677"]) {
     const f = fugueById(id);
@@ -45,7 +45,7 @@ test("D1143: 676 and 677 in CLAVIER-ÜBUNG III after the St Anne fugue, in the 1
     assert.equal(PIECE_SOUND[id], "chamberOrgan");
   }
   assert.equal(pieceWord(fugueById("bwv552-2")), "FUGA");
-  assert.equal(MORE_BACH.filter((x) => x.collection === "cu3").length, 4); // D1144: and the prelude
+  assert.equal(MORE_BACH.filter((x) => x.collection === "cu3").length, 14); // D1144: and the prelude; D1151: and the ten manualiter settings
   assert.equal(pieceWord(fugueById("bwv552-1")), "PRAELUDIUM");
 });
 

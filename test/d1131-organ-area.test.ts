@@ -8,7 +8,7 @@ test("D1131: ORGAN holds the organ collections as sub-folders; the Four Duets st
   assert.equal(organ.title, "ORGAN");
   assert.deepEqual(organ.sections, ["cu3", "schuebler", "orgel", "organpf"]);
   // D1144, D1143: the prelude, the "Allein Gott" trio and fughetta, the fugue, in the 1739 book's order.
-  assert.deepEqual(MORE_SECTIONS.find((s) => s.id === "cu3")!.ids, ["bwv552-1", "bwv676", "bwv677", "bwv552-2"]);
+  assert.deepEqual(MORE_SECTIONS.find((s) => s.id === "cu3")!.ids, ["bwv552-1", "bwv672", "bwv673", "bwv674", "bwv675", "bwv676", "bwv677", "bwv679", "bwv681", "bwv683", "bwv685", "bwv687", "bwv689", "bwv552-2"]);
   assert.equal(areaOf("duet"), null);
   assert.equal(areaOf("keyboard"), null);
   for (const id of organ.sections) assert.equal(areaOf(id)?.id, "organ");

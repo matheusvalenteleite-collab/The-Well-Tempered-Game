@@ -4,6 +4,8 @@ Research only, written 28-30 November 2026 by the second account's session (bran
 Nothing was built, no game code changed, no decision number taken. Follows `docs/research/RESEARCH-BRIEF.md`, with
 `docs/research/ORGAN-TRIO-SONATAS.md` as the model. Files: `data/sources/clavier-uebung-3/` (SOURCE.md there).
 
+**Status, 1 December 2026:** built and live: the St Anne fugue and prelude, 676 and 677. Built on dev, not deployed: the ten manualiter settings (672-675, 679, 681, 683, 685, 687, 689; D1151-D1153, data/sources/clavier-uebung-3/CU3-MANUALITER-FIXES.md). Still to do: the large settings with a long-note cantus (669-671, 678, 680, 682, 684, 686, 688).
+
 ## Summary
 
 1. **What it is.** Bach's 1739 print: the Prelude in E♭ (BWV 552/1) at the front and the "St Anne" fugue (552/2) at the end;
