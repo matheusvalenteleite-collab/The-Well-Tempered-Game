@@ -100,3 +100,7 @@ VocalSet misnames m8's vibrato Caro `m9_caro_vibrato.wav` and its straight Row `
 4. Found per singer: see the table (no `v` anywhere: no v in the three texts; `st` and `tr` are inside `str`; the tenor has no g, l-end,
    f-end, r-end; the alto no f-end). Least sure: the onset `t`s (weakly released, a few close to vowel), `b`, `g`, `r`, `f-end` (very faint,
    about -25 dB), and the longest nasals/clusters (over 200 ms).
+
+## Vibrato curves (D1273)
+
+`build_vibrato.py` measures vibrato from real singers: pitch deviation (cents) and level deviation (dB) over 3.0 s at 100 points per second, from the note's onset (straight start, vibrato growing in). Input: VocalSet's `long_tones/forte|pp|messa` and `scales|arpeggios/vibrato` of female7 (S), female8 (A), male3 (T), male8 (B), fetched with `fetch.py`. Method: pyin at 5 ms, notes of 1.2 s or more, slow trend removed by a 300 ms median, six curves per singer chosen for spread in rate, depth and delay. Run: `python3 -I build_vibrato.py <dir containing FULL/> <outdir> --src-ts src/touch/vox-vibrato-data.ts`. The game file holds the LIGHT versions (depth mapped into +-12..18 cents, order kept; dB scaled alike); the full-depth curves are in `vibrato-curves-full.json`.

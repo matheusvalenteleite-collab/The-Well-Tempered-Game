@@ -252,6 +252,39 @@ orchestra and singers"). This session keeps everything else in the tracker.
   orchestra's winds benefit; ZELENKA TRIO and BAROQUE BAND are the period-instrument references in the game.
 - A plan study was started here and stopped unfinished at the split: nothing from it was committed.
 
+## CAPELLA's singers: where things stand (Baroque singers session, 1-2 Dec 2026; D1270-D1274)
+
+**What exists** (all on dev; a listening-page PROTOTYPE, not offered: `presets.ts` PROTOTYPES, which the every-sound test sweeps leave out):
+CAPELLA (soloists), CAPELLA CHOIR (three to a part), CAPELLA 440 (comparison) for Kyrie I (`bwv232-01`) and Cum Sancto (`bwv232-12`)
+(`capellaPreset`, the seats; the orchestra's patches are the Baroque orchestra session's, `capella.ts` CAPELLA_ORCHESTRA).
+- The words: `src/touch/vox.ts` (German Latin read into vowel, onset, coda), `src/touch/sung.ts` (Play.sung per note: syllable,
+  first/last, breath; the phrase's shape PHRASE; `pieceVowels`), `src/touch/chip/vox-cons.ts` (consonants and breath around the
+  vowel; the unvoiced from the singer's recorded cuts, `chip/vox-cons-load.ts`, `vox-cons-data.ts`), the vowel set chosen in
+  `chip/voice-note.ts` (SampledInstrument.vowels), the choir's twins there too (Patch.vox.section), runs as one tone in
+  `bench/game/step.ts` (`voxRun`, VOX_RUN; Play.steps/dips), the run's vibrato and fall in `chip/sampled-note.ts`.
+- Recordings: `public/samples/voxSop_a` … `voxBas_u` (VocalSet f7, f8, m3, m8 on five vowels; 16 extremes from other singers,
+  `tools/playback/vocalset/build_vowels.py`, `build_fill.py`); `voxCons_S/A/T/B` (`build_cons.py`, `cons-table.json`).
+- Renders: `tools/touch/listening-session/render.cjs` with TUNING=1 DRUMS=none MIX=phone|computer MUTE=instruments UNSET SETS;
+  articulation C = READING=docs/wtc/readings/mass/<piece>-words.json ARTIC=subject,metre,words (Cum Sancto's by `mass-print.py`).
+  **Restart vite before every render batch** (a stale module renders a fallback sound silently).
+- Pages: 1 https://claude.ai/artifact/V4siGzCXW5qSZL2nDoXWjK (the owner: "definitely in the right direction … far way to go"),
+  2 https://claude.ai/artifact/XUtjbAfeMEhraFJzy5uHUM (singers round 2; judge the singers only: the orchestra under them is being
+  redone by the orchestra session, D1276).
+- Rulings: D1271 phrasing for the band's singers only; D1272 soloists and choir both, A = 415 default and today's pitch by TUNING;
+  D1274 memory ceiling about 60 MB for CAPELLA, three conditions (loads only when chosen; the figure on each page; not shipped until
+  a whole big chorus has run on the owner's iPhone); D1253 (coordinator) the non-commercial choir datasets usable, credited.
+- Measured memory (budget.ts, phone): about 89 MB Kyrie I, 112 MB Cum Sancto slimmed; the singers' vowels 60-75 MB of it.
+
+**In progress at handoff:** a section choir per part from the Choral Singing Dataset (four singers of a part mixed into one sample:
+a real choir at one singer's memory; `public/samples/voxChoir*`, `tools/playback/choir/`), and measured vibrato curves from VocalSet
+(`src/touch/vox-vibrato-data.ts`, to replace the sine vibrato in sampled-note.ts's pt.vib block for vox patches). Not yet wired.
+
+**Next, in order:** wire the vibrato curves and the section choir (CAPELLA CHOIR's patches on the voxChoir sets, no twins);
+page 3 with the orchestra session's rebuilt orchestra; slim to the ceiling (the singers: shorter notes, stride where the ear
+allows); the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
+(push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
+default by piece (choir in the big choruses, soloists in arias); then the other movements and cantatas.
+
 ## ABBEY ROAD as "the Beatles playing Bach": the analysis and the plan (2 Dec 2026, D1260)
 
 **Today** (D544, `abbeyRoad`): by voice count 1 guitar; 2 guitar, bass; 3 Moog, guitar, bass; 4 Moog, guitar, Hammond (tenor, +3 dB), bass;
