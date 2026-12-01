@@ -3,6 +3,18 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass and the many-voice pieces (owner, 1 December 2026)
+
+The owner: "we still should attempt to have a canonic baroque instrument able to play through all of these pieces in a style close to
+historically accurate preformance. the closest we have so far is the orchestra + organ instrument. but it is very low quality so far,
+and requires substantial improvement. this ought to be a priority in instrument work. a crucial feature of this project is that we
+ought to integrate the voices/singing in these pieces, to clearly mark the difference between orchestra and singers. but our singing
+synths and samples so far have not pleased me satisfactorily."
+Given to the instrument research session (1 Dec), together with the Mass articulation item below: ORCHESTRA & ORGAN rebuilt toward
+historically informed performance; the sung parts clearly singers, the instrumental parts clearly the orchestra; the VOCAL SYNTH /
+SOLO VOICES study raised from tier 4 (it had waited for the CHORINHO, PSYCH and fault rounds) to priority 1. A plan first, then a
+listening page (today's sound against candidates, on Mass movements) before any build.
+
 ## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
 
 The owner: "the piano in jazz quartet's special mechanics might involve blues-y and jazz-y things, like blues notes, licks."
