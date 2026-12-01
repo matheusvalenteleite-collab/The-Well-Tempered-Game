@@ -12,7 +12,9 @@ another session messages it (the remote tools' send_message); the owner never ne
 | Instrument research project setup | session_01G74UPBmXbyXMdrMQLSxrS1 | PAUSED 1 Dec evening (usage limit; resume in a fresh session from docs/INSTRUMENT-PROJECT.md "Where things stand": the breath as air, the click check, the tracker). docs/INSTRUMENT-PROJECT.md: every instrument's sound; researched articulation (the Mass in B minor's, HIGH PRIORITY); the breath as air sound by sound; the click fix checked | D1181-D1189, D1210-D1219, then D1260 on in tens. Reports only to the coordinator (owner, 1 Dec: "i will talk only with you") |
 | Baroque ensemble and singers (Mass) | session_01G74UPCNVY5gymnSysv4Sar | TOP PRIORITY, the SINGERS and the overall ensemble design: ORCHESTRA & ORGAN toward HIP, convincing singers set apart from the orchestra, the Mass's articulation (from D1189; handoff in INSTRUMENT-PROJECT.md) | D1270-D1274 |
 | Baroque orchestra (with the singers session) | session_01G74UPCLbShXr3Bj6gwKxRp | TOP PRIORITY, the ORCHESTRA and continuo of the canonic Bach ensemble (D1251), paired with the singers session | D1275-D1279 |
-| LISTEN mode: analysis and planning (no build) | session_01G74UPAoGki3yJ5hczSNfDA | LISTEN mode (HIGH PRIORITY in BACKLOG): docs/design/LISTEN-MODE.md and three designs; waiting for the owner's answers; nothing built | D1290-D1299 |
+| Instruments: ABBEY ROAD, ACCORDION, then the queue | session_01G74UPBXT1tLFd5nQrdgAzM | the instrument queue in INSTRUMENT-PROJECT.md's PRIORITY ORDER (everything but CAPELLA, GUITAR ENSEMBLE, MUZAK); Sonnet | D1260-D1269 |
+| LISTEN mode phase 1: the MVP in the developer view | session_01G74UPD37FqkgkNXBaJP91J | builds LISTEN phase 1 from the handoff in docs/design/LISTEN-MODE.md (developer view only); Sonnet | D1295-D1299 |
+| LISTEN mode: analysis and planning (no build) | session_01G74UPAoGki3yJ5hczSNfDA | RETIRED (planning and phase 0 done, D1290-D1294) | (used) |
 | Organ works 2: Clavier-Übung III 684 onward | session_01G74UPCWP4bqrrGonbBreuZ | finishes Clavier-Übung III, then HALTS (owner, 1 Dec: organ halted after CU III; the Orgelbüchlein low priority); Sonnet | D1203-D1209 |
 | Organ fugues developer game build | session_01G74UPBe8cMThnwEiz2omjh | RETIRED 1 Dec evening (handed off after the six large CU III settings, D1202) | (D1200-D1202 used) |
 | Multi-voice visualization and player voice prominence | session_01G74UPD4LAjxv4VzhmcbZoR | many-voice pieces: the rest gauge (D1171), subjects drawn on top, the player's voice more distinct, the Mass's voice colours | D1220-D1229 |
@@ -22,7 +24,7 @@ another session messages it (the remote tools' send_message); the owner never ne
 | BATCH3-NEXT design review | session_01G74UPCftYjGzSoxEeSSvFa | RETIRED as the hub on 1 Dec evening (replaced by the coordinator above) (Batch 3 rounds 1-3, the releases 3.61-3.63, D1190-D1198); messages to it go unread | (D1190-D1198 used) |
 
 **The waiting page** (every listening page waiting for the owner): https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz
-**The other account** (a second Claude account; its sessions report to the owner, who relays here): the instrument project for every sound EXCEPT the Baroque ensemble, in the tracker's order (docs/INSTRUMENT-PROJECT.md), D1280-D1289.
+**The other account** (a second Claude account; its sessions report to the owner, who relays here): GUITAR ENSEMBLE only (BOSSA NOVA's successor; the owner, 1 Dec late), D1280-D1289.
 **Standing words of the owner (1 Dec):** "wherever there's doubt choose best"; he talks only to the coordinator ("i don't wanna talk to multiple sessions"); "make everybody proceed with their work"; he never
 presses anything on GitHub (sessions merge their own deploy PRs by the API, D1196); a sound change still ships after he has heard it.
 
