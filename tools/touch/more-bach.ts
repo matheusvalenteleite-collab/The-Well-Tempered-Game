@@ -184,6 +184,12 @@ interface Spec {
    * Wikimedia Commons organ MIDI does for BWV 685 and 689: one copy of each, at the octave the print writes it).
    */
   midiTracks?: number[];
+  /** D1203: with `midiTracks`, octaves a line is moved (by its place among the chosen tracks) to the octave the print writes it, where the file copies it at others but not at that one (BWV 688's upper line). */
+  midiShift?: Record<number, number>;
+  /** D1203: with `midiTracks`, the lines kept in the order the tracks give them (the print's, the pedal last), not sorted by their mean pitch. */
+  midiKeepOrder?: true;
+  /** D1203: with `fromMidi`, bars (the file's, inclusive, from 1) cut out and the rest closed up: a repeat the file plays out, read once, the second ending (BWV 686; D1078 (4)). */
+  midiCut?: [number, number][];
   /** D1160: with `fromMidi` and no LilyPond, the quarter notes of the upbeat the print opens with (bar 0), the bars then counted from it as the print counts them. */
   midiPartial?: number;
   /** D1160: the piece ends with its last note after the fixes (a final chord the print writes shorter than the MIDI holds it; the rests after it are not kept). */
@@ -2244,6 +2250,30 @@ const CU3_MANUALITER: Spec[] = [
     ],
     voiceNames: FOUR, defaultVoice: 0, entries: true, credit: CU3_COMMONS(689),
   },
+  // D1203: BWV 684, 686, 688 (the large settings, Commons MIDI only like 685 and 689): each line at the octave the print writes it (read against
+  // BG Band 3, pp. 224-227, 229-231, 234-237: the clefs and lines of the first systems), the file's other octave copies left out.
+  {
+    id: "bwv684", collection: "cu3", number: 17, title: "Christ unser Herr zum Jordan kam, BWV 684", short: "CHRIST UNSER HERR ZUM JORDAN KAM · CANTO FERMO IN PEDALE",
+    bwv: "684", key: "c", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV684.mid", fromMidi: true, midiKeepOrder: true, midiTracks: [0, 3, 7, 9], midiPartial: 0,
+    // The file plays the printed repeat (a dal segno at bar 7) out: bars 1-22, the first ending 23, bars 7-22 again (identical, checked), the second ending 40: read once, the second ending (D1078 (4)).
+    midiCut: [[23, 39]],
+    page: "https://commons.wikimedia.org/wiki/File:Organ-BWV684.mid", keepOrnaments: false,
+    voiceNames: ["Soprano", "Alto", "Tenor", "Pedal (hymn)"], playable: [0, 1, 2], defaultVoice: 0, entries: false, credit: CU3_COMMONS(684),
+  },
+  {
+    id: "bwv686", collection: "cu3", number: 19, title: "Aus tiefer Not schrei ich zu dir, BWV 686", short: "AUS TIEFER NOT SCHREI ICH ZU DIR · A 6, IN ORGANO PLENO CON PEDALE DOPPIO",
+    bwv: "686", key: "e", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV686.mid", fromMidi: true, midiKeepOrder: true, midiTracks: [0, 1, 2, 3, 4, 5], midiPartial: 0,
+    // The file plays the printed repeat out (bars 2-21, the first ending 22, bars 2-21 again, the second ending 43): read once, the second ending (D1078 (4)); the second pass is the one cut to (the first has bar 17's tied F5 struck twice, the print ties it).
+    midiCut: [[2, 22]],
+    page: "https://commons.wikimedia.org/wiki/File:Organ-BWV686.mid", keepOrnaments: false,
+    voiceNames: ["Soprano", "Alto", "Tenor", "Bass", "Pedal (hymn)", "Pedal"], playable: [0, 1, 2, 3], defaultVoice: 0, entries: true, credit: CU3_COMMONS(686),
+  },
+  {
+    id: "bwv688", collection: "cu3", number: 21, title: "Jesus Christus unser Heiland, BWV 688", short: "JESUS CHRISTUS UNSER HEILAND · CANTO FERMO IN PEDALE",
+    bwv: "688", key: "d", dir: "clavier-uebung-3", lyDir: "commons-midi", mutopia: 0, mid: "Organ-BWV688.mid", fromMidi: true, midiKeepOrder: true, midiTracks: [1, 4, 7], midiShift: { 0: 1 }, midiPartial: 0,
+    page: "https://commons.wikimedia.org/wiki/File:Organ-BWV688.mid", keepOrnaments: false,
+    voiceNames: ["Upper voice", "Lower voice", "Pedal (hymn)"], playable: [0, 1], defaultVoice: 0, entries: false, credit: CU3_COMMONS(688),
+  },
 ];
 const CU3_CHORALES: Spec[] = [
   {
@@ -3072,7 +3102,28 @@ export function readPiece(s: Spec): Read {
   const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1", s.markupOrnaments ?? false) : null;
   const m = s.mid ? readMidi(readFileSync(`${dir}${s.mid}`)) : null;
   const k = m ? TPQ / m.division : 1;
-  const midiNotes = m ? m.tracks.filter((t) => t.notes.length).filter((_, i) => !s.midiTracks || s.midiTracks.includes(i)).map((t) => t.notes.map(([on, dur, midi]) => [Math.round(on * k), Math.round(dur * k), midi] as const)) : [];
+  const cutBars = (on: number): number | null => {
+    // D1203: a note in a cut bar goes; a later note moves up by the cut bars' length.
+    if (!s.midiCut || !m) return on;
+    const bar = (TPQ * 4 * m.times[0].num) / m.times[0].den;
+    let shift = 0;
+    for (const [a, b] of s.midiCut) {
+      if (on >= (a - 1) * bar && on < b * bar) return null;
+      if (on >= b * bar) shift += (b - a + 1) * bar;
+    }
+    return on - shift;
+  };
+  const midiNotes = m
+    ? m.tracks
+        .filter((t) => t.notes.length)
+        .filter((_, i) => !s.midiTracks || s.midiTracks.includes(i))
+        .map((t, ti) =>
+          t.notes.flatMap(([on, dur, midi]) => {
+            const o = cutBars(Math.round(on * k));
+            return o === null ? [] : [[o, Math.round(dur * k), midi + 12 * (s.midiShift?.[ti] ?? 0)] as const];
+          }),
+        )
+    : [];
   const lyNotes = ly ? ly.notes.filter((n) => !n.grace && n.dur !== "0/1") : [];
   // Spelling: the LilyPond's, by onset and pitch (then by pitch alone, the commonest).
   const byAttack = new Map<string, string>();
@@ -3098,7 +3149,7 @@ export function readPiece(s: Spec): Read {
   if (s.fromMidi) {
     if (!m) throw new Error(`${s.id}: no MIDI`);
     voices = midiNotes.map((t) => sortVoice(t.map(([on, dur, midi]) => note(on, dur, midi, spellOf(on, midi)))));
-    voices.sort((a, b) => mean(b) - mean(a));
+    if (!s.midiKeepOrder) voices.sort((a, b) => mean(b) - mean(a));
   } else {
     if (!ly) throw new Error(`${s.id}: no LilyPond`);
     // The voices: those named, else those holding 3% of the notes or more; a few notes in a voice of

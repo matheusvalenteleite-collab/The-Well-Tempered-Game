@@ -22,6 +22,15 @@ from both: D1188, `readings.ts` NOT_PERIOD, which also withholds it from ORCHEST
 WIND QUINTET trial). "Piano is a modern instrument and sounds better with today's style … but will not be identical to the
 period rules"; STRING CONSORT "to my ears is more like a modern string quartet". A listening page before any build.
 
+## Low priority (owner, 1 December 2026): the French and English Suites' print reading; the Orgelbüchlein's completion; organ work halted after Clavier-Übung III
+
+The owner: "Let's make [the print reading split] low priority for now, as well as any work on the french and english suites";
+"orgelbuchlein completion is now low priority. after finishing clavier ubung iii we can put organ work on a halt to focus on other
+things like instruments." The print-reading session paused with its handoff (docs/research/KEYBOARD-SUITES-PRINT-READING.md); the
+organ session finishes CU III (684, 686, 688 approved by ear, their ornaments; 689 bar 66; the prelude's bars 95-110; 676's signs)
+and stops. Not yet planned at all: the other preludes and fugues (533, 536 …), the toccatas, the trio sonatas, the Leipzig
+chorales, the fantasias.
+
 ## Low priority: Clavier-Übung III's six large hymn settings, less boring (owner, 1 December 2026; D1250)
 
 The owner: "the hymns are sounding ok. the only issue is that they're quite boring. but making them sound better is not a high
@@ -106,7 +115,7 @@ Brief and every note of the owner's, instrument by instrument: **docs/INSTRUMENT
 
 **Done:** the five organ fugues live (WTC 3.61, D1200). On dev, not deployed: seven organ works back at their own tempo with shared runs (D1201), and Clavier-Übung III's six large cantus settings 669, 670, 671, 678, 680, 682 (D1202). Their listening page, with the coordinator for the owner: https://claude.ai/artifact/1GUDXZoXbao6VgWqXwbQNU (public/dev/cu3-cantus/). The cantus pieces go live only after the owner hears that page.
 **Next, in the owner's order (1 Dec):**
-1. CU3 684, 686, 688 (Commons MIDI only: clean up the octaves and read them against BG Band 3, pp. 224, 229, 234), and 689's open print check (bar 66; CU3-MANUALITER-FIXES.md).
+1. DONE (D1203, on dev, listening page https://claude.ai/artifact/ERvFhsfMtkGsfPBduXqQmj waiting for the owner): CU3 684, 686, 688. Open: their print ornament signs (the Commons MIDI has none; 684 has small appoggiaturas, e.g. near bars 15 and 63; 686 and 688 pages not scanned for signs), and 689's open print check (bar 66; CU3-MANUALITER-FIXES.md). The owner wants livelier registration where Bach's heading allows (coordinator, 1 Dec).
 2. The Orgelbüchlein's Passiontide (618-624), then the later seasons.
 3. BWV 582's open tempo points: the Adagio of bar 291 and the fermata of bar 285.
 4. Then the keyboard suites (with the print-reading session's docs/research/KEYBOARD-SUITES-PRINT-READING.md).
@@ -121,7 +130,8 @@ Brief and every note of the owner's, instrument by instrument: **docs/INSTRUMENT
 - Restart `npx vite --port 5321` after code changes before rendering (D1140).
 - Page element ids must not start with a digit (prefix them).
 - The BG Band 3 print: archive.org; BG page = PDF page − 16.
-- Decision numbers: this work's block is D1200-D1209 (D1203 next); fetch first, numbers clash.
+- A worker restart removes node_modules: `npm ci` first. Reader options for Commons MIDI: midiTracks, midiShift, midiCut, midiKeepOrder (D1203).
+- Decision numbers: this work's block is D1200-D1209 (D1204 next); fetch first, numbers clash.
 
 ## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
 
