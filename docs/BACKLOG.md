@@ -13,9 +13,9 @@ For the Mass in B minor above all, and every piece with many voices.
    entries, and the standing rule allows only a subtle loudness effect on the player's voice, so the likely means are
    timbral (a touch of brightness, placement, attack) rather than level. A switch, on/off, before play and in the pause
    menu. A sound change: a listening page with A/B clips before it ships.
-3. **How long until the player's voice returns.** During a long rest of the player's voice, a small sign of the time
-   left until its next note (the Mass's choruses, where a voice can rest for many bars; other pieces too). Design to show
-   in a prototype: no words drawn in play (the standing rule), so a wordless gauge or count, shown only when the rest is long.
+3. **How long until the player's voice returns: the filling gauge (D1171, chosen).** During a rest of 5 seconds or more,
+   a thin ring in the player's colour, where the next note will arrive, fills with the music's clock and is full exactly
+   at the entry; no numbers, words or blinking. A prototype to show before the build.
 
 ## THE INSTRUMENT RESEARCH PROJECT (opened 1 December 2026, D1165; the owner's top priority after the gestures)
 
