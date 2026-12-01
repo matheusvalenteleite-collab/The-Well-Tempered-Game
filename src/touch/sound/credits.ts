@@ -108,8 +108,11 @@ export const BRASS_CREDIT = "BRASS: TRUMPET, HORN, TENOR AND BASS TROMBONE · UN
 export const TRIO_CREDIT = `OBOE I, BASSOON: UNIVERSITY OF IOWA ELECTRONIC MUSIC STUDIOS · OBOE II ${VSCO_CREDIT} · CELLO FREESOUND 12408, FLCELLOGRL · CC BY 3.0 · HARPSICHORD VCSL · VERSILIAN STUDIOS · CC0`;
 /** D546 (D520's before it): SALSA's recordings (no piano: the tres the classical guitar's). */
 export const SALSA_CREDIT = "TRUMPET, TROMBONE, BASS: UNIVERSITY OF IOWA ELECTRONIC MUSIC STUDIOS · TRES: GUITAR FREESOUND 11573, QUARTERTONE · CC BY 3.0 · PERCUSSION: VCSL · VERSILIAN STUDIOS · CC0";
-/** D548 (D522's before it): CHORINHO's recordings (the bandolim Karoryfer's steel-strung guitar; no piano). */
-export const CHORINHO_CREDIT = `BANDOLIM: BLACK AND GREEN GUITARS · KARORYFER SAMPLES · CC0 · FLUTE VERSILIAN STUDIOS VSO2 CE · GUITARS FREESOUND 11573, QUARTERTONE · CC BY 3.0 · CLARINET ${VSCO_CREDIT} · PERCUSSION: VCSL · VERSILIAN STUDIOS · CC0`;
+/** D548 (D522's before it): CHORINHO's recordings (the bandolim Karoryfer's steel-strung guitar; no piano). D1183: the pandeiro
+ * MeanRaccoon's (Freesound 844751, CC0: no credit owed, given all the same). */
+export const CHORINHO_CREDIT = `BANDOLIM: BLACK AND GREEN GUITARS · KARORYFER SAMPLES · CC0 · FLUTE VERSILIAN STUDIOS VSO2 CE · GUITARS FREESOUND 11573, QUARTERTONE · CC BY 3.0 · CLARINET ${VSCO_CREDIT} · PERCUSSION: VCSL · VERSILIAN STUDIOS · CC0 · PANDEIRO: FREESOUND 844751, MEANRACCOON · CC0`;
+/** D1184: the real tamborim's (MECH.choroTamborim "new", off for players): to join CHORINHO_CREDIT when it becomes the game's. */
+export const CHORINHO_TAMBORIM_CREDIT = "TAMBORIM: FREESOUND 844752, MEANRACCOON · CC0";
 /** D523, D543-D544: the rock bands' recordings (Karoryfer's CC0 guitar, bass and kit; the electric guitar via tonejs-instruments, CC BY 3.0); their organs, Moogs and the Mellotron's motor synthesized. */
 const ROCK_DRUMS_CREDIT = "DRUMS: BIG RUSTY DRUMS · KARORYFER SAMPLES · CC0";
 const EGUITAR_CREDIT = "ELECTRIC GUITAR: KARORYFER SAMPLES VIA TONEJS-INSTRUMENTS · CC BY 3.0";

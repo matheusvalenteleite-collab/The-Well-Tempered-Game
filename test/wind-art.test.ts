@@ -1,6 +1,6 @@
 /**
- * D1182: every wind played as its players play it, by the piece (src/touch/wind-art.ts), behind MECH.windArt ("off" by default
- * until the owner has listened). CHORINHO's flute keeps its own (choro-flute.ts).
+ * D1182: every wind played as its players play it, by the piece (src/touch/wind-art.ts), behind MECH.windArt ("piece", the
+ * game's since D1183, the owner having listened; "off" still the old sound). CHORINHO's flute keeps its own (choro-flute.ts).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -20,11 +20,14 @@ const withArt = <T>(v: typeof MECH.windArt, f: () => T): T => {
   }
 };
 
-test("off by default (the owner listens first); one switch in the developer view", () => {
-  assert.equal(MECH_DEFAULTS.windArt, "off");
+test("D1183: by the piece is the game's; \"off\" in the developer view is the old sound (no wind's row read)", () => {
+  assert.equal(MECH_DEFAULTS.windArt, "piece");
+  assert.equal(MECH.windArt, "piece");
   const row = MECH_SPEC.find((r) => r.key === "windArt");
-  assert.ok(row && JSON.stringify(row).includes('"piece"'));
-  for (const pt of Object.values(PATCHES)) assert.equal(windOf(pt), null);
+  assert.ok(row && JSON.stringify(row).includes('"piece"') && JSON.stringify(row).includes('"off"'));
+  withArt("off", () => {
+    for (const pt of Object.values(PATCHES)) assert.equal(windOf(pt), null);
+  });
 });
 
 test("every patch tongued as a wind (WIND_TONGUE) that players can hear has its row, CHORINHO's flute excepted", () => {
