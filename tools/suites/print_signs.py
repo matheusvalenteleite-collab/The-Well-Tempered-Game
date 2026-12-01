@@ -8,6 +8,8 @@
         for each bar where a second source (stored under data/sources/bach-BWV/: Mutopia public-domain .ly, or a
         sign-bearing MuseScore file) differs from verits99, the notes only verits99 has and the notes only the source
         has (position in quarters from the bar's start), to know what to look for in the print.
+    python3 -I tools/suites/print_signs.py signs BWV "Movement" [first_bar last_bar]
+        every sign the second source (markpearse) has, by print bar and position, whether or not verits99 differs.
     python3 -I tools/suites/print_signs.py resolve BWV
         reads data/sources/bach-BWV/signs/print/read.tsv (the hand reading) and writes
         data/sources/bach-BWV/signs/print/signs.json: each sign put on verits99's note, or flagged.
@@ -179,7 +181,7 @@ def _second_sources(bwv, mov):
     return out
 
 
-def diff(bwv, mov, a=None, e=None):
+def diff(bwv, mov, a=None, e=None, signs_only=False):
     import align as A
     cfg = C.SUITES[bwv]
     path = REPO / "data" / "sources" / f"bach-{bwv}" / "pdmx" / f"{cfg['verits']}.mxl"
@@ -215,13 +217,17 @@ def diff(bwv, mov, a=None, e=None):
             if pb is None or (a is not None and not (a <= pb <= e)) or (pb in seen):
                 continue
             sx, sy = A._sigx(M2[i]), A._sigx(X2[j])
-            if sx == sy:
+            if sx == sy and not signs_only:
                 continue
             seen.add(pb)
             only_v = sorted((sy - sx).elements())
             only_s = sorted((sx - sy).elements())
             signs = [f'{float(n["in"] * 4):g}:{pname(n["midi"])}*{",".join(n["orn"]) or "grace"}' for n in M2[i]["notes"] if n["orn"] or n["grace"]]
             fmt = lambda L: " ".join(f"{float(p * 4):g}:{pname(m)}" for p, m in L)
+            if signs_only:
+                if signs:
+                    print(f"{pb:3d} {' '.join(signs)}")
+                continue
             print(f"{pb:3d} verits99 only: {fmt(only_v)}\n    {label} only: {fmt(only_s)}" + (f"\n    its signs: {' '.join(signs)}" if signs else ""))
 
 
@@ -229,6 +235,8 @@ if __name__ == "__main__":
     cmd, bwv = sys.argv[1], int(sys.argv[2])
     if cmd == "dump":
         dump(bwv, sys.argv[3], *(int(x) for x in sys.argv[4:6]))
+    elif cmd == "signs":
+        diff(bwv, sys.argv[3], *(int(x) for x in sys.argv[4:6]), signs_only=True)
     elif cmd == "diff":
         diff(bwv, sys.argv[3], *(int(x) for x in sys.argv[4:6]))
     else:

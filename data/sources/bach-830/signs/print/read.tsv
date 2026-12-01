@@ -60,3 +60,41 @@ Sarabande	4	R	2	chord	arpeggio	y	wavy line before the chord A5 F#5 Eb5 B4; markp
 Sarabande	8	R	0	A5	prall	y	three-humped trill over the first chord's top (verits99 writes B5 A5 B5 A5 B5 A5 out; markpearse A5); p.129
 Sarabande	10	R	0	chord	arpeggio	y	one wavy line through both staves before the chord; p.129
 Sarabande	10	L	0	chord	arpeggio	y	the same line, left hand; p.129
+# --- Sarabande (BG 3 pp. 129-130, 3/4, an upbeat, 36 bars, no tempo word), sixth run. Read by counting each system's signs in the print against markpearse's list (print_signs.py signs 830 "Sarabande"): where they agree the place is markpearse's; the print has 6 trills markpearse lacks (bars 23 x2, 27 x2, 30, 32 L), listed 'markpearse lacks'. Small notes: 'n' (place from markpearse; the print has small flagged notes there).
+Sarabande	2	L	1	E3	small	n	small flagged note, place from markpearse's grace; p.129
+Sarabande	3	R	2	E5	small	n	as above; p.129
+Sarabande	11	R	1	B4	small	n	as above; p.129
+Sarabande	11	L	2	Bb3	prall	y	p.129; verits99 writes it out
+Sarabande	13	R	1.5	B4	prall	y	p.129
+Sarabande	13	R	2.5	Ab4	prall	y	p.129
+Sarabande	14	L	0.5	D4	prall	y	three signs on the left hand's three sixteenth groups; p.129
+Sarabande	14	L	1.5	B3	prall	y	p.129
+Sarabande	14	L	2.5	Ab3	prall	y	p.129
+Sarabande	15	R	2	A4	small	n	small flagged note, place from markpearse; p.129
+Sarabande	16	R	1	Ab4	prall	y	p.129
+Sarabande	16	R	2	chord	arpeggio	n	wavy line before the right-hand chord; p.129
+Sarabande	18	R	2	chord	arpeggio	y	one wavy line through both staves; p.129
+Sarabande	18	L	2	chord	arpeggio	y	the same line, left hand; p.129
+Sarabande	22	R	0	A5	small	n	small note before the dotted note; place from markpearse; p.130
+Sarabande	22	R	1	F5	small	n	p.130
+Sarabande	22	L	1	Ab3	prall	y	p.130
+Sarabande	23	R	2	?	prall	y	markpearse lacks this sign; the print has it over the B4 trill that verits99 writes out; p.130
+Sarabande	23	L	2	?	prall	y	markpearse lacks it; verits99 writes Ab3 out; p.130
+Sarabande	25	R	2.5	G5	prall	y	p.130
+Sarabande	26	L	0	chord	arpeggio	y	wavy line before the left-hand chord; p.130
+Sarabande	26	R	0	F#5	small	n	small note, place from markpearse; p.130
+Sarabande	27	R	1	G5	prall	n	markpearse lacks it; place by eye (verits99 writes G5 repeated); p.130
+Sarabande	27	R	2	?	prall	n	markpearse lacks it; place by eye; p.130
+Sarabande	28	R	0.5	Eb5	prall	y	p.130
+Sarabande	28	R	1.5	G5	prall	y	p.130
+Sarabande	29	R	1.25	F#5	prall	n	by the print about beat 1.5; markpearse 1.25; p.130
+Sarabande	30	R	0.5	?	prall	n	markpearse lacks it; place by eye; p.130
+Sarabande	31	R	0.5	C5	prall	y	p.130
+Sarabande	31	L	1	Eb4	prall	y	p.130
+Sarabande	31	L	2	D4	prall	n	markpearse calls it a mordent; the print's sign looks like the others (a short trill); p.130
+Sarabande	32	R	0.5	F#5	prall	y	p.130
+Sarabande	32	L	1	?	prall	n	markpearse lacks it; place by eye; p.130
+Sarabande	34	R	1	Eb5	prall	y	p.130
+Sarabande	35	R	1	F#4	small	n	small note, place from markpearse; p.130
+Sarabande	35	L	2	Eb3	prall	y	p.130
+Sarabande	36	R	0	chord	fermata	y	fermatas over and under the final chord; p.130
