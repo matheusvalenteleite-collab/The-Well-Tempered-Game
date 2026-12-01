@@ -1,4 +1,4 @@
-# The instrument listening session (D1151, 1 Dec 2026)
+# The instrument listening session (D1165, 1 Dec 2026)
 
 One clip per instrument (25 sounds), two pieces each: A (a free choice, default sound) and B (a WTC fugue with researched
 articulation). Page: https://claude.ai/artifact/KvWUeW39abytuQvo93rxRo (a private artifact; its mp3s live there).

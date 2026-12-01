@@ -155,6 +155,8 @@ export const KEYS_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3 };
 
 /** D1136: the Orgelbüchlein's line-ups on PIPE ORGAN (soprano, alto, tenor, pedal; the pans as the organ's own four). */
 const OB_PRINCIPALS = [["orgPrincipal", 0.05], ["orgPrincipal", -0.02], ["orgPrincipal", 0.02], ["orgPedal", 0]] as const;
+/** D1160: Clavier-Übung III's manualiter settings of four lines, registration B: the flutes on every line, the bass at the level the phone measurement sets (D645). */
+const CU3_FLUTES_4_B = (bass: number) => [["orgFlute", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgFlute", -0.05, bass]] as const;
 const OB_FLUTES = [["orgFlute", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
 const OB_REED_SOLO = [["orgTrompete", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
 export const PRESETS: Preset[] = [
@@ -298,6 +300,19 @@ export const PRESETS: Preset[] = [
       bwv610: { 4: [["orgPrincipal", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] },
       bwv611: { 4: OB_FLUTES },
       bwv612: { 4: OB_PRINCIPALS },
+      // D1154: Advent, New Year and Candlemas, registered as D1136 did the Christmas preludes (the same colours, no new voicing). 600 as Bach marked it ("Man. Princip. 8 fs.",
+      // "Ped. Tromp. 8 fs."): the manuals on the Principal 8′, the canonic tenor (the hymn, in the pedal) on a Trompete 8′ sounding as written. The principals for the festive
+      // one-manual preludes (601, 602, 613, and 615's five lines), the flutes for the gentle ones (599's five lines, 616, 617); 614's ornamented hymn solo on the Principal over
+      // the flutes and a soft pedal, as 610's (a slow, florid hymn; no "à 2 Clav." mark in Bach's autograph, so the manual is the common practice's), the pedal +2 dB (1.26: the phone bass gap 6.7 LU at 1, 4.7 after; D645's 6).
+      bwv599: { 5: [["orgFlute", 0.05], ["orgFlute", -0.04], ["orgFlute", 0.02], ["orgFlute", -0.02], ["orgPedalSoft", 0]] },
+      bwv600: { 4: [["orgPrincipal", 0.05], ["orgPrincipal", -0.02], ["orgTrompete", 0.02], ["orgPrincipal", 0]] },
+      bwv601: { 4: OB_PRINCIPALS },
+      bwv602: { 4: OB_PRINCIPALS },
+      bwv613: { 4: OB_PRINCIPALS },
+      bwv614: { 4: [["orgPrincipal", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0, 1.26]] },
+      bwv615: { 5: [["orgPrincipal", 0.05], ["orgPrincipal", -0.04], ["orgPrincipal", 0.02], ["orgPrincipal", -0.02], ["orgPedal", 0]] },
+      bwv616: { 4: OB_FLUTES },
+      bwv617: { 4: OB_FLUTES },
       // D1139: BWV 582, the Passacaglia and Fugue, on the full organ throughout (the owner: B), one colour, no change of manual.
       bwv582: { 4: [["orgPleno", 0.05], ["orgPleno", -0.02], ["orgPleno", 0.02], ["orgPedalPleno", 0]] },
       // D1138: the St Anne fugue on the full organ (B on its listening page; Bach's heading "Fuga a 5 con pedale pro Organo pleno"; chosen
@@ -313,6 +328,19 @@ export const PRESETS: Preset[] = [
       bwv676: { 3: [["orgFlute", 0.06], ["orgPrincipal", -0.06], ["orgPedalSoft", 0]] },
       // D1149: B chosen for both (the owner: "choose best"); 677's bass +1 dB (5.8 LU under the loudest line, D645's 6: a margin).
       bwv677: { 3: [["orgFlute", 0.05], ["orgFlute", -0.03], ["orgFlute", 0, 1.12]] },
+      // D1160: the ten manualiter settings (no pedal) in registration B, as 677's: one colour, the flutes, on every moving line (the bass on the manual's flute too);
+      // where a hymn is in one voice (675 the alto, 683 and 687 the soprano: the band's, never the player's) it takes the Principal 8′, as organists put a
+      // cantus on a manual of its own (676's two colours, D1143). The bass levels are the phone measurement's (D645, D1160).
+      bwv672: { 4: CU3_FLUTES_4_B(1.46) },
+      bwv673: { 4: CU3_FLUTES_4_B(1.46) },
+      bwv674: { 4: CU3_FLUTES_4_B(1.55) },
+      bwv675: { 3: [["orgFlute", 0.05], ["orgPrincipal", -0.03], ["orgFlute", 0, 1.29]] },
+      bwv679: { 4: CU3_FLUTES_4_B(1.57) },
+      bwv681: { 3: [["orgFlute", 0.05], ["orgFlute", -0.03], ["orgFlute", 0, 1.17]] },
+      bwv683: { 4: [["orgPrincipal", 0.05, 0.8], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgFlute", -0.05, 1.7]] },
+      bwv685: { 3: [["orgFlute", 0.05], ["orgFlute", -0.03], ["orgFlute", 0, 1.55]] },
+      bwv687: { 4: [["orgPrincipal", 0.05, 0.8], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgFlute", -0.05, 1.95]] },
+      bwv689: { 4: CU3_FLUTES_4_B(1.82) },
     },
     by: {
       2: [["orgPrincipal", 0.04], ["orgPedal", 0]],

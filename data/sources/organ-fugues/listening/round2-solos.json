@@ -1,0 +1,658 @@
+[
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-A-solo0",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 0
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-A-solo1",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 1
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-A-solo2",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 2
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-A-solo3",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 3
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-B-solo0",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.5
+],
+"detached": 0.12,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 0
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-B-solo1",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.5
+],
+"detached": 0.12,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 1
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-B-solo2",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.5
+],
+"detached": 0.12,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 2
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-B-solo3",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.5
+],
+"detached": 0.12,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 3
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-C-solo0",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 0
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-C-solo1",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 1
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-C-solo2",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 2
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-C-solo3",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 3
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-D-solo0",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 0
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-D-solo1",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 1
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-D-solo2",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 2
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"name": "r2-D-solo3",
+"from": 1,
+"to": 22,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"detached": 0.25,
+"detachedMax": 0.5,
+"mech": {
+"organTrillJoined": true
+},
+"solo": 3
+}
+]

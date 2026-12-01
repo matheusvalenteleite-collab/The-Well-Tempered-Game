@@ -2,9 +2,16 @@
  * D1115: the hymn first. Each Orgelbüchlein prelude points to its plain hymn in the CHORALES tab (Bach's four-part setting of the same tune), and
  * the chorale back to its prelude, so the player can learn the hymn before the prelude built on it. The matches are the research's
  * (docs/research/handoff/orgelbuechlein-pieces.json `chorales`), by the hymn's title and tune; the first listed is the one linked. A prelude whose
- * tune has no chorale in the game (607, "Vom Himmel kam der Engel Schar") has no link.
+ * tune has no chorale in the game (607, "Vom Himmel kam der Engel Schar"; 602, 615 and 617 likewise) has no link.
  */
 export const PRELUDE_HYMN: Readonly<Record<string, string>> = {
+  // D1154: Advent, New Year, Candlemas (the research's first match for each; 601's is "probably", by the hymn's title and a 0.63 likeness of the melody; 600's chorale has other words, the same tune).
+  bwv599: "chor028",
+  bwv600: "chor018",
+  bwv601: "chor303",
+  bwv613: "chor099",
+  bwv614: "chor314",
+  bwv616: "chor049",
   bwv603: "chor012",
   bwv604: "chor051",
   bwv605: "chor158",
@@ -18,6 +25,12 @@ export const PRELUDE_HYMN: Readonly<Record<string, string>> = {
 
 /** Every chorale on a prelude's tune (the research's full list), for the link back: chorale id → prelude id. */
 const SAME_TUNE: Readonly<Record<string, readonly string[]>> = {
+  bwv599: ["chor028", "chor170"],
+  bwv600: ["chor018"],
+  bwv601: ["chor303"],
+  bwv613: ["chor099", "chor123", "chor088"],
+  bwv614: ["chor314"],
+  bwv616: ["chor049", "chor325"],
   bwv603: ["chor012"],
   bwv604: ["chor051", "chor160", "chor288"],
   bwv605: ["chor158"],

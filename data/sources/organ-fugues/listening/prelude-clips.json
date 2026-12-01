@@ -1,0 +1,41 @@
+[
+{
+"id": "bwv543-1-line",
+"pieceFile": "bwv543-1-line.json",
+"from": 1,
+"to": 28,
+"bpm": 60,
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"name": "543p-line-with-band",
+"slots": [
+[
+"orgPleno",
+0.02
+]
+]
+},
+{
+"id": "bwv543-1-line",
+"pieceFile": "bwv543-1-line.json",
+"from": 1,
+"to": 28,
+"bpm": 60,
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"name": "543p-line-alone",
+"slots": [
+[
+"orgPleno",
+0.02
+]
+],
+"bandMute": true
+}
+]

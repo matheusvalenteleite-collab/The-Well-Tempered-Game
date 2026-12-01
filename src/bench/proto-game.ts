@@ -48,6 +48,7 @@ import type { LabEvent, LadderWhy } from "./lab/events.ts";
 import { hardForAccent, type StrikeSource } from "../touch/hard-tap.ts";
 import { bowedNow } from "./bowing.ts";
 import { guitarNow, guitarPlay } from "./guitaring.ts";
+import { handsPlay } from "./synthing.ts";
 import { type TakePlayer, TakeRecorder } from "./takes/take.ts";
 import { type OutBow } from "../touch/bow.ts";
 import { type BoxMark, wholeAsks } from "../touch/whole-marks.ts";
@@ -717,6 +718,9 @@ export class ProtoGame {
       // D1063: a fresh pick's time, for the left hand's joins after it (the string's ring).
       if (!p.guitar?.lh) this.gtrPickAt = Math.max(args[1], this.chip.ctx.currentTime);
     }
+    // D1158-D1159 (MECH.synth): the player's note on a synthesizer or chip played by the thumb's hands (Play.hands: synthing.ts).
+    const hp = handsPlay();
+    if (hp) args[4] = { ...(args[4] ?? {}), hands: hp };
     const sd = this.chip.note(...args);
     // D457: a take being recorded keeps every sound of the player's voice as it is asked for.
     return this.takeRec ? this.takeRec.note(args[0], args[1], args[2], args[3], args[4] ?? {}, sd) : sd;

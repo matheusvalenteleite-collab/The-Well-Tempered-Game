@@ -2,6 +2,7 @@
 import type { Side } from "../../touch/thumbs.ts";
 import { BowHand } from "../bowing.ts";
 import { GuitarHand } from "../guitaring.ts";
+import type { SynthHand } from "../synthing.ts";
 import { type Play, type Sounding, voicing } from "../../touch/chip.ts";
 import type { Shake } from "../../touch/ornament-play.ts";
 import { ShakeReader } from "../../touch/free-ornament.ts";
@@ -16,6 +17,8 @@ export interface Held {
   bow?: BowHand;
   /** D1061 (MECH.guitar): the thumb's hands on the guitar notes it holds (guitaring.ts). */
   guitar?: GuitarHand;
+  /** D1158 (MECH.synth): the thumb's hands on the synthesizer or chip notes it holds (synthing.ts). */
+  synth?: SynthHand;
   /** The voice it plays (TWO VOICES: the left thumb the first, the right the second). */
   k: number;
   /** Where it landed, and where it last played a note (for the next slide). */

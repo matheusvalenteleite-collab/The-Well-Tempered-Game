@@ -1,0 +1,424 @@
+[
+ {
+  "id": "533",
+  "file": "data/sources/organ-fugues/mutopia/BWV533/BWV533-voices-named.ly",
+  "score": 1,
+  "key": "E",
+  "mode": "minor",
+  "voices": [
+   [
+    "FSOPRANO"
+   ],
+   [
+    "FALTO"
+   ],
+   [
+    "FTENOR",
+    "FTENORB"
+   ],
+   [
+    "FBASSE"
+   ],
+   [
+    "PED"
+   ]
+  ],
+  "model": [
+   3,
+   5,
+   7
+  ]
+ },
+ {
+  "id": "536",
+  "file": "data/sources/organ-fugues/mutopia/BWV536/Prelude-et-fugue-en-la-majeur.ly",
+  "score": 1,
+  "key": "A",
+  "mode": "major",
+  "voices": [
+   [
+    "dessus:1"
+   ],
+   [
+    "dessus:2"
+   ],
+   [
+    "basse",
+    "basse:1",
+    "basse:2"
+   ],
+   [
+    "pedale"
+   ]
+  ],
+  "model": [
+   3,
+   0,
+   10
+  ]
+ },
+ {
+  "id": "542",
+  "file": "data/sources/organ-fugues/mutopia/BWV542/bwv542.ly",
+  "score": 2,
+  "key": "G",
+  "mode": "minor",
+  "voices": [
+   [
+    "right/v1",
+    "right/v2",
+    "right/v3"
+   ],
+   [
+    "right/v6",
+    "right/v5",
+    "right/v4"
+   ],
+   [
+    "left/v9",
+    "right/v7",
+    "right/v8"
+   ],
+   [
+    "pedalFuga/v10"
+   ]
+  ],
+  "note": "Mutopia (Urs Metzger, Peters 8657): the reference"
+ },
+ {
+  "id": "544",
+  "file": "data/sources/organ-fugues/mutopia/BWV544/bwv544.ly",
+  "score": 1,
+  "key": "B",
+  "mode": "minor",
+  "voices": [
+   [
+    "rightFuga/v1"
+   ],
+   [
+    "rightFuga/v2"
+   ],
+   [
+    "leftFuga/v3",
+    "leftFuga/v4",
+    "leftFuga/v5",
+    "leftFuga/v6"
+   ],
+   [
+    "pedal"
+   ]
+  ]
+ },
+ {
+  "id": "531",
+  "file": "data/sources/organ-fugues/pdmx/BWV531-5244939.mxl",
+  "fromBar": 41,
+  "key": "C",
+  "mode": "major",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2",
+    "0:3",
+    "0:4"
+   ],
+   [
+    "0:5",
+    "0:6"
+   ],
+   [
+    "0:9"
+   ]
+  ]
+ },
+ {
+  "id": "532",
+  "file": "data/sources/organ-fugues/pdmx/BWV532-2064621.mxl",
+  "fromBar": 108,
+  "key": "D",
+  "mode": "major",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2",
+    "0:3"
+   ],
+   [
+    "0:5"
+   ],
+   [
+    "0:6",
+    "0:7"
+   ]
+  ]
+ },
+ {
+  "id": "537",
+  "file": "data/sources/organ-fugues/pdmx/BWV537-2699226.mxl",
+  "fromBar": 49,
+  "key": "C",
+  "mode": "minor",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2",
+    "0:3"
+   ],
+   [
+    "0:5",
+    "0:6"
+   ],
+   [
+    "0:9"
+   ]
+  ],
+  "shift": {
+   "0:9": 12
+  }
+ },
+ {
+  "id": "540",
+  "file": "data/sources/organ-fugues/pdmx/BWV540-5170793.mxl",
+  "fromBar": 439,
+  "key": "F",
+  "mode": "major",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2",
+    "0:3"
+   ],
+   [
+    "0:5",
+    "0:6"
+   ],
+   [
+    "0:9"
+   ]
+  ],
+  "shift": {
+   "0:9": 12
+  }
+ },
+ {
+  "id": "541",
+  "file": "data/sources/organ-fugues/pdmx/BWV541-5081093.mxl",
+  "fromBar": 83,
+  "key": "G",
+  "mode": "major",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2",
+    "0:3"
+   ],
+   [
+    "0:5",
+    "0:6"
+   ],
+   [
+    "0:9"
+   ]
+  ]
+ },
+ {
+  "id": "542-pdmx",
+  "file": "data/sources/organ-fugues/pdmx/BWV542-3901996.mxl",
+  "key": "G",
+  "mode": "minor",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2",
+    "0:3",
+    "0:4"
+   ],
+   [
+    "0:5",
+    "0:6"
+   ],
+   [
+    "1:1"
+   ]
+  ],
+  "shift": {
+   "1:1": 12
+  }
+ },
+ {
+  "id": "543",
+  "file": "data/sources/organ-fugues/pdmx/BWV543-5081090.mxl",
+  "fromBar": 54,
+  "key": "A",
+  "mode": "minor",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2",
+    "0:3",
+    "0:4"
+   ],
+   [
+    "0:5",
+    "0:6"
+   ],
+   [
+    "0:9"
+   ]
+  ],
+  "shift": {
+   "0:9": 12
+  }
+ },
+ {
+  "id": "543-prelude",
+  "file": "data/sources/organ-fugues/pdmx/BWV543-5081090.mxl",
+  "toBar": 53,
+  "key": "A",
+  "mode": "minor",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2",
+    "0:3",
+    "0:4"
+   ],
+   [
+    "0:5",
+    "0:6"
+   ],
+   [
+    "0:9"
+   ]
+  ],
+  "shift": {
+   "0:9": 12
+  },
+  "kind": "prelude"
+ },
+ {
+  "id": "549",
+  "file": "data/sources/organ-fugues/pdmx/BWV549-5205642.mxl",
+  "key": "C",
+  "mode": "minor",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2",
+    "0:3"
+   ],
+   [
+    "0:5",
+    "1:5"
+   ],
+   [
+    "0:6",
+    "1:6"
+   ],
+   [
+    "0:9"
+   ]
+  ],
+  "fromBar": 30
+ },
+ {
+  "id": "578",
+  "file": "data/sources/organ-fugues/pdmx/BWV578-4197871.mxl",
+  "key": "G",
+  "mode": "minor",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2"
+   ],
+   [
+    "0:5"
+   ],
+   [
+    "0:9"
+   ]
+  ]
+ },
+ {
+  "id": "578b",
+  "file": "data/sources/organ-fugues/pdmx/BWV578-633296.mxl",
+  "key": "G",
+  "mode": "minor",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2"
+   ],
+   [
+    "0:5"
+   ],
+   [
+    "0:6"
+   ]
+  ]
+ },
+ {
+  "id": "578c",
+  "file": "data/sources/organ-fugues/pdmx/BWV578-2604101.mxl",
+  "key": "G",
+  "mode": "minor",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2"
+   ],
+   [
+    "0:5",
+    "0:6"
+   ],
+   [
+    "0:9"
+   ]
+  ]
+ },
+ {
+  "id": "578d",
+  "file": "data/sources/organ-fugues/pdmx/BWV578-4793595.mxl",
+  "key": "G",
+  "mode": "minor",
+  "voices": [
+   [
+    "0:1"
+   ],
+   [
+    "0:2"
+   ],
+   [
+    "0:5",
+    "0:6"
+   ],
+   [
+    "0:9"
+   ]
+  ]
+ }
+]

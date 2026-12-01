@@ -1,4 +1,4 @@
-# The instrument research project (opened 1 December 2026, D1151)
+# The instrument research project (opened 1 December 2026, D1165)
 
 The owner (1 Dec 2026), after the instrument listening session (https://claude.ai/artifact/KvWUeW39abytuQvo93rxRo; its
 renderer and page are in tools/touch/listening-session/): "this massive instrument research project, aiming at improving all
