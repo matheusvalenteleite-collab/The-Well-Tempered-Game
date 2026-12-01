@@ -125,6 +125,9 @@ nothing in shared game code while the organ and audit sessions are working in it
 **Settled (D1147, D1148):** tempo changes Bach requires are on for every player (D1147); the open questions chosen at the
 owner's "choose the best" (D1148: sources, signs read against the print, bass lines, rhythm, da capos, one picture per suite,
 a KEYBOARD SUITES area). Organ: BWV 582's Adagio (bar 291) can now have its map.
+**Preliminary work done:** the sources pass (KEYBOARD-SUITES-SOURCES-PASS.md: 17 suites cut into 129 movements, sign lists,
+manifests); lily.py's octave bug fixed; the print read for Partita 2's first three movements (KEYBOARD-SUITES-PRINT-READING.md).
+**Now:** the print read where it matters (D1151), suite by suite, with tools/suites/print_signs.py.
 **NEXT AFTER THE ORGAN WORKS (owner, 30 November 2026):** "when [the organ works are] finished, I'd like you to start the same type of
 research, plan, design, implementation etc. workflow for the remaining keyboard suites in partitas, english suites, french suites."
 Scope: the six Partitas (BWV 825-830), six English Suites (BWV 806-811), the other five French Suites (BWV 812-815, 817); French
