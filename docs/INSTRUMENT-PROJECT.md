@@ -152,12 +152,12 @@ a switch that is off by default. Workers report findings and clips, never progre
 | CLASSIC CHIP: one synth, a setting per voice | 4 | study |
 | SUPER 16-BIT: the harpsichord too loud; I/19's first voice shy | 3/4 | measure, then study |
 | few-voice / many-voice / all-round instruments (every sound's 2-4-voice layouts audited) | 3/4 | audit (cross-cutting) |
-| SID 64: rebuild around the chip's idioms or retire | 4 | my view given; the owner decides |
+| SID 64: rebuild around the chip's idioms or retire | 4 | waits until after the CHORINHO, PSYCH and fault rounds (the owner) |
 | SWITCHED-ON I/7 prelude: articulation study; into the main game | 1 | priority piece |
 | trills and ornaments on every instrument (I/7 fugue; D1164) | 1 | study (cross-cutting) |
 | BERLIN SCHOOL: top voice; a DUB instrument? | 4 | the owner decides |
 | TOMITA: echo by gameplay; balance; the bass | 3/4 | study |
-| VOCAL SYNTH and SOLO VOICES (II/10 on SOLO VOICES) | 4 | study (big) |
+| VOCAL SYNTH and SOLO VOICES (II/10 on SOLO VOICES) | 4 | study (big); waits until after the CHORINHO, PSYCH and fault rounds (the owner) |
 | every other instrument | | the owner's input awaited |
 
 ## Where things stand (1 Dec 2026)
