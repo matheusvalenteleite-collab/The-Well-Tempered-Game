@@ -36,11 +36,14 @@ export const FUZZ = { inDb: 34, drive: 3, tone: 3200, level: 0.06, outDb: 4.2 };
 /** How fast the fuzz follows a push (s, a time constant) and how much push brings it all (the push's own 0..1, HANDS.span half the bar). */
 export const FUZZ_STEP = { tau: 0.05, full: 0.6 };
 /**
- * The wah (a Cry Baby's resonant peak): HEEL to TOE Hz (log), a peak of PEAK dB at Q with the top rolled at 3 × the peak; levelled by
- * TRIM dB at full depth. The depth follows the shake (0..1) within TAU s; the pedal the thumb's swing about its average (SWING bar
- * widths either way the whole travel), within PEDAL_TAU s.
+ * The wah, bold (D1240, the owner on D1199's page: "wah wah too discreet. shaking horizontally is the hardest mechanic to do ... so
+ * it's gotta have a more noticeable effect"): after the pedals, a Cry Baby's resonant band (a bandpass of Q, swept HEEL to TOE Hz, log) taking over
+ * from the dry guitar as the shake grows (equal power), made up by MAKEUP dB (measured: level with the dry note on the phone
+ * model). The depth is the shake's energy × GAIN (a modest shake is the whole pedal), within TAU s; the pedal follows the thumb's
+ * swing about its average (SWING bar widths either way the whole travel), within PEDAL_TAU s. While it talks the echo's return is
+ * ducked by DUCK × the depth (its repeats, of earlier places of the pedal, smeared the sweep: measured).
  */
-export const WAH = { heel: 420, toe: 2200, peakDb: 14, q: 3.2, trimDb: -2, tau: 0.08, pedalTau: 0.018, swing: 0.05, avgTau: 0.2 };
+export const WAH = { heel: 320, toe: 2400, q: 5, makeupDb: 12, duck: 0.7, gain: 2.5, tau: 0.04, pedalTau: 0.012, swing: 0.03, avgTau: 0.25 };
 /**
  * The echo (TOMITA's throw for a guitar): LEFT and RIGHT × the beat, the repeats between HP and LP, the tape's wow, regenerating at
  * FB from the pick on (the attack's repeats circulating on the tape, unheard); what the hold opens is the return: silent until
@@ -89,6 +92,6 @@ export class FxHand {
     this.avg += (clamp01(x) - this.avg) * k;
     this.fuzzMax = Math.max(this.fuzzMax, fuzzOf(push));
     const pos = clamp01(0.5 + (clamp01(x) - this.avg) / (2 * WAH.swing));
-    return { fuzz: this.fuzzMax, wah: clamp01(shake), pos };
+    return { fuzz: this.fuzzMax, wah: clamp01(shake * WAH.gain), pos };
   }
 }

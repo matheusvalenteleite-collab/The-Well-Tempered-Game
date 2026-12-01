@@ -15,6 +15,13 @@ historically informed performance; the sung parts clearly singers, the instrumen
 SOLO VOICES study raised from tier 4 (it had waited for the CHORINHO, PSYCH and fault rounds) to priority 1. A plan first, then a
 listening page (today's sound against candidates, on Mass movements) before any build.
 
+## A modern articulation for PIANO and STRING CONSORT (the owner, 1 December 2026; not started)
+
+The owner: today's style, an improved version still to be worked out, not the period rules (D1187's period reading is withheld
+from both: D1188, `readings.ts` NOT_PERIOD, which also withholds it from ORCHESTRA & ORGAN, FLUTE & HARP, BACH BRASS and the
+WIND QUINTET trial). "Piano is a modern instrument and sounds better with today's style … but will not be identical to the
+period rules"; STRING CONSORT "to my ears is more like a modern string quartet". A listening page before any build.
+
 ## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
 
 The owner: "the piano in jazz quartet's special mechanics might involve blues-y and jazz-y things, like blues notes, licks."
@@ -59,6 +66,9 @@ fugues' route (D1169: the subject alike at every entry, the beat; E, S, M):
    Confiteor), with sources; what the 1733 parts (Dresden) and the autograph mark.
 2. A reading per movement (where the voices sing: by the words; where the instruments play: the slurs and dots of the parts).
 3. Prototypes on a listening page (A today, B researched), on the sounds now fitted (D1192), the owner choosing.
+Done: the research (docs/research/MASS-B-MINOR-ARTICULATION.md); the owner's rulings (1 Dec: *p*/*f* as modest terraced levels;
+the Domine Deus in even notes). **Kyrie I's prototype rendered (D1189: the print's 618 slurs and six *p*/*f*, the words' melismas,
+SM; clips A-D), waiting for the owner's ear**; next, by his pick, Et in terra pax (the study's order).
 Related, open: the voices' colours too alike (below), the many-voice drawing (below).
 
 ## Mass in B minor: two voices drawn in the same or nearly the same colour (owner, 1 December 2026)
@@ -236,7 +246,13 @@ how many suites, picture-worlds, rights (Partita 1 metadata oddity; CC BY-SA fil
 The owner approved the glissando timed by the thumb after the listening page (D1072); `MECH.slideGlide` "speed" is the default
 on STRING CONSORT, BAROQUE BAND and ORCHESTRA & ORGAN. Left open: whether the lute's long-leap glissando (D426) should follow.
 
-## PSYCH guitar: plain at the tap, effects by gesture (owner, 28 November 2026; PROTOTYPE BUILT 1 Dec, D1199: behind PSYCH_FX.on, waiting for the owner's ear: https://claude.ai/artifact/LGkwWeeV5GhQVmVA29Kt7m; on approval, a developer switch and play.html's default as D1190)
+## Gestures: standing principles (owner, 1 Dec 2026, D1240)
+- **The shake gives the most noticeable effect of the three gestures on every instrument** (it is the hardest to do). Audit of the
+  released shakes (SWITCHED-ON, GAME BOY, TOMITA) against it: in progress, a listening page before any change ships.
+- **"Hold grows an echo" is a reusable idea** (PSYCH's guitar, D1199): to propose for other instruments the owner finds lacking,
+  with the instrument research session where a sound itself changes; a listening page before shipping.
+
+## PSYCH guitar: plain at the tap, effects by gesture (owner, 28 November 2026; RELEASED, WTC 3.64, D1199-D1242: the owner approved all but the wah, "too discreet"; the wah made bold, D1240)
 
 The owner: "the psych guitar seems too much at its basic sound. Things like delay and big effects ought to be such that you can
 add them by doing horizontal and vertical things, but not immediately on by simply tapping". Today the fuzz is baked into the

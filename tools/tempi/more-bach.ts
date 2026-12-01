@@ -117,6 +117,9 @@ const REFERENCE: Record<string, number> = {
   // dotted crotchets) ♩. = 40; 685 ♩ = 60; 687 (Wolfram's 2/4: the hymn in minims) ♩ = 60; the fugue 689 ♩ = 66 (about four minutes).
   "bwv672": 72, "bwv673": 75 /* ♩. = 50 */, "bwv674": 90 /* ♩. = 60 */, "bwv675": 72, "bwv679": 108 /* ♩. = 72 */, "bwv681": 66, "bwv683": 60 /* ♩. = 40 */,
   "bwv685": 60, "bwv687": 60, "bwv689": 66,
+  // D1202: the large cantus settings (editorial; no tempo words in the print): the stile antico Kyrie and Christe (669, 670, 4/2) at 𝅗𝅥 = 52 and the
+  // pleno Kyrie 671 at 𝅗𝅥 = 52 (about 3, 4½ and 4½ minutes); 678 (6/4) ♩ = 72 (about 5 minutes); 680 ♩ = 72 (about 3 minutes); 682 ♩ = 46, slow (about 6 minutes).
+  "bwv669": 104, "bwv670": 104, "bwv671": 104, "bwv678": 72, "bwv680": 72, "bwv682": 46,
   "bwv609": 60, "bwv610": 40, "bwv611": 60, "bwv612": 100,
   // D1154: the Orgelbüchlein, Advent, New Year and Candlemas (editorial, quarter notes a minute, the research's durations over the bars played: docs/research/ORGELBUECHLEIN.md §3).
   // 599 and 614 sit at the game's floor of 40 (614's estimate, 2:00 for 13 bars, would be ♩ 24: the floor holds); 600 𝅗𝅥 = 50, 615 𝅗𝅥 = 75, 617 𝅗𝅥. = 37 (the note-rate cap lowers the busy ones).
@@ -164,7 +167,7 @@ const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2
  */
 // D1201: and the organ works the busiest rule had slowed (the owner, 1 Dec 2026: "proceed with the organ works"; the rule above): the
 // Orgelbüchlein's 607, 612, 616, 617, the Schübler 650, Clavier-Übung III's 675 and 676.
-const NEVER_SLOWED = new Set(["bwv543-2", "bwv607", "bwv612", "bwv616", "bwv617", "bwv650", "bwv675", "bwv676"]);
+const NEVER_SLOWED = new Set(["bwv543-2", "bwv607", "bwv612", "bwv616", "bwv617", "bwv650", "bwv675", "bwv676", "bwv669", "bwv670", "bwv671", "bwv678", "bwv680", "bwv682"]);
 /** The chorales: the chorale mode's ♩ = 60; a chorale in 3/2 at 𝅗𝅥 = 40. */
 const choraleRef = (p: Piece) => (p.meter === "3/2" ? 80 : 60);
 

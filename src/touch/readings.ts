@@ -166,9 +166,29 @@ export const WHOLE_FALLBACK = "print";
  * `slurs` empty: no first entry); the whole reading is played and asked note by note as any other.
  */
 export const WHOLE_PERIOD = "period";
-export const wholeReadingOf = (id: string): Reading | null => {
+/**
+ * D1188 (the owner, 1 Dec 2026: "period rules should not apply to piano, piano is a modern instrument and sounds better with
+ * today's style … i also say no to string consort, which to my ears is more like a modern string quartet"): the sounds that
+ * do NOT play by a PERIOD RULES reading: the modern concert instruments, played in today's style (their own articulation, an
+ * improved one still to be worked out: BACKLOG). On them a piece whose only whole reading is PERIOD RULES plays as before
+ * D1187 (no reading: no marks drawn or asked, the band's own tables). Every other sound takes it: the period's keyboards
+ * (harpsichord, organ) and bands built on period instruments, the popular bands (as CHORINHO, approved on it), the
+ * consoles and synthesizers (articulation their only expression, as the harpsichord's). BUSONI and THE PRINT are unaffected.
+ */
+export const NOT_PERIOD: ReadonlySet<string> = new Set([
+  "pianoSampled", // PIANO: the owner
+  "stringConsort", // STRING CONSORT: the owner ("a modern string quartet")
+  "orchestraOrgan", // ORCHESTRA & ORGAN: opens with the same modern string quartet, then a modern orchestra's winds and horn
+  "fluteHarp", // FLUTE & HARP: alto flute, pedal harp, viola, cello: a modern chamber group
+  "bachBrass", // BACH BRASS: a modern brass choir (valved trumpets, horn, trombones)
+  "trialWinds", // WIND QUINTET (a trial): the modern wind quintet
+]);
+/** D1188: whether a sound plays by a PERIOD RULES reading (no sound named: yes, as D1187). */
+export const periodSound = (sound?: string | null): boolean => !sound || !NOT_PERIOD.has(sound);
+/** The whole-piece reading a piece is played by (BUSONI, else THE PRINT, else PERIOD RULES unless the sound is NOT_PERIOD's: D1188). */
+export const wholeReadingOf = (id: string, sound?: string | null): Reading | null => {
   const rs = readingsOf(id);
-  return rs.find((r) => r.id === WHOLE_DEFAULT && r.whole) ?? rs.find((r) => r.id === WHOLE_FALLBACK && r.whole) ?? rs.find((r) => r.id === WHOLE_PERIOD && r.whole) ?? null;
+  return rs.find((r) => r.id === WHOLE_DEFAULT && r.whole) ?? rs.find((r) => r.id === WHOLE_FALLBACK && r.whole) ?? (periodSound(sound) ? rs.find((r) => r.id === WHOLE_PERIOD && r.whole) : undefined) ?? null;
 };
 /**
  * D393 (WTC 1.90; the owner: "leave only Busoni's reading in the game for now. It's the default, and can be
@@ -197,8 +217,10 @@ export function setBusoniOn(on: boolean) {
  * reading; the switch off): the player's own articulation, the plain band, no marks in the box. The piano's own features (D385–D389)
  * stay the piano's; the others take what they already support (articulation, slurs, the box, the ending).
  * D1187: THE PRINT's and PERIOD RULES' readings follow the same switch (off: no reading on any piece).
+ * D1188: on the sounds in NOT_PERIOD (PIANO, STRING CONSORT, …) a PERIOD RULES reading is withheld (the sound passed by every
+ * caller that plays: the play page, the Sound Lab, the render harness).
  */
-export const playReading = (id: string): Reading | null => (busoniOn() ? wholeReadingOf(id) : null);
+export const playReading = (id: string, sound?: string | null): Reading | null => (busoniOn() ? wholeReadingOf(id, sound) : null);
 /** The level a reading asks for at a bar (the last named at or before it; cresc and dim pass). */
 export function planLevel(r: Reading, bar: number): Level | null {
   let lv: Level | null = null;
