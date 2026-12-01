@@ -48,7 +48,7 @@ export function pieceWord(f: Pick<TouchFugue, "id" | "kind" | "collection" | "sh
       // preludes CHORAL (Bach's title page: "verschiedene Vorspiele über die Catechismus- und andere Gesaenge").
       return f.short === "PRELUDE" ? "PRAELUDIUM" : f.id === "bwv552-2" ? "FUGA" : "CHORAL";
     case "ofugue":
-      // D1151: the organ fugues.
+      // D1155: the organ fugues.
       return "FUGA";
     case "little":
       // D1101: LITTLE PRELUDES.

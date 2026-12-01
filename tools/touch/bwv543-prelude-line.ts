@@ -1,5 +1,5 @@
 /**
- * D1151: BWV 543's prelude as ONE playable line (a prototype, not in the game): the running notes joined from the hands' and the
+ * D1155: BWV 543's prelude as ONE playable line (a prototype, not in the game): the running notes joined from the hands' and the
  * pedal's layers, the rest the band's. Every note of the score sounds; none is added or moved. The rule, onset by onset: when the line
  * is free (its last note ended), it takes the shortest note starting there (a tie: the hand or foot it was in; then the highest), the
  * other notes the band's; it does not take a note that would hold over shorter notes starting under it (it waits for them). Writes public/dev/bwv543-prelude/line.json (the notes, each with its source: 0-1 right hand, 2 left hand,

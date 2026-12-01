@@ -549,6 +549,203 @@
     "Eb4",
     "G4"
    ]
+  },
+  {
+   "movement": "Allemande",
+   "bar": 26,
+   "staff": "R",
+   "pos_read": "3.5",
+   "pitch_read": "D5",
+   "sign": "none",
+   "sure": true,
+   "note": "the print has a plain eighth D5 (after the eighth G4); verits99 writes D5 C5 D5 (a mordent) out: not in the print",
+   "status": "on verits99's note",
+   "pitch": "D5",
+   "in_bar_quarters": 3.5,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Courante",
+   "bar": 2,
+   "staff": "L",
+   "pos_read": "4",
+   "pitch_read": "Ab4",
+   "sign": "none",
+   "sure": true,
+   "note": "the inner voice's dotted quarter Ab4 (printed on the upper staff) has no sign; verits99 writes Ab4 G4 Ab4 (a mordent) out",
+   "status": "on verits99's note",
+   "pitch": "Ab4",
+   "in_bar_quarters": 4.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "2:5",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 4,
+   "staff": "R",
+   "pos_read": "1",
+   "pitch_read": "B4",
+   "sign": "prall",
+   "sure": true,
+   "note": "quarter B natural 4 (verits99 writes a C5/B4 trill out)",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "B4",
+   "in_bar_quarters": 1.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 24,
+   "staff": "R",
+   "pos_read": "1",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "fermatas over and under the final double bar, after the last chord",
+   "status": "on verits99's chord",
+   "pitches": [
+    "Eb4",
+    "G4",
+    "C5"
+   ]
+  },
+  {
+   "movement": "Rondeaux",
+   "bar": 1,
+   "staff": "R",
+   "pos_read": "1",
+   "pitch_read": "D5",
+   "sign": "prall",
+   "sure": true,
+   "note": "eighth D5 (verits99 writes it out)",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "D5",
+   "in_bar_quarters": 1.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Rondeaux",
+   "bar": 33,
+   "staff": "R",
+   "pos_read": "1",
+   "pitch_read": "D5",
+   "sign": "none",
+   "sure": true,
+   "note": "the refrain's D5 is plain here; verits99 writes Eb5 D5 C5 D5 out: not in the print",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "D5",
+   "in_bar_quarters": 1.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Rondeaux",
+   "bar": 83,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "Eb5",
+   "sign": "none",
+   "sure": true,
+   "note": "verits99 has a small note Eb5 before the D5/C5 chord; the print has none here (its small note is in bar 85)",
+   "status": "pitch not in verits99's bar",
+   "verits99_at_pos": [
+    "D5",
+    "C5",
+    "Bb2"
+   ]
+  },
+  {
+   "movement": "Rondeaux",
+   "bar": 85,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "D5",
+   "sign": "small-note",
+   "sure": true,
+   "note": "a small note D5 (three flags) before the C5/Bb4 chord: the print's appoggiatura; verits99 lacks it",
+   "status": "pitch not in verits99's bar",
+   "verits99_at_pos": [
+    "C5",
+    "Bb4",
+    "A2"
+   ]
+  },
+  {
+   "movement": "Rondeaux",
+   "bar": 88,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "F#4",
+   "sign": "none",
+   "sure": true,
+   "note": "plain dotted eighth F#4 in the print; verits99 writes a trill out (G4 F#4 E4 F#4 G4 F#4): not in the print",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "F#4",
+   "in_bar_quarters": 0.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Rondeaux",
+   "bar": 112,
+   "staff": "L",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "fermatas over and under the final double bar",
+   "status": "on verits99's chord",
+   "pitches": [
+    "Eb3",
+    "G3",
+    "C4",
+    "C2"
+   ]
+  },
+  {
+   "movement": "Capriccio",
+   "bar": 47,
+   "staff": "L",
+   "pos_read": "1",
+   "pitch_read": "Ab2",
+   "sign": "mordent",
+   "sure": true,
+   "note": "quarter Ab2; the stroke continues the stem's line above the staff, read as a mordent (verits99 writes Ab2 G2 Ab2 out; markpearse also a mordent)",
+   "status": "on verits99's note",
+   "pitch": "Ab2",
+   "in_bar_quarters": 1.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "2:5",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Capriccio",
+   "bar": 96,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "fermatas over and under the final double bar",
+   "status": "on verits99's chord",
+   "pitches": [
+    "Eb4",
+    "G4",
+    "C5"
+   ]
   }
  ]
 }
