@@ -58,11 +58,10 @@ The owner: "in many pieces of the Mass in B minor there are repeated colours for
 For the Mass in B minor above all, and every piece with many voices.
 1. **Subjects never hidden.** Where lines cross or interlock, a voice carrying the subject is drawn in front of every other
    band voice; only the player's own voice may cover it. Visual only, no sound change.
-2. **The player's voice a little more distinct** (any seat the player picks), so it reads clearly against the others without
-   standing over the music. Analysis first: D508 already sets the player's level to the band's own and +2 dB in its
-   entries, and the standing rule allows only a subtle loudness effect on the player's voice, so the likely means are
-   timbral (a touch of brightness, placement, attack) rather than level. A switch, on/off, before play and in the pause
-   menu. A sound change: a listening page with A/B clips before it ships.
+2. **DONE (D1223-D1224, 1 Dec 2026, on dev, not deployed): CLEAR VOICE.** The player's line a little more distinct by its
+   colour, its loudness held (presence +5 dB at 2.8 kHz, the bottom -4 dB under 300 Hz but never on the lowest line, a
+   little nearer the middle, each path's makeup); the switch in the selection's right column, MORE BACH's pop-up and the
+   pause, on by default from five lines. Listening page public/dev/player-distinct/ (OFF, A, B, C) for the owner's ear.
 3. **How long until the player's voice returns: the filling gauge (D1171, chosen).** During a rest of 5 seconds or more,
    a thin ring in the player's colour, where the next note will arrive, fills with the music's clock and is full exactly
    at the entry; no numbers, words or blinking. A prototype to show before the build.

@@ -63,6 +63,11 @@
 .tb-pause-box { gap: 14px; padding: 22px 26px; width: min(300px, 100%); }
 .tb-pause-title { margin: 0; font-family: var(--tg-pixel); font-size: 16px; font-weight: 400; color: var(--tg-shine); text-shadow: 2px 2px 0 #b8322a; }
 .tb-pause-quit { min-height: 40px; padding: 8px 14px; font-family: var(--tg-pixel); font-size: 9px; color: var(--tg-fg); background: none; border: 2px solid var(--tg-muted); cursor: pointer; }
+/* D1223: CLEAR VOICE in the pause, QUIT's dress; on, DRUMS' green. */
+.tb-pause-clear { min-height: 40px; padding: 8px 14px; font-family: var(--tg-pixel); font-size: 8px; color: var(--tg-fg); background: none; border: 2px solid var(--tg-muted); cursor: pointer; }
+.tb-pause-clear b { font-weight: 400; color: #8c88aa; }
+.tb-pause-clear.on { border-color: #5fdc6a; }
+.tb-pause-clear.on b { color: #5fdc6a; }
 /* D494: the Bluetooth warning on PLAY (BtWarn.tsx): over everything, sized for a sideways phone. */
 .tb-bt-warn-veil { z-index: 70; }
 .tb-bt-warn-box { gap: 12px; width: min(460px, 100%); padding: 18px 20px; }
