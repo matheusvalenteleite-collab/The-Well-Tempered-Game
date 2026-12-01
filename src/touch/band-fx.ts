@@ -875,6 +875,8 @@ export const BAND_CHAINS = {
       // not a second guitar: its repeats KRAUT_ECHO's (mix and feedback down, the repeats darker and thinner than the line).
       // D931: the fuzz's place in the band kept as the bus's 1176 eased (KRAUT2_FUZZ_DB).
       guitar: [{ kind: "gain", db: KRAUT2_FUZZ_IN_DB }, { kind: "fuzz", drive: KRAUT2_FUZZ_DRIVE, tone: 2600, level: 0.06 }, { kind: "gain", db: KRAUT2_FUZZ_DB }, { kind: "place", pan: 0.4 }, { kind: "echo", time: 0.36, beats: 0.75, ...KRAUT_ECHO, pan: -0.6, wow: { rate: 0.55, depth: 0.0011 } }],
+      // D1199: the player's fuzz guitar with its own pedalboard (psych-fx.ts, PSYCH_FX.on): the fuzz, the wah, the echo per note; the place here.
+      guitarFx: [{ kind: "place", pan: 0.4 }],
       // D575: the Minimoog-style lead (sound.ts k2Synth): a little presence, the tape, a little left (the organ's seat).
       synth: [{ kind: "eq", bands: [{ type: "peaking", hz: 1800, db: 1.5, q: 1 }, { type: "lowpass", hz: 7500, q: 0.6 }] }, { kind: "tape", drive: 1.3, rolloff: 9000 }, { kind: "place", pan: -0.3 }],
       clean: [{ kind: "phaser", rate: 0.6, hz: 1100, sweep: 1800, mix: 0.5 }, { kind: "gain", db: KRAUT2_CLEAN_DB }, { kind: "place", pan: 0.55 }],
