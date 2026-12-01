@@ -43,22 +43,32 @@ export const LATIN_KIT: { level: number; phone: number; hp: number; send: number
     agogoHi: [0.3, 0.22],
     agogoLo: [0.32, 0.22],
     ganza: [0.35, -0.24],
-    // PROTOTYPE (MECH.choroPerc): the real pandeiro in the middle, a little forward of D522's; the cuica right of it (as the
-    // agogo); bossaKick's level is BOSSA_DRUMS' (Chip.bossaHit), this its share.
-    pdBass: [0.42, 0.04],
-    pdTip: [1.9, 0.04],
-    pdHeel: [2.6, 0.04],
-    pdSlap: [2.1, 0.04],
-    cuicaLo: [0.45, 0.18],
-    cuicaHi: [0.36, 0.18],
-    bossaKick: [1, 0.06],
+    // PROTOTYPE (MECH.choroPerc): the real pandeiro in the middle, a little forward of D522's (D1170: levels with its jingles).
+    pdBass: [0.45, 0.04],
+    pdTip: [2.75, 0.04],
+    pdHeel: [1.7, 0.04],
+    pdSlap: [1.9, 0.04],
   },
 };
-/** PROTOTYPE (MECH.choroPerc): the new pandeiro's and the cuica's own cut (Hz; else LATIN_KIT.hp): the fingertips, the heel and
- * the slap kept out of the seven-string's octave (their crack and jingles are the pandeiro's presence), the cuica's rumble out. */
-export const LATIN_HP: Readonly<Partial<Record<LatinPiece, number>>> = { pdTip: 250, pdHeel: 220, pdSlap: 220, cuicaLo: 220, cuicaHi: 400 };
-/** PROTOTYPE: the new pandeiro's top (Hz): its jingles as the regional's broadcast band hears them (D548), not a hiss over it. */
-export const LATIN_LP: Readonly<Partial<Record<LatinPiece, number>>> = { pdTip: 4500, pdHeel: 4500, pdSlap: 5000, pdBass: 4000 };
+/** PROTOTYPE (MECH.choroPerc): the new pandeiro's own cut (Hz; else LATIN_KIT.hp): the fingertips, the heel and the slap kept
+ * out of the seven-string's octave; D1170: the heel's thud (the "tom" in it) out too. */
+export const LATIN_HP: Readonly<Partial<Record<LatinPiece, number>>> = { pdTip: 250, pdHeel: 300, pdSlap: 220 };
+/** PROTOTYPE: the new pandeiro's top (Hz). D1168 had 4-5 kHz (the regional's broadcast colour, D548), which took away its
+ * jingles (5-12 kHz: 31-70 % of a fingertip's energy, 4-6 % left) and left a frame drum: a tom and a kick (the owner: "a drum
+ * kit"). D1170: the jingles kept, only the air over them eased. */
+export const LATIN_LP: Readonly<Partial<Record<LatinPiece, number>>> = { pdTip: 11000, pdHeel: 11000, pdSlap: 11000, pdBass: 11000 };
+/** D1170: a piece with a LATIN_LP joins past the master's soften (chip.ts: its 6.5 kHz lowpass, Q 0.5, is 6 dB down at 6.5 kHz
+ * and 12 at 10: the jingles' band); its own top above stands for it. */
+export const PD_AROUND_SOFTEN = true;
+/** D1170: the new pandeiro's shelf where its band is slimmed (chip.ts latinHit): its jingles' octave given back. */
+export const PD_SLIM_SHELF = { hz: 7000, db: 6 } as const;
+/** PROTOTYPE (D1170, MECH.choroPerc "pandeiro2"): the second recording's levels and seats (else LATIN_KIT.pieces). */
+export const PD2_LEVELS: Readonly<Partial<Record<LatinPiece, readonly [level: number, pan: number]>>> = {
+  pdBass: [0.32, 0.04],
+  pdTip: [1.46, 0.04],
+  pdHeel: [2.0, 0.04],
+  pdSlap: [1.6, 0.04],
+};
 /** D520/D522: the band a groove's percussion is. */
 export const LATIN_GROOVE: Readonly<Record<string, LatinBand>> = { salsaBand: "salsa", choroBand: "chorinho" };
 /**

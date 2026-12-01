@@ -31,9 +31,8 @@ export type LatinBand = "salsa" | "chorinho";
 export type LatinPiece =
   | "conga" | "slap" | "tumba" | "bongoHi" | "bongoMute" | "bongoLo" | "bell" | "bellLow" | "timbalBell" | "clave" | "hembra" | "macho" | "rimshot" | "cascara"
   | "pandJingle" | "pandHit" | "pandBass" | "pandSlap" | "surdo" | "tamborim" | "agogoHi" | "agogoLo" | "ganza"
-  // PROTOTYPE (MECH.choroPerc, off by default): a real pandeiro's strokes (MeanRaccoon's, CC0), the cuica (reinsamba's, CC BY
-  // 4.0), BOSSA NOVA's bass drum (bossaKit's, D521) as the surdo.
-  | "pdBass" | "pdTip" | "pdHeel" | "pdSlap" | "cuicaLo" | "cuicaHi" | "bossaKick";
+  // PROTOTYPE (MECH.choroPerc, off by default): a real pandeiro's strokes (D1168, D1170: MeanRaccoon's or biancamartini's, CC0).
+  | "pdBass" | "pdTip" | "pdHeel" | "pdSlap";
 
 /** The presets that play these drums, and which band's. */
 export const LATIN_SOUNDS: Readonly<Record<string, LatinBand>> = { salsa: "salsa", chorinho: "chorinho" };
@@ -69,8 +68,6 @@ export interface LatinPlan {
   form?: Form;
   /** D607: spans (ticks) where the percussion holds its breath with the band (LATIN_HUSH). */
   rests?: readonly [from: number, to: number][];
-  /** PROTOTYPE: each subject's or answer's head (its first CUICA_HEAD_PULSES), the pitch class of its key's fifth (the cuica's). */
-  heads?: readonly [on: number, end: number, pc: number][];
 }
 
 /** A fill's beats when a moment does not say; the final's; the generic rule's spacing (beats). */
@@ -210,11 +207,7 @@ export function latinPlan(f: TouchFugue, beat: number, per: number): LatinPlan {
     return { kind: m.kind, from: Math.max(0, at - beats * beat), at, why: m.why };
   });
   const rests = (LATIN_HUSH[f.id] ?? []).map((h) => [barOn(f, h.bar) + h.beat * beat, barOn(f, h.bar) + (h.beat + h.beats) * beat] as [number, number]);
-  const heads = entrySpans(f)
-    .filter((s) => s.form !== "counter")
-    .map((s) => [s.on, Math.min(s.end, s.on + CUICA_HEAD_PULSES * pulse), (keyPc(s.key ?? f.key) + 7) % 12] as [number, number, number])
-    .sort((a, b) => a[0] - b[0]);
-  const plan: LatinPlan = { id: f.id, pulse, cycle, ternary, bar1: barOn(f, 1), entries: entriesOf(f), fills, end: f.length, form: formOf(f), rests, heads };
+  const plan: LatinPlan = { id: f.id, pulse, cycle, ternary, bar1: barOn(f, 1), entries: entriesOf(f), fills, end: f.length, form: formOf(f), rests };
   plans.set(key, plan);
   return plan;
 }
@@ -229,8 +222,6 @@ export interface LatinHit {
   role?: "roll" | "fill";
   dur?: number;
   grace?: boolean;
-  /** PROTOTYPE: the cuica's stroke retuned to this pitch class (its recording moved to the nearest such pitch). */
-  pc?: number;
 }
 /** The louder recording from this velocity. */
 export const LOUD_FROM = 0.6;
@@ -436,10 +427,10 @@ function landing(band: LatinBand, kind: LatinKind, g: number): LatinHit[] {
 export const LATIN_JITTER_S = 0.005;
 export function latinBeat(band: LatinBand, plan: LatinPlan, tick: number, beat: number, dynDb = 0, beatS = 0.6, opts: ChoroOpts = CHORO_TODAY): LatinHit[] {
   const out = latinBeatRaw(band, plan, tick, beat, dynDb, beatS, band === "chorinho" ? opts : CHORO_TODAY);
-  if (band !== "chorinho" || (!opts.pandeiro && !opts.surdo)) return out;
-  // PROTOTYPE: the fills' and landings' strokes on the new pandeiro and the bossa's bass drum.
+  if (band !== "chorinho" || !opts.pandeiro) return out;
+  // PROTOTYPE: the fills' and landings' strokes on the new pandeiro.
   return out.map((h) => {
-    const to = (opts.pandeiro ? PAND_TO_NEW[h.piece] : undefined) ?? (opts.surdo && h.piece === "surdo" ? "bossaKick" : undefined);
+    const to = PAND_TO_NEW[h.piece];
     return to ? { ...h, piece: to } : h;
   });
 }
@@ -485,23 +476,24 @@ function latinBeatRaw(band: LatinBand, plan: LatinPlan, tick: number, beat: numb
     const arc = band === "chorinho" && plan.form ? choroStage(plan.form, t) : null;
     const k = (full ? 1 : 10 ** (EPISODE_DB / 20)) * g * (arc ? arc.gain : 1);
     const rows = (band === "salsa" && LATIN_SPARSE.has(plan.id) ? SALSA_SPARSE : GROOVES[band])[plan.cycle];
-    // PROTOTYPE (MECH.choroPerc): the regional's pandeiro as played (choroPulse), the bossa's surdo, the cuica at the heads;
-    // the tamborim, the agogo and the ganza as written (their rows, by the arc).
-    if (band === "chorinho" && plan.cycle === 16 && (opts.pandeiro || opts.surdo || opts.cuica)) {
+    // PROTOTYPE (MECH.choroPerc): the regional's pandeiro as played (choroPulse); D522's surdo, the tamborim, the agogo and
+    // the ganza as written (their rows, by the arc).
+    if (band === "chorinho" && plan.cycle === 16 && opts.pandeiro) {
       const stage = arc?.stage ?? (full ? 2 : 0);
       const bar = Math.floor(Math.round((t - plan.bar1) / plan.pulse) / 8);
-      const head = opts.cuica ? plan.heads?.find(([a, z]) => t >= a && t < z) : undefined;
       // a piece with no subject (a prelude) has its pandeiro as under an entry (D522's quiet rows were all it had)
       const fullP = full || plan.entries.length === 0;
       const kP = (fullP ? 1 : 10 ** (EPISODE_DB / 20)) * g * (arc ? arc.gain : 1);
-      const hits = choroPulse(p % 8, bar, stage, fullP, opts, head ? head[2] : null, arc ? choroFull(rows, arc.stage) : rows.full, rows.quiet, p).map((h) => ({ ...h, vel: h.vel * kP }));
+      const hits = choroPulse(p % 8, bar, stage, fullP).map((h) => ({ ...h, vel: h.vel * kP }));
+      // D522's surdo as the regional's pandeiro hears it (a prelude's as under an entry)
+      for (const [piece, pulses, vel, damp] of fullP ? (arc ? choroFull(rows, arc.stage) : rows.full) : rows.quiet) if (piece === "surdo" && pulses.includes(p)) hits.push({ piece, at: 0, vel: vel * kP, ...(damp ? { damp } : {}) });
       const others: readonly Row[] = !arc ? rows[full ? "full" : "quiet"] : full ? choroFull(rows, arc.stage) : arc.stage >= 3 ? [...rows.quiet, ...rows.full.filter((r) => r[0] === "tamborim").map((r) => [r[0], r[1], r[2] * 0.7] as Row)] : rows.quiet;
       for (const [piece, pulses, vel, damp] of others) {
         if (piece.startsWith("pand") || piece === "surdo" || !pulses.includes(p)) continue;
         hits.push({ piece, at: 0, vel: vel * k, ...(damp ? { damp } : {}) });
       }
       for (const h of hits) {
-        if (land && (h.piece === "surdo" || h.piece === "bossaKick" || h.piece === "pdBass")) continue;
+        if (land && (h.piece === "surdo" || h.piece === "pdBass")) continue;
         out.push({ ...h, at: Math.max(0, at + h.at / sub) });
       }
       continue;
@@ -554,35 +546,21 @@ function choroFull(rows: { full: readonly Row[]; quiet: readonly Row[] }, stage:
 
 /**
  * PROTOTYPE (MECH.choroPerc, off by default; the owner: the pandeiro "shy and bland, almost invisible"). What the switch turns
- * on: `pandeiro` the regional's pandeiro as played (choroPulse, on MeanRaccoon's recorded strokes), `surdo` BOSSA NOVA's
- * bass-drum figure (bossa-drums.ts KICK_8THS) in place of D522's surdo, `cuica` the cuica at each entry's head only.
+ * on: `pandeiro` the regional's pandeiro as played (choroPulse) on a real pandeiro's recorded strokes (D1168; which recording:
+ * chip.ts, by the switch). D1170: the bossa's surdo and the cuica withdrawn (the owner: neither belongs to a choro regional).
  */
 export interface ChoroOpts {
   pandeiro: boolean;
-  surdo: boolean;
-  cuica: boolean;
 }
-export const CHORO_TODAY: ChoroOpts = { pandeiro: false, surdo: false, cuica: false };
-/** The switch's settings (MECH.choroPerc) as the drummers read them. */
+export const CHORO_TODAY: ChoroOpts = { pandeiro: false };
+/** The switch's settings (MECH.choroPerc) as the drummers read them: "pandeiro" MeanRaccoon's, "pandeiro2" biancamartini's. */
 export const CHORO_MODES: Readonly<Record<string, ChoroOpts>> = {
   off: CHORO_TODAY,
-  pandeiro: { pandeiro: true, surdo: false, cuica: false },
-  pandeiroCuica: { pandeiro: true, surdo: false, cuica: true },
-  pandeiroSurdo: { pandeiro: true, surdo: true, cuica: false },
-  all: { pandeiro: true, surdo: true, cuica: true },
+  pandeiro: { pandeiro: true },
+  pandeiro2: { pandeiro: true },
 };
 /** D522's stand-ins and the real pandeiro's strokes that take their place (the fills' and landings' too). */
 export const PAND_TO_NEW: Readonly<Partial<Record<LatinPiece, LatinPiece>>> = { pandBass: "pdBass", pandJingle: "pdTip", pandHit: "pdHeel", pandSlap: "pdSlap" };
-/** The cuica plays over an entry's first this many pulses (two bars of the samba's 2/4: the subject's head). */
-export const CUICA_HEAD_PULSES = 16;
-/** A key's tonic as a pitch class ("C", "c#", "Bb", "f#"). */
-export function keyPc(key: string): number {
-  const base: Record<string, number> = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
-  const k = key.trim();
-  let pc = base[k[0]?.toLowerCase() ?? "c"] ?? 0;
-  for (const ch of k.slice(1)) pc += ch === "#" ? 1 : ch === "b" ? -1 : 0;
-  return ((pc % 12) + 12) % 12;
-}
 /**
  * The pandeiro of the regional, one 2/4 bar of eight sixteenths (Barbosa 2015, UFPB, on the samba-choro's basic pattern: the
  * thumb on the first sixteenth, then the fingertips and the heel with the instrument's motion, the thumb again on the second
@@ -593,15 +571,12 @@ export function keyPc(key: string): number {
  * the middle of the second beat (the habanera, muted), the choro's three basses on the last sixteenths of a four-bar phrase,
  * the slap on the accent of 6 from the middle acts, a rulo (a quick double of the fingertips) on the second
  * sixteenth now and then. In an episode the same pandeiro, softer and plain (no slap, no added bass).
- * The surdo (opts.surdo): BOSSA NOVA's figure on the sixteenths (1, the "a" of 1, 2, the "a" of 2: KICK_8THS), in an episode
- * and in the exposition only its two beats. The cuica (opts.cuica) only over an entry's head (`cuicaPc` given): a low grunt
- * on each beat's 4th sixteenth, a high cry on the second beat, retuned to the entry's key's fifth.
  * `at` here in pulses from the pulse (latinBeat makes it beats). Never the score's notes, nor the player's.
  */
 export const PD_EARLY = [0, 0, 0.07, 0.12] as const;
 export const PD_JITTER = 0.03;
 export const PD_VARY = 0.12;
-export function choroPulse(k: number, bar: number, stage: number, full: boolean, opts: ChoroOpts, cuicaPc: number | null, fullRows: readonly Row[], quietRows: readonly Row[], p: number): LatinHit[] {
+export function choroPulse(k: number, bar: number, stage: number, full: boolean): LatinHit[] {
   const out: LatinHit[] = [];
   const seed = seedOf(bar, 1777);
   const r = (i: number) => rand(seed, i);
@@ -609,39 +584,21 @@ export function choroPulse(k: number, bar: number, stage: number, full: boolean,
   const jit = (i: number) => PD_JITTER * (r(40 + 2 * k + i) + r(41 + 2 * k + i) - 1);
   const put = (piece: LatinPiece, vel: number, i = 0, damp?: number, shift = 0) =>
     out.push({ piece, at: shift - early + jit(i), vel: Math.max(0.03, Math.min(1, vel * (1 + PD_VARY * 2 * (r(10 + 3 * k + i) - 0.5)))), ...(damp ? { damp } : {}) });
-  if (opts.pandeiro) {
-    const q = full ? 1 : 0.78;
-    // the bar's variation, by the arc: habanera (a bass at 6), the three basses (5-7) into a phrase's 4th bar, the slap at 6
-    const hab = full && stage >= 1 && r(1) < ([0, 0.25, 0.35, 0.4][stage] ?? 0.4);
-    const three = full && stage >= 2 && bar % 4 === 3 && r(2) < (stage >= 3 ? 0.7 : 0.5);
-    const slap = full && stage >= 2 && !hab && !three && r(3) < 0.5;
-    const rulo = stage >= 1 && r(4) < 0.15;
-    switch (k) {
-      case 0: put("pdBass", 0.5 * q, 0, 0.07); break;
-      case 1: put("pdTip", 0.3 * q); if (rulo) put("pdTip", 0.36 * q, 1, undefined, 0.5); break;
-      case 2: put("pdHeel", 0.48 * q); break;
-      case 3: put("pdTip", 0.62 * q); break;
-      case 4: put("pdBass", 0.78 * q); break;
-      case 5: if (three) put("pdBass", 0.48, 0, 0.07); else put("pdTip", 0.3 * q); break;
-      case 6: if (three || hab) put("pdBass", 0.55, 0, 0.08); else if (slap) put("pdSlap", 0.6); else put("pdHeel", 0.6 * q); break;
-      case 7: if (three) put("pdBass", 0.64); else put("pdTip", 0.5 * q); break;
-    }
-  } else {
-    // D522's pandeiro rows as written (the switch's surdo or cuica alone)
-    for (const [piece, pulses, vel, damp] of full ? fullRows : quietRows) if (piece.startsWith("pand") && pulses.includes(p)) out.push({ piece, at: 0, vel, ...(damp ? { damp } : {}) });
-  }
-  if (opts.surdo) {
-    const fig = full && stage >= 1 ? BOSSA_SURDO : BOSSA_SURDO.filter(([kk]) => kk === 0 || kk === 4);
-    for (const [kk, vel] of fig) if (kk === k) out.push({ piece: "bossaKick", at: 0, vel });
-  } else {
-    for (const [piece, pulses, vel, damp] of full ? fullRows : quietRows) if (piece === "surdo" && pulses.includes(p)) out.push({ piece, at: 0, vel, ...(damp ? { damp } : {}) });
-  }
-  if (cuicaPc !== null && full) {
-    if (k === 3 || k === 7) put("cuicaLo", 0.45, 5);
-    if (k === 4) put("cuicaHi", 0.5, 6);
-    for (const h of out) if (h.piece === "cuicaLo" || h.piece === "cuicaHi") h.pc = cuicaPc;
+  const q = full ? 1 : 0.78;
+  // the bar's variation, by the arc: habanera (a bass at 6), the three basses (5-7) into a phrase's 4th bar, the slap at 6
+  const hab = full && stage >= 1 && r(1) < ([0, 0.25, 0.35, 0.4][stage] ?? 0.4);
+  const three = full && stage >= 2 && bar % 4 === 3 && r(2) < (stage >= 3 ? 0.7 : 0.5);
+  const slap = full && stage >= 2 && !hab && !three && r(3) < 0.5;
+  const rulo = stage >= 1 && r(4) < 0.15;
+  switch (k) {
+    case 0: put("pdBass", 0.5 * q, 0, 0.07); break;
+    case 1: put("pdTip", 0.3 * q); if (rulo) put("pdTip", 0.36 * q, 1, undefined, 0.5); break;
+    case 2: put("pdHeel", 0.48 * q); break;
+    case 3: put("pdTip", 0.62 * q); break;
+    case 4: put("pdBass", 0.78 * q); break;
+    case 5: if (three) put("pdBass", 0.48, 0, 0.07); else put("pdTip", 0.3 * q); break;
+    case 6: if (three || hab) put("pdBass", 0.55, 0, 0.08); else if (slap) put("pdSlap", 0.6); else put("pdHeel", 0.6 * q); break;
+    case 7: if (three) put("pdBass", 0.64); else put("pdTip", 0.5 * q); break;
   }
   return out;
 }
-/** BOSSA NOVA's bass-drum figure (bossa-drums.ts KICK_8THS: the bossa bar's eighths 0, 3, 4, 7) on a 2/4 bar's sixteenths. */
-export const BOSSA_SURDO: readonly (readonly [k: number, vel: number])[] = [[0, 0.55], [3, 0.3], [4, 0.48], [7, 0.3]];
