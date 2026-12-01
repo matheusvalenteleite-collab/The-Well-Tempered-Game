@@ -127,7 +127,10 @@ owner's "choose the best" (D1148: sources, signs read against the print, bass li
 a KEYBOARD SUITES area). Organ: BWV 582's Adagio (bar 291) can now have its map.
 **Preliminary work done:** the sources pass (KEYBOARD-SUITES-SOURCES-PASS.md: 17 suites cut into 129 movements, sign lists,
 manifests); lily.py's octave bug fixed; the print read for Partita 2's first three movements (KEYBOARD-SUITES-PRINT-READING.md).
-**Now:** the print read where it matters (D1151), suite by suite, with tools/suites/print_signs.py.
+**Now:** the print read where it matters (D1151), suite by suite, with tools/suites/print_signs.py. Done: Partitas 1 and 2,
+Partita 6's Allemanda (verits99 often wrong at disagreement bars: Partita 2 has 21 wrong pitches, 8 missing notes; 6 written-out
+ornaments the print lacks, to be played plain). The owner's choice (1 Dec): the session "Keyboard suites ornament reading"
+carries on from Partita 6's Toccata; no other session reads the print.
 **NEXT AFTER THE ORGAN WORKS (owner, 30 November 2026):** "when [the organ works are] finished, I'd like you to start the same type of
 research, plan, design, implementation etc. workflow for the remaining keyboard suites in partitas, english suites, french suites."
 Scope: the six Partitas (BWV 825-830), six English Suites (BWV 806-811), the other five French Suites (BWV 812-815, 817); French
