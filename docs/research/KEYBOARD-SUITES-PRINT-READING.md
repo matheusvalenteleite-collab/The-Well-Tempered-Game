@@ -122,6 +122,16 @@ Signs print as "w", "n" or three-humped; all are the short trill (prall).
 No tempo word anywhere in Partita 1 (Praeludium, Allemande, Corrente, Sarabande, Menuets, Giga).
 New sign kind for the build: `small` (a printed small note, acciaccatura-like), Menuet II only.
 
+### Partita 2: the last three movements (Sarabande, Rondeaux, Capriccio), read 2 December
+
+| Movement | Signs read | Notes |
+|---|---|---|
+| Sarabande (p. 63) | 1 short trill (bar 4, three-humped, note unsure), 1 arpeggio (bar 7's last chord), 2 fermatas (end) | markpearse's trill "B4" at bar 4 is on C5 by the print; no tempo word |
+| Rondeaux (pp. 64-65) | 1 short trill (bar 1, D5), 2 fermatas (last chord) | the print has the trill only in the first refrain; verits99 and markpearse's later "small note" at bar 85 is not a sign in the print |
+| Capriccio (pp. 66-69) | 1 short trill (bar 47 left hand, markpearse: mordent), 2 fermatas | no tempo word; 48 + 48 bars |
+
+So Partita 2 is complete: every movement read. Remaining unsure: the stroke on Courante 13-14 and Sinfonia 29 (see above), Sarabande 4's note, Capriccio 47's sign kind.
+
 ## Unsure list (not guessed)
 
 - Sinfonia 29: the note under the short trill (F♯5 or G5); the stroke on beat 3.

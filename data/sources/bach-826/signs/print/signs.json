@@ -549,6 +549,162 @@
     "Eb4",
     "G4"
    ]
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 4,
+   "staff": "R",
+   "pos_read": "1",
+   "pitch_read": "C5",
+   "sign": "prall",
+   "sure": false,
+   "note": "short three-humped wavy line over a note with a natural sign beside it at beat 2; verits99 writes out C5/B4 as an eight-note trill here",
+   "status": "on verits99's note",
+   "pitch": "C5",
+   "in_bar_quarters": 1.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 7,
+   "staff": "R",
+   "pos_read": "2.75",
+   "pitch_read": "chord",
+   "sign": "arpeggio",
+   "sure": true,
+   "note": "arpeggio sign on the bar's last chord (Ab4 F4 D4 Bb3, a sixteenth chord before the repeat)",
+   "status": "on verits99's chord",
+   "pitches": [
+    "Bb3",
+    "D4",
+    "F4",
+    "Ab4"
+   ]
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 24,
+   "staff": "R",
+   "pos_read": "1",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "over the final chord (with the repeat sign)",
+   "status": "on verits99's chord",
+   "pitches": [
+    "Eb4",
+    "G4",
+    "C5"
+   ]
+  },
+  {
+   "movement": "Sarabande",
+   "bar": 24,
+   "staff": "L",
+   "pos_read": "1",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "",
+   "status": "on verits99's chord",
+   "pitches": [
+    "C3"
+   ]
+  },
+  {
+   "movement": "Rondeaux",
+   "bar": 1,
+   "staff": "R",
+   "pos_read": "1",
+   "pitch_read": "D5",
+   "sign": "prall",
+   "sure": true,
+   "note": "three-humped, over the third eighth of the refrain's first bar. The refrain returns four more times (p. 64 systems 2 and 5, p. 65 and later) with NO sign: the print has it once.",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "D5",
+   "in_bar_quarters": 1.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Rondeaux",
+   "bar": 112,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "over the final barline of the page: the last chord (a repeat sign follows it)",
+   "status": "no chord at that place in verits99",
+   "pitches": []
+  },
+  {
+   "movement": "Rondeaux",
+   "bar": 112,
+   "staff": "L",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "",
+   "status": "on verits99's chord",
+   "pitches": [
+    "Eb3",
+    "G3",
+    "C4",
+    "C2"
+   ]
+  },
+  {
+   "movement": "Capriccio",
+   "bar": 47,
+   "staff": "L",
+   "pos_read": "1",
+   "pitch_read": "Ab2",
+   "sign": "prall",
+   "sure": false,
+   "note": "three-humped, over the left hand's long Ab (second beat); markpearse (MuseScore) calls it a mordent; verits99 writes Ab2 G2 Ab2 G2 Ab2 out as a trill from beat 2. The print's shape looks the same as the other short trills here; whether it carries a stroke is not settled at 300 dpi.",
+   "status": "on verits99's note",
+   "pitch": "Ab2",
+   "in_bar_quarters": 1.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "2:5",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Capriccio",
+   "bar": 96,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "over and under the last chord (with the repeat sign)",
+   "status": "on verits99's chord",
+   "pitches": [
+    "Eb4",
+    "G4",
+    "C5"
+   ]
+  },
+  {
+   "movement": "Capriccio",
+   "bar": 96,
+   "staff": "L",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "",
+   "status": "on verits99's chord",
+   "pitches": [
+    "C2",
+    "C3"
+   ]
   }
  ]
 }
