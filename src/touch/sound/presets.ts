@@ -864,14 +864,14 @@ function capellaPreset(id: string, name: string, choir: boolean): Preset {
       5: [[S, -0.18], [A, -0.06], [T, 0.06], [B, 0.18], ["capContinuo", 0.04]],
     },
     pieces: {
-      // Flauto II, Oboe d'amore I, II, Fagotto I, Violino I, II, Viola, Soprano I, II, Alto, Tenore, Basso, Continuo; flute I (doubling oboe d'amore I).
+      // Flauto II, Oboe d'amore I, II (D1275: their own patches), Fagotto I, Violino I, II, Viola, Soprano I, II, Alto, Tenore, Basso, Continuo; flute I (doubling oboe d'amore I).
       "bwv232-01": {
-        13: [["capFlute", 0.3], ["capOboe", 0.22], ["capOboe", 0.34], ["capBassoon", 0.12], ["capViolin", -0.45], ["capViolin", 0.45], ["capViola", -0.28], [S, -0.18], [S, -0.09], [A, 0], [T, 0.09], [B, 0.18], ["capContinuo", 0.04], ["capFlute", 0.26]],
+        13: [["capFlute", 0.3], ["capOboeDamore", 0.22], ["capOboeDamore2", 0.34], ["capBassoon", 0.12], ["capViolin", -0.45], ["capViolin", 0.45], ["capViola", -0.28], [S, -0.18], [S, -0.09], [A, 0], [T, 0.09], [B, 0.18], ["capContinuo", 0.04], ["capFlute", 0.26]],
       },
       // Tromba I-III, Timpani, Flauto II, Oboe I, Violino I, II, Viola, Soprano I, II, Alto, Tenore, Basso, Continuo; flute I (of oboe I),
       // oboe II (of flute II), bassoons I, II (of the continuo).
       "bwv232-12": {
-        15: [["capTrumpet", -0.22], ["capTrumpet", -0.15], ["capTrumpet", -0.08], ["capTimpani", -0.32], ["capFlute", 0.3], ["capOboe", 0.22], ["capViolin", -0.45], ["capViolin", 0.45], ["capViola", -0.28], [S, -0.18], [S, -0.09], [A, 0], [T, 0.09], [B, 0.18], ["capContinuo", 0.04], ["capFlute", 0.26], ["capOboe", 0.34], ["capBassoon", 0.12], ["capBassoon", 0.16]],
+        15: [["capTrumpet", -0.22], ["capTrumpet", -0.15], ["capTrumpet", -0.08], ["capTimpani", -0.32], ["capFlute", 0.3], ["capOboe", 0.22], ["capViolin", -0.45], ["capViolin", 0.45], ["capViola", -0.28], [S, -0.18], [S, -0.09], [A, 0], [T, 0.09], [B, 0.18], ["capContinuo", 0.04], ["capFlute", 0.26], ["capOboe2", 0.34], ["capBassoon", 0.12], ["capBassoon", 0.16]],
       },
     },
   } as Preset;
