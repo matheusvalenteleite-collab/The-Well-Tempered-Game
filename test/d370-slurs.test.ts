@@ -15,7 +15,8 @@ import { slurShapeDb } from "../src/touch/whole-reading.ts";
 import { SLUR_DB, SLUR_HANDOVER_S, SLUR_LAST_DB, slurHandoverS } from "../src/bench/proto-game.ts";
 import { ALL_READINGS } from "./book-readings.ts";
 
-const all = () => Object.entries(ALL_READINGS).filter(([id]) => /^wtc/.test(id)).flatMap(([id, rs]) => rs.map((r) => ({ id, r })));
+// D1187: the fugues' (a prelude's reading has no subject: test/d1187-period-prelude.test.ts).
+const all = () => Object.entries(ALL_READINGS).filter(([id]) => /^wtc[12]f/.test(id)).flatMap(([id, rs]) => rs.map((r) => ({ id, r })));
 
 test("D370: every reading's joins are its slurs' insides or its legato; a slur's inside joined, its span in the subject; every choice documented", () => {
   const doc = JSON.parse(readFileSync(new URL("../docs/wtc/readings/slurs.json", import.meta.url), "utf8")) as Record<string, Record<string, { legato: boolean; slurs: [number, number][]; why: string }>>;
