@@ -53,3 +53,9 @@ test("D1175: the organ fugues' trills: the two pipes by default, a long trill gr
   assert.equal(MECH.organTrillGrowTo, 8);
   assert.equal(MECH.organTrillPerSecond, 7.5);
 });
+
+test("D1179: their brass trills likewise: the lip trill, a long one growing to 7.5 a second, a short one even at 7", () => {
+  assert.equal(MECH.brassTrill, "now");
+  assert.equal(MECH.brassTrillGrowTo, 7.5);
+  assert.equal(MECH.brassTrillPerSecond, 7);
+});

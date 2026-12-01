@@ -185,7 +185,9 @@ export function step(self: ProtoGame): boolean {
     // D1172: the trill made as the instrument makes it (chip/trill-shape.ts): the organ's two pipes gated by their keys, the brass's one tone moved by the lips.
     // D1175: the organ fugues' own: "auto" (a long trill growing, a short one even) unless the switch says otherwise.
     const otr = MECH.organTrill === "now" && ORGAN_TRILL_PIECES.has(self.f.id) ? "auto" : MECH.organTrill;
-    const made = isTrill && vv.patch?.pipe && (otr === "keys" || otr === "keysGrow" || otr === "auto") ? "keys" : isTrill && (MECH.brassTrill === "lips" || MECH.brassTrill === "lipsGrow") && vv.patch?.sample?.startsWith("brass") ? "lips" : null;
+    // D1179: and their brass trills likewise (the owner: "same decision for organ trill goes to brass trill"): the lip trill, long ones growing.
+    const btr = MECH.brassTrill === "now" && ORGAN_TRILL_PIECES.has(self.f.id) ? "auto" : MECH.brassTrill;
+    const made = isTrill && vv.patch?.pipe && (otr === "keys" || otr === "keysGrow" || otr === "auto") ? "keys" : isTrill && (btr === "lips" || btr === "lipsGrow" || btr === "auto") && vv.patch?.sample?.startsWith("brass") ? "lips" : null;
     const madeFrom = made ? { U: parts[0][2], L: parts[parts.length - 2][2] < n.midi ? parts[parts.length - 2][2] : null } : null;
     if (trillMode) {
       const perSec = trillMode === "organ" ? MECH.organTrillPerSecond : MECH.brassTrillPerSecond;
@@ -247,8 +249,8 @@ export function step(self: ProtoGame): boolean {
       const start = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge);
       const end = self.timeAt(n.on + n.dur * sh.hold) + sh.nudge;
       const longTrill = end - start >= MECH.trillGrowMinS;
-      const grow = (made === "keys" ? otr === "keysGrow" || (otr === "auto" && longTrill) : MECH.brassTrill === "lipsGrow") ? { from: MECH.trillGrowFrom, over: MECH.trillGrowOver } : undefined;
-      const ev = trillPlan(start, end, madeFrom.U, n.midi, madeFrom.L, made === "keys" ? (grow ? MECH.organTrillGrowTo : MECH.organTrillPerSecond) : MECH.brassTrillPerSecond, { grow, jitter: MECH.trillJitter });
+      const grow = (made === "keys" ? otr === "keysGrow" || (otr === "auto" && longTrill) : btr === "lipsGrow" || (btr === "auto" && longTrill)) ? { from: MECH.trillGrowFrom, over: MECH.trillGrowOver } : undefined;
+      const ev = trillPlan(start, end, madeFrom.U, n.midi, madeFrom.L, made === "keys" ? (grow ? MECH.organTrillGrowTo : MECH.organTrillPerSecond) : grow ? MECH.brassTrillGrowTo : MECH.brassTrillPerSecond, { grow, jitter: MECH.trillJitter });
       const held = ev[ev.length - 1];
       const common: Play = { ...sv.play, ...(jn.tie ? { tie: jn.tie } : {}), ...(jn.final ? { final: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}), level: follow(sh, self.feel) * (sv.play.level ?? 1) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (jn.roomMul ?? 1) * gw.roomMul } : {}), ...(sg ? { stage: sg } : {}), ...(spare ? { spare } : {}) };
       const tail = sh.over + ext;
