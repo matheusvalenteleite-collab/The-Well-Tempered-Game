@@ -88,14 +88,15 @@ export const CAPELLA_ORCHESTRA = {
 
 export const CAPELLA_PATCHES = {
   // Levels measured (Cum Sancto bars 1-20, computer mix, each singer alone: within 0.6 dB, the bass +1 dB to match), then all +3 dB:
-  // the five singers 1 dB over the whole orchestra (they were 1.9 dB under). The choir's part 1.5 dB under (its three singers add 2 dB).
-  capSop: singer("capS", "soprano", 0.85),
-  capAlt: singer("capA", "alto", 0.87),
-  capTen: singer("capT", "tenor", 0.99),
-  capBas: singer("capB", "bass", 0.98),
-  capSopChoir: singer("capS", "soprano", 0.85 * CHOIR_TRIM, true),
-  capAltChoir: singer("capA", "alto", 0.87 * CHOIR_TRIM, true),
-  capTenChoir: singer("capT", "tenor", 0.99 * CHOIR_TRIM, true),
-  capBasChoir: singer("capB", "bass", 0.98 * CHOIR_TRIM, true),
+  // the five singers 1 dB over the whole orchestra (they were 1.9 dB under); D1273: -1.2 dB again after the orchestra came 2.2 dB down (D1275)
+  // and the phrasing went in (measured: singers -17.5, orchestra -19.9 LUFS, now about 1.2 dB over). The choir's part 1.5 dB under (its three singers add 2 dB).
+  capSop: singer("capS", "soprano", 0.74),
+  capAlt: singer("capA", "alto", 0.76),
+  capTen: singer("capT", "tenor", 0.86),
+  capBas: singer("capB", "bass", 0.85),
+  capSopChoir: singer("capS", "soprano", 0.74 * CHOIR_TRIM, true),
+  capAltChoir: singer("capA", "alto", 0.76 * CHOIR_TRIM, true),
+  capTenChoir: singer("capT", "tenor", 0.86 * CHOIR_TRIM, true),
+  capBasChoir: singer("capB", "bass", 0.85 * CHOIR_TRIM, true),
   ...CAPELLA_ORCHESTRA,
 } satisfies Record<string, Patch>;
