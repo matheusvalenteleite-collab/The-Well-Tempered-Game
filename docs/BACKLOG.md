@@ -3,7 +3,7 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass and the many-voice pieces (owner, 1 December 2026)
+## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass, the vocal works and the orchestral music (owner, 1 December 2026; plan approved, D1251)
 
 The owner: "we still should attempt to have a canonic baroque instrument able to play through all of these pieces in a style close to
 historically accurate preformance. the closest we have so far is the orchestra + organ instrument. but it is very low quality so far,
@@ -21,6 +21,12 @@ The owner: today's style, an improved version still to be worked out, not the pe
 from both: D1188, `readings.ts` NOT_PERIOD, which also withholds it from ORCHESTRA & ORGAN, FLUTE & HARP, BACH BRASS and the
 WIND QUINTET trial). "Piano is a modern instrument and sounds better with today's style … but will not be identical to the
 period rules"; STRING CONSORT "to my ears is more like a modern string quartet". A listening page before any build.
+
+## Low priority: Clavier-Übung III's six large hymn settings, less boring (owner, 1 December 2026; D1250)
+
+The owner: "the hymns are sounding ok. the only issue is that they're quite boring. but making them sound better is not a high
+priority task". BWV 669, 670, 671, 678, 680, 682 (D1202) approved as they are. Later: livelier registration, tempo and
+articulation within the print and Bach's headings; a listening page first.
 
 ## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
 
