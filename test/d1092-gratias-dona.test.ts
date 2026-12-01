@@ -144,8 +144,8 @@ test("D1093: nine voices: every voice has its own colour (the choir's four as wi
   assert.deepEqual(nine.slice(0, 4), [0, 1, 2, 3].map((v) => inkOf(v, 4)));
   assert.equal(inkOf(8, 9), "#ecead9");
   assert.equal(inkOf(10, 12), "#ecead9", "past nine: the ivory it always was");
-  // Six to eight voices: the four colours, the rest ivory, as before D1093.
-  for (const n of [6, 7, 8]) for (let v = 0; v < n; v++) assert.equal(inkOf(v, n), v < 4 ? inkOf(v, 4) : "#ecead9", `${n} voices, voice ${v}`);
+  // Six to eight voices: D1222 (deliberate change): the nine-voice table's colours, the lowest line ivory (were the four, the rest ivory).
+  for (const n of [6, 7, 8]) for (let v = 0; v < n; v++) assert.equal(inkOf(v, n), v === n - 1 ? "#ecead9" : nine[v], `${n} voices, voice ${v}`);
   const { SEATS } = await import("../src/touch/seats/more-bach.ts");
   // (The sounds whose generated line-ups differ from the engine's own seating have a row; the others take the engine's, slotOf's.)
   for (const sound of ["orchestraOrgan", "super16", "baroqueBand", "stringConsort", "bachBrass", "soloVoices"]) for (const p of PIECES) assert.equal(SEATS[sound]?.[p.id]?.[9]?.length, 9, `${sound}: ${p.id}`);
