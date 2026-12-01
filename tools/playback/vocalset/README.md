@@ -45,3 +45,19 @@ inside it (a dip of up to 6 dB at each seam, the level moving 0.6 dB at 1-9 Hz).
    the level held within 0.5 dB; the same 3.25 s / 1.0-3.0 s loop layout (the chorales). `--mode grain`
    and `--mode synth` are the two alternatives measured and rejected (DECISIONS D313).
    The touch game no longer loops these files (chip.ts `chainOn`).
+
+## Vowels (`build_vowels.py`)
+
+The same four singers (f7, f8, m3, m8) on all five vowels a e i o u, for the game's Latin words: folders
+`voxSop_a` ... `voxBas_u` in public/samples, one note every 2 semitones from the part's lowest note, and its top note.
+
+1. `fetch.py` (or a retrying copy: zenodo's server answers 500 now and then) for `FULL/<singer>/{scales,arpeggios}/{straight,slow_forte,slow_piano}`
+   and `long_tones/{straight,forte,pp,messa}`, every vowel (70 files a singer).
+2. `THR=0.02 segs2.py segs-<singer>.json FILES`, the four merged into one JSON.
+3. `build_vowels.py SEGS.json OUT VOWEL [Sop Alt Ten Bas]`: build_sustain.py's chain, for the takes of that vowel only;
+   a take whose 24-band mel envelope is far from the vowel's median (over all the singer's takes of it) is rejected first;
+   a note short of takes within 4 semitones reaches 7, then 9; each note's level set to the K-weighted level (ITU-R BS.1770)
+   of the singer's soloXxx set (measured on the decoded MP3s over 0.2-3.1 s), after one trial encoding so that the MP3 itself,
+   decoded, lands on it. `report-<part>-<vowel>.json` lists each note's takes and shifts.
+4. `node tools/playback/codec/transcode.mjs` (the .webm and .m4a), `node tools/sample-manifest.mjs` (the manifest and packs),
+   `python -I vox_data.py > snippet.ts` (the tuning cents for sampled.ts's table, and the 3.25 s lengths).

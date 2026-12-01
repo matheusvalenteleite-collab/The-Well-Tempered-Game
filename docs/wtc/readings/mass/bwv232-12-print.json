@@ -1,0 +1,1939 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-12",
+ "title": "Mass in B minor, BWV 232: 12. Cum Sancto Spiritu",
+ "tempo": {
+  "text": "Vivace",
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print: the Bach-Gesellschaft text, Band 6 (ed. Julius Rietz, 1856)",
+  "method": "the marks two transcriptions of it agree on at the same note: kuwitt's MusicXML (the game's notes) and CCARH's MuseData (a check only), tools/touch/listening-session/mass-print.py"
+ },
+ "marks": [
+  {
+   "v": 0,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 1,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 2,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 3,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 4,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 5,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 6,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 7,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 8,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 9,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 10,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 11,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 12,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 13,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  },
+  {
+   "v": 14,
+   "on": 731520,
+   "art": "fermata",
+   "bar": 128
+  }
+ ],
+ "slurs": [
+  {
+   "v": 0,
+   "from": 58560,
+   "to": 62400,
+   "kind": "slur",
+   "bar": 11
+  },
+  {
+   "v": 0,
+   "from": 191040,
+   "to": 191760,
+   "kind": "slur",
+   "bar": 34
+  },
+  {
+   "v": 0,
+   "from": 192960,
+   "to": 193680,
+   "kind": "slur",
+   "bar": 34
+  },
+  {
+   "v": 0,
+   "from": 194880,
+   "to": 195600,
+   "kind": "slur",
+   "bar": 34
+  },
+  {
+   "v": 0,
+   "from": 715200,
+   "to": 715920,
+   "kind": "slur",
+   "bar": 125
+  },
+  {
+   "v": 0,
+   "from": 717120,
+   "to": 717840,
+   "kind": "slur",
+   "bar": 125
+  },
+  {
+   "v": 0,
+   "from": 719040,
+   "to": 719760,
+   "kind": "slur",
+   "bar": 125
+  },
+  {
+   "v": 1,
+   "from": 46080,
+   "to": 50880,
+   "kind": "slur",
+   "bar": 9
+  },
+  {
+   "v": 1,
+   "from": 58560,
+   "to": 62400,
+   "kind": "slur",
+   "bar": 11
+  },
+  {
+   "v": 2,
+   "from": 47040,
+   "to": 50880,
+   "kind": "slur",
+   "bar": 9
+  },
+  {
+   "v": 2,
+   "from": 58560,
+   "to": 62400,
+   "kind": "slur",
+   "bar": 11
+  },
+  {
+   "v": 4,
+   "from": 93120,
+   "to": 95520,
+   "kind": "slur",
+   "bar": 17
+  },
+  {
+   "v": 4,
+   "from": 96000,
+   "to": 97680,
+   "kind": "slur",
+   "bar": 17
+  },
+  {
+   "v": 4,
+   "from": 104640,
+   "to": 105360,
+   "kind": "slur",
+   "bar": 19
+  },
+  {
+   "v": 4,
+   "from": 106560,
+   "to": 107280,
+   "kind": "slur",
+   "bar": 19
+  },
+  {
+   "v": 4,
+   "from": 110400,
+   "to": 111120,
+   "kind": "slur",
+   "bar": 20
+  },
+  {
+   "v": 4,
+   "from": 112320,
+   "to": 113040,
+   "kind": "slur",
+   "bar": 20
+  },
+  {
+   "v": 4,
+   "from": 117120,
+   "to": 118560,
+   "kind": "slur",
+   "bar": 21
+  },
+  {
+   "v": 4,
+   "from": 119040,
+   "to": 120480,
+   "kind": "slur",
+   "bar": 21
+  },
+  {
+   "v": 4,
+   "from": 120960,
+   "to": 121440,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 4,
+   "from": 121920,
+   "to": 122400,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 4,
+   "from": 122880,
+   "to": 124320,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 4,
+   "from": 124800,
+   "to": 126240,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 4,
+   "from": 126720,
+   "to": 127200,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 4,
+   "from": 127680,
+   "to": 128160,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 4,
+   "from": 128640,
+   "to": 130080,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 4,
+   "from": 130560,
+   "to": 132000,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 4,
+   "from": 132480,
+   "to": 132960,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 4,
+   "from": 133440,
+   "to": 133920,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 4,
+   "from": 134400,
+   "to": 135840,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 4,
+   "from": 136320,
+   "to": 137760,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 4,
+   "from": 138240,
+   "to": 139680,
+   "kind": "slur",
+   "bar": 25
+  },
+  {
+   "v": 4,
+   "from": 144000,
+   "to": 145440,
+   "kind": "slur",
+   "bar": 26
+  },
+  {
+   "v": 4,
+   "from": 149760,
+   "to": 151200,
+   "kind": "slur",
+   "bar": 27
+  },
+  {
+   "v": 4,
+   "from": 155520,
+   "to": 156960,
+   "kind": "slur",
+   "bar": 28
+  },
+  {
+   "v": 4,
+   "from": 161280,
+   "to": 162720,
+   "kind": "slur",
+   "bar": 29
+  },
+  {
+   "v": 4,
+   "from": 167040,
+   "to": 168480,
+   "kind": "slur",
+   "bar": 30
+  },
+  {
+   "v": 4,
+   "from": 203520,
+   "to": 204000,
+   "kind": "slur",
+   "bar": 36
+  },
+  {
+   "v": 4,
+   "from": 204480,
+   "to": 204960,
+   "kind": "slur",
+   "bar": 36
+  },
+  {
+   "v": 4,
+   "from": 205440,
+   "to": 206880,
+   "kind": "slur",
+   "bar": 36
+  },
+  {
+   "v": 4,
+   "from": 363840,
+   "to": 366240,
+   "kind": "slur",
+   "bar": 64
+  },
+  {
+   "v": 4,
+   "from": 366720,
+   "to": 368400,
+   "kind": "slur",
+   "bar": 64
+  },
+  {
+   "v": 4,
+   "from": 375360,
+   "to": 379200,
+   "kind": "slur",
+   "bar": 66
+  },
+  {
+   "v": 4,
+   "from": 386880,
+   "to": 387600,
+   "kind": "slur",
+   "bar": 68
+  },
+  {
+   "v": 4,
+   "from": 388800,
+   "to": 389520,
+   "kind": "slur",
+   "bar": 68
+  },
+  {
+   "v": 4,
+   "from": 497280,
+   "to": 498720,
+   "kind": "slur",
+   "bar": 87
+  },
+  {
+   "v": 4,
+   "from": 499200,
+   "to": 500640,
+   "kind": "slur",
+   "bar": 87
+  },
+  {
+   "v": 4,
+   "from": 501120,
+   "to": 501600,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 4,
+   "from": 502080,
+   "to": 502560,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 4,
+   "from": 503040,
+   "to": 504480,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 4,
+   "from": 504960,
+   "to": 506400,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 4,
+   "from": 506880,
+   "to": 507360,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 4,
+   "from": 507840,
+   "to": 508320,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 4,
+   "from": 508800,
+   "to": 510240,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 4,
+   "from": 510720,
+   "to": 512160,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 4,
+   "from": 595200,
+   "to": 596640,
+   "kind": "slur",
+   "bar": 104
+  },
+  {
+   "v": 4,
+   "from": 597120,
+   "to": 598560,
+   "kind": "slur",
+   "bar": 104
+  },
+  {
+   "v": 4,
+   "from": 633600,
+   "to": 635040,
+   "kind": "slur",
+   "bar": 111
+  },
+  {
+   "v": 4,
+   "from": 639360,
+   "to": 640800,
+   "kind": "slur",
+   "bar": 112
+  },
+  {
+   "v": 4,
+   "from": 645120,
+   "to": 646560,
+   "kind": "slur",
+   "bar": 113
+  },
+  {
+   "v": 4,
+   "from": 650880,
+   "to": 652320,
+   "kind": "slur",
+   "bar": 114
+  },
+  {
+   "v": 4,
+   "from": 656640,
+   "to": 658080,
+   "kind": "slur",
+   "bar": 115
+  },
+  {
+   "v": 4,
+   "from": 662400,
+   "to": 663840,
+   "kind": "slur",
+   "bar": 116
+  },
+  {
+   "v": 4,
+   "from": 670080,
+   "to": 671520,
+   "kind": "slur",
+   "bar": 117
+  },
+  {
+   "v": 4,
+   "from": 672000,
+   "to": 673440,
+   "kind": "slur",
+   "bar": 117
+  },
+  {
+   "v": 4,
+   "from": 675840,
+   "to": 677280,
+   "kind": "slur",
+   "bar": 118
+  },
+  {
+   "v": 4,
+   "from": 677760,
+   "to": 679200,
+   "kind": "slur",
+   "bar": 118
+  },
+  {
+   "v": 4,
+   "from": 681600,
+   "to": 683040,
+   "kind": "slur",
+   "bar": 119
+  },
+  {
+   "v": 4,
+   "from": 683520,
+   "to": 684960,
+   "kind": "slur",
+   "bar": 119
+  },
+  {
+   "v": 4,
+   "from": 687360,
+   "to": 688800,
+   "kind": "slur",
+   "bar": 120
+  },
+  {
+   "v": 4,
+   "from": 689280,
+   "to": 690720,
+   "kind": "slur",
+   "bar": 120
+  },
+  {
+   "v": 4,
+   "from": 693120,
+   "to": 694560,
+   "kind": "slur",
+   "bar": 121
+  },
+  {
+   "v": 4,
+   "from": 695040,
+   "to": 696480,
+   "kind": "slur",
+   "bar": 121
+  },
+  {
+   "v": 4,
+   "from": 727680,
+   "to": 728160,
+   "kind": "slur",
+   "bar": 127
+  },
+  {
+   "v": 4,
+   "from": 728640,
+   "to": 729120,
+   "kind": "slur",
+   "bar": 127
+  },
+  {
+   "v": 4,
+   "from": 729600,
+   "to": 731040,
+   "kind": "slur",
+   "bar": 127
+  },
+  {
+   "v": 5,
+   "from": 93120,
+   "to": 95520,
+   "kind": "slur",
+   "bar": 17
+  },
+  {
+   "v": 5,
+   "from": 96000,
+   "to": 97680,
+   "kind": "slur",
+   "bar": 17
+  },
+  {
+   "v": 5,
+   "from": 104640,
+   "to": 105360,
+   "kind": "slur",
+   "bar": 19
+  },
+  {
+   "v": 5,
+   "from": 106560,
+   "to": 107280,
+   "kind": "slur",
+   "bar": 19
+  },
+  {
+   "v": 5,
+   "from": 110400,
+   "to": 111120,
+   "kind": "slur",
+   "bar": 20
+  },
+  {
+   "v": 5,
+   "from": 112320,
+   "to": 113040,
+   "kind": "slur",
+   "bar": 20
+  },
+  {
+   "v": 5,
+   "from": 117120,
+   "to": 118560,
+   "kind": "slur",
+   "bar": 21
+  },
+  {
+   "v": 5,
+   "from": 119040,
+   "to": 120480,
+   "kind": "slur",
+   "bar": 21
+  },
+  {
+   "v": 5,
+   "from": 120960,
+   "to": 121440,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 5,
+   "from": 121920,
+   "to": 122400,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 5,
+   "from": 122880,
+   "to": 124320,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 5,
+   "from": 124800,
+   "to": 126240,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 5,
+   "from": 126720,
+   "to": 127200,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 5,
+   "from": 127680,
+   "to": 128160,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 5,
+   "from": 128640,
+   "to": 130080,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 5,
+   "from": 130560,
+   "to": 132000,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 5,
+   "from": 132480,
+   "to": 132960,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 5,
+   "from": 133440,
+   "to": 133920,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 5,
+   "from": 134400,
+   "to": 135840,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 5,
+   "from": 136320,
+   "to": 137760,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 5,
+   "from": 138240,
+   "to": 139680,
+   "kind": "slur",
+   "bar": 25
+  },
+  {
+   "v": 5,
+   "from": 144000,
+   "to": 145440,
+   "kind": "slur",
+   "bar": 26
+  },
+  {
+   "v": 5,
+   "from": 149760,
+   "to": 151200,
+   "kind": "slur",
+   "bar": 27
+  },
+  {
+   "v": 5,
+   "from": 155520,
+   "to": 156960,
+   "kind": "slur",
+   "bar": 28
+  },
+  {
+   "v": 5,
+   "from": 161280,
+   "to": 162720,
+   "kind": "slur",
+   "bar": 29
+  },
+  {
+   "v": 5,
+   "from": 167040,
+   "to": 168480,
+   "kind": "slur",
+   "bar": 30
+  },
+  {
+   "v": 5,
+   "from": 203520,
+   "to": 204000,
+   "kind": "slur",
+   "bar": 36
+  },
+  {
+   "v": 5,
+   "from": 204480,
+   "to": 204960,
+   "kind": "slur",
+   "bar": 36
+  },
+  {
+   "v": 5,
+   "from": 205440,
+   "to": 206880,
+   "kind": "slur",
+   "bar": 36
+  },
+  {
+   "v": 5,
+   "from": 363840,
+   "to": 366240,
+   "kind": "slur",
+   "bar": 64
+  },
+  {
+   "v": 5,
+   "from": 366720,
+   "to": 368400,
+   "kind": "slur",
+   "bar": 64
+  },
+  {
+   "v": 5,
+   "from": 375360,
+   "to": 379200,
+   "kind": "slur",
+   "bar": 66
+  },
+  {
+   "v": 5,
+   "from": 386880,
+   "to": 387600,
+   "kind": "slur",
+   "bar": 68
+  },
+  {
+   "v": 5,
+   "from": 388800,
+   "to": 389520,
+   "kind": "slur",
+   "bar": 68
+  },
+  {
+   "v": 5,
+   "from": 497280,
+   "to": 498720,
+   "kind": "slur",
+   "bar": 87
+  },
+  {
+   "v": 5,
+   "from": 499200,
+   "to": 500640,
+   "kind": "slur",
+   "bar": 87
+  },
+  {
+   "v": 5,
+   "from": 501120,
+   "to": 501600,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 5,
+   "from": 502080,
+   "to": 502560,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 5,
+   "from": 503040,
+   "to": 504480,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 5,
+   "from": 504960,
+   "to": 506400,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 5,
+   "from": 506880,
+   "to": 507360,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 5,
+   "from": 507840,
+   "to": 508320,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 5,
+   "from": 508800,
+   "to": 510240,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 5,
+   "from": 510720,
+   "to": 512160,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 5,
+   "from": 583680,
+   "to": 585120,
+   "kind": "slur",
+   "bar": 102
+  },
+  {
+   "v": 5,
+   "from": 585600,
+   "to": 587040,
+   "kind": "slur",
+   "bar": 102
+  },
+  {
+   "v": 5,
+   "from": 589440,
+   "to": 590880,
+   "kind": "slur",
+   "bar": 103
+  },
+  {
+   "v": 5,
+   "from": 591360,
+   "to": 592800,
+   "kind": "slur",
+   "bar": 103
+  },
+  {
+   "v": 5,
+   "from": 595200,
+   "to": 596640,
+   "kind": "slur",
+   "bar": 104
+  },
+  {
+   "v": 5,
+   "from": 597120,
+   "to": 598560,
+   "kind": "slur",
+   "bar": 104
+  },
+  {
+   "v": 5,
+   "from": 670080,
+   "to": 671520,
+   "kind": "slur",
+   "bar": 117
+  },
+  {
+   "v": 5,
+   "from": 672000,
+   "to": 673440,
+   "kind": "slur",
+   "bar": 117
+  },
+  {
+   "v": 5,
+   "from": 675840,
+   "to": 677280,
+   "kind": "slur",
+   "bar": 118
+  },
+  {
+   "v": 5,
+   "from": 677760,
+   "to": 679200,
+   "kind": "slur",
+   "bar": 118
+  },
+  {
+   "v": 5,
+   "from": 681600,
+   "to": 683040,
+   "kind": "slur",
+   "bar": 119
+  },
+  {
+   "v": 5,
+   "from": 683520,
+   "to": 684960,
+   "kind": "slur",
+   "bar": 119
+  },
+  {
+   "v": 5,
+   "from": 687360,
+   "to": 688800,
+   "kind": "slur",
+   "bar": 120
+  },
+  {
+   "v": 5,
+   "from": 689280,
+   "to": 690720,
+   "kind": "slur",
+   "bar": 120
+  },
+  {
+   "v": 5,
+   "from": 693120,
+   "to": 694560,
+   "kind": "slur",
+   "bar": 121
+  },
+  {
+   "v": 5,
+   "from": 695040,
+   "to": 696480,
+   "kind": "slur",
+   "bar": 121
+  },
+  {
+   "v": 5,
+   "from": 727680,
+   "to": 728160,
+   "kind": "slur",
+   "bar": 127
+  },
+  {
+   "v": 5,
+   "from": 728640,
+   "to": 729120,
+   "kind": "slur",
+   "bar": 127
+  },
+  {
+   "v": 5,
+   "from": 729600,
+   "to": 731040,
+   "kind": "slur",
+   "bar": 127
+  },
+  {
+   "v": 6,
+   "from": 960,
+   "to": 4800,
+   "kind": "slur",
+   "bar": 1
+  },
+  {
+   "v": 6,
+   "from": 12480,
+   "to": 16320,
+   "kind": "slur",
+   "bar": 3
+  },
+  {
+   "v": 6,
+   "from": 93120,
+   "to": 96960,
+   "kind": "slur",
+   "bar": 17
+  },
+  {
+   "v": 6,
+   "from": 104640,
+   "to": 108480,
+   "kind": "slur",
+   "bar": 19
+  },
+  {
+   "v": 6,
+   "from": 117120,
+   "to": 118560,
+   "kind": "slur",
+   "bar": 21
+  },
+  {
+   "v": 6,
+   "from": 119040,
+   "to": 120480,
+   "kind": "slur",
+   "bar": 21
+  },
+  {
+   "v": 6,
+   "from": 120960,
+   "to": 121440,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 6,
+   "from": 121920,
+   "to": 122400,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 6,
+   "from": 122880,
+   "to": 124320,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 6,
+   "from": 124800,
+   "to": 126240,
+   "kind": "slur",
+   "bar": 22
+  },
+  {
+   "v": 6,
+   "from": 126720,
+   "to": 127200,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 6,
+   "from": 127680,
+   "to": 128160,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 6,
+   "from": 128640,
+   "to": 130080,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 6,
+   "from": 130560,
+   "to": 132000,
+   "kind": "slur",
+   "bar": 23
+  },
+  {
+   "v": 6,
+   "from": 132480,
+   "to": 132960,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 6,
+   "from": 133440,
+   "to": 133920,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 6,
+   "from": 134400,
+   "to": 135840,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 6,
+   "from": 136320,
+   "to": 137760,
+   "kind": "slur",
+   "bar": 24
+  },
+  {
+   "v": 6,
+   "from": 203520,
+   "to": 204000,
+   "kind": "slur",
+   "bar": 36
+  },
+  {
+   "v": 6,
+   "from": 204480,
+   "to": 204960,
+   "kind": "slur",
+   "bar": 36
+  },
+  {
+   "v": 6,
+   "from": 205440,
+   "to": 206880,
+   "kind": "slur",
+   "bar": 36
+  },
+  {
+   "v": 6,
+   "from": 363840,
+   "to": 367680,
+   "kind": "slur",
+   "bar": 64
+  },
+  {
+   "v": 6,
+   "from": 375360,
+   "to": 377760,
+   "kind": "slur",
+   "bar": 66
+  },
+  {
+   "v": 6,
+   "from": 378240,
+   "to": 379920,
+   "kind": "slur",
+   "bar": 66
+  },
+  {
+   "v": 6,
+   "from": 497280,
+   "to": 498720,
+   "kind": "slur",
+   "bar": 87
+  },
+  {
+   "v": 6,
+   "from": 499200,
+   "to": 500640,
+   "kind": "slur",
+   "bar": 87
+  },
+  {
+   "v": 6,
+   "from": 501120,
+   "to": 501600,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 6,
+   "from": 502080,
+   "to": 502560,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 6,
+   "from": 503040,
+   "to": 504480,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 6,
+   "from": 504960,
+   "to": 506400,
+   "kind": "slur",
+   "bar": 88
+  },
+  {
+   "v": 6,
+   "from": 506880,
+   "to": 507360,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 6,
+   "from": 507840,
+   "to": 508320,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 6,
+   "from": 508800,
+   "to": 510240,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 6,
+   "from": 510720,
+   "to": 512160,
+   "kind": "slur",
+   "bar": 89
+  },
+  {
+   "v": 6,
+   "from": 583680,
+   "to": 585120,
+   "kind": "slur",
+   "bar": 102
+  },
+  {
+   "v": 6,
+   "from": 585600,
+   "to": 587040,
+   "kind": "slur",
+   "bar": 102
+  },
+  {
+   "v": 6,
+   "from": 589440,
+   "to": 590880,
+   "kind": "slur",
+   "bar": 103
+  },
+  {
+   "v": 6,
+   "from": 591360,
+   "to": 592800,
+   "kind": "slur",
+   "bar": 103
+  },
+  {
+   "v": 6,
+   "from": 595200,
+   "to": 596640,
+   "kind": "slur",
+   "bar": 104
+  },
+  {
+   "v": 6,
+   "from": 597120,
+   "to": 598560,
+   "kind": "slur",
+   "bar": 104
+  },
+  {
+   "v": 6,
+   "from": 670080,
+   "to": 671520,
+   "kind": "slur",
+   "bar": 117
+  },
+  {
+   "v": 6,
+   "from": 672000,
+   "to": 673440,
+   "kind": "slur",
+   "bar": 117
+  },
+  {
+   "v": 6,
+   "from": 675840,
+   "to": 677280,
+   "kind": "slur",
+   "bar": 118
+  },
+  {
+   "v": 6,
+   "from": 677760,
+   "to": 679200,
+   "kind": "slur",
+   "bar": 118
+  },
+  {
+   "v": 6,
+   "from": 681600,
+   "to": 683040,
+   "kind": "slur",
+   "bar": 119
+  },
+  {
+   "v": 6,
+   "from": 683520,
+   "to": 684960,
+   "kind": "slur",
+   "bar": 119
+  },
+  {
+   "v": 6,
+   "from": 687360,
+   "to": 688800,
+   "kind": "slur",
+   "bar": 120
+  },
+  {
+   "v": 6,
+   "from": 689280,
+   "to": 690720,
+   "kind": "slur",
+   "bar": 120
+  },
+  {
+   "v": 6,
+   "from": 693120,
+   "to": 694560,
+   "kind": "slur",
+   "bar": 121
+  },
+  {
+   "v": 6,
+   "from": 695040,
+   "to": 696480,
+   "kind": "slur",
+   "bar": 121
+  },
+  {
+   "v": 6,
+   "from": 727680,
+   "to": 728160,
+   "kind": "slur",
+   "bar": 127
+  },
+  {
+   "v": 6,
+   "from": 728640,
+   "to": 729120,
+   "kind": "slur",
+   "bar": 127
+  },
+  {
+   "v": 6,
+   "from": 729600,
+   "to": 731040,
+   "kind": "slur",
+   "bar": 127
+  },
+  {
+   "v": 7,
+   "from": 960,
+   "to": 4800,
+   "kind": "slur",
+   "bar": 1
+  },
+  {
+   "v": 7,
+   "from": 12480,
+   "to": 16320,
+   "kind": "slur",
+   "bar": 3
+  },
+  {
+   "v": 7,
+   "from": 58560,
+   "to": 59040,
+   "kind": "slur",
+   "bar": 11
+  },
+  {
+   "v": 7,
+   "from": 59520,
+   "to": 60000,
+   "kind": "slur",
+   "bar": 11
+  },
+  {
+   "v": 7,
+   "from": 60480,
+   "to": 60960,
+   "kind": "slur",
+   "bar": 11
+  },
+  {
+   "v": 7,
+   "from": 61440,
+   "to": 61920,
+   "kind": "slur",
+   "bar": 11
+  },
+  {
+   "v": 7,
+   "from": 62400,
+   "to": 62880,
+   "kind": "slur",
+   "bar": 11
+  },
+  {
+   "v": 7,
+   "from": 93120,
+   "to": 96960,
+   "kind": "slur",
+   "bar": 17
+  },
+  {
+   "v": 7,
+   "from": 104640,
+   "to": 108480,
+   "kind": "slur",
+   "bar": 19
+  },
+  {
+   "v": 7,
+   "from": 363840,
+   "to": 367680,
+   "kind": "slur",
+   "bar": 64
+  },
+  {
+   "v": 7,
+   "from": 375360,
+   "to": 377760,
+   "kind": "slur",
+   "bar": 66
+  },
+  {
+   "v": 7,
+   "from": 378240,
+   "to": 379920,
+   "kind": "slur",
+   "bar": 66
+  },
+  {
+   "v": 7,
+   "from": 526080,
+   "to": 527520,
+   "kind": "slur",
+   "bar": 92
+  },
+  {
+   "v": 7,
+   "from": 528000,
+   "to": 529440,
+   "kind": "slur",
+   "bar": 92
+  },
+  {
+   "v": 7,
+   "from": 531840,
+   "to": 533280,
+   "kind": "slur",
+   "bar": 93
+  },
+  {
+   "v": 7,
+   "from": 533760,
+   "to": 535200,
+   "kind": "slur",
+   "bar": 93
+  },
+  {
+   "v": 7,
+   "from": 537600,
+   "to": 539040,
+   "kind": "slur",
+   "bar": 94
+  },
+  {
+   "v": 7,
+   "from": 539520,
+   "to": 540960,
+   "kind": "slur",
+   "bar": 94
+  },
+  {
+   "v": 8,
+   "from": 960,
+   "to": 4800,
+   "kind": "slur",
+   "bar": 1
+  },
+  {
+   "v": 8,
+   "from": 12480,
+   "to": 16320,
+   "kind": "slur",
+   "bar": 3
+  },
+  {
+   "v": 8,
+   "from": 93120,
+   "to": 96960,
+   "kind": "slur",
+   "bar": 17
+  },
+  {
+   "v": 8,
+   "from": 104640,
+   "to": 108480,
+   "kind": "slur",
+   "bar": 19
+  },
+  {
+   "v": 8,
+   "from": 363840,
+   "to": 367680,
+   "kind": "slur",
+   "bar": 64
+  },
+  {
+   "v": 8,
+   "from": 554880,
+   "to": 556320,
+   "kind": "slur",
+   "bar": 97
+  },
+  {
+   "v": 8,
+   "from": 556800,
+   "to": 558240,
+   "kind": "slur",
+   "bar": 97
+  },
+  {
+   "v": 8,
+   "from": 560640,
+   "to": 562080,
+   "kind": "slur",
+   "bar": 98
+  },
+  {
+   "v": 8,
+   "from": 562560,
+   "to": 564000,
+   "kind": "slur",
+   "bar": 98
+  },
+  {
+   "v": 8,
+   "from": 566400,
+   "to": 567840,
+   "kind": "slur",
+   "bar": 99
+  },
+  {
+   "v": 8,
+   "from": 568320,
+   "to": 569760,
+   "kind": "slur",
+   "bar": 99
+  },
+  {
+   "v": 9,
+   "from": 99840,
+   "to": 100800,
+   "kind": "slur",
+   "bar": 18
+  },
+  {
+   "v": 10,
+   "from": 99840,
+   "to": 100800,
+   "kind": "slur",
+   "bar": 18
+  },
+  {
+   "v": 11,
+   "from": 105600,
+   "to": 106560,
+   "kind": "slur",
+   "bar": 19
+  },
+  {
+   "v": 11,
+   "from": 204480,
+   "to": 206400,
+   "kind": "slur",
+   "bar": 36
+  },
+  {
+   "v": 11,
+   "from": 265920,
+   "to": 266880,
+   "kind": "slur",
+   "bar": 47
+  },
+  {
+   "v": 11,
+   "from": 345600,
+   "to": 346560,
+   "kind": "slur",
+   "bar": 61
+  },
+  {
+   "v": 12,
+   "from": 105600,
+   "to": 106560,
+   "kind": "slur",
+   "bar": 19
+  },
+  {
+   "v": 14,
+   "from": 139200,
+   "to": 143040,
+   "kind": "slur",
+   "bar": 25
+  },
+  {
+   "v": 14,
+   "from": 144960,
+   "to": 148800,
+   "kind": "slur",
+   "bar": 26
+  },
+  {
+   "v": 14,
+   "from": 150720,
+   "to": 154560,
+   "kind": "slur",
+   "bar": 27
+  },
+  {
+   "v": 14,
+   "from": 156480,
+   "to": 160320,
+   "kind": "slur",
+   "bar": 28
+  },
+  {
+   "v": 14,
+   "from": 162240,
+   "to": 166080,
+   "kind": "slur",
+   "bar": 29
+  },
+  {
+   "v": 14,
+   "from": 168000,
+   "to": 171840,
+   "kind": "slur",
+   "bar": 30
+  },
+  {
+   "v": 14,
+   "from": 341760,
+   "to": 342240,
+   "kind": "slur",
+   "bar": 60
+  },
+  {
+   "v": 14,
+   "from": 342720,
+   "to": 343200,
+   "kind": "slur",
+   "bar": 60
+  },
+  {
+   "v": 14,
+   "from": 343680,
+   "to": 345120,
+   "kind": "slur",
+   "bar": 60
+  },
+  {
+   "v": 14,
+   "from": 347520,
+   "to": 348000,
+   "kind": "slur",
+   "bar": 61
+  },
+  {
+   "v": 14,
+   "from": 348480,
+   "to": 348960,
+   "kind": "slur",
+   "bar": 61
+  },
+  {
+   "v": 14,
+   "from": 349440,
+   "to": 350880,
+   "kind": "slur",
+   "bar": 61
+  },
+  {
+   "v": 14,
+   "from": 353280,
+   "to": 353760,
+   "kind": "slur",
+   "bar": 62
+  },
+  {
+   "v": 14,
+   "from": 354240,
+   "to": 354720,
+   "kind": "slur",
+   "bar": 62
+  },
+  {
+   "v": 14,
+   "from": 355200,
+   "to": 356640,
+   "kind": "slur",
+   "bar": 62
+  },
+  {
+   "v": 14,
+   "from": 421440,
+   "to": 425280,
+   "kind": "slur",
+   "bar": 74
+  },
+  {
+   "v": 14,
+   "from": 427200,
+   "to": 431040,
+   "kind": "slur",
+   "bar": 75
+  },
+  {
+   "v": 14,
+   "from": 432960,
+   "to": 436800,
+   "kind": "slur",
+   "bar": 76
+  },
+  {
+   "v": 14,
+   "from": 438720,
+   "to": 442560,
+   "kind": "slur",
+   "bar": 77
+  },
+  {
+   "v": 14,
+   "from": 444480,
+   "to": 448320,
+   "kind": "slur",
+   "bar": 78
+  },
+  {
+   "v": 14,
+   "from": 450240,
+   "to": 454080,
+   "kind": "slur",
+   "bar": 79
+  },
+  {
+   "v": 14,
+   "from": 606720,
+   "to": 608160,
+   "kind": "slur",
+   "bar": 106
+  },
+  {
+   "v": 14,
+   "from": 608640,
+   "to": 610080,
+   "kind": "slur",
+   "bar": 106
+  },
+  {
+   "v": 14,
+   "from": 618240,
+   "to": 619680,
+   "kind": "slur",
+   "bar": 108
+  },
+  {
+   "v": 14,
+   "from": 620160,
+   "to": 621600,
+   "kind": "slur",
+   "bar": 108
+  },
+  {
+   "v": 14,
+   "from": 634560,
+   "to": 638400,
+   "kind": "slur",
+   "bar": 111
+  },
+  {
+   "v": 14,
+   "from": 640320,
+   "to": 644160,
+   "kind": "slur",
+   "bar": 112
+  },
+  {
+   "v": 14,
+   "from": 646080,
+   "to": 649920,
+   "kind": "slur",
+   "bar": 113
+  },
+  {
+   "v": 14,
+   "from": 651840,
+   "to": 655680,
+   "kind": "slur",
+   "bar": 114
+  },
+  {
+   "v": 14,
+   "from": 657600,
+   "to": 661440,
+   "kind": "slur",
+   "bar": 115
+  },
+  {
+   "v": 14,
+   "from": 663360,
+   "to": 667200,
+   "kind": "slur",
+   "bar": 116
+  }
+ ],
+ "dyn": [],
+ "rules": [],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree. The two are not fully independent (kuwitt may have started from CCARH's data: data/sources/mass-b-minor/SOURCE.md); the BG scan itself was not reached (IMSLP asks a human check). Spot checks against Bach's Dresden parts (D-Dl Mus.2405-D-21, SLUB, Public Domain Mark): docs/wtc/readings/mass/README.md.",
+  "\"Vivace\" is the tempo word of CCARH's header (D:Vivace); kuwitt's file has no tempo word. It is recorded, not played: the game plays the movement at its own tempo.",
+  "p and f are played as the game plays Busoni's printed levels (the owner's ruling, 1 Dec 2026): terraced, modest (a phone ×0.65), before the first printed level the voices play mf (D404); on the synthesized sounds mostly as tone (sound.ts toneAll).",
+  "Tromba I, bar 9: a slur from beat 1.5 to bar 9 beat 3.5 only in CCARH: left out",
+  "Tromba I, bar 9: a slur from beat 2 to bar 9 beat 3.5 only in kuwitt: left out",
+  "Violino II, bar 103: a slur from beat 3 to bar 103 beat 3.75 only in kuwitt: left out"
+ ]
+}

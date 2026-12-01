@@ -88,6 +88,17 @@ soloSoprano/ soloAlto/ soloTenor/ soloBass/  VocalSet (Julia Wilkins, Prem Seeth
          (the alto's F3-G3 as before), crossfaded over 280 ms, their spectra matched to the takes' mean,
          a slow pitch wander of 4 cents added; no repetition of one stretch. Scripts: tools/playback/vocalset/
          (build_straight.py, build_sustain.py).
+voxSop_a/ voxSop_e/ voxSop_i/ voxSop_o/ voxSop_u/ voxAlt_a/ voxAlt_e/ voxAlt_i/ voxAlt_o/ voxAlt_u/ voxTen_a/ voxTen_e/ voxTen_i/ voxTen_o/ voxTen_u/ voxBas_a/ voxBas_e/ voxBas_i/ voxBas_o/ voxBas_u/
+         (the five vowels a e i o u of the four soloists, for the Latin words;
+         20 folders, one note every 2 semitones of the part's range and its top note): the same VocalSet (Wilkins, Seetharaman,
+         Wahl, Pardo, ISMIR 2018; zenodo.org/records/1442513), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), from the
+         same four singers as above: f7 (soprano), f8 (alto), m3 (tenor), m8 (bass). Takes: their "straight" scales, arpeggios
+         and long tones and their slow_forte and slow_piano scales and arpeggios, on each vowel (no vibrato, belt, breathy, fry or
+         fast takes; no long_tones/trill or inhaled). Changed: as soloXxx (D313: notes cut by pitch tracking, pitch held steady,
+         each note made of crossfaded pieces of up to ten takes, pitch-shifted with formants preserved by at most 4 semitones, 7
+         or 9 where the singer does not reach), takes whose spectrum is far from the vowel's mean left out; every note of a singer
+         at one K-weighted loudness (that of the singer's soloXxx set); MP3 96 kbit/s mono. Script:
+         tools/playback/vocalset/build_vowels.py.
 
 Harpsichord and pipe organ for the bench's and the touch game's ensembles (D190; loaded from the website by the single-file pages):
 harpsichord/ harpsichordRel/  Versilian Community Sample Library (VCSL), Versilian Studios LLC: "Harpsichord, Unk" (Harpsi4),

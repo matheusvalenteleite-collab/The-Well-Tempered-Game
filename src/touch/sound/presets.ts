@@ -847,6 +847,36 @@ export const PRESETS: Preset[] = [
  */
 export const TRAVERSO: Preset = { id: "traverso", name: "TRAVERSO", slots: ["traverso", "traverso", "traverso", "organFlute", "organFlute"], room: 0.2 };
 
+/** D1270: CAPELLA's line-ups (Preset.pieces): the Mass's Kyrie I and Cum Sancto Spiritu in score order, then the doubling seats. */
+function capellaPreset(id: string, name: string, choir: boolean): Preset {
+  const [S, A, T, B] = choir ? ["capSopChoir", "capAltChoir", "capTenChoir", "capBasChoir"] : ["capSop", "capAlt", "capTen", "capBas"];
+  return {
+    id,
+    name,
+    slots: [S, A, T, B, "capContinuo"],
+    room: 0,
+    fx: "cathedral",
+    by: {
+      1: [[S, 0]],
+      2: [[S, -0.1], ["capContinuo", 0.06]],
+      3: [[S, -0.12], [A, 0], ["capContinuo", 0.06]],
+      4: [[S, -0.18], [A, -0.06], [T, 0.06], [B, 0.18]],
+      5: [[S, -0.18], [A, -0.06], [T, 0.06], [B, 0.18], ["capContinuo", 0.04]],
+    },
+    pieces: {
+      // Flauto II, Oboe d'amore I, II, Fagotto I, Violino I, II, Viola, Soprano I, II, Alto, Tenore, Basso, Continuo; flute I (doubling oboe d'amore I).
+      "bwv232-01": {
+        13: [["capFlute", 0.3], ["capOboe", 0.22], ["capOboe", 0.34], ["capBassoon", 0.12], ["capViolin", -0.45], ["capViolin", 0.45], ["capViola", -0.28], [S, -0.18], [S, -0.09], [A, 0], [T, 0.09], [B, 0.18], ["capContinuo", 0.04], ["capFlute", 0.26]],
+      },
+      // Tromba I-III, Timpani, Flauto II, Oboe I, Violino I, II, Viola, Soprano I, II, Alto, Tenore, Basso, Continuo; flute I (of oboe I),
+      // oboe II (of flute II), bassoons I, II (of the continuo).
+      "bwv232-12": {
+        15: [["capTrumpet", -0.22], ["capTrumpet", -0.15], ["capTrumpet", -0.08], ["capTimpani", -0.32], ["capFlute", 0.3], ["capOboe", 0.22], ["capViolin", -0.45], ["capViolin", 0.45], ["capViola", -0.28], [S, -0.18], [S, -0.09], [A, 0], [T, 0.09], [B, 0.18], ["capContinuo", 0.04], ["capFlute", 0.26], ["capOboe", 0.34], ["capBassoon", 0.12], ["capBassoon", 0.16]],
+      },
+    },
+  } as Preset;
+}
+
 /**
  * TRIALS (instruments-trials): listening prototypes for the owner, not offered (not in PRESETS or the
  * pop-up's POP_SOUNDS): presetById finds them, as D358's TRIALS once did. Each a band seated narrowly
@@ -875,6 +905,20 @@ export const TRIALS: Preset[] = [
     },
   },
   // (D502: BACH BRASS and D503: MODERN JAZZ QUARTET remade and offered: RETIRED.trialBrass, RETIRED.trialJazz; D501: CLAVICHORD offered, D510 withdrawn.)
+];
+/**
+ * D1270, PROTOTYPES: sounds made for a listening page only (presetById finds them; the renders and the developer's tools use them),
+ * not yet held to the sweeps every offered or trial sound passes (D540's memory budget, D631-D642's reach and seats, D526's drums):
+ * each must pass them before it joins TRIALS or PRESETS.
+ * CAPELLA, the Baroque church ensemble with singers (capella.ts); CAPELLA CHOIR three singers to a part; CAPELLA 440 the same at
+ * today's pitch (the comparison the owner asked for). The singers in a row in front (within ±0.2), the violins I left and II right
+ * (facing each other, as many period bands seat them), the viola left of centre, the winds and brass behind on the right and left,
+ * the continuo in the middle. Known before it can join: un-slimmed, Cum Sancto decodes about 148 MB (the budget is 25).
+ */
+export const PROTOTYPES: Preset[] = [
+  capellaPreset("capella", "CAPELLA", false),
+  capellaPreset("capellaChoir", "CAPELLA CHOIR", true),
+  capellaPreset("capella440", "CAPELLA 440", false),
 ];
 /** D632: each sound's own per-piece line-ups as written here (Preset.pieces before OCTAVE_SEATS: the seat chooser's starting point). */
 export const OWN_PIECES: Readonly<Record<string, Preset["pieces"]>> = Object.fromEntries([...PRESETS, ...TRIALS].map((p) => [p.id, p.pieces]));

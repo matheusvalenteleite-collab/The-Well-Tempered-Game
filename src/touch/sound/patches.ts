@@ -1,6 +1,7 @@
 /** Every patch (PATCHES). Moved from sound.ts (code audit, Phase 2, D1119); move only. */
 import { ABBEY_GUITAR_SHELF, ABBEY_PIANO_SHELF, ABBEY_SEND, ABBEY2_BASS_PHONE_EXCITE, ABBEY2_LEVEL, ABBEY2_SEND, BAND_CELLO_PHONE_LIFT, BAND_SEND, BASS_PHONE_LIFT, BOSSA_GUITAR_PHONE_LIFT, BOSSA_PIANO_SHELF, BOSSA_SEND, BOSSA2_BASS_PHONE_EXCITE, BOSSA2_SEND, BOSSA2_SUBTONE, BOSSA2_THUMB, BRASS_BASS_PHONE_HP, BRASS_BASS_PHONE_LIFT, BRASS_BASS_R, BRASS_BASS_SEND, BRASS_HORN_PHONE_LIFT, BRASS_SEND, BRASS_TONGUE, CELLO_PHONE_LIFT, CHORO_BASS_PHONE_LIFT, CHORO_CAVACO_HP, CHORO_CAVACO_SHELF, CHORO_SEND, CHORO2_BANDOLIM_SHELF, CHORO2_COURSES, CHORO2_FLUTE_SHELF, CHORO2_SEND, CHORO2_TREMOLO, CONSOLE_CELLO_PHONE_LIFT, CONSORT_CELLO_PHONE_LIFT, CONSORT_SEND, CONTINUO, CONTINUO_CELLO, CONTINUO_HARPSI, HARPSI_SAMPLED, JAZZ_BASS_PHONE_EXCITE, JAZZ_BASS_PHONE_LIFT, JAZZ_BASS_WOOD, JAZZ_GUITAR_SHELF, JAZZ_I6_LEVEL, JAZZ_MOTOR, JAZZ_PIANO_SHELF, JAZZ_SAX_SHELF, JAZZ_SEND, KRAUT_ECHO, KRAUT_GUITAR_SHELF, KRAUT_SEND, KRAUT2_LEVEL, KRAUT2_MOOG_PHONE_LIFT, KRAUT2_SEND, LAYER, LOW_PHONE_LIFT, OR_BASSOON, OR_HORN, OR_OBOE, OR_ORGAN, OR_PEDAL, ORCH_SEND, ORCH_STAGE_DB, ORGAN_SEND, P, PIANO_ONE, PIANO_PHONE_LIFT, PIZZ_PHONE_LIFT, ROCK_BASS_PHONE_LIFT, ROCK_BASS_WOOD, SALON_SEND, SALSA_BASS_PHONE_LIFT, SALSA_BASS_ROUND, SALSA_PIANO_SHELF, SALSA_SEND, SALSA2_BASS_LEVEL, SALSA2_BASS_PHONE_EXCITE, SALSA2_BITE, SALSA2_SEND, SALSA2_TRES_COURSES, SALSA2_TRES_SHELF, SALSA2_TRUMPET_LEVEL, SEA_SEND, SING_A, stagePart, STRING_BOW, TRIAL_SEND, TRIO_BASSOON_PHONE_LIFT, TRIO_CELLO, TRIO_COMPASS, TRIO_HARPSI, TRIO_OBOE1, TRIO_SEND, TRIO_SWELL, TRIO_TONGUE, VAUD_SEND, VOICE_SEND, WIND_TONGUE } from "./patch-tuning.ts";
 import type { Patch } from "./patch-types.ts";
+import { CAPELLA_PATCHES } from "./capella.ts";
 
 export const PATCHES = {
   // Strings and winds (ACOUSTIC).
@@ -696,6 +697,8 @@ export const PATCHES = {
   orViolin2: P({ osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], filter: { freq: 4.5, q: 0.7, env: 1.4, envDecay: 0.2 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, send: ORCH_SEND, level: 0.5, sample: "consortViolin", bow: STRING_BOW, one: {}, continuo: [stagePart(OR_OBOE, ORCH_STAGE_DB.winds, 2, 0.1, 3), stagePart(OR_ORGAN, ORCH_STAGE_DB.organ, 3, 0)] }),
   orViola: P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3.2, q: 0.8, env: 1.6, envDecay: 0.15 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, send: ORCH_SEND, level: 0.5, sample: "consortViola", bow: STRING_BOW, one: {}, continuo: [stagePart(OR_HORN, ORCH_STAGE_DB.horn, 2, 0.16, 3), stagePart(OR_ORGAN, ORCH_STAGE_DB.organ, 3, 0)] }),
   orCello: P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.6, envDecay: 0.15 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, send: ORCH_SEND, level: 0.4, sample: "consortCello", bow: STRING_BOW, one: {}, phoneLift: CELLO_PHONE_LIFT, continuo: [stagePart(OR_BASSOON, ORCH_STAGE_DB.winds, 1, 0.08, 3), stagePart(OR_PEDAL, ORCH_STAGE_DB.pedal, 3, 0)] }),
+  // D1270 (trial): CAPELLA's singers and orchestra (capella.ts).
+  ...CAPELLA_PATCHES,
 } satisfies Record<string, Patch>;
 
 export type PatchId = keyof typeof PATCHES;

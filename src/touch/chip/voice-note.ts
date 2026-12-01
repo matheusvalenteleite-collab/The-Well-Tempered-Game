@@ -3,6 +3,13 @@ import { type Play, together, togetherAll, type Voicing } from "./play-types.ts"
 import type { Bag } from "./bag.ts";
 import { CONTINUO_OCTAVE, type Sounding } from "./damping.ts";
 import { folderOf, loaded, loadOne, MAX_SHIFT_ANY, nearestSample, SAMPLED, setFor, setUnreachable } from "../sampled.ts";
+
+/** D1270: a set has a loaded recording within `shift` semitones of `midi` (else its own is asked for). */
+function hasLoaded(set: string, midi: number, shift: number): boolean {
+  const n = nearestSample(set, midi);
+  if (n === null || Math.abs(n - midi) > shift) return false;
+  return !!loaded(set, n);
+}
 import { halt, leadOf, soundingPitch } from "./basics.ts";
 import { hz } from "../tuning.ts";
 import { CHIP_ENV, tameAt } from "./envelopes.ts";
@@ -20,7 +27,14 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   // had) the patch's synthesized sound stands in, so no note is lost.
   const inst = v.patch?.sample ? SAMPLED[v.patch.sample] : null;
   // D297: an organ's manual above its pedal's compass (sampled.ts setFor).
-  const main = inst ? setFor(inst, midi) : "";
+  // D1270 (trial): a singer's recording on the vowel sung (SampledInstrument.vowels; Play.sung), the "a" standing in until it has loaded.
+  const vset = inst?.vowels && p.sung && p.sung.vowel !== "a" ? inst.vowels[p.sung.vowel] : undefined;
+  const main0 = inst ? setFor(inst, midi) : "";
+  const main = vset && !setUnreachable(vset) && hasLoaded(vset, midi, inst!.maxShift ?? MAX_SHIFT_ANY) ? vset : main0;
+  if (vset && main !== vset && !setUnreachable(vset)) {
+    const vn = nearestSample(vset, midi);
+    if (vn !== null) loadOne(self.ctx, vset, vn);
+  }
   if (v.patch && inst && !setUnreachable(main)) {
     // D631: the written pitch, read from the nearest recording (D405's and D505's octave folds withdrawn: sampled.ts reachOf).
     midi = soundingPitch(v.patch, midi);
@@ -218,6 +232,18 @@ export function noteNow(self: Chip, midi: number, at: number, dur: number, v: Vo
     const main = self.noteNow(midi, at, dur, v, { ...p, unison: undefined });
     const twin = self.noteNow(midi, at + late, Math.max(0.03, dur - late), { ...v, patch: uni.patch, ...(uni.pan !== undefined ? { pan: uni.pan } : {}) }, { ...p, unison: undefined, couple: false, lead: false, touch: undefined, trill: undefined, level: (p.level ?? 1) * uni.level, ...(uni.detune ? { detune: (p.detune ?? 0) + uni.detune } : {}) });
     return together([main, twin], 0);
+  }
+  // D1270 (trial), CAPELLA's small choir (Patch.vox.section): the part sung by `n` more singers on the same recordings, each a few
+  // cents and ms apart, entered elsewhere in the recording, a little softer, beside the first.
+  const sec = v.patch?.vox?.section;
+  if (sec && sec.n > 0 && p.voxTwin === undefined && !p.lead) {
+    const all: Sounding[] = [self.noteNow(midi, at, dur, v, { ...p, voxTwin: 0 })];
+    for (let k = 1; k <= sec.n; k++) {
+      const sign = k % 2 ? 1 : -1;
+      const late = (sec.lateMs * (0.6 + 0.5 * k)) / 1000;
+      all.push(self.noteNow(midi, at + late, Math.max(0.05, dur - late), { ...v, pan: Math.max(-1, Math.min(1, v.pan + sign * sec.pan * k)) }, { ...p, voxTwin: k, couple: false, level: (p.level ?? 1) * 10 ** (sec.db / 20), detune: (p.detune ?? 0) + sign * sec.cents * (0.7 + 0.4 * k) }));
+    }
+    return togetherAll(all.map((x) => [x, 0] as [Sounding, number]));
   }
   // D311: the player's touch across its bar: its landing shapes the attack, by the preset's family.
   // TRIAL (sound.ts toneAll): the reading's planned level as the tone on a chip, console or synthesizer.
