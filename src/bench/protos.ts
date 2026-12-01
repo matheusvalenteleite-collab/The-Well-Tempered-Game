@@ -71,6 +71,15 @@ export interface Options {
   coach?: "thumbs" | "dynamics" | "slide" | "colour" | "sigh" | "ring";
   /** D280: the passage played by the game, the thumbs shown (the tutorial's demonstration); or, playing, a guide thumb for each next note. */
   demo?: boolean;
+  /**
+   * D1291, LISTEN: nobody plays. Every voice of the piece is the band's (the played voice too, with its divisi and doublings), as
+   * the offline renderers' silent stand-in line gave (tools/touch/render-check/standin.cjs, D1142), without Herr Bach's taps. The
+   * played voice's track is kept for the drawing and marked played as its notes pass; nothing is judged. One silent beat's lead,
+   * no count-in click; the drums' bars counted from the piece's start, so a run begun mid-piece keeps the whole run's pattern.
+   */
+  allBand?: boolean;
+  /** D1292, LISTEN's jumps: the notes already sounding at the start tick (ties, suspensions, pedal points) sounded from it for what is left of them. */
+  carry?: boolean;
   guide?: boolean;
   /** D314: the ornament's first-time hint (as THE ORNAMENT lesson teaches it): a guide thumb shaking on the bars as an ornamented note comes, till one is shaken. */
   ornHint?: boolean;
