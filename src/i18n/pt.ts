@@ -599,6 +599,7 @@ export const PT: Record<string, string> = {
   "DRUMS": "BATERIA",
   "ON": "LIGADA",
   "OFF": "DESLIGADA",
+  "CLEAR VOICE": "VOZ CLARA",
   "STYLE": "ESTILO",
   "BUSONI ON THIS FUGUE": "BUSONI SOBRE ESTA FUGA",
   "our translation": "tradução nossa",
