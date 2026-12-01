@@ -13,7 +13,6 @@ export const PATCHES = {
   flute: P({ osc: [{ wave: "sine" }, { wave: "triangle", octave: 1, gain: 0.15 }], amp: { a: 0.05, d: 0.1, s: 0.9, r: 0.1 }, vib: { depth: 10, rate: 5, delay: 0.2 }, breath: 0.12, level: 0.55 }),
   clarinet: P({ osc: [{ wave: "square", gain: 0.7 }, { wave: "sine", gain: 0.5 }], filter: { freq: 3, q: 0.7 }, amp: { a: 0.03, d: 0.5, s: 0.6, r: 0.1 }, vib: { depth: 4, rate: 5, delay: 0.4 }, level: 0.38 }),
   bassoon: P({ osc: [{ wave: "reed" }, { wave: "sine", gain: 0.6 }], filter: { freq: 2.4, q: 1, env: 1.3, envDecay: 0.1 }, amp: { a: 0.04, d: 0.4, s: 0.6, r: 0.1 }, vib: { depth: 4, rate: 5, delay: 0.4 }, level: 0.52 }),
-  recorder: P({ osc: [{ wave: "triangle" }, { wave: "sine", octave: 1, gain: 0.1 }], amp: { a: 0.03, d: 0.1, s: 0.92, r: 0.06 }, vib: { depth: 6, rate: 5.2, delay: 0.35 }, breath: 0.08, level: 0.55 }),
   viol: P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3.4, q: 0.7, env: 1.6, envDecay: 0.15 }, amp: { a: 0.04, d: 0.5, s: 0.45, r: 0.12 }, vib: { depth: 4, rate: 5, delay: 0.5 }, level: 0.48 }),
   harpsichord: P({ osc: [{ wave: "saw", gain: 0.7 }, { wave: "triangle", gain: 0.5 }, { wave: "pulse25", octave: 1, gain: 0.2 }], filter: { freq: 6, q: 0.8, env: 2, envDecay: 0.12 }, amp: { a: 0.002, d: 0.9, s: 0, r: 0.08 }, level: 0.38 }),
   harpsiBass: P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 4.2, q: 0.8, env: 2, envDecay: 0.2 }, amp: { a: 0.002, d: 1.2, s: 0, r: 0.08 }, level: 0.48 }),
@@ -29,14 +28,12 @@ export const PATCHES = {
   rhythmGuitar: P({ osc: [{ wave: "square", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 1400, hz: true, q: 0.9, env: 1.8, envDecay: 0.08 }, amp: { a: 0.003, d: 0.45, s: 0.15, r: 0.08 }, drive: 1.8, level: 0.26 }),
   rockOrgan: P({ osc: [{ wave: "organ" }], amp: { a: 0.01, d: 0.1, s: 1, r: 0.06 }, vib: { depth: 8, rate: 6.5, delay: 0 }, trem: { depth: 0.15, rate: 6.5 }, level: 0.32 }),
   bassGuitar: P({ osc: [{ wave: "square" }, { wave: "sine", gain: 0.8 }], filter: { freq: 3, q: 1, env: 2, envDecay: 0.15 }, amp: { a: 0.004, d: 0.5, s: 0.6, r: 0.08 }, level: 0.5 }),
-  altoSax: P({ osc: [{ wave: "reed" }, { wave: "sine", gain: 0.5 }], filter: { freq: 3.8, q: 1.6, env: 1.5, envDecay: 0.15 }, amp: { a: 0.04, d: 0.2, s: 0.85, r: 0.12 }, vib: { depth: 14, rate: 4.8, delay: 0.3 }, drive: 0.8, breath: 0.08, level: 0.36 }),
   mutedTrumpet: P({ osc: [{ wave: "square", gain: 0.6 }, { wave: "sine", gain: 0.5 }], filter: { freq: 2.6, q: 2.2, env: 2, envDecay: 0.12 }, amp: { a: 0.03, d: 0.5, s: 0.5, r: 0.1 }, vib: { depth: 8, rate: 5.2, delay: 0.35 }, level: 0.34 }),
   vibraphone: P({ osc: [{ wave: "sine" }, { wave: "sine", octave: 2, gain: 0.25 }], amp: { a: 0.002, d: 1.6, s: 0, r: 0.2 }, trem: { depth: 0.3, rate: 5 }, level: 0.5 }),
   jazzPiano: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.25 }], filter: { freq: 6, q: 0.7, env: 1.5, envDecay: 0.3 }, amp: { a: 0.003, d: 1.2, s: 0, r: 0.1 }, level: 0.36 }),
   uprightBass: P({ osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 1, env: 1.5, envDecay: 0.1 }, amp: { a: 0.006, d: 0.6, s: 0, r: 0.08 }, level: 0.55 }),
   nylonGuitar: P({ osc: [{ wave: "triangle" }, { wave: "square", gain: 0.15 }], filter: { freq: 3.5, q: 1, env: 2, envDecay: 0.08 }, amp: { a: 0.003, d: 0.65, s: 0, r: 0.1 }, level: 0.42 }),
   rhodes: P({ osc: [{ wave: "sine" }, { wave: "bell", gain: 0.25 }], amp: { a: 0.003, d: 1.4, s: 0, r: 0.15 }, trem: { depth: 0.2, rate: 4.5 }, level: 0.36 }),
-  softFlute: P({ osc: [{ wave: "sine" }], amp: { a: 0.07, d: 0.1, s: 0.9, r: 0.12 }, vib: { depth: 8, rate: 4.8, delay: 0.3 }, breath: 0.15, level: 0.35 }),
   softBass: P({ osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.4 }], amp: { a: 0.01, d: 0.8, s: 0.3, r: 0.1 }, level: 0.55 }),
   // Voices (the Swingle Singers' "dah", "doo", "bah", "dm").
   sopDah: P({ osc: [{ wave: "saw" }], vowel: [800, 1150], amp: { a: 0.04, d: 0.2, s: 0.8, r: 0.1 }, vib: { depth: 12, rate: 5.5, delay: 0.25 }, level: 0.9 }),
@@ -122,18 +119,12 @@ export const PATCHES = {
   // triangle body under any edge, each its own way of speaking, a slow vibrato in the sustained ones.
   /** A sung "oo" over a soft body: the vocal top of a stile antico consort. */
   choirOo: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.35 }, { wave: "sine", gain: 0.5 }], vowel: [480, 950], amp: { a: 0.09, d: 0.3, s: 0.85, r: 0.16 }, vib: { depth: 9, rate: 5, delay: 0.3 }, level: 0.6 }),
-  /** The cornett: a lip-blown treble, likened to the voice; soft-edged, a little breath. */
-  cornetto: P({ osc: [{ wave: "triangle", gain: 0.7 }, { wave: "sine", gain: 0.6 }, { wave: "saw", gain: 0.2 }], filter: { freq: 3.4, q: 1, env: 1.6, envDecay: 0.15 }, amp: { a: 0.04, d: 0.3, s: 0.82, r: 0.1 }, vib: { depth: 6, rate: 5, delay: 0.3 }, breath: 0.04, level: 0.33 }),
   /** The sackbut: the stile antico's tenor and bass brass, round and dark. */
   sackbut: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.3 }, { wave: "sine", gain: 0.5 }], filter: { freq: 2.2, q: 0.9, env: 1.8, envDecay: 0.25 }, amp: { a: 0.06, d: 0.4, s: 0.82, r: 0.14 }, vib: { depth: 3, rate: 4.6, delay: 0.5 }, level: 0.35 }),
   /** The viola da gamba: a bowed tenor and bass, sustained, darker than the cello (the bass viol's seventh string reaches A1). */
   gamba: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.35 }, { wave: "sine", gain: 0.4 }], filter: { freq: 2.8, q: 0.8, env: 1.4, envDecay: 0.2 }, amp: { a: 0.06, d: 0.5, s: 0.72, r: 0.16 }, vib: { depth: 6, rate: 4.6, delay: 0.4 }, level: 0.37 }),
   /** The violone: the bowed bass, round, slow to speak. */
   violone: P({ osc: [{ wave: "sine", gain: 0.8 }, { wave: "triangle", gain: 0.6 }, { wave: "saw", gain: 0.22 }], filter: { freq: 2.5, q: 0.7, env: 1.3, envDecay: 0.2 }, amp: { a: 0.07, d: 0.5, s: 0.7, r: 0.18 }, vib: { depth: 5, rate: 4.5, delay: 0.45 }, level: 0.42 }),
-  /** The oboe d'amore: the oboe's darker, sweeter cousin. */
-  oboeDamore: P({ osc: [{ wave: "reed", gain: 0.7 }, { wave: "sine", gain: 0.7 }], filter: { freq: 2.8, q: 0.9, env: 1.3, envDecay: 0.12 }, amp: { a: 0.06, d: 0.2, s: 0.86, r: 0.12 }, vib: { depth: 6, rate: 4.8, delay: 0.35 }, breath: 0.06, level: 0.43 }),
-  /** The basset horn: a dark, breathing clarinet, for the laments' inner voices. */
-  bassetHorn: P({ osc: [{ wave: "square", gain: 0.45 }, { wave: "sine", gain: 0.8 }], filter: { freq: 2.2, q: 0.6 }, amp: { a: 0.07, d: 0.3, s: 0.85, r: 0.14 }, vib: { depth: 4, rate: 4.5, delay: 0.45 }, breath: 0.1, level: 0.32 }),
   /** The traverso: the baroque flute, breathier and softer than the modern one. */
   traverso: P({ osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.25 }, { wave: "sine", octave: 1, gain: 0.08 }], amp: { a: 0.06, d: 0.15, s: 0.88, r: 0.12 }, vib: { depth: 7, rate: 4.6, delay: 0.35 }, breath: 0.18, level: 0.36 }),
   /** The theorbo: a plucked bass, long-ringing and round. */
@@ -331,7 +322,6 @@ export const PATCHES = {
    * D1134: the Cornet (a solo mixture for a cantus firmus, the Sesquialtera's family: Gedackt 8', Flöte 4', Nasard 2 2/3', Blockflöte 2', Terz 1 3/5',
    * the upper ranks a few cents off, a flute's chiff): the hymn's alternative colour on the listening page.
    */
-  orgCornet: P({ osc: [{ wave: "stopGedackt", gain: 0.62 }, { wave: "sine", octave: 1, detune: 0.8, gain: 0.3 }, { wave: "sine", octave: Math.log2(3), detune: -1.5, gain: 0.24 }, { wave: "sine", octave: 2, detune: 1.1, gain: 0.17 }, { wave: "sine", octave: Math.log2(5), detune: -2.2, gain: 0.15 }], chiff: { level: 0.2, time: 0.025, at: 3 }, breath: 0.006, amp: { a: 0.018, d: 0.05, s: 1, r: 0.06 }, send: ORGAN_SEND, level: 0.3, pipe: { case: 0.12, cents: 0.6 } }),
   /**
    * D357: the plenum's pedal has its 16' (a Subbass, synthesized: `under`, the octave below the key, as
    * one note with the recording). D349 took the recordings for 16' and 8'; measured, they sound at 8'
