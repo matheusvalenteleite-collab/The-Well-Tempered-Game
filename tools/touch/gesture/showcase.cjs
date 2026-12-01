@@ -1,4 +1,4 @@
-// D1171, A GESTURE SHOWCASE: a few held notes through the real engine offline (a phone context, the player's note alone, MECH.synth's
+// D1177, A GESTURE SHOWCASE: a few held notes through the real engine offline (a phone context, the player's note alone, MECH.synth's
 // Play.hands), each with a timeline of gestures, so every gradation of a gesture is heard on one long note (the owner, on round two:
 // "Maybe the sample didn't showcase all gradations"). A `ramp` sends the shake (or the push) rising evenly from `from` to `to` over
 // [t0, t1] s after the note's start, every 50 ms.

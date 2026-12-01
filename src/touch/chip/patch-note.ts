@@ -170,7 +170,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     const bg = bag.add(ctx.createGain());
     bg.gain.value = pt.breath * 2;
     if (BREATH_LAB.air) {
-      // D1171 (a listening-page switch, off): the breath as air above the note, not a rush at twice its pitch (the owner: "a weird
+      // D1177 (a listening-page switch, off): the breath as air above the note, not a rush at twice its pitch (the owner: "a weird
       // low hiss"); each note's noise from its own place in the one-second loop.
       bp.frequency.value = Math.min(9000, Math.max(3000, f0 * 2));
       bp.Q.value = 0.8;

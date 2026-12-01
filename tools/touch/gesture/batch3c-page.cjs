@@ -1,4 +1,4 @@
-// D1171, BATCH 3 ROUND THREE'S LISTENING PAGE (public/dev/batch3c-gestures/): the wavs tools/touch/gesture/render-hands.cjs rendered from
+// D1177, BATCH 3 ROUND THREE'S LISTENING PAGE (public/dev/batch3c-gestures/): the wavs tools/touch/gesture/render-hands.cjs rendered from
 // the jobs in tools/touch/gesture/batch3c-jobs.json and showcase.cjs's batch3c-showcase.json, each matched in loudness to its section's TODAY through the phone model (two 600 Hz
 // high-passes, ebur128: D508), as mp3s, with levels.json (each clip before and after the match: the gesture's own loudness change).
 // Writes index.html (a whole page, for the repository) and fragment.html (the same body for a claude.ai artifact).

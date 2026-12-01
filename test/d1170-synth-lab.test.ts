@@ -13,7 +13,7 @@ import { Chip, voicing } from "../src/touch/chip.ts";
 import { setPreset } from "../src/touch/sound.ts";
 
 test("D1170: the lab: setLab sets a candidate and puts the rest back to the defaults", () => {
-  assert.deepEqual(LAB_DEFAULTS, { son: { flick: "scoop", push: "ladder", shake: "graded2", big: false }, gb: { flick: "echo", push: "dutyCrush", shake: "arp" }, tom: { flick: "swoop", push: "throw", shake: "rotary" } }, "D1171: the owner's picks and round three's designs the defaults");
+  assert.deepEqual(LAB_DEFAULTS, { son: { flick: "scoop", push: "ladder", shake: "graded2", big: false }, gb: { flick: "echo", push: "dutyCrush", shake: "arp" }, tom: { flick: "swoop", push: "throw", shake: "rotary" } }, "D1177: the owner's picks and round three's designs the defaults");
   setLab({ son: { push: "phaser" } });
   assert.equal(SYNTH_LAB.son.push, "phaser");
   assert.equal(SYNTH_LAB.son.flick, LAB_DEFAULTS.son.flick);
@@ -98,7 +98,7 @@ for (const [preset, kind, lab] of LABS) {
   });
 }
 
-test("D1171: the breath's air: a listening-page switch, off by default", async () => {
+test("D1177: the breath's air: a listening-page switch, off by default", async () => {
   const { BREATH_LAB } = await import("../src/touch/synth-lab.ts");
   assert.equal(BREATH_LAB.air, false);
   for (const air of [false, true]) {

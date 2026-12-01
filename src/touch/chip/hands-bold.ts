@@ -37,7 +37,7 @@ export interface HandsChain {
   gate: GainNode | null;
   ring: { g: GainNode; depth: GainNode } | null;
   crush: { shaper: WaveShaperNode; wet: GainNode; dry: GainNode; bits: number } | null;
-  /** D1171 TOMITA: the distance's lowpass (open at rest; the rotary's tone wobble moves it too). */
+  /** D1177 TOMITA: the distance's lowpass (open at rest; the rotary's tone wobble moves it too). */
   dist: BiquadFilterNode | null;
   out: AudioNode;
 }
@@ -154,7 +154,7 @@ export function handsChain(self: Chip, kind: string, src: AudioNode, o: { pt: Pa
     ch.crush = { shaper, wet, dry, bits: LAB.gb.bits[0] };
     ch.gate = gt;
   } else if (kind === "tomita") {
-    // D1171: the distance's lowpass (open at rest) and a gate for the rotary's level.
+    // D1177: the distance's lowpass (open at rest) and a gate for the rotary's level.
     const lp = bag.add(ctx.createBiquadFilter());
     lp.type = "lowpass";
     lp.frequency.value = 18000;
@@ -193,7 +193,7 @@ export interface BoldParts {
   /** The note after its envelope, and where it goes (the echo's tap and its way out). */
   dyn: GainNode;
   outTo: AudioNode;
-  /** D1171: the note's bus (where the TOMITA throw's stereo echoes go). */
+  /** D1177: the note's bus (where the TOMITA throw's stereo echoes go). */
   bus: AudioNode;
   lfos: AudioScheduledSourceNode[];
   bag: Bag;
@@ -239,7 +239,7 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
     snh.gain.value = 0;
     s.connect(snh);
     for (const c of cutoffCents) snh.connect(c);
-    // D1171: the patch's own filter jumps with it (the ladder rests above it, so alone its jumps were hidden: the owner's "too shy")
+    // D1177: the patch's own filter jumps with it (the ladder rests above it, so alone its jumps were hidden: the owner's "too shy")
     if (ch?.vcf) for (const f of filters) snh.connect(f.detune);
     return snh;
   };
@@ -310,7 +310,7 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
   // the bloom's unison oscillator, made once
   let unison = false;
 
-  // ---- D1171, round three ----
+  // ---- D1177, round three ----
   /** A source running past the note (an echo's tail), stopped at `until`. */
   const keepUntil = (until: number) => {
     const k = a.bag.src(ctx.createConstantSource());
@@ -453,7 +453,7 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
         pitch.offset.linearRampToValueAtTime(fromCents, now + 0.012);
         pitch.offset.setTargetAtTime(0, now + 0.012, LAB.scoop.tau);
       } else if (fk === "swoop" && pitch) {
-        // D1171: up from an octave below (or the previous written note), past the pitch, settling; a resonant band sweeping up
+        // D1177: up from an octave below (or the previous written note), past the pitch, settling; a resonant band sweeping up
         // through the harmonics; a burst of the space echo.
         const S = LAB.swoop;
         const from = prev && a.t - prev.at < 4 && prev.midi !== a.midi && Math.abs(prev.midi - a.midi) <= 12 ? fromCents : S.fromCents;
@@ -585,7 +585,7 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
         if (v <= 0.33) trimPush = db(boldTrimDb("crush", Math.min(0, v), self.phone, a.pt.hp !== undefined));
         setTrim(now);
       } else if (tom && tom.push === "throw") {
-        // D1171: strong side the tape echo thrown across the field; soft side the note into the distance.
+        // D1177: strong side the tape echo thrown across the field; soft side the note into the distance.
         const T = LAB.throw;
         throwPush = Math.max(0, v);
         setThrow(now);
@@ -610,7 +610,7 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
     // The shake.
     const e = clamp(cmd.e, 0, 1);
     if (son && son.shake === "graded2") {
-      // D1171: vibrato, then the sample-and-hold with the ladder's resonance raised, then a full gate over it; reached sooner.
+      // D1177: vibrato, then the sample-and-hold with the ladder's resonance raised, then a full gate over it; reached sooner.
       const G = LAB.graded2;
       if (a.vib && a.vibLfo) {
         retarget(a.vib.gain, a.vibBase + (G.vibCents - a.vibBase) * Math.min(1, e / G.snh), now, 0.06);
@@ -656,7 +656,7 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
       return;
     }
     if (gb && gb.shake === "arp") {
-      // D1171: no tremolo: a stutter on the eighths, then the sixteenths, then the arpeggiator on the sixteenths (re-struck), then
+      // D1177: no tremolo: a stutter on the eighths, then the sixteenths, then the arpeggiator on the sixteenths (re-struck), then
       // the chip's chord blur; only the band's sounding pitches (none near: the stutter goes on).
       const A = LAB.arp;
       const step8 = beat / 2, step16 = beat / 4;
@@ -726,7 +726,7 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
       return;
     }
     if (tom && tom.shake === "rotary") {
-      // D1171: a theremin's wide vibrato; then a rotating speaker (pitch, level and tone turning together); then the rotor fast and
+      // D1177: a theremin's wide vibrato; then a rotating speaker (pitch, level and tone turning together); then the rotor fast and
       // the tape echo whirling it away.
       const R = LAB.rotary;
       const r = clamp((e - 0.4) / 0.35, 0, 1);
