@@ -41,6 +41,8 @@ fs.mkdirSync(outDir, { recursive: true });
       { const sv = await import('/src/touch/shake-voice.ts'); sv.SHAKE_PROTO.on = !!job.shake3; }
       // D1199: `psychFx` turns PSYCH's guitar pedalboard on (src/touch/psych-fx.ts PSYCH_FX; needs mech.guitar).
       { const pf = await import('/src/touch/psych-fx.ts'); pf.PSYCH_FX.on = !!job.psychFx; }
+      // D1242: `shakeReach`: the shake's reach (src/touch/synth-hands.ts SHAKE_REACH.gain) for the job.
+      { const sh = await import('/src/touch/synth-hands.ts'); sh.SHAKE_REACH.gain = job.shakeReach ?? 1; }
       { const lab = await import('/src/touch/synth-lab.ts'); lab.setLab(job.lab || {}); lab.BREATH_LAB.air = !!job.breathAir; lab.STOP_LAB.smooth = !!job.smoothStop; }
       // D1191: patch overrides for a render (e.g. {tomFlute: {breath: 0}}), put back after
       const sndM = await import('/src/touch/sound.ts');
