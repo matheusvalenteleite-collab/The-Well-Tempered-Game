@@ -487,10 +487,12 @@ function latinBeatRaw(band: LatinBand, plan: LatinPlan, tick: number, beat: numb
       const hits = choroPulse(p % 8, bar, stage, fullP).map((h) => ({ ...h, vel: h.vel * kP }));
       // D522's surdo as the regional's pandeiro hears it (a prelude's as under an entry)
       for (const [piece, pulses, vel, damp] of fullP ? (arc ? choroFull(rows, arc.stage) : rows.full) : rows.quiet) if (piece === "surdo" && pulses.includes(p)) hits.push({ piece, at: 0, vel: vel * kP, ...(damp ? { damp } : {}) });
-      const others: readonly Row[] = !arc ? rows[full ? "full" : "quiet"] : full ? choroFull(rows, arc.stage) : arc.stage >= 3 ? [...rows.quiet, ...rows.full.filter((r) => r[0] === "tamborim").map((r) => [r[0], r[1], r[2] * 0.7] as Row)] : rows.quiet;
+      // D1180 (the "pandeiro" choice): the regional's light percussion heard from the first bar (choroEnsemble), at the pandeiro's level of the moment
+      const others: readonly Row[] = opts.ensemble ? choroEnsemble(rows, stage, fullP) : !arc ? rows[full ? "full" : "quiet"] : full ? choroFull(rows, arc.stage) : arc.stage >= 3 ? [...rows.quiet, ...rows.full.filter((r) => r[0] === "tamborim").map((r) => [r[0], r[1], r[2] * 0.7] as Row)] : rows.quiet;
+      const kO = opts.ensemble ? kP : k;
       for (const [piece, pulses, vel, damp] of others) {
         if (piece.startsWith("pand") || piece === "surdo" || !pulses.includes(p)) continue;
-        hits.push({ piece, at: 0, vel: vel * k, ...(damp ? { damp } : {}) });
+        hits.push({ piece, at: 0, vel: vel * kO, ...(damp ? { damp } : {}) });
       }
       for (const h of hits) {
         if (land && (h.piece === "surdo" || h.piece === "pdBass")) continue;
@@ -551,14 +553,37 @@ function choroFull(rows: { full: readonly Row[]; quiet: readonly Row[] }, stage:
  */
 export interface ChoroOpts {
   pandeiro: boolean;
+  /** D1180: the tamborim, the agogô and the ganzá played from the first bar, lightly (choroEnsemble), and the whole mixed
+   * under the band (band-kits.ts CHORO_ENSEMBLE). */
+  ensemble?: boolean;
 }
 export const CHORO_TODAY: ChoroOpts = { pandeiro: false };
 /** The switch's settings (MECH.choroPerc) as the drummers read them: "pandeiro" MeanRaccoon's, "pandeiro2" biancamartini's. */
 export const CHORO_MODES: Readonly<Record<string, ChoroOpts>> = {
   off: CHORO_TODAY,
-  pandeiro: { pandeiro: true },
+  pandeiro: { pandeiro: true, ensemble: true },
   pandeiro2: { pandeiro: true },
 };
+/**
+ * D1180, the regional's light percussion around the pandeiro (the owner on D1176's B: "I couldn't hear any agogo and ganzá
+ * and tamborim"; measured: the prelude, with no subject, never had the tamborim or the agogô, and the ganzá 34 dB under the
+ * pandeiro; in II/1's first minute, the exposition, they played only in the fills and on the landings, D604's arc letting
+ * them in from the second act, the tamborim's groove in the last 12 s only). With the switch's "pandeiro": under an entry
+ * (and through a prelude) the written rows of the tamborim and the agogô from the first bar, by the arc's stage
+ * (CHORO_ENS_STAGE: the exposition lighter, the arc still climbing), and the ganzá's sixteenths throughout; in an episode the
+ * ganzá and a softer tamborim, the agogô out. Their levels: band-kits.ts CHORO_ENSEMBLE. By the form alone, never the
+ * player's notes.
+ */
+export const CHORO_ENS_STAGE = [0.6, 0.8, 1, 1] as const;
+export function choroEnsemble(rows: { full: readonly Row[]; quiet: readonly Row[] }, stage: number, full: boolean): readonly Row[] {
+  const m = CHORO_ENS_STAGE[stage] ?? 1;
+  const out: Row[] = [];
+  for (const r of rows.full) {
+    if (r[0] === "tamborim" || (full && r[0].startsWith("agogo"))) out.push([r[0], r[1], r[2] * m * (full ? 1 : 0.7), r[3]]);
+  }
+  for (const r of rows.quiet) if (r[0] === "ganza") out.push(r);
+  return out;
+}
 /** D522's stand-ins and the real pandeiro's strokes that take their place (the fills' and landings' too). */
 export const PAND_TO_NEW: Readonly<Partial<Record<LatinPiece, LatinPiece>>> = { pandBass: "pdBass", pandJingle: "pdTip", pandHit: "pdHeel", pandSlap: "pdSlap" };
 /**

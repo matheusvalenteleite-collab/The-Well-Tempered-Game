@@ -9,7 +9,7 @@ import { CHORO_MODES, CHORO_TODAY, choroPulse, latinBeat, latinPlan } from "../s
 import { beatOf, fugueById } from "../src/touch/fugue.ts";
 import { MECH, MECH_DEFAULTS } from "../src/bench/mechanics.ts";
 import { CHORO_PROTO_PIECES, LATIN_FILES, PD2_FILES } from "../src/touch/sampled.ts";
-import { LATIN_LP, PD2_LEVELS } from "../src/touch/chip/band-kits.ts";
+import { CHORO_ENSEMBLE, LATIN_LP, PD2_LEVELS } from "../src/touch/chip/band-kits.ts";
 
 const planOf = (id: string) => {
   const f = fugueById(id);
@@ -73,4 +73,26 @@ test("the files: each piece's recordings on both pandeiros; the jingles not cut 
   // no file shared between the two recordings
   const a = new Set(CHORO_PROTO_PIECES.flatMap((p) => LATIN_FILES[p].flat()));
   assert.ok(CHORO_PROTO_PIECES.flatMap((p) => PD2_FILES[p]!.flat()).every((m) => !a.has(m)));
+});
+
+test("D1180: the \"pandeiro\" choice plays the regional's light percussion from the first bars; PANDEIRO 2 as before", () => {
+  assert.equal(CHORO_MODES.pandeiro.ensemble, true);
+  assert.ok(!CHORO_MODES.pandeiro2.ensemble && !CHORO_TODAY.ensemble);
+  for (const id of ["wtc2p01", "wtc2f01"]) {
+    const { plan, hits } = beatsOf(id, "pandeiro");
+    // the tamborim, the agogô and the ganzá in the groove of the first 16 bars (before: the prelude never had the first
+    // two, the fugue's exposition only in its fills and landings)
+    const early = hits.filter((h) => h.tick < plan.bar1 + 16 * 8 * plan.pulse && !h.role);
+    for (const p of ["tamborim", "agogo", "ganza"]) assert.ok(early.some((h) => h.piece.startsWith(p)), `${id}: ${p} in the groove from the start`);
+    assert.ok(Math.max(...early.filter((h) => h.piece === "tamborim").map((h) => h.vel)) < 0.5, `${id}: the tamborim light`);
+  }
+  // PANDEIRO 2 keeps D604's arc: no tamborim groove in the fugue's exposition
+  const { plan, hits } = beatsOf("wtc2f01", "pandeiro2");
+  assert.ok(!hits.some((h) => h.piece === "tamborim" && !h.role && h.tick < plan.bar1 + 8 * 8 * plan.pulse));
+});
+
+test("D1180: the balance (\"pandeiro\" only): the pandeiro and the surdo under the band, the ganzá past the master's soften", () => {
+  assert.ok((CHORO_ENSEMBLE.db.pdTip ?? 0) <= -3 && (CHORO_ENSEMBLE.db.pdBass ?? 0) <= -3 && (CHORO_ENSEMBLE.db.surdo ?? 0) <= -3);
+  assert.ok((CHORO_ENSEMBLE.lp.ganza ?? 0) >= 8000);
+  assert.equal(LATIN_LP.ganza, undefined, "off: the ganzá as it was");
 });
