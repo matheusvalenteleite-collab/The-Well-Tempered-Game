@@ -61,7 +61,7 @@ export const HANDS = { dead: 0.02, span: HOLD_SPAN, tau: 0.08, shakeTau: 0.25, j
  * D1240): the shake's energy × GAIN, so a modest shake (±0.02-0.03 of the bar at 3-5 Hz, measured 0.3-0.7 before) reaches the
  * designs' middle and top stages (SWITCHED-ON's sample-and-hold and gate, GAME BOY's arpeggiator, TOMITA's rotor). 1: as before.
  */
-export const SHAKE_REACH = { gain: 1 };
+export const SHAKE_REACH = { gain: 2.2 }; // D1242: was 1 (the owner, 1 Dec 2026: "stronger shake")
 
 /** What the reader says at a moment: the flick once (first reading only), the push (-1 toward the soft side .. 1 toward the strong), the shake (0..1). */
 export interface HandsRead {
