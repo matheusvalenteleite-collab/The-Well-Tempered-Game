@@ -442,6 +442,10 @@ const JAZZ_CENTS: Record<string, Record<string, number>> = {
   jazzVibesHard: { C3: 9.5, D3: 10, E3: 9.5, Fs3: 11, Gs3: 11, As3: 10.5, C4: 10.5, D4: 10.5, E4: 10.5, Fs4: 10.5, Gs4: 10, As4: 10.5, C5: 10.5, D5: 10, E5: 10.5, Fs5: 9.5, Gs5: 10, As5: 10, C6: 10, D6: 10, E6: 10 },
   jazzBass: { E1: 0, F1: -2.5, Fs1: 2.5, G1: 11, Gs1: 12, A1: 4, As1: 11.5, B1: 0, C2: 7.5, Cs2: 9, D2: -10.5, Ds2: 12, E2: -2.5, F2: 2.5, Fs2: 3.5, G2: -4, Gs2: 1.5, A2: -4.5, As2: -2.5, B2: 1.5, C3: -6.5, Cs3: -8, D3: -1.5, Ds3: 7, E3: -4.5, F3: -5, Fs3: -8.5, G3: 0.5, Gs3: -3, A3: -2.5, As3: -14, B3: 3.5, C4: 2, Cs4: 14, D4: -0.5, Ds4: -9.5, E4: -8, F4: -4.5, Fs4: -7.5, G4: -9.5 },
   jazzBassHard: { E1: 15, Fs1: 1, Gs1: 19.5, As1: 4, C2: 0, D2: -7.5, E2: -2.5, Fs2: 35, Gs2: 6.5, As2: -0.5, C3: -4.5, D3: 3, E3: -1, Fs3: -7, Gs3: -2.5, As3: -6.5, C4: 0.5, D4: 7, E4: -11.5, Fs4: -3 },
+  // D1285: GUITAR QUARTET's classical guitar (tools/playback/vaquero/build_vaquero.py: Carlos Vaquero's, every fret of six strings;
+  // B1 and D2 the quartertone guitar's seventh string). The high frets of the low strings play sharp, as on the instrument: corrected here.
+  cvGuitar: { B1: -3.5, D2: -3, E2: -4, F2: 6, Fs2: 8, G2: 10, Gs2: 10.5, A2: -1.5, As2: 8, B2: 13.5, C3: 9, Cs3: 8.5, D3: -2.5, Ds3: 5.5, E3: 4, F3: 4.5, Fs3: 4, G3: -1, Gs3: 8.5, A3: 10, As3: 12.5, B3: -4.5, C4: 2, Cs4: 3.5, D4: 6, Ds4: 4, E4: -4, F4: 2.5, Fs4: 2, G4: -0.5, Gs4: 1, A4: 4.5, As4: 5.5, B4: 7.5, C5: 12, Cs5: 19, D5: 2.5, Ds5: 5.5, E5: 7, F5: 6, Fs5: 5.5, G5: 7.5, Gs5: 13.5, A5: 15, As5: 25, B5: 15.5 },
+  cvGuitarLow: { B1: -3.5, D2: -3, E2: -4, F2: 6, Fs2: 8, G2: 10, Gs2: 10.5, A2: 14, As2: 14, B2: 13, C3: 18, Cs3: 14.5, D3: 16.5, Ds3: 19, E3: 43.5, F3: 20, Fs3: 14, G3: 21, Gs3: 20.5, A3: 21.5, As3: 3.5, B3: 24, C4: 16.5, Cs4: 15.5, D4: 26.5, Ds4: 22.5, E4: 39.5, F4: 27, Fs4: 18, G4: 19.5, Gs4: 30.5, A4: 25.5 },
 };
 /**
  * D510, the bass on a phone: each recording's pluck through the 600 Hz phone model (its first 0.15 s) differs from its
@@ -455,7 +459,7 @@ const JAZZ_PHONE_DB: Record<string, Record<string, number>> = {
   jazzBass: { E1: -2.5, F1: -3, Fs1: 1, G1: -6, Gs1: -3, A1: 2, As1: 4, B1: 3, C2: 0.5, Cs2: 4, D2: -6, Ds2: -6, E2: -2, F2: -0.5, Fs2: 1.5, G2: 3, Gs2: -2.5, A2: 1.5, As2: 1.5, B2: -1, C3: 0, Cs3: -4.5, D3: 3, Ds3: 4, E3: -1.5, F3: 3, Fs3: 4, G3: 4, Gs3: 2.5, A3: 4, As3: -1.5, B3: -5.5, C4: -6, Cs4: -5, D4: -6, Ds4: -4.5, E4: 1.5, F4: 2.5, Fs4: -5, G4: 2 },
   jazzBassHard: { E1: -3, Fs1: -1, Gs1: -2, As1: 0.5, C2: -1, D2: -4.5, E2: 0, Fs2: 4, Gs2: 1.5, As2: 2, C3: 3, D3: 1.5, E3: 0.5, Fs3: 4, Gs3: 4, As3: -2, C4: -4.5, D4: -5.5, E4: -0.5, Fs4: -5 },
 };
-const JAZZ_LEN: Record<string, number> = { jazzVibes: 4, jazzVibesSoft: 4, jazzVibesHard: 4, jazzBass: 2.6, jazzBassHard: 2.6 };
+const JAZZ_LEN: Record<string, number> = { jazzVibes: 4, jazzVibesSoft: 4, jazzVibesHard: 4, jazzBass: 2.6, jazzBassHard: 2.6, cvGuitar: 6, cvGuitarLow: 6 };
 /**
  * D503: the brush kit's pieces, filed under note names in jazzBrushes (build_jazz.py): the brushed snare's taps at
  * four dynamics, two strokes each (C3-G3, soft to loud: Swirly's layers 4, 6, 8, 12); the two stirs (C4 softer, D4
@@ -664,7 +668,7 @@ export const TIMP_MIDIS: readonly number[] = [41, 47, 49, 52, 55];
 /** The folder of public/samples a set's files are in (D297: a period set's, its folder's; D514: a kit's, drums/<kit>; D523: the rock kit's). */
 export const folderOf = (set: string) => (set === ROCK_KIT_SET ? "drums/bigRusty" : (KIT_FOLDER[set as KitSet] ?? LAYER_SET[set]?.folder ?? PERIOD[set]?.folder ?? set));
 
-export type SampledId = "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp";
+export type SampledId = "cvGuitar" | "cvGuitarLow" | "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp";
 
 export interface SampledInstrument {
   /** The recordings (a folder of public/samples). */
@@ -904,6 +908,11 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D522, CHORINHO: the classical guitar (recorded every minor third or so, B1-A#5), plucked, its fingers' damping by the note's
   // length (a short note stopped at once, a longer one let ring a little into the next), retuned 3 semitones at most.
   choroGuitar: { extend: { up: 5, down: 5 }, set: "choroGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 3 },
+  // D1285 (GUITAR QUARTET's candidates; no sound plays them yet): the classical guitar recorded at every fret, string by string:
+  // cvGuitar the note where a guitarist takes it in the lowest position (bright, open strings), cvGuitarLow on the lowest string
+  // that reaches it (a bass line on the bass strings: warmer). Below E2 the quartertone guitar's seventh string (B1, D2).
+  cvGuitar: { set: "cvGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 2 },
+  cvGuitarLow: { set: "cvGuitarLow", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 2 },
   jazzBass: { extend: { up: 6, down: 4 }, set: "jazzBass", plucked: true, gain: 2.2, hard: { set: "jazzBassHard", above: JAZZ_BASS_HARD_ABOVE, gain: 1 }, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3, ...(HELD_BASS ? { sustain: JAZZ_BASS_SUSTAIN } : {}) },
   // D523, ABBEY ROAD (and D525, KRAUTROCK): the Gretsch (cleanGuitar/, every minor third E2-D6), the second electric
   // guitar (eguitar/, every minor third C#2-C6), the picked bass (rickBass/, every minor third E1-G3): plucked strings,
