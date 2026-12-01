@@ -441,22 +441,24 @@ export const LATIN_FILES: Readonly<Record<LatinPiece, readonly (readonly number[
   agogoLo: [[97]],
   ganza: [[98, 99], [100, 101]],
   // PROTOTYPE (MECH.choroPerc, off by default: tools/playback/latin/build_choro_perc.py): a real pandeiro's strokes
-  // (MeanRaccoon's "pandeiro A collection", Freesound 844751, CC0), soft and firm takes each; the cuica's low and high strokes
-  // (reinsamba's, Freesound 21723 and 21717, CC BY 4.0). bossaKick plays bossaKit's bass drum (Chip.bossaHit), no file here.
+  // (MeanRaccoon's "pandeiro A collection", Freesound 844751, CC0), soft and firm takes each; D1176: the thumb's strokes
+  // those where the jingles sound with it.
   pdBass: [[12, 13, 14], [15, 16, 17]],
   pdTip: [[18, 19, 20], [21, 22, 23]],
   pdHeel: [[24, 25], [26, 27]],
   pdSlap: [[28, 29, 30]],
-  cuicaLo: [[31, 32, 33]],
-  cuicaHi: [[102, 103, 104]],
-  bossaKick: [],
 };
-/** PROTOTYPE: each cuica recording's settled pitch (Hz, build_choro_perc.py), for retuning it to a pitch of the entry's key. */
-export const CUICA_HZ: Readonly<Record<number, number>> = { 31: 361.5, 32: 364.5, 33: 361.5, 102: 856.4, 103: 873.4, 104: 864.7 };
+/** PROTOTYPE (D1176, MECH.choroPerc "pandeiro2"): the same strokes from a second pandeiro (biancamartini's, Freesound 430766, CC0). */
+export const PD2_FILES: Readonly<Partial<Record<LatinPiece, readonly (readonly number[])[]>>> = {
+  pdBass: [[102, 103, 104], [105, 106, 107]],
+  pdTip: [[108, 109, 110], [111, 112, 113]],
+  pdHeel: [[114, 115], [116, 117]],
+  pdSlap: [[118, 119, 120]],
+};
 /** PROTOTYPE: the pieces MECH.choroPerc adds to CHORINHO's (loaded only with the switch on). */
-export const CHORO_PROTO_PIECES: readonly LatinPiece[] = ["pdBass", "pdTip", "pdHeel", "pdSlap", "cuicaLo", "cuicaHi"];
+export const CHORO_PROTO_PIECES: readonly LatinPiece[] = ["pdBass", "pdTip", "pdHeel", "pdSlap"];
 export const LATIN_SET = "latinPerc";
-const LATIN_LEN: Record<number, number> = { 12: 0.8, 13: 0.8, 14: 0.8, 15: 0.8, 16: 0.8, 17: 0.8, 18: 0.3, 19: 0.3, 20: 0.3, 21: 0.3, 22: 0.3, 23: 0.3, 24: 0.4, 25: 0.4, 26: 0.4, 27: 0.4, 28: 0.4, 29: 0.4, 30: 0.4, 31: 0.25, 32: 0.24, 33: 0.23, 102: 0.19, 103: 0.18, 104: 0.25, 36: 0.79, 37: 0.75, 38: 0.8, 39: 0.8, 40: 0.67, 41: 0.8, 42: 0.8, 43: 0.8, 44: 0.8, 45: 0.72, 46: 0.8, 47: 0.8, 48: 0.8, 49: 0.8, 50: 0.8, 51: 0.8, 52: 0.8, 53: 0.8, 54: 0.8, 55: 0.8, 56: 0.8, 57: 0.8, 58: 0.8, 59: 0.8, 60: 0.9, 61: 0.9, 62: 0.9, 63: 0.9, 64: 0.9, 65: 0.8, 66: 0.8, 67: 0.8, 68: 0.8, 69: 0.8, 70: 0.8, 71: 0.8, 72: 0.8, 73: 0.7, 74: 0.7, 75: 0.71, 76: 0.62, 77: 0.8, 78: 0.8, 79: 0.3, 80: 0.3, 81: 0.3, 82: 0.3, 83: 0.8, 84: 0.8, 85: 0.8, 86: 0.8, 87: 0.8, 88: 0.8, 89: 1.4, 90: 1.4, 91: 1.4, 92: 1.4, 93: 0.4, 94: 0.4, 95: 0.9, 96: 0.9, 97: 1.1, 98: 0.17, 99: 0.18, 100: 0.25, 101: 0.25 };
+const LATIN_LEN: Record<number, number> = { 12: 0.3, 13: 0.3, 14: 0.3, 15: 0.3, 16: 0.3, 17: 0.3, 18: 0.3, 19: 0.3, 20: 0.3, 21: 0.3, 22: 0.3, 23: 0.3, 24: 0.4, 25: 0.4, 26: 0.4, 27: 0.4, 28: 0.4, 29: 0.4, 30: 0.4, 102: 0.3, 103: 0.3, 104: 0.3, 105: 0.3, 106: 0.3, 107: 0.3, 108: 0.3, 109: 0.3, 110: 0.2, 111: 0.3, 112: 0.3, 113: 0.23, 114: 0.4, 115: 0.4, 116: 0.4, 117: 0.4, 118: 0.4, 119: 0.37, 120: 0.4, 36: 0.79, 37: 0.75, 38: 0.8, 39: 0.8, 40: 0.67, 41: 0.8, 42: 0.8, 43: 0.8, 44: 0.8, 45: 0.72, 46: 0.8, 47: 0.8, 48: 0.8, 49: 0.8, 50: 0.8, 51: 0.8, 52: 0.8, 53: 0.8, 54: 0.8, 55: 0.8, 56: 0.8, 57: 0.8, 58: 0.8, 59: 0.8, 60: 0.9, 61: 0.9, 62: 0.9, 63: 0.9, 64: 0.9, 65: 0.8, 66: 0.8, 67: 0.8, 68: 0.8, 69: 0.8, 70: 0.8, 71: 0.8, 72: 0.8, 73: 0.7, 74: 0.7, 75: 0.71, 76: 0.62, 77: 0.8, 78: 0.8, 79: 0.3, 80: 0.3, 81: 0.3, 82: 0.3, 83: 0.8, 84: 0.8, 85: 0.8, 86: 0.8, 87: 0.8, 88: 0.8, 89: 1.4, 90: 1.4, 91: 1.4, 92: 1.4, 93: 0.4, 94: 0.4, 95: 0.9, 96: 0.9, 97: 1.1, 98: 0.17, 99: 0.18, 100: 0.25, 101: 0.25 };
 /** D520/D522: the files a band's percussion plays (MIDI), for its plan: salsa's pieces or chorinho's. */
 export const LATIN_BAND_PIECES: Readonly<Record<"salsa" | "chorinho", readonly LatinPiece[]>> = {
   salsa: ["conga", "slap", "tumba", "bongoHi", "bongoMute", "bongoLo", "bell", "bellLow", "timbalBell", "clave", "hembra", "macho", "rimshot", "cascara"],
