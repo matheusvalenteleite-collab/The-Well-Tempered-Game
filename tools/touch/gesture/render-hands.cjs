@@ -6,7 +6,7 @@
 //   push    out to `amp` of strength from the landing within 0.3 s and held, toward the strong side on one note, the soft on the next
 //   shake   to and fro about the landing, `amp` of strength either way at `rate` Hz, from 0.1 s on
 // usage: PORT=<port> node tools/touch/gesture/render-hands.cjs <out dir> <jobs.json>
-//   jobs: [{name, piece, sound, player, fromBar, secs, solo?: "player", land?, mech?: {synth: true}, hands: {gesture, amp?, rate?, minDur}}]
+//   jobs: [{name, piece, sound, player, fromBar, secs, solo?: "player", land?, mech?: {synth: true}, psychFx?, hands: {gesture, amp?, rate?, minDur}}]
 const { chromium } = require(process.env.PLAYWRIGHT || '/opt/node-tools/node_modules/playwright');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
@@ -39,6 +39,8 @@ fs.mkdirSync(outDir, { recursive: true });
       await loadColours().catch(() => {});
       // D1040 draft: `shake3` turns the shake's own voices on (src/touch/shake-voice.ts SHAKE_PROTO).
       { const sv = await import('/src/touch/shake-voice.ts'); sv.SHAKE_PROTO.on = !!job.shake3; }
+      // D1199: `psychFx` turns PSYCH's guitar pedalboard on (src/touch/psych-fx.ts PSYCH_FX; needs mech.guitar).
+      { const pf = await import('/src/touch/psych-fx.ts'); pf.PSYCH_FX.on = !!job.psychFx; }
       { const lab = await import('/src/touch/synth-lab.ts'); lab.setLab(job.lab || {}); lab.BREATH_LAB.air = !!job.breathAir; lab.STOP_LAB.smooth = !!job.smoothStop; }
       // D1191: patch overrides for a render (e.g. {tomFlute: {breath: 0}}), put back after
       const sndM = await import('/src/touch/sound.ts');
@@ -110,6 +112,8 @@ fs.mkdirSync(outDir, { recursive: true });
           // D1170: 'amps' cycles the shake's width note by note (gentle, harder, hardest)
           else if (hd.gesture === 'shake' && hd.amps) { const am = hd.amps[(held.k - 1) % hd.amps.length]; s = u < 0.1 ? land : land + am * Math.sin(2 * Math.PI * (hd.rate ?? 4.5) * (u - 0.1)); }
           else if (hd.gesture === 'push') { const dir = held.k % 2 ? 1 : -1; s = u < 0.08 ? land : land + dir * (hd.amp ?? 0.4) * Math.min(1, (u - 0.08) / 0.3); }
+          // D1199: 'pushshake': out to `amp` within 0.3 s and held (the fuzz), then to and fro about it from 0.5 s (`shakeAmp`, `rate`: the wah)
+          else if (hd.gesture === 'pushshake') { const base = land + (hd.amp ?? 0.2) * Math.min(1, Math.max(0, u - 0.08) / 0.3); s = u < 0.5 ? base : base + (hd.shakeAmp ?? 0.05) * Math.sin(2 * Math.PI * (hd.rate ?? 5) * (u - 0.5)); }
           else if (hd.gesture === 'shake') { s = u < 0.1 ? land : land + (hd.amp ?? 0.1) * Math.sin(2 * Math.PI * (hd.rate ?? 4.5) * (u - 0.1)); }
           g.move(held.id, { side: held.side, x: xOf(held.side, s), y: held.y, w: W, h: H }, 0);
         }

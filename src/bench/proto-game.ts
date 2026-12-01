@@ -737,7 +737,10 @@ export class ProtoGame {
     const gp = args[3]?.patch;
     if (guitarNow(gp)) {
       const p = args[4] ?? {};
-      args[4] = { ...p, guitar: guitarPlay(gp, p.guitar) };
+      const gpl = guitarPlay(gp, p.guitar);
+      // D1199: PSYCH's echo on the piece's beat.
+      if (gpl.fx) gpl.fx = { ...gpl.fx, beat: 60 / Math.max(20, this.bpmAt(this.tickAt(args[1]))) };
+      args[4] = { ...p, guitar: gpl };
       // D1063: a fresh pick's time, for the left hand's joins after it (the string's ring).
       if (!p.guitar?.lh) this.gtrPickAt = Math.max(args[1], this.chip.ctx.currentTime);
     }
