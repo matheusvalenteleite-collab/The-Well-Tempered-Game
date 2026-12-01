@@ -3,6 +3,10 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+
+## Low priority: MUZAK (owner, 2 December 2026; D1283)
+
+The second half of BOSSA NOVA's split (a smooth easy-listening bossa preset) is dropped to low priority: "let's forget about muzak for now … we don't need a muzak sound." GUITAR QUARTET goes ahead (D1283); better instrument-project ideas later.
 ## HIGH PRIORITY: LISTEN mode (owner, 1 December 2026; planning under way, nothing built before approval)
 
 The owner: "something for backlog with high priority: add in main game a little button for LISTEN, so that the player can listen

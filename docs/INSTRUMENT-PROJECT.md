@@ -164,7 +164,7 @@ a switch that is off by default. Workers report findings and clips, never progre
 | CHORINHO flute "puffed" (II/1) | 1/3 | found (D1174): every joined note was a string's bow change; the owner loved B and C; made the game's by the piece (D1177) |
 | PSYCH soprano and alto buried; the alto's character | 3/4 | waiting |
 | BOSSA NOVA drum hiss; held bass (D1095/D1103) | 2/3 | round 3 (the other account, 2 Dec): the hiss found (D1282: a prelude read as one long episode, the brush's stir throughout; `BOSSA_LAB.noEntries`, off); the bass (D1281: the hold's loop a steady tone; `BASS_LAB.mode` plain/natural, off); page https://claude.ai/artifact/LNUnJBTMUf6dennhD3AjSW (drums A/B, bass A/B/C, C proposed), waiting for the owner's pick; then build the picks (one line each: the switch's default). **The owner (2 Dec): "i'm not a fan of the bossa nova bass. maybe by trying to fix it we're actually losing time … what it needs is modification. i'm also not a fan of the guitars in bossa nova, they're so artificial." So the bass fix is parked (`BASS_LAB` stays "held"); the bass and the guitars go to BOSSA NOVA's redesign (new instruments, with GUITAR QUARTET and MUZAK)** |
-| GUITAR QUARTET and MUZAK | 4 | study, after round 2 |
+| GUITAR QUARTET and MUZAK | 4 | GUITAR QUARTET: study approved (D1283, 2 Dec): four classical guitars, the bottom a seven/eight-string playing the bass where written; the guitar candidates and Meatbass on the next page. MUZAK: low priority (the owner: "we don't need a muzak sound") |
 | ABBEY ROAD as the Beatles | 4 | study, after round 2 |
 | VAUDEVILLE into ACCORDION | 4 | study (repertoire, recordings) |
 | FLUTE & HARP and the other ensembles | 4 | comparison study |
