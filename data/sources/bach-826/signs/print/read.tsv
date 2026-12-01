@@ -36,16 +36,19 @@ Courante	19	R	3	D5	prall	y	dotted D5 (verits99 writes an Eb5/D5 trill out)
 Courante	22	R	0	B4	prall	y	three-humped wavy line over the dotted B natural 4 (verits99 writes C5/B4 out)
 Courante	23	R	4	D5	prall	y	three-humped wavy line over the dotted D5 (verits99 writes Eb5/D5 out)
 Courante	24	R	3	chord	fermata	y	fermatas over and under the final double bar
-# --- Sarabande (p. 63, PDF 79): 3/4, no tempo word. 8 + 16 bars. Almost everything is written out; three signs.
-Sarabande	4	R	1	C5	prall	n	short three-humped wavy line over a note with a natural sign beside it at beat 2; verits99 writes out C5/B4 as an eight-note trill here
-Sarabande	7	R	2.75	chord	arpeggio	y	arpeggio sign on the bar's last chord (Ab4 F4 D4 Bb3, a sixteenth chord before the repeat)
-Sarabande	24	R	1	chord	fermata	y	over the final chord (with the repeat sign)
-Sarabande	24	L	1	chord	fermata	y
-# --- Rondeaux (p. 64-65, PDF 80-81): 3/8, no tempo word ("Rondeau." only). One printed ornament sign in the whole movement.
-Rondeaux	1	R	1	D5	prall	y	three-humped, over the third eighth of the refrain's first bar. The refrain returns four more times (p. 64 systems 2 and 5, p. 65 and later) with NO sign: the print has it once.
-Rondeaux	112	R	0	chord	fermata	y	over the final barline of the page: the last chord (a repeat sign follows it)
-Rondeaux	112	L	0	chord	fermata	y
-# --- Capriccio (p. 66-69, PDF 82-85): 2/4, no tempo word ("Capriccio." only); 48 + 48 bars. Almost bare: one sign in the first half, none in the second; a fermata over the last chord.
-Capriccio	47	L	1	Ab2	prall	n	three-humped, over the left hand's long Ab (second beat); markpearse (MuseScore) calls it a mordent; verits99 writes Ab2 G2 Ab2 G2 Ab2 out as a trill from beat 2. The print's shape looks the same as the other short trills here; whether it carries a stroke is not settled at 300 dpi.
-Capriccio	96	R	0	chord	fermata	y	over and under the last chord (with the repeat sign)
-Capriccio	96	L	0	chord	fermata	y
+# Added in the second run (1 December 2026, D1151 scope): Courante bar 2, Allemande bar 26 (verits99 writes an ornament the print lacks).
+Allemande	26	R	3.5	D5	none	y	the print has a plain eighth D5 (after the eighth G4); verits99 writes D5 C5 D5 (a mordent) out: not in the print
+Courante	2	L	4	Ab4	none	y	the inner voice's dotted quarter Ab4 (printed on the upper staff) has no sign; verits99 writes Ab4 G4 Ab4 (a mordent) out
+# --- Sarabande (p. 63), 3/4. No tempo word.
+Sarabande	4	R	1	B4	prall	y	quarter B natural 4 (verits99 writes a C5/B4 trill out)
+Sarabande	24	R	1	chord	fermata	y	fermatas over and under the final double bar, after the last chord
+# --- Rondeau (p. 64-65; BG's heading is "Rondeau."), 3/8. No tempo word. Only bar 1 of the five refrain entries (1, 9, 33, 41, 73) has the sign.
+Rondeaux	1	R	1	D5	prall	y	eighth D5 (verits99 writes it out)
+Rondeaux	33	R	1	D5	none	y	the refrain's D5 is plain here; verits99 writes Eb5 D5 C5 D5 out: not in the print
+Rondeaux	83	R	0	Eb5	none	y	verits99 has a small note Eb5 before the D5/C5 chord; the print has none here (its small note is in bar 85)
+Rondeaux	85	R	0	D5	small-note	y	a small note D5 (three flags) before the C5/Bb4 chord: the print's appoggiatura; verits99 lacks it
+Rondeaux	88	R	0	F#4	none	y	plain dotted eighth F#4 in the print; verits99 writes a trill out (G4 F#4 E4 F#4 G4 F#4): not in the print
+Rondeaux	112	L	0	chord	fermata	y	fermatas over and under the final double bar
+# --- Capriccio (p. 66-69), 2/4. No tempo word.
+Capriccio	47	L	1	Ab2	mordent	y	quarter Ab2; the stroke continues the stem's line above the staff, read as a mordent (verits99 writes Ab2 G2 Ab2 out; markpearse also a mordent)
+Capriccio	96	R	0	chord	fermata	y	fermatas over and under the final double bar

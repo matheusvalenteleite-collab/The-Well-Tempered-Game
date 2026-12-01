@@ -127,7 +127,10 @@ owner's "choose the best" (D1148: sources, signs read against the print, bass li
 a KEYBOARD SUITES area). Organ: BWV 582's Adagio (bar 291) can now have its map.
 **Preliminary work done:** the sources pass (KEYBOARD-SUITES-SOURCES-PASS.md: 17 suites cut into 129 movements, sign lists,
 manifests); lily.py's octave bug fixed; the print read for Partita 2's first three movements (KEYBOARD-SUITES-PRINT-READING.md).
-**Now:** the print read where it matters (D1151), suite by suite, with tools/suites/print_signs.py.
+**Now:** the print read where it matters (D1151), suite by suite, with tools/suites/print_signs.py. Done: Partitas 1 and 2,
+Partita 6's Allemanda (verits99 often wrong at disagreement bars: Partita 2 has 21 wrong pitches, 8 missing notes; 6 written-out
+ornaments the print lacks, to be played plain). The owner's choice (1 Dec): the session "Keyboard suites ornament reading"
+carries on from Partita 6's Toccata; no other session reads the print.
 **NEXT AFTER THE ORGAN WORKS (owner, 30 November 2026):** "when [the organ works are] finished, I'd like you to start the same type of
 research, plan, design, implementation etc. workflow for the remaining keyboard suites in partitas, english suites, french suites."
 Scope: the six Partitas (BWV 825-830), six English Suites (BWV 806-811), the other five French Suites (BWV 812-815, 817); French
@@ -156,6 +159,10 @@ the echo if on; lift = effects fade with the note. Vertical on a held note stays
 level (D508). Sound change: prototype + A/B listening page before it ships.
 
 ## Instrument gestures, by batches (agreed 24 November 2026; the owner is short of tokens)
+
+**Batch order changed (D1152, 1 Dec 2026):** Batch 3 is now the synthesizers and chips; 4 voices and winds; 5 brass, organ,
+harpsichord, piano. Step 1 (the gesture map and Batch 3's design) done: docs/design/GESTURES-MAP.md, five decisions waiting
+for the owner. Next: Step 2, the build behind a developer switch, once no other session is changing game code.
 
 **A strong priority** (the owner, after playing 3.35: "having horizontal and vertical dynamics that can really let
 the player improvise on sound is something that should be a strong priority of us ... I'm rediscovering the game,
