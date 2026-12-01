@@ -84,6 +84,9 @@ function run(o: Opts = {}) {
     const log: Log = { notes: [], clicks: [], grooves: [] };
     const chip = fakeChip(clock, log, !!o.drums);
     const g = new ProtoGame(F, 1, 0, protoById("keys"), { bpm: BPM, legato: false, easy: "leaps", fail: false, until: UNTIL, ...(o.section === false ? {} : { repeat: o.section ?? SECTION }), ...(o.click ? { click: { gain: 0.12, full: 1e12, gone: 2e12 } } : {}) } as never, chip);
+    // D1200: the key events stamped on the test's own clock (wall 0), not the real one: under a loaded machine (the full tier) the real
+    // delay between a stamp and its reading moved a strike by milliseconds, a GOOD for a PERFECT, and the counts below drifted.
+    g.wall = () => 0;
     const events: { t: number; now: number; pass: number; view: string }[] = [];
     let id = 0;
     let pressed = false;
@@ -110,7 +113,7 @@ function run(o: Opts = {}) {
       if (o.press === "late" && g.now >= g.repeatClosesAt() && !pressed) ((pressed = true), assert.equal(g.pressRepeat(), false, "refused after the closing beat"));
       if (o.hold && !held && g.now >= (o.section || SECTION).to - 600 && g.repeatPass <= 1) {
         held = ++id;
-        g.keyDown(held, { velocity: 0.5, code: HOME[g.lanes[g.next() >= 0 ? g.next() : 0]] ?? "KeyA" }, performance.now());
+        g.keyDown(held, { velocity: 0.5, code: HOME[g.lanes[g.next() >= 0 ? g.next() : 0]] ?? "KeyA" }, 0);
         heldSeen = (g as unknown as { held: Map<number, unknown> }).held.size;
       }
       if (o.pauseBefore !== undefined && !paused && clock.t >= te - o.pauseBefore) {
@@ -123,8 +126,8 @@ function run(o: Opts = {}) {
         const i = g.next();
         if (i >= 0 && g.now >= g.notes[i].on && o.strike(i, g.repeatPass === 2 ? 2 : 1)) {
           const code = g.moves[i].dir === 0 && !g.isFree(i) ? "Space" : HOME[g.lanes[i]];
-          g.keyDown(++id, { velocity: 0.5, code }, performance.now());
-          g.keyUp(id, performance.now());
+          g.keyDown(++id, { velocity: 0.5, code }, 0);
+          g.keyUp(id, 0);
         }
       }
     }
@@ -354,6 +357,9 @@ test("D1081, D1079: lost in the second pass: the run counts as failed at the sec
     const clock = { t: 0 };
     const log: Log = { notes: [], clicks: [], grooves: [] };
     const g = new ProtoGame(F, 1, 0, protoById("keys"), { bpm: BPM, legato: false, easy: "leaps", fail: true, until: UNTIL, repeat: SECTION } as never, fakeChip(clock, log, false));
+    // D1200: the key events stamped on the test's own clock (wall 0), not the real one: under a loaded machine (the full tier) the real
+    // delay between a stamp and its reading moved a strike by milliseconds, a GOOD for a PERFECT, and the counts below drifted.
+    g.wall = () => 0;
     let id = 0;
     let pressed = false;
     let over = false;
@@ -365,8 +371,8 @@ test("D1081, D1079: lost in the second pass: the run counts as failed at the sec
       const i = g.next();
       // Plays the first pass well, the second not at all: the crowd leaves in the second.
       if (g.repeatPass <= 1 && i >= 0 && g.now >= g.notes[i].on) {
-        g.keyDown(++id, { velocity: 0.5, code: g.moves[i].dir === 0 && !g.isFree(i) ? "Space" : HOME[g.lanes[i]] }, performance.now());
-        g.keyUp(id, performance.now());
+        g.keyDown(++id, { velocity: 0.5, code: g.moves[i].dir === 0 && !g.isFree(i) ? "Space" : HOME[g.lanes[i]] }, 0);
+        g.keyUp(id, 0);
       }
     }
     assert.ok(over && g.failedAt !== null, "the crowd left");
