@@ -898,6 +898,9 @@ export const BAND_CHAINS = {
     lanes: {
       guitar: [{ kind: "leslie", speed: "chorale" }, { kind: "adt", delay: 0.018, depth: 0.0018, rate: 0.6, spread: 0.3, level: 0.8 }, { kind: "place", pan: -0.8 }],
       organ: [{ kind: "leslie", speed: "chorale" }, { kind: "tape", drive: 1.5 }, { kind: "place", pan: 0.8 }],
+      // D1261 (BEATLES, developer view only): John's hollow-body guitar right, a little crunch; the rock piano a little right.
+      john: [{ kind: "eq", bands: [{ type: "peaking", hz: 1200, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 5200, q: 0.7 }] }, { kind: "tape", drive: 1.9 }, { kind: "place", pan: 0.7 }],
+      keys: [{ kind: "tape", drive: 1.3, rolloff: 7500 }, { kind: "place", pan: 0.25 }],
       // D931: the Moog's place in the band kept as the bus's Fairchild eased (ABBEY2_MOOG_DB).
       moog: [{ kind: "tape", drive: 1.3 }, { kind: "gain", db: ABBEY2_MOOG_DB }],
       brass: [{ kind: "adt", delay: 0.014, depth: 0.0012, rate: 0.5, spread: 0.4, level: 0.7 }, { kind: "comp", model: "fairchild" }, { kind: "place", pan: 0.6 }],
