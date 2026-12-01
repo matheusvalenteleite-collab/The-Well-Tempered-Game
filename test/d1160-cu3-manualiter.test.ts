@@ -34,7 +34,7 @@ const signs = (id: string) => (fugueById(id).ornaments ?? []).map(([v, on, s, , 
 
 test("D1160: the cu3 folder holds the prelude, the settings in the 1739 book's order and the fugue; CHORAL on every card; PIPE ORGAN", () => {
   const sec = MORE_SECTIONS.find((s) => s.id === "cu3")!;
-  assert.deepEqual(sec.ids, ["bwv552-1", "bwv669", "bwv670", "bwv671", "bwv672", "bwv673", "bwv674", "bwv675", "bwv676", "bwv677", "bwv678", "bwv679", "bwv680", "bwv681", "bwv682", "bwv683", "bwv685", "bwv687", "bwv689", "bwv552-2"]);
+  assert.deepEqual(sec.ids, ["bwv552-1", "bwv669", "bwv670", "bwv671", "bwv672", "bwv673", "bwv674", "bwv675", "bwv676", "bwv677", "bwv678", "bwv679", "bwv680", "bwv681", "bwv682", "bwv683", "bwv684", "bwv685", "bwv686", "bwv687", "bwv688", "bwv689", "bwv552-2"]);
   assert.deepEqual(IDS.map((id) => fugueById(id).number), [5, 6, 7, 8, 12, 14, 16, 18, 20, 22]); // by place in the book (676 = 9, 677 = 10, the fugue 27)
   for (const id of IDS) {
     const f = fugueById(id);
@@ -46,7 +46,7 @@ test("D1160: the cu3 folder holds the prelude, the settings in the 1739 book's o
     assert.ok(MORE_TEMPO[id].median > 0);
     assert.ok(f.credit && f.source);
   }
-  assert.equal(MORE_BACH.filter((x) => x.collection === "cu3").length, 20); // D1202: and the six cantus settings
+  assert.equal(MORE_BACH.filter((x) => x.collection === "cu3").length, 23); // D1202: and the six cantus settings
 });
 
 test("D1160: shapes: voices, bars, metre and the lines the player may take (a hymn in one voice is the band's)", () => {

@@ -389,7 +389,7 @@ function moreBachSounds(): Record<string, string> {
     // D1160: and the ten manualiter settings of Clavier-Übung III, on the same organ (registration B, presets.ts `pieces`).
     ...Object.fromEntries(["672", "673", "674", "675", "679", "681", "683", "685", "687", "689"].map((n) => [`bwv${n}`, "chamberOrgan"])),
     // D1202: and its six large settings with the hymn as a cantus (669-671, 678, 680, 682; their line-ups in presets.ts `pieces`).
-    ...Object.fromEntries(["669", "670", "671", "678", "680", "682"].map((n) => [`bwv${n}`, "chamberOrgan"])),
+    ...Object.fromEntries(["669", "670", "671", "678", "680", "682", "684", "686", "688"].map((n) => [`bwv${n}`, "chamberOrgan"])),
     // D1120: the Schübler Chorales on the PIPE ORGAN (organ works; the registration, one colour per manual, D1110, chosen by the owner by ear on the listening page).
     "bwv645": "chamberOrgan",
     // D1122: and 649, 650.
