@@ -3,6 +3,20 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Many-voice pieces: subjects drawn on top, the player's voice distinct, "your voice returns in …" (owner, 1 December 2026; next batch)
+
+For the Mass in B minor above all, and every piece with many voices.
+1. **Subjects never hidden.** Where lines cross or interlock, a voice carrying the subject is drawn in front of every other
+   band voice; only the player's own voice may cover it. Visual only, no sound change.
+2. **The player's voice a little more distinct** (any seat the player picks), so it reads clearly against the others without
+   standing over the music. Analysis first: D508 already sets the player's level to the band's own and +2 dB in its
+   entries, and the standing rule allows only a subtle loudness effect on the player's voice, so the likely means are
+   timbral (a touch of brightness, placement, attack) rather than level. A switch, on/off, before play and in the pause
+   menu. A sound change: a listening page with A/B clips before it ships.
+3. **How long until the player's voice returns.** During a long rest of the player's voice, a small sign of the time
+   left until its next note (the Mass's choruses, where a voice can rest for many bars; other pieces too). Design to show
+   in a prototype: no words drawn in play (the standing rule), so a wordless gauge or count, shown only when the rest is long.
+
 ## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138); the prelude, 676 and 677 live (D1143, D1144, D1149, WTC 3.58)
 
 Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III (in the 1739
