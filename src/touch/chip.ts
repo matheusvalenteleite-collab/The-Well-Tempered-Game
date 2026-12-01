@@ -41,7 +41,7 @@ import { BAND_ECHO, SWEEP_EVERY_S } from "./chip/envelopes.ts";
 import { type Opening, soundPlans } from "./chip/plans.ts";
 import { BOSSA_DRUMS, BRUSH_RMS, type BrushKit, type GrooveContext, JAZZ_DRUMS, KIT_DRUMS, PET_DRUMS } from "./chip/drum-kits.ts";
 import { drumFilesFor, type KitEvent, PHONE_LOW_CURVE, type SfxScheduled } from "./chip/kit-mix.ts";
-import { LATIN_HP, LATIN_KIT, LATIN_LP, PD2_LEVELS, PD_AROUND_SOFTEN, PD_SLIM_SHELF, ROCK_DRUMS } from "./chip/band-kits.ts";
+import { CHORO_ENSEMBLE, LATIN_HP, LATIN_KIT, LATIN_LP, PD2_LEVELS, PD_AROUND_SOFTEN, PD_SLIM_SHELF, ROCK_DRUMS } from "./chip/band-kits.ts";
 import { ACCENT_MAX, firstOnset, lastOnset, RING_SHARE, ROLL_SHARE, sfxShare, textureGain } from "./chip/texture.ts";
 import { sampledNote } from "./chip/sampled-note.ts";
 import { patchNote } from "./chip/patch-note.ts";
@@ -1434,7 +1434,9 @@ export class Chip {
     const src = bag.src(ctx.createBufferSource());
     src.buffer = rec.buffer;
     const g = bag.add(ctx.createGain());
-    const k = LATIN_KIT.level * (this.phone ? LATIN_KIT.phone : 1) * share * lv * vel;
+    // D1180: the "pandeiro" choice's balance (CHORO_ENSEMBLE: the pandeiro and the surdo under the band, the light parts heard).
+    const ens = MECH.choroPerc === "pandeiro" ? CHORO_ENSEMBLE : undefined;
+    const k = LATIN_KIT.level * (this.phone ? LATIN_KIT.phone : 1) * share * lv * vel * 10 ** ((ens?.db[piece] ?? 0) / 20);
     g.gain.setValueAtTime(k, t);
     if (damp) g.gain.setTargetAtTime(0, t + damp, 0.03);
     const hp = bag.add(ctx.createBiquadFilter());
@@ -1444,7 +1446,7 @@ export class Chip {
     src.connect(g).connect(hp);
     let out: AudioNode = hp;
     // PROTOTYPE (MECH.choroPerc, D1176): the new pandeiro's top under its own LATIN_LP, around the master's soften (PD_AROUND_SOFTEN).
-    const top = LATIN_LP[piece];
+    const top = LATIN_LP[piece] ?? ens?.lp[piece];
     if (top) {
       const lp = bag.add(ctx.createBiquadFilter());
       lp.type = "lowpass";
