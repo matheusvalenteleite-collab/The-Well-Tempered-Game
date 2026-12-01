@@ -161,8 +161,8 @@ level (D508). Sound change: prototype + A/B listening page before it ships.
 ## Instrument gestures, by batches (agreed 24 November 2026; the owner is short of tokens)
 
 **Batch order changed (D1152, 1 Dec 2026):** Batch 3 is now the synthesizers and chips; 4 voices and winds; 5 brass, organ,
-harpsichord, piano. Step 1 (the gesture map and Batch 3's design) done: docs/design/GESTURES-MAP.md, five decisions waiting
-for the owner. Next: Step 2, the build behind a developer switch, once no other session is changing game code.
+harpsichord, piano. Step 1 (the gesture map and Batch 3's design) done: docs/design/GESTURES-MAP.md; its five decisions chosen (D1153). Step 2, the build behind a developer
+switch, started 1 Dec 2026 (a worker session).
 
 **A strong priority** (the owner, after playing 3.35: "having horizontal and vertical dynamics that can really let
 the player improvise on sound is something that should be a strong priority of us ... I'm rediscovering the game,
