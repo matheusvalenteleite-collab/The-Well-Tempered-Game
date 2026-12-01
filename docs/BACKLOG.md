@@ -168,8 +168,8 @@ level (D508). Sound change: prototype + A/B listening page before it ships.
 harpsichord, piano. Step 1 (the gesture map and Batch 3's design) done: docs/design/GESTURES-MAP.md; its five decisions chosen (D1153). Step 2, the build behind a developer
 switch: **done for SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH (D1158-D1159, 1 Dec 2026, not deployed)**: the developer view's
 SETTINGS › SYNTH & CHIP HANDS (`MECH.synth`, off for every player), a TEST SCENE for each, and the listening page
-public/dev/batch3-gestures/ (today's sound, then flick, push, shake, levelled to the same phone-model loudness). **Waiting for the
-owner's ears**, then: keep, strengthen or drop each gesture. **Not built: GAME BOY, SUPER 16-BIT, BERLIN SCHOOL (the plain push and
+public/dev/batch3-gestures/ (today's sound, then flick, push, shake, levelled to the same phone-model loudness). **The owner has listened: the gestures were too shy; the next step and his comments are in docs/design/BATCH3-NEXT.md (read it first).** Earlier: waiting for the
+owner's ears, then: keep, strengthen or drop each gesture. **Not built: GAME BOY, SUPER 16-BIT, BERLIN SCHOOL (the plain push and
 option B, the lingering knob) and TOMITA (the echo push held within 1 LU, else the phaser's depth)**; the reader and the engine's parts
 are there to reuse (GESTURES-MAP status). Loudness caveat: VOCAL SYNTH's push is levelled by a model (a closed vowel is 5-10 dB quieter
 on a phone), so a phone on headphones hears it louder than the phone model says; look at that when the owner has heard it.
