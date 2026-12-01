@@ -397,7 +397,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   }
   const pan = ctx.createStereoPanner ? bag.add(ctx.createStereoPanner()) : null;
   const dyn = bag.add(ctx.createGain());
-  // D1168: a trill's gates (the organ's keys), between the envelope and the dynamics.
+  // D1172: a trill's gates (the organ's keys), between the envelope and the dynamics.
   const gate = trillGate(ctx, bag, p, t);
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));

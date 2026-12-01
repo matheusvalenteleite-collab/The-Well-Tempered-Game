@@ -3,6 +3,7 @@ import type { Play, Voicing } from "./play-types.ts";
 import { bowEntry, CONSONANTS, type GiveWay, giveWayFall, type Patch } from "../sound.ts";
 import { BOW_LAYER_GAIN, chainOf, loaded, type Loaded, loadOne, nearestSample, noteInfo, rateFor, SAMPLED, type SampledInstrument, speakFrom, sustainLoop } from "../sampled.ts";
 import { MECH } from "../../bench/mechanics.ts";
+import { CHORO_FLUTE, choroFluteOn, choroSkip } from "../choro-flute.ts";
 /** D1164: an organist's trill note enters its recorded speech this far past where a struck note does (s: MECH.organTrillEntry), and rises over TRILL_KEY_ATTACK (s). */
 export const TRILL_KEY_ATTACK = 0.012;
 import type { Bag } from "./bag.ts";
@@ -49,7 +50,11 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   let baseHz = hz(midi);
   // D358: a bowed string's joined note a new bow stroke (Patch.bow), not a slur. D424: a slur (Play.slur) keeps the bow.
   // D427: how a joined bowed note enters (sound.ts bowEntry): the player's bow change its bite and accent, a slur under the note before.
-  const entry = bowEntry(pt.bow, p, plucked);
+  // PROTOTYPE (MECH.choroFlute, off by default; D1174): CHORINHO's flute: a joined note not slurred a flautist's legato tongue
+  // (not a string's bow change), and every tongued note entered where its recording speaks (choro-flute.ts choroSkip).
+  const cf = !plucked && !p.trillKey && choroFluteOn(pt);
+  const entry0 = bowEntry(pt.bow, p, plucked);
+  const entry = cf && entry0 && !p.slur ? { skip: 0, ...CHORO_FLUTE.tongue } : entry0;
   const play = (set: string, m: number, r: Loaded, mult: number, gain: number, choir?: { delay: number; shelf: number }) => {
     const src = bag.src(ctx.createBufferSource());
     src.buffer = r.buffer;
@@ -80,7 +85,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     // Joined on the organ (legato): the pipe already speaking, past its attack. D358: a bowed string's a new stroke (Patch.bow).
     // D357: a new note on a recorded pipe enters its speech near where it sounds (SampledInstrument.speak).
     // D1164: an organist's trill note: the pipe's speech entered past its slow build (TRILL_KEY_SKIP s), a short soft onset.
-    const from = r.onset + (p.trillKey && !plucked ? speakFrom(inst, r) + MECH.organTrillEntry : p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? lhSkip : speakFrom(inst, r));
+    const from = r.onset + (cf && !p.slur ? choroSkip(r.speech, !!p.legato) : p.trillKey && !plucked ?speakFrom(inst, r) + MECH.organTrillEntry : p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? lhSkip : speakFrom(inst, r));
     src.start(t + (choir?.delay ?? 0), from);
     srcs.push({ src, set, m, mult });
     if (chain) self.chainOn(src, g, gain, r, chain, t, from, end + 0.5, midi, 440 * 2 ** ((m - 69) / 12), pt.syllable ? scoopShift(p.legato && p.from !== undefined ? (p.from - midi) * 100 : -pt.syllable.scoop, (p.legato && p.from !== undefined ? Math.sign(midi - p.from) || 1 : 1) * pt.syllable.over, p.legato ? 0.08 : 0.07) : 0, mix, bag, (s) => srcs.push({ src: s, set, m, mult }));
@@ -349,7 +354,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   /** D335: the level the last trim left (Sounding.trim). */
   let trimmed = 1;
   const pan = ctx.createStereoPanner ? bag.add(ctx.createStereoPanner()) : null;
-  // D1168: a trill's gates (the organ's keys) or dips (the lips' slur), between the envelope and the dynamics.
+  // D1172: a trill's gates (the organ's keys) or dips (the lips' slur), between the envelope and the dynamics.
   const gate = trillGate(ctx, bag, p, t);
   const into = gate ? (g.connect(gate), gate) : g;
   if (pan) {
@@ -417,7 +422,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   }
   // D213: the subject's vibrato (a plucked string's only a shimmer); where a recording's detune exists.
   const det = srcs.map((x) => x.src.detune).filter((d): d is AudioParam => !!d);
-  // D1168: a lip trill's pitch moves.
+  // D1172: a lip trill's pitch moves.
   trillSteps(det, p, t);
   if (trX) for (const d of det) trX.pitch.connect(d);
   self.vibrato(det, t, end, plucked ? Math.min(3, p.vib ?? 0) : (p.vib ?? 0), bag, lfos);
@@ -464,6 +469,28 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     depth.gain.linearRampToValueAtTime(pt.vib.depth, t + pt.vib.delay + 0.25);
     lfo.connect(depth);
     for (const d of det) depth.connect(d);
+    lfo.start(t);
+  }
+  // PROTOTYPE (MECH.choroFlute "choroVib", D1174): a flautist's light vibrato on a long note only, the air and the pitch together, after it has spoken.
+  const cv = CHORO_FLUTE.vib;
+  if (cf && MECH.choroFlute === "choroVib" && !xvib && end - t >= cv.min) {
+    const lfo = bag.src(ctx.createOscillator());
+    lfos.push(lfo);
+    lfo.frequency.value = cv.rate;
+    const ramp = (gp: AudioParam, to: number) => {
+      gp.setValueAtTime(0, t);
+      gp.setValueAtTime(0, t + cv.delay);
+      gp.linearRampToValueAtTime(to, t + cv.delay + cv.grow);
+    };
+    if (det.length) {
+      const pitch = bag.add(ctx.createGain());
+      ramp(pitch.gain, cv.cents);
+      lfo.connect(pitch);
+      for (const d of det) pitch.connect(d);
+    }
+    const air = bag.add(ctx.createGain());
+    ramp(air.gain, cv.air * mix.gain.value);
+    lfo.connect(air).connect(mix.gain);
     lfo.start(t);
   }
   // The recording's own end, in the context's time (a plucked note dies away by then).

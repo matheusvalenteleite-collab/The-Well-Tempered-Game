@@ -135,6 +135,19 @@ every case. A verits99 pattern worth knowing for the other suites: it often repe
 (Sinfonia 52, Courante 5), drops an accidental that holds through the bar (Sinfonia 41, 52, Sarabande 19), and
 misreads a staff when the clef changes (Sinfonia 59).
 
+## Partita 6, fifth run (1 December 2026): Corrente, Air, Sarabande p. 129
+
+- **Corrente** (BG 3 pp. 124-127, 3/8, upbeat, no tempo word; 116 bars, first half 1-54 on pp. 124-125): one short trill (bar 28, F#4), the final fermata,
+  one faint mark (bar 12, left hand, probably a speck). Disagreement bars (11 rows in `notes.tsv`): verits99 wrong in bars 27 (C#3), 39 (F natural), 109 (A5 at the
+  last 32nd); markpearse wrong in bars 30, 43, 92 (unsure); bar 54's B4 and bars 97 unread. **Question for the owner:** bars 113-115 have slashed stems beside
+  32nd runs (a repeat shorthand, not the Toccata's slashed half notes); verits99 writes the runs out. Nothing entered until you say.
+- **Air** (p. 128, cut time, upbeat, 32 bars, no tempo word): one three-humped trill (bar 3, over B5 by position, A5 by markpearse), the final fermata. verits99's bar 12
+  adds the opening upbeat to the half bar before the repeat (extra; the build must not add it). Bar 24 (the print's first ending, slashed stems): a question as above.
+- **Sarabande** (pp. 129-131): **only the first half of p. 129 entered.** Seen but not entered (positions not placed): arpeggios at the start of the second half and in the
+  fourth and fifth systems; short trills in bars 11 (left hand), 14, 15 (three, left hand) and 17; slashed half-note chords in bar 1. The page is dense, so it
+  needs a run of its own. Not read: pp. 130-131, the Tempo di Gavotta (pp. 132-133 by my count) and the Gigue (pp. 134-136).
+- Dumps and diffs are done for the Sarabande, Gavotta and Gigue (`print_signs.py dump/diff 830`), but not stored.
+
 ## Partita 6 (BWV 830): BG 3 pp. 116-136, PDF = page + 16
 
 Allemanda (pp. 122-123): signs in `read.tsv`, disagreement bars in `notes.tsv`. BG heads it "Allemande". Common time,
