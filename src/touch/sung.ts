@@ -39,9 +39,31 @@ function table(f: TouchFugue, voice: number): Map<number, Sung> | null {
     }
     prevEnd = Math.max(prevEnd, on + dur);
   }
+  // D1271, D1273: the phrase's shape, subtle: from PHRASE.startDb at its first note up to PHRASE.peakDb at its highest (the first of its
+  // highest notes), down to PHRASE.endDb at its last; a phrase runs from one breath to the next.
+  const ons = [...out.keys()].sort((a, b) => a - b);
+  const midiAt = new Map(notes.map(([on, , midi]) => [on, midi]));
+  let a = 0;
+  while (a < ons.length) {
+    let b = a + 1;
+    while (b < ons.length && !out.get(ons[b])!.breath) b++;
+    const ph = ons.slice(a, b);
+    let pk = 0;
+    ph.forEach((on, i) => {
+      if ((midiAt.get(on) ?? 0) > (midiAt.get(ph[pk]) ?? 0)) pk = i;
+    });
+    ph.forEach((on, i) => {
+      const db = ph.length < 3 ? 0 : i === pk ? PHRASE.peakDb : i < pk ? PHRASE.startDb + ((PHRASE.peakDb - PHRASE.startDb) * i) / Math.max(1, pk) : PHRASE.peakDb + ((PHRASE.endDb - PHRASE.peakDb) * (i - pk)) / Math.max(1, ph.length - 1 - pk);
+      out.set(on, { ...out.get(on)!, phraseDb: db });
+    });
+    a = b;
+  }
   byVoice.set(voice, out);
   return out;
 }
+
+/** D1271 (the owner: "yes", the band's singers only, subtle): a phrase's level at its start, its highest note and its end (dB). */
+export const PHRASE = { startDb: -1.5, peakDb: 1, endDb: -2 };
 
 /** What the note at `on` of `voice` sings, if the voice sings words there. */
 export const sungAt = (f: TouchFugue, voice: number, on: number): Sung | undefined => table(f, voice)?.get(on) ?? undefined;

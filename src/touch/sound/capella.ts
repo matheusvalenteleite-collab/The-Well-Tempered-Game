@@ -30,7 +30,8 @@ const singer = (sample: "capS" | "capA" | "capT" | "capB", type: "soprano" | "al
   P({
     osc: [{ wave: type === "bass" ? "glottalLow" : type === "soprano" ? "glottal" : "glottalWarm" }],
     sing: { vowel: "a", type, size: 1, cons: "l", scoop: 20, over: 4, fall: 30, breath: 0.08, ring: 2 },
-    syllable: { cons: "l", scoop: 12, over: 3, fall: 25, messa: 1.2 },
+    // D1271, D1273: a long note's messa di voce 2 dB (the owner's "yes" for the band's singers; the player's own note never takes it: !p.lead).
+    syllable: { cons: "l", scoop: 12, over: 3, fall: 25, messa: 2 },
     amp: { a: 0.025, d: 0.1, s: 1, r: 0.09 },
     rec: SING_REC,
     vib: CAP_VIB,

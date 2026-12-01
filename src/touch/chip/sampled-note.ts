@@ -496,8 +496,10 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
       d.linearRampToValueAtTime(dir * sy.over, t + (p.legato ? voxGlide : 0.07));
       d.setTargetAtTime(0, t + (p.legato ? voxGlide : 0.07), pt.vox ? voxGlide * 0.5 : 0.045);
       if (p.final && !p.tie && sy.fall && end - t > 0.35) {
-        d.setValueAtTime(0, Math.max(t + 0.25, end - 0.16));
-        d.linearRampToValueAtTime(-sy.fall, end);
+        // D1273: after a run's steps, the fall from the last note's pitch.
+        const c0 = p.steps?.length ? p.steps[p.steps.length - 1].cents : 0;
+        d.setValueAtTime(c0, Math.max(t + 0.25, end - 0.16, p.steps?.length ? p.steps[p.steps.length - 1].at + 0.1 : 0));
+        d.linearRampToValueAtTime(c0 - sy.fall, end);
       }
     }
     // D304: no synthesized burst on a recorded voice (the d's, 2 ms of noise at 3.5 kHz on every new
@@ -512,14 +514,16 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // D504: a wind's swell held (touch-expr.ts "breath"): on a patch with a vibrato (oboe II), more of it as it swells (none at rest).
   const bvib = p.hold === "breath" && pt.vib && !plucked ? self.touchVibrato(det, t, 0, pt.vib.delay, pt.vib.rate, bag, lfos) : null;
   // D297: the patch's own vibrato on a held recording (its rate, depth and delay: each voice's its own, R4).
-  if (!xvib && pt.vib && pt.vib.depth > 0 && !plucked && det.length && end - t > pt.vib.delay + 0.1) {
+  // D1273: a singer's run (Play.steps on a vox patch): the vibrato only once the run has reached its last note.
+  const vibFrom = pt.vox && p.steps?.length ? Math.max(t, p.steps[p.steps.length - 1].at) : t;
+  if (!xvib && pt.vib && pt.vib.depth > 0 && !plucked && det.length && end - vibFrom > pt.vib.delay + 0.1) {
     const lfo = bag.src(ctx.createOscillator());
     lfos.push(lfo);
     lfo.frequency.value = pt.vib.rate;
     const depth = bag.add(ctx.createGain());
     depth.gain.setValueAtTime(0, t);
-    depth.gain.setValueAtTime(0, t + pt.vib.delay);
-    depth.gain.linearRampToValueAtTime(pt.vib.depth, t + pt.vib.delay + 0.25);
+    depth.gain.setValueAtTime(0, vibFrom + pt.vib.delay);
+    depth.gain.linearRampToValueAtTime(pt.vib.depth, vibFrom + pt.vib.delay + 0.25);
     lfo.connect(depth);
     for (const d of det) depth.connect(d);
     lfo.start(t);

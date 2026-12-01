@@ -22,8 +22,47 @@ import { SWEEP_GRACE_S } from "./types.ts";
 import { chordOf, type LaneNote, sweep } from "../../touch/lanes.ts";
 import type { ProtoGame } from "../proto-game.ts";
 import { sungAt } from "../../touch/sung.ts";
+import type { OtherNote } from "../../touch/voice-mode.ts";
 
 /** One frame: the beat (or the band) and the others scheduled ahead; the window panned; notes gone by marked missed. True at the end. */
+/** D1273: a singer's onset off the beat (s): within ±VOX_RUN.jitterMs, fixed by the voice and the onset (a render repeats). */
+function voxJitter(voice: number, on: number): number {
+  const h = Math.sin(voice * 127.1 + on * 0.0731) * 43758.5453;
+  return ((h - Math.floor(h)) * 2 - 1) * VOX_RUN.jitterMs / 1000;
+}
+/** D1273: notes already sung within a run, by game ("voice:onset"), skipped when their turn comes. */
+const MERGED = new WeakMap<ProtoGame, Set<string>>();
+/** D1273: a sung run's lightening at each note (dB) and its glide's bounds (s). */
+export const VOX_RUN = { dipDb: 1.2, glide: [0.02, 0.05] as const, span: 4, jitterMs: 8 };
+
+/**
+ * D1273, CAPELLA's singers: the notes of the melisma `n` begins (the same syllable, joined one to the next, no ornament among them, within
+ * VOX_RUN.span semitones of its first note, nowhere the band may wait for the player), with each one's index in `others`; null where
+ * there is no run of two or more. The notes after the first are marked as sung (MERGED).
+ */
+function voxRun(self: ProtoGame, n: OtherNote): { n: OtherNote; k: number }[] | null {
+  const sg = sungAt(self.f, n.voice, n.on);
+  if (!sg || !sg.first || sg.last) return null;
+  const out: { n: OtherNote; k: number }[] = [{ n, k: self.nextOther - 1 }];
+  let prev = n;
+  for (let k = self.nextOther; k < Math.min(self.others.length, self.nextOther + 400); k++) {
+    const o = self.others[k];
+    if (o.on > prev.on + prev.dur + self.f.tpq) break;
+    if (o.voice !== n.voice || o.band || o.as) continue;
+    const so = sungAt(self.f, n.voice, o.on);
+    if (!so || so.first || o.on - (prev.on + prev.dur) > self.f.tpq / 4 || Math.abs(o.midi - n.midi) > VOX_RUN.span || self.ornaments.has(`${o.voice}:${o.on}`)) break;
+    if (self.bandT && self.bandT.crossing(prev.on, o.on + o.dur) >= 0) break;
+    out.push({ n: o, k });
+    prev = o;
+    if (so.last) break;
+  }
+  if (out.length < 2) return null;
+  let m = MERGED.get(self);
+  if (!m) MERGED.set(self, (m = new Set()));
+  for (const r of out.slice(1)) m.add(`${r.n.voice}:${r.n.on}`);
+  return out;
+}
+
 export function step(self: ProtoGame): boolean {
   const ch = self.chip;
   // D308: paused: the clock held where it stopped, nothing scheduled, nothing judged.
@@ -151,6 +190,8 @@ export function step(self: ProtoGame): boolean {
     // D250: the bass's pedal sounds only while the player holds it.
     const bp = self.bassPedal;
     if (bp && n.midi === bp.midi && n.on >= bp.on && n.on < bp.end && bp.id === null) continue;
+    // D1273: a note already sung within a run (voxRun: the voice moved to it on the run's one tone).
+    if (MERGED.get(self)?.delete(`${n.voice}:${n.on}`)) continue;
     const sh0 = self.shapes[self.nextOther - 1];
     // D612: a low brass note's length capped (never a joined one: the reading's slurs and ties as they are).
     const cap = !n.band && sh0.art !== "join" && sh0.art !== "syllable" && !sh0.over ? self.lengthCaps?.get(`${n.voice}:${n.on}`) : undefined;
@@ -172,6 +213,8 @@ export function step(self: ProtoGame): boolean {
     const vv0 = muted ? { ...sv.v, patch: PATCHES[mt!.to] } : sv.v;
     const { bass: _bass, ...vvd } = vv0;
     const vv = dseat ? { ...vvd, patch: doublingPatch(dseat[0]), pan: n.as!.pan ?? dseat[1], gain: dseat[2] ?? 1 } : vv0;
+    // D1273: a singer's syllable a few ms off the beat, each singer and syllable its own (singers are never exactly together); a run's notes keep its time.
+    const atV = vv.patch?.vox && !n.band && sungAt(self.f, n.voice, n.on)?.first ? Math.max(ch.ctx.currentTime, at + voxJitter(n.voice, n.on)) : at;
     // D508: the band's balance: the voice's trim, and its subject's entry a little forward (not where Busoni's palette brings it out).
     const bal = (self.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, self.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (self.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1);
     const prev = self.lastOther.get(n.voice);
@@ -253,6 +296,23 @@ export function step(self: ProtoGame): boolean {
     // D504: the continuo on the bass's note where the piece's script has it (an ornamented note: the bass alone).
     const ct = parts.length === 1 && !n.band ? (self.continuo?.at(n.on, n.voice) ?? null) : null;
     const sg = self.stage ? self.stage.at(n.on) : null;
+    // D1273 (CAPELLA's singers): a melisma sung as one tone (voxRun): the voice moves from note to note (Play.steps, a short glide and a
+    // slight lightening at each: dips), never restarting its recording; its consonants at the syllable's start and end, its vibrato only on the last note.
+    const run = !orn && !n.band && !n.as && vv.patch?.vox ? voxRun(self, n) : null;
+    if (run) {
+      const last = run[run.length - 1];
+      const shL = self.shapes[last.k];
+      const end = self.timeAt(last.n.on + last.n.dur * shL.hold) + shL.over + shL.nudge;
+      const jL = joins(shL);
+      const steps = run.slice(1).map((r) => ({ at: Math.max(at, self.timeAt(r.n.on) + self.shapes[r.k].nudge), cents: (r.n.midi - n.midi) * 100 }));
+      const shortest = Math.min(...run.slice(0, -1).map((r) => self.timeAt(r.n.on + r.n.dur) - self.timeAt(r.n.on)));
+      const sg1 = sungAt(self.f, n.voice, n.on)!;
+      const sgL = sungAt(self.f, n.voice, last.n.on)!;
+      const ph = 10 ** ((sg1.phraseDb ?? 0) / 20);
+      const sd = ch.note(n.midi, atV, end - atV, vv, { ...sv.play, ...(jn.legato ? { legato: true, from: jn.from } : {}), ...bowIn, ...(jL.tie ? { tie: jL.tie } : {}), ...(jL.final ? { final: true } : {}), ...(jL.vel !== undefined ? { vel: jL.vel } : {}), level: follow(sh, self.feel) * (sv.play.level ?? 1) * bal * fdb * ph, ...(cl ? { colour: cl } : {}), ...(spare ? { spare } : {}), steps, dips: steps.map((x) => x.at), dipDb: VOX_RUN.dipDb, stepGlide: Math.max(VOX_RUN.glide[0], Math.min(VOX_RUN.glide[1], shortest * 0.2)), sung: { ...sg1, last: sgL.last, coda: sgL.coda } });
+      if (sd) self.band.push({ sd, until: end + 0.6, end });
+      continue;
+    }
     if (made && madeFrom) {
       const start = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge);
       const end = self.timeAt(n.on + n.dur * sh.hold) + sh.nudge;
@@ -286,7 +346,7 @@ export function step(self: ProtoGame): boolean {
         }
       }
     } else for (const [q, [pon, pdur, pmidi]] of parts.entries()) {
-      const pat = orn ? Math.max(ch.ctx.currentTime, self.timeAt(pon) + sh.nudge) : at;
+      const pat = orn ? Math.max(ch.ctx.currentTime, self.timeAt(pon) + sh.nudge) : atV;
       const last = q === parts.length - 1;
       const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : trillMode === "organ" ? TRILL_KEY_OVERLAP : 0) : len;
       // D302: an ornament's first note joined from the note before as the note was; its last joined to the next.
@@ -300,9 +360,11 @@ export function step(self: ProtoGame): boolean {
       // D1270 (trial): a singer who sings the words (Patch.vox): the syllable this part of the note sings (sung.ts), its onset on the first part only, its coda on the last.
       const sg0 = vv.patch?.vox && !n.band ? sungAt(self.f, n.voice, n.on) : undefined;
       const sung = sg0 ? { sung: { ...sg0, first: sg0.first && q === 0, last: sg0.last && last, breath: sg0.breath && q === 0 } } : {};
+      // D1271, D1273: the band's singer's phrase (sung.ts phraseDb), subtle; never the player's line (this loop is the band's).
+      const phr = sg0?.phraseDb ? 10 ** (sg0.phraseDb / 20) : 1;
       const tdb = ptr?.db[q] ?? 0;
       const tr = ptr ? { vel: (jn.vel ?? 0) + tdb, dampMul: Math.max(PIANO_TRILL.dampMul, jn.dampMul ?? 1), altSample: ptr.partner[q] } : {};
-      const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, self.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...sung, ...(!last ? { spare: SPARE_ORNAMENT } : spare ? { spare } : {}) });
+      const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, self.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb * phr, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...sung, ...(!last ? { spare: SPARE_ORNAMENT } : spare ? { spare } : {}) });
       if (sd) self.band.push({ sd, until: pat + plen + (last ? ext : 0) + 0.6, end: pat + plen + (last ? ext : 0) });
       if (sd && last && ext) self.bandT!.hold(hx, sd, orn ? pon + pdur : n.on + n.dur * sh.hold, sh.over + sh.nudge);
     }
