@@ -38,3 +38,20 @@ Allemande	30	R	3.5	F5	prall	y
 Allemande	33	R	?	?	stroke	n	a faint curl above the first beat's run; no source has a sign here
 Allemande	38	R	0	chord	fermata	y	end of the second half (with the repeat sign)
 Allemande	38	L	0	chord	fermata	y
+# --- Corrente (p. 49-50, PDF 66-67): 3/4, no tempo word; one upbeat eighth. First half bars 1-28 (28 is the bar with a slashed half-note chord), second half has an upbeat, then bars 29-60 (60 = final chord). Bars counted on the print. Caution: verits99's once-through bar map for this movement does not follow the print's bars after bar ~28 (its bar 33 is not the print's bar 33): the manifest records the halves as not found. Pitches here are Mutopia's/tonic64's where they list the same sign.
+Corrente	13	R	2	E5	prall	y	three-humped
+Corrente	14	R	2	F5	prall	y	three-humped
+Corrente	15	R	2	G5	prall	y	three-humped
+Corrente	16	R	0	Ab5	prall	n	a three-humped sign over the bar's first note (flat before it); Mutopia none, tonic64 has one on E5 at its bar 17 (not seen there)
+Corrente	22	R	0	Bb3	prall	y	three-humped, over the tied low note
+Corrente	27	R	1	E4	prall	y	over the note with a natural (E natural 4); tonic64 E4
+Corrente	28	R	0	chord	stroke	n	a half-note chord with a slash through the stem and a sharp sign: probably a repeat/tremolo abbreviation; not read
+Corrente	33	R	0	F#5	prall	y	three-humped
+Corrente	50	R	0	A4	prall	y	print has this and the next; Mutopia/tonic64 list two A4 signs at their bar 64 (= print 36 by the offset used elsewhere): numbering differs, not settled
+Corrente	50	R	2	A4	prall	y	three-humped
+Corrente	51	R	2	Bb4	prall	y
+Corrente	52	R	2	C5	prall	y
+Corrente	54	R	0	A4	prall	y
+Corrente	55	R	2	D4	prall	y	tonic64 Eb4; Mutopia D4 (the print note not told apart)
+Corrente	59	R	1	A4	prall	y	over the dotted note
+Corrente	60	R	0	chord	fermata	y	final chord
