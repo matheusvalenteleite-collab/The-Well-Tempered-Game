@@ -1,58 +1,38 @@
-# Instrument gestures: what is next after Batch 3's release (handoff, 1 Dec 2026, evening)
+# Instrument gestures: what is next (handoff, 1 Dec 2026, late evening)
 
-Read this, then `CLAUDE.md`, `docs/BACKLOG.md` ("Instrument gestures, by batches", "PSYCH guitar: plain at the tap, effects by
-gesture", "Gestures idea: JAZZ QUARTET's piano"), `docs/design/GESTURES-MAP.md`, and decision rows D1152-D1153, D1158, D1170,
-D1178, D1190, D1193, D1197.
+Read this, then `CLAUDE.md`, `docs/SESSIONS.md` (report to the owner only through the COORDINATOR session; the coordinator keeps the
+waiting page), `docs/BACKLOG.md` ("Gestures: standing principles", "Instrument gestures, by batches"), `docs/design/GESTURES-MAP.md`
+(its two standing principles at the top), and rows D1199, D1240-D1241 (and D1152-D1153, D1178, D1190, D1197 for Batch 3).
+Decision numbers: the gesture block D1240-D1249 (D1240, D1241 used; next D1242).
 
-## The owner's standing words for this work
-- "having horizontal and vertical dynamics that can really let the player improvise on sound is something that should be a
-  strong priority" (24 Nov).
-- On round two: "too shy … be more creative and don't restrict yourself to such shy and boring ideas"; on round three: "i like
-  your ideas. everything is better now. i specially like the echo space delay features" (1 Dec).
-- "all waiting for my ear is approved, and wherever there's doubt choose best. make everybody proceed with their work" (1 Dec).
-  The standing rule still holds: a sound change ships after the owner has heard a listening page; when he says "choose best",
-  choose, say what you chose, and ship once he has heard it (or as he says).
-- He never presses anything on GitHub: merge deploy PRs yourself by the API (D1196; CLAUDE.md).
+## Done (live in WTC 3.64)
+- **PSYCH's guitar plain at the tap, effects by gesture** (D1199, D1240, D1241): on the player's fuzz guitar with the guitarist's
+  hands, a tap is today's crunch without the echo; the hold grows a tape echo (rings after the lift); the push steps on a real fuzz
+  (latched for the note, the bend kept); the shake rocks a bold wah (after the pedals, a bandpass swept 320-2400 Hz by the thumb's
+  swing, a modest shake the whole pedal, the echo ducked while it talks). `PSYCH_FX.on` at play.html's load (new-mech.ts
+  `applyGuitarTilt`; GUITAR HANDS off turns it off). Code: `src/touch/psych-fx.ts`, `src/touch/chip/psych-fx-note.ts`; lane
+  `guitarFx` in band-fx.ts; test d1199. Page: https://claude.ai/artifact/LGkwWeeV5GhQVmVA29Kt7m (round 2 = the bold wah; the owner
+  approved the guitar, and has not yet heard the bold wah: the coordinator's waiting page carries it).
+- **Standing principles (D1240, the owner):** (1) the shake gives the most noticeable effect of the three gestures on every
+  instrument (it is the hardest to do); (2) "hold grows an echo" is a reusable idea for instruments the owner finds lacking.
+- Tools: `tools/touch/gesture/psych-showcase.cjs` (held notes through the game's own thumb reader; `labFx` to change numbers per
+  job), `render-hands.cjs` new fields `psychFx`, `shakeReach`, gesture `pushshake`. Measures used: the brightness (1.2-3.5 kHz
+  against 0.2-0.7 kHz) and its swing at the shake's rate; loudness by ebur128 windows. Restart vite after editing src.
 
-## Where Batch 3 stands (live since WTC 3.61-3.63)
-- Released to players: SWITCHED-ON, GAME BOY, TOMITA (D1190), the rhythms on the beat grid (D1197). Code: `src/touch/synth-lab.ts`
-  (SYNTH_LAB: the candidates and defaults; LAB: the numbers), `src/touch/chip/hands-bold.ts` (handsChain, handsBold),
-  `src/touch/chip/vcf.ts` (the Moog ladder and multimode filter, an AudioWorklet), `src/touch/synth-hands.ts` (the reader,
-  HANDS_RELEASED, HANDS_SCOPE), `src/bench/synthing.ts`, `src/bench/proto-game.ts` handsCtx (beat, grid, the band's chord).
-- Lab only: CLASSIC CHIP, SID 64, VOCAL SYNTH (round one's). They wait for the instrument project (SID 64 rebuild or retire, a new
-  voice engine, CLASSIC CHIP's voices); then a bold round like round three.
-- Tools (tools/touch/gesture/): `render-hands.cjs` (a passage through the game, gestures driven; job fields `lab`, `mech`,
-  `breathAir`, `smoothStop`, `patchMods`, hands `amps`, `flickDir`, gesture `sweep`), `showcase.cjs` (held notes with a gesture
-  rising evenly: every stage heard; the owner asked for this), `calib-synth.cjs SET=bold` (loudness and timbre by gesture, phone
-  model and full band), `batch3c-page.cjs` (a page; copy it). Restart the dev server after editing src (vite's ?t= duplicates
-  module instances: a lab set by the harness then does not reach the engine).
-- The engine faults found on the way are fixed or handed over: the stop click (D1180, on since D1194), the breath (D1191 TOMITA;
-  the rest by the instrument project).
-
-## What to do next, in this order (the owner: "choose best")
-1. **PSYCH's guitar, plain at the tap, effects by gesture** (approved to prototype 28 Nov; BACKLOG has the sketch). Today the
-   fuzz is baked into the recording (k2Fuzz on rockGuitar2). Batch 2's guitar hands (src/touch/guitar.ts, src/bench/guitaring.ts:
-   pick place, hard pick, push = a quarter-tone bend, joins = hammer-on/pull-off, slide = glide) are live on every guitar and
-   must keep working. Design to propose and prototype: the tap a clean or lightly crunched guitar (a cleaner recording or the
-   recording through a gentler stage), a long hold growing a tape delay (reuse TOMITA's throw, `throwOn` in hands-bold.ts, which
-   the owner loved), the sway bringing in fuzz in proportion, a to-and-fro shake adding wah, the slide smeared by the echo, the
-   lift letting the effects ring out. Colour and sustain, never level (D508). A showcase and a listening page first.
-2. **BERLIN SCHOOL** (Batch 3, not built). The owner liked "a bit of a dub vibe" on fugue 2 and asked whether to improve it toward
-   dub or make a separate DUB instrument (docs/INSTRUMENT-PROJECT.md: the owner decides; the instrument project holds the
-   instrument's sound). Gestures that fit either way: echo throws and drop-outs by gesture (the throw again), D1153 (3)'s
-   lingering knob. Coordinate with the instrument project before touching the sound itself.
-3. **SUPER 16-BIT** (Batch 3, not built): a console (D1153 (4)), free to try anything; its line-up is under the instrument
-   project's review (the harpsichord too loud, few-voice vs many-voice design): build the gestures on the player's note only.
-4. **JAZZ QUARTET's piano** (the owner's idea, BACKLOG): a design for the owner first, with the two rule questions written there.
-5. Later: Batch 4 (voices and winds: after the instrument project's voice engine), Batch 5, the USER'S MANUAL (players are not
-   told the gestures exist: no words in play).
-
-## Still open from Batch 3 (BACKLOG)
-- Not measured on a real phone: TOMITA's throw (a ping-pong echo per note, ringing 5 s) and SWITCHED-ON's ladder (a worklet per
-  note) may cost frames in fast passages. A frame-rate check on a phone-like profile (Playwright CPU throttling) is cheap.
-
-## Coordination
-- Other sessions: the instrument project (D1181-D1189, D1210-D1219), the organ fugues (D1200-D1209), the many-voice session
-  (D1220-D1229), the print reading (no numbers). The gesture work's block is D1190-D1199 (D1199 is the last free one): take
-  D1230+ only after agreeing a new block with the instrument session (send_message), and write it into CLAUDE.md.
-- Tell the instrument session before touching anything outside the gesture files; full test tier before every push.
+## Next, in this order
+1. **The released shakes' reach (D1240's audit; built, OFF, waiting for the owner's ear).** On SWITCHED-ON, GAME BOY and TOMITA the
+   big stages need a firm, sustained shake: a modest shake (±0.02-0.03 of the bar at 3-5 Hz) on a half-second note reaches only the
+   first, mildest stage (measured: energy 0.26 at 0.5 s, 0.4 at 1.5 s). `SHAKE_REACH.gain` (src/touch/synth-hands.ts, 1 = as before)
+   multiplies the shake's energy; 2.2 proposed (0.6 by 0.5 s). A/B page: https://claude.ai/artifact/9yybZKNGX4vmStkARHSHwK (send it to
+   the coordinator for the owner). On a yes: set the gain to 2.2, a D-row (D1242), test, deploy. Measured: loudness unchanged within
+   0.2 LU; timbre motion +31 % on SWITCHED-ON, the level motion +18 % GAME BOY, +25 % TOMITA (whole passages, ungestured notes included).
+2. **"Hold grows an echo" elsewhere (proposal, not built; the owner approved the idea).** Fits, from the owner's own notes
+   (docs/INSTRUMENT-PROJECT.md): **TOMITA**'s unfinished-fugue voice (his words: "let the gameplay control how present the echo is":
+   its always-on slapback becomes the hold's echo); **BERLIN SCHOOL** (the dub he liked: the hold's echo as the dub throw);
+   **SUPER 16-BIT** (the SNES's echo buffer, D1153 (4); its sparse trios fuller); **ABBEY ROAD**'s guitars (the tape echo of 1969).
+   Not the classical acoustic instruments (D1108). The sounds themselves are the instrument project's: coordinate before changing a
+   preset; the echo on the player's note only (as psych-fx-note.ts). A showcase and an A/B page before shipping.
+3. Then the earlier order: BERLIN SCHOOL (dub or improve: the owner decides), SUPER 16-BIT, JAZZ QUARTET's piano (a design first),
+   Batch 4 after the instrument project's voice engine, the USER'S MANUAL (players are not told the gestures exist).
+4. Still open: TOMITA's throw and SWITCHED-ON's ladder not measured on a phone for frame cost; PSYCH's pedalboard adds two 4×
+   waveshapers and two delays per held note (a tap's echo nodes freed 0.3 s after the lift; a held note's after 5 s): include it.

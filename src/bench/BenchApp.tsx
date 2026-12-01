@@ -139,6 +139,7 @@ import { askToKeep, lasting, putTake, starTake, takeCounts, takesOf } from "./ta
 import { backingFor, gains, readMix } from "./takes/myfugue.ts";
 import { onHomeScreen, TakesPanel, takeVoiceWord } from "./TakesPanel.tsx";
 import { clearStopChanges, hasStops, voicePatch } from "../touch/registration.ts";
+import { CLEAR, clearOffered, clearOn, setClearOn } from "../touch/chip/player-clear.ts";
 import { ARROW_KEYS, arrowOf, dynamic, easyOf, KEY_ROWS, type KeysLayout, keyId, keyRow, menuOf, midiId, moveOf, offered, PROTOS, protoById, roadAlone, takesHer, type Platform, type ProtoId } from "./protos.ts";
 /** D453: the DRUMS row's quick round: HOME, then the sound's family and the fugue's own picks. */
 const quickDrums = (piece: string, sound: string) => 1 + curatedFor(piece, sound).filter((s) => s !== homeFor(piece, sound)).length;
@@ -497,6 +498,8 @@ export function BenchApp() {
   // D970: the canons' rolling ribbon, MORPH (the default) or OFF.
   const [canons, setCanons] = useState(canonsMode);
   const [sfx, setSfx] = useState(sfxOn);
+  // D1223, CLEAR VOICE: the player's line a little more distinct (chip/player-clear.ts), by piece; re-read on a change.
+  const [, setClearTick] = useState(0);
   const reading = run?.tut?.reading ? run.tut.reading : run?.reading ? (run.reading === "busoni" && !busoni ? null : (readingsOf(run.piece).find((x) => x.id === run.reading) ?? null)) : APP.lite && !run ? (busoni ? playReading(f.id, soundNow) : null) : null;
   // D327: the tuning in force: the sound's own (INSTRUMENT DEFAULT) or the one chosen; the samples retuned by tuning.ts hz() (sampled.ts rateFor).
   // D379: a tutorial step's own temperament (the fugue track's comparison), at the baroque A.
@@ -791,6 +794,9 @@ export function BenchApp() {
     // D485: the game open to the hit-tests (`?dev=1` only).
     // D487: the player's voice never quieter than the others: its lift on the player's own bus, with TOOLS' balance.
     if (!kimiko) ch.mine.gain.value = mineGain(readTools(f).balance, prac) * g.lift * (mixGains && !lt ? (mixGains[played[0] ?? voice] ?? 1) : 1);
+    // D1223: CLEAR VOICE as set for the piece (not WITH KIMIKO: her recording is the band); the lowest line keeps its bottom.
+    clearLowest.current = played.length === 1 && played[0] === f.voices.length - 1;
+    ch.setClear(!kimiko && clearOn(f.id, f.voices.length) ? CLEAR.spec : null, clearLowest.current);
     // D862: and under the TWO HANDS prototype's flag (its live check reads the thumbs held).
     if (APP.dev || (APP.lite && unlocked())) (window as unknown as { __wtgGame?: ProtoGame }).__wtgGame = g;
     const h = hm && herBuf ? new Her(ch, hm) : null;
@@ -1060,6 +1066,7 @@ export function BenchApp() {
       h?.stop();
       if (hm) setTuning(tuning.id, tuning.a);
       ch.mine.gain.value = 1;
+      ch.setClear(null);
       game.current = null;
       paint.current = null;
       if (count.current) count.current.textContent = "";
@@ -1228,6 +1235,15 @@ export function BenchApp() {
   // D402: in the tutorial from THE REAL THING on (the full screen).
   const canPause = !kimiko && !lesson;
   /** `force` (D369): paused also in a lesson or KIMIKO, the phone turned upright on play.html. */
+  /** D1223: CLEAR VOICE turned on or off for the piece (kept), and at once on the run playing (from the pause). */
+  const clearLowest = useRef(false);
+  const toggleClear = () => {
+    const on = !clearOn(f.id, f.voices.length);
+    setClearOn(f.id, on);
+    setClearTick((t) => t + 1);
+    if (game.current && chip.current && !kimiko) chip.current.setClear(on ? CLEAR.spec : null, clearLowest.current);
+  };
+  const clearKnob = clearOffered(f.voices.length) ? { on: clearOn(f.id, f.voices.length), toggle: toggleClear } : undefined;
   const pauseNow = (force?: unknown) => {
     const g = game.current;
     if (!g || g.paused || (!canPause && force !== true)) return;
@@ -1900,6 +1916,12 @@ export function BenchApp() {
             <button type="button" id="resume" className="tb-play" autoFocus onClick={resumeNow}>
               ▶ {tr("RESUME")}
             </button>
+            {clearKnob && !kimiko && (
+              // D1223: CLEAR VOICE from the pause too (heard from RESUME on).
+              <button type="button" id="pause-clear" className={`tb-pause-clear${clearKnob.on ? " on" : ""}`} role="switch" aria-checked={clearKnob.on} onClick={clearKnob.toggle}>
+                {tr("CLEAR VOICE")}: <b>{clearKnob.on ? tr("ON") : tr("OFF")}</b>
+              </button>
+            )}
             <button type="button" id="pause-quit" className="tb-pause-quit" onClick={quit}>
               ✕ {tr("QUIT")}
             </button>
@@ -2188,6 +2210,8 @@ export function BenchApp() {
           // D450: DRUMS on the right column (moved from the pop-up): ON/OFF and the piece's presets.
           // D453: the whole drum library for this fugue in its sound (HOME first); the quick round HOME and the sound's family; MORE every style.
           drums={!full ? { on: drumsOn, toggle: () => (setLiteDrums(!drumsOn), setDrumsOn(!drumsOn)), presets: drumMenuFor(f.id, presetById(sound).id), preset: drumPresetOf(f.id, presetById(sound).id), quick: quickDrums(f.id, presetById(sound).id), cycle: () => (cycleDrumPreset(f.id, presetById(sound).id, quickDrums(f.id, presetById(sound).id)), setDrumsOn(true), setDrumTick((t) => t + 1)), choose: (id: string) => (chooseDrumPreset(f.id, id), setDrumsOn(true), setDrumTick((t) => t + 1)) } : undefined}
+          // D1223: CLEAR VOICE, on or off for the piece (from three lines).
+          clear={clearKnob}
           // D458: the chosen fugue's SAVED PERFORMANCES.
           takes={{ n: takeCount[f.id] ?? 0, open: () => setTakesOpen(true) }}
           // D463 (design studio): TEMPO and SOUND on the selection's right column.
@@ -2221,6 +2245,12 @@ export function BenchApp() {
             // D351: SLOW · DEFAULT · FAST, one button cycling them (D434: the sound stays the piece's own).
             <button type="button" id="pop-tempo" className={`tb-pop-tempo tb-pop-tempo-${step}`} aria-label={`${tr("TEMPO")}: ${stepWord(step)}`} onClick={() => setTempoSteps(saveStep(f.id, nextStep(step)))}>
               <span className="tb-pop-tempo-k">{tr("TEMPO")}</span> <b>{stepWord(step)}</b> <span className="tb-pop-tempo-v">{stepBeat(f.id, tempi[step])}</span>
+            </button>
+          )}
+          {clearKnob && !kimiko && !lesson && (
+            // D1223: CLEAR VOICE before the run (MORE BACH's pieces: the Mass's choruses), TEMPO's dress; also in the pause.
+            <button type="button" id="pop-clear" className={`tb-pop-tempo tb-pop-clear${clearKnob.on ? " on" : ""}`} role="switch" aria-checked={clearKnob.on} aria-label={`${tr("CLEAR VOICE")}: ${clearKnob.on ? tr("ON") : tr("OFF")}`} onClick={clearKnob.toggle}>
+              <span className="tb-pop-tempo-k">{tr("CLEAR VOICE")}</span> <b>{clearKnob.on ? tr("ON") : tr("OFF")}</b>
             </button>
           )}
           {APP.lite && !tempi && isWtcFugue(f.id) && lite.beaten.includes(f.id) && (
