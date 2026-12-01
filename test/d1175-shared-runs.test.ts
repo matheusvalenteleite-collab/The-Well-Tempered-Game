@@ -59,3 +59,10 @@ test("D1179: their brass trills likewise: the lip trill, a long one growing to 7
   assert.equal(MECH.brassTrillGrowTo, 7.5);
   assert.equal(MECH.brassTrillPerSecond, 7);
 });
+
+test("D1201: the organ works the busiest rule had slowed play at their own tempo, their quick runs shared", () => {
+  for (const id of ["bwv607", "bwv612", "bwv616", "bwv617", "bwv650", "bwv675", "bwv676"]) {
+    assert.equal(TEMPI[id].normal, TEMPI[id].median, id);
+    assert.equal(SHARED_RUNS[id], 5.5, id);
+  }
+});
