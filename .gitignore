@@ -11,3 +11,6 @@ data/local/
 
 # Python wheels a tool downloads into the working tree: never committed.
 *.whl
+
+# Helper sessions' working copies (git worktrees): never committed.
+.claude/worktrees/

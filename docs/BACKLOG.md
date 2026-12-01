@@ -3,15 +3,42 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138); the prelude, 676 and 677 live (D1143, D1144, D1149, WTC 3.58)
+## Mass in B minor: two voices drawn in the same or nearly the same colour (owner, 1 December 2026)
 
-Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III (in the 1739
-book's order: Prelude 1, 676, 677, Fugue 27), SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES (BWV 582).
-**Done (D1149, WTC 3.58):** 676 and 677 on registration B; the prelude, 676 and 677 live.
-**Unchecked:** the prelude's bars 95-110 (the archive.org BG 3 scan lacks p. 178): a scan of BG 3 or the 1739 print from
+The owner: "in many pieces of the Mass in B minor there are repeated colours for two voices, or almost the same colours, for example alto and continuo, or alto and tenor". To do: audit every movement's voice colours (src/touch/colour.ts and the colour plans, tools/touch/colour-plans/, data/touch/colour-plans.json; test/d355-colour-plans.test.ts) for pairs too alike to tell apart on a phone (measure the difference, not by eye alone), then the rest of MORE BACH's many-voice pieces; fix so that every voice sounding together has a distinct colour. Not started.
+
+## Many-voice pieces: subjects drawn on top, the player's voice distinct, "your voice returns in …" (owner, 1 December 2026; next batch)
+
+For the Mass in B minor above all, and every piece with many voices.
+1. **Subjects never hidden.** Where lines cross or interlock, a voice carrying the subject is drawn in front of every other
+   band voice; only the player's own voice may cover it. Visual only, no sound change.
+2. **The player's voice a little more distinct** (any seat the player picks), so it reads clearly against the others without
+   standing over the music. Analysis first: D508 already sets the player's level to the band's own and +2 dB in its
+   entries, and the standing rule allows only a subtle loudness effect on the player's voice, so the likely means are
+   timbral (a touch of brightness, placement, attack) rather than level. A switch, on/off, before play and in the pause
+   menu. A sound change: a listening page with A/B clips before it ships.
+3. **How long until the player's voice returns: the filling gauge (D1171, chosen).** During a rest of 5 seconds or more,
+   a thin ring in the player's colour, where the next note will arrive, fills with the music's clock and is full exactly
+   at the entry; no numbers, words or blinking. A prototype to show before the build.
+
+## THE INSTRUMENT RESEARCH PROJECT (opened 1 December 2026, D1165; the owner's top priority after the gestures)
+
+Brief and every note of the owner's, instrument by instrument: **docs/INSTRUMENT-PROJECT.md** (CHORINHO incl. an improved II/1 prelude for the next listening page, its pandeiro and a subject-only cuíca; ABBEY ROAD as The Beatles; PSYCH's flute lag and alto; BOSSA NOVA's drum hiss and held bass, GUITAR QUARTET and MUZAK; VAUDEVILLE into ACCORDION; BWV 903's articulation and trills; FLUTE & HARP against the other ensembles; ORCHESTRA & ORGAN; the harpsichord). **Priority, the owner: researched articulation beyond the WTC fugues and the Art of Fugue** (PSYCH II/22 "sounds much better, even in band instruments"). Nothing analysed or changed yet; the listening page is https://claude.ai/artifact/KvWUeW39abytuQvo93rxRo (renderer: tools/touch/listening-session/).
+
+## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
+
+Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). Built (D1155): MORE BACH › ORGAN › ORGAN FUGUES, on dev, not deployed. The owner chose organ 2 and brass 4 without percussion (D1156 page); the 543 prelude's line "fine for now" (D1157). **Built (D1173):** the owner's picks (organ 2 with the lines apart, A = 465, the 16′ reed; BACH BRASS without percussion; articulation SM on both). **Waiting (D1172):** the trills rebuilt, organ 1-3 and brass A-C on https://claude.ai/artifact/HenPyYwXZFUsmrwtVUhtUw; then build the chosen organ (plenum, 16′ reed, articulation, A = 465) for the five. 543's fugue at dotted crotchet 72 with shared runs; the organ trills by length (D1175). BACH BRASS's trills likewise by length (D1179). 533/536 and the rest wait.
+
+## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue and prelude, 676, 677 live (D1137, D1138, D1143, D1144, D1149, WTC 3.58); the ten manualiter settings built on dev (D1160-D1162, 1 December 2026)
+
+Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III (in the 1739 book's order), SCHÜBLER CHORALES, ORGELBÜCHLEIN, PRELUDES AND FUGUES (BWV 582).
+**Built on dev, not deployed (D1160):** 672, 673, 674, 675, 679, 681, 683, 685, 687, 689, registration B on the flutes (hymn voices on the Principal, my choice, D1161). **Waits for the owner:** the listening page
+(public/dev/cu3-manualiter/) and a yes to deploy. **Open at that build:** 689 is not proven bar by bar against the print (bar 66's two upper lines may be on the wrong tracks; data/sources/clavier-uebung-3/CU3-MANUALITER-FIXES.md
+lists what was read and what not): a second source or a full read of pp. 239-241 would close it; 685 and 689 come from Commons MIDI whose licence is listed, not verified (https://commons.wikimedia.org/wiki/File:Organ-BWV685.mid,
+https://commons.wikimedia.org/wiki/File:Organ-BWV689.mid); 675's and 681's signs as Peters typeset them, not re-read; the Clavier-Übung III listening harness stopped working (D1162).
+**Unchecked from before:** the prelude's bars 95-110 (the archive.org BG 3 scan lacks p. 178): a scan of BG 3 or the 1739 print from
 https://imslp.org/wiki/Clavier-%C3%9Cbung_III_(Bach,_Johann_Sebastian) would close it; 676's bar 17 mark and bars 65/102's signs likewise.
-Next: the small settings (672-674, 679, 681, 683, 685), then the large cantus settings once the owner has heard a band-played cantus.
-Open questions at that build: the slow stile antico lines as the player's? a pedal cantus as "bass"? 684-689 from Commons MIDI?
+Next: the large cantus settings (669-671, 678, 680, 682, 684, 686, 688) once the owner has heard a band-played cantus; 684, 686, 688 are Commons MIDI only (the same read-against-the-print route as 685, 689).
 
 ## Orgelbüchlein (BWV 599-644): Advent, Christmas, New Year and Candlemas built and registered (D1126, D1136, D1154, live in WTC 3.60); next season Passiontide (1 December 2026)
 
@@ -160,9 +187,27 @@ level (D508). Sound change: prototype + A/B listening page before it ships.
 
 ## Instrument gestures, by batches (agreed 24 November 2026; the owner is short of tokens)
 
-**Batch order changed (D1152, 1 Dec 2026):** Batch 3 is now the synthesizers and chips; 4 voices and winds; 5 brass, organ,
-harpsichord, piano. Step 1 (the gesture map and Batch 3's design) done: docs/design/GESTURES-MAP.md; its five decisions chosen (D1153). Step 2, the build behind a developer
-switch, started 1 Dec 2026 (a worker session).
+**Batch order changed (D1152, 1 Dec 2026):** Batch 3 is the synthesizers and chips; 4 voices and winds; 5 brass, organ, harpsichord,
+piano. Design: docs/design/GESTURES-MAP.md (D1152-D1153).
+**Batch 3 status (1 Dec 2026):**
+- **Released to players (D1190, WTC 3.61):** SWITCHED-ON (flick the scoop, push the Moog ladder, shake vibrato → sample-and-hold →
+  gate), GAME BOY (flick the echo, push duty and crush, shake a stutter growing into the arpeggiator over the band's sounding notes,
+  every piece), TOMITA (flick the swoop, push the tape-echo throw / the distance, shake theremin → rotary → whirl). Rounds: D1158-D1159,
+  D1170, D1178; code src/touch/synth-lab.ts, src/touch/chip/hands-bold.ts, vcf.ts; tools tools/touch/gesture/ (showcase.cjs, render-hands.cjs,
+  calib-synth.cjs SET=bold, batch3c-page.cjs). The developer view's SYNTH & CHIP HANDS: OFF · PLAYERS' THREE · ALL SIX (LAB).
+- **Lab only:** CLASSIC CHIP, SID 64, VOCAL SYNTH (round one's, not approved); they wait for the instrument project (SID 64's
+  rebuild or retirement, a new voice engine, CLASSIC CHIP's voices), then a bolder round like round three.
+- **Not built:** SUPER 16-BIT; BERLIN SCHOOL (the owner decides whether it becomes or spawns a DUB instrument: echo throws and
+  drop-outs by gesture would reuse TOMITA's throw).
+- **Oversights to fix next (found 1 Dec):** (1) the gate, the stutter, the sample-and-hold and the arpeggiator keep time from the
+  note's start, not the beat: lock them to the game's beat phase; (2) not measured on a real phone: TOMITA's throw (a ping-pong echo
+  per note, ringing 5 s) and SWITCHED-ON's ladder (an audio worklet per note) may cost frames in fast passages; (3) players are not
+  told the gestures exist (no words in play): the USER'S MANUAL below; (4) the owner has heard them, not yet played them.
+- **Engine faults found on the way, handed to the instrument project:** the low click when a synthesized note is stopped (D1180,
+  `STOP_LAB.smooth`, off) and the breath as a low rush (D1178, `BREATH_LAB.air`, off); both wait for the owner's ear
+  (https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs).
+- **Next in gestures, proposed:** the beat lock; PSYCH's guitar plain at the tap with effects by gesture (approved 28 Nov, below;
+  reuse the throw the owner liked); BERLIN SCHOOL; SUPER 16-BIT.
 
 **A strong priority** (the owner, after playing 3.35: "having horizontal and vertical dynamics that can really let
 the player improvise on sound is something that should be a strong priority of us ... I'm rediscovering the game,

@@ -381,9 +381,13 @@ function moreBachSounds(): Record<string, string> {
     "bwv552-2": "chamberOrgan",
     // D1144: and its prelude, on the same full organ.
     "bwv552-1": "chamberOrgan",
+    // D1155: the organ fugues on PIPE ORGAN, its default registration, until the owner has heard the listening page (the plenum at Chorton; BACH BRASS).
+    ...Object.fromEntries(["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, "chamberOrgan"])),
     // D1143: Clavier-Übung III's "Allein Gott" trio (676) and fughetta (677) on PIPE ORGAN (their line-ups, chosen D1149, in presets.ts `pieces`, for the owner's ear).
     "bwv676": "chamberOrgan",
     "bwv677": "chamberOrgan",
+    // D1160: and the ten manualiter settings of Clavier-Übung III, on the same organ (registration B, presets.ts `pieces`).
+    ...Object.fromEntries(["672", "673", "674", "675", "679", "681", "683", "685", "687", "689"].map((n) => [`bwv${n}`, "chamberOrgan"])),
     // D1120: the Schübler Chorales on the PIPE ORGAN (organ works; the registration, one colour per manual, D1110, chosen by the owner by ear on the listening page).
     "bwv645": "chamberOrgan",
     // D1122: and 649, 650.

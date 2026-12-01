@@ -35,7 +35,8 @@ import { resetLive } from "../touch/music-events.ts";
 import { builds } from "./journey.ts";
 import { floorOf, ladderGeometry, MusicBox, rollFoot, rollRect, inkOf, type Frame } from "../touch/MusicBox.tsx";
 import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
-import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveTilt, tiltStored } from "./new-mech.ts";
+import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSynth, saveTilt, synthMode, tiltStored } from "./new-mech.ts";
+import { handsOf } from "../touch/synth-hands.ts";
 import { repeatSectionsOf, repeatStored, saveRepeat } from "./repeat.ts";
 import { saveTempoMap, tempoMapSpecOf, tempoMapStored } from "./tempo-map-flag.ts";
 import { RepeatKey } from "./RepeatKey.tsx";
@@ -498,7 +499,7 @@ export function BenchApp() {
   const reading = run?.tut?.reading ? run.tut.reading : run?.reading ? (run.reading === "busoni" && !busoni ? null : (readingsOf(run.piece).find((x) => x.id === run.reading) ?? null)) : APP.lite && !run && f.kind === "fugue" ? (busoni ? playReading(f.id) : null) : null;
   // D327: the tuning in force: the sound's own (INSTRUMENT DEFAULT) or the one chosen; the samples retuned by tuning.ts hz() (sampled.ts rateFor).
   // D379: a tutorial step's own temperament (the fugue track's comparison), at the baroque A.
-  const tuning = run?.tuning ? { id: run.tuning, a: 415 } : resolveTuning(tuningPref, soundNow);
+  const tuning = run?.tuning ? { id: run.tuning, a: 415 } : resolveTuning(tuningPref, soundNow, f.id);
   useEffect(() => {
     // (WITH KIMIKO her pitch is set while she plays; this one put back after.)
     if (phase.kind !== "play" || !hm) setTuning(tuning.id, tuning.a);
@@ -1184,9 +1185,11 @@ export function BenchApp() {
   const [scene, setScene] = useState<TestScene | null>(null);
   const [sceneReady] = useState(() => (APP.lite && full ? (takePendingScene()?.id ?? null) : null));
   const runScene = (s: TestScene) => {
-    const off = s.mech === "bow" ? !MECH.bow : !MECH.guitar;
+    // D1190: a synth scene's sound not in the hands now (the switch off, or a lab-only sound): the switch to ALL SIX.
+    const off = s.mech === "bow" ? !MECH.bow : s.mech === "synth" ? !MECH.synth || !handsOf(s.sound) : !MECH.guitar;
     if (off) {
       if (s.mech === "bow") saveNewMech(true);
+      else if (s.mech === "synth") saveSynth("all");
       else saveGuitarTilt(true);
       keepPendingScene(s.id);
       window.location.reload();
@@ -2032,6 +2035,17 @@ export function BenchApp() {
                   window.location.reload();
                 }}
               />
+              {/* D1158-D1159, D1190: SYNTH & CHIP HANDS (MECH.synth): every player has SWITCHED-ON's, GAME BOY's and TOMITA's; ALL SIX adds round one's CLASSIC CHIP, SID 64 and VOCAL SYNTH (the lab); OFF none; the page reloads. */}
+              <Choice
+                id="synth-hands"
+                label="SYNTH & CHIP HANDS"
+                options={[["off", "OFF"], ["players", "PLAYERS' THREE"], ["all", "ALL SIX (LAB)"]]}
+                value={synthMode()}
+                set={(v: "off" | "players" | "all") => {
+                  saveSynth(v);
+                  window.location.reload();
+                }}
+              />
               {/* D1071: the tilt retired for now (PSYCH's lean and steer, MECH.tilt); kept here for research, OFF by default; the page reloads. */}
               <Choice
                 id="tilt-research"
@@ -2066,7 +2080,7 @@ export function BenchApp() {
                 }}
               />
               {/* D327: the tuning, INSTRUMENT DEFAULT first. */}
-              <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow)} />
+              <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow, f.id)} />
               {/* D317: THE LAB, for the owner only (once opened, or ?lab in the address). */}
               {labLinkOn() && (
                 <a className="tb-lab-link" id="lab-link" href="./lab.html">
@@ -2100,7 +2114,7 @@ export function BenchApp() {
           <From f={f} pick={pick} setPick={setPick} from={from} />
           <SoundFold key={kimiko ? "her" : "all"} value={soundNow} set={setSound} own={kimiko ? undefined : PIECE_SOUND[f.id]} />
           {kimiko && <p className="tg-panel-note tb-note">WITH KIMIKO: this sets your voice only; equal temperament at her A.</p>}
-          <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow)} />
+          <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow, f.id)} />
           <HeadphonesFold hp={hp} lag={lag} setLag={setLag} chip={ensureChip} />
           {/* D425: the hard tap's calibration (a phone with a motion sensor). */}
           {platform === "mobile" && MECH.hardTap && <HardTapSetting />}

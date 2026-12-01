@@ -5,6 +5,7 @@
  * D1060 (WTC 3.36): the owner ("I like new mechanics, it can ship to main game as default for string instruments"): the bow is
  * play.html's default for every player; the developer view's switch now turns it OFF (kept as "off"), unlocked devices only.
  */
+import { HANDS_SCOPE } from "../touch/synth-hands.ts";
 import { lockMech } from "./mechanics.ts";
 import { setBowLayersWanted } from "../touch/sampled.ts";
 import { unlocked } from "./unlock.ts";
@@ -87,4 +88,37 @@ export function saveTilt(on: boolean) {
   } catch {
     /* this visit only */
   }
+}
+
+/**
+ * D1158-D1159, SYNTH & CHIP HANDS (Batch 3: the synthesizers' and chips' flick, push and shake; MECH.synth). D1190 (WTC 3.61, the
+ * owner: "release to players"): on for every player at play.html's load for SWITCHED-ON, GAME BOY and TOMITA (synth-hands.ts
+ * HANDS_RELEASED), as the guitars' hands (D1066). An unlocked device's switch (SYNTH_KEY): "off" none; absent the players' three;
+ * "all" every built sound (CLASSIC CHIP, SID 64, VOCAL SYNTH too: round one's, for the lab; the old "on" read as "all").
+ */
+export const SYNTH_KEY = "tg-synth-hands-v1";
+export type SynthMode = "off" | "players" | "all";
+export function synthMode(): SynthMode {
+  try {
+    const v = typeof localStorage === "undefined" ? null : localStorage.getItem(SYNTH_KEY);
+    return v === "off" ? "off" : v === "all" || v === "on" ? "all" : "players";
+  } catch {
+    return "players";
+  }
+}
+export function saveSynth(mode: SynthMode) {
+  try {
+    if (mode === "players") localStorage.removeItem(SYNTH_KEY);
+    else localStorage.setItem(SYNTH_KEY, mode);
+  } catch {
+    /* this visit only */
+  }
+}
+/** At the page's start (play.html): the hands on for every player (the released three); an unlocked device as its switch says. */
+export function applySynth(): boolean {
+  const mode: SynthMode = unlocked() ? synthMode() : "players";
+  HANDS_SCOPE.all = mode === "all";
+  const on = mode !== "off";
+  if (on) lockMech({ synth: true });
+  return on;
 }

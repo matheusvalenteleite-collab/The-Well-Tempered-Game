@@ -6,20 +6,23 @@
  * apart left to right; a soft filter takes the edge off and a small room (a generated reverb) carries
  * them; the metronome is a quiet tick.
  */
-import { backingOn, chipMeter, chipVolume, type Drum, DUTY_UP_DB, dutyStep, expressiveAll, type FxKind, type GiveWay, harmonicsOf, isShaped, type Kit, type Patch, PATCHES, pieceLayoutNow, pieceLevel, pieceLineUp, preset, setPieceLayout, type ShapedWave, SHAPES, TONE_DB_SPAN, toneLevelDb, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, type Wave } from "./sound.ts";
+import { backingOn, chipMeter, chipVolume, type Drum, DUTY_UP_DB, dutyStep, expressiveAll, type FxKind, type GiveWay, harmonicsOf, isShaped, type Kit, type Patch, PATCHES, pieceLayoutNow, pieceLevel, pieceLineUp, preset, sampledNow, setPieceLayout, type ShapedWave, SHAPES, TONE_DB_SPAN, toneLevelDb, VIB_F_CENTS, VIB_F_MIN_S, VOLUME_MID, type Wave } from "./sound.ts";
+import { HANDS_OF } from "./synth-hands.ts";
+import { vcfLoad } from "./chip/vcf.ts";
 import { emitMusic, setOutputLevel } from "./music-events.ts";
 import { type BandChain } from "./band-fx.ts";
 import { SmoothClock } from "./headphones.ts";
 import { heldChange, isPedal, liveRegistration, onLiveRegistration, organPatchOf, type Registration } from "./registration.ts";
 import { bandRegistration } from "./colour.ts";
-import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument } from "./sampled.ts";
+import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, PD2_FILES, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument } from "./sampled.ts";
 import { bowGain, bowTone, brassMix, breathGain, breathTone, breathVib, BRIGHT_SPAN, fingerVib, holdMode, landing, messaGain, pulseWave, swellBrass, swellGain, TOUCH_NEUTRAL, TOUCH_TAU, touchKind, touchLevelDb, tremRate, vibDepth, wahAt, widthOf } from "./touch-expr.ts";
 import { fuzzCurve, isGuitarSample, pickLanding } from "./guitar.ts";
 import { lipVib, swayHold, TREMULANT_SWAY, tremulantAt } from "./shake-voice.ts";
 import { type RoomId } from "./room.ts";
 import { drumPiece, drumStyleFor } from "./drum-library.ts";
 import { type KitHit, type KitPiece } from "./drum-presets.ts";
-import { type LatinBand, latinBeat, type LatinPiece, LOUD_FROM } from "./latin-drums.ts";
+import { CHORO_MODES, CHORO_TODAY, type LatinBand, latinBeat, type LatinPiece, LOUD_FROM } from "./latin-drums.ts";
+import { MECH } from "../bench/mechanics.ts";
 import { BREAKS_OFF } from "./tempi.ts";
 import type { TouchFugue } from "./fugue.ts";
 import { tailorBrushes } from "./drum-tailor.ts";
@@ -38,7 +41,7 @@ import { BAND_ECHO, SWEEP_EVERY_S } from "./chip/envelopes.ts";
 import { type Opening, soundPlans } from "./chip/plans.ts";
 import { BOSSA_DRUMS, BRUSH_RMS, type BrushKit, type GrooveContext, JAZZ_DRUMS, KIT_DRUMS, PET_DRUMS } from "./chip/drum-kits.ts";
 import { drumFilesFor, type KitEvent, PHONE_LOW_CURVE, type SfxScheduled } from "./chip/kit-mix.ts";
-import { LATIN_KIT, ROCK_DRUMS } from "./chip/band-kits.ts";
+import { CHORO_ENSEMBLE, LATIN_HP, LATIN_KIT, LATIN_LP, PD2_LEVELS, PD_AROUND_SOFTEN, PD_SLIM_SHELF, ROCK_DRUMS } from "./chip/band-kits.ts";
 import { ACCENT_MAX, firstOnset, lastOnset, RING_SHARE, ROLL_SHARE, sfxShare, textureGain } from "./chip/texture.ts";
 import { sampledNote } from "./chip/sampled-note.ts";
 import { patchNote } from "./chip/patch-note.ts";
@@ -69,6 +72,8 @@ export { voicing, darkHall, clocked, stairCurve } from "./chip/curves.ts";
 export class Chip {
   readonly ctx: AudioContext;
   master: GainNode;
+  /** D1176: the master's level past its soften (a sound with its own top: the new pandeiro). */
+  private afterSoften: GainNode;
   bus: AudioNode;
   /** D213: the reverb's input, for a note's own send (Play.room). */
   private roomIn: AudioNode;
@@ -100,6 +105,7 @@ export class Chip {
   private levelNow() {
     const k = this.volume * this.pieceK;
     this.master.gain.value = 0.4 * k;
+    this.afterSoften.gain.value = 0.4 * k;
     // D249: the notes' own sends to the room follow the volume too (they bypassed it).
     this.sends.gain.value = k;
     // D593: and a recording's way in (past the master) the piece's level.
@@ -130,7 +136,9 @@ export class Chip {
   get cap(): number {
     // D1096: a big chorus's sung lines, continuo and the player's own alone pass 18 at times (an organ's note counts its pipes):
     // for those pieces alone a phone holds 28 sustained notes; every other piece as before.
-    return this.phone ? (sustainedSampled() ? (this.bigChorus ? VOICE_CAP.phoneChorus : VOICE_CAP.phoneSustained) : VOICE_CAP.phone) : VOICE_CAP.computer;
+    // D1164: and the full organ (its recorded plenum: each note three pipes, the note, its 4' and its 16'): four lines and the pedal reached 18
+    // with nothing ringing on, and each new note cut one still sounding (BWV 578's trill cut at every note of the other lines).
+    return this.phone ? (sustainedSampled() ? (this.bigChorus || sampledNow().includes("organPleno") ? VOICE_CAP.phoneChorus : VOICE_CAP.phoneSustained) : VOICE_CAP.phone) : VOICE_CAP.computer;
   }
   /** D210: how many notes were let go early to keep within the cap (for the measurements); D211: how many failed to start. */
   stolen = 0;
@@ -180,6 +188,10 @@ export class Chip {
     ceiling.curve = softClipCurve();
     ceiling.oversample = "4x";
     this.master.connect(soften).connect(squeeze).connect(limit).connect(trim).connect(ceilIn).connect(ceiling).connect(ctx.destination);
+    // D1176: the way in after the master's soften (the room's return comes in there too): a sound with its own top (the new pandeiro's jingles).
+    this.afterSoften = ctx.createGain();
+    this.afterSoften.gain.value = this.master.gain.value;
+    this.afterSoften.connect(squeeze);
     // D536: the output's meter (sound.ts outputLevel, the studio's music-events.ts): read only when asked for.
     chipMeter(() => this.meterLevel(), setOutputLevel);
     // The room: a second of decaying noise, a little of it under everything (more for the bands).
@@ -496,7 +508,7 @@ export class Chip {
     const l = kind === "organ" && isPedal(pt) ? (l0.tone ? { tone: l0.tone } : {}) : l0;
     const inst = pt?.sample ? SAMPLED[pt.sample] : null;
     const plucked = inst ? inst.plucked : pt ? pt.amp.s === 0 : false;
-    const q: Play = { ...p, hold: gtr ? "bend" : swayHold(kind, holdMode(kind, pt, plucked, preset().id)) };
+    const q: Play = { ...p, hold: gtr ? "bend" : p.hands ? "hands" : swayHold(kind, holdMode(kind, pt, plucked, preset().id)) };
     if (l.level !== undefined) q.level = (p.level ?? 1) * l.level;
     // D511: the landing's level on every offered sound (TOUCH_LEVEL_DB), from where the thumb landed (`own`: not moved by the reading's tone).
     const tl = touchLevelDb(preset().id, own ?? TOUCH_NEUTRAL);
@@ -522,7 +534,7 @@ export class Chip {
    */
   piped(midi: number, v: Voicing, pt: Patch, p: Play): [Voicing, Patch, Play] {
     const pp = pt.pipe!;
-    const side = (((midi % 12) + 12) % 12) % 2 === 0 ? -1 : 1;
+    const side = p.pipeSide ?? ((((midi % 12) + 12) % 12) % 2 === 0 ? -1 : 1);
     const h = Math.sin(midi * 12.9898 + 4.1414) * 43758.5453;
     const cents = ((h - Math.floor(h)) * 2 - 1) * pp.cents;
     const pt2 = this.phone && pp.phoneOsc ? { ...pt, osc: [...pt.osc, ...pp.phoneOsc] } : pt;
@@ -692,7 +704,7 @@ export class Chip {
     // until its nodes report their end: where a browser is slow to report it (or never does), the
     // count grew past the cap and every new note cut the oldest still sounding: the long notes of
     // the other voices went silent and the fugue sounded as if on one monophonic instrument.
-    const entry: Live = { at: t, until: Math.max(t, at + dur) + 0.4, lead: !!p.lead, stolen: false, sd, w: bag.weight, ...(p.spare ? { spare: p.spare } : {}) };
+    const entry: Live = { at: t, end: Math.max(t, at + dur), until: Math.max(t, at + dur) + 0.4, lead: !!p.lead, stolen: false, sd, w: bag.weight, ...(p.spare ? { spare: p.spare } : {}) };
     this.voices.push(entry);
     bag.onDone = () => {
       const i = this.voices.indexOf(entry);
@@ -761,13 +773,14 @@ export class Chip {
   }
 
   /** D297: a note's send to its preset's own effect (Patch.send), one gain; nothing where the preset has none. */
-  fxSend(from: AudioNode, amount: number | undefined, bag: Bag) {
-    if (!amount) return;
+  fxSend(from: AudioNode, amount: number | undefined, bag: Bag): GainNode | null {
+    if (!amount) return null;
     const into = this.fxInput();
-    if (!into) return;
+    if (!into) return null;
     const g = bag.add(this.ctx.createGain());
     g.gain.value = amount;
     from.connect(g).connect(into);
+    return g;
   }
 
   /** D297: the period presets' effect now (Preset.fx), built at its first note, its nodes (the input first, the return last). */
@@ -850,9 +863,11 @@ export class Chip {
     let n = this.sounding(t);
     while (n >= this.cap) {
       let old: Live | null = null;
+      // D1164: first a note already past its written end (in its release, counted 0.4 s on), the oldest: never a note still sounding while one is only ringing out.
+      for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && v.end <= t && (!old || v.at < old.at)) old = v;
       // D1088: a doubling instrument's note first (the oldest); D1096: then an accompanying instrument's in a big chorus (spare 1);
       // then the oldest of the others (a sung voice, the continuo), never the player's own.
-      for (const v of this.voices) if (!v.stolen && v.spare && v.until > t && (!old || v.spare > old.spare! || (v.spare === old.spare && v.at < old.at))) old = v;
+      if (!old) for (const v of this.voices) if (!v.stolen && v.spare && v.until > t && (!old || v.spare > old.spare! || (v.spare === old.spare && v.at < old.at))) old = v;
       if (!old) for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && (!old || v.at < old.at)) old = v;
       if (!old) return;
       old.stolen = true;
@@ -877,6 +892,8 @@ export class Chip {
    * before their recording arrives are synthesized.
    */
   prepare(pitches: number[], lead: number[] = [], opening?: Opening): Promise<void> {
+    // D1170: SWITCHED-ON's analog filters (an audio worklet) loaded where the sound has hands (used only under MECH.synth).
+    const vcf = HANDS_OF[preset().id] ? vcfLoad(this.ctx) : Promise.resolve(false);
     const phone = typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
     // D578: a piece's own line-up on the sound (Preset.pieces) before its recordings are planned (its own alone loaded);
     // another piece's let go.
@@ -890,7 +907,7 @@ export class Chip {
     const staged = plans.map((plan) => loadPlanStaged(this.ctx, plan, phone));
     // D542: the opening's zones (the first bars' recordings) awaited apart: the first notes with real samples.
     this.openingReady = Promise.all(staged.map((x) => x.first)).then(() => {});
-    return Promise.all(staged.map((x) => x.all)).then(() => {});
+    return Promise.all([...staged.map((x) => x.all), vcf]).then(() => {});
   }
   /** D542: the last prepare's opening zones loaded (resolved at once where no `opening` was given). */
   openingReady: Promise<void> = Promise.resolve();
@@ -1391,7 +1408,9 @@ export class Chip {
    * LATIN_KIT, under its cut, in the band's room at a little of its send.
    */
   latin(band: LatinBand, at: number, beatS: number, cx: GrooveContext, style: string = band === "salsa" ? "salsa" : "choro") {
-    for (const h of latinBeat(band, cx.latin!, cx.tick, cx.beat, cx.dynDb ?? 0, beatS)) this.scheduleKitHit({ voice: "latin", style, piece: h.piece, tick: cx.tick + h.at * cx.beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => this.latinHit(h.piece, w, v, h.damp, LATIN_KIT.band[band]));
+    // PROTOTYPE (MECH.choroPerc, off by default): CHORINHO's new pandeiro (latin-drums.ts choroPulse).
+    const opts = band === "chorinho" ? (CHORO_MODES[MECH.choroPerc] ?? CHORO_TODAY) : CHORO_TODAY;
+    for (const h of latinBeat(band, cx.latin!, cx.tick, cx.beat, cx.dynDb ?? 0, beatS, opts)) this.scheduleKitHit({ voice: "latin", style, piece: h.piece, tick: cx.tick + h.at * cx.beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => this.latinHit(h.piece, w, v, h.damp, LATIN_KIT.band[band]));
   }
 
   private latinHit(piece: LatinPiece, at: number, vel: number, damp?: number, share = 1) {
@@ -1399,34 +1418,57 @@ export class Chip {
     if (this.latinLog.length > 1024) this.latinLog.splice(0, 512);
     const ctx = this.ctx;
     const t = Math.max(at, ctx.currentTime);
-    const layers = LATIN_FILES[piece];
+    // PROTOTYPE (D1176): the new pandeiro's strokes from the recording the switch names.
+    const pd2 = MECH.choroPerc === "pandeiro2" ? PD2_FILES[piece] : undefined;
+    const layers = pd2 ?? LATIN_FILES[piece];
     const row = layers[vel >= LOUD_FROM ? layers.length - 1 : 0];
+    if (!row?.length) return;
     const m = row[this.latinRr++ % row.length];
     const rec = loaded(LATIN_SET, m);
     if (!rec) {
       loadOne(ctx, LATIN_SET, m);
       return;
     }
-    const [lv, pan] = LATIN_KIT.pieces[piece];
+    const [lv, pan] = (pd2 ? PD2_LEVELS[piece] : undefined) ?? LATIN_KIT.pieces[piece];
     const bag = new Bag();
     const src = bag.src(ctx.createBufferSource());
     src.buffer = rec.buffer;
     const g = bag.add(ctx.createGain());
-    const k = LATIN_KIT.level * (this.phone ? LATIN_KIT.phone : 1) * share * lv * vel;
+    // D1181: the "pandeiro" choice's balance (CHORO_ENSEMBLE: the pandeiro and the surdo under the band, the light parts heard).
+    const ens = MECH.choroPerc === "pandeiro" ? CHORO_ENSEMBLE : undefined;
+    const k = LATIN_KIT.level * (this.phone ? LATIN_KIT.phone : 1) * share * lv * vel * 10 ** ((ens?.db[piece] ?? 0) / 20);
     g.gain.setValueAtTime(k, t);
     if (damp) g.gain.setTargetAtTime(0, t + damp, 0.03);
     const hp = bag.add(ctx.createBiquadFilter());
     hp.type = "highpass";
-    hp.frequency.value = LATIN_KIT.hp;
+    hp.frequency.value = LATIN_HP[piece] ?? LATIN_KIT.hp;
     hp.Q.value = 0.7;
     src.connect(g).connect(hp);
     let out: AudioNode = hp;
+    // PROTOTYPE (MECH.choroPerc, D1176): the new pandeiro's top under its own LATIN_LP, around the master's soften (PD_AROUND_SOFTEN).
+    const top = LATIN_LP[piece] ?? ens?.lp[piece];
+    if (top) {
+      const lp = bag.add(ctx.createBiquadFilter());
+      lp.type = "lowpass";
+      lp.frequency.value = top;
+      lp.Q.value = 0.6;
+      out = out.connect(lp);
+    }
+    // D1176: a slimmed band's recordings (BAND_SLIM: decoded at 24 kHz, played back by linear interpolation) lose the jingles'
+    // octave (measured: a fingertip's 8-12 kHz 24 % of its energy whole, 4 % slimmed); the shelf gives the pandeiro it back.
+    if (top && rec.buffer.sampleRate < 30000) {
+      const sh = bag.add(ctx.createBiquadFilter());
+      sh.type = "highshelf";
+      sh.frequency.value = PD_SLIM_SHELF.hz;
+      sh.gain.value = PD_SLIM_SHELF.db;
+      out = out.connect(sh);
+    }
     if (ctx.createStereoPanner) {
       const p = bag.add(ctx.createStereoPanner());
       p.pan.value = pan;
-      out = hp.connect(p);
+      out = out.connect(p);
     }
-    out.connect(this.master);
+    out.connect(top && PD_AROUND_SOFTEN ? this.afterSoften : this.master);
     this.fxSend(out, LATIN_KIT.send, bag);
     src.start(t, rec.onset);
     halt(src, t + (damp ? damp + 0.2 : 1.5));

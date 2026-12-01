@@ -7,7 +7,7 @@
  * computer's keys the ornamented note, once struck, plays its ornament and holds its main note.
  */
 import ornamentsData from "../../data/wtc/ornaments.json" with { type: "json" };
-import { keySteps, mordentUnit, ornamentUnit, realise, trillUnit } from "../music/ornaments.ts";
+import { keySteps, mordentUnit, ornamentUnit, realise, TRILL_SETTLE, trillUnit } from "../music/ornaments.ts";
 import { MECH } from "../bench/mechanics.ts";
 import { parsePitch } from "../music/pitch.ts";
 import { beatOf, type TouchFugue, type TouchNote } from "./fugue.ts";
@@ -157,6 +157,83 @@ export function realiseHeld(f: TouchFugue, o: Ornament, on: number, dur: number,
   const last = parts[parts.length - 1];
   last[1] = Math.max(Math.round(last[1] / 2), Math.round(last[1] - dur * (1 - hold)));
   return parts;
+}
+
+/**
+ * D1164, THE ORGANIST'S TRILL (MECH.organTrill): a band note's trill rebuilt from its realisation (`parts`, ticks: the upper note first,
+ * then alternating, perhaps the closing step below, the main note last): the upper note held `lean` units, then even notes of `unit`
+ * ticks (with `grow`, the first six from 1.5 units falling to one), the alternation filling the note but for its settle (TRILL_SETTLE,
+ * as before), ending on the upper note before the main note (or on the main note before a closing step below); then the main note (or
+ * the closing step and the main note) held to the note's end. No note but the trill's two (and a written closing) is added.
+ */
+export function organistTrill(parts: [number, number, number][], on: number, dur: number, unit: number, grow: boolean, lean = 1.6): [number, number, number][] {
+  if (parts.length < 4) return parts;
+  const N = parts[parts.length - 1][2];
+  const U = parts[0][2];
+  const closing = parts[parts.length - 2][2] < N;
+  const L = closing ? parts[parts.length - 2][2] : N;
+  const span = dur * (1 - TRILL_SETTLE) - (closing ? unit : 0);
+  const lens: number[] = [];
+  let t = 0;
+  for (let k = 0; ; k++) {
+    const u = k === 0 ? unit * lean : grow && k <= 6 ? unit * (1.5 - (0.5 * (k - 1)) / 6) : unit;
+    if (t + u > span && lens.length >= 3) break;
+    lens.push(u);
+    t += u;
+  }
+  // The alternation ends on U before N (odd count), or on N before the closing step below (even).
+  while (lens.length > 1 && (lens.length % 2 === 1) === closing) t -= lens.pop()!;
+  const out: [number, number, number][] = [];
+  let at = on;
+  lens.forEach((u, k) => {
+    out.push([Math.round(at), Math.max(1, Math.round(u)), k % 2 === 0 ? U : N]);
+    at += u;
+  });
+  if (closing) {
+    out.push([Math.round(at), Math.max(1, Math.round(unit)), L]);
+    at += unit;
+  }
+  out.push([Math.round(at), Math.max(1, Math.round(on + dur - at)), N]);
+  return out;
+}
+
+/**
+ * D1175: the pieces whose organ trills are made as the organ makes them by default (the owner, 1 Dec 2026, on the trills' page: "organ
+ * trill 2 and 3 sound good, i'd like a mix … longer trills might be 3, but shorter like 2"): the two pipes gated by their keys, a long trill
+ * (MECH.trillGrowMinS or more) begun slowly and quickening, a shorter one even. MECH.organTrill set to anything but "now" wins.
+ */
+export const ORGAN_TRILL_PIECES: ReadonlySet<string> = new Set(["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"]);
+
+/**
+ * D1172, A TRILL'S TIMELINE IN SECONDS (the organ's keys, the brass player's lips: chip/trill-shape.ts): from `start` to `end` (the
+ * written note), the upper note U first, leaned on for `lean` s, then U and N alternating at `rate` notes a second (with `grow`, from
+ * grow.from a second, rising evenly to `rate` over grow.over s: long trills begun slowly, as players commonly do), each note's length
+ * moved by up to ±`jitter` of itself (a hand's unevenness; the same every time: a fixed sequence), until the settle (TRILL_SETTLE of the
+ * note, the closing's note before it); the alternation ends on U before the main note (or on N before a closing L); then the main note
+ * (after L N where `L` is given) held to `end`. Pitches only the trill's own (and a written closing).
+ */
+export function trillPlan(start: number, end: number, U: number, N: number, L: number | null, rate: number, opts: { lean?: number; grow?: { from: number; over: number }; jitter?: number } = {}): { pitch: number; on: number; off: number }[] {
+  const lean = opts.lean ?? 1.6 / rate;
+  const settleAt = end - (end - start) * TRILL_SETTLE - (L !== null ? 1 / rate : 0);
+  const ev: { pitch: number; on: number; off: number }[] = [{ pitch: U, on: start, off: start + lean }];
+  let t = start + lean;
+  for (let k = 1; ; k++) {
+    const r = opts.grow && t - start - lean < opts.grow.over ? opts.grow.from + (rate - opts.grow.from) * ((t - start - lean) / opts.grow.over) : rate;
+    const wob = opts.jitter ? opts.jitter * Math.sin(k * 2.399 + 0.7) : 0;
+    const d = (1 / r) * (1 + wob);
+    if (t + d > settleAt && ev.length >= 3) break;
+    ev.push({ pitch: k % 2 === 1 ? N : U, on: t, off: t + d });
+    t += d;
+  }
+  // Ends on U before the held N (an odd count), or on N before the closing L (even).
+  while (ev.length > 1 && (ev.length % 2 === 1) === (L !== null)) ev.pop();
+  t = ev[ev.length - 1].off;
+  if (L !== null) {
+    ev.push({ pitch: L, on: t, off: t + 1 / rate });
+    t += 1 / rate;
+  }
+  ev.push({ pitch: N, on: t, off: end });
+  return ev;
 }
 
 /**

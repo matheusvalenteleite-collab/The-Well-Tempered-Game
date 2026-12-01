@@ -2,6 +2,7 @@
 import type { SampledId } from "../sampled.ts";
 import type { Wave } from "./waves.ts";
 import type { BowEntry } from "./patch-tuning.ts";
+import type { WindId } from "../wind-art.ts";
 
 export interface Osc {
   wave: Wave;
@@ -146,6 +147,12 @@ export interface Patch {
    * player's bow change STRING_BOW_CHANGE, a slur STRING_SLUR (bowEntry, giveWayFall).
    */
   bow?: { skip: number; a: number; join?: BowEntry };
+  /** D1174, D1177: CHORINHO's flute, played as a choro flautist plays it, by the piece (src/touch/choro-flute.ts); MECH.choroFlute "off" gives the old sound. */
+  choroFlute?: boolean;
+  /** D1177: a wind's detached note entered where its recording speaks (choro-flute.ts choroSkip), not in its slow swell from silence (PSYCH's flute); MECH.choroFlute "off" gives the old onsets. */
+  speaks?: boolean;
+  /** D1182: a wind played as its players play it, by the piece (src/touch/wind-art.ts WINDS: its articulation, tongue and vibrato); read only with MECH.windArt "piece". */
+  wind?: WindId;
   /**
    * D365 (SOUND-PRINCIPLES.md §10): on a phone only, a high shelf of `db` from `hz` up (chip.ts sampledNote):
    * a bass instrument's upper partials, the band its small speaker gives, lifted (never its fundamental,

@@ -1,7 +1,23 @@
 # Gesture map, and Batch 3's design: synthesizers and chips
 
-1 December 2026 (D1152). Step 1 of the gesture plan (the owner's doc "Instruments audit and gesture plan"). Documents only:
-nothing here is built. For the owner to approve; then a build session puts the approved parts behind a developer switch.
+1 December 2026 (D1152). Step 1 of the gesture plan (the owner's doc "Instruments audit and gesture plan"). The five decisions of §7
+were chosen at the owner's "choose the best" (D1153).
+
+**Status (Step 2, D1158-D1159, 1 Dec 2026): built for SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH**, behind one developer
+switch (SETTINGS › SYNTH & CHIP HANDS, `MECH.synth`), OFF for every player, with a TEST SCENE for each and the listening page
+public/dev/batch3-gestures/. **Not built (stopped after the first four, as the brief allowed): GAME BOY, SUPER 16-BIT, BERLIN SCHOOL
+(neither the plain push nor option B, the lingering knob) and TOMITA (the echo push or the phaser's depth).** The reader (flick, push,
+shake) and the engine's parts (`src/touch/synth-hands.ts`, `chip/hands.ts`, `src/bench/synthing.ts`) are built for them to reuse.
+**Changed from the design below, and why** (each measured on the phone model, tools/touch/gesture/calib-synth.cjs):
+SWITCHED-ON's flick was inaudible as designed (the patch's own filter envelope already opens as far; +0.5 dB in 2-5 kHz): it is now
+a three-octave spit with the ladder's resonance kicked and a resonant bandpass sweep of the raw oscillators (the "zap"), +2.8 dB in
+2-5 kHz and +11 dB above 5 kHz for 140 ms, +0.5 LU on the note; the push replaces the wah (±1.5 octaves, resonance up as it opens);
+SID 64's flick click and PWM shake were first too faint: the click is a bright noise frame (+7.6 dB in 2-5 kHz), the shake's width
+sweep up to 0.3 of the period; VOCAL SYNTH's push loses 5 to 10 dB on a phone (the closed vowels' energy lies under the phone's
+600 Hz), so its level is matched note by note from the pitch and the vowel (a harmonic-by-harmonic response, not a table: a table
+was 5 dB out on single notes); the other pushes' trims are tables by side and class (lead or bass), one for a phone and one for a
+computer (a dark filter is quieter on a phone, louder on a computer). The sway no longer does what it did on these four sounds while
+the switch is on (the wah, D311's messa and the vibrato's depth by distance are replaced by the three gestures).
 
 ## In one paragraph
 

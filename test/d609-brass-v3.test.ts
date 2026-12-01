@@ -168,7 +168,10 @@ test("D615: two choirs on a computer (±0.35 at most, the bass centred); a phone
 test("D618: BACH BRASS's calm fugues (busiest voice under 3 notes a second) on TIMPANI or FIELD DRUM, idiomatic in their metre; II/5 keeps its MARCH", () => {
   const calm = FUGUES.filter((f) => /^wtc[12]f\d\d$/.test(f.id) && (TEMPO[f.id]?.busiest ?? 9) < 3).map((f) => f.id);
   const homes = SOUND_FUGUE_HOME.bachBrass;
-  assert.deepEqual(Object.keys(homes).sort(), calm.filter((id) => PIECE_SOUND[id] !== "bachBrass").sort());
+  // D1163: and the organ fugues, on BACH BRASS without percussion (the owner's ruling).
+  const ORGAN_FUGUES = ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"];
+  assert.deepEqual(Object.keys(homes).filter((id) => !ORGAN_FUGUES.includes(id)).sort(), calm.filter((id) => PIECE_SOUND[id] !== "bachBrass").sort());
+  for (const id of ORGAN_FUGUES) assert.equal(homes[id], "none", id);
   for (const [id, st] of Object.entries(homes)) {
     // D891: the timpani and the field drums withdrawn: NO DRUMS.
     assert.equal(st, "none", id);

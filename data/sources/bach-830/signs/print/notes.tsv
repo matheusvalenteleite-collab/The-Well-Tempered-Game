@@ -15,3 +15,45 @@ Allemanda	15	L	1	D#2	D2	wrong-note	y	a sharp, below the staff (markpearse Eb2)
 Allemanda	18	L	1	F#3	F#3	agrees	y	on the F line (markpearse G3 wrong)
 Allemanda	19	R	2.875	A#3	A3	wrong-note	y	a sharp before the note on the second ledger line (markpearse Bb3)
 Allemanda	20	R	3.75	F#5	F#5	layout	y	verits99's first pass ends with the upbeat for the repeat of the second half
+# --- Toccata (BG 3 pp. 117-121, fourth run; markpearse is the only second source; bars 1-16 and the other bars where the two agree not re-read). Page 116's bars (1-16) were looked at in the third run; their disagreement bars are not yet read.
+Toccata	18	L, R	0.375; 0.875	F4, F5 (natural sign seen; the arpeggio is the diminished seventh D F G# B D F G#)	F#4, F#5	wrong-note	y	markpearse right; p.117
+Toccata	25	R	2	not read (the print's chord and what is printed after it)	E5 Eb5 E5 Eb5 E5 Eb5 written out	unread	n	markpearse has Eb5 prall with a grace E5; the print has a wavy sign near here (read.tsv, unsure)
+Toccata	26-31, 41, 53, 54, 64, 69, 70, 78, 82, 83	R, L	0 and/or 2	a plain eighth with the short-trill sign (read.tsv), no written-out notes	verits99 writes a four-note trill out (upper note, main note, upper, main)	written-out-ornament	y	markpearse has the sign on the main note (one step below verits99's first note); read.tsv uses markpearse's pitch; the build should play the sign, not verits99's notes
+Toccata	34	R	1	an eighth rest (no note)	G4	extra	n	verits99 has a note the print lacks; markpearse has none
+Toccata	40	L	2.5	C#3 (sharp seen before the note)	C#3	agrees	n	markpearse C3 wrong
+Toccata	45	L	1.75	D3 (no accidental seen)	Eb3	wrong-note	n	markpearse right if no sharp; the sign may be faint
+Toccata	50	R	0	G4 (dotted eighth, tied from bar 49's last G4)	G4	tie	n	markpearse omits the tied note
+Toccata	65	R	1	A4	A4	agrees	y	markpearse B4 wrong
+Toccata	81	L	2.25	C#2 (sharp seen below the staff)	C2	wrong-note	y	markpearse right
+Toccata	90	L	2; 3	not read (chord notes G3 or F#3)	G3 at 2, F#3 at 3	unread	n	markpearse F#3 at 2 only
+Toccata	105	L	1.87	Bb3 probable (a natural follows in the next group)	Bb3	agrees	n	markpearse B3
+# --- Corrente (BG 3 pp. 124-127)
+Corrente	27	L	1	C#3 (sharp seen before the note)	C3	wrong-note	n	markpearse right; p.124
+Corrente	28	R	0	F#4 with a short-trill sign	G4 F#4 written out	written-out-ornament	y	play the sign; p.124
+Corrente	30	R	0.125	G5 (above the top line)	G5	agrees	n	markpearse F#5; p.125
+Corrente	39	R	0.125	F5 (natural sign seen)	F#5	wrong-note	n	markpearse right; p.125
+Corrente	43	L	0.5	G2 probable (note on the bottom line, no accidental)	G2	agrees	n	markpearse F#2; p.125
+Corrente	54	R	1.25	not read: the print's last bar of the first half has a chord at beat 0; the upbeat to the second half is printed after the repeat sign (p.126)	B4	unread	n	where verits99's B4 belongs (bar 54 or the second half's upbeat) not settled
+Corrente	90	L	0	G2 (printed, with a tie to the next bar's G2)	G2	agrees	n	markpearse lacks it; p.127
+Corrente	92	R	0.875; 1.125	E4 (no flat sign in the bar)	E4	agrees	n	markpearse Eb4; p.127
+Corrente	97	R	0.375	not read (flats and sharps close together)	C4	unread	n	markpearse B3; p.127
+Corrente	109	R	1.375	A5 (the bar's last 32nd is high above the staff)	E5	wrong-note	n	markpearse right; p.127
+Corrente	113-115	R, L	-	slashed stems: a slashed eighth-value note beside the 32nd runs (bar 113 L, bar 114 R twice, 115 R)	32nd runs written out (113 L, 114 R)	question	n	a slashed stem is a repeat/tremolo shorthand; it is not the same as the Toccata's slashed half notes (ruled plain). Is it to be read as the written-out runs verits99 has? Nothing entered until you say; p.127
+# --- Air (BG 3 p.128)
+Air	3	R	3	B5 under a three-humped short trill	B5 A5 B5 A5 B5 A5 written out	written-out-ornament	n	markpearse A5 prall; the print's note is B5 by position, A5 by markpearse; unsure
+Air	12	R, L	2 to 3.5	nothing: the first half ends on a half bar (a chord on beat 0), then the repeat sign	a chord and E4 F#4 G4 A4 at beats 2-3.5	extra	n	verits99 completes the half bar with the opening upbeat (the same E F# G A of the print's first measure); the build must not add it
+Air	24	R, L	whole bar	not settled: the first ending (volta 1) is a short bar with slashed stems, the second a full bar	a full bar of chords and notes	question	n	verits99 and markpearse differ in the whole bar; the print's volta-1 bar has slashed stems (a repeat shorthand); not read note by note; p.128
+Air	31	L, R	-	not read note by note	-	unread	n	verits99 lines up with the print's last bars; the final bar has a half-note chord with a fermata
+# --- Sarabande (BG 3 pp. 129-130)
+Sarabande	6	R	1.125	F5 (natural sign seen on the run's second note)	F#5	wrong-note	n	markpearse right; p.129
+Sarabande	6	R	0	Ab4 printed (the lower voice's first note)	Ab4	agrees	n	markpearse lacks it; p.129
+Sarabande	7	L	2	C4 (no sharp sign)	C4	agrees	n	markpearse C#4 wrong; p.129
+Sarabande	19	R	2	D natural with a natural sign; no second note C#4 seen	D4 and C#4	extra	n	verits99's C#4 is probably not in the print; markpearse D4; p.129
+Sarabande	1, 4, 8, 11, 13, 14, 16, 22-23, 25, 27-32, 34, 35	R, L	-	a plain note with the short-trill sign (read.tsv), or small notes (read.tsv)	the trill written out, or the small note written into the bar	written-out-ornament	y	verits99's differences in these bars are the written-out ornaments; the build should play the signs; many bars list markpearse as having a sign the print also has
+Sarabande	5, 12, 15, 17, 18, 20, 21, 24, 26, 33	R, L	-	not read	-	unread	n	differences in rhythm or in how an ornament is written (the diff lists them); bar 15's last note (F# or F natural) and bar 17-18's extra F4 and the chord in bar 12 not settled
+# --- Tempo di Gavotta (BG 3 pp. 131-132)
+Tempo di Gavotta	1, 3, 4, 10, 11, 14, 19, 26, 30	R, L	-	the dotted rhythm as printed: a dotted eighth and a sixteenth (dots seen in both hands)	triplet eighths (positions 0.667, 1.667 ...), the dotted figures played as triplets	rhythm	y	verits99 writes every dotted pair of this movement as a triplet (the second note a third of a beat late); markpearse and the print have the dotted rhythm. The build must take the print's rhythm unless you rule the triplet reading (a performance-practice choice; the print does not say it)
+# --- Gigue (BG 3 pp. 133-136)
+Gigue	2, 4, 8, 15, 26, 28, 29, 32, 39, 47, 48, 50	R, L	6 or 2	a plain note with the short-trill sign (read.tsv)	a trill of 12-16 notes written out (50 and 30 not seen as signs)	written-out-ornament	y	play the sign; markpearse has the sign on the main note, verits99 starts on the upper note
+Gigue	13	L	6	C#4 probable (a sharp before the left-hand note; not zoomed)	C4	wrong-note	n	markpearse right if the sharp is there
+Gigue	21, 23, 24, 31, 33, 38, 42, 43, 44, 46, 51, 52	R, L	-	not read	-	unread	n	real note differences between the sources (21 and 46 differ in a whole bar: octaves or voices; 33 B3 or A3; 42 A4 or Bb4; 43 E5 or D5); each needs a zoom on the print

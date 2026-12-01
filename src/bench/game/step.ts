@@ -6,13 +6,17 @@ import { doublingPatch, doublingSeat, PATCHES, preset } from "../../touch/sound.
 import { musicLive, type Play, voicing } from "../../touch/chip.ts";
 import { growthAt } from "../../touch/band-growth.ts";
 import { entryGain } from "../../touch/player-lift.ts";
-import { realiseHeld } from "../../touch/ornament-play.ts";
+import { ORGAN_TRILL_PIECES, organistTrill, realiseHeld, trillPlan } from "../../touch/ornament-play.ts";
+/** D1164: an organist's trill note held this long (s) into the next (the keys passed finger to finger). */
+const TRILL_KEY_OVERLAP = 0.015;
 import { follow, joins } from "../../touch/phrasing.ts";
 import { MECH } from "../mechanics.ts";
+import { choroFluteOn, choroTongued } from "../../touch/choro-flute.ts";
+import { windJoin, windOf } from "../../touch/wind-art.ts";
 import { wholeAsks } from "../../touch/whole-marks.ts";
 import { withForm } from "../../touch/fugue-form.ts";
 import { emitMusic } from "../../touch/music-events.ts";
-import { givesWay, SPARE_DOUBLING } from "../../touch/families.ts";
+import { givesWay, SPARE_DOUBLING, SPARE_ORNAMENT } from "../../touch/families.ts";
 import { PIANO_TRILL } from "../../touch/piano-trill.ts";
 import { SWEEP_GRACE_S } from "./types.ts";
 import { chordOf, type LaneNote, sweep } from "../../touch/lanes.ts";
@@ -28,6 +32,8 @@ export function step(self: ProtoGame): boolean {
   for (const h of self.held.values()) if (h.bow && !h.passive) h.bow.tick(self.evMs(), self.bowSounds(h));
   // D1065: the tilt's lean on the held guitar notes (their feedback), read on the clock.
   for (const h of self.held.values()) if (h.guitar && !h.passive) h.guitar.tick(self.evMs(), self.bowSounds(h));
+  // D1158: the synthesizer's and chip's shake falling away on a still thumb, its push settling (read on the clock).
+  for (const h of self.held.values()) if (h.synth && !h.passive) h.synth.tick(self.evMs(), self.bowSounds(h));
   // D376 (MECH.glenn): over-legato's ringing notes past their cap let go.
   if (self.rings.items.length) self.rings.frame(ch.ctx.currentTime);
   // D345: sounds past their own schedule let go even where the browser never reports their end.
@@ -174,6 +180,23 @@ export function step(self: ProtoGame): boolean {
     // D1102: a band-only note's own sign (BandVoice.orn: BWV 930's inner notes) played as a line's is.
     const orn = n.band ? (n.orn ? { signs: n.orn, graces: [] } : undefined) : self.ornaments.get(`${n.voice}:${n.on}`);
     let parts = orn ? realiseHeld(self.f, orn, n.on, n.dur, sh.hold, n.midi, prev, self.bpmAt(n.on)) : [[n.on, 0, n.midi] as [number, number, number]];
+    // D1164: the organist's trill on an organ stop, the lip trill on BACH BRASS (MECH.organTrill, MECH.brassTrill): rebuilt unsnapped at their speed.
+    const isTrill = !!orn && /[TtODU]/.test(orn.signs) && parts.length >= 4;
+    const trillMode = isTrill && vv.patch?.pipe && (MECH.organTrill === "organist" || MECH.organTrill === "grow") ? "organ" : isTrill && MECH.brassTrill === "lip" && vv.patch?.sample?.startsWith("brass") ? "lip" : null;
+    // D1172: the trill made as the instrument makes it (chip/trill-shape.ts): the organ's two pipes gated by their keys, the brass's one tone moved by the lips.
+    // D1175: the organ fugues' own: "auto" (a long trill growing, a short one even) unless the switch says otherwise.
+    const otr = MECH.organTrill === "now" && ORGAN_TRILL_PIECES.has(self.f.id) ? "auto" : MECH.organTrill;
+    // D1179: and their brass trills likewise (the owner: "same decision for organ trill goes to brass trill"): the lip trill, long ones growing.
+    const btr = MECH.brassTrill === "now" && ORGAN_TRILL_PIECES.has(self.f.id) ? "auto" : MECH.brassTrill;
+    const made = isTrill && vv.patch?.pipe && (otr === "keys" || otr === "keysGrow" || otr === "auto") ? "keys" : isTrill && (btr === "lips" || btr === "lipsGrow" || btr === "auto") && vv.patch?.sample?.startsWith("brass") ? "lips" : null;
+    const madeFrom = made ? { U: parts[0][2], L: parts[parts.length - 2][2] < n.midi ? parts[parts.length - 2][2] : null } : null;
+    if (trillMode) {
+      const perSec = trillMode === "organ" ? MECH.organTrillPerSecond : MECH.brassTrillPerSecond;
+      const unit = (self.f.tpq * self.bpmAt(n.on)) / 60 / perSec;
+      parts = organistTrill(parts, n.on, n.dur, unit, trillMode === "organ" && MECH.organTrill === "grow");
+      const last = parts[parts.length - 1];
+      if (sh.hold < 1) last[1] = Math.max(Math.round(last[1] / 2), Math.round(last[1] - n.dur * (1 - sh.hold)));
+    }
     // D385: on the piano a trill is a pianist's (piano-trill.ts): unsnapped, its upper notes lighter and uneven,
     // overlapped with the dampers half-seated, the two pitches from two recordings; from the main note where
     // a whole-piece reading plays it (Busoni's own realisation).
@@ -186,8 +209,26 @@ export function step(self: ProtoGame): boolean {
     // same bow (a slur), any other join a new bow (bow change); its give-way to the next likewise.
     const bowed = !!vv.patch?.bow && MECH.glenn;
     const place = bowed && self.whole ? wholeAsks(self.whole).get(`${n.voice}:${n.on}`)?.slur : undefined;
-    const bowIn: Play = bowed && jn.legato ? (place === "mid" || place === "last" ? { slur: true } : { bowChange: true }) : {};
-    const bowOut: Play = bowed && jn.tie ? { give: place === "first" || place === "mid" ? "slur" : "bow" } : {};
+    // D1174, D1177: CHORINHO's flute tongued and slurred by the piece's style (choro-flute.ts choroTongued: fast slur two/tongue two,
+    // moderate slur three/tongue one, slow the group slurred; a note of half a beat or more tongued); how it gives way by the next note's.
+    const choro = bowed && choroFluteOn(vv.patch);
+    const tongued = (on: number, dur: number) => choroTongued(inBar(self.f, on), dur, beatOf(self.f, on).ticks, self.f.tpq);
+    const nextIn = (): { on: number; dur: number } | null => {
+      for (let k = self.nextOther; k < Math.min(self.others.length, self.nextOther + 64); k++) {
+        const o = self.others[k];
+        if (o.voice === n.voice && !o.band && o.on >= n.on + n.dur) return o;
+      }
+      return null;
+    };
+    // D1182 (MECH.windArt "piece"): every other wind likewise, by its own players' way (wind-art.ts windJoin: choro, baroque, swing, bossa,
+    // classical; the classical family by the reading's slurs, D429); a soft legato tongue (d) its own entry.
+    const wind = bowed && !choro ? windOf(vv.patch) : null;
+    const joinAt = (on: number, dur: number, at?: string) => windJoin(wind!, inBar(self.f, on), dur, beatOf(self.f, on).ticks, at);
+    const wj = wind && jn.legato ? joinAt(n.on, n.dur, place) : null;
+    const nx = (choro || wind) && jn.tie ? nextIn() : null;
+    const wOut = wind && jn.tie ? (place === "first" || place === "mid" ? "s" : joinAt(n.on + n.dur, nx?.dur ?? n.dur)) : null;
+    const bowIn: Play = choro ? (jn.legato ? (tongued(n.on, n.dur) ? { bowChange: true } : { slur: true }) : {}) : wj ? (wj === "s" ? { slur: true } : wj === "d" ? { bowChange: true, softTongue: true } : { bowChange: true }) : bowed && jn.legato ? (place === "mid" || place === "last" ? { slur: true } : { bowChange: true }) : {};
+    const bowOut: Play = choro ? (jn.tie ? { give: tongued(n.on + n.dur, nx?.dur ?? n.dur) ? "bow" : "slur" } : {}) : wOut ? { give: wOut === "s" ? "slur" : "bow" } : bowed && jn.tie ? { give: place === "first" || place === "mid" ? "slur" : "bow" } : {};
     // D355: the band's colour where the note starts (colour.ts).
     // D513: and the form's (a subject zone, an episode, the climax): its shelf, room and registration, its level below.
     // D1136: a piece with its own organ line-up (Preset.pieces: the Orgelbüchlein, BWV 582) keeps each line's colour fixed for the piece, as
@@ -211,17 +252,53 @@ export function step(self: ProtoGame): boolean {
     // D504: the continuo on the bass's note where the piece's script has it (an ornamented note: the bass alone).
     const ct = parts.length === 1 && !n.band ? (self.continuo?.at(n.on, n.voice) ?? null) : null;
     const sg = self.stage ? self.stage.at(n.on) : null;
-    for (const [q, [pon, pdur, pmidi]] of parts.entries()) {
+    if (made && madeFrom) {
+      const start = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge);
+      const end = self.timeAt(n.on + n.dur * sh.hold) + sh.nudge;
+      const longTrill = end - start >= MECH.trillGrowMinS;
+      const grow = (made === "keys" ? otr === "keysGrow" || (otr === "auto" && longTrill) : btr === "lipsGrow" || (btr === "auto" && longTrill)) ? { from: MECH.trillGrowFrom, over: MECH.trillGrowOver } : undefined;
+      const ev = trillPlan(start, end, madeFrom.U, n.midi, madeFrom.L, made === "keys" ? (grow ? MECH.organTrillGrowTo : MECH.organTrillPerSecond) : grow ? MECH.brassTrillGrowTo : MECH.brassTrillPerSecond, { grow, jitter: MECH.trillJitter });
+      const held = ev[ev.length - 1];
+      const common: Play = { ...sv.play, ...(jn.tie ? { tie: jn.tie } : {}), ...(jn.final ? { final: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}), level: follow(sh, self.feel) * (sv.play.level ?? 1) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (jn.roomMul ?? 1) * gw.roomMul } : {}), ...(sg ? { stage: sg } : {}), ...(spare ? { spare } : {}) };
+      const tail = sh.over + ext;
+      if (made === "keys") {
+        // One pipe a pitch, held on its loop the whole trill (entered where it speaks steadily), opened at each key-down, shut at each key-up;
+        // both heard on the main note's side of the case. The main note's last key held to the note's end.
+        const side = ((n.midi % 12) + 12) % 12 % 2 === 0 ? -1 : 1;
+        for (const pitch of [...new Set(ev.map((e) => e.pitch))]) {
+          const mine = ev.filter((e) => e.pitch === pitch);
+          const on = mine[0].on;
+          const off = mine.includes(held) ? end + tail : mine[mine.length - 1].off + 0.05;
+          const gates = mine.map((e) => (e === held ? { on: e.on } : { on: e.on, off: e.off - 0.004 }));
+          const sd = ch.note(pitch, on, off - on, vv, { ...common, legato: true, retake: true, gates, gateTau: { a: 0.018, r: 0.01 }, pipeSide: side });
+          if (sd) {
+            self.band.push({ sd, until: off + 0.6, end: off });
+            if (mine.includes(held) && ext) self.bandT!.hold(hx, sd, n.on + n.dur * sh.hold, sh.over + sh.nudge);
+          }
+        }
+      } else {
+        // One tone, from the upper note, moved between the notes by the lips (a short glide, the level dipping a little through each).
+        const sd = ch.note(n.midi, start, end + tail - start, vv, { ...common, ...(jn.legato ? { legato: true, from: jn.from } : {}), ...bowIn, steps: ev.map((e) => ({ at: e.on, cents: (e.pitch - n.midi) * 100 })), dips: ev.slice(1).map((e) => e.on), stepGlide: 0.018, dipDb: 3 });
+        if (sd) {
+          self.band.push({ sd, until: end + tail + 0.6, end: end + tail });
+          if (ext) self.bandT!.hold(hx, sd, n.on + n.dur * sh.hold, sh.over + sh.nudge);
+        }
+      }
+    } else for (const [q, [pon, pdur, pmidi]] of parts.entries()) {
       const pat = orn ? Math.max(ch.ctx.currentTime, self.timeAt(pon) + sh.nudge) : at;
       const last = q === parts.length - 1;
-      const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : 0) : len;
+      const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : trillMode === "organ" ? TRILL_KEY_OVERLAP : 0) : len;
       // D302: an ornament's first note joined from the note before as the note was; its last joined to the next.
       // D339: the piano's colour by its level (Play.vel) on every part.
       // D385: a whole-piece reading's palette (the dampers, the room) on every part.
-      const art = { ...(q === 0 && jn.legato ? { legato: true, from: jn.from } : {}), ...(last && jn.tie ? { tie: jn.tie } : {}), ...(last && jn.final ? { final: true } : {}), ...(last && jn.apart ? { apart: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.dampMul ? { dampMul: jn.dampMul } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}) };
+      // D1163: on an organ stop (MECH.organTrillJoined) a trill's later notes joined too (the pipe speaking on, past its onset).
+      // D1164: the organist's trill: each later note a key passed finger to finger (its pipe speaking briefly, a moment's overlap); the lip trill slurred.
+      const tk = q > 0 && trillMode === "organ" ? { trillKey: true } : q > 0 && trillMode === "lip" ? { legato: true, slur: true, from: parts[q - 1][2] } : null;
+      const tj = tk ? tk : q > 0 && MECH.organTrillJoined && !!vv.patch?.pipe && !!orn && /[TtODU]/.test(orn.signs) ? { legato: true, retake: true, from: parts[q - 1][2] } : {};
+      const art = { ...(q === 0 && jn.legato ? { legato: true, from: jn.from } : {}), ...tj, ...(last && jn.tie ? { tie: jn.tie } : {}), ...(last && jn.final ? { final: true } : {}), ...(last && jn.apart ? { apart: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.dampMul ? { dampMul: jn.dampMul } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}) };
       const tdb = ptr?.db[q] ?? 0;
       const tr = ptr ? { vel: (jn.vel ?? 0) + tdb, dampMul: Math.max(PIANO_TRILL.dampMul, jn.dampMul ?? 1), altSample: ptr.partner[q] } : {};
-      const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, self.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...(spare ? { spare } : {}) });
+      const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, self.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...(!last ? { spare: SPARE_ORNAMENT } : spare ? { spare } : {}) });
       if (sd) self.band.push({ sd, until: pat + plen + (last ? ext : 0) + 0.6, end: pat + plen + (last ? ext : 0) });
       if (sd && last && ext) self.bandT!.hold(hx, sd, orn ? pon + pdur : n.on + n.dur * sh.hold, sh.over + sh.nudge);
     }

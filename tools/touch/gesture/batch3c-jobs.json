@@ -1,0 +1,265 @@
+[
+{
+"name": "son-today",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player"
+},
+{
+"name": "son-graded2",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.03,
+0.07,
+0.14
+]
+},
+"solo": "player"
+},
+{
+"name": "gb-today",
+"piece": "wtc2f04",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 5,
+"secs": 11,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player"
+},
+{
+"name": "gb-arp",
+"piece": "wtc2f04",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 5,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.03,
+0.07,
+0.14
+]
+},
+"solo": "player"
+},
+{
+"name": "gb599-today",
+"piece": "bwv599",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 1,
+"secs": 12,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+}
+},
+{
+"name": "gb599-arp",
+"piece": "bwv599",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 1,
+"secs": 12,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.03,
+0.07,
+0.14
+]
+}
+},
+{
+"name": "tom-today",
+"piece": "bwv1080-14",
+"sound": "tomita",
+"player": 3,
+"fromBar": 17,
+"secs": 10,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player"
+},
+{
+"name": "tom-throw",
+"piece": "bwv1080-14",
+"sound": "tomita",
+"player": 3,
+"fromBar": 17,
+"secs": 10,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "push",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player"
+},
+{
+"name": "tom11-today",
+"piece": "wtc1f11",
+"sound": "tomita",
+"player": 0,
+"fromBar": 12,
+"secs": 10,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player"
+},
+{
+"name": "tom11-throw",
+"piece": "wtc1f11",
+"sound": "tomita",
+"player": 0,
+"fromBar": 12,
+"secs": 10,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "push",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player"
+},
+{
+"name": "tom11-swoop",
+"piece": "wtc1f11",
+"sound": "tomita",
+"player": 0,
+"fromBar": 12,
+"secs": 10,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "flick",
+"minDur": 0.25,
+"amp": 0.2
+},
+"solo": "player"
+},
+{
+"name": "tom11-rotary",
+"piece": "wtc1f11",
+"sound": "tomita",
+"player": 0,
+"fromBar": 12,
+"secs": 10,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.03,
+0.07,
+0.14
+]
+},
+"solo": "player"
+},
+{
+"name": "tom11-air",
+"piece": "wtc1f11",
+"sound": "tomita",
+"player": 0,
+"fromBar": 12,
+"secs": 10,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player",
+"breathAir": true
+},
+{
+"name": "tom11f-today",
+"piece": "wtc1f11",
+"sound": "tomita",
+"player": 1,
+"fromBar": 12,
+"secs": 10,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player"
+},
+{
+"name": "tom11f-air",
+"piece": "wtc1f11",
+"sound": "tomita",
+"player": 1,
+"fromBar": 12,
+"secs": 10,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player",
+"breathAir": true
+}
+]

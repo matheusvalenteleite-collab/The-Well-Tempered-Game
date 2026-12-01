@@ -1,0 +1,568 @@
+[
+{
+"name": "son-today",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player"
+},
+{
+"name": "son-old-push",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "sweep",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player"
+},
+{
+"name": "son-old-shake",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.03,
+0.07,
+0.14
+]
+},
+"solo": "player"
+},
+{
+"name": "son-r1-push",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "sweep",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player",
+"lab": {
+"son": {
+"push": "biquad"
+}
+}
+},
+{
+"name": "son-ladder",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "sweep",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player",
+"lab": {
+"son": {
+"push": "ladder"
+}
+}
+},
+{
+"name": "son-morph",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "sweep",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player",
+"lab": {
+"son": {
+"push": "morph"
+}
+}
+},
+{
+"name": "son-phaser",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "sweep",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player",
+"lab": {
+"son": {
+"push": "phaser"
+}
+}
+},
+{
+"name": "son-ladder-big",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "sweep",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player",
+"lab": {
+"son": {
+"push": "ladder",
+"big": true
+}
+}
+},
+{
+"name": "son-scoop",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "flick",
+"minDur": 0.4,
+"amp": 0.2
+},
+"solo": "player",
+"lab": {
+"son": {
+"flick": "scoop"
+}
+}
+},
+{
+"name": "son-bloom",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "flick",
+"minDur": 0.4,
+"amp": 0.2
+},
+"solo": "player",
+"lab": {
+"son": {
+"flick": "bloom"
+}
+}
+},
+{
+"name": "son-graded",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.03,
+0.07,
+0.14
+]
+},
+"solo": "player",
+"lab": {
+"son": {
+"shake": "graded"
+}
+}
+},
+{
+"name": "son-ring",
+"piece": "wtc2f20",
+"sound": "analog",
+"player": 0,
+"fromBar": 6,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.03,
+0.07,
+0.14
+]
+},
+"solo": "player",
+"lab": {
+"son": {
+"shake": "ring",
+"big": true
+}
+}
+},
+{
+"name": "gb-today",
+"piece": "wtc2f04",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 5,
+"secs": 11,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player"
+},
+{
+"name": "gb-old-push",
+"piece": "wtc2f04",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 5,
+"secs": 11,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "sweep",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player"
+},
+{
+"name": "gb-sweep",
+"piece": "wtc2f04",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 5,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "flick",
+"minDur": 0.4,
+"amp": 0.2
+},
+"solo": "player",
+"lab": {
+"gb": {
+"flick": "sweep"
+}
+}
+},
+{
+"name": "gb-echo",
+"piece": "wtc2f04",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 5,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "flick",
+"minDur": 0.4,
+"amp": 0.2
+},
+"solo": "player",
+"lab": {
+"gb": {
+"flick": "echo"
+}
+}
+},
+{
+"name": "gb-push",
+"piece": "wtc2f04",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 5,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "sweep",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player"
+},
+{
+"name": "gb-same",
+"piece": "wtc2f04",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 5,
+"secs": 11,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.03,
+0.07,
+0.14
+]
+},
+"solo": "player",
+"lab": {
+"gb": {
+"shake": "same"
+}
+}
+},
+{
+"name": "gb599-today",
+"piece": "bwv599",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 1,
+"secs": 12,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+}
+},
+{
+"name": "gb599-chord",
+"piece": "bwv599",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 1,
+"secs": 12,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.07,
+0.14
+]
+},
+"lab": {
+"gb": {
+"shake": "chord"
+}
+}
+},
+{
+"name": "gb599-same",
+"piece": "bwv599",
+"sound": "gameboy",
+"player": 0,
+"fromBar": 1,
+"secs": 12,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.07,
+0.14
+]
+},
+"lab": {
+"gb": {
+"shake": "same"
+}
+}
+},
+{
+"name": "tom-today",
+"piece": "bwv1080-14",
+"sound": "tomita",
+"player": 3,
+"fromBar": 17,
+"secs": 10,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player"
+},
+{
+"name": "tom-old-push",
+"piece": "bwv1080-14",
+"sound": "tomita",
+"player": 3,
+"fromBar": 17,
+"secs": 10,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "sweep",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player"
+},
+{
+"name": "tom-echo",
+"piece": "bwv1080-14",
+"sound": "tomita",
+"player": 3,
+"fromBar": 17,
+"secs": 10,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "push",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player"
+},
+{
+"name": "tom-scoop",
+"piece": "bwv1080-14",
+"sound": "tomita",
+"player": 3,
+"fromBar": 17,
+"secs": 10,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "flick",
+"minDur": 0.4,
+"amp": 0.2
+},
+"solo": "player"
+},
+{
+"name": "tom-shake",
+"piece": "bwv1080-14",
+"sound": "tomita",
+"player": 3,
+"fromBar": 17,
+"secs": 10,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "shake",
+"minDur": 0.4,
+"amps": [
+0.03,
+0.07,
+0.14
+]
+},
+"solo": "player"
+},
+{
+"name": "tom11-today",
+"piece": "wtc1f11",
+"sound": "tomita",
+"player": 0,
+"fromBar": 12,
+"secs": 10,
+"mech": {
+"synth": false
+},
+"hands": {
+"gesture": "none",
+"minDur": 0.4
+},
+"solo": "player"
+},
+{
+"name": "tom11-echo",
+"piece": "wtc1f11",
+"sound": "tomita",
+"player": 0,
+"fromBar": 12,
+"secs": 10,
+"mech": {
+"synth": true
+},
+"hands": {
+"gesture": "push",
+"minDur": 0.4,
+"amp": 0.45
+},
+"solo": "player"
+}
+]

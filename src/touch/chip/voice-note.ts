@@ -13,6 +13,7 @@ import { bandRegistration, coloured } from "../colour.ts";
 import { isPedal, liveRegistration, LUTE_LP, registeredNote, terraceStops } from "../registration.ts";
 import { musicLive } from "./meters.ts";
 import type { Chip } from "../chip.ts";
+import { handsChip } from "./hands.ts";
 
 export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: Voicing, p: Play, bag: Bag): Sounding {
   // D190: a recorded instrument plays its recording once loaded; until then (or where it cannot be
@@ -128,7 +129,9 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   }
   // A gentle vibrato on a long note, after a moment (not on a piano). D311: the player's, its depth the thumb's (held sideways).
   const lfos0: AudioScheduledSourceNode[] = [];
-  const xvib = p.hold === "vibrato" && !piano ? self.touchVibrato([o.detune], t, end - t > 0.45 ? 9 : 0, 0.28, 5.4, bag, lfos0) : null;
+  // D1158 (Play.hands): the classic chip's hands: the vibrato the shake's (tracker 4xy), the pulse's width the push's, a blip the flick's.
+  const lfoN = lfos0.length;
+  const xvib = (p.hold === "vibrato" || (p.hands && !piano)) && !piano ? self.touchVibrato([o.detune], t, end - t > 0.45 ? 9 : 0, 0.28, 5.4, bag, lfos0) : null;
   if (!xvib && !piano && end - t > 0.45) {
     const lfo = bag.src(ctx.createOscillator());
     const depth = bag.add(ctx.createGain());
@@ -143,7 +146,8 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   // D213: the subject's vibrato (a long note's own vibrato aside).
   const vibs: AudioScheduledSourceNode[] = [...lfos0];
   self.vibrato([o.detune], t, end, p.vib ?? 0, bag, vibs);
-  let src: AudioNode = self.shelf(o, Math.max(1200, Math.min(3500, hz(midi) * 4)), t, p.tone ?? 0, p.crisp ?? 0, bag);
+  const dg = p.hands && !piano ? bag.add(ctx.createGain()) : null;
+  let src: AudioNode = self.shelf(dg ? o.connect(dg) : o, Math.max(1200, Math.min(3500, hz(midi) * 4)), t, p.tone ?? 0, p.crisp ?? 0, bag);
   if (pulse) {
     // D294: the pulse's top tamed once it has spoken: open at the attack (the edge that makes it
     // forward), then a gentle lowpass a few harmonics up (2.5 to 4.5 kHz), where its buzz was harsh.
@@ -164,7 +168,8 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   let stopped = false;
   const xs = p.hold ? self.touchStage(src, p, hz(midi), bag) : null;
   if (xs) src = xs.out;
-  const shape = p.hold ? self.touchShape({ ...xs, vib: xvib ? { depth: xvib, base: end - t > 0.45 ? 9 : 0 } : undefined }, () => !stopped) : undefined;
+  const shape = p.hold ? self.touchShape({ ...xs, vib: xvib && !p.hands ? { depth: xvib, base: end - t > 0.45 ? 9 : 0 } : undefined }, () => !stopped) : undefined;
+  const synth = p.hands && dg ? handsChip(self, { p, o, dg, timbre: v.timbre, vib: xvib, vibLfo: xvib ? ((lfos0[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: end - t > 0.45 ? 9 : 0, t, lfos: vibs, bag, live: () => !stopped }) : undefined;
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
     src.connect(g).connect(pan).connect(self.busOf(p, v.patch));
@@ -175,6 +180,7 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   for (const l of vibs) halt(l, end + 0.05);
   return {
     shape,
+    ...(synth ? { synth } : {}),
     stop: (when = ctx.currentTime) => {
       if (stopped || when >= end) return;
       stopped = true;

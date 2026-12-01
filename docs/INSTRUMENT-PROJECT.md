@@ -1,0 +1,187 @@
+# The instrument research project (opened 1 December 2026, D1165)
+
+The owner (1 Dec 2026), after the instrument listening session (https://claude.ai/artifact/KvWUeW39abytuQvo93rxRo; its
+renderer and page are in tools/touch/listening-session/): "this massive instrument research project, aiming at improving all
+of them in all relevant ways". **This file records the brief only; no analysis was done in the session that opened it.** The
+next session starts on the items below that the owner has already written down, one instrument at a time, and waits for the
+owner's input on the instruments not yet discussed (the rest of the 25). Standing rules in CLAUDE.md apply throughout (no
+sound change ships without the owner listening; classical instruments play only as their players can, D1108; loudness never
+tied to the score; the bass stays audible). Plan and show prototypes (listening pages) before building.
+
+## Across the project
+
+- **Researched articulation is a priority (the owner).** PSYCH's B clip (WTC II/22, researched articulation: Busoni's marks, a
+  character, the instrument's table) "sounds much better, even in band instruments"; the A clips, which are pieces without it, sound
+  stiffer. Extend researched articulation beyond the WTC fugues and the Art of Fugue.
+  - **A general articulation layer, prototyped on BWV 578 (D1164, D1169; the organ fugues' listening harness):** E, by the music (a
+    repeated note apart, a leap a little apart, a step nearly joined: the owner, "much greater than what we initially had"); S, the
+    subject articulated alike at every entry (from the game's entries); M, strong and weak beats by length only. Written for any
+    instrument; a build would carry it out per instrument (key release, bow, tongue). Next candidates: dissonance and resolution
+    joined, a breath before an entry, the room and the tempo setting the amount.
+  - Covered today: the 48 WTC fugues (Busoni's whole-piece reading, D385-D394; per-fugue character, D309; instrument tables
+    from 84 piano performances of 29 fugues, D309) and the Art of Fugue's 19 pieces (the print's slurs and dots, D871; not
+    Contrapunctus XIV, the unfinished fugue). Everything else has only the generic instrument tables (practice.ts) and the
+    print's ornaments: the preludes, Inventions, Sinfonias, Goldberg (its 1741-print articulation was noted "to follow" in D867,
+    not done), French Suite 5, BWV 998, 903, 951, 906, the concertos, motet, cantata, Mass, Orgelbüchlein, Schübler, CU3.
+- **The sampled harpsichord (the owner: robotic, toy-like; performance and instrument both).** The diagnosis so far (from the code,
+  not by ear): one unnamed VCSL set, one registration; on a phone the slim policy (BAND_SLIM/KEYS_SLIM, D540/D560: mono, 24 kHz,
+  notes cut at 3 s, a recording every third key, one layer) so most notes are a neighbour re-tuned up to a semitone; the same
+  sample on every strike; the stops simulated; the two-manual script only for WTC II/2 (harpsi-manuals.ts SCRIPTED); the time
+  shaped only ±18 ms. The listening page's last section plays WTC II/2 and BWV 816/1 slimmed against the full set
+  (`UNSLIM=1`; they differ little in brightness by measure). To do: the owner's verdict on that pair, then a better set and/or a
+  historically informed performance layer (rhetorical timing, chord spreading, registration beyond II/2), as A/B prototypes.
+- **Also in the owner's list below:** every ensemble to be compared and merged toward "x optimized ones".
+
+## Per instrument (the owner's words, 1 Dec 2026, summarised)
+
+**CHORINHO** (clip 10; A = WTC II prelude 1, B = fugue 1). The band "sounds quite cool on the C major prelude"; the lack of
+articulation is "damning" to the performance.
+1. Articulation and overall performance of the prelude by the band: what is needed; **if not too difficult, the next listening
+   page adds an improved version of the C major prelude (II/1) with CHORINHO.**
+2. Percussion: more research and realism; a better pandeiro (essential to choro; "shy and bland, almost invisible" now); consider
+   a **cuíca only at subject moments of a fugue**. The one thing that works in BOSSA NOVA's drums is its bass-drum (surdo) beat,
+   "characteristic of bossa nova and samba": the improved CHORINHO may use it with the other percussion.
+3. On headphones the guitar overcomes the flute in volume or presence (the owner cannot judge the specifics): measure it.
+
+**ABBEY ROAD** (clip 11). Replace the organ; the aim is "The Beatles playing Bach". Do the initial analysis over **all** the
+instruments (the organ is only the one that fits the idea least): a bass more like McCartney's; one guitar like John's, the other
+like George's; the fourth instrument undecided.
+
+**PSYCH** (clip 12; A = WTC I/20 fugue, B = II/22).
+1. Check whether the flute's first notes sound laggy, as if the instrument is still loading (lead: sampled.ts plays the
+   synthesized patch until a note's recording is decoded; the render harness waits 1.5 s and the phone loads by range).
+2. Soprano and alto are buried in the mix; the alto "doesn't have a lot of character": improve or substitute the alto.
+   Bass and tenor "sound great"; this pair is one of the owner's favourites in the game. What to do about PSYCH overall.
+3. B (II/22, researched articulation) sounds great (see "Across the project").
+
+**BOSSA NOVA** (clip 13; A = II/7 prelude, B = II/7 fugue).
+1. In the prelude the drums "sound more like noise hiss than proper drums": find what happened.
+2. In fugue II/7 the bass sounds terrible: D1095/D1103 made the plucked double bass (jazzBass, jazzBassHard: JAZZ QUARTET,
+   BOSSA NOVA, SALSA) hold its long notes (3 dB a second, HELD_BASS) after a player's report; the owner now calls the result weird and
+   unnatural. What happened, and how to improve it.
+3. Split the two ideas BOSSA NOVA mixes: **GUITAR QUARTET** (or a better name): classical character, an established group
+   published by a good label (e.g. Deutsche Grammophon) playing Bach in that setting; and **MUZAK**: a preset with strong bossa nova
+   qualities but not an acoustic bossa group, smooth, "muzak-ey", a soothing beat. Initial study of both.
+   The bossa bass-drum beat is to be reused in the new CHORINHO.
+
+**VAUDEVILLE.** "A pointless instrument"; its one interest is the accordion's first appearance. Rework into **ACCORDION**: a
+solo instrument as a classical accordionist on a top instrument, recorded for a top label, would play Bach. The research of that
+repertoire and recordings is for the session.
+
+**Chromatic Fugue BWV 903/2** (FLUTE & HARP's default piece). Little is known of its articulations and performance details:
+"stiff"; it lacks crucial trills. Research the sources (the 1730s/Bach-circle copies, editions' trills) and its performance.
+
+**FLUTE & HARP.** A misnomer: for 3+ voices (nearly all pieces) it is a strings, harp and flute ensemble. It sounds pleasing but
+underdeveloped. How does it differ from BAROQUE BAND, ZELENKA TRIO and similar ensembles? Take the best features of each to arrive at
+**x optimized ensembles**. Standing rule: ZELENKA TRIO, FLUTE & HARP and BACH BRASS stay (D1067), so merging must not drop a
+player's favourite without asking.
+
+**ORCHESTRA & ORGAN.** Its reason for being: pieces of many voices (the Mass in B minor). On Fugue I/8 the owner was impressed by the
+quality and clarity of the middle voices (question: which instruments are used there? answer it from presets.ts and the stage plan,
+stage.ts); there is room for improvement and he is "not in love" with the instrument as a whole. Analyse and improve.
+
+**Every other instrument** (the harpsichord above; piano, organ, string consort, baroque band, Zelenka, brass, jazz, salsa, the
+chips and consoles, synthesizers, voices): the owner's input is awaited.
+
+## The owner's second round of notes (1 Dec 2026, on the listening session; summarised)
+
+**CLASSIC CHIP.** Give each voice a subtly distinct character, like different settings of one synthesizer: better polyphony, a more
+attractive face; it stays a good-for-all synth.
+
+**SUPER 16-BIT.** The "piano" stands out far too much (in three and four voices the alto is `s16Harpsi`, the 16-bit harpsichord, which the
+owner hears as a piano): perhaps the wrong instrument for the band; analyse, with possible changes of instruments. The soprano (violin)
+is liked. Fugue 19's first voice is too shy (find which instrument). It sounds more interesting on the six-line concerto than on a
+three-voice fugue: **perhaps designed for many voices, not for trios and quartets, a design problem that may touch many instruments**
+(most pieces have 3-4 voices). The owner asks for a clear distinction: instruments good for few voices, for many voices, and good for all.
+
+**SID 64.** The brassy instrument that starts I/24 is bad and uncomfortable; the set sounds bad on few-voice fugues, uninteresting, an
+unhappy choice of instruments: "little reason of existence". The owner asks my view.
+
+**SWITCHED-ON (with machine drums), the E-flat prelude I/7 and fugue I/7.** The prelude "so cool"; with an articulation and performance
+study it would be "incredibly cool"; **it is fugal: a priority among the new pieces for the main game.** The fugue on it is a model of a
+piece made musically and as a game good. Its trills still sound weird: the trill and ornament work (D1164's organ trills) concerns every
+instrument.
+
+**BERLIN SCHOOL.** Invention 2's top voice is uninteresting, above all in two voices; fugue 2 better in three, with "a bit of a dub vibe"
+the owner likes. Improve toward dub, or a separate DUB instrument? Refresh the concept.
+
+**TOMITA.** The unfinished fugue's first instrument (a slapback-like echo on every note): let the gameplay control how present the echo is.
+TOMITA unimpressive on the unfinished fugue, cuter and more distinctive on fugue 11; the soprano a little low (headphones?); in 11 the
+bass too unlike the flute-like alto and soprano; the fourth instrument (only in the unfinished fugue) perhaps the best of all.
+
+**VOCAL SYNTH and SOLO VOICES.** Still very unhappy with both: some voices sometimes human, many more like artificial instruments. Fugue
+10 on SOLO VOICES sounds super weird: quick runs artificial, no vowel features, "a machine that is broken". The owner is no expert in how
+they ought to be built: the study must find what he may be missing.
+
+**Headphones and the phone mix (the owner, 1 Dec 2026; a standing rule of the project).** The game gives every touchscreen the phone mix
+(isPhone: maxTouchPoints > 0), tuned for a phone's small speaker (the bass lifted above 500 Hz, phoneGain, the trims, a shorter room);
+the owner often listens to it on headphones, where those corrections are heard as they are not on the speaker. So: (1) a balance or tone
+complaint heard on headphones is checked against the phone-speaker model (D645's tool) before the phone mix is changed: a fix must not
+spoil the speaker; (2) listening pages say which mix each clip is and, where balance is the question, give both (the phone mix, for the
+iPhone's speaker, and the computer mix, for headphones); (3) a HEADPHONES setting (a browser cannot detect headphones) is a candidate
+for workstream 3: the phone's player with headphones would get the computer mix.
+
+## The plan (D1167, 1 Dec 2026: how the project is run)
+
+**Workstreams.** Every item above belongs to one of five, each with its own tools and expertise:
+1. **Articulation** (cross-cutting, the owner's priority): readings for the pieces that have none (preludes, Inventions, Goldberg, suites,
+   concertos, organ works). Route per piece: a whole-piece edition where one prints real articulation (Busoni for the fugues); otherwise
+   period rules (D1166's trial) checked by ear. First test case: CHORINHO's II/1 prelude (D1166).
+2. **Percussion**: CHORINHO's pandeiro and cuíca, the samba/bossa surdo beat, BOSSA NOVA's drum hiss; later every band's drums.
+3. **Engine and mix faults** (measurable, often bugs, cheap to fix): PSYCH's flute lag, CHORINHO's guitar over the flute on headphones,
+   BOSSA NOVA's held bass, PSYCH's buried soprano and alto.
+4. **Ensemble redesigns** (big builds, each needs a study and prototypes first): ABBEY ROAD as the Beatles, GUITAR QUARTET and MUZAK
+   from BOSSA NOVA, VAUDEVILLE into ACCORDION, FLUTE & HARP against the other ensembles toward "x optimized ones", ORCHESTRA & ORGAN.
+5. **The harpsichord** (the samples, then a performance layer), and BWV 903's articulation and trills (workstream 1's sources).
+
+**Order.** Faults first (3), because they are cheap and they distort every comparison; articulation (1) and percussion (2) next, CHORINHO
+first; redesigns (4) one at a time, study then prototype, after the owner's input on each; the instruments not yet discussed wait for
+the owner.
+
+**Rounds.** The project moves in listening rounds: a round is one page of at most about eight comparisons (A = today, B/C = candidates,
+loudness-matched), the owner's picks, then the builds of what was picked, all logged as D-numbers. A build ships only after its round.
+
+**Workers.** The coordinating session plans, briefs, checks and assembles each round's page; at most two workers at a time (CLAUDE.md),
+each with a narrow brief, its own worktree, a dev server port of its own (5320, 5330; the coordinator 5300), and no sound change outside
+a switch that is off by default. Workers report findings and clips, never progress. Research workers cite sources; nothing invented.
+
+**Decision numbers:** this project takes D1181-D1189, then D1210 on (the Batch 3 gestures session D1190-D1199, the organ fugues session D1200-D1209; agreed 1 Dec).
+
+**Tracker** (update with every round):
+
+| item | workstream | status |
+|---|---|---|
+| CHORINHO II/1 prelude articulation | 1 | round 1 page https://claude.ai/artifact/BWu1hTEt5EjL5JvhtNxRP8 (D1166) |
+| CHORINHO pandeiro | 2 | the owner chose B (D1176's MeanRaccoon pandeiro with its jingles), then: too high in the mix, and no tamborim, agogô or ganzá heard. D1181 ("pandeiro" choice, still off for players): the pandeiro 4 dB and the surdo 5 dB down (the whole percussion 3 dB under B, -16.7 LU under the band), the tamborim, agogô and ganzá from the first bar, light (they had played only in fills, or never in a prelude; the ganzá 34 dB under the pandeiro). Clips A/B/P and each part alone waiting for the owner's ear; page https://claude.ai/artifact/DFRBUS99TPoxyABpEzbv4v |
+| CHORINHO on the Canon perpetuus (BWV 1079/9) | note | the owner: "sounded really cool with those chorinho instruments" |
+| CHORINHO flute: "puffed" blows (wtc2p01's near-solo opening); choro flute playing (Carrilho) | 1/3 | done (D1177, on dev): played by the piece (fast slur two/tongue two and drier, moderate slur three/tongue one, slow more legato; vibrato on long notes by the style); the game's default, OFF in the developer view; confirmation clips; next: the other winds the same way (later job); APPROVED by the owner (1 Dec: "Ship flutes! I loved all new versions"); to be released with the next batch of approved work (the owner chose to wait) |
+| every wind instrument: the flute's lessons (joined notes under one breath, tongued as players tongue, onsets where the recording speaks, vibrato by the piece) | 1/3 | built (D1182, on the worktree, switch `MECH.windArt` OFF): CHORINHO's clarinet (choro), VAUDEVILLE's clarinet (ragtime), BOSSA NOVA's alto flute and sax (bossa), FLUTE & HARP's alto flute (classical), JAZZ QUARTET's sax (swing), BAROQUE BAND's oboe (baroque), the WIND QUINTET trials (classical; heard by no player); the joined notes' string bow change gone (dips 8-18 dB → 2.5-8 dB), the clarinets' late onsets fixed; ZELENKA TRIO unchanged (its own join); waiting for the owner's ears (clips old/new); page https://claude.ai/artifact/1UQ2mZhGgCpH1N6wWPBZUc |
+| synthesized breath noise ("a weird low hiss" on low notes: patchNote's noise band-passed at twice the pitch; ~30 patches: TOMITA, synth flutes, organ pipes, sing*) | 3 | found by the Batch 3 session (D1178); candidate BREATH_LAB.air on its page https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs; if approved, rolled out here sound by sound |
+| a click and low thump when a synthesized note is stopped (Chrome's cancelAndHoldAtTime: the old note cut ~95% in 10 ms; 48 of 75 synthesized voices: SWITCHED-ON, SID 64, TOMITA, BERLIN SCHOOL, BACH BRASS, CHORINHO's flute and clarinet stand-ins, SALSA's brass, ...) | 3 | found by the Batch 3 session (D1180); candidate STOP_LAB.smooth, on the same page; if approved, rolled out here with checks |
+| CHORINHO guitar over flute (headphones) | 3 | measured: the bandolim's plucks (~12 dB sharper attacks), +1.3-2 LU level; the phone mix (any touchscreen, headphones too) lifts the 7-string; candidates flute +3 dB, onset fix, a headphones setting (round 1) |
+| PSYCH flute's late first notes | 3 | done (D1177, on dev): detached notes entered where the recording speaks (Patch.speaks on k2Tron), nothing else on PSYCH changed; the owner's yes (round 1, question 2); clip I/20 new vs old |
+| CHORINHO flute "puffed" (II/1) | 1/3 | found (D1174): every joined note was a string's bow change; the owner loved B and C; made the game's by the piece (D1177) |
+| PSYCH soprano and alto buried; the alto's character | 3/4 | waiting |
+| BOSSA NOVA drum hiss; held bass (D1095/D1103) | 2/3 | next round |
+| GUITAR QUARTET and MUZAK | 4 | study, after round 2 |
+| ABBEY ROAD as the Beatles | 4 | study, after round 2 |
+| VAUDEVILLE into ACCORDION | 4 | study (repertoire, recordings) |
+| FLUTE & HARP and the other ensembles | 4 | comparison study |
+| ORCHESTRA & ORGAN (I/8's middle voices: which instruments) | 4 | waiting |
+| BWV 903/2 articulation and trills | 1/5 | sources |
+| the harpsichord | 5 | the owner's verdict on slim vs full |
+| CLASSIC CHIP: one synth, a setting per voice | 4 | study |
+| SUPER 16-BIT: the harpsichord too loud; I/19's first voice shy | 3/4 | measure, then study |
+| few-voice / many-voice / all-round instruments (every sound's 2-4-voice layouts audited) | 3/4 | audit (cross-cutting) |
+| SID 64: rebuild around the chip's idioms or retire | 4 | waits until after the CHORINHO, PSYCH and fault rounds (the owner) |
+| SWITCHED-ON I/7 prelude: articulation study; into the main game | 1 | priority piece |
+| trills and ornaments on every instrument (I/7 fugue; D1164) | 1 | study (cross-cutting) |
+| BERLIN SCHOOL: top voice; a DUB instrument? | 4 | the owner decides |
+| TOMITA: echo by gameplay; balance; the bass | 3/4 | the echo by gameplay taken by the Batch 3 gestures session (D1170: the push sets the echo's presence, behind MECH.synth); balance and bass: study |
+| VOCAL SYNTH and SOLO VOICES (II/10 on SOLO VOICES) | 4 | study (big); waits until after the CHORINHO, PSYCH and fault rounds (the owner) |
+| every other instrument | | the owner's input awaited |
+
+## Where things stand (1 Dec 2026)
+
+Nothing in the game has changed. The listening session (2 versions) renders every instrument on its default piece (A) and a researched
+fugue (B); WTC II/1 (prelude) and II/7 are clips of the pieces discussed above.

@@ -12,6 +12,8 @@
  * no note rides (D191's riders, D229's prelude riders and D253's repeated bass are gone).
  */
 import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type TouchFugue } from "../touch/fugue.ts";
+import { SHARED_RUNS, sharedRunNotes } from "./shared-runs.ts";
+import { MUSIC_ARTICULATION, musicLengths } from "../touch/music-articulation.ts";
 import { chordOf, type LaneNote, laneNotes, type LaneOptions, options, strike, windowOf } from "../touch/lanes.ts";
 import { barAcross, barDynamic, contourCue, HOME_LANES, isRepeat, keyPlace, levelOf, type Move, moves, type Options, type Proto } from "./protos.ts";
 import { accompaniment, type OtherNote, subjectMarks } from "../touch/voice-mode.ts";
@@ -35,7 +37,8 @@ import { FormLayer } from "../touch/fugue-form.ts";
 import { continuoFor, type ContinuoScript, TRIO_ID, trioLayout } from "../touch/trio.ts";
 import { stageFor, type StageScript } from "../touch/stage.ts";
 import { BAND_GROWTH, type GrowthSpec, lengthCaps, type MuteSpec, PIECE_GROWTH, unisonAt, unisonLate, type UnisonSpan, unisonSpans, type UnisonSpec } from "../touch/band-growth.ts";
-import { BREAKS_OFF } from "../touch/tempi.ts";
+import { BREAKS_OFF, tempoOf } from "../touch/tempi.ts";
+import { choroStyleOf, setChoroStyle } from "../touch/choro-flute.ts";
 import { MECH, relMs } from "./mechanics.ts";
 import { type Arc, arcOf, handsAt, liftAt, lineAt, pedalSpans } from "./arc.ts";
 import { type LineEntry, lineKey, type Stretto, subjectLine, type SubjectLine } from "./subject-line.ts";
@@ -48,6 +51,8 @@ import type { LabEvent, LadderWhy } from "./lab/events.ts";
 import { hardForAccent, type StrikeSource } from "../touch/hard-tap.ts";
 import { bowedNow } from "./bowing.ts";
 import { guitarNow, guitarPlay } from "./guitaring.ts";
+import { handsPlay } from "./synthing.ts";
+import type { HandsPlay } from "../touch/synth-hands.ts";
 import { type TakePlayer, TakeRecorder } from "./takes/take.ts";
 import { type OutBow } from "../touch/bow.ts";
 import { type BoxMark, wholeAsks } from "../touch/whole-marks.ts";
@@ -269,6 +274,8 @@ export class ProtoGame {
     // D445: a prelude's crowd more patient (D259).
     this.listeners = new Crowd(f.kind === "prelude" ? CROWD_LEAVE_PRELUDE : CROWD_LEAVE);
     this.crowd = this.listeners.meter();
+    // D1177: CHORINHO's flute plays this piece in its style (choro-flute.ts: its pace at its own tempo, its character), the player's notes too.
+    setChoroStyle(choroStyleOf(f, tempoOf(f.id)));
     this.proto = proto;
     this.startTick = from;
     this.ornaments = ornamentsOf(f);
@@ -440,6 +447,13 @@ export class ProtoGame {
           notes.splice(notes.indexOf(n), 1);
         }
       }
+      // D1175, SHARED RUNS: a run too quick for the player at this tempo, every other note the band's (shared-runs.ts).
+      if (SHARED_RUNS[f.id]) {
+        for (const n of sharedRunNotes(notes, f.tpq, this.bpm, SHARED_RUNS[f.id])) {
+          movedOut.add(lineKey(n.voice ?? v, n.on, n.midi));
+          notes.splice(notes.indexOf(n), 1);
+        }
+      }
       // D258, SWEEP: a note of a quarter or more begun with the inner voice under it becomes a chord, spread upward when struck.
       let sweeps: Set<number> | undefined;
       if (arc?.sweeps && f.kind === "prelude" && v === 0 && !handsOn) {
@@ -470,6 +484,16 @@ export class ProtoGame {
     // all on the band's oboe with the soprano) sound as one note of their summed gain at their mean seat: the same sound,
     // fewer voices (a phone holds 18 sustained notes at once, chip.ts VOICE_CAP). A doubling the sound seats nowhere is left out.
     if (this.others.some((n) => n.as)) this.others = mergeDoublings(this.others, f.voices.length);
+    // D1173: the band's articulation by the music where it is the owner's pick (music-articulation.ts: the organ fugues on PIPE ORGAN and
+    // BACH BRASS, SM): each note shortened before the phrasing reads it (a doubling of a line, the pedal's 16′ reed, as its line).
+    const ma = MUSIC_ARTICULATION[f.id];
+    if (ma && ma.sounds.includes(preset().id)) {
+      const lens = musicLengths(f, ma);
+      this.others = this.others.map((n) => {
+        const d = lens.get(`${n.voice}:${n.on}`);
+        return d === undefined ? n : { ...n, dur: d };
+      });
+    }
     const shapeOf = (ns: OtherNote[]) => phrase(ns, this.beat, (t) => inBar(f, t), subjectMarks(f).subject, undefined, phraseContext(f, this.bpm, this.whole ? wholeMarks(this.whole) : readingMarks(f.entries, o.reading ?? null), this.whole, this.tmap ? (t) => this.rate(t) : undefined));
     // D1088: a doubling instrument's notes (OtherNote.as) phrased as a line of their own, each instrument apart (with the voice
     // they double they would read as its chords and change its joins); every other note as before.
@@ -717,9 +741,29 @@ export class ProtoGame {
       // D1063: a fresh pick's time, for the left hand's joins after it (the string's ring).
       if (!p.guitar?.lh) this.gtrPickAt = Math.max(args[1], this.chip.ctx.currentTime);
     }
+    // D1158-D1159 (MECH.synth): the player's note on a synthesizer or chip played by the thumb's hands (Play.hands: synthing.ts).
+    const hp = handsPlay();
+    if (hp) args[4] = { ...(args[4] ?? {}), hands: this.handsCtx(hp, args[0], args[1], args[2]) };
     const sd = this.chip.note(...args);
     // D457: a take being recorded keeps every sound of the player's voice as it is asked for.
     return this.takeRec ? this.takeRec.note(args[0], args[1], args[2], args[3], args[4] ?? {}, sd) : sd;
+  }
+  /**
+   * D1170: what round two's hands keep time and harmony by: the beat (s a quarter at the note's tick), whether the piece is a fugue,
+   * and (GAME BOY's arpeggio) the pitches the band's voices sound while the note lasts, from the score, each change with its time.
+   */
+  handsCtx(hp: HandsPlay, midi: number, at: number, dur: number): HandsPlay {
+    const tk = this.tickAt(at);
+    const out: HandsPlay = { ...hp, beat: 60 / Math.max(20, this.bpmAt(tk)), fugue: this.f.kind === "fugue" && this.f.entries.length > 0 };
+    if (hp.kind !== "gameboy") return out;
+    const span = Math.max(1, dur * this.tps * this.rate(tk));
+    const cuts = new Set<number>([tk]);
+    const notes = this.f.voices.flatMap((v) => v.filter((n) => n[0] < tk + span && n[0] + n[1] > tk));
+    for (const n of notes) if (n[0] > tk) cuts.add(n[0]);
+    out.chord = [...cuts]
+      .sort((a, b) => a - b)
+      .map((c) => ({ at: Math.max(0, this.timeAt(c) - this.timeAt(tk)), m: notes.filter((n) => n[0] <= c && n[0] + n[1] > c && n[2] !== midi).map((n) => n[2]) }));
+    return out;
   }
   /** D457, RECORD YOUR FUGUE: the player's voice recorded as it is played (takes/take.ts); null: not recorded. */
   takeRec: TakeRecorder | null = null;
