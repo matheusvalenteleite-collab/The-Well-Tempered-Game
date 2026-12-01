@@ -17,10 +17,10 @@ https://imslp.org/wiki/Clavier-%C3%9Cbung_III_(Bach,_Johann_Sebastian) would clo
 Next: the small settings (672-674, 679, 681, 683, 685), then the large cantus settings once the owner has heard a band-played cantus.
 Open questions at that build: the slow stile antico lines as the player's? a pedal cantus as "bass"? 684-689 from Commons MIDI?
 
-## Orgelbüchlein (BWV 599-644): Advent, Christmas, New Year and Candlemas built and registered (D1126, D1136, D1154); next season Passiontide (1 December 2026)
+## Orgelbüchlein (BWV 599-644): Advent, Christmas, New Year and Candlemas built and registered (D1126, D1136, D1154, live in WTC 3.60); next season Passiontide (1 December 2026)
 
 Research merged (docs/research/ORGELBUECHLEIN.md, handoff/orgelbuechlein-pieces.json); rulings D1114-D1116, D1118: MORE BACH by season in Bach's order, the player on the inner lines and pedal (hymn only in 614, 622, 639, 641), each prelude linked to its hymn in CHORALES; organ, one colour per line.
-**Now:** Christmas is live (WTC 3.55-3.56); on dev, not deployed: Advent, New Year and Candlemas (599-602, 613-617), 19 preludes in all in the section ORGELBÜCHLEIN (D1154); the Christmas registration was chosen by the owner's ear (B and C, D1136), the new ones by me on the same colours. BWV 600's pedal Trompete under the principals, as Bach marked it: the owner chose B (https://claude.ai/artifact/JsNAqZF4RGkRbdPpqAeU4j), as built. Next season: Passiontide (618-624: three canons among them, 618, 619, 620, 624, and the ornamented 622, at 5:20 the longest), registered the same way; then Easter, Pentecost and the Christian life.
+**Now:** live: Christmas (WTC 3.55-3.56) and, since WTC 3.60, Advent, New Year and Candlemas (599-602, 613-617), 19 preludes in all in the section ORGELBÜCHLEIN (D1154); the Christmas registration was chosen by the owner's ear (B and C, D1136), the new ones by me on the same colours. BWV 600's pedal Trompete under the principals, as Bach marked it: the owner chose B (https://claude.ai/artifact/JsNAqZF4RGkRbdPpqAeU4j), as built. Next season: Passiontide (618-624: three canons among them, 618, 619, 620, 624, and the ornamented 622, at 5:20 the longest), registered the same way; then Easter, Pentecost and the Christian life.
 
 ## Passacaglia and Fugue in C minor (BWV 582): built (D1127), the full organ throughout (D1139) (30 November 2026)
 
