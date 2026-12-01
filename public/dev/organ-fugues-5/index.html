@@ -1,0 +1,84 @@
+<title>Fugue Articulation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<style>
+/* Layout: one column of pieces; each piece a row of registration buttons sharing one playhead, so A/B/C switch in place. */
+:root {
+  --bg: #f3f1ec; --fg: #23201b; --muted: #6c665b; --line: #d8d2c4; --card: #fbfaf7; --accent: #7a3b1d;
+  --display: "Cormorant Garamond", Georgia, serif; --body: "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #16140f; --fg: #ece6d6; --muted: #a39b88; --line: #3a352b; --card: #1f1c16; --accent: #e0a070; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #16140f; --fg: #ece6d6; --muted: #a39b88; --line: #3a352b; --card: #1f1c16; --accent: #e0a070; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+main { max-width: 720px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+h1 { font: 600 2rem/1.1 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 600 1.35rem/1.2 var(--display); margin: 0; }
+p { margin: 0; max-width: 65ch; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.piece { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+button { font: 600 1rem var(--body); min-width: 52px; min-height: 44px; border-radius: 6px; border: 1.5px solid var(--accent); background: transparent; color: var(--fg); cursor: pointer; }
+button.on { background: var(--accent); color: var(--bg); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.opt span { min-width: 0; font-size: 0.92rem; padding-top: 2px; }
+.ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.bar { flex: 1; min-width: 120px; height: 6px; background: var(--line); border-radius: 3px; cursor: pointer; position: relative; }
+.bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); border-radius: 3px; }
+.t { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
+<main>
+  <h1>Articulating the fugue</h1>
+  <p>BWV 578, bars 1-22 at crotchet 72: the subject enters in the soprano, the alto (about 0:17), the tenor (0:38) and the pedal (0:55). Every clip starts from articulation E, which you liked: repeated notes apart, leaps a little apart, steps nearly joined.</p>
+  <p class="muted"><b>S, the subject the same at every entry.</b> The subject is articulated once, as an organist plans it: its long opening notes clearly separated, its quick notes nearly joined, a small breath where a group of quick notes ends on the beat, repeated notes apart. Every entry then gets exactly that articulation, even the pedal's simplified one. The rest of the music keeps E.</p>
+  <p class="muted"><b>M, strong and weak beats.</b> Notes on the bar's strong beats (1 and 3) are held a little fuller, and notes off the beat are let go a little sooner. Only the lengths change, never the loudness. This is how an organ, which cannot accent, makes the pulse felt.</p>
+  <p class="muted">The long trill (from about 1:02) is the new two-pipe trill (2 on the last page) on the organ and the lip trill (B) on the brass, until you choose.</p>
+  <div id="list"></div>
+  <p class="muted">What I would like to hear back: which of E, S, M and SM on the organ, and E or SM on the brass.</p>
+</main>
+<script>
+const PIECES = [
+  { id: "organ", title: "Full organ (your D: the lines placed apart)", note: "", opts: [
+    ["E", "E alone (last round's).", "r5-o-E"],
+    ["S", "E with the subject articulated the same way at every entry.", "r5-o-S"],
+    ["M", "E with strong and weak beats.", "r5-o-M"],
+    ["SM", "Both.", "r5-o-SM"]] },
+  { id: "brass", title: "BACH BRASS (no percussion)", note: "Trumpet, horn, tenor trombone, bass trombone.", opts: [
+    ["E", "E alone.", "r5-b-E"],
+    ["SM", "E with the subject's articulation and the beats.", "r5-b-SM"]] },
+];
+const list = document.getElementById("list");
+list.style.display = "grid"; list.style.gap = "14px";
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+let current = null;
+for (const p of PIECES) {
+  const el = document.createElement("section");
+  el.className = "piece";
+  el.innerHTML = `<h2>${p.title}</h2><p class="muted">${p.note}</p><div class="opts"></div><div class="ctl"><button type="button" id="s-${p.id}-stop">\u25a0</button><div class="bar"><i></i></div><span class="t">0:00</span></div>`;
+  const audio = new Audio(); audio.preload = "none";
+  let pick = null;
+  const opts = el.querySelector(".opts"), bar = el.querySelector(".bar"), fill = bar.querySelector("i"), t = el.querySelector(".t");
+  const btns = [];
+  for (const [k, text, file] of p.opts) {
+    const row = document.createElement("div"); row.className = "opt";
+    const b = document.createElement("button"); b.type = "button"; b.id = `s-${p.id}-${k}`; b.textContent = k;
+    b.onclick = () => {
+      const at = pick ? audio.currentTime : 0;
+      if (current && current !== audio) current.pause();
+      current = audio; pick = k;
+      btns.forEach((x) => x.classList.toggle("on", x === b));
+      audio.src = `${file}.mp3`;
+      audio.addEventListener("loadedmetadata", () => { audio.currentTime = Math.min(at, audio.duration - 0.2); audio.play(); }, { once: true });
+      audio.load();
+    };
+    btns.push(b);
+    const s = document.createElement("span"); s.textContent = text;
+    row.append(b, s); opts.append(row);
+  }
+  el.querySelector(".ctl button").onclick = () => { audio.pause(); audio.currentTime = 0; pick = null; btns.forEach((x) => x.classList.remove("on")); };
+  audio.ontimeupdate = () => { if (audio.duration) { fill.style.width = `${(100 * audio.currentTime) / audio.duration}%`; t.textContent = fmt(audio.currentTime); } };
+  bar.onclick = (e) => { if (audio.duration) audio.currentTime = (e.offsetX / bar.clientWidth) * audio.duration; };
+  list.append(el);
+}
+</script>

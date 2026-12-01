@@ -13,6 +13,11 @@ tied to the score; the bass stays audible). Plan and show prototypes (listening 
 - **Researched articulation is a priority (the owner).** PSYCH's B clip (WTC II/22, researched articulation: Busoni's marks, a
   character, the instrument's table) "sounds much better, even in band instruments"; the A clips, which are pieces without it, sound
   stiffer. Extend researched articulation beyond the WTC fugues and the Art of Fugue.
+  - **A general articulation layer, prototyped on BWV 578 (D1164, D1169; the organ fugues' listening harness):** E, by the music (a
+    repeated note apart, a leap a little apart, a step nearly joined: the owner, "much greater than what we initially had"); S, the
+    subject articulated alike at every entry (from the game's entries); M, strong and weak beats by length only. Written for any
+    instrument; a build would carry it out per instrument (key release, bow, tongue). Next candidates: dissonance and resolution
+    joined, a breath before an entry, the room and the tempo setting the amount.
   - Covered today: the 48 WTC fugues (Busoni's whole-piece reading, D385-D394; per-fugue character, D309; instrument tables
     from 84 piano performances of 29 fugues, D309) and the Art of Fugue's 19 pieces (the print's slurs and dots, D871; not
     Contrapunctus XIV, the unfinished fugue). Everything else has only the generic instrument tables (practice.ts) and the
