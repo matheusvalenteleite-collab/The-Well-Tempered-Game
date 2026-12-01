@@ -10,5 +10,8 @@ articulation). Page: https://claude.ai/artifact/KvWUeW39abytuQvo93rxRo (a privat
   usage: `LIST=pieces-B.json PORT=5300 node render.cjs <out dir> [piece ...]` on a dev server that does not reload.
   `READING=<wtc-reading/2 file>` plays the piece by that reading (D1166); `NO_READING=1` with no reading at all (D1187: a before/after
   against the game's reading).
+  D1189: `FROM_BAR=28 TO_BAR=40` renders a passage; `ARTIC=subject,metre,words` gives the piece the band's articulation by the
+  music (music-articulation.ts: D1169's S and M, D1189's words) on that render only; `PAD=<s>` lengthens the offline buffer.
+- `mass-kyrie1-print.py` (D1189): Kyrie I's print and words readings, docs/wtc/readings/mass/ (README there).
 - Encode with data/sources/schuebler/listening/encode.cjs (-20 LUFS, 96 kbps stereo): `node encode.cjs <in> <out> <names...>`.
 - `page-template.html` + `build-page.cjs`: the page (needs the per-piece JSON the renderer writes next to each f32).

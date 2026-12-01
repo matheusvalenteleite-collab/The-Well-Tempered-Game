@@ -66,6 +66,9 @@ fugues' route (D1169: the subject alike at every entry, the beat; E, S, M):
    Confiteor), with sources; what the 1733 parts (Dresden) and the autograph mark.
 2. A reading per movement (where the voices sing: by the words; where the instruments play: the slurs and dots of the parts).
 3. Prototypes on a listening page (A today, B researched), on the sounds now fitted (D1192), the owner choosing.
+Done: the research (docs/research/MASS-B-MINOR-ARTICULATION.md); the owner's rulings (1 Dec: *p*/*f* as modest terraced levels;
+the Domine Deus in even notes). **Kyrie I's prototype rendered (D1189: the print's 618 slurs and six *p*/*f*, the words' melismas,
+SM; clips A-D), waiting for the owner's ear**; next, by his pick, Et in terra pax (the study's order).
 Related, open: the voices' colours too alike (below), the many-voice drawing (below).
 
 ## Mass in B minor: two voices drawn in the same or nearly the same colour (owner, 1 December 2026)
