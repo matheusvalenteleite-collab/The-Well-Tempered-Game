@@ -759,6 +759,8 @@ export interface SampledInstrument {
    * sung (Play.sung.vowel; vox.ts); planned with `set`'s pitches.
    */
   vowels?: Partial<Record<"e" | "i" | "o" | "u", string>>;
+  /** D1273: the singer's recorded consonants' folder (chip/vox-cons-load.ts): the unvoiced ones (k t p s f) from it, the rest made. */
+  cons?: string;
   /**
    * D405: at most this many semitones between a note and a neighbouring recording it may be played from (a trill's
    * other recording, a loaded stand-in), and the reach past the compass `reachOf` allows where `extend` says nothing.
@@ -834,10 +836,10 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // loops, the harpsichords plucked. Gains set by measurement (II/22 and I/2 rendered offline through
   // chip.ts, each voice alone): the voices of a preset within about 1.5 dB of each other (R8).
   // D1270 (trial), CAPELLA's singers (each on the vowel sung: vowels) and its timpani (VSCO's loud hits, TIMP_SET's, struck and let ring).
-  capS: { set: "voxSop_a", vowels: { e: "voxSop_e", i: "voxSop_i", o: "voxSop_o", u: "voxSop_u" }, plucked: false, gain: 2.2, maxShift: 3 },
-  capA: { set: "voxAlt_a", vowels: { e: "voxAlt_e", i: "voxAlt_i", o: "voxAlt_o", u: "voxAlt_u" }, plucked: false, gain: 2.2, maxShift: 3 },
-  capT: { set: "voxTen_a", vowels: { e: "voxTen_e", i: "voxTen_i", o: "voxTen_o", u: "voxTen_u" }, plucked: false, gain: 2.2, maxShift: 3 },
-  capB: { set: "voxBas_a", vowels: { e: "voxBas_e", i: "voxBas_i", o: "voxBas_o", u: "voxBas_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capS: { set: "voxSop_a", cons: "voxCons_S", vowels: { e: "voxSop_e", i: "voxSop_i", o: "voxSop_o", u: "voxSop_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capA: { set: "voxAlt_a", cons: "voxCons_A", vowels: { e: "voxAlt_e", i: "voxAlt_i", o: "voxAlt_o", u: "voxAlt_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capT: { set: "voxTen_a", cons: "voxCons_T", vowels: { e: "voxTen_e", i: "voxTen_i", o: "voxTen_o", u: "voxTen_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capB: { set: "voxBas_a", cons: "voxCons_B", vowels: { e: "voxBas_e", i: "voxBas_i", o: "voxBas_o", u: "voxBas_u" }, plucked: false, gain: 2.2, maxShift: 3 },
   capTimp: { set: "timpLoud", plucked: true, gain: 1.6, maxShift: 5 },
   // D1275 (trial), CAPELLA's orchestra: the strings on TinySOL's pp (the lightest bow and the least vibrato the game's
   // recordings hold, ±5 cents measured against the VSO2 violin's ±10; written 4 dB under, BOW_LAYER_GAIN given back here);

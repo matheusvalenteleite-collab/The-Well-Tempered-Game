@@ -99,6 +99,15 @@ voxSop_a/ voxSop_e/ voxSop_i/ voxSop_o/ voxSop_u/ voxAlt_a/ voxAlt_e/ voxAlt_i/ 
          or 9 where the singer does not reach), takes whose spectrum is far from the vowel's mean left out; every note of a singer
          at one K-weighted loudness (that of the singer's soloXxx set); MP3 96 kbit/s mono. Script:
          tools/playback/vocalset/build_vowels.py.
+voxCons_S/ voxCons_A/ voxCons_T/ voxCons_B/  (the sung consonants of the four CAPELLA singers: soprano, alto, tenor, bass; short cuts,
+         k.mp3, s-end.mp3 and so on, with their .m4a and .webm): VocalSet (Wilkins, Seetharaman, Wahl, Pardo, ISMIR 2018;
+         zenodo.org/records/1442513), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). voxCons_S/ from f7 (soprano),
+         voxCons_A/ from f8 (alto), voxCons_T/ from m3 (tenor), voxCons_B/ from m8 (bass): their "excerpts" (straight takes,
+         the vibrato takes as backup): "Dona nobis pacem", "Caro mio ben" (first sentence), "Row, row, row your boat". Changed:
+         each consonant (stops, fricatives, nasals, liquids, the clusters kr, str, dr) cut out of the sung line at the
+         position CTC letter alignment and acoustic cues gave, 5 ms fades, mono, MP3 96 kbit/s; no other processing (the
+         level as sung; its relation to the singer's vowel is in tools/playback/vocalset/cons-table.json). Script:
+         tools/playback/vocalset/build_cons.py.
 
 Harpsichord and pipe organ for the bench's and the touch game's ensembles (D190; loaded from the website by the single-file pages):
 harpsichord/ harpsichordRel/  Versilian Community Sample Library (VCSL), Versilian Studios LLC: "Harpsichord, Unk" (Harpsi4),

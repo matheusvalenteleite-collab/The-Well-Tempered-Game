@@ -78,3 +78,25 @@ shift was the main singer's min / median, now the median of the borrowed takes):
 Kept as they were: the alto's F3 and G3 (no VocalSet woman sings below C4), the bass's D2 and G#2 (nobody lower than m8's F2),
 the soprano's E5 on e and the bass's E4 on a (no singer with less shift and a near colour). Tuning, loudness and decoding
 re-checked as for the first build (worst pitch 4.3 cents; K-level within 0.02 dB of the singer's level).
+
+## Sung consonants (`build_cons.py`, `cons-table.json`)
+
+For the CAPELLA singers' words: `voxCons_S/` (f7), `voxCons_A/` (f8), `voxCons_T/` (m3), `voxCons_B/` (m8) in public/samples, from VocalSet's
+`excerpts` ("Dona nobis pacem", "Caro mio ben", "Row, row, row your boat": fetch `FULL/<singer>/excerpts/{straight,vibrato}/*.wav`;
+VocalSet misnames m8's vibrato Caro `m9_caro_vibrato.wav` and its straight Row `row_straight.wav`; the script knows).
+
+1. `python -I build_cons.py EXCERPTS_DIR OUT TABLE.json` (needs `pip install torch torchaudio` and librosa; the wav2vec2 model is
+   fetched once). The letters of the lyric are CTC-aligned (English letters; Latin and Italian are spelt as sung), each consonant
+   letter is refined by level, voicing, centroid and the 3-10 kHz band (fricative = unvoiced noise run, stop = the release's
+   band jump, nasal/liquid = the voiced dip), cut with 5 ms fades (fricatives over 150 ms trimmed to 150), up to two takes
+   per consonant and position. Pocketsphinx's phone alignment was tried first and rejected (it shortens the long vowels:
+   consonants 0.4 s early); a phrase-by-phrase gap matching, rejected too (it named gaps by order only).
+2. `node tools/playback/codec/transcode.mjs`, then `node tools/sample-manifest.mjs`: the voxCons_ folders are listed like the drum
+   kits (no notes; each file's length under "pack"; no pack.mp3).
+3. Files: `<consonant>[-end][-2].mp3` (`k`, `s-end`, `kr-2`): onset by default, `-end` a coda, `-2` the second take.
+   `cons-table.json`: per folder, per file: consonant, position (onset/coda), duration, `rel_db_to_vowel` (the cut's RMS minus
+   the RMS of the singer's own steady vowel after it (onset) or before it (coda), in dB: place it so against its vowel
+   recording), source file, times, take (straight/vibrato).
+4. Found per singer: see the table (no `v` anywhere: no v in the three texts; `st` and `tr` are inside `str`; the tenor has no g, l-end,
+   f-end, r-end; the alto no f-end). Least sure: the onset `t`s (weakly released, a few close to vowel), `b`, `g`, `r`, `f-end` (very faint,
+   about -25 dB), and the longest nasals/clusters (over 200 ms).

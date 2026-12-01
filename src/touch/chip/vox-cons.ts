@@ -10,6 +10,8 @@ import type { Bag } from "./bag.ts";
 import type { Play } from "./play-types.ts";
 import { CONS_S, type Cons, onsetSeconds } from "../vox.ts";
 import { halt } from "./basics.ts";
+import { consCuts } from "./vox-cons-load.ts";
+import { VOX_CONS } from "../vox-cons-data.ts";
 
 type Sung = NonNullable<Play["sung"]>;
 
@@ -62,6 +64,40 @@ export interface VoxCtx {
   /** The patch's levels (Patch.vox: dB against the vowel). */
   consDb: number;
   breath: number;
+  /** D1273: the singer's recorded consonants' folder (SampledInstrument.cons), if any. */
+  consFolder?: string;
+  /** D1273: a number that varies from note to note (which of a consonant's two takes). */
+  seed?: number;
+}
+
+/** D1273: the unvoiced consonants played from the singer's own recorded cuts (no pitch in them); the voiced ones are made on the note's own recording. */
+const RECORDED: ReadonlySet<Cons> = new Set(["k", "t", "p", "s", "f"]);
+
+/** D1273: a recorded cut ending at `b` (an onset: into the vowel) or starting at `a` (a coda); false where there is none. */
+function recorded(c: VoxCtx, k: Cons, a: number, b: number, onset: boolean): boolean {
+  if (!c.consFolder || !RECORDED.has(k)) return false;
+  const cuts = consCuts(c.consFolder);
+  const table = VOX_CONS[c.consFolder];
+  if (!cuts || !table) return false;
+  const base = onset ? k : `${k}-end`;
+  const names = [base, `${base}-2`, ...(onset ? [] : [k, `${k}-2`])].filter((n) => cuts.has(n));
+  if (!names.length) return false;
+  const pick = names.filter((n) => n.startsWith(base));
+  const pool = pick.length ? pick : names;
+  const name = pool[Math.abs(Math.round(c.seed ?? 0)) % pool.length];
+  const cut = cuts.get(name)!;
+  const ctx = c.self.ctx;
+  const dur = cut.buf.duration;
+  const at = onset ? b - dur : a;
+  if (at < ctx.currentTime) return false;
+  const src = c.bag.src(ctx.createBufferSource());
+  src.buffer = cut.buf;
+  const g = c.bag.add(ctx.createGain());
+  g.gain.value = (c.peak * VOWEL_RMS * dbToGain((table[name] ?? -12) + c.consDb)) / cut.rms;
+  src.connect(g).connect(c.out);
+  src.start(at);
+  halt(src, at + dur + 0.02);
+  return true;
 }
 
 const dbToGain = (db: number) => 10 ** (db / 20);
@@ -124,6 +160,10 @@ function hum(c: VoxCtx, lp: number, from: number, to: number, level: number, tap
 
 /** One consonant sung from `a` to `b` (s); `vowelNext`: a vowel follows at `b` (the onset), else it closes the syllable. */
 function cons(c: VoxCtx, k: Cons, a: number, b: number, vowelNext: boolean) {
+  if (k === "ts" && c.consFolder) {
+    // D1273: the German Latin "ts" as the singer's own t, then s.
+    if (recorded(c, "t", a, a + (b - a) * 0.35, true) && recorded(c, "s", a, b, true)) return;
+  } else if (recorded(c, k, a, b, vowelNext)) return;
   const br = BURST[k];
   if (br) {
     // A stop: the closure (silence, or a voiced murmur), then its burst just before the vowel (or after the release, closing).

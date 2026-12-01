@@ -414,7 +414,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   }
   // D1270 (trial): the sung syllable's consonants and the breath (vox-cons.ts), into the note's dynamics.
   if (pt.vox && p.sung) {
-    const vc = { self, bag, out: dyn, t, end, peak: top, f0: baseHz, buffer: rec.buffer, rate: srcs[0].src.playbackRate.value, steady: rec.onset + 0.45, consDb: pt.vox.cons - (p.voxTwin ? 4 : 0), breath: p.voxTwin ? -99 : pt.vox.breath };
+    const vc = { self, bag, out: dyn, t, end, peak: top, f0: baseHz, buffer: rec.buffer, rate: srcs[0].src.playbackRate.value, steady: rec.onset + 0.45, consFolder: inst.cons, seed: midi * 7 + Math.round(at * 13), consDb: pt.vox.cons - (p.voxTwin ? 4 : 0), breath: p.voxTwin ? -99 : pt.vox.breath };
     voxOnset(vc, p.sung);
     voxCoda(vc, p.sung, voxClose);
   }
