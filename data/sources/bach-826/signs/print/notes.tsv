@@ -1,0 +1,58 @@
+# Partita 2 (BWV 826): the bars where the note sources disagree (the manifest's lists), read in the Bach-Gesellschaft print by eye
+# (BG 3, pp. 56-69, archive.org PDF pages 72-85). 1 December 2026, D1151 (b). Bars and positions as in read.tsv (print bars once
+# through; position in quarter notes from the bar's start).
+# columns: movement	bar	staff	pos	print	verits99	verdict	sure	note
+# verdict: agrees = verits99 is right (the other source is wrong); wrong-note = verits99's pitch differs from the print;
+# missing = the print has a note verits99 lacks; tie / no-tie = a tie differs (one sound or two); layout = no pitch question.
+Sinfonia	1	L	2	Ab3	A3	wrong-note	y	beat 3 chord B3 Ab3 F3 D3 C3: only the B carries a natural (Mutopia and markpearse Ab3)
+Sinfonia	1	L	0	C3	C3	agrees	y	lowest note of the first chord is C3 (markpearse Ab2 is wrong)
+Sinfonia	3	R	3	E5	E5	agrees	y	natural E5 in the beat-4 chord (markpearse lacks it)
+Sinfonia	5	L	3.875	G3 Eb3	G3 Eb3	agrees	y	markpearse D3 is wrong
+Sinfonia	21	R	1.25	A5	A5	agrees	y	the natural on beat 1 holds (Mutopia Ab5 C6 wrong)
+Sinfonia	21	R	2.5	C5	C5	agrees	y	a natural cancels the bar's C#5; also at 2.875 (Mutopia C#5 wrong)
+Sinfonia	23	R	0.875	A5	Ab5	wrong-note	y	natural sign before the A (Mutopia and markpearse A5)
+Sinfonia	23	L	0	A3	Ab3	wrong-note	y	natural sign (Mutopia and markpearse A3)
+Sinfonia	23	L	2.5	A3	Ab3	wrong-note	y	natural sign (Mutopia and markpearse A3)
+Sinfonia	25	R	0.375	A4	A4	agrees	y	natural sign; holds for 1.875 too (Mutopia Ab4 wrong)
+Sinfonia	28	R	2.375	Eb5	Eb5	agrees	y	flat sign after the bar's E natural (Mutopia E5 wrong)
+Sinfonia	29	L	3.5	C4	A3	wrong-note	y	beat 4: A3 Bb3 C4 rising, the C on its ledger line (Mutopia and markpearse C4)
+Sinfonia	29	R	1.625	Bb4	Bb4	?	n	the inner voice's Bb4 at 1.625 (verits99) or 1.75 (both others): rhythm not read with confidence
+Sinfonia	41	R	2.75	B4	Bb4	wrong-note	y	the natural on beat 1 (B4) holds for the last sixteenth (markpearse B4)
+Sinfonia	52	R	1.5	A4	Ab4	wrong-note	y	the natural on beat 1's A holds
+Sinfonia	52	R	2	F4 D5 G4 F4	D5 C5 B4 A4	wrong-note	y	beat 3 is F4 D5 G4 F4 (as markpearse); verits99 repeats beat 1
+Sinfonia	52	L	1	B2	Bb2	wrong-note	y	the natural on beat 1's B holds
+Sinfonia	52	L	2	A2 B2	B2 D3	wrong-note	y	beat 3 is natural A2, B2 (as markpearse)
+Sinfonia	59	R	0.25	Eb5	F5	wrong-note	y	also at 2.25 (as markpearse)
+Sinfonia	59	R	2.25	Eb5	F5	wrong-note	y
+Sinfonia	59	L	0	C4	-	missing	y	the left hand is in the treble clef here; C4 on its ledger line (as markpearse)
+Sinfonia	59	L	1.25	G4 A4 Bb4 A4 G4	C#4 Eb4 F4 Eb4 D4	wrong-note	y	positions 1.25 1.5 1.75 2 2.5, the A with a natural (as markpearse); verits99 seems to read this treble-clef passage wrongly
+Sinfonia	60	R	1.75	Gb5	F#5	agrees	y	same key (the print spells Gb5 and Db5 where verits99 has F#5 and C#5)
+Sinfonia	62	L	1	C4	C4 (tied)	no-tie	y	no tie in the print: C4 is struck again on beat 2 (verits99 ties it)
+Sinfonia	75	L	2	Db3	C#3	agrees	y	same key (flat D); also at 2.75 (markpearse D3 wrong)
+Sinfonia	84	R	1.25	G5 F5 Eb5	F5 Eb5 D5	wrong-note	y	positions 1.25 1.5 1.75 (as markpearse)
+Allemande	4	L	3.5	B3	B3	agrees	y	natural B3 above the staff (markpearse C4 wrong)
+Allemande	5	L	3	F2	Eb2	wrong-note	y	in the space below the staff, no ledger line (as markpearse)
+Allemande	6	R	1.5	C5 (tied)	C5	tie	y	the dotted quarter C5 is tied to the sixteenth C5: one sound (markpearse ties it)
+Allemande	7	L	0	C4	C4 (tied)	no-tie	y	D4 comes between bar 6's C4 and bar 7's C4: no tie, strike it
+Allemande	10	R	0	Bb4	-	missing	y	a lower-voice quarter Bb4 under F5 (as markpearse)
+Allemande	10	R	2	C5	-	missing	y	a lower-voice quarter C5 under G5 (as markpearse)
+Allemande	16	L	2	G2	-	missing	y	the cadence's bass G2 on beat 3 (as markpearse)
+Allemande	16	R	3.25	Ab5 G5 F5	Ab5 G5 F5	layout	y	the print puts these after the double bar (the second half's upbeat); verits99 writes them inside bar 16: they must sound only before bar 17
+Courante	2	L	0	C3	C3 (tied)	no-tie	n	no tie seen between bar 1's C3 and bar 2's C3 (markpearse strikes it)
+Courante	5	R	0	C6 Bb5 Ab5 G5	Bb5 Ab5 G5 F5	wrong-note	y	beat 1's sixteenths start on C6 (ledger line), as markpearse
+Courante	7	L	5	A3	A3	agrees	y	natural earlier in the bar holds (markpearse Ab3 wrong)
+Courante	8	L	0	Bb3	Bb3 Bb3	layout	y	verits99 has Bb3 twice (two voices); the print one note, tied to the sixteenth Bb3 on beat 2
+Courante	9	L	4	D3 (tied)	D3	tie	n	an arc joins the bass D3 of beat 1 to the D3 of beat 5 (one sound, as markpearse); verits99 strikes it again
+Courante	11	L	1	Eb3 D3	-	missing	y	two bass eighths Eb3 D3 on beat 2 (as markpearse)
+Courante	12	R	5.5	C5	C5	layout	y	the second half's upbeat, printed after the double bar
+Courante	14	L	1.75	Eb4	Eb4	agrees	y	G4 F4 Eb4 D4 descending (markpearse F4 wrong)
+Courante	24	L	3	G2 (tied)	G2	tie	y	the G2 of the last chord is tied from beat 2's G2 (markpearse ties it)
+Sarabande	3	R	0	A4	Bb4 + A4	wrong-note	y	one notehead, natural A4, shared by both voices; verits99's upper voice has Bb4
+Sarabande	9	L	2	Eb3 (tied)	Eb3 (tied)	agrees	y	tied from the eighth; also bars 10-12 (markpearse lacks the ties)
+Sarabande	19	L	2.5	B2	Bb2	wrong-note	y	the natural on beat 1's B2 holds (as markpearse)
+Rondeaux	81	R	1	G4	-	missing	y	a lower-voice eighth G4 after two eighth rests (as markpearse)
+Rondeaux	86	R	0	A4	-	missing	y	the first eighth is a chord natural A4 + C5 (as markpearse)
+Capriccio	6	R	1.75	G5	E5	wrong-note	y	A5 G5 F#5 G5 (as markpearse)
+Capriccio	18	R	1.75	Bb4	B4	wrong-note	y	a flat sign (as markpearse)
+Capriccio	46	R	0	B3	Bb3	wrong-note	y	natural sign, below the ledger line (as markpearse)
+Capriccio	65	R	0	D5	D5	agrees	y	two noteheads F5 and D5 (markpearse lacks D5)

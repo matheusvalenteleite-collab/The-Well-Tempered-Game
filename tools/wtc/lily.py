@@ -32,7 +32,8 @@ What is read
 ------------
 Pitches in Dutch (the default), Italian (do re mi, -d sharp, -b flat), English, German and
 Spanish names, chosen by \\include "italiano.ly" and the like or by \\language. Absolute
-octaves, \\relative (with or without a starting pitch), \\fixed, \\absolute, \\transpose and
+octaves, \\relative (with or without a starting pitch; without one, from f, or from middle C in a file
+whose \\version is older than 2.17.15, as LilyPond then read it), \\fixed, \\absolute, \\transpose and
 \\modalTranspose. They are resolved as LilyPond resolves them, when the expression is read:
 \\relative takes each note to the octave nearest the previous one by letter (a fourth or less),
 ' and , moving it from there; a chord's notes are taken one from the next, and its first note is
@@ -498,6 +499,9 @@ ARTICULATIONS = set("""staccato staccatissimo tenuto accent marcato portato ferm
 verylongfermata""".split())
 _ART_SHORT = {".": "staccato", "!": "staccatissimo", "-": "tenuto", ">": "accent", "^": "marcato", "_": "portato"}
 
+# D1154: read an ornament drawn as a \\musicglyph in a markup (set by lily_json.py's --markup-ornaments; off, as every other file was read).
+MARKUP_ORNAMENTS = False
+
 _NOOP_PREFIX = {"once", "temporary", "parenthesize", "single", "footnote_"}
 _SKIP_BLOCK = {"header", "paper", "layout", "midi", "with"}
 _SKIP_MODE = {"lyricmode", "addlyrics", "chordmode", "chords", "figuremode", "figures", "drummode",
@@ -516,6 +520,14 @@ class Parser:
         self.last_dur = F(1, 4)
         self.scores: list = []
         self.warnings: list[str] = []
+        self.version: tuple[int, ...] | None = None  # the file's \\version, once read
+
+    def set_version(self, text: str) -> None:
+        """Note the file's \\version: a bare \\relative means \\relative c' before 2.17.15."""
+        try:
+            self.version = tuple(int(x) for x in re.findall(r"\d+", text)[:3])
+        except ValueError:
+            pass
 
     # token helpers --------------------------------------------------------------------------
     def peek(self, k: int = 0) -> Tok | None:
@@ -552,6 +564,24 @@ class Parser:
                 depth += 1
             elif t.kind == "sym" and t.value == "}":
                 depth -= 1
+
+    def markup_sign(self, ev: Event) -> None:
+        """D1154: an ornament or fermata drawn as ^\\markup{\\musicglyph #"scripts.mordent"} (Gréco's BWV 614, for one) read as the sign it draws
+        (only when MARKUP_ORNAMENTS: the flag --markup-ornaments of lily_json.py, a Spec's `markupOrnaments`); the next tokens are {, \\musicglyph, #"scripts.X", }."""
+        j = self.i
+        if j >= len(self.toks) or not (self.toks[j].kind == "sym" and self.toks[j].value == "{"):
+            return
+        k = j + 1
+        while k < len(self.toks) and k < j + 8 and not (self.toks[k].kind == "sym" and self.toks[k].value == "}"):
+            t, u = self.toks[k], self.toks[k + 1] if k + 1 < len(self.toks) else None
+            if t.kind == "cmd" and t.value == "musicglyph" and u is not None and u.kind in ("scheme", "str"):
+                name = u.value.strip('#"').removeprefix("scripts.")
+                if name in ORNAMENTS:
+                    ev.orn.append(name)
+                elif name in ("ufermata", "dfermata", "fermata"):
+                    ev.art.append("fermata")
+                return
+            k += 1
 
     def skip_markup(self) -> None:
         """Skip what follows \\markup: commands and their Scheme arguments, then a {...} or a word."""
@@ -612,6 +642,8 @@ class Parser:
                 v = self.expect("str")
                 if t.value == "language":
                     self.set_language(v.value)
+                else:
+                    self.set_version(v.value)
             elif t.kind == "cmd" and t.value in ("book", "bookpart"):
                 self.i += 1
                 self.expect("sym", "{")  # read its contents as top-level material
@@ -786,6 +818,8 @@ class Parser:
                     continue
                 if u.kind == "cmd" and u.value in ("markup", "markuplist"):
                     self.i += 1
+                    if MARKUP_ORNAMENTS and ev is not None:
+                        self.markup_sign(ev)  # D1154
                     self.skip_markup()
                 elif u.kind == "cmd" and u.value == "tweak":
                     self.i += 1
@@ -941,6 +975,10 @@ class Parser:
             return copy.deepcopy(self.vars[c])
         if c == "relative":
             ref = Pitch(3, 0, 0)  # f: the first note is as written, in absolute octaves
+            if self.version is not None and self.version < (2, 17, 15):
+                # Before LilyPond 2.17.15 a bare \relative started from middle C (convert-ly's
+                # rule for 2.17.15 writes it out as \relative c'); Mutopia's older files rely on it.
+                ref = Pitch(0, 0, 1)
             if self.is_pitch(self.peek()):
                 ref = self.parse_pitch()
             body = self.parse_music()
@@ -1055,6 +1093,8 @@ class Parser:
             v = self.expect("str")
             if c == "language":
                 self.set_language(v.value)
+            elif c == "version":
+                self.set_version(v.value)
             return None
         if c == "tempo":
             if self.at("str"):

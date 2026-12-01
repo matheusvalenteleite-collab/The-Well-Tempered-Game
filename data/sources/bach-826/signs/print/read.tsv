@@ -1,0 +1,54 @@
+# Partita 2 (BWV 826), signs read by eye from the Bach-Gesellschaft print, Band 3 (1853), pp. 56-69 (archive.org PDF pages 72-85).
+# movement	bar	staff	pos	pitch	sign	sure	note
+# --- Sinfonia (p. 56-60). Tempo words in the print: "Grave. Adagio." bar 1; "Andante." bar 8 (after a double bar); 3/4 from bar 30 (double bar), no word.
+Sinfonia	5	L	1	Bb2	tr	y	tr under the left hand's chord F3 C3 Bb2 on beat 2 (verits99 writes it out)
+Sinfonia	23	R	1.5	F#5	prall	y
+Sinfonia	28	R	0	Bb5	fermata	y	fermata over the right hand's first note and the left hand's chord: the end of the Andante (the run after it free)
+Sinfonia	28	L	0	chord	fermata	y
+Sinfonia	29	R	0.5	?	prall	y	the short wavy line is certain; its note (a dotted note after natural-E5 sharp-F5) reads as F#5 or G5, not settled from the scan (Mutopia: F#5 at this place; verits99 writes a trill out from G5)
+Sinfonia	29	R	2	Bb4	stroke	n	a small vertical stroke above the tied note on beat 3 (staccato wedge or a scan speck)
+Sinfonia	77	R	2	E5	prall	y	the print has a natural on the main note (E natural 5, a dotted eighth, then D5 E5 into bar 78's F5); verits99 writes the trill out with E flat (F5 Eb5 ...): a verits99 accidental to correct
+Sinfonia	90	R	2	B4	prall	y	on the dotted eighth B natural 4 before the last C5 (verits99 writes it out from C5)
+Sinfonia	91	R	0	chord	fermata	y	final chord, fermata over both staves
+Sinfonia	91	L	0	chord	fermata	y
+# --- Allemande (p. 60-61). No tempo word.
+Allemande	2	R	2	B4	prall	y	dotted eighth B natural 4 (verits99 writes it out)
+Allemande	9	R	0.5	C5	prall	y
+Allemande	9	R	2.5	D5	prall	y
+Allemande	10	R	0.5	E5	prall	y	the print has a natural on the E
+Allemande	10	R	2.5	F#5	none	y	the print has a plain eighth F#5 here; verits99 writes a trill out (G5 F#5 G5 F#5): not in the print
+Allemande	31	R	0	F#5	prall	y	dotted quarter F#5; the wavy line looks three-humped (a longer trill), read as Bach's wavy-line trill
+Allemande	32	R	0.5	chord	arpeggio	y	a wavy arpeggio line before the right hand's chord on the second eighth
+Allemande	32	R	2	chord	fermata	y	fermatas over and under the final double bar, after the last chord (the end after the repeat)
+# --- Courante (p. 62-63), 3/2. No tempo word. The small flags seen over single notes are eighth-note flags of a second voice, not signs.
+Courante	4	R	0	B4	prall	y	dotted B natural 4 (verits99 writes it out from C5)
+Courante	6	R	0	F5	prall	y	over the upper note of the chord F5/C5 (verits99 writes it out)
+Courante	6	L	4	?	prall	n	over the left hand's note on beat 5 (verits99 writes a C4/Bb3 trill there); the note not read with confidence
+Courante	7	R	0	chord	arpeggio	y	a wavy arpeggio line before the chord
+Courante	10	R	0	F#5	prall	y	dotted F#5
+Courante	11	R	4	A4	prall	y	a three-humped wavy line over the dotted half (A4 over F#4); verits99 writes a Bb4/A4 trill out
+Courante	13	R	4	?	mordent	n	wavy line with a stroke over the inner voice's note on beat 5 (G4 or F4; verits99 writes G4 F4 G4 out)
+Courante	14	L	0	C4	mordent	n	sign over the left hand's first note: read as a mordent (stroke), possibly a plain short trill; verits99 writes a C4/B3 trill out
+Courante	14	L	4	G3	mordent	y	dotted G3 (verits99 writes G3 F3 G3 out)
+Courante	16	R	2	Eb5	mordent	y	dotted Eb5 (verits99 writes Eb5 D5 Eb5 out)
+Courante	16	R	4	Ab4	none	n	verits99 writes an Ab4/G4 trill out here; no sign seen in the print (not read with full confidence)
+Courante	19	R	3	D5	prall	y	dotted D5 (verits99 writes an Eb5/D5 trill out)
+Courante	22	R	0	B4	prall	y	three-humped wavy line over the dotted B natural 4 (verits99 writes C5/B4 out)
+Courante	23	R	4	D5	prall	y	three-humped wavy line over the dotted D5 (verits99 writes Eb5/D5 out)
+Courante	24	R	3	chord	fermata	y	fermatas over and under the final double bar
+# Added in the second run (1 December 2026, D1151 scope): Courante bar 2, Allemande bar 26 (verits99 writes an ornament the print lacks).
+Allemande	26	R	3.5	D5	none	y	the print has a plain eighth D5 (after the eighth G4); verits99 writes D5 C5 D5 (a mordent) out: not in the print
+Courante	2	L	4	Ab4	none	y	the inner voice's dotted quarter Ab4 (printed on the upper staff) has no sign; verits99 writes Ab4 G4 Ab4 (a mordent) out
+# --- Sarabande (p. 63), 3/4. No tempo word.
+Sarabande	4	R	1	B4	prall	y	quarter B natural 4 (verits99 writes a C5/B4 trill out)
+Sarabande	24	R	1	chord	fermata	y	fermatas over and under the final double bar, after the last chord
+# --- Rondeau (p. 64-65; BG's heading is "Rondeau."), 3/8. No tempo word. Only bar 1 of the five refrain entries (1, 9, 33, 41, 73) has the sign.
+Rondeaux	1	R	1	D5	prall	y	eighth D5 (verits99 writes it out)
+Rondeaux	33	R	1	D5	none	y	the refrain's D5 is plain here; verits99 writes Eb5 D5 C5 D5 out: not in the print
+Rondeaux	83	R	0	Eb5	none	y	verits99 has a small note Eb5 before the D5/C5 chord; the print has none here (its small note is in bar 85)
+Rondeaux	85	R	0	D5	small-note	y	a small note D5 (three flags) before the C5/Bb4 chord: the print's appoggiatura; verits99 lacks it
+Rondeaux	88	R	0	F#4	none	y	plain dotted eighth F#4 in the print; verits99 writes a trill out (G4 F#4 E4 F#4 G4 F#4): not in the print
+Rondeaux	112	L	0	chord	fermata	y	fermatas over and under the final double bar
+# --- Capriccio (p. 66-69), 2/4. No tempo word.
+Capriccio	47	L	1	Ab2	mordent	y	quarter Ab2; the stroke continues the stem's line above the staff, read as a mordent (verits99 writes Ab2 G2 Ab2 out; markpearse also a mordent)
+Capriccio	96	R	0	chord	fermata	y	fermatas over and under the final double bar

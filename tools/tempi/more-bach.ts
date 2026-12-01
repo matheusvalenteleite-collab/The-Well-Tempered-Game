@@ -110,6 +110,9 @@ const REFERENCE: Record<string, number> = {
   "bwv676": 84 /* ♩. = 56 */,
   "bwv677": 76,
   "bwv609": 60, "bwv610": 40, "bwv611": 60, "bwv612": 100,
+  // D1154: the Orgelbüchlein, Advent, New Year and Candlemas (editorial, quarter notes a minute, the research's durations over the bars played: docs/research/ORGELBUECHLEIN.md §3).
+  // 599 and 614 sit at the game's floor of 40 (614's estimate, 2:00 for 13 bars, would be ♩ 24: the floor holds); 600 𝅗𝅥 = 50, 615 𝅗𝅥 = 75, 617 𝅗𝅥. = 37 (the note-rate cap lowers the busy ones).
+  "bwv599": 40, "bwv600": 100, "bwv601": 60, "bwv602": 50, "bwv613": 70, "bwv614": 40, "bwv615": 150, "bwv616": 60, "bwv617": 110,
   // D1120: the Schübler Chorales (editorial, quarter notes a minute; the print has no tempo words): Wachet auf ♩ = 66 (organists commonly take it about 60-72).
   "bwv645": 66,
   // D1122: Ach bleib bei uns ♩ = 66; Kommst du nun, Jesu (9/8) ♩. = 56 (the file's own MIDI ♩. = 60; organists about 50-60).

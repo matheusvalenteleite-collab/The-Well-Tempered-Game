@@ -1,0 +1,40 @@
+# Source: Bach, English Suite No. 5 in E minor, BWV 810 (sources pass, D1148)
+
+Fetched 30 November 2026 from PDMX, "PDMX: A Large-Scale Public Domain MusicXML Dataset for Symbolic Music Processing" (Zenodo, 2025-06-01, DOI 10.5281/zenodo.15571083; the dataset CC BY 4.0), by `tools/suites/pdmx_fetch.py`. Cut into movements, halves and bars by `tools/suites/sources_pass.py`; the result is `manifest.json` next to this file (a manifest, **not game data**: nothing here is loaded by the game).
+
+## Files kept
+
+| file | role | licence | what it is |
+|---|---|---|---|
+| `pdmx/778371.mxl` | notes (D1148 (1)) | cc-zero (PDMX record; license_conflict=False) | BWV 810: English Suite V (A = 415 Hz) by verits99 (user 13172), updated 2019-12-03 |
+
+MuseScore's own pages answered 403 to this machine, so the licence was **not re-read live**; the record is the dataset's (`license`, `license_conflict`). verits99's file: score page https://musescore.com/user/13172/scores/778371.
+
+The same user's twin "BWV 810: English Suite V (A = 415 Hz) - Harpsichord sound" (score 1184916) was compared with the main file: 715 of 715 measures hold identical notes (715 measures in the twin); it is not kept.
+
+## The file's measures and the print's bars
+
+(Halves found by comparing the file's measures with each other, as for BWV 816 (D1085); **not read from the print by eye**. A half is listed by its bars once through; bar 0 is an upbeat. The same lists, with the file's measure numbers (from 0), are in `manifest.json`.)
+
+| movement | the file's measures (from 0) | written | once through (print bars) | halves, first time through | metre in file | layers (staff:voice, share of notes) |
+|---|---|---|---|---|---|---|
+| Prelude | 0-155 | 156 | 156 | none written out | 6/8 | 1:1 43%, 1:2 18%, 2:5 39% |
+| Allemande | 156-204 | 49 | 24 + upbeat | 12 (bars 0-12) + 12 (bars 13-24) | 4/4 | 1:1 58%, 2:5 42% |
+| Courante | 205-262 | 58 | 28 + upbeat | 12 (bars 0-12) + 16 (bars 13-28) | 3/2 | 1:1 68%, 2:5 32% |
+| Sarabande | 263-310 | 48 | 24 | 8 (bars 1-8) + 16 (bars 9-24) | 3/4 | 1:1 45%, 1:2 26%, 2:5 29% |
+| Passepied I | 311-391 | 81 | 80 + upbeat | none written out [not found (the file may write each half once, or vary its repeats)] | 3/8, 2/8 | 1:1 56%, 2:5 44% |
+| Passepied II | 392-440 | 49 | 25 | 8 (bars 1-8) + 16 (bars 9-24) | 1/8, 3/8, 2/8 | 1:1 45%, 1:2 29%, 2:5 26% |
+| Passepied I da capo | 441-522 | 82 | 81 | none written out | 1/8, 3/8 | 1:1 56%, 2:5 44% |
+| Gigue | 523-714 | 192 | 96 | 48 (bars 1-48) + 48 (bars 49-96) | 3/8 | 1:1 38%, 1:2 22%, 2:5 40% |
+
+**Da capo written out in the file:** Passepied I da capo is a copy of Passepied I (100.0% of its notes agree in bar, place and pitch).
+
+## Second sources and signs
+
+No second source was found for the notes of this suite (Mutopia has none of its movements; no sign-bearing MuseScore file turned up). The notes rest on verits99's file alone, and the print must supply every ornament sign.
+
+## Not verified
+
+- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- The licence on MuseScore's own page (403 from this machine).
+- Which version of the text the typesetter followed; the movement words are the typesetter's.

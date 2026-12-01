@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """Ornament signs from a Mutopia LilyPond source, lined up with a MuseScore (MusicXML) note list.
 
-Research prototype, run on French Suite 5 (BWV 816) only. Not part of the game build.
+Research prototype. Not part of the game build.
 
-    python3 -I tools/suites/mutopia_ornaments.py --work DIR [--musicxml FILE.mxl] [--out DIR]
+    python3 -I tools/suites/mutopia_ornaments.py --work DIR [--musicxml FILE.mxl] [--out DIR]            # French Suite 5 (BWV 816), as in D1085
+    python3 -I tools/suites/mutopia_ornaments.py --suite BWV --work DIR --raw RAWDIR                     # any other suite (generalised, D1148)
+
+With --suite (anything but 816) this runs the generalised pass in sources_pass.py (suite_config.py names each suite's Mutopia pieces and
+movement files; align.py lines each file up with verits99's notes by dynamic programming, so a file that prints its repeats once and one that
+writes them out both fit) and writes, under data/sources/bach-<BWV>/, the derived sign lists: signs/ for public-domain pieces, check/ for
+CC BY-SA ones (a private check, never shipped, D1148 (4)). RAWDIR is the scratch folder made by pdmx_fetch.py. The 816 path below is the original
+single-suite script, kept unchanged so D1085's lists can be reproduced.
 
 1. Downloads Mutopia's zipped .ly files (piece id 99) into DIR (a scratch folder, NOT the repo), records the
    file hashes and the licence the piece page states.
@@ -199,7 +206,18 @@ def main() -> None:
     ap.add_argument("--work", required=True, help="scratch folder for the downloaded files (outside the repo)")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent.parent / "data" / "sources" / "bach-suites-ornaments"))
     ap.add_argument("--musicxml", help="the MuseScore whole-suite .mxl for French Suite 5 (score 764746)")
+    ap.add_argument("--suite", type=int, default=816, help="BWV number; anything but 816 uses the generalised pass in sources_pass.py")
+    ap.add_argument("--raw", help="PDMX scratch folder (pdmx_fetch.py), needed with --suite")
     a = ap.parse_args()
+    if a.suite != 816:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import sources_pass
+        if not a.raw:
+            raise SystemExit("--raw RAWDIR is needed with --suite")
+        a.suites = str(a.suite)
+        man = sources_pass.process(a.suite, sources_pass.C.SUITES[a.suite], a)
+        print(f"BWV {a.suite}: wrote data/sources/bach-{a.suite}/ ({len(man['movements'])} movements)")
+        return
     work, out = Path(a.work), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     meta = fetch(work)

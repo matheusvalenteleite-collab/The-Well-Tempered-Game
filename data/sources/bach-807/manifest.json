@@ -1,0 +1,856 @@
+{
+ "suite": "English Suite No. 2 in A minor",
+ "bwv": 807,
+ "generated": "2026-11-30",
+ "generator": "tools/suites/sources_pass.py",
+ "notes_source": {
+  "kind": "verits99",
+  "id": "770546"
+ },
+ "files": [
+  {
+   "file": "pdmx/770546.mxl",
+   "sha256": "ed015f35bbd20b2b",
+   "metadata": "pdmx/770546.metadata.json",
+   "role": "notes (D1148 (1))",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "id": 770546,
+   "title": "BWV 807: English Suite II (A = 415 Hz)",
+   "user": "verits99",
+   "user_id": 13172,
+   "url": "https://musescore.com/user/13172/scores/770546",
+   "updated": "2019-12-03",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "mutopia/bach-english-suite-2-bourree-1.ly",
+   "role": "signs",
+   "licence": "Public Domain",
+   "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=82",
+   "source_named_by_mutopia": "Bach-Gesellschaft",
+   "last_updated_on_mutopia": "2008/Jun/17",
+   "mutopia_id": "Mutopia-2008/06/17-82",
+   "download_sha256": "b497d611cc1aa538"
+  },
+  {
+   "file": "mutopia/bach-english-suite-2-bourree-2.ly",
+   "role": "signs",
+   "licence": "Public Domain",
+   "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=83",
+   "source_named_by_mutopia": "Bach-Gesellschaft",
+   "last_updated_on_mutopia": "2008/Jun/17",
+   "mutopia_id": "Mutopia-2008/06/17-83",
+   "download_sha256": "17a1479dde17afb0"
+  },
+  {
+   "file": "mutopia/bach-english-suite-2-prelude.ly",
+   "role": "signs",
+   "licence": "Public Domain",
+   "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=84",
+   "source_named_by_mutopia": "Bach-Gesellschaft",
+   "last_updated_on_mutopia": "2008/Jun/17",
+   "mutopia_id": "Mutopia-2008/06/17-84",
+   "download_sha256": "2312455f176d82c2"
+  },
+  {
+   "file": "pdmx-signs/5671038.mxl",
+   "sha256": "e8fc5438972b73bf",
+   "metadata": "pdmx-signs/5671038.metadata.json",
+   "role": "signs (Prelude)",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "ornament_tags_in_file": {
+    "trill-mark": 1,
+    "mordent": 2,
+    "inverted-mordent": 1
+   },
+   "id": 5671038,
+   "title": "J.S. Bach: English Suite No.2 In A Minor, BWV 807 - 1. Prelude",
+   "user": "McDonaldTrump",
+   "user_id": 29342556,
+   "url": "https://musescore.com/user/29342556/scores/5671038",
+   "updated": "2022-04-26",
+   "musescore_is_public_domain_flag": true
+  }
+ ],
+ "da_capo_in_print_not_written_out_in_file": [],
+ "harpsichord_sound_twin": {
+  "id": "1184651",
+  "title": "BWV 807: English Suite II (A = 415 Hz) - Harpsichord sound",
+  "measures": 761,
+  "measures_in_main": 761,
+  "bars_with_identical_notes": 761
+ },
+ "da_capo_note": "print directs per the standard lists (not verified against the print); 'written_da_capo_of' marks a copy the file writes out",
+ "variants": [],
+ "movements": [
+  {
+   "name": "Prelude",
+   "file_measures": [
+    0,
+    164
+   ],
+   "file_measure_count": 164,
+   "metres_in_file": [
+    {
+     "file_measure": 0,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 164,
+   "halves": [],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      0,
+      164
+     ],
+     "print_bars": [
+      1,
+      164
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 1591,
+    "2:5": 1045
+   },
+   "notes_counted": 3095,
+   "fit": {
+    "chords_pct": 7,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.35,
+    "fit_guess": "A"
+   },
+   "halves_found": false,
+   "expects_halves": false,
+   "bars_not_in_a_written_out_repeat": 164,
+   "structure_search": "strict",
+   "halves_status": "free movement (no halves expected)",
+   "tail_repeats_opening": {
+    "tail_from_file_measure": 109,
+    "opening_at_file_measure": 0,
+    "bars": 55,
+    "share_of_bars_alike": 0.95
+   },
+   "tempo_candidates": [],
+   "sources": {
+    "McDonaldTrump-5671038": {
+     "source": "McDonaldTrump-5671038",
+     "role": "signs (MuseScore file; D1148 (2))",
+     "licence": "cc-zero",
+     "bars_in_source": 164,
+     "movement_measures_in_verits99": 164,
+     "bars_unmatched": 0,
+     "notes_in_source": 3069,
+     "notes_agreeing": 3060,
+     "agree_pct": 99.7,
+     "agree_pitchclass_pct": 99.7,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      19,
+      32,
+      87,
+      90,
+      141,
+      156
+     ],
+     "bars_differing_in_a_sign_bar": [
+      59,
+      94,
+      108,
+      109
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 4,
+     "small_notes_once_through": 8,
+     "signs_by_kind": {
+      "trill": 1,
+      "mordent": 2,
+      "prall": 1
+     },
+     "signs_by_status": {
+      "small-note-in-x": 8,
+      "plain-note-in-x": 3,
+      "written-out-in-x": 1
+     },
+     "signs_raw_rows": 12,
+     "uploader": "McDonaldTrump",
+     "score_id": "5671038",
+     "ornament_tags_in_file": {
+      "trill-mark": 1,
+      "mordent": 2,
+      "inverted-mordent": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "Allemande",
+   "file_measures": [
+    164,
+    213
+   ],
+   "file_measure_count": 49,
+   "metres_in_file": [
+    {
+     "file_measure": 164,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      0,
+      12
+     ],
+     "file_first_pass": [
+      164,
+      177
+     ],
+     "file_second_pass": [
+      177,
+      189
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      12
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 12,
+     "print_bars": [
+      13,
+      24
+     ],
+     "file_first_pass": [
+      189,
+      201
+     ],
+     "file_second_pass": [
+      201,
+      213
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      24
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 602,
+    "1:2": 138,
+    "2:5": 514
+   },
+   "notes_counted": 1374,
+   "fit": {
+    "chords_pct": 11,
+    "busiest_hand": 4.25,
+    "bass_per_beat": 2.64,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": []
+  },
+  {
+   "name": "Courante",
+   "file_measures": [
+    213,
+    263
+   ],
+   "file_measure_count": 50,
+   "metres_in_file": [
+    {
+     "file_measure": 213,
+     "metre": "3/2"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      0,
+      12
+     ],
+     "file_first_pass": [
+      213,
+      226
+     ],
+     "file_second_pass": [
+      226,
+      238
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      12
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 12,
+     "print_bars": [
+      13,
+      24
+     ],
+     "file_first_pass": [
+      238,
+      250
+     ],
+     "file_second_pass": [
+      250,
+      262
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      24
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    262
+   ],
+   "layers": {
+    "1:1": 698,
+    "2:5": 434
+   },
+   "notes_counted": 1184,
+   "fit": {
+    "chords_pct": 2,
+    "busiest_hand": 4.25,
+    "bass_per_beat": 1.46,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": []
+  },
+  {
+   "name": "Sarabande",
+   "file_measures": [
+    263,
+    319
+   ],
+   "file_measure_count": 56,
+   "metres_in_file": [
+    {
+     "file_measure": 263,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 56,
+   "halves": [],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      263,
+      319
+     ],
+     "print_bars": [
+      1,
+      56
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 385,
+    "1:2": 125,
+    "2:5": 160,
+    "2:6": 73
+   },
+   "notes_counted": 808,
+   "fit": {
+    "chords_pct": 23,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 1.15,
+    "fit_guess": "B"
+   },
+   "halves_found": false,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 56,
+   "structure_search": "strict",
+   "halves_status": "not found (the file may write each half once, or vary its repeats)",
+   "tempo_candidates": []
+  },
+  {
+   "name": "Bourree I",
+   "file_measures": [
+    319,
+    432
+   ],
+   "file_measure_count": 113,
+   "metres_in_file": [
+    {
+     "file_measure": 319,
+     "metre": "4/4"
+    },
+    {
+     "file_measure": 431,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 56,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 24,
+     "print_bars": [
+      0,
+      24
+     ],
+     "file_first_pass": [
+      319,
+      344
+     ],
+     "file_second_pass": [
+      344,
+      368
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      24
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 32,
+     "print_bars": [
+      25,
+      56
+     ],
+     "file_first_pass": [
+      368,
+      400
+     ],
+     "file_second_pass": [
+      400,
+      432
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      56
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 918,
+    "2:5": 649
+   },
+   "notes_counted": 1569,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 3.25,
+    "bass_per_beat": 1.43,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-82": {
+     "source": "mutopia-82",
+     "role": "signs",
+     "licence": "Public Domain",
+     "bars_in_source": 113,
+     "movement_measures_in_verits99": 113,
+     "bars_unmatched": 2,
+     "notes_in_source": 1411,
+     "notes_agreeing": 1373,
+     "agree_pct": 97.3,
+     "agree_pitchclass_pct": 97.3,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      23,
+      27,
+      45,
+      46,
+      55
+     ],
+     "bars_differing_in_a_sign_bar": [
+      1,
+      3,
+      15,
+      25
+     ],
+     "bars_not_matched_after_print_bar": [
+      38
+     ],
+     "signs_once_through": 8,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 6,
+      "turn": 2
+     },
+     "signs_by_status": {
+      "written-out-in-x": 4,
+      "bar-not-matched": 4
+     },
+     "signs_raw_rows": 12,
+     "mutopia_bars_in_file": 113,
+     "tempo_words_in_ly": [],
+     "ly_file": "bach-english-suite-2-bourree-1.ly",
+     "ly_warnings": [
+      "line 35: \\repeat volta 2 with 2 alternatives, unfolded",
+      "line 106: \\repeat volta 2 with 2 alternatives, unfolded"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Bourree II",
+   "file_measures": [
+    432,
+    481
+   ],
+   "file_measure_count": 49,
+   "metres_in_file": [
+    {
+     "file_measure": 432,
+     "metre": "1/4"
+    },
+    {
+     "file_measure": 433,
+     "metre": "4/4"
+    },
+    {
+     "file_measure": 480,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 25,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      432,
+      440
+     ],
+     "file_second_pass": [
+      440,
+      448
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      1
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      9,
+      24
+     ],
+     "file_first_pass": [
+      448,
+      464
+     ],
+     "file_second_pass": [
+      464,
+      480
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      9
+     ]
+    }
+   ],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      480,
+      481
+     ],
+     "print_bars": [
+      25,
+      25
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 286,
+    "1:2": 55,
+    "2:5": 171,
+    "2:6": 113
+   },
+   "notes_counted": 634,
+   "fit": {
+    "chords_pct": 25,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 1.1,
+    "fit_guess": "B"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 1,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-83": {
+     "source": "mutopia-83",
+     "role": "signs",
+     "licence": "Public Domain",
+     "bars_in_source": 49,
+     "movement_measures_in_verits99": 49,
+     "bars_unmatched": 0,
+     "notes_in_source": 600,
+     "notes_agreeing": 592,
+     "agree_pct": 98.7,
+     "agree_pitchclass_pct": 98.7,
+     "bars_matching_but_an_octave_off": 0,
+     "bars_differing_not_explained_by_a_sign": [
+      5,
+      13,
+      16,
+      24
+     ],
+     "bars_differing_in_a_sign_bar": [],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 0,
+     "small_notes_once_through": 1,
+     "signs_by_kind": {},
+     "signs_by_status": {
+      "small-note-in-x": 1
+     },
+     "signs_raw_rows": 2,
+     "mutopia_bars_in_file": 49,
+     "tempo_words_in_ly": [],
+     "ly_file": "bach-english-suite-2-bourree-2.ly",
+     "ly_warnings": [
+      "\\partial at 8 ignored",
+      "\\partial at 8 ignored"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Bourree I da capo",
+   "file_measures": [
+    481,
+    538
+   ],
+   "file_measure_count": 57,
+   "metres_in_file": [
+    {
+     "file_measure": 481,
+     "metre": "1/4"
+    },
+    {
+     "file_measure": 482,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 57,
+   "halves": [],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      481,
+      538
+     ],
+     "print_bars": [
+      1,
+      57
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 459,
+    "2:5": 323
+   },
+   "notes_counted": 783,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 3.0,
+    "bass_per_beat": 1.43,
+    "fit_guess": "A"
+   },
+   "halves_found": false,
+   "expects_halves": false,
+   "bars_not_in_a_written_out_repeat": 57,
+   "structure_search": "strict",
+   "halves_status": "free movement (no halves expected)",
+   "tempo_candidates": [],
+   "written_da_capo_of": {
+    "movement": "Bourree I",
+    "notes_agreeing_pct": 100.0,
+    "bars_matched": 57,
+    "bars_in_da_capo": 57
+   }
+  },
+  {
+   "name": "Gigue",
+   "file_measures": [
+    538,
+    761
+   ],
+   "file_measure_count": 223,
+   "metres_in_file": [
+    {
+     "file_measure": 538,
+     "metre": "6/8"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 148,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 34,
+     "print_bars": [
+      0,
+      34
+     ],
+     "file_first_pass": [
+      538,
+      573
+     ],
+     "file_second_pass": [
+      573,
+      607
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      34
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 40,
+     "print_bars": [
+      35,
+      74
+     ],
+     "file_first_pass": [
+      607,
+      647
+     ],
+     "file_second_pass": [
+      647,
+      687
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      35,
+      74
+     ]
+    }
+   ],
+   "unrepeated_stretches": [
+    {
+     "file_range": [
+      687,
+      761
+     ],
+     "print_bars": [
+      75,
+      148
+     ]
+    }
+   ],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 1296,
+    "2:5": 1062
+   },
+   "notes_counted": 2412,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 2.75,
+    "bass_per_beat": 1.54,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 74,
+   "structure_search": "strict",
+   "halves_status": "partly found: 74 bars sit in no written-out repeat",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-84": {
+     "source": "mutopia-84",
+     "role": "signs",
+     "licence": "Public Domain",
+     "bars_in_source": 150,
+     "movement_measures_in_verits99": 223,
+     "bars_unmatched": 0,
+     "notes_in_source": 1517,
+     "notes_agreeing": 1472,
+     "agree_pct": 97.0,
+     "agree_pitchclass_pct": 97.7,
+     "bars_matching_but_an_octave_off": 3,
+     "bars_differing_not_explained_by_a_sign": [
+      13,
+      24,
+      36,
+      41,
+      60,
+      63
+     ],
+     "bars_differing_in_a_sign_bar": [
+      7,
+      9,
+      11,
+      33,
+      52,
+      54,
+      56
+     ],
+     "bars_not_matched_after_print_bar": [],
+     "signs_once_through": 13,
+     "small_notes_once_through": 0,
+     "signs_by_kind": {
+      "prall": 13
+     },
+     "signs_by_status": {
+      "written-out-in-x": 13
+     },
+     "signs_raw_rows": 26,
+     "mutopia_bars_in_file": 150,
+     "tempo_words_in_ly": [],
+     "ly_file": "bach-english-suite-2-prelude.ly",
+     "ly_warnings": [
+      "line 35: \\repeat volta 2 with 2 alternatives, unfolded",
+      "line 73: \\repeat volta 2 with 2 alternatives, unfolded"
+     ]
+    }
+   }
+  }
+ ]
+}

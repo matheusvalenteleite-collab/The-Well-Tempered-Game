@@ -1,0 +1,780 @@
+{
+ "suite": "French Suite No. 6 in E major",
+ "bwv": 817,
+ "generated": "2026-11-30",
+ "generator": "tools/suites/sources_pass.py",
+ "notes_source": {
+  "kind": "verits99",
+  "id": "765086"
+ },
+ "files": [
+  {
+   "file": "pdmx/765086.mxl",
+   "sha256": "b7645d2e14fe11c8",
+   "metadata": "pdmx/765086.metadata.json",
+   "role": "notes (D1148 (1))",
+   "licence": "cc-zero (PDMX record; license_conflict=False)",
+   "id": 765086,
+   "title": "BWV 817: French Suite VI (A = 415 Hz)",
+   "user": "verits99",
+   "user_id": 13172,
+   "url": "https://musescore.com/user/13172/scores/765086",
+   "updated": "2019-12-03",
+   "musescore_is_public_domain_flag": true
+  },
+  {
+   "file": "(not stored: CC BY-SA) bach-french-suite-6-allemande.ly, bach-french-suite-6-bourree.ly, bach-french-suite-6-courante.ly, bach-french-suite-6-gavotte.ly, bach-french-suite-6-gigue.ly, bach-french-suite-6-menuet.ly, bach-french-suite-6-polonaise.ly, bach-french-suite-6-sarabande.ly",
+   "role": "check only (CC BY-SA, never shipped)",
+   "licence": "Creative Commons Attribution-ShareAlike 4.0",
+   "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1935",
+   "source_named_by_mutopia": "Bach-Gesellschaft, 1863",
+   "last_updated_on_mutopia": "2014/Apr/27",
+   "mutopia_id": "Mutopia-2014/04/27-1935",
+   "download_sha256": "27042ccdec502753"
+  }
+ ],
+ "da_capo_in_print_not_written_out_in_file": [],
+ "harpsichord_sound_twin": {
+  "id": "1185501",
+  "title": "BWV 817: French Suite VI (A = 415 Hz) - Harpsichord sound",
+  "measures": 491,
+  "measures_in_main": 491,
+  "bars_with_identical_notes": 491
+ },
+ "da_capo_note": "print directs per the standard lists (not verified against the print); 'written_da_capo_of' marks a copy the file writes out",
+ "variants": [],
+ "movements": [
+  {
+   "name": "Allemande",
+   "file_measures": [
+    0,
+    57
+   ],
+   "file_measure_count": 57,
+   "metres_in_file": [
+    {
+     "file_measure": 0,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 28,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      0,
+      12
+     ],
+     "file_first_pass": [
+      0,
+      13
+     ],
+     "file_second_pass": [
+      13,
+      25
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      12
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      13,
+      28
+     ],
+     "file_first_pass": [
+      25,
+      41
+     ],
+     "file_second_pass": [
+      41,
+      57
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      28
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 806,
+    "2:5": 568
+   },
+   "notes_counted": 1374,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 2.46,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-1935": {
+     "source": "mutopia-1935",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 98.8,
+     "agree_pitchclass_pct": 98.8,
+     "bars_in_source": 57,
+     "notes_in_source": 1326,
+     "notes_agreeing": 1310,
+     "signs_once_through": 3,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-1935.check.json"
+    }
+   }
+  },
+  {
+   "name": "Courante",
+   "file_measures": [
+    57,
+    123
+   ],
+   "file_measure_count": 66,
+   "metres_in_file": [
+    {
+     "file_measure": 57,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 32,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 16,
+     "print_bars": [
+      0,
+      16
+     ],
+     "file_first_pass": [
+      57,
+      74
+     ],
+     "file_second_pass": [
+      74,
+      90
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      16
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      17,
+      32
+     ],
+     "file_first_pass": [
+      90,
+      106
+     ],
+     "file_second_pass": [
+      106,
+      122
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      32
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    122
+   ],
+   "layers": {
+    "1:1": 610,
+    "2:5": 312
+   },
+   "notes_counted": 1052,
+   "fit": {
+    "chords_pct": 1,
+    "busiest_hand": 4.0,
+    "bass_per_beat": 1.57,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-1935": {
+     "source": "mutopia-1935",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 98.8,
+     "agree_pitchclass_pct": 98.8,
+     "bars_in_source": 65,
+     "notes_in_source": 970,
+     "notes_agreeing": 958,
+     "signs_once_through": 1,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-1935.check.json"
+    }
+   }
+  },
+  {
+   "name": "Sarabande",
+   "file_measures": [
+    123,
+    171
+   ],
+   "file_measure_count": 48,
+   "metres_in_file": [
+    {
+     "file_measure": 123,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      123,
+      131
+     ],
+     "file_second_pass": [
+      131,
+      139
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      9,
+      24
+     ],
+     "file_first_pass": [
+      139,
+      155
+     ],
+     "file_second_pass": [
+      155,
+      171
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 332,
+    "1:2": 118,
+    "2:5": 226,
+    "2:6": 108
+   },
+   "notes_counted": 804,
+   "fit": {
+    "chords_pct": 21,
+    "busiest_hand": 4.25,
+    "bass_per_beat": 1.92,
+    "fit_guess": "B"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-1935": {
+     "source": "mutopia-1935",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 93.8,
+     "agree_pitchclass_pct": 94.1,
+     "bars_in_source": 48,
+     "notes_in_source": 580,
+     "notes_agreeing": 544,
+     "signs_once_through": 9,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-1935.check.json"
+    }
+   }
+  },
+  {
+   "name": "Gavotte",
+   "file_measures": [
+    171,
+    212
+   ],
+   "file_measure_count": 41,
+   "metres_in_file": [
+    {
+     "file_measure": 171,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 20,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      0,
+      8
+     ],
+     "file_first_pass": [
+      171,
+      180
+     ],
+     "file_second_pass": [
+      180,
+      188
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      8
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 12,
+     "print_bars": [
+      9,
+      20
+     ],
+     "file_first_pass": [
+      188,
+      200
+     ],
+     "file_second_pass": [
+      200,
+      212
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      20
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 206,
+    "1:2": 132,
+    "2:5": 192
+   },
+   "notes_counted": 530,
+   "fit": {
+    "chords_pct": 33,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 1.17,
+    "fit_guess": "B"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-1935": {
+     "source": "mutopia-1935",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 98.8,
+     "agree_pitchclass_pct": 98.8,
+     "bars_in_source": 41,
+     "notes_in_source": 504,
+     "notes_agreeing": 498,
+     "signs_once_through": 0,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-1935.check.json"
+    }
+   }
+  },
+  {
+   "name": "Polonaise",
+   "file_measures": [
+    212,
+    261
+   ],
+   "file_measure_count": 49,
+   "metres_in_file": [
+    {
+     "file_measure": 212,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      212,
+      220
+     ],
+     "file_second_pass": [
+      220,
+      228
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      9,
+      24
+     ],
+     "file_first_pass": [
+      228,
+      244
+     ],
+     "file_second_pass": [
+      244,
+      260
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [
+    260
+   ],
+   "layers": {
+    "1:1": 322,
+    "2:5": 288
+   },
+   "notes_counted": 610,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 3.25,
+    "bass_per_beat": 1.96,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-1935": {
+     "source": "mutopia-1935",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 99.6,
+     "agree_pitchclass_pct": 99.6,
+     "bars_in_source": 48,
+     "notes_in_source": 570,
+     "notes_agreeing": 568,
+     "signs_once_through": 4,
+     "small_notes_once_through": 1,
+     "detail": "check/mutopia-1935.check.json"
+    }
+   }
+  },
+  {
+   "name": "Menuet",
+   "file_measures": [
+    261,
+    309
+   ],
+   "file_measure_count": 48,
+   "metres_in_file": [
+    {
+     "file_measure": 261,
+     "metre": "3/4"
+    }
+   ],
+   "upbeat": false,
+   "print_bars_once_through": 24,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 8,
+     "print_bars": [
+      1,
+      8
+     ],
+     "file_first_pass": [
+      261,
+      269
+     ],
+     "file_second_pass": [
+      269,
+      277
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    },
+    {
+     "half": 2,
+     "bars": 16,
+     "print_bars": [
+      9,
+      24
+     ],
+     "file_first_pass": [
+      277,
+      293
+     ],
+     "file_second_pass": [
+      293,
+      309
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": []
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 236,
+    "1:2": 50,
+    "2:5": 120
+   },
+   "notes_counted": 406,
+   "fit": {
+    "chords_pct": 11,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 0.83,
+    "fit_guess": "B"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-1935": {
+     "source": "mutopia-1935",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 98.5,
+     "agree_pitchclass_pct": 98.5,
+     "bars_in_source": 48,
+     "notes_in_source": 392,
+     "notes_agreeing": 386,
+     "signs_once_through": 1,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-1935.check.json"
+    }
+   }
+  },
+  {
+   "name": "Bourree",
+   "file_measures": [
+    309,
+    394
+   ],
+   "file_measure_count": 85,
+   "metres_in_file": [
+    {
+     "file_measure": 309,
+     "metre": "4/4"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 42,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 12,
+     "print_bars": [
+      0,
+      12
+     ],
+     "file_first_pass": [
+      309,
+      322
+     ],
+     "file_second_pass": [
+      322,
+      334
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      12
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 30,
+     "print_bars": [
+      13,
+      42
+     ],
+     "file_first_pass": [
+      334,
+      364
+     ],
+     "file_second_pass": [
+      364,
+      394
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      42
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 574,
+    "2:5": 510
+   },
+   "notes_counted": 1084,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 2.0,
+    "bass_per_beat": 1.5,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-1935": {
+     "source": "mutopia-1935",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 100.0,
+     "agree_pitchclass_pct": 100.0,
+     "bars_in_source": 85,
+     "notes_in_source": 1084,
+     "notes_agreeing": 1084,
+     "signs_once_through": 0,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-1935.check.json"
+    }
+   }
+  },
+  {
+   "name": "Gigue",
+   "file_measures": [
+    394,
+    491
+   ],
+   "file_measure_count": 97,
+   "metres_in_file": [
+    {
+     "file_measure": 394,
+     "metre": "6/8"
+    }
+   ],
+   "upbeat": true,
+   "print_bars_once_through": 48,
+   "halves": [
+    {
+     "half": 1,
+     "bars": 24,
+     "print_bars": [
+      0,
+      24
+     ],
+     "file_first_pass": [
+      394,
+      419
+     ],
+     "file_second_pass": [
+      419,
+      443
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      24
+     ]
+    },
+    {
+     "half": 2,
+     "bars": 24,
+     "print_bars": [
+      25,
+      48
+     ],
+     "file_first_pass": [
+      443,
+      467
+     ],
+     "file_second_pass": [
+      467,
+      491
+     ],
+     "passes_written": 2,
+     "print_bars_differing_between_passes": [
+      48
+     ]
+    }
+   ],
+   "unrepeated_stretches": [],
+   "empty_measures": [],
+   "layers": {
+    "1:1": 952,
+    "2:5": 570
+   },
+   "notes_counted": 1522,
+   "fit": {
+    "chords_pct": 0,
+    "busiest_hand": 4.25,
+    "bass_per_beat": 1.92,
+    "fit_guess": "A"
+   },
+   "halves_found": true,
+   "expects_halves": true,
+   "bars_not_in_a_written_out_repeat": 0,
+   "structure_search": "strict",
+   "halves_status": "found",
+   "tempo_candidates": [],
+   "sources": {
+    "mutopia-1935": {
+     "source": "mutopia-1935",
+     "role": "check only (CC BY-SA, never shipped)",
+     "licence": "Creative Commons Attribution-ShareAlike 4.0",
+     "agree_pct": 99.5,
+     "agree_pitchclass_pct": 99.5,
+     "bars_in_source": 97,
+     "notes_in_source": 1328,
+     "notes_agreeing": 1322,
+     "signs_once_through": 2,
+     "small_notes_once_through": 0,
+     "detail": "check/mutopia-1935.check.json"
+    }
+   }
+  }
+ ]
+}
