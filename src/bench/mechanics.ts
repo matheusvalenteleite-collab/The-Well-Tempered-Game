@@ -286,7 +286,7 @@ export const MECH_DEFAULTS = {
    * briefly (entered past the recording's slow build: Play.trillKey), the main note settling as before. "grow": the same, beginning
    * slower and reaching its speed over the first notes. "now": the trill as before (the beat's grid, about 10 a second).
    */
-  organTrill: "now" as "now" | "organist" | "grow",
+  organTrill: "now" as "now" | "organist" | "grow" | "keys" | "keysGrow",
   organTrillPerSecond: 7.5,
   /** D1164: where an organist's trill note enters the pipe's recording, past where a struck note does (s): further in, less of the pipe's speech. */
   organTrillEntry: 0.045,
@@ -294,7 +294,15 @@ export const MECH_DEFAULTS = {
    * D1164, THE BRASS LIP TRILL (developer-only): on BACH BRASS (its recorded trumpet, horn and trombones) a trill slurred, as a lip
    * trill is (no tongue on each note: Play.slur), at `brassTrillPerSecond`, from the upper note. "now": each note tongued, as before.
    */
-  brassTrill: "now" as "now" | "lip",
+  brassTrill: "now" as "now" | "lip" | "lips" | "lipsGrow",
+  /**
+   * D1168: the trills made as the instruments make them (chip/trill-shape.ts): "keys" the organ's two pipes gated by their keys (no note
+   * restarted, both heard where the main note is), "lips" the brass's one tone moved between the notes; "…Grow" begun at `trillGrowFrom`
+   * notes a second, rising to the trill's speed over `trillGrowOver` s. `trillJitter`: each note's length moved by up to this share.
+   */
+  trillGrowFrom: 4.5,
+  trillGrowOver: 1.2,
+  trillJitter: 0.04,
   brassTrillPerSecond: 7,
   // INTENTION (D325: the musicians' panel; intention.ts).
   /** A hold within this share of the player's recent median (same kind of note) is a consistent touch. */
@@ -577,10 +585,13 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "pressSettleMs", group: "PREPARED", label: "Press: settles over", help: "Where the thumb is this long after landing is where a press is measured from.", kind: "number", min: 0, max: 200, step: 10, unit: "ms" },
   { key: "dragMeaning", group: "DRAG", label: "A drag means", help: "A held thumb slid on to the next note (free play: another row). Connect: a glide on a sound that bends; on a keyboard a coulé across a third, a Schleifer into a note from below (D321). Counts as joined for the legato chain, earns nothing more.", kind: "choice", options: [["join", "Joined, earns nothing, breaks the chain (D218)"], ["connect", "Connect: glide, coulé, Schleifer (D321)"]] },
   { key: "slideGlide", group: "DRAG", label: "Strings' slide", help: "D1072 (a listening page first): follow, today's (the slid note keeps the level of the note slid from); enter, the same glide, the arriving note entering with its own level; speed, the glide into the arriving note timed by the thumb's speed (fast: quick; slow: gradual; at most a quarter of the note).", kind: "choice", options: [["follow", "Follow (today's)"], ["enter", "Enter at its own level"], ["speed", "Glide timed by the thumb"]] },
-  { key: "organTrill", group: "ORNAMENTS", label: "Organ trill", help: "D1164 (for the owner's ear): now, the trill on the beat's grid, every note a fresh pipe; organist, from the upper note leaned, even at the speed below, the keys passed finger to finger; grow, the same beginning slower.", kind: "choice", options: [["now", "Now"], ["organist", "Organist"], ["grow", "Organist, growing"]] },
+  { key: "organTrill", group: "ORNAMENTS", label: "Organ trill", help: "D1164 (for the owner's ear): now, the trill on the beat's grid, every note a fresh pipe; organist, from the upper note leaned, even at the speed below, the keys passed finger to finger; grow, the same beginning slower.", kind: "choice", options: [["now", "Now"], ["organist", "Organist"], ["grow", "Organist, growing"], ["keys", "Two pipes, keys (D1168)"], ["keysGrow", "Two pipes, keys, growing (D1168)"]] },
   { key: "organTrillPerSecond", group: "ORNAMENTS", label: "Organ trill speed", help: "D1164: the organist's trill, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
   { key: "organTrillEntry", group: "ORNAMENTS", label: "Organ trill entry", help: "D1164: where the organist's trill notes enter the pipe's recording (s past a struck note's): further in, less of the pipe's speech.", kind: "number", min: 0, max: 0.4, step: 0.01, unit: "s" },
-  { key: "brassTrill", group: "ORNAMENTS", label: "Brass trill", help: "D1164 (for the owner's ear): now, each note tongued; lip, slurred as a lip trill.", kind: "choice", options: [["now", "Now"], ["lip", "Lip trill"]] },
+  { key: "brassTrill", group: "ORNAMENTS", label: "Brass trill", help: "D1164 (for the owner's ear): now, each note tongued; lip, slurred as a lip trill.", kind: "choice", options: [["now", "Now"], ["lip", "Lip trill"], ["lips", "One tone, lips (D1168)"], ["lipsGrow", "One tone, lips, growing (D1168)"]] },
+  { key: "trillGrowFrom", group: "ORNAMENTS", label: "Trill growing from", help: "D1168: a growing trill's first speed, notes a second.", kind: "number", min: 2, max: 10, step: 0.5, unit: "/s" },
+  { key: "trillGrowOver", group: "ORNAMENTS", label: "Trill growing over", help: "D1168: how long a growing trill takes to reach its speed (s).", kind: "number", min: 0.2, max: 3, step: 0.1, unit: "s" },
+  { key: "trillJitter", group: "ORNAMENTS", label: "Trill unevenness", help: "D1168: each trill note's length moved by up to this share (a hand's unevenness).", kind: "number", min: 0, max: 0.15, step: 0.01 },
   { key: "brassTrillPerSecond", group: "ORNAMENTS", label: "Brass trill speed", help: "D1164: the lip trill, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
   { key: "organTrillJoined", group: "DRAG", label: "Organ trill joined", help: "D1163 (off, for the owner's ear): on the organ a trill's notes after the first enter joined, the held note at full voice. Off: each trill note a fresh pipe onset.", kind: "bool" },
   { key: "harpGliss", group: "DRAG", label: "Harp's slide", help: "D1124, D1141 (on for every player since the owner listened): on FLUTE & HARP's harp a slide over a fourth or more a harpist's glissando (the strings between, timed by the thumb, lighter), a shorter one a fresh pluck; a join a fresh pluck, the string before ringing on. Off: the old harp.", kind: "bool" },

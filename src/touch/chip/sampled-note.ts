@@ -6,6 +6,7 @@ import { MECH } from "../../bench/mechanics.ts";
 /** D1164: an organist's trill note enters its recorded speech this far past where a struck note does (s: MECH.organTrillEntry), and rises over TRILL_KEY_ATTACK (s). */
 export const TRILL_KEY_ATTACK = 0.012;
 import type { Bag } from "./bag.ts";
+import { trillGate, trillSteps } from "./trill-shape.ts";
 import { type BowCmd, dampMulFor, LIFT_TAU, rampTrim, RELEASE_MAX_S, type Sounding, UNDAMPED_TAU } from "./damping.ts";
 import { halt, oneInstrument, organSwell, PHONE_VOICES, PLENO_SCALE, scoopShift, soundingPitch } from "./basics.ts";
 import { BLOOM, bloomOf, type GuitarCmd, HARD_PICK, isGuitarSample, LEFT_HAND } from "../guitar.ts";
@@ -348,10 +349,17 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   /** D335: the level the last trim left (Sounding.trim). */
   let trimmed = 1;
   const pan = ctx.createStereoPanner ? bag.add(ctx.createStereoPanner()) : null;
+  // D1168: a trill's gates (the organ's keys) or dips (the lips' slur), between the envelope and the dynamics.
+  const gate = trillGate(ctx, bag, p, t);
+  const into = gate ? (g.connect(gate), gate) : g;
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
-    src.connect(g).connect(dyn).connect(pan).connect(self.busOf(p, pt));
-  } else src.connect(g).connect(dyn).connect(self.busOf(p, pt));
+    src.connect(g);
+    into.connect(dyn).connect(pan).connect(self.busOf(p, pt));
+  } else {
+    src.connect(g);
+    into.connect(dyn).connect(self.busOf(p, pt));
+  }
   self.send(pan ?? dyn, p.room, bag);
   // D297: the preset's own effect (the echo, the hall), from this voice's patch.
   // D385: a whole-piece reading's palette (Play.roomMul): more or less of the room.
@@ -409,6 +417,8 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   }
   // D213: the subject's vibrato (a plucked string's only a shimmer); where a recording's detune exists.
   const det = srcs.map((x) => x.src.detune).filter((d): d is AudioParam => !!d);
+  // D1168: a lip trill's pitch moves.
+  trillSteps(det, p, t);
   if (trX) for (const d of det) trX.pitch.connect(d);
   self.vibrato(det, t, end, plucked ? Math.min(3, p.vib ?? 0) : (p.vib ?? 0), bag, lfos);
   // D302: TRACKER's tone portamento into a joined note (Patch.slide).

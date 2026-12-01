@@ -5,6 +5,19 @@ const PORT = process.env.PORT || '5300', SR = 32000, MAXS = +(process.env.MAXS |
 const [outDir, ...only] = process.argv.slice(2);
 const list = JSON.parse(fs.readFileSync(process.env.LIST || (__dirname + '/pieces-A.json'), 'utf8'));
 const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '';
+// D1166: READING=<wtc-reading/2 file> plays the piece by that reading (injected for this render only; the game is untouched).
+const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
+const INJECT = process.env.READING ? (() => {
+  const B = JSON.parse(fs.readFileSync(process.env.READING, 'utf8'));
+  return { id: 'busoni', author: 'TRIAL', work: B.title, year: 0, pages: null, tempo: null, tempoText: B.tempo?.text ?? null, character: B.character ?? null,
+    basis: 'explicit', quote: null, notes: [], legato: false, slurs: [], level: null, shape: null, plan: [], restQuote: null, restSummary: null,
+    whole: { heading: B.tempo?.text ?? null,
+      tempo: [...(B.tempo?.changes ?? []), ...(B.tempo?.notes ?? [])].map((x) => pick(x, ['on', 'text', 'kind'])).sort((a, b) => a.on - b.on),
+      marks: (B.marks ?? []).map((m) => pick(m, ['v', 'on', 'art'])), slurs: (B.slurs ?? []).map((x) => pick(x, ['v', 'from', 'to', 'kind', 'lastShort'])),
+      dyn: (B.dyn ?? []).map((x) => pick(x, ['on', 'voices', 'mark'])), hairpins: (B.hairpins ?? []).map((x) => pick(x, ['voices', 'from', 'to', 'dir'])),
+      text: (B.text ?? []).map((x) => pick(x, ['on', 'voices', 'text', 'span'])), breaths: (B.breaths ?? []).map((x) => pick(x, ['v', 'on', 'kind'])),
+      rules: (B.rules ?? []).map((x) => pick(x, ['scope', 'art'])), sections: [], ornaments: (B.ornaments ?? []).map((x) => pick(x, ['v', 'on', 'sign', 'optional', 'realisation'])) } };
+})() : null;
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
@@ -18,7 +31,7 @@ const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '';
     await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM]) => {
+    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT]) => {
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras(); await fm.loadPiece(id);
@@ -52,6 +65,7 @@ const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '';
       const from = 0;
       const secs = tsec(until);
       const dur = secs + 6;
+      if (INJECT) (await import('/src/touch/readings.ts')).READINGS[f.id] = [INJECT];
       const reading = playReading(f.id);
       const Real = window.AudioContext; let ac = null;
       window.AudioContext = function () { ac = new OfflineAudioContext(2, Math.ceil(SR * dur), SR); return ac; };
@@ -74,8 +88,8 @@ const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '';
       const u8 = new Uint8Array(st.buffer); let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
-      return { id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
-    }, [sound, id, SR, MAXS, force, UNSLIM]).catch((e) => ({ error: String(e) }));
+      return { reading: reading ? reading.work : null, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${id}${SUF}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
     fs.writeFileSync(`${outDir}/${id}${SUF}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));
