@@ -67,3 +67,18 @@ export const PHRASE = { startDb: -1.5, peakDb: 1, endDb: -2 };
 
 /** What the note at `on` of `voice` sings, if the voice sings words there. */
 export const sungAt = (f: TouchFugue, voice: number, on: number): Sung | undefined => table(f, voice)?.get(on) ?? undefined;
+
+/** D1273: the vowels a piece's words sing, in any voice (null: no words); a singer's sets for the others are not loaded. */
+export function pieceVowels(f: TouchFugue): string[] | null {
+  if (!f.lyrics) return null;
+  const vs = new Set<string>();
+  f.voices.forEach((_, v) => {
+    const syls = lyricsOf(f, v);
+    syls?.forEach((y, i) => {
+      const r = sungSyllable(y.text, y.joined ? syls[i + 1]?.text : undefined);
+      vs.add(r.vowel);
+      if (r.glide) vs.add(r.glide);
+    });
+  });
+  return vs.size ? [...vs] : null;
+}

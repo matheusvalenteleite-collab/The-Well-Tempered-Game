@@ -14,7 +14,7 @@ import { type BandChain } from "./band-fx.ts";
 import { SmoothClock } from "./headphones.ts";
 import { heldChange, isPedal, liveRegistration, onLiveRegistration, organPatchOf, type Registration } from "./registration.ts";
 import { bandRegistration } from "./colour.ts";
-import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument, TAMB_FILES } from "./sampled.ts";
+import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument, setVowelsWanted, TAMB_FILES } from "./sampled.ts";
 import { bowGain, bowTone, brassMix, breathGain, breathTone, breathVib, BRIGHT_SPAN, fingerVib, holdMode, landing, messaGain, pulseWave, swellBrass, swellGain, TOUCH_NEUTRAL, TOUCH_TAU, touchKind, touchLevelDb, tremRate, vibDepth, wahAt, widthOf } from "./touch-expr.ts";
 import { fuzzCurve, isGuitarSample, pickLanding } from "./guitar.ts";
 import { lipVib, swayHold, TREMULANT_SWAY, tremulantAt } from "./shake-voice.ts";
@@ -949,6 +949,8 @@ export class Chip {
       else if (pieceLayoutNow()?.only) setPieceLayout(null);
       this.pieceLevel({ id: opening.piece });
     }
+    // D1273: a singer's vowel sets only for the vowels this piece sings.
+    setVowelsWanted(opening?.vowels);
     const plans = soundPlans(pitches, lead, backingOn() ? this.drumStyle() : null, opening);
     const staged = plans.map((plan) => loadPlanStaged(this.ctx, plan, phone));
     // D542: the opening's zones (the first bars' recordings) awaited apart: the first notes with real samples.

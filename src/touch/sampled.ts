@@ -1129,6 +1129,9 @@ export type Plan = { set: string; notes: number[]; slim?: PlanSlim; first?: numb
  * octave either side, for ORGANO PLENO's doubling (D181); the harpsichord's key-up noises for the same
  * notes; the organ's pedal for the octave below the player's lowest notes.
  */
+/** D1273: the vowels the piece now prepared sings (Opening.vowels); null: every vowel. */
+let vowelsWanted: Set<string> | null = null;
+export const setVowelsWanted = (v: readonly string[] | null | undefined) => void (vowelsWanted = v ? new Set(v) : null);
 export function planFor(inst: SampledInstrument, pitches: Iterable<number>, lead: Iterable<number> = []): Plan {
   const all = [...pitches];
   const own = [...lead];
@@ -1157,8 +1160,8 @@ export function planFor(inst: SampledInstrument, pitches: Iterable<number>, lead
     const sp = inst.bowLayers.spicc ? SAMPLED[inst.bowLayers.spicc].set : null;
     if (sp) plan.push({ set: sp, notes: notesFor(sp, wanted) });
   }
-  // D1270: a singer's other vowels, the same pitches.
-  for (const vs of Object.values(inst.vowels ?? {})) if (vs) plan.push({ set: vs, notes: notesFor(vs, wanted) });
+  // D1270: a singer's other vowels, the same pitches; D1273: only those the piece's words sing (setVowelsWanted).
+  for (const [v, vs] of Object.entries(inst.vowels ?? {})) if (vs && (!vowelsWanted || vowelsWanted.has(v))) plan.push({ set: vs, notes: notesFor(vs, wanted) });
   if (inst.release) plan.push({ set: inst.release, notes: notes.filter((m) => sampledMidis(inst.release!).includes(m)) });
   if (inst.low) {
     const lows = sampledMidis(inst.low);
