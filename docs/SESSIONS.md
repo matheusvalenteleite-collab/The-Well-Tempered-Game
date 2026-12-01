@@ -1,0 +1,20 @@
+# Who does what: the sessions (kept by the coordinator; updated 1 Dec 2026, evening)
+
+**The owner talks to one session: the COORDINATOR** (title "Coordinator: talk to Claude here"). It relays the owner's words to
+the working sessions, keeps the waiting page, merges deploys, watches for clashes and answers "what's going on". The working
+sessions report to the owner only when something is ready to hear or decide (CLAUDE.md working style). A session's id is how
+another session messages it (the remote tools' send_message); the owner never needs the ids.
+
+| session (title) | id | works on | decision numbers |
+|---|---|---|---|
+| Coordinator: talk to Claude here | (its own; see list_sessions) | relaying, the waiting page, deploys, BACKLOG and CLAUDE.md upkeep | after D1199: agree a block |
+| Gestures: PSYCH guitar, BERLIN SCHOOL, SUPER 16-BIT | session_01G74UPF5gM4XQYSA2gyHPZP | instrument gestures (docs/design/GESTURES-NEXT.md): PSYCH's guitar (the wah bolder, then to players), the shake as the strongest gesture everywhere, "hold gives echo" elsewhere, BERLIN SCHOOL, SUPER 16-BIT, JAZZ QUARTET's piano | D1199, then a block agreed with the instrument project |
+| Instrument research project setup | session_01G74UPBmXbyXMdrMQLSxrS1 | docs/INSTRUMENT-PROJECT.md: every instrument's sound; researched articulation (the Mass in B minor's, HIGH PRIORITY); the breath as air sound by sound; the click fix checked | D1181-D1189, D1210-D1219, then in tens |
+| Organ fugues developer game build | session_01G74UPBe8cMThnwEiz2omjh | the organ works in BACKLOG order (CU III's cantus settings, the Orgelbüchlein's later seasons, BWV 582's tempo points), then the keyboard suites | D1200-D1209 |
+| Multi-voice visualization and player voice prominence | session_01G74UPD4LAjxv4VzhmcbZoR | many-voice pieces: the rest gauge (D1171), subjects drawn on top, the player's voice more distinct, the Mass's voice colours | D1220-D1229 |
+| Keyboard suites print reading, from Partita 6 Toccata | session_01G74UPBxo27DuAP5bBBkAHS | reading the suites' prints (docs/research/KEYBOARD-SUITES-PRINT-READING.md); no numbers (the coordinator records its rulings) | none |
+| BATCH3-NEXT design review | session_01G74UPCftYjGzSoxEeSSvFa | RETIRED as the hub on 1 Dec evening (Batch 3 rounds 1-3, the releases 3.61-3.63, D1190-D1198); messages to it go unread | (D1190-D1198 used) |
+
+**The waiting page** (every listening page waiting for the owner): https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz
+**Standing words of the owner (1 Dec):** "wherever there's doubt choose best"; "make everybody proceed with their work"; he never
+presses anything on GitHub (sessions merge their own deploy PRs by the API, D1196); a sound change still ships after he has heard it.
