@@ -18,6 +18,7 @@ import { isInstalled, watchInstall } from "./install.ts";
 import { applyGuitarTilt, applyNewMech, applySlurs, applySynth } from "./new-mech.ts";
 import { applyRepeat } from "./repeat.ts";
 import { applyTempoMap } from "./tempo-map-flag.ts";
+import { applyBeatles } from "./beatles.ts";
 import "./fonts/press-start-2p.css";
 import "../touch/touch.css";
 import "./bench.css";
@@ -42,6 +43,8 @@ applySlurs();
 applyRepeat();
 // D1083: THE TEMPO MAP (developer-only): on only on an unlocked device whose TEMPO MAP (DEV) switch is on; off for every player.
 applyTempoMap();
+// D1261: ABBEY ROAD as the Beatles (developer-only): on only on an unlocked device whose BEATLES switch is on; off for every player.
+applyBeatles();
 // D369: sideways only: a phone or tablet upright is asked to turn (Sideways.tsx, over everything; the run
 // paused by BenchApp); the first tap asks for full screen and the landscape lock where the browser allows.
 document.documentElement.classList.add("tb-play-page");

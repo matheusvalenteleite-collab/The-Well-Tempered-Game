@@ -352,3 +352,11 @@ Reach: unlock the device as for the developer view, pick a piece on the selectio
 Left for later (phase 2): speed steps, loop a section, the result card's "hear it from bar n", MORE BACH's sections, a prelude/fugue
 pair's LISTEN buttons (the pair layout has none yet), the jump's A/C if the owner picks them. Open question for the owner: the entries'
 SUBJECT flags (D372) are still drawn on LISTEN's roll (the game's own picture); say if they should go in LISTEN.
+
+### Phase 2 built (2 Dec 2026, D1300-D1301; developer view only)
+
+Speed (STUDY 0.5× · SLOW · DEFAULT · FAST), loop a section, the result card's ♪ HEAR IT FROM BAR n, ♪ LISTEN in the MORE BACH pop-up and in
+the pair layout; the SUBJECT flags stay (D1301). Code: listen.ts (`listenBpm`, `loopOf`, `hearFrom`), ListenTransport.tsx, BenchApp.tsx
+(`lsSpeed`, `lsLoop`, `startListen({ id, tick, voice })`). Not done: the pause box's "listen from here" (the pause box is not used in LISTEN; its
+own ❚❚ is the transport's); the pair layout appears only in the Glenn pilot, so its buttons are checked in the source, not live. Phase 3 (screen kept
+awake, lock-screen controls) and players' LISTEN wait for the owner's trial.

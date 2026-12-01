@@ -1377,3 +1377,9 @@
 .ls-past { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(255, 255, 255, 0.07); pointer-events: none; }
 .ls-handle { position: absolute; top: -2px; bottom: -2px; width: 3px; margin-left: -1px; background: var(--tg-shine); pointer-events: none; }
 .ls-badge { position: absolute; bottom: calc(100% + 4px); transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; font-family: var(--tg-pixel); font-size: 8px; color: var(--tg-shine); background: var(--tg-box); border: 1px solid var(--tg-muted); pointer-events: none; }
+/* D1300: LISTEN's speed and loop, a row in the right column. */
+.ls-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.ls-small { font-size: 7px; line-height: 1.3; padding: 4px; text-align: center; }
+.ls-small.on { border-color: var(--tg-shine); color: var(--tg-shine); }
+.ls-small:disabled { opacity: 0.4; cursor: default; }
+.ls-hear { background: transparent; color: var(--tg-fg); border: 2px solid var(--tg-muted); box-shadow: none; }

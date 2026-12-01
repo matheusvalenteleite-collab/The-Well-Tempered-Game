@@ -9,8 +9,9 @@ import { HELD_BASS, JAZZ_BASS_SUSTAIN, SAMPLED } from "../src/touch/sampled.ts";
 
 test("D1095: the double bass pizzicato holds its long notes, and only it", () => {
   assert.equal(SAMPLED.jazzBass.sustain, HELD_BASS ? JAZZ_BASS_SUSTAIN : undefined);
+  // D1261: and the picked bass of the BEATLES switch (developer view only, off), which holds as Paul plays.
   const held = Object.entries(SAMPLED).filter(([, s]) => s.sustain).map(([id]) => id);
-  assert.deepEqual(held, HELD_BASS ? ["jazzBass"] : []);
+  assert.deepEqual(held, HELD_BASS ? ["jazzBass", "rockBassHeld"] : ["rockBassHeld"]);
   assert.ok(SAMPLED.jazzBass.plucked);
 });
 

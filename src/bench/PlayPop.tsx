@@ -97,7 +97,7 @@ export function popSounds(id: string): (readonly [id: string, name: string, own:
  * D343: `plain` (play.html for the friends): the piece's name without its BWV number, no SOUND to choose
  * (the piece plays in its own; a recorded sound's credit still shown), so the only choice is the voice.
  */
-export function PlayPop({ id, voice, singing, setVoice, play, close, learn, rules, sound, setSound, soundLocked, tuning, plain = false, children }: { id: string; voice: number; singing: readonly number[]; setVoice: (v: number) => void; play: () => void; close: () => void; learn?: () => void; rules?: RuleLevels; sound?: string; setSound?: (id: string) => void; soundLocked?: boolean; tuning?: string; plain?: boolean; children?: ReactNode }) {
+export function PlayPop({ id, voice, singing, setVoice, play, listen, close, learn, rules, sound, setSound, soundLocked, tuning, plain = false, children }: { id: string; voice: number; singing: readonly number[]; setVoice: (v: number) => void; play: () => void; /** D1300: ♪ LISTEN (the developer view). */ listen?: () => void; close: () => void; learn?: () => void; rules?: RuleLevels; sound?: string; setSound?: (id: string) => void; soundLocked?: boolean; tuning?: string; plain?: boolean; children?: ReactNode }) {
   const f = fugueById(id);
   // D1096: the voices named below in their families' colours where the piece is a big chorus (voice-inks.ts).
   showFamilies(f.families);
@@ -159,6 +159,11 @@ export function PlayPop({ id, voice, singing, setVoice, play, close, learn, rule
         <button type="button" id="play" className="tb-play tb-pop-play" autoFocus onClick={play}>
           ▶ {tr("PLAY")}
         </button>
+        {listen && (
+          <button type="button" id="pop-listen" className="tb-play tb-pop-play sel-listen" onClick={listen}>
+            ♪ {tr("LISTEN")}
+          </button>
+        )}
         {rules && rules.basics.length > 0 && (
           <button type="button" id="pop-help" className="tb-pop-help" aria-expanded={help} onClick={() => setHelp(!help)}>
             ? {tr("HOW TO PLAY")}

@@ -743,4 +743,9 @@ export const ES: Record<string, string> = {
   "FINAL ENTRIES": "ENTRADAS FINALES",
   "STRETTO": "STRETTO",
   "CODA": "CODA",
+  // D1300: LISTEN's speed, loop and hear-it-from.
+  "SPEED": "VELOCIDAD",
+  "STUDY 0.5×": "ESTUDIO 0.5×",
+  "LOOP": "REPETIR",
+  "♪ HEAR IT FROM BAR {n}": "♪ ESCUCHAR DESDE EL COMPÁS {n}",
 };
