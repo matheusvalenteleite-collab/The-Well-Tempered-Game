@@ -50,6 +50,7 @@ import { voiceNote, noteNow } from "./chip/voice-note.ts";
 import { drum, groove, kit, worldBeat, petHit, swoosh } from "./chip/drums.ts";
 import { sfxSound, curveSound, toon, layer } from "./chip/sfx.ts";
 import { bandChain, chainOn, fxInput, guitarStage, touchStage } from "./chip/chains.ts";
+import { type ClearChain, clearChain, clearFor, type ClearSpec } from "./chip/player-clear.ts";
 /** D1010: the Q of a sound's own top (Preset.top): band-fx.ts TOP_Q, a Butterworth's. */
 export { TOP_Q } from "./band-fx.ts";
 export { type Timbre } from "./chip/timbre.ts";
@@ -252,6 +253,43 @@ export class Chip {
 
   /** D216: the player's own notes' level (1: as they are). */
   readonly mine: GainNode;
+  /** D1223: CLEAR VOICE now (null: off, the player's bus exactly as before), and its copies (the bus's, each lane's). */
+  private clear: ClearSpec | null = null;
+  private clears = new Map<AudioNode, { chain: ClearChain; dest: AudioNode }>();
+  /** D1223: where a copy of the player's bus joins `dest`: through CLEAR VOICE's chain while it is on. */
+  private clearInto(src: AudioNode, dest: AudioNode): AudioNode {
+    if (!this.clear) return dest;
+    const c = clearChain(this.ctx, dest);
+    c.set(this.clear);
+    this.clears.set(src, { chain: c, dest });
+    return c.input;
+  }
+  /**
+   * D1223, CLEAR VOICE: the player's own line a little more distinct (chip/player-clear.ts), set before a run and from the
+   * pause; `lowest`, the player's seat is the piece's lowest line (no low shelf). Null: off (the bus rewired as it was).
+   */
+  setClear(spec: ClearSpec | null, lowest = false) {
+    const s = spec ? clearFor(spec, lowest, this.phone) : null;
+    if (s && this.clear) {
+      this.clear = s;
+      for (const { chain } of this.clears.values()) chain.set(s);
+      return;
+    }
+    if (!s && !this.clear) return;
+    const pairs: [AudioNode, AudioNode][] = [[this.mine, this.bandIn], ...[...this.laneMine].map(([lane, m]) => [m, lane] as [AudioNode, AudioNode])];
+    for (const [src, dest] of pairs) {
+      src.disconnect();
+      const was = this.clears.get(src);
+      if (was) was.chain.disconnect(), this.clears.delete(src);
+      this.clear = s;
+      src.connect(this.clearInto(src, dest));
+    }
+    this.clear = s;
+  }
+  /** D1223: CLEAR VOICE's treatment now (null: off). */
+  get clearNow(): ClearSpec | null {
+    return this.clear;
+  }
   /** D215: where a recording joins the sound (past the room and the compressor). */
   readonly recIn: GainNode;
   /**
@@ -267,7 +305,8 @@ export class Chip {
       let m = this.laneMine.get(lane);
       if (!m) {
         m = this.ctx.createGain();
-        m.connect(lane);
+        // D1223: CLEAR VOICE on this lane's copy of the player's bus too.
+        m.connect(this.clearInto(m, lane));
         this.laneMine.set(lane, m);
         this.chain!.nodes.push(m);
       }

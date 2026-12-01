@@ -83,6 +83,9 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv675": [0],
   "bwv681": [2],
   "bwv689": [0],
+  // D1203: 684's last chord (the alto's lower notes), 686's two notes of the alto in bar 41.
+  "bwv684": [1],
+  "bwv686": [1],
   // D1202: 669's last chord (two notes of the tenor's lower lines), 680's chord notes at the closes (the soprano's stem-up line, the tenor's lower lines).
   "bwv669": [2],
   "bwv680": [0, 2],

@@ -354,6 +354,12 @@ export const PRESETS: Preset[] = [
       bwv680: { 4: [["orgPleno", 0.05], ["orgPleno", -0.02], ["orgPleno", 0.02], ["orgPedalPleno", 0]] },
       bwv682: { 5: [["orgFlute", 0.05], ["orgTrompete", 0.03, 0.8], ["orgFlute", -0.04], ["orgTrompete", -0.03, 0.8], ["orgPedalSoft", 0]] },
       bwv689: { 4: CU3_FLUTES_4_B(1.82) },
+      // D1203: 684, 686, 688 from Bach's headings, the livelier choices where the heading allows (the owner, 1 Dec: the hymn settings "quite boring"). 684 and 688
+      // "a 2 Clav. e Canto fermo in Pedale": the manual lines on flutes (684's running tenor on the Principal, a manual of its own), the hymn in the pedal on the
+      // Trompete; 686 "in Organo pleno con Pedale doppio": the full organ, both pedal parts plenum. Phone measurement (D645; data/sources/organ-fugues/listening/cu3-large.json): the bass gaps 0.6, 2.6, 1.0 LU; 688's lower hand was 6.6 LU under its upper, raised x1.6.
+      bwv684: { 4: [["orgFlute", 0.05], ["orgFlute", -0.03], ["orgPrincipal", 0.02], ["orgTrompete", 0, 0.8]] },
+      bwv686: { 6: [["orgPleno", 0.08], ["orgPleno", -0.06], ["orgPleno", 0.04], ["orgPleno", -0.02], ["orgPedalPleno", 0.01], ["orgPedalPleno", -0.01]] },
+      bwv688: { 3: [["orgFlute", 0.05], ["orgFlute", -0.04, 1.6], ["orgTrompete", 0, 0.8]] },
     },
     by: {
       2: [["orgPrincipal", 0.04], ["orgPedal", 0]],

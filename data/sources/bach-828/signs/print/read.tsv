@@ -1,0 +1,92 @@
+# Partita 4 (BWV 828), signs read by eye from the Bach-Gesellschaft print, Band 3 (1853); archive.org PDF = printed page + 16. No second sign source is stored (Mutopia is share-alike), so every sign is read here (D1151 (a)).
+# movement	bar	staff	pos	pitch	sign	sure	note
+# --- Ouverture (pp. 82-87, PDF 98-103): heading "Ouverture.", cut time (¢), 2 sharps, no tempo word on p. 82. Bar numbers are the print's (p. 82 = bars 1-16: 3+4+3+3+3 per system); positions in quarters from the bar start, estimated from the beamed groups, so some are approximate.
+Ouverture	1	R	3	G5	prall	y	over the third stem of the beat-3/4 group; the line has no stroke
+Ouverture	2	R	3	A4	prall	y	over the group after the dotted E5; verits99 writes a trill out (3-3.75), play the sign
+Ouverture	2	R	0	F#5	grace	y	small note before the chord (verits99 has it as a grace)
+Ouverture	4	R	2	D5	prall	y	over the first note of the second-half group; verits99 writes it out (2-2.5)
+Ouverture	5	R	2	chord	stroke	n	a short horizontal wavy mark just before the chord at beat 3 (a grace or arpeggio?); zoom needed
+Ouverture	6	L	3	G2	prall	n	over the low group at the bar's end; verits99 writes out G2/F#2 (3-3.75)
+Ouverture	7	R	2	?	prall	n	over the pair at beat 3; verits99 writes out D5/E5 (1-1.75): place unsure
+Ouverture	8	R	1.75	D5	prall	n	over the second note of the beat-2 pair
+Ouverture	9	R	0	G#5	prall	y	over the chord's top note; verits99 writes out Ab5/F#5 (0-1.25), play the sign
+Ouverture	12	R	1	A5	prall (three humps)	y	over the long A5; verits99 writes out A5/Ab5
+Ouverture	12	R	3	chord	prall	n	over the chord at beat 4; verits99 writes out B4/C#5 (2.1-3.5): place unsure
+Ouverture	16	L	2	E4	grace	y	small note before the chord (verits99 has it as a grace)
+# --- Ouverture p. 83 (PDF 99): bars 17 to 33. METRE CHANGE: the second ending ("2.") opens the fast section in 9/8 (a thick double bar with repeat dots after the first ending, then "9/8"); no tempo word. BAR COUNT: the two endings share bar 18 (first ending 18, the 9/8 "2." bar 18 too), so p. 83's systems are bars 19-22, 23-25, 26-28, 29-31 and p. 84 starts at 32. verits99's numbers do NOT follow this everywhere from p. 84 on (its bar 34 is the print's second system's first bar): bars here are the print's, matching must be by pitch and position.
+Ouverture	17	R	3	A5	prall	y	over the half-bar's dotted note, before the first ending; verits99 writes out A5/Ab5 (2-3.4)
+Ouverture	24	R	3.5	E5	prall	y	over the middle beamed group near the bar's end (9/8); verits99 writes out E5/D5 from 3.5, play the sign
+# --- Ouverture p. 84 (PDF 100): bars 32-54, 9/8, no tempo word. Only three wavy signs on the page; the rest is plain.
+Ouverture	32	R	3	?	prall	y	over the sharped note at the bar's last beat; verits99 writes out A4/Ab4 [pitch read: G#4/A4]
+Ouverture	33	R	3	?	prall	y	same figure one bar later [pitch read: G#4/A4]
+Ouverture	37	R	3	E5	prall	n	second system, second bar, over the first note of the last group; verits99's written-out D5/C#5 at 3 is probably this one
+Ouverture	36	R	0	C#4	grace	n	a small note before the first note of the second system (appoggiatura)
+Ouverture	40	R	0	?	grace	n	a small note at the start of the third system
+Ouverture	53	R	3	D5	grace	n	a small note before the D5 in the last system's second bar
+# --- Ouverture pp. 85-86 (PDF 101-102): bars 55-73 and 74-93 by the print's count. NO wavy sign on either page (checked at page scale, where p. 82's signs show clearly). Only small notes (appoggiaturas) and accidentals: p. 85 third system second bar (62) and fourth system third bar (66) have a small note each; p. 86 none placed.
+Ouverture	62	R	3	F#5	grace	n	small note, p. 85 third system, second bar
+Ouverture	66	R	3	?	grace	n	small note, p. 85 fourth system, third bar
+# --- Ouverture p. 87 (PDF 103): bars 94-112, the movement ends on a fermata chord (both hands). Count note: the print's count reaches 112; verits99's last bar is 110, so verits99's numbers drift by up to two bars in the second half: match by pitch and position.
+Ouverture	94	R	3	E4	prall	y	over the quarter at beat 3; verits99 writes out E4/D4 (3-3.875)
+Ouverture	95	R	3	D4	prall	y	same figure; verits99 has NO written-out trill at 3 in its bar 95 (it differs: print wins, play the sign)
+Ouverture	96	R	3	C#4	prall	y	same figure again
+Ouverture	103	R	3.5	E4	prall	n	over the first note of the second beamed pair
+Ouverture	111	R	3	chord	prall	n	over the top of the chord at beat 3 of the bar before the last
+Ouverture	112	R, L	0	chord	fermata	y	end of the Ouverture
+Ouverture	110	R	0	?	grace	n	a small note in the last system's second bar (right hand) and one in the left hand
+# --- Allemande (BG heads it "Allemande."; pp. 88-91, PDF 104-107), common time, upbeat, no tempo word; sixteenth triplets are marked "3" in the print and verits99 has them as triplets (positions 0.1667). First half bars 1-24 (pp. 88-89, repeat at the end of p. 89), second half 25 to the end (pp. 90-91), final fermata.
+Allemande	4	R	1	G4	prall	n	only wavy sign of p. 88 (second system's first bar); verits99 writes out G4/F#4 from beat 2; the sign sits over the note at beat 2
+# p. 89: no wavy sign at all (triplet figures only).
+Allemande	28	R	0	E5	prall (three humps)	y	first of three signs in the fourth bar of p. 90's first system (zoomed)
+Allemande	28	R	1	F#5	mordent	y	wavy line WITH the vertical stroke (zoomed); verits99 writes out F#5/E5/F#5 at 1-1.25, which is a mordent
+Allemande	28	R	2.5	G5	prall	y	verits99 writes out G5/F#5 at 2.5-2.75
+Allemande	29	R	1	?	prall	n	p. 90 second system, first bar
+Allemande	30	R	1	?	prall	n	same system, second bar
+Allemande	39	R	3.5	C#5	prall	n	last system of p. 90, second bar, near the end
+# p. 91: no wavy sign; final fermata at the end of the page (right hand and left hand).
+Allemande	52	R, L	0	chord	fermata	y	end of the Allemande (bar number approximate)
+# --- Courante (heading "Courante."; pp. 92-93, PDF 108-109), 40 bars: first half 1-16 (repeat sign in the fifth system of p. 92), second half 17-40, final fermata. An upbeat. The time signature's lower figure is blurred in the scan (3/4 or 3/2; the bars hold three quarter-note beats, so 3/4): to be checked against the note data. No tempo word. Bars counted by the print; positions in quarters from the bar start (three to the bar).
+Courante	1	R	2	B4	prall	y	zoomed; plain wavy line (the vertical line is the stem)
+Courante	4	R	0	C#5	prall	y	zoomed
+Courante	5	R	1	B4	mordent	y	zoomed: wavy line WITH a diagonal stroke, the only one on pp. 92-93
+Courante	6	R	2	G#5	prall	y	zoomed
+Courante	7	R	0	G#5	prall	y	zoomed
+Courante	8	R	1	?	prall	y	over the eighth group of beat 2
+Courante	8	R	2	F#5	prall	y	zoomed
+Courante	10	R	0.5	?	prall	y	over the group's first eighth, near the bar's start
+Courante	11	R	1	B4	prall	n	over the first note of the eighth group (fourth system)
+Courante	11	L	0	A3	prall	n	left hand, first group of the bar
+Courante	15	R	2	?	prall	y	over the eighth pair near the bar's end
+Courante	20	R	2	E5	prall	n	over the quarter at beat 2
+Courante	12	R	2	?	grace	n	small note (appoggiatura) at beat 3; there are more in bars 13, 14 and 17 (upbeat), same kind
+Courante	21	R	0	C#5	prall	y	p. 93 first system
+Courante	22	R	0	B4	prall	y	
+Courante	33	R	1	?	prall	y	p. 93 fourth system, last bar
+Courante	34	R	1	B3	prall	n	over the lower voice's eighth group (fifth system's first bar)
+Courante	35	R	1	E5	prall	y	over the first eighth group
+Courante	35	L	0	?	prall	y	left hand, 16th group at the start
+Courante	39	R	2.5	?	prall	y	over the eighth pair, last system's third bar
+Courante	40	R, L	0	chord	fermata	y	end of the Courante (with a repeat sign)
+# --- Aria (heading "Aria."; pp. 94-95, PDF 110-111), 2/4, upbeat (a quarter note), no tempo word, 40 bars by the print: first half bars 1-16 (repeat at the end of p. 94's third system), second half 17-40 (repeat and fermata at the end of p. 95's second system). Only seven wavy signs, all on the first note of a bar (position 0), all plain short trills; the opening figure (bars 1, 4, 8) and its return after the repeat (bars 17, 21, 24, 28). Bars counted from the first full bar after the upbeat.
+Aria	1	R	0	?	prall	y	zoomed, first note of the bar, over the opening figure
+Aria	4	R	0	?	prall	y	same figure
+Aria	8	R	0	?	prall	y	same figure, second system
+Aria	17	R	0	?	prall	y	second half's first full bar
+Aria	21	R	0	?	prall	y	
+Aria	24	R	0	?	prall (slurred to the next note)	y	fourth system, second bar; the sign sits over the first of a slurred pair
+Aria	28	R	0	?	prall	y	p. 95 first system, over the first eighth (the sign is small)
+Aria	40	R, L	0	chord	fermata	y	end of the Aria, with the repeat sign
+# --- Sarabande (heading "Sarabande."; pp. 95-97, PDF 111-113), 3/4, no tempo word, no upbeat. First half bars 1-12 (repeat at the end of p. 95), second half 13 to about 38 (p. 96, p. 97's first two systems; fermata and repeat at the end of p. 97's second system). Four plain short trills only, all on the opening figure and its returns (the dotted eighth at beat 3 of bars 1, 13, 29, and one at bar 15). Zoomed: all four are plain wavy lines. Also on p. 96 a figured-bass "6" printed above the left hand of the second bar of the second half (bar 14): a continuo figure, not a sign to play. Bar numbers after 13 are approximate (counted by systems).
+Sarabande	1	R	2	C#5	prall	y	zoomed; dotted eighth at beat 3
+Sarabande	13	R	2	C#5	prall	y	opening figure returns after the repeat
+Sarabande	15	R	0.5	?	prall	y	over the first beamed group's second note (partly cut at the system's top in my crop)
+Sarabande	29	R	2	C#5	prall	y	the opening figure again, last system of p. 96
+Sarabande	38	R, L	0	chord	fermata	y	end of the Sarabande (with the repeat sign, p. 97 second system)
+# --- Menuet (BG heads it "Menuet."; p. 97 only, third system to the end, PDF 113), 3/4, no tempo word. First half 8 bars (p. 97 third system, repeat at its end). The signs here sit over a quarter note and show the note's stem crossing them (checked zoomed: stems, not strokes), so they are plain short trills. Second-half bar numbers are approximate (counted by systems of p. 97).
+Menuet	1	R	0	F#5	prall	y	zoomed
+Menuet	2	R	0	?	prall	y	zoomed; over the half bar's first note [pitch read: A5? (top of the chord)]
+Menuet	4	R	0	E5	prall (long, four humps, slurred)	y	zoomed; the wavy line is followed by a slur to the next note
+Menuet	5	R	0	F#5	prall	y	zoomed; the opening figure again
+Menuet	21	R	0	F#5	prall	y	p. 97 fifth system, last bar; zoomed (the same figure again)
+# --- Gigue (BG heads it "Gique."; pp. 98-101, PDF 114-117), 9/16 (the print's lower figure reads 16), no tempo word, repeat at the end of p. 99 (first half) and the final fermata with a repeat sign at the end of p. 101. NO wavy sign anywhere in the Gigue's four pages (checked at page scale on every system). What it has are small notes (written appoggiaturas, about 25 on p. 98, 20 on p. 99, 15 on p. 100, 15 on p. 101, before the dotted notes and in the chord passages): none entered one by one; verits99 marks its graces "(g)", to be compared in the build.
+Gigue	60	R, L	0	chord	fermata	y	end of p. 101, with the repeat sign

@@ -7,6 +7,10 @@ const list = JSON.parse(fs.readFileSync(process.env.LIST || (__dirname + '/piece
 const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '', NO_READING = !!process.env.NO_READING;
 // D1189: FROM_BAR / TO_BAR render a passage (bars inclusive; else bar 1 to MAXS); ARTIC=subject,metre,words gives the piece the band's
 // articulation by the music (src/touch/music-articulation.ts, D1173; words: D1189) on this render's sound only (the game untouched).
+// TEMPO=<factor> (the listening assortment, 1 Dec): the whole piece at this share of the game's tempo, its own tempo map scaled
+// with it (docs/design/LISTENING-ASSORTMENT.md); the clip still reaches about MAXS seconds of sound. BY_SOUND=1 names the files
+// <sound>--<id><SUF> (one piece on several sounds).
+const TEMPO = +(process.env.TEMPO || 1), BY_SOUND = !!process.env.BY_SOUND;
 const DRUMS = process.env.DRUMS || '', TUNING = !!process.env.TUNING, MUTE = process.env.MUTE || '', PAD = process.env.PAD || 0, FROM_BAR = +(process.env.FROM_BAR || 0), TO_BAR = +(process.env.TO_BAR || 0), ARTIC = process.env.ARTIC ? Object.fromEntries(process.env.ARTIC.split(',').map((k) => [k, true])) : null;
 // D1166: READING=<wtc-reading/2 file> plays the piece by that reading (injected for this render only; the game is untouched).
 const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
@@ -26,7 +30,8 @@ const INJECT = process.env.READING ? (() => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   for (const [sound, id, force] of list) {
     if (only.length && !only.includes(id)) continue;
-    if (fs.existsSync(`${outDir}/${id}${SUF}.json`)) continue;
+    const key = (BY_SOUND ? `${sound}--` : '') + id + SUF;
+    if (fs.existsSync(`${outDir}/${key}.json`)) continue;
     // D1270: MIX=computer renders the computer's mix (headphones: no touch, so not the phone's), else the phone's.
     const ctx = await b.newContext(process.env.MIX === 'computer' ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
     const p = await ctx.newPage();
@@ -35,7 +40,7 @@ const INJECT = process.env.READING ? (() => {
     await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE, process_sets, DRUMS]) => {
+    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, TUNING, MUTE, process_sets, DRUMS]) => {
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras(); await fm.loadPiece(id);
@@ -61,9 +66,15 @@ const INJECT = process.env.READING ? (() => {
       const base = sound === trio.TRIO_ID ? trio.trioLayout(f).slots : pr.pieces?.[f.id]?.[n0] ?? pr.by?.[n0];
       window.__wtc.standIn(f, pr, base);
       const voice = n0;
-      const bpm = tempoOf(f.id);
+      const bpm = tempoOf(f.id) * TEMPO;
       const beat = fm.beatOf(f);
-      const tsec = (tick) => tick / f.tpq * 60 / bpm;
+      // The piece's own tempo map (D1129: its metre changes), as the game plays it; its default set to the played tempo so every
+      // section scales by the same TEMPO (at TEMPO 1 exactly the game's: refBpm = defaultBpm).
+      const { tempoMapSpecOf } = await import('/src/bench/tempo-map-flag.ts');
+      const spec = tempoMapSpecOf(f.id), tempoMap = spec ? { spec, defaultBpm: bpm } : undefined;
+      const mline = spec ? (await import('/src/touch/tempo-map.ts')).buildTempoMap(f, spec, { refBpm: bpm, defaultBpm: bpm }) : null;
+      const mwarp = mline?.moves ? mline.over({ warp: (t) => t, unwarp: (w) => w }, f.length) : null;
+      const tsec = (tick) => (mwarp ? mwarp.warp(tick) : tick) / f.tpq * 60 / bpm;
       // last bar ending within MAXS seconds (at least one bar), else the whole piece
       let toBar = 1; const nb = f.bars?.length ?? 9999;
       for (let b = 1; b < nb; b++) { const e = fm.barStart(f, b + 1); if (e === undefined || Number.isNaN(e)) break; if (tsec(e) > MAXS) break; toBar = b; if (e >= f.length) break; }
@@ -71,7 +82,7 @@ const INJECT = process.env.READING ? (() => {
       const until = Math.min(f.length, fm.barStart(f, toBar + 1) ?? f.length);
       const from = FROM_BAR > 1 ? fm.barStart(f, FROM_BAR) : 0;
       if (ARTIC) (await import('/src/touch/music-articulation.ts')).MUSIC_ARTICULATION[f.id] = { subject: !!ARTIC.subject, metre: !!ARTIC.metre, words: !!ARTIC.words, sounds: [sound] };
-      const secs = tsec(until - from);
+      const secs = tsec(until) - tsec(from);
       const dur = secs + 6 + +(PAD || 0); // D1189: PAD=<s> where a tempo map runs slower than the piece's tempo
       if (INJECT) (await import('/src/touch/readings.ts')).READINGS[f.id] = [INJECT];
       // D1187: NO_READING=1 renders the piece with no reading (a before/after against the game's).
@@ -83,7 +94,7 @@ const INJECT = process.env.READING ? (() => {
       await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[voice].map((n) => n[2]), chipM.openingOf(f));
       const SM = await import('/src/touch/sampled.ts'); const sets = process_sets.length ? Object.fromEntries(process_sets.map((k) => [k, SM.loadedMidis(k).length])) : undefined;
       const proto = protoById('ladder');
-      const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true, ...(MUTE ? { mute: MUTE === 'instruments' ? f.voices.map((_, i) => i).filter((i) => i < n0 && !f.families?.[i]?.startsWith('voice')) : MUTE.split(',').map(Number) } : {}) }, ch);
+      const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true, ...(tempoMap ? { tempoMap } : {}), ...(MUTE ? { mute: MUTE === 'instruments' ? f.voices.map((_, i) => i).filter((i) => i < n0 && !f.families?.[i]?.startsWith('voice')) : MUTE.split(',').map(Number) } : {}) }, ch);
       g.wall = () => 0;
       const log = window.__wtc.watch(ch);
       { const st = g.notes.map((n) => n.step), mid = (Math.min(...st) + Math.max(...st)) / 2, rowH = 12, y0 = 200 + mid * rowH; g.rows = { yOf: (s) => y0 - s * rowH, stepAt: (y) => Math.round((y0 - y) / rowH), rowH, xOf: () => 0 }; }
@@ -99,11 +110,11 @@ const INJECT = process.env.READING ? (() => {
       const u8 = new Uint8Array(st.buffer); let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
-      return { sets, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
-    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), DRUMS]).catch((e) => ({ error: String(e) }));
+      return { sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), DRUMS]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
-    fs.writeFileSync(`${outDir}/${id}${SUF}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
-    fs.writeFileSync(`${outDir}/${id}${SUF}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));
+    fs.writeFileSync(`${outDir}/${key}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
+    fs.writeFileSync(`${outDir}/${key}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));
     console.log(id, ((Date.now() - t0) / 1000).toFixed(0) + 's', JSON.stringify(r));
     await ctx.close();
   }

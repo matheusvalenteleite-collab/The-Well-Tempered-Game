@@ -8,7 +8,7 @@
 export const SHARED_RUNS: Readonly<Record<string, number>> = {
   "bwv543-2": 5.5,
   // D1201: the organ works played at their own tempo (no longer slowed for playability).
-  ...Object.fromEntries(["bwv607", "bwv612", "bwv616", "bwv617", "bwv650", "bwv675", "bwv676", "bwv669", "bwv670", "bwv671", "bwv678", "bwv680", "bwv682"].map((id) => [id, 5.5])),
+  ...Object.fromEntries(["bwv607", "bwv612", "bwv616", "bwv617", "bwv650", "bwv675", "bwv676", "bwv669", "bwv670", "bwv671", "bwv678", "bwv680", "bwv682", "bwv684", "bwv686", "bwv688"].map((id) => [id, 5.5])),
 };
 
 /**
