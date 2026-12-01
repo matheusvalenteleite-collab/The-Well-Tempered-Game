@@ -37,7 +37,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 </main>
 <script>
 const OPTS = [
-  ["1", "PIPE ORGAN today: Principal 8\u2032 and 4\u2032 on the manuals, a soft 16\u2032 pedal; Werckmeister III, A = 415."],
+  ["1", "PIPE ORGAN today: Principal 8\u2032 and 4\u2032 on the manuals, the pedal 16\u2032, 8\u2032 and 4\u2032; Werckmeister III, A = 415."],
   ["2", "The historical full organ: the principal chorus with its mixture, the pedal's plenum with a 16\u2032 reed (Posaune); the band's notes slightly detached; Werckmeister III, A = 465 (Chorton)."],
   ["3", "The same full organ at A = 415."],
   ["4", "BACH BRASS today: trumpet, horn, tenor and bass trombone (recordings); Vallotti, A = 415."],
@@ -55,14 +55,14 @@ let current = null;
 for (const p of PIECES) {
   const el = document.createElement("section");
   el.className = "piece";
-  el.innerHTML = `<h2>${p.title}</h2><p class="muted">${p.note}</p><div class="opts"></div><div class="ctl"><button type="button" id="${p.id}-stop">■</button><div class="bar"><i></i></div><span class="t">0:00</span></div>`;
+  el.innerHTML = `<h2>${p.title}</h2><p class="muted">${p.note}</p><div class="opts"></div><div class="ctl"><button type="button" id="bwv${p.id}-stop">■</button><div class="bar"><i></i></div><span class="t">0:00</span></div>`;
   const audio = new Audio(); audio.preload = "none";
   let pick = null;
   const opts = el.querySelector(".opts"), bar = el.querySelector(".bar"), fill = bar.querySelector("i"), t = el.querySelector(".t");
   const btns = [];
   for (const [k, text] of p.opts) {
     const row = document.createElement("div"); row.className = "opt";
-    const b = document.createElement("button"); b.type = "button"; b.id = `${p.id}-${k}`; b.textContent = k;
+    const b = document.createElement("button"); b.type = "button"; b.id = `bwv${p.id}-${k}`; b.textContent = k;
     b.onclick = () => {
       const at = pick ? audio.currentTime : 0;
       if (current && current !== audio) current.pause();
@@ -76,10 +76,9 @@ for (const p of PIECES) {
     const s = document.createElement("span"); s.textContent = text;
     row.append(b, s); opts.append(row);
   }
-  el.querySelector(`#${p.id}-stop`).onclick = () => { audio.pause(); audio.currentTime = 0; pick = null; btns.forEach((x) => x.classList.remove("on")); };
+  el.querySelector(".ctl button").onclick = () => { audio.pause(); audio.currentTime = 0; pick = null; btns.forEach((x) => x.classList.remove("on")); };
   audio.ontimeupdate = () => { if (audio.duration) { fill.style.width = `${(100 * audio.currentTime) / audio.duration}%`; t.textContent = fmt(audio.currentTime); } };
   bar.onclick = (e) => { if (audio.duration) audio.currentTime = ((e.offsetX) / bar.clientWidth) * audio.duration; };
   list.append(el);
 }
-document.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => document.querySelectorAll("audio").forEach(() => {})));
 </script>
