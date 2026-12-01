@@ -1,0 +1,22 @@
+# Partita 2 (BWV 826), signs read by eye from the Bach-Gesellschaft print, Band 3 (1853), pp. 56-69 (archive.org PDF pages 72-85).
+# movement	bar	staff	pos	pitch	sign	sure	note
+# --- Sinfonia (p. 56-60). Tempo words in the print: "Grave. Adagio." bar 1; "Andante." bar 8 (after a double bar); 3/4 from bar 30 (double bar), no word.
+Sinfonia	5	L	1	Bb2	tr	y	tr under the left hand's chord F3 C3 Bb2 on beat 2 (verits99 writes it out)
+Sinfonia	23	R	1.5	F#5	prall	y
+Sinfonia	28	R	0	Bb5	fermata	y	fermata over the right hand's first note and the left hand's chord: the end of the Andante (the run after it free)
+Sinfonia	28	L	0	chord	fermata	y
+Sinfonia	29	R	0.5	?	prall	y	the short wavy line is certain; its note (a dotted note after natural-E5 sharp-F5) reads as F#5 or G5, not settled from the scan (Mutopia: F#5 at this place; verits99 writes a trill out from G5)
+Sinfonia	29	R	2	Bb4	stroke	n	a small vertical stroke above the tied note on beat 3 (staccato wedge or a scan speck)
+Sinfonia	77	R	2	E5	prall	y	the print has a natural on the main note (E natural 5, a dotted eighth, then D5 E5 into bar 78's F5); verits99 writes the trill out with E flat (F5 Eb5 ...): a verits99 accidental to correct
+Sinfonia	90	R	2	B4	prall	y	on the dotted eighth B natural 4 before the last C5 (verits99 writes it out from C5)
+Sinfonia	91	R	0	chord	fermata	y	final chord, fermata over both staves
+Sinfonia	91	L	0	chord	fermata	y
+# --- Allemande (p. 60-61). No tempo word.
+Allemande	2	R	2	B4	prall	y	dotted eighth B natural 4 (verits99 writes it out)
+Allemande	9	R	0.5	C5	prall	y
+Allemande	9	R	2.5	D5	prall	y
+Allemande	10	R	0.5	E5	prall	y	the print has a natural on the E
+Allemande	10	R	2.5	F#5	none	y	the print has a plain eighth F#5 here; verits99 writes a trill out (G5 F#5 G5 F#5): not in the print
+Allemande	31	R	0	F#5	prall	y	dotted quarter F#5; the wavy line looks three-humped (a longer trill), read as Bach's wavy-line trill
+Allemande	32	R	0.5	chord	arpeggio	y	a wavy arpeggio line before the right hand's chord on the second eighth
+Allemande	32	R	2	chord	fermata	y	fermatas over and under the final double bar, after the last chord (the end after the repeat)
