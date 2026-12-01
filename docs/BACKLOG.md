@@ -15,6 +15,13 @@ historically informed performance; the sung parts clearly singers, the instrumen
 SOLO VOICES study raised from tier 4 (it had waited for the CHORINHO, PSYCH and fault rounds) to priority 1. A plan first, then a
 listening page (today's sound against candidates, on Mass movements) before any build.
 
+## A modern articulation for PIANO and STRING CONSORT (the owner, 1 December 2026; not started)
+
+The owner: today's style, an improved version still to be worked out, not the period rules (D1187's period reading is withheld
+from both: D1188, `readings.ts` NOT_PERIOD, which also withholds it from ORCHESTRA & ORGAN, FLUTE & HARP, BACH BRASS and the
+WIND QUINTET trial). "Piano is a modern instrument and sounds better with today's style … but will not be identical to the
+period rules"; STRING CONSORT "to my ears is more like a modern string quartet". A listening page before any build.
+
 ## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
 
 The owner: "the piano in jazz quartet's special mechanics might involve blues-y and jazz-y things, like blues notes, licks."
@@ -59,6 +66,9 @@ fugues' route (D1169: the subject alike at every entry, the beat; E, S, M):
    Confiteor), with sources; what the 1733 parts (Dresden) and the autograph mark.
 2. A reading per movement (where the voices sing: by the words; where the instruments play: the slurs and dots of the parts).
 3. Prototypes on a listening page (A today, B researched), on the sounds now fitted (D1192), the owner choosing.
+Done: the research (docs/research/MASS-B-MINOR-ARTICULATION.md); the owner's rulings (1 Dec: *p*/*f* as modest terraced levels;
+the Domine Deus in even notes). **Kyrie I's prototype rendered (D1189: the print's 618 slurs and six *p*/*f*, the words' melismas,
+SM; clips A-D), waiting for the owner's ear**; next, by his pick, Et in terra pax (the study's order).
 Related, open: the voices' colours too alike (below), the many-voice drawing (below).
 
 ## Mass in B minor: two voices drawn in the same or nearly the same colour (owner, 1 December 2026)
@@ -84,6 +94,27 @@ For the Mass in B minor above all, and every piece with many voices.
 ## THE INSTRUMENT RESEARCH PROJECT (opened 1 December 2026, D1165; the owner's top priority after the gestures)
 
 Brief and every note of the owner's, instrument by instrument: **docs/INSTRUMENT-PROJECT.md** (CHORINHO incl. an improved II/1 prelude for the next listening page, its pandeiro and a subject-only cuíca; ABBEY ROAD as The Beatles; PSYCH's flute lag and alto; BOSSA NOVA's drum hiss and held bass, GUITAR QUARTET and MUZAK; VAUDEVILLE into ACCORDION; BWV 903's articulation and trills; FLUTE & HARP against the other ensembles; ORCHESTRA & ORGAN; the harpsichord). **Priority, the owner: researched articulation beyond the WTC fugues and the Art of Fugue** (PSYCH II/22 "sounds much better, even in band instruments"). Nothing analysed or changed yet; the listening page is https://claude.ai/artifact/KvWUeW39abytuQvo93rxRo (renderer: tools/touch/listening-session/).
+
+## ORGAN WORKS: HANDOFF (organ session, 1 Dec 2026 evening; the next organ session starts here)
+
+**Done:** the five organ fugues live (WTC 3.61, D1200). On dev, not deployed: seven organ works back at their own tempo with shared runs (D1201), and Clavier-Übung III's six large cantus settings 669, 670, 671, 678, 680, 682 (D1202). Their listening page, with the coordinator for the owner: https://claude.ai/artifact/1GUDXZoXbao6VgWqXwbQNU (public/dev/cu3-cantus/). The cantus pieces go live only after the owner hears that page.
+**Next, in the owner's order (1 Dec):**
+1. CU3 684, 686, 688 (Commons MIDI only: clean up the octaves and read them against BG Band 3, pp. 224, 229, 234), and 689's open print check (bar 66; CU3-MANUALITER-FIXES.md).
+2. The Orgelbüchlein's Passiontide (618-624), then the later seasons.
+3. BWV 582's open tempo points: the Adagio of bar 291 and the fermata of bar 285.
+4. Then the keyboard suites (with the print-reading session's docs/research/KEYBOARD-SUITES-PRINT-READING.md).
+**How (copy D1202):**
+- A spec in tools/touch/more-bach.ts (CU3_CANTUS). Then regenerate: `node tools/touch/more-bach.ts`, `node tools/touch/extras-index.ts`, `node tools/tempi/more-bach.ts`, `node tools/touch/octaves/seats.ts`.
+- Registration in presets.ts `pieces`; PIECE_SOUND; tempo in REFERENCE plus NEVER_SLOWED and SHARED_RUNS (never slow a piece for playability, the owner's ruling).
+- Update the count tests: more-bach, d343, d1131/d1143/d1160 ids, d363, chip-presets/d297 regexes, d640 totals.
+- Phone bass check: data/sources/organ-fugues/listening/render.cjs, then measure.py (pedal ≤ 6 LU), then encode.cjs for the page (clips like cu3-cantus.json).
+**Traps:**
+- Mutopia signs written on a tied note's continuation are silently dropped: set `signSplitsTie` (670).
+- A sign on a note the band takes is lost unless `bandOrnaments` (680).
+- Restart `npx vite --port 5321` after code changes before rendering (D1140).
+- Page element ids must not start with a digit (prefix them).
+- The BG Band 3 print: archive.org; BG page = PDF page − 16.
+- Decision numbers: this work's block is D1200-D1209 (D1203 next); fetch first, numbers clash.
 
 ## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
 
@@ -236,7 +267,13 @@ how many suites, picture-worlds, rights (Partita 1 metadata oddity; CC BY-SA fil
 The owner approved the glissando timed by the thumb after the listening page (D1072); `MECH.slideGlide` "speed" is the default
 on STRING CONSORT, BAROQUE BAND and ORCHESTRA & ORGAN. Left open: whether the lute's long-leap glissando (D426) should follow.
 
-## PSYCH guitar: plain at the tap, effects by gesture (owner, 28 November 2026; PROTOTYPE BUILT 1 Dec, D1199: behind PSYCH_FX.on, waiting for the owner's ear: https://claude.ai/artifact/LGkwWeeV5GhQVmVA29Kt7m; on approval, a developer switch and play.html's default as D1190)
+## Gestures: standing principles (owner, 1 Dec 2026, D1240)
+- **The shake gives the most noticeable effect of the three gestures on every instrument** (it is the hardest to do). Audit of the
+  released shakes (SWITCHED-ON, GAME BOY, TOMITA) against it: in progress, a listening page before any change ships.
+- **"Hold grows an echo" is a reusable idea** (PSYCH's guitar, D1199): to propose for other instruments the owner finds lacking,
+  with the instrument research session where a sound itself changes; a listening page before shipping.
+
+## PSYCH guitar: plain at the tap, effects by gesture (owner, 28 November 2026; RELEASED, WTC 3.64, D1199-D1242: the owner approved all but the wah, "too discreet"; the wah made bold, D1240)
 
 The owner: "the psych guitar seems too much at its basic sound. Things like delay and big effects ought to be such that you can
 add them by doing horizontal and vertical things, but not immediately on by simply tapping". Today the fuzz is baked into the

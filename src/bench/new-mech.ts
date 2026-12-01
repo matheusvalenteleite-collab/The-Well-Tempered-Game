@@ -5,6 +5,7 @@
  * D1060 (WTC 3.36): the owner ("I like new mechanics, it can ship to main game as default for string instruments"): the bow is
  * play.html's default for every player; the developer view's switch now turns it OFF (kept as "off"), unlocked devices only.
  */
+import { PSYCH_FX } from "../touch/psych-fx.ts";
 import { HANDS_SCOPE } from "../touch/synth-hands.ts";
 import { SHAKE_PROTO } from "../touch/shake-voice.ts";
 import { lockMech } from "./mechanics.ts";
@@ -70,6 +71,9 @@ export function saveGuitarTilt(on: boolean) {
 export function applyGuitarTilt(): boolean {
   const on = !unlocked() || guitarTiltStored();
   if (on) lockMech({ guitar: true });
+  // D1241: PSYCH's guitar plain at the tap, its pedalboard by gesture (psych-fx.ts), with the guitarist's hands: GUITAR HANDS off
+  // turns it off too (fxNow needs MECH.guitar).
+  PSYCH_FX.on = on;
   if (unlocked() && tiltStored()) lockMech({ tilt: true });
   return on;
 }

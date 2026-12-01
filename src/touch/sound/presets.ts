@@ -343,6 +343,16 @@ export const PRESETS: Preset[] = [
       bwv683: { 4: [["orgPrincipal", 0.05, 0.8], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgFlute", -0.05, 1.7]] },
       bwv685: { 3: [["orgFlute", 0.05], ["orgFlute", -0.03], ["orgFlute", 0, 1.55]] },
       bwv687: { 4: [["orgPrincipal", 0.05, 0.8], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgFlute", -0.05, 1.95]] },
+      // D1202: the six large settings with the hymn as a cantus, registered from Bach's headings as organists commonly do. "a 2 Clav. e Pedale"
+      // (669, 670, 678, 682): the hymn on a manual of its own, the Trompete 8′ (669's soprano, 670's tenor, the canons of 678 and 682), the
+      // counterpoint on the other (the Principal 8′ for the stile antico of 669 and 670, the flutes for 678's and 682's florid upper lines), the
+      // pedal soft. "con Organo pleno" (671) and 680 (the "Giant fugue", commonly on the full organ): the full organ, the pedal's plenum.
+      bwv669: { 4: [["orgTrompete", 0.05, 0.8], ["orgPrincipal", -0.03], ["orgPrincipal", 0.03], ["orgPedalSoft", 0]] },
+      bwv670: { 4: [["orgPrincipal", 0.05], ["orgPrincipal", -0.03], ["orgTrompete", 0.03, 0.8], ["orgPedalSoft", 0]] },
+      bwv671: { 5: [["orgPleno", 0.08], ["orgPleno", -0.04], ["orgPleno", 0.04], ["orgPleno", -0.08], ["orgPedalPleno", 0]] },
+      bwv678: { 5: [["orgFlute", 0.05], ["orgFlute", -0.04], ["orgTrompete", 0.03, 0.8], ["orgTrompete", -0.03, 0.8], ["orgPedalSoft", 0]] },
+      bwv680: { 4: [["orgPleno", 0.05], ["orgPleno", -0.02], ["orgPleno", 0.02], ["orgPedalPleno", 0]] },
+      bwv682: { 5: [["orgFlute", 0.05], ["orgTrompete", 0.03, 0.8], ["orgFlute", -0.04], ["orgTrompete", -0.03, 0.8], ["orgPedalSoft", 0]] },
       bwv689: { 4: CU3_FLUTES_4_B(1.82) },
     },
     by: {

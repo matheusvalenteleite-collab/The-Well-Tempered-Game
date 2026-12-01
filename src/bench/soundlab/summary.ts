@@ -100,7 +100,7 @@ export function summaryOf(f: TouchFugue, s: LabSettings, sound: string): Summary
   }
   for (const p of pts.pedals) out.push({ bar: bar(p.on), to: bar(p.end - 1), text: `pedal point${s.climax && p.on < pts.climax.arrival && p.end > pts.climax.rise ? " under the climax" : ""}`, kind: "pedal" });
   // Busoni's printed levels, where they reach the sound.
-  const whole = wholeReadingOf(f.id)?.whole ?? null;
+  const whole = wholeReadingOf(f.id, sound)?.whole ?? null;
   const reaches = busoniReaches(sound);
   if (s.busoni && whole && reaches) {
     const byBar = new Map<number, string[]>();
