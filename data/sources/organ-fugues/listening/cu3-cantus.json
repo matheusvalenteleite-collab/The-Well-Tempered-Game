@@ -1,0 +1,1125 @@
+[
+{
+"id": "bwv669",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgTrompete",
+0.05,
+0.8
+],
+[
+"orgPrincipal",
+-0.03
+],
+[
+"orgPrincipal",
+0.03
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "669-full"
+},
+{
+"id": "bwv669",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgTrompete",
+0.05,
+0.8
+],
+[
+"orgPrincipal",
+-0.03
+],
+[
+"orgPrincipal",
+0.03
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "669-x-solo0",
+"solo": 0
+},
+{
+"id": "bwv669",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgTrompete",
+0.05,
+0.8
+],
+[
+"orgPrincipal",
+-0.03
+],
+[
+"orgPrincipal",
+0.03
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "669-x-solo1",
+"solo": 1
+},
+{
+"id": "bwv669",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgTrompete",
+0.05,
+0.8
+],
+[
+"orgPrincipal",
+-0.03
+],
+[
+"orgPrincipal",
+0.03
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "669-x-solo2",
+"solo": 2
+},
+{
+"id": "bwv669",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgTrompete",
+0.05,
+0.8
+],
+[
+"orgPrincipal",
+-0.03
+],
+[
+"orgPrincipal",
+0.03
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "669-x-solo3",
+"solo": 3
+},
+{
+"id": "bwv670",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPrincipal",
+0.05
+],
+[
+"orgPrincipal",
+-0.03
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "670-full"
+},
+{
+"id": "bwv670",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPrincipal",
+0.05
+],
+[
+"orgPrincipal",
+-0.03
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "670-x-solo0",
+"solo": 0
+},
+{
+"id": "bwv670",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPrincipal",
+0.05
+],
+[
+"orgPrincipal",
+-0.03
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "670-x-solo1",
+"solo": 1
+},
+{
+"id": "bwv670",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPrincipal",
+0.05
+],
+[
+"orgPrincipal",
+-0.03
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "670-x-solo2",
+"solo": 2
+},
+{
+"id": "bwv670",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPrincipal",
+0.05
+],
+[
+"orgPrincipal",
+-0.03
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "670-x-solo3",
+"solo": 3
+},
+{
+"id": "bwv671",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPleno",
+0.08
+],
+[
+"orgPleno",
+-0.04
+],
+[
+"orgPleno",
+0.04
+],
+[
+"orgPleno",
+-0.08
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "671-full"
+},
+{
+"id": "bwv671",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPleno",
+0.08
+],
+[
+"orgPleno",
+-0.04
+],
+[
+"orgPleno",
+0.04
+],
+[
+"orgPleno",
+-0.08
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "671-x-solo0",
+"solo": 0
+},
+{
+"id": "bwv671",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPleno",
+0.08
+],
+[
+"orgPleno",
+-0.04
+],
+[
+"orgPleno",
+0.04
+],
+[
+"orgPleno",
+-0.08
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "671-x-solo1",
+"solo": 1
+},
+{
+"id": "bwv671",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPleno",
+0.08
+],
+[
+"orgPleno",
+-0.04
+],
+[
+"orgPleno",
+0.04
+],
+[
+"orgPleno",
+-0.08
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "671-x-solo2",
+"solo": 2
+},
+{
+"id": "bwv671",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPleno",
+0.08
+],
+[
+"orgPleno",
+-0.04
+],
+[
+"orgPleno",
+0.04
+],
+[
+"orgPleno",
+-0.08
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "671-x-solo3",
+"solo": 3
+},
+{
+"id": "bwv671",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 104,
+"slots": [
+[
+"orgPleno",
+0.08
+],
+[
+"orgPleno",
+-0.04
+],
+[
+"orgPleno",
+0.04
+],
+[
+"orgPleno",
+-0.08
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "671-x-solo4",
+"solo": 4
+},
+{
+"id": "bwv678",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "678-full"
+},
+{
+"id": "bwv678",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "678-x-solo0",
+"solo": 0
+},
+{
+"id": "bwv678",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "678-x-solo1",
+"solo": 1
+},
+{
+"id": "bwv678",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "678-x-solo2",
+"solo": 2
+},
+{
+"id": "bwv678",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "678-x-solo3",
+"solo": 3
+},
+{
+"id": "bwv678",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 13,
+"name": "678-x-solo4",
+"solo": 4
+},
+{
+"id": "bwv680",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 36,
+"name": "680-full"
+},
+{
+"id": "bwv680",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 36,
+"name": "680-x-solo0",
+"solo": 0
+},
+{
+"id": "bwv680",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 36,
+"name": "680-x-solo1",
+"solo": 1
+},
+{
+"id": "bwv680",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 36,
+"name": "680-x-solo2",
+"solo": 2
+},
+{
+"id": "bwv680",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"from": 1,
+"to": 36,
+"name": "680-x-solo3",
+"solo": 3
+},
+{
+"id": "bwv682",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 46,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 16,
+"name": "682-full"
+},
+{
+"id": "bwv682",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 46,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 16,
+"name": "682-x-solo0",
+"solo": 0
+},
+{
+"id": "bwv682",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 46,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 16,
+"name": "682-x-solo1",
+"solo": 1
+},
+{
+"id": "bwv682",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 46,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 16,
+"name": "682-x-solo2",
+"solo": 2
+},
+{
+"id": "bwv682",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 46,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 16,
+"name": "682-x-solo3",
+"solo": 3
+},
+{
+"id": "bwv682",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"bpm": 46,
+"slots": [
+[
+"orgFlute",
+0.05
+],
+[
+"orgTrompete",
+0.03,
+0.8
+],
+[
+"orgFlute",
+-0.04
+],
+[
+"orgTrompete",
+-0.03,
+0.8
+],
+[
+"orgPedalSoft",
+0
+]
+],
+"from": 1,
+"to": 16,
+"name": "682-x-solo4",
+"solo": 4
+}
+]
