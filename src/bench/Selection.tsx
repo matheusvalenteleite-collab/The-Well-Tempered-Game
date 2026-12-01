@@ -61,6 +61,8 @@ export interface SelectionProps {
   setVoice: (v: number) => void;
   select: (id: string) => void;
   play: () => void;
+  /** D1295 (phase 1, the developer view only): ♪ LISTEN beside PLAY: the piece played by the game, with a transport (BenchApp, ListenTransport.tsx). */
+  listen?: () => void;
   /** The pop-up (the credits; D452: no longer linked from the selection's right column). */
   options: () => void;
   /** D452: HOW TO PLAY, the guide, from the left column. */
@@ -279,9 +281,16 @@ export function Selection(p: SelectionProps) {
           </div>
         ) : (
           chosen && (
-            <button type="button" id="sel-play" className="tb-play sel-play" onClick={p.play}>
-              ▶ {tr("PLAY")}
-            </button>
+            <>
+              <button type="button" id="sel-play" className="tb-play sel-play" onClick={p.play}>
+                ▶ {tr("PLAY")}
+              </button>
+              {p.listen && (
+                <button type="button" id="sel-listen" className="tb-play sel-play sel-listen" onClick={p.listen}>
+                  ♪ {tr("LISTEN")}
+                </button>
+              )}
+            </>
           )
         )}
         {chosen && p.takes && p.takes.n > 0 && (

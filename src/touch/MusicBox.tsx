@@ -181,6 +181,8 @@ function seg(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1
 }
 
 export interface Frame {
+  /** D1295: LISTEN's frame (the game plays by itself): no YOU label. */
+  listen?: true;
   /** The tick the ear is at. */
   now: number;
   /** Ticks per second, for the effects timed in seconds. */
@@ -772,7 +774,8 @@ export function paintClassic(c: HTMLCanvasElement, cssW: number, cssH: number, f
 
   // D279: YOU over the player's next note (the voice played, whatever its colour), so which line is
   // yours is never a guess. The design studio: it breathes (youLabel), slowly, on the wall clock.
-  {
+  // D1295: not in LISTEN (nobody plays: no line is "yours", and no words on the roll there).
+  if (!fr.listen) {
     let n: LaneNote | undefined;
     for (let i = firstSounding(fr.notes, fr.now); i < fr.notes.length && !n; i++) if (fr.notes[i].on + fr.notes[i].dur >= fr.now && !fr.notes[i].ride) n = fr.notes[i];
     if (n) {

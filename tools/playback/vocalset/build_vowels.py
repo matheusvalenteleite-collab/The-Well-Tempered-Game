@@ -354,49 +354,56 @@ def WHO(main):
     return FROM or [main]
 
 
-def band_spec(y, lo=200, hi=7000, n=26):
-    """Long-term power spectrum of y in n bands equally spaced in log frequency (dB): smooth enough not to see harmonics."""
-    S = np.abs(np.fft.rfft(y * np.hanning(len(y)))) ** 2
-    f = np.fft.rfftfreq(len(y), 1 / SR)
-    edges = np.geomspace(lo, hi, n + 1)
-    return np.array([10 * np.log10(S[(f >= a) & (f < b)].mean() + 1e-12) for a, b in zip(edges[:-1], edges[1:])]), edges
+GRID = np.geomspace(250, 6000, 24)
+
+
+def band_spec(y, f0):
+    """The note's spectral envelope (dB) on GRID (24 points, log frequency, 250 Hz-6 kHz): the power of each
+    harmonic of f0 (+-3% of f0 about k f0, over the whole note), joined by lines over log frequency (flat below
+    the first). A band mean would see the harmonics' gaps at a high f0; this reads the envelope only where the
+    voice sounds."""
+    S = np.abs(np.fft.rfft(y * np.hanning(len(y)), 8 * len(y))) ** 2
+    f = np.fft.rfftfreq(8 * len(y), 1 / SR)
+    ks = np.arange(1, int(6500 // f0) + 1)
+    pw = np.array([S[(f >= k * f0 - 0.03 * f0) & (f <= k * f0 + 0.03 * f0)].sum() + 1e-12 for k in ks])
+    return np.interp(np.log(GRID), np.log(ks * f0), 10 * np.log10(pw)), GRID
 
 
 def fill_reference(folder, notes):
-    """Per target note: the mean band spectrum of the main singer's published notes of this vowel within 5
-    semitones (not themselves being replaced), each normalized to its own mean level."""
+    """Per target note: the mean envelope of the main singer's published notes of this vowel nearest in pitch (the three
+    nearest, not themselves being replaced), each normalized to its own mean."""
     d = f"{SAMPLES}/{folder}"
     have = {}
     for fn in os.listdir(d):
         if fn.endswith(".mp3") and fn != "pack.mp3" and fn[:-4] not in FILL_NEIGH + FILL_NOTES:
             mm = NAMES.index(re.match(r"[A-G]s?", fn)[0]) + 12 * (int(re.search(r"\d", fn)[0]) + 1)
             y, _ = librosa.load(f"{d}/{fn}", sr=SR, mono=True)
-            sp, _ = band_spec(y[int(0.2 * SR):int(3.1 * SR)])
+            sp, _ = band_spec(y[int(0.2 * SR):int(3.1 * SR)], hz(mm))
             have[mm] = sp - sp.mean()
     ref = {}
     for m in notes:
         near = sorted(have, key=lambda k: abs(k - m))[:3]
-        ref[m] = (np.mean([have[k] for k in near], axis=0), [name(k) for k in near])
+        ref[m] = (np.mean([have[k] for k in near], axis=0), [name(k) for k in near], m)
     return ref
 
 
-def fill_eq(out, ref, on=True, strength=0.7, limit=3.0):
-    """out eased toward ref (band spectrum, mean-removed): the gain per band = strength x (ref - out), within +-limit dB,
-    interpolated smoothly over log frequency and applied as a zero-phase filter over the whole note."""
-    sp, edges = band_spec(out[int(0.2 * SR):int(3.1 * SR)])
-    target, near = ref
+def fill_eq(out, ref, on=True, strength=0.5, limit=2.5):
+    """out eased toward ref (envelope, mean-removed): the gain on GRID = strength x (ref - out), within +-limit dB,
+    joined smoothly over log frequency and applied as a zero-phase filter over the whole note (the level is set after)."""
+    target, near, m = ref
+    sp, centers = band_spec(out[int(0.2 * SR):int(3.1 * SR)], hz(m))
     before = float(np.sqrt(((sp - sp.mean() - target) ** 2).mean()))
     g = np.clip(strength * (target - (sp - sp.mean())), -limit, limit) if on else np.zeros_like(sp)
-    centers = np.sqrt(edges[:-1] * edges[1:])
     X = np.fft.rfft(out)
     f = np.fft.rfftfreq(len(out), 1 / SR)
     gain_db = np.interp(np.log(np.maximum(f, 1)), np.log(centers), g)
     out2 = np.fft.irfft(X * 10 ** (gain_db / 20), len(out))
-    sp2, _ = band_spec(out2[int(0.2 * SR):int(3.1 * SR)])
+    sp2, _ = band_spec(out2[int(0.2 * SR):int(3.1 * SR)], hz(m))
     after = float(np.sqrt(((sp2 - sp2.mean() - target) ** 2).mean()))
     return out2, dict(eq_ref=near, eq_max_db=round(float(np.abs(g).max()), 2), eq_rms_db=round(float(np.sqrt((g ** 2).mean())), 2),
                       dist_before_db=round(before, 2), dist_after_db=round(after, 2),
                       eq_curve_db=[round(float(x), 1) for x in g])
+
 
 segs = json.load(open(SEGS))
 os.makedirs(OUT, exist_ok=True)
@@ -482,6 +489,7 @@ for part, (pref, who, solo, lo, hi) in VPARTS.items():
             out, eqinfo = fill_eq(out, eqref[m], os.environ.get("EQ", "1") != "0")
         # the same K-weighted loudness (over 0.2-3.1 s, as the existing sets were measured) for every note
         g = 10 ** ((tgt - kdb(out[int(0.2 * SR):int(3.1 * SR)])) / 20)
+        eqinfo["level_gain_db"] = round(float(20 * np.log10(g)), 2)  # (before the codec pass)
         out = out * g
         peak = float(np.abs(out).max())
         if peak > 0.97:

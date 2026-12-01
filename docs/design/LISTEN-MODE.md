@@ -341,3 +341,14 @@ the gate calls. Decision numbers left: D1295-D1299 (then ask the coordinator).
    box). Before every push: tsc, `npm run test:full`, `npx vite build`, thumb-reach (CLAUDE.md).
 8. **Report** to the coordinator when it is in the developer view for the owner to try (with what to tap: a piece, ♪ LISTEN, a
    jump, PLAY FROM HERE), and nothing to players.
+
+### Phase 1 built (1 Dec 2026, D1295-D1298; developer view only)
+
+Done: steps 1-7 of the handoff. Where the code is: `src/bench/listen.ts` (sections, bar↔tick↔scrubber, ⏮/⏭, PLAY FROM HERE's start, the map),
+`src/bench/ListenTransport.tsx` (the columns and the scrubber), BenchApp.tsx (`lstn`, `startListen`, `lsJump`, `lsToggle`, `lsFollow`,
+`lsPlayHere`; the play effect's `ls` branches), Selection.tsx (`listen`), bench.css (`.ls-*`), MusicBox.tsx (`Frame.listen`: no YOU).
+Tests: `test/d1295-listen-helpers.test.ts`; `tools/touch/thumb-reach.cjs` (LISTEN at 932×430 and 667×375, I/1 and II/9).
+Reach: unlock the device as for the developer view, pick a piece on the selection, tap ♪ LISTEN (below ▶ PLAY).
+Left for later (phase 2): speed steps, loop a section, the result card's "hear it from bar n", MORE BACH's sections, a prelude/fugue
+pair's LISTEN buttons (the pair layout has none yet), the jump's A/C if the owner picks them. Open question for the owner: the entries'
+SUBJECT flags (D372) are still drawn on LISTEN's roll (the game's own picture); say if they should go in LISTEN.

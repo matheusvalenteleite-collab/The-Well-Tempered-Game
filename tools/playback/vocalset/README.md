@@ -61,3 +61,20 @@ The same four singers (f7, f8, m3, m8) on all five vowels a e i o u, for the gam
    decoded, lands on it. `report-<part>-<vowel>.json` lists each note's takes and shifts.
 4. `node tools/playback/codec/transcode.mjs` (the .webm and .m4a), `node tools/sample-manifest.mjs` (the manifest and packs),
    `python -I vox_data.py > snippet.ts` (the tuning cents for sampled.ts's table, and the 3.25 s lengths).
+
+### Borrowed notes (`build_fill.py`)
+
+Notes that needed more than 3 semitones of shift from the main singer's takes were rebuilt from another VocalSet singer of
+the same voice type who sang near the pitch (`build_vowels.py` in fill mode: `FROM=f2 NOTES=A5`). The borrowed note is set to
+the main singer's K-weighted level and eased toward the main singer's three nearest published notes of the same vowel by a
+mild EQ (half the gap in the harmonics' envelope, 250 Hz-6 kHz, at most 2.5 dB, smooth; no formant shift). It replaced the
+main singer's only where its median shift was at least 1 semitone less and its envelope distance to the neighbours at most
+1.5 dB more. `build_fill.py` holds the record (singer, shift, level and EQ applied, distance); in short, 16 notes (the
+shift was the main singer's min / median, now the median of the borrowed takes):
+- soprano, from f2 / f1 / f9: a A5 (f2); e Gs5, A5 (f1); i Gs5, A5 (f2); o Gs5, A5 (f9); u Fs5, Gs5, A5 (f9): 4-6 -> 0-4
+  (u A5 8 -> 3, u Gs5 6 -> 2, u Fs5 5 -> 0.5);
+- tenor, from m7 (a G4, A4) and m9 (e G4, A4; i A4): 4-7 -> 2-4;
+- bass, from m4: a Fs4: 6 -> 1.
+Kept as they were: the alto's F3 and G3 (no VocalSet woman sings below C4), the bass's D2 and G#2 (nobody lower than m8's F2),
+the soprano's E5 on e and the bass's E4 on a (no singer with less shift and a near colour). Tuning, loudness and decoding
+re-checked as for the first build (worst pitch 4.3 cents; K-level within 0.02 dB of the singer's level).
