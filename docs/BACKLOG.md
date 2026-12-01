@@ -95,6 +95,27 @@ For the Mass in B minor above all, and every piece with many voices.
 
 Brief and every note of the owner's, instrument by instrument: **docs/INSTRUMENT-PROJECT.md** (CHORINHO incl. an improved II/1 prelude for the next listening page, its pandeiro and a subject-only cuíca; ABBEY ROAD as The Beatles; PSYCH's flute lag and alto; BOSSA NOVA's drum hiss and held bass, GUITAR QUARTET and MUZAK; VAUDEVILLE into ACCORDION; BWV 903's articulation and trills; FLUTE & HARP against the other ensembles; ORCHESTRA & ORGAN; the harpsichord). **Priority, the owner: researched articulation beyond the WTC fugues and the Art of Fugue** (PSYCH II/22 "sounds much better, even in band instruments"). Nothing analysed or changed yet; the listening page is https://claude.ai/artifact/KvWUeW39abytuQvo93rxRo (renderer: tools/touch/listening-session/).
 
+## ORGAN WORKS: HANDOFF (organ session, 1 Dec 2026 evening; the next organ session starts here)
+
+**Done:** the five organ fugues live (WTC 3.61, D1200). On dev, not deployed: seven organ works back at their own tempo with shared runs (D1201), and Clavier-Übung III's six large cantus settings 669, 670, 671, 678, 680, 682 (D1202). Their listening page, with the coordinator for the owner: https://claude.ai/artifact/1GUDXZoXbao6VgWqXwbQNU (public/dev/cu3-cantus/). The cantus pieces go live only after the owner hears that page.
+**Next, in the owner's order (1 Dec):**
+1. CU3 684, 686, 688 (Commons MIDI only: clean up the octaves and read them against BG Band 3, pp. 224, 229, 234), and 689's open print check (bar 66; CU3-MANUALITER-FIXES.md).
+2. The Orgelbüchlein's Passiontide (618-624), then the later seasons.
+3. BWV 582's open tempo points: the Adagio of bar 291 and the fermata of bar 285.
+4. Then the keyboard suites (with the print-reading session's docs/research/KEYBOARD-SUITES-PRINT-READING.md).
+**How (copy D1202):**
+- A spec in tools/touch/more-bach.ts (CU3_CANTUS). Then regenerate: `node tools/touch/more-bach.ts`, `node tools/touch/extras-index.ts`, `node tools/tempi/more-bach.ts`, `node tools/touch/octaves/seats.ts`.
+- Registration in presets.ts `pieces`; PIECE_SOUND; tempo in REFERENCE plus NEVER_SLOWED and SHARED_RUNS (never slow a piece for playability, the owner's ruling).
+- Update the count tests: more-bach, d343, d1131/d1143/d1160 ids, d363, chip-presets/d297 regexes, d640 totals.
+- Phone bass check: data/sources/organ-fugues/listening/render.cjs, then measure.py (pedal ≤ 6 LU), then encode.cjs for the page (clips like cu3-cantus.json).
+**Traps:**
+- Mutopia signs written on a tied note's continuation are silently dropped: set `signSplitsTie` (670).
+- A sign on a note the band takes is lost unless `bandOrnaments` (680).
+- Restart `npx vite --port 5321` after code changes before rendering (D1140).
+- Page element ids must not start with a digit (prefix them).
+- The BG Band 3 print: archive.org; BG page = PDF page − 16.
+- Decision numbers: this work's block is D1200-D1209 (D1203 next); fetch first, numbers clash.
+
 ## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
 
 Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). Built (D1155): MORE BACH › ORGAN › ORGAN FUGUES, on dev, not deployed. The owner chose organ 2 and brass 4 without percussion (D1156 page); the 543 prelude's line "fine for now" (D1157). **Built (D1173):** the owner's picks (organ 2 with the lines apart, A = 465, the 16′ reed; BACH BRASS without percussion; articulation SM on both). **Waiting (D1172):** the trills rebuilt, organ 1-3 and brass A-C on https://claude.ai/artifact/HenPyYwXZFUsmrwtVUhtUw; then build the chosen organ (plenum, 16′ reed, articulation, A = 465) for the five. 543's fugue at dotted crotchet 72 with shared runs; the organ trills by length (D1175). BACH BRASS's trills likewise by length (D1179). 533/536 and the rest wait.
