@@ -1,0 +1,269 @@
+<title>LISTEN Mode Designs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: a single reading column; each design is a phone drawn at its real CSS size (scaled to fit), with notes beside it. */
+:root {
+  --bg: #f3f1ec; --fg: #1d1a22; --muted: #5d5866; --line: #d8d3ca; --card: #fbfaf7; --accent: #b8322a; --gold: #b38a12;
+  --disp: "Press Start 2P", ui-monospace, monospace; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #14121a; --fg: #ece8f2; --muted: #a59fb0; --line: #34303d; --card: #1b1823; --accent: #ff7a6e; --gold: #e8c94a; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #14121a; --fg: #ece8f2; --muted: #a59fb0; --line: #34303d; --card: #1b1823; --accent: #ff7a6e; --gold: #e8c94a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1000px; margin: 0 auto; padding-block: 28px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 20px/1.4 var(--disp); margin: 0 0 6px; color: var(--fg); text-wrap: balance; }
+h1 span { color: var(--accent); }
+h2 { font: 12px/1.6 var(--disp); margin: 44px 0 10px; text-wrap: balance; letter-spacing: .02em; }
+h3 { font-size: 15px; margin: 18px 0 4px; }
+p, li { max-width: 68ch; }
+.lede { color: var(--muted); margin: 0 0 18px; }
+.rec { display: inline-block; font: 8px/1 var(--disp); color: var(--bg); background: var(--accent); padding: 6px 8px; margin-left: 8px; vertical-align: middle; }
+.phone { background: #05060c; border-radius: 22px; padding: 10px; margin: 12px 0 8px; max-width: 100%; box-shadow: 0 0 0 1px var(--line); }
+.phone svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.cap { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid2 > div { min-width: 0; }
+@media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+.box { background: var(--card); border: 1px solid var(--line); padding: 14px 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tw { overflow-x: auto; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+.q { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; margin: 14px 0; }
+.q b { font-family: var(--mono); font-weight: 400; color: var(--accent); }
+code { font: 13px var(--mono); }
+.pros { margin: 6px 0 0; padding-left: 18px; }
+</style>
+
+<div class="wrap">
+<h1>LISTEN <span>mode</span></h1>
+<p class="lede">Three designs for hearing a whole piece played by the game, drawn at phone size (932×430, the iPhone Pro Max held sideways). Planning only: nothing is built. The full analysis, with the code evidence, is <code>docs/design/LISTEN-MODE.md</code> on the dev branch.</p>
+
+<div class="box">
+<p style="margin:0"><b>In one paragraph.</b> The game can already play a piece by itself: the developer-only SOUND LAB runs the real engine with play, pause, seek and loop. LISTEN gives that engine a player's screen. Before building, three engine gaps need closing: a jump drops the notes already sounding (ties and suspensions vanish), the music box is empty behind a jump, and the player's line must be played by the band rather than by Herr Bach's simulated taps, which can misfire. No lock exists in the game today (every piece has been open since D264 and D863), so LISTEN conflicts with the "earned fugue" as an ideal, not as a mechanism. The recommendation: design A, available on every piece, never scored, with PLAY always the bigger button.</p>
+</div>
+
+<h2>Where the button lives</h2>
+<div class="grid2">
+  <div>
+    <p class="cap">The selection screen: ♪ LISTEN shares PLAY's row, smaller, so it is found but never replaces PLAY (MVP).</p>
+    <div class="phone"><svg id="sel" viewBox="0 0 932 430" role="img" aria-label="Selection screen with a LISTEN button beside PLAY"></svg></div>
+  </div>
+  <div>
+    <p class="cap">After the crowd left: “hear it from bar 12”, two bars before where the run ended (Phase 2).</p>
+    <div class="phone"><svg id="res" viewBox="0 0 932 430" role="img" aria-label="Result card with a hear-it-from-bar button"></svg></div>
+  </div>
+</div>
+
+<h2>Design A · the pads become the transport <span class="rec">RECOMMENDED</span></h2>
+<p>The game's own play screen: the music box with every voice and the piece's world, exactly what the player will see when playing. The thumb pads, idle while listening, become the controls. Along the foot, the scrubber is a miniature of the whole piece: each voice a thin line, its subject entries brighter, the sections as segments. Drag the handle and the bar and section under it show at the top right; the jump happens when the thumb lifts. The followed voice (the one the player chose) is drawn as the player's voice is drawn in play.</p>
+<div class="phone"><svg id="a" viewBox="0 0 932 430" role="img" aria-label="Design A at 932 by 430"></svg></div>
+<div class="grid2">
+  <div><p class="cap">The same at 667×375 (iPhone SE). Every control at least 44 px tall.</p>
+  <div class="phone" style="max-width:520px"><svg id="a2" viewBox="0 0 667 375" role="img" aria-label="Design A at 667 by 375"></svg></div></div>
+  <div><p class="cap">After three seconds without a touch, the panel's words fade; the roll and the world stay clean (no words on the roll, ever).</p>
+  <div class="phone" style="max-width:520px"><svg id="a3" viewBox="0 0 667 375" role="img" aria-label="Design A with the panel hidden"></svg></div></div>
+</div>
+<ul class="pros">
+<li><b>For:</b> listening teaches the very screen the player will play; play/pause and PLAY FROM HERE sit under the thumbs; the hand-off to PLAY is seamless.</li>
+<li><b>Against:</b> the side columns are narrow, so the voice chips are small at 667×375 (they still meet 44 px in height).</li>
+</ul>
+
+<h2>Design B · a floating mini-player</h2>
+<p>The owner's “draggable thing” read literally: a small player card floats over the stage and can be dragged anywhere, or folded into a pill. The pads stay dimmed. It looks like a familiar media player, but it covers part of the music box wherever it is put, and its controls are not under the thumbs.</p>
+<div class="phone"><svg id="b" viewBox="0 0 932 430" role="img" aria-label="Design B"></svg></div>
+
+<h2>Design C · a listening screen of its own</h2>
+<p>No stage: the whole piece drawn as a large map, the voices as lanes, the entries bright, the sections as columns with their names; a playhead crosses it. Clear as an analysis, closest to a score, and the easiest to seek. But it is not the screen the player will play on, so it teaches less about playing, and the piece's world is lost.</p>
+<div class="phone"><svg id="c" viewBox="0 0 932 430" role="img" aria-label="Design C"></svg></div>
+
+<h2>Compared</h2>
+<div class="tw"><table>
+<tr><th></th><th>A · pads become transport</th><th>B · floating player</th><th>C · own screen</th></tr>
+<tr><td>Prepares the player for PLAY</td><td>fully: same screen</td><td>mostly</td><td>little</td></tr>
+<tr><td>Thumb reach</td><td>main controls under the thumbs</td><td>wherever the card is</td><td>good</td></tr>
+<tr><td>Hides the music</td><td>no</td><td>partly</td><td>no stage at all</td></tr>
+<tr><td>Seeking and sections</td><td>good (map strip)</td><td>fair (small strip)</td><td>best</td></tr>
+<tr><td>Build size</td><td>medium</td><td>medium</td><td>medium-large (a new screen)</td></tr>
+</table></div>
+
+<h2>Build plan</h2>
+<div class="tw"><table>
+<tr><th>Phase</th><th>What</th><th>Tests</th><th>What the owner sees</th></tr>
+<tr><td><b>0 · engine</b><br>(developer only)</td><td>“Nobody plays”: every line by the band. Jumps keep the notes already sounding (ties, trills), with short fades so nothing clicks. The music box drawn behind a jump. Seek time measured on the owner's iPhone.</td><td>Every note of every voice sounded once, at its time, on six pieces (a WTC fugue, a prelude, the Art of Fugue, a Sinfonia, a Mass chorus, an organ fugue). After a jump: ties carried, no note twice, later notes on time, drums in phase.</td><td>A short listening page: five jumps, today's against the fixed one (A/B), on piano, organ, strings, harpsichord and the Mass.</td></tr>
+<tr><td><b>1 · MVP</b><br>(developer view first)</td><td>♪ LISTEN beside PLAY; the chosen design: play/pause, the map scrubber with sections, previous/next section, the voice to follow, PLAY FROM HERE, ✕.</td><td>Sections for every piece; scrubber position and bar agree; PLAY FROM HERE at the right bar, voice and tempo; LISTEN records nothing (no grade, seal, best or take); no words drawn on the roll; thumb reach at 932×430 and 667×375; three languages.</td><td>LISTEN on every piece, on the owner's phone. Players get it after the owner's verdict.</td></tr>
+<tr><td><b>2 · the rest</b></td><td>Speed (SLOW · DEFAULT · FAST, plus a 0.5× STUDY step); loop a section; “hear it from bar n” after a failed run; “listen from here” in the pause box; CLEAR VOICE on the followed voice; sections for the pieces without entries; next movement for the Mass, suites and Goldberg.</td><td>One per feature, as above.</td><td>Each feature in the developer view, then for players.</td></tr>
+<tr><td><b>3 · options</b></td><td>The screen kept awake while listening; lock-screen controls; Herr Bach's thumbs shown playing the followed voice.</td><td>As needed.</td><td>On request.</td></tr>
+</table></div>
+
+<h2>Questions for the owner</h2>
+<div class="q"><b>Q1</b> Which design: A, B or C? <i>Recommended: A.</i></div>
+<div class="q"><b>Q2</b> LISTEN on every piece the player can see, at any time, never scored? <i>Recommended: yes.</i> (The alternative: only the exposition before a first attempt, the whole piece after.)</div>
+<div class="q"><b>Q3</b> Section names (“To the G major entry”) shown in the LISTEN panel only, never on the roll, the panel fading after a few seconds? <i>Recommended: yes.</i></div>
+<p class="cap">Chosen without asking (“choose best”): PLAY FROM HERE is unscored except from bar 1; speed uses the game's own steps plus a slower STUDY step; the followed voice is drawn, not made louder; gestures are absent in LISTEN, since they are the player's own; players get LISTEN only after the owner has tried it.</p>
+</div>
+
+<script>
+(() => {
+  const INKS = ["#5aa2ee", "#5fdc6a", "#f2c45a", "#ff8a8a"];
+  const NAMES = ["S", "A", "T", "B"];
+  const PIX = "'Press Start 2P', monospace";
+  // A deterministic little fugue: four voices, entries staggered, notes as blocks.
+  function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+  function voices(n) {
+    const out = [];
+    for (let v = 0; v < 4; v++) {
+      const r = rnd(7 + v * 13), notes = []; let t = v * 0.11, p = 0.25 + v * 0.17;
+      while (t < 1) { const d = 0.012 + r() * 0.03; p = Math.min(0.95, Math.max(0.05, p + (r() - 0.5) * 0.12)); notes.push([t, d * 0.9, p, r() < 0.18]); t += d; }
+      out.push(notes);
+    }
+    return out;
+  }
+  const V = voices();
+  const el = (tag, a, txt) => { let s = `<${tag}`; for (const k in a) s += ` ${k}="${a[k]}"`; return txt === undefined ? s + "/>" : s + `>${txt}</${tag}>`; };
+  const rect = (x, y, w, h, fill, extra = {}) => el("rect", { x, y, width: w, height: h, fill, ...extra });
+  const text = (x, y, s, size, fill, extra = {}) => el("text", { x, y, "font-family": PIX, "font-size": size, fill, ...extra }, s);
+  // The world behind the roll: a pixel dusk with hills.
+  function world(x, y, w, h) {
+    let s = rect(x, y, w, h, "#12101a");
+    s += rect(x, y + h * 0.55, w, h * 0.45, "#1a1620");
+    for (let i = 0; i < 9; i++) s += rect(x + (i * w) / 9, y + h * (0.62 + 0.08 * Math.sin(i)), w / 9 + 1, h * 0.4, "#2a2216", { opacity: .8 });
+    for (let i = 0; i < 18; i++) s += rect(x + ((i * 97) % w), y + ((i * 41) % (h * 0.45)), 3, 3, "#e8c94a", { opacity: .35 });
+    return s;
+  }
+  // The music box: notes scroll right to left past a gold "now" line at 30%.
+  function roll(x, y, w, h, follow, pos, dim) {
+    let s = world(x, y, w, h);
+    const nowX = x + w * 0.3, span = 0.22;
+    V.forEach((notes, v) => {
+      for (const [t, d, p, subj] of notes) {
+        const nx = nowX + ((t - pos) / span) * w * 0.7; const nw = (d / span) * w * 0.7;
+        if (nx + nw < x || nx > x + w) continue;
+        const cx = Math.max(x, nx), cw = Math.min(x + w, nx + nw) - cx;
+        const ny = y + 10 + (1 - p) * (h - 34);
+        const mine = v === follow;
+        s += rect(cx, ny, cw, mine ? 12 : 8, INKS[v], { opacity: dim ? .35 : mine ? 1 : .55, ...(mine ? { stroke: "#fff", "stroke-width": 1.5 } : {}) });
+        if (subj && !dim) s += rect(cx, ny - 4, Math.max(4, cw), 2, "#fff", { opacity: .7 });
+      }
+    });
+    s += rect(nowX - 1.5, y, 3, h, "#e8c94a");
+    return s;
+  }
+  // The map scrubber: the whole piece in miniature, sections as segments.
+  const SECTIONS = [[0, .26, "Exposition"], [.26, .41, "To the G major entry"], [.41, .59, "To the C major entry"], [.59, .78, "To the A minor entry"], [.78, 1, "The last entry"]];
+  function map(x, y, w, h, follow, pos, big) {
+    let s = rect(x, y, w, h, "#05060c", { stroke: "#3a3446", "stroke-width": 1 });
+    SECTIONS.forEach(([a, b], i) => { s += rect(x + a * w, y, (b - a) * w, h, i % 2 ? "#1a1620" : "#12101a"); if (i) s += rect(x + a * w - 1, y, 2, h, "#5d5866"); });
+    V.forEach((notes, v) => {
+      for (const [t, d, p, subj] of notes) {
+        const ly = y + 4 + (v + p * 0.8) * ((h - 8) / 4.2);
+        s += rect(x + t * w, ly, Math.max(1, d * w), big ? 3 : (v === follow ? 2.5 : 1.5), INKS[v], { opacity: subj ? 1 : v === follow ? .9 : .45 });
+      }
+    });
+    s += rect(x, y, pos * w, h, "#e8c94a", { opacity: .10 });
+    s += rect(x + pos * w - 2, y - 6, 4, h + 12, "#e8c94a");
+    s += rect(x + pos * w - 9, y - 12, 18, 10, "#e8c94a");
+    return s;
+  }
+  const btn = (x, y, w, h, label, size, opts = {}) => rect(x, y, w, h, opts.fill || "none", { stroke: opts.stroke || "#a59fb0", "stroke-width": 2 }) + text(x + w / 2, y + h / 2 + size / 2, label, size, opts.color || "#ece8f2", { "text-anchor": "middle" });
+
+  // Design A, at a given size.
+  function designA(W, H, faded) {
+    const side = Math.round(W * 0.2), mid = W - 2 * side, s = Math.max(.72, W / 932), follow = 1, pos = 0.33;
+    let g = rect(0, 0, W, H, "#05060c");
+    g += roll(side, 0, mid, H - 56 * s, follow, pos, false);
+    g += map(side + 8, H - 44 * s, mid - 16, 34 * s, follow, pos);
+    // left column: follow the voice, previous/next section
+    g += rect(0, 0, side, H, "#0c0b12");
+    if (!faded) g += text(12, 26 * s, "FOLLOW", 8 * s, "#a59fb0");
+    const cw = (side - 24 - 9) / 4;
+    for (let i = 0; i < 4; i++) g += btn(12 + i * (cw + 3), 36 * s, cw, 44, NAMES[i], 10 * s, { fill: i === follow ? INKS[i] : "none", stroke: INKS[i], color: i === follow ? "#05060c" : INKS[i] });
+    const bh = Math.max(56, 70 * s);
+    g += btn(12, H - 2 * bh - 30 * s, side - 24, bh, "⏮ SECTION", 8 * s);
+    g += btn(12, H - bh - 18 * s, side - 24, bh, "SECTION ⏭", 8 * s);
+    // right column: where we are, play/pause, play from here, close
+    const rx = W - side;
+    g += rect(rx, 0, side, H, "#0c0b12");
+    g += btn(W - 52 * s, 10, 42 * s, 42 * s, "✕", 12 * s);
+    if (!faded) { g += text(rx + 12, 30 * s, "BAR 9 / 27", 8 * s, "#e8c94a"); g += text(rx + 12, 50 * s, "TO THE G MAJOR", 6.5 * s, "#ece8f2"); g += text(rx + 12, 64 * s, "ENTRY", 6.5 * s, "#ece8f2"); }
+    g += btn(rx + 12, H * 0.32, side - 24, Math.max(84, 110 * s), "❚❚", 22 * s, { stroke: "#e8c94a", color: "#e8c94a" });
+    g += btn(rx + 12, H - Math.max(56, 70 * s) - 18 * s, side - 24, Math.max(56, 70 * s), "▶ PLAY HERE", 8 * s, { fill: "#b8322a", stroke: "#b8322a" });
+    return g;
+  }
+  const put = (id, s) => { document.getElementById(id).innerHTML = s; };
+  put("a", designA(932, 430, false));
+  put("a2", designA(667, 375, false));
+  put("a3", designA(667, 375, true));
+
+  // Design B: a floating mini-player over the stage.
+  {
+    const W = 932, H = 430, side = 186;
+    let g = rect(0, 0, W, H, "#05060c") + roll(side, 0, W - 2 * side, H, 1, 0.33, false);
+    g += rect(0, 0, side, H, "#0c0b12", { opacity: .9 }) + rect(W - side, 0, side, H, "#0c0b12", { opacity: .9 });
+    for (let i = 0; i < 7; i++) { g += rect(10, 14 + i * 58, side - 20, 50, "none", { stroke: "#2a2633", "stroke-width": 2 }); g += rect(W - side + 10, 14 + i * 58, side - 20, 50, "none", { stroke: "#2a2633", "stroke-width": 2 }); }
+    const cx = 290, cy = 250, cw = 400, ch = 132;
+    g += rect(cx + 6, cy + 6, cw, ch, "#000", { opacity: .5 }) + rect(cx, cy, cw, ch, "#1b1823", { stroke: "#e8c94a", "stroke-width": 2 });
+    g += rect(cx + cw / 2 - 24, cy + 8, 48, 5, "#5d5866") + rect(cx + cw / 2 - 24, cy + 16, 48, 5, "#5d5866");
+    g += text(cx + 14, cy + 40, "BAR 9 · TO THE G MAJOR ENTRY", 7, "#ece8f2");
+    g += map(cx + 14, cy + 52, cw - 28, 22, 1, 0.33);
+    g += btn(cx + 14, cy + 86, 70, 38, "⏮", 12) + btn(cx + 94, cy + 86, 90, 38, "❚❚", 14, { stroke: "#e8c94a", color: "#e8c94a" }) + btn(cx + 194, cy + 86, 70, 38, "⏭", 12) + btn(cx + 274, cy + 86, 112, 38, "▶ PLAY", 8, { fill: "#b8322a", stroke: "#b8322a" });
+    g += btn(cx + cw - 30, cy + 8, 22, 18, "–", 9);
+    g += text(W / 2, 22, "DRAG THE CARD ANYWHERE · FOLD IT TO A PILL", 7, "#a59fb0", { "text-anchor": "middle" });
+    put("b", g);
+  }
+
+  // Design C: a listening screen of its own.
+  {
+    const W = 932, H = 430, mx = 20, my = 64, mw = W - 40, mh = 270, pos = 0.33, follow = 1;
+    let g = rect(0, 0, W, H, "#0c0b12");
+    g += text(mx, 30, "FUGUE I · THE FIRST", 11, "#ece8f2") + text(mx, 50, "LISTEN · FOLLOWING THE ALTO", 7, "#a59fb0");
+    g += btn(W - 62, 12, 44, 44, "✕", 12);
+    SECTIONS.forEach(([a, b, name], i) => { g += rect(mx + a * mw, my, (b - a) * mw, mh, i % 2 ? "#1a1620" : "#12101a"); g += text(mx + a * mw + 6, my + mh + 16, name.toUpperCase().slice(0, 18), 5.5, "#a59fb0"); });
+    V.forEach((notes, v) => {
+      g += text(mx - 2, my + 18 + v * (mh / 4), "", 6, INKS[v]);
+      for (const [t, d, p, subj] of notes) g += rect(mx + t * mw, my + 10 + v * (mh / 4) + (1 - p) * (mh / 4 - 24), Math.max(1.5, d * mw * .95), v === follow ? 6 : 4, INKS[v], { opacity: subj ? 1 : v === follow ? .85 : .4 });
+    });
+    g += rect(mx + pos * mw - 2, my - 6, 4, mh + 12, "#e8c94a");
+    const by = H - 66;
+    g += btn(mx, by, 110, 50, "⏮", 14) + btn(mx + 120, by, 140, 50, "❚❚", 18, { stroke: "#e8c94a", color: "#e8c94a" }) + btn(mx + 270, by, 110, 50, "⏭", 14);
+    for (let i = 0; i < 4; i++) g += btn(mx + 420 + i * 56, by, 48, 50, NAMES[i], 10, { fill: i === follow ? INKS[i] : "none", stroke: INKS[i], color: i === follow ? "#05060c" : INKS[i] });
+    g += btn(W - 200, by, 180, 50, "▶ PLAY FROM HERE", 8, { fill: "#b8322a", stroke: "#b8322a" });
+    put("c", g);
+  }
+
+  // Selection screen with LISTEN beside PLAY.
+  {
+    const W = 932, H = 430;
+    let g = rect(0, 0, W, H, "#12101a");
+    g += text(18, 34, "THE WELL-", 9, "#f2c45a") + text(18, 50, "TEMPERED GAME", 9, "#f2c45a");
+    ["BASICS", "BOOK I", "BOOK II", "ART OF FUGUE", "INVENTIONS", "GOLDBERG"].forEach((t, i) => g += btn(18, 72 + i * 44, 150, 34, t, 6.5));
+    const gx = 190, gy = 18, cw = 88, chh = 92;
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const sel = r === 0 && c === 0; g += rect(gx + c * (cw + 5), gy + r * (chh + 6), cw, chh, "#1a1620", { stroke: sel ? "#e8c94a" : "#2a2633", "stroke-width": sel ? 3 : 2 }); g += rect(gx + c * (cw + 5) + 6, gy + r * (chh + 6) + 6, cw - 12, chh - 34, ["#2a2216", "#1a2a3a", "#2a1a2a", "#1a2a1a"][(r + c) % 4]); }
+    const rx = 752, rw = 166;
+    g += text(rx, 32, "THE FIRST", 8, "#ece8f2") + text(rx, 48, "C MAJOR · 4 VOICES", 6, "#a59fb0");
+    for (let i = 0; i < 4; i++) g += btn(rx + i * 42, 60, 38, 30, NAMES[i], 8, { fill: i === 1 ? INKS[i] : "none", stroke: INKS[i], color: i === 1 ? "#05060c" : INKS[i] });
+    ["TEMPO · DEFAULT", "DRUMS · OFF", "CLEAR VOICE · OFF", "HEAR THE SUBJECT"].forEach((t, i) => g += btn(rx, 102 + i * 34, rw, 26, t, 6));
+    g += btn(rx, 262, 112, 56, "▶ PLAY", 11, { fill: "#b8322a", stroke: "#b8322a" });
+    g += btn(rx + 118, 262, 48, 56, "♪", 14, { stroke: "#e8c94a", color: "#e8c94a" });
+    g += text(rx + 142, 334, "LISTEN", 6, "#e8c94a", { "text-anchor": "middle" });
+    g += rect(rx + 112, 256, 60, 84, "none", { stroke: "#e8c94a", "stroke-width": 1, "stroke-dasharray": "4 3" });
+    put("sel", g);
+  }
+
+  // The result card after the crowd left.
+  {
+    const W = 932, H = 430;
+    let g = rect(0, 0, W, H, "#05060c") + roll(0, 0, W, H, 1, 0.45, true);
+    const cx = 286, cy = 60, cw = 360, ch = 310;
+    g += rect(cx, cy, cw, ch, "#1b1823", { stroke: "#b8322a", "stroke-width": 3 });
+    g += text(cx + cw / 2, cy + 50, "THE CROWD LEFT", 13, "#f2c45a", { "text-anchor": "middle" });
+    g += text(cx + cw / 2, cy + 82, "AT BAR 14", 8, "#a59fb0", { "text-anchor": "middle" });
+    g += text(cx + cw / 2, cy + 116, "SCORE 41 · BEST 63", 7, "#ece8f2", { "text-anchor": "middle" });
+    g += btn(cx + 24, cy + 150, cw - 48, 50, "♪ HEAR IT FROM BAR 12", 8, { stroke: "#e8c94a", color: "#e8c94a" });
+    g += btn(cx + 24, cy + 216, (cw - 58) / 2, 50, "▶ AGAIN", 9, { fill: "#b8322a", stroke: "#b8322a" });
+    g += btn(cx + 34 + (cw - 58) / 2, cy + 216, (cw - 58) / 2, 50, "NEXT", 9);
+    put("res", g);
+  }
+})();
+</script>
