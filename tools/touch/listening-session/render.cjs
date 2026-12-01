@@ -35,7 +35,7 @@ const INJECT = process.env.READING ? (() => {
     await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE]) => {
+    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE, process_sets]) => {
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras(); await fm.loadPiece(id);
@@ -81,6 +81,7 @@ const INJECT = process.env.READING ? (() => {
       window.AudioContext = function () { ac = new OfflineAudioContext(2, Math.ceil(SR * dur), SR); return ac; };
       const ch = new chipM.Chip(); window.AudioContext = Real; ch.lag = 0;
       await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[voice].map((n) => n[2]), chipM.openingOf(f));
+      const SM = await import('/src/touch/sampled.ts'); const sets = process_sets.length ? Object.fromEntries(process_sets.map((k) => [k, SM.loadedMidis(k).length])) : undefined;
       const proto = protoById('ladder');
       const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true, ...(MUTE ? { mute: MUTE === 'instruments' ? f.voices.map((_, i) => i).filter((i) => i < n0 && !f.families?.[i]?.startsWith('voice')) : MUTE.split(',').map(Number) } : {}) }, ch);
       g.wall = () => 0;
@@ -98,8 +99,8 @@ const INJECT = process.env.READING ? (() => {
       const u8 = new Uint8Array(st.buffer); let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
-      return { reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
-    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE]).catch((e) => ({ error: String(e) }));
+      return { sets, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean)]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${id}${SUF}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
     fs.writeFileSync(`${outDir}/${id}${SUF}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));

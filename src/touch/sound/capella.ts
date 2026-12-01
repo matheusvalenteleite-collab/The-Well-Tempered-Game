@@ -21,6 +21,8 @@ const SING_REC = { a: 0.025, d: 0, s: 1, r: 0.12 };
 /** The breath before a phrase at -30 dB against the vowel; the consonants at their own levels (vox-cons.ts), trimmed by `cons` dB. */
 const VOX = { breath: -30, cons: 0 };
 /** CAPELLA CHOIR: two more singers to a part. */
+/** The choir's part against a soloist's (its three singers sum about 2 dB louder). */
+const CHOIR_TRIM = 0.84;
 export const CAP_SECTION = { n: 2, cents: 7, lateMs: 16, db: -3.5, pan: 0.035 };
 
 /** A singer (sample: capS, capA, capT, capB), the synthesized glottis standing in until the recordings load. */
@@ -43,14 +45,16 @@ const singer = (sample: "capS" | "capA" | "capT" | "capB", type: "soprano" | "al
 const CONTINUO_ORGAN: Patch = P({ osc: [{ wave: "stopGedackt", gain: 0.73 }, { wave: "sine", octave: 1, detune: 0.9, gain: 0.22 }], chiff: { level: 0.2, time: 0.028, at: 3 }, breath: 0.006, amp: { a: 0.02, d: 0.05, s: 1, r: 0.06 }, send: ORGAN_SEND * 0.6, level: 0.3, pipe: { case: 0.12, cents: 0.6 } });
 
 export const CAPELLA_PATCHES = {
-  capSop: singer("capS", "soprano", 0.6),
-  capAlt: singer("capA", "alto", 0.62),
-  capTen: singer("capT", "tenor", 0.7),
-  capBas: singer("capB", "bass", 0.62),
-  capSopChoir: singer("capS", "soprano", 0.6, true),
-  capAltChoir: singer("capA", "alto", 0.62, true),
-  capTenChoir: singer("capT", "tenor", 0.7, true),
-  capBasChoir: singer("capB", "bass", 0.62, true),
+  // Levels measured (Cum Sancto bars 1-20, computer mix, each singer alone: within 0.6 dB, the bass +1 dB to match), then all +3 dB:
+  // the five singers 1 dB over the whole orchestra (they were 1.9 dB under). The choir's part 1.5 dB under (its three singers add 2 dB).
+  capSop: singer("capS", "soprano", 0.85),
+  capAlt: singer("capA", "alto", 0.87),
+  capTen: singer("capT", "tenor", 0.99),
+  capBas: singer("capB", "bass", 0.98),
+  capSopChoir: singer("capS", "soprano", 0.85 * CHOIR_TRIM, true),
+  capAltChoir: singer("capA", "alto", 0.87 * CHOIR_TRIM, true),
+  capTenChoir: singer("capT", "tenor", 0.99 * CHOIR_TRIM, true),
+  capBasChoir: singer("capB", "bass", 0.98 * CHOIR_TRIM, true),
   capViolin: P({ osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], filter: { freq: 4.5, q: 0.7, env: 1.4, envDecay: 0.2 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.04, d: 0.2, s: 0.88, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.42, sample: "consortViolin", bow: STRING_BOW, one: {} }),
   capViola: P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3.2, q: 0.8, env: 1.6, envDecay: 0.15 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.04, d: 0.2, s: 0.88, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.42, sample: "consortViola", bow: STRING_BOW, one: {} }),
   capOboe: P({ osc: [{ wave: "reed" }, { wave: "sine", gain: 0.4 }], filter: { freq: 4.2, q: 1.4, env: 1.2, envDecay: 0.1 }, amp: { a: 0.03, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.03, d: 0.1, s: 0.92, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.4, sample: "baroqueOboe", bow: WIND_TONGUE, one: {}, wind: "baroqueOboe" }),
