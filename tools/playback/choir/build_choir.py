@@ -133,16 +133,22 @@ def clean(pool, least=0.3):
     return out or pool
 
 
-def sound(a, f0):
-    """Whether a take came through the pitch shift whole: its energy under 0.8 f0 below -40 dB and between
-    its first two harmonics below -30 dB of the whole (D313: rubberband, given a 0.4 s take, once left an
-    E5 shifted to F5 with a subharmonic at -13 dB, heard as a growl an octave down in every note using it)."""
+def _bands(a, f0):
     S = np.abs(np.fft.rfft(a * np.hanning(len(a)))) ** 2
     f = np.fft.rfftfreq(len(a), 1 / SR)
     tot = S.sum() + 1e-20
-    under = S[(f > 60) & (f < 0.8 * f0)].sum() / tot
-    between = S[(f > 1.2 * f0) & (f < 1.8 * f0)].sum() / tot
-    return 10 * np.log10(under + 1e-20) < -40 and 10 * np.log10(between + 1e-20) < -30
+    return (10 * np.log10(S[(f > 60) & (f < 0.8 * f0)].sum() / tot + 1e-20),
+            10 * np.log10(S[(f > 1.2 * f0) & (f < 1.8 * f0)].sum() / tot + 1e-20))
+
+
+def sound(b, f0b, a, f0a):
+    """Whether a take came through the pitch shift whole. build_vowels.py's test (energy under 0.8 f0 below -40 dB, between the
+    first two harmonics below -30 dB: a subharmonic growl rubberband once made) is for one voice; a section's room, breath and
+    spread of four tunings sit at -31 to -34 dB before any shift. So: the same two bands, each within 4 dB of the take's own
+    before the shift (or under the single voice's limits)."""
+    ub, bb = _bands(b, f0b)
+    ua, ba = _bands(a, f0a)
+    return (ub < -40 or ub < ua + 4) and (bb < -30 or bb < ba + 4)
 
 
 def wander(a, rng, cents=WANDER, sigma=0.3):
@@ -386,14 +392,20 @@ for part, (sect, pref, lo_m, hi_m) in VPARTS.items():
         tgt, spread0 = target_db(solo)
         print(folder, f"target K-level {tgt:.2f} dB (set {solo}, spread {spread0:.2f})", flush=True)
         cands = [t for t in takes if t["ev"]["vowel"] == v]
-        # the vowel's own check: envelope far from the vowel's median (distance > max(3 dB, median + 2 MAD)) rejected
+        # the vowel's own check: a take whose 24-band envelope is far from the median of the takes within 3 semitones of its
+        # pitch (RMS dB; the envelope of a high note moves with its sparse harmonics) is rejected when that distance exceeds
+        # max(3 dB, median + 2 MAD) over all the takes; fewer than 4 neighbours: kept
         if len(cands) >= 8:
             envs = np.array([take_envelope(t["a"]) for t in cands])
-            med = np.median(envs, axis=0)
-            dist = np.sqrt(((envs - med) ** 2).mean(axis=1))
-            lim = max(3.0, np.median(dist) + 2 * np.median(np.abs(dist - np.median(dist))) * 1.4826)
+            mids = np.array([t["mid"] for t in cands])
+            dist = []
+            for i, e in enumerate(envs):
+                nb = [j for j in range(len(cands)) if j != i and abs(mids[j] - mids[i]) <= 3]
+                dist.append(np.sqrt(((e - np.median(envs[nb], axis=0)) ** 2).mean()) if len(nb) >= 4 else np.nan)
+            dist = np.array(dist)
+            lim = max(3.0, np.nanmedian(dist) + 2 * np.nanmedian(np.abs(dist - np.nanmedian(dist))) * 1.4826)
             n0 = len(cands)
-            cands = [t for t, d in zip(cands, dist) if d <= lim]
+            cands = [t for t, d in zip(cands, dist) if np.isnan(d) or d <= lim]
             print(folder, f"takes {n0} -> {len(cands)} after the vowel check (limit {lim:.1f} dB)", flush=True)
         os.makedirs(f"{OUT}/{folder}", exist_ok=True)
         notes = list(range(lo_m, hi_m + 1, 2))
@@ -412,7 +424,7 @@ for part, (sect, pref, lo_m, hi_m) in VPARTS.items():
                     key = (id(t), m)
                     if key not in cache:
                         b = shift(t["a"], m - t["mid"])
-                        cache[key] = norm(b) if sound(b, hz(m)) else None
+                        cache[key] = norm(b) if sound(b, hz(m), t["a"], hz(t["mid"])) else None
                     if cache[key] is not None:
                         chosen.append(t)
                         pool.append(cache[key])
@@ -452,7 +464,7 @@ for part, (sect, pref, lo_m, hi_m) in VPARTS.items():
             wob, spread = wobble_db(out[int(0.2 * SR):int(3.1 * SR)])
             shifts = [round(m - t["mid"], 2) for t in chosen]
             rows.append(dict(note=name(m), takes=[f"{t['ev']['piece']}_{t['ev']['part']}@{t['w0']:.1f}s:{t['mid']:.2f}" for t in chosen],
-                             singers=[t["n"] for t in chosen], shifts=shifts, min_abs_shift=round(min(abs(x) for x in shifts), 2),
+                             singers=[t["n"] for t in chosen], singer_ids=sorted({i for t in chosen for i in t["ev"]["ok"]}), shifts=shifts, min_abs_shift=round(min(abs(x) for x in shifts), 2),
                              real=bool(min(abs(x) for x in shifts) <= 0.5), level_wobble_db=round(wob, 2), spread_db=round(spread, 2), target_db=round(tgt, 2)))
             print(folder, name(m), f"{len(chosen)} takes shifts {shifts}", f"singers {[t['n'] for t in chosen]}", f"wobble {wob:.2f} dB", flush=True)
         json.dump(rows, open(f"{OUT}/report-{part}-{v}.json", "w"), indent=1)
