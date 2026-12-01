@@ -5,7 +5,7 @@ const PORT = process.env.PORT || '5300', SR = 32000, MAXS = +(process.env.MAXS |
 const [outDir, ...only] = process.argv.slice(2);
 const list = JSON.parse(fs.readFileSync(process.env.LIST || (__dirname + '/pieces-A.json'), 'utf8'));
 const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '', NO_READING = !!process.env.NO_READING;
-// D1189: FROM_BAR / TO_BAR render a passage (bars inclusive; else bar 1 to MAXS); ARTIC=subject,metre,words gives the piece the band's
+// D1189: FROM_BAR / TO_BAR render a passage (bars inclusive; else bar 1 to MAXS); ARTIC=subject,metre,words(,short: D1277's detached quick notes) gives the piece the band's
 // articulation by the music (src/touch/music-articulation.ts, D1173; words: D1189) on this render's sound only (the game untouched).
 // TEMPO=<factor> (the listening assortment, 1 Dec): the whole piece at this share of the game's tempo, its own tempo map scaled
 // with it (docs/design/LISTENING-ASSORTMENT.md); the clip still reaches about MAXS seconds of sound. BY_SOUND=1 names the files
@@ -88,7 +88,7 @@ const INJECT = process.env.READING ? (() => {
       if (TO_BAR) toBar = TO_BAR;
       const until = Math.min(f.length, fm.barStart(f, toBar + 1) ?? f.length);
       const from = FROM_BAR > 1 ? fm.barStart(f, FROM_BAR) : 0;
-      if (ARTIC) (await import('/src/touch/music-articulation.ts')).MUSIC_ARTICULATION[f.id] = { subject: !!ARTIC.subject, metre: !!ARTIC.metre, words: !!ARTIC.words, sounds: [sound] };
+      if (ARTIC) (await import('/src/touch/music-articulation.ts')).MUSIC_ARTICULATION[f.id] = { subject: !!ARTIC.subject, metre: !!ARTIC.metre, words: !!ARTIC.words, ...(ARTIC.short ? { short: 0.3 } : {}), sounds: [sound] };
       const secs = tsec(until) - tsec(from);
       const dur = secs + 6 + +(PAD || 0); // D1189: PAD=<s> where a tempo map runs slower than the piece's tempo
       if (INJECT) (await import('/src/touch/readings.ts')).READINGS[f.id] = [INJECT];
