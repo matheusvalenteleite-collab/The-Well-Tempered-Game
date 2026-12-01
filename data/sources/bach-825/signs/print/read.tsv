@@ -55,3 +55,31 @@ Corrente	54	R	0	A4	prall	y
 Corrente	55	R	2	D4	prall	y	tonic64 Eb4; Mutopia D4 (the print note not told apart)
 Corrente	59	R	1	A4	prall	y	over the dotted note
 Corrente	60	R	0	chord	fermata	y	final chord
+# --- Sarabande (p. 51-52, PDF 68-69): 3/4, no tempo word. 12 + 16 bars on the print (28; the manifest has 32 and halves 8 + 24: misplaced). Mutopia's bar numbers agree with the print's here. Short trills carry "w"/three-humped shapes; Mutopia calls bar 2's and bar 27's marks mordents: no vertical stroke is visible on them at 300 dpi, so read as prall, unsure.
+Sarabande	2	R	0	Ab4	prall	n	Mutopia/tonic64: mordent; the print's sign shows no stroke
+Sarabande	4	R	0	Eb4	prall	y
+Sarabande	8	R	2.5	Bb4	prall	y
+Sarabande	11	R	2	E4	prall	y
+Sarabande	17	R	2	G5	prall	y
+Sarabande	18	R	2	D5	prall	y
+Sarabande	19	R	0.5	Eb4	prall	y
+Sarabande	19	R	1.5	F#4	prall	y
+Sarabande	19	R	2.5	B4	prall	y
+Sarabande	21	R	0	Eb5	prall	y	three-humped, over a long tied note
+Sarabande	24	R	0.5	A4	prall	y
+Sarabande	24	L	2	Eb3	prall	n	a wavy sign with a hook on its left (Mutopia: a turn-like sign); not settled which
+Sarabande	25	L	2	C3	prall	y	the varied repeat of the second half is written out in the print (bars 25-28)
+Sarabande	26	L	1	E3	prall	y	over E natural 3
+Sarabande	27	R	2.5	A4	prall	n	Mutopia/tonic64: mordent
+Sarabande	28	R	0	chord	fermata	y	end of the movement
+Sarabande	28	L	0	chord	fermata	y
+# --- Menuet I (p. 52-53): no signs anywhere (Mutopia and tonic64 have none either).
+# --- Menuet II (p. 54): small notes (acciaccature) before chords, printed as little slashed eighths; 8 + 8 bars. Mutopia and tonic64 call them small notes.
+Menuet II	8	R	0	D5	small	y	small note before the bar's chord (D5 C5 A4 F4 with the left hand's F3 in tonic64)
+Menuet II	11	R	0	?	small	n	a small note just before the barline: whether it belongs to bar 11 or 12 beat 1 not settled
+Menuet II	12	R	0	?	small	n	a small stroke over beat 1 (tonic64: a trill on Bb4 here)
+Menuet II	15	R	0	Bb4	small	y	small note before the chord (Mutopia Bb4; tonic64 chord Bb4 A4 F4 F3)
+# --- Giga (p. 54-55; the print calls it Gique): C, no tempo word; 4 bars to a system, 16 bars and then 32, no signs but two. The one fermata is at the end.
+Giga	5	R	2	G4	prall	y	tonic64 has this at its bar 5
+Giga	7	R	2	F4	prall	y	tonic64 puts it at bar 6 (numbering differs by one here)
+Giga	48	R	0	chord	fermata	y	over the last note of the second half

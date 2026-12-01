@@ -101,7 +101,7 @@ File: `data/sources/bach-826/signs/print/read.tsv` and `signs.json`.
 Disagreement bars of the manifest in these three movements: not re-read one by one beyond the signs above (the
 bars with signs explain most of them, since verits99 writes ornaments out); the rest remain for the next pass.
 
-## Partita 1 (BWV 825): BG 3 pp. 46-55, PDF pages 62-71 (in progress: Praeludium, Allemande, Corrente read; 2 December session)
+## Partita 1 (BWV 825): BG 3 pp. 46-55, PDF pages 62-71 (all eight movements read)
 
 File: `data/sources/bach-825/signs/print/read.tsv`. Method: each system cropped at 300 dpi and read whole (signs show clearly); positions
 to the nearest half beat; pitches taken from Mutopia's/tonic64's lists where they carry the same sign, otherwise "?" or unsure.
@@ -113,7 +113,14 @@ Every sign Mutopia (public domain) lists in these three movements is in the prin
 | Allemande | 10 short trills, 2 fermatas, 1 faint unsure mark (bar 33) | tonic64's trill on B3 (bar 27, left hand) is there; **the print has 18 + 20 bars, not the manifest's 16 + 16** (halves misplaced) |
 | Corrente | 13 short trills, 1 fermata, 1 unreadable slashed chord (bar 28) | **the manifest's once-through bar map does not follow the print after bar ~28**: Mutopia's bars 64 (two A4 signs) sit at print bar 50 |
 
-Signs print as "w", "n" or three-humped; all are the short trill (prall). Not yet read: Sarabande, Menuets I and II, Giga.
+Signs print as "w", "n" or three-humped; all are the short trill (prall). 
+| Sarabande | 15 short trills, 1 unsure (bar 24 L, a hooked sign), 2 fermatas | **28 bars (12 + 16, the second half's repeat written out varied), not the manifest's 32 (8 + 24)**; Mutopia's bar numbers agree with the print's here |
+| Menuet I | none | (neither Mutopia nor tonic64 has any) |
+| Menuet II | 4 small notes (acciaccature before chords; bars 8, 15 sure, 11 and 12 unsure) | |
+| Giga (print: Gique) | 2 short trills (bars 5, 7), 1 fermata | 16 + 32 bars by my count (manifest: 16 + 24); tonic64 numbers the second trill one bar early |
+
+No tempo word anywhere in Partita 1 (Praeludium, Allemande, Corrente, Sarabande, Menuets, Giga).
+New sign kind for the build: `small` (a printed small note, acciaccatura-like), Menuet II only.
 
 ## Unsure list (not guessed)
 
