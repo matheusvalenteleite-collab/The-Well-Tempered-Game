@@ -204,11 +204,20 @@ export function step(self: ProtoGame): boolean {
     // same bow (a slur), any other join a new bow (bow change); its give-way to the next likewise.
     const bowed = !!vv.patch?.bow && MECH.glenn;
     const place = bowed && self.whole ? wholeAsks(self.whole).get(`${n.voice}:${n.on}`)?.slur : undefined;
-    // PROTOTYPE (MECH.choroFlute, off by default; D1174): CHORINHO's flute tongued on the pulse, slurred between (choro-flute.ts).
+    // D1174, D1175: CHORINHO's flute tongued and slurred by the piece's style (choro-flute.ts choroTongued: fast slur two/tongue two,
+    // moderate slur three/tongue one, slow the group slurred; a note of half a beat or more tongued); how it gives way by the next note's.
     const choro = bowed && choroFluteOn(vv.patch);
-    const tongued = (tick: number) => choroTongued(tick, self.f.tpq);
-    const bowIn: Play = choro ? (jn.legato ? (tongued(n.on) ? { bowChange: true } : { slur: true }) : {}) : bowed && jn.legato ? (place === "mid" || place === "last" ? { slur: true } : { bowChange: true }) : {};
-    const bowOut: Play = choro ? (jn.tie ? { give: tongued(n.on + n.dur) ? "bow" : "slur" } : {}) : bowed && jn.tie ? { give: place === "first" || place === "mid" ? "slur" : "bow" } : {};
+    const tongued = (on: number, dur: number) => choroTongued(inBar(self.f, on), dur, beatOf(self.f, on).ticks, self.f.tpq);
+    const nextIn = (): { on: number; dur: number } | null => {
+      for (let k = self.nextOther; k < Math.min(self.others.length, self.nextOther + 64); k++) {
+        const o = self.others[k];
+        if (o.voice === n.voice && !o.band && o.on >= n.on + n.dur) return o;
+      }
+      return null;
+    };
+    const bowIn: Play = choro ? (jn.legato ? (tongued(n.on, n.dur) ? { bowChange: true } : { slur: true }) : {}) : bowed && jn.legato ? (place === "mid" || place === "last" ? { slur: true } : { bowChange: true }) : {};
+    const nx = choro && jn.tie ? nextIn() : null;
+    const bowOut: Play = choro ? (jn.tie ? { give: tongued(n.on + n.dur, nx?.dur ?? n.dur) ? "bow" : "slur" } : {}) : bowed && jn.tie ? { give: place === "first" || place === "mid" ? "slur" : "bow" } : {};
     // D355: the band's colour where the note starts (colour.ts).
     // D513: and the form's (a subject zone, an episode, the climax): its shelf, room and registration, its level below.
     // D1136: a piece with its own organ line-up (Preset.pieces: the Orgelbüchlein, BWV 582) keeps each line's colour fixed for the piece, as

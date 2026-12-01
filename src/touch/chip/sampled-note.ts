@@ -3,7 +3,7 @@ import type { Play, Voicing } from "./play-types.ts";
 import { bowEntry, CONSONANTS, type GiveWay, giveWayFall, type Patch } from "../sound.ts";
 import { BOW_LAYER_GAIN, chainOf, loaded, type Loaded, loadOne, nearestSample, noteInfo, rateFor, SAMPLED, type SampledInstrument, speakFrom, sustainLoop } from "../sampled.ts";
 import { MECH } from "../../bench/mechanics.ts";
-import { CHORO_FLUTE, choroFluteOn, choroSkip } from "../choro-flute.ts";
+import { choroFluteOn, choroSkip, choroTongue, choroVib, speaksOn } from "../choro-flute.ts";
 /** D1164: an organist's trill note enters its recorded speech this far past where a struck note does (s: MECH.organTrillEntry), and rises over TRILL_KEY_ATTACK (s). */
 export const TRILL_KEY_ATTACK = 0.012;
 import type { Bag } from "./bag.ts";
@@ -50,11 +50,13 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   let baseHz = hz(midi);
   // D358: a bowed string's joined note a new bow stroke (Patch.bow), not a slur. D424: a slur (Play.slur) keeps the bow.
   // D427: how a joined bowed note enters (sound.ts bowEntry): the player's bow change its bite and accent, a slur under the note before.
-  // PROTOTYPE (MECH.choroFlute, off by default; D1174): CHORINHO's flute: a joined note not slurred a flautist's legato tongue
-  // (not a string's bow change), and every tongued note entered where its recording speaks (choro-flute.ts choroSkip).
+  // D1174, D1175: CHORINHO's flute: a joined note not slurred a flautist's legato tongue (not a string's bow change), the piece's
+  // style's (choro-flute.ts choroTongue), and every tongued note entered where its recording speaks (choroSkip).
+  // D1175: PSYCH's flute (Patch.speaks): a detached note entered where its recording speaks; its joined notes as they were.
   const cf = !plucked && !p.trillKey && choroFluteOn(pt);
+  const sp = !plucked && !p.trillKey && !p.legato && speaksOn(pt);
   const entry0 = bowEntry(pt.bow, p, plucked);
-  const entry = cf && entry0 && !p.slur ? { skip: 0, ...CHORO_FLUTE.tongue } : entry0;
+  const entry = cf && entry0 && !p.slur ? { skip: 0, ...choroTongue() } : entry0;
   const play = (set: string, m: number, r: Loaded, mult: number, gain: number, choir?: { delay: number; shelf: number }) => {
     const src = bag.src(ctx.createBufferSource());
     src.buffer = r.buffer;
@@ -85,7 +87,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     // Joined on the organ (legato): the pipe already speaking, past its attack. D358: a bowed string's a new stroke (Patch.bow).
     // D357: a new note on a recorded pipe enters its speech near where it sounds (SampledInstrument.speak).
     // D1164: an organist's trill note: the pipe's speech entered past its slow build (TRILL_KEY_SKIP s), a short soft onset.
-    const from = r.onset + (cf && !p.slur ? choroSkip(r.speech, !!p.legato) : p.trillKey && !plucked ?speakFrom(inst, r) + MECH.organTrillEntry : p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? lhSkip : speakFrom(inst, r));
+    const from = r.onset + ((cf && !p.slur) || sp ? choroSkip(r.speech, !!p.legato) : p.trillKey && !plucked ?speakFrom(inst, r) + MECH.organTrillEntry : p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? lhSkip : speakFrom(inst, r));
     src.start(t + (choir?.delay ?? 0), from);
     srcs.push({ src, set, m, mult });
     if (chain) self.chainOn(src, g, gain, r, chain, t, from, end + 0.5, midi, 440 * 2 ** ((m - 69) / 12), pt.syllable ? scoopShift(p.legato && p.from !== undefined ? (p.from - midi) * 100 : -pt.syllable.scoop, (p.legato && p.from !== undefined ? Math.sign(midi - p.from) || 1 : 1) * pt.syllable.over, p.legato ? 0.08 : 0.07) : 0, mix, bag, (s) => srcs.push({ src: s, set, m, mult }));
@@ -471,9 +473,10 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     for (const d of det) depth.connect(d);
     lfo.start(t);
   }
-  // PROTOTYPE (MECH.choroFlute "choroVib", D1174): a flautist's light vibrato on a long note only, the air and the pitch together, after it has spoken.
-  const cv = CHORO_FLUTE.vib;
-  if (cf && MECH.choroFlute === "choroVib" && !xvib && end - t >= cv.min) {
+  // D1175: a flautist's vibrato on a note long enough for it, by the piece's style (choro-flute.ts choroVib: none on the short notes, a little varied
+  // from note to note), the air and the pitch together, after it has spoken.
+  const cv = cf && !xvib ? choroVib(end - t, midi * 7919 + Math.round(at * 1000)) : null;
+  if (cv) {
     const lfo = bag.src(ctx.createOscillator());
     lfos.push(lfo);
     lfo.frequency.value = cv.rate;

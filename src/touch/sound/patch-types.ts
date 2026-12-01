@@ -146,8 +146,10 @@ export interface Patch {
    * player's bow change STRING_BOW_CHANGE, a slur STRING_SLUR (bowEntry, giveWayFall).
    */
   bow?: { skip: number; a: number; join?: BowEntry };
-  /** PROTOTYPE (MECH.choroFlute, off by default; D1174): CHORINHO's flute, played as a choro flautist plays it (src/touch/choro-flute.ts) when the switch is on. */
+  /** D1174, D1175: CHORINHO's flute, played as a choro flautist plays it, by the piece (src/touch/choro-flute.ts); MECH.choroFlute "off" gives the old sound. */
   choroFlute?: boolean;
+  /** D1175: a wind's detached note entered where its recording speaks (choro-flute.ts choroSkip), not in its slow swell from silence (PSYCH's flute); MECH.choroFlute "off" gives the old onsets. */
+  speaks?: boolean;
   /**
    * D365 (SOUND-PRINCIPLES.md §10): on a phone only, a high shelf of `db` from `hz` up (chip.ts sampledNote):
    * a bass instrument's upper partials, the band its small speaker gives, lifted (never its fundamental,
