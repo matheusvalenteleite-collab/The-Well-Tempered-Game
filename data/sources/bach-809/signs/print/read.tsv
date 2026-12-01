@@ -1,0 +1,143 @@
+# English Suite 4 (BWV 809), signs read by eye from the Bach-Gesellschaft print, Band 13.2, pp. 41-52 (archive.org PDF pages 216-227). 1 December 2026, D1151 (a): no second sign source exists, so every sign is read.
+# movement	bar	staff	pos	pitch	sign	sure	note
+# Bar numbers are verits99's (the manifest's): matched to the print by the pitches of his written-out figures (the print's page layout is not a bar count: p. 41 has 21 bars, p. 42 21, p. 43 23, p. 44 about 21, p. 45 about 23). Where the print has the short wavy sign verits99 writes a 5-7 note alternation (a long trill); the print's short sign wins, play the sign.
+# --- Prelude (BG pp. 41-45, C, no tempo word; heading "Prelude." is "Prélude."). Opening, bars 1-21 (p. 41) then the recapitulation (bars 90-105, p. 45) carry the same signs on the same figures.
+Prelude	2	R	3	F5	prall	y	dotted figure on beat 4; verits99 writes 6 notes
+Prelude	4	L	3	D4	prall	y	
+Prelude	9	L	3	C4	prall	y	
+Prelude	12	R	0	G5	turn	y	a small lying-eight sign (a turn, "∞") over the first note; verits99 writes 6 notes
+Prelude	12	R	1	E5	prall	y	
+Prelude	13	R	3	F5	prall	y	
+Prelude	13	L	1	C4	prall	y	
+Prelude	15	L	1	Bb3	prall	y	
+Prelude	22	R	1.5	E5	prall	n	the sign is over the beam's third note; verits99 writes E D C D E
+Prelude	36	R	3.5	Bb4	prall	y	verits99 writes Bb A G A
+Prelude	75	R	3.5	A4	prall	y	verits99 writes A G F G
+Prelude	90	R	3	F5	prall	y	recapitulation (as bar 2)
+Prelude	92	L	3	D4	prall	y	as bar 4
+Prelude	97	L	3	C4	prall	y	as bar 9
+Prelude	100	R	0	G5	turn	y	as bar 12
+Prelude	100	R	1	E5	prall	y	
+Prelude	101	R	3	F5	prall	y	as bar 13
+Prelude	101	L	1	C4	prall	y	
+Prelude	103	L	1	Bb3	prall	y	as bar 15
+# verits99's long written-out trills with no sign in the print (play plain):
+Prelude	3	L	3	F4	none	y	5-note alternation
+Prelude	3	L	1	F4	none	y	3 notes
+Prelude	17	R	3	F5	none	y	6 notes
+Prelude	28	L	1	C3	none	y	6 notes
+Prelude	39	R	1	D5	none	y	6 notes
+Prelude	55	R	3	C5	none	y	5 notes
+Prelude	84	R	1	A5	none	y	5 notes
+Prelude	91	L	3	F4	none	y	5 notes (as bar 3)
+Prelude	105	R	3	F5	none	y	6 notes (as bar 17)
+# --- Allemande (BG pp. 46-47, C, upbeat, 24 bars; no tempo word; heading "Allemande."). Triplet sixteenths are marked "3" in the print. verits99 writes the signs out as trills of 3-6 notes.
+Allemande	2	R	1	G4	prall	n	pitch by verits99's figure
+Allemande	2	R	3	A4	prall	n	
+Allemande	3	L	1	G3	prall	n	
+Allemande	3	L	3	A3	prall	n	
+Allemande	5	R	3	C5	prall	y	
+Allemande	14	R	1.5	G5	prall	n	verits99 writes G F E
+Allemande	14	R	3.5	F5	prall	n	verits99 writes F E D
+Allemande	18	R	3	Bb4	prall	n	
+Allemande	19	L	1	Bb3	prall	n	
+Allemande	19	R	3	A4	prall	n	
+Allemande	20	L	1	A3	prall	n	
+Allemande	20	R	3.5	Bb4	prall	n	
+# --- Courante (BG pp. 48-49, 3/2, upbeat, 20 bars; heading "Courante."; no tempo word). Position in quarters from the bar's start (a bar is 6 quarters). Each sign is the short wavy line; verits99 writes 3-12 notes out (the print's short sign wins). Signs by bar read at 220 dpi, positions to the nearest half beat.
+Courante	1	R	5	C5	prall	n	
+Courante	2	L	5	C4	prall	n	
+Courante	3	R	5	A5	prall	n	
+Courante	4	R	0	E5	prall	y	
+Courante	5	R	0	F5	prall	y	
+Courante	5	R	4	C5	prall	y	
+Courante	6	R	0	B4	prall	y	
+Courante	7	R	4	E5	prall	y	verits99 writes 11 notes
+Courante	9	R	2	C5	prall	y	verits99 writes 11 notes
+Courante	10	R	0	Bb4	prall	y	
+Courante	10	R	2.5	Eb4	prall	n	on the lower voice (sign below the staff's inner note)
+Courante	11	R	4	D5	prall	y	
+Courante	12	R	0	C5	prall	y	
+Courante	12	R	2	Bb4	prall	y	
+Courante	12	R	4	Bb4	prall	y	
+Courante	12	L	0	G3	prall	y	
+Courante	13	R	4	E5	prall	y	
+Courante	14	R	0	F5	prall	y	
+Courante	14	R	4	Bb4	prall	y	
+Courante	15	R	4	C5	prall	y	
+Courante	16	R	0	D5	prall	y	
+Courante	17	R	4	F5	prall	y	
+Courante	18	R	4	F5	prall	y	
+Courante	19	R	0	Bb4	prall	y	
+Courante	19	R	2	Bb4	prall	y	
+Courante	19	R	4	A4	prall	y	
+Courante	11	R	2	Eb5	none	y	verits99 writes a 12-note trill; no sign in the print
+# --- Sarabande (BG pp. 48-49, 3/4, 24 bars, no upbeat; heading "Sarabande."; no tempo word). The first half is bars 1-8 (p. 48), the second 9-24; repeat signs at both ends. Several signs sit on long trills verits99 writes out over beats 1-3; the print's sign is short.
+Sarabande	4	R	0	Bb4	prall	y	
+Sarabande	5	R	1	C5	prall	y	verits99 writes a 14-note trill from beat 0.75
+Sarabande	9	R	2	F5	prall	n	near the end of the bar in the print; verits99's trill runs from 0.75 on
+Sarabande	10	R	1	D5	prall	n	
+Sarabande	12	R	0	G5	prall	n	
+Sarabande	14	R	1	Eb5	prall	y	
+Sarabande	15	R	1	Bb5	prall	y	
+Sarabande	21	R	2	F4	prall	n	inner (lower) voice
+Sarabande	22	R	1	C5	prall	y	
+Sarabande	22	L	2	Ab3	prall	y	
+# --- Menuet I (BG pp. 49-50, 3/4, 32 bars once through, print has 1st and 2nd endings at bars 16 and 32; heading "Menuet I."; no tempo word). verits99 writes every sign as a long trill (11-23 notes); the print has the short sign.
+Menuet I	1	R	1	A4	prall	y	
+Menuet I	4	R	0	C5	prall	y	verits99 writes 23 notes
+Menuet I	5	R	1	Bb4	prall	y	
+Menuet I	9	R	1	C5	prall	y	
+Menuet I	11	R	1	G5	prall	y	
+Menuet I	15	R	1	E5	prall	y	
+Menuet I	16	R	1	A4	prall	n	in the first ending (as bar 1); verits99's bar 16 not checked
+Menuet I	17	R	1	G5	prall	y	
+Menuet I	19	R	1	A5	prall	y	
+Menuet I	29	R	1	G5	prall	y	
+# --- Menuet II (BG p. 50, 3/4, 32 bars once through; heading "Menuet II."; no tempo word). The first ending (bar 8) carries the sign too. Da capo Menuet I is not a copy in the print (a direction only).
+Menuet II	2	R	0	D5	prall	y	verits99 writes 8 notes
+Menuet II	4	L	0	D3	prall	y	
+Menuet II	8	R	0	D5	prall	y	both the first and the second ending; verits99 writes 21 notes
+Menuet II	14	R	1	Eb5	prall	y	
+Menuet II	16	R	1	F5	prall	y	
+Menuet II	21	R	1	C5	prall	y	
+Menuet II	26	R	0	D5	prall	y	
+Menuet II	28	L	0	D3	prall	y	
+Menuet II	15	R	0	Eb5	none	y	verits99 writes a 7-note trill; none in the print
+Menuet II	17	R	0	F5	none	y	3 notes
+# --- Gigue (BG pp. 50-52, 12/8, upbeat, 52 bars; heading "Gique." (BG's spelling); no tempo word). Positions in quarters (a bar is 6 quarters, the dotted quarter is 1.5). In the second half the print puts nine of the signs in parentheses (the Bach-Gesellschaft's way of marking a sign taken over by analogy, the editors', not the source's): bars 31 (L, beat 4.5), 33 and 34 (R, both), 39 (R, both), 40 (R, 1.5), 41 (L, 4.5). Whether the build plays bracketed signs is a ruling for the owner (D1151 says the print's signs; these are the print's, but bracketed).
+Gigue	7	R	1.5	F5	prall	y	verits99 writes 7 notes
+Gigue	8	R	3	C5	prall	n	
+Gigue	9	R	0	C5	prall	y	
+Gigue	9	R	3	C5	prall	y	
+Gigue	10	L	3	D3	prall	y	
+Gigue	11	L	0	D3	prall	y	
+Gigue	11	L	3	D3	prall	y	
+Gigue	12	R	3	F5	prall	y	
+Gigue	13	R	0	F5	prall	y	
+Gigue	13	R	3	F5	prall	y	
+Gigue	14	R	4.5	F5	prall	y	
+Gigue	18	L	1.5	F3	prall	y	
+Gigue	21	R	0	G5	prall	y	
+Gigue	21	R	3	G5	prall	y	
+Gigue	22	R	0	G5	prall	y	
+Gigue	22	R	3	G5	prall	y	
+Gigue	30	L	1.5	A3	prall	y	
+Gigue	30	L	4.5	A3	prall	y	
+Gigue	31	L	1.5	A3	prall	y	
+Gigue	31	L	4.5	A3	prall	y	sign in parentheses: the editor's (BG) addition
+Gigue	32	R	4.5	D5	prall	y	verits99 writes 7 notes
+Gigue	33	R	1.5	A5	prall	y	sign in parentheses: the editor's (BG) addition
+Gigue	33	R	4.5	A5	prall	y	sign in parentheses: the editor's (BG) addition
+Gigue	34	R	1.5	A5	prall	y	sign in parentheses: the editor's (BG) addition
+Gigue	34	R	4.5	A5	prall	y	sign in parentheses: the editor's (BG) addition
+Gigue	39	R	1.5	D5	prall	y	sign in parentheses: the editor's (BG) addition
+Gigue	39	R	4.5	D5	prall	y	sign in parentheses: the editor's (BG) addition
+Gigue	40	R	1.5	D5	prall	y	sign in parentheses: the editor's (BG) addition
+Gigue	41	L	1.5	D3	prall	y	
+Gigue	41	L	4.5	D3	prall	y	sign in parentheses: the editor's (BG) addition
+Gigue	42	L	1.5	D3	prall	y	
+Gigue	49	R	0	C6	prall	y	
+Gigue	49	R	3	C6	prall	y	
+Gigue	50	R	0	C6	prall	y	
+Gigue	50	R	3	C6	prall	y	
