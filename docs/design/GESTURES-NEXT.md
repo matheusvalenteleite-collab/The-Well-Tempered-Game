@@ -20,7 +20,7 @@ Decision numbers: the gesture block D1240-D1249 (D1240, D1241 used; next D1242).
   against 0.2-0.7 kHz) and its swing at the shake's rate; loudness by ebur128 windows. Restart vite after editing src.
 
 ## Next, in this order
-1. **The released shakes' reach (D1240's audit; built, OFF, waiting for the owner's ear).** On SWITCHED-ON, GAME BOY and TOMITA the
+1. **DONE (D1242, WTC 3.66; the owner said yes on 1 Dec). The released shakes' reach (D1240's audit).** On SWITCHED-ON, GAME BOY and TOMITA the
    big stages need a firm, sustained shake: a modest shake (±0.02-0.03 of the bar at 3-5 Hz) on a half-second note reaches only the
    first, mildest stage (measured: energy 0.26 at 0.5 s, 0.4 at 1.5 s). `SHAKE_REACH.gain` (src/touch/synth-hands.ts, 1 = as before)
    multiplies the shake's energy; 2.2 proposed (0.6 by 0.5 s). A/B page: https://claude.ai/artifact/9yybZKNGX4vmStkARHSHwK (send it to
