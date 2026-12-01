@@ -24,7 +24,7 @@ for (const [lab, preset, kind, voices, midis, xp] of SOUNDS) for (const v of voi
   jobs.push(J(`${n}-shake`, preset, v, { touch: 0.5, hands: h }, { every: [0.1, { kind: 'shake', e: 1 }] }));
   jobs.push(J(`${n}-shake.5`, preset, v, { touch: 0.5, hands: h }, { every: [0.1, { kind: 'shake', e: 0.5 }] }));
 }
-// D1168, round two: SET=bold measures the candidates of synth-lab.ts instead (each job carries its `lab`).
+// D1169, round two: SET=bold measures the candidates of synth-lab.ts instead (each job carries its `lab`).
 if (process.env.SET === 'bold') {
   jobs.length = 0;
   const B = [['son', 'analog', 'switchedOn', [0, 4]], ['gb', 'gameboy', 'gameboy', [0, 4]], ['tom', 'tomita', 'tomita', [0, 4]]];

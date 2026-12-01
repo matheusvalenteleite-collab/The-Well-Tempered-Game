@@ -885,7 +885,7 @@ export class Chip {
    * before their recording arrives are synthesized.
    */
   prepare(pitches: number[], lead: number[] = [], opening?: Opening): Promise<void> {
-    // D1168: SWITCHED-ON's analog filters (an audio worklet) loaded where the sound has hands (used only under MECH.synth).
+    // D1169: SWITCHED-ON's analog filters (an audio worklet) loaded where the sound has hands (used only under MECH.synth).
     const vcf = HANDS_OF[preset().id] ? vcfLoad(this.ctx) : Promise.resolve(false);
     const phone = typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
     // D578: a piece's own line-up on the sound (Preset.pieces) before its recordings are planned (its own alone loaded);

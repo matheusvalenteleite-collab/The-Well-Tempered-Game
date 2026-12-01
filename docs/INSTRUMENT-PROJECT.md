@@ -164,7 +164,7 @@ a switch that is off by default. Workers report findings and clips, never progre
 | SWITCHED-ON I/7 prelude: articulation study; into the main game | 1 | priority piece |
 | trills and ornaments on every instrument (I/7 fugue; D1164) | 1 | study (cross-cutting) |
 | BERLIN SCHOOL: top voice; a DUB instrument? | 4 | the owner decides |
-| TOMITA: echo by gameplay; balance; the bass | 3/4 | study |
+| TOMITA: echo by gameplay; balance; the bass | 3/4 | the echo by gameplay taken by the Batch 3 gestures session (D1169: the push sets the echo's presence, behind MECH.synth); balance and bass: study |
 | VOCAL SYNTH and SOLO VOICES (II/10 on SOLO VOICES) | 4 | study (big); waits until after the CHORINHO, PSYCH and fault rounds (the owner) |
 | every other instrument | | the owner's input awaited |
 

@@ -1,5 +1,5 @@
 /**
- * D1168: TWO ANALOG-STYLE FILTERS FOR SWITCHED-ON'S PUSH, AS AN AUDIO WORKLET (synth-lab.ts "ladder", "morph"). The browser's own
+ * D1169: TWO ANALOG-STYLE FILTERS FOR SWITCHED-ON'S PUSH, AS AN AUDIO WORKLET (synth-lab.ts "ladder", "morph"). The browser's own
  * filters (biquads) are clean second-order sections: no saturation, no self-oscillation, the resonance a thin peak. Here:
  *   mode 0, THE MOOG LADDER: four one-pole stages in series with the output fed back to the input (resonance 0..4, 4 the edge of
  *     oscillation), tanh saturation at the input and in the loop (the drive), run twice per sample (2× oversampled) so a high cutoff

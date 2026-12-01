@@ -1,5 +1,5 @@
 /**
- * D1168, BATCH 3 ROUND TWO MADE TO SOUND: SWITCHED-ON's bolder flick, push and shake, GAME BOY's and TOMITA's hands (MECH.synth only;
+ * D1169, BATCH 3 ROUND TWO MADE TO SOUND: SWITCHED-ON's bolder flick, push and shake, GAME BOY's and TOMITA's hands (MECH.synth only;
  * the candidates and numbers in src/touch/synth-lab.ts). Two parts, as the first round's (hands.ts):
  *   handsChain: the nodes a player's note needs in its chain before it sounds (a ladder or multimode filter, a phaser, a gate, a ring
  *     modulator, a bit-crusher), each transparent at rest, so a note whose thumb never moves sounds as the patch does;
@@ -503,10 +503,10 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
 
 /**
  * The round-two push's level trims (dB at half and full push, strong and soft sides; D508: within about 1 LU on the phone model),
- * fitted by tools/touch/gesture/calib-synth.cjs SET=bold (D1168: each the mean of the lead's and the bass's, against the note at rest;
+ * fitted by tools/touch/gesture/calib-synth.cjs SET=bold (D1169: each the mean of the lead's and the bass's, against the note at rest;
  * the phone's on a phone context through the phone model, the full band's on a computer's).
  */
-/** The ring modulator's level on a phone at its full depth (dB; measured, D1168). */
+/** The ring modulator's level on a phone at its full depth (dB; measured, D1169). */
 export const RING_PHONE_DB = -2.5;
 export const BOLD_TRIM: Record<string, Record<"phone" | "full", { strong: readonly [number, number]; soft: readonly [number, number] }>> = {
   ladder: { phone: { strong: [-1.6, -1.3], soft: [-0.3, 1] }, full: { strong: [-0.2, 0], soft: [-0.6, 0] } },
@@ -520,5 +520,5 @@ export function boldTrimDb(push: string, v: number, phone: boolean, _bass: boole
   if (!t) return 0;
   const x = Math.abs(v);
   const [h, f] = v >= 0 ? t.strong : t.soft;
-  return x <= 0.5 ? h * (x / 0.5) : h + (f - h) * ((x - 0.5) / 0.5);
+  return (x <= 0.5 ? h * (x / 0.5) : h + (f - h) * ((x - 0.5) / 0.5)) || 0;
 }

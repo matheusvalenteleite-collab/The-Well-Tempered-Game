@@ -1,5 +1,5 @@
 /**
- * D1168, BATCH 3 ROUND TWO: THE BOLDER DESIGNS AS SWITCHABLE CANDIDATES (MECH.synth, developer view only, OFF for every player).
+ * D1169, BATCH 3 ROUND TWO: THE BOLDER DESIGNS AS SWITCHABLE CANDIDATES (MECH.synth, developer view only, OFF for every player).
  * The owner (1 Dec 2026, on D1159's page): the gestures "a bit too shy"; "Let's be more creative"; "We have to try out as many things
  * as possible in the next listening page". Each gesture of each Batch 3 sound has candidates; SYNTH_LAB names the one in use (the
  * defaults are my picks, the listening page renders the others by setting it). Nothing here sounds unless MECH.synth is on.
