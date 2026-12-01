@@ -15,3 +15,15 @@ Allemanda	15	L	1	D#2	D2	wrong-note	y	a sharp, below the staff (markpearse Eb2)
 Allemanda	18	L	1	F#3	F#3	agrees	y	on the F line (markpearse G3 wrong)
 Allemanda	19	R	2.875	A#3	A3	wrong-note	y	a sharp before the note on the second ledger line (markpearse Bb3)
 Allemanda	20	R	3.75	F#5	F#5	layout	y	verits99's first pass ends with the upbeat for the repeat of the second half
+# --- Toccata (BG 3 pp. 117-121, fourth run; markpearse is the only second source; bars 1-16 and the other bars where the two agree not re-read). Page 116's bars (1-16) were looked at in the third run; their disagreement bars are not yet read.
+Toccata	18	L, R	0.375; 0.875	F4, F5 (natural sign seen; the arpeggio is the diminished seventh D F G# B D F G#)	F#4, F#5	wrong-note	y	markpearse right; p.117
+Toccata	25	R	2	not read (the print's chord and what is printed after it)	E5 Eb5 E5 Eb5 E5 Eb5 written out	unread	n	markpearse has Eb5 prall with a grace E5; the print has a wavy sign near here (read.tsv, unsure)
+Toccata	26-31, 41, 53, 54, 64, 69, 70, 78, 82, 83	R, L	0 and/or 2	a plain eighth with the short-trill sign (read.tsv), no written-out notes	verits99 writes a four-note trill out (upper note, main note, upper, main)	written-out-ornament	y	markpearse has the sign on the main note (one step below verits99's first note); read.tsv uses markpearse's pitch; the build should play the sign, not verits99's notes
+Toccata	34	R	1	an eighth rest (no note)	G4	extra	n	verits99 has a note the print lacks; markpearse has none
+Toccata	40	L	2.5	C#3 (sharp seen before the note)	C#3	agrees	n	markpearse C3 wrong
+Toccata	45	L	1.75	D3 (no accidental seen)	Eb3	wrong-note	n	markpearse right if no sharp; the sign may be faint
+Toccata	50	R	0	G4 (dotted eighth, tied from bar 49's last G4)	G4	tie	n	markpearse omits the tied note
+Toccata	65	R	1	A4	A4	agrees	y	markpearse B4 wrong
+Toccata	81	L	2.25	C#2 (sharp seen below the staff)	C2	wrong-note	y	markpearse right
+Toccata	90	L	2; 3	not read (chord notes G3 or F#3)	G3 at 2, F#3 at 3	unread	n	markpearse F#3 at 2 only
+Toccata	105	L	1.87	Bb3 probable (a natural follows in the next group)	Bb3	agrees	n	markpearse B3

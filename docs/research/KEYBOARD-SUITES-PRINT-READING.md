@@ -15,7 +15,7 @@ movements, signs only); second run 1 December 2026 (the rest of Partita 2, and i
 | (c) tempo words and metre changes | every movement's heading (121); the files' metre changes: Partita 2 Sinfonia, Partita 4 Ouverture, English Suite 6 Prelude |
 | (d) spot checks where two sources agree | Partitas 1 and 5 (15 movements): about 3 movements |
 
-**Done so far: Partita 2 whole** (6 movements, 14 printed pages, 379 bars; every sign and every disagreement bar
+**Done so far: Partita 6's Toccata (pp. 117-121, fourth run), Partita 2 whole** (6 movements, 14 printed pages, 379 bars; every sign and every disagreement bar
 except three, below) **and Partita 6's Allemanda** (2 pages, 20 bars). **Remaining:** about 200 pages: the rest of
 Partita 6 (Toccata pp. 116-121, then Corrente, Air, Sarabande, Tempo di Gavotta, Gigue, pp. 124 on), then Partitas
 1, 3, 4, 5, the French Suites, the English Suites. At this run's pace (one partita with its disagreement bars per
@@ -141,9 +141,18 @@ Allemanda (pp. 122-123): signs in `read.tsv`, disagreement bars in `notes.tsv`. 
 no tempo word. The Toccata (pp. 116-121) is the next movement to read; its last page was looked at only for the
 ending (fermata on the final chord).
 
-Toccata page 116 (third run): no wavy sign on the whole page; the half-note chords carry a double slash through the stem (a
-repeated-chord / tremolo abbreviation) and there are small slashed notes. **Question for the owner:** how are the slashed chords to
-be played (as written-out repetition, as a sustained chord, or left as the file has them)? Nothing is entered until you say.
+Toccata (BG 3 pp. 116-121, fourth run, 1 December 2026): **read, pp. 117-121 whole.** Owner's ruling: the half-note chords that look
+slashed are plain half notes (nothing entered); the hooked marks on stems are eighth-note flags, not small notes. The page-to-bar map by
+verits99's numbering: p.116 bars 1-16, p.117 17-36, p.118 37-54, p.119 55-72, p.120 73-92, p.121 93-108 (verits99's bars match the print here).
+- **Signs: 22 short trills (prall) and the final fermata** (`read.tsv`). Each sits on a plain eighth at the top of a beat (beat 0 or 2) in
+  a run of sixteenths; verits99 writes each out as a four-note figure (upper note, main, upper, main). markpearse has the sign on the main
+  note, one step below verits99's first note, and the print agrees with markpearse: bars 25 (unsure), 26, 27 (two), 28, 30 (two), 31, 41, 53, 54 (two),
+  64, 69 (two), 70, 78 (two), 82 (two), 83; bar 35 beat 2 a further unsure sign. The build should play the sign, not verits99's notes. No other
+  ornament on pp. 117-121; no arpeggio, no small notes.
+- **Disagreement bars** (`notes.tsv`, 14 rows): verits99 wrong in bar 18 (F natural, not F#; markpearse right), bar 45 (D3 not Eb3, unsure), bar 34
+  (an extra G4 at beat 1); markpearse wrong in bars 40, 65, 105 (unsure); markpearse right in bar 81 (C#2). Bar 50 is a tie question (G4 tied in from bar 49).
+  **Not read:** bar 25's chord and bar 90's left-hand chord (unsure); the other disagreement bars on p.116 (bars 1-16).
+- Tempo: no word, cut time, no metre change (done in the first run).
 
 ## Partita 1 (BWV 825): BG 3 pp. 46-55, PDF pages 62-71 (all eight movements read)
 
