@@ -127,7 +127,7 @@ test("D1199: the engine: the pedalboard (two clips, a wah, a ping-pong echo) onl
   const count = (m: FakeNode[], f: (k: string) => boolean) => kinds(m).filter(f).length;
   assert.equal(count(on.made, (k) => k.includes("shaper")) - count(a.made, (k) => k.includes("shaper")), 2);
   assert.equal(count(on.made, (k) => k.toLowerCase().includes("delay")) - count(a.made, (k) => k.toLowerCase().includes("delay")), 2);
-  assert.equal(count(on.made, (k) => k.endsWith(":peaking")) - count(a.made, (k) => k.endsWith(":peaking")), 1);
+  assert.equal(count(on.made, (k) => k.endsWith(":bandpass")) - count(a.made, (k) => k.endsWith(":bandpass")), 1);
   on.sd.guitar!({ kind: "fx", fuzz: 1, wah: 1, pos: 0.3 });
   on.sd.guitar!({ kind: "hard" });
   on.sd.stop(1.5);
@@ -135,4 +135,26 @@ test("D1199: the engine: the pedalboard (two clips, a wah, a ping-pong echo) onl
   // a band note (not the player's) never has it, even if asked
   const band = await fuzzNote({ lead: false, guitar: { fx: { beat: 0.5 } } });
   assert.equal(count(band.made, (k) => k.includes("shaper")), count(a.made, (k) => k.includes("shaper")));
+});
+
+test("D1241: released: play.html's load (applyGuitarTilt) turns PSYCH's pedalboard on with the guitarist's hands", async () => {
+  const store = new Map<string, string>();
+  (globalThis as unknown as { localStorage: Storage }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) } as Storage;
+  const { applyGuitarTilt } = await import("../src/bench/new-mech.ts");
+  try {
+    PSYCH_FX.on = false;
+    assert.equal(applyGuitarTilt(), true);
+    assert.equal(PSYCH_FX.on, true);
+  } finally {
+    PSYCH_FX.on = false;
+    resetMech();
+  }
+});
+
+test("D1240: the shake is the boldest gesture: a modest shake is the whole wah (GAIN), the band a resonant one swept over three octaves", () => {
+  assert.ok(WAH.gain >= 2);
+  assert.ok(Math.log2(WAH.toe / WAH.heel) >= 2.8);
+  assert.ok(WAH.q >= 4);
+  const f = new FxHand(0, 0.5);
+  assert.equal(f.read(100, 0.5, 0, 0.4).wah, Math.min(1, 0.4 * WAH.gain));
 });

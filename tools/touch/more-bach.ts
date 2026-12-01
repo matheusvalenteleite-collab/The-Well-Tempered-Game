@@ -2597,7 +2597,62 @@ const ORGAN_FUGUES: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+/**
+ * D1202: Clavier-Übung III's large settings with the hymn as a cantus (the owner, 1 Dec 2026: "proceed with the organ works", choosing best where
+ * in doubt): 669, 670, 671 (the Kyrie trilogy, stile antico), 678 (the Commandments, the hymn in canon), 680 (Wir glauben, the "Giant fugue"), 682 (Vater
+ * unser, the hymn in canon). Urs Metzger's Mutopia LilyPond (Edition Peters 8662/8661, CC BY-SA 3.0), kept as fetched. The signs read against the
+ * Bach-Gesellschaft print (Band 3, pp. 184-193, 206-209, 212-215, 217-222): the files and the print agree sign for sign (682's 25 included). The hymn lines (the cantus) are the band's, never the player's (the owner's ruling on long-note cantus lines); the
+ * pedal in 680 (its ostinato) is the band's too; the slow stile antico lines of 669-671 are offered (the counterpoint; choose best).
+ */
+const CU3_CANTUS: Spec[] = [
+  {
+    id: "bwv669", collection: "cu3", number: 2, title: "Kyrie, Gott Vater in Ewigkeit, BWV 669", short: "KYRIE, GOTT VATER IN EWIGKEIT · CANTO FERMO IN SOPRANO",
+    bwv: "669", key: "g", dir: "clavier-uebung-3", lyDir: "mutopia/BWV669", mutopia: 1274, ly: "bwv669.ly", mid: "bwv669.mid",
+    lyVoices: ["right/v1", "right/v2", "left/v3", "pedal"], lyAside: { "left/v4": "left/v3", "left/v5": "left/v3" },
+    keepOrnaments: true, voiceNames: ["Soprano (hymn)", "Alto", "Tenor", "Pedal"], playable: [1, 2], defaultVoice: 1, entries: false,
+    credit: CU3_MUTOPIA(1274, "EDITION PETERS 8662"),
+  },
+  {
+    id: "bwv670", collection: "cu3", number: 3, title: "Christe, aller Welt Trost, BWV 670", short: "CHRISTE, ALLER WELT TROST · CANTO FERMO IN TENORE",
+    bwv: "670", key: "c", dir: "clavier-uebung-3", lyDir: "mutopia/BWV670", mutopia: 1275, ly: "bwv670.ly", mid: "bwv670.mid",
+    lyVoices: ["right/v1", "right/v2", "left/v3", "pedal"],
+    // D1202: the hymn's trills written on the tied second semibreve (bars 15, 34, 50; the print has them there) sound where written.
+    keepOrnaments: true, signSplitsTie: true,
+    voiceNames: ["Soprano", "Alto", "Tenor (hymn)", "Pedal"], playable: [0, 1], defaultVoice: 0, entries: false,
+    credit: CU3_MUTOPIA(1275, "EDITION PETERS 8662"),
+  },
+  {
+    id: "bwv671", collection: "cu3", number: 4, title: "Kyrie, Gott heiliger Geist, BWV 671", short: "KYRIE, GOTT HEILIGER GEIST · CANTO FERMO IN BASSO · CON ORGANO PLENO",
+    bwv: "671", key: "g", dir: "clavier-uebung-3", lyDir: "mutopia/BWV671", mutopia: 1278, ly: "bwv671.ly", mid: "bwv671.mid",
+    lyVoices: ["right/v1", "right/v2", "right/v5", "left/v6", "pedal"], lyAside: { "right/v3": "right/v2", "right/v4": "right/v5" },
+    keepOrnaments: true, voiceNames: ["Soprano", "Alto", "Tenor", "Bass", "Pedal (hymn)"], playable: [0, 1, 2, 3], defaultVoice: 0, entries: false,
+    credit: CU3_MUTOPIA(1278, "EDITION PETERS 8662"),
+  },
+  {
+    id: "bwv678", collection: "cu3", number: 11, title: "Dies sind die heil'gen zehn Gebot, BWV 678", short: "DIES SIND DIE HEIL'GEN ZEHN GEBOT · CANTO FERMO IN CANONE",
+    bwv: "678", key: "g", dir: "clavier-uebung-3", lyDir: "mutopia/BWV678", mutopia: 1373, ly: "bwv678.ly", mid: "bwv678.mid",
+    lyVoices: ["right/v1", "right/v4", "left/v5", "left/v6", "pedal"], lyAside: { "right/v2": "right/v1", "right/v3": "right/v1" },
+    keepOrnaments: true, voiceNames: ["Soprano", "Alto", "Canon (upper)", "Canon (lower)", "Pedal"], playable: [0, 1], defaultVoice: 0, entries: false,
+    credit: CU3_MUTOPIA(1373, "EDITION PETERS 8661"),
+  },
+  {
+    id: "bwv680", collection: "cu3", number: 13, title: "Wir glauben all an einen Gott, BWV 680", short: "WIR GLAUBEN ALL AN EINEN GOTT · IN ORGANO PLENO",
+    bwv: "680", key: "d", dir: "clavier-uebung-3", lyDir: "mutopia/BWV680", mutopia: 1376, ly: "bwv680.ly", mid: "bwv680.mid",
+    lyVoices: ["right/v2", "right/v3", "left/v4", "pedal"], lyAside: { "right/v1": "right/v2", "left/v5": "left/v4", "left/v6": "left/v4" },
+    // D1202: the penultimate bar's trill on an inner note the band takes stays, played by the band.
+    keepOrnaments: true, bandOrnaments: true, voiceNames: ["Soprano", "Alto", "Tenor", "Pedal"], playable: [0, 1, 2], defaultVoice: 0, entries: true,
+    credit: CU3_MUTOPIA(1376, "EDITION PETERS 8662"),
+  },
+  {
+    id: "bwv682", collection: "cu3", number: 15, title: "Vater unser im Himmelreich, BWV 682", short: "VATER UNSER IM HIMMELREICH · CANTO FERMO IN CANONE",
+    bwv: "682", key: "e", dir: "clavier-uebung-3", lyDir: "mutopia/BWV682", mutopia: 1625, ly: "bwv682.ly", mid: "bwv682.mid",
+    lyVoices: ["right/v1", "right/v2", "left/v3", "left/v4", "pedal"],
+    keepOrnaments: true, voiceNames: ["Soprano", "Canon (upper)", "Alto", "Canon (lower)", "Pedal"], playable: [0, 2, 4], defaultVoice: 0, entries: false,
+    credit: CU3_MUTOPIA(1625, "EDITION PETERS 8662"),
+  },
+];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
