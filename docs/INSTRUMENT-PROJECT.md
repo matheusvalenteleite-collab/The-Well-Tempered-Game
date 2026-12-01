@@ -151,6 +151,7 @@ a switch that is off by default. Workers report findings and clips, never progre
 |---|---|---|
 | CHORINHO II/1 prelude articulation | 1 | round 1 page https://claude.ai/artifact/BWu1hTEt5EjL5JvhtNxRP8 (D1166) |
 | CHORINHO pandeiro | 2 | the owner on D1168: the rhythm "much more chorinho and infectious", kept; the pandeiro sounds like a drum kit (lead: its jingles cut at 4-5 kHz); the bossa surdo and the cuíca dropped (neither belongs to a choro regional; the cuíca is rhythmic, not a marker); fix under way |
+| CHORINHO flute: "puffed" blows (wtc2p01's near-solo opening), PSYCH's flute smooth; research choro flute playing (Pixinguinha, Altamiro Carrilho) | 1/3 | lead: c2Flute re-tongues every joined note inside the recordings' slow swell (WIND_TONGUE), PSYCH's does not; study and prototype under way |
 | CHORINHO guitar over flute (headphones) | 3 | measured: the bandolim's plucks (~12 dB sharper attacks), +1.3-2 LU level; the phone mix (any touchscreen, headphones too) lifts the 7-string; candidates flute +3 dB, onset fix, a headphones setting (round 1) |
 | PSYCH flute's late first notes | 3 | found: not loading; the flute recordings E4 and C4 swell in slowly (160-220 ms); candidate: skip the swell (speak 0.02 on trialFlute), touches CHORINHO's flute too (round 1) |
 | PSYCH soprano and alto buried; the alto's character | 3/4 | waiting |
