@@ -157,8 +157,8 @@ a switch that is off by default. Workers report findings and clips, never progre
 | CHORINHO on the Canon perpetuus (BWV 1079/9) | note | the owner: "sounded really cool with those chorinho instruments" |
 | CHORINHO flute: "puffed" blows (wtc2p01's near-solo opening); choro flute playing (Carrilho) | 1/3 | done (D1177, on dev): played by the piece (fast slur two/tongue two and drier, moderate slur three/tongue one, slow more legato; vibrato on long notes by the style); the game's default, OFF in the developer view; confirmation clips; next: the other winds the same way (later job); APPROVED by the owner (1 Dec: "Ship flutes! I loved all new versions"); to be released with the next batch of approved work (the owner chose to wait) |
 | every wind instrument: the flute's lessons (joined notes under one breath, tongued as players tongue, onsets where the recording speaks, vibrato by the piece) | 1/3 | done (D1182, D1183: `MECH.windArt` BY THE PIECE the default): CHORINHO's clarinet (choro), VAUDEVILLE's clarinet (ragtime), BOSSA NOVA's alto flute and sax (bossa), FLUTE & HARP's alto flute (classical), JAZZ QUARTET's sax (swing), BAROQUE BAND's oboe (baroque), the WIND QUINTET trials (classical; heard by no player); the joined notes' string bow change gone (dips 8-18 dB → 2.5-8 dB), the clarinets' late onsets fixed; ZELENKA TRIO unchanged (its own join); page https://claude.ai/artifact/1UQ2mZhGgCpH1N6wWPBZUc. **Approved** ("all winds are sounding much better as well") and made the game's (D1183); OFF in the developer view the old sound |
-| synthesized breath noise ("a weird low hiss" on low notes: patchNote's noise band-passed at twice the pitch; ~30 patches: TOMITA, synth flutes, organ pipes, sing*) | 3 | found by the Batch 3 session (D1178); candidate BREATH_LAB.air on its page https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs; if approved, rolled out here sound by sound; D1191: TOMITA's flute and whistle given the air (Patch.breathAir) and their breath cut to 18% (the owner: "still too much air"); the other ~28 breath patches are this project's to roll out |
-| a click and low thump when a synthesized note is stopped (Chrome's cancelAndHoldAtTime: the old note cut ~95% in 10 ms; 48 of 75 synthesized voices: SWITCHED-ON, SID 64, TOMITA, BERLIN SCHOOL, BACH BRASS, CHORINHO's flute and clarinet stand-ins, SALSA's brass, ...) | 3 | found by the Batch 3 session (D1180); candidate STOP_LAB.smooth, on the same page; if approved, rolled out here with checks |
+| synthesized breath noise ("a weird low hiss" on low notes: patchNote's noise band-passed at twice the pitch; ~30 patches: TOMITA, synth flutes, organ pipes, sing*) | 3 | found by the Batch 3 session (D1178); candidate BREATH_LAB.air on its page https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs; if approved, rolled out here sound by sound; D1191: TOMITA's flute and whistle given the air (Patch.breathAir) and their breath cut to 18% (the owner: "still too much air"); the other ~28 breath patches are this project's to roll out; PAUSED 1 Dec evening (the coordinator thinned the sessions): the rollout to the ~28 other breath patches not begun (a worker had only started listing them; nothing kept); next: `Patch.breathAir` per patch, the breath at least 18 dB under the band in every band (D1191's method), clips old/new, decision D1210 |
+| a click and low thump when a synthesized note is stopped (Chrome's cancelAndHoldAtTime: the old note cut ~95% in 10 ms; 48 of 75 synthesized voices: SWITCHED-ON, SID 64, TOMITA, BERLIN SCHOOL, BACH BRASS, CHORINHO's flute and clarinet stand-ins, SALSA's brass, ...) | 3 | found by the Batch 3 session (D1180); candidate STOP_LAB.smooth, on the same page; if approved, rolled out here with checks; live for every player since WTC 3.63 (D1194, the gesture session); the check on CHORINHO's flute and clarinet and BACH BRASS not yet done (PAUSED with the breath rollout) |
 | CHORINHO guitar over flute (headphones) | 3 | done (D1185, on dev, the game's default): re-measured with D1177's flute on six pieces (phone path, speaker model, computer path): level in loudness but the bandolim's plucks 5-15 dB sharper at the attack; the flute's seat +2 dB (+3 dB took the 7-string past D645's 6 LU on the speaker model; a softer pick edge changed little and dulled the steel); clips before/after (the Canon perpetuus) for the owner's ear; a HEADPHONES setting still a candidate |
 | PSYCH flute's late first notes | 3 | done (D1177, on dev): detached notes entered where the recording speaks (Patch.speaks on k2Tron), nothing else on PSYCH changed; the owner's yes (round 1, question 2); clip I/20 new vs old |
 | CHORINHO flute "puffed" (II/1) | 1/3 | found (D1174): every joined note was a string's bow change; the owner loved B and C; made the game's by the piece (D1177) |
@@ -182,7 +182,48 @@ a switch that is off by default. Workers report findings and clips, never progre
 | VOCAL SYNTH and SOLO VOICES (II/10 on SOLO VOICES) | 4 | study (big); waits until after the CHORINHO, PSYCH and fault rounds (the owner) |
 | every other instrument | | the owner's input awaited |
 
+## Handoff to the Baroque ensemble session (1 Dec 2026)
+
+The coordinator split off one project for a dedicated session (decision numbers D1270-D1279): **(a) ORCHESTRA & ORGAN rebuilt toward
+historically informed performance, (b) the VOCAL SYNTH / SOLO VOICES study (singers that sound like singers), (c) the Mass in B minor's
+articulation**. The owner's words: docs/BACKLOG.md's TOP PRIORITY item ("a canonic baroque instrument able to play through all of these
+pieces in a style close to historically accurate performance … integrate the voices/singing … to clearly mark the difference between
+orchestra and singers"). This session keeps everything else in the tracker.
+
+**The Mass's articulation, done so far**
+- Study and plan: `docs/research/MASS-B-MINOR-ARTICULATION.md` (sources: the 1733 Dresden parts, D-Dl Mus.2405-D-21, public domain,
+  https://digital.slub-dresden.de/id278110185; the autograph P 180 not seen, Bach Digital was down; editions: Smend NBA II/1 1954, Rifkin
+  Breitkopf 2006, Wolf Bärenreiter 2010, Leisinger Carus: a private check only, D366; per-movement plan; order after Kyrie I: Et in terra
+  pax, Qui sedes, the trumpet choruses).
+- The owner's rulings (1 Dec): Bach's p/f played as modest terraced loudness (as Busoni's levels in the fugues); the Domine Deus keeps
+  the later score's even notes (no Lombard rhythm).
+- **Kyrie I prototype (D1189)**: page https://claude.ai/artifact/59xjhHfqwQkxmuEbwxLA2M (bars 1-12 and 28-40: A today on SWITCHED-ON,
+  B the print's marks, C B + the words rule + D1169's SM on unmarked instrument notes, D C on ORCHESTRA & ORGAN, with A on ORCHESTRA &
+  ORGAN as reference; the owner's pick pending, via the coordinator).
+  - The print's marks: `docs/wtc/readings/mass/bwv232-01-print.json` (618 slurs and 6 p/f kept where kuwitt's CC0 encoding of the 1856
+    BGA and CCARH's MuseData agree; CCARH is rights-reserved, a check only; Dresden violin I bars 1-13 checked by eye: every printed slur
+    there), built by `tools/touch/listening-session/mass-kyrie1-print.py`; `docs/wtc/readings/mass/README.md`.
+  - The words rule: `docs/wtc/readings/mass/bwv232-01-words.json` (the print + 369 melismas joined) and `src/touch/music-articulation.ts`'s
+    `words` option (a new syllable a fresh start, a stressed syllable held a little longer, never louder; a rough Latin stress rule). The
+    game has the full Latin underlay for the Mass's sung lines.
+  - Renders: `tools/touch/listening-session/render.cjs` (READING=, NO_READING=1, FROM_BAR, TO_BAR, PAD, ARTIC); the clips were in this
+    session's scratchpad (ephemeral): the page holds them.
+  - Nothing is loaded by the game yet: the readings sit outside the editions tools/touch/readings.ts reads.
+- Related: the Mass's big choruses default to SWITCHED-ON, CLASSIC CHIP or SID 64 by movement (D1192); the Mass's voice colours (BACKLOG);
+  the period reading's sound gate (D1188, `readings.ts` NOT_PERIOD: ORCHESTRA & ORGAN is among the modern sounds that do not take the
+  period rules; revisit when it becomes a HIP ensemble).
+
+**ORCHESTRA & ORGAN and the singers: what is known**
+- The owner: ORCHESTRA & ORGAN "very low quality", "not in love with the instrument as a whole", but impressed by the clarity of I/8's
+  middle voices (this file, "Per instrument"); VOCAL SYNTH and SOLO VOICES: "some voices sometimes human … many more often sound like
+  artificial instruments"; II/10 on SOLO VOICES "a machine that is broken": quick runs artificial, no vowels.
+- The winds' joined-note fault (a string's bow change at every join) was fixed for every sampled wind (D1182, default D1183): check the
+  orchestra's winds benefit; ZELENKA TRIO and BAROQUE BAND are the period-instrument references in the game.
+- A plan study was started here and stopped unfinished at the split: nothing from it was committed.
+
 ## Where things stand (1 Dec 2026)
+
+**Paused 1 Dec, ~19:45 UTC, at the coordinator's request (usage limit).** Done and live (3.62-3.63) or on dev: see the tracker. Waiting for the owner via the coordinator: the Kyrie I page (handed to the Baroque ensemble session). This session's next items when resumed: the breath-as-air rollout and the click check (D1210 on), then BOSSA NOVA's drum hiss and held bass, PSYCH's soprano and alto, SUPER 16-BIT's harpsichord, the few-voice/many-voice audit, CLASSIC CHIP's voices, BERLIN SCHOOL/DUB, ABBEY ROAD, GUITAR QUARTET and MUZAK, ACCORDION, FLUTE & HARP vs the ensembles, BWV 903's trills, the harpsichord.
 
 Nothing in the game has changed. The listening session (2 versions) renders every instrument on its default piece (A) and a researched
 fugue (B); WTC II/1 (prelude) and II/7 are clips of the pieces discussed above.

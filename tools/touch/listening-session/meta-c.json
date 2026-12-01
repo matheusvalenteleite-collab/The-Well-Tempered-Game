@@ -1,0 +1,770 @@
+{
+ "bwv816-1": {
+  "nick": null,
+  "pop": "BWV 816 · FRENCH SUITE NO. 5 IN G MAJOR, ALLEMANDE",
+  "title": "French Suite No. 5 in G major, Allemande",
+  "col": "suite",
+  "own": "harpsichordSampled",
+  "voices": 3
+ },
+ "wtc2f09": {
+  "nick": "The Chorale",
+  "pop": "BWV 878/2 · FUGUE IN E MAJOR",
+  "title": "Fugue 9 in E major",
+  "col": "wtc",
+  "own": "harpsichordSampled",
+  "voices": 4
+ },
+ "bwv232-02": {
+  "nick": null,
+  "pop": "BWV 232/2 · MASS IN B MINOR, BWV 232: 2. CHRISTE ELEISON",
+  "title": "Mass in B minor, BWV 232: 2. Christe eleison",
+  "col": "mass",
+  "own": "orchestraOrgan",
+  "voices": 4
+ },
+ "bwv608": {
+  "nick": null,
+  "pop": "BWV 608 · IN DULCI JUBILO",
+  "title": "In dulci jubilo",
+  "col": "orgel",
+  "own": "chamberOrgan",
+  "voices": 4
+ },
+ "bwv795": {
+  "nick": null,
+  "pop": "BWV 795 · SINFONIA 9 IN F MINOR",
+  "title": "Sinfonia 9 in F minor",
+  "col": "sin",
+  "own": "pianoSampled",
+  "voices": 3
+ },
+ "wtc1f08": {
+  "nick": "The Pilgrim",
+  "pop": "BWV 853/2 · FUGUE IN D♯ MINOR",
+  "title": "Fugue 8 in D♯ minor",
+  "col": "wtc",
+  "own": "pianoSampled",
+  "voices": 3
+ },
+ "bwv542": {
+  "nick": null,
+  "pop": "BWV 542 · FANTASIA AND FUGUE IN G MINOR \"GREAT\", BWV 542, FUGUE",
+  "title": "Fantasia and Fugue in G minor \"Great\", BWV 542, Fugue",
+  "col": "ofugue",
+  "own": "chamberOrgan",
+  "voices": 4
+ },
+ "bwv998-3": {
+  "nick": null,
+  "pop": "BWV 998 · PRELUDE, FUGUE AND ALLEGRO IN E-FLAT MAJOR, ALLEGRO",
+  "title": "Prelude, Fugue and Allegro in E-flat major, Allegro",
+  "col": "keyboard",
+  "own": "gameboy",
+  "voices": 2
+ },
+ "bwv1079-ric6": {
+  "nick": null,
+  "pop": "BWV 1079/5 · RICERCAR A 6",
+  "title": "Ricercar a 6",
+  "col": "mo",
+  "own": "chamberOrgan",
+  "voices": 6
+ },
+ "wtc1f12": {
+  "nick": "The Requiem",
+  "pop": "BWV 857/2 · FUGUE IN F MINOR",
+  "title": "Fugue 12 in F minor",
+  "col": "wtc",
+  "own": "vocalSynth",
+  "voices": 4
+ },
+ "bwv998-1": {
+  "nick": null,
+  "pop": "BWV 998 · PRELUDE, FUGUE AND ALLEGRO IN E-FLAT MAJOR, PRELUDE",
+  "title": "Prelude, Fugue and Allegro in E-flat major, Prelude",
+  "col": "keyboard",
+  "own": "chorinho",
+  "voices": 2
+ },
+ "bwv988-30": {
+  "nick": null,
+  "pop": "BWV 988 · GOLDBERG VARIATIONS, VARIATION 30, QUODLIBET",
+  "title": "Goldberg Variations, Variation 30, Quodlibet",
+  "col": "goldberg",
+  "own": "bossaNova",
+  "voices": 4
+ },
+ "bwv232-01": {
+  "nick": null,
+  "pop": "BWV 232/1 · MASS IN B MINOR, BWV 232: 1. KYRIE ELEISON I",
+  "title": "Mass in B minor, BWV 232: 1. Kyrie eleison I",
+  "col": "mass",
+  "own": "analog",
+  "voices": 13
+ },
+ "wtc2f16": {
+  "nick": "The Jury",
+  "pop": "BWV 885/2 · FUGUE IN G MINOR",
+  "title": "Fugue 16 in G minor",
+  "col": "wtc",
+  "own": "baroqueBand",
+  "voices": 4
+ },
+ "bwv816-5": {
+  "nick": null,
+  "pop": "BWV 816 · FRENCH SUITE NO. 5 IN G MAJOR, BOURRÉE",
+  "title": "French Suite No. 5 in G major, Bourrée",
+  "col": "suite",
+  "own": "harpsichordSampled",
+  "voices": 2
+ },
+ "wtc1f04": {
+  "nick": "The Cross",
+  "pop": "BWV 849/2 · FUGUE IN C♯ MINOR",
+  "title": "Fugue 4 in C♯ minor",
+  "col": "wtc",
+  "own": "stringConsort",
+  "voices": 5
+ },
+ "wtc2f08": {
+  "nick": "The Rain",
+  "pop": "BWV 877/2 · FUGUE IN D♯ MINOR",
+  "title": "Fugue 8 in D♯ minor",
+  "col": "wtc",
+  "own": "stringConsort",
+  "voices": 4
+ },
+ "bwv232-16": {
+  "nick": null,
+  "pop": "BWV 232/16 · MASS IN B MINOR, BWV 232: 16. ET INCARNATUS EST",
+  "title": "Mass in B minor, BWV 232: 16. Et incarnatus est",
+  "col": "mass",
+  "own": "orchestraOrgan",
+  "voices": 7
+ },
+ "bwv816-3": {
+  "nick": null,
+  "pop": "BWV 816 · FRENCH SUITE NO. 5 IN G MAJOR, SARABANDE",
+  "title": "French Suite No. 5 in G major, Sarabande",
+  "col": "suite",
+  "own": "harpsichordSampled",
+  "voices": 3
+ },
+ "bwv791": {
+  "nick": null,
+  "pop": "BWV 791 · SINFONIA 5 IN E♭ MAJOR",
+  "title": "Sinfonia 5 in E♭ major",
+  "col": "sin",
+  "own": "baroqueBand",
+  "voices": 3
+ },
+ "wtc2f21": {
+  "nick": "The Cradle",
+  "pop": "BWV 890/2 · FUGUE IN B♭ MAJOR",
+  "title": "Fugue 21 in B♭ major",
+  "col": "wtc",
+  "own": "baroqueBand",
+  "voices": 3
+ },
+ "bwv1080-09": {
+  "nick": null,
+  "pop": "BWV 1080/9 · CONTRAPUNCTUS 9",
+  "title": "Contrapunctus 9",
+  "col": "aof",
+  "own": "krautrock",
+  "voices": 4
+ },
+ "wtc2f23": {
+  "nick": "The Elegy",
+  "pop": "BWV 892/2 · FUGUE IN B MAJOR",
+  "title": "Fugue 23 in B major",
+  "col": "wtc",
+  "own": "oboeTrio",
+  "voices": 4
+ },
+ "wtc1f13": {
+  "nick": "The Aquarium",
+  "pop": "BWV 858/2 · FUGUE IN F♯ MAJOR",
+  "title": "Fugue 13 in F♯ major",
+  "col": "wtc",
+  "own": "oboeTrio",
+  "voices": 3
+ },
+ "bwv988-13": {
+  "nick": null,
+  "pop": "BWV 988 · GOLDBERG VARIATIONS, VARIATION 13",
+  "title": "Goldberg Variations, Variation 13",
+  "col": "goldberg",
+  "own": "super16",
+  "voices": 3
+ },
+ "bwv650": {
+  "nick": null,
+  "pop": "BWV 650 · KOMMST DU NUN, JESU, VOM HIMMEL HERUNTER, BWV 650",
+  "title": "Kommst du nun, Jesu, vom Himmel herunter, BWV 650",
+  "col": "schuebler",
+  "own": "chamberOrgan",
+  "voices": 3
+ },
+ "wtc1f05": {
+  "nick": "The Coronation",
+  "pop": "BWV 850/2 · FUGUE IN D MAJOR",
+  "title": "Fugue 5 in D major",
+  "col": "wtc",
+  "own": "bachBrass",
+  "voices": 4
+ },
+ "wtc2f05": {
+  "nick": "The Bell Tower",
+  "pop": "BWV 874/2 · FUGUE IN D MAJOR",
+  "title": "Fugue 5 in D major",
+  "col": "wtc",
+  "own": "bachBrass",
+  "voices": 4
+ },
+ "bwv988-16": {
+  "nick": null,
+  "pop": "BWV 988 · GOLDBERG VARIATIONS, VARIATION 16, OUVERTURE",
+  "title": "Goldberg Variations, Variation 16, Ouverture",
+  "col": "goldberg",
+  "own": "abbeyRoad",
+  "voices": 3
+ },
+ "bwv232-04": {
+  "nick": null,
+  "pop": "BWV 232/4 · MASS IN B MINOR, BWV 232: 4. GLORIA IN EXCELSIS DEO",
+  "title": "Mass in B minor, BWV 232: 4. Gloria in excelsis Deo",
+  "col": "mass",
+  "own": "chip",
+  "voices": 15
+ },
+ "bwv903-2": {
+  "nick": null,
+  "pop": "BWV 903 · CHROMATIC FANTASIA AND FUGUE IN D MINOR, FUGUE",
+  "title": "Chromatic Fantasia and Fugue in D minor, Fugue",
+  "col": "keyboard",
+  "own": "fluteHarp",
+  "voices": 3
+ },
+ "wtc2f18": {
+  "nick": "The Gigue",
+  "pop": "BWV 887/2 · FUGUE IN G♯ MINOR",
+  "title": "Fugue 18 in G♯ minor",
+  "col": "wtc",
+  "own": "fluteHarp",
+  "voices": 3
+ },
+ "bwv610": {
+  "nick": null,
+  "pop": "BWV 610 · JESU, MEINE FREUDE",
+  "title": "Jesu, meine Freude",
+  "col": "orgel",
+  "own": "chamberOrgan",
+  "voices": 4
+ },
+ "wtc1p08": {
+  "nick": "The Pilgrim",
+  "pop": "BWV 853/1 · PRELUDE IN E♭ MINOR",
+  "title": "Prelude 8 in E♭ minor",
+  "col": "wtc",
+  "own": "pianoSampled",
+  "voices": 3
+ },
+ "bwv1080-02": {
+  "nick": null,
+  "pop": "BWV 1080/2 · CONTRAPUNCTUS 2",
+  "title": "Contrapunctus 2",
+  "col": "aof",
+  "own": "jazzQuartet",
+  "voices": 4
+ },
+ "wtc1f14": {
+  "nick": "Pierrot",
+  "pop": "BWV 859/2 · FUGUE IN F♯ MINOR",
+  "title": "Fugue 14 in F♯ minor",
+  "col": "wtc",
+  "own": "jazzQuartet",
+  "voices": 4
+ },
+ "bwv816-7": {
+  "nick": null,
+  "pop": "BWV 816 · FRENCH SUITE NO. 5 IN G MAJOR, GIGUE",
+  "title": "French Suite No. 5 in G major, Gigue",
+  "col": "suite",
+  "own": "harpsichordSampled",
+  "voices": 3
+ },
+ "bwv603": {
+  "nick": null,
+  "pop": "BWV 603 · PUER NATUS IN BETHLEHEM",
+  "title": "Puer natus in Bethlehem",
+  "col": "orgel",
+  "own": "chamberOrgan",
+  "voices": 4
+ },
+ "bwv998-2": {
+  "nick": null,
+  "pop": "BWV 998 · PRELUDE, FUGUE AND ALLEGRO IN E-FLAT MAJOR, FUGUE",
+  "title": "Prelude, Fugue and Allegro in E-flat major, Fugue",
+  "col": "keyboard",
+  "own": "salsa",
+  "voices": 3
+ },
+ "wtc2f10": {
+  "nick": "The Crook",
+  "pop": "BWV 879/2 · FUGUE IN E MINOR",
+  "title": "Fugue 10 in E minor",
+  "col": "wtc",
+  "own": "salsa",
+  "voices": 3
+ },
+ "bwv1079-ric3": {
+  "nick": null,
+  "pop": "BWV 1079/1 · RICERCAR A 3",
+  "title": "Ricercar a 3",
+  "col": "mo",
+  "own": "pianoSampled",
+  "voices": 3
+ },
+ "wtc2p01": {
+  "nick": "The Olympian",
+  "pop": "PRELUDE 1 IN C MAJOR",
+  "title": "Prelude 1 in C major",
+  "col": "wtc",
+  "own": "chorinho",
+  "voices": 3
+ },
+ "wtc2f01": {
+  "nick": "The Olympian",
+  "pop": "BWV 870/2 · FUGUE IN C MAJOR",
+  "title": "Fugue 1 in C major",
+  "col": "wtc",
+  "own": "chorinho",
+  "voices": 3
+ },
+ "bwv232-08": {
+  "nick": null,
+  "pop": "BWV 232/8 · MASS IN B MINOR, BWV 232: 8. DOMINE DEUS",
+  "title": "Mass in B minor, BWV 232: 8. Domine Deus",
+  "col": "mass",
+  "own": "orchestraOrgan",
+  "voices": 7
+ },
+ "wtc1p02": {
+  "nick": "The Imp",
+  "pop": "BWV 847/1 · PRELUDE IN C MINOR",
+  "title": "Prelude 2 in C minor",
+  "col": "wtc",
+  "own": "berlinSchool",
+  "voices": 2
+ },
+ "bwv988-04": {
+  "nick": null,
+  "pop": "BWV 988 · GOLDBERG VARIATIONS, VARIATION 4",
+  "title": "Goldberg Variations, Variation 4",
+  "col": "goldberg",
+  "own": "abbeyRoad",
+  "voices": 4
+ },
+ "wtc2f15": {
+  "nick": "Hopscotch",
+  "pop": "BWV 884/2 · FUGUE IN G MAJOR",
+  "title": "Fugue 15 in G major",
+  "col": "wtc",
+  "own": "abbeyRoad",
+  "voices": 3
+ },
+ "bwv645": {
+  "nick": null,
+  "pop": "BWV 645 · WACHET AUF, RUFT UNS DIE STIMME, BWV 645",
+  "title": "Wachet auf, ruft uns die Stimme, BWV 645",
+  "col": "schuebler",
+  "own": "chamberOrgan",
+  "voices": 3
+ },
+ "bwv1080-01": {
+  "nick": null,
+  "pop": "BWV 1080/1 · CONTRAPUNCTUS 1",
+  "title": "Contrapunctus 1",
+  "col": "aof",
+  "own": "berlinSchool",
+  "voices": 4
+ },
+ "wtc1f20": {
+  "nick": "The Locomotive",
+  "pop": "BWV 865/2 · FUGUE IN A MINOR",
+  "title": "Fugue 20 in A minor",
+  "col": "wtc",
+  "own": "krautrock",
+  "voices": 4
+ },
+ "wtc2f22": {
+  "nick": "The Colossus",
+  "pop": "BWV 891/2 · FUGUE IN B♭ MINOR",
+  "title": "Fugue 22 in B♭ minor",
+  "col": "wtc",
+  "own": "krautrock",
+  "voices": 4
+ },
+ "bwv232-17": {
+  "nick": null,
+  "pop": "BWV 232/17 · MASS IN B MINOR, BWV 232: 17. CRUCIFIXUS",
+  "title": "Mass in B minor, BWV 232: 17. Crucifixus",
+  "col": "mass",
+  "own": "orchestraOrgan",
+  "voices": 10
+ },
+ "bwv582": {
+  "nick": null,
+  "pop": "BWV 582 · PASSACAGLIA AND FUGUE IN C MINOR, BWV 582",
+  "title": "Passacaglia and Fugue in C minor, BWV 582",
+  "col": "keyboard",
+  "own": "chamberOrgan",
+  "voices": 4
+ },
+ "wtc2p07": {
+  "nick": "The Organist",
+  "pop": "PRELUDE 7 IN E♭ MAJOR",
+  "title": "Prelude 7 in E♭ major",
+  "col": "wtc",
+  "own": "bossaNova",
+  "voices": 2
+ },
+ "wtc2f07": {
+  "nick": "The Organist",
+  "pop": "BWV 876/2 · FUGUE IN E♭ MAJOR",
+  "title": "Fugue 7 in E♭ major",
+  "col": "wtc",
+  "own": "bossaNova",
+  "voices": 4
+ },
+ "bwv816-6": {
+  "nick": null,
+  "pop": "BWV 816 · FRENCH SUITE NO. 5 IN G MAJOR, LOURE",
+  "title": "French Suite No. 5 in G major, Loure",
+  "col": "suite",
+  "own": "harpsichordSampled",
+  "voices": 3
+ },
+ "bwv1079-3b": {
+  "nick": null,
+  "pop": "BWV 1079/3b · CANON A 2 VIOLINI IN UNISONO",
+  "title": "Canon a 2 violini in unisono",
+  "col": "mo",
+  "own": "vaudeville",
+  "voices": 3
+ },
+ "wtc1f19": {
+  "nick": "The Three Stooges",
+  "pop": "BWV 864/2 · FUGUE IN A MAJOR",
+  "title": "Fugue 19 in A major",
+  "col": "wtc",
+  "own": "vaudeville",
+  "voices": 3
+ },
+ "bwv232-24": {
+  "nick": null,
+  "pop": "BWV 232/24 · MASS IN B MINOR, BWV 232: 24. BENEDICTUS",
+  "title": "Mass in B minor, BWV 232: 24. Benedictus",
+  "col": "mass",
+  "own": "orchestraOrgan",
+  "voices": 3
+ },
+ "bwv1080-11": {
+  "nick": null,
+  "pop": "BWV 1080/11 · CONTRAPUNCTUS 11",
+  "title": "Contrapunctus 11",
+  "col": "aof",
+  "own": "tomita",
+  "voices": 4
+ },
+ "bwv797": {
+  "nick": null,
+  "pop": "BWV 797 · SINFONIA 11 IN G MINOR",
+  "title": "Sinfonia 11 in G minor",
+  "col": "sin",
+  "own": "chip",
+  "voices": 3
+ },
+ "wtc2f17": {
+  "nick": "The Mirror",
+  "pop": "BWV 886/2 · FUGUE IN A♭ MAJOR",
+  "title": "Fugue 17 in A♭ major",
+  "col": "wtc",
+  "own": "chip",
+  "voices": 4
+ },
+ "bwv228-2": {
+  "nick": null,
+  "pop": "BWV 228 · FÜRCHTE DICH NICHT, BWV 228: FUGUE AND CHORALE",
+  "title": "Fürchte dich nicht, BWV 228: fugue and chorale",
+  "col": "motet",
+  "own": "soloVoices",
+  "voices": 8
+ },
+ "bwv677": {
+  "nick": null,
+  "pop": "BWV 677 · FUGHETTA SUPER: ALLEIN GOTT IN DER HÖH SEI EHR, BWV 677",
+  "title": "Fughetta super: Allein Gott in der Höh sei Ehr, BWV 677",
+  "col": "cu3",
+  "own": "chamberOrgan",
+  "voices": 3
+ },
+ "bwv772": {
+  "nick": null,
+  "pop": "BWV 772 · INVENTION 1 IN C MAJOR",
+  "title": "Invention 1 in C major",
+  "col": "inv",
+  "own": "gameboy",
+  "voices": 2
+ },
+ "wtc2f04": {
+  "nick": "The Chase",
+  "pop": "BWV 873/2 · FUGUE IN C♯ MINOR",
+  "title": "Fugue 4 in C♯ minor",
+  "col": "wtc",
+  "own": "gameboy",
+  "voices": 3
+ },
+ "bwv232-03": {
+  "nick": null,
+  "pop": "BWV 232/3 · MASS IN B MINOR, BWV 232: 3. KYRIE ELEISON II",
+  "title": "Mass in B minor, BWV 232: 3. Kyrie eleison II",
+  "col": "mass",
+  "own": "soloVoices",
+  "voices": 5
+ },
+ "wtc1p01": {
+  "nick": "The Canon",
+  "pop": "BWV 846/1 · PRELUDE IN C MAJOR",
+  "title": "Prelude 1 in C major",
+  "col": "wtc",
+  "own": "pianoSampled",
+  "voices": 2
+ },
+ "bwv1043-1": {
+  "nick": null,
+  "pop": "BWV 1043/1 · CONCERTO FOR TWO VIOLINS, I. VIVACE",
+  "title": "Concerto for Two Violins, I. Vivace",
+  "col": "concerto",
+  "own": "super16",
+  "voices": 6
+ },
+ "wtc2f19": {
+  "nick": "The Wanderer",
+  "pop": "BWV 888/2 · FUGUE IN A MAJOR",
+  "title": "Fugue 19 in A major",
+  "col": "wtc",
+  "own": "super16",
+  "voices": 3
+ },
+ "bwv988-03": {
+  "nick": null,
+  "pop": "BWV 988 · GOLDBERG VARIATIONS, VARIATION 3, CANONE ALL'UNISONO",
+  "title": "Goldberg Variations, Variation 3, Canone all'Unisono",
+  "col": "goldberg",
+  "own": "krautrock",
+  "voices": 3
+ },
+ "bwv680": {
+  "nick": null,
+  "pop": "BWV 680 · WIR GLAUBEN ALL AN EINEN GOTT, BWV 680",
+  "title": "Wir glauben all an einen Gott, BWV 680",
+  "col": "cu3",
+  "own": "chamberOrgan",
+  "voices": 4
+ },
+ "wtc1f24": {
+  "nick": "Faust",
+  "pop": "BWV 869/2 · FUGUE IN B MINOR",
+  "title": "Fugue 24 in B minor",
+  "col": "wtc",
+  "own": "sid64",
+  "voices": 4
+ },
+ "wtc2f06": {
+  "nick": "The Catapult",
+  "pop": "BWV 875/2 · FUGUE IN D MINOR",
+  "title": "Fugue 6 in D minor",
+  "col": "wtc",
+  "own": "sid64",
+  "voices": 3
+ },
+ "bwv816-2": {
+  "nick": null,
+  "pop": "BWV 816 · FRENCH SUITE NO. 5 IN G MAJOR, COURANTE",
+  "title": "French Suite No. 5 in G major, Courante",
+  "col": "suite",
+  "own": "harpsichordSampled",
+  "voices": 2
+ },
+ "bwv1079-4": {
+  "nick": null,
+  "pop": "BWV 1079/4 · FUGA CANONICA IN EPIDIAPENTE",
+  "title": "Fuga canonica in Epidiapente",
+  "col": "mo",
+  "own": "vaudeville",
+  "voices": 3
+ },
+ "wtc1p07": {
+  "nick": "The Bicycle",
+  "pop": "BWV 852/1 · PRELUDE IN E♭ MAJOR",
+  "title": "Prelude 7 in E♭ major",
+  "col": "wtc",
+  "own": "analog",
+  "voices": 4
+ },
+ "wtc2f20": {
+  "nick": "The Earthquake",
+  "pop": "BWV 889/2 · FUGUE IN A MINOR",
+  "title": "Fugue 20 in A minor",
+  "col": "wtc",
+  "own": "analog",
+  "voices": 3
+ },
+ "bwv1079-8a": {
+  "nick": null,
+  "pop": "BWV 1079/8a · SONATA SOPR'IL SOGGETTO REALE: I. LARGO",
+  "title": "Sonata sopr'il Soggetto Reale: I. Largo",
+  "col": "mo",
+  "own": "super16",
+  "voices": 3
+ },
+ "bwv784": {
+  "nick": null,
+  "pop": "BWV 784 · INVENTION 13 IN A MINOR",
+  "title": "Invention 13 in A minor",
+  "col": "inv",
+  "own": "harpsichordSampled",
+  "voices": 2
+ },
+ "bwv773": {
+  "nick": null,
+  "pop": "BWV 773 · INVENTION 2 IN C MINOR",
+  "title": "Invention 2 in C minor",
+  "col": "inv",
+  "own": "berlinSchool",
+  "voices": 2
+ },
+ "wtc1f15": {
+  "nick": "The Pinball",
+  "pop": "BWV 860/2 · FUGUE IN G MAJOR",
+  "title": "Fugue 15 in G major",
+  "col": "wtc",
+  "own": "berlinSchool",
+  "voices": 3
+ },
+ "bwv552-2": {
+  "nick": null,
+  "pop": "BWV 552/2 · PRELUDE AND FUGUE IN E-FLAT MAJOR \"ST ANNE\", FUGUE",
+  "title": "Prelude and Fugue in E-flat major \"St Anne\", Fugue",
+  "col": "cu3",
+  "own": "chamberOrgan",
+  "voices": 5
+ },
+ "bwv988-20": {
+  "nick": null,
+  "pop": "BWV 988 · GOLDBERG VARIATIONS, VARIATION 20",
+  "title": "Goldberg Variations, Variation 20",
+  "col": "goldberg",
+  "own": "gameboy",
+  "voices": 2
+ },
+ "bwv1080-14": {
+  "nick": null,
+  "pop": "BWV 1080/19 · CONTRAPUNCTUS XIV",
+  "title": "Contrapunctus XIV (unfinished)",
+  "col": "",
+  "own": "tomita",
+  "voices": 4
+ },
+ "wtc1f11": {
+  "nick": "The Shepherdess",
+  "pop": "BWV 856/2 · FUGUE IN F MAJOR",
+  "title": "Fugue 11 in F major",
+  "col": "wtc",
+  "own": "tomita",
+  "voices": 3
+ },
+ "bwv232-26": {
+  "nick": null,
+  "pop": "BWV 232/26 · MASS IN B MINOR, BWV 232: 26. AGNUS DEI",
+  "title": "Mass in B minor, BWV 232: 26. Agnus Dei",
+  "col": "mass",
+  "own": "orchestraOrgan",
+  "voices": 3
+ },
+ "bwv805": {
+  "nick": null,
+  "pop": "BWV 805 · DUET 4 IN A MINOR",
+  "title": "Duet 4 in A minor",
+  "col": "duet",
+  "own": "krautrock",
+  "voices": 2
+ },
+ "bwv988-25": {
+  "nick": null,
+  "pop": "BWV 988 · GOLDBERG VARIATIONS, VARIATION 25",
+  "title": "Goldberg Variations, Variation 25",
+  "col": "goldberg",
+  "own": "vocalSynth",
+  "voices": 3
+ },
+ "wtc1f23": {
+  "nick": "The Gramophone",
+  "pop": "BWV 868/2 · FUGUE IN B MAJOR",
+  "title": "Fugue 23 in B major",
+  "col": "wtc",
+  "own": "vocalSynth",
+  "voices": 4
+ },
+ "bwv544": {
+  "nick": null,
+  "pop": "BWV 544 · PRELUDE AND FUGUE IN B MINOR, BWV 544, FUGUE",
+  "title": "Prelude and Fugue in B minor, BWV 544, Fugue",
+  "col": "ofugue",
+  "own": "chamberOrgan",
+  "voices": 4
+ },
+ "bwv778": {
+  "nick": null,
+  "pop": "BWV 778 · INVENTION 7 IN E MINOR",
+  "title": "Invention 7 in E minor",
+  "col": "inv",
+  "own": "bossaNova",
+  "voices": 2
+ },
+ "bwv228-1": {
+  "nick": null,
+  "pop": "BWV 228 · FÜRCHTE DICH NICHT, BWV 228: FOR DOUBLE CHOIR",
+  "title": "Fürchte dich nicht, BWV 228: for double choir",
+  "col": "motet",
+  "own": "soloVoices",
+  "voices": 8
+ },
+ "wtc1f22": {
+  "nick": "The Procession",
+  "pop": "BWV 867/2 · FUGUE IN B♭ MINOR",
+  "title": "Fugue 22 in B♭ minor",
+  "col": "wtc",
+  "own": "soloVoices",
+  "voices": 5
+ },
+ "bwv816-4": {
+  "nick": null,
+  "pop": "BWV 816 · FRENCH SUITE NO. 5 IN G MAJOR, GAVOTTE",
+  "title": "French Suite No. 5 in G major, Gavotte",
+  "col": "suite",
+  "own": "harpsichordSampled",
+  "voices": 3
+ },
+ "bwv1080-c15": {
+  "nick": null,
+  "pop": "BWV 1080/15 · CANON ALLA OTTAVA",
+  "title": "Canon alla Ottava",
+  "col": "aof",
+  "own": "gameboy",
+  "voices": 2
+ }
+}
