@@ -499,6 +499,9 @@ ARTICULATIONS = set("""staccato staccatissimo tenuto accent marcato portato ferm
 verylongfermata""".split())
 _ART_SHORT = {".": "staccato", "!": "staccatissimo", "-": "tenuto", ">": "accent", "^": "marcato", "_": "portato"}
 
+# D1151: read an ornament drawn as a \\musicglyph in a markup (set by lily_json.py's --markup-ornaments; off, as every other file was read).
+MARKUP_ORNAMENTS = False
+
 _NOOP_PREFIX = {"once", "temporary", "parenthesize", "single", "footnote_"}
 _SKIP_BLOCK = {"header", "paper", "layout", "midi", "with"}
 _SKIP_MODE = {"lyricmode", "addlyrics", "chordmode", "chords", "figuremode", "figures", "drummode",
@@ -561,6 +564,24 @@ class Parser:
                 depth += 1
             elif t.kind == "sym" and t.value == "}":
                 depth -= 1
+
+    def markup_sign(self, ev: Event) -> None:
+        """D1151: an ornament or fermata drawn as ^\\markup{\\musicglyph #"scripts.mordent"} (Gréco's BWV 614, for one) read as the sign it draws
+        (only when MARKUP_ORNAMENTS: the flag --markup-ornaments of lily_json.py, a Spec's `markupOrnaments`); the next tokens are {, \\musicglyph, #"scripts.X", }."""
+        j = self.i
+        if j >= len(self.toks) or not (self.toks[j].kind == "sym" and self.toks[j].value == "{"):
+            return
+        k = j + 1
+        while k < len(self.toks) and k < j + 8 and not (self.toks[k].kind == "sym" and self.toks[k].value == "}"):
+            t, u = self.toks[k], self.toks[k + 1] if k + 1 < len(self.toks) else None
+            if t.kind == "cmd" and t.value == "musicglyph" and u is not None and u.kind in ("scheme", "str"):
+                name = u.value.strip('#"').removeprefix("scripts.")
+                if name in ORNAMENTS:
+                    ev.orn.append(name)
+                elif name in ("ufermata", "dfermata", "fermata"):
+                    ev.art.append("fermata")
+                return
+            k += 1
 
     def skip_markup(self) -> None:
         """Skip what follows \\markup: commands and their Scheme arguments, then a {...} or a word."""
@@ -797,6 +818,8 @@ class Parser:
                     continue
                 if u.kind == "cmd" and u.value in ("markup", "markuplist"):
                     self.i += 1
+                    if MARKUP_ORNAMENTS and ev is not None:
+                        self.markup_sign(ev)  # D1151
                     self.skip_markup()
                 elif u.kind == "cmd" and u.value == "tweak":
                     self.i += 1

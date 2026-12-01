@@ -128,6 +128,8 @@ interface Spec {
   unfold?: true;
   /** D1121: a sign written on a tied note's continuation restrikes the note there, the sign on it (tools/wtc/lily.py SIGN_SPLITS_TIE): BWV 645's trills on tied-in notes. */
   signSplitsTie?: true;
+  /** D1151: ornaments and fermatas the edition draws as `^\\markup{\\musicglyph #"scripts.mordent"}` read as the signs they draw (tools/wtc/lily.py MARKUP_ORNAMENTS): Gréco's BWV 614, nine drawn ornaments the reader did not see. */
+  markupOrnaments?: true;
   /** D1121: each sign kept on the voice the edition writes it in (BWV 645 bar 20: the hymn's appoggiatura on the E♭ the right hand also strikes), not the first voice holding that note. */
   ornByVoice?: true;
   /**
@@ -1863,6 +1865,11 @@ const obPiece = (o: Pick<Spec, "number" | "title" | "bwv" | "key" | "lyDir" | "l
   ...o,
 });
 const ORGELBUECHLEIN: Spec[] = [
+  // D1151: Advent, BWV 599-602 (Bach's first four).
+  obPiece({ number: 1, title: "Nun komm, der Heiden Heiland", bwv: "599", key: "a", lyDir: "mutopia/BWV599/bwv599", ly: "bwv599.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "left/v4", "pedal"], lyAside: { "left/v6": "pedal", "left/v5": "left/v4" }, voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [1, 3, 4], defaultVoice: 1, credit: "BWV 599: PIERRE POUILLON, MUTOPIA PROJECT NO. 713 (AFTER THE PETERS BACH-ALBUM) · PUBLIC DOMAIN" }),
+  obPiece({ number: 2, title: "Gott, durch deine Güte", bwv: "600", key: "F", lyDir: "mutopia/BWV600/bwv600", ly: "bwv600.ly", lyVoices: ["right/v2", "right/v1", "staff4", "left/v3"], playable: [1], defaultVoice: 1, credit: OB_METZGER("600", "NO. 769", "PUBLIC DOMAIN") }),
+  obPiece({ number: 3, title: "Herr Christ, der einig Gotts Sohn", bwv: "601", key: "A", lyDir: "mutopia/BWV601/bwv601", ly: "bwv601.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("601", "NO. 770", "PUBLIC DOMAIN") }),
+  obPiece({ number: 4, title: "Lob sei dem allmächtigen Gott", bwv: "602", key: "F", lyDir: "mutopia/BWV602/bwv602", ly: "bwv602.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("602", "NO. 771", "PUBLIC DOMAIN") }),
   obPiece({ number: 5, title: "Puer natus in Bethlehem", bwv: "603", key: "F", lyDir: "mutopia/BWV603/Puer_natus_est", ly: "Puer_natus_est.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], playable: [1, 2], defaultVoice: 2, credit: OB_BYSA25("603", "NO. 725") }),
   obPiece({ number: 6, title: "Gelobet seist du, Jesu Christ", bwv: "604", key: "C", lyDir: "mutopia/BWV604/bwv604", ly: "bwv604.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 2, credit: OB_METZGER("604", "NO. 772", "PUBLIC DOMAIN") }),
   obPiece({ number: 7, title: "Der Tag, der ist so freudenreich", bwv: "605", key: "G", lyDir: "mutopia/BWV605/bwv605", ly: "bwv605.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("605", "NO. 773", "PUBLIC DOMAIN") }),
@@ -1873,6 +1880,12 @@ const ORGELBUECHLEIN: Spec[] = [
   obPiece({ number: 12, title: "Jesu, meine Freude", bwv: "610", key: "c", lyDir: "mutopia/BWV610/bwv610", ly: "bwv610.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("610", "NO. 706", "PUBLIC DOMAIN") }),
   obPiece({ number: 13, title: "Christum wir sollen loben schon", bwv: "611", key: "a", lyDir: "mutopia/BWV611/bwv611", ly: "bwv611.ly", lyVoices: ["right/v2", "right/v1", "left/v5", "pedal"], lyAside: { "right/v3": "right/v2", "right/v4": "right/v1" }, playable: [0, 2, 3], defaultVoice: 0, credit: OB_METZGER("611", "NO. 1081", "CC BY-SA 3.0") }),
   obPiece({ number: 14, title: "Wir Christenleut", bwv: "612", key: "d", lyDir: "mutopia/BWV612/bwv612", ly: "bwv612.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, unfold: true, credit: OB_METZGER("612", "NO. 1083", "CC BY-SA 3.0") }),
+  // D1151: New Year (BWV 613-615) and Candlemas (616, 617).
+  obPiece({ number: 15, title: "Helft mir Gotts Güte preisen", bwv: "613", key: "b", lyDir: "mutopia/BWV613/bwv613", ly: "bwv613.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("613", "NO. 1084", "CC BY-SA 3.0") }),
+  obPiece({ number: 16, title: "Das alte Jahr vergangen ist", bwv: "614", key: "a", lyDir: "mutopia/BWV614/Das_alte_Jahr", ly: "Das_alte_Jahr.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], playable: [0, 1, 2], defaultVoice: 1, markupOrnaments: true, credit: OB_BYSA25("614", "NO. 849") }),
+  obPiece({ number: 17, title: "In dir ist Freude", bwv: "615", key: "G", lyDir: "mutopia/BWV615/bwv615", ly: "bwv615.ly", lyVoices: ["right/v4", "right/v1|right/v2", "left/v5", "left/v6", "pedal"], lyAside: { "right/v3": "right/v1|right/v2" }, voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [0, 3], defaultVoice: 0, unfold: true, credit: OB_METZGER("615", "NO. 1088", "CC BY-SA 3.0") }),
+  obPiece({ number: 18, title: "Mit Fried und Freud ich fahr dahin", bwv: "616", key: "a", lyDir: "mutopia/BWV616/bwv616", ly: "bwv616.ly", lyVoices: ["right/v4", "right/v1|right/v2", "left/v5", "pedal"], lyAside: { "right/v3": "right/v1|right/v2" }, playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("616", "NO. 1089", "CC BY-SA 3.0") }),
+  obPiece({ number: 19, title: "Herr Gott, nun schleuß den Himmel auf", bwv: "617", key: "a", lyDir: "mutopia/BWV617/bwv617", ly: "bwv617.ly", lyVoices: ["right/v2|right/v3", "right/v1", "left/v5", "pedal"], lyAside: { "right/v4": "right/v1" }, playable: [2, 3], defaultVoice: 2, unfold: true, credit: OB_METZGER("617", "NO. 1100", "CC BY-SA 3.0") }),
 ];
 
 /**
@@ -2503,10 +2516,11 @@ const ticks = (f: string) => {
   return Math.round((n / d) * 4 * TPQ);
 };
 
-export function readLy(path: string, score = 0, asWritten = true, signSplitsTie = false): LyScore {
+export function readLy(path: string, score = 0, asWritten = true, signSplitsTie = false, markupOrnaments = false): LyScore {
   const args = ["-I", `${ROOT}tools/touch/lily_json.py`, path, String(score)];
   if (asWritten) args.push("--as-written");
   if (signSplitsTie) args.push("--sign-splits-tie");
+  if (markupOrnaments) args.push("--markup-ornaments");
   return JSON.parse(execFileSync("python3", args, { encoding: "utf8", maxBuffer: 64 << 20 }));
 }
 
@@ -2571,7 +2585,7 @@ const KERN_SIGN: Record<string, string> = { "trill-mark": "T", trill: "T", start
 
 export function readPiece(s: Spec): Read {
   const dir = s.lyDir ? `${SRC}${s.dir}/${s.lyDir}/` : `${SRC}${s.dir}/mutopia/${s.mutopia}/`;
-  const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1") : null;
+  const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1", s.markupOrnaments ?? false) : null;
   const m = s.mid ? readMidi(readFileSync(`${dir}${s.mid}`)) : null;
   const k = m ? TPQ / m.division : 1;
   const midiNotes = m ? m.tracks.filter((t) => t.notes.length).map((t) => t.notes.map(([on, dur, midi]) => [Math.round(on * k), Math.round(dur * k), midi] as const)) : [];

@@ -29,7 +29,7 @@ const SUITE = 7;
 /** D1101: LITTLE PRELUDES: the Prelude in G minor, BWV 930. */
 const LITTLE = 1;
 /** D1116: the Orgelbüchlein, its first slice: the ten Christmas preludes (BWV 603-612). */
-const ORGEL = 10;
+const ORGEL = 19; // D1151: Advent, Christmas, New Year, Candlemas
 /** D1120: the Schübler Chorales (BWV 645 first; D1122: 649, 650; D1123: 646-648). */
 const SCHUEBLER = 6;
 /** D1089: the Mass in B minor: Kyrie II. D1092: and Gratias and Dona nobis pacem. D1094: and twelve more movements (the arias and smaller choruses). D1096: and Kyrie I, the first big chorus. D1100: and the eleven remaining choruses (the Sanctus in two pieces; the Osanna's written-out repeat, no. 25, counted once): 27 pieces. */
@@ -153,7 +153,7 @@ test("D340: the tabs: BOOK I, BOOK II, MORE BACH (its five sections, Contrapunct
   // D727: THE ART OF FUGUE its own tab (its pieces still kept in MORE_SECTIONS' first, shown under AOF).
   assert.deepEqual(LITE_TABS.map(([t]) => t), ["I", "II", "AOF", "INV", "GOLD", "MORE", "CHORALES"]);
   // D751: and the Four Duets after the Sinfonias.
-  assert.deepEqual(MORE_SECTIONS.map((s) => s.title), ["ART OF FUGUE", "MUSICAL OFFERING", "INVENTIONS", "SINFONIAS", "FOUR DUETS", "FANTASIAS AND FUGUES", "LITTLE PRELUDES", "SCHÜBLER CHORALES", "ORGELBÜCHLEIN: CHRISTMAS", "CLAVIER-ÜBUNG III", "PRELUDES AND FUGUES", "GOLDBERG VARIATIONS", "FRENCH SUITE 5", "CONCERTO", "HARPSICHORD CONCERTOS", "MOTET", "CANTATA", "MASS IN B MINOR"]);
+  assert.deepEqual(MORE_SECTIONS.map((s) => s.title), ["ART OF FUGUE", "MUSICAL OFFERING", "INVENTIONS", "SINFONIAS", "FOUR DUETS", "FANTASIAS AND FUGUES", "LITTLE PRELUDES", "SCHÜBLER CHORALES", "ORGELBÜCHLEIN", "CLAVIER-ÜBUNG III", "PRELUDES AND FUGUES", "GOLDBERG VARIATIONS", "FRENCH SUITE 5", "CONCERTO", "HARPSICHORD CONCERTOS", "MOTET", "CANTATA", "MASS IN B MINOR"]);
   assert.deepEqual(MORE_SECTIONS.map((s) => s.ids.length), [20, 16, 15, 15, 4, 7, LITTLE, SCHUEBLER, ORGEL, 4, 1, GOLD, 7, 3, 42, 2, 2, MASS]);
   assert.equal(MORE_SECTIONS[0].ids.at(-1), "bwv1080-14");
   // D964: the Musical Offering whole, as one work: the ricercars first, the canons, the trio sonata's four movements.

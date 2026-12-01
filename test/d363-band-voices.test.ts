@@ -71,6 +71,10 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv603": [2],
   "bwv607": [2],
   "bwv611": [3],
+  // D1151: Advent, New Year and Candlemas: 599's A2 beside the pedal's, 615's chord note in the second tenor's chords, 616's low chord note at the close.
+  "bwv599": [4],
+  "bwv615": [3],
+  "bwv616": [1],
   // D1117: BWV 582: the chord notes in short voices of their own, and the tenor's second line in variation 20 (left/v14).
   "bwv582": [0, 1, 2, 3],
   // D1144: the St Anne prelude: a chord's fifth manual note, a band-only note of the line nearest it (bwv552-1-voices.json's 10 + a line).
