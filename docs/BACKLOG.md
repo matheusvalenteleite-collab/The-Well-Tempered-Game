@@ -5,7 +5,7 @@ DECISIONS.md (or delete it) when it is done or dropped.
 
 ## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
 
-Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). Built (D1155): MORE BACH › ORGAN › ORGAN FUGUES, on dev, not deployed. **Waiting for the owner:** the organ (1, 2 or 3) and the brass (4 or 5) on https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (D1156); the 543 prelude's line, yes or no, on https://claude.ai/artifact/A63rehWvda6cb37Rj5Z7U2 (D1157). 533/536 and the rest wait.
+Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). Built (D1155): MORE BACH › ORGAN › ORGAN FUGUES, on dev, not deployed. The owner chose organ 2 and brass 4 without percussion (D1156 page); the 543 prelude's line "fine for now" (D1157). **Waiting for the owner (D1158):** X/Y (the trill) and A-D (clearer voices) on https://claude.ai/artifact/Kq1d6G4Ye3JX8pE57V3XGt; then build the chosen organ (plenum, 16′ reed, articulation, A = 465) for the five. Open: the 543 fugue's tempo is lowered for playability (dotted crotchet 55, not 72); the owner rules out slowing for playability. 533/536 and the rest wait.
 
 ## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138); the prelude, 676 and 677 live (D1143, D1144, D1149, WTC 3.58)
 

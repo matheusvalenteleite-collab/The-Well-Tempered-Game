@@ -400,6 +400,12 @@ export function fugueStyle(pieceId: string): StyleId | null {
  */
 export const SOUND_FUGUE_HOME: Readonly<Record<string, Readonly<Record<string, StyleId>>>> = {
   bachBrass: {
+    // D1158: the organ fugues on BACH BRASS without percussion (the owner, on the listening page: "4 for brass, but without the percussion").
+    bwv537: NO_DRUMS,
+    bwv542: NO_DRUMS,
+    "bwv543-2": NO_DRUMS,
+    bwv544: NO_DRUMS,
+    bwv578: NO_DRUMS,
     wtc1f08: NO_DRUMS,
     wtc1f12: NO_DRUMS,
     wtc1f14: NO_DRUMS,
