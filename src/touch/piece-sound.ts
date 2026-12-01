@@ -407,10 +407,28 @@ function moreBachSounds(): Record<string, string> {
     // D1094: the arias and smaller choruses: the same provisional sound (the owner choosing the Mass's); no line-up for the doublings (silent).
     ...Object.fromEntries(["02", "06", "08", "10", "11", "13", "15", "16", "19", "20", "24", "26"].map((n) => [`bwv232-${n}`, "orchestraOrgan"])),
     // D1096: Kyrie I, the first big chorus (13 lines, seated by family on every sound: seats/more-bach.ts): the same provisional sound (D1092); the one doubling (flute I) silent.
-    "bwv232-01": "orchestraOrgan",
+    // (D1192: now SWITCHED-ON, below.)
     // D1100: the remaining choruses (the Mass complete): the same provisional sound (D1092), the doublings silent; seated by family on every sound (seats/more-bach.ts).
-    ...Object.fromEntries(["04", "05", "09", "12", "14", "17", "18", "21", "22", "22b", "23"].map((n) => [`bwv232-${n}`, "orchestraOrgan"])),
+    // (D1192: all but the Crucifixus now on the synthesized sounds, below.)
+    "bwv232-17": "orchestraOrgan",
     "bwv54-3": "super16",
+    // D1192: the Mass's big choruses (10+ lines, seated by family) on the three synthesized sounds the owner liked on D1125's page (the
+    // owner, 1 Dec 2026: "O1 sounds super cool for kyrie. O2 and O3 sound nice too and deserve being used. the orchestra sound … may be
+    // used"; "we can choose different sounds for different pieces and fit them well"). My fit: SWITCHED-ON (its family timbres) for the
+    // pillars and the slow choruses, CLASSIC CHIP for the bright festive ones, SID 64 for the driving fugal ones; a pair that runs on
+    // (Gloria and Et in terra, Sanctus and Pleni) keeps one sound; the Crucifixus keeps ORCHESTRA & ORGAN (the lament's weight); the
+    // smaller movements (under 10 lines) stay as they were (the synthesized sounds' family seating is for 10+ lines).
+    "bwv232-01": "analog",
+    "bwv232-04": "chip",
+    "bwv232-05": "chip",
+    "bwv232-09": "analog",
+    "bwv232-12": "sid64",
+    "bwv232-14": "sid64",
+    "bwv232-18": "chip",
+    "bwv232-21": "sid64",
+    "bwv232-22": "analog",
+    "bwv232-22b": "analog",
+    "bwv232-23": "chip",
   });
   // D355 END
   return out;

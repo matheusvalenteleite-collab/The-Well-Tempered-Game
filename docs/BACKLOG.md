@@ -3,6 +3,52 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
+
+The owner: "the piano in jazz quartet's special mechanics might involve blues-y and jazz-y things, like blues notes, licks."
+To design with the gesture map (docs/design/GESTURES-MAP.md: flick, push, shake on a held note; joins and slides between notes).
+Two rules shape it, to put to the owner with the design:
+- **A piano cannot bend** (classical instruments play only as their players can, D1108; a jazz pianist is no exception): the
+  blue note on a piano is the crushed note (the minor third struck with the major and let go, the "crush"), the slide off a
+  neighbour key, the rolled chord, a tremolo between two notes, the ghosted repeat; not a pitch bend.
+- **Never add notes:** a lick, a crush or a grace note adds notes Bach did not write. Options as with GAME BOY's arpeggio (D1178,
+  the owner's ruling for that sound): (a) only pitches the band is sounding at that moment; (b) the same pitch only (swing,
+  ghost repeats, accents, the push as a touch from soft to hard, the shake as a tremolo with the next written note); (c) an
+  explicit exception for JAZZ QUARTET's piano, the owner's call.
+Possible grammar: the flick a crushed blue note into the written one (needs (c)) or a hard accent (b); the push from a soft,
+voiced touch to a bright, percussive one; the shake a tremolo or a rolled voicing of the band's chord (a); a join swung (the
+second note late and lighter). A listening page with candidates before any build.
+
+## Next batch: drums offered on every piece, the organ pieces included (owner, 1 December 2026)
+
+The owner: "why no possibility of activating drums and choosing for organ pieces? add it, and to any other pieces which have no
+drums possibility". What the code does today (read 1 Dec, not yet checked on the owner's phone):
+1. **The developer view hides DRUMS on every piece.** BenchApp passes the DRUMS on/off and STYLE knobs to the selection screen
+   only when the device is not unlocked (`drums={!full ? … : undefined}`, D344: "the friends' drums on play.html"); an unlocked
+   device (the owner's) sees no drums control at all, and `applyLiteDrums` runs only for players. Fix: show them there too.
+2. **The organ's HOME is NO DRUMS** (D891 withdrew the PIPE ORGAN's timpani and field drums; drum-library.ts `chamberOrgan:
+   ["none", "frame", "swell"]`), and 79 pieces are set to NO DRUMS by piece (drum-library.ts, D892-D894: slow canons, the Musical
+   Offering, Contrapunctus 3, 10-13 …). A player can still choose a style in the full grid, but the quick choices offer little.
+   Fix: keep NO DRUMS as the HOME where it was chosen, but give every piece, organ ones included, a few fitting styles in its
+   quick list (for the organ: the frame drum, the swell, a processional march, a slow ballad kit, something modern to
+   contrast), and check that no piece or sound leaves the DRUMS knobs out.
+3. **To check on a phone first:** which of the two the owner meets, and whether any other screen (MORE BACH's picker, the
+   ORGAN area, the lessons) leaves drums out. A listening page for the organ styles before they become quick choices.
+
+## HIGH PRIORITY: the Mass in B minor's articulation and performance (owner, 1 December 2026)
+
+The owner: "one key thing that we need to add to backlog with high priority is improving articulation and performance of the mass in b minor."
+Today the Mass has only the generic instrument tables (practice.ts) and the print's ornaments: no researched articulation (the
+WTC fugues have Busoni's, D385-D394; the Art of Fugue the print's, D871), no phrasing by the words, no breathing. To do, as the
+instrument project's articulation workstream (docs/INSTRUMENT-PROJECT.md; D1165: researched articulation a priority) and its organ
+fugues' route (D1169: the subject alike at every entry, the beat; E, S, M):
+1. Research: historically informed performance of the Mass (choral and orchestral articulation, the text's syllables and
+   stresses, breathing, the dances under Gloria, Domine Deus, Et in Spiritum; the stile antico of Kyrie II, Gratias, Credo,
+   Confiteor), with sources; what the 1733 parts (Dresden) and the autograph mark.
+2. A reading per movement (where the voices sing: by the words; where the instruments play: the slurs and dots of the parts).
+3. Prototypes on a listening page (A today, B researched), on the sounds now fitted (D1192), the owner choosing.
+Related, open: the voices' colours too alike (below), the many-voice drawing (below).
+
 ## Mass in B minor: two voices drawn in the same or nearly the same colour (owner, 1 December 2026)
 
 The owner: "in many pieces of the Mass in B minor there are repeated colours for two voices, or almost the same colours, for example alto and continuo, or alto and tenor". To do: audit every movement's voice colours (src/touch/colour.ts and the colour plans, tools/touch/colour-plans/, data/touch/colour-plans.json; test/d355-colour-plans.test.ts) for pairs too alike to tell apart on a phone (measure the difference, not by eye alone), then the rest of MORE BACH's many-voice pieces; fix so that every voice sounding together has a distinct colour. Not started.

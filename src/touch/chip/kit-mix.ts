@@ -1,7 +1,7 @@
 /** The kits' sources, mixes and files; the score mix. Moved from chip.ts (code audit, Phase 2, D1135); move only. */
 import type { SfxKind } from "../world-sfx.ts";
 import type { DrumStyle, KitPiece } from "../drum-presets.ts";
-import { BOSSA_KIT_MIDIS, BOSSA_KIT_SET, BRUSH_MIDIS, BRUSH_SET, CHORO_PROTO_PIECES, KIT_VOICES, kitMidi, type KitSet, LATIN_FILES, LATIN_SET, latinMidis, PD2_FILES, ROCK_KIT_MIDIS, ROCK_KIT_SET, TIMP_MIDIS, TIMP_SET } from "../sampled.ts";
+import { BOSSA_KIT_MIDIS, BOSSA_KIT_SET, BRUSH_MIDIS, BRUSH_SET, CHORO_PROTO_PIECES, KIT_VOICES, kitMidi, type KitSet, LATIN_FILES, LATIN_SET, latinMidis, ROCK_KIT_MIDIS, TAMB_FILES, ROCK_KIT_SET, TIMP_MIDIS, TIMP_SET } from "../sampled.ts";
 import { MECH } from "../../bench/mechanics.ts";
 import { gridPieces, GRIDS, type KitVoice } from "../drum-grids.ts";
 import { ALL_SCORE_STYLES, isScoreStyle, scoreKitPieces, type ScoreStyle } from "../score-drums.ts";
@@ -168,9 +168,9 @@ export function drumFilesFor(style: string): { set: string; notes: number[] }[] 
     case "rockBand":
       return [{ set: ROCK_KIT_SET, notes: [...ROCK_KIT_MIDIS] }];
     case "latin":
-      // PROTOTYPE (MECH.choroPerc, off by default): CHORINHO's new pandeiro (the recording the switch names), only with the switch on.
+      // MECH.choroPerc "pandeiro" (the game's, D1183): CHORINHO's real pandeiro; D1184: the real tamborim with MECH.choroTamborim "new".
       if (style === "choro" && MECH.choroPerc !== "off")
-        return [{ set: LATIN_SET, notes: [...latinMidis("chorinho"), ...CHORO_PROTO_PIECES.flatMap((p) => (MECH.choroPerc === "pandeiro2" ? PD2_FILES : LATIN_FILES)[p]?.flat() ?? [])] }];
+        return [{ set: LATIN_SET, notes: [...latinMidis("chorinho"), ...CHORO_PROTO_PIECES.flatMap((p) => LATIN_FILES[p].flat()), ...(MECH.choroTamborim === "new" ? Object.values(TAMB_FILES).flat(2) : [])] }];
       return [{ set: LATIN_SET, notes: latinMidis(LATIN_STYLE[style] ?? "salsa") }];
     case "bossa":
       return [{ set: BRUSH_SET, notes: [...BRUSH_MIDIS] }, { set: BOSSA_KIT_SET, notes: [...BOSSA_KIT_MIDIS] }];

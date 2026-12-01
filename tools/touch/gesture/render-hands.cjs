@@ -40,6 +40,11 @@ fs.mkdirSync(outDir, { recursive: true });
       // D1040 draft: `shake3` turns the shake's own voices on (src/touch/shake-voice.ts SHAKE_PROTO).
       { const sv = await import('/src/touch/shake-voice.ts'); sv.SHAKE_PROTO.on = !!job.shake3; }
       { const lab = await import('/src/touch/synth-lab.ts'); lab.setLab(job.lab || {}); lab.BREATH_LAB.air = !!job.breathAir; lab.STOP_LAB.smooth = !!job.smoothStop; }
+      // D1191: patch overrides for a render (e.g. {tomFlute: {breath: 0}}), put back after
+      const sndM = await import('/src/touch/sound.ts');
+      const restore = [];
+      for (const [nm, mod] of Object.entries(job.patchMods || {})) { const P = sndM.PATCHES[nm]; restore.push([P, { ...P }]); Object.assign(P, mod); }
+      window.__restore = restore;
       const f = fugueById(job.piece);
       const sound = playerSound(job.sound);
       setPreset(sound);

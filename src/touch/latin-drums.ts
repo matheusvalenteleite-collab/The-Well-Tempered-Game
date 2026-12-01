@@ -31,7 +31,7 @@ export type LatinBand = "salsa" | "chorinho";
 export type LatinPiece =
   | "conga" | "slap" | "tumba" | "bongoHi" | "bongoMute" | "bongoLo" | "bell" | "bellLow" | "timbalBell" | "clave" | "hembra" | "macho" | "rimshot" | "cascara"
   | "pandJingle" | "pandHit" | "pandBass" | "pandSlap" | "surdo" | "tamborim" | "agogoHi" | "agogoLo" | "ganza"
-  // PROTOTYPE (MECH.choroPerc, off by default): a real pandeiro's strokes (D1168, D1176: MeanRaccoon's or biancamartini's, CC0).
+  // MECH.choroPerc "pandeiro" (the game's since D1183): a real pandeiro's strokes (D1168, D1176: MeanRaccoon's, CC0).
   | "pdBass" | "pdTip" | "pdHeel" | "pdSlap";
 
 /** The presets that play these drums, and which band's. */
@@ -547,7 +547,7 @@ function choroFull(rows: { full: readonly Row[]; quiet: readonly Row[] }, stage:
 }
 
 /**
- * PROTOTYPE (MECH.choroPerc, off by default; the owner: the pandeiro "shy and bland, almost invisible"). What the switch turns
+ * MECH.choroPerc (the game's "pandeiro" since D1183; the owner: the pandeiro "shy and bland, almost invisible"). What the switch turns
  * on: `pandeiro` the regional's pandeiro as played (choroPulse) on a real pandeiro's recorded strokes (D1168; which recording:
  * chip.ts, by the switch). D1176: the bossa's surdo and the cuica withdrawn (the owner: neither belongs to a choro regional).
  */
@@ -558,11 +558,11 @@ export interface ChoroOpts {
   ensemble?: boolean;
 }
 export const CHORO_TODAY: ChoroOpts = { pandeiro: false };
-/** The switch's settings (MECH.choroPerc) as the drummers read them: "pandeiro" MeanRaccoon's, "pandeiro2" biancamartini's. */
+/** The switch's settings (MECH.choroPerc) as the drummers read them: "pandeiro" the game's (D1183), "off" D522's, the old sound.
+ * D1183: D1176's "pandeiro2" (biancamartini's recording, to compare) withdrawn. */
 export const CHORO_MODES: Readonly<Record<string, ChoroOpts>> = {
   off: CHORO_TODAY,
   pandeiro: { pandeiro: true, ensemble: true },
-  pandeiro2: { pandeiro: true },
 };
 /**
  * D1181, the regional's light percussion around the pandeiro (the owner on D1176's B: "I couldn't hear any agogo and ganzá

@@ -14,7 +14,7 @@ import { type BandChain } from "./band-fx.ts";
 import { SmoothClock } from "./headphones.ts";
 import { heldChange, isPedal, liveRegistration, onLiveRegistration, organPatchOf, type Registration } from "./registration.ts";
 import { bandRegistration } from "./colour.ts";
-import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, PD2_FILES, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument } from "./sampled.ts";
+import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument, TAMB_FILES } from "./sampled.ts";
 import { bowGain, bowTone, brassMix, breathGain, breathTone, breathVib, BRIGHT_SPAN, fingerVib, holdMode, landing, messaGain, pulseWave, swellBrass, swellGain, TOUCH_NEUTRAL, TOUCH_TAU, touchKind, touchLevelDb, tremRate, vibDepth, wahAt, widthOf } from "./touch-expr.ts";
 import { fuzzCurve, isGuitarSample, pickLanding } from "./guitar.ts";
 import { lipVib, swayHold, TREMULANT_SWAY, tremulantAt } from "./shake-voice.ts";
@@ -41,7 +41,7 @@ import { BAND_ECHO, SWEEP_EVERY_S } from "./chip/envelopes.ts";
 import { type Opening, soundPlans } from "./chip/plans.ts";
 import { BOSSA_DRUMS, BRUSH_RMS, type BrushKit, type GrooveContext, JAZZ_DRUMS, KIT_DRUMS, PET_DRUMS } from "./chip/drum-kits.ts";
 import { drumFilesFor, type KitEvent, PHONE_LOW_CURVE, type SfxScheduled } from "./chip/kit-mix.ts";
-import { CHORO_ENSEMBLE, LATIN_HP, LATIN_KIT, LATIN_LP, PD2_LEVELS, PD_AROUND_SOFTEN, PD_SLIM_SHELF, ROCK_DRUMS } from "./chip/band-kits.ts";
+import { CHORO_ENSEMBLE, LATIN_HP, LATIN_KIT, LATIN_LP, PD_AROUND_SOFTEN, PD_SLIM_SHELF, ROCK_DRUMS, TAMB_NEW } from "./chip/band-kits.ts";
 import { ACCENT_MAX, firstOnset, lastOnset, RING_SHARE, ROLL_SHARE, sfxShare, textureGain } from "./chip/texture.ts";
 import { sampledNote } from "./chip/sampled-note.ts";
 import { patchNote } from "./chip/patch-note.ts";
@@ -1408,19 +1408,24 @@ export class Chip {
    * LATIN_KIT, under its cut, in the band's room at a little of its send.
    */
   latin(band: LatinBand, at: number, beatS: number, cx: GrooveContext, style: string = band === "salsa" ? "salsa" : "choro") {
-    // PROTOTYPE (MECH.choroPerc, off by default): CHORINHO's new pandeiro (latin-drums.ts choroPulse).
+    // MECH.choroPerc (the game's "pandeiro", D1183): CHORINHO's real pandeiro (latin-drums.ts choroPulse).
     const opts = band === "chorinho" ? (CHORO_MODES[MECH.choroPerc] ?? CHORO_TODAY) : CHORO_TODAY;
-    for (const h of latinBeat(band, cx.latin!, cx.tick, cx.beat, cx.dynDb ?? 0, beatS, opts)) this.scheduleKitHit({ voice: "latin", style, piece: h.piece, tick: cx.tick + h.at * cx.beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => this.latinHit(h.piece, w, v, h.damp, LATIN_KIT.band[band]));
+    for (const h of latinBeat(band, cx.latin!, cx.tick, cx.beat, cx.dynDb ?? 0, beatS, opts)) {
+      // D1184: the real tamborim's stroke muted (the finger behind the head) on a beat's second and fourth sixteenths, open elsewhere.
+      const q = h.at * 4;
+      const muted = Math.abs(q - Math.round(q)) < 0.2 && Math.round(q) % 2 !== 0;
+      this.scheduleKitHit({ voice: "latin", style, piece: h.piece, tick: cx.tick + h.at * cx.beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => this.latinHit(h.piece, w, v, h.damp, LATIN_KIT.band[band], muted));
+    }
   }
 
-  private latinHit(piece: LatinPiece, at: number, vel: number, damp?: number, share = 1) {
+  private latinHit(piece: LatinPiece, at: number, vel: number, damp?: number, share = 1, muted = false) {
     this.latinLog.push({ piece, at, vel });
     if (this.latinLog.length > 1024) this.latinLog.splice(0, 512);
     const ctx = this.ctx;
     const t = Math.max(at, ctx.currentTime);
-    // PROTOTYPE (D1176): the new pandeiro's strokes from the recording the switch names.
-    const pd2 = MECH.choroPerc === "pandeiro2" ? PD2_FILES[piece] : undefined;
-    const layers = pd2 ?? LATIN_FILES[piece];
+    // D1184 (MECH.choroTamborim "new", with the "pandeiro" percussion): the real tamborim, open or muted.
+    const tamb = piece === "tamborim" && MECH.choroPerc === "pandeiro" && MECH.choroTamborim === "new";
+    const layers = tamb ? TAMB_FILES[muted ? "muted" : "open"] : LATIN_FILES[piece];
     const row = layers[vel >= LOUD_FROM ? layers.length - 1 : 0];
     if (!row?.length) return;
     const m = row[this.latinRr++ % row.length];
@@ -1429,7 +1434,7 @@ export class Chip {
       loadOne(ctx, LATIN_SET, m);
       return;
     }
-    const [lv, pan] = (pd2 ? PD2_LEVELS[piece] : undefined) ?? LATIN_KIT.pieces[piece];
+    const [lv, pan] = tamb ? TAMB_NEW : LATIN_KIT.pieces[piece];
     const bag = new Bag();
     const src = bag.src(ctx.createBufferSource());
     src.buffer = rec.buffer;
@@ -1445,7 +1450,7 @@ export class Chip {
     hp.Q.value = 0.7;
     src.connect(g).connect(hp);
     let out: AudioNode = hp;
-    // PROTOTYPE (MECH.choroPerc, D1176): the new pandeiro's top under its own LATIN_LP, around the master's soften (PD_AROUND_SOFTEN).
+    // MECH.choroPerc "pandeiro" (D1176): the new pandeiro's top under its own LATIN_LP, around the master's soften (PD_AROUND_SOFTEN).
     const top = LATIN_LP[piece] ?? ens?.lp[piece];
     if (top) {
       const lp = bag.add(ctx.createBiquadFilter());
