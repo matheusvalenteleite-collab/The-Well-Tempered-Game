@@ -2,7 +2,7 @@
 
 The plan is docs/research/MASS-B-MINOR-ARTICULATION.md. This folder sits outside `print/`, `busoni/` and `period/`, so
 tools/touch/readings.ts does not read it. The files are played only when a listening render injects them
-(tools/touch/listening-session/render.cjs `READING=`). Both files are written by `tools/touch/listening-session/mass-kyrie1-print.py`.
+(tools/touch/listening-session/render.cjs `READING=`). Kyrie I's two files were written by `tools/touch/listening-session/mass-kyrie1-print.py`; the general script `mass-print.py` (`python3 -I tools/touch/listening-session/mass-print.py <01|12> <CCARH folder> [output folder]`) now writes them, and reproduces them byte for byte.
 
 ## Kyrie I (bwv232-01)
 
@@ -48,3 +48,15 @@ rest of the words rule lives in the band's articulation layer (src/touch/music-a
 at most a sixteenth), or by a quarter where the pitch repeats. A stressed syllable's note is released half as much (KY-ri-e,
 e-LE-i-son, e-LEI-son, by the Latin rule in `latinStress`). D1169's beat (M) applies on top. These are lengths only, never
 loudness. On the instruments the same layer gives D1169's S and M for the notes the print leaves unmarked.
+
+## Cum Sancto Spiritu (bwv232-12)
+
+`bwv232-12-print.json` and `bwv232-12-words.json`, made by `mass-print.py 12` the same way as Kyrie I's (kuwitt's measures 916-1043,
+the game's 15 lines and only the layers it plays; CCARH's MuseData as the check: its folder `stage2/11`, since CCARH numbers the Credo as 12).
+Bars and ticks are the game's (bar 1 = the piece's first bar, 3/4, 1920 ticks to the quarter); every slur ends on a note onset of its voice.
+- **Slurs:** kuwitt 261, CCARH 260, agreed 259, all 259 kept (none spans a single tied note). Three left out for
+  disagreeing: Tromba I in bar 9 (kuwitt's slur starts on beat 2, CCARH's on beat 1.5, both end at beat 3.5) and Violino II in bar 103 (only kuwitt).
+- **Fermatas:** the last chord in all 15 lines. **Staccato dots:** none. ***p* and *f*:** none in either transcription.
+- **Tempo word:** "Vivace" (CCARH's header; kuwitt has none), recorded only.
+- **Words:** 211 melismas joined, 1,681 notes, over the five sung lines (1,160 syllables).
+- Kuwitt and CCARH are not independent (see above); the Dresden parts were not looked at for this movement.

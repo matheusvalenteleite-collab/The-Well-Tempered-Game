@@ -1,0 +1,7 @@
+[
+  { "name": "piano", "id": "wtc1f01", "from": 4 },
+  { "name": "organ", "id": "bwv578", "from": 10 },
+  { "name": "strings", "id": "wtc1f04", "from": 20 },
+  { "name": "harpsichord", "id": "wtc2f09", "from": 8 },
+  { "name": "mass", "id": "bwv232-01", "from": 30 }
+]

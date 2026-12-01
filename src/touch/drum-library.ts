@@ -179,6 +179,10 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   vaudeville: ["stooges", "frame", "castanets"],
   fluteHarp: ["swell", "brushes", "psych", "jazzWaltz"],
   orchestraOrgan: ["march", "frame"],
+  // D1270 (trial): CAPELLA plays the score's own timpani; no drums of the game's.
+  capella: ["none"],
+  capellaChoir: ["none"],
+  capella440: ["none"],
 };
 /**
  * D532: a fugue's own period picks (after its sound's family on the DRUMS menu): the French overture (I/5) the side drum,

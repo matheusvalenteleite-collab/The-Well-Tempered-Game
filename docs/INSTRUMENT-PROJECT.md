@@ -8,6 +8,37 @@ owner's input on the instruments not yet discussed (the rest of the 25). Standin
 sound change ships without the owner listening; classical instruments play only as their players can, D1108; loudness never
 tied to the score; the bass stays audible). Plan and show prototypes (listening pages) before building.
 
+
+## PRIORITY ORDER (the owner and the coordinator, 1 Dec 2026, late evening; supersedes the tracker's order)
+
+The owner: "i made the other account focus solely on GUITAR ENSEMBLE for now (the successor of BOSSA NOVA, MUZAK was put to low or
+no priority, i lost faith in it). next in priority on instrument research and development should be: ABBEY ROAD as 'the Beatles
+playing Bach': replace the organ. VAUDEVILLE reworked into ACCORDION. JAZZ QUARTET's piano: blues and jazz gestures … Ideas from here
+might also affect the solo PIANO instrument, on which we haven't worked for a long time, and thus, currently lacks mechanic
+sophistication vis a vis gameplay's new features. FLUTE & HARP … a smaller set of well-tuned ensembles, keeping ZELENKA TRIO, FLUTE &
+HARP and BACH BRASS. you decide the rest of the order with the things i haven't mentioned."
+
+- **Separate tracks:** CAPELLA (the Baroque ensemble and singers, the Mass; two sessions, top priority). The other account: GUITAR
+  ENSEMBLE only (BOSSA NOVA's successor). MUZAK: low or no priority.
+- **This account's instrument queue, in order** (the owner's four first, then the coordinator's order):
+  1. ABBEY ROAD as "the Beatles playing Bach" (replace the organ; the analysis over all its pieces, the owner's notes above).
+  2. VAUDEVILLE reworked into ACCORDION.
+  3. JAZZ QUARTET's piano: blues and jazz hands (BACKLOG; the piano cannot bend, never add notes: options for the owner), and from
+     it the solo PIANO brought up to the game's newer mechanics (gestures, joins), with its modern articulation (BACKLOG, D1188).
+  4. FLUTE & HARP and the ensembles: a smaller set of well-tuned ensembles (ZELENKA TRIO, FLUTE & HARP, BACH BRASS stay, D1067).
+  5. Cheap faults, swept in one round: the click check on CHORINHO's winds and BACH BRASS; the breath as air; PSYCH's buried soprano
+     and alto; SUPER 16-BIT's loud harpsichord and shy I/19 voice.
+  6. STRING CONSORT's modern articulation (BACKLOG, with the piano's).
+  7. SWITCHED-ON's I/7 prelude: articulation, into the main game.
+  8. "Hold grows an echo" (TOMITA, BERLIN SCHOOL, SUPER 16-BIT, ABBEY ROAD's guitars; GESTURES-NEXT.md item 2), with BERLIN
+     SCHOOL's dub question put to the owner.
+  9. The synths and chips: CLASSIC CHIP's voices, TOMITA's balance and bass, SID 64 rebuilt or retired.
+  10. Cross-cutting: trills and ornaments on every instrument; the 2-, 3-, 4-voice audit.
+  11. Drums offered on every piece, the organ included (BACKLOG).
+  12. Prelude II/1's plucked bass on a sustaining instrument (an A/B).
+  Then the gesture batches still to come (voices and winds; brass, organ, harpsichord, piano), and the USER'S MANUAL.
+- Open for the owner: the harpsichord, slim or full.
+
 ## Across the project
 
 - **Researched articulation is a priority (the owner).** PSYCH's B clip (WTC II/22, researched articulation: Busoni's marks, a
@@ -220,6 +251,57 @@ orchestra and singers"). This session keeps everything else in the tracker.
 - The winds' joined-note fault (a string's bow change at every join) was fixed for every sampled wind (D1182, default D1183): check the
   orchestra's winds benefit; ZELENKA TRIO and BAROQUE BAND are the period-instrument references in the game.
 - A plan study was started here and stopped unfinished at the split: nothing from it was committed.
+
+## ABBEY ROAD as "the Beatles playing Bach": the analysis and the plan (2 Dec 2026, D1260)
+
+**Today** (D544, `abbeyRoad`): by voice count 1 guitar; 2 guitar, bass; 3 Moog, guitar, bass; 4 Moog, guitar, Hammond (tenor, +3 dB), bass;
+5 Moog, guitar, trumpet, Hammond, bass; the rock kit. The Gretsch (George's, left) is the only guitar; v1 (D523) had two guitars
+(Gretsch and Karoryfer's electric) and a rock piano; v2 dropped them for the Moog and the Hammond.
+
+**What the pieces ask of each seat** (data/touch, every piece the sound can play; seat 0 = top; median MIDI, lowest-highest):
+| voices | pieces | seat 0 | seat 1 | seat 2 | seat 3 |
+|---|---|---|---|---|---|
+| 2 | 66 | 70-71 (38-86) | 53-54 (33-86) | | |
+| 3 | 111 | 72-73 (38-90) | 64-66 (36-86) | 53 (24-86) | |
+| 4 | 83 (+370 chorales) | 71-73 (45-86) | 65-67 (38-84) | 58-59 (36-86) | 50-51 (24-81) |
+| 5 | 11 | 72-76 | 67-69 | 61-63 | 55-56, bass 50 (36-63) |
+The bass seat dips below E2 (a guitar's lowest string) in 407 of 711 pieces and below the bass guitar's E1 (28) in only three
+(BWV 645, 646, 648: C1-D1), so a bass guitar covers the whole repertoire; the top seat passes C6 only in 17 of the extra pieces (the
+guitar's top E6 is 88); a guitar covers the other seats' whole range. The 4-voice tenor (median A#3) is the seat the Hammond
+fills, and the one the inner-voices audit found weakest (8.5 LU under the loudest voice, 4.3 for the harpsichord).
+The chorales (370, always four voices) take the same four seats.
+
+**What fits "The Beatles" and what does not** (the instruments by the idea; the facts about the records to be checked against
+Lewisohn, *The Complete Beatles Recording Sessions*, 1988, and Babiuk, *Beatles Gear*, 2001, before the page claims any of them):
+- **Bass (Paul)**: keep, and play it as he does: melodic and legato, round flatwound tone with the upper partials of a
+  Rickenbacker or a Höfner, a pick on the early records and fingers on the later; his notes run into each other (a short slide
+  between joined notes is allowed on an electric bass; no note added). Today's bass is recorded as a short picked note that decays
+  (rockBass); the owner's notes ask for more of McCartney: the hold and the join.
+- **Guitars (George, John)**: two guitars of two characters. George's, the top voice: singing sustain, vibrato and slow bends (the
+  lead of the late records: a Les Paul or Stratocaster, a Leslie, a volume swell); the Gretsch is George of 1963-65, not of 1969.
+  John's, the second voice: the hollow-body (Casino) rhythm player, a cleaner or lightly crunching picked line, right of the
+  stereo image. Both exist as recordings (Gretsch; Karoryfer's electric); the difference is the amp, the pick and the joining.
+- **The Moog**: the 1969 record's (Because, Here Comes the Sun, I Want You). It fits Abbey Road, not a quartet of four men; keep
+  it as the *fifth-voice* colour or drop it for the top voice: a question for the owner, not for me.
+- **The Hammond (the fourth instrument; the owner: fits least)**: Billy Preston's organ is a guest, not a Beatle. Candidates
+  for the tenor: (a) **rock piano**, Paul's or George Martin's (Lady Madonna, Golden Slumbers; v1's abPiano on the Salamander grand,
+  brighter); (b) **the Mellotron** (Strawberry Fields; PSYCH already has a synthesized Mellotron flute, D543); (c) **an electric
+  piano** (Preston's on Get Back; v1's FM piano); (d) **strings** as George Martin scored them (Eleanor Rigby: a double quartet; a
+  cello on the tenor). The piano is the one that sounds a *tenor line* clearly (percussive onset: the audit's weak seat).
+- **The trumpet (five voices only)**: "Penny Lane"'s piccolo trumpet (David Mason, 1967, who played it in the manner of the
+  Brandenburg Concerto 2 that Paul heard on the radio) is the one Beatles' Baroque trumpet: a piccolo trumpet in the soprano seat.
+- **Ringo's kit (the drums)**: a Ludwig kit, tuned low, damped heads (a tea towel on the snare), left-handed feel (the fills fall
+  across the toms the other way), a laid-back, behind-the-beat time. The kit is already the rock kit (abbeyRock); to check: the
+  snare damped and the toms low, the time slightly late.
+
+**The plan** (one listening page, A against B/C/D; phone and headphones mixes):
+1. A: today's ABBEY ROAD. B: the Beatles: George (top), John (second), the fourth instrument the **rock piano**, Paul's bass (joined
+   notes, longer hold). C: as B with the **Mellotron strings** on the tenor. D: as B with an **electric piano** on the tenor.
+   (Moog and trumpet as in A on the five-voice piece.)
+2. Pieces: a 3-voice (I/2 fugue), the 4-voice Goldberg 4 and I/16 (the weak-tenor pieces), a 5-voice (I/4), a chorale, a prelude with
+   a long bass line (Prelude I/1) so Paul's bass is heard alone.
+3. The questions for the owner: which fourth instrument; the Moog in or out; the guitars' two characters.
+Constraints held throughout: no notes added; loudness never by the score; the bass audible on a phone (D645's 6 LU).
 
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 

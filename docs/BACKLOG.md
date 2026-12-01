@@ -7,7 +7,8 @@ DECISIONS.md (or delete it) when it is done or dropped.
 ## Low priority: MUZAK (owner, 2 December 2026; D1283)
 
 The second half of BOSSA NOVA's split (a smooth easy-listening bossa preset) is dropped to low priority: "let's forget about muzak for now … we don't need a muzak sound." GUITAR QUARTET goes ahead (D1283); better instrument-project ideas later.
-## HIGH PRIORITY: LISTEN mode (owner, 1 December 2026; planning under way, nothing built before approval)
+
+## HIGH PRIORITY: LISTEN mode (owner, 1 December 2026; design A approved, D1291; phase 0 done, phase 1 next)
 
 The owner: "something for backlog with high priority: add in main game a little button for LISTEN, so that the player can listen
 to the piece played by the game, with all sophistication that the game has. this goes against the rule that the fugue ought to be
@@ -19,7 +20,10 @@ professionally."
 Planning session: "LISTEN mode planning" (1 Dec), decision numbers D1290-D1299. The analysis goes to docs/design/LISTEN-MODE.md,
 with mockups of three designs (https://claude.ai/artifact/1ZmRJSegLaoeCZVoescKew; source docs/design/listen-mode-mockups.html)
 and a phased build plan, reported to the coordinator with three questions for the owner (D1290).
-**Nothing is built in src/ until the owner has approved a design.**
+**Approved (D1291, the owner: "A, yes to Q2 and Q3, go ahead"):** design A; every piece a player can see, any time, never scored;
+section names only in the LISTEN panel, fading. Phase 0 (the engine: D1291-D1293) is on dev; its listening page of jumps waits for
+the owner's ear (D1294: https://claude.ai/artifact/Xtf8KcPHXEEmgnck6tUfa6, recommended B). Next: phase 1, the MVP in the developer
+view only; players get LISTEN only after the owner has tried it.
 
 ## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass, the vocal works and the orchestral music (owner, 1 December 2026; plan approved, D1251)
 
