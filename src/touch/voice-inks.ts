@@ -11,7 +11,7 @@ const INKS: Record<number, string[]> = {
   5: ["#5cb2ff", "#7fe3e0", "#ff8c4a", "#c78bff", "#5fe08a"],
   // D1093: nine lines (the Mass's Gratias and Dona nobis pacem: the four voices, three trumpets, timpani, continuo): the first
   // four as in any four voices (the choir's colours as a player knows them), then five of their own, the continuo's the ivory
-  // every voice past the fourth had. Six to eight voices keep what they had (the four, the rest ivory), nothing there changes.
+  // every voice past the fourth had. (D1222: six to eight lines now take this table's colours too, below.)
   9: ["#5cb2ff", "#ff8c4a", "#c78bff", "#5fe08a", "#ff6f91", "#7fe3e0", "#b8e04a", "#d9a066", "#ecead9"],
 };
 
@@ -29,5 +29,9 @@ export function showFamilies(families: readonly Family[] | undefined): void {
 
 export function inkOf(voice: number, count: number): string {
   if (shown && count === shown.inks.length) return shown.inks[voice] ?? "#ecead9";
+  // D1222 (the Mass's colours audited): six to eight lines took the four voices' colours and ivory for every line past the
+  // fourth, so that two, three or four lines (the Credo's alto, tenor, bass and continuo; Domine Deus's soprano and tenor) were
+  // drawn alike. Now the nine-line table's colours for all but the lowest line, the lowest ivory (the continuo's, D1093).
+  if (count >= 6 && count <= 8) return voice === count - 1 ? INKS[9][8] : INKS[9][voice] ?? "#ecead9";
   return (INKS[count >= 9 ? 9 : count] ?? INKS[4])[voice] ?? "#ecead9";
 }

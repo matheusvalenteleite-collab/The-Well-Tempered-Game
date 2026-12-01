@@ -3,6 +3,18 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass and the many-voice pieces (owner, 1 December 2026)
+
+The owner: "we still should attempt to have a canonic baroque instrument able to play through all of these pieces in a style close to
+historically accurate preformance. the closest we have so far is the orchestra + organ instrument. but it is very low quality so far,
+and requires substantial improvement. this ought to be a priority in instrument work. a crucial feature of this project is that we
+ought to integrate the voices/singing in these pieces, to clearly mark the difference between orchestra and singers. but our singing
+synths and samples so far have not pleased me satisfactorily."
+Given to the instrument research session (1 Dec), together with the Mass articulation item below: ORCHESTRA & ORGAN rebuilt toward
+historically informed performance; the sung parts clearly singers, the instrumental parts clearly the orchestra; the VOCAL SYNTH /
+SOLO VOICES study raised from tier 4 (it had waited for the CHORINHO, PSYCH and fault rounds) to priority 1. A plan first, then a
+listening page (today's sound against candidates, on Mass movements) before any build.
+
 ## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
 
 The owner: "the piano in jazz quartet's special mechanics might involve blues-y and jazz-y things, like blues notes, licks."
@@ -56,16 +68,18 @@ The owner: "in many pieces of the Mass in B minor there are repeated colours for
 ## Many-voice pieces: subjects drawn on top, the player's voice distinct, "your voice returns in …" (owner, 1 December 2026; next batch)
 
 For the Mass in B minor above all, and every piece with many voices.
-1. **Subjects never hidden.** Where lines cross or interlock, a voice carrying the subject is drawn in front of every other
+1. **Subjects never hidden: DONE (D1220).** Where lines cross or interlock, a voice carrying the subject is drawn in front of every other
    band voice; only the player's own voice may cover it. Visual only, no sound change.
 2. **The player's voice a little more distinct** (any seat the player picks), so it reads clearly against the others without
    standing over the music. Analysis first: D508 already sets the player's level to the band's own and +2 dB in its
    entries, and the standing rule allows only a subtle loudness effect on the player's voice, so the likely means are
    timbral (a touch of brightness, placement, attack) rather than level. A switch, on/off, before play and in the pause
    menu. A sound change: a listening page with A/B clips before it ships.
-3. **How long until the player's voice returns: the filling gauge (D1171, chosen).** During a rest of 5 seconds or more,
+3. **How long until the player's voice returns: the filling gauge (D1171), BUILT (D1221).** During a rest of 5 seconds or more,
    a thin ring in the player's colour, where the next note will arrive, fills with the music's clock and is full exactly
-   at the entry; no numbers, words or blinking. A prototype to show before the build.
+   at the entry; no numbers, words or blinking. Checked on the built game (Kyrie I, the alto).
+4. **The Mass's voice colours too alike: DONE (D1222).** Audited (docs/audits/mass-colours/): six to eight lines no longer share
+   one ivory; the instrument families' shades tuned against the Mass; lines that sit together now ΔE00 14.9+ apart (were 0-5).
 
 ## THE INSTRUMENT RESEARCH PROJECT (opened 1 December 2026, D1165; the owner's top priority after the gestures)
 
