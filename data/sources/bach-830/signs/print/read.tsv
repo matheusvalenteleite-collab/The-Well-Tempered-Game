@@ -1,0 +1,24 @@
+# Partita 6 (BWV 830), signs read by eye from the Bach-Gesellschaft print, Band 3 (1853); archive.org PDF = printed page + 16.
+# movement	bar	staff	pos	pitch	sign	sure	note
+# --- Toccata (pp. 116-121): no tempo word, cut time throughout (first run). Page 116 (PDF 132) looked at in the third run; pages 117-121 not yet read.
+# Page 116 has NO wavy ornament sign at all. It has (a) chords whose half-note stems are drawn with a heavy double slash (bars 1, 2, 5-6 of the opening, again before the fugal middle): a repeated-chord (tremolo) abbreviation, not a trill; (b) a small slashed note before a note at the end of bar 7 and bar ~14 (acciaccatura); (c) the page ends in a smudge at the left hand, no sign. Not entered as signs: the build must decide what (a) means (see the report's question).
+# --- Allemanda (BG heads it "Allemande"; pp. 122-123, PDF 138-139), common time, no tempo word.
+Allemanda	2	R	0	E4	none	y	no small note before the D#4 (verits99 has a small E4 here)
+Allemanda	2	R	3	chord	arpeggio	y	wavy line before the chord B4 G4 E4
+Allemanda	3	L	0	chord	arpeggio	y	wavy line before the left hand's first chord
+Allemanda	3	R	1	chord	arpeggio	y	wavy line before the chord C5 A4 E4
+Allemanda	3	R	3	chord	arpeggio	y	wavy line before the chord D5 B4 F#4
+Allemanda	4	R	2	B4	small-note	y	small note B4 before the C5 (verits99 has it)
+Allemanda	4	R	3	E5	none	y	the dotted eighth E5 is plain; verits99 writes D5 E5 into it (an ornament the print lacks)
+Allemanda	4	R	3.75	E5	prall	y	sixteenth E5 (verits99 has it plain; markpearse a short trill)
+Allemanda	9	R	0	chord	arpeggio	y	wavy line before the chord F#5 D#5 B4
+Allemanda	10	R	3	Ab5	prall	y	three-humped wavy line over the dotted G#5 (verits99 writes A5/G#5 out)
+Allemanda	11	R	0.5	B4	prall	y	inner voice's B4 (verits99 writes C5 B4 out)
+Allemanda	13	R	1	D5	mordent	y	wavy line with a stroke over the dotted D5
+Allemanda	13	R	3	B4	prall	y	three-humped wavy line over the chord B4 G#4 E4 (verits99 writes C5/B4 out)
+Allemanda	14	R	3	A5	mordent	y	wavy line with a stroke over the dotted A5 (verits99 writes A5 G5 A5 out)
+Allemanda	17	R	1	F#5	none	y	the dotted eighth F#5 is plain; verits99 writes F#5 E5 F#5 (a mordent) out
+Allemanda	17	R	3.5	Eb5	prall	y	over the dotted D#5 (verits99 writes it out)
+Allemanda	18	R	1.5	Eb5	prall	y	over the dotted D#5 (verits99 writes it out)
+Allemanda	19	L	1	Eb3	prall	y	three-humped wavy line over the dotted D#3 (verits99 writes E3/D#3 out)
+Allemanda	20	L	3	E3	fermata	y	fermatas over and under the final double bar

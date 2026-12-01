@@ -5,7 +5,7 @@
  * tune has no chorale in the game (607, "Vom Himmel kam der Engel Schar"; 602, 615 and 617 likewise) has no link.
  */
 export const PRELUDE_HYMN: Readonly<Record<string, string>> = {
-  // D1151: Advent, New Year, Candlemas (the research's first match for each; 601's is "probably", by the hymn's title and a 0.63 likeness of the melody; 600's chorale has other words, the same tune).
+  // D1154: Advent, New Year, Candlemas (the research's first match for each; 601's is "probably", by the hymn's title and a 0.63 likeness of the melody; 600's chorale has other words, the same tune).
   bwv599: "chor028",
   bwv600: "chor018",
   bwv601: "chor303",

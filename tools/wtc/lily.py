@@ -499,7 +499,7 @@ ARTICULATIONS = set("""staccato staccatissimo tenuto accent marcato portato ferm
 verylongfermata""".split())
 _ART_SHORT = {".": "staccato", "!": "staccatissimo", "-": "tenuto", ">": "accent", "^": "marcato", "_": "portato"}
 
-# D1151: read an ornament drawn as a \\musicglyph in a markup (set by lily_json.py's --markup-ornaments; off, as every other file was read).
+# D1154: read an ornament drawn as a \\musicglyph in a markup (set by lily_json.py's --markup-ornaments; off, as every other file was read).
 MARKUP_ORNAMENTS = False
 
 _NOOP_PREFIX = {"once", "temporary", "parenthesize", "single", "footnote_"}
@@ -566,7 +566,7 @@ class Parser:
                 depth -= 1
 
     def markup_sign(self, ev: Event) -> None:
-        """D1151: an ornament or fermata drawn as ^\\markup{\\musicglyph #"scripts.mordent"} (Gréco's BWV 614, for one) read as the sign it draws
+        """D1154: an ornament or fermata drawn as ^\\markup{\\musicglyph #"scripts.mordent"} (Gréco's BWV 614, for one) read as the sign it draws
         (only when MARKUP_ORNAMENTS: the flag --markup-ornaments of lily_json.py, a Spec's `markupOrnaments`); the next tokens are {, \\musicglyph, #"scripts.X", }."""
         j = self.i
         if j >= len(self.toks) or not (self.toks[j].kind == "sym" and self.toks[j].value == "{"):
@@ -819,7 +819,7 @@ class Parser:
                 if u.kind == "cmd" and u.value in ("markup", "markuplist"):
                     self.i += 1
                     if MARKUP_ORNAMENTS and ev is not None:
-                        self.markup_sign(ev)  # D1151
+                        self.markup_sign(ev)  # D1154
                     self.skip_markup()
                 elif u.kind == "cmd" and u.value == "tweak":
                     self.i += 1

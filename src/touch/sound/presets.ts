@@ -298,7 +298,7 @@ export const PRESETS: Preset[] = [
       bwv610: { 4: [["orgPrincipal", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] },
       bwv611: { 4: OB_FLUTES },
       bwv612: { 4: OB_PRINCIPALS },
-      // D1151: Advent, New Year and Candlemas, registered as D1136 did the Christmas preludes (the same colours, no new voicing). 600 as Bach marked it ("Man. Princip. 8 fs.",
+      // D1154: Advent, New Year and Candlemas, registered as D1136 did the Christmas preludes (the same colours, no new voicing). 600 as Bach marked it ("Man. Princip. 8 fs.",
       // "Ped. Tromp. 8 fs."): the manuals on the Principal 8′, the canonic tenor (the hymn, in the pedal) on a Trompete 8′ sounding as written. The principals for the festive
       // one-manual preludes (601, 602, 613, and 615's five lines), the flutes for the gentle ones (599's five lines, 616, 617); 614's ornamented hymn solo on the Principal over
       // the flutes and a soft pedal, as 610's (a slow, florid hymn; no "à 2 Clav." mark in Bach's autograph, so the manual is the common practice's), the pedal +2 dB (1.26: the phone bass gap 6.7 LU at 1, 4.7 after; D645's 6).

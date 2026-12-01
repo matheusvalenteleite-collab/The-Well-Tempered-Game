@@ -71,7 +71,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv603": [2],
   "bwv607": [2],
   "bwv611": [3],
-  // D1151: Advent, New Year and Candlemas: 599's A2 beside the pedal's, 615's chord note in the second tenor's chords, 616's low chord note at the close.
+  // D1154: Advent, New Year and Candlemas: 599's A2 beside the pedal's, 615's chord note in the second tenor's chords, 616's low chord note at the close.
   "bwv599": [4],
   "bwv615": [3],
   "bwv616": [1],

@@ -1,5 +1,5 @@
 /**
- * D1114-D1116, D1118, D1151: THE ORGELBÜCHLEIN'S ADVENT, CHRISTMAS, NEW YEAR AND CANDLEMAS PRELUDES (BWV 599-617), a MORE BACH section in Bach's order: four voices each (five in 599 and 615) from Mutopia's LilyPond;
+ * D1114-D1116, D1118, D1154: THE ORGELBÜCHLEIN'S ADVENT, CHRISTMAS, NEW YEAR AND CANDLEMAS PRELUDES (BWV 599-617), a MORE BACH section in Bach's order: four voices each (five in 599 and 615) from Mutopia's LilyPond;
  * the player on the inner lines and the pedal, never the plain hymn; the hymn's repeated Stollen played out; 609's pedal at the print's octave; each prelude
  * linked to its hymn in CHORALES and back; PIPE ORGAN, its default registration.
  */
@@ -21,7 +21,7 @@ const OTHERS = ["599", "600", "601", "602", "613", "614", "615", "616", "617"].m
 const IDS = ["599", "600", "601", "602", ...CHRISTMAS.map((c) => c.slice(3)), "613", "614", "615", "616", "617"].map((n) => `bwv${n}`);
 const HANDOFF = JSON.parse(readFileSync(new URL("../docs/research/handoff/orgelbuechlein-pieces.json", import.meta.url), "utf8")) as { bwv: string; title: string; voices: { hymn: boolean; offer_to_player: boolean }[]; chorales: string[] }[];
 
-test("D1114, D1116, D1151: Advent, Christmas, New Year and Candlemas (19 preludes), in Bach's order, one section of the MORE tab, real titles", () => {
+test("D1114, D1116, D1154: Advent, Christmas, New Year and Candlemas (19 preludes), in Bach's order, one section of the MORE tab, real titles", () => {
   assert.deepEqual(MORE_BACH.filter((f) => f.collection === "orgel").map((f) => f.id), IDS);
   const sec = MORE_SECTIONS.find((s) => s.id === "orgel")!;
   assert.equal(sec.title, "ORGELBÜCHLEIN");
@@ -37,11 +37,11 @@ test("D1114, D1116, D1151: Advent, Christmas, New Year and Candlemas (19 prelude
   }
 });
 
-test("D1151: the cards numbered by their place in the book (1-4 Advent, 5-14 Christmas, 15-17 New Year, 18-19 Candlemas)", () => {
+test("D1154: the cards numbered by their place in the book (1-4 Advent, 5-14 Christmas, 15-17 New Year, 18-19 Candlemas)", () => {
   assert.deepEqual(IDS.map((id) => fugueById(id).number), IDS.map((_, i) => i + 1));
 });
 
-test("D1151: 614's nine drawn ornaments read (Gréco writes them as musicglyph markup); 600, 615, 616, 617 carry the print's signs", () => {
+test("D1154: 614's nine drawn ornaments read (Gréco writes them as musicglyph markup); 600, 615, 616, 617 carry the print's signs", () => {
   const signs = (id: string) => (fugueById(id).ornaments ?? []).map((o) => o[2]).filter(Boolean);
   assert.equal(signs("bwv614").length, 10);
   assert.deepEqual(["bwv600", "bwv615", "bwv616", "bwv617"].map((id) => signs(id).length), [1, 16, 2, 3]);
@@ -71,7 +71,7 @@ test("D1115: each prelude links to its plain hymn in CHORALES, and every chorale
       assert.equal(hymnLink(id, liteExtra), null, id);
       continue;
     }
-    // D1151: 600's chorale has other words to the same tune, 601's and 616's other spellings of the title (the research's matches by the tune).
+    // D1154: 600's chorale has other words to the same tune, 601's and 616's other spellings of the title (the research's matches by the tune).
     const sameTitle = !["bwv600", "bwv601", "bwv616"].includes(id);
     assert.deepEqual(hymnLink(id, liteExtra), { to: h.chorales[0], kind: "hymn" }, id);
     assert.equal(PRELUDE_HYMN[id], h.chorales[0]);
@@ -98,7 +98,7 @@ test("D1136: each Christmas prelude on PIPE ORGAN in its own line-up, one colour
   for (const id of CHRISTMAS) for (const p of ids(id)) assert.ok(PATCHES[p], `${id}: ${p}`);
 });
 
-test("D1151: Advent, New Year and Candlemas on PIPE ORGAN, one colour per line: 600 as Bach marked it, the principals and the flutes as for Christmas", async () => {
+test("D1154: Advent, New Year and Candlemas on PIPE ORGAN, one colour per line: 600 as Bach marked it, the principals and the flutes as for Christmas", async () => {
   const { presetById, PATCHES } = await import("../src/touch/sound.ts");
   const pr = presetById("chamberOrgan");
   const ids = (id: string, n: number) => pr.pieces![id]![n]!.map(([p]) => p);

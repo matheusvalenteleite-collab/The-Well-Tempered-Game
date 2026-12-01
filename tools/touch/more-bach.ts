@@ -128,7 +128,7 @@ interface Spec {
   unfold?: true;
   /** D1121: a sign written on a tied note's continuation restrikes the note there, the sign on it (tools/wtc/lily.py SIGN_SPLITS_TIE): BWV 645's trills on tied-in notes. */
   signSplitsTie?: true;
-  /** D1151: ornaments and fermatas the edition draws as `^\\markup{\\musicglyph #"scripts.mordent"}` read as the signs they draw (tools/wtc/lily.py MARKUP_ORNAMENTS): Gréco's BWV 614, nine drawn ornaments the reader did not see. */
+  /** D1154: ornaments and fermatas the edition draws as `^\\markup{\\musicglyph #"scripts.mordent"}` read as the signs they draw (tools/wtc/lily.py MARKUP_ORNAMENTS): Gréco's BWV 614, nine drawn ornaments the reader did not see. */
   markupOrnaments?: true;
   /** D1121: each sign kept on the voice the edition writes it in (BWV 645 bar 20: the hymn's appoggiatura on the E♭ the right hand also strikes), not the first voice holding that note. */
   ornByVoice?: true;
@@ -1865,7 +1865,7 @@ const obPiece = (o: Pick<Spec, "number" | "title" | "bwv" | "key" | "lyDir" | "l
   ...o,
 });
 const ORGELBUECHLEIN: Spec[] = [
-  // D1151: Advent, BWV 599-602 (Bach's first four).
+  // D1154: Advent, BWV 599-602 (Bach's first four).
   obPiece({ number: 1, title: "Nun komm, der Heiden Heiland", bwv: "599", key: "a", lyDir: "mutopia/BWV599/bwv599", ly: "bwv599.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "left/v4", "pedal"], lyAside: { "left/v6": "pedal", "left/v5": "left/v4" }, voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [1, 3, 4], defaultVoice: 1, credit: "BWV 599: PIERRE POUILLON, MUTOPIA PROJECT NO. 713 (AFTER THE PETERS BACH-ALBUM) · PUBLIC DOMAIN" }),
   obPiece({ number: 2, title: "Gott, durch deine Güte", bwv: "600", key: "F", lyDir: "mutopia/BWV600/bwv600", ly: "bwv600.ly", lyVoices: ["right/v2", "right/v1", "staff4", "left/v3"], playable: [1], defaultVoice: 1, credit: OB_METZGER("600", "NO. 769", "PUBLIC DOMAIN") }),
   obPiece({ number: 3, title: "Herr Christ, der einig Gotts Sohn", bwv: "601", key: "A", lyDir: "mutopia/BWV601/bwv601", ly: "bwv601.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "staff4"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("601", "NO. 770", "PUBLIC DOMAIN") }),
@@ -1880,7 +1880,7 @@ const ORGELBUECHLEIN: Spec[] = [
   obPiece({ number: 12, title: "Jesu, meine Freude", bwv: "610", key: "c", lyDir: "mutopia/BWV610/bwv610", ly: "bwv610.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("610", "NO. 706", "PUBLIC DOMAIN") }),
   obPiece({ number: 13, title: "Christum wir sollen loben schon", bwv: "611", key: "a", lyDir: "mutopia/BWV611/bwv611", ly: "bwv611.ly", lyVoices: ["right/v2", "right/v1", "left/v5", "pedal"], lyAside: { "right/v3": "right/v2", "right/v4": "right/v1" }, playable: [0, 2, 3], defaultVoice: 0, credit: OB_METZGER("611", "NO. 1081", "CC BY-SA 3.0") }),
   obPiece({ number: 14, title: "Wir Christenleut", bwv: "612", key: "d", lyDir: "mutopia/BWV612/bwv612", ly: "bwv612.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, unfold: true, credit: OB_METZGER("612", "NO. 1083", "CC BY-SA 3.0") }),
-  // D1151: New Year (BWV 613-615) and Candlemas (616, 617).
+  // D1154: New Year (BWV 613-615) and Candlemas (616, 617).
   obPiece({ number: 15, title: "Helft mir Gotts Güte preisen", bwv: "613", key: "b", lyDir: "mutopia/BWV613/bwv613", ly: "bwv613.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("613", "NO. 1084", "CC BY-SA 3.0") }),
   obPiece({ number: 16, title: "Das alte Jahr vergangen ist", bwv: "614", key: "a", lyDir: "mutopia/BWV614/Das_alte_Jahr", ly: "Das_alte_Jahr.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], playable: [0, 1, 2], defaultVoice: 1, markupOrnaments: true, credit: OB_BYSA25("614", "NO. 849") }),
   obPiece({ number: 17, title: "In dir ist Freude", bwv: "615", key: "G", lyDir: "mutopia/BWV615/bwv615", ly: "bwv615.ly", lyVoices: ["right/v4", "right/v1|right/v2", "left/v5", "left/v6", "pedal"], lyAside: { "right/v3": "right/v1|right/v2" }, voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [0, 3], defaultVoice: 0, unfold: true, credit: OB_METZGER("615", "NO. 1088", "CC BY-SA 3.0") }),
