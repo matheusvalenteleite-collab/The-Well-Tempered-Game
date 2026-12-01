@@ -58,15 +58,99 @@ ties. The pitch disputes, read in the print (file bar = NBA bar + 1):
 Ornaments: **b. 102 (NBA 101-102): the trill is on the top note E♭5, not G4** (and on the left hand's C4, which the file has
 right). The pedal's octave: written at 16' pitch in the file, raised an octave (as before).
 
-## BWV 543 fugue (ref: PDMX 5081090, CC0) — not yet usable as it is
+## BWV 543 fugue (ref: PDMX 5081090, CC0): usable with 35 bars of fixes (all read, 1 December 2026)
 
-The two MIDI files agree with each other against the file in **58 bars** (`543-disputes.txt`). Sampled in the print: b. 19
-(C5 D5, not E5 F5), b. 136 (C♮5 and F♯5, not C♯5 and F5): **the MIDIs right both times**; the file's errors look like
-misread accidentals and lines a step off. Some of the 58 are the MIDIs' playing style (b. 150-151: a written-out final
-flourish; ties re-struck), not errors. So: **every one of the 58 bars needs reading in the print before 543 can be built**
-(about an hour of careful work for a build session; this list is its map). A cleaner alternative: the CC BY 4.0 typeset
-file on IMSLP (`PMLP111731-bach_bwv543.zip`, not downloaded). The prelude (94.7-95.2% against the same MIDIs) was not checked
-bar by bar; expect the same kind of errors.
+Every one of the 58 bars where both MIDI files disagree with the file was read in the print (6/8; beats in quarters, a bar =
+3 quarters; pitches as sounding, the file's pedal raised an octave as before). **35 bars need a fix, 23 are right as they are**
+(there the MIDIs re-strike ties or write ornaments out as notes). The errors are of three kinds: stray doubled notes (a hidden
+second layer in the MuseScore file: b. 49, 51, 63-68, 83-85, 91-94, 114, 120-121), notes a step or a third off (19, 31, 59, 78,
+87, 109, 121, 132, 135-136, 138), and two rhythm errors (69; the close, 150-151). Every ornament sign in the file is in the
+print (b. 43, 50, 62, 80, 81, 94, 126-127), except **b. 151's "mordent", which is the closing fermata: remove**.
+
+- b19 FIX top: E5@2 F5@2.25 -> C5 D5; inner C4@2.5 B3@2.75 C4@3 -> D4 C4 D4; C4@3.75 B4@3.75 -> D4 A4 (MIDI right; print read 30 Nov)
+- b23 FILE RIGHT (MIDI rhythm)
+- b25 FILE RIGHT (MIDI re-strikes a tie)
+- b26 FIX add E4@1 (alto 16th)
+- b27 FIX E4@1 is tied from b26 (hold, do not strike); D#4@2.5 tie: file right
+- b31 FIX alto A4@1 -> B4 (dotted quarter); add A4@2.5
+- b32 FIX pedal C@1.75 -> C# (print: sharp)
+- b40 FILE RIGHT (pedal G#; MIDI re-strikes the tied C5)
+- b42 FILE RIGHT (A4 tied)
+- b43 FILE RIGHT on notes (MIDI writes out two mordents: print has mordent over G#4 @3 and under B3 @3)
+- b47 FILE RIGHT (C4 tied)
+- b48 FILE RIGHT (B3 tied)
+- b49 FIX remove the stray D4@1.5 (alto has B3 alone)
+- b50 FILE RIGHT on notes (MIDI writes out two mordents: print has mordent over D#5 @1.5 and under F#4 @1.5)
+- b51 FIX alto is D#4 E4 B3 C4 A3 B3 from 1.25: remove the strays B3@1.5 and D#4@1.75
+- b56 FILE RIGHT (alto B4 tied, A4 @3, G4 @3.5)
+- b57 FILE RIGHT (F#4 tied)
+- b59 FIX left hand 1-1.5: D4 C4 D4 -> B3 A3 B3
+- b62 FILE RIGHT on notes (MIDI writes out the mordent on B4 @1.5; print has it)
+- b63 FIX remove the stray B3@3.5
+- b64 FIX remove the stray B3@3.5
+- b65 FIX remove the stray B3@3.5
+- b66 FIX alto: remove the stray D4@3.5; G4 moves from 3.75 to 3.5 (an eighth)
+- b67 FIX alto: remove the stray D4@3.5; A4 moves from 3.75 to 3.5 (an eighth)
+- b68 FIX alto: remove the stray D4@3.5; B4 moves from 3.75 to 3.5 (an eighth)
+- b69 FIX top: C5 held 1-1.75 (dotted eighth); then E5 D5 C5 B4 A4 at 1.75 2 2.25 2.5 2.75, B4 at 3 (the file has them half a beat early)
+- b70 FILE RIGHT (ties re-struck by the MIDI)
+- b75 FILE RIGHT (A3 tied)
+- b78 FIX top @3.75: E5 -> F5
+- b80 FILE RIGHT on notes (MIDI writes out the mordent on F5 @2; print has it)
+- b81 FILE RIGHT on notes (MIDI writes out the mordent on E5 @2; print has it)
+- b83 FIX remove the stray Bb3@3
+- b84 FIX remove the stray B3@3
+- b85 FIX remove the stray D4@3 (the alto's D4 is tied over)
+- b87 FIX top @2.75 3.25 3.75: B4 -> A4
+- b91 FIX remove the strays B3@1.25 D4@1.5 B3@1.75 D4@2 (the line is G3 G4 A3 G4 B3 G4)
+- b92 FIX remove the strays B3@1.25 D4@1.5 B3@1.75 D4@2
+- b93 FIX remove the strays B3@1.25 D4@1.5 B3@1.75 D4@2
+- b94 FIX remove the stray B3@1.25; the mordent on D5 @1.5 is in the print (MIDI writes it out)
+- b104 FILE RIGHT (left hand G#3)
+- b109 FIX top @1.25: C5 -> A4
+- b112 FILE RIGHT (A3 tied)
+- b114 FIX remove the stray D4@1.5 (alto B3 alone); E4@2.5 is tied: file right there
+- b120 FIX remove the stray D4@1.5
+- b121 FIX remove the stray D4@1.5; alto @3.5: D4 -> E4
+- b122 FIX left hand @1: D3 -> F3 (dotted quarter, tied over to 2.5); pedal @3.75: G -> A
+- b123 FILE RIGHT (E3 tied)
+- b126 FILE RIGHT on notes (MIDI writes out the ornaments over G#4 @1 and A4 @2.5: print has wavy-line-with-stroke signs, mordents)
+- b127 FILE RIGHT (G#3; ornaments over B4 @1 and C5 @2.5 as in b126)
+- b130 FILE RIGHT (A4 tied)
+- b132 FIX alto @1.5: G4 -> E4
+- b135 FIX top @3: F5 -> E5; left hand @3.75: G#3 -> D3 (print: C4 B3 C4 A3 C4 D3; the MIDI's E3 is wrong too: moderate confidence)
+- b136 FIX (read 30 Nov) top @2.5 and 3.5: C#5 -> C5; @3: F5 -> F#5
+- b138 FIX left hand @1.75: C3 -> E3
+- b139 FILE RIGHT (left hand D4)
+- b146 FILE RIGHT (print: natural on G5 @3.75; moderate confidence)
+- b150 FIX rhythm: from 2.5 the run is three sextuplet groups (six notes to an eighth: G#3 B3 E4 D#4 B4 F4, thrice), not 32nds
+- b151 FIX the close: pedal E @1 (quarter), E @2 (eighth), A @2.5 (fermata); manuals: eighth rest, chord @1.5, chord @2, A-minor chord @2.5 with fermata (the file has the run spilling over and the chords a beat late)
+
+## BWV 543 prelude (same file, bars 1-53): usable with 11 bars of fixes
+
+The 20 bars where both MIDIs disagree with it, read in the print: 11 fixes (mostly the same stray doubled notes), 8 right, 1
+uncertain (b. 25, a re-struck B4: minor, by ear). No ornament signs in the prelude.
+
+- b5 FIX remove the strays D4 @2.667 and 2.833 (one line only)
+- b6 FIX remove the strays D4 @1.167 1.333 2.667 2.833
+- b14 FIX right hand @2.5 3.5 4.5: C4 -> D4, E4, E4
+- b16 FIX remove the doubled B-flats (Bb3 @3.167 3.333 4.167 4.333); moderate confidence
+- b18 FILE RIGHT (E4 @2.333)
+- b21 FIX beat 2: A3 D4 @2.167 2.333 -> B3 E4
+- b23 FILE RIGHT (the tremolo: F4 and G#3 under every note; the MIDI simplifies; moderate confidence)
+- b25 UNCERTAIN top B4 re-struck @2 (MIDI) or held (file): minor, by ear
+- b31 FIX remove the strays D4 @2 2.25 2.5
+- b32 FILE RIGHT (pedal A tied)
+- b33 FILE RIGHT (left hand D4 @1; the C5 is tied over)
+- b34 FIX remove the strays D4 @1 1.125 1.25 1.375
+- b35 FIX remove the strays B3 @2.625 2.875; the pedal G is right
+- b36 FIX @3: B4 -> A4
+- b37 FILE RIGHT (read at 400 dpi; the MIDI's rhythm differs)
+- b40 FILE RIGHT (D5 tied)
+- b43 FIX pedal @1.5: E -> D (an octave below the D on beat 1)
+- b44 FIX alto @1.5: G4 -> G#4; remove the stray B3 @2.25
+- b49 FILE RIGHT (left hand C4 C#4 D4)
+- b52 FILE RIGHT (left hand D5 C#5; the MIDI has them an octave low)
 
 ## BWV 544 fugue (ref: Mutopia, Urs Metzger, CC BY-SA) — spot-checked, no second file
 

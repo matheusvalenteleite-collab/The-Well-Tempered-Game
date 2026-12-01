@@ -228,10 +228,10 @@ disagree with another witness was read in the scan (detail, with every bar: `dat
 | **578** | PDMX 4197871 (CC0) | **confirmed**: right at all 15 disputed bars | ornaments: add a short trill (b. 2), two trills become mordents (b. 27 pedal, b. 65) |
 | **542** | Mutopia (PD) | **confirmed**: right at all 8 disputed bars read (of 16) | add the trill on b. 77's long G |
 | **537** | PDMX 2699226 (PD) | **usable with 8 note fixes** (b. 32, 34, 41, 65, 91, 115, 122) | the fixes (D751's `fixes`), the b. 102 trill moved to the top note |
-| **543** | PDMX 5081090 (CC0) | **not yet usable**: 58 bars where both MIDI files disagree with it; the 3 sampled all went the MIDIs' way | read the 58 bars in the print (about an hour; the list is ready), or get the CC BY typeset file later |
+| **543** | PDMX 5081090 (CC0) | **usable with fixes** (all 58 disputed bars read, 1 Dec): the fugue 35 bars of fixes, the prelude 11 | the fixes as listed (stray doubled notes, a few wrong notes, the close's sextuplets), one ornament removed (b. 151) |
 | **544** | Mutopia (CC BY-SA) | **spot-checked** (b. 35-36, 88: exact) | none known |
 
-So the build can start with **578, 542, 537 and 544**, and 543 follows once its 58 bars are read. The game's existing correction
+So **all five can be built now**, each with its fix list (`check/NBA-CHECK.md`). The game's existing correction
 mechanism (`fixes` in `tools/touch/more-bach.ts`, D751) takes the fixes as they are listed.
 
 ## Not verified (nothing above rests on it)
