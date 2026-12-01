@@ -905,10 +905,17 @@ export const TRIALS: Preset[] = [
     },
   },
   // (D502: BACH BRASS and D503: MODERN JAZZ QUARTET remade and offered: RETIRED.trialBrass, RETIRED.trialJazz; D501: CLAVICHORD offered, D510 withdrawn.)
-  // D1270 (trial): CAPELLA, the Baroque church ensemble with singers (capella.ts); CAPELLA CHOIR three singers to a part; CAPELLA 440 the
-  // same at today's pitch (the comparison the owner asked for). The singers in a row in front (within ±0.2), the violins I left and
-  // II right (facing each other, as many period bands seat them), the viola left of centre, the winds and brass behind on the right
-  // and left, the continuo in the middle.
+];
+/**
+ * D1270, PROTOTYPES: sounds made for a listening page only (presetById finds them; the renders and the developer's tools use them),
+ * not yet held to the sweeps every offered or trial sound passes (D540's memory budget, D631-D642's reach and seats, D526's drums):
+ * each must pass them before it joins TRIALS or PRESETS.
+ * CAPELLA, the Baroque church ensemble with singers (capella.ts); CAPELLA CHOIR three singers to a part; CAPELLA 440 the same at
+ * today's pitch (the comparison the owner asked for). The singers in a row in front (within ±0.2), the violins I left and II right
+ * (facing each other, as many period bands seat them), the viola left of centre, the winds and brass behind on the right and left,
+ * the continuo in the middle. Known before it can join: un-slimmed, Cum Sancto decodes about 148 MB (the budget is 25).
+ */
+export const PROTOTYPES: Preset[] = [
   capellaPreset("capella", "CAPELLA", false),
   capellaPreset("capellaChoir", "CAPELLA CHOIR", true),
   capellaPreset("capella440", "CAPELLA 440", false),
