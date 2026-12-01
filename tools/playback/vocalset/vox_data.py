@@ -14,7 +14,7 @@ for part in ("voxSop", "voxAlt", "voxTen", "voxBas"):
     for v in "aeiou":
         fol = f"{part}_{v}"
         rows = []
-        for f in sorted(glob.glob(f"{root}/{fol}/*.mp3"), key=lambda p: midi(os.path.basename(p)[:-4])):
+        for f in sorted((q for q in glob.glob(f"{root}/{fol}/*.mp3") if not q.endswith("pack.mp3")), key=lambda p: midi(os.path.basename(p)[:-4])):
             n = os.path.basename(f)[:-4]
             if n == "pack": continue
             y, _ = librosa.load(f, sr=SR, mono=True)

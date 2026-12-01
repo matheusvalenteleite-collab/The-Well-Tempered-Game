@@ -236,7 +236,7 @@ export function noteNow(self: Chip, midi: number, at: number, dur: number, v: Vo
   // D1270 (trial), CAPELLA's small choir (Patch.vox.section): the part sung by `n` more singers on the same recordings, each a few
   // cents and ms apart, entered elsewhere in the recording, a little softer, beside the first.
   const sec = v.patch?.vox?.section;
-  if (sec && sec.n > 0 && !p.voxTwin && !p.lead) {
+  if (sec && sec.n > 0 && p.voxTwin === undefined && !p.lead) {
     const all: Sounding[] = [self.noteNow(midi, at, dur, v, { ...p, voxTwin: 0 })];
     for (let k = 1; k <= sec.n; k++) {
       const sign = k % 2 ? 1 : -1;

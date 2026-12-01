@@ -21,6 +21,8 @@ const SING_REC = { a: 0.025, d: 0, s: 1, r: 0.12 };
 /** The breath before a phrase at -30 dB against the vowel; the consonants at their own levels (vox-cons.ts), trimmed by `cons` dB. */
 const VOX = { breath: -30, cons: 0 };
 /** CAPELLA CHOIR: two more singers to a part. */
+/** The choir's part against a soloist's (its three singers sum about 2 dB louder). */
+const CHOIR_TRIM = 0.84;
 export const CAP_SECTION = { n: 2, cents: 7, lateMs: 16, db: -3.5, pan: 0.035 };
 
 /** A singer (sample: capS, capA, capT, capB), the synthesized glottis standing in until the recordings load. */
@@ -83,13 +85,15 @@ export const CAPELLA_ORCHESTRA = {
 } satisfies Record<string, Patch>;
 
 export const CAPELLA_PATCHES = {
-  capSop: singer("capS", "soprano", 0.6),
-  capAlt: singer("capA", "alto", 0.62),
-  capTen: singer("capT", "tenor", 0.7),
-  capBas: singer("capB", "bass", 0.62),
-  capSopChoir: singer("capS", "soprano", 0.6, true),
-  capAltChoir: singer("capA", "alto", 0.62, true),
-  capTenChoir: singer("capT", "tenor", 0.7, true),
-  capBasChoir: singer("capB", "bass", 0.62, true),
+  // Levels measured (Cum Sancto bars 1-20, computer mix, each singer alone: within 0.6 dB, the bass +1 dB to match), then all +3 dB:
+  // the five singers 1 dB over the whole orchestra (they were 1.9 dB under). The choir's part 1.5 dB under (its three singers add 2 dB).
+  capSop: singer("capS", "soprano", 0.85),
+  capAlt: singer("capA", "alto", 0.87),
+  capTen: singer("capT", "tenor", 0.99),
+  capBas: singer("capB", "bass", 0.98),
+  capSopChoir: singer("capS", "soprano", 0.85 * CHOIR_TRIM, true),
+  capAltChoir: singer("capA", "alto", 0.87 * CHOIR_TRIM, true),
+  capTenChoir: singer("capT", "tenor", 0.99 * CHOIR_TRIM, true),
+  capBasChoir: singer("capB", "bass", 0.98 * CHOIR_TRIM, true),
   ...CAPELLA_ORCHESTRA,
 } satisfies Record<string, Patch>;

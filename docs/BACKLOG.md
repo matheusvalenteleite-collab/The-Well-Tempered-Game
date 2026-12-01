@@ -3,7 +3,21 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass and the many-voice pieces (owner, 1 December 2026)
+## HIGH PRIORITY: LISTEN mode (owner, 1 December 2026; planning under way, nothing built before approval)
+
+The owner: "something for backlog with high priority: add in main game a little button for LISTEN, so that the player can listen
+to the piece played by the game, with all sophistication that the game has. this goes against the rule that the fugue ought to be
+earned, but i found that this might help novice players who don't know bach beforehand, get acquainted with the piece. the LISTEN
+environment has a draggable thing like a media player, allowing one to skip and jump to other sections etc throughout whole piece.
+in any case, we will need a lot of preliminary analysis onf LISTEN mode before anything is built. so not only put this on backlog,
+but also ensure that a lot of planning and structuring will be done on that project, in an optimal way, before any builds. do it
+professionally."
+Planning session: "LISTEN mode planning" (1 Dec), decision numbers D1290-D1299. The analysis goes to docs/design/LISTEN-MODE.md,
+with mockups of three designs (https://claude.ai/artifact/1ZmRJSegLaoeCZVoescKew; source docs/design/listen-mode-mockups.html)
+and a phased build plan, reported to the coordinator with three questions for the owner (D1290).
+**Nothing is built in src/ until the owner has approved a design.**
+
+## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass, the vocal works and the orchestral music (owner, 1 December 2026; plan approved, D1251)
 
 The owner: "we still should attempt to have a canonic baroque instrument able to play through all of these pieces in a style close to
 historically accurate preformance. the closest we have so far is the orchestra + organ instrument. but it is very low quality so far,
@@ -21,6 +35,21 @@ The owner: today's style, an improved version still to be worked out, not the pe
 from both: D1188, `readings.ts` NOT_PERIOD, which also withholds it from ORCHESTRA & ORGAN, FLUTE & HARP, BACH BRASS and the
 WIND QUINTET trial). "Piano is a modern instrument and sounds better with today's style … but will not be identical to the
 period rules"; STRING CONSORT "to my ears is more like a modern string quartet". A listening page before any build.
+
+## Low priority (owner, 1 December 2026): the French and English Suites' print reading; the Orgelbüchlein's completion; organ work halted after Clavier-Übung III
+
+The owner: "Let's make [the print reading split] low priority for now, as well as any work on the french and english suites";
+"orgelbuchlein completion is now low priority. after finishing clavier ubung iii we can put organ work on a halt to focus on other
+things like instruments." The print-reading session paused with its handoff (docs/research/KEYBOARD-SUITES-PRINT-READING.md); the
+organ session finishes CU III (684, 686, 688 approved by ear, their ornaments; 689 bar 66; the prelude's bars 95-110; 676's signs)
+and stops. Not yet planned at all: the other preludes and fugues (533, 536 …), the toccatas, the trio sonatas, the Leipzig
+chorales, the fantasias.
+
+## Low priority: Clavier-Übung III's six large hymn settings, less boring (owner, 1 December 2026; D1250)
+
+The owner: "the hymns are sounding ok. the only issue is that they're quite boring. but making them sound better is not a high
+priority task". BWV 669, 670, 671, 678, 680, 682 (D1202) approved as they are. Later: livelier registration, tempo and
+articulation within the print and Bach's headings; a listening page first.
 
 ## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
 
@@ -80,29 +109,27 @@ The owner: "in many pieces of the Mass in B minor there are repeated colours for
 For the Mass in B minor above all, and every piece with many voices.
 1. **Subjects never hidden: DONE (D1220).** Where lines cross or interlock, a voice carrying the subject is drawn in front of every other
    band voice; only the player's own voice may cover it. Visual only, no sound change.
-2. **The player's voice a little more distinct** (any seat the player picks), so it reads clearly against the others without
-   standing over the music. Analysis first: D508 already sets the player's level to the band's own and +2 dB in its
-   entries, and the standing rule allows only a subtle loudness effect on the player's voice, so the likely means are
-   timbral (a touch of brightness, placement, attack) rather than level. A switch, on/off, before play and in the pause
-   menu. A sound change: a listening page with A/B clips before it ships.
+2. **DONE (D1223-D1224, 1 Dec 2026, on dev, not deployed): CLEAR VOICE.** The player's line a little more distinct by its
+   colour, its loudness held (presence +5 dB at 2.8 kHz, the bottom -4 dB under 300 Hz but never on the lowest line, a
+   little nearer the middle, each path's makeup); the switch in the selection's right column, MORE BACH's pop-up and the
+   pause, on by default from five lines. Listening page public/dev/player-distinct/ (OFF, A, B, C) for the owner's ear.
 3. **How long until the player's voice returns: the filling gauge (D1171), BUILT (D1221).** During a rest of 5 seconds or more,
    a thin ring in the player's colour, where the next note will arrive, fills with the music's clock and is full exactly
    at the entry; no numbers, words or blinking. Checked on the built game (Kyrie I, the alto).
 4. **The Mass's voice colours too alike: DONE (D1222).** Audited (docs/audits/mass-colours/): six to eight lines no longer share
    one ivory; the instrument families' shades tuned against the Mass; lines that sit together now ΔE00 14.9+ apart (were 0-5).
+**Where it stands (paused 1 Dec evening):** all four built and on dev, not deployed. Open: the owner's ear on CLEAR VOICE's
+page (…/dev/player-distinct/ once deployed); then deploy. Nothing else pending in this item.
 
 ## THE INSTRUMENT RESEARCH PROJECT (opened 1 December 2026, D1165; the owner's top priority after the gestures)
 
 Brief and every note of the owner's, instrument by instrument: **docs/INSTRUMENT-PROJECT.md** (CHORINHO incl. an improved II/1 prelude for the next listening page, its pandeiro and a subject-only cuíca; ABBEY ROAD as The Beatles; PSYCH's flute lag and alto; BOSSA NOVA's drum hiss and held bass, GUITAR QUARTET and MUZAK; VAUDEVILLE into ACCORDION; BWV 903's articulation and trills; FLUTE & HARP against the other ensembles; ORCHESTRA & ORGAN; the harpsichord). **Priority, the owner: researched articulation beyond the WTC fugues and the Art of Fugue** (PSYCH II/22 "sounds much better, even in band instruments"). Nothing analysed or changed yet; the listening page is https://claude.ai/artifact/KvWUeW39abytuQvo93rxRo (renderer: tools/touch/listening-session/).
 
-## ORGAN WORKS: HANDOFF (organ session, 1 Dec 2026 evening; the next organ session starts here)
+## ORGAN WORKS: HANDOFF (organ session, 1 Dec 2026 evening) — HALTED by the owner after Clavier-Übung III; the Orgelbüchlein is low priority
 
-**Done:** the five organ fugues live (WTC 3.61, D1200). On dev, not deployed: seven organ works back at their own tempo with shared runs (D1201), and Clavier-Übung III's six large cantus settings 669, 670, 671, 678, 680, 682 (D1202). Their listening page, with the coordinator for the owner: https://claude.ai/artifact/1GUDXZoXbao6VgWqXwbQNU (public/dev/cu3-cantus/). The cantus pieces go live only after the owner hears that page.
-**Next, in the owner's order (1 Dec):**
-1. CU3 684, 686, 688 (Commons MIDI only: clean up the octaves and read them against BG Band 3, pp. 224, 229, 234), and 689's open print check (bar 66; CU3-MANUALITER-FIXES.md).
-2. The Orgelbüchlein's Passiontide (618-624), then the later seasons.
-3. BWV 582's open tempo points: the Adagio of bar 291 and the fermata of bar 285.
-4. Then the keyboard suites (with the print-reading session's docs/research/KEYBOARD-SUITES-PRINT-READING.md).
+**Done:** the five organ fugues live (WTC 3.61, D1200); seven organ works at their own tempo (D1201); Clavier-Übung III's six cantus settings (D1202, approved by the owner) and 684, 686, 688 (D1203, approved: "organ pieces sound good, go ahead"; listening page https://claude.ai/artifact/ERvFhsfMtkGsfPBduXqQmj). All on dev; they go out with the next deploy.
+**Owner's ruling (1 Dec):** "orgelbuchlein completion is now low priority. after finishing clavier ubung iii we can put organ work on a halt to focus on other things like instruments." So: no Passiontide (618-624), no BWV 582 tempo points, no keyboard suites now. When organ work resumes, the order was: the Orgelbüchlein's Passiontide, the later seasons, BWV 582's Adagio of bar 291 and fermata of bar 285, the keyboard suites (docs/research/KEYBOARD-SUITES-PRINT-READING.md). Prefer livelier registration where Bach's heading allows (the owner found the hymn settings "quite boring").
+**Open loose ends of CU III (blocked, small):** the St Anne prelude's bars 95-110 (BG p. 178 is missing from archive.org's scan; IMSLP's 1739 print sits behind a bot check), 676's bar 17 mark and the strokes of bars 65 and 102 (same need: a second print), the notes of 684, 686, 688 compared with the print by contour beyond the sampled bars (data/sources/clavier-uebung-3/CU3-MANUALITER-FIXES.md, last section).
 **How (copy D1202):**
 - A spec in tools/touch/more-bach.ts (CU3_CANTUS). Then regenerate: `node tools/touch/more-bach.ts`, `node tools/touch/extras-index.ts`, `node tools/tempi/more-bach.ts`, `node tools/touch/octaves/seats.ts`.
 - Registration in presets.ts `pieces`; PIECE_SOUND; tempo in REFERENCE plus NEVER_SLOWED and SHARED_RUNS (never slow a piece for playability, the owner's ruling).
@@ -114,7 +141,8 @@ Brief and every note of the owner's, instrument by instrument: **docs/INSTRUMENT
 - Restart `npx vite --port 5321` after code changes before rendering (D1140).
 - Page element ids must not start with a digit (prefix them).
 - The BG Band 3 print: archive.org; BG page = PDF page − 16.
-- Decision numbers: this work's block is D1200-D1209 (D1203 next); fetch first, numbers clash.
+- A worker restart removes node_modules: `npm ci` first. Reader options for Commons MIDI: midiTracks, midiShift, midiCut, midiKeepOrder (D1203).
+- Decision numbers: this work's block is D1200-D1209 (D1204 next); fetch first, numbers clash.
 
 ## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
 

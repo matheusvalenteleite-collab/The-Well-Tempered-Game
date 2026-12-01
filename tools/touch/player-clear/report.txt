@@ -1,0 +1,34 @@
+case     cand  player LU (full/phone)  mix LU (full/phone)  bass-in-mix LU  glimpses ear / phone (%)
+et5ten   off    -25.4  -33.8       -16.6  -25.0      -10.7         13.0 /   9.1
+         A      -0.50  +0.50       +0.00  +0.00      +0.00         -0.6 /  +0.0    timbre gap +0.16 / -0.38 dB, centroid +0.24 / +0.18 oct
+         B      -1.20  +0.60       +0.00  +0.10      +0.00         -1.6 /  +0.1    timbre gap +0.32 / -0.43 dB, centroid +0.43 / +0.20 oct
+         C      -1.80  +0.90       -0.10  +0.10      +0.10         -2.6 /  -0.1    timbre gap +0.73 / -0.31 dB, centroid +0.68 / +0.30 oct
+f01alt   off    -22.6  -30.0       -20.1  -27.4      -14.7         62.3 /  59.1
+         A      -0.40  +0.40       -0.20  +0.20      +0.20         -1.0 /  -0.7    timbre gap +0.03 / +0.07 dB, centroid +0.20 / +0.18 oct
+         B      -0.70  +0.50       -0.30  +0.20      +0.40         -1.6 /  -0.7    timbre gap +0.61 / +0.05 dB, centroid +0.29 / +0.18 oct
+         C      -1.10  +0.80       -0.50  +0.40      +0.90         -2.4 /  -1.4    timbre gap +1.08 / +0.13 dB, centroid +0.50 / +0.31 oct
+f04ten   off    -20.3  -26.8       -17.8  -24.7      -10.2         40.8 /  38.2
+         A      -0.10  +0.60       -0.10  +0.20      -0.20         -0.4 /  +1.2    timbre gap +0.21 / -0.08 dB, centroid +0.25 / +0.09 oct
+         B      -0.70  +0.70       -0.30  +0.30      -0.70         -1.3 /  +1.6    timbre gap +0.56 / -0.06 dB, centroid +0.49 / +0.09 oct
+         C      -0.80  +1.20       -0.30  +0.50      -1.10         -1.6 /  +2.0    timbre gap +1.09 / +0.15 dB, centroid +0.73 / +0.14 oct
+f22alt   off    -26.3  -33.5       -24.5  -29.6      -16.1         49.7 /  32.3
+         A      -0.70  -0.50       -0.10  -0.10      -0.70         -0.6 /  +0.8    timbre gap -0.21 / -0.04 dB, centroid +0.07 / +0.06 oct
+         B      -0.90  -0.50       -0.20  -0.10      -2.50         -1.3 /  +1.0    timbre gap -0.42 / -0.06 dB, centroid +0.15 / +0.07 oct
+         C      -1.60  -0.90       -0.30  -0.10      -3.50         -2.1 /  +1.5    timbre gap -0.49 / -0.22 dB, centroid +0.24 / +0.13 oct
+k1alt    off    -23.8  -32.1       -18.2  -29.1       -6.5         39.2 /  29.4
+         A      -0.90  -0.70       -0.20  -0.20      +0.20         -3.6 /  -0.8    timbre gap -0.16 / -0.53 dB, centroid +0.03 / +0.01 oct
+         B      -1.20  -0.70       -0.20  -0.20      +0.20         -4.8 /  -0.8    timbre gap -0.04 / -0.58 dB, centroid +0.08 / +0.01 oct
+         C      -2.20  -1.30       -0.40  -0.40      +0.40         -7.1 /  -1.7    timbre gap -0.01 / -0.85 dB, centroid +0.13 / +0.03 oct
+k1cont   off    -21.4  -34.5       -18.4  -29.4       -5.9         61.6 /  53.9
+         A      -0.90  +0.20       -0.40  +0.00      -0.70         +0.3 /  +0.5    timbre gap +0.29 / +0.50 dB, centroid +0.15 / +0.12 oct
+         B      -0.80  +0.30       -0.30  +0.00      -0.70         +0.6 /  +0.9    timbre gap +0.29 / +0.52 dB, centroid +0.15 / +0.12 oct
+         C      -1.80  +0.50       -0.70  +0.10      -1.40         +0.1 /  +1.1    timbre gap +0.43 / +0.84 dB, centroid +0.34 / +0.20 oct
+k2alt    off    -25.2  -30.3       -23.3  -30.0      -15.5         15.8 /  12.1
+         A      -0.40  -0.30       -0.10  +0.00      +0.10         -1.2 /  -1.0    timbre gap +0.20 / -0.02 dB, centroid +0.04 / +0.03 oct
+         B      -0.50  -0.30       -0.10  +0.00      +0.10         -1.6 /  -0.9    timbre gap +0.76 / -0.02 dB, centroid +0.05 / +0.04 oct
+         C      -0.90  -0.60       -0.20  -0.10      +0.20         -2.6 /  -1.5    timbre gap +1.09 / -0.01 dB, centroid +0.09 / +0.07 oct
+
+mean change against off: player full/phone, mix full/phone, bass-in-mix, glimpses ear/phone (points), timbre gap all/phone (dB), centroid gap all/phone (oct)
+A -0.56 +0.03 -0.16 +0.01 -0.16 -1.01 +0.00 +0.07 -0.07 +0.14 +0.09  worst player +0.60  worst |mix| 0.40  worst bass -0.70
+B -0.86 +0.09 -0.20 +0.04 -0.46 -1.66 +0.17 +0.30 -0.08 +0.24 +0.10  worst player +0.70  worst |mix| 0.30  worst bass -2.50
+C -1.46 +0.09 -0.36 +0.07 -0.63 -2.61 +0.00 +0.56 -0.04 +0.39 +0.17  worst player +1.20  worst |mix| 0.70  worst bass -3.50
