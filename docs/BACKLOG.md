@@ -3,7 +3,11 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## HIGH PRIORITY: LISTEN mode (owner, 1 December 2026; design A approved, D1291; phase 0 done, phase 1 built in the developer view and waiting for the owner to try it: D1295-D1298)
+## Low priority: MUZAK (owner, 2 December 2026; D1283)
+
+The second half of BOSSA NOVA's split (a smooth easy-listening bossa preset) is dropped to low priority: "let's forget about muzak for now … we don't need a muzak sound." GUITAR QUARTET goes ahead (D1283); better instrument-project ideas later.
+
+## HIGH PRIORITY: LISTEN mode (owner, 1 December 2026; design A approved, D1291; phase 1 built in the developer view and waiting for the owner to try it: D1295-D1298)
 
 The owner: "something for backlog with high priority: add in main game a little button for LISTEN, so that the player can listen
 to the piece played by the game, with all sophistication that the game has. this goes against the rule that the fugue ought to be
