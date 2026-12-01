@@ -8,6 +8,37 @@ owner's input on the instruments not yet discussed (the rest of the 25). Standin
 sound change ships without the owner listening; classical instruments play only as their players can, D1108; loudness never
 tied to the score; the bass stays audible). Plan and show prototypes (listening pages) before building.
 
+
+## PRIORITY ORDER (the owner and the coordinator, 1 Dec 2026, late evening; supersedes the tracker's order)
+
+The owner: "i made the other account focus solely on GUITAR ENSEMBLE for now (the successor of BOSSA NOVA, MUZAK was put to low or
+no priority, i lost faith in it). next in priority on instrument research and development should be: ABBEY ROAD as 'the Beatles
+playing Bach': replace the organ. VAUDEVILLE reworked into ACCORDION. JAZZ QUARTET's piano: blues and jazz gestures … Ideas from here
+might also affect the solo PIANO instrument, on which we haven't worked for a long time, and thus, currently lacks mechanic
+sophistication vis a vis gameplay's new features. FLUTE & HARP … a smaller set of well-tuned ensembles, keeping ZELENKA TRIO, FLUTE &
+HARP and BACH BRASS. you decide the rest of the order with the things i haven't mentioned."
+
+- **Separate tracks:** CAPELLA (the Baroque ensemble and singers, the Mass; two sessions, top priority). The other account: GUITAR
+  ENSEMBLE only (BOSSA NOVA's successor). MUZAK: low or no priority.
+- **This account's instrument queue, in order** (the owner's four first, then the coordinator's order):
+  1. ABBEY ROAD as "the Beatles playing Bach" (replace the organ; the analysis over all its pieces, the owner's notes above).
+  2. VAUDEVILLE reworked into ACCORDION.
+  3. JAZZ QUARTET's piano: blues and jazz hands (BACKLOG; the piano cannot bend, never add notes: options for the owner), and from
+     it the solo PIANO brought up to the game's newer mechanics (gestures, joins), with its modern articulation (BACKLOG, D1188).
+  4. FLUTE & HARP and the ensembles: a smaller set of well-tuned ensembles (ZELENKA TRIO, FLUTE & HARP, BACH BRASS stay, D1067).
+  5. Cheap faults, swept in one round: the click check on CHORINHO's winds and BACH BRASS; the breath as air; PSYCH's buried soprano
+     and alto; SUPER 16-BIT's loud harpsichord and shy I/19 voice.
+  6. STRING CONSORT's modern articulation (BACKLOG, with the piano's).
+  7. SWITCHED-ON's I/7 prelude: articulation, into the main game.
+  8. "Hold grows an echo" (TOMITA, BERLIN SCHOOL, SUPER 16-BIT, ABBEY ROAD's guitars; GESTURES-NEXT.md item 2), with BERLIN
+     SCHOOL's dub question put to the owner.
+  9. The synths and chips: CLASSIC CHIP's voices, TOMITA's balance and bass, SID 64 rebuilt or retired.
+  10. Cross-cutting: trills and ornaments on every instrument; the 2-, 3-, 4-voice audit.
+  11. Drums offered on every piece, the organ included (BACKLOG).
+  12. Prelude II/1's plucked bass on a sustaining instrument (an A/B).
+  Then the gesture batches still to come (voices and winds; brass, organ, harpsichord, piano), and the USER'S MANUAL.
+- Open for the owner: the harpsichord, slim or full.
+
 ## Across the project
 
 - **Researched articulation is a priority (the owner).** PSYCH's B clip (WTC II/22, researched articulation: Busoni's marks, a
