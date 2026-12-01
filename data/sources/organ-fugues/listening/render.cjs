@@ -22,7 +22,7 @@ const SR = 32000;
     piece.id = `${piece.id}-band`; // registered afresh (the game's own copy of the piece has no stand-in line)
     if (c.bandMute) delete piece.bandVoices;
     // The band's touch: each note released early (`detached`: that fraction of its length, at most a sixteenth).
-    if (c.detached) piece.voices = piece.voices.map((v) => v.map(([on, dur, m, d]) => [on, Math.max(Math.round(dur * 0.5), dur - Math.min(Math.round(dur * c.detached), piece.tpq / 4)), m, d]));
+    if (c.detached) piece.voices = piece.voices.map((v) => v.map(([on, dur, m, d]) => [on, Math.max(Math.round(dur * 0.5), dur - Math.min(Math.round(dur * c.detached), piece.tpq * (c.detachedMax ?? 0.25))), m, d]));
     const real = piece.voices.length;
     piece.voices.push([[piece.voices[0][0][0], 1, 60, 0]]);
     if (piece.voiceNames) piece.voiceNames.push('stand-in');
@@ -61,6 +61,11 @@ const SR = 32000;
       pr.pieces = { ...(pr.pieces ?? {}), [piece.id]: { [f.voices.length]: c.slots } };
       setPreset(PRESET);
       setBacking(true);
+      // `mech`: developer switches for the clip (D1163's organTrillJoined).
+      const { MECH } = await import('/src/bench/mechanics.ts');
+      Object.assign(MECH, c.mech ?? {});
+      // `noDrums`: the piece without percussion (D1163: the organ fugues on BACH BRASS; the harness's renamed piece needs it set by hand).
+      if (c.noDrums) { const dl = await import('/src/touch/drum-library.ts'); dl.setDrumStyle(piece.id, dl.NO_DRUMS); }
       const { setTuning } = await import('/src/touch/tuning.ts');
       setTuning(c.tuning[0], c.tuning[1]);
       const voice = c.voice;

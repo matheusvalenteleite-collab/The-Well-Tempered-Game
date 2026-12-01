@@ -212,6 +212,12 @@ export function bigLegend(names: readonly string[], families: readonly Family[] 
  * continuo, or the player's own line. Zero: not to be given up (before the cap the oldest of those goes, as it always did).
  */
 export const SPARE_DOUBLING = 2;
+/**
+ * D1163: an ornament's inner note (a trill's, a turn's: every part but the last, the main note held on), let go first at the phone's
+ * cap: its own sound is over or nearly so (it counts 0.4 s past its end). Before, at the cap the oldest notes went, the other lines'
+ * held notes: BWV 578's long trill (bars 19-21, 64 notes) cut the alto, tenor and pedal in pulses for seven seconds.
+ */
+export const SPARE_ORNAMENT = 3;
 export const SPARE_INSTRUMENT = 1;
 export function givesWay(family: Family | undefined): number {
   return family === "wood" || family === "strings" || family === "brass" ? SPARE_INSTRUMENT : 0;
