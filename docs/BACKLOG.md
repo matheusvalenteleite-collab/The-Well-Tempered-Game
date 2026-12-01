@@ -3,6 +3,20 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## HIGH PRIORITY: LISTEN mode (owner, 1 December 2026; planning under way, nothing built before approval)
+
+The owner: "something for backlog with high priority: add in main game a little button for LISTEN, so that the player can listen
+to the piece played by the game, with all sophistication that the game has. this goes against the rule that the fugue ought to be
+earned, but i found that this might help novice players who don't know bach beforehand, get acquainted with the piece. the LISTEN
+environment has a draggable thing like a media player, allowing one to skip and jump to other sections etc throughout whole piece.
+in any case, we will need a lot of preliminary analysis onf LISTEN mode before anything is built. so not only put this on backlog,
+but also ensure that a lot of planning and structuring will be done on that project, in an optimal way, before any builds. do it
+professionally."
+Planning session: "LISTEN mode planning" (1 Dec), decision numbers D1290-D1299. The analysis goes to docs/design/LISTEN-MODE.md,
+with mockups of three designs (https://claude.ai/artifact/1ZmRJSegLaoeCZVoescKew; source docs/design/listen-mode-mockups.html)
+and a phased build plan, reported to the coordinator with three questions for the owner (D1290).
+**Nothing is built in src/ until the owner has approved a design.**
+
 ## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass, the vocal works and the orchestral music (owner, 1 December 2026; plan approved, D1251)
 
 The owner: "we still should attempt to have a canonic baroque instrument able to play through all of these pieces in a style close to
