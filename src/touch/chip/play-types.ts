@@ -4,11 +4,12 @@ import type { HoldMode } from "../touch-expr.ts";
 import type { Registered } from "../registration.ts";
 import type { Colour } from "../colour.ts";
 import type { GuitarPlay } from "../guitar.ts";
+import type { HandsPlay } from "../synth-hands.ts";
 import type { Sounding } from "./damping.ts";
 import type { Timbre } from "./timbre.ts";
 
 /** D210: a note not yet ended: when it began, whether it is the player's, whether it was let go to make room. */
-export type Live = { at: number; until: number; lead: boolean; stolen: boolean; sd: Sounding; w: number; spare?: number };
+export type Live = { at: number; until: number; end: number; lead: boolean; stolen: boolean; sd: Sounding; w: number; spare?: number };
 
 export interface Voicing {
   timbre: Timbre;
@@ -34,6 +35,18 @@ export interface Play {
    * anyway (a harpsichord joins by holding the note before: `tie`).
    */
   legato?: boolean;
+  /** D1168: a trill's key-downs on this note (s): its level open from `on`, shut at `off` (unset: held to the note's end); `gateTau` the opening's and the closing's time constants. */
+  gates?: { on: number; off?: number }[];
+  gateTau?: { a: number; r: number };
+  /** D1168: a lip trill's pitch moves (s, cents from the note written), each a glide of `stepGlide` s, the level dipping `dipDb` at each of `dips` (s). */
+  steps?: { at: number; cents: number }[];
+  stepGlide?: number;
+  dips?: number[];
+  dipDb?: number;
+  /** D1168: an organ note's side of the case set (-1, 1), not the pitch's own: a trill's two pipes heard where its main note is. */
+  pipeSide?: number;
+  /** D1164: an organist's trill note (a key pressed while the other is let go): its pipe entered past the recording's slow build, a short soft onset. */
+  trillKey?: boolean;
   /**
    * D424: joined as a slur (SET-AND-RELEASE, a slide): with `legato`, a bowed string's same bow, no new
    * stroke (Patch.bow skipped: the recording entered past its attack, 0.25 s, as a slur's).
@@ -205,6 +218,12 @@ export interface Play {
    * (Sounding.guitar), a join's hammer-on or pull-off (`lh`), PSYCH's stompbox and the amp's feedback. Unset: as before (D1014).
    */
   guitar?: GuitarPlay;
+  /**
+   * D1158-D1159 (MECH.synth, the developer view only; set by the game's touchNote, synthing.ts): the player's note on a synthesizer or
+   * a chip played by the thumb's hands (synth-hands.ts): the flick the attack's bite, the push the tone knob, the shake the motion
+   * (Sounding.synth). Unset: as before (D311).
+   */
+  hands?: HandsPlay;
   /** D1061: the pick's place (0 near the neck, the soft edge .. 1 near the bridge, the strong edge), from the landing (landed). */
   pick?: number;
 }
@@ -222,6 +241,7 @@ export function together([main, twin]: [Sounding, Sounding], shift = -12): Sound
     trim: (l, at, until) => both.forEach((x) => x.trim?.(l, at, until)),
     bow: (c) => both.forEach((x) => x.bow?.(c)),
     guitar: (c) => both.forEach((x) => x.guitar?.(c)),
+    synth: (c) => both.forEach((x) => x.synth?.(c)),
   };
 }
 
@@ -238,5 +258,6 @@ export function togetherAll(list: [Sounding, number][]): Sounding {
     trim: (l, at, until) => all.forEach((x) => x.trim?.(l, at, until)),
     bow: (c) => all[0].bow?.(c),
     guitar: (c) => all[0].guitar?.(c),
+    synth: (c) => all[0].synth?.(c),
   };
 }

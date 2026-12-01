@@ -2,7 +2,11 @@
 import type { Play, Voicing } from "./play-types.ts";
 import { bowEntry, CONSONANTS, type GiveWay, giveWayFall, type Patch } from "../sound.ts";
 import { BOW_LAYER_GAIN, chainOf, loaded, type Loaded, loadOne, nearestSample, noteInfo, rateFor, SAMPLED, type SampledInstrument, speakFrom, sustainLoop } from "../sampled.ts";
+import { MECH } from "../../bench/mechanics.ts";
+/** D1164: an organist's trill note enters its recorded speech this far past where a struck note does (s: MECH.organTrillEntry), and rises over TRILL_KEY_ATTACK (s). */
+export const TRILL_KEY_ATTACK = 0.012;
 import type { Bag } from "./bag.ts";
+import { trillGate, trillSteps } from "./trill-shape.ts";
 import { type BowCmd, dampMulFor, LIFT_TAU, rampTrim, RELEASE_MAX_S, type Sounding, UNDAMPED_TAU } from "./damping.ts";
 import { halt, oneInstrument, organSwell, PHONE_VOICES, PLENO_SCALE, scoopShift, soundingPitch } from "./basics.ts";
 import { BLOOM, bloomOf, type GuitarCmd, HARD_PICK, isGuitarSample, LEFT_HAND } from "../guitar.ts";
@@ -75,7 +79,8 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     } else src.connect(g).connect(mix);
     // Joined on the organ (legato): the pipe already speaking, past its attack. D358: a bowed string's a new stroke (Patch.bow).
     // D357: a new note on a recorded pipe enters its speech near where it sounds (SampledInstrument.speak).
-    const from = r.onset + (p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? lhSkip : speakFrom(inst, r));
+    // D1164: an organist's trill note: the pipe's speech entered past its slow build (TRILL_KEY_SKIP s), a short soft onset.
+    const from = r.onset + (p.trillKey && !plucked ? speakFrom(inst, r) + MECH.organTrillEntry : p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? lhSkip : speakFrom(inst, r));
     src.start(t + (choir?.delay ?? 0), from);
     srcs.push({ src, set, m, mult });
     if (chain) self.chainOn(src, g, gain, r, chain, t, from, end + 0.5, midi, 440 * 2 ** ((m - 69) / 12), pt.syllable ? scoopShift(p.legato && p.from !== undefined ? (p.from - midi) * 100 : -pt.syllable.scoop, (p.legato && p.from !== undefined ? Math.sign(midi - p.from) || 1 : 1) * pt.syllable.over, p.legato ? 0.08 : 0.07) : 0, mix, bag, (s) => srcs.push({ src: s, set, m, mult }));
@@ -310,7 +315,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // then, held, an exponential fall toward silence (the SNES's sustain that is not one); a joined
   // (legato) note comes in at the sustain. Without `rec`, the recording's own envelope, as before.
   const re = pt.rec;
-  const atk = re && !(p.legato && !plucked) ? re.a + (p.soft ?? 0) * (plucked ? 0.01 : 0.08) : plucked ? (lh ? LEFT_HAND[lh].attack : 0.002 + (p.soft ?? 0) * 0.01) : p.legato ? (entry ? entry.still + entry.a : 0.015) : 0.01 + (p.soft ?? 0) * 0.08;
+  const atk = p.trillKey && !plucked ? TRILL_KEY_ATTACK : re && !(p.legato && !plucked) ? re.a + (p.soft ?? 0) * (plucked ? 0.01 : 0.08) : plucked ? (lh ? LEFT_HAND[lh].attack : 0.002 + (p.soft ?? 0) * 0.01) : p.legato ? (entry ? entry.still + entry.a : 0.015) : 0.01 + (p.soft ?? 0) * 0.08;
   const top = re && p.legato && !plucked ? peak * re.s : peak;
   if (entry?.still) {
     // D427, the bow change: the bow still a moment at the reversal (gripping, `floor`), then the stroke's bite and its accent.
@@ -344,10 +349,17 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   /** D335: the level the last trim left (Sounding.trim). */
   let trimmed = 1;
   const pan = ctx.createStereoPanner ? bag.add(ctx.createStereoPanner()) : null;
+  // D1168: a trill's gates (the organ's keys) or dips (the lips' slur), between the envelope and the dynamics.
+  const gate = trillGate(ctx, bag, p, t);
+  const into = gate ? (g.connect(gate), gate) : g;
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
-    src.connect(g).connect(dyn).connect(pan).connect(self.busOf(p, pt));
-  } else src.connect(g).connect(dyn).connect(self.busOf(p, pt));
+    src.connect(g);
+    into.connect(dyn).connect(pan).connect(self.busOf(p, pt));
+  } else {
+    src.connect(g);
+    into.connect(dyn).connect(self.busOf(p, pt));
+  }
   self.send(pan ?? dyn, p.room, bag);
   // D297: the preset's own effect (the echo, the hall), from this voice's patch.
   // D385: a whole-piece reading's palette (Play.roomMul): more or less of the room.
@@ -405,6 +417,8 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   }
   // D213: the subject's vibrato (a plucked string's only a shimmer); where a recording's detune exists.
   const det = srcs.map((x) => x.src.detune).filter((d): d is AudioParam => !!d);
+  // D1168: a lip trill's pitch moves.
+  trillSteps(det, p, t);
   if (trX) for (const d of det) trX.pitch.connect(d);
   self.vibrato(det, t, end, plucked ? Math.min(3, p.vib ?? 0) : (p.vib ?? 0), bag, lfos);
   // D302: TRACKER's tone portamento into a joined note (Patch.slide).

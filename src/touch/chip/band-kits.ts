@@ -43,8 +43,22 @@ export const LATIN_KIT: { level: number; phone: number; hp: number; send: number
     agogoHi: [0.3, 0.22],
     agogoLo: [0.32, 0.22],
     ganza: [0.35, -0.24],
+    // PROTOTYPE (MECH.choroPerc): the real pandeiro in the middle, a little forward of D522's; the cuica right of it (as the
+    // agogo); bossaKick's level is BOSSA_DRUMS' (Chip.bossaHit), this its share.
+    pdBass: [0.42, 0.04],
+    pdTip: [1.9, 0.04],
+    pdHeel: [2.6, 0.04],
+    pdSlap: [2.1, 0.04],
+    cuicaLo: [0.45, 0.18],
+    cuicaHi: [0.36, 0.18],
+    bossaKick: [1, 0.06],
   },
 };
+/** PROTOTYPE (MECH.choroPerc): the new pandeiro's and the cuica's own cut (Hz; else LATIN_KIT.hp): the fingertips, the heel and
+ * the slap kept out of the seven-string's octave (their crack and jingles are the pandeiro's presence), the cuica's rumble out. */
+export const LATIN_HP: Readonly<Partial<Record<LatinPiece, number>>> = { pdTip: 250, pdHeel: 220, pdSlap: 220, cuicaLo: 220, cuicaHi: 400 };
+/** PROTOTYPE: the new pandeiro's top (Hz): its jingles as the regional's broadcast band hears them (D548), not a hiss over it. */
+export const LATIN_LP: Readonly<Partial<Record<LatinPiece, number>>> = { pdTip: 4500, pdHeel: 4500, pdSlap: 5000, pdBass: 4000 };
 /** D520/D522: the band a groove's percussion is. */
 export const LATIN_GROOVE: Readonly<Record<string, LatinBand>> = { salsaBand: "salsa", choroBand: "chorinho" };
 /**

@@ -2,6 +2,7 @@
 import type { Play, Voicing } from "./play-types.ts";
 import type { Patch } from "../sound.ts";
 import type { Bag } from "./bag.ts";
+import { trillGate } from "./trill-shape.ts";
 import type { Sounding } from "./damping.ts";
 import { halt, oneInstrument } from "./basics.ts";
 import { hz } from "../tuning.ts";
@@ -9,6 +10,9 @@ import { type Duty, dutyGain, dutyWaveAt, LUTE_TAU, pulseRms, pulseWave, TOUCH_N
 import { clocked } from "./curves.ts";
 import type { TremulantParts } from "./timbre.ts";
 import type { Chip } from "../chip.ts";
+import { handsPatch, type PatchParts } from "./hands.ts";
+import { handsBold, handsChain } from "./hands-bold.ts";
+import { SID } from "../synth-hands.ts";
 
 /**
  * A note on an instrument of the ensemble (D177): its oscillators, breath, drive, filter (or vowel),
@@ -31,6 +35,9 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   const oscs: OscillatorNode[] = [];
   /** D297: the pulse-width sweeps (SID 64), stopped with the note. */
   const pwmLfos: OscillatorNode[] = [];
+  // D1158 (Play.hands): the pulse-width sweeps the shake adds (SID 64), the filters the push and the flick move.
+  const hk = p.hands?.kind;
+  const pwmShakes: PatchParts["pwm"] = [];
   const duties: { n: OscillatorNode; g: GainNode; w0: number; gain: number; start: Duty; wave: Duty }[] = [];
   for (const o of pt.osc) {
     // D311: a pulse voice's width from the player's touch (GAME BOY's pulses), its loudness kept (pulseRms).
@@ -72,6 +79,17 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
       n.connect(half).connect(g);
       n.connect(late).connect(neg).connect(g);
       // D305: following the clock (SWITCHED-ON's slow PWM: one free-running LFO across the notes).
+      // D1158: SID 64's shake: a pulse-width sweep of its own, its speed and depth the thumb's (silent at rest).
+      if (hk === "sid") {
+        const sl = bag.src(ctx.createOscillator());
+        const sd = bag.add(ctx.createGain());
+        sl.frequency.value = SID.pwmHz[0];
+        sd.gain.value = 0;
+        sl.connect(sd).connect(late.delayTime);
+        sl.start(t);
+        pwmLfos.push(sl);
+        pwmShakes.push({ lfo: sl, depth: sd, f, max: Math.max(0, Math.min(SID.pwmDepth, pw.width - 0.03 - pw.depth)) });
+      }
       if (pw.depth && pw.rate && pw.clock) clocked(late.delayTime, t, end + pt.amp.r, (x) => (pw.width + pw.depth * Math.sin(2 * Math.PI * pw.rate * x)) / f, 0.05);
       else if (pw.depth && pw.rate) {
         const lfo = bag.src(ctx.createOscillator());
@@ -185,6 +203,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     src = out;
   }
   const fl = pt.filter ? bag.add(ctx.createBiquadFilter()) : null;
+  let f2n: BiquadFilterNode | null = null;
   if (fl && pt.filter) {
     fl.type = pt.filter.type ?? "lowpass";
     fl.Q.value = pt.filter.q ?? 0.7;
@@ -200,6 +219,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
       const f2 = bag.add(ctx.createBiquadFilter());
       f2.type = fl.type;
       f2.Q.value = 0.6;
+      f2n = f2;
       f2.frequency.setValueAtTime(top, t);
       f2.frequency.setTargetAtTime(base, t + 0.005, pt.filter.envDecay ?? 0.1);
       src = src.connect(f2);
@@ -249,6 +269,20 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     src.connect(dry).connect(sum);
     src = sum;
   }
+  // D1158: SID 64's filter, open and flat until the push closes it down with its resonance (the player's note only).
+  let sidF: BiquadFilterNode | null = null;
+  if (hk === "sid") {
+    sidF = bag.add(ctx.createBiquadFilter());
+    sidF.type = "lowpass";
+    sidF.frequency.value = SID.open;
+    sidF.Q.value = 0.7;
+    src = src.connect(sidF);
+  }
+  // D1170: round two's nodes (SWITCHED-ON's ladder, multimode filter or phaser, its gate or ring; GAME BOY's crusher and gate).
+  const hLfos: AudioScheduledSourceNode[] = [];
+  const bold = hk === "switchedOn" || hk === "gameboy" || hk === "tomita";
+  const hch = hk === "switchedOn" || hk === "gameboy" ? handsChain(self, hk, src, { pt, f0, t, base: pt.filter ? Math.min(16000, (pt.filter.hz ? pt.filter.freq : f0 * pt.filter.freq) * bright) : Math.min(16000, f0 * 6), peak, bag, lfos: hLfos }) : null;
+  if (hch) src = hch.out;
   // D311: the player's touch: a lowpass (the echo manual, the lute stop, a closed singer), the wah's peak, a swell.
   const xs = p.hold ? self.touchStage(src, p, f0, bag) : null;
   if (xs) src = xs.out;
@@ -259,6 +293,9 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     dull.frequency.value = 16000;
     src = src.connect(dull);
   }
+  // D1158: the level the hands' tone changes take back (the phone model's), before the envelope.
+  const hsTrim = hk ? bag.add(ctx.createGain()) : null;
+  if (hsTrim) src = src.connect(hsTrim);
   const g = bag.add(ctx.createGain());
   const a = Math.max(0.002, pt.amp.a * (1 + (p.soft ?? 0) * 4) * (1 - (p.crisp ?? 0) * 0.5));
   const st = pt.steps;
@@ -286,7 +323,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     g.gain.linearRampToValueAtTime(0, end);
   }
   // The LFOs, stopped with the note (D184: they ran on 2 s past its end, and past an early stop).
-  const lfos: AudioScheduledSourceNode[] = [...pwmLfos];
+  const lfos: AudioScheduledSourceNode[] = [...pwmLfos, ...hLfos];
   let xtrem: { lfo: OscillatorNode; rate: number } | undefined;
   if (pt.trem) {
     const lfo = bag.src(ctx.createOscillator());
@@ -312,7 +349,10 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   }
   // D311: the player's vibrato, its depth the thumb's (the patch's own the base).
   // D1015: a duty-stepped pulse keeps the player's vibrato as it was, its depth no longer the thumb's (touch-expr.ts "duty").
-  const xvib = p.hold === "vibrato" || p.hold === "duty" ? self.touchVibrato(tuned.map((o) => o.detune), t, pt.vib?.depth ?? 0, pt.vib?.delay ?? 0.3, pt.vib?.rate ?? 5.5, bag, lfos) : null;
+  // D1158: SWITCHED-ON's mod wheel (and SID 64's vibrato where it has no pulse-width sweep): the shake's vibrato, on the patch's own.
+  const handsVib = hk === "switchedOn" || hk === "tomita" || (hk === "sid" && !pwmShakes.length);
+  const lfoN = lfos.length;
+  const xvib = p.hold === "vibrato" || p.hold === "duty" || handsVib ? self.touchVibrato(tuned.map((o) => o.detune), t, pt.vib?.depth ?? 0, pt.vib?.delay ?? 0.3, pt.vib?.rate ?? 5.5, bag, lfos) : null;
   if (!xvib && pt.vib && end - t > pt.vib.delay + 0.1) {
     const lfo = bag.src(ctx.createOscillator());
     lfos.push(lfo);
@@ -344,20 +384,27 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   }
   const pan = ctx.createStereoPanner ? bag.add(ctx.createStereoPanner()) : null;
   const dyn = bag.add(ctx.createGain());
+  // D1168: a trill's gates (the organ's keys), between the envelope and the dynamics.
+  const gate = trillGate(ctx, bag, p, t);
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
     // D302, TOMITA's theatrical stereo: the voice wandering slowly about its place (within ±0.35, a phone's mix).
     const ap = pt.autopan;
     if (ap) clocked(pan.pan, t, end + pt.amp.r, (x) => Math.max(-0.35, Math.min(0.35, v.pan + ap.depth * Math.sin(2 * Math.PI * ap.rate * x))));
-    src.connect(g).connect(dyn).connect(pan).connect(self.busOf(p, pt));
-  } else src.connect(g).connect(dyn).connect(self.busOf(p, pt));
+    src.connect(g);
+    (gate ? (g.connect(gate), gate) : g).connect(dyn).connect(pan).connect(self.busOf(p, pt));
+  } else {
+    src.connect(g);
+    (gate ? (g.connect(gate), gate) : g).connect(dyn).connect(self.busOf(p, pt));
+  }
   self.send(pan ?? dyn, p.room, bag);
   // D297: the preset's own effect (the echo, the hall), from this voice's patch.
-  self.fxSend(pan ?? dyn, pt.send, bag);
+  const fxG = self.fxSend(pan ?? dyn, pt.send, bag);
   if (pt.chiff && !p.legato) {
     // D297, CHAMBER ORGAN: the pipe's chiff: band-passed noise about the `at`th harmonic, past the
     // envelope (the pipe's slower speech), up in 3 ms and gone within `time`.
-    const ch = pt.chiff;
+    // D1164: an organist's trill note speaks lightly (a third of the chiff).
+    const ch = p.trillKey ? { ...pt.chiff, level: pt.chiff.level / 3 } : pt.chiff;
     const nz = bag.src(self.noise());
     const bp = bag.add(ctx.createBiquadFilter());
     bp.type = "bandpass";
@@ -382,7 +429,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   for (const o of tuned) (o.start(t), halt(o, last));
   if (breath) (breath.start(t), halt(breath, last));
   let stopped = false;
-  const shape0 = p.hold ? self.touchShape({ ...xs, vib: xvib ? { depth: xvib, base: pt.vib?.depth ?? 0 } : undefined, trem: xtrem, ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}) }, () => !stopped) : undefined;
+  const shape0 = p.hold ? self.touchShape({ ...xs, vib: xvib && !hk ? { depth: xvib, base: pt.vib?.depth ?? 0 } : undefined, trem: xtrem, ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}) }, () => !stopped) : undefined;
   // D1015: the duty step (the wave swapped as the console's duty register is written; the patch's own vibrato as it was).
   const shape = duties.length
     ? (s: number) => {
@@ -398,8 +445,15 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
         }
       }
     : shape0;
+  const legacy = hk && (!bold || hk === "switchedOn")
+    ? handsPatch(self, { p, pt, t, f0, peak, fl, f2: f2n, mix, sidF, trim: hsTrim!, vib: xvib, vibLfo: xvib ? ((lfos[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: pt.vib?.depth ?? 0, pwm: pwmShakes, dyn, lfos, bag, live: () => !stopped })
+    : null;
+  const synth = hk && bold
+    ? handsBold(self, { p, pt, t, end, midi, f0, peak, fl, f2: f2n, mix, trim: hsTrim!, vib: xvib, vibLfo: xvib ? ((lfos[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: pt.vib?.depth ?? 0, detunes: tuned.map((o) => o.detune), oscs: oscs.map((o, i) => ({ o, wave: pt.osc[i]?.wave ?? "" })), chain: hch, fx: fxG, dyn, outTo: pan ?? self.busOf(p, pt), lfos, bag, live: () => !stopped }, legacy)
+    : (legacy ?? undefined);
   return {
     shape,
+    ...(synth ? { synth } : {}),
     stop: (when = ctx.currentTime) => {
       if (stopped) return;
       stopped = true;

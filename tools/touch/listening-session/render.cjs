@@ -1,0 +1,100 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const fs = require('fs');
+const { SRC } = require('/home/user/The-Well-Tempered-Game/tools/touch/render-check/standin.cjs');
+const PORT = process.env.PORT || '5300', SR = 32000, MAXS = +(process.env.MAXS || 70);
+const [outDir, ...only] = process.argv.slice(2);
+const list = JSON.parse(fs.readFileSync(process.env.LIST || (__dirname + '/pieces-A.json'), 'utf8'));
+const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '';
+// D1166: READING=<wtc-reading/2 file> plays the piece by that reading (injected for this render only; the game is untouched).
+const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
+const INJECT = process.env.READING ? (() => {
+  const B = JSON.parse(fs.readFileSync(process.env.READING, 'utf8'));
+  return { id: 'busoni', author: 'TRIAL', work: B.title, year: 0, pages: null, tempo: null, tempoText: B.tempo?.text ?? null, character: B.character ?? null,
+    basis: 'explicit', quote: null, notes: [], legato: false, slurs: [], level: null, shape: null, plan: [], restQuote: null, restSummary: null,
+    whole: { heading: B.tempo?.text ?? null,
+      tempo: [...(B.tempo?.changes ?? []), ...(B.tempo?.notes ?? [])].map((x) => pick(x, ['on', 'text', 'kind'])).sort((a, b) => a.on - b.on),
+      marks: (B.marks ?? []).map((m) => pick(m, ['v', 'on', 'art'])), slurs: (B.slurs ?? []).map((x) => pick(x, ['v', 'from', 'to', 'kind', 'lastShort'])),
+      dyn: (B.dyn ?? []).map((x) => pick(x, ['on', 'voices', 'mark'])), hairpins: (B.hairpins ?? []).map((x) => pick(x, ['voices', 'from', 'to', 'dir'])),
+      text: (B.text ?? []).map((x) => pick(x, ['on', 'voices', 'text', 'span'])), breaths: (B.breaths ?? []).map((x) => pick(x, ['v', 'on', 'kind'])),
+      rules: (B.rules ?? []).map((x) => pick(x, ['scope', 'art'])), sections: [], ornaments: (B.ornaments ?? []).map((x) => pick(x, ['v', 'on', 'sign', 'optional', 'realisation'])) } };
+})() : null;
+(async () => {
+  fs.mkdirSync(outDir, { recursive: true });
+  const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  for (const [sound, id, force] of list) {
+    if (only.length && !only.includes(id)) continue;
+    if (fs.existsSync(`${outDir}/${id}${SUF}.json`)) continue;
+    const ctx = await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => console.error('pageerror', id, e.message));
+    await p.goto(`http://localhost:${PORT}/bench.html`);
+    await p.addScriptTag({ content: SRC });
+    await p.waitForTimeout(1500);
+    const t0 = Date.now();
+    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT]) => {
+      const N = 512, dt = N / SR;
+      const fm = await import('/src/touch/fugue.ts');
+      await fm.loadExtras(); await fm.loadPiece(id);
+      const f = fm.fugueById(id);
+      const chipM = await import('/src/touch/chip.ts');
+      const { setPreset, setBacking, presetById, playerSound } = await import('/src/touch/sound.ts');
+      const PS = await import('/src/touch/piece-sound.ts');
+      const own = playerSound(PS.PIECE_SOUND[id] ?? 'chip');
+      if (own !== sound && !force) throw new Error(`default of ${id} is ${own}, not ${sound}`);
+      const { drumStyleFor, setDrumStyle } = await import('/src/touch/drum-library.ts');
+      const { ProtoGame } = await import('/src/bench/proto-game.ts');
+      const { protoById, easyOf } = await import('/src/bench/protos.ts');
+      const { playReading } = await import('/src/touch/readings.ts');
+      const { tempoOf } = await import('/src/touch/tempi.ts');
+      const { loadColours } = await import('/src/touch/colour.ts');
+      await loadColours().catch(() => {});
+      setPreset(sound); setBacking(true); setDrumStyle(f.id, 'home');
+      const drums = drumStyleFor(f.id, sound);
+      const pr = presetById(sound); if (UNSLIM) pr.slim = undefined; const trio = await import('/src/touch/trio.ts');
+      const n0 = f.voices.length;
+      const base = sound === trio.TRIO_ID ? trio.trioLayout(f).slots : pr.pieces?.[f.id]?.[n0] ?? pr.by?.[n0];
+      window.__wtc.standIn(f, pr, base);
+      const voice = n0;
+      const bpm = tempoOf(f.id);
+      const beat = fm.beatOf(f);
+      const tsec = (tick) => tick / f.tpq * 60 / bpm;
+      // last bar ending within MAXS seconds (at least one bar), else the whole piece
+      let toBar = 1; const nb = f.bars?.length ?? 9999;
+      for (let b = 1; b < nb; b++) { const e = fm.barStart(f, b + 1); if (e === undefined || Number.isNaN(e)) break; if (tsec(e) > MAXS) break; toBar = b; if (e >= f.length) break; }
+      const until = Math.min(f.length, fm.barStart(f, toBar + 1) ?? f.length);
+      const from = 0;
+      const secs = tsec(until);
+      const dur = secs + 6;
+      if (INJECT) (await import('/src/touch/readings.ts')).READINGS[f.id] = [INJECT];
+      const reading = playReading(f.id);
+      const Real = window.AudioContext; let ac = null;
+      window.AudioContext = function () { ac = new OfflineAudioContext(2, Math.ceil(SR * dur), SR); return ac; };
+      const ch = new chipM.Chip(); window.AudioContext = Real; ch.lag = 0;
+      await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[voice].map((n) => n[2]), chipM.openingOf(f));
+      const proto = protoById('ladder');
+      const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true }, ch);
+      g.wall = () => 0;
+      const log = window.__wtc.watch(ch);
+      { const st = g.notes.map((n) => n.step), mid = (Math.min(...st) + Math.max(...st)) / 2, rowH = 12, y0 = 200 + mid * rowH; g.rows = { yOf: (s) => y0 - s * rowH, stepAt: (y) => Math.round((y0 - y) / rowH), rowH, xOf: () => 0 }; }
+      const first = g.timeAt(from), z = g.timeAt(until);
+      let k = 1, done = false;
+      const tick = () => { if (!done) done = g.step(); k++; if (k * dt < dur - dt) ac.suspend(k * dt).then(tick); ac.resume(); };
+      ac.suspend(dt).then(tick);
+      const buf = await ac.startRendering();
+      const L = buf.getChannelData(0), R = buf.getChannelData(1);
+      const i0 = Math.round(first * SR), n = Math.min(L.length - i0, Math.round((z - first + 2.5) * SR));
+      const st = new Float32Array(n * 2);
+      for (let i = 0; i < n; i++) { st[2 * i] = L[i0 + i] ?? 0; st[2 * i + 1] = R[i0 + i] ?? 0; }
+      const u8 = new Uint8Array(st.buffer); let s = '';
+      for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
+      const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
+      return { reading: reading ? reading.work : null, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT]).catch((e) => ({ error: String(e) }));
+    if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
+    fs.writeFileSync(`${outDir}/${id}${SUF}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
+    fs.writeFileSync(`${outDir}/${id}${SUF}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));
+    console.log(id, ((Date.now() - t0) / 1000).toFixed(0) + 's', JSON.stringify(r));
+    await ctx.close();
+  }
+  await b.close();
+})();

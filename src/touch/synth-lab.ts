@@ -1,0 +1,74 @@
+/**
+ * D1170, BATCH 3 ROUND TWO: THE BOLDER DESIGNS AS SWITCHABLE CANDIDATES (MECH.synth, developer view only, OFF for every player).
+ * The owner (1 Dec 2026, on D1159's page): the gestures "a bit too shy"; "Let's be more creative"; "We have to try out as many things
+ * as possible in the next listening page". Each gesture of each Batch 3 sound has candidates; SYNTH_LAB names the one in use (the
+ * defaults are my picks, the listening page renders the others by setting it). Nothing here sounds unless MECH.synth is on.
+ *
+ * SWITCHED-ON
+ *   flick: "spit" (D1158, the owner: "more like a glitch") · "scoop" (a portamento glide into the note from the previous written
+ *          note, Carlos's Moog glide; the owner: "acceptable as an option") · "bloom" (a slow filter "wow" opening over a quarter
+ *          second, a detuned second oscillator thickening as it opens) · "twoWay" (toward the strong side the scoop, toward the soft
+ *          side the bloom)
+ *   push:  "biquad" (D1158: the patch's own filter ±1.5 octaves) · "ladder" (a Moog ladder: four saturating poles, resonance up to
+ *          the edge of self-oscillation, drive; ±3 octaves, slow) · "morph" (a multimode state-variable filter: toward the soft
+ *          side a resonant lowpass going down, toward the strong side lowpass → bandpass → highpass, the Oberheim manner) · "phaser"
+ *          (six all-pass stages swept slowly, deeper and higher the further the push, Jarre's colour)
+ *   shake: "wheel" (D1158: vibrato) · "graded" (gentle: vibrato; harder: sample-and-hold, the filter jumping to random places on
+ *          each sixteenth of the beat; hardest: a rhythmic gate on the sixteenths, the same pitch) · "ring" (gentle vibrato, harder
+ *          sample-and-hold, hardest ring modulation: the big-timbre example)
+ * GAME BOY
+ *   flick: "sweep" (the console's sweep unit: from an octave up down into the note, 60 ms) · "echo" (the delayed echo: the same
+ *          note repeated three times on the eighth of the beat, each quieter; no new pitch) · "blip" (CLASSIC CHIP's semitone blip)
+ *   push:  "dutyCrush" (toward the strong side the duty narrowing 50 → 25 → 12.5%, toward the soft a bit-crusher, 4 bits down to 2)
+ *   shake: "auto" (a fugue: "same"; any other piece: "chord") · "same" (tremolo, then a stutter on the sixteenths: one pitch) ·
+ *          "chord" (tremolo, then a fast chip arpeggio through the notes the band is sounding at that moment, within an octave
+ *          and a half of the player's note: only pitches written and sounding; none near, the stutter)
+ * TOMITA
+ *   flick: "scoop" (as SWITCHED-ON's) · push: "echo" (the space echo's presence: toward the strong side the send up to six times,
+ *          toward the soft side dry) · shake: "wheel" (the whistle's vibrato deeper, to 45 cents)
+ * BIG ("the owner: put examples of big timbre changes"): `big` widens SWITCHED-ON's push (the ladder's resonance into
+ * self-oscillation, drive ×3) and the shake's top stage.
+ */
+export interface SynthLab {
+  son: { flick: "spit" | "scoop" | "bloom" | "twoWay"; push: "biquad" | "ladder" | "morph" | "phaser"; shake: "wheel" | "graded" | "ring"; big: boolean };
+  gb: { flick: "sweep" | "echo" | "blip"; push: "dutyCrush"; shake: "auto" | "same" | "chord" };
+  tom: { flick: "scoop" | "none"; push: "echo"; shake: "wheel" };
+}
+export const LAB_DEFAULTS: SynthLab = {
+  son: { flick: "twoWay", push: "ladder", shake: "graded", big: false },
+  gb: { flick: "echo", push: "dutyCrush", shake: "auto" },
+  tom: { flick: "scoop", push: "echo", shake: "wheel" },
+};
+/** The candidates in use (the listening page's renders set it; the game uses the defaults). */
+export const SYNTH_LAB: SynthLab = structuredClone(LAB_DEFAULTS);
+export function setLab(patch: { son?: Partial<SynthLab["son"]>; gb?: Partial<SynthLab["gb"]>; tom?: Partial<SynthLab["tom"]> }) {
+  Object.assign(SYNTH_LAB.son, LAB_DEFAULTS.son, patch.son ?? {});
+  Object.assign(SYNTH_LAB.gb, LAB_DEFAULTS.gb, patch.gb ?? {});
+  Object.assign(SYNTH_LAB.tom, LAB_DEFAULTS.tom, patch.tom ?? {});
+}
+
+/** The numbers (starting points, measured by tools/touch/gesture/calib-synth.cjs before the owner hears them). */
+export const LAB = {
+  /** The scoop: from the previous note (at most an octave away; none or the same note: from a whole tone below), gliding with this time constant (s). */
+  scoop: { maxCents: 1200, fallback: -200, tau: 0.07 },
+  /** The bloom: the cutoff from `from` cents down, rising past the note's own by `over` at `peakS`, settling with `tau`; the unison's detune and level. */
+  bloom: { from: -2400, over: 700, peakS: 0.28, tau: 0.3, unisonCents: 14, unison: 0.55 },
+  /** The ladder: octaves either way, the resonance (0..4, 4 the edge of oscillation) at rest and at full, the drive; `big` the wider set. */
+  ladder: { octUp: 3, octDown: 3.5, rest: 2, res: [0.3, 3.3] as const, drive: [1, 2.5] as const, tau: 0.22, bigRes: 3.95, bigDrive: 7 },
+  /** The multimode filter: octaves down on the soft side, Q at rest and full. */
+  morph: { octDown: 3.5, q: [0.7, 7] as const, tau: 0.22 },
+  /** The phaser: stages, its centre's range (× the pitch), the sweep's rate and depth (cents), the wet share at full. */
+  phaser: { stages: 6, lo: 1.5, hi: 14, rate: 0.35, depth: 1500, wet: 1, tau: 0.22 },
+  /** The graded shake's thresholds: vibrato alone below `snh`, sample-and-hold from it, the gate (or the ring) from `gate`. */
+  shake: { snh: 0.4, gate: 0.72, snhCents: 1500, gateDepth: 0.85, gateDuty: 0.55, ringRatio: 1.414, ring: 0.9, vibCents: 30 },
+  /** GAME BOY: the sweep (cents, s), the echo (repeats, gain each), the crusher's bits at half and full push, the tremolo, the arpeggio's step (s). */
+  gb: { sweepCents: 1200, sweepS: 0.06, echoes: 3, echoGain: 0.45, bits: [4, 2] as const, tremHz: 9, arpStep: 1 / 30, stutterDecay: 0.05 },
+  /** TOMITA: the echo's send at full push (× the patch's), the dry trim at full, the vibrato. */
+  tom: { sendMax: 6, dryDb: -0.5, vibCents: 45 },
+} as const;
+
+/** A small seeded random (the sample-and-hold's steps: the same every render). */
+export function seeded(seed: number): () => number {
+  let s = Math.floor(seed * 9973) % 2147483647 || 1;
+  return () => ((s = (s * 48271) % 2147483647) / 2147483647);
+}
