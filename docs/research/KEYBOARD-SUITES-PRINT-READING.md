@@ -161,6 +161,14 @@ misreads a staff when the clef changes (Sinfonia 59).
 - **Not read:** the Gigue's 12 bars where the two note sources really differ (21, 23, 24, 31, 33, 38, 42, 43, 44, 46, 51, 52), and the Corrente's bars 54 and 97, the Sarabande's 5, 12, 15, 17, 18, the Air's bar 24 (see `notes.tsv`).
 - **Partita 6 signs:** Toccata 22 trills, Allemanda 19 rows, Corrente 1 trill, Air 1 trill, Sarabande 27 trills and 4 arpeggios, Gavotta 1 trill, Gigue 13 trills; fermatas at the end of every movement.
 
+## Partita 3 (BWV 827), eighth run (1 December 2026): spot check only (D1151 (d)); nothing entered in `read.tsv`
+
+Sign sources: pental's seven files and pental's whole-suite file (both carry signs; `print_signs.py signs 827 "Movement"` lists them). BG 3 pp. 70-76 viewed, PDF 86-92 (pp. 70-75 looked at: Fantasia, Allemande, Courante; Sarabande to Gigue not yet viewed).
+- **Fantasia** (p. 70-71): the print has 5 signs, the two pental sources have the same 5 (bars 52, 54, 65, 78, 96): agreed, accepted. Fermata at the end.
+- **Allemande** (pp. 72-73): the print's signs are many (the pental lists have 15 rows) and the bar-1 sign on the first E5 is there; counts per system look consistent with pental-seven. The two pental files differ in two places: bar 1 (the whole-suite file lacks the sign the print has) and bar 7 (the whole-suite file has two signs, Eb5 and C#5, the seven-file lacks). I could not place bar 7's by eye; **open**.
+- **Courante** (pp. 74-75): both pental sources agree (6 signs: bars 24, 30, 32, 40, 54, 55); the print shows signs in those places. Heading "Courante", 3/4, no tempo word.
+- **Not viewed:** Sarabande (31 signs), Burlesca, Scherzo (the whole-suite file lacks one sign, bar 32 A4, that the seven-file has), Gigue; Partitas 4 and 5; French and English Suites.
+
 ## Partita 6 (BWV 830): BG 3 pp. 116-136, PDF = page + 16
 
 Allemanda (pp. 122-123): signs in `read.tsv`, disagreement bars in `notes.tsv`. BG heads it "Allemande". Common time,
