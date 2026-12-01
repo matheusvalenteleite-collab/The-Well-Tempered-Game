@@ -155,6 +155,12 @@ misreads a staff when the clef changes (Sinfonia 59).
 - **Tempo di Gavotta** (pp. 131-132, cut time, an upbeat; BG heads it "Tempo di Gavotta"): one short trill (p. 132, second system, first bar, not placed to a bar) and the final fermata. **A real discrepancy for the build:** verits99 writes every dotted eighth-and-sixteenth pair of this movement as triplet eighths (positions 0.667, 1.667); the print and markpearse have the dotted rhythm. Bars 1, 3, 4, 10, 11, 14, 19, 26, 30. Question for the owner below.
 - **Next:** the Gigue (pp. 133-136), then Partitas 3-5 (spot checks), the French Suites, the English Suites.
 
+## Partita 6, seventh run (1 December 2026): Gigue; Partita 6 signs complete
+
+- **Gigue** (pp. 133-136, BG heads it "Gique."; no tempo word; 52 bars): 13 short trills seen (bars 2, 4, 8, 13 (unsure), 15 twice, 26, 28, 29, 32, 39, 47, 48) and the final fermata. markpearse has 10; five of the print's (2, 8, 26, 32, and bar 13's) it lacks; its signs in bars 21 and 46 are not in the print; verits99's written-out trills in bars 30 and 50 have no sign in the print either. The 12 of 13 bars where the print and a written-out trill agree: play the sign.
+- **Not read:** the Gigue's 12 bars where the two note sources really differ (21, 23, 24, 31, 33, 38, 42, 43, 44, 46, 51, 52), and the Corrente's bars 54 and 97, the Sarabande's 5, 12, 15, 17, 18, the Air's bar 24 (see `notes.tsv`).
+- **Partita 6 signs:** Toccata 22 trills, Allemanda 19 rows, Corrente 1 trill, Air 1 trill, Sarabande 27 trills and 4 arpeggios, Gavotta 1 trill, Gigue 13 trills; fermatas at the end of every movement.
+
 ## Partita 6 (BWV 830): BG 3 pp. 116-136, PDF = page + 16
 
 Allemanda (pp. 122-123): signs in `read.tsv`, disagreement bars in `notes.tsv`. BG heads it "Allemande". Common time,

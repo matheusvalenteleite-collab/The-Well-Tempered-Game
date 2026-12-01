@@ -1577,6 +1577,336 @@
    "dur_quarters": 0.3333333333333333,
    "verits99_voice": "1:1",
    "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 2,
+   "staff": "R",
+   "pos_read": "6",
+   "pitch_read": "?",
+   "sign": "prall",
+   "sure": true,
+   "note": "print-only (markpearse lacks it); verits99 writes a 16-note trill out; p.133",
+   "status": "on verits99's note",
+   "pitch": "E4",
+   "in_bar_quarters": 6.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:5",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 4,
+   "staff": "R",
+   "pos_read": "6",
+   "pitch_read": "C#5",
+   "sign": "prall",
+   "sure": true,
+   "note": "p.133",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "C#5",
+   "in_bar_quarters": 6.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 8,
+   "staff": "L",
+   "pos_read": "6",
+   "pitch_read": "E3",
+   "sign": "prall",
+   "sure": true,
+   "note": "markpearse lacks it; verits99 writes it out; p.133",
+   "status": "on verits99's note",
+   "pitch": "E3",
+   "in_bar_quarters": 6.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "2:5",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 13,
+   "staff": "L",
+   "pos_read": "?",
+   "pitch_read": "?",
+   "sign": "prall",
+   "sure": false,
+   "note": "a squiggle left of the left-hand chord in the page's last bar, probably a short trill or arpeggio; neither source has it; p.133",
+   "status": "ambiguous (13 notes)",
+   "candidates": [
+    [
+     "F#3",
+     0.0
+    ],
+    [
+     "G3",
+     2.0
+    ],
+    [
+     "Ab3",
+     3.0
+    ],
+    [
+     "F#3",
+     4.0
+    ],
+    [
+     "B3",
+     5.5
+    ],
+    [
+     "C4",
+     6.0
+    ],
+    [
+     "Bb3",
+     7.5
+    ],
+    [
+     "Bb2",
+     0.0
+    ]
+   ]
+  },
+  {
+   "movement": "Gigue",
+   "bar": 15,
+   "staff": "R",
+   "pos_read": "3",
+   "pitch_read": "Bb5",
+   "sign": "prall",
+   "sure": true,
+   "note": "p.134",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "Bb5",
+   "in_bar_quarters": 3.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 15,
+   "staff": "L",
+   "pos_read": "2",
+   "pitch_read": "C#4",
+   "sign": "prall",
+   "sure": true,
+   "note": "p.134",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "C#4",
+   "in_bar_quarters": 2.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "2:2",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 26,
+   "staff": "L",
+   "pos_read": "6",
+   "pitch_read": "E3",
+   "sign": "prall",
+   "sure": true,
+   "note": "markpearse lacks it; verits99 writes it out; p.134",
+   "status": "on verits99's note",
+   "pitch": "E3",
+   "in_bar_quarters": 6.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "2:5",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 28,
+   "staff": "R",
+   "pos_read": "6",
+   "pitch_read": "C#4",
+   "sign": "prall",
+   "sure": true,
+   "note": "p.135; the print puts it on the lower staff",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "C#4",
+   "in_bar_quarters": 6.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 29,
+   "staff": "L",
+   "pos_read": "6",
+   "pitch_read": "C3",
+   "sign": "prall",
+   "sure": true,
+   "note": "p.135",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "C3",
+   "in_bar_quarters": 6.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "2:5",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 32,
+   "staff": "R",
+   "pos_read": "6",
+   "pitch_read": "E4",
+   "sign": "prall",
+   "sure": true,
+   "note": "markpearse lacks it; verits99 writes it out; p.135",
+   "status": "on verits99's note",
+   "pitch": "E4",
+   "in_bar_quarters": 6.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 39,
+   "staff": "R",
+   "pos_read": "2",
+   "pitch_read": "F#5",
+   "sign": "prall",
+   "sure": true,
+   "note": "p.136",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "F#5",
+   "in_bar_quarters": 2.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 47,
+   "staff": "L",
+   "pos_read": "6",
+   "pitch_read": "F2",
+   "sign": "prall",
+   "sure": true,
+   "note": "p.136",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "F2",
+   "in_bar_quarters": 6.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "2:5",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 48,
+   "staff": "L",
+   "pos_read": "6",
+   "pitch_read": "E2",
+   "sign": "prall",
+   "sure": true,
+   "note": "p.136",
+   "placed": "nearest note of that pitch (verits99 writes the ornament out or places it differently)",
+   "status": "on verits99's note",
+   "pitch": "E2",
+   "in_bar_quarters": 6.125,
+   "dur_quarters": 0.125,
+   "verits99_voice": "2:5",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 52,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "chord",
+   "sign": "fermata",
+   "sure": true,
+   "note": "fermatas over and under the final chord; p.136",
+   "status": "on verits99's chord",
+   "pitches": [
+    "Ab4",
+    "B4",
+    "D5",
+    "F#4"
+   ]
+  },
+  {
+   "movement": "Gigue",
+   "bar": 21,
+   "staff": "L",
+   "pos_read": "6",
+   "pitch_read": "F#3",
+   "sign": "prall",
+   "sure": false,
+   "note": "markpearse's sign; not seen in the print (count of signs per page agrees without it)",
+   "status": "pitch not in verits99's bar",
+   "verits99_at_pos": [
+    "F#4",
+    "E3"
+   ]
+  },
+  {
+   "movement": "Gigue",
+   "bar": 30,
+   "staff": "L",
+   "pos_read": "6",
+   "pitch_read": "C3",
+   "sign": "prall",
+   "sure": false,
+   "note": "verits99 writes a trill out here; no sign seen in the print",
+   "status": "on verits99's note",
+   "pitch": "C3",
+   "in_bar_quarters": 6.0,
+   "dur_quarters": 0.125,
+   "verits99_voice": "2:5",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 46,
+   "staff": "R",
+   "pos_read": "6",
+   "pitch_read": "F#4",
+   "sign": "prall",
+   "sure": false,
+   "note": "markpearse's sign; not seen",
+   "status": "on verits99's note",
+   "pitch": "F#4",
+   "in_bar_quarters": 6.0,
+   "dur_quarters": 2.0,
+   "verits99_voice": "1:2",
+   "verits99_signs": []
+  },
+  {
+   "movement": "Gigue",
+   "bar": 50,
+   "staff": "R",
+   "pos_read": "6",
+   "pitch_read": "E4",
+   "sign": "prall",
+   "sure": false,
+   "note": "verits99 writes a trill out here; no sign seen",
+   "status": "ambiguous (2 notes)",
+   "candidates": [
+    [
+     "E4",
+     6.0
+    ],
+    [
+     "E4",
+     6.0
+    ]
+   ]
   }
  ]
 }
