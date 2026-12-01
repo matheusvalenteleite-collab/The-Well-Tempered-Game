@@ -1,4 +1,4 @@
-// D1154-D1157, THE SYNTHESIZERS' AND CHIPS' GESTURES MEASURED (src/touch/synth-hands.ts's trims; Batch 3): each sound's lead and bass
+// D1158-D1159, THE SYNTHESIZERS' AND CHIPS' GESTURES MEASURED (src/touch/synth-hands.ts's trims; Batch 3): each sound's lead and bass
 // through the real engine offline on a phone (a mobile context), notes E3-E5 held `dur` s, each render's loudness through the phone
 // model (two 600 Hz high-passes, ebur128) and full band, against the same notes as today (`today`: the landing in the middle, no
 // Play.hands). Also the spectrum in four bands (125-500, 500-2k, 2-5k, 5k+ Hz) over each note's whole length and over 20-140 ms,

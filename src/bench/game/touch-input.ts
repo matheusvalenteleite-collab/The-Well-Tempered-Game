@@ -38,7 +38,7 @@ export function down(self: ProtoGame, id: number, c: Contact, ts: number) {
   if (bowedNow() && self.proto.layout === "bars") h.bow = new BowHand(self.evMs(), h.land * c.w * BAR, c.w * BAR);
   // D1061 (MECH.guitar): the thumb's pick and bend from its landing (strength across its bar).
   if (MECH.guitar && self.proto.layout === "bars" && guitarNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch)) h.guitar = new GuitarHand(self.evMs(), h.land, c.w * BAR);
-  // D1154 (MECH.synth): the thumb's flick, push and shake on a synthesizer's or chip's note (synthing.ts).
+  // D1158 (MECH.synth): the thumb's flick, push and shake on a synthesizer's or chip's note (synthing.ts).
   if (MECH.synth && self.proto.layout === "bars" && handsNow()) h.synth = new SynthHand(self.evMs(), h.land, c.w * BAR);
   self.lastLand[h.k] = h.land;
   self.landNow[c.side] = h.land;
@@ -187,7 +187,7 @@ export function move(self: ProtoGame, id: number, c: Contact, ts: number) {
   if (h.bow && !h.passive && self.proto.layout === "bars") h.bow.move(self.evMs(), self.landAt(c) * c.w * BAR, self.bowSounds(h));
   // D1061, D1062: the guitar's hard pick and bend (MECH.guitar): the thumb across its own bar from its landing.
   if (h.guitar && !h.passive && self.proto.layout === "bars") h.guitar.move(self.evMs(), self.landAt(c), self.bowSounds(h));
-  // D1154: the synthesizer's and chip's flick, push and shake (MECH.synth): the thumb across its own bar from its landing.
+  // D1158: the synthesizer's and chip's flick, push and shake (MECH.synth): the thumb across its own bar from its landing.
   if (h.synth && !h.passive && self.proto.layout === "bars") h.synth.move(self.evMs(), self.landAt(c), self.bowSounds(h));
   const t = self.tickOf(ts);
   // D318: down early for its note: where it is now judges it; it slides nowhere meanwhile.

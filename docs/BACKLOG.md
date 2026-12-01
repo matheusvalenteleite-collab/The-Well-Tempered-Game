@@ -3,6 +3,10 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
+
+Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). Built (D1155): MORE BACH › ORGAN › ORGAN FUGUES, on dev, not deployed. **Waiting for the owner:** the organ (1, 2 or 3) and the brass (4 or 5) on https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (D1156); the 543 prelude's line, yes or no, on https://claude.ai/artifact/A63rehWvda6cb37Rj5Z7U2 (D1157). 533/536 and the rest wait.
+
 ## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue live (D1137, D1138); the prelude, 676 and 677 live (D1143, D1144, D1149, WTC 3.58)
 
 Research: docs/research/CLAVIER-UEBUNG-III.md; rulings D1129-D1133. The ORGAN area (D1131) holds CLAVIER-ÜBUNG III (in the 1739
@@ -13,10 +17,10 @@ https://imslp.org/wiki/Clavier-%C3%9Cbung_III_(Bach,_Johann_Sebastian) would clo
 Next: the small settings (672-674, 679, 681, 683, 685), then the large cantus settings once the owner has heard a band-played cantus.
 Open questions at that build: the slow stile antico lines as the player's? a pedal cantus as "bass"? 684-689 from Commons MIDI?
 
-## Orgelbüchlein (BWV 599-644): Christmas built and registered (D1126, D1136); next season Advent (30 November 2026)
+## Orgelbüchlein (BWV 599-644): Advent, Christmas, New Year and Candlemas built and registered (D1126, D1136, D1154, live in WTC 3.60); next season Passiontide (1 December 2026)
 
-Research merged (docs/research/ORGELBUECHLEIN.md, handoff/orgelbuechlein-pieces.json); rulings D1114-D1116, D1118: MORE BACH by season in Bach's order, the player on the inner lines and pedal (hymn only in 614, 622, 639, 641), each prelude linked to its hymn in CHORALES; Christmas (603-612) first, then the other seasons; organ, one colour per line, after a listening page.
-**Now:** the owner liked B and C (https://claude.ai/artifact/QZEJLo7RfFYxZnWuAGCDnH) and asked for whichever fits each piece: done (D1136), on dev, not yet deployed. Next season: Advent (599-602), registered the same way.
+Research merged (docs/research/ORGELBUECHLEIN.md, handoff/orgelbuechlein-pieces.json); rulings D1114-D1116, D1118: MORE BACH by season in Bach's order, the player on the inner lines and pedal (hymn only in 614, 622, 639, 641), each prelude linked to its hymn in CHORALES; organ, one colour per line.
+**Now:** live: Christmas (WTC 3.55-3.56) and, since WTC 3.60, Advent, New Year and Candlemas (599-602, 613-617), 19 preludes in all in the section ORGELBÜCHLEIN (D1154); the Christmas registration was chosen by the owner's ear (B and C, D1136), the new ones by me on the same colours. BWV 600's pedal Trompete under the principals, as Bach marked it: the owner chose B (https://claude.ai/artifact/JsNAqZF4RGkRbdPpqAeU4j), as built. Next season: Passiontide (618-624: three canons among them, 618, 619, 620, 624, and the ornamented 622, at 5:20 the longest), registered the same way; then Easter, Pentecost and the Christian life.
 
 ## Passacaglia and Fugue in C minor (BWV 582): built (D1127), the full organ throughout (D1139) (30 November 2026)
 
@@ -162,7 +166,7 @@ level (D508). Sound change: prototype + A/B listening page before it ships.
 
 **Batch order changed (D1152, 1 Dec 2026):** Batch 3 is now the synthesizers and chips; 4 voices and winds; 5 brass, organ,
 harpsichord, piano. Step 1 (the gesture map and Batch 3's design) done: docs/design/GESTURES-MAP.md; its five decisions chosen (D1153). Step 2, the build behind a developer
-switch: **done for SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH (D1154-D1155, 1 Dec 2026, not deployed)**: the developer view's
+switch: **done for SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH (D1158-D1159, 1 Dec 2026, not deployed)**: the developer view's
 SETTINGS › SYNTH & CHIP HANDS (`MECH.synth`, off for every player), a TEST SCENE for each, and the listening page
 public/dev/batch3-gestures/ (today's sound, then flick, push, shake, levelled to the same phone-model loudness). **Waiting for the
 owner's ears**, then: keep, strengthen or drop each gesture. **Not built: GAME BOY, SUPER 16-BIT, BERLIN SCHOOL (the plain push and

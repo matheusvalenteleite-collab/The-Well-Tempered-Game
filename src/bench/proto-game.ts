@@ -718,7 +718,7 @@ export class ProtoGame {
       // D1063: a fresh pick's time, for the left hand's joins after it (the string's ring).
       if (!p.guitar?.lh) this.gtrPickAt = Math.max(args[1], this.chip.ctx.currentTime);
     }
-    // D1154-D1157 (MECH.synth): the player's note on a synthesizer or chip played by the thumb's hands (Play.hands: synthing.ts).
+    // D1158-D1159 (MECH.synth): the player's note on a synthesizer or chip played by the thumb's hands (Play.hands: synthing.ts).
     const hp = handsPlay();
     if (hp) args[4] = { ...(args[4] ?? {}), hands: hp };
     const sd = this.chip.note(...args);

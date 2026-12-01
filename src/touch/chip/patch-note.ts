@@ -33,7 +33,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   const oscs: OscillatorNode[] = [];
   /** D297: the pulse-width sweeps (SID 64), stopped with the note. */
   const pwmLfos: OscillatorNode[] = [];
-  // D1154 (Play.hands): the pulse-width sweeps the shake adds (SID 64), the filters the push and the flick move.
+  // D1158 (Play.hands): the pulse-width sweeps the shake adds (SID 64), the filters the push and the flick move.
   const hk = p.hands?.kind;
   const pwmShakes: PatchParts["pwm"] = [];
   const duties: { n: OscillatorNode; g: GainNode; w0: number; gain: number; start: Duty; wave: Duty }[] = [];
@@ -77,7 +77,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
       n.connect(half).connect(g);
       n.connect(late).connect(neg).connect(g);
       // D305: following the clock (SWITCHED-ON's slow PWM: one free-running LFO across the notes).
-      // D1154: SID 64's shake: a pulse-width sweep of its own, its speed and depth the thumb's (silent at rest).
+      // D1158: SID 64's shake: a pulse-width sweep of its own, its speed and depth the thumb's (silent at rest).
       if (hk === "sid") {
         const sl = bag.src(ctx.createOscillator());
         const sd = bag.add(ctx.createGain());
@@ -267,7 +267,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     src.connect(dry).connect(sum);
     src = sum;
   }
-  // D1154: SID 64's filter, open and flat until the push closes it down with its resonance (the player's note only).
+  // D1158: SID 64's filter, open and flat until the push closes it down with its resonance (the player's note only).
   let sidF: BiquadFilterNode | null = null;
   if (hk === "sid") {
     sidF = bag.add(ctx.createBiquadFilter());
@@ -286,7 +286,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     dull.frequency.value = 16000;
     src = src.connect(dull);
   }
-  // D1154: the level the hands' tone changes take back (the phone model's), before the envelope.
+  // D1158: the level the hands' tone changes take back (the phone model's), before the envelope.
   const hsTrim = hk ? bag.add(ctx.createGain()) : null;
   if (hsTrim) src = src.connect(hsTrim);
   const g = bag.add(ctx.createGain());
@@ -342,7 +342,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   }
   // D311: the player's vibrato, its depth the thumb's (the patch's own the base).
   // D1015: a duty-stepped pulse keeps the player's vibrato as it was, its depth no longer the thumb's (touch-expr.ts "duty").
-  // D1154: SWITCHED-ON's mod wheel (and SID 64's vibrato where it has no pulse-width sweep): the shake's vibrato, on the patch's own.
+  // D1158: SWITCHED-ON's mod wheel (and SID 64's vibrato where it has no pulse-width sweep): the shake's vibrato, on the patch's own.
   const handsVib = hk === "switchedOn" || (hk === "sid" && !pwmShakes.length);
   const lfoN = lfos.length;
   const xvib = p.hold === "vibrato" || p.hold === "duty" || handsVib ? self.touchVibrato(tuned.map((o) => o.detune), t, pt.vib?.depth ?? 0, pt.vib?.delay ?? 0.3, pt.vib?.rate ?? 5.5, bag, lfos) : null;

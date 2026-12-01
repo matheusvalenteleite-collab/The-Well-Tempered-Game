@@ -28,7 +28,7 @@ export function step(self: ProtoGame): boolean {
   for (const h of self.held.values()) if (h.bow && !h.passive) h.bow.tick(self.evMs(), self.bowSounds(h));
   // D1065: the tilt's lean on the held guitar notes (their feedback), read on the clock.
   for (const h of self.held.values()) if (h.guitar && !h.passive) h.guitar.tick(self.evMs(), self.bowSounds(h));
-  // D1154: the synthesizer's and chip's shake falling away on a still thumb, its push settling (read on the clock).
+  // D1158: the synthesizer's and chip's shake falling away on a still thumb, its push settling (read on the clock).
   for (const h of self.held.values()) if (h.synth && !h.passive) h.synth.tick(self.evMs(), self.bowSounds(h));
   // D376 (MECH.glenn): over-legato's ringing notes past their cap let go.
   if (self.rings.items.length) self.rings.frame(ch.ctx.currentTime);

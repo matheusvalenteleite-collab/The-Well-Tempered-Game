@@ -1,6 +1,7 @@
 # Partita 6 (BWV 830), signs read by eye from the Bach-Gesellschaft print, Band 3 (1853); archive.org PDF = printed page + 16.
 # movement	bar	staff	pos	pitch	sign	sure	note
-# --- Toccata (pp. 116-121): no tempo word, cut time throughout (first run); its signs not yet read.
+# --- Toccata (pp. 116-121): no tempo word, cut time throughout (first run). Page 116 (PDF 132) looked at in the third run; pages 117-121 not yet read.
+# Page 116 has NO wavy ornament sign at all. It has (a) chords whose half-note stems are drawn with a heavy double slash (bars 1, 2, 5-6 of the opening, again before the fugal middle): a repeated-chord (tremolo) abbreviation, not a trill; (b) a small slashed note before a note at the end of bar 7 and bar ~14 (acciaccatura); (c) the page ends in a smudge at the left hand, no sign. Not entered as signs: the build must decide what (a) means (see the report's question).
 # --- Allemanda (BG heads it "Allemande"; pp. 122-123, PDF 138-139), common time, no tempo word.
 Allemanda	2	R	0	E4	none	y	no small note before the D#4 (verits99 has a small E4 here)
 Allemanda	2	R	3	chord	arpeggio	y	wavy line before the chord B4 G4 E4
@@ -21,3 +22,27 @@ Allemanda	17	R	3.5	Eb5	prall	y	over the dotted D#5 (verits99 writes it out)
 Allemanda	18	R	1.5	Eb5	prall	y	over the dotted D#5 (verits99 writes it out)
 Allemanda	19	L	1	Eb3	prall	y	three-humped wavy line over the dotted D#3 (verits99 writes E3/D#3 out)
 Allemanda	20	L	3	E3	fermata	y	fermatas over and under the final double bar
+# --- Toccata pp. 117-121 read (fourth run): bars 17-108 by verits99's numbering (p.117 = 17-36, 118 = 37-54, 119 = 55-72, 120 = 73-92, 121 = 93-108). Only these signs; everything else on the pages is plain. The half-note chords with slashes are plain half notes (owner, 1 Dec). Hooked marks on stems are eighth-note flags, not small notes.
+Toccata	25	R	2	Eb5	prall	n	sign over the chord's top E5 / the written-out Eb5 E5 Eb5 run (verits99 writes it out); p.117 (pitch = the main note, as markpearse has it)
+Toccata	26	R	0	E4	prall	n	sign over the first chord; note unsure; verits99 writes it out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	27	L	0	E3	prall	y	sign over the first lower-staff note (eighth); verits99 writes F#3 E3 F#3 E3 out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	27	L	2	F#3	prall	y	verits99 writes it out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	28	L	0	G3	prall	y	verits99 writes it out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	30	R	0	B3	prall	y	print puts the sign on the lower staff (a voice verits99 gives to R); verits99 writes it out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	30	R	2	C#4	prall	y	as above; p.117 (pitch = the main note, as markpearse has it)
+Toccata	31	R	0	D4	prall	y	print: lower staff; verits99 writes it out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	35	R	2	G4	prall	n	sign over the beam at beat 2; verits99 has no written-out ornament here; p.117
+Toccata	41	L	2	D3	prall	y	verits99 writes E3 D3 E3 D3 out; p.118 (pitch = the main note, as markpearse has it)
+Toccata	53	L	2	G3	prall	y	verits99 writes it out; p.118 (pitch = the main note, as markpearse has it)
+Toccata	54	L	0	A3	prall	y	verits99 writes it out; p.118 (pitch = the main note, as markpearse has it)
+Toccata	54	L	2	B3	prall	y	verits99 writes it out; p.118 (pitch = the main note, as markpearse has it)
+Toccata	64	L	2	A3	prall	y	verits99 writes it out; p.119 (pitch = the main note, as markpearse has it)
+Toccata	69	R	0	C5	prall	y	verits99 writes it out; p.119 (pitch = the main note, as markpearse has it)
+Toccata	69	R	2	D5	prall	y	verits99 writes it out; p.119 (pitch = the main note, as markpearse has it)
+Toccata	70	R	0	E5	prall	y	verits99 writes it out; p.119 (pitch = the main note, as markpearse has it)
+Toccata	78	R	0	A4	prall	y	verits99 writes it out; p.120 (pitch = the main note, as markpearse has it)
+Toccata	78	R	2	B4	prall	y	verits99 writes it out; p.120 (pitch = the main note, as markpearse has it)
+Toccata	82	L	0	B2	prall	y	verits99 writes it out; p.120 (pitch = the main note, as markpearse has it)
+Toccata	82	L	2	C#3	prall	y	verits99 writes it out; p.120 (pitch = the main note, as markpearse has it)
+Toccata	83	L	0	D3	prall	y	verits99 writes it out; p.120 (pitch = the main note, as markpearse has it)
+Toccata	108	R	0	chord	fermata	y	fermatas over and under the final double bar; p.121

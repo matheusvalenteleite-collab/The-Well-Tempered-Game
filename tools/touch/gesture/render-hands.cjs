@@ -1,4 +1,4 @@
-// D1154-D1157, THE SYNTHESIZERS' AND CHIPS' HANDS RENDERED FOR THE EAR (the listening page public/dev/batch3-gestures/): a passage through the
+// D1158-D1159, THE SYNTHESIZERS' AND CHIPS' HANDS RENDERED FOR THE EAR (the listening page public/dev/batch3-gestures/): a passage through the
 // real engine offline (render.cjs's way: ProtoGame, a mobile context, the player's line driven note by note), MECH.synth on, and on
 // every note of `minDur` s or more the held thumb's gesture, SIDEWAYS across its bar (never along it: no slide, no shake of the ornaments):
 //   none    the thumb lands and holds (today's sound; with MECH.synth off it is exactly today's)

@@ -2033,7 +2033,7 @@ export function BenchApp() {
                   window.location.reload();
                 }}
               />
-              {/* D1154-D1157: SYNTH & CHIP HANDS (MECH.synth, Batch 3: SWITCHED-ON, CLASSIC CHIP, SID 64, VOCAL SYNTH), the developer view only, OFF by default; the page reloads. */}
+              {/* D1158-D1159: SYNTH & CHIP HANDS (MECH.synth, Batch 3: SWITCHED-ON, CLASSIC CHIP, SID 64, VOCAL SYNTH), the developer view only, OFF by default; the page reloads. */}
               <Choice
                 id="synth-hands"
                 label="SYNTH & CHIP HANDS"

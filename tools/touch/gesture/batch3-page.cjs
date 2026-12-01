@@ -1,4 +1,4 @@
-// D1154-D1157, THE LISTENING PAGE for Batch 3 (the synthesizers' and chips' hands): public/dev/batch3-gestures/. Takes the wavs
+// D1158-D1159, THE LISTENING PAGE for Batch 3 (the synthesizers' and chips' hands): public/dev/batch3-gestures/. Takes the wavs
 // tools/touch/gesture/render-hands.cjs rendered (<sound>-today, -flick, -push, -shake for each of the four sounds), matches every
 // clip's loudness to its sound's TODAY clip through the phone model (two 600 Hz high-passes, ebur128: D508), encodes mp3s and writes
 // the page and levels.json (what each clip measured before and after matching).

@@ -1,5 +1,5 @@
 /**
- * D1154-D1157, THE SYNTHESIZERS' AND CHIPS' HANDS made to sound (MECH.synth; Play.hands, Sounding.synth; the numbers and the reader in
+ * D1158-D1159, THE SYNTHESIZERS' AND CHIPS' HANDS made to sound (MECH.synth; Play.hands, Sounding.synth; the numbers and the reader in
  * src/touch/synth-hands.ts). Three builders, one per note maker, each taking the parts its note already has and answering a
  * SynthCmd: handsPatch (patchNote: SWITCHED-ON, SID 64), handsChip (the classic chip's plain pulse and triangle voice), handsSing
  * (singNote: VOCAL SYNTH). Every parameter moved is moved by an added node (a constant source into a detune, a trim gain), never by

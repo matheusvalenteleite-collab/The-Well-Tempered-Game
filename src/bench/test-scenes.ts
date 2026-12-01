@@ -8,7 +8,7 @@
  * up often and the tempo leaves room for it (test/d1069-test-scenes.test.ts holds every piece, sound, voice and bar real).
  */
 
-/** The mechanics a scene needs on: the bow (new-mech.ts NEW MECHANICS), the guitars' hands and the tilt (GUITAR & TILT), or the synthesizers' and chips' hands (SYNTH & CHIP HANDS, D1154). */
+/** The mechanics a scene needs on: the bow (new-mech.ts NEW MECHANICS), the guitars' hands and the tilt (GUITAR & TILT), or the synthesizers' and chips' hands (SYNTH & CHIP HANDS, D1158). */
 export type SceneMech = "bow" | "guitarTilt" | "synth";
 
 export interface TestScene {
@@ -44,7 +44,7 @@ const PSYCH_I8 = { piece: "wtc1f08", sound: "krautrock", voice: 1, mech: "guitar
 const CONSORT = { piece: "wtc1f04", sound: "stringConsort", voice: 0, mech: "bow" as const };
 
 /**
- * D1154-D1157 (Batch 3): each sound built, a piece that opens on it and the player's top voice where its notes are long (the push and
+ * D1158-D1159 (Batch 3): each sound built, a piece that opens on it and the player's top voice where its notes are long (the push and
  * the shake need a held note; the flick any note). The tempo whole: the long notes are already a second or more.
  */
 const SWITCHED = { piece: "wtc2f20", sound: "analog", voice: 0, mech: "synth" as const };

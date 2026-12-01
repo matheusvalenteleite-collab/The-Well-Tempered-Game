@@ -17,7 +17,7 @@ export interface Held {
   bow?: BowHand;
   /** D1061 (MECH.guitar): the thumb's hands on the guitar notes it holds (guitaring.ts). */
   guitar?: GuitarHand;
-  /** D1154 (MECH.synth): the thumb's hands on the synthesizer or chip notes it holds (synthing.ts). */
+  /** D1158 (MECH.synth): the thumb's hands on the synthesizer or chip notes it holds (synthing.ts). */
   synth?: SynthHand;
   /** The voice it plays (TWO VOICES: the left thumb the first, the right the second). */
   k: number;

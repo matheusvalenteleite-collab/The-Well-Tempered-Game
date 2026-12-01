@@ -1,5 +1,5 @@
 /**
- * D1154-D1157, THE SYNTHESIZERS' AND CHIPS' HANDS (Batch 3 of the instrument gestures; MECH.synth, developer view only, OFF for every
+ * D1158-D1159, THE SYNTHESIZERS' AND CHIPS' HANDS (Batch 3 of the instrument gestures; MECH.synth, developer view only, OFF for every
  * player). One grammar on every synthesized sound (docs/design/GESTURES-MAP.md, D1152-D1153): the FLICK is the attack's bite, the PUSH
  * the tone knob, the SHAKE the motion. This file holds the pure numbers and the one reader that tells the three apart; chip/hands.ts
  * makes them sound (Play.hands, Sounding.synth), src/bench/synthing.ts feeds them from the thumbs.
@@ -18,7 +18,7 @@ import { HOLD_SPAN } from "./touch-expr.ts";
 
 /** The eight sounds' designs (GESTURES-MAP §4). */
 export type HandsKind = "switchedOn" | "classic" | "sid" | "vocal" | "berlin" | "tomita" | "gameboy" | "super16";
-/** Which of them are built so far (D1154-D1157: the first four; the rest as the parts carry over). */
+/** Which of them are built so far (D1158-D1159: the first four; the rest as the parts carry over). */
 export const HANDS_BUILT: ReadonlySet<HandsKind> = new Set<HandsKind>(["switchedOn", "classic", "sid", "vocal"]);
 /** Each preset's design (by its id). */
 export const HANDS_OF: Readonly<Record<string, HandsKind>> = {
@@ -181,7 +181,7 @@ export const VOCAL = { burstS: 0.015, burstLevel: 4, shakeCents: 30 } as const;
  * THE PUSH'S LEVEL TRIM (D508: any loudness change on the player's own voice within about 1 LU on the phone model). A pair [at half the
  * push, at the full push] of dB added to the note's gain, by the side pushed (strong toward the strong edge, soft toward the soft),
  * the patch's class (a bass has a high-pass: Patch.hp) and the listener (a phone through the phone model: two 600 Hz high-passes,
- * ebur128; a computer full band), each fitted by tools/touch/gesture/calib-synth.cjs (D1154: DECISIONS). Between 0 and half, and
+ * ebur128; a computer full band), each fitted by tools/touch/gesture/calib-synth.cjs (D1158: DECISIONS). Between 0 and half, and
  * between half and the full push, linear. What a filter or a vowel does to the phone's band is not what it does to the full band
  * (a dark filter is quieter on a phone and louder on a computer), so the two differ, sometimes in sign.
  */

@@ -1,5 +1,5 @@
 /**
- * D1154-D1157, THE SYNTHESIZERS' AND CHIPS' HANDS (Batch 3; MECH.synth, developer view only): the reader that tells a flick, a push and
+ * D1158-D1159, THE SYNTHESIZERS' AND CHIPS' HANDS (Batch 3; MECH.synth, developer view only): the reader that tells a flick, a push and
  * a shake apart (src/touch/synth-hands.ts HandsTracker), the push's level trims (D508), the engine on the fake context (each built
  * sound's note with and without Play.hands: SWITCHED-ON, CLASSIC CHIP, SID 64, VOCAL SYNTH), and the flag (off for every player).
  */
@@ -28,7 +28,7 @@ const run = (tr: HandsTracker, from: number, to: number, ms: number, each = 8, x
 
 // ---- the reader ----
 
-test("D1154: the reader: a flick in the first 40 ms is told once and is neither a push nor a shake; a still landing none", () => {
+test("D1158: the reader: a flick in the first 40 ms is told once and is neither a push nor a shake; a still landing none", () => {
   const f = new HandsTracker(0, 0.5, BAR);
   let flicks = 0;
   let x = 0.5;
@@ -48,7 +48,7 @@ test("D1154: the reader: a flick in the first 40 ms is told once and is neither 
   assert.equal(run(slow, 8, 400, 0, 8, 0.5, 0.6).flicks, 0, "a slow move is no flick");
 });
 
-test("D1154: the reader: a push (one way, then staying) is a push toward its side and no shake; a shake (to and fro) a shake and no push", () => {
+test("D1158: the reader: a push (one way, then staying) is a push toward its side and no shake; a shake (to and fro) a shake and no push", () => {
   const pushed = new HandsTracker(0, 0.5, BAR);
   const r = run(pushed, 8, 1500, 0, 8, 0.5, 0.5);
   assert.equal(r.push, 0);
@@ -82,7 +82,7 @@ test("D1154: the reader: a push (one way, then staying) is a push toward its sid
   assert.ok(j.shake < 0.05 && Math.abs(j.push) < 0.05, `${j.shake} ${j.push}`);
 });
 
-test("D1154: the push: nothing within 2% of the bar, then evenly to full at half the bar, either way", () => {
+test("D1158: the push: nothing within 2% of the bar, then evenly to full at half the bar, either way", () => {
   assert.equal(pushOf(0), 0);
   assert.equal(pushOf(HANDS.dead), 0);
   assert.ok(pushOf(0.1) > 0 && pushOf(0.1) < 0.3);
@@ -92,7 +92,7 @@ test("D1154: the push: nothing within 2% of the bar, then evenly to full at half
   assert.equal(pushOf(NaN), 0);
 });
 
-test("D1154: the sounds: only the four built ones have hands; every Batch 3 preset is mapped", () => {
+test("D1158: the sounds: only the four built ones have hands; every Batch 3 preset is mapped", () => {
   assert.deepEqual([...HANDS_BUILT].sort(), ["classic", "sid", "switchedOn", "vocal"]);
   for (const id of ["analog", "chip", "sid64", "vocalSynth"]) assert.ok(handsOf(id), id);
   for (const id of ["gameboy", "tomita", "berlinSchool", "super16", "pianoSampled", "krautrock"]) assert.equal(handsOf(id), undefined, id);
@@ -101,7 +101,7 @@ test("D1154: the sounds: only the four built ones have hands; every Batch 3 pres
 
 // ---- the push's level (D508) ----
 
-test("D508/D1154: the push's trims: nothing at rest, linear between the pairs, defined for every design, class and listener", () => {
+test("D508/D1158: the push's trims: nothing at rest, linear between the pairs, defined for every design, class and listener", () => {
   const t = PUSH_TRIM.switchedOn.lead.phone;
   assert.equal(pushTrimDb(0, t), 0);
   assert.equal(pushTrimDb(0.5, t), t.strong[0]);
@@ -116,7 +116,7 @@ test("D508/D1154: the push's trims: nothing at rest, linear between the pairs, d
   assert.equal(CLASSIC_DUTY_TRIM.full.pulse25, 0);
 });
 
-test("D1154: VOCAL SYNTH's vowel morph: its own vowel at rest; toward the strong side e then i, the soft side o then u, formants moving smoothly", () => {
+test("D1158: VOCAL SYNTH's vowel morph: its own vowel at rest; toward the strong side e then i, the soft side o then u, formants moving smoothly", () => {
   const own = vowelAt("soprano", "a", 0, 0);
   assert.deepEqual(own, [800, 0, 80]);
   assert.equal(vowelAt("soprano", "a", 0, 0.5)[0], 350);
@@ -133,7 +133,7 @@ test("D1154: VOCAL SYNTH's vowel morph: its own vowel at rest; toward the strong
 
 // ---- the flag ----
 
-test("D1154: MECH.synth is off by default and kept by the page; nothing answers when off", () => {
+test("D1158: MECH.synth is off by default and kept by the page; nothing answers when off", () => {
   assert.equal(MECH_DEFAULTS.synth, false);
   assert.ok(PAGE_MECH.includes("synth"));
   setPreset("analog");
@@ -150,7 +150,7 @@ test("D1154: MECH.synth is off by default and kept by the page; nothing answers 
   assert.equal(MECH.synth, false);
 });
 
-test("D1154: SynthHand: a flick waits for its note to sound (150 ms), the push and the shake sent as they change, a new note takes them as they stand", () => {
+test("D1158: SynthHand: a flick waits for its note to sound (150 ms), the push and the shake sent as they change, a new note takes them as they stand", () => {
   const got: unknown[] = [];
   const mk = (): { synth: (c: unknown) => void; stop: () => void; bend: () => void } => ({ synth: (c) => got.push(c), stop() {}, bend() {} });
   const h = new SynthHand(0, 0.5, BAR);
@@ -192,7 +192,7 @@ async function note(preset: string, voice: number, play: Record<string, unknown>
 const kinds = (made: FakeNode[]) => made.map((x) => x.kind).sort();
 
 for (const [preset, kind, voices] of [["analog", "switchedOn", [0, 4]], ["chip", "classic", [0, 4]], ["sid64", "sid", [0, 4]], ["vocalSynth", "vocal", [0, 4]]] as const) {
-  test(`D1154: ${preset}: without Play.hands the note is as before (no answer); with it the note answers the flick, the push and the shake`, async () => {
+  test(`D1158: ${preset}: without Play.hands the note is as before (no answer); with it the note answers the flick, the push and the shake`, async () => {
     for (const v of voices) {
       const off = await note(preset, v, {});
       assert.equal(off.sd.synth, undefined, `${preset} ${v}`);
@@ -209,7 +209,7 @@ for (const [preset, kind, voices] of [["analog", "switchedOn", [0, 4]], ["chip",
 
 // ---- the measured loudness (D508) ----
 
-test("D508/D1154: the measured loudness: every gesture within 1.5 LU of today's note on the phone model (and on a computer), the flick and the shake audible", async () => {
+test("D508/D1158: the measured loudness: every gesture within 1.5 LU of today's note on the phone model (and on a computer), the flick and the shake audible", async () => {
   const { readFileSync } = await import("node:fs");
   const F = JSON.parse(readFileSync(new URL("./fixtures/d1154-synth-levels.json", import.meta.url), "utf8")) as Record<string, { phone: number; desk: number; start25k: number; start5k: number; wobCents: number | null; wobToday: number | null }>;
   assert.ok(Object.keys(F).length > 60, "the fixture is the calibration's (tools/touch/gesture/calib-synth.cjs)");
@@ -223,7 +223,7 @@ test("D508/D1154: the measured loudness: every gesture within 1.5 LU of today's 
   for (const k of ["son0-shake", "son4-shake", "chip0-shake", "chip4-shake", "voc0-shake", "voc4-shake", "sid4-shake"]) assert.ok((F[k].wobCents ?? 0) >= (F[k].wobToday ?? 0) + 25, `${k}: ${F[k].wobCents} cents against today's ${F[k].wobToday}`);
 });
 
-test("D1069/D1154: TEST SCENES for each sound built: a scene with the switch (MECH.synth) on the sound's own piece", async () => {
+test("D1069/D1158: TEST SCENES for each sound built: a scene with the switch (MECH.synth) on the sound's own piece", async () => {
   const { TEST_SCENES } = await import("../src/bench/test-scenes.ts");
   const synth = TEST_SCENES.filter((s) => s.mech === "synth");
   assert.deepEqual(synth.map((s) => s.sound).sort(), ["analog", "chip", "sid64", "vocalSynth"]);

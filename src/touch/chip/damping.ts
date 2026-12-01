@@ -64,7 +64,7 @@ export interface Sounding {
   bow?: (cmd: BowCmd) => void;
   /** D1061, D1065: a guitar note's answer to the hands and the amp (Play.guitar): the hard pick, the lean's feedback. */
   guitar?: (cmd: GuitarCmd) => void;
-  /** D1154: a synthesizer's or chip's note's answer to the hands (Play.hands; src/touch/synth-hands.ts): the flick, the push, the shake. */
+  /** D1158: a synthesizer's or chip's note's answer to the hands (Play.hands; src/touch/synth-hands.ts): the flick, the push, the shake. */
   synth?: (cmd: SynthCmd) => void;
 }
 /** D1055: what the bow asks of a bowed note (chip.ts sampledNote). */

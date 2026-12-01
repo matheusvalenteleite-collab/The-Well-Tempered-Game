@@ -90,7 +90,7 @@ export function saveTilt(on: boolean) {
 }
 
 /**
- * D1154-D1157, SYNTH & CHIP HANDS (Batch 3: the synthesizers' and chips' flick, push and shake; MECH.synth): developer-only, OFF for
+ * D1158-D1159, SYNTH & CHIP HANDS (Batch 3: the synthesizers' and chips' flick, push and shake; MECH.synth): developer-only, OFF for
  * every player. Only an unlocked device that switched it on (the developer view's SETTINGS, kept as "on", SYNTH_KEY) has it, from the
  * page's next load. (BERLIN SCHOOL and its lingering knob, D1153 (3), are not built yet: no switch for them.)
  */

@@ -129,7 +129,7 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   }
   // A gentle vibrato on a long note, after a moment (not on a piano). D311: the player's, its depth the thumb's (held sideways).
   const lfos0: AudioScheduledSourceNode[] = [];
-  // D1154 (Play.hands): the classic chip's hands: the vibrato the shake's (tracker 4xy), the pulse's width the push's, a blip the flick's.
+  // D1158 (Play.hands): the classic chip's hands: the vibrato the shake's (tracker 4xy), the pulse's width the push's, a blip the flick's.
   const lfoN = lfos0.length;
   const xvib = (p.hold === "vibrato" || (p.hands && !piano)) && !piano ? self.touchVibrato([o.detune], t, end - t > 0.45 ? 9 : 0, 0.28, 5.4, bag, lfos0) : null;
   if (!xvib && !piano && end - t > 0.45) {

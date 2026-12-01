@@ -1,0 +1,674 @@
+[
+{
+"name": "578-1-organ-now-solo0",
+"slots": [
+[
+"orgPrincipal",
+0.05
+],
+[
+"orgPrincipal",
+-0.02
+],
+[
+"orgPrincipal",
+0.02
+],
+[
+"orgPedal",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 0
+},
+{
+"name": "578-1-organ-now-solo1",
+"slots": [
+[
+"orgPrincipal",
+0.05
+],
+[
+"orgPrincipal",
+-0.02
+],
+[
+"orgPrincipal",
+0.02
+],
+[
+"orgPedal",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 1
+},
+{
+"name": "578-1-organ-now-solo2",
+"slots": [
+[
+"orgPrincipal",
+0.05
+],
+[
+"orgPrincipal",
+-0.02
+],
+[
+"orgPrincipal",
+0.02
+],
+[
+"orgPedal",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 2
+},
+{
+"name": "578-1-organ-now-solo3",
+"slots": [
+[
+"orgPrincipal",
+0.05
+],
+[
+"orgPrincipal",
+-0.02
+],
+[
+"orgPrincipal",
+0.02
+],
+[
+"orgPedal",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 3
+},
+{
+"name": "578-2-plenum-465-solo0",
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 0
+},
+{
+"name": "578-2-plenum-465-solo1",
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 1
+},
+{
+"name": "578-2-plenum-465-solo2",
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 2
+},
+{
+"name": "578-2-plenum-465-solo3",
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 3
+},
+{
+"name": "578-3-plenum-415-solo0",
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 0
+},
+{
+"name": "578-3-plenum-415-solo1",
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 1
+},
+{
+"name": "578-3-plenum-415-solo2",
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 2
+},
+{
+"name": "578-3-plenum-415-solo3",
+"slots": [
+[
+"orgPleno",
+0.05
+],
+[
+"orgPleno",
+-0.02
+],
+[
+"orgPleno",
+0.02
+],
+[
+"orgPedalPleno",
+0
+]
+],
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+415
+],
+"reed": [
+"orgPosaune16",
+0,
+0.5
+],
+"detached": 0.12,
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 3
+},
+{
+"name": "578-4-brass-now-solo0",
+"slots": [
+[
+"bachTrumpet",
+-0.18
+],
+[
+"bachHorn",
+-0.06
+],
+[
+"bachTrombone",
+0.08
+],
+[
+"bachBass",
+0.12
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"vallotti",
+415
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 0
+},
+{
+"name": "578-4-brass-now-solo1",
+"slots": [
+[
+"bachTrumpet",
+-0.18
+],
+[
+"bachHorn",
+-0.06
+],
+[
+"bachTrombone",
+0.08
+],
+[
+"bachBass",
+0.12
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"vallotti",
+415
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 1
+},
+{
+"name": "578-4-brass-now-solo2",
+"slots": [
+[
+"bachTrumpet",
+-0.18
+],
+[
+"bachHorn",
+-0.06
+],
+[
+"bachTrombone",
+0.08
+],
+[
+"bachBass",
+0.12
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"vallotti",
+415
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 2
+},
+{
+"name": "578-4-brass-now-solo3",
+"slots": [
+[
+"bachTrumpet",
+-0.18
+],
+[
+"bachHorn",
+-0.06
+],
+[
+"bachTrombone",
+0.08
+],
+[
+"bachBass",
+0.12
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"vallotti",
+415
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 3
+},
+{
+"name": "578-5-town-465-solo0",
+"slots": [
+[
+"cornetto",
+-0.16,
+0.7
+],
+[
+"bachTrombone",
+-0.05
+],
+[
+"bachTrombone",
+0.06
+],
+[
+"bachBass",
+0.15
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"werckmeister",
+465
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 0
+},
+{
+"name": "578-5-town-465-solo1",
+"slots": [
+[
+"cornetto",
+-0.16,
+0.7
+],
+[
+"bachTrombone",
+-0.05
+],
+[
+"bachTrombone",
+0.06
+],
+[
+"bachBass",
+0.15
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"werckmeister",
+465
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 1
+},
+{
+"name": "578-5-town-465-solo2",
+"slots": [
+[
+"cornetto",
+-0.16,
+0.7
+],
+[
+"bachTrombone",
+-0.05
+],
+[
+"bachTrombone",
+0.06
+],
+[
+"bachBass",
+0.15
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"werckmeister",
+465
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 2
+},
+{
+"name": "578-5-town-465-solo3",
+"slots": [
+[
+"cornetto",
+-0.16,
+0.7
+],
+[
+"bachTrombone",
+-0.05
+],
+[
+"bachTrombone",
+0.06
+],
+[
+"bachBass",
+0.15
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"werckmeister",
+465
+],
+"id": "bwv578",
+"from": 1,
+"to": 22,
+"bpm": 72,
+"solo": 3
+}
+]

@@ -3,7 +3,7 @@
 1 December 2026 (D1152). Step 1 of the gesture plan (the owner's doc "Instruments audit and gesture plan"). The five decisions of §7
 were chosen at the owner's "choose the best" (D1153).
 
-**Status (Step 2, D1154-D1155, 1 Dec 2026): built for SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH**, behind one developer
+**Status (Step 2, D1158-D1159, 1 Dec 2026): built for SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH**, behind one developer
 switch (SETTINGS › SYNTH & CHIP HANDS, `MECH.synth`), OFF for every player, with a TEST SCENE for each and the listening page
 public/dev/batch3-gestures/. **Not built (stopped after the first four, as the brief allowed): GAME BOY, SUPER 16-BIT, BERLIN SCHOOL
 (neither the plain push nor option B, the lingering knob) and TOMITA (the echo push or the phaser's depth).** The reader (flick, push,

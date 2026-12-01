@@ -207,7 +207,7 @@ export interface Play {
    */
   guitar?: GuitarPlay;
   /**
-   * D1154-D1157 (MECH.synth, the developer view only; set by the game's touchNote, synthing.ts): the player's note on a synthesizer or
+   * D1158-D1159 (MECH.synth, the developer view only; set by the game's touchNote, synthing.ts): the player's note on a synthesizer or
    * a chip played by the thumb's hands (synth-hands.ts): the flick the attack's bite, the push the tone knob, the shake the motion
    * (Sounding.synth). Unset: as before (D311).
    */

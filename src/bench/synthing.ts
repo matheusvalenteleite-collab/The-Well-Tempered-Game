@@ -1,5 +1,5 @@
 /**
- * D1154-D1157, THE SYNTHESIZERS' AND CHIPS' HANDS FROM THE THUMBS (MECH.synth, the developer view's SYNTH & CHIP HANDS switch, OFF
+ * D1158-D1159, THE SYNTHESIZERS' AND CHIPS' HANDS FROM THE THUMBS (MECH.synth, the developer view's SYNTH & CHIP HANDS switch, OFF
  * for every player): the glue between a held thumb and the notes it sounds, as guitaring.ts is the guitars' and bowing.ts the bow's.
  * Each held thumb on a Batch 3 sound has a SynthHand: a synth-hands.ts HandsTracker reads its flick (once, in the note's first
  * 40 ms), its push (the average place against where it landed) and its shake (the to-and-fro about it), and the three are sent to the

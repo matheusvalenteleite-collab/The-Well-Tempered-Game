@@ -74,7 +74,7 @@ export function singNote(self: Chip, midi: number, at: number, dur: number, v: V
   }
   // The formants, the singer's size on them; from the consonant's into the vowel's.
   const out = bag.add(ctx.createGain());
-  // D1154 (Play.hands): the formants the push moves from one vowel toward another.
+  // D1158 (Play.hands): the formants the push moves from one vowel toward another.
   const fmts: SingParts["formants"] = [];
   const scale = (sg.type === "bass" || sg.type === "tenor" ? 1 : 1.12) * sg.size;
   for (const [i, [f, db, bw]] of VOWELS[sg.type][sg.vowel].entries()) {
@@ -119,7 +119,7 @@ export function singNote(self: Chip, midi: number, at: number, dur: number, v: V
   const xs = p.hold ? self.touchStage(tail, p, f0, bag) : null;
   if (xs) tail = xs.out;
   tail = self.shelf(tail, Math.max(1200, Math.min(3500, f0 * 4)), t, p.tone ?? 0, p.crisp ?? 0, bag);
-  // D1154: the level kept as the vowel moves (the push's trim).
+  // D1158: the level kept as the vowel moves (the push's trim).
   const hsTrim = p.hands ? bag.add(ctx.createGain()) : null;
   if (hsTrim) tail = tail.connect(hsTrim);
   const g = bag.add(ctx.createGain());
