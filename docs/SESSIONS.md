@@ -9,7 +9,7 @@ another session messages it (the remote tools' send_message); the owner never ne
 |---|---|---|---|
 | Coordinator: talk to Claude here | session_01G74UPCCu5YDn3rtEq7waBx | relaying, the waiting page, deploys, BACKLOG and CLAUDE.md upkeep | D1250-D1259 (agreed with the instrument session, 1 Dec) |
 | Gestures: PSYCH guitar, BERLIN SCHOOL, SUPER 16-BIT | session_01G74UPF5gM4XQYSA2gyHPZP | instrument gestures (docs/design/GESTURES-NEXT.md): PSYCH's guitar (the wah bolder, then to players), the shake as the strongest gesture everywhere, "hold gives echo" elsewhere, BERLIN SCHOOL, SUPER 16-BIT, JAZZ QUARTET's piano | D1199, then a block agreed with the instrument project |
-| Instrument research project setup | session_01G74UPBmXbyXMdrMQLSxrS1 | docs/INSTRUMENT-PROJECT.md: every instrument's sound; researched articulation (the Mass in B minor's, HIGH PRIORITY); the breath as air sound by sound; the click fix checked | D1181-D1189, D1210-D1219, then D1260 on in tens. Reports only to the coordinator (owner, 1 Dec: "i will talk only with you") |
+| Instrument research project setup | session_01G74UPBmXbyXMdrMQLSxrS1 | PAUSED 1 Dec evening (usage limit; resume in a fresh session from docs/INSTRUMENT-PROJECT.md "Where things stand": the breath as air, the click check, the tracker). docs/INSTRUMENT-PROJECT.md: every instrument's sound; researched articulation (the Mass in B minor's, HIGH PRIORITY); the breath as air sound by sound; the click fix checked | D1181-D1189, D1210-D1219, then D1260 on in tens. Reports only to the coordinator (owner, 1 Dec: "i will talk only with you") |
 | Baroque ensemble and singers (Mass) | session_01G74UPCNVY5gymnSysv4Sar | TOP PRIORITY: ORCHESTRA & ORGAN toward HIP, convincing singers set apart from the orchestra, the Mass's articulation (from D1189; handoff in INSTRUMENT-PROJECT.md) | D1270-D1279 |
 | Organ works 2: Clavier-Übung III 684 onward | session_01G74UPCWP4bqrrGonbBreuZ | the organ works from the "ORGAN WORKS: HANDOFF" in BACKLOG; Sonnet | D1203-D1209 |
 | Organ fugues developer game build | session_01G74UPBe8cMThnwEiz2omjh | RETIRED 1 Dec evening (handed off after the six large CU III settings, D1202) | (D1200-D1202 used) |
@@ -32,4 +32,7 @@ presses anything on GitHub (sessions merge their own deploy PRs by the API, D119
 - **Model by kind of work.** Design, sound judgement, research the owner will hear: the strongest model. Routine imports of pieces
   already designed, print reading, refits, merges and deploys: a lighter model (Sonnet) or lower effort. The print-reading session
   is on Sonnet; the organ list's successor will be too.
+- **How many at once (1 Dec, evening):** six sessions on the strongest model used up the owner's whole 5-hour allowance in about
+  40 minutes. So at most one or two sessions on the strongest model at a time (the top priority first), plus cheaper-model
+  sessions for routine work; the others are paused with a handoff and resumed fresh.
 - **Reporting:** every working session reports only to the coordinator, only when something is ready to hear or decide.
