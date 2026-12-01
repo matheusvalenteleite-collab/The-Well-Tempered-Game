@@ -472,7 +472,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
       stopped = true;
       const s = Math.max(when, t + 0.02);
       if (STOP_LAB.smooth && !tail && !st) {
-        // D1179 (a switch, off): the level the envelope has at s, from its own schedule (cancelAndHoldAtTime held the wrong one).
+        // D1180 (a switch, off): the level the envelope has at s, from its own schedule (cancelAndHoldAtTime held the wrong one).
         const pk = peak * (1 + (p.accent ?? 0) * 0.7);
         let lv = p.legato && !pluck ? (sus || peak * 0.7) * Math.min(1, (s - t) / 0.02) : s < t + a ? (pk * (s - t)) / a : sus + (pk - sus) * Math.exp(-(s - t - a) / (pt.amp.d / 3));
         if (s >= relAt) lv = sus * Math.max(0, 1 - (s - relAt) / Math.max(1e-3, end - relAt));

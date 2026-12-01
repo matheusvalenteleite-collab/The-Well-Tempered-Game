@@ -104,7 +104,7 @@ export function seeded(seed: number): () => number {
 }
 
 /**
- * D1179: a synthesized note stopped by the thumb (patchNote's stop) cancelled its envelope with cancelAndHoldAtTime; with some
+ * D1180: a synthesized note stopped by the thumb (patchNote's stop) cancelled its envelope with cancelAndHoldAtTime; with some
  * envelopes Chrome holds the wrong level (TOMITA's flute: from full to almost nothing within 20 ms of the stop, measured), so the
  * old note is cut, not released: a click, with a low thump from the waveform's jump, heard at the next note's attack (the owner:
  * "a kind of low frequency click sound"). `smooth`: the envelope's level at the stop worked out from its own schedule and released

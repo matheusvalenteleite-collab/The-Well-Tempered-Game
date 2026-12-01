@@ -298,7 +298,9 @@ export const MECH_DEFAULTS = {
    * D1164, THE BRASS LIP TRILL (developer-only): on BACH BRASS (its recorded trumpet, horn and trombones) a trill slurred, as a lip
    * trill is (no tongue on each note: Play.slur), at `brassTrillPerSecond`, from the upper note. "now": each note tongued, as before.
    */
-  brassTrill: "now" as "now" | "lip" | "lips" | "lipsGrow",
+  brassTrill: "now" as "now" | "lip" | "lips" | "lipsGrow" | "auto",
+  /** D1179: the speed a growing lip trill reaches (notes a second; the even one keeps `brassTrillPerSecond`): option C on the trills' page. */
+  brassTrillGrowTo: 7.5,
   /**
    * D1172: the trills made as the instruments make them (chip/trill-shape.ts): "keys" the organ's two pipes gated by their keys (no note
    * restarted, both heard where the main note is), "lips" the brass's one tone moved between the notes; "…Grow" begun at `trillGrowFrom`
@@ -596,7 +598,8 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "trillGrowMinS", group: "ORNAMENTS", label: "Trill grows from", help: "D1175: with the organ trill on Auto (the organ fugues' own), a trill this long (s) or longer begins slowly and quickens; a shorter one is even.", kind: "number", min: 0.5, max: 6, step: 0.25, unit: "s" },
   { key: "organTrillPerSecond", group: "ORNAMENTS", label: "Organ trill speed", help: "D1164: the organist's trill, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
   { key: "organTrillEntry", group: "ORNAMENTS", label: "Organ trill entry", help: "D1164: where the organist's trill notes enter the pipe's recording (s past a struck note's): further in, less of the pipe's speech.", kind: "number", min: 0, max: 0.4, step: 0.01, unit: "s" },
-  { key: "brassTrill", group: "ORNAMENTS", label: "Brass trill", help: "D1164 (for the owner's ear): now, each note tongued; lip, slurred as a lip trill.", kind: "choice", options: [["now", "Now"], ["lip", "Lip trill"], ["lips", "One tone, lips (D1172)"], ["lipsGrow", "One tone, lips, growing (D1172)"]] },
+  { key: "brassTrill", group: "ORNAMENTS", label: "Brass trill", help: "D1164 (for the owner's ear): now, each note tongued; lip, slurred as a lip trill.", kind: "choice", options: [["now", "Now"], ["lip", "Lip trill"], ["lips", "One tone, lips (D1172)"], ["lipsGrow", "One tone, lips, growing (D1172)"], ["auto", "One tone: the long growing, the short even (D1179)"]] },
+  { key: "brassTrillGrowTo", group: "ORNAMENTS", label: "Brass trill grows to", help: "D1179: the speed a growing lip trill reaches, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
   { key: "trillGrowFrom", group: "ORNAMENTS", label: "Trill growing from", help: "D1172: a growing trill's first speed, notes a second.", kind: "number", min: 2, max: 10, step: 0.5, unit: "/s" },
   { key: "trillGrowOver", group: "ORNAMENTS", label: "Trill growing over", help: "D1172: how long a growing trill takes to reach its speed (s).", kind: "number", min: 0.2, max: 3, step: 0.1, unit: "s" },
   { key: "trillJitter", group: "ORNAMENTS", label: "Trill unevenness", help: "D1172: each trill note's length moved by up to this share (a hand's unevenness).", kind: "number", min: 0, max: 0.15, step: 0.01 },
