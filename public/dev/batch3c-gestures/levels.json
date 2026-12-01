@@ -1,0 +1,170 @@
+{
+ "son-today": {
+  "before": {
+   "phone": -32.5,
+   "full": -29.2
+  },
+  "gainDb": 0
+ },
+ "sc-son-graded2": {
+  "before": {
+   "phone": -35.1,
+   "full": -28.2
+  },
+  "gainDb": 2.6
+ },
+ "sc-son-graded1": {
+  "before": {
+   "phone": -35.6,
+   "full": -28.3
+  },
+  "gainDb": 3.1
+ },
+ "son-graded2": {
+  "before": {
+   "phone": -33,
+   "full": -29.3
+  },
+  "gainDb": 0.5
+ },
+ "gb-today": {
+  "before": {
+   "phone": -35.8,
+   "full": -31.9
+  },
+  "gainDb": 0
+ },
+ "sc-gb-arp": {
+  "before": {
+   "phone": -32.4,
+   "full": -29.6
+  },
+  "gainDb": -3.4
+ },
+ "sc-gb-arp-alone": {
+  "before": {
+   "phone": -32.1,
+   "full": -29.7
+  },
+  "gainDb": -3.7
+ },
+ "gb-arp": {
+  "before": {
+   "phone": -36.3,
+   "full": -32.5
+  },
+  "gainDb": 0.5
+ },
+ "gb599-today": {
+  "before": {
+   "phone": -28,
+   "full": -22.8
+  },
+  "gainDb": 0
+ },
+ "gb599-arp": {
+  "before": {
+   "phone": -28.2,
+   "full": -22.9
+  },
+  "gainDb": 0.2
+ },
+ "tom11-today": {
+  "before": {
+   "phone": -35.7,
+   "full": -26.9
+  },
+  "gainDb": 0
+ },
+ "sc-tom-throw": {
+  "before": {
+   "phone": -31.2,
+   "full": -20.5
+  },
+  "gainDb": -4.5
+ },
+ "tom11-throw": {
+  "before": {
+   "phone": -34,
+   "full": -25.8
+  },
+  "gainDb": -1.7
+ },
+ "tom-today": {
+  "before": {
+   "phone": -32.7,
+   "full": -24.8
+  },
+  "gainDb": 0
+ },
+ "tom-throw": {
+  "before": {
+   "phone": -33.2,
+   "full": -26.1
+  },
+  "gainDb": 0.5
+ },
+ "sc-tom-distance": {
+  "before": {
+   "phone": -34.9,
+   "full": -22.6
+  },
+  "gainDb": -0.8
+ },
+ "sc-tom-swoop": {
+  "before": {
+   "phone": -30.7,
+   "full": -23.3
+  },
+  "gainDb": -5
+ },
+ "sc-tom-noflick": {
+  "before": {
+   "phone": -31.7,
+   "full": -24.4
+  },
+  "gainDb": -4
+ },
+ "tom11-swoop": {
+  "before": {
+   "phone": -35,
+   "full": -26.4
+  },
+  "gainDb": -0.7
+ },
+ "sc-tom-rotary": {
+  "before": {
+   "phone": -35.9,
+   "full": -23.6
+  },
+  "gainDb": 0.2
+ },
+ "tom11-rotary": {
+  "before": {
+   "phone": -35.5,
+   "full": -26.9
+  },
+  "gainDb": -0.2
+ },
+ "tom11f-today": {
+  "before": {
+   "phone": -37.2,
+   "full": -26.2
+  },
+  "gainDb": 0
+ },
+ "tom11f-air": {
+  "before": {
+   "phone": -36.6,
+   "full": -26.2
+  },
+  "gainDb": -0.6
+ },
+ "tom11-air": {
+  "before": {
+   "phone": -35.7,
+   "full": -26.9
+  },
+  "gainDb": 0
+ }
+}

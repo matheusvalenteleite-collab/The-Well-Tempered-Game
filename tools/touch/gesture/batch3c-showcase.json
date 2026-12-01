@@ -1,0 +1,284 @@
+[
+{
+"name": "sc-son-graded2",
+"preset": "analog",
+"voice": 0,
+"notes": [
+{
+"midi": 64,
+"at": 0.2,
+"dur": 6.2,
+"ramp": {
+"kind": "shake",
+"from": 0,
+"to": 1,
+"t0": 0.4,
+"t1": 5.6
+}
+}
+],
+"beat": 0.5
+},
+{
+"name": "sc-son-graded1",
+"preset": "analog",
+"voice": 0,
+"notes": [
+{
+"midi": 64,
+"at": 0.2,
+"dur": 6.2,
+"ramp": {
+"kind": "shake",
+"from": 0,
+"to": 1,
+"t0": 0.4,
+"t1": 5.6
+}
+}
+],
+"beat": 0.5,
+"lab": {
+"son": {
+"shake": "graded"
+}
+}
+},
+{
+"name": "sc-gb-arp",
+"preset": "gameboy",
+"voice": 0,
+"notes": [
+{
+"midi": 72,
+"at": 0.2,
+"dur": 6.2,
+"chord": [
+60,
+64,
+67,
+76
+],
+"ramp": {
+"kind": "shake",
+"from": 0,
+"to": 1,
+"t0": 0.4,
+"t1": 5.6
+}
+}
+],
+"beat": 0.5
+},
+{
+"name": "sc-gb-arp-alone",
+"preset": "gameboy",
+"voice": 0,
+"notes": [
+{
+"midi": 72,
+"at": 0.2,
+"dur": 6.2,
+"ramp": {
+"kind": "shake",
+"from": 0,
+"to": 1,
+"t0": 0.4,
+"t1": 5.6
+}
+}
+],
+"beat": 0.5
+},
+{
+"name": "sc-tom-rotary",
+"preset": "tomita",
+"voice": 0,
+"notes": [
+{
+"midi": 69,
+"at": 0.2,
+"dur": 6.2,
+"ramp": {
+"kind": "shake",
+"from": 0,
+"to": 1,
+"t0": 0.4,
+"t1": 5.6
+}
+}
+],
+"beat": 0.6
+},
+{
+"name": "sc-tom-throw",
+"preset": "tomita",
+"voice": 0,
+"notes": [
+{
+"midi": 69,
+"at": 0.2,
+"dur": 1.6,
+"cmds": [
+[
+0.15,
+{
+"kind": "push",
+"v": 1
+}
+]
+]
+},
+{
+"midi": 72,
+"at": 2.0,
+"dur": 1.2,
+"cmds": [
+[
+0.15,
+{
+"kind": "push",
+"v": 1
+}
+]
+]
+}
+],
+"beat": 0.6,
+"tail": 4.5
+},
+{
+"name": "sc-tom-distance",
+"preset": "tomita",
+"voice": 0,
+"notes": [
+{
+"midi": 69,
+"at": 0.2,
+"dur": 3.0,
+"ramp": {
+"kind": "push",
+"from": 0,
+"to": -1,
+"t0": 0.2,
+"t1": 2.4
+}
+}
+],
+"beat": 0.6,
+"tail": 3
+},
+{
+"name": "sc-tom-swoop",
+"preset": "tomita",
+"voice": 0,
+"notes": [
+{
+"midi": 69,
+"at": 0.2,
+"dur": 0.8,
+"cmds": [
+[
+0.03,
+{
+"kind": "flick",
+"dir": 1
+}
+]
+]
+},
+{
+"midi": 72,
+"at": 1.1,
+"dur": 0.8,
+"cmds": [
+[
+0.03,
+{
+"kind": "flick",
+"dir": 1
+}
+]
+]
+},
+{
+"midi": 76,
+"at": 2.0,
+"dur": 0.8,
+"cmds": [
+[
+0.03,
+{
+"kind": "flick",
+"dir": 1
+}
+]
+]
+},
+{
+"midi": 74,
+"at": 2.9000000000000004,
+"dur": 0.8,
+"cmds": [
+[
+0.03,
+{
+"kind": "flick",
+"dir": 1
+}
+]
+]
+},
+{
+"midi": 72,
+"at": 3.8000000000000003,
+"dur": 0.8,
+"cmds": [
+[
+0.03,
+{
+"kind": "flick",
+"dir": 1
+}
+]
+]
+}
+],
+"beat": 0.6,
+"tail": 2
+},
+{
+"name": "sc-tom-noflick",
+"preset": "tomita",
+"voice": 0,
+"notes": [
+{
+"midi": 69,
+"at": 0.2,
+"dur": 0.8
+},
+{
+"midi": 72,
+"at": 1.1,
+"dur": 0.8
+},
+{
+"midi": 76,
+"at": 2.0,
+"dur": 0.8
+},
+{
+"midi": 74,
+"at": 2.9000000000000004,
+"dur": 0.8
+},
+{
+"midi": 72,
+"at": 3.8000000000000003,
+"dur": 0.8
+}
+],
+"beat": 0.6,
+"tail": 2
+}
+]

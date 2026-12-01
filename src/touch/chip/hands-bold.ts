@@ -37,6 +37,8 @@ export interface HandsChain {
   gate: GainNode | null;
   ring: { g: GainNode; depth: GainNode } | null;
   crush: { shaper: WaveShaperNode; wet: GainNode; dry: GainNode; bits: number } | null;
+  /** D1171 TOMITA: the distance's lowpass (open at rest; the rotary's tone wobble moves it too). */
+  dist: BiquadFilterNode | null;
   out: AudioNode;
 }
 
@@ -66,7 +68,7 @@ const crushCurve = (bits: number) => {
 export function handsChain(self: Chip, kind: string, src: AudioNode, o: { pt: Patch; f0: number; t: number; base: number; peak: number; bag: Bag; lfos: AudioScheduledSourceNode[] }): HandsChain {
   const ctx = self.ctx;
   const { bag } = o;
-  const ch: HandsChain = { vcf: null, vcfMode: null, vcfRest: o.base, base: o.base, phaser: null, gate: null, ring: null, crush: null, out: src };
+  const ch: HandsChain = { vcf: null, vcfMode: null, vcfRest: o.base, base: o.base, phaser: null, gate: null, ring: null, crush: null, dist: null, out: src };
   if (kind === "switchedOn") {
     const L = SYNTH_LAB.son;
     if (L.push === "ladder" || L.push === "morph") {
@@ -112,7 +114,7 @@ export function handsChain(self: Chip, kind: string, src: AudioNode, o: { pt: Pa
       ch.phaser = { stages, wet, sweep };
       src = out;
     }
-    if (L.shake === "graded") {
+    if (L.shake === "graded" || L.shake === "graded2") {
       const gt = bag.add(ctx.createGain());
       src = src.connect(gt);
       ch.gate = gt;
@@ -151,6 +153,16 @@ export function handsChain(self: Chip, kind: string, src: AudioNode, o: { pt: Pa
     src = gt;
     ch.crush = { shaper, wet, dry, bits: LAB.gb.bits[0] };
     ch.gate = gt;
+  } else if (kind === "tomita") {
+    // D1171: the distance's lowpass (open at rest) and a gate for the rotary's level.
+    const lp = bag.add(ctx.createBiquadFilter());
+    lp.type = "lowpass";
+    lp.frequency.value = 18000;
+    lp.Q.value = 0.7;
+    const gt = bag.add(ctx.createGain());
+    src = src.connect(lp).connect(gt);
+    ch.dist = lp;
+    ch.gate = gt;
   }
   ch.out = src;
   return ch;
@@ -181,6 +193,8 @@ export interface BoldParts {
   /** The note after its envelope, and where it goes (the echo's tap and its way out). */
   dyn: GainNode;
   outTo: AudioNode;
+  /** D1171: the note's bus (where the TOMITA throw's stereo echoes go). */
+  bus: AudioNode;
   lfos: AudioScheduledSourceNode[];
   bag: Bag;
   live: () => boolean;
@@ -225,6 +239,8 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
     snh.gain.value = 0;
     s.connect(snh);
     for (const c of cutoffCents) snh.connect(c);
+    // D1171: the patch's own filter jumps with it (the ladder rests above it, so alone its jumps were hidden: the owner's "too shy")
+    if (ch?.vcf) for (const f of filters) snh.connect(f.detune);
     return snh;
   };
   // The gate's pattern (on/off on the sixteenths, or a stutter's re-strikes), scheduled once from its first use.
@@ -294,6 +310,135 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
   // the bloom's unison oscillator, made once
   let unison = false;
 
+  // ---- D1171, round three ----
+  /** A source running past the note (an echo's tail), stopped at `until`. */
+  const keepUntil = (until: number) => {
+    const k = a.bag.src(ctx.createConstantSource());
+    k.start(ctx.currentTime);
+    halt(k, until);
+  };
+  // SWITCHED-ON graded2: the resonance the sample-and-hold adds to the ladder.
+  let resAdd: ConstantSourceNode | null = null;
+  // GAME BOY arp: the re-strike patterns into the gate (by name), the arpeggiator's and the blur's pitch schedules.
+  const strikes = new Map<string, GainNode>();
+  const strikeOn = (name: string, step: number, tau: number) => {
+    let g = strikes.get(name);
+    if (g || !ch?.gate) return g ?? null;
+    const s = offset(self, a.bag, a.t, a.lfos);
+    if (!s) return null;
+    const now = ctx.currentTime;
+    const k0 = Math.ceil((now - a.t) / step - 1e-6);
+    for (let k = k0; k < k0 + 600; k++) {
+      const x = a.t + k * step;
+      if (x > Math.min(a.end, now + 30)) break;
+      s.offset.setValueAtTime(1, x);
+      s.offset.setTargetAtTime(0, x + 0.003, tau);
+    }
+    g = a.bag.add(ctx.createGain());
+    g.gain.value = 0;
+    s.connect(g).connect(ch.gate.gain);
+    strikes.set(name, g);
+    return g;
+  };
+  /** The mean power of a re-strike pattern (base b, depth d, decay tau, every `step` s), for its loudness kept. */
+  const strikePow = (b: number, d: number, tau: number, step: number) => b * b + ((2 * b * d * tau) / step) * (1 - Math.exp(-step / tau)) + ((d * d * tau) / (2 * step)) * (1 - Math.exp((-2 * step) / tau));
+  const tonesAt = (x: number) => [a.midi, ...chordAt(x)].sort((m1, m2) => m1 - m2);
+  const pitchSched = new Map<string, GainNode>();
+  const pitchOn = (name: string, step: number) => {
+    let g = pitchSched.get(name);
+    if (g) return g;
+    const s = offset(self, a.bag, a.t, a.lfos);
+    if (!s) return null;
+    const now = ctx.currentTime;
+    const k0 = Math.ceil((now - a.t) / step - 1e-6);
+    for (let k = k0; k < k0 + 900; k++) {
+      const x = a.t + k * step;
+      if (x > Math.min(a.end, now + 30)) break;
+      const tt = tonesAt(x);
+      s.offset.setValueAtTime((tt[k % tt.length] - a.midi) * 100, x);
+    }
+    g = a.bag.add(ctx.createGain());
+    g.gain.value = 0;
+    s.connect(g);
+    for (const d of a.detunes) g.connect(d);
+    pitchSched.set(name, g);
+    return g;
+  };
+  // TOMITA: the throw (built once), what the push and the shake each ask of it, the rotor.
+  let thr: { inG: GainNode; wet: GainNode; fbs: GainNode[] } | null = null;
+  const throwOn = () => {
+    if (thr) return thr;
+    const T = LAB.throw;
+    const inG = a.bag.add(ctx.createGain());
+    const wet = a.bag.add(ctx.createGain());
+    wet.gain.value = 0;
+    const mk = (time: number, pan: number) => {
+      const d = a.bag.add(ctx.createDelay(3));
+      d.delayTime.value = Math.min(2.5, beat * time);
+      const hp = a.bag.add(ctx.createBiquadFilter());
+      hp.type = "highpass";
+      hp.frequency.value = T.hp;
+      const lp = a.bag.add(ctx.createBiquadFilter());
+      lp.type = "lowpass";
+      lp.frequency.value = T.lp;
+      const fb = a.bag.add(ctx.createGain());
+      fb.gain.value = 0;
+      d.connect(hp).connect(lp);
+      const pn = ctx.createStereoPanner ? a.bag.add(ctx.createStereoPanner()) : null;
+      if (pn) (pn.pan.value = pan), lp.connect(pn).connect(wet);
+      else lp.connect(wet);
+      lp.connect(fb);
+      return { d, fb };
+    };
+    const L = mk(T.left, -0.85);
+    const R = mk(T.right, 0.85);
+    // ping-pong: left feeds right, right feeds left
+    L.fb.connect(R.d);
+    R.fb.connect(L.d);
+    a.dyn.connect(inG).connect(L.d);
+    wet.connect(a.bus);
+    // the tape's wow
+    const wow = a.bag.src(ctx.createOscillator());
+    wow.frequency.value = T.wowHz;
+    const wg = a.bag.add(ctx.createGain());
+    wg.gain.value = T.wowS;
+    wow.connect(wg);
+    wg.connect(L.d.delayTime);
+    wg.connect(R.d.delayTime);
+    wow.start(ctx.currentTime);
+    const until = Math.max(ctx.currentTime, a.end) + T.keepS;
+    halt(wow, until);
+    keepUntil(until);
+    thr = { inG, wet, fbs: [L.fb, R.fb] };
+    return thr;
+  };
+  let throwPush = 0;
+  let throwShake = 0;
+  const setThrow = (now: number) => {
+    const x = Math.max(throwPush, throwShake);
+    if (x <= 0 && !thr) return;
+    const t = throwOn();
+    retarget(t.wet.gain, LAB.throw.wet * x, now, 0.08);
+    for (const f of t.fbs) retarget(f.gain, x > 0 ? 0.3 + (LAB.throw.feedback - 0.3) * x : 0, now, 0.08);
+  };
+  let fxNow = a.pt.send ?? 0;
+  let rotor: { osc: OscillatorNode; amp: GainNode; wob: GainNode } | null = null;
+  const rotorOn = () => {
+    if (rotor || !ch?.gate) return rotor;
+    const osc = a.bag.src(ctx.createOscillator());
+    osc.frequency.value = LAB.rotary.slowHz;
+    osc.start(ctx.currentTime);
+    a.lfos.push(osc);
+    const amp = a.bag.add(ctx.createGain());
+    amp.gain.value = 0;
+    osc.connect(amp).connect(ch.gate.gain);
+    const wob = a.bag.add(ctx.createGain());
+    wob.gain.value = 0;
+    if (ch.dist) osc.connect(wob).connect(ch.dist.detune);
+    rotor = { osc, amp, wob };
+    return rotor;
+  };
+
   return (cmd: SynthCmd) => {
     if (!a.live()) return;
     const now = ctx.currentTime;
@@ -307,6 +452,30 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
         pitch.offset.setValueAtTime(pitch.offset.value, now);
         pitch.offset.linearRampToValueAtTime(fromCents, now + 0.012);
         pitch.offset.setTargetAtTime(0, now + 0.012, LAB.scoop.tau);
+      } else if (fk === "swoop" && pitch) {
+        // D1171: up from an octave below (or the previous written note), past the pitch, settling; a resonant band sweeping up
+        // through the harmonics; a burst of the space echo.
+        const S = LAB.swoop;
+        const from = prev && a.t - prev.at < 4 && prev.midi !== a.midi && Math.abs(prev.midi - a.midi) <= 12 ? fromCents : S.fromCents;
+        pitch.offset.cancelScheduledValues(now);
+        pitch.offset.setValueAtTime(from, now);
+        pitch.offset.linearRampToValueAtTime(S.overCents, now + S.upS);
+        pitch.offset.setTargetAtTime(0, now + S.upS, S.settleTau);
+        const z = a.bag.add(ctx.createBiquadFilter());
+        z.type = "bandpass";
+        z.Q.value = S.sweepQ;
+        z.frequency.setValueAtTime(Math.min(9000, a.f0 * S.sweepFrom), now);
+        z.frequency.exponentialRampToValueAtTime(Math.min(10000, a.f0 * S.sweepTo), now + S.upS * 1.6);
+        const zg = a.bag.add(ctx.createGain());
+        zg.gain.setValueAtTime(0, now);
+        zg.gain.linearRampToValueAtTime(S.sweep, now + S.upS * 0.5);
+        zg.gain.setTargetAtTime(0, now + S.upS * 1.2, 0.08);
+        a.mix.connect(z).connect(zg).connect(a.trim);
+        if (a.fx) {
+          a.fx.gain.cancelScheduledValues(now);
+          a.fx.gain.setValueAtTime(Math.max(fxNow, (a.pt.send ?? 0.1) * S.burst), now);
+          a.fx.gain.setTargetAtTime(fxNow, now + S.burstS, 0.15);
+        }
       } else if (fk === "bloom" && motion) {
         const B = LAB.bloom;
         motion.offset.cancelScheduledValues(now);
@@ -415,10 +584,23 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
         }
         if (v <= 0.33) trimPush = db(boldTrimDb("crush", Math.min(0, v), self.phone, a.pt.hp !== undefined));
         setTrim(now);
+      } else if (tom && tom.push === "throw") {
+        // D1171: strong side the tape echo thrown across the field; soft side the note into the distance.
+        const T = LAB.throw;
+        throwPush = Math.max(0, v);
+        setThrow(now);
+        const far = Math.max(0, -v);
+        if (ch?.dist) ch.dist.frequency.setTargetAtTime(18000 * (T.distLp / 18000) ** far, now, 0.12);
+        const s0 = a.pt.send ?? 0.1;
+        fxNow = s0 * (1 + (T.distSend - 1) * far);
+        if (a.fx) a.fx.gain.setTargetAtTime(fxNow, now, 0.12);
+        trimPush = db(boldTrimDb("throw", v, self.phone, a.pt.hp !== undefined));
+        setTrim(now);
       } else if (tom) {
         if (a.fx) {
           const s0 = a.pt.send ?? 0;
-          a.fx.gain.setTargetAtTime(s0 * (v >= 0 ? 1 + (LAB.tom.sendMax - 1) * v : 1 + v), now, 0.1);
+          fxNow = s0 * (v >= 0 ? 1 + (LAB.tom.sendMax - 1) * v : 1 + v);
+          a.fx.gain.setTargetAtTime(fxNow, now, 0.1);
         }
         trimPush = db(LAB.tom.dryDb * Math.max(0, v));
         setTrim(now);
@@ -427,6 +609,27 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
     }
     // The shake.
     const e = clamp(cmd.e, 0, 1);
+    if (son && son.shake === "graded2") {
+      // D1171: vibrato, then the sample-and-hold with the ladder's resonance raised, then a full gate over it; reached sooner.
+      const G = LAB.graded2;
+      if (a.vib && a.vibLfo) {
+        retarget(a.vib.gain, a.vibBase + (G.vibCents - a.vibBase) * Math.min(1, e / G.snh), now, 0.06);
+        if (e > 0) a.vibLfo.frequency.setTargetAtTime(5.8, now, 0.05);
+      }
+      const sE = clamp((e - G.snh) / (G.gate - G.snh), 0, 1);
+      if (sE > 0) snhOn();
+      // (by the square root: the jumps heard as soon as the stage is reached)
+      if (snh) retarget(snh.gain, G.snhCents * Math.sqrt(sE), now, 0.04);
+      if (sE > 0 && !resAdd && ch?.vcf && ch.vcfMode === 0) {
+        resAdd = offset(self, a.bag, a.t, a.lfos);
+        resAdd?.connect(vcfParam(ch.vcf, "res"));
+      }
+      if (resAdd) resAdd.offset.setTargetAtTime(G.snhRes * sE, now, 0.05);
+      const gE = clamp((e - G.gate) / (1 - G.gate), 0, 1);
+      if (gE > 0) patternOn(false);
+      gateDepth(G.gateDepth * gE, LAB.shake.gateDuty, now);
+      return;
+    }
     if (son) {
       if (son.shake === "wheel") return legacy?.(cmd);
       const S = LAB.shake;
@@ -450,6 +653,32 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
         retarget(ch.ring.g.gain, (1 - r) * c, now, 0.04);
         retarget(ch.ring.depth.gain, r * c, now, 0.04);
       }
+      return;
+    }
+    if (gb && gb.shake === "arp") {
+      // D1171: no tremolo: a stutter on the eighths, then the sixteenths, then the arpeggiator on the sixteenths (re-struck), then
+      // the chip's chord blur; only the band's sounding pitches (none near: the stutter goes on).
+      const A = LAB.arp;
+      const step8 = beat / 2, step16 = beat / 4;
+      const has = chordAt(now).length > 0;
+      const stage = e < A.eighths ? 0 : e < A.sixteenths ? 1 : e < A.arpeggio || !has ? 2 : e < A.blur ? 3 : 4;
+      const want: Record<string, number> = { s8: stage === 1 ? 1 : 0, s16: stage === 2 ? 1 : 0, a16: stage === 3 ? 1 : 0 };
+      const taus: Record<string, number> = { s8: step8 * A.decay, s16: step16 * A.decay, a16: step16 * 0.9 };
+      const steps: Record<string, number> = { s8: step8, s16: step16, a16: step16 };
+      let pow = 1;
+      const d = 1 - A.floor;
+      for (const k of ["s8", "s16", "a16"]) {
+        const g = want[k] ? strikeOn(k, steps[k], taus[k]) : strikes.get(k);
+        if (!g) continue;
+        if (want[k]) pow = strikePow(A.floor, d, taus[k], steps[k]);
+      }
+      const on = stage >= 1 && stage <= 3;
+      const c = on ? Math.min(db(6), 1 / Math.sqrt(pow)) : 1;
+      if (ch?.gate) retarget(ch.gate.gain, on ? A.floor * c : 1, now, 0.02);
+      for (const [k, g] of strikes) retarget(g.gain, want[k] ? d * c : 0, now, 0.02);
+      // the pitch: the arpeggiator on the sixteenths, the blur every 1/30 s
+      if (stage >= 3) pitchOn(stage === 3 ? "a16" : "blur", stage === 3 ? step16 : LAB.gb.arpStep);
+      for (const [k, g] of pitchSched) retarget(g.gain, (k === "a16" && stage === 3) || (k === "blur" && stage === 4) ? 1 : 0, now, 0.005);
       return;
     }
     if (gb) {
@@ -496,6 +725,33 @@ export function handsBold(self: Chip, a: BoldParts, legacy: ((cmd: SynthCmd) => 
       trimShake = 1;
       return;
     }
+    if (tom && tom.shake === "rotary") {
+      // D1171: a theremin's wide vibrato; then a rotating speaker (pitch, level and tone turning together); then the rotor fast and
+      // the tape echo whirling it away.
+      const R = LAB.rotary;
+      const r = clamp((e - 0.4) / 0.35, 0, 1);
+      const w = clamp((e - 0.75) / 0.25, 0, 1);
+      const hzR = R.slowHz + (R.fastHz - R.slowHz) * w;
+      if (a.vib && a.vibLfo) {
+        const cents = e < 0.4 ? a.vibBase + (R.vibCents - a.vibBase) * (e / 0.4) : R.vibCents * (1 - r) + R.dopplerCents * r;
+        retarget(a.vib.gain, cents, now, 0.06);
+        a.vibLfo.frequency.setTargetAtTime(r > 0 ? R.vibHz * (1 - r) + hzR * r : R.vibHz, now, 0.08);
+      }
+      if (r > 0) rotorOn();
+      if (rotor && ch?.gate) {
+        rotor.osc.frequency.setTargetAtTime(hzR, now, 0.15);
+        const t = (R.trem * r) / 2;
+        const c = 1 / Math.sqrt((1 - t) ** 2 + (t * t) / 2);
+        retarget(ch.gate.gain, (1 - t) * c, now, 0.05);
+        retarget(rotor.amp.gain, t * c, now, 0.05);
+        retarget(rotor.wob.gain, R.wob * r, now, 0.05);
+        // the horn's tone: the lowpass brought down to where its turning is heard
+        if (ch.dist) ch.dist.frequency.setTargetAtTime(Math.min(18000, 18000 * (Math.max(2500, a.f0 * 4) / 18000) ** r), now, 0.1);
+      }
+      throwShake = R.whirl * w;
+      setThrow(now);
+      return;
+    }
     if (tom && a.vib && a.vibLfo) retarget(a.vib.gain, a.vibBase + (LAB.tom.vibCents - a.vibBase) * e, now, 0.06);
     void pushV;
   };
@@ -514,6 +770,7 @@ export const BOLD_TRIM: Record<string, Record<"phone" | "full", { strong: readon
   morph: { phone: { strong: [3, -1.7], soft: [-5, -2.8] }, full: { strong: [5.4, 3], soft: [-2.6, -3.2] } },
   phaser: { phone: { strong: [-1.8, -2.9], soft: [0, -0.5] }, full: { strong: [-0.6, -3.1], soft: [-2.4, -3.9] } },
   crush: { phone: { strong: [0, 0], soft: [0, -0.8] }, full: { strong: [0, 0], soft: [0, -0.6] } },
+  throw: { phone: { strong: [0, 0], soft: [0, 0] }, full: { strong: [0, 0], soft: [0, 0] } },
 };
 export function boldTrimDb(push: string, v: number, phone: boolean, _bass: boolean): number {
   const t = BOLD_TRIM[push]?.[phone ? "phone" : "full"];

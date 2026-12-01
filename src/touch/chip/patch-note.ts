@@ -12,6 +12,7 @@ import type { TremulantParts } from "./timbre.ts";
 import type { Chip } from "../chip.ts";
 import { handsPatch, type PatchParts } from "./hands.ts";
 import { handsBold, handsChain } from "./hands-bold.ts";
+import { BREATH_LAB } from "../synth-lab.ts";
 import { SID } from "../synth-hands.ts";
 
 /**
@@ -168,7 +169,19 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     bp.Q.value = 2;
     const bg = bag.add(ctx.createGain());
     bg.gain.value = pt.breath * 2;
-    breath.connect(bp).connect(bg).connect(mix);
+    if (BREATH_LAB.air) {
+      // D1171 (a listening-page switch, off): the breath as air above the note, not a rush at twice its pitch (the owner: "a weird
+      // low hiss"); each note's noise from its own place in the one-second loop.
+      bp.frequency.value = Math.min(9000, Math.max(3000, f0 * 2));
+      bp.Q.value = 0.8;
+      const hp = bag.add(ctx.createBiquadFilter());
+      hp.type = "highpass";
+      hp.frequency.value = Math.max(1200, f0 * 1.2);
+      hp.Q.value = 0.7;
+      // (the air nearer the phone's band is heard more: 4.4 dB less of it keeps the instrument's loudness, measured)
+      bg.gain.value = pt.breath * 2 * 0.6;
+      breath.connect(hp).connect(bp).connect(bg).connect(mix);
+    } else breath.connect(bp).connect(bg).connect(mix);
   }
   let src: AudioNode = mix;
   if (pt.bits) {
@@ -281,7 +294,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   // D1170: round two's nodes (SWITCHED-ON's ladder, multimode filter or phaser, its gate or ring; GAME BOY's crusher and gate).
   const hLfos: AudioScheduledSourceNode[] = [];
   const bold = hk === "switchedOn" || hk === "gameboy" || hk === "tomita";
-  const hch = hk === "switchedOn" || hk === "gameboy" ? handsChain(self, hk, src, { pt, f0, t, base: pt.filter ? Math.min(16000, (pt.filter.hz ? pt.filter.freq : f0 * pt.filter.freq) * bright) : Math.min(16000, f0 * 6), peak, bag, lfos: hLfos }) : null;
+  const hch = hk === "switchedOn" || hk === "gameboy" || hk === "tomita" ? handsChain(self, hk, src, { pt, f0, t, base: pt.filter ? Math.min(16000, (pt.filter.hz ? pt.filter.freq : f0 * pt.filter.freq) * bright) : Math.min(16000, f0 * 6), peak, bag, lfos: hLfos }) : null;
   if (hch) src = hch.out;
   // D311: the player's touch: a lowpass (the echo manual, the lute stop, a closed singer), the wah's peak, a swell.
   const xs = p.hold ? self.touchStage(src, p, f0, bag) : null;
@@ -427,7 +440,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   const last = tail ? (damp ? end + 0.5 : t + 6) : end + 0.05;
   for (const l of lfos) halt(l, last + 0.1);
   for (const o of tuned) (o.start(t), halt(o, last));
-  if (breath) (breath.start(t), halt(breath, last));
+  if (breath) (breath.start(t, BREATH_LAB.air ? ((midi * 0.137 + t * 0.71) % 1) * 0.9 : 0), halt(breath, last));
   let stopped = false;
   const shape0 = p.hold ? self.touchShape({ ...xs, vib: xvib && !hk ? { depth: xvib, base: pt.vib?.depth ?? 0 } : undefined, trem: xtrem, ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}) }, () => !stopped) : undefined;
   // D1015: the duty step (the wave swapped as the console's duty register is written; the patch's own vibrato as it was).
@@ -449,7 +462,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     ? handsPatch(self, { p, pt, t, f0, peak, fl, f2: f2n, mix, sidF, trim: hsTrim!, vib: xvib, vibLfo: xvib ? ((lfos[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: pt.vib?.depth ?? 0, pwm: pwmShakes, dyn, lfos, bag, live: () => !stopped })
     : null;
   const synth = hk && bold
-    ? handsBold(self, { p, pt, t, end, midi, f0, peak, fl, f2: f2n, mix, trim: hsTrim!, vib: xvib, vibLfo: xvib ? ((lfos[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: pt.vib?.depth ?? 0, detunes: tuned.map((o) => o.detune), oscs: oscs.map((o, i) => ({ o, wave: pt.osc[i]?.wave ?? "" })), chain: hch, fx: fxG, dyn, outTo: pan ?? self.busOf(p, pt), lfos, bag, live: () => !stopped }, legacy)
+    ? handsBold(self, { p, pt, t, end, midi, f0, peak, fl, f2: f2n, mix, trim: hsTrim!, vib: xvib, vibLfo: xvib ? ((lfos[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: pt.vib?.depth ?? 0, detunes: tuned.map((o) => o.detune), oscs: oscs.map((o, i) => ({ o, wave: pt.osc[i]?.wave ?? "" })), chain: hch, fx: fxG, dyn, outTo: pan ?? self.busOf(p, pt), bus: self.busOf(p, pt), lfos, bag, live: () => !stopped }, legacy)
     : (legacy ?? undefined);
   return {
     shape,

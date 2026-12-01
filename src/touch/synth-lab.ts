@@ -28,16 +28,33 @@
  *          toward the soft side dry) · shake: "wheel" (the whistle's vibrato deeper, to 45 cents)
  * BIG ("the owner: put examples of big timbre changes"): `big` widens SWITCHED-ON's push (the ladder's resonance into
  * self-oscillation, drive ×3) and the shake's top stage.
+ *
+ * D1171, ROUND THREE (the owner, 1 Dec 2026, on round two's page: "A Moog ladder. Scoop. Graded but i still found it too shy";
+ * GAME BOY "Echo", "Duty and crush", "No tremolo, but directly stutter from the beginning, but a cooler stutter that reaches
+ * arpeggiator-likeness?", the chorale's arpeggio "super cool … this seems like what shaking ought always do on gameboy"; TOMITA's
+ * echo, scoop and vibrato "too shy", "not well designed"; "be more creative"). The picks are the defaults; new candidates:
+ *   SWITCHED-ON shake "graded2": vibrato to 50 cents (from 0), then sample-and-hold of the ladder two octaves either way with its
+ *          resonance raised (the computer bleeps), then a full gate on the sixteenths over it; the stages reached sooner (0.3, 0.6).
+ *   GAME BOY shake "arp": no tremolo; a stutter on the eighths, then the sixteenths, then an arpeggiator on the sixteenths up
+ *          through the notes the band is sounding (each step re-struck), then the chip's chord blur (a step every 1/30 s); in every
+ *          piece, fugues too (the owner's question; only written, sounding pitches; none near: the stutter goes on).
+ *   TOMITA push "throw": toward the strong side a tape echo thrown across the stereo field (ping-pong on the dotted eighth and
+ *          the quarter, feedback to 0.72, the tape's wow, each repeat darker and thinner, ringing on past the note); toward the
+ *          soft side the note goes into the distance (its highs closing to 900 Hz, the space's reverb and echo up to eight times).
+ *          flick "swoop": the note swoops up from an octave below (or from the previous written note), overshoots by 60 cents and
+ *          settles, a resonant band sweeping up through its harmonics, and a burst of the space echo.
+ *          shake "rotary": gentle a theremin's wide vibrato (to 70 cents); harder a rotating speaker (its pitch, level and tone
+ *          turning together at 6.5 Hz); hardest the rotor at 9 Hz with the tape echo whirling it into space.
  */
 export interface SynthLab {
-  son: { flick: "spit" | "scoop" | "bloom" | "twoWay"; push: "biquad" | "ladder" | "morph" | "phaser"; shake: "wheel" | "graded" | "ring"; big: boolean };
-  gb: { flick: "sweep" | "echo" | "blip"; push: "dutyCrush"; shake: "auto" | "same" | "chord" };
-  tom: { flick: "scoop" | "none"; push: "echo"; shake: "wheel" };
+  son: { flick: "spit" | "scoop" | "bloom" | "twoWay"; push: "biquad" | "ladder" | "morph" | "phaser"; shake: "wheel" | "graded" | "graded2" | "ring"; big: boolean };
+  gb: { flick: "sweep" | "echo" | "blip"; push: "dutyCrush"; shake: "auto" | "same" | "chord" | "arp" };
+  tom: { flick: "scoop" | "swoop" | "none"; push: "echo" | "throw"; shake: "wheel" | "rotary" };
 }
 export const LAB_DEFAULTS: SynthLab = {
-  son: { flick: "twoWay", push: "ladder", shake: "graded", big: false },
-  gb: { flick: "echo", push: "dutyCrush", shake: "auto" },
-  tom: { flick: "scoop", push: "echo", shake: "wheel" },
+  son: { flick: "scoop", push: "ladder", shake: "graded2", big: false },
+  gb: { flick: "echo", push: "dutyCrush", shake: "arp" },
+  tom: { flick: "swoop", push: "throw", shake: "rotary" },
 };
 /** The candidates in use (the listening page's renders set it; the game uses the defaults). */
 export const SYNTH_LAB: SynthLab = structuredClone(LAB_DEFAULTS);
@@ -65,7 +82,20 @@ export const LAB = {
   gb: { sweepCents: 1200, sweepS: 0.06, echoes: 3, echoGain: 0.45, bits: [4, 2] as const, tremHz: 9, arpStep: 1 / 30, stutterDecay: 0.05 },
   /** TOMITA: the echo's send at full push (× the patch's), the dry trim at full, the vibrato. */
   tom: { sendMax: 6, dryDb: -0.5, vibCents: 45 },
+  /** D1171 SWITCHED-ON graded2: the stages' thresholds, the vibrato, the sample-and-hold's reach (cents) and the resonance it adds, the gate. */
+  graded2: { snh: 0.3, gate: 0.6, vibCents: 50, snhCents: 2400, snhRes: 2.2, gateDepth: 1, gateDuty: 0.5 },
+  /** D1171 GAME BOY arp: the stages' thresholds (eighths, sixteenths, the arpeggiator, the chord blur), the stutter's decay (× the step). */
+  arp: { eighths: 0.05, sixteenths: 0.35, arpeggio: 0.6, blur: 0.85, decay: 0.35, floor: 0.12 },
+  /** D1171 TOMITA: the throw (times × the beat, feedback, wow, wet at full), the distance (lowpass Hz at full, the space's send ×), the swoop, the rotary. */
+  throw: { left: 0.75, right: 1, feedback: 0.72, wowHz: 0.55, wowS: 0.004, wet: 0.75, lp: 2600, hp: 350, keepS: 5, distLp: 900, distSend: 8, dryDb: -2 },
+  swoop: { fromCents: -1200, overCents: 60, upS: 0.1, settleTau: 0.05, sweepFrom: 1.2, sweepTo: 7, sweepQ: 7, sweep: 3, burst: 6, burstS: 0.45 },
+  rotary: { vibCents: 70, vibHz: 5.6, slowHz: 6.5, fastHz: 9, dopplerCents: 30, trem: 0.85, wob: 1800, whirl: 0.6 },
 } as const;
+
+/** D1171: the breath's colour (patchNote's breath noise; the owner: "a weird low hiss"): "pitch" today's (a band at twice the pitch, so a
+ * low note's breath is a low rush), "air" (above max(1.2 kHz, 1.2 × the pitch), centred at max(3 kHz, 2 × the pitch), each note's noise
+ * from its own place in the loop). A listening-page switch: today's stays until the owner hears it. */
+export const BREATH_LAB: { air: boolean } = { air: false };
 
 /** A small seeded random (the sample-and-hold's steps: the same every render). */
 export function seeded(seed: number): () => number {

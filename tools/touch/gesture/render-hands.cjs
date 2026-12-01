@@ -39,7 +39,7 @@ fs.mkdirSync(outDir, { recursive: true });
       await loadColours().catch(() => {});
       // D1040 draft: `shake3` turns the shake's own voices on (src/touch/shake-voice.ts SHAKE_PROTO).
       { const sv = await import('/src/touch/shake-voice.ts'); sv.SHAKE_PROTO.on = !!job.shake3; }
-      { const lab = await import('/src/touch/synth-lab.ts'); lab.setLab(job.lab || {}); }
+      { const lab = await import('/src/touch/synth-lab.ts'); lab.setLab(job.lab || {}); lab.BREATH_LAB.air = !!job.breathAir; }
       const f = fugueById(job.piece);
       const sound = playerSound(job.sound);
       setPreset(sound);
