@@ -108,6 +108,14 @@ bass too unlike the flute-like alto and soprano; the fourth instrument (only in 
 10 on SOLO VOICES sounds super weird: quick runs artificial, no vowel features, "a machine that is broken". The owner is no expert in how
 they ought to be built: the study must find what he may be missing.
 
+**Headphones and the phone mix (the owner, 1 Dec 2026; a standing rule of the project).** The game gives every touchscreen the phone mix
+(isPhone: maxTouchPoints > 0), tuned for a phone's small speaker (the bass lifted above 500 Hz, phoneGain, the trims, a shorter room);
+the owner often listens to it on headphones, where those corrections are heard as they are not on the speaker. So: (1) a balance or tone
+complaint heard on headphones is checked against the phone-speaker model (D645's tool) before the phone mix is changed: a fix must not
+spoil the speaker; (2) listening pages say which mix each clip is and, where balance is the question, give both (the phone mix, for the
+iPhone's speaker, and the computer mix, for headphones); (3) a HEADPHONES setting (a browser cannot detect headphones) is a candidate
+for workstream 3: the phone's player with headphones would get the computer mix.
+
 ## The plan (D1167, 1 Dec 2026: how the project is run)
 
 **Workstreams.** Every item above belongs to one of five, each with its own tools and expertise:
