@@ -34,6 +34,8 @@ export interface Patch {
   vowel?: [number, number];
   /** Breath noise, 0 to 1. */
   breath?: number;
+  /** D1191: the breath as air (above the note, patchNote: as BREATH_LAB.air) for this patch, whatever the switch: TOMITA's flute and whistle. */
+  breathAir?: boolean;
   level: number;
   /** D190: played from recordings (sampled.ts) where they are loaded; the rest of the patch is its stand-in until then. */
   sample?: SampledId;

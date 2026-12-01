@@ -3,6 +3,20 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## HIGH PRIORITY: the Mass in B minor's articulation and performance (owner, 1 December 2026)
+
+The owner: "one key thing that we need to add to backlog with high priority is improving articulation and performance of the mass in b minor."
+Today the Mass has only the generic instrument tables (practice.ts) and the print's ornaments: no researched articulation (the
+WTC fugues have Busoni's, D385-D394; the Art of Fugue the print's, D871), no phrasing by the words, no breathing. To do, as the
+instrument project's articulation workstream (docs/INSTRUMENT-PROJECT.md; D1165: researched articulation a priority) and its organ
+fugues' route (D1169: the subject alike at every entry, the beat; E, S, M):
+1. Research: historically informed performance of the Mass (choral and orchestral articulation, the text's syllables and
+   stresses, breathing, the dances under Gloria, Domine Deus, Et in Spiritum; the stile antico of Kyrie II, Gratias, Credo,
+   Confiteor), with sources; what the 1733 parts (Dresden) and the autograph mark.
+2. A reading per movement (where the voices sing: by the words; where the instruments play: the slurs and dots of the parts).
+3. Prototypes on a listening page (A today, B researched), on the sounds now fitted (D1192), the owner choosing.
+Related, open: the voices' colours too alike (below), the many-voice drawing (below).
+
 ## Mass in B minor: two voices drawn in the same or nearly the same colour (owner, 1 December 2026)
 
 The owner: "in many pieces of the Mass in B minor there are repeated colours for two voices, or almost the same colours, for example alto and continuo, or alto and tenor". To do: audit every movement's voice colours (src/touch/colour.ts and the colour plans, tools/touch/colour-plans/, data/touch/colour-plans.json; test/d355-colour-plans.test.ts) for pairs too alike to tell apart on a phone (measure the difference, not by eye alone), then the rest of MORE BACH's many-voice pieces; fix so that every voice sounding together has a distinct colour. Not started.

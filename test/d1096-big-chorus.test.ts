@@ -67,7 +67,8 @@ test("D1096: Kyrie I: 4/4, 126 bars, the key b; thirteen lines in the file's sco
     assert.equal(cut(part).length, COUNTS[v], `${NAMES[v]}: the file's`);
     assert.equal(f().voices[v].length, COUNTS[v], `${NAMES[v]}: notes`);
   }
-  assert.equal(PIECE_SOUND[ID], "orchestraOrgan");
+  // D1192: Kyrie I on SWITCHED-ON (its family timbres), the owner's O1.
+  assert.equal(PIECE_SOUND[ID], "analog");
 });
 
 test("D1096: Kyrie I: the Adagio's four bars and the Largo's tempo map (editorial: quarter 40, then 66), the reference the Largo", () => {

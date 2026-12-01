@@ -35,7 +35,7 @@ import { resetLive } from "../touch/music-events.ts";
 import { builds } from "./journey.ts";
 import { floorOf, ladderGeometry, MusicBox, rollFoot, rollRect, inkOf, type Frame } from "../touch/MusicBox.tsx";
 import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
-import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSynth, saveTilt, synthMode, tiltStored } from "./new-mech.ts";
+import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSlurs, saveSynth, saveTilt, slursStored, synthMode, tiltStored } from "./new-mech.ts";
 import { handsOf } from "../touch/synth-hands.ts";
 import { repeatSectionsOf, repeatStored, saveRepeat } from "./repeat.ts";
 import { saveTempoMap, tempoMapSpecOf, tempoMapStored } from "./tempo-map-flag.ts";
@@ -2043,6 +2043,17 @@ export function BenchApp() {
                 value={synthMode()}
                 set={(v: "off" | "players" | "all") => {
                   saveSynth(v);
+                  window.location.reload();
+                }}
+              />
+              {/* D1193: the ornament slurs and the instruments' own sway, on for every player; the page reloads. */}
+              <Choice
+                id="ornament-slurs"
+                label="ORNAMENT SLURS"
+                options={[["on", "ON"], ["off", "OFF"]]}
+                value={slursStored() ? "on" : "off"}
+                set={(v: "on" | "off") => {
+                  saveSlurs(v === "on");
                   window.location.reload();
                 }}
               />

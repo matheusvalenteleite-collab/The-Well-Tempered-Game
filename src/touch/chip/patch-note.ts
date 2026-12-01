@@ -169,7 +169,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     bp.Q.value = 2;
     const bg = bag.add(ctx.createGain());
     bg.gain.value = pt.breath * 2;
-    if (BREATH_LAB.air) {
+    if (BREATH_LAB.air || pt.breathAir) {
       // D1178 (a listening-page switch, off): the breath as air above the note, not a rush at twice its pitch (the owner: "a weird
       // low hiss"); each note's noise from its own place in the one-second loop.
       bp.frequency.value = Math.min(9000, Math.max(3000, f0 * 2));
@@ -440,7 +440,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   const last = tail ? (damp ? end + 0.5 : t + 6) : end + 0.05;
   for (const l of lfos) halt(l, last + 0.1);
   for (const o of tuned) (o.start(t), halt(o, last));
-  if (breath) (breath.start(t, BREATH_LAB.air ? ((midi * 0.137 + t * 0.71) % 1) * 0.9 : 0), halt(breath, last));
+  if (breath) (breath.start(t, BREATH_LAB.air || pt.breathAir ? ((midi * 0.137 + t * 0.71) % 1) * 0.9 : 0), halt(breath, last));
   let stopped = false;
   const shape0 = p.hold ? self.touchShape({ ...xs, vib: xvib && !hk ? { depth: xvib, base: pt.vib?.depth ?? 0 } : undefined, trem: xtrem, ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}) }, () => !stopped) : undefined;
   // D1015: the duty step (the wave swapped as the console's duty register is written; the patch's own vibrato as it was).

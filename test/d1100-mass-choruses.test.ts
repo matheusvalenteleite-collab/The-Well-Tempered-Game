@@ -85,7 +85,9 @@ for (const m of M_) {
     if (after) assert.ok(after.n === "0" || after.n === "1" || (m.id === "bwv232-04" && after.n === "101") || (m.id === "bwv232-22" && after.n === "48"), `${m.id}: the measure after is ${after.n}`);
     // Every note the file has in these bars on its parts (each in the one layer, but Cum Sancto's Tromba I in two) is read: none dropped.
     for (const [v, p] of m.parts.entries()) assert.equal(f().voices[v].length, cut(p).length, `${f().voiceNames[v]} (part ${p})`);
-    assert.equal(PIECE_SOUND[m.id], "orchestraOrgan");
+    // D1192: the big choruses' sounds as fitted (the Crucifixus ORCHESTRA & ORGAN; the others SWITCHED-ON, CLASSIC CHIP or SID 64).
+    const D1192: Record<string, string> = { "bwv232-01": "analog", "bwv232-04": "chip", "bwv232-05": "chip", "bwv232-09": "analog", "bwv232-12": "sid64", "bwv232-14": "sid64", "bwv232-17": "orchestraOrgan", "bwv232-18": "chip", "bwv232-21": "sid64", "bwv232-22": "analog", "bwv232-22b": "analog", "bwv232-23": "chip" };
+    assert.equal(PIECE_SOUND[m.id], D1192[m.id] ?? "orchestraOrgan");
     assert.deepEqual(f().playable, m.playable);
     assert.equal(f().defaultVoice, m.alto);
     assert.ok(/^Alto/.test(f().voiceNames[m.alto]));

@@ -15,7 +15,7 @@ import { loadPiecePair, prefetchPieces } from "../touch/fugue.ts";
 import { MobileOnly } from "./MobileOnly.tsx";
 import { Sideways, lockOnFirstTap } from "./Sideways.tsx";
 import { isInstalled, watchInstall } from "./install.ts";
-import { applyGuitarTilt, applyNewMech, applySynth } from "./new-mech.ts";
+import { applyGuitarTilt, applyNewMech, applySlurs, applySynth } from "./new-mech.ts";
 import { applyRepeat } from "./repeat.ts";
 import { applyTempoMap } from "./tempo-map-flag.ts";
 import "./fonts/press-start-2p.css";
@@ -36,6 +36,8 @@ applyNewMech();
 // D1066: the guitars' hands for every player; the developer view's GUITAR HANDS can switch them off. D1071: the tilt retired (off unless an unlocked device turns it on).
 applyGuitarTilt();
 applySynth();
+// D1193: the ornament slurs and the instruments' own sway for every player; the developer view's ORNAMENT SLURS can switch them off.
+applySlurs();
 // D1081: REPEAT (developer-only): on only on an unlocked device whose REPEAT (DEV) switch is on; off for every player.
 applyRepeat();
 // D1083: THE TEMPO MAP (developer-only): on only on an unlocked device whose TEMPO MAP (DEV) switch is on; off for every player.

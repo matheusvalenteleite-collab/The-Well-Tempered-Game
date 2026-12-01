@@ -6,6 +6,7 @@
  * play.html's default for every player; the developer view's switch now turns it OFF (kept as "off"), unlocked devices only.
  */
 import { HANDS_SCOPE } from "../touch/synth-hands.ts";
+import { SHAKE_PROTO } from "../touch/shake-voice.ts";
 import { lockMech } from "./mechanics.ts";
 import { setBowLayersWanted } from "../touch/sampled.ts";
 import { unlocked } from "./unlock.ts";
@@ -120,5 +121,34 @@ export function applySynth(): boolean {
   HANDS_SCOPE.all = mode === "all";
   const on = mode !== "off";
   if (on) lockMech({ synth: true });
+  return on;
+}
+
+/**
+ * D1193, THE ORNAMENT SLURS RELEASED (D1074, D1076; the owner, 1 Dec 2026, on the two listening pages: "the slurs suggestion are
+ * great. go with your suggestions"): every player's ornaments sound as the instrument makes them (shake-voice.ts: one note carrying
+ * the ornament's pitches on brass, GAME BOY's pulses, the synthesizers, winds, voices and bowed strings; the guitars' hammer-ons), and
+ * the sway is the instrument's own motion (BACH BRASS's lip vibrato, the organ's tremulant). On at play.html's load; an unlocked
+ * device's developer switch ORNAMENT SLURS can turn it off (SLURS_KEY "off"). The Lab and takes keep SHAKE_PROTO off (as before).
+ */
+export const SLURS_KEY = "tg-ornament-slurs-v1";
+export function slursStored(): boolean {
+  try {
+    return typeof localStorage === "undefined" || localStorage.getItem(SLURS_KEY) !== "off";
+  } catch {
+    return true;
+  }
+}
+export function saveSlurs(on: boolean) {
+  try {
+    if (on) localStorage.removeItem(SLURS_KEY);
+    else localStorage.setItem(SLURS_KEY, "off");
+  } catch {
+    /* this visit only */
+  }
+}
+export function applySlurs(): boolean {
+  const on = !unlocked() || slursStored();
+  SHAKE_PROTO.on = on;
   return on;
 }
