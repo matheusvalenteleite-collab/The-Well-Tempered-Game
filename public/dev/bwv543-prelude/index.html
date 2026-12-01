@@ -1,0 +1,98 @@
+<title>BWV 543 Prelude Line</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<style>
+/* Layout: one column of pieces; each piece a row of registration buttons sharing one playhead, so A/B/C switch in place. */
+:root {
+  --bg: #f3f1ec; --fg: #23201b; --muted: #6c665b; --line: #d8d2c4; --card: #fbfaf7; --accent: #7a3b1d; --rh: #2f5d8a; --lh: #b0602a; --ped: #3f7a3a; --band: #cfc8b8;
+  --display: "Cormorant Garamond", Georgia, serif; --body: "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #16140f; --fg: #ece6d6; --muted: #a39b88; --line: #3a352b; --card: #1f1c16; --accent: #e0a070; --rh: #7fb0e0; --lh: #e8a070; --ped: #8fc488; --band: #4a443a; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #16140f; --fg: #ece6d6; --muted: #a39b88; --line: #3a352b; --card: #1f1c16; --accent: #e0a070; --rh: #7fb0e0; --lh: #e8a070; --ped: #8fc488; --band: #4a443a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+main { max-width: 720px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+h1 { font: 600 2rem/1.1 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 600 1.35rem/1.2 var(--display); margin: 0; }
+p { margin: 0; max-width: 65ch; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.piece { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+button { font: 600 1rem var(--body); min-width: 52px; min-height: 44px; border-radius: 6px; border: 1.5px solid var(--accent); background: transparent; color: var(--fg); cursor: pointer; }
+button.on { background: var(--accent); color: var(--bg); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.opt span { min-width: 0; font-size: 0.92rem; padding-top: 2px; }
+.ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.bar { flex: 1; min-width: 120px; height: 6px; background: var(--line); border-radius: 3px; cursor: pointer; position: relative; }
+.bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); border-radius: 3px; }
+.t { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; }
+.roll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.roll svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
+.key i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.rows { display: grid; gap: 10px; }
+.lbl { font: 600 0.8rem var(--body); fill: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
+<main>
+  <h1>BWV 543, the prelude as one line</h1>
+  <p>A prototype, not yet in the game. The A minor prelude is mostly one running line that passes from the right hand to the left hand to the feet. Here it is joined into a single part the player would take; everything else (held notes, the pedal point, chords, the four-part bars) is played by the band. No note is added, moved or dropped: every note of the score sounds, either in the line or in the band.</p>
+  <div class="key"><span><i style="background:var(--rh)"></i>the line in the right hand</span><span><i style="background:var(--lh)"></i>in the left hand</span><span><i style="background:var(--ped)"></i>in the pedal</span><span><i style="background:var(--band)"></i>the band</span></div>
+  <section class="piece">
+    <h2>Hear it (bars 1-28, crotchet 60, full organ)</h2>
+    <p class="muted">The opening for the right hand alone, the left hand's answer, the hands trading over the long pedal A, the tremolo of bar 23 and the pedal solo of bars 24-28.</p>
+    <div class="opts" id="opts"></div>
+    <div class="ctl"><button type="button" id="stop">&#9632;</button><div class="bar" id="bar"><i></i></div><span class="t" id="t">0:00</span></div>
+  </section>
+  <h2>The whole prelude, four bars a row</h2>
+  <p class="muted">963 notes in the line (535 right hand, 288 left hand, 140 pedal); 372 for the band. Bar numbers on the left of each row.</p>
+  <div class="rows" id="rows"></div>
+  <h2>What I need from you</h2>
+  <p>Whether this is the part you want to play. Three things to look at:</p>
+  <p><b>The fastest runs</b> (bars 22-23 and 33-35, in demisemiquavers) come to eight notes a second at crotchet 60. The piece keeps one tempo from start to finish. Proposal: in those runs the player taps every other note, on the semiquaver pulse (four taps a second), and the band sounds the notes in between, so every note of the run is still heard. The player's line plays fewer notes than sound only there.</p>
+  <p><b>Bars 36-45</b>, where four parts move together: the line follows whichever part keeps the semiquavers going, so it jumps between the hands.</p>
+  <p><b>The closing bars (48-53)</b>: the line takes the runs and the band takes the chords.</p>
+  <p>If you like it, I'll build it into the game next to the fugue, pedal solos included.</p>
+</main>
+<script>
+const OPTS = [["L", "The line alone (what you would play)", "543p-line-alone.mp3"], ["B", "The line with the band (what you would hear)", "543p-line-with-band.mp3"]];
+const audio = new Audio(); audio.preload = "none";
+let pick = null;
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const opts = document.getElementById("opts"), bar = document.getElementById("bar"), fill = bar.querySelector("i"), t = document.getElementById("t");
+const btns = [];
+for (const [k, text, file] of OPTS) {
+  const row = document.createElement("div"); row.className = "opt";
+  const b = document.createElement("button"); b.type = "button"; b.id = `opt-${k}`; b.textContent = k;
+  b.onclick = () => {
+    const at = pick ? audio.currentTime : 0; pick = k;
+    btns.forEach((x) => x.classList.toggle("on", x === b));
+    audio.src = file;
+    audio.addEventListener("loadedmetadata", () => { audio.currentTime = Math.min(at, audio.duration - 0.2); audio.play(); }, { once: true });
+    audio.load();
+  };
+  btns.push(b);
+  const s = document.createElement("span"); s.textContent = text;
+  row.append(b, s); opts.append(row);
+}
+document.getElementById("stop").onclick = () => { audio.pause(); audio.currentTime = 0; pick = null; btns.forEach((x) => x.classList.remove("on")); };
+audio.ontimeupdate = () => { if (audio.duration) { fill.style.width = `${(audio.currentTime / audio.duration) * 100}%`; t.textContent = fmt(audio.currentTime); } };
+bar.onclick = (e) => { if (audio.duration) audio.currentTime = ((e.clientX - bar.getBoundingClientRect().left) / bar.clientWidth) * audio.duration; };
+const COL = ["var(--rh)", "var(--rh)", "var(--lh)", "var(--ped)"];
+fetch("line.json").then((r) => r.json()).then(({ bars, line, band }) => {
+  const rowsEl = document.getElementById("rows");
+  const W = 800, H = 150, L = 28, lo = 33, hi = 90;
+  const ends = bars.map((b, i) => bars[i + 1]?.on ?? b.on + (bars[1].on - bars[0].on));
+  for (let i = 0; i < bars.length; i += 4) {
+    const a = bars[i].on, z = ends[Math.min(i + 3, bars.length - 1)];
+    const x = (tk) => L + ((tk - a) / (z - a)) * (W - L - 4);
+    const y = (m) => 6 + ((hi - m) / (hi - lo)) * (H - 12);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bars ${bars[i].n} to ${bars[Math.min(i + 3, bars.length - 1)].n}">`;
+    for (let k = i; k < Math.min(i + 4, bars.length); k++) svg += `<line x1="${x(bars[k].on)}" x2="${x(bars[k].on)}" y1="0" y2="${H}" stroke="var(--line)"/>`;
+    svg += `<text class="lbl" x="2" y="14">${bars[i].n}</text>`;
+    const draw = (ns, col) => { for (const [on, dur, m, s] of ns) if (on >= a && on < z) svg += `<rect x="${x(on).toFixed(1)}" y="${(y(m) - 2).toFixed(1)}" width="${Math.max(1.5, x(Math.min(on + dur, z)) - x(on) - 0.6).toFixed(1)}" height="4" rx="1" fill="${col ?? COL[s]}"/>`; };
+    draw(band, "var(--band)"); draw(line);
+    rowsEl.insertAdjacentHTML("beforeend", `<div class="roll">${svg}</svg></div>`);
+  }
+});
+</script>

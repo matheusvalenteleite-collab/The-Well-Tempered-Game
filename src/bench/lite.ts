@@ -81,6 +81,8 @@ const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, 
   ["cu3", "CLAVIER-ÜBUNG III"],
   // D1131: the organ's free works (the preludes and fugues; for now the Passacaglia and Fugue, BWV 582, D1127), inside ORGAN.
   ["organpf", "PRELUDES AND FUGUES", ["bwv582"]],
+  // D1155: the organ fugues (BWV 537, 542, 543, 544, 578, the first slice: docs/research/ORGAN-FUGUES.md), real names, inside ORGAN.
+  ["ofugue", "ORGAN FUGUES"],
   // D757: the Goldberg Variations, BWV 988 (in MORE BACH first, the owner: "If I like it, it'll be promoted").
   ["goldberg", "GOLDBERG VARIATIONS"],
   // D1085: the keyboard suites (developer view only: the MORE tab is behind the unlock), the first French Suite 5, BWV 816.
@@ -105,7 +107,7 @@ export const MORE_SECTIONS: readonly { id: SectionId; title: string; ids: string
  * in the owner's order (CLAVIER-ÜBUNG III, the Schübler chorales, the Orgelbüchlein, the preludes and fugues). An area
  * is listed where its first section stands in SECTION_OF; a sub-folder with no pieces yet is not shown.
  */
-export const MORE_AREAS: readonly { id: string; title: string; sections: readonly SectionId[] }[] = [{ id: "organ", title: "ORGAN", sections: ["cu3", "schuebler", "orgel", "organpf"] }];
+export const MORE_AREAS: readonly { id: string; title: string; sections: readonly SectionId[] }[] = [{ id: "organ", title: "ORGAN", sections: ["cu3", "schuebler", "orgel", "organpf", "ofugue"] }];
 /** D1131: the area a section sits in, if any. */
 export const areaOf = (section: SectionId) => MORE_AREAS.find((a) => a.sections.includes(section)) ?? null;
 /** D1131: the MORE tab's section a piece is listed in (not the sections with their own tabs). */
