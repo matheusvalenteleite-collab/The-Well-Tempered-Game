@@ -27,3 +27,20 @@ Toccata	65	R	1	A4	A4	agrees	y	markpearse B4 wrong
 Toccata	81	L	2.25	C#2 (sharp seen below the staff)	C2	wrong-note	y	markpearse right
 Toccata	90	L	2; 3	not read (chord notes G3 or F#3)	G3 at 2, F#3 at 3	unread	n	markpearse F#3 at 2 only
 Toccata	105	L	1.87	Bb3 probable (a natural follows in the next group)	Bb3	agrees	n	markpearse B3
+# --- Corrente (BG 3 pp. 124-127)
+Corrente	27	L	1	C#3 (sharp seen before the note)	C3	wrong-note	n	markpearse right; p.124
+Corrente	28	R	0	F#4 with a short-trill sign	G4 F#4 written out	written-out-ornament	y	play the sign; p.124
+Corrente	30	R	0.125	G5 (above the top line)	G5	agrees	n	markpearse F#5; p.125
+Corrente	39	R	0.125	F5 (natural sign seen)	F#5	wrong-note	n	markpearse right; p.125
+Corrente	43	L	0.5	G2 probable (note on the bottom line, no accidental)	G2	agrees	n	markpearse F#2; p.125
+Corrente	54	R	1.25	not read: the print's last bar of the first half has a chord at beat 0; the upbeat to the second half is printed after the repeat sign (p.126)	B4	unread	n	where verits99's B4 belongs (bar 54 or the second half's upbeat) not settled
+Corrente	90	L	0	G2 (printed, with a tie to the next bar's G2)	G2	agrees	n	markpearse lacks it; p.127
+Corrente	92	R	0.875; 1.125	E4 (no flat sign in the bar)	E4	agrees	n	markpearse Eb4; p.127
+Corrente	97	R	0.375	not read (flats and sharps close together)	C4	unread	n	markpearse B3; p.127
+Corrente	109	R	1.375	A5 (the bar's last 32nd is high above the staff)	E5	wrong-note	n	markpearse right; p.127
+Corrente	113-115	R, L	-	slashed stems: a slashed eighth-value note beside the 32nd runs (bar 113 L, bar 114 R twice, 115 R)	32nd runs written out (113 L, 114 R)	question	n	a slashed stem is a repeat/tremolo shorthand; it is not the same as the Toccata's slashed half notes (ruled plain). Is it to be read as the written-out runs verits99 has? Nothing entered until you say; p.127
+# --- Air (BG 3 p.128)
+Air	3	R	3	B5 under a three-humped short trill	B5 A5 B5 A5 B5 A5 written out	written-out-ornament	n	markpearse A5 prall; the print's note is B5 by position, A5 by markpearse; unsure
+Air	12	R, L	2 to 3.5	nothing: the first half ends on a half bar (a chord on beat 0), then the repeat sign	a chord and E4 F#4 G4 A4 at beats 2-3.5	extra	n	verits99 completes the half bar with the opening upbeat (the same E F# G A of the print's first measure); the build must not add it
+Air	24	R, L	whole bar	not settled: the first ending (volta 1) is a short bar with slashed stems, the second a full bar	a full bar of chords and notes	question	n	verits99 and markpearse differ in the whole bar; the print's volta-1 bar has slashed stems (a repeat shorthand); not read note by note; p.128
+Air	31	L, R	-	not read note by note	-	unread	n	verits99 lines up with the print's last bars; the final bar has a half-note chord with a fermata
