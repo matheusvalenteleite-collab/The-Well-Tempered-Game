@@ -111,7 +111,7 @@ const SR = 32000;
       Object.assign(MECH, c.mech ?? {});
       // `noDrums`: the piece without percussion (D1163: the organ fugues on BACH BRASS; the harness's renamed piece needs it set by hand).
       // `gamePath` (D1173): the game's own articulation by the music for the original piece (music-articulation.ts), under the renamed id.
-      if (c.gamePath) { const mam = await import('/src/touch/music-articulation.ts'); mam.MUSIC_ARTICULATION[piece.id] = mam.MUSIC_ARTICULATION[c.id]; }
+      if (c.gamePath) { const mam = await import('/src/touch/music-articulation.ts'); mam.MUSIC_ARTICULATION[piece.id] = mam.MUSIC_ARTICULATION[c.id]; const op = await import('/src/touch/ornament-play.ts'); if (op.ORGAN_TRILL_PIECES.has(c.id)) op.ORGAN_TRILL_PIECES.add(piece.id); }
       if (c.noDrums) { const dl = await import('/src/touch/drum-library.ts'); dl.setDrumStyle(piece.id, dl.NO_DRUMS); }
       const { setTuning } = await import('/src/touch/tuning.ts');
       setTuning(c.tuning[0], c.tuning[1]);

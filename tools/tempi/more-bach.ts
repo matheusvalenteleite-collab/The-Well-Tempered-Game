@@ -157,6 +157,12 @@ const REFERENCE: Record<string, number> = {
  * fastest 78.98, the reference 80).
  */
 const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2": 78 };
+/**
+ * D1175: pieces never slowed for playability (the owner, 1 Dec 2026: "slowing down a piece … to make it playable is prohibited"; "put 543
+ * back at 72 with shared runs"): NORMAL is the reference; the runs too quick for the player are shared with the band instead (the
+ * player strikes every other note, the band sounds the ones between: src/bench/shared-runs.ts).
+ */
+const NEVER_SLOWED = new Set(["bwv543-2"]);
 /** The chorales: the chorale mode's ♩ = 60; a chorale in 3/2 at 𝅗𝅥 = 40. */
 const choraleRef = (p: Piece) => (p.meter === "3/2" ? 80 : 60);
 
@@ -201,7 +207,7 @@ for (const f of pieces) {
   if (!ref) throw new Error(`no reference tempo for ${f.id}`);
   // D348: a concerto movement by the lines the player may take, and the cap holds (no floor): the busiest at most 5.5 notes a second.
   const l = concerto ? busiestOf(f, f.playable) : busiest60(f);
-  const normal = Math.min(
+  const normal = NEVER_SLOWED.has(f.id) ? ref : Math.min(
     RECORDED_MAX[f.id] ?? Infinity,
     concerto ? Math.min(ref, Math.floor((CONCERTO_LOAD / l) * 60)) : Math.round(Math.max(FLOOR_SHARE * ref, Math.min(ref, (GAME_LOAD / l) * 60))),
   );
