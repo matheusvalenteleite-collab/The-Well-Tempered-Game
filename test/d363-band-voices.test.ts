@@ -84,7 +84,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv681": [2],
   "bwv689": [0],
   // D1155: the organ fugues: the chord notes at the closes and a few doubled notes where the edition's layers cross (543).
-  // D1171: and the pedal's 16′ reed (its own seat, Spec.reed16) after them, in all five.
+  // D1173: and the pedal's 16′ reed (its own seat, Spec.reed16) after them, in all five.
   "bwv537": [1, 2, 3],
   "bwv542": [2, 3],
   "bwv543-2": [2, 3],

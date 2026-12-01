@@ -1,5 +1,5 @@
 /**
- * D1168, A TRILL AS AN INSTRUMENT MAKES ONE (the owner, 1 Dec 2026: the organist's and the brass trills of D1164 "sound awful"; analysis:
+ * D1172, A TRILL AS AN INSTRUMENT MAKES ONE (the owner, 1 Dec 2026: the organist's and the brass trills of D1164 "sound awful"; analysis:
  * every trill note restarted its recording from a fixed point, at a random point of the waveform, the two pitches smeared into each other
  * for half the trill (each note's release under the next), and on the organ the two pipes alternated between the case's C and C♯ sides,
  * a left-right swing of 5-6 dB seven times a second on headphones).

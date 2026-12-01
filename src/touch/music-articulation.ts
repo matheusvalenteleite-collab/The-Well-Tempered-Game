@@ -1,5 +1,5 @@
 /**
- * D1171, THE BAND'S ARTICULATION BY THE MUSIC (the owner's picks on the organ fugues' listening pages: E, D1164, "much greater than what
+ * D1173, THE BAND'S ARTICULATION BY THE MUSIC (the owner's picks on the organ fugues' listening pages: E, D1164, "much greater than what
  * we initially had"; then SM, D1169, on the organ and on BACH BRASS). How long each of the band's notes is held before the next in its
  * line, as organists articulate a fugue (what the prototype did, data/sources/organ-fugues/listening/render.cjs, now in the game):
  *   E: a repeated note let go a quarter of its length early (at most an eighth), a leap 15% (at most a sixteenth), a step 5% (at most a
@@ -12,7 +12,7 @@
  */
 import type { TouchFugue } from "./fugue.ts";
 
-/** D1171: the pieces and the sounds the articulation is the owner's pick for (SM on PIPE ORGAN and BACH BRASS: the organ fugues). */
+/** D1173: the pieces and the sounds the articulation is the owner's pick for (SM on PIPE ORGAN and BACH BRASS: the organ fugues). */
 export const MUSIC_ARTICULATION: Readonly<Record<string, { subject: boolean; metre: boolean; sounds: readonly string[] }>> = Object.fromEntries(
   ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, { subject: true, metre: true, sounds: ["chamberOrgan", "bachBrass"] }]),
 );

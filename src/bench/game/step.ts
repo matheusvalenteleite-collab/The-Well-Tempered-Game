@@ -181,7 +181,7 @@ export function step(self: ProtoGame): boolean {
     // D1164: the organist's trill on an organ stop, the lip trill on BACH BRASS (MECH.organTrill, MECH.brassTrill): rebuilt unsnapped at their speed.
     const isTrill = !!orn && /[TtODU]/.test(orn.signs) && parts.length >= 4;
     const trillMode = isTrill && vv.patch?.pipe && (MECH.organTrill === "organist" || MECH.organTrill === "grow") ? "organ" : isTrill && MECH.brassTrill === "lip" && vv.patch?.sample?.startsWith("brass") ? "lip" : null;
-    // D1168: the trill made as the instrument makes it (chip/trill-shape.ts): the organ's two pipes gated by their keys, the brass's one tone moved by the lips.
+    // D1172: the trill made as the instrument makes it (chip/trill-shape.ts): the organ's two pipes gated by their keys, the brass's one tone moved by the lips.
     const made = isTrill && vv.patch?.pipe && (MECH.organTrill === "keys" || MECH.organTrill === "keysGrow") ? "keys" : isTrill && (MECH.brassTrill === "lips" || MECH.brassTrill === "lipsGrow") && vv.patch?.sample?.startsWith("brass") ? "lips" : null;
     const madeFrom = made ? { U: parts[0][2], L: parts[parts.length - 2][2] < n.midi ? parts[parts.length - 2][2] : null } : null;
     if (trillMode) {

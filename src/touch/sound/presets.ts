@@ -318,7 +318,7 @@ export const PRESETS: Preset[] = [
       // D1138: the St Anne fugue on the full organ (B on its listening page; Bach's heading "Fuga a 5 con pedale pro Organo pleno"; chosen
       // by me at the owner's "choose the best"): the principal chorus with its mixture on the manuals, the pedal with its reed and 16′, one
       // colour throughout (no change of level with the sections: loudness is never tied to the score).
-      // D1171: the organ fugues (the owner's picks on the listening pages, D1156-D1169): the full organ, the lines placed apart (D), the
+      // D1173: the organ fugues (the owner's picks on the listening pages, D1156-D1169): the full organ, the lines placed apart (D), the
       // pedal's plenum 3 dB lighter with a Posaune 16′ under it (its own seat, Spec.reed16), one colour throughout.
       ...Object.fromEntries(["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, { 4: [["orgPleno", -0.35], ["orgPleno", 0.35], ["orgPleno", -0.15], ["orgPedalPleno", 0.1, 0.7], ["orgPosaune16", 0.1, 0.3]] as Slot[] }])),
       "bwv552-2": { 5: [["orgPleno", 0.08], ["orgPleno", -0.04], ["orgPleno", 0.04], ["orgPleno", -0.08], ["orgPedalPleno", 0]] },

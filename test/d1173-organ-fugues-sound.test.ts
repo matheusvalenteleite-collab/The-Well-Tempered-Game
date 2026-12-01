@@ -1,4 +1,4 @@
-/** D1171: the organ fugues' sound as the owner chose it on the listening pages (D1156-D1169). */
+/** D1173: the organ fugues' sound as the owner chose it on the listening pages (D1156-D1169). */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -10,7 +10,7 @@ import { homeFor } from "../src/touch/drum-library.ts";
 const IDS = ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"];
 const MORE = JSON.parse(readFileSync(new URL("../data/touch/more-bach.json", import.meta.url), "utf8")) as { id: string; voices: number[][][]; bandVoices?: { of: number; notes: number[][]; as?: { seat: number } }[] }[];
 
-test("D1171: the full organ, the lines apart, the pedal lighter with a Posaune 16′ on its own seat", () => {
+test("D1173: the full organ, the lines apart, the pedal lighter with a Posaune 16′ on its own seat", () => {
   const organ = presetById("chamberOrgan");
   for (const id of IDS) {
     const l = organ.pieces?.[id]?.[4];
@@ -23,7 +23,7 @@ test("D1171: the full organ, the lines apart, the pedal lighter with a Posaune 1
   }
 });
 
-test("D1171: Chorton (A = 465, Werckmeister III) for these pieces on PIPE ORGAN only", () => {
+test("D1173: Chorton (A = 465, Werckmeister III) for these pieces on PIPE ORGAN only", () => {
   for (const id of IDS) {
     assert.deepEqual(resolveTuning("instrument", "chamberOrgan", id), { id: "werckmeister", a: 465 });
     assert.equal(resolveTuning("instrument", "bachBrass", id).a, 415);
@@ -32,7 +32,7 @@ test("D1171: Chorton (A = 465, Werckmeister III) for these pieces on PIPE ORGAN 
   assert.deepEqual(resolveTuning({ id: "equal", a: 440 }, "chamberOrgan", "bwv578"), { id: "equal", a: 440 }, "the player's own choice wins");
 });
 
-test("D1171: articulation SM on PIPE ORGAN and BACH BRASS for the five; shorter only, never longer; BACH BRASS without percussion", () => {
+test("D1173: articulation SM on PIPE ORGAN and BACH BRASS for the five; shorter only, never longer; BACH BRASS without percussion", () => {
   for (const id of IDS) {
     assert.deepEqual(MUSIC_ARTICULATION[id], { subject: true, metre: true, sounds: ["chamberOrgan", "bachBrass"] });
     assert.equal(homeFor(id, "bachBrass"), "none");

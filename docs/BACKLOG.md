@@ -3,13 +3,27 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## Many-voice pieces: subjects drawn on top, the player's voice distinct, "your voice returns in …" (owner, 1 December 2026; next batch)
+
+For the Mass in B minor above all, and every piece with many voices.
+1. **Subjects never hidden.** Where lines cross or interlock, a voice carrying the subject is drawn in front of every other
+   band voice; only the player's own voice may cover it. Visual only, no sound change.
+2. **The player's voice a little more distinct** (any seat the player picks), so it reads clearly against the others without
+   standing over the music. Analysis first: D508 already sets the player's level to the band's own and +2 dB in its
+   entries, and the standing rule allows only a subtle loudness effect on the player's voice, so the likely means are
+   timbral (a touch of brightness, placement, attack) rather than level. A switch, on/off, before play and in the pause
+   menu. A sound change: a listening page with A/B clips before it ships.
+3. **How long until the player's voice returns: the filling gauge (D1171, chosen).** During a rest of 5 seconds or more,
+   a thin ring in the player's colour, where the next note will arrive, fills with the music's clock and is full exactly
+   at the entry; no numbers, words or blinking. A prototype to show before the build.
+
 ## THE INSTRUMENT RESEARCH PROJECT (opened 1 December 2026, D1165; the owner's top priority after the gestures)
 
 Brief and every note of the owner's, instrument by instrument: **docs/INSTRUMENT-PROJECT.md** (CHORINHO incl. an improved II/1 prelude for the next listening page, its pandeiro and a subject-only cuíca; ABBEY ROAD as The Beatles; PSYCH's flute lag and alto; BOSSA NOVA's drum hiss and held bass, GUITAR QUARTET and MUZAK; VAUDEVILLE into ACCORDION; BWV 903's articulation and trills; FLUTE & HARP against the other ensembles; ORCHESTRA & ORGAN; the harpsichord). **Priority, the owner: researched articulation beyond the WTC fugues and the Art of Fugue** (PSYCH II/22 "sounds much better, even in band instruments"). Nothing analysed or changed yet; the listening page is https://claude.ai/artifact/KvWUeW39abytuQvo93rxRo (renderer: tools/touch/listening-session/).
 
 ## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
 
-Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). Built (D1155): MORE BACH › ORGAN › ORGAN FUGUES, on dev, not deployed. The owner chose organ 2 and brass 4 without percussion (D1156 page); the 543 prelude's line "fine for now" (D1157). **Built (D1171):** the owner's picks (organ 2 with the lines apart, A = 465, the 16′ reed; BACH BRASS without percussion; articulation SM on both). **Waiting (D1168):** the trills rebuilt, organ 1-3 and brass A-C on https://claude.ai/artifact/HenPyYwXZFUsmrwtVUhtUw; then build the chosen organ (plenum, 16′ reed, articulation, A = 465) for the five. Open: the 543 fugue's tempo is lowered for playability (dotted crotchet 55, not 72); the owner rules out slowing for playability. 533/536 and the rest wait.
+Research: docs/research/ORGAN-FUGUES.md (rulings, sections 5, 7, 9), data/sources/organ-fugues/ (sources; check/NBA-CHECK.md the fix lists, the NBA a private check only, D366). Built (D1155): MORE BACH › ORGAN › ORGAN FUGUES, on dev, not deployed. The owner chose organ 2 and brass 4 without percussion (D1156 page); the 543 prelude's line "fine for now" (D1157). **Built (D1173):** the owner's picks (organ 2 with the lines apart, A = 465, the 16′ reed; BACH BRASS without percussion; articulation SM on both). **Waiting (D1172):** the trills rebuilt, organ 1-3 and brass A-C on https://claude.ai/artifact/HenPyYwXZFUsmrwtVUhtUw; then build the chosen organ (plenum, 16′ reed, articulation, A = 465) for the five. Open: the 543 fugue's tempo is lowered for playability (dotted crotchet 55, not 72); the owner rules out slowing for playability. 533/536 and the rest wait.
 
 ## Clavier-Übung III (BWV 552, 669-689): the St Anne fugue and prelude, 676, 677 live (D1137, D1138, D1143, D1144, D1149, WTC 3.58); the ten manualiter settings built on dev (D1160-D1162, 1 December 2026)
 

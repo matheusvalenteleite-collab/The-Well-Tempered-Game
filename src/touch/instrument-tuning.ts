@@ -61,7 +61,7 @@ export const instrumentTuning = (sound: string): TuningAt => INSTRUMENT_TUNING[s
 
 /** The tuning in force for a sound under a choice. */
 /**
- * D1171: a piece's own tuning on a sound, where it differs from the sound's: the organ fugues on PIPE ORGAN at Chorton, A = 465, Werckmeister
+ * D1173: a piece's own tuning on a sound, where it differs from the sound's: the organ fugues on PIPE ORGAN at Chorton, A = 465, Werckmeister
  * III (the owner's pick, D1156: the pitch of Bach's Leipzig organs, about a semitone above today's 440).
  */
 export const PIECE_TUNING: Readonly<Record<string, Readonly<Record<string, TuningAt>>>> = Object.fromEntries(

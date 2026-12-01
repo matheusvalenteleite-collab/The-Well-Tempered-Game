@@ -338,7 +338,7 @@ export const PATCHES = {
    * in the tenor's register (I/2's subject from C4, the manual's recordings above B3) none under it.
    */
   /**
-   * D1171: a Posaune 16′ for the organ fugues' pedal (the owner's pick on the listening page, D1156): the Trompete's reed (stopTrompete) an
+   * D1173: a Posaune 16′ for the organ fugues' pedal (the owner's pick on the listening page, D1156): the Trompete's reed (stopTrompete) an
    * octave down, its high-pass opened to the 16′'s compass (24 Hz), its compass shelf level; under the plenum's own pedal (orgPedalPleno).
    */
   orgPosaune16: P({ osc: [{ wave: "stopTrompete", gain: 0.84 }, { wave: "stopTrompete", detune: 1.2, gain: 0.21 }], filter: { freq: 5000, hz: true, q: 0.9, env: 2.2, envDecay: 0.04 }, chiff: { level: 0.12, time: 0.014, at: 11 }, amp: { a: 0.01, d: 0.05, s: 1, r: 0.06 }, send: ORGAN_SEND, hp: 24, level: 0.3, pipe: { case: 0.12, cents: 0.6 }, reed: { bloom: { cents: 14, time: 0.007 }, rattle: { depth: 0.35, rate: 38, time: 0.035 }, formant: 1400, q: 1.1, db: 4, compass: { low: 0, high: -4 } } }),

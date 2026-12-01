@@ -349,7 +349,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   /** D335: the level the last trim left (Sounding.trim). */
   let trimmed = 1;
   const pan = ctx.createStereoPanner ? bag.add(ctx.createStereoPanner()) : null;
-  // D1168: a trill's gates (the organ's keys) or dips (the lips' slur), between the envelope and the dynamics.
+  // D1172: a trill's gates (the organ's keys) or dips (the lips' slur), between the envelope and the dynamics.
   const gate = trillGate(ctx, bag, p, t);
   const into = gate ? (g.connect(gate), gate) : g;
   if (pan) {
@@ -417,7 +417,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   }
   // D213: the subject's vibrato (a plucked string's only a shimmer); where a recording's detune exists.
   const det = srcs.map((x) => x.src.detune).filter((d): d is AudioParam => !!d);
-  // D1168: a lip trill's pitch moves.
+  // D1172: a lip trill's pitch moves.
   trillSteps(det, p, t);
   if (trX) for (const d of det) trX.pitch.connect(d);
   self.vibrato(det, t, end, plucked ? Math.min(3, p.vib ?? 0) : (p.vib ?? 0), bag, lfos);

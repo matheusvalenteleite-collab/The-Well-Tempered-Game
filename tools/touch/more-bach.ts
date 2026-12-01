@@ -220,7 +220,7 @@ interface Spec {
   /** The edition's typesetter and licence, for the credit line. */
   credit: string;
   /**
-   * D1171: the pedal's 16′ reed (the organ fugues' plenum, the owner's pick D1156/D1171): the voice's notes an octave down as a band-only
+   * D1173: the pedal's 16′ reed (the organ fugues' plenum, the owner's pick D1156/D1173): the voice's notes an octave down as a band-only
    * voice on the seat after the voices (BandVoice.as), sounding only where the sound's line-up for the piece seats it (PIPE ORGAN's
    * `pieces`: a Posaune 16′); registration, not added notes.
    */
@@ -3770,7 +3770,7 @@ export function build(s: Spec) {
   // D1088: the doubling instruments, band-only voices of the voices they double, on an instrument of their own, `doublingDb` under the voices.
   const gain = Math.round(10 ** (-(s.doublingDb ?? 6) / 20) * 1000) / 1000;
   for (const [di, d] of (s.doublings ?? []).entries()) band.push({ of: d.of, notes: r.doubled![di], as: { seat: f.voices.length + di, gain } });
-  // D1171: the pedal's 16′ reed on its own seat (Spec.reed16).
+  // D1173: the pedal's 16′ reed on its own seat (Spec.reed16).
   if (s.reed16 !== undefined) band.push({ of: s.reed16, notes: r.voices[s.reed16].map((n) => [n[0], n[1], n[2] - 12, n[3] - 7] as Note), as: { seat: f.voices.length + (s.doublings?.length ?? 0), gain: 1 } });
   const g = ornaments.length ? { ...f, ornaments } : f;
   return { f: band.length ? { ...g, bandVoices: band } : g, agree: r.agree, unplayed: r.unplayed ?? [], ornLost: (r.orn?.length ?? 0) - ornaments.length };

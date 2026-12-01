@@ -473,7 +473,7 @@ export class ProtoGame {
     // all on the band's oboe with the soprano) sound as one note of their summed gain at their mean seat: the same sound,
     // fewer voices (a phone holds 18 sustained notes at once, chip.ts VOICE_CAP). A doubling the sound seats nowhere is left out.
     if (this.others.some((n) => n.as)) this.others = mergeDoublings(this.others, f.voices.length);
-    // D1171: the band's articulation by the music where it is the owner's pick (music-articulation.ts: the organ fugues on PIPE ORGAN and
+    // D1173: the band's articulation by the music where it is the owner's pick (music-articulation.ts: the organ fugues on PIPE ORGAN and
     // BACH BRASS, SM): each note shortened before the phrasing reads it (a doubling of a line, the pedal's 16′ reed, as its line).
     const ma = MUSIC_ARTICULATION[f.id];
     if (ma && ma.sounds.includes(preset().id)) {
