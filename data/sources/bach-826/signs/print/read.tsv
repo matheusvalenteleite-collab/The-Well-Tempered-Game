@@ -20,3 +20,19 @@ Allemande	10	R	2.5	F#5	none	y	the print has a plain eighth F#5 here; verits99 wr
 Allemande	31	R	0	F#5	prall	y	dotted quarter F#5; the wavy line looks three-humped (a longer trill), read as Bach's wavy-line trill
 Allemande	32	R	0.5	chord	arpeggio	y	a wavy arpeggio line before the right hand's chord on the second eighth
 Allemande	32	R	2	chord	fermata	y	fermatas over and under the final double bar, after the last chord (the end after the repeat)
+# --- Courante (p. 62-63), 3/2. No tempo word. The small flags seen over single notes are eighth-note flags of a second voice, not signs.
+Courante	4	R	0	B4	prall	y	dotted B natural 4 (verits99 writes it out from C5)
+Courante	6	R	0	F5	prall	y	over the upper note of the chord F5/C5 (verits99 writes it out)
+Courante	6	L	4	?	prall	n	over the left hand's note on beat 5 (verits99 writes a C4/Bb3 trill there); the note not read with confidence
+Courante	7	R	0	chord	arpeggio	y	a wavy arpeggio line before the chord
+Courante	10	R	0	F#5	prall	y	dotted F#5
+Courante	11	R	4	A4	prall	y	a three-humped wavy line over the dotted half (A4 over F#4); verits99 writes a Bb4/A4 trill out
+Courante	13	R	4	?	mordent	n	wavy line with a stroke over the inner voice's note on beat 5 (G4 or F4; verits99 writes G4 F4 G4 out)
+Courante	14	L	0	C4	mordent	n	sign over the left hand's first note: read as a mordent (stroke), possibly a plain short trill; verits99 writes a C4/B3 trill out
+Courante	14	L	4	G3	mordent	y	dotted G3 (verits99 writes G3 F3 G3 out)
+Courante	16	R	2	Eb5	mordent	y	dotted Eb5 (verits99 writes Eb5 D5 Eb5 out)
+Courante	16	R	4	Ab4	none	n	verits99 writes an Ab4/G4 trill out here; no sign seen in the print (not read with full confidence)
+Courante	19	R	3	D5	prall	y	dotted D5 (verits99 writes an Eb5/D5 trill out)
+Courante	22	R	0	B4	prall	y	three-humped wavy line over the dotted B natural 4 (verits99 writes C5/B4 out)
+Courante	23	R	4	D5	prall	y	three-humped wavy line over the dotted D5 (verits99 writes Eb5/D5 out)
+Courante	24	R	3	chord	fermata	y	fermatas over and under the final double bar
