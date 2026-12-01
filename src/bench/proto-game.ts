@@ -12,6 +12,7 @@
  * no note rides (D191's riders, D229's prelude riders and D253's repeated bass are gone).
  */
 import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type TouchFugue } from "../touch/fugue.ts";
+import { SHARED_RUNS, sharedRunNotes } from "./shared-runs.ts";
 import { MUSIC_ARTICULATION, musicLengths } from "../touch/music-articulation.ts";
 import { chordOf, type LaneNote, laneNotes, type LaneOptions, options, strike, windowOf } from "../touch/lanes.ts";
 import { barAcross, barDynamic, contourCue, HOME_LANES, isRepeat, keyPlace, levelOf, type Move, moves, type Options, type Proto } from "./protos.ts";
@@ -439,6 +440,13 @@ export class ProtoGame {
       {
         const { extra } = oneLine(notes, v === f.voices.length - 1);
         for (const n of extra) {
+          movedOut.add(lineKey(n.voice ?? v, n.on, n.midi));
+          notes.splice(notes.indexOf(n), 1);
+        }
+      }
+      // D1175, SHARED RUNS: a run too quick for the player at this tempo, every other note the band's (shared-runs.ts).
+      if (SHARED_RUNS[f.id]) {
+        for (const n of sharedRunNotes(notes, f.tpq, this.bpm, SHARED_RUNS[f.id])) {
           movedOut.add(lineKey(n.voice ?? v, n.on, n.midi));
           notes.splice(notes.indexOf(n), 1);
         }

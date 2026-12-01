@@ -198,6 +198,13 @@ export function organistTrill(parts: [number, number, number][], on: number, dur
 }
 
 /**
+ * D1175: the pieces whose organ trills are made as the organ makes them by default (the owner, 1 Dec 2026, on the trills' page: "organ
+ * trill 2 and 3 sound good, i'd like a mix … longer trills might be 3, but shorter like 2"): the two pipes gated by their keys, a long trill
+ * (MECH.trillGrowMinS or more) begun slowly and quickening, a shorter one even. MECH.organTrill set to anything but "now" wins.
+ */
+export const ORGAN_TRILL_PIECES: ReadonlySet<string> = new Set(["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"]);
+
+/**
  * D1172, A TRILL'S TIMELINE IN SECONDS (the organ's keys, the brass player's lips: chip/trill-shape.ts): from `start` to `end` (the
  * written note), the upper note U first, leaned on for `lean` s, then U and N alternating at `rate` notes a second (with `grow`, from
  * grow.from a second, rising evenly to `rate` over grow.over s: long trills begun slowly, as players commonly do), each note's length

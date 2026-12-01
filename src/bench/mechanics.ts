@@ -286,7 +286,11 @@ export const MECH_DEFAULTS = {
    * briefly (entered past the recording's slow build: Play.trillKey), the main note settling as before. "grow": the same, beginning
    * slower and reaching its speed over the first notes. "now": the trill as before (the beat's grid, about 10 a second).
    */
-  organTrill: "now" as "now" | "organist" | "grow" | "keys" | "keysGrow",
+  organTrill: "now" as "now" | "organist" | "grow" | "keys" | "keysGrow" | "auto",
+  /** D1175: "auto" (the organ fugues' own, ORGAN_TRILL_PIECES): a trill of at least `trillGrowMinS` s grows (keysGrow), a shorter one even (keys). */
+  trillGrowMinS: 2,
+  /** D1175: the speed a growing organ trill reaches (notes a second; the even one keeps `organTrillPerSecond`): option 3 on the trills' page. */
+  organTrillGrowTo: 8,
   organTrillPerSecond: 7.5,
   /** D1164: where an organist's trill note enters the pipe's recording, past where a struck note does (s): further in, less of the pipe's speech. */
   organTrillEntry: 0.045,
@@ -588,7 +592,9 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "pressSettleMs", group: "PREPARED", label: "Press: settles over", help: "Where the thumb is this long after landing is where a press is measured from.", kind: "number", min: 0, max: 200, step: 10, unit: "ms" },
   { key: "dragMeaning", group: "DRAG", label: "A drag means", help: "A held thumb slid on to the next note (free play: another row). Connect: a glide on a sound that bends; on a keyboard a coulé across a third, a Schleifer into a note from below (D321). Counts as joined for the legato chain, earns nothing more.", kind: "choice", options: [["join", "Joined, earns nothing, breaks the chain (D218)"], ["connect", "Connect: glide, coulé, Schleifer (D321)"]] },
   { key: "slideGlide", group: "DRAG", label: "Strings' slide", help: "D1072 (a listening page first): follow, today's (the slid note keeps the level of the note slid from); enter, the same glide, the arriving note entering with its own level; speed, the glide into the arriving note timed by the thumb's speed (fast: quick; slow: gradual; at most a quarter of the note).", kind: "choice", options: [["follow", "Follow (today's)"], ["enter", "Enter at its own level"], ["speed", "Glide timed by the thumb"]] },
-  { key: "organTrill", group: "ORNAMENTS", label: "Organ trill", help: "D1164 (for the owner's ear): now, the trill on the beat's grid, every note a fresh pipe; organist, from the upper note leaned, even at the speed below, the keys passed finger to finger; grow, the same beginning slower.", kind: "choice", options: [["now", "Now"], ["organist", "Organist"], ["grow", "Organist, growing"], ["keys", "Two pipes, keys (D1172)"], ["keysGrow", "Two pipes, keys, growing (D1172)"]] },
+  { key: "organTrill", group: "ORNAMENTS", label: "Organ trill", help: "D1164 (for the owner's ear): now, the trill on the beat's grid, every note a fresh pipe; organist, from the upper note leaned, even at the speed below, the keys passed finger to finger; grow, the same beginning slower.", kind: "choice", options: [["now", "Now"], ["organist", "Organist"], ["grow", "Organist, growing"], ["keys", "Two pipes, keys (D1172)"], ["keysGrow", "Two pipes, keys, growing (D1172)"], ["auto", "Two pipes: the long growing, the short even (D1175)"]] },
+  { key: "organTrillGrowTo", group: "ORNAMENTS", label: "Organ trill grows to", help: "D1175: the speed a growing organ trill reaches, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
+  { key: "trillGrowMinS", group: "ORNAMENTS", label: "Trill grows from", help: "D1175: with the organ trill on Auto (the organ fugues' own), a trill this long (s) or longer begins slowly and quickens; a shorter one is even.", kind: "number", min: 0.5, max: 6, step: 0.25, unit: "s" },
   { key: "organTrillPerSecond", group: "ORNAMENTS", label: "Organ trill speed", help: "D1164: the organist's trill, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
   { key: "organTrillEntry", group: "ORNAMENTS", label: "Organ trill entry", help: "D1164: where the organist's trill notes enter the pipe's recording (s past a struck note's): further in, less of the pipe's speech.", kind: "number", min: 0, max: 0.4, step: 0.01, unit: "s" },
   { key: "brassTrill", group: "ORNAMENTS", label: "Brass trill", help: "D1164 (for the owner's ear): now, each note tongued; lip, slurred as a lip trill.", kind: "choice", options: [["now", "Now"], ["lip", "Lip trill"], ["lips", "One tone, lips (D1172)"], ["lipsGrow", "One tone, lips, growing (D1172)"]] },
