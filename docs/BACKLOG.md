@@ -222,7 +222,13 @@ how many suites, picture-worlds, rights (Partita 1 metadata oddity; CC BY-SA fil
 The owner approved the glissando timed by the thumb after the listening page (D1072); `MECH.slideGlide` "speed" is the default
 on STRING CONSORT, BAROQUE BAND and ORCHESTRA & ORGAN. Left open: whether the lute's long-leap glissando (D426) should follow.
 
-## PSYCH guitar: plain at the tap, effects by gesture (owner, 28 November 2026; PROTOTYPE BUILT 1 Dec, D1199: behind PSYCH_FX.on, waiting for the owner's ear: https://claude.ai/artifact/LGkwWeeV5GhQVmVA29Kt7m; on approval, a developer switch and play.html's default as D1190)
+## Gestures: standing principles (owner, 1 Dec 2026, D1240)
+- **The shake gives the most noticeable effect of the three gestures on every instrument** (it is the hardest to do). Audit of the
+  released shakes (SWITCHED-ON, GAME BOY, TOMITA) against it: in progress, a listening page before any change ships.
+- **"Hold grows an echo" is a reusable idea** (PSYCH's guitar, D1199): to propose for other instruments the owner finds lacking,
+  with the instrument research session where a sound itself changes; a listening page before shipping.
+
+## PSYCH guitar: plain at the tap, effects by gesture (owner, 28 November 2026; RELEASED, WTC 3.64, D1199-D1242: the owner approved all but the wah, "too discreet"; the wah made bold, D1240)
 
 The owner: "the psych guitar seems too much at its basic sound. Things like delay and big effects ought to be such that you can
 add them by doing horizontal and vertical things, but not immediately on by simply tapping". Today the fuzz is baked into the
