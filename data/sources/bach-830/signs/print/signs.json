@@ -1516,6 +1516,67 @@
    "pitches": [
     "F#4"
    ]
+  },
+  {
+   "movement": "Tempo di Gavotta",
+   "bar": 22,
+   "staff": "R",
+   "pos_read": "?",
+   "pitch_read": "?",
+   "sign": "prall",
+   "sure": false,
+   "note": "BAR GUESSED (21 or 22); one short trill on p.132, first bar of the second system, over the right hand's note in the bar's last third (about D4); the bar number is not placed (verits99's bar 21 or 22); markpearse has no sign in this movement; verits99 has no written-out ornament here",
+   "status": "ambiguous (12 notes)",
+   "candidates": [
+    [
+     "F#4",
+     0.0
+    ],
+    [
+     "E4",
+     0.3333333333333333
+    ],
+    [
+     "D4",
+     0.6666666666666666
+    ],
+    [
+     "E4",
+     1.0
+    ],
+    [
+     "D4",
+     1.1666666666666667
+    ],
+    [
+     "C#4",
+     1.3333333333333333
+    ],
+    [
+     "B3",
+     1.6666666666666667
+    ],
+    [
+     "B3",
+     2.0
+    ]
+   ]
+  },
+  {
+   "movement": "Tempo di Gavotta",
+   "bar": 32,
+   "staff": "R",
+   "pos_read": "0",
+   "pitch_read": "?",
+   "sign": "fermata",
+   "sure": true,
+   "note": "fermata over and under the final bar (a half-note chord); p.132",
+   "status": "on verits99's note",
+   "pitch": "F#5",
+   "in_bar_quarters": 0.0,
+   "dur_quarters": 0.3333333333333333,
+   "verits99_voice": "1:1",
+   "verits99_signs": []
   }
  ]
 }
