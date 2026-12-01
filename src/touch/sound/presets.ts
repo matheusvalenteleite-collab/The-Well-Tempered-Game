@@ -3,7 +3,7 @@ import { BAND_CHAINS, type ChainSpec } from "../band-fx.ts";
 import type { Slim } from "../sampled.ts";
 import { OCTAVE_SEATS } from "../octave-seats.ts";
 import type { PatchId } from "./patches.ts";
-import { TRUMPET_ALTO } from "./patch-tuning.ts";
+import { CHORO_FLUTE_SEAT, TRUMPET_ALTO } from "./patch-tuning.ts";
 
 export type Groove = "rock" | "jazz" | "bossa" | "brushes" | "chamber" | "chipMarch" | "chipDrive" | "chipHalf" | "chipArcade" | "chipBounce" | "chipFunk" | "cr78" | "funk808" | "analogRock" | "analogSoft"
   // D200: loops once given to single fugues (withdrawn in D208).
@@ -640,9 +640,10 @@ export const PRESETS: Preset[] = [
     by: {
       1: [["c2Bandolim", 0]],
       2: [["c2Bandolim", 0.08], ["c27", -0.06]],
-      3: [["c2Flute", -0.16], ["c2Bandolim", 0.12], ["c27", -0.04]],
-      4: [["c2Flute", -0.18], ["c2Bandolim", 0.12], ["c2Cavaco", 0.24], ["c27", -0.04]],
-      5: [["c2Flute", -0.2], ["c2Clarinet", -0.08], ["c2Bandolim", 0.1], ["c2Cavaco", 0.24], ["c27", -0.04]],
+      // D1185: the flute's seat 2 dB up (CHORO_FLUTE_SEAT), so the bandolim's plucks no longer sit over it.
+      3: [["c2Flute", -0.16, CHORO_FLUTE_SEAT], ["c2Bandolim", 0.12], ["c27", -0.04]],
+      4: [["c2Flute", -0.18, CHORO_FLUTE_SEAT], ["c2Bandolim", 0.12], ["c2Cavaco", 0.24], ["c27", -0.04]],
+      5: [["c2Flute", -0.2, CHORO_FLUTE_SEAT], ["c2Clarinet", -0.08], ["c2Bandolim", 0.1], ["c2Cavaco", 0.24], ["c27", -0.04]],
     },
     chain: BAND_CHAINS.chorinho,
     slim: BAND_SLIM,
