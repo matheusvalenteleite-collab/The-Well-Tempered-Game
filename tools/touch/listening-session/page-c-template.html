@@ -1,0 +1,120 @@
+<title>/*TITLE*/</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one column of instrument cards grouped by family; each clip a row with ▶, its name, and a 0-5 tempo dial under it; a global dial at the top. */
+:root{--bg:#eef0ec;--surface:#fbfcfa;--fg:#1b211e;--muted:#5f6b65;--line:#d3d9d4;--accent:#2f6b57;--accent-fg:#fff;--chip:#e2e8e3;--odd:#7a4a14;
+--display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--surface:#1c211f;--fg:#e6ebe7;--muted:#97a39c;--line:#2e3532;--accent:#7cc4a9;--accent-fg:#10231b;--chip:#27302c;--odd:#e0a45e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141816;--surface:#1c211f;--fg:#e6ebe7;--muted:#97a39c;--line:#2e3532;--accent:#7cc4a9;--accent-fg:#10231b;--chip:#27302c;--odd:#e0a45e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 80px}
+main{max-width:780px;margin:0 auto}
+h1{font:600 28px/1.15 var(--display);margin:0 0 4px;text-wrap:balance}
+h2{font:600 19px/1.2 var(--display);margin:30px 0 8px;text-wrap:balance}
+.pages{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px;font-size:13px}
+.pages a,.pages span{padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none}
+.pages span{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.lede{color:var(--muted);margin:0 0 10px;max-width:65ch}
+.lede b{color:var(--fg)}
+.global{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.global label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.sound{font:600 13px var(--body);letter-spacing:.08em;color:var(--accent)}
+.clip{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.card .clip:first-of-type{border-top:0}
+.clip.cur{background:color-mix(in srgb,var(--accent) 9%,transparent);margin-inline:-8px;padding-inline:8px;border-radius:6px}
+button.play{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-size:15px;cursor:pointer;margin-top:2px}
+.clip.cur button.play{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.name{font-weight:600;line-height:1.3}
+.nick{font-style:italic;font-weight:400;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;color:var(--muted);align-items:center}
+.tag{background:var(--chip);border-radius:4px;padding:0 6px;font-size:11px;letter-spacing:.06em}
+.tag.odd{background:transparent;border:1px solid var(--odd);color:var(--odd)}
+.row{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.dial{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.dial button{min-width:34px;height:32px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--fg);font:600 14px var(--body);font-variant-numeric:tabular-nums;cursor:pointer;padding:0 4px}
+.dial button:first-child{border-left:0}
+.dial button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.dial button.home{box-shadow:inset 0 -2px 0 var(--accent)}
+.dial button.home[aria-pressed="true"]{box-shadow:none}
+.seek{flex:1 1 160px;min-width:0;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seek input{flex:1;min-width:0;accent-color:var(--accent)}
+.note{color:var(--muted);font-size:13.5px;max-width:65ch}
+.note b{color:var(--fg)}
+table{border-collapse:collapse;font-size:13px;width:100%}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.05em}
+@media (max-width:480px){h1{font-size:24px}.dial button{min-width:32px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600&display=swap">
+<main id="app">
+<h1 id="h1"></h1>
+<nav class="pages" id="pages" aria-label="The three pages"></nav>
+<p class="lede">Every instrument in the game on its usual piece, a Well-Tempered fugue that suits it, and one or two <b>unusual pairings</b> (a piece from another corner of the game on this sound). Each clip is about 70 seconds from bar 1, <b>the phone mix</b>: every line played by the band, the piece's home drums, loudness matched across all clips.</p>
+<p class="lede"><b>The dial, 0 to 5, is the tempo.</b> 3 is the game's own tempo (the default). 0 = 0.50×, 1 = 0.70×, 2 = 0.85×, 3 = 1.00×, 4 = 1.25×, 5 = 1.60×. Each step is a separate performance by the game at that speed, so trills, ornaments and reverb behave as they do in play, and the pitch never moves. Every step lasts about 70 seconds, so the slow steps reach fewer bars. Turning the dial while a clip plays jumps to the same place in the music at the new speed.</p>
+<div class="global">
+<span>Set every clip to</span><span class="dial" id="gdial" role="group" aria-label="Tempo for every clip"></span>
+<label><input type="checkbox" id="auto" checked> Play on to the next clip</label>
+</div>
+<div id="list"></div>
+<div id="extra"></div>
+<h2>The pairings on all three pages</h2>
+<div class="tw"><table id="choices"><thead><tr><th>Instrument</th><th>Usual</th><th>WTC fugue</th><th>Unusual pairings</th></tr></thead><tbody></tbody></table></div>
+</main>
+<script>
+const DATA=/*DATA*/{};
+const F=[0.5,0.7,0.85,1,1.25,1.6];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+document.title=DATA.title;$('#h1').textContent=DATA.title;
+$('#pages').innerHTML=DATA.pages.map(p=>p.here?`<span>${esc(p.label)}</span>`:p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)}</a>`:`<a aria-disabled="true">${esc(p.label)}</a>`).join('');
+const au=new Audio();au.preload='auto';
+const clips=[];let cur=null,pend=null;
+const ROLE={usual:'USUAL PIECE',wtc:'WTC FUGUE',unusual:'UNUSUAL PAIRING',ab:''};
+const dialHTML=(k)=>F.map((f,s)=>`<button type="button" data-s="${s}" class="${s===3?'home':''}" aria-pressed="false" aria-label="Tempo ${s}: ${f}×" title="${f}×">${s}</button>`).join('');
+function clipHTML(c,k){
+ return `<div class="clip" data-k="${k}"><button class="play" aria-label="Play ${esc(c.name)}">▶</button>
+ <div><div class="name">${esc(c.name)}${c.nick?` <span class="nick">${esc(c.nick)}</span>`:''}</div>
+ <div class="meta">${c.role&&ROLE[c.role]?`<span class="tag${c.role==='unusual'?' odd':''}">${ROLE[c.role]}</span>`:''}<span>${esc(c.sub)}</span>${c.voices?`<span>${c.voices} lines</span>`:''}<span class="bars"></span></div></div>
+ <div class="row">${c.fixed?'':`<span class="dial" role="group" aria-label="Tempo">${dialHTML(k)}</span>`}<span class="seek"><span class="t">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position"><span class="d"></span></span></div></div>`}
+function reg(c){c.s=c.fixed?0:3;clips.push(c);return clipHTML(c,clips.length-1)}
+let html='';
+for(const g of DATA.groups){html+=`<h2>${esc(g.label)}</h2><div class="cards">`;
+ for(const it of g.items){html+=`<section class="card"><div class="sound">${esc(it.soundName)}</div>`+it.clips.map(reg).join('')+'</section>'}
+ html+='</div>'}
+$('#list').innerHTML=html;
+if(DATA.extra){$('#extra').innerHTML=`<h2>${esc(DATA.extra.title)}</h2><p class="note">${DATA.extra.note}</p><div class="card">`+DATA.extra.clips.map(c=>reg({...c,fixed:1})).join('')+'</div>'}
+const el=k=>document.querySelector(`.clip[data-k="${k}"]`);
+const srcOf=c=>'audio/'+(c.fixed?c.key:c.key+'-t'+c.s)+'.mp3';
+function paint(k){const c=clips[k],e=el(k);e.querySelectorAll('.dial button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===c.s)));
+ if(!c.fixed){e.querySelector('.bars').textContent=`bars 1–${c.bars[c.s]}`;e.querySelector('.d').textContent=fmt(c.secs[c.s])}else e.querySelector('.d').textContent=fmt(c.secs)}
+clips.forEach((c,k)=>paint(k));
+$('#gdial').innerHTML=dialHTML(-1);
+function paintG(s){$('#gdial').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===s)))}
+paintG(3);
+function setCur(k){cur=k;document.querySelectorAll('.clip').forEach(e=>e.classList.toggle('cur',+e.dataset.k===k))}
+function load(k,at,go){setCur(k);au.src=srcOf(clips[k]);pend=at;if(go)au.play().catch(()=>{});else au.load()}
+au.addEventListener('loadedmetadata',()=>{if(pend!=null){const d=au.duration;au.currentTime=Math.min(pend,Math.max(0,d-0.25));pend=null}});
+function play(k){if(cur!==k)load(k,0,true);else au.play().catch(()=>{})}
+function setStep(k,s){const c=clips[k];if(c.fixed||c.s===s)return;const old=c.s;c.s=s;paint(k);
+ if(cur===k){const playing=!au.paused,t=au.currentTime||0;load(k,t*F[old]/F[s],playing)}}
+function sync(){document.querySelectorAll('.clip').forEach(e=>{e.querySelector('button.play').textContent=(+e.dataset.k===cur&&!au.paused)?'❚❚':'▶'})}
+document.body.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('play')){const k=+b.closest('.clip').dataset.k;if(k===cur&&!au.paused)au.pause();else play(k);return}
+ if(b.closest('#gdial')){const s=+b.dataset.s;paintG(s);clips.forEach((c,k)=>setStep(k,s));return}
+ if(b.closest('.dial')){setStep(+b.closest('.clip').dataset.k,+b.dataset.s);paintG(-1)}
+});
+document.body.addEventListener('input',e=>{const t=e.target;if(t.type!=='range')return;const k=+t.closest('.clip').dataset.k;
+ const frac=t.value/1000;if(cur!==k){load(k,null,false);au.addEventListener('loadedmetadata',()=>{au.currentTime=au.duration*frac},{once:true})}else if(au.duration)au.currentTime=au.duration*frac});
+au.addEventListener('timeupdate',()=>{if(cur===null)return;const e=el(cur);e.querySelector('.t').textContent=fmt(au.currentTime);if(au.duration)e.querySelector('input[type=range]').value=au.currentTime/au.duration*1000});
+au.addEventListener('play',sync);au.addEventListener('pause',sync);
+au.addEventListener('ended',()=>{if($('#auto').checked&&cur<clips.length-1&&!clips[cur].fixed&&!clips[cur+1].fixed){const nk=cur+1;play(nk);el(nk).scrollIntoView({block:'center',behavior:'smooth'})}else sync()});
+$('#choices tbody').innerHTML=DATA.choices.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+</script>

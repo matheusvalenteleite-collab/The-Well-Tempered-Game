@@ -182,6 +182,45 @@ a switch that is off by default. Workers report findings and clips, never progre
 | VOCAL SYNTH and SOLO VOICES (II/10 on SOLO VOICES) | 4 | study (big); waits until after the CHORINHO, PSYCH and fault rounds (the owner) |
 | every other instrument | | the owner's input awaited |
 
+## Handoff to the Baroque ensemble session (1 Dec 2026)
+
+The coordinator split off one project for a dedicated session (decision numbers D1270-D1279): **(a) ORCHESTRA & ORGAN rebuilt toward
+historically informed performance, (b) the VOCAL SYNTH / SOLO VOICES study (singers that sound like singers), (c) the Mass in B minor's
+articulation**. The owner's words: docs/BACKLOG.md's TOP PRIORITY item ("a canonic baroque instrument able to play through all of these
+pieces in a style close to historically accurate performance … integrate the voices/singing … to clearly mark the difference between
+orchestra and singers"). This session keeps everything else in the tracker.
+
+**The Mass's articulation, done so far**
+- Study and plan: `docs/research/MASS-B-MINOR-ARTICULATION.md` (sources: the 1733 Dresden parts, D-Dl Mus.2405-D-21, public domain,
+  https://digital.slub-dresden.de/id278110185; the autograph P 180 not seen, Bach Digital was down; editions: Smend NBA II/1 1954, Rifkin
+  Breitkopf 2006, Wolf Bärenreiter 2010, Leisinger Carus: a private check only, D366; per-movement plan; order after Kyrie I: Et in terra
+  pax, Qui sedes, the trumpet choruses).
+- The owner's rulings (1 Dec): Bach's p/f played as modest terraced loudness (as Busoni's levels in the fugues); the Domine Deus keeps
+  the later score's even notes (no Lombard rhythm).
+- **Kyrie I prototype (D1189)**: page https://claude.ai/artifact/59xjhHfqwQkxmuEbwxLA2M (bars 1-12 and 28-40: A today on SWITCHED-ON,
+  B the print's marks, C B + the words rule + D1169's SM on unmarked instrument notes, D C on ORCHESTRA & ORGAN, with A on ORCHESTRA &
+  ORGAN as reference; the owner's pick pending, via the coordinator).
+  - The print's marks: `docs/wtc/readings/mass/bwv232-01-print.json` (618 slurs and 6 p/f kept where kuwitt's CC0 encoding of the 1856
+    BGA and CCARH's MuseData agree; CCARH is rights-reserved, a check only; Dresden violin I bars 1-13 checked by eye: every printed slur
+    there), built by `tools/touch/listening-session/mass-kyrie1-print.py`; `docs/wtc/readings/mass/README.md`.
+  - The words rule: `docs/wtc/readings/mass/bwv232-01-words.json` (the print + 369 melismas joined) and `src/touch/music-articulation.ts`'s
+    `words` option (a new syllable a fresh start, a stressed syllable held a little longer, never louder; a rough Latin stress rule). The
+    game has the full Latin underlay for the Mass's sung lines.
+  - Renders: `tools/touch/listening-session/render.cjs` (READING=, NO_READING=1, FROM_BAR, TO_BAR, PAD, ARTIC); the clips were in this
+    session's scratchpad (ephemeral): the page holds them.
+  - Nothing is loaded by the game yet: the readings sit outside the editions tools/touch/readings.ts reads.
+- Related: the Mass's big choruses default to SWITCHED-ON, CLASSIC CHIP or SID 64 by movement (D1192); the Mass's voice colours (BACKLOG);
+  the period reading's sound gate (D1188, `readings.ts` NOT_PERIOD: ORCHESTRA & ORGAN is among the modern sounds that do not take the
+  period rules; revisit when it becomes a HIP ensemble).
+
+**ORCHESTRA & ORGAN and the singers: what is known**
+- The owner: ORCHESTRA & ORGAN "very low quality", "not in love with the instrument as a whole", but impressed by the clarity of I/8's
+  middle voices (this file, "Per instrument"); VOCAL SYNTH and SOLO VOICES: "some voices sometimes human … many more often sound like
+  artificial instruments"; II/10 on SOLO VOICES "a machine that is broken": quick runs artificial, no vowels.
+- The winds' joined-note fault (a string's bow change at every join) was fixed for every sampled wind (D1182, default D1183): check the
+  orchestra's winds benefit; ZELENKA TRIO and BAROQUE BAND are the period-instrument references in the game.
+- A plan study was started here and stopped unfinished at the split: nothing from it was committed.
+
 ## Where things stand (1 Dec 2026)
 
 Nothing in the game has changed. The listening session (2 versions) renders every instrument on its default piece (A) and a researched

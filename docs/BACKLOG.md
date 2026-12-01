@@ -3,7 +3,7 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass and the many-voice pieces (owner, 1 December 2026)
+## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass, the vocal works and the orchestral music (owner, 1 December 2026; plan approved, D1251)
 
 The owner: "we still should attempt to have a canonic baroque instrument able to play through all of these pieces in a style close to
 historically accurate preformance. the closest we have so far is the orchestra + organ instrument. but it is very low quality so far,
@@ -21,6 +21,12 @@ The owner: today's style, an improved version still to be worked out, not the pe
 from both: D1188, `readings.ts` NOT_PERIOD, which also withholds it from ORCHESTRA & ORGAN, FLUTE & HARP, BACH BRASS and the
 WIND QUINTET trial). "Piano is a modern instrument and sounds better with today's style … but will not be identical to the
 period rules"; STRING CONSORT "to my ears is more like a modern string quartet". A listening page before any build.
+
+## Low priority: Clavier-Übung III's six large hymn settings, less boring (owner, 1 December 2026; D1250)
+
+The owner: "the hymns are sounding ok. the only issue is that they're quite boring. but making them sound better is not a high
+priority task". BWV 669, 670, 671, 678, 680, 682 (D1202) approved as they are. Later: livelier registration, tempo and
+articulation within the print and Bach's headings; a listening page first.
 
 ## Gestures idea: JAZZ QUARTET's piano, blues-y and jazz-y hands (owner, 1 December 2026; for a gesture batch, not started)
 
@@ -66,6 +72,9 @@ fugues' route (D1169: the subject alike at every entry, the beat; E, S, M):
    Confiteor), with sources; what the 1733 parts (Dresden) and the autograph mark.
 2. A reading per movement (where the voices sing: by the words; where the instruments play: the slurs and dots of the parts).
 3. Prototypes on a listening page (A today, B researched), on the sounds now fitted (D1192), the owner choosing.
+Done: the research (docs/research/MASS-B-MINOR-ARTICULATION.md); the owner's rulings (1 Dec: *p*/*f* as modest terraced levels;
+the Domine Deus in even notes). **Kyrie I's prototype rendered (D1189: the print's 618 slurs and six *p*/*f*, the words' melismas,
+SM; clips A-D), waiting for the owner's ear**; next, by his pick, Et in terra pax (the study's order).
 Related, open: the voices' colours too alike (below), the many-voice drawing (below).
 
 ## Mass in B minor: two voices drawn in the same or nearly the same colour (owner, 1 December 2026)
@@ -91,6 +100,27 @@ For the Mass in B minor above all, and every piece with many voices.
 ## THE INSTRUMENT RESEARCH PROJECT (opened 1 December 2026, D1165; the owner's top priority after the gestures)
 
 Brief and every note of the owner's, instrument by instrument: **docs/INSTRUMENT-PROJECT.md** (CHORINHO incl. an improved II/1 prelude for the next listening page, its pandeiro and a subject-only cuíca; ABBEY ROAD as The Beatles; PSYCH's flute lag and alto; BOSSA NOVA's drum hiss and held bass, GUITAR QUARTET and MUZAK; VAUDEVILLE into ACCORDION; BWV 903's articulation and trills; FLUTE & HARP against the other ensembles; ORCHESTRA & ORGAN; the harpsichord). **Priority, the owner: researched articulation beyond the WTC fugues and the Art of Fugue** (PSYCH II/22 "sounds much better, even in band instruments"). Nothing analysed or changed yet; the listening page is https://claude.ai/artifact/KvWUeW39abytuQvo93rxRo (renderer: tools/touch/listening-session/).
+
+## ORGAN WORKS: HANDOFF (organ session, 1 Dec 2026 evening; the next organ session starts here)
+
+**Done:** the five organ fugues live (WTC 3.61, D1200). On dev, not deployed: seven organ works back at their own tempo with shared runs (D1201), and Clavier-Übung III's six large cantus settings 669, 670, 671, 678, 680, 682 (D1202). Their listening page, with the coordinator for the owner: https://claude.ai/artifact/1GUDXZoXbao6VgWqXwbQNU (public/dev/cu3-cantus/). The cantus pieces go live only after the owner hears that page.
+**Next, in the owner's order (1 Dec):**
+1. CU3 684, 686, 688 (Commons MIDI only: clean up the octaves and read them against BG Band 3, pp. 224, 229, 234), and 689's open print check (bar 66; CU3-MANUALITER-FIXES.md).
+2. The Orgelbüchlein's Passiontide (618-624), then the later seasons.
+3. BWV 582's open tempo points: the Adagio of bar 291 and the fermata of bar 285.
+4. Then the keyboard suites (with the print-reading session's docs/research/KEYBOARD-SUITES-PRINT-READING.md).
+**How (copy D1202):**
+- A spec in tools/touch/more-bach.ts (CU3_CANTUS). Then regenerate: `node tools/touch/more-bach.ts`, `node tools/touch/extras-index.ts`, `node tools/tempi/more-bach.ts`, `node tools/touch/octaves/seats.ts`.
+- Registration in presets.ts `pieces`; PIECE_SOUND; tempo in REFERENCE plus NEVER_SLOWED and SHARED_RUNS (never slow a piece for playability, the owner's ruling).
+- Update the count tests: more-bach, d343, d1131/d1143/d1160 ids, d363, chip-presets/d297 regexes, d640 totals.
+- Phone bass check: data/sources/organ-fugues/listening/render.cjs, then measure.py (pedal ≤ 6 LU), then encode.cjs for the page (clips like cu3-cantus.json).
+**Traps:**
+- Mutopia signs written on a tied note's continuation are silently dropped: set `signSplitsTie` (670).
+- A sign on a note the band takes is lost unless `bandOrnaments` (680).
+- Restart `npx vite --port 5321` after code changes before rendering (D1140).
+- Page element ids must not start with a digit (prefix them).
+- The BG Band 3 print: archive.org; BG page = PDF page − 16.
+- Decision numbers: this work's block is D1200-D1209 (D1203 next); fetch first, numbers clash.
 
 ## Organ fugues (BWV 578, 542, 537, 543 prelude and fugue, 544): research merged, build begun (1 December 2026)
 
