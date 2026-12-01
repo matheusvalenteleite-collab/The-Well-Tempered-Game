@@ -255,7 +255,7 @@ First run:
 
 ## Partita 4 (BWV 828), tenth run (1 December 2026): every page read by eye; the suite is done as far as the stored sources allow
 
-Files: `data/sources/bach-828/signs/print/read.tsv` (about 85 rows, with the page notes as comments) and `signs.json` (resolved against verits99). BG 3 pp. 82-101, PDF 98-117. No tempo word in any of the seven movements (the movements' headings are "Ouverture.", "Allemande.", "Courante.", "Aria.", "Sarabande.", "Menuet.", "Gique.").
+Files: `data/sources/bach-828/signs/print/read.tsv` (77 rows, with the page notes as comments) and `signs.json` (resolved against verits99). BG 3 pp. 82-101, PDF 98-117. No tempo word in any of the seven movements (the movements' headings are "Ouverture.", "Allemande.", "Courante.", "Aria.", "Sarabande.", "Menuet.", "Gique.").
 
 - **Metre changes.** Ouverture: ¢ (cut time) for the slow opening (bars 1-18), then **9/8** from the second ending on (the repeat sign after the first ending, then "9/8"; the fast fugal section). Allemande C; Courante 3/4 (the lower figure is blurred in the scan, three quarter-note beats to the bar); Aria 2/4; Sarabande 3/4; Menuet 3/4; Gigue 9/16.
 - **Signs, by movement** (all plain short trills, `prall`, unless said):
@@ -267,4 +267,4 @@ Files: `data/sources/bach-828/signs/print/read.tsv` (about 85 rows, with the pag
   - **Menuet:** five trills (bars 1, 2, 4, 5 and the last of the fifth system); the sign over bar 4's E5 is a long trill with a slur. Fermata at the end.
   - **Gigue:** **no wavy sign at all** on pp. 98-101; small notes only; fermata at the end.
 - **Not done:** the disagreement bars of Partita 4 (the second note source is Mutopia's share-alike file, not stored: the bars cannot be compared); the small notes were counted by page, not entered one by one (about 75 in the Gigue); some positions in the Ouverture are marked `sure n`.
-- **Rows that did not resolve** (`signs.json` status other than "on verits99's note": 31 of about 85, mostly the Ouverture's second half and the Courante, where verits99's bar numbers or positions differ from the print's): to be matched by pitch and position when the build reaches them.
+- **Rows that did not resolve** (`signs.json` status other than "on verits99's note": 32 of 77, mostly the Ouverture's second half and the Courante, where verits99's bar numbers or positions differ from the print's): to be matched by pitch and position when the build reaches them.
