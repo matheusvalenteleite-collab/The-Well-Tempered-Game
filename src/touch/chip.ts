@@ -144,6 +144,10 @@ export class Chip {
   stolen = 0;
   /** D1088: of those, notes that were not a doubling instrument's (Play.spare); D1096: nor an accompanying instrument's of a big chorus: a sung voice's, the continuo's, a small piece's. */
   stolenOwn = 0;
+  /** D1270: own notes (a voice's, the continuo's) cut before their written end. */
+  stolenSounding = 0;
+  /** D1270: any note cut before its written end. */
+  stolenAnySounding = 0;
   failed = 0;
 
   /** D722: `offline`, a render's context (RECORD YOUR FUGUE's MP3): the chip plays into it, faster than real time. */
@@ -872,6 +876,9 @@ export class Chip {
       if (!old) return;
       old.stolen = true;
       if (!old.spare) this.stolenOwn++;
+      // D1270: a sung voice's or the continuo's note cut while it still sounds (not in its release): what the cap really costs.
+      if (!old.spare && old.end > t) this.stolenSounding++;
+      if (old.end > t) this.stolenAnySounding++;
       try {
         old.sd.stop(t);
       } catch {
