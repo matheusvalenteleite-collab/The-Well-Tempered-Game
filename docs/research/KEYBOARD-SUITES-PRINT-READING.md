@@ -148,6 +148,13 @@ misreads a staff when the clef changes (Sinfonia 59).
   needs a run of its own. Not read: pp. 130-131, the Tempo di Gavotta (pp. 132-133 by my count) and the Gigue (pp. 134-136).
 - Dumps and diffs are done for the Sarabande, Gavotta and Gigue (`print_signs.py dump/diff 830`), but not stored.
 
+## Partita 6, sixth run (1 December 2026): Sarabande, Tempo di Gavotta
+
+- **Method that works for the dense movements:** `print_signs.py signs BWV "Movement"` (new) lists every sign markpearse has by print bar and position; I count each system's signs in the print against that list. Where the counts and places agree the print confirms markpearse; the extras are read by eye.
+- **Sarabande** (pp. 129-130, 3/4, upbeat, 36 bars, no tempo word): 27 short trills, 4 arpeggios (bars 10 both hands, 16 right hand unsure, 18 both hands, 26 left hand), the final fermata, and a small note at the places markpearse has graces (bars 1-3, 11, 15, 22, 26, 35). **The print has 6 trills markpearse lacks** (bars 23 right and left, 27 twice, 30, 32 left). markpearse calls one sign in bar 31 a mordent; the print's looks like the others. verits99 wrong in bar 6 (F natural on the run's second note); verits99 right in bar 7 (C4) and bar 6's Ab4; bar 19's C#4 probably extra. Bars 5, 12, 15, 17, 18 not settled.
+- **Tempo di Gavotta** (pp. 131-132, cut time, an upbeat; BG heads it "Tempo di Gavotta"): one short trill (p. 132, second system, first bar, not placed to a bar) and the final fermata. **A real discrepancy for the build:** verits99 writes every dotted eighth-and-sixteenth pair of this movement as triplet eighths (positions 0.667, 1.667); the print and markpearse have the dotted rhythm. Bars 1, 3, 4, 10, 11, 14, 19, 26, 30. Question for the owner below.
+- **Next:** the Gigue (pp. 133-136), then Partitas 3-5 (spot checks), the French Suites, the English Suites.
+
 ## Partita 6 (BWV 830): BG 3 pp. 116-136, PDF = page + 16
 
 Allemanda (pp. 122-123): signs in `read.tsv`, disagreement bars in `notes.tsv`. BG heads it "Allemande". Common time,
