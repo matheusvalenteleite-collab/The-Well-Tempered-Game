@@ -29,7 +29,7 @@
  * BIG ("the owner: put examples of big timbre changes"): `big` widens SWITCHED-ON's push (the ladder's resonance into
  * self-oscillation, drive ×3) and the shake's top stage.
  *
- * D1177, ROUND THREE (the owner, 1 Dec 2026, on round two's page: "A Moog ladder. Scoop. Graded but i still found it too shy";
+ * D1178, ROUND THREE (the owner, 1 Dec 2026, on round two's page: "A Moog ladder. Scoop. Graded but i still found it too shy";
  * GAME BOY "Echo", "Duty and crush", "No tremolo, but directly stutter from the beginning, but a cooler stutter that reaches
  * arpeggiator-likeness?", the chorale's arpeggio "super cool … this seems like what shaking ought always do on gameboy"; TOMITA's
  * echo, scoop and vibrato "too shy", "not well designed"; "be more creative"). The picks are the defaults; new candidates:
@@ -82,17 +82,17 @@ export const LAB = {
   gb: { sweepCents: 1200, sweepS: 0.06, echoes: 3, echoGain: 0.45, bits: [4, 2] as const, tremHz: 9, arpStep: 1 / 30, stutterDecay: 0.05 },
   /** TOMITA: the echo's send at full push (× the patch's), the dry trim at full, the vibrato. */
   tom: { sendMax: 6, dryDb: -0.5, vibCents: 45 },
-  /** D1177 SWITCHED-ON graded2: the stages' thresholds, the vibrato, the sample-and-hold's reach (cents) and the resonance it adds, the gate. */
+  /** D1178 SWITCHED-ON graded2: the stages' thresholds, the vibrato, the sample-and-hold's reach (cents) and the resonance it adds, the gate. */
   graded2: { snh: 0.3, gate: 0.6, vibCents: 50, snhCents: 2400, snhRes: 2.2, gateDepth: 1, gateDuty: 0.5 },
-  /** D1177 GAME BOY arp: the stages' thresholds (eighths, sixteenths, the arpeggiator, the chord blur), the stutter's decay (× the step). */
+  /** D1178 GAME BOY arp: the stages' thresholds (eighths, sixteenths, the arpeggiator, the chord blur), the stutter's decay (× the step). */
   arp: { eighths: 0.05, sixteenths: 0.35, arpeggio: 0.6, blur: 0.85, decay: 0.35, floor: 0.12 },
-  /** D1177 TOMITA: the throw (times × the beat, feedback, wow, wet at full), the distance (lowpass Hz at full, the space's send ×), the swoop, the rotary. */
+  /** D1178 TOMITA: the throw (times × the beat, feedback, wow, wet at full), the distance (lowpass Hz at full, the space's send ×), the swoop, the rotary. */
   throw: { left: 0.75, right: 1, feedback: 0.72, wowHz: 0.55, wowS: 0.004, wet: 0.75, lp: 2600, hp: 350, keepS: 5, distLp: 900, distSend: 8, dryDb: -2 },
   swoop: { fromCents: -1200, overCents: 60, upS: 0.1, settleTau: 0.05, sweepFrom: 1.2, sweepTo: 7, sweepQ: 7, sweep: 3, burst: 6, burstS: 0.45 },
   rotary: { vibCents: 70, vibHz: 5.6, slowHz: 6.5, fastHz: 9, dopplerCents: 30, trem: 0.85, wob: 1800, whirl: 0.6 },
 } as const;
 
-/** D1177: the breath's colour (patchNote's breath noise; the owner: "a weird low hiss"): "pitch" today's (a band at twice the pitch, so a
+/** D1178: the breath's colour (patchNote's breath noise; the owner: "a weird low hiss"): "pitch" today's (a band at twice the pitch, so a
  * low note's breath is a low rush), "air" (above max(1.2 kHz, 1.2 × the pitch), centred at max(3 kHz, 2 × the pitch), each note's noise
  * from its own place in the loop). A listening-page switch: today's stays until the owner hears it. */
 export const BREATH_LAB: { air: boolean } = { air: false };
