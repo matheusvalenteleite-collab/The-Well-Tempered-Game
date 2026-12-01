@@ -12,6 +12,7 @@ const TRILL_KEY_OVERLAP = 0.015;
 import { follow, joins } from "../../touch/phrasing.ts";
 import { MECH } from "../mechanics.ts";
 import { choroFluteOn, choroTongued } from "../../touch/choro-flute.ts";
+import { windJoin, windOf } from "../../touch/wind-art.ts";
 import { wholeAsks } from "../../touch/whole-marks.ts";
 import { withForm } from "../../touch/fugue-form.ts";
 import { emitMusic } from "../../touch/music-events.ts";
@@ -217,9 +218,15 @@ export function step(self: ProtoGame): boolean {
       }
       return null;
     };
-    const bowIn: Play = choro ? (jn.legato ? (tongued(n.on, n.dur) ? { bowChange: true } : { slur: true }) : {}) : bowed && jn.legato ? (place === "mid" || place === "last" ? { slur: true } : { bowChange: true }) : {};
-    const nx = choro && jn.tie ? nextIn() : null;
-    const bowOut: Play = choro ? (jn.tie ? { give: tongued(n.on + n.dur, nx?.dur ?? n.dur) ? "bow" : "slur" } : {}) : bowed && jn.tie ? { give: place === "first" || place === "mid" ? "slur" : "bow" } : {};
+    // D1182 (MECH.windArt "piece"): every other wind likewise, by its own players' way (wind-art.ts windJoin: choro, baroque, swing, bossa,
+    // classical; the classical family by the reading's slurs, D429); a soft legato tongue (d) its own entry.
+    const wind = bowed && !choro ? windOf(vv.patch) : null;
+    const joinAt = (on: number, dur: number, at?: string) => windJoin(wind!, inBar(self.f, on), dur, beatOf(self.f, on).ticks, at);
+    const wj = wind && jn.legato ? joinAt(n.on, n.dur, place) : null;
+    const nx = (choro || wind) && jn.tie ? nextIn() : null;
+    const wOut = wind && jn.tie ? (place === "first" || place === "mid" ? "s" : joinAt(n.on + n.dur, nx?.dur ?? n.dur)) : null;
+    const bowIn: Play = choro ? (jn.legato ? (tongued(n.on, n.dur) ? { bowChange: true } : { slur: true }) : {}) : wj ? (wj === "s" ? { slur: true } : wj === "d" ? { bowChange: true, softTongue: true } : { bowChange: true }) : bowed && jn.legato ? (place === "mid" || place === "last" ? { slur: true } : { bowChange: true }) : {};
+    const bowOut: Play = choro ? (jn.tie ? { give: tongued(n.on + n.dur, nx?.dur ?? n.dur) ? "bow" : "slur" } : {}) : wOut ? { give: wOut === "s" ? "slur" : "bow" } : bowed && jn.tie ? { give: place === "first" || place === "mid" ? "slur" : "bow" } : {};
     // D355: the band's colour where the note starts (colour.ts).
     // D513: and the form's (a subject zone, an episode, the climax): its shelf, room and registration, its level below.
     // D1136: a piece with its own organ line-up (Preset.pieces: the Orgelbüchlein, BWV 582) keeps each line's colour fixed for the piece, as
