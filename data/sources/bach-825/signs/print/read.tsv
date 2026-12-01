@@ -1,0 +1,26 @@
+# Partita 1 (BWV 825), signs read by eye from the Bach-Gesellschaft print, Band 3 (1853), pp. 46-55 (archive.org PDF pages 62-71).
+# movement	bar	staff	pos	pitch	sign	sure	note
+# --- Praeludium (p. 46-): two bars to a system; bars numbered once through from the first full bar. Short wavy signs print as "w" or "n" (same sign, different inking); all read as prall.
+Praeludium	1	R	0.5	Bb4	prall	y	over the first beamed group (Mutopia: Bb4)
+Praeludium	1	R	2.5	Bb4	prall	y	"n" shape, over the third beat's group (Mutopia: Bb4)
+Praeludium	2	R	0.5	Bb4	prall	y	Mutopia: Bb4
+Praeludium	4	L	2.5	F3	prall	y	"n" over the left hand's third-beat group (Mutopia: F3)
+Praeludium	5	L	0.5	F3	prall	y	Mutopia F3
+Praeludium	5	L	2.5	F3	prall	y	Mutopia F3
+Praeludium	9	R	0.5	D4	prall	y	inner voice (D4 in Mutopia)
+Praeludium	9	R	2.5	D4	prall	y	inner voice (D4 in Mutopia)
+Praeludium	10	L	0.5	?	prall	y	"n" over the left hand's first group: Mutopia has NO sign here (its bar 10 is one of its disagreement bars)
+Praeludium	11	R	0.5	?	prall	y	three-humped sign over the first sixteenth group; Mutopia has NO sign in bar 11
+Praeludium	11	R	1.5	?	prall	y	three-humped, over the next group (beat 2 of the upper line); Mutopia none
+Praeludium	12	R	0.5	C5	prall	y	Mutopia C5
+Praeludium	12	R	2.5	C5	prall	y	Mutopia C5
+Praeludium	13	R	3.5	E5	prall	y	three-humped, over the last eighth; Mutopia E5
+Praeludium	17	L	0.5	F2	prall	y	Mutopia F2
+Praeludium	17	L	2.5	F2	prall	y	Mutopia F2
+Praeludium	18	L	0.5	F2	prall	y	Mutopia F2
+Praeludium	18	R	3.5	A4	prall	y	three-humped, over the last eighth (Mutopia A4)
+Praeludium	19	R	0.5	?	prall	y	Mutopia Bb4 (other octave)
+Praeludium	19	R	2.5	Bb4	prall	y	Mutopia Bb4
+Praeludium	20	R	0.5	Bb4	prall	y	Mutopia Bb4
+Praeludium	21	R	0	chord	fermata	y	final chord
+Praeludium	21	L	0	chord	fermata	y
