@@ -93,7 +93,7 @@ if(DATA.extra){$('#extra').innerHTML=`<h2>${esc(DATA.extra.title)}</h2><p class=
 const el=k=>document.querySelector(`.clip[data-k="${k}"]`);
 const srcOf=c=>'audio/'+(c.fixed?c.key:c.key+'-t'+c.s)+'.mp3';
 function paint(k){const c=clips[k],e=el(k);e.querySelectorAll('.dial button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===c.s)));
- if(!c.fixed){e.querySelector('.bars').textContent=`bars 1–${c.bars[c.s]}`;e.querySelector('.d').textContent=fmt(c.secs[c.s])}else e.querySelector('.d').textContent=fmt(c.secs)}
+ if(!c.fixed){e.querySelector(".bars").textContent=c.bars[c.s]?`bars 1–${c.bars[c.s]}`:"first 70 s";e.querySelector('.d').textContent=fmt(c.secs[c.s])}else e.querySelector('.d').textContent=fmt(c.secs)}
 clips.forEach((c,k)=>paint(k));
 $('#gdial').innerHTML=dialHTML(-1);
 function paintG(s){$('#gdial').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===s)))}
