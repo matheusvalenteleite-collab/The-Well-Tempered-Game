@@ -2,6 +2,8 @@
 // the start of PLAY FROM HERE, the scrubber's miniature map. Nothing here touches the audio or the score. docs/design/LISTEN-MODE.md.
 import { barAt, barStart, beatOf, type TouchFugue } from "../touch/fugue.ts";
 import { formOf, type SeamKind } from "../touch/form-points.ts";
+import { tempoOf } from "../touch/tempi.ts";
+import { stepTempi } from "./tempo-steps.ts";
 
 export interface ListenSection {
   name: string;
@@ -85,4 +87,29 @@ export function mapOf(f: TouchFugue, bins = 200): { lines: Uint8Array[]; section
     return a;
   });
   return { lines, sections: sectionsOf(f).map((s) => s.from / Math.max(1, f.length)) };
+}
+
+/** D1300: LISTEN's speeds: STUDY (half the default, for a novice to hear every note), then the game's three steps. */
+export type ListenSpeed = "study" | "slow" | "default" | "fast";
+export const LISTEN_SPEEDS: readonly ListenSpeed[] = ["study", "slow", "default", "fast"];
+/** The tempo (quarter notes a minute) of a speed for a piece: the game's own steps where it has them (SLOW·DEFAULT·FAST), else 0.75× · 1× · 1.25× its tempo. */
+export function listenBpm(id: string, speed: ListenSpeed): number {
+  const steps = stepTempi(id);
+  const d = steps ? steps.default : tempoOf(id);
+  if (speed === "study") return Math.max(20, Math.round(d / 2));
+  if (steps) return steps[speed];
+  return Math.round(d * (speed === "slow" ? 0.75 : speed === "fast" ? 1.25 : 1));
+}
+export const nextSpeed = (s: ListenSpeed): ListenSpeed => LISTEN_SPEEDS[(LISTEN_SPEEDS.indexOf(s) + 1) % LISTEN_SPEEDS.length];
+
+/** A loop of the section a tick is in (null: the piece has no sections). */
+export function loopOf(secs: readonly ListenSection[], tick: number): { from: number; to: number } | null {
+  const s = sectionAt(secs, tick);
+  return s ? { from: s.from, to: s.to } : null;
+}
+
+/** "HEAR IT FROM BAR n": where LISTEN begins after the crowd left at bar `failedBar`: two bars before it (never before bar 1). */
+export function hearFrom(f: TouchFugue, failedBar: number): number {
+  const bar = Math.max(1, failedBar - 2);
+  return bar <= 1 ? (f.bars[0]?.on ?? 0) : barStart(f, bar);
 }
