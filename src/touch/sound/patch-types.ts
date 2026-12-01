@@ -185,6 +185,8 @@ export interface Patch {
    * pluck is heard as its own entrance, not a blur in the cello's attack); `phoneLevel` its level on a phone, where it differs.
    */
   double?: { patch: Patch; level: number; phoneLevel?: number; pan?: number; late?: number };
+  /** D1275 (trial), CAPELLA's continuo: the violone's 16′, the line an octave below on its own instrument (chip/voice-note.ts). */
+  sub?: { patch: Patch; level: number; phoneLevel?: number; pan?: number; late?: number };
   /**
    * D503, the vibraphone's motor (chip.ts sampledNote; the Iowa recordings are motor off): the resonators' discs
    * turning, the level beaten at `rate` Hz down to 1 - `depth`, coming in over `rise` s after the strike (the bar's

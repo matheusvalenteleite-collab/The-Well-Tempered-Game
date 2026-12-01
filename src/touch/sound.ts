@@ -94,7 +94,7 @@ export function sampledNow(): SampledId[] {
   // TRIAL: and a doubling instrument's (Patch.double: BAROQUE BAND's continuo harpsichord). D504: and a continuo's (Patch.continuo).
   const pts: Patch[] = ids.flatMap((id) => {
     const p: Patch = PATCHES[id];
-    return [p, ...(p.double ? [p.double.patch] : []), ...(p.continuo ?? []).map((c) => c.patch)];
+    return [p, ...(p.double ? [p.double.patch] : []), ...(p.sub ? [p.sub.patch] : []), ...(p.continuo ?? []).map((c) => c.patch)];
   });
   return [...new Set(pts.map((p) => p.sample).filter((s): s is SampledId => !!s))];
 }

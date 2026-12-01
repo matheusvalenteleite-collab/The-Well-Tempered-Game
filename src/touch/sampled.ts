@@ -210,6 +210,10 @@ export const PERIOD: Record<string, Bake> = {
   // FLUTE & HARP: VSCO 2 CE's concert harp (harp/, the Lab's, CC BY 3.0: every third or so, E1-F7), plucked; at full fidelity as the consort's.
   vaudXylo: { folder: "xylophone", rate: 32000, lp: 11000, bits: 16 },
   seaHarp: { folder: "harp", rate: 32000, lp: 11000, bits: 16 },
+  // D1275 (trial), CAPELLA's orchestra: VSCO 2 CE's straight-toned (non-vibrato) solo contrabass as the violone 16' and flute
+  // (tools/playback/capella/build_capella_vsco.py; CC0), held on the made loop. (Its violins and violas read the bow's pp sets above.)
+  capViolone: { folder: "capViolone", rate: 32000, lp: 11000, bits: 16, loop: true },
+  capFluteNV: { folder: "capFluteNV", rate: 32000, lp: 11000, bits: 16, loop: true },
 };
 /**
  * D297: a period set's notes are kept at this share of the decoded rate (22.05 or 24 kHz, a rate every
@@ -279,6 +283,9 @@ const VSCO_CENTS: Record<string, Record<string, number>> = {
   brassTromboneMf: { E2: 36.7, G2: 7.4, As2: 2.4, Cs3: -0.7, E3: -1.7, G3: 9.0, As3: 4.5, Cs4: 10.6, E4: -1.1, G4: 20.6, As4: 13.4, C5: 8.7 },
   brassBassP: { As1: 3.1, C2: 3.6, Ds2: -11.9, Fs2: -7.7, A2: -12.2, C3: -0.3, Ds3: 0.8, Fs3: -13.0, A3: 5.7, C4: -3.7, Ds4: 9.4, G4: -16.2 },
   // D547 (build_altoflute.py: autocorrelation over 0.4-1.6 s of each note as built; Iowa's alto flute plays sharp at ff, up to a third of a semitone).
+  // D1275: build_capella_vsco.py's notes, measured (autocorrelation over 0.4-1.6 s).
+  capViolone: { G1: 0.2, As1: 0.6, A2: 0.9, B3: -4.9, Cs3: -0.9, C2: 0.1, D2: 0.5, E1: -1.2, E2: -0.3, E3: 0.2, Fs1: 0.5, Fs2: 0.1, Gs2: 5.9, Gs3: -0.7 },
+  capFluteNV: { A4: -0.1, A5: 0.1, A6: 0.1, C4: 1.3, C5: 0.1, C6: 1.6, C7: 0.1, E4: -0.6, E5: 0, E6: 0.1 },
   altoFlute: { G3: 4.4, As3: -9.8, Cs4: -16.6, E4: 17.6, G4: 27.6, As4: -0.8, Cs5: 5.6, E5: 21.2, G5: 30.4, As5: 32.7, Cs6: 25.4, F6: 29.6 },
   choirAahs: { B3: -12.4, B4: -0.3, D4: -20.2, D5: -25.3, F3: -25.7, F4: -11.9, F5: -4.4, Gs3: -32.1, Gs4: 6.8 },
   // D504 (tools/playback/trio/build_trio.py): Iowa's notes retuned to their names by resampling (measured over each
@@ -338,6 +345,9 @@ const SHORT: Record<string, Record<string, number>> = {
   violaSoloFf: allOf("violaSoloFf", 4.5),
   // D547: build_altoflute.py's notes, every one 4.3 s.
   altoFlute: allOf("altoFlute", 4.3),
+  // D1275: build_capella_vsco.py's notes, every one 4.3 s.
+  capViolone: allOf("capViolone", 4.3),
+  capFluteNV: allOf("capFluteNV", 4.3),
   // D504: build_trio.py's lengths.
   trioOboe: allOf("trioOboe", 3.4),
   trioOboeMf: allOf("trioOboeMf", 3.4),
@@ -623,7 +633,7 @@ export const TIMP_MIDIS: readonly number[] = [41, 47, 49, 52, 55];
 /** The folder of public/samples a set's files are in (D297: a period set's, its folder's; D514: a kit's, drums/<kit>; D523: the rock kit's). */
 export const folderOf = (set: string) => (set === ROCK_KIT_SET ? "drums/bigRusty" : (KIT_FOLDER[set as KitSet] ?? LAYER_SET[set]?.folder ?? PERIOD[set]?.folder ?? set));
 
-export type SampledId = "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp";
+export type SampledId = "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp" | "capViolin" | "capViola" | "capViolone" | "capFlute";
 
 export interface SampledInstrument {
   /** The recordings (a folder of public/samples). */
@@ -780,6 +790,13 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   capT: { set: "voxTen_a", vowels: { e: "voxTen_e", i: "voxTen_i", o: "voxTen_o", u: "voxTen_u" }, plucked: false, gain: 2.2, maxShift: 3 },
   capB: { set: "voxBas_a", vowels: { e: "voxBas_e", i: "voxBas_i", o: "voxBas_o", u: "voxBas_u" }, plucked: false, gain: 2.2, maxShift: 3 },
   capTimp: { set: "timpLoud", plucked: true, gain: 1.6, maxShift: 5 },
+  // D1275 (trial), CAPELLA's orchestra: the strings on TinySOL's pp (the lightest bow and the least vibrato the game's
+  // recordings hold, ±5 cents measured against the VSO2 violin's ±10; written 4 dB under, BOW_LAYER_GAIN given back here);
+  // the violone and the flute straight-toned (VSCO's non-vibrato, ±1.4 and ±0.5 cents).
+  capViolin: { set: "violinSoloPp", plucked: false, gain: 1.8 * 10 ** (4 / 20) },
+  capViola: { extend: { up: 5 }, set: "violaSoloPp", plucked: false, gain: 2.2 * 10 ** (4 / 20) },
+  capViolone: { extend: { down: 3, up: 5 }, set: "capViolone", plucked: false, gain: 2.2 },
+  capFlute: { extend: { down: 2 }, set: "capFluteNV", plucked: false, gain: 2.2, maxShift: 3 },
   violin16: { set: "violin16", plucked: false, gain: 2.2 },
   flute16: { set: "flute16", plucked: false, gain: 2.2 },
   harpsi16: { set: "harpsi16", plucked: true, gain: 1.8 },

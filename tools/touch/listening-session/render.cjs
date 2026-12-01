@@ -7,6 +7,8 @@ const list = JSON.parse(fs.readFileSync(process.env.LIST || (__dirname + '/piece
 const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '', NO_READING = !!process.env.NO_READING;
 // D1189: FROM_BAR / TO_BAR render a passage (bars inclusive; else bar 1 to MAXS); ARTIC=subject,metre,words gives the piece the band's
 // articulation by the music (src/touch/music-articulation.ts, D1173; words: D1189) on this render's sound only (the game untouched).
+// D1275: UNSET=<patch>.<field>,... renders without those patch fields (CAPELLA's violone: UNSET=capContinuo.sub); the game untouched.
+const UNSET = process.env.UNSET || '';
 const TUNING = !!process.env.TUNING, MUTE = process.env.MUTE || '', PAD = process.env.PAD || 0, FROM_BAR = +(process.env.FROM_BAR || 0), TO_BAR = +(process.env.TO_BAR || 0), ARTIC = process.env.ARTIC ? Object.fromEntries(process.env.ARTIC.split(',').map((k) => [k, true])) : null;
 // D1166: READING=<wtc-reading/2 file> plays the piece by that reading (injected for this render only; the game is untouched).
 const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
@@ -35,7 +37,7 @@ const INJECT = process.env.READING ? (() => {
     await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE]) => {
+    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE, UNSET]) => {
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras(); await fm.loadPiece(id);
@@ -52,6 +54,7 @@ const INJECT = process.env.READING ? (() => {
       const { tempoOf } = await import('/src/touch/tempi.ts');
       const { loadColours } = await import('/src/touch/colour.ts');
       await loadColours().catch(() => {});
+      for (const path of UNSET.split(',').filter(Boolean)) { const [k, fld] = path.split('.'); const { PATCHES } = await import('/src/touch/sound/patches.ts'); delete PATCHES[k][fld]; }
       setPreset(sound); setBacking(true); setDrumStyle(f.id, 'home');
       // D1270: TUNING=game renders at the sound's own tuning (INSTRUMENT DEFAULT, as the game sets it: CAPELLA at A = 415); else as before.
       if (TUNING) { const T = await import('/src/touch/instrument-tuning.ts'); const tu = T.resolveTuning('instrument', sound, f.id); (await import('/src/touch/tuning.ts')).setTuning(tu.id, tu.a); }
@@ -99,7 +102,7 @@ const INJECT = process.env.READING ? (() => {
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
       return { reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, failed: ch.failed, pcm: btoa(s) };
-    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE]).catch((e) => ({ error: String(e) }));
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TUNING, MUTE, UNSET]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${id}${SUF}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
     fs.writeFileSync(`${outDir}/${id}${SUF}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));

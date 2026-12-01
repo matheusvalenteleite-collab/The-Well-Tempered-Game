@@ -265,3 +265,10 @@ D575-D581 (WTC 2.50+, the bands remade after the owner's verdicts): no new files
 Wire copies (D542): every <note>.mp3 here also as <note>.webm (Opus) and <note>.m4a (AAC-LC), transcoded from that MP3
 (tools/playback/codec/transcode.mjs: Opus 64/32/24 kbit/s stereo/mono/low and drums, AAC 80/48/40). Same recordings, same
 sources and licences as the MP3 they were made from, listed above.
+
+D1275, the touch game's CAPELLA trial (its orchestra):
+capViolone/ capFluteNV/   VS Chamber Orchestra 2: Community Edition, Versilian Studios (Sam Gossner). CC0 1.0.
+         Source: https://github.com/sgossner/VSCO-2-CE (Strings/Solo Contrabass/SusNV, its loud layer v3; Woodwinds/Flute/susNV, its
+         soft layer v1): sustained notes without vibrato. Changed: mono; renamed by the pitch each sounds (VSCO's names an octave
+         under); onset kept 1 ms before the attack; held to 4.3 s on a made loop with a 0.3 s fade; each note's level evened
+         (K-weighted); mono 44.1 kHz 80 kbit/s MP3. Script: tools/playback/capella/build_capella_vsco.py.
