@@ -33,6 +33,8 @@ export function recordedSeconds(id: string, bpm: number): number {
 export const DRIFT_S = 0.025;
 /** The fade when it stops for the clock (s): the last chord rings away. */
 export const HALT_S = 0.3;
+/** At the piece's end the recording rings on this long (its last chord, the church's tail), then fades out. */
+export const END_RING_S = 3.5;
 /** How far ahead a start is scheduled (s). */
 const LEAD_S = 0.04;
 
@@ -196,9 +198,9 @@ export class RecordedBand {
     }, (fadeS + 0.1) * 1000);
   }
 
-  /** A pause, a quit, a jump: stopped now (a resume starts it again at the pause point). */
-  stopAll() {
-    this.halt(0.05);
+  /** A pause, a quit, a jump: stopped over `fadeS` (a resume starts it again at the pause point). */
+  stopAll(fadeS = 0.05) {
+    this.halt(fadeS);
     this.lastPos = null;
     this.key = "";
   }
