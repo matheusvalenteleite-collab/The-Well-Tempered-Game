@@ -163,3 +163,28 @@ only); Kyrie I bars 1-4 by today's CAPELLA, the AI choir in its pop setting (Tig
 (E: expressiveness 0.2, Saiun Mellow and Luther Gentle; F: E with gender 0.12, a slightly older, darker colour); Chiaki on the
 soprano and the alto line; the six singers from other distributions and the 29 UFR singers not yet heard, each on Kyrie I's alto
 and tenor lines (bars 1-4). **Voice list priority:** Triton Deluge low (the owner: "a bit weird on the long low notes").
+
+## Round 4 (3 Dec 2026): the owner's verdicts and the shortlist (no decision number yet; D1320-D1324 used up)
+
+**The owner on page 3:** the AI singers "have drastically improved the quality of our vocal instruments". The pop setting (D) "sounds
+super good for our pop instrument". Baroque setting E "seems to go in the right direction … more well-behaved", maybe right for the
+orchestral pieces on the Baroque instrument (more feedback after further work). **Chiaki is an alto** ("on soprano almost doesn't
+reach the highest notes. On alto it sounds better"). Aceloid 01 "very very good and promising … a more serious singer"; A.I.CHI good,
+high quality, close to the pop voices; **Denji: not liked** (dropped); Koe Kugo "ok, but not as good" (low priority); Hoshine Kei
+"really good … one of the best"; TORIKO for a future JAPALOID instrument (backlog, not high priority); the UFR singers all of similar
+high quality, too many to choose from: "you'll have to make a pre-selection yourself".
+
+**The pre-selection** (by the owner's verdicts, then each singer's terms for a free game, then range):
+- **POP CHOIR:** Saiun (soprano; the most permissive terms), Mimosa (alto, E3-E5 by design), Luther (tenor), Tiger Royal (bass).
+  Juliet left out: her terms allow use only inside OpenUtau. Reserves: Lyse (soprano), Chiaki (alto), Tiger Mystic (bass).
+- **Baroque (setting E: expressiveness 0.2, calmer colours):** Saiun Mellow and Yura Opera (sopranos), Hoshine Kei or Chiaki (alto;
+  Kei a countertenor-like colour), Aceloid (tenor), A.I.CHI or Tiger Royal (bass).
+- **Kept out of a game for their terms** (OpenUtau-only use or no derived works): the Fraloids singers and Juliet; Koe Kugo and A.I.CHI
+  allow songs but no sample sets made from their output (only a pre-rendered band, never a live sampled player's voice).
+- **Page 4:** https://claude.ai/artifact/Qj7rPTqG77xEtR7n8qW3Az: the pop cast on Fugue I/1 bars 1-7; two Baroque casts on Kyrie I
+  bars 1-4 (C: Kei alto, A.I.CHI bass; D: Chiaki alto, Tiger Royal bass), with page 3's D and E for comparison.
+
+**The owner's approval (3 Dec, on page 4):** "I approve POP CHOIR cast. I like both A and B." For the Baroque cast: "I approve for now
+Baroque Cast 2, it sounded a bit poppier than it should be, but not a problem for now, because it also sounded quite human and
+pleasing … In the future, we might try out different combinations of singers." So: POP CHOIR = Saiun, Mimosa, Luther, Tiger Royal;
+CAPELLA's Baroque cast (for now) = Saiun Mellow, Yura Opera, Chiaki (alto), Aceloid, Tiger Royal, setting E.
