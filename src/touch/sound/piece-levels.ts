@@ -112,6 +112,9 @@ export const MO_LEVELS: Readonly<Record<string, Readonly<Record<string, { phoneG
   berlinSchool: { "bwv1079-3d": { phoneGain: 0.88 } },
   vocalSynth: { "bwv1079-7": { phoneGain: 0.85 } },
   super16: { "bwv1079-8a": { phoneGain: 0.85 }, "bwv1079-8b": { phoneGain: 0.85 }, "bwv1079-8c": { phoneGain: 0.85 }, "bwv1079-8d": { phoneGain: 0.85 } },
+  // D1265: VAUDEVILLE retired: the Fuga canonica on ZELENKA TRIO measured -25.8 (with its lift), lowered by D715's 1.5 dB at
+  // most (about -27.2 after); the canon in unisono on FLUTE & HARP -28.1, within 1 LU: no level.
+  oboeTrio: { "bwv1079-4": { phoneGain: 0.85 } },
 };
 for (const [sid, lv] of Object.entries(MO_LEVELS)) {
   const p = PRESETS.find((x) => x.id === sid)!;
