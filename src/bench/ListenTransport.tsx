@@ -5,16 +5,17 @@ import { useEffect, useRef, useState, type MutableRefObject, type PointerEvent a
 import { tr } from "../i18n/index.ts";
 import { barAt, type TouchFugue } from "../touch/fugue.ts";
 import { inkOf } from "../touch/voice-inks.ts";
-import { mapOf, scrubTick, sectionAt, sectionsOf, type ListenSpeed } from "./listen.ts";
-import { stepWord } from "./tempo-steps.ts";
+import { mapOf, rateAt, rateBpm, stepRates, scrubTick, sectionAt, sectionsOf, xOfRate } from "./listen.ts";
 
 export interface ListenView {
   bar: number;
   playing: boolean;
   section: string;
   voice: number;
-  /** D1300: the speed. */
-  speed: ListenSpeed;
+  /** D1336: the tempo as a rate over the game's tempo (`base`, quarter notes a minute); `steps`: a pre-recorded band (three steps, no slider). */
+  rate: number;
+  base: number;
+  steps: boolean;
   /** The section's name shown (fades three seconds after the last touch or section change). */
   named: boolean;
 }
@@ -147,7 +148,7 @@ export function ListenSides(p: {
   next: () => void;
   toggle: () => void;
   playHere: () => void;
-  speed: () => void;
+  rate: (r: number) => void;
   close: () => void;
   touched: () => void;
 }) {
@@ -203,13 +204,74 @@ export function ListenSides(p: {
             {view.section ? tr(view.section) : ""}
           </span>
         </div>
-        <button type="button" id="ls-speed" className="ls-btn ls-small ls-speed" aria-label={tr("SPEED")} onClick={p.speed}>
-          {view.speed === "study" ? tr("STUDY 0.5×") : stepWord(view.speed)}
-        </button>
+        {view.steps ? <TempoSteps id={f.id} view={view} apply={p.rate} /> : <TempoSlider view={view} apply={p.rate} />}
         <button type="button" id="ls-play" className="ls-btn ls-pause" aria-label={view.playing ? tr("PAUSE") : tr("LISTEN")} onClick={p.toggle}>
           {view.playing ? "❚❚" : "▶"}
         </button>
       </div>
     </>
+  );
+}
+
+/**
+ * D1336: LISTEN's tempo: a small horizontal slider. The centre (marked) is the game's tempo; left slows it continuously down to STUDY (half),
+ * right speeds it up to 1.6×. The tempo shows while dragging (the beat's number and the share of the game's), and is applied on release.
+ */
+function TempoSlider({ view, apply }: { view: ListenView; apply: (r: number) => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [drag, setDrag] = useState<number | null>(null);
+  const rate = drag !== null ? rateAt(drag) : view.rate;
+  const x = drag !== null ? drag : xOfRate(view.rate);
+  const at = (e: RPointerEvent) => {
+    const r = box.current!.getBoundingClientRect();
+    return Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+  };
+  const word = rate <= 0.5 ? tr("STUDY") : rate === 1 ? tr("GAME'S TEMPO") : `${Math.round(rate * 100)}%`;
+  return (
+    <div
+      ref={box}
+      id="ls-tempo"
+      className={`ls-tempo${drag !== null ? " drag" : ""}`}
+      role="slider"
+      aria-label={tr("TEMPO")}
+      aria-valuemin={50}
+      aria-valuemax={160}
+      aria-valuenow={Math.round(rate * 100)}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        setDrag(at(e));
+      }}
+      onPointerMove={(e) => drag !== null && setDrag(at(e))}
+      onPointerUp={(e) => {
+        if (drag === null) return;
+        const r = rateAt(at(e));
+        setDrag(null);
+        apply(r);
+      }}
+      onPointerCancel={() => setDrag(null)}
+    >
+      <span className="ls-tempo-read" id="ls-tempo-read">
+        ♩ {Math.round(rateBpm(view.base, rate))} · {word}
+      </span>
+      <span className="ls-tempo-track">
+        <i className="ls-tempo-mid" />
+        <i className="ls-tempo-thumb" style={{ left: `${x * 100}%` }} />
+      </span>
+    </div>
+  );
+}
+
+/** D1336: a pre-recorded band's tempo: the three steps, SLOW · NORMAL · FAST (no slider: a recording cannot be dragged to any tempo). */
+function TempoSteps({ id, view, apply }: { id: string; view: ListenView; apply: (r: number) => void }) {
+  const r = stepRates(id, view.base);
+  const steps: [string, number][] = [[tr("SLOW"), r.slow], [tr("NORMAL"), r.normal], [tr("FAST"), r.fast]];
+  return (
+    <div className="ls-steps" id="ls-steps">
+      {steps.map(([w, v]) => (
+        <button key={w} type="button" className={`ls-btn ls-small${Math.abs(view.rate - v) < 0.01 ? " on" : ""}`} aria-pressed={Math.abs(view.rate - v) < 0.01} onClick={() => apply(v)}>
+          {w}
+        </button>
+      ))}
+    </div>
   );
 }

@@ -1,9 +1,7 @@
 # Render one sung line of the game's score through a DiffSinger ONNX voicebank (Chiaki), offline.
-# D1321 (research prototype; the game does not use it). The voicebank is downloaded, never committed:
-#   curl -L -o Chiaki.zip https://huggingface.co/chiakic/chiaki-diffsinger/resolve/main/Chiaki.zip && unzip Chiaki.zip -d vb
-#   (terms: vb/Chiaki/terms.txt; credit "Vocal: Chiaki"). pip install onnxruntime numpy.
-# The score: node dump.cjs kyrie.json (a vite dev server on port 5300). Then e.g. Soprano I, bars 28-40:
-#   python3 -I ds_render.py kyrie.json vb/Chiaki 7 28 40 out.wav [expr=0.35] [tuning=440]
+# D1323: also a UFR (Millefeuille) singer folder from UTAU French Resources' pack (https://utaufrance.com/en/diffsinger-ufr-pack-download/):
+#   python3 -I ds_render.py kyrie.json "<pack>/Millefeuille_Yura" 7 36 40 out.wav emb=millefeuille_v001.yura_opera   (Italian phonemes)
+# Options: expr, gender, tension_add, breath_add (Chiaki only), shift (semitones), tuning=440, psteps/asteps/vsteps. The tempo map is the game's (secAt).
 # usage: python3 -I ds_render.py <kyrie.json> <voicebank dir> <voice idx> <fromBar> <toBar> <out.wav> [options as k=v]
 import sys, json, numpy as np, onnxruntime as ort, wave
 kj, VB, V, B0, B1, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
@@ -12,20 +10,43 @@ SR, HOP = 44100, 512; FR = SR / HOP
 d = json.load(open(kj)); tpq, bpm = d['tpq'], d['bpm']
 bars = {x['n']: x['on'] for x in d['bars']}
 a, z = bars[B0], bars[B1 + 1]
-sec = lambda t: (t - a) / tpq * 60 / bpm
+SA = d.get('secAt'); Q = tpq // 4
+def absec(t):
+    if not SA: return t / tpq * 60 / bpm
+    i = min(int(t // Q), len(SA) - 2); return SA[i] + (SA[i + 1] - SA[i]) * (t - i * Q) / Q
+sec = lambda t: absec(t) - absec(a)
 vo = d['voices'][V]
 notes = [n for n in vo['notes'] if a <= n[0] < z]
 syls = [s for s in vo['lyrics'] if a <= s['on'] < z]
 # tuning: A = 415 Vallotti (the game's CAPELLA default), cents from equal temperament by pitch class from C
 VALL = [5.9, 0, 2.0, 3.9, -2.0, 7.8, -2.0, 3.9, 2.0, 0, 5.9, -3.9]
 A_SHIFT = 12 * np.log2(d['tuning']['a'] / 440) if OPT.get('tuning', '415') == '415' else 0
-tune = lambda m: m + A_SHIFT + (VALL[m % 12] - VALL[9]) / 100
+SHIFT = int(OPT.get('shift', 0))
+tune = lambda m: m + SHIFT + A_SHIFT + (VALL[m % 12] - VALL[9]) / 100
 MAP = {'k': ['k'], 't': ['t'], 'p': ['p'], 'g': ['g'], 'd': ['d'], 'b': ['b'], 's': ['s'], 'ts': ['ts'], 'f': ['f'], 'v': ['v'], 'h': ['h'], 'm': ['m'], 'n': ['n'], 'l': ['l'], 'r': ['r'], 'j': ['j']}
 E = OPT.get('e', 'e'); O = OPT.get('o', 'o')
 VOW = {'a': 'a', 'e': E, 'i': 'i', 'o': O, 'u': 'u'}
-P = json.load(open(f'{VB}/files/phonemes.json')); L = json.load(open(f'{VB}/files/languages.json'))
-LA = L['la']
-def tok(ph): return P[ph] if ph in P else P['la/' + ph]
+import os, yaml
+UFR = os.path.exists(f'{VB}/../0_CORE')  # a UFR (Millefeuille) singer folder; else a Chiaki-style bank
+if UFR:
+    CORE = f'{VB}/../0_CORE'
+    P = json.load(open(f'{CORE}/dsacoustic/millefeuille_v001.phonemes.json')); L = json.load(open(f'{CORE}/dsacoustic/millefeuille_v001.languages.json'))
+    LG = OPT.get('lang', 'it'); LA = L[LG]
+    EMB = OPT['emb']  # e.g. millefeuille_v001.yura_opera
+    emb_path = f'{VB}/dsacoustic/{EMB}.emb'
+    vy = yaml.safe_load(open(f'{VB}/dsvocoder/vocoder.yaml')); VOC = os.path.normpath(f'{VB}/dsvocoder/' + vy['model'])
+    F = dict(ld=f'{CORE}/dsdur/millefeuille_v001.linguistic.onnx', dur=f'{CORE}/dsdur/millefeuille_v001.dur.onnx', lp=f'{CORE}/dspitch/millefeuille_v001.linguistic.onnx', pitch=f'{CORE}/dspitch/millefeuille_v001.pitch.onnx', ac=f'{CORE}/dsacoustic/millefeuille_v001.onnx', voc=VOC)
+    PD = json.load(open(f'{CORE}/dsdur/millefeuille_v001.phonemes.json')); LD = json.load(open(f'{CORE}/dsdur/millefeuille_v001.languages.json'))
+    PP = json.load(open(f'{CORE}/dspitch/millefeuille_v001.phonemes.json')); LP = json.load(open(f'{CORE}/dspitch/millefeuille_v001.languages.json'))
+    def embf(kind):
+        for p in (f'{VB}/{kind}/embs/{EMB}.emb', emb_path):
+            if os.path.exists(p): return p
+else:
+    P = json.load(open(f'{VB}/files/phonemes.json')); L = json.load(open(f'{VB}/files/languages.json'))
+    LG = 'la'; LA = L['la']; emb_path = f'{VB}/embeds/chiaki.emb'
+    F = dict(ld=f'{VB}/files/linguistic-dur.onnx', dur=f'{VB}/files/dur.onnx', lp=f'{VB}/files/linguistic-pitch.onnx', pitch=f'{VB}/files/pitch.onnx', lv=f'{VB}/files/linguistic-variance.onnx', var=f'{VB}/files/variance.onnx', ac=f'{VB}/files/acoustic.onnx', voc=f'{VB}/dsvocoder/chiaki_vocoder_2026.11.1.onnx')
+    embf = lambda kind: emb_path
+def tok(ph): return P[ph] if ph in P else P[f'{LG}/' + ph]
 # Build "words" DiffSinger-style: each syllable's vowel starts on its note; its onset consonants close the previous word.
 # groups: list of (start_sec, end_sec, [notes], vowel, onset, coda)
 words = []  # each: dict(ph=[...], dur_frames, midi for ph)
@@ -75,14 +96,22 @@ for i, it in enumerate(items):
         note_dur[-1] += diff
 tokens = np.array([[tok(p) for p in ph_seq]], np.int64)
 langs = np.array([[0 if p in ('SP', 'AP') else LA for p in ph_seq]], np.int64)
+def tk(Pm, Lm):
+    t = np.array([[Pm[p] if p in Pm else Pm[f'{LG}/' + p] for p in ph_seq]], np.int64)
+    l = np.array([[0 if p in ('SP', 'AP') else Lm[LG] for p in ph_seq]], np.int64)
+    return t, l
+tok_d, lang_d = tk(PD, LD) if UFR else (tokens, langs)
+tok_p, lang_p = tk(PP, LP) if UFR else (tokens, langs)
 print('phonemes', ' '.join(ph_seq))
-sess = lambda f: ort.InferenceSession(f'{VB}/{f}', providers=['CPUExecutionProvider'])
-emb = np.fromfile(f'{VB}/embeds/chiaki.emb', np.float32).reshape(1, 384)
+sess = lambda f: ort.InferenceSession(f, providers=['CPUExecutionProvider'])
+H = 256 if UFR else 384
+ld_emb = lambda k: np.fromfile(embf(k), np.float32).reshape(1, H)
+emb = ld_emb('dsacoustic')
 # 1) durations
-lin = sess('files/linguistic-dur.onnx')
-enc, mask = lin.run(None, {'tokens': tokens, 'languages': langs, 'word_div': np.array([word_div], np.int64), 'word_dur': np.array([word_dur], np.int64)})
+lin = sess(F['ld'])
+enc, mask = lin.run(None, {'tokens': tok_d, 'languages': lang_d, 'word_div': np.array([word_div], np.int64), 'word_dur': np.array([word_dur], np.int64)})
 ph_midi = np.array([[m for w in ph_midi_of_word for m in w]], np.int64)
-dur = sess('files/dur.onnx').run(None, {'encoder_out': enc, 'x_masks': mask, 'ph_midi': ph_midi, 'spk_embed': np.repeat(emb[None], tokens.shape[1], 1)})[0][0]
+dur = sess(F['dur']).run(None, {'encoder_out': enc, 'x_masks': mask, 'ph_midi': ph_midi, 'spk_embed': np.repeat(ld_emb('dsdur')[None], tokens.shape[1], 1)})[0][0]
 # fit each word: the first phoneme (vowel / rest) takes what the following consonants leave, consonants at most 45% of the word
 ph_dur = []; k = 0
 for wd, wf in zip(word_div, word_dur):
@@ -97,16 +126,18 @@ for wd, wf in zip(word_div, word_dur):
 ph_dur = np.array([ph_dur], np.int64); NF = int(ph_dur.sum())
 assert NF == sum(note_dur), (NF, sum(note_dur))
 # 2) pitch
-lp = sess('files/linguistic-pitch.onnx')
-enc2, _ = lp.run(None, {'tokens': tokens, 'languages': langs, 'ph_dur': ph_dur})
+lp = sess(F['lp'])
+enc2, _ = lp.run(None, {'tokens': tok_p, 'languages': lang_p, 'ph_dur': ph_dur})
 nm = np.array(note_midi, np.float32)
 # rests: carry the neighbour's pitch for the initial curve
 for i in range(len(nm)):
     if nm[i] == 0: nm[i] = next((x for x in nm[i:] if x), next((x for x in nm[::-1] if x), 60))
 base = np.repeat(nm, note_dur).astype(np.float32)[None]
 steps_p = int(OPT.get('psteps', 10))
-pitch = sess('files/pitch.onnx').run(None, {'encoder_out': enc2, 'ph_dur': ph_dur, 'note_midi': nm[None], 'note_dur': np.array([note_dur], np.int64),
-    'pitch': base, 'expr': np.full((1, NF), float(OPT.get('expr', 1.0)), np.float32), 'retake': np.ones((1, NF), bool), 'spk_embed': np.repeat(emb[None], NF, 1), 'steps': np.array(steps_p, np.int64)})[0]
+pin = {'encoder_out': enc2, 'ph_dur': ph_dur, 'note_midi': nm[None], 'note_dur': np.array([note_dur], np.int64),
+    'pitch': base, 'expr': np.full((1, NF), float(OPT.get('expr', 1.0)), np.float32), 'retake': np.ones((1, NF), bool), 'spk_embed': np.repeat(ld_emb('dspitch')[None], NF, 1), 'steps': np.array(steps_p, np.int64)}
+if UFR: pin['note_rest'] = np.array([[m == 0 for m in note_midi]], bool)
+pitch = sess(F['pitch']).run(None, pin)[0]
 if OPT.get('flat') == '1': pitch = base
 cum = np.cumsum([0] + note_dur)
 for i, m in enumerate(note_midi):
@@ -122,17 +153,19 @@ if OPT.get('anchor', '1') == '1':
     k = 5; off = np.convolve(np.pad(off, k, mode='edge'), np.ones(2*k+1)/(2*k+1), 'same')[k:-k]
     pitch = (pitch + off[None]).astype(np.float32)
 # 3) variance
-lv = sess('files/linguistic-variance.onnx')
-enc3, _ = lv.run(None, {'tokens': tokens, 'languages': langs, 'ph_dur': ph_dur})
-br, te = sess('files/variance.onnx').run(None, {'encoder_out': enc3, 'ph_dur': ph_dur, 'pitch': pitch.astype(np.float32), 'breathiness': np.zeros((1, NF), np.float32), 'tension': np.zeros((1, NF), np.float32),
+if not UFR:
+  lv = sess(F['lv'])
+  enc3, _ = lv.run(None, {'tokens': tokens, 'languages': langs, 'ph_dur': ph_dur})
+  br, te = sess(F['var']).run(None, {'encoder_out': enc3, 'ph_dur': ph_dur, 'pitch': pitch.astype(np.float32), 'breathiness': np.zeros((1, NF), np.float32), 'tension': np.zeros((1, NF), np.float32),
     'retake': np.ones((1, NF, 2), bool), 'spk_embed': np.repeat(emb[None], NF, 1), 'steps': np.array(int(OPT.get('vsteps', 40)), np.int64)})
-br = br + float(OPT.get('breath_add', 0)); te = te + float(OPT.get('tension_add', 0))
+  br = br + float(OPT.get('breath_add', 0)); te = te + float(OPT.get('tension_add', 0))
 # 4) acoustic
 f0 = (440 * 2 ** ((pitch - 69) / 12)).astype(np.float32)
-mel = sess('files/acoustic.onnx').run(None, {'tokens': tokens, 'languages': langs, 'durations': ph_dur, 'f0': f0, 'tension': te.astype(np.float32), 'breathiness': br.astype(np.float32),
+ain = {} if UFR else {'tension': te.astype(np.float32), 'breathiness': br.astype(np.float32)}
+mel = sess(F['ac']).run(None, {**ain, 'tokens': tokens, 'languages': langs, 'durations': ph_dur, 'f0': f0,
     'gender': np.full((1, NF), float(OPT.get('gender', 0)), np.float32), 'velocity': np.ones((1, NF), np.float32), 'spk_embed': np.repeat(emb[None], NF, 1),
-    'depth': np.array(float(OPT.get('depth', 0.3)), np.float32), 'steps': np.array(int(OPT.get('asteps', 20)), np.int64)})[0]
-wav = sess('dsvocoder/chiaki_vocoder_2026.11.1.onnx').run(None, {'mel': mel, 'f0': f0})[0][0]
+    'depth': np.array(float(OPT.get('depth', 0.6 if UFR else 0.3)), np.float32), 'steps': np.array(int(OPT.get('asteps', 20)), np.int64)})[0]
+wav = sess(F['voc']).run(None, {'mel': mel, 'f0': f0})[0][0]
 wav = wav / max(1e-6, np.abs(wav).max()) * 0.89
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((wav * 32767).astype(np.int16).tobytes())
