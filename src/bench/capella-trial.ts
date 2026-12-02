@@ -4,6 +4,7 @@
  * sound picker; D1306: every movement of the Mass. Nothing else changes; a player never sees them. The page reloads when it is switched.
  */
 import { capellaPieces } from "../touch/sound/capella-seats.ts";
+import { loadCapellaReadings } from "../touch/capella-readings.ts";
 import { unlocked } from "./unlock.ts";
 
 export const CAPELLA_TRIAL_KEY = "tg-capella-trial-v1";
@@ -30,4 +31,9 @@ export function saveCapellaTrial(on: boolean) {
   }
 }
 /** The extra sounds the picker offers on this piece (none unless the switch is on, on an unlocked device). */
-export const capellaTrialSounds = (piece: string): readonly [string, string][] => (unlocked() && capellaTrialStored() && CAPELLA_PIECES.has(piece) ? CAPELLA_SOUNDS : []);
+export const capellaTrialSounds = (piece: string): readonly [string, string][] => {
+  if (!(unlocked() && capellaTrialStored() && CAPELLA_PIECES.has(piece))) return [];
+  // D1309: the Mass's readings fetched as soon as CAPELLA is offered (they are played only on its sounds).
+  void loadCapellaReadings();
+  return CAPELLA_SOUNDS;
+};

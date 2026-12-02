@@ -18,10 +18,16 @@
 import type { TouchFugue } from "./fugue.ts";
 import { lyricsOf, type Syllable } from "./lyrics.ts";
 
+/** D1309: the Mass in B minor's 27 pieces (the game's ids). */
+const MASS_IDS = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "22b", "23", "24", "26", "27"].map((n) => `bwv232-${n}`);
+
 /** D1173: the pieces and the sounds the articulation is the owner's pick for (SM on PIPE ORGAN and BACH BRASS: the organ fugues). */
-export const MUSIC_ARTICULATION: Readonly<Record<string, { subject: boolean; metre: boolean; words?: boolean; short?: number; sounds: readonly string[] }>> = Object.fromEntries(
-  ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, { subject: true, metre: true, sounds: ["chamberOrgan", "bachBrass"] }]),
-);
+export const MUSIC_ARTICULATION: Readonly<Record<string, { subject: boolean; metre: boolean; words?: boolean; short?: number; sounds: readonly string[] }>> = Object.fromEntries([
+  ...["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, { subject: true, metre: true, sounds: ["chamberOrgan", "bachBrass"] }]),
+  // D1309 (trial): the Mass on CAPELLA's sounds alone, as its listening pages played it (D1189's C with D1277's detached quick notes):
+  // the subject, the metre, the words, the quick notes let go 0.3 more. Every other sound plays the Mass as before.
+  ...MASS_IDS.map((id) => [id, { subject: true, metre: true, words: true, short: 0.3, sounds: ["capella", "capellaChoir", "capella440"] }]),
+]);
 
 const DIPHTHONG = /ae|au|oe|ei|eu/i;
 /**

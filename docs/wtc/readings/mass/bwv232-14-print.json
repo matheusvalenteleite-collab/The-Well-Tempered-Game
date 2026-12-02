@@ -1,0 +1,446 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-14",
+ "title": "Mass in B minor, BWV 232: 14. Patrem omnipotentem",
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print: the Bach-Gesellschaft text, Band 6 (ed. Julius Rietz, 1856)",
+  "method": "kuwitt and CCARH agreeing; mass-print-all.py"
+ },
+ "marks": [
+  {
+   "v": 0,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 1,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 2,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 3,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 4,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 5,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 6,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 7,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 8,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 9,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 10,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 11,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 12,
+   "on": 637440,
+   "art": "fermata"
+  },
+  {
+   "v": 13,
+   "on": 637440,
+   "art": "fermata"
+  }
+ ],
+ "slurs": [
+  {
+   "v": 9,
+   "from": 145920,
+   "to": 147840,
+   "kind": "slur"
+  },
+  {
+   "v": 9,
+   "from": 153600,
+   "to": 157440,
+   "kind": "slur"
+  },
+  {
+   "v": 9,
+   "from": 188160,
+   "to": 190080,
+   "kind": "slur"
+  },
+  {
+   "v": 9,
+   "from": 314880,
+   "to": 316800,
+   "kind": "slur"
+  },
+  {
+   "v": 9,
+   "from": 322560,
+   "to": 326400,
+   "kind": "slur"
+  },
+  {
+   "v": 9,
+   "from": 357120,
+   "to": 359040,
+   "kind": "slur"
+  },
+  {
+   "v": 9,
+   "from": 506880,
+   "to": 508800,
+   "kind": "slur"
+  },
+  {
+   "v": 9,
+   "from": 514560,
+   "to": 518400,
+   "kind": "slur"
+  },
+  {
+   "v": 9,
+   "from": 629760,
+   "to": 632640,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 99840,
+   "to": 101760,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 107520,
+   "to": 111360,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 122880,
+   "to": 124800,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 157440,
+   "to": 159360,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 176640,
+   "to": 182400,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 188160,
+   "to": 190080,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 203520,
+   "to": 207360,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 257280,
+   "to": 259200,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 345600,
+   "to": 347520,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 353280,
+   "to": 357120,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 387840,
+   "to": 389760,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 414720,
+   "to": 418560,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 506880,
+   "to": 508800,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 514560,
+   "to": 518400,
+   "kind": "slur"
+  },
+  {
+   "v": 11,
+   "from": 69120,
+   "to": 71040,
+   "kind": "slur"
+  },
+  {
+   "v": 11,
+   "from": 76800,
+   "to": 80640,
+   "kind": "slur"
+  },
+  {
+   "v": 11,
+   "from": 111360,
+   "to": 113280,
+   "kind": "slur"
+  },
+  {
+   "v": 11,
+   "from": 245760,
+   "to": 248640,
+   "kind": "slur"
+  },
+  {
+   "v": 11,
+   "from": 291840,
+   "to": 293760,
+   "kind": "slur"
+  },
+  {
+   "v": 11,
+   "from": 376320,
+   "to": 378240,
+   "kind": "slur"
+  },
+  {
+   "v": 11,
+   "from": 384000,
+   "to": 387840,
+   "kind": "slur"
+  },
+  {
+   "v": 11,
+   "from": 487680,
+   "to": 489600,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 23040,
+   "to": 24960,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 30720,
+   "to": 34560,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 46080,
+   "to": 48000,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 80640,
+   "to": 82560,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 176640,
+   "to": 178560,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 184320,
+   "to": 188160,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 209280,
+   "to": 211200,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 218880,
+   "to": 220800,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 407040,
+   "to": 408960,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 414720,
+   "to": 416640,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 424320,
+   "to": 426240,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 439680,
+   "to": 441600,
+   "kind": "slur"
+  }
+ ],
+ "dyn": [],
+ "rules": [],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree at the same note (tools/touch/listening-session/mass-print-all.py, D1309). The two are not fully independent (data/sources/mass-b-minor/SOURCE.md).",
+  "p and f are played as the game plays printed levels: terraced, modest (D404, the owner's ruling of 1 Dec 2026)."
+ ],
+ "lines": [
+  {
+   "line": "Tromba I",
+   "ccarh": "13: Tromba 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tromba II",
+   "ccarh": "13: Tromba 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tromba III",
+   "ccarh": "13: Tromba 3",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Timpani",
+   "ccarh": "13: Timpani",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Oboe I",
+   "ccarh": "13: Oboe 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Oboe II",
+   "ccarh": "13: Oboe 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Violino I",
+   "ccarh": "13: Violino 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Violino II",
+   "ccarh": "13: Violino 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Viola",
+   "ccarh": "13: Viola",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Soprano",
+   "ccarh": "13: SOPRANO 1, 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Alto",
+   "ccarh": "13: ALTO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tenore",
+   "ccarh": "13: TENORE",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Basso",
+   "ccarh": "13: BASSO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Continuo",
+   "ccarh": "13: Continuo",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  }
+ ]
+}

@@ -1,0 +1,1324 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-11",
+ "title": "Mass in B minor, BWV 232: 11. Quoniam tu solus sanctus",
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print: the Bach-Gesellschaft text, Band 6 (ed. Julius Rietz, 1856)",
+  "method": "kuwitt and CCARH agreeing; mass-print-all.py"
+ },
+ "marks": [],
+ "slurs": [
+  {
+   "v": 0,
+   "from": 156480,
+   "to": 160320,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 409920,
+   "to": 413760,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 414720,
+   "to": 419520,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 420480,
+   "to": 425280,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 468480,
+   "to": 469440,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 470400,
+   "to": 471360,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 512640,
+   "to": 517440,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 518400,
+   "to": 523200,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 622080,
+   "to": 626880,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 629760,
+   "to": 632640,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 635520,
+   "to": 638400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 0,
+   "to": 960,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 1920,
+   "to": 2880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 3840,
+   "to": 5280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 7680,
+   "to": 10560,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 11520,
+   "to": 12480,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 13440,
+   "to": 14400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 15360,
+   "to": 16800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 19200,
+   "to": 22080,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 34560,
+   "to": 37440,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 48000,
+   "to": 50880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 64320,
+   "to": 65040,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 65280,
+   "to": 68160,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 88320,
+   "to": 89280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 90240,
+   "to": 91680,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 109440,
+   "to": 110400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 111360,
+   "to": 112320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 113280,
+   "to": 114720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 126720,
+   "to": 129600,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 133440,
+   "to": 135360,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 155520,
+   "to": 156480,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 157440,
+   "to": 158400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 159360,
+   "to": 160800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 167040,
+   "to": 168000,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 168960,
+   "to": 169920,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 170880,
+   "to": 172320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 181440,
+   "to": 183360,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 184320,
+   "to": 185280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 186240,
+   "to": 187200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 188160,
+   "to": 189600,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 192000,
+   "to": 194880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 195840,
+   "to": 196800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 197760,
+   "to": 198720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 199680,
+   "to": 201120,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 203520,
+   "to": 206400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 218880,
+   "to": 221760,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 222720,
+   "to": 224160,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 232320,
+   "to": 235200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 253440,
+   "to": 254400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 255360,
+   "to": 256320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 257280,
+   "to": 258720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 261120,
+   "to": 264000,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 264960,
+   "to": 265920,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 266880,
+   "to": 267840,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 268800,
+   "to": 270240,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 272640,
+   "to": 275520,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 305280,
+   "to": 310080,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 317760,
+   "to": 321600,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 334080,
+   "to": 336960,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 337920,
+   "to": 339360,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 345600,
+   "to": 346560,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 347520,
+   "to": 348480,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 349440,
+   "to": 350880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 353280,
+   "to": 356160,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 357120,
+   "to": 358080,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 359040,
+   "to": 360000,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 360960,
+   "to": 362400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 364800,
+   "to": 367680,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 391680,
+   "to": 394560,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 432000,
+   "to": 436800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 444480,
+   "to": 448320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 474240,
+   "to": 475200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 476160,
+   "to": 477600,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 480000,
+   "to": 482880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 483840,
+   "to": 484800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 485760,
+   "to": 486720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 487680,
+   "to": 489120,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 491520,
+   "to": 494400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 531840,
+   "to": 532800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 533760,
+   "to": 535200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 552960,
+   "to": 553920,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 554880,
+   "to": 555840,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 556800,
+   "to": 558240,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 564480,
+   "to": 565440,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 566400,
+   "to": 567360,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 568320,
+   "to": 569760,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 576000,
+   "to": 578880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 579840,
+   "to": 581280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 582720,
+   "to": 585600,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 662400,
+   "to": 663360,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 664320,
+   "to": 665280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 666240,
+   "to": 667680,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 670080,
+   "to": 672960,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 673920,
+   "to": 674880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 675840,
+   "to": 676800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 677760,
+   "to": 679200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 681600,
+   "to": 684480,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 696960,
+   "to": 699840,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 700800,
+   "to": 702240,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 726720,
+   "to": 727440,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 0,
+   "to": 960,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 1920,
+   "to": 2880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 3840,
+   "to": 5280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 7680,
+   "to": 10560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 11520,
+   "to": 12480,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 13440,
+   "to": 14400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 15360,
+   "to": 16800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 19200,
+   "to": 22080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 34560,
+   "to": 38400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 64320,
+   "to": 65040,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 65280,
+   "to": 68160,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 88320,
+   "to": 89280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 90240,
+   "to": 91680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 109440,
+   "to": 110400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 111360,
+   "to": 112320,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 113280,
+   "to": 114720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 126720,
+   "to": 130560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 133440,
+   "to": 135360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 155520,
+   "to": 156480,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 157440,
+   "to": 158400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 159360,
+   "to": 160800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 167040,
+   "to": 168000,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 168960,
+   "to": 169920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 170880,
+   "to": 172320,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 181440,
+   "to": 183360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 184320,
+   "to": 185280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 186240,
+   "to": 187200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 188160,
+   "to": 189600,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 192000,
+   "to": 194880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 195840,
+   "to": 196800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 197760,
+   "to": 198720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 199680,
+   "to": 201120,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 203520,
+   "to": 206400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 218880,
+   "to": 222720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 253440,
+   "to": 254400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 255360,
+   "to": 256320,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 257280,
+   "to": 258720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 261120,
+   "to": 264000,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 264960,
+   "to": 265920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 266880,
+   "to": 267840,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 268800,
+   "to": 270240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 272640,
+   "to": 275520,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 305280,
+   "to": 310080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 334080,
+   "to": 336960,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 337920,
+   "to": 339360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 345600,
+   "to": 346560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 347520,
+   "to": 348480,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 349440,
+   "to": 350880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 353280,
+   "to": 356160,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 357120,
+   "to": 358080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 359040,
+   "to": 360000,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 360960,
+   "to": 362400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 364800,
+   "to": 367680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 391680,
+   "to": 395520,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 432000,
+   "to": 436800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 474240,
+   "to": 475200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 476160,
+   "to": 477600,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 480000,
+   "to": 482880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 483840,
+   "to": 484800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 485760,
+   "to": 486720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 487680,
+   "to": 489120,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 491520,
+   "to": 494400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 531840,
+   "to": 532800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 533760,
+   "to": 535200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 552960,
+   "to": 553920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 554880,
+   "to": 555840,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 556800,
+   "to": 558240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 564480,
+   "to": 565440,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 566400,
+   "to": 567360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 568320,
+   "to": 569760,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 576000,
+   "to": 579840,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 582720,
+   "to": 584640,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 662400,
+   "to": 663360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 664320,
+   "to": 665280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 666240,
+   "to": 667680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 670080,
+   "to": 672960,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 673920,
+   "to": 674880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 675840,
+   "to": 676800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 677760,
+   "to": 679200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 681600,
+   "to": 684480,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 696960,
+   "to": 700800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 726720,
+   "to": 727440,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 69120,
+   "to": 71040,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 89280,
+   "to": 90240,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 101760,
+   "to": 103680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 147840,
+   "to": 149760,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 184320,
+   "to": 186240,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 371520,
+   "to": 374400,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 376320,
+   "to": 379200,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 438720,
+   "to": 442080,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 498240,
+   "to": 501120,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 503040,
+   "to": 505920,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 512640,
+   "to": 514560,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 532800,
+   "to": 533760,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 545280,
+   "to": 547200,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 562560,
+   "to": 564480,
+   "kind": "slur"
+  }
+ ],
+ "dyn": [
+  {
+   "on": 72000,
+   "voices": [
+    1
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 253440,
+   "voices": [
+    1
+   ],
+   "mark": "f"
+  },
+  {
+   "on": 302400,
+   "voices": [
+    1
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 383040,
+   "voices": [
+    1
+   ],
+   "mark": "f"
+  },
+  {
+   "on": 429120,
+   "voices": [
+    1
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 662400,
+   "voices": [
+    1
+   ],
+   "mark": "f"
+  },
+  {
+   "on": 72000,
+   "voices": [
+    2
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 253440,
+   "voices": [
+    2
+   ],
+   "mark": "f"
+  },
+  {
+   "on": 302400,
+   "voices": [
+    2
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 383040,
+   "voices": [
+    2
+   ],
+   "mark": "f"
+  },
+  {
+   "on": 429120,
+   "voices": [
+    2
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 662400,
+   "voices": [
+    2
+   ],
+   "mark": "f"
+  }
+ ],
+ "rules": [],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree at the same note (tools/touch/listening-session/mass-print-all.py, D1309). The two are not fully independent (data/sources/mass-b-minor/SOURCE.md).",
+  "p and f are played as the game plays printed levels: terraced, modest (D404, the owner's ruling of 1 Dec 2026)."
+ ],
+ "lines": [
+  {
+   "line": "Corno da caccia",
+   "ccarh": "10: Corno da caccia",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Fagotto I",
+   "ccarh": "10: Fagotto 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Fagotto II",
+   "ccarh": "10: Fagotto 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Basso",
+   "ccarh": "10: BASSO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Continuo",
+   "ccarh": "10: Continuo",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  }
+ ]
+}

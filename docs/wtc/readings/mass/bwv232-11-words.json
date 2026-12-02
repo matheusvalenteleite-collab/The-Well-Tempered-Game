@@ -1,0 +1,2163 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-11",
+ "title": "Mass in B minor, BWV 232: 11. Quoniam tu solus sanctus",
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print and the words (trial)",
+  "method": "the print's marks, and every melisma of the sung lines joined as one gesture"
+ },
+ "marks": [],
+ "slurs": [
+  {
+   "v": 0,
+   "from": 156480,
+   "to": 160320,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 409920,
+   "to": 413760,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 414720,
+   "to": 419520,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 420480,
+   "to": 425280,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 468480,
+   "to": 469440,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 470400,
+   "to": 471360,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 512640,
+   "to": 517440,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 518400,
+   "to": 523200,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 622080,
+   "to": 626880,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 629760,
+   "to": 632640,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 635520,
+   "to": 638400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 0,
+   "to": 960,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 1920,
+   "to": 2880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 3840,
+   "to": 5280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 7680,
+   "to": 10560,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 11520,
+   "to": 12480,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 13440,
+   "to": 14400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 15360,
+   "to": 16800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 19200,
+   "to": 22080,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 34560,
+   "to": 37440,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 48000,
+   "to": 50880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 64320,
+   "to": 65040,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 65280,
+   "to": 68160,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 88320,
+   "to": 89280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 90240,
+   "to": 91680,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 109440,
+   "to": 110400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 111360,
+   "to": 112320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 113280,
+   "to": 114720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 126720,
+   "to": 129600,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 133440,
+   "to": 135360,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 155520,
+   "to": 156480,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 157440,
+   "to": 158400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 159360,
+   "to": 160800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 167040,
+   "to": 168000,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 168960,
+   "to": 169920,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 170880,
+   "to": 172320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 181440,
+   "to": 183360,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 184320,
+   "to": 185280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 186240,
+   "to": 187200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 188160,
+   "to": 189600,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 192000,
+   "to": 194880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 195840,
+   "to": 196800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 197760,
+   "to": 198720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 199680,
+   "to": 201120,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 203520,
+   "to": 206400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 218880,
+   "to": 221760,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 222720,
+   "to": 224160,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 232320,
+   "to": 235200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 253440,
+   "to": 254400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 255360,
+   "to": 256320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 257280,
+   "to": 258720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 261120,
+   "to": 264000,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 264960,
+   "to": 265920,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 266880,
+   "to": 267840,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 268800,
+   "to": 270240,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 272640,
+   "to": 275520,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 305280,
+   "to": 310080,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 317760,
+   "to": 321600,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 334080,
+   "to": 336960,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 337920,
+   "to": 339360,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 345600,
+   "to": 346560,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 347520,
+   "to": 348480,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 349440,
+   "to": 350880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 353280,
+   "to": 356160,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 357120,
+   "to": 358080,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 359040,
+   "to": 360000,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 360960,
+   "to": 362400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 364800,
+   "to": 367680,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 391680,
+   "to": 394560,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 432000,
+   "to": 436800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 444480,
+   "to": 448320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 474240,
+   "to": 475200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 476160,
+   "to": 477600,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 480000,
+   "to": 482880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 483840,
+   "to": 484800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 485760,
+   "to": 486720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 487680,
+   "to": 489120,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 491520,
+   "to": 494400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 531840,
+   "to": 532800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 533760,
+   "to": 535200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 552960,
+   "to": 553920,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 554880,
+   "to": 555840,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 556800,
+   "to": 558240,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 564480,
+   "to": 565440,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 566400,
+   "to": 567360,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 568320,
+   "to": 569760,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 576000,
+   "to": 578880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 579840,
+   "to": 581280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 582720,
+   "to": 585600,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 662400,
+   "to": 663360,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 664320,
+   "to": 665280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 666240,
+   "to": 667680,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 670080,
+   "to": 672960,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 673920,
+   "to": 674880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 675840,
+   "to": 676800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 677760,
+   "to": 679200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 681600,
+   "to": 684480,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 696960,
+   "to": 699840,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 700800,
+   "to": 702240,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 726720,
+   "to": 727440,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 0,
+   "to": 960,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 1920,
+   "to": 2880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 3840,
+   "to": 5280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 7680,
+   "to": 10560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 11520,
+   "to": 12480,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 13440,
+   "to": 14400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 15360,
+   "to": 16800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 19200,
+   "to": 22080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 34560,
+   "to": 38400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 64320,
+   "to": 65040,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 65280,
+   "to": 68160,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 88320,
+   "to": 89280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 90240,
+   "to": 91680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 109440,
+   "to": 110400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 111360,
+   "to": 112320,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 113280,
+   "to": 114720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 126720,
+   "to": 130560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 133440,
+   "to": 135360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 155520,
+   "to": 156480,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 157440,
+   "to": 158400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 159360,
+   "to": 160800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 167040,
+   "to": 168000,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 168960,
+   "to": 169920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 170880,
+   "to": 172320,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 181440,
+   "to": 183360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 184320,
+   "to": 185280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 186240,
+   "to": 187200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 188160,
+   "to": 189600,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 192000,
+   "to": 194880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 195840,
+   "to": 196800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 197760,
+   "to": 198720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 199680,
+   "to": 201120,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 203520,
+   "to": 206400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 218880,
+   "to": 222720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 253440,
+   "to": 254400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 255360,
+   "to": 256320,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 257280,
+   "to": 258720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 261120,
+   "to": 264000,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 264960,
+   "to": 265920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 266880,
+   "to": 267840,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 268800,
+   "to": 270240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 272640,
+   "to": 275520,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 305280,
+   "to": 310080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 334080,
+   "to": 336960,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 337920,
+   "to": 339360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 345600,
+   "to": 346560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 347520,
+   "to": 348480,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 349440,
+   "to": 350880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 353280,
+   "to": 356160,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 357120,
+   "to": 358080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 359040,
+   "to": 360000,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 360960,
+   "to": 362400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 364800,
+   "to": 367680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 391680,
+   "to": 395520,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 432000,
+   "to": 436800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 474240,
+   "to": 475200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 476160,
+   "to": 477600,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 480000,
+   "to": 482880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 483840,
+   "to": 484800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 485760,
+   "to": 486720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 487680,
+   "to": 489120,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 491520,
+   "to": 494400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 531840,
+   "to": 532800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 533760,
+   "to": 535200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 552960,
+   "to": 553920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 554880,
+   "to": 555840,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 556800,
+   "to": 558240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 564480,
+   "to": 565440,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 566400,
+   "to": 567360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 568320,
+   "to": 569760,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 576000,
+   "to": 579840,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 582720,
+   "to": 584640,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 662400,
+   "to": 663360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 664320,
+   "to": 665280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 666240,
+   "to": 667680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 670080,
+   "to": 672960,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 673920,
+   "to": 674880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 675840,
+   "to": 676800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 677760,
+   "to": 679200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 681600,
+   "to": 684480,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 696960,
+   "to": 700800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 726720,
+   "to": 727440,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 69120,
+   "to": 71040,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 89280,
+   "to": 90240,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 101760,
+   "to": 103680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 147840,
+   "to": 149760,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 184320,
+   "to": 186240,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 371520,
+   "to": 374400,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 376320,
+   "to": 379200,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 438720,
+   "to": 442080,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 498240,
+   "to": 501120,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 503040,
+   "to": 505920,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 512640,
+   "to": 514560,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 532800,
+   "to": 533760,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 545280,
+   "to": 547200,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 562560,
+   "to": 564480,
+   "kind": "slur"
+  }
+ ],
+ "dyn": [
+  {
+   "on": 72000,
+   "voices": [
+    1
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 253440,
+   "voices": [
+    1
+   ],
+   "mark": "f"
+  },
+  {
+   "on": 302400,
+   "voices": [
+    1
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 383040,
+   "voices": [
+    1
+   ],
+   "mark": "f"
+  },
+  {
+   "on": 429120,
+   "voices": [
+    1
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 662400,
+   "voices": [
+    1
+   ],
+   "mark": "f"
+  },
+  {
+   "on": 72000,
+   "voices": [
+    2
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 253440,
+   "voices": [
+    2
+   ],
+   "mark": "f"
+  },
+  {
+   "on": 302400,
+   "voices": [
+    2
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 383040,
+   "voices": [
+    2
+   ],
+   "mark": "f"
+  },
+  {
+   "on": 429120,
+   "voices": [
+    2
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 662400,
+   "voices": [
+    2
+   ],
+   "mark": "f"
+  }
+ ],
+ "rules": [
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 69120,
+    "to": 71040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Quo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 76800,
+    "to": 82560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 89280,
+    "to": 90240
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ctus,\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 94080,
+    "to": 95040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 96000,
+    "to": 96960
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"lus\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 97920,
+    "to": 98880
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"san\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 101760,
+    "to": 103680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 119040,
+    "to": 120960
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"san\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 124800,
+    "to": 138240
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Do\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 144960,
+    "to": 145440
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"mi\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 146880,
+    "to": 147360
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tu\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 147840,
+    "to": 149760
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 154560,
+    "to": 155040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"mi\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 168000,
+    "to": 168960
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ctus,\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 179520,
+    "to": 180000
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"mi\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 184320,
+    "to": 186240
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"quo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 195840,
+    "to": 197520
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tu\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 197760,
+    "to": 198720
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 199680,
+    "to": 200640
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"lus\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 201600,
+    "to": 202560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"san\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 211200,
+    "to": 212640
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"san\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 216960,
+    "to": 224640
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Do\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 231840,
+    "to": 237120
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 241920,
+    "to": 247200
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"san\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 248640,
+    "to": 249120
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tu\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 250560,
+    "to": 251040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"lus\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 302400,
+    "to": 303360
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"lus\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 306240,
+    "to": 306720
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"si\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 311040,
+    "to": 313920
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Je\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 314880,
+    "to": 315840
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"su\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 318720,
+    "to": 319680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ste,\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 324480,
+    "to": 324960
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 334080,
+    "to": 334560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 336960,
+    "to": 338880
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"al\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 339840,
+    "to": 340320
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tis\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 340800,
+    "to": 341280
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"si\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 351360,
+    "to": 352320
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Chri\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 359040,
+    "to": 365760
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Je\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 366720,
+    "to": 367680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"su\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 368640,
+    "to": 369600
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Chri\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 371520,
+    "to": 374400
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Je\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 376320,
+    "to": 379200
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Chri\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 429120,
+    "to": 430080
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"lus\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 432960,
+    "to": 433440
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"si\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 438720,
+    "to": 442080
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Je\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 442560,
+    "to": 443040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"su\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 445440,
+    "to": 446400
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ste,\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 451200,
+    "to": 451680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 460800,
+    "to": 462480
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 462720,
+    "to": 463680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"lus\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 464640,
+    "to": 465600
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"al\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 466560,
+    "to": 468000
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tis\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 468480,
+    "to": 468960
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"si\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 469440,
+    "to": 469920
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"mus\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 470400,
+    "to": 475200
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Je\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 476160,
+    "to": 477120
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"su\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 478080,
+    "to": 479040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Chri\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 485760,
+    "to": 493440
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Je\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 495360,
+    "to": 496320
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Chri\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 498240,
+    "to": 501120
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Je\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 503040,
+    "to": 505920
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Chri\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 512640,
+    "to": 514560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"quo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 522240,
+    "to": 526080
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 532800,
+    "to": 533760
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ctus,\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 537600,
+    "to": 542400
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 545280,
+    "to": 547200
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 562560,
+    "to": 564480
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"san\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 574080,
+    "to": 581760
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Do\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 588480,
+    "to": 588960
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tu\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 589440,
+    "to": 600000
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 602880,
+    "to": 603360
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tis\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 611520,
+    "to": 612480
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Je\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 620160,
+    "to": 643200
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Do\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 646080,
+    "to": 646560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"mi\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 648960,
+    "to": 649920
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"so\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 652800,
+    "to": 655200
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tis\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 655680,
+    "to": 656160
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"si\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 657600,
+    "to": 658560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Je\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 660480,
+    "to": 661440
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Chri\""
+  }
+ ],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree at the same note (tools/touch/listening-session/mass-print-all.py, D1309). The two are not fully independent (data/sources/mass-b-minor/SOURCE.md).",
+  "p and f are played as the game plays printed levels: terraced, modest (D404, the owner's ruling of 1 Dec 2026).",
+  "The words rule is no edition's: a melisma joined, by rule (D1189)."
+ ]
+}

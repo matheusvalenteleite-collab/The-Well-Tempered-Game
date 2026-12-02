@@ -1,0 +1,1190 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-15",
+ "title": "Mass in B minor, BWV 232: 15. Et in unum Dominum",
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print: the Bach-Gesellschaft text, Band 6 (ed. Julius Rietz, 1856)",
+  "method": "kuwitt and CCARH agreeing; mass-print-all.py"
+ },
+ "marks": [
+  {
+   "v": 0,
+   "on": 2880,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 3840,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 4800,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 33600,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 34560,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 35520,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 104640,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 212160,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 225600,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 226560,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 227520,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 319680,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 333120,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 334080,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 335040,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 480960,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 500160,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 500640,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 501120,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 501600,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 502080,
+   "art": "staccato"
+  },
+  {
+   "v": 0,
+   "on": 502560,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 2880,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 3840,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 4800,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 35520,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 102720,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 103680,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 104640,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 157920,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 158400,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 158880,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 159360,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 159840,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 160320,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 160800,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 210240,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 211200,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 212160,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 227520,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 288000,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 317760,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 318720,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 319680,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 335040,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 395520,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 479040,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 480000,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 480960,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 503520,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 504000,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 504480,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 504960,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 505440,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 505920,
+   "art": "staccato"
+  },
+  {
+   "v": 1,
+   "on": 506400,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 4800,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 33600,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 34560,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 35520,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 104640,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 161760,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 162240,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 162720,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 163200,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 163680,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 164160,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 164640,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 212160,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 225600,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 226560,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 227520,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 288000,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 319680,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 333120,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 334080,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 335040,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 395520,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 480960,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 500160,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 500640,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 501120,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 501600,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 502080,
+   "art": "staccato"
+  },
+  {
+   "v": 2,
+   "on": 502560,
+   "art": "staccato"
+  }
+ ],
+ "slurs": [
+  {
+   "v": 0,
+   "from": 105600,
+   "to": 106560,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 213120,
+   "to": 214080,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 320640,
+   "to": 321600,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 481920,
+   "to": 482880,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 500160,
+   "to": 502560,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 507840,
+   "to": 508320,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 508800,
+   "to": 509280,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 509760,
+   "to": 510240,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 522240,
+   "to": 523200,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 533760,
+   "to": 534720,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 541440,
+   "to": 542400,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 544320,
+   "to": 544800,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 545280,
+   "to": 546240,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 547200,
+   "to": 548160,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 561600,
+   "to": 563520,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 36480,
+   "to": 37440,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 157920,
+   "to": 160800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 228480,
+   "to": 229440,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 285120,
+   "to": 287520,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 293760,
+   "to": 294720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 295680,
+   "to": 296640,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 297600,
+   "to": 298560,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 299520,
+   "to": 300480,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 301440,
+   "to": 302400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 303360,
+   "to": 304320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 305280,
+   "to": 306240,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 336000,
+   "to": 336960,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 392640,
+   "to": 395040,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 405120,
+   "to": 406080,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 407040,
+   "to": 408000,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 408960,
+   "to": 409920,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 410880,
+   "to": 411840,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 412800,
+   "to": 413760,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 426240,
+   "to": 427200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 433920,
+   "to": 434880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 436800,
+   "to": 437280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 437760,
+   "to": 438720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 439680,
+   "to": 440640,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 450240,
+   "to": 452160,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 454080,
+   "to": 456000,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 503520,
+   "to": 506400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 511200,
+   "to": 514080,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 518400,
+   "to": 519840,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 533760,
+   "to": 534720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 541440,
+   "to": 542400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 544320,
+   "to": 544800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 545280,
+   "to": 546240,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 547200,
+   "to": 548160,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 557760,
+   "to": 559680,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 561600,
+   "to": 563520,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 584640,
+   "to": 586560,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 592320,
+   "to": 594240,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 600000,
+   "to": 601920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 5760,
+   "to": 6720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 105600,
+   "to": 106560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 161760,
+   "to": 164640,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 213120,
+   "to": 214080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 285120,
+   "to": 287520,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 297600,
+   "to": 298560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 299520,
+   "to": 300480,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 301440,
+   "to": 302400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 303360,
+   "to": 304320,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 305280,
+   "to": 306240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 320640,
+   "to": 321600,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 392640,
+   "to": 395040,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 401280,
+   "to": 402240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 403200,
+   "to": 404160,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 405120,
+   "to": 406080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 407040,
+   "to": 408000,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 408960,
+   "to": 409920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 410880,
+   "to": 411840,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 412800,
+   "to": 413760,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 426240,
+   "to": 427200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 433920,
+   "to": 434880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 436800,
+   "to": 437280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 437760,
+   "to": 438720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 439680,
+   "to": 440640,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 454080,
+   "to": 456000,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 481920,
+   "to": 482880,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 500160,
+   "to": 502560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 507840,
+   "to": 508320,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 508800,
+   "to": 509280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 509760,
+   "to": 510240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 522240,
+   "to": 523200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 533760,
+   "to": 534720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 541440,
+   "to": 542400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 544320,
+   "to": 544800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 545280,
+   "to": 546240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 547200,
+   "to": 548160,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 561600,
+   "to": 563520,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 426240,
+   "to": 427200,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 428160,
+   "to": 429120,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 433920,
+   "to": 434880,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 435840,
+   "to": 436800,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 437760,
+   "to": 439680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 454080,
+   "to": 456000,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 518400,
+   "to": 519360,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 530880,
+   "to": 532800,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 533760,
+   "to": 534720,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 561600,
+   "to": 563520,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 120960,
+   "to": 122400,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 468480,
+   "to": 470880,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 572160,
+   "to": 573120,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 576000,
+   "to": 578880,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 446400,
+   "to": 448320,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 457920,
+   "to": 459840,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 534720,
+   "to": 536640,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 553920,
+   "to": 555840,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 565440,
+   "to": 567360,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 573120,
+   "to": 574080,
+   "kind": "slur"
+  }
+ ],
+ "dyn": [
+  {
+   "on": 99840,
+   "voices": [
+    0
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 73920,
+   "voices": [
+    1
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 75840,
+   "voices": [
+    2
+   ],
+   "mark": "p"
+  },
+  {
+   "on": 73920,
+   "voices": [
+    3
+   ],
+   "mark": "p"
+  }
+ ],
+ "rules": [],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree at the same note (tools/touch/listening-session/mass-print-all.py, D1309). The two are not fully independent (data/sources/mass-b-minor/SOURCE.md).",
+  "p and f are played as the game plays printed levels: terraced, modest (D404, the owner's ruling of 1 Dec 2026)."
+ ],
+ "lines": [
+  {
+   "line": "Oboe d'amore II",
+   "ccarh": "14: Oboe d'amore 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Violino I",
+   "ccarh": "14: Violino 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Violino II",
+   "ccarh": "14: Violino 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Viola",
+   "ccarh": "14: Viola",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Soprano I",
+   "ccarh": "14: SOPRANO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Alto",
+   "ccarh": "14: ALTO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Continuo",
+   "ccarh": "14: Continuo",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  }
+ ]
+}

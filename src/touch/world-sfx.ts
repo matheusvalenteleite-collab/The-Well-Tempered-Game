@@ -16,6 +16,7 @@
  * texture; none past the last chord); only in a pilot world, only where the game shows it in full (the design studio's
  * rule: a fugue with a world, STAGE FULL (QUIET and OFF silent), not the tutorial's box), and WORLD SOUNDS on. Pure: no audio here.
  */
+import { capellaReading } from "./capella-readings.ts";
 import { worldOf } from "./prelude-plan.ts";
 import { beatOf, type TouchFugue } from "./fugue.ts";
 import { formOf } from "./form-points.ts";
@@ -24,6 +25,8 @@ import { wholeReadingOf } from "./readings.ts";
 import { wholeMarks, wholePlan } from "./whole-reading.ts";
 import { ART_HOLD } from "./phrasing.ts";
 import { hasStage, stageMode } from "./stage-bg.ts";
+/** D1309: memoised by piece, and apart where CAPELLA's reading is the one played (capella-readings.ts). */
+const memoKey = (id: string) => (capellaReading(id) ? `${id}|capella` : id);
 
 export type SfxKind =
   | "swell" | "click" | "sweep" | "thud" | "rumble"
@@ -608,7 +611,7 @@ export const LOW_DIP = 0.15;
 const silMemo = new Map<string, number[]>();
 /** The score's silences as played (ticks, flat start/end pairs): no voice sounding, each note held as the band holds it (the reading's marks). */
 function silencesOf(f: TouchFugue): number[] {
-  let m = silMemo.get(f.id);
+  let m = silMemo.get(memoKey(f.id));
   if (m) return m;
   const plan = wholePlan(f, wholeReadingOf(f.id));
   const marks = plan ? wholeMarks(plan) : null;
@@ -633,7 +636,7 @@ function silencesOf(f: TouchFugue): number[] {
     if (a - end >= REST_MIN_S * tps) m.push(end, a);
     end = Math.max(end, b);
   }
-  silMemo.set(f.id, m);
+  silMemo.set(memoKey(f.id), m);
   // the highest pitch sounding, by eighth of a crotchet
   const step = f.tpq / 8;
   const top = new Uint8Array(Math.ceil(f.length / step) + 1);

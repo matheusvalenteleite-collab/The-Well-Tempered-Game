@@ -1,0 +1,287 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-22b",
+ "title": "Mass in B minor, BWV 232: 22. Pleni sunt coeli",
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print: the Bach-Gesellschaft text, Band 6 (ed. Julius Rietz, 1856)",
+  "method": "kuwitt and CCARH agreeing; mass-print-all.py"
+ },
+ "marks": [
+  {
+   "v": 0,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 1,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 2,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 3,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 4,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 5,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 6,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 7,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 8,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 9,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 10,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 11,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 12,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 13,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 14,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 15,
+   "on": 345600,
+   "art": "fermata"
+  },
+  {
+   "v": 16,
+   "on": 345600,
+   "art": "fermata"
+  }
+ ],
+ "slurs": [
+  {
+   "v": 7,
+   "from": 83520,
+   "to": 84000,
+   "kind": "slur"
+  },
+  {
+   "v": 10,
+   "from": 235200,
+   "to": 236160,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 158400,
+   "to": 159360,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 303360,
+   "to": 305280,
+   "kind": "slur"
+  },
+  {
+   "v": 12,
+   "from": 342720,
+   "to": 343680,
+   "kind": "slur"
+  },
+  {
+   "v": 13,
+   "from": 126720,
+   "to": 127680,
+   "kind": "slur"
+  },
+  {
+   "v": 13,
+   "from": 299520,
+   "to": 300480,
+   "kind": "slur"
+  },
+  {
+   "v": 13,
+   "from": 303360,
+   "to": 305280,
+   "kind": "slur"
+  },
+  {
+   "v": 14,
+   "from": 48960,
+   "to": 49920,
+   "kind": "slur"
+  },
+  {
+   "v": 14,
+   "from": 158400,
+   "to": 159360,
+   "kind": "slur"
+  },
+  {
+   "v": 15,
+   "from": 303360,
+   "to": 305280,
+   "kind": "slur"
+  }
+ ],
+ "dyn": [],
+ "rules": [],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree at the same note (tools/touch/listening-session/mass-print-all.py, D1309). The two are not fully independent (data/sources/mass-b-minor/SOURCE.md).",
+  "p and f are played as the game plays printed levels: terraced, modest (D404, the owner's ruling of 1 Dec 2026)."
+ ],
+ "lines": [
+  {
+   "line": "Tromba I",
+   "ccarh": "21: Tromba 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tromba II",
+   "ccarh": "21: Tromba 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tromba III",
+   "ccarh": "21: Tromba 3",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Timpani",
+   "ccarh": "21: Timpani",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Oboe I",
+   "ccarh": "21: Oboe 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Oboe II",
+   "ccarh": "21: Oboe 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Oboe III",
+   "ccarh": "21: Oboe 3",
+   "agree": 0.975,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Violino I",
+   "ccarh": "21: Violino 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Violino II",
+   "ccarh": "21: Violino 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Viola",
+   "ccarh": "21: Viola",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Soprano I",
+   "ccarh": "21: SOPRANO 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Soprano II",
+   "ccarh": "21: SOPRANO 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Alto I",
+   "ccarh": "21: ALTO 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Alto II",
+   "ccarh": "21: ALTO 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tenore",
+   "ccarh": "21: TENORE",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Basso",
+   "ccarh": "21: BASSO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Continuo",
+   "ccarh": "21: Continuo",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  }
+ ]
+}

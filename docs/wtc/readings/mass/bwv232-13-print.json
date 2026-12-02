@@ -1,0 +1,494 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-13",
+ "title": "Mass in B minor, BWV 232: 13. Credo in unum Deum",
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print: the Bach-Gesellschaft text, Band 6 (ed. Julius Rietz, 1856)",
+  "method": "kuwitt and CCARH agreeing; mass-print-all.py"
+ },
+ "marks": [
+  {
+   "v": 0,
+   "on": 683520,
+   "art": "fermata"
+  },
+  {
+   "v": 1,
+   "on": 683520,
+   "art": "fermata"
+  },
+  {
+   "v": 2,
+   "on": 683520,
+   "art": "fermata"
+  },
+  {
+   "v": 3,
+   "on": 683520,
+   "art": "fermata"
+  },
+  {
+   "v": 4,
+   "on": 683520,
+   "art": "fermata"
+  },
+  {
+   "v": 5,
+   "on": 683520,
+   "art": "fermata"
+  },
+  {
+   "v": 6,
+   "on": 675840,
+   "art": "fermata"
+  },
+  {
+   "v": 7,
+   "on": 683520,
+   "art": "fermata"
+  }
+ ],
+ "slurs": [
+  {
+   "v": 2,
+   "from": 180480,
+   "to": 182400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 241920,
+   "to": 243840,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 268800,
+   "to": 270720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 272640,
+   "to": 274560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 276480,
+   "to": 284160,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 337920,
+   "to": 341760,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 464640,
+   "to": 470400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 499200,
+   "to": 503040,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 579840,
+   "to": 581760,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 583680,
+   "to": 587520,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 625920,
+   "to": 627840,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 650880,
+   "to": 652800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 656640,
+   "to": 662400,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 226560,
+   "to": 228480,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 249600,
+   "to": 257280,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 307200,
+   "to": 311040,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 460800,
+   "to": 466560,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 572160,
+   "to": 577920,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 606720,
+   "to": 610560,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 656640,
+   "to": 662400,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 140160,
+   "to": 144000,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 147840,
+   "to": 153600,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 180480,
+   "to": 186240,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 199680,
+   "to": 203520,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 234240,
+   "to": 236160,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 303360,
+   "to": 305280,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 387840,
+   "to": 389760,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 391680,
+   "to": 393600,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 399360,
+   "to": 403200,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 439680,
+   "to": 441600,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 445440,
+   "to": 447360,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 453120,
+   "to": 455040,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 579840,
+   "to": 585600,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 595200,
+   "to": 597120,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 618240,
+   "to": 620160,
+   "kind": "slur"
+  },
+  {
+   "v": 4,
+   "from": 654720,
+   "to": 658560,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 57600,
+   "to": 59520,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 96000,
+   "to": 101760,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 192000,
+   "to": 195840,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 215040,
+   "to": 216960,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 364800,
+   "to": 370560,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 422400,
+   "to": 429120,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 437760,
+   "to": 439680,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 441600,
+   "to": 443520,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 468480,
+   "to": 472320,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 487680,
+   "to": 493440,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 545280,
+   "to": 547200,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 549120,
+   "to": 551040,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 552960,
+   "to": 556800,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 572160,
+   "to": 574080,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 606720,
+   "to": 616320,
+   "kind": "slur"
+  },
+  {
+   "v": 5,
+   "from": 652800,
+   "to": 654720,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 103680,
+   "to": 105600,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 126720,
+   "to": 134400,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 241920,
+   "to": 243840,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 245760,
+   "to": 253440,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 326400,
+   "to": 328320,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 372480,
+   "to": 374400,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 376320,
+   "to": 380160,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 426240,
+   "to": 428160,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 430080,
+   "to": 433920,
+   "kind": "slur"
+  },
+  {
+   "v": 6,
+   "from": 453120,
+   "to": 464640,
+   "kind": "slur"
+  }
+ ],
+ "dyn": [],
+ "rules": [],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree at the same note (tools/touch/listening-session/mass-print-all.py, D1309). The two are not fully independent (data/sources/mass-b-minor/SOURCE.md).",
+  "p and f are played as the game plays printed levels: terraced, modest (D404, the owner's ruling of 1 Dec 2026)."
+ ],
+ "lines": [
+  {
+   "line": "Violino I",
+   "ccarh": "12: Violino 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Violino II",
+   "ccarh": "12: Violino 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Soprano I",
+   "ccarh": "12: SOPRANO 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Soprano II",
+   "ccarh": "12: SOPRANO 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Alto",
+   "ccarh": "12: ALTO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tenore",
+   "ccarh": "12: TENORE",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Basso",
+   "ccarh": "12: BASSO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Continuo",
+   "ccarh": "12: Continuo",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  }
+ ]
+}

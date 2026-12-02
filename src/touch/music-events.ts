@@ -14,10 +14,13 @@
  *
  * Nothing here is judged: no event reads the player's notes, right or wrong.
  */
+import { capellaReading } from "./capella-readings.ts";
 import type { TouchFugue } from "./fugue.ts";
 import { formOf } from "./form-points.ts";
 import { wholeReadingOf } from "./readings.ts";
 import { RAMP_UP, SFZ, wholePlan } from "./whole-reading.ts";
+/** D1309: memoised by piece, and apart where CAPELLA's reading is the one played (capella-readings.ts). */
+const memoKey = (id: string) => (capellaReading(id) ? `${id}|capella` : id);
 
 export type ScoreKind = "entry" | "episode" | "break" | "climax" | "peak" | "resolve" | "cadence" | "subito-p" | "subito-f" | "fp" | "sf" | "cresc" | "dim" | "level";
 export type LiveKind = "roll" | "fill" | "crash" | "kick" | "snare" | "accent" | "timp" | "registration";
@@ -45,7 +48,7 @@ const memo = new Map<string, MusicEvent[]>();
 
 /** The piece's score events, by tick (memoised). */
 export function scoreEvents(f: TouchFugue): readonly MusicEvent[] {
-  const hit = memo.get(f.id);
+  const hit = memo.get(memoKey(f.id));
   if (hit) return hit;
   const out: MusicEvent[] = [];
   const F = formOf(f);
@@ -101,7 +104,7 @@ export function scoreEvents(f: TouchFugue): readonly MusicEvent[] {
     }
   }
   out.sort((a, b) => a.tick - b.tick);
-  memo.set(f.id, out);
+  memo.set(memoKey(f.id), out);
   return out;
 }
 
