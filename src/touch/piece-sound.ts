@@ -149,7 +149,7 @@ const OWN_SOUND: Readonly<Record<string, string>> = {
   wtc1p18: "harpsichordSampled",
   wtc1f18: "pianoSampled",
   wtc1p19: "harpsichordSampled",
-  wtc1f19: "vaudeville",
+  wtc1f19: "oboeTrio", // D1265: VAUDEVILLE retired; the woodwind trio
   wtc1p20: "harpsichordSampled",
   wtc1f20: "krautrock",
   wtc1p21: "chip",
@@ -243,11 +243,11 @@ function moreBachSounds(): Record<string, string> {
   Object.assign(out, {
     "bwv1079-2": "bachBrass", // Canon perpetuus super Thema Regium: 2.29 (0.82)
     "bwv1079-3a": "gameboy", // Canon cancrizans: 5.78 (0.45)
-    "bwv1079-3b": "vaudeville", // in unisono (Bach's two violins): 2.85 (0.87); STRING CONSORT 0.76, BAROQUE BAND 0.70
+    "bwv1079-3b": "fluteHarp", // D1265: VAUDEVILLE retired (was 2.85 (0.87)); FLUTE & HARP (no strings among the canons, D1045: the consort was 0.76): in unisono (Bach's two violins): 2.85 (0.87); STRING CONSORT 0.76, BAROQUE BAND 0.70
     "bwv1079-3c": "salsa", // per motum contrarium: 3.83 (1.50)
     "bwv1079-3d": "berlinSchool", // per augmentationem, contrario motu: 3.85 (0.69)
     "bwv1079-3e": "abbeyRoad", // per tonos: 2.48 (1.20)
-    "bwv1079-4": "vaudeville", // Fuga canonica in Epidiapente: 3.43 (0.95)
+    "bwv1079-4": "oboeTrio", // D1265: VAUDEVILLE retired; the woodwind trio; was Fuga canonica in Epidiapente: 3.43 (0.95)
     "bwv1079-6": "bachBrass", // Canon a 2 (Quaerendo invenietis), low (D4 and C3 its voices' middles): 4.24 (0.89); JAZZ QUARTET 4.87 and SID 64 3.72 -35.1 and -34.4 LUFS whole on a phone, BACH BRASS -30.5
     "bwv1079-7": "vocalSynth", // Canon a 4 (the old style, sung): 1.66 (0.52); SALSA 3.27 lost its tenor on both paths
     "bwv1079-9": "chorinho", // Canon perpetuus (Bach's flute, violin and continuo): 2.28, its flute on top (0.79)

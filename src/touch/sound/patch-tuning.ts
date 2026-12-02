@@ -331,6 +331,8 @@ export const BERLIN_SEND = { lead: 0.1, seq: 0.07, strings: 0.14, bass: 0.02 } a
  * recordings, ZELENKA TRIO's), the bass trombone (BACH BRASS's) under it in four and five voices; a small dry room.
  */
 export const VAUD_SEND = 0.1;
+/** D1263: ACCORDION's send to the chamber (a concert accordion heard close, in a room). */
+export const ACC_SEND = 0.14;
 /**
  * D589, FLUTE & HARP (II/18): Debussy's trio's colours (the Sonata for flute, viola and harp, 1915): the alto flute on top
  * (soft, breathy: Iowa's), the harp's plucked strings left to ring on the middle voice, the cello on the bass (the consort's),

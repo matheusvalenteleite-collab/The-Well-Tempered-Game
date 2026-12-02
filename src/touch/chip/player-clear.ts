@@ -53,8 +53,12 @@ export const CLEAR: { spec: ClearSpec } = { spec: { ...CLEAR_CANDIDATES.C } };
 
 /** D1223: the switch's default: on for a piece of CLEAR_FROM lines or more (the Mass's choruses, the five-voice fugues). */
 export const CLEAR_FROM = 5;
-/** D1223: the switch is offered from this many lines (with two the player's line is never lost). */
-export const CLEAR_OFFERED_FROM = 3;
+/**
+ * D1335 (the owner: "clear voice button needs not appear for pieces where it is unactive … let it appear only for pieces where it can be used"):
+ * the switch is offered only where it is on by default, from CLEAR_FROM lines (D1223 offered it from three; below five it did nothing the player
+ * asked for and took room on the card, the pop-up and the pause box).
+ */
+export const CLEAR_OFFERED_FROM = CLEAR_FROM;
 
 const KEY = "wtg.clearVoice";
 type Saved = Record<string, boolean>;

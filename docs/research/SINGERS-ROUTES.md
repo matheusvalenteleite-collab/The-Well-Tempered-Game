@@ -90,3 +90,119 @@ page: https://claude.ai/artifact/1txLWTQ4M5qrP2mCaBbei9
 - eCantorix: https://github.com/divVerent/ecantorix
 - Synthesizer V free/trial editions: https://dreamtonics.com/download-free-trials ; ACE Studio languages: https://docs.acestudio.ai/singing-languages
 - Cantai: https://www.musehub.com/muse-sounds/cantai , https://cantai.app/faq ; Cantāmus: https://www.upf.edu/web/mtg/news/-/asset_publisher/WM181VyAQipW/content/voctro-labs-launches-cantamus-a-successful-result-of-the-trompa-project
+
+## Round 2 (D1323-D1324, 2 Dec 2026): the owner's reply, and casting a choir
+
+**The owner on page 1:** B and C sound "like a thousand times more" like a person; too much like a pop singer (which could suit a
+future POP BAND-style sound); the AI soprano "struggled on the highest notes"; "let me hear the next step", and other free AI singers
+in every range.
+
+**The next step (voice conversion to CAPELLA's own soprano) was blocked again** by the session's safety check (running Seed-VC's
+downloaded code). Not worked around. It can run on the owner's computer (Seed-VC or RVC; the reference recording is ready:
+VocalSet f7's "Dona nobis pacem", straight), or here if the owner allows it in the session's permission settings.
+
+**Found: the UFR pack** (UTAU French Resources, free download: https://utaufrance.com/en/diffsinger-ufr-pack-download/): one
+DiffSinger model ("Millefeuille", Italian phonemes among its 15 languages) with about 40 community singers and 113 voice colours,
+each a small file. All are pop or character voices; one has an "Opera" colour (Yura), one is billed "a powerful soprano" (Saiun),
+one an alto by design (Mimosa, E3-E5). **Terms differ by singer:** most allow non-commercial songs with credit; Saiun allows even
+monetised songs with credit; the TGM voices (Tiger, Triton) need a paid licence only for commercial use; the Fraloids voices and
+Juliet forbid use outside the OpenUtau editor and any AI training, so a game render of them would be made in OpenUtau or with
+permission; none may be redistributed (the game would ship only rendered audio, credited). Other catalogue voices (UtauDB: Aceloid
+tenor, Kiiro bass-baritone, Nishiren contralto) sit behind manual download hosts and were not tried.
+
+**Casting, measured:** every voice tried (11 tenor/bass candidates on bars 1-4, 6 sopranos on bars 37-40) sang every note within
+20 cents of A = 415 Vallotti (median 2-5 cents), one passing note excepted, high notes included; so the AI soprano's trouble at the
+top is tone, not tuning. Tenors and basses were chosen for the lowest vocal-tract resonances (the deepest, fullest voices).
+
+**Page 2:** https://claude.ai/artifact/UV6B6bXWzhjqtv6kb7RLrU: six sopranos on the high bars (today's, Chiaki as before, Chiaki
+set darker and firmer: gender 0.15, tension +0.3, expressiveness 0.5; Yura Opera; Saiun; Juliet; Lyse); bars 1-4 by today's
+CAPELLA singers against an AI choir (S1 Saiun, S2 Yura Opera, A Mimosa Adult, T Luther, B Triton Deluge); three candidates a part,
+each alone.
+
+**Where this points:** casting from community voices gives a convincing, human ensemble now, but a pop one. A Baroque one needs
+route 2 (conversion to classically trained singers' timbres, VocalSet's twenty) or route 3 (training on classical data).
+
+## Round 3 (recorded in D1323, 3 Dec 2026): POP CHOIR first, a more Baroque setting, more singers
+
+**The owner on page 2:** "sincerely amazed"; the poppier voices are welcome: "it has always been a desire of mine to have voices in
+the game which are poppier or jazzier or more contemporary", for a SWINGLE SISTERS preset and a POP BAND preset; for the Mass, try
+configuring the pop voices "a bit more baroque"; "Could we start with POP CHOIR as a solo voices band with a poppy character?";
+likes every singer except Chiaki ("doesn't seem to handle SOPRANO very well. Are you sure Chiaki isn't alto?"); Triton Deluge
+"a bit weird on the long low notes": low priority; wants to hear any other singers found.
+
+**Chiaki's range:** her documents state none (no range in readme, character or terms). Page 3 has her on the alto line (bars 1-4,
+B3-C#5) beside page 1's soprano, for the owner's ear.
+
+**One renderer for any voicebank** (`tools/research/singers/ds_any.py`): reads an OpenUtau DiffSinger bank's own dsconfig files
+(acoustic, duration, pitch, variance, vocoder, speakers, languages) and gives each model the inputs it declares; Latin's sounds
+mapped to the bank's languages (Latin, then Italian, Spanish, Japanese, English); a bank whose vocoder is not bundled uses the
+OpenVPI NSF-HiFiGAN in the UFR pack. Made-up syllables for wordless pieces: `syl=pop` (a "da" on a fresh start or a leap, "la"
+within a quick stepwise run; the lowest line on "doo", closing "m" at a phrase end) and `syl=swingle` ("da"/"ba" alternating
+in quick notes).
+
+**Singers added from other distributions** (downloaded and working): Aceloid 01 (male tenor, A#1-C5; non-commercial, credit),
+A.I.CHI / Akiyama Daichi (male, D2-A5; individual commercial use allowed; no sample packs or training from its output), Denji
+(male, F3-D5; credit, non-commercial without permission), Koe Kugo "Moonlight" (credit; no voicebanks from its audio), TORIKO
+(39chan), Hoshine Kei (NEODIVA; "available for free commercial use"). **Found, not tried:** Kiiro Hikuine (bass-baritone D2-B4) and
+WH1SH-P3R (alto) on bowlroll.net, which refuses automated downloads; Nishiren (contralto) on GitHub releases, refused by this
+container's network; Alex Jasiński, Zoru Sagi (NEODIVA's site, no direct file); Táo Kha, REVERIE (MediaFire; Táo Kha's terms forbid
+AI use, REVERIE's voice is a game console's crash noise); Fuwa Maria and Mario (RAR archives, no extractor here); Kurenai, JoNah
+(Google Drive; not fetched yet). Japanese NNSVS/ENUNU voices (Tohoku Kiritan, Namine Ritsu) sing Japanese only.
+
+**How POP CHOIR would enter the game (the plan, to approve):** the same road as CAPELLA's recorded pilot (D1312-D1313): the band's
+lines rendered in advance, one file a line, at the game's three tempo steps (SLOW, NORMAL, FAST), played in sync; the player's
+line live. For the live line, two options: (a) a sampled voice made from the same AI singer (each syllable rendered at every pitch,
+as SOLO VOICES is built from VocalSet), allowed only for singers whose terms permit it (Saiun, Mimosa, Luther and the TGM voices
+to be checked; Fraloids, Juliet, Kugo, A.I.CHI forbid it); (b) the player's own line also pre-rendered and sounded only while
+the player holds the right note. First piece: Fugue I/1 (the four-voice fugue whose ranges suit singers best: bass to E2,
+soprano to C6). Size: about 1 MB a line-minute at 48 kbps mono, so a whole fugue a few MB, streamed when chosen.
+
+**Page 3:** https://claude.ai/artifact/Qm31exBAAaegCKxQTxQ5HX: POP CHOIR on Fugue I/1 bars 1-7 (Juliet, Mimosa, Luther, Tiger
+Royal; A = 440 equal; `syl=pop`); a SWINGLE sketch on Fugue I/2 bars 1-10 (Lyse, Mimosa Sweet, Tiger Mystic; `syl=swingle`, voices
+only); Kyrie I bars 1-4 by today's CAPELLA, the AI choir in its pop setting (Tiger Royal replacing Triton) and two Baroque settings
+(E: expressiveness 0.2, Saiun Mellow and Luther Gentle; F: E with gender 0.12, a slightly older, darker colour); Chiaki on the
+soprano and the alto line; the six singers from other distributions and the 29 UFR singers not yet heard, each on Kyrie I's alto
+and tenor lines (bars 1-4). **Voice list priority:** Triton Deluge low (the owner: "a bit weird on the long low notes").
+
+## Round 4 (3 Dec 2026): the owner's verdicts and the shortlist (no decision number yet; D1320-D1324 used up)
+
+**The owner on page 3:** the AI singers "have drastically improved the quality of our vocal instruments". The pop setting (D) "sounds
+super good for our pop instrument". Baroque setting E "seems to go in the right direction … more well-behaved", maybe right for the
+orchestral pieces on the Baroque instrument (more feedback after further work). **Chiaki is an alto** ("on soprano almost doesn't
+reach the highest notes. On alto it sounds better"). Aceloid 01 "very very good and promising … a more serious singer"; A.I.CHI good,
+high quality, close to the pop voices; **Denji: not liked** (dropped); Koe Kugo "ok, but not as good" (low priority); Hoshine Kei
+"really good … one of the best"; TORIKO for a future JAPALOID instrument (backlog, not high priority); the UFR singers all of similar
+high quality, too many to choose from: "you'll have to make a pre-selection yourself".
+
+**The pre-selection** (by the owner's verdicts, then each singer's terms for a free game, then range):
+- **POP CHOIR:** Saiun (soprano; the most permissive terms), Mimosa (alto, E3-E5 by design), Luther (tenor), Tiger Royal (bass).
+  Juliet left out: her terms allow use only inside OpenUtau. Reserves: Lyse (soprano), Chiaki (alto), Tiger Mystic (bass).
+- **Baroque (setting E: expressiveness 0.2, calmer colours):** Saiun Mellow and Yura Opera (sopranos), Hoshine Kei or Chiaki (alto;
+  Kei a countertenor-like colour), Aceloid (tenor), A.I.CHI or Tiger Royal (bass).
+- **Kept out of a game for their terms** (OpenUtau-only use or no derived works): the Fraloids singers and Juliet; Koe Kugo and A.I.CHI
+  allow songs but no sample sets made from their output (only a pre-rendered band, never a live sampled player's voice).
+- **Page 4:** https://claude.ai/artifact/Qj7rPTqG77xEtR7n8qW3Az: the pop cast on Fugue I/1 bars 1-7; two Baroque casts on Kyrie I
+  bars 1-4 (C: Kei alto, A.I.CHI bass; D: Chiaki alto, Tiger Royal bass), with page 3's D and E for comparison.
+
+**The owner's approval (3 Dec, on page 4):** "I approve POP CHOIR cast. I like both A and B." For the Baroque cast: "I approve for now
+Baroque Cast 2, it sounded a bit poppier than it should be, but not a problem for now, because it also sounded quite human and
+pleasing … In the future, we might try out different combinations of singers." So: POP CHOIR = Saiun, Mimosa, Luther, Tiger Royal;
+CAPELLA's Baroque cast (for now) = Saiun Mellow, Yura Opera, Chiaki (alto), Aceloid, Tiger Royal, setting E.
+
+## Round 5 (D1340-D1341, 3 Dec 2026): the player's live line; the terms read in full
+
+The owner approved the POP CHOIR cast (Saiun, Mimosa, Luther, Tiger Royal; "I like both A and B") and, for now, Baroque cast 2, and
+wants his own line to answer his thumbs. **Prototype (D1340):** https://claude.ai/artifact/TNrExK77H4fETZ75aYN6b6, Fugue I/1 bars
+1-7 with the alto live on Chiaki through the game's own live singer. **Terms (D1341):** Saiun and Mimosa allow use only within
+OpenUtau and no religious content (the owner holds that singing Bach is not religious content; for the Mass's liturgical words, ask
+their makers); a live voice can be built only from singers whose terms allow it (Chiaki clearly; others to ask). Decision block for
+this session: D1340-D1349 (the coordinator to note it in SESSIONS.md).
+
+**The owner's ruling (D1342):** "DEFINITELY A … B is awful and terrible." Every POP CHOIR line, the player's included, is prepared in
+advance; the player's line sounds as the player holds the right notes. A live sampled AI voice is rejected.
+
+## Round 6 (D1343, 2 Dec 2026): how the prepared line answers the thumbs
+
+All four POP CHOIR lines prepared (Fugue I/1 bars 1-10, SLOW and DEFAULT); the player's line cut into one slice a note and sounded
+by the thumbs in three ways (A keeps its place, B follows the thumb, C waits and never skips; C recommended). Playable page:
+https://claude.ai/artifact/R6jbpjYDuwdbZY2ooH6Dhm; source and rebuild steps in `tools/research/singers/pop-choir-thumbs/`.

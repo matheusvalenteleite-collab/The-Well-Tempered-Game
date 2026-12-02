@@ -639,6 +639,12 @@ const JAZZ_NOTES: Record<string, Record<string, { cents: number; len: number; ph
  * 600 Hz phone model: the line's notes as even as the jazz bass's (D510).
  */
 const ROCK_CENTS: Record<string, Record<string, number>> = {
+  // D1347: Paul's Hofner 500/1: the fingered, neck-pickup black Washburn of Black And Blue Basses (hofnerBass/, CC0, E1-G3, tools/touch/import/hofner-bass.py), short flat-wound decay.
+  hofnerBass: { E1: 7.5, G1: 12.3, As1: 8.1, Cs2: 3.2, E2: 1.3, G2: -6.6, As2: 5.1, Cs3: -4.5, E3: -6.9, G3: -9.4 },
+  // D1267: Jeff Learman's jRhodes3d (rhodes3d/, a 1977 Fender Rhodes Mark I Stage 73, samples CC BY 4.0, for BEATLES' Billy Preston, offered on a listening page; tools/touch/import/rhodes.py): 15 notes F1-C7, the 4th velocity layer.
+  rhodes3d: { F1: -1.5, B1: -0.2, E2: 8.7, A2: 4.5, D3: 7.1, G3: 2.9, B3: 2.1, D4: 5.0, F4: -0.2, B4: 3.9, E5: 4.6, A5: 4.3, D6: 3.8, G6: 5.2, C7: 4.2 },
+  // D1266: the black Hofner Club of Black And Green Guitars (hofnerGuitar/, CC0, E2-C#6, tools/touch/import/hofner.py: tuning by autocorrelation, the median over 0.4 s windows; D1268: re-imported from the git blobs, the first import was corrupted noise): the third guitar of BEATLES.
+  hofnerGuitar: { E2: 0.0, G2: 0.7, As2: -2.5, Cs3: -6.6, E3: 6.8, G3: 5.5, As3: 8.8, Cs4: 3.4, E4: 0.7, G4: 2.8, As4: 0.1, Cs5: -2.7, E5: -3.3, G5: -4.5, As5: -6.5, Cs6: -7.6 },
   cleanGuitar: { E2: 10.5, G2: 13.5, As2: 16, Cs3: 8, E3: 10.5, G3: 9.5, As3: 11.5, Cs4: 8, E4: 4.5, G4: 5.5, As4: 2.5, Cs5: -3.5, E5: -7.5, G5: -9.5, As5: -11.5, D6: -15 },
   eguitar: { Cs2: -0.5, E2: -1, A2: 0.5, C3: -1, Ds3: -0.5, Fs3: -1.5, A3: -1, C4: -3, Ds4: -0.5, Fs4: -0.5, A4: 0, C5: -0.5, Ds5: 3, Fs5: 6, A5: 1, C6: 0 },
   rickBass: { E1: 5.5, G1: 11.5, As1: 4, Cs2: -0.5, E2: -2, G2: 3, As2: -2, Cs3: -6.5, E3: -10, G3: -4.5 },
@@ -647,6 +653,9 @@ const ROCK_CENTS: Record<string, Record<string, number>> = {
   ebass: { As3: 0.2, Cs4: -1.3, E4: -1.6, G4: 0.3, As4: 3.5, Cs5: 0.7 },
 };
 const ROCK_DB: Record<string, Record<string, number>> = {
+  hofnerBass: { E1: -1.5, G1: -0.1, As1: 0.2, Cs2: 0.8, E2: 1.1, G2: 0.8, As2: -0.7, Cs3: 0.2, E3: 1.2, G3: -2.0 },
+  rhodes3d: { F1: 3.4, B1: 1.2, E2: 0.9, A2: 0.7, D3: -0.9, G3: -0.6, B3: 0.0, D4: -1.5, F4: -4.4, B4: -2.6, E5: -4.3, A5: 0.9, D6: -1.1, G6: 2.0, C7: 4 },
+  hofnerGuitar: { E2: -0.1, G2: -2.0, As2: -0.0, Cs3: -0.4, E3: -0.8, G3: -1.5, As3: 1.0, Cs4: 1.2, E4: -0.1, G4: 4, As4: 1.9, Cs5: -0.9, E5: -0.1, G5: -2.8, As5: -2.8, Cs6: 0.0 },
   cleanGuitar: { E2: -2, G2: -0.5, As2: 1, Cs3: -1.5, E3: 2, G3: -3.5, As3: -3, Cs4: -1, E4: 4, G4: 1.5, As4: 2, Cs5: 4, E5: 4, G5: -3, As5: -3, D6: -5.5 },
   eguitar: { Cs2: 4, E2: 0, A2: -1, C3: -0.5, Ds3: -1.5, Fs3: 1, A3: -1, C4: 0, Ds4: -2, Fs4: -0.5, A4: -3, C5: -1, Ds5: -2.5, Fs5: 3, A5: 3.5, C6: 0.5 },
   rickBass: { E1: -1, G1: -0.5, As1: 0.5, Cs2: 0.5, E2: 1.5, G2: -0.5, As2: 1.5, Cs3: 0.5, E3: -0.5, G3: -1 },
@@ -655,13 +664,16 @@ const ROCK_DB: Record<string, Record<string, number>> = {
   ebass: { As3: -1.3, Cs4: -0.9, E4: -1.8, G4: -3.3, As4: -3.6, Cs5: -2.8 },
 };
 const ROCK_PHONE_DB: Record<string, Record<string, number>> = {
+  hofnerBass: { E1: -0.1, G1: 1.8, As1: 2.0, Cs2: -0.6, E2: -3.2, G2: -1.8, As2: -0.9, Cs3: 0.9, E3: 0.0, G3: 1.8 },
+  rhodes3d: { F1: 3.4, B1: 0.4, E2: -2.7, A2: 3.1, D3: -6, G3: 4, B3: 4, D4: 0.3, F4: -1.2, B4: -5.1, E5: -6, A5: -3.1, D6: -3.2, G6: 2.6, C7: 4 },
+  hofnerGuitar: { E2: 0.3, G2: 1.1, As2: -0.5, Cs3: 0.1, E3: 0.3, G3: -3.2, As3: 1.0, Cs4: -1.2, E4: -3.5, G4: 4, As4: 0.7, Cs5: 0.4, E5: 1.2, G5: -2.0, As5: -2.0, Cs6: 1.1 },
   cleanGuitar: { E2: 1, G2: 2.5, As2: 1, Cs3: 1.5, G3: -2.5, As3: -2, Cs4: -2.5, E4: -1.5, G4: -2, As4: -1, Cs5: 1.5, E5: 2, As5: 0.5, D6: 1.5 },
   eguitar: { Cs2: -0.5, E2: -1.5, A2: 1.5, C3: 2.5, Ds3: 1.5, Fs3: -0.5, A3: -1, C4: -0.5, Ds4: -2.5, Fs4: -1.5, C5: 1.5, Fs5: -0.5, C6: 0.5 },
   rickBass: { E1: -2, G1: 0.5, Cs2: 1, G2: 2, As2: -1, Cs3: 1, E3: 0.5, G3: -1.5 },
   // D633: and through the 600 Hz phone model on the picked bass's line continued (about +0.8 dB a minor third: -32.6 at A#1 to -26.3 at G3, trimmed).
   ebass: { As3: -4.2, Cs4: -3.8, E4: -2.6, G4: -1.2, As4: -0.4, Cs5: -2.2 },
 };
-const ROCK_LEN: Record<string, number> = { cleanGuitar: 4, eguitar: 4.2, rickBass: 4, ebass: 4.5 };
+const ROCK_LEN: Record<string, number> = { hofnerBass: 2, rhodes3d: 4.5, hofnerGuitar: 4, cleanGuitar: 4, eguitar: 4.2, rickBass: 4, ebass: 4.5 };
 const ROCK_NOTES: Record<string, Record<string, { cents: number; len: number; db?: number; phoneDb?: number }>> = Object.fromEntries(
   Object.entries(ROCK_CENTS).map(([set, cs]) => [
     set,
@@ -754,7 +766,7 @@ export const TIMP_MIDIS: readonly number[] = [41, 47, 49, 52, 55];
 /** The folder of public/samples a set's files are in (D297: a period set's, its folder's; D514: a kit's, drums/<kit>; D523: the rock kit's). */
 export const folderOf = (set: string) => (set === ROCK_KIT_SET ? "drums/bigRusty" : (KIT_FOLDER[set as KitSet] ?? LAYER_SET[set]?.folder ?? PERIOD[set]?.folder ?? set));
 
-export type SampledId = "cvGuitar" | "cvGuitarLow" | "rockBassHeld" | "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp" | "capViolin" | "capViola" | "capViolone" | "capFlute" | "capSC" | "capAC" | "capTC" | "capBC" | "capCello" | "capVln" | "capVla" | "capFl" | "capTpt";
+export type SampledId = "cvGuitar" | "cvGuitarLow" | "rhodesKeys" | "rockGuitar3" | "rockBassHeld" | "paulBass" | "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp" | "capViolin" | "capViola" | "capViolone" | "capFlute" | "capSC" | "capAC" | "capTC" | "capBC" | "capCello" | "capVln" | "capVla" | "capFl" | "capTpt";
 
 export interface SampledInstrument {
   /** The recordings (a folder of public/samples). */
@@ -982,7 +994,8 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // within them (at most 3.5 semitones), 5 under G2 to D2, the bass's rarer notes under D2 an octave up).
   trialOboe: { extend: { down: 6 }, set: "trialOboe", plucked: false, gain: 2.2, maxShift: 4 },
   trialFlute: { extend: { down: 5 }, set: "trialFlute", plucked: false, gain: 2.2, maxShift: 3 },
-  trialClarinet: { extend: { up: 4, down: 7 }, set: "trialClarinet", plucked: false, gain: 2.2, maxShift: 2 },
+  // D1265: the clarinet up 4 (D1094) was needed by VAUDEVILLE alone; down 7 kept.
+  trialClarinet: { extend: { down: 7 }, set: "trialClarinet", plucked: false, gain: 2.2, maxShift: 2 },
   trialHorn: { extend: { up: 6, down: 5 }, set: "trialHorn", zones: [{ set: "trialHornMid", lo: 63, hi: 72 }], plucked: false, gain: 2.2, maxShift: 3 },
   trialBassoon: { set: "trialBassoon", zones: [{ set: "trialBassoonLow", lo: 0, hi: 37 }], plucked: false, gain: 2.2, maxShift: 5 },
   trialTrumpet: { set: "trialTrumpet", plucked: false, gain: 2.2, maxShift: 2 },
@@ -1026,12 +1039,18 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // dying away by themselves, damped at the written end by the fretting hand (a short note at once, a longer one ringing
   // a little into the next: `pedal`), a firmer pluck a little brighter (velTone); retuned 2 semitones at most (the
   // nearest within a minor third: 1.5; the bass 3, its line over A#3 an octave down), then an octave nearer.
-  rockGuitar: { extend: { down: 5 }, set: "cleanGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 2 },
-  rockGuitar2: { extend: { up: 5 }, set: "eguitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 2 },
+  rockGuitar: { extend: { down: 5, up: 5 }, set: "cleanGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 2 },
+  rockGuitar2: { extend: { down: 4, up: 5 }, set: "eguitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 2 },
+  // D1266: the black Hofner Club (hofnerGuitar/), BEATLES' third guitar (Paul's, fuzzed, in the three-way trade of The End).
+  rockGuitar3: { set: "hofnerGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 2 },
+  // D1267: the real Rhodes (rhodes3d/), BEATLES' Billy Preston on the listening page (not offered in a sound until he picks).
+  rhodesKeys: { set: "rhodes3d", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 3 },
   // D633: its line over A#3 (the recordings end at G3; the 48's bass lines reach C#5, I/3) on the electric bass's own recordings
   // (ebass/: A#3-C#5, every minor third), never an octave lower (D631) nor read up to 18 semitones fast.
   rockBass: { extend: { up: 5, down: 4 }, set: "rickBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 },
   // D1261 (developer view only, BEATLES switch): the picked bass with its long notes held, as Paul plays them (the double bass's hold, D1095).
+  // D1347, unused since D1348 (the owner chose the twelve-string only): Paul's Hofner bass (hofnerBass/); its `extend` ({ up: 5, down: 4 }) goes back in when a patch uses it (D633 allows no unused reach).
+  paulBass: { set: "hofnerBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 },
   rockBassHeld: { extend: { up: 5, down: 4 }, set: "rickBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 , sustain: JAZZ_BASS_SUSTAIN },
   // D521, BOSSA NOVA's nylon guitar (mf, and pp for the lighter notes and the soft side: the thumb's rounder stroke), plucked,
   // the left hand's damping by the note's length (a short note stopped by the finger lifting, a longer one ringing a little into
@@ -1044,7 +1063,8 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D588, VAUDEVILLE's xylophone: struck, ringing out (a short note stopped by the next stroke's damping: `pedal`), retuned
   // up to 6 semitones below its lowest recording (G4: the soprano's C#4 at most; the bar's pitch, darker and longer, a marimba's
   // kin), else within the nearest's fourth; a harder stroke a little brighter (velTone).
-  vaudXylo: { extend: { down: 9 }, set: "vaudXylo", plucked: true, gain: 2.2, pedal: { short: 0.16, shortTau: 0.04, tau: 0.12 }, velTone: { perDb: 0.5, hz: 3000, min: -2.5, max: 2.5 }, maxShift: 6 },
+  // D1265: VAUDEVILLE retired: no sound plays the xylophone now, so no reach declared (it was down 9; the audits need none).
+  vaudXylo: { set: "vaudXylo", plucked: true, gain: 2.2, pedal: { short: 0.16, shortTau: 0.04, tau: 0.12 }, velTone: { perDb: 0.5, hz: 3000, min: -2.5, max: 2.5 }, maxShift: 6 },
   // D589, FLUTE & HARP's harp: plucked, the strings left to ring a little past the written end (the harpist's hand damps late:
   // `pedal`'s longer tau), retuned 2 semitones at most (recorded every third: 1.5 to the nearest), then an octave nearer.
   seaHarp: { extend: { down: 4 }, set: "seaHarp", plucked: true, gain: 2.2, pedal: { short: 0.25, shortTau: 0.08, tau: 0.25 }, velTone: { perDb: 0.4, hz: 2000, min: -2, max: 2 }, maxShift: 3 },

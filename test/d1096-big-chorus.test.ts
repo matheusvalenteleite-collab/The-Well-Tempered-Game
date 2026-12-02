@@ -286,7 +286,7 @@ test("D1096: the seats by family: on every sound Kyrie I has thirteen seats, str
   // (D1125: SWITCHED-ON and SID 64's family timbres are tested in test/d1125-chorus-synth-seats.test.ts.)
   const sounds = Object.keys(SEATS).filter((s) => SEATS[s][ID] && !FAMILY_PLACES[s]);
   // (The synthesized sounds with no recorded instrument have no rows: every sound the seats generator covers.)
-  assert.equal(sounds.length, 19, `${sounds.length} sounds`);
+  assert.equal(sounds.length, 18, `${sounds.length} sounds`);
   for (const s of sounds) {
     const row = SEATS[s][ID][13]!;
     assert.equal(row.length, 13, s);

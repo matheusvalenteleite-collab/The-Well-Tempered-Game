@@ -1,5 +1,8 @@
 import "./drum-presets-link.ts";
 import { createPortal } from "react-dom";
+import { PLAYER_LIFT_DB, RECORDED_BANDS, RecordedBand, loadRecorded, preparedUrl, recordedFailed, recordedReady, recordedSeconds, recordedUrl } from "./game/recorded-band.ts";
+import { PreparedLine, loadPrepRoom, loadPrepared, preparedReady } from "./game/prepared-line.ts";
+import { recordedVoicesNow, setRecordedVoices } from "../touch/sound.ts";
 /**
  * The testbench (D170; D175; D178; D179-D180): prototypes of the instrument tried on the game itself,
  * judged. ⚙ chooses the prototype (protos.ts), the piece (D192: a wheel of the fugues' cards,
@@ -35,7 +38,7 @@ import { resetLive } from "../touch/music-events.ts";
 import { builds } from "./journey.ts";
 import { floorOf, ladderGeometry, MusicBox, rollFoot, rollRect, inkOf, type Frame } from "../touch/MusicBox.tsx";
 import { ListenMap, ListenSides, type ListenView } from "./ListenTransport.tsx";
-import { playFrom, prevSectionTick, nextSectionTick, scrubX, sectionAt, sectionsOf, listenBpm as speedBpm, nextSpeed, loopOf, hearFrom, type ListenSpeed } from "./listen.ts";
+import { playFrom, prevSectionTick, nextSectionTick, scrubX, sectionAt, sectionsOf, rateBpm, hearFrom, RECORDED_SOUNDS } from "./listen.ts";
 import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
 import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSlurs, saveSynth, saveTilt, slursStored, synthMode, tiltStored } from "./new-mech.ts";
 import { handsOf } from "../touch/synth-hands.ts";
@@ -430,12 +433,11 @@ export function BenchApp() {
   const listenBacking = useRef<Take[]>([]);
   const listenBpm = useRef<number | null>(null);
   /** D1295: LISTEN (phase 1, the developer view): the game played by itself, the thumbs' columns the transport. `tick`: where the next build begins; `now`: where the music is. */
-  const lstn = useRef<{ tick: number; voice: number; paused: boolean; fade: boolean; now: number; speed: ListenSpeed; loop: { from: number; to: number } | null } | null>(null);
+  const lstn = useRef<{ tick: number; voice: number; paused: boolean; fade: boolean; now: number; rate: number } | null>(null);
   const [lsView, setLsView] = useState<ListenView | null>(null);
   const lsPos = useRef(0);
   const lsNameT = useRef(0);
   const lsSec = useRef("");
-  const lsLooping = useRef(false);
   const overTakes = useRef<Take[] | null>(null);
   /** D457: the run just finished, as a take not yet saved (the score card's SAVE); then what saving said. */
   const draftTake = useRef<Take | null>(null);
@@ -730,6 +732,7 @@ export function BenchApp() {
       // D237: the minimal page's volume.
       if (APP.lite) chip.current.setVolume(readLite().volume);
       prepared.current();
+      preparedRec.current();
     }
     void chip.current.resume();
     return chip.current;
@@ -738,6 +741,10 @@ export function BenchApp() {
   // D190: a recorded ensemble loads the piece's recordings (every voice's pitches; the player's an
   // octave either side for ORGANO PLENO) once there is a sound to decode them into.
   function prepareSound() {
+    // D1319: where the band will be a recording (recorded-band.ts), only the player's own instruments load, at full rate.
+    const ch = chip.current;
+    const ru = ch ? recordedUrl(f.id, soundNow, bpm, played, ch.phone) : null;
+    setRecordedVoices(ru && !recordedFailed(ru) ? played : null);
     void chip.current?.prepare(
       everyNote(f).map((n) => n[2]),
       played.flatMap((v) => (f.voices[v] ?? []).map((n) => n[2])),
@@ -749,6 +756,28 @@ export function BenchApp() {
   const prepared = useRef(prepareSound);
   prepared.current = prepareSound;
   useEffect(prepareSound, [soundNow, f, voice]);
+  // D1319: on a recorded piece's sound a new tempo step may change what loads (the recording's steps: the player's instruments alone).
+  useEffect(() => {
+    if (RECORDED_BANDS[f.id]?.sound === soundNow) prepareSound();
+  }, [bpm]);
+  // D1318: the recorded band's file for this piece, sound, tempo and voice fetched ahead (recorded-band.ts), as the sound's recordings are.
+  function prepareRecorded() {
+    const ch = chip.current;
+    const u = ch ? recordedUrl(f.id, soundNow, bpm, played, ch.phone) : null;
+    // (It cannot be had: the band's own recordings loaded after all, the live band plays.)
+    if (ch && u) void loadRecorded(u, ch.ctx, ch.phone).then((b) => !b && prepared.current());
+    // D1319: and its church for the player's line (Preset.ir).
+    const ir = presetById(soundNow).ir;
+    if (ch && ir) void ch.loadRoom(ir);
+    // D1360: and the player's own line sung in advance (POP CHOIR), with the recording's room.
+    const pu = ch ? preparedUrl(f.id, soundNow, bpm, played) : null;
+    const room = RECORDED_BANDS[f.id]?.prepared?.room;
+    if (ch && pu) void loadPrepared(pu, ch.ctx, ch.phone);
+    if (ch && pu && room) void loadPrepRoom(room, ch.ctx);
+  }
+  const preparedRec = useRef(prepareRecorded);
+  preparedRec.current = prepareRecorded;
+  useEffect(prepareRecorded, [soundNow, f, voice, bpm]);
   // D458: how many takes each piece has (the pop-up's SAVED PERFORMANCES).
   useEffect(() => {
     if (APP.lite) void takeCounts().then(setTakeCount);
@@ -792,7 +821,7 @@ export function BenchApp() {
     // D720: MY FUGUE's takes behind (theirs the voices muted in the band).
     const backs = lt ? listenBacking.current : (overTakes.current ?? []);
     // D1129: a piece's own tempo map (its metre changes: the St Anne fugue) in every mode but KIMIKO and BASICS; other maps in the game proper only (D1083).
-    const g = new ProtoGame(f, ls ? [ls.voice] : played, ls ? ls.tick : lt ? lt.from : prac ? prac.from : from, proto, { bpm: lt ? (listenBpm.current ?? lt.bpm) : bpm, legato: pick.legato, easy: run?.easy ?? easyOf(proto.id), fail: run ? run.fail : true, her: kimiko, bt: APP.lite ? btLite(ch.ctx) : hp.btFor(lag), scale: false, ...(run ? { until: run.until, wait: run.wait, solo: run.solo, coach: run.coach, demo: watching, guide: !watching && run.proto === "ladder" && lesson?.pl === "mobile", ...(run.click ? { click: run.click } : {}), ...(run.demoStyle ? { demoStyle: run.demoStyle } : {}), ...(run.quiet ? { quiet: run.quiet } : {}), ...(run.tut ?? {}), ...(bStage ? { dress: BASICS_DRESS } : {}) } : {}), reading, ornHint: run ? !!run.ornHint : !hintSeen.includes("ornament"), ...(clock ? { clock } : {}), ...(prac ? practiceOptions(prac) : {}), ...(lt ? { fail: false, until: lt.until, ornHint: false } : {}), ...(backs.length ? { mute: backs.map((t) => t.voice) } : {}), ...(lt && backs.length ? { until: f.length } : {}), ...(!run && !prac && !lt && !watching && !kimiko && !bStage && !ls && !backs.length && repeatSectionsOf(f).length ? { repeat: repeatSectionsOf(f) } : {}), ...(((!run && !prac && !lt && !watching && !backs.length) || tempoMapSpecOf(f.id)?.own) && !kimiko && !bStage && tempoMapSpecOf(f.id) ? { tempoMap: { spec: tempoMapSpecOf(f.id)!, defaultBpm: tempi ? tempi.default : tempoOf(f.id) } } : {}), ...(ls ? { allBand: true, carry: true, fail: false, ornHint: false, bpm: speedBpm(f.id, ls.speed) } : {}) }, ch);
+    const g = new ProtoGame(f, ls ? [ls.voice] : played, ls ? ls.tick : lt ? lt.from : prac ? prac.from : from, proto, { bpm: lt ? (listenBpm.current ?? lt.bpm) : bpm, legato: pick.legato, easy: run?.easy ?? easyOf(proto.id), fail: run ? run.fail : true, her: kimiko, bt: APP.lite ? btLite(ch.ctx) : hp.btFor(lag), scale: false, ...(run ? { until: run.until, wait: run.wait, solo: run.solo, coach: run.coach, demo: watching, guide: !watching && run.proto === "ladder" && lesson?.pl === "mobile", ...(run.click ? { click: run.click } : {}), ...(run.demoStyle ? { demoStyle: run.demoStyle } : {}), ...(run.quiet ? { quiet: run.quiet } : {}), ...(run.tut ?? {}), ...(bStage ? { dress: BASICS_DRESS } : {}) } : {}), reading, ornHint: run ? !!run.ornHint : !hintSeen.includes("ornament"), ...(clock ? { clock } : {}), ...(prac ? practiceOptions(prac) : {}), ...(lt ? { fail: false, until: lt.until, ornHint: false } : {}), ...(backs.length ? { mute: backs.map((t) => t.voice) } : {}), ...(lt && backs.length ? { until: f.length } : {}), ...(!run && !prac && !lt && !watching && !kimiko && !bStage && !ls && !backs.length && repeatSectionsOf(f).length ? { repeat: repeatSectionsOf(f) } : {}), ...(((!run && !prac && !lt && !watching && !backs.length) || tempoMapSpecOf(f.id)?.own) && !kimiko && !bStage && tempoMapSpecOf(f.id) ? { tempoMap: { spec: tempoMapSpecOf(f.id)!, defaultBpm: tempi ? tempi.default : tempoOf(f.id) } } : {}), ...(ls ? { allBand: true, carry: true, fail: false, ornHint: false, bpm: rateBpm(bpm, ls.rate) } : {}) }, ch);
     // D457: LISTEN: the take as the player's voice.
     if (lt) g.listen = new TakePlayer(lt);
     // D720: MY FUGUE: the other voices' takes, and the mixer (the takes', the band's, the live voice's levels).
@@ -819,6 +848,34 @@ export function BenchApp() {
     game.current = g;
     // D477: a new run: the sound's reported events (music-events.ts) start again with its ticks.
     resetLive();
+    // D1318: the band as a recording (CAPELLA · RECORDED on the Gloria; recorded-band.ts): at once where it has arrived, else from
+    // where the game is when it arrives (the live band until then). Not under KIMIKO, a take, MY FUGUE's takes or a tempo map.
+    const rurl = !kimiko && !lt && !backs.length && !tempoMapSpecOf(f.id) ? recordedUrl(f.id, presetById(soundNow).id, g.bpm, ls ? null : played, ch.phone, { mute: g.o.mute }) : null;
+    // D1319: a run the recording cannot play (a practice speed, a muted voice) while only the player's instruments are loaded: all of them now.
+    if (!rurl && recordedVoicesNow()) {
+      setRecordedVoices(null);
+      prepared.current();
+    }
+    if (rurl) {
+      const take = (buf: AudioBuffer | null, late: boolean) => {
+        if (!buf || game.current !== g || g.recBand) return;
+        g.recBand = new RecordedBand(ch, buf, recordedSeconds(f.id, g.bpm), late ? g.tickAt(ch.ctx.currentTime + g.lookS()) : -Infinity);
+        if (!ls) ch.mine.gain.value *= 10 ** (PLAYER_LIFT_DB / 20);
+        // D1360: the player's line sung in advance (prepared-line.ts), as soon as it has arrived (until then the live singer).
+        const pu = ls ? null : preparedUrl(f.id, presetById(soundNow).id, g.bpm, played);
+        const pr = RECORDED_BANDS[f.id]?.prepared;
+        if (pu && pr && played.length === 1) {
+          const v = played[0];
+          void Promise.all([preparedReady(pu) ?? loadPrepared(pu, ch.ctx, ch.phone), loadPrepRoom(pr.room, ch.ctx)]).then(([sb, ir]) => {
+            if (!sb || game.current !== g || g.prepLine) return;
+            g.prepLine = new PreparedLine(ch, sb, recordedSeconds(f.id, g.bpm), pr.pans[v] ?? 0, ir, ch.phone, v === Math.max(...RECORDED_BANDS[f.id].voices));
+          });
+        }
+      };
+      const ready = recordedReady(rurl);
+      if (ready) take(ready, false);
+      else void loadRecorded(rurl, ch.ctx, ch.phone).then((b) => take(b, true));
+    }
     // D425, THE HARD TAP: each touchdown's strength from the motion sensor (by the calibration kept); none: the strong zone.
     const hardCal = loadHardCal();
     // D506: only with the Lab's hard tap on (MECH.hardTap); off (the game's), the strong zone and no sensor at all.
@@ -977,14 +1034,9 @@ export function BenchApp() {
         const bar = barAt(f, at);
         const sec = sectionAt(sectionsOf(f), at)?.name ?? "";
         setLsView((v) => {
-          if (v && v.bar === bar && v.section === sec && v.playing === !ls.paused && v.voice === ls.voice && v.speed === ls.speed && v.loop === !!ls.loop) return v;
-          return { bar, section: sec, playing: !ls.paused, voice: ls.voice, named: v ? v.named || (!!sec && sec !== v.section) : false, speed: ls.speed, loop: !!ls.loop, canLoop: sectionsOf(f).length > 0 };
+          if (v && v.bar === bar && v.section === sec && v.playing === !ls.paused && v.voice === ls.voice && v.rate === ls.rate && v.base === bpm) return v;
+          return { bar, section: sec, playing: !ls.paused, voice: ls.voice, named: v ? v.named || (!!sec && sec !== v.section) : false, rate: ls.rate, base: bpm, steps: RECORDED_SOUNDS.has(soundNow) };
         });
-        // D1300: a loop: at the section's end, back to its start (the same jump).
-        if (ls.loop && !lsHeld && g.now >= ls.loop.to && !lsLooping.current) {
-          lsLooping.current = true;
-          lsJump(ls.loop.from, true);
-        }
         if (sec && lsSec.current !== sec) {
           lsSec.current = sec;
           lsShowName();
@@ -1268,15 +1320,12 @@ export function BenchApp() {
     const first = at?.tick ?? lf.bars[0]?.on ?? 0;
     const want = at?.voice ?? (lf === f ? voice : 0);
     const v = lf.voices.some((_, i) => i === want) ? want : 0;
-    // D1300: the speed as the game's step for the piece where it has one (so PLAY after it is the tempo heard), else DEFAULT.
-    const speed: ListenSpeed = lf === f && opensTempo(f.id) ? step : "default";
     if (lf !== f) setPick({ piece: lf.id, share: 0, voice: -1 });
     setOpened(lf.id);
-    lstn.current = { tick: first, voice: v, paused: false, fade: false, now: first, speed, loop: null };
+    lstn.current = { tick: first, voice: v, paused: false, fade: false, now: first, rate: 1 };
     lsPos.current = scrubX(lf, first);
     lsSec.current = "";
-    lsLooping.current = false;
-    setLsView({ bar: barAt(lf, first), section: "", playing: true, voice: v, named: false, speed, loop: false, canLoop: sectionsOf(lf).length > 0 });
+    setLsView({ bar: barAt(lf, first), section: "", playing: true, voice: v, named: false, rate: 1, base: bpm, steps: RECORDED_SOUNDS.has(soundNow) });
     setNote("");
     ch.resume()
       .then(() => (ch.ctx.state === "running" ? setPhase({ kind: "play" }) : (lstn.current = null, setLsView(null), setNote("The sound is still off: tap once more."))))
@@ -1286,12 +1335,10 @@ export function BenchApp() {
    * A jump (a seek, a section, a voice changed): B of the jump page (D1294): the output faded out over 60 ms, the game stopped and built again at the
    * tick with the notes sounding carried in, the gate opened just before it lands (the build does it: ls.fade). Paused: only the box moves.
    */
-  const lsJump = (tick: number, looping = false) => {
+  const lsJump = (tick: number) => {
     const ls = lstn.current;
     const ch = chip.current;
     if (!ls || !ch) return;
-    // D1300: a jump of the listener's own out of the looped section ends the loop.
-    if (!looping && ls.loop && (tick < ls.loop.from || tick >= ls.loop.to)) ls.loop = null;
     ls.tick = Math.max(f.bars[0]?.on ?? 0, Math.min(f.length - 1, Math.round(tick)));
     ls.now = ls.tick;
     lsPos.current = scrubX(f, ls.tick);
@@ -1301,7 +1348,6 @@ export function BenchApp() {
     window.setTimeout(() => {
       if (lstn.current !== ls) return ch.jumpIn(ch.ctx.currentTime, 0.01);
       ls.fade = true;
-      lsLooping.current = false;
       setPhase({ kind: "play" });
     }, 60);
   };
@@ -1319,19 +1365,12 @@ export function BenchApp() {
       setLsView((v) => (v ? { ...v, playing: false } : v));
     }
   };
-  /** D1300: SPEED: STUDY 0.5× · SLOW · DEFAULT · FAST, the same jump at the current tick. */
-  const lsSpeed = () => {
+  /** D1336: the tempo slider's release (or a step): the game's tempo times `rate`, the same jump at the current tick. */
+  const lsRate = (rate: number) => {
     const ls = lstn.current;
-    if (!ls) return;
-    ls.speed = nextSpeed(ls.speed);
-    lsJump(ls.paused ? ls.tick : Math.max(ls.tick, Math.round(game.current?.now ?? ls.tick)), true);
-  };
-  /** D1300: LOOP the section the music is in (again to end it). */
-  const lsLoop = () => {
-    const ls = lstn.current;
-    if (!ls) return;
-    ls.loop = ls.loop ? null : loopOf(sectionsOf(f), ls.now);
-    setLsView((v) => (v ? { ...v, loop: !!ls.loop } : v));
+    if (!ls || rate === ls.rate) return;
+    ls.rate = rate;
+    lsJump(ls.paused ? ls.tick : Math.max(ls.tick, Math.round(game.current?.now ?? ls.tick)));
   };
   const lsFollow = (v: number) => {
     const ls = lstn.current;
@@ -1358,7 +1397,7 @@ export function BenchApp() {
       setPick({ share: 0, voice: v });
       return start(true);
     }
-    practice.current = { piece: f.id, from: pf.from, until: f.length, bpm: speedBpm(f.id, ls.speed), loop: false, wait: false, listen: false, mute: [], bars: `${pf.bar}–${f.bars.length}`, fromListen: true };
+    practice.current = { piece: f.id, from: pf.from, until: f.length, bpm: rateBpm(bpm, ls.rate), loop: false, wait: false, listen: false, mute: [], bars: `${pf.bar}–${f.bars.length}`, fromListen: true };
     setPick({ voice: v });
     setNote("");
     void chip.current?.resume().catch(() => {});
@@ -2081,7 +2120,7 @@ export function BenchApp() {
       </MusicBox>
       <PlayArea events={events} paint={paint} hint="" />
       {/* D1295: LISTEN's transport over the thumbs' columns (the scrubber is the box's legend slot, above). */}
-      {playing && lsView && lstn.current && <ListenSides f={f} view={lsView} follow={lsFollow} prev={lsPrev} next={lsNext} toggle={lsToggle} playHere={lsPlayHere} speed={lsSpeed} loop={lsLoop} close={lsClose} touched={lsShowName} />}
+      {playing && lsView && lstn.current && <ListenSides f={f} view={lsView} follow={lsFollow} prev={lsPrev} next={lsNext} toggle={lsToggle} playHere={lsPlayHere} rate={lsRate} close={lsClose} touched={lsShowName} />}
       {/* D688: BASICS v2's cards, clips and hint, over the play screen between the takes. */}
       {hostView && <BasicsHost view={hostView} />}
       {/* D469: on the bars no instructions at the start of a game (the tutorial's and THE REVEAL's words stay). */}

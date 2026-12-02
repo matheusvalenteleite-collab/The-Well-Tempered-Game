@@ -58,6 +58,11 @@ timpani/   Timpani single hits, five drums, two dynamics. VSCO 2 CE, as above. C
          Source: https://github.com/sgossner/VSCO-2-CE (Percussion/Timpani)
 rickBass/  Black And Blue Basses, "babyblue" Thunderbird-style bass played with a pick, bridge pickup. Karoryfer Samples. CC0 1.0.
          Source: https://github.com/sfzinstruments/karoryfer.black-and-blue-basses
+rhodes3d/  jRhodes3d, a 1977 Fender Rhodes Mark I Stage 73 sampled by Jeff Learman (jlearman.jRhodes3d, 15 notes F1-C7, the 4th velocity layer; tools/touch/import/rhodes.py).
+         Samples CC BY 4.0 (attribution: Jeff Learman), everything else CC0. Source: https://github.com/sfzinstruments/jlearman.jrhodes3d
+hofnerGuitar/  Black And Green Guitars, black Hofner Club, sustained single notes ("twang", the mf layer, first round robin, E2-C#6 every minor third; tools/touch/import/hofner.py). Karoryfer Samples
+         (recorded by Brian Wood). CC0 1.0. Source: https://github.com/sfzinstruments/karoryfer.black-and-green-guitars
+hofnerBass/    Black And Blue Basses, black Washburn AB-95 played with the fingers, neck pickup (the "f" layer, first round robin, E1-G3 every minor third; decay shortened: 2 s, tools/touch/import/hofner-bass.py), for BEATLES' Hofner bass. Karoryfer Samples. CC0 1.0.
 cleanGuitar/  Black And Green Guitars, green Gretsch Anniversary, sustained single notes ("twang"). Karoryfer Samples (recorded by
          Brian Wood). CC0 1.0. Source: https://github.com/sfzinstruments/karoryfer.black-and-green-guitars
 Processing: stereo mixed to mono; leading silence removed (onset at about 1 ms); trimmed with a fade (sustains 4.5 s, staccato

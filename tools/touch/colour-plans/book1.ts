@@ -441,12 +441,12 @@ export const BOOK1: Record<string, PieceColours> = {
     },
   },
   wtc1f19: {
-    // D588: VAUDEVILLE (was JAZZ QUARTET, D503: the owner, "didn't work out as shuffle").
-    sound: "vaudeville",
-    soundWhy: "D588 (the owner: \"we need this one to be a more Stooges-y fugue, slapsticky\"): 'a delicate and complicated scherzo' (Keller after Tovey) in 9/8, its subject all skips and rests: a slapstick short's pit band, the xylophone on the top voice, the clarinet inside, the bassoon's staccato on the bass; with DRUMS on, woodblocks, temple blocks and the ratchet on the cadences.",
+    // D588: VAUDEVILLE (was JAZZ QUARTET, D503: the owner, "didn't work out as shuffle"); D1265: VAUDEVILLE retired, ZELENKA TRIO.
+    sound: "oboeTrio",
+    soundWhy: "D1265 (the owner retired VAUDEVILLE on 2 Dec: it \"ought to be retired immediately\"; D588's slapstick pit band gone with it): 'a delicate and complicated scherzo' (Keller after Tovey) in 9/8, its subject all skips and rests, on ZELENKA TRIO, the woodwind trio: the oboes on the upper voices, the bassoon's staccato on the bass.",
     character: "Sections 1-20, 23-42 and the reprise 42-54 (Ledbetter); dolce e molto espressivo (Bodky).",
     plans: {
-      vaudeville: [at(23, { tone: -1.5 }, "D588: the middle section (23-42) a shade darker, the band's second chorus."), at(42, OWN, "The reprise (42-54) bright again.")],
+      oboeTrio: [at(23, { tone: -1.5 }, "The middle section (23-42) a shade darker."), at(42, OWN, "The reprise (42-54) bright again.")],
       harpsichordSampled: [at(1, H8, "Dolce: the 8′."), at(23, HLUTE, "The middle section (23-42) on the buff."), at(42, H84, "The reprise (42-54) on 8′+4′.")],
       chamberOrgan: [at(1, OFLUTE, "The flutes."), at(42, OPRIN, "The reprise on the principals.")],
     },

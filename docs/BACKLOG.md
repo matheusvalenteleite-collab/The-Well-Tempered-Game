@@ -3,8 +3,70 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## BEATLES: waiting on two things (D1349, 2 Dec 2026)
 
-## NEXT (instrument project): TOMITA's trills, then trills on every instrument (owner, 2 December 2026; D1286)
+Settled: three guitars (George, John, the refined twelve-string tenor), Paul's held bass, Ringo's drums; five voices keep the rock voice. Waiting: (1) a real 12-string recording: Kartenberg's ccMixter zip https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_12_String_guitar_samples_2.zip (CC BY-NC 3.0; 403 from the container; the owner can download it and send it); (2) the fifth voice, from the other account's solo voices. Parked: Paul's Hofner bass rebuilt (hofnerBass/, `paulBass`: more thump, 6-11 dB to 10-14 dB peak-to-sustain; the owner chose not to take it, D1348).
+
+## POP CHOIR built on Fugue I/1 (D1360, on dev: the owner to hear it, then deploy; sacred texts allowed, D1361); before it the prototype and its rulings (D1343-D1346)
+
+**Now:** https://claude.ai/artifact/R6jbpjYDuwdbZY2ooH6Dhm (source `tools/research/singers/pop-choir-thumbs/`): the owner chose C (D1344);
+missed notes stay silent; the early lift a smooth curved fade of about 0.25 s (D1345). Next: the build plan, shown before building. After the owner's pick: the build (Fugue I/1 first, the band on D1312's road, final audio rendered in OpenUtau or with the
+singers' permission, D1341). The original handoff follows.
+
+### The handoff (3 Dec 2026)
+
+Read docs/research/SINGERS-ROUTES.md (rounds 1-5) and D1320-D1324, D1340-D1342 first. **Settled:** every POP CHOIR line is sung in
+advance by the AI singers, the player's included (D1342; a live sampled voice was rejected: "awful"); cast Saiun (S), Mimosa (A),
+Luther (T), Tiger Royal (B); Fugue I/1 first; the band's road is D1312's recorded pilot (three tempo steps). **To do:** a short
+playable prototype, shown to the owner before any build, of how the player's prepared line answers the thumbs (a touch early or late,
+an early lift, a miss), then the build. **Tools:** `tools/research/singers/` (dump.cjs for the score; ds_any.py renders any OpenUtau
+DiffSinger voicebank, `syl=pop|swingle|plain|words`; mix.py; judge.py; README). The voicebanks are downloads, never committed: Chiaki
+(huggingface.co/chiakic/chiaki-diffsinger), the UFR pack (utaufrance.com/en/diffsinger-ufr-pack-download/, two Google Drive zips), the
+others' links in SINGERS-ROUTES.md. Rendering costs about one CPU-second per sung second; run 3 at once. **Terms (D1341):** Saiun and
+Mimosa only "within OpenUtau" and no religious content (ask their makers before the Mass); render final POP CHOIR audio in OpenUtau or
+with permission. **Open for the owner:** voice conversion to CAPELLA's recorded singers is blocked in this environment (D1322, D1324).
+
+## AI SINGERS: POP CHOIR approved; then SWINGLE SISTERS, POP BAND; CAPELLA's Baroque cast (owner, 3 December 2026; D1320-D1323)
+
+Free AI singers (DiffSinger voicebanks) rendered from the score "have drastically improved the quality of our vocal instruments".
+Research and every page: docs/research/SINGERS-ROUTES.md (round 4). **Approved (3 Dec, on https://claude.ai/artifact/Qj7rPTqG77xEtR7n8qW3Az):**
+the POP CHOIR cast (Saiun soprano, Mimosa alto, Luther tenor, Tiger Royal bass; "I like both A and B"); for CAPELLA's Baroque
+direction, Baroque cast 2 for now (Saiun Mellow and Yura Opera sopranos, Chiaki alto, Aceloid tenor, Tiger Royal bass, setting E):
+"a bit poppier than it should be, but not a problem for now … quite human and pleasing"; other combinations may be tried later.
+**Next:** build POP CHOIR (a solo-voices band with a pop character, beside SOLO VOICES) on the recorded-band road of D1312 (band lines
+at SLOW, NORMAL, FAST; the player's line live), Fugue I/1 first; plan and prototype shown before the build. Needs new decision
+numbers. Then SWINGLE SISTERS and POP BAND. Voice notes: Chiaki is an alto; Denji dropped; Koe Kugo and Triton Deluge low priority.
+**Low priority:** a JAPALOID instrument with TORIKO. Voice conversion to CAPELLA's own recorded singers is blocked in this
+environment (D1322, D1324) until the owner allows it.
+
+## HIGH PRIORITY, NEXT for the instrument work (jumps the queue, owner 2 Dec): build GUITAR QUARTET as a real sound in the picker (owner, 2 December 2026; D1283-D1289)
+
+The owner picked clip [C] on round 6's page (https://claude.ai/artifact/FNTKD9jVZn1uF895ZAZcUJ). Read docs/INSTRUMENT-PROJECT.md
+("Where things stand", item 2) and decision rows D1285, D1286, D1289 first. Clip C's exact settings are in
+`tools/playback/vaquero/quartet-pre.js` and D1289's row: the upper two guitars on `cvGuitar` (+1.5 dB above 3 kHz), the lower two
+on `cvGuitarLow` (−2 dB above 2.5 kHz); notes let ring (pedal tau 0.28); the vibrato from `src/touch/classical-vib.ts`; the spread
+as `humanize` {ms 8, cents 1.5, db 0.5, tone 0.4} on the four patches; the salon room at 0.35; seats −0.3/−0.1/+0.1/+0.3; no drums.
+To do:
+1. A real preset in `presets.ts` with its own patches. **BOSSA NOVA does not change.** The bottom guitar is a seven/eight-string
+   playing Bach's bass where written; only a note below its lowest string goes up an octave (D1283).
+2. Line-ups for 1, 2, 3, 4 and 5 voices. For five voices, choose the best and say what was chosen.
+3. The guitars' `extend` as the D633 test requires. Levels matched to the other sounds, on a phone and on a computer.
+4. Into the sound picker and piece-sound (no settings switch). Credits: Carlos Vaquero (Freesound), CC BY-NC 4.0.
+5. Before it ships: a listening page with the new sound on 3 or 4 pieces of different voice counts, **BWV 998 among them**.
+   Nothing ships until the owner approves it by ear.
+6. Then the usual checks (tsc, test:full, vite build, thumb-reach hit-tests), the next decision numbers, deploy with a version bump.
+
+
+## To consider: BEATLES' double-tracked voices and backing vocals (owner, 2 December 2026; D1264, D1266)
+
+The owner, after hearing the fourth-voice page (option B, a fuzz third guitar, chosen for now): "As for adding rock voices to BEATLES, this seems like a fair idea to consider too, but we need to wait until the other account does more work on the new voice instruments of the game. For now, BEATLES can be a three guitar + bass + Ringo Starr's drums for 4-voice settings. Backlog notices that we'll still consider adding beatles doubletracked voices and beatles backing vocals voices later." The listening page's option C (SOLO VOICES' tenor and baritone on "oh" through the double-tracking lane, one voice on four voices, two on five) is the starting sketch; the other account's new voice instruments come first.
+
+## PARKED: ACCORDION, until real sampled accordion recordings exist (owner, 2 December 2026; D1263, D1265)
+
+The owner, on the synthesized ACCORDION's listening page (clarinet, master, musette registers): "These ACCORDION options are sounding very badly and poor. Either we put some serious work into getting some real sampled sounds or it's not worth having ACCORDION as an instrument. Notice we're at a stage of game development where only good instruments earn their keep in the game. That's why we're going one by one and revamping them, sometimes retiring others." So: ACCORDION is out of every picker; its code (`accordion` in presets.ts PROTOTYPES, patches `accClar`, `accMaster`, `accMusette`, `accBass`, the free-reed wave) stays, unused. VAUDEVILLE, the sound it was to replace, is retired (D1265).
+**To revive it:** real sampled accordion recordings, free or non-commercial (D1253 allows non-commercial), a multisampled concert accordion with a clarinet (8') register at least, ideally the master and bass reeds. Research so far (2 Dec, search results only, nothing downloaded or read): no free multisampled accordion turned up in the usual places (VCSL has none by its file list; Pianobook's "Accordion Double Reed" is synthesized; a paid SFZ pack exists; OpenGameArt has one CC0 clip). One lead not yet read: a GitHub repository `freepats/button-accordion-HN`, listed with a CC0-1.0 licence (the FreePats project): check its contents, the sample layout and its sound before anything else. If nothing real exists, the answer is that ACCORDION is not worth having. The research of how a classical accordionist plays Bach is in docs/INSTRUMENT-PROJECT.md ("ACCORDION: the research and the plan"): registers by the music, the bellows as a bow; Telari, Thuriot; Kujala's temperament.
+
+## After GUITAR QUARTET (the owner, 2 Dec: "quartet should jump the queue"): TOMITA's trills, then trills on every instrument (owner, 2 December 2026; D1286)
 
 The owner: "watch out how trills are sounding in TOMITA, they were horrible. we keep on finding problems with trills in the game."
 Study TOMITA's trills first (renders, what goes wrong), then every instrument's (the tracker's cross-cutting item; D1164's organ
@@ -32,6 +94,43 @@ and a phased build plan, reported to the coordinator with three questions for th
 section names only in the LISTEN panel, fading. Phase 0 (the engine: D1291-D1293) is on dev; its listening page of jumps waits for
 the owner's ear (D1294: https://claude.ai/artifact/Xtf8KcPHXEEmgnck6tUfa6, recommended B). Next: phase 1, the MVP in the developer
 view only; players get LISTEN only after the owner has tried it.
+
+## The music box: choir and orchestra told apart (owner, 2 December 2026; analysis first; next when a design session is free)
+
+The owner: "the music box ought somehow to distinguish between orchestra and choir in some kind of clever way. Inspiration may come
+from how sheet music for these pieces are made (and how choir and orchestra is separated in them). I'm not sure how to do that so
+we'll need analysis, hypotheses, planning etc." Also on the recorded Gloria pilot (WTC 3.76): "the orchestra has improved"; the
+Mass as a whole waits for the new voices (the other account's singing routes).
+Plan (the coordinator): one fresh design session on the strongest model, once a CAPELLA session frees (no build in its first step):
+(1) how scores separate them: a full score's system order (trumpets and timpani on top, woodwinds, strings, the choir SATB grouped,
+continuo at the foot; brackets and braces; the choir's text under its staves), vocal scores, the parts; (2) what the music box draws
+today for the Mass (colours D1222, the subjects on top D1220, the rest gauge, CLEAR VOICE) and what it could borrow: a band or
+shelf for the choir between the orchestra's groups, brackets, a different line style for sung lines (e.g. a breath shape, a filled
+syllable stroke), the orchestra's families grouped by hue; (3) three or four hypotheses as phone-size mockups on a real Mass
+passage (Gloria, Cum Sancto); (4) the owner's pick, then a build with the visual checks. Constraints: no words or tags drawn in play
+(so not the text), no strobe, the player's own line always the clearest; it must also serve the cantatas and Passions later.
+
+## Selection screen without the pop-up (owner, 2 December 2026; design first)
+
+The owner: "i don't like the existence of the popup screen which shows when you click on a piece in the selection screen. instead.
+i think this is how things should work: clicking on a piece in the middle screen highlights it, and changes the right column, which
+is where you have the play button and everything else needed. thus, i believe we will completely eliminate the need for this
+intermediary popupscreen." The coordinator agrees: one tap selects and shows everything; PLAY or LISTEN starts, so no accidental
+starts and one screen fewer. To design: (1) what the pop-up holds today (MORE BACH's PlayPop: sound, tempo, drums, CLEAR VOICE, LISTEN,
+the piece's notes) and where each goes in the right column; (2) room at 667x375 (a narrow right column: fold rarely used settings
+under one button, as the owner asked for LISTEN's voice buttons); (3) the WTC selection, MORE BACH, the prelude/fugue pair and the
+lessons made consistent; (4) the overlap check over every piece card (from LISTEN's round) kept. Mockups at phone size before a build.
+
+## Favourites: a star on every piece, and a filter (owner, 2 December 2026; design first)
+
+The owner: "the player can check a star on all pieces of the game (this is a 'favorites' feature). one can then restrict selection
+pieces to one's liked pieces. think through this idea on how best to implement in coordination with the whole of the game." To
+design with the pop-up's removal above: (1) the star in the right column of the selected piece (and perhaps on the card itself,
+small, only once starred, as no words in play applies only to play); (2) one filter, FAVOURITES, beside the existing selection
+views, across WTC, MORE BACH (all its areas) and the lessons, kept when the player moves between areas; (3) storage: the device's
+saved progress (the same place as bests and takes), surviving updates, with the stars kept per piece id (stable ids, so renamed or
+moved pieces keep their star); (4) an empty filter says how to star a piece, once, without clutter; (5) LISTEN and the favourites
+together (a novice stars what they liked hearing). Mockups with the pop-up's removal, one build.
 
 ## To consider: BEATLES's fourth voice (owner, 2 December 2026; options first, nothing built)
 

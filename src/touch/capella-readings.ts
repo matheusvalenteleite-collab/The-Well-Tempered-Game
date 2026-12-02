@@ -7,7 +7,7 @@
 import type { Reading } from "./readings.ts";
 
 /** The sounds that play by these readings (presets.ts PROTOTYPES: CAPELLA, CAPELLA CHOIR, CAPELLA 440). */
-export const CAPELLA_READING_SOUNDS: ReadonlySet<string> = new Set(["capella", "capellaChoir", "capella440"]);
+export const CAPELLA_READING_SOUNDS: ReadonlySet<string> = new Set(["capella", "capellaChoir", "capella440", "capellaRec"]);
 /** The readings by piece, once loaded. */
 export const CAPELLA_READINGS = new Map<string, Reading>();
 let loading: Promise<void> | null = null;

@@ -66,6 +66,39 @@
    "strokes": 14,
    "bytes": 21429
   },
+  "capella": {
+   "lufs": -23,
+   "peakDb": -4.4,
+   "gainDb": 4,
+   "drums": "none",
+   "strokes": 0,
+   "bytes": 21429,
+   "notes": [
+    "D1310: CAPELLA's own phrase, Cum Sancto Spiritu from bar 1 (singers and trumpets; I/2 has no words to sing): tools/touch/listening-session/render.cjs MIX=phone, TUNING=1, then this encoder"
+   ]
+  },
+  "capellaChoir": {
+   "lufs": -23,
+   "peakDb": -4,
+   "gainDb": 4,
+   "drums": "none",
+   "strokes": 0,
+   "bytes": 21429,
+   "notes": [
+    "D1310: CAPELLA's own phrase, Cum Sancto Spiritu from bar 1 (singers and trumpets; I/2 has no words to sing): tools/touch/listening-session/render.cjs MIX=phone, TUNING=1, then this encoder"
+   ]
+  },
+  "capellaRec": {
+   "lufs": -23,
+   "peakDb": -6.2,
+   "gainDb": -4.7,
+   "drums": "none",
+   "strokes": 0,
+   "bytes": 21429,
+   "notes": [
+    "D1318: CAPELLA \u00b7 RECORDED's own phrase, the recorded Gloria's band (phone mix, NORMAL) from bar 29, the choir's tutti entry: public/recorded/bwv232-04/default-all-phone.mp3 cut at 30.71 s, then this encoder"
+   ]
+  },
   "chamberOrgan": {
    "lufs": -23.1,
    "peakDb": -8,
@@ -205,14 +238,6 @@
    "strokes": 17,
    "bytes": 21429
   },
-  "vaudeville": {
-   "lufs": -23,
-   "peakDb": -6,
-   "gainDb": 9.7,
-   "drums": "stooges",
-   "strokes": 12,
-   "bytes": 21429
-  },
   "vocalSynth": {
    "lufs": -23.1,
    "peakDb": -1.3,
@@ -221,26 +246,15 @@
    "strokes": 30,
    "bytes": 21429
   },
-  "capella": {
-   "lufs": -23,
-   "peakDb": -4.4,
-   "gainDb": 4,
+  "popChoir": {
+   "lufs": -23.0,
+   "peakDb": -8.6,
+   "gainDb": -2.0,
    "drums": "none",
    "strokes": 0,
    "bytes": 21429,
    "notes": [
-    "D1310: CAPELLA's own phrase, Cum Sancto Spiritu from bar 1 (singers and trumpets; I/2 has no words to sing): tools/touch/listening-session/render.cjs MIX=phone, TUNING=1, then this encoder"
-   ]
-  },
-  "capellaChoir": {
-   "lufs": -23,
-   "peakDb": -4,
-   "gainDb": 4,
-   "drums": "none",
-   "strokes": 0,
-   "bytes": 21429,
-   "notes": [
-    "D1310: CAPELLA's own phrase, Cum Sancto Spiritu from bar 1 (singers and trumpets; I/2 has no words to sing): tools/touch/listening-session/render.cjs MIX=phone, TUNING=1, then this encoder"
+    "D1360: POP CHOIR's own phrase, Fugue I/1's four singers (phone mix, NORMAL) from bar 4, the tenor's entry: public/recorded/wtc1f01/default-all-phone.mp3 cut at 15.19 s, then this encoder"
    ]
   }
  }

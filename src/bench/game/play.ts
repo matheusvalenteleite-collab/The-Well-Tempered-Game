@@ -195,13 +195,21 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
   // D213: the subject's effect under the note (the note's own sound below, its last made).
   for (const sd of h.fx ?? []) sd.stop();
   const n1 = notes[i];
-  h.fx = sv ? self.subj.layers(self.chip, sv.sn, pitches[0], self.chip.ctx.currentTime, self.timeAt(n1.on + n1.dur) - self.timeAt(n1.on), sv.v, expr.level ?? 1, true) : [];
+  // D1360: the player's line sung in advance (POP CHOIR): no effect layers over the singer.
+  const prep = self.prepLine;
+  h.fx = sv && !prep ? self.subj.layers(self.chip, sv.sn, pitches[0], self.chip.ctx.currentTime, self.timeAt(n1.on + n1.dur) - self.timeAt(n1.on), sv.v, expr.level ?? 1, true) : [];
   // D494: in BLUETOOTH MODE too the touch sounds its note (nothing is on the schedule ahead of it).
   // D321, "connect": the drag's own connection, by the instrument: a glide as long as the drag took, or
   // on a keyboard the coulé or the Schleifer into the note (dragConnect); else the slide glides on as before.
   // D376 (MECH.glenn): over-legato's notes given way to before the last ring no further (never past the next note but one).
   if (MECH.glenn) self.rings.strike(h.k, self.chip.ctx.currentTime);
-  if (harpSlide) {
+  if (prep) {
+    // D1360 (D1342-D1345): the note right, its slice of the singer's recording (way C: an early touch waits for the beat, a late one
+    // sings the note from its start; the next note takes over; an early lift lets go smoothly); a wrong note silent.
+    const sd = v.ok ? prep.strike(self, h.k, i) : null;
+    h.sounds = sd ? [sd] : [];
+    h.tone = { v: sv?.v ?? voiceV, play: expr };
+  } else if (harpSlide) {
     // D1124 (MECH.harpGliss), THE HARP'S SLIDE: the note slid on to plucked afresh (no pitch slide, no slur: a harpist's), the
     // string slid from left ringing; over a fourth or more the glissando's strings have sounded on the way (harpTrack).
     const now = self.chip.ctx.currentTime;

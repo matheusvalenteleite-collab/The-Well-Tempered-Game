@@ -126,7 +126,7 @@ let failed = 0;
     const geo = await p.evaluate(() => {
       const box = document.querySelector('.tg-box').getBoundingClientRect();
       const out = [];
-      for (const e of document.querySelectorAll('.ls-btn, .ls-map')) {
+      for (const e of document.querySelectorAll('.ls-btn, .ls-map, .ls-tempo')) {
         const r = e.getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         const hit = document.elementFromPoint(cx, cy);
         out.push({ id: e.id, w: r.width, h: r.height, hit: !!hit && (hit === e || e.contains(hit)), l: r.left, r: r.right, t: r.top, b: r.bottom, map: e.id === 'ls-map' });

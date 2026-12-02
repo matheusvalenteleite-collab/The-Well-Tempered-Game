@@ -1,6 +1,7 @@
 /** Sound plans and openings. Moved from chip.ts (code audit, Phase 2, D1135); move only. */
 import { BOSSA_KIT_SET, bowSetsOf, BRUSH_SET, holdOff, LATIN_SET, nearestSample, type Plan, planFor, type PlanSlim, ROCK_KIT_SET, SAMPLED, type SampledInstrument, setFor, setZones, TIMP_SET } from "../sampled.ts";
-import { grooveNow, patchFor, preset, sampledNow, samplePitchesNow, seatPitchesOf } from "../sound.ts";
+import { grooveNow, patchFor, preset, recordedVoicesNow, sampledNow, samplePitchesNow, seatPitchesOf } from "../sound.ts";
+import type { SampledId } from "../sampled.ts";
 import type { TouchFugue } from "../fugue.ts";
 import { LATIN_GROOVE } from "./band-kits.ts";
 import { drumFilesFor } from "./kit-mix.ts";
@@ -13,8 +14,14 @@ import { soundingPitch } from "./basics.ts";
  * instrument's sets let go (a set another instrument now plays kept); the drums' sets the sound or the DRUMS `style` plays.
  */
 export function soundPlans(pitches: number[], lead: number[], style: string | null, opening?: Opening): Plan[] {
-  const now = sampledNow();
-  const sl = preset().slim;
+  // D1319: the band a recording (recorded-band.ts): only the player's own instruments load (the band's are let go), at full rate.
+  const rv = recordedVoicesNow();
+  const mine = rv && opening ? new Set(rv.flatMap((v) => {
+    const p = patchFor(v, opening.count);
+    return p ? [p, ...(p.double ? [p.double.patch] : []), ...(p.sub ? [p.sub.patch] : []), ...(p.continuo ?? []).map((c) => c.patch)] : [];
+  }).map((p) => p.sample).filter((s): s is SampledId => !!s)) : null;
+  const now = sampledNow().filter((id) => !mine || mine.has(id));
+  const sl = mine ? undefined : preset().slim;
   const slimOf = (inst: SampledInstrument): PlanSlim | undefined => (sl ? { rate: sl.rate, ...(inst.plucked && sl.pluckedS ? { maxS: sl.pluckedS } : {}) } : undefined);
   // D540: a slimmed preset's sparse zones and its one layer (sampled.ts setZones, holdOff); any other sound's sets whole.
   const layers = (inst: SampledInstrument) => [inst.soft?.set, inst.hard?.set, inst.short?.set, inst.blend?.set].filter((s): s is string => !!s && s !== inst.set);

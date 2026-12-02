@@ -5,6 +5,7 @@ import { BASS_LAB, BOW_LAYER_GAIN, chainOf, NATURAL_BASS, loaded, type Loaded, l
 import { MECH } from "../../bench/mechanics.ts";
 import { choroFluteOn, choroSkip, choroTongue, choroVib, speaksOn } from "../choro-flute.ts";
 import { windOf, windTongue, windVib } from "../wind-art.ts";
+import { classicalVib } from "../classical-vib.ts";
 /** D1164: an organist's trill note enters its recorded speech this far past where a struck note does (s: MECH.organTrillEntry), and rises over TRILL_KEY_ATTACK (s). */
 export const TRILL_KEY_ATTACK = 0.012;
 import type { Bag } from "./bag.ts";
@@ -107,7 +108,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     // D357: a new note on a recorded pipe enters its speech near where it sounds (SampledInstrument.speak).
     // D1164: an organist's trill note: the pipe's speech entered past its slow build (TRILL_KEY_SKIP s), a short soft onset.
     const from = r.onset + ((cf && !p.slur) || sp ? choroSkip(r.speech, !!p.legato) : p.trillKey && !plucked ?speakFrom(inst, r) + MECH.organTrillEntry : p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? lhSkip : speakFrom(inst, r));
-    src.start(t + (choir?.delay ?? 0), from + (p.voxTwin ? (p.voxTwin * 0.61) % 1.1 : 0));
+    src.start(t + (choir?.delay ?? 0), from + (p.voxTwin ? (p.voxTwin * 0.61) % 1.1 : 0) + (p.skipIn ?? 0));
     srcs.push({ src, set, m, mult });
     if (chain) self.chainOn(src, g, gain, r, chain, t, from, end + 0.5, midi, 440 * 2 ** ((m - 69) / 12), pt.syllable ? scoopShift(p.legato && p.from !== undefined ? (p.from - midi) * 100 : -pt.syllable.scoop, (p.legato && p.from !== undefined ? Math.sign(midi - p.from) || 1 : 1) * pt.syllable.over, p.legato ? voxGlide : 0.07) : 0, mix, bag, (s) => srcs.push({ src: s, set, m, mult }));
     return g;
@@ -163,7 +164,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     if (u && nb) play(nb.set, nb.m, nb.rec, 2 ** (u.cents / 1200), u.gain, { delay: u.delay, shelf: u.shelf });
     const f = p.choirs.four;
     const up = f ? self.nearestLoaded(set, midi + 12) : null;
-    if (f && up) play(up.set, up.m, up.rec, 2, f.gain, { delay: 0, shelf: f.shelf });
+    if (f && up) play(up.set, up.m, up.rec, 2 ** (1 + ((f as { cents?: number }).cents ?? 0) / 1200), f.gain, { delay: 0, shelf: f.shelf });
   }
   if (p.pleno) {
     // ORGANO PLENO (D181): the octave above (a 4'), and below (the organ's pedal where it reaches).
@@ -570,6 +571,20 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     const air = bag.add(ctx.createGain());
     ramp(air.gain, cv.air * mix.gain.value);
     lfo.connect(air).connect(mix.gain);
+    lfo.start(t);
+  }
+  // D1289, GUITAR QUARTET: a classical guitarist's vibrato on a long band note (classical-vib.ts: not on an open string, lighter in the bass).
+  const gv = plucked && !xvib && !p.lead && det.length ? classicalVib(set, midi, end - t, midi * 7919 + Math.round(at * 1000)) : null;
+  if (gv) {
+    const lfo = bag.src(ctx.createOscillator());
+    lfos.push(lfo);
+    lfo.frequency.value = gv.rate;
+    const pitch = bag.add(ctx.createGain());
+    pitch.gain.setValueAtTime(0, t);
+    pitch.gain.setValueAtTime(0, t + gv.delay);
+    pitch.gain.linearRampToValueAtTime(gv.cents, t + gv.delay + gv.grow);
+    lfo.connect(pitch);
+    for (const d of det) pitch.connect(d);
     lfo.start(t);
   }
   // The recording's own end, in the context's time (a plucked note dies away by then).

@@ -144,7 +144,7 @@ export interface Patch {
     lo?: number;
     hi?: number;
     cents?: number;
-    courses?: { split: number; unison: { gain: number; cents: number; delay: number; shelf: number }; octave: { gain: number; shelf: number } };
+    courses?: { split: number; unison: { gain: number; cents: number; delay: number; shelf: number }; octave: { gain: number; shelf: number; cents?: number } };
     /** D365: the keys below `from` lighter, easing over `over` semitones to `db` (a lute's bass courses against a guitar's low strings). */
     low?: { from: number; over: number; db: number };
   };
@@ -219,6 +219,26 @@ export interface Patch {
   swell?: { db: number; min: number; tone: number };
   /** D540: the lane of a band's chain (band-fx.ts ChainSpec.lanes) this patch's notes join: the organ's Leslie, the guitar's fuzz. */
   lane?: string;
+  /**
+   * TRIAL (CAPELLA's "performed better" A/B/C, inert unless a patch sets it): a section of `n` players on the line (chip/voice-note.ts
+   * noteNow): the note and `n` - 1 more players on the same recordings, each a little out of tune (within ±`cents`), late (0 to
+   * `lateMs`), softer or louder (within ±`db`) and beside the first (within ±`pan`), by a fixed hash of the note (no randomness from
+   * run to run), the section as loud as the one player (each 1/√n); each further player entered a little later in its recording (`skip` s each) and let go first at the cap (Play.spare 3).
+   * The band's notes only (never the player's own).
+   */
+  ensemble?: { n: number; cents: number; lateMs: number; db: number; pan: number; skip?: number };
+  /**
+   * TRIAL (as `ensemble`, inert unless set): each note a little different from the last, as no player repeats a note exactly (the
+   * round-robin a sampler would have; one recording per note here): its onset within ±`ms`, its tuning within ±`cents`, its level
+   * within ±`db` and its brightness within ±`tone` dB (the high shelf), by a fixed hash of the note. The band's notes only.
+   */
+  humanize?: { ms: number; cents: number; db: number; tone?: number };
+  /**
+   * TRIAL (as `ensemble`, inert unless set): the band's line of this instrument shaped by its phrases (bench/game/step.ts with
+   * band-phrase.ts): a phrase runs between rests; its level rises to `peakDb` toward its middle and falls back by its end (an arch in
+   * time, `startDb` and `endDb` at its ends). D1271's singers' phrasing for an instrument; never the player's own line.
+   */
+  phrase?: { peakDb: number; startDb?: number; endDb?: number; restBeats?: number };
 }
 
 /** D504: one instrument of a basso continuo (Patch.continuo). */

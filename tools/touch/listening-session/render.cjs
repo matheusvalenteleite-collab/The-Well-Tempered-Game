@@ -1,16 +1,22 @@
 const { chromium } = require('/opt/node-tools/node_modules/playwright');
 const fs = require('fs');
 const { SRC } = require('/home/user/The-Well-Tempered-Game/tools/touch/render-check/standin.cjs');
-const PORT = process.env.PORT || '5300', SR = 32000, MAXS = +(process.env.MAXS || 70);
+// D1312: RATE=<Hz> (or SR=<Hz>, D1318) renders at that sample rate (48000 for the Gloria pilot's stems; 32000 as before).
+const PORT = process.env.PORT || '5300', SR = +(process.env.RATE || process.env.SR || 32000), MAXS = +(process.env.MAXS || 70);
 const [outDir, ...only] = process.argv.slice(2);
 const list = JSON.parse(fs.readFileSync(process.env.LIST || (__dirname + '/pieces-A.json'), 'utf8'));
 const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '', NO_READING = !!process.env.NO_READING;
-// D1189: FROM_BAR / TO_BAR render a passage (bars inclusive; else bar 1 to MAXS); ARTIC=subject,metre,words(,short: D1277's detached quick notes) gives the piece the band's
+// D1189: FROM_BAR / TO_BAR render a passage (bars inclusive; else bar 1 to MAXS); ARTIC=subject,metre,words(,short: D1277's detached quick notes; ,join: D1318's releases halved) gives the piece the band's
 // articulation by the music (src/touch/music-articulation.ts, D1173; words: D1189) on this render's sound only (the game untouched).
 // TEMPO=<factor> (the listening assortment, 1 Dec): the whole piece at this share of the game's tempo, its own tempo map scaled
 // with it (docs/design/LISTENING-ASSORTMENT.md); the clip still reaches about MAXS seconds of sound. BY_SOUND=1 names the files
 // <sound>--<id><SUF> (one piece on several sounds).
 const TEMPO = +(process.env.TEMPO || 1), BY_SOUND = !!process.env.BY_SOUND;
+// D1318: STEP=slow|default|fast renders at the game's tempo step (the recorded band's three files), else TEMPO's share.
+const STEP = process.env.STEP || '';
+// D1313: PREROLL=<s> keeps that much before tick 0 (the sung consonants and breaths come before the beat; the recorded band's PRE_S is 0.5);
+// the JSON's `preroll` says how much (sample 0 = tick 0 - preroll).
+const PREROLL = +(process.env.PREROLL || 0);
 // D1280: PRE=<js> runs in the page before the render (an async body; a trial's patch change for this render only, the game untouched).
 const PRE = process.env.PRE || '';
 // D1308: PLAYER=<voice> plays that voice as the player (the demonstration's thumbs through the player's own path: CAPELLA's sung line);
@@ -43,12 +49,13 @@ const INJECT = process.env.READING ? (() => {
     // D1270: MIX=computer renders the computer's mix (headphones: no touch, so not the phone's), else the phone's.
     const ctx = await b.newContext(process.env.MIX === 'computer' ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
     const p = await ctx.newPage();
+    if (STEP || process.env.NOTES || process.env.REC) await p.addInitScript(([s, nt, rc]) => { window.__renderStep = s; window.__renderNotes = nt; window.__renderRec = rc; }, [STEP, !!process.env.NOTES, !!process.env.REC]);
     p.on('pageerror', (e) => console.error('pageerror', id, e.message));
     await p.goto(`http://localhost:${PORT}/bench.html`);
     await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, process_sets, UNSET, PLAYER, BEND]) => {
+    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, process_sets, UNSET, PLAYER, BEND, PREROLL_]) => {
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras(); await fm.loadPiece(id);
@@ -76,7 +83,10 @@ const INJECT = process.env.READING ? (() => {
       const base = sound === trio.TRIO_ID ? trio.trioLayout(f).slots : pr.pieces?.[f.id]?.[n0] ?? pr.by?.[n0];
       window.__wtc.standIn(f, pr, base);
       const voice = PLAYER >= 0 ? PLAYER : n0;
-      const bpm = tempoOf(f.id) * TEMPO;
+      // D1318: STEP=slow|default|fast: the game's own tempo step exactly (tempo-steps.ts stepTempi), as the recorded band is rendered.
+      const STEP = (window.__renderStep || '');
+      const stT = STEP ? (await import('/src/bench/tempo-steps.ts')).stepTempi(f.id) : null;
+      const bpm = stT ? stT[STEP] : tempoOf(f.id) * TEMPO;
       const beat = fm.beatOf(f);
       // The piece's own tempo map (D1129: its metre changes), as the game plays it; its default set to the played tempo so every
       // section scales by the same TEMPO (at TEMPO 1 exactly the game's: refBpm = defaultBpm).
@@ -87,11 +97,12 @@ const INJECT = process.env.READING ? (() => {
       const tsec = (tick) => (mwarp ? mwarp.warp(tick) : tick) / f.tpq * 60 / bpm;
       // last bar ending within MAXS seconds (at least one bar), else the whole piece
       let toBar = 1; const nb = f.bars?.length ?? 9999;
-      for (let b = 1; b < nb; b++) { const e = fm.barStart(f, b + 1); if (e === undefined || Number.isNaN(e)) break; if (tsec(e) > MAXS) break; toBar = b; if (e >= f.length) break; }
+      for (let b = 1; b <= nb; b++) { const e = b === nb ? f.length : fm.barStart(f, b + 1); // D1318: the last bar too (the whole piece, its final ritard)
+        if (e === undefined || Number.isNaN(e)) break; if (tsec(e) > MAXS) break; toBar = b; if (e >= f.length) break; }
       if (TO_BAR) toBar = TO_BAR;
       const until = Math.min(f.length, fm.barStart(f, toBar + 1) ?? f.length);
       const from = FROM_BAR > 1 ? fm.barStart(f, FROM_BAR) : 0;
-      if (ARTIC) (await import('/src/touch/music-articulation.ts')).MUSIC_ARTICULATION[f.id] = { subject: !!ARTIC.subject, metre: !!ARTIC.metre, words: !!ARTIC.words, ...(ARTIC.short ? { short: 0.3 } : {}), sounds: [sound] };
+      if (ARTIC) (await import('/src/touch/music-articulation.ts')).MUSIC_ARTICULATION[f.id] = { subject: !!ARTIC.subject, metre: !!ARTIC.metre, words: !!ARTIC.words, ...(ARTIC.short ? { short: 0.3 } : {}), ...(ARTIC.join ? { scale: 0.5 } : {}), sounds: [sound] };
       const secs = tsec(until) - tsec(from);
       const dur = secs + 6 + +(PAD || 0); // D1189: PAD=<s> where a tempo map runs slower than the piece's tempo
       if (INJECT) (await import('/src/touch/readings.ts')).READINGS[f.id] = [INJECT];
@@ -106,10 +117,25 @@ const INJECT = process.env.READING ? (() => {
       const proto = protoById('ladder');
       const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true, ...(tempoMap ? { tempoMap } : {}), ...(MUTE ? { mute: MUTE === 'instruments' ? f.voices.map((_, i) => i).filter((i) => i < n0 && !f.families?.[i]?.startsWith('voice')) : MUTE.split(',').map(Number) } : {}) }, ch);
       g.wall = () => 0;
+      // D1318: REC=1 plays the band as its recording (recorded-band.ts: the whole band, "all"), for the sync check.
+      if (window.__renderRec) { const RB = await import('/src/bench/game/recorded-band.ts'); const u = RB.recordedUrl(f.id, sound, bpm, null, false); const buf = u ? await RB.loadRecorded(u, ac, false) : null; window.__recInfo = { u, dur: buf?.duration ?? null, secs: RB.recordedSeconds(f.id, bpm) }; if (buf) g.recBand = new RB.RecordedBand(ch, buf, RB.recordedSeconds(f.id, bpm)); }
       const bends = [];
       if (BEND) { const tn = g.touchNote.bind(g); let k = 0; g.touchNote = (...a) => { const sd = tn(...a); if (sd.synth) bends.push({ sd, t0: a[1], dir: k++ % 2 ? 1 : -1 }); return sd; }; }
       const bendTick = (now) => { for (const b of bends) { const e = now - b.t0; const env = e < 0.3 ? 0 : e < 0.6 ? (e - 0.3) / 0.3 : e < 1.0 ? 1 : e < 1.3 ? 1 - (e - 1.0) / 0.3 : 0; if (e < 1.5) b.sd.synth({ kind: 'push', v: b.dir * 0.95 * env }); } };
       const log = window.__wtc.watch(ch);
+      // D1318: NOTES=1 logs every note the band sends to the engine (Chip.single: pitch, time, length after the articulation, patch,
+      // seat pan, level and the play options): tools/playback/capella/offline_render.py renders the recorded band from it.
+      const notes = window.__renderNotes ? [] : null;
+      if (notes) {
+        const PT = (await import('/src/touch/sound/patches.ts')).PATCHES; const TU = await import('/src/touch/tuning.ts');
+        const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o && o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
+        const s0 = ch.single.bind(ch);
+        ch.single = (midi, at, dur, v, pl) => {
+          const pid = Object.keys(PT).find((k) => PT[k] === v.patch) ?? v.patch?.sample ?? null;
+          notes.push({ midi, hz: TU.hz(midi), at, dur, patch: pid, sample: v.patch?.sample ?? null, pan: v.pan, gain: v.gain, ...pick(pl, ['level', 'slur', 'legato', 'tie', 'apart', 'bowChange', 'give', 'trill', 'steps', 'accent', 'vel', 'final', 'from', 'continuo', 'retake', 'soft', 'bright', 'glideIn']) });
+          return s0(midi, at, dur, v, pl);
+        };
+      }
       { const st = g.notes.map((n) => n.step), mid = (Math.min(...st) + Math.max(...st)) / 2, rowH = 12, y0 = 200 + mid * rowH; g.rows = { yOf: (s) => y0 - s * rowH, stepAt: (y) => Math.round((y0 - y) / rowH), rowH, xOf: () => 0 }; }
       const first = g.timeAt(from), z = g.timeAt(until);
       let k = 1, done = false;
@@ -117,18 +143,18 @@ const INJECT = process.env.READING ? (() => {
       ac.suspend(dt).then(tick);
       const buf = await ac.startRendering();
       const L = buf.getChannelData(0), R = buf.getChannelData(1);
-      const i0 = Math.round(first * SR), n = Math.min(L.length - i0, Math.round((z - first + 2.5) * SR));
+      const pre = Math.min(PREROLL_, first), i0 = Math.round((first - pre) * SR), n = Math.min(L.length - i0, Math.round((z - first + pre + 2.5) * SR));
       const st = new Float32Array(n * 2);
       for (let i = 0; i < n; i++) { st[2 * i] = L[i0 + i] ?? 0; st[2 * i + 1] = R[i0 + i] ?? 0; }
       const u8 = new Uint8Array(st.buffer); let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
-      return { sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
-    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND]).catch((e) => ({ error: String(e) }));
+      return { ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), ...(window.__recInfo ? { rec: window.__recInfo } : {}), preroll: pre, sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND, PREROLL]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${key}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
     fs.writeFileSync(`${outDir}/${key}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));
-    console.log(id, ((Date.now() - t0) / 1000).toFixed(0) + 's', JSON.stringify(r));
+    { const { notes, ...rest } = r; console.log(id, ((Date.now() - t0) / 1000).toFixed(0) + 's', notes ? notes.length + ' notes' : '', JSON.stringify(rest).slice(0, 800)); }
     await ctx.close();
   }
   await b.close();

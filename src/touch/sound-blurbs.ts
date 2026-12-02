@@ -20,6 +20,11 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Piano de cauda gravado em todas as vozes, numa sala",
     es: "Piano de cola grabado en todas las voces, en una sala",
   },
+  accordion: {
+    en: "Concert accordion: clarinet register, bellows",
+    pt: "Acordeão de concerto: registro clarinete, fole",
+    es: "Acordeón de concierto: registro clarinete, fuelle",
+  },
   chamberOrgan: {
     en: "Pipe organ: principal stops, pedal bass, large church",
     pt: "Órgão de tubos: principais, pedaleira, igreja grande",
@@ -62,9 +67,9 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     es: "Choro: flauta, bandolim, cavaquinho, 7 cuerdas, pandeiro",
   },
   beatles: {
-    en: "The Beatles: two guitars, rock piano, bass, rock drums",
-    pt: "Os Beatles: duas guitarras, piano de rock, baixo e bateria",
-    es: "Los Beatles: dos guitarras, piano de rock, bajo y batería",
+    en: "The Beatles: three guitars, bass, rock voice, rock drums",
+    pt: "Os Beatles: três guitarras, baixo, voz de rock e bateria",
+    es: "Los Beatles: tres guitarras, bajo, voz de rock y batería",
   },
   abbeyRoad: {
     en: "Moog, Leslie guitar, Hammond, trumpet, bass, rock drums",
@@ -150,6 +155,16 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Um pequeno coro canta o latim; a orquestra de época de Bach",
     es: "Un pequeño coro canta el latín; la orquesta de época de Bach",
   },
+  capellaRec: {
+    en: "The Gloria with Bach's orchestra and choir recorded",
+    pt: "O Gloria com a orquestra e o coro de Bach gravados",
+    es: "El Gloria con la orquesta y el coro de Bach grabados",
+  },
+  popChoir: {
+    en: "AI pop singers: Saiun, Mimosa, Luther, Tiger Royal",
+    pt: "Cantores pop de IA: Saiun, Mimosa, Luther, Tiger Royal",
+    es: "Cantantes pop de IA: Saiun, Mimosa, Luther, Tiger Royal",
+  },
   soloVoices: {
     en: "Recorded singers, soprano to bass, one to a part",
     pt: "Cantores gravados, do soprano ao baixo, um por voz",
@@ -168,12 +183,16 @@ export function soundBlurb(soundId: string, lang: BlurbLang = "en"): string {
  */
 export const AUDITION_SOUNDS: readonly string[] = [
   "harpsichordSampled", "pianoSampled", "chamberOrgan",
-  "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "vaudeville", "fluteHarp", "orchestraOrgan",
+  "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "fluteHarp", "orchestraOrgan",
   "chip", "gameboy", "super16", "sid64",
   "analog", "berlinSchool", "tomita",
   "vocalSynth", "soloVoices",
   // D1310: CAPELLA's two, on their own phrase (the Mass's: Cum Sancto Spiritu's first bars; I/2 has no words to sing).
   "capella", "capellaChoir",
+  // D1318: CAPELLA · RECORDED's, the recorded Gloria's choir entering (bar 29).
+  "capellaRec",
+  // D1360: POP CHOIR's, Fugue I/1's four singers (its recording: the subject's fourth entry, bar 4).
+  "popChoir",
 ];
 
 /** A sound's audition clip, relative to the page (fetched only when the player taps it: never preloaded, never in sample memory); null for a sound without one. */

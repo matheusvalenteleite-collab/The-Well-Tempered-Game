@@ -240,6 +240,29 @@ export function noteNow(self: Chip, midi: number, at: number, dur: number, v: Vo
     const twin = self.noteNow(midi, at + late, Math.max(0.03, dur - late), { ...v, patch: uni.patch, ...(uni.pan !== undefined ? { pan: uni.pan } : {}) }, { ...p, unison: undefined, couple: false, lead: false, touch: undefined, trill: undefined, level: (p.level ?? 1) * uni.level, ...(uni.detune ? { detune: (p.detune ?? 0) + uni.detune } : {}) });
     return together([main, twin], 0);
   }
+  // TRIAL (Patch.ensemble, CAPELLA's A/B/C): a section of players on the line, the note and n - 1 more on the same recordings, each a
+  // little out of tune, late, softer or louder and beside the first, by a fixed hash of the note; the further players let go first at the cap.
+  const ens = v.patch?.ensemble;
+  if (ens && ens.n > 1 && p.ensTwin === undefined && !p.lead) {
+    // The section as loud as the one player was (its players' powers summed: each 1/√n), so the band's measured balance holds.
+    const one = 1 / Math.sqrt(ens.n);
+    const all: Sounding[] = [self.noteNow(midi, at, dur, v, { ...p, ensTwin: 0, level: (p.level ?? 1) * one })];
+    const key = Math.round(at * 1000);
+    for (let k = 1; k < ens.n; k++) {
+      const late = (ens.lateMs * jitter01(midi, key, k, 1)) / 1000;
+      const pan = Math.max(-1, Math.min(1, v.pan + ens.pan * jitter11(midi, key, k, 2) + (k % 2 ? 1 : -1) * ens.pan * 0.5));
+      all.push(self.noteNow(midi, at + late, Math.max(0.05, dur - late), { ...v, pan }, { ...p, ensTwin: k, couple: false, spare: Math.max(p.spare ?? 0, 3), ...(ens.skip ? { skipIn: ens.skip * k } : {}), level: (p.level ?? 1) * one * 10 ** ((ens.db * jitter11(midi, key, k, 3)) / 20), detune: (p.detune ?? 0) + ens.cents * jitter11(midi, key, k, 4) }));
+    }
+    return togetherAll(all.map((x) => [x, 0] as [Sounding, number]));
+  }
+  // TRIAL (Patch.humanize): each note (each player's, under `ensemble`) a little different, by a fixed hash: onset, tuning, level, brightness.
+  const hu = v.patch?.humanize;
+  if (hu && !p.humanized && !p.lead) {
+    const key = Math.round(at * 1000), k = (p.ensTwin ?? 0) + 7;
+    const dt = (hu.ms * jitter11(midi, key, k, 5)) / 1000;
+    const tone = hu.tone ? hu.tone * jitter11(midi, key, k, 8) : 0;
+    return self.noteNow(midi, Math.max(0, at + dt), dur, v, { ...p, humanized: true, level: (p.level ?? 1) * 10 ** ((hu.db * jitter11(midi, key, k, 6)) / 20), detune: (p.detune ?? 0) + hu.cents * jitter11(midi, key, k, 7), ...(tone ? { tone: (p.tone ?? 0) + tone } : {}) });
+  }
   // D1270 (trial), CAPELLA's small choir (Patch.vox.section): the part sung by `n` more singers on the same recordings, each a few
   // cents and ms apart, entered elsewhere in the recording, a little softer, beside the first.
   const sec = v.patch?.vox?.section;
@@ -357,3 +380,11 @@ export function noteNow(self: Chip, midi: number, at: number, dur: number, v: Vo
   }
   return self.coupled(midi, at, dur, v, p);
 }
+
+/** TRIAL (Patch.ensemble, Patch.humanize): a fixed pseudo-random number in [0, 1) from a note (its pitch, its time in ms), a player and a purpose. */
+function jitter01(midi: number, ms: number, k: number, salt: number): number {
+  const h = Math.sin(midi * 78.233 + ms * 0.0129898 + k * 37.719 + salt * 11.131) * 43758.5453;
+  return h - Math.floor(h);
+}
+/** The same in [-1, 1). */
+const jitter11 = (midi: number, ms: number, k: number, salt: number) => jitter01(midi, ms, k, salt) * 2 - 1;

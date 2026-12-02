@@ -288,9 +288,9 @@ iPhone without a crash or reload. **This session paused here (2 Dec, its context
 
 **Handoff (paused 3 Dec, waiting for the owner's verdict on page 4).** Live in the trial (3.71): D1305-D1308; D1309 on dev, not yet deployed. The page's questions: the amount of "forward"; each new movement; soloists or choir in the choruses; the player's sung line and the bend. Then: a default soloists/choir per movement for players; D1274's last condition (a whole big chorus on the owner's iPhone without a crash or reload); the cantatas and Passions (the orchestra session's list). Tools: render.cjs PLAYER=<voice> BEND=1 (the player's line), MUTE with explicit indices for pieces without `families` (MUTE=instruments mutes everything there); measure balances only where the singers sing (the scratchpad's pair.py method: K-weighted blocks gated by the singers' own). D1310-D1314 free.
 
-**D1310 (3 Dec, the owner: "Add Capella as an instrument already"):** no more switch: MORE BACH › MASS IN B MINOR › any movement › SOUND › CAPELLA or CAPELLA CHOIR, for every player (src/bench/capella-sounds.ts). The Mass's default sound unchanged.
+**D1310 (3 Dec, the owner: "Add Capella as an instrument already"):** no more switch: MORE BACH › MASS IN B MINOR › any movement › SOUND › CAPELLA or CAPELLA CHOIR, for every player (src/bench/capella-sounds.ts). The Mass's default sound unchanged. **D1311 (the coordinator):** D1310 shipped a bug: sound.ts `playerSound` keeps only PRESETS ids and turned CAPELLA into CLASSIC CHIP; `offered` now admits the two (test d1311). Lesson: when a sound leaves PROTOTYPES for players, check it survives playerSound/soundFor, not only the picker. This session's next number: D1312.
 
-**D1320-D1322 (2 Dec, research): singers rendered in advance.** A free neural voice (DiffSinger, "Chiaki", Ecclesiastical Latin) sang Kyrie I's Soprano I from the game's own score on this container's CPU; routes ranked in docs/research/SINGERS-ROUTES.md; page https://claude.ai/artifact/1txLWTQ4M5qrP2mCaBbei9 (today's CAPELLA soprano against it). Waiting for the owner's ear; voice conversion to CAPELLA's own soprano prepared, not run (D1322).
+**D1320-D1322 (2 Dec, research): singers rendered in advance.** A free neural voice (DiffSinger, "Chiaki", Ecclesiastical Latin) sang Kyrie I's Soprano I from the game's own score on this container's CPU; routes ranked in docs/research/SINGERS-ROUTES.md; page https://claude.ai/artifact/1txLWTQ4M5qrP2mCaBbei9 (today's CAPELLA soprano against it). The owner: "a thousand times more" like a person, but pop; page 2 (D1323) https://claude.ai/artifact/UV6B6bXWzhjqtv6kb7RLrU casts a free AI choir (UFR pack); voice conversion blocked twice (D1322, D1324). Round 3 (in D1323): POP CHOIR, SWINGLE and a Baroque setting of the AI choir, and every free singer found: https://claude.ai/artifact/Qm31exBAAaegCKxQTxQ5HX (docs/research/SINGERS-ROUTES.md); POP CHOIR in the game waits for the owner's go-ahead.
 
 **Next, in order:** the owner's verdict on page 3 and on the iPhone trial; the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
 (push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
@@ -330,6 +330,27 @@ the Domine Deus's continuo pizzicato (to check against the Dresden parts), soloi
 every movement: no singer's or continuo's note ever cut. Memory: the continuo cello, violins, viola, flute and trumpets on CAPELLA's own
 copies of their sets kept to their looped length (capCello, capVln, capVla, capFl, capTpt; the same sound, -102 dB); the biggest
 chorus Et in terra pax 60.5/61.3 MB, the rest at or under ~60. Test: test/d1278-capella-seats.test.ts.
+
+**2 Dec, after the owner's "artificial, robotic, digital" (D1316-D1317):** the A/B/C ceiling page,
+https://claude.ai/artifact/ENbk3sHu388qmxUM4b7dQx (answers in its db: `answers/<kyrie|gloria|domine|crucifixus>` → best, why).
+B's engine is on capella-wip and inert unless a patch sets it (`ensemble`, `humanize`, `phrase` in patch-types.ts; band-phrase.ts);
+C's renderer is `tools/playback/capella/offline_render.py` (VSCO 2 CE full; the docstring says exactly what it does). Scratch renders
+were in /tmp and are gone with the container; re-render with render.cjs (PRE must call `loadCapellaReadings()`, restart vite first).
+A finding from C worth testing whatever wins: the game's articulation detaches nearly every note; a more legato reading of the
+long-note lines may matter as much as the samples.
+
+**2 Dec, the recorded Gloria (D1312, D1318-D1319; the owner chose C):** CAPELLA · RECORDED (`capellaRec`) on bwv232-04 only. How to
+remake the band's files (after a change to the notes, the articulation or the mix):
+1. The notes: `render.cjs` with `LIST` = [["capellaRec","bwv232-04",true]], `NOTES=1 STEP=<slow|default|fast> MUTE=9,10,11,12,13
+   MAXS=400 MIX=computer TUNING=1 DRUMS=none`, PRE loading the CAPELLA readings (`loadCapellaReadings`), into a log dir; and at
+   `STEP=default` each orchestral voice alone (MUTE every other) into a per-voice log dir (the levels). Render from a separate worktree:
+   an edit in the tree reloads vite mid-render.
+2. The singers: CAPELLA 2's stems (claude/capella2-gloria-stems, D1313: FLAC, 48 kHz, 0.5 s before tick 0, dry).
+3. `python3 -I tools/playback/capella/recorded_band.py stems <VSCO-2-CE> <log> <logv> <stems>` then `... mix <St Nicolaes IR>
+   <stems> <singers> <log> public/recorded/bwv232-04`, and copy each step's `len` from index.json into recorded-band.ts
+   RECORDED_BANDS.seconds (the test checks them).
+The sync check: `render.cjs REC=1 STEP=default SR=48000` renders the game playing the recording (compare its onsets with the live band's).
+A recorded band on another piece: its files the same way, a RECORDED_BANDS row and capella-sounds.ts RECORDED_PIECES.
 
 **Next:**
 1. The owner's verdict on CAPELLA's morning page (CAPELLA 2's: Gloria, Et resurrexit, Qui sedes, Domine Deus, Credo, Quoniam).
@@ -394,6 +415,29 @@ Constraints held throughout: no notes added; loudness never by the score; the ba
 
 **Built (D1261, 2 Dec; since D1262 a sound in the picker named BEATLES, for every player, the switch withdrawn):** the owner's "choose best": rock piano on the tenor, George's guitar on top (no Moog), John's guitar second, Paul's bass held. Reach it: the sound picker, BEATLES beside ABBEY ROAD. Measured on a phone (D1261). Still to do: D645's bass gap and D1097's inner-voice audit on the new seats; the owner plays it in the game.
 
+## ACCORDION: the research and the plan (2 Dec 2026, D1263)
+
+**The owner (1 Dec):** VAUDEVILLE is "a pointless instrument; its one interest is the accordion's first appearance"; rework it into **ACCORDION**, a solo instrument "as a classical accordionist on a top instrument, recorded for a top label, would play Bach". (Today's VAUDEVILLE has no accordion in it: xylophone, clarinet, bassoon, tuba. The accordion of D545's PET SOUNDS v2 went with PET SOUNDS, D890.)
+
+**What the sources say** (read; what a page does not say is not claimed):
+- The repertoire exists on the instrument as a *concert accordion* (the free-bass or two-manual converter instrument, not the standard-bass one): complete Goldberg Variations recorded by Samuele Telari (Delphian DCD34257, Queen's Hall, Edinburgh, Aug. 2020, 2 CDs, released 2021: MusicWeb's reviewer calls the instrument "heavily modified" and Presto notes its fitness for a work of two-manual origin), by Philippe Thuriot (Warner Classics, 23 Jan. 2015), Vincent van Amsterdam, Janne Rättyä (Ondine, arranged), with selections by Øivind Farmen (Laerdal, 1995) and Lena Rist-Larsen (Aura, 1996) (bach-cantatas.com's listings of the Goldberg discography). Hugo Noth teaches in Trossingen (Stefaniak's thesis). Susanne Kujala recorded the Well-Tempered Clavier on an accordion tuned to Bradley Lehman's temperament; Giorgio Dellarole plays one tuned to Vallotti at a'=415 (Stefaniak, ch. 3.7).
+- Thuriot's own words on the Warner page: the questions are how far to go in dynamic differences "in such a baroque work", whether to aspire to the simple tone of a harpsichord or "play out the characteristics of the accordion", how to express the transparency between voices; "the passionate temperament of the accordion (and accordionist) must be tempered. There is only one guideline: Bach's music."
+- Stefaniak (doctoral dissertation, Moniuszko Academy of Music, Gdansk, 2025, ch. 2-3): the accordion is "ideally suited" to early music for its wide dynamic range, its scale and "its extensive register disposition"; the bellows to be used "as a tool for active sound creation", like a bow (messa di voce as Quantz asks); registration: single registers where the music is subtle (sarabandes, adagios), combinations "with greater volume and timbre" where the texture is full, as Bach's own concerto transcriptions treat the orchestra; articulation by the treatises (variability; leaps usually separated).
+- Not found: a source for the typical register by name (clarinet, master, musette) on a given record. The three registers below are the instrument's own and an accordionist's usual choices, not a claim about one recording.
+
+**The sound** (synthesized: no accordion recording is in the game, and the free reed is simple to build; `accClar`, `accMaster`, `accMusette`, `accBass`): reeds speak a little flat and settle within 20 ms (`scoop` -14 cents), an even tone with the bellows' soft attack (30 ms), no key click, a slight wander. One instrument for all the voices, as the harpsichord and the piano: the right hand's register on the upper voices, the left hand's reeds (the 8' and the 16') on the lowest.
+**The listening page** (A = today's VAUDEVILLE, B = the clarinet register (one 8' reed, the transparent register for a keyboard work), C = the master (16', 8', 4' together: the full texture), D = the musette (two 8' reeds a few cents apart and the 16': the French sound); phone and headphones mixes, seven pieces from the Aria to a chorale). The questions for the owner: which register for the default (or by piece: clarinet for the thin pieces, master for the full); whether VAUDEVILLE is retired for good now; the tuning (equal 440 as built; a'=415 and a Vallotti or Lehman temperament are possible, as Dellarole and Kujala play).
+**Not yet done:** the bellows' dynamics under the player's thumb (a swell on a long note: the gestures' batch for the keyboards); articulation by the treatises (the generic table applies); a real two-hand registration by piece.
+
+## BEATLES' fourth voice: the options (2 Dec 2026, D1264)
+
+The owner (2 Dec): "I'm not sure if PIANO was the best choice for the fourth voice … so many bands already have the piano." His ideas: a third electric guitar of distinct character (a fully electric guitar-bass ensemble), or two rock vocals with the two guitars and bass (four voices: 2 guitars, bass, 1 voice; five: 2 voices; three: bass and two guitars); the Beatles double-tracked their voices, "so they sound like electric instruments in some sense". His standard: only good instruments earn their keep.
+**What can be built from what the game has** (no new recordings): *B, a third guitar*: only two electric guitar recordings exist (the Gretsch is George's; Karoryfer's electric is John's), so a third of distinct character can only be made by the amplifier: the fuzz of the PSYCH guitar's pedal (a Revolution or Taxman fuzz), centre-left. It will sound like John's guitar through a fuzz, not a third player; the honest weakness of B. A twelve-string (Rickenbacker) jangle would need an octave-doubled layer the engine does not have for samples; an acoustic would be the nylon recording (not electric). *C, rock voices*: SOLO VOICES' recorded tenor and baritone (VocalSet), singing the vowel "oh" through the automatic-double-tracking delay (the engine's `adt`, Abbey Road's own invention) and tape; one voice on four voices, two on five. The singers are trained and clean: the double-tracking and the vowel are what make them rock-like, and whether that works is a question of ear. No words. *D*: on five voices the fuzz guitar on the alto seat and one voice on the tenor, four voices as C.
+**Levels (phone model, each voice alone, under the loudest, 4 and 5 voice fugues):** B within 4.5 LU, C within 5.6 (the second voice trimmed 2 dB, the bass +1.6 dB on five voices); every voice audible.
+**The listening page:** https://claude.ai/artifact/X4ajvboncjHzn5YquuLPzb (A today's piano; B, C, D; four- and five-voice pieces; phone and headphones mixes). I have not heard them. Not built into the game: waiting for the owner's pick.
+
+**Sample-set integrity audit (D1269, 2 Dec):** after the Hofner import turned out corrupted (a repository whose .gitattributes rewrites line feeds in WAVs), every pitched set in public/samples was checked (tools/touch/import/pitched-sets-audit.py: the autocorrelation peak at each note's pitch). All pass (medians 0.82-0.99, no pitched set has a note under 0.5). The sets that fail are the unpitched or noise sets by nature, not corrupted: bossaKit, jazzBrushes, latinPerc, timpani (percussion), harpsichordRel (key-up noises). Rule for any import from a git repository: take the files from the blobs (`git cat-file blob`), never a working tree, and run the audit.
+
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 
 **2 Dec, later (D1287):** TOMITA's trills studied; the listening page (A today, B the envelope repair, C B plus each band ornament as one
@@ -401,17 +445,19 @@ tone): https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz. **The owner chose C; s
 `src/touch/synth-lab.ts` (off). When the owner picks: set the default, render once more to confirm, then the player's own shaken trill as
 one tone (if C wins) and every other instrument's trills (item 1's second half). Free number: D1289.
 
-**Handoff.** Used: D1280-D1286; free: D1287-D1289. Built on dev (D1286, the owner's picks): TRAVERSO's breath C, BOSSA NOVA's prelude
+**Order changed by the owner (2 Dec, later): "quartet should jump the queue": item 2, GUITAR QUARTET (docs/BACKLOG.md, HIGH PRIORITY), comes before item 1's remaining steps.** **Handoff.** Used: D1280-D1286; free: D1287-D1289. Built on dev (D1286, the owner's picks): TRAVERSO's breath C, BOSSA NOVA's prelude
 drums B. **Next, in this order:**
 1. **TOMITA's trills (the owner, 2 Dec: "horrible … we keep on finding problems with trills in the game")**: render TOMITA's trills
    (its default pieces; the unfinished fugue, fugue 11) and find what goes wrong (speed, the scoop/slide and echo on each repeated
    note, the synth's envelope restarting, the click fix); then the tracker's "trills and ornaments on every instrument" (D1164's organ
    trills the model). A listening page before any change.
-2. **GUITAR QUARTET** (D1283-D1285): the owner chose round 5's clip 3 (https://claude.ai/artifact/KFtfbyAUPKkatQhLGMTCUW: Vaquero's
+2. **GUITAR QUARTET** (D1283-D1285; **round 6: the owner picked clip C, D1289; the build is now a HIGH PRIORITY item in docs/BACKLOG.md**): the owner chose round 5's clip 3 (https://claude.ai/artifact/KFtfbyAUPKkatQhLGMTCUW: Vaquero's
    guitar with the hands). The sketch exists only in the render's PRE: patches copied from `c27` with `sample: "cvGuitar"` (+1.5 dB
    shelf over 3 kHz) for the upper two players and `"cvGuitarLow"` (−2 dB over 2.5 kHz) for the lower two, `SAMPLED[k].pedal`
    `{ short: 0.2, shortTau: 0.04, tau: 0.28 }`, room `salon` 0.35, seats −0.3/−0.1/+0.1/+0.3, slim `{ rate: 32000, pluckedS: 6,
-   stride: 1, oneLayer: true }`, no drums. To do: vibrato on long notes, the spread of plucked chords, then the real preset (presets.ts,
+   stride: 1, oneLayer: true }`, no drums (kept as tools/playback/vaquero/quartet-pre.js, D1289). **Round 6 (D1289):** vibrato on long notes
+   built (classical-vib.ts, only the quartet's guitar sets carry it) and the spread as `humanize` on the four patches; page
+   https://claude.ai/artifact/FNTKD9jVZn1uF895ZAZcUJ (A/B/C/D, C proposed), waiting for the owner's pick. Then the real preset (presets.ts,
    piece-sound/the picker, credits: Carlos Vaquero, CC BY-NC 4.0; the 2-, 3- and 5-voice line-ups; the guitars' `extend` as the
    D633 test requires), a listening page before it ships.
 Render tips: a dev server on its own port; `PRE=<js>`, `DRUMS=none`, `BY_SOUND=1` in tools/touch/listening-session/render.cjs; restart the
@@ -426,3 +472,33 @@ CLASSIC CHIP's voices, then the redesigns (MUZAK low priority, D1283).
 
 Nothing in the game has changed. The listening session (2 versions) renders every instrument on its default piece (A) and a researched
 fugue (B); WTC II/1 (prelude) and II/7 are clips of the pieces discussed above.
+
+## PIANO and JAZZ QUARTET's piano: design note (D1350, 2 Dec 2026; queue item 3)
+
+**Where the piano stands (read from the code):** landing = the three touch zones (pianoZone: soft, normal, strong; the soft zone the softer recording); a held note: nothing (holdMode "none": a struck note has nothing to bend); a join is key to key (a new attack, no overlap); slides are the grace notes and the turn; WTC pieces play Busoni's reading, the rest the band's own tables (D1188 withholds PERIOD RULES from PIANO: "today's style, an improved one still to be worked out"). What the newer sounds have and the piano lacks: the flick (the attack's bite), a held push, a shake, a real legato.
+
+**What a piano can do (the only things we may give it, D1108):** how fast the hammer strikes (touch: level and brightness together), how long the damper stays off (the sustain pedal: the note rings on after the key lifts, with the sympathetic halo of the other strings), the soft pedal (una corda: a veiled, darker, slightly quieter tone), and the overlap of one note with the next (finger legato; the second of a slurred pair a touch lighter). It cannot bend, vibrate or swell. A jazz pianist's "blue note" is a crushed note (a grace note a semitone below), a slide off the neighbouring key, a rolled chord, a tremolo: all but the last add notes.
+
+**Proposal for the solo PIANO (nothing added, nothing timed except by the player's own thumb):**
+1. FLICK = the hammer's hardness: a fast landing flick strikes brighter (the hard hammer's upper partials and the thump), within 1 LU on the phone model (D508).
+2. HELD PUSH = the pedals: pushed one way the sustain pedal (the note rings on after the thumb lifts, a halo of sympathetic resonance, up to about 1.2 s), the other way una corda (darker, veiled). Neither moves a pitch.
+3. SHAKE = none on the piano (the vertical shake stays the ornaments).
+4. JOIN = finger legato: thumb to thumb the second note comes in as the first is released, an overlap of 40-60 ms, the second 1 dB lighter (the pianist's voicing within a slur); a tap after a gap stays a fresh, separate note.
+5. MODERN ARTICULATION (BACKLOG): more legato in the lyrical voices and the detached subject kept (the existing articulation by the music, music-articulation.ts), the pedal changing with the bass (a halo until the bass note moves: it lengthens ringing, never adds a note), the pedal off in fast passages. A listening page decides the amounts.
+
+**JAZZ QUARTET's piano (the owner's "blues-y and jazz-y"):** the same hands with the jazz idiom: the push = the pedal's halo shorter and drier (a club piano), the join = swung (the second note late and lighter) only if the owner rules that a join may be retimed. The owner's ruling needed (as with GAME BOY's arpeggio, D1178): (a) only pitches the band is sounding at that moment: a rolled voicing of the band's chord under the thumb; (b) the same pitch only: accents, ghosted weight, a swung join; (c) an explicit exception for the crush and the licks, adding notes (not recommended: Bach's notes are the work). **My choice, "wherever there's doubt choose best":** (b) for the first page, with (a) as one extra candidate; (c) not offered unless he asks.
+
+**Listening page (next):** A today; B the solo PIANO with hammer flick + pedal push + finger legato; C B plus the modern articulation; for JAZZ QUARTET: A today, B (b) swung join + short pedal, C (a) the rolled voicing. Machine checks as the rule: note counts equal to A's (no note added), each variant differs from A, no part masked, the player's voice within 1 LU.
+
+### HANDOFF (instrument session, 2 Dec 2026, after BEATLES): the PIANO build, where to start (D1351-D1359 are free for it)
+
+Done and pushed: BEATLES (D1261-D1269, D1347-D1349), the sample audit, the design note above (D1350), approved by the coordinator: build the listening page with (b) plus (a), not (c). Not started in code. What I found reading the engine, so the next session need not:
+- **The harness exists:** `tools/touch/gesture/render-hands.cjs <out> <jobs.json>` drives a player's line through the real engine, touch event by touch event (`g.down/move/up`), with gestures `flick`, `push`, `shake`, `sweep`, `pushshake` and `mech`: {…} flags held for the job (`lockMech`, src/bench/mechanics.ts). A piano job needs only `{sound: "pianoSampled" (or "jazzQuartet"), player, hands: {gesture, amp, minDur}}`. Vite on PORT, bench.html.
+- **How a gesture reaches a sound (the guitar's way, to copy):** `touch-expr.ts` (`holdMode(kind…)`, `pianoZone`; the piano's holdMode is "none", the jazz kind's is per instrument) → the Play fields `landPlay` sets → `chip/sampled-note.ts`: `guitarCmd` (~line 690: `cmd.kind === "hard"` is the flick: a snap gain and an accent on the note's first ms; `bend`/`fx` the push) driven by `src/touch/guitar.ts` (`PickTracker`: the thumb's speed in the first 40 ms) and `src/bench/guitaring.ts`. A piano needs the same three pieces: (1) a flick reader reusing PickTracker; (2) a push reader (guitar's bend reading) mapped to the pedal; (3) the commands in sampled-note.ts.
+- **The pedal is already modelled:** the piano's dampers (`SampledInstrument.damper`, `damping.ts`, D339): the release tau by register, a slur's end, and `Play.dampMul` (D385: "a palette's sparing half pedal": the dampers slower, `dampMulFor(midi, mul)`). The push = set `dampMul` (and, for una corda, a lowpass + about -1 dB with the soft layer) at the note's release from the push value; nothing new to synthesize except the sympathetic halo (a short low-passed, very quiet send of the undamped strings: optional).
+- **The finger legato:** the join (thumb to thumb) today is a new attack with the previous note's own release; the overlap is the previous note's release delayed by 40-60 ms and the new note -1 dB (`Play.legato`/`lift`/`handover` at sampled-note.ts ~600-615 already distinguish a slur's end).
+- **The modern articulation:** the existing articulation by the music (`src/touch/music-articulation.ts`, render.cjs `ARTIC=subject,metre,words,short,join`) with `join` longer and the pedal from the bass; a listening comparison of ARTIC settings is possible without any engine change (render.cjs, PIANO sound, WTC fugues + one Goldberg).
+- **JAZZ (b):** a swung join needs a decision on retiming the player's own join (the owner's ruling (b) says yes only as his thumb's own timing: it is his thumb, so the engine adds nothing); the rolled voicing (a) = the band's currently sounding pitches struck in a quick upward roll under the thumb (`ch.note` calls with `pl` copies; counts must stay: the machine check is the band's note count + the rolled pitches ⊂ sounding pitches).
+- **Machine checks the page needs:** per variant the clip's NOTE COUNT equals A's (no note added) except (a)'s rolled pitches (each a pitch sounding at that moment); each variant differs from A (residual); the player's voice within 1 LU on the phone model (D508); each seat alone pitched (seat-check.py); the pedal tails not masking (measure the band's other voices' level under the halo).
+- **Order I would take:** (1) the articulation comparison page (no engine work, answers "modern articulation" first); (2) the flick and the finger legato; (3) the pedal push; (4) JAZZ's drier halo and (b), then (a). Each behind `MECH.pianoHands` (default off) until the owner picks; then default on, no settings switch (CLAUDE.md).
+

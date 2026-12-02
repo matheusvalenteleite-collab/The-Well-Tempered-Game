@@ -11,6 +11,9 @@ export const ORGAN_SAMPLED: Preset = { id: "organSampled", name: "ORGAN (SAMPLED
 /** D288: the sampled ensembles withdrawn (muddled on a phone speaker): a choice of one plays classic chip. */
 /** D292: every sound but the five withdrawn: the harpsichord-like to the recorded harpsichord, the rest to classic chip. */
 export const RETIRED: Readonly<Record<string, string>> = {
+  // D1265: VAUDEVILLE retired (the owner: "ought to be retired immediately"; the xylophone, clarinet, bassoon and tuba of a pit band): a stored choice opens on ZELENKA TRIO, the woodwind trio (oboes and bassoon). ACCORDION was never offered to players: a stored choice (a developer's) opens on the pipe organ, the nearest keyboard of held reeds.
+  vaudeville: "oboeTrio",
+  accordion: "chamberOrgan",
   organSampled: "harpsichordSampled",
   harpsichord: "harpsichordSampled",
   stringsReal: "chip",
@@ -128,5 +131,5 @@ export const FLUTE_HARP_CREDIT = "ALTO FLUTE: UNIVERSITY OF IOWA ELECTRONIC MUSI
 /** D590: ORCHESTRA & ORGAN's strings (the consort's), woodwinds and horn (VSO2's and VSCO's); its organ synthesized. */
 export const ORCHESTRA_CREDIT = `${BAND_STRINGS_CREDIT} · OBOE ${VSCO_CREDIT} · HORN, BASSOON VERSILIAN STUDIOS VSO2 CE · CC BY 3.0`;
 /** D1262: BEATLES: ABBEY ROAD's recordings and the piano (the Salamander grand). */
-export const BEATLES_CREDIT = `GUITARS: BLACK AND GREEN GUITARS · BASS: BLACK AND BLUE BASSES · ${PIANO_CREDIT} · ${ROCK_DRUMS_CREDIT} · TRUMPET: UNIVERSITY OF IOWA ELECTRONIC MUSIC STUDIOS`;
+export const BEATLES_CREDIT = `GUITARS: BLACK AND GREEN GUITARS (GRETSCH, HOFNER CLUB) · BASS: BLACK AND BLUE BASSES · ${ROCK_DRUMS_CREDIT} · ${VOICES_CREDIT}`;
 export const CREDITS: Record<string, string> = { beatles: BEATLES_CREDIT, vaudeville: VAUDEVILLE_CREDIT, fluteHarp: FLUTE_HARP_CREDIT, orchestraOrgan: ORCHESTRA_CREDIT, abbeyRoad: ABBEY_ROAD_CREDIT, krautrock: KRAUTROCK_CREDIT, pianoSampled: PIANO_CREDIT, soloVoices: VOICES_CREDIT, stringConsort: CONSORT_CREDIT, baroqueBand: BAROQUE_CREDIT, bachBrass: BRASS_CREDIT, oboeTrio: TRIO_CREDIT, trialWinds: WINDS_CREDIT, jazzQuartet: JAZZ_QUARTET_CREDIT, salsa: SALSA_CREDIT, chorinho: CHORINHO_CREDIT, bossaNova: BOSSA_CREDIT };

@@ -563,3 +563,19 @@ html:has(.tb-sel, .tb-intro) #wtc-version { display: none; }
 @media (max-width: 700px) { .sel-pair-switch button { font-size: 6px; letter-spacing: 0; } .sel-pair-switch button i { font-size: 4.5px; } }
 /* D980: the tile's P, its prelude finished: at the picture's foot, right (the fugue's grade at its head). */
 .sel-ppip { position: absolute; right: 2px; bottom: 2px; z-index: 3; padding: 1px 2px 0; font-size: 6px; line-height: 1.2; color: #14101a; background: #9fe0a0; box-shadow: 1px 1px 0 #14101a; }
+
+/* D1303 (the owner: pieces "getting info covered by the play button, because of the inclusion of the listen button"; "a durable fix, such that any
+   pieces eventually in the game will not suffer from this problem"): the right column RESERVES its footer. The actions (PLAY, LISTEN, SAVED
+   PERFORMANCES, LEARN) stand in `.sel-actions`, which keeps its height; the card's info above it gives way: the picture shrinks first, then
+   the info scrolls. Nothing is clipped without a way to reach it and nothing overlaps (tools/touch/selection-overlap.cjs checks every piece). */
+.sel-right .sel-piece { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.sel-right .sel-piece::-webkit-scrollbar { display: none; }
+.sel-right .sel-piece > * { flex-shrink: 0; }
+.sel-right .sel-piece > .sel-piece-pic { flex: 0 1 auto; min-height: 28px; }
+.sel-actions { flex: none; display: flex; flex-direction: column; gap: 4px; }
+.sel-actions > * { margin-top: 0; }
+.sel-actions .sel-play { min-height: 38px; padding: 6px 0; }
+.sel-actions .sel-listen { min-height: 26px; padding: 3px 0; font-size: 8px; }
+.sel-actions .sel-takes { min-height: 24px; margin-top: 0; }
+.sel-actions .sel-learn { min-height: 26px; padding: 3px 4px; font-size: 7px; line-height: 1.2; }
+.sel-actions .sel-pair .sel-listen { padding: 4px 2px; font-size: 7px; }

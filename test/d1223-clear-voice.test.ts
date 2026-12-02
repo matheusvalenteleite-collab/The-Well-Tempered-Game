@@ -38,13 +38,14 @@ test("D1223: the measure: C holds the player's loudness on a phone and the mix's
   assert.ok(mean(d("C", (r) => r.tAll[0])) > mean(d("A", (r) => r.tAll[0])));
 });
 
-test("D1223: the switch: offered from three lines, on from five, the player's choice kept by piece", async () => {
+test("D1223, D1335: the switch: offered from five lines (where it is on), the player's choice kept by piece the player's choice kept by piece", async () => {
   const { clearOffered, clearDefault, clearOn, setClearOn, CLEAR_FROM, CLEAR_OFFERED_FROM } = await import("../src/touch/chip/player-clear.ts");
   store.clear();
   assert.equal(CLEAR_FROM, 5);
-  assert.equal(CLEAR_OFFERED_FROM, 3);
+  assert.equal(CLEAR_OFFERED_FROM, 5);
   assert.equal(clearOffered(2), false);
-  assert.equal(clearOffered(3), true);
+  assert.equal(clearOffered(4), false, "D1335: not on a four-line piece");
+  assert.equal(clearOffered(5), true);
   assert.equal(clearDefault(4), false);
   assert.equal(clearDefault(5), true);
   assert.equal(clearOn("bwv232-01", 13), true);
@@ -54,7 +55,7 @@ test("D1223: the switch: offered from three lines, on from five, the player's ch
   setClearOn("wtc1f01", true);
   setClearOn("wtc1f02", true);
   assert.equal(clearOn("bwv232-01", 13), false);
-  assert.equal(clearOn("wtc1f01", 4), true);
+  assert.equal(clearOn("wtc1f01", 4), false, "D1335: never below five lines");
   assert.equal(clearOn("wtc1f02", 2), false, "never with two lines");
   assert.equal(clearOn("bwv232-05", 16), true, "another piece keeps its default");
 });

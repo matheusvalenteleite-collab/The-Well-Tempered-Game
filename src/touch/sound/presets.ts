@@ -52,6 +52,8 @@ export interface Preset {
    * TOMITA's tape echo and long reverb (chip.ts REVERBS). None: no effect of its own.
    */
   fx?: FxKind;
+  /** D1319: a recorded room's impulse (a url under public/) for the effect's reverb in place of its generated hall, once it has arrived (chip/ir.ts). */
+  ir?: string;
   /**
    * D297: the voices by their number, top down, each its patch, its pan (within ±0.35, so the mix holds
    * on a phone's one speaker) and a level (1 as the patch), where the five slots cannot say it (the
@@ -691,7 +693,9 @@ export const PRESETS: Preset[] = [
     chain: BAND_CHAINS.abbeyRoad,
     slim: BAND_SLIM,
   },
-  // D1262, BEATLES: ABBEY ROAD's studio with the Beatles' own line-up (D1260's analysis, the owner's "choose best", D1261): George's
+  // D1266 (the owner, 2 Dec: "I like option B, fuzz guitar. Thus we get three guitars and a bass in a 4-voice fugue … as in The End"): the rock piano
+  // is gone; the third guitar is the black Hofner Club fuzzed (a3Hofner); three guitars, the bass and Ringo's drums on four voices; the double-tracked
+  // voices and backing vocals wait for the new voice instruments (BACKLOG). D1262, BEATLES: ABBEY ROAD's studio with the Beatles' own line-up (D1260's analysis, the owner's "choose best", D1261): George's
   // guitar (the Gretsch, left) on the top voice in place of the Moog, John's electric guitar second (right, a little crunch), the
   // rock piano on the tenor in place of the Hammond (its onset sounds a tenor line: Goldberg 4's tenor 8.2 -> 0.0 LU under the
   // loudest voice, I/16's 7.0 -> 0.0), Paul's bass with its long notes held (D1095's hold); the trumpet on five voices; ABBEY
@@ -702,7 +706,7 @@ export const PRESETS: Preset[] = [
     name: "BEATLES",
     gain: 0.93 * 10 ** (-1.5 / 20),
     phoneGain: 0.87 * 10 ** (-1.5 / 20),
-    slots: ["a2Guitar", "a3John", "a2Trumpet", "a3Keys", "a3Bass"],
+    slots: ["a2Guitar", "a3John", "a3Vox", "a3Hofner", "a3Bass"],
     groove: "abbeyRock",
     kit: "rock",
     room: 0,
@@ -711,13 +715,13 @@ export const PRESETS: Preset[] = [
       1: [["a2Guitar", 0]],
       2: [["a2Guitar", 0], ["a3Bass", 0]],
       3: [["a2Guitar", 0], ["a3John", 0], ["a3Bass", 0]],
-      4: [["a2Guitar", 0], ["a3John", 0], ["a3Keys", 0, 1.2], ["a3Bass", 0]],
-      5: [["a2Guitar", 0], ["a3John", 0], ["a2Trumpet", 0], ["a3Keys", 0], ["a3Bass", 0]],
+      4: [["a2Guitar", 0], ["a3John", 0], ["a3Hofner", 0], ["a3Bass", 0, 1.2]],
+      5: [["a2Guitar", 0], ["a3John", 0], ["a3Vox", 0], ["a3Hofner", 0], ["a3Bass", 0, 1.78]],
     },
-    // I/4's five voices (today's band has John and the bass 8.3 LU under the loudest voice alone, D645's 6): John +8.5 dB, the piano +3.5, the bass +5 (bass 5.7, piano 5.9, John 6.3).
-    pieces: { wtc1f04: { 5: [["a2Guitar", 0], ["a2Trumpet", 0], ["a3John", 0, 2.7], ["a3Keys", 0, 1.5], ["a3Bass", 0, 1.78]] } },
+    // I/4's five voices (today's band has John and the bass 8.3 LU under the loudest voice alone, D645's 6): John +8.5 dB, the third guitar +3.5, the bass +5 (D1266: re-measured with the Hofner fuzzed: John 6.0, bass 6.1 LU under on a phone).
+    pieces: { wtc1f04: { 5: [["a2Guitar", 0], ["a3John", 0, 2.7], ["a3Hofner", 0, 1.5], ["a3Vox", 0], ["a3Bass", 0, 1.78]] } },
     chain: BAND_CHAINS.beatles,
-    // D1262: the plucked notes cut at 2 s, not 3 (BAND_SLIM's): with the piano and two guitars the worst piece held 26.6 MB decoded (D540: 25); 20.3 so.
+    // D1262: the plucked notes cut at 2 s, not 3 (BAND_SLIM's): with the piano and two guitars the worst piece held 26.6 MB decoded (D540: 25); 20.3 so (D1266: the piano gone, a third guitar in: re-checked).
     slim: { ...BAND_SLIM, pluckedS: 2 },
   },
   // D543 (approved, D560), KRAUTROCK: Plank's Star Studio / Can's Inner Space, 1971-72 (STUDY.md §1; D525's before it): the
@@ -798,32 +802,6 @@ export const PRESETS: Preset[] = [
       4: [["bsLead", 0.27, 1.2], ["bsSeq", -0.3], ["bsStrings", 0.13, 1.41], ["bsBass", 0]],
       5: [["bsLead", 0.27, 1.2], ["bsSeq", -0.3, 0.9], ["bsStrings", 0.13], ["bsSeq", 0.3, 0.84], ["bsBass", 0]],
     },
-  },
-  // D588, VAUDEVILLE (VAUD_SEND): the xylophone on the top voice, the clarinet inside, the bassoon on the bass; four and five
-  // voices the bassoon on the tenor and the bass trombone on the bass (a second clarinet in five). A pit band seated close.
-  {
-    id: "vaudeville",
-    name: "VAUDEVILLE",
-    // D586-D590: matched to the median of twelve offered sounds (D436's way: I/21 b. 1-8, II/9 b. 1-5, Herr Bach on top; measured).
-    // (I/19, its own fugue, measured 3.5-4.5 dB under the median of four sounds on bars 1-5, the xylophone alone at the
-    // start: the xylophone +2.5 dB, the sound +1.1 dB; I/21 and II/9 then about 1.5 dB over the median.)
-    gain: 1.1,
-    phoneGain: 0.93,
-    slots: ["vdXylo", "vdClarinet", "vdClarinet", "vdBassoon", "vdTuba"],
-    room: 0,
-    fx: "chamber",
-    by: {
-      1: [["vdXylo", 0]],
-      2: [["vdXylo", -0.12], ["vdBassoon", 0.1]],
-      3: [["vdXylo", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.04]],
-      4: [["vdXylo", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.06], ["vdTuba", -0.04]],
-      5: [["vdXylo", -0.18], ["vdClarinet", 0.16], ["vdClarinet", -0.06, 0.9], ["vdBassoon", 0.08], ["vdTuba", -0.02]],
-    },
-    slim: { ...BAND_SLIM, keep: ["trioBassoonShort"] },
-    // D593: I/19, its own fugue, about 3 dB under the other defaults on the phone model and 4-5 dB under on a computer; the sound
-    // itself is not under on D436's passages (2.6 dB over their median on the phone model), so the fugue's level, not the sound's.
-    // D703: and its fugues re-matched to the base after the balance was rebuilt (renders, both paths).
-    levels: { wtc1f19: { gain: 1.3, phoneGain: 0.98 } },
   },
   // D589, FLUTE & HARP (SEA_SEND): the alto flute on top, the harp on the middle voice, the cello on the bass; four and five
   // voices the viola above the harp (a second harp's line in five). Seated as Debussy's trio, the harp in the middle.
@@ -963,9 +941,39 @@ export const TRIALS: Preset[] = [
  * the continuo in the middle. Known before it can join: un-slimmed, Cum Sancto decodes about 148 MB (the budget is 25).
  */
 export const PROTOTYPES: Preset[] = [
+  // D1265 (the owner, 2 Dec: ACCORDION "sounding very badly and poor": "either we put some serious work into getting some real sampled sounds or it's not worth having"): ACCORDION out of every picker, its code kept here, unused, until real sampled accordion recordings exist (BACKLOG).
+  // D1263, ACCORDION: a concert accordion played as a classical accordionist plays Bach (the owner, 1 Dec: VAUDEVILLE "a pointless
+  // instrument; its one interest is the accordion's first appearance", reworked into a solo accordion). One instrument for every voice,
+  // as the harpsichord's and the piano's: the right hand's clarinet register (one 8' reed) on the upper voices, the left hand's reeds
+  // (the bass an octave down) on the lowest. The registers: accClar (the default), accMaster, accMusette; see INSTRUMENT-PROJECT.md.
+  {
+    id: "accordion",
+    name: "ACCORDION",
+    gain: 0.63, // D1263: -4 dB: -28.2 LUFS on the phone model beside ABBEY ROAD -31.4, VAUDEVILLE -33.6 (I/2, 24 s); so -32
+    phoneGain: 0.63,
+    slots: ["accClar", "accClar", "accClar", "accClar", "accBass"],
+    room: 0,
+    fx: "chamber",
+    by: {
+      1: [["accClar", 0]],
+      2: [["accClar", -0.06], ["accBass", 0.06]],
+      3: [["accClar", -0.1], ["accClar", 0.02], ["accBass", 0.08]],
+      4: [["accClar", -0.12], ["accClar", -0.02], ["accClar", 0.08], ["accBass", 0.04]],
+      5: [["accClar", -0.14], ["accClar", -0.06], ["accClar", 0.02], ["accClar", 0.1], ["accBass", 0.05]],
+    },
+    slim: BAND_SLIM,
+  },
   capellaPreset("capella", "CAPELLA", false),
   capellaPreset("capellaChoir", "CAPELLA CHOIR", true),
   capellaPreset("capella440", "CAPELLA 440", false),
+  // D1318: CAPELLA · RECORDED, the recorded Gloria's sound (the pilot of D1312): CAPELLA CHOIR's line-up for the player's line and for
+  // the band wherever no recording plays (another tempo, a practice speed); on the Gloria at SLOW, NORMAL or FAST the band is the
+  // recording (recorded-band.ts). Offered on the Gloria only (capella-sounds.ts).
+  { ...capellaPreset("capellaRec", "CAPELLA · RECORDED", true), ir: "recorded/ir/St Nicolaes Church.wav" },
+  // D1360: POP CHOIR, AI singers sung in advance (Saiun, Mimosa, Luther, Tiger Royal: D1320-D1346): on Fugue I/1 at SLOW, NORMAL or
+  // FAST every line is their recording, the player's too (recorded-band.ts, prepared-line.ts); anywhere else (a practice speed, before
+  // the recordings arrive) SOLO VOICES' singers stand in. Offered on Fugue I/1 only (capella-sounds.ts).
+  { ...PRESETS.find((p) => p.id === "soloVoices")!, id: "popChoir", name: "POP CHOIR", pieces: undefined },
 ];
 /** D632: each sound's own per-piece line-ups as written here (Preset.pieces before OCTAVE_SEATS: the seat chooser's starting point). */
 export const OWN_PIECES: Readonly<Record<string, Preset["pieces"]>> = Object.fromEntries([...PRESETS, ...TRIALS].map((p) => [p.id, p.pieces]));

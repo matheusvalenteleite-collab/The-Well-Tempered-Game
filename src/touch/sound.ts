@@ -26,11 +26,20 @@ export { ORGAN_SAMPLED, RETIRED, WITHDRAWN_D890, PIANO_CREDIT, VOICES_CREDIT, CO
 export { type Drum, grooveHits } from "./sound/grooves.ts";
 
 export const creditFor = (id: string): string | null => CREDITS[presetById(id).id] ?? null;
+/**
+ * D1319: the voices the player plays where the band is a recording (recorded-band.ts; BenchApp sets it before the sound's recordings are
+ * planned): only their instruments load, at full rate (chip/plans.ts). Null: every instrument, as the sound slims them.
+ */
+let recordedVoices: readonly number[] | null = null;
+export const recordedVoicesNow = (): readonly number[] | null => recordedVoices;
+export function setRecordedVoices(v: readonly number[] | null) {
+  recordedVoices = v;
+}
 /** A sound the players may choose (D292: one of the five). */
 /** D1311: CAPELLA and CAPELLA CHOIR are offered to every player on the Mass (D1310, capella-sounds.ts) though they live in PROTOTYPES; without
  * this a chosen CAPELLA fell back to CLASSIC CHIP (the owner, 2 Dec: "i cannot choose capella or caplle achoir … it doesn't behave as the
  * other buttons do"). Which pieces offer them stays with the pickers (pieceExtraSounds). */
-const OFFERED_PROTOTYPES: ReadonlySet<string> = new Set(["capella", "capellaChoir"]);
+const OFFERED_PROTOTYPES: ReadonlySet<string> = new Set(["capella", "capellaChoir", "capellaRec", "popChoir"]);
 export const offered = (id: string) => PRESETS.some((p) => p.id === id) || OFFERED_PROTOTYPES.has(id);
 /** D292: a stored choice as one of the five: a withdrawn one's stand-in (RETIRED), anything else not offered (TRAVERSO, an unknown id) CLASSIC CHIP. */
 export function playerSound(id: string): string {
@@ -181,7 +190,6 @@ export const PIECE_VOICE_DB: Readonly<Record<string, Readonly<Record<string, Rea
     "bwv1080-12i": { 2: 4 }, // tenor 13.0 (4.7), less D1097's 3
     "bwv1080-12r": { 3: 3.5 }, // D1099: bass 7.0 (2.1)
   },
-  vaudeville: { "bwv1079-4": { 1: 3.5 } }, // alto 7.0 (2.0)
   salsa: {
     "bwv988-28": { 1: 3 }, // alto 7.1 (2.7)
     "bwv998-2": { 2: 2.5 }, // D1099: bass 6.3 (2.2)

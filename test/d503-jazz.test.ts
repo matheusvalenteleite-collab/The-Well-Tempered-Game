@@ -325,8 +325,8 @@ test("D503: no tempo change: the pieces keep their tempo, the band's notes their
   assert.deepEqual(Object.keys(JAZZ).sort(), ["by", "chain", "fx", "gain", "groove", "id", "kit", "lanes", "levels", "name", "phoneGain", "pieces", "room", "slim", "slots"]); // D593: `levels` (I/6 on a phone).
 });
 
-test("D503: the allocation: II/12 opens on JAZZ QUARTET, with its reason (D588: I/19 to VAUDEVILLE, the owner: \"didn't work out as shuffle\")", () => {
-  assert.equal(PIECE_SOUND.wtc1f19, "vaudeville");
+test("D503: the allocation: II/12 opens on JAZZ QUARTET, with its reason (D588: I/19 to VAUDEVILLE, the owner: \"didn't work out as shuffle\"; D1265: VAUDEVILLE retired, I/19 on ZELENKA TRIO)", () => {
+  assert.equal(PIECE_SOUND.wtc1f19, "oboeTrio"); // D1265
   assert.equal(PIECE_SOUND.wtc2f12, "jazzQuartet");
   assert.match(COLOURS.wtc2f12.soundWhy, /^Caprice and humour, swung by the vibes/);
 });

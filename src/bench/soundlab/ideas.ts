@@ -44,7 +44,8 @@ export const IDEAS: readonly Idea[] = [
   // OWN: the new defaults (D585-D590), each its fugue's own sound and drums.
   I("canon-lofi", "own", "wtc1f01", "pianoSampled", "lofi", 1, "The C major at 49 on the grand, a dull kick behind the beat: beats to study counterpoint to."),
   I("imp-berlin", "own", "wtc1f02", "berlinSchool", "scoreSynth", 1, "The Imp's semiquavers as a step sequencer: Berlin, 1975, the kit reading the subject."),
-  I("stooges-vaudeville", "own", "wtc1f19", "vaudeville", "stooges", 1, "The 9/8 scherzo's skips and rests for a slapstick pit band: xylophone, clarinet, bassoon."),
+  // D1265: VAUDEVILLE retired; I/19 on ZELENKA TRIO, its slapstick kit kept.
+  I("stooges-trio", "own", "wtc1f19", "oboeTrio", "stooges", 1, "The 9/8 scherzo's skips and rests on oboes and bassoon, woodblocks and a ratchet behind."),
   I("loco-liebezeit", "own", "wtc1f20", "krautrock", "liebezeit", 1, "Eighty-seven bars of A minor over a Tago Mago loop: toms and hats interlocking."),
   // D594-D595: I/24 on SID 64 and II/22 on KRAUTROCK, both at FAST (their opening step); I/24's orchestra now TAILORED.
   I("faust-sid", "own", "wtc1f24", "sid64", "scoreSynth", 63, "Book I's last fugue at FAST on the SID chip from bar 63: the synth kit's staged build to the last entry's crash."),

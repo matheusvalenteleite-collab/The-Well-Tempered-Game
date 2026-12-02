@@ -24,6 +24,7 @@ import { SWEEP_GRACE_S } from "./types.ts";
 import { chordOf, type LaneNote, sweep } from "../../touch/lanes.ts";
 import type { ProtoGame } from "../proto-game.ts";
 import { sungAt } from "../../touch/sung.ts";
+import { bandPhraseDb } from "../../touch/band-phrase.ts";
 import type { OtherNote } from "../../touch/voice-mode.ts";
 
 /** One frame: the beat (or the band) and the others scheduled ahead; the window panned; notes gone by marked missed. True at the end. */
@@ -117,6 +118,8 @@ export function step(self: ProtoGame): boolean {
       self.now = on;
     }
   }
+  // D1318: the recorded band kept with the clock (stopped where the clock holds, started where it runs on).
+  self.recBand?.frame(self);
   // D223: what is drawn runs the screen's own delay ahead of the clock as heard (none: the same).
   self.viewNow = ch.visual && !self.o.wait ? self.tickAt(ch.heard() + ch.visual) : self.now;
   // D211: a phone schedules further ahead (a frame held up by the screen or the collector must not leave the others late).
@@ -188,6 +191,8 @@ export function step(self: ProtoGame): boolean {
     if (!self.rep?.seam && n.on < self.now - self.beat) continue;
     // D326: a voice muted (TOOLS) is not sounded.
     if (self.o.mute?.includes(n.voice)) continue;
+    // D1318: the recorded band plays it (recorded-band.ts).
+    if (self.recBand?.covers(n.on)) continue;
     // D1088: a doubling instrument's note on its seat in the piece's own line-up on this sound; none there, not sounded.
     const dseat = n.as ? doublingSeat(n.as.seat, self.f.voices.length) : null;
     if (n.as && !dseat) continue;
@@ -220,7 +225,7 @@ export function step(self: ProtoGame): boolean {
     // D1273: a singer's syllable a few ms off the beat, each singer and syllable its own (singers are never exactly together); a run's notes keep its time.
     const atV = vv.patch?.vox && !n.band && sungAt(self.f, n.voice, n.on)?.first ? Math.max(ch.ctx.currentTime, at + voxJitter(n.voice, n.on)) : at;
     // D508: the band's balance: the voice's trim, and its subject's entry a little forward (not where Busoni's palette brings it out).
-    const bal = (self.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, self.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (self.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1);
+    const bal = (self.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, self.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (self.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1) * (vv.patch?.phrase ? 10 ** (bandPhraseDb(self.f, n.voice, n.on, vv.patch) / 20) : 1);
     const prev = self.lastOther.get(n.voice);
     // D363: a band-only voice's note (a divisi) sounds as its parent but is not its line: no ornament of the line's, not its line's last note.
     if (!n.band) self.lastOther.set(n.voice, n.midi);
