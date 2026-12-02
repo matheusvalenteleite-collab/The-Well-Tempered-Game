@@ -801,53 +801,6 @@ export const PRESETS: Preset[] = [
       5: [["bsLead", 0.27, 1.2], ["bsSeq", -0.3, 0.9], ["bsStrings", 0.13], ["bsSeq", 0.3, 0.84], ["bsBass", 0]],
     },
   },
-  // D588, VAUDEVILLE (VAUD_SEND): the xylophone on the top voice, the clarinet inside, the bassoon on the bass; four and five
-  // voices the bassoon on the tenor and the bass trombone on the bass (a second clarinet in five). A pit band seated close.
-  {
-    id: "vaudeville",
-    name: "VAUDEVILLE",
-    // D586-D590: matched to the median of twelve offered sounds (D436's way: I/21 b. 1-8, II/9 b. 1-5, Herr Bach on top; measured).
-    // (I/19, its own fugue, measured 3.5-4.5 dB under the median of four sounds on bars 1-5, the xylophone alone at the
-    // start: the xylophone +2.5 dB, the sound +1.1 dB; I/21 and II/9 then about 1.5 dB over the median.)
-    gain: 1.1,
-    phoneGain: 0.93,
-    slots: ["vdXylo", "vdClarinet", "vdClarinet", "vdBassoon", "vdTuba"],
-    room: 0,
-    fx: "chamber",
-    by: {
-      1: [["vdXylo", 0]],
-      2: [["vdXylo", -0.12], ["vdBassoon", 0.1]],
-      3: [["vdXylo", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.04]],
-      4: [["vdXylo", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.06], ["vdTuba", -0.04]],
-      5: [["vdXylo", -0.18], ["vdClarinet", 0.16], ["vdClarinet", -0.06, 0.9], ["vdBassoon", 0.08], ["vdTuba", -0.02]],
-    },
-    slim: { ...BAND_SLIM, keep: ["trioBassoonShort"] },
-    // D593: I/19, its own fugue, about 3 dB under the other defaults on the phone model and 4-5 dB under on a computer; the sound
-    // itself is not under on D436's passages (2.6 dB over their median on the phone model), so the fugue's level, not the sound's.
-    // D703: and its fugues re-matched to the base after the balance was rebuilt (renders, both paths).
-    levels: { wtc1f19: { gain: 1.3, phoneGain: 0.98 } },
-  },
-  // D1263, ACCORDION: a concert accordion played as a classical accordionist plays Bach (the owner, 1 Dec: VAUDEVILLE "a pointless
-  // instrument; its one interest is the accordion's first appearance", reworked into a solo accordion). One instrument for every voice,
-  // as the harpsichord's and the piano's: the right hand's clarinet register (one 8' reed) on the upper voices, the left hand's reeds
-  // (the bass an octave down) on the lowest. The registers: accClar (the default), accMaster, accMusette; see INSTRUMENT-PROJECT.md.
-  {
-    id: "accordion",
-    name: "ACCORDION",
-    gain: 0.63, // D1263: -4 dB: -28.2 LUFS on the phone model beside ABBEY ROAD -31.4, VAUDEVILLE -33.6 (I/2, 24 s); so -32
-    phoneGain: 0.63,
-    slots: ["accClar", "accClar", "accClar", "accClar", "accBass"],
-    room: 0,
-    fx: "chamber",
-    by: {
-      1: [["accClar", 0]],
-      2: [["accClar", -0.06], ["accBass", 0.06]],
-      3: [["accClar", -0.1], ["accClar", 0.02], ["accBass", 0.08]],
-      4: [["accClar", -0.12], ["accClar", -0.02], ["accClar", 0.08], ["accBass", 0.04]],
-      5: [["accClar", -0.14], ["accClar", -0.06], ["accClar", 0.02], ["accClar", 0.1], ["accBass", 0.05]],
-    },
-    slim: BAND_SLIM,
-  },
   // D589, FLUTE & HARP (SEA_SEND): the alto flute on top, the harp on the middle voice, the cello on the bass; four and five
   // voices the viola above the harp (a second harp's line in five). Seated as Debussy's trio, the harp in the middle.
   {
@@ -986,6 +939,28 @@ export const TRIALS: Preset[] = [
  * the continuo in the middle. Known before it can join: un-slimmed, Cum Sancto decodes about 148 MB (the budget is 25).
  */
 export const PROTOTYPES: Preset[] = [
+  // D1265 (the owner, 2 Dec: ACCORDION "sounding very badly and poor": "either we put some serious work into getting some real sampled sounds or it's not worth having"): ACCORDION out of every picker, its code kept here, unused, until real sampled accordion recordings exist (BACKLOG).
+  // D1263, ACCORDION: a concert accordion played as a classical accordionist plays Bach (the owner, 1 Dec: VAUDEVILLE "a pointless
+  // instrument; its one interest is the accordion's first appearance", reworked into a solo accordion). One instrument for every voice,
+  // as the harpsichord's and the piano's: the right hand's clarinet register (one 8' reed) on the upper voices, the left hand's reeds
+  // (the bass an octave down) on the lowest. The registers: accClar (the default), accMaster, accMusette; see INSTRUMENT-PROJECT.md.
+  {
+    id: "accordion",
+    name: "ACCORDION",
+    gain: 0.63, // D1263: -4 dB: -28.2 LUFS on the phone model beside ABBEY ROAD -31.4, VAUDEVILLE -33.6 (I/2, 24 s); so -32
+    phoneGain: 0.63,
+    slots: ["accClar", "accClar", "accClar", "accClar", "accBass"],
+    room: 0,
+    fx: "chamber",
+    by: {
+      1: [["accClar", 0]],
+      2: [["accClar", -0.06], ["accBass", 0.06]],
+      3: [["accClar", -0.1], ["accClar", 0.02], ["accBass", 0.08]],
+      4: [["accClar", -0.12], ["accClar", -0.02], ["accClar", 0.08], ["accBass", 0.04]],
+      5: [["accClar", -0.14], ["accClar", -0.06], ["accClar", 0.02], ["accClar", 0.1], ["accBass", 0.05]],
+    },
+    slim: BAND_SLIM,
+  },
   capellaPreset("capella", "CAPELLA", false),
   capellaPreset("capellaChoir", "CAPELLA CHOIR", true),
   capellaPreset("capella440", "CAPELLA 440", false),

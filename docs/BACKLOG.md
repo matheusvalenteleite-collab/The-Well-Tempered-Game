@@ -4,6 +4,11 @@ Things the owner wants kept in view but not implemented now. Newest first. Move 
 DECISIONS.md (or delete it) when it is done or dropped.
 
 
+## PARKED: ACCORDION, until real sampled accordion recordings exist (owner, 2 December 2026; D1263, D1265)
+
+The owner, on the synthesized ACCORDION's listening page (clarinet, master, musette registers): "These ACCORDION options are sounding very badly and poor. Either we put some serious work into getting some real sampled sounds or it's not worth having ACCORDION as an instrument. Notice we're at a stage of game development where only good instruments earn their keep in the game. That's why we're going one by one and revamping them, sometimes retiring others." So: ACCORDION is out of every picker; its code (`accordion` in presets.ts PROTOTYPES, patches `accClar`, `accMaster`, `accMusette`, `accBass`, the free-reed wave) stays, unused. VAUDEVILLE, the sound it was to replace, is retired (D1265).
+**To revive it:** real sampled accordion recordings, free or non-commercial (D1253 allows non-commercial), a multisampled concert accordion with a clarinet (8') register at least, ideally the master and bass reeds. Research so far (2 Dec, search results only, nothing downloaded or read): no free multisampled accordion turned up in the usual places (VCSL has none by its file list; Pianobook's "Accordion Double Reed" is synthesized; a paid SFZ pack exists; OpenGameArt has one CC0 clip). One lead not yet read: a GitHub repository `freepats/button-accordion-HN`, listed with a CC0-1.0 licence (the FreePats project): check its contents, the sample layout and its sound before anything else. If nothing real exists, the answer is that ACCORDION is not worth having. The research of how a classical accordionist plays Bach is in docs/INSTRUMENT-PROJECT.md ("ACCORDION: the research and the plan"): registers by the music, the bellows as a bow; Telari, Thuriot; Kujala's temperament.
+
 ## NEXT (instrument project): TOMITA's trills, then trills on every instrument (owner, 2 December 2026; D1286)
 
 The owner: "watch out how trills are sounding in TOMITA, they were horrible. we keep on finding problems with trills in the game."

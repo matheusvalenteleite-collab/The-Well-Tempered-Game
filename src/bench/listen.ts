@@ -2,7 +2,6 @@
 // the start of PLAY FROM HERE, the scrubber's miniature map. Nothing here touches the audio or the score. docs/design/LISTEN-MODE.md.
 import { barAt, barStart, beatOf, type TouchFugue } from "../touch/fugue.ts";
 import { formOf, type SeamKind } from "../touch/form-points.ts";
-import { tempoOf } from "../touch/tempi.ts";
 import { stepTempi } from "./tempo-steps.ts";
 
 export interface ListenSection {
@@ -89,23 +88,42 @@ export function mapOf(f: TouchFugue, bins = 200): { lines: Uint8Array[]; section
   return { lines, sections: sectionsOf(f).map((s) => s.from / Math.max(1, f.length)) };
 }
 
-/** D1300: LISTEN's speeds: STUDY (half the default, for a novice to hear every note), then the game's three steps. */
-export type ListenSpeed = "study" | "slow" | "default" | "fast";
-export const LISTEN_SPEEDS: readonly ListenSpeed[] = ["study", "slow", "default", "fast"];
-/** The tempo (quarter notes a minute) of a speed for a piece: the game's own steps where it has them (SLOW·DEFAULT·FAST), else 0.75× · 1× · 1.25× its tempo. */
-export function listenBpm(id: string, speed: ListenSpeed): number {
-  const steps = stepTempi(id);
-  const d = steps ? steps.default : tempoOf(id);
-  if (speed === "study") return Math.max(20, Math.round(d / 2));
-  if (steps) return steps[speed];
-  return Math.round(d * (speed === "slow" ? 0.75 : speed === "fast" ? 1.25 : 1));
+/**
+ * D1336 (the owner: the tempo button "says 'default' but player has no idea what it does before he clicks … it would be better to have a tempo
+ * button wherein one can drag the tempo from the middle (default tempo from game) to left and right, going all the way from super slow (study)
+ * to super fast"): LISTEN's tempo is a slider. The centre is the game's tempo for the piece (what PLAY would play), marked; left runs down to
+ * RATE_MIN (STUDY, half), right up to RATE_MAX; the run's tempo is the game's times the rate; applied on release.
+ */
+export const RATE_MIN = 0.5;
+export const RATE_MAX = 1.6;
+const SNAP = 0.025;
+/** The rate at a position 0..1 of the slider (the centre is 1, a little snap there; each half linear). */
+export function rateAt(x: number): number {
+  const u = Math.max(0, Math.min(1, x));
+  if (Math.abs(u - 0.5) < SNAP) return 1;
+  return Math.round((u < 0.5 ? RATE_MIN + (1 - RATE_MIN) * (u / 0.5) : 1 + (RATE_MAX - 1) * ((u - 0.5) / 0.5)) * 100) / 100;
 }
-export const nextSpeed = (s: ListenSpeed): ListenSpeed => LISTEN_SPEEDS[(LISTEN_SPEEDS.indexOf(s) + 1) % LISTEN_SPEEDS.length];
-
-/** A loop of the section a tick is in (null: the piece has no sections). */
-export function loopOf(secs: readonly ListenSection[], tick: number): { from: number; to: number } | null {
-  const s = sectionAt(secs, tick);
-  return s ? { from: s.from, to: s.to } : null;
+/** The position 0..1 of a rate (the inverse of rateAt). */
+export const xOfRate = (r: number): number => {
+  const q = Math.max(RATE_MIN, Math.min(RATE_MAX, r));
+  return q <= 1 ? (0.5 * (q - RATE_MIN)) / (1 - RATE_MIN) : 0.5 + (0.5 * (q - 1)) / (RATE_MAX - 1);
+};
+/** The run's tempo (quarter notes a minute) for a rate over the game's tempo. */
+export const rateBpm = (base: number, rate: number): number => Math.max(20, Math.round(base * rate * 10) / 10);
+/**
+ * Sounds whose band is a PRE-RECORDED one (the coming CAPELLA recorded pilot): they cannot be dragged to any tempo, so LISTEN offers the three
+ * steps SLOW · NORMAL · FAST instead of the slider (the owner, 2 Dec 2026). Add the sound's id here when the pilot lands.
+ */
+// D1318: CAPELLA · RECORDED (the recorded Gloria, recorded-band.ts).
+export const RECORDED_SOUNDS: ReadonlySet<string> = new Set<string>(["capellaRec"]);
+/**
+ * The three steps' rates over `base` (the tempo PLAY would play: the piece's step chosen), so that rateBpm(base, rate) is the step's own
+ * tempo whichever step was chosen (D1318: a recording exists at exactly those three); the piece's own SLOW and FAST where it has them,
+ * else 0.75 and 1.25.
+ */
+export function stepRates(id: string, base: number): { slow: number; normal: number; fast: number } {
+  const s = stepTempi(id);
+  return s ? { slow: s.slow / base, normal: s.default / base, fast: s.fast / base } : { slow: 0.75, normal: 1, fast: 1.25 };
 }
 
 /** "HEAR IT FROM BAR n": where LISTEN begins after the crowd left at bar `failedBar`: two bars before it (never before bar 1). */

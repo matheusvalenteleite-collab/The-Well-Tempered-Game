@@ -190,7 +190,6 @@ export const PIECE_VOICE_DB: Readonly<Record<string, Readonly<Record<string, Rea
     "bwv1080-12i": { 2: 4 }, // tenor 13.0 (4.7), less D1097's 3
     "bwv1080-12r": { 3: 3.5 }, // D1099: bass 7.0 (2.1)
   },
-  vaudeville: { "bwv1079-4": { 1: 3.5 } }, // alto 7.0 (2.0)
   salsa: {
     "bwv988-28": { 1: 3 }, // alto 7.1 (2.7)
     "bwv998-2": { 2: 2.5 }, // D1099: bass 6.3 (2.2)

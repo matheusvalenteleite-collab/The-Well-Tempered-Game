@@ -177,8 +177,8 @@ export function soundBlurb(soundId: string, lang: BlurbLang = "en"): string {
  * phone mix with the sound's own drums, matched to -23 LUFS on the phone model; public/audition/clips.json the measurements).
  */
 export const AUDITION_SOUNDS: readonly string[] = [
-  "harpsichordSampled", "pianoSampled", "chamberOrgan", "accordion",
-  "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "vaudeville", "fluteHarp", "orchestraOrgan",
+  "harpsichordSampled", "pianoSampled", "chamberOrgan",
+  "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "fluteHarp", "orchestraOrgan",
   "chip", "gameboy", "super16", "sid64",
   "analog", "berlinSchool", "tomita",
   "vocalSynth", "soloVoices",
