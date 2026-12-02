@@ -275,13 +275,9 @@ CAPELLA (soloists), CAPELLA CHOIR (three to a part), CAPELLA 440 (comparison) fo
   a whole big chorus has run on the owner's iPhone); D1253 (coordinator) the non-commercial choir datasets usable, credited.
 - Measured memory (budget.ts, phone): about 89 MB Kyrie I, 112 MB Cum Sancto slimmed; the singers' vowels 60-75 MB of it.
 
-**In progress at handoff:** a section choir per part from the Choral Singing Dataset (four singers of a part mixed into one sample:
-a real choir at one singer's memory; `public/samples/voxChoir*`, `tools/playback/choir/`), and measured vibrato curves from VocalSet
-(`src/touch/vox-vibrato-data.ts`, to replace the sine vibrato in sampled-note.ts's pt.vib block for vox patches). Not yet wired.
+**Done since (2 Dec):** real consonants, measured vibrato, CAPELLA CHOIR on real sections (Choral Singing Dataset; `voxChoir*`, SampledInstrument.fallback to the soloist), memory to the ceiling (16 kHz, 2.3 s), page 3 https://claude.ai/artifact/RLRyDeXYL9dDChK5BnBq1H (with the orchestra session's D1277; ARTIC adds `short`).
 
-**Next, in order:** wire the vibrato curves and the section choir (CAPELLA CHOIR's patches on the voxChoir sets, no twins);
-page 3 with the orchestra session's rebuilt orchestra; slim to the ceiling (the singers: shorter notes, stride where the ear
-allows); the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
+**Next, in order:** the owner's verdict on page 3; the iPhone trial (D1274); the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
 (push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
 default by piece (choir in the big choruses, soloists in arias); then the other movements and cantatas.
 
