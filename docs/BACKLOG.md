@@ -3,10 +3,10 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## POP CHOIR's playable prototype: shown, C chosen, the release to pick (D1343-D1344, 2 Dec 2026; the singing session's block D1340-D1349, next free D1345)
+## POP CHOIR's playable prototype: designed: C, silent misses, the smooth release (D1343-D1345, 2 Dec 2026; next free D1346, but CLAUDE.md now gives D1340-D1349 to the instrument queue session: check before taking one)
 
 **Now:** https://claude.ai/artifact/R6jbpjYDuwdbZY2ooH6Dhm (source `tools/research/singers/pop-choir-thumbs/`): the owner chose C (D1344);
-missed notes stay silent; the early lift to be smoother: Quick, Smooth (recommended) or Finish the syllable on the same page, waiting for his pick. After the owner's pick: the build (Fugue I/1 first, the band on D1312's road, final audio rendered in OpenUtau or with the
+missed notes stay silent; the early lift a smooth curved fade of about 0.25 s (D1345). Next: the build plan, shown before building. After the owner's pick: the build (Fugue I/1 first, the band on D1312's road, final audio rendered in OpenUtau or with the
 singers' permission, D1341). The original handoff follows.
 
 ### The handoff (3 Dec 2026)
