@@ -26,6 +26,7 @@ WET_DB = {"computer": 13.0, "phone": 15.0}
 TARGET_LUFS = -16.5
 STEPS = ["slow", "default", "fast"]
 VOX = "satb"
+DIV_FROM = 26  # the divisi renders start at bar 26 (secAt: 16 sixteenths a 4/4 bar)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 IR = os.path.join(ROOT, "public/recorded/ir/pop-plate.wav")
 
@@ -109,6 +110,15 @@ def main(rdir, clockp, outd, steps):
         for v in VOX:
             x = load(os.path.join(rdir, f"{v}-{step}.wav"))[int(round((LEAD_IN - PRE_S) * SR)):]
             x = np.pad(x, (0, max(0, n - len(x))))[:n]
+            # A chord within the line (the alto's last: G5 with E5): its other note sung by the same singer as a divisi
+            # (<v>d-<step>.wav, bars DIV_FROM on), at the line's own level: a singer sings one note, the chord keeps its third.
+            dp = os.path.join(rdir, f"{v}d-{step}.wav")
+            if os.path.exists(dp):
+                xd = load(dp)
+                at = int(round((clock[step]["secAt"][(DIV_FROM - 1) * 16] - LEAD_IN + PRE_S) * SR))
+                xd = xd[max(0, -at):][: n - max(0, at)]
+                xd *= voiced_rms(x) / voiced_rms(xd)
+                x[max(0, at):max(0, at) + len(xd)] += xd
             # the end's ring faded (the last chord's tail kept, nothing after it)
             fade = int(0.8 * SR)
             x[-fade:] *= np.linspace(1, 0, fade)
