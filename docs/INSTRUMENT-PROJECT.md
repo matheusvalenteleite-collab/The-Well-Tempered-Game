@@ -290,7 +290,7 @@ iPhone without a crash or reload. **This session paused here (2 Dec, its context
 
 **D1310 (3 Dec, the owner: "Add Capella as an instrument already"):** no more switch: MORE BACH › MASS IN B MINOR › any movement › SOUND › CAPELLA or CAPELLA CHOIR, for every player (src/bench/capella-sounds.ts). The Mass's default sound unchanged. **D1311 (the coordinator):** D1310 shipped a bug: sound.ts `playerSound` keeps only PRESETS ids and turned CAPELLA into CLASSIC CHIP; `offered` now admits the two (test d1311). Lesson: when a sound leaves PROTOTYPES for players, check it survives playerSound/soundFor, not only the picker. This session's next number: D1312.
 
-**D1320-D1322 (2 Dec, research): singers rendered in advance.** A free neural voice (DiffSinger, "Chiaki", Ecclesiastical Latin) sang Kyrie I's Soprano I from the game's own score on this container's CPU; routes ranked in docs/research/SINGERS-ROUTES.md; page https://claude.ai/artifact/1txLWTQ4M5qrP2mCaBbei9 (today's CAPELLA soprano against it). The owner: "a thousand times more" like a person, but pop; page 2 (D1323) https://claude.ai/artifact/UV6B6bXWzhjqtv6kb7RLrU casts a free AI choir (UFR pack); voice conversion blocked twice (D1322, D1324).
+**D1320-D1322 (2 Dec, research): singers rendered in advance.** A free neural voice (DiffSinger, "Chiaki", Ecclesiastical Latin) sang Kyrie I's Soprano I from the game's own score on this container's CPU; routes ranked in docs/research/SINGERS-ROUTES.md; page https://claude.ai/artifact/1txLWTQ4M5qrP2mCaBbei9 (today's CAPELLA soprano against it). The owner: "a thousand times more" like a person, but pop; page 2 (D1323) https://claude.ai/artifact/UV6B6bXWzhjqtv6kb7RLrU casts a free AI choir (UFR pack); voice conversion blocked twice (D1322, D1324). Round 3 (in D1323): POP CHOIR, SWINGLE and a Baroque setting of the AI choir, and every free singer found: https://claude.ai/artifact/Qm31exBAAaegCKxQTxQ5HX (docs/research/SINGERS-ROUTES.md); POP CHOIR in the game waits for the owner's go-ahead.
 
 **Next, in order:** the owner's verdict on page 3 and on the iPhone trial; the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
 (push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
@@ -443,17 +443,19 @@ tone): https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz. **The owner chose C; s
 `src/touch/synth-lab.ts` (off). When the owner picks: set the default, render once more to confirm, then the player's own shaken trill as
 one tone (if C wins) and every other instrument's trills (item 1's second half). Free number: D1289.
 
-**Handoff.** Used: D1280-D1286; free: D1287-D1289. Built on dev (D1286, the owner's picks): TRAVERSO's breath C, BOSSA NOVA's prelude
+**Order changed by the owner (2 Dec, later): "quartet should jump the queue": item 2, GUITAR QUARTET (docs/BACKLOG.md, HIGH PRIORITY), comes before item 1's remaining steps.** **Handoff.** Used: D1280-D1286; free: D1287-D1289. Built on dev (D1286, the owner's picks): TRAVERSO's breath C, BOSSA NOVA's prelude
 drums B. **Next, in this order:**
 1. **TOMITA's trills (the owner, 2 Dec: "horrible … we keep on finding problems with trills in the game")**: render TOMITA's trills
    (its default pieces; the unfinished fugue, fugue 11) and find what goes wrong (speed, the scoop/slide and echo on each repeated
    note, the synth's envelope restarting, the click fix); then the tracker's "trills and ornaments on every instrument" (D1164's organ
    trills the model). A listening page before any change.
-2. **GUITAR QUARTET** (D1283-D1285): the owner chose round 5's clip 3 (https://claude.ai/artifact/KFtfbyAUPKkatQhLGMTCUW: Vaquero's
+2. **GUITAR QUARTET** (D1283-D1285; **round 6: the owner picked clip C, D1289; the build is now a HIGH PRIORITY item in docs/BACKLOG.md**): the owner chose round 5's clip 3 (https://claude.ai/artifact/KFtfbyAUPKkatQhLGMTCUW: Vaquero's
    guitar with the hands). The sketch exists only in the render's PRE: patches copied from `c27` with `sample: "cvGuitar"` (+1.5 dB
    shelf over 3 kHz) for the upper two players and `"cvGuitarLow"` (−2 dB over 2.5 kHz) for the lower two, `SAMPLED[k].pedal`
    `{ short: 0.2, shortTau: 0.04, tau: 0.28 }`, room `salon` 0.35, seats −0.3/−0.1/+0.1/+0.3, slim `{ rate: 32000, pluckedS: 6,
-   stride: 1, oneLayer: true }`, no drums. To do: vibrato on long notes, the spread of plucked chords, then the real preset (presets.ts,
+   stride: 1, oneLayer: true }`, no drums (kept as tools/playback/vaquero/quartet-pre.js, D1289). **Round 6 (D1289):** vibrato on long notes
+   built (classical-vib.ts, only the quartet's guitar sets carry it) and the spread as `humanize` on the four patches; page
+   https://claude.ai/artifact/FNTKD9jVZn1uF895ZAZcUJ (A/B/C/D, C proposed), waiting for the owner's pick. Then the real preset (presets.ts,
    piece-sound/the picker, credits: Carlos Vaquero, CC BY-NC 4.0; the 2-, 3- and 5-voice line-ups; the guitars' `extend` as the
    D633 test requires), a listening page before it ships.
 Render tips: a dev server on its own port; `PRE=<js>`, `DRUMS=none`, `BY_SOUND=1` in tools/touch/listening-session/render.cjs; restart the

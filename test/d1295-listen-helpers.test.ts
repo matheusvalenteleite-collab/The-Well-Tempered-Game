@@ -174,3 +174,15 @@ test("D1302-D1304: LISTEN has no LOOP; the selection's actions stand in a reserv
   assert.match(tool, /querySelectorAll\('\.sel-tab'\)/, "every collection");
   assert.match(read("CLAUDE.md"), /selection-overlap\.cjs/);
 });
+
+import { liteLevel, measuredLevel } from "../src/bench/lite.ts";
+test("D1337: a stub piece (the browser build's notes-not-yet-loaded WTC prelude) gets a level without reading its voices: no blank desktop page", () => {
+  const stub = { id: "wtc1p03", kind: "prelude" } as { voices?: unknown };
+  assert.equal(measuredLevel(stub, "wtc1p03"), null, "no notes: no measured stars, no throw");
+  const loaded = ALL.find((p) => p.id === "wtc1p03")!;
+  assert.ok(measuredLevel(loaded, "wtc1p03"), "with its notes: its own stars");
+  for (const p of ALL.filter((x) => x.kind === "prelude")) assert.ok(liteLevel(p.id).label);
+  const grid = read("src/bench/LiteGrid.tsx");
+  assert.match(grid, /pieceReady\(id\)\)\n\s+\.map/, "a card is drawn once its notes are in");
+  assert.match(grid, /ids\.map\(loadPiece\)/, "the computer's grid brings the tab's notes in");
+});

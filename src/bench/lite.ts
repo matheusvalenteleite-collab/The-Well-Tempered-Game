@@ -298,28 +298,31 @@ export const liteAll = (fuguesOnly = false): string[] =>
 /** D264: a piece's difficulty as its card shows it (its fugue's tier): EASY green, NORMAL yellow, HARD red (the BOSS among the hard). */
 export const LITE_LEVELS = { EASY: { label: "EASY", ink: "#5fdc6a" }, NORMAL: { label: "NORMAL", ink: "#e8c94a" }, HARD: { label: "HARD", ink: "#ec5a4a" } } as const;
 const extraLevels = new Map<string, { label: string; ink: string }>();
-export function liteLevel(id: string): { label: string; ink: string } {
-  // D340: the MORE BACH and CHORALES tabs' pieces by their own stars (difficulty.ts, measured as the WTC's: ★–★★ EASY, ★★★ NORMAL, more HARD).
-  if (liteExtra(id)) {
-    const hit = extraLevels.get(id);
-    if (hit) return hit;
-    const s = difficultyOf(fugueById(id)).stars;
-    const lv = s <= 2 ? LITE_LEVELS.EASY : s === 3 ? LITE_LEVELS.NORMAL : LITE_LEVELS.HARD;
-    extraLevels.set(id, lv);
-    return lv;
-  }
-  // D980: a WTC prelude by its own stars (difficulty.ts, PRELUDE_STAR_CUTS; I/5 and I/21 at the slow tempo they are
-  // played at), no longer its fugue's tier.
-  if (/^wtc[12]p\d\d$/.test(id)) {
-    const hit = extraLevels.get(id);
-    if (hit) return hit;
-    const s = difficultyOf(fugueById(id)).stars;
-    const lv = s <= 2 ? LITE_LEVELS.EASY : s === 3 ? LITE_LEVELS.NORMAL : LITE_LEVELS.HARD;
-    extraLevels.set(id, lv);
-    return lv;
-  }
+/**
+ * D1337: the stars of a piece whose notes are in, by difficulty.ts; null where they are not (in the browser build the WTC's pieces begin as light
+ * stubs without `voices`, D1054; the computer's grid lists the preludes before their notes arrive: `difficultyOf` read `.length` of undefined and the page
+ * went blank). The caller then shows the paired fugue's tier, not remembered, until the notes are in.
+ */
+export function measuredLevel(f: { voices?: unknown }, id: string): { label: string; ink: string } | null {
+  if (!Array.isArray(f.voices)) return null;
+  const hit = extraLevels.get(id);
+  if (hit) return hit;
+  const s = difficultyOf(f as TouchFugue).stars;
+  const lv = s <= 2 ? LITE_LEVELS.EASY : s === 3 ? LITE_LEVELS.NORMAL : LITE_LEVELS.HARD;
+  extraLevels.set(id, lv);
+  return lv;
+}
+const tierLevel = (id: string) => {
   const t = tierOf(id);
   return t === "EASY" ? LITE_LEVELS.EASY : t === "INTERMEDIATE" ? LITE_LEVELS.NORMAL : LITE_LEVELS.HARD;
+};
+export function liteLevel(id: string): { label: string; ink: string } {
+  // D340: the MORE BACH and CHORALES tabs' pieces by their own stars (difficulty.ts, measured as the WTC's: ★–★★ EASY, ★★★ NORMAL, more HARD).
+  if (liteExtra(id)) return measuredLevel(fugueById(id), id) ?? LITE_LEVELS.NORMAL;
+  // D980: a WTC prelude by its own stars (difficulty.ts, PRELUDE_STAR_CUTS; I/5 and I/21 at the slow tempo they are
+  // played at), no longer its fugue's tier. D1337: its fugue's tier until its notes are in.
+  if (/^wtc[12]p\d\d$/.test(id)) return measuredLevel(fugueById(id), id) ?? tierLevel(id.replace(/p(\d\d)$/, "f$1"));
+  return tierLevel(id);
 }
 
 /** A tier's cards, in Bach's order, each pair's prelude then its fugue. */
