@@ -13,6 +13,9 @@ const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '', NO_READING = !
 const TEMPO = +(process.env.TEMPO || 1), BY_SOUND = !!process.env.BY_SOUND;
 // D1318: STEP=slow|default|fast renders at the game's tempo step (the recorded band's three files), else TEMPO's share.
 const STEP = process.env.STEP || '';
+// D1313: PREROLL=<s> keeps that much before tick 0 (the sung consonants and breaths come before the beat; the recorded band's PRE_S is 0.5);
+// the JSON's `preroll` says how much (sample 0 = tick 0 - preroll).
+const PREROLL = +(process.env.PREROLL || 0);
 // D1280: PRE=<js> runs in the page before the render (an async body; a trial's patch change for this render only, the game untouched).
 const PRE = process.env.PRE || '';
 // D1308: PLAYER=<voice> plays that voice as the player (the demonstration's thumbs through the player's own path: CAPELLA's sung line);
@@ -51,7 +54,7 @@ const INJECT = process.env.READING ? (() => {
     await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, process_sets, UNSET, PLAYER, BEND]) => {
+    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, process_sets, UNSET, PLAYER, BEND, PREROLL_]) => {
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras(); await fm.loadPiece(id);
@@ -139,14 +142,14 @@ const INJECT = process.env.READING ? (() => {
       ac.suspend(dt).then(tick);
       const buf = await ac.startRendering();
       const L = buf.getChannelData(0), R = buf.getChannelData(1);
-      const i0 = Math.round(first * SR), n = Math.min(L.length - i0, Math.round((z - first + 2.5) * SR));
+      const pre = Math.min(PREROLL_, first), i0 = Math.round((first - pre) * SR), n = Math.min(L.length - i0, Math.round((z - first + pre + 2.5) * SR));
       const st = new Float32Array(n * 2);
       for (let i = 0; i < n; i++) { st[2 * i] = L[i0 + i] ?? 0; st[2 * i + 1] = R[i0 + i] ?? 0; }
       const u8 = new Uint8Array(st.buffer); let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
-      return { ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), ...(window.__recInfo ? { rec: window.__recInfo } : {}), sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
-    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND]).catch((e) => ({ error: String(e) }));
+      return { ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), ...(window.__recInfo ? { rec: window.__recInfo } : {}), preroll: pre, sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND, PREROLL]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${key}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
     fs.writeFileSync(`${outDir}/${key}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));
