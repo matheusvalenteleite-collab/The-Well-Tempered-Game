@@ -672,7 +672,7 @@ export const PATCHES = {
   // through a little tape, centre-left (lane hofner). It was fuzzed first (PSYCH's pedal): the owner, "it sounds horrible, not even musical, the fuzz dominated the whole
   // thing … beware of a way too distorted instrument in a polyphonic game": no fuzz now. a3Keys (the rock piano, D1262) stays, unused.
   // D1340: the third guitar is a twelve-string (the owner, 2 Dec: not the Hofner Club; the id a3Hofner stays, the seat tables name it): the Gretsch recording strung as a Rickenbacker 360/12 is: under B3 each course's octave string, from B3 the unison twin a few cents off and 4 ms late; a compressed, bright lane.
-  a3Hofner: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.3 }], filter: { freq: 4, q: 1, env: 2, envDecay: 0.12 }, amp: { a: 0.003, d: 1.2, s: 0, r: 0.1 }, send: ABBEY2_SEND, level: 0.34, sample: "rockGuitar", one: { courses: TWELVE_COURSES }, lane: "twelve" }),
+  a3Hofner: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.3 }], filter: { freq: 4, q: 1, env: 2, envDecay: 0.12 }, amp: { a: 0.003, d: 1.2, s: 0, r: 0.1 }, send: ABBEY2_SEND, level: 0.27, sample: "rockGuitar", one: { courses: TWELVE_COURSES }, lane: "twelve" }),
   // D1267: Billy Preston's Rhodes (the real jRhodes3d recording; offered on the BEATLES listening page, in no sound yet): the rock voice's seat on five voices if he picks it.
   a3Rhodes: P({ osc: [{ wave: "fmPiano" }, { wave: "sine", detune: 3, gain: 0.35 }], filter: { freq: 5, q: 0.6, env: 2.6, envDecay: 0.25 }, amp: { a: 0.002, d: 1.3, s: 0, r: 0.12 }, send: ABBEY2_SEND, level: 0.5, sample: "rhodesKeys", one: PIANO_ONE, lane: "keys" }),
   // D1340: Paul's Hofner 500/1 violin bass: the fingered neck-pickup Washburn (hofnerBass/), round and short, no held-note sustain.
