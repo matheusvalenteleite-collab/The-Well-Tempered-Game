@@ -38,7 +38,9 @@ def made_up(style):
         nxt = notes[i + 1] if i + 1 < len(notes) else None
         fresh = prev is None or n[0] - (prev[0] + prev[1]) >= tpq // 4
         quick = n[1] <= tpq // 2
-        if style == 'plain':
+        if len(n) > 4 and n[4] == 'm':
+            on = []  # D1347: a realised ornament's later notes, one vowel (a melisma: no new syllable)
+        elif style == 'plain':
             on = []
         elif style == 'pop':
             on = ['d'] if fresh or not quick or abs(n[2] - prev[2]) > 2 else ['l']
