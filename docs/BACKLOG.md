@@ -3,6 +3,19 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## AI SINGERS: POP CHOIR approved; then SWINGLE SISTERS, POP BAND; CAPELLA's Baroque cast (owner, 3 December 2026; D1320-D1323)
+
+Free AI singers (DiffSinger voicebanks) rendered from the score "have drastically improved the quality of our vocal instruments".
+Research and every page: docs/research/SINGERS-ROUTES.md (round 4). **Approved (3 Dec, on https://claude.ai/artifact/Qj7rPTqG77xEtR7n8qW3Az):**
+the POP CHOIR cast (Saiun soprano, Mimosa alto, Luther tenor, Tiger Royal bass; "I like both A and B"); for CAPELLA's Baroque
+direction, Baroque cast 2 for now (Saiun Mellow and Yura Opera sopranos, Chiaki alto, Aceloid tenor, Tiger Royal bass, setting E):
+"a bit poppier than it should be, but not a problem for now … quite human and pleasing"; other combinations may be tried later.
+**Next:** build POP CHOIR (a solo-voices band with a pop character, beside SOLO VOICES) on the recorded-band road of D1312 (band lines
+at SLOW, NORMAL, FAST; the player's line live), Fugue I/1 first; plan and prototype shown before the build. Needs new decision
+numbers. Then SWINGLE SISTERS and POP BAND. Voice notes: Chiaki is an alto; Denji dropped; Koe Kugo and Triton Deluge low priority.
+**Low priority:** a JAPALOID instrument with TORIKO. Voice conversion to CAPELLA's own recorded singers is blocked in this
+environment (D1322, D1324) until the owner allows it.
+
 ## HIGH PRIORITY, NEXT for the instrument work (jumps the queue, owner 2 Dec): build GUITAR QUARTET as a real sound in the picker (owner, 2 December 2026; D1283-D1289)
 
 The owner picked clip [C] on round 6's page (https://claude.ai/artifact/FNTKD9jVZn1uF895ZAZcUJ). Read docs/INSTRUMENT-PROJECT.md

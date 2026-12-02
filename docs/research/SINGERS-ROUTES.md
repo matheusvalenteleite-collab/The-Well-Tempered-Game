@@ -183,3 +183,8 @@ high quality, too many to choose from: "you'll have to make a pre-selection your
   allow songs but no sample sets made from their output (only a pre-rendered band, never a live sampled player's voice).
 - **Page 4:** https://claude.ai/artifact/Qj7rPTqG77xEtR7n8qW3Az: the pop cast on Fugue I/1 bars 1-7; two Baroque casts on Kyrie I
   bars 1-4 (C: Kei alto, A.I.CHI bass; D: Chiaki alto, Tiger Royal bass), with page 3's D and E for comparison.
+
+**The owner's approval (3 Dec, on page 4):** "I approve POP CHOIR cast. I like both A and B." For the Baroque cast: "I approve for now
+Baroque Cast 2, it sounded a bit poppier than it should be, but not a problem for now, because it also sounded quite human and
+pleasing … In the future, we might try out different combinations of singers." So: POP CHOIR = Saiun, Mimosa, Luther, Tiger Royal;
+CAPELLA's Baroque cast (for now) = Saiun Mellow, Yura Opera, Chiaki (alto), Aceloid, Tiger Royal, setting E.
