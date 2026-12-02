@@ -278,7 +278,7 @@ CAPELLA (soloists), CAPELLA CHOIR (three to a part), CAPELLA 440 (comparison) fo
 **Done since (2 Dec):** real consonants, measured vibrato, CAPELLA CHOIR on real sections (Choral Singing Dataset; `voxChoir*`, SampledInstrument.fallback to the soloist), memory to the ceiling (16 kHz, 2.3 s), page 3 https://claude.ai/artifact/RLRyDeXYL9dDChK5BnBq1H (with the orchestra session's D1277; ARTIC adds `short`).
 
 **The iPhone trial (D1274), on dev from 2 Dec:** the developer view's SETTINGS › CAPELLA (TRIAL), OFF by default, unlocked devices
-only (`src/bench/capella-trial.ts`; SoundFold's `extra`): ON, MORE BACH › MASS IN B MINOR › KYRIE I and CUM SANCTO offer
+only (`src/bench/capella-trial.ts`, replaced by capella-sounds.ts in D1310; SoundFold's `extra`): ON, MORE BACH › MASS IN B MINOR › KYRIE I and CUM SANCTO offer
 CAPELLA (TRIAL) and CAPELLA CHOIR (TRIAL) in ⚙ SOUND. CAPELLA ships to players only after a whole big chorus has run on the owner's
 iPhone without a crash or reload. **This session paused here (2 Dec, its context long).**
 
@@ -287,6 +287,8 @@ iPhone without a crash or reload. **This session paused here (2 Dec, its context
 **D1309 (same night, the coordinator's job):** the printed marks for every remaining movement: `mass-print-all.py` (the same kuwitt-and-CCARH agreement as mass-print.py, generalised; reproduces 01 and 12 exactly; CCARH fetched for the run from bitbucket.org/musedata/bach `bg/vocal/0232/stage2`, sparse clone, not kept) wrote docs/wtc/readings/mass/<id>-print/-words.json for all 25 others; `capella-readings.cjs` packs them into data/touch/capella-readings.json, which the game fetches only for CAPELLA's sounds and plays only on them, with the band's articulation by the music (subject, metre, words, short 0.3) for the 27 movements on those sounds. Weak spots: the Gloria (kuwitt has 4 of the print's 424 slurs: the words rule alone there) and the Pleni (11 of 75); Et in terra pax 357 of ~460 (some lines matched to a doubling part's CCARH file, so fewer agreements, never a wrong mark).
 
 **Handoff (paused 3 Dec, waiting for the owner's verdict on page 4).** Live in the trial (3.71): D1305-D1308; D1309 on dev, not yet deployed. The page's questions: the amount of "forward"; each new movement; soloists or choir in the choruses; the player's sung line and the bend. Then: a default soloists/choir per movement for players; D1274's last condition (a whole big chorus on the owner's iPhone without a crash or reload); the cantatas and Passions (the orchestra session's list). Tools: render.cjs PLAYER=<voice> BEND=1 (the player's line), MUTE with explicit indices for pieces without `families` (MUTE=instruments mutes everything there); measure balances only where the singers sing (the scratchpad's pair.py method: K-weighted blocks gated by the singers' own). D1310-D1314 free.
+
+**D1310 (3 Dec, the owner: "Add Capella as an instrument already"):** no more switch: MORE BACH › MASS IN B MINOR › any movement › SOUND › CAPELLA or CAPELLA CHOIR, for every player (src/bench/capella-sounds.ts). The Mass's default sound unchanged.
 
 **Next, in order:** the owner's verdict on page 3 and on the iPhone trial; the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
 (push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a

@@ -9,7 +9,7 @@ import { creditFor } from "../touch/sound.ts";
 import { POP_SOUNDS } from "./PlayPop.tsx";
 import { SoundSelect } from "./SoundSelect.tsx";
 
-/** D1273: `extra`, sounds offered on this piece besides the usual (CAPELLA's trial, capella-trial.ts). */
+/** D1273: `extra`, sounds offered on this piece besides the usual (D1310: CAPELLA's two on the Mass, capella-sounds.ts). */
 export function SoundFold({ value, set, own, extra = [] }: { value: string; set: (id: string) => void; own?: string; extra?: readonly (readonly [string, string])[] }) {
   return (
     <div className="tb-sound-fold">

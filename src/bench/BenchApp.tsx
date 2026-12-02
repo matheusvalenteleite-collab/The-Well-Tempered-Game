@@ -40,7 +40,7 @@ import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
 import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSlurs, saveSynth, saveTilt, slursStored, synthMode, tiltStored } from "./new-mech.ts";
 import { handsOf } from "../touch/synth-hands.ts";
 import { repeatSectionsOf, repeatStored, saveRepeat } from "./repeat.ts";
-import { capellaTrialSounds, capellaTrialStored, saveCapellaTrial } from "./capella-trial.ts";
+import { pieceExtraSounds, soundsFor } from "./capella-sounds.ts";
 import { beatlesStored, saveBeatles } from "./beatles.ts";
 import { saveTempoMap, tempoMapSpecOf, tempoMapStored } from "./tempo-map-flag.ts";
 import { RepeatKey } from "./RepeatKey.tsx";
@@ -122,7 +122,7 @@ import { INTRO_LOAD_WAIT_MS, INTRO_PRESET, introPitches, playIntro, type IntroPl
 import { setUnlocked, unlocked } from "./unlock.ts";
 import { VersionTap } from "./Secret.tsx";
 import { UPRIGHT_QUERY } from "./Sideways.tsx";
-import { PlayPop, POP_SOUNDS, popTitle } from "./PlayPop.tsx";
+import { PlayPop, popTitle } from "./PlayPop.tsx";
 import { hymnLink } from "./hymn-links.ts";
 import { forgetStep, isWtcFugue, nextStep, openingStep, readSteps, saveStep, stepBeat, stepTempi, stepWord, tempoOpen, type TempoStep } from "./tempo-steps.ts";
 import { ToolsButton, ToolsPanel } from "./ToolsPanel.tsx";
@@ -2274,17 +2274,6 @@ export function BenchApp() {
                   window.location.reload();
                 }}
               />
-              {/* D1273, D1274: CAPELLA's trial (the developer view only, OFF by default): Kyrie I and Cum Sancto offer CAPELLA and CAPELLA CHOIR; the page reloads. */}
-              <Choice
-                id="capella-trial"
-                label="CAPELLA (TRIAL)"
-                options={[["off", "OFF"], ["on", "ON · KYRIE I, CUM SANCTO"]]}
-                value={capellaTrialStored() ? "on" : "off"}
-                set={(v: "on" | "off") => {
-                  saveCapellaTrial(v === "on");
-                  window.location.reload();
-                }}
-              />
               {/* D1071: the tilt retired for now (PSYCH's lean and steer, MECH.tilt); kept here for research, OFF by default; the page reloads. */}
               <Choice
                 id="tilt-research"
@@ -2362,7 +2351,7 @@ export function BenchApp() {
           {prelude && <p className="tg-panel-note tb-note">PRELUDE · PLAYED ON HIGHWAY</p>}
           <ModeHow id={proto.id} scale={scaleOn} />
           <From f={f} pick={pick} setPick={setPick} from={from} />
-          <SoundFold key={kimiko ? "her" : "all"} value={soundNow} set={setSound} own={kimiko ? undefined : PIECE_SOUND[f.id]} extra={kimiko ? [] : capellaTrialSounds(f.id)} />
+          <SoundFold key={kimiko ? "her" : "all"} value={soundNow} set={setSound} own={kimiko ? undefined : PIECE_SOUND[f.id]} extra={kimiko ? [] : pieceExtraSounds(f.id)} />
           {kimiko && <p className="tg-panel-note tb-note">WITH KIMIKO: this sets your voice only; equal temperament at her A.</p>}
           <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow, f.id)} />
           <HeadphonesFold hp={hp} lag={lag} setLag={setLag} chip={ensureChip} />
@@ -2434,7 +2423,7 @@ export function BenchApp() {
           // D463 (design studio): TEMPO and SOUND on the selection's right column.
           // D980: a prelude offered at the slow tempo only (I/5, I/21) shows it, fixed; other preludes no TEMPO (D861).
           tempo={stepTempi(f.id) ? { word: stepWord(step), beat: stepBeat(f.id, (tempi ?? stepTempi(f.id)!)[step]), locked: !tempi, cycle: () => tempi && setTempoSteps(saveStep(f.id, nextStep(step))) } : slowOnly(f.id) && PRELUDE_TEMPO[f.id] ? { word: stepWord("slow"), beat: `${PRELUDE_TEMPO[f.id].unit} ${PRELUDE_TEMPO[f.id].unitBpm.slow}`, locked: false, fixed: true, cycle: () => {} } : undefined}
-          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "").replace(/ · .*$/, "")), sounds: POP_SOUNDS, own: PIECE_SOUND[f.id], ownName: PIECE_SOUND[f.id] ? presetById(PIECE_SOUND[f.id]).name : undefined, set: setSound } : undefined}
+          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "").replace(/ · .*$/, "")), sounds: soundsFor(f.id), own: PIECE_SOUND[f.id], ownName: PIECE_SOUND[f.id] ? presetById(PIECE_SOUND[f.id]).name : undefined, set: setSound } : undefined}
           note={
             lag !== null && lag > 0.02 ? (
               <p className="tg-note tb-lag-note sel-lag" id="sel-lag-note">
