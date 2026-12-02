@@ -4,7 +4,7 @@
 
 Environment: BANKS = the UFR pack's singers' folder (…/UFR-V1.0/UFR-V1.0; downloads, never committed: docs/BACKLOG.md says where),
 WORK = a folder for the score and the renders (default: ./popchoir-work, kept out of the repository), OUT = where the files go
-(default public/recorded/<id>). Steps: score.cjs (the game's clock at each step, ornaments realised, chords split into divisi, the
+(default public/recorded/popchoir/<id>). Steps: score.cjs (the game's clock at each step, ornaments realised, chords split into divisi, the
 edition's words); ds_any.py per line and step from the piece's first bar (a divisi from its own first bar; the edition's words where the
 line has them, else made-up pop syllables; A = 440 equal); build.py (the singers' tracks, format E); check.py (every line's notes at
 their written pitches). A render already made is kept (delete it to sing it again). Exit 1 if the check fails: the piece is left out.
@@ -47,7 +47,7 @@ def main(pid, steps):
         sys.exit("BANKS: the UFR pack's singers' folder")
     work = os.path.join(os.environ.get("WORK", os.path.join(os.getcwd(), "popchoir-work")), pid)
     sdir, rdir = os.path.join(work, "score"), os.path.join(work, "render")
-    out = os.environ.get("OUT", os.path.join(ROOT, "public/recorded", pid))
+    out = os.environ.get("OUT", os.path.join(ROOT, "public/recorded/popchoir", pid))
     os.makedirs(rdir, exist_ok=True)
     t = time.time()
     if not all(os.path.exists(os.path.join(sdir, f"{pid}-{s}.json")) for s in steps):

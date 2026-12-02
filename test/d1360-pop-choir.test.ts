@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { playerSound, presetById } from "../src/touch/sound.ts";
 import { soundFor } from "../src/touch/piece-sound.ts";
-import { POP_PANS, POP_ROOM, RECORDED_BANDS, encoderLead, preparedUrl, recordedSeconds, recordedUrl, stemUrls } from "../src/bench/game/recorded-band.ts";
+import { POP_BANDS, POP_PANS, POP_ROOM, bandFor, encoderLead, preparedUrl, recordedSeconds, recordedUrl, stemUrls } from "../src/bench/game/recorded-band.ts";
 import { POP_CHOIR_INDEX } from "../src/bench/game/pop-choir-pieces.ts";
 import { CONS_S, FRESH_BACK_S, JOIN_LATE_S, RELEASE_S, TAIL_S, recEndOf, releaseOf, sliceOf } from "../src/bench/game/prepared-line.ts";
 import { stepTempi } from "../src/bench/tempo-steps.ts";
@@ -35,9 +35,11 @@ test("D1360, D1364: POP CHOIR offered on each piece it sings, kept once chosen, 
 
 test("D1364: every POP CHOIR piece: each line's own track at each step (the game mixes the band), its lengths as written", () => {
   for (const id of POP_CHOIR_PIECES) {
-    const r = RECORDED_BANDS[id];
+    const r = POP_BANDS[id];
     assert.equal(r.sound, "popChoir");
-    const index = JSON.parse(readFileSync(`public/recorded/${id}/index.json`, "utf8"));
+    assert.equal(bandFor(id, "popChoir"), r);
+    assert.equal(r.dir, `popchoir/${id}`, "its own folder, beside another recorded sound's (D1376's DDSP STRINGS on Fugue I/2)");
+    const index = JSON.parse(readFileSync(`public/recorded/${r.dir}/index.json`, "utf8"));
     const lines = r.prepared!.pans.length;
     assert.deepEqual(r.voices, Array.from({ length: lines }, (_, k) => k), `${id}: every line playable`);
     assert.equal(lines, POP_PANS[lines].length);
@@ -47,16 +49,16 @@ test("D1364: every POP CHOIR piece: each line's own track at each step (the game
       assert.ok(Math.abs(recordedSeconds(id, bpm) - index[step].len) < 1e-3, `${id} ${step}'s length as written`);
       for (const who of [null, ...r.voices.map((v) => [v])]) {
         const u: string = recordedUrl(id, "popChoir", bpm, who, true)!;
-        assert.equal(u, `recorded/${id}/${step}-${who ? `v${who[0]}` : "all"}.stems`);
+        assert.equal(u, `recorded/${r.dir}/${step}-${who ? `v${who[0]}` : "all"}.stems`);
         const st = stemUrls(u)!;
         assert.equal(st.skip, who ? who[0] : null);
         assert.equal(st.urls.length, lines);
         for (const f of st.urls) assert.ok(existsSync(`public/${f}`), f);
       }
-      for (const v of r.voices) assert.equal(preparedUrl(id, "popChoir", bpm, [v]), `recorded/${id}/${step}-solo-v${v}.ogg`);
+      for (const v of r.voices) assert.equal(preparedUrl(id, "popChoir", bpm, [v]), `recorded/${r.dir}/${step}-solo-v${v}.ogg`);
     }
     // D1363: format E: no ready-made mixes kept.
-    assert.deepEqual(readdirSync(`public/recorded/${id}`).filter((f) => !/^(slow|default|fast)-solo-v\d\.ogg$|^index\.json$/.test(f)), [], `${id}: only the singers' tracks`);
+    assert.deepEqual(readdirSync(`public/recorded/${r.dir}`).filter((f) => !/^(slow|default|fast)-solo-v\d\.ogg$|^index\.json$/.test(f)), [], `${id}: only the singers' tracks`);
   }
   assert.equal(preparedUrl(P, "popChoir", stepTempi(P)!.default, null), null, "LISTEN: no player's line");
   assert.equal(preparedUrl(P, "soloVoices", stepTempi(P)!.default, [1]), null, "another sound");

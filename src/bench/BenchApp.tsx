@@ -1,6 +1,6 @@
 import "./drum-presets-link.ts";
 import { createPortal } from "react-dom";
-import { PLAYER_LIFT_DB, RECORDED_BANDS, RecordedBand, isStems, loadRecorded, recordedFailed, recordedReady, recordedSeconds, recordedUrl, type BandAudio } from "./game/recorded-band.ts";
+import { PLAYER_LIFT_DB, RecordedBand, bandFor, isStems, loadRecorded, recordedFailed, recordedReady, recordedSeconds, recordedUrl, type BandAudio } from "./game/recorded-band.ts";
 import { PreparedLine } from "./game/prepared-line.ts";
 import { recordedVoicesNow, setRecordedVoices } from "../touch/sound.ts";
 /**
@@ -758,7 +758,7 @@ export function BenchApp() {
   useEffect(prepareSound, [soundNow, f, voice]);
   // D1319: on a recorded piece's sound a new tempo step may change what loads (the recording's steps: the player's instruments alone).
   useEffect(() => {
-    if (RECORDED_BANDS[f.id]?.sound === soundNow || RECORDED_BANDS[f.id]?.also?.includes(soundNow)) prepareSound();
+    if (bandFor(f.id, soundNow)) prepareSound();
   }, [bpm]);
   // D1318: the recorded band's file for this piece, sound, tempo and voice fetched ahead (recorded-band.ts), as the sound's recordings are.
   function prepareRecorded() {
@@ -855,7 +855,7 @@ export function BenchApp() {
     if (rurl) {
       const take = (buf: BandAudio | null, late: boolean) => {
         if (!buf || game.current !== g || g.recBand) return;
-        g.recBand = new RecordedBand(ch, buf, recordedSeconds(f.id, g.bpm), late ? g.tickAt(ch.ctx.currentTime + g.lookS()) : -Infinity);
+        g.recBand = new RecordedBand(ch, buf, recordedSeconds(f.id, g.bpm, presetById(soundNow).id), late ? g.tickAt(ch.ctx.currentTime + g.lookS()) : -Infinity);
         if (!ls) ch.mine.gain.value *= 10 ** (PLAYER_LIFT_DB / 20);
         // D1360, D1364: the player's line sung in advance (prepared-line.ts), its own track in the set (until it arrives, the live singer).
         if (!ls && isStems(buf) && buf.skip !== null) g.prepLine = new PreparedLine(ch, buf, buf.skip);
