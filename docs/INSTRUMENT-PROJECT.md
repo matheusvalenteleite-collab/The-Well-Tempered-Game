@@ -436,6 +436,8 @@ The owner (2 Dec): "I'm not sure if PIANO was the best choice for the fourth voi
 **Levels (phone model, each voice alone, under the loudest, 4 and 5 voice fugues):** B within 4.5 LU, C within 5.6 (the second voice trimmed 2 dB, the bass +1.6 dB on five voices); every voice audible.
 **The listening page:** https://claude.ai/artifact/X4ajvboncjHzn5YquuLPzb (A today's piano; B, C, D; four- and five-voice pieces; phone and headphones mixes). I have not heard them. Not built into the game: waiting for the owner's pick.
 
+**Sample-set integrity audit (D1269, 2 Dec):** after the Hofner import turned out corrupted (a repository whose .gitattributes rewrites line feeds in WAVs), every pitched set in public/samples was checked (tools/touch/import/pitched-sets-audit.py: the autocorrelation peak at each note's pitch). All pass (medians 0.82-0.99, no pitched set has a note under 0.5). The sets that fail are the unpitched or noise sets by nature, not corrupted: bossaKit, jazzBrushes, latinPerc, timpani (percussion), harpsichordRel (key-up noises). Rule for any import from a git repository: take the files from the blobs (`git cat-file blob`), never a working tree, and run the audit.
+
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 
 **2 Dec, later (D1287):** TOMITA's trills studied; the listening page (A today, B the envelope repair, C B plus each band ornament as one
