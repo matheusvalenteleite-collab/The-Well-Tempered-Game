@@ -1,4 +1,4 @@
-# D1323 (research prototype; the game does not use it): sing one line of the game's score through ANY OpenUtau-style DiffSinger
+# D1325 (research prototype; the game does not use it): sing one line of the game's score through ANY OpenUtau-style DiffSinger
 # voicebank (Chiaki, the UFR pack's singers, NEODIVA, Kouon, ...), reading the bank's own dsconfig.yaml files and feeding each ONNX
 # model the inputs it declares.
 # usage: python3 -I ds_any.py <score.json> <bank dir> <voice idx> <fromBar> <toBar> <out.wav> [k=v ...]
@@ -38,13 +38,15 @@ def made_up(style):
         nxt = notes[i + 1] if i + 1 < len(notes) else None
         fresh = prev is None or n[0] - (prev[0] + prev[1]) >= tpq // 4
         quick = n[1] <= tpq // 2
-        if style == 'pop':
+        if style == 'plain':
+            on = []
+        elif style == 'pop':
             on = ['d'] if fresh or not quick or abs(n[2] - prev[2]) > 2 else ['l']
         else:
             k = 0 if fresh else k + 1
             on = ['d'] if fresh or not quick else (['b'] if k % 2 else ['d'])
         end = nxt is None or nxt[0] - (n[0] + n[1]) >= tpq // 2
-        coda = ['m'] if (lowest and end) else []
+        coda = ['m'] if (lowest and end and style != 'plain') else []
         out.append({'on': n[0], 'end': n[0] + n[1], 'text': '', 'joined': not end, 'sung': {'vowel': vow, 'onset': on, 'coda': coda}})
     return out
 SYL = OPT.get('syl', 'words')
