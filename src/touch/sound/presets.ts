@@ -1,10 +1,10 @@
 /** The sounds (PRESETS), their seats, the trial sounds, and the octave seats merged in. Moved from sound.ts (code audit, Phase 2, D1119); move only. */
+import { capellaPieces } from "./capella-seats.ts";
 import { BAND_CHAINS, type ChainSpec } from "../band-fx.ts";
 import type { Slim } from "../sampled.ts";
 import { OCTAVE_SEATS } from "../octave-seats.ts";
 import type { PatchId } from "./patches.ts";
 import { CHORO_FLUTE_SEAT, TRUMPET_ALTO } from "./patch-tuning.ts";
-import { CAPELLA_LINEUP, CAPELLA_LINEUP_LINES } from "./capella-lineup.ts";
 
 export type Groove = "rock" | "jazz" | "bossa" | "brushes" | "chamber" | "chipMarch" | "chipDrive" | "chipHalf" | "chipArcade" | "chipBounce" | "chipFunk" | "cr78" | "funk808" | "analogRock" | "analogSoft"
   // D200: loops once given to single fugues (withdrawn in D208).
@@ -848,28 +848,7 @@ export const PRESETS: Preset[] = [
  */
 export const TRAVERSO: Preset = { id: "traverso", name: "TRAVERSO", slots: ["traverso", "traverso", "traverso", "organFlute", "organFlute"], room: 0.2 };
 
-/**
- * D1306: the Mass's arias and duets: soloists on CAPELLA CHOIR too (a solo movement is sung by one singer to a part in every historically
- * informed performance and as the score marks it, "solo"); the choruses by the sound chosen (D1272: CAPELLA one to a part, CAPELLA CHOIR three).
- */
-export const CAPELLA_SOLO_MOVEMENTS: ReadonlySet<string> = new Set(["bwv232-02", "bwv232-06", "bwv232-08", "bwv232-10", "bwv232-11", "bwv232-15", "bwv232-19", "bwv232-24", "bwv232-26"]);
-/** D1306: the singers in a row in front within ±0.18 in score order (a double choir: choir I left, choir II right); one alone in the middle, two at ±0.08. */
-const capellaSingerPan = (i: number, n: number) => (n === 1 ? 0 : n === 2 ? (i ? 0.08 : -0.08) : Math.round((-0.18 + (0.36 * i) / (n - 1)) * 1e4) / 1e4);
-/** D1270, D1306: CAPELLA's line-ups (Preset.pieces) for every movement of the Mass, by voice count: each line in score order, then the doubling seats. */
-function capellaPieces(choir: boolean): NonNullable<Preset["pieces"]> {
-  return Object.fromEntries(
-    Object.entries(CAPELLA_LINEUP).map(([id, seats]) => {
-      const sung = seats.filter((x) => typeof x === "string").length;
-      const team = choir && !CAPELLA_SOLO_MOVEMENTS.has(id) ? CAPELLA_CHOIR_SEATS : CAPELLA_SOLO_SEATS;
-      let k = 0;
-      const lines = CAPELLA_LINEUP_LINES[id];
-      const out = seats.map((x): [PatchId, number] => (typeof x === "string" ? [team[x] as PatchId, capellaSingerPan(k++, sung)] : [x[0] as PatchId, x[1]]));
-      return [id, { [lines]: out }];
-    }),
-  );
-}
-const CAPELLA_SOLO_SEATS = { S: "capSop", A: "capAlt", T: "capTen", B: "capBas" } as const;
-const CAPELLA_CHOIR_SEATS = { S: "capSopChoir", A: "capAltChoir", T: "capTenChoir", B: "capBasChoir" } as const;
+/** D1270: CAPELLA's line-ups (Preset.pieces): the Mass's Kyrie I and Cum Sancto Spiritu in score order, then the doubling seats. */
 function capellaPreset(id: string, name: string, choir: boolean): Preset {
   const [S, A, T, B] = choir ? ["capSopChoir", "capAltChoir", "capTenChoir", "capBasChoir"] : ["capSop", "capAlt", "capTen", "capBas"];
   return {
@@ -888,8 +867,8 @@ function capellaPreset(id: string, name: string, choir: boolean): Preset {
       4: [[S, -0.18], [A, -0.06], [T, 0.06], [B, 0.18]],
       5: [[S, -0.18], [A, -0.06], [T, 0.06], [B, 0.18], ["capContinuo", 0.04]],
     },
-    // D1306: every movement of the Mass (capella-lineup.ts, the orchestra's table by movement), the singers seated here.
-    pieces: capellaPieces(choir),
+    // D1278: every movement of the Mass (capella-seats.ts, the orchestra session's).
+    pieces: capellaPieces(S, A, T, B),
   } as Preset;
 }
 
