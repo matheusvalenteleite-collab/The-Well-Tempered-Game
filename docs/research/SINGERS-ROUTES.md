@@ -200,3 +200,9 @@ this session: D1340-D1349 (the coordinator to note it in SESSIONS.md).
 
 **The owner's ruling (D1342):** "DEFINITELY A … B is awful and terrible." Every POP CHOIR line, the player's included, is prepared in
 advance; the player's line sounds as the player holds the right notes. A live sampled AI voice is rejected.
+
+## Round 6 (D1343, 2 Dec 2026): how the prepared line answers the thumbs
+
+All four POP CHOIR lines prepared (Fugue I/1 bars 1-10, SLOW and DEFAULT); the player's line cut into one slice a note and sounded
+by the thumbs in three ways (A keeps its place, B follows the thumb, C waits and never skips; C recommended). Playable page:
+https://claude.ai/artifact/R6jbpjYDuwdbZY2ooH6Dhm; source and rebuild steps in `tools/research/singers/pop-choir-thumbs/`.
