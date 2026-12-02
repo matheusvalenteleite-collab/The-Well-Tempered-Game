@@ -12,7 +12,7 @@ import { preset } from "../touch/sound.ts";
 import { MECH } from "./mechanics.ts";
 
 /** The sounds bowed (their instruments have the layers). */
-export const BOWED_PRESETS: ReadonlySet<string> = new Set(["stringConsort"]);
+export const BOWED_PRESETS: ReadonlySet<string> = new Set(["stringConsort", "ddspStrings", "ddspYou"]);
 /** Whether the player's notes are bowed now (MECH.bow on, a bowed sound). */
 export const bowedNow = (): boolean => MECH.bow && BOWED_PRESETS.has(preset().id);
 

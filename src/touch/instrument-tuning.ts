@@ -29,6 +29,9 @@ export const INSTRUMENT_TUNING: Readonly<Record<string, TuningAt>> = {
   vocalSynth: { id: "equal", a: 440 },
   // D358: the trial presets: a baroque string band at A = 415 (Vallotti, as the singers); a fretted lute near equal, at 415.
   stringConsort: { id: "vallotti", a: 415 },
+  // D1376: DDSP STRINGS and DDSP STRINGS + YOU: MIDI-DDSP sings at A = 440 equal (the recordings), so the live line too.
+  ddspStrings: { id: "equal", a: 440 },
+  ddspYou: { id: "equal", a: 440 },
   // D430: BAROQUE BAND as the consort (its harpsichord with it).
   baroqueBand: { id: "vallotti", a: 415 },
   // D504: ZELENKA TRIO at chamber pitch (A = 415, Vallotti, as the baroque band).

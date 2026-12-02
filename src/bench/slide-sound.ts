@@ -143,6 +143,8 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
     case "organSampled":
       return "organ";
     case "stringConsort":
+    case "ddspStrings": // D1376
+    case "ddspYou":
     case "baroqueBand": // D438: the instruments session's BAROQUE BAND, a string band (glenn.ts touchFamily "strings")
       return "bowed";
     case "bachBrass": // D502

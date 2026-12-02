@@ -77,7 +77,7 @@ export function exprFamily(presetId: string): ExprFamily {
   if (presetId === "chamberOrgan" || presetId === "organSampled") return "organ";
   // D430: BAROQUE BAND as the consort (its strings bowed, its oboe tongued: Patch.bow).
   // D504: ZELENKA TRIO likewise (its reeds tongued, its continuo cello bowed: Patch.bow); D502: BACH BRASS (tongued: BRASS_TONGUE).
-  if (presetId === "stringConsort" || presetId === "baroqueBand" || presetId === "oboeTrio" || presetId === "trialWinds" || presetId === "bachBrass") return "bowed";
+  if (presetId === "stringConsort" || presetId === "ddspStrings" || presetId === "ddspYou" || presetId === "baroqueBand" || presetId === "oboeTrio" || presetId === "trialWinds" || presetId === "bachBrass") return "bowed";
   // TRIALS: the struck and plucked bands as the plucked keyboards (one player's over-legato); D501: CLAVICHORD too (D510: withdrawn).
   // D503: JAZZ QUARTET (the trials' jazz band remade): struck and plucked, one player's over-legato.
   if (presetId === "jazzQuartet") return "plucked";
@@ -264,6 +264,9 @@ export function labPlayParam(search: string): "glenn" | null {
 export type TouchFamily = "strings" | "voices" | "synths";
 const TOUCH_FAMILIES: Readonly<Record<string, TouchFamily>> = {
   stringConsort: "strings",
+  // D1376: DDSP STRINGS and DDSP STRINGS + YOU: STRING CONSORT's hands.
+  ddspStrings: "strings",
+  ddspYou: "strings",
   // D430: BAROQUE BAND as the consort; its oboe's Patch.bow a tongue (sound.ts WIND_TONGUE).
   baroqueBand: "strings",
   // D504: ZELENKA TRIO as the strings (Patch.bow as a tongue, TRIO_TONGUE): a JOIN a soft new tongue (TRIO_JOIN), SET-AND-RELEASE the slur.

@@ -7,7 +7,23 @@ DECISIONS.md (or delete it) when it is done or dropped.
 
 Settled: three guitars (George, John, the refined twelve-string tenor), Paul's held bass, Ringo's drums; five voices keep the rock voice. Waiting: (1) a real 12-string recording: Kartenberg's ccMixter zip https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_12_String_guitar_samples_2.zip (CC BY-NC 3.0; 403 from the container; the owner can download it and send it); (2) the fifth voice, from the other account's solo voices. Parked: Paul's Hofner bass rebuilt (hofnerBass/, `paulBass`: more thump, 6-11 dB to 10-14 dB peak-to-sustain; the owner chose not to take it, D1348).
 
-## POP CHOIR built on Fugue I/1 (D1360, on dev: the owner to hear it, then deploy; sacred texts allowed, D1361); before it the prototype and its rulings (D1343-D1346)
+## NEXT SESSION: POP CHOIR for every singable piece, in format E (handoff, 2 Dec 2026; D1340-D1346, D1360-D1363; this session's block D1360-D1369, next free D1364)
+
+Read D1360-D1364 first (docs/decisions/D1300-D1399.md). **Done (D1364):** steps 1 and 2 (the game mixes the singers' tracks; Fugue I/1 in format E, 3.5 MB; the batch tool `tools/playback/popchoir/run.py <id>` with BANKS=<UFR singers' folder>, check.py, offered.txt). Rendering the WTC fugues one at a time, each that passes committed (files only; not offered until listed in offered.txt after the owner hears its batch). **Waiting for the owner's ear:** the first batch (Fugues I/16, I/11, Invention 1; Fugue I/1 slimmed for comparison) https://claude.ai/artifact/8sbgMpooRRqq7jqM499H7C. On a yes: add them to offered.txt, `build.py --register`, the checks, deploy with a version bump. **Live:** POP CHOIR on Fugue I/1 (WTC 3.76; Fugue I/1 › SOUND › VOICES › POP CHOIR). **The owner:** "it sounds incredibly great. much better than anything currently in the game"; format E chosen (D1363).
+**The build, in order:**
+1. **Slim files.** Store each piece's singers' own tracks only: `<step>-solo-v<n>.ogg` (Opus 16 kbps, mono, 24 kHz, dry, levelled, silences cut or not: measure), and have the game mix the band from them live: the seats (SOLO VOICES' row: 3 voices -0.15/0/0.15, 4 voices -0.18/-0.06/0.06/0.18, 5 voices -0.2/-0.08/0.04/0.16/0.06), one convolver on `public/recorded/ir/pop-plate.wav` (wet as prepared-line.ts WET_DB), the phone's filters (prepared-line.ts PHONE_*). Today `recorded-band.ts` plays ONE ready-mixed file (`RecordedBand`) and `prepared-line.ts` slices the player's own track; generalise to N stems in sync (the RecordedBand clock logic, one source per line, the player's line through PreparedLine as now). Replace wtc1f01's 75 MB of MP3 mixes with the slim set. Keep LISTEN ("all": every line sounds). Decode with ctx.decodeAudioData (a phone at 24 kHz, as loadRecorded); if decoding fails, the live SOLO VOICES singers as today.
+2. **The batch tool.** `tools/playback/popchoir/score.cjs <id> <dir> [steps]` (any piece: the game's clock at each step, ornaments realised, chords split into divisi JSONs, words where the edition has them) then `tools/research/singers/ds_any.py` per line and step (bars 1..last; divisi from its first bar; `syl=words` where a line has lyrics, else `pop`; `temper=equal a=440`), cast: S Saiun `reiru_core` (Millefeuille_Saiun), A Mimosa `mimosa_core`, T Luther `luther_core`, B Tiger `tiger_royal` (TGM_TIGER), a fifth line (continuo) Tiger `tiger_mystic`; 3 voices S A B, 2 voices S B. Then a builder like `tools/playback/popchoir/build.py` writing the slim files and index.json (lengths, which voices). Research scripts of D1362 to start from: the mixers `mixone.py`/`mixvar.py` and the runner `run.py` are in this session's scratchpad (lost), but build.py has every function they used.
+3. **Run it ONE render at a time** (a whole fugue at once takes about 7 GB; two at once ran out of memory; `ds_any.py` now vocodes in chunks). About real time: a 4-voice fugue at three tempos is about 30 minutes; all 48 WTC fugues about a day: split across sessions; commit each batch's files as it passes.
+4. **Machine check per piece** (CLAUDE.md's listening-page rule): every line alone at its written pitches (the strict spectral test of D1360 passes 89-100% of notes; misses checked by pitch track: vibrato), each line's track present, the room and levels as Fugue I/1. Left out: a piece whose lines fail.
+5. **Offer it:** capella-sounds.ts POP_CHOIR_PIECES (all built pieces), RECORDED_BANDS entries (sound popChoir, voices, seconds, prepared). Tests: test/d1360-pop-choir.test.ts generalised to every piece.
+6. **Show the owner a batch before it goes live** (a page with two or three new pieces; he has heard I/2, I/21, II/9, Kyrie II, Sinfonia 9, Contrapunctus 1 already: https://claude.ai/artifact/5inWpfWMoRAtR1GaZi17ci, https://claude.ai/artifact/AWB2DAKUAv2DfLmbEwqVLy), then deploy (CLAUDE.md's checks; bump the version).
+**Voice banks** (downloads, never committed): the UFR pack from https://utaufrance.com/en/diffsinger-ufr-pack-download/ (two Google Drive zips, ids 1RFiE0jFa2bUt3o0DsVOrmEhERHd3eDLO and 1Ve9cqJypDglNRPtjw-RoMqbin-xvU-WW: `pip install gdown; python3 -m gdown <id>`; unzip; the singers under UFR-V1.0/UFR-V1.0/). Needs `pip install onnxruntime pyyaml` if missing; ffmpeg has libopus.
+**Space:** the site is about 520 MB of 1 GB; the singable pieces at E about 400 MB. Check `du -sh dist` after each batch.
+**Terms (D1341, D1346, D1361):** credit each singer by exact name (the picker's blurb); never ship a voice bank or a set of single notes; sacred texts allowed (the owner).
+
+## POP CHOIR live on Fugue I/1 (D1360, WTC 3.76: Fugue I/1 › SOUND › VOICES › POP CHOIR; sacred texts allowed, D1361). Next, when the owner asks: more pieces, SWINGLE SISTERS, POP BAND; before it the prototype and its rulings (D1343-D1346)
+
+**Now (D1362):** compression and more pieces tested; the owner leans to B (AAC 32 kbps), E (Opus 16) to be given a chance; waiting for his phone's format check and ear on https://claude.ai/artifact/AWB2DAKUAv2DfLmbEwqVLy. Then: the game mixing the singers' tracks itself (slim files), and a batch of every singable piece.
 
 **Now:** https://claude.ai/artifact/R6jbpjYDuwdbZY2ooH6Dhm (source `tools/research/singers/pop-choir-thumbs/`): the owner chose C (D1344);
 missed notes stay silent; the early lift a smooth curved fade of about 0.25 s (D1345). Next: the build plan, shown before building. After the owner's pick: the build (Fugue I/1 first, the band on D1312's road, final audio rendered in OpenUtau or with the
@@ -94,6 +110,21 @@ and a phased build plan, reported to the coordinator with three questions for th
 section names only in the LISTEN panel, fading. Phase 0 (the engine: D1291-D1293) is on dev; its listening page of jumps waits for
 the owner's ear (D1294: https://claude.ai/artifact/Xtf8KcPHXEEmgnck6tUfa6, recommended B). Next: phase 1, the MVP in the developer
 view only; players get LISTEN only after the owner has tried it.
+
+## To try when the print reading resumes: LEGATO 2, an open sheet-music reader (owner, 2 December 2026; a trial, nothing adopted)
+
+The owner asked whether https://github.com/guang-yng/legato is worth including. What it is (README, 2 Dec): "LEGATO 2" (NeurIPS 2026),
+optical music recognition: a page image or PDF in, ABC notation out (MusicXML via MuseScore), text in the score too; a line detector
+then a transcriber per system. Code MIT (the badge; LICENSE.md not read); weights released on Hugging Face (guang-yang/legato-2), their
+licence not stated; needs a CUDA GPU (CPU works, slowly); claimed error (OMR-NED, lower better) 17-37 on its benchmarks, well ahead
+of Audiveris but still far from error-free.
+Why it may matter: the keyboard suites' print reading (docs/research/KEYBOARD-SUITES-PRINT-READING.md) is done by eye from the
+Bach-Gesellschaft scans, page by page, and is the most token-hungry routine work in the project; LEGATO could give a machine first
+pass of the notes and signs to diff against our other sources, so a session reads only the disagreements. It would never replace
+the print as the authority (the owner's rules: notes and ornaments from the print), only point at where to look.
+The trial (small, a cheaper model): run it on the BG pages already read by eye (Partita 4's Ouverture, Partita 6's Toccata) and
+measure against our hand readings how many notes and ornament signs it gets right and how many it invents; check the weights'
+licence; check whether it runs here without a GPU in reasonable time. Adopt only if it catches the signs reliably.
 
 ## The music box: choir and orchestra told apart (owner, 2 December 2026; analysis first; next when a design session is free)
 

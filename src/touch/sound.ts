@@ -39,7 +39,7 @@ export function setRecordedVoices(v: readonly number[] | null) {
 /** D1311: CAPELLA and CAPELLA CHOIR are offered to every player on the Mass (D1310, capella-sounds.ts) though they live in PROTOTYPES; without
  * this a chosen CAPELLA fell back to CLASSIC CHIP (the owner, 2 Dec: "i cannot choose capella or caplle achoir … it doesn't behave as the
  * other buttons do"). Which pieces offer them stays with the pickers (pieceExtraSounds). */
-const OFFERED_PROTOTYPES: ReadonlySet<string> = new Set(["capella", "capellaChoir", "capellaRec", "popChoir"]);
+const OFFERED_PROTOTYPES: ReadonlySet<string> = new Set(["capella", "capellaChoir", "capellaRec", "popChoir", "ddspStrings", "ddspYou"]);
 export const offered = (id: string) => PRESETS.some((p) => p.id === id) || OFFERED_PROTOTYPES.has(id);
 /** D292: a stored choice as one of the five: a withdrawn one's stand-in (RETIRED), anything else not offered (TRAVERSO, an unknown id) CLASSIC CHIP. */
 export function playerSound(id: string): string {

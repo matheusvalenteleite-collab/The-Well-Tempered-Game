@@ -39,6 +39,8 @@ export const TOUCH_KINDS: Readonly<Record<string, TouchKind>> = {
   // messa di voce a string player makes too); LUTE as the harpsichord (plucked near the rose at the outer
   // edge: the lute stop's muted, darker pluck).
   stringConsort: "singers",
+  ddspStrings: "singers", // D1376
+  ddspYou: "singers",
   // D430: BAROQUE BAND as the consort (a bow's or the breath's pressure, the messa).
   baroqueBand: "singers",
   // D504: ZELENKA TRIO a wind's: the breath's attack (the soft side a round start on the softer layer, the strong
@@ -232,6 +234,8 @@ export const TOUCH_LEVEL_DB: Readonly<Record<string, readonly [soft: number, str
   // The bow's, the breath's, the singer's pressure: the closed, darker sound softer too.
   soloVoices: [-4.5, 2.5],
   stringConsort: [-3.5, 1.5],
+  ddspStrings: [-3.5, 1.5], // D1376
+  ddspYou: [-3.5, 1.5],
   baroqueBand: [-3.5, 1.5],
   oboeTrio: [-3, 2],
   // BACH BRASS's brassiness and its own level (BRASS_LEVEL_DB) a little more on the soft side.

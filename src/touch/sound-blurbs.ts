@@ -165,6 +165,17 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Cantores pop de IA: Saiun, Mimosa, Luther, Tiger Royal",
     es: "Cantantes pop de IA: Saiun, Mimosa, Luther, Tiger Royal",
   },
+  // D1376: DDSP STRINGS and DDSP STRINGS + YOU (Fugue I/2).
+  ddspStrings: {
+    en: "AI strings (MIDI-DDSP), every line, yours too",
+    pt: "Cordas de IA (MIDI-DDSP), cada voz, a sua também",
+    es: "Cuerdas de IA (MIDI-DDSP), cada voz, la tuya también",
+  },
+  ddspYou: {
+    en: "AI string band; you play a modelled string live",
+    pt: "Banda de cordas de IA; você toca uma corda modelada",
+    es: "Banda de cuerdas de IA; tú tocas una cuerda modelada",
+  },
   soloVoices: {
     en: "Recorded singers, soprano to bass, one to a part",
     pt: "Cantores gravados, do soprano ao baixo, um por voz",
@@ -193,6 +204,8 @@ export const AUDITION_SOUNDS: readonly string[] = [
   "capellaRec",
   // D1360: POP CHOIR's, Fugue I/1's four singers (its recording: the subject's fourth entry, bar 4).
   "popChoir",
+  // D1376: DDSP STRINGS and DDSP STRINGS + YOU, Fugue I/2 from bar 7 (the recording's own phrase).
+  "ddspStrings", "ddspYou",
 ];
 
 /** A sound's audition clip, relative to the page (fetched only when the player taps it: never preloaded, never in sample memory); null for a sound without one. */
