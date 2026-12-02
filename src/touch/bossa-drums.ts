@@ -28,8 +28,8 @@ import { formOf } from "./form-points.ts";
 import { dynGain, type BrushSweep } from "./jazz-drums.ts";
 import { nudge, swell, thinFills, uneven, variantsInTurn, seedOf, FLAM_S, RUFF_S, GRACE_VEL } from "./drum-fills.ts";
 
-/** D1282: the listening page's switch (off: today's). */
-export const BOSSA_LAB: { noEntries: boolean } = { noEntries: false };
+/** D1282: a piece with no entries plays the full pattern (D1286: on, the owner's B; false gives the old quiet stir throughout). */
+export const BOSSA_LAB: { noEntries: boolean } = { noEntries: true };
 /** D1282: the full pattern in a piece with no entries, matched to the quiet pattern it replaces (II/7's prelude, rendered: the drums 23.3 dB under the band, against 22.6 as before). */
 export const NO_FORM_LEVEL = 0.78;
 

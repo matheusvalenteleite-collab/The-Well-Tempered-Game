@@ -3,6 +3,12 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+
+## NEXT (instrument project): TOMITA's trills, then trills on every instrument (owner, 2 December 2026; D1286)
+
+The owner: "watch out how trills are sounding in TOMITA, they were horrible. we keep on finding problems with trills in the game."
+Study TOMITA's trills first (renders, what goes wrong), then every instrument's (the tracker's cross-cutting item; D1164's organ
+trills). A listening page before any change. docs/INSTRUMENT-PROJECT.md "Where things stand" has the order.
 ## Low priority: MUZAK (owner, 2 December 2026; D1283)
 
 The second half of BOSSA NOVA's split (a smooth easy-listening bossa preset) is dropped to low priority: "let's forget about muzak for now … we don't need a muzak sound." GUITAR QUARTET goes ahead (D1283); better instrument-project ideas later.
