@@ -27,6 +27,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - **Classical instruments play only as their players can** (a lute's long leap is a fresh pluck, a harp never slides); synthesized sounds are free to try anything (D1108).
 - ZELENKA TRIO, FLUTE & HARP and BACH BRASS stay (D1067; a player's favourites). "Drag"/"slide" = vertical, "sway" = sideways (D1068).
 - Whenever the owner must download something, give the exact link (D1113).
+- **Nothing for the owner to try hides behind a settings switch** (the owner, 2 Dec: "I don't wanna have to go to settings to try out something"): a new sound goes straight into the sound picker, a new feature where he would use it; if it isn't ready for players, say so and ask, rather than hide it. Always give the exact path to it.
 - Plan and show prototypes before a big build. When the owner says "choose the best", choose, and say what you chose.
 
 ## Working style (to save the owner's tokens)
