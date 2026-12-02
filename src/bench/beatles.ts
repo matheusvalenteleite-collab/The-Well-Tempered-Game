@@ -35,6 +35,8 @@ export const BEATLES_LANES = {
   john: [{ kind: "eq", bands: [{ type: "peaking", hz: 1200, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 5200, q: 0.7 }] }, { kind: "tape", drive: 1.9 }, { kind: "place", pan: 0.7 }],
   keys: [{ kind: "tape", drive: 1.3, rolloff: 7500 }, { kind: "place", pan: 0.25 }],
 } as const;
+/** The mix trim (1.5 dB down) that keeps the band at today's loudness. */
+export const BEATLES_TRIM = 10 ** (-1.5 / 20);
 /** The Beatles' line-up by voice count (top voice first). */
 export const BEATLES_BY: Readonly<Record<number, readonly Slot[]>> = {
   1: [["a2Guitar", 0]],
@@ -50,6 +52,9 @@ export function applyBeatles(): boolean {
     const ab = PRESETS.find((p) => p.id === "abbeyRoad");
     if (ab) {
       ab.by = BEATLES_BY;
+      // The band as loud as today's on a phone (measured over five pieces, whole: +0.4 to +2.2 LU, mean 1.5; D1261).
+      if (ab.gain !== undefined) ab.gain *= BEATLES_TRIM;
+      if (ab.phoneGain !== undefined) ab.phoneGain *= BEATLES_TRIM;
       const lanes = BAND_CHAINS.abbeyRoad.lanes as Record<string, unknown>;
       delete lanes.moog;
       delete lanes.organ;
@@ -60,6 +65,8 @@ export function applyBeatles(): boolean {
         ab.pieces = Object.fromEntries(
           Object.entries(ab.pieces).map(([id, byCount]) => [id, Object.fromEntries(Object.entries(byCount).map(([n, slots]) => [n, (slots as readonly Slot[]).map((sl): Slot => [(as[sl[0]] ?? sl[0]) as Slot[0], ...sl.slice(1)] as unknown as Slot)]))]),
         ) as typeof ab.pieces;
+        // I/4's five voices (John 8.3 and the bass 8.3 LU under the loudest voice alone in today's band, as long: D645's 6): John +8.5 dB, the piano +3.5, the bass +5.
+        if (ab.pieces.wtc1f04?.[5]) ab.pieces = { ...ab.pieces, wtc1f04: { 5: [["a2Guitar", 0], ["a2Trumpet", 0], ["a3John", 0, 2.7], ["a3Keys", 0, 1.5], ["a3Bass", 0, 1.78]] } };
       }
     }
   }
