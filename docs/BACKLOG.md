@@ -3,11 +3,10 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## POP CHOIR's playable prototype: shown, waiting for the owner's pick (D1343, 2 Dec 2026; the singing session's block D1340-D1349, next free D1344)
+## POP CHOIR's playable prototype: shown, C chosen, the release to pick (D1343-D1344, 2 Dec 2026; the singing session's block D1340-D1349, next free D1345)
 
-**Now:** https://claude.ai/artifact/R6jbpjYDuwdbZY2ooH6Dhm (source `tools/research/singers/pop-choir-thumbs/`): three ways the prepared line answers
-the thumbs (A keeps its place, B follows the thumb, C waits and never skips; C recommended), plus: a quick stop on an early lift? a missed
-note silent? After the owner's pick: the build (Fugue I/1 first, the band on D1312's road, final audio rendered in OpenUtau or with the
+**Now:** https://claude.ai/artifact/R6jbpjYDuwdbZY2ooH6Dhm (source `tools/research/singers/pop-choir-thumbs/`): the owner chose C (D1344);
+missed notes stay silent; the early lift to be smoother: Quick, Smooth (recommended) or Finish the syllable on the same page, waiting for his pick. After the owner's pick: the build (Fugue I/1 first, the band on D1312's road, final audio rendered in OpenUtau or with the
 singers' permission, D1341). The original handoff follows.
 
 ### The handoff (3 Dec 2026)

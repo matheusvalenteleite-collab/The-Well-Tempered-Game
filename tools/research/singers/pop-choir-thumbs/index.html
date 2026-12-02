@@ -58,7 +58,7 @@ small.credit{color:var(--muted)}
 </style>
 
 <main>
-  <div class="eyebrow">POP CHOIR · prototype · D1343 · not in the game</div>
+  <div class="eyebrow">POP CHOIR · prototype · D1343–D1344 · not in the game</div>
   <h1>Your line is sung in advance. How should it answer your thumbs?</h1>
   <p class="lede">Fugue I/1, bars 1–10. All four lines are prepared recordings (Saiun, Mimosa, Luther, Tiger). Your line sounds only while you hold the right note. Below are three ways it can respond when you are a little early, a little late, lift early or miss. Listen to the examples, then try it with your thumbs.</p>
 
@@ -74,7 +74,13 @@ small.credit{color:var(--muted)}
       <div class="ways" id="waySeg">
         <button type="button" class="way" id="w-A" data-w="A"><b>A · Keeps its place</b><span>The recording never moves. An early touch waits for the beat; a late touch comes in partway through the note.</span></button>
         <button type="button" class="way" id="w-B" data-w="B"><b>B · Follows your thumb</b><span>Every note starts when your thumb lands, early or late.</span></button>
-        <button type="button" class="way" id="w-C" data-w="C"><span class="rec">Recommended</span><b>C · Waits, never skips</b><span>An early touch waits for the beat. A slightly late touch joins in place; a clearly late one still gets the start of its note, a little late.</span></button>
+        <button type="button" class="way" id="w-C" data-w="C"><span class="rec">Your choice</span><b>C · Waits, never skips</b><span>An early touch waits for the beat. A slightly late touch joins in place; a clearly late one still gets the start of its note, a little late.</span></button>
+      </div></div>
+    <div class="row"><span class="lab">When you lift early</span>
+      <div class="seg" id="relSeg">
+        <button type="button" id="r-quick" data-r="quick">Quick<small>as before, 0.06 s</small></button>
+        <button type="button" id="r-smooth" data-r="smooth">Smooth<small>recommended, about 0.25 s</small></button>
+        <button type="button" id="r-finish" data-r="finish">Finish the syllable<small>dies away over the rest of the note, 0.4 to 0.6 s</small></button>
       </div></div>
   </section>
 
@@ -96,7 +102,7 @@ small.credit{color:var(--muted)}
       <tbody>
         <tr><th>touch early</th><td>waits, then sings on the beat</td><td>sings at once, ahead of the choir</td><td>waits, then sings on the beat</td></tr>
         <tr><th>touch late</th><td>comes in partway through the note (its start is lost)</td><td>sings the note from its start, late</td><td>up to 1/20 s late: joins in place; later: sings the note from its start, late</td></tr>
-        <tr><th>lift early</th><td class="same" colspan="3">the singer stops at once (a quick fade)</td></tr>
+        <tr><th>lift early</th><td class="same" colspan="3">the singer lets go as chosen under “When you lift early”</td></tr>
         <tr><th>miss a note</th><td class="same" colspan="3">that note is silent; the singer comes back at your next right touch</td></tr>
         <tr><th>touch where no note is due</th><td class="same" colspan="3">silent, as in the game today</td></tr>
       </tbody>
@@ -107,9 +113,8 @@ small.credit{color:var(--muted)}
   <section class="q">
     <h2>What to tell me</h2>
     <ol>
-      <li>A, B or C? I recommend C: it never cuts a note's start and never lets you run ahead of the choir.</li>
-      <li>On an early lift, is a quick stop right, or should the singer finish the syllable?</li>
-      <li>Should a missed note stay silent?</li>
+      <li>You chose C, and missed notes stay silent (the game's rule).</li>
+      <li>Early lifts: play “Lifts early” with each of Quick, Smooth and Finish the syllable. Which one? I recommend Smooth: the note dies away like a singer letting go, but your lift still clearly ends it.</li>
     </ol>
   </section>
   <small class="credit">Voices: Saiun, Mimosa and Luther (Millefeuille) and Tiger Royal (TGM), from the UFR DiffSinger pack, rendered from the game's score on made-up "da/la" syllables, A = 440. Research prototype only.</small>
@@ -121,7 +126,7 @@ small.credit{color:var(--muted)}
 const PRE = 0.07, LOCK_LATE = 0.05, WIN = 0.2, XF = 0.03, LIFT_F = 0.06, TAIL = 0.12;
 const VOX = ["s","a","t","b"], NAMES = ["Soprano","Alto","Tenor","Bass"], SINGERS = ["Saiun","Mimosa","Luther","Tiger"];
 const PAN = [-0.3,-0.1,0.15,0.05];
-const st = { line: 1, tempo: "def", way: "C" };
+const st = { line: 1, tempo: "def", way: "C", release: "smooth" };
 let DATA = null, ctx = null, master = null, rev = null;
 const bufs = {}; const loading = {};
 const $ = (id) => document.getElementById(id);
@@ -134,7 +139,9 @@ function syncUI() {
   lineSeg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === st.line));
   $("tempoSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === st.tempo));
   $("waySeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === st.way));
+  $("relSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === st.release));
 }
+$("relSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; stopRun(); st.release = b.dataset.r; syncUI(); });
 lineSeg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; stopRun(); st.line = +b.dataset.v; syncUI(); draw(); });
 $("tempoSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; stopRun(); st.tempo = b.dataset.t; syncUI(); loadTempo(st.tempo); draw(); });
 $("waySeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; stopRun(); st.way = b.dataset.w; syncUI(); });
@@ -219,7 +226,7 @@ async function startRun(kind) {
   const outs = VOX.map((v, i) => { const p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (p.pan) p.pan.value = PAN[i]; p.connect(master); p.connect(rev); return p; });
   const band = [];
   VOX.forEach((v, i) => { if (i === st.line) return; const s = ctx.createBufferSource(); s.buffer = bufs[v + "-" + st.tempo]; s.connect(outs[i]); s.start(t0); band.push(s); });
-  run = { kind, t0, notes, outs, band, slices: [], cur: null, strays: [], thumbs: new Map(), ev: kind === "you" ? [] : botEvents(kind, notes), ei: 0, end: DATA[st.tempo].end + 1.2, done: false, line: st.line, tempo: st.tempo, way: st.way };
+  run = { kind, t0, notes, outs, band, slices: [], cur: null, strays: [], thumbs: new Map(), ev: kind === "you" ? [] : botEvents(kind, notes), ei: 0, end: DATA[st.tempo].end + 1.2, done: false, line: st.line, tempo: st.tempo, way: st.way, release: st.release };
   statusEl.textContent = kind === "you" ? "Your line: " + NAMES[st.line] + " (" + SINGERS[st.line] + "). Way " + st.way + "." : "Hearing “" + PRESETS.find(p => p[0] === kind)[1] + "” in way " + st.way + ", " + NAMES[st.line] + " as your line.";
   loop();
 }
@@ -239,9 +246,13 @@ function cut(s, at, f) {
   const g = s.g.gain;
   if (at <= s.startCtx) { try { s.src.stop(); } catch (e) {} s.endCtx = s.startCtx; s.n.sStart = s.n.sEnd = null; s.n.state = s.n.state === "hit" ? "silent" : s.n.state; return; }
   if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(at); else { g.cancelScheduledValues(at); g.setValueAtTime(1, at); }
-  g.linearRampToValueAtTime(0, at + f);
+  if (f > 0.1) {
+    // a singer's release: a curved fade (no audible switch-off), never past the note's own end
+    f = Math.min(f, Math.max(0.1, s.endCtx - at + (run.release === "finish" ? 0.35 : 0)));
+    g.setTargetAtTime(0, at, f / 4.5); g.setValueAtTime(0, at + f);
+  } else g.linearRampToValueAtTime(0, at + f);
   try { s.src.stop(at + f + 0.02); } catch (e) {}
-  s.endCtx = at + f; s.n.sEnd = at + f * 0.5 - run.t0;
+  s.endCtx = at + f; s.n.sEnd = at + Math.min(f * 0.5, 0.12) - run.t0;
 }
 function sing(i, t, thumb) {
   const n = run.notes[i], way = run.way;
@@ -281,7 +292,9 @@ function up(thumb, t) {
   if (!run) return;
   run.thumbs.delete(thumb);
   const c = run.cur;
-  if (c && c.thumb === thumb && run.t0 + t < c.endCtx) cut(c, run.t0 + t, LIFT_F);
+  const at = run.t0 + t;
+  const f = run.release === "quick" ? LIFT_F : run.release === "smooth" ? 0.25 : Math.min(0.6, Math.max(0.4, c ? c.endCtx - at : 0));
+  if (c && c.thumb === thumb && at < c.endCtx) cut(c, at, f);
 }
 
 // ---------- thumbs ----------
