@@ -114,12 +114,16 @@ export const rateBpm = (base: number, rate: number): number => Math.max(20, Math
  * Sounds whose band is a PRE-RECORDED one (the coming CAPELLA recorded pilot): they cannot be dragged to any tempo, so LISTEN offers the three
  * steps SLOW · NORMAL · FAST instead of the slider (the owner, 2 Dec 2026). Add the sound's id here when the pilot lands.
  */
-export const RECORDED_SOUNDS: ReadonlySet<string> = new Set<string>();
-/** The three steps' rates over the game's tempo (the piece's own SLOW and FAST where it has them, else 0.75 and 1.25). */
+// D1318: CAPELLA · RECORDED (the recorded Gloria, recorded-band.ts).
+export const RECORDED_SOUNDS: ReadonlySet<string> = new Set<string>(["capellaRec"]);
+/**
+ * The three steps' rates over `base` (the tempo PLAY would play: the piece's step chosen), so that rateBpm(base, rate) is the step's own
+ * tempo whichever step was chosen (D1318: a recording exists at exactly those three); the piece's own SLOW and FAST where it has them,
+ * else 0.75 and 1.25.
+ */
 export function stepRates(id: string, base: number): { slow: number; normal: number; fast: number } {
   const s = stepTempi(id);
-  const d = s ? s.default : base;
-  return s ? { slow: s.slow / d, normal: 1, fast: s.fast / d } : { slow: 0.75, normal: 1, fast: 1.25 };
+  return s ? { slow: s.slow / base, normal: s.default / base, fast: s.fast / base } : { slow: 0.75, normal: 1, fast: 1.25 };
 }
 
 /** "HEAR IT FROM BAR n": where LISTEN begins after the crowd left at bar `failedBar`: two bars before it (never before bar 1). */

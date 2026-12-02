@@ -107,7 +107,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     // D357: a new note on a recorded pipe enters its speech near where it sounds (SampledInstrument.speak).
     // D1164: an organist's trill note: the pipe's speech entered past its slow build (TRILL_KEY_SKIP s), a short soft onset.
     const from = r.onset + ((cf && !p.slur) || sp ? choroSkip(r.speech, !!p.legato) : p.trillKey && !plucked ?speakFrom(inst, r) + MECH.organTrillEntry : p.legato && !plucked ? (entry ? entry.skip : 0.25) : plucked ? lhSkip : speakFrom(inst, r));
-    src.start(t + (choir?.delay ?? 0), from + (p.voxTwin ? (p.voxTwin * 0.61) % 1.1 : 0));
+    src.start(t + (choir?.delay ?? 0), from + (p.voxTwin ? (p.voxTwin * 0.61) % 1.1 : 0) + (p.skipIn ?? 0));
     srcs.push({ src, set, m, mult });
     if (chain) self.chainOn(src, g, gain, r, chain, t, from, end + 0.5, midi, 440 * 2 ** ((m - 69) / 12), pt.syllable ? scoopShift(p.legato && p.from !== undefined ? (p.from - midi) * 100 : -pt.syllable.scoop, (p.legato && p.from !== undefined ? Math.sign(midi - p.from) || 1 : 1) * pt.syllable.over, p.legato ? voxGlide : 0.07) : 0, mix, bag, (s) => srcs.push({ src: s, set, m, mult }));
     return g;

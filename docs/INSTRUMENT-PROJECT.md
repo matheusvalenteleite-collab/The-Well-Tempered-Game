@@ -331,6 +331,27 @@ every movement: no singer's or continuo's note ever cut. Memory: the continuo ce
 copies of their sets kept to their looped length (capCello, capVln, capVla, capFl, capTpt; the same sound, -102 dB); the biggest
 chorus Et in terra pax 60.5/61.3 MB, the rest at or under ~60. Test: test/d1278-capella-seats.test.ts.
 
+**2 Dec, after the owner's "artificial, robotic, digital" (D1316-D1317):** the A/B/C ceiling page,
+https://claude.ai/artifact/ENbk3sHu388qmxUM4b7dQx (answers in its db: `answers/<kyrie|gloria|domine|crucifixus>` → best, why).
+B's engine is on capella-wip and inert unless a patch sets it (`ensemble`, `humanize`, `phrase` in patch-types.ts; band-phrase.ts);
+C's renderer is `tools/playback/capella/offline_render.py` (VSCO 2 CE full; the docstring says exactly what it does). Scratch renders
+were in /tmp and are gone with the container; re-render with render.cjs (PRE must call `loadCapellaReadings()`, restart vite first).
+A finding from C worth testing whatever wins: the game's articulation detaches nearly every note; a more legato reading of the
+long-note lines may matter as much as the samples.
+
+**2 Dec, the recorded Gloria (D1312, D1318-D1319; the owner chose C):** CAPELLA · RECORDED (`capellaRec`) on bwv232-04 only. How to
+remake the band's files (after a change to the notes, the articulation or the mix):
+1. The notes: `render.cjs` with `LIST` = [["capellaRec","bwv232-04",true]], `NOTES=1 STEP=<slow|default|fast> MUTE=9,10,11,12,13
+   MAXS=400 MIX=computer TUNING=1 DRUMS=none`, PRE loading the CAPELLA readings (`loadCapellaReadings`), into a log dir; and at
+   `STEP=default` each orchestral voice alone (MUTE every other) into a per-voice log dir (the levels). Render from a separate worktree:
+   an edit in the tree reloads vite mid-render.
+2. The singers: CAPELLA 2's stems (claude/capella2-gloria-stems, D1313: FLAC, 48 kHz, 0.5 s before tick 0, dry).
+3. `python3 -I tools/playback/capella/recorded_band.py stems <VSCO-2-CE> <log> <logv> <stems>` then `... mix <St Nicolaes IR>
+   <stems> <singers> <log> public/recorded/bwv232-04`, and copy each step's `len` from index.json into recorded-band.ts
+   RECORDED_BANDS.seconds (the test checks them).
+The sync check: `render.cjs REC=1 STEP=default SR=48000` renders the game playing the recording (compare its onsets with the live band's).
+A recorded band on another piece: its files the same way, a RECORDED_BANDS row and capella-sounds.ts RECORDED_PIECES.
+
 **Next:**
 1. The owner's verdict on CAPELLA's morning page (CAPELLA 2's: Gloria, Et resurrexit, Qui sedes, Domine Deus, Credo, Quoniam).
 2. The line-up by piece for Bach's other vocal and orchestral works: the cantatas, the Passions, the Magnificat, the orchestral
