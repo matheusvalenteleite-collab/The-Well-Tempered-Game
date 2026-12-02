@@ -118,7 +118,7 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
     return smp === "brassTrumpet" || smp === "brassTrombone" ? "brass" : smp === "trialFlute" ? "flute" : smp === "trialClarinet" ? "reed" : smp === "jazzBass" ? "bass" : smp === "choroGuitar" ? "plucked" : "piano";
   }
   // D523: ABBEY ROAD's piano the piano's, the guitars and the bass a finger sliding along the string.
-  if (presetId === "abbeyRoad") return patch?.sample === "piano" ? "piano" : "bass";
+  if (presetId === "abbeyRoad" || presetId === "beatles") return patch?.sample === "piano" ? "piano" : "bass";
   // D525: KRAUTROCK's likewise, its combo organ an organ's. D1017: its synthesizer (the synth lane) a synthesizer's portamento and
   // its Moog bass the bassist's slide (a step glided, a wider move struck afresh: a portamento over a leap stayed 30-40 cents
   // flat for most of the note, measured), no longer the organ's coulé and mordent (the combo organ, unseated now, an organ's).

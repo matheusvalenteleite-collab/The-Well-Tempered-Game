@@ -691,6 +691,35 @@ export const PRESETS: Preset[] = [
     chain: BAND_CHAINS.abbeyRoad,
     slim: BAND_SLIM,
   },
+  // D1262, BEATLES: ABBEY ROAD's studio with the Beatles' own line-up (D1260's analysis, the owner's "choose best", D1261): George's
+  // guitar (the Gretsch, left) on the top voice in place of the Moog, John's electric guitar second (right, a little crunch), the
+  // rock piano on the tenor in place of the Hammond (its onset sounds a tenor line: Goldberg 4's tenor 8.2 -> 0.0 LU under the
+  // loudest voice, I/16's 7.0 -> 0.0), Paul's bass with its long notes held (D1095's hold); the trumpet on five voices; ABBEY
+  // ROAD's drums. A sound of its own beside ABBEY ROAD, which stays as it is. Its seats for the pieces with seats of their own
+  // are ABBEY ROAD's, the same players (mergeSeats). Level: 1.5 dB under ABBEY ROAD's (the mix was 0.4-2.2 LU louder on a phone).
+  {
+    id: "beatles",
+    name: "BEATLES",
+    gain: 0.93 * 10 ** (-1.5 / 20),
+    phoneGain: 0.87 * 10 ** (-1.5 / 20),
+    slots: ["a2Guitar", "a3John", "a2Trumpet", "a3Keys", "a3Bass"],
+    groove: "abbeyRock",
+    kit: "rock",
+    room: 0,
+    fx: "studio",
+    by: {
+      1: [["a2Guitar", 0]],
+      2: [["a2Guitar", 0], ["a3Bass", 0]],
+      3: [["a2Guitar", 0], ["a3John", 0], ["a3Bass", 0]],
+      4: [["a2Guitar", 0], ["a3John", 0], ["a3Keys", 0, 1.2], ["a3Bass", 0]],
+      5: [["a2Guitar", 0], ["a3John", 0], ["a2Trumpet", 0], ["a3Keys", 0], ["a3Bass", 0]],
+    },
+    // I/4's five voices (today's band has John and the bass 8.3 LU under the loudest voice alone, D645's 6): John +8.5 dB, the piano +3.5, the bass +5 (bass 5.7, piano 5.9, John 6.3).
+    pieces: { wtc1f04: { 5: [["a2Guitar", 0], ["a2Trumpet", 0], ["a3John", 0, 2.7], ["a3Keys", 0, 1.5], ["a3Bass", 0, 1.78]] } },
+    chain: BAND_CHAINS.beatles,
+    // D1262: the plucked notes cut at 2 s, not 3 (BAND_SLIM's): with the piano and two guitars the worst piece held 26.6 MB decoded (D540: 25); 20.3 so.
+    slim: { ...BAND_SLIM, pluckedS: 2 },
+  },
   // D543 (approved, D560), KRAUTROCK: Plank's Star Studio / Can's Inner Space, 1971-72 (STUDY.md §1; D525's before it): the
   // combo organ, the Moog bass, the fuzz guitar, the Mellotron flute, the phased clean guitar (the organ on the upper inner
   // voice of four and five; the band's signature instrument opens); the motorik drums (groove "motorik") always with it.
@@ -951,7 +980,7 @@ export function mergeSeats(table: SeatTable) {
     const seats = table[p.id];
     if (!seats) continue;
     const merged: Record<string, Partial<Record<number, readonly Slot[]>>> = { ...(p.pieces ?? {}) };
-    for (const [f, byCount] of Object.entries(seats)) merged[f] = { ...(merged[f] ?? {}), ...byCount };
+    for (const [f, byCount] of Object.entries(seats)) merged[f] = p.id === "beatles" ? { ...byCount, ...(merged[f] ?? {}) } : { ...(merged[f] ?? {}), ...byCount }; // D1262: BEATLES' own seats win over the ones derived from ABBEY ROAD's
     p.pieces = merged;
   }
 }

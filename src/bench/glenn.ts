@@ -84,7 +84,7 @@ export function exprFamily(presetId: string): ExprFamily {
   // D520 SALSA: the piano and the bass struck and plucked (its horns tongued: Patch.bow).
   if (presetId === "salsa" || presetId === "chorinho") return "plucked";
   // D523: ABBEY ROAD likewise (struck and plucked).
-  if (presetId === "abbeyRoad" || presetId === "krautrock") return "plucked";
+  if (presetId === "abbeyRoad" || presetId === "beatles" || presetId === "krautrock") return "plucked";
   // D521: BOSSA NOVA likewise (the guitar, the piano and the bass plucked or struck; the flute tongued: Patch.bow).
   if (presetId === "bossaNova") return "plucked";
   // D588: VAUDEVILLE on top its xylophone (struck: one player's over-legato); D589 FLUTE & HARP its flute and D590 ORCHESTRA

@@ -388,7 +388,7 @@ Lewisohn, *The Complete Beatles Recording Sessions*, 1988, and Babiuk, *Beatles 
 3. The questions for the owner: which fourth instrument; the Moog in or out; the guitars' two characters.
 Constraints held throughout: no notes added; loudness never by the score; the bass audible on a phone (D645's 6 LU).
 
-**Built, developer view only (D1261, 2 Dec):** the owner's "choose best": rock piano on the tenor, George's guitar on top (no Moog), John's guitar second, Paul's bass held. Reach it: developer view (unlock) > ABBEY ROAD: BEATLES (DEV) > ON; the page reloads; play any piece on ABBEY ROAD. Before it reaches players: D645's bass gap and D1097's inner-voice audit on the new seats; the owner plays it in the game.
+**Built (D1261, 2 Dec; since D1262 a sound in the picker named BEATLES, for every player, the switch withdrawn):** the owner's "choose best": rock piano on the tenor, George's guitar on top (no Moog), John's guitar second, Paul's bass held. Reach it: the sound picker, BEATLES beside ABBEY ROAD. Measured on a phone (D1261). Still to do: D645's bass gap and D1097's inner-voice audit on the new seats; the owner plays it in the game.
 
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 
