@@ -1,4 +1,5 @@
 /** The sounds (PRESETS), their seats, the trial sounds, and the octave seats merged in. Moved from sound.ts (code audit, Phase 2, D1119); move only. */
+import { capellaPieces } from "./capella-seats.ts";
 import { BAND_CHAINS, type ChainSpec } from "../band-fx.ts";
 import type { Slim } from "../sampled.ts";
 import { OCTAVE_SEATS } from "../octave-seats.ts";
@@ -866,17 +867,8 @@ function capellaPreset(id: string, name: string, choir: boolean): Preset {
       4: [[S, -0.18], [A, -0.06], [T, 0.06], [B, 0.18]],
       5: [[S, -0.18], [A, -0.06], [T, 0.06], [B, 0.18], ["capContinuo", 0.04]],
     },
-    pieces: {
-      // Flauto II, Oboe d'amore I, II (D1275: their own patches), Fagotto I, Violino I, II, Viola, Soprano I, II, Alto, Tenore, Basso, Continuo; flute I (doubling oboe d'amore I).
-      "bwv232-01": {
-        13: [["capFlute", 0.3], ["capOboeDamore", 0.22], ["capOboeDamore2", 0.34], ["capBassoon", 0.12], ["capViolin", -0.45], ["capViolin", 0.45], ["capViola", -0.28], [S, -0.18], [S, -0.09], [A, 0], [T, 0.09], [B, 0.18], ["capContinuo", 0.04], ["capFlute", 0.26]],
-      },
-      // Tromba I-III, Timpani, Flauto II, Oboe I, Violino I, II, Viola, Soprano I, II, Alto, Tenore, Basso, Continuo; flute I (of oboe I),
-      // oboe II (of flute II), bassoons I, II (of the continuo).
-      "bwv232-12": {
-        15: [["capTrumpet", -0.22], ["capTrumpet", -0.15], ["capTrumpet", -0.08], ["capTimpani", -0.32], ["capFlute", 0.3], ["capOboe", 0.22], ["capViolin", -0.45], ["capViolin", 0.45], ["capViola", -0.28], [S, -0.18], [S, -0.09], [A, 0], [T, 0.09], [B, 0.18], ["capContinuo", 0.04], ["capFlute", 0.26], ["capOboe2", 0.34], ["capBassoon", 0.12], ["capBassoon", 0.16]],
-      },
-    },
+    // D1278: every movement of the Mass (capella-seats.ts, the orchestra session's).
+    pieces: capellaPieces(S, A, T, B),
   } as Preset;
 }
 

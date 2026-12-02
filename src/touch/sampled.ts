@@ -110,6 +110,8 @@ export const PERIOD: Record<string, Bake> = {
   // D365: a solo viola (TinySOL, IRCAM, CC BY 4.0), in place of VSCO 2 CE's viola section: one player to a part.
   consortViola: { folder: "violaSolo", rate: 32000, lp: 11000, bits: 16, loop: true },
   consortCello: { folder: "cello", rate: 32000, lp: 11000, bits: 16, loop: CELLO_LOOP },
+  // D1278, CAPELLA's continuo cello: the same, only its first 2.4 s kept (its made loop, 0.8-2.0 s, lies within: the same sound, half the memory).
+  capCello: { folder: "cello", rate: 32000, lp: 11000, bits: 16, loop: CELLO_LOOP, keepS: 2.4 },
   // D1011 (provisional number), STRING CONSORT's own violin and cello (tools/playback/consort/build_consort.py): TinySOL's solo violin and
   // cello (IRCAM, CC BY 4.0) as the viola, ordinario mf, every two or three semitones, retuned and levelled when built, held on the made loop.
   // STRING CONSORT's alone: the VSO2 violin and the Freesound cello above stay the other sounds' (BAROQUE BAND, ORCHESTRA & ORGAN, ...).
@@ -746,7 +748,7 @@ export const TIMP_MIDIS: readonly number[] = [41, 47, 49, 52, 55];
 /** The folder of public/samples a set's files are in (D297: a period set's, its folder's; D514: a kit's, drums/<kit>; D523: the rock kit's). */
 export const folderOf = (set: string) => (set === ROCK_KIT_SET ? "drums/bigRusty" : (KIT_FOLDER[set as KitSet] ?? LAYER_SET[set]?.folder ?? PERIOD[set]?.folder ?? set));
 
-export type SampledId = "cvGuitar" | "cvGuitarLow" | "rockBassHeld" | "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp" | "capViolin" | "capViola" | "capViolone" | "capFlute" | "capSC" | "capAC" | "capTC" | "capBC";
+export type SampledId = "cvGuitar" | "cvGuitarLow" | "rockBassHeld" | "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp" | "capViolin" | "capViola" | "capViolone" | "capFlute" | "capSC" | "capAC" | "capTC" | "capBC" | "capCello";
 
 export interface SampledInstrument {
   /** The recordings (a folder of public/samples). */
@@ -946,6 +948,7 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   consortViolin: { set: "consortViolin", plucked: false, gain: 2.2 },
   consortViola: { extend: { up: 5 }, set: "consortViola", plucked: false, gain: 2.2, bowLayers: { pp: "violaSoloPp", ff: "violaSoloFf", spicc: "consortViolaSpicc" } },
   consortCello: { extend: { up: 5 }, set: "consortCello", plucked: false, gain: 2.2 },
+  capCello: { extend: { up: 5 }, set: "capCello", plucked: false, gain: 2.2 },
   // D1011: STRING CONSORT's own (TinySOL, every two or three semitones: the violin G3-C#7, the cello C2-D#5, read 5 over as the old
   // cello was). Gains matched to the recordings they replace (the mean level of a chromatic scale over the voices' own range, each
   // note 0.5 s, the engine on a phone: at 2.2 the violin B3-B5 1.7 dB over the VSO2 violin, the cello C2-E4 1.4 dB under the old).

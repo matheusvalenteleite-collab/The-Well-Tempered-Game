@@ -63,7 +63,9 @@ export const CAPELLA_ORCHESTRA = {
   capViolin: P({ ...STRING, osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], level: 0.6, sample: "consortViolin" }),
   capViolin2: P({ ...STRING, osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], level: 0.6, sample: "consortViolin" }),
   capViola: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3.2, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.6, sample: "consortViola" }),
-  capContinuo: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.45, sample: "consortCello", phoneLift: CELLO_PHONE_LIFT }),
+  capContinuo: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.45, sample: "capCello", phoneLift: CELLO_PHONE_LIFT }),
+  /** D1278: the Domine Deus's continuo pizzicato (the parts' marking): VSCO's cello section plucked, at the bowed cello's loudness (measured: Domine Deus bars 1-12, the continuo alone). */
+  capContinuoPizz: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.5 }], filter: { freq: 3, q: 1, env: 1.5, envDecay: 0.08 }, amp: { a: 0.003, d: 0.8, s: 0, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.3, sample: "consortCelloPizz", one: {}, phoneLift: { hz: 700, db: 10 } }),
   capOboe: OBOE,
   capOboe2: OBOE2,
   capOboeDamore: OBOE,
