@@ -14,11 +14,11 @@ import { pieceLevel } from "../src/touch/sound.ts";
 const CANONS: Readonly<Record<string, string>> = {
   "bwv1079-2": "bachBrass",
   "bwv1079-3a": "gameboy",
-  "bwv1079-3b": "vaudeville",
+  "bwv1079-3b": "fluteHarp",
   "bwv1079-3c": "salsa",
   "bwv1079-3d": "berlinSchool",
   "bwv1079-3e": "abbeyRoad",
-  "bwv1079-4": "vaudeville",
+  "bwv1079-4": "oboeTrio",
   "bwv1079-6": "bachBrass",
   "bwv1079-7": "vocalSynth",
   "bwv1079-9": "chorinho",

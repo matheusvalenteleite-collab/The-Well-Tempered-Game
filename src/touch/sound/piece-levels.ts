@@ -110,7 +110,6 @@ export const MO_LEVELS: Readonly<Record<string, Readonly<Record<string, { phoneG
   bachBrass: { "bwv1079-2": { phoneGain: 1.2 }, "bwv1079-6": { phoneGain: 1.34 } },
   salsa: { "bwv1079-3c": { phoneGain: 0.88 } },
   berlinSchool: { "bwv1079-3d": { phoneGain: 0.88 } },
-  vaudeville: { "bwv1079-4": { phoneGain: 1.13 } },
   vocalSynth: { "bwv1079-7": { phoneGain: 0.85 } },
   super16: { "bwv1079-8a": { phoneGain: 0.85 }, "bwv1079-8b": { phoneGain: 0.85 }, "bwv1079-8c": { phoneGain: 0.85 }, "bwv1079-8d": { phoneGain: 0.85 } },
 };
