@@ -14,6 +14,7 @@ import { expressiveAll, preset, registerAll, toneAll } from "../../touch/sound.t
 import { styleOf } from "../../touch/phrasing.ts";
 import { metricPlace, slurShapeDb } from "../../touch/whole-reading.ts";
 import { inBar } from "../../touch/fugue.ts";
+import { sungAt } from "../../touch/sung.ts";
 import { dbToLevel } from "../../touch/practice.ts";
 import { HARD_RAMP_MS, hardDb, type HardFamily, hardForAccent } from "../../touch/hard-tap.ts";
 import { HARP_GLISS, harpNow } from "../harp-gliss.ts";
@@ -89,6 +90,12 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
   if (sg) expr = { ...expr, stage: sg };
   // D576: the entry's unison double on the player's note too (by the note's place in the piece alone, right or wrong alike).
   expr = { ...expr, ...self.unisonPlay(self.voiceOf(h.k, i), notes[i].on, voiceV.pan ?? 0) };
+  // D1308 (trial): the player's own line sings its words where the sound's singers do (CAPELLA, Patch.vox): the written syllable of the
+  // note's place, right or wrong alike (its vowel, its consonants, a breath before a phrase); never the band's phrasing (D1271).
+  if (voiceV.patch?.vox) {
+    const sw = sungAt(self.f, self.voiceOf(h.k, i), notes[i].on);
+    if (sw) expr = { ...expr, sung: sw };
+  }
   // D577: and the sound's growth with the form on the player's note as on the band's (its shelf and its room; the
   // episodes' veil, a lowpass, the band's alone: the player's held note keeps its own expression stage).
   if (self.growth) {

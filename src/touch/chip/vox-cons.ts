@@ -66,6 +66,8 @@ export interface VoxCtx {
   breath: number;
   /** D1273: the singer's recorded consonants' folder (SampledInstrument.cons), if any. */
   consFolder?: string;
+  /** D1308: the player's own note (Play.lead), struck now: no time before the beat to sing its consonants in. */
+  live?: boolean;
   /** D1273: a number that varies from note to note (which of a consonant's two takes). */
   seed?: number;
 }
@@ -188,14 +190,15 @@ function cons(c: VoxCtx, k: Cons, a: number, b: number, vowelNext: boolean) {
 export function voxOnset(c: VoxCtx, s: Sung) {
   const now = c.self.ctx.currentTime;
   const lead = onsetSeconds(s.onset);
-  if (s.breath && c.breath > -60) {
+  if (s.breath && c.breath > -60 && !c.live) {
     // An inhale: soft, breathy noise, ending a little before the consonants (`breath`: its dB against the vowel; the consonants' trim aside).
     const b1 = c.t - lead - 0.08;
     noiseThrough(c, "bandpass", 1300, 0.5, b1 - 0.28, b1, c.breath - c.consDb, 0.12, 0.08);
   }
   if (!s.first || !s.onset.length) return;
   let a = Math.max(now, c.t - lead);
-  const scale = lead > 0 ? (c.t - a) / lead : 1;
+  // D1308: a live note's consonants from the tap itself, over the vowel's first moments (no latency added), at least 0.6 of their length.
+  const scale = lead > 0 ? Math.max(c.live ? 0.6 : 0, (c.t - a) / lead) : 1;
   for (const [i, k] of s.onset.entries()) {
     const d = CONS_S[k] * (s.onset.length > 1 ? 0.8 : 1) * scale;
     cons(c, k, a, a + d, i === s.onset.length - 1);

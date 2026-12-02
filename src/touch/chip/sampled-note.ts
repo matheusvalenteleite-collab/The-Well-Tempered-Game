@@ -9,6 +9,8 @@ import { windOf, windTongue, windVib } from "../wind-art.ts";
 export const TRILL_KEY_ATTACK = 0.012;
 import type { Bag } from "./bag.ts";
 import { trillGate, trillSteps } from "./trill-shape.ts";
+import { BEND, bendMix, neighbours, type Vowel } from "../vox-bend.ts";
+import type { SynthCmd } from "../synth-hands.ts";
 import { type BowCmd, dampMulFor, LIFT_TAU, rampTrim, RELEASE_MAX_S, type Sounding, UNDAMPED_TAU } from "./damping.ts";
 import { halt, oneInstrument, organSwell, PHONE_VOICES, PLENO_SCALE, scoopShift, soundingPitch } from "./basics.ts";
 import { BLOOM, bloomOf, type GuitarCmd, HARD_PICK, isGuitarSample, LEFT_HAND } from "../guitar.ts";
@@ -123,6 +125,22 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
       return play(ls, near, r, 1, 0);
     };
     bowL = { mf: g0, pp: lay(bl.pp), ff: lay(bl.ff) };
+  }
+  // D1308 (trial): the player's sung note's vowel bent by the thumb's push (vox-bend.ts): its darker and brighter neighbours' recordings
+  // beside the written vowel's, at the same pitch, entered alike, silent until pushed; a neighbour not yet loaded is asked for and left out.
+  let vbend: { main: GainNode; dark?: GainNode; bright?: GainNode } | null = null;
+  if (pt.vox && p.lead && p.sung && !plucked) {
+    const nb = neighbours(p.sung.vowel as Vowel);
+    const vowelSet = (x: Vowel) => (x === "a" ? inst.set : inst.vowels?.[x]);
+    const lay = (x?: Vowel) => {
+      const vs = x ? vowelSet(x) : undefined;
+      const m = vs ? nearestSample(vs, midi) : null;
+      if (!vs || m === null || Math.abs(m - midi) > (inst.maxShift ?? 3)) return undefined;
+      const r = loaded(vs, m);
+      if (!r) return void loadOne(ctx, vs, m);
+      return play(vs, m, r, 1, 0);
+    };
+    vbend = { main: g0, dark: lay(nb.dark), bright: lay(nb.bright) };
   }
   // D502, BACH BRASS: the second dynamic layer (SampledInstrument.blend: the piano recording at the same pitch) with
   // the forte, crossfaded by the note's brassiness (the player's landing, else the band's reading's level), at equal
@@ -415,7 +433,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   }
   // D1270 (trial): the sung syllable's consonants and the breath (vox-cons.ts), into the note's dynamics.
   if (pt.vox && p.sung) {
-    const vc = { self, bag, out: dyn, t, end, peak: top, f0: baseHz, buffer: rec.buffer, rate: srcs[0].src.playbackRate.value, steady: rec.onset + 0.45, consFolder: inst.cons, seed: midi * 7 + Math.round(at * 13), consDb: pt.vox.cons - (p.voxTwin ? 4 : 0), breath: p.voxTwin ? -99 : pt.vox.breath };
+    const vc = { self, bag, out: dyn, t, end, peak: top, f0: baseHz, buffer: rec.buffer, rate: srcs[0].src.playbackRate.value, steady: rec.onset + 0.45, consFolder: inst.cons, seed: midi * 7 + Math.round(at * 13), consDb: pt.vox.cons - (p.voxTwin ? 4 : 0), breath: p.voxTwin ? -99 : pt.vox.breath, ...(p.lead ? { live: true } : {}) };
     voxOnset(vc, p.sung);
     voxCoda(vc, p.sung, voxClose);
   }
@@ -769,8 +787,16 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
       for (const l of lfos) halt(l, now + ring + 0.2);
     }
   };
+  // D1308: the push's answer (Sounding.synth "push"): the three vowels crossfaded, the level kept (vox-bend.ts bendMix); flick and shake nothing.
+  const vboxCmd = (cmd: SynthCmd) => {
+    if (stopped || !vbend || cmd.kind !== "push") return;
+    const mx = bendMix((cmd.v < 0 && !vbend.dark) || (cmd.v > 0 && !vbend.bright) ? 0 : cmd.v);
+    const now = ctx.currentTime;
+    for (const [gn, x] of [[vbend.main, mx.main], [vbend.dark, mx.dark], [vbend.bright, mx.bright]] as const) if (gn) (gn.gain.cancelScheduledValues(now), gn.gain.setTargetAtTime(x, now, BEND.tau));
+  };
   return {
     ...(bowL ? { bow: bowCmd } : {}),
+    ...(vbend ? { synth: vboxCmd } : {}),
     ...(gs ? { guitar: guitarCmd } : {}),
     shape,
     stop: (when = ctx.currentTime, how?: GiveWay) => {
