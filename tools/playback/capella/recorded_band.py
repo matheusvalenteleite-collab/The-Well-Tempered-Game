@@ -128,8 +128,10 @@ def mix(irp, stemd, singd, logd, outd, steps):
                 p = os.path.join(singd, f"gloria-{step}-v{v}.flac")
                 if os.path.exists(p):
                     j = json.load(open(p[:-5] + ".json"))
-                    assert abs(j.get("preroll", PRE_S) - PRE_S) < 1e-6 and j.get("sr", SR) == SR, (p, j.get("preroll"), j.get("sr"))
-                    x = R.decode(p)[:n]
+                    assert j.get("sr", SR) == SR and j.get("preroll", PRE_S) <= PRE_S + 1e-6, (p, j.get("preroll"), j.get("sr"))
+                    # a shorter pre-roll (FAST's count-in is shorter than PRE_S) padded to PRE_S
+                    lead = int(round((PRE_S - j.get("preroll", PRE_S)) * SR))
+                    x = np.vstack([np.zeros((lead, 2)), R.decode(p)])[:n]
                     sing[v] = np.pad(x, ((0, n - len(x)), (0, 0)))
         bass = {nm for nm in orch if nm.split("@")[0] in R.BASS_PATCHES}
         rep = {"secs": round(secs, 3), "len": n / SR, "cal_db": round(20 * math.log10(cal), 2), "singers": sorted(sing), "files": {}}
@@ -159,7 +161,7 @@ def mix(irp, stemd, singd, logd, outd, steps):
                 rep["files"][f"{who}-{name}"] = {"lufs": round(R.lufs(y), 1), "peak_db": round(20 * math.log10(max(pk, 1e-9)), 1), "kb": os.path.getsize(path) // 1024}
         index[step] = rep
         print(step, json.dumps(rep)[:600], file=sys.stderr)
-    json.dump(index, open(os.path.join(outd, "index.json"), "w"), indent=1)
+        json.dump(index, open(os.path.join(outd, "index.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ import { stepTempi, type TempoStep } from "../tempo-steps.ts";
 /** The recorded pieces: the sound that plays them and the voices a player may take (a file each). */
 export const RECORDED_BANDS: Readonly<Record<string, { sound: string; voices: readonly number[]; seconds: Readonly<Record<TempoStep, number>> }>> = {
   // `seconds`: each step's files' length (public/recorded/<id>/index.json `len`), against which a browser's untrimmed encoder lead is read.
-  "bwv232-04": { sound: "capellaRec", voices: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], seconds: { slow: 0, default: 112.21429166666667, fast: 0 } },
+  "bwv232-04": { sound: "capellaRec", voices: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], seconds: { slow: 149.536875, default: 112.71429166666667, fast: 83.85208333333334 } },
 };
 /** A recording's own length (s) at a bpm (0: unknown, no lead read). */
 export function recordedSeconds(id: string, bpm: number): number {

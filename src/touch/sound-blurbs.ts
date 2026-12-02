@@ -184,6 +184,8 @@ export const AUDITION_SOUNDS: readonly string[] = [
   "vocalSynth", "soloVoices",
   // D1310: CAPELLA's two, on their own phrase (the Mass's: Cum Sancto Spiritu's first bars; I/2 has no words to sing).
   "capella", "capellaChoir",
+  // D1318: CAPELLA · RECORDED's, the recorded Gloria's choir entering (bar 29).
+  "capellaRec",
 ];
 
 /** A sound's audition clip, relative to the page (fetched only when the player taps it: never preloaded, never in sample memory); null for a sound without one. */

@@ -250,6 +250,17 @@
    "drums": "house",
    "strokes": 30,
    "bytes": 21429
+  },
+  "capellaRec": {
+   "lufs": -23,
+   "peakDb": -6.2,
+   "gainDb": -4.7,
+   "drums": "none",
+   "strokes": 0,
+   "bytes": 21429,
+   "notes": [
+    "D1318: CAPELLA \u00b7 RECORDED's own phrase, the recorded Gloria's band (phone mix, NORMAL) from bar 29, the choir's tutti entry: public/recorded/bwv232-04/default-all-phone.mp3 cut at 30.71 s, then this encoder"
+   ]
   }
  }
 }

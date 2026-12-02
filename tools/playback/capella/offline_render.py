@@ -376,7 +376,7 @@ def lufs_f32(path, sr):
 
 
 def lufs(x, sr=SR):
-    p = os.path.join(CACHE, "_lufs.f32")
+    p = os.path.join(CACHE, f"_lufs{os.getpid()}.f32")
     x.astype(np.float32).tofile(p)
     v = lufs_f32(p, sr)
     os.remove(p)
