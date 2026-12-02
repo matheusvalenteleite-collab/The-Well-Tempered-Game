@@ -17,21 +17,42 @@
 import type { ProtoGame } from "../proto-game.ts";
 import type { Chip } from "../../touch/chip.ts";
 import { stepTempi, type TempoStep } from "../tempo-steps.ts";
+import { POP_CHOIR_INDEX } from "./pop-choir-pieces.ts";
 
-/** A recorded piece (D1318); `prepared` (D1360): the player's line is sung in advance too, its seat's pan and the recording's room. */
+/**
+ * A recorded piece (D1318); `prepared` (D1360, D1364): every line sung in advance and stored as its singer's own track (a "stem":
+ * `<step>-solo-v<n>.ogg`, Opus 16 kbps mono, dry and levelled, D1363), the game mixing the band from them as it plays (each line's seat
+ * `pans`, one room `room` under them all, the phone's filters: the mix tools/playback/popchoir/build.py made before), the player's line
+ * from its own stem (prepared-line.ts).
+ */
 export interface RecordedPiece {
   sound: string;
   voices: readonly number[];
   seconds: Readonly<Record<TempoStep, number>>;
   prepared?: { pans: readonly number[]; room: string };
 }
-/** D1360: Fugue I/1's POP CHOIR files' lengths (public/recorded/wtc1f01/index.json `len`). */
-const SECONDS_WTC1F01: Readonly<Record<TempoStep, number>> = { slow: 180.8134375, default: 137.5121875, fast: 98.813 };
+/** D1364: POP CHOIR's room, under every piece's singers (made by build.py's first version, D1360). */
+export const POP_ROOM = "recorded/ir/pop-plate.wav";
+/** D1364: SOLO VOICES' row by the number of lines (presets.ts soloVoices `by`; five: the continuo, Tiger's second colour, near the middle). */
+export const POP_PANS: Readonly<Record<number, readonly number[]>> = {
+  2: [-0.1, 0.1],
+  3: [-0.15, 0, 0.15],
+  4: [-0.18, -0.06, 0.06, 0.18],
+  5: [-0.2, -0.08, 0.04, 0.16, 0.06],
+};
+/** D1364: a POP CHOIR piece: every line playable, sung at the three steps (seconds: index.json `len`). */
+const pop = (lines: number, seconds: Readonly<Record<TempoStep, number>>): RecordedPiece => ({
+  sound: "popChoir",
+  voices: Array.from({ length: lines }, (_, k) => k),
+  seconds,
+  prepared: { pans: POP_PANS[lines], room: POP_ROOM },
+});
 /** The recorded pieces: the sound that plays them and the voices a player may take (a file each). */
 export const RECORDED_BANDS: Readonly<Record<string, RecordedPiece>> = {
   // `seconds`: each step's files' length (public/recorded/<id>/index.json `len`), against which a browser's untrimmed encoder lead is read.
-  "bwv232-04": { sound: "capellaRec", voices: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], seconds: { slow: 149.536875, default: 112.71429166666667, fast: 83.85208333333334 } },  // D1360: POP CHOIR on Fugue I/1: every line sung in advance (Saiun, Mimosa, Luther, Tiger), the player's too (prepared-line.ts).
-  wtc1f01: { sound: "popChoir", voices: [0, 1, 2, 3], seconds: SECONDS_WTC1F01, prepared: { pans: [-0.18, -0.06, 0.06, 0.18], room: "recorded/ir/pop-plate.wav" } },
+  "bwv232-04": { sound: "capellaRec", voices: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], seconds: { slow: 149.536875, default: 112.71429166666667, fast: 83.85208333333334 } },
+  // D1360, D1364: POP CHOIR (Saiun, Mimosa, Luther, Tiger): every line sung in advance, the player's too (prepared-line.ts).
+  ...Object.fromEntries(Object.entries(POP_CHOIR_INDEX).map(([id, x]) => [id, pop(x.lines, x.seconds)])),
 };
 /** A recording's own length (s) at a bpm (0: unknown, no lead read). */
 export function recordedSeconds(id: string, bpm: number): number {
@@ -64,7 +85,8 @@ export function recordedStep(id: string, bpm: number): TempoStep | null {
 
 /**
  * The recording for a run, or null (the live band plays): the piece recorded on this sound, the tempo one of its steps, one playable
- * voice played (or none: LISTEN, "all"), nothing muted, no takes behind. `phone`: the phone's mix.
+ * voice played (or none: LISTEN, "all"), nothing muted, no takes behind. `phone`: the phone's mix. D1364: a piece of stems answers
+ * `recorded/<id>/<step>-<who>.stems`, a name for its set of singers' tracks (stemUrls), the phone's mix made live.
  */
 export function recordedUrl(id: string, sound: string, bpm: number, played: readonly number[] | null, phone: boolean, o: { mute?: readonly number[]; backs?: number } = {}): string | null {
   const r = RECORDED_BANDS[id];
@@ -73,7 +95,17 @@ export function recordedUrl(id: string, sound: string, bpm: number, played: read
   if (!step) return null;
   const who = played === null || played.length === 0 ? "all" : played.length === 1 && r.voices.includes(played[0]) ? `v${played[0]}` : null;
   if (!who) return null;
+  if (r.prepared) return `recorded/${id}/${step}-${who}.stems`;
   return `recorded/${id}/${step}-${who}-${phone ? "phone" : "computer"}.mp3`;
+}
+
+/** D1364: a set's files (every line's stem at that step), or null (not a set). Pure. */
+export function stemUrls(url: string): { base: string; urls: string[]; skip: number | null; id: string; step: TempoStep } | null {
+  const m = /^recorded\/([^/]+)\/([a-z]+)-(all|v(\d+))\.stems$/.exec(url);
+  const r = m ? RECORDED_BANDS[m[1]] : undefined;
+  if (!m || !r?.prepared) return null;
+  const urls = r.prepared.pans.map((_, k) => `recorded/${m[1]}/${m[2]}-solo-v${k}.ogg`);
+  return { base: `recorded/${m[1]}/${m[2]}.stems`, urls, skip: m[4] === undefined ? null : +m[4], id: m[1], step: m[2] as TempoStep };
 }
 
 /** D1360: the player's line sung in advance for a run (one voice played on a `prepared` piece at one of its steps), or null. */
@@ -81,61 +113,194 @@ export function preparedUrl(id: string, sound: string, bpm: number, played: read
   const r = RECORDED_BANDS[id];
   if (!r?.prepared || r.sound !== sound || !played || played.length !== 1 || !r.voices.includes(played[0])) return null;
   const step = recordedStep(id, bpm);
-  return step ? `recorded/${id}/${step}-solo-v${played[0]}.mp3` : null;
+  return step ? `recorded/${id}/${step}-solo-v${played[0]}.ogg` : null;
 }
 
-/** The recordings fetched and decoded, by url (one kept: a new one lets the last go). */
-let cache: { url: string; buf: Promise<AudioBuffer | null>; ready: AudioBuffer | null } | null = null;
+/**
+ * D1364: a band of stems, ready: every line's track (the player's among them: `skip`, not in the band; null on LISTEN), each line's
+ * seat, the room (null: dry), the phone's mix or the computer's, the lowest line (the phone's shelf).
+ */
+export interface Stems {
+  kind: "stems";
+  bufs: readonly AudioBuffer[];
+  skip: number | null;
+  pans: readonly number[];
+  ir: AudioBuffer | null;
+  phone: boolean;
+  /** Each track's own length (s), against which an untrimmed encoder lead is read. */
+  seconds: number;
+}
+/** What a recording decodes to: one mixed file (the Gloria), or a set of stems (POP CHOIR). */
+export type BandAudio = AudioBuffer | Stems;
+export const isStems = (b: BandAudio): b is Stems => (b as Stems).kind === "stems";
+
+/** The recordings fetched and decoded, by url (one kept: a new one lets the last go). A set of stems is kept by its step (every voice). */
+let cache: { url: string; buf: Promise<readonly AudioBuffer[] | null>; ready: readonly AudioBuffer[] | null } | null = null;
+/** The rooms (one per url). */
+const rooms = new Map<string, { p: Promise<AudioBuffer | null>; ready: AudioBuffer | null | undefined }>();
+/** A recording's room fetched and decoded (once). */
+export function loadRoom(url: string, ctx: BaseAudioContext): Promise<AudioBuffer | null> {
+  let e = rooms.get(url);
+  if (!e) {
+    const entry: { p: Promise<AudioBuffer | null>; ready: AudioBuffer | null | undefined } = { p: Promise.resolve(null), ready: undefined };
+    entry.p = fetch(url)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((ab) => ctx.decodeAudioData(ab))
+      .catch(() => null)
+      .then((b) => ((entry.ready = b), b));
+    rooms.set(url, entry);
+    e = entry;
+  }
+  return e.p;
+}
+
+/** The set's view for a url (its tracks decoded): the player's line left out, the piece's seats and room. */
+function view(url: string, bufs: readonly AudioBuffer[], phone: boolean): Stems {
+  const st = stemUrls(url)!;
+  const r = RECORDED_BANDS[st.id];
+  return { kind: "stems", bufs, skip: st.skip, pans: r.prepared!.pans, ir: rooms.get(r.prepared!.room)?.ready ?? null, phone, seconds: r.seconds[st.step] ?? 0 };
+}
+
+const decoder = (ctx: BaseAudioContext, phone: boolean, ch: number): BaseAudioContext =>
+  phone && typeof OfflineAudioContext !== "undefined" ? new OfflineAudioContext(ch, 1, 24000) : ctx;
+const fetchDecode = (url: string, ctx: BaseAudioContext): Promise<AudioBuffer> =>
+  fetch(url)
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+    .then((ab) => ctx.decodeAudioData(ab));
 
 /**
  * Fetch and decode a recording (once; the last one's memory let go). A phone decodes it at 24 kHz (as BAND_SLIM keeps the band's own
- * recordings there: a slow Gloria then about 38 MB, not 77), a computer at its own rate.
+ * recordings there: a slow Gloria then about 38 MB, not 77), a computer at its own rate. D1364: a set of stems fetches every line's
+ * track and the room; if any cannot be had (a browser that cannot decode Opus), the live band plays (recordedFailed).
  */
-export function loadRecorded(url: string, ctx: BaseAudioContext, phone: boolean): Promise<AudioBuffer | null> {
-  if (cache?.url === url) return cache.buf;
-  const entry: { url: string; buf: Promise<AudioBuffer | null>; ready: AudioBuffer | null } = { url, buf: Promise.resolve(null), ready: null };
-  entry.buf = fetch(url)
-    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
-    .then((ab) => (phone && typeof OfflineAudioContext !== "undefined" ? new OfflineAudioContext(2, 1, 24000) : ctx).decodeAudioData(ab))
-    .then((b) => ((entry.ready = b), b))
-    .catch(() => (FAILED.add(url), null));
-  cache = entry;
-  return entry.buf;
+export function loadRecorded(url: string, ctx: BaseAudioContext, phone: boolean): Promise<BandAudio | null> {
+  const st = stemUrls(url);
+  const key = st ? st.base : url;
+  if (cache?.url !== key) {
+    const entry: { url: string; buf: Promise<readonly AudioBuffer[] | null>; ready: readonly AudioBuffer[] | null } = { url: key, buf: Promise.resolve(null), ready: null };
+    const room = st ? RECORDED_BANDS[st.id].prepared!.room : null;
+    entry.buf = (st
+      ? Promise.all([...st.urls.map((u) => fetchDecode(u, decoder(ctx, phone, 1))), loadRoom(room!, ctx)]).then((bs) => bs.slice(0, -1) as AudioBuffer[])
+      : fetchDecode(url, decoder(ctx, phone, 2)).then((b) => [b])
+    )
+      .then((b) => ((entry.ready = b), b))
+      .catch(() => (FAILED.add(key), null));
+    cache = entry;
+  }
+  return cache.buf.then((b) => (b ? (st ? view(url, b, phone) : b[0]) : null));
 }
 /** A recording asked for that could not be had (fetched or decoded): the live band plays. */
 const FAILED = new Set<string>();
-export const recordedFailed = (url: string): boolean => FAILED.has(url);
-/** A recording already decoded (null: not yet, or never asked for). */
-export function recordedReady(url: string): AudioBuffer | null {
-  return cache?.url === url ? cache.ready : null;
+export const recordedFailed = (url: string): boolean => FAILED.has(stemUrls(url)?.base ?? url);
+/** A recording already decoded (null: not yet, or never asked for). `phone`: a set's mix. */
+export function recordedReady(url: string, phone = false): BandAudio | null {
+  const st = stemUrls(url);
+  const b = cache?.url === (st ? st.base : url) ? cache.ready : null;
+  return b ? (st ? view(url, b, phone) : b[0]) : null;
 }
 
-/** The encoder's lead (LAME: 576 + 529 samples at the file's 48 kHz) where the browser has left it in (s); 0 where it trims it. */
-export function encoderLead(buf: AudioBuffer, seconds: number): number {
-  return seconds > 0 && buf.duration - seconds > 0.02 ? 1105 / 48000 : 0;
+/**
+ * The encoder's lead where the browser has left it in (s); 0 where it trims it: LAME's 576 + 529 samples at the file's 48 kHz, Opus's
+ * pre-skip (312 samples at 48 kHz, D1364).
+ */
+export function encoderLead(buf: AudioBuffer, seconds: number, opus = false): number {
+  return seconds > 0 && buf.duration - seconds > (opus ? 0.004 : 0.02) ? (opus ? 312 : 1105) / 48000 : 0;
+}
+
+/** D1364: the phone's mix: high-passed here (Hz); the bass line's upper partials lifted (shelf from Hz, dB) (build.py's first mixes). */
+export const PHONE_HP_HZ = 120;
+export const PHONE_BASS_SHELF = { hz: 700, db: 6 } as const;
+/** The room under the dry (dB, energy), as the recordings' first mix (tools/playback/popchoir/build.py WET_DB). */
+export const WET_DB = { computer: 13, phone: 15 } as const;
+
+/** D1364: a line's way to `out`: the phone's filters (the shelf on the bass), its seat; and, filtered, into `send` (the room). */
+export function lineChain(ctx: BaseAudioContext, out: AudioNode, pan: number, phone: boolean, bass: boolean, send: AudioNode | null): { inp: AudioNode; nodes: AudioNode[] } {
+  const inp = ctx.createGain();
+  const nodes: AudioNode[] = [inp];
+  let x: AudioNode = inp;
+  if (phone) {
+    const hp = ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = PHONE_HP_HZ;
+    x.connect(hp);
+    x = hp;
+    nodes.push(hp);
+    if (bass) {
+      const sh = ctx.createBiquadFilter();
+      sh.type = "highshelf";
+      sh.frequency.value = PHONE_BASS_SHELF.hz;
+      sh.gain.value = PHONE_BASS_SHELF.db;
+      x.connect(sh);
+      x = sh;
+      nodes.push(sh);
+    }
+  }
+  const p = ctx.createStereoPanner();
+  p.pan.value = pan;
+  x.connect(p).connect(out);
+  nodes.push(p);
+  if (send) x.connect(send);
+  return { inp, nodes };
+}
+/** D1364: the room: a mono send into the convolver (the IR's two channels), the wet under the dry by WET_DB. */
+export function roomSend(ctx: BaseAudioContext, out: AudioNode, ir: AudioBuffer, phone: boolean): { inp: AudioNode; nodes: AudioNode[] } {
+  const inp = ctx.createGain();
+  inp.channelCount = 1;
+  inp.channelCountMode = "explicit";
+  const conv = ctx.createConvolver();
+  conv.normalize = false;
+  conv.buffer = ir;
+  const wet = ctx.createGain();
+  const d = ir.getChannelData(0);
+  let e = 0;
+  for (let i = 0; i < d.length; i++) e += d[i] * d[i];
+  wet.gain.value = 10 ** (-(phone ? WET_DB.phone : WET_DB.computer) / 20) / Math.sqrt(Math.max(1e-9, e));
+  inp.connect(conv).connect(wet).connect(out);
+  return { inp, nodes: [inp, conv, wet] };
 }
 
 export class RecordedBand {
-  private src: AudioBufferSourceNode | null = null;
-  private gain: GainNode | null = null;
-  /** The playing source's start: its time on the audio clock and its place in the file (s, the file's own: lead excluded). */
+  /** The playing sources (one per track) and their fades. */
+  private srcs: AudioBufferSourceNode[] = [];
+  private gains: GainNode[] = [];
+  /** The playing sources' start: its time on the audio clock and its place in the file (s, the file's own: lead excluded). */
   private at = { when: 0, offset: 0 };
   /** Where it stopped for the clock (the file's s), so a start a moment earlier does not strike its chord again. */
   private lastPos: number | null = null;
   private key = "";
-  private readonly lead: number;
+  /** The tracks it plays (one mixed file, or the band's stems), each one's encoder lead and its way in. */
+  private readonly bufs: AudioBuffer[] = [];
+  private readonly leads: number[] = [];
+  private readonly ins: AudioNode[] = [];
   /** The game's band notes from this tick on are the recording's (a recording that arrived late: the notes before were scheduled). */
   readonly fromTick: number;
   ended = false;
 
   private readonly chip: Chip;
-  private readonly buf: AudioBuffer;
-  /** `seconds`: the recording's own length (s; recordedSeconds), its encoder's lead read against it. */
-  constructor(chip: Chip, buf: AudioBuffer, seconds: number, fromTick = -Infinity) {
+  /**
+   * `seconds`: the recording's own length (s; recordedSeconds), its encoder's lead read against it. D1364: a set of stems is mixed here
+   * as build.py mixed it: each line but the player's in its seat (the phone's filters first), one room under them all.
+   */
+  constructor(chip: Chip, audio: BandAudio, seconds: number, fromTick = -Infinity) {
     this.chip = chip;
-    this.buf = buf;
-    this.lead = encoderLead(buf, seconds);
     this.fromTick = fromTick;
+    const out = chip.recordedIn();
+    if (!isStems(audio)) {
+      this.bufs.push(audio);
+      this.leads.push(encoderLead(audio, seconds));
+      this.ins.push(out);
+      return;
+    }
+    const ctx = chip.ctx;
+    const room = audio.ir ? roomSend(ctx, out, audio.ir, audio.phone) : null;
+    const low = audio.bufs.length - 1;
+    audio.bufs.forEach((b, k) => {
+      if (k === audio.skip) return;
+      const c = lineChain(ctx, out, audio.pans[k] ?? 0, audio.phone, k === low, room?.inp ?? null);
+      this.bufs.push(b);
+      this.leads.push(encoderLead(b, audio.seconds || seconds, true));
+      this.ins.push(c.inp);
+    });
   }
 
   /** Is this band note the recording's (not to be sounded live)? */
@@ -155,7 +320,7 @@ export class RecordedBand {
     const key = `${g.anchorAt}:${g.anchorTick}:${g.holdTick}`;
     const steady = key === this.key;
     this.key = key;
-    if (this.src) {
+    if (this.srcs.length) {
       if (now < this.at.when) {
         if (!steady) this.halt(0.02);
         return;
@@ -182,50 +347,56 @@ export class RecordedBand {
       offset = this.lastPos;
     }
     this.lastPos = null;
-    if (offset >= this.buf.duration - this.lead - 0.05) return void (this.ended = true);
+    // (No track left: the player's own line alone, or the end.)
+    if (!this.bufs.length || offset >= this.bufs[0].duration - this.leads[0] - 0.05) return void (this.ended = true);
     this.start(when, offset);
   }
 
   private start(when: number, offset: number) {
     const ctx = this.chip.ctx;
-    const gain = ctx.createGain();
-    gain.gain.value = 0;
-    gain.gain.setValueAtTime(0, when);
-    gain.gain.linearRampToValueAtTime(1, when + 0.008);
-    const src = ctx.createBufferSource();
-    src.buffer = this.buf;
-    src.connect(gain).connect(this.chip.recordedIn());
-    src.start(when, offset + this.lead);
-    src.onended = () => {
-      src.disconnect();
-      gain.disconnect();
-      if (this.src === src) (this.src = null), (this.ended = true);
+    const srcs: AudioBufferSourceNode[] = [];
+    const gains: GainNode[] = [];
+    this.bufs.forEach((b, k) => {
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      gain.gain.setValueAtTime(0, when);
+      gain.gain.linearRampToValueAtTime(1, when + 0.008);
+      const src = ctx.createBufferSource();
+      src.buffer = b;
+      src.connect(gain).connect(this.ins[k]);
+      src.start(when, offset + this.leads[k]);
+      srcs.push(src);
+      gains.push(gain);
+    });
+    srcs[0].onended = () => {
+      srcs.forEach((s, k) => (s.disconnect(), gains[k].disconnect()));
+      if (this.srcs === srcs) (this.srcs = []), (this.gains = []), (this.ended = true);
     };
-    this.src = src;
-    this.gain = gain;
+    this.srcs = srcs;
+    this.gains = gains;
     this.at = { when, offset };
   }
 
   /** Stopped for the clock (or for good: `stop`), faded over `fadeS`. */
   halt(fadeS: number) {
-    const src = this.src, gain = this.gain;
-    if (!src || !gain) return;
-    this.src = null;
-    this.gain = null;
-    src.onended = null;
+    const srcs = this.srcs, gains = this.gains;
+    if (!srcs.length) return;
+    this.srcs = [];
+    this.gains = [];
+    srcs[0].onended = null;
     const t = this.chip.ctx.currentTime;
-    gain.gain.cancelScheduledValues(t);
-    gain.gain.setValueAtTime(gain.gain.value, t);
-    gain.gain.linearRampToValueAtTime(0, t + fadeS);
-    try {
-      src.stop(t + fadeS + 0.01);
-    } catch {
-      /* not started */
-    }
-    setTimeout(() => {
-      src.disconnect();
-      gain.disconnect();
-    }, (fadeS + 0.1) * 1000);
+    srcs.forEach((src, k) => {
+      const g = gains[k].gain;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(g.value, t);
+      g.linearRampToValueAtTime(0, t + fadeS);
+      try {
+        src.stop(t + fadeS + 0.01);
+      } catch {
+        /* not started */
+      }
+    });
+    setTimeout(() => srcs.forEach((s, k) => (s.disconnect(), gains[k].disconnect())), (fadeS + 0.1) * 1000);
   }
 
   /** A pause, a quit, a jump: stopped over `fadeS` (a resume starts it again at the pause point). */

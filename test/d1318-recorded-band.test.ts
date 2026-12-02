@@ -23,7 +23,7 @@ test("D1318: CAPELLA · RECORDED offered on the Gloria only, and kept once chose
   const src = readFileSync(new URL("../src/bench/capella-sounds.ts", import.meta.url), "utf8");
   assert.match(src, /RECORDED_PIECES: ReadonlySet<string> = new Set\(\["bwv232-04"\]\)/);
   assert.match(src, /RECORDED_SOUND: \[id: string, name: string\] = \["capellaRec", "CAPELLA · RECORDED"\]/);
-  assert.match(src, /RECORDED_PIECES\.has\(piece\) \? \[\.\.\.CAPELLA_SOUNDS, RECORDED_SOUND\]/);
+  assert.match(src, /\[\.\.\.CAPELLA_SOUNDS, \.\.\.\(RECORDED_PIECES\.has\(piece\) \? \[RECORDED_SOUND\] : \[\]\), \.\.\.pop\]/);
 });
 
 test("D1318: the file for a run: its step, its voice, the live band otherwise", () => {

@@ -1,55 +1,76 @@
 /**
- * D1360, POP CHOIR (D1340-D1346): every line of Fugue I/1 sung in advance by AI singers, the player's too. Offered on Fugue I/1 only and
- * kept once chosen; its files there for every run the game can ask for; the player's prepared line answers the thumbs as way C (D1344)
- * with the smooth release (D1345).
+ * D1360, POP CHOIR (D1340-D1346): every line sung in advance by AI singers, the player's too; D1364: each line's own track (format E,
+ * D1363), the game mixing the band. Offered on each piece the owner has heard and kept once chosen; its files there for every run;
+ * the player's prepared line answers the thumbs as way C (D1344) with the smooth release (D1345).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { playerSound, presetById } from "../src/touch/sound.ts";
 import { soundFor } from "../src/touch/piece-sound.ts";
-import { RECORDED_BANDS, preparedUrl, recordedSeconds, recordedUrl } from "../src/bench/game/recorded-band.ts";
+import { POP_PANS, POP_ROOM, RECORDED_BANDS, encoderLead, preparedUrl, recordedSeconds, recordedUrl, stemUrls } from "../src/bench/game/recorded-band.ts";
+import { POP_CHOIR_INDEX } from "../src/bench/game/pop-choir-pieces.ts";
 import { CONS_S, FRESH_BACK_S, JOIN_LATE_S, RELEASE_S, TAIL_S, recEndOf, releaseOf, sliceOf } from "../src/bench/game/prepared-line.ts";
 import { stepTempi } from "../src/bench/tempo-steps.ts";
 import { resolveTuning } from "../src/touch/instrument-tuning.ts";
 
 const P = "wtc1f01";
+const POP_CHOIR_PIECES = Object.keys(POP_CHOIR_INDEX);
 
-test("D1360: POP CHOIR offered on Fugue I/1 only, kept once chosen, at A = 440", () => {
+test("D1360, D1364: POP CHOIR offered on each piece it sings, kept once chosen, at A = 440", () => {
   assert.equal(playerSound("popChoir"), "popChoir");
   assert.equal(soundFor(P, { [P]: "popChoir" }, "chip"), "popChoir");
   assert.equal(presetById("popChoir").name, "POP CHOIR");
+  assert.ok(POP_CHOIR_PIECES.includes(P));
+  // capella-sounds.ts (read as text: it imports the pop-up's .tsx): offered on every built piece, beside CAPELLA's on the Mass.
   const src = readFileSync(new URL("../src/bench/capella-sounds.ts", import.meta.url), "utf8");
-  assert.match(src, /POP_CHOIR_PIECES: ReadonlySet<string> = new Set\(\["wtc1f01"\]\)/);
-  assert.match(src, /if \(POP_CHOIR_PIECES\.has\(piece\)\) return \[POP_CHOIR_SOUND\]/);
+  assert.match(src, /POP_CHOIR_PIECES: ReadonlySet<string> = new Set\(Object\.keys\(POP_CHOIR_INDEX\)\)/);
+  assert.match(src, /POP_CHOIR_PIECES\.has\(piece\) \? \[POP_CHOIR_SOUND\] : \[\]/);
+  const offered = readFileSync("tools/playback/popchoir/offered.txt", "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#"));
+  assert.deepEqual([...POP_CHOIR_PIECES].sort(), offered.sort(), "offered: the pieces the owner has heard (offered.txt)");
   const t = resolveTuning("instrument", "popChoir", P);
   assert.equal(t.a, 440);
   assert.equal(t.id, "equal");
 });
 
-test("D1360: the band without the player's line, and the player's line alone, for each step and line", () => {
-  const r = RECORDED_BANDS[P];
-  assert.equal(r.sound, "popChoir");
-  const index = JSON.parse(readFileSync(`public/recorded/${P}/index.json`, "utf8"));
-  for (const step of ["slow", "default", "fast"] as const) {
-    const bpm = stepTempi(P)![step];
-    assert.ok(Math.abs(recordedSeconds(P, bpm) - index[step].len) < 1e-3, `${step}'s length as written`);
-    for (const who of [null, ...r.voices.map((v) => [v])])
-      for (const phone of [false, true]) {
-        const u = recordedUrl(P, "popChoir", bpm, who, phone)!;
-        assert.ok(u && existsSync(`public/${u}`), u);
+test("D1364: every POP CHOIR piece: each line's own track at each step (the game mixes the band), its lengths as written", () => {
+  for (const id of POP_CHOIR_PIECES) {
+    const r = RECORDED_BANDS[id];
+    assert.equal(r.sound, "popChoir");
+    const index = JSON.parse(readFileSync(`public/recorded/${id}/index.json`, "utf8"));
+    const lines = r.prepared!.pans.length;
+    assert.deepEqual(r.voices, Array.from({ length: lines }, (_, k) => k), `${id}: every line playable`);
+    assert.equal(lines, POP_PANS[lines].length);
+    for (const step of ["slow", "default", "fast"] as const) {
+      const bpm = stepTempi(id)![step];
+      assert.equal(index[step].lines, lines, `${id} ${step}: its lines`);
+      assert.ok(Math.abs(recordedSeconds(id, bpm) - index[step].len) < 1e-3, `${id} ${step}'s length as written`);
+      for (const who of [null, ...r.voices.map((v) => [v])]) {
+        const u: string = recordedUrl(id, "popChoir", bpm, who, true)!;
+        assert.equal(u, `recorded/${id}/${step}-${who ? `v${who[0]}` : "all"}.stems`);
+        const st = stemUrls(u)!;
+        assert.equal(st.skip, who ? who[0] : null);
+        assert.equal(st.urls.length, lines);
+        for (const f of st.urls) assert.ok(existsSync(`public/${f}`), f);
       }
-    for (const v of r.voices) {
-      const u = preparedUrl(P, "popChoir", bpm, [v]);
-      assert.equal(u, `recorded/${P}/${step}-solo-v${v}.mp3`);
-      assert.ok(existsSync(`public/${u}`), u);
+      for (const v of r.voices) assert.equal(preparedUrl(id, "popChoir", bpm, [v]), `recorded/${id}/${step}-solo-v${v}.ogg`);
     }
+    // D1363: format E: no ready-made mixes kept.
+    assert.deepEqual(readdirSync(`public/recorded/${id}`).filter((f) => !/^(slow|default|fast)-solo-v\d\.ogg$|^index\.json$/.test(f)), [], `${id}: only the singers' tracks`);
   }
   assert.equal(preparedUrl(P, "popChoir", stepTempi(P)!.default, null), null, "LISTEN: no player's line");
   assert.equal(preparedUrl(P, "soloVoices", stepTempi(P)!.default, [1]), null, "another sound");
   assert.equal(preparedUrl(P, "popChoir", 50, [1]), null, "a practice speed: the live singer");
   assert.equal(preparedUrl("bwv232-04", "capellaRec", 83, [11]), null, "the Gloria's player's line stays live");
-  assert.ok(existsSync(`public/${r.prepared!.room}`), "the room");
+  assert.equal(stemUrls(recordedUrl("bwv232-04", "capellaRec", 83, [11], false)!), null, "the Gloria: one mixed file");
+  assert.ok(existsSync(`public/${POP_ROOM}`), "the room");
+});
+
+test("D1364: an Opus track's pre-skip read only where a browser has left it in", () => {
+  const b = (duration: number) => ({ duration }) as AudioBuffer;
+  assert.equal(encoderLead(b(100), 100, true), 0);
+  assert.equal(encoderLead(b(100 + 312 / 48000), 100, true), 312 / 48000);
+  assert.equal(encoderLead(b(100 + 1105 / 48000), 100), 1105 / 48000, "LAME's, the Gloria's");
 });
 
 test("D1344: way C: early waits for the beat, slightly late joins in place, later sings the note from its start", () => {
