@@ -5,6 +5,7 @@ import { BASS_LAB, BOW_LAYER_GAIN, chainOf, NATURAL_BASS, loaded, type Loaded, l
 import { MECH } from "../../bench/mechanics.ts";
 import { choroFluteOn, choroSkip, choroTongue, choroVib, speaksOn } from "../choro-flute.ts";
 import { windOf, windTongue, windVib } from "../wind-art.ts";
+import { classicalVib } from "../classical-vib.ts";
 /** D1164: an organist's trill note enters its recorded speech this far past where a struck note does (s: MECH.organTrillEntry), and rises over TRILL_KEY_ATTACK (s). */
 export const TRILL_KEY_ATTACK = 0.012;
 import type { Bag } from "./bag.ts";
@@ -570,6 +571,20 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     const air = bag.add(ctx.createGain());
     ramp(air.gain, cv.air * mix.gain.value);
     lfo.connect(air).connect(mix.gain);
+    lfo.start(t);
+  }
+  // D1289, GUITAR QUARTET: a classical guitarist's vibrato on a long band note (classical-vib.ts: not on an open string, lighter in the bass).
+  const gv = plucked && !xvib && !p.lead && det.length ? classicalVib(set, midi, end - t, midi * 7919 + Math.round(at * 1000)) : null;
+  if (gv) {
+    const lfo = bag.src(ctx.createOscillator());
+    lfos.push(lfo);
+    lfo.frequency.value = gv.rate;
+    const pitch = bag.add(ctx.createGain());
+    pitch.gain.setValueAtTime(0, t);
+    pitch.gain.setValueAtTime(0, t + gv.delay);
+    pitch.gain.linearRampToValueAtTime(gv.cents, t + gv.delay + gv.grow);
+    lfo.connect(pitch);
+    for (const d of det) pitch.connect(d);
     lfo.start(t);
   }
   // The recording's own end, in the context's time (a plucked note dies away by then).

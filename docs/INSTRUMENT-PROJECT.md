@@ -449,11 +449,13 @@ drums B. **Next, in this order:**
    (its default pieces; the unfinished fugue, fugue 11) and find what goes wrong (speed, the scoop/slide and echo on each repeated
    note, the synth's envelope restarting, the click fix); then the tracker's "trills and ornaments on every instrument" (D1164's organ
    trills the model). A listening page before any change.
-2. **GUITAR QUARTET** (D1283-D1285): the owner chose round 5's clip 3 (https://claude.ai/artifact/KFtfbyAUPKkatQhLGMTCUW: Vaquero's
+2. **GUITAR QUARTET** (D1283-D1285; **round 6: the owner picked clip C, D1289; the build is now a HIGH PRIORITY item in docs/BACKLOG.md**): the owner chose round 5's clip 3 (https://claude.ai/artifact/KFtfbyAUPKkatQhLGMTCUW: Vaquero's
    guitar with the hands). The sketch exists only in the render's PRE: patches copied from `c27` with `sample: "cvGuitar"` (+1.5 dB
    shelf over 3 kHz) for the upper two players and `"cvGuitarLow"` (−2 dB over 2.5 kHz) for the lower two, `SAMPLED[k].pedal`
    `{ short: 0.2, shortTau: 0.04, tau: 0.28 }`, room `salon` 0.35, seats −0.3/−0.1/+0.1/+0.3, slim `{ rate: 32000, pluckedS: 6,
-   stride: 1, oneLayer: true }`, no drums. To do: vibrato on long notes, the spread of plucked chords, then the real preset (presets.ts,
+   stride: 1, oneLayer: true }`, no drums (kept as tools/playback/vaquero/quartet-pre.js, D1289). **Round 6 (D1289):** vibrato on long notes
+   built (classical-vib.ts, only the quartet's guitar sets carry it) and the spread as `humanize` on the four patches; page
+   https://claude.ai/artifact/FNTKD9jVZn1uF895ZAZcUJ (A/B/C/D, C proposed), waiting for the owner's pick. Then the real preset (presets.ts,
    piece-sound/the picker, credits: Carlos Vaquero, CC BY-NC 4.0; the 2-, 3- and 5-voice line-ups; the guitars' `extend` as the
    D633 test requires), a listening page before it ships.
 Render tips: a dev server on its own port; `PRE=<js>`, `DRUMS=none`, `BY_SOUND=1` in tools/touch/listening-session/render.cjs; restart the

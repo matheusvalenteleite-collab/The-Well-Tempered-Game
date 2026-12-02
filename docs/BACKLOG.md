@@ -3,6 +3,23 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## HIGH PRIORITY: build GUITAR QUARTET as a real sound in the picker (owner, 2 December 2026; D1283-D1289)
+
+The owner picked clip [C] on round 6's page (https://claude.ai/artifact/FNTKD9jVZn1uF895ZAZcUJ). Read docs/INSTRUMENT-PROJECT.md
+("Where things stand", item 2) and decision rows D1285, D1286, D1289 first. Clip C's exact settings are in
+`tools/playback/vaquero/quartet-pre.js` and D1289's row: the upper two guitars on `cvGuitar` (+1.5 dB above 3 kHz), the lower two
+on `cvGuitarLow` (−2 dB above 2.5 kHz); notes let ring (pedal tau 0.28); the vibrato from `src/touch/classical-vib.ts`; the spread
+as `humanize` {ms 8, cents 1.5, db 0.5, tone 0.4} on the four patches; the salon room at 0.35; seats −0.3/−0.1/+0.1/+0.3; no drums.
+To do:
+1. A real preset in `presets.ts` with its own patches. **BOSSA NOVA does not change.** The bottom guitar is a seven/eight-string
+   playing Bach's bass where written; only a note below its lowest string goes up an octave (D1283).
+2. Line-ups for 1, 2, 3, 4 and 5 voices. For five voices, choose the best and say what was chosen.
+3. The guitars' `extend` as the D633 test requires. Levels matched to the other sounds, on a phone and on a computer.
+4. Into the sound picker and piece-sound (no settings switch). Credits: Carlos Vaquero (Freesound), CC BY-NC 4.0.
+5. Before it ships: a listening page with the new sound on 3 or 4 pieces of different voice counts, **BWV 998 among them**.
+   Nothing ships until the owner approves it by ear.
+6. Then the usual checks (tsc, test:full, vite build, thumb-reach hit-tests), the next decision numbers, deploy with a version bump.
+
 
 ## PARKED: ACCORDION, until real sampled accordion recordings exist (owner, 2 December 2026; D1263, D1265)
 
