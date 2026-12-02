@@ -18,13 +18,11 @@ const CAP_VIB = { depth: 13, rate: 5.3, delay: 0.55 };
 const SING_REC = { a: 0.025, d: 0, s: 1, r: 0.12 };
 /** The breath before a phrase at -30 dB against the vowel; the consonants at their own levels (vox-cons.ts), trimmed by `cons` dB. */
 const VOX = { breath: -30, cons: 0 };
-/** CAPELLA CHOIR: two more singers to a part. */
-/** The choir's part against a soloist's (its three singers sum about 2 dB louder). */
-const CHOIR_TRIM = 0.84;
+/** D1273: copies of one singer for a part (Patch.vox.section); unused since CAPELLA CHOIR sings on real sections, kept for comparison. */
 export const CAP_SECTION = { n: 2, cents: 7, lateMs: 16, db: -3.5, pan: 0.035 };
 
 /** A singer (sample: capS, capA, capT, capB), the synthesized glottis standing in until the recordings load. */
-const singer = (sample: "capS" | "capA" | "capT" | "capB", type: "soprano" | "alto" | "tenor" | "bass", level: number, section = false): Patch =>
+const singer = (sample: "capS" | "capA" | "capT" | "capB" | "capSC" | "capAC" | "capTC" | "capBC", type: "soprano" | "alto" | "tenor" | "bass", level: number, section = false): Patch =>
   P({
     osc: [{ wave: type === "bass" ? "glottalLow" : type === "soprano" ? "glottal" : "glottalWarm" }],
     sing: { vowel: "a", type, size: 1, cons: "l", scoop: 20, over: 4, fall: 30, breath: 0.08, ring: 2 },
@@ -86,9 +84,11 @@ export const CAPELLA_PATCHES = {
   capAlt: singer("capA", "alto", 0.76),
   capTen: singer("capT", "tenor", 0.86),
   capBas: singer("capB", "bass", 0.85),
-  capSopChoir: singer("capS", "soprano", 0.74 * CHOIR_TRIM, true),
-  capAltChoir: singer("capA", "alto", 0.76 * CHOIR_TRIM, true),
-  capTenChoir: singer("capT", "tenor", 0.86 * CHOIR_TRIM, true),
-  capBasChoir: singer("capB", "bass", 0.85 * CHOIR_TRIM, true),
+  // D1273: CAPELLA CHOIR on real sections (four singers of a part in each recording, the Choral Singing Dataset), one note a part:
+  // the copies of one singer (Patch.vox.section) no longer used; the sections levelled to the soloists' sets, so the same levels.
+  capSopChoir: singer("capSC", "soprano", 0.74),
+  capAltChoir: singer("capAC", "alto", 0.76),
+  capTenChoir: singer("capTC", "tenor", 0.86),
+  capBasChoir: singer("capBC", "bass", 0.85),
   ...CAPELLA_ORCHESTRA,
 } satisfies Record<string, Patch>;

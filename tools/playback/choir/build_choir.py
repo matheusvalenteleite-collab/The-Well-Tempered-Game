@@ -45,7 +45,7 @@ NAMES = ["C", "Cs", "D", "Ds", "E", "F", "Fs", "G", "Gs", "A", "As", "B"]
 # part: (CSD section, soloist set prefix, lowest, highest midi)
 VPARTS = {"S": ("soprano", "voxSop", 60, 81), "A": ("alto", "voxAlt", 53, 74), "T": ("tenor", "voxTen", 47, 69), "B": ("bass", "voxBas", 38, 66)}
 SAMPLES = os.environ.get("SAMPLES_DIR") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "public", "samples"))
-MAX_SHIFT = 4
+MAX_SHIFT = float(os.environ.get("MAX_SHIFT", "4"))
 POOL = 10
 WANDER = float(os.environ.get("WANDER", "4"))
 SMOOTH = float(os.environ.get("SMOOTH", "0.04"))
@@ -384,7 +384,8 @@ for part, (sect, pref, lo_m, hi_m) in VPARTS.items():
         if len(a) < 0.4 * SR:
             continue
         a = hpf(a, hz(round(mid)))
-        takes.append(dict(ev=e, a=steady(a, rel), mid=mid, w0=w0, w1=w1, n=len(e["ok"])))
+        takes.append(dict(ev=e, a=norm(steady(a, rel)),  # (RMS 0.12: the sum of four tracks clipped in ffmpeg's 16-bit output otherwise)
+                           mid=mid, w0=w0, w1=w1, n=len(e["ok"])))
     print(part, "section takes", len(takes), flush=True)
     for v in VOWELS:
         folder = f"voxChoir{part}_{v}"
@@ -443,6 +444,12 @@ for part, (sect, pref, lo_m, hi_m) in VPARTS.items():
             P = int(round(SR / hz(m)))
             T, joins = chain(pool, int((LEN + 0.6) * SR), rng, P)
             T = norm(level(wander(T, rng), 0.06))
+            # the table's own measure (YIN median over 1-3 s, as vox_data.py) brought to the note by reading T at the rate that
+            # undoes the offset (at most a few cents: formants and length move by the same fraction, 0.2 %)
+            for _ in range(2):
+                f0 = librosa.yin(T[SR:3 * SR], fmin=40, fmax=1500, sr=SR, frame_length=4096)
+                off = 1200 * np.log2(np.median(f0) / hz(m))
+                T = np.interp(np.arange(0, len(T) - 1, 2 ** (-off / 1200)), np.arange(len(T)), T)
             out = loopable(T)
             f = int(0.03 * SR)
             out[:f] *= np.linspace(0, 1, f)
