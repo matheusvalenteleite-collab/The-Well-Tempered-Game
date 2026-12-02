@@ -918,7 +918,7 @@ export const BAND_CHAINS = {
     lanes: {
       guitar: [{ kind: "leslie", speed: "chorale" }, { kind: "adt", delay: 0.018, depth: 0.0018, rate: 0.6, spread: 0.3, level: 0.8 }, { kind: "place", pan: -0.8 }],
       john: [{ kind: "eq", bands: [{ type: "peaking", hz: 1200, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 5200, q: 0.7 }] }, { kind: "tape", drive: 1.9 }, { kind: "place", pan: 0.7 }],
-      // D1340: the third guitar, a twelve-string (Rickenbacker 360/12's chime): a presence lift at 3.2 kHz, compressed (the jangle sustains evenly), a little tape, centre-left; George's clean Leslie guitar left, John's crunch right.
+      // D1347: the third guitar, a twelve-string (Rickenbacker 360/12's chime): a presence lift at 3.2 kHz, compressed (the jangle sustains evenly), a little tape, centre-left; George's clean Leslie guitar left, John's crunch right.
       twelve: [{ kind: "eq", bands: [{ type: "peaking", hz: 3200, db: 3, q: 0.9 }, { type: "lowpass", hz: 8000, q: 0.7 }] }, { kind: "comp", model: "fairchild" }, { kind: "tape", drive: 1.2 }, { kind: "place", pan: -0.15 }],
       // D1266: the rock voice (the trumpet's seat on five voices): the engine's automatic double-tracking (Abbey Road's own invention: a delayed, slightly wandering second take) and a little tape, in the middle.
       vox: [{ kind: "adt", delay: 0.024, depth: 0.003, rate: 0.7, spread: 0.5, level: 0.95 }, { kind: "tape", drive: 1.5 }, { kind: "place", pan: 0 }],

@@ -639,7 +639,7 @@ const JAZZ_NOTES: Record<string, Record<string, { cents: number; len: number; ph
  * 600 Hz phone model: the line's notes as even as the jazz bass's (D510).
  */
 const ROCK_CENTS: Record<string, Record<string, number>> = {
-  // D1340: Paul's Hofner 500/1: the fingered, neck-pickup black Washburn of Black And Blue Basses (hofnerBass/, CC0, E1-G3, tools/touch/import/hofner-bass.py), short flat-wound decay.
+  // D1347: Paul's Hofner 500/1: the fingered, neck-pickup black Washburn of Black And Blue Basses (hofnerBass/, CC0, E1-G3, tools/touch/import/hofner-bass.py), short flat-wound decay.
   hofnerBass: { E1: 7.5, G1: 12.3, As1: 8.1, Cs2: 3.2, E2: 1.3, G2: -6.6, As2: 5.1, Cs3: -4.5, E3: -6.9, G3: -9.4 },
   // D1267: Jeff Learman's jRhodes3d (rhodes3d/, a 1977 Fender Rhodes Mark I Stage 73, samples CC BY 4.0, for BEATLES' Billy Preston, offered on a listening page; tools/touch/import/rhodes.py): 15 notes F1-C7, the 4th velocity layer.
   rhodes3d: { F1: -1.5, B1: -0.2, E2: 8.7, A2: 4.5, D3: 7.1, G3: 2.9, B3: 2.1, D4: 5.0, F4: -0.2, B4: 3.9, E5: 4.6, A5: 4.3, D6: 3.8, G6: 5.2, C7: 4.2 },
@@ -1049,7 +1049,7 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // (ebass/: A#3-C#5, every minor third), never an octave lower (D631) nor read up to 18 semitones fast.
   rockBass: { extend: { up: 5, down: 4 }, set: "rickBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 },
   // D1261 (developer view only, BEATLES switch): the picked bass with its long notes held, as Paul plays them (the double bass's hold, D1095).
-  // D1340: Paul's Hofner bass (hofnerBass/): short, round, no held-note sustain; the electric bass above A#3 as the picked one.
+  // D1347: Paul's Hofner bass (hofnerBass/): short, round, no held-note sustain; the electric bass above A#3 as the picked one.
   paulBass: { extend: { up: 5, down: 4 }, set: "hofnerBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 },
   rockBassHeld: { extend: { up: 5, down: 4 }, set: "rickBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 , sustain: JAZZ_BASS_SUSTAIN },
   // D521, BOSSA NOVA's nylon guitar (mf, and pp for the lighter notes and the soft side: the thumb's rounder stroke), plucked,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# D1340: Paul's Hofner 500/1 violin bass for BEATLES: the black Washburn AB-95 of Karoryfer's Black And Blue Basses (CC0;
+# D1347: Paul's Hofner 500/1 violin bass for BEATLES: the black Washburn AB-95 of Karoryfer's Black And Blue Basses (CC0;
 # sfzinstruments/karoryfer.black-and-blue-basses, Samples/darkblack/reg), played with the fingers, neck pickup: the round, thumpy bass tone,
 # the "f" layer's first round robin, as public/samples/hofnerBass/: each minor third E1-G3 (the files' octave names are one higher than the
 # sounding pitch: file e2 sounds E1 = 41.2 Hz). Processing as hofner.py's: mono 44.1 kHz, leading silence removed, one gain for the set, MP3 80 kbit;

@@ -1,5 +1,5 @@
-// D1340, the twelve-string tenor and Paul's Hofner bass (the owner, 2 Dec): the candidates' PRE (render.cjs; the game untouched).
-// usage: node paul-pre.cjs <A|B|C|D>   A today's BEATLES before D1340 (the clean Hofner Club third guitar, the picked babyblue bass held);
+// D1347, the twelve-string tenor and Paul's Hofner bass (the owner, 2 Dec): the candidates' PRE (render.cjs; the game untouched).
+// usage: node paul-pre.cjs <A|B|C|D>   A today's BEATLES before D1347 (the clean Hofner Club third guitar, the picked babyblue bass held);
 // B the twelve-string tenor, the old bass; C the new bass (the fingered neck-pickup Washburn, short), the old tenor; D both new (the game as it is now: no PRE needed).
 const which = process.argv[2];
 if (!'ABCD'.includes(which) || which.length !== 1) throw new Error('A, B, C or D');
