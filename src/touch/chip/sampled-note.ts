@@ -164,7 +164,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     if (u && nb) play(nb.set, nb.m, nb.rec, 2 ** (u.cents / 1200), u.gain, { delay: u.delay, shelf: u.shelf });
     const f = p.choirs.four;
     const up = f ? self.nearestLoaded(set, midi + 12) : null;
-    if (f && up) play(up.set, up.m, up.rec, 2, f.gain, { delay: 0, shelf: f.shelf });
+    if (f && up) play(up.set, up.m, up.rec, 2 ** (1 + ((f as { cents?: number }).cents ?? 0) / 1200), f.gain, { delay: 0, shelf: f.shelf });
   }
   if (p.pleno) {
     // ORGANO PLENO (D181): the octave above (a 4'), and below (the organ's pedal where it reaches).

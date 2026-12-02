@@ -904,7 +904,7 @@ export const BAND_CHAINS = {
       // D931: on a phone 1 dB up (the bus tape's harmonics, what a phone heard of it, gone): within D645's 6 LU.
       // D1105: on a phone 3.2 dB up (was 1): measured with the bus's Fairchild out of the measure (D1104), the bass 6.2-7.2 LU
       // under the loudest voice in II/15's prelude, I/16, Goldberg 4 and BWV 790 (past D645's 6); now within about 5.
-      bass: [{ kind: "eq", bands: [{ type: "peaking", hz: 95, db: 3, q: 0.9 }, { type: "lowpass", hz: 1600, q: 0.7 }] }, { kind: "gain", db: 0, phoneDb: 3.2 }],
+      bass: [{ kind: "eq", bands: [{ type: "peaking", hz: 150, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 1600, q: 0.7 }] }, { kind: "gain", db: 0, phoneDb: 3.2 }],
     },
     // D931: no bus tape (its drive 2.2 shaved about 5 dB off the band's transients) and the Fairchild eased
     // (ABBEY2_BUS_THRESHOLD): the tape's bump and its top kept as EQ, the top rolled lower (ABBEY2_TOP).
@@ -919,7 +919,7 @@ export const BAND_CHAINS = {
       guitar: [{ kind: "leslie", speed: "chorale" }, { kind: "adt", delay: 0.018, depth: 0.0018, rate: 0.6, spread: 0.3, level: 0.8 }, { kind: "place", pan: -0.8 }],
       john: [{ kind: "eq", bands: [{ type: "peaking", hz: 1200, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 5200, q: 0.7 }] }, { kind: "tape", drive: 1.9 }, { kind: "place", pan: 0.7 }],
       // D1347: the third guitar, a twelve-string (Rickenbacker 360/12's chime): a presence lift at 3.2 kHz, compressed (the jangle sustains evenly), a little tape, centre-left; George's clean Leslie guitar left, John's crunch right.
-      twelve: [{ kind: "eq", bands: [{ type: "peaking", hz: 3200, db: 3, q: 0.9 }, { type: "lowpass", hz: 8000, q: 0.7 }] }, { kind: "comp", model: "fairchild" }, { kind: "tape", drive: 1.2 }, { kind: "place", pan: -0.15 }],
+      twelve: [{ kind: "eq", bands: [{ type: "peaking", hz: 3200, db: 3, q: 0.9 }, { type: "peaking", hz: 5400, db: 2, q: 1.2 }, { type: "lowpass", hz: 9000, q: 0.7 }] }, { kind: "comp", model: "fairchild" }, { kind: "tape", drive: 1.2 }, { kind: "place", pan: -0.15 }],
       // D1266: the rock voice (the trumpet's seat on five voices): the engine's automatic double-tracking (Abbey Road's own invention: a delayed, slightly wandering second take) and a little tape, in the middle.
       vox: [{ kind: "adt", delay: 0.024, depth: 0.003, rate: 0.7, spread: 0.5, level: 0.95 }, { kind: "tape", drive: 1.5 }, { kind: "place", pan: 0 }],
       bass: [{ kind: "eq", bands: [{ type: "peaking", hz: 150, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 1600, q: 0.7 }] }, { kind: "gain", db: 0, phoneDb: 3.2 }],

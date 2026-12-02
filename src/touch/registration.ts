@@ -243,7 +243,7 @@ export function crowned(pt: Patch | null | undefined, pedal: boolean, stops: rea
 /** What the registration makes of one note: its patch (the organ), the harpsichord's choirs and lute. */
 export interface Registered {
   patch?: Patch;
-  choirs?: { unison?: typeof UNISON; four?: typeof FOUR };
+  choirs?: { unison?: typeof UNISON; four?: typeof FOUR & { cents?: number } };
   lute?: boolean;
 }
 
