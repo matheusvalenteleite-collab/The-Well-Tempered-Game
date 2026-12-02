@@ -1042,7 +1042,7 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   rockGuitar: { extend: { down: 5, up: 5 }, set: "cleanGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 2 },
   rockGuitar2: { extend: { down: 4, up: 5 }, set: "eguitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 2 },
   // D1266: the black Hofner Club (hofnerGuitar/), BEATLES' third guitar (Paul's, fuzzed, in the three-way trade of The End).
-  rockGuitar3: { extend: { down: 4, up: 4 }, set: "hofnerGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 2 },
+  rockGuitar3: { set: "hofnerGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 2 },
   // D1267: the real Rhodes (rhodes3d/), BEATLES' Billy Preston on the listening page (not offered in a sound until he picks).
   rhodesKeys: { set: "rhodes3d", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.08 }, velTone: { perDb: 0.6, hz: 2200, min: -3, max: 3 }, maxShift: 3 },
   // D633: its line over A#3 (the recordings end at G3; the 48's bass lines reach C#5, I/3) on the electric bass's own recordings

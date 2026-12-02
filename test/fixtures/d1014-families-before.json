@@ -20,7 +20,7 @@
  "baroqueBand:bandViolin": "messa/bowed",
  "beatles:a2Guitar": "finger/bass",
  "beatles:a3Bass": "none/bass",
- "beatles:a3Hofner": "none/bass",
+ "beatles:a3Hofner": "finger/bass",
  "beatles:a3John": "finger/bass",
  "beatles:a3Vox": "breath/bass",
  "berlinSchool:bsBass": "wah/synth",
