@@ -73,7 +73,7 @@ export const OCTAVE_SEATS: Readonly<Record<string, Readonly<Record<string, Parti
     wtc1f04: { 5: [["a2Moog", 0], ["a2Trumpet", 0], ["a2Guitar", 0], ["a2Hammond", 0], ["a2Bass", 0]] },
   },
   beatles: {
-    wtc2f02: { 4: [["a2Guitar", 0], ["a3Fuzz", 0], ["a3John", 0], ["a3Bass", 0]] },
+    wtc2f02: { 4: [["a2Guitar", 0], ["a3Fuzz", 0], ["a3John", 0], ["a3Bass", 0, 1.2]] },
   },
   baroqueBand: {
     wtc1f02: { 3: [["bandViolin", -0.18, 1.11], ["bandViola", 0.1, 0.85], ["bandCello", 0.05]] },
