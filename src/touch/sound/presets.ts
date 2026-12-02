@@ -694,7 +694,7 @@ export const PRESETS: Preset[] = [
     slim: BAND_SLIM,
   },
   // D1266 (the owner, 2 Dec: "I like option B, fuzz guitar. Thus we get three guitars and a bass in a 4-voice fugue … as in The End"): the rock piano
-  // is gone; the third guitar is the black Hofner Club fuzzed (a3Fuzz); three guitars, the bass and Ringo's drums on four voices; the double-tracked
+  // is gone; the third guitar is the black Hofner Club fuzzed (a3Hofner); three guitars, the bass and Ringo's drums on four voices; the double-tracked
   // voices and backing vocals wait for the new voice instruments (BACKLOG). D1262, BEATLES: ABBEY ROAD's studio with the Beatles' own line-up (D1260's analysis, the owner's "choose best", D1261): George's
   // guitar (the Gretsch, left) on the top voice in place of the Moog, John's electric guitar second (right, a little crunch), the
   // rock piano on the tenor in place of the Hammond (its onset sounds a tenor line: Goldberg 4's tenor 8.2 -> 0.0 LU under the
@@ -706,7 +706,7 @@ export const PRESETS: Preset[] = [
     name: "BEATLES",
     gain: 0.93 * 10 ** (-1.5 / 20),
     phoneGain: 0.87 * 10 ** (-1.5 / 20),
-    slots: ["a2Guitar", "a3John", "a2Trumpet", "a3Fuzz", "a3Bass"],
+    slots: ["a2Guitar", "a3John", "a3Vox", "a3Hofner", "a3Bass"],
     groove: "abbeyRock",
     kit: "rock",
     room: 0,
@@ -715,11 +715,11 @@ export const PRESETS: Preset[] = [
       1: [["a2Guitar", 0]],
       2: [["a2Guitar", 0], ["a3Bass", 0]],
       3: [["a2Guitar", 0], ["a3John", 0], ["a3Bass", 0]],
-      4: [["a2Guitar", 0], ["a3John", 0], ["a3Fuzz", 0], ["a3Bass", 0, 1.2]],
-      5: [["a2Guitar", 0], ["a3John", 0], ["a2Trumpet", 0], ["a3Fuzz", 0], ["a3Bass", 0, 1.78]],
+      4: [["a2Guitar", 0], ["a3John", 0], ["a3Hofner", 0], ["a3Bass", 0, 1.2]],
+      5: [["a2Guitar", 0], ["a3John", 0], ["a3Vox", 0], ["a3Hofner", 0], ["a3Bass", 0, 1.78]],
     },
     // I/4's five voices (today's band has John and the bass 8.3 LU under the loudest voice alone, D645's 6): John +8.5 dB, the third guitar +3.5, the bass +5 (D1266: re-measured with the Hofner fuzzed: John 6.0, bass 6.1 LU under on a phone).
-    pieces: { wtc1f04: { 5: [["a2Guitar", 0], ["a2Trumpet", 0], ["a3John", 0, 2.7], ["a3Fuzz", 0], ["a3Bass", 0, 1.78]] } },
+    pieces: { wtc1f04: { 5: [["a2Guitar", 0], ["a3John", 0, 2.7], ["a3Hofner", 0, 1.5], ["a3Vox", 0], ["a3Bass", 0, 1.78]] } },
     chain: BAND_CHAINS.beatles,
     // D1262: the plucked notes cut at 2 s, not 3 (BAND_SLIM's): with the piano and two guitars the worst piece held 26.6 MB decoded (D540: 25); 20.3 so (D1266: the piano gone, a third guitar in: re-checked).
     slim: { ...BAND_SLIM, pluckedS: 2 },

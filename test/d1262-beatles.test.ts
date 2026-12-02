@@ -15,11 +15,11 @@ test("D1262: BEATLES' line-up: one player a voice, no Moog, no Hammond and no pi
     const slots = slots0 ?? [];
     assert.equal(slots.length, Number(n));
     for (const sl of slots) assert.ok(PATCHES[sl[0]], sl[0]);
-    assert.ok(!slots.some((sl) => sl[0] === "a2Moog" || sl[0] === "a2Hammond" || sl[0] === "a3Keys"));
+    assert.ok(!slots.some((sl) => sl[0] === "a2Moog" || sl[0] === "a2Hammond" || sl[0] === "a3Keys" || sl[0] === "a2Trumpet"));
   }
   assert.equal(a.by?.[4]?.[2]?.[0], "a2Hammond");
   assert.equal(a.by?.[3]?.[0]?.[0], "a2Moog");
-  assert.deepEqual(b.by?.[4]?.map((s) => s[0]), ["a2Guitar", "a3John", "a3Fuzz", "a3Bass"]);
+  assert.deepEqual(b.by?.[4]?.map((s) => s[0]), ["a2Guitar", "a3John", "a3Hofner", "a3Bass"]);
 });
 test("D1262: every lane BEATLES' patches name is in its chain; the held bass is its Paul's", () => {
   const b = presetById("beatles");
@@ -36,5 +36,5 @@ test("D1262: the seats of the pieces with seats of their own are ABBEY ROAD's wi
   const seat = b.pieces?.["bwv1052-1"]?.[7];
   assert.ok(seat, "the concerto's seats derived");
   assert.ok(!seat.some((sl) => sl[0] === "a2Moog" || sl[0] === "a2Hammond"));
-  assert.equal(b.pieces?.wtc1f04?.[5]?.[2]?.[0], "a3John");
+  assert.equal(b.pieces?.wtc1f04?.[5]?.[1]?.[0], "a3John"); // D1266: I/4's own seats: George, John (louder), the third guitar, the rock voice, Paul
 });

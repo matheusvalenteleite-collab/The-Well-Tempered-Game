@@ -67,9 +67,9 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     es: "Choro: flauta, bandolim, cavaquinho, 7 cuerdas, pandeiro",
   },
   beatles: {
-    en: "The Beatles: three guitars, bass, rock drums",
-    pt: "Os Beatles: três guitarras, baixo e bateria",
-    es: "Los Beatles: tres guitarras, bajo y batería",
+    en: "The Beatles: three guitars, bass, rock voice, rock drums",
+    pt: "Os Beatles: três guitarras, baixo, voz de rock e bateria",
+    es: "Los Beatles: tres guitarras, bajo, voz de rock y batería",
   },
   abbeyRoad: {
     en: "Moog, Leslie guitar, Hammond, trumpet, bass, rock drums",
