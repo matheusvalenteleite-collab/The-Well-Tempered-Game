@@ -9,17 +9,17 @@ import { PATCHES, presetById } from "../src/touch/sound.ts";
 import { BAND_CHAINS } from "../src/touch/band-fx.ts";
 import { loadExtraSeats } from "../src/touch/extra-seats.ts";
 
-test("D1262: BEATLES' line-up: one player a voice, no Moog and no Hammond, ABBEY ROAD's own untouched", () => {
+test("D1262: BEATLES' line-up: one player a voice, no Moog, no Hammond and no piano (D1266: the third guitar), ABBEY ROAD's own untouched", () => {
   const b = presetById("beatles"), a = presetById("abbeyRoad");
   for (const [n, slots0] of Object.entries(b.by ?? {})) {
     const slots = slots0 ?? [];
     assert.equal(slots.length, Number(n));
     for (const sl of slots) assert.ok(PATCHES[sl[0]], sl[0]);
-    assert.ok(!slots.some((sl) => sl[0] === "a2Moog" || sl[0] === "a2Hammond"));
+    assert.ok(!slots.some((sl) => sl[0] === "a2Moog" || sl[0] === "a2Hammond" || sl[0] === "a3Keys"));
   }
   assert.equal(a.by?.[4]?.[2]?.[0], "a2Hammond");
   assert.equal(a.by?.[3]?.[0]?.[0], "a2Moog");
-  assert.deepEqual(b.by?.[4]?.map((s) => s[0]), ["a2Guitar", "a3John", "a3Keys", "a3Bass"]);
+  assert.deepEqual(b.by?.[4]?.map((s) => s[0]), ["a2Guitar", "a3John", "a3Fuzz", "a3Bass"]);
 });
 test("D1262: every lane BEATLES' patches name is in its chain; the held bass is its Paul's", () => {
   const b = presetById("beatles");

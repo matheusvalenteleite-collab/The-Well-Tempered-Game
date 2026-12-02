@@ -56,7 +56,7 @@ export const SUBS: Readonly<Record<string, Partial<Record<PatchId, { near: reado
   salsa: { s2Trombone: { near: ["s2Trumpet", "s2Tres"] }, s2Trumpet: { near: ["s2Trombone", "s2Tres"] }, s2Tres: { near: ["s2Trumpet", "s2Trombone"] } },
   abbeyRoad: { a2Guitar: { near: ["a2Trumpet"] }, a2Trumpet: { near: ["a2Guitar"] } },
   // D1262: BEATLES: George's and John's guitars and the trumpet trade seats; the piano and Paul's bass keep theirs.
-  beatles: { a2Guitar: { near: ["a3John", "a2Trumpet"] }, a3John: { near: ["a2Guitar", "a2Trumpet"] }, a2Trumpet: { near: ["a2Guitar", "a3John"] } },
+  beatles: { a2Guitar: { near: ["a3John", "a3Fuzz", "a2Trumpet"] }, a3John: { near: ["a2Guitar", "a3Fuzz", "a2Trumpet"] }, a3Fuzz: { near: ["a3John", "a2Guitar", "a2Trumpet"] }, a2Trumpet: { near: ["a2Guitar", "a3John", "a3Fuzz"] } },
   // (D637: II/2's tenor down to C2, past the viola, on the band's cello: two cellos, as STRING CONSORT's low viola, D632.)
   baroqueBand: { bandOboe: { near: ["bandViola"] }, bandViolin: { near: ["bandViola"] }, bandViola: { near: ["bandViolin", "bandOboe"], stretch: ["bandCello"] } },
   oboeTrio: { trioOboe1: { near: ["trioOboe2"], far: ["trioHarpsi"] }, trioOboe2: { near: ["trioBassoon"] }, trioBassoon: { near: ["trioOboe2"] } },

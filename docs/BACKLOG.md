@@ -4,6 +4,10 @@ Things the owner wants kept in view but not implemented now. Newest first. Move 
 DECISIONS.md (or delete it) when it is done or dropped.
 
 
+## To consider: BEATLES' double-tracked voices and backing vocals (owner, 2 December 2026; D1264, D1266)
+
+The owner, after hearing the fourth-voice page (option B, a fuzz third guitar, chosen for now): "As for adding rock voices to BEATLES, this seems like a fair idea to consider too, but we need to wait until the other account does more work on the new voice instruments of the game. For now, BEATLES can be a three guitar + bass + Ringo Starr's drums for 4-voice settings. Backlog notices that we'll still consider adding beatles doubletracked voices and beatles backing vocals voices later." The listening page's option C (SOLO VOICES' tenor and baritone on "oh" through the double-tracking lane, one voice on four voices, two on five) is the starting sketch; the other account's new voice instruments come first.
+
 ## PARKED: ACCORDION, until real sampled accordion recordings exist (owner, 2 December 2026; D1263, D1265)
 
 The owner, on the synthesized ACCORDION's listening page (clarinet, master, musette registers): "These ACCORDION options are sounding very badly and poor. Either we put some serious work into getting some real sampled sounds or it's not worth having ACCORDION as an instrument. Notice we're at a stage of game development where only good instruments earn their keep in the game. That's why we're going one by one and revamping them, sometimes retiring others." So: ACCORDION is out of every picker; its code (`accordion` in presets.ts PROTOTYPES, patches `accClar`, `accMaster`, `accMusette`, `accBass`, the free-reed wave) stays, unused. VAUDEVILLE, the sound it was to replace, is retired (D1265).
