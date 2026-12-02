@@ -68,9 +68,9 @@ const OBOE: Patch = { ...TRIO_OBOE1, send: CAP_ORCH_SEND, level: TRIO_OBOE1.leve
 /** The second oboe on the first's recordings (Iowa's, the brighter: the trio's second oboe set measured 7 dB darker in 2-5 kHz). */
 const OBOE2: Patch = OBOE;
 export const CAPELLA_ORCHESTRA = {
-  capViolin: P({ ...STRING, osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], level: 0.6, sample: "consortViolin" }),
-  capViolin2: P({ ...STRING, osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], level: 0.6, sample: "consortViolin" }),
-  capViola: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3.2, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.6, sample: "consortViola" }),
+  capViolin: P({ ...STRING, osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], level: 0.6, sample: "capVln" }),
+  capViolin2: P({ ...STRING, osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], level: 0.6, sample: "capVln" }),
+  capViola: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3.2, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.6, sample: "capVla" }),
   capContinuo: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.45, sample: "capCello", phoneLift: CELLO_PHONE_LIFT }),
   /** D1278: the Domine Deus's continuo pizzicato (the parts' marking): VSCO's cello section plucked, at the bowed cello's loudness (measured: Domine Deus bars 1-12, the continuo alone). */
   capContinuoPizz: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.5 }], filter: { freq: 3, q: 1, env: 1.5, envDecay: 0.08 }, amp: { a: 0.003, d: 0.8, s: 0, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.3, sample: "consortCelloPizz", one: {}, phoneLift: { hz: 700, db: 10 } }),
@@ -78,9 +78,9 @@ export const CAPELLA_ORCHESTRA = {
   capOboe2: OBOE2,
   capOboeDamore: OBOE,
   capOboeDamore2: OBOE2,
-  capFlute: P({ osc: [{ wave: "sine" }, { wave: "triangle", octave: 1, gain: 0.15 }], amp: { a: 0.03, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.03, d: 0.1, s: 0.92, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.43 * 0.79, sample: "trialFlute", bow: WIND_TONGUE, one: {}, wind: "classicalFlute", shelf: WIND_BRIGHT }),
+  capFlute: P({ osc: [{ wave: "sine" }, { wave: "triangle", octave: 1, gain: 0.15 }], amp: { a: 0.03, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.03, d: 0.1, s: 0.92, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.43 * 0.79, sample: "capFl", bow: WIND_TONGUE, one: {}, wind: "classicalFlute", shelf: WIND_BRIGHT }),
   capBassoon: P({ osc: [{ wave: "reed" }, { wave: "sine", gain: 0.6 }], filter: { freq: 2.4, q: 1, env: 1.3, envDecay: 0.1 }, amp: { a: 0.03, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.03, d: 0.1, s: 0.95, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.62, sample: "trioBassoon", bow: TRIO_TONGUE, one: {}, phoneLift: TRIO_BASSOON_PHONE_LIFT, compass: TRIO_COMPASS.bassoon, swell: TRIO_SWELL, shelf: WIND_BRIGHT }),
-  capTrumpet: P({ osc: [{ wave: "triangle", gain: 0.8 }, { wave: "saw", gain: 0.35 }, { wave: "sine", gain: 0.4 }], filter: { freq: 3.2, q: 1, env: 2.4, envDecay: 0.2 }, amp: { a: 0.02, d: 0.1, s: 0.9, r: 0.12 }, rec: { a: 0.015, d: 0.1, s: 0.92, r: 0.12 }, send: CAP_ORCH_SEND, level: 0.854, sample: "brassTrumpetMf", bow: BRASS_TONGUE, one: {}, wind: "baroqueTrumpet", shelf: { hz: 2800, db: 1.5 } }),
+  capTrumpet: P({ osc: [{ wave: "triangle", gain: 0.8 }, { wave: "saw", gain: 0.35 }, { wave: "sine", gain: 0.4 }], filter: { freq: 3.2, q: 1, env: 2.4, envDecay: 0.2 }, amp: { a: 0.02, d: 0.1, s: 0.9, r: 0.12 }, rec: { a: 0.015, d: 0.1, s: 0.92, r: 0.12 }, send: CAP_ORCH_SEND, level: 0.854, sample: "capTpt", bow: BRASS_TONGUE, one: {}, wind: "baroqueTrumpet", shelf: { hz: 2800, db: 1.5 } }),
   capHorn: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.25 }, { wave: "sine", gain: 0.4 }], filter: { freq: 2.2, q: 0.8, env: 2, envDecay: 0.3 }, amp: { a: 0.02, d: 0.1, s: 0.9, r: 0.12 }, rec: { a: 0.018, d: 0.1, s: 0.92, r: 0.12 }, send: CAP_ORCH_SEND, level: 1.009, sample: "brassHorn", bow: BRASS_TONGUE, one: {}, wind: "baroqueHorn" }),
   /** Hard sticks on small calf heads: VSCO's loud layer, the ring let go sooner (the note's length, then a short release). */
   capTimpani: P({ osc: [{ wave: "triangle" }, { wave: "saw", octave: 1, gain: 0.3 }], filter: { freq: 14, q: 0.7, env: 3, envDecay: 0.06 }, amp: { a: 0.002, d: 0.5, s: 0, r: 0.18 }, rec: { a: 0.001, d: 0, s: 1, r: 0.18 }, send: CAP_ORCH_SEND, level: 0.699, sample: "capTimp", one: {} }),
