@@ -62,6 +62,7 @@ rhodes3d/  jRhodes3d, a 1977 Fender Rhodes Mark I Stage 73 sampled by Jeff Learm
          Samples CC BY 4.0 (attribution: Jeff Learman), everything else CC0. Source: https://github.com/sfzinstruments/jlearman.jrhodes3d
 hofnerGuitar/  Black And Green Guitars, black Hofner Club, sustained single notes ("twang", the mf layer, first round robin, E2-C#6 every minor third; tools/touch/import/hofner.py). Karoryfer Samples
          (recorded by Brian Wood). CC0 1.0. Source: https://github.com/sfzinstruments/karoryfer.black-and-green-guitars
+hofnerBass/    Black And Blue Basses, black Washburn AB-95 played with the fingers, neck pickup (the "f" layer, first round robin, E1-G3 every minor third; decay shortened: 2 s, tools/touch/import/hofner-bass.py), for BEATLES' Hofner bass. Karoryfer Samples. CC0 1.0.
 cleanGuitar/  Black And Green Guitars, green Gretsch Anniversary, sustained single notes ("twang"). Karoryfer Samples (recorded by
          Brian Wood). CC0 1.0. Source: https://github.com/sfzinstruments/karoryfer.black-and-green-guitars
 Processing: stereo mixed to mono; leading silence removed (onset at about 1 ms); trimmed with a fade (sustains 4.5 s, staccato

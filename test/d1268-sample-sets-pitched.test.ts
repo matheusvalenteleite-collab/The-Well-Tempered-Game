@@ -35,10 +35,10 @@ function periodicity(file: string, midi: number): number {
   return best;
 }
 
-for (const set of ["hofnerGuitar", "rhodes3d", "cleanGuitar"]) {
+for (const set of ["hofnerGuitar", "hofnerBass", "rhodes3d", "cleanGuitar"]) {
   test(`D1268: every note of ${set} is pitched (not noise)`, { skip: !have && "ffmpeg not installed" }, () => {
     const notes = readdirSync(`public/samples/${set}`).filter((f) => f.endsWith(".mp3") && f !== "pack.mp3").map((f) => f.replace(".mp3", ""));
-    assert.ok(notes.length >= 15, `${set}: ${notes.length} notes`);
+    assert.ok(notes.length >= 10, `${set}: ${notes.length} notes`);
     for (const n of notes) {
       const p = periodicity(`public/samples/${set}/${n}.mp3`, midiOf(n));
       assert.ok(p > 0.6, `${set}/${n}.mp3: periodicity ${p.toFixed(2)}`);
