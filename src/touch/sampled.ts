@@ -1049,8 +1049,8 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // (ebass/: A#3-C#5, every minor third), never an octave lower (D631) nor read up to 18 semitones fast.
   rockBass: { extend: { up: 5, down: 4 }, set: "rickBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 },
   // D1261 (developer view only, BEATLES switch): the picked bass with its long notes held, as Paul plays them (the double bass's hold, D1095).
-  // D1347: Paul's Hofner bass (hofnerBass/): short, round, no held-note sustain; the electric bass above A#3 as the picked one.
-  paulBass: { extend: { up: 5, down: 4 }, set: "hofnerBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 },
+  // D1347, unused since D1348 (the owner chose the twelve-string only): Paul's Hofner bass (hofnerBass/); its `extend` ({ up: 5, down: 4 }) goes back in when a patch uses it (D633 allows no unused reach).
+  paulBass: { set: "hofnerBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 },
   rockBassHeld: { extend: { up: 5, down: 4 }, set: "rickBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 , sustain: JAZZ_BASS_SUSTAIN },
   // D521, BOSSA NOVA's nylon guitar (mf, and pp for the lighter notes and the soft side: the thumb's rounder stroke), plucked,
   // the left hand's damping by the note's length (a short note stopped by the finger lifting, a longer one ringing a little into
