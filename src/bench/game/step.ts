@@ -24,6 +24,7 @@ import { SWEEP_GRACE_S } from "./types.ts";
 import { chordOf, type LaneNote, sweep } from "../../touch/lanes.ts";
 import type { ProtoGame } from "../proto-game.ts";
 import { sungAt } from "../../touch/sung.ts";
+import { bandPhraseDb } from "../../touch/band-phrase.ts";
 import type { OtherNote } from "../../touch/voice-mode.ts";
 
 /** One frame: the beat (or the band) and the others scheduled ahead; the window panned; notes gone by marked missed. True at the end. */
@@ -220,7 +221,7 @@ export function step(self: ProtoGame): boolean {
     // D1273: a singer's syllable a few ms off the beat, each singer and syllable its own (singers are never exactly together); a run's notes keep its time.
     const atV = vv.patch?.vox && !n.band && sungAt(self.f, n.voice, n.on)?.first ? Math.max(ch.ctx.currentTime, at + voxJitter(n.voice, n.on)) : at;
     // D508: the band's balance: the voice's trim, and its subject's entry a little forward (not where Busoni's palette brings it out).
-    const bal = (self.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, self.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (self.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1);
+    const bal = (self.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, self.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (self.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1) * (vv.patch?.phrase ? 10 ** (bandPhraseDb(self.f, n.voice, n.on, vv.patch) / 20) : 1);
     const prev = self.lastOther.get(n.voice);
     // D363: a band-only voice's note (a divisi) sounds as its parent but is not its line: no ornament of the line's, not its line's last note.
     if (!n.band) self.lastOther.set(n.voice, n.midi);
