@@ -4,6 +4,7 @@ import type { Slim } from "../sampled.ts";
 import { OCTAVE_SEATS } from "../octave-seats.ts";
 import type { PatchId } from "./patches.ts";
 import { CHORO_FLUTE_SEAT, TRUMPET_ALTO } from "./patch-tuning.ts";
+import { CAPELLA_LINEUP, CAPELLA_LINEUP_LINES } from "./capella-lineup.ts";
 
 export type Groove = "rock" | "jazz" | "bossa" | "brushes" | "chamber" | "chipMarch" | "chipDrive" | "chipHalf" | "chipArcade" | "chipBounce" | "chipFunk" | "cr78" | "funk808" | "analogRock" | "analogSoft"
   // D200: loops once given to single fugues (withdrawn in D208).
@@ -847,7 +848,28 @@ export const PRESETS: Preset[] = [
  */
 export const TRAVERSO: Preset = { id: "traverso", name: "TRAVERSO", slots: ["traverso", "traverso", "traverso", "organFlute", "organFlute"], room: 0.2 };
 
-/** D1270: CAPELLA's line-ups (Preset.pieces): the Mass's Kyrie I and Cum Sancto Spiritu in score order, then the doubling seats. */
+/**
+ * D1306: the Mass's arias and duets: soloists on CAPELLA CHOIR too (a solo movement is sung by one singer to a part in every historically
+ * informed performance and as the score marks it, "solo"); the choruses by the sound chosen (D1272: CAPELLA one to a part, CAPELLA CHOIR three).
+ */
+export const CAPELLA_SOLO_MOVEMENTS: ReadonlySet<string> = new Set(["bwv232-02", "bwv232-06", "bwv232-08", "bwv232-10", "bwv232-11", "bwv232-15", "bwv232-19", "bwv232-24", "bwv232-26"]);
+/** D1306: the singers in a row in front within ±0.18 in score order (a double choir: choir I left, choir II right); one alone in the middle, two at ±0.08. */
+const capellaSingerPan = (i: number, n: number) => (n === 1 ? 0 : n === 2 ? (i ? 0.08 : -0.08) : Math.round((-0.18 + (0.36 * i) / (n - 1)) * 1e4) / 1e4);
+/** D1270, D1306: CAPELLA's line-ups (Preset.pieces) for every movement of the Mass, by voice count: each line in score order, then the doubling seats. */
+function capellaPieces(choir: boolean): NonNullable<Preset["pieces"]> {
+  return Object.fromEntries(
+    Object.entries(CAPELLA_LINEUP).map(([id, seats]) => {
+      const sung = seats.filter((x) => typeof x === "string").length;
+      const team = choir && !CAPELLA_SOLO_MOVEMENTS.has(id) ? CAPELLA_CHOIR_SEATS : CAPELLA_SOLO_SEATS;
+      let k = 0;
+      const lines = CAPELLA_LINEUP_LINES[id];
+      const out = seats.map((x): [PatchId, number] => (typeof x === "string" ? [team[x] as PatchId, capellaSingerPan(k++, sung)] : [x[0] as PatchId, x[1]]));
+      return [id, { [lines]: out }];
+    }),
+  );
+}
+const CAPELLA_SOLO_SEATS = { S: "capSop", A: "capAlt", T: "capTen", B: "capBas" } as const;
+const CAPELLA_CHOIR_SEATS = { S: "capSopChoir", A: "capAltChoir", T: "capTenChoir", B: "capBasChoir" } as const;
 function capellaPreset(id: string, name: string, choir: boolean): Preset {
   const [S, A, T, B] = choir ? ["capSopChoir", "capAltChoir", "capTenChoir", "capBasChoir"] : ["capSop", "capAlt", "capTen", "capBas"];
   return {
@@ -866,17 +888,8 @@ function capellaPreset(id: string, name: string, choir: boolean): Preset {
       4: [[S, -0.18], [A, -0.06], [T, 0.06], [B, 0.18]],
       5: [[S, -0.18], [A, -0.06], [T, 0.06], [B, 0.18], ["capContinuo", 0.04]],
     },
-    pieces: {
-      // Flauto II, Oboe d'amore I, II (D1275: their own patches), Fagotto I, Violino I, II, Viola, Soprano I, II, Alto, Tenore, Basso, Continuo; flute I (doubling oboe d'amore I).
-      "bwv232-01": {
-        13: [["capFlute", 0.3], ["capOboeDamore", 0.22], ["capOboeDamore2", 0.34], ["capBassoon", 0.12], ["capViolin", -0.45], ["capViolin", 0.45], ["capViola", -0.28], [S, -0.18], [S, -0.09], [A, 0], [T, 0.09], [B, 0.18], ["capContinuo", 0.04], ["capFlute", 0.26]],
-      },
-      // Tromba I-III, Timpani, Flauto II, Oboe I, Violino I, II, Viola, Soprano I, II, Alto, Tenore, Basso, Continuo; flute I (of oboe I),
-      // oboe II (of flute II), bassoons I, II (of the continuo).
-      "bwv232-12": {
-        15: [["capTrumpet", -0.22], ["capTrumpet", -0.15], ["capTrumpet", -0.08], ["capTimpani", -0.32], ["capFlute", 0.3], ["capOboe", 0.22], ["capViolin", -0.45], ["capViolin", 0.45], ["capViola", -0.28], [S, -0.18], [S, -0.09], [A, 0], [T, 0.09], [B, 0.18], ["capContinuo", 0.04], ["capFlute", 0.26], ["capOboe2", 0.34], ["capBassoon", 0.12], ["capBassoon", 0.16]],
-      },
-    },
+    // D1306: every movement of the Mass (capella-lineup.ts, the orchestra's table by movement), the singers seated here.
+    pieces: capellaPieces(choir),
   } as Preset;
 }
 

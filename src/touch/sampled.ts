@@ -1251,15 +1251,25 @@ export function planFor(inst: SampledInstrument, pitches: Iterable<number>, lead
   // D1270: a singer's other vowels, the same pitches; D1273: only those the piece's words sing (setVowelsWanted).
   for (const [v, vs] of Object.entries(inst.vowels ?? {})) if (vs && (!vowelsWanted || vowelsWanted.has(v))) plan.push({ set: vs, notes: notesFor(vs, wanted) });
   // D1273: the fallback's recordings for the pitches this instrument cannot reach (CAPELLA CHOIR's soloists at the range's edges).
+  // D1306: vowel by vowel, as voice-note.ts chooses (a pitch the section's "e" lacks takes the soloist's "e" alone, not all five), with the
+  // soloist's "a" for every such pitch (its stand-in until the vowel's recording loads): CAPELLA CHOIR's big choruses 4-7 MB lighter.
   if (inst.fallback) {
-    const sets = [inst.set, ...Object.values(inst.vowels ?? {}).filter((x): x is string => !!x)];
-    const far = wanted.filter((m) =>
-      sets.some((st) => {
+    const fb = SAMPLED[inst.fallback];
+    const far = (st: string) =>
+      wanted.filter((m) => {
         const n = nearestSample(st, m);
         return n === null || Math.abs(n - m) > (inst.maxShift ?? MAX_SHIFT_ANY);
-      }),
-    );
-    if (far.length) plan.push(...planFor(SAMPLED[inst.fallback], far));
+      });
+    const farA = far(inst.set);
+    const every = new Set(farA);
+    for (const [v, vs] of Object.entries(inst.vowels ?? {})) {
+      if (!vs || (vowelsWanted && !vowelsWanted.has(v))) continue;
+      const ms = far(vs);
+      const fv = fb.vowels?.[v as keyof typeof fb.vowels];
+      ms.forEach((m) => every.add(m));
+      if (ms.length && fv) plan.push({ set: fv, notes: notesFor(fv, ms) });
+    }
+    if (every.size) plan.push({ set: fb.set, notes: notesFor(fb.set, [...every]) });
   }
   if (inst.release) plan.push({ set: inst.release, notes: notes.filter((m) => sampledMidis(inst.release!).includes(m)) });
   if (inst.low) {
