@@ -11,8 +11,15 @@ import type { Patch } from "./patch-types.ts";
 
 /** The orchestra's share of the church (more than the singers': further back). */
 export const CAP_ORCH_SEND = 0.16;
-/** The singers' share (closer, drier). */
-export const CAP_VOICE_SEND = 0.13;
+/** The singers' share (closer, drier). D1305: 0.13 to 0.10, the owner's "voices a little bit more front". */
+export const CAP_VOICE_SEND = 0.1;
+/**
+ * D1305 (the owner on page 3 and the trial, 2 Dec 2026: "make the voices a little bit more front in the mix, perhaps a tiny bit louder
+ * than orchestra. not much, just a touch"): every singer 1.2 dB up (CAP_FORWARD) and a little presence on the vowel (a high shelf of
+ * 1.5 dB from 2.8 kHz, the singer's formant region; the consonants untouched), with the drier send above: nearer rather than only louder.
+ */
+export const CAP_FORWARD = 10 ** (1.2 / 20);
+const CAP_PRESENCE = { hz: 2800, db: 1.5 } as const;
 /** A singer's vibrato: light, only past half a second (Baroque singing: an ornament of long notes, not the tone). */
 const CAP_VIB = { depth: 13, rate: 5.3, delay: 0.55 };
 const SING_REC = { a: 0.025, d: 0, s: 1, r: 0.12 };
@@ -32,7 +39,8 @@ const singer = (sample: "capS" | "capA" | "capT" | "capB" | "capSC" | "capAC" | 
     rec: SING_REC,
     vib: CAP_VIB,
     send: CAP_VOICE_SEND,
-    level,
+    level: level * CAP_FORWARD,
+    shelf: CAP_PRESENCE,
     sample,
     one: {},
     vox: section ? { ...VOX, section: CAP_SECTION } : VOX,
