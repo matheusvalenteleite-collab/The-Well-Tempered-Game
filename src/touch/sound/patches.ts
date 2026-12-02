@@ -125,8 +125,8 @@ export const PATCHES = {
   gamba: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.35 }, { wave: "sine", gain: 0.4 }], filter: { freq: 2.8, q: 0.8, env: 1.4, envDecay: 0.2 }, amp: { a: 0.06, d: 0.5, s: 0.72, r: 0.16 }, vib: { depth: 6, rate: 4.6, delay: 0.4 }, level: 0.37 }),
   /** The violone: the bowed bass, round, slow to speak. */
   violone: P({ osc: [{ wave: "sine", gain: 0.8 }, { wave: "triangle", gain: 0.6 }, { wave: "saw", gain: 0.22 }], filter: { freq: 2.5, q: 0.7, env: 1.3, envDecay: 0.2 }, amp: { a: 0.07, d: 0.5, s: 0.7, r: 0.18 }, vib: { depth: 5, rate: 4.5, delay: 0.45 }, level: 0.42 }),
-  /** The traverso: the baroque flute, breathier and softer than the modern one. */
-  traverso: P({ osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.25 }, { wave: "sine", octave: 1, gain: 0.08 }], amp: { a: 0.06, d: 0.15, s: 0.88, r: 0.12 }, vib: { depth: 7, rate: 4.6, delay: 0.35 }, breath: 0.18, level: 0.36 }),
+  /** The traverso: the baroque flute, breathier and softer than the modern one. D1286: its breath as air (above the note, D1178), 40% of it (the owner's C). */
+  traverso: P({ osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.25 }, { wave: "sine", octave: 1, gain: 0.08 }], amp: { a: 0.06, d: 0.15, s: 0.88, r: 0.12 }, vib: { depth: 7, rate: 4.6, delay: 0.35 }, breath: 0.072, breathAir: true, level: 0.36 }),
   /** The theorbo: a plucked bass, long-ringing and round. */
   theorbo: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.8 }, { wave: "saw", gain: 0.12 }], filter: { freq: 3, q: 0.9, env: 1.8, envDecay: 0.1 }, amp: { a: 0.003, d: 1.5, s: 0, r: 0.12 }, level: 0.28 }),
   /** The celesta: a bell-like decay, glassy, without the vibraphone's tremolo. */
@@ -142,7 +142,7 @@ export const PATCHES = {
   /** The lute-harpsichord (Lautenwerk, gut-strung; Bach owned two): a soft, quick pluck. */
   lautenwerk: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.2 }, { wave: "pulse25", octave: 1, gain: 0.08 }], filter: { freq: 4, q: 0.9, env: 1.8, envDecay: 0.1 }, amp: { a: 0.003, d: 0.8, s: 0, r: 0.1 }, level: 0.44 }),
   /** An organ's flute stop (a Gedackt): soft, a little chiff. */
-  organFlute: P({ osc: [{ wave: "sine" }, { wave: "sine", octave: 1, gain: 0.3 }, { wave: "triangle", gain: 0.25 }], amp: { a: 0.03, d: 0.1, s: 1, r: 0.06 }, breath: 0.03, level: 0.3 }),
+  organFlute: P({ osc: [{ wave: "sine" }, { wave: "sine", octave: 1, gain: 0.3 }, { wave: "triangle", gain: 0.25 }], amp: { a: 0.03, d: 0.1, s: 1, r: 0.06 }, breath: 0.012, breathAir: true, level: 0.3 }),
   /** An organ's reed stop (a soft Trompete): a cantus firmus colour. */
   organReed: P({ osc: [{ wave: "reed", gain: 0.7 }, { wave: "sine", gain: 0.5 }], filter: { freq: 3, q: 0.8 }, amp: { a: 0.02, d: 0.1, s: 1, r: 0.06 }, level: 0.43 }),
   /** The organ's pedal: a 16' bourdon under an 8'. */

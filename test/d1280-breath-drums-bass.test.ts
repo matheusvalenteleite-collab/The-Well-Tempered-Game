@@ -14,9 +14,9 @@ test("D1280: the seven patches no sound used are gone", () => {
   assert.ok("traverso" in PATCHES && "orgPrincipal" in PATCHES);
 });
 
-test("D1281, D1282: the switches are off (today's sound) until the owner picks", () => {
+test("D1281, D1282, D1286: the held bass as it was; the prelude drums' fix on", () => {
   assert.equal(BASS_LAB.mode, "held");
-  assert.equal(BOSSA_LAB.noEntries, false);
+  assert.equal(BOSSA_LAB.noEntries, true, "D1286: the owner's B");
   assert.ok(NATURAL_BASS.at > 6 && NATURAL_BASS.fastDbPerS > NATURAL_BASS.dbPerS && NATURAL_BASS.lpTo < NATURAL_BASS.lpFrom);
 });
 
@@ -37,4 +37,9 @@ test("D1285: GUITAR QUARTET's guitar: every semitone B1-B5 (the bright set) and 
   assert.equal(names("cvGuitar"), 46);
   assert.equal(names("cvGuitarLow"), 32);
   for (const k of ["cvGuitar", "cvGuitarLow"] as const) assert.ok(SAMPLED[k].plucked && !SAMPLED[k].sustain, k);
+});
+
+test("D1286: TRAVERSO's breath as air, 40% of it (the owner's C)", () => {
+  assert.ok(PATCHES.traverso.breathAir && Math.abs((PATCHES.traverso.breath ?? 0) - 0.072) < 1e-9);
+  assert.ok(PATCHES.organFlute.breathAir && Math.abs((PATCHES.organFlute.breath ?? 0) - 0.012) < 1e-9);
 });

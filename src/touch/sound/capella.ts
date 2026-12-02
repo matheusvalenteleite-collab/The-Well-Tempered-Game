@@ -11,8 +11,15 @@ import type { Patch } from "./patch-types.ts";
 
 /** The orchestra's share of the church (more than the singers': further back). */
 export const CAP_ORCH_SEND = 0.16;
-/** The singers' share (closer, drier). */
-export const CAP_VOICE_SEND = 0.13;
+/** The singers' share (closer, drier). D1305: 0.13 to 0.10, the owner's "voices a little bit more front". */
+export const CAP_VOICE_SEND = 0.1;
+/**
+ * D1305 (the owner on page 3 and the trial, 2 Dec 2026: "make the voices a little bit more front in the mix, perhaps a tiny bit louder
+ * than orchestra. not much, just a touch"): every singer 1.2 dB up (CAP_FORWARD) and a little presence on the vowel (a high shelf of
+ * 1.5 dB from 2.8 kHz, the singer's formant region; the consonants untouched), with the drier send above: nearer rather than only louder.
+ */
+export const CAP_FORWARD = 10 ** (1.2 / 20);
+const CAP_PRESENCE = { hz: 2800, db: 1.5 } as const;
 /** A singer's vibrato: light, only past half a second (Baroque singing: an ornament of long notes, not the tone). */
 const CAP_VIB = { depth: 13, rate: 5.3, delay: 0.55 };
 const SING_REC = { a: 0.025, d: 0, s: 1, r: 0.12 };
@@ -32,7 +39,8 @@ const singer = (sample: "capS" | "capA" | "capT" | "capB" | "capSC" | "capAC" | 
     rec: SING_REC,
     vib: CAP_VIB,
     send: CAP_VOICE_SEND,
-    level,
+    level: level * CAP_FORWARD,
+    shelf: CAP_PRESENCE,
     sample,
     one: {},
     vox: section ? { ...VOX, section: CAP_SECTION } : VOX,
@@ -63,7 +71,9 @@ export const CAPELLA_ORCHESTRA = {
   capViolin: P({ ...STRING, osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], level: 0.6, sample: "consortViolin" }),
   capViolin2: P({ ...STRING, osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], level: 0.6, sample: "consortViolin" }),
   capViola: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3.2, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.6, sample: "consortViola" }),
-  capContinuo: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.45, sample: "consortCello", phoneLift: CELLO_PHONE_LIFT }),
+  capContinuo: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.45, sample: "capCello", phoneLift: CELLO_PHONE_LIFT }),
+  /** D1278: the Domine Deus's continuo pizzicato (the parts' marking): VSCO's cello section plucked, at the bowed cello's loudness (measured: Domine Deus bars 1-12, the continuo alone). */
+  capContinuoPizz: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.5 }], filter: { freq: 3, q: 1, env: 1.5, envDecay: 0.08 }, amp: { a: 0.003, d: 0.8, s: 0, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.3, sample: "consortCelloPizz", one: {}, phoneLift: { hz: 700, db: 10 } }),
   capOboe: OBOE,
   capOboe2: OBOE2,
   capOboeDamore: OBOE,

@@ -378,16 +378,24 @@ Constraints held throughout: no notes added; loudness never by the score; the ba
 
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 
-**Handoff.** Used: D1280-D1285; free: D1286-D1289. Waiting for the owner:
-- Round 3 page https://claude.ai/artifact/LNUnJBTMUf6dennhD3AjSW: TRAVERSO's breath A/B/C (C proposed) and BOSSA NOVA's prelude drums
-  A/B. To build a pick: TRAVERSO, `breathAir: true` on `traverso` and `organFlute` (C: their breath × 0.4); the drums,
-  `BOSSA_LAB.noEntries` true (bossa-drums.ts). The bass part of that page is withdrawn (D1283: BOSSA NOVA's bass and guitars to be
-  replaced, not repaired; `BASS_LAB` stays "held").
-- Round 5 page https://claude.ai/artifact/KFtfbyAUPKkatQhLGMTCUW: GUITAR QUARTET (D1283-D1285). The sketch preset is made only in the
-  render's PRE (`PRESETS.push`, patches copied from `c27` with `sample: "cvGuitar"`/`"cvGuitarLow"`, `shelf` for nail/thumb,
-  `SAMPLED[k].pedal.tau` 0.28 for the ringing, slim `{ rate: 32000, pluckedS: 6, stride: 1, oneLayer: true }`); the exact PRE strings
-  are in D1285's description. Next: vibrato on long notes, the spread of plucked chords, then a real preset (presets.ts, piece-sound,
-  credits CC BY-NC: Carlos Vaquero), a listening page before it ships.
+**2 Dec, later (D1287):** TOMITA's trills studied; the listening page (A today, B the envelope repair, C B plus each band ornament as one
+tone) waits for the owner: https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz. The switches are `SYNTH_TRILL.fit` / `.oneTone` in
+`src/touch/synth-lab.ts` (off). When the owner picks: set the default, render once more to confirm, then the player's own shaken trill as
+one tone (if C wins) and every other instrument's trills (item 1's second half). Free numbers: D1288-D1289.
+
+**Handoff.** Used: D1280-D1286; free: D1287-D1289. Built on dev (D1286, the owner's picks): TRAVERSO's breath C, BOSSA NOVA's prelude
+drums B. **Next, in this order:**
+1. **TOMITA's trills (the owner, 2 Dec: "horrible … we keep on finding problems with trills in the game")**: render TOMITA's trills
+   (its default pieces; the unfinished fugue, fugue 11) and find what goes wrong (speed, the scoop/slide and echo on each repeated
+   note, the synth's envelope restarting, the click fix); then the tracker's "trills and ornaments on every instrument" (D1164's organ
+   trills the model). A listening page before any change.
+2. **GUITAR QUARTET** (D1283-D1285): the owner chose round 5's clip 3 (https://claude.ai/artifact/KFtfbyAUPKkatQhLGMTCUW: Vaquero's
+   guitar with the hands). The sketch exists only in the render's PRE: patches copied from `c27` with `sample: "cvGuitar"` (+1.5 dB
+   shelf over 3 kHz) for the upper two players and `"cvGuitarLow"` (−2 dB over 2.5 kHz) for the lower two, `SAMPLED[k].pedal`
+   `{ short: 0.2, shortTau: 0.04, tau: 0.28 }`, room `salon` 0.35, seats −0.3/−0.1/+0.1/+0.3, slim `{ rate: 32000, pluckedS: 6,
+   stride: 1, oneLayer: true }`, no drums. To do: vibrato on long notes, the spread of plucked chords, then the real preset (presets.ts,
+   piece-sound/the picker, credits: Carlos Vaquero, CC BY-NC 4.0; the 2-, 3- and 5-voice line-ups; the guitars' `extend` as the
+   D633 test requires), a listening page before it ships.
 Render tips: a dev server on its own port; `PRE=<js>`, `DRUMS=none`, `BY_SOUND=1` in tools/touch/listening-session/render.cjs; restart the
 server after editing a module PRE imports (Vite's hot reload otherwise gives the page a second copy); encode with
 data/sources/schuebler/listening/encode.cjs; never run transcode.mjs with `--force` (it re-encodes every sample in the game).
