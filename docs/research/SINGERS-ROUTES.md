@@ -188,3 +188,15 @@ high quality, too many to choose from: "you'll have to make a pre-selection your
 Baroque Cast 2, it sounded a bit poppier than it should be, but not a problem for now, because it also sounded quite human and
 pleasing … In the future, we might try out different combinations of singers." So: POP CHOIR = Saiun, Mimosa, Luther, Tiger Royal;
 CAPELLA's Baroque cast (for now) = Saiun Mellow, Yura Opera, Chiaki (alto), Aceloid, Tiger Royal, setting E.
+
+## Round 5 (D1340-D1341, 3 Dec 2026): the player's live line; the terms read in full
+
+The owner approved the POP CHOIR cast (Saiun, Mimosa, Luther, Tiger Royal; "I like both A and B") and, for now, Baroque cast 2, and
+wants his own line to answer his thumbs. **Prototype (D1340):** https://claude.ai/artifact/TNrExK77H4fETZ75aYN6b6, Fugue I/1 bars
+1-7 with the alto live on Chiaki through the game's own live singer. **Terms (D1341):** Saiun and Mimosa allow use only within
+OpenUtau and no religious content (the owner holds that singing Bach is not religious content; for the Mass's liturgical words, ask
+their makers); a live voice can be built only from singers whose terms allow it (Chiaki clearly; others to ask). Decision block for
+this session: D1340-D1349 (the coordinator to note it in SESSIONS.md).
+
+**The owner's ruling (D1342):** "DEFINITELY A … B is awful and terrible." Every POP CHOIR line, the player's included, is prepared in
+advance; the player's line sounds as the player holds the right notes. A live sampled AI voice is rejected.
