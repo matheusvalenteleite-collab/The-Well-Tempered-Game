@@ -360,3 +360,8 @@ the pair layout; the SUBJECT flags stay (D1301). Code: listen.ts (`listenBpm`, `
 (`lsSpeed`, `lsLoop`, `startListen({ id, tick, voice })`). Not done: the pause box's "listen from here" (the pause box is not used in LISTEN; its
 own ❚❚ is the transport's); the pair layout appears only in the Glenn pilot, so its buttons are checked in the source, not live. Phase 3 (screen kept
 awake, lock-screen controls) and players' LISTEN wait for the owner's trial.
+
+### Tempo slider and CLEAR VOICE from five lines (2 Dec 2026, D1335-D1336)
+
+LISTEN's SPEED button is a slider (centre the game's tempo, STUDY 0.5× to 1.6×, applied on release; three steps for a pre-recorded band, `RECORDED_SOUNDS`).
+CLEAR VOICE is offered only from five lines, where it is on.

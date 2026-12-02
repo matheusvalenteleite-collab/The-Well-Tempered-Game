@@ -748,4 +748,9 @@ export const ES: Record<string, string> = {
   "STUDY 0.5×": "ESTUDIO 0.5×",
   "LOOP": "REPETIR",
   "♪ HEAR IT FROM BAR {n}": "♪ ESCUCHAR DESDE EL COMPÁS {n}",
+  // D1336: LISTEN's tempo slider.
+  "STUDY": "ESTUDIO",
+  "GAME'S TEMPO": "TEMPO DEL JUEGO",
+  "SLOW": "LENTO",
+  "FAST": "RÁPIDO",
 };
