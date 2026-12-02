@@ -6,7 +6,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PATCHES } from "../src/touch/sound/patches.ts";
 import { BOSSA_LAB, NO_FORM_LEVEL, bossaBeat, type BossaPlan } from "../src/touch/bossa-drums.ts";
-import { BASS_LAB, NATURAL_BASS } from "../src/touch/sampled.ts";
+import { BASS_LAB, NATURAL_BASS, SAMPLED } from "../src/touch/sampled.ts";
+import { SAMPLE_MANIFEST } from "../src/audio/sample-manifest.ts";
 
 test("D1280: the seven patches no sound used are gone", () => {
   for (const id of ["recorder", "altoSax", "softFlute", "cornetto", "oboeDamore", "bassetHorn", "orgCornet"]) assert.ok(!(id in PATCHES), id);
@@ -30,3 +31,10 @@ test("D1282: a plan's level scales the whole pattern; the quiet pattern stirs, t
   for (const [i, h] of low.hits.entries()) assert.ok(Math.abs(h.vel - full.hits[i].vel * NO_FORM_LEVEL) < 1e-9);
 });
 
+
+test("D1285: GUITAR QUARTET's guitar: every semitone B1-B5 (the bright set) and B1-A4 (the bass strings' set), plucked, no held loop", () => {
+  const names = (set: string) => SAMPLE_MANIFEST[set].notes.length;
+  assert.equal(names("cvGuitar"), 46);
+  assert.equal(names("cvGuitarLow"), 32);
+  for (const k of ["cvGuitar", "cvGuitarLow"] as const) assert.ok(SAMPLED[k].plucked && !SAMPLED[k].sustain, k);
+});

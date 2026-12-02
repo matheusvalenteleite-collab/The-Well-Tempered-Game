@@ -40,6 +40,7 @@ import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
 import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSlurs, saveSynth, saveTilt, slursStored, synthMode, tiltStored } from "./new-mech.ts";
 import { handsOf } from "../touch/synth-hands.ts";
 import { repeatSectionsOf, repeatStored, saveRepeat } from "./repeat.ts";
+import { capellaTrialSounds, capellaTrialStored, saveCapellaTrial } from "./capella-trial.ts";
 import { beatlesStored, saveBeatles } from "./beatles.ts";
 import { saveTempoMap, tempoMapSpecOf, tempoMapStored } from "./tempo-map-flag.ts";
 import { RepeatKey } from "./RepeatKey.tsx";
@@ -2273,6 +2274,17 @@ export function BenchApp() {
                   window.location.reload();
                 }}
               />
+              {/* D1273, D1274: CAPELLA's trial (the developer view only, OFF by default): Kyrie I and Cum Sancto offer CAPELLA and CAPELLA CHOIR; the page reloads. */}
+              <Choice
+                id="capella-trial"
+                label="CAPELLA (TRIAL)"
+                options={[["off", "OFF"], ["on", "ON · KYRIE I, CUM SANCTO"]]}
+                value={capellaTrialStored() ? "on" : "off"}
+                set={(v: "on" | "off") => {
+                  saveCapellaTrial(v === "on");
+                  window.location.reload();
+                }}
+              />
               {/* D1071: the tilt retired for now (PSYCH's lean and steer, MECH.tilt); kept here for research, OFF by default; the page reloads. */}
               <Choice
                 id="tilt-research"
@@ -2350,7 +2362,7 @@ export function BenchApp() {
           {prelude && <p className="tg-panel-note tb-note">PRELUDE · PLAYED ON HIGHWAY</p>}
           <ModeHow id={proto.id} scale={scaleOn} />
           <From f={f} pick={pick} setPick={setPick} from={from} />
-          <SoundFold key={kimiko ? "her" : "all"} value={soundNow} set={setSound} own={kimiko ? undefined : PIECE_SOUND[f.id]} />
+          <SoundFold key={kimiko ? "her" : "all"} value={soundNow} set={setSound} own={kimiko ? undefined : PIECE_SOUND[f.id]} extra={kimiko ? [] : capellaTrialSounds(f.id)} />
           {kimiko && <p className="tg-panel-note tb-note">WITH KIMIKO: this sets your voice only; equal temperament at her A.</p>}
           <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow, f.id)} />
           <HeadphonesFold hp={hp} lag={lag} setLag={setLag} chip={ensureChip} />

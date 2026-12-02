@@ -284,6 +284,11 @@ D575-D581 (WTC 2.50+, the bands remade after the owner's verdicts): no new files
          no longer; the accordion, the bass harmonica and the sleigh bells synthesized. JAZZ QUARTET's I/6 (D578) plays sax/ (above) in
          the piano's place. KRAUTROCK's lead synthesizer (D575) is synthesized.
 
+cvGuitar/, cvGuitarLow/ (D1285): Carlos Vaquero's classical guitar single notes (Freesound packs 9533-9538, sounds 153935-154030:
+         https://freesound.org/people/Carlos_Vaquero/packs/9538/ and its five siblings), CC BY-NC 4.0 (credit; no commercial use:
+         accepted by the owner, 2 Dec 2026), from the site's HQ previews; B1 and D2 the quartertone guitar's (guitar/ above, CC BY 3.0).
+         Cut and evened by tools/playback/vaquero/build_vaquero.py.
+
 Wire copies (D542): every <note>.mp3 here also as <note>.webm (Opus) and <note>.m4a (AAC-LC), transcoded from that MP3
 (tools/playback/codec/transcode.mjs: Opus 64/32/24 kbit/s stereo/mono/low and drums, AAC 80/48/40). Same recordings, same
 sources and licences as the MP3 they were made from, listed above.

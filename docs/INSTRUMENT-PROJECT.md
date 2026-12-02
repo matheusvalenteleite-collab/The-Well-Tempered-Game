@@ -195,7 +195,7 @@ a switch that is off by default. Workers report findings and clips, never progre
 | CHORINHO flute "puffed" (II/1) | 1/3 | found (D1174): every joined note was a string's bow change; the owner loved B and C; made the game's by the piece (D1177) |
 | PSYCH soprano and alto buried; the alto's character | 3/4 | waiting |
 | BOSSA NOVA drum hiss; held bass (D1095/D1103) | 2/3 | round 3 (the other account, 2 Dec): the hiss found (D1282: a prelude read as one long episode, the brush's stir throughout; `BOSSA_LAB.noEntries`, off); the bass (D1281: the hold's loop a steady tone; `BASS_LAB.mode` plain/natural, off); page https://claude.ai/artifact/LNUnJBTMUf6dennhD3AjSW (drums A/B, bass A/B/C, C proposed), waiting for the owner's pick; then build the picks (one line each: the switch's default). **The owner (2 Dec): "i'm not a fan of the bossa nova bass. maybe by trying to fix it we're actually losing time … what it needs is modification. i'm also not a fan of the guitars in bossa nova, they're so artificial." So the bass fix is parked (`BASS_LAB` stays "held"); the bass and the guitars go to BOSSA NOVA's redesign (new instruments, with GUITAR QUARTET and MUZAK)** |
-| GUITAR QUARTET and MUZAK | 4 | GUITAR QUARTET: study approved (D1283, 2 Dec): four classical guitars, the bottom a seven/eight-string playing the bass where written; round 4 page https://claude.ai/artifact/Q1tmcB6KLUDjq8hCtYCjsX (D1284): Meatbass rejected ("horrible"), removed; CHORINHO's classical guitar preferred but "robotic and artificial"; next: a better guitar recording (Carlos Vaquero's chromatic, string-by-string packs: CC BY-NC 4.0, the owner to accept the non-commercial terms) and the guitarists' hands. MUZAK: low priority (the owner: "we don't need a muzak sound") |
+| GUITAR QUARTET and MUZAK | 4 | GUITAR QUARTET: study approved (D1283, 2 Dec): four classical guitars, the bottom a seven/eight-string playing the bass where written; round 4 page https://claude.ai/artifact/Q1tmcB6KLUDjq8hCtYCjsX (D1284): Meatbass rejected ("horrible"), removed; CHORINHO's classical guitar preferred but "robotic and artificial"; the owner accepted CC BY-NC; round 5 page https://claude.ai/artifact/KFtfbyAUPKkatQhLGMTCUW (D1285: Vaquero's guitar imported as cvGuitar/cvGuitarLow; plain and with the hands, against CHORINHO's), waiting for the owner. MUZAK: low priority (the owner: "we don't need a muzak sound") |
 | ABBEY ROAD as the Beatles | 4 | study, after round 2 |
 | VAUDEVILLE into ACCORDION | 4 | study (repertoire, recordings) |
 | FLUTE & HARP and the other ensembles | 4 | comparison study |
@@ -373,14 +373,21 @@ Constraints held throughout: no notes added; loudness never by the score; the ba
 
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 
-Round 3 page https://claude.ai/artifact/LNUnJBTMUf6dennhD3AjSW (TRAVERSO's breath A/B/C; BOSSA NOVA's prelude drums A/B; its fugue bass
-A/B/C): waiting for the owner. To build a pick: TRAVERSO, `breathAir: true` on `traverso` and `organFlute` (C: their breath × 0.4); the
-drums, `BOSSA_LAB.noEntries` true; the bass, `BASS_LAB.mode` to the pick (it reaches JAZZ QUARTET and SALSA too). Render: dev server
-on its own port, `PRE=<js>` and `DRUMS=none` in tools/touch/listening-session/render.cjs; restart the server after editing a module that
-PRE imports (Vite's hot reload otherwise gives the page a second copy of it). Next in order: PSYCH's soprano and alto, SUPER 16-BIT's
-harpsichord, the few-voice/many-voice audit, CLASSIC CHIP's voices, then the redesigns. **Before them (the owner, 2 Dec: "start study
-now, tracker order later"): GUITAR QUARTET (D1283-D1284), round 4's page above; a sketch preset is made in the render's PRE (PRESETS.push,
-a copy of a patch), nothing in the game yet.**
+**Handoff.** Used: D1280-D1285; free: D1286-D1289. Waiting for the owner:
+- Round 3 page https://claude.ai/artifact/LNUnJBTMUf6dennhD3AjSW: TRAVERSO's breath A/B/C (C proposed) and BOSSA NOVA's prelude drums
+  A/B. To build a pick: TRAVERSO, `breathAir: true` on `traverso` and `organFlute` (C: their breath × 0.4); the drums,
+  `BOSSA_LAB.noEntries` true (bossa-drums.ts). The bass part of that page is withdrawn (D1283: BOSSA NOVA's bass and guitars to be
+  replaced, not repaired; `BASS_LAB` stays "held").
+- Round 5 page https://claude.ai/artifact/KFtfbyAUPKkatQhLGMTCUW: GUITAR QUARTET (D1283-D1285). The sketch preset is made only in the
+  render's PRE (`PRESETS.push`, patches copied from `c27` with `sample: "cvGuitar"`/`"cvGuitarLow"`, `shelf` for nail/thumb,
+  `SAMPLED[k].pedal.tau` 0.28 for the ringing, slim `{ rate: 32000, pluckedS: 6, stride: 1, oneLayer: true }`); the exact PRE strings
+  are in D1285's description. Next: vibrato on long notes, the spread of plucked chords, then a real preset (presets.ts, piece-sound,
+  credits CC BY-NC: Carlos Vaquero), a listening page before it ships.
+Render tips: a dev server on its own port; `PRE=<js>`, `DRUMS=none`, `BY_SOUND=1` in tools/touch/listening-session/render.cjs; restart the
+server after editing a module PRE imports (Vite's hot reload otherwise gives the page a second copy); encode with
+data/sources/schuebler/listening/encode.cjs; never run transcode.mjs with `--force` (it re-encodes every sample in the game).
+After GUITAR QUARTET, the tracker's order: PSYCH's soprano and alto, SUPER 16-BIT's harpsichord, the few-voice/many-voice audit,
+CLASSIC CHIP's voices, then the redesigns (MUZAK low priority, D1283).
 
 ## Where things stood (1 Dec 2026)
 
