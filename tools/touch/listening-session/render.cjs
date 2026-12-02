@@ -1,7 +1,8 @@
 const { chromium } = require('/opt/node-tools/node_modules/playwright');
 const fs = require('fs');
 const { SRC } = require('/home/user/The-Well-Tempered-Game/tools/touch/render-check/standin.cjs');
-const PORT = process.env.PORT || '5300', SR = 32000, MAXS = +(process.env.MAXS || 70);
+// D1312: RATE=<Hz> renders at that sample rate (48000 for the Gloria pilot's stems; 32000 as before).
+const PORT = process.env.PORT || '5300', SR = +(process.env.RATE || 32000), MAXS = +(process.env.MAXS || 70);
 const [outDir, ...only] = process.argv.slice(2);
 const list = JSON.parse(fs.readFileSync(process.env.LIST || (__dirname + '/pieces-A.json'), 'utf8'));
 const UNSLIM = !!process.env.UNSLIM, SUF = process.env.SUF || '', NO_READING = !!process.env.NO_READING;
