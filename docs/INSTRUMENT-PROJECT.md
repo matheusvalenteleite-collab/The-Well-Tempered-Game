@@ -443,7 +443,7 @@ tone): https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz. **The owner chose C; s
 `src/touch/synth-lab.ts` (off). When the owner picks: set the default, render once more to confirm, then the player's own shaken trill as
 one tone (if C wins) and every other instrument's trills (item 1's second half). Free number: D1289.
 
-**Handoff.** Used: D1280-D1286; free: D1287-D1289. Built on dev (D1286, the owner's picks): TRAVERSO's breath C, BOSSA NOVA's prelude
+**Order changed by the owner (2 Dec, later): "quartet should jump the queue": item 2, GUITAR QUARTET (docs/BACKLOG.md, HIGH PRIORITY), comes before item 1's remaining steps.** **Handoff.** Used: D1280-D1286; free: D1287-D1289. Built on dev (D1286, the owner's picks): TRAVERSO's breath C, BOSSA NOVA's prelude
 drums B. **Next, in this order:**
 1. **TOMITA's trills (the owner, 2 Dec: "horrible … we keep on finding problems with trills in the game")**: render TOMITA's trills
    (its default pieces; the unfinished fugue, fugue 11) and find what goes wrong (speed, the scoop/slide and echo on each repeated
