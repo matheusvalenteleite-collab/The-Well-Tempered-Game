@@ -472,3 +472,21 @@ CLASSIC CHIP's voices, then the redesigns (MUZAK low priority, D1283).
 
 Nothing in the game has changed. The listening session (2 versions) renders every instrument on its default piece (A) and a researched
 fugue (B); WTC II/1 (prelude) and II/7 are clips of the pieces discussed above.
+
+## PIANO and JAZZ QUARTET's piano: design note (D1350, 2 Dec 2026; queue item 3)
+
+**Where the piano stands (read from the code):** landing = the three touch zones (pianoZone: soft, normal, strong; the soft zone the softer recording); a held note: nothing (holdMode "none": a struck note has nothing to bend); a join is key to key (a new attack, no overlap); slides are the grace notes and the turn; WTC pieces play Busoni's reading, the rest the band's own tables (D1188 withholds PERIOD RULES from PIANO: "today's style, an improved one still to be worked out"). What the newer sounds have and the piano lacks: the flick (the attack's bite), a held push, a shake, a real legato.
+
+**What a piano can do (the only things we may give it, D1108):** how fast the hammer strikes (touch: level and brightness together), how long the damper stays off (the sustain pedal: the note rings on after the key lifts, with the sympathetic halo of the other strings), the soft pedal (una corda: a veiled, darker, slightly quieter tone), and the overlap of one note with the next (finger legato; the second of a slurred pair a touch lighter). It cannot bend, vibrate or swell. A jazz pianist's "blue note" is a crushed note (a grace note a semitone below), a slide off the neighbouring key, a rolled chord, a tremolo: all but the last add notes.
+
+**Proposal for the solo PIANO (nothing added, nothing timed except by the player's own thumb):**
+1. FLICK = the hammer's hardness: a fast landing flick strikes brighter (the hard hammer's upper partials and the thump), within 1 LU on the phone model (D508).
+2. HELD PUSH = the pedals: pushed one way the sustain pedal (the note rings on after the thumb lifts, a halo of sympathetic resonance, up to about 1.2 s), the other way una corda (darker, veiled). Neither moves a pitch.
+3. SHAKE = none on the piano (the vertical shake stays the ornaments).
+4. JOIN = finger legato: thumb to thumb the second note comes in as the first is released, an overlap of 40-60 ms, the second 1 dB lighter (the pianist's voicing within a slur); a tap after a gap stays a fresh, separate note.
+5. MODERN ARTICULATION (BACKLOG): more legato in the lyrical voices and the detached subject kept (the existing articulation by the music, music-articulation.ts), the pedal changing with the bass (a halo until the bass note moves: it lengthens ringing, never adds a note), the pedal off in fast passages. A listening page decides the amounts.
+
+**JAZZ QUARTET's piano (the owner's "blues-y and jazz-y"):** the same hands with the jazz idiom: the push = the pedal's halo shorter and drier (a club piano), the join = swung (the second note late and lighter) only if the owner rules that a join may be retimed. The owner's ruling needed (as with GAME BOY's arpeggio, D1178): (a) only pitches the band is sounding at that moment: a rolled voicing of the band's chord under the thumb; (b) the same pitch only: accents, ghosted weight, a swung join; (c) an explicit exception for the crush and the licks, adding notes (not recommended: Bach's notes are the work). **My choice, "wherever there's doubt choose best":** (b) for the first page, with (a) as one extra candidate; (c) not offered unless he asks.
+
+**Listening page (next):** A today; B the solo PIANO with hammer flick + pedal push + finger legato; C B plus the modern articulation; for JAZZ QUARTET: A today, B (b) swung join + short pedal, C (a) the rolled voicing. Machine checks as the rule: note counts equal to A's (no note added), each variant differs from A, no part masked, the player's voice within 1 LU.
+
