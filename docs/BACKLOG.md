@@ -9,6 +9,8 @@ Settled: three guitars (George, John, the refined twelve-string tenor), Paul's h
 
 ## POP CHOIR live on Fugue I/1 (D1360, WTC 3.76: Fugue I/1 › SOUND › VOICES › POP CHOIR; sacred texts allowed, D1361). Next, when the owner asks: more pieces, SWINGLE SISTERS, POP BAND; before it the prototype and its rulings (D1343-D1346)
 
+**Now (D1362):** compression and more pieces tested; the owner leans to B (AAC 32 kbps), E (Opus 16) to be given a chance; waiting for his phone's format check and ear on https://claude.ai/artifact/AWB2DAKUAv2DfLmbEwqVLy. Then: the game mixing the singers' tracks itself (slim files), and a batch of every singable piece.
+
 **Now:** https://claude.ai/artifact/R6jbpjYDuwdbZY2ooH6Dhm (source `tools/research/singers/pop-choir-thumbs/`): the owner chose C (D1344);
 missed notes stay silent; the early lift a smooth curved fade of about 0.25 s (D1345). Next: the build plan, shown before building. After the owner's pick: the build (Fugue I/1 first, the band on D1312's road, final audio rendered in OpenUtau or with the
 singers' permission, D1341). The original handoff follows.
