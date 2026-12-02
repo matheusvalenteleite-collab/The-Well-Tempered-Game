@@ -178,6 +178,7 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   // cymbal washes (its SWELL likewise); ORCHESTRA & ORGAN the timpani and the field drums.
   berlinSchool: ["scoreSynth", "machine", "techno", "idm", "linn"],
   vaudeville: ["stooges", "frame", "castanets"],
+  accordion: ["none", "frame", "swell"], // D1263: a solo instrument
   fluteHarp: ["swell", "brushes", "psych", "jazzWaltz"],
   orchestraOrgan: ["march", "frame"],
   // D1270 (trial): CAPELLA plays the score's own timpani; no drums of the game's.

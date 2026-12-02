@@ -54,6 +54,8 @@ export const POP_SOUNDS: readonly [id: string, name: string][] = [
   ["sid64", "SID 64"],
   // D302: CHAMBER ORGAN remade as PIPE ORGAN; two singing voices. (D304: FOREST 64 and PARTY 64 withdrawn.)
   ["chamberOrgan", "PIPE ORGAN"],
+  // D1263: ACCORDION, a concert accordion.
+  ["accordion", "ACCORDION"],
   ["vocalSynth", "VOCAL SYNTH"],
   ["soloVoices", "SOLO VOICES"],
   ["tomita", "TOMITA"],
