@@ -288,7 +288,9 @@ iPhone without a crash or reload. **This session paused here (2 Dec, its context
 
 **Handoff (paused 3 Dec, waiting for the owner's verdict on page 4).** Live in the trial (3.71): D1305-D1308; D1309 on dev, not yet deployed. The page's questions: the amount of "forward"; each new movement; soloists or choir in the choruses; the player's sung line and the bend. Then: a default soloists/choir per movement for players; D1274's last condition (a whole big chorus on the owner's iPhone without a crash or reload); the cantatas and Passions (the orchestra session's list). Tools: render.cjs PLAYER=<voice> BEND=1 (the player's line), MUTE with explicit indices for pieces without `families` (MUTE=instruments mutes everything there); measure balances only where the singers sing (the scratchpad's pair.py method: K-weighted blocks gated by the singers' own). D1310-D1314 free.
 
-**D1310 (3 Dec, the owner: "Add Capella as an instrument already"):** no more switch: MORE BACH › MASS IN B MINOR › any movement › SOUND › CAPELLA or CAPELLA CHOIR, for every player (src/bench/capella-sounds.ts). The Mass's default sound unchanged.
+**D1310 (3 Dec, the owner: "Add Capella as an instrument already"):** no more switch: MORE BACH › MASS IN B MINOR › any movement › SOUND › CAPELLA or CAPELLA CHOIR, for every player (src/bench/capella-sounds.ts). The Mass's default sound unchanged. **D1311 (the coordinator):** D1310 shipped a bug: sound.ts `playerSound` keeps only PRESETS ids and turned CAPELLA into CLASSIC CHIP; `offered` now admits the two (test d1311). Lesson: when a sound leaves PROTOTYPES for players, check it survives playerSound/soundFor, not only the picker. This session's next number: D1312.
+
+**D1320-D1322 (2 Dec, research): singers rendered in advance.** A free neural voice (DiffSinger, "Chiaki", Ecclesiastical Latin) sang Kyrie I's Soprano I from the game's own score on this container's CPU; routes ranked in docs/research/SINGERS-ROUTES.md; page https://claude.ai/artifact/1txLWTQ4M5qrP2mCaBbei9 (today's CAPELLA soprano against it). Waiting for the owner's ear; voice conversion to CAPELLA's own soprano prepared, not run (D1322).
 
 **Next, in order:** the owner's verdict on page 3 and on the iPhone trial; the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
 (push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
@@ -409,9 +411,9 @@ Constraints held throughout: no notes added; loudness never by the score; the ba
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 
 **2 Dec, later (D1287):** TOMITA's trills studied; the listening page (A today, B the envelope repair, C B plus each band ornament as one
-tone) waits for the owner: https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz. The switches are `SYNTH_TRILL.fit` / `.oneTone` in
+tone): https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz. **The owner chose C; shipped in WTC 3.74 (D1288)**: `fit` on every synth, `oneTone` on TOMITA. The switches are `SYNTH_TRILL.fit` / `.oneTone` in
 `src/touch/synth-lab.ts` (off). When the owner picks: set the default, render once more to confirm, then the player's own shaken trill as
-one tone (if C wins) and every other instrument's trills (item 1's second half). Free numbers: D1288-D1289.
+one tone (if C wins) and every other instrument's trills (item 1's second half). Free number: D1289.
 
 **Handoff.** Used: D1280-D1286; free: D1287-D1289. Built on dev (D1286, the owner's picks): TRAVERSO's breath C, BOSSA NOVA's prelude
 drums B. **Next, in this order:**

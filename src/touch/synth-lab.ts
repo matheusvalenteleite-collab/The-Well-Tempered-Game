@@ -123,4 +123,5 @@ export const STOP_LAB: { smooth: boolean } = { smooth: true };
  * `oneTone`: a band ornament on a sustained synthesized patch played as a synthesist plays it, one held tone whose pitch moves from note to
  * note (Play.steps, a glide of `glide` s at most): the envelope, the scoop and the echo's onset once. Listening-page switches, off.
  */
-export const SYNTH_TRILL: { fit: boolean; oneTone: boolean; glide: number } = { fit: false, oneTone: false, glide: 0.012 };
+// D1288 (the owner, 2 Dec 2026: "C is best, ship it"): both on; `oneTone` on TOMITA's patches only (`oneToneSounds`: the sound heard), `fit` on every synthesized patch (a bug fix).
+export const SYNTH_TRILL: { fit: boolean; oneTone: boolean; glide: number; oneToneSounds: string[] } = { fit: true, oneTone: true, glide: 0.012, oneToneSounds: ["tomita"] };

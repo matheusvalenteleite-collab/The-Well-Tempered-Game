@@ -10,8 +10,8 @@ The owner: "watch out how trills are sounding in TOMITA, they were horrible. we 
 Study TOMITA's trills first (renders, what goes wrong), then every instrument's (the tracker's cross-cutting item; D1164's organ
 trills). A listening page before any change. docs/INSTRUMENT-PROJECT.md "Where things stand" has the order.
 **D1287 (2 Dec):** found and two repairs built behind switches (off): a synth note shorter than its own swell played out of order (silent,
-then a late click; TOMITA's choir, strings and flute), the whistle's scoop on every trill note, an echo onset per note. Page waiting for
-the owner: https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz (A today, B the repair, C the repair plus each ornament as one tone).
+then a late click; TOMITA's choir, strings and flute), the whistle's scoop on every trill note, an echo onset per note. The owner chose C (D1288, WTC 3.74): the repair on every synth, the one-tone ornaments on TOMITA. Next: the player's own shaken trill
+as one tone, then the other synths and instruments, each with a page.
 ## Low priority: MUZAK (owner, 2 December 2026; D1283)
 
 The second half of BOSSA NOVA's split (a smooth easy-listening bossa preset) is dropped to low priority: "let's forget about muzak for now … we don't need a muzak sound." GUITAR QUARTET goes ahead (D1283); better instrument-project ideas later.
@@ -32,6 +32,40 @@ and a phased build plan, reported to the coordinator with three questions for th
 section names only in the LISTEN panel, fading. Phase 0 (the engine: D1291-D1293) is on dev; its listening page of jumps waits for
 the owner's ear (D1294: https://claude.ai/artifact/Xtf8KcPHXEEmgnck6tUfa6, recommended B). Next: phase 1, the MVP in the developer
 view only; players get LISTEN only after the owner has tried it.
+
+## Selection screen without the pop-up (owner, 2 December 2026; design first)
+
+The owner: "i don't like the existence of the popup screen which shows when you click on a piece in the selection screen. instead.
+i think this is how things should work: clicking on a piece in the middle screen highlights it, and changes the right column, which
+is where you have the play button and everything else needed. thus, i believe we will completely eliminate the need for this
+intermediary popupscreen." The coordinator agrees: one tap selects and shows everything; PLAY or LISTEN starts, so no accidental
+starts and one screen fewer. To design: (1) what the pop-up holds today (MORE BACH's PlayPop: sound, tempo, drums, CLEAR VOICE, LISTEN,
+the piece's notes) and where each goes in the right column; (2) room at 667x375 (a narrow right column: fold rarely used settings
+under one button, as the owner asked for LISTEN's voice buttons); (3) the WTC selection, MORE BACH, the prelude/fugue pair and the
+lessons made consistent; (4) the overlap check over every piece card (from LISTEN's round) kept. Mockups at phone size before a build.
+
+## Favourites: a star on every piece, and a filter (owner, 2 December 2026; design first)
+
+The owner: "the player can check a star on all pieces of the game (this is a 'favorites' feature). one can then restrict selection
+pieces to one's liked pieces. think through this idea on how best to implement in coordination with the whole of the game." To
+design with the pop-up's removal above: (1) the star in the right column of the selected piece (and perhaps on the card itself,
+small, only once starred, as no words in play applies only to play); (2) one filter, FAVOURITES, beside the existing selection
+views, across WTC, MORE BACH (all its areas) and the lessons, kept when the player moves between areas; (3) storage: the device's
+saved progress (the same place as bests and takes), surviving updates, with the stars kept per piece id (stable ids, so renamed or
+moved pieces keep their star); (4) an empty filter says how to star a piece, once, without clutter; (5) LISTEN and the favourites
+together (a novice stars what they liked hearing). Mockups with the pop-up's removal, one build.
+
+## To consider: BEATLES's fourth voice (owner, 2 December 2026; options first, nothing built)
+
+The owner: "BEATLES sounds nice, but I'm not sure if PIANO was the best choice for the fourth voice. I think I'd have preferred a
+different choice, since so many bands already have the piano. What are our options? For example, a third electric guitar of
+distinct character to make BEATLES into a fully electric guitar-bass ensemble? Or maybe we could add two rock vocals to go along
+with the two guitars and bass? [thus, in a four voice setting, we'd have 2 guitars 1 bass 1 voice; in a five voice settings, 2
+voices; in a 3 voice setting, bass and two guitars] … Notice that Beatles did a lot of doubletracking for their vocals, so they
+sound like electric instruments in some sense."
+For the instrument queue (session "Instruments"): an options note and a listening page before any build, e.g. (a) a third guitar
+of distinct character (a 12-string Rickenbacker jangle, a fuzz or Leslie lead, a slide), (b) double-tracked rock vocals singing
+the lines on vowels ("ooh/aah", never added notes or words Bach didn't set), by voice count as the owner sketched, (c) a mix.
 
 ## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass, the vocal works and the orchestral music (owner, 1 December 2026; plan approved, D1251)
 
