@@ -15,11 +15,14 @@ export const CAPELLA_SOUNDS: readonly [id: string, name: string][] = [
   ["capella", "CAPELLA"],
   ["capellaChoir", "CAPELLA CHOIR"],
 ];
-/** The sounds offered on a piece besides the usual: CAPELLA's two on the Mass (its readings fetched as soon as they are offered: D1309). */
+/** D1318: the pieces whose band is recorded (recorded-band.ts), and the sound that plays it (CAPELLA · RECORDED: the Gloria, the pilot of D1312). */
+export const RECORDED_PIECES: ReadonlySet<string> = new Set(["bwv232-04"]);
+export const RECORDED_SOUND: [id: string, name: string] = ["capellaRec", "CAPELLA · RECORDED"];
+/** The sounds offered on a piece besides the usual: CAPELLA's two on the Mass (its readings fetched as soon as they are offered: D1309), and on a recorded piece CAPELLA · RECORDED (D1318). */
 export const pieceExtraSounds = (piece: string): readonly [string, string][] => {
   if (!CAPELLA_PIECES.has(piece)) return [];
   void loadCapellaReadings();
-  return CAPELLA_SOUNDS;
+  return RECORDED_PIECES.has(piece) ? [...CAPELLA_SOUNDS, RECORDED_SOUND] : CAPELLA_SOUNDS;
 };
 /** Every sound a picker offers on a piece. */
 export const soundsFor = (piece: string): readonly [string, string][] => {

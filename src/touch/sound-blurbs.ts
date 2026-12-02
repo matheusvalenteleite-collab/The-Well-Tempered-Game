@@ -155,6 +155,11 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Um pequeno coro canta o latim; a orquestra de época de Bach",
     es: "Un pequeño coro canta el latín; la orquesta de época de Bach",
   },
+  capellaRec: {
+    en: "The Gloria with Bach's orchestra and choir recorded",
+    pt: "O Gloria com a orquestra e o coro de Bach gravados",
+    es: "El Gloria con la orquesta y el coro de Bach grabados",
+  },
   soloVoices: {
     en: "Recorded singers, soprano to bass, one to a part",
     pt: "Cantores gravados, do soprano ao baixo, um por voz",

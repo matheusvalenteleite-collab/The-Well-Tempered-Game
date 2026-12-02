@@ -987,6 +987,10 @@ export const PROTOTYPES: Preset[] = [
   capellaPreset("capella", "CAPELLA", false),
   capellaPreset("capellaChoir", "CAPELLA CHOIR", true),
   capellaPreset("capella440", "CAPELLA 440", false),
+  // D1318: CAPELLA · RECORDED, the recorded Gloria's sound (the pilot of D1312): CAPELLA CHOIR's line-up for the player's line and for
+  // the band wherever no recording plays (another tempo, a practice speed); on the Gloria at SLOW, NORMAL or FAST the band is the
+  // recording (recorded-band.ts). Offered on the Gloria only (capella-sounds.ts).
+  { ...capellaPreset("capellaRec", "CAPELLA · RECORDED", true) },
 ];
 /** D632: each sound's own per-piece line-ups as written here (Preset.pieces before OCTAVE_SEATS: the seat chooser's starting point). */
 export const OWN_PIECES: Readonly<Record<string, Preset["pieces"]>> = Object.fromEntries([...PRESETS, ...TRIALS].map((p) => [p.id, p.pieces]));

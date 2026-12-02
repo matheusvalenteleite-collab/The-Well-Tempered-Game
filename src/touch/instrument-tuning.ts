@@ -56,6 +56,8 @@ export const INSTRUMENT_TUNING: Readonly<Record<string, TuningAt>> = {
   capella: { id: "vallotti", a: 415 },
   capellaChoir: { id: "vallotti", a: 415 },
   capella440: { id: "vallotti", a: 440 },
+  // D1318: CAPELLA · RECORDED (the recorded Gloria) as its band was rendered: A = 415, Vallotti.
+  capellaRec: { id: "vallotti", a: 415 },
 };
 /** Every other sound (the consoles, the synthesizers): equal temperament, A = 440. */
 export const TUNING_FALLBACK: TuningAt = { id: "equal", a: 440 };
