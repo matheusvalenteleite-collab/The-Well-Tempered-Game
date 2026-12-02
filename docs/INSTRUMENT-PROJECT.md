@@ -329,6 +329,14 @@ every movement: no singer's or continuo's note ever cut. Memory: the continuo ce
 copies of their sets kept to their looped length (capCello, capVln, capVla, capFl, capTpt; the same sound, -102 dB); the biggest
 chorus Et in terra pax 60.5/61.3 MB, the rest at or under ~60. Test: test/d1278-capella-seats.test.ts.
 
+**2 Dec, after the owner's "artificial, robotic, digital" (D1316-D1317):** the A/B/C ceiling page,
+https://claude.ai/artifact/ENbk3sHu388qmxUM4b7dQx (answers in its db: `answers/<kyrie|gloria|domine|crucifixus>` → best, why).
+B's engine is on capella-wip and inert unless a patch sets it (`ensemble`, `humanize`, `phrase` in patch-types.ts; band-phrase.ts);
+C's renderer is `tools/playback/capella/offline_render.py` (VSCO 2 CE full; the docstring says exactly what it does). Scratch renders
+were in /tmp and are gone with the container; re-render with render.cjs (PRE must call `loadCapellaReadings()`, restart vite first).
+A finding from C worth testing whatever wins: the game's articulation detaches nearly every note; a more legato reading of the
+long-note lines may matter as much as the samples.
+
 **Next:**
 1. The owner's verdict on CAPELLA's morning page (CAPELLA 2's: Gloria, Et resurrexit, Qui sedes, Domine Deus, Credo, Quoniam).
 2. The line-up by piece for Bach's other vocal and orchestral works: the cantatas, the Passions, the Magnificat, the orchestral
