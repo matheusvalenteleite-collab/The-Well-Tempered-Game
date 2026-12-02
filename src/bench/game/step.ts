@@ -318,7 +318,7 @@ export function step(self: ProtoGame): boolean {
       continue;
     }
     // D1287 (SYNTH_TRILL.oneTone): an ornament on a sustained synthesized patch (no recording, no pipe) as one tone whose pitch moves.
-    const synthOne = SYNTH_TRILL.oneTone && !made && !trillMode && !ptr && !!orn && parts.length >= 2 && !n.band && oneToneSynth(vv.patch);
+    const synthOne = SYNTH_TRILL.oneTone && SYNTH_TRILL.oneToneSounds.includes(preset().id) && !made && !trillMode && !ptr && !!orn && parts.length >= 2 && !n.band && oneToneSynth(vv.patch);
     if (synthOne) {
       const base = parts[0][2];
       const lastP = parts[parts.length - 1];

@@ -395,9 +395,9 @@ Constraints held throughout: no notes added; loudness never by the score; the ba
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 
 **2 Dec, later (D1287):** TOMITA's trills studied; the listening page (A today, B the envelope repair, C B plus each band ornament as one
-tone) waits for the owner: https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz. The switches are `SYNTH_TRILL.fit` / `.oneTone` in
+tone): https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz. **The owner chose C; shipped in WTC 3.73 (D1288)**: `fit` on every synth, `oneTone` on TOMITA. The switches are `SYNTH_TRILL.fit` / `.oneTone` in
 `src/touch/synth-lab.ts` (off). When the owner picks: set the default, render once more to confirm, then the player's own shaken trill as
-one tone (if C wins) and every other instrument's trills (item 1's second half). Free numbers: D1288-D1289.
+one tone (if C wins) and every other instrument's trills (item 1's second half). Free number: D1289.
 
 **Handoff.** Used: D1280-D1286; free: D1287-D1289. Built on dev (D1286, the owner's picks): TRAVERSO's breath C, BOSSA NOVA's prelude
 drums B. **Next, in this order:**
