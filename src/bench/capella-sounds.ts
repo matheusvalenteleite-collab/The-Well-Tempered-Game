@@ -18,12 +18,12 @@ export const CAPELLA_SOUNDS: readonly [id: string, name: string][] = [
 /** D1318: the pieces whose band is recorded (recorded-band.ts), and the sound that plays it (CAPELLA · RECORDED: the Gloria, the pilot of D1312). */
 export const RECORDED_PIECES: ReadonlySet<string> = new Set(["bwv232-04"]);
 export const RECORDED_SOUND: [id: string, name: string] = ["capellaRec", "CAPELLA · RECORDED"];
-/** D1347: the pieces POP CHOIR sings (every line recorded in advance, the player's too: recorded-band.ts `prepared`). */
+/** D1360: the pieces POP CHOIR sings (every line recorded in advance, the player's too: recorded-band.ts `prepared`). */
 export const POP_CHOIR_PIECES: ReadonlySet<string> = new Set(["wtc1f01"]);
 export const POP_CHOIR_SOUND: [id: string, name: string] = ["popChoir", "POP CHOIR"];
 /** The sounds offered on a piece besides the usual: CAPELLA's two on the Mass (its readings fetched as soon as they are offered: D1309), and on a recorded piece CAPELLA · RECORDED (D1318). */
 export const pieceExtraSounds = (piece: string): readonly [string, string][] => {
-  // D1347: POP CHOIR on Fugue I/1 (its recorded singers).
+  // D1360: POP CHOIR on Fugue I/1 (its recorded singers).
   if (POP_CHOIR_PIECES.has(piece)) return [POP_CHOIR_SOUND];
   if (!CAPELLA_PIECES.has(piece)) return [];
   void loadCapellaReadings();

@@ -1,5 +1,5 @@
 /**
- * D1347, POP CHOIR'S PREPARED LINE (D1342-D1345: the owner, "DEFINITELY A" for every line sung in advance; on D1343's page "your
+ * D1360, POP CHOIR'S PREPARED LINE (D1342-D1345: the owner, "DEFINITELY A" for every line sung in advance; on D1343's page "your
  * recommendation C"; "smooth seems fine"). On a recorded piece whose sound sings every line in advance (RECORDED_BANDS `prepared`: POP
  * CHOIR on Fugue I/1) the band is the recording without the player's line (recorded-band.ts) and the player's own line is its singer's
  * recording too, sounded note by note by the thumbs: each note a slice of that recording, from its consonant (CONS_S before the beat) to

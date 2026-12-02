@@ -191,7 +191,7 @@ export const AUDITION_SOUNDS: readonly string[] = [
   "capella", "capellaChoir",
   // D1318: CAPELLA · RECORDED's, the recorded Gloria's choir entering (bar 29).
   "capellaRec",
-  // D1347: POP CHOIR's, Fugue I/1's four singers (its recording: the subject's fourth entry, bar 4).
+  // D1360: POP CHOIR's, Fugue I/1's four singers (its recording: the subject's fourth entry, bar 4).
   "popChoir",
 ];
 

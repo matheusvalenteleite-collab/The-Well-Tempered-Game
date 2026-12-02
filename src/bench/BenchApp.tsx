@@ -769,7 +769,7 @@ export function BenchApp() {
     // D1319: and its church for the player's line (Preset.ir).
     const ir = presetById(soundNow).ir;
     if (ch && ir) void ch.loadRoom(ir);
-    // D1347: and the player's own line sung in advance (POP CHOIR), with the recording's room.
+    // D1360: and the player's own line sung in advance (POP CHOIR), with the recording's room.
     const pu = ch ? preparedUrl(f.id, soundNow, bpm, played) : null;
     const room = RECORDED_BANDS[f.id]?.prepared?.room;
     if (ch && pu) void loadPrepared(pu, ch.ctx, ch.phone);
@@ -861,7 +861,7 @@ export function BenchApp() {
         if (!buf || game.current !== g || g.recBand) return;
         g.recBand = new RecordedBand(ch, buf, recordedSeconds(f.id, g.bpm), late ? g.tickAt(ch.ctx.currentTime + g.lookS()) : -Infinity);
         if (!ls) ch.mine.gain.value *= 10 ** (PLAYER_LIFT_DB / 20);
-        // D1347: the player's line sung in advance (prepared-line.ts), as soon as it has arrived (until then the live singer).
+        // D1360: the player's line sung in advance (prepared-line.ts), as soon as it has arrived (until then the live singer).
         const pu = ls ? null : preparedUrl(f.id, presetById(soundNow).id, g.bpm, played);
         const pr = RECORDED_BANDS[f.id]?.prepared;
         if (pu && pr && played.length === 1) {

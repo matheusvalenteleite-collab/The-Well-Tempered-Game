@@ -1,4 +1,4 @@
-"""build.py: D1347, POP CHOIR's recorded files for Fugue I/1 (recorded-band.ts `prepared`, prepared-line.ts).
+"""build.py: D1360, POP CHOIR's recorded files for Fugue I/1 (recorded-band.ts `prepared`, prepared-line.ts).
 
   python3 -I tools/playback/popchoir/build.py <render dir> <clock.json> <out dir> [step ...]
 

@@ -39,7 +39,7 @@ def made_up(style):
         fresh = prev is None or n[0] - (prev[0] + prev[1]) >= tpq // 4
         quick = n[1] <= tpq // 2
         if len(n) > 4 and n[4] == 'm':
-            on = []  # D1347: a realised ornament's later notes, one vowel (a melisma: no new syllable)
+            on = []  # D1360: a realised ornament's later notes, one vowel (a melisma: no new syllable)
         elif style == 'plain':
             on = []
         elif style == 'pop':
@@ -214,7 +214,7 @@ if not voc:
     for yv in glob.glob(f'{VB}/dsvocoder/**/vocoder.yaml', recursive=True) + glob.glob(f'{VB}/{vn}/vocoder.yaml') + glob.glob(f'{VB}/dsvocoder/{vn}/vocoder.yaml'):
         c.insert(0, rel(os.path.dirname(yv), ycfg(yv)['model']))
     voc = next((x for x in c if x and os.path.exists(x)), FALLBACK_VOC)
-# D1347: in chunks of CH frames (about 23 s) overlapping by OV, crossfaded: a whole fugue at once took about 7 GB (the vocoder is local)
+# D1360: in chunks of CH frames (about 23 s) overlapping by OV, crossfaded: a whole fugue at once took about 7 GB (the vocoder is local)
 vs, CH, OV = sess(voc), 2000, 64
 NFm = mel.shape[1]
 if NFm <= CH:

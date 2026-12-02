@@ -1,5 +1,5 @@
 /**
- * D1347, POP CHOIR (D1340-D1346): every line of Fugue I/1 sung in advance by AI singers, the player's too. Offered on Fugue I/1 only and
+ * D1360, POP CHOIR (D1340-D1346): every line of Fugue I/1 sung in advance by AI singers, the player's too. Offered on Fugue I/1 only and
  * kept once chosen; its files there for every run the game can ask for; the player's prepared line answers the thumbs as way C (D1344)
  * with the smooth release (D1345).
  */
@@ -15,7 +15,7 @@ import { resolveTuning } from "../src/touch/instrument-tuning.ts";
 
 const P = "wtc1f01";
 
-test("D1347: POP CHOIR offered on Fugue I/1 only, kept once chosen, at A = 440", () => {
+test("D1360: POP CHOIR offered on Fugue I/1 only, kept once chosen, at A = 440", () => {
   assert.equal(playerSound("popChoir"), "popChoir");
   assert.equal(soundFor(P, { [P]: "popChoir" }, "chip"), "popChoir");
   assert.equal(presetById("popChoir").name, "POP CHOIR");
@@ -27,7 +27,7 @@ test("D1347: POP CHOIR offered on Fugue I/1 only, kept once chosen, at A = 440",
   assert.equal(t.id, "equal");
 });
 
-test("D1347: the band without the player's line, and the player's line alone, for each step and line", () => {
+test("D1360: the band without the player's line, and the player's line alone, for each step and line", () => {
   const r = RECORDED_BANDS[P];
   assert.equal(r.sound, "popChoir");
   const index = JSON.parse(readFileSync(`public/recorded/${P}/index.json`, "utf8"));
@@ -68,7 +68,7 @@ test("D1344: way C: early waits for the beat, slightly late joins in place, late
   assert.equal(sliceOf(10.6, on, end), null, "nothing left");
 });
 
-test("D1347: a slice runs to the next note's consonant, or its own end and a tail before a rest", () => {
+test("D1360: a slice runs to the next note's consonant, or its own end and a tail before a rest", () => {
   assert.equal(recEndOf(11, 11), 11 - CONS_S);
   assert.equal(recEndOf(11, 11.5), 11 + TAIL_S);
   assert.equal(recEndOf(11, null), 11 + TAIL_S);

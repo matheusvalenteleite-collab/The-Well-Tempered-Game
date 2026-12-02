@@ -58,7 +58,7 @@ export const INSTRUMENT_TUNING: Readonly<Record<string, TuningAt>> = {
   capella440: { id: "vallotti", a: 440 },
   // D1318: CAPELLA · RECORDED (the recorded Gloria) as its band was rendered: A = 415, Vallotti.
   capellaRec: { id: "vallotti", a: 415 },
-  // D1347: POP CHOIR as its singers were rendered: A = 440, equal.
+  // D1360: POP CHOIR as its singers were rendered: A = 440, equal.
   popChoir: { id: "equal", a: 440 },
 };
 /** Every other sound (the consoles, the synthesizers): equal temperament, A = 440. */

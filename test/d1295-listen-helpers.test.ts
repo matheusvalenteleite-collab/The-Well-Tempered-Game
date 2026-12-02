@@ -140,7 +140,7 @@ test("D1336: the tempo slider: the centre is the game's tempo (a little snap), t
     const r = stepRates("bwv232-04", base);
     assert.deepEqual([rateBpm(base, r.slow), rateBpm(base, r.normal), rateBpm(base, r.fast)], [g.slow, g.default, g.fast]);
   }
-  assert.deepEqual([...RECORDED_SOUNDS], ["capellaRec", "popChoir"], "the CAPELLA recorded pilot's sound; D1347: POP CHOIR's");
+  assert.deepEqual([...RECORDED_SOUNDS], ["capellaRec", "popChoir"], "the CAPELLA recorded pilot's sound; D1360: POP CHOIR's");
 });
 
 test("D1300: HEAR IT FROM BAR n: two bars before the failing bar", () => {

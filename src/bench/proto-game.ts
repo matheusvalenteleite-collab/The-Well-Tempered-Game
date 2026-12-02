@@ -2709,7 +2709,7 @@ export class ProtoGame {
   band: { sd: Sounding; until: number; end?: number }[] = [];
   /** D1318: the band as a recording (recorded-band.ts; CAPELLA · RECORDED on the Gloria), null: the live band. */
   recBand: RecordedBand | null = null;
-  /** D1347: the player's line sung in advance (prepared-line.ts; POP CHOIR on Fugue I/1), null: the player's notes live. */
+  /** D1360: the player's line sung in advance (prepared-line.ts; POP CHOIR on Fugue I/1), null: the player's notes live. */
   prepLine: PreparedLine | null = null;
 
   stopAll() {
