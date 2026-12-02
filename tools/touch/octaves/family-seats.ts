@@ -40,6 +40,7 @@ export const FAMILY_SEATS: Readonly<Record<string, Lists>> = {
   // The brass of SALSA and ABBEY ROAD; the winds of CHORINHO, BOSSA NOVA and VAUDEVILLE.
   salsa: { brass: ["s2Trumpet", "s2Trumpet", "s2Trombone"], wood: ["s2Trumpet", "s2Trumpet", "s2Trombone", "s2Trombone"] },
   abbeyRoad: { brass: ["a2Trumpet"] },
+  beatles: { brass: ["a2Trumpet"] }, // D1262
   chorinho: { wood: ["c2Flute", "c2Flute", "c2Clarinet", "c2Clarinet"] },
   bossaNova: { wood: ["b2Flute", "b2Flute", "b2Sax", "b2Sax"] },
   vaudeville: { wood: ["vdClarinet", "vdClarinet", "vdClarinet", "vdBassoon"], brass: ["vdTuba"] },

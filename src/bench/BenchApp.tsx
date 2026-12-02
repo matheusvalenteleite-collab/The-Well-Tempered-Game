@@ -41,7 +41,6 @@ import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSlurs
 import { handsOf } from "../touch/synth-hands.ts";
 import { repeatSectionsOf, repeatStored, saveRepeat } from "./repeat.ts";
 import { pieceExtraSounds, soundsFor } from "./capella-sounds.ts";
-import { beatlesStored, saveBeatles } from "./beatles.ts";
 import { saveTempoMap, tempoMapSpecOf, tempoMapStored } from "./tempo-map-flag.ts";
 import { RepeatKey } from "./RepeatKey.tsx";
 import { TestScenes } from "./TestScenes.tsx";
@@ -2304,17 +2303,6 @@ export function BenchApp() {
                 value={tempoMapStored() ? "on" : "off"}
                 set={(v: "on" | "off") => {
                   saveTempoMap(v === "on");
-                  window.location.reload();
-                }}
-              />
-              {/* D1261: ABBEY ROAD as the Beatles (the developer view only, OFF by default; George, John, the rock piano, Paul's held bass): the page reloads. */}
-              <Choice
-                id="beatles-dev"
-                label="ABBEY ROAD: BEATLES (DEV)"
-                options={[["off", "OFF · TODAY'S BAND"], ["on", "ON · GEORGE, JOHN, PIANO, PAUL"]]}
-                value={beatlesStored() ? "on" : "off"}
-                set={(v: "on" | "off") => {
-                  saveBeatles(v === "on");
                   window.location.reload();
                 }}
               />

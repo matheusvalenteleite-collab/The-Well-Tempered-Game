@@ -61,6 +61,11 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Choro: flauta, bandolim, cavaco, sete cordas e pandeiro",
     es: "Choro: flauta, bandolim, cavaquinho, 7 cuerdas, pandeiro",
   },
+  beatles: {
+    en: "The Beatles: two guitars, rock piano, bass, rock drums",
+    pt: "Os Beatles: duas guitarras, piano de rock, baixo e bateria",
+    es: "Los Beatles: dos guitarras, piano de rock, bajo y batería",
+  },
   abbeyRoad: {
     en: "Moog, Leslie guitar, Hammond, trumpet, bass, rock drums",
     pt: "Moog, guitarra no Leslie, Hammond, trompete, baixo, rock",
@@ -163,7 +168,7 @@ export function soundBlurb(soundId: string, lang: BlurbLang = "en"): string {
  */
 export const AUDITION_SOUNDS: readonly string[] = [
   "harpsichordSampled", "pianoSampled", "chamberOrgan",
-  "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "krautrock", "bossaNova", "vaudeville", "fluteHarp", "orchestraOrgan",
+  "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "vaudeville", "fluteHarp", "orchestraOrgan",
   "chip", "gameboy", "super16", "sid64",
   "analog", "berlinSchool", "tomita",
   "vocalSynth", "soloVoices",

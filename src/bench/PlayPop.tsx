@@ -73,6 +73,8 @@ export const POP_SOUNDS: readonly [id: string, name: string][] = [
   ["chorinho", "CHORINHO"],
   // D523: ABBEY ROAD (with its drums).
   ["abbeyRoad", "ABBEY ROAD"],
+  // D1262: the Beatles line-up of ABBEY ROAD, a sound of its own (George, John, the rock piano, Paul).
+  ["beatles", "BEATLES"],
   // D525: KRAUTROCK (with its motorik drums).
   ["krautrock", "PSYCH"], // D869
   // D521: BOSSA NOVA (the flute, the nylon guitar, the piano, the upright bass and its drums).
