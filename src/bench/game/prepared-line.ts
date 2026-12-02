@@ -9,12 +9,12 @@
  * it joins the recording where it is; later it sings the note from its start (its vowel FRESH_BACK_S before the onset), a little late.
  * The next note's slice takes over with a XFADE_S crossfade (both in place: seamless). An early lift lets go smoothly (D1345: a curved
  * fade of RELEASE_S, never past the note's own end). A wrong or missed note is silent (the game's rule; play.ts). The slices sound in the
- * recording's room (the band's, baked into its files: here a convolver on the same IR at the same level under the dry) and the phone's
- * filters as its mix, through the recording's way in (Chip.recordedIn): the player's line level with the band's.
+ * band's seat, room and phone's filters (D1364: the band itself mixed live from the singers' tracks the same way), through the
+ * recording's way in (Chip.recordedIn): the player's line level with the band's.
  */
 import type { Chip } from "../../touch/chip.ts";
 import type { Sounding } from "../../touch/chip/damping.ts";
-import { PRE_S, encoderLead } from "./recorded-band.ts";
+import { PRE_S, encoderLead, lineChain, roomSend, type Stems } from "./recorded-band.ts";
 
 /** The consonant before the beat (s): a slice starts this far before its note. */
 export const CONS_S = 0.07;
@@ -28,12 +28,6 @@ export const XFADE_S = 0.03;
 export const RELEASE_S = 0.25;
 /** Before a rest a slice rings this long past its note (the singer's release in the recording). */
 export const TAIL_S = 0.12;
-/** The room under the dry (dB, energy), as the recording's mix (tools/playback/popchoir/build.py WET_DB). */
-export const WET_DB = { computer: 13, phone: 15 } as const;
-/** The phone's mix: high-passed here (Hz); the bass line's upper partials lifted (shelf from Hz, dB). */
-export const PHONE_HP_HZ = 120;
-export const PHONE_BASS_SHELF = { hz: 700, db: 6 } as const;
-
 /** A slice for a note (the file's own seconds), or null (nothing left to sing). Pure. */
 export function sliceOf(fileNow: number, fileOn: number, recEnd: number): { delay: number; offset: number; len: number; fade: number } | null {
   // Past the slice's end: nothing (the game's window never strikes so late).
@@ -80,65 +74,26 @@ interface Slice {
 
 export class PreparedLine {
   private cur: Slice | null = null;
-  private readonly inp: GainNode;
+  private readonly inp: AudioNode;
   private readonly nodes: AudioNode[] = [];
   private readonly lead: number;
 
   /**
-   * `buf`: the player's line alone, dry (PRE_S before tick 0); `seconds` its own length (the encoder's lead read against it); `pan` its
-   * seat; `ir` the recording's room; `bass`: the lowest line (the phone's shelf).
+   * D1364: the player's line `v` of a set of stems (its own track, dry, PRE_S before tick 0), in its seat with the phone's filters, into
+   * its own send to the set's room (the band's mix, recorded-band.ts lineChain, roomSend).
    */
   private readonly chip: Chip;
   private readonly buf: AudioBuffer;
-  constructor(
-    chip: Chip,
-    buf: AudioBuffer,
-    seconds: number,
-    pan: number,
-    ir: AudioBuffer | null,
-    phone: boolean,
-    bass: boolean,
-  ) {
+  constructor(chip: Chip, stems: Stems, v: number) {
     this.chip = chip;
-    this.buf = buf;
+    this.buf = stems.bufs[v];
     const ctx = chip.ctx;
-    this.lead = encoderLead(buf, seconds);
-    this.inp = ctx.createGain();
-    let x: AudioNode = this.inp;
-    if (phone) {
-      const hp = ctx.createBiquadFilter();
-      hp.type = "highpass";
-      hp.frequency.value = PHONE_HP_HZ;
-      x.connect(hp);
-      x = hp;
-      this.nodes.push(hp);
-      if (bass) {
-        const sh = ctx.createBiquadFilter();
-        sh.type = "highshelf";
-        sh.frequency.value = PHONE_BASS_SHELF.hz;
-        sh.gain.value = PHONE_BASS_SHELF.db;
-        x.connect(sh);
-        x = sh;
-        this.nodes.push(sh);
-      }
-    }
+    this.lead = encoderLead(this.buf, stems.seconds, true);
     const out = chip.recordedIn();
-    const p = ctx.createStereoPanner();
-    p.pan.value = pan;
-    x.connect(p).connect(out);
-    this.nodes.push(p);
-    if (ir) {
-      const conv = ctx.createConvolver();
-      conv.normalize = false;
-      conv.buffer = ir;
-      const wet = ctx.createGain();
-      const d = ir.getChannelData(0);
-      let e = 0;
-      for (let i = 0; i < d.length; i++) e += d[i] * d[i];
-      wet.gain.value = 10 ** (-(phone ? WET_DB.phone : WET_DB.computer) / 20) / Math.sqrt(Math.max(1e-9, e));
-      x.connect(conv).connect(wet).connect(out);
-      this.nodes.push(conv, wet);
-    }
+    const room = stems.ir ? roomSend(ctx, out, stems.ir, stems.phone) : null;
+    const line = lineChain(ctx, out, stems.pans[v] ?? 0, stems.phone, v === stems.bufs.length - 1, room?.inp ?? null);
+    this.inp = line.inp;
+    this.nodes.push(...line.nodes.slice(1), ...(room?.nodes ?? []));
   }
 
   /** The file's place (s) at audio time `t` on the game's clock now. */
@@ -237,36 +192,4 @@ export class PreparedLine {
       for (const n of [this.inp, ...this.nodes]) n.disconnect();
     }, 400);
   }
-}
-
-/** The prepared lines fetched and decoded, by url (one kept). */
-let cache: { url: string; buf: Promise<AudioBuffer | null>; ready: AudioBuffer | null } | null = null;
-/** Fetch and decode the player's prepared line (a phone at 24 kHz, as the recorded band). */
-export function loadPrepared(url: string, ctx: BaseAudioContext, phone: boolean): Promise<AudioBuffer | null> {
-  if (cache?.url === url) return cache.buf;
-  const entry: { url: string; buf: Promise<AudioBuffer | null>; ready: AudioBuffer | null } = { url, buf: Promise.resolve(null), ready: null };
-  entry.buf = fetch(url)
-    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
-    .then((ab) => (phone && typeof OfflineAudioContext !== "undefined" ? new OfflineAudioContext(1, 1, 24000) : ctx).decodeAudioData(ab))
-    .then((b) => ((entry.ready = b), b))
-    .catch(() => null);
-  cache = entry;
-  return entry.buf;
-}
-export function preparedReady(url: string): AudioBuffer | null {
-  return cache?.url === url ? cache.ready : null;
-}
-
-/** The recording's room (one per url). */
-const rooms = new Map<string, Promise<AudioBuffer | null>>();
-export function loadPrepRoom(url: string, ctx: BaseAudioContext): Promise<AudioBuffer | null> {
-  let p = rooms.get(url);
-  if (!p) {
-    p = fetch(url)
-      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
-      .then((ab) => ctx.decodeAudioData(ab))
-      .catch(() => null);
-    rooms.set(url, p);
-  }
-  return p;
 }

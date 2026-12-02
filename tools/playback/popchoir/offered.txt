@@ -1,0 +1,3 @@
+# D1364: the POP CHOIR pieces offered to players (build.py --register lists these, if built). One id a line; add a piece only
+# after the owner has heard its batch (D1363).
+wtc1f01
