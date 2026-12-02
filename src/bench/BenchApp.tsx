@@ -1,3 +1,4 @@
+import { RecordedBand, loadRecorded, recordedReady, recordedSeconds, recordedUrl } from "./game/recorded-band.ts";
 import "./drum-presets-link.ts";
 import { createPortal } from "react-dom";
 /**
@@ -730,6 +731,7 @@ export function BenchApp() {
       // D237: the minimal page's volume.
       if (APP.lite) chip.current.setVolume(readLite().volume);
       prepared.current();
+      preparedRec.current();
     }
     void chip.current.resume();
     return chip.current;
@@ -749,6 +751,18 @@ export function BenchApp() {
   const prepared = useRef(prepareSound);
   prepared.current = prepareSound;
   useEffect(prepareSound, [soundNow, f, voice]);
+  // D1318: the recorded band's file for this piece, sound, tempo and voice fetched ahead (recorded-band.ts), as the sound's recordings are.
+  function prepareRecorded() {
+    const ch = chip.current;
+    const u = ch ? recordedUrl(f.id, soundNow, bpm, played, ch.phone) : null;
+    if (ch && u) void loadRecorded(u, ch.ctx, ch.phone);
+    // D1319: and its church for the player's line (Preset.ir).
+    const ir = presetById(soundNow).ir;
+    if (ch && ir) void ch.loadRoom(ir);
+  }
+  const preparedRec = useRef(prepareRecorded);
+  preparedRec.current = prepareRecorded;
+  useEffect(prepareRecorded, [soundNow, f, voice, bpm]);
   // D458: how many takes each piece has (the pop-up's SAVED PERFORMANCES).
   useEffect(() => {
     if (APP.lite) void takeCounts().then(setTakeCount);
@@ -817,6 +831,18 @@ export function BenchApp() {
     (globalThis as { __kimiko?: unknown }).__kimiko = h ? { g, her: h, ctx: ch.ctx, map: hm } : undefined;
     const arrows = proto.id === "arrows" ? g.moves.map(arrowOf) : g.cues;
     game.current = g;
+    // D1318: the band as a recording (CAPELLA · RECORDED on the Gloria; recorded-band.ts): at once where it has arrived, else from
+    // where the game is when it arrives (the live band until then). Not under KIMIKO, a take, MY FUGUE's takes or a tempo map.
+    const rurl = !kimiko && !lt && !backs.length && !tempoMapSpecOf(f.id) ? recordedUrl(f.id, presetById(soundNow).id, g.bpm, ls ? null : played, ch.phone, { mute: g.o.mute }) : null;
+    if (rurl) {
+      const take = (buf: AudioBuffer | null, late: boolean) => {
+        if (!buf || game.current !== g || g.recBand) return;
+        g.recBand = new RecordedBand(ch, buf, recordedSeconds(f.id, g.bpm), late ? g.tickAt(ch.ctx.currentTime + g.lookS()) : -Infinity);
+      };
+      const ready = recordedReady(rurl);
+      if (ready) take(ready, false);
+      else void loadRecorded(rurl, ch.ctx, ch.phone).then((b) => take(b, true));
+    }
     // D477: a new run: the sound's reported events (music-events.ts) start again with its ticks.
     resetLive();
     // D425, THE HARD TAP: each touchdown's strength from the motion sensor (by the calibration kept); none: the strong zone.

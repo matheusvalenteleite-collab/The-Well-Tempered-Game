@@ -66,6 +66,7 @@ PRE_SHORT = 0.008
 SKIP = {"violin": 0.035, "viola": 0.035, "cello": 0.035}  # legato entry past the attack (strings); winds 0.045
 XF = 0.04  # legato crossfade
 REL = 0.18  # release after the written end (sustained notes)
+REL_TOUCH = 0.07  # D1318: a joined note's release under the next one's attack
 SHORT_S = 0.3
 LONG_S = 1.0  # flute / oboe: the vibrato recordings for notes this long or longer
 LEGATO_GAP = 0.035
@@ -240,8 +241,11 @@ def pan_gains(p):
     return math.cos(a) * math.sqrt(2), math.sin(a) * math.sqrt(2)
 
 
-def render_seat(notes, banks, vsco, base, rng, total_n, first):
-    """One seat's notes (one line on one instrument) into a stereo buffer."""
+def render_seat(notes, banks, vsco, base, rng, total_n, first, joined=False):
+    """One seat's notes (one line on one instrument) into a stereo buffer.
+    D1318 `joined` (the recorded Gloria): a sustained note held to the next one's onset and re-attacked there (a bow change, a new
+    tongue: J's articulation, joined but each note spoken); joined without a new attack (the crossfade) only where the reading slurs or
+    ties it (the log's legato / slur / tie)."""
     out = np.zeros((total_n, 2))
     patch = notes[0]["patch"]
     instr = PATCH_INSTR[patch]
@@ -264,8 +268,11 @@ def render_seat(notes, banks, vsco, base, rng, total_n, first):
         else:
             art = "sus"
         sustained = art in ("sus", "long")
-        leg_out = sustained and nxt is not None and (nxt["at"] - (n["at"] + n["dur"])) < LEGATO_GAP and nxt["dur"] >= SHORT_S
-        leg_in = sustained and prv is not None and (n["at"] - (prv["at"] + prv["dur"])) < LEGATO_GAP and prv["dur"] >= SHORT_S
+        tied = lambda a: bool(a.get("legato") or a.get("slur") or a.get("tie"))
+        leg_out = sustained and nxt is not None and (nxt["at"] - (n["at"] + n["dur"])) < LEGATO_GAP and nxt["dur"] >= SHORT_S and (not joined or tied(n))
+        leg_in = sustained and prv is not None and (n["at"] - (prv["at"] + prv["dur"])) < LEGATO_GAP and prv["dur"] >= SHORT_S and (not joined or tied(prv))
+        # D1318: joined, a touching note re-attacked: this one held to the next onset, released quickly under the next attack
+        touch_out = joined and sustained and not leg_out and nxt is not None and (nxt["at"] - (n["at"] + n["dur"])) < LEGATO_GAP
         bk = (instr, art)
         if bk not in banks:
             banks[bk] = Bank(vsco, instr, art)
@@ -311,6 +318,9 @@ def render_seat(notes, banks, vsco, base, rng, total_n, first):
             if leg_out:
                 t_end = (nxt["at"] - first) + XF
                 fade_out = XF
+            elif touch_out:
+                t_end = (nxt["at"] - first) + REL_TOUCH
+                fade_out = REL_TOUCH
             else:
                 t_end = n["at"] - first + n["dur"] + REL
                 fade_out = REL

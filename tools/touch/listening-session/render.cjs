@@ -45,7 +45,7 @@ const INJECT = process.env.READING ? (() => {
     // D1270: MIX=computer renders the computer's mix (headphones: no touch, so not the phone's), else the phone's.
     const ctx = await b.newContext(process.env.MIX === 'computer' ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
     const p = await ctx.newPage();
-    if (STEP || process.env.NOTES) await p.addInitScript(([s, nt]) => { window.__renderStep = s; window.__renderNotes = nt; }, [STEP, !!process.env.NOTES]);
+    if (STEP || process.env.NOTES || process.env.REC) await p.addInitScript(([s, nt, rc]) => { window.__renderStep = s; window.__renderNotes = nt; window.__renderRec = rc; }, [STEP, !!process.env.NOTES, !!process.env.REC]);
     p.on('pageerror', (e) => console.error('pageerror', id, e.message));
     await p.goto(`http://localhost:${PORT}/bench.html`);
     await p.addScriptTag({ content: SRC });
@@ -113,6 +113,8 @@ const INJECT = process.env.READING ? (() => {
       const proto = protoById('ladder');
       const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true, ...(tempoMap ? { tempoMap } : {}), ...(MUTE ? { mute: MUTE === 'instruments' ? f.voices.map((_, i) => i).filter((i) => i < n0 && !f.families?.[i]?.startsWith('voice')) : MUTE.split(',').map(Number) } : {}) }, ch);
       g.wall = () => 0;
+      // D1318: REC=1 plays the band as its recording (recorded-band.ts: the whole band, "all"), for the sync check.
+      if (window.__renderRec) { const RB = await import('/src/bench/game/recorded-band.ts'); const u = RB.recordedUrl(f.id, sound, bpm, null, false); const buf = u ? await RB.loadRecorded(u, ac, false) : null; window.__recInfo = { u, dur: buf?.duration ?? null, secs: RB.recordedSeconds(f.id, bpm) }; if (buf) g.recBand = new RB.RecordedBand(ch, buf, RB.recordedSeconds(f.id, bpm)); }
       const bends = [];
       if (BEND) { const tn = g.touchNote.bind(g); let k = 0; g.touchNote = (...a) => { const sd = tn(...a); if (sd.synth) bends.push({ sd, t0: a[1], dir: k++ % 2 ? 1 : -1 }); return sd; }; }
       const bendTick = (now) => { for (const b of bends) { const e = now - b.t0; const env = e < 0.3 ? 0 : e < 0.6 ? (e - 0.3) / 0.3 : e < 1.0 ? 1 : e < 1.3 ? 1 - (e - 1.0) / 0.3 : 0; if (e < 1.5) b.sd.synth({ kind: 'push', v: b.dir * 0.95 * env }); } };
@@ -143,7 +145,7 @@ const INJECT = process.env.READING ? (() => {
       const u8 = new Uint8Array(st.buffer); let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
-      return { ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
+      return { ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), ...(window.__recInfo ? { rec: window.__recInfo } : {}), sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
     }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${key}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;

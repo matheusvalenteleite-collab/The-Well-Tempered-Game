@@ -52,6 +52,8 @@ export interface Preset {
    * TOMITA's tape echo and long reverb (chip.ts REVERBS). None: no effect of its own.
    */
   fx?: FxKind;
+  /** D1319: a recorded room's impulse (a url under public/) for the effect's reverb in place of its generated hall, once it has arrived (chip/ir.ts). */
+  ir?: string;
   /**
    * D297: the voices by their number, top down, each its patch, its pan (within ±0.35, so the mix holds
    * on a phone's one speaker) and a level (1 as the patch), where the five slots cannot say it (the
@@ -990,7 +992,7 @@ export const PROTOTYPES: Preset[] = [
   // D1318: CAPELLA · RECORDED, the recorded Gloria's sound (the pilot of D1312): CAPELLA CHOIR's line-up for the player's line and for
   // the band wherever no recording plays (another tempo, a practice speed); on the Gloria at SLOW, NORMAL or FAST the band is the
   // recording (recorded-band.ts). Offered on the Gloria only (capella-sounds.ts).
-  { ...capellaPreset("capellaRec", "CAPELLA · RECORDED", true) },
+  { ...capellaPreset("capellaRec", "CAPELLA · RECORDED", true), ir: "recorded/ir/St Nicolaes Church.wav" },
 ];
 /** D632: each sound's own per-piece line-ups as written here (Preset.pieces before OCTAVE_SEATS: the seat chooser's starting point). */
 export const OWN_PIECES: Readonly<Record<string, Preset["pieces"]>> = Object.fromEntries([...PRESETS, ...TRIALS].map((p) => [p.id, p.pieces]));

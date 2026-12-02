@@ -19,9 +19,15 @@ import type { Chip } from "../../touch/chip.ts";
 import { stepTempi, type TempoStep } from "../tempo-steps.ts";
 
 /** The recorded pieces: the sound that plays them and the voices a player may take (a file each). */
-export const RECORDED_BANDS: Readonly<Record<string, { sound: string; voices: readonly number[] }>> = {
-  "bwv232-04": { sound: "capellaRec", voices: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] },
+export const RECORDED_BANDS: Readonly<Record<string, { sound: string; voices: readonly number[]; seconds: Readonly<Record<TempoStep, number>> }>> = {
+  // `seconds`: each step's files' length (public/recorded/<id>/index.json `len`), against which a browser's untrimmed encoder lead is read.
+  "bwv232-04": { sound: "capellaRec", voices: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], seconds: { slow: 0, default: 112.21429166666667, fast: 0 } },
 };
+/** A recording's own length (s) at a bpm (0: unknown, no lead read). */
+export function recordedSeconds(id: string, bpm: number): number {
+  const st = recordedStep(id, bpm);
+  return st ? (RECORDED_BANDS[id]?.seconds[st] ?? 0) : 0;
+}
 
 /** Where the recording and the clock may part before it stops (s). */
 export const DRIFT_S = 0.025;
@@ -76,7 +82,7 @@ export function recordedReady(url: string): AudioBuffer | null {
 
 /** The encoder's lead (LAME: 576 + 529 samples at the file's 48 kHz) where the browser has left it in (s); 0 where it trims it. */
 export function encoderLead(buf: AudioBuffer, seconds: number): number {
-  return buf.duration - seconds > 0.02 ? 1105 / 48000 : 0;
+  return seconds > 0 && buf.duration - seconds > 0.02 ? 1105 / 48000 : 0;
 }
 
 export class RecordedBand {

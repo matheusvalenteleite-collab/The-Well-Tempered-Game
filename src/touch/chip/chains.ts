@@ -8,6 +8,7 @@ import { roomOf } from "./timbre.ts";
 import { ECHOES, REVERBS } from "./rooms.ts";
 import { roomReverb, ROOMS } from "../room.ts";
 import { darkHall } from "./curves.ts";
+import { irLike, irReady } from "./ir.ts";
 import type { Play } from "./play-types.ts";
 import { FUZZ_GUITAR, HARD_PICK, LEFT_HAND, PICK, pickTone, STOMP } from "../guitar.ts";
 import { WAH_Q, wahAt } from "../touch-expr.ts";
@@ -235,14 +236,16 @@ export function fxInput(self: Chip): AudioNode | null {
     pre.delayTime.value = r.predelay;
     const hp = filter("highpass", self.phone ? (r.phoneHp ?? r.hp) : r.hp, 0.7071, nodes);
     const conv = node(ctx.createConvolver(), nodes);
-    conv.buffer = darkHall(ctx, self.phone ? r.phoneSeconds : r.seconds, self.phone ? (r.phoneRt60 ?? r.rt60) : r.rt60, r.brightness);
+    const hall = darkHall(ctx, self.phone ? r.phoneSeconds : r.seconds, self.phone ? (r.phoneRt60 ?? r.rt60) : r.rt60, r.brightness);
+    // D1319: the sound's own recorded room where it has arrived (CAPELLA · RECORDED's church), at the hall's energy.
+    conv.buffer = irLike(ctx, preset().ir, hall) ?? hall;
     const lp = filter("lowpass", r.lp, 0.7071, nodes);
     input.connect(pre).connect(hp).connect(conv).connect(lp).connect(ret);
   }
   // The return through the master (the volume, the limiter), not into the shared room.
   ret.connect(self.master);
   nodes.push(ret);
-  self.fx = { kind, nodes, room, seconds };
+  self.fx = { kind, nodes, room, seconds, ir: irReady(preset().ir) };
   return input;
 }
 

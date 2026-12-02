@@ -36,6 +36,7 @@ import { type Live, type Play, together, type Voicing } from "./chip/play-types.
 import { impulse, silentWav, stairCurve } from "./chip/curves.ts";
 import { METER_FALL_S, METER_FFT, METER_FLOOR_DB, METER_RISE_S, musicKindOf, musicLive, REG_NEW_S } from "./chip/meters.ts";
 import { roomOf, type Timbre, type TremulantParts } from "./chip/timbre.ts";
+import { irReady, loadIR } from "./chip/ir.ts";
 import { type Held, retarget, type Sounding } from "./chip/damping.ts";
 import { Bag } from "./chip/bag.ts";
 import { BAND_ECHO, SWEEP_EVERY_S } from "./chip/envelopes.ts";
@@ -70,6 +71,9 @@ export { soundPlans, type Opening, openingOf } from "./chip/plans.ts";
 export { voicing, darkHall, clocked, stairCurve } from "./chip/curves.ts";
 
 
+
+/** D1318: the output chain's gain on a recorded band's level (compressor makeup, limiter, trims), measured: a file at the output's level comes out x1.47. */
+export const REC_CHAIN = 1.47;
 
 export class Chip {
   readonly ctx: AudioContext;
@@ -248,12 +252,17 @@ export class Chip {
   /**
    * D1318: a recorded band's way in (recorded-band.ts): after the master's soften, at the master's level (the volume, the piece's level),
    * into the compressor with the band's own notes. A file is made at the live band's level as heard at the output: x 1/0.4 here undoes
-   * the master's 0.4, so the two meet at the same loudness.
+   * the master's 0.4, and 1/REC_CHAIN the chain's own gain past it (the compressor's makeup, the trims: measured, the Gloria's band
+   * rendered through it, +3.3 dB), so the two meet at the same loudness.
    */
+  /** D1319: a sound's recorded room fetched (chip/ir.ts; its effect built on it once it has arrived). */
+  loadRoom(url: string): Promise<void> {
+    return loadIR(this.ctx, url);
+  }
   recordedIn(): AudioNode {
     if (!this.recBus) {
       this.recBus = this.ctx.createGain();
-      this.recBus.gain.value = 1 / 0.4;
+      this.recBus.gain.value = 1 / 0.4 / REC_CHAIN;
       this.recBus.connect(this.afterSoften);
     }
     return this.recBus;
@@ -866,7 +875,7 @@ export class Chip {
   }
 
   /** D297: the period presets' effect now (Preset.fx), built at its first note, its nodes (the input first, the return last). */
-  fx: { kind: FxKind; nodes: AudioNode[]; room: RoomId | null; seconds: number } | null = null;
+  fx: { kind: FxKind; nodes: AudioNode[]; room: RoomId | null; seconds: number; ir?: boolean } | null = null;
   /** D297: whether the shared room is off (a preset with `room: 0`). */
   private dry = false;
   /**
@@ -895,7 +904,8 @@ export class Chip {
           /* already */
         }
       this.fx = null;
-    } else if (this.fx && this.fx.room !== roomOf(pr.id)) {
+    } else if (this.fx && (this.fx.room !== roomOf(pr.id) || !!this.fx.ir !== irReady(pr.ir))) {
+      // D1319: or the sound's recorded room arrived (Preset.ir): the effect built again on it, the old one's tail left to ring.
       // D357: another ROOM: no new sound into the old one, its tail left to ring out, then taken down.
       const old = this.fx;
       this.fx = null;
