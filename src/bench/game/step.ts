@@ -118,6 +118,8 @@ export function step(self: ProtoGame): boolean {
       self.now = on;
     }
   }
+  // D1318: the recorded band kept with the clock (stopped where the clock holds, started where it runs on).
+  self.recBand?.frame(self);
   // D223: what is drawn runs the screen's own delay ahead of the clock as heard (none: the same).
   self.viewNow = ch.visual && !self.o.wait ? self.tickAt(ch.heard() + ch.visual) : self.now;
   // D211: a phone schedules further ahead (a frame held up by the screen or the collector must not leave the others late).
@@ -189,6 +191,8 @@ export function step(self: ProtoGame): boolean {
     if (!self.rep?.seam && n.on < self.now - self.beat) continue;
     // D326: a voice muted (TOOLS) is not sounded.
     if (self.o.mute?.includes(n.voice)) continue;
+    // D1318: the recorded band plays it (recorded-band.ts).
+    if (self.recBand?.covers(n.on)) continue;
     // D1088: a doubling instrument's note on its seat in the piece's own line-up on this sound; none there, not sounded.
     const dseat = n.as ? doublingSeat(n.as.seat, self.f.voices.length) : null;
     if (n.as && !dseat) continue;

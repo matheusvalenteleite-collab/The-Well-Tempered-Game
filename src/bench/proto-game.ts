@@ -11,6 +11,7 @@
  * note of the player's part is played by a touch, a slide (D486) or a slide-in (D488), or it is missed:
  * no note rides (D191's riders, D229's prelude riders and D253's repeated bass are gone).
  */
+import type { RecordedBand } from "./game/recorded-band.ts";
 import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type TouchFugue } from "../touch/fugue.ts";
 import { SHARED_RUNS, sharedRunNotes } from "./shared-runs.ts";
 import { articulationFor, musicLengths } from "../touch/music-articulation.ts";
@@ -2705,6 +2706,8 @@ export class ProtoGame {
 
   /** The others' notes sounding or to sound (stopped on quitting; D184). */
   band: { sd: Sounding; until: number; end?: number }[] = [];
+  /** D1318: the band as a recording (recorded-band.ts; CAPELLA · RECORDED on the Gloria), null: the live band. */
+  recBand: RecordedBand | null = null;
 
   stopAll() {
     return stopAll(this);

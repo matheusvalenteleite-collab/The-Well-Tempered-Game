@@ -245,6 +245,21 @@ export class Chip {
     this.recIn.connect(limit);
   }
 
+  /**
+   * D1318: a recorded band's way in (recorded-band.ts): after the master's soften, at the master's level (the volume, the piece's level),
+   * into the compressor with the band's own notes. A file is made at the live band's level as heard at the output: x 1/0.4 here undoes
+   * the master's 0.4, so the two meet at the same loudness.
+   */
+  recordedIn(): AudioNode {
+    if (!this.recBus) {
+      this.recBus = this.ctx.createGain();
+      this.recBus.gain.value = 1 / 0.4;
+      this.recBus.connect(this.afterSoften);
+    }
+    return this.recBus;
+  }
+  private recBus: GainNode | null = null;
+
   /** D536: the meter on the output (post-limiter, past the soft clip), made on the first reading: none, no cost. */
   private meter: { an: AnalyserNode; buf: Float32Array<ArrayBuffer>; level: number; at: number } | null = null;
   /**

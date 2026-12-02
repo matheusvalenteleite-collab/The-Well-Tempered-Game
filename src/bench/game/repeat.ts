@@ -103,6 +103,8 @@ export function repeatSettle(self: ProtoGame, failed: boolean): number {
 }
 
 export function stopAll(self: ProtoGame) {
+  // D1318: the recorded band stopped (a resume starts it again at the pause point).
+  self.recBand?.stopAll();
   // D457: a take played back stopped with the rest.
   self.listen?.stopAll(self.chip.ctx.currentTime);
   for (const b of self.backing) b.stopAll(self.chip.ctx.currentTime);

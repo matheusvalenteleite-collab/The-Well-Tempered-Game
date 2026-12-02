@@ -45,7 +45,7 @@ const INJECT = process.env.READING ? (() => {
     // D1270: MIX=computer renders the computer's mix (headphones: no touch, so not the phone's), else the phone's.
     const ctx = await b.newContext(process.env.MIX === 'computer' ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
     const p = await ctx.newPage();
-    if (STEP) await p.addInitScript((s) => { window.__renderStep = s; }, STEP);
+    if (STEP || process.env.NOTES) await p.addInitScript(([s, nt]) => { window.__renderStep = s; window.__renderNotes = nt; }, [STEP, !!process.env.NOTES]);
     p.on('pageerror', (e) => console.error('pageerror', id, e.message));
     await p.goto(`http://localhost:${PORT}/bench.html`);
     await p.addScriptTag({ content: SRC });
@@ -81,8 +81,8 @@ const INJECT = process.env.READING ? (() => {
       const voice = PLAYER >= 0 ? PLAYER : n0;
       // D1318: STEP=slow|default|fast: the game's own tempo step exactly (tempo-steps.ts stepTempi), as the recorded band is rendered.
       const STEP = (window.__renderStep || '');
-      const st = STEP ? (await import('/src/bench/tempo-steps.ts')).stepTempi(f.id) : null;
-      const bpm = st ? st[STEP] : tempoOf(f.id) * TEMPO;
+      const stT = STEP ? (await import('/src/bench/tempo-steps.ts')).stepTempi(f.id) : null;
+      const bpm = stT ? stT[STEP] : tempoOf(f.id) * TEMPO;
       const beat = fm.beatOf(f);
       // The piece's own tempo map (D1129: its metre changes), as the game plays it; its default set to the played tempo so every
       // section scales by the same TEMPO (at TEMPO 1 exactly the game's: refBpm = defaultBpm).
@@ -93,7 +93,8 @@ const INJECT = process.env.READING ? (() => {
       const tsec = (tick) => (mwarp ? mwarp.warp(tick) : tick) / f.tpq * 60 / bpm;
       // last bar ending within MAXS seconds (at least one bar), else the whole piece
       let toBar = 1; const nb = f.bars?.length ?? 9999;
-      for (let b = 1; b < nb; b++) { const e = fm.barStart(f, b + 1); if (e === undefined || Number.isNaN(e)) break; if (tsec(e) > MAXS) break; toBar = b; if (e >= f.length) break; }
+      for (let b = 1; b <= nb; b++) { const e = b === nb ? f.length : fm.barStart(f, b + 1); // D1318: the last bar too (the whole piece, its final ritard)
+        if (e === undefined || Number.isNaN(e)) break; if (tsec(e) > MAXS) break; toBar = b; if (e >= f.length) break; }
       if (TO_BAR) toBar = TO_BAR;
       const until = Math.min(f.length, fm.barStart(f, toBar + 1) ?? f.length);
       const from = FROM_BAR > 1 ? fm.barStart(f, FROM_BAR) : 0;
@@ -116,6 +117,19 @@ const INJECT = process.env.READING ? (() => {
       if (BEND) { const tn = g.touchNote.bind(g); let k = 0; g.touchNote = (...a) => { const sd = tn(...a); if (sd.synth) bends.push({ sd, t0: a[1], dir: k++ % 2 ? 1 : -1 }); return sd; }; }
       const bendTick = (now) => { for (const b of bends) { const e = now - b.t0; const env = e < 0.3 ? 0 : e < 0.6 ? (e - 0.3) / 0.3 : e < 1.0 ? 1 : e < 1.3 ? 1 - (e - 1.0) / 0.3 : 0; if (e < 1.5) b.sd.synth({ kind: 'push', v: b.dir * 0.95 * env }); } };
       const log = window.__wtc.watch(ch);
+      // D1318: NOTES=1 logs every note the band sends to the engine (Chip.single: pitch, time, length after the articulation, patch,
+      // seat pan, level and the play options): tools/playback/capella/offline_render.py renders the recorded band from it.
+      const notes = window.__renderNotes ? [] : null;
+      if (notes) {
+        const PT = (await import('/src/touch/sound/patches.ts')).PATCHES; const TU = await import('/src/touch/tuning.ts');
+        const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o && o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
+        const s0 = ch.single.bind(ch);
+        ch.single = (midi, at, dur, v, pl) => {
+          const pid = Object.keys(PT).find((k) => PT[k] === v.patch) ?? v.patch?.sample ?? null;
+          notes.push({ midi, hz: TU.hz(midi), at, dur, patch: pid, sample: v.patch?.sample ?? null, pan: v.pan, gain: v.gain, ...pick(pl, ['level', 'slur', 'legato', 'tie', 'apart', 'bowChange', 'give', 'trill', 'steps', 'accent', 'vel', 'final', 'from', 'continuo', 'retake', 'soft', 'bright', 'glideIn']) });
+          return s0(midi, at, dur, v, pl);
+        };
+      }
       { const st = g.notes.map((n) => n.step), mid = (Math.min(...st) + Math.max(...st)) / 2, rowH = 12, y0 = 200 + mid * rowH; g.rows = { yOf: (s) => y0 - s * rowH, stepAt: (y) => Math.round((y0 - y) / rowH), rowH, xOf: () => 0 }; }
       const first = g.timeAt(from), z = g.timeAt(until);
       let k = 1, done = false;
@@ -129,12 +143,12 @@ const INJECT = process.env.READING ? (() => {
       const u8 = new Uint8Array(st.buffer); let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
-      return { sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
+      return { ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
     }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${key}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
     fs.writeFileSync(`${outDir}/${key}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));
-    console.log(id, ((Date.now() - t0) / 1000).toFixed(0) + 's', JSON.stringify(r));
+    { const { notes, ...rest } = r; console.log(id, ((Date.now() - t0) / 1000).toFixed(0) + 's', notes ? notes.length + ' notes' : '', JSON.stringify(rest).slice(0, 800)); }
     await ctx.close();
   }
   await b.close();
