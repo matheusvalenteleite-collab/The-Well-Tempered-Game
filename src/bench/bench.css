@@ -1361,16 +1361,11 @@
 .ls-right { right: var(--tg-sar); }
 .ls-btn { box-sizing: border-box; min-height: 44px; min-width: 44px; padding: 6px 8px; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--tg-pixel); font-size: 10px; color: var(--tg-fg); background: color-mix(in srgb, var(--tg-box) 80%, transparent); border: 2px solid var(--tg-muted); cursor: pointer; touch-action: manipulation; }
 .ls-btn:active { background: var(--tg-grid); }
-.ls-voices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .ls-voice i { width: 10px; height: 10px; background: var(--ink); flex: none; }
 .ls-voice.on { border-color: var(--ink); color: var(--tg-shine); }
-.ls-skip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-.ls-close { align-self: flex-end; }
 .ls-info { display: flex; flex-direction: column; gap: 3px; min-height: 30px; font-family: var(--tg-pixel); font-size: 8px; line-height: 1.4; text-align: right; color: var(--tg-fg); }
 .ls-name { color: var(--tg-shine); opacity: 0; transition: opacity 1.2s ease-out; min-height: 12px; }
 .ls-name.on { opacity: 1; transition-duration: 0.2s; }
-.ls-big { min-height: 56px; font-size: 18px; color: #2a2216; background: var(--tg-shine); border-color: var(--tg-shine); box-shadow: 3px 3px 0 #b8322a; }
-.ls-here { font-size: 8px; line-height: 1.3; text-align: center; }
 .tb-bars .tg-box-wide > .tg-legend:has(.ls-map) { height: 46px; padding: 0 0 2px; background: none; pointer-events: auto; align-items: stretch; justify-content: stretch; overflow: visible; }
 .ls-map { position: relative; flex: 1; min-width: 0; height: 100%; margin: 0 8px; touch-action: none; cursor: pointer; background: color-mix(in srgb, var(--tg-box) 78%, transparent); border: 1px solid var(--tg-barline); box-sizing: border-box; }
 .ls-map canvas { position: absolute; inset: 0; display: block; pointer-events: none; }
@@ -1378,8 +1373,16 @@
 .ls-handle { position: absolute; top: -2px; bottom: -2px; width: 3px; margin-left: -1px; background: var(--tg-shine); pointer-events: none; }
 .ls-badge { position: absolute; bottom: calc(100% + 4px); transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; font-family: var(--tg-pixel); font-size: 8px; color: var(--tg-shine); background: var(--tg-box); border: 1px solid var(--tg-muted); pointer-events: none; }
 /* D1300: LISTEN's speed and loop, a row in the right column. */
-.ls-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .ls-small { font-size: 7px; line-height: 1.3; padding: 4px; text-align: center; }
-.ls-small.on { border-color: var(--tg-shine); color: var(--tg-shine); }
-.ls-small:disabled { opacity: 0.4; cursor: default; }
 .ls-hear { background: transparent; color: var(--tg-fg); border: 2px solid var(--tg-muted); box-shadow: none; }
+/* D1302 (the owner, on trying LISTEN): the voice choice one small folding button; ❚❚/▶ small at the bottom right beside the map; PLAY FROM HERE
+   small, tucked in the top corner; no LOOP. Still 44 px targets. */
+.ls-fold { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.ls-fold .ls-voice { width: 44px; padding: 4px; flex-direction: column; gap: 2px; font-size: 9px; line-height: 1; }
+.ls-fold .ls-voice b { font-weight: 400; font-size: 8px; color: var(--tg-muted); }
+.ls-skip { display: flex; gap: 6px; }
+.ls-top { display: flex; gap: 6px; align-items: stretch; }
+.ls-top .ls-here { flex: 1; min-width: 0; font-size: 6px; line-height: 1.3; padding: 2px 4px; text-align: center; color: var(--tg-muted); border-color: var(--tg-barline); background: transparent; }
+.ls-top .ls-close { flex: none; }
+.ls-speed { align-self: flex-end; width: auto; min-width: 64px; }
+.ls-pause { align-self: flex-end; margin-top: auto; width: 44px; min-height: 44px; font-size: 11px; padding: 0; }

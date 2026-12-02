@@ -13,10 +13,8 @@ export interface ListenView {
   playing: boolean;
   section: string;
   voice: number;
-  /** D1300: the speed, the section looped (and whether the piece has sections to loop). */
+  /** D1300: the speed. */
   speed: ListenSpeed;
-  loop: boolean;
-  canLoop: boolean;
   /** The section's name shown (fades three seconds after the last touch or section change). */
   named: boolean;
 }
@@ -136,7 +134,11 @@ export function ListenMap({ f, voice, pos, seek }: { f: TouchFugue; voice: numbe
   );
 }
 
-/** The two columns: over the thumbs' bars (bench.css .ls-left, .ls-right). */
+/**
+ * The two columns, over the thumbs' bars (bench.css .ls-left, .ls-right). D1302 (the owner, on trying LISTEN): the voices fold into ONE small
+ * button (the voice followed) that unfolds a small vertical list; ❚❚ / ▶ is small, at the bottom right beside the map; PLAY FROM HERE small,
+ * tucked in the top corner; no LOOP. Every control stays 44 px or more.
+ */
 export function ListenSides(p: {
   f: TouchFugue;
   view: ListenView;
@@ -146,22 +148,34 @@ export function ListenSides(p: {
   toggle: () => void;
   playHere: () => void;
   speed: () => void;
-  loop: () => void;
   close: () => void;
   touched: () => void;
 }) {
   const { f, view } = p;
   const n = f.voices.length;
+  const [open, setOpen] = useState(false);
+  const chip = (v: number) => (
+    <>
+      <i style={{ background: inkOf(v, n) }} />
+      {v + 1}
+    </>
+  );
   return (
     <>
       <div className="ls-col ls-left" id="ls-left" onPointerDown={p.touched}>
-        <div className="ls-voices">
-          {f.voices.map((_, v) => (
-            <button key={v} type="button" id={`ls-voice-${v}`} className={`ls-btn ls-voice${v === view.voice ? " on" : ""}`} style={{ ["--ink" as string]: inkOf(v, n) }} aria-pressed={v === view.voice} aria-label={`${tr("FOLLOW")} ${v + 1}`} onClick={() => p.follow(v)}>
-              <i />
-              {v + 1}
-            </button>
-          ))}
+        <div className="ls-fold">
+          <button type="button" id="ls-voice" className="ls-btn ls-voice on" style={{ ["--ink" as string]: inkOf(view.voice, n) }} aria-expanded={open} aria-label={`${tr("FOLLOW")} ${view.voice + 1}`} onClick={() => setOpen(!open)}>
+            {chip(view.voice)}
+            <b>{open ? "▴" : "▾"}</b>
+          </button>
+          {open &&
+            f.voices.map((_, v) =>
+              v === view.voice ? null : (
+                <button key={v} type="button" id={`ls-voice-${v}`} className="ls-btn ls-voice" style={{ ["--ink" as string]: inkOf(v, n) }} aria-label={`${tr("FOLLOW")} ${v + 1}`} onClick={() => (setOpen(false), p.follow(v))}>
+                  {chip(v)}
+                </button>
+              ),
+            )}
         </div>
         <div className="ls-skip">
           <button type="button" id="ls-prev" className="ls-btn" aria-label={tr("PREVIOUS SECTION")} onClick={p.prev}>
@@ -173,9 +187,14 @@ export function ListenSides(p: {
         </div>
       </div>
       <div className="ls-col ls-right" id="ls-right" onPointerDown={p.touched}>
-        <button type="button" id="ls-close" className="ls-btn ls-close" aria-label="Quit" onClick={p.close}>
-          ✕
-        </button>
+        <div className="ls-top">
+          <button type="button" id="ls-here" className="ls-btn ls-here" onClick={p.playHere}>
+            ▶ {tr("PLAY FROM HERE")}
+          </button>
+          <button type="button" id="ls-close" className="ls-btn ls-close" aria-label="Quit" onClick={p.close}>
+            ✕
+          </button>
+        </div>
         <div className="ls-info">
           <span className="ls-bar" id="ls-bar">
             {tr("BAR {n} / {m}", { n: view.bar, m: f.bars.length })}
@@ -184,19 +203,11 @@ export function ListenSides(p: {
             {view.section ? tr(view.section) : ""}
           </span>
         </div>
-        <button type="button" id="ls-play" className="ls-btn ls-big" aria-label={view.playing ? tr("PAUSE") : tr("LISTEN")} onClick={p.toggle}>
-          {view.playing ? "❚❚" : "▶"}
+        <button type="button" id="ls-speed" className="ls-btn ls-small ls-speed" aria-label={tr("SPEED")} onClick={p.speed}>
+          {view.speed === "study" ? tr("STUDY 0.5×") : stepWord(view.speed)}
         </button>
-        <div className="ls-row">
-          <button type="button" id="ls-speed" className="ls-btn ls-small" aria-label={tr("SPEED")} onClick={p.speed}>
-            {view.speed === "study" ? tr("STUDY 0.5×") : stepWord(view.speed)}
-          </button>
-          <button type="button" id="ls-loop" className={`ls-btn ls-small${view.loop ? " on" : ""}`} aria-pressed={view.loop} disabled={!view.canLoop} onClick={p.loop}>
-            ⟲ {tr("LOOP")}
-          </button>
-        </div>
-        <button type="button" id="ls-here" className="ls-btn ls-here" onClick={p.playHere}>
-          ▶ {tr("PLAY FROM HERE")}
+        <button type="button" id="ls-play" className="ls-btn ls-pause" aria-label={view.playing ? tr("PAUSE") : tr("LISTEN")} onClick={p.toggle}>
+          {view.playing ? "❚❚" : "▶"}
         </button>
       </div>
     </>
