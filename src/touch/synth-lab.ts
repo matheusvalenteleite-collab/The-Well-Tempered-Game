@@ -112,3 +112,15 @@ export function seeded(seed: number): () => number {
  * approved"): on for every note, the game's and the Lab's (a bug fix); `false` brings back today's stop.
  */
 export const STOP_LAB: { smooth: boolean } = { smooth: true };
+
+/**
+ * D1287, TOMITA'S TRILLS (the owner, 2 Dec 2026: "horrible … we keep on finding problems with trills in the game"). Measured: a synthesized
+ * note shorter than its attack plus 20 ms had its release scheduled before its rise (patch-note.ts relAt past the note's end), so the
+ * envelope ran in the wrong order: TOMITA's choir and strings (attacks of 0.12 and 0.1 s) sounded nothing for a mordent's two quick notes
+ * and its trill notes, then a late blip at full level cut by the oscillator's stop (a click); the flute likewise in part; the whistle's
+ * notes each scooped from 45 cents flat and swelling over 30 ms, so a mordent smeared into one pitch, each repeated in the tape echo.
+ * `fit`: a short note's attack at most 40% of it, its release inside it (every synthesized patch's notes, the player's too).
+ * `oneTone`: a band ornament on a sustained synthesized patch played as a synthesist plays it, one held tone whose pitch moves from note to
+ * note (Play.steps, a glide of `glide` s at most): the envelope, the scoop and the echo's onset once. Listening-page switches, off.
+ */
+export const SYNTH_TRILL: { fit: boolean; oneTone: boolean; glide: number } = { fit: false, oneTone: false, glide: 0.012 };
