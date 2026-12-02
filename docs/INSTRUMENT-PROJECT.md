@@ -285,6 +285,43 @@ allows); the player's own line singing the words (play.ts: Play.sung for the pla
 (push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
 default by piece (choir in the big choruses, soloists in arias); then the other movements and cantatas.
 
+## CAPELLA's orchestra: where things stand (Baroque orchestra session, 1 Dec 2026; D1275-D1277)
+
+**What it is now (D1277, `src/touch/sound/capella.ts` CAPELLA_ORCHESTRA; trial, not offered):** ORCHESTRA & ORGAN's own strings
+(VSO2 violins, TinySOL viola mf, the Freesound cello; STRING_BOW; its room, send 0.16) with two changes: Bach's own winds on the
+wind lines (the flute VSO2's, the oboes and oboes d'amore on ZELENKA's brighter Iowa oboe, ZELENKA's bassoon), each at the loudness
+of the string it replaces and lifted 8 dB over 2.5 kHz; and quick notes more detached (music-articulation.ts `short` 0.3, by the
+metre; render with `ARTIC=subject,metre,words,short`). Trumpets (BACH BRASS's Iowa non-vibrato), horn and timpani for the trumpet
+choruses and the Quoniam. A = 415 (CAPELLA's pitch). Slim: BAND_SLIM (as ORCHESTRA & ORGAN), the orchestra 25 MB of Cum Sancto.
+
+**How it got there.** D1275 (a "period" orchestra: least-vibrato pp strings, swells, a dark straight flute and darkened oboes,
+violone 16′, organ on the bass, a wetter church) lost to today's ORCHESTRA & ORGAN by the owner's ear ("the older version actually
+had better polyphony … better articulation, its brighter sound helps polyphony"). The diagnosis by measurement (D1276): the dark
+winds lost 10-20 dB of 2-5 kHz presence on their lines; the pp strings spoke slower with shallower gaps and carried rumble under
+200 Hz; the room was 1.5 times wetter. The lesson: for a sampled orchestra on a phone, "period" clarity comes from articulation
+(detached quick notes, real gaps, quick onsets), bright recordings, a dry room and a light bass, never from soft or dark recordings.
+A one-change-at-a-time page from A (https://claude.ai/artifact/Fkbr6SgsNnkgSZ5QhAiQ6E) was built; the owner said "choose best",
+so each change was kept or dropped by measurement (D1277).
+
+**Measurements (Kyrie I bars 12-16, each line rendered alone; tools in this session's scratchpad, method in D1276/D1277):** against
+ORCHESTRA & ORGAN, 2-5 kHz share -9.8 dB against -9.5, centroid 872 Hz against 811, the upper lines heard clear of the others 45% of
+the time against 40%, deeper gaps and quicker onsets on every upper line, each line within 1 dB of today's loudness. Cum Sancto
+bars 1-20 on a phone: 9 notes cut early with soloists, 69 with the choir (58 of them the choir's extra bass singers, 11 orchestral
+doublings, a trumpet note and a timpani ring; never a principal singer, the continuo or a bass-line note).
+
+**Unused, kept:** the VSCO non-vibrato violone and flute sets (capViolone, capFluteNV; D1275), `Patch.sub` (a line an octave below),
+the wind-art rows baroqueFlute/Bassoon/Trumpet/Horn.
+
+**Next:**
+1. The owner's verdict on the joint CAPELLA page (the singers session assembles it with this orchestra).
+2. The line-up by piece for Bach's other vocal and orchestral works: the cantatas, the Passions, the Magnificat, the orchestral
+   suites, the Brandenburgs. CAPELLA's seats are per piece (presets.ts capellaPreset `pieces`, the singers session's file); the
+   orchestra's patches cover strings, flutes, oboes, oboes d'amore, bassoon, trumpets, horn and timpani. Missing: recorders, oboe da
+   caccia, violino piccolo, viola da gamba, lute, harpsichord continuo for the secular works (the game's own harpsichord can serve),
+   and the Brandenburgs' solo instruments. The rule from D1277 applies: bright, quick-speaking recordings; measure each line against
+   today's sound before the owner listens.
+3. Memory: the singers' vowel sets (78 MB) are what keeps CAPELLA over D1274's ~60 MB.
+
 ## ABBEY ROAD as "the Beatles playing Bach": the analysis and the plan (2 Dec 2026, D1260)
 
 **Today** (D544, `abbeyRoad`): by voice count 1 guitar; 2 guitar, bass; 3 Moog, guitar, bass; 4 Moog, guitar, Hammond (tenor, +3 dB), bass;
@@ -335,6 +372,8 @@ Lewisohn, *The Complete Beatles Recording Sessions*, 1988, and Babiuk, *Beatles 
    a long bass line (Prelude I/1) so Paul's bass is heard alone.
 3. The questions for the owner: which fourth instrument; the Moog in or out; the guitars' two characters.
 Constraints held throughout: no notes added; loudness never by the score; the bass audible on a phone (D645's 6 LU).
+
+**Built, developer view only (D1261, 2 Dec):** the owner's "choose best": rock piano on the tenor, George's guitar on top (no Moog), John's guitar second, Paul's bass held. Reach it: developer view (unlock) > ABBEY ROAD: BEATLES (DEV) > ON; the page reloads; play any piece on ABBEY ROAD. Before it reaches players: D645's bass gap and D1097's inner-voice audit on the new seats; the owner plays it in the game.
 
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 
