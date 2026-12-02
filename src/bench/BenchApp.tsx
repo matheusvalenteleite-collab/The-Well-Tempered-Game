@@ -758,7 +758,7 @@ export function BenchApp() {
   useEffect(prepareSound, [soundNow, f, voice]);
   // D1319: on a recorded piece's sound a new tempo step may change what loads (the recording's steps: the player's instruments alone).
   useEffect(() => {
-    if (RECORDED_BANDS[f.id]?.sound === soundNow) prepareSound();
+    if (RECORDED_BANDS[f.id]?.sound === soundNow || RECORDED_BANDS[f.id]?.also?.includes(soundNow)) prepareSound();
   }, [bpm]);
   // D1318: the recorded band's file for this piece, sound, tempo and voice fetched ahead (recorded-band.ts), as the sound's recordings are.
   function prepareRecorded() {

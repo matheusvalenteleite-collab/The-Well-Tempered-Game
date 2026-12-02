@@ -166,6 +166,8 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   chamberOrgan: ["none", "frame", "swell"],
   soloVoices: ["frame", "brushes"],
   stringConsort: ["frame", "ballad"],
+  ddspStrings: ["none"], // D1376
+  ddspYou: ["none"],
   // D891: BAROQUE BAND's timpani withdrawn: Lully's side drum its HOME.
   baroqueBand: ["military", "castanets", "janissary", "frame"],
   oboeTrio: ["frame", "castanets", "baiao"],

@@ -30,7 +30,11 @@ export interface RecordedPiece {
   voices: readonly number[];
   seconds: Readonly<Record<TempoStep, number>>;
   prepared?: { pans: readonly number[]; room: string };
+  /** D1376: other sounds that play the same band with the player's line live on their own instrument (DDSP STRINGS + YOU). */
+  also?: readonly string[];
 }
+/** D1376: Fugue I/2's DDSP STRINGS files' lengths (public/recorded/wtc1f02/index.json `len`; tools/playback/ddsp/build.py). */
+const SECONDS_WTC1F02: Readonly<Record<TempoStep, number>> = { slow: 145.549, default: 111.17283333333333, fast: 80.55204166666667 };
 /** D1364: POP CHOIR's room, under every piece's singers (made by build.py's first version, D1360). */
 export const POP_ROOM = "recorded/ir/pop-plate.wav";
 /** D1364: SOLO VOICES' row by the number of lines (presets.ts soloVoices `by`; five: the continuo, Tiger's second colour, near the middle). */
@@ -53,6 +57,8 @@ export const RECORDED_BANDS: Readonly<Record<string, RecordedPiece>> = {
   "bwv232-04": { sound: "capellaRec", voices: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], seconds: { slow: 149.536875, default: 112.71429166666667, fast: 83.85208333333334 } },
   // D1360, D1364: POP CHOIR (Saiun, Mimosa, Luther, Tiger): every line sung in advance, the player's too (prepared-line.ts).
   ...Object.fromEntries(Object.entries(POP_CHOIR_INDEX).map(([id, x]) => [id, pop(x.lines, x.seconds)])),
+  // D1376: DDSP STRINGS: every line of Fugue I/2 rendered by MIDI-DDSP (violin, viola, cello), the player's too; DDSP STRINGS + YOU: the same band, the player's line live.
+  wtc1f02: { sound: "ddspStrings", also: ["ddspYou"], voices: [0, 1, 2], seconds: SECONDS_WTC1F02, prepared: { pans: POP_PANS[3], room: POP_ROOM } },
 };
 /** A recording's own length (s) at a bpm (0: unknown, no lead read). */
 export function recordedSeconds(id: string, bpm: number): number {
@@ -90,7 +96,7 @@ export function recordedStep(id: string, bpm: number): TempoStep | null {
  */
 export function recordedUrl(id: string, sound: string, bpm: number, played: readonly number[] | null, phone: boolean, o: { mute?: readonly number[]; backs?: number } = {}): string | null {
   const r = RECORDED_BANDS[id];
-  if (!r || r.sound !== sound || o.mute?.length || o.backs) return null;
+  if (!r || (r.sound !== sound && !r.also?.includes(sound)) || o.mute?.length || o.backs) return null;
   const step = recordedStep(id, bpm);
   if (!step) return null;
   const who = played === null || played.length === 0 ? "all" : played.length === 1 && r.voices.includes(played[0]) ? `v${played[0]}` : null;

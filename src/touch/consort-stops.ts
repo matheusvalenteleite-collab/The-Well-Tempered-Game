@@ -35,7 +35,7 @@ export const consortStopLabel = (s: ConsortStop, lang: string = "en", short = fa
 };
 
 /** The sounds that have these stops. */
-export const CONSORT_PRESETS: ReadonlySet<string> = new Set(["stringConsort"]);
+export const CONSORT_PRESETS: ReadonlySet<string> = new Set(["stringConsort", "ddspStrings", "ddspYou"]);
 export const hasConsortStops = (presetId: string) => CONSORT_PRESETS.has(presetId);
 
 /** CON SORDINO: the mute's lowpass (Hz: the bridge's upper resonances damped) and its level (a muted string about 3 dB softer). */

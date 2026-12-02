@@ -23,7 +23,7 @@ def render(path):
     r = synthesize_midi(sg, eg, path, output_dir=None, display_progressbar=False)
     s = r['stem_audio']; return np.asarray(s[0] if isinstance(s, (list, tuple)) else list(s.values())[0]).reshape(-1)
 d = json.load(open(f'{sd}/{pid}-{step}.json')); t0 = time.time()
-path, n = track(d, voice, f'v{voice}-{step}'); y = render(path); print('line', n, 'notes', round(time.time() - t0), 's', flush=True); sf.write(f'{out}/v{voice}-{step}.line.wav', y, SR)  # (kept: a divisi's failure loses nothing)
+path, n = track(d, voice, f'v{voice}-{step}'); lw = f'{out}/v{voice}-{step}.line.wav'; y = sf.read(lw)[0].astype(np.float32) if os.path.exists(lw) else render(path);  # (a kept line is reused) print('line', n, 'notes', round(time.time() - t0), 's', flush=True); sf.write(f'{out}/v{voice}-{step}.line.wav', y, SR)  # (kept: a divisi's failure loses nothing)
 dv = f'{sd}/{pid}-{step}-div{voice}.json'
 if os.path.exists(dv):
     dd = json.load(open(dv)); notes = dd['voices'][voice]['notes']; sec = clock(dd)

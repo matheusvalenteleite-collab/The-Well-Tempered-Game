@@ -974,6 +974,12 @@ export const PROTOTYPES: Preset[] = [
   // FAST every line is their recording, the player's too (recorded-band.ts, prepared-line.ts); anywhere else (a practice speed, before
   // the recordings arrive) SOLO VOICES' singers stand in. Offered on Fugue I/1 only (capella-sounds.ts).
   { ...PRESETS.find((p) => p.id === "soloVoices")!, id: "popChoir", name: "POP CHOIR", pieces: undefined },
+  // D1376: DDSP STRINGS (D1370, D1375): Fugue I/2's three lines rendered in advance by Magenta's MIDI-DDSP (violin, viola, cello), the
+  // player's too (recorded-band.ts `prepared`); anywhere the files do not play (a practice speed, before they arrive) STRING CONSORT stands in.
+  // DDSP STRINGS + YOU: the band the same recording, the player's line live on STRING CONSORT's own instrument (bowing, gestures), in the
+  // recording's room. Offered on Fugue I/2 only (capella-sounds.ts).
+  { ...PRESETS.find((p) => p.id === "stringConsort")!, id: "ddspStrings", name: "DDSP STRINGS" },
+  { ...PRESETS.find((p) => p.id === "stringConsort")!, id: "ddspYou", name: "DDSP STRINGS + YOU", ir: "recorded/ir/pop-plate.wav" },
 ];
 /** D632: each sound's own per-piece line-ups as written here (Preset.pieces before OCTAVE_SEATS: the seat chooser's starting point). */
 export const OWN_PIECES: Readonly<Record<string, Preset["pieces"]>> = Object.fromEntries([...PRESETS, ...TRIALS].map((p) => [p.id, p.pieces]));

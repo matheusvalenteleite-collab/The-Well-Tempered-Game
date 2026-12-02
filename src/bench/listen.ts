@@ -115,7 +115,7 @@ export const rateBpm = (base: number, rate: number): number => Math.max(20, Math
  * steps SLOW · NORMAL · FAST instead of the slider (the owner, 2 Dec 2026). Add the sound's id here when the pilot lands.
  */
 // D1318: CAPELLA · RECORDED (the recorded Gloria, recorded-band.ts).
-export const RECORDED_SOUNDS: ReadonlySet<string> = new Set<string>(["capellaRec", "popChoir"]);
+export const RECORDED_SOUNDS: ReadonlySet<string> = new Set<string>(["capellaRec", "popChoir", "ddspStrings", "ddspYou"]);
 /**
  * The three steps' rates over `base` (the tempo PLAY would play: the piece's step chosen), so that rateBpm(base, rate) is the step's own
  * tempo whichever step was chosen (D1318: a recording exists at exactly those three); the piece's own SLOW and FAST where it has them,
