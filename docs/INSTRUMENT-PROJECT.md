@@ -282,6 +282,8 @@ only (`src/bench/capella-trial.ts`; SoundFold's `extra`): ON, MORE BACH › MASS
 CAPELLA (TRIAL) and CAPELLA CHOIR (TRIAL) in ⚙ SOUND. CAPELLA ships to players only after a whole big chorus has run on the owner's
 iPhone without a crash or reload. **This session paused here (2 Dec, its context long).**
 
+**Night of 2-3 Dec (CAPELLA 2 session, D1305-D1308):** the owner on page 3 and the trial: "i like it! cool! but make the voices a little bit more front in the mix … just a touch" → D1305 (singers +1.2 dB, a presence lift on the vowel, drier send; live in 3.70's trial). The whole Mass: the orchestra session's line-up by movement (capella-seats.ts, D1278) with the trial switch on all 27 pieces and CAPELLA CHOIR's fallback by vowel (D1306; worst Et in terra pax 60.5 / 61.3 MB); the arias' soloists lifted to the choruses' margin, the continuo with them for D645 (D1307); the player's own line sings the words and the push bends its vowel (D1308, vox-bend.ts; render.cjs PLAYER=, BEND=1). Page 4: https://claude.ai/artifact/TLZBUhmgq55xYXwviBa2pM (voices forward before/after; Gloria, Et resurrexit, Credo on both sounds, Qui sedes, Domine Deus, Quoniam; the player's sung alto plain and bent). Not yet: the printed marks (mass-print.py readings) for movements other than 01 and 12; a default soloists/choir by movement for players.
+
 **Next, in order:** the owner's verdict on page 3 and on the iPhone trial; the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
 (push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
 default by piece (choir in the big choruses, soloists in arias); then the other movements and cantatas.
