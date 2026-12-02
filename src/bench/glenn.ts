@@ -90,6 +90,8 @@ export function exprFamily(presetId: string): ExprFamily {
   // D588: VAUDEVILLE on top its xylophone (struck: one player's over-legato); D589 FLUTE & HARP its flute and D590 ORCHESTRA
   // & ORGAN its strings on top (tongued and bowed: Patch.bow), as the consort.
   if (presetId === "vaudeville") return "plucked";
+  // D1263: ACCORDION, a keyboard of held reeds: as the organ (a slide strikes the next note, no bend).
+  if (presetId === "accordion") return "organ";
   if (presetId === "fluteHarp" || presetId === "orchestraOrgan") return "bowed";
   if (presetId === "vocalSynth" || presetId === "soloVoices" || presetId === "traverso") return "sung";
   return "synth";

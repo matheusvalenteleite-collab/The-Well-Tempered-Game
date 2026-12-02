@@ -11,7 +11,7 @@ import { presetById } from "../touch/sound.ts";
 export const SOUND_GROUPS: readonly [group: string, ids: readonly string[]][] = [
   // D365: and LUTE among the instruments, STRING CONSORT an ensemble of its own.
   // D501: and CLAVICHORD. D510: LUTE and CLAVICHORD withdrawn (sound.ts RETIRED). D890: PET SOUNDS, TRACKER, MEGA FM withdrawn.
-  ["INSTRUMENTS", ["harpsichordSampled", "pianoSampled", "chamberOrgan"]],
+  ["INSTRUMENTS", ["harpsichordSampled", "pianoSampled", "chamberOrgan", "accordion"]],
   // D430: BAROQUE BAND an ensemble; D433: BLEEPS AND BLOOPS retired.
   // D502: BACH BRASS an ensemble (a brass choir); D504: ZELENKA TRIO; D503: JAZZ QUARTET.
   // D1310: CAPELLA and CAPELLA CHOIR (offered on the Mass in B minor only: capella-sounds.ts).

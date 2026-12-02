@@ -83,6 +83,8 @@ export const POP_SOUNDS: readonly [id: string, name: string][] = [
   // D586-D590: the setups' new sounds (BERLIN SCHOOL's synthesizers; VAUDEVILLE's pit band; FLUTE & HARP; ORCHESTRA & ORGAN, staged).
   ["berlinSchool", "BERLIN SCHOOL"],
   ["vaudeville", "VAUDEVILLE"],
+  // D1263: ACCORDION, a concert accordion (VAUDEVILLE's successor).
+  ["accordion", "ACCORDION"],
   ["fluteHarp", "FLUTE & HARP"],
   ["orchestraOrgan", "ORCHESTRA & ORGAN"],
 ];

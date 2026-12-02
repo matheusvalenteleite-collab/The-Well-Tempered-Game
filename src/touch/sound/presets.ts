@@ -825,6 +825,27 @@ export const PRESETS: Preset[] = [
     // D703: and its fugues re-matched to the base after the balance was rebuilt (renders, both paths).
     levels: { wtc1f19: { gain: 1.3, phoneGain: 0.98 } },
   },
+  // D1263, ACCORDION: a concert accordion played as a classical accordionist plays Bach (the owner, 1 Dec: VAUDEVILLE "a pointless
+  // instrument; its one interest is the accordion's first appearance", reworked into a solo accordion). One instrument for every voice,
+  // as the harpsichord's and the piano's: the right hand's clarinet register (one 8' reed) on the upper voices, the left hand's reeds
+  // (the bass an octave down) on the lowest. The registers: accClar (the default), accMaster, accMusette; see INSTRUMENT-PROJECT.md.
+  {
+    id: "accordion",
+    name: "ACCORDION",
+    gain: 0.63, // D1263: -4 dB: -28.2 LUFS on the phone model beside ABBEY ROAD -31.4, VAUDEVILLE -33.6 (I/2, 24 s); so -32
+    phoneGain: 0.63,
+    slots: ["accClar", "accClar", "accClar", "accClar", "accBass"],
+    room: 0,
+    fx: "chamber",
+    by: {
+      1: [["accClar", 0]],
+      2: [["accClar", -0.06], ["accBass", 0.06]],
+      3: [["accClar", -0.1], ["accClar", 0.02], ["accBass", 0.08]],
+      4: [["accClar", -0.12], ["accClar", -0.02], ["accClar", 0.08], ["accBass", 0.04]],
+      5: [["accClar", -0.14], ["accClar", -0.06], ["accClar", 0.02], ["accClar", 0.1], ["accBass", 0.05]],
+    },
+    slim: BAND_SLIM,
+  },
   // D589, FLUTE & HARP (SEA_SEND): the alto flute on top, the harp on the middle voice, the cello on the bass; four and five
   // voices the viola above the harp (a second harp's line in five). Seated as Debussy's trio, the harp in the middle.
   {

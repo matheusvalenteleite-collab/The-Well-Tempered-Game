@@ -48,6 +48,7 @@ export const INSTRUMENT_TUNING: Readonly<Record<string, TuningAt>> = {
   // D524: PET SOUNDS: a 1966 Hollywood session, equal at A = 440.
   // D588, D589: VAUDEVILLE (a 1930s pit band) and FLUTE & HARP (Debussy's trio's instruments): modern, equal at A = 440.
   vaudeville: { id: "equal", a: 440 },
+  accordion: { id: "equal", a: 440 }, // D1263: a concert accordion's own tuning (equal, 440-442); other tunings (Dellarole's 415, Kujala's Lehman) a question for the owner
   fluteHarp: { id: "equal", a: 440 },
   // D590: ORCHESTRA & ORGAN: the strings, the winds and the church's organ at A = 440, equal (a modern orchestra with its organ).
   orchestraOrgan: { id: "equal", a: 440 },
