@@ -3,16 +3,14 @@
  * historically informed players and singers play: at A = 415 (instrument-tuning.ts), in one church, the singers in front, close and
  * drier, the orchestra behind and wider. The singers (Patch.vox) sing the words: each syllable's vowel from its own recordings
  * (VocalSet's four singers on five vowels), its consonants before the beat and at its end, a breath before each phrase, a straight
- * tone with a light vibrato only on long notes; CAPELLA CHOIR has three singers to a part (Patch.vox.section). The orchestra: strings
- * bowed (STRING_BOW: a joined note a new stroke unless slurred), oboes and flutes tongued as Baroque players (wind-art.ts), natural
- * trumpets tongued without vibrato, timpani struck and let ring; the continuo a cello with a small organ's 8′ stopped flute in unison
- * (no chords: never a note added). Levels: first settings, to be measured.
+ * tone with a light vibrato only on long notes; CAPELLA CHOIR has three singers to a part (Patch.vox.section). The orchestra: D1277
+ * below (ORCHESTRA & ORGAN's strings with Bach's own winds, bright, and detached quick notes).
  */
-import { BRASS_TONGUE, CONSORT_CELLO_PHONE_LIFT, LOW_PHONE_LIFT, ORGAN_SEND, P, STRING_BOW, TRIO_BASSOON_PHONE_LIFT, TRIO_SWELL, TRIO_TONGUE } from "./patch-tuning.ts";
+import { BRASS_TONGUE, CELLO_PHONE_LIFT, P, STRING_BOW, TRIO_BASSOON_PHONE_LIFT, TRIO_COMPASS, TRIO_OBOE1, TRIO_SWELL, TRIO_TONGUE, WIND_TONGUE } from "./patch-tuning.ts";
 import type { Patch } from "./patch-types.ts";
 
 /** The orchestra's share of the church (more than the singers': further back). */
-export const CAP_ORCH_SEND = 0.24;
+export const CAP_ORCH_SEND = 0.16;
 /** The singers' share (closer, drier). */
 export const CAP_VOICE_SEND = 0.13;
 /** A singer's vibrato: light, only past half a second (Baroque singing: an ornament of long notes, not the tone). */
@@ -20,13 +18,11 @@ const CAP_VIB = { depth: 13, rate: 5.3, delay: 0.55 };
 const SING_REC = { a: 0.025, d: 0, s: 1, r: 0.12 };
 /** The breath before a phrase at -30 dB against the vowel; the consonants at their own levels (vox-cons.ts), trimmed by `cons` dB. */
 const VOX = { breath: -30, cons: 0 };
-/** CAPELLA CHOIR: two more singers to a part. */
-/** The choir's part against a soloist's (its three singers sum about 2 dB louder). */
-const CHOIR_TRIM = 0.84;
+/** D1273: copies of one singer for a part (Patch.vox.section); unused since CAPELLA CHOIR sings on real sections, kept for comparison. */
 export const CAP_SECTION = { n: 2, cents: 7, lateMs: 16, db: -3.5, pan: 0.035 };
 
 /** A singer (sample: capS, capA, capT, capB), the synthesized glottis standing in until the recordings load. */
-const singer = (sample: "capS" | "capA" | "capT" | "capB", type: "soprano" | "alto" | "tenor" | "bass", level: number, section = false): Patch =>
+const singer = (sample: "capS" | "capA" | "capT" | "capB" | "capSC" | "capAC" | "capTC" | "capBC", type: "soprano" | "alto" | "tenor" | "bass", level: number, section = false): Patch =>
   P({
     osc: [{ wave: type === "bass" ? "glottalLow" : type === "soprano" ? "glottal" : "glottalWarm" }],
     sing: { vowel: "a", type, size: 1, cons: "l", scoop: 20, over: 4, fall: 30, breath: 0.08, ring: 2 },
@@ -42,48 +38,42 @@ const singer = (sample: "capS" | "capA" | "capT" | "capB", type: "soprano" | "al
     vox: section ? { ...VOX, section: CAP_SECTION } : VOX,
   });
 
-/** The continuo's organ: a positive's 8′ stopped flute on the bass's notes (as PATCHES.orgFlute). */
-const CONTINUO_ORGAN: Patch = P({ osc: [{ wave: "stopGedackt", gain: 0.73 }, { wave: "sine", octave: 1, detune: 0.9, gain: 0.22 }], chiff: { level: 0.2, time: 0.028, at: 3 }, breath: 0.006, amp: { a: 0.02, d: 0.05, s: 1, r: 0.06 }, send: ORGAN_SEND * 0.6, level: 0.233, pipe: { case: 0.12, cents: 0.6 } });
 
 /**
- * D1275 (trial), CAPELLA's ORCHESTRA (the orchestra session's; the singers above are the singers session's). A Baroque band as
- * period players play it, its colours chosen by measurement where a recording decides:
- * - STRINGS: violins and viola on TinySOL's pp recordings (the lightest bow the game has, and the least vibrato: ±5 cents measured
- *   against ±10 for the VSO2 violin the trial began with; sampled.ts capViolin, capViola), bowed as STRING_BOW (a joined note a
- *   fresh stroke unless slurred, short notes as the reading leaves them), a long note gently swelled and eased (STR_SWELL: a messa
- *   di voce from its written length alone, never the score's loudness); the continuo cello the BAROQUE BAND's.
- * - THE VIOLONE 16′: VSCO's non-vibrato solo contrabass (±1.4 cents) under the continuo line, an octave below (Patch.sub).
- * - WINDS: ZELENKA TRIO's oboes and bassoon (Iowa, straight; their soft and short layers), tongued as that period band's
- *   (TRIO_TONGUE) and in the baroque family's pairs (wind-art.ts), its long notes swelled as the trio's (TRIO_SWELL); the oboe
- *   d'amore the second oboe's recordings, darker; the flute VSCO's non-vibrato flute (±0.5 cents; the trial's VSO2 flute ±6.5)
- *   with the traverso's flattement on long notes only (wind-art.ts baroqueFlute).
- * - TRUMPETS: BACH BRASS's Iowa trumpets recorded without vibrato, bright and tongued; HORN (the Quoniam's corno da caccia):
- *   BACH BRASS's horn, straight. TIMPANI: VSCO's loud layer (hard sticks), its ring cut short.
- * - CONTINUO: the cello with a chamber organ's soft 8′ stopped flute in unison (no chords: never a note added) and the violone.
- * Levels (Kyrie I bars 5-29, each line alone, the computer's mix, ebur128): violin I -23.5, viola -24.4, oboe -23, bassoon -24,
- * flute -25, continuo -22 LUFS (the traverso a little under the oboes; the bass a little over), then every one 2.2 dB down: the
- * whole orchestra -17.5 LUFS there, as ORCHESTRA & ORGAN's (so the A/B is heard at one loudness); on a phone the continuo's and the
- * bassoon's upper partials lifted (phoneLift, as the consort's and the trio's). Against the singers: the singers session's balance.
+ * D1277 (trial), CAPELLA's ORCHESTRA, rebuilt from ORCHESTRA & ORGAN (the owner preferred it to D1275's: "better polyphony …
+ * better articulation, its brighter sound helps polyphony"; then "choose best"). Today's strings as they are (the VSO2 violins,
+ * TinySOL's viola at mf, the cello, STRING_BOW, ORCH_SEND's room), with the two single changes that measured better on Kyrie I
+ * bars 12-16 (each line rendered alone; D1276's page):
+ * - BACH'S OWN INSTRUMENTS ON THE WIND LINES, BRIGHT: the flute (VSO2), ZELENKA TRIO's oboes (the oboes d'amore too, not darkened)
+ *   and bassoon, each at the loudness of the string it replaces (measured line by line), their upper range lifted 8 dB over 2.5 kHz
+ *   (WIND_BRIGHT): the upper lines heard clear of the others 45% of the time against 40%, the bassoon a line of its own;
+ * - QUICK NOTES MORE DETACHED: the band's articulation `short` (music-articulation.ts, D1277), the piece's entry: gaps between notes
+ *   1-3 dB deeper on the strings, onsets quicker, the lines clear 43% against 40%.
+ * Left out by measurement: the soft (pp) violins (darker, slower to speak, rumble under 200 Hz), swelled long notes, a wetter church,
+ * the violone 16' (the upper lines' clarity down to 38%, more low end) and the organ under the bass (darker, +1.7 dB under 200 Hz).
+ * No staged doublings (stage.ts is ORCHESTRA & ORGAN's): Bach's winds play their own lines. Trumpets (BACH BRASS's Iowa, no vibrato),
+ * horn and timpani as D1275 for the trumpet choruses and the Quoniam. A = 415 measured neutral (CAPELLA's pitch, D1272).
  */
-const STR_SWELL = { db: 1.2, min: 0.9, tone: 1 } as const;
-/** The orchestra's string bow: STRING_BOW, a little quicker to speak (a light Baroque bow's start). */
-const CAP_BOW = { ...STRING_BOW, a: 0.022 } as const;
-const VIOLONE: Patch = P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 2.4, q: 0.8, env: 1.4, envDecay: 0.15 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.035, d: 0.2, s: 0.9, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.388, sample: "capViolone", bow: CAP_BOW, one: {}, swell: STR_SWELL, phoneLift: LOW_PHONE_LIFT });
+const WIND_BRIGHT = { hz: 2500, db: 8 } as const;
+const STRING = { filter: { freq: 4.5, q: 0.7, env: 1.4, envDecay: 0.2 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, send: CAP_ORCH_SEND, bow: STRING_BOW, one: {} } as const;
+const OBOE: Patch = { ...TRIO_OBOE1, send: CAP_ORCH_SEND, level: TRIO_OBOE1.level * 0.52, shelf: WIND_BRIGHT };
+/** The second oboe on the first's recordings (Iowa's, the brighter: the trio's second oboe set measured 7 dB darker in 2-5 kHz). */
+const OBOE2: Patch = OBOE;
 export const CAPELLA_ORCHESTRA = {
-  capViolin: P({ osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], filter: { freq: 4.5, q: 0.7, env: 1.4, envDecay: 0.2 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.03, d: 0.2, s: 0.88, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.598, sample: "capViolin", bow: CAP_BOW, one: {}, swell: STR_SWELL }),
-  capViola: P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3.2, q: 0.8, env: 1.6, envDecay: 0.15 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.03, d: 0.2, s: 0.88, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.637, sample: "capViola", bow: CAP_BOW, one: {}, swell: STR_SWELL }),
-  capOboe: P({ osc: [{ wave: "reed" }, { wave: "sine", gain: 0.4 }], filter: { freq: 4.6, q: 1.4, env: 1.2, envDecay: 0.1 }, amp: { a: 0.03, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.03, d: 0.1, s: 0.95, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.419, sample: "trioOboe1", bow: TRIO_TONGUE, one: {}, swell: TRIO_SWELL, wind: "baroqueOboe" }),
-  capOboe2: P({ osc: [{ wave: "reed" }, { wave: "sine", gain: 0.5 }], filter: { freq: 3.6, q: 1.2, env: 1, envDecay: 0.1 }, amp: { a: 0.035, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.035, d: 0.1, s: 0.95, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.349, sample: "trioOboe2", bow: TRIO_TONGUE, one: {}, swell: TRIO_SWELL, wind: "baroqueOboe" }),
-  /** The oboes d'amore (a minor third under the oboe, the pear-shaped bell veiling the tone): the two oboes' recordings, darker. */
-  capOboeDamore: P({ osc: [{ wave: "reed" }, { wave: "sine", gain: 0.5 }], filter: { freq: 3.2, q: 1.1, env: 0.9, envDecay: 0.1 }, amp: { a: 0.035, d: 0.1, s: 0.9, r: 0.11 }, rec: { a: 0.035, d: 0.1, s: 0.95, r: 0.11 }, send: CAP_ORCH_SEND, level: 0.373, sample: "trioOboe1", bow: TRIO_TONGUE, one: {}, swell: TRIO_SWELL, wind: "baroqueOboe", shelf: { hz: 2500, db: -3 } }),
-  capOboeDamore2: P({ osc: [{ wave: "reed" }, { wave: "sine", gain: 0.6 }], filter: { freq: 2.8, q: 1, env: 0.9, envDecay: 0.1 }, amp: { a: 0.035, d: 0.1, s: 0.9, r: 0.11 }, rec: { a: 0.035, d: 0.1, s: 0.95, r: 0.11 }, send: CAP_ORCH_SEND, level: 0.365, sample: "trioOboe2", bow: TRIO_TONGUE, one: {}, swell: TRIO_SWELL, wind: "baroqueOboe", shelf: { hz: 2500, db: -3 } }),
-  capFlute: P({ osc: [{ wave: "sine" }, { wave: "triangle", octave: 1, gain: 0.15 }], amp: { a: 0.03, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.03, d: 0.1, s: 0.92, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.442, sample: "capFlute", bow: TRIO_TONGUE, one: {}, swell: TRIO_SWELL, wind: "baroqueFlute" }),
-  capBassoon: P({ osc: [{ wave: "reed" }, { wave: "sine", gain: 0.6 }], filter: { freq: 2.4, q: 1, env: 1.3, envDecay: 0.1 }, amp: { a: 0.03, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.03, d: 0.1, s: 0.95, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.582, sample: "trioBassoon", bow: TRIO_TONGUE, one: {}, swell: TRIO_SWELL, wind: "baroqueBassoon", phoneLift: TRIO_BASSOON_PHONE_LIFT }),
+  capViolin: P({ ...STRING, osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], level: 0.6, sample: "consortViolin" }),
+  capViolin2: P({ ...STRING, osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }], level: 0.6, sample: "consortViolin" }),
+  capViola: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3.2, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.6, sample: "consortViola" }),
+  capContinuo: P({ ...STRING, osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.6, envDecay: 0.15 }, level: 0.45, sample: "consortCello", phoneLift: CELLO_PHONE_LIFT }),
+  capOboe: OBOE,
+  capOboe2: OBOE2,
+  capOboeDamore: OBOE,
+  capOboeDamore2: OBOE2,
+  capFlute: P({ osc: [{ wave: "sine" }, { wave: "triangle", octave: 1, gain: 0.15 }], amp: { a: 0.03, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.03, d: 0.1, s: 0.92, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.43 * 0.79, sample: "trialFlute", bow: WIND_TONGUE, one: {}, wind: "classicalFlute", shelf: WIND_BRIGHT }),
+  capBassoon: P({ osc: [{ wave: "reed" }, { wave: "sine", gain: 0.6 }], filter: { freq: 2.4, q: 1, env: 1.3, envDecay: 0.1 }, amp: { a: 0.03, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.03, d: 0.1, s: 0.95, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.62, sample: "trioBassoon", bow: TRIO_TONGUE, one: {}, phoneLift: TRIO_BASSOON_PHONE_LIFT, compass: TRIO_COMPASS.bassoon, swell: TRIO_SWELL, shelf: WIND_BRIGHT }),
   capTrumpet: P({ osc: [{ wave: "triangle", gain: 0.8 }, { wave: "saw", gain: 0.35 }, { wave: "sine", gain: 0.4 }], filter: { freq: 3.2, q: 1, env: 2.4, envDecay: 0.2 }, amp: { a: 0.02, d: 0.1, s: 0.9, r: 0.12 }, rec: { a: 0.015, d: 0.1, s: 0.92, r: 0.12 }, send: CAP_ORCH_SEND, level: 0.854, sample: "brassTrumpetMf", bow: BRASS_TONGUE, one: {}, wind: "baroqueTrumpet", shelf: { hz: 2800, db: 1.5 } }),
   capHorn: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.25 }, { wave: "sine", gain: 0.4 }], filter: { freq: 2.2, q: 0.8, env: 2, envDecay: 0.3 }, amp: { a: 0.02, d: 0.1, s: 0.9, r: 0.12 }, rec: { a: 0.018, d: 0.1, s: 0.92, r: 0.12 }, send: CAP_ORCH_SEND, level: 1.009, sample: "brassHorn", bow: BRASS_TONGUE, one: {}, wind: "baroqueHorn" }),
   /** Hard sticks on small calf heads: VSCO's loud layer, the ring let go sooner (the note's length, then a short release). */
   capTimpani: P({ osc: [{ wave: "triangle" }, { wave: "saw", octave: 1, gain: 0.3 }], filter: { freq: 14, q: 0.7, env: 3, envDecay: 0.06 }, amp: { a: 0.002, d: 0.5, s: 0, r: 0.18 }, rec: { a: 0.001, d: 0, s: 1, r: 0.18 }, send: CAP_ORCH_SEND, level: 0.699, sample: "capTimp", one: {} }),
-  capContinuo: P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.6, envDecay: 0.15 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.035, d: 0.2, s: 0.9, r: 0.1 }, send: CAP_ORCH_SEND, level: 0.466, sample: "consortCello", bow: CAP_BOW, one: {}, swell: STR_SWELL, phoneLift: CONSORT_CELLO_PHONE_LIFT, double: { patch: CONTINUO_ORGAN, level: 0.7, pan: 0.05 }, sub: { patch: VIOLONE, level: 1, pan: 0.1, late: 0.004 } }),
 } satisfies Record<string, Patch>;
 
 export const CAPELLA_PATCHES = {
@@ -94,9 +84,11 @@ export const CAPELLA_PATCHES = {
   capAlt: singer("capA", "alto", 0.76),
   capTen: singer("capT", "tenor", 0.86),
   capBas: singer("capB", "bass", 0.85),
-  capSopChoir: singer("capS", "soprano", 0.74 * CHOIR_TRIM, true),
-  capAltChoir: singer("capA", "alto", 0.76 * CHOIR_TRIM, true),
-  capTenChoir: singer("capT", "tenor", 0.86 * CHOIR_TRIM, true),
-  capBasChoir: singer("capB", "bass", 0.85 * CHOIR_TRIM, true),
+  // D1273: CAPELLA CHOIR on real sections (four singers of a part in each recording, the Choral Singing Dataset), one note a part:
+  // the copies of one singer (Patch.vox.section) no longer used; the sections levelled to the soloists' sets, so the same levels.
+  capSopChoir: singer("capSC", "soprano", 0.74),
+  capAltChoir: singer("capAC", "alto", 0.76),
+  capTenChoir: singer("capTC", "tenor", 0.86),
+  capBasChoir: singer("capBC", "bass", 0.85),
   ...CAPELLA_ORCHESTRA,
 } satisfies Record<string, Patch>;

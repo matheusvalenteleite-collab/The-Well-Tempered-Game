@@ -99,6 +99,27 @@ voxSop_a/ voxSop_e/ voxSop_i/ voxSop_o/ voxSop_u/ voxAlt_a/ voxAlt_e/ voxAlt_i/ 
          or 9 where the singer does not reach), takes whose spectrum is far from the vowel's mean left out; every note of a singer
          at one K-weighted loudness (that of the singer's soloXxx set); MP3 96 kbit/s mono. Script:
          tools/playback/vocalset/build_vowels.py.
+voxCons_S/ voxCons_A/ voxCons_T/ voxCons_B/  (the sung consonants of the four CAPELLA singers: soprano, alto, tenor, bass; short cuts,
+         k.mp3, s-end.mp3 and so on, with their .m4a and .webm): VocalSet (Wilkins, Seetharaman, Wahl, Pardo, ISMIR 2018;
+         zenodo.org/records/1442513), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). voxCons_S/ from f7 (soprano),
+         voxCons_A/ from f8 (alto), voxCons_T/ from m3 (tenor), voxCons_B/ from m8 (bass): their "excerpts" (straight takes,
+         the vibrato takes as backup): "Dona nobis pacem", "Caro mio ben" (first sentence), "Row, row, row your boat". Changed:
+         each consonant (stops, fricatives, nasals, liquids, the clusters kr, str, dr) cut out of the sung line at the
+         position CTC letter alignment and acoustic cues gave, 5 ms fades, mono, MP3 96 kbit/s; no other processing (the
+         level as sung; its relation to the singer's vowel is in tools/playback/vocalset/cons-table.json). Script:
+         tools/playback/vocalset/build_cons.py.
+voxChoirS_a/ voxChoirS_e/ voxChoirS_i/ voxChoirS_o/ voxChoirS_u/ voxChoirA_a/ voxChoirA_e/ voxChoirA_i/ voxChoirA_o/ voxChoirA_u/ voxChoirT_a/ voxChoirT_e/ voxChoirT_i/ voxChoirT_o/ voxChoirT_u/ voxChoirB_a/ voxChoirB_e/ voxChoirB_i/ voxChoirB_o/ voxChoirB_u/
+         (CAPELLA CHOIR's sections: the five vowels a e i o u of the soprano, alto, tenor and bass sections; 20 folders, one note every
+         2 semitones of the part's range and its top note, as voxSop_ ... voxBas_; each sample the four singers of the section singing
+         the note together): the Choral Singing Dataset (H. Cuesta, E. Gomez, A. Martorell, F. Loaiciga, "Analysis of Intonation in
+         Unison Choir Singing", ICMPC15/ESCOM10, Graz 2018; zenodo.org/records/2649950), CC BY-NC 4.0
+         (https://creativecommons.org/licenses/by-nc/4.0/; the game is non-commercial, D1253): 16 singers of the Anton Bruckner Choir
+         (Barcelona), four to a section, each on its own close microphone, in Bruckner's "Locus iste", "El Rossinyol" and Guerrero's
+         "Nino Dios d'amor herido". Changed: the notes held by three or four singers of a section cut to their vowel (labelled by
+         acoustic analysis, see the README), the singers' tracks level-matched and summed (their own tuning and timing kept),
+         the section's pitch held steady as a whole and retuned to the note (rubberband, formants preserved, at most 4 semitones),
+         up to ten takes crossfaded into 3.25 s (1.0-3.0 s a loop), a 4-cent slow pitch wander, every note at the K-weighted loudness
+         of the soloist set of its part and vowel, MP3 96 kbit/s mono. Scripts: tools/playback/choir/ (label_choir.py, build_choir.py).
 
 Harpsichord and pipe organ for the bench's and the touch game's ensembles (D190; loaded from the website by the single-file pages):
 harpsichord/ harpsichordRel/  Versilian Community Sample Library (VCSL), Versilian Studios LLC: "Harpsichord, Unk" (Harpsi4),
@@ -262,6 +283,11 @@ D575-D581 (WTC 2.50+, the bands remade after the owner's verdicts): no new files
          layer), cleanGuitar/ (the twelve-string), brassHorn/, rickBass/ and its kit as above; its strings (violaSus/) and harpsichord
          no longer; the accordion, the bass harmonica and the sleigh bells synthesized. JAZZ QUARTET's I/6 (D578) plays sax/ (above) in
          the piano's place. KRAUTROCK's lead synthesizer (D575) is synthesized.
+
+cvGuitar/, cvGuitarLow/ (D1285): Carlos Vaquero's classical guitar single notes (Freesound packs 9533-9538, sounds 153935-154030:
+         https://freesound.org/people/Carlos_Vaquero/packs/9538/ and its five siblings), CC BY-NC 4.0 (credit; no commercial use:
+         accepted by the owner, 2 Dec 2026), from the site's HQ previews; B1 and D2 the quartertone guitar's (guitar/ above, CC BY 3.0).
+         Cut and evened by tools/playback/vaquero/build_vaquero.py.
 
 Wire copies (D542): every <note>.mp3 here also as <note>.webm (Opus) and <note>.m4a (AAC-LC), transcoded from that MP3
 (tools/playback/codec/transcode.mjs: Opus 64/32/24 kbit/s stereo/mono/low and drums, AAC 80/48/40). Same recordings, same

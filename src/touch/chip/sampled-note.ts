@@ -25,6 +25,7 @@ import { LIP_VIB } from "../shake-voice.ts";
 import { BOW_ATTACK, bowChangeShape, layerMix } from "../bow.ts";
 import type { Chip } from "../chip.ts";
 import { voxCoda, voxOnset } from "./vox-cons.ts";
+import { voxVibrato } from "./vox-vibrato.ts";
 
 /**
  * D190: a note on a recorded instrument: the nearest recording, retuned by its playback rate to the
@@ -414,7 +415,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   }
   // D1270 (trial): the sung syllable's consonants and the breath (vox-cons.ts), into the note's dynamics.
   if (pt.vox && p.sung) {
-    const vc = { self, bag, out: dyn, t, end, peak: top, f0: baseHz, buffer: rec.buffer, rate: srcs[0].src.playbackRate.value, steady: rec.onset + 0.45, consDb: pt.vox.cons - (p.voxTwin ? 4 : 0), breath: p.voxTwin ? -99 : pt.vox.breath };
+    const vc = { self, bag, out: dyn, t, end, peak: top, f0: baseHz, buffer: rec.buffer, rate: srcs[0].src.playbackRate.value, steady: rec.onset + 0.45, consFolder: inst.cons, seed: midi * 7 + Math.round(at * 13), consDb: pt.vox.cons - (p.voxTwin ? 4 : 0), breath: p.voxTwin ? -99 : pt.vox.breath };
     voxOnset(vc, p.sung);
     voxCoda(vc, p.sung, voxClose);
   }
@@ -516,7 +517,9 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // D297: the patch's own vibrato on a held recording (its rate, depth and delay: each voice's its own, R4).
   // D1273: a singer's run (Play.steps on a vox patch): the vibrato only once the run has reached its last note.
   const vibFrom = pt.vox && p.steps?.length ? Math.max(t, p.steps[p.steps.length - 1].at) : t;
-  if (!xvib && pt.vib && pt.vib.depth > 0 && !plucked && det.length && end - vibFrom > pt.vib.delay + 0.1) {
+  // D1273: a singer's vibrato from a real singer's measured curve (vox-vibrato.ts), on a note long enough for it; else the sine.
+  const vxVib = !xvib && pt.vox && pt.vib && !plucked && det.length && end - vibFrom > pt.vib.delay + 0.1 ? voxVibrato(ctx, bag, inst.cons?.slice(-1), midi * 31 + Math.round(at * 7), det, dyn.gain, vibFrom + pt.vib.delay, end, lfos) : false;
+  if (!vxVib && !xvib && pt.vib && pt.vib.depth > 0 && !plucked && det.length && end - vibFrom > pt.vib.delay + 0.1) {
     const lfo = bag.src(ctx.createOscillator());
     lfos.push(lfo);
     lfo.frequency.value = pt.vib.rate;
