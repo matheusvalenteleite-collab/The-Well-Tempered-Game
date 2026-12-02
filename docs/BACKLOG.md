@@ -33,6 +33,18 @@ section names only in the LISTEN panel, fading. Phase 0 (the engine: D1291-D1293
 the owner's ear (D1294: https://claude.ai/artifact/Xtf8KcPHXEEmgnck6tUfa6, recommended B). Next: phase 1, the MVP in the developer
 view only; players get LISTEN only after the owner has tried it.
 
+## To consider: BEATLES's fourth voice (owner, 2 December 2026; options first, nothing built)
+
+The owner: "BEATLES sounds nice, but I'm not sure if PIANO was the best choice for the fourth voice. I think I'd have preferred a
+different choice, since so many bands already have the piano. What are our options? For example, a third electric guitar of
+distinct character to make BEATLES into a fully electric guitar-bass ensemble? Or maybe we could add two rock vocals to go along
+with the two guitars and bass? [thus, in a four voice setting, we'd have 2 guitars 1 bass 1 voice; in a five voice settings, 2
+voices; in a 3 voice setting, bass and two guitars] … Notice that Beatles did a lot of doubletracking for their vocals, so they
+sound like electric instruments in some sense."
+For the instrument queue (session "Instruments"): an options note and a listening page before any build, e.g. (a) a third guitar
+of distinct character (a 12-string Rickenbacker jangle, a fuzz or Leslie lead, a slide), (b) double-tracked rock vocals singing
+the lines on vowels ("ooh/aah", never added notes or words Bach didn't set), by voice count as the owner sketched, (c) a mix.
+
 ## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass, the vocal works and the orchestral music (owner, 1 December 2026; plan approved, D1251)
 
 The owner: "we still should attempt to have a canonic baroque instrument able to play through all of these pieces in a style close to
