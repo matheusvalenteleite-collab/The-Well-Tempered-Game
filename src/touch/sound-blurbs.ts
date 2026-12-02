@@ -160,6 +160,11 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "O Gloria com a orquestra e o coro de Bach gravados",
     es: "El Gloria con la orquesta y el coro de Bach grabados",
   },
+  popChoir: {
+    en: "AI pop singers: Saiun, Mimosa, Luther, Tiger Royal",
+    pt: "Cantores pop de IA: Saiun, Mimosa, Luther, Tiger Royal",
+    es: "Cantantes pop de IA: Saiun, Mimosa, Luther, Tiger Royal",
+  },
   soloVoices: {
     en: "Recorded singers, soprano to bass, one to a part",
     pt: "Cantores gravados, do soprano ao baixo, um por voz",
@@ -186,6 +191,8 @@ export const AUDITION_SOUNDS: readonly string[] = [
   "capella", "capellaChoir",
   // D1318: CAPELLA · RECORDED's, the recorded Gloria's choir entering (bar 29).
   "capellaRec",
+  // D1347: POP CHOIR's, Fugue I/1's four singers (its recording: the subject's fourth entry, bar 4).
+  "popChoir",
 ];
 
 /** A sound's audition clip, relative to the page (fetched only when the player taps it: never preloaded, never in sample memory); null for a sound without one. */

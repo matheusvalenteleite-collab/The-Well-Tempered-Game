@@ -186,6 +186,7 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   capellaChoir: ["none"],
   capella440: ["none"],
   capellaRec: ["none"],
+  popChoir: ["none"],
 };
 /**
  * D532: a fugue's own period picks (after its sound's family on the DRUMS menu): the French overture (I/5) the side drum,

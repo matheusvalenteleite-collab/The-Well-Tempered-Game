@@ -107,6 +107,8 @@ export function stopAll(self: ProtoGame) {
   // D1318: the recorded band stopped (a resume starts it again at the pause point); at the piece's end its last chord and the church
   // ring on (END_RING_S), a lost run fades over a second (as KIMIKO's track, D216).
   self.recBand?.stopAll(self.failedAt !== null ? 1 : self.now > self.end ? END_RING_S : 0.05);
+  // D1347: and the player's prepared line (its last note lets go as an early lift does).
+  self.prepLine?.stopAll(0.25);
   // D457: a take played back stopped with the rest.
   self.listen?.stopAll(self.chip.ctx.currentTime);
   for (const b of self.backing) b.stopAll(self.chip.ctx.currentTime);

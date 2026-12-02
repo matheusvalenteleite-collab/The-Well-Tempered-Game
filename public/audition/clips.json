@@ -245,6 +245,17 @@
    "drums": "house",
    "strokes": 30,
    "bytes": 21429
+  },
+  "popChoir": {
+   "lufs": -23.0,
+   "peakDb": -8.6,
+   "gainDb": -2.0,
+   "drums": "none",
+   "strokes": 0,
+   "bytes": 21429,
+   "notes": [
+    "D1347: POP CHOIR's own phrase, Fugue I/1's four singers (phone mix, NORMAL) from bar 4, the tenor's entry: public/recorded/wtc1f01/default-all-phone.mp3 cut at 15.19 s, then this encoder"
+   ]
   }
  }
 }

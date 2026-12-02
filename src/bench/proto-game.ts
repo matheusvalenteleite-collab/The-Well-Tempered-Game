@@ -12,6 +12,7 @@
  * no note rides (D191's riders, D229's prelude riders and D253's repeated bass are gone).
  */
 import type { RecordedBand } from "./game/recorded-band.ts";
+import type { PreparedLine } from "./game/prepared-line.ts";
 import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type TouchFugue } from "../touch/fugue.ts";
 import { SHARED_RUNS, sharedRunNotes } from "./shared-runs.ts";
 import { articulationFor, musicLengths } from "../touch/music-articulation.ts";
@@ -2708,6 +2709,8 @@ export class ProtoGame {
   band: { sd: Sounding; until: number; end?: number }[] = [];
   /** D1318: the band as a recording (recorded-band.ts; CAPELLA · RECORDED on the Gloria), null: the live band. */
   recBand: RecordedBand | null = null;
+  /** D1347: the player's line sung in advance (prepared-line.ts; POP CHOIR on Fugue I/1), null: the player's notes live. */
+  prepLine: PreparedLine | null = null;
 
   stopAll() {
     return stopAll(this);

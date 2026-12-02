@@ -970,6 +970,10 @@ export const PROTOTYPES: Preset[] = [
   // the band wherever no recording plays (another tempo, a practice speed); on the Gloria at SLOW, NORMAL or FAST the band is the
   // recording (recorded-band.ts). Offered on the Gloria only (capella-sounds.ts).
   { ...capellaPreset("capellaRec", "CAPELLA · RECORDED", true), ir: "recorded/ir/St Nicolaes Church.wav" },
+  // D1347: POP CHOIR, AI singers sung in advance (Saiun, Mimosa, Luther, Tiger Royal: D1320-D1346): on Fugue I/1 at SLOW, NORMAL or
+  // FAST every line is their recording, the player's too (recorded-band.ts, prepared-line.ts); anywhere else (a practice speed, before
+  // the recordings arrive) SOLO VOICES' singers stand in. Offered on Fugue I/1 only (capella-sounds.ts).
+  { ...PRESETS.find((p) => p.id === "soloVoices")!, id: "popChoir", name: "POP CHOIR", pieces: undefined },
 ];
 /** D632: each sound's own per-piece line-ups as written here (Preset.pieces before OCTAVE_SEATS: the seat chooser's starting point). */
 export const OWN_PIECES: Readonly<Record<string, Preset["pieces"]>> = Object.fromEntries([...PRESETS, ...TRIALS].map((p) => [p.id, p.pieces]));

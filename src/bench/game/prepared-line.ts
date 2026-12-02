@@ -36,6 +36,8 @@ export const PHONE_BASS_SHELF = { hz: 700, db: 6 } as const;
 
 /** A slice for a note (the file's own seconds), or null (nothing left to sing). Pure. */
 export function sliceOf(fileNow: number, fileOn: number, recEnd: number): { delay: number; offset: number; len: number; fade: number } | null {
+  // Past the slice's end: nothing (the game's window never strikes so late).
+  if (fileNow >= recEnd) return null;
   const recStart = fileOn - CONS_S;
   let delay = 0;
   let offset: number;

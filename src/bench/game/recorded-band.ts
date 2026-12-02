@@ -18,10 +18,20 @@ import type { ProtoGame } from "../proto-game.ts";
 import type { Chip } from "../../touch/chip.ts";
 import { stepTempi, type TempoStep } from "../tempo-steps.ts";
 
+/** A recorded piece (D1318); `prepared` (D1347): the player's line is sung in advance too, its seat's pan and the recording's room. */
+export interface RecordedPiece {
+  sound: string;
+  voices: readonly number[];
+  seconds: Readonly<Record<TempoStep, number>>;
+  prepared?: { pans: readonly number[]; room: string };
+}
+/** D1347: Fugue I/1's POP CHOIR files' lengths (public/recorded/wtc1f01/index.json `len`). */
+const SECONDS_WTC1F01: Readonly<Record<TempoStep, number>> = { slow: 180.8134375, default: 137.5121875, fast: 98.813 };
 /** The recorded pieces: the sound that plays them and the voices a player may take (a file each). */
-export const RECORDED_BANDS: Readonly<Record<string, { sound: string; voices: readonly number[]; seconds: Readonly<Record<TempoStep, number>> }>> = {
+export const RECORDED_BANDS: Readonly<Record<string, RecordedPiece>> = {
   // `seconds`: each step's files' length (public/recorded/<id>/index.json `len`), against which a browser's untrimmed encoder lead is read.
-  "bwv232-04": { sound: "capellaRec", voices: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], seconds: { slow: 149.536875, default: 112.71429166666667, fast: 83.85208333333334 } },
+  "bwv232-04": { sound: "capellaRec", voices: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], seconds: { slow: 149.536875, default: 112.71429166666667, fast: 83.85208333333334 } },  // D1347: POP CHOIR on Fugue I/1: every line sung in advance (Saiun, Mimosa, Luther, Tiger), the player's too (prepared-line.ts).
+  wtc1f01: { sound: "popChoir", voices: [0, 1, 2, 3], seconds: SECONDS_WTC1F01, prepared: { pans: [-0.18, -0.06, 0.06, 0.18], room: "recorded/ir/pop-plate.wav" } },
 };
 /** A recording's own length (s) at a bpm (0: unknown, no lead read). */
 export function recordedSeconds(id: string, bpm: number): number {
@@ -64,6 +74,14 @@ export function recordedUrl(id: string, sound: string, bpm: number, played: read
   const who = played === null || played.length === 0 ? "all" : played.length === 1 && r.voices.includes(played[0]) ? `v${played[0]}` : null;
   if (!who) return null;
   return `recorded/${id}/${step}-${who}-${phone ? "phone" : "computer"}.mp3`;
+}
+
+/** D1347: the player's line sung in advance for a run (one voice played on a `prepared` piece at one of its steps), or null. */
+export function preparedUrl(id: string, sound: string, bpm: number, played: readonly number[] | null): string | null {
+  const r = RECORDED_BANDS[id];
+  if (!r?.prepared || r.sound !== sound || !played || played.length !== 1 || !r.voices.includes(played[0])) return null;
+  const step = recordedStep(id, bpm);
+  return step ? `recorded/${id}/${step}-solo-v${played[0]}.mp3` : null;
 }
 
 /** The recordings fetched and decoded, by url (one kept: a new one lets the last go). */

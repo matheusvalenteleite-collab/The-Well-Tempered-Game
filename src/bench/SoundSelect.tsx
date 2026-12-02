@@ -18,7 +18,8 @@ export const SOUND_GROUPS: readonly [group: string, ids: readonly string[]][] = 
   ["ENSEMBLES", ["stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "fluteHarp", "orchestraOrgan", "capella", "capellaChoir", "capellaRec"]],
   ["GAME CONSOLES", ["chip", "gameboy", "super16", "sid64"]],
   ["SYNTHESIZERS", ["analog", "berlinSchool", "tomita"]],
-  ["VOICES", ["vocalSynth", "soloVoices"]],
+  // D1347: POP CHOIR (offered on Fugue I/1 only: capella-sounds.ts).
+  ["VOICES", ["vocalSynth", "soloVoices", "popChoir"]],
 ];
 
 type Sound = readonly [id: string, name: string];

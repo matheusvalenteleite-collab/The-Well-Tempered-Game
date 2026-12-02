@@ -1,6 +1,7 @@
 import "./drum-presets-link.ts";
 import { createPortal } from "react-dom";
-import { PLAYER_LIFT_DB, RECORDED_BANDS, RecordedBand, loadRecorded, recordedFailed, recordedReady, recordedSeconds, recordedUrl } from "./game/recorded-band.ts";
+import { PLAYER_LIFT_DB, RECORDED_BANDS, RecordedBand, loadRecorded, preparedUrl, recordedFailed, recordedReady, recordedSeconds, recordedUrl } from "./game/recorded-band.ts";
+import { PreparedLine, loadPrepRoom, loadPrepared, preparedReady } from "./game/prepared-line.ts";
 import { recordedVoicesNow, setRecordedVoices } from "../touch/sound.ts";
 /**
  * The testbench (D170; D175; D178; D179-D180): prototypes of the instrument tried on the game itself,
@@ -768,6 +769,11 @@ export function BenchApp() {
     // D1319: and its church for the player's line (Preset.ir).
     const ir = presetById(soundNow).ir;
     if (ch && ir) void ch.loadRoom(ir);
+    // D1347: and the player's own line sung in advance (POP CHOIR), with the recording's room.
+    const pu = ch ? preparedUrl(f.id, soundNow, bpm, played) : null;
+    const room = RECORDED_BANDS[f.id]?.prepared?.room;
+    if (ch && pu) void loadPrepared(pu, ch.ctx, ch.phone);
+    if (ch && pu && room) void loadPrepRoom(room, ch.ctx);
   }
   const preparedRec = useRef(prepareRecorded);
   preparedRec.current = prepareRecorded;
@@ -855,6 +861,16 @@ export function BenchApp() {
         if (!buf || game.current !== g || g.recBand) return;
         g.recBand = new RecordedBand(ch, buf, recordedSeconds(f.id, g.bpm), late ? g.tickAt(ch.ctx.currentTime + g.lookS()) : -Infinity);
         if (!ls) ch.mine.gain.value *= 10 ** (PLAYER_LIFT_DB / 20);
+        // D1347: the player's line sung in advance (prepared-line.ts), as soon as it has arrived (until then the live singer).
+        const pu = ls ? null : preparedUrl(f.id, presetById(soundNow).id, g.bpm, played);
+        const pr = RECORDED_BANDS[f.id]?.prepared;
+        if (pu && pr && played.length === 1) {
+          const v = played[0];
+          void Promise.all([preparedReady(pu) ?? loadPrepared(pu, ch.ctx, ch.phone), loadPrepRoom(pr.room, ch.ctx)]).then(([sb, ir]) => {
+            if (!sb || game.current !== g || g.prepLine) return;
+            g.prepLine = new PreparedLine(ch, sb, recordedSeconds(f.id, g.bpm), pr.pans[v] ?? 0, ir, ch.phone, v === Math.max(...RECORDED_BANDS[f.id].voices));
+          });
+        }
       };
       const ready = recordedReady(rurl);
       if (ready) take(ready, false);
