@@ -114,7 +114,7 @@ test("D1295: PLAY FROM HERE's unscored run: from the bar, to the end, the same t
   assert.match(app, /if \(pf\.scored\) \{\n\s+setPick\(\{ share: 0, voice: v \}\);\n\s+return start\(true\);/, "bar 1: the ordinary scored PLAY");
 });
 
-import { hearFrom, listenBpm, loopOf, nextSpeed, LISTEN_SPEEDS } from "../src/bench/listen.ts";
+import { hearFrom, listenBpm, nextSpeed, LISTEN_SPEEDS } from "../src/bench/listen.ts";
 
 test("D1300: speeds: STUDY is half the default; SLOW < DEFAULT < FAST; the cycle returns; every piece has all four", () => {
   for (const f of ALL.filter((_, i) => i % 7 === 0)) {
@@ -127,18 +127,14 @@ test("D1300: speeds: STUDY is half the default; SLOW < DEFAULT < FAST; the cycle
   assert.equal(s, LISTEN_SPEEDS[0]);
 });
 
-test("D1300: loop: the section the music is in, nothing for a piece without sections; HEAR IT FROM BAR n: two bars before the failing bar", () => {
+test("D1300: HEAR IT FROM BAR n: two bars before the failing bar", () => {
   const f = ALL.find((p) => p.id === "wtc1f01")!;
-  const secs = sectionsOf(f);
-  const l = loopOf(secs, secs[1].from + 5)!;
-  assert.deepEqual(l, { from: secs[1].from, to: secs[1].to });
-  assert.equal(loopOf([], 10), null);
   assert.equal(hearFrom(f, 9), barStart(f, 7));
   assert.equal(hearFrom(f, 2), f.bars[0].on);
   assert.equal(hearFrom(f, 1), f.bars[0].on);
 });
 
-test("D1300: LISTEN's speed, loop, the result card's HEAR IT FROM BAR n, the pop-up's and the pair's buttons: developer view only, in the sources", () => {
+test("D1300: LISTEN's speed, the result card's HEAR IT FROM BAR n, the pop-up's and the pair's buttons: developer view only, in the sources", () => {
   const app = read("src/bench/BenchApp.tsx");
   assert.match(app, /full && phase\.failedBar !== null && \(/, "HEAR IT FROM BAR n: after the crowd left, the developer view");
   assert.match(app, /startListen\(\{ tick: hearFrom\(f, phase\.failedBar!\)/);
@@ -146,4 +142,19 @@ test("D1300: LISTEN's speed, loop, the result card's HEAR IT FROM BAR n, the pop
   assert.match(app, /bpm: speedBpm\(f\.id, ls\.speed\)/, "the speed is the run's tempo");
   assert.match(read("src/bench/PlayPop.tsx"), /\{listen && \(/);
   assert.match(read("src/bench/Selection.tsx"), /sel-listen-prelude[\s\S]*sel-listen-fugue/);
+});
+
+test("D1302-D1304: LISTEN has no LOOP; the selection's actions stand in a reserved footer; the overlap check over every piece card exists", () => {
+  const app = read("src/bench/BenchApp.tsx");
+  assert.doesNotMatch(app, /lsLoop|ls\.loop/, "LOOP is gone");
+  assert.doesNotMatch(read("src/bench/ListenTransport.tsx"), /ls-loop/);
+  const sel = read("src/bench/Selection.tsx");
+  assert.match(sel, /className="sel-actions" id="sel-actions"/);
+  assert.ok(sel.indexOf('id="sel-actions"') < sel.indexOf('id="sel-play"') && sel.indexOf('id="sel-play"') < sel.indexOf('id="sel-listen"'), "PLAY then LISTEN, both in the footer");
+  assert.match(read("src/bench/selection.css"), /\.sel-actions \{ flex: none;/);
+  assert.match(read("src/bench/selection.css"), /\.sel-actions \.sel-listen \{ min-height: 26px;/);
+  const tool = read("tools/touch/selection-overlap.cjs");
+  assert.match(tool, /\[932, 430\], \[667, 375\]/);
+  assert.match(tool, /querySelectorAll\('\.sel-tab'\)/, "every collection");
+  assert.match(read("CLAUDE.md"), /selection-overlap\.cjs/);
 });

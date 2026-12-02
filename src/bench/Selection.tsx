@@ -269,49 +269,55 @@ export function Selection(p: SelectionProps) {
           </p>
         )}
         {chosen && p.note}
-        {chosen && p.playPiece ? (
-          <div className="sel-pair" id="sel-pair">
-            <button type="button" id="sel-play-prelude" className="tb-play sel-play" onClick={() => p.playPiece!(pairKey.replace(/^wtc1f/, "wtc1p"))}>
-              ▶ PRELUDE
-            </button>
-            <button type="button" id="sel-play-fugue" className="tb-play sel-play" disabled={!fugueOpen} onClick={() => p.playPiece!(pairKey)}>
-              {fugueOpen ? "▶ FUGUE" : "🔒 FUGUE"}
-            </button>
-            {p.listen && (
-              <>
-                <button type="button" id="sel-listen-prelude" className="tb-play sel-play sel-listen" onClick={() => p.listen!(pairKey.replace(/^wtc1f/, "wtc1p"))}>
-                  ♪ {tr("LISTEN")}
-                </button>
-                <button type="button" id="sel-listen-fugue" className="tb-play sel-play sel-listen" onClick={() => p.listen!(pairKey)}>
-                  ♪ {tr("LISTEN")}
-                </button>
-              </>
-            )}
-            {!fugueOpen && <p className="sel-pair-note">Finish the prelude to open its fugue.</p>}
-          </div>
-        ) : (
-          chosen && (
-            <>
-              <button type="button" id="sel-play" className="tb-play sel-play" onClick={p.play}>
-                ▶ {tr("PLAY")}
+        {/* D1303: the actions (PLAY, LISTEN, saved performances, LEARN) stand in a footer of their own that keeps its height: the card's info above it
+            gives way (the picture first, then it scrolls), so nothing is ever covered. test: tools/touch/selection-overlap.cjs */}
+        {chosen && (
+          <div className="sel-actions" id="sel-actions">
+          {chosen && p.playPiece ? (
+            <div className="sel-pair" id="sel-pair">
+              <button type="button" id="sel-play-prelude" className="tb-play sel-play" onClick={() => p.playPiece!(pairKey.replace(/^wtc1f/, "wtc1p"))}>
+                ▶ PRELUDE
+              </button>
+              <button type="button" id="sel-play-fugue" className="tb-play sel-play" disabled={!fugueOpen} onClick={() => p.playPiece!(pairKey)}>
+                {fugueOpen ? "▶ FUGUE" : "🔒 FUGUE"}
               </button>
               {p.listen && (
-                <button type="button" id="sel-listen" className="tb-play sel-play sel-listen" onClick={() => p.listen!()}>
-                  ♪ {tr("LISTEN")}
-                </button>
+                <>
+                  <button type="button" id="sel-listen-prelude" className="tb-play sel-play sel-listen" onClick={() => p.listen!(pairKey.replace(/^wtc1f/, "wtc1p"))}>
+                    ♪ {tr("LISTEN")}
+                  </button>
+                  <button type="button" id="sel-listen-fugue" className="tb-play sel-play sel-listen" onClick={() => p.listen!(pairKey)}>
+                    ♪ {tr("LISTEN")}
+                  </button>
+                </>
               )}
-            </>
-          )
-        )}
-        {chosen && p.takes && p.takes.n > 0 && (
-          <button type="button" id="sel-takes" className="tb-pop-help sel-takes" onClick={p.takes.open}>
-            ● {tr("SAVED PERFORMANCES ({n})", { n: p.takes.n })}
-          </button>
-        )}
-        {chosen && p.learn && filmOf(pairKey) && (
-          <button type="button" id="sel-learn" className="tb-play sel-play sel-learn" onClick={() => p.learn!(pairKey)}>
-            ♪ LEARN WITH GLENN
-          </button>
+              {!fugueOpen && <p className="sel-pair-note">Finish the prelude to open its fugue.</p>}
+            </div>
+          ) : (
+            chosen && (
+              <>
+                <button type="button" id="sel-play" className="tb-play sel-play" onClick={p.play}>
+                  ▶ {tr("PLAY")}
+                </button>
+                {p.listen && (
+                  <button type="button" id="sel-listen" className="tb-play sel-play sel-listen" onClick={() => p.listen!()}>
+                    ♪ {tr("LISTEN")}
+                  </button>
+                )}
+              </>
+            )
+          )}
+          {chosen && p.takes && p.takes.n > 0 && (
+            <button type="button" id="sel-takes" className="tb-pop-help sel-takes" onClick={p.takes.open}>
+              ● {tr("SAVED PERFORMANCES ({n})", { n: p.takes.n })}
+            </button>
+          )}
+          {chosen && p.learn && filmOf(pairKey) && (
+            <button type="button" id="sel-learn" className="tb-play sel-play sel-learn" onClick={() => p.learn!(pairKey)}>
+              ♪ LEARN WITH GLENN
+            </button>
+          )}
+          </div>
         )}
       </aside>
     </div>

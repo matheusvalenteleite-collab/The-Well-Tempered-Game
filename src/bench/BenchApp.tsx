@@ -35,7 +35,7 @@ import { resetLive } from "../touch/music-events.ts";
 import { builds } from "./journey.ts";
 import { floorOf, ladderGeometry, MusicBox, rollFoot, rollRect, inkOf, type Frame } from "../touch/MusicBox.tsx";
 import { ListenMap, ListenSides, type ListenView } from "./ListenTransport.tsx";
-import { playFrom, prevSectionTick, nextSectionTick, scrubX, sectionAt, sectionsOf, listenBpm as speedBpm, nextSpeed, loopOf, hearFrom, type ListenSpeed } from "./listen.ts";
+import { playFrom, prevSectionTick, nextSectionTick, scrubX, sectionAt, sectionsOf, listenBpm as speedBpm, nextSpeed, hearFrom, type ListenSpeed } from "./listen.ts";
 import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
 import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSlurs, saveSynth, saveTilt, slursStored, synthMode, tiltStored } from "./new-mech.ts";
 import { handsOf } from "../touch/synth-hands.ts";
@@ -430,12 +430,11 @@ export function BenchApp() {
   const listenBacking = useRef<Take[]>([]);
   const listenBpm = useRef<number | null>(null);
   /** D1295: LISTEN (phase 1, the developer view): the game played by itself, the thumbs' columns the transport. `tick`: where the next build begins; `now`: where the music is. */
-  const lstn = useRef<{ tick: number; voice: number; paused: boolean; fade: boolean; now: number; speed: ListenSpeed; loop: { from: number; to: number } | null } | null>(null);
+  const lstn = useRef<{ tick: number; voice: number; paused: boolean; fade: boolean; now: number; speed: ListenSpeed } | null>(null);
   const [lsView, setLsView] = useState<ListenView | null>(null);
   const lsPos = useRef(0);
   const lsNameT = useRef(0);
   const lsSec = useRef("");
-  const lsLooping = useRef(false);
   const overTakes = useRef<Take[] | null>(null);
   /** D457: the run just finished, as a take not yet saved (the score card's SAVE); then what saving said. */
   const draftTake = useRef<Take | null>(null);
@@ -977,14 +976,9 @@ export function BenchApp() {
         const bar = barAt(f, at);
         const sec = sectionAt(sectionsOf(f), at)?.name ?? "";
         setLsView((v) => {
-          if (v && v.bar === bar && v.section === sec && v.playing === !ls.paused && v.voice === ls.voice && v.speed === ls.speed && v.loop === !!ls.loop) return v;
-          return { bar, section: sec, playing: !ls.paused, voice: ls.voice, named: v ? v.named || (!!sec && sec !== v.section) : false, speed: ls.speed, loop: !!ls.loop, canLoop: sectionsOf(f).length > 0 };
+          if (v && v.bar === bar && v.section === sec && v.playing === !ls.paused && v.voice === ls.voice && v.speed === ls.speed) return v;
+          return { bar, section: sec, playing: !ls.paused, voice: ls.voice, named: v ? v.named || (!!sec && sec !== v.section) : false, speed: ls.speed };
         });
-        // D1300: a loop: at the section's end, back to its start (the same jump).
-        if (ls.loop && !lsHeld && g.now >= ls.loop.to && !lsLooping.current) {
-          lsLooping.current = true;
-          lsJump(ls.loop.from, true);
-        }
         if (sec && lsSec.current !== sec) {
           lsSec.current = sec;
           lsShowName();
@@ -1272,11 +1266,10 @@ export function BenchApp() {
     const speed: ListenSpeed = lf === f && opensTempo(f.id) ? step : "default";
     if (lf !== f) setPick({ piece: lf.id, share: 0, voice: -1 });
     setOpened(lf.id);
-    lstn.current = { tick: first, voice: v, paused: false, fade: false, now: first, speed, loop: null };
+    lstn.current = { tick: first, voice: v, paused: false, fade: false, now: first, speed };
     lsPos.current = scrubX(lf, first);
     lsSec.current = "";
-    lsLooping.current = false;
-    setLsView({ bar: barAt(lf, first), section: "", playing: true, voice: v, named: false, speed, loop: false, canLoop: sectionsOf(lf).length > 0 });
+    setLsView({ bar: barAt(lf, first), section: "", playing: true, voice: v, named: false, speed });
     setNote("");
     ch.resume()
       .then(() => (ch.ctx.state === "running" ? setPhase({ kind: "play" }) : (lstn.current = null, setLsView(null), setNote("The sound is still off: tap once more."))))
@@ -1286,12 +1279,10 @@ export function BenchApp() {
    * A jump (a seek, a section, a voice changed): B of the jump page (D1294): the output faded out over 60 ms, the game stopped and built again at the
    * tick with the notes sounding carried in, the gate opened just before it lands (the build does it: ls.fade). Paused: only the box moves.
    */
-  const lsJump = (tick: number, looping = false) => {
+  const lsJump = (tick: number) => {
     const ls = lstn.current;
     const ch = chip.current;
     if (!ls || !ch) return;
-    // D1300: a jump of the listener's own out of the looped section ends the loop.
-    if (!looping && ls.loop && (tick < ls.loop.from || tick >= ls.loop.to)) ls.loop = null;
     ls.tick = Math.max(f.bars[0]?.on ?? 0, Math.min(f.length - 1, Math.round(tick)));
     ls.now = ls.tick;
     lsPos.current = scrubX(f, ls.tick);
@@ -1301,7 +1292,6 @@ export function BenchApp() {
     window.setTimeout(() => {
       if (lstn.current !== ls) return ch.jumpIn(ch.ctx.currentTime, 0.01);
       ls.fade = true;
-      lsLooping.current = false;
       setPhase({ kind: "play" });
     }, 60);
   };
@@ -1324,14 +1314,7 @@ export function BenchApp() {
     const ls = lstn.current;
     if (!ls) return;
     ls.speed = nextSpeed(ls.speed);
-    lsJump(ls.paused ? ls.tick : Math.max(ls.tick, Math.round(game.current?.now ?? ls.tick)), true);
-  };
-  /** D1300: LOOP the section the music is in (again to end it). */
-  const lsLoop = () => {
-    const ls = lstn.current;
-    if (!ls) return;
-    ls.loop = ls.loop ? null : loopOf(sectionsOf(f), ls.now);
-    setLsView((v) => (v ? { ...v, loop: !!ls.loop } : v));
+    lsJump(ls.paused ? ls.tick : Math.max(ls.tick, Math.round(game.current?.now ?? ls.tick)));
   };
   const lsFollow = (v: number) => {
     const ls = lstn.current;
@@ -2081,7 +2064,7 @@ export function BenchApp() {
       </MusicBox>
       <PlayArea events={events} paint={paint} hint="" />
       {/* D1295: LISTEN's transport over the thumbs' columns (the scrubber is the box's legend slot, above). */}
-      {playing && lsView && lstn.current && <ListenSides f={f} view={lsView} follow={lsFollow} prev={lsPrev} next={lsNext} toggle={lsToggle} playHere={lsPlayHere} speed={lsSpeed} loop={lsLoop} close={lsClose} touched={lsShowName} />}
+      {playing && lsView && lstn.current && <ListenSides f={f} view={lsView} follow={lsFollow} prev={lsPrev} next={lsNext} toggle={lsToggle} playHere={lsPlayHere} speed={lsSpeed} close={lsClose} touched={lsShowName} />}
       {/* D688: BASICS v2's cards, clips and hint, over the play screen between the takes. */}
       {hostView && <BasicsHost view={hostView} />}
       {/* D469: on the bars no instructions at the start of a game (the tutorial's and THE REVEAL's words stay). */}

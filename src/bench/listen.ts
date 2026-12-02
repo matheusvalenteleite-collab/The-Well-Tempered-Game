@@ -102,12 +102,6 @@ export function listenBpm(id: string, speed: ListenSpeed): number {
 }
 export const nextSpeed = (s: ListenSpeed): ListenSpeed => LISTEN_SPEEDS[(LISTEN_SPEEDS.indexOf(s) + 1) % LISTEN_SPEEDS.length];
 
-/** A loop of the section a tick is in (null: the piece has no sections). */
-export function loopOf(secs: readonly ListenSection[], tick: number): { from: number; to: number } | null {
-  const s = sectionAt(secs, tick);
-  return s ? { from: s.from, to: s.to } : null;
-}
-
 /** "HEAR IT FROM BAR n": where LISTEN begins after the crowd left at bar `failedBar`: two bars before it (never before bar 1). */
 export function hearFrom(f: TouchFugue, failedBar: number): number {
   const bar = Math.max(1, failedBar - 2);
