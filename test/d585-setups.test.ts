@@ -26,7 +26,8 @@ import { gameSource } from "./game-src.ts";
 
 const ctxOf = installFakeAudio(0, true);
 
-const NEW = ["berlinSchool", "vaudeville", "fluteHarp", "orchestraOrgan"] as const;
+// D1265: VAUDEVILLE retired (2 Dec): three of the four still offered.
+const NEW = ["berlinSchool", "fluteHarp", "orchestraOrgan"] as const;
 
 test("D585-D590: the fugues' own sounds and drums as the owner's verdicts set them (the brief's table)", () => {
   const want: Record<string, [string, string]> = {
@@ -37,7 +38,7 @@ test("D585-D590: the fugues' own sounds and drums as the owner's verdicts set th
     wtc1f02: ["berlinSchool", "scoreSynth"],
     wtc1f15: ["berlinSchool", "scoreSynth"], // D893-D894: MEGA FM withdrawn; its other pick, the synth kit; D910: BERLIN SCHOOL (the owner: electronic)
     wtc2f24: ["analog", "arcade"],
-    wtc1f19: ["vaudeville", "stooges"],
+    wtc1f19: ["oboeTrio", "stooges"], // D1265: VAUDEVILLE retired; ZELENKA TRIO, the slapstick kit kept as its drums
     wtc2f18: ["fluteHarp", "swell"],
     // D594, D596: I/24 then on SID 64 with SYNTH KIT's staged build (the owner: "too slow and boring … change its instrument").
     wtc1f24: ["sid64", "scoreSynth"],
@@ -71,7 +72,7 @@ test("D585: the fugue's own drums on its own sound only; on any other sound the 
   assert.ok(!(FUGUE_PICKS.wtc2f24 ?? []).includes("castanets"));
 });
 
-test("D586-D590: the four new sounds offered, named in every language, credited where recorded, tuned, touched, Busoni reaching them", () => {
+test("D586-D590, D1265: the new sounds offered (VAUDEVILLE retired), named in every language, credited where recorded, tuned, touched, Busoni reaching them", () => {
   const ids = PRESETS.map((p) => p.id);
   for (const id of NEW) {
     assert.ok(offered(id), id);
@@ -93,7 +94,7 @@ test("D586-D590: the four new sounds offered, named in every language, credited 
   }
   // BERLIN SCHOOL synthesized (no recordings, no credit); the others' recordings credited.
   assert.ok(!presetById("berlinSchool").slots!.some((s) => PATCHES[s].sample));
-  for (const id of ["vaudeville", "fluteHarp", "orchestraOrgan"]) assert.ok((creditFor(id) ?? "").length > 40, id);
+  for (const id of ["fluteHarp", "orchestraOrgan"]) assert.ok((creditFor(id) ?? "").length > 40, id); // D1265: VAUDEVILLE retired
   // The new recordings' sets: the xylophone and the harp (VSO2's, CC BY 3.0, credited in LICENSES.txt), struck and plucked.
   assert.equal(SAMPLED.vaudXylo.plucked, true);
   assert.equal(SAMPLED.seaHarp.plucked, true);

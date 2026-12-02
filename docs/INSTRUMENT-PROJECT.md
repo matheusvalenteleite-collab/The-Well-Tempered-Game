@@ -331,6 +331,27 @@ every movement: no singer's or continuo's note ever cut. Memory: the continuo ce
 copies of their sets kept to their looped length (capCello, capVln, capVla, capFl, capTpt; the same sound, -102 dB); the biggest
 chorus Et in terra pax 60.5/61.3 MB, the rest at or under ~60. Test: test/d1278-capella-seats.test.ts.
 
+**2 Dec, after the owner's "artificial, robotic, digital" (D1316-D1317):** the A/B/C ceiling page,
+https://claude.ai/artifact/ENbk3sHu388qmxUM4b7dQx (answers in its db: `answers/<kyrie|gloria|domine|crucifixus>` → best, why).
+B's engine is on capella-wip and inert unless a patch sets it (`ensemble`, `humanize`, `phrase` in patch-types.ts; band-phrase.ts);
+C's renderer is `tools/playback/capella/offline_render.py` (VSCO 2 CE full; the docstring says exactly what it does). Scratch renders
+were in /tmp and are gone with the container; re-render with render.cjs (PRE must call `loadCapellaReadings()`, restart vite first).
+A finding from C worth testing whatever wins: the game's articulation detaches nearly every note; a more legato reading of the
+long-note lines may matter as much as the samples.
+
+**2 Dec, the recorded Gloria (D1312, D1318-D1319; the owner chose C):** CAPELLA · RECORDED (`capellaRec`) on bwv232-04 only. How to
+remake the band's files (after a change to the notes, the articulation or the mix):
+1. The notes: `render.cjs` with `LIST` = [["capellaRec","bwv232-04",true]], `NOTES=1 STEP=<slow|default|fast> MUTE=9,10,11,12,13
+   MAXS=400 MIX=computer TUNING=1 DRUMS=none`, PRE loading the CAPELLA readings (`loadCapellaReadings`), into a log dir; and at
+   `STEP=default` each orchestral voice alone (MUTE every other) into a per-voice log dir (the levels). Render from a separate worktree:
+   an edit in the tree reloads vite mid-render.
+2. The singers: CAPELLA 2's stems (claude/capella2-gloria-stems, D1313: FLAC, 48 kHz, 0.5 s before tick 0, dry).
+3. `python3 -I tools/playback/capella/recorded_band.py stems <VSCO-2-CE> <log> <logv> <stems>` then `... mix <St Nicolaes IR>
+   <stems> <singers> <log> public/recorded/bwv232-04`, and copy each step's `len` from index.json into recorded-band.ts
+   RECORDED_BANDS.seconds (the test checks them).
+The sync check: `render.cjs REC=1 STEP=default SR=48000` renders the game playing the recording (compare its onsets with the live band's).
+A recorded band on another piece: its files the same way, a RECORDED_BANDS row and capella-sounds.ts RECORDED_PIECES.
+
 **Next:**
 1. The owner's verdict on CAPELLA's morning page (CAPELLA 2's: Gloria, Et resurrexit, Qui sedes, Domine Deus, Credo, Quoniam).
 2. The line-up by piece for Bach's other vocal and orchestral works: the cantatas, the Passions, the Magnificat, the orchestral
@@ -407,6 +428,13 @@ Constraints held throughout: no notes added; loudness never by the score; the ba
 **The sound** (synthesized: no accordion recording is in the game, and the free reed is simple to build; `accClar`, `accMaster`, `accMusette`, `accBass`): reeds speak a little flat and settle within 20 ms (`scoop` -14 cents), an even tone with the bellows' soft attack (30 ms), no key click, a slight wander. One instrument for all the voices, as the harpsichord and the piano: the right hand's register on the upper voices, the left hand's reeds (the 8' and the 16') on the lowest.
 **The listening page** (A = today's VAUDEVILLE, B = the clarinet register (one 8' reed, the transparent register for a keyboard work), C = the master (16', 8', 4' together: the full texture), D = the musette (two 8' reeds a few cents apart and the 16': the French sound); phone and headphones mixes, seven pieces from the Aria to a chorale). The questions for the owner: which register for the default (or by piece: clarinet for the thin pieces, master for the full); whether VAUDEVILLE is retired for good now; the tuning (equal 440 as built; a'=415 and a Vallotti or Lehman temperament are possible, as Dellarole and Kujala play).
 **Not yet done:** the bellows' dynamics under the player's thumb (a swell on a long note: the gestures' batch for the keyboards); articulation by the treatises (the generic table applies); a real two-hand registration by piece.
+
+## BEATLES' fourth voice: the options (2 Dec 2026, D1264)
+
+The owner (2 Dec): "I'm not sure if PIANO was the best choice for the fourth voice … so many bands already have the piano." His ideas: a third electric guitar of distinct character (a fully electric guitar-bass ensemble), or two rock vocals with the two guitars and bass (four voices: 2 guitars, bass, 1 voice; five: 2 voices; three: bass and two guitars); the Beatles double-tracked their voices, "so they sound like electric instruments in some sense". His standard: only good instruments earn their keep.
+**What can be built from what the game has** (no new recordings): *B, a third guitar*: only two electric guitar recordings exist (the Gretsch is George's; Karoryfer's electric is John's), so a third of distinct character can only be made by the amplifier: the fuzz of the PSYCH guitar's pedal (a Revolution or Taxman fuzz), centre-left. It will sound like John's guitar through a fuzz, not a third player; the honest weakness of B. A twelve-string (Rickenbacker) jangle would need an octave-doubled layer the engine does not have for samples; an acoustic would be the nylon recording (not electric). *C, rock voices*: SOLO VOICES' recorded tenor and baritone (VocalSet), singing the vowel "oh" through the automatic-double-tracking delay (the engine's `adt`, Abbey Road's own invention) and tape; one voice on four voices, two on five. The singers are trained and clean: the double-tracking and the vowel are what make them rock-like, and whether that works is a question of ear. No words. *D*: on five voices the fuzz guitar on the alto seat and one voice on the tenor, four voices as C.
+**Levels (phone model, each voice alone, under the loudest, 4 and 5 voice fugues):** B within 4.5 LU, C within 5.6 (the second voice trimmed 2 dB, the bass +1.6 dB on five voices); every voice audible.
+**The listening page:** https://claude.ai/artifact/X4ajvboncjHzn5YquuLPzb (A today's piano; B, C, D; four- and five-voice pieces; phone and headphones mixes). I have not heard them. Not built into the game: waiting for the owner's pick.
 
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 

@@ -11,6 +11,9 @@ export const ORGAN_SAMPLED: Preset = { id: "organSampled", name: "ORGAN (SAMPLED
 /** D288: the sampled ensembles withdrawn (muddled on a phone speaker): a choice of one plays classic chip. */
 /** D292: every sound but the five withdrawn: the harpsichord-like to the recorded harpsichord, the rest to classic chip. */
 export const RETIRED: Readonly<Record<string, string>> = {
+  // D1265: VAUDEVILLE retired (the owner: "ought to be retired immediately"; the xylophone, clarinet, bassoon and tuba of a pit band): a stored choice opens on ZELENKA TRIO, the woodwind trio (oboes and bassoon). ACCORDION was never offered to players: a stored choice (a developer's) opens on the pipe organ, the nearest keyboard of held reeds.
+  vaudeville: "oboeTrio",
+  accordion: "chamberOrgan",
   organSampled: "harpsichordSampled",
   harpsichord: "harpsichordSampled",
   stringsReal: "chip",

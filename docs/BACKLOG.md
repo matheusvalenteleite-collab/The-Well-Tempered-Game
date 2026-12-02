@@ -4,6 +4,11 @@ Things the owner wants kept in view but not implemented now. Newest first. Move 
 DECISIONS.md (or delete it) when it is done or dropped.
 
 
+## PARKED: ACCORDION, until real sampled accordion recordings exist (owner, 2 December 2026; D1263, D1265)
+
+The owner, on the synthesized ACCORDION's listening page (clarinet, master, musette registers): "These ACCORDION options are sounding very badly and poor. Either we put some serious work into getting some real sampled sounds or it's not worth having ACCORDION as an instrument. Notice we're at a stage of game development where only good instruments earn their keep in the game. That's why we're going one by one and revamping them, sometimes retiring others." So: ACCORDION is out of every picker; its code (`accordion` in presets.ts PROTOTYPES, patches `accClar`, `accMaster`, `accMusette`, `accBass`, the free-reed wave) stays, unused. VAUDEVILLE, the sound it was to replace, is retired (D1265).
+**To revive it:** real sampled accordion recordings, free or non-commercial (D1253 allows non-commercial), a multisampled concert accordion with a clarinet (8') register at least, ideally the master and bass reeds. Research so far (2 Dec, search results only, nothing downloaded or read): no free multisampled accordion turned up in the usual places (VCSL has none by its file list; Pianobook's "Accordion Double Reed" is synthesized; a paid SFZ pack exists; OpenGameArt has one CC0 clip). One lead not yet read: a GitHub repository `freepats/button-accordion-HN`, listed with a CC0-1.0 licence (the FreePats project): check its contents, the sample layout and its sound before anything else. If nothing real exists, the answer is that ACCORDION is not worth having. The research of how a classical accordionist plays Bach is in docs/INSTRUMENT-PROJECT.md ("ACCORDION: the research and the plan"): registers by the music, the bellows as a bow; Telari, Thuriot; Kujala's temperament.
+
 ## NEXT (instrument project): TOMITA's trills, then trills on every instrument (owner, 2 December 2026; D1286)
 
 The owner: "watch out how trills are sounding in TOMITA, they were horrible. we keep on finding problems with trills in the game."
@@ -32,6 +37,21 @@ and a phased build plan, reported to the coordinator with three questions for th
 section names only in the LISTEN panel, fading. Phase 0 (the engine: D1291-D1293) is on dev; its listening page of jumps waits for
 the owner's ear (D1294: https://claude.ai/artifact/Xtf8KcPHXEEmgnck6tUfa6, recommended B). Next: phase 1, the MVP in the developer
 view only; players get LISTEN only after the owner has tried it.
+
+## The music box: choir and orchestra told apart (owner, 2 December 2026; analysis first; next when a design session is free)
+
+The owner: "the music box ought somehow to distinguish between orchestra and choir in some kind of clever way. Inspiration may come
+from how sheet music for these pieces are made (and how choir and orchestra is separated in them). I'm not sure how to do that so
+we'll need analysis, hypotheses, planning etc." Also on the recorded Gloria pilot (WTC 3.76): "the orchestra has improved"; the
+Mass as a whole waits for the new voices (the other account's singing routes).
+Plan (the coordinator): one fresh design session on the strongest model, once a CAPELLA session frees (no build in its first step):
+(1) how scores separate them: a full score's system order (trumpets and timpani on top, woodwinds, strings, the choir SATB grouped,
+continuo at the foot; brackets and braces; the choir's text under its staves), vocal scores, the parts; (2) what the music box draws
+today for the Mass (colours D1222, the subjects on top D1220, the rest gauge, CLEAR VOICE) and what it could borrow: a band or
+shelf for the choir between the orchestra's groups, brackets, a different line style for sung lines (e.g. a breath shape, a filled
+syllable stroke), the orchestra's families grouped by hue; (3) three or four hypotheses as phone-size mockups on a real Mass
+passage (Gloria, Cum Sancto); (4) the owner's pick, then a build with the visual checks. Constraints: no words or tags drawn in play
+(so not the text), no strobe, the player's own line always the clearest; it must also serve the cantatas and Passions later.
 
 ## Selection screen without the pop-up (owner, 2 December 2026; design first)
 

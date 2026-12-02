@@ -12,9 +12,6 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
   oboeTrio: {
     chor133: { 4: [["trioOboe1", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
   },
-  vaudeville: {
-    chor197: { 4: [["vdClarinet", -0.16], ["vdClarinet", 0.14], ["vdBassoon", 0.06], ["vdTuba", -0.04]] },
-  },
   orchestraOrgan: {
     chor133: { 4: [["orViolin1", -0.24], ["orViola", -0.08], ["orViola", 0.08], ["orCello", 0.24]] },
   },

@@ -5,7 +5,7 @@
  */
 import { lang, LANGS, pieceName, tr, type Lang } from "../i18n/index.ts";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
-import { extrasLoaded, fugueById, loadExtras } from "../touch/fugue.ts";
+import { extrasLoaded, fugueById, loadExtras, loadPiece, pieceReady } from "../touch/fugue.ts";
 import { PIECE_SOUND } from "../touch/piece-sound.ts";
 import { presetById } from "../touch/sound.ts";
 import { Emblem } from "./FuguePicker.tsx";
@@ -218,6 +218,17 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
       () => setFailed(true),
     );
   }, [extra]);
+  // D1337: the cards of Book I or II on the computer's grid are drawn once their notes are in (the browser build's pieces begin as light stubs, D1054:
+  // a card reads their voices, entries and stars); the tab's pieces are brought in now and the grid re-drawn as they arrive.
+  useEffect(() => {
+    if (extra) return;
+    const ids = liteAll(fuguesOnly).filter((id) => (id.startsWith("wtc2") ? "II" : "I") === tab);
+    if (!ids.length) return;
+    void Promise.all(ids.map(loadPiece)).then(
+      () => loaded((n) => n + 1),
+      () => {},
+    );
+  }, [tab, extra, fuguesOnly]);
   const waiting = extra && !extrasLoaded();
   return (
     <div className={`tb-lite${bare ? " tb-lite-bare" : ""}`} role={bare ? undefined : "main"} aria-label="Pieces" ref={list}>
@@ -324,7 +335,7 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
           </li>
         )}
         {liteAll(fuguesOnly)
-          .filter((id) => (id.startsWith("wtc2") ? "II" : "I") === tab)
+          .filter((id) => (id.startsWith("wtc2") ? "II" : "I") === tab && pieceReady(id))
           .map((id) => {
           const f = fugueById(id);
           const done = won.has(id);
@@ -362,7 +373,7 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
                   <span className="tb-lite-level" style={{ color: lv.ink }}>
                     {tr(lv.label)}
                   </span>
-                  <span className="tb-lite-meta">{tr("{n} VOICES", { n: f.voices.length })}</span>
+                  <span className="tb-lite-meta">{tr("{n} VOICES", { n: f.voiceNames.length })}</span>
                   {/* D308: the best score (a whole piece finished). */}
                   {bestScore(scores, id) !== undefined && (
                     <span className="tb-lite-best" id={`best-${id}`}>
@@ -439,7 +450,7 @@ function ExtraCard({ id, n, done, grade, score, open, hear, compact = false, sou
           )}
         </span>
       </button>
-      {hear && f.entries.length > 0 && (
+      {hear && (f.entries?.length ?? 0) > 0 && (
         <button type="button" id={`hear-${id}`} className="tb-hear-btn" onClick={() => hear(id)}>
           ♪ {tr("HEAR THE SUBJECT")}
         </button>

@@ -185,6 +185,7 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   capella: ["none"],
   capellaChoir: ["none"],
   capella440: ["none"],
+  capellaRec: ["none"],
 };
 /**
  * D532: a fugue's own period picks (after its sound's family on the DRUMS menu): the French overture (I/5) the side drum,
@@ -238,6 +239,10 @@ export const FUGUE_STYLES: Readonly<Record<string, string>> = {
   // D999: II/20's prelude on ANALOG: ARCADE (II/24's own on the same sound), not the sound's 808, whose last-chord accent
   // (held at chip.ts ACCENT_MAX, a grid style: no TWEAKS) sits right on D601's 1 dB margin under the band (0.0 dB inside).
   wtc2p20: "arcade",
+  // D1265: I/19's prelude on ZELENKA TRIO (VAUDEVILLE retired): the slapstick kit it had on VAUDEVILLE (that sound's HOME) and its
+  // fugue's, kept; not the trio's FRAME DRUM, whose
+  // closing tambourine roll and accent sit 0.5 dB inside D601's 1 dB margin under the band's last chord (re-measured on the trio).
+  wtc1p19: "stooges",
   wtc1f01: "lofi",
   wtc1f02: "scoreSynth",
   wtc1f05: "march",

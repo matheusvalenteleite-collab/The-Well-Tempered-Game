@@ -982,7 +982,8 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // within them (at most 3.5 semitones), 5 under G2 to D2, the bass's rarer notes under D2 an octave up).
   trialOboe: { extend: { down: 6 }, set: "trialOboe", plucked: false, gain: 2.2, maxShift: 4 },
   trialFlute: { extend: { down: 5 }, set: "trialFlute", plucked: false, gain: 2.2, maxShift: 3 },
-  trialClarinet: { extend: { up: 4, down: 7 }, set: "trialClarinet", plucked: false, gain: 2.2, maxShift: 2 },
+  // D1265: the clarinet up 4 (D1094) was needed by VAUDEVILLE alone; down 7 kept.
+  trialClarinet: { extend: { down: 7 }, set: "trialClarinet", plucked: false, gain: 2.2, maxShift: 2 },
   trialHorn: { extend: { up: 6, down: 5 }, set: "trialHorn", zones: [{ set: "trialHornMid", lo: 63, hi: 72 }], plucked: false, gain: 2.2, maxShift: 3 },
   trialBassoon: { set: "trialBassoon", zones: [{ set: "trialBassoonLow", lo: 0, hi: 37 }], plucked: false, gain: 2.2, maxShift: 5 },
   trialTrumpet: { set: "trialTrumpet", plucked: false, gain: 2.2, maxShift: 2 },
@@ -1044,7 +1045,8 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D588, VAUDEVILLE's xylophone: struck, ringing out (a short note stopped by the next stroke's damping: `pedal`), retuned
   // up to 6 semitones below its lowest recording (G4: the soprano's C#4 at most; the bar's pitch, darker and longer, a marimba's
   // kin), else within the nearest's fourth; a harder stroke a little brighter (velTone).
-  vaudXylo: { extend: { down: 9 }, set: "vaudXylo", plucked: true, gain: 2.2, pedal: { short: 0.16, shortTau: 0.04, tau: 0.12 }, velTone: { perDb: 0.5, hz: 3000, min: -2.5, max: 2.5 }, maxShift: 6 },
+  // D1265: VAUDEVILLE retired: no sound plays the xylophone now, so no reach declared (it was down 9; the audits need none).
+  vaudXylo: { set: "vaudXylo", plucked: true, gain: 2.2, pedal: { short: 0.16, shortTau: 0.04, tau: 0.12 }, velTone: { perDb: 0.5, hz: 3000, min: -2.5, max: 2.5 }, maxShift: 6 },
   // D589, FLUTE & HARP's harp: plucked, the strings left to ring a little past the written end (the harpist's hand damps late:
   // `pedal`'s longer tau), retuned 2 semitones at most (recorded every third: 1.5 to the nearest), then an octave nearer.
   seaHarp: { extend: { down: 4 }, set: "seaHarp", plucked: true, gain: 2.2, pedal: { short: 0.25, shortTau: 0.08, tau: 0.25 }, velTone: { perDb: 0.4, hz: 2000, min: -2, max: 2 }, maxShift: 3 },

@@ -29,6 +29,31 @@ export const MUSIC_ARTICULATION: Readonly<Record<string, { subject: boolean; met
   ...MASS_IDS.map((id) => [id, { subject: true, metre: true, words: true, short: 0.3, sounds: ["capella", "capellaChoir", "capella440"] }]),
 ]);
 
+/** The options musicLengths reads. `scale` (D1318) multiplies every release (E's, S's, W's), 1 where absent. */
+export type ArticulationOpts = { subject: boolean; metre: boolean; words?: boolean; short?: number; scale?: number };
+
+/**
+ * D1318, THE RECORDED GLORIA'S ARTICULATION, MUCH LESS DETACHED (the owner, 2 Dec, on D1317's page: "maybe this is too excessive and
+ * too much detaching is going on … Articulation is something we ought to reconsider"). J, "joined": no subject plan (S's quarter-note
+ * releases gone), no extra release of the quick notes (D1277's `short` gone), every remaining release halved: a step let go 2.5% of its
+ * length (at most a 64th), a leap 7.5% (at most a 32nd), a repeated note 12.5% (at most a 16th); M stays (on the bar's strong beats half
+ * that, off the beat 1.3 times); a sung line by the words (W) with its releases halved, a melisma joined as before. The bow or tongue
+ * changes on each note; the gap is what the player of a Baroque string or wind leaves in a fast 3/8 dance: barely audible on a step,
+ * a breath on a repeated note (Quantz 1752, XVII.ii §§26-27, on the bow "neither dragged nor hacked"; the treatises' detached quick
+ * notes read as articulated, not separated, in today's period ensembles). Per sound: the sound's pieces here, before MUSIC_ARTICULATION.
+ */
+export const ARTICULATION_BY_SOUND: Readonly<Record<string, Readonly<Record<string, ArticulationOpts>>>> = {
+  capellaRec: { "bwv232-04": { subject: false, metre: true, words: true, scale: 0.5 } },
+};
+
+/** The band's articulation for a piece on a sound (D1318: the sound's own first; then D1173's pick where it names the sound), or null. */
+export function articulationFor(id: string, sound: string): ArticulationOpts | null {
+  const own = ARTICULATION_BY_SOUND[sound]?.[id];
+  if (own) return own;
+  const ma = MUSIC_ARTICULATION[id];
+  return ma && ma.sounds.includes(sound) ? ma : null;
+}
+
 const DIPHTHONG = /ae|au|oe|ei|eu/i;
 /**
  * D1189: the stressed syllable of each word of a sung line (indices into `syls`), by the Latin rule, roughly: two syllables, the
@@ -60,7 +85,8 @@ export function latinStress(syls: readonly Pick<Syllable, "text" | "joined">[]):
 }
 
 /** Each line's note (voice:onset) and its articulated length (ticks), where it changes. */
-export function musicLengths(f: TouchFugue, o: { subject: boolean; metre: boolean; words?: boolean; short?: number }): Map<string, number> {
+export function musicLengths(f: TouchFugue, o: ArticulationOpts): Map<string, number> {
+  const sc = o.scale ?? 1;
   const T = f.tpq;
   const bar = f.barTicks ?? 4 * T;
   const barOn = (t: number) => {
@@ -72,7 +98,7 @@ export function musicLengths(f: TouchFugue, o: { subject: boolean; metre: boolea
     const x = on - barOn(on);
     return x % (bar / 2) === 0 ? 0.5 : x % T === 0 ? 1 : 1.3;
   };
-  const rel = (dur: number, k: number, cap: number, m: number) => Math.max(Math.round(dur * 0.5), dur - Math.min(Math.round(dur * k * m), Math.round(T * cap * m)));
+  const rel = (dur: number, k: number, cap: number, m: number) => Math.max(Math.round(dur * 0.5), dur - Math.min(Math.round(dur * k * m * sc), Math.round(T * cap * m * sc)));
   const plan = new Map<number, [number, number]>();
   const e0 = f.entries[0];
   if (o.subject && e0) {

@@ -155,6 +155,11 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Um pequeno coro canta o latim; a orquestra de época de Bach",
     es: "Un pequeño coro canta el latín; la orquesta de época de Bach",
   },
+  capellaRec: {
+    en: "The Gloria with Bach's orchestra and choir recorded",
+    pt: "O Gloria com a orquestra e o coro de Bach gravados",
+    es: "El Gloria con la orquesta y el coro de Bach grabados",
+  },
   soloVoices: {
     en: "Recorded singers, soprano to bass, one to a part",
     pt: "Cantores gravados, do soprano ao baixo, um por voz",
@@ -172,13 +177,15 @@ export function soundBlurb(soundId: string, lang: BlurbLang = "en"): string {
  * phone mix with the sound's own drums, matched to -23 LUFS on the phone model; public/audition/clips.json the measurements).
  */
 export const AUDITION_SOUNDS: readonly string[] = [
-  "harpsichordSampled", "pianoSampled", "chamberOrgan", "accordion",
-  "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "vaudeville", "fluteHarp", "orchestraOrgan",
+  "harpsichordSampled", "pianoSampled", "chamberOrgan",
+  "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "fluteHarp", "orchestraOrgan",
   "chip", "gameboy", "super16", "sid64",
   "analog", "berlinSchool", "tomita",
   "vocalSynth", "soloVoices",
   // D1310: CAPELLA's two, on their own phrase (the Mass's: Cum Sancto Spiritu's first bars; I/2 has no words to sing).
   "capella", "capellaChoir",
+  // D1318: CAPELLA · RECORDED's, the recorded Gloria's choir entering (bar 29).
+  "capellaRec",
 ];
 
 /** A sound's audition clip, relative to the page (fetched only when the player taps it: never preloaded, never in sample memory); null for a sound without one. */
