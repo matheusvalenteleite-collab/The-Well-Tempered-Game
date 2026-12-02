@@ -33,6 +33,28 @@ section names only in the LISTEN panel, fading. Phase 0 (the engine: D1291-D1293
 the owner's ear (D1294: https://claude.ai/artifact/Xtf8KcPHXEEmgnck6tUfa6, recommended B). Next: phase 1, the MVP in the developer
 view only; players get LISTEN only after the owner has tried it.
 
+## Selection screen without the pop-up (owner, 2 December 2026; design first)
+
+The owner: "i don't like the existence of the popup screen which shows when you click on a piece in the selection screen. instead.
+i think this is how things should work: clicking on a piece in the middle screen highlights it, and changes the right column, which
+is where you have the play button and everything else needed. thus, i believe we will completely eliminate the need for this
+intermediary popupscreen." The coordinator agrees: one tap selects and shows everything; PLAY or LISTEN starts, so no accidental
+starts and one screen fewer. To design: (1) what the pop-up holds today (MORE BACH's PlayPop: sound, tempo, drums, CLEAR VOICE, LISTEN,
+the piece's notes) and where each goes in the right column; (2) room at 667x375 (a narrow right column: fold rarely used settings
+under one button, as the owner asked for LISTEN's voice buttons); (3) the WTC selection, MORE BACH, the prelude/fugue pair and the
+lessons made consistent; (4) the overlap check over every piece card (from LISTEN's round) kept. Mockups at phone size before a build.
+
+## Favourites: a star on every piece, and a filter (owner, 2 December 2026; design first)
+
+The owner: "the player can check a star on all pieces of the game (this is a 'favorites' feature). one can then restrict selection
+pieces to one's liked pieces. think through this idea on how best to implement in coordination with the whole of the game." To
+design with the pop-up's removal above: (1) the star in the right column of the selected piece (and perhaps on the card itself,
+small, only once starred, as no words in play applies only to play); (2) one filter, FAVOURITES, beside the existing selection
+views, across WTC, MORE BACH (all its areas) and the lessons, kept when the player moves between areas; (3) storage: the device's
+saved progress (the same place as bests and takes), surviving updates, with the stars kept per piece id (stable ids, so renamed or
+moved pieces keep their star); (4) an empty filter says how to star a piece, once, without clutter; (5) LISTEN and the favourites
+together (a novice stars what they liked hearing). Mockups with the pop-up's removal, one build.
+
 ## To consider: BEATLES's fourth voice (owner, 2 December 2026; options first, nothing built)
 
 The owner: "BEATLES sounds nice, but I'm not sure if PIANO was the best choice for the fourth voice. I think I'd have preferred a
