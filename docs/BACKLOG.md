@@ -95,6 +95,21 @@ section names only in the LISTEN panel, fading. Phase 0 (the engine: D1291-D1293
 the owner's ear (D1294: https://claude.ai/artifact/Xtf8KcPHXEEmgnck6tUfa6, recommended B). Next: phase 1, the MVP in the developer
 view only; players get LISTEN only after the owner has tried it.
 
+## To try when the print reading resumes: LEGATO 2, an open sheet-music reader (owner, 2 December 2026; a trial, nothing adopted)
+
+The owner asked whether https://github.com/guang-yng/legato is worth including. What it is (README, 2 Dec): "LEGATO 2" (NeurIPS 2026),
+optical music recognition: a page image or PDF in, ABC notation out (MusicXML via MuseScore), text in the score too; a line detector
+then a transcriber per system. Code MIT (the badge; LICENSE.md not read); weights released on Hugging Face (guang-yang/legato-2), their
+licence not stated; needs a CUDA GPU (CPU works, slowly); claimed error (OMR-NED, lower better) 17-37 on its benchmarks, well ahead
+of Audiveris but still far from error-free.
+Why it may matter: the keyboard suites' print reading (docs/research/KEYBOARD-SUITES-PRINT-READING.md) is done by eye from the
+Bach-Gesellschaft scans, page by page, and is the most token-hungry routine work in the project; LEGATO could give a machine first
+pass of the notes and signs to diff against our other sources, so a session reads only the disagreements. It would never replace
+the print as the authority (the owner's rules: notes and ornaments from the print), only point at where to look.
+The trial (small, a cheaper model): run it on the BG pages already read by eye (Partita 4's Ouverture, Partita 6's Toccata) and
+measure against our hand readings how many notes and ornament signs it gets right and how many it invents; check the weights'
+licence; check whether it runs here without a GPU in reasonable time. Adopt only if it catches the signs reliably.
+
 ## The music box: choir and orchestra told apart (owner, 2 December 2026; analysis first; next when a design session is free)
 
 The owner: "the music box ought somehow to distinguish between orchestra and choir in some kind of clever way. Inspiration may come
