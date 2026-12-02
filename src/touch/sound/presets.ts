@@ -848,6 +848,29 @@ export const PRESETS: Preset[] = [
  */
 export const TRAVERSO: Preset = { id: "traverso", name: "TRAVERSO", slots: ["traverso", "traverso", "traverso", "organFlute", "organFlute"], room: 0.2 };
 
+/**
+ * D1307: the soloists of the arias and duets lifted to the choruses' margin over the orchestra (the owner: the voices "a tiny bit louder
+ * than orchestra", D1305): measured on a phone (each part rendered alone, 25 bars from the first sung note, K-weighted, only where the
+ * singer sings), the choruses' singers +1.6 to +2.6 LU over the orchestra, a soloist alone -2.4 to +1.5; each lifted (dB on the solo
+ * singers' seats: a level by movement, never by the notes) to +2, then +1.0 to +2.0 once the continuo came up with it (below). Christe
+ * (+4.4, two sopranos over the violins alone) unchanged.
+ */
+export const CAPELLA_SOLO_LIFT_DB: Readonly<Record<string, number>> = { "bwv232-06": 4.4, "bwv232-08": 1.5, "bwv232-10": 3.7, "bwv232-11": 4.2, "bwv232-15": 1.2, "bwv232-19": 2, "bwv232-24": 0.5, "bwv232-26": 1.6 };
+/** D1307 with D645 (the bass within 6 LU of the loudest voice on a phone): the continuo lifted where the soloist's lift took it past 5.5 LU. */
+export const CAPELLA_CONT_LIFT_DB: Readonly<Record<string, number>> = { "bwv232-06": 3.2, "bwv232-10": 2.8, "bwv232-11": 4, "bwv232-15": 0.7, "bwv232-19": 0.3 };
+const CAPELLA_SOLOISTS: ReadonlySet<string> = new Set(["capSop", "capAlt", "capTen", "capBas"]);
+const CAPELLA_CONTINUO: ReadonlySet<string> = new Set(["capContinuo", "capContinuoPizz"]);
+function capellaSoloLift(pieces: NonNullable<Preset["pieces"]>): NonNullable<Preset["pieces"]> {
+  return Object.fromEntries(
+    Object.entries(pieces).map(([id, byN]) => {
+      const db = CAPELLA_SOLO_LIFT_DB[id];
+      if (!db || !byN) return [id, byN];
+      const g = 10 ** (db / 20), gc = 10 ** ((CAPELLA_CONT_LIFT_DB[id] ?? 0) / 20);
+      const lift = (st: readonly [PatchId, number, number?]) => (CAPELLA_SOLOISTS.has(st[0]) ? g : CAPELLA_CONTINUO.has(st[0]) ? gc : 1);
+      return [id, Object.fromEntries(Object.entries(byN).map(([n, seats]) => [n, seats!.map((st) => (lift(st) === 1 ? st : ([st[0], st[1], (st[2] ?? 1) * lift(st)] as const)))]))];
+    }),
+  );
+}
 /** D1270: CAPELLA's line-ups (Preset.pieces): the Mass's Kyrie I and Cum Sancto Spiritu in score order, then the doubling seats. */
 function capellaPreset(id: string, name: string, choir: boolean): Preset {
   const [S, A, T, B] = choir ? ["capSopChoir", "capAltChoir", "capTenChoir", "capBasChoir"] : ["capSop", "capAlt", "capTen", "capBas"];
@@ -868,7 +891,7 @@ function capellaPreset(id: string, name: string, choir: boolean): Preset {
       5: [[S, -0.18], [A, -0.06], [T, 0.06], [B, 0.18], ["capContinuo", 0.04]],
     },
     // D1278: every movement of the Mass (capella-seats.ts, the orchestra session's).
-    pieces: capellaPieces(S, A, T, B),
+    pieces: capellaSoloLift(capellaPieces(S, A, T, B)),
   } as Preset;
 }
 
