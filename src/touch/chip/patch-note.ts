@@ -12,7 +12,7 @@ import type { TremulantParts } from "./timbre.ts";
 import type { Chip } from "../chip.ts";
 import { handsPatch, type PatchParts } from "./hands.ts";
 import { handsBold, handsChain } from "./hands-bold.ts";
-import { BREATH_LAB, STOP_LAB } from "../synth-lab.ts";
+import { BREATH_LAB, STOP_LAB, SYNTH_TRILL } from "../synth-lab.ts";
 import { SID } from "../synth-hands.ts";
 
 /**
@@ -152,6 +152,14 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   }
   /** Every oscillator whose pitch moves with the note (the carriers and, D297, the modulators). */
   const tuned = [...oscs, ...mods.map((m) => m.o)];
+  // D1287 (SYNTH_TRILL.oneTone): an ornament as one tone, its pitch moved note to note (Play.steps), each oscillator's own detune kept.
+  if (p.steps?.length) {
+    const tau = (p.stepGlide ?? SYNTH_TRILL.glide) / 3;
+    for (const o of tuned) {
+      const d0 = o.detune.value;
+      for (const s of p.steps) o.detune.setTargetAtTime(d0 + s.cents, Math.max(t, s.at), tau);
+    }
+  }
   // D302, a portamento into a joined note (Patch.slide: TOMITA's whistle, TRACKER's tone portamento).
   if (pt.slide && p.legato && p.from !== undefined && p.from !== midi) {
     for (const [i, n] of oscs.entries()) {
@@ -310,11 +318,15 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
   const hsTrim = hk ? bag.add(ctx.createGain()) : null;
   if (hsTrim) src = src.connect(hsTrim);
   const g = bag.add(ctx.createGain());
-  const a = Math.max(0.002, pt.amp.a * (1 + (p.soft ?? 0) * 4) * (1 - (p.crisp ?? 0) * 0.5));
+  const a0 = Math.max(0.002, pt.amp.a * (1 + (p.soft ?? 0) * 4) * (1 - (p.crisp ?? 0) * 0.5));
+  // D1287 (SYNTH_TRILL.fit): a short note's attack and release inside it (they ran in the wrong order: silence, then a late blip and a click).
+  const fit = SYNTH_TRILL.fit && !tail;
+  const a = fit ? Math.max(0.002, Math.min(a0, (end - t) * 0.4)) : a0;
   const st = pt.steps;
   const sus = st ? (peak * st.to) / st.from : peak * pt.amp.s;
   // D302: joined to the next: held to the crossfade, not released before it.
-  const relAt = Math.max(t + a + 0.02, end - (p.tie ? Math.min(pt.amp.r, p.tie / 2) : pt.amp.r));
+  const relAt0 = Math.max(t + a + 0.02, end - (p.tie ? Math.min(pt.amp.r, p.tie / 2) : pt.amp.r));
+  const relAt = fit ? Math.max(t + a, Math.min(relAt0, end - 0.004)) : relAt0;
   g.gain.setValueAtTime(0, t);
   if (p.legato && !pluck) g.gain.linearRampToValueAtTime(sus || peak * 0.7, t + 0.02);
   else {
