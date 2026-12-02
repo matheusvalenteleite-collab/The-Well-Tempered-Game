@@ -315,8 +315,16 @@ doublings, a trumpet note and a timpani ring; never a principal singer, the cont
 **Unused, kept:** the VSCO non-vibrato violone and flute sets (capViolone, capFluteNV; D1275), `Patch.sub` (a line an octave below),
 the wind-art rows baroqueFlute/Bassoon/Trumpet/Horn.
 
+**2 Dec night (D1278):** the owner liked page 3 ("i like it! cool!"). The orchestra's line-up for every movement of the Mass is in
+`src/touch/sound/capella-seats.ts` (`capellaPieces`, the one source presets.ts reads; CAPELLA 2 builds the singers on it): Bach's
+instrument on every line and every colla parte doubling, trumpets and timpani, the Quoniam's horn and bassoons, the arias' obbligati,
+the Domine Deus's continuo pizzicato (to check against the Dresden parts), soloists in the arias on both sounds. Measured on a phone,
+every movement: no singer's or continuo's note ever cut. Memory: the continuo cello, violins, viola, flute and trumpets on CAPELLA's own
+copies of their sets kept to their looped length (capCello, capVln, capVla, capFl, capTpt; the same sound, -102 dB); the biggest
+chorus Et in terra pax 60.5/61.3 MB, the rest at or under ~60. Test: test/d1278-capella-seats.test.ts.
+
 **Next:**
-1. The owner's verdict on the joint CAPELLA page (the singers session assembles it with this orchestra).
+1. The owner's verdict on CAPELLA's morning page (CAPELLA 2's: Gloria, Et resurrexit, Qui sedes, Domine Deus, Credo, Quoniam).
 2. The line-up by piece for Bach's other vocal and orchestral works: the cantatas, the Passions, the Magnificat, the orchestral
    suites, the Brandenburgs. CAPELLA's seats are per piece (presets.ts capellaPreset `pieces`, the singers session's file); the
    orchestra's patches cover strings, flutes, oboes, oboes d'amore, bassoon, trumpets, horn and timpani. Missing: recorders, oboe da
