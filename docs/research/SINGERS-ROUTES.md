@@ -90,3 +90,34 @@ page: https://claude.ai/artifact/1txLWTQ4M5qrP2mCaBbei9
 - eCantorix: https://github.com/divVerent/ecantorix
 - Synthesizer V free/trial editions: https://dreamtonics.com/download-free-trials ; ACE Studio languages: https://docs.acestudio.ai/singing-languages
 - Cantai: https://www.musehub.com/muse-sounds/cantai , https://cantai.app/faq ; Cantāmus: https://www.upf.edu/web/mtg/news/-/asset_publisher/WM181VyAQipW/content/voctro-labs-launches-cantamus-a-successful-result-of-the-trompa-project
+
+## Round 2 (D1323-D1324, 2 Dec 2026): the owner's reply, and casting a choir
+
+**The owner on page 1:** B and C sound "like a thousand times more" like a person; too much like a pop singer (which could suit a
+future POP BAND-style sound); the AI soprano "struggled on the highest notes"; "let me hear the next step", and other free AI singers
+in every range.
+
+**The next step (voice conversion to CAPELLA's own soprano) was blocked again** by the session's safety check (running Seed-VC's
+downloaded code). Not worked around. It can run on the owner's computer (Seed-VC or RVC; the reference recording is ready:
+VocalSet f7's "Dona nobis pacem", straight), or here if the owner allows it in the session's permission settings.
+
+**Found: the UFR pack** (UTAU French Resources, free download: https://utaufrance.com/en/diffsinger-ufr-pack-download/): one
+DiffSinger model ("Millefeuille", Italian phonemes among its 15 languages) with about 40 community singers and 113 voice colours,
+each a small file. All are pop or character voices; one has an "Opera" colour (Yura), one is billed "a powerful soprano" (Saiun),
+one an alto by design (Mimosa, E3-E5). **Terms differ by singer:** most allow non-commercial songs with credit; Saiun allows even
+monetised songs with credit; the TGM voices (Tiger, Triton) need a paid licence only for commercial use; the Fraloids voices and
+Juliet forbid use outside the OpenUtau editor and any AI training, so a game render of them would be made in OpenUtau or with
+permission; none may be redistributed (the game would ship only rendered audio, credited). Other catalogue voices (UtauDB: Aceloid
+tenor, Kiiro bass-baritone, Nishiren contralto) sit behind manual download hosts and were not tried.
+
+**Casting, measured:** every voice tried (11 tenor/bass candidates on bars 1-4, 6 sopranos on bars 37-40) sang every note within
+20 cents of A = 415 Vallotti (median 2-5 cents), one passing note excepted, high notes included; so the AI soprano's trouble at the
+top is tone, not tuning. Tenors and basses were chosen for the lowest vocal-tract resonances (the deepest, fullest voices).
+
+**Page 2:** https://claude.ai/artifact/UV6B6bXWzhjqtv6kb7RLrU: six sopranos on the high bars (today's, Chiaki as before, Chiaki
+set darker and firmer: gender 0.15, tension +0.3, expressiveness 0.5; Yura Opera; Saiun; Juliet; Lyse); bars 1-4 by today's
+CAPELLA singers against an AI choir (S1 Saiun, S2 Yura Opera, A Mimosa Adult, T Luther, B Triton Deluge); three candidates a part,
+each alone.
+
+**Where this points:** casting from community voices gives a convincing, human ensemble now, but a pop one. A Baroque one needs
+route 2 (conversion to classically trained singers' timbres, VocalSet's twenty) or route 3 (training on classical data).
