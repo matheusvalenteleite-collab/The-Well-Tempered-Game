@@ -277,7 +277,12 @@ CAPELLA (soloists), CAPELLA CHOIR (three to a part), CAPELLA 440 (comparison) fo
 
 **Done since (2 Dec):** real consonants, measured vibrato, CAPELLA CHOIR on real sections (Choral Singing Dataset; `voxChoir*`, SampledInstrument.fallback to the soloist), memory to the ceiling (16 kHz, 2.3 s), page 3 https://claude.ai/artifact/RLRyDeXYL9dDChK5BnBq1H (with the orchestra session's D1277; ARTIC adds `short`).
 
-**Next, in order:** the owner's verdict on page 3; the iPhone trial (D1274); the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
+**The iPhone trial (D1274), on dev from 2 Dec:** the developer view's SETTINGS › CAPELLA (TRIAL), OFF by default, unlocked devices
+only (`src/bench/capella-trial.ts`; SoundFold's `extra`): ON, MORE BACH › MASS IN B MINOR › KYRIE I and CUM SANCTO offer
+CAPELLA (TRIAL) and CAPELLA CHOIR (TRIAL) in ⚙ SOUND. CAPELLA ships to players only after a whole big chorus has run on the owner's
+iPhone without a crash or reload. **This session paused here (2 Dec, its context long).**
+
+**Next, in order:** the owner's verdict on page 3 and on the iPhone trial; the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
 (push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
 default by piece (choir in the big choruses, soloists in arias); then the other movements and cantatas.
 
