@@ -641,8 +641,8 @@ const JAZZ_NOTES: Record<string, Record<string, { cents: number; len: number; ph
 const ROCK_CENTS: Record<string, Record<string, number>> = {
   // D1267: Jeff Learman's jRhodes3d (rhodes3d/, a 1977 Fender Rhodes Mark I Stage 73, samples CC BY 4.0, for BEATLES' Billy Preston, offered on a listening page; tools/touch/import/rhodes.py): 15 notes F1-C7, the 4th velocity layer.
   rhodes3d: { F1: -1.5, B1: -0.2, E2: 8.7, A2: 4.5, D3: 7.1, G3: 2.9, B3: 2.1, D4: 5.0, F4: -0.2, B4: 3.9, E5: 4.6, A5: 4.3, D6: 3.8, G6: 5.2, C7: 4.2 },
-  // D1266: the black Hofner Club of Black And Green Guitars (hofnerGuitar/, CC0, E2-C#6, tools/touch/import/hofner.py: tuning by autocorrelation, the hollow body's strings drift tens of cents, the median kept; its trims measured flat, the library's notes are even): the third guitar of BEATLES.
-  hofnerGuitar: { E2: 9.7, G2: 11.9, As2: -14.4, Cs3: -19.6, E3: -9.4, G3: -22.8, As3: 8.2, Cs4: -2.5, E4: -8.2, G4: 4.3, As4: -3.7, Cs5: -9.1, E5: -3.5, G5: 17.0, As5: -0.4, Cs6: -9.3 },
+  // D1266: the black Hofner Club of Black And Green Guitars (hofnerGuitar/, CC0, E2-C#6, tools/touch/import/hofner.py: tuning by autocorrelation, the median over 0.4 s windows; D1268: re-imported from the git blobs, the first import was corrupted noise): the third guitar of BEATLES.
+  hofnerGuitar: { E2: 0.0, G2: 0.7, As2: -2.5, Cs3: -6.6, E3: 6.8, G3: 5.5, As3: 8.8, Cs4: 3.4, E4: 0.7, G4: 2.8, As4: 0.1, Cs5: -2.7, E5: -3.3, G5: -4.5, As5: -6.5, Cs6: -7.6 },
   cleanGuitar: { E2: 10.5, G2: 13.5, As2: 16, Cs3: 8, E3: 10.5, G3: 9.5, As3: 11.5, Cs4: 8, E4: 4.5, G4: 5.5, As4: 2.5, Cs5: -3.5, E5: -7.5, G5: -9.5, As5: -11.5, D6: -15 },
   eguitar: { Cs2: -0.5, E2: -1, A2: 0.5, C3: -1, Ds3: -0.5, Fs3: -1.5, A3: -1, C4: -3, Ds4: -0.5, Fs4: -0.5, A4: 0, C5: -0.5, Ds5: 3, Fs5: 6, A5: 1, C6: 0 },
   rickBass: { E1: 5.5, G1: 11.5, As1: 4, Cs2: -0.5, E2: -2, G2: 3, As2: -2, Cs3: -6.5, E3: -10, G3: -4.5 },
@@ -652,7 +652,7 @@ const ROCK_CENTS: Record<string, Record<string, number>> = {
 };
 const ROCK_DB: Record<string, Record<string, number>> = {
   rhodes3d: { F1: 3.4, B1: 1.2, E2: 0.9, A2: 0.7, D3: -0.9, G3: -0.6, B3: 0.0, D4: -1.5, F4: -4.4, B4: -2.6, E5: -4.3, A5: 0.9, D6: -1.1, G6: 2.0, C7: 4 },
-  hofnerGuitar: { E2: 0.1, G2: 0.1, As2: 0.1, Cs3: 0.1, E3: -0.3, G3: -0.5, As3: -0.2, Cs4: 0.4, E4: -0.1, G4: 0.3, As4: -0.0, Cs5: -0.2, E5: 0.0, G5: -0.2, As5: -0.2, Cs6: 0.4 },
+  hofnerGuitar: { E2: -0.1, G2: -2.0, As2: -0.0, Cs3: -0.4, E3: -0.8, G3: -1.5, As3: 1.0, Cs4: 1.2, E4: -0.1, G4: 4, As4: 1.9, Cs5: -0.9, E5: -0.1, G5: -2.8, As5: -2.8, Cs6: 0.0 },
   cleanGuitar: { E2: -2, G2: -0.5, As2: 1, Cs3: -1.5, E3: 2, G3: -3.5, As3: -3, Cs4: -1, E4: 4, G4: 1.5, As4: 2, Cs5: 4, E5: 4, G5: -3, As5: -3, D6: -5.5 },
   eguitar: { Cs2: 4, E2: 0, A2: -1, C3: -0.5, Ds3: -1.5, Fs3: 1, A3: -1, C4: 0, Ds4: -2, Fs4: -0.5, A4: -3, C5: -1, Ds5: -2.5, Fs5: 3, A5: 3.5, C6: 0.5 },
   rickBass: { E1: -1, G1: -0.5, As1: 0.5, Cs2: 0.5, E2: 1.5, G2: -0.5, As2: 1.5, Cs3: 0.5, E3: -0.5, G3: -1 },
@@ -662,7 +662,7 @@ const ROCK_DB: Record<string, Record<string, number>> = {
 };
 const ROCK_PHONE_DB: Record<string, Record<string, number>> = {
   rhodes3d: { F1: 3.4, B1: 0.4, E2: -2.7, A2: 3.1, D3: -6, G3: 4, B3: 4, D4: 0.3, F4: -1.2, B4: -5.1, E5: -6, A5: -3.1, D6: -3.2, G6: 2.6, C7: 4 },
-  hofnerGuitar: { E2: 0.1, G2: 0.0, As2: 0.1, Cs3: 0.2, E3: -0.2, G3: -0.5, As3: -0.2, Cs4: 0.4, E4: -0.2, G4: 0.5, As4: -0.1, Cs5: -0.2, E5: 0.0, G5: -0.2, As5: -0.2, Cs6: 0.4 },
+  hofnerGuitar: { E2: 0.3, G2: 1.1, As2: -0.5, Cs3: 0.1, E3: 0.3, G3: -3.2, As3: 1.0, Cs4: -1.2, E4: -3.5, G4: 4, As4: 0.7, Cs5: 0.4, E5: 1.2, G5: -2.0, As5: -2.0, Cs6: 1.1 },
   cleanGuitar: { E2: 1, G2: 2.5, As2: 1, Cs3: 1.5, G3: -2.5, As3: -2, Cs4: -2.5, E4: -1.5, G4: -2, As4: -1, Cs5: 1.5, E5: 2, As5: 0.5, D6: 1.5 },
   eguitar: { Cs2: -0.5, E2: -1.5, A2: 1.5, C3: 2.5, Ds3: 1.5, Fs3: -0.5, A3: -1, C4: -0.5, Ds4: -2.5, Fs4: -1.5, C5: 1.5, Fs5: -0.5, C6: 0.5 },
   rickBass: { E1: -2, G1: 0.5, Cs2: 1, G2: 2, As2: -1, Cs3: 1, E3: 0.5, G3: -1.5 },
