@@ -40,6 +40,8 @@ export function down(self: ProtoGame, id: number, c: Contact, ts: number) {
   if (MECH.guitar && self.proto.layout === "bars" && guitarNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch)) h.guitar = new GuitarHand(self.evMs(), h.land, c.w * BAR, fxNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch));
   // D1158 (MECH.synth): the thumb's flick, push and shake on a synthesizer's or chip's note (synthing.ts).
   if (MECH.synth && self.proto.layout === "bars" && handsNow()) h.synth = new SynthHand(self.evMs(), h.land, c.w * BAR);
+  // D1308 (trial): on CAPELLA's singers (Patch.vox) the same push bends the player's sung vowel (vox-bend.ts; flick and shake nothing).
+  else if (self.proto.layout === "bars" && voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch?.vox) h.synth = new SynthHand(self.evMs(), h.land, c.w * BAR);
   self.lastLand[h.k] = h.land;
   self.landNow[c.side] = h.land;
   // D425: the strike's strength, given (the demonstration) or read from the motion sensor just after the touchdown.

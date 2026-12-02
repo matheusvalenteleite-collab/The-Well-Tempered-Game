@@ -282,6 +282,8 @@ only (`src/bench/capella-trial.ts`; SoundFold's `extra`): ON, MORE BACH › MASS
 CAPELLA (TRIAL) and CAPELLA CHOIR (TRIAL) in ⚙ SOUND. CAPELLA ships to players only after a whole big chorus has run on the owner's
 iPhone without a crash or reload. **This session paused here (2 Dec, its context long).**
 
+**Night of 2-3 Dec (CAPELLA 2 session, D1305-D1308):** the owner on page 3 and the trial: "i like it! cool! but make the voices a little bit more front in the mix … just a touch" → D1305 (singers +1.2 dB, a presence lift on the vowel, drier send; live in 3.70's trial). The whole Mass: the orchestra session's line-up by movement (capella-seats.ts, D1278) with the trial switch on all 27 pieces and CAPELLA CHOIR's fallback by vowel (D1306; worst Et in terra pax 60.5 / 61.3 MB); the arias' soloists lifted to the choruses' margin, the continuo with them for D645 (D1307); the player's own line sings the words and the push bends its vowel (D1308, vox-bend.ts; render.cjs PLAYER=, BEND=1). Page 4: https://claude.ai/artifact/TLZBUhmgq55xYXwviBa2pM (voices forward before/after; Gloria, Et resurrexit, Credo on both sounds, Qui sedes, Domine Deus, Quoniam; the player's sung alto plain and bent). Not yet: the printed marks (mass-print.py readings) for movements other than 01 and 12; a default soloists/choir by movement for players.
+
 **Next, in order:** the owner's verdict on page 3 and on the iPhone trial; the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
 (push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
 default by piece (choir in the big choruses, soloists in arias); then the other movements and cantatas.
@@ -313,8 +315,16 @@ doublings, a trumpet note and a timpani ring; never a principal singer, the cont
 **Unused, kept:** the VSCO non-vibrato violone and flute sets (capViolone, capFluteNV; D1275), `Patch.sub` (a line an octave below),
 the wind-art rows baroqueFlute/Bassoon/Trumpet/Horn.
 
+**2 Dec night (D1278):** the owner liked page 3 ("i like it! cool!"). The orchestra's line-up for every movement of the Mass is in
+`src/touch/sound/capella-seats.ts` (`capellaPieces`, the one source presets.ts reads; CAPELLA 2 builds the singers on it): Bach's
+instrument on every line and every colla parte doubling, trumpets and timpani, the Quoniam's horn and bassoons, the arias' obbligati,
+the Domine Deus's continuo pizzicato (to check against the Dresden parts), soloists in the arias on both sounds. Measured on a phone,
+every movement: no singer's or continuo's note ever cut. Memory: the continuo cello, violins, viola, flute and trumpets on CAPELLA's own
+copies of their sets kept to their looped length (capCello, capVln, capVla, capFl, capTpt; the same sound, -102 dB); the biggest
+chorus Et in terra pax 60.5/61.3 MB, the rest at or under ~60. Test: test/d1278-capella-seats.test.ts.
+
 **Next:**
-1. The owner's verdict on the joint CAPELLA page (the singers session assembles it with this orchestra).
+1. The owner's verdict on CAPELLA's morning page (CAPELLA 2's: Gloria, Et resurrexit, Qui sedes, Domine Deus, Credo, Quoniam).
 2. The line-up by piece for Bach's other vocal and orchestral works: the cantatas, the Passions, the Magnificat, the orchestral
    suites, the Brandenburgs. CAPELLA's seats are per piece (presets.ts capellaPreset `pieces`, the singers session's file); the
    orchestra's patches cover strings, flutes, oboes, oboes d'amore, bassoon, trumpets, horn and timpani. Missing: recorders, oboe da
