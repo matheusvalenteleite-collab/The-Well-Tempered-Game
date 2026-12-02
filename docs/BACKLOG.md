@@ -3,6 +3,19 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## NEXT SESSION: POP CHOIR's playable prototype (handoff from the singing session, 3 Dec 2026; its block D1340-D1349, next free D1343)
+
+Read docs/research/SINGERS-ROUTES.md (rounds 1-5) and D1320-D1324, D1340-D1342 first. **Settled:** every POP CHOIR line is sung in
+advance by the AI singers, the player's included (D1342; a live sampled voice was rejected: "awful"); cast Saiun (S), Mimosa (A),
+Luther (T), Tiger Royal (B); Fugue I/1 first; the band's road is D1312's recorded pilot (three tempo steps). **To do:** a short
+playable prototype, shown to the owner before any build, of how the player's prepared line answers the thumbs (a touch early or late,
+an early lift, a miss), then the build. **Tools:** `tools/research/singers/` (dump.cjs for the score; ds_any.py renders any OpenUtau
+DiffSinger voicebank, `syl=pop|swingle|plain|words`; mix.py; judge.py; README). The voicebanks are downloads, never committed: Chiaki
+(huggingface.co/chiakic/chiaki-diffsinger), the UFR pack (utaufrance.com/en/diffsinger-ufr-pack-download/, two Google Drive zips), the
+others' links in SINGERS-ROUTES.md. Rendering costs about one CPU-second per sung second; run 3 at once. **Terms (D1341):** Saiun and
+Mimosa only "within OpenUtau" and no religious content (ask their makers before the Mass); render final POP CHOIR audio in OpenUtau or
+with permission. **Open for the owner:** voice conversion to CAPELLA's recorded singers is blocked in this environment (D1322, D1324).
+
 ## AI SINGERS: POP CHOIR approved; then SWINGLE SISTERS, POP BAND; CAPELLA's Baroque cast (owner, 3 December 2026; D1320-D1323)
 
 Free AI singers (DiffSinger voicebanks) rendered from the score "have drastically improved the quality of our vocal instruments".

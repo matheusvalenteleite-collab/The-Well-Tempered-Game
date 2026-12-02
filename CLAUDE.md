@@ -24,6 +24,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - Legato = passing a note from thumb to thumb; never teach hold-and-lift. Don't offer dull lines as the player's part.
 - Live hit-tests at 932×430 and 667×375. Invented names only for the WTC pieces. MORE BACH stays behind the ricercar.
 - **No sound change ships without the owner listening** (a listening page with A/B clips); pure level refits that fix a rule violation may ship without that.
+- **A listening page is checked by machine before the owner hears it** (sessions cannot hear; three pages failed on 2 Dec): each clip must contain the part it tests (note counts), each tested part rendered ALONE must sound as notes (a clear fundamental at the written pitches, little noise: no hiss, no silence, no wrong instrument), variants must differ from A where they claim to, and no line may mask the others (not loudness alone: heavy distortion passed a loudness check and buried the polyphony).
 - **Classical instruments play only as their players can** (a lute's long leap is a fresh pluck, a harp never slides); synthesized sounds are free to try anything (D1108).
 - ZELENKA TRIO, FLUTE & HARP and BACH BRASS stay (D1067; a player's favourites). "Drag"/"slide" = vertical, "sway" = sideways (D1068).
 - Whenever the owner must download something, give the exact link (D1113).
