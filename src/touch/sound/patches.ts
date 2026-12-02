@@ -671,6 +671,8 @@ export const PATCHES = {
   // through a little tape, centre-left (lane hofner). It was fuzzed first (PSYCH's pedal): the owner, "it sounds horrible, not even musical, the fuzz dominated the whole
   // thing … beware of a way too distorted instrument in a polyphonic game": no fuzz now. a3Keys (the rock piano, D1262) stays, unused.
   a3Hofner: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.3 }], filter: { freq: 4, q: 1, env: 2, envDecay: 0.12 }, amp: { a: 0.003, d: 1.2, s: 0, r: 0.1 }, send: ABBEY2_SEND, level: 0.16, sample: "rockGuitar3", one: {}, lane: "hofner" }),
+  // D1267: Billy Preston's Rhodes (the real jRhodes3d recording; offered on the BEATLES listening page, in no sound yet): the rock voice's seat on five voices if he picks it.
+  a3Rhodes: P({ osc: [{ wave: "fmPiano" }, { wave: "sine", detune: 3, gain: 0.35 }], filter: { freq: 5, q: 0.6, env: 2.6, envDecay: 0.25 }, amp: { a: 0.002, d: 1.3, s: 0, r: 0.12 }, send: ABBEY2_SEND, level: 0.5, sample: "rhodesKeys", one: PIANO_ONE, lane: "keys" }),
   a3Bass: P({ osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.7 }], filter: { freq: 3, q: 1, env: 1.5, envDecay: 0.1 }, amp: { a: 0.004, d: 1, s: 0, r: 0.08 }, send: ABBEY2_SEND * 0.3, level: ABBEY2_LEVEL.bass, sample: "rockBassHeld", one: {}, phoneLift: ROCK_BASS_PHONE_LIFT, lane: "bass", phoneExcite: ABBEY2_BASS_PHONE_EXCITE }),
   // D586, BERLIN SCHOOL. D805 (the owner: "The BERLIN preset has a lot of potential … improve it"; D800's diagnosis: the
   // lead and the sequencer nearly sines after their attacks, the string machine lost on a phone, the voices alike): rebuilt as

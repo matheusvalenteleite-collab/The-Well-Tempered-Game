@@ -16,7 +16,7 @@ if ('${w}' === 'T12') {
 }
 if ('${w}' === 'RHO') {
   FX.BAND_CHAINS.beatles.lanes.keys = [{ kind: 'tape', drive: 1.3, rolloff: 7500 }, { kind: 'place', pan: 0.25 }];
-  PATCHES.bRhodes = { ...PATCHES.b2Rhodes, lane: 'keys', send: PATCHES.a2Guitar.send, level: ${lev} };
+  PATCHES.bRhodes = { ...PATCHES.a3Rhodes, level: ${lev} };
   const sw = (sl) => sl.map((s) => [s[0] === 'a3Vox' ? 'bRhodes' : s[0], ...s.slice(1)]);
   b.by = { ...b.by, 5: sw(b.by[5]) };
   b.pieces = Object.fromEntries(Object.entries(b.pieces ?? {}).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([n, sl]) => [n, sw(sl)]))]));
