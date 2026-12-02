@@ -11,6 +11,8 @@ import { ORGAN_TRILL_PIECES, organistTrill, realiseHeld, trillPlan } from "../..
 const TRILL_KEY_OVERLAP = 0.015;
 import { follow, joins } from "../../touch/phrasing.ts";
 import { MECH } from "../mechanics.ts";
+import { SYNTH_TRILL } from "../../touch/synth-lab.ts";
+import type { Patch } from "../../touch/sound.ts";
 import { choroFluteOn, choroTongued } from "../../touch/choro-flute.ts";
 import { windJoin, windOf } from "../../touch/wind-art.ts";
 import { wholeAsks } from "../../touch/whole-marks.ts";
@@ -315,7 +317,22 @@ export function step(self: ProtoGame): boolean {
       if (sd) self.band.push({ sd, until: end + 0.6, end });
       continue;
     }
-    if (made && madeFrom) {
+    // D1287 (SYNTH_TRILL.oneTone): an ornament on a sustained synthesized patch (no recording, no pipe) as one tone whose pitch moves.
+    const synthOne = SYNTH_TRILL.oneTone && !made && !trillMode && !ptr && !!orn && parts.length >= 2 && !n.band && oneToneSynth(vv.patch);
+    if (synthOne) {
+      const base = parts[0][2];
+      const lastP = parts[parts.length - 1];
+      const start = Math.max(ch.ctx.currentTime, self.timeAt(parts[0][0]) + sh.nudge);
+      const end = self.timeAt(lastP[0] + lastP[1]) + sh.nudge + sh.over + ext;
+      const steps = parts.slice(1).map(([pon, , pm]) => ({ at: Math.max(start, self.timeAt(pon) + sh.nudge), cents: (pm - base) * 100 }));
+      const shortest = Math.min(...parts.slice(0, -1).map(([pon, pdur]) => self.timeAt(pon + pdur) - self.timeAt(pon)));
+      const art: Play = { ...(jn.legato ? { legato: true, from: jn.from } : {}), ...(jn.tie ? { tie: jn.tie } : {}), ...(jn.final ? { final: true } : {}), ...(jn.apart ? { apart: true } : {}), ...(jn.vel !== undefined ? { vel: jn.vel } : {}), ...(jn.roomMul ? { roomMul: jn.roomMul } : {}) };
+      const sd = ch.note(base, start, end - start, vv, { ...sv.play, ...art, ...bowIn, ...(!ext ? bowOut : {}), level: follow(sh, self.feel) * (sv.play.level ?? 1) * bal * fdb, ...(cl ? { colour: cl } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(sg ? { stage: sg } : {}), ...(spare ? { spare } : {}), steps, stepGlide: Math.min(SYNTH_TRILL.glide, shortest * 0.25) });
+      if (sd) {
+        self.band.push({ sd, until: end + 0.6, end });
+        if (ext) self.bandT!.hold(hx, sd, lastP[0] + lastP[1], sh.over + sh.nudge);
+      }
+    } else if (made && madeFrom) {
       const start = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge);
       const end = self.timeAt(n.on + n.dur * sh.hold) + sh.nudge;
       const longTrill = end - start >= MECH.trillGrowMinS;
@@ -455,4 +472,9 @@ export function sweepMisses(self: ProtoGame, now: number, before = Infinity) {
     // D419 (the audit): MISS on the bar whose turn it was (it showed on the right bar always).
     self.grade = { text: "MISS", at: performance.now(), side: self.thumbNext() ?? undefined };
   }
+}
+
+/** D1287: a sustained synthesized patch (oscillators, no recording, no pipe, not plucked): its ornaments can be one tone (SYNTH_TRILL.oneTone). */
+export function oneToneSynth(pt: Patch | null | undefined): boolean {
+  return !!pt && !pt.sample && !pt.pipe && !!pt.osc?.length && pt.amp.s > 0 && !pt.vox;
 }
