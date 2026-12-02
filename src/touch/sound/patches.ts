@@ -3,7 +3,8 @@ import { ACC_SEND, ABBEY_GUITAR_SHELF, ABBEY_PIANO_SHELF, ABBEY_SEND, ABBEY2_BAS
 import type { Patch } from "./patch-types.ts";
 import { CAPELLA_PATCHES } from "./capella.ts";
 
-const TWELVE_COURSES = { split: 59, unison: { gain: 0.9, cents: 6, delay: 0.004, shelf: 2 }, octave: { gain: 1.0, shelf: 4 } } as const;
+// D1348: a twelve-string's courses: the octave strings a few cents sharp (thin strings, never quite in tune), the unison twin a touch later and flatter.
+const TWELVE_COURSES = { split: 59, unison: { gain: 0.85, cents: 5, delay: 0.006, shelf: 2.5 }, octave: { gain: 0.9, shelf: 4, cents: 3 } } as const;
 export const PATCHES = {
   // Strings and winds (ACOUSTIC).
   violin: P({ osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }, { wave: "saw", detune: 7, gain: 0.3 }], filter: { freq: 4.5, q: 0.7, env: 1.4, envDecay: 0.2 }, amp: { a: 0.06, d: 0.2, s: 0.85, r: 0.14 }, vib: { depth: 10, rate: 5.2, delay: 0.3 }, level: 0.42 }),
@@ -675,8 +676,8 @@ export const PATCHES = {
   a3Hofner: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.3 }], filter: { freq: 4, q: 1, env: 2, envDecay: 0.12 }, amp: { a: 0.003, d: 1.2, s: 0, r: 0.1 }, send: ABBEY2_SEND, level: 0.27, sample: "rockGuitar", one: { courses: TWELVE_COURSES }, lane: "twelve" }),
   // D1267: Billy Preston's Rhodes (the real jRhodes3d recording; offered on the BEATLES listening page, in no sound yet): the rock voice's seat on five voices if he picks it.
   a3Rhodes: P({ osc: [{ wave: "fmPiano" }, { wave: "sine", detune: 3, gain: 0.35 }], filter: { freq: 5, q: 0.6, env: 2.6, envDecay: 0.25 }, amp: { a: 0.002, d: 1.3, s: 0, r: 0.12 }, send: ABBEY2_SEND, level: 0.5, sample: "rhodesKeys", one: PIANO_ONE, lane: "keys" }),
-  // D1347: Paul's Hofner 500/1 violin bass: the fingered neck-pickup Washburn (hofnerBass/), round and short, no held-note sustain.
-  a3Bass: P({ osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.7 }], filter: { freq: 3, q: 1, env: 1.5, envDecay: 0.1 }, amp: { a: 0.004, d: 1, s: 0, r: 0.08 }, send: ABBEY2_SEND * 0.3, level: ABBEY2_LEVEL.bass * 0.87, sample: "paulBass", one: {}, phoneLift: ROCK_BASS_PHONE_LIFT, lane: "bass", phoneExcite: ABBEY2_BASS_PHONE_EXCITE }),
+  // D1348: the owner chose the twelve-string only (page Var2BToPZZtwb6aNnJULHi): the bass stays the held picked one; the new bass is the sample "paulBass" (hofnerBass/), kept for later.
+  a3Bass: P({ osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.7 }], filter: { freq: 3, q: 1, env: 1.5, envDecay: 0.1 }, amp: { a: 0.004, d: 1, s: 0, r: 0.08 }, send: ABBEY2_SEND * 0.3, level: ABBEY2_LEVEL.bass, sample: "rockBassHeld", one: {}, phoneLift: ROCK_BASS_PHONE_LIFT, lane: "bass", phoneExcite: ABBEY2_BASS_PHONE_EXCITE }),
   // D586, BERLIN SCHOOL. D805 (the owner: "The BERLIN preset has a lot of potential … improve it"; D800's diagnosis: the
   // lead and the sequencer nearly sines after their attacks, the string machine lost on a phone, the voices alike): rebuilt as
   // D803's CLEAR, the voices told apart by their attacks and spectra: a hollow pulse lead with a soft attack and a little

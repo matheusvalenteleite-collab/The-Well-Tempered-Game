@@ -144,7 +144,7 @@ export interface Patch {
     lo?: number;
     hi?: number;
     cents?: number;
-    courses?: { split: number; unison: { gain: number; cents: number; delay: number; shelf: number }; octave: { gain: number; shelf: number } };
+    courses?: { split: number; unison: { gain: number; cents: number; delay: number; shelf: number }; octave: { gain: number; shelf: number; cents?: number } };
     /** D365: the keys below `from` lighter, easing over `over` semitones to `db` (a lute's bass courses against a guitar's low strings). */
     low?: { from: number; over: number; db: number };
   };

@@ -28,7 +28,7 @@ test("D1262: every lane BEATLES' patches name is in its chain; the held bass is 
     const lane = (PATCHES[sl[0]] as { lane?: string }).lane;
     if (lane) assert.ok(lane in lanes, `${sl[0]} lane ${lane}`);
   }
-  assert.equal((PATCHES.a3Bass as { sample?: string }).sample, "paulBass");
+  assert.equal((PATCHES.a3Bass as { sample?: string }).sample, "rockBassHeld");
 });
 test("D1262: the seats of the pieces with seats of their own are ABBEY ROAD's with the same players", async () => {
   await loadExtraSeats();
