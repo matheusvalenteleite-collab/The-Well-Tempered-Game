@@ -121,3 +121,45 @@ each alone.
 
 **Where this points:** casting from community voices gives a convincing, human ensemble now, but a pop one. A Baroque one needs
 route 2 (conversion to classically trained singers' timbres, VocalSet's twenty) or route 3 (training on classical data).
+
+## Round 3 (recorded in D1323, 3 Dec 2026): POP CHOIR first, a more Baroque setting, more singers
+
+**The owner on page 2:** "sincerely amazed"; the poppier voices are welcome: "it has always been a desire of mine to have voices in
+the game which are poppier or jazzier or more contemporary", for a SWINGLE SISTERS preset and a POP BAND preset; for the Mass, try
+configuring the pop voices "a bit more baroque"; "Could we start with POP CHOIR as a solo voices band with a poppy character?";
+likes every singer except Chiaki ("doesn't seem to handle SOPRANO very well. Are you sure Chiaki isn't alto?"); Triton Deluge
+"a bit weird on the long low notes": low priority; wants to hear any other singers found.
+
+**Chiaki's range:** her documents state none (no range in readme, character or terms). Page 3 has her on the alto line (bars 1-4,
+B3-C#5) beside page 1's soprano, for the owner's ear.
+
+**One renderer for any voicebank** (`tools/research/singers/ds_any.py`): reads an OpenUtau DiffSinger bank's own dsconfig files
+(acoustic, duration, pitch, variance, vocoder, speakers, languages) and gives each model the inputs it declares; Latin's sounds
+mapped to the bank's languages (Latin, then Italian, Spanish, Japanese, English); a bank whose vocoder is not bundled uses the
+OpenVPI NSF-HiFiGAN in the UFR pack. Made-up syllables for wordless pieces: `syl=pop` (a "da" on a fresh start or a leap, "la"
+within a quick stepwise run; the lowest line on "doo", closing "m" at a phrase end) and `syl=swingle` ("da"/"ba" alternating
+in quick notes).
+
+**Singers added from other distributions** (downloaded and working): Aceloid 01 (male tenor, A#1-C5; non-commercial, credit),
+A.I.CHI / Akiyama Daichi (male, D2-A5; individual commercial use allowed; no sample packs or training from its output), Denji
+(male, F3-D5; credit, non-commercial without permission), Koe Kugo "Moonlight" (credit; no voicebanks from its audio), TORIKO
+(39chan), Hoshine Kei (NEODIVA; "available for free commercial use"). **Found, not tried:** Kiiro Hikuine (bass-baritone D2-B4) and
+WH1SH-P3R (alto) on bowlroll.net, which refuses automated downloads; Nishiren (contralto) on GitHub releases, refused by this
+container's network; Alex Jasiński, Zoru Sagi (NEODIVA's site, no direct file); Táo Kha, REVERIE (MediaFire; Táo Kha's terms forbid
+AI use, REVERIE's voice is a game console's crash noise); Fuwa Maria and Mario (RAR archives, no extractor here); Kurenai, JoNah
+(Google Drive; not fetched yet). Japanese NNSVS/ENUNU voices (Tohoku Kiritan, Namine Ritsu) sing Japanese only.
+
+**How POP CHOIR would enter the game (the plan, to approve):** the same road as CAPELLA's recorded pilot (D1312-D1313): the band's
+lines rendered in advance, one file a line, at the game's three tempo steps (SLOW, NORMAL, FAST), played in sync; the player's
+line live. For the live line, two options: (a) a sampled voice made from the same AI singer (each syllable rendered at every pitch,
+as SOLO VOICES is built from VocalSet), allowed only for singers whose terms permit it (Saiun, Mimosa, Luther and the TGM voices
+to be checked; Fraloids, Juliet, Kugo, A.I.CHI forbid it); (b) the player's own line also pre-rendered and sounded only while
+the player holds the right note. First piece: Fugue I/1 (the four-voice fugue whose ranges suit singers best: bass to E2,
+soprano to C6). Size: about 1 MB a line-minute at 48 kbps mono, so a whole fugue a few MB, streamed when chosen.
+
+**Page 3:** https://claude.ai/artifact/Qm31exBAAaegCKxQTxQ5HX: POP CHOIR on Fugue I/1 bars 1-7 (Juliet, Mimosa, Luther, Tiger
+Royal; A = 440 equal; `syl=pop`); a SWINGLE sketch on Fugue I/2 bars 1-10 (Lyse, Mimosa Sweet, Tiger Mystic; `syl=swingle`, voices
+only); Kyrie I bars 1-4 by today's CAPELLA, the AI choir in its pop setting (Tiger Royal replacing Triton) and two Baroque settings
+(E: expressiveness 0.2, Saiun Mellow and Luther Gentle; F: E with gender 0.12, a slightly older, darker colour); Chiaki on the
+soprano and the alto line; the six singers from other distributions and the 29 UFR singers not yet heard, each on Kyrie I's alto
+and tenor lines (bars 1-4). **Voice list priority:** Triton Deluge low (the owner: "a bit weird on the long low notes").
