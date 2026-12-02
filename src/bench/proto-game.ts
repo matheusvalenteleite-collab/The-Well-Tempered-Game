@@ -11,9 +11,10 @@
  * note of the player's part is played by a touch, a slide (D486) or a slide-in (D488), or it is missed:
  * no note rides (D191's riders, D229's prelude riders and D253's repeated bass are gone).
  */
+import type { RecordedBand } from "./game/recorded-band.ts";
 import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type TouchFugue } from "../touch/fugue.ts";
 import { SHARED_RUNS, sharedRunNotes } from "./shared-runs.ts";
-import { MUSIC_ARTICULATION, musicLengths } from "../touch/music-articulation.ts";
+import { articulationFor, musicLengths } from "../touch/music-articulation.ts";
 import { chordOf, type LaneNote, laneNotes, type LaneOptions, options, strike, windowOf } from "../touch/lanes.ts";
 import { barAcross, barDynamic, contourCue, HOME_LANES, isRepeat, keyPlace, levelOf, type Move, moves, type Options, type Proto } from "./protos.ts";
 import { accompaniment, type OtherNote, subjectMarks } from "../touch/voice-mode.ts";
@@ -487,8 +488,9 @@ export class ProtoGame {
     if (this.others.some((n) => n.as)) this.others = mergeDoublings(this.others, f.voices.length);
     // D1173: the band's articulation by the music where it is the owner's pick (music-articulation.ts: the organ fugues on PIPE ORGAN and
     // BACH BRASS, SM): each note shortened before the phrasing reads it (a doubling of a line, the pedal's 16′ reed, as its line).
-    const ma = MUSIC_ARTICULATION[f.id];
-    if (ma && ma.sounds.includes(preset().id)) {
+    // D1318: or the sound's own (articulationFor: the recorded Gloria's, much less detached).
+    const ma = articulationFor(f.id, preset().id);
+    if (ma) {
       const lens = musicLengths(f, ma);
       this.others = this.others.map((n) => {
         const d = lens.get(`${n.voice}:${n.on}`);
@@ -2704,6 +2706,8 @@ export class ProtoGame {
 
   /** The others' notes sounding or to sound (stopped on quitting; D184). */
   band: { sd: Sounding; until: number; end?: number }[] = [];
+  /** D1318: the band as a recording (recorded-band.ts; CAPELLA · RECORDED on the Gloria), null: the live band. */
+  recBand: RecordedBand | null = null;
 
   stopAll() {
     return stopAll(this);

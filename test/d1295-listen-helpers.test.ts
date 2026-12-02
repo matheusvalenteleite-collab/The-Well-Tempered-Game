@@ -115,6 +115,7 @@ test("D1295: PLAY FROM HERE's unscored run: from the bar, to the end, the same t
 });
 
 import { hearFrom, rateAt, rateBpm, xOfRate, stepRates, RATE_MIN, RATE_MAX, RECORDED_SOUNDS } from "../src/bench/listen.ts";
+import { stepTempi } from "../src/bench/tempo-steps.ts";
 
 test("D1336: the tempo slider: the centre is the game's tempo (a little snap), the left runs to STUDY (half), the right to 1.6×; the maps are inverses", () => {
   assert.equal(rateAt(0), RATE_MIN);
@@ -132,8 +133,14 @@ test("D1336: the tempo slider: the centre is the game's tempo (a little snap), t
   assert.equal(rateBpm(80, 1), 80);
   assert.equal(rateBpm(80, 1.6), 128);
   const st = stepRates("wtc1f01", 80);
-  assert.ok(st.slow < st.normal && st.normal === 1 && st.fast >= st.normal);
-  assert.equal(RECORDED_SOUNDS.size, 0, "no pre-recorded band yet (the CAPELLA recorded pilot adds its sound here)");
+  assert.ok(st.slow < st.normal && st.fast >= st.normal);
+  // D1318: over whichever step was chosen, each rate lands on its step's own tempo (a recording exists at exactly those).
+  const g = stepTempi("bwv232-04")!;
+  for (const base of [g.slow, g.default, g.fast]) {
+    const r = stepRates("bwv232-04", base);
+    assert.deepEqual([rateBpm(base, r.slow), rateBpm(base, r.normal), rateBpm(base, r.fast)], [g.slow, g.default, g.fast]);
+  }
+  assert.deepEqual([...RECORDED_SOUNDS], ["capellaRec"], "the CAPELLA recorded pilot's sound");
 });
 
 test("D1300: HEAR IT FROM BAR n: two bars before the failing bar", () => {

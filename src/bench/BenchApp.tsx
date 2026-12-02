@@ -1,5 +1,7 @@
 import "./drum-presets-link.ts";
 import { createPortal } from "react-dom";
+import { PLAYER_LIFT_DB, RECORDED_BANDS, RecordedBand, loadRecorded, recordedFailed, recordedReady, recordedSeconds, recordedUrl } from "./game/recorded-band.ts";
+import { recordedVoicesNow, setRecordedVoices } from "../touch/sound.ts";
 /**
  * The testbench (D170; D175; D178; D179-D180): prototypes of the instrument tried on the game itself,
  * judged. ⚙ chooses the prototype (protos.ts), the piece (D192: a wheel of the fugues' cards,
@@ -729,6 +731,7 @@ export function BenchApp() {
       // D237: the minimal page's volume.
       if (APP.lite) chip.current.setVolume(readLite().volume);
       prepared.current();
+      preparedRec.current();
     }
     void chip.current.resume();
     return chip.current;
@@ -737,6 +740,10 @@ export function BenchApp() {
   // D190: a recorded ensemble loads the piece's recordings (every voice's pitches; the player's an
   // octave either side for ORGANO PLENO) once there is a sound to decode them into.
   function prepareSound() {
+    // D1319: where the band will be a recording (recorded-band.ts), only the player's own instruments load, at full rate.
+    const ch = chip.current;
+    const ru = ch ? recordedUrl(f.id, soundNow, bpm, played, ch.phone) : null;
+    setRecordedVoices(ru && !recordedFailed(ru) ? played : null);
     void chip.current?.prepare(
       everyNote(f).map((n) => n[2]),
       played.flatMap((v) => (f.voices[v] ?? []).map((n) => n[2])),
@@ -748,6 +755,23 @@ export function BenchApp() {
   const prepared = useRef(prepareSound);
   prepared.current = prepareSound;
   useEffect(prepareSound, [soundNow, f, voice]);
+  // D1319: on a recorded piece's sound a new tempo step may change what loads (the recording's steps: the player's instruments alone).
+  useEffect(() => {
+    if (RECORDED_BANDS[f.id]?.sound === soundNow) prepareSound();
+  }, [bpm]);
+  // D1318: the recorded band's file for this piece, sound, tempo and voice fetched ahead (recorded-band.ts), as the sound's recordings are.
+  function prepareRecorded() {
+    const ch = chip.current;
+    const u = ch ? recordedUrl(f.id, soundNow, bpm, played, ch.phone) : null;
+    // (It cannot be had: the band's own recordings loaded after all, the live band plays.)
+    if (ch && u) void loadRecorded(u, ch.ctx, ch.phone).then((b) => !b && prepared.current());
+    // D1319: and its church for the player's line (Preset.ir).
+    const ir = presetById(soundNow).ir;
+    if (ch && ir) void ch.loadRoom(ir);
+  }
+  const preparedRec = useRef(prepareRecorded);
+  preparedRec.current = prepareRecorded;
+  useEffect(prepareRecorded, [soundNow, f, voice, bpm]);
   // D458: how many takes each piece has (the pop-up's SAVED PERFORMANCES).
   useEffect(() => {
     if (APP.lite) void takeCounts().then(setTakeCount);
@@ -818,6 +842,24 @@ export function BenchApp() {
     game.current = g;
     // D477: a new run: the sound's reported events (music-events.ts) start again with its ticks.
     resetLive();
+    // D1318: the band as a recording (CAPELLA · RECORDED on the Gloria; recorded-band.ts): at once where it has arrived, else from
+    // where the game is when it arrives (the live band until then). Not under KIMIKO, a take, MY FUGUE's takes or a tempo map.
+    const rurl = !kimiko && !lt && !backs.length && !tempoMapSpecOf(f.id) ? recordedUrl(f.id, presetById(soundNow).id, g.bpm, ls ? null : played, ch.phone, { mute: g.o.mute }) : null;
+    // D1319: a run the recording cannot play (a practice speed, a muted voice) while only the player's instruments are loaded: all of them now.
+    if (!rurl && recordedVoicesNow()) {
+      setRecordedVoices(null);
+      prepared.current();
+    }
+    if (rurl) {
+      const take = (buf: AudioBuffer | null, late: boolean) => {
+        if (!buf || game.current !== g || g.recBand) return;
+        g.recBand = new RecordedBand(ch, buf, recordedSeconds(f.id, g.bpm), late ? g.tickAt(ch.ctx.currentTime + g.lookS()) : -Infinity);
+        if (!ls) ch.mine.gain.value *= 10 ** (PLAYER_LIFT_DB / 20);
+      };
+      const ready = recordedReady(rurl);
+      if (ready) take(ready, false);
+      else void loadRecorded(rurl, ch.ctx, ch.phone).then((b) => take(b, true));
+    }
     // D425, THE HARD TAP: each touchdown's strength from the motion sensor (by the calibration kept); none: the strong zone.
     const hardCal = loadHardCal();
     // D506: only with the Lab's hard tap on (MECH.hardTap); off (the game's), the strong zone and no sensor at all.

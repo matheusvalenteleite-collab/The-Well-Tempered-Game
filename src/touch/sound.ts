@@ -26,11 +26,20 @@ export { ORGAN_SAMPLED, RETIRED, WITHDRAWN_D890, PIANO_CREDIT, VOICES_CREDIT, CO
 export { type Drum, grooveHits } from "./sound/grooves.ts";
 
 export const creditFor = (id: string): string | null => CREDITS[presetById(id).id] ?? null;
+/**
+ * D1319: the voices the player plays where the band is a recording (recorded-band.ts; BenchApp sets it before the sound's recordings are
+ * planned): only their instruments load, at full rate (chip/plans.ts). Null: every instrument, as the sound slims them.
+ */
+let recordedVoices: readonly number[] | null = null;
+export const recordedVoicesNow = (): readonly number[] | null => recordedVoices;
+export function setRecordedVoices(v: readonly number[] | null) {
+  recordedVoices = v;
+}
 /** A sound the players may choose (D292: one of the five). */
 /** D1311: CAPELLA and CAPELLA CHOIR are offered to every player on the Mass (D1310, capella-sounds.ts) though they live in PROTOTYPES; without
  * this a chosen CAPELLA fell back to CLASSIC CHIP (the owner, 2 Dec: "i cannot choose capella or caplle achoir … it doesn't behave as the
  * other buttons do"). Which pieces offer them stays with the pickers (pieceExtraSounds). */
-const OFFERED_PROTOTYPES: ReadonlySet<string> = new Set(["capella", "capellaChoir"]);
+const OFFERED_PROTOTYPES: ReadonlySet<string> = new Set(["capella", "capellaChoir", "capellaRec"]);
 export const offered = (id: string) => PRESETS.some((p) => p.id === id) || OFFERED_PROTOTYPES.has(id);
 /** D292: a stored choice as one of the five: a withdrawn one's stand-in (RETIRED), anything else not offered (TRAVERSO, an unknown id) CLASSIC CHIP. */
 export function playerSound(id: string): string {

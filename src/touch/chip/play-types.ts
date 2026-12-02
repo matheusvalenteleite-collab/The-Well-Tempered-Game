@@ -237,6 +237,12 @@ export interface Play {
   sung?: SungSyllable & { first: boolean; last: boolean; breath?: boolean; phraseDb?: number };
   /** D1270: this note is a section's further singer (Patch.vox.section): its number (1, 2, ...): entered elsewhere in its recording, no breath of its own. */
   voxTwin?: number;
+  /** TRIAL (Patch.ensemble): this note is a section's further player (1, 2, ...), or 0 the first; absent: not yet divided. */
+  ensTwin?: number;
+  /** TRIAL (Patch.humanize): the note's own small unevenness already given (not given again on the way down). */
+  humanized?: boolean;
+  /** TRIAL (Patch.ensemble `skip`): seconds further into its recording the note is entered (a further player's bow already moving). */
+  skipIn?: number;
 }
 
 /** D252, D322: notes sounding as one (the coupling's octave, the pedal's 16'): the second `shift` semitones from the first. */
