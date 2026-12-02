@@ -1,4 +1,4 @@
-// D1362: POP CHOIR's score for any piece, from the game itself (a vite dev server on port 5300), ready for ds_any.py.
+// D1362: POP CHOIR's score for any piece (its words where the edition has them), from the game itself (a vite dev server on port 5300), ready for ds_any.py.
 // usage: node tools/playback/popchoir/score.cjs <piece id> <out dir> [step ...]   (steps: slow default fast; default all three)
 // Writes <out dir>/<id>-<step>.json: the notes (ds_any's format: tpq, bars, voices[].notes, secAt) on the game's own clock at that
 // step (timeAt, the final ritard included), each printed ornament realised as the game realises it (ornament-play.ts realiseNote: the
@@ -31,6 +31,9 @@ const steps = stepsArg.length ? stepsArg : ['slow', 'default', 'fast'];
     const st = T.stepTempi(id);
     const spec = tempoMapSpecOf(id);
     const orns = OM.ornamentsOf(f);
+    const { lyricsOf } = await import('/src/touch/lyrics.ts');
+    const { sungSyllable } = await import('/src/touch/vox.ts');
+    const lyr = f.voices.map((_, v) => { const ly = lyricsOf(f, v); return ly ? ly.map((x, i) => ({ ...x, sung: sungSyllable(x.text, ly[i + 1]?.text) })) : null; });
     const res = { id, steps: st, voiceNames: f.voiceNames, files: {} };
     for (const k of steps) {
       const bpm = st[k];
@@ -57,7 +60,8 @@ const steps = stepsArg.length ? stepsArg : ['slow', 'default', 'fast'];
             parts.forEach(([on, du, m], q) => main.push(q ? [on, du, m, n[3], 'm'] : [on, du, m, n[3]]));
           } else main.push([...n]);
         }
-        voices.push({ notes: main, lyrics: null });
+        // the words where the edition has them (vox.ts's reading, as dump.cjs), else null (made-up syllables)
+        voices.push({ notes: main, lyrics: lyr[v] });
         if (div.length) divs[v] = div;
       });
       const base = { tpq: f.tpq, bpm, meter: f.meter, voiceNames: f.voiceNames, bars: f.bars, length: f.length, secAt, voices };
@@ -73,7 +77,7 @@ const steps = stepsArg.length ? stepsArg : ['slow', 'default', 'fast'];
     info.secs = info.secs || {};
     info.secs[k] = base.secAt[base.secAt.length - 1];
     for (const [v, notes] of Object.entries(divs)) {
-      const d = { ...base, voices: base.voices.map((x, i) => (i === +v ? { notes, lyrics: null } : x)) };
+      const d = { ...base, voices: base.voices.map((x, i) => (i === +v ? { notes, lyrics: x.lyrics } : x)) };
       fs.writeFileSync(`${out}/${id}-${k}-div${v}.json`, JSON.stringify(d));
       info.divs[v] = notes.length;
     }
