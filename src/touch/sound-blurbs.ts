@@ -139,6 +139,17 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Cantores sintetizados em todas as vozes, reverb brilhante",
     es: "Cantantes sintetizados en todas las voces, reverb brillante",
   },
+  // D1310: the Mass in B minor's period ensemble (offered on the Mass only).
+  capella: {
+    en: "Solo singers sing the Latin words; Bach's period orchestra",
+    pt: "Solistas cantam as palavras em latim; orquestra de época",
+    es: "Solistas cantan las palabras en latín; orquesta de época",
+  },
+  capellaChoir: {
+    en: "A small choir sings the Latin words; Bach's period orchestra",
+    pt: "Um pequeno coro canta o latim; a orquestra de época de Bach",
+    es: "Un pequeño coro canta el latín; la orquesta de época de Bach",
+  },
   soloVoices: {
     en: "Recorded singers, soprano to bass, one to a part",
     pt: "Cantores gravados, do soprano ao baixo, um por voz",
@@ -161,6 +172,8 @@ export const AUDITION_SOUNDS: readonly string[] = [
   "chip", "gameboy", "super16", "sid64",
   "analog", "berlinSchool", "tomita",
   "vocalSynth", "soloVoices",
+  // D1310: CAPELLA's two, on their own phrase (the Mass's: Cum Sancto Spiritu's first bars; I/2 has no words to sing).
+  "capella", "capellaChoir",
 ];
 
 /** A sound's audition clip, relative to the page (fetched only when the player taps it: never preloaded, never in sample memory); null for a sound without one. */
