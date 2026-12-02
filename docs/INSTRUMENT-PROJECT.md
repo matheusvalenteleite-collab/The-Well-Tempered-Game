@@ -290,6 +290,8 @@ iPhone without a crash or reload. **This session paused here (2 Dec, its context
 
 **D1310 (3 Dec, the owner: "Add Capella as an instrument already"):** no more switch: MORE BACH › MASS IN B MINOR › any movement › SOUND › CAPELLA or CAPELLA CHOIR, for every player (src/bench/capella-sounds.ts). The Mass's default sound unchanged.
 
+**D1320-D1322 (2 Dec, research): singers rendered in advance.** A free neural voice (DiffSinger, "Chiaki", Ecclesiastical Latin) sang Kyrie I's Soprano I from the game's own score on this container's CPU; routes ranked in docs/research/SINGERS-ROUTES.md; page https://claude.ai/artifact/1txLWTQ4M5qrP2mCaBbei9 (today's CAPELLA soprano against it). Waiting for the owner's ear; voice conversion to CAPELLA's own soprano prepared, not run (D1322).
+
 **Next, in order:** the owner's verdict on page 3 and on the iPhone trial; the player's own line singing the words (play.ts: Play.sung for the player's notes) with the vowel bent by a gesture
 (push/sway: toward o-u darker, e-i brighter, crossfading to the neighbour vowel's recording; consonants and words untouched); a
 default by piece (choir in the big choruses, soloists in arias); then the other movements and cantatas.
