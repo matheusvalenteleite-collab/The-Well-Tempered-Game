@@ -3,9 +3,9 @@
  * "Do pilot"). On a recorded piece and its sound (the Gloria, bwv232-04, on CAPELLA · RECORDED) the band is a recording made in advance
  * (tools/playback/capella/offline_render.py: VSCO 2 CE's orchestra, CAPELLA 2's choir, one recorded church), played in sync with the
  * game's clock; the player's line stays live. One file per tempo step (SLOW, NORMAL, FAST: the owner, "we'll just have the three tempos
- * which the games offer") and per playable voice: the whole band without that voice (a "mix-minus"; LISTEN: the whole band). The file's
- * second 0 is tick 0, its time the game's own at that step (the final ritard included), so a tick's place in it is
- * timeAt(tick) - timeAt(0) on the game's clock.
+ * which the games offer") and per playable voice: the whole band without that voice (a "mix-minus"; LISTEN: the whole band). The file
+ * starts PRE_S before tick 0, its time the game's own at that step (the final ritard included), so a tick's place in it is
+ * timeAt(tick) - timeAt(0) + PRE_S on the game's clock.
  *
  * Kept in step every frame (`frame`, from step.ts): playing, it is compared with the clock; where the two part by more than DRIFT_S (the
  * clock held: WAIT FOR ME at a note the player has not struck yet; a jump) it fades out (HALT_S: the band's last chord rings away as the
@@ -29,10 +29,17 @@ export function recordedSeconds(id: string, bpm: number): number {
   return st ? (RECORDED_BANDS[id]?.seconds[st] ?? 0) : 0;
 }
 
+/**
+ * D1319: the player's live line over a recording a little louder (a static level, D508's kind: CAPELLA 2 measured the live tenor 1.6 dB
+ * under the recorded singers on a computer, 0.9 on a phone, D1313), so it sits level with the recorded lines.
+ */
+export const PLAYER_LIFT_DB = 1.2;
 /** Where the recording and the clock may part before it stops (s). */
 export const DRIFT_S = 0.025;
 /** The fade when it stops for the clock (s): the last chord rings away. */
 export const HALT_S = 0.3;
+/** Every file starts this long before tick 0 (the singers' breaths and consonants before the first beat, the strings' attacks). */
+export const PRE_S = 0.5;
 /** At the piece's end the recording rings on this long (its last chord, the church's tail), then fades out. */
 export const END_RING_S = 3.5;
 /** How far ahead a start is scheduled (s). */
@@ -73,10 +80,13 @@ export function loadRecorded(url: string, ctx: BaseAudioContext, phone: boolean)
     .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
     .then((ab) => (phone && typeof OfflineAudioContext !== "undefined" ? new OfflineAudioContext(2, 1, 24000) : ctx).decodeAudioData(ab))
     .then((b) => ((entry.ready = b), b))
-    .catch(() => null);
+    .catch(() => (FAILED.add(url), null));
   cache = entry;
   return entry.buf;
 }
+/** A recording asked for that could not be had (fetched or decoded): the live band plays. */
+const FAILED = new Set<string>();
+export const recordedFailed = (url: string): boolean => FAILED.has(url);
 /** A recording already decoded (null: not yet, or never asked for). */
 export function recordedReady(url: string): AudioBuffer | null {
   return cache?.url === url ? cache.ready : null;
@@ -117,7 +127,7 @@ export class RecordedBand {
 
   /** The file's place (s) at a tick, on the game's clock now. */
   private fileAt(g: ProtoGame, tick: number): number {
-    return g.timeAt(tick) - g.timeAt(0);
+    return g.timeAt(tick) - g.timeAt(0) + PRE_S;
   }
 
   /** Each frame (step.ts, once the clock is read): kept with the clock, stopped where it holds, started where it runs on. */
@@ -142,9 +152,11 @@ export class RecordedBand {
     }
     if (!steady) return;
     let when = now + LEAD_S;
-    const tick = Math.max(0, this.fromTick, g.tickAt(when));
+    const tick = Math.max(this.fromTick, g.tickAt(when));
     when = Math.max(when, g.timeAt(tick));
     let offset = this.fileAt(g, tick);
+    // Before the file begins (the count-in): it starts on time with its first sample.
+    if (offset < 0) (when -= offset), (offset = 0);
     if (this.lastPos !== null && offset < this.lastPos && this.lastPos - offset < 1) {
       // Started a moment before where it stopped: from there, the clock moved up to it (a few ms: the player's late note is the beat).
       const d = this.lastPos - offset;

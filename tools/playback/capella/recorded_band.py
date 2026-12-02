@@ -5,14 +5,14 @@ Two stages.
   stems: python3 -I tools/playback/capella/recorded_band.py stems <VSCO-2-CE dir> <log dir> <per-voice log dir> <stem dir> [step ...]
     Each orchestral seat (one line on one instrument: the game's patch and pan) rendered dry from the notes the game sends at that tempo
     step (render.cjs NOTES=1 STEP=<step>, the singers muted: <log dir>/<piece>-<step>.json), by offline_render.render_seat with
-    D1318's joined articulation, at 48 kHz stereo, float32 (<stem dir>/<step>/<patch>@<pan>.f32); second 0 is tick 0. The seats' levels
+    D1318's joined articulation, at 48 kHz stereo, float32 (<stem dir>/<step>/<patch>@<pan>.f32); every file starts PRE_S (0.5 s) before tick 0. The seats' levels
     (<stem dir>/gains.json) from the per-voice renders at NORMAL (<per-voice log dir>/<piece>-default-v<voice>.json/.f32: each voice
     alone, as the game sounds it): each voice's stem to the game's loudness for it, its doubling seats by the game's own level against
     it, the same gains at every step.
 
   mix: python3 -I tools/playback/capella/recorded_band.py mix <IR wav> <stem dir> <singers dir | -> <log dir> <out dir> [step ...]
     For each step, the whole band ("all": LISTEN) and the band without each playable voice ("v<n>": the player's line live), summed
-    from the seats and the singers' stems (CAPELLA 2's: <singers dir>/gloria-<step>-v<9..13>.f32, dry, 48 kHz stereo, second 0 = tick 0),
+    from the seats and the singers' stems (CAPELLA 2's, D1313: <singers dir>/gloria-<step>-v<9..13>.flac, dry, 48 kHz stereo, PRE_S before tick 0),
     in one recorded church (Voxengo's St Nicolaes, as page C: offline_render.room, the wet under the dry by 14 dB on a computer, 16 on a
     phone), in the computer's mix and the phone's (high-passed at 120 Hz, the bass lines' upper partials +6 dB from 700 Hz, narrower:
     as page C), at the live band's loudness as heard at the output (the orchestra's sum matched to the game's own render of it, the
@@ -32,6 +32,7 @@ BASE = 0.78  # the Gloria's dynamic baseline (page C's)
 PLAYABLE = [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 SINGERS = [9, 10, 11, 12, 13]
 TAIL_S = 3.5
+PRE_S = 0.5  # every file starts this long before tick 0 (the singers' breaths and consonants before the beat, the strings' attacks)
 STEPS = ["slow", "default", "fast"]
 BITRATE = os.environ.get("BITRATE", "112k")
 
@@ -56,8 +57,8 @@ def stems(vsco, logd, logv, stemd, steps):
     os.makedirs(stemd, exist_ok=True)
     for step in steps:
         d = json.load(open(os.path.join(logd, f"{PIECE}-{step}.json")))
-        first, secs = d["t0"], d["secs"]
-        total_n = int((secs + TAIL_S) * SR)
+        first, secs = d["t0"] - PRE_S, d["secs"]
+        total_n = int((PRE_S + secs + TAIL_S) * SR)
         seats = {}
         for n in d["notes"]:
             seats.setdefault(seat_key(n), []).append(n)
@@ -110,7 +111,7 @@ def mix(irp, stemd, singd, logd, outd, steps):
     for step in steps:
         info = json.load(open(os.path.join(stemd, step, "info.json")))
         secs = info["secs"]
-        n = int((secs + TAIL_S) * SR)
+        n = int((PRE_S + secs + TAIL_S) * SR)
         orch = {}
         for nm in info["seats"]:
             x = read_f32(os.path.join(stemd, step, nm + ".f32")).astype(np.float64)[:n]
@@ -118,15 +119,17 @@ def mix(irp, stemd, singd, logd, outd, steps):
         # the orchestra's sum at the game's own loudness for it (its render, the singers muted)
         osum = sum(orch.values())
         game = R.lufs_f32(os.path.join(logd, f"{PIECE}-{step}.f32"), R.OUT_SR)
-        cal = 10 ** ((game - R.lufs(osum[: int(secs * SR)])) / 20)
+        cal = 10 ** ((game - R.lufs(osum[: int((PRE_S + secs) * SR)])) / 20)
         for k in orch:
             orch[k] *= cal
         sing = {}
         if singd != "-":
             for v in SINGERS:
-                p = os.path.join(singd, f"gloria-{step}-v{v}.f32")
+                p = os.path.join(singd, f"gloria-{step}-v{v}.flac")
                 if os.path.exists(p):
-                    x = read_f32(p).astype(np.float64)[:n]
+                    j = json.load(open(p[:-5] + ".json"))
+                    assert abs(j.get("preroll", PRE_S) - PRE_S) < 1e-6 and j.get("sr", SR) == SR, (p, j.get("preroll"), j.get("sr"))
+                    x = R.decode(p)[:n]
                     sing[v] = np.pad(x, ((0, n - len(x)), (0, 0)))
         bass = {nm for nm in orch if nm.split("@")[0] in R.BASS_PATCHES}
         rep = {"secs": round(secs, 3), "len": n / SR, "cal_db": round(20 * math.log10(cal), 2), "singers": sorted(sing), "files": {}}
