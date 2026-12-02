@@ -7,7 +7,7 @@ DECISIONS.md (or delete it) when it is done or dropped.
 
 Settled: three guitars (George, John, the refined twelve-string tenor), Paul's held bass, Ringo's drums; five voices keep the rock voice. Waiting: (1) a real 12-string recording: Kartenberg's ccMixter zip https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_12_String_guitar_samples_2.zip (CC BY-NC 3.0; 403 from the container; the owner can download it and send it); (2) the fifth voice, from the other account's solo voices. Parked: Paul's Hofner bass rebuilt (hofnerBass/, `paulBass`: more thump, 6-11 dB to 10-14 dB peak-to-sustain; the owner chose not to take it, D1348).
 
-## POP CHOIR built on Fugue I/1 (D1360, on dev: the owner to hear it, then deploy; sacred texts allowed, D1361); before it the prototype and its rulings (D1343-D1346)
+## POP CHOIR live on Fugue I/1 (D1360, WTC 3.76: Fugue I/1 › SOUND › VOICES › POP CHOIR; sacred texts allowed, D1361). Next, when the owner asks: more pieces, SWINGLE SISTERS, POP BAND; before it the prototype and its rulings (D1343-D1346)
 
 **Now:** https://claude.ai/artifact/R6jbpjYDuwdbZY2ooH6Dhm (source `tools/research/singers/pop-choir-thumbs/`): the owner chose C (D1344);
 missed notes stay silent; the early lift a smooth curved fade of about 0.25 s (D1345). Next: the build plan, shown before building. After the owner's pick: the build (Fugue I/1 first, the band on D1312's road, final audio rendered in OpenUtau or with the
