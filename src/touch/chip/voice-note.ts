@@ -25,7 +25,14 @@ import { handsChip } from "./hands.ts";
 export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: Voicing, p: Play, bag: Bag): Sounding {
   // D190: a recorded instrument plays its recording once loaded; until then (or where it cannot be
   // had) the patch's synthesized sound stands in, so no note is lost.
-  const inst = v.patch?.sample ? SAMPLED[v.patch.sample] : null;
+  let inst = v.patch?.sample ? SAMPLED[v.patch.sample] : null;
+  // D1273: a note the instrument has no recording within maxShift of (CAPELLA CHOIR's sections at the range's edges): its fallback's (the soloist).
+  if (inst?.fallback && v.patch) {
+    const vs = inst.vowels && p.sung && p.sung.vowel !== "a" ? inst.vowels[p.sung.vowel] : undefined;
+    const pitch = soundingPitch(v.patch, midi);
+    const nn = nearestSample(vs ?? setFor(inst, pitch), pitch);
+    if (nn === null || Math.abs(nn - pitch) > (inst.maxShift ?? MAX_SHIFT_ANY)) inst = SAMPLED[inst.fallback];
+  }
   // D297: an organ's manual above its pedal's compass (sampled.ts setFor).
   // D1270 (trial): a singer's recording on the vowel sung (SampledInstrument.vowels; Play.sung), the "a" standing in until it has loaded.
   const vset = inst?.vowels && p.sung && p.sung.vowel !== "a" ? inst.vowels[p.sung.vowel] : undefined;
