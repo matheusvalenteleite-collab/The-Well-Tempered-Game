@@ -3,7 +3,14 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## NEXT SESSION: POP CHOIR's playable prototype (handoff from the singing session, 3 Dec 2026; its block D1340-D1349, next free D1343)
+## POP CHOIR's playable prototype: shown, waiting for the owner's pick (D1343, 2 Dec 2026; the singing session's block D1340-D1349, next free D1344)
+
+**Now:** https://claude.ai/artifact/R6jbpjYDuwdbZY2ooH6Dhm (source `tools/research/singers/pop-choir-thumbs/`): three ways the prepared line answers
+the thumbs (A keeps its place, B follows the thumb, C waits and never skips; C recommended), plus: a quick stop on an early lift? a missed
+note silent? After the owner's pick: the build (Fugue I/1 first, the band on D1312's road, final audio rendered in OpenUtau or with the
+singers' permission, D1341). The original handoff follows.
+
+### The handoff (3 Dec 2026)
 
 Read docs/research/SINGERS-ROUTES.md (rounds 1-5) and D1320-D1324, D1340-D1342 first. **Settled:** every POP CHOIR line is sung in
 advance by the AI singers, the player's included (D1342; a live sampled voice was rejected: "awful"); cast Saiun (S), Mimosa (A),
