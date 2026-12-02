@@ -7,6 +7,7 @@
  * A patch is played by chip.ts; the player's own voice takes its patch, shaped by the touch.
  * D292: the players now choose among five sounds only (PRESETS); the other patches are kept for later.
  */
+import { CAPELLA_READING_SOUNDS, loadCapellaReadings, setCapellaSoundNow } from "./capella-readings.ts";
 import type { SampledId } from "./sampled.ts";
 import { CREDITS, RETIRED } from "./sound/credits.ts";
 import { type Groove, type Kit, type Preset, PRESETS, type Slot, TRAVERSO, TRIALS, PROTOTYPES } from "./sound/presets.ts";
@@ -47,6 +48,9 @@ let drumsOn = true;
 /** By its id, or a preset itself. */
 export function setPreset(id: string | Preset) {
   current = typeof id === "string" ? presetById(id) : id;
+  // D1309 (trial): CAPELLA's readings of the Mass, fetched while its recordings load (capella-readings.ts; no other sound fetches them).
+  setCapellaSoundNow(current.id);
+  if (CAPELLA_READING_SOUNDS.has(current.id)) void loadCapellaReadings();
 }
 export function preset(): Preset {
   return current;

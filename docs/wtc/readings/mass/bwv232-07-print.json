@@ -1,0 +1,241 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-07",
+ "title": "Mass in B minor, BWV 232: 7. Gratias agimus tibi",
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print: the Bach-Gesellschaft text, Band 6 (ed. Julius Rietz, 1856)",
+  "method": "kuwitt and CCARH agreeing; mass-print-all.py"
+ },
+ "marks": [
+  {
+   "v": 0,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 1,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 2,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 3,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 4,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 5,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 6,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 7,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 8,
+   "on": 691200,
+   "art": "fermata"
+  }
+ ],
+ "slurs": [
+  {
+   "v": 1,
+   "from": 645120,
+   "to": 647040,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 683520,
+   "to": 687360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 280320,
+   "to": 284160,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 291840,
+   "to": 295680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 414720,
+   "to": 418560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 476160,
+   "to": 478080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 480000,
+   "to": 481920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 499200,
+   "to": 503040,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 556800,
+   "to": 558720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 568320,
+   "to": 570240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 668160,
+   "to": 670080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 672000,
+   "to": 673920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 675840,
+   "to": 678720,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 245760,
+   "to": 249600,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 291840,
+   "to": 295680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 460800,
+   "to": 464640,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 666240,
+   "to": 668160,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 683520,
+   "to": 687360,
+   "kind": "slur"
+  }
+ ],
+ "dyn": [],
+ "rules": [],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree at the same note (tools/touch/listening-session/mass-print-all.py, D1309). The two are not fully independent (data/sources/mass-b-minor/SOURCE.md).",
+  "p and f are played as the game plays printed levels: terraced, modest (D404, the owner's ruling of 1 Dec 2026)."
+ ],
+ "lines": [
+  {
+   "line": "Soprano",
+   "ccarh": "06: SOPRANO 1, 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Alto",
+   "ccarh": "06: ALTO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tenore",
+   "ccarh": "06: TENORE",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Basso",
+   "ccarh": "06: BASSO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tromba I",
+   "ccarh": "06: Tromba 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tromba II",
+   "ccarh": "06: Tromba 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tromba III",
+   "ccarh": "06: Tromba 3",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Timpani",
+   "ccarh": "06: Timpani",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Continuo",
+   "ccarh": "06: Continuo",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  }
+ ]
+}

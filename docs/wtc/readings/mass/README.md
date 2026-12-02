@@ -1,8 +1,13 @@
-# The Mass in B minor's readings (D1189: a prototype for the owner's ear; nothing here is loaded by the game)
+# The Mass in B minor's readings (D1189 for Kyrie I; D1309: every movement, played by CAPELLA's sounds in the trial)
 
 The plan is docs/research/MASS-B-MINOR-ARTICULATION.md. This folder sits outside `print/`, `busoni/` and `period/`, so
-tools/touch/readings.ts does not read it. The files are played only when a listening render injects them
-(tools/touch/listening-session/render.cjs `READING=`). Kyrie I's two files were written by `tools/touch/listening-session/mass-kyrie1-print.py`; the general script `mass-print.py` (`python3 -I tools/touch/listening-session/mass-print.py <01|12> <CCARH folder> [output folder]`) now writes them, and reproduces them byte for byte.
+tools/touch/readings.ts does not read it, and no sound but CAPELLA's plays it. **D1309:** every movement's `-words.json` is converted
+into data/touch/capella-readings.json (`node tools/touch/listening-session/capella-readings.cjs`), which the game fetches and plays only
+on CAPELLA, CAPELLA CHOIR and CAPELLA 440 (src/touch/capella-readings.ts). Kyrie I's and Cum Sancto's files were written by `mass-print.py`
+(`python3 -I tools/touch/listening-session/mass-print.py <01|12> <CCARH folder> [output folder]`); the other 25 by `mass-print-all.py`
+(`python3 -I tools/touch/listening-session/mass-print-all.py <CCARH bg/vocal/0232/stage2> [ids...]`), which reproduces the first two exactly.
+Each `-print.json` lists, per line, the CCARH part it was checked against and how many of its onsets agree (`lines`). Renders can still
+inject a file (tools/touch/listening-session/render.cjs `READING=`).
 
 ## Kyrie I (bwv232-01)
 

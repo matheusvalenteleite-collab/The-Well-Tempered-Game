@@ -17,10 +17,10 @@ const P = read("bwv232-01-print.json");
 const W = read("bwv232-01-words.json");
 const onsets = (v: number) => new Set(F.voices[v].map((n) => n[0]));
 
-test("D1189: the game is untouched: the Mass's readings are not where the readings tool looks, and no piece asks for the words layer", () => {
+// D1309: the words layer and the readings now played by CAPELLA's sounds alone (test d1309); never by another sound.
+test("D1189, D1309: the Mass's readings are not where the readings tool looks, and only CAPELLA's sounds ask for the words layer", () => {
   for (const d of ["print", "busoni", "period"]) assert.ok(!readdirSync(new URL(`../docs/wtc/readings/${d}/`, import.meta.url)).some((f) => f.startsWith("bwv232")), d);
-  assert.equal(MUSIC_ARTICULATION["bwv232-01"], undefined);
-  assert.ok(Object.values(MUSIC_ARTICULATION).every((m) => !m.words));
+  for (const m of Object.values(MUSIC_ARTICULATION)) if (m.words) assert.ok(m.sounds.every((s) => s.startsWith("capella")), m.sounds.join());
 });
 
 test("D1189: the print's marks lie on the game's notes (every slur over two notes or more of its voice; levels only where both witnesses print them)", () => {

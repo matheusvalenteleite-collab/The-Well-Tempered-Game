@@ -17,6 +17,7 @@ import { tr } from "../i18n/index.ts";
 import { hardTapDevice } from "./motion.ts";
 import { decide, type Kind } from "./practice.ts";
 import type { Character } from "./character.ts";
+import { capellaReading } from "./capella-readings.ts";
 
 export type Level = "pp" | "p" | "mp" | "mf" | "f" | "ff";
 export interface ReadingNote {
@@ -187,6 +188,9 @@ export const NOT_PERIOD: ReadonlySet<string> = new Set([
 export const periodSound = (sound?: string | null): boolean => !sound || !NOT_PERIOD.has(sound);
 /** The whole-piece reading a piece is played by (BUSONI, else THE PRINT, else PERIOD RULES unless the sound is NOT_PERIOD's: D1188). */
 export const wholeReadingOf = (id: string, sound?: string | null): Reading | null => {
+  // D1309 (trial): on CAPELLA's sounds the Mass plays by its print and its words (capella-readings.ts), once loaded.
+  const cap = capellaReading(id, sound);
+  if (cap) return cap;
   const rs = readingsOf(id);
   return rs.find((r) => r.id === WHOLE_DEFAULT && r.whole) ?? rs.find((r) => r.id === WHOLE_FALLBACK && r.whole) ?? (periodSound(sound) ? rs.find((r) => r.id === WHOLE_PERIOD && r.whole) : undefined) ?? null;
 };

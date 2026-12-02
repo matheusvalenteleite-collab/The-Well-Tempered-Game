@@ -1,0 +1,1188 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-07",
+ "title": "Mass in B minor, BWV 232: 7. Gratias agimus tibi",
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print and the words (trial)",
+  "method": "the print's marks, and every melisma of the sung lines joined as one gesture"
+ },
+ "marks": [
+  {
+   "v": 0,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 1,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 2,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 3,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 4,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 5,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 6,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 7,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 8,
+   "on": 691200,
+   "art": "fermata"
+  }
+ ],
+ "slurs": [
+  {
+   "v": 1,
+   "from": 645120,
+   "to": 647040,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 683520,
+   "to": 687360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 280320,
+   "to": 284160,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 291840,
+   "to": 295680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 414720,
+   "to": 418560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 476160,
+   "to": 478080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 480000,
+   "to": 481920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 499200,
+   "to": 503040,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 556800,
+   "to": 558720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 568320,
+   "to": 570240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 668160,
+   "to": 670080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 672000,
+   "to": 673920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 675840,
+   "to": 678720,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 245760,
+   "to": 249600,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 291840,
+   "to": 295680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 460800,
+   "to": 464640,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 666240,
+   "to": 668160,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 683520,
+   "to": 687360,
+   "kind": "slur"
+  }
+ ],
+ "dyn": [],
+ "rules": [
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 34560,
+    "to": 46080
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 53760,
+    "to": 57600
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 107520,
+    "to": 122880
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 149760,
+    "to": 161280
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 168960,
+    "to": 193920
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 222720,
+    "to": 238080
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 245760,
+    "to": 249600
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 299520,
+    "to": 314880
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 360960,
+    "to": 376320
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 395520,
+    "to": 407040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 414720,
+    "to": 418560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 456960,
+    "to": 468480
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 476160,
+    "to": 480000
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 522240,
+    "to": 537600
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 545280,
+    "to": 549120
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 583680,
+    "to": 614400
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 654720,
+    "to": 660480
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ma\""
+  },
+  {
+   "scope": {
+    "voices": [
+     0
+    ],
+    "from": 664320,
+    "to": 679680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 26880,
+    "to": 38400
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 46080,
+    "to": 49920
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 99840,
+    "to": 115200
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 142080,
+    "to": 153600
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 161280,
+    "to": 178560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 207360,
+    "to": 222720
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 230400,
+    "to": 234240
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 257280,
+    "to": 268800
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 276480,
+    "to": 280320
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 314880,
+    "to": 330240
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 372480,
+    "to": 384000
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 391680,
+    "to": 395520
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 433920,
+    "to": 437760
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 449280,
+    "to": 460800
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 468480,
+    "to": 472320
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 503040,
+    "to": 514560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 522240,
+    "to": 548160
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 576000,
+    "to": 587520
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 625920,
+    "to": 637440
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 645120,
+    "to": 647040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 672000,
+    "to": 678720
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     1
+    ],
+    "from": 683520,
+    "to": 687360
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tu\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 11520,
+    "to": 23040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 30720,
+    "to": 34560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 84480,
+    "to": 99840
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 126720,
+    "to": 138240
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 145920,
+    "to": 163200
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 184320,
+    "to": 199680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 207360,
+    "to": 211200
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 234240,
+    "to": 245760
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 253440,
+    "to": 257280
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 280320,
+    "to": 284160
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 291840,
+    "to": 295680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ti\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 330240,
+    "to": 345600
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 380160,
+    "to": 391680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 399360,
+    "to": 403200
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 414720,
+    "to": 418560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ti\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 433920,
+    "to": 445440
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 453120,
+    "to": 456960
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 476160,
+    "to": 478080
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ma\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 480000,
+    "to": 481920
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gnam\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 483840,
+    "to": 487680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 499200,
+    "to": 503040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tu\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 510720,
+    "to": 522240
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 529920,
+    "to": 541440
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 556800,
+    "to": 558720
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"bi\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 568320,
+    "to": 570240
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ti\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 608640,
+    "to": 609600
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"pter\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 633600,
+    "to": 645120
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 668160,
+    "to": 670080
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ma\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 672000,
+    "to": 673920
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gnam\""
+  },
+  {
+   "scope": {
+    "voices": [
+     2
+    ],
+    "from": 675840,
+    "to": 678720
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 3840,
+    "to": 15360
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"Gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 23040,
+    "to": 26880
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 76800,
+    "to": 92160
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 119040,
+    "to": 130560
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 138240,
+    "to": 155520
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 199680,
+    "to": 215040
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 245760,
+    "to": 249600
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tu\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 264960,
+    "to": 276480
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 291840,
+    "to": 295680
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ti\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 345600,
+    "to": 360960
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 422400,
+    "to": 437760
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 445440,
+    "to": 449280
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 460800,
+    "to": 464640
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ti\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 480000,
+    "to": 480960
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"ma\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 481920,
+    "to": 482880
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gnam\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 529920,
+    "to": 545280
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"gra\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 552960,
+    "to": 556800
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"a\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 591360,
+    "to": 625920
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"glo\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 637440,
+    "to": 652800
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tu\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 666240,
+    "to": 668160
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"pro\""
+  },
+  {
+   "scope": {
+    "voices": [
+     3
+    ],
+    "from": 683520,
+    "to": 687360
+   },
+   "art": "legato",
+   "role": "the words: the melisma on \"tu\""
+  }
+ ],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree at the same note (tools/touch/listening-session/mass-print-all.py, D1309). The two are not fully independent (data/sources/mass-b-minor/SOURCE.md).",
+  "p and f are played as the game plays printed levels: terraced, modest (D404, the owner's ruling of 1 Dec 2026).",
+  "The words rule is no edition's: a melisma joined, by rule (D1189)."
+ ]
+}

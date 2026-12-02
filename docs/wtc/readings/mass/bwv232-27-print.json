@@ -1,0 +1,433 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-27",
+ "title": "Mass in B minor, BWV 232: 27. Dona nobis pacem",
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print: the Bach-Gesellschaft text, Band 6 (ed. Julius Rietz, 1856)",
+  "method": "kuwitt and CCARH agreeing; mass-print-all.py"
+ },
+ "marks": [
+  {
+   "v": 0,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 1,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 2,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 3,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 4,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 5,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 6,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 7,
+   "on": 691200,
+   "art": "fermata"
+  },
+  {
+   "v": 8,
+   "on": 691200,
+   "art": "fermata"
+  }
+ ],
+ "slurs": [
+  {
+   "v": 0,
+   "from": 34560,
+   "to": 38400,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 149760,
+   "to": 153600,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 195840,
+   "to": 197760,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 222720,
+   "to": 230400,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 395520,
+   "to": 399360,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 456960,
+   "to": 460800,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 522240,
+   "to": 529920,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 26880,
+   "to": 30720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 142080,
+   "to": 145920,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 180480,
+   "to": 182400,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 207360,
+   "to": 215040,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 257280,
+   "to": 261120,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 372480,
+   "to": 376320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 433920,
+   "to": 437760,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 449280,
+   "to": 453120,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 503040,
+   "to": 506880,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 625920,
+   "to": 629760,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 683520,
+   "to": 687360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 11520,
+   "to": 15360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 126720,
+   "to": 130560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 165120,
+   "to": 167040,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 184320,
+   "to": 192000,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 234240,
+   "to": 238080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 284160,
+   "to": 286080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 291840,
+   "to": 295680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 355200,
+   "to": 357120,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 380160,
+   "to": 384000,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 414720,
+   "to": 418560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 433920,
+   "to": 437760,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 510720,
+   "to": 514560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 549120,
+   "to": 552960,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 556800,
+   "to": 558720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 568320,
+   "to": 570240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 614400,
+   "to": 618240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 633600,
+   "to": 637440,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 645120,
+   "to": 648960,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 666240,
+   "to": 670080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 672000,
+   "to": 673920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 675840,
+   "to": 679680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 3840,
+   "to": 7680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 119040,
+   "to": 122880,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 157440,
+   "to": 159360,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 234240,
+   "to": 236160,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 245760,
+   "to": 249600,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 384000,
+   "to": 387840,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 422400,
+   "to": 430080,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 460800,
+   "to": 464640,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 480000,
+   "to": 481920,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 529920,
+   "to": 537600,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 668160,
+   "to": 672000,
+   "kind": "slur"
+  }
+ ],
+ "dyn": [],
+ "rules": [],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree at the same note (tools/touch/listening-session/mass-print-all.py, D1309). The two are not fully independent (data/sources/mass-b-minor/SOURCE.md).",
+  "p and f are played as the game plays printed levels: terraced, modest (D404, the owner's ruling of 1 Dec 2026)."
+ ],
+ "lines": [
+  {
+   "line": "Soprano",
+   "ccarh": "25: SOPRANO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Alto",
+   "ccarh": "25: ALTO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tenore",
+   "ccarh": "25: TENORE",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Basso",
+   "ccarh": "25: BASSO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tromba I",
+   "ccarh": "25: Tromba 1",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tromba II",
+   "ccarh": "25: Tromba 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tromba III",
+   "ccarh": "25: Tromba 3",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Timpani",
+   "ccarh": "25: Timpani",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Continuo",
+   "ccarh": "25: Continuo",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  }
+ ]
+}

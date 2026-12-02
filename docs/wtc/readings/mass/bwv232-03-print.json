@@ -1,0 +1,635 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "bwv232-03",
+ "title": "Mass in B minor, BWV 232: 3. Kyrie eleison II",
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "hairpins": [],
+ "text": [],
+ "breaths": [],
+ "voicing": [],
+ "sections": [],
+ "ornaments": [],
+ "edition": {
+  "id": "print",
+  "name": "The print: the Bach-Gesellschaft text, Band 6 (ed. Julius Rietz, 1856)",
+  "method": "kuwitt and CCARH agreeing; mass-print-all.py"
+ },
+ "marks": [
+  {
+   "v": 0,
+   "on": 898560,
+   "art": "fermata"
+  },
+  {
+   "v": 1,
+   "on": 898560,
+   "art": "fermata"
+  },
+  {
+   "v": 2,
+   "on": 898560,
+   "art": "fermata"
+  },
+  {
+   "v": 3,
+   "on": 898560,
+   "art": "fermata"
+  },
+  {
+   "v": 4,
+   "on": 898560,
+   "art": "fermata"
+  }
+ ],
+ "slurs": [
+  {
+   "v": 0,
+   "from": 303360,
+   "to": 305280,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 345600,
+   "to": 347520,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 349440,
+   "to": 351360,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 372480,
+   "to": 374400,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 399360,
+   "to": 401280,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 407040,
+   "to": 408960,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 410880,
+   "to": 412800,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 449280,
+   "to": 451200,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 453120,
+   "to": 455040,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 456960,
+   "to": 458880,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 499200,
+   "to": 501120,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 503040,
+   "to": 504960,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 506880,
+   "to": 508800,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 510720,
+   "to": 512640,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 514560,
+   "to": 516480,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 518400,
+   "to": 520320,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 660480,
+   "to": 662400,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 664320,
+   "to": 666240,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 695040,
+   "to": 696960,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 775680,
+   "to": 777600,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 779520,
+   "to": 781440,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 783360,
+   "to": 785280,
+   "kind": "slur"
+  },
+  {
+   "v": 0,
+   "from": 787200,
+   "to": 789120,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 449280,
+   "to": 451200,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 464640,
+   "to": 466560,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 491520,
+   "to": 493440,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 495360,
+   "to": 497280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 518400,
+   "to": 520320,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 652800,
+   "to": 654720,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 656640,
+   "to": 658560,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 693120,
+   "to": 695040,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 698880,
+   "to": 700800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 702720,
+   "to": 704640,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 783360,
+   "to": 785280,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 787200,
+   "to": 789120,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 791040,
+   "to": 792960,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 794880,
+   "to": 796800,
+   "kind": "slur"
+  },
+  {
+   "v": 1,
+   "from": 860160,
+   "to": 862080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 222720,
+   "to": 224640,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 226560,
+   "to": 228480,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 280320,
+   "to": 282240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 284160,
+   "to": 286080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 288000,
+   "to": 289920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 318720,
+   "to": 320640,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 337920,
+   "to": 339840,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 341760,
+   "to": 343680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 380160,
+   "to": 382080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 384000,
+   "to": 385920,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 387840,
+   "to": 389760,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 483840,
+   "to": 485760,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 487680,
+   "to": 489600,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 491520,
+   "to": 493440,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 495360,
+   "to": 497280,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 510720,
+   "to": 512640,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 572160,
+   "to": 574080,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 629760,
+   "to": 631680,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 633600,
+   "to": 635520,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 637440,
+   "to": 639360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 641280,
+   "to": 643200,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 675840,
+   "to": 677760,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 679680,
+   "to": 681600,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 695040,
+   "to": 696960,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 714240,
+   "to": 716160,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 729600,
+   "to": 731520,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 733440,
+   "to": 735360,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 756480,
+   "to": 758400,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 760320,
+   "to": 762240,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 791040,
+   "to": 792960,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 794880,
+   "to": 796800,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 844800,
+   "to": 846720,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 848640,
+   "to": 850560,
+   "kind": "slur"
+  },
+  {
+   "v": 2,
+   "from": 894720,
+   "to": 896640,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 149760,
+   "to": 151680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 161280,
+   "to": 163200,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 437760,
+   "to": 439680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 464640,
+   "to": 466560,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 476160,
+   "to": 478080,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 480000,
+   "to": 481920,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 506880,
+   "to": 508800,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 510720,
+   "to": 512640,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 668160,
+   "to": 670080,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 672000,
+   "to": 673920,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 725760,
+   "to": 727680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 744960,
+   "to": 746880,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 748800,
+   "to": 750720,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 798720,
+   "to": 800640,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 802560,
+   "to": 804480,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 814080,
+   "to": 816000,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 869760,
+   "to": 871680,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 875520,
+   "to": 877440,
+   "kind": "slur"
+  },
+  {
+   "v": 3,
+   "from": 879360,
+   "to": 881280,
+   "kind": "slur"
+  }
+ ],
+ "dyn": [],
+ "rules": [],
+ "caveats": [
+  "The marks of the Bach-Gesellschaft (BG 6, ed. Rietz, 1856) as kuwitt (CC0) and CCARH typed them, kept where both agree at the same note (tools/touch/listening-session/mass-print-all.py, D1309). The two are not fully independent (data/sources/mass-b-minor/SOURCE.md).",
+  "p and f are played as the game plays printed levels: terraced, modest (D404, the owner's ruling of 1 Dec 2026)."
+ ],
+ "lines": [
+  {
+   "line": "Soprano",
+   "ccarh": "03: SOPRANO 1, 2",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Alto",
+   "ccarh": "03: ALTO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Tenore",
+   "ccarh": "03: TENORE",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Basso",
+   "ccarh": "03: BASSO",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  },
+  {
+   "line": "Continuo",
+   "ccarh": "03: Continuo",
+   "agree": 1.0,
+   "kuwitt_on_game": 1.0
+  }
+ ]
+}
