@@ -60,6 +60,7 @@ export const TOUCH_KINDS: Readonly<Record<string, TouchKind>> = {
   // D523: ABBEY ROAD as JAZZ QUARTET (landing "jazz": the piano's three zones, the piano's own
   // weight on the piano, the level and the pluck's brightness on the guitars and the bass; nothing held to sway).
   abbeyRoad: "jazz",
+  beatles: "jazz", // D1262
   // D525: KRAUTROCK likewise (its organ sustained: nothing held to sway).
   krautrock: "jazz",
   // D521: BOSSA NOVA as JAZZ QUARTET (the piano's three zones, each instrument its own): the pluck on the guitar (its pp or mf
@@ -210,6 +211,7 @@ export const TOUCH_LEVEL_DB: Readonly<Record<string, readonly [soft: number, str
   // D522: the winds' breath a level as ZELENKA TRIO's (the piano's and the guitars' zones on top of it).
   chorinho: [-2, 2],
   abbeyRoad: [0, 0],
+  beatles: [0, 0], // D1262
   krautrock: [0, 0],
   bossaNova: [0, 0],
   // A buff stop's softer note, a firmer pluck (with the lute's darkness and the brighter pluck's shelf).

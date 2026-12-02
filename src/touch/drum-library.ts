@@ -144,6 +144,7 @@ export const PLANNED_STYLES: readonly { id: string; family: Family; label: strin
  */
 export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   abbeyRoad: ["abbey", "psych", "poprock", "rock", "ballad", "shuffle", "pet"],
+  beatles: ["abbey", "psych", "poprock", "rock", "ballad", "shuffle", "pet"], // D1262
   krautrock: ["motorik", "liebezeit", "rock", "psych", "techno", "idm"],
   bossaNova: ["bossa", "baiao", "choro", "brushes", "lofi"],
   salsa: ["salsa", "choro", "baiao", "bossa"],

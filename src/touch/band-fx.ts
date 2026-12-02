@@ -911,6 +911,20 @@ export const BAND_CHAINS = {
     bus: [{ kind: "eq", era: "emi67" }, { kind: "comp", model: "fairchild", threshold: ABBEY2_BUS_THRESHOLD }, { kind: "eq", bands: ABBEY2_TOP }, { kind: "gain", db: ABBEY2_TRIM_DB }],
     reverb: { ir: "chamber", seconds: 1.6, phoneSeconds: 1.0, rt60: 1.4, predelay: 0.02, hp: 250, lp: 7000, brightness: 0.5, level: 0.28 },
   },
+  // D1262, BEATLES: ABBEY ROAD's studio (the same bus, chamber and trims) with its own two lanes: John's hollow-body guitar right with
+  // a little crunch, the rock piano a little right; the Moog's and the organ's lanes it does not use are left out (D540's CHAIN_CAP).
+  beatles: {
+    band: "beatles",
+    lanes: {
+      guitar: [{ kind: "leslie", speed: "chorale" }, { kind: "adt", delay: 0.018, depth: 0.0018, rate: 0.6, spread: 0.3, level: 0.8 }, { kind: "place", pan: -0.8 }],
+      john: [{ kind: "eq", bands: [{ type: "peaking", hz: 1200, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 5200, q: 0.7 }] }, { kind: "tape", drive: 1.9 }, { kind: "place", pan: 0.7 }],
+      keys: [{ kind: "tape", drive: 1.3, rolloff: 7500 }, { kind: "place", pan: 0.25 }],
+      brass: [{ kind: "adt", delay: 0.014, depth: 0.0012, rate: 0.5, spread: 0.4, level: 0.7 }, { kind: "comp", model: "fairchild" }, { kind: "place", pan: 0.6 }],
+      bass: [{ kind: "eq", bands: [{ type: "peaking", hz: 150, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 1600, q: 0.7 }] }, { kind: "gain", db: 0, phoneDb: 3.2 }],
+    },
+    bus: [{ kind: "eq", era: "emi67" }, { kind: "comp", model: "fairchild", threshold: ABBEY2_BUS_THRESHOLD }, { kind: "eq", bands: ABBEY2_TOP }, { kind: "gain", db: ABBEY2_TRIM_DB }],
+    reverb: { ir: "chamber", seconds: 1.6, phoneSeconds: 1.0, rt60: 1.4, predelay: 0.02, hp: 250, lp: 7000, brightness: 0.5, level: 0.28 },
+  },
   // 1970s New York salsa (Fania): the brass section's lane bright and pushed; the tres crisp; bright console EQ, a fast
   // compressor on the horns, a short bright plate; no tape drive to speak of (the clean 16-track).
   salsa: {

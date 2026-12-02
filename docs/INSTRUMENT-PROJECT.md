@@ -390,14 +390,14 @@ Lewisohn, *The Complete Beatles Recording Sessions*, 1988, and Babiuk, *Beatles 
 3. The questions for the owner: which fourth instrument; the Moog in or out; the guitars' two characters.
 Constraints held throughout: no notes added; loudness never by the score; the bass audible on a phone (D645's 6 LU).
 
-**Built, developer view only (D1261, 2 Dec):** the owner's "choose best": rock piano on the tenor, George's guitar on top (no Moog), John's guitar second, Paul's bass held. Reach it: developer view (unlock) > ABBEY ROAD: BEATLES (DEV) > ON; the page reloads; play any piece on ABBEY ROAD. Before it reaches players: D645's bass gap and D1097's inner-voice audit on the new seats; the owner plays it in the game.
+**Built (D1261, 2 Dec; since D1262 a sound in the picker named BEATLES, for every player, the switch withdrawn):** the owner's "choose best": rock piano on the tenor, George's guitar on top (no Moog), John's guitar second, Paul's bass held. Reach it: the sound picker, BEATLES beside ABBEY ROAD. Measured on a phone (D1261). Still to do: D645's bass gap and D1097's inner-voice audit on the new seats; the owner plays it in the game.
 
 ## Where things stand (2 Dec 2026, the other account's session: every sound except the Baroque ensemble; D1280-D1289)
 
 **2 Dec, later (D1287):** TOMITA's trills studied; the listening page (A today, B the envelope repair, C B plus each band ornament as one
-tone) waits for the owner: https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz. The switches are `SYNTH_TRILL.fit` / `.oneTone` in
+tone): https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz. **The owner chose C; shipped in WTC 3.74 (D1288)**: `fit` on every synth, `oneTone` on TOMITA. The switches are `SYNTH_TRILL.fit` / `.oneTone` in
 `src/touch/synth-lab.ts` (off). When the owner picks: set the default, render once more to confirm, then the player's own shaken trill as
-one tone (if C wins) and every other instrument's trills (item 1's second half). Free numbers: D1288-D1289.
+one tone (if C wins) and every other instrument's trills (item 1's second half). Free number: D1289.
 
 **Handoff.** Used: D1280-D1286; free: D1287-D1289. Built on dev (D1286, the owner's picks): TRAVERSO's breath C, BOSSA NOVA's prelude
 drums B. **Next, in this order:**

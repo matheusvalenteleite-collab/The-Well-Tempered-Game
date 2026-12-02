@@ -10,8 +10,8 @@ The owner: "watch out how trills are sounding in TOMITA, they were horrible. we 
 Study TOMITA's trills first (renders, what goes wrong), then every instrument's (the tracker's cross-cutting item; D1164's organ
 trills). A listening page before any change. docs/INSTRUMENT-PROJECT.md "Where things stand" has the order.
 **D1287 (2 Dec):** found and two repairs built behind switches (off): a synth note shorter than its own swell played out of order (silent,
-then a late click; TOMITA's choir, strings and flute), the whistle's scoop on every trill note, an echo onset per note. Page waiting for
-the owner: https://claude.ai/artifact/Lk4P9XEPZ38eJ9D8Za4evz (A today, B the repair, C the repair plus each ornament as one tone).
+then a late click; TOMITA's choir, strings and flute), the whistle's scoop on every trill note, an echo onset per note. The owner chose C (D1288, WTC 3.74): the repair on every synth, the one-tone ornaments on TOMITA. Next: the player's own shaken trill
+as one tone, then the other synths and instruments, each with a page.
 ## Low priority: MUZAK (owner, 2 December 2026; D1283)
 
 The second half of BOSSA NOVA's split (a smooth easy-listening bossa preset) is dropped to low priority: "let's forget about muzak for now … we don't need a muzak sound." GUITAR QUARTET goes ahead (D1283); better instrument-project ideas later.

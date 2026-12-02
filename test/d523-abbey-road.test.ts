@@ -143,7 +143,7 @@ test("D523: the chip plays the rock kit for ABBEY ROAD alone, on the clock it is
   assert.equal(grooveNow()?.kit, "rock", "DRUMS off: still the band's drummer");
   setDrums(true);
   setPreset("chip");
-  for (const p of PRESETS) assert.equal(p.groove === "abbeyRock", p.id === "abbeyRoad", p.id);
+  for (const p of PRESETS) assert.equal(p.groove === "abbeyRock", p.id === "abbeyRoad" || p.id === "beatles", p.id);
   assert.ok(ROCK_DRUMS.styles.abbey.level > 0);
 });
 
