@@ -2,6 +2,7 @@
 import type { SampledId } from "../sampled.ts";
 import type { Wave } from "./waves.ts";
 import type { BowEntry } from "./patch-tuning.ts";
+import type { WindId } from "../wind-art.ts";
 
 export interface Osc {
   wave: Wave;
@@ -33,6 +34,8 @@ export interface Patch {
   vowel?: [number, number];
   /** Breath noise, 0 to 1. */
   breath?: number;
+  /** D1191: the breath as air (above the note, patchNote: as BREATH_LAB.air) for this patch, whatever the switch: TOMITA's flute and whistle. */
+  breathAir?: boolean;
   level: number;
   /** D190: played from recordings (sampled.ts) where they are loaded; the rest of the patch is its stand-in until then. */
   sample?: SampledId;
@@ -98,6 +101,12 @@ export interface Patch {
    */
   syllable?: { cons: Sing["cons"]; scoop: number; over: number; fall: number; messa?: number };
   /**
+   * D1270 (trial), CAPELLA's singers: a recorded singer who sings the words (Play.sung: the syllable's vowel from its own recording
+   * set, SampledInstrument.vowels; its consonants made around it, chip/vox-cons.ts; the breath before a phrase). `section`: the part
+   * sung by a small choir: `n` more singers on the same recordings (each its own passages, a few cents and ms apart, a little softer).
+   */
+  vox?: { breath: number; cons: number; section?: { n: number; cents: number; lateMs: number; db: number; pan: number } };
+  /**
    * D349, PIPE ORGAN: a pipe of one organ (chip.ts): a joined note's pipe still speaks (its own attack
    * and chiff: another pipe, not the same one going on; the organist joins by the release); the note
    * placed in the case by its key, not its voice (`case`: the C side, C D E F♯ G♯ A♯, that much to the
@@ -146,6 +155,12 @@ export interface Patch {
    * player's bow change STRING_BOW_CHANGE, a slur STRING_SLUR (bowEntry, giveWayFall).
    */
   bow?: { skip: number; a: number; join?: BowEntry };
+  /** D1174, D1177: CHORINHO's flute, played as a choro flautist plays it, by the piece (src/touch/choro-flute.ts); MECH.choroFlute "off" gives the old sound. */
+  choroFlute?: boolean;
+  /** D1177: a wind's detached note entered where its recording speaks (choro-flute.ts choroSkip), not in its slow swell from silence (PSYCH's flute); MECH.choroFlute "off" gives the old onsets. */
+  speaks?: boolean;
+  /** D1182: a wind played as its players play it, by the piece (src/touch/wind-art.ts WINDS: its articulation, tongue and vibrato); read only with MECH.windArt "piece". */
+  wind?: WindId;
   /**
    * D365 (SOUND-PRINCIPLES.md §10): on a phone only, a high shelf of `db` from `hz` up (chip.ts sampledNote):
    * a bass instrument's upper partials, the band its small speaker gives, lifted (never its fundamental,
@@ -170,6 +185,8 @@ export interface Patch {
    * pluck is heard as its own entrance, not a blur in the cello's attack); `phoneLevel` its level on a phone, where it differs.
    */
   double?: { patch: Patch; level: number; phoneLevel?: number; pan?: number; late?: number };
+  /** D1275 (trial), CAPELLA's continuo: the violone's 16′, the line an octave below on its own instrument (chip/voice-note.ts). */
+  sub?: { patch: Patch; level: number; phoneLevel?: number; pan?: number; late?: number };
   /**
    * D503, the vibraphone's motor (chip.ts sampledNote; the Iowa recordings are motor off): the resonators' discs
    * turning, the level beaten at `rate` Hz down to 1 - `depth`, coming in over `rise` s after the strike (the bar's

@@ -1,0 +1,109 @@
+<title>Instrument Listening Session</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: 25 instrument cards, each with two clips (A: a free choice of piece, B: a fugue with researched articulation); a harpsichord test at the end. */
+:root{--bg:#f3f2ee;--surface:#fff;--fg:#1d2024;--muted:#666b72;--line:#d9d7d0;--accent:#8a3b2e;--accent-fg:#fff;--tab:#e8e6df;
+--display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181c;--surface:#1f2227;--fg:#e8e6df;--muted:#9a9fa6;--line:#32363d;--accent:#e0937f;--accent-fg:#16181c;--tab:#2a2e35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181c;--surface:#1f2227;--fg:#e8e6df;--muted:#9a9fa6;--line:#32363d;--accent:#e0937f;--accent-fg:#16181c;--tab:#2a2e35;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+main{max-width:760px;margin:0 auto}
+h1{font:600 28px/1.15 var(--display);margin:0 0 6px;text-wrap:balance}
+h2{font:600 20px/1.2 var(--display);margin:34px 0 6px}
+.lede{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.opts{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 4px;font-size:14px}
+.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+ol{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+li.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.sound{font:600 13px var(--body);letter-spacing:.08em;color:var(--accent);margin-bottom:6px}
+.clip{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.clip:first-of-type{border-top:0}
+.clip.cur{background:color-mix(in srgb,var(--accent) 9%,transparent);margin-inline:-8px;padding-inline:8px;border-radius:6px}
+button.play{grid-row:1/3;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-size:15px;cursor:pointer}
+.clip.cur button.play{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.piece{font-weight:600}
+.which{display:inline-block;min-width:1.4em;color:var(--muted);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12.5px;color:var(--muted);align-items:center}
+.tag{background:var(--tab);border-radius:4px;padding:1px 6px;font-size:11px;letter-spacing:.06em}
+.tag.dev{background:var(--accent);color:var(--accent-fg)}
+.tag.res{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.seek{grid-column:2;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seek input{flex:1;min-width:0;accent-color:var(--accent)}
+.rv{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer}
+.mark{margin-left:auto;display:flex;gap:6px;align-items:center}
+.blind .sound,.blind .piece,.blind .meta{visibility:hidden}
+.blind .rev .sound,.blind .rev .piece,.blind .rev .meta{visibility:visible}
+.foot,.note{margin-top:10px;color:var(--muted);font-size:13.5px;max-width:65ch}
+.note b{color:var(--fg)}
+.test{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:12px}
+@media (max-width:480px){h1{font-size:24px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600&display=swap">
+<main id="app">
+<h1>Instrument Listening Session</h1>
+<p class="lede">Twenty-five instruments, each on its own default sound, with two clips apiece. <b>A</b> is the piece from the first session. <b>B</b> is a Well-Tempered fugue, one of the pieces whose articulation was researched: Busoni's marks for every note, a character for the fugue (antico, lively or neutral) and the instrument's own articulation table. The first minute of each, from bar 1, at the game's tempo. Every line is played by the band as written, with the sound's own drums. Loudness is matched across clips.</p>
+<div class="opts">
+<label><input type="checkbox" id="auto" checked> Play the next clip when one ends</label>
+<label><input type="checkbox" id="blindbox"> Hide names (listen blind)</label>
+</div>
+<ol id="list"></ol>
+<h2>Harpsichord: is it the instrument?</h2>
+<p class="note">A test of one hypothesis. On a phone the game plays the harpsichord from a slimmed set of recordings (D540, D560): mono, 24 kHz, notes cut at 3 s, one recording for every third key (so most notes are the nearest recording re-tuned by up to a semitone), one dynamic layer. This clip pair plays the same passage with the full set instead (every key, native rate, no cut). Same piece, same performance, same loudness. Measured, the two differ little in brightness, so if you hear a clear difference it is in the thinned keys; if you hear none, the limit is the recording itself.</p>
+<div id="test"></div>
+<div class="foot" id="foot"></div>
+</main>
+<script>
+const DATA=/*DATA*/{};
+const TESTS=[
+ {id:'wtc2f02',title:'WTC II, Fugue 2 (BWV 871), the harpsichord\'s two-manual script',a:'wtc2f02',b:'wtc2f02-full'},
+ {id:'bwv816-1',title:'French Suite 5, Allemande (BWV 816/1)',a:'bwv816-1',b:'bwv816-1-full'}];
+const au=new Audio();au.preload='none';
+let cur=null;const clips=[];
+const $=s=>document.querySelector(s);
+const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+let heard={};try{heard=JSON.parse(localStorage.getItem('heard2')||'{}')}catch(e){}
+function clipHTML(c,k){
+ const dev=c.tab==='DEVELOPER VIEW';
+ return `<div class="clip" data-k="${k}"><button class="play" aria-label="Play ${c.which} ${c.title}">▶</button>
+ <div><span class="which">${c.which}</span><span class="piece">${c.title}</span>
+ <div class="meta"><span class="tag${dev?' dev':''}">${c.tab}</span><span>${c.bwv}</span><span>${c.voices} lines</span><span>bars 1–${c.bars}</span><span>drums: ${c.drums}</span>${c.character?`<span class="tag res">researched · character ${c.character}</span>`:''}${c.forced?'<span class="tag">not this sound\'s own default</span>':''}
+ ${c.noheard?'':`<label class="mark"><input type="checkbox" data-h="${c.id}" ${heard[c.id]?'checked':''}> heard</label>`}</div></div>
+ <div class="seek"><span class="t">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position"><span>${fmt(c.secs)}</span></div></div>`}
+function reg(c,which){c.which=which;clips.push(c);return clipHTML(c,clips.length-1)}
+const list=$('#list');
+DATA.items.forEach((it,i)=>{
+ const li=document.createElement('li');li.className='card';
+ li.innerHTML=`<div class="sound">${i+1}. ${it.sound}</div>`+reg(it.a,'A')+reg(it.b,'B');
+ list.appendChild(li);
+});
+const tbox=$('#test');
+TESTS.forEach(t=>{
+ const d=document.createElement('div');d.className='test';
+ const secs=70;
+ d.innerHTML=`<div class="piece">${t.title}</div>`+
+ reg({id:t.a,title:'Current (slimmed, as on a phone)',bwv:'',tab:'HARPSICHORD',voices:'',bars:'',drums:'',secs,noheard:1,hide:1},'1')+
+ reg({id:t.b,title:'Full set (every key, native rate)',bwv:'',tab:'HARPSICHORD',voices:'',bars:'',drums:'',secs,noheard:1,hide:1},'2');
+ tbox.appendChild(d);
+});
+// fix the meta of test clips (no counts)
+document.querySelectorAll('#test .meta').forEach(m=>{m.innerHTML='<span class="tag">HARPSICHORD (SAMPLED)</span>'});
+function setCur(k){cur=k;document.querySelectorAll('.clip').forEach(e=>e.classList.toggle('cur',+e.dataset.k===k))}
+function play(k){if(cur!==k){setCur(k);au.src='audio/'+clips[k].id+'.mp3'}au.play().catch(()=>{})}
+function sync(){document.querySelectorAll('.clip').forEach(e=>{e.querySelector('button.play').textContent=(+e.dataset.k===cur&&!au.paused)?'❚❚':'▶'})}
+document.body.addEventListener('click',e=>{
+ const b=e.target.closest('button.play');if(b){const k=+b.closest('.clip').dataset.k;if(k===cur&&!au.paused)au.pause();else play(k);return}
+});
+document.body.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset&&t.dataset.h){heard[t.dataset.h]=t.checked;try{localStorage.setItem('heard2',JSON.stringify(heard))}catch(x){}return}
+ if(t.type==='range'){const k=+t.closest('.clip').dataset.k;if(cur!==k){setCur(k);au.src='audio/'+clips[k].id+'.mp3'}const go=()=>{au.currentTime=au.duration*t.value/1000};if(au.duration)go();else au.addEventListener('loadedmetadata',go,{once:true})}
+});
+au.addEventListener('timeupdate',()=>{if(cur===null)return;const e=document.querySelector(`.clip[data-k="${cur}"]`);e.querySelector('.t').textContent=fmt(au.currentTime);if(au.duration)e.querySelector('input[type=range]').value=au.currentTime/au.duration*1000});
+au.addEventListener('play',sync);au.addEventListener('pause',sync);
+au.addEventListener('ended',()=>{const c=clips[cur];if(!c.noheard){heard[c.id]=true;const cb=document.querySelector(`[data-h="${c.id}"]`);if(cb)cb.checked=true;try{localStorage.setItem('heard2',JSON.stringify(heard))}catch(x){}}
+ if($('#auto').checked&&cur<clips.length-1){const nk=cur+1;play(nk);document.querySelector(`.clip[data-k="${nk}"]`).scrollIntoView({block:'center',behavior:'smooth'})}else sync()});
+$('#blindbox').addEventListener('change',e=>{$('#app').classList.toggle('blind',e.target.checked)});
+$('#foot').innerHTML='<p>Two B clips are not on their own default sound, because no Well-Tempered fugue defaults to it: PIPE ORGAN plays Fugue I/22 and ORCHESTRA &amp; ORGAN plays Fugue I/8. Pieces tagged DEVELOPER VIEW are not in the player-facing game.</p>';
+</script>

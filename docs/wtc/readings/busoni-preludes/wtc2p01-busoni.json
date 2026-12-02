@@ -1,0 +1,598 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "wtc2p01",
+ "title": "Praeludium I (BWV 870/1)",
+ "edition": {
+  "id": "busoni",
+  "author": "Ferruccio B. Busoni",
+  "title": "Das wohltemperierte Klavier, Zweiter Teil (Busoni-Ausgabe, Band II, Heft 1)",
+  "publisher": "Breitkopf & Härtel (1915; later Wiesbaden printing, Edition Breitkopf 8276)",
+  "pages": {
+   "pdf": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "printed": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "copyright": "public domain (Busoni d. 1924; published 1915)",
+  "source": "IMSLP #36337, https://imslp.org/wiki/Das_wohltemperierte_Klavier_II,_BWV_870-893_(Bach,_Johann_Sebastian) (Busoni, Part 1, 1-7)"
+ },
+ "tempo": {
+  "text": "Allegro maestoso",
+  "changes": [],
+  "notes": [
+   {
+    "on": 226560,
+    "text": "sosten.",
+    "kind": "broaden",
+    "applied": false
+   }
+  ]
+ },
+ "character": "Allegro maestoso; forte dolce e legato",
+ "dynamicPlan": "forte dolce e legato from the start; the bass meno f at its entry (b. 3); swells on the leading motive (b. 5, 8, 10); Più dolce at the return a fourth higher (b. 20); sosten. near the end (b. 30); a fermata on the last chord.",
+ "marks": [
+  {
+   "v": 0,
+   "on": 15360,
+   "p": 64,
+   "name": "E4",
+   "bar": 3,
+   "busoniBar": 5,
+   "art": "tenuto",
+   "conf": "sure"
+  },
+  {
+   "v": 0,
+   "on": 40800,
+   "p": 62,
+   "name": "D4",
+   "bar": 6,
+   "busoniBar": 11,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 0,
+   "on": 41280,
+   "p": 64,
+   "name": "E4",
+   "bar": 6,
+   "busoniBar": 11,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 0,
+   "on": 41760,
+   "p": 67,
+   "name": "G4",
+   "bar": 6,
+   "busoniBar": 11,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 0,
+   "on": 42240,
+   "p": 60,
+   "name": "C4",
+   "bar": 6,
+   "busoniBar": 12,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 50880,
+   "p": 43,
+   "name": "G2",
+   "bar": 7,
+   "busoniBar": 14,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 51840,
+   "p": 45,
+   "name": "A2",
+   "bar": 7,
+   "busoniBar": 14,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 52800,
+   "p": 49,
+   "name": "C#3",
+   "bar": 7,
+   "busoniBar": 14,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 71040,
+   "p": 52,
+   "name": "E3",
+   "bar": 10,
+   "busoniBar": 19,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 71520,
+   "p": 55,
+   "name": "G3",
+   "bar": 10,
+   "busoniBar": 19,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 77760,
+   "p": 45,
+   "name": "A2",
+   "bar": 11,
+   "busoniBar": 21,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 78720,
+   "p": 46,
+   "name": "Bb2",
+   "bar": 11,
+   "busoniBar": 21,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 79680,
+   "p": 50,
+   "name": "D3",
+   "bar": 11,
+   "busoniBar": 21,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 0,
+   "on": 152160,
+   "p": 67,
+   "name": "G4",
+   "bar": 20,
+   "busoniBar": 40,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 0,
+   "on": 152640,
+   "p": 69,
+   "name": "A4",
+   "bar": 20,
+   "busoniBar": 40,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 0,
+   "on": 153120,
+   "p": 72,
+   "name": "C5",
+   "bar": 20,
+   "busoniBar": 40,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 0,
+   "on": 153600,
+   "p": 65,
+   "name": "F4",
+   "bar": 21,
+   "busoniBar": 41,
+   "art": "tenuto",
+   "conf": "sure"
+  },
+  {
+   "v": 0,
+   "on": 168480,
+   "p": 76,
+   "name": "E5",
+   "bar": 22,
+   "busoniBar": 44,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 0,
+   "on": 168960,
+   "p": 69,
+   "name": "A4",
+   "bar": 23,
+   "busoniBar": 45,
+   "art": "tenuto",
+   "conf": "sure"
+  },
+  {
+   "v": 2,
+   "on": 161280,
+   "p": 45,
+   "name": "A2",
+   "bar": 22,
+   "busoniBar": 43,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 162240,
+   "p": 48,
+   "name": "C3",
+   "bar": 22,
+   "busoniBar": 43,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 163200,
+   "p": 50,
+   "name": "D3",
+   "bar": 22,
+   "busoniBar": 43,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 164160,
+   "p": 54,
+   "name": "F#3",
+   "bar": 22,
+   "busoniBar": 43,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 165120,
+   "p": 43,
+   "name": "G2",
+   "bar": 22,
+   "busoniBar": 44,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 182400,
+   "p": 57,
+   "name": "A3",
+   "bar": 24,
+   "busoniBar": 48,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 182880,
+   "p": 60,
+   "name": "C4",
+   "bar": 24,
+   "busoniBar": 48,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 189120,
+   "p": 50,
+   "name": "D3",
+   "bar": 25,
+   "busoniBar": 50,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 190080,
+   "p": 51,
+   "name": "Eb3",
+   "bar": 25,
+   "busoniBar": 50,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 191040,
+   "p": 55,
+   "name": "G3",
+   "bar": 25,
+   "busoniBar": 50,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 2,
+   "on": 192000,
+   "p": 48,
+   "name": "C3",
+   "bar": 26,
+   "busoniBar": 51,
+   "art": "tenuto",
+   "conf": "likely"
+  },
+  {
+   "v": 0,
+   "on": 253440,
+   "p": 72,
+   "name": "C5",
+   "bar": 34,
+   "busoniBar": 67,
+   "art": "fermata",
+   "conf": "sure"
+  },
+  {
+   "v": 1,
+   "on": 253440,
+   "p": 67,
+   "name": "G4",
+   "bar": 34,
+   "busoniBar": 67,
+   "art": "fermata",
+   "conf": "sure"
+  },
+  {
+   "v": 1,
+   "on": 253440,
+   "p": 64,
+   "name": "E4",
+   "bar": 34,
+   "busoniBar": 67,
+   "art": "fermata",
+   "conf": "sure"
+  },
+  {
+   "v": 1,
+   "on": 253440,
+   "p": 60,
+   "name": "C4",
+   "bar": 34,
+   "busoniBar": 67,
+   "art": "fermata",
+   "conf": "sure"
+  },
+  {
+   "v": 2,
+   "on": 253440,
+   "p": 55,
+   "name": "G3",
+   "bar": 34,
+   "busoniBar": 67,
+   "art": "fermata",
+   "conf": "sure"
+  },
+  {
+   "v": 2,
+   "on": 253440,
+   "p": 52,
+   "name": "E3",
+   "bar": 34,
+   "busoniBar": 67,
+   "art": "fermata",
+   "conf": "sure"
+  }
+ ],
+ "slurs": [],
+ "dyn": [
+  {
+   "on": 0,
+   "voices": [
+    0,
+    1,
+    2
+   ],
+   "mark": "forte dolce",
+   "conf": "sure",
+   "role": "heading level (\"forte dolce e legato\")"
+  },
+  {
+   "on": 17520,
+   "voices": [
+    2
+   ],
+   "mark": "meno f",
+   "conf": "sure",
+   "role": "the bass entering under the held soprano"
+  },
+  {
+   "on": 145920,
+   "voices": [
+    0,
+    1,
+    2
+   ],
+   "mark": "più dolce",
+   "conf": "sure",
+   "role": "the return a fourth higher (footnote 4)"
+  }
+ ],
+ "hairpins": [
+  {
+   "voices": [
+    2
+   ],
+   "dir": "cresc",
+   "conf": "sure",
+   "from": 34560,
+   "to": 36480
+  },
+  {
+   "voices": [
+    2
+   ],
+   "dir": "dim",
+   "conf": "sure",
+   "from": 36480,
+   "to": 38395
+  },
+  {
+   "voices": [
+    1,
+    2
+   ],
+   "dir": "cresc",
+   "conf": "likely",
+   "from": 53760,
+   "to": 55200
+  },
+  {
+   "voices": [
+    1,
+    2
+   ],
+   "dir": "dim",
+   "conf": "likely",
+   "from": 55200,
+   "to": 57595
+  },
+  {
+   "voices": [
+    2
+   ],
+   "dir": "cresc",
+   "conf": "likely",
+   "from": 69120,
+   "to": 71040
+  },
+  {
+   "voices": [
+    2
+   ],
+   "dir": "dim",
+   "conf": "likely",
+   "from": 71040,
+   "to": 72955
+  }
+ ],
+ "text": [
+  {
+   "on": 0,
+   "voices": [
+    0,
+    1,
+    2
+   ],
+   "text": "forte dolce e legato",
+   "gloss": "loud, sweet and joined",
+   "conf": "sure"
+  },
+  {
+   "on": 145920,
+   "voices": [
+    0,
+    1,
+    2
+   ],
+   "text": "Più dolce",
+   "gloss": "sweeter",
+   "conf": "sure"
+  },
+  {
+   "on": 34560,
+   "voices": [
+    2
+   ],
+   "text": "poco",
+   "gloss": "a little (the swell)",
+   "conf": "sure"
+  },
+  {
+   "on": 226560,
+   "voices": [
+    0,
+    1,
+    2
+   ],
+   "text": "sosten.",
+   "gloss": "sustained, held back",
+   "conf": "sure"
+  }
+ ],
+ "breaths": [],
+ "voicing": [],
+ "rules": [
+  {
+   "scope": {
+    "voices": [
+     0,
+     1,
+     2
+    ],
+    "from": 0,
+    "to": 261120
+   },
+   "applies": "every unmarked note",
+   "art": "legato",
+   "source": "text at b.1 (\"forte dolce e legato\")",
+   "conf": "sure"
+  }
+ ],
+ "sections": [],
+ "ornaments": [],
+ "pedal": [],
+ "fingering": "not transcribed",
+ "footnotes": [
+  {
+   "n": 1,
+   "de": "Das Stück ist ursprünglich, ohne Angabe des Tempos, so notiert",
+   "en": "The piece is originally notated thus, without a tempo mark (in sixteenths: Busoni doubles the values)."
+  },
+  {
+   "n": 2,
+   "de": "Von hier an wird die Komposition „thematisch“, die ersten neun Takte des Praeludiums sind als fantasierende Einleitung, der Eintritt des leitenden Motivs ... als der eigentliche Beginn des Hauptstückes zu denken.",
+   "en": "From here the piece becomes thematic; the first nine bars are a fantasia-like introduction, the entry of the leading motive the true beginning."
+  },
+  {
+   "n": 3,
+   "de": "Der Entschluß des Soprans, die höhere Lage aufzusuchen, soll wie ein Manualwechsel auf der Orgel wirken; wie überhaupt das Ganze der Orgel näher steht, als dem Clavecin.",
+   "en": "The soprano's decision to seek the higher register should act like a change of manual on the organ, as the whole is closer to the organ than to the harpsichord."
+  },
+  {
+   "n": 4,
+   "de": "Die nun folgenden siebzehn Takte geben eine fast wörtliche Wiederholung des ersten Teils, in die höhere Quart versetzt.",
+   "en": "The next seventeen bars repeat the first part almost literally, a fourth higher."
+  }
+ ],
+ "caveats": [
+  "Read from the IMSLP scan at 150 dpi, one half page at a time. Busoni prints almost no note-level articulation in this prelude: the heading \"forte dolce e legato\", long phrase arcs, a few dashes (tenuto) and three swells.",
+  "The long phrase arcs are not transcribed (most span several bars across voices that the game splits differently); ties are not slurs.",
+  "\"molto tenuto\" (b.5) stands over the soprano's held E: entered as a tenuto on that note, not as a character word (as a word it would set the grave palette for seventeen bars).",
+  "The bracketed swells over the soprano at b.56 and b.58 (optional, in parentheses) and the \"Idee\" ossias (b.10, b.32, b.36-38, b.60) are skipped: an ossia adds notes.",
+  "Footnote 3 (a change of manual at b.21) prints no level: nothing entered.",
+  "Transcribed by Claude for a listening page (D1166); not proofread by a second reader."
+ ],
+ "counts": {
+  "marks": 36,
+  "dyn": 3,
+  "hairpins": 6,
+  "text": 4
+ }
+}

@@ -1,0 +1,122 @@
+# Partita 6 (BWV 830), signs read by eye from the Bach-Gesellschaft print, Band 3 (1853); archive.org PDF = printed page + 16.
+# movement	bar	staff	pos	pitch	sign	sure	note
+# --- Toccata (pp. 116-121): no tempo word, cut time throughout (first run). Page 116 (PDF 132) looked at in the third run; pages 117-121 not yet read.
+# Page 116 has NO wavy ornament sign at all. It has (a) chords whose half-note stems are drawn with a heavy double slash (bars 1, 2, 5-6 of the opening, again before the fugal middle): a repeated-chord (tremolo) abbreviation, not a trill; (b) a small slashed note before a note at the end of bar 7 and bar ~14 (acciaccatura); (c) the page ends in a smudge at the left hand, no sign. Not entered as signs: the build must decide what (a) means (see the report's question).
+# --- Allemanda (BG heads it "Allemande"; pp. 122-123, PDF 138-139), common time, no tempo word.
+Allemanda	2	R	0	E4	none	y	no small note before the D#4 (verits99 has a small E4 here)
+Allemanda	2	R	3	chord	arpeggio	y	wavy line before the chord B4 G4 E4
+Allemanda	3	L	0	chord	arpeggio	y	wavy line before the left hand's first chord
+Allemanda	3	R	1	chord	arpeggio	y	wavy line before the chord C5 A4 E4
+Allemanda	3	R	3	chord	arpeggio	y	wavy line before the chord D5 B4 F#4
+Allemanda	4	R	2	B4	small-note	y	small note B4 before the C5 (verits99 has it)
+Allemanda	4	R	3	E5	none	y	the dotted eighth E5 is plain; verits99 writes D5 E5 into it (an ornament the print lacks)
+Allemanda	4	R	3.75	E5	prall	y	sixteenth E5 (verits99 has it plain; markpearse a short trill)
+Allemanda	9	R	0	chord	arpeggio	y	wavy line before the chord F#5 D#5 B4
+Allemanda	10	R	3	Ab5	prall	y	three-humped wavy line over the dotted G#5 (verits99 writes A5/G#5 out)
+Allemanda	11	R	0.5	B4	prall	y	inner voice's B4 (verits99 writes C5 B4 out)
+Allemanda	13	R	1	D5	mordent	y	wavy line with a stroke over the dotted D5
+Allemanda	13	R	3	B4	prall	y	three-humped wavy line over the chord B4 G#4 E4 (verits99 writes C5/B4 out)
+Allemanda	14	R	3	A5	mordent	y	wavy line with a stroke over the dotted A5 (verits99 writes A5 G5 A5 out)
+Allemanda	17	R	1	F#5	none	y	the dotted eighth F#5 is plain; verits99 writes F#5 E5 F#5 (a mordent) out
+Allemanda	17	R	3.5	Eb5	prall	y	over the dotted D#5 (verits99 writes it out)
+Allemanda	18	R	1.5	Eb5	prall	y	over the dotted D#5 (verits99 writes it out)
+Allemanda	19	L	1	Eb3	prall	y	three-humped wavy line over the dotted D#3 (verits99 writes E3/D#3 out)
+Allemanda	20	L	3	E3	fermata	y	fermatas over and under the final double bar
+# --- Toccata pp. 117-121 read (fourth run): bars 17-108 by verits99's numbering (p.117 = 17-36, 118 = 37-54, 119 = 55-72, 120 = 73-92, 121 = 93-108). Only these signs; everything else on the pages is plain. The half-note chords with slashes are plain half notes (owner, 1 Dec). Hooked marks on stems are eighth-note flags, not small notes.
+Toccata	25	R	2	Eb5	prall	n	sign over the chord's top E5 / the written-out Eb5 E5 Eb5 run (verits99 writes it out); p.117 (pitch = the main note, as markpearse has it)
+Toccata	26	R	0	E4	prall	n	sign over the first chord; note unsure; verits99 writes it out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	27	L	0	E3	prall	y	sign over the first lower-staff note (eighth); verits99 writes F#3 E3 F#3 E3 out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	27	L	2	F#3	prall	y	verits99 writes it out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	28	L	0	G3	prall	y	verits99 writes it out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	30	R	0	B3	prall	y	print puts the sign on the lower staff (a voice verits99 gives to R); verits99 writes it out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	30	R	2	C#4	prall	y	as above; p.117 (pitch = the main note, as markpearse has it)
+Toccata	31	R	0	D4	prall	y	print: lower staff; verits99 writes it out; p.117 (pitch = the main note, as markpearse has it)
+Toccata	35	R	2	G4	prall	n	sign over the beam at beat 2; verits99 has no written-out ornament here; p.117
+Toccata	41	L	2	D3	prall	y	verits99 writes E3 D3 E3 D3 out; p.118 (pitch = the main note, as markpearse has it)
+Toccata	53	L	2	G3	prall	y	verits99 writes it out; p.118 (pitch = the main note, as markpearse has it)
+Toccata	54	L	0	A3	prall	y	verits99 writes it out; p.118 (pitch = the main note, as markpearse has it)
+Toccata	54	L	2	B3	prall	y	verits99 writes it out; p.118 (pitch = the main note, as markpearse has it)
+Toccata	64	L	2	A3	prall	y	verits99 writes it out; p.119 (pitch = the main note, as markpearse has it)
+Toccata	69	R	0	C5	prall	y	verits99 writes it out; p.119 (pitch = the main note, as markpearse has it)
+Toccata	69	R	2	D5	prall	y	verits99 writes it out; p.119 (pitch = the main note, as markpearse has it)
+Toccata	70	R	0	E5	prall	y	verits99 writes it out; p.119 (pitch = the main note, as markpearse has it)
+Toccata	78	R	0	A4	prall	y	verits99 writes it out; p.120 (pitch = the main note, as markpearse has it)
+Toccata	78	R	2	B4	prall	y	verits99 writes it out; p.120 (pitch = the main note, as markpearse has it)
+Toccata	82	L	0	B2	prall	y	verits99 writes it out; p.120 (pitch = the main note, as markpearse has it)
+Toccata	82	L	2	C#3	prall	y	verits99 writes it out; p.120 (pitch = the main note, as markpearse has it)
+Toccata	83	L	0	D3	prall	y	verits99 writes it out; p.120 (pitch = the main note, as markpearse has it)
+Toccata	108	R	0	chord	fermata	y	fermatas over and under the final double bar; p.121
+# --- Corrente (BG 3 pp. 124-127, 3/8, an upbeat; 116 bars by verits99's numbering; first half bars 1-54 on pp. 124-125, second half 55-116 on pp. 126-127). No tempo word. Slashed stems in bars 113-115: see notes.tsv.
+Corrente	12	L	?	?	stroke	n	a faint wavy mark right after a left-hand note in the third bar of p.124 system 3; probably a speck; p.124
+Corrente	28	R	0	F#4	prall	y	short trill; verits99 writes G4 F#4 out; markpearse has it on F#4; p.124
+Corrente	116	R	0	chord	fermata	y	fermatas over and under the final chord (the print's last bar, with a repeat sign); p.127
+# --- Air (BG 3 p.128, cut time, an upbeat, no tempo word; 32 bars by verits99's numbering). The print's first ending (volta 1) and second ending (volta 2) both appear; verits99 numbers the once-through.
+Air	3	R	3	B5	prall	y	three-humped short trill over the quarter B5 (verits99 writes B5 A5 B5 A5 B5 A5 out; markpearse has it on A5); pitch unsure; the only ornament on the page
+Air	32	R	0	chord	fermata	y	fermatas over and under the final bar
+# --- Sarabande (BG 3 pp. 129-131, 3/4, an upbeat, no tempo word). Page 129 only partly entered (fifth run): below are the certain signs; the others seen on p.129 are listed in the research doc, not entered.
+Sarabande	1	R	0	B3	small	y	small printed note B3 before the chord (verits99 has it as a grace); p.129
+Sarabande	4	R	1	Eb5	prall	y	three-humped trill over the Eb5 (verits99 writes Eb5 E5 Eb5 C#5.. out; markpearse has the sign on Eb5); p.129
+Sarabande	4	R	2	chord	arpeggio	y	wavy line before the chord A5 F#5 Eb5 B4; markpearse has no arpeggios; p.129
+Sarabande	8	R	0	A5	prall	y	three-humped trill over the first chord's top (verits99 writes B5 A5 B5 A5 B5 A5 out; markpearse A5); p.129
+Sarabande	10	R	0	chord	arpeggio	y	one wavy line through both staves before the chord; p.129
+Sarabande	10	L	0	chord	arpeggio	y	the same line, left hand; p.129
+# --- Sarabande (BG 3 pp. 129-130, 3/4, an upbeat, 36 bars, no tempo word), sixth run. Read by counting each system's signs in the print against markpearse's list (print_signs.py signs 830 "Sarabande"): where they agree the place is markpearse's; the print has 6 trills markpearse lacks (bars 23 x2, 27 x2, 30, 32 L), listed 'markpearse lacks'. Small notes: 'n' (place from markpearse; the print has small flagged notes there).
+Sarabande	2	L	1	E3	small	n	small flagged note, place from markpearse's grace; p.129
+Sarabande	3	R	2	E5	small	n	as above; p.129
+Sarabande	11	R	1	B4	small	n	as above; p.129
+Sarabande	11	L	2	Bb3	prall	y	p.129; verits99 writes it out
+Sarabande	13	R	1.5	B4	prall	y	p.129
+Sarabande	13	R	2.5	Ab4	prall	y	p.129
+Sarabande	14	L	0.5	D4	prall	y	three signs on the left hand's three sixteenth groups; p.129
+Sarabande	14	L	1.5	B3	prall	y	p.129
+Sarabande	14	L	2.5	Ab3	prall	y	p.129
+Sarabande	15	R	2	A4	small	n	small flagged note, place from markpearse; p.129
+Sarabande	16	R	1	Ab4	prall	y	p.129
+Sarabande	16	R	2	chord	arpeggio	n	wavy line before the right-hand chord; p.129
+Sarabande	18	R	2	chord	arpeggio	y	one wavy line through both staves; p.129
+Sarabande	18	L	2	chord	arpeggio	y	the same line, left hand; p.129
+Sarabande	22	R	0	A5	small	n	small note before the dotted note; place from markpearse; p.130
+Sarabande	22	R	1	F5	small	n	p.130
+Sarabande	22	L	1	Ab3	prall	y	p.130
+Sarabande	23	R	2	?	prall	y	markpearse lacks this sign; the print has it over the B4 trill that verits99 writes out; p.130
+Sarabande	23	L	2	?	prall	y	markpearse lacks it; verits99 writes Ab3 out; p.130
+Sarabande	25	R	2.5	G5	prall	y	p.130
+Sarabande	26	L	0	chord	arpeggio	y	wavy line before the left-hand chord; p.130
+Sarabande	26	R	0	F#5	small	n	small note, place from markpearse; p.130
+Sarabande	27	R	1	G5	prall	n	markpearse lacks it; place by eye (verits99 writes G5 repeated); p.130
+Sarabande	27	R	2	?	prall	n	markpearse lacks it; place by eye; p.130
+Sarabande	28	R	0.5	Eb5	prall	y	p.130
+Sarabande	28	R	1.5	G5	prall	y	p.130
+Sarabande	29	R	1.25	F#5	prall	n	by the print about beat 1.5; markpearse 1.25; p.130
+Sarabande	30	R	0.5	?	prall	n	markpearse lacks it; place by eye; p.130
+Sarabande	31	R	0.5	C5	prall	y	p.130
+Sarabande	31	L	1	Eb4	prall	y	p.130
+Sarabande	31	L	2	D4	prall	n	markpearse calls it a mordent; the print's sign looks like the others (a short trill); p.130
+Sarabande	32	R	0.5	F#5	prall	y	p.130
+Sarabande	32	L	1	?	prall	n	markpearse lacks it; place by eye; p.130
+Sarabande	34	R	1	Eb5	prall	y	p.130
+Sarabande	35	R	1	F#4	small	n	small note, place from markpearse; p.130
+Sarabande	35	L	2	Eb3	prall	y	p.130
+Sarabande	36	R	0	chord	fermata	y	fermatas over and under the final chord; p.130
+# --- Tempo di Gavotta (BG 3 pp. 131-132; the heading reads "Tempo di Gavotta." (a tempo word), cut time, an upbeat; 32 bars by verits99's numbering with the first ending omitted). markpearse has no signs here.
+Tempo di Gavotta	22	R	?	?	prall	n	BAR GUESSED (21 or 22); one short trill on p.132, first bar of the second system, over the right hand's note in the bar's last third (about D4); the bar number is not placed (verits99's bar 21 or 22); markpearse has no sign in this movement; verits99 has no written-out ornament here
+Tempo di Gavotta	32	R	0	?	fermata	y	fermata over and under the final bar (a half-note chord); p.132
+# --- Gigue (BG 3 pp. 133-136, heading "Gique."; no tempo word; 52 bars, p.133 = 1-13, p.134 = 14-26, p.135 = 27-38, p.136 = 39-52). Seventh run: signs counted per page against markpearse and verits99's written-out runs (13 signs seen: 4 + 3 + 3 + 3). Rows marked n: not seen in the print.
+Gigue	2	R	6	?	prall	y	print-only (markpearse lacks it); verits99 writes a 16-note trill out; p.133
+Gigue	4	R	6	C#5	prall	y	p.133
+Gigue	8	L	6	E3	prall	y	markpearse lacks it; verits99 writes it out; p.133
+Gigue	13	L	?	?	prall	n	a squiggle left of the left-hand chord in the page's last bar, probably a short trill or arpeggio; neither source has it; p.133
+Gigue	15	R	3	Bb5	prall	y	p.134
+Gigue	15	L	2	C#4	prall	y	p.134
+Gigue	26	L	6	E3	prall	y	markpearse lacks it; verits99 writes it out; p.134
+Gigue	28	R	6	C#4	prall	y	p.135; the print puts it on the lower staff
+Gigue	29	L	6	C3	prall	y	p.135
+Gigue	32	R	6	E4	prall	y	markpearse lacks it; verits99 writes it out; p.135
+Gigue	39	R	2	F#5	prall	y	p.136
+Gigue	47	L	6	F2	prall	y	p.136
+Gigue	48	L	6	E2	prall	y	p.136
+Gigue	52	R	0	chord	fermata	y	fermatas over and under the final chord; p.136
+Gigue	21	L	6	F#3	prall	n	markpearse's sign; not seen in the print (count of signs per page agrees without it)
+Gigue	30	L	6	C3	prall	n	verits99 writes a trill out here; no sign seen in the print
+Gigue	46	R	6	F#4	prall	n	markpearse's sign; not seen
+Gigue	50	R	6	E4	prall	n	verits99 writes a trill out here; no sign seen

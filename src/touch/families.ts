@@ -67,8 +67,24 @@ function hslHex(h: number, s: number, l: number): string {
   return `#${[f(0), f(8), f(4)].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }
 
-/** The shades of one family for its n lines, lightest first (the top line of the family the lightest). */
+/**
+ * D1222 (the owner, 1 Dec 2026: the Mass's voice colours too alike; audited, docs/audits/mass-colours/): the lines of one family
+ * were one hue in lightness steps, ΔE00 4-7 between neighbours (the two oboes, Violin II and the viola, Trumpets I and II: lines
+ * that sit together 20-90 % of the time). The sets the Mass uses (three strings; two, three or four woodwinds; four brass with the
+ * timpani) are now tuned against the Mass itself (tools/touch/mass-colours/shades.ts): each family's hue kept within 30°, muted
+ * (saturation 0.3-0.6), lightness 0.5-0.85, the smallest ΔE00 between any two lines that sit together in any movement raised
+ * from 3.6 to 14.9. Other sizes keep D1096's lightness steps.
+ */
+export const FAMILY_SHADES: Readonly<Record<"wood" | "strings" | "brass", Readonly<Record<number, readonly string[]>>>> = {
+  strings: { 3: ["#c1e3eb", "#5ca0a7", "#7cb89c"] },
+  brass: { 4: ["#e1a5b4", "#cf3e43", "#ac5672", "#c64439"] },
+  wood: { 2: ["#e0cdb9", "#b7c73e"], 3: ["#ddd0b5", "#b6c441", "#a88d57"], 4: ["#e9ebc1", "#af9362", "#9bc639", "#cab335"] },
+};
+
+/** The shades of one family for its n lines (D1222's measured sets; past four, D1096's lightness steps). */
 export function shadesOf(family: "wood" | "strings" | "brass", n: number): string[] {
+  const set = FAMILY_SHADES[family][n];
+  if (set) return [...set];
   const { hue, sat } = FAMILY_HUES[family];
   const [hi, lo] = SHADE_LIGHT;
   return Array.from({ length: n }, (_, i) => hslHex(hue, sat, n === 1 ? (hi + lo) / 2 : hi + ((lo - hi) * i) / (n - 1)));
@@ -212,6 +228,12 @@ export function bigLegend(names: readonly string[], families: readonly Family[] 
  * continuo, or the player's own line. Zero: not to be given up (before the cap the oldest of those goes, as it always did).
  */
 export const SPARE_DOUBLING = 2;
+/**
+ * D1163: an ornament's inner note (a trill's, a turn's: every part but the last, the main note held on), let go first at the phone's
+ * cap: its own sound is over or nearly so (it counts 0.4 s past its end). Before, at the cap the oldest notes went, the other lines'
+ * held notes: BWV 578's long trill (bars 19-21, 64 notes) cut the alto, tenor and pedal in pulses for seven seconds.
+ */
+export const SPARE_ORNAMENT = 3;
 export const SPARE_INSTRUMENT = 1;
 export function givesWay(family: Family | undefined): number {
   return family === "wood" || family === "strings" || family === "brass" ? SPARE_INSTRUMENT : 0;

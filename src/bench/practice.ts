@@ -114,6 +114,8 @@ export interface PracticeRun {
   mute: number[];
   /** "3–10 · 75%", for the run's tag. */
   bars: string;
+  /** D1295: PLAY FROM HERE (LISTEN's hand-off): at its end, or on quit, back to the selection (not TOOLS), nothing kept. */
+  fromListen?: true;
 }
 export function practiceRun(f: TouchFugue, s: ToolsState, voice: number, bpm: number, listen: boolean): PracticeRun {
   const t = saneTools(f, s);

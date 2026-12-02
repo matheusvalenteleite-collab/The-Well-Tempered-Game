@@ -63,11 +63,17 @@ export interface Bake {
    * file keeps its `loop` for the chorales (audio/voice.ts).
    */
   chain?: [number, number];
+  /** D1274: kept at this rate (Hz) once baked, not at BAKE_RATE of the context's (a singer's vowel: nothing above 8 kHz kept, a third less memory). */
+  outRate?: number;
+  /** D1274: only the first this many seconds kept (what the chain reads: its steady stretch must lie within). */
+  keepS?: number;
   /** D504: the high-pass under the note (Hz; 120 where not given: the presets' floor). */
   floor?: number;
 }
 /** D313: where SOLO VOICES' passages are taken from (s from the onset: build_sustain.py's files are steady from 0.2 s to 3.15 s). */
 export const VOICE_CHAIN: [number, number] = [0.45, 3.0];
+/** D1274: CAPELLA's vowel sets kept to their first 2.3 s at 16 kHz (the ceiling, D1274): their chain's passages from 0.45 s to 2.2 s. */
+export const VOX_CHAIN: [number, number] = [0.45, 2.2];
 /** D358: the cello's made loop (s from the onset): its recordings are 2.3-4.2 s, steady from about 0.5 s to 2.2 s (measured). */
 export const CELLO_LOOP: [number, number] = [0.8, 2.0];
 /** D504: the trio's Iowa notes' made loop (s from the onset): build_trio.py's files are 3.4 s, steady from 0.35 s to 3.15 s. */
@@ -130,6 +136,48 @@ export const PERIOD: Record<string, Bake> = {
   consortViolaPizz: { folder: "violaPizz", rate: 32000, lp: 11000, bits: 16 },
   consortCelloPizz: { folder: "celloPizz", rate: 32000, lp: 11000, bits: 16 },
   voiceS: { folder: "soloSoprano", rate: 32000, lp: 11000, bits: 16, loop: [1.0, 3.0], chain: VOICE_CHAIN },
+  // D1270 (trial), CAPELLA's singers: the four VocalSet singers on the five vowels (tools/playback/vocalset/build_vowels.py), as voiceS.
+  // D1273: CAPELLA CHOIR's sections (the Choral Singing Dataset, CC BY-NC 4.0: four singers of a part in one recording; tools/playback/choir/build_choir.py).
+  voxChoirS_a: { folder: "voxChoirS_a", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirS_e: { folder: "voxChoirS_e", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirS_i: { folder: "voxChoirS_i", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirS_o: { folder: "voxChoirS_o", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirS_u: { folder: "voxChoirS_u", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirA_a: { folder: "voxChoirA_a", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirA_e: { folder: "voxChoirA_e", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirA_i: { folder: "voxChoirA_i", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirA_o: { folder: "voxChoirA_o", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirA_u: { folder: "voxChoirA_u", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirT_a: { folder: "voxChoirT_a", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirT_e: { folder: "voxChoirT_e", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirT_i: { folder: "voxChoirT_i", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirT_o: { folder: "voxChoirT_o", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirT_u: { folder: "voxChoirT_u", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirB_a: { folder: "voxChoirB_a", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirB_e: { folder: "voxChoirB_e", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirB_i: { folder: "voxChoirB_i", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirB_o: { folder: "voxChoirB_o", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxChoirB_u: { folder: "voxChoirB_u", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxSop_a: { folder: "voxSop_a", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxSop_e: { folder: "voxSop_e", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxSop_i: { folder: "voxSop_i", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxSop_o: { folder: "voxSop_o", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxSop_u: { folder: "voxSop_u", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxAlt_a: { folder: "voxAlt_a", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxAlt_e: { folder: "voxAlt_e", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxAlt_i: { folder: "voxAlt_i", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxAlt_o: { folder: "voxAlt_o", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxAlt_u: { folder: "voxAlt_u", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxTen_a: { folder: "voxTen_a", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxTen_e: { folder: "voxTen_e", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxTen_i: { folder: "voxTen_i", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxTen_o: { folder: "voxTen_o", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxTen_u: { folder: "voxTen_u", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxBas_a: { folder: "voxBas_a", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxBas_e: { folder: "voxBas_e", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxBas_i: { folder: "voxBas_i", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxBas_o: { folder: "voxBas_o", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
+  voxBas_u: { folder: "voxBas_u", rate: 16000, lp: 7000, bits: 16, loop: [1.0, 3.0], chain: VOX_CHAIN, outRate: 16000, keepS: 2.3 },
   voiceA: { folder: "soloAlto", rate: 32000, lp: 11000, bits: 16, loop: [1.0, 3.0], chain: VOICE_CHAIN },
   voiceT: { folder: "soloTenor", rate: 32000, lp: 11000, bits: 16, loop: [1.0, 3.0], chain: VOICE_CHAIN },
   voiceB: { folder: "soloBass", rate: 32000, lp: 11000, bits: 16, loop: [1.0, 3.0], chain: VOICE_CHAIN },
@@ -189,6 +237,10 @@ export const PERIOD: Record<string, Bake> = {
   // FLUTE & HARP: VSCO 2 CE's concert harp (harp/, the Lab's, CC BY 3.0: every third or so, E1-F7), plucked; at full fidelity as the consort's.
   vaudXylo: { folder: "xylophone", rate: 32000, lp: 11000, bits: 16 },
   seaHarp: { folder: "harp", rate: 32000, lp: 11000, bits: 16 },
+  // D1275 (trial), CAPELLA's orchestra: VSCO 2 CE's straight-toned (non-vibrato) solo contrabass as the violone 16' and flute
+  // (tools/playback/capella/build_capella_vsco.py; CC0), held on the made loop. (Its violins and violas read the bow's pp sets above.)
+  capViolone: { folder: "capViolone", rate: 32000, lp: 11000, bits: 16, loop: true },
+  capFluteNV: { folder: "capFluteNV", rate: 32000, lp: 11000, bits: 16, loop: true },
 };
 /**
  * D297: a period set's notes are kept at this share of the decoded rate (22.05 or 24 kHz, a rate every
@@ -235,6 +287,48 @@ const VSCO_CENTS: Record<string, Record<string, number>> = {
   sax: { As3: 0, As4: -0.5, Cs3: 0.1, Cs4: 0, Cs5: -0.4, E3: 0.1, E4: 0, E5: 0.1, G3: -0.1, G4: -0.5, G5: 0.1 },
   // (D305: the singers rebuilt as straight tone, each note's pitch held steady by tools/playback/vocalset/
   // build_straight.py; measured over their loops, 1-3 s: the median of YIN frames.)
+  // D1273: CAPELLA CHOIR's sections (build_choir.py; measured on the built files).
+  voxChoirS_a: { C4: 0.3, D4: 0.5, E4: 0.3, Fs4: 0.3, Gs4: 0.3, As4: -0.9, C5: -0.3, D5: 0.1, E5: 0.4, Fs5: -0.5, Gs5: 0.1, A5: 0.1 },
+  voxChoirS_e: { C4: -0.5, D4: 0.0, E4: -0.2, Fs4: -0.4, Gs4: -0.1, As4: 0, C5: 0, D5: -0.1, E5: -0.1, Fs5: -0.3, Gs5: 0.0 },
+  voxChoirS_i: { C4: -0.7, D4: -0.2, E4: -0.2, Fs4: 0.2, Gs4: -0.4, As4: -0.1, C5: -0.4, D5: -0.6, E5: 0, Fs5: 0.1, Gs5: -0.1, A5: 0.1 },
+  voxChoirS_o: { C4: 1.0, D4: 0.2, E4: 0.4, Fs4: 0.3, Gs4: -0.2, As4: 0, C5: 0.2, D5: -0.2, E5: 1.0 },
+  voxChoirS_u: { C4: 0.4, D4: 0.1, E4: 0.3, Fs4: 0.4, Gs4: -0.5, As4: -0.8 },
+  voxChoirA_a: { F3: 0.2, G3: -0.3, A3: -1.6, B3: 0.4, Cs4: 0.4, Ds4: -0.9, F4: 0.2, G4: 0.1, A4: 0.2, B4: 0.1 },
+  voxChoirA_e: { F3: 0.6, G3: -0.4, A3: -0.6, B3: -0.8, Cs4: 0.1, Ds4: 0, F4: -0.2, G4: 0.2, A4: 0.3, B4: -0.2 },
+  voxChoirA_i: { A3: -0.4, B3: 0.4, Cs4: -1.0, Ds4: 0.3, F4: 0.1, G4: -0.5, A4: 0.2 },
+  voxChoirA_o: { G3: 1.2, A3: -0.2, B3: 0.1, Cs4: -2.3, Ds4: 0.4, F4: -0.5, G4: 0.0, A4: -0.4, B4: 0.1, Cs5: 0.2 },
+  voxChoirA_u: { G3: -0.6, A3: -0.3, B3: -0.2, Cs4: -0.2, Ds4: -0.3, F4: -0.4, G4: -0.4 },
+  voxChoirT_a: { Cs3: 0.5, Ds3: -0.6, F3: -0.6, G3: 0.0, A3: -0.1, B3: 0.1, Cs4: 0.4, Ds4: -0.1, F4: 0.0, G4: 0.5 },
+  voxChoirT_e: { B2: -1.5, Cs3: 0.5, Ds3: -0.5, F3: 0.0, G3: 0.6, A3: 0, B3: 0.1, Cs4: -0.1, Ds4: -0.8 },
+  voxChoirT_i: { Cs3: 0.2, Ds3: -0.4, F3: 0.2, G3: 0.4, A3: 0.2, B3: -0.1, Cs4: -0.9, Ds4: 0.2 },
+  voxChoirT_o: { Ds3: 0.2, F3: -0.1, G3: -0.6, A3: 0.1, B3: 0.1, Cs4: 0.3, Ds4: -0.4, F4: 0.2 },
+  voxChoirT_u: { Ds3: 0.4, F3: -0.6, G3: 1.3, A3: -0.1, B3: -0.5, Cs4: -0.3, Ds4: 0 },
+  voxChoirB_a: { E2: 0.4, Fs2: 1.4, Gs2: 0.4, As2: 0.6, C3: -0.3, D3: -0.2, E3: -0.1, Fs3: -0.1, Gs3: -0.4, As3: -0.2, C4: -0.3, D4: -0.2 },
+  voxChoirB_e: { Fs2: -1.5, Gs2: -0.6, As2: -1.2, C3: 0.4, D3: 0.3, E3: -0.3, Fs3: 0.3, Gs3: -0.5, As3: -0.4, C4: -0.3, D4: -0.5 },
+  voxChoirB_i: { Fs2: -0.1, Gs2: 0.0, As2: -0.1, C3: -0.3, D3: -0.4, E3: -0.1, Fs3: 0.9, Gs3: 0.1, As3: 0, C4: 0.1, D4: -0.3 },
+  voxChoirB_o: { D2: 0.2, Gs2: 2.8, As2: 0.9, C3: -0.5, D3: 0.1, E3: 0.6, Fs3: 0.0, Gs3: -0.2 },
+  voxChoirB_u: { Gs2: -0.8, As2: 0.7, C3: -1.9, D3: -0.5, Fs3: 0.8, Gs3: 0, As3: 0.2, C4: 0.2, D4: 0.3 },
+  // D1270 (trial): CAPELLA's vowel sets (build_vowels.py; measured as the soloists' sets).
+  voxSop_a: { C4: -0.2, D4: -0.2, E4: -2.2, Fs4: -0.6, Gs4: -1.6, As4: 0.4, C5: -1.7, D5: 3.3, E5: -1.6, Fs5: 2.3, Gs5: 2.3, A5: 1.2 },
+  voxSop_e: { C4: -2.3, D4: -1.3, E4: -1.1, Fs4: -1.3, Gs4: -2.2, As4: -1.4, C5: -0.4, D5: 1.3, E5: -0.3, Fs5: -0.1, Gs5: 1.8, A5: 2.9 },
+  voxSop_i: { C4: -0.6, D4: 0.3, E4: -0.6, Fs4: -2.4, Gs4: 0.9, As4: 0.3, C5: -0.7, D5: 2.1, E5: -1.3, Fs5: 0.5, Gs5: -2.0, A5: 1.8 },
+  voxSop_o: { C4: -0.2, D4: -0.1, E4: 1.0, Fs4: -2.0, Gs4: -0.1, As4: 1.2, C5: -1.2, D5: 2.0, E5: -2.4, Fs5: -1.8, Gs5: -0.9, A5: -1.5 },
+  voxSop_u: { C4: -4.7, D4: -2.9, E4: -2.7, Fs4: -3.6, Gs4: -0.1, As4: -1.0, C5: -0.5, D5: -1.8, E5: -1.0, Fs5: -0.2, Gs5: -3.0, A5: -3.0 },
+  voxAlt_a: { F3: -1.2, G3: -0.4, A3: -2.0, B3: -0.6, Cs4: -0.2, Ds4: -2.3, F4: -2.0, G4: -0.2, A4: 1.5, B4: -2.7, Cs5: 1.0, D5: 2.9 },
+  voxAlt_e: { F3: 0.0, G3: -2.5, A3: -1.7, B3: -2.6, Cs4: 0.2, Ds4: -0.8, F4: -2.6, G4: 0.2, A4: 0.4, B4: -0.7, Cs5: 0.2, D5: 1.5 },
+  voxAlt_i: { F3: -0.1, G3: 2.0, A3: 2.0, B3: -0.6, Cs4: -0.8, Ds4: 0.6, F4: -0.8, G4: 1.2, A4: 0.8, B4: -2.2, Cs5: -2.1, D5: 2.9 },
+  voxAlt_o: { F3: -1.3, G3: 0.5, A3: 2.0, B3: -1.3, Cs4: 0.9, Ds4: -1.9, F4: -0.9, G4: -3.1, A4: 0.3, B4: -1.7, Cs5: -1.3, D5: 2.2 },
+  voxAlt_u: { F3: -1.1, G3: 0.1, A3: -1.7, B3: -1.6, Cs4: 0.2, Ds4: -0.1, F4: 0.4, G4: -0.9, A4: -2.0, B4: -0.2, Cs5: -1.1, D5: -0.8 },
+  voxTen_a: { B2: -0.4, Cs3: 0.4, Ds3: 2.4, F3: -0.6, G3: -0.6, A3: -1.5, B3: 0.3, Cs4: -1.0, Ds4: -1.7, F4: -2.5, G4: -1.5, A4: 1.0 },
+  voxTen_e: { B2: 0.3, Cs3: 0.6, Ds3: 1.6, F3: 0.1, G3: -2.7, A3: -1.9, B3: -2.8, Cs4: 1.0, Ds4: -0.5, F4: -1.0, G4: -0.6, A4: 0.5 },
+  voxTen_i: { B2: 1.1, Cs3: 0.4, Ds3: -2.0, F3: 0.4, G3: -0.7, A3: 2.6, B3: -0.5, Cs4: -2.6, Ds4: 0.0, F4: -2.4, G4: 0.8, A4: 0.4 },
+  voxTen_o: { B2: 0.7, Cs3: -1.0, Ds3: 2.6, F3: -0.9, G3: 0.5, A3: 0.4, B3: -1.5, Cs4: 0.5, Ds4: -1.3, F4: 0.0, G4: -1.2, A4: -0.2 },
+  voxTen_u: { B2: -2.9, Cs3: -0.3, Ds3: -1.0, F3: 0.5, G3: 0.7, A3: 1.2, B3: -2.3, Cs4: -1.6, Ds4: -1.8, F4: 0.0, G4: -0.5, A4: -2.9 },
+  voxBas_a: { D2: 0.1, E2: -0.1, Fs2: -1.2, Gs2: -2.5, As2: -0.4, C3: -0.3, D3: 2.6, E3: 3.2, Fs3: -0.4, Gs3: 1.1, As3: 2.3, C4: 2.3, D4: 0.6, E4: -2.2, Fs4: 0.5 },
+  voxBas_e: { D2: -1.5, E2: -2.6, Fs2: -0.1, Gs2: -1.8, As2: 1.9, C3: -0.4, D3: 2.8, E3: 1.6, Fs3: -1.7, Gs3: 0.3, As3: 0.2, C4: -1.7, D4: -1.2, E4: -0.8, Fs4: -0.3 },
+  voxBas_i: { D2: -1.5, E2: -2.6, Fs2: 0.1, Gs2: 0.0, As2: 1.6, C3: -0.7, D3: -1.6, E3: -0.2, Fs3: 0.0, Gs3: -1.0, As3: -1.2, C4: -1.3, D4: -0.7, E4: -0.9, Fs4: -2.0 },
+  voxBas_o: { D2: -1.6, E2: 0.3, Fs2: 2.0, Gs2: 3.2, As2: -1.1, C3: 2.2, D3: 0.9, E3: -0.8, Fs3: -0.8, Gs3: -0.8, As3: 0.7, C4: 0.5, D4: 0.4, E4: 1.9, Fs4: -4.0 },
+  voxBas_u: { D2: -0.4, E2: 1.5, Fs2: -1.4, Gs2: 0, As2: -1.9, C3: 0, D3: -0.3, E3: 0.2, Fs3: 1.1, Gs3: -0.9, As3: -0.4, C4: -1.0, D4: -0.7, E4: -1.1, Fs4: -1.5 },
   soloSoprano: { C4: -0.4, Cs4: -0.1, D4: -0.4, Ds4: 0, E4: -0.1, F4: 0.1, Fs4: 0.2, G4: -0.1, Gs4: 0.1, A4: 0.1, As4: -0.2, B4: -0.2, C5: -0.1, Cs5: -0.1, D5: -0.4, Ds5: -0.1, E5: -0.3, F5: 0.1, Fs5: -0.1, G5: 0, Gs5: 0.3, A5: -0.1 },
   soloAlto: { F3: 0, Fs3: -0.6, G3: -0.1, Gs3: -0.4, A3: -0.1, As3: 0.1, B3: -0.1, C4: -0.1, Cs4: 0.1, D4: 0, Ds4: 0, E4: 0, F4: 0.2, Fs4: 0.4, G4: -0.2, Gs4: -0.4, A4: 0.1, As4: 0.1, B4: -0.1, C5: -0.1, Cs5: -0.2, D5: -0.2 },
   soloTenor: { B2: 0.1, C3: 0.5, Cs3: 0.2, D3: -0.4, Ds3: 0.2, E3: 0, F3: 0.1, Fs3: 0, G3: -0.3, Gs3: 2.9, A3: 2.3, As3: -0.1, B3: -0.2, C4: -0.2, Cs4: 0.2, D4: -2.9, Ds4: -0.5, E4: -0.3, F4: 0, Fs4: -0.1, G4: -0.5, Gs4: 0, A4: 0.1 },
@@ -258,6 +352,9 @@ const VSCO_CENTS: Record<string, Record<string, number>> = {
   brassTromboneMf: { E2: 36.7, G2: 7.4, As2: 2.4, Cs3: -0.7, E3: -1.7, G3: 9.0, As3: 4.5, Cs4: 10.6, E4: -1.1, G4: 20.6, As4: 13.4, C5: 8.7 },
   brassBassP: { As1: 3.1, C2: 3.6, Ds2: -11.9, Fs2: -7.7, A2: -12.2, C3: -0.3, Ds3: 0.8, Fs3: -13.0, A3: 5.7, C4: -3.7, Ds4: 9.4, G4: -16.2 },
   // D547 (build_altoflute.py: autocorrelation over 0.4-1.6 s of each note as built; Iowa's alto flute plays sharp at ff, up to a third of a semitone).
+  // D1275: build_capella_vsco.py's notes, measured (autocorrelation over 0.4-1.6 s).
+  capViolone: { G1: 0.2, As1: 0.6, A2: 0.9, B3: -4.9, Cs3: -0.9, C2: 0.1, D2: 0.5, E1: -1.2, E2: -0.3, E3: 0.2, Fs1: 0.5, Fs2: 0.1, Gs2: 5.9, Gs3: -0.7 },
+  capFluteNV: { A4: -0.1, A5: 0.1, A6: 0.1, C4: 1.3, C5: 0.1, C6: 1.6, C7: 0.1, E4: -0.6, E5: 0, E6: 0.1 },
   altoFlute: { G3: 4.4, As3: -9.8, Cs4: -16.6, E4: 17.6, G4: 27.6, As4: -0.8, Cs5: 5.6, E5: 21.2, G5: 30.4, As5: 32.7, Cs6: 25.4, F6: 29.6 },
   choirAahs: { B3: -12.4, B4: -0.3, D4: -20.2, D5: -25.3, F3: -25.7, F4: -11.9, F5: -4.4, Gs3: -32.1, Gs4: 6.8 },
   // D504 (tools/playback/trio/build_trio.py): Iowa's notes retuned to their names by resampling (measured over each
@@ -299,6 +396,46 @@ const SHORT: Record<string, Record<string, number>> = {
   guitar: { A2: 4.5, A4: 3.125, As5: 1.562, B1: 4.5, B3: 3.125, Cs3: 4.5, Cs5: 1.562, D2: 4.5, Ds4: 3.125, E3: 4.166, E5: 1.438, Fs2: 4.167, Fs4: 3.125, G3: 3.124, G5: 1.562 },
   cleanGuitar: { As2: 4, As3: 4, As4: 4, As5: 3.251, Cs3: 4, Cs4: 4, Cs5: 4, D6: 2.537, E2: 4, E3: 4, E4: 4, E5: 4, G2: 4, G3: 4, G4: 4, G5: 3.303 },
   sax: { As3: 4.5, As4: 4.5, Cs3: 4.5, Cs4: 4.5, Cs5: 4.5, E3: 4.5, E4: 4.5, E5: 4.5, G3: 4.469, G4: 4.5, G5: 4.5 },
+  voxSop_a: Object.fromEntries((SAMPLE_MANIFEST.voxSop_a?.notes ?? []).map((n) => [n, 3.25])),
+  voxSop_e: Object.fromEntries((SAMPLE_MANIFEST.voxSop_e?.notes ?? []).map((n) => [n, 3.25])),
+  voxSop_i: Object.fromEntries((SAMPLE_MANIFEST.voxSop_i?.notes ?? []).map((n) => [n, 3.25])),
+  voxSop_o: Object.fromEntries((SAMPLE_MANIFEST.voxSop_o?.notes ?? []).map((n) => [n, 3.25])),
+  voxSop_u: Object.fromEntries((SAMPLE_MANIFEST.voxSop_u?.notes ?? []).map((n) => [n, 3.25])),
+  voxAlt_a: Object.fromEntries((SAMPLE_MANIFEST.voxAlt_a?.notes ?? []).map((n) => [n, 3.25])),
+  voxAlt_e: Object.fromEntries((SAMPLE_MANIFEST.voxAlt_e?.notes ?? []).map((n) => [n, 3.25])),
+  voxAlt_i: Object.fromEntries((SAMPLE_MANIFEST.voxAlt_i?.notes ?? []).map((n) => [n, 3.25])),
+  voxAlt_o: Object.fromEntries((SAMPLE_MANIFEST.voxAlt_o?.notes ?? []).map((n) => [n, 3.25])),
+  voxAlt_u: Object.fromEntries((SAMPLE_MANIFEST.voxAlt_u?.notes ?? []).map((n) => [n, 3.25])),
+  voxTen_a: Object.fromEntries((SAMPLE_MANIFEST.voxTen_a?.notes ?? []).map((n) => [n, 3.25])),
+  voxTen_e: Object.fromEntries((SAMPLE_MANIFEST.voxTen_e?.notes ?? []).map((n) => [n, 3.25])),
+  voxTen_i: Object.fromEntries((SAMPLE_MANIFEST.voxTen_i?.notes ?? []).map((n) => [n, 3.25])),
+  voxTen_o: Object.fromEntries((SAMPLE_MANIFEST.voxTen_o?.notes ?? []).map((n) => [n, 3.25])),
+  voxTen_u: Object.fromEntries((SAMPLE_MANIFEST.voxTen_u?.notes ?? []).map((n) => [n, 3.25])),
+  voxBas_a: Object.fromEntries((SAMPLE_MANIFEST.voxBas_a?.notes ?? []).map((n) => [n, 3.25])),
+  voxBas_e: Object.fromEntries((SAMPLE_MANIFEST.voxBas_e?.notes ?? []).map((n) => [n, 3.25])),
+  voxBas_i: Object.fromEntries((SAMPLE_MANIFEST.voxBas_i?.notes ?? []).map((n) => [n, 3.25])),
+  voxBas_o: Object.fromEntries((SAMPLE_MANIFEST.voxBas_o?.notes ?? []).map((n) => [n, 3.25])),
+  voxBas_u: Object.fromEntries((SAMPLE_MANIFEST.voxBas_u?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirS_a: Object.fromEntries((SAMPLE_MANIFEST.voxChoirS_a?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirS_e: Object.fromEntries((SAMPLE_MANIFEST.voxChoirS_e?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirS_i: Object.fromEntries((SAMPLE_MANIFEST.voxChoirS_i?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirS_o: Object.fromEntries((SAMPLE_MANIFEST.voxChoirS_o?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirS_u: Object.fromEntries((SAMPLE_MANIFEST.voxChoirS_u?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirA_a: Object.fromEntries((SAMPLE_MANIFEST.voxChoirA_a?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirA_e: Object.fromEntries((SAMPLE_MANIFEST.voxChoirA_e?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirA_i: Object.fromEntries((SAMPLE_MANIFEST.voxChoirA_i?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirA_o: Object.fromEntries((SAMPLE_MANIFEST.voxChoirA_o?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirA_u: Object.fromEntries((SAMPLE_MANIFEST.voxChoirA_u?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirT_a: Object.fromEntries((SAMPLE_MANIFEST.voxChoirT_a?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirT_e: Object.fromEntries((SAMPLE_MANIFEST.voxChoirT_e?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirT_i: Object.fromEntries((SAMPLE_MANIFEST.voxChoirT_i?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirT_o: Object.fromEntries((SAMPLE_MANIFEST.voxChoirT_o?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirT_u: Object.fromEntries((SAMPLE_MANIFEST.voxChoirT_u?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirB_a: Object.fromEntries((SAMPLE_MANIFEST.voxChoirB_a?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirB_e: Object.fromEntries((SAMPLE_MANIFEST.voxChoirB_e?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirB_i: Object.fromEntries((SAMPLE_MANIFEST.voxChoirB_i?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirB_o: Object.fromEntries((SAMPLE_MANIFEST.voxChoirB_o?.notes ?? []).map((n) => [n, 3.25])),
+  voxChoirB_u: Object.fromEntries((SAMPLE_MANIFEST.voxChoirB_u?.notes ?? []).map((n) => [n, 3.25])),
   soloSoprano: Object.fromEntries((SAMPLE_MANIFEST.soloSoprano?.notes ?? []).map((n) => [n, 3.25])),
   soloAlto: Object.fromEntries((SAMPLE_MANIFEST.soloAlto?.notes ?? []).map((n) => [n, 3.25])),
   soloTenor: Object.fromEntries((SAMPLE_MANIFEST.soloTenor?.notes ?? []).map((n) => [n, 3.25])),
@@ -317,6 +454,9 @@ const SHORT: Record<string, Record<string, number>> = {
   violaSoloFf: allOf("violaSoloFf", 4.5),
   // D547: build_altoflute.py's notes, every one 4.3 s.
   altoFlute: allOf("altoFlute", 4.3),
+  // D1275: build_capella_vsco.py's notes, every one 4.3 s.
+  capViolone: allOf("capViolone", 4.3),
+  capFluteNV: allOf("capFluteNV", 4.3),
   // D504: build_trio.py's lengths.
   trioOboe: allOf("trioOboe", 3.4),
   trioOboeMf: allOf("trioOboeMf", 3.4),
@@ -380,6 +520,10 @@ const JAZZ_CENTS: Record<string, Record<string, number>> = {
   jazzVibesHard: { C3: 9.5, D3: 10, E3: 9.5, Fs3: 11, Gs3: 11, As3: 10.5, C4: 10.5, D4: 10.5, E4: 10.5, Fs4: 10.5, Gs4: 10, As4: 10.5, C5: 10.5, D5: 10, E5: 10.5, Fs5: 9.5, Gs5: 10, As5: 10, C6: 10, D6: 10, E6: 10 },
   jazzBass: { E1: 0, F1: -2.5, Fs1: 2.5, G1: 11, Gs1: 12, A1: 4, As1: 11.5, B1: 0, C2: 7.5, Cs2: 9, D2: -10.5, Ds2: 12, E2: -2.5, F2: 2.5, Fs2: 3.5, G2: -4, Gs2: 1.5, A2: -4.5, As2: -2.5, B2: 1.5, C3: -6.5, Cs3: -8, D3: -1.5, Ds3: 7, E3: -4.5, F3: -5, Fs3: -8.5, G3: 0.5, Gs3: -3, A3: -2.5, As3: -14, B3: 3.5, C4: 2, Cs4: 14, D4: -0.5, Ds4: -9.5, E4: -8, F4: -4.5, Fs4: -7.5, G4: -9.5 },
   jazzBassHard: { E1: 15, Fs1: 1, Gs1: 19.5, As1: 4, C2: 0, D2: -7.5, E2: -2.5, Fs2: 35, Gs2: 6.5, As2: -0.5, C3: -4.5, D3: 3, E3: -1, Fs3: -7, Gs3: -2.5, As3: -6.5, C4: 0.5, D4: 7, E4: -11.5, Fs4: -3 },
+  // D1285: GUITAR QUARTET's classical guitar (tools/playback/vaquero/build_vaquero.py: Carlos Vaquero's, every fret of six strings;
+  // B1 and D2 the quartertone guitar's seventh string). The high frets of the low strings play sharp, as on the instrument: corrected here.
+  cvGuitar: { B1: -3.5, D2: -3, E2: -4, F2: 6, Fs2: 8, G2: 10, Gs2: 10.5, A2: -1.5, As2: 8, B2: 13.5, C3: 9, Cs3: 8.5, D3: -2.5, Ds3: 5.5, E3: 4, F3: 4.5, Fs3: 4, G3: -1, Gs3: 8.5, A3: 10, As3: 12.5, B3: -4.5, C4: 2, Cs4: 3.5, D4: 6, Ds4: 4, E4: -4, F4: 2.5, Fs4: 2, G4: -0.5, Gs4: 1, A4: 4.5, As4: 5.5, B4: 7.5, C5: 12, Cs5: 19, D5: 2.5, Ds5: 5.5, E5: 7, F5: 6, Fs5: 5.5, G5: 7.5, Gs5: 13.5, A5: 15, As5: 25, B5: 15.5 },
+  cvGuitarLow: { B1: -3.5, D2: -3, E2: -4, F2: 6, Fs2: 8, G2: 10, Gs2: 10.5, A2: 14, As2: 14, B2: 13, C3: 18, Cs3: 14.5, D3: 16.5, Ds3: 19, E3: 43.5, F3: 20, Fs3: 14, G3: 21, Gs3: 20.5, A3: 21.5, As3: 3.5, B3: 24, C4: 16.5, Cs4: 15.5, D4: 26.5, Ds4: 22.5, E4: 39.5, F4: 27, Fs4: 18, G4: 19.5, Gs4: 30.5, A4: 25.5 },
 };
 /**
  * D510, the bass on a phone: each recording's pluck through the 600 Hz phone model (its first 0.15 s) differs from its
@@ -393,7 +537,7 @@ const JAZZ_PHONE_DB: Record<string, Record<string, number>> = {
   jazzBass: { E1: -2.5, F1: -3, Fs1: 1, G1: -6, Gs1: -3, A1: 2, As1: 4, B1: 3, C2: 0.5, Cs2: 4, D2: -6, Ds2: -6, E2: -2, F2: -0.5, Fs2: 1.5, G2: 3, Gs2: -2.5, A2: 1.5, As2: 1.5, B2: -1, C3: 0, Cs3: -4.5, D3: 3, Ds3: 4, E3: -1.5, F3: 3, Fs3: 4, G3: 4, Gs3: 2.5, A3: 4, As3: -1.5, B3: -5.5, C4: -6, Cs4: -5, D4: -6, Ds4: -4.5, E4: 1.5, F4: 2.5, Fs4: -5, G4: 2 },
   jazzBassHard: { E1: -3, Fs1: -1, Gs1: -2, As1: 0.5, C2: -1, D2: -4.5, E2: 0, Fs2: 4, Gs2: 1.5, As2: 2, C3: 3, D3: 1.5, E3: 0.5, Fs3: 4, Gs3: 4, As3: -2, C4: -4.5, D4: -5.5, E4: -0.5, Fs4: -5 },
 };
-const JAZZ_LEN: Record<string, number> = { jazzVibes: 4, jazzVibesSoft: 4, jazzVibesHard: 4, jazzBass: 2.6, jazzBassHard: 2.6 };
+const JAZZ_LEN: Record<string, number> = { jazzVibes: 4, jazzVibesSoft: 4, jazzVibesHard: 4, jazzBass: 2.6, jazzBassHard: 2.6, cvGuitar: 6, cvGuitarLow: 6 };
 /**
  * D503: the brush kit's pieces, filed under note names in jazzBrushes (build_jazz.py): the brushed snare's taps at
  * four dynamics, two strokes each (C3-G3, soft to loud: Swirly's layers 4, 6, 8, 12); the two stirs (C4 softer, D4
@@ -440,9 +584,28 @@ export const LATIN_FILES: Readonly<Record<LatinPiece, readonly (readonly number[
   agogoHi: [[95], [96]],
   agogoLo: [[97]],
   ganza: [[98, 99], [100, 101]],
+  // MECH.choroPerc "pandeiro" (the game's since D1183; tools/playback/latin/build_choro_perc.py): a real pandeiro's strokes
+  // (MeanRaccoon's "pandeiro A collection", Freesound 844751, CC0), soft and firm takes each; D1176: the thumb's strokes
+  // those where the jingles sound with it.
+  pdBass: [[12, 13, 14], [15, 16, 17]],
+  pdTip: [[18, 19, 20], [21, 22, 23]],
+  pdHeel: [[24, 25], [26, 27]],
+  pdSlap: [[28, 29, 30]],
 };
+/**
+ * D1184 (MECH.choroTamborim "new", with MECH.choroPerc "pandeiro"): CHORINHO's tamborim from a real tamborim struck with a
+ * stick (MeanRaccoon's "tamborim A1 collection", Freesound 844752, CC0: tools/playback/latin/build_choro_tamborim.py), in
+ * place of D522's (files 93, 94: a muted hand drum pitched up). Open strokes (the head free) and muted ones (the finger
+ * behind it), soft and firm takes each.
+ */
+export const TAMB_FILES: Readonly<Record<"open" | "muted", readonly (readonly number[])[]>> = {
+  open: [[102, 103, 104], [105, 106, 107]],
+  muted: [[108, 109, 110], [111, 112, 113]],
+};
+/** The pieces MECH.choroPerc "pandeiro" (the game's, D1183) adds to CHORINHO's (loaded only with it on). */
+export const CHORO_PROTO_PIECES: readonly LatinPiece[] = ["pdBass", "pdTip", "pdHeel", "pdSlap"];
 export const LATIN_SET = "latinPerc";
-const LATIN_LEN: Record<number, number> = { 36: 0.79, 37: 0.75, 38: 0.8, 39: 0.8, 40: 0.67, 41: 0.8, 42: 0.8, 43: 0.8, 44: 0.8, 45: 0.72, 46: 0.8, 47: 0.8, 48: 0.8, 49: 0.8, 50: 0.8, 51: 0.8, 52: 0.8, 53: 0.8, 54: 0.8, 55: 0.8, 56: 0.8, 57: 0.8, 58: 0.8, 59: 0.8, 60: 0.9, 61: 0.9, 62: 0.9, 63: 0.9, 64: 0.9, 65: 0.8, 66: 0.8, 67: 0.8, 68: 0.8, 69: 0.8, 70: 0.8, 71: 0.8, 72: 0.8, 73: 0.7, 74: 0.7, 75: 0.71, 76: 0.62, 77: 0.8, 78: 0.8, 79: 0.3, 80: 0.3, 81: 0.3, 82: 0.3, 83: 0.8, 84: 0.8, 85: 0.8, 86: 0.8, 87: 0.8, 88: 0.8, 89: 1.4, 90: 1.4, 91: 1.4, 92: 1.4, 93: 0.4, 94: 0.4, 95: 0.9, 96: 0.9, 97: 1.1, 98: 0.17, 99: 0.18, 100: 0.25, 101: 0.25 };
+const LATIN_LEN: Record<number, number> = { 12: 0.3, 13: 0.3, 14: 0.3, 15: 0.3, 16: 0.3, 17: 0.3, 18: 0.3, 19: 0.3, 20: 0.3, 21: 0.3, 22: 0.3, 23: 0.3, 24: 0.4, 25: 0.4, 26: 0.4, 27: 0.4, 28: 0.4, 29: 0.4, 30: 0.4, 102: 0.3, 103: 0.3, 104: 0.3, 105: 0.3, 106: 0.3, 107: 0.3, 108: 0.2, 109: 0.2, 110: 0.2, 111: 0.2, 112: 0.2, 113: 0.2, 36: 0.79, 37: 0.75, 38: 0.8, 39: 0.8, 40: 0.67, 41: 0.8, 42: 0.8, 43: 0.8, 44: 0.8, 45: 0.72, 46: 0.8, 47: 0.8, 48: 0.8, 49: 0.8, 50: 0.8, 51: 0.8, 52: 0.8, 53: 0.8, 54: 0.8, 55: 0.8, 56: 0.8, 57: 0.8, 58: 0.8, 59: 0.8, 60: 0.9, 61: 0.9, 62: 0.9, 63: 0.9, 64: 0.9, 65: 0.8, 66: 0.8, 67: 0.8, 68: 0.8, 69: 0.8, 70: 0.8, 71: 0.8, 72: 0.8, 73: 0.7, 74: 0.7, 75: 0.71, 76: 0.62, 77: 0.8, 78: 0.8, 79: 0.3, 80: 0.3, 81: 0.3, 82: 0.3, 83: 0.8, 84: 0.8, 85: 0.8, 86: 0.8, 87: 0.8, 88: 0.8, 89: 1.4, 90: 1.4, 91: 1.4, 92: 1.4, 93: 0.4, 94: 0.4, 95: 0.9, 96: 0.9, 97: 1.1, 98: 0.17, 99: 0.18, 100: 0.25, 101: 0.25 };
 /** D520/D522: the files a band's percussion plays (MIDI), for its plan: salsa's pieces or chorinho's. */
 export const LATIN_BAND_PIECES: Readonly<Record<"salsa" | "chorinho", readonly LatinPiece[]>> = {
   salsa: ["conga", "slap", "tumba", "bongoHi", "bongoMute", "bongoLo", "bell", "bellLow", "timbalBell", "clave", "hembra", "macho", "rimshot", "cascara"],
@@ -583,7 +746,7 @@ export const TIMP_MIDIS: readonly number[] = [41, 47, 49, 52, 55];
 /** The folder of public/samples a set's files are in (D297: a period set's, its folder's; D514: a kit's, drums/<kit>; D523: the rock kit's). */
 export const folderOf = (set: string) => (set === ROCK_KIT_SET ? "drums/bigRusty" : (KIT_FOLDER[set as KitSet] ?? LAYER_SET[set]?.folder ?? PERIOD[set]?.folder ?? set));
 
-export type SampledId = "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp";
+export type SampledId = "cvGuitar" | "cvGuitarLow" | "rockBassHeld" | "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp" | "capViolin" | "capViola" | "capViolone" | "capFlute" | "capSC" | "capAC" | "capTC" | "capBC";
 
 export interface SampledInstrument {
   /** The recordings (a folder of public/samples). */
@@ -664,6 +827,15 @@ export interface SampledInstrument {
    */
   bowLayers?: { pp: string; ff: string; spicc?: SampledId };
   /**
+   * D1270 (trial), CAPELLA's singers: the same singer's recordings on the other vowels (`set` is the "a"), chosen by the syllable
+   * sung (Play.sung.vowel; vox.ts); planned with `set`'s pitches.
+   */
+  vowels?: Partial<Record<"e" | "i" | "o" | "u", string>>;
+  /** D1273: the instrument a note is played on where this one has no recording within maxShift of it (CAPELLA CHOIR's sections: the soloist). */
+  fallback?: SampledId;
+  /** D1273: the singer's recorded consonants' folder (chip/vox-cons-load.ts): the unvoiced ones (k t p s f) from it, the rest made. */
+  cons?: string;
+  /**
    * D405: at most this many semitones between a note and a neighbouring recording it may be played from (a trill's
    * other recording, a loaded stand-in), and the reach past the compass `reachOf` allows where `extend` says nothing.
    * D631: no longer a fold: a pitch past the compass is read from the nearest recording at its written pitch.
@@ -694,6 +866,14 @@ export const JAZZ_BASS_HARD_ABOVE = 1.6;
 export const JAZZ_BASS_SUSTAIN = { min: 0.5, at: 6, earliest: 0.15, xf: 0.12, dbPerS: 3 } as const;
 /** D1095: the hold on the double bass (D1103: on, the owner having heard it). */
 export const HELD_BASS = true;
+/**
+ * D1281 (a listening-page switch; "held" is today's, D1103): the plucked double bass's long note. "plain": the recording alone
+ * (no hold). "natural": the hold as a real pizzicato rings on: handed over later (10 dB under the pluck, not 6), falling 8 dB a
+ * second for its first second and 3 dB after, its tone darkening (a lowpass on the loop from 8 to 3 times the pitch, about a
+ * second): a long note still carries the harmony to its end, but fades and darkens as a plucked string does, not a steady hum.
+ */
+export const BASS_LAB: { mode: "held" | "plain" | "natural" } = { mode: "held" };
+export const NATURAL_BASS = { at: 10, fastDbPerS: 8, fastS: 1, dbPerS: 3, lpFrom: 8, lpTo: 3, lpMinHz: 250, lpTau: 0.45 } as const;
 /** D512: the consort's spiccato and pizzicato sets' gains (measured against the arco: DECISIONS D512). */
 export const CONSORT_STOP_GAIN = { violinSpicc: 3.5, violaSpicc: 2.47, celloSpicc: 2.93, violinPizz: 3.91, violaPizz: 1.75, celloPizz: 4.92 } as const;
 
@@ -729,6 +909,24 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D297: the period presets' instruments (PERIOD's sets); the winds and strings held on their made
   // loops, the harpsichords plucked. Gains set by measurement (II/22 and I/2 rendered offline through
   // chip.ts, each voice alone): the voices of a preset within about 1.5 dB of each other (R8).
+  // D1270 (trial), CAPELLA's singers (each on the vowel sung: vowels) and its timpani (VSCO's loud hits, TIMP_SET's, struck and let ring).
+  capS: { set: "voxSop_a", cons: "voxCons_S", vowels: { e: "voxSop_e", i: "voxSop_i", o: "voxSop_o", u: "voxSop_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capA: { set: "voxAlt_a", cons: "voxCons_A", vowels: { e: "voxAlt_e", i: "voxAlt_i", o: "voxAlt_o", u: "voxAlt_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capT: { set: "voxTen_a", cons: "voxCons_T", vowels: { e: "voxTen_e", i: "voxTen_i", o: "voxTen_o", u: "voxTen_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capB: { set: "voxBas_a", cons: "voxCons_B", vowels: { e: "voxBas_e", i: "voxBas_i", o: "voxBas_o", u: "voxBas_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  // D1273: CAPELLA CHOIR's sections (the consonants the soloists'); a note no section sang within maxShift from the soloist's recordings (fallback).
+  capSC: { set: "voxChoirS_a", cons: "voxCons_S", fallback: "capS", vowels: { e: "voxChoirS_e", i: "voxChoirS_i", o: "voxChoirS_o", u: "voxChoirS_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capAC: { set: "voxChoirA_a", cons: "voxCons_A", fallback: "capA", vowels: { e: "voxChoirA_e", i: "voxChoirA_i", o: "voxChoirA_o", u: "voxChoirA_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capTC: { set: "voxChoirT_a", cons: "voxCons_T", fallback: "capT", vowels: { e: "voxChoirT_e", i: "voxChoirT_i", o: "voxChoirT_o", u: "voxChoirT_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capBC: { set: "voxChoirB_a", cons: "voxCons_B", fallback: "capB", vowels: { e: "voxChoirB_e", i: "voxChoirB_i", o: "voxChoirB_o", u: "voxChoirB_u" }, plucked: false, gain: 2.2, maxShift: 3 },
+  capTimp: { set: "timpLoud", plucked: true, gain: 1.6, maxShift: 5 },
+  // D1275 (trial), CAPELLA's orchestra: the strings on TinySOL's pp (the lightest bow and the least vibrato the game's
+  // recordings hold, ±5 cents measured against the VSO2 violin's ±10; written 4 dB under, BOW_LAYER_GAIN given back here);
+  // the violone and the flute straight-toned (VSCO's non-vibrato, ±1.4 and ±0.5 cents).
+  capViolin: { set: "violinSoloPp", plucked: false, gain: 1.8 * 10 ** (4 / 20) },
+  capViola: { extend: { up: 5 }, set: "violaSoloPp", plucked: false, gain: 2.2 * 10 ** (4 / 20) },
+  capViolone: { extend: { down: 3, up: 5 }, set: "capViolone", plucked: false, gain: 2.2 },
+  capFlute: { extend: { down: 2 }, set: "capFluteNV", plucked: false, gain: 2.2, maxShift: 3 },
   violin16: { set: "violin16", plucked: false, gain: 2.2 },
   flute16: { set: "flute16", plucked: false, gain: 2.2 },
   harpsi16: { set: "harpsi16", plucked: true, gain: 1.8 },
@@ -804,6 +1002,11 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D522, CHORINHO: the classical guitar (recorded every minor third or so, B1-A#5), plucked, its fingers' damping by the note's
   // length (a short note stopped at once, a longer one let ring a little into the next), retuned 3 semitones at most.
   choroGuitar: { extend: { up: 5, down: 5 }, set: "choroGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 3 },
+  // D1285 (GUITAR QUARTET's candidates; no sound plays them yet): the classical guitar recorded at every fret, string by string:
+  // cvGuitar the note where a guitarist takes it in the lowest position (bright, open strings), cvGuitarLow on the lowest string
+  // that reaches it (a bass line on the bass strings: warmer). Below E2 the quartertone guitar's seventh string (B1, D2).
+  cvGuitar: { set: "cvGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 2 },
+  cvGuitarLow: { set: "cvGuitarLow", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 2 },
   jazzBass: { extend: { up: 6, down: 4 }, set: "jazzBass", plucked: true, gain: 2.2, hard: { set: "jazzBassHard", above: JAZZ_BASS_HARD_ABOVE, gain: 1 }, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3, ...(HELD_BASS ? { sustain: JAZZ_BASS_SUSTAIN } : {}) },
   // D523, ABBEY ROAD (and D525, KRAUTROCK): the Gretsch (cleanGuitar/, every minor third E2-D6), the second electric
   // guitar (eguitar/, every minor third C#2-C6), the picked bass (rickBass/, every minor third E1-G3): plucked strings,
@@ -815,6 +1018,8 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D633: its line over A#3 (the recordings end at G3; the 48's bass lines reach C#5, I/3) on the electric bass's own recordings
   // (ebass/: A#3-C#5, every minor third), never an octave lower (D631) nor read up to 18 semitones fast.
   rockBass: { extend: { up: 5, down: 4 }, set: "rickBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 },
+  // D1261 (developer view only, BEATLES switch): the picked bass with its long notes held, as Paul plays them (the double bass's hold, D1095).
+  rockBassHeld: { extend: { up: 5, down: 4 }, set: "rickBass", above: { set: "ebass", from: 59 }, plucked: true, gain: 2.2, pedal: { short: 0.18, shortTau: 0.03, tau: 0.06 }, velTone: { perDb: 0.5, hz: 1100, min: -2.5, max: 2.5 }, maxShift: 3 , sustain: JAZZ_BASS_SUSTAIN },
   // D521, BOSSA NOVA's nylon guitar (mf, and pp for the lighter notes and the soft side: the thumb's rounder stroke), plucked,
   // the left hand's damping by the note's length (a short note stopped by the finger lifting, a longer one ringing a little into
   // the next, as a guitarist lets a line sing), a firmer stroke a little brighter (velTone: the nail), retuned a tone at most.
@@ -1012,6 +1217,9 @@ export type Plan = { set: string; notes: number[]; slim?: PlanSlim; first?: numb
  * octave either side, for ORGANO PLENO's doubling (D181); the harpsichord's key-up noises for the same
  * notes; the organ's pedal for the octave below the player's lowest notes.
  */
+/** D1273: the vowels the piece now prepared sings (Opening.vowels); null: every vowel. */
+let vowelsWanted: Set<string> | null = null;
+export const setVowelsWanted = (v: readonly string[] | null | undefined) => void (vowelsWanted = v ? new Set(v) : null);
 export function planFor(inst: SampledInstrument, pitches: Iterable<number>, lead: Iterable<number> = []): Plan {
   const all = [...pitches];
   const own = [...lead];
@@ -1040,6 +1248,19 @@ export function planFor(inst: SampledInstrument, pitches: Iterable<number>, lead
     const sp = inst.bowLayers.spicc ? SAMPLED[inst.bowLayers.spicc].set : null;
     if (sp) plan.push({ set: sp, notes: notesFor(sp, wanted) });
   }
+  // D1270: a singer's other vowels, the same pitches; D1273: only those the piece's words sing (setVowelsWanted).
+  for (const [v, vs] of Object.entries(inst.vowels ?? {})) if (vs && (!vowelsWanted || vowelsWanted.has(v))) plan.push({ set: vs, notes: notesFor(vs, wanted) });
+  // D1273: the fallback's recordings for the pitches this instrument cannot reach (CAPELLA CHOIR's soloists at the range's edges).
+  if (inst.fallback) {
+    const sets = [inst.set, ...Object.values(inst.vowels ?? {}).filter((x): x is string => !!x)];
+    const far = wanted.filter((m) =>
+      sets.some((st) => {
+        const n = nearestSample(st, m);
+        return n === null || Math.abs(n - m) > (inst.maxShift ?? MAX_SHIFT_ANY);
+      }),
+    );
+    if (far.length) plan.push(...planFor(SAMPLED[inst.fallback], far));
+  }
   if (inst.release) plan.push({ set: inst.release, notes: notes.filter((m) => sampledMidis(inst.release!).includes(m)) });
   if (inst.low) {
     const lows = sampledMidis(inst.low);
@@ -1057,8 +1278,8 @@ export function decodedBytes(plan: Plan, sampleRate = 48000, mono = false): numb
     const sl = slim && !PERIOD[set] ? slim : null;
     const ch = STEREO.has(set) && !mono && !sl ? 2 : 1;
     // D297: a period set's notes kept at half the rate.
-    const rate = sl ? sl.rate : PERIOD[set] ? sampleRate * BAKE_RATE : sampleRate;
-    for (const m of notes) total += Math.ceil(Math.min(noteInfo(set, m)?.len ?? 0, sl?.maxS ?? Infinity) * rate) * ch * 4;
+    const rate = sl ? sl.rate : PERIOD[set] ? bakedRate(sampleRate, PERIOD[set]) : sampleRate;
+    for (const m of notes) total += Math.ceil(Math.min(noteInfo(set, m)?.len ?? 0, sl?.maxS ?? Infinity, PERIOD[set]?.keepS ?? Infinity) * rate) * ch * 4;
   }
   return total;
 }
@@ -1143,6 +1364,8 @@ const lerpAt = (x: Float32Array, p: number) => {
  * high-passed at 120 Hz, quantised to `bits` against its peak, and (`loop`) the end of its made loop
  * crossfaded into the stretch before the loop's start, so the loop joins without a click.
  */
+/** D1274: a period set's rate once baked (BAKE_RATE of the decoded rate, or the set's own outRate where lower). */
+export const bakedRate = (sr0: number, b: Pick<Bake, "outRate">) => Math.min(sr0 * BAKE_RATE, b.outRate ?? Infinity);
 export function bake(chans: Float32Array[], sr0: number, b: Bake): Float32Array {
   const n0 = chans[0]?.length ?? 0;
   const x0 = new Float32Array(n0);
@@ -1155,8 +1378,8 @@ export function bake(chans: Float32Array[], sr0: number, b: Bake): Float32Array 
   const step = sr0 / b.rate;
   const low = new Float32Array(Math.max(1, Math.floor((n0 - 1) / step) + 1));
   for (let j = 0; j < low.length; j++) low[j] = lerpAt(x0, j * step);
-  const sr = sr0 * BAKE_RATE;
-  const n = Math.max(1, Math.ceil(n0 * BAKE_RATE));
+  const sr = bakedRate(sr0, b);
+  const n = Math.max(1, Math.min(Math.ceil((n0 * sr) / sr0), b.keepS ? Math.ceil(b.keepS * sr) : Infinity));
   const x = new Float32Array(n);
   if (b.hold) for (let i = 0; i < n; i++) x[i] = low[Math.min(low.length - 1, Math.floor((i * b.rate) / sr))];
   else for (let i = 0; i < n; i++) x[i] = lerpAt(low, (i * b.rate) / sr);
@@ -1452,7 +1675,7 @@ export function slimData(chans: Float32Array[], sr: number, slim: PlanSlim): Flo
 function baked(ctx: BaseAudioContext, b: AudioBuffer, spec: Bake): AudioBuffer {
   const chans = Array.from({ length: b.numberOfChannels }, (_, c) => b.getChannelData(c));
   const data = bake(chans, b.sampleRate, spec);
-  const out = ctx.createBuffer(1, data.length, b.sampleRate * BAKE_RATE);
+  const out = ctx.createBuffer(1, data.length, bakedRate(b.sampleRate, spec));
   out.getChannelData(0).set(data);
   return out;
 }
@@ -1560,8 +1783,11 @@ export const loadOne = (ctx: BaseAudioContext, set: string, m: number) => void l
  * its start. `from`: where the loop begins in the recording (s after the onset); `gain`: its level against the
  * recording there (1: the same). Made once a recording, kept.
  */
-const sustainLoops = new WeakMap<AudioBuffer, { buffer: AudioBuffer; from: number } | null>();
+// Keyed by the buffer, then by the level the loop starts at (D1281: the "natural" hold starts lower).
+const sustainLoopsBy = new Map<number, WeakMap<AudioBuffer, { buffer: AudioBuffer; from: number } | null>>();
 export function sustainLoop(ctx: BaseAudioContext, rec: Loaded, midi: number, atDb: number, earliest: number): { buffer: AudioBuffer; from: number } | null {
+  let sustainLoops = sustainLoopsBy.get(atDb);
+  if (!sustainLoops) sustainLoopsBy.set(atDb, (sustainLoops = new WeakMap()));
   const had = sustainLoops.get(rec.buffer);
   if (had !== undefined) return had;
   const b = rec.buffer, sr = b.sampleRate, n = b.length, chs = b.numberOfChannels;

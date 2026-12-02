@@ -301,6 +301,14 @@ export const CHORO2_COURSES = { split: 0, unison: { gain: 0.9, cents: 7, delay: 
 export const CHORO2_TREMOLO = { rate: 13, depth: 0.3, rise: 0.35 } as const;
 export const CHORO2_BANDOLIM_SHELF = { hz: 2800, db: 2 } as const;
 export const CHORO2_FLUTE_SHELF = { hz: 3000, db: 1.5 } as const;
+/**
+ * D1185, CHORINHO's guitar over the flute: the flute's seat level where it plays with the bandolim (presets.ts `by` 3-5, II/1's
+ * prelude): +2 dB. Measured (six CHORINHO pieces, each voice alone, the bus compressor out): with D1177's flute the two were level
+ * (flute − bandolim +0.5 LU on the phone path, −0.2 on the phone-speaker model, −1.1 in the 1-5 kHz band) but the bandolim's
+ * plucks 5-15 dB sharper at the attack, so it sat on top; +3 dB took the 7-string to 6.6 LU under the loudest on the speaker
+ * model (Goldberg 12; D645's limit 6), +2 dB keeps it within 5.6.
+ */
+export const CHORO_FLUTE_SEAT = 1.26;
 export const BOSSA_GUITAR_PHONE_LIFT = { hz: 700, db: 5 } as const;
 export const BOSSA_PIANO_SHELF = { hz: 2800, db: -2 } as const;
 /** D543-D545: the v2 rock bands' sends (into the chain's one reverb) and their instruments' levels (measured: NOTES.md in scratchpad/bands2/<band>). */

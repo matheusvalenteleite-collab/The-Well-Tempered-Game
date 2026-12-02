@@ -71,10 +71,31 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv603": [2],
   "bwv607": [2],
   "bwv611": [3],
+  // D1154: Advent, New Year and Candlemas: 599's A2 beside the pedal's, 615's chord note in the second tenor's chords, 616's low chord note at the close.
+  "bwv599": [4],
+  "bwv615": [3],
+  "bwv616": [1],
   // D1117: BWV 582: the chord notes in short voices of their own, and the tenor's second line in variation 20 (left/v14).
   "bwv582": [0, 1, 2, 3],
   // D1144: the St Anne prelude: a chord's fifth manual note, a band-only note of the line nearest it (bwv552-1-voices.json's 10 + a line).
   "bwv552-1": [1, 2, 3],
+  // D1160: 675's soprano plays two lines for a bar (a stem-up and a stem-down voice), 681's bass its chord notes (bars 11-15), 689's soprano its second line and the last chord's C5.
+  "bwv675": [0],
+  "bwv681": [2],
+  "bwv689": [0],
+  // D1203: 684's last chord (the alto's lower notes), 686's two notes of the alto in bar 41.
+  "bwv684": [1],
+  "bwv686": [1],
+  // D1202: 669's last chord (two notes of the tenor's lower lines), 680's chord notes at the closes (the soprano's stem-up line, the tenor's lower lines).
+  "bwv669": [2],
+  "bwv680": [0, 2],
+  // D1155: the organ fugues: the chord notes at the closes and a few doubled notes where the edition's layers cross (543).
+  // D1173: and the pedal's 16′ reed (its own seat, Spec.reed16) after them, in all five.
+  "bwv537": [1, 2, 3],
+  "bwv542": [2, 3],
+  "bwv543-2": [2, 3],
+  "bwv544": [2, 3],
+  "bwv578": [3],
   // D1088: the Mass's Kyrie II: the flutes, oboes d'amore, violins, viola and bassoon doubling the voices (band-only voices on their own seats).
   "bwv232-03": [0, 0, 0, 1, 0, 1, 2, 3],
   // D1096: Kyrie I (flute I with oboe d'amore I, voice 1).

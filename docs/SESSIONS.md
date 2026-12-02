@@ -1,0 +1,45 @@
+# Who does what: the sessions (kept by the coordinator; updated 1 Dec 2026, evening)
+
+**The owner talks to one session: the COORDINATOR** (title "Coordinator: talk to Claude here"). It relays the owner's words to
+the working sessions, keeps the waiting page, merges deploys, watches for clashes and answers "what's going on". The working
+sessions report to the owner only when something is ready to hear or decide (CLAUDE.md working style). A session's id is how
+another session messages it (the remote tools' send_message); the owner never needs the ids.
+
+| session (title) | id | works on | decision numbers |
+|---|---|---|---|
+| Coordinator: talk to Claude here | session_01G74UPCCu5YDn3rtEq7waBx | relaying, the waiting page, deploys, BACKLOG and CLAUDE.md upkeep | D1250-D1259 (agreed with the instrument session, 1 Dec) |
+| Gestures: PSYCH guitar, BERLIN SCHOOL, SUPER 16-BIT | session_01G74UPF5gM4XQYSA2gyHPZP | instrument gestures (docs/design/GESTURES-NEXT.md): PSYCH's guitar (the wah bolder, then to players), the shake as the strongest gesture everywhere, "hold gives echo" elsewhere, BERLIN SCHOOL, SUPER 16-BIT, JAZZ QUARTET's piano | D1199, then a block agreed with the instrument project |
+| Instrument research project setup | session_01G74UPBmXbyXMdrMQLSxrS1 | PAUSED 1 Dec evening (usage limit; resume in a fresh session from docs/INSTRUMENT-PROJECT.md "Where things stand": the breath as air, the click check, the tracker). docs/INSTRUMENT-PROJECT.md: every instrument's sound; researched articulation (the Mass in B minor's, HIGH PRIORITY); the breath as air sound by sound; the click fix checked | D1181-D1189, D1210-D1219, then D1260 on in tens. Reports only to the coordinator (owner, 1 Dec: "i will talk only with you") |
+| Baroque ensemble and singers (Mass) | session_01G74UPCNVY5gymnSysv4Sar | TOP PRIORITY, the SINGERS and the overall ensemble design: ORCHESTRA & ORGAN toward HIP, convincing singers set apart from the orchestra, the Mass's articulation (from D1189; handoff in INSTRUMENT-PROJECT.md) | D1270-D1274 |
+| Baroque orchestra (with the singers session) | session_01G74UPCLbShXr3Bj6gwKxRp | TOP PRIORITY, the ORCHESTRA and continuo of the canonic Bach ensemble (D1251), paired with the singers session. PAUSED (1 Dec) until the owner's verdict on the joint CAPELLA page: the orchestra rebuilt from ORCHESTRA & ORGAN (D1277); handoff in docs/INSTRUMENT-PROJECT.md "CAPELLA's orchestra: where things stand" | D1275-D1279 |
+| CAPELLA 2: voices forward, the player's sung line, the whole Mass | session_01G74UPBbEybpmtoGYa2mZgM | succeeds the singers session (paused, handoff in INSTRUMENT-PROJECT.md): the owner liked page 3 and the trial ("i like it! cool!"), voices a touch forward; the rest of the Mass; the player's sung line | D1305-D1314 |
+| Instruments: ABBEY ROAD, ACCORDION, then the queue | session_01G74UPBXT1tLFd5nQrdgAzM | the instrument queue in INSTRUMENT-PROJECT.md's PRIORITY ORDER (everything but CAPELLA, GUITAR ENSEMBLE, MUZAK); Sonnet | D1260-D1269 |
+| LISTEN mode phase 1: the MVP in the developer view | session_01G74UPD37FqkgkNXBaJP91J | builds LISTEN phase 1 from the handoff in docs/design/LISTEN-MODE.md (developer view only); Sonnet | D1295-D1299 |
+| LISTEN mode: analysis and planning (no build) | session_01G74UPAoGki3yJ5hczSNfDA | RETIRED (planning and phase 0 done, D1290-D1294) | (used) |
+| Organ works 2: Clavier-Übung III 684 onward | session_01G74UPCWP4bqrrGonbBreuZ | finishes Clavier-Übung III, then HALTS (owner, 1 Dec: organ halted after CU III; the Orgelbüchlein low priority); Sonnet | D1203-D1209 |
+| Organ fugues developer game build | session_01G74UPBe8cMThnwEiz2omjh | RETIRED 1 Dec evening (handed off after the six large CU III settings, D1202) | (D1200-D1202 used) |
+| Multi-voice visualization and player voice prominence | session_01G74UPD4LAjxv4VzhmcbZoR | many-voice pieces: the rest gauge (D1171), subjects drawn on top, the player's voice more distinct, the Mass's voice colours | D1220-D1229 |
+| Keyboard suites print reading 2: Partita 4 onward | session_01G74UPC1QmvfyhVGavefQTu | RETIRED (Partitas 4 and 5 done); was: the print reading from Partita 4 (handoff at the top of docs/research/KEYBOARD-SUITES-PRINT-READING.md); Sonnet | none |
+| Keyboard suites print reading 3: English 4-6, French 2 and 4 | session_01G74UPDRmmGT4tpBp33MGET | PAUSED by the owner (1 Dec: the French and English Suites low priority) | none |
+| Keyboard suites print reading, from Partita 6 Toccata | session_01G74UPBxo27DuAP5bBBkAHS | RETIRED 1 Dec evening (handed off) | none |
+| BATCH3-NEXT design review | session_01G74UPCftYjGzSoxEeSSvFa | RETIRED as the hub on 1 Dec evening (replaced by the coordinator above) (Batch 3 rounds 1-3, the releases 3.61-3.63, D1190-D1198); messages to it go unread | (D1190-D1198 used) |
+
+**The waiting page** (every listening page waiting for the owner): https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz
+**The other account** (a second Claude account; its sessions report to the owner, who relays here): GUITAR ENSEMBLE only (BOSSA NOVA's successor; the owner, 1 Dec late), D1280-D1289.
+**Standing words of the owner (1 Dec):** "wherever there's doubt choose best"; he talks only to the coordinator ("i don't wanna talk to multiple sessions"); "make everybody proceed with their work"; he never
+presses anything on GitHub (sessions merge their own deploy PRs by the API, D1196); a sound change still ships after he has heard it.
+
+## How sessions are run (coordinator's audit, 1 Dec 2026, evening; the owner: "you're the coordinator … strive for optimally efficient workflow")
+- **One project per session.** A session that has picked up several unrelated jobs is split. 1 Dec: the Baroque ensemble with
+  singers (ORCHESTRA & ORGAN toward HIP, the singing voices, the Mass's articulation D1189) leaves the instrument research session
+  for a dedicated session, "Baroque ensemble and singers (Mass)", decision numbers D1270-D1279.
+- **Fresh sessions, not marathons.** Cost per turn grows with a session's context. When a session passes about 400-500k tokens of
+  context, or finishes a milestone, it writes a handoff (in BACKLOG or its project doc), pushes, tells the coordinator, and the
+  coordinator starts a fresh one. 1 Dec: the organ session (≈760k) hands off after its Clavier-Übung III batch.
+- **Model by kind of work.** Design, sound judgement, research the owner will hear: the strongest model. Routine imports of pieces
+  already designed, print reading, refits, merges and deploys: a lighter model (Sonnet) or lower effort. The print-reading session
+  is on Sonnet; the organ list's successor will be too.
+- **How many at once (1 Dec, evening):** six sessions on the strongest model used up the owner's whole 5-hour allowance in about
+  40 minutes. So at most one or two sessions on the strongest model at a time (the top priority first), plus cheaper-model
+  sessions for routine work; the others are paused with a handoff and resumed fresh.
+- **Reporting:** every working session reports only to the coordinator, only when something is ready to hear or decide.

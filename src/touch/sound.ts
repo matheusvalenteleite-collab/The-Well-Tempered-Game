@@ -9,7 +9,7 @@
  */
 import type { SampledId } from "./sampled.ts";
 import { CREDITS, RETIRED } from "./sound/credits.ts";
-import { type Groove, type Kit, type Preset, PRESETS, type Slot, TRAVERSO, TRIALS } from "./sound/presets.ts";
+import { type Groove, type Kit, type Preset, PRESETS, type Slot, TRAVERSO, TRIALS, PROTOTYPES } from "./sound/presets.ts";
 import type { Patch } from "./sound/patch-types.ts";
 import { PATCHES, type PatchId } from "./sound/patches.ts";
 import { PIECE_TRIALS, pieceTrial } from "./sound/trials.ts";
@@ -17,7 +17,7 @@ export { type Wave, SHAPES, type ShapedWave, isShaped, harmonicsOf } from "./sou
 export { type Osc, type Patch, type ContinuoPart, type Sing, type Vowel, type VoiceType, VOWELS, CONSONANTS } from "./sound/patch-types.ts";
 export { SALON_SEND, ORGAN_SEND, STRING_BOW, STRING_BOW_CHANGE, STRING_SLUR, type GiveWay, type BowEntry, bowEntry, giveWayFall, CONSORT_SEND, CELLO_PHONE_LIFT, CONSORT_CELLO_PHONE_LIFT, PIANO_PHONE_LIFT, VOICE_SEND, HARPSI_ONE, PIANO_ONE, TRIAL_SEND, WIND_TONGUE, BASS_PHONE_LIFT, LOW_PHONE_LIFT, PIZZ_PHONE_LIFT, BAND_SEND, CONTINUO, CONSOLE_CELLO_PHONE_LIFT, BAND_CELLO_PHONE_LIFT, TRIO_SEND, TRIO_JOIN, TRIO_TONGUE, TRIO_SWELL, TRIO_COMPASS, TRIO_CONTINUO, inCompass, TRIO_BASSOON_PHONE_LIFT, TRIO_CELLO_PHONE_LIFT, CONTINUO_CELLO, CONTINUO_HARPSI, BRASS_SEND, TRUMPET_ALTO, BRASS_BASS_SEND, BRASS_BASS_R, BRASS_BASS_PHONE_HP, BRASS_BASS_PHONE_LIFT, BRASS_HORN_PHONE_LIFT, BRASS_TONGUE, JAZZ_SEND, JAZZ_MOTOR, JAZZ_PIANO_SHELF, JAZZ_I6_LEVEL, JAZZ_SAX_SHELF, JAZZ_GUITAR_SHELF, JAZZ_BASS_PHONE_LIFT, BASS_PHONE_EXCITE, JAZZ_BASS_PHONE_EXCITE, BOSSA2_BASS_PHONE_EXCITE, SALSA2_BASS_PHONE_EXCITE, ABBEY2_BASS_PHONE_EXCITE, KRAUT2_MOOG_PHONE_LIFT, SALSA2_BASS_LEVEL, JAZZ_BASS_WOOD, ABBEY_SEND, ABBEY_PIANO_SHELF, ABBEY_GUITAR_SHELF, ROCK_BASS_PHONE_LIFT, ROCK_BASS_WOOD, KRAUT_SEND, KRAUT_ECHO, KRAUT_GUITAR_SHELF, CHORO_SEND, CHORO_CAVACO_SHELF, CHORO_CAVACO_HP, CHORO_BASS_PHONE_LIFT, SALSA_SEND, SALSA_PIANO_SHELF, SALSA_BASS_ROUND, SALSA_BASS_PHONE_LIFT, BOSSA_SEND, SALSA2_SEND, SALSA2_TRUMPET_LEVEL, SALSA2_BITE, SALSA2_TRES_COURSES, SALSA2_TRES_SHELF, BOSSA2_SEND, BOSSA2_SUBTONE, BOSSA2_THUMB, CHORO2_SEND, CHORO2_COURSES, CHORO2_TREMOLO, CHORO2_BANDOLIM_SHELF, CHORO2_FLUTE_SHELF, BOSSA_GUITAR_PHONE_LIFT, BOSSA_PIANO_SHELF, KRAUT2_SEND, KRAUT2_LEVEL, ABBEY2_SEND, ABBEY2_LEVEL, BERLIN_SEND, VAUD_SEND, SEA_SEND, ORCH_SEND, ORCH_STAGE_DB } from "./sound/patch-tuning.ts";
 export { PATCHES, type PatchId } from "./sound/patches.ts";
-export { type Groove, type Kit, type FxKind, type Preset, BAND_SLIM, KEYS_SLIM, PRESETS, TRAVERSO, TRIALS, OWN_PIECES, type SeatTable, mergeSeats } from "./sound/presets.ts";
+export { type Groove, type Kit, type FxKind, type Preset, BAND_SLIM, KEYS_SLIM, PRESETS, TRAVERSO, TRIALS, PROTOTYPES, OWN_PIECES, type SeatTable, mergeSeats } from "./sound/presets.ts";
 export { type PieceTrial, PIECE_TRIALS, setPieceTrial, pieceTrialNow, trialSoundFor } from "./sound/trials.ts";
 export { AOF_LEVELS, INV_LEVELS, DUET_LEVELS, F903_LEVELS, F906_LEVELS, RETIRE_LEVELS, GOLD_LEVELS, MO_LEVELS } from "./sound/piece-levels.ts";
 export { EXPRESSIVE_ALL, setExpressiveAll, DYNAMIC_SOUNDS, expressiveAll, TONE_SOUNDS, toneAll, REGISTER_SOUNDS, registerAll, busoniReaches, SWELL_TONE_DB, swellToneDb, TONE_DB_SPAN, TONE_LEVEL_DB, toneLevelDb, STEPPED_SOUNDS, VOLUME_MID, VOLUME_DB_SCALE, VOLUME_DB_MAX, DUTY_UP_DB, DUTY_DOWN_DB, VIB_F_CENTS, VIB_F_MIN_S, chipVolume, dutyStep } from "./sound/expression.ts";
@@ -33,7 +33,7 @@ export function playerSound(id: string): string {
   return offered(r) ? r : "chip";
 }
 /** A preset by its id (a withdrawn one's stand-in, D249; TRAVERSO for WITH KIMIKO, D219; else CLASSIC CHIP). */
-export const presetById = (id: string) => [...PRESETS, TRAVERSO, ...TRIALS].find((p) => p.id === (RETIRED[id] ?? id)) ?? PRESETS[0];
+export const presetById = (id: string) => [...PRESETS, TRAVERSO, ...TRIALS, ...PROTOTYPES].find((p) => p.id === (RETIRED[id] ?? id)) ?? PRESETS[0];
 
 /** Which of the five slots each of n voices takes (from the top down). */
 export function slotOf(voice: number, count: number): number {
@@ -94,7 +94,7 @@ export function sampledNow(): SampledId[] {
   // TRIAL: and a doubling instrument's (Patch.double: BAROQUE BAND's continuo harpsichord). D504: and a continuo's (Patch.continuo).
   const pts: Patch[] = ids.flatMap((id) => {
     const p: Patch = PATCHES[id];
-    return [p, ...(p.double ? [p.double.patch] : []), ...(p.continuo ?? []).map((c) => c.patch)];
+    return [p, ...(p.double ? [p.double.patch] : []), ...(p.sub ? [p.sub.patch] : []), ...(p.continuo ?? []).map((c) => c.patch)];
   });
   return [...new Set(pts.map((p) => p.sample).filter((s): s is SampledId => !!s))];
 }

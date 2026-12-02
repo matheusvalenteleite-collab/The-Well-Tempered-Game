@@ -39,6 +39,12 @@ type Slot = readonly [PatchId, number, number?];
  * from G#5): with D934's trims the player's oboe 1.3 LU under the mix on the phone model again (D934's).
  */
 export const SEAT_LEVELS: Readonly<Record<string, Readonly<Record<string, Readonly<Record<number, number>>>>>> = { baroqueBand: { wtc1f09: { 0: 1.12 }, wtc2p16: { 2: 1.07 } }, chorinho: { wtc2p01: { 2: 1.41 } } };
+/**
+ * D1185: a seat level that belongs to its instrument, not to the seat (CHORINHO's flute 2 dB up over the bandolim's plucks):
+ * where a substitute takes the seat it plays at its own level.
+ */
+export const INSTRUMENT_SEAT_LEVEL: Readonly<Record<string, readonly PatchId[]>> = { chorinho: ["c2Flute"] };
+const ownLevel = (sound: string, seat: Slot, pick: PatchId): number | undefined => (pick !== seat[0] && INSTRUMENT_SEAT_LEVEL[sound]?.includes(seat[0]) ? undefined : seat[2]);
 /** Semitones past the reach a near substitute may miss by and still take the seat (its set extended that far: II/10's C3 on the trumpet, E3's recording read 4 down). */
 export const NEAR_TOL = 1;
 /** Semitones past the reach the own instrument may miss by before a far substitute is weighed. */
@@ -213,7 +219,7 @@ export function seatsFor(sound: string) {
         const hi = Math.max(...line);
         log.push(`${sound} ${f.id} v${v} (${nameOfMidi(lo)}-${nameOfMidi(hi)}): ${seat[0]} (misses by ${excess(seat[0], line)}) → ${pick} (${excess(pick, line)})${traded[v] !== seat[0] && pick === traded[v] ? " (traded)" : ""}`);
       }
-      const lv = SEAT_LEVELS[sound]?.[f.id]?.[v] ?? seat[2];
+      const lv = SEAT_LEVELS[sound]?.[f.id]?.[v] ?? ownLevel(sound, seat, pick);
       slots.push(lv !== undefined ? [pick, seat[1], lv] : [pick, seat[1]]);
     }
     // D1000: a piece SEAT_LEVELS names keeps its row even where no seat moved (its level the only change).
@@ -366,7 +372,7 @@ export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
         changed = true;
         log.push(`${sound} ${f.id} v${v} (${nameOfMidi(Math.min(...line))}-${nameOfMidi(Math.max(...line))}): ${seat[0]} (${st} stretched) → ${pick} (${partsStretch(pick, line, staged)})`);
       }
-      const lv = SEAT_LEVELS[sound]?.[f.id]?.[v] ?? seat[2];
+      const lv = SEAT_LEVELS[sound]?.[f.id]?.[v] ?? ownLevel(sound, seat, pick);
       slots.push(lv !== undefined ? [pick, seat[1], lv] : [pick, seat[1]]);
     }
     // D1088: a doubling instrument's seats (after the voices': BandVoice.as) kept as the line-up has them.

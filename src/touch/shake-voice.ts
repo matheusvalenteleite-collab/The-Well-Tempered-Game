@@ -9,7 +9,7 @@
  *   "hammer": the plucked strings' hammer-on and pull-off: each ornament note after the first struck by the left hand, not
  *           plucked: HAMMER_DB softer and darker (a lowpass at HAMMER_LP Hz), the string not damped between;
  *   (the organ's trill already speaks each note anew, its pipe's chiff: chip.ts piped, D349: nothing to add.)
- * Every mode off unless SHAKE_PROTO.on (the renders turn it on).
+ * Every mode off unless SHAKE_PROTO.on (the renders turn it on). D1193: on for every player at play.html's load (new-mech.ts applySlurs).
  */
 import type { Patch } from "./sound.ts";
 import { BOWED_SAMPLES, GUITAR_SAMPLES, type HoldMode, type TouchKind } from "./touch-expr.ts";

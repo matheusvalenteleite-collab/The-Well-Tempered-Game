@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 const root = "public/samples";
 const out = {};
-for (const set of readdirSync(root).filter((d) => statSync(`${root}/${d}`).isDirectory() && d !== "drums").sort()) {
+for (const set of readdirSync(root).filter((d) => statSync(`${root}/${d}`).isDirectory() && d !== "drums" && !d.startsWith("voxCons_")).sort()) {
   const files = readdirSync(`${root}/${set}`).filter((f) => f.endsWith(".mp3") && f !== "pack.mp3").sort();
   const notes = new Set();
   const layers = new Set();
@@ -25,6 +25,13 @@ for (const set of readdirSync(root).filter((d) => statSync(`${root}/${d}`).isDir
   }
   writeFileSync(`${root}/${set}/pack.mp3`, Buffer.concat(parts));
   out[set] = { notes: [...notes].sort(), layers: [...layers].sort((a, b) => a - b), pack, ...wire(`${root}/${set}`, files) };
+}
+// The sung consonants of the CAPELLA singers (tools/playback/vocalset/build_cons.py): files by consonant (k.mp3, s-end.mp3), not note,
+// so like the drum kits: no notes, each file its own length in the "pack" table (no pack.mp3), and the wire formats' lengths.
+for (const set of readdirSync(root).filter((d) => d.startsWith("voxCons_") && statSync(`${root}/${d}`).isDirectory()).sort()) {
+  const files = readdirSync(`${root}/${set}`).filter((f) => f.endsWith(".mp3") && f !== "pack.mp3").sort();
+  const pack = Object.fromEntries(files.map((f) => [f, [0, statSync(`${root}/${set}/${f}`).size]]));
+  out[set] = { notes: [], layers: [], pack, ...wire(`${root}/${set}`, files) };
 }
 // D542: the drum kits' folders too (their files by piece, not note: no notes), for the wire formats and the lengths.
 for (const kit of readdirSync(`${root}/drums`).filter((d) => statSync(`${root}/drums/${d}`).isDirectory()).sort()) {

@@ -33,7 +33,7 @@ test("the title bar: the fugue's name before its title; the map in the music box
   assert.match(app, /return name \? `\$\{name\.toUpperCase\(\)\} · \$\{formal\}` : formal;/);
   // D651: off the left bar, a strip over the voice legend (LegendMap.tsx).
   assert.ok(!src("src/bench/paint-proto.ts").includes("buildMap("));
-  assert.match(app, /legend=\{<>\{playing && builds\(f\) && f\.entries\.length > 0 && <LegendMap game=\{game\} \/>\}/);
+  assert.match(app, /legend=\{(?:lsView && lstn\.current \? <ListenMap [^>]*\/> : )?<>\{playing && builds\(f\) && f\.entries\.length > 0 && <LegendMap game=\{game\} \/>\}/);
   assert.match(src("src/bench/bench.css"), /\.tb-bars \.tg-box-wide > \.tg-legend:has\(\.tb-legend-map\) \{ height: 34px;/);
 });
 

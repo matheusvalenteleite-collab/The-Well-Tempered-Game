@@ -104,7 +104,9 @@ test("D249: the master chain ends in a tanh soft clip (4x) at about 0.95; the li
   const ctx = ctxOf();
   const ceiling = chip.ceiling as unknown as { oversample: string; curve: Float32Array; targets: unknown[] };
   assert.equal(ceiling.oversample, "4x");
-  assert.ok(ceiling.targets.includes(ctx.destination), "the ceiling feeds the output");
+  // D1293: through LISTEN's gate (a gain at 1, the last stage).
+  const gate = chip.gate as unknown as { targets: unknown[]; gain: { value: number } };
+  assert.ok(ceiling.targets.includes(gate) && gate.targets.includes(ctx.destination) && gate.gain.value === 1, "the ceiling feeds the output");
   const curve = softClipCurve();
   assert.ok(Math.max(...curve.map(Math.abs)) <= CEILING);
   assert.ok(curve[curve.length - 1] > 0.9, "the ceiling near 0.95");

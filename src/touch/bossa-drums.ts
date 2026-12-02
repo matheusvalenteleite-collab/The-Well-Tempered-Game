@@ -28,6 +28,11 @@ import { formOf } from "./form-points.ts";
 import { dynGain, type BrushSweep } from "./jazz-drums.ts";
 import { nudge, swell, thinFills, uneven, variantsInTurn, seedOf, FLAM_S, RUFF_S, GRACE_VEL } from "./drum-fills.ts";
 
+/** D1282: a piece with no entries plays the full pattern (D1286: on, the owner's B; false gives the old quiet stir throughout). */
+export const BOSSA_LAB: { noEntries: boolean } = { noEntries: true };
+/** D1282: the full pattern in a piece with no entries, matched to the quiet pattern it replaces (II/7's prelude, rendered: the drums 23.3 dB under the band, against 22.6 as before). */
+export const NO_FORM_LEVEL = 0.78;
+
 export type BossaKind = "fill" | "break" | "final";
 /** A scripted moment on the clock: from `from` (tick) to `at` (the downbeat or entry it leads into), what and why. */
 export interface BossaMoment {
@@ -43,6 +48,8 @@ export interface BossaPlan {
   /** The bars' starts (ticks), for the bossa bar's place. */
   bars: number[];
   end: number;
+  /** D1282: the whole pattern's level (a piece with no entries, under BOSSA_LAB.noEntries: NO_FORM_LEVEL); none, 1. */
+  level?: number;
 }
 
 /** No two fills within this many bars (the higher kind kept). */
@@ -80,7 +87,11 @@ export function bossaPlan(f: TouchFugue, beat: number, per: number): BossaPlan {
   const spans = [...f.entries].sort((a, b) => a.on - b.on);
   // The episodes: the form's (form-points.ts formOf, D474: the stage's scenes turn on the same bars), from the next beat.
   const form = formOf(f);
-  const quiet: [number, number][] = form.seams.filter((x) => x.kind === "episode").map((x) => [floorBeat(x.on + beat - 1), x.end] as [number, number]).filter(([a, z]) => z > a);
+  // D1282 (BOSSA_LAB.noEntries, a listening-page switch, off): a piece with no entries (a prelude) is not one long episode: its
+  // form reads it so (form-points.ts: a single episode seam, 0 to the end), which made the whole prelude the quiet pattern, a
+  // brush stir on every beat (the owner: "more like noise hiss than proper drums"). With the switch, such a piece the full pattern.
+  const noForm = BOSSA_LAB.noEntries && f.entries.length === 0;
+  const quiet: [number, number][] = noForm ? [] : form.seams.filter((x) => x.kind === "episode").map((x) => [floorBeat(x.on + beat - 1), x.end] as [number, number]).filter(([a, z]) => z > a);
   const moments: BossaMoment[] = [];
   // The final flourish: a roll into the last chord (the last attack in any voice, on its beat).
   const lastChord = floorBeat(form.last);
@@ -111,7 +122,7 @@ export function bossaPlan(f: TouchFugue, beat: number, per: number): BossaPlan {
   const thinned = moments.filter((m) => m.kind !== "fill" || kept.has(m));
   moments.length = 0;
   moments.push(...thinned);
-  const plan = { moments, quiet, bars, end: f.length };
+  const plan = { moments, quiet, bars, end: f.length, ...(noForm ? { level: NO_FORM_LEVEL } : {}) };
   memo.set(key, plan);
   return plan;
 }
@@ -148,7 +159,7 @@ const RIM_FIG = "x..x..x.";
 export function bossaBeat(b: number, per: number, compound: boolean, tick: number, beat: number, tpq: number, plan: BossaPlan, dynDb = 0, beatS = 0.6): BossaBeat {
   const hits: BossaHit[] = [];
   const sweeps: BrushSweep[] = [];
-  const g = dynGain(dynDb);
+  const g = dynGain(dynDb) * (plan.level ?? 1);
   const half = beat / 2;
   const n8 = eighthsPerBeat(beat, tpq, compound);
   const at8 = (k: number) => eighthAt(k, n8, compound);

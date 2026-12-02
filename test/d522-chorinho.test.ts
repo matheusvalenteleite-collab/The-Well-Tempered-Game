@@ -120,13 +120,14 @@ test("D522: the chip plays the regional's percussion with this sound only", asyn
   const cx: GrooveContext = { tick: f.bars.find((b) => b.n === 3)!.on, beat, fills: [], end: f.length, latin: plan };
   const n0 = chip.latinLog.length;
   assert.equal(chip.groove(chip.ctx.currentTime + 0.1, 0.72, 0, 2, 2, false, cx), true);
-  assert.ok(chip.latinLog.slice(n0).some((l) => l.piece.startsWith("pand")));
+  // D1183: the real pandeiro (pd*) the game's; D522's stand-ins (pand*) with MECH.choroPerc "off".
+  assert.ok(chip.latinLog.slice(n0).some((l) => l.piece.startsWith("pd")));
   // DRUMS on (D514): the chosen drummer in place of the regional's own percussion; D526: by default the sound's HOME,
   // the regional's own (the library's CHORO), and another style chosen, that one alone.
   setBacking(true);
   let nb = chip.latinLog.length;
   chip.groove(chip.ctx.currentTime + 1, 0.72, 0, 2, 2, false, { ...cx, piece: f });
-  assert.ok(chip.latinLog.slice(nb).some((l) => l.piece.startsWith("pand")), "HOME: CHORINHO's own");
+  assert.ok(chip.latinLog.slice(nb).some((l) => l.piece.startsWith("pd")), "HOME: CHORINHO's own");
   setDrumStyle(f.id, "house");
   nb = chip.latinLog.length;
   chip.groove(chip.ctx.currentTime + 1.5, 0.72, 0, 2, 2, false, { ...cx, piece: f });

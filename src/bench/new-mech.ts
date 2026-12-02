@@ -5,6 +5,9 @@
  * D1060 (WTC 3.36): the owner ("I like new mechanics, it can ship to main game as default for string instruments"): the bow is
  * play.html's default for every player; the developer view's switch now turns it OFF (kept as "off"), unlocked devices only.
  */
+import { PSYCH_FX } from "../touch/psych-fx.ts";
+import { HANDS_SCOPE } from "../touch/synth-hands.ts";
+import { SHAKE_PROTO } from "../touch/shake-voice.ts";
 import { lockMech } from "./mechanics.ts";
 import { setBowLayersWanted } from "../touch/sampled.ts";
 import { unlocked } from "./unlock.ts";
@@ -68,6 +71,9 @@ export function saveGuitarTilt(on: boolean) {
 export function applyGuitarTilt(): boolean {
   const on = !unlocked() || guitarTiltStored();
   if (on) lockMech({ guitar: true });
+  // D1241: PSYCH's guitar plain at the tap, its pedalboard by gesture (psych-fx.ts), with the guitarist's hands: GUITAR HANDS off
+  // turns it off too (fxNow needs MECH.guitar).
+  PSYCH_FX.on = on;
   if (unlocked() && tiltStored()) lockMech({ tilt: true });
   return on;
 }
@@ -87,4 +93,66 @@ export function saveTilt(on: boolean) {
   } catch {
     /* this visit only */
   }
+}
+
+/**
+ * D1158-D1159, SYNTH & CHIP HANDS (Batch 3: the synthesizers' and chips' flick, push and shake; MECH.synth). D1190 (WTC 3.61, the
+ * owner: "release to players"): on for every player at play.html's load for SWITCHED-ON, GAME BOY and TOMITA (synth-hands.ts
+ * HANDS_RELEASED), as the guitars' hands (D1066). An unlocked device's switch (SYNTH_KEY): "off" none; absent the players' three;
+ * "all" every built sound (CLASSIC CHIP, SID 64, VOCAL SYNTH too: round one's, for the lab; the old "on" read as "all").
+ */
+export const SYNTH_KEY = "tg-synth-hands-v1";
+export type SynthMode = "off" | "players" | "all";
+export function synthMode(): SynthMode {
+  try {
+    const v = typeof localStorage === "undefined" ? null : localStorage.getItem(SYNTH_KEY);
+    return v === "off" ? "off" : v === "all" || v === "on" ? "all" : "players";
+  } catch {
+    return "players";
+  }
+}
+export function saveSynth(mode: SynthMode) {
+  try {
+    if (mode === "players") localStorage.removeItem(SYNTH_KEY);
+    else localStorage.setItem(SYNTH_KEY, mode);
+  } catch {
+    /* this visit only */
+  }
+}
+/** At the page's start (play.html): the hands on for every player (the released three); an unlocked device as its switch says. */
+export function applySynth(): boolean {
+  const mode: SynthMode = unlocked() ? synthMode() : "players";
+  HANDS_SCOPE.all = mode === "all";
+  const on = mode !== "off";
+  if (on) lockMech({ synth: true });
+  return on;
+}
+
+/**
+ * D1193, THE ORNAMENT SLURS RELEASED (D1074, D1076; the owner, 1 Dec 2026, on the two listening pages: "the slurs suggestion are
+ * great. go with your suggestions"): every player's ornaments sound as the instrument makes them (shake-voice.ts: one note carrying
+ * the ornament's pitches on brass, GAME BOY's pulses, the synthesizers, winds, voices and bowed strings; the guitars' hammer-ons), and
+ * the sway is the instrument's own motion (BACH BRASS's lip vibrato, the organ's tremulant). On at play.html's load; an unlocked
+ * device's developer switch ORNAMENT SLURS can turn it off (SLURS_KEY "off"). The Lab and takes keep SHAKE_PROTO off (as before).
+ */
+export const SLURS_KEY = "tg-ornament-slurs-v1";
+export function slursStored(): boolean {
+  try {
+    return typeof localStorage === "undefined" || localStorage.getItem(SLURS_KEY) !== "off";
+  } catch {
+    return true;
+  }
+}
+export function saveSlurs(on: boolean) {
+  try {
+    if (on) localStorage.removeItem(SLURS_KEY);
+    else localStorage.setItem(SLURS_KEY, "off");
+  } catch {
+    /* this visit only */
+  }
+}
+export function applySlurs(): boolean {
+  const on = !unlocked() || slursStored();
+  SHAKE_PROTO.on = on;
+  return on;
 }

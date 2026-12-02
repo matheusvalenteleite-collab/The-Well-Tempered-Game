@@ -104,12 +104,28 @@ const REFERENCE: Record<string, number> = {
   "bwv552-2": 112 /* 𝅗𝅥 = 56 */,
   // D1144: the St Anne prelude (editorial, 𝅗𝅥 = 54: a French overture on the full organ, its dotted figures and semiquaver fugue at one pace; organists take about 𝅗𝅥 = 48-60).
   "bwv552-1": 108 /* 𝅗𝅥 = 54 */,
+  // D1155: the organ fugues (editorial, quarter notes a minute; no tempo words in the print): 537 alla breve 𝅗𝅥 = 58 (a grave, chromatic fugue, about 4½
+  // minutes); 542 ♩ = 76 (about 6 minutes); 543 in 6/8 ♩. = 72 (about 4 minutes); 544 ♩ = 72, calm (about 5 minutes); 578 ♩ = 72 (about 4 minutes).
+  "bwv537": 116 /* 𝅗𝅥 = 58 */, "bwv542": 76, "bwv543-2": 108 /* ♩. = 72 */, "bwv544": 72, "bwv578": 72,
   // D1143: Clavier-Übung III's "Allein Gott" settings (editorial; the print has no tempo words): the trio 676 in 6/8 at ♩. = 56 (84 quarter notes a
   // minute: about 4½ minutes, as organists commonly take it, an easy-going pastorale, not a gigue); the fughetta 677 at ♩ = 76 (about a minute, its
   // detached quavers clear; Mutopia's own MIDI tempo too).
   "bwv676": 84 /* ♩. = 56 */,
   "bwv677": 76,
+  // D1160: the manualiter settings (editorial, quarter notes a minute; the print has no tempo words; ten pieces from about a minute to four): the small Kyries 672
+  // ♩ = 72, 673 (6/8) ♩. = 50, 674 (9/8) ♩. = 60; 675's triplet runs ♩ = 72; the fughetta 679 (12/8) ♩. = 72; 681's French overture ♩ = 66; 683 (6/8, the hymn in
+  // dotted crotchets) ♩. = 40; 685 ♩ = 60; 687 (Wolfram's 2/4: the hymn in minims) ♩ = 60; the fugue 689 ♩ = 66 (about four minutes).
+  "bwv672": 72, "bwv673": 75 /* ♩. = 50 */, "bwv674": 90 /* ♩. = 60 */, "bwv675": 72, "bwv679": 108 /* ♩. = 72 */, "bwv681": 66, "bwv683": 60 /* ♩. = 40 */,
+  "bwv685": 60, "bwv687": 60, "bwv689": 66,
+  // D1202: the large cantus settings (editorial; no tempo words in the print): the stile antico Kyrie and Christe (669, 670, 4/2) at 𝅗𝅥 = 52 and the
+  // pleno Kyrie 671 at 𝅗𝅥 = 52 (about 3, 4½ and 4½ minutes); 678 (6/4) ♩ = 72 (about 5 minutes); 680 ♩ = 72 (about 3 minutes); 682 ♩ = 46, slow (about 6 minutes).
+  // D1203: 684 ♩ = 80 (the research's estimate), 686 ♩ = 86 (𝅗𝅥 = 43: about 5 minutes for the 54 bars as played once), 688 ♩ = 76 (the semiquaver leaps stay under 5.5 notes a second).
+  "bwv684": 80, "bwv686": 86, "bwv688": 76,
+  "bwv669": 104, "bwv670": 104, "bwv671": 104, "bwv678": 72, "bwv680": 72, "bwv682": 46,
   "bwv609": 60, "bwv610": 40, "bwv611": 60, "bwv612": 100,
+  // D1154: the Orgelbüchlein, Advent, New Year and Candlemas (editorial, quarter notes a minute, the research's durations over the bars played: docs/research/ORGELBUECHLEIN.md §3).
+  // 599 and 614 sit at the game's floor of 40 (614's estimate, 2:00 for 13 bars, would be ♩ 24: the floor holds); 600 𝅗𝅥 = 50, 615 𝅗𝅥 = 75, 617 𝅗𝅥. = 37 (the note-rate cap lowers the busy ones).
+  "bwv599": 40, "bwv600": 100, "bwv601": 60, "bwv602": 50, "bwv613": 70, "bwv614": 40, "bwv615": 150, "bwv616": 60, "bwv617": 110,
   // D1120: the Schübler Chorales (editorial, quarter notes a minute; the print has no tempo words): Wachet auf ♩ = 66 (organists commonly take it about 60-72).
   "bwv645": 66,
   // D1122: Ach bleib bei uns ♩ = 66; Kommst du nun, Jesu (9/8) ♩. = 56 (the file's own MIDI ♩. = 60; organists about 50-60).
@@ -146,6 +162,14 @@ const REFERENCE: Record<string, number> = {
  * fastest 78.98, the reference 80).
  */
 const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2": 78 };
+/**
+ * D1175: pieces never slowed for playability (the owner, 1 Dec 2026: "slowing down a piece … to make it playable is prohibited"; "put 543
+ * back at 72 with shared runs"): NORMAL is the reference; the runs too quick for the player are shared with the band instead (the
+ * player strikes every other note, the band sounds the ones between: src/bench/shared-runs.ts).
+ */
+// D1201: and the organ works the busiest rule had slowed (the owner, 1 Dec 2026: "proceed with the organ works"; the rule above): the
+// Orgelbüchlein's 607, 612, 616, 617, the Schübler 650, Clavier-Übung III's 675 and 676.
+const NEVER_SLOWED = new Set(["bwv543-2", "bwv607", "bwv612", "bwv616", "bwv617", "bwv650", "bwv675", "bwv676", "bwv669", "bwv670", "bwv671", "bwv678", "bwv680", "bwv682", "bwv684", "bwv686", "bwv688"]);
 /** The chorales: the chorale mode's ♩ = 60; a chorale in 3/2 at 𝅗𝅥 = 40. */
 const choraleRef = (p: Piece) => (p.meter === "3/2" ? 80 : 60);
 
@@ -190,7 +214,7 @@ for (const f of pieces) {
   if (!ref) throw new Error(`no reference tempo for ${f.id}`);
   // D348: a concerto movement by the lines the player may take, and the cap holds (no floor): the busiest at most 5.5 notes a second.
   const l = concerto ? busiestOf(f, f.playable) : busiest60(f);
-  const normal = Math.min(
+  const normal = NEVER_SLOWED.has(f.id) ? ref : Math.min(
     RECORDED_MAX[f.id] ?? Infinity,
     concerto ? Math.min(ref, Math.floor((CONCERTO_LOAD / l) * 60)) : Math.round(Math.max(FLOOR_SHARE * ref, Math.min(ref, (GAME_LOAD / l) * 60))),
   );

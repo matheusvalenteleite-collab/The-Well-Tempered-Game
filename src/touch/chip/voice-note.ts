@@ -3,6 +3,13 @@ import { type Play, together, togetherAll, type Voicing } from "./play-types.ts"
 import type { Bag } from "./bag.ts";
 import { CONTINUO_OCTAVE, type Sounding } from "./damping.ts";
 import { folderOf, loaded, loadOne, MAX_SHIFT_ANY, nearestSample, SAMPLED, setFor, setUnreachable } from "../sampled.ts";
+
+/** D1270: a set has a loaded recording within `shift` semitones of `midi` (else its own is asked for). */
+function hasLoaded(set: string, midi: number, shift: number): boolean {
+  const n = nearestSample(set, midi);
+  if (n === null || Math.abs(n - midi) > shift) return false;
+  return !!loaded(set, n);
+}
 import { halt, leadOf, soundingPitch } from "./basics.ts";
 import { hz } from "../tuning.ts";
 import { CHIP_ENV, tameAt } from "./envelopes.ts";
@@ -13,13 +20,28 @@ import { bandRegistration, coloured } from "../colour.ts";
 import { isPedal, liveRegistration, LUTE_LP, registeredNote, terraceStops } from "../registration.ts";
 import { musicLive } from "./meters.ts";
 import type { Chip } from "../chip.ts";
+import { handsChip } from "./hands.ts";
 
 export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: Voicing, p: Play, bag: Bag): Sounding {
   // D190: a recorded instrument plays its recording once loaded; until then (or where it cannot be
   // had) the patch's synthesized sound stands in, so no note is lost.
-  const inst = v.patch?.sample ? SAMPLED[v.patch.sample] : null;
+  let inst = v.patch?.sample ? SAMPLED[v.patch.sample] : null;
+  // D1273: a note the instrument has no recording within maxShift of (CAPELLA CHOIR's sections at the range's edges): its fallback's (the soloist).
+  if (inst?.fallback && v.patch) {
+    const vs = inst.vowels && p.sung && p.sung.vowel !== "a" ? inst.vowels[p.sung.vowel] : undefined;
+    const pitch = soundingPitch(v.patch, midi);
+    const nn = nearestSample(vs ?? setFor(inst, pitch), pitch);
+    if (nn === null || Math.abs(nn - pitch) > (inst.maxShift ?? MAX_SHIFT_ANY)) inst = SAMPLED[inst.fallback];
+  }
   // D297: an organ's manual above its pedal's compass (sampled.ts setFor).
-  const main = inst ? setFor(inst, midi) : "";
+  // D1270 (trial): a singer's recording on the vowel sung (SampledInstrument.vowels; Play.sung), the "a" standing in until it has loaded.
+  const vset = inst?.vowels && p.sung && p.sung.vowel !== "a" ? inst.vowels[p.sung.vowel] : undefined;
+  const main0 = inst ? setFor(inst, midi) : "";
+  const main = vset && !setUnreachable(vset) && hasLoaded(vset, midi, inst!.maxShift ?? MAX_SHIFT_ANY) ? vset : main0;
+  if (vset && main !== vset && !setUnreachable(vset)) {
+    const vn = nearestSample(vset, midi);
+    if (vn !== null) loadOne(self.ctx, vset, vn);
+  }
   if (v.patch && inst && !setUnreachable(main)) {
     // D631: the written pitch, read from the nearest recording (D405's and D505's octave folds withdrawn: sampled.ts reachOf).
     midi = soundingPitch(v.patch, midi);
@@ -128,7 +150,9 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   }
   // A gentle vibrato on a long note, after a moment (not on a piano). D311: the player's, its depth the thumb's (held sideways).
   const lfos0: AudioScheduledSourceNode[] = [];
-  const xvib = p.hold === "vibrato" && !piano ? self.touchVibrato([o.detune], t, end - t > 0.45 ? 9 : 0, 0.28, 5.4, bag, lfos0) : null;
+  // D1158 (Play.hands): the classic chip's hands: the vibrato the shake's (tracker 4xy), the pulse's width the push's, a blip the flick's.
+  const lfoN = lfos0.length;
+  const xvib = (p.hold === "vibrato" || (p.hands && !piano)) && !piano ? self.touchVibrato([o.detune], t, end - t > 0.45 ? 9 : 0, 0.28, 5.4, bag, lfos0) : null;
   if (!xvib && !piano && end - t > 0.45) {
     const lfo = bag.src(ctx.createOscillator());
     const depth = bag.add(ctx.createGain());
@@ -143,7 +167,8 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   // D213: the subject's vibrato (a long note's own vibrato aside).
   const vibs: AudioScheduledSourceNode[] = [...lfos0];
   self.vibrato([o.detune], t, end, p.vib ?? 0, bag, vibs);
-  let src: AudioNode = self.shelf(o, Math.max(1200, Math.min(3500, hz(midi) * 4)), t, p.tone ?? 0, p.crisp ?? 0, bag);
+  const dg = p.hands && !piano ? bag.add(ctx.createGain()) : null;
+  let src: AudioNode = self.shelf(dg ? o.connect(dg) : o, Math.max(1200, Math.min(3500, hz(midi) * 4)), t, p.tone ?? 0, p.crisp ?? 0, bag);
   if (pulse) {
     // D294: the pulse's top tamed once it has spoken: open at the attack (the edge that makes it
     // forward), then a gentle lowpass a few harmonics up (2.5 to 4.5 kHz), where its buzz was harsh.
@@ -164,7 +189,8 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   let stopped = false;
   const xs = p.hold ? self.touchStage(src, p, hz(midi), bag) : null;
   if (xs) src = xs.out;
-  const shape = p.hold ? self.touchShape({ ...xs, vib: xvib ? { depth: xvib, base: end - t > 0.45 ? 9 : 0 } : undefined }, () => !stopped) : undefined;
+  const shape = p.hold ? self.touchShape({ ...xs, vib: xvib && !p.hands ? { depth: xvib, base: end - t > 0.45 ? 9 : 0 } : undefined }, () => !stopped) : undefined;
+  const synth = p.hands && dg ? handsChip(self, { p, o, dg, timbre: v.timbre, vib: xvib, vibLfo: xvib ? ((lfos0[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: end - t > 0.45 ? 9 : 0, t, lfos: vibs, bag, live: () => !stopped }) : undefined;
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
     src.connect(g).connect(pan).connect(self.busOf(p, v.patch));
@@ -175,6 +201,7 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   for (const l of vibs) halt(l, end + 0.05);
   return {
     shape,
+    ...(synth ? { synth } : {}),
     stop: (when = ctx.currentTime) => {
       if (stopped || when >= end) return;
       stopped = true;
@@ -212,6 +239,18 @@ export function noteNow(self: Chip, midi: number, at: number, dur: number, v: Vo
     const main = self.noteNow(midi, at, dur, v, { ...p, unison: undefined });
     const twin = self.noteNow(midi, at + late, Math.max(0.03, dur - late), { ...v, patch: uni.patch, ...(uni.pan !== undefined ? { pan: uni.pan } : {}) }, { ...p, unison: undefined, couple: false, lead: false, touch: undefined, trill: undefined, level: (p.level ?? 1) * uni.level, ...(uni.detune ? { detune: (p.detune ?? 0) + uni.detune } : {}) });
     return together([main, twin], 0);
+  }
+  // D1270 (trial), CAPELLA's small choir (Patch.vox.section): the part sung by `n` more singers on the same recordings, each a few
+  // cents and ms apart, entered elsewhere in the recording, a little softer, beside the first.
+  const sec = v.patch?.vox?.section;
+  if (sec && sec.n > 0 && p.voxTwin === undefined && !p.lead) {
+    const all: Sounding[] = [self.noteNow(midi, at, dur, v, { ...p, voxTwin: 0 })];
+    for (let k = 1; k <= sec.n; k++) {
+      const sign = k % 2 ? 1 : -1;
+      const late = (sec.lateMs * (0.6 + 0.5 * k)) / 1000;
+      all.push(self.noteNow(midi, at + late, Math.max(0.05, dur - late), { ...v, pan: Math.max(-1, Math.min(1, v.pan + sign * sec.pan * k)) }, { ...p, voxTwin: k, couple: false, level: (p.level ?? 1) * 10 ** (sec.db / 20), detune: (p.detune ?? 0) + sign * sec.cents * (0.7 + 0.4 * k) }));
+    }
+    return togetherAll(all.map((x) => [x, 0] as [Sounding, number]));
   }
   // D311: the player's touch across its bar: its landing shapes the attack, by the preset's family.
   // TRIAL (sound.ts toneAll): the reading's planned level as the tone on a chip, console or synthesizer.
@@ -272,6 +311,21 @@ export function noteNow(self: Chip, midi: number, at: number, dur: number, v: Vo
   // seat and a moment late (its pluck heard as its own entrance); a slur's or a joined note's too (a harpsichordist
   // plays every note of the line: no bow to change).
   const dbl = v.patch?.double;
+  // D1275 (trial), CAPELLA's continuo: the violone's 16' (Patch.sub), the line's every note an octave below on its own
+  // instrument and seat, with the double (the chamber organ) where there is one; a bowed line, so a slur stays a slur.
+  const sub = v.patch?.sub;
+  if (sub && p.couple !== false) {
+    const main = self.coupled(midi, at, dur, v, p);
+    const parts: [Sounding, number][] = [[main, 0]];
+    const lvl = (x: { level: number; phoneLevel?: number }) => (p.level ?? 1) * (self.phone ? (x.phoneLevel ?? x.level) : x.level);
+    if (dbl) {
+      const late = dbl.late ?? 0;
+      parts.push([self.single(midi, at + late, Math.max(0.03, dur - late), { ...v, patch: dbl.patch, ...(dbl.pan !== undefined ? { pan: dbl.pan } : {}) }, { ...p, couple: false, slur: false, bowChange: false, give: undefined, legato: false, level: lvl(dbl) }), 0]);
+    }
+    const late = sub.late ?? 0;
+    parts.push([self.single(midi - 12, at + late, Math.max(0.03, dur - late), { ...v, patch: sub.patch, ...(sub.pan !== undefined ? { pan: sub.pan } : {}) }, { ...p, couple: false, give: undefined, level: lvl(sub) }), -12]);
+    return togetherAll(parts);
+  }
   if (dbl && p.couple !== false) {
     const main = self.coupled(midi, at, dur, v, p);
     const late = dbl.late ?? 0;

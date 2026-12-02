@@ -25,6 +25,7 @@
  */
 import { SpeedEstimator, BOW_READ } from "./bow.ts";
 import { GUITAR_SAMPLES, STRONG_ZONE_FROM, type Landing } from "./touch-expr.ts";
+import type { FxRead } from "./psych-fx.ts";
 
 /** D1061: a guitar the techniques play (a patch's recording among GUITAR_SAMPLES). */
 export const isGuitarSample = (sample: string | undefined): boolean => !!sample && GUITAR_SAMPLES.has(sample);
@@ -217,6 +218,8 @@ export interface GuitarPlay {
   stomp?: Stomp;
   /** D1065: the amp's feedback answers LEAN (PSYCH's guitars with the tilt). */
   amp?: boolean;
+  /** D1199: PSYCH's fuzz guitar plain at the tap, its pedalboard by gesture (psych-fx.ts); `beat` the echo's (s a quarter). */
+  fx?: { beat?: number };
 }
 /** D1061, D1065: what a guitar note is told while it sounds (Sounding.guitar): the hard pick read; the lean now. */
-export type GuitarCmd = { kind: "hard" } | { kind: "lean"; v: number };
+export type GuitarCmd = { kind: "hard" } | { kind: "lean"; v: number } | ({ kind: "fx" } & FxRead);

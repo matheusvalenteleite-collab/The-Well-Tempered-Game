@@ -7,6 +7,7 @@ import { hz } from "../tuning.ts";
 import { BLOOM_CENTS, BLOOM_DEFAULT, BLOOM_MOVE, BLOOM_STILL, formantAt, VOWEL_CLOSED } from "../touch-expr.ts";
 import { halt } from "./basics.ts";
 import type { Chip } from "../chip.ts";
+import { handsSing, type SingParts } from "./hands.ts";
 
 /**
  * D302, VOCAL SYNTH: a sung note (Patch.sing; sound.ts Sing, VOWELS, CONSONANTS): the glottal source
@@ -73,6 +74,8 @@ export function singNote(self: Chip, midi: number, at: number, dur: number, v: V
   }
   // The formants, the singer's size on them; from the consonant's into the vowel's.
   const out = bag.add(ctx.createGain());
+  // D1158 (Play.hands): the formants the push moves from one vowel toward another.
+  const fmts: SingParts["formants"] = [];
   const scale = (sg.type === "bass" || sg.type === "tenor" ? 1 : 1.12) * sg.size;
   for (const [i, [f, db, bw]] of VOWELS[sg.type][sg.vowel].entries()) {
     const bp = bag.add(ctx.createBiquadFilter());
@@ -93,6 +96,7 @@ export function singNote(self: Chip, midi: number, at: number, dur: number, v: V
     const g = bag.add(ctx.createGain());
     g.gain.value = 10 ** ((db + (i >= 2 ? (sg.upper ?? 0) : 0)) / 20);
     src.connect(bp).connect(g).connect(out);
+    fmts.push({ bp, g, f, db, bw, dbUpper: i >= 2 ? (sg.upper ?? 0) : 0, fc: fv });
   }
   let tail: AudioNode = out;
   // D304: nothing above the singer's formants (the harmonics leaking through their skirts glittered).
@@ -115,6 +119,9 @@ export function singNote(self: Chip, midi: number, at: number, dur: number, v: V
   const xs = p.hold ? self.touchStage(tail, p, f0, bag) : null;
   if (xs) tail = xs.out;
   tail = self.shelf(tail, Math.max(1200, Math.min(3500, f0 * 4)), t, p.tone ?? 0, p.crisp ?? 0, bag);
+  // D1158: the level kept as the vowel moves (the push's trim).
+  const hsTrim = p.hands ? bag.add(ctx.createGain()) : null;
+  if (hsTrim) tail = tail.connect(hsTrim);
   const g = bag.add(ctx.createGain());
   const a = joined ? 0.02 : Math.max(0.006, pt.amp.a);
   const relAt = Math.max(t + a + 0.02, end - (p.tie ? Math.min(pt.amp.r, p.tie / 2) : pt.amp.r));
@@ -127,7 +134,7 @@ export function singNote(self: Chip, midi: number, at: number, dur: number, v: V
   // D311: VOCAL SYNTH, the player's note: straight while the thumb moves; held still BLOOM_STILL s, it blooms
   // into a little vibrato (the voice's own, at most BLOOM_CENTS; the bass, which has none, BLOOM_DEFAULT).
   const bloomCents = Math.min(BLOOM_CENTS, pt.vib?.depth ?? BLOOM_DEFAULT);
-  const bloom = p.open !== undefined && p.hold === "messa" ? self.touchVibrato([o.detune], t, 0, 0, pt.vib?.rate ?? 5.4, bag, lfos) : null;
+  const bloom = p.open !== undefined && (p.hold === "messa" || p.hold === "hands") ? self.touchVibrato([o.detune], t, 0, 0, pt.vib?.rate ?? 5.4, bag, lfos) : null;
   if (bloom) bloom.gain.setTargetAtTime(bloomCents, t + BLOOM_STILL, 0.12);
   if (!bloom && pt.vib && end - t > pt.vib.delay + 0.1) {
     const lfo = bag.src(ctx.createOscillator());
@@ -158,7 +165,7 @@ export function singNote(self: Chip, midi: number, at: number, dur: number, v: V
   const swell = p.hold ? self.touchShape({ ...xs }, () => !stopped) : undefined;
   /** Where the thumb last moved to (a move of BLOOM_MOVE or more starts the stillness over). */
   let anchor = 0;
-  const shape = swell
+  const shape = swell && !p.hands
     ? (x: number) => {
         swell(x);
         if (!bloom || stopped || Math.abs(x - anchor) < BLOOM_MOVE) return;
@@ -168,8 +175,20 @@ export function singNote(self: Chip, midi: number, at: number, dur: number, v: V
         bloom.gain.setTargetAtTime(bloomCents, now + BLOOM_STILL, 0.12);
       }
     : undefined;
+  const synth = p.hands
+    ? handsSing(self, {
+        p, pt, t, formants: fmts, f0, top: sg.top ? Math.min(ctx.sampleRate * 0.45, sg.top * sg.size) : 20000, src, trim: hsTrim!, bloom, bloomCents, size: sg.size, type: sg.type, vowel: sg.vowel, peak, bag, live: () => !stopped,
+        moved: () => {
+          if (!bloom || stopped) return;
+          const now = ctx.currentTime;
+          retarget(bloom.gain, 0, now, 0.08);
+          bloom.gain.setTargetAtTime(bloomCents, now + BLOOM_STILL, 0.12);
+        },
+      })
+    : undefined;
   return {
     shape,
+    ...(synth ? { synth } : {}),
     stop: (when = ctx.currentTime) => {
       if (stopped) return;
       stopped = true;

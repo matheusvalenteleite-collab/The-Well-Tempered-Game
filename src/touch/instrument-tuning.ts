@@ -50,6 +50,10 @@ export const INSTRUMENT_TUNING: Readonly<Record<string, TuningAt>> = {
   fluteHarp: { id: "equal", a: 440 },
   // D590: ORCHESTRA & ORGAN: the strings, the winds and the church's organ at A = 440, equal (a modern orchestra with its organ).
   orchestraOrgan: { id: "equal", a: 440 },
+  // D1270 (trial): CAPELLA at Kammerton, A = 415, Vallotti (as the period bands); CAPELLA 440 the same at today's pitch, for comparison.
+  capella: { id: "vallotti", a: 415 },
+  capellaChoir: { id: "vallotti", a: 415 },
+  capella440: { id: "vallotti", a: 440 },
 };
 /** Every other sound (the consoles, the synthesizers): equal temperament, A = 440. */
 export const TUNING_FALLBACK: TuningAt = { id: "equal", a: 440 };
@@ -60,7 +64,14 @@ export type TuningPref = "instrument" | TuningAt;
 export const instrumentTuning = (sound: string): TuningAt => INSTRUMENT_TUNING[sound] ?? INSTRUMENT_TUNING[RETIRED[sound] ?? ""] ?? TUNING_FALLBACK;
 
 /** The tuning in force for a sound under a choice. */
-export const resolveTuning = (pref: TuningPref, sound: string): TuningAt => (pref === "instrument" ? instrumentTuning(sound) : pref);
+/**
+ * D1173: a piece's own tuning on a sound, where it differs from the sound's: the organ fugues on PIPE ORGAN at Chorton, A = 465, Werckmeister
+ * III (the owner's pick, D1156: the pitch of Bach's Leipzig organs, about a semitone above today's 440).
+ */
+export const PIECE_TUNING: Readonly<Record<string, Readonly<Record<string, TuningAt>>>> = Object.fromEntries(
+  ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, { chamberOrgan: { id: "werckmeister", a: 465 } }]),
+);
+export const resolveTuning = (pref: TuningPref, sound: string, piece?: string): TuningAt => (pref === "instrument" ? ((piece ? PIECE_TUNING[piece]?.[sound] : undefined) ?? instrumentTuning(sound)) : pref);
 
 /** A stored value read as a choice (anything unknown: INSTRUMENT DEFAULT). */
 export function tuningPrefOf(v: unknown): TuningPref {

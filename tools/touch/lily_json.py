@@ -29,6 +29,7 @@ def main() -> None:
     text = re.sub(r"(\\tempo\s+\d+)\s+\.", r"\1.", text)
     # D1121: a sign written on a tied continuation restrikes the note there (tools/wtc/lily.py SIGN_SPLITS_TIE).
     lily.SIGN_SPLITS_TIE = "--sign-splits-tie" in sys.argv
+    lily.MARKUP_ORNAMENTS = "--markup-ornaments" in sys.argv  # D1154
     if as_written:
         text = re.sub(r"\\repeat\s+volta\s+\d+", r"\\repeat volta 1", text)
     s = lily.parse(text, str(path), path.parent, score)

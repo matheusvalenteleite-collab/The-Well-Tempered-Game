@@ -9,10 +9,11 @@ import { creditFor } from "../touch/sound.ts";
 import { POP_SOUNDS } from "./PlayPop.tsx";
 import { SoundSelect } from "./SoundSelect.tsx";
 
-export function SoundFold({ value, set, own }: { value: string; set: (id: string) => void; own?: string }) {
+/** D1273: `extra`, sounds offered on this piece besides the usual (CAPELLA's trial, capella-trial.ts). */
+export function SoundFold({ value, set, own, extra = [] }: { value: string; set: (id: string) => void; own?: string; extra?: readonly (readonly [string, string])[] }) {
   return (
     <div className="tb-sound-fold">
-      <SoundSelect id="sound-select" value={value} set={set} sounds={POP_SOUNDS} own={own} />
+      <SoundSelect id="sound-select" value={value} set={set} sounds={extra.length ? [...POP_SOUNDS, ...extra] : POP_SOUNDS} own={own} />
       <DrumsToggle sound={value} />
       {creditFor(value) && <p className="tg-credit">{creditFor(value)}</p>}
     </div>

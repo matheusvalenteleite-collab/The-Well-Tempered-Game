@@ -374,16 +374,22 @@ function moreBachSounds(): Record<string, string> {
     // D1101: the Prelude in G minor, BWV 930, on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
     "bwv930": "harpsichordSampled",
     // D1118: the Orgelbüchlein's Christmas preludes on PIPE ORGAN, its default registration (as the chorales: no new voicing). The line-by-line colours (one a line, Bach's marks) wait for the owner's listening page.
-    ...Object.fromEntries(["603", "604", "605", "606", "607", "608", "609", "610", "611", "612"].map((n) => [`bwv${n}`, "chamberOrgan"])),
+    ...Object.fromEntries(["599", "600", "601", "602", "603", "604", "605", "606", "607", "608", "609", "610", "611", "612", "613", "614", "615", "616", "617"].map((n) => [`bwv${n}`, "chamberOrgan"])), // D1154: and Advent, New Year, Candlemas
     // D1117, D1118, D1139: the Passacaglia and Fugue on PIPE ORGAN, the full organ throughout (its line-up in sound/presets.ts).
     "bwv582": "chamberOrgan",
     // D1129, D1130: the St Anne fugue on PIPE ORGAN, on the full organ (D1138: its line-up in presets.ts `pieces`).
     "bwv552-2": "chamberOrgan",
     // D1144: and its prelude, on the same full organ.
     "bwv552-1": "chamberOrgan",
+    // D1155: the organ fugues on PIPE ORGAN, its default registration, until the owner has heard the listening page (the plenum at Chorton; BACH BRASS).
+    ...Object.fromEntries(["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, "chamberOrgan"])),
     // D1143: Clavier-Übung III's "Allein Gott" trio (676) and fughetta (677) on PIPE ORGAN (their line-ups, chosen D1149, in presets.ts `pieces`, for the owner's ear).
     "bwv676": "chamberOrgan",
     "bwv677": "chamberOrgan",
+    // D1160: and the ten manualiter settings of Clavier-Übung III, on the same organ (registration B, presets.ts `pieces`).
+    ...Object.fromEntries(["672", "673", "674", "675", "679", "681", "683", "685", "687", "689"].map((n) => [`bwv${n}`, "chamberOrgan"])),
+    // D1202: and its six large settings with the hymn as a cantus (669-671, 678, 680, 682; their line-ups in presets.ts `pieces`).
+    ...Object.fromEntries(["669", "670", "671", "678", "680", "682", "684", "686", "688"].map((n) => [`bwv${n}`, "chamberOrgan"])),
     // D1120: the Schübler Chorales on the PIPE ORGAN (organ works; the registration, one colour per manual, D1110, chosen by the owner by ear on the listening page).
     "bwv645": "chamberOrgan",
     // D1122: and 649, 650.
@@ -403,10 +409,28 @@ function moreBachSounds(): Record<string, string> {
     // D1094: the arias and smaller choruses: the same provisional sound (the owner choosing the Mass's); no line-up for the doublings (silent).
     ...Object.fromEntries(["02", "06", "08", "10", "11", "13", "15", "16", "19", "20", "24", "26"].map((n) => [`bwv232-${n}`, "orchestraOrgan"])),
     // D1096: Kyrie I, the first big chorus (13 lines, seated by family on every sound: seats/more-bach.ts): the same provisional sound (D1092); the one doubling (flute I) silent.
-    "bwv232-01": "orchestraOrgan",
+    // (D1192: now SWITCHED-ON, below.)
     // D1100: the remaining choruses (the Mass complete): the same provisional sound (D1092), the doublings silent; seated by family on every sound (seats/more-bach.ts).
-    ...Object.fromEntries(["04", "05", "09", "12", "14", "17", "18", "21", "22", "22b", "23"].map((n) => [`bwv232-${n}`, "orchestraOrgan"])),
+    // (D1192: all but the Crucifixus now on the synthesized sounds, below.)
+    "bwv232-17": "orchestraOrgan",
     "bwv54-3": "super16",
+    // D1192: the Mass's big choruses (10+ lines, seated by family) on the three synthesized sounds the owner liked on D1125's page (the
+    // owner, 1 Dec 2026: "O1 sounds super cool for kyrie. O2 and O3 sound nice too and deserve being used. the orchestra sound … may be
+    // used"; "we can choose different sounds for different pieces and fit them well"). My fit: SWITCHED-ON (its family timbres) for the
+    // pillars and the slow choruses, CLASSIC CHIP for the bright festive ones, SID 64 for the driving fugal ones; a pair that runs on
+    // (Gloria and Et in terra, Sanctus and Pleni) keeps one sound; the Crucifixus keeps ORCHESTRA & ORGAN (the lament's weight); the
+    // smaller movements (under 10 lines) stay as they were (the synthesized sounds' family seating is for 10+ lines).
+    "bwv232-01": "analog",
+    "bwv232-04": "chip",
+    "bwv232-05": "chip",
+    "bwv232-09": "analog",
+    "bwv232-12": "sid64",
+    "bwv232-14": "sid64",
+    "bwv232-18": "chip",
+    "bwv232-21": "sid64",
+    "bwv232-22": "analog",
+    "bwv232-22b": "analog",
+    "bwv232-23": "chip",
   });
   // D355 END
   return out;

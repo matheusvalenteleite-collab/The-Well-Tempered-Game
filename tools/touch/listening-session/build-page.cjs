@@ -1,0 +1,20 @@
+const fs=require('fs');
+const v1=JSON.parse(fs.readFileSync('items.json'));
+const pieces2=require('./pieces-B.json');
+const CH={wtc1f01:'A',wtc1f02:'N',wtc1f03:'L',wtc1f04:'A',wtc1f05:'L',wtc1f06:'N',wtc1f07:'L',wtc1f08:'A',wtc1f09:'L',wtc1f10:'L',wtc1f11:'L',wtc1f12:'A',wtc1f13:'N',wtc1f14:'N',wtc1f15:'L',wtc1f16:'N',wtc1f17:'N',wtc1f18:'A',wtc1f19:'L',wtc1f20:'L',wtc1f21:'L',wtc1f22:'A',wtc1f23:'N',wtc1f24:'A',wtc2f01:'L',wtc2f02:'N',wtc2f03:'L',wtc2f04:'L',wtc2f05:'A',wtc2f06:'L',wtc2f07:'A',wtc2f08:'N',wtc2f09:'A',wtc2f10:'L',wtc2f11:'L',wtc2f12:'L',wtc2f13:'L',wtc2f14:'N',wtc2f15:'L',wtc2f16:'L',wtc2f17:'N',wtc2f18:'N',wtc2f19:'L',wtc2f20:'L',wtc2f21:'L',wtc2f22:'A',wtc2f23:'N',wtc2f24:'L'};
+const W={A:'antico (long values held nearer their full value)',L:'lively (a little shorter)',N:'neutral'};
+const out=[];
+v1.forEach((a,i)=>{
+ const [sound,id,force]=pieces2[i];
+ const m=/^wtc([12])f(\d\d)$/.exec(id);const bk=+m[1],n=+m[2];
+ const bwv=(bk===1?847:871)+2*(n-1);
+ const j=JSON.parse(fs.readFileSync(`out2/${id}.json`));
+ const b={id,title:`WTC ${bk===1?'I':'II'}, Fugue ${n}`,bwv:`BWV ${bwv}`,tab:bk===1?'BOOK I':'BOOK II',voices:j.voices,bars:j.toBar,secs:Math.round(fs.statSync(`out2/${id}.f32`).size/8/32000),drums:j.drums,character:W[CH[id]],forced:!!force};
+ out.push({sound:a.sound,a,b});
+});
+const j816=JSON.parse(fs.readFileSync('out3/wtc2f02-full.json'));
+const data={items:out};
+fs.writeFileSync('items2.json',JSON.stringify(data));
+const html=fs.readFileSync('tpl2.html','utf8').replace('/*DATA*/{}',JSON.stringify(data));
+fs.writeFileSync('site/index.html',html);
+console.log(out.length);

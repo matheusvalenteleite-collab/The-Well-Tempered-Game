@@ -61,6 +61,8 @@ export interface SelectionProps {
   setVoice: (v: number) => void;
   select: (id: string) => void;
   play: () => void;
+  /** D1295 (phase 1, the developer view only): ♪ LISTEN beside PLAY: the piece played by the game, with a transport (BenchApp, ListenTransport.tsx). */
+  listen?: (id?: string) => void;
   /** The pop-up (the credits; D452: no longer linked from the selection's right column). */
   options: () => void;
   /** D452: HOW TO PLAY, the guide, from the left column. */
@@ -99,6 +101,8 @@ export interface SelectionProps {
   takes?: { n: number; open: () => void };
   /** D449: HEAR THE SUBJECT inside ABOUT THIS FUGUE: the sound's play, and its stop (the box closed). */
   subject?: { play: (notes: Performed, voice: number) => Promise<number>; stop: () => void };
+  /** D1223: CLEAR VOICE, the player's own line a little more distinct (pieces of three lines or more), on or off for the piece. */
+  clear?: { on: boolean; toggle: () => void };
   /** D450 (the owner: "Move the DRUMS button to the right column … 3 DRUM presets … the player can cycle through"): on or off, and the piece's presets. */
   drums?: {
     on: boolean;
@@ -273,13 +277,30 @@ export function Selection(p: SelectionProps) {
             <button type="button" id="sel-play-fugue" className="tb-play sel-play" disabled={!fugueOpen} onClick={() => p.playPiece!(pairKey)}>
               {fugueOpen ? "▶ FUGUE" : "🔒 FUGUE"}
             </button>
+            {p.listen && (
+              <>
+                <button type="button" id="sel-listen-prelude" className="tb-play sel-play sel-listen" onClick={() => p.listen!(pairKey.replace(/^wtc1f/, "wtc1p"))}>
+                  ♪ {tr("LISTEN")}
+                </button>
+                <button type="button" id="sel-listen-fugue" className="tb-play sel-play sel-listen" onClick={() => p.listen!(pairKey)}>
+                  ♪ {tr("LISTEN")}
+                </button>
+              </>
+            )}
             {!fugueOpen && <p className="sel-pair-note">Finish the prelude to open its fugue.</p>}
           </div>
         ) : (
           chosen && (
-            <button type="button" id="sel-play" className="tb-play sel-play" onClick={p.play}>
-              ▶ {tr("PLAY")}
-            </button>
+            <>
+              <button type="button" id="sel-play" className="tb-play sel-play" onClick={p.play}>
+                ▶ {tr("PLAY")}
+              </button>
+              {p.listen && (
+                <button type="button" id="sel-listen" className="tb-play sel-play sel-listen" onClick={() => p.listen!()}>
+                  ♪ {tr("LISTEN")}
+                </button>
+              )}
+            </>
           )
         )}
         {chosen && p.takes && p.takes.n > 0 && (
@@ -388,7 +409,7 @@ export function shortPart(name: string): string {
 
 /** The right column's piece: its picture (? opens ABOUT THIS FUGUE), name, one line of book · number · level ·
  * voices, its best (D463: no secrets for now), the voice to play, TEMPO and SOUND, HEAR THE SUBJECT (design studio, D463). */
-function Chosen({ piece, voice, singing, setVoice, hear, best, scores, bestOld, scoresOld, tempo, sound, subject, drums, pair }: SelectionProps & { best: Readonly<Record<string, string>>; scores: Readonly<Record<string, number>>; bestOld: Readonly<Record<string, string>>; scoresOld: Readonly<Record<string, number>>; /** D980: a WTC key's two pieces, PRELUDE | FUGUE. */ pair?: { fugue: string; prelude: string; choose: (id: string) => void } }) {
+function Chosen({ piece, voice, singing, setVoice, hear, best, scores, bestOld, scoresOld, tempo, sound, subject, drums, clear, pair }: SelectionProps & { best: Readonly<Record<string, string>>; scores: Readonly<Record<string, number>>; bestOld: Readonly<Record<string, string>>; scoresOld: Readonly<Record<string, number>>; /** D980: a WTC key's two pieces, PRELUDE | FUGUE. */ pair?: { fugue: string; prelude: string; choose: (id: string) => void } }) {
   const f = fugueById(piece);
   // D1096: the voices named below in their families' colours where the piece is a big chorus (voice-inks.ts).
   showFamilies(f.families);
@@ -537,6 +558,16 @@ function Chosen({ piece, voice, singing, setVoice, hear, best, scores, bestOld, 
               </b>
             </button>
           )}
+        </div>
+      )}
+      {clear && (
+        // D1223: CLEAR VOICE, the player's line a little more distinct (its colour, not its loudness), on or off for the piece; DRUMS' knob.
+        <div className="sel-drums sel-clear" id="sel-clear" role="group" aria-label={tr("CLEAR VOICE")}>
+          <button type="button" id="sel-clear-on" className={`sel-knob sel-drums-on${clear.on ? " on" : ""}`} role="switch" aria-checked={clear.on} aria-label={`${tr("CLEAR VOICE")}: ${clear.on ? tr("ON") : tr("OFF")}`} onClick={clear.toggle}>
+            <i className="sel-lamp" aria-hidden="true" />
+            <span className="sel-knob-k">{tr("CLEAR VOICE")}</span>
+            <b className={[...(clear.on ? tr("ON") : tr("OFF"))].length > 9 ? "long" : undefined}>{clear.on ? tr("ON") : tr("OFF")}</b>
+          </button>
         </div>
       )}
       {drumGrid && drums?.choose && <DrumGrid drums={drums} close={() => setDrumGrid(false)} />}

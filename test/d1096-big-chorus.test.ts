@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { installFakeAudio } from "./fake-audio.ts";
 import { Chip, VOICE_CAP, voicing } from "../src/touch/chip.ts";
 import { fugueById, loadExtras, MORE_BACH } from "../src/touch/fugue.ts";
-import { BIG_CHORUS, bigLegend, familiesOf, familyInks, familyOfName, givesWay, legendGroups, SPARE_DOUBLING, SPARE_INSTRUMENT, SUNG_INKS, type Family } from "../src/touch/families.ts";
+import { BIG_CHORUS, bigLegend, familiesOf, familyInks, familyOfName, FAMILY_HUES, givesWay, legendGroups, SPARE_DOUBLING, SPARE_INSTRUMENT, SUNG_INKS, type Family } from "../src/touch/families.ts";
 import { inkOf, showFamilies } from "../src/touch/voice-inks.ts";
 import { lyricsOf } from "../src/touch/lyrics.ts";
 import { MORE_TEMPO, tempoOf } from "../src/touch/tempi.ts";
@@ -67,7 +67,8 @@ test("D1096: Kyrie I: 4/4, 126 bars, the key b; thirteen lines in the file's sco
     assert.equal(cut(part).length, COUNTS[v], `${NAMES[v]}: the file's`);
     assert.equal(f().voices[v].length, COUNTS[v], `${NAMES[v]}: notes`);
   }
-  assert.equal(PIECE_SOUND[ID], "orchestraOrgan");
+  // D1192: Kyrie I on SWITCHED-ON (its family timbres), the owner's O1.
+  assert.equal(PIECE_SOUND[ID], "analog");
 });
 
 test("D1096: Kyrie I: the Adagio's four bars and the Largo's tempo map (editorial: quarter 40, then 66), the reference the Largo", () => {
@@ -180,7 +181,9 @@ const LEGACY: Record<number, string[]> = {
   5: ["#5cb2ff", "#7fe3e0", "#ff8c4a", "#c78bff", "#5fe08a"],
   9: ["#5cb2ff", "#ff8c4a", "#c78bff", "#5fe08a", "#ff6f91", "#7fe3e0", "#b8e04a", "#d9a066", "#ecead9"],
 };
-const legacyInk = (v: number, count: number) => (LEGACY[count >= 9 ? 9 : count] ?? LEGACY[4])[v] ?? "#ecead9";
+// D1222 (deliberate change): six to eight lines take the nine-line table's colours, the lowest ivory.
+const legacyInk = (v: number, count: number) =>
+  count >= 6 && count <= 8 ? (v === count - 1 ? "#ecead9" : LEGACY[9][v] ?? "#ecead9") : (LEGACY[count >= 9 ? 9 : count] ?? LEGACY[4])[v] ?? "#ecead9";
 
 test("D1096: the colours of a piece of nine lines or fewer are unchanged (every count from one to nine, every voice); ten, eleven and twelve with no family piece the same", () => {
   for (let n = 1; n <= 12; n++) for (let v = 0; v < n + 2; v++) assert.equal(inkOf(v, n), legacyInk(v, n), `${n} voices, voice ${v}`);
@@ -207,9 +210,9 @@ test("D1096: Kyrie I's colours by family: the sung voices keep their bright colo
   };
   const wood = inks.slice(0, 4).map(hsl);
   const strings = inks.slice(4, 7).map(hsl);
-  for (const fam of [wood, strings]) {
-    for (const c of fam) assert.ok(Math.abs(c.h - fam[0].h) < 6, `one hue: ${fam.map((x) => x.h.toFixed(0))}`);
-    for (let i = 1; i < fam.length; i++) assert.ok(fam[i].l < fam[i - 1].l, "darker down the score");
+  // D1222 (deliberate change): a family's lines keep its hue within 30° (no longer one hue in lightness steps: too alike), muted, each its own.
+  for (const [fam, hue] of [[wood, FAMILY_HUES.wood.hue], [strings, FAMILY_HUES.strings.hue]] as const) {
+    for (const c of fam) assert.ok(Math.abs(((c.h - hue + 540) % 360) - 180) <= 31, `the family's hue: ${fam.map((x) => x.h.toFixed(0))}`);
     assert.ok(fam.every((c) => c.s < 0.65), "muted");
   }
   assert.ok(Math.abs(wood[0].h - strings[0].h) > 90, "two hues");

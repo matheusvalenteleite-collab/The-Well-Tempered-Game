@@ -1,0 +1,234 @@
+[
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"name": "r4-o1",
+"from": 17,
+"to": 22,
+"articulate": "music",
+"mech": {
+"organTrill": "organist",
+"organTrillPerSecond": 7.5,
+"organTrillEntry": 0.16
+}
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"name": "r4-o2",
+"from": 17,
+"to": 22,
+"articulate": "music",
+"mech": {
+"organTrill": "keys",
+"organTrillPerSecond": 7.5
+}
+},
+{
+"id": "bwv578",
+"preset": "chamberOrgan",
+"tuning": [
+"werckmeister",
+465
+],
+"bpm": 72,
+"slots": [
+[
+"orgPleno",
+-0.35
+],
+[
+"orgPleno",
+0.35
+],
+[
+"orgPleno",
+-0.15
+],
+[
+"orgPedalPleno",
+0.1,
+0.7
+]
+],
+"reed": [
+"orgPosaune16",
+0.1,
+0.3
+],
+"name": "r4-o3",
+"from": 17,
+"to": 22,
+"articulate": "music",
+"mech": {
+"organTrill": "keysGrow",
+"organTrillPerSecond": 8,
+"trillGrowFrom": 4.5,
+"trillGrowOver": 1.2
+}
+},
+{
+"name": "r4-b1",
+"slots": [
+[
+"bachTrumpet",
+-0.18
+],
+[
+"bachHorn",
+-0.06
+],
+[
+"bachTrombone",
+0.08
+],
+[
+"bachBass",
+0.12
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"vallotti",
+415
+],
+"id": "bwv578",
+"from": 17,
+"to": 22,
+"bpm": 72,
+"noDrums": true,
+"mech": {
+"brassTrill": "now"
+}
+},
+{
+"name": "r4-b2",
+"slots": [
+[
+"bachTrumpet",
+-0.18
+],
+[
+"bachHorn",
+-0.06
+],
+[
+"bachTrombone",
+0.08
+],
+[
+"bachBass",
+0.12
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"vallotti",
+415
+],
+"id": "bwv578",
+"from": 17,
+"to": 22,
+"bpm": 72,
+"noDrums": true,
+"mech": {
+"brassTrill": "lips",
+"brassTrillPerSecond": 7
+}
+},
+{
+"name": "r4-b3",
+"slots": [
+[
+"bachTrumpet",
+-0.18
+],
+[
+"bachHorn",
+-0.06
+],
+[
+"bachTrombone",
+0.08
+],
+[
+"bachBass",
+0.12
+]
+],
+"preset": "bachBrass",
+"tuning": [
+"vallotti",
+415
+],
+"id": "bwv578",
+"from": 17,
+"to": 22,
+"bpm": 72,
+"noDrums": true,
+"mech": {
+"brassTrill": "lipsGrow",
+"brassTrillPerSecond": 7.5,
+"trillGrowFrom": 4.5,
+"trillGrowOver": 1.2
+}
+}
+]

@@ -179,6 +179,10 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   vaudeville: ["stooges", "frame", "castanets"],
   fluteHarp: ["swell", "brushes", "psych", "jazzWaltz"],
   orchestraOrgan: ["march", "frame"],
+  // D1270 (trial): CAPELLA plays the score's own timpani; no drums of the game's.
+  capella: ["none"],
+  capellaChoir: ["none"],
+  capella440: ["none"],
 };
 /**
  * D532: a fugue's own period picks (after its sound's family on the DRUMS menu): the French overture (I/5) the side drum,
@@ -400,6 +404,12 @@ export function fugueStyle(pieceId: string): StyleId | null {
  */
 export const SOUND_FUGUE_HOME: Readonly<Record<string, Readonly<Record<string, StyleId>>>> = {
   bachBrass: {
+    // D1163: the organ fugues on BACH BRASS without percussion (the owner, on the listening page: "4 for brass, but without the percussion").
+    bwv537: NO_DRUMS,
+    bwv542: NO_DRUMS,
+    "bwv543-2": NO_DRUMS,
+    bwv544: NO_DRUMS,
+    bwv578: NO_DRUMS,
     wtc1f08: NO_DRUMS,
     wtc1f12: NO_DRUMS,
     wtc1f14: NO_DRUMS,

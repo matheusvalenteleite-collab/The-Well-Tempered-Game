@@ -599,6 +599,7 @@ export const PT: Record<string, string> = {
   "DRUMS": "BATERIA",
   "ON": "LIGADA",
   "OFF": "DESLIGADA",
+  "CLEAR VOICE": "VOZ CLARA",
   "STYLE": "ESTILO",
   "BUSONI ON THIS FUGUE": "BUSONI SOBRE ESTA FUGA",
   "our translation": "tradução nossa",
@@ -729,4 +730,22 @@ export const PT: Record<string, string> = {
   "FOUR DUETS": "QUATRO DUETOS",
   // D753.
   "FANTASIAS AND FUGUES": "FANTASIAS E FUGAS",
+  // D1295: LISTEN's transport.
+  "BAR {n} / {m}": "COMPASSO {n} / {m}",
+  "FOLLOW": "SEGUIR",
+  "PREVIOUS SECTION": "SEÇÃO ANTERIOR",
+  "NEXT SECTION": "PRÓXIMA SEÇÃO",
+  "PAUSE": "PAUSAR",
+  "PLAY FROM HERE": "TOCAR DAQUI",
+  "EXPOSITION": "EXPOSIÇÃO",
+  "EPISODE": "EPISÓDIO",
+  "MIDDLE ENTRIES": "ENTRADAS DO MEIO",
+  "FINAL ENTRIES": "ENTRADAS FINAIS",
+  "STRETTO": "STRETTO",
+  "CODA": "CODA",
+  // D1300: LISTEN's speed, loop and hear-it-from.
+  "SPEED": "VELOCIDADE",
+  "STUDY 0.5×": "ESTUDO 0.5×",
+  "LOOP": "REPETIR",
+  "♪ HEAR IT FROM BAR {n}": "♪ OUVIR DESDE O COMPASSO {n}",
 };

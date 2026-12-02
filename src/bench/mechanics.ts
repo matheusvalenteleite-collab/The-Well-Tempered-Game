@@ -274,6 +274,42 @@ export const MECH_DEFAULTS = {
    * Off: the old harp (src/bench/harp-gliss.ts). D1141: ON for every player, the owner having listened ("Love the harp glissando").
    */
   harpGliss: true,
+  /**
+   * D1163, THE ORGAN'S TRILL JOINED (developer-only, off; the owner: "weird as hell"): on an organ stop (Patch.pipe) a trill's notes
+   * after the first enter joined (legato: the pipe already speaking, past its onset). Off: each trill note a fresh pipe onset.
+   */
+  organTrillJoined: false,
+  /**
+   * D1164, THE ORGANIST'S TRILL (developer-only, waiting for the owner's ear): on an organ stop, the band's trill as an organist plays
+   * one: from the upper note, held a little longer (Bach's Explication: the trill begins above), then even at `organTrillPerSecond`
+   * (unsnapped to the beat's grid), each note a key passed finger to finger (overlapping the next by a moment) whose pipe speaks
+   * briefly (entered past the recording's slow build: Play.trillKey), the main note settling as before. "grow": the same, beginning
+   * slower and reaching its speed over the first notes. "now": the trill as before (the beat's grid, about 10 a second).
+   */
+  organTrill: "now" as "now" | "organist" | "grow" | "keys" | "keysGrow" | "auto",
+  /** D1175: "auto" (the organ fugues' own, ORGAN_TRILL_PIECES): a trill of at least `trillGrowMinS` s grows (keysGrow), a shorter one even (keys). */
+  trillGrowMinS: 2,
+  /** D1175: the speed a growing organ trill reaches (notes a second; the even one keeps `organTrillPerSecond`): option 3 on the trills' page. */
+  organTrillGrowTo: 8,
+  organTrillPerSecond: 7.5,
+  /** D1164: where an organist's trill note enters the pipe's recording, past where a struck note does (s): further in, less of the pipe's speech. */
+  organTrillEntry: 0.045,
+  /**
+   * D1164, THE BRASS LIP TRILL (developer-only): on BACH BRASS (its recorded trumpet, horn and trombones) a trill slurred, as a lip
+   * trill is (no tongue on each note: Play.slur), at `brassTrillPerSecond`, from the upper note. "now": each note tongued, as before.
+   */
+  brassTrill: "now" as "now" | "lip" | "lips" | "lipsGrow" | "auto",
+  /** D1179: the speed a growing lip trill reaches (notes a second; the even one keeps `brassTrillPerSecond`): option C on the trills' page. */
+  brassTrillGrowTo: 7.5,
+  /**
+   * D1172: the trills made as the instruments make them (chip/trill-shape.ts): "keys" the organ's two pipes gated by their keys (no note
+   * restarted, both heard where the main note is), "lips" the brass's one tone moved between the notes; "…Grow" begun at `trillGrowFrom`
+   * notes a second, rising to the trill's speed over `trillGrowOver` s. `trillJitter`: each note's length moved by up to this share.
+   */
+  trillGrowFrom: 4.5,
+  trillGrowOver: 1.2,
+  trillJitter: 0.04,
+  brassTrillPerSecond: 7,
   // INTENTION (D325: the musicians' panel; intention.ts).
   /** A hold within this share of the player's recent median (same kind of note) is a consistent touch. */
   touchTolerance: 0.15,
@@ -327,12 +363,25 @@ export const MECH_DEFAULTS = {
   guitar: false,
   /** PSYCH's guitars and the phone's tilt: leaning toward the amp a held note's feedback; steering a stompbox (left the vibe, right the fuzz). play.html's default (D1066); off in the Lab. */
   tilt: false,
+  // THE SYNTHESIZERS' AND CHIPS' HANDS (D1158-D1159: src/touch/synth-hands.ts, src/bench/synthing.ts, src/touch/chip/hands.ts). D1190: play.html's default for SWITCHED-ON, GAME BOY and TOMITA (new-mech.ts applySynth); off in the Lab.
+  /** Batch 3: the player's notes on SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH (then the rest): a flick the attack's bite, a push the tone knob, a shake the motion. Only the developer view's SYNTH & CHIP HANDS switch turns it on. */
+  synth: false,
   // REPEAT (D1081: src/bench/repeat.ts): developer-only, off for every player; the developer view's REPEAT (DEV) switch turns it on.
   /** A section of a piece may be repeated once by a REPEAT button in its second-last bar (the clock jumps back to its start). Off: nothing changes, nothing is drawn. */
   repeat: false,
   // THE TEMPO MAP (D1083: src/touch/tempo-map.ts, data/tempi/tempo-maps.json): developer-only, off for every player; the developer view's TEMPO MAP (DEV) switch turns it on.
   /** A piece that changes tempo by the print's bars plays them (the clock stretched by the map, every window still N ms wherever the music is). Off: one tempo, nothing changes, nothing is drawn. */
   tempoMap: false,
+  // CHORINHO'S PERCUSSION (D1183, the game's: src/touch/latin-drums.ts choroPulse, D1168, D1176, D1181). "off": D522's, the old sound.
+  /** "pandeiro" a real pandeiro as the regional plays it (MeanRaccoon's recording) with the tamborim, agogô and ganzá light (D1181); "off" D522's. */
+  choroPerc: "pandeiro" as "off" | "pandeiro",
+  /** D1184, CHORINHO's tamborim (with choroPerc "pandeiro"): "old" D522's (a muted hand drum pitched up); "new" a real tamborim (MeanRaccoon's, CC0), struck with a stick. */
+  choroTamborim: "new" as "old" | "new",
+  // CHORINHO'S FLUTE (D1174, the game's since D1177: src/touch/choro-flute.ts): played as a choro flautist plays it, by the piece; PSYCH's flute's detached notes entered where they speak.
+  choroFlute: "piece" as "piece" | "off" | "choro" | "choroVib",
+  // EVERY WIND BY THE PIECE (D1182, the game's since D1183: src/touch/wind-art.ts). "off" the old sound (a joined note a string's bow change, a detached one in its breath swell).
+  /** "piece": each wind tongued and slurred as its players do, by the piece's style, entered where its recording speaks, its vibrato as its tradition asks. */
+  windArt: "piece" as "off" | "piece",
 };
 
 export type Mech = { -readonly [K in keyof typeof MECH_DEFAULTS]: (typeof MECH_DEFAULTS)[K] };
@@ -376,7 +425,7 @@ export function asRecorded<T extends Partial<Record<string, unknown>>>(m: T | un
 export const MECH: Mech = { ...MECH_DEFAULTS };
 
 /** D1055: parameters set by the page, not the Lab's MECHANICS panel (no control: THE OLD LAB as it was; THE NEW LAB holds the bow on). */
-export const PAGE_MECH: readonly MechKey[] = ["bow", "guitar", "tilt", "repeat", "tempoMap"];
+export const PAGE_MECH: readonly MechKey[] = ["bow", "guitar", "tilt", "synth", "repeat", "tempoMap"];
 /** D1055: parameters a page holds whatever a preset, a reset or a stored setting says (THE NEW LAB's bow; the developer view's NEW MECHANICS). */
 const MECH_LOCK: Partial<Mech> = {};
 export function lockMech(values: Partial<Mech>) {
@@ -549,6 +598,18 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "pressSettleMs", group: "PREPARED", label: "Press: settles over", help: "Where the thumb is this long after landing is where a press is measured from.", kind: "number", min: 0, max: 200, step: 10, unit: "ms" },
   { key: "dragMeaning", group: "DRAG", label: "A drag means", help: "A held thumb slid on to the next note (free play: another row). Connect: a glide on a sound that bends; on a keyboard a coulé across a third, a Schleifer into a note from below (D321). Counts as joined for the legato chain, earns nothing more.", kind: "choice", options: [["join", "Joined, earns nothing, breaks the chain (D218)"], ["connect", "Connect: glide, coulé, Schleifer (D321)"]] },
   { key: "slideGlide", group: "DRAG", label: "Strings' slide", help: "D1072 (a listening page first): follow, today's (the slid note keeps the level of the note slid from); enter, the same glide, the arriving note entering with its own level; speed, the glide into the arriving note timed by the thumb's speed (fast: quick; slow: gradual; at most a quarter of the note).", kind: "choice", options: [["follow", "Follow (today's)"], ["enter", "Enter at its own level"], ["speed", "Glide timed by the thumb"]] },
+  { key: "organTrill", group: "ORNAMENTS", label: "Organ trill", help: "D1164 (for the owner's ear): now, the trill on the beat's grid, every note a fresh pipe; organist, from the upper note leaned, even at the speed below, the keys passed finger to finger; grow, the same beginning slower.", kind: "choice", options: [["now", "Now"], ["organist", "Organist"], ["grow", "Organist, growing"], ["keys", "Two pipes, keys (D1172)"], ["keysGrow", "Two pipes, keys, growing (D1172)"], ["auto", "Two pipes: the long growing, the short even (D1175)"]] },
+  { key: "organTrillGrowTo", group: "ORNAMENTS", label: "Organ trill grows to", help: "D1175: the speed a growing organ trill reaches, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
+  { key: "trillGrowMinS", group: "ORNAMENTS", label: "Trill grows from", help: "D1175: with the organ trill on Auto (the organ fugues' own), a trill this long (s) or longer begins slowly and quickens; a shorter one is even.", kind: "number", min: 0.5, max: 6, step: 0.25, unit: "s" },
+  { key: "organTrillPerSecond", group: "ORNAMENTS", label: "Organ trill speed", help: "D1164: the organist's trill, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
+  { key: "organTrillEntry", group: "ORNAMENTS", label: "Organ trill entry", help: "D1164: where the organist's trill notes enter the pipe's recording (s past a struck note's): further in, less of the pipe's speech.", kind: "number", min: 0, max: 0.4, step: 0.01, unit: "s" },
+  { key: "brassTrill", group: "ORNAMENTS", label: "Brass trill", help: "D1164 (for the owner's ear): now, each note tongued; lip, slurred as a lip trill.", kind: "choice", options: [["now", "Now"], ["lip", "Lip trill"], ["lips", "One tone, lips (D1172)"], ["lipsGrow", "One tone, lips, growing (D1172)"], ["auto", "One tone: the long growing, the short even (D1179)"]] },
+  { key: "brassTrillGrowTo", group: "ORNAMENTS", label: "Brass trill grows to", help: "D1179: the speed a growing lip trill reaches, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
+  { key: "trillGrowFrom", group: "ORNAMENTS", label: "Trill growing from", help: "D1172: a growing trill's first speed, notes a second.", kind: "number", min: 2, max: 10, step: 0.5, unit: "/s" },
+  { key: "trillGrowOver", group: "ORNAMENTS", label: "Trill growing over", help: "D1172: how long a growing trill takes to reach its speed (s).", kind: "number", min: 0.2, max: 3, step: 0.1, unit: "s" },
+  { key: "trillJitter", group: "ORNAMENTS", label: "Trill unevenness", help: "D1172: each trill note's length moved by up to this share (a hand's unevenness).", kind: "number", min: 0, max: 0.15, step: 0.01 },
+  { key: "brassTrillPerSecond", group: "ORNAMENTS", label: "Brass trill speed", help: "D1164: the lip trill, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
+  { key: "organTrillJoined", group: "DRAG", label: "Organ trill joined", help: "D1163 (off, for the owner's ear): on the organ a trill's notes after the first enter joined, the held note at full voice. Off: each trill note a fresh pipe onset.", kind: "bool" },
   { key: "harpGliss", group: "DRAG", label: "Harp's slide", help: "D1124, D1141 (on for every player since the owner listened): on FLUTE & HARP's harp a slide over a fourth or more a harpist's glissando (the strings between, timed by the thumb, lighter), a shorter one a fresh pluck; a join a fresh pluck, the string before ringing on. Off: the old harp.", kind: "bool" },
   { key: "glideMaxShare", group: "DRAG", label: "Glide at most", help: "In a passage the glide lasts the drag's time, at most this share of the note it arrives on.", kind: "number", min: 0.1, max: 1, step: 0.05 },
   { key: "upThird", group: "DRAG", label: "Keyboard, up a third", help: "Dragged up a third on a keyboard: the Schleifer (the held note struck again, the step, the note) or the passing note (coulé).", kind: "choice", options: [["schleifer", "Schleifer"], ["coule", "Coulé (passing note)"]] },
@@ -565,6 +626,10 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "bandSmooth", group: "BAND TIME", label: "Following: smoothing", help: "FOLLOWS: each new note's weight in the band's estimate of your lateness (lower: smoother, slower to follow).", kind: "number", min: 0.05, max: 1, step: 0.05 },
   { key: "bandBoundPct", group: "BAND TIME", label: "Following: at most", help: "FOLLOWS: the band's tempo stays within this of the written (set at each beat, never within one).", kind: "number", min: 0, max: 10, step: 0.5, unit: "%" },
   { key: "bandDriftMaxMs", group: "BAND TIME", label: "Following: drift cap", help: "FOLLOWS: how far the band may fall behind (or run ahead of) the written time by its tempo; it is pulled back toward it and gives way no further.", kind: "number", min: 50, max: 1000, step: 25, unit: "ms" },
+  { key: "choroPerc", group: "BAND TIME", label: "CHORINHO's percussion", help: "D1183: PANDEIRO is the game's: a recorded pandeiro played as a regional's (the thumb's bass muted then ringing, the fingertips and the heel with their jingles, the tresillo's accents, samba's early third and fourth sixteenths, varied by the fugue's acts), the tamborim, the agogô and the ganzá light around it, the whole under the band (D1181). OFF: the old sound, for comparison. Never tied to your notes.", kind: "choice", options: [["pandeiro", "PANDEIRO (the game's)"], ["off", "OFF (the old sound)"]] },
+  { key: "choroTamborim", group: "BAND TIME", label: "CHORINHO's tamborim (D1184)", help: "With PANDEIRO above. NEW is the game's since D1186 (the owner's yes); OLD: D522's tamborim (a muted hand drum pitched up: a soft knock). NEW: a real tamborim struck with a stick, open and muted strokes (MeanRaccoon's recording, CC0), at the same level and in the same pattern, approved by the owner (D1186).", kind: "choice", options: [["old", "OLD"], ["new", "NEW (a real tamborim)"]] },
+  { key: "choroFlute", group: "BAND TIME", label: "CHORINHO's flute", help: "D1177: BY THE PIECE is the game's: CHORINHO's flute tongued and slurred as a choro flautist plays (fast pieces slur two/tongue two, drier, little vibrato; moderate slur three/tongue one; slow ones more legato, more vibrato on the long notes), every note entered where its recording speaks, and PSYCH's flute's detached notes too. OFF: the old sound, for comparison. B and C: D1174's prototype (tongued on every eighth; C with its vibrato). Never a note added.", kind: "choice", options: [["piece", "BY THE PIECE (the game's)"], ["off", "OFF (the old sound)"], ["choro", "B (prototype)"], ["choroVib", "C (prototype + vibrato)"]] },
+  { key: "windArt", group: "BAND TIME", label: "Every wind by the piece", help: "D1183: BY THE PIECE is the game's: CHORINHO's clarinet, VAUDEVILLE's clarinet, BOSSA NOVA's alto flute and sax, FLUTE & HARP's alto flute, JAZZ QUARTET's sax, BAROQUE BAND's oboe and the WIND QUINTET trials tongued and slurred as their players do (choro, baroque, swing, bossa, classical), each note entered where its recording speaks (no breath swell), a joined note no longer a string's bow change, vibrato as each tradition asks (D1182). OFF: the old sound, for comparison. Never a note added.", kind: "choice", options: [["piece", "BY THE PIECE (the game's)"], ["off", "OFF (the old sound)"]] },
   { key: "glenn", group: "MECHANICS", label: "Glenn's mechanics (off: CLASSIC)", help: "D378: the game's since WTC 1.83; off, MECHANICS: CLASSIC, the game before it. D376: on harpsichord, lute and piano the note left rings until its thumb lifts (at most 400 ms, the piano 250); a slide on a keyboard strikes the next note and begins a slur to the next detach or strong beat; a slide arrives within 0.15 row, a shake's legs alternate; joined means a gap of 25 ms or less; an accent needs no hold; on strings, winds and voices two thumbs re-articulate and a slide glides, timed by the thumb.", kind: "bool" },
   { key: "cancel", group: "CANCELS", label: "A touch the phone takes back", help: "iOS sometimes cancels a touch when the other thumb lands.", kind: "choice", options: [["overlap", "Rings on while the other thumb is down (D308)"], ["always", "Always rings to its end (D293)"], ["lift", "Counts as a lift"]] },
 ];
