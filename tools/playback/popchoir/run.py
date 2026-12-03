@@ -84,7 +84,12 @@ def render(score, bank, k, b0, b1, out, opts):
     on = {b["n"]: b["on"] for b in d["bars"]}
     t0 = sec_at(d, on[b0])
     acc = None
+    ends = sorted(on.values())
     for i, (a, z) in enumerate(parts):
+        # (A section where the line is silent throughout: nothing to sing.)
+        hi = next((t for t in ends if t > on[z]), d["length"])
+        if not any(on[a] <= n[0] < hi for n in d["voices"][k]["notes"]):
+            continue
         po = f"{out}.sec{i}.wav"
         if not (os.path.exists(po) and os.path.getsize(po) > 1000):
             sh(["python3", "-I", DS, score, bank, str(k), str(a), str(z), po + ".part.wav", *opts])
