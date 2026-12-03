@@ -1,0 +1,50 @@
+{
+ "slow": {
+  "secs": 122.687,
+  "gain_db": 0.1,
+  "lines": 2,
+  "files": {
+   "solo-v0": {
+    "peak_db": -5.9,
+    "kb": 284
+   },
+   "solo-v1": {
+    "peak_db": -5.1,
+    "kb": 240
+   }
+  },
+  "len": 126.68666666666667
+ },
+ "default": {
+  "secs": 91.645,
+  "gain_db": 0.0,
+  "lines": 2,
+  "files": {
+   "solo-v0": {
+    "peak_db": -5.6,
+    "kb": 207
+   },
+   "solo-v1": {
+    "peak_db": -3.4,
+    "kb": 177
+   }
+  },
+  "len": 95.64545833333334
+ },
+ "fast": {
+  "secs": 67.315,
+  "gain_db": 0.0,
+  "lines": 2,
+  "files": {
+   "solo-v0": {
+    "peak_db": -5.4,
+    "kb": 144
+   },
+   "solo-v1": {
+    "peak_db": -5.4,
+    "kb": 132
+   }
+  },
+  "len": 71.31483333333334
+ }
+}
