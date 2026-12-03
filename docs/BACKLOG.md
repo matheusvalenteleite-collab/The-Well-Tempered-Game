@@ -3,6 +3,14 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## IN PROGRESS: deploy WTC 3.78, POP CHOIR on every sung piece (D1365, 3 Dec 2026). If this session stopped: "continue deploy from other account" means do these steps
+
+The owner approved offering every machine-checked POP CHOIR piece ("yes, offer all"). On the dev branch, `tools/playback/popchoir/offered.txt` already lists them and `src/bench/game/pop-choir-pieces.ts` is regenerated (`python3 -I tools/playback/popchoir/build.py --register`); version WTC 3.78. To finish:
+1. `git fetch`; check out `claude/wtc-touchscreen-game-pzwxs4`; `npx tsc --noEmit -p .`; `node --test test/d1360-pop-choir.test.ts` (checks every offered piece's files).
+2. Open a PR dev → `claude/fux-gradus-two-voice-dataset-ouu87h` and merge it by the API (CLAUDE.md, D1196); confirm the Pages run passes and the live site shows WTC 3.78.
+3. Tell the owner: POP CHOIR is live on the pieces in offered.txt (each piece › SOUND › VOICES › POP CHOIR).
+Later (not needed for the deploy): sing the rest with `tools/playback/popchoir/run.py <id>` (BACKLOG's POP CHOIR handoff below; BANKS = the UFR pack), Fugues I/8, I/14 again (long: sung in sections), II/16-II/24, then Inventions, Sinfonias, Art of Fugue, the Mass; each that passes check.py: add to offered.txt, `--register`, deploy.
+
 ## BEATLES: waiting on two things (D1349, 2 Dec 2026)
 
 Settled: three guitars (George, John, the refined twelve-string tenor), Paul's held bass, Ringo's drums; five voices keep the rock voice. Waiting: (1) a real 12-string recording: Kartenberg's ccMixter zip https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_12_String_guitar_samples_2.zip (CC BY-NC 3.0; 403 from the container; the owner can download it and send it); (2) the fifth voice, from the other account's solo voices. Parked: Paul's Hofner bass rebuilt (hofnerBass/, `paulBass`: more thump, 6-11 dB to 10-14 dB peak-to-sustain; the owner chose not to take it, D1348).
