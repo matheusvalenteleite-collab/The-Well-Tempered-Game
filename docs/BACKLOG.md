@@ -3,7 +3,7 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
-## IN PROGRESS: deploy WTC 3.78, POP CHOIR on every sung piece (D1365, 3 Dec 2026). If this session stopped: "continue deploy from other account" means do these steps
+## DONE: WTC 3.78 live, POP CHOIR on 38 pieces (D1365, 3 Dec 2026; PR #559). The steps below stay as the recipe for the next batch
 
 The owner approved offering every machine-checked POP CHOIR piece ("yes, offer all"). On the dev branch, `tools/playback/popchoir/offered.txt` already lists them and `src/bench/game/pop-choir-pieces.ts` is regenerated (`python3 -I tools/playback/popchoir/build.py --register`); version WTC 3.78. To finish:
 1. `git fetch`; check out `claude/wtc-touchscreen-game-pzwxs4`; `npx tsc --noEmit -p .`; `node --test test/d1360-pop-choir.test.ts` (checks every offered piece's files).
