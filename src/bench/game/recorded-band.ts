@@ -30,6 +30,8 @@ export interface RecordedPiece {
   voices: readonly number[];
   seconds: Readonly<Record<TempoStep, number>>;
   prepared?: { pans: readonly number[]; room: string };
+  /** D1364: its files' folder under public/recorded (default: the piece's id); POP CHOIR's are popchoir/<id>, beside another sound's. */
+  dir?: string;
   /** D1376: other sounds that play the same band with the player's line live on their own instrument (DDSP STRINGS + YOU). */
   also?: readonly string[];
 }
@@ -44,9 +46,10 @@ export const POP_PANS: Readonly<Record<number, readonly number[]>> = {
   4: [-0.18, -0.06, 0.06, 0.18],
   5: [-0.2, -0.08, 0.04, 0.16, 0.06],
 };
-/** D1364: a POP CHOIR piece: every line playable, sung at the three steps (seconds: index.json `len`). */
-const pop = (lines: number, seconds: Readonly<Record<TempoStep, number>>): RecordedPiece => ({
+/** D1364: a POP CHOIR piece: every line playable, sung at the three steps (seconds: index.json `len`), its files in popchoir/<id>. */
+const pop = (id: string, lines: number, seconds: Readonly<Record<TempoStep, number>>): RecordedPiece => ({
   sound: "popChoir",
+  dir: `popchoir/${id}`,
   voices: Array.from({ length: lines }, (_, k) => k),
   seconds,
   prepared: { pans: POP_PANS[lines], room: POP_ROOM },
@@ -55,15 +58,26 @@ const pop = (lines: number, seconds: Readonly<Record<TempoStep, number>>): Recor
 export const RECORDED_BANDS: Readonly<Record<string, RecordedPiece>> = {
   // `seconds`: each step's files' length (public/recorded/<id>/index.json `len`), against which a browser's untrimmed encoder lead is read.
   "bwv232-04": { sound: "capellaRec", voices: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], seconds: { slow: 149.536875, default: 112.71429166666667, fast: 83.85208333333334 } },
-  // D1360, D1364: POP CHOIR (Saiun, Mimosa, Luther, Tiger): every line sung in advance, the player's too (prepared-line.ts).
-  ...Object.fromEntries(Object.entries(POP_CHOIR_INDEX).map(([id, x]) => [id, pop(x.lines, x.seconds)])),
   // D1376: DDSP STRINGS: every line of Fugue I/2 rendered by MIDI-DDSP (violin, viola, cello), the player's too; DDSP STRINGS + YOU: the same band, the player's line live.
   wtc1f02: { sound: "ddspStrings", also: ["ddspYou"], voices: [0, 1, 2], seconds: SECONDS_WTC1F02, prepared: { pans: POP_PANS[3], room: POP_ROOM } },
 };
-/** A recording's own length (s) at a bpm (0: unknown, no lead read). */
-export function recordedSeconds(id: string, bpm: number): number {
+/** D1360, D1364: POP CHOIR (Saiun, Mimosa, Luther, Tiger) on each piece it sings: every line sung in advance, the player's too (prepared-line.ts). */
+export const POP_BANDS: Readonly<Record<string, RecordedPiece>> = Object.fromEntries(Object.entries(POP_CHOIR_INDEX).map(([id, x]) => [id, pop(id, x.lines, x.seconds)]));
+/** D1364: a piece's recorded band on a sound (a piece may have POP CHOIR and another recorded sound), or undefined. */
+export function bandFor(id: string, sound: string): RecordedPiece | undefined {
+  const r = RECORDED_BANDS[id];
+  if (r && (r.sound === sound || r.also?.includes(sound))) return r;
+  const p = POP_BANDS[id];
+  return p && p.sound === sound ? p : undefined;
+}
+/** A band by its folder. */
+const byDir = (dir: string): RecordedPiece | undefined =>
+  [...Object.entries(RECORDED_BANDS), ...Object.entries(POP_BANDS)].find(([id, r]) => (r.dir ?? id) === dir)?.[1];
+/** A recording's own length (s) at a bpm (0: unknown, no lead read); `sound`: the band on that sound (else the piece's first). */
+export function recordedSeconds(id: string, bpm: number, sound?: string): number {
   const st = recordedStep(id, bpm);
-  return st ? (RECORDED_BANDS[id]?.seconds[st] ?? 0) : 0;
+  const r = sound ? bandFor(id, sound) : (RECORDED_BANDS[id] ?? POP_BANDS[id]);
+  return st ? (r?.seconds[st] ?? 0) : 0;
 }
 
 /**
@@ -95,31 +109,32 @@ export function recordedStep(id: string, bpm: number): TempoStep | null {
  * `recorded/<id>/<step>-<who>.stems`, a name for its set of singers' tracks (stemUrls), the phone's mix made live.
  */
 export function recordedUrl(id: string, sound: string, bpm: number, played: readonly number[] | null, phone: boolean, o: { mute?: readonly number[]; backs?: number } = {}): string | null {
-  const r = RECORDED_BANDS[id];
-  if (!r || (r.sound !== sound && !r.also?.includes(sound)) || o.mute?.length || o.backs) return null;
+  const r = bandFor(id, sound);
+  if (!r || o.mute?.length || o.backs) return null;
   const step = recordedStep(id, bpm);
   if (!step) return null;
   const who = played === null || played.length === 0 ? "all" : played.length === 1 && r.voices.includes(played[0]) ? `v${played[0]}` : null;
   if (!who) return null;
-  if (r.prepared) return `recorded/${id}/${step}-${who}.stems`;
-  return `recorded/${id}/${step}-${who}-${phone ? "phone" : "computer"}.mp3`;
+  const dir = r.dir ?? id;
+  if (r.prepared) return `recorded/${dir}/${step}-${who}.stems`;
+  return `recorded/${dir}/${step}-${who}-${phone ? "phone" : "computer"}.mp3`;
 }
 
 /** D1364: a set's files (every line's stem at that step), or null (not a set). Pure. */
-export function stemUrls(url: string): { base: string; urls: string[]; skip: number | null; id: string; step: TempoStep } | null {
-  const m = /^recorded\/([^/]+)\/([a-z]+)-(all|v(\d+))\.stems$/.exec(url);
-  const r = m ? RECORDED_BANDS[m[1]] : undefined;
+export function stemUrls(url: string): { base: string; urls: string[]; skip: number | null; band: RecordedPiece; step: TempoStep } | null {
+  const m = /^recorded\/(.+)\/([a-z]+)-(all|v(\d+))\.stems$/.exec(url);
+  const r = m ? byDir(m[1]) : undefined;
   if (!m || !r?.prepared) return null;
   const urls = r.prepared.pans.map((_, k) => `recorded/${m[1]}/${m[2]}-solo-v${k}.ogg`);
-  return { base: `recorded/${m[1]}/${m[2]}.stems`, urls, skip: m[4] === undefined ? null : +m[4], id: m[1], step: m[2] as TempoStep };
+  return { base: `recorded/${m[1]}/${m[2]}.stems`, urls, skip: m[4] === undefined ? null : +m[4], band: r, step: m[2] as TempoStep };
 }
 
 /** D1360: the player's line sung in advance for a run (one voice played on a `prepared` piece at one of its steps), or null. */
 export function preparedUrl(id: string, sound: string, bpm: number, played: readonly number[] | null): string | null {
-  const r = RECORDED_BANDS[id];
+  const r = bandFor(id, sound);
   if (!r?.prepared || r.sound !== sound || !played || played.length !== 1 || !r.voices.includes(played[0])) return null;
   const step = recordedStep(id, bpm);
-  return step ? `recorded/${id}/${step}-solo-v${played[0]}.ogg` : null;
+  return step ? `recorded/${r.dir ?? id}/${step}-solo-v${played[0]}.ogg` : null;
 }
 
 /**
@@ -163,7 +178,7 @@ export function loadRoom(url: string, ctx: BaseAudioContext): Promise<AudioBuffe
 /** The set's view for a url (its tracks decoded): the player's line left out, the piece's seats and room. */
 function view(url: string, bufs: readonly AudioBuffer[], phone: boolean): Stems {
   const st = stemUrls(url)!;
-  const r = RECORDED_BANDS[st.id];
+  const r = st.band;
   return { kind: "stems", bufs, skip: st.skip, pans: r.prepared!.pans, ir: rooms.get(r.prepared!.room)?.ready ?? null, phone, seconds: r.seconds[st.step] ?? 0 };
 }
 
@@ -184,7 +199,7 @@ export function loadRecorded(url: string, ctx: BaseAudioContext, phone: boolean)
   const key = st ? st.base : url;
   if (cache?.url !== key) {
     const entry: { url: string; buf: Promise<readonly AudioBuffer[] | null>; ready: readonly AudioBuffer[] | null } = { url: key, buf: Promise.resolve(null), ready: null };
-    const room = st ? RECORDED_BANDS[st.id].prepared!.room : null;
+    const room = st ? st.band.prepared!.room : null;
     entry.buf = (st
       ? Promise.all([...st.urls.map((u) => fetchDecode(u, decoder(ctx, phone, 1))), loadRoom(room!, ctx)]).then((bs) => bs.slice(0, -1) as AudioBuffer[])
       : fetchDecode(url, decoder(ctx, phone, 2)).then((b) => [b])
