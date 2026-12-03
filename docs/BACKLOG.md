@@ -3,6 +3,10 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped.
 
+## To do: an AI SOUNDS category in sound selection (owner, 3 December 2026)
+
+The owner: "pop choir and all the other new instruments we're creating with these new technologies are to be distinguished as an independent category of instruments in sound selection." So POP CHOIR (AI singers rendered in advance, D1360-D1365), DDSP STRINGS and DDSP STRINGS + YOU (MIDI-DDSP, D1376), and every later sound made with these new technologies (AI-rendered in advance) get their own group in every sound picker (src/bench/SoundSelect.tsx's groups: today POP CHOIR sits under VOICES; the play page's SOUND grid, the pop-up, ⚙ SOUND), named for the owner to approve (e.g. "AI"), with the paths in the blurbs and BACKLOG updated. Needs a decision number from the session that builds it.
+
 ## DONE: WTC 3.78 live, POP CHOIR on 38 pieces (D1365, 3 Dec 2026; PR #559). The steps below stay as the recipe for the next batch
 
 The owner approved offering every machine-checked POP CHOIR piece ("yes, offer all"). On the dev branch, `tools/playback/popchoir/offered.txt` already lists them and `src/bench/game/pop-choir-pieces.ts` is regenerated (`python3 -I tools/playback/popchoir/build.py --register`); version WTC 3.78. To finish:
