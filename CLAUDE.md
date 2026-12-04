@@ -19,7 +19,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 
 ## The owner's standing rules (never break without asking)
 - Whole works only; **never add notes**. Ornaments come from the print, and written trills are always played. Editors' standard solutions of puzzle canons are allowed.
-- **Loudness is never tied to the score.** The bass stays audible. Any loudness effect on the player's own voice is subtle (D508).
+- **Loudness is never tied to the score.** The bass stays audible. **The player's own loudness gestures are FREE (D1383, owner 4 Dec: freedom of expression comes before the old "subtle" limit of D508; the more the better).** What guards the polyphony is the game's automatic balance, not a cap on the player.
 - **No words or tags drawn in play** for morphs, canons or entries. No strobe.
 - Legato = passing a note from thumb to thumb; never teach hold-and-lift. Don't offer dull lines as the player's part.
 - Live hit-tests at 932×430 and 667×375. Invented names only for the WTC pieces. MORE BACH stays behind the ricercar.
