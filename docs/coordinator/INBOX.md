@@ -18,3 +18,4 @@ Priorities: high, medium, low.
 - 2026-12-04 · Sounds · high · CAPELLA page 4: the "after" is a reasonable amount and helps voices sit forward. The deeper flaw: the vocal instruments themselves are poor and need real improvement as live instruments. Vocaloid tests were not live-instrument material.
 - 2026-12-04 · Process · medium · Strings gameplay report (docs/STRINGS-GAMEPLAY-REPORT.md): owner has not read it yet; bring it back at the next report.
 - 2026-12-04 · Gestures · low · Tempo slider: PRIORITY LOWERED by owner (was high). Instrument work comes first now.
+- 2026-12-04 · Gestures · medium · Priority change: tempo slider (sizing) lowered; instrument work now comes first.
