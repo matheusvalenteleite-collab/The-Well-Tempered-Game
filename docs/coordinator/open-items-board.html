@@ -32,6 +32,7 @@ a{color:var(--accent);word-break:break-word}
 .row span{color:var(--muted);font-size:.9rem}
 .empty{color:var(--muted);font-style:italic}
 .note{color:var(--muted);font-size:.8rem}
+.ver{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:.7rem;color:var(--muted);opacity:.7}
 </style>
 <main>
 <header>
@@ -74,6 +75,7 @@ a{color:var(--accent);word-break:break-word}
 </section>
 </main>
 
+<div class="ver">v8</div>
 <script>
 // Questions live here. Answers live in the shared database, one document per question id.
 var Q=[
