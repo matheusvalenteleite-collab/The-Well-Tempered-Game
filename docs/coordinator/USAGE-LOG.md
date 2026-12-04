@@ -1,0 +1,2 @@
+# Usage log (owner's readings of the 5-hour limit; for the token-usage audits)
+- 2026-12-04 18:05 (owner's clock): 57% of the 5-hour limit used; the window started about an hour earlier, around 17:00. That is about 57% in one hour, so the allowance would run out in under two hours at this pace. Running then: two Opus 5.5 read-only sessions (articulation audit, vocal analysis), the GENERATED VOICES builder, the guitar worker (ended 17:05), this Sonnet 5.5 coordinator. Account not stated by the owner (to confirm).
