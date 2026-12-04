@@ -11,7 +11,7 @@ import { lang, pieceName, tr } from "../i18n/index.ts";
 import { useEffect, useRef, useState } from "react";
 import { fugueById } from "../touch/fugue.ts";
 import { inkOf } from "../touch/MusicBox.tsx";
-import { busoniOn, performSubject, playReading, readingsOf, slurredJoin, type Reading } from "../touch/readings.ts";
+import { performSubject, playReading, readingsOf, slurredJoin, type Reading } from "../touch/readings.ts";
 import { fugueName } from "../touch/fugue-names.ts";
 import { paleOf } from "../touch/subject-hue.ts";
 import { STRONG_SIDE } from "../touch/touch-expr.ts";
@@ -178,7 +178,7 @@ export function HearSubject({ id, play, stop, close: onClose, single = false, em
             </cite>
           </blockquote>
         )}
-        {!reading && fi === 0 && <p className="tb-hear-lock">{!busoniOn() && readings.some((r) => r.whole) ? tr("BUSONI'S MARKINGS ARE OFF (SETTINGS): YOUR OWN ARTICULATION") : tr("NO MARKS FOR THIS FUGUE: YOUR OWN ARTICULATION")}</p>}
+        {!reading && fi === 0 && <p className="tb-hear-lock">{tr("NO MARKS FOR THIS FUGUE: YOUR OWN ARTICULATION")}</p>}
       </div>
   );
   if (embedded) return card;

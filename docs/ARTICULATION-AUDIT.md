@@ -13,7 +13,7 @@ Code paths are given so a builder can act; the owner can read the summary alone.
 ## One-page summary
 
 **What the game does today.** Three things can shorten a note, applied one after another:
-1. **The piece's own reading** (Busoni's edition, or Bach's print, or "period rules"), for pieces that have one. It is behind the Settings switch BUSONI'S MARKINGS.
+1. **The piece's own reading** (Busoni's edition, or Bach's print, or "period rules"), for pieces that have one. It is always on (the Settings switch was removed, D1255).
 2. **Articulation by the music** (the organ fugues' "E / S / M" that the owner picked, and the Mass's "words" rule). It decides from the notes themselves: a repeated note is let go more, a leap less, a step hardly at all. The subject is articulated the same way at every entry, and strong beats are held a little longer. Today it is switched on for only 5 organ fugues (on PIPE ORGAN and BACH BRASS) and the Mass (on CAPELLA's sounds).
 3. **The instrument's table** (practice.ts): average habits measured from modern pianists. One table each for harpsichord, piano and organ, and every other instrument borrows one of them.
 
@@ -139,7 +139,7 @@ It is "the middle layer" by history, not design: it was added later as a prototy
 ### Contradictions
 - **Busoni on period instruments, but period rules not on modern ones.** Busoni's markings, from a piano edition of 1894 onward, are played on harpsichord and organ (by design, so the owner hears them everywhere). "Period rules" are withheld from "modern" sounds (NOT_PERIOD in readings.ts).
 - **BACH BRASS** is listed as "modern" (no period rules), yet it gets the organ fugues' articulation by the music.
-- **The Settings switch BUSONI'S MARKINGS** turns off Busoni, Bach's print *and* period rules together. It hides real musical content behind a switch, against the owner's rule ("I don't wanna have to go to settings"). It also means Bach's own print marks can be switched off by a toggle named after Busoni.
+- **(Fixed, D1255: the switch is removed, the markings are always on.) The Settings switch BUSONI'S MARKINGS** turned off Busoni, Bach's print *and* period rules together. It hides real musical content behind a switch, against the owner's rule ("I don't wanna have to go to settings"). It also means Bach's own print marks can be switched off by a toggle named after Busoni.
 
 ### Dead or stale
 - **Stale comment.** The header of `src/touch/wind-art.ts` (and the comment near `windArt` in mechanics.ts) says the wind articulation is "default off". The code's default is `"piece"` (on).

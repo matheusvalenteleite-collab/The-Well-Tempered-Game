@@ -31,13 +31,13 @@ test("D1188: the period reading withheld on PIANO and STRING CONSORT (and the mo
   for (const s of ids) assert.equal(playReading(ID, s)?.id ?? null, periodSound(s) ? "period" : null, s);
   // No sound named: as D1187.
   assert.equal(playReading(ID)?.id, "period");
-  // BUSONI and THE PRINT on every sound, the switch as before.
+  // BUSONI and THE PRINT on every sound, no switch (D1255).
   for (const s of ids) {
     assert.equal(playReading("wtc1f01", s)?.id, "busoni", `I/1 on ${s}`);
     for (const id of ["wtc1f01", "wtc2f22", "bwv1080-01"]) assert.equal(wholeReadingOf(id, s)?.id ?? null, wholeReadingOf(id)?.id ?? null, `${id} on ${s}`);
   }
   store.set("tb-busoni-v1", "off");
-  assert.equal(playReading(ID, "harpsichordSampled"), null, "the switch off: none");
+  assert.equal(playReading(ID, "harpsichordSampled")?.id, "period", "an old stored off is ignored (D1255)");
   store.clear();
 });
 
