@@ -1,5 +1,10 @@
 # Backlog archive: done, shipped and October-era sections, moved verbatim from BACKLOG.md (4 Dec 2026)
 
+
+## Done: the BUSONI'S MARKINGS switch removed, Busoni always on (owner, 4 December 2026)
+
+Already done by D1255 (the Settings button, busoniOn/setBusoniOn and the stored setting gone; an old saved "tb-busoni-v1" is never read). The night session found the item still open in BACKLOG on 4 Dec night and moved it here (D1400).
+
 ## Orgelbüchlein (BWV 599-644): Advent, Christmas, New Year and Candlemas built and registered (D1126, D1136, D1154, live in WTC 3.60); next season Passiontide (1 December 2026)
 
 Research merged (docs/research/ORGELBUECHLEIN.md, handoff/orgelbuechlein-pieces.json); rulings D1114-D1116, D1118: MORE BACH by season in Bach's order, the player on the inner lines and pedal (hymn only in 614, 622, 639, 641), each prelude linked to its hymn in CHORALES; organ, one colour per line.
