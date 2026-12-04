@@ -47,3 +47,7 @@ and spending model usage wisely. His preferences: `docs/coordinator/02-owner-bri
 - Saving: documentation-only changes (docs/, .claude/) are committed and pushed to the dev branch without the test tier
   (fetch and merge first, never force). Anything touching `src/`, `public/` or `test/` follows every check in CLAUDE.md.
 - Decision numbers: take the next free after the highest in `docs/decisions/` (fetch first) and cite it in the file.
+
+## Owner's added rules (4 Dec)
+- **Links:** whenever something waits for him behind a link (a listening page, an artifact), put the exact link in the report line itself.
+- **"For backlog"** means: capture it in INBOX only. It is information, not an order; start nothing and spend no tokens on it (he worries about usage).
