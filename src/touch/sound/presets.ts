@@ -950,15 +950,17 @@ export const PROTOTYPES: Preset[] = [
     name: "GUITAR QUARTET",
     gain: 1.51,
     phoneGain: 0.59,
-    slots: ["gqUpper", "gqUpper", "gqUpper", "gqLow", "gqLow"],
+    slots: ["gqUpper", "gqPlayer2", "gqPlayer4", "gqLow2", "gqLow"],
     room: 0.35,
     fx: "salon",
+    // D1390 round 2: a different recording for each player (upper: Vaquero's bright position and the other classical guitar; lower: the nylon
+    // guitar, Vaquero's lowest string, the same darker for the fifth voice). Five voices: two upper, three low (the owner preferred it, 4 Dec).
     by: {
       1: [["gqUpper", 0]],
       2: [["gqUpper", -0.2], ["gqLow", 0.2]],
-      3: [["gqUpper", -0.2], ["gqUpper", 0], ["gqLow", 0.2]],
-      4: [["gqUpper", -0.3], ["gqUpper", -0.1], ["gqLow", 0.1], ["gqLow", 0.3]],
-      5: [["gqUpper", -0.34], ["gqUpper", -0.17], ["gqUpper", 0], ["gqLow", 0.17], ["gqLow", 0.34]],
+      3: [["gqUpper", -0.2], ["gqPlayer2", 0], ["gqLow", 0.2]],
+      4: [["gqUpper", -0.3], ["gqPlayer2", -0.1], ["gqPlayer4", 0.1], ["gqLow", 0.3]],
+      5: [["gqUpper", -0.34], ["gqPlayer2", -0.17], ["gqPlayer4", 0], ["gqLow2", 0.17], ["gqLow", 0.34]],
     },
     chain: BAND_CHAINS.bossaNova,
     slim: { rate: 32000, pluckedS: 6, stride: 1, oneLayer: true },
