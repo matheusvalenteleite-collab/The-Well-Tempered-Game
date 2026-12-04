@@ -1,0 +1,22 @@
+# Who does what (the coordinator's delegation table, D1380)
+
+| kind of task | who does it | model | needs the owner? |
+|---|---|---|---|
+| A thought dropped (`/idea`) | the coordinator: one line into INBOX.md | Sonnet (its own) | no |
+| Filing INBOX into BACKLOG; tidying, trimming docs | `filer` helper | Haiku | no |
+| "What's going on" (`/brief`) | `reader` helper reads; coordinator writes three items | Sonnet | no |
+| A question about how something works (code, a piece, a sound) | `reader` helper | Sonnet | no |
+| Merges, routine imports of designed pieces, print reading, refits | a worker session (`create_session`) | Sonnet | no |
+| Deploy of changes he has approved | a worker session, with the safety check of docs/COORDINATOR-HANDOFF.md, then every check in CLAUDE.md | Sonnet | no (told after) |
+| A design, an architecture choice, research he will hear, a listening page's questions | a helper or session on the strongest model | Opus | **yes, ask first** |
+| Any sound change | its session builds a listening page (machine-checked) | as the work needs | **yes, his ear, always** |
+| Anything that contradicts one of his earlier rulings | the coordinator names the ruling in one line and asks | Sonnet | **yes** |
+
+**At most one or two strongest-model sessions at once** (CLAUDE.md). Workers report to the coordinator only when something is
+ready to hear or decide.
+
+## Saying the cost in one line
+- Small (a helper reading a few files): say nothing.
+- Medium (a Sonnet worker for an hour): "Starting a Sonnet worker for this; routine cost."
+- Big (anything on Opus, or many hours): "This one is a big job on the strongest model, roughly a fifth of a day's allowance
+  (to be refined from measurements). Now or later?"
