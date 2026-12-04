@@ -49,7 +49,7 @@ const INJECT = process.env.READING ? (() => {
     // D1270: MIX=computer renders the computer's mix (headphones: no touch, so not the phone's), else the phone's.
     const ctx = await b.newContext(process.env.MIX === 'computer' ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
     const p = await ctx.newPage();
-    if (STEP || process.env.NOTES || process.env.REC || process.env.LIFT_DB || process.env.SCORE) await p.addInitScript(([s, nt, rc, lf, sc]) => { window.__renderStep = s; window.__renderNotes = nt; window.__renderRec = rc; window.__renderLift = lf; window.__renderScore = sc; }, [STEP, !!process.env.NOTES, process.env.REC || '', process.env.LIFT_DB || '', !!process.env.SCORE]);
+    if (STEP || process.env.NOTES || process.env.REC || process.env.LIFT_DB || process.env.SCORE || process.env.PROTO || process.env.EASY) await p.addInitScript(([s, nt, rc, lf, sc, pt, ez]) => { window.__renderStep = s; window.__renderNotes = nt; window.__renderRec = rc; window.__renderLift = lf; window.__renderScore = sc; window.__renderProto = pt; window.__renderEasy = ez; }, [STEP, !!process.env.NOTES, process.env.REC || '', process.env.LIFT_DB || '', !!process.env.SCORE, process.env.PROTO || '', process.env.EASY || '']);
     p.on('pageerror', (e) => console.error('pageerror', id, e.message));
     await p.goto(`http://localhost:${PORT}/bench.html`);
     await p.addScriptTag({ content: SRC });
@@ -114,8 +114,8 @@ const INJECT = process.env.READING ? (() => {
       const ch = new chipM.Chip(); window.AudioContext = Real; ch.lag = 0;
       await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[voice].map((n) => n[2]), chipM.openingOf(f));
       const SM = await import('/src/touch/sampled.ts'); const sets = process_sets.length ? Object.fromEntries(process_sets.map((k) => [k, SM.loadedMidis(k).length])) : undefined;
-      const proto = protoById('ladder');
-      const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true, ...(tempoMap ? { tempoMap } : {}), ...(MUTE ? { mute: MUTE === 'instruments' ? f.voices.map((_, i) => i).filter((i) => i < n0 && !f.families?.[i]?.startsWith('voice')) : MUTE.split(',').map(Number) } : {}) }, ch);
+      const proto = protoById(window.__renderProto || 'ladder');
+      const g = new ProtoGame(f, [voice], from, proto, { bpm, legato: false, easy: window.__renderEasy || easyOf(proto.id), fail: false, until, reading, ornHint: false, scale: false, demo: true, ...(tempoMap ? { tempoMap } : {}), ...(MUTE ? { mute: MUTE === 'instruments' ? f.voices.map((_, i) => i).filter((i) => i < n0 && !f.families?.[i]?.startsWith('voice')) : MUTE.split(',').map(Number) } : {}) }, ch);
       g.wall = () => 0;
       // D1318: REC=1 plays the band as its recording (recorded-band.ts: the whole band, "all"), for the sync check.
       // D1382: REC=all plays every line's file in the mix of the render (phone or computer; REC=1 as before: the computer's); REC=skip plays the band without the player's line (the game's v<k> set, the phone's mix on a phone) and the player's line
@@ -153,6 +153,8 @@ const INJECT = process.env.READING ? (() => {
       const u8 = new Uint8Array(st.buffer); let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const check = window.__wtc.check(f, g, log, from, until, [...Array(n0).keys()], first + (z - first));
+      // D1382: EASY=<level> the demonstration judged at that level (timing: every touch on time is right, so the written note sounds).
+      // D1382: PROTO=<id> plays the demonstration in that mode (keys: a tap a note, no slides; default ladder).
       // D1382: SCORE=1 returns every line's written notes in the passage (`score[v]`; `fromS`: the clip's sample 0 on the recording's clock less PRE_S) (start and end in the clip's seconds, pitch): the machine check's truth.
       const score = window.__renderScore ? f.voices.map((vn) => vn.filter((n) => n[0] >= from && n[0] < until).map((n) => [g.timeAt(n[0]) - first + pre, g.timeAt(n[0] + n[1]) - first + pre, n[2]])) : null;
       return { ...(score ? { score, player: voice, fromS: g.timeAt(from) - g.timeAt(0) - pre } : {}), ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), ...(window.__recInfo ? { rec: window.__recInfo } : {}), preroll: pre, sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
