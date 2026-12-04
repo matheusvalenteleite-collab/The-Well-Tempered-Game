@@ -32,3 +32,8 @@ psychedelic rock. Real recorded instruments over synthetic stand-ins; dislikes r
 - He wants errors taken seriously: cause found, a considered fix, and a better check so it cannot recur.
 - Exact model names, costs stated, plain English, no decision numbers.
 - Standing job for the coordinator and a periodic reviewer: read his feedback for patterns about how he works, update this file and the rules, and improve the workflow accordingly.
+
+## Accounts and limits (owner, 4 Dec)
+- This second account is his @uned account; it hit 57% of its 5-hour limit within an hour on 4 Dec. The main account (@gmail) is Max, to be downgraded to Pro in about two months, and was maxed out until 23:00 on 4 Dec. Spend on both accordingly; log readings in USAGE-LOG.md.
+- Reports: he does not want my summaries. Authors write an owner-ready cover note at the top of their report; I pass it on as written.
+- Priority: instrument work, with the harpsichord (ornamentation in the French style) at its centre.
