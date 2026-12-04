@@ -51,3 +51,4 @@ and spending model usage wisely. His preferences: `docs/coordinator/02-owner-bri
 ## Owner's added rules (4 Dec)
 - **Links:** whenever something waits for him behind a link (a listening page, an artifact), put the exact link in the report line itself.
 - **"For backlog"** means: capture it in INBOX only. It is information, not an order; start nothing and spend no tokens on it (he worries about usage).
+- **Helper files:** after a helper says it wrote a file, check it exists (`ls`) before telling the owner. Once a helper reported a file that was not in the repository (4 Dec); I rewrote it. Cause unknown; if it recurs, ask a strong session to look.
