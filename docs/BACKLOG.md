@@ -3,6 +3,11 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+
+## To do (Sounds, next release): DDSP STRINGS and DDSP STRINGS + YOU out of the picker; SID 64 to the developer view; ORNAMENTS AT WILL ships (D1373, owner 4 Dec night)
+
+One small Sonnet 5.5 job after the night revamp finishes (builder cap). The release itself waits until the owner has heard the night revamp's listening page.
+
 ## Waiting for the owner's ear (Sounds, high): ornaments at will, D1396 (4 December 2026)
 
 Built on the dev branch, not deployed: the ornament is read at the thumb's first turn-back, short notes get a squeezed ornament, the re-arm after a rest, a re-land counts as a fresh attack. Listening page (before/after, 6 pairs): https://claude.ai/artifact/1sQ3YVHLCLYGqWxX5X5b3N. Deploy only after the owner's yes. Limit: it starts at the first turn-back, not the landing (a landing-time read, Option 3, is bigger). Details: docs/design/PLAYER-ORNAMENTS-AT-WILL.md.
