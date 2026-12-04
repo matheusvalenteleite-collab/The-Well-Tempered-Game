@@ -7,7 +7,11 @@
       "mcp__Gmail",
       "mcp__Google_Calendar",
       "mcp__Google_Drive",
-      "mcp__Claude_Docs"
+      "mcp__Claude_Docs",
+      "mcp__99f13a6f-c18c-4aa3-96fa-fa7040073eca",
+      "mcp__6b61f764-9536-4479-861d-932463729555",
+      "mcp__c81d83cb-2a78-4398-aa27-595dee32e366",
+      "mcp__1a59c906-04da-521d-bda7-7f71b9f9e01c"
     ]
   },
   "skillOverrides": {
