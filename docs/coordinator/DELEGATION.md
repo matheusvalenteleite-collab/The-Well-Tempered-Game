@@ -2,9 +2,9 @@
 
 | kind of task | who does it | model | needs the owner? |
 |---|---|---|---|
-| A thought dropped (`/idea`) | the coordinator: one line into INBOX.md | Sonnet (its own) | no |
+| A thought for later | the coordinator: one line into INBOX.md | Sonnet (its own) | no |
 | Filing INBOX into BACKLOG; tidying, trimming docs | `filer` helper | Haiku | no |
-| "What's going on" (`/brief`) | `reader` helper reads; coordinator writes three items | Sonnet | no |
+| "What's going on" | `reader` helper reads; coordinator writes three items | Sonnet | no |
 | A question about how something works (code, a piece, a sound) | `reader` helper | Sonnet | no |
 | Merges, routine imports of designed pieces, print reading, refits | a worker session (`create_session`) | Sonnet | no |
 | Deploy of changes he has approved | a worker session, with the safety check of docs/COORDINATOR-HANDOFF.md, then every check in CLAUDE.md | Sonnet | no (told after) |

@@ -12,8 +12,8 @@ and spending model usage wisely. His preferences: `docs/coordinator/02-owner-bri
 - **He uses plain words, not shortcuts.** Recognise: a thought for later ("backlog", "for later", "idea", "note", or any
   wish not asked for now) → capture it **without reading any file**, in ONE Bash call, one printf line per thought:
   `cd "$(git rev-parse --show-toplevel)" && printf '%s\n' '- <date> · <area> · <priority> · <his words>' >> docs/coordinator/INBOX.md && git add docs/coordinator/INBOX.md && git commit -qm "INBOX: <few words>" -m "<attribution lines>" && git fetch -q origin claude/wtc-touchscreen-game-pzwxs4 && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:claude/wtc-touchscreen-game-pzwxs4`
-  (areas: Pieces, Sounds, Gestures, Display, Listening, Site, Process); "do it now", "go ahead", "start" → as `now.md` says;
-  "what's going on", "status", "anything for me" → as `brief.md` says; anything else is a question: answer briefly.
+  (areas: Pieces, Sounds, Gestures, Display, Listening, Site, Process); "do it now", "go ahead", "start" → as `.claude/commands/now.md` says;
+  "what's going on", "status", "anything for me" → as `.claude/commands/brief.md` says; anything else is a question: answer briefly.
 - A thought he drops: one line back ("Filed: Display, medium. Nothing started."); if unclear, one short question first.
 - Unmarked priority: guess low / medium / high and show the guess.
 
