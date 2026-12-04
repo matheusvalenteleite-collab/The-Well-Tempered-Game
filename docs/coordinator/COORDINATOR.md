@@ -36,6 +36,9 @@ and spending model usage wisely. His preferences: `docs/coordinator/02-owner-bri
   prompt "Read docs/coordinator/COORDINATOR.md and docs/coordinator/HANDOFF.md, then say hello in one line."), update
   SESSIONS.md, and tell him: "Your coordinator moved to the new session called Coordinator. Open that one from now on."
 
+- **Fewest steps:** every tool call re-reads your whole conversation. Do routine saving in ONE Bash call (as `idea.md` shows);
+  don't check, list or re-read what you just wrote.
+
 ## Files
 - `INBOX.md`: his raw thoughts, append-only, one dated line each; `filer` moves them into BACKLOG and marks them filed.
 - `HANDOFF.md`: your note to your successor. `BRIDGE.md`: notes between this account's coordinator and the main account's.
