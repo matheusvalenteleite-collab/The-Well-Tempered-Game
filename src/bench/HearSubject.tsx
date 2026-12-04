@@ -11,7 +11,7 @@ import { lang, pieceName, tr } from "../i18n/index.ts";
 import { useEffect, useRef, useState } from "react";
 import { fugueById } from "../touch/fugue.ts";
 import { inkOf } from "../touch/MusicBox.tsx";
-import { performSubject, playReading, readingsOf, slurredJoin, type Reading } from "../touch/readings.ts";
+import { performSubject, playReading, slurredJoin, type Reading } from "../touch/readings.ts";
 import { fugueName } from "../touch/fugue-names.ts";
 import { paleOf } from "../touch/subject-hue.ts";
 import { STRONG_SIDE } from "../touch/touch-expr.ts";
@@ -42,7 +42,6 @@ export function HearSubject({ id, play, stop, close: onClose, single = false, em
   const listed = forms.length > 1 || (forms.length === 1 && (forms[0].inverted || forms[0].scale !== 1));
   const form = listed ? forms[Math.min(fi, forms.length - 1)] : null;
   const e = form && fi > 0 ? form.entry : firstEntry(id);
-  const readings = readingsOf(id);
   // D393: only BUSONI offered: the reading play.html plays, shown, no chooser. D1050: the chooser and the books' readings deleted.
   const [reading] = useState<Reading | null>(() => playReading(id));
   const shown = fi > 0 ? null : reading;
