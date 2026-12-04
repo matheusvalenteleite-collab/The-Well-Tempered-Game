@@ -7,10 +7,6 @@ DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move
 
 Built on the dev branch, not deployed: the ornament is read at the thumb's first turn-back, short notes get a squeezed ornament, the re-arm after a rest, a re-land counts as a fresh attack. Listening page (before/after, 6 pairs): https://claude.ai/artifact/1sQ3YVHLCLYGqWxX5X5b3N. Deploy only after the owner's yes. Limit: it starts at the first turn-back, not the landing (a landing-time read, Option 3, is bigger). Details: docs/design/PLAYER-ORNAMENTS-AT-WILL.md.
 
-## To do (Sounds, medium): the BUSONI'S MARKINGS switch removed; Busoni always on (owner, 4 December 2026, 19:00)
-
-The owner, 4 December, 19:00: "REMOVE the BUSONI'S MARKINGS switch (src/bench/BenchApp.tsx:2218; readings.ts busoniOn/setBusoniOn); always on." A plain code change for Sonnet 5.5, to start after the usage reset (the owner was at 94%). CONFLICT? D393: D393 let the player turn Busoni's reading off in settings. His Q2 (what Busoni-off does now, explained in chat) and his unanswered question a3 (Busoni as a visible choice) belong to this item.
-
 ## To do (Sounds, high): DUB, split from BERLIN SCHOOL, both kept (owner, 4 December 2026)
 
 The owner, 4 December: "BERLIN SCHOOL: split from DUB and keep both. BERLIN SCHOOL may still be improved and become worth keeping. DUB is a great new idea to start working on." Until now the two were one unbuilt idea in the batch item "Instrument gestures, by batches" (echo throws and drop-outs by gesture, reusing TOMITA's throw).
