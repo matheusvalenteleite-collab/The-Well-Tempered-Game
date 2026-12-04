@@ -84,7 +84,7 @@ import { NEUTRAL_D, type NoteDynAnswer, type NoteDynAsk, PAD_SPLIT, PRELUDE_TAP_
 import { type Armed, type Contact, type KeyPress, type Performed, type RepeatRun, type Rows, SWEEP_GRACE_S, TEMPO_WORD_S, wasAt } from "./game/types.ts";
 import type { Held, LaneGrade, Mark, Trace } from "./game/held.ts";
 import { mergeDoublings } from "./game/doublings.ts";
-import { CROWD_START, DEMO_LEAD_S, FUOCO_NOTES, HOLD_MAX, RESUME_COUNTS, SILENT_SOUND } from "./game/constants.ts";
+import { CROWD_START, DEMO_LEAD_S, FUOCO_NOTES, HOLD_MAX, REARM_MS, REARM_TRILL_MS, RESUME_COUNTS, SILENT_SOUND } from "./game/constants.ts";
 import { step, sweepMisses } from "./game/step.ts";
 import { demoRun, demoPlan } from "./game/demo.ts";
 import { runEnd, verdict, judgeEntries, judgeEnd, results } from "./game/verdict.ts";
@@ -1459,13 +1459,32 @@ export class ProtoGame {
     if (!this.freeReadable(h)) return false;
     const i = h.note;
     const n = this.tracks[h.k].notes[i];
-    if (!h.free || h.free.note !== i) h.free = { r: new ShakeReader({ x: h.ax, y: h.ay, t: h.strikeMs ?? this.evMs() }, this.shakeTh()), note: i, legs: 0 };
+    if (!h.free || h.free.note !== i) h.free = { r: this.freeReader(h.ax, h.ay, h.strikeMs ?? this.evMs()), note: i, legs: 0 };
     if (t >= n.on + n.dur) return !!h.free.r.kind;
     this.freeGesture(h, h.free.r.feed(c.x, c.y, this.evMs()), t);
     return !!h.free.r.kind;
   }
+  /** D1396: a free ornament's reader (it reads the form as the thumb turns back: the ornament sounds a leg earlier). */
+  freeReader(x: number, y: number, t: number): ShakeReader {
+    const r = new ShakeReader({ x, y, t }, this.shakeTh());
+    r.earlyRead = true;
+    return r;
+  }
+  /**
+   * D1396: after an ornament, the thumb at rest for REARM_MS (a trill: once it has settled) is read afresh from where it is,
+   * so the same held note takes another (ornament, rest, ornament). A slide is free again (no reading under way).
+   */
+  freeRearm(h: Held, ms: number) {
+    const fr = h.free;
+    if (!fr || !fr.r.kind) return;
+    const r = fr.r;
+    const rest = ms - Math.max(r.last.t, r.lastLeg);
+    if (r.fast || rest < (r.kind === "trill" ? REARM_TRILL_MS : REARM_MS)) return;
+    if (r.kind === "trill" && h.trill && !h.trill.settled) return;
+    h.free = { r: this.freeReader(r.last.x, r.last.y, ms), note: fr.note, legs: 0 };
+  }
   /** D314/D353: a held note a free ornament may be read on (see freeShake). */
-  private freeReadable(h: Held): boolean {
+  freeReadable(h: Held): boolean {
     return freeReadable(this, h);
   }
   /** D353: what the free reader read: a two-leg form named (or the turn after the note), a trill; a further leg keeps a trill going. */
@@ -1547,6 +1566,7 @@ export class ProtoGame {
       } else if (h.free && h.free.note === h.note && this.freeReadable(h)) {
         const n = this.tracks[h.k].notes[h.note];
         if (this.now < n.on + n.dur) this.freeGesture(h, h.free.r.tick(ms), this.now);
+        this.freeRearm(h, ms);
       }
       if (h.wait?.prep?.read) h.wait.prep.read.tick(ms);
       if (h.slidePend) this.trySlide(id, h, ms);
@@ -1925,7 +1945,7 @@ export class ProtoGame {
    * D342, THE MANUAL's lens (never judged from here): every lift of a thumb that played a note: which note,
    * which thumb, when (ticks). The lessons' hold fill, touch meter and gap before a repeat read it.
    */
-  readonly lifts: { k: number; i: number; side: Side; tick: number }[] = [];
+  readonly lifts: { k: number; i: number; side: Side; tick: number; tone?: Held["tone"]; cell?: number }[] = [];
   /** D342: THE MANUAL's lens watching this run (manual/lens.ts LensTally), its figures added to the results. */
   lens: { stats(r: Pick<RunResults, "right" | "of" | "stray" | "art" | "thumbs">): LensStats } | null = null;
   /** D342: the notes held now (a thumb down on a note it played), for THE MANUAL's hold fill. */

@@ -8,6 +8,7 @@ another session messages it (the remote tools' send_message); the owner never ne
 | session (title) | id | works on | decision numbers |
 |---|---|---|---|
 | Coordinator (SECOND account; light design on Sonnet, trial from 4 Dec) | session_01BWv9XCKnvNuHd7zZ18dTcY | the owner's coordinator on the second account: docs/coordinator/COORDINATOR.md, handoff docs/coordinator/HANDOFF.md; the main account cannot message it (bridge: docs/coordinator/BRIDGE.md) | D1380 onward, next free |
+| Ornaments at will (the player's own ornaments) | session_01BWv9X9gcUSbg7zYCeG5Lyz | built 4 Dec (D1396, docs/design/PLAYER-ORNAMENTS-AT-WILL.md): early read, re-arm, squeeze, re-land; on the dev branch, not deployed; waits for the owner's ear (page https://claude.ai/artifact/1sQ3YVHLCLYGqWxX5X5b3N); Sonnet | D1396 |
 | GUITAR QUARTET build | session_01BWv9XC4UvhSPJSwX2fbgmc | PARKED by the owner 4 Dec (not a priority; not in the game or picker); step 1 done (preset in PROTOTYPES), listening page https://claude.ai/artifact/MtajW2shoSnCMbpEKLAJLh; plan docs/design/GUITAR-QUARTET-PLAN.md | D1390 |
 | Coordinator 2 (talk to Claude here) | session_01G74UPBET4xbNjRoGZ89ijU | the coordinator from 2 Dec evening; handoff docs/COORDINATOR-HANDOFF.md | D1370-D1379 |
 | AI instruments trial: MIDI-DDSP listening page | session_01G74UPBevjfC3BKwQF76y93 | started 2 Dec by Coordinator 2 (owner: "the cheap first step"): MIDI-DDSP strings and winds rendered from the score vs the game's sounds, one listening page, docs/research/AI-INSTRUMENTS.md; no game change; Sonnet | D1375-D1379 |
