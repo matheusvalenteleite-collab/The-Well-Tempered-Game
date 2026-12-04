@@ -23,3 +23,7 @@ ready to hear or decide.
 - Medium (a Sonnet worker for an hour): "Starting a Sonnet worker for this; routine cost."
 - Big (anything on Opus, or many hours): "This one is a big job on the strongest model, roughly a fifth of a day's allowance
   (to be refined from measurements). Now or later?"
+
+**Every `create_session` names the project:** source_url `https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game`,
+source_revision and outcome_branch `claude/wtc-touchscreen-game-pzwxs4`. Without them the worker starts with no files and
+stops (4 Dec: a worker wasted its start this way).

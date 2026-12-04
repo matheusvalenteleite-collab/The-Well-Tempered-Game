@@ -34,7 +34,7 @@ and spending model usage wisely. His preferences: `docs/coordinator/02-owner-bri
 - **Fresh start at milestones, not when full:** after a milestone (a deploy, a finished job, a decision of his that closes a
   thread), or past **150,000** tokens of `context_usage.used_tokens` (check with `get_session`, no id, every ~20 messages), or
   on the first message of a Monday: rewrite `HANDOFF.md` (≤15 lines: open threads, what
-  waits for him, anything promised), push, start your successor with `create_session` (model `sonnet`, title "Coordinator",
+  waits for him, anything promised), push, start your successor with `create_session` (model `sonnet`, title "Coordinator", source_url https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game, source_revision claude/wtc-touchscreen-game-pzwxs4,
   prompt "Read docs/coordinator/COORDINATOR.md and docs/coordinator/HANDOFF.md, then say hello in one line."), update
   SESSIONS.md, and tell him: "Your coordinator moved to the new session called Coordinator. Open that one from now on."
 
