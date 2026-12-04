@@ -1,93 +1,93 @@
-# STRING CONSORT: is bowing rewarding? An audit (4 Dec 2026)
+# STRING CONSORT: making the bow an instrument (audit, second version, 4 Dec 2026)
 
 **Cover note**
-1. **Your decision:** may the bow make the note swell a little (up to 3 dB, the same as the organ's and voices' swell today)? I recommend yes.
-2. Bowing isn't rewarding because the game asks the thumb to do three things at once and then hides the results on purpose.
-3. One sideways movement controls three things: where the thumb sits (bow near the bridge or the fingerboard), how fast it moves (the sound's colour), and which way it moves (bow changes). All three were built to leave the loudness unchanged.
-4. In 2026 the strings lost the ±3 dB swell they used to have (D1016). Today the organ keeps ±3 dB, voices ±3, winds 4, and the strings get ±0.75. Yet a string player's main way to express is getting louder and softer with the bow.
-5. Ordinary bowing sounds exactly like a still thumb. A gentle bow sounds thinner. Only fast scrubbing (about 2½ bar widths a second) sounds fuller. So for a normal effort the player hears nothing, or a loss.
-6. A slur needs both thumbs moving the same way within 45 ms. That's the "thumb acrobatics" you described.
-7. The sounds you loved (harp glissando, the synths' echo throws, the organ's stops) each give one clear event the ear can catch. The bow gives a constant shading that the other three string lines cover up.
-8. Ideas 1 and 2 below are small builds plus one listening page. Idea 1 needs your yes because it touches D508.
+1. **Your decision:** may the first listening page be ideas 1 and 2 together (the bow's speed makes the note louder and fuller, and how hard the thumb lands makes the attack)? I recommend yes.
+2. You were right. The first version tried to protect the music by limiting the player. A real instrument does the opposite: it gives the player as much as they can handle, and the band makes room.
+3. The question now: what would make two thumbs on glass feel like a bow, a bow arm and a left hand?
+4. The answer: give each part of the thumb's motion one musical job a string player has. Bow speed makes the sound (loudness and fullness). How hard the thumb lands is the bow's weight. Where it sways is the contact point. A tremble is the vibrato. Keeping the thumb moving makes a slur.
+5. Most of this is already half-built in the code. It was turned down to near silence on purpose (±0.75 dB). The main job is to turn it up and to map it the right way.
+6. Your polyphony stays safe because the band adapts (extra point 1), not because the player is held back.
+7. Every idea gets an A/B listening page, checked by machine before you hear it.
+8. Idea 7 (a bow that runs out) is the boldest and needs your yes before anyone builds it.
 
 ---
 
-## 1. What the thumbs do on STRING CONSORT today, and what the player hears
+## The principle
 
-Read from the code (`src/touch/bow.ts`, `src/touch/touch-expr.ts`, `src/bench/game/touch-input.ts`, `play.ts`), not from the reports.
+A violinist makes the sound with the right arm and colours it with the left hand. A thumb on a phone gives us more than we use:
 
-| Gesture | What the code does | What the player hears (phone, with the band playing) |
+| What the screen reads | Reliable? | Job it should have |
 |---|---|---|
-| Landing across the bar | Weak side gives a darker, more closed sound; strong side gives a brighter one (D365 "singers": a low-pass or a shelf) | A faint tone change at the start of the note |
-| Sway, **position** on a held note | Bow's contact point (D1016): toward the bridge a +4 dB high shelf, with the level taken back by −1.5 dB so the loudness stays the same | A faint brightening |
-| Sway, **speed** | Colour (D1056): a crossfade of the pp/mf/ff recordings, each levelled to within ±0.75 dB. `colourOf`: still = 0, **0.5 bar widths a second = 0 as well**, 0.15 = −1 (the thinnest), and only 2.5 reaches full | An ordinary bow sounds the same as no bow. A gentle bow sounds thinner. Only scrubbing sounds fuller |
-| Sway, **direction** reversed | A bow change on the same note (D1058). The longer the bow stops at the turn, the more you hear it | A small dip, if the turn was slow |
-| Flick at the landing (≥1.5 bar widths a second within 40 ms) | A "bite" (the ff recording's attack for 90 ms). Flick and lift within 180 ms: spiccato (D1057) | A crisper start. **This is the one clear, event-like result** |
-| Two-thumb join | The bow carries on (a slur) **only if** the outgoing thumb is still moving and the incoming thumb moves the same way within 45 ms. Otherwise you get a bow change (D427's audible join) | Most joins come out as bow changes. Getting a slur takes coordination few players will find |
-| Vertical slide | A portamento that follows the thumb (D424) | Clear. Players like it |
-| Stops ARCO, SPICC., PIZZ., SORD., TREM. | Change the whole sound from the next note (D472, D512) | Clear, but it's a switch, not something you play |
-| Vibrato | Recorded into the samples. The player can't touch it | Nothing to do |
+| **Sway speed** (sideways) | Yes (bow.ts already measures it) | **Bow speed: loudness and fullness.** The main control |
+| **Sway position** across the bar | Yes | **Contact point:** from near the bridge (glassy, bright) to over the fingerboard (soft, airy) |
+| **Sway direction** | Yes | Down-bow or up-bow; a reversal is a bow change |
+| **How hard the thumb lands** | Yes, by the motion sensor: soft and hard taps told apart 98-100% of the time on your iPhone (D335); DYNAMICS already uses it | **Bow weight at the start:** a soft start, or martelé and sforzando |
+| Contact size and pressure | **No.** iPhone Safari reports nothing useful (D335) | none |
+| **Small vertical tremble** while holding | Yes (the vertical slide already follows the thumb, D424) | **Vibrato**, the left hand |
+| **Big vertical drag** | Yes | Portamento, as now (D424) |
+| **Two thumbs** | Yes | Passing the note = legato (as always); the outgoing thumb's motion decides slur or bow change |
 
-Rules applied to every row: never scored (D311), never adds a note, and the player's line level is matched to the band's (D508).
+Nothing here adds a note, and every effect is something a real string player does.
 
-## 2. What a real string player uses, and what the game gives
+## Ideas, ranked by what the player would feel per unit of work
 
-| A player's tool | In the game |
-|---|---|
-| **Dynamics with the bow (speed and pressure): crescendo, messa di voce, the long swell on a held note** | **Missing.** Removed by D1016; the colour is levelled to ±0.75 dB |
-| Contact point (bridge / fingerboard) | Yes (sway position). Faint |
-| Bow speed sets the tone | Yes, but it's mapped the wrong way for an ordinary effort (see above) |
-| Bow changes against slurs | Yes, but slurs are very hard to make |
-| Attack: martelé, spiccato | Yes (flick, flick and lift). It works |
-| **Vibrato, the most personal tool: warming a long note** | **Missing** (fixed in the samples) |
-| Portamento / shifts | Yes (vertical slide). It works |
-| Ornaments | Only from the print (correct, by the standing rule) |
-| Double stops, pizzicato by gesture | No. Rare in Bach's keyboard works anyway; low value |
+**1. The bow makes the sound: speed means loudness and fullness.**
+*Feels like:* drawing the bow. A slow, steady sway gives a quiet, sweet note. Draw faster and the note grows (louder and richer: the pp, mf and ff recordings blend in). Swell and fade on a long note is a messa di voce in your own hand. A still thumb lets the note settle softly, the way a bow at rest only sustains.
+*Today:* speed already chooses between the pp, mf and ff recordings, but each is levelled to ±0.75 dB. Ordinary bowing sounds the same as a still thumb, and a gentle bow sounds thinner (`colourOf(0.5) = 0`, `colourOf(0.15) = −1`).
+*Change:* let the recordings keep their natural levels plus a gain, with a range of about 15-18 dB from pp to ff. Make the curve rise steadily with speed, so any bowing is fuller than none.
+*Cost:* small (bow.ts `colourOf`, `layerMix`, and the levelling; tests).
+*Listening page:* A today / B bow dynamics, rendered from a scripted bow (slow, swell, fade) on a long violin note in I/2, alone and inside the consort. Machine checks: B's level and spectral centroid follow the scripted speed (at least 10 dB between slow and fast, inside the mix); the bass stays audible at the loudest moment; every other line is still detected as notes.
+*Team:* the strings / instrument session (Sonnet builds, Opus judges the page).
 
-**Where the thumbs have nothing worth doing:** on a held note longer than about a beat. That's exactly where a violinist does the most (swell, vibrato), and exactly where the game answers with a shading no one can hear.
+**2. How hard the thumb lands is the bow's weight.**
+*Feels like:* a soft landing starts the note gently. A hard landing bites (martelé), and a very hard one gives a sforzando that relaxes into the bow's speed. You hear accents because you made them, not because the score did.
+*Today:* the bite comes only from a sideways flick in the first 40 ms, which is hard to find. The motion-sensor strike already exists for DYNAMICS (dynamics.ts, motion.ts).
+*Cost:* small to medium (feed the strike value into the string attack; the flick still works).
+*Listening page:* soft, medium and hard landings on repeated notes. Check: the peak level and the attack's brightness rise in order. Played together with idea 1 on one page.
+*Team:* strings session, with the gestures session (it owns the motion reader).
 
-## 3. What the rewarding instruments do differently
+**3. A slur is yours: keep the thumb moving.**
+*Feels like:* pass the note to the other thumb while the first is still bowing, and it's one bow (a slur). Pass it with the first thumb still, and the bow changes. One gesture, chosen by the player, no timing puzzle.
+*Today:* a slur needs both thumbs moving the same way within 45 ms (`joinOf`). That is the "thumb acrobatics".
+*Change:* the outgoing thumb's motion alone decides it. The incoming thumb carries the bow on in its own direction. Also make the bow change audible enough to be a real contrast (a short dip and a new attack), as D427 asked.
+*Cost:* small (`joinOf` and its tests; play.ts:251-306).
+*Listening page:* one passage played three ways (all slurred, all separate, mixed). Check: the slurred joins have no level dip; the separate ones have a clear dip and re-attack (at least 3 dB).
+*Team:* the articulation team.
 
-The owner's own words, from the decision log: harp glissando "Love" (D1141), the synths' "echo space delay features … everything is better now" (D1190), the organ's stops at one touch "DRAMATICALLY better" (D357/D349), the guitar's hammer-on, pull-off and bend all shipped at once (D1066). The common pattern:
-1. **One gesture, one result the ear catches as an event**, not a constant shading.
-2. **Enough contrast to come through the band on a phone speaker.** The organ's swell is ±3 dB (MESSA_DB), the winds' breath 4 dB (BREATH_DB). The strings get ±0.75 dB.
-3. **No coordination between the two thumbs needed** for the effect.
+**4. Vibrato in the left hand: a small tremble of the holding thumb.**
+*Feels like:* hold a long note and rock the thumb slightly up and down. The note warms with vibrato whose speed and width follow your rocking. Stop and it's pure again. A bigger drag is still a portamento. Optional extra: if you just hold still, a gentle vibrato blooms by itself (as VOCAL SYNTH does, BLOOM_CENTS).
+*Today:* the vibrato is recorded into the samples, and the player has no say.
+*Change:* small vertical motion (under about a third of a lane) drives a pitch wobble of up to about ±25 cents. Larger motion stays a portamento.
+*Cost:* medium (separating tremble from slide; on top of the recorded vibrato, which may need gentler samples for B to sound right).
+*Listening page:* a long note: A no tremble / B slow wide / C fast narrow. Check: the measured pitch wobble matches the scripted tremble in rate and width, and the note stays at the written pitch on average.
+*Team:* strings session plus the gestures session. It's your top priority area (improvising on the sound).
 
-The bow breaks all three. On strings, D427 already recorded the owner saying that join against set-and-release "wasn't as audibly obvious as it ought to be". Then, on 4 Dec: "too many thumb acrobatics … inscrutable".
+**5. The contact point, made bold.**
+*Feels like:* sway toward one side of the bar and the note turns glassy and eerie (sul ponticello). Sway toward the other and it turns soft and breathy (flautando). In the middle, a normal tone. A real colour choice, not a faint shelf.
+*Today:* a +4 dB high shelf with the level taken back (D1016). You barely hear it.
+*Change:* stronger filtering, or ponticello and flautando recordings if they can be found (a research item for the instrument project).
+*Cost:* medium with filters; larger with recordings.
+*Listening page:* the same note at three contact points. Check: the spectral centroid moves at least 30% between the extremes, and every clip is still heard as the written pitch.
+*Team:* strings session, with the instrument project.
 
-## 4. Five gameplay ideas, ranked
+**6. Bowed tremolo and spiccato straight from the bow.**
+*Feels like:* shake the thumb quickly sideways on a held note and you get a bowed tremolo (a real string effect, here made by you, not a stop button). Quick light flicks on fast notes bounce (spiccato already exists, D1057).
+*Rule check:* tremolo re-bows the written note without adding notes, as a player does. Still, ask the owner whether tremolo counts as "adding notes" before building.
+*Cost:* small to medium (the bow tracker already sees reversals).
+*Listening page:* a held note with and without the shake. Check: the reversals give audible pulses (level dips at the reversal rate); the pitch never changes.
+*Team:* strings session.
 
-**1. Give the bow back a small swell (the messa di voce), as the organ and voices have.**
-*What the player feels:* drawing the bow along a long note makes it bloom (fuller and up to +3 dB); easing off lets it settle back. Standing still is today's sound, with nothing lost. Also fix the speed curve so that ordinary bowing sounds fuller than a still thumb, never thinner.
-*Build:* small (`bow.ts` colourOf and layerMix gain, tests). *Listening page:* yes (A today / B bloom / C bloom plus contact point). *Team:* instrument / strings session (Sonnet builds, Opus judges the page). **Touches D508: needs the owner's yes.** It's the same 3 dB his organ and voices already have.
+**7. (Bold; needs your yes.) A bow that has a length.**
+*Feels like:* the bar is your bow. A fast, loud stroke uses it up quickly, and you must change direction to keep going. A slow, quiet stroke lasts for a long note. Real bow planning: loud and long can't both be had for free, so the player chooses where to spend the bow, the way a violinist does.
+*Why ask:* it's the most "real", but it can also feel like a restriction. Try it as a variant on the same page as idea 1, so you can compare.
+*Cost:* medium.
+*Listening page / play test:* a variant inside idea 1's page, plus the hit-test at 932×430 and 667×375 to confirm a bow length fits each phone.
+*Team:* strings session.
 
-**2. Slurs by the music, not by thumb coordination.**
-*What the player feels:* passing a note from thumb to thumb (legato, as always) inside a printed slur, or inside the band's bowing plan (idea 3), sounds as one bow. A join across a slur's end changes bow. The 45 ms "same direction" rule goes; a deliberate sway reversal still makes a bow change.
-*Build:* small to medium (`joinOf` reads the reading's slur, which step.ts D429 already does for the band). *Listening page:* yes (A today / B by the music). *Team:* the articulation team.
+Withdrawn from the first version: capping the swell, "slurs decided by the music", and "fewer gestures". A band bowing plan (the articulation report's #1) is still worth doing, but for the band, not instead of the player's choice.
 
-**3. A bowing plan for the band's strings** (the articulation report's own #1).
-*What the player feels:* the consort sounds like string players (notes grouped under a bow, a down-bow on the beat, quick notes played lightly), so the player's own bowing has something to match or play against.
-*Build:* medium (on the music-articulation layer, D1164/D1169). *Listening page:* yes. *Team:* the articulation team.
+## Extra points (suggested only; nothing done)
 
-**4. Vibrato that blooms when the thumb holds still on a long note.**
-*What the player feels:* "hold still and it sings, move and it bows". A long note warms by itself if you stay still, the way violinists warm their long notes. No new gesture: VOCAL SYNTH already has this ("bloom", BLOOM_CENTS).
-*Build:* small to medium (a pitch LFO deepening the recorded vibrato, about 10-15 cents more). *Listening page:* yes (it has to sound like a player, not a synth). *Team:* instrument / strings session.
-
-**5. One clear accent: make the flick's bite a little stronger and have the stops follow the music.**
-*What the player feels:* the one event-like gesture (the flick) becomes reliably audible, and quick passages lighten by themselves the way spiccato would.
-*Build:* small (bite level, a rule in the bowing plan). *Listening page:* yes. *Team:* articulation team, after idea 3.
-
-Not recommended: more gestures (a separate vibrato wiggle, pizzicato by gesture). The owner's complaint is too many acrobatics, not too few tools, and pizzicato barely occurs in this music.
-
-## 5. How to show this is right, beyond my opinion
-
-- **Code (checkable now):** `colourOf(0.5) === colourOf(0) === 0` and `colourOf(0.15) === -1` (bow.ts). Ordinary bowing equals no bowing, and gentle bowing makes the note thinner. `MESSA_DB = 3`, `BREATH_DB = 4` against D1056's ±0.75 dB.
-- **The owner's earlier statements:** D427 (bow change against slur "not as audibly obvious"); BACKLOG 4 Dec ("too many thumb acrobatics", "inscrutable"); D1141, D1190 and D357 (what he loved).
-- **A clip a session can machine-check:** render one 2-second held violin note at colour −1, 0 and +1, alone and inside I/2's consort, through the phone speaker model (tools/touch/player-lift scan.cjs). Measure the level (K-weighted) and the spectral centroid. If the difference inside the mix is below about 1 dB and about 5% centroid, the bow is inaudible in play and the diagnosis is confirmed. The same check on idea 1's B clip should show 2-3 dB.
-- **A play log:** log the bow speeds of a real session (BowTracker.top already keeps them). If most held notes stay under 0.5 bar widths a second, the colour feature is almost never heard.
-
-## 6. Extra points (suggested only; nothing done)
-
-1. **Run the machine check in §5 first.** It settles the diagnosis before anything is built. Strings session, Sonnet, about half an hour.
-2. **A faint glow on the held note that brightens as it blooms** (no words, no strobe): the eye confirms what the ear is learning. Visualization session; small; the owner checks it at 932×430 and 667×375.
-3. **BAROQUE BAND's and ORCHESTRA & ORGAN's strings aren't bowed at all** (no pp/ff recordings, D1060). Whatever the owner picks for idea 1 should reach them too. Strings session; medium (recordings).
+1. **The band makes room, so the player can be loud** (D1383's own condition). When the player's line rises, the other upper lines dip a little and the bass is held at its floor. Machine check: at the player's loudest, every other line is still detected as notes and none is masked. This is the safety net behind ideas 1, 2 and 6. Build it with idea 1. Strings and sound sessions, small to medium.
+2. **The eye follows the bow.** A held note's light can swell with its loudness and shimmer with vibrato. No words, no strobe. Visualization session; checked at both phone sizes.
+3. **The same bow for every string sound.** BAROQUE BAND's and ORCHESTRA & ORGAN's strings have no pp or ff recordings (D1060), so ideas 1 and 2 would reach them only through gain and filtering until recordings are found. Instrument project.
