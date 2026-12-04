@@ -75,7 +75,7 @@ Paused for tokens. A project of its own. Its purpose: decide whether recorded ba
 
 The owner asks for a smarter second coordinator to talk to about the game. Advice given; awaiting his choice. Low priority.
 
-## To do (Gestures, low): every piece playable at any tempo, on a slider (owner, 4 December 2026; lowered from high the same day)
+## To do (Gestures, HIGH again): full tempo control for every piece, on a slider (owner, 4 December 2026 night: "full tempo control for all pieces (except vocaloids of course) is also something of priority to consider"; D1374)
 
 Every piece playable at any tempo, chosen on a slider: default at the centre; steps gradual (e.g. 5 BPM each way, an example only; a better step may be picked); from very slow (slower than the current slow) to very fast (faster than the current fast). The owner lowered the priority on 4 December: instrument work comes first. CONFLICT? D204: D204 removed the BPM changer ("there won't be a bpm changer anymore").
 
