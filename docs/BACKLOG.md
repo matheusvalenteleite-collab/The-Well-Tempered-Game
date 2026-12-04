@@ -3,6 +3,9 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## WAITING FOR THE OWNER'S EAR: GUITAR QUARTET (D1390, 4 Dec 2026)
+
+Listening page: https://claude.ai/artifact/MtajW2shoSnCMbpEKLAJLh (six clips). Decide: five-voice line-up A or B. Then steps 3-5 of docs/design/GUITAR-QUARTET-PLAN.md (picker, registration, gestures, deploy). Preset is in PROTOTYPES only, nothing shipped.
 ## To do (Process, medium): a medium-detailed articulation report from the expert workers (owner, 4 December 2026)
 
 The owner, 4 December: he wants a medium-detailed ARTICULATION report from the expert workers: the articulation for specific pieces, and the general articulation knowledge the game uses everywhere, including pieces without a specific study. The experts know his style and goals; they may send short doubts through the coordinator. Instrument work first.

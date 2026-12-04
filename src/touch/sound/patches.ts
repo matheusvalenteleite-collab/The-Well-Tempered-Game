@@ -5,6 +5,8 @@ import { CAPELLA_PATCHES } from "./capella.ts";
 
 // D1348: a twelve-string's courses: the octave strings a few cents sharp (thin strings, never quite in tune), the unison twin a touch later and flatter.
 const TWELVE_COURSES = { split: 59, unison: { gain: 0.85, cents: 5, delay: 0.006, shelf: 2.5 }, octave: { gain: 0.9, shelf: 4, cents: 3 } } as const;
+/** D1390: the quartet's plucks a little apart (D1289's C: each player's own hand; the band's notes only). */
+const GQ_HUMANIZE = { ms: 8, cents: 1.5, db: 0.5, tone: 0.4 };
 export const PATCHES = {
   // Strings and winds (ACOUSTIC).
   violin: P({ osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }, { wave: "saw", detune: 7, gain: 0.3 }], filter: { freq: 4.5, q: 0.7, env: 1.4, envDecay: 0.2 }, amp: { a: 0.06, d: 0.2, s: 0.85, r: 0.14 }, vib: { depth: 10, rate: 5.2, delay: 0.3 }, level: 0.42 }),
@@ -641,6 +643,10 @@ export const PATCHES = {
   c2Clarinet: P({ osc: [{ wave: "square", gain: 0.7 }, { wave: "sine", gain: 0.5 }], filter: { freq: 3, q: 0.7 }, amp: { a: 0.03, d: 0.1, s: 0.9, r: 0.1 }, rec: { a: 0.03, d: 0.1, s: 0.92, r: 0.1 }, send: CHORO2_SEND, level: 0.55, sample: "trialClarinet", bow: WIND_TONGUE, one: {}, wind: "choroClarinet" }),
   c2Cavaco: P({ osc: [{ wave: "triangle" }, { wave: "saw", gain: 0.2 }], filter: { freq: 4, q: 0.7, env: 2, envDecay: 0.08 }, amp: { a: 0.002, d: 0.35, s: 0, r: 0.05 }, send: CHORO2_SEND, level: 0.45, sample: "choroGuitar", one: {}, shelf: CHORO_CAVACO_SHELF, hp: CHORO_CAVACO_HP, lane: "plucked" }),
   c27: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.5, envDecay: 0.12 }, amp: { a: 0.003, d: 0.9, s: 0, r: 0.08 }, send: CHORO2_SEND * 0.6, level: 0.19, sample: "choroGuitar", one: {}, phoneLift: CHORO_BASS_PHONE_LIFT, lane: "plucked" }),
+  // D1390: GUITAR QUARTET (D1283, D1285, D1289: the owner chose round 6's clip C): Carlos Vaquero's classical guitar, the upper players on cvGuitar with the nail
+  // (+1.5 dB over 3 kHz), the lower players on cvGuitarLow with the thumb (-2 dB over 2.5 kHz); the plucks a little apart (humanize); notes let ring (sampled.ts pedal).
+  gqUpper: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.5, envDecay: 0.12 }, amp: { a: 0.003, d: 0.9, s: 0, r: 0.08 }, send: CHORO2_SEND * 0.6, level: 0.19, shelf: { hz: 3000, db: 1.5 }, humanize: GQ_HUMANIZE, sample: "cvGuitar", one: {}, phoneLift: CHORO_BASS_PHONE_LIFT, lane: "plucked" }),
+  gqLow: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.5, envDecay: 0.12 }, amp: { a: 0.003, d: 0.9, s: 0, r: 0.08 }, send: CHORO2_SEND * 0.6, level: 0.19, shelf: { hz: 2500, db: -2 }, humanize: GQ_HUMANIZE, sample: "cvGuitarLow", one: {}, phoneLift: CHORO_BASS_PHONE_LIFT, lane: "plucked" }),
   // D543, KRAUTROCK v2 (STUDY.md §1): the combo organ (synthesised: comboOrgan at 8' and 4', no attack but the key's click,
   // gate-legato, the tab's vibrato off), the Moog bass (two saws 6 cents apart and a square sub through the 24 dB ladder, its
   // filter snapping 2.6 -> 1.1 kHz over 120 ms on each new note, a 30 ms glide on a joined one), the fuzz guitar (the
