@@ -17,3 +17,4 @@ Priorities: high, medium, low.
 - 2026-12-04 · Sounds · medium · Explain what was done to the music in CAPELLA version B to sound more natural. Then a strong analyst (research, analysis, ideas, asking the owner essential questions) should own improving it. Ask owner the cost first.
 - 2026-12-04 · Sounds · high · CAPELLA page 4: the "after" is a reasonable amount and helps voices sit forward. The deeper flaw: the vocal instruments themselves are poor and need real improvement as live instruments. Vocaloid tests were not live-instrument material.
 - 2026-12-04 · Process · medium · Strings gameplay report (docs/STRINGS-GAMEPLAY-REPORT.md): owner has not read it yet; bring it back at the next report.
+- 2026-12-04 · Gestures · low · Tempo slider: PRIORITY LOWERED by owner (was high). Instrument work comes first now.
