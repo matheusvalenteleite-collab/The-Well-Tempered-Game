@@ -3,6 +3,11 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+
+## To do (Sounds, next release): DDSP STRINGS and DDSP STRINGS + YOU out of the picker; SID 64 to the developer view; ORNAMENTS AT WILL ships (D1373, owner 4 Dec night)
+
+One small Sonnet 5.5 job after the night revamp finishes (builder cap). The release itself waits until the owner has heard the night revamp's listening page.
+
 ## Waiting for the owner's ear (Sounds, high): ornaments at will, D1396 (4 December 2026)
 
 Built on the dev branch, not deployed: the ornament is read at the thumb's first turn-back, short notes get a squeezed ornament, the re-arm after a rest, a re-land counts as a fresh attack. Listening page (before/after, 6 pairs): https://claude.ai/artifact/1sQ3YVHLCLYGqWxX5X5b3N. Deploy only after the owner's yes. Limit: it starts at the first turn-back, not the landing (a landing-time read, Option 3, is bigger). Details: docs/design/PLAYER-ORNAMENTS-AT-WILL.md.
@@ -70,7 +75,7 @@ Paused for tokens. A project of its own. Its purpose: decide whether recorded ba
 
 The owner asks for a smarter second coordinator to talk to about the game. Advice given; awaiting his choice. Low priority.
 
-## To do (Gestures, low): every piece playable at any tempo, on a slider (owner, 4 December 2026; lowered from high the same day)
+## To do (Gestures, HIGH again): full tempo control for every piece, on a slider (owner, 4 December 2026 night: "full tempo control for all pieces (except vocaloids of course) is also something of priority to consider"; D1374)
 
 Every piece playable at any tempo, chosen on a slider: default at the centre; steps gradual (e.g. 5 BPM each way, an example only; a better step may be picked); from very slow (slower than the current slow) to very fast (faster than the current fast). The owner lowered the priority on 4 December: instrument work comes first. CONFLICT? D204: D204 removed the BPM changer ("there won't be a bpm changer anymore").
 
