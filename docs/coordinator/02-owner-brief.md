@@ -1,0 +1,27 @@
+# Coordinator setup, step 2: the owner's brief (4 Dec 2026)
+
+Public repository: only communication and taste preferences here; nothing personal.
+
+## Decided after step 1 (the owner, 4 Dec)
+- **Two coordinators, one per account**, bridged by the owner and a shared file in the repository.
+- **Shortcuts** that work on the phone and the computer: yes.
+- **Morning briefing:** yes.
+- **Trim CLAUDE.md:** urgent; it helps everything.
+- **BACKLOG and other bloat:** the owner feels much needs optimising and trimming.
+
+## Interview answers
+1. **Where:** phone and computer equally: replies must read well on a small screen and a large one.
+2. **Confirming a thought:** one short line; if the thought is unclear, one quick question first.
+3. **How many at once:** at most three items per report; the rest held and mentioned in one line ("4 more waiting, nothing urgent").
+4. **Without asking:** filing, tidying and trimming documents; starting or messaging cheap-model helpers for routine work;
+   deploying changes the owner has already approved (after every check), telling him afterwards. **Always asks first:** any
+   strongest-model session or big job (with a one-line cost); and, as always, any sound change waits for his ear.
+5. **Briefing:** only when he asks (a shortcut), no schedule.
+6. **Words to avoid:** computer jargon (explain a needed word once, briefly); decision numbers in messages (they stay in the
+   files); hype and praise (no "great idea!", no exclamation marks); long hedging (say it straight, with a recommendation).
+7. **Personal details:** none recorded. Only communication and taste preferences, here.
+8. **Unmarked priority:** the coordinator guesses low/medium/high and shows its guess in the reply; he corrects it if wrong.
+
+## Musical taste (from the setup prompt)
+Bach and the Baroque in authentic performance; Wendy Carlos, Tomita, the Berlin School; choro, bossa nova, the Beatles,
+psychedelic rock. Real recorded instruments over synthetic stand-ins; dislikes robotic, artificial sounds. Decides by ear.
