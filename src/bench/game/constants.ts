@@ -61,4 +61,7 @@ export const DEMO_LEAD_S = 0.6;
 export const RESUME_COUNTS = 3;
 export const RESUME_COUNT_MIN_S = 0.45;
 /** D353: the quickest leg a free ornament's room allows for (ms): a note shorter than two such legs and two ornament notes is not read. */
+/** D1396: the rest (ms) after a free ornament before the same held note is read for another; after a trill's settling. */
+export const REARM_MS = 60;
+export const REARM_TRILL_MS = 120;
 export const FREE_LEG_MIN_MS = 50;

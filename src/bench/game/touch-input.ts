@@ -20,6 +20,7 @@ import { touchFamily } from "../glenn.ts";
 import { preset } from "../../touch/sound.ts";
 import { legatoGapMs } from "../articulation.ts";
 import type { ProtoGame } from "../proto-game.ts";
+import { relandStart } from "./reland.ts";
 
 export function down(self: ProtoGame, id: number, c: Contact, ts: number) {
   if (self.pausedAt !== null) return;
@@ -127,6 +128,8 @@ export function strikeWith(self: ProtoGame, id: number, h: Held, ts: number, at:
   }
   // D488: in a rest, before the coming note's window and away from its row: a slide-in begins (silent, no stray).
   if (i < 0 && at.c && self.slideInStart(h, at.c, tk)) return;
+  // D1396: the thumb lands again on the note it just let go, still sounding in the score: it waits to ornament it afresh (no stray).
+  if (i < 0 && at.c && relandStart(self, h, at.c, tk)) return;
   if (i < 0) {
     self.diagNote("STRAY", h.k, tk, at.c, -1);
     if (self.tap) self.tap({ kind: "stray", tick: tk, track: h.k, side: h.side, near: self.nearOf(h.k, tk) });
@@ -217,12 +220,13 @@ export function move(self: ProtoGame, id: number, c: Contact, ts: number) {
   // shake: the reader starts afresh from where it is once that is over.
   if (MECH.glenn && self.proto.id === "ladder" && self.rows) {
     if (h.slFollow !== undefined && ms < h.slFollow) {
-      if (h.note >= 0) h.free = { r: new ShakeReader({ x: c.x, y: c.y, t: ms }, self.shakeTh()), note: h.note, legs: 0 };
+      if (h.note >= 0) h.free = { r: self.freeReader(c.x, c.y, ms), note: h.note, legs: 0 };
       return self.glennSlide(id, h, c, t, ms, gl);
     }
   }
   // D314: any other held note: a shake along the bar is a free ornament (and, once begun, no slide).
-  if (self.freeShake(h, c, t)) return void (self.slideTrack(h, null), self.couleTrack(h, null), self.harpTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
+  // D1396: a re-landed touch only ornaments (no slide).
+  if (self.freeShake(h, c, t) || h.reland) return void (self.slideTrack(h, null), self.couleTrack(h, null), self.harpTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
   if (MECH.glenn && self.proto.id === "ladder" && self.rows) return void (self.slideTrack(h, gl && c.y), self.couleTrack(h, gl && c.y), self.harpTrack(h, gl && c.y), self.glennSlide(id, h, c, t, ms, gl));
   if (self.proto.id === "ladder" && self.rows) {
     // D208: a slide plays on only after a deliberate travel: a thumb's contact point wanders as it rolls
@@ -332,7 +336,7 @@ export function up(self: ProtoGame, id: number, ts: number, cancelled = false) {
   const ownRef = self.lastBySide[h.side];
   if (h.ornRead && ownRef?.moved && ownRef.y === h.ay && h.lastY !== undefined && Math.abs(h.lastY - h.ay) < self.ladderRow) ownRef.moved = false;
   if (h.note >= 0 && !h.wait) {
-    self.lifts.push({ k: h.k, i: h.note, side: h.side, tick: self.tickOf(ts) });
+    self.lifts.push({ k: h.k, i: h.note, side: h.side, tick: self.tickOf(ts), tone: h.tone, cell: h.cell });
     if (self.lifts.length > 600) self.lifts.splice(0, 200);
   }
   // D262: a line not finished goes on by itself.
@@ -378,7 +382,7 @@ export function up(self: ProtoGame, id: number, ts: number, cancelled = false) {
     self.lastOff = { k: h.k, i: h.note, tick: self.tickOf(ts) };
   } else if (h.open) self.judgeEnd(h, self.tickOf(ts));
   // D318: a note taken over after its first thumb let go (slideTaken) ends, for the join, as this thumb lets go.
-  else if (h.note >= 0 && h.sounds.length && !h.passive && self.tracks[h.k].notes[h.note]?.state === "hit") self.lastOff = { k: h.k, i: h.note, tick: self.tickOf(ts) };
+  else if (h.note >= 0 && h.sounds.length && !h.passive && !h.reland && self.tracks[h.k].notes[h.note]?.state === "hit") self.lastOff = { k: h.k, i: h.note, tick: self.tickOf(ts) };
   // D329: WHEN THE OTHER THUMB LIFTS: this release sounds a thumb resting early on the next note.
   if (MECH.waitSounds === "lift" && self.proto.id === "ladder") self.liftSounds(h, self.tickOf(ts));
   // D334, PULL-OFF: this release sounds a thumb prepared on the next note. D427: on a bowed string the

@@ -3,7 +3,7 @@ import type { Held } from "./held.ts";
 import { fallingSecondAfter, freeOrnamentParts, nachschlagAt, twoLegKind } from "../../touch/ornament-play.ts";
 import type { FreeKind, Gesture } from "../../touch/free-ornament.ts";
 import { MECH } from "../mechanics.ts";
-import { ornamentUnit, trillUnit } from "../../music/ornaments.ts";
+import { MORDENT_NOTE_S, trillUnit } from "../../music/ornaments.ts";
 import { FREE_INK, FREE_LEG_MIN_MS, HOLD_MAX, TRILL_AHEAD_S } from "./constants.ts";
 import type { Play, Sounding, voicing } from "../../touch/chip.ts";
 import type { Performed } from "./types.ts";
@@ -58,7 +58,7 @@ export function freeReadable(self: ProtoGame, h: Held): boolean {
   const i = h.note;
   const notes = self.tracks[h.k].notes;
   const n = notes[i];
-  if (!n || !h.open || h.orn || h.passive || h.chord.length !== 1 || h.sweep || h.trace || !h.tone || n.state !== "hit" || n.ride) return false;
+  if (!n || !(h.open || h.reland) || h.orn || h.passive || h.chord.length !== 1 || h.sweep || h.trace || !h.tone || n.state !== "hit" || n.ride) return false;
   // D369: handed over only to a thumb that sounds: one resting PREPARED on the next note (the owner's
   // habit: it lands about a note early) leaves the held note his to ornament (V.4: "i couldn't perform
   // any ornaments": every held note was handed by the time the shake began).
@@ -70,9 +70,8 @@ export function freeReadable(self: ProtoGame, h: Held): boolean {
   while (j < notes.length && notes[j].on === n.on) j++;
   if (notes[j]?.ride) return false;
   // Room for the quickest two-leg gesture and a mordent's two notes (I.2.1 §19: the more notes, the longer the note).
-  const bpmHere = self.bpmAt(n.on);
-  const unitMs = (60000 / bpmHere) * ornamentUnit(bpmHere / 2);
-  return self.msOf(n.on, n.on + n.dur) >= 2 * FREE_LEG_MIN_MS + 2 * unitMs;
+  // D1396: a short note takes the squeezed mordent (two of its quick notes, MORDENT_NOTE_S each), not the longer unit's.
+  return self.msOf(n.on, n.on + n.dur) >= 2 * FREE_LEG_MIN_MS + 2 * MORDENT_NOTE_S * 1000;
 }
 
 /** D353: what the free reader read: a two-leg form named (or the turn after the note), a trill; a further leg keeps a trill going. */
@@ -108,7 +107,9 @@ export function freeOrnament(self: ProtoGame, h: Held, asked: FreeKind, t: numbe
     if (end - t < 6 * trillUnit(60 / self.bpmAt(n.on), MECH.trillPerSecond) * self.f.tpq) kind = "turn";
     else nachschlag = nachschlagAt(self.f, n.on, n.midi, n.dur, self.bpmAt(n.on));
   }
-  const parts = freeOrnamentParts(self.f, kind, n.on, n.midi, t, end, self.bpmAt(n.on), undefined, { nachschlag });
+  // D1396: a re-landed touch sounds nothing yet: its ornament begins with the note struck afresh (a fresh pluck).
+  const fresh = !!h.reland && !h.sounds.length;
+  const parts = freeOrnamentParts(self.f, kind, n.on, n.midi, t, end, self.bpmAt(n.on), undefined, { nachschlag, fresh });
   if (!parts.length) return;
   const tone = h.tone!;
   h.ornRead = true;
