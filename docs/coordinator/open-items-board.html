@@ -3,168 +3,66 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cousine:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f2efe4;--fg:#1c1c1c;--muted:#6f6b5f;--card:#faf8ef;--line:#cfc9b6;--bar:#1c2f5a;--barfg:#ece8d6;--track:#ddd8c4;--fill:#1c3d7a;--ok:#2e5e3a;--okbg:#e2ead8;
---c-owner:#1c3d7a;--c-harp:#7b2a2a;--c-art:#1f6b6b;--c-voc:#5b3a7a;--c-proc:#2e5e3a;--c-gui:#8a6414;--c-orn:#9a4a1a;
---font:'Cousine','Lucida Console','Courier New',monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--fg:#cfd3dc;--muted:#8089a0;--card:#151b2a;--line:#2a3350;--bar:#22345f;--barfg:#dfe3ee;--track:#222a40;--fill:#7d9fe0;--ok:#8cc79a;--okbg:#17261f;--c-owner:#8fb0f0;--c-harp:#e08a8a;--c-art:#7fd0d0;--c-voc:#c3a0e6;--c-proc:#8cc79a;--c-gui:#e0b860;--c-orn:#e0a070;color-scheme:dark}}
-:root[data-theme="dark"]{--c-orn:#e0a070;--bg:#0f1420;--fg:#cfd3dc;--muted:#8089a0;--card:#151b2a;--line:#2a3350;--bar:#22345f;--barfg:#dfe3ee;--track:#222a40;--fill:#7d9fe0;--ok:#8cc79a;--okbg:#17261f;--c-owner:#8fb0f0;--c-harp:#e08a8a;--c-art:#7fd0d0;--c-voc:#c3a0e6;--c-proc:#8cc79a;--c-gui:#e0b860;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:12px;line-height:1.45;margin:0;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:12px 30px}
+:root{--bg:#f2efe4;--fg:#1c1c1c;--muted:#6f6b5f;--line:#cfc9b6;--bar:#1c2f5a;--barfg:#ece8d6;--link:#1c3d7a;--font:'Cousine','Lucida Console','Courier New',monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--fg:#cfd3dc;--muted:#8089a0;--line:#2a3350;--bar:#22345f;--barfg:#dfe3ee;--link:#8fb0f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--fg:#cfd3dc;--muted:#8089a0;--line:#2a3350;--bar:#22345f;--barfg:#dfe3ee;--link:#8fb0f0;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:12px;line-height:1.5;margin:0;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:12px 30px}
 main{max-width:34rem;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.top{background:var(--bar);color:var(--barfg);padding:5px 8px;display:flex;justify-content:space-between;gap:8px}
-.top b{font-weight:700}
-h2{background:var(--bar);color:var(--barfg);font-size:12px;font-weight:700;margin:0 0 6px;padding:2px 8px}
+h1,h2{background:var(--bar);color:var(--barfg);font-size:12px;font-weight:700;margin:0 0 6px;padding:2px 8px}
 .m{color:var(--muted)}
-.t-harp{color:var(--c-harp)}.t-art{color:var(--c-art)}.t-voc{color:var(--c-voc)}.t-proc{color:var(--c-proc)}.t-gui{color:var(--c-gui)}.t-orn{color:var(--c-orn)}.q.t-orn{border-left-color:var(--c-orn)}.t-owner{color:var(--c-owner)}
-.nick{font-weight:700}
-.group{display:flex;flex-direction:column;gap:6px}
-.q{border-left:3px solid var(--line);padding:3px 0 3px 8px;min-width:0}
-.q.done{border-left-color:var(--ok)}
-.q.t-harp{border-left-color:var(--c-harp)}.q.t-art{border-left-color:var(--c-art)}.q.t-voc{border-left-color:var(--c-voc)}
-.q.done{background:var(--okbg)}
-.q p{margin:0 0 2px}
-.ask{font-weight:700}
-.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
-button{font:inherit;min-height:34px;padding:0 11px;border:1px solid var(--fg);background:var(--card);color:var(--fg);cursor:pointer;border-radius:0}
-button.rec-btn{background:var(--fill);border-color:var(--fill);color:var(--bg)}
-button.dk{border-style:dashed;color:var(--muted);border-color:var(--muted)}
-button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--fill);outline-offset:1px}
-.answer{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ok);font-weight:700}
-.answer button{min-height:30px;font-weight:400;color:var(--muted);border-color:var(--line)}
-details{margin-top:4px;display:inline-block;margin-right:12px;vertical-align:top}
-details[open]{display:block}
-summary{cursor:pointer;color:var(--fill)}
-details p{color:var(--muted);margin:3px 0 0}
-textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:16px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:0;padding:5px;min-height:64px}
-.sv{margin-top:4px;min-height:30px}
-a{color:var(--fill);word-break:break-word}
-.w{padding:3px 0}
-.w .l1{display:flex;justify-content:space-between;gap:8px}
-.bar{height:6px;background:var(--track);margin-top:3px}
-.bar i{display:block;height:100%;background:var(--fill);transition:width .4s}
-.bar.ok i{background:var(--ok)}
-.load{display:flex;gap:8px;align-items:center}.load .bar{flex:1;margin:0}
-.tm{padding:2px 0}
+.i{padding:4px 0;border-bottom:1px dashed var(--line)}
+.i b{display:block}
+p{margin:0}
+a{color:var(--link);word-break:break-word}
 .ver{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:10px;color:var(--muted);opacity:.7}
 </style>
 <main>
-<div class="top"><b>WTC board</b><span id="head"><b id="count">9</b> open · builders <span id="bu">0</span>/2 · opus <span id="op">0</span>/2</span></div>
-<div class="load"><span class="m">load</span><div class="bar"><i id="loadbar" style="width:0%"></i></div><span id="loadtxt">0/4</span></div>
+<h1>WTC board <span style="font-weight:400">· 4 Dec, evening</span></h1>
 
 <section>
-<h2>work</h2>
-<div id="work"><p class="m">* nothing running</p></div>
-<details><summary id="donesum">done today</summary><div id="workdone"></div></details>
+<h2>waiting for your answer (in chat)</h2>
+<div class="i"><b>Q1 Articulation by the music as the default, after three repairs</b>
+<p>From: articulation audit (Opus 5.5). Recommend: yes. The repairs: order, counting 3/8 and 6/8, inverted or stretched entries. One machine-checked listening page comes first; nothing changes in the game until you approve.</p></div>
+<div class="i"><b>Q2 Busoni as a visible choice, not a hidden setting</b>
+<p>From: articulation audit (Opus 5.5). Recommend: yes. Fits your rule that nothing to try hides behind settings.</p></div>
+<div class="i"><b>Q3 Ornaments, whole game: players add them by gesture, from Bach's table</b>
+<p>From: consultant (Opus 5.5), framed as you described. Recommend: yes. The game itself never adds a note; the player does. Job 1 of 2.</p></div>
+<div class="i"><b>Q4 Ornaments, harpsichord only: go beyond Bach's table to the French way (Couperin, Rameau)</b>
+<p>From: coordinator, from your note. Recommend: yes, research first, then a design for you. The repository has almost no sources on French practice. Job 2 of 2.</p></div>
+</section>
+
+<section>
+<h2>decided today</h2>
+<p class="i">Harpsichord: full recordings after an A/B listening page. Performance layer in small steps. French ornament research after the 5-hour reset (Opus 5.5 judge, Sonnet 5.5 gatherer). Same harpsichord wherever a piece uses one; other sounds keep per-piece defaults. Bach's printed marks always win. Voice repairs later. Guitar quartet parked.</p>
+</section>
+
+<section>
+<h2>running now</h2>
+<p class="i">Nothing but the coordinator. Next, when you say go: the harpsichord A/B listening page (Sonnet 5.5).</p>
 </section>
 
 <section>
 <h2>teams</h2>
-<div class="tm"><span class="nick t-orn">ornaments</span> <span class="m">cuts across all instruments. No team yet. Two jobs: the whole game, and the harpsichord's own French style.</span></div>
-<div class="tm"><span class="nick t-harp">harpsichord</span> <span class="m">no team yet. The report was written by the coordinator (Sonnet 5.5).</span></div>
-<div class="tm"><span class="nick t-art">articulation</span> <span class="m">report + audit, both Opus 5.5, finished. Repairs not started.</span></div>
-<div class="tm"><span class="nick t-voc">voices</span> <span class="m">vocal analysis (Opus 5.5, finished); generated-voices picker (Sonnet 5.5, live).</span></div>
-<div class="tm"><span class="nick t-gui">guitar</span> <span class="m">quartet builder (Sonnet 5.5). Parked.</span></div>
-<div class="tm"><span class="nick t-proc">process</span> <span class="m">coordinator (Sonnet 5.5); consultant (Opus 5.5, check-in 1 finished).</span></div>
-<div id="n-teams"></div>
+<div class="i"><b>ornaments</b> across all instruments. No team yet.</div>
+<div class="i"><b>harpsichord</b> No team yet. The report was written by the coordinator (Sonnet 5.5).</div>
+<div class="i"><b>articulation</b> report and audit, both Opus 5.5, finished. Repairs not started.</div>
+<div class="i"><b>voices</b> vocal analysis (Opus 5.5, finished); generated-voices picker (Sonnet 5.5, live).</div>
+<div class="i"><b>guitar</b> quartet builder (Sonnet 5.5). Parked.</div>
+<div class="i"><b>process</b> coordinator (Sonnet 5.5); consultant (Opus 5.5, check-in 1 finished).</div>
 </section>
-
-<section><h2>ornaments</h2><div class="group" id="g-orn"></div></section>
-<section><h2>harpsichord</h2><div class="group" id="g-harp"></div></section>
-<section><h2>articulation</h2><div class="group" id="g-art"></div></section>
-<section><h2>voices</h2><div class="group" id="g-voc"></div></section>
 
 <section>
 <h2>reports</h2>
-<div class="tm"><span class="m">[17:21]</span> <span class="nick t-proc">&lt;consultant&gt;</span> <a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/consultant/CHECKIN-1.md">check-in 1</a></div>
-<div class="tm"><span class="m">[17:20]</span> <span class="nick t-harp">&lt;harpsichord&gt;</span> <a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/HARPSICHORD-REPORT.md">report</a> <span class="m">by coordinator</span></div>
-<div class="tm"><span class="m">[17:20]</span> <span class="nick t-art">&lt;articulation&gt;</span> <a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/ARTICULATION-AUDIT.md">audit</a></div>
-<div class="tm"><span class="m">[17:20]</span> <span class="nick t-voc">&lt;voices&gt;</span> <a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/VOCAL-ANALYSIS.md">vocal analysis</a></div>
-<div class="tm"><span class="m">[earlier]</span> <span class="nick t-gui">&lt;guitar&gt;</span> <a href="https://claude.ai/artifact/RBvpZ7RTQfDKRGJfTyHgFQ">quartet, round 2</a> <span class="m">parked</span></div>
+<p class="i"><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/consultant/CHECKIN-1.md">Consultant check-in 1</a> <span class="m">cover note on top</span></p>
+<p class="i"><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/HARPSICHORD-REPORT.md">Harpsichord report</a> <span class="m">by coordinator</span></p>
+<p class="i"><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/ARTICULATION-AUDIT.md">Articulation audit</a></p>
+<p class="i"><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/VOCAL-ANALYSIS.md">Vocal analysis</a></p>
+<p class="i"><a href="https://claude.ai/artifact/RBvpZ7RTQfDKRGJfTyHgFQ">Guitar quartet, round 2</a> <span class="m">parked</span></p>
 </section>
 
 <section>
 <h2>later</h2>
-<p class="m">6-7 Dec: does the main account adopt the light coordinator setup? Order, per the consultant: harpsichord, articulation repairs, strings. Tempo slider and guitar quartet: low priority.</p>
+<p class="i">6-7 Dec: does the main account adopt the light coordinator setup? Plan order: harpsichord, articulation repairs, strings. Tempo slider, guitar quartet, voice repairs: low priority.</p>
 </section>
-
-<section><h2>note to coordinator</h2><div id="n-general"></div></section>
 </main>
-<div class="ver">v11</div>
-<script>
-var T={harp:"harpsichord",art:"articulation",voc:"voices",proc:"process",gui:"guitar",orn:"ornaments"};
-var Q=[
-{id:"h1",g:"g-harp",t:"harp",time:"17:20",who:"coordinator",ask:"Use full harpsichord recordings, after one listening test?",rec:"Yes. Slim stretches neighbouring notes, which may add to the robotic sound.",why:"Slim is the phone-sized set: mono, lower quality, only every third key recorded. Full is every key, stereo. A test page plays both; you choose by ear.",o:["Yes","No"],r:"Yes"},
-{id:"h2",g:"g-harp",t:"harp",time:"17:20",who:"coordinator",ask:"Build the performance layer in small steps?",rec:"Yes. About one Sonnet 5.5 session per step, each with an A/B listening page.",why:"Chord spreading, held broken chords, uneven timing, two keyboards in more pieces. Already researched.",o:["Yes","No"],r:"Yes"},
-{id:"h3",g:"g-harp",t:"harp",time:"17:20",who:"coordinator",ask:"Research French ornament practice first?",rec:"Yes, after the 5-hour limit resets. Opus 5.5 judges, Sonnet 5.5 gathers sources. Read-only, a few thousand tokens.",why:"The repository has almost nothing on notes inégales, port de voix or the French trill. A design comes to you before any build.",o:["Yes, now","Yes, after reset","No"],r:"Yes, after reset"},
-{id:"c1",g:"g-orn",t:"orn",time:"17:21",who:"consultant (Opus 5.5), as you framed it",ask:"Whole game: players add ornaments by gesture, on any instrument, from Bach's own table?",rec:"Yes. The game itself never adds a note; the player does.",why:"Keeps your rule (the game adds nothing by itself) and is the improvising on the sound you rank first. Job 1 of 2: it improves ornaments across most instruments.",o:["Yes","No"],r:"Yes"},
-{id:"c2",g:"g-orn",t:"orn",time:"17:21",who:"coordinator, from your note",ask:"Harpsichord only: go beyond Bach's table, to the French way of Couperin and Rameau, with richer ornament mechanics than other instruments get?",rec:"Yes, research first (this is the research in the harpsichord section below), then a design for you to approve.",why:"Job 2 of 2. The harpsichord is the instrument whose character is its ornament, so it may get more mechanics than the others. Needs sources on French practice; the repository has almost none.",o:["Yes, research first","No"],r:"Yes, research first"},
-{id:"h4",g:"g-harp",t:"harp",time:"17:20",who:"coordinator",ask:"Same harpsichord everywhere, or each piece keeps its own default sound?",rec:"Same harpsichord wherever a piece uses harpsichord; other sounds keep their per-piece defaults.",why:"Your 4 Dec wish and the older rule (D246) conflict.",o:["Same everywhere","Per piece","Recommended mix"],r:"Recommended mix"},
-{id:"a1",g:"g-art",t:"art",time:"17:20",who:"audit (Opus 5.5)",ask:"Bach's printed marks always win over anything else?",rec:"Yes.",why:"Today the music-based layer can cancel printed marks. This puts printed marks first, then the music, then instrument habits.",o:["Yes","No"],r:"Yes"},
-{id:"a2",g:"g-art",t:"art",time:"17:20",who:"audit (Opus 5.5)",ask:"Make articulation by the music the default, after three repairs?",rec:"Yes. Repairs: order, counting 3/8 and 6/8, inverted or stretched entries. One machine-checked listening page first.",why:"You would hear it first. Nothing changes in the game until you approve.",o:["Yes","No"],r:"Yes"},
-{id:"a3",g:"g-art",t:"art",time:"17:20",who:"audit (Opus 5.5)",ask:"Busoni becomes a visible choice, not a hidden setting?",rec:"Yes.",why:"Your rule: nothing to try hides behind settings.",o:["Yes","No"],r:"Yes"},
-{id:"v1",g:"g-voc",t:"voc",time:"17:20",who:"vocal analysis (Opus 5.5)",ask:"Repair the voices now, later or never?",rec:"Later, behind the instrument work.",why:"Cheap repairs first: fix the click, oboe d'amore, singers' notes at higher quality. 2-3 Sonnet sessions and two listening pages.",o:["Now","Later","Never"],r:"Later"}
-];
-var DK="Don't know";
-var answers={},notes={};
-var $=function(i){return document.getElementById(i)};
-var db=null;
-function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-function noteBox(id){
-  var d=el("details");var s=el("summary",null,notes[id]?"note*":"note");d.appendChild(s);
-  var ta=el("textarea");ta.value=notes[id]||"";ta.setAttribute("aria-label","note");
-  var b=el("button","sv","save");b.onclick=function(){saveNote(id,ta.value)};
-  d.appendChild(ta);d.appendChild(b);
-  d.addEventListener("toggle",function(){openNotes[id]=d.open});
-  if(openNotes[id])d.open=true;
-  return d}
-var openNotes={};
-function render(){
-  var waiting=0;
-  Q.forEach(function(q){var box=$("q-"+q.id);if(!box){box=document.createElement("div");box.id="q-"+q.id;$(q.g).appendChild(box)}
-    var a=answers[q.id];if(!a)waiting++;
-    var focus=box.contains(document.activeElement)&&document.activeElement.tagName==="TEXTAREA";if(focus)return;
-    box.className="q t-"+q.t+(a?" done":"");box.textContent="";
-    var h=el("p");h.appendChild(el("span","m","["+q.time+"] "));h.appendChild(el("span","nick t-"+q.t,"<"+T[q.t]+">"));h.appendChild(el("span","m"," "+q.who));box.appendChild(h);
-    box.appendChild(el("p","ask",q.ask));
-    if(a){var d=el("div","answer");d.appendChild(el("span",null,"* you: "+a));var b=el("button",null,"change");b.onclick=function(){save(q.id,null)};d.appendChild(b);box.appendChild(d)}
-    else{box.appendChild(el("p","m","* recommends: "+q.rec));
-      var bs=el("div","btns");
-      q.o.forEach(function(o){var b=el("button",o===q.r?"rec-btn":"",o);b.onclick=function(){save(q.id,o)};bs.appendChild(b)});
-      var k=el("button","dk",DK);k.onclick=function(){save(q.id,DK)};bs.appendChild(k);box.appendChild(bs);
-      var dt=el("details");dt.appendChild(el("summary",null,"why"));dt.appendChild(el("p",null,q.why));box.appendChild(dt)}
-    box.appendChild(noteBox("q-"+q.id));
-  });
-  var g=$("n-general");if(!g.firstChild||!g.contains(document.activeElement)){g.textContent="";var gd=noteBox("general");gd.open=true;g.appendChild(gd)}
-  $("count").textContent=waiting;
-}
-function save(id,val){
-  if(val===null){delete answers[id]}else{answers[id]=val}
-  render();
-  if(db)db.collection("answers").doc(id).set({answer:val,at:Date.now()}).catch(function(){})}
-function saveNote(id,text){
-  notes[id]=text;
-  if(db)db.collection("notes").doc(id).set({text:text,at:Date.now()}).catch(function(){});
-  render()}
-function bar(p,ok){var b=el("div","bar"+(ok?" ok":""));var i=el("i");i.style.width=Math.max(0,Math.min(100,p))+"%";b.appendChild(i);return b}
-function renderWork(list){
-  var run=[],dn=[];list.forEach(function(w){(w.state==="done"?dn:run).push(w)});
-  var bu=0,op=0;run.forEach(function(w){if(w.state!=="running")return;if(w.role==="builder")bu++;if(/opus/i.test(w.model||"")&&w.role!=="coord")op++});
-  $("bu").textContent=bu;$("op").textContent=op;
-  var used=Math.min(4,bu+op);$("loadbar").style.width=(used/4*100)+"%";$("loadtxt").textContent=used+"/4";
-  function fill(box,arr,isdone){box.textContent="";if(!arr.length){box.appendChild(el("p","m",isdone?"* none":"* nothing running"));return}
-    arr.forEach(function(w){var d=el("div","w"+(isdone?" done":""));var l=el("div","l1");var n=el("span");
-      var tc=w.team&&T[w.team]?w.team:"proc";n.appendChild(el("span","nick t-"+tc,"<"+(T[tc])+"> "));n.appendChild(document.createTextNode(w.name||"?"));
-      l.appendChild(n);l.appendChild(el("span","m",isdone?"done":"~"+(w.pct||0)+"%"));d.appendChild(l);
-      d.appendChild(el("div","m",[w.role,w.model,w.note].filter(Boolean).join(" · ")));
-      d.appendChild(bar(isdone?100:(w.pct||0),isdone));box.appendChild(d)})}
-  fill($("work"),run,false);fill($("workdone"),dn,true);$("donesum").textContent="done today ("+dn.length+")";
-}
-render();
-(async function(){
-  try{
-    db=await claude.use("db");if(!db)return;
-    db.collection("work").onSnapshot(function(snap){var l=[];snap.docs.forEach(function(d){var v=d.data();if(v)l.push(v)});l.sort(function(a,b){return (a.order||0)-(b.order||0)});renderWork(l)},function(){});
-    db.collection("notes").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){var v=d.data();if(v&&v.text)m[d.id]=String(v.text)});notes=m;render()},function(){});
-    db.collection("answers").onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){var v=d.data();if(v&&v.answer)m[d.id]=String(v.answer)});answers=m;render()},function(){});
-  }catch(e){}
-})();
-</script>
+<div class="ver">v12</div>

@@ -33,3 +33,4 @@ Priorities: high, medium, low.
 - 2026-12-04 · Process · low · Board: hire professionals to work on the board (design, build). Parked; start nothing.
 - 2026-12-04 · Process · high · Board: add 'don't know' to every question and a note box everywhere (done v10); work out the project's teams in detail, step by step (draft docs/coordinator/ORG.md; the board shows team and author on each item).
 - 2026-12-04 · Sounds · high · Ornaments are TWO jobs: (1) improve ornaments across the whole game, all or most instruments, maybe Bach's table only; (2) harpsichord-specific French practice (Couperin, Rameau) with richer ornament mechanics than other instruments. Board cards c1, c2.
+- 2026-12-04 · Process · high · Board is now a plain information page; questions go in the chat numbered Q1.., answered in chat (v12).
