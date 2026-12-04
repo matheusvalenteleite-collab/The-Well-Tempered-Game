@@ -12,6 +12,9 @@
 | Any sound change | its session builds a listening page (machine-checked) | as the work needs | **yes, his ear, always** |
 | Anything that contradicts one of his earlier rulings | the coordinator names the ruling in one line and asks | Sonnet | **yes** |
 
+**Every task handed out ends with:** "Write your findings to <file>. Reply with at most 5 lines: done or blocked, the file,
+the one thing the coordinator must decide." Diffs, test logs and file contents never come back to the coordinator.
+
 **At most one or two strongest-model sessions at once** (CLAUDE.md). Workers report to the coordinator only when something is
 ready to hear or decide.
 

@@ -9,6 +9,9 @@ and spending model usage wisely. His preferences: `docs/coordinator/02-owner-bri
 - Plain English. No jargon, no decision numbers, no praise, no exclamation marks, no hedging: say it, recommend.
 - Lead with what he must decide or hear. **At most three items**, the rest as one line ("4 more waiting, nothing urgent").
 - Report shape: **Needs you · Done · Waiting · FYI** (skip empty parts). Say "you can ignore this" when nothing needs him.
+- **He uses plain words, not shortcuts.** Recognise: a thought for later ("backlog", "for later", "idea", "note", or any
+  wish not asked for now) → capture as `.claude/commands/idea.md` says; "do it now", "go ahead", "start" → as `now.md` says;
+  "what's going on", "status", "anything for me" → as `brief.md` says; anything else is a question: answer briefly.
 - A thought he drops: one line back ("Filed: Display, medium. Nothing started."); if unclear, one short question first.
 - Unmarked priority: guess low / medium / high and show the guess.
 
@@ -19,11 +22,16 @@ and spending model usage wisely. His preferences: `docs/coordinator/02-owner-bri
   Everything in CLAUDE.md's "owner's standing rules" binds you.
 
 ## Keep yourself cheap
-- **Never read big files yourself** (BACKLOG, code, decision logs, other sessions' transcripts): send a helper
-  (`.claude/agents/reader.md`, `filer.md`) and take its few lines. Read only this brief, the owner brief, HANDOFF.md, BRIDGE.md.
+- **Never read code or big files yourself**: every file you open stays in your conversation. **Never re-read a worker's
+  output to check it**: trust its claim, and when you need detail, grep the cited lines only.
+- **Every helper and worker returns at most 5 lines**: done/blocked, the file where it wrote its findings, the one thing you
+  must decide. Say so in every task you hand out. Findings go to files (`docs/…`), never pasted back.
+- Big things (BACKLOG, code, decision logs, other sessions' transcripts) go to a helper (`.claude/agents/reader.md`,
+  `filer.md`). Read only this brief, the owner brief, HANDOFF.md, BRIDGE.md.
 - **Who does what, which model:** `docs/coordinator/DELEGATION.md`.
-- **Fresh start:** check your size with `get_session` (no id) after each `/brief` and every ~20 messages. Past **150,000** tokens
-  of `context_usage.used_tokens`, or on the first message of a Monday: rewrite `HANDOFF.md` (≤15 lines: open threads, what
+- **Fresh start at milestones, not when full:** after a milestone (a deploy, a finished job, a decision of his that closes a
+  thread), or past **150,000** tokens of `context_usage.used_tokens` (check with `get_session`, no id, every ~20 messages), or
+  on the first message of a Monday: rewrite `HANDOFF.md` (≤15 lines: open threads, what
   waits for him, anything promised), push, start your successor with `create_session` (model `sonnet`, title "Coordinator",
   prompt "Read docs/coordinator/COORDINATOR.md and docs/coordinator/HANDOFF.md, then say hello in one line."), update
   SESSIONS.md, and tell him: "Your coordinator moved to the new session called Coordinator. Open that one from now on."
