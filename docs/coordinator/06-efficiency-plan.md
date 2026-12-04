@@ -68,3 +68,4 @@ to files; nobody polls; the strongest model only for design and anything you wil
   **784,000**. `CLAUDE_CODE_AUTO_COMPACT_WINDOW` is reserved: neither a session nor the project file can set it. The owner
   sets it: the cloud environment menu in a session's title bar → Edit → Environment variables →
   `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000`. Until then the 150,000-token fresh-start habit is the only brake.
+- **Set on 4 Dec:** the owner added it under Environment variables; a new session now reports a 200,000-token window.
