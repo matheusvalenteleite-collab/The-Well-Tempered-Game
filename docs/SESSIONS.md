@@ -1,4 +1,4 @@
-# Who does what: the sessions (kept by the coordinator; updated 1 Dec 2026, evening)
+# Who does what: the sessions (kept by the coordinator; updated 4 Dec 2026)
 
 **The owner talks to one session: the COORDINATOR** (title "Coordinator: talk to Claude here"). It relays the owner's words to
 the working sessions, keeps the waiting page, merges deploys, watches for clashes and answers "what's going on". The working
@@ -7,6 +7,7 @@ another session messages it (the remote tools' send_message); the owner never ne
 
 | session (title) | id | works on | decision numbers |
 |---|---|---|---|
+| Coordinator (SECOND account; light design on Sonnet, trial from 4 Dec) | session_01BWv9XCKnvNuHd7zZ18dTcY | the owner's coordinator on the second account: docs/coordinator/COORDINATOR.md, handoff docs/coordinator/HANDOFF.md; the main account cannot message it (bridge: docs/coordinator/BRIDGE.md) | D1380 onward, next free |
 | Coordinator 2 (talk to Claude here) | session_01G74UPBET4xbNjRoGZ89ijU | the coordinator from 2 Dec evening; handoff docs/COORDINATOR-HANDOFF.md | D1370-D1379 |
 | AI instruments trial: MIDI-DDSP listening page | session_01G74UPBevjfC3BKwQF76y93 | started 2 Dec by Coordinator 2 (owner: "the cheap first step"): MIDI-DDSP strings and winds rendered from the score vs the game's sounds, one listening page, docs/research/AI-INSTRUMENTS.md; no game change; Sonnet | D1375-D1379 |
 | Coordinator: talk to Claude here (first) | session_01G74UPCCu5YDn3rtEq7waBx | RETIRED 2 Dec evening (context long); was: relaying, the waiting page, deploys, BACKLOG and CLAUDE.md upkeep | D1250-D1259 (agreed with the instrument session, 1 Dec) |
