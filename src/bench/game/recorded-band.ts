@@ -129,6 +129,16 @@ export function stemUrls(url: string): { base: string; urls: string[]; skip: num
   return { base: `recorded/${m[1]}/${m[2]}.stems`, urls, skip: m[4] === undefined ? null : +m[4], band: r, step: m[2] as TempoStep };
 }
 
+/**
+ * D1381: does this sound play the player's line from the recording (POP CHOIR, DDSP STRINGS), or live over the recorded band
+ * (an `also` sound: DDSP STRINGS + YOU)? The game's gate for PreparedLine (BenchApp); before D1381 any set of stems made one, so
+ * DDSP STRINGS + YOU sounded the recording for the player's line once its files had come. Pure.
+ */
+export function playsPreparedLine(id: string, sound: string): boolean {
+  const r = bandFor(id, sound);
+  return !!r?.prepared && r.sound === sound;
+}
+
 /** D1360: the player's line sung in advance for a run (one voice played on a `prepared` piece at one of its steps), or null. */
 export function preparedUrl(id: string, sound: string, bpm: number, played: readonly number[] | null): string | null {
   const r = bandFor(id, sound);

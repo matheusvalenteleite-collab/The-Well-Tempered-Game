@@ -1,6 +1,6 @@
 import "./drum-presets-link.ts";
 import { createPortal } from "react-dom";
-import { PLAYER_LIFT_DB, RecordedBand, bandFor, isStems, loadRecorded, recordedFailed, recordedReady, recordedSeconds, recordedUrl, type BandAudio } from "./game/recorded-band.ts";
+import { PLAYER_LIFT_DB, RecordedBand, bandFor, playsPreparedLine, isStems, loadRecorded, recordedFailed, recordedReady, recordedSeconds, recordedUrl, type BandAudio } from "./game/recorded-band.ts";
 import { PreparedLine } from "./game/prepared-line.ts";
 import { recordedVoicesNow, setRecordedVoices } from "../touch/sound.ts";
 /**
@@ -858,7 +858,8 @@ export function BenchApp() {
         g.recBand = new RecordedBand(ch, buf, recordedSeconds(f.id, g.bpm, presetById(soundNow).id), late ? g.tickAt(ch.ctx.currentTime + g.lookS()) : -Infinity);
         if (!ls) ch.mine.gain.value *= 10 ** (PLAYER_LIFT_DB / 20);
         // D1360, D1364: the player's line sung in advance (prepared-line.ts), its own track in the set (until it arrives, the live singer).
-        if (!ls && isStems(buf) && buf.skip !== null) g.prepLine = new PreparedLine(ch, buf, buf.skip);
+        // D1381: only on a sound that plays it prepared; an `also` sound (DDSP STRINGS + YOU) keeps the player's line live over the band.
+        if (!ls && isStems(buf) && buf.skip !== null && playsPreparedLine(f.id, presetById(soundNow).id)) g.prepLine = new PreparedLine(ch, buf, buf.skip);
       };
       const ready = recordedReady(rurl, ch.phone);
       if (ready) take(ready, false);
