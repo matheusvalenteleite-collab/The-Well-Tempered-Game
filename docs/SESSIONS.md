@@ -7,7 +7,7 @@ another session messages it (the remote tools' send_message); the owner never ne
 
 | session (title) | id | works on | decision numbers |
 |---|---|---|---|
-| Coordinator 4 (instrument work) | session_01G74UPBSEzETUCXxZJcx5i5 | hands its role to Coordinator 3 once its night sessions report (D1372); was: coordinator for the instrument work from 4 Dec night; launched the three night sessions below | none |
+| Coordinator 4 (instrument work) | session_01G74UPBSEzETUCXxZJcx5i5 | RETIRED 4 Dec night: handed its threads to Coordinator 3 (owner: "i'll hand over"; D1372); was: coordinator for the instrument work from 4 Dec night; launched the three night sessions below | none |
 | Night revamp: instruments, selection, playing (Opus 5.5) | session_01G74UPEcpJibETdwZgjk5mL | owner 4 Dec night: report docs/reports/INSTRUMENT-REVAMP-NIGHT.md plus obvious fixes on dev (incl. removing the BUSONI switch); sound changes on a listening page, NOT deployed | D1400-D1449 |
 | Night research: French harpsichord ornaments (Opus 5.5) | session_01G74UPDurxyDQzD8odauudk | research only: docs/research/FRENCH-ORNAMENTS-HARPSICHORD.md | D1450-D1459 |
 | Night report: harpsichord slim vs full (Sonnet 5.5) | session_01G74UPFJ6DZVCkXtqjX66NF | report only: docs/reports/HARPSICHORD-SLIM-VS-FULL.md | none |
