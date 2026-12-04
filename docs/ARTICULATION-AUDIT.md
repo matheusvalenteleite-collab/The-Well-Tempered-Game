@@ -1,5 +1,12 @@
 # Articulation audit (4 Dec 2026)
 
+> **Cover note for the owner, from the author.** I recommend yes to all three questions.
+> 1. **Should Bach's own marks always win?** Today a later step can quietly cancel the slurs and dots from Bach's print or Busoni's edition (it happens in the Mass on CAPELLA). I recommend this order: Bach's marks first, then the articulation decided from the music itself, then each instrument's habits. Fixing it is cheap and changes nothing you have already approved, apart from the Mass on CAPELLA, where you would hear before and after.
+> 2. **Can "articulation by the music" become the default for every piece and every sound?** This is what you liked on the organ fugues: repeated notes clearly separated, leaps a little, steps hardly at all, and the subject phrased the same at every entry. Yes, but only after three small repairs: the layer order above, the beat counting in 3/8 and 6/8, and recognising inverted or stretched entries. Each family of instruments must also play it its own way: bows and tongues, not organ gaps. You would hear it on one listening page, checked by machine first, before anything ships.
+> 3. **Should Busoni's piano edition stop being the hidden default on harpsichord and organ?** I recommend making it a choice you pick where you play, not something behind the Settings switch, with Bach's print always on.
+>
+> Nothing changes until you say so. The summary below gives the reasons; section E gives the cost of each step.
+
 Read-only audit of how the game decides how long each note is held (articulation). Nothing was changed in the code or the sound.
 Code paths are given so a builder can act; the owner can read the summary alone.
 
