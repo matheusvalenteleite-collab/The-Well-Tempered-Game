@@ -115,16 +115,20 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
   // D522 CHORINHO: the flute's, the clarinet's, the guitars' and the piano's.
   if (presetId === "salsa" || presetId === "chorinho") {
     const smp = patch?.sample;
-    return smp === "brassTrumpet" || smp === "brassTrombone" ? "brass" : smp === "trialFlute" ? "flute" : smp === "trialClarinet" ? "reed" : smp === "jazzBass" ? "bass" : smp === "choroGuitar" ? "plucked" : "piano";
+    // D1405: CHORINHO's bandolim (the rockGuitar recording) a plucked string's grace, no longer the piano's.
+    return smp === "brassTrumpet" || smp === "brassTrombone" ? "brass" : smp === "trialFlute" ? "flute" : smp === "trialClarinet" ? "reed" : smp === "jazzBass" ? "bass" : smp === "choroGuitar" || smp === "rockGuitar" ? "plucked" : "piano";
   }
   // D523: ABBEY ROAD's piano the piano's, the guitars and the bass a finger sliding along the string.
-  if (presetId === "abbeyRoad" || presetId === "beatles") return patch?.sample === "piano" ? "piano" : "bass";
+  // D1405 (night revamp; "classical instruments play only as their players can", D1108): the trumpet a brass player's lip,
+  // the singer a singer's (they slid like a bass guitar). The electric and synthesized voices (Hammond, Moog) are free (D1108): as before.
+  if (presetId === "abbeyRoad" || presetId === "beatles") return patch?.sample === "piano" ? "piano" : patch?.sample?.startsWith("brass") ? "brass" : patch?.sample?.startsWith("voice") ? "voice" : "bass";
   // D525: KRAUTROCK's likewise, its combo organ an organ's. D1017: its synthesizer (the synth lane) a synthesizer's portamento and
   // its Moog bass the bassist's slide (a step glided, a wider move struck afresh: a portamento over a leap stayed 30-40 cents
   // flat for most of the note, measured), no longer the organ's coulé and mordent (the combo organ, unseated now, an organ's).
   if (presetId === "krautrock") return patch?.sample === "piano" ? "piano" : patch?.sample ? "bass" : patch?.lane === "organ" ? "organ" : patch?.lane === "synth" ? "synth" : "bass";
   // D521: BOSSA NOVA's, likewise: the flutist's slur, the guitarist's quick ornament (a plucked grace), the bassist's slide, the piano's.
-  if (presetId === "bossaNova") return patch?.sample === "trialFlute" ? "flute" : patch?.sample === "bossaGuitar" ? "plucked" : patch?.sample === "jazzBass" ? "bass" : "piano";
+  // D1405: its alto flute (bossaAltoFlute) the flutist's and its sax the reed player's (both had the piano's grace notes).
+  if (presetId === "bossaNova") return patch?.sample === "trialFlute" || patch?.sample === "bossaAltoFlute" ? "flute" : patch?.sample === "bossaSax" ? "reed" : patch?.sample === "bossaGuitar" ? "plucked" : patch?.sample === "jazzBass" ? "bass" : "piano";
   // D588: VAUDEVILLE's the player's instrument's own: the xylophone's quick grace (a mallet's), the clarinet's and the bassoon's
   // reed, the bass trombone's lip. D589: FLUTE & HARP's the flutist's slur, the harpist's plucked grace, the strings' bow.
   if (presetId === "accordion") return "reed"; // D1263
@@ -151,6 +155,13 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
       return "brass";
     case "vocalSynth":
     case "soloVoices":
+      return "voice";
+    // D1406: the singers had no family and fell to the chip's glide and arpeggio: a singer's portamento; CAPELLA's continuo cello bowed.
+    case "capella":
+    case "capellaChoir":
+    case "capellaRec":
+      return patch?.bow ? "bowed" : "voice";
+    case "popChoir":
       return "voice";
     case "traverso":
       return "flute";

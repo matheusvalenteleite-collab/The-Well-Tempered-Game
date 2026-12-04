@@ -279,7 +279,7 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
       }
       if (MECH.glenn) {
         const now = self.chip.ctx.currentTime;
-        const cap = overHoldS(pid);
+        const cap = overHoldS(pid, (sv?.v ?? voiceV).patch); // D1405: per voice, not per band
         const min = gPos > 1 && cap > 0 ? slurRingS(pid) : GLENN.minRingS;
         if (cap > 0) self.rings.add({ k: h.k, holder: o, stops: o.sounds, min: now + min, max: now + Math.max(cap, min) });
         // D427: on a bowed string a two-thumb join is a bow change: the note given way to stops at the change (chip.ts giveWay).
