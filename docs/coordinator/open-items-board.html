@@ -1,72 +1,125 @@
-<title>WTC Open Items</title>
+<title>WTC Coordinator</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: one column, three sections: needs you, to read or hear, running. Warm paper, ink text, one oxblood accent. */
-:root{--bg:#f6f3ee;--fg:#1f1b18;--muted:#6b6259;--card:#fffdf9;--line:#ddd5c8;--accent:#8a2a2a;--ok:#2f6b4a;--wait:#8a6a1a;--font:'Source Serif 4',Georgia,serif;--ui:'Inter',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171412;--fg:#ece5da;--muted:#a39a8e;--card:#201c19;--line:#3a332d;--accent:#e08a7a;--ok:#7fc29b;--wait:#d9b25a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171412;--fg:#ece5da;--muted:#a39a8e;--card:#201c19;--line:#3a332d;--accent:#e08a7a;--ok:#7fc29b;--wait:#d9b25a;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px;line-height:1.5;font-size:17px}
-main{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:28px}
-h1{font-size:1.6rem;margin:0;text-wrap:balance}
-.stamp{font-family:var(--ui);font-size:.8rem;color:var(--muted);margin:4px 0 0}
-h2{font-family:var(--ui);font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:10px;min-width:0}
-.item h3{font-size:1.05rem;margin:0 0 4px}
-.item p{margin:4px 0;font-size:.98rem}
-.item a{color:var(--accent);word-break:break-word}
-.tag{font-family:var(--ui);font-size:.72rem;color:var(--muted);display:block;margin-top:6px}
-.empty{color:var(--muted);font-style:italic;margin:0}
+/* Layout: one narrow column. Top: a count of what waits. Then question cards grouped by topic, one tap to answer. Below: things to open, things running (folded). */
+:root{--bg:#f4f2ee;--fg:#1d1b19;--muted:#6a645d;--card:#fffefb;--line:#d9d3c9;--accent:#1f4e79;--accent-fg:#fff;--ok:#2b6b47;--okbg:#e3efe7;--warn:#8a5a00;--font:'Inter',system-ui,sans-serif;--head:'Space Grotesk','Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#ebe8e3;--muted:#9d978f;--card:#1e2125;--line:#33373c;--accent:#7fb2e0;--accent-fg:#10161c;--ok:#8fd1a8;--okbg:#1d2b23;--warn:#e0b25a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--fg:#ebe8e3;--muted:#9d978f;--card:#1e2125;--line:#33373c;--accent:#7fb2e0;--accent-fg:#10161c;--ok:#8fd1a8;--okbg:#1d2b23;--warn:#e0b25a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+main{max-width:34rem;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--head);font-size:1.5rem;margin:0}
+.count{font-family:var(--head);font-size:2.4rem;line-height:1;margin:6px 0 0}
+.sub{color:var(--muted);font-size:.85rem;margin:4px 0 0}
+h2{font-family:var(--head);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.group{display:flex;flex-direction:column;gap:8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.q.done{background:var(--okbg);border-color:transparent}
+.q p{margin:0 0 4px}
+.ask{font-weight:600}
+.rec{color:var(--muted);font-size:.9rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button.rec-btn{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.answer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;color:var(--ok);font-weight:600}
+.answer button{min-height:36px;padding:0 12px;font-weight:500;border-color:var(--line);color:var(--muted)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+details p{font-size:.9rem;color:var(--muted);margin:6px 0 0}
+a{color:var(--accent);word-break:break-word}
+.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;min-width:0}
+.row b{display:block}
+.row span{color:var(--muted);font-size:.9rem}
+.empty{color:var(--muted);font-style:italic}
+.note{color:var(--muted);font-size:.8rem}
 </style>
 <main>
 <header>
-<h1>Well-Tempered Game: open items</h1>
-<p class="stamp">Kept by the coordinator. Updated 4 Dec 2026, evening. Reload for the latest.</p>
+<h1>WTC Coordinator</h1>
+<p class="count" id="count">8</p>
+<p class="sub" id="countlabel">questions waiting for you</p>
+<p class="sub">Updated 4 Dec, evening. Tap an answer; I read it next time you write to me.</p>
 </header>
 
 <section>
-<h2>Needs you now</h2>
-<div class="item"><h3>Harpsichord: three decisions and one conflict</h3><p>(1) Full recordings after a one-page listening test, yes or no. (2) Performance layer in small steps, yes or no. (3) Research on French ornament practice (Opus 5.5 to judge, Sonnet 5.5 to gather), yes or no. Conflict: your wish for the same harpsichord everywhere against the rule that each piece has its own default sound.</p><p><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/HARPSICHORD-REPORT.md">Read the report</a></p></div>
-<div class="item"><h3>Articulation: three yes/no answers</h3><p>Bach's marks always win; articulation by the music becomes the default after three repairs; Busoni becomes a visible choice. Author recommends yes to all three.</p><p><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/ARTICULATION-AUDIT.md">Read the audit</a></p></div>
-<div class="item"><h3>Vocal repairs: now, later or never</h3><p>Coordinator recommends later, behind the instrument work.</p><p><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/VOCAL-ANALYSIS.md">Read the analysis</a></p></div>
+<h2>Harpsichord</h2>
+<div class="group" id="g-harp"></div>
+</section>
+<section>
+<h2>Articulation</h2>
+<div class="group" id="g-art"></div>
+</section>
+<section>
+<h2>Voices</h2>
+<div class="group" id="g-voc"></div>
 </section>
 
 <section>
-<h2>To read or to hear</h2>
-<div class="item"><h3>GUITAR QUARTET: parked (you heard round 2 on 4 Dec)</h3>
-<p>No longer a piano. Still lacklustre and rigid (BWV 998). Filed in the backlog as a low-priority instrument issue. It does not go into the game or the sound picker for now.</p>
-<p><a href="https://claude.ai/artifact/RBvpZ7RTQfDKRGJfTyHgFQ">Open round 2</a> · <a href="https://claude.ai/artifact/MtajW2shoSnCMbpEKLAJLh">old page (round 1)</a></p>
-<span class="tag">Nothing for you to do.</span></div>
-<div class="item"><h3>Guitar findings: why line-up A sounded like a piano</h3>
-<p>Three players shared one recording, no articulation was applied, and the old check could not tell a piano from a guitar.</p>
-<p><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/GUITAR-QUARTET-FINDINGS.md">Read the findings</a></p></div>
-<div class="item"><h3>How the game knows each piece (storage and articulation layers)</h3>
-<p>Where notes, tempo, ornaments and articulation live; which pieces have what. Written by a helper, first pass.</p>
-<p><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/PIECE-KNOWLEDGE-REPORT.md">Read the report</a></p></div>
-<div class="item"><h3>Three reports you have not read yet</h3>
-<p><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/STRINGS-GAMEPLAY-REPORT.md">Strings gameplay</a> · <a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/ARTICULATION-REPORT.md">Articulation</a> · <a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/INSTRUMENTS-REPORT.md">Game instruments</a></p>
-<span class="tag">The coordinator can give a short summary of each on request.</span></div>
+<h2>Open and read when you like</h2>
+<div class="row"><b><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/HARPSICHORD-REPORT.md">Harpsichord report</a></b><span>Cover note at the top.</span></div>
+<div class="row"><b><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/ARTICULATION-AUDIT.md">Articulation audit</a></b><span>Cover note at the top.</span></div>
+<div class="row"><b><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/VOCAL-ANALYSIS.md">Vocal analysis</a></b><span>Cover note at the top.</span></div>
+<div class="row"><b><a href="https://claude.ai/artifact/RBvpZ7RTQfDKRGJfTyHgFQ">Guitar quartet, round 2</a></b><span>Parked. Nothing to do.</span></div>
 </section>
 
 <section>
 <h2>Running now</h2>
-<div class="item"><h3>Articulation audit: finished (Opus 5.5); author adding a cover note for you</h3>
-<p>Checks whether the "by the music" layer is sound and can be used for every instrument and piece; finds the mess; ranks the cleanup. It will also explain what Bach's 1751 print of the Art of Fugue marks. Output: docs/ARTICULATION-AUDIT.md.</p>
-<span class="tag">Layer 2 stays off for new pieces until you approve after this.</span></div>
-<div class="item"><h3>Vocal analysis: finished (Opus 5.5); author adding a cover note for you</h3>
-<p>What CAPELLA version B changed and why the voices sound poor; a fix plan. Output: docs/VOCAL-ANALYSIS.md.</p></div>
-<div class="item"><h3>Consultant, check-in 1 (Opus 5.5, read-only)</h3>
-<p>Hired 4 Dec. Checks how the workflow is going, usage waste and missed opportunities. Output: docs/consultant/CHECKIN-1.md, with a cover note for you. Another check-in later if we keep working.</p></div>
-<div class="item"><h3>Harpsichord report: finished (Sonnet 5.5)</h3>
-<p>Decisions are listed under Needs you now.</p></div>
-<div class="item"><h3>GUITAR QUARTET (builder)</h3>
-<p>Parked by you. The guitar session was told to stop and write up what it learned.</p></div>
-<div class="item"><h3>GENERATED VOICES picker group (builder)</h3>
-<p>New group in the sound picker. No sound change. You will get the path to it when it is live.</p></div>
+<div class="row"><b>Consultant, check-in 1</b><span>Opus 5.5, read-only. Its cover note will come here.</span></div>
+<div class="row"><b>Generated voices group in the sound picker</b><span>Builder. You get the path when it is live.</span></div>
 </section>
 
 <section>
-<h2>Coming up</h2>
-<div class="item"><p>About 6-7 Dec: you decide whether the main account adopts the lighter coordinator setup. The coordinator brings a one-line cost and saving summary.</p>
-<p>Tempo slider is lower priority. Harpsichord unification and Clavier-Übung III tempos wait in the backlog.</p></div>
+<h2>Later</h2>
+<p class="note">About 6-7 Dec: whether the main account adopts the light coordinator setup. Tempo slider and the guitar quartet are low priority.</p>
 </section>
 </main>
+
+<script>
+// Questions live here. Answers live in the shared database, one document per question id.
+var Q=[
+{id:"h1",g:"g-harp",ask:"Use full harpsichord recordings, after one listening test?",rec:"Yes. Slim stretches neighbouring notes, which may add to the robotic sound.",why:"Slim is the phone-sized set: mono, lower quality, only every third key recorded. Full is every key, stereo. A test page plays both; you choose by ear.",o:["Yes","No"],r:"Yes"},
+{id:"h2",g:"g-harp",ask:"Build the performance layer in small steps?",rec:"Yes. About one Sonnet 5.5 session per step, each with an A/B listening page.",why:"Chord spreading, held broken chords, uneven timing, two keyboards in more pieces. These are already researched.",o:["Yes","No"],r:"Yes"},
+{id:"h3",g:"g-harp",ask:"Research French ornament practice first?",rec:"Yes, but after the 5-hour limit resets. Opus 5.5 judges, Sonnet 5.5 gathers sources. Read-only, a few thousand tokens.",why:"The repository has almost nothing on notes inégales, port de voix or the French trill. A design comes to you before any build.",o:["Yes, now","Yes, after reset","No"],r:"Yes, after reset"},
+{id:"h4",g:"g-harp",ask:"Same harpsichord everywhere, or each piece keeps its own default sound?",rec:"Same harpsichord wherever a piece uses harpsichord; other sounds keep their per-piece defaults.",why:"Your 4 Dec wish and the older rule (D246) conflict.",o:["Same everywhere","Per piece","Recommended mix"],r:"Recommended mix"},
+{id:"a1",g:"g-art",ask:"Bach's printed marks always win over anything else?",rec:"Yes.",why:"Today the music-based layer can cancel printed marks. This puts printed marks first, then the music, then instrument habits.",o:["Yes","No"],r:"Yes"},
+{id:"a2",g:"g-art",ask:"Make articulation by the music the default, after three repairs?",rec:"Yes. Repairs: order, counting 3/8 and 6/8, inverted or stretched entries. One machine-checked listening page before anything ships.",why:"You would hear it first. Nothing changes in the game until you approve.",o:["Yes","No"],r:"Yes"},
+{id:"a3",g:"g-art",ask:"Busoni becomes a visible choice, not a hidden setting?",rec:"Yes.",why:"Your rule: nothing to try hides behind settings.",o:["Yes","No"],r:"Yes"},
+{id:"v1",g:"g-voc",ask:"Repair the voices now, later or never?",rec:"Later, behind the instrument work.",why:"Cheap repairs first: fix the click, oboe d'amore, singers' notes at higher quality. 2-3 Sonnet sessions and two listening pages.",o:["Now","Later","Never"],r:"Later"}
+];
+var answers={};
+var $=function(i){return document.getElementById(i)};
+function render(){
+  var waiting=0;
+  Q.forEach(function(q){var el=$("q-"+q.id);if(!el){el=document.createElement("div");el.id="q-"+q.id;$(q.g).appendChild(el)}
+    var a=answers[q.id];if(!a)waiting++;
+    el.className="q"+(a?" done":"");el.textContent="";
+    var p=document.createElement("p");p.className="ask";p.textContent=q.ask;el.appendChild(p);
+    if(a){var d=document.createElement("div");d.className="answer";var s=document.createElement("span");s.textContent="You said: "+a;d.appendChild(s);
+      var b=document.createElement("button");b.textContent="Change";b.onclick=function(){save(q.id,null)};d.appendChild(b);el.appendChild(d);}
+    else{var r=document.createElement("p");r.className="rec";r.textContent="I recommend: "+q.rec;el.appendChild(r);
+      var bs=document.createElement("div");bs.className="btns";
+      q.o.forEach(function(o){var b=document.createElement("button");b.textContent=o;if(o===q.r)b.className="rec-btn";b.onclick=function(){save(q.id,o)};bs.appendChild(b)});
+      el.appendChild(bs);
+      var dt=document.createElement("details");var sm=document.createElement("summary");sm.textContent="Why";dt.appendChild(sm);var w=document.createElement("p");w.textContent=q.why;dt.appendChild(w);el.appendChild(dt);}
+  });
+  $("count").textContent=waiting;
+  $("countlabel").textContent=waiting===0?"nothing waiting for you":(waiting===1?"question waiting for you":"questions waiting for you");
+}
+var coll=null;
+function save(id,val){
+  if(val===null){delete answers[id]}else{answers[id]=val}
+  render();
+  if(coll){coll.doc(id).set({answer:val,at:Date.now()}).catch(function(){})}
+}
+render();
+(async function(){
+  try{
+    var db=await claude.use("db");if(!db)return;
+    coll=db.collection("answers");
+    coll.onSnapshot(function(snap){
+      var m={};snap.docs.forEach(function(d){var v=d.data();if(v&&v.answer)m[d.id]=String(v.answer)});
+      answers=m;render();
+    },function(){});
+  }catch(e){}
+})();
+</script>
