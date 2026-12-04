@@ -3,10 +3,54 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## To do (Sounds, medium): the BUSONI'S MARKINGS switch removed; Busoni always on (owner, 4 December 2026, 19:00)
+
+The owner, 4 December, 19:00: "REMOVE the BUSONI'S MARKINGS switch (src/bench/BenchApp.tsx:2218; readings.ts busoniOn/setBusoniOn); always on." A plain code change for Sonnet 5.5, to start after the usage reset (the owner was at 94%). CONFLICT? D393: D393 let the player turn Busoni's reading off in settings. His Q2 (what Busoni-off does now, explained in chat) and his unanswered question a3 (Busoni as a visible choice) belong to this item.
+
+## To do (Sounds, high): DUB, split from BERLIN SCHOOL, both kept (owner, 4 December 2026)
+
+The owner, 4 December: "BERLIN SCHOOL: split from DUB and keep both. BERLIN SCHOOL may still be improved and become worth keeping. DUB is a great new idea to start working on." Until now the two were one unbuilt idea in the batch item "Instrument gestures, by batches" (echo throws and drop-outs by gesture, reusing TOMITA's throw).
+
+## To do (Process, high): the 5-hour limit's timing, for the token-usage audits (owner, 4 December 2026)
+
+The owner, 4 December: "At 18:05 we were at 57% of the 5-hour limit, an hour after it started (~17:00). Highly relevant for the token-usage audits." Logged in docs/coordinator/USAGE-LOG.md.
+
+## To do (Process, medium): review the cap of two Opus 5.5 sessions at once (owner, 4 December 2026)
+
+The owner, 4 December: "Reconsider the 'two Opus 5.5 sessions at once' cap (pro account, may be too restrictive); kept for now. Review soon." The cap is in CLAUDE.md under Working style.
+
+## To do (Process, high): an Opus 5.5 consultant for check-ins (owner, 4 December 2026)
+
+The owner, 4 December: "hire an Opus 5.5 consultant for a check-in now, and another later if we continue working. Reports come with their own cover note from the author; coordinator does not summarise them."
+
+## To do (Process, high): the board and the project's teams in detail (owner, 4 December 2026)
+
+The owner, 4 December: "Board: add 'don't know' to every question and a note box everywhere (done v10); work out the project's teams in detail, step by step (draft docs/coordinator/ORG.md; the board shows team and author on each item)."
+
+The owner again, 4 December: "Board is now a plain information page; questions go in the chat numbered Q1.., answered in chat (v12)."
+
+## PARKED: hire professionals for the board (design, build) (owner, 4 December 2026)
+
+The owner, 4 December: "Board: hire professionals to work on the board (design, build). Parked; start nothing."
+
+## To do (Sounds, high): ornaments across the whole game (owner, 4 December 2026)
+
+The owner, 4 December: "Ornaments are TWO jobs: (1) improve ornaments across the whole game, all or most instruments, maybe Bach's table only; (2) harpsichord-specific French practice (Couperin, Rameau) with richer ornament mechanics than other instruments. Board cards c1, c2." His answer (Q3, 4 December): start with the ornaments across the whole game; never call it 'Job 1' or 'Job 2'. His observations: mordents at a note's start are hard or impossible; any player ornament takes time to be recognised, so it cannot be placed at will; the player should be able to ornament, release, and ornament the same note again (impossible now). Related: the trills items below.
+
+## To do (Sounds, high): HARPSICHORD, the centre of the instrument work (owner, 4 December 2026)
+
+The owner, 4 December: "HARPSICHORD is a centre of attention of the instrument work: intense ornamentation of melody lines with all the historical practice (play like a French harpsichordist using the gameplay mechanics). Current samples not great, not awful; sounds ok when the piece has articulation. Wants a follow-up report: what is the difference between slim and full, and what would it take."
+
+The owner again, 4 December (answers on the board): harpsichord FULL recordings after the A/B test = yes; performance layer in small steps = yes; French ornament research = yes (Q4), AFTER the 5-hour limit resets (Opus 5.5 judge, Sonnet 5.5 gather; nothing started); the same harpsichord wherever a piece uses harpsichord, other sounds keep per-piece defaults (recommended mix); Bach marks always win = yes; voice repairs = later. Still unanswered: articulation by the music as the default, and Busoni as a visible choice. CONFLICT? D246: D246 gave each piece its own sound; the same harpsichord everywhere needs the owner's ruling.
+
 ## PARKED: GUITAR QUARTET (D1390; owner, 4 Dec 2026: "Park as an instrument issue; do NOT add it to the game or picker yet; not a priority")
+
+The owner again, 4 December: GUITAR QUARTET line-up B, which had more articulation, sounded much better, so articulation really improves the game. The clips: all guitars too alike (they need distinct players and guitars); articulation absent; line-up A on the C-sharp minor fugue sounded like a piano (an error: find the root cause and fix the machine check). He wants a report on how the knowledge of each piece (and dev mode) is structured. Also, no longer piano, but still lacklustre and rigid (BWV 998 sounds stiff); more articulation helped. Park as an instrument issue; do NOT add it to the game or picker yet; not a priority. CONFLICT? D1390: D1390 records a build started on 4 December.
 
 Listening page: https://claude.ai/artifact/MtajW2shoSnCMbpEKLAJLh (six clips). Decide: five-voice line-up A or B. Then steps 3-5 of docs/design/GUITAR-QUARTET-PLAN.md (picker, registration, gestures, deploy). Preset is in PROTOTYPES only, nothing shipped.
 ## To do (Process, medium): a medium-detailed articulation report from the expert workers (owner, 4 December 2026)
+
+The owner again, 4 December: the articulation 5-piece test (his Q1: five random pieces with no articulation today, each against its by-the-music version): "moderately positive, but sometimes dubious. not impressed, but there was progress." He also asked the articulation team to explain the period-style rules (docs/ARTICULATION-PERIOD-RULES.md).
 
 The owner, 4 December: he wants a medium-detailed ARTICULATION report from the expert workers: the articulation for specific pieces, and the general articulation knowledge the game uses everywhere, including pieces without a specific study. The experts know his style and goals; they may send short doubts through the coordinator. Instrument work first.
 
@@ -410,6 +454,8 @@ how many suites, picture-worlds, rights (Partita 1 metadata oddity; CC BY-SA fil
   with the instrument research session where a sound itself changes; a listening page before shipping.
 
 ## Instrument gestures, by batches (agreed 24 November 2026; the owner is short of tokens)
+
+The owner again, 4 December: SID 64: do not retire it fully; move it to developer mode for now.
 
 **Batch order changed (D1152, 1 Dec 2026):** Batch 3 is the synthesizers and chips; 4 voices and winds; 5 brass, organ, harpsichord,
 piano. Design: docs/design/GESTURES-MAP.md (D1152-D1153).
