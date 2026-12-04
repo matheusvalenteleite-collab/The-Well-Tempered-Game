@@ -1,5 +1,7 @@
 # Coordinator handoff (2 Dec 2026, evening): from the first coordinator to the next
 
+> **4 Dec:** on the second account the owner now talks to a light coordinator on Sonnet (docs/coordinator/COORDINATOR.md, D1380). This file stays the main account's handoff.
+
 Read CLAUDE.md, docs/SESSIONS.md, docs/BACKLOG.md (top items), and the waiting page https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz
 (owned by the owner's account; republish it with the Artifact tool's `url` after reading it). The owner talks ONLY to the coordinator.
 
