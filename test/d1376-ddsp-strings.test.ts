@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { playerSound, presetById } from "../src/touch/sound.ts";
 import { soundFor } from "../src/touch/piece-sound.ts";
-import { RECORDED_BANDS, preparedUrl, recordedSeconds, recordedUrl, stemUrls } from "../src/bench/game/recorded-band.ts";
+import { RECORDED_BANDS, playsPreparedLine, preparedUrl, recordedSeconds, recordedUrl, stemUrls } from "../src/bench/game/recorded-band.ts";
 import { stepTempi } from "../src/bench/tempo-steps.ts";
 import { resolveTuning } from "../src/touch/instrument-tuning.ts";
 import { bowedNow } from "../src/bench/bowing.ts";
@@ -64,4 +64,13 @@ test("D1376: the files for every step, line and mix; the player's prepared line 
   assert.equal(recordedUrl(P, "stringConsort", stepTempi(P)!.default, [1], false), null, "STRING CONSORT stays live");
   assert.equal(recordedUrl(P, "ddspYou", stepTempi(P)!.default, [1], false, { mute: [2] }), null, "a voice muted");
   assert.ok(existsSync(`public/${r.prepared!.room}`), "the room");
+});
+
+test("D1381: the game's gate: DDSP STRINGS + YOU's player line is live, DDSP STRINGS' and POP CHOIR's prepared", () => {
+  assert.equal(playsPreparedLine(P, "ddspStrings"), true);
+  assert.equal(playsPreparedLine(P, "ddspYou"), false, "YOU: no PreparedLine, the live instrument");
+  assert.equal(playsPreparedLine(P, "stringConsort"), false);
+  assert.equal(playsPreparedLine("wtc1f01", "popChoir"), true);
+  const src = readFileSync("src/bench/BenchApp.tsx", "utf8");
+  assert.match(src, /buf\.skip !== null && playsPreparedLine\(f\.id, presetById\(soundNow\)\.id\)\) g\.prepLine = new PreparedLine/, "BenchApp gates the prepared line by the sound");
 });

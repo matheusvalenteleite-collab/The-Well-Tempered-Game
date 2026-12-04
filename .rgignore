@@ -1,0 +1,8 @@
+# ripgrep (and the Grep tool) skip the data giants; open them on purpose with `rg --no-ignore`.
+src/**/*-data.ts
+src/**/sample-manifest.ts
+src/**/content/en.json
+src/**/study.en.json
+public/data/**/*.json
+dist/
+node_modules/
