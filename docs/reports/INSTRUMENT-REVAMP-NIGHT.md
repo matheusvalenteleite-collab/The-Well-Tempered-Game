@@ -25,7 +25,7 @@ this session on the dev branch. Nothing was deployed.*
    - the singers of CAPELLA and POP CHOIR slid like a game-console chip (a fast electronic glide). They now slide like singers.
    I left the Hammond organ, the Moog and the mellotron alone: they are electric or synthesized, and your rule leaves those free.
 
-**Listen before anything ships:** LISTENING_LINK_HERE (before/after clips, checked by machine first).
+**Listen before anything ships:** https://claude.ai/artifact/FNZCKUfgPeYshyMUUw6W42 (before/after clips, checked by machine first).
 
 **The three bold ideas I recommend most** (not built; each needs your ear or your yes):
 
@@ -83,7 +83,8 @@ behaved like a guitar. Tonight's fix includes a test that fails if any future ac
 
 Seven families in the picker: INSTRUMENTS (harpsichord, piano, pipe organ), ENSEMBLES (sixteen, three of them only on the Mass),
 GAME CONSOLES (four), SYNTHESIZERS (three), VOICES (two), GENERATED VOICES (three, on a few pieces). Parked or retired, and correctly
-absent: GUITAR QUARTET, ACCORDION, VAUDEVILLE, the lute and clavichord. No picker entry points to a missing sound and no piece's
+absent: GUITAR QUARTET, ACCORDION, VAUDEVILLE, the lute and clavichord. (Your verdicts of 4 December night, recorded by the coordinator, take DDSP STRINGS and DDSP STRINGS + YOU out of the
+picker and SID 64 to the developer view at the next release; that work is queued for a builder after this session.) No picker entry points to a missing sound and no piece's
 default points to a withdrawn one; old saved choices of withdrawn sounds fall back safely.
 
 My reading of the roster against your taste (authentic Baroque, real instruments, decided by ear):
@@ -148,4 +149,9 @@ What was wrong is fixed tonight (Cover note, point 3). What remains, as proposal
 - Done on dev, safe to ship: D1401-D1404 (picker). Waiting for the owner's ear: D1405-D1406 (the page above).
 - Not done, proposals: CAPELLA/POP CHOIR sway (touch-expr.ts TOUCH_KINDS), FLUTE & HARP strings' bow (touch-expr.ts holdMode, "band"
   kind; chains.ts), brass/sax trill voice (shake-voice.ts), the selection marks (SoundSelect.tsx, Selection.tsx), the three ideas.
+- The listening page's machine checks: docs/reports/INSTRUMENT-REVAMP-NIGHT-checks.json (8 pairs, all passed; nobody has listened).
+  Two notes from building it: (1) a join only changes the sound when the old thumb stays down a moment after the new one lands; the
+  gesture renderer (tools/touch/gesture/render-hands.cjs) lifts the old thumb at once, so A and B were identical (-89 dB) until the
+  render lifted it 0.25 s later. Any future check of joins needs that overlap. (2) Pair 8's band is SOLO VOICES standing in for POP
+  CHOIR's pre-recorded band (that band is not in the render path); the player's singer is the real one.
 - Audit notes kept in this file; the helpers' working files were in the session's scratchpad (temporary).

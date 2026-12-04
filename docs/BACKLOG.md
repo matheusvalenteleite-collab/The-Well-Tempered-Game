@@ -3,6 +3,9 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Waiting for the owner's ear (Sounds, high): the night's instrument repairs, D1405-D1406 (4-5 December 2026)
+
+On the dev branch, not deployed. The band players who joined or slid like another instrument (trumpets, flutes, sax, singers, the bandolim; CAPELLA's and POP CHOIR's singers) now do it as their own players would. Listening page (8 before/after pairs, machine-checked): https://claude.ai/artifact/FNZCKUfgPeYshyMUUw6W42. If he says no to some, revert those lines in slide-sound.ts / glenn.ts (D1405 row). The picker repairs D1401-D1404 need no listening and may ship with the next deploy. Report: docs/reports/INSTRUMENT-REVAMP-NIGHT.md.
 
 ## To do (Sounds, next release): DDSP STRINGS and DDSP STRINGS + YOU out of the picker; SID 64 to the developer view; ORNAMENTS AT WILL ships (D1373, owner 4 Dec night)
 
