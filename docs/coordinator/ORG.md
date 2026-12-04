@@ -5,6 +5,7 @@ There are no formal teams yet: each session so far has had one job (docs/SESSION
 
 | team (nick on the board) | who is in it today | state |
 |---|---|---|
+| ornaments (cross-instrument) | nobody yet. Job 1: ornaments across the whole game, by player gesture, Bach's table. Job 2: the harpsichord's own French style (Couperin, Rameau), richer mechanics. | to staff once the owner says go |
 | harpsichord | nobody dedicated. The report was written by the Coordinator (Sonnet 5.5). | to staff once the owner says go |
 | articulation | articulation report (Opus 5.5), articulation audit (Opus 5.5) | research finished; repairs not started |
 | voices | vocal analysis (Opus 5.5); generated-voices picker (Sonnet 5.5); older: POP CHOIR, Baroque ensemble and singers, CAPELLA | analysis done; repairs later |

@@ -4,17 +4,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Cousine:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2efe4;--fg:#1c1c1c;--muted:#6f6b5f;--card:#faf8ef;--line:#cfc9b6;--bar:#1c2f5a;--barfg:#ece8d6;--track:#ddd8c4;--fill:#1c3d7a;--ok:#2e5e3a;--okbg:#e2ead8;
---c-owner:#1c3d7a;--c-harp:#7b2a2a;--c-art:#1f6b6b;--c-voc:#5b3a7a;--c-proc:#2e5e3a;--c-gui:#8a6414;
+--c-owner:#1c3d7a;--c-harp:#7b2a2a;--c-art:#1f6b6b;--c-voc:#5b3a7a;--c-proc:#2e5e3a;--c-gui:#8a6414;--c-orn:#9a4a1a;
 --font:'Cousine','Lucida Console','Courier New',monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--fg:#cfd3dc;--muted:#8089a0;--card:#151b2a;--line:#2a3350;--bar:#22345f;--barfg:#dfe3ee;--track:#222a40;--fill:#7d9fe0;--ok:#8cc79a;--okbg:#17261f;--c-owner:#8fb0f0;--c-harp:#e08a8a;--c-art:#7fd0d0;--c-voc:#c3a0e6;--c-proc:#8cc79a;--c-gui:#e0b860;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1420;--fg:#cfd3dc;--muted:#8089a0;--card:#151b2a;--line:#2a3350;--bar:#22345f;--barfg:#dfe3ee;--track:#222a40;--fill:#7d9fe0;--ok:#8cc79a;--okbg:#17261f;--c-owner:#8fb0f0;--c-harp:#e08a8a;--c-art:#7fd0d0;--c-voc:#c3a0e6;--c-proc:#8cc79a;--c-gui:#e0b860;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--fg:#cfd3dc;--muted:#8089a0;--card:#151b2a;--line:#2a3350;--bar:#22345f;--barfg:#dfe3ee;--track:#222a40;--fill:#7d9fe0;--ok:#8cc79a;--okbg:#17261f;--c-owner:#8fb0f0;--c-harp:#e08a8a;--c-art:#7fd0d0;--c-voc:#c3a0e6;--c-proc:#8cc79a;--c-gui:#e0b860;--c-orn:#e0a070;color-scheme:dark}}
+:root[data-theme="dark"]{--c-orn:#e0a070;--bg:#0f1420;--fg:#cfd3dc;--muted:#8089a0;--card:#151b2a;--line:#2a3350;--bar:#22345f;--barfg:#dfe3ee;--track:#222a40;--fill:#7d9fe0;--ok:#8cc79a;--okbg:#17261f;--c-owner:#8fb0f0;--c-harp:#e08a8a;--c-art:#7fd0d0;--c-voc:#c3a0e6;--c-proc:#8cc79a;--c-gui:#e0b860;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:12px;line-height:1.45;margin:0;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:12px 30px}
 main{max-width:34rem;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .top{background:var(--bar);color:var(--barfg);padding:5px 8px;display:flex;justify-content:space-between;gap:8px}
 .top b{font-weight:700}
 h2{background:var(--bar);color:var(--barfg);font-size:12px;font-weight:700;margin:0 0 6px;padding:2px 8px}
 .m{color:var(--muted)}
-.t-harp{color:var(--c-harp)}.t-art{color:var(--c-art)}.t-voc{color:var(--c-voc)}.t-proc{color:var(--c-proc)}.t-gui{color:var(--c-gui)}.t-owner{color:var(--c-owner)}
+.t-harp{color:var(--c-harp)}.t-art{color:var(--c-art)}.t-voc{color:var(--c-voc)}.t-proc{color:var(--c-proc)}.t-gui{color:var(--c-gui)}.t-orn{color:var(--c-orn)}.q.t-orn{border-left-color:var(--c-orn)}.t-owner{color:var(--c-owner)}
 .nick{font-weight:700}
 .group{display:flex;flex-direction:column;gap:6px}
 .q{border-left:3px solid var(--line);padding:3px 0 3px 8px;min-width:0}
@@ -58,6 +58,7 @@ a{color:var(--fill);word-break:break-word}
 
 <section>
 <h2>teams</h2>
+<div class="tm"><span class="nick t-orn">ornaments</span> <span class="m">cuts across all instruments. No team yet. Two jobs: the whole game, and the harpsichord's own French style.</span></div>
 <div class="tm"><span class="nick t-harp">harpsichord</span> <span class="m">no team yet. The report was written by the coordinator (Sonnet 5.5).</span></div>
 <div class="tm"><span class="nick t-art">articulation</span> <span class="m">report + audit, both Opus 5.5, finished. Repairs not started.</span></div>
 <div class="tm"><span class="nick t-voc">voices</span> <span class="m">vocal analysis (Opus 5.5, finished); generated-voices picker (Sonnet 5.5, live).</span></div>
@@ -66,6 +67,7 @@ a{color:var(--fill);word-break:break-word}
 <div id="n-teams"></div>
 </section>
 
+<section><h2>ornaments</h2><div class="group" id="g-orn"></div></section>
 <section><h2>harpsichord</h2><div class="group" id="g-harp"></div></section>
 <section><h2>articulation</h2><div class="group" id="g-art"></div></section>
 <section><h2>voices</h2><div class="group" id="g-voc"></div></section>
@@ -86,14 +88,15 @@ a{color:var(--fill);word-break:break-word}
 
 <section><h2>note to coordinator</h2><div id="n-general"></div></section>
 </main>
-<div class="ver">v10</div>
+<div class="ver">v11</div>
 <script>
-var T={harp:"harpsichord",art:"articulation",voc:"voices",proc:"process",gui:"guitar"};
+var T={harp:"harpsichord",art:"articulation",voc:"voices",proc:"process",gui:"guitar",orn:"ornaments"};
 var Q=[
 {id:"h1",g:"g-harp",t:"harp",time:"17:20",who:"coordinator",ask:"Use full harpsichord recordings, after one listening test?",rec:"Yes. Slim stretches neighbouring notes, which may add to the robotic sound.",why:"Slim is the phone-sized set: mono, lower quality, only every third key recorded. Full is every key, stereo. A test page plays both; you choose by ear.",o:["Yes","No"],r:"Yes"},
 {id:"h2",g:"g-harp",t:"harp",time:"17:20",who:"coordinator",ask:"Build the performance layer in small steps?",rec:"Yes. About one Sonnet 5.5 session per step, each with an A/B listening page.",why:"Chord spreading, held broken chords, uneven timing, two keyboards in more pieces. Already researched.",o:["Yes","No"],r:"Yes"},
 {id:"h3",g:"g-harp",t:"harp",time:"17:20",who:"coordinator",ask:"Research French ornament practice first?",rec:"Yes, after the 5-hour limit resets. Opus 5.5 judges, Sonnet 5.5 gathers sources. Read-only, a few thousand tokens.",why:"The repository has almost nothing on notes inégales, port de voix or the French trill. A design comes to you before any build.",o:["Yes, now","Yes, after reset","No"],r:"Yes, after reset"},
-{id:"c1",g:"g-harp",t:"harp",time:"17:21",who:"consultant (Opus 5.5)",ask:"Players may add ornaments by gesture on the harpsichord, from Bach's own table only?",rec:"Yes. The game itself never adds a note; the player does, as a French player would.",why:"Keeps your rule (the game adds nothing) and is the improvising on the sound you rank first. Without a yes the harpsichord work cannot start properly.",o:["Yes","No"],r:"Yes"},
+{id:"c1",g:"g-orn",t:"orn",time:"17:21",who:"consultant (Opus 5.5), as you framed it",ask:"Whole game: players add ornaments by gesture, on any instrument, from Bach's own table?",rec:"Yes. The game itself never adds a note; the player does.",why:"Keeps your rule (the game adds nothing by itself) and is the improvising on the sound you rank first. Job 1 of 2: it improves ornaments across most instruments.",o:["Yes","No"],r:"Yes"},
+{id:"c2",g:"g-orn",t:"orn",time:"17:21",who:"coordinator, from your note",ask:"Harpsichord only: go beyond Bach's table, to the French way of Couperin and Rameau, with richer ornament mechanics than other instruments get?",rec:"Yes, research first (this is the research in the harpsichord section below), then a design for you to approve.",why:"Job 2 of 2. The harpsichord is the instrument whose character is its ornament, so it may get more mechanics than the others. Needs sources on French practice; the repository has almost none.",o:["Yes, research first","No"],r:"Yes, research first"},
 {id:"h4",g:"g-harp",t:"harp",time:"17:20",who:"coordinator",ask:"Same harpsichord everywhere, or each piece keeps its own default sound?",rec:"Same harpsichord wherever a piece uses harpsichord; other sounds keep their per-piece defaults.",why:"Your 4 Dec wish and the older rule (D246) conflict.",o:["Same everywhere","Per piece","Recommended mix"],r:"Recommended mix"},
 {id:"a1",g:"g-art",t:"art",time:"17:20",who:"audit (Opus 5.5)",ask:"Bach's printed marks always win over anything else?",rec:"Yes.",why:"Today the music-based layer can cancel printed marks. This puts printed marks first, then the music, then instrument habits.",o:["Yes","No"],r:"Yes"},
 {id:"a2",g:"g-art",t:"art",time:"17:20",who:"audit (Opus 5.5)",ask:"Make articulation by the music the default, after three repairs?",rec:"Yes. Repairs: order, counting 3/8 and 6/8, inverted or stretched entries. One machine-checked listening page first.",why:"You would hear it first. Nothing changes in the game until you approve.",o:["Yes","No"],r:"Yes"},
