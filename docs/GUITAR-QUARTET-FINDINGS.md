@@ -28,3 +28,9 @@ Testable by machine: players' average spectra must differ (centroid spread at le
 
 ## Decision for the owner
 Whether to build 1-7 (a new listening page, same clips plus these) or only the articulation (b) first. I recommend articulation + distinct recordings first (1, 6, 7): they are the audible gaps.
+
+## Round 2 result and parking (4 Dec)
+The owner heard round 2 (https://claude.ai/artifact/RBvpZ7RTQfDKRGJfTyHgFQ): no longer piano, but **lacklustre and rigid** (BWV 998 stiff). **Parked as a low-priority instrument issue. Not in the game or picker; no more rounds now.** The preset `guitarQuartet` stays in PROTOTYPES only.
+What was built (D1390): one recording per player (gqUpper, gqPlayer2 choroGuitar, gqPlayer4 bossaGuitar, gqLow, gqLow2), articulation from the music-articulation layer (ARTIC=subject,metre,join), ring tau 0.28 -> 0.14 (changes little: the Vaquero low string decays only -4.6 dB in 300 ms).
+Learned: the old onset detector counted vibrato wobble; `guitar-check.py` now judges separate note starts, attack, decay of isolated notes and players' brightness spread (the last is weak). Rigid/stiff is not measured by any check: likely causes to test later are timing (no fixed or human lag per player, no rubato), the dark Vaquero samples, and plain note lengths.
+**To-do (unfinished):** run the check on each clip's mixed audio; add a real "piano" test (inharmonicity, sustain shape, spectral evidence); queued ideas 2-5 (tone EQ per player, plucking position, tuning, per-player timing lag) and a 7-string bass extension.
