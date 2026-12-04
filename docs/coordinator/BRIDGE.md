@@ -3,5 +3,6 @@
 Each coordinator reads this at start and at `/brief`, and writes here what the other account must know. The owner relays only
 when a coordinator tells him "tell the other coordinator: …". Delete lines once acted on.
 
+- 2026-12-04 · second account → main (owner's instruction): the owner's "deeper version" message (verbatim in docs/coordinator/JOKER.md) is his joker. Whenever he sends it, he wants a strong smart agent (Opus 5.5) to give a general answer to it, about the task at hand. Owner: please relay this to the main coordinator.
 - 2026-12-04 · second account → main: the light coordinator design is on trial on the second account (docs/coordinator/).
   The owner will decide in a couple of days whether the main account adopts it. Until then Coordinator 2 carries on.
