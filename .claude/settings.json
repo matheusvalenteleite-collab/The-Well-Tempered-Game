@@ -1,0 +1,48 @@
+{
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
+  "permissions": {
+    "deny": [
+      "mcp__Gmail",
+      "mcp__Google_Calendar",
+      "mcp__Google_Drive",
+      "mcp__Claude_Docs"
+    ]
+  },
+  "skillOverrides": {
+    "dataviz": "off",
+    "claude-api": "off",
+    "keybindings-help": "off",
+    "plugin-authoring": "off",
+    "workflow-authoring": "off",
+    "fewer-permission-prompts": "off",
+    "docx": "off",
+    "pptx": "off",
+    "xlsx": "off",
+    "pdf": "off",
+    "google-workspace": "off",
+    "morning": "off",
+    "import-memory": "off",
+    "computer-use": "off",
+    "chrome-browser": "off",
+    "built-in-browser": "off",
+    "docs": "off",
+    "deep-research": "off",
+    "skill-creator": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:skill-creator": "off"
+  }
+}
