@@ -3,6 +3,10 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## WAITING FOR THE OWNER'S EAR: GUITAR QUARTET (D1390, 4 Dec 2026)
+
+Listening page: https://claude.ai/artifact/MtajW2shoSnCMbpEKLAJLh (six clips). Decide: five-voice line-up A or B. Then steps 3-5 of docs/design/GUITAR-QUARTET-PLAN.md (picker, registration, gestures, deploy). Preset is in PROTOTYPES only, nothing shipped.
+
 ## To do: an AI SOUNDS category in sound selection (owner, 3 December 2026)
 
 The owner: "pop choir and all the other new instruments we're creating with these new technologies are to be distinguished as an independent category of instruments in sound selection." So POP CHOIR (AI singers rendered in advance, D1360-D1365), DDSP STRINGS and DDSP STRINGS + YOU (MIDI-DDSP, D1376), and every later sound made with these new technologies (AI-rendered in advance) get their own group in every sound picker (src/bench/SoundSelect.tsx's groups: today POP CHOIR sits under VOICES; the play page's SOUND grid, the pop-up, ⚙ SOUND), named for the owner to approve (e.g. "AI"), with the paths in the blurbs and BACKLOG updated. Needs a decision number from the session that builds it.
