@@ -7,6 +7,7 @@ another session messages it (the remote tools' send_message); the owner never ne
 
 | session (title) | id | works on | decision numbers |
 |---|---|---|---|
+| French harpsichord: listening page (Opus 5.5) | session_01G74UPDyuJEUsJYjLnpRTUV | started 4 Dec night by Coordinator 3 (owner: "yes, start the harpsichord page. but also another piece."): Goldberg Aria + a French Suite 5 movement, A today / B French manner / C B + spread chords; listening page only, nothing to players | D1450-D1459 |
 | Release WTC 3.81 (Sonnet 5.5) | session_01G74UPBSS9Fi7c4PyVGrBtQ | started 4 Dec night by Coordinator 3: ships the approved night repairs, ORNAMENTS AT WILL, DDSP strings out of the picker, SID 64 to the developer view (D1373); safety check first | from BLOCKS.md |
 | Coordinator 4 (instrument work) | session_01G74UPBSEzETUCXxZJcx5i5 | RETIRED 4 Dec night: handed its threads to Coordinator 3 (owner: "i'll hand over"; D1372); was: coordinator for the instrument work from 4 Dec night; launched the three night sessions below | none |
 | Night revamp: instruments, selection, playing (Opus 5.5) | session_01G74UPEcpJibETdwZgjk5mL | DONE 5 Dec: report docs/reports/INSTRUMENT-REVAMP-NIGHT.md (cover note for the owner at the top); picker repairs D1401-D1404 on dev (no listening needed); instrument repairs D1405-D1406 on dev, waiting for the owner's ear: https://claude.ai/artifact/FNZCKUfgPeYshyMUUw6W42; nothing deployed | D1400-D1407 used; D1408-D1449 free |
