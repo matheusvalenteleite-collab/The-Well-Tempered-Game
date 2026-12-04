@@ -60,3 +60,11 @@ to files; nobody polls; the strongest model only for design and anything you wil
   with a written handoff are cheaper and remember better.
 - "One coordinator that has everything under control" is right, provided control comes from **files the workers keep**
   (BACKLOG's top, SESSIONS, five-line reports), not from the coordinator reading everything.
+
+## Results (4 Dec, after A4)
+- `.claude/settings.json` (mail, calendar, Drive, Docs tools denied; unused skills off): an empty cloud session fell from
+  **53,168 to 45,836 tokens** (−14%); locally the skills' descriptions fell from 5,700 to 1,300 tokens.
+- **Auto-compaction is far later than thought:** cloud sessions report a 1,000,000-token window and compact only at
+  **784,000**. `CLAUDE_CODE_AUTO_COMPACT_WINDOW` is reserved: neither a session nor the project file can set it. The owner
+  sets it: the cloud environment menu in a session's title bar → Edit → Environment variables →
+  `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000`. Until then the 150,000-token fresh-start habit is the only brake.
