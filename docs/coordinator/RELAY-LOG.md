@@ -1,0 +1,8 @@
+# Relay log (owner's words next to what the coordinator sent)
+Newest first. Purpose: the consultant and the owner can check the coordinator did not misread him. One row per instruction handed to another session.
+
+| Date | Owner's words (verbatim) | Sent to | What was sent (summary + brief file/session) |
+|---|---|---|---|
+| 4 Dec 19:00 | "i don't remember reading about period-style rules in the articulation report... have the people working on articulation check their report and this message i'm sending them, and answer me back." | articulation test session (session_01BWv9XAGQUam7UwCRJRoM9h) | His message trimmed (omitted nothing of substance) plus a task: write docs/ARTICULATION-PERIOD-RULES.md, 10 lines, answer him. |
+| 4 Dec 18:00 | "i'd like to start by Job 1 ... one info for people working on that job is that right now it seems difficult or sometimes impossible to do mordents on the start of notes... any ornaments done by player take some time to be recognised... think about how it may be possible to do an ornament, stop holding the note, do another ornament on it. something that is currently impossible." | ornaments session (session_01BWv9XCwX1C5SE1cfwT8xqR) | His three observations, read-only investigation, findings file. Result: docs/design/PLAYER-ORNAMENTS-FINDINGS.md. |
+| 4 Dec 18:00 | "on Q1, I would like to do a preliminary test before committing to this. something like 5 samples randomly taken from pieces without articulation right now, compared to their articulated by the music version." | articulation test session | 5 random pieces, A/B pages, machine checks first. |
