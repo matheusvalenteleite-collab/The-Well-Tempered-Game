@@ -4,3 +4,4 @@ Format: `- YYYY-MM-DD · area · priority · the thought, in his words` then ` �
 (or ` · answered` / ` · started` / ` · duplicate of …`). Areas: Pieces, Sounds, Gestures, Display, Listening, Site, Process.
 Priorities: high, medium, low.
 
+- 2026-12-04 · Sounds · medium · AI SOUNDS picker category: "call it something similar to VOCALOIDS" (name to be settled by coordinator; builder not yet started)
