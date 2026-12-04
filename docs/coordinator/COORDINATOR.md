@@ -64,3 +64,6 @@ and spending model usage wisely. His preferences: `docs/coordinator/02-owner-bri
 
 ## The board is reference only (owner, 4 Dec, evening: "mere informative board")
 The chat message is primary: at most about 8 short lines, with the questions numbered Q1, Q2 in it and answered in chat. The board (static page, no buttons, no notes, no database) holds the specifics behind each Q: source, recommendation, reasons. Republish it whenever a Q is added or answered; raise the version mark by one. Each item names its team and author.
+
+## Standing item: the joker (owner, 4 Dec)
+Paste the block in docs/coordinator/JOKER.md into EVERY brief to another session (builder, investigator, consultant), and apply it myself. Omit only when the owner says so for a task. It is not optional by default.
