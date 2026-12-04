@@ -39,7 +39,7 @@ presses anything on GitHub (sessions merge their own deploy PRs by the API, D119
 - **One project per session.** A session that has picked up several unrelated jobs is split. 1 Dec: the Baroque ensemble with
   singers (ORCHESTRA & ORGAN toward HIP, the singing voices, the Mass's articulation D1189) leaves the instrument research session
   for a dedicated session, "Baroque ensemble and singers (Mass)", decision numbers D1270-D1279.
-- **Fresh sessions, not marathons.** Cost per turn grows with a session's context. When a session passes about 400-500k tokens of
+- **Fresh sessions, not marathons.** Cost per turn grows with a session's context. When a session passes 150,000 tokens of (owner's current rule, CLAUDE.md; was 400-500k on 1 Dec)
   context, or finishes a milestone, it writes a handoff (in BACKLOG or its project doc), pushes, tells the coordinator, and the
   coordinator starts a fresh one. 1 Dec: the organ session (≈760k) hands off after its Clavier-Übung III batch.
 - **Model by kind of work.** Design, sound judgement, research the owner will hear: the strongest model. Routine imports of pieces
