@@ -6,8 +6,35 @@ DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move
 ## WAITING FOR THE OWNER'S EAR: GUITAR QUARTET (D1390, 4 Dec 2026)
 
 Listening page: https://claude.ai/artifact/MtajW2shoSnCMbpEKLAJLh (six clips). Decide: five-voice line-up A or B. Then steps 3-5 of docs/design/GUITAR-QUARTET-PLAN.md (picker, registration, gestures, deploy). Preset is in PROTOTYPES only, nothing shipped.
+## To do (Process, medium): a medium-detailed articulation report from the expert workers (owner, 4 December 2026)
+
+The owner, 4 December: he wants a medium-detailed ARTICULATION report from the expert workers: the articulation for specific pieces, and the general articulation knowledge the game uses everywhere, including pieces without a specific study. The experts know his style and goals; they may send short doubts through the coordinator. Instrument work first.
+
+## To do (Process, medium): the strings gameplay report, to bring back (owner, 4 December 2026)
+
+The owner has not read docs/STRINGS-GAMEPLAY-REPORT.md yet. Bring it back at the next report.
+
+## To do (Gestures, medium): HARPSICHORD the same instrument in every piece (owner, 4 December 2026)
+
+The owner, 4 December: the harpsichord must be the same instrument in every piece for gameplay (e.g. the Zelenka trio), keeping its distinguishing features (its slides do ornamentation). Study horizontal sways to give the harpsichord its own features. CONFLICT? D246: D246 gave each piece its own default sound; the owner's ruling is needed on that.
+
+## PAUSED: generated-voices experiments, DDSP and "vocaloids" (owner, 4 December 2026)
+
+Paused for tokens. A project of its own. Its purpose: decide whether recorded backing instruments plus a live player voice is a good idea; the owner is not convinced. Outputs wanted when it resumes: listening pages with recorded or generated backing (vocaloids, DDSP) plus one live instrument. CONFLICT? D1312: D1312 chose the band rendered in advance for CAPELLA.
+
+## PARKED: a smarter second coordinator to talk to about the game (owner, 4 December 2026)
+
+The owner asks for a smarter second coordinator to talk to about the game. Advice given; awaiting his choice. Low priority.
+
+## To do (Gestures, low): every piece playable at any tempo, on a slider (owner, 4 December 2026; lowered from high the same day)
+
+Every piece playable at any tempo, chosen on a slider: default at the centre; steps gradual (e.g. 5 BPM each way, an example only; a better step may be picked); from very slow (slower than the current slow) to very fast (faster than the current fast). The owner lowered the priority on 4 December: instrument work comes first. CONFLICT? D204: D204 removed the BPM changer ("there won't be a bpm changer anymore").
 
 ## To do: an AI SOUNDS category in sound selection (owner, 3 December 2026)
+
+The owner again, 4 December 2026: the category should be called something similar to VOCALOIDS (name to be settled by the coordinator; builder not yet started).
+
+The owner again, 4 December 2026: the name is settled: GENERATED VOICES. POP CHOIR, DDSP STRINGS and DDSP STRINGS + YOU move there. Approved, small.
 
 The owner: "pop choir and all the other new instruments we're creating with these new technologies are to be distinguished as an independent category of instruments in sound selection." So POP CHOIR (AI singers rendered in advance, D1360-D1365), DDSP STRINGS and DDSP STRINGS + YOU (MIDI-DDSP, D1376), and every later sound made with these new technologies (AI-rendered in advance) get their own group in every sound picker (src/bench/SoundSelect.tsx's groups: today POP CHOIR sits under VOICES; the play page's SOUND grid, the pop-up, ⚙ SOUND), named for the owner to approve (e.g. "AI"), with the paths in the blurbs and BACKLOG updated. Needs a decision number from the session that builds it.
 
@@ -193,6 +220,16 @@ the lines on vowels ("ooh/aah", never added notes or words Bach didn't set), by 
 
 ## TOP PRIORITY (instrument work): a canonic Baroque ensemble with real singers, for the Mass, the vocal works and the orchestral music (owner, 1 December 2026; plan approved, D1251)
 
+The owner again, 4 December 2026, CAPELLA 2 feedback (not urgent, no tokens now): much progress. Fix a click in one voice. Oboe d'amore a tad louder. Soprano and tenor in the duet "Domine Deus" sounded bad (sounds, articulation, speaking); same for the solo bass in the "Quondam" aria. Corno da caccia can improve.
+
+The owner again, 4 December 2026, the CAPELLA Orchestra Singing verdict: B is clearly better than A in all examples, but only modestly; room to improve without pre-recorded tracks (C). Priority: the game stays strictly "only live". CONFLICT? D1312 (the band rendered in advance).
+
+The owner again, 4 December 2026, a question for later: explain in plain English how the pre-recorded CAPELLA orchestral versions are made (software, programs) and why they cannot be live.
+
+The owner again, 4 December 2026: explain what was done to the music in CAPELLA version B to sound more natural. Then a strong analyst (research, analysis, ideas, asking the owner essential questions) should own improving it. Ask the owner the cost first.
+
+The owner again, 4 December 2026, CAPELLA page 4: the "after" is a reasonable amount and helps the voices sit forward. The deeper flaw: the vocal instruments themselves are poor and need real improvement as live instruments. The vocaloid tests were not live-instrument material.
+
 The owner: "we still should attempt to have a canonic baroque instrument able to play through all of these pieces in a style close to
 historically accurate preformance. the closest we have so far is the orchestra + organ instrument. but it is very low quality so far,
 and requires substantial improvement. this ought to be a priority in instrument work. a crucial feature of this project is that we
@@ -204,6 +241,8 @@ SOLO VOICES study raised from tier 4 (it had waited for the CHORINHO, PSYCH and 
 listening page (today's sound against candidates, on Mass movements) before any build.
 
 ## A modern articulation for PIANO and STRING CONSORT (the owner, 1 December 2026; not started)
+
+The owner again, 4 December 2026, STRING CONSORT (he played it): the horizontal-focused play gives interesting results, but the result is underwhelming for the effort ("too many thumb acrobatics"), and it is inscrutable to the ear: the player gets little impression of being a real violinist bowing. It needs a lot more work by the expert group, probably a session of its own. Expert team to assess.
 
 The owner: today's style, an improved version still to be worked out, not the period rules (D1187's period reading is withheld
 from both: D1188, `readings.ts` NOT_PERIOD, which also withholds it from ORCHESTRA & ORGAN, FLUTE & HARP, BACH BRASS and the
@@ -220,6 +259,8 @@ and stops. Not yet planned at all: the other preludes and fugues (533, 536 …),
 chorales, the fantasias.
 
 ## Low priority: Clavier-Übung III's six large hymn settings, less boring (owner, 1 December 2026; D1250)
+
+The owner again, 4 December 2026: many Clavier-Übung III pieces have tempos wrongly assumed; the best version sits in slow or fast instead of default. Example: "Allein Gott in der Höh sei Ehr" (G major), whose best version is in slow, not default. Medium priority.
 
 The owner: "the hymns are sounding ok. the only issue is that they're quite boring. but making them sound better is not a high
 priority task". BWV 669, 670, 671, 678, 680, 682 (D1202) approved as they are. Later: livelier registration, tempo and
