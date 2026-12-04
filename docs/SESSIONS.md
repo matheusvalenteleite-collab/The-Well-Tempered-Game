@@ -7,6 +7,10 @@ another session messages it (the remote tools' send_message); the owner never ne
 
 | session (title) | id | works on | decision numbers |
 |---|---|---|---|
+| Coordinator 4 (instrument work) | session_01G74UPBSEzETUCXxZJcx5i5 | coordinator for the instrument work from 4 Dec night; launched the three night sessions below | none |
+| Night revamp: instruments, selection, playing (Opus 5.5) | session_01G74UPEcpJibETdwZgjk5mL | owner 4 Dec night: report docs/reports/INSTRUMENT-REVAMP-NIGHT.md plus obvious fixes on dev (incl. removing the BUSONI switch); sound changes on a listening page, NOT deployed | D1400-D1449 |
+| Night research: French harpsichord ornaments (Opus 5.5) | session_01G74UPDurxyDQzD8odauudk | research only: docs/research/FRENCH-ORNAMENTS-HARPSICHORD.md | D1450-D1459 |
+| Night report: harpsichord slim vs full (Sonnet 5.5) | session_01G74UPFJ6DZVCkXtqjX66NF | report only: docs/reports/HARPSICHORD-SLIM-VS-FULL.md | none |
 | Coordinator (SECOND account; light design on Sonnet, trial from 4 Dec) | session_01BWv9XCKnvNuHd7zZ18dTcY | the owner's coordinator on the second account: docs/coordinator/COORDINATOR.md, handoff docs/coordinator/HANDOFF.md; the main account cannot message it (bridge: docs/coordinator/BRIDGE.md) | D1380 onward, next free |
 | Ornaments at will (the player's own ornaments) | session_01BWv9X9gcUSbg7zYCeG5Lyz | built 4 Dec (D1396, docs/design/PLAYER-ORNAMENTS-AT-WILL.md): early read, re-arm, squeeze, re-land; on the dev branch, not deployed; waits for the owner's ear (page https://claude.ai/artifact/1sQ3YVHLCLYGqWxX5X5b3N); Sonnet | D1396 |
 | GUITAR QUARTET build | session_01BWv9XC4UvhSPJSwX2fbgmc | PARKED by the owner 4 Dec (not a priority; not in the game or picker); step 1 done (preset in PROTOTYPES), listening page https://claude.ai/artifact/MtajW2shoSnCMbpEKLAJLh; plan docs/design/GUITAR-QUARTET-PLAN.md | D1390 |
