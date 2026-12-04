@@ -1,6 +1,6 @@
 /**
  * D393 (WTC 1.90), ONLY BUSONI: play.html offers BUSONI's whole-piece reading and no other; it is on by
- * default for every fugue of Book I and every instrument; Settings' BUSONI'S MARKINGS (ON / OFF, persisted)
+ * default for every fugue of Book I and every instrument; (D1255: no switch any more)
  * is the one switch, off meaning no reading at all; the Lab keeps every reading.
  * D394 (WTC 1.91): Book II has BUSONI too: the default for all 48; a fugue with no whole reading plays with none.
  */
@@ -16,10 +16,9 @@ const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "ut
 const ALL = [1, 2].flatMap((b) => Array.from({ length: 24 }, (_, i) => `wtc${b}f${String(i + 1).padStart(2, "0")}`));
 
 test("D393, D394: BUSONI on by default for all 48 fugues on every instrument; the switch turns it off everywhere; a fugue with no whole reading none", async () => {
-  const { busoniOn, setBusoniOn, playReading, readingsOf, wholeReadingOf } = await import("../src/touch/readings.ts");
+  const { playReading, readingsOf, wholeReadingOf } = await import("../src/touch/readings.ts");
   const { FUGUES } = await import("../src/touch/fugue.ts");
   store.clear();
-  assert.equal(busoniOn(), true, "on by default");
   for (const id of ALL) {
     const r = playReading(id);
     assert.equal(r?.id, "busoni", id);
@@ -35,39 +34,32 @@ test("D393, D394: BUSONI on by default for all 48 fugues on every instrument; th
   const app = src("src/bench/BenchApp.tsx");
   // D1187: not only a fugue: a prelude with a reading (II/1's PERIOD RULES) too. D1188: the sound passed (it withholds
   // only a PERIOD RULES reading, on PIANO and STRING CONSORT: BUSONI stays on every instrument, checked below).
-  assert.match(app, /APP\.lite && !run \? \(busoni \? playReading\(f\.id, soundNow\) : null\) : null;/);
+  assert.match(app, /APP\.lite && !run \? playReading\(f\.id, soundNow\) : null;/);
   for (const snd of ["pianoSampled", "stringConsort", "harpsichordSampled", "chip"]) for (const id of ALL) assert.equal(playReading(id, snd)?.id, "busoni", `${id} on ${snd}`);
-  setBusoniOn(false);
-  assert.equal(busoniOn(), false);
-  assert.equal(store.get("tb-busoni-v1"), "off", "persisted");
-  for (const id of ALL) assert.equal(playReading(id), null, `${id}: off, no reading`);
-  setBusoniOn(true);
+  // D1255: no switch: a stored "off" from the old Settings button changes nothing.
+  store.set("tb-busoni-v1", "off");
+  for (const id of ALL) assert.equal(playReading(id)?.id, "busoni", `${id}: a stored off is ignored`);
   assert.equal(playReading("wtc1f04")?.id, "busoni");
   assert.equal(playReading("wtc2f22")?.id, "busoni");
   store.clear();
 });
 
-test("D393: the one switch is in play.html's Settings (en, pt, es); no other toggle; HEAR THE SUBJECT shows BUSONI and no chooser", async () => {
+test("D393/D1255: no BUSONI switch anywhere (the markings are always on); HEAR THE SUBJECT shows BUSONI and no chooser", async () => {
   const app = src("src/bench/BenchApp.tsx");
-  assert.equal(app.match(/setBusoniOn\(/g)?.length, 1, "one switch");
-  const settings = app.slice(app.indexOf('<Panel title="SETTINGS" close={back} className="tb-lite-settings">'), app.indexOf("UNLOCKED ON THIS DEVICE"));
-  assert.match(settings, /<Choice id="busoni" label="BUSONI'S MARKINGS"/, "in Settings, before the owner's items");
-  assert.match(src("src/i18n/pt.ts"), /"BUSONI'S MARKINGS": "MARCAÇÕES DE BUSONI"/);
-  assert.match(src("src/i18n/es.ts"), /"BUSONI'S MARKINGS": "INDICACIONES DE BUSONI"/);
-  assert.doesNotMatch(src("src/bench/HearSubject.tsx"), /setBusoniOn/);
+  assert.doesNotMatch(app, /setBusoniOn|busoniOn|<Choice id="busoni"|BUSONI_SWITCH/, "the switch is gone");
+  assert.doesNotMatch(src("src/touch/readings.ts"), /busoniOn|setBusoniOn/);
+  assert.doesNotMatch(src("src/bench/HearSubject.tsx"), /busoniOn|setBusoniOn/);
   register("./tsx-hooks.mjs", import.meta.url);
   const React = await import("react");
   const { renderToStaticMarkup } = await import("react-dom/server");
   const { HearSubject } = await import("../src/bench/HearSubject.tsx");
-  const { setBusoniOn } = await import("../src/touch/readings.ts");
   store.clear();
   const html = renderToStaticMarkup(React.createElement(HearSubject, { id: "wtc1f03", play: async () => 0, stop: () => {}, close: () => {} }));
   assert.match(html, /id="reading-one"[^>]*>[^<]*BUSONI/);
   for (const other of ["none", "keller", "bodky", "riemann", "busoni"]) assert.doesNotMatch(html, new RegExp(`id="reading-${other}"`), other);
-  setBusoniOn(false);
-  const off = renderToStaticMarkup(React.createElement(HearSubject, { id: "wtc1f03", play: async () => 0, stop: () => {}, close: () => {} }));
-  assert.doesNotMatch(off, /id="reading-one"/);
-  assert.match(off, /BUSONI&#x27;S MARKINGS ARE OFF|BUSONI'S MARKINGS ARE OFF/);
+  store.set("tb-busoni-v1", "off");
+  const old = renderToStaticMarkup(React.createElement(HearSubject, { id: "wtc1f03", play: async () => 0, stop: () => {}, close: () => {} }));
+  assert.match(old, /id="reading-one"[^>]*>[^<]*BUSONI/, "a stored off is ignored");
   store.clear();
   // D394: Book II shows BUSONI (its own year); a fugue with no whole reading shows none.
   const b2 = renderToStaticMarkup(React.createElement(HearSubject, { id: "wtc2f02", play: async () => 0, stop: () => {}, close: () => {} }));

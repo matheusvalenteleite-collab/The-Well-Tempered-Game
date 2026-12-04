@@ -1,7 +1,7 @@
 /**
  * D1187: WTC II prelude 1 played by its PERIOD RULES reading (C.P.E. Bach's and Türk's rules applied to the notes, D1166,
  * approved by the owner, D1186): a third whole-piece edition after BUSONI and THE PRINT. A prelude has no first entry: the
- * reading's subject marks are empty, its whole marks played and asked note by note; the switch (BUSONI'S MARKINGS) off, none.
+ * reading's subject marks are empty, its whole marks played and asked note by note.
  * The 48 fugues' and the Art of Fugue's readings unchanged (data/touch/readings.json byte-identical apart from the new piece).
  */
 import { test } from "node:test";
@@ -26,7 +26,7 @@ function silentChip() {
 }
 
 test("D1187: II/1 has a PERIOD RULES reading, played by default, with no subject marks; off with the switch", async () => {
-  const { playReading, readingsOf, setBusoniOn, wholeReadingOf, WHOLE_PERIOD, readingMarks, markOf } = await import("../src/touch/readings.ts");
+  const { playReading, readingsOf, wholeReadingOf, WHOLE_PERIOD, readingMarks, markOf } = await import("../src/touch/readings.ts");
   const { fugueById } = await import("../src/touch/fugue.ts");
   store.clear();
   const r = wholeReadingOf(ID)!;
@@ -44,9 +44,6 @@ test("D1187: II/1 has a PERIOD RULES reading, played by default, with no subject
   assert.equal(readingMarks(f.entries, r).size, 0);
   assert.equal(markOf(r, 0), undefined);
   assert.equal(playReading(ID)?.id, "period");
-  setBusoniOn(false);
-  assert.equal(playReading(ID), null, "the switch off: no reading");
-  setBusoniOn(true);
   // Every other prelude still has none.
   const { PRELUDES } = await import("../src/touch/fugue.ts");
   assert.deepEqual(PRELUDES.filter((p) => wholeReadingOf(p.id)).map((p) => p.id), [ID]);
