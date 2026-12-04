@@ -17,3 +17,4 @@ Newest first. Purpose: the consultant and the owner can check the coordinator di
 | 4 Dec | (builder report, no owner words) | owner | Generated-voices builder cover note passed on as written with the page and BACKING-VS-LIVE links; asked Q16 |
 | 4 Dec | (auditor report, no owner words) | owner | Strings audit redo cover note passed on with link; asked Q17-Q19 |
 | 4 Dec | (consultant report, no owner words) | owner | Instrument report cover note passed on with link; asked Q20-Q23 |
+| 4 Dec | (builder report, no owner words) | owner | Player-ornaments builder note passed on with commit and A/B page links; asked Q23 |
