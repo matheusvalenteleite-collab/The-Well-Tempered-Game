@@ -1,3 +1,16 @@
+> **Cover note for the owner**
+>
+> 1. **You must decide:** either pay for better singer recordings (weeks of work, possibly licences or a hired singer), or stop after the cheap repairs. The cheap repairs make the singers better, but they will still not sound like real soloists.
+> 2. **My recommendation:** do the cheap repairs first and decide on recordings after you have heard them. The repairs are:
+>    - fix the click;
+>    - make the oboe d'amore a little louder and darker;
+>    - put B's orchestra improvements into the game;
+>    - re-make the singers' notes at a higher quality;
+>    - let each sung note carry into the next instead of restarting.
+>
+>    Rough cost: two or three worker sessions over a few days, mostly on the cheaper model. They come to you as two listening pages (the small fixes first, then the singers).
+> 3. **You will hear:** first the click gone and the oboe d'amore louder; then the soprano, tenor and bass with clearer words and smoother lines, especially in Domine Deus and Quoniam.
+
 # Why CAPELLA's singers and solo winds sound poor: an analysis (4 Dec 2026)
 
 This is a read-only analysis, approved by the owner on 4 Dec. Nothing in `src/`, `public/` or `test/` was changed, and no sound was changed.
