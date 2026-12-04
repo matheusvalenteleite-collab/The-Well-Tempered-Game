@@ -1,7 +1,7 @@
 # GUITAR QUARTET: build plan (D1390, 4 Dec 2026)
 
 Four classical guitars; the lowest plays Bach's bass where written. The owner chose round 6's clip C (D1289) and approved the build.
-**Nothing here ships until the owner has heard the listening page** (CLAUDE.md). Status: step 1 done, step 2 waiting for the owner's ear.
+**Nothing here ships until the owner has heard the listening page** (CLAUDE.md). Status: step 1 done, step 2 (round 2) waiting for the owner's ear: https://claude.ai/artifact/RBvpZ7RTQfDKRGJfTyHgFQ
 
 ## Assumptions (sent to the coordinator in one note)
 - Name: **GUITAR QUARTET**.
@@ -33,3 +33,8 @@ Lowest written bass note in the 48 fugues: only 2 of 48 go below B1 (MIDI 35); t
 
 ## Not doing
 No notes added; no loudness tied to the score; no words drawn in play; no hiding behind a settings switch.
+
+## Round 2 (4 Dec, the owner heard round 1: "too alike, no articulation, line-up A like a piano, B good")
+Built: (1) one recording per player (`gqUpper` Vaquero lowest position, `gqPlayer2` choroGuitar, `gqPlayer4` bossaGuitar, `gqLow` Vaquero lowest string, `gqLow2` the same darker; 5-voice default is now line-up B-like); (6) the game's articulation layer (`ARTIC=subject,metre,join` in the renders; print readings applied as always); (7) ring: cvGuitar/cvGuitarLow pedal tau 0.28 -> 0.14 (a first guess for the ear to judge; the Vaquero low string itself decays only -4.6 dB in 300 ms, so tau changes little).
+`tools/touch/listening-session/guitar-check.py` now judges separate note starts (>= 60% of played notes found, median attack >= 5 dB), plucked decay (<= -4 dB at 300 ms on isolated notes) and players' brightness spread (>= 12%). All five new clips pass; old line-up A fails (3 of 23 and 11 of 48 notes start separately; attack 3.5 dB). The brightness test is weak (the old line-up also passes it).
+Queued, NOT built: tone EQ per player, plucking position, tuning, fixed per-player timing lag, a 7-string bass extension.
