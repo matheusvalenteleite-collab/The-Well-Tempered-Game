@@ -86,8 +86,8 @@ export const POP_SOUNDS: readonly [id: string, name: string][] = [
   ["orchestraOrgan", "ORCHESTRA & ORGAN"],
 ];
 
-/** "ORGAN (SAMPLED)" → "ORGAN", "LIGHT WORLD · SNES" → "LIGHT WORLD". */
-const shortSound = (name: string) => name.replace(/ \(SAMPLED\)$/, "").replace(/ · .*$/, "");
+/** "ORGAN (SAMPLED)" → "ORGAN". D1401: " · …" no longer cut (the last such name, CAPELLA · RECORDED, read as CAPELLA). */
+const shortSound = (name: string) => name.replace(/ \(SAMPLED\)$/, "");
 /** D246: the row for a piece: its own sound first where the row does not hold it (marked `own`: underlined in gold). */
 export function popSounds(id: string): (readonly [id: string, name: string, own: boolean])[] {
   const own = PIECE_SOUND[id];

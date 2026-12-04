@@ -662,6 +662,8 @@ const SOUND_FAMILY_INK: Readonly<Record<string, string>> = {
   "GAME CONSOLES": "#4fd1d9",
   SYNTHESIZERS: "#b58cff",
   VOICES: "#6fdc8c",
+  // D1402: D1382's group had no ink and fell to MORE's grey.
+  "GENERATED VOICES": "#a8e8d0",
   MORE: "#8c88aa",
 };
 

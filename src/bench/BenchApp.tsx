@@ -484,7 +484,7 @@ export function BenchApp() {
   const kimiko = herHere && pick.her;
   const hm = kimiko ? herMap(f.id) : null;
   // D219: the sound playing: WITH KIMIKO, the player's voice's own (TRAVERSO unless changed in ⚙ SOUND).
-  // D265's lock (a piece's own sound until an A or S) lifted by D327: every sound open from the start.
+  // D265's lock (a piece's own sound until an A or S) lifted by D327; play.html locks again until B on the fugue (D463, below).
   // D342 (the owner's decision 4): a lesson sounds on the instrument that makes its rudiment audible (D369: Parts 0–II the piano).
   // D351, D356: each tempo step once had its own sound (tempo-steps.ts). D434 (the owner: "keep each fugue own sound at
   // every tempo"): the piece's own sound, or the one the player chose for it, at every step.
@@ -2436,7 +2436,7 @@ export function BenchApp() {
           // D463 (design studio): TEMPO and SOUND on the selection's right column.
           // D980: a prelude offered at the slow tempo only (I/5, I/21) shows it, fixed; other preludes no TEMPO (D861).
           tempo={stepTempi(f.id) ? { word: stepWord(step), beat: stepBeat(f.id, (tempi ?? stepTempi(f.id)!)[step]), locked: !tempi, cycle: () => tempi && setTempoSteps(saveStep(f.id, nextStep(step))) } : slowOnly(f.id) && PRELUDE_TEMPO[f.id] ? { word: stepWord("slow"), beat: `${PRELUDE_TEMPO[f.id].unit} ${PRELUDE_TEMPO[f.id].unitBpm.slow}`, locked: false, fixed: true, cycle: () => {} } : undefined}
-          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "").replace(/ · .*$/, "")), sounds: soundsFor(f.id), own: PIECE_SOUND[f.id], ownName: PIECE_SOUND[f.id] ? presetById(PIECE_SOUND[f.id]).name : undefined, set: setSound } : undefined}
+          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: PIECE_SOUND[f.id], ownName: PIECE_SOUND[f.id] ? presetById(PIECE_SOUND[f.id]).name : undefined, set: setSound } : undefined}
           note={
             lag !== null && lag > 0.02 ? (
               <p className="tg-note tb-lag-note sel-lag" id="sel-lag-note">

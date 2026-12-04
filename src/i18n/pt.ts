@@ -100,6 +100,11 @@ export const PT: Record<string, string> = {
   "THIS SOUND HAS ITS OWN COLOURS HERE": "ESTE SOM TEM CORES PRÓPRIAS AQUI",
   // D303: the sound dropdown's groups.
   "THIS PIECE": "ESTA PEÇA",
+  // D1403-D1404 (night revamp): the picker's new line and the sound names that had no translation.
+  "NOW PLAYING": "TOCANDO AGORA",
+  "CAPELLA CHOIR": "CORO CAPELLA",
+  "CAPELLA · RECORDED": "CAPELLA · GRAVADA",
+  "POP CHOIR": "CORO POP",
   "INSTRUMENTS": "INSTRUMENTOS",
   "GAME CONSOLES": "CONSOLES DE VIDEOGAME",
   "SYNTHESIZERS": "SINTETIZADORES",
