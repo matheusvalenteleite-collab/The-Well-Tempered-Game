@@ -19,3 +19,5 @@ Priorities: high, medium, low.
 - 2026-12-04 · Process · medium · Strings gameplay report (docs/STRINGS-GAMEPLAY-REPORT.md): owner has not read it yet; bring it back at the next report.
 - 2026-12-04 · Gestures · low · Tempo slider: PRIORITY LOWERED by owner (was high). Instrument work comes first now.
 - 2026-12-04 · Gestures · medium · Priority change: tempo slider (sizing) lowered; instrument work now comes first.
+- 2026-12-04 · Sounds · high · STRING CONSORT feel (owner played it): horizontal-focused play gives interesting results but the result is underwhelming for the effort ("too many thumb acrobatics"), and it is inscrutable to the ear: the player gets little impression of being a real violinist bowing. Needs a lot more work by the expert group; probably a session of its own. Expert team to assess.
+- 2026-12-04 · Process · medium · Owner wants a medium-detailed ARTICULATION report from the expert workers: articulation for specific pieces, and the general articulation knowledge the game uses everywhere, including pieces without a specific study. Experts know his style and goals; they may send short doubts through the coordinator.
