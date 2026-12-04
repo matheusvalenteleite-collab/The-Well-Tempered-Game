@@ -1,0 +1,66 @@
+<title>WTC Open Items</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one column, three sections: needs you, to read or hear, running. Warm paper, ink text, one oxblood accent. */
+:root{--bg:#f6f3ee;--fg:#1f1b18;--muted:#6b6259;--card:#fffdf9;--line:#ddd5c8;--accent:#8a2a2a;--ok:#2f6b4a;--wait:#8a6a1a;--font:'Source Serif 4',Georgia,serif;--ui:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171412;--fg:#ece5da;--muted:#a39a8e;--card:#201c19;--line:#3a332d;--accent:#e08a7a;--ok:#7fc29b;--wait:#d9b25a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171412;--fg:#ece5da;--muted:#a39a8e;--card:#201c19;--line:#3a332d;--accent:#e08a7a;--ok:#7fc29b;--wait:#d9b25a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px;line-height:1.5;font-size:17px}
+main{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}
+.stamp{font-family:var(--ui);font-size:.8rem;color:var(--muted);margin:4px 0 0}
+h2{font-family:var(--ui);font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:10px;min-width:0}
+.item h3{font-size:1.05rem;margin:0 0 4px}
+.item p{margin:4px 0;font-size:.98rem}
+.item a{color:var(--accent);word-break:break-word}
+.tag{font-family:var(--ui);font-size:.72rem;color:var(--muted);display:block;margin-top:6px}
+.empty{color:var(--muted);font-style:italic;margin:0}
+</style>
+<main>
+<header>
+<h1>Well-Tempered Game: open items</h1>
+<p class="stamp">Kept by the coordinator. Updated 4 Dec 2026, evening. Reload for the latest.</p>
+</header>
+
+<section>
+<h2>Needs you now</h2>
+<p class="empty">Nothing waits for your decision right now. The audit below will bring the next one.</p>
+</section>
+
+<section>
+<h2>To read or to hear</h2>
+<div class="item"><h3>GUITAR QUARTET: parked (you heard round 2 on 4 Dec)</h3>
+<p>No longer a piano. Still lacklustre and rigid (BWV 998). Filed in the backlog as a low-priority instrument issue. It does not go into the game or the sound picker for now.</p>
+<p><a href="https://claude.ai/artifact/RBvpZ7RTQfDKRGJfTyHgFQ">Open round 2</a> · <a href="https://claude.ai/artifact/MtajW2shoSnCMbpEKLAJLh">old page (round 1)</a></p>
+<span class="tag">Nothing for you to do.</span></div>
+<div class="item"><h3>Guitar findings: why line-up A sounded like a piano</h3>
+<p>Three players shared one recording, no articulation was applied, and the old check could not tell a piano from a guitar.</p>
+<p><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/GUITAR-QUARTET-FINDINGS.md">Read the findings</a></p></div>
+<div class="item"><h3>How the game knows each piece (storage and articulation layers)</h3>
+<p>Where notes, tempo, ornaments and articulation live; which pieces have what. Written by a helper, first pass.</p>
+<p><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/PIECE-KNOWLEDGE-REPORT.md">Read the report</a></p></div>
+<div class="item"><h3>Three reports you have not read yet</h3>
+<p><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/STRINGS-GAMEPLAY-REPORT.md">Strings gameplay</a> · <a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/ARTICULATION-REPORT.md">Articulation</a> · <a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/INSTRUMENTS-REPORT.md">Game instruments</a></p>
+<span class="tag">The coordinator can give a short summary of each on request.</span></div>
+</section>
+
+<section>
+<h2>Running now</h2>
+<div class="item"><h3>Articulation audit (Opus 5.5, read-only)</h3>
+<p>Checks whether the "by the music" layer is sound and can be used for every instrument and piece; finds the mess; ranks the cleanup. It will also explain what Bach's 1751 print of the Art of Fugue marks. Output: docs/ARTICULATION-AUDIT.md.</p>
+<span class="tag">Layer 2 stays off for new pieces until you approve after this.</span></div>
+<div class="item"><h3>Vocal analysis (Opus 5.5, read-only)</h3>
+<p>What CAPELLA version B changed and why the voices sound poor; a fix plan. Output: docs/VOCAL-ANALYSIS.md.</p></div>
+<div class="item"><h3>GUITAR QUARTET (builder)</h3>
+<p>Parked by you. The guitar session was told to stop and write up what it learned.</p></div>
+<div class="item"><h3>GENERATED VOICES picker group (builder)</h3>
+<p>New group in the sound picker. No sound change. You will get the path to it when it is live.</p></div>
+</section>
+
+<section>
+<h2>Coming up</h2>
+<div class="item"><p>About 6-7 Dec: you decide whether the main account adopts the lighter coordinator setup. The coordinator brings a one-line cost and saving summary.</p>
+<p>Tempo slider is lower priority. Harpsichord unification and Clavier-Übung III tempos wait in the backlog.</p></div>
+</section>
+</main>
