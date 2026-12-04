@@ -25,7 +25,19 @@ Written by the coordinator-setup session (prompt: docs/prompts/3-COORDINATOR-SET
 - Subagents (the `Agent` tool) with a chosen `model`; only their final report enters the caller's context.
 - Artifacts (private pages, e.g. the waiting page) and the `gh` API for merges.
 
-(Claude Code feature facts, checked against the docs: see the section below.)
+## Claude Code features, checked against the current docs (code.claude.com, 4 Dec 2026)
+- **Repository `.claude/` works in cloud sessions:** slash commands, skills, subagents and hooks committed there load in every
+  cloud session (anything in `~/.claude/` is lost with the container). Skills and subagents can name a cheaper `model:`; a skill
+  can run as a separate helper (`context: fork`) so its reading stays out of the main conversation.
+- **Model switching:** `/model sonnet` works in a running cloud session; each switch costs one full-price turn (the cache is per
+  model). A scheduled task can start a fresh session on a chosen model.
+- **Memory:** only files in the repository (and artifacts) persist across cloud sessions. CLAUDE.md is loaded whole into every
+  session; a CLAUDE.md inside a subfolder loads only when files there are touched (a cheap way to keep coordinator-only notes
+  out of other sessions).
+- **Caching:** the steady parts (instructions, CLAUDE.md, earlier conversation) are re-read at a reduced rate for an hour; a long
+  conversation still costs more per message. How the 5-hour and weekly limits weigh cached tokens is not documented.
+- **Compaction:** `/compact` and `/clear` work in cloud sessions; compaction happens automatically near the limit.
+- **Scheduled tasks** (research preview) can open a fresh session on a schedule with a chosen model: usable for a briefing.
 
 ## What cannot be done (and why)
 - **One coordinator for both accounts.** Sessions cannot see or message the other account's sessions. The owner (or a file in
