@@ -3,7 +3,7 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
-## WAITING FOR THE OWNER'S EAR: GUITAR QUARTET (D1390, 4 Dec 2026)
+## PARKED: GUITAR QUARTET (D1390; owner, 4 Dec 2026: "Park as an instrument issue; do NOT add it to the game or picker yet; not a priority")
 
 Listening page: https://claude.ai/artifact/MtajW2shoSnCMbpEKLAJLh (six clips). Decide: five-voice line-up A or B. Then steps 3-5 of docs/design/GUITAR-QUARTET-PLAN.md (picker, registration, gestures, deploy). Preset is in PROTOTYPES only, nothing shipped.
 ## To do (Process, medium): a medium-detailed articulation report from the expert workers (owner, 4 December 2026)
