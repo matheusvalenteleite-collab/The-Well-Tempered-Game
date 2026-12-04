@@ -1,87 +1,90 @@
 <title>WTC Coordinator</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: one narrow column. Top: a count of what waits. Then question cards grouped by topic, one tap to answer. Below: things to open, things running (folded). */
-:root{--bg:#f4f2ee;--fg:#1d1b19;--muted:#6a645d;--card:#fffefb;--line:#d9d3c9;--accent:#1f4e79;--accent-fg:#fff;--ok:#2b6b47;--okbg:#e3efe7;--warn:#8a5a00;--font:'Inter',system-ui,sans-serif;--head:'Space Grotesk','Inter',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#ebe8e3;--muted:#9d978f;--card:#1e2125;--line:#33373c;--accent:#7fb2e0;--accent-fg:#10161c;--ok:#8fd1a8;--okbg:#1d2b23;--warn:#e0b25a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#15171a;--fg:#ebe8e3;--muted:#9d978f;--card:#1e2125;--line:#33373c;--accent:#7fb2e0;--accent-fg:#10161c;--ok:#8fd1a8;--okbg:#1d2b23;--warn:#e0b25a;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
-main{max-width:34rem;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-h1{font-family:var(--head);font-size:1.5rem;margin:0}
-.count{font-family:var(--head);font-size:2.4rem;line-height:1;margin:6px 0 0}
-.sub{color:var(--muted);font-size:.85rem;margin:4px 0 0}
-h2{font-family:var(--head);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.group{display:flex;flex-direction:column;gap:8px}
-.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+/* One narrow terminal-style column: load bar, work rows, question cards, links. */
+:root{--bg:#f6f5f1;--fg:#22211f;--muted:#76716a;--card:#fbfaf7;--line:#dcd8d0;--accent:#1f4e79;--accent-fg:#fff;--ok:#2b6b47;--okbg:#e6f0e9;--warn:#8a5a00;--track:#e4e0d8;--font:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--fg:#d9d6d0;--muted:#8b867f;--card:#181b1e;--line:#2c3034;--accent:#7fb2e0;--accent-fg:#10161c;--ok:#8fd1a8;--okbg:#18251d;--warn:#e0b25a;--track:#272b2f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121416;--fg:#d9d6d0;--muted:#8b867f;--card:#181b1e;--line:#2c3034;--accent:#7fb2e0;--accent-fg:#10161c;--ok:#8fd1a8;--okbg:#18251d;--warn:#e0b25a;--track:#272b2f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:12px;line-height:1.5;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 30px}
+main{max-width:32rem;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:12px;font-weight:600;margin:0}
+h1 span{color:var(--muted);font-weight:400}
+h2{font-size:11px;font-weight:600;color:var(--muted);margin:0 0 5px}
+h2:before{content:"## "}
+.sub{color:var(--muted);font-size:11px;margin:2px 0 0}
+.group{display:flex;flex-direction:column;gap:5px}
+.bar{height:5px;background:var(--track);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .4s}
+.bar.ok i{background:var(--ok)}
+.load{display:flex;align-items:center;gap:8px;margin-top:6px}.load .bar{flex:1}
+.w{padding:5px 0;border-bottom:1px dashed var(--line)}
+.w .top{display:flex;justify-content:space-between;gap:8px}
+.w .nm{font-weight:600;overflow-wrap:anywhere}
+.w .pc{color:var(--muted);white-space:nowrap}
+.w .meta{color:var(--muted);font-size:11px;margin:1px 0 3px}
+.w.done{opacity:.6}
+.q{border:1px solid var(--line);background:var(--card);border-radius:5px;padding:7px 9px;min-width:0}
 .q.done{background:var(--okbg);border-color:transparent}
-.q p{margin:0 0 4px}
+.q p{margin:0 0 2px}
 .ask{font-weight:600}
-.rec{color:var(--muted);font-size:.9rem}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.rec{color:var(--muted);font-size:11px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+button{font:inherit;font-size:12px;min-height:34px;padding:0 12px;border-radius:4px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
 button.rec-btn{background:var(--accent);color:var(--accent-fg)}
-button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.answer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;color:var(--ok);font-weight:600}
-.answer button{min-height:36px;padding:0 12px;font-weight:500;border-color:var(--line);color:var(--muted)}
-details{margin-top:8px}
-summary{cursor:pointer;color:var(--accent);font-size:.9rem}
-details p{font-size:.9rem;color:var(--muted);margin:6px 0 0}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.answer{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ok)}
+.answer button{min-height:30px;padding:0 9px;border-color:var(--line);color:var(--muted)}
+details{margin-top:5px}
+summary{cursor:pointer;color:var(--accent);font-size:11px}
+details p{font-size:11px;color:var(--muted);margin:4px 0 0}
 a{color:var(--accent);word-break:break-word}
-.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;min-width:0}
-.row b{display:block}
-.row span{color:var(--muted);font-size:.9rem}
-.empty{color:var(--muted);font-style:italic}
-.note{color:var(--muted);font-size:.8rem}
-.ver{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:.7rem;color:var(--muted);opacity:.7}
+.lnk{padding:3px 0}.lnk span{color:var(--muted)}
+.empty,.note{color:var(--muted);font-size:11px}
+.ver{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:10px;color:var(--muted);opacity:.7}
 </style>
 <main>
 <header>
-<h1>WTC Coordinator</h1>
-<p class="count" id="count">8</p>
-<p class="sub" id="countlabel">questions waiting for you</p>
-<p class="sub">Updated 4 Dec, evening. Tap an answer; I read it next time you write to me.</p>
+<h1>wtc/board <span id="head">| 4 Dec</span></h1>
+<p class="sub"><b id="count">8</b> <span id="countlabel">questions waiting</span> · tap an answer, I read it when you write</p>
+<div class="load"><span>load</span><div class="bar"><i id="loadbar" style="width:0%"></i></div><span id="loadtxt">0/4</span></div>
+<p class="sub" id="slots">builders 0/2 · opus 0/2 · percentages are my estimates</p>
 </header>
 
 <section>
-<h2>Harpsichord</h2>
-<div class="group" id="g-harp"></div>
+<h2>work</h2>
+<div id="work"><p class="empty">nothing running</p></div>
+<details><summary id="donesum">done today</summary><div id="workdone"></div></details>
 </section>
+
+<section><h2>harpsichord</h2><div class="group" id="g-harp"></div></section>
+<section><h2>articulation</h2><div class="group" id="g-art"></div></section>
+<section><h2>voices</h2><div class="group" id="g-voc"></div></section>
+
 <section>
-<h2>Articulation</h2>
-<div class="group" id="g-art"></div>
-</section>
-<section>
-<h2>Voices</h2>
-<div class="group" id="g-voc"></div>
+<h2>read when you like</h2>
+<div class="lnk"><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/consultant/CHECKIN-1.md">Consultant check-in 1</a> <span>cover note on top</span></div>
+<div class="lnk"><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/HARPSICHORD-REPORT.md">Harpsichord report</a> <span>cover note on top</span></div>
+<div class="lnk"><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/ARTICULATION-AUDIT.md">Articulation audit</a> <span>cover note on top</span></div>
+<div class="lnk"><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/VOCAL-ANALYSIS.md">Vocal analysis</a> <span>cover note on top</span></div>
+<div class="lnk"><a href="https://claude.ai/artifact/RBvpZ7RTQfDKRGJfTyHgFQ">Guitar quartet, round 2</a> <span>parked</span></div>
 </section>
 
 <section>
-<h2>Open and read when you like</h2>
-<div class="row"><b><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/HARPSICHORD-REPORT.md">Harpsichord report</a></b><span>Cover note at the top.</span></div>
-<div class="row"><b><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/ARTICULATION-AUDIT.md">Articulation audit</a></b><span>Cover note at the top.</span></div>
-<div class="row"><b><a href="https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/wtc-touchscreen-game-pzwxs4/docs/VOCAL-ANALYSIS.md">Vocal analysis</a></b><span>Cover note at the top.</span></div>
-<div class="row"><b><a href="https://claude.ai/artifact/RBvpZ7RTQfDKRGJfTyHgFQ">Guitar quartet, round 2</a></b><span>Parked. Nothing to do.</span></div>
-</section>
-
-<section>
-<h2>Running now</h2>
-<div class="row"><b>Consultant, check-in 1</b><span>Opus 5.5, read-only. Its cover note will come here.</span></div>
-<div class="row"><b>Generated voices group in the sound picker</b><span>Builder. You get the path when it is live.</span></div>
-</section>
-
-<section>
-<h2>Later</h2>
-<p class="note">About 6-7 Dec: whether the main account adopts the light coordinator setup. Tempo slider and the guitar quartet are low priority.</p>
+<h2>later</h2>
+<p class="note">6-7 Dec: does the main account adopt the light coordinator setup? Tempo slider and guitar quartet: low priority. Plan order, per the consultant: harpsichord, then the articulation repairs, then strings.</p>
 </section>
 </main>
 
-<div class="ver">v8</div>
+<div class="ver">v9</div>
 <script>
 // Questions live here. Answers live in the shared database, one document per question id.
 var Q=[
 {id:"h1",g:"g-harp",ask:"Use full harpsichord recordings, after one listening test?",rec:"Yes. Slim stretches neighbouring notes, which may add to the robotic sound.",why:"Slim is the phone-sized set: mono, lower quality, only every third key recorded. Full is every key, stereo. A test page plays both; you choose by ear.",o:["Yes","No"],r:"Yes"},
 {id:"h2",g:"g-harp",ask:"Build the performance layer in small steps?",rec:"Yes. About one Sonnet 5.5 session per step, each with an A/B listening page.",why:"Chord spreading, held broken chords, uneven timing, two keyboards in more pieces. These are already researched.",o:["Yes","No"],r:"Yes"},
 {id:"h3",g:"g-harp",ask:"Research French ornament practice first?",rec:"Yes, but after the 5-hour limit resets. Opus 5.5 judges, Sonnet 5.5 gathers sources. Read-only, a few thousand tokens.",why:"The repository has almost nothing on notes inégales, port de voix or the French trill. A design comes to you before any build.",o:["Yes, now","Yes, after reset","No"],r:"Yes, after reset"},
+{id:"c1",g:"g-harp",ask:"Players may add ornaments by gesture on the harpsichord, from Bach's own table only?",rec:"Yes. The game itself never adds a note; the player does, as a French player would.",why:"Consultant: this keeps your rule (the game adds nothing) and is the improvising-on-the-sound you rank first. Without a yes, the harpsichord work cannot start properly.",o:["Yes","No"],r:"Yes"},
 {id:"h4",g:"g-harp",ask:"Same harpsichord everywhere, or each piece keeps its own default sound?",rec:"Same harpsichord wherever a piece uses harpsichord; other sounds keep their per-piece defaults.",why:"Your 4 Dec wish and the older rule (D246) conflict.",o:["Same everywhere","Per piece","Recommended mix"],r:"Recommended mix"},
 {id:"a1",g:"g-art",ask:"Bach's printed marks always win over anything else?",rec:"Yes.",why:"Today the music-based layer can cancel printed marks. This puts printed marks first, then the music, then instrument habits.",o:["Yes","No"],r:"Yes"},
 {id:"a2",g:"g-art",ask:"Make articulation by the music the default, after three repairs?",rec:"Yes. Repairs: order, counting 3/8 and 6/8, inverted or stretched entries. One machine-checked listening page before anything ships.",why:"You would hear it first. Nothing changes in the game until you approve.",o:["Yes","No"],r:"Yes"},
@@ -105,9 +108,24 @@ function render(){
       var dt=document.createElement("details");var sm=document.createElement("summary");sm.textContent="Why";dt.appendChild(sm);var w=document.createElement("p");w.textContent=q.why;dt.appendChild(w);el.appendChild(dt);}
   });
   $("count").textContent=waiting;
-  $("countlabel").textContent=waiting===0?"nothing waiting for you":(waiting===1?"question waiting for you":"questions waiting for you");
+  $("countlabel").textContent=waiting===0?"nothing waiting":(waiting===1?"question waiting":"questions waiting");
 }
 var coll=null;
+function bar(p,ok){var b=document.createElement("div");b.className="bar"+(ok?" ok":"");var i=document.createElement("i");i.style.width=Math.max(0,Math.min(100,p))+"%";b.appendChild(i);return b}
+function renderWork(list){
+  var run=[],dn=[];list.forEach(function(w){(w.state==="done"?dn:run).push(w)});
+  var bu=0,op=0;run.forEach(function(w){if(w.state!=="running")return;if(w.role==="builder")bu++;if(/opus/i.test(w.model||"")&&w.role!=="coord")op++});
+  $("slots").textContent="builders "+bu+"/2 · opus "+op+"/2 · percentages are my estimates";
+  var used=Math.min(4,bu+op);$("loadbar").style.width=(used/4*100)+"%";$("loadtxt").textContent=used+"/4";
+  function fill(el,arr,isdone){el.textContent="";if(!arr.length){var e=document.createElement("p");e.className="empty";e.textContent=isdone?"none":"nothing running";el.appendChild(e);return}
+    arr.forEach(function(w){var d=document.createElement("div");d.className="w"+(isdone?" done":"");
+      var t=document.createElement("div");t.className="top";var n=document.createElement("span");n.className="nm";n.textContent=w.name||"?";var p=document.createElement("span");p.className="pc";p.textContent=(isdone?100:(w.pct||0))+"%";t.appendChild(n);t.appendChild(p);d.appendChild(t);
+      var m=document.createElement("div");m.className="meta";m.textContent=[w.role,w.model,w.state,w.note].filter(Boolean).join(" · ");d.appendChild(m);
+      d.appendChild(bar(isdone?100:(w.pct||0),isdone));el.appendChild(d)})}
+  fill($("work"),run,false);fill($("workdone"),dn,true);$("donesum").textContent="done today ("+dn.length+")";
+}
+var workDocs={};
+
 function save(id,val){
   if(val===null){delete answers[id]}else{answers[id]=val}
   render();
@@ -118,6 +136,7 @@ render();
   try{
     var db=await claude.use("db");if(!db)return;
     coll=db.collection("answers");
+    db.collection("work").onSnapshot(function(snap){var l=[];snap.docs.forEach(function(d){var v=d.data();if(v)l.push(v)});l.sort(function(a,b){return (a.order||0)-(b.order||0)});renderWork(l)},function(){});
     coll.onSnapshot(function(snap){
       var m={};snap.docs.forEach(function(d){var v=d.data();if(v&&v.answer)m[d.id]=String(v.answer)});
       answers=m;render();
