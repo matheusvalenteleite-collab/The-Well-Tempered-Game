@@ -104,6 +104,7 @@ export const ES: Record<string, string> = {
   "GAME CONSOLES": "CONSOLAS DE VIDEOJUEGOS",
   "SYNTHESIZERS": "SINTETIZADORES",
   "VOICES": "VOCES",
+  "GENERATED VOICES": "VOCES GENERADAS",
   "ENSEMBLES": "CONJUNTOS",
   "MORE": "MÁS",
   "Hold the phone sideways, a thumb on each bar.": "Pon el móvil en horizontal, un pulgar en cada barra.",
