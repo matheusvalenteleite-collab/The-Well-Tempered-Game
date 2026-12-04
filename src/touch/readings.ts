@@ -200,32 +200,17 @@ export const wholeReadingOf = (id: string, sound?: string | null): Reading | nul
  * turned off in settings"): play.html offers no reading but BUSONI's. D1050 (code audit A): the books' readings
  * (KELLER, BODKY, RIEMANN), their chooser and D344's choice for the friends deleted.
  */
-const BUSONI_KEY = "tb-busoni-v1";
-/** D393: Settings' BUSONI'S MARKINGS: on unless turned off (persisted). */
-export function busoniOn(): boolean {
-  try {
-    return localStorage.getItem(BUSONI_KEY) !== "off";
-  } catch {
-    return true;
-  }
-}
-export function setBusoniOn(on: boolean) {
-  try {
-    localStorage.setItem(BUSONI_KEY, on ? "on" : "off");
-  } catch {
-    /* private mode: on for this visit */
-  }
-}
+/** D1255: the Settings switch BUSONI'S MARKINGS is gone: the markings are always on; a stored "tb-busoni-v1" is never read. */
 /**
  * D393: the reading play.html plays a fugue by, on every instrument: BUSONI's whole-piece reading where the
- * fugue has one (all 48 fugues since D394, WTC 1.91) and the switch is on; else none (a fugue with no whole
- * reading; the switch off): the player's own articulation, the plain band, no marks in the box. The piano's own features (D385–D389)
+ * fugue has one (all 48 fugues since D394, WTC 1.91); else none (a fugue with no whole
+ * reading): the player's own articulation, the plain band, no marks in the box. The piano's own features (D385–D389)
  * stay the piano's; the others take what they already support (articulation, slurs, the box, the ending).
- * D1187: THE PRINT's and PERIOD RULES' readings follow the same switch (off: no reading on any piece).
+ * D1187: THE PRINT's and PERIOD RULES' readings are as always on (D1255: no switch).
  * D1188: on the sounds in NOT_PERIOD (PIANO, STRING CONSORT, …) a PERIOD RULES reading is withheld (the sound passed by every
  * caller that plays: the play page, the Sound Lab, the render harness).
  */
-export const playReading = (id: string, sound?: string | null): Reading | null => (busoniOn() ? wholeReadingOf(id, sound) : null);
+export const playReading = (id: string, sound?: string | null): Reading | null => wholeReadingOf(id, sound);
 /** The level a reading asks for at a bar (the last named at or before it; cresc and dim pass). */
 export function planLevel(r: Reading, bar: number): Level | null {
   let lv: Level | null = null;
