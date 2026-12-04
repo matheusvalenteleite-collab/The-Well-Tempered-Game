@@ -1,0 +1,434 @@
+{
+ "soloVoices--wtc1f01-v0": {
+  "notes": 61,
+  "within50": 60,
+  "within100": 60,
+  "median_abs_cents": 0.6,
+  "voiced": 0.65,
+  "median_hnr_db": 27.1,
+  "gain_to_match_db": 8.5,
+  "masking_db": 13.9,
+  "masked_notes": 1,
+  "notes_with_others": 61,
+  "singer_masking_db": 1.6,
+  "singer_masked_notes": 17,
+  "range": [
+   64,
+   81
+  ]
+ },
+ "soloVoices--wtc1f01-v1": {
+  "notes": 55,
+  "within50": 54,
+  "within100": 55,
+  "median_abs_cents": 0.6,
+  "voiced": 0.65,
+  "median_hnr_db": 22.3,
+  "gain_to_match_db": 6.6,
+  "masking_db": 11.3,
+  "masked_notes": 1,
+  "notes_with_others": 55,
+  "singer_masking_db": 6.0,
+  "singer_masked_notes": 20,
+  "range": [
+   60,
+   77
+  ]
+ },
+ "soloVoices--wtc1f01-v2": {
+  "notes": 46,
+  "within50": 44,
+  "within100": 44,
+  "median_abs_cents": 0.6,
+  "voiced": 0.55,
+  "median_hnr_db": 18.7,
+  "gain_to_match_db": 8.5,
+  "masking_db": 10.8,
+  "masked_notes": 2,
+  "notes_with_others": 46,
+  "singer_masking_db": 2.2,
+  "singer_masked_notes": 17,
+  "range": [
+   54,
+   64
+  ]
+ },
+ "soloVoices--wtc1f01-v3": {
+  "notes": 40,
+  "within50": 39,
+  "within100": 39,
+  "median_abs_cents": 0.6,
+  "voiced": 0.45,
+  "median_hnr_db": 9.9,
+  "gain_to_match_db": 8.3,
+  "masking_db": 8.5,
+  "masked_notes": 0,
+  "notes_with_others": 40,
+  "singer_masking_db": 8.5,
+  "singer_masked_notes": 10,
+  "range": [
+   45,
+   60
+  ]
+ },
+ "capella--wtc1f01-v0": {
+  "notes": 59,
+  "within50": 58,
+  "within100": 58,
+  "median_abs_cents": 0.6,
+  "voiced": 0.64,
+  "median_hnr_db": 26.5,
+  "gain_to_match_db": 3.6,
+  "masking_db": 11.1,
+  "masked_notes": 1,
+  "notes_with_others": 59,
+  "singer_masking_db": 4.3,
+  "singer_masked_notes": 16,
+  "range": [
+   66,
+   81
+  ]
+ },
+ "capella--wtc1f01-v1": {
+  "notes": 56,
+  "within50": 56,
+  "within100": 56,
+  "median_abs_cents": 0.6,
+  "voiced": 0.64,
+  "median_hnr_db": 22.8,
+  "gain_to_match_db": 2.3,
+  "masking_db": 13.1,
+  "masked_notes": 0,
+  "notes_with_others": 56,
+  "singer_masking_db": 0.2,
+  "singer_masked_notes": 20,
+  "range": [
+   57,
+   77
+  ]
+ },
+ "capella--wtc1f01-v2": {
+  "notes": 41,
+  "within50": 41,
+  "within100": 41,
+  "median_abs_cents": 0.6,
+  "voiced": 0.54,
+  "median_hnr_db": 18.3,
+  "gain_to_match_db": 2.8,
+  "masking_db": 10.0,
+  "masked_notes": 2,
+  "notes_with_others": 41,
+  "singer_masking_db": -0.7,
+  "singer_masked_notes": 15,
+  "range": [
+   55,
+   64
+  ]
+ },
+ "capella--wtc1f01-v3": {
+  "notes": 39,
+  "within50": 39,
+  "within100": 39,
+  "median_abs_cents": 0.6,
+  "voiced": 0.43,
+  "median_hnr_db": 9.5,
+  "gain_to_match_db": 3.1,
+  "masking_db": 7.8,
+  "masked_notes": 1,
+  "notes_with_others": 39,
+  "singer_masking_db": 8.0,
+  "singer_masked_notes": 7,
+  "range": [
+   43,
+   62
+  ]
+ },
+ "vocalSynth--wtc1f01-v0": {
+  "notes": 59,
+  "within50": 59,
+  "within100": 59,
+  "median_abs_cents": 0.6,
+  "voiced": 0.61,
+  "median_hnr_db": 16.4,
+  "gain_to_match_db": 8.0,
+  "masking_db": 13.5,
+  "masked_notes": 1,
+  "notes_with_others": 59,
+  "singer_masking_db": 8.4,
+  "singer_masked_notes": 12,
+  "range": [
+   65,
+   81
+  ]
+ },
+ "vocalSynth--wtc1f01-v1": {
+  "notes": 56,
+  "within50": 54,
+  "within100": 54,
+  "median_abs_cents": 0.6,
+  "voiced": 0.65,
+  "median_hnr_db": 16.6,
+  "gain_to_match_db": 6.8,
+  "masking_db": 11.5,
+  "masked_notes": 2,
+  "notes_with_others": 56,
+  "singer_masking_db": 0.5,
+  "singer_masked_notes": 22,
+  "range": [
+   57,
+   77
+  ]
+ },
+ "vocalSynth--wtc1f01-v2": {
+  "notes": 45,
+  "within50": 43,
+  "within100": 44,
+  "median_abs_cents": 0.6,
+  "voiced": 0.55,
+  "median_hnr_db": 15.6,
+  "gain_to_match_db": 4.1,
+  "masking_db": 10.3,
+  "masked_notes": 3,
+  "notes_with_others": 45,
+  "singer_masking_db": -0.6,
+  "singer_masked_notes": 17,
+  "range": [
+   54,
+   64
+  ]
+ },
+ "vocalSynth--wtc1f01-v3": {
+  "notes": 40,
+  "within50": 40,
+  "within100": 40,
+  "median_abs_cents": 0.6,
+  "voiced": 0.44,
+  "median_hnr_db": 14.3,
+  "gain_to_match_db": 4.6,
+  "masking_db": 12.8,
+  "masked_notes": 2,
+  "notes_with_others": 40,
+  "singer_masking_db": 9.6,
+  "singer_masked_notes": 6,
+  "range": [
+   44,
+   62
+  ]
+ },
+ "tomita--wtc1f01-v0": {
+  "notes": 63,
+  "within50": 61,
+  "within100": 61,
+  "median_abs_cents": 0.6,
+  "voiced": 0.76,
+  "median_hnr_db": 21.8,
+  "gain_to_match_db": 2.0,
+  "masking_db": 13.3,
+  "masked_notes": 1,
+  "notes_with_others": 63,
+  "singer_masking_db": 6.6,
+  "singer_masked_notes": 16,
+  "range": [
+   64,
+   84
+  ]
+ },
+ "tomita--wtc1f01-v1": {
+  "notes": 56,
+  "within50": 54,
+  "within100": 54,
+  "median_abs_cents": 0.6,
+  "voiced": 0.76,
+  "median_hnr_db": 23.4,
+  "gain_to_match_db": -0.4,
+  "masking_db": 12.6,
+  "masked_notes": 0,
+  "notes_with_others": 56,
+  "singer_masking_db": 9.7,
+  "singer_masked_notes": 15,
+  "range": [
+   57,
+   76
+  ]
+ },
+ "tomita--wtc1f01-v2": {
+  "notes": 45,
+  "within50": 36,
+  "within100": 36,
+  "median_abs_cents": 0.6,
+  "voiced": 0.61,
+  "median_hnr_db": 14.4,
+  "gain_to_match_db": 2.9,
+  "masking_db": 8.0,
+  "masked_notes": 3,
+  "notes_with_others": 45,
+  "singer_masking_db": 1.2,
+  "singer_masked_notes": 14,
+  "range": [
+   54,
+   64
+  ]
+ },
+ "tomita--wtc1f01-v3": {
+  "notes": 40,
+  "within50": 39,
+  "within100": 39,
+  "median_abs_cents": 0.6,
+  "voiced": 0.52,
+  "median_hnr_db": 8.9,
+  "gain_to_match_db": 1.3,
+  "masking_db": 15.6,
+  "masked_notes": 0,
+  "notes_with_others": 40,
+  "singer_masking_db": 9.5,
+  "singer_masked_notes": 8,
+  "range": [
+   45,
+   62
+  ]
+ },
+ "stringConsort--wtc1f01-v0": {
+  "notes": 61,
+  "within50": 61,
+  "within100": 61,
+  "median_abs_cents": 5.6,
+  "voiced": 0.65,
+  "median_hnr_db": 15.1,
+  "gain_to_match_db": 5.2,
+  "masking_db": 11.3,
+  "masked_notes": 1,
+  "notes_with_others": 61,
+  "singer_masking_db": 4.3,
+  "singer_masked_notes": 18,
+  "range": [
+   64,
+   83
+  ]
+ },
+ "stringConsort--wtc1f01-v1": {
+  "notes": 58,
+  "within50": 57,
+  "within100": 57,
+  "median_abs_cents": 0.6,
+  "voiced": 0.64,
+  "median_hnr_db": 13.3,
+  "gain_to_match_db": 4.0,
+  "masking_db": 11.7,
+  "masked_notes": 0,
+  "notes_with_others": 58,
+  "singer_masking_db": 5.5,
+  "singer_masked_notes": 14,
+  "range": [
+   59,
+   76
+  ]
+ },
+ "stringConsort--wtc1f01-v2": {
+  "notes": 40,
+  "within50": 40,
+  "within100": 40,
+  "median_abs_cents": 0.6,
+  "voiced": 0.51,
+  "median_hnr_db": 11.8,
+  "gain_to_match_db": 7.3,
+  "masking_db": 11.3,
+  "masked_notes": 3,
+  "notes_with_others": 40,
+  "singer_masking_db": 1.0,
+  "singer_masked_notes": 13,
+  "range": [
+   55,
+   64
+  ]
+ },
+ "stringConsort--wtc1f01-v3": {
+  "notes": 38,
+  "within50": 37,
+  "within100": 37,
+  "median_abs_cents": 0.6,
+  "voiced": 0.42,
+  "median_hnr_db": 5.1,
+  "gain_to_match_db": 1.7,
+  "masking_db": 13.1,
+  "masked_notes": 0,
+  "notes_with_others": 38,
+  "singer_masking_db": 7.3,
+  "singer_masked_notes": 7,
+  "range": [
+   45,
+   59
+  ]
+ },
+ "analog--wtc1f01-v0": {
+  "notes": 59,
+  "within50": 59,
+  "within100": 59,
+  "median_abs_cents": 0.6,
+  "voiced": 0.61,
+  "median_hnr_db": 26.6,
+  "gain_to_match_db": 7.1,
+  "masking_db": 10.4,
+  "masked_notes": 0,
+  "notes_with_others": 59,
+  "singer_masking_db": 5.3,
+  "singer_masked_notes": 16,
+  "range": [
+   65,
+   83
+  ]
+ },
+ "analog--wtc1f01-v1": {
+  "notes": 54,
+  "within50": 54,
+  "within100": 54,
+  "median_abs_cents": 0.6,
+  "voiced": 0.61,
+  "median_hnr_db": 19.6,
+  "gain_to_match_db": 6.1,
+  "masking_db": 9.2,
+  "masked_notes": 1,
+  "notes_with_others": 54,
+  "singer_masking_db": 4.4,
+  "singer_masked_notes": 20,
+  "range": [
+   59,
+   77
+  ]
+ },
+ "analog--wtc1f01-v2": {
+  "notes": 46,
+  "within50": 46,
+  "within100": 46,
+  "median_abs_cents": 0.6,
+  "voiced": 0.52,
+  "median_hnr_db": 14.8,
+  "gain_to_match_db": 5.0,
+  "masking_db": 9.3,
+  "masked_notes": 3,
+  "notes_with_others": 46,
+  "singer_masking_db": 2.5,
+  "singer_masked_notes": 14,
+  "range": [
+   54,
+   64
+  ]
+ },
+ "analog--wtc1f01-v3": {
+  "notes": 38,
+  "within50": 2,
+  "within100": 2,
+  "median_abs_cents": 1199.4,
+  "voiced": 0.41,
+  "median_hnr_db": 1.9,
+  "gain_to_match_db": 6.9,
+  "masking_db": 12.1,
+  "masked_notes": 1,
+  "notes_with_others": 38,
+  "singer_masking_db": 9.3,
+  "singer_masked_notes": 5,
+  "range": [
+   45,
+   57
+  ]
+ }
+}
