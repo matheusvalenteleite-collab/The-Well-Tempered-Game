@@ -8,7 +8,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - **docs/DECISIONS.md** is the index; the log is split by number into `docs/decisions/` (`grep -n "^| D123 " docs/decisions/*.md`). Every decision is a D-number row; the code cites them (`D123`). Take the next number from docs/decisions/BLOCKS.md after `git fetch`.
 - **Split files (code audit, 30 Nov):** `sound.ts`, `stage-bg.ts`, `chip.ts` and `proto-game.ts` are now hubs; most of their code lives in `src/touch/sound/`, `src/touch/stage/`, `src/touch/chip/` and `src/bench/game/` (big methods as functions taking `self`). A merge conflict there: take dev's hub and re-apply your change in the file that now holds the code (`grep -rn "function <name>" src/`). Tests read the source through `test/*-src.ts`.
 - **docs/INSTRUMENT-PROJECT.md:** the instrument research project (D1165, 1 Dec): the owner's notes on every instrument, to work through; researched articulation is a priority. Listening-page tools: `tools/touch/listening-session/`.
-- **docs/SESSIONS.md:** who does what (the owner talks only to the COORDINATOR session; the others work and report when something is ready). Keep it current.
+- **docs/SESSIONS.md:** who does what (the owner talks mainly to the COORDINATOR session, brief docs/coordinator/COORDINATOR.md, D1372; he may hold one-on-ones with any session, which then tells the coordinator in one line what he decided). Keep it current.
 - **docs/BACKLOG.md:** what is approved, parked or paused, newest first. Read it before starting.
 - **docs/audits/CODE-AUDIT-PHASE1.md:** the code audit. Phase 2's quick wins are done (D1050-D1053); what remains is in BACKLOG. **docs/PROJECT-BRIEF.md:** a two-page description of the game to paste into Claude chat.
 
@@ -42,7 +42,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - Pipe tests through `| tail -30`; grep decision rows with `| cut -c1-400`.
 - One task per session; write a handoff and start fresh before 150,000 tokens.
 - Workers return at most 5 lines and put findings in files. Opus 5.5 only for design and anything the owner will hear.
-- On the second account the owner talks to the coordinator: docs/coordinator/COORDINATOR.md.
+- One coordinator per account, both on docs/coordinator/COORDINATOR.md (D1372); misses logged in docs/coordinator/MISSES.md.
 
 ## Live, priority, waiting
 - **Live:** see `src/bench/version.ts` ("WTC x.yy"); release history in docs/RELEASES.md.
