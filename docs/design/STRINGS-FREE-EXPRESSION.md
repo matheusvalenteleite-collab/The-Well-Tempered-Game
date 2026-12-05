@@ -1,35 +1,74 @@
-# STRING CONSORT: THE FREE BOW (design and prototype, 5 Dec 2026; D1470-D1475)
+# STRING CONSORT: THE FREE BOW (design and prototype, 5 Dec 2026; D1470-D1476)
 
 **Cover note for the owner**
-1. Three gestures, each one a thing a violinist does, each one you can hear at once: **sway faster = louder and fuller** (the bow's speed), **reverse the sway = a bow change**, **rock the held thumb a little up and down = vibrato**.
-2. Passing a note to the other thumb is always a slur, with the loudness carried on: no more timing both thumbs within 45 ms (the "acrobatics").
-3. Short notes need nothing: tap them; they keep the loudness the line already has. The gestures matter on long notes, where a string player shapes the sound.
-4. Range: about 18 dB, from a resting bow to a fast full stroke (today: ±0.75 dB). The bar is the bow: a fast loud stroke reaches its end sooner and must turn, as a real bow must.
-5. **Try it:** the developer view (your unlocked phone), any STRING CONSORT piece, e.g. fugue I/4 (C-sharp minor) or II/8. No switch to find. Players hear nothing new.
-6. **Listen first:** the page compares today's bowing (A), the free bow with the same gestures (B), and the free bow with still thumbs (C). Machine-checked.
-7. I recommend B, built as described, then the band making room for you when you play loud (see "Next").
-8. **One question:** on a note you hold without moving, should the sound settle softer after half a second (a bow slowing, as in C), or stay at today's level?
+1. Below, first: exactly what each thumb does and what you hear, with numbers, checked against the code.
+2. Writing it out exposed three weak points in what I built. They are listed plainly under "Three things that are wrong", each with a fix.
+3. The most important one: when you pass a note to the other thumb, the direction of the new thumb's sweep is ignored today. A real violinist changes bow there. I recommend the fix in point A below.
+4. **One question:** may I build fixes A, B and C (described below) and re-make the listening page with them? I recommend yes.
 
 ---
+
+## How to play it, thumb by thumb (plain English)
+
+**Holding the phone.** Sideways, a thumb on each side. On each side the outer strip of the screen, 22% of its width, is that thumb's **bar**. On the big phone (932 wide) a bar is about 3.2 cm wide; on the small one (667 wide), about 2.3 cm. Up and down in the bar is pitch (the notes' rows, as always). **Across the bar, left and right, is the bow.**
+
+**Where you land across the bar.** This is older behaviour (D365), unchanged: landing near the phone's outer edge starts the note a little softer and darker, landing toward the middle of the screen a little firmer (about -3.5 to +1.5 dB). After the landing only the motion matters, not the place.
+
+**One thumb, one held note: the bow.** While a thumb holds a note, its sideways motion inside its bar is the bow.
+- **Speed is loudness.** The game measures how fast your thumb is moving sideways, in bar widths a second, over the last few hundredths of a second (at least 30 ms and 1.5 px of travel; wobbles under 0.4 px ignored). Direction does not matter for loudness, only speed.
+
+| What your thumb does | Speed | Loudness against today's | Sound |
+|---|---|---|---|
+| Not moving (under 2 mm a second) | still | holds what it had for 0.45 s, then sinks slowly toward -8 dB (about -5 dB one second later, never silent) | a bow slowing to a stop |
+| A slow drift, about half a centimetre a second | 0.15 bar/s | -4 dB | soft, airy (the pp recording) |
+| Steady, half the bar in a second (about 1.6 cm/s) | 0.5 bar/s | 0 dB, today's level | ordinary |
+| Fast: the whole bar in 0.4 s | 2.5 bar/s | +8 dB | loud and full (the ff recording) |
+| Very fast: the whole bar in a quarter of a second | 4 bar/s | +10 dB, the most | loudest |
+
+  Changes follow you quickly (a rise in about 0.07 s, a fall in about 0.2 s). Nothing happens in a note's first 0.08 s: a tap is simply a tap.
+- **The bar's end is the bow's end.** Your position is measured only inside your bar. Past its edge the thumb counts as stopped. So a fast stroke runs out after about 0.4 s: the note then holds for 0.45 s and starts to sink, unless you turn back.
+- **"Reversing the sway" means one thumb, on one held note, changing direction**, for example the left thumb moving right and then moving left while still holding the same note. That is a **bow change on that note**: no new note, the same pitch, a short break in the sound. How short depends on how long your thumb paused at the turn. A quick turn (paused under 0.04 s) is nearly seamless, a dip of under 1 dB. A turn with a pause of 0.22 s or more is a clear new stroke: the sound drops by about 15 dB for about 0.025 s, then returns with a small accent (+1.25 dB fading over 0.1 s). Between the two, in proportion. A thumb must have held the note for at least 0.08 s for its turns to count.
+- **A flick on landing** (the thumb already moving at 1.5 bar widths a second or more within the first 0.04 s) bites: a hard start, the ff recording for 0.09 s. **A flick and a lift within 0.18 s** ends the note as a spiccato (the bounced-bow recording). This is unchanged from D1057.
+
+**The left hand: vibrato.** Without lifting, roll the thumb's pad very slightly up and down, about half a millimetre to a millimetre each way, at about 5 or 6 times a second. The pitch follows your thumb directly: up is sharper, down flatter, 4 cents per screen point, with a dead zone of about 0.8 points (so a resting thumb's tremor does nothing). A rock of 3 points each way (about 0.5 mm) gives about ±9 cents, a gentle Baroque vibrato. A rock of 6 points (about 1 mm) gives about ±21 cents, a full modern one. The most is ±40 cents, reached at about 11 points (1.7 mm). The game follows your thumb's resting height over about 0.2 s, so a slow drift up or down is not vibrato. Rocking faster than about once a second passes through almost whole. Bigger than about 8 points (1.3 mm) toward the next note's row, when that note is due, and the game may take it as a slide to that note: then the old note bends by up to 40 cents while your thumb travels (weak point B below).
+
+**Two thumbs, two notes: passing the note.** In the free bow, as built today, **every pass from one thumb to the other is a slur**: the new note enters with no new attack, at the loudness the old one had. "A pass" means the second thumb lands on the next note while the first is still holding, or lands just after the first lets go, with a gap shorter than about a third of the note (at least 0.09 s, at most 0.25 s), which the game counts as legato. **Which way either thumb is moving does not matter at the pass.** After the pass, the new thumb's own speed takes over the loudness.
+
+| The pass | Free bow (as built) | Today's bow (D1058), for comparison | Free bow with fix A |
+|---|---|---|---|
+| A sweeps left to right, then B takes the next note sweeping right to left | slur, loudness carried | depends on the mirrored bars: for the left thumb, left to right is toward the middle; for the right thumb, right to left is also toward the middle. Same way, so a slur, but only if A was still moving at the pass and B moved within 0.045 s of landing; otherwise a bow change | bow change (opposite directions on the screen) |
+| Both left to right | slur | opposite ways on the mirrored bars, so a bow change | slur (same direction) |
+| Both right to left | slur | opposite ways, so a bow change | slur |
+| B lands still | slur | if A was moving: a bow change with a fresh attack after 0.045 s; if A was still: a bow change | slur |
+| A still at the pass, then B moves | slur | a bow change | slur if B goes the way A last went, a bow change if the other way |
+| One thumb plays two notes in a row by lifting and landing again (or a pass with a gap longer than the legato gap above) | a fresh stroke (a détaché), starting at the line's loudness, which drifts back to today's over about 1.5 s of silence | a fresh stroke at today's level | unchanged |
+| One thumb slides vertically to the next note | the same bow: a portamento into it (D424), loudness unchanged | the same | unchanged |
+
+In every case the band and the notes are the same. Only your line's attack, joins and loudness change.
+
+**Worked example: the cello's subject, fugue I/4, bars 1-4** (alla breve at the game's tempo; a whole note lasts about 2.4 s). The four long notes are C sharp, B sharp, E and D sharp, then the countersubject's quarters.
+
+| Note | Thumb and motion | What you hear |
+|---|---|---|
+| C# (2.4 s) | Left thumb lands near the outer edge, still. Then it sways toward the middle, slowly, then faster (the whole bar in under a second), turns at the inner edge, and comes back slowly. From about a second in, the pad rocks gently. | A soft start, a swell of up to about +8 dB, one bow change at the turn (nearly seamless if you turn without pausing), a fade, vibrato arriving in the second half: a messa di voce. |
+| B# (1.2 s) | Right thumb lands while the left still holds, and moves steadily toward the middle. Then the left thumb lets go. | A slur from C#, carried at the loudness the C# ended with, growing a little with the steady stroke. |
+| E (1.2 s) | Left thumb lands, sweeps toward the middle at an ordinary speed. Right thumb lets go. | A slur, at about today's level. With fix A, the left thumb's sweep (left to right) runs opposite to the right thumb's last sweep (right to left), so this would be a bow change. |
+| D# (2.4 s) | Right thumb, the same messa di voce as the C#, with vibrato. | As the C#. |
+| quarters | Tap them, passing thumb to thumb, without swaying. | Slurred, at the loudness the D# left. To separate them (a détaché), lift each thumb clearly before the other lands: a gap of more than about a third of the note. |
+
+## Three things that are wrong, and their fixes
+
+**A. A pass ignores the bow's direction, so bow changes fall mid-note instead of between notes.** On a violin, the bow changes between notes far more often than within them. In the free bow, a pass is always a slur, so you get bow changes only by turning on a held note. **Fix:** at a pass, compare directions **as seen on the screen** (left to right is a down-bow, right to left an up-bow, for both thumbs, as one bow across the phone). If the new thumb's first sweep (or, if it lands still, its first motion within its note) goes the other way to the old thumb's last sweep, the pass becomes a bow change. If it goes the same way, or never moves, the pass is a slur. The old thumb only has to have moved at some point during its note, with no timing demand. Today's mirrored "same way along its own bar" rule, which made "both left to right" a bow change, would be dropped.
+
+**B. A big vertical rock can bend a note that is being slid from.** The vibrato follows the thumb up to ±40 cents. During a real slide, the note slid from is meant to stay in tune (D1072). **Fix:** the vibrato only while the thumb stays within about 1.5 mm of its resting height and moves vertically slower than a slide does. Beyond that, the pitch eases back to the written note.
+
+**C. A resting thumb can make a bow change by accident.** A reversal counts after only 0.8 points (about 0.1 mm) of motion back, and a thumb that rests and then wobbles has "paused" for a long time, so the wobble sounds as a full new stroke. Rocking for vibrato also moves the thumb a little sideways. This weak point is in today's bow too, and may explain part of "inscrutable to the ear". **Fix:** a turn counts as a bow change only after about 1 mm (6 points) of travel the other way. A smaller back-and-forth is ignored.
+
+<sub>Checked against the code: the bar and the landing place, `src/bench/protos.ts` barAcross, barDynamic, BAR and `src/touch/touch-expr.ts` TOUCH_LEVEL_DB (stringConsort [-3.5, 1.5]); the speed reading, `src/touch/bow.ts` Backlash, SpeedEstimator, BOW_READ; loudness and stillness, bow.ts FREE_BOW, levelDbOf, colourOfDb, FreeBowLevel, MIN_HOLD_S; turns, BowTracker.move, turnAudibility, bowChangeShape and `src/touch/sound/patch-tuning.ts` STRING_BOW_CHANGE; flick and spiccato, BOW_ATTACK, BowTracker.read and lift; vibrato, bow.ts VibFollow and `src/bench/bowing.ts` BowHand.move; slides, `src/bench/slide-rule.ts` SLIDE and slideReach; passes, `src/bench/game/play.ts` (the bowChange branch: carry under freeBowNow), bowing.ts BowHand.joined, and today's rule bow.ts joinOf, BOW_TURN; the détaché's level, `src/bench/game/touch-input.ts` down and bow.ts relaxDb. Millimetres assume about 0.157 mm per screen point.</sub>
 
 ## What was wrong (the owner, 4 Dec)
 
 Today's bow (D1055-D1058) reads the sway, but its speed only changes the colour (the pp, mf and ff recordings crossfaded, levelled within ±0.75 dB), a slow sway sounds *lighter* than a still thumb, and a slur needs both thumbs moving the same way within 45 ms. Effort, little reward; the ear can't follow it.
-
-## The gestures
-
-| Thumb | Violinist | Sound |
-|---|---|---|
-| Sway speed (sideways) | Bow speed | One rising curve: still -8 dB, slow -4, ordinary 0 (today's), fast +8, very fast +10. Louder is also fuller (the ff recording), softer airier (the pp). Rises in 70 ms, falls in 200 ms. |
-| Reaching the bar's end | The bow running out | The sway stops, so the note softens: turn back (a bow change) to keep it going. A loud stroke spends the bar sooner, a quiet one lasts. Nothing artificial: the bar is the bow. |
-| Reversing the sway | Bow change | A dip and fresh attack, as audible as the stall at the turn (D1058, unchanged). |
-| Small up-and-down rock while holding | Left-hand vibrato | The pitch follows the thumb: 4 cents a pixel, at most ±40 cents; a jitter under 1 px or a slow drift does nothing. Bigger vertical moves are still slides (D424). |
-| Still thumb | A slowing bow | The level holds 0.45 s, then settles softer (to -8 dB over about a second), never silent. **Your question.** |
-| Pass to the other thumb | Slur (legato) | Always a slur, the bow's level carried on. |
-| Lift, then tap | Détaché | A fresh stroke at the line's level (drifting back to today's over about 1.5 s of silence). |
-| Flick on landing / flick and lift | Martelé / spiccato | Unchanged (D1057). |
-
-Withdrawn from the audit's list as too many gestures for the ear: the contact point (sway position) and bowed tremolo. The motion-sensor "landing weight" (audit idea 2) is the natural next step for short notes.
 
 ## Grounded in real playing
 
