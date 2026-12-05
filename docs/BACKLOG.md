@@ -3,6 +3,12 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## To do (Pieces, voices, high): suite gigues and other three-part movements imported as two voices (owner, 5 December 2026)
+The owner: "many pieces which are obviously three-part sinfonias like the gigues in most partitas and suites, were mistreated as two voice." Checked: every suite movement of batch 1 (BWV 806-811, 812-815, 817, 825-830; D1540) is in data/touch/more-bach.json with 2 voices, one per staff, because the source files are two-staff keyboard scores. Action: split each staff into its real voices (the fugal gigues first: three voices, sometimes four), as done for the WTC; machine-check the split against the print; fold into stage 2 (Repair) of the ALL-BACH plan so later imports split by texture, not by hand.
+
+## Idea (Listen mode): mixers and effects, as in the Ableton mode (owner, 5 December 2026)
+The owner: "listen mode will have kinds of mixers and effects options, like our ableton mode." Action: when listen mode is next designed, give it per-voice mixer and effects controls modelled on the Ableton mode; prototype first.
+
 ## To do (Game, high): "Rate your experience" on the score screen (owner, 5 December 2026)
 The owner: "add to the score screen, a 'Rate your experience' bit where any player who finishes a piece up until the end is able to choose between 1 to 5 stars, and that decision is logged in somewhere handled by the feedback people. This will be important in the long run to get more specialised feedback from me." Only after a piece played to the end; one optional tap, never in the way of the next play; each rating logged with piece, voice, sound, tempo, version, date. The log's owner: the coordinator (no feedback team yet). Open before building: where the log lives (the game is a static site with no server) and a privacy line (no names, no tracking). Design note and prototype first; builder slot after the strings and the trial page. Filed from Tureck (second account).
 
