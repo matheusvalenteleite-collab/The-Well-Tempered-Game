@@ -144,7 +144,7 @@ test("D351: the tempo kept for each piece on the device; the button's words in t
 
 test("D351: play.html's title bar and tab bar stay at the top while the list scrolls (opaque, safe areas, in the flow)", () => {
   const grid = src("src/bench/LiteGrid.tsx");
-  assert.match(grid, /<div className="tb-lite-top" id="lite-top">\s*<header className="tb-lite-head">[\s\S]*tb-lite-tabs[\s\S]*<\/div>\s*\) : null\}\s*<\/div>/);
+  assert.match(grid, /<div className="tb-lite-top" id="lite-top">\s*<header className="tb-lite-head">[\s\S]*tb-lite-tabs[\s\S]*<\/div>\s*\) : null\}\s*(\{tab === "MORE" && families && <MoreBar [^\n]*\}\s*)?<\/div>/); // D1672: MORE's BACK bar sits in the same sticky band
   const css = src("src/bench/bench.css");
   const rule = css.match(/\.tb-lite-top \{([^}]*)\}/)![1];
   assert.match(rule, /position: sticky/);

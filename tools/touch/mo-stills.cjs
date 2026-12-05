@@ -34,8 +34,8 @@ async function open(W, H) {
   for (let i = 0; i < 10 && (await p.$('#intro')); i++) { await p.mouse.click(W / 2, H / 2); await p.waitForTimeout(1200); }
   const x = await p.$('#install-hint-x'); if (x) await x.click().catch(() => {});
   await p.click('#tab-book-MORE'); await p.waitForTimeout(600);
-  // the MORE tab's sections are folded: open the Musical Offering's
-  await p.getByText(/^\s*.?\s*MUSICAL OFFERING/).first().click(); await p.waitForTimeout(600);
+  // D1672: MORE is a drill-down; the Musical Offering's pieces are the LEARNED family's shelf
+  await p.click('#family-learned'); await p.waitForTimeout(600);
   return { b, p };
 }
 (async () => {
