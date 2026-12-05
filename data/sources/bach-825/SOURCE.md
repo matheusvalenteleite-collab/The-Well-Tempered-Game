@@ -75,3 +75,17 @@ The same user's twin "BWV 825: Partita I (A = 415 Hz) - harpsichord sound" (scor
 - Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
+
+## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+
+All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 785016 by verits99 (https://musescore.com/user/13172/scores/785016), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
+
+| id | movement | metre | disagreeing bars (second source) | flags |
+|---|---|---|---|---|
+| bwv825-1 | Praeludium | 4/4 | - | no repeat found: the file's measures once as written (free movement (no halves expected)) |
+| bwv825-2 | Allemande | 4/4 | {'half': 1, 'bars': [1, 2, 3, 6, 13, 14, 18]}, {'half': 2, 'bars': [38]} | - |
+| bwv825-3 | Corrente | 3/4 | {'half': 1, 'bars': [22, 23, 24, 25, 26, 27, 28]} | repeats only partly found: partly found: 28 bars sit in no written-out repeat |
+| bwv825-4 | Sarabande | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+| bwv825-5 | Menuet I | 3/4 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [38]} | - |
+| bwv825-6 | Menuet II | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+| bwv825-7 | Giga | 4/4 | {'half': 1, 'bars': [5]}, {'half': 2, 'bars': []} | - |

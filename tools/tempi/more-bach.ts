@@ -24,6 +24,26 @@ const load = (f: string): Piece[] => JSON.parse(readFileSync(new URL(`data/touch
 // D348: and the HARPSICHORD CONCERTOS (tools/touch/concertos.ts: their reference tempi there).
 const pieces = [...load("more-bach.json"), ...load("chorales.json"), ...load("concertos.json")];
 
+/**
+ * D1540: the keyboard suites of batch 1 (BWV 806-811, 812-815, 817, 825-830): editorial, one tempo a dance by its name, quarter notes a minute
+ * (the usual pace of the dance on harpsichord recordings, as D1085's French Suite 5); a 3/8, 2/8 or 9/16 dance a fifth slower in quarters.
+ * Provisional like the pieces themselves: the game's own busiest-voice rule (below) still applies.
+ */
+const SUITE_DANCE: Record<string, number> = {
+  allemande: 66, allemanda: 66, courante: 84, corrente: 84, sarabande: 56, double: 84, gavotte: 100, "tempo di gavotta": 100, bourrée: 108,
+  menuet: 120, "tempo di minuetto": 120, passepied: 90, gigue: 120, giga: 120, anglaise: 100, burlesca: 108, polonaise: 90, air: 72, aria: 72, trio: 100,
+  prelude: 84, praeludium: 84, praeambulum: 84, toccata: 84, fantasia: 84, sinfonia: 72, ouverture: 72, capriccio: 120, rondeaux: 96, scherzo: 120,
+};
+const SUITE_NAME = new Map<string, string>(
+  (JSON.parse(readFileSync(new URL("tools/touch/suite-specs.json", ROOT), "utf8")) as { id: string; movement: string }[]).map((r) => [r.id, r.movement]),
+);
+const suiteRef = (p: Piece): number | undefined => {
+  const m = SUITE_NAME.get(p.id);
+  if (!m) return undefined;
+  const q = SUITE_DANCE[m.replace(/ (I|II)$/, "").toLowerCase()];
+  if (!q) throw new Error(`no dance tempo for ${p.id} ${m}`);
+  return ["3/8", "2/8", "1/8", "9/16"].includes(p.meter) ? Math.round(q * 0.8) : q;
+};
 /** Reference tempi, quarter notes a minute (in the meter's beat in the comment). */
 const REFERENCE: Record<string, number> = {
   // The Art of Fugue.
@@ -210,7 +230,7 @@ const even = (x: number) => Math.round(x / 2) * 2;
 const out: string[] = [];
 for (const f of pieces) {
   const concerto = f.collection === "hconcerto";
-  const ref = f.id.startsWith("chor") ? choraleRef(f) : concerto ? CONCERTO_REFERENCE[f.id] : REFERENCE[f.id];
+  const ref = f.id.startsWith("chor") ? choraleRef(f) : concerto ? CONCERTO_REFERENCE[f.id] : (REFERENCE[f.id] ?? suiteRef(f));
   if (!ref) throw new Error(`no reference tempo for ${f.id}`);
   // D348: a concerto movement by the lines the player may take, and the cap holds (no floor): the busiest at most 5.5 notes a second.
   const l = concerto ? busiestOf(f, f.playable) : busiest60(f);

@@ -23,3 +23,7 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (BWV importer, Stage 1 batch 1, keyboard suites; D1501):** D1540-D1549. (D1530 was used by Rameau for 3.83.)
 
 **5 Dec (Mattheson, thin-texture articulation research and its review; owner approved REVIEW-1):** D1550-D1559.
+
+**5 Dec (Pisendel 4, strings: smoothing the moving bow, bass floor on held top lines):** D1560-D1569.
+
+**5 Dec (Quantz, thin-texture trial listening page, TRIAL-PROPOSAL.md; owner started it early, a third builder for now):** D1570-D1579.
