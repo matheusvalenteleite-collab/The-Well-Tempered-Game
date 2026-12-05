@@ -11,3 +11,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (Coordinator 3):** D1490-D1499 (coordinator rulings). Tempo build and strings sessions: claim the next free blocks (D1470-D1489 left for them).
 
 **5 Dec (strings with free expression):** D1470-D1479.
+
+**5 Dec (full-tempo build, moved up: the strings session holds D1470-D1479):** D1480-D1489.

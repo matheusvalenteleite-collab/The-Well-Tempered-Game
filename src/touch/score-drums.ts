@@ -31,7 +31,7 @@
 import { beatOf, type TouchFugue } from "./fugue.ts";
 import { formOf, phaseAt } from "./form-points.ts";
 import { dynGain } from "./jazz-drums.ts";
-import { tempoOf } from "./tempi.ts";
+import { playedTempo } from "./played-tempo.ts";
 import type { KitHit, KitPiece } from "./drum-presets.ts";
 import { addLayers } from "./score-layers.ts";
 
@@ -565,12 +565,12 @@ const planMemo = new Map<string, ScorePlan>();
 /** The fugue's beat (ticks), bar, and the beat's length at the game's tempo (s). */
 export function clockOf(f: TouchFugue): { beat: number; per: number; beatS: number } {
   const b = beatOf(f);
-  return { beat: b.ticks, per: b.perBar, beatS: (b.ticks / f.tpq) * (60 / tempoOf(f.id)) };
+  return { beat: b.ticks, per: b.perBar, beatS: (b.ticks / f.tpq) * (60 / playedTempo(f.id)) };
 }
 
 /** The whole fugue's strokes for a style (memoised). */
 export function scorePlan(f: TouchFugue, style: ScoreStyle): ScorePlan {
-  const key = `${f.id}:${style}:${f.entries.length}:${f.cadences.length}`;
+  const key = `${f.id}:${style}:${f.entries.length}:${f.cadences.length}:${playedTempo(f.id)}`;
   const hit = planMemo.get(key);
   if (hit) return hit;
   const { beat, per, beatS } = clockOf(f);

@@ -16,7 +16,7 @@ import { fugueName } from "../touch/fugue-names.ts";
 import { paleOf } from "../touch/subject-hue.ts";
 import { STRONG_SIDE } from "../touch/touch-expr.ts";
 import { markLegend } from "../touch/readings.ts";
-import { tempoOf } from "../touch/tempi.ts";
+import { playedTempo } from "../touch/played-tempo.ts";
 import { kindsOf } from "../touch/practice.ts";
 import { characterOf } from "../touch/character.ts";
 import { preset } from "../touch/sound.ts";
@@ -51,7 +51,7 @@ export function HearSubject({ id, play, stop, close: onClose, single = false, em
   // squeezes or moves to its pitch), then heard; the ⚙ CANONS & FUGUES setting OFF shows it at once, as before.
   const morph = useRef<FormMorph | null>(null);
   // D309: the notes the reading leaves unmarked as the others play them on the sound chosen.
-  const perf = e ? performSubject(shown, e.notes, f.tpq, tempoOf(id), { kind: kindsOf(preset().id, f.voices.length)[e.voice] ?? "organ", character: characterOf(id) }) : [];
+  const perf = e ? performSubject(shown, e.notes, f.tpq, playedTempo(id), { kind: kindsOf(preset().id, f.voices.length)[e.voice] ?? "organ", character: characterOf(id) }) : [];
   // D492: the playback stopped on every close, and when the view goes (unmounted) by any other route.
   const stopRef = useRef(stop);
   stopRef.current = stop;
@@ -71,7 +71,7 @@ export function HearSubject({ id, play, stop, close: onClose, single = false, em
   const hear = () => {
     if (!e) return;
     const last = perf.at(-1);
-    void play(subjectSounds(f, e, perf, tempoOf(id)), e.voice).then((at) => (started.current = { at, total: last ? last.at + last.len : 0 }));
+    void play(subjectSounds(f, e, perf, playedTempo(id)), e.voice).then((at) => (started.current = { at, total: last ? last.at + last.len : 0 }));
   };
   const shownOnce = useRef(false);
   useEffect(() => {
@@ -156,7 +156,7 @@ export function HearSubject({ id, play, stop, close: onClose, single = false, em
           ) : (
             <span className="tb-hear-one">{tr("NO READING")}</span>
           )}
-          <span className="tb-hear-tempo">♩ = {tempoOf(id)}</span>
+          <span className="tb-hear-tempo">♩ = {playedTempo(id)}</span>
         </div>
         {legend.length > 0 && (
           <ul className="tb-hear-key tb-hear-marks" id="hear-marks">
@@ -173,7 +173,7 @@ export function HearSubject({ id, play, stop, close: onClose, single = false, em
             <cite>
               {shown.author.charAt(0) + shown.author.slice(1).toLowerCase()}, {shown.work.includes(String(shown.year)) ? shown.work : `${shown.work} (${shown.year})`}{shown.pages ? `, ${shown.pages}` : ""}
               {shown.basis === "rule" ? ` · ${tr("his rule, applied to the notes")}` : ""}
-              {shown.tempoText ? ` · ${tr("his tempo: {t} (the game plays ♩ = {q})", { t: shown.tempoText, q: tempoOf(id) })}` : ""}
+              {shown.tempoText ? ` · ${tr("his tempo: {t} (the game plays ♩ = {q})", { t: shown.tempoText, q: playedTempo(id) })}` : ""}
             </cite>
           </blockquote>
         )}

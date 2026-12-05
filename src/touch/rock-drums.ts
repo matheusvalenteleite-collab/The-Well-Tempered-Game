@@ -32,7 +32,7 @@
 import type { TouchFugue } from "./fugue.ts";
 import { formOf as formPoints } from "./form-points.ts";
 import { FILL_AFTER_FILL, fillBeats, fillSlice, nextVariant, rand, seedOf } from "./drum-fills.ts";
-import { tempoOf } from "./tempi.ts";
+import { playedTempo } from "./played-tempo.ts";
 
 export type RockStyle = "abbey" | "motorik";
 /** The kit's pieces (Big Rusty Drums: sampled.ts ROCK_KIT, two strengths each). */
@@ -110,7 +110,7 @@ const beatOf = (f: TouchFugue, tick: number, beat: number) => {
 const memo = new Map<string, RockForm>();
 /** The form of a fugue for the drums (`beat` ticks a beat): its entries' landings, episodes, break and final chord. */
 export function formOf(f: TouchFugue, beat: number, style: RockStyle): RockForm {
-  const key = `${f.id}:${beat}:${style}`;
+  const key = `${f.id}:${beat}:${style}:${playedTempo(f.id)}`;
   const hit = memo.get(key);
   if (hit) return hit;
   const bar = f.barTicks;
@@ -127,7 +127,7 @@ export function formOf(f: TouchFugue, beat: number, style: RockStyle): RockForm 
   const finalLand = finalEntry ? beatOf(f, finalEntry.on, beat) : -1;
   let lastFill = -Infinity;
   // D535: the fills' phrasing and choice (drum-fills.ts): the tempo, the bar, the landing before, the fill before.
-  const beatS = (beat / f.tpq) * (60 / tempoOf(f.id));
+  const beatS = (beat / f.tpq) * (60 / playedTempo(f.id));
   const per = Math.max(1, Math.round(bar / beat));
   let prevLand = intro;
   let prevFilled = false;
