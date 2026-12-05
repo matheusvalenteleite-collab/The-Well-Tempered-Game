@@ -16,6 +16,9 @@ The owner: "when you choose psych for a two part piece, you get an additional po
 
 ## Importing (Pieces): batch 3, trio sonatas 525-530 and 1036-1040 (owner, 5 Dec: "we can start some importing work in here as well"; D1671; Walther, Sonnet, branch claude/batch3-trio-sonatas, running list docs/reports/BWV-IMPORT-BATCH3.md; merged after layout A)
 
+## Long run, always open (Film): GLIMPSES, a film-mode excerpt with sound every hour for the owner (5 Dec, D1800)
+The film crew posts one excerpt per hour (08:17-23:17 Madrid) on a single Glimpses artifact page, newest first; listening first, then the visual. Owner asked for every 30 minutes; the scheduler's minimum is one hour.
+
 ## Long run, always open (Film): raw material for a documentary, "like Get Back" (owner, 5 December 2026, D1670)
 A Sonnet "film crew" session archives each day on branch claude/film-archive, folder docs/film/: chronicle with the owner's exact words, scene candidates, screenshots and a short video of each new live version. The owner may add phone videos or voice notes in docs/film/owner/. Later options, not chosen yet: a weekly narrative by Opus; a backfill of the story so far; a brief for a human crew.
 

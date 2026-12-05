@@ -56,4 +56,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (Quantz, Opus, owner approved: gesture improvisation round, branch claude/gesture-improv):** D1750-D1769.
 **5 Dec (Mizler, Sonnet: band character picker mock-ups, branch claude/band-picker):** D1770-D1779.
 **5 Dec (Agricola 3, Sonnet: FIGURE RULES per-piece default, dev builder):** D1780-D1789.
-**5 Dec (Mizler, second job: band room as gameplay background, mock-ups):** D1790-D1799. Next free: D1800 (new file D1800-D1899.md needed).
+**5 Dec (Mizler, second job: band room as gameplay background, mock-ups):** D1790-D1799. Next free: D1800.
+**5 Dec (coordinator: film crew glimpses):** D1800. Next free: D1801.
