@@ -82,3 +82,6 @@ These numbers are the outgoing coordinator's; the main account has its own list.
 - MORE BACH menu redesign: main account, game code, using Dürr's grouping.
 - "Rate your experience": filed on main, high; main coordinator owns the log; design note first.
 - Dürr briefed with all of this.
+
+## "Performance status" defined (5 Dec, CPE Bach via the owner)
+It means the piece's stage in docs/reports/ALL-BACH-PLAN.md §3 (dev): imported, repaired, checked against the print, dressed, heard by the owner, open to players. Dürr's tempo-and-character check (56 pieces) becomes one part of "dressed", together with voices split, sound and articulation. It is shown as one column, with the stage name and a colour. holes.json, facts.json and more-bach-groups.json will feed the main account's MORE BACH restructure. Catalogue v4 was accepted (WTC 3.83, 833 pieces). Dürr is now building the stages column, with a check on him at 17:09 UTC.
