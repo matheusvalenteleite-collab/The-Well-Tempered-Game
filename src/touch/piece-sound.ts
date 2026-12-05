@@ -374,6 +374,8 @@ function moreBachSounds(): Record<string, string> {
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv816-${n}`, "harpsichordSampled"])),
     // D1540: the keyboard suites of batch 1, every movement on the harpsichord (the keyboard's own sound, the existing default: no new voicing; BWV 806-811, 812-815, 817, 825-830, movements per suite below).
     ...Object.fromEntries(Object.entries({ 806: 10, 807: 7, 808: 7, 809: 7, 810: 7, 811: 8, 812: 6, 813: 6, 814: 7, 815: 7, 817: 8, 825: 7, 826: 6, 827: 7, 828: 7, 829: 7, 830: 7 }).flatMap(([b, m]) => Array.from({ length: m }, (_, i) => [`bwv${b}-${i + 1}`, "harpsichordSampled"]))),
+    // D1590: the Italian Concerto, BWV 971 (3 movements), on the harpsichord: the keyboard's own sound, the existing default (no new voicing, nothing to hear first).
+    ...Object.fromEntries([1, 2, 3].map((n) => [`bwv971-${n}`, "harpsichordSampled"])),
     // D1101: the Prelude in G minor, BWV 930, on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
     "bwv930": "harpsichordSampled",
     // D1118: the Orgelbüchlein's Christmas preludes on PIPE ORGAN, its default registration (as the chorales: no new voicing). The line-by-line colours (one a line, Bach's marks) wait for the owner's listening page.

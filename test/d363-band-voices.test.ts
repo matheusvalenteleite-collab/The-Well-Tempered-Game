@@ -170,6 +170,10 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv830-7": [0, 1],
   // D1101: BWV 930's Prelude: the inner held notes of bars 12-16 and 40-42 in the right hand's other layers, and the left hand's held low notes under its running line (the voices offered only).
   "bwv930": [0, 1],
+  // D1590: the Italian Concerto (BWV 971): the chords of both hands and the bass's doublings, as printed.
+  "bwv971-1": [0, 1],
+  "bwv971-2": [1],
+  "bwv971-3": [0, 1],
   // D1116: the Orgelbüchlein's Christmas preludes: a chord's extra note in the left hand (603, 607) and the pedal's two lines at 611's close.
   "bwv603": [2],
   "bwv607": [2],

@@ -1196,6 +1196,34 @@ const GOLDBERG: Spec[] = [
 ].sort((a, b) => a.number - b.number);
 
 /**
+ * D1590: the ITALIAN CONCERTO, BWV 971, all three movements: the first piece added by the /add-piece skill (.claude/skills/add-piece/SKILL.md; developer MORE tab only).
+ * Mutopia 1826 (Boris Dušek and Jay Anderson, from the Bach-Gesellschaft, Band 3, 1853; CC BY-SA 3.0; data/sources/bach-971/SOURCE.md), read as printed; its
+ * own MIDI (made from the same LilyPond) lines up the ticks and is no second witness. The print marks no tempo for the first movement (the word is the usual
+ * title, in brackets); its repeats: none (the LilyPond has no \repeat volta). PROVISIONAL UNTIL THE ORNAMENT CHECK AND A SECOND WITNESS: the credit says so.
+ */
+const BWV971_MOVEMENTS: readonly (readonly [name: string, meterNote: string, mid: string])[] = [["[Allegro]", "2/4", "piano.mid"], ["Andante", "3/4", "piano-1.mid"], ["Presto", "2/2", "piano-2.mid"]];
+const ITALIAN_CONCERTO: Spec[] = BWV971_MOVEMENTS.map(([name, , mid], i): Spec => ({
+  id: `bwv971-${i + 1}`,
+  collection: "keyboard",
+  number: 100 + i,
+  title: `Italian Concerto in F major, BWV 971: ${["I", "II", "III"][i]}. ${name}`,
+  short: `ITALIAN CONCERTO ${["I", "II", "III"][i]}`,
+  bwv: `971/${i + 1}`,
+  key: "F",
+  dir: "bach-971",
+  mutopia: 1826,
+  lyDir: "mutopia/1826",
+  ly: "piano-lys/piano.ly",
+  score: i,
+  mid,
+  lyVoices: ["upper", "lower"],
+  voiceNames: TWO_HANDS,
+  entries: false,
+  keepOrnaments: true,
+  credit: "MUTOPIA PROJECT · TYPESET BY BORIS DUŠEK AND JAY ANDERSON FROM THE BACH-GESELLSCHAFT EDITION (1853) · CC BY-SA 3.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+}));
+
+/**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
  * file (PDMX, score 764746, CC0; data/sources/bach-816/SOURCE.md). The file writes every repeat out (452 measures); each movement is put together
  * as the print plays it ONCE through (each half once, the second ending's last bars, which carry the next half's upbeat), the bars numbered as the
@@ -2732,7 +2760,7 @@ const CU3_CANTUS: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
