@@ -31,6 +31,7 @@ import { LessonMap, PlayedBefore } from "./LessonMap.tsx";
 import { tempoOf } from "../touch/tempi.ts";
 import { fugueOfPrelude, preludeReady } from "../touch/prelude-plan.ts";
 import { presetById, setBacking, setPreset } from "../touch/sound.ts";
+import { needsPicker } from "../touch/band/picks.ts";
 import { ownSoundFor, soundFor } from "../touch/piece-sound.ts";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LegendMap } from "./LegendMap.tsx";
@@ -2448,7 +2449,7 @@ export function BenchApp() {
           // D463 (design studio): TEMPO and SOUND on the selection's right column.
           // D980: a prelude offered at the slow tempo only (I/5, I/21) shows it, fixed; other preludes no TEMPO (D861).
           tempo={hasTempoRange(f.id) ? { id: f.id, rate, steps: premade && !!stepTempi(f.id), locked: !APP.lite, set: (r) => setTempoRates(saveRate(f.id, r)) } : undefined}
-          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: ownSoundFor(f.id), ownName: ownSoundFor(f.id) ? presetById(ownSoundFor(f.id)!).name : undefined, set: setSound } : undefined}
+          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: ownSoundFor(f.id), ownName: ownSoundFor(f.id) ? presetById(ownSoundFor(f.id)!).name : undefined, set: setSound, band: (sid) => (needsPicker(presetById(sid), f.voices.length, f.id) ? { preset: sid, count: f.voices.length } : null) } : undefined}
           note={
             lag !== null && lag > 0.02 ? (
               <p className="tg-note tb-lag-note sel-lag" id="sel-lag-note">
