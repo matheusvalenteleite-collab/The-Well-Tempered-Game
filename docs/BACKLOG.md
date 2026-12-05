@@ -31,7 +31,10 @@ Owner: "prelude 15 in g major is kind of slow even at the highest possible tempo
 
 ## To do (Pieces, catalogue): fugal preludes treated as fugues (owner, 5 December 2026)
 
+**HIGH PRIORITY (owner, 5 Dec): the E-flat prelude I/7 (BWV 852) first, "it's a piece i like".** Böhm builds it from Kittel's survey, docs/reports/FUGAL-PRELUDES.md (2 verified, 14 strong signals needing a score check).
+
 The owner, 5 December: "there are many fugal preludes which have not been treated as fugues, and thus, have not had their subjects recognised and all else. one example is prelude e flat major book i, a kind of experimental improvised fugal piece which has two initial sections, each presenting what will become a subject in the double fugue which follows." For the catalogue workers: survey the preludes (WTC and beyond) for fugal writing, then give each one the subject and entry analysis the fugues already have. Start with the E-flat prelude of Book I (BWV 852).
+Survey done 5 Dec (Kittel): two preludes verified fugal (BWV 852, 889), 14 more with a strong screen signal; 852 entry table drafted, needs a score check: see docs/reports/FUGAL-PRELUDES.md.
 
 ## To think about (Instruments): BAROQUE BAND on three-part pieces (owner, 5 December 2026)
 

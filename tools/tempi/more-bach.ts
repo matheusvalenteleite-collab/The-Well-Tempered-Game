@@ -70,6 +70,9 @@ const REFERENCE: Record<string, number> = {
   bwv802: 44 /* ♪. = 29: a 3/8 bar about two seconds */, bwv803: 84, bwv804: 104 /* ♩. = 69 */, bwv805: 120 /* 𝅗𝅥 = 60 */,
   // D753: the Chromatic Fugue (harpsichordists about ♩ 72-84).
   "bwv903-2": 76,
+  // D1590: the Italian Concerto (editorial, quarter notes a minute; the print marks no tempo words beyond the movement names): I [Allegro] 2/4 at
+  // ♩ = 112; II Andante 3/4 at ♩ = 60 (the semiquavers of the right hand about 4 a second); III Presto 2/2 at 𝅗𝅥 = 88. Harpsichordists take about these.
+  "bwv971-1": 112, "bwv971-2": 60, "bwv971-3": 176 /* 𝅗𝅥 = 88 */,
   // D754: the Albinoni Fugue (harpsichordists about ♩ 66-80).
   "bwv951": 72,
   // D755: the C minor Fantasia and its unfinished Fugue (editorial).
