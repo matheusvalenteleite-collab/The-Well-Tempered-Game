@@ -26,3 +26,31 @@ Not yet compared with a second source (PDMX); repeats and metre are as printed.
 | 903, 906, 930, 951, 971, 825-830 | earlier batches | | already in |
 | 831 French Overture; 904 (and 902, 916, 925 if found) | PDMX CC0 rows seen | CC0 | to do |
 | 818-824, 894, 896-901, 905, 907-909, 911-913, 915, 918-923, 932, 945-951, 954-960, 962 | none found so far | | no source |
+
+## Handoff (for the next session)
+
+**State:** branch `claude/batch2-keyboard`, last data commit 94a8718f. 27 pieces in, 354 pieces in `more-bach.json`. D1680-D1682 used; **next free is D1683** (range D1680-D1699). tsc clean, full tests 2317/2317 at 94a8718f.
+
+**Share-alike (CC BY-SA 3.0):** 924 and 933-944 (944 is two pieces: fantasia and fugue). Their SOURCE.md files carry the licence and attribution. Flag before anything ships beyond the developer MORE tab. All other pieces are Public Domain or CC0. No CC BY-NC or unknown licence is used.
+
+**`tools/wtc/lily.py` change:** new flag `SKIP_KEEPS_DURATION`. When on, a skipped (`s`) item keeps its duration instead of being dropped, so voices that use spacer rests stay aligned. It is off for every earlier piece, so earlier output is unchanged. Only batch-2 pieces that need it turn it on.
+
+**Non-reproducible rebuild:** a full `tools/touch/more-bach.ts` run changes other pieces (bwv812-1..817-1, bwv232-23, bwv537). Procedure per new piece:
+1. Copy committed `data/touch/more-bach.json` aside.
+2. Rebuild, then merge ONLY the new piece into the saved copy with Python (insert after its predecessor; single-line array, `separators=(',',':')`, `ensure_ascii=False`).
+3. Run `npx tsx tools/touch/extras-index.ts`, `npx tsx tools/tempi/more-bach.ts`, `npx tsx tools/touch/voice-ease.ts`, `node tools/touch/octaves/seats.ts`.
+4. Check `git diff --stat`; add the tempo entry and the `harpsichordSampled` entry in `src/touch/piece-sound.ts`.
+5. Count check: `npx tsx tools/addpiece/check_import.ts bwv<n>`.
+6. Update tests: d343 (+n), more-bach.test.ts (LITTLE, totals, section counts, fugal list), d363 WITH_BAND, d640 totals and d952 hand-overs (take from the failure), d1101 order list, d1682 test.
+
+**Next (not started):**
+- 831 French Overture: PDMX row 5103414 (1146 bars, CC0 in the CSV but `license_conflict` is True: check the metadata licence first; skip if not CC0/PD).
+- 904 Fantasia: PDMX row 5611031 (85 bars, CC0; fantasia only, the fugue needs its own source).
+- 902 Prelude and Fughetta: PDMX row 4938215 (93 bars, PD).
+- 925 Praeludium: PDMX row 4698251 (18 bars, PD; only "Praeludium ex d", may not be the whole work). 916 if a row is found.
+- These fetches (`fetch1.py` into scratchpad `raw4`) had not returned; refetch with Zenodo single-id fetch if missing.
+- Second-witness comparison for the Mutopia pieces against PDMX (`tools/suites/align.py`).
+- "No source" list above stays unless a licensed free source turns up.
+
+**Open caveats:** 961 whole-work status unverified; 953 and 931 differ from their second scores in the bars listed; 914, 917, 927, 929 have no second witness. Everything is provisional until the ornament check.
+
