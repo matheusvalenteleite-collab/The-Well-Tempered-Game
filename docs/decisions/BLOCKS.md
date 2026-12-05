@@ -61,3 +61,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec night (coordinator):** D1810-D1819 claimed for Telemann (Berlin minimal + Detroit techno sounds, branch claude/techno-sounds). Next free: D1820.
 **5 Dec (Mizler, third job: band inside the box):** D1803-D1806. D1807-D1809 unused. Next free: D1820.
 **5 Dec (Telemann, Sonnet: techno sounds, branch claude/techno-sounds):** D1810-D1819 (D1810-D1816 used). Next free after: D1820.
+**5 Dec night (coordinator):** D1820-D1829 claimed for Marpurg (Sonnet: import batch 2, rest of keyboard, branch claude/batch2-keyboard); D1830-D1839 for Kittel 2 (Sonnet: fugal preludes as fugues after BWV 852, branch claude/fugal-preludes). Next free: D1840.
