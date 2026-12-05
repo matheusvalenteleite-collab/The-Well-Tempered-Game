@@ -75,7 +75,8 @@ const bwvList = rd("docs/catalogue/bwv-list.json");
 const under = rd("docs/catalogue/underway.json");
 const groupOf = (n) => (map.groups.find((g) => n >= g.from && n <= g.to) || {}).id;
 const commit = inv.read.commit;
-const version = (fs.readFileSync(path.join(ROOT, "src/bench/version.ts"), "utf8").match(/WTC\s*\d+\.\d+/) || [""])[0] || "WTC " + inv.read.gameVersion;
+// the live mark comes from the dev branch (read by extract.cjs), never from this branch's old file
+const version = inv.read.gameVersion ? "WTC " + inv.read.gameVersion : (() => { try { return require("child_process").execSync("git show origin/claude/wtc-touchscreen-game-pzwxs4:src/bench/version.ts", { encoding: "utf8" }).match(/WTC\s*\d+\.\d+/)[0]; } catch { return "unknown"; } })();
 
 // ---- duplicates: hash each piece's notes (voices); titles for the chorales ----
 const noteHash = {};

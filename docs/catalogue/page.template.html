@@ -113,7 +113,7 @@ details.row[open]>summary{background:color-mix(in srgb,var(--panel) 70%,transpar
       <button id="v-holes" aria-pressed="false">HOLES</button>
       <button id="v-map" aria-pressed="false">ALL BACH</button>
     </div>
-    <span class="mockbadge" id="from">MOCK-UP</span>
+    <span class="mockbadge" id="from"></span>
     <input class="search" id="q" type="search" placeholder="Search title, BWV…" aria-label="Search">
     <button class="iconbtn" id="helpbtn" aria-label="How to read this">?</button>
   </header>
@@ -127,7 +127,7 @@ details.row[open]>summary{background:color-mix(in srgb,var(--panel) 70%,transpar
     <p><b>Tap a row</b> to unfold its box. Tap again to fold.</p>
     <p><span class="dot st-live"></span> live · <span class="dot st-developer"></span> developer view only · <span class="dot st-underway"></span> underway · <span class="dot st-absent"></span> not in the game</p>
     <p>Knowledge: <span class="dot c-certain"></span> certain <span class="dot c-likely"></span> likely <span class="dot c-doubtful"></span> doubtful. Each says who knows it: score, machine, scholar, editor.</p>
-    <p><b>HOLES</b>: what we know, collection by collection. Each square is one fundamental fact: <span class="sq q-h"></span> held (checked by hand, or read off the notes) <span class="sq q-s"></span> guessed by a script <span class="sq q-m"></span> missing or can't tell. The number is how many pieces lack it; tap to see them.</p>
+    <p><b>HOLES</b>: what we know, collection by collection. Each square is one fundamental fact: <span class="sq q-h"></span> held (checked by hand, or read off the notes) <span class="sq q-s"></span> guessed (a script found it; nobody has checked) <span class="sq q-m"></span> missing or can't tell. The number is how many pieces lack it; tap to see them.</p>
     <p><b>Four facts</b> (each with its source, or “unknown”): articulation, performance, ornament check, playable or provisional. MORE BACH pieces also carry their group.</p>
     <p><b>ALL BACH</b>: the whole BWV, 1 to 1128, by chapter; green = in the game, gold = some movements only.</p>
   </div>
@@ -146,8 +146,8 @@ const FACTN={form:"Form",basics:"Key, metre, voices",entries:"Subject entries",c
 const FACTS=Object.keys(FACTN);
 const FACTH={form:"Form",basics:"Key…",entries:"Entries",cs:"Counter-subj.",sections:"Sections",cadences:"Cadences",source:"Edition"};
 const FACTS2={form:"Form",basics:"Key",entries:"Entr.",cs:"C-s.",sections:"Sect.",cadences:"Cad.",source:"Ed."};
-const PFC={h:"checked by hand",f:"read off the notes",s:"guessed by a script",u:"can't tell: none, or never looked",m:"missing"};
-const TIER={checked:"Complete, checked",guessed:"Complete, partly guessed",holes:"Has holes"};
+const PFC={h:"checked by hand",f:"read off the notes",s:"guessed: a script found it, nobody checked",u:"can't tell: none, or never looked",m:"missing"};
+const TIER={checked:"Complete, checked",guessed:"Complete, partly guessed (a script found it, nobody checked)",holes:"Has holes"};
 const KEYN=k=>!k?"":k.replace(/#/g,"♯").replace(/(?<=^[A-Ga-g])b/,"♭");
 const voicesBand=v=>!v?"?":v<=2?"1–2":v>=5?"5+":String(v);
 const pieces=DATA.pieces.map(p=>{
@@ -327,6 +327,7 @@ function gbox(g){
 /* HOLES: collections × fundamental facts */
 function renderHoles(R){
   const gp=pieces.filter(p=>p.stg==="live"||p.stg==="developer");const ready=gp.filter(p=>p.tier!=="holes").length,chk=gp.filter(p=>p.tier==="checked").length;
+  R.insertAdjacentHTML("beforeend",`<p style="color:var(--mute);font-size:11px;margin:6px 2px"><b style="color:var(--ink)">Guessed</b> = a script found it, nobody checked.</p>`);
   R.insertAdjacentHTML("beforeend",`<div class="bar"><span><b style="color:var(--ink)">${ready}</b> of ${gp.length} pieces have no holes${chk?` (${chk} all checked by hand)`:" (none yet fully checked by hand)"}</span></div><div class="legend"><span><i class="sw q-h"></i>held</span><span><i class="sw q-s"></i>guessed by a script</span><span><i class="sw q-m"></i>missing or can't tell</span><span><i class="sw" style="border:1px dashed var(--line)"></i>doesn't apply</span></div>`);
   const cs={};for(const p of gp)(cs[p.c]||(cs[p.c]=[])).push(p);
   const order=Object.keys(cs).sort((a,b)=>cs[b].length-cs[a].length);
