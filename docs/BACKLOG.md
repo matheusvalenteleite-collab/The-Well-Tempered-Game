@@ -3,6 +3,8 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Building (Menus): "NEW" button with an update digest by version; fuller digest in developer mode (owner, 5 Dec; D1720; Mattheson, Sonnet, branch claude/whats-new)
+
 ## Importing (Pieces): batch 3, trio sonatas 525-530 and 1036-1040 (owner, 5 Dec: "we can start some importing work in here as well"; D1671; Walther, Sonnet, branch claude/batch3-trio-sonatas, running list docs/reports/BWV-IMPORT-BATCH3.md; merged after layout A)
 
 ## Long run, always open (Film): raw material for a documentary, "like Get Back" (owner, 5 December 2026, D1670)
@@ -13,6 +15,7 @@ Owner: "a youtube video on combinations of bach's subjects in that fugue, starti
 
 ## To do (Pieces, repeats): the seven dances' two-halves repeats, skippable (owner, 5 December 2026, D1641)
 bwv807-4, 807-7, 808-4, 810-5, 825-3, 829-3, 830-4 (Hasse, D1623; docs/catalogue/FAULTS-RULED.md). Mark the repeats as printed; give the player a way to skip a repeat (check first whether the game already has one for other suites). Sonnet builder.
+Hasse 2 (5 Dec, D1661): the skip already exists (the optional REPEAT key, developer flag MECH.repeat); not built because the source files carry no half boundaries. Needs the bar where each half ends, from a print; then it is data only.
 
 ## Standing (Pieces): the owner's stars, docs/owner/STARS.md (owner, 5 December 2026)
 When the owner calls a piece promising, add it to docs/owner/STARS.md with his words; starred pieces go first through print check, voice split and dressing. First two: English Suite 3 Prelude (the long zoom-out camera, keep it) and English Suite 6 Gigue.
@@ -22,7 +25,8 @@ The owner: "many pieces which are obviously three-part sinfonias like the gigues
 
 ## Idea (Listen mode): mixers and effects, as in the Ableton mode (owner, 5 December 2026)
 The owner: "listen mode will have kinds of mixers and effects options, like our ableton mode." Action: when listen mode is next designed, give it per-voice mixer and effects controls modelled on the Ableton mode; prototype first.
-## Approved, building (Sound, articulation): thin textures round 2, FIGURE RULES as players' default (owner: "B better: make it default", D1642; Agricola 2 builds, 5 December 2026)
+## Done, released as WTC 3.86 (Sound, articulation): thin textures round 2, FIGURE RULES default for players (D1650-D1651)
+(Original note:)  as players' default (owner: "B better: make it default", D1642; Agricola 2 builds, 5 December 2026)
 Five A/B clips (Invention 1 harpsichord and piano, Sinfonia 2, Duet 1 and Prelude II/2 on traverso): https://claude.ai/artifact/4hCJ8Bf3hH6vF4d7DXj5GM. B = the figure rules, note lengths only (no notes, no loudness). To try in the game: developer view, piece card, READING chip, READING: FIGURE RULES (TRIAL). If approved: make it the default reading for these pieces for players (D1580-D1589; docs/research/thin-textures/ROUND-2-HANDOFF.md).
 
 ## To do (Game, high): "Rate your experience" on the score screen (owner, 5 December 2026)

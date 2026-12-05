@@ -20,7 +20,6 @@ import { STRONG_SIDE } from "../touch/touch-expr.ts";
 import { coloursLoaded, hasColours, loadColours } from "../touch/colour.ts";
 import type { RuleLevels } from "./lite.ts";
 import { chooseFigures, figuresChosen, hasFigures, loadFigureReadings } from "../touch/figure-readings.ts";
-import { unlocked } from "./unlock.ts";
 
 /** D344: HOW TO PLAY's three levels, in order (pt BÁSICO / INTERMEDIÁRIO / AVANÇADO, es BÁSICO / INTERMEDIO / AVANZADO). */
 const LEVELS: readonly [keyof RuleLevels, string][] = [
@@ -113,9 +112,9 @@ export function PlayPop({ id, voice, singing, setVoice, play, listen, close, lea
     if (!coloursLoaded()) void loadColours().then(setPlans, () => {});
   }, []);
   const colours = sound !== undefined && hasColours(id, sound);
-  // D1584 (trial, the developer view): the piece's READING, the game's own or FIGURE RULES (stored per device; loaded on choosing).
+  // D1584, D1650 (for every player; FIGURE RULES the default): the piece's READING, the game's own or FIGURE RULES (stored per device; loaded on choosing).
   const [figures, setFigures] = useState(figuresChosen);
-  const figuresOffered = !plain && unlocked() && hasFigures(id);
+  const figuresOffered = !plain && hasFigures(id);
   useEffect(() => {
     if (figuresOffered && figures) void loadFigureReadings();
   }, [figuresOffered, figures]);
@@ -249,7 +248,7 @@ export function PlayPop({ id, voice, singing, setVoice, play, listen, close, lea
               setFigures(!figures);
             }}
           >
-            READING: {figures ? "FIGURE RULES (TRIAL)" : "THE GAME'S"}
+            READING: {figures ? "FIGURE RULES" : "THE GAME'S"}
           </button>
         )}
         {learn && (

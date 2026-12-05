@@ -49,4 +49,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (Dürr 2, other account: batch 2 import, branch claude/batch2-keyboard):** D1680-D1699.
 **5 Dec (CPE Bach, coordinator: MORE BACH layout A):** D1671.
 **5 Dec (Kirnberger, Sonnet: build MORE BACH layout A, branch claude/more-bach-redesign):** D1672-D1679.
-**5 Dec (Walther, Sonnet: batch 3 trio sonatas, branch claude/batch3-trio-sonatas):** D1700-D1719. Next free: D1720.
+**5 Dec (Walther, Sonnet: batch 3 trio sonatas, branch claude/batch3-trio-sonatas):** D1700-D1719.
+**5 Dec (Mattheson, Sonnet: NEW button / update digest, branch claude/whats-new):** D1720-D1729. Next free: D1730.
