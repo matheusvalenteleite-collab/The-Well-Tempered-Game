@@ -1,0 +1,56 @@
+# Project Schmieder, Stage 2: the plan
+
+*Schmieder, 5 Dec 2026. Built on Kirnberger's inventory (712 pieces, game WTC 3.82). Mock-up: `docs/catalogue/mockup.html` (open it on the phone, sideways).*
+
+## For the owner (read this part)
+
+**What the catalogue will show.** One page, two views.
+- **PIECES:** all 712 pieces in the game, plus the ones under way. Tap chips to narrow: status, kind of music, collection, form, voices, what we know, score licence. Every chip shows its count, so "4-voice fugues" or "chorales with doubtful data" are one tap. Tap a piece and its box unfolds: BWV, game name, form, status on the coordinator's 0-100 scale, what we know about it (with who says so and how sure), and the score's edition and licence.
+- **ALL BACH:** the whole catalogue BWV 1-1128 in Bach's own chapters (cantatas, organ, keyboard, lute, chamber, orchestra, canons and late counterpoint). A bar per chapter shows how much of it is in the game. This answers "what's missing?" at a glance: today a good share of the keyboard music, a corner of the organ, none of the chamber music.
+- **What it never does:** invent facts. Every claim about the music says its source (the score, the game's finder, a scholar, the edition, you, or a session) and its confidence. The page is written by a script from the game's own files, so it cannot drift from the game.
+
+**Stages and cost.**
+| | who | cost |
+|---|---|---|
+| 1. Inventory | Kirnberger (Sonnet) | done |
+| 2. Plan, data shape, mock-up | Schmieder (Opus) | done (this) |
+| 3. Build the real page from the script; whole-Bach list work by work (~1,100 rows) | one Sonnet builder | about 2 hours, one builder slot |
+| 4. Musical audit of the "what we know" column on ~24 pieces | Opus (your yes needed) | about 1 hour; optional |
+| Refresh | any session, one command | minutes |
+
+**Checks that prove it right** (each a test the builder writes; the page will not be published if one fails):
+1. Every game piece appears exactly once; nothing appears that the game lacks (Kirnberger's count already proves 712 = 712).
+2. Every status has evidence (a decision number, commit or BACKLOG line); none is typed from memory.
+3. 30 BWV numbers and titles spot-checked against Bach Digital (or Wikipedia's BWV list if that site stays out of reach).
+4. Duplicates flagged, not hidden: the 370 chorales hold known repeats of the same melody and harmonisation.
+5. Your questions answered in three taps or fewer, tested on the seven in the mock-up's "Quick questions".
+6. Fits both phone sizes (932×430, 667×375), no sideways scroll, tap targets at least 32 px: already true of the mock-up.
+
+**Three questions for you** (my recommendation first):
+1. **Where does it live, and may it name the WTC fugues both ways?** *Recommend:* a private page (an artifact link) for you and the sessions first, not inside the game; and yes to showing the invented name in grey beside the real title, exactly as the game's play pop-up already does ("BWV 847 · Fugue in C minor" with "The Imp"). If you'd rather keep the two apart outside the game, the box shows only the invented name.
+2. **Let sessions reach bach-digital.de** (Leipzig Bach Archive's catalogue; blocked here today) for check 3? *Recommend:* yes. It is one added website in the environment's settings, and it is the authority; Wikipedia is a stand-in.
+3. **The musical audit (stage 4): Opus for about an hour, or skip?** *Recommend:* yes, after stage 3. The machine's subject and countersubject finds are good but not certain; an hour on a sample of 24 pieces tells us how far to trust the "what we know" column, and marks the doubtful ones honestly.
+
+## Three things I noticed (for Tureck)
+- **Licences.** 372 pieces (the chorales, 2 cantata and 2 motet pieces) come from non-commercial scores (CC BY-NC-SA / BY-NC). Fine for a free game; a problem the day anything is sold. The catalogue makes this a one-tap list. *Who:* nobody now; note it in BACKLOG. *Cost:* nil.
+- **No per-piece status exists** (Kirnberger). Live and developer-view come from the game; "under way / approved / parked" must come from a small hand-kept list (`docs/catalogue/underway.json`) the coordinator updates, each line with its D-number. *Who:* the coordinator, a line per change. *Cost:* minutes a week.
+- **Mass in B minor has no no. 25** (Kirnberger's find; probably the Osanna repeat). One line from the owner or the stage-3 builder checks the print. *Cost:* a minute.
+
+---
+
+## For the builder (stage 3)
+
+**Files.**
+- `schema.json`: the record shape. Facts (from files) and judgements (`knowledge`, each with value, confidence, source, cite) are kept apart. `status.pct` uses the coordinator's scale. `inventedName` only for the 48 WTC fugues.
+- `bach-map.json`: the 49 chapters of BWV 1-1128 (contiguous, sums to 1128), from the BWV²ᵃ chapter structure via Wikipedia, read 5 Dec 2026. Stage 3 replaces the chapter totals with a work-by-work list, then checks it against Bach Digital.
+- `tools/catalogue/build-mockup.cjs`: fills the mock-up's data block from `inventory.json` (falls back to `data/touch/` if it is missing). Stage 3 grows it into `build.cjs`, writing `catalogue.json` (valid against the schema) and the page.
+- `mockup.html`: the design to build. Plain HTML, no libraries, light and dark themes.
+
+**Defaults I chose (change with a reason).**
+- Two panes when sideways (chips left, list right), stacked when upright: the list stays visible while you narrow it.
+- OR within a chip group, AND across groups: the usual faceted-search rule; counts update live.
+- One `texture` value per piece (fugue, canon, chorale-prelude …); mixed cases say the other in `knowledge.form`. Keeps the chips honest and the counts summing.
+- Chapter-level map first, work-level in stage 3: chapters are certain today; work lists need the Bach Digital check.
+- Chorale BWV numbers (e.g. 153/1) map to the cantata they come from, shown as "some movements" (gold), not "whole work" (green).
+- "Sections" read from the piece data count as *scholar, certain* (they were entered from editions); the finder's subject entries as *machine, likely*, and only one or two entries as *machine, doubtful*. The audit (question 3) is what moves these.
+- Underway pieces carry id `u:<proposed id>` so they can never collide with a game id.
