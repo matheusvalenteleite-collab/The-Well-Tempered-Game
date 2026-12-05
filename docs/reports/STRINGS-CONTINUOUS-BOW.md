@@ -75,3 +75,68 @@ Options, simplest first. Each is described by what the player hears and does. No
 3. option B.
 
 He would judge whether B sounds like a real player and A sounds mechanical.
+
+---
+
+## 6. The bow meter (later layer)
+
+*Added 5 Dec at the owner's request ("a bow meter, something similar to a breath control meter ... isomorphic to the skills a real string player needs"). Analysis only; nothing built. It sits on top of option B, which already tracks how much bow is used (BowHand `used` and BOW_LENGTH in bow.ts, D1520), so the meter needs no rework of B.*
+
+**Yes, it makes sense, and it is the right shape for the skill.** A violinist's bowing decisions are a budget: so much hair, spent faster when playing loud, refilled at every change, and good players plan the changes before the phrase begins. A meter that shows that budget, and makes the player spend and refill it, is the same skill in miniature. The trade-off it teaches is the real one: **loud costs bow**. It does not cap loudness (D1383): the player may play as loud as they like, and simply has to change bow more often.
+
+**Changing bow on purpose, without breaking legato.** The gestures already exist in the free bow (D1058); the meter only makes them matter.
+- *On a long note:* the holding thumb reverses its sway. That is a bow change on the same note, no new note; done quickly it is nearly seamless, as a good player's is. The meter refills.
+- *Between notes:* the other thumb takes the next note moving the other way. The note still passes from thumb to thumb, so the line stays joined; only the bow direction is new. The meter refills.
+- *Keeping the bow:* the other thumb takes the next note moving the same way (a slur). The meter keeps draining.
+So the skill is choosing *where* to reverse: on a beat, after a long note, before a leap, exactly the spots option B chooses for the easy layer.
+
+**Running out.** The game changes bow itself on the next note, as in option A: the change lands wherever the bow ran out, often mid-figure, and sounds a little mechanical. **The sound never gets softer on its own** (D1383, and the owner's rejection of option C). The price of poor planning is a badly placed change, which is exactly the price a real player pays.
+
+**How it is drawn.** A thin bar beside each thumb's bowing bar, the length of the bow left, emptying smoothly as the bow is used and refilling with a short smooth sweep at each change. No words, no numbers, no flashing: when the bow is nearly gone the bar may deepen in colour gradually, never blink. It is drawn only for the bowed instruments, and only while a bowed note is held.
+
+**Easy mode falls back to B.** In the easy layer the meter is not drawn and the game changes bow for the player at natural spots (option B, as on the listening page). The advanced layer swaps B's well-placed automatic changes for A's plain ones and shows the meter; the bow length itself is the same in both. Order: B first, approved by ear and live; then the meter, on a listening page of its own.
+
+## 7. Tap-and-hold without bowing (later layer)
+
+*Added 5 Dec. The owner's idea: a string note that is only tapped and held, with no movement of the thumb, should not sound bowed; it should die away sooner, so that the bowing gestures become central to the instrument. Analysis only; nothing built.*
+
+**1. Is it true to real playing? Mostly yes, with one correction.** A bowed string sounds only while the bow moves. What happens when the bow stops depends on how it stops:
+- *Bow stopped on the string:* the hair damps it, and the note ends almost at once. This is the stopped stroke (martelé, "hammered").
+- *Bow lifted off the string:* the string rings on freely and fades over a second or so, longer on an open string and on the cello. This is the ring of a lifted or bounced stroke (spiccato, sautillé), close to a pizzicato's decay.
+- *Bow kept moving:* the note holds as long as the bow lasts. That is **sostenuto** (sustained), and its ideal form, one long perfectly even stroke, is **son filé** ("spun tone").
+
+The correction concerns the coordinator's wording. **Détaché** is not a decaying stroke; it means "separate bows", one note per stroke, each stroke sustained for its note's full length. It is the nearest name for the owner's "standard default bowing", though there is no single standard term. The owner's intuition has a real Baroque basis all the same: the Baroque bow is light at the tip, and period players and teachers describe its ordinary stroke as having a natural shape, swelling slightly and easing off, rather than the flat, even tone of a modern stroke. Leopold Mozart (*Versuch einer gründlichen Violinschule*, 1756) asks that every stroke begin with a slight softness; Judy Tarling, *Baroque String Playing for Ingenious Learners* (Corda Music, 2000), discusses the stroke's natural decay. Both are cited from memory, without page numbers, and paraphrased, not quoted.
+
+So I accept the coordinator's view that the idea is realistic and isomorphic, with one adjustment: the honest picture is "**no bow movement, no sustained tone**", not "détaché fades".
+
+**2. What a tapped, still note should sound like.** There are two honest readings of a still thumb:
+- *(i) A stroke that ends and rings away.* The tap is one ordinary stroke of natural length; then the bow leaves the string and the note rings off. This is honest for a player who simply stops bowing, and it is the clearer of the two: the player hears at once that moving the thumb is what keeps a note alive.
+- *(ii) A slow bow that thins.* The note holds but goes pale and airy, like a bow drawn too slowly. This is honest for a player who keeps the bow going but starves it. It is subtler, and closer to what the free bow already does: still, today's sound; slower, airier (D1056).
+
+**Honest: both. More fun: (i)**, because cause and effect are plain and the remedy is instant: move, and the note lives. I recommend (i) for the advanced layer. In practice it touches far less of the music than one might fear: most of Bach's notes are short (semiquavers, quavers) and end before any fade is heard, so it acts on the long notes, the minims and the tied notes. Those are exactly where a real player has to keep a bow going.
+
+**3. Layering.** The coordinator is right that this would make the easy layer worse. A beginner who taps and holds would hear the instrument "break" without knowing why. My proposal:
+- **Easy layer: no fade at all; motion rewarded, stillness never punished.** A still, held note sounds as it does today. A moving thumb makes it fuller and more alive. This already exists in the free bow's colour (D1056): faster, fuller; still, back to today's, never dying. I recommend this over a mild fade, because any fade at all in the easy layer reads as a fault, and a smaller one is merely a fault that is harder to notice.
+- **Advanced layer: the full version (i), joined to the bow meter.** These are one idea, not two. Sound needs a moving bow, and a moving bow spends bow. A long note can be held only by moving, moving drains the meter, and the meter is refilled by changing bow. Tap-and-hold, the meter and the planned changes then form a single skill, which is the real one.
+
+On the coordinator's view, I accept "an advanced layer with the bow meter", and I refute "possibly a mild form earlier", for the reason above: the mild form earlier should be a reward for motion, not a weaker fade.
+
+**4. Rule checks.**
+- *Thumb-to-thumb legato still joined:* yes. The fade restarts at every new note, and taking a note always starts a stroke, so a legato line passed from thumb to thumb never fades at the joins. A slur (Both>, Both<) is moving by definition, so it never fades either.
+- *Free loudness (D1383):* the fade comes only from the player's own stillness, never from the score. Any loudness gesture moves the thumb, which counts as bowing, so the fade can never override a gesture: a thumb that is shaping the sound is, by definition, bowing. One honest caveat: the owner rejected option C, the tone thinning as the bow runs out. This is a cousin of C, and the difference is that here the cause is visible and in the player's hands (still or moving), and the cure is immediate.
+- *The bass stays audible: here is the one conflict.* A player taking the cello's bass line in a fugue, holding its long notes still, would let the bass die away under the upper voices. **This needs the owner's ruling.** My proposal: when the player's line is the lowest voice, a still long note thins (reading ii) but does not die, so the bass stays; every other line gets the full fade.
+- *No words, no strobe:* nothing is drawn for it. The sound alone tells the player; in the advanced layer, the bow meter is the only picture.
+
+**5. What the listening page would contain (clips only).** One slow passage with long notes on the violin, and the cello bass of a fugue opening, each played by tapping and holding:
+1. As now: every held note sustained.
+2. Full version (i), the thumbs still: the long notes ring away.
+3. Full version (i), the same notes with the thumbs moving on the long notes: sustained, as in clip 1 or fuller.
+4. Easy layer: the thumbs still (identical to clip 1), then moving (fuller).
+5. The bass case: the cello still, with and without the bass floor.
+
+Machine checks before the owner hears it:
+- the note counts are identical in every clip;
+- every player line, heard alone, sounds as notes;
+- the long notes' fade is present where the clip claims it and absent where it does not;
+- the joins between notes are as in clip 1;
+- the other lines are not masked, and the bass level is kept in clip 5's floor version.
