@@ -219,7 +219,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv232-12": [5, 4, 14, 14],
   "bwv232-21": [7],
 };
-// D1733: the chordal dances (FS5 rule) keep their inner chord tones as band-only notes of lines no one may take: those always sound.
+// D1733: the chordal dances (FS5 rule) keep lockstep inner chord tones as band-only notes of lines no one may take (decided per piece, D1733): those always sound.
 const DANCES = new Set(["bwv809-4", "bwv811-4", "bwv809-2", "bwv807-4", "bwv828-3", "bwv811-2", "bwv812-1", "bwv815-3", "bwv827-2", "bwv813-1", "bwv828-6", "bwv825-1", "bwv827-4", "bwv815-1", "bwv812-2", "bwv806-4", "bwv828-2", "bwv829-4", "bwv806-3", "bwv826-3", "bwv830-5", "bwv811-5", "bwv806-2", "bwv806-7", "bwv813-3", "bwv817-4", "bwv817-3", "bwv812-5", "bwv810-4", "bwv814-6", "bwv814-3", "bwv808-4", "bwv808-6", "bwv812-4", "bwv825-6", "bwv811-6", "bwv807-6", "bwv810-6", "bwv812-3"]);
 const ALL = [...PIECES, ...MORE_BACH];
 const overlaps = (ns: TouchNote[]) => ns.some((n, i) => ns.some((m, j) => i !== j && m[0] < n[0] && n[0] < m[0] + m[1]));
