@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tempo slider · mock-up (D1460)</title>
+<!--
+  D1460, FULL TEMPO CONTROL: a clickable mock-up of the piece card's tempo slider (docs/design/TEMPO-SLIDER.md).
+  The right column is the real play.html selection card (real stylesheets, copied from the build next to this file),
+  with the TEMPO button replaced by the slider. The centre panel holds the mock-up's own controls (pick a piece, pick a
+  sound) and a readout of what the game would play. Nothing here touches the game; no sound plays.
+  Open: https://matheusvalenteleite-collab.github.io/The-Well-Tempered-Game/dev/tempo-slider/ (once deployed), or
+  `npx vite preview` then /dev/tempo-slider/ .
+-->
+<link rel="stylesheet" href="touch.css">
+<link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="selection.css">
+<style>
+html, body { margin: 0; height: 100%; background: #1c1519; overflow: hidden; }
+.mk-note { margin: 0; font-size: 6px; line-height: 1.7; color: #8c88aa; }
+.mk-h { margin: 0; font-size: 8px; color: var(--tg-shine); }
+.mk-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.mk-row label { font-size: 5px; color: #6e6e8c; letter-spacing: .08em; }
+.mk-row select { font-family: var(--tg-pixel); font-size: 7px; color: var(--tg-fg); background: #1e1c32; border: 1px solid #78789f; padding: 4px; min-height: 26px; max-width: 100%; }
+.mk-out { margin: 0; padding: 5px 6px; font-size: 6px; line-height: 1.8; color: var(--tg-fg); background: #0e1126; border: 1px solid #353d78; white-space: pre-wrap; }
+.mk-out b { font-weight: 400; color: var(--tg-shine); }
+.mk-pic { flex: 1 1 auto; min-height: 70px; max-height: 46%; background: linear-gradient(#2b2433 0 60%, #1f1b1f 60%); border: 1px solid #353d78; }
+
+/* ---- THE SLIDER (this block is what would move into selection.css) ---- */
+.sel-tempo { grid-column: 1 / -1; position: relative; display: grid; gap: 3px; padding: 3px 4px 4px; box-sizing: border-box; font-family: var(--tg-pixel); color: var(--tg-fg); background: #1e1c32; border: 1px solid #78789f; touch-action: none; }
+.sel-tempo.drag { border-color: var(--tg-shine); }
+.sel-tempo-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.sel-tempo-k { font-size: 5px; color: #8c88aa; letter-spacing: .06em; }
+.sel-tempo-read { font-size: 6px; color: var(--tg-shine); white-space: nowrap; background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; }
+.sel-tempo-row { display: flex; align-items: center; gap: 3px; }
+.sel-tempo-nudge { flex: none; width: 20px; height: 22px; padding: 0; font-family: var(--tg-pixel); font-size: 8px; line-height: 1; color: var(--tg-fg); background: #1a1a2e; border: 1px solid #78789f; cursor: pointer; }
+.sel-tempo-nudge:active { background: #2c345c; }
+.sel-tempo-track { position: relative; flex: 1 1 auto; height: 22px; cursor: pointer; touch-action: none; }
+.sel-tempo-bed { position: absolute; left: 0; right: 0; top: 8px; height: 6px; background: #2a2d52; }
+.sel-tempo-zone { position: absolute; top: 8px; height: 6px; }
+.sel-tempo-zone.z2 { background: #6b5a2a; }
+.sel-tempo-zone.z3 { background: #7a3030; }
+.sel-tempo-tick { position: absolute; top: 5px; width: 1px; height: 12px; margin-left: -.5px; background: #8c88aa; }
+.sel-tempo-tick.mid { top: 2px; width: 2px; height: 18px; margin-left: -1px; background: var(--tg-fg); }
+.sel-tempo-thumb { position: absolute; top: 1px; width: 8px; height: 20px; margin-left: -4px; background: var(--tg-shine); box-shadow: 1px 1px 0 #b8322a; }
+.sel-tempo-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.sel-tempo-steps button { min-height: 22px; padding: 2px; font-family: var(--tg-pixel); font-size: 5px; line-height: 1.4; color: var(--tg-fg); background: #1a1a2e; border: 1px solid #78789f; cursor: pointer; }
+.sel-tempo-steps button.on { color: #14101a; background: var(--tg-shine); border-color: var(--tg-shine); }
+.sel-tempo-steps button i { display: block; font-style: normal; font-size: 5px; opacity: .8; }
+.sel-tempo.recorded .sel-tempo-note { font-size: 4px; color: #8c88aa; margin: 0; }
+</style>
+</head>
+<body>
+<div class="tb-sel" id="mk-root">
+  <aside class="sel-col sel-left">
+    <div class="sel-brand"><p class="mk-h" style="font-size:9px;text-align:center;text-shadow:2px 2px 0 #b8322a">THE WELL-TEMPERED GAME</p><p class="sel-version">MOCK-UP · NOT THE GAME</p></div>
+    <p class="mk-note">The right column is the real piece card (play.html, both phone sizes). Only the TEMPO control is new.</p>
+  </aside>
+  <main class="sel-col sel-centre" style="gap:6px;padding-top:8px;overflow:auto">
+    <p class="mk-h">TEMPO SLIDER · CLICKABLE MOCK-UP</p>
+    <div class="mk-row"><label for="mk-piece">PIECE</label><select id="mk-piece"></select></div>
+    <div class="mk-row"><label for="mk-sound">SOUND</label><select id="mk-sound"><option value="live">PIANO (any live sound)</option><option value="rec">POP CHOIR / CAPELLA · RECORDED (made in advance)</option></select></div>
+    <pre class="mk-out" id="mk-out"></pre>
+    <p class="mk-note">Drag the bar, tap ‹ ›, or tap the number to return to the centre. Yellow-brown and red shading is where the busiest line passes 5.5 and 7.5 notes a second. Choosing another piece puts the slider back at the centre (D863). No sound plays here.</p>
+  </main>
+  <aside class="sel-col sel-right" id="sel-right">
+    <div class="sel-piece" id="sel-piece">
+      <span class="mk-pic"></span>
+      <p class="sel-piece-nick" id="sel-piece-nick">The Canon</p>
+      <p class="sel-piece-name" id="sel-piece-name">FUGUE IN C MAJOR</p>
+      <p class="sel-piece-meta">BOOK I · 1 · <span style="color:#5fdc6a">EASY</span></p>
+      <p class="sel-ask">YOUR VOICE</p>
+      <div class="sel-voices" data-n="4" role="group" aria-label="Voice">
+        <button type="button" style="color:#5cb2ff;border-color:#5cb2ff">SOP</button><button type="button" style="color:#ff8c4a;border-color:#ff8c4a">ALTO</button><button type="button" style="color:#14101a;background:#c78bff;border-color:#c78bff">TEN</button><button type="button" style="color:#5fe08a;border-color:#5fe08a">BASS</button>
+      </div>
+      <div class="sel-knobs">
+        <div class="sel-tempo" id="sel-tempo"></div>
+        <button type="button" class="sel-knob" id="sel-sound-knob" style="grid-column:1/-1"><span class="sel-knob-k">SOUND</span><b id="mk-soundname">PIANO ▦</b></button>
+      </div>
+    </div>
+    <div class="sel-actions" id="sel-actions"><button type="button" id="sel-play" class="tb-play sel-play">▶ PLAY</button><button type="button" id="sel-listen" class="tb-play sel-play sel-listen">♪ LISTEN</button><button type="button" id="sel-learn" class="tb-play sel-play sel-learn">♪ LEARN WITH GLENN</button></div>
+  </aside>
+</div>
+
+<script>
+const PIECES = /*PIECES*/[{"id": "wtc1f01", "name": "WTC I/1 · FUGUE IN C · 4 VOICES", "kind": "wtc", "normal": 49, "slow": 37, "fast": 69, "unit": "♩", "per": 1.0, "busiest": 3.3}, {"id": "wtc1f10", "name": "WTC I/10 · FUGUE IN E MINOR · BUSY", "kind": "wtc", "normal": 83, "slow": 62, "fast": 113, "unit": "♩", "per": 1.0, "busiest": 5.5}, {"id": "wtc2f22", "name": "WTC II/22 · FUGUE IN B♭ MINOR (OPENS FAST)", "kind": "wtc", "normal": 117, "slow": 88, "fast": 164, "unit": "𝅗𝅥", "per": 0.5042735042735043, "busiest": 2.9, "opensFast": true}, {"id": "wtc1p01", "name": "WTC I/1 · PRELUDE IN C", "kind": "prelude", "normal": 61, "slow": 46, "fast": 85, "unit": "♩", "per": 1.0, "busiest": 3.1}, {"id": "bwv781", "name": "INVENTION 10 (OPENS FAST)", "kind": "inv", "normal": 90, "slow": 68, "fast": 126, "unit": "♩.", "per": 0.6666666666666666, "busiest": 3, "opensFast": true}]/*END*/;
+// ---- the design's constants (docs/design/TEMPO-SLIDER.md) ----
+const STEP = 0.05, FLOOR = 0.4, MIN_BPM = 20, CEIL_MIN = 1.5, CEIL_MAX = 2.0, CEIL_LOAD = 10;
+const LOAD_DEFAULT = 5.5, LOAD_FAST = 7.5;
+const r2 = (x) => Math.round(x * 100) / 100;
+
+const $ = (id) => document.getElementById(id);
+const sel = $("mk-piece");
+PIECES.forEach((p, i) => sel.add(new Option(p.name, i)));
+let P, def, floorR, ceilR, rate = 1, drag = null, recStep = "normal";
+
+function setup() {
+  P = PIECES[+sel.value];
+  const opensFast = !!P.opensFast;
+  def = opensFast ? P.fast : P.normal;                       // what PLAY plays today (tempi.ts tempoOf)
+  const loadAtDef = P.busiest * (def / P.normal);            // the busiest line's notes a second at the centre
+  floorR = r2(Math.max(FLOOR, MIN_BPM / def));
+  floorR = Math.ceil(floorR / STEP - 1e-9) * STEP;
+  ceilR = Math.floor(Math.min(CEIL_MAX, Math.max(CEIL_MIN, CEIL_LOAD / loadAtDef)) / STEP + 1e-9) * STEP;
+  rate = 1; recStep = "normal";
+  $("sel-piece-nick").textContent = P.name.split(" · ")[1] || P.name; $("sel-piece-name").textContent = P.name.split(" · ")[0];
+  draw();
+}
+const loadAt = (r) => P.busiest * (def / P.normal) * r;
+const xOf = (r) => (r <= 1 ? (0.5 * (r - floorR)) / (1 - floorR) : 0.5 + (0.5 * (r - 1)) / (ceilR - 1));
+function rateOfX(x) {
+  x = Math.max(0, Math.min(1, x));
+  const raw = x <= 0.5 ? floorR + (1 - floorR) * (x / 0.5) : 1 + (ceilR - 1) * ((x - 0.5) / 0.5);
+  const snapped = Math.round(raw / STEP) * STEP;               // stops of 5% of the centre tempo; the centre is one of them
+  return r2(Math.max(floorR, Math.min(ceilR, snapped)));
+}
+const bpmOf = (r) => Math.round(def * r);                      // quarter notes a minute actually played
+const shown = (bpm) => Math.round(bpm * P.per);                // the meter's own beat for the reading
+function word(r) {
+  if (Math.abs(r - 1) < 1e-6) return "DEFAULT";
+  if (r <= floorR + 1e-6) return "STUDY";
+  const hit = [["SLOW", P.slow], ["FAST", P.fast]].find(([, t]) => Math.abs(r - t / def) < 0.025 && Math.abs(t - def) > 0.5);
+  return Math.round(r * 100) + "%" + (hit ? " · " + hit[0] : "");
+}
+
+function draw() {
+  const el = $("sel-tempo");
+  const recorded = $("mk-sound").value === "rec";
+  $("mk-soundname").textContent = recorded ? "POP CHOIR ▦" : "PIANO ▦";
+  if (recorded) {
+    // pre-made sounds: three steps, as today (D1374)
+    const st = { slow: P.slow, normal: P.normal, fast: P.fast };
+    el.className = "sel-tempo recorded";
+    el.innerHTML = `<div class="sel-tempo-top"><span class="sel-tempo-k">TEMPO</span><span class="sel-tempo-read" style="cursor:default">${P.unit} ${shown(st[recStep])}</span></div>
+      <div class="sel-tempo-steps">${["slow", "normal", "fast"].map((k) => `<button type="button" data-k="${k}" class="${k === recStep ? "on" : ""}">${k.toUpperCase()}<i>${P.unit} ${shown(st[k])}</i></button>`).join("")}</div>`;
+    el.querySelectorAll("button").forEach((b) => (b.onclick = () => ((recStep = b.dataset.k), draw())));
+    out(); return;
+  }
+  const r = drag ?? rate;
+  el.className = "sel-tempo" + (drag !== null ? " drag" : "");
+  const stops = [];
+  const mark = (v, cls) => `<i class="sel-tempo-tick ${cls || ""}" style="left:${xOf(v) * 100}%"></i>`;
+  // load shading: where the busiest line passes 5.5 / 7.5 notes a second
+  const r55 = LOAD_DEFAULT / (P.busiest * (def / P.normal)), r75 = LOAD_FAST / (P.busiest * (def / P.normal));
+  const zone = (a, b, c) => (a < ceilR ? `<i class="sel-tempo-zone ${c}" style="left:${xOf(Math.max(a, 1)) * 100}%;right:${100 - xOf(Math.min(b, ceilR)) * 100}%"></i>` : "");
+  const olds = [P.slow / def, P.normal / def, P.fast / def].filter((v) => Math.abs(v - 1) > 0.01 && v >= floorR && v <= ceilR);
+  el.innerHTML = `<div class="sel-tempo-top"><span class="sel-tempo-k">TEMPO</span><button type="button" class="sel-tempo-read" id="mk-read" aria-label="Back to the centre">${P.unit} ${shown(bpmOf(r))} · ${word(r)}</button></div>
+    <div class="sel-tempo-row"><button type="button" class="sel-tempo-nudge" id="mk-less" aria-label="Slower">‹</button>
+      <div class="sel-tempo-track" id="mk-track" role="slider" tabindex="0" aria-label="TEMPO" aria-valuemin="${Math.round(floorR * 100)}" aria-valuemax="${Math.round(ceilR * 100)}" aria-valuenow="${Math.round(r * 100)}">
+        <i class="sel-tempo-bed"></i>${zone(r55, r75, "z2")}${zone(r75, 99, "z3")}${olds.map((v) => mark(v)).join("")}${mark(1, "mid")}
+        <i class="sel-tempo-thumb" style="left:${xOf(r) * 100}%"></i></div>
+      <button type="button" class="sel-tempo-nudge" id="mk-more" aria-label="Faster">›</button></div>`;
+  const tr = $("mk-track");
+  const at = (e) => { const b = tr.getBoundingClientRect(); return (e.clientX - b.left) / Math.max(1, b.width); };
+  tr.onpointerdown = (e) => { tr.setPointerCapture(e.pointerId); drag = rateOfX(at(e)); redraw(true); };
+  tr.onpointermove = (e) => { if (drag === null) return; const n = rateOfX(at(e)); if (n !== drag) (drag = n), redraw(true); };
+  tr.onpointerup = () => { if (drag === null) return; rate = drag; drag = null; redraw(false); };
+  tr.onpointercancel = () => { drag = null; redraw(false); };
+  tr.onkeydown = (e) => { if (e.key === "ArrowLeft") nudge(-1); if (e.key === "ArrowRight") nudge(1); };
+  $("mk-less").onclick = () => nudge(-1);
+  $("mk-more").onclick = () => nudge(1);
+  $("mk-read").onclick = () => ((rate = 1), redraw(false));
+  out();
+}
+function nudge(d) { rate = r2(Math.max(floorR, Math.min(ceilR, Math.round(rate / STEP) * STEP + d * STEP))); redraw(false); }
+// re-render in place without losing pointer capture while dragging
+function redraw(dragging) {
+  if (!dragging) return draw();
+  const r = drag;
+  $("mk-read").textContent = `${P.unit} ${shown(bpmOf(r))} · ${word(r)}`;
+  document.querySelector(".sel-tempo-thumb").style.left = xOf(r) * 100 + "%";
+  $("sel-tempo").classList.add("drag");
+  out();
+}
+function out() {
+  const rec = $("mk-sound").value === "rec";
+  const r = drag ?? rate;
+  const bpm = rec ? ({ slow: P.slow, normal: P.normal, fast: P.fast })[recStep] : bpmOf(r);
+  const ld = P.busiest * (bpm / P.normal);
+  $("mk-out").innerHTML =
+    `PLAYS AT        <b>♩ ${bpm}</b> quarter notes a minute (${P.unit} ${shown(bpm)})\n` +
+    `OF THE CENTRE   <b>${Math.round((bpm / def) * 100)}%</b>   (centre = ♩ ${def})\n` +
+    `BUSIEST LINE    <b>${ld.toFixed(1)}</b> notes a second   (game keeps to 5.5 by default, 7.5 at today's FAST)\n` +
+    `SLIDER RANGE    ${rec ? 'three steps (a recording cannot be dragged)  ·  ' : ''}${Math.round(floorR * 100)}% (♩ ${Math.round(def * floorR)}) to ${Math.round(ceilR * 100)}% (♩ ${Math.round(def * ceilR)}), stops of 5%\n` +
+    `SCORING         ${!rec && bpm < def - 0.5 ? "<b>kept apart</b> (slower than the centre, as SLOW is today, D356)" : "counts toward the best"}\n` +
+    `BAND            ${rec ? "recording at this step" : "live band at any tempo"}`;
+}
+sel.onchange = setup;
+$("mk-sound").onchange = draw;
+setup();
+</script>
+</body>
+</html>
