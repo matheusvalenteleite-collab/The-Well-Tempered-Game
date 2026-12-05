@@ -91,7 +91,7 @@ test("D356: a SLOW run is kept apart (never replaces the A nor the best score); 
   assert.equal(lite.readLite().best.wtc1f02, undefined);
   // The page: SLOW on a WTC fugue goes apart, any other run as before; the tempo on the result; the hint, translated.
   const app = src("src/bench/BenchApp.tsx");
-  assert.match(app, /const apart = keptApart\(isWtcFugue\(f\.id\), playedRate\);/);
+  assert.match(app, /const apart = keptApart\(isWtcFugue\(f\.id\), shareOfNormal\(f\.id, playedRate\)\);/);
   assert.match(app, /recordLite\(f\.id, r\.failedBar !== null, platform === "mobile", apart \? undefined : r\.grade\)/);
   assert.match(app, /apart \? recordLiteSlow\(f\.id, r\.grade, r\.sheet\.final\) : recordLiteBest\(f\.id, r\.sheet\.final, played\[0\] \?\? voice\)/);
   assert.match(app, /id="result-tempo"/);

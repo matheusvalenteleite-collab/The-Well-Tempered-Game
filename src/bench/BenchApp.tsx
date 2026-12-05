@@ -128,7 +128,7 @@ import { PlayPop, popTitle } from "./PlayPop.tsx";
 import { hymnLink } from "./hymn-links.ts";
 import { isWtcFugue, stepBeat, stepTempi } from "./tempo-steps.ts";
 import { TempoBar, rateWord } from "./TempoBar.tsx";
-import { bpmAtRate, forgetRate, hasTempoRange, keptApart, nearestStep, rangeOf, rateOfBpm, readRates, saveRate, usesSteps } from "./tempo-range.ts";
+import { bpmAtRate, forgetRate, hasTempoRange, keptApart, nearestStep, rangeOf, rateOfBpm, readRates, saveRate, shareOfNormal, usesSteps } from "./tempo-range.ts";
 import { setPlayedTempo } from "../touch/played-tempo.ts";
 import { ToolsButton, ToolsPanel } from "./ToolsPanel.tsx";
 import { mineGain, practiceOptions, practiceRun, readTools, type PracticeRun, type ToolsState } from "./practice.ts";
@@ -1136,7 +1136,7 @@ export function BenchApp() {
           // D237: the minimal page keeps only the pieces finished (its own key), nothing of the bench's.
           // D264: nothing to unlock (all open): the piece kept as finished, no toast.
           // D356, D1480: a WTC fugue played under 85% of the tempo PLAY plays today (was: at SLOW): kept as finished, its grade and score apart (never its best, never what opens the tempo).
-          const apart = keptApart(isWtcFugue(f.id), playedRate);
+          const apart = keptApart(isWtcFugue(f.id), shareOfNormal(f.id, playedRate));
           // D376: THE EXPRESSION LAB's runs (Glenn's judging) never touch play.html's progress or bests.
           if (!APP.glenn) recordLite(f.id, r.failedBar !== null, platform === "mobile", apart ? undefined : r.grade);
           const opened: Tier[] = [];
