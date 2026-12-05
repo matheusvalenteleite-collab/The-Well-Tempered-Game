@@ -81,15 +81,15 @@ test("D1472-D1474: the glue: off by default; a free hand sends level and vibrato
   assert.equal(old.startDb, undefined, "the bow as before without THE FREE BOW");
 });
 
-test("D1478: the pass classifier: the same way a slur (seamless with the music's path, pressed against it); converging an on-string change, diverging a lifted one", () => {
+test("D1478, D1495: the pass classifier: the same way one bow carried on (whichever thumb hands to which); Toward an on-string change, Away a lifted one", () => {
   // left thumb to right (path +1)
   assert.equal(passOf(1, 1, 1), "flow", "→ → along the path: one down-bow, seamless");
-  assert.equal(passOf(1, -1, -1), "loure", "← ← against the path: the pressed slur");
+  assert.equal(passOf(1, -1, -1), "flow", "Both<, left to right: one up-bow, seamless (D1495: no louré)");
   assert.equal(passOf(1, 1, -1), "change", "→ ← converging: a bow change on the string");
   assert.equal(passOf(1, -1, 1), "lifted", "← → diverging: a lifted bow change");
   // right thumb to left (path -1)
   assert.equal(passOf(-1, -1, -1), "flow", "← ← along the path: one up-bow, seamless");
-  assert.equal(passOf(-1, 1, 1), "loure", "→ → against the path");
+  assert.equal(passOf(-1, 1, 1), "flow", "Both>, right to left: one down-bow, seamless");
   assert.equal(passOf(-1, -1, 1), "change", "the right thumb ←, the left →: converging");
   assert.equal(passOf(-1, 1, -1), "lifted", "diverging");
   // no stroke: a slur
@@ -130,6 +130,8 @@ test("D1478: a stroke's character: down-bow heavier at the start and easing, up-
   assert.ok(strokeDb(1, 3) < 0 && strokeDb(-1, 3) > 0);
   for (const e of [0, 0.1, 0.5, 1, 3, 10]) assert.ok(Math.abs(strokeDb(1, e)) <= 2 && Math.abs(strokeDb(-1, e)) <= 2);
   assert.equal(strokeDb(0, 1), 0);
+  // D1495: a long seamless bow settles back: the two directions level with each other
+  assert.ok(Math.abs(strokeDb(1, 10)) < 0.2 && Math.abs(strokeDb(-1, 10)) < 0.2);
 });
 
 test("D1478 (fix B): the vibrato only near the resting height: a slide's note keeps its pitch", () => {
@@ -154,7 +156,7 @@ const stroke = (h: BowHand, side: "left" | "right", dir: 1 | -1, t0: number, ms:
 test("D1478: a pass through the glue: decided by the new thumb's first stroke; the notes given way to let go as the pass asks", () => {
   for (const [lDir, rDir, want, how] of [
     [1, 1, "flow", "slur"],
-    [-1, -1, "loure", "slur"],
+    [-1, -1, "flow", "slur"],
     [1, -1, "change", "bow"],
     [-1, 1, "lifted", "bow"],
   ] as const) {
@@ -172,7 +174,6 @@ test("D1478: a pass through the glue: decided by the new thumb's first stroke; t
     stroke(b, "right", rDir, 400, 64, cmds);
     assert.equal(b.passKind, want, `${lDir} ${rDir}`);
     assert.deepEqual(stops, [how]);
-    if (want === "loure") assert.ok(cmds.some((c) => c.kind === "loure"));
     if (want === "change") assert.ok(cmds.some((c) => c.kind === "change" && c.aud === 1));
     if (want === "lifted") assert.ok(cmds.some((c) => c.kind === "lifted" && c.spicc), "a short note bounced");
     if (want === "flow") assert.ok(!cmds.some((c) => c.kind === "change" || c.kind === "loure" || c.kind === "lifted"));

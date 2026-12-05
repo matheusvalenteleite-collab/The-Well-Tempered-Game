@@ -119,11 +119,10 @@ export class BowHand {
     if (!p.gave) for (const sd of p.give) sd.stop(undefined, bowChange ? "bow" : "slur");
     p.gave = true;
     const n = p.noteS ?? 1;
-    if (kind === "loure") send({ kind: "loure", s: Math.max(PASS.loureMinS, Math.min(PASS.loureMaxS, n * PASS.loureShare)), db: PASS.loureDb });
-    else if (kind === "change") send({ kind: "change", aud: 1 });
+    if (kind === "change") send({ kind: "change", aud: 1 });
     else if (kind === "lifted") send({ kind: "lifted", gapS: Math.max(PASS.minGapS, Math.min(PASS.gapS, n * PASS.gapShare) - (tMs - p.at) / 1000), spicc: n < PASS.spiccS });
     if ((bowChange || !this.stroke.dir) && inn) this.stroke = { dir: inn, t: tMs };
-    say?.(kind === "flow" ? "⌒ PASS: one bow, seamless" : kind === "loure" ? "⌒ PASS: one bow, the note pressed (louré)" : kind === "change" ? "↔ PASS: a bow change on the string" : "↔ PASS: a lifted bow change");
+    say?.(kind === "flow" ? "⌒ PASS: one bow, seamless" : kind === "change" ? "↔ PASS: a bow change on the string" : "↔ PASS: a lifted bow change");
   }
   /** D1478: a pass still undecided as its note gives way or lifts: a slur (the notes given way to let go as one). */
   private settle() {

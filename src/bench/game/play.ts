@@ -452,7 +452,10 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
     }
   }
   // D364: sounded by an appoggiatura's lift: unjudged for time (its moment the player's).
-  const perfect = Math.abs(offMs) <= perfMs || grace !== null || !!appo;
+  // D1459: the note before was leaned on (the thumb's sideways lean, the developer view's harpsichord): this one late is still PERFECT.
+  const leant = offMs > perfMs && !slide && self.keysLeanEnds.has(n.on);
+  if (leant) self.keysSides.relieved++;
+  const perfect = Math.abs(offMs) <= perfMs || grace !== null || !!appo || leant;
   if (grace) self.graces[grace]++;
   self.combo++;
   self.hits++;

@@ -291,6 +291,20 @@ export function slideGesture(presetId: string, from: number, to: number, noteMs:
   }
 }
 
+/**
+ * D1456, D1457 (the thumb's keys, the developer view's harpsichord): a slide or slide-in heard as d'Anglebert's table names it.
+ * Rising a step into the note: the PORT DE VOIX (the note below on the beat, a third of the note at most, then the note; a
+ * slide-in landed a row below the same); falling a step, its mirror, the CHEUTE (the note above on the beat). Across a third either way: the COULÉ (the passing note between, the player's own,
+ * D1493). Anything else: null (slideGesture as before). Never on a quick note.
+ */
+export function keysGesture(from: number, to: number, noteMs: number, scale: ReadonlySet<number>): Gesture | null {
+  if (noteMs < GESTURE.minNoteMs || to === from) return null;
+  const ic = intervalClass(from, to);
+  if (ic === "half" || ic === "step") return to > from ? fit("port de voix", [stepBelow(to, scale)], noteMs, 3) : fit("cheute", [stepAbove(to, scale)], noteMs, 3);
+  if (ic === "third") return fit("coulé", [passingNote(from, to, scale)], noteMs, 1.5);
+  return null;
+}
+
 /** The scale's notes strictly between two, every other one for a leap (at most four). */
 function sweep(from: number, to: number, scale: ReadonlySet<number>): number[] {
   const dir = Math.sign(to - from);

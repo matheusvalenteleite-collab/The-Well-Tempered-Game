@@ -234,7 +234,8 @@ export function step(self: ProtoGame): boolean {
     if (!n.band) self.lastOther.set(n.voice, n.midi);
     // D205: an ornamented note sounds its ornament (its parts on the audio clock), its main note last.
     // D1102: a band-only note's own sign (BandVoice.orn: BWV 930's inner notes) played as a line's is.
-    const orn = n.band ? (n.orn ? { signs: n.orn, graces: [] } : undefined) : self.ornaments.get(`${n.voice}:${n.on}`);
+    // D1510: the repeat under way 3 (the developer view's harpsichord): the game's voices plain, their printed ornaments left to the player.
+    const orn = self.repeatPlain ? undefined : n.band ? (n.orn ? { signs: n.orn, graces: [] } : undefined) : self.ornaments.get(`${n.voice}:${n.on}`);
     let parts = orn ? realiseHeld(self.f, orn, n.on, n.dur, sh.hold, n.midi, prev, self.bpmAt(n.on)) : [[n.on, 0, n.midi] as [number, number, number]];
     // D1164: the organist's trill on an organ stop, the lip trill on BACH BRASS (MECH.organTrill, MECH.brassTrill): rebuilt unsnapped at their speed.
     const isTrill = !!orn && /[TtODU]/.test(orn.signs) && parts.length >= 4;

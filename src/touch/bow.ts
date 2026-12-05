@@ -470,11 +470,6 @@ export const PASS = {
   maxS: 0.25,
   /** The note given way to keeps sounding this long while the pass is undecided (a slur's own overlap), then slurs out. */
   holdS: 0.05,
-  /** The louré: a swell of loureDb over about loureShare of the note (within loureMinS..loureMaxS), then back; never a dip. */
-  loureDb: 5,
-  loureShare: 1 / 5,
-  loureMinS: 0.08,
-  loureMaxS: 0.25,
   /** The lifted bow change: the new note set down gapS after the landing (at most gapShare of the note; at least minGapS after the decision), with a bite; a note under spiccS the spiccato. */
   gapS: 0.06,
   gapShare: 0.25,
@@ -483,34 +478,34 @@ export const PASS = {
   /** A stroke's own character: down-bow heavier at its start and easing at an even speed, up-bow lighter and growing (dB, s). */
   startDb: 1.5,
   startTau: 0.2,
-  driftDbPerS: 0.8,
+  /** D1495: the easing (down-bow) or growing (up-bow) peaks driftMaxDb at driftPeakS and then settles back, so a long seamless bow (Both> or Both<) does not drift ever further: the two directions stay level with each other. */
+  driftPeakS: 1.2,
   driftMaxDb: 1.5,
 } as const;
 
-/** D1478: the four joins. flow: one bow, seamless; loure: one bow, each note gently pressed; change: a bow change on the string (détaché); lifted: a lifted bow change. */
-export type PassKind = "flow" | "loure" | "change" | "lifted";
+/** D1478, D1495: the three joins. flow: one bow, seamless; change: a bow change on the string (détaché); lifted: a lifted bow change. (D1478's louré, a pressed slur, is parked: D1495.) */
+export type PassKind = "flow" | "change" | "lifted";
 
 /**
- * D1478, THE PASS CLASSIFIER. `path` the way the music travels across the phone (+1 left thumb to right, -1 right to left); `out`
- * the outgoing thumb's last stroke (screen: +1 →, -1 ←; 0 none ever); `inn` the incoming thumb's first stroke (0 none in the window).
- * The same way both: a slur, seamless when it follows the path (flow), pressed when against it (louré). Opposite ways: the thumbs
- * converging (the outgoing one moving along the path, toward the other) a bow change on the string; diverging, a lifted one. A thumb
- * that never strokes carries the bow on (a slur).
+ * D1478, D1495 (the owner's simple rule, 5 Dec), THE PASS CLASSIFIER. `path` the hand-over (+1 left thumb to right, -1 right to
+ * left); `out` the outgoing thumb's last stroke (screen: +1 →, -1 ←; 0 none ever); `inn` the incoming thumb's first stroke (0 none in
+ * the window). The same way both (Both> or Both<, whichever thumb hands to which): one bow carried on, seamless. Opposite ways: Toward
+ * (the thumbs converging, ><) a bow change on the string; Away (diverging, <>) a lifted one. A thumb that never strokes carries the bow on.
  */
 export function passOf(path: 1 | -1, out: -1 | 0 | 1, inn: -1 | 0 | 1): PassKind {
   if (inn === 0 || out === 0) return "flow";
-  if (inn === out) return inn === path ? "flow" : "loure";
+  if (inn === out) return "flow";
   return out === path ? "change" : "lifted";
 }
 
 /** D1478: the pass's decision window (ms) for a note of `noteS` s (unknown: the most). */
 export const passWindowMs = (noteS?: number): number => 1000 * Math.min(PASS.maxS, noteS !== undefined && noteS > 0 ? noteS * PASS.share : PASS.maxS);
 
-/** D1478: a stroke's character (dB added to the free bow's level) `e` s after it began, by its direction (screen: +1 down-bow, -1 up-bow). */
+/** D1478, D1495: a stroke's character (dB added to the free bow's level) `e` s after it began, by its direction (screen: +1 down-bow, -1 up-bow). */
 export function strokeDb(dir: -1 | 0 | 1, e: number): number {
   if (!dir || !(e >= 0)) return 0;
-  const P = PASS;
-  return dir * (P.startDb * Math.exp(-e / P.startTau) - Math.min(P.driftMaxDb, P.driftDbPerS * e));
+  const P = PASS, u = e / P.driftPeakS;
+  return dir * (P.startDb * Math.exp(-e / P.startTau) - P.driftMaxDb * u * Math.exp(1 - u));
 }
 
 /**

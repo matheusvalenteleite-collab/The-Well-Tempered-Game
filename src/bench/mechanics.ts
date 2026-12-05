@@ -368,6 +368,14 @@ export const MECH_DEFAULTS = {
   keysSlideRows: 0.7,
   /** D1453: the thumb's keys start an ornament only when the thumb covers the shake's reach within this (ms): a slower drift stays plain. */
   keysQuickMs: 50,
+  /** D1455: the turn: back on the main note, the thumb running on past where it struck by this many rows (the far side) plucks the other neighbour. */
+  keysTurnRows: 0.5,
+  /** D1458: the son coupé: a sideways flick across this share of the bar within keysFlickMs cuts the note short (the thumb still down). */
+  keysFlickBar: 0.3,
+  /** D1458: the flick's time (ms). */
+  keysFlickMs: 90,
+  /** D1459: the lean: a held note's thumb this share of the bar sideways from its landing lets the next note come late (suspension, inégalité). */
+  keysLeanBar: 0.15,
   // THE GUITARIST'S HANDS AND THE AMP (D1061-D1066: src/touch/guitar.ts, src/touch/tilt.ts, src/bench/guitaring.ts). Off: every guitar as before.
   /** Every fretted, plucked guitar played by the thumb: the landing the pick's place, a flick a hard pick, a sideways push a bend (a quarter tone at most), a join a hammer-on or a pull-off, a slide a glide. play.html's default (D1066: new-mech.ts applyGuitarTilt); off in the Lab. */
   guitar: false,
@@ -586,6 +594,10 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "trillStopMs", group: "ORNAMENTS", label: "Shaking stopped after", help: "No leg for this long: the trill settles on its main note.", kind: "number", min: 100, max: 800, step: 10, unit: "ms" },
   { key: "keysQuickMs", group: "ORNAMENTS", label: "Thumb's keys: quick within", help: "The harpsichord's thumb's keys (developer view, D1453): a first leg covering the reach within this starts an ornament; slower is a drift.", kind: "number", min: 20, max: 150, step: 5, unit: "ms" },
   { key: "keysSettleMs", group: "ORNAMENTS", label: "Thumb's keys: landing settle", help: "No ornament starts within this of the strike (the landing's own roll).", kind: "number", min: 0, max: 100, step: 5, unit: "ms" },
+  { key: "keysTurnRows", group: "ORNAMENTS", label: "Thumb's keys: turn past", help: "Back on the main note, running on past where it struck by this many rows plucks the other neighbour (a turn).", kind: "number", min: 0.2, max: 1.5, step: 0.05, unit: "rows" },
+  { key: "keysFlickBar", group: "ORNAMENTS", label: "Thumb's keys: flick across", help: "A sideways flick across this share of the bar cuts the note short (son coupé).", kind: "number", min: 0.1, max: 0.8, step: 0.05, unit: "bar" },
+  { key: "keysFlickMs", group: "ORNAMENTS", label: "Thumb's keys: flick within", help: "The flick's time.", kind: "number", min: 30, max: 200, step: 10, unit: "ms" },
+  { key: "keysLeanBar", group: "ORNAMENTS", label: "Thumb's keys: lean", help: "A held note's thumb this far sideways lets the next note come late (suspension, inégalité).", kind: "number", min: 0.05, max: 0.5, step: 0.01, unit: "bar" },
   { key: "keysSlideRows", group: "ORNAMENTS", label: "Thumb's keys: slide past", help: "A first leg running on past this many rows is a slide, not an ornament.", kind: "number", min: 0.3, max: 2, step: 0.05, unit: "rows" },
   { key: "accentLateBeats", group: "READING ACCENTS", label: "Accent: lean at most", help: "D338, under MECHANICS: CLASSIC only (D387: otherwise an accent is the strong zone on time): struck on time or up to this share of a beat late (an agogic lean), the note before let go, the accent held.", kind: "number", min: 0, max: 0.5, step: 0.01, unit: "beat" },
   { key: "accentGapMs", group: "READING ACCENTS", label: "Accent: gap before", help: "D338, CLASSIC only: the note before an accent let go at least this long before it (a small silence of articulation).", kind: "number", min: 0, max: 150, step: 5, unit: "ms" },
