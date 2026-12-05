@@ -428,15 +428,20 @@ export interface GridLayout {
   Pb: number;
   pulseS: number;
 }
-export function layoutOf(st: GridStyle, per: number, compound: boolean, beatS: number): GridLayout {
+/**
+ * D1497: `feelS` is the beat at the piece's own tempo (the slider at NORMAL): the groove's subdivision (half-time, double
+ * time, the compound split) is chosen from it, so the TEMPO slider scales the groove with the music instead of flipping
+ * it by factors of two. The pulses themselves (`pulseS`) follow the played beat `beatS`.
+ */
+export function layoutOf(st: GridStyle, per: number, compound: boolean, beatS: number, feelS: number = beatS): GridLayout {
   const cls = metreClass(per, compound);
-  if (cls === "compound" && beatS > COMPOUND_SPLIT_S) return { grid: st.triple, r: 3, Pb: per * 3, pulseS: beatS / 3 };
+  if (cls === "compound" && feelS > COMPOUND_SPLIT_S) return { grid: st.triple, r: 3, Pb: per * 3, pulseS: beatS / 3 };
   const cands = cls === "duple" ? (per % 2 === 0 ? [0.5, 1, 2, 4] : [1, 2, 4]) : [1];
   const centre = Math.sqrt(st.bpm[0] * st.bpm[1]);
   let best = 1;
   let score = Infinity;
   for (const r of cands) {
-    const bpm = (60 * r) / beatS;
+    const bpm = (60 * r) / feelS;
     const s = Math.abs(Math.log(bpm / centre)) + (r === 1 ? 0 : OWN_BEAT_BIAS);
     if (s < score) (score = s), (best = r);
   }
@@ -479,8 +484,8 @@ export interface GridHit {
  * One fugue beat of a written style: the strokes of the drummer's pulses it holds (or the half pulse), each by the zone
  * (`kind`) and the climax's busier half (`top`). `bar` is the fugue's bar (counted from 0), `b` the beat in it.
  */
-export function gridBeat(st: GridStyle, b: number, per: number, compound: boolean, beatS: number, bar: number, kind: "subject" | "episode" | "climax", top: boolean): GridHit[] {
-  const L = layoutOf(st, per, compound, beatS);
+export function gridBeat(st: GridStyle, b: number, per: number, compound: boolean, beatS: number, bar: number, kind: "subject" | "episode" | "climax", top: boolean, feelS: number = beatS): GridHit[] {
+  const L = layoutOf(st, per, compound, beatS, feelS);
   const { grid, r, Pb } = L;
   const steps = grid.steps;
   const stepS = L.pulseS / steps;

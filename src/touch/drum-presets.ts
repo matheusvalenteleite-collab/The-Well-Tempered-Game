@@ -36,6 +36,7 @@ import { PIECE_SOUND } from "./piece-sound.ts";
 import { GRIDS, GRID_STEP_S, gridBeat, layoutOf, type FillVoice } from "./drum-grids.ts";
 import { tailorHits, tailoredGrid } from "./drum-tailor.ts";
 import { playedTempo } from "./played-tempo.ts";
+import { ownBeatS, feelOf } from "./drum-feel.ts";
 import { FILL_STROKE_S, JITTER_S, fillPlan, fillSlice, rand, seedOf, styleSalt, type FillFeel, type FillSpec, type PlannedFill } from "./drum-fills.ts";
 
 export type DrumCharacter = "electronic" | "acoustic" | "percussion";
@@ -90,7 +91,8 @@ function factsOf(id: string): PieceFacts {
   const tpq = known ? f.tpq : 480;
   const den = known ? Number(f.meter.split("/")[1]) : 4;
   return {
-    beatS: (b.ticks / tpq) * (60 / playedTempo(id)),
+    // D1497: the kit follows the piece's own tempo, not the slider (the slider scales the groove, it does not change the kit).
+    beatS: ownBeatS(id, b.ticks / tpq),
     per: b.perBar,
     compound: b.ticks !== tpq * (4 / den),
     sound: PIECE_SOUND[id] ?? "chip",
@@ -176,6 +178,11 @@ export interface KitContext {
   home?: string;
   /** D571: the fugue's id (its tailoring, drum-tailor.ts). */
   piece?: string;
+}
+
+/** D1497: the beat at the piece's own tempo (the played beat, ritards kept, scaled back by the slider): what the groove's feel is chosen from. */
+export function feelBeatS(cx: KitContext): number {
+  return feelOf(cx.beatS, cx.piece, cx.piece ? playedTempo(cx.piece) : 0);
 }
 
 /** The roll into a subject zone: this many beats (two at a quick beat), the closest strokes this far apart (s). */
@@ -396,7 +403,7 @@ function kitBeatTrance(pattern: KitStyle, cx: KitContext): KitHit[] {
   }
   const pat = (t: number) => patternHits(pattern, cx, drumKind(form, t), g, arc, pitches);
   const st = tailoredGrid(cx.piece, pattern, GRIDS[pattern])!;
-  const L = layoutOf(st, cx.per, cx.compound, beatS);
+  const L = layoutOf(st, cx.per, cx.compound, beatS, feelBeatS(cx));
   // The lift's strokes: the loop's sixteenths (or eighths), never closer than FILL_STROKE_S.
   let n = Math.max(1, Math.round((beatS / L.pulseS) * L.grid.steps));
   while (n > 1 && beatS / n < Math.max(FILL_STROKE_S, GRID_STEP_S)) n = n % 2 === 0 ? n / 2 : n - 1;
@@ -633,7 +640,7 @@ function patternHits(style: KitStyle, cx: KitContext, kind: FormKind, g: number,
   const grid = tailoredGrid(cx.piece, style, GRIDS[style]);
   if (grid) {
     const bar = Math.max(0, Math.floor((cx.tick - b * cx.beat) / Math.max(1, cx.form.barTicks) + 0.5));
-    for (const h of gridBeat(grid, b, per, compound, beatS, bar, kind, top)) hit(h.piece, h.at, h.vel);
+    for (const h of gridBeat(grid, b, per, compound, beatS, bar, kind, top, feelBeatS(cx))) hit(h.piece, h.at, h.vel);
     return out;
   }
   switch (style) {
