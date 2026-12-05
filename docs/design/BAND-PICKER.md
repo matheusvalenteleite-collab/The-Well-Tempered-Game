@@ -17,6 +17,6 @@ Owner's wish (5 Dec): choosing PSYCH for a two-part piece opens a second screen,
 One screen driven by the sound's roster and the piece's voice count. Mock-up strip shows JAZZ QUARTET, SALSA, CHORINHO, ABBEY ROAD with the same sprite kit.
 
 ## Open for the owner
-1. Which variant to take forward.
+1. ~~Which variant~~ Decided (D1772): C, Band room.
 2. Register-sorted voices (proposed) or explicit high/low slots.
 3. Bands with fewer distinct players than voices: skip the picker, or list the distinct players only.
