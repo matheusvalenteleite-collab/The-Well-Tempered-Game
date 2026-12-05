@@ -54,3 +54,6 @@ These numbers are the outgoing coordinator's; the main account has its own list.
 - First job (Opus 5.5 subject reviewer for the less obvious WTC fugues): waits until DUB is done.
 - Chat: this session is the chat; no separate chat page.
 - DUB: the owner rejects the whole design (hold-the-push and every other mechanic) as coming from "the prior bad design". The spec's questions are dropped. The builder was told to stop and to keep only the reusable render and checking tools. Tureck redesigns DUB from scratch.
+- Owner, 5 Dec: "the berlin instrument will become berlin dub techno. whereas DUB will be kingston roots." Tureck chose DUB (Kingston) first; BERLIN DUB TECHNO after.
+- Owner, 5 Dec: Tureck stays his conversation partner and delegates long work ("you shouldn't be doing heavy jobs yourself").
+- Gabrieli (Opus 5.5, owner approved): session_01BWv9XBkKXoE95QB1CcitAh, DUB Kingston concepts, design only, docs/design/DUB-KINGSTON-CONCEPTS.md.
