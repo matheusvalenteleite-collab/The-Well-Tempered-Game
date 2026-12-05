@@ -3,6 +3,29 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Approved, before the import grows (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026)
+Owner: "if we're going to have a lot of new music added to developer mode, we're going to have to completely restructure the MORE BACH selection system, because right now it's become hard to navigate." Action: design a new way to browse a large repertoire (by collection and genre, then work, then movement; search or quick jump), using the SAME organisation as the official catalogue (do the two together, one taxonomy). MORE BACH stays behind the ricercar. Prototypes at both phone sizes for the owner before building; hit-tests and selection-overlap after. Should land before Stage 1 imports beyond batch 1 reach players.
+
+## To do (Pieces, voices): check voice separation in preludes not obviously in parts (owner, 5 December 2026)
+Owner: "at some point someone will have to check voice separation in the preludes which are not obviously three-part. there is some parts where we made bad judgements." Action: survey the WTC preludes whose voices are implied (broken-chord, figural, free textures: e.g. I/1, I/2, I/3, II/3) and review how notes were split into voices and between thumbs against the print and implied polyphony; list doubtful places for the owner. Pairs with Mattheson's research (docs/research/thin-textures/: broken chords as written-out polyphony). Ask the owner which places he heard as wrong before starting.
+
+## Approved, after batch 1 (Pieces): an /add-piece skill (owner, 5 December 2026)
+Owner: "after kirnberger's work is done, we could learn how to add pieces to the game in a more streamlined way". Kirnberger keeps a running recipe in docs/catalogue/ADD-A-PIECE.md during batch 1; afterwards it becomes a skill any session follows (owner says "add BWV 903", the session does the rest, piece arrives labelled provisional until its ornament check).
+
+## Approved, next for Kirnberger (Pieces, catalogue): the official WTC Game catalogue (owner, 5 December 2026)
+Owner: "when Kirnberger is finished, i want him to update the catalogue, and to improve its horrible layout and interface, thus aiming for an official WTC Game catalogue which I can access to see the repertoire, including info relevant to me the game designer, such as articulation status, performance status". Action: after the batch 1 import, bring docs/catalogue (inventory.json, mockup.html) up to date with everything in the game and the import; redesign it as a page the owner opens by link (an Artifact), with per-piece designer status: articulation status (fed by Mattheson's docs/research), performance status, ornament check, playable/provisional. Show a prototype first. Fresh Kirnberger session (Sonnet) if the importer is past its token watch.
+
+## To do (Pieces, tempo): Prelude 15 in G major too slow at top tempo (owner, 5 December 2026)
+Owner: "prelude 15 in g major is kind of slow even at the highest possible tempo; needs recalibration." Action: check the tempo range for Book I G major prelude (BWV 860) and raise its ceiling; check other fast preludes while there.
+
+## To do (Pieces, catalogue): fugal preludes treated as fugues (owner, 5 December 2026)
+
+The owner, 5 December: "there are many fugal preludes which have not been treated as fugues, and thus, have not had their subjects recognised and all else. one example is prelude e flat major book i, a kind of experimental improvised fugal piece which has two initial sections, each presenting what will become a subject in the double fugue which follows." For the catalogue workers: survey the preludes (WTC and beyond) for fugal writing, then give each one the subject and entry analysis the fugues already have. Start with the E-flat prelude of Book I (BWV 852).
+
+## To think about (Instruments): BAROQUE BAND on three-part pieces (owner, 5 December 2026)
+
+The owner, 5 December: "baroque band sounds promising on three part pieces because the bass gets that orchestral feel which really adds to the music, and makes it sound full and fun and exciting. this is an observation i made which someone needs to think about." Open questions for the instrument work: what makes the bass orchestral there (doubling, register, continuo weight?), whether three-part pieces should default to it, and whether the same bass treatment helps other sounds.
+
 ## Approved, queued (Pieces): all of Bach in two stages, D1501 (5 December 2026)
 
 Plan: docs/reports/BWV-COVERAGE-AND-INCLUSION-PLAN.md (today 30.6% of BWV numbers whole, 41.4% partly; Stage 1 from free files, confirmed file for 59%, target 65-70%; Stage 2 with print reading, about 85-90%, estimated). Stage 1 pieces enter the catalogue and the developer view only; players only after the ornament check and later steps. Cantata files approved (non-commercial; game stays free). Solos 1001-1013 included. Start: after the two rooms, a cheap-model importer, batch 1 = keyboard suites (sources in repo).

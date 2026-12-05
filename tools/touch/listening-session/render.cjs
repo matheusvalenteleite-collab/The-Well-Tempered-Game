@@ -165,7 +165,7 @@ const INJECT = process.env.READING ? (() => {
           const k = S.k = (S.k ?? -1) + 1, side = BL.pass ? (k % 2 ? 'right' : 'left') : undefined;
           const sdir = { right: 1, left: -1, conv: side === 'left' ? 1 : -1, div: side === 'left' ? -1 : 1 }[BL.pass] ?? 1, pdir = (side === 'right' ? -1 : 1) * sdir;
           const x0 = BL.pass ? (pdir > 0 ? 12 : 208) : 110;
-          const hand = new S.BH.BowHand(t0 * 1000, x0, barPx, null, startDb, side);
+          const hand = new S.BH.BowHand(t0 * 1000, x0, barPx, null, startDb, side, +BL.voice === f.voices.length - 1);
           // D1520: where the new note stands (a beat, after a longer note, a leap: the bow's natural turn, bow.ts bowSpotOf).
           const pn = S.notes[S.i - 2], spot = { beat: S.WR.metricPlace((t) => S.FG.inBar(f, t), on, beat) < 2, noteS: t1 - t0, midi, ...(pn ? { prevS: g.timeAt(pn[0] + pn[1]) - g.timeAt(pn[0]), prevMidi: pn[2] } : {}) };
           if (prev && free) hand.joined(out, t0 * 1000, prev.sds, t1 - t0, spot);

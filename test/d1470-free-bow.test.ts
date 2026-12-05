@@ -5,7 +5,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BOW, colourOfDb, FREE_BOW, FreeBowLevel, levelDbOf, PASS, passOf, passWindowMs, relaxDb, STROKE, StrokeReader, strokeDb, VibFollow } from "../src/touch/bow.ts";
+import { AUDIBLE_BOW, BOW, colourOfDb, FREE_BOW, FreeBowLevel, levelDbOf, PASS, passOf, passWindowMs, relaxDb, STROKE, StrokeReader, strokeDb, VibFollow } from "../src/touch/bow.ts";
 import { BowHand, freeBowNow } from "../src/bench/bowing.ts";
 import { MECH } from "../src/bench/mechanics.ts";
 import { setPreset } from "../src/touch/sound.ts";
@@ -32,7 +32,17 @@ test("D1470: a still thumb holds its level REST_AFTER_S, then settles softer; a 
   for (let t = 0; t <= 400; t += 16) f.step(t, 0, true);
   assert.ok(Math.abs(f.db) < 1e-9, "held while still under REST_AFTER_S");
   for (let t = 416; t <= 3000; t += 16) f.step(t, 0, true);
-  assert.ok(f.db < -5 && f.db > FREE_BOW.dbStill - 0.01, `settled softer: ${f.db}`);
+  // D1525: a still upper bow rings off (AUDIBLE_BOW.ringDb); D1522: the bass settles to its floor and never dies.
+  assert.ok(f.db <= -AUDIBLE_BOW.ringDb + 0.01, `rang off: ${f.db}`);
+  const b = new FreeBowLevel(0, 0, true);
+  for (let t = 0; t <= 6000; t += 16) b.step(t, 0, true);
+  assert.ok(Math.abs(b.db - AUDIBLE_BOW.floorDb) < 0.01, `bass held at its floor: ${b.db}`);
+  (AUDIBLE_BOW as { on: boolean }).on = false;
+  try {
+    const o = new FreeBowLevel(0, 0);
+    for (let t = 0; t <= 3000; t += 16) o.step(t, 0, true);
+    assert.ok(o.db < -5 && o.db > FREE_BOW.dbStill - 0.01, `old: settled softer: ${o.db}`);
+  } finally { (AUDIBLE_BOW as { on: boolean }).on = true; }
   const g = new FreeBowLevel(0, 0);
   for (let t = 0; t <= 400; t += 16) g.step(t, BOW.full, true);
   assert.ok(g.db > FREE_BOW.dbFull - 0.5, `rose to full: ${g.db}`);

@@ -6,7 +6,7 @@
  * bow giving way (bow.ts joinOf). Nothing is judged or scored by it. Only STRING CONSORT is bowed (bowedNow): its violin, viola and
  * cello have the pp and ff layers (sampled.ts bowLayers); every other sound, and MECH.bow off, exactly as before.
  */
-import { BOW_LENGTH, bowRunsOut, bowUseRate, type BowSpot, BowTracker, colourOfDb, FreeBowLevel, joinOf, MIN_HOLD_S, outBowOf, PASS, passOf, passWindowMs, StrokeReader, strokeDb, turnAudibility, VibFollow, type OutBow, type PassKind } from "../touch/bow.ts";
+import { AUDIBLE_BOW, BOW, BOW_LENGTH, bowRunsOut, bowUseRate, type BowSpot, BowTracker, colourOfDb, FreeBowLevel, joinOf, MIN_HOLD_S, outBowOf, PASS, passOf, passWindowMs, StrokeReader, strokeDb, turnAudibility, VibFollow, type OutBow, type PassKind } from "../touch/bow.ts";
 import type { Sounding } from "../touch/chip.ts";
 import { preset } from "../touch/sound.ts";
 import { MECH } from "./mechanics.ts";
@@ -42,10 +42,13 @@ export class BowHand {
   private usedT: number;
   private spot: BowSpot | undefined;
   private owedTurn = false;
-  constructor(tMs: number, pos: number, barPx: number, out: OutBow | null = null, startDb?: number, side?: "left" | "right") {
+  /** D1526: the bow rung off (THE AUDIBLE BOW): set moving again, a fresh bite. */
+  private rung = false;
+  /** `bass` (D1522): the player's line the lowest voice (a still note thins to AUDIBLE_BOW.floorDb, never dies). */
+  constructor(tMs: number, pos: number, barPx: number, out: OutBow | null = null, startDb?: number, side?: "left" | "right", bass = false) {
     this.tr = new BowTracker(tMs, pos, barPx);
     this.join = null;
-    this.free = startDb !== undefined ? new FreeBowLevel(tMs, startDb) : null;
+    this.free = startDb !== undefined ? new FreeBowLevel(tMs, startDb, bass) : null;
     this.vib = this.free ? new VibFollow() : null;
     this.sentDb = startDb ?? 0;
     this.side = side;
@@ -198,7 +201,10 @@ export class BowHand {
     }
     if (this.free) {
       // D1470: the bow's speed the level and the colour, one curve (bow.ts levelDbOf, colourOfDb).
-      this.free.step(tMs, this.tr.speed(tMs), (tMs - this.tr.t0) / 1000 >= MIN_HOLD_S);
+      const v = this.tr.speed(tMs);
+      if (this.rung && v > BOW.still) (this.rung = false), send({ kind: "bite" }), say?.("⚡ BOW: set moving again, a fresh stroke");
+      this.free.step(tMs, v, (tMs - this.tr.t0) / 1000 >= MIN_HOLD_S);
+      if (AUDIBLE_BOW.on && this.free.db < AUDIBLE_BOW.rungDb) this.rung = true;
       const db = this.levelAt(tMs);
       if (Math.abs(db - this.sentDb) > 0.1) {
         this.sentDb = db;
