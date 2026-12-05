@@ -26,3 +26,4 @@ The owner, going to bed: "coordinate a lot of work nonstop across the night". Ho
 - 22:0x: Telemann page machine-checked (9 clips, loudness matched within ~1 dB, tonal; Detroit brightest; variants differ). Merged claude/techno-sounds to dev 2b43c094 (tsc, full 2335/2335, build OK). Not deployed: awaits owner's ear. Telemann told to stop.
 
 - Merged Spitta's per-piece inner-line redo (D1733) to dev, f8a208f6: tsc clean, full tier 2336/2336, build OK. 10 dances outer-only, 2 partial (808-4, 825-6), 27 every line. Owner flag: French Suite 5 inner lines (Allemande, Sarabande barred as dull; Gavotte, Loure top-line only). SESSIONS rows updated (Telemann, Kirnberger, Walther, Spitta done; Mizler parked).
+- 23:44 UTC: all workers idle. Started two Sonnet builders on approved work: Marpurg (import batch 2, rest of keyboard, MORE only, provisional) and Kittel 2 (fugal preludes as fugues, BWV 889 then the strong signals). No sound changes in either.
