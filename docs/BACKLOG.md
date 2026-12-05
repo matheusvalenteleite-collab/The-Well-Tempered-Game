@@ -45,7 +45,7 @@ The owner again, 4 December: "Board is now a plain information page; questions g
 
 The owner, 4 December: "Board: hire professionals to work on the board (design, build). Parked; start nothing."
 
-## To do (Sounds, high): ornaments across the whole game (owner, 4 December 2026)
+## Low priority: ornaments across the whole game (owner, 4 December 2026; LOWERED 5 Dec: "Put ornaments across whole game as low priority and let's work on something else next")
 
 The owner, 4 December: "Ornaments are TWO jobs: (1) improve ornaments across the whole game, all or most instruments, maybe Bach's table only; (2) harpsichord-specific French practice (Couperin, Rameau) with richer ornament mechanics than other instruments. Board cards c1, c2." His answer (Q3, 4 December): start with the ornaments across the whole game; never call it 'Job 1' or 'Job 2'. His observations: mordents at a note's start are hard or impossible; any player ornament takes time to be recognised, so it cannot be placed at will; the player should be able to ornament, release, and ornament the same note again (impossible now). Related: the trills items below.
 
