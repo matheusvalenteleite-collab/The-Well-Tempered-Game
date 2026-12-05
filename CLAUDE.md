@@ -18,7 +18,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 `npx tsc --noEmit -p .` (no memory flag needed any more) · `npm run test:full` (everyday work: `npm test`, the quick tier, which skips the 14 exhaustive files listed in `test/full-tier.txt`; the Pages build runs the full tier) · `npx vite build` · `node tools/touch/thumb-reach.cjs` (needs `npx vite preview --port 5310` running). · `node tools/touch/selection-overlap.cjs` (D1304: every piece card's right column, no overlap, at both phone sizes; same preview server). End commits with the attribution lines the session gives.
 
 ## The owner's standing rules (never break without asking)
-- Whole works only; **never add notes**. Ornaments come from the print, and written trills are always played. Editors' standard solutions of puzzle canons are allowed.
+- Whole works only; **never add notes**. Ornaments come from the print, and written trills are always played. Editors' standard solutions of puzzle canons are allowed. (Under test, D1493: the PLAYER adding passing notes on the harpsichord, in period style; the game itself still never adds notes.)
 - **Loudness is never tied to the score.** The bass stays audible. **The player's own loudness gestures are FREE (D1383, owner 4 Dec: freedom of expression comes before the old "subtle" limit of D508; the more the better).** What guards the polyphony is the game's automatic balance, not a cap on the player.
 - **No words or tags drawn in play** for morphs, canons or entries. No strobe.
 - Legato = passing a note from thumb to thumb; never teach hold-and-lift. Don't offer dull lines as the player's part.
