@@ -3,6 +3,13 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## To do (Game, high): "Rate your experience" on the score screen (owner, 5 December 2026)
+
+The owner, 5 Dec: "add to the score screen, a 'Rate your experience' bit where any player who finishes a piece up until the end is able to choose between 1 to 5 stars, and that decision is logged in somewhere handled by the feedback people. This will be important in the long run to get more specialised feedback from me."
+- Only after a piece is played to the end; 1 to 5 stars; one tap, optional, never in the way of the next play.
+- Each rating logged with the piece, the voice played, the sound, the tempo, the version and the date, so ratings can be read per piece and per sound.
+- Open before building (Tureck, second account): the game is a static site with no server, so the log needs a home (a small collection service, or a shared artifact database), plus a line on privacy (no names, no tracking). No "feedback" team exists yet: the main coordinator names who owns the log. Filed from the second account; build on the dev branch by the main account.
+
 ## Waiting for the owner's ear (Sounds, high): full tempo control, D1480-D1481 (5 December 2026)
 
 Built on the dev branch, not deployed (version untouched): the TEMPO slider on every piece card (play.html, pick a piece, right column under YOUR VOICE and in the PLAY pop-up). Listening page, today's vs the drummer/texture/effects following the played tempo, at 60% and 150% on three fugues: https://claude.ai/artifact/2hnDsCeZQKTVrZzoHsyotN. The follow-the-tempo change is the only sound change; at the default tempo A and B are identical. Decide: ship the slider with it, or the slider alone (then the drum fills stay planned for the default tempo). Open: LISTEN's slider and the card do not yet share floor and ceiling; a hit-timing sweep of every piece's fastest bar at its ceiling; a deploy (version bump) once heard.
