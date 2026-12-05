@@ -54,9 +54,9 @@ const mk = (id: string, name: string, top: string, in1: string, in2: string, bas
 });
 
 export const DUB_PRESETS: Record<"dub" | "dubArk" | "dubTechno", Preset> = {
-  dub: mk("dub", "DUB · KINGSTON '75", "dkMelodica", "dkOrgan", "dkChop", "dkBass", { top: 3, inn: 7.5, bass: -5 }),
-  dubArk: mk("dubArk", "DUB · BLACK ARK", "baHorns", "baOrgan", "baChop", "baBass", { top: 5.5, inn: 11.5, bass: -5 }),
-  dubTechno: mk("dubTechno", "DUB · DUB TECHNO", "dtStab", "dtPad", "dtStab", "dtSub", { top: 6.5, inn: 3, bass: -5.5 }),
+  dub: mk("dub", "DUB · KINGSTON '75", "dkMelodica", "dkOrgan", "dkChop", "dkBass", { top: 3, inn: 7.5, bass: -4 }),
+  dubArk: mk("dubArk", "DUB · BLACK ARK", "baHorns", "baOrgan", "baChop", "baBass", { top: 5.5, inn: 11.5, bass: -4 }),
+  dubTechno: mk("dubTechno", "DUB · DUB TECHNO", "dtStab", "dtPad", "dtStab", "dtSub", { top: 12.5, inn: 3, bass: -4.5 }),
 };
 
 export type Studio = keyof typeof DUB_PRESETS;
@@ -191,6 +191,18 @@ export class Desk {
     if (studio === "dubTechno") this.drumDry.connect(master); else this.drumDry.connect(ch.bandIn);
   }
 
+  /** the chip may re-route bandIn/mine when it prepares or sets a chain: call again after the game is built */
+  rewire(ch: Chip) {
+    ch.bandIn.disconnect();
+    ch.bandIn.connect(this.hp);
+    ch.bandIn.connect(this.bandEcho);
+    ch.bandIn.connect(this.springSend);
+    ch.mine.disconnect();
+    ch.mine.connect(ch.master);
+    ch.mine.connect(this.throwSend);
+    ch.mine.connect(this.springIn);
+  }
+
   private note(at: number, what: string) { this.log.push({ at, what }); }
 
   /** FLICK: this note thrown into the echo for its length. `s`: the flick's strength 0..1. */
@@ -226,8 +238,8 @@ export class Desk {
       this.dry.gain.linearRampToValueAtTime(0, td + 0.03);
       // the band's lines go on into the echo and the spring (sends held up)
       this.bandEcho.gain.setValueAtTime(STUDIO[this.studio].bandEcho, td);
-      this.bandEcho.gain.linearRampToValueAtTime(0.3, td + 0.1);
-      this.springSend.gain.linearRampToValueAtTime(0.4, td + 0.1);
+      this.bandEcho.gain.linearRampToValueAtTime(0.08 + 0.4 * STUDIO[this.studio].bandEcho, td + 0.1);
+      this.springSend.gain.linearRampToValueAtTime(0.1 + 0.3 * STUDIO[this.studio].bandSpring, td + 0.1);
       this.bassG.gain.setValueAtTime(1, td); this.bassG.gain.linearRampToValueAtTime(1.26, td + 0.05); // +2 dB
       this.note(t, "push: DROP-OUT");
     } else this.note(t, `push ${(v * 100).toFixed(0)}%`);
