@@ -70,3 +70,7 @@ These numbers are the outgoing coordinator's; the main account has its own list.
 - Owner (5 Dec): "Rate your experience" 1-5 stars after a finished piece, high priority: filed at the top of BACKLOG. Needs a log home (static site) and an owner for the feedback; tell the main coordinator.
 - Owner (5 Dec): the primary account now leads the work on the game and is the boss. This account may continue DUB; coordinate with the primary account and defer to it on any conflict. Nothing from here goes into the game except through the primary account.
 - Owner (5 Dec): catalogue stopped; this account does DUB only. Dürr told to stop and leave a WIP note in PLAN.md. Mock-up stays at https://claude.ai/artifact/8KcKbCCqaYDT3YsSiwBAPk for later.
+
+### Owner (5 Dec, late): DUB parked; no more new instruments on this account
+- Ruddock's CATCH page (https://claude.ai/artifact/HyuTAhayNZmGMYyXQU6yfb) rejected: "not musical at all, ruins the whole musical experience". Ruddock stopped.
+- This account stops new-instrument work and will be used for other kinds of work (to be chosen by the owner). Primary account stays the boss.
