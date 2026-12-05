@@ -1,0 +1,77 @@
+{
+ "format": "wtc-reading/2 (whole piece)",
+ "piece": "wtc1p02",
+ "title": "Prelude in C minor (BWV 847/1): thin-texture trial, plucked",
+ "edition": {
+  "id": "trial",
+  "author": "thin-texture trial rules (D1550), applied by Claude"
+ },
+ "tempo": {
+  "text": null,
+  "changes": [],
+  "notes": []
+ },
+ "character": null,
+ "marks": [],
+ "slurs": [],
+ "dyn": [],
+ "hairpins": [],
+ "text": [],
+ "breaths": [
+  {
+   "v": 0,
+   "on": 207360,
+   "kind": "breath",
+   "why": "Presto; Adagio; Allegro; the last bar"
+  },
+  {
+   "v": 1,
+   "on": 207360,
+   "kind": "breath",
+   "why": "Presto; Adagio; Allegro; the last bar"
+  },
+  {
+   "v": 0,
+   "on": 253440,
+   "kind": "breath",
+   "why": "Presto; Adagio; Allegro; the last bar"
+  },
+  {
+   "v": 1,
+   "on": 253440,
+   "kind": "breath",
+   "why": "Presto; Adagio; Allegro; the last bar"
+  },
+  {
+   "v": 0,
+   "on": 261120,
+   "kind": "breath",
+   "why": "Presto; Adagio; Allegro; the last bar"
+  },
+  {
+   "v": 1,
+   "on": 261120,
+   "kind": "breath",
+   "why": "Presto; Adagio; Allegro; the last bar"
+  },
+  {
+   "v": 0,
+   "on": 284160,
+   "kind": "breath",
+   "why": "Presto; Adagio; Allegro; the last bar"
+  },
+  {
+   "v": 1,
+   "on": 284160,
+   "kind": "breath",
+   "why": "Presto; Adagio; Allegro; the last bar"
+  }
+ ],
+ "voicing": [],
+ "rules": [],
+ "sections": [],
+ "ornaments": [],
+ "caveats": [
+  "A trial for the ear; lengths only."
+ ]
+}
