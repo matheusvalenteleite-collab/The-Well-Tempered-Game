@@ -128,11 +128,13 @@ export class BowHand {
       if (turn && (tMs - this.tr.t0) / 1000 >= MIN_HOLD_S) {
         const aud = turnAudibility(turn.stallMs);
         this.used = 0;
-        sounds.forEach((s) => s.bow?.({ kind: "change", aud }));
+        sounds.forEach((s) => s.bow?.({ kind: "change", aud, inNote: true })); /* D1560: a turn within the held note, seamless */
         say?.(`↔ BOW CHANGE on the held note (${dir > 0 ? "down-bow →" : "up-bow ←"})`);
       } else if (!had && dir && (!this.pass || this.pass.done)) {
         // The first stroke: a fresh note's bow; on a carried bow the other way (after its pass), a bow change.
-        if (this.stroke.dir && this.stroke.dir !== dir) (this.used = 0), sounds.forEach((s) => s.bow?.({ kind: "change", aud: 1 }));
+        // D1563: read late (a slow start, the note already sounding), the change belongs to the note's onset: seamless.
+        const late = AUDIBLE_BOW.on && tMs - this.tr.t0 > AUDIBLE_BOW.joinLateMs;
+        if (this.stroke.dir && this.stroke.dir !== dir) (this.used = 0), sounds.forEach((s) => s.bow?.({ kind: "change", aud: 1, ...(late ? { inNote: true } : {}) }));
         if (this.stroke.dir !== dir) this.stroke = { dir, t: this.stroke.dir ? tMs : this.tr.t0 };
       }
     }
@@ -198,7 +200,8 @@ export class BowHand {
       // (a thumb resting before its join, a prepared one: its way from the join on)
       const r = joinOf(j.out, j.away === 0 ? this.tr.away : this.tr.dir, tMs - j.at);
       if (r.kind === "carry") (j.done = true), say?.("⌒ BOW CARRIED ON: the same way along its bar (a slur)");
-      else if (r.kind === "change") (j.done = true), send({ kind: "change", aud: r.aud }), say?.(`⌒ BOW CHANGE at the join: the other way (${r.aud < 0.2 ? "a quick turn, nearly seamless" : r.aud < 1 ? "a short stall" : "a stall: a fresh attack"})`);
+      // D1563: read late (a slow start: the new note already sounding), the change is part of the note's onset, seamless as a turn.
+      else if (r.kind === "change") (j.done = true), send({ kind: "change", aud: r.aud, ...(AUDIBLE_BOW.on && tMs - j.at > AUDIBLE_BOW.joinLateMs ? { inNote: true } : {}) }), say?.(`⌒ BOW CHANGE at the join: the other way (${r.aud < 0.2 ? "a quick turn, nearly seamless" : r.aud < 1 ? "a short stall" : "a stall: a fresh attack"})`);
     }
     for (const e of evs) {
       // D1478 (fix C): under THE FREE BOW the stroke reader's turns are the bow changes (move), not the tracker's.

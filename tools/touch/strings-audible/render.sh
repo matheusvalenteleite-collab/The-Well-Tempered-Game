@@ -21,5 +21,9 @@ for c in ${@:-change violin lifted still bass}; do case $c in
   lifted) for v in O N; do one lifted wtc1f04 4 1 9 0,1,2,3,4 $v div 1 "$([ $v = O ] && echo $OFF)"; done;;
   still) one still wtc1f04 0 14 22 0,1,2,3,4 O "" 0 "$OFF"; one still wtc1f04 0 14 22 0,1,2,3,4 N "" 0 ""; one still wtc1f04 0 14 22 0,1,2,3,4 M "" 1 "";;
   bass) one bass wtc1f04 4 1 9 0,1,2,3,4 O "" 0 "$OFF"; one bass wtc1f04 4 1 9 0,1,2,3,4 N "" 0 ""; one bass wtc1f04 4 1 9 0,1,2,3,4 F "" 0 "AB.floorDb=-AB.ringDb;";;
+  # D1560-D1562 (the owner, 5 Dec): the top line, Fugue I/4 bars 14-22: S = still, ringing off (before); T = still on the floor
+  # (D1562); C = moving, every sway's turn a full change (before); D = moving, seamless turns and the level held through them.
+  smooth) one smooth wtc1f04 0 14 22 0,1,2,3,4 S "" 0 "AB.topFloor=false;"; one smooth wtc1f04 0 14 22 0,1,2,3,4 T "" 0 "";
+    one smooth wtc1f04 0 14 22 0,1,2,3,4 C "" 1 "AB.turnSeamless=false; AB.levelHoldS=0; AB.joinLateMs=1e9;"; one smooth wtc1f04 0 14 22 0,1,2,3,4 D "" 1 "";;
 esac; done
 ls $O/*.f32 | wc -l

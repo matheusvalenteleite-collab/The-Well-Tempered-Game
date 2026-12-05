@@ -10,8 +10,9 @@ import json, sys, numpy as np
 SR = 32000
 d, out = sys.argv[1], sys.argv[2]
 CLIPS = {"change": ("wtc1f04", 4, "ON"), "violin": ("bwv772", 0, "ON"), "lifted": ("wtc1f04", 4, "ON"),
-         "still": ("wtc1f04", 0, "ONM"), "bass": ("wtc1f04", 4, "ONF")}
-only = sys.argv[3:] or list(CLIPS)
+         "still": ("wtc1f04", 0, "ONM"), "bass": ("wtc1f04", 4, "ONF"),
+         "smooth": ("wtc1f04", 0, "STCD")}  # D1560-D1562: S still rings off, T still on the floor, C moving before, D moving smoothed
+only = sys.argv[3:] or [c for c in CLIPS if c != "smooth"]
 def load(clip, k):
     j = json.load(open(f"{d}/{CLIPS[clip][0]}-{clip}-{k}.json")); s = np.fromfile(f"{d}/{CLIPS[clip][0]}-{clip}-{k}.f32", dtype=np.float32).reshape(-1, 2)
     j["x"] = s.mean(axis=1); j["peak"] = float(np.abs(s).max()); return j
@@ -52,7 +53,7 @@ for clip in only:
     for v in VS:
         for j in (V[v], L[v]):
             if j.get("error"): sys.exit(f"{clip} {v}: {j['error']}")
-    f0 = V["O"]["first"]; sc = V["O"]["score"]  # the file starts at the first note: file time = score time = an event's time less `first`
+    B = VS[0]; f0 = V[B]["first"]; sc = V[B]["score"]  # the file starts at the first note: file time = score time = an event's time less `first`
     mine = [n for n in sc[P] if n[1] - n[0] >= 0.3]
     for v in VS:
         x = L[v]["x"]; cl = [clear(x, a + 0.05, b - 0.02, m) for a, b, m in mine]
@@ -63,9 +64,9 @@ for clip in only:
         r[f"1 {v} alone: not silent (rms dBFS)"] = [round(db(tot), 1), tot > 1e-3]
         r[f"1 {v} mix: no clipping (peak)"] = [round(V[v]["peak"], 3), V[v]["peak"] < 1.0]
     band = lambda v: sorted((round(n["midi"], 2), round(n["at"], 2)) for n in V[v]["notes"] if n["gain"] > 1e-4)
-    r["1 all notes identical in every variant (none added)"] = [len(band("O")), all(band(v) == band("O") for v in VS)]
+    r["1 all notes identical in every variant (none added)"] = [len(band(B)), all(band(v) == band(B) for v in VS)]
     st = lambda v: sorted(round(n["at"], 2) for n in L[v]["notes"] if n["gain"] > 1e-4)
-    r["1 player's note starts identical (none re-struck)"] = [len(st("O")), all(st(v) == st("O") for v in VS)]
+    r["1 player's note starts identical (none re-struck)"] = [len(st(B)), all(st(v) == st(B) for v in VS)]
     # 2 the claim
     if clip in ("change", "violin", "lifted"):
         ts = sorted(float(t) - f0 for t, k in (L["N"]["passes"] or {}).items() if k in ("change", "lifted"))
@@ -105,6 +106,34 @@ for clip in only:
                 f = endl if lbl == "alone" else (lambda x, n: pband(x, n[1] - 0.35, n[1] - 0.05, n[2]))
                 e = float(np.median([f(X["F"]["x"], n) - f(X["N"]["x"], n) for n in lng]))
                 r[f"2 {lbl}: the floor holds the bass (F's ends under N's, median dB <= -{bar})"] = [round(e, 1), e <= -bar]
+    if clip == "smooth":  # D1560-D1561: the shake = dips inside a held note; D1562: the still top line's floor
+        held = [n for n in sc[P] if n[1] - n[0] >= 0.6]
+        def shake(x):
+            e = env(x, 0.005, 0.03); ev, jit, at = 0, [], []
+            for a, b, m in held:
+                seg = e[int((a + 0.15) / 0.005):int((b - 0.05) / 0.005)]
+                if len(seg) < 8: continue
+                # against the LOCAL level (median of the 0.3 s around it): a sudden dip counts, the gesture's slow swell does not
+                loc = np.array([np.median(seg[max(0, i - 30):i + 31]) for i in range(len(seg))]); low = seg <= loc - 6; run = 0
+                for i, z in enumerate(low):
+                    run = run + 1 if z else 0
+                    if run == 6: ev += 1; at.append((a + 0.15 + i * 0.005, m))  # >= 30 ms at least 6 dB under the local level
+                l20 = seg[::4]; jit += list(np.abs(np.diff(l20)))
+            return ev, float(np.percentile(jit, 90)) if jit else 0.0, at
+        sv = {v: shake(L[v]["x"]) for v in VS}
+        for v in VS: r[f"2 {v} alone: shake (sudden dips >= 6 dB/30 ms under the local level inside {len(held)} held notes; level step p90 per 20 ms, dB)"] = [{"dips": sv[v][0], "p90": round(sv[v][1], 2), "at": [round(t, 2) for t, _ in sv[v][2]]}, True]
+        r["2 alone: D smoother than C (D's dips <= a third of C's and none at most 1 per 4 notes; p90 lower by >= 1 dB)"] = [
+            {"C": sv["C"][:2], "D": sv["D"][:2]}, sv["D"][0] <= max(len(held) // 4, sv["C"][0] // 3) and sv["C"][1] - sv["D"][1] >= 1]
+        mx = [pband(V["D"]["x"], t - 0.03, t + 0.01, m) - pband(V["C"]["x"], t - 0.03, t + 0.01, m) for t, m in sv["C"][2]]
+        e = float(np.median(mx)) if mx else 0.0
+        r[f"2 mix: its own pitch: C's dips filled in D (median over {len(mx)} dips, dB >= 4)"] = [round(e, 1), e >= 4]
+        lng = [n for n in sc[P] if n[1] - n[0] >= 1.2]; endl = lambda x, n: db(rms(x, n[1] - 0.35, n[1] - 0.05))
+        for lbl, X, bar in (("alone", L, 6), ("mix: its own pitch", V, 4)):
+            f = endl if lbl == "alone" else (lambda x, n: pband(x, n[1] - 0.35, n[1] - 0.05, n[2]))
+            e = float(np.median([f(X["S"]["x"], n) - f(X["T"]["x"], n) for n in lng]))
+            r[f"2 {lbl}: the floor holds a still top line (S's ends under T's, {len(lng)} long notes, median dB <= -{bar})"] = [round(e, 1), e <= -bar]
+            e2 = float(np.median([f(X["T"]["x"], n) - f(X["D"]["x"], n) for n in lng]))
+            r[f"2 {lbl}: (info) still on the floor against moving: T's ends against D's, median dB"] = [round(e2, 1), True]
     # 3 masking
     for v in VS:
         for k, notes in enumerate(sc):
@@ -112,7 +141,7 @@ for clip in only:
             ns = [n for n in notes if n[1] - n[0] >= 0.3]
             if not ns: continue
             sh = float(np.mean([clear(V[v]["x"], a + 0.05, b - 0.02, m) >= 10 for a, b, m in ns]))
-            shO = float(np.mean([clear(V["O"]["x"], a + 0.05, b - 0.02, m) >= 10 for a, b, m in ns]))
+            shO = float(np.mean([clear(V[B]["x"], a + 0.05, b - 0.02, m) >= 10 for a, b, m in ns]))
             r[f"3 {v} mix: line {k} clear share (O's {round(shO, 2)})"] = [round(sh, 3), sh >= 0.5 and sh >= shO - 0.10]
     def bandlvl(v):
         n = min(len(V[v]["x"]), len(L[v]["x"])); return db(np.sqrt(np.mean((V[v]["x"][:n] - L[v]["x"][:n]) ** 2)))
