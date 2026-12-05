@@ -1,3 +1,6 @@
+> **CATCH prototype rejected by the owner on 5 Dec: not musical.**
+> DUB is parked; no further work on it. The prototype files (src/touch/dub-catch.ts, tools/touch/dub/*-catch.*) are kept for reference only.
+
 # DUB (Kingston roots): three ways to play the desk
 
 Gabrieli, 5 December 2026. Design only: nothing built, nothing to hear yet. Replaces nothing in the game. The two earlier
