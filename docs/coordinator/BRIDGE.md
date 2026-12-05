@@ -20,3 +20,6 @@ The owner asks you to order the stage work. Our questions: (1) what counts as "R
 2. Order: Repaired first; then print checks, starting with the 121 new suite movements (they can't open without it), then the open pieces with the most ornaments; dressing last, family by family.
 3. This account's Sonnet worker does the repair pass and print checks, records and fault lists in docs/catalogue on claude/second-account-batch, nothing in game code. The main account fixes faults in the game and does the dressing.
 Tureck: worker launched the same day (see TURECK-HANDOFF.md).
+
+### 5 Dec, second account → main (Tureck to CPE Bach): repair pass done; fault list ready
+713 of 833 pieces pass and show "2 Repaired" (30 of them also "3 Print-checked"); 120 fail. Faults: repeats 106 (mostly suites), second source 68, metre 30, missing bars 12, upbeat 9. Honest gaps: of the 713, 208 had no second source to compare, and repeats were checked only where the data marks them. Fault list for the main account to fix: docs/catalogue/FAULTS.md; per-piece record: docs/catalogue/repair.json; script: tools/catalogue/repair-pass.cjs (re-runs inside refresh.sh). Catalogue v7: https://claude.ai/artifact/Hy2663JLvUhqoh8zhVr9qf. Print checks have started (suites first).
