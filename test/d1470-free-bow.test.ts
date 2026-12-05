@@ -10,6 +10,7 @@ import { BowHand, freeBowNow } from "../src/bench/bowing.ts";
 import { MECH } from "../src/bench/mechanics.ts";
 import { setPreset } from "../src/touch/sound.ts";
 import type { BowCmd } from "../src/touch/chip/damping.ts";
+import { gameSource } from "./game-src.ts";
 
 test("D1470: one rising curve: faster is louder, from a still bow's floor to the top's ceiling (about 18 dB)", () => {
   let last = -Infinity;
@@ -49,6 +50,21 @@ test("D1470: a still thumb holds its level REST_AFTER_S, then settles softer; a 
   const h = new FreeBowLevel(0, 3);
   h.step(50, BOW.full, false);
   assert.equal(h.db, 3, "nothing before MIN_HOLD_S");
+});
+
+test("D1527, D1529: a ringing note darkens (ringK 0 to 1, upper lines only); a moving bow clears it; a rested bow is marked", () => {
+  const f = new FreeBowLevel(0, 0);
+  for (let t = 0; t <= 400; t += 16) f.step(t, 0, true);
+  assert.equal(f.ringK, 0, "no darkening while the stroke holds");
+  for (let t = 416; t <= 3000; t += 16) f.step(t, 0, true);
+  assert.ok(f.ringK > 0.95, `rung off fully dark: ${f.ringK}`);
+  assert.equal(f.resting, true, "the bow is resting");
+  f.step(3016, BOW.full, true);
+  assert.equal(f.ringK, 0, "a moving bow clears the darkening");
+  assert.equal(f.resting, false, "and is no longer resting");
+  const b = new FreeBowLevel(0, 0, true);
+  for (let t = 0; t <= 6000; t += 16) b.step(t, 0, true);
+  assert.equal(b.ringK, 0, "the bass's floor is bowed, never darkened");
 });
 
 test("D1471: the vibrato follows the thumb's rock, within ±vibMax; a slow drift and a jitter give none", () => {
@@ -209,4 +225,8 @@ test("D1478: a thumb landing still: the pass a slur (the quick taps slurred); th
   const st2: (string | undefined)[] = [];
   c.joined(b.out(600)!, 600, [{ stop: (_: unknown, h?: string) => st2.push(h) }] as never[]);
   assert.deepEqual(st2, ["slur"]);
+});
+
+test("D1529: a note given way from a rung-off bow starts afresh (0 dB), not at the dying level; only with AUDIBLE_BOW on", () => {
+  assert.match(gameSource(), /lb\?\.rested && AUDIBLE_BOW\.on \? 0 : relaxDb\(/);
 });
