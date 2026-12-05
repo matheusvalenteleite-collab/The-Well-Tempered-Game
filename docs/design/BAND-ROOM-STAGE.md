@@ -41,3 +41,10 @@ The imp stands with the band in the wing (height about 10% of the frame), never 
 ## Default scenes per sound (owner, 5 Dec night)
 ### Rooftop: BEATLES and ABBEY ROAD (D1796)
 Grey winter sky, terraced London roofs and chimney pots in the distance, two brick stacks flanking the wings, a parapet, combo amps with cloth grilles, cables across the leads, the drummer on a small plywood riser. Wing layout of variant A; the middle stays still and dark (veil .95 in the box area), the clouds drift very slowly. Invented pixel players only: no likenesses, logos or band names. Shots: `docs/design/shots/scene-rooftop-{932,667}.png`. Orange note vs brightest 1% of the background: 6.3:1 (932) and 6.1:1 (667); worst pixel 4.5/4.3 (the chimney-top edge by the box).
+
+### Clubs: BERLIN SCHOOL and the other synths (D1797-D1799)
+Two looks, both in the wing layout with the box area dark under the veil (about .93). Shots: `docs/design/shots/scene-berlin-{932,667}.png`, `scene-detroit-{932,667}.png`.
+- **Berlin minimal:** bare concrete panels, polished floor, two long cool strip lights, a pale beam in each wing, a modular case on a table. Sparse and cold. Contrast 7.7:1 (both sizes), worst pixel 4.0-4.1.
+- **Detroit:** brick warehouse, steel beams, bare warm bulbs on cords, concrete floor, trestle tables with drum machines and sequencers, hanging cables. Warmer and busier, all of it in the wings. Contrast 7.6:1, worst pixel 4.1-4.3.
+- **Lights are slow:** the strip lights and bulbs breathe at about 0.12 Hz (one swell every eight seconds), never a flash; no strobe, no light synchronised to the beat faster than the player's own note glow. The Detroit machines' LEDs are static.
+- The names of the "other synth" sounds will come from the sound session; until then the five club figures are the BERLIN SCHOOL roster.
