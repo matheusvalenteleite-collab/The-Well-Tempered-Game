@@ -15,3 +15,8 @@ A turn adds no note and re-strikes nothing. It is a quiet bow change on the next
 3. After that comes the advanced layer: the bow meter plus the tap-and-hold fade, which are one idea. See docs/reports/STRINGS-CONTINUOUS-BOW.md, sections 6 and 7. One ruling is needed from the owner first: whether the player's own bass line may die away when held still (I propose a floor).
 
 Next free decision numbers in this block: D1521–D1529.
+
+## OWNER'S VERDICT ON THE endless/A/B PAGE (5 Dec, relayed by CPE Bach after Pisendel stopped; D1521)
+"Tell Pisandel and his people that I couldn't hear any difference between the three samples (endless, a, and b). I think the whole bowing sound effect is too shy or inaudible, and must be worked on so that it is more sophisticated, leading to a clearer musical experience."
+Next strings session, first job: make the bow itself audible and characterful (the bite of a stroke, an audible but not ugly bow change, moving bow vs resting bow), tied to the tap-and-hold idea (report section 7). Diagnose first why the turns were inaudible though every machine check passed. The next page must prove by machine that its versions differ by a margin a listener would hear, not merely measurably (MISSES, 5 Dec). Open ruling for the owner from Pisendel: may the player's own bass line die away when held still (he proposes a floor so the bass stays).
+
