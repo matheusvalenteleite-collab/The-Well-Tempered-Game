@@ -478,7 +478,8 @@ export const PASS = {
   /** A stroke's own character: down-bow heavier at its start and easing at an even speed, up-bow lighter and growing (dB, s). */
   startDb: 1.5,
   startTau: 0.2,
-  driftDbPerS: 0.8,
+  /** D1495: the easing (down-bow) or growing (up-bow) peaks driftMaxDb at driftPeakS and then settles back, so a long seamless bow (Both> or Both<) does not drift ever further: the two directions stay level with each other. */
+  driftPeakS: 1.2,
   driftMaxDb: 1.5,
 } as const;
 
@@ -500,11 +501,11 @@ export function passOf(path: 1 | -1, out: -1 | 0 | 1, inn: -1 | 0 | 1): PassKind
 /** D1478: the pass's decision window (ms) for a note of `noteS` s (unknown: the most). */
 export const passWindowMs = (noteS?: number): number => 1000 * Math.min(PASS.maxS, noteS !== undefined && noteS > 0 ? noteS * PASS.share : PASS.maxS);
 
-/** D1478: a stroke's character (dB added to the free bow's level) `e` s after it began, by its direction (screen: +1 down-bow, -1 up-bow). */
+/** D1478, D1495: a stroke's character (dB added to the free bow's level) `e` s after it began, by its direction (screen: +1 down-bow, -1 up-bow). */
 export function strokeDb(dir: -1 | 0 | 1, e: number): number {
   if (!dir || !(e >= 0)) return 0;
-  const P = PASS;
-  return dir * (P.startDb * Math.exp(-e / P.startTau) - Math.min(P.driftMaxDb, P.driftDbPerS * e));
+  const P = PASS, u = e / P.driftPeakS;
+  return dir * (P.startDb * Math.exp(-e / P.startTau) - P.driftMaxDb * u * Math.exp(1 - u));
 }
 
 /**

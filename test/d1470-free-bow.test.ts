@@ -130,6 +130,8 @@ test("D1478: a stroke's character: down-bow heavier at the start and easing, up-
   assert.ok(strokeDb(1, 3) < 0 && strokeDb(-1, 3) > 0);
   for (const e of [0, 0.1, 0.5, 1, 3, 10]) assert.ok(Math.abs(strokeDb(1, e)) <= 2 && Math.abs(strokeDb(-1, e)) <= 2);
   assert.equal(strokeDb(0, 1), 0);
+  // D1495: a long seamless bow settles back: the two directions level with each other
+  assert.ok(Math.abs(strokeDb(1, 10)) < 0.2 && Math.abs(strokeDb(-1, 10)) < 0.2);
 });
 
 test("D1478 (fix B): the vibrato only near the resting height: a slide's note keeps its pitch", () => {
