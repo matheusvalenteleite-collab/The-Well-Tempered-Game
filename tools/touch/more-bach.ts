@@ -2762,7 +2762,176 @@ const CU3_CANTUS: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+/**
+ * D1700: the ORGAN TRIO SONATAS, BWV 525-530 (batch 3 of the all-Bach plan; developer MORE tab only; the "TRIO SONATAS" shelf), every movement, each sonata one work
+ * (a folder of its movements, `suite<bwv>` sections in lite.ts). BWV 528 and 529 from the Mutopia Project's public-domain LilyPond (data/sources/bach-528, bach-529);
+ * the rest from the sources named in docs/reports/BWV-IMPORT-BATCH3.md. Three staves, three lines (right hand, left hand, pedal): no divisi. The pieces take the
+ * organ's own sound (chamberOrgan, the existing default: nothing for the owner to hear first). PROVISIONAL UNTIL THE ORNAMENT CHECK: the credit says so.
+ */
+const ORGAN_THREE = ["Right hand", "Left hand", "Pedal"];
+const TRIO_SONATAS_MUTOPIA: Spec[] = [
+  ...(
+    [
+      ["I. Adagio – Vivace", "4/4", "SonataIV.mid", 0],
+      ["II. Andante", "4/4", "SonataIV-1.mid", 1],
+      ["III. [Un poco] Allegro", "3/8", "SonataIV-2.mid", 2],
+    ] as [string, string, string, number][]
+  ).map(([name, , mid, score], i): Spec => ({
+    id: `bwv528-${i + 1}`,
+    collection: "keyboard",
+    number: 300 + i,
+    title: `Trio Sonata No. 4 in E minor, BWV 528: ${name}`,
+    short: `TRIO SONATA 4 ${["I", "II", "III"][i]}`,
+    bwv: `528/${i + 1}`,
+    key: "e",
+    dir: "bach-528",
+    mutopia: 780,
+    lyDir: "mutopia/780",
+    ly: "SonataIV-lys/SonataIV.ly",
+    score,
+    mid,
+    lyVoices: ["right", "left", "feet"],
+    // The Adagio is four bars of 4/4, the Vivace 3/4 from bar 5 (the print's own change: \\time 3/4).
+    ...(i === 0 ? { meters: [{ bar: 1, meter: "4/4" }, { bar: 5, meter: "3/4" }] } : {}),
+    voiceNames: ORGAN_THREE,
+    entries: false,
+    keepOrnaments: true,
+    credit: "MUTOPIA PROJECT · TYPESET FROM THE NEUE BACH-AUSGABE (BA 5057) · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  })),
+  ...(
+    [
+      ["I. Allegro", "bwv529.mid", 0, "rightOne", "leftOne", "pedalOne"],
+      ["II. Largo", "bwv529-a4-1.mid", 2, "rightTwo", "leftTwo", "pedalTwo"],
+      ["III. Allegro", "bwv529-a4-2.mid", 4, "rightThree", "leftThree", "pedalThree"],
+    ] as [string, string, number, string, string, string][]
+  ).map(([name, mid, score, r, l, p], i): Spec => ({
+    id: `bwv529-${i + 1}`,
+    collection: "keyboard",
+    number: 310 + i,
+    title: `Trio Sonata No. 5 in C major, BWV 529: ${name}`,
+    short: `TRIO SONATA 5 ${["I", "II", "III"][i]}`,
+    bwv: `529/${i + 1}`,
+    key: "C",
+    dir: "bach-529",
+    mutopia: 703,
+    lyDir: "mutopia/703",
+    ly: "bwv529.ly",
+    score,
+    mid,
+    lyVoices: [r, l, p],
+    voiceNames: ORGAN_THREE,
+    entries: false,
+    keepOrnaments: true,
+    credit: "MUTOPIA PROJECT · TYPESET FROM THE EDITION PETERS 8656 · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  })),
+];
+const TRIO_SONATAS_PDMX: Spec[] = [
+  // D1701: BWV 525 from PDMX (MuseScore scores 115160, 115448, 115603 by one uploader, each marked Public Domain); one organ part, the layers 1:1 (right hand), 2:5 (left), 3:9 (pedal).
+  ...(
+    [
+      ["I. [Allegro]", "115160.mxl", "https://musescore.com/score/115160"],
+      ["II. Adagio", "115448.mxl", "https://musescore.com/score/115448"],
+      ["III. Allegro", "115603.mxl", "https://musescore.com/score/115603"],
+    ] as [string, string, string][]
+  ).map(([name, xml, page], i): Spec => ({
+    id: `bwv525-${i + 1}`,
+    collection: "keyboard",
+    number: 320 + i,
+    title: `Trio Sonata No. 1 in E-flat major, BWV 525: ${name}`,
+    short: `TRIO SONATA 1 ${["I", "II", "III"][i]}`,
+    bwv: `525/${i + 1}`,
+    key: "Eb",
+    dir: "bach-525",
+    mutopia: 0,
+    xml,
+    xmlDir: "pdmx",
+    page,
+    xmlVoices: ["1:1", "2:5", "3:9"],
+    // The file's own repeat signs: II bars 1-13 and 14-30 (bar 14 is a two-eighth upbeat bar of the file), III bars 1-32 and 33-64; I has none.
+    ...(i === 1 ? { repeats: [{ fromBar: 1, toBar: 13 }, { fromBar: 14, toBar: 30 }] } : i === 2 ? { repeats: [{ fromBar: 1, toBar: 32 }, { fromBar: 33, toBar: 64 }] } : {}),
+    voiceNames: ORGAN_THREE,
+    entries: false,
+    keepOrnaments: true,
+    credit: "PDMX · MUSESCORE USER (SCORES 115160, 115448, 115603) · PUBLIC DOMAIN · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+  })),
+];
+const TRIO_SONATAS_1039: Spec[] = [
+  // D1702: BWV 1039 (two flutes and continuo) from PDMX: MuseScore score 1666461, "Flute sound" (CC0), all four movements in one file, the rest bars between them (29, 143) left out.
+  ...(
+    [
+      ["I. Adagio", "G", [[1, 28]], "12/8"],
+      ["II. Allegro ma non presto", "G", [[30, 142]], "3/4"],
+      ["III. Adagio e piano", "e", [[144, 161]], "4/4"],
+      ["IV. Presto", "G", [[162, 304]], "2/2"],
+    ] as [string, string, [number, number][], string][]
+  ).map(([name, key, xmlRanges], i): Spec => ({
+    id: `bwv1039-${i + 1}`,
+    collection: "keyboard",
+    number: 330 + i,
+    title: `Trio Sonata in G major, BWV 1039: ${name}`,
+    short: `TRIO SONATA 1039 ${["I", "II", "III", "IV"][i]}`,
+    bwv: `1039/${i + 1}`,
+    key,
+    dir: "bach-1039",
+    mutopia: 0,
+    xml: "1666461.mxl",
+    xmlDir: "pdmx",
+    page: "https://musescore.com/score/1666461",
+    xmlParts: [0, 1, 2],
+    xmlRanges,
+    xmlVoices: ["0:1:1", "1:1:1", "2:1:1"],
+    voiceNames: ["Flute I", "Flute II", "Continuo"],
+    entries: false,
+    keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 1666461 · CC0 · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+  })),
+];
+// File bars of each Tobis movement (measure counts), and the first endings the game leaves out (527/II bar 8; 530/II bars 16 and 41, the pickup bar being 0).
+const TOBIS_SHAPE: Record<string, Partial<Spec>> = {
+  "526/1": { xmlRanges: [[1, 78]] },
+  "526/2": { xmlRanges: [[1, 48]] },
+  "526/3": { xmlRanges: [[1, 172]] },
+  "527/1": { xmlRanges: [[1, 160]] },
+  "527/2": { xmlByIndex: true, xmlRanges: [[1, 7], [9, 34]], repeats: [{ fromBar: 1, toBar: 7 }, { fromBar: 10, toBar: 33 }] },
+  "527/3": { xmlRanges: [[1, 180]] },
+  "530/1": { xmlRanges: [[1, 180]] },
+  "530/2": { xmlByIndex: true, xmlPrint: true, xmlPickup: true, xmlRanges: [[1, 16], [18, 41], [43, 43]], repeats: [{ fromBar: 0, toBar: 15 }, { fromBar: 17, toBar: 39 }] },
+  "530/3": { xmlRanges: [[1, 77]] },
+};
+const TRIO_SONATAS_TOBIS: Spec[] = [
+  // D1703: BWV 526, 527, 530 from the Tobis Notenarchiv MusicXML (CC BY-NC 4.0); two parts (manuals 0:1, 0:2; pedal 1:1). No second witness: provisional.
+  ...(
+    [
+      [526, 2, "c", "Trio Sonata No. 2 in C minor", [["I. Vivace", "c"], ["II. Largo", "Eb"], ["III. Allegro", "c"]]],
+      [527, 3, "d", "Trio Sonata No. 3 in D minor", [["I. Andante", "d"], ["II. Adagio e dolce", "F"], ["III. Vivace", "d"]]],
+      [530, 6, "G", "Trio Sonata No. 6 in G major", [["I. Vivace", "G"], ["II. Lento", "e"], ["III. Allegro", "G"]]],
+    ] as [number, number, string, string, [string, string][]][]
+  ).flatMap(([bwv, n, , title, movs], w) =>
+    movs.map(([name, key], i): Spec => ({
+      id: `bwv${bwv}-${i + 1}`,
+      collection: "keyboard",
+      number: 340 + w * 3 + i,
+      title: `${title}, BWV ${bwv}: ${name}`,
+      short: `TRIO SONATA ${n} ${["I", "II", "III"][i]}`,
+      bwv: `${bwv}/${i + 1}`,
+      key,
+      dir: `bach-${bwv}`,
+      mutopia: 0,
+      xml: `BWV_0${bwv}_${i + 1}.xml`,
+      xmlDir: "tobis",
+      xmlParts: [0, 1],
+      xmlVoices: ["0:1:1", "0:2:2", "1:1:1"],
+      ...TOBIS_SHAPE[`${bwv}/${i + 1}`],
+      voiceNames: ORGAN_THREE,
+      entries: false,
+      keepOrnaments: true,
+      credit: "TOBIS NOTENARCHIV · CC BY-NC 4.0 · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+    })),
+  ),
+];
+const TRIO_SONATAS: Spec[] = [...TRIO_SONATAS_MUTOPIA, ...TRIO_SONATAS_PDMX, ...TRIO_SONATAS_1039, ...TRIO_SONATAS_TOBIS];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its

@@ -81,7 +81,7 @@ const PLACE: Record<string, (work: string) => readonly [string, string]> = {
   cantata: () => ["vocal", "CANTATAS"],
   mo: () => ["learned", "MUSICAL OFFERING"],
 };
-const placeOf = (section: string, work: string): readonly [string, string] => (section.startsWith("suite") ? PLACE.suite(work) : (PLACE[section] ?? (() => [OTHER.id, "NEW PIECES"] as const))(work));
+const placeOf = (section: string, work: string): readonly [string, string] => (/^suite(52[5-9]|530|1039)$/.test(section) ? ["trio", "TRIO SONATAS"] : section.startsWith("suite") ? PLACE.suite(work) : (PLACE[section] ?? (() => [OTHER.id, "NEW PIECES"] as const))(work));
 
 /** The shelves in the order the player meets them, per family (a shelf not listed follows, in the order it arrives). */
 const SHELF_ORDER: Record<string, readonly string[]> = {
