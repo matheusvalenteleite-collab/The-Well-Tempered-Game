@@ -22,11 +22,11 @@ id wtc2p12 · 2/4 · 2 voices plus dyads · 70 bars · eighth upbeat · a binary
   "rules": [
     { "voice": "all", "bars": null, "find": "downbeat 8th (or third) moving a step to the next 8th, either direction", "do": "slur2", "why": "Bach slurs the downbeat pair in bars 11 (rising) and 57f (falling), and bar 60", "basis": "source", "touches": 44 },
     { "voice": "all", "bars": null, "find": "32nd/turn group into a longer note", "do": "slurGroup", "why": "ornament", "basis": "treatise", "touches": 45 },
-    { "voice": "all", "bars": null, "find": "stepwise 16th pair", "do": "slur2", "why": "", "basis": "treatise", "touches": 98 },
-    { "voice": "all", "bars": null, "find": "8th then 8th, leap", "do": "half", "why": "", "basis": "treatise", "touches": 63 }
+    { "voice": "all", "bars": null, "find": "stepwise 16th pair", "do": "slur2", "why": "quick stepwise pairs slurred from the beat, the second short (C.P.E. Bach, Türk); keeps the sixteenths from sounding like a run of equal taps", "basis": "treatise", "touches": 98 },
+    { "voice": "all", "bars": null, "find": "8th then 8th, leap", "do": "half", "why": "quick leaps detached, so the left hand's octave figures speak against the slurred right hand", "basis": "treatise", "touches": 63 }
   ],
   "subject": null,
-  "breaths": [ { "bar": 28, "reason": "double bar region (check in data)" } ],
+  "breaths": [ { "bar": 28, "reason": "the double bar: the first half closes in A♭ major (checked in the data's sections)" }, { "bar": 35, "reason": "cadence in E♭ minor" }, { "bar": 55, "reason": "cadence in F minor before the return" } ],
   "notes": ["The sigh's second note is played short (lastShort)."] }
 ```
 
