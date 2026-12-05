@@ -37,7 +37,7 @@ const INJECT = process.env.READING ? (() => {
       marks: (B.marks ?? []).map((m) => pick(m, ['v', 'on', 'art'])), slurs: (B.slurs ?? []).map((x) => pick(x, ['v', 'from', 'to', 'kind', 'lastShort'])),
       dyn: (B.dyn ?? []).map((x) => pick(x, ['on', 'voices', 'mark'])), hairpins: (B.hairpins ?? []).map((x) => pick(x, ['voices', 'from', 'to', 'dir'])),
       text: (B.text ?? []).map((x) => pick(x, ['on', 'voices', 'text', 'span'])), breaths: (B.breaths ?? []).map((x) => pick(x, ['v', 'on', 'kind'])),
-      rules: (B.rules ?? []).map((x) => pick(x, ['scope', 'art'])), sections: [], ornaments: (B.ornaments ?? []).map((x) => pick(x, ['v', 'on', 'sign', 'optional', 'realisation'])) } };
+      rules: (B.rules ?? []).map((x) => pick(x, ['scope', 'art'])), sections: [], ornaments: (B.ornaments ?? []).map((x) => pick(x, ['v', 'on', 'sign', 'optional', 'realisation'])), ...(B.lengthsOnly ? { lengthsOnly: true } : {}) } }; // D1587: as the game (no lean, no overhold)
 })() : null;
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });

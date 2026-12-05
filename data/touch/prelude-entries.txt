@@ -1,0 +1,40 @@
+# THE FUGAL PRELUDES' ENTRIES (D1630): a prelude that is a fugue in part gets a table like the fugues' (grammar as
+# data/wtc/expert-entries.txt; placed in the notes by tools/touch/expert.ts placeExpert, built in tools/touch/extract.ts).
+# Sources: P Prout, I Iliffe 1897, B Busoni 1893, L Ledbetter 2002 (docs/wtc/ledbetter-claims.txt), G the game's
+# own entry, read from the notes (tools/touch/prelude-entries scans; docs/reports/FUGAL-PRELUDES.md), which no source
+# names and none denies. The prelude voices are strands inferred from the corpus's staves, so a figure may be split
+# over two strands: "at" with n= marks the part of it that one strand holds.
+#
+# BWV 852 (E-flat), the owner's two "initial sections": b.1-9 presents the head of the semiquaver subject (theme 1)
+# in imitation, b.10-24 (stile antico) the head of the slow subject (theme 2); the double fugue is b.25-70 (Ledbetter:
+# both subjects together at b.25; the slow subject back in the bass at b.61:3 at the b.25 pitches). The first lines of
+# the file are the b.25 statements, which give each subject its shape (len=); the sections follow in order.
+# Theme 1, the semiquaver subject, 22 notes (7.75 quarters, 25:1.25 to 27:1): B-flat C D C B-flat A G F | G A B-flat
+# A G F | E-flat D C B-flat | E-flat E-flat E-flat D. Theme 2, the slow subject: B-flat E-flat D (the head, 4 quarters;
+# its continuation in the next strand is not marked).
+# In the minor (b.36-70) only the head of theme 1 recurs, B-flat C D-flat C B-flat A-flat G: "mod".
+
+== wtc1p07 | L G multi
+25 B t2 len=4 ; L G   # the slow subject, b.25 beat 1, bass (Ledbetter)
+25+0.25 A len=7.75 ; L G   # the semiquaver subject, b.25 beat 1.25 (Ledbetter, b.25-27)
+# section 1 (b.1-9): the head of theme 1 in imitation, four times
+1+0.25 A part ; G
+1+2.25 T part ; G
+2+0.25 S part at n=3 ; G   # the figure C D-flat E-flat F ... is split over the soprano and alto strands: the soprano's three notes
+2+2.25 T part ; G
+# section 2 (b.10-24): the head of theme 2
+10 T part t2 ; G
+# section 3 (b.25-70)
+27 T t2 ; G
+27+0.25 S ; G
+36+0.25 T mod n=7 ; G
+37+0.25 S mod n=7 ; G
+38+0.25 A mod n=7 ; G
+42 T t2 ; G
+42+0.25 S mod n=7 ; G
+47 T t2 ; G
+47+0.25 A mod n=7 ; G
+58+2.25 T mod n=7 ; G
+61+2 B t2 ; L G   # the bass, at the b.25 pitches (Ledbetter b.61:3)
+68 T t2 ; G
+68+0.25 A mod n=7 ; G
