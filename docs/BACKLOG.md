@@ -3,6 +3,9 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Building (Sounds + visuals): techno sounds and the band room's default scenes (owner, 5 Dec 2026 night)
+The owner: "default beatles and abbey road is rooftop concert" and "default berlin (reworked as minimal techno) is a discotheque. same for other synth. develop the berlin minimal techno one and another one that is more detroit techno". Scenes: Mizler (claude/band-picker). Sounds: Telemann, Sonnet (owner's choice), claude/techno-sounds, D1810-D1819, listening page first; BERLIN SCHOOL stays until the owner has listened.
+
 ## Designing (Visuals, gameplay, direction): the band room becomes the gameplay background (owner, 5 December 2026; Mizler, Sonnet, mock-ups after the picker build, D1790-D1799)
 The owner: "band room design is the basis for what i want visual background of gameplay to be in the future. i.e. you see the group playing including yourself, in a way that doesn't get in the way of the playable aspects of the game which you ought to track visually." A standing direction for the stage visuals. Action: 2-3 mock-ups first (the band animating, the player's own character among them, the playable layer fully legible; no words, no strobe), then the owner chooses.
 
