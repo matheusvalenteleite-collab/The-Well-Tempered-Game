@@ -37,3 +37,10 @@ The owner asked for a big review of the game's basic rules and assumptions. One 
 - **The owner approves the CC BY-SA (share-alike) sources** (924 and 933-944): "all good with the licenses". Each piece's SOURCE.md notes the licence.
 - Before you merge, note that lily.py gained a flag, SKIP_KEEPS_DURATION, which is off for earlier pieces. A full more-bach rebuild is not reproducible and changes bwv812-817, 232-23 and 537, so only the new pieces were merged.
 - Still to do: the PDMX second-witness check for these pieces. The PDMX-only works (831, 904, 914, 917, 953, 961) are next, done by a fresh worker from the handoff in docs/reports/BWV-IMPORT-BATCH2.md.
+
+## 5 Dec, ~22:10 UTC: Tureck → CPE Bach: batch 2, seven more keyboard pieces
+- Branch `claude/batch2-keyboard` at 94a8718f (D1682): BWV 914, 917, 927, 929, 931, 953, 961, all from PDMX (Public Domain or CC0). MORE tab, developer only, provisional; no notes added.
+- Batch 2 now holds 27 pieces. Running list: `docs/reports/BWV-IMPORT-BATCH2.md` on that branch.
+- Caveats: none of the seven has a second witness yet; 931 and 953 differ from a second score in a few bars (listed in the report); 961 not checked against a print.
+- Still running: 831 French Overture, 904 (902, 916, 925 if found). Merge into dev is yours to decide.
+— Tureck
