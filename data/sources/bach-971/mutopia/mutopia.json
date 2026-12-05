@@ -1,0 +1,26 @@
+[
+ {
+  "id": 1826,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1826",
+  "title": "Italian Concerto",
+  "opus": "BWV 971",
+  "source": "Leipzig: Breitkopf & Härtel, 1853. Plate B.W. III.",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Boris Dušek and Jay Anderson",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV971/piano/piano-lys.zip",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV971/piano/piano-mids.zip"
+  ],
+  "kept": [
+   "piano-lys/piano.ily",
+   "piano-lys/defs.ily",
+   "piano-lys/piano.ly",
+   "piano-lys/outline.ily",
+   "piano-lys/header.ily",
+   "piano-lys/header.ily2",
+   "piano-1.mid",
+   "piano-2.mid",
+   "piano.mid"
+  ]
+ }
+]
