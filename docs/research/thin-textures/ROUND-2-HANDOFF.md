@@ -11,5 +11,5 @@ Plan: ROUND-2-PLAN.md (D1580). Decisions D1580-D1589 in docs/decisions/D1500-D15
 ## Open
 1. **Density flags (12)**: a voice left with one touch for more than four bars, mostly walking eighths under modern values: wtc2p07, wtc2p09, wtc2p10, wtc2p18, bwv774, bwv775, bwv777, bwv781, bwv794, bwv802, bwv805 (modern) and bwv774 (period). Details at the end of each line in engine-report.md. Fix: vary the walking touch by the figure's turn points (round 3), not by alternation for its own sake.
 2. **Round 3** (need a new field): hold-over, lean, cadential slowing, over-dotting.
-3. **The owner's verdict** on the page decides whether FIGURE RULES replaces THE GAME'S on these pieces for players; until then the chip is developer view only.
+3. **Done (D1650-D1651, WTC 3.86):** the owner approved (D1642); FIGURE RULES is the players' default on the served pieces, and the READING chip in the piece's card lets any player choose THE GAME'S.
 4. The 34 WTC preludes not served (they need round 3's fields or are not thin).

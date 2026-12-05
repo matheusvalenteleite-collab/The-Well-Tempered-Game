@@ -36,19 +36,16 @@ test("D1584: the pieces, the three values, lengths only, every mark on a written
   }
 });
 
-test("D1584: offered in the developer view only, stored per device, each family its values", async () => {
+test("D1584: the players' default (D1650), stored per device, each family its values", async () => {
   const { figuresChosen, chooseFigures, loadFigureReadings, figuresFor } = await import("../src/touch/figure-readings.ts");
   const { wholeReadingOf, periodSound } = await import("../src/touch/readings.ts");
-  const { setUnlocked } = await import("../src/bench/unlock.ts");
   await loadFigureReadings();
   store.clear();
   const before = (s: string) => wholeReadingOf("bwv772", s)?.id ?? null;
+  chooseFigures(false);
   const plain = { h: before("harpsichordSampled"), p: before("pianoSampled") };
+  assert.equal(figuresChosen(), false);
   chooseFigures(true);
-  assert.equal(figuresChosen(), false, "a player's device: never");
-  assert.equal(before("harpsichordSampled"), plain.h);
-  setUnlocked(true);
-  assert.equal(figuresChosen(), true);
   assert.equal(wholeReadingOf("bwv772", "harpsichordSampled")?.whole?.lengthsOnly, true);
   assert.equal(figuresFor("pianoSampled", (s) => !periodSound(s)), "figuresModern", "D1188");
   assert.equal(figuresFor("stringConsort", (s) => !periodSound(s)), "figuresModern", "D1188");
@@ -59,7 +56,6 @@ test("D1584: offered in the developer view only, stored per device, each family 
   chooseFigures(false);
   assert.equal(before("harpsichordSampled"), plain.h);
   assert.equal(before("pianoSampled"), plain.p);
-  setUnlocked(false);
 });
 
 test("D1584: a lengths-only plan adds no mark or slur loudness (bandDb), and the chip sits in the piece's card", async () => {
@@ -69,6 +65,6 @@ test("D1584: a lengths-only plan adds no mark or slur loudness (bandDb), and the
   assert.match(wr, /g\?\.slur && !lengths/);
   const pop = src("src/bench/PlayPop.tsx");
   assert.match(pop, /id="pop-figures"/);
-  assert.match(pop, /unlocked\(\) && hasFigures\(id\)/);
+  assert.match(pop, /!plain && hasFigures\(id\)/);
   assert.doesNotMatch(src("src/bench/settings-logic.ts"), /figures/i, "never behind a settings switch");
 });

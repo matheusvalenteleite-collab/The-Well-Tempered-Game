@@ -40,4 +40,14 @@ Take the next number from the end of the newest range file (it was D1210 when th
 
 **5 Dec (Böhm, the E-flat prelude I/7 BWV 852 as a fugue: score check, subjects and entries; owner: high priority; Sonnet):** D1630-D1639.
 
-**5 Dec (CPE Bach, coordinator: thumb's keys off, WTC 3.85):** D1640-D1649. Next free: D1650.
+**5 Dec (CPE Bach, coordinator: thumb's keys off, WTC 3.85):** D1640-D1649.
+
+**5 Dec (Agricola 2, Sonnet: FIGURE RULES as players' default, release 3.86):** D1650-D1659.
+
+**5 Dec (Hasse 2, Sonnet: easy fixes, D1641 repeats):** D1660-D1669.
+**5 Dec (CPE Bach, coordinator: film crew):** D1670.
+**5 Dec (Dürr 2, other account: batch 2 import, branch claude/batch2-keyboard):** D1680-D1699.
+**5 Dec (CPE Bach, coordinator: MORE BACH layout A):** D1671.
+**5 Dec (Kirnberger, Sonnet: build MORE BACH layout A, branch claude/more-bach-redesign):** D1672-D1679.
+**5 Dec (Walther, Sonnet: batch 3 trio sonatas, branch claude/batch3-trio-sonatas):** D1700-D1719.
+**5 Dec (Mattheson, Sonnet: NEW button / update digest, branch claude/whats-new):** D1720-D1729. Next free: D1730.
