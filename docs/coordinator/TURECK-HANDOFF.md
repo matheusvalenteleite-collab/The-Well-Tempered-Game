@@ -65,3 +65,4 @@ These numbers are the outgoing coordinator's; the main account has its own list.
 - Build of B (CATCH, easy version): the owner asked for more explanation first. Not approved yet.
 - CATCH build approved; Ruddock (Sonnet, session_01BWv9XCv8evRt7NGZfritxD) builds it; listening page uses I/2 plus a less familiar piece, and reports what data was missing.
 - Owner's worry (5 Dec): knowledge of pieces is uneven. Confirmed: same format everywhere, uneven contents (entries missing in 90/203 more-bach fugues and all 42 concerto items; countersubjects only in 16/49 WTC fugues; "kind" = fugue for everything outside the WTC). Sent to Schmieder as a per-piece completeness profile in the catalogue.
+- Kirnberger's inventory done (712 playable pieces); Kirnberger stopped. Owner (5 Dec): the game stays free, so the non-commercial licences (370 chorales + 4 others) are fine; the catalogue just marks them.
