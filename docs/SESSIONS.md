@@ -7,6 +7,7 @@ another session messages it (the remote tools' send_message); the owner never ne
 
 | session (title) | id | works on | decision numbers |
 |---|---|---|---|
+| Agricola: thin textures round 2 (Opus 5.5) | session_01G74UPBRcnMtCppyFn426Fj | DONE 5 Dec, waiting for the owner's ear (D1580-D1589): figure engine, FIGURE RULES edition (developer view: piece card, READING chip), page https://claude.ai/artifact/4hCJ8Bf3hH6vF4d7DXj5GM; handoff docs/research/thin-textures/ROUND-2-HANDOFF.md | D1580-D1589 |
 | Full tempo control: build (Sonnet 5.5) | session_01G74UPCkS9ZcmN7kRRyx2yk | BUILT 5 Dec (D1480-D1481), awaiting the owner's ear on the listening page; started 5 Dec by Coordinator 3 (owner: "Yes about tempo work"): builds D1460's slider on dev, audit of tempoOf() users first, listening page where sound changes; no deploy | new block in BLOCKS.md |
 | Rameau: release WTC 3.82 (Sonnet 5.5) | session_01G74UPFSKKaZK3xam9qCFq5 | DONE: 3.82 LIVE (PR 563, D1494); started 5 Dec by CPE Bach: tempo slider (approved) + Pisendel's bow in the developer view; B2 stays off | D1494 |
 | Rameau: release WTC 3.83 (Sonnet 5.5) | session_01G74UPBMrKekuPprXGEzwM4 | DONE: 3.83 LIVE (PR 564, D1530) | D1530 |
@@ -82,4 +83,4 @@ presses anything on GitHub (sessions merge their own deploy PRs by the API, D119
 | Graupner (two small fixes, Sonnet 5.5) | the cello under the harp in I/2 FLUTE & HARP (level refit, rule fix); Prelude I/15 G major tempo ceiling; D1600-D1609; **FINISHED 5 Dec** (D1600, D1601; built on dev, not deployed) |
 | Kittel (fugal-prelude survey, Sonnet 5.5, read-only report) | which preludes are fugal, their subjects and entries, BWV 852 first; report in docs/reports/; D1610-D1619; started 5 Dec by CPE Bach 2; FINISHED 5 Dec, report docs/reports/FUGAL-PRELUDES.md |
 | Hasse (repair-pass faults, Sonnet 5.5) | rules on Tureck's 120 flagged pieces (FAULTS.md, second-account branch): false alarm, data-only fix, or a real note fault for the print check; fixes only data, never notes; D1620-D1629; started 5 Dec by CPE Bach 2 |
-| Böhm (E-flat prelude I/7 as a fugue, Sonnet 5.5) | score-checks Kittel's draft entry table for BWV 852 and enters it, so the prelude's subjects are recognised like a fugue's; owner: high priority, "a piece i like"; D1630-D1639; started 5 Dec by CPE Bach 2 |
+| Böhm (E-flat prelude I/7 as a fugue, Sonnet 5.5) | score-checks Kittel's draft entry table for BWV 852 and enters it, so the prelude's subjects are recognised like a fugue's; owner: high priority, "a piece i like"; D1630-D1639; started 5 Dec by CPE Bach 2; **FINISHED 5 Dec** (D1630-D1633; test d1630; table data/touch/prelude-entries.txt) |

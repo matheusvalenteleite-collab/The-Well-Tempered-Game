@@ -415,6 +415,12 @@ function oneKeyAtATime(hand: Note[]): Note[] {
   return out;
 }
 
+/** D1630: the preludes that are fugues in part (data/touch/prelude-entries.txt, placed as the fugues' table is). */
+const PRELUDE_TABLE = parseExpert(
+  readFileSync(fileURLToPath(new URL("../../data/touch/prelude-entries.txt", import.meta.url)), "utf8"),
+  (id) => preludeCorpus.find((p) => p.id === id)?.voices.length ?? 0,
+);
+
 const preludes = preludeCorpus
   .sort((a, b) => a.book - b.book || a.number - b.number)
   .map((p) => {
@@ -463,6 +469,20 @@ const preludes = preludeCorpus
       to: toBar > lastBar ? p.length : barOn(toBar) + TPQ,
     }));
     const minor = p.mode === "minor";
+    // D1630: the table's entries, as the fugues' (placeExpert); a line not found in the notes stops the build.
+    let tableEntries: ReturnType<typeof buildEntries> = [];
+    const pex = PRELUDE_TABLE.get(p.id);
+    if (pex) {
+      const res = placeExpert({ tpq: TPQ, barTicks, length: p.length, bars: p.bars, voices }, pex, []);
+      if (res.unplaced.length) throw new Error(`${p.id}: table entries not found in the notes: ${res.unplaced.map((u) => u.line).join(" | ")}`);
+      const seen = new Set<string>();
+      const placed = res.placed.filter((x) => {
+        const k = `${x.raw.voice}:${x.raw.on}`;
+        if (seen.has(k)) console.warn(`${p.id}: two entries on one statement: ${x.expert.line}`);
+        return !seen.has(k) && (seen.add(k), true);
+      });
+      tableEntries = buildEntries({ tpq: TPQ, meter: p.meter, bars: p.bars, length: p.length, voices, key: minor ? p.key.toLowerCase() : p.key } as never, placed.map((x) => x.raw), keySpeller(Object.values(spell)));
+    }
     return {
       id: p.id,
       kind: "prelude",
@@ -478,7 +498,7 @@ const preludes = preludeCorpus
       bars: p.bars,
       voiceNames,
       voices,
-      entries: [],
+      entries: tableEntries,
       keys: cadences.map((c) => ({ on: c.on, key: c.key })),
       spell,
       sections,

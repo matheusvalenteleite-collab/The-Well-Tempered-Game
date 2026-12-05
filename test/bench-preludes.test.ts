@@ -180,8 +180,9 @@ test("D229: preludes ride more generously than fugues: the struck notes about 6 
 
 test("D229: preludes have no subject features, and every mode runs on one without a fault", () => {
   for (const p of BOOK_I_P) {
-    assert.equal(p.entries.length, 0, p.id);
-    assert.equal(subjectLine(p, 0).entries.length, 0);
+    // D1630: the E-flat prelude (BWV 852) is the one prelude with entries (its table: data/touch/prelude-entries.txt).
+    assert.equal(p.entries.length, p.id === "wtc1p07" ? 20 : 0, p.id);
+    if (p.id !== "wtc1p07") assert.equal(subjectLine(p, 0).entries.length, 0);
     assert.equal(CARDS.find((c) => c.id === p.id), undefined, "no card: no seal");
   }
   for (const proto of [...PROTOS, HIGHWAY_LANES]) {
