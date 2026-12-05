@@ -20,3 +20,15 @@ One screen driven by the sound's roster and the piece's voice count. Mock-up str
 1. ~~Which variant~~ Decided (D1772): C, Band room.
 2. Register-sorted voices (proposed) or explicit high/low slots.
 3. Bands with fewer distinct players than voices: skip the picker, or list the distinct players only.
+
+## Decided (D1772-D1773): variant C, Band room
+- Register-sorted voices; picker only when players > voices; otherwise skipped (today's `by[n]` stands).
+- BAND'S CHOICE = today's `by[n]`; last pick remembered per band and voice count; drummer dimmed.
+
+## Build brief (for a later session)
+1. Data: add to each preset in `src/touch/sound/presets.ts` a rank per slot (register, high to low) and a label; derive `by[n]` default from it.
+2. Screen: new popup after the band-sound choice, only when `slots` distinct players > piece voices. Layout per mock-up C (stage in register order, players on the floor, BAND'S CHOICE left, PLAY right; thumb bars within reach at 932x430 and 667x375; run `tools/touch/thumb-reach.cjs`).
+3. Sprites: lift the kit from the mock-up (ASCII grid to SVG, auto-outline); one character per instrument, original art.
+4. Pick logic: FIFO replacement when full; selection feeds the voice-to-instrument mapping used by playback; remembered in settings storage.
+5. Tests: pick sorting, skip rule, FIFO, remembered choice; no sound change, so no listening page needed.
+6. Do not add the screen behind a settings switch (owner's rule).
