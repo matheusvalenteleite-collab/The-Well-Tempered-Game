@@ -38,6 +38,7 @@ His words: "I often will need you to take a stronger position regarding coordina
 - Expert reports reach him with the author's own cover note, not your summary.
 
 ## 6. Talking to him
+- **Links never go inside the code-block tree** (owner, 5 Dec: "they're not clickable on the copypaste box"). Put every link he must open as a plain clickable line OUTSIDE the box, each with one line saying what it is.
 - Plain English, short, leading with what he must hear or decide, with the exact link or menu path. No process chatter (commits, version bumps, "nothing needs you" pings). What is waiting for him lives on ONE waiting page, kept current, so he never has to ask.
 
 - **One-on-ones (owner, 4 Dec: "sometimes i'll want to have one-on-one with others").** He may talk directly to any session. That session then writes one line to the coordinator (send_message, or a line in docs/SESSIONS.md under its row) with what he decided, so the coordinator's picture stays whole. The coordinator never reroutes him.
