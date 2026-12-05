@@ -2,7 +2,7 @@
 // Project SCHMIEDER, stage 1: the inventory of every playable piece.
 // Re-run:  node tools/catalogue/extract.cjs --root <checkout of the DEV branch> [--out docs/catalogue/inventory.json]
 // Needs Node 22+ (it imports the game's own .ts files by type stripping). Reads only; never edits src/.
-const fs = require("fs"), path = require("path"), cp = require("child_process");
+const fs = require("fs"), path = require("path"), cp = require("child_process"), crypto = require("crypto");
 const { pathToFileURL } = require("url");
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const ROOT = path.resolve(arg("root", "."));
@@ -85,6 +85,7 @@ const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Se
       gameName: N.FUGUE_NAMES[id] ? { en: N.fugueName(id, "en"), pt: N.fugueName(id, "pt"), es: N.fugueName(id, "es") } : null,
       key: f.key ?? null, meter: f.meter ?? null, bars: Array.isArray(f.bars) ? f.bars.length : (f.bars ?? null), ticksPerQuarter: f.tpq ?? null,
       voices: f.voices?.length ?? (Array.isArray(f.voiceNames) ? f.voiceNames.length : null), voiceNames: f.voiceNames ?? null,
+      notesHash: f.voices ? crypto.createHash("sha1").update(JSON.stringify(f.voices)).digest("hex") : null,
       bandVoices: f.bandVoices ?? null, defaultVoice: f.defaultVoice ?? null, playable: f.playable ?? null,
       entries: Array.isArray(f.entries) ? f.entries.length : null,
       entriesInverted: Array.isArray(f.entries) ? f.entries.filter((e) => e.inverted).length : null,
@@ -113,7 +114,6 @@ const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Se
     everyPieceHasOneTab: out.every((p) => p.tab), everyTabIsOneOfSeven: out.every((p) => L.LITE_TABS.some(([t]) => t === p.tab)),
     piecesWithoutSection: out.filter((p) => !p.section && !["I", "II", "CHORALES"].includes(p.tab)).map((p) => p.id),
   };
-  if (reg.length !== 712) problems.push(`expected 712 pieces at the commit read, got ${reg.length}`);
   const inv = {
     generatedBy: "tools/catalogue/extract.cjs", note: "Generated, never hand-edited. Re-run the script to refresh.",
     read: { branches: (sh("git branch -r --contains HEAD") || "").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 4), commit: sh("git rev-parse --short HEAD"), commitDate: sh("git log -1 --format=%cd --date=short"), gameVersion: (/VERSION\s*=\s*"WTC\s*([0-9.]+)/.exec(fs.readFileSync(path.join(ROOT, "src/bench/version.ts"), "utf8")) || [])[1] ?? null, runDate: new Date().toISOString().slice(0, 10) },

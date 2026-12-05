@@ -79,9 +79,7 @@ const version = (fs.readFileSync(path.join(ROOT, "src/bench/version.ts"), "utf8"
 
 // ---- duplicates: hash each piece's notes (voices); titles for the chorales ----
 const noteHash = {};
-for (const f of ["pieces", "more-bach", "concertos", "chorales"]) {
-  for (const p of rd(`data/touch/${f}.json`)) if (p.voices) noteHash[p.id] = crypto.createHash("sha1").update(JSON.stringify(p.voices)).digest("hex");
-}
+for (const r of inv.pieces) if (r.notesHash) noteHash[r.id] = r.notesHash; // from the inventory (extract.cjs), so a dev refresh needs no data files here
 const byHash = {};
 for (const [id, h] of Object.entries(noteHash)) (byHash[h] || (byHash[h] = [])).push(id);
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-zäöüß]/g, "");
@@ -148,6 +146,10 @@ const pieces = inv.pieces.map((r) => {
   return rec;
 });
 
+// ---- the four added facts (facts.cjs; read, never recomputed here) ----
+let FACTS4 = null; try { FACTS4 = rd("docs/catalogue/facts.json"); } catch { throw new Error("run tools/catalogue/facts.cjs first (or tools/catalogue/refresh.sh)"); }
+for (const p of pieces) { const f = FACTS4.pieces[p.id]; if (!f) throw new Error(`no facts for ${p.id}`); p.facts = f; }
+
 // ---- underway ----
 const worksByN = new Map(bwvList.works.map((w) => [w.n, w]));
 const underway = [];
@@ -213,6 +215,66 @@ const errs = validate(schema, catalogue);
 if (errs.length) { console.error(errs.slice(0, 30).join("\n")); console.error(`${errs.length} schema errors; nothing written`); process.exit(1); }
 fs.writeFileSync(path.join(ROOT, "docs/catalogue/catalogue.json"), JSON.stringify(catalogue));
 
+// ---- HOLES, machine-readable (docs/catalogue/holes.json): feeds the main account's voice-separation and fugal-prelude jobs ----
+const ALLF = [...FACTS, "articulation", "performance", "ornament", "playable"];
+const holesPieces = pieces.map((p) => {
+  const gaps = [];
+  for (const f of FACTS) { const e = p.profile[f]; if (e && ["missing", "unclear"].includes(e.state)) gaps.push({ fact: f, state: e.state, basis: e.basis }); }
+  const fc = p.facts;
+  if (fc.articulation.state === "generic tables only") gaps.push({ fact: "articulation", state: "generic", basis: fc.articulation.via[0] });
+  if (fc.articulation.state === "researched profile, not in the game") gaps.push({ fact: "articulation", state: "researched, not applied", basis: fc.articulation.via[0] });
+  if (fc.ornament.check === "pending") gaps.push({ fact: "ornament", state: "check pending", basis: fc.ornament.via.slice(-1)[0] });
+  if (fc.playable.state === "provisional") gaps.push({ fact: "playable", state: "provisional", basis: fc.playable.via[0] });
+  return { id: p.id, bwv: p.work.bwv + (p.work.part ? "/" + p.work.part : ""), title: p.title, collection: p.collection, texture: p.texture, tier: p.tier,
+    ...(p.voices ? { voices: p.voices } : {}), ...(p.key ? { key: p.key } : {}), entries: p.knowledge.entries ? p.knowledge.entries.value : 0,
+    prelude: (() => { const r = inv.pieces.find((x) => x.id === p.id); return r && r.preludePlan ? { offer: r.preludePlan.offer, why: r.preludePlan.why, ready: r.preludePlan.ready } : undefined; })(),
+    profile: Object.fromEntries(FACTS.filter((f) => p.profile[f]).map((f) => [f, p.profile[f].state])),
+    facts: { articulation: fc.articulation.state, performance: fc.performance.state, ornamentCheck: fc.ornament.check, playable: fc.playable.state },
+    gaps };
+});
+fs.writeFileSync(path.join(ROOT, "docs/catalogue/holes.json"), JSON.stringify({
+  generatedBy: "tools/catalogue/build.cjs", commit, live: version,
+  note: "Machine-readable HOLES. 'gaps' lists, per piece, what is missing or unclear among the seven completeness facts and the four added facts (basis says why). 'prelude' is the game's own prelude plan (src/touch/prelude-plan; null for non-preludes). Generated, never hand-edited; refresh with tools/catalogue/refresh.sh.",
+  facts: ALLF, byCollection: holes, counts: { pieces: holesPieces.length, withGaps: holesPieces.filter((x) => x.gaps.length).length }, pieces: holesPieces,
+}));
+
+// ---- the MORE BACH grouping, its own small file: docs/catalogue/more-bach-groups.json ----
+const SECT = new Map(inv.sections.map((s) => [s.id, s.title]));
+const GROUPS = [
+  { id: "suites", title: "KEYBOARD SUITES AND PARTITAS", genre: "dance suite", test: (r) => r.section && /^suite/.test(r.section) },
+  { id: "keyboard-studies", title: "KEYBOARD STUDIES AND VARIATIONS", genre: "keyboard", test: (r) => ["inv", "sin", "duet", "goldberg", "little"].includes(r.section) || (r.section === "keyboard" && r.bwvNumber !== 582) },
+  { id: "cycles", title: "THE GREAT CONTRAPUNTAL CYCLES", genre: "fugue and canon cycle", test: (r) => ["aof", "mo"].includes(r.section) },
+  { id: "organ", title: "ORGAN", genre: "organ", test: (r) => ["orgel", "schuebler", "cu3", "ofugue", "organpf"].includes(r.section) || r.bwvNumber === 582 },
+  { id: "concertos", title: "CONCERTOS", genre: "concerto", test: (r) => ["concerto", "hconcerto"].includes(r.section) },
+  { id: "vocal", title: "MASS, MOTETS AND CANTATAS", genre: "vocal", test: (r) => ["mass", "motet", "cantata"].includes(r.section) },
+];
+const subTitle = (r, gid) => {
+  if (gid === "concertos") return r.title.replace(/:.*$/, "").replace(/,? BWV \d+.*$/, "") + ", BWV " + r.bwvNumber;
+  if (r.section === "keyboard" || r.bwvNumber === 582) return r.bwvNumber === 582 ? "PASSACAGLIA AND FUGUE" : "FANTASIAS AND FUGUES";
+  return SECT.get(r.section) || r.section;
+};
+const moreRows = inv.pieces.filter((r) => !["I", "II", "CHORALES"].includes(r.tab));
+const gOut = GROUPS.map((g) => ({ id: g.id, title: g.title, genre: g.genre, subgroups: [], _n: 0 }));
+const unplaced = [];
+for (const r of moreRows) {
+  const gi = GROUPS.findIndex((g) => g.test(r));
+  if (gi < 0) { unplaced.push(r.id); continue; }
+  const sub = subTitle(r, GROUPS[gi].id);
+  const key = (r.section === "suite" ? "suite816" : r.section === "hconcerto" || r.section === "concerto" ? "bwv" + r.bwvNumber : r.section === "keyboard" ? "keyboard" : r.section);
+  let s = gOut[gi].subgroups.find((x) => x.id === key);
+  if (!s) gOut[gi].subgroups.push((s = { id: key, title: sub, bwv: r.bwvNumber, ids: [] }));
+  s.ids.push(r.id); gOut[gi]._n++;
+}
+if (unplaced.length) throw new Error("MORE BACH pieces with no group: " + unplaced.join(","));
+for (const g of gOut) { g.pieces = g._n; delete g._n; g.subgroups.sort((a, b) => a.bwv - b.bwv || a.title.localeCompare(b.title)); }
+fs.writeFileSync(path.join(ROOT, "docs/catalogue/more-bach-groups.json"), JSON.stringify({
+  generatedBy: "tools/catalogue/build.cjs", commit, live: version,
+  note: "Every piece outside the WTC (I, II) and the chorales, placed in exactly one group and one subgroup, by collection and genre. Group and subgroup titles are descriptive (no invented names). Sources: the game's own sections (src/touch/lite MORE_SECTIONS, read by extract.cjs) and BWV numbers. Generated; refresh with tools/catalogue/refresh.sh.",
+  total: moreRows.length, groups: gOut,
+}, null, 0));
+
+const mbOf = new Map(); for (const g of gOut) for (const s of g.subgroups) for (const id of s.ids) mbOf.set(id, [g.title, s.title]);
+
 // ---- the page: compact data into the template ----
 const compact = [...pieces, ...underway].map((p) => {
   const k = p.knowledge || {};
@@ -241,12 +303,14 @@ const compact = [...pieces, ...underway].map((p) => {
   if (k.entries) o.ent = k.entries.value;
   if (p.duplicates) { if (p.duplicates.identicalMusic) o.dm = p.duplicates.identicalMusic; if (p.duplicates.sameTitle) o.dt = p.duplicates.sameTitle; }
   if (p.note) o.note = p.note;
+  if (p.facts) { const f = p.facts; o.fa = { a: f.articulation.state, p: f.performance.state, o: f.ornament.check === "pending" ? "check pending" : f.ornament.state + " · check unknown", l: f.playable.state }; o.fv = { a: f.articulation.via.join("; "), p: f.performance.via.join("; "), o: f.ornament.via.join("; "), l: f.playable.via.join("; ") }; }
+  const mg = mbOf.get(p.id); if (mg) { o.mg = mg[0]; o.ms = mg[1]; }
   return o;
 });
 const worksLite = works.map((w) => ({ n: w.n, t: w.title, c: w.coverage, ...(w.pieces ? { p: w.pieces } : {}), ...(w.movements ? { m: w.movements } : {}), ...(w.bd ? { bd: w.bd } : {}) }));
 const data = {
   from: "inventory.json + underway.json + bwv-list.json", at: new Date().toISOString().slice(0, 10), live: version, commit,
-  coll: COLL_LABEL, facts: FACT_LABEL, map, worksSource: catalogue.worksSource, pieces: compact, works: worksLite,
+  coll: COLL_LABEL, facts: FACT_LABEL, files: { holes: "holes.json", groups: "more-bach-groups.json" }, gOrder: gOut.map((g) => g.title), map, worksSource: catalogue.worksSource, pieces: compact, works: worksLite,
 };
 const tpl = fs.readFileSync(path.join(ROOT, "docs/catalogue/page.template.html"), "utf8");
 if (!tpl.includes("/*DATA*/")) throw new Error("no DATA block in page.template.html");

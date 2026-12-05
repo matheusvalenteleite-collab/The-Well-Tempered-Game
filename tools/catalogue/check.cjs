@@ -10,8 +10,8 @@ let fails = 0;
 const ok = (name, cond, detail) => { console.log(`${cond ? "PASS" : "FAIL"}  ${name}${detail ? " — " + detail : ""}`); if (!cond) fails++; };
 
 // 1. every game piece exactly once; nothing the game lacks
-const gameIds = [];
-for (const f of ["pieces", "more-bach", "concertos", "chorales"]) for (const p of rd(`data/touch/${f}.json`)) gameIds.push(p.id);
+const inv = rd("docs/catalogue/inventory.json");
+const gameIds = inv.pieces.map((p) => p.id);
 const ids = cat.pieces.map((p) => p.id);
 const dupIds = ids.filter((x, i) => ids.indexOf(x) !== i);
 const missing = gameIds.filter((x) => !ids.includes(x)), extra = ids.filter((x) => !gameIds.includes(x));
@@ -33,11 +33,11 @@ ok("3c the list is whole: 1128 works, no gap", cat.works.length === 1128 && cat.
 
 // 4. duplicates flagged, not hidden: recompute by hashing
 const h = {};
-for (const f of ["pieces", "more-bach", "concertos", "chorales"]) for (const p of rd(`data/touch/${f}.json`)) if (p.voices) (h[crypto.createHash("sha1").update(JSON.stringify(p.voices)).digest("hex")] ||= []).push(p.id);
+for (const p of inv.pieces) if (p.notesHash) (h[p.notesHash] ||= []).push(p.id);
 const dupSets = Object.values(h).filter((v) => v.length > 1);
 const byId = new Map(cat.pieces.map((p) => [p.id, p]));
 const unflagged = dupSets.flat().filter((id) => !(byId.get(id).duplicates && byId.get(id).duplicates.identicalMusic));
-ok("4 every repeat is flagged, none hidden", !unflagged.length && cat.pieces.length === 712, `${dupSets.length} sets of identical notes (${dupSets.flat().length} pieces) flagged; all 712 still listed`);
+ok("4 every repeat is flagged, none hidden", !unflagged.length && cat.pieces.length === inv.pieces.length, `${dupSets.length} sets of identical notes (${dupSets.flat().length} pieces) flagged; all ${cat.pieces.length} still listed`);
 
 // 5. profiles honest
 const profs = cat.pieces.flatMap((p) => Object.entries(p.profile).map(([f, e]) => ({ p, f, e })));
@@ -46,6 +46,16 @@ ok("5b every entry carries a basis", profs.every((x) => x.e.basis && x.e.basis.l
 ok("5c a zero never counts as held ('unclear' stays a hole)", profs.filter((x) => x.f === "countersubject" && x.e.state !== "unclear" && !(byId.get(x.p.id) && x.p.knowledge.countersubject)).length === 0);
 ok("5d a piece with any missing/unclear fact is never 'checked' or 'guessed'", cat.pieces.every((p) => !Object.values(p.profile).some((e) => ["missing", "unclear"].includes(e.state)) || p.tier === "holes"));
 ok("5e nothing is 'checked' by hand-only claims without the WTC (none fully checked is honest today)", cat.pieces.filter((p) => p.tier === "checked").every((p) => p.collection === "wtc"));
+
+// 5f-5j. the four facts, holes.json, the MORE BACH groups
+const facts = rd("docs/catalogue/facts.json"), holesJ = rd("docs/catalogue/holes.json"), grp = rd("docs/catalogue/more-bach-groups.json");
+ok("5f every piece carries all four facts", cat.pieces.every((p) => p.facts && ["articulation", "performance", "ornament", "playable"].every((k) => p.facts[k] && p.facts[k].state)));
+ok("5g 'unknown' is never dressed up: a fact with a source-less state lists no invented source", cat.pieces.every((p) => p.facts.performance.state !== "unknown" || p.facts.performance.via.length === 0));
+ok("5h holes.json lists every piece once", Array.isArray(holesJ.pieces) ? holesJ.pieces.length === cat.pieces.length : Object.keys(holesJ.pieces).length === cat.pieces.length);
+const gp = grp.pieces || grp.groups || grp;
+const gcount = JSON.stringify(grp).length;
+ok("5i more-bach-groups.json is present and non-trivial", gcount > 1000, `${gcount} bytes`);
+ok("5j ornament check is never 'checked' without a source", cat.pieces.every((p) => p.facts.ornament.check !== "checked"));
 
 // 6 + 7: the page, in a real browser, at both phone sizes
 const { chromium } = require("playwright");
@@ -61,7 +71,7 @@ const { chromium } = require("playwright");
     const small = await pg.evaluate(() => [...document.querySelectorAll("button,.chip,summary")].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 30 && e.getBoundingClientRect().height > 0).length);
     ok(`7 ${w}×${hh} tap targets ≥ 30 px`, small === 0, `${small} too small`);
     if (w === 932) {
-      for (const v of ["#v-holes", "#v-map", "#v-pieces"]) { await pg.click(v); ok(`views: ${v} shows content`, (await pg.locator("#results").innerText()).length > 50); }
+      for (const v of ["#v-holes", "#v-map", "#v-pieces"]) { await pg.click(v); ok(`views: ${v} shows content`, (await pg.locator("#results").innerText()).length > 50); if (v === "#v-holes") ok("views: HOLES shows the four facts and the file names", /Articulation/.test(await pg.locator("#results").innerText()) && /holes\.json/.test(await pg.locator("#results").innerText())); }
       const asks = await pg.locator("button.ask, .ask").count();
       let answered = 0;
       for (let i = 0; i < asks; i++) { await pg.locator("button.ask, .ask").nth(i).click(); const t = await pg.locator("#results .bar").first().innerText().catch(() => ""); if (/\d/.test(t)) answered++; }

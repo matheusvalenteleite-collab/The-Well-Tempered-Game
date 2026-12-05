@@ -128,6 +128,7 @@ details.row[open]>summary{background:color-mix(in srgb,var(--panel) 70%,transpar
     <p><span class="dot st-live"></span> live · <span class="dot st-developer"></span> developer view only · <span class="dot st-underway"></span> underway · <span class="dot st-absent"></span> not in the game</p>
     <p>Knowledge: <span class="dot c-certain"></span> certain <span class="dot c-likely"></span> likely <span class="dot c-doubtful"></span> doubtful. Each says who knows it: score, machine, scholar, editor.</p>
     <p><b>HOLES</b>: what we know, collection by collection. Each square is one fundamental fact: <span class="sq q-h"></span> held (checked by hand, or read off the notes) <span class="sq q-s"></span> guessed by a script <span class="sq q-m"></span> missing or can't tell. The number is how many pieces lack it; tap to see them.</p>
+    <p><b>Four facts</b> (each with its source, or “unknown”): articulation, performance, ornament check, playable or provisional. MORE BACH pieces also carry their group.</p>
     <p><b>ALL BACH</b>: the whole BWV, 1 to 1128, by chapter; green = in the game, gold = some movements only.</p>
   </div>
 </div>
@@ -160,6 +161,7 @@ const pieces=DATA.pieces.map(p=>{
 });
 const KTAG={subj:"Subject found",subjd:"Subject doubtful",cs:"Countersubject",sec:"Sections (scholar)",cad:"Cadences",orn:"Ornaments (print)",art:"Articulation (researched)",none:"Not analysed"};
 
+function labsOf(g){const o={};for(const p of pieces){const v=g(p);o[v]=v}return o}
 /* Facets: [name, label, value-getter (string or array), labels, order] */
 const FACETS=[
   ["stg","Status",p=>p.stg,STAGE],
@@ -168,6 +170,11 @@ const FACETS=[
   ["x","Form",p=>p.x,FORM],
   ["vb","Voices",p=>p.vb,{"1–2":"1–2","3":"3","4":"4","5+":"5+","?":"?"}],
   ["tier","Profile",p=>p.tier,TIER],
+  ["mg","MORE BACH group",p=>p.mg||"—",Object.fromEntries([...(DATA.gOrder||[]),"—"].map(x=>[x,x==="—"?"Not in MORE BACH":x]))],
+  ["fa","Articulation",p=>p.fa?p.fa.a:"unknown",labsOf(p=>p.fa?p.fa.a:"unknown")],
+  ["fp","Performance",p=>p.fa?p.fa.p:"unknown",labsOf(p=>p.fa?p.fa.p:"unknown")],
+  ["fo","Ornament check",p=>p.fa?p.fa.o:"unknown",labsOf(p=>p.fa?p.fa.o:"unknown")],
+  ["fl","Playable or provisional",p=>p.fa?p.fa.l:"unknown",labsOf(p=>p.fa?p.fa.l:"unknown")],
   ["miss","Missing",p=>p.miss,{...FACTN,nothing:"Nothing"}],
   ["tags","What we know",p=>p.tags,KTAG],
   ["dup","Repeats",p=>p.dm?"identical":p.dt?"title":"none",{identical:"Identical notes elsewhere",title:"Same chorale title",none:"No repeat flagged"}],
@@ -235,6 +242,9 @@ function box(p){
   rows.push(["We know",ks.length?`<span class="kn">${ks.map(k=>{const [c,src]=CONF[kn[k]]||["unknown","?"];return `<span class="kt"><span class="dot c-${c}"></span>${KN[k]}${k==="subject"&&p.ent?` · ${p.ent} entries`:""} <i style="color:var(--mute)">${src}</i></span>`}).join("")}</span>`:`<span style="color:var(--mute)">not analysed yet</span>`]);
   const pk=FACTS.filter(f=>p.pf[f]);
   rows.push(["Profile",`<span class="pf">${pk.map(f=>`<span class="pq" title="${PFC[p.pf[f]]}"><span class="sq q-${p.pf[f]}"></span>${FACTN[f]}</span>`).join("")}</span><span style="color:var(--mute);display:block;margin-top:3px">${pk.map(f=>`${FACTN[f]}: ${(p.pb||{})[f]||""}`).join(" · ")}<br>${TIER[p.tier]}${p.miss[0]!=="nothing"?" · missing: "+p.miss.map(f=>FACTN[f].toLowerCase()).join(", "):""}${p.guess.length?" · guessed: "+p.guess.map(f=>FACTN[f].toLowerCase()).join(", "):""}</span>`]);
+  if(p.fa){const F4=[["Articulation","a"],["Performance","p"],["Ornament check","o"],["Playable?","l"]];
+    rows.push(["Four facts",F4.map(([n,k])=>`<b style="color:var(--ink)">${n}:</b> ${p.fa[k]}<br><span style="color:var(--mute)">${(p.fv[k]||"no source found: unknown").replace(/</g,"&lt;")}</span>`).join("<br>")]);}
+  if(p.mg)rows.push(["MORE BACH",`${p.mg} › ${p.ms}`]);
   if(p.note)rows.push(["Note",p.note]);
   if(p.dm||p.dt){const nm=ids=>ids.slice(0,6).map(i=>{const q=pieces.find(x=>x.id===i);return q?q.t+(q.b?` (BWV ${q.b})`:""):i}).join("; ")+(ids.length>6?` and ${ids.length-6} more`:"");
     rows.push(["Repeats",`${p.dm?`<b style="color:var(--warn)">Identical notes</b> in ${nm(p.dm)}`:""}${p.dm&&p.dt?"<br>":""}${p.dt?`Same chorale title as ${nm(p.dt)} (maybe another harmonisation)`:""}`])}
@@ -330,7 +340,14 @@ function renderHoles(R){
       const bg=`linear-gradient(90deg,var(--live) 0 ${100*ok/ap.length}%,var(--part) 0 ${100*(ok+sg)/ap.length}%,var(--warn) 0)`;
       h+=`<button class="hc" data-c="${c}" data-f="${f}" style="background:${bg};color:${m/ap.length>.5?"#fff":"var(--ink)"}" title="${FACTN[f]}: ${ok} held, ${sg} guessed, ${m} missing">${m?m:"✓"}</button>`}}
   g.innerHTML=h;R.append(g);
-  R.insertAdjacentHTML("beforeend",`<p style="color:var(--mute);font-size:11px;margin:10px 2px">Who checked what is provisional: set per collection from the decision log (WTC entries and sections: Ledbetter and the editions; everything else a script\'s guess). Tracing each fact to its source is the next stage. Only pieces in the game are counted here.</p>`);
+  {const F4=[["Articulation",p=>p.fa&&p.fa.a],["Performance",p=>p.fa&&p.fa.p],["Ornament check",p=>p.fa&&p.fa.o],["Playable or provisional",p=>p.fa&&p.fa.l]],keys=["fa","fp","fo","fl"];
+   let h4=`<div class="fh" style="margin-top:14px"><span>Four added facts, pieces in the game</span><span></span></div>`;
+   F4.forEach(([n,g],i)=>{const c={};for(const p of gp){const v=g(p)||"unknown";c[v]=(c[v]||0)+1}
+     h4+=`<div style="margin:6px 2px 2px;font-size:12px;color:var(--ink)"><b>${n}</b></div><div class="chips">`;
+     h4+=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([v,k])=>`<button class="chip" data-f4="${keys[i]}" data-v="${v.replace(/"/g,"&quot;")}">${v} <b>${k}</b></button>`).join("")+`</div>`});
+   R.insertAdjacentHTML("beforeend",h4);
+   R.querySelectorAll("button[data-f4]").forEach(b=>b.onclick=()=>{S.view="pieces";S.sel={[b.dataset.f4]:[b.dataset.v]};S.q="";$("#q").value="";$("#results").scrollTop=0;render()});}
+  R.insertAdjacentHTML("beforeend",`<p style="color:var(--mute);font-size:11px;margin:10px 2px">The same HOLES, one record per piece, are published as <b>${(DATA.files||{}).holes}</b> (for the voice-separation and fugal-prelude jobs); the MORE BACH grouping is <b>${(DATA.files||{}).groups}</b>. “Unknown” always means no source was found; nothing is guessed. What each fact rests on is in PLAN.md.</p><p style="color:var(--mute);font-size:11px;margin:10px 2px">Who checked what is provisional: set per collection from the decision log (WTC entries and sections: Ledbetter and the editions; everything else a script\'s guess). Tracing each fact to its source is the next stage. Only pieces in the game are counted here.</p>`);
   g.querySelectorAll("button.hc").forEach(b=>b.onclick=()=>{S.view="pieces";S.sel={c:[b.dataset.c],miss:[b.dataset.f]};S.q="";$("#q").value="";$("#results").scrollTop=0;render()});
 }
 function renderHolesFacets(F){

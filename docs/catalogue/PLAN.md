@@ -61,3 +61,18 @@
 - Chorale BWV numbers (e.g. 153/1) map to the cantata they come from, shown as "some movements" (gold), not "whole work" (green).
 - "Sections" read from the piece data count as *scholar, certain* (they were entered from editions); the finder's subject entries as *machine, likely*, and only one or two entries as *machine, doubtful*. The audit (question 3) is what moves these.
 - Underway pieces carry id `u:<proposed id>` so they can never collide with a game id.
+
+## The four added facts (ruling from the main account: this is THE official catalogue)
+
+Every piece carries four more facts, each with the files it rests on (page: the "Four facts" row; data: `facts.json` and `catalogue.json`). **Where no source exists the fact says "unknown". Nothing is guessed.**
+
+1. **Articulation status.** "Reading approved by ear" = `docs/wtc/readings/period/<id>-period.json` (owner-approved). "Whole-piece or book reading" = a Busoni or print/mass reading in `docs/wtc/readings/` or an author in `data/touch/readings.json`. "Researched profile, not in the game" = a file in `docs/research/thin-textures/{preludes,inventions,sinfonias,two-part}`. "By the music (band)" = articulation switched on in the inventory (`src/touch/music-articulation.ts`). Otherwise "generic tables only".
+2. **Performance status** (my reading of the phrase; Tureck please correct if you meant something else): whether the piece has a tempo/character decision. "Character set" = an entry in the CHARACTER table (`src/touch/character.ts`); also listed as sources: default sound, prelude plan, tempo shown from the books. "Sound only" = a default sound but no character entry. Otherwise "unknown".
+3. **Ornament check.** Count of ornament marks from `data/touch` (inventory). The check itself is "pending" only where a `data/sources/bach-NNN/SOURCE.md` says PROVISIONAL UNTIL ORNAMENT CHECK (D1540: BWV 806-815, 817, 825-830); for every other piece it is "unknown" (no record of a check). No piece is shown as checked.
+4. **Playable or provisional.** "Provisional" = a PROVISIONAL marker in SOURCE.md, or a `reconstruction` flag; "developer view only" = developer-only visibility; else "playable".
+
+Decision logs D1500-D1599 and `more-bach.json` feed the inventory these read. Dev is only ever read (detached worktree), never checked out.
+
+**New files** (all in `docs/catalogue/`): `facts.json` (the four facts), `holes.json` (the HOLES data, one record per piece, machine-readable, for the voice-separation and fugal-prelude jobs), `more-bach-groups.json` (MORE BACH pieces by collection/genre, for the main account's menu redesign). `ADD-A-PIECE.md` is deliberately not here: the main account writes it.
+
+**One re-runnable refresh:** `bash tools/catalogue/refresh.sh` (fetch dev, extract, facts, build, validate, check). Run it again whenever dev changes, e.g. when the 121 suite movements land (MORE BACH 203 → 324).
