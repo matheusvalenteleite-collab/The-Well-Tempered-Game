@@ -94,7 +94,7 @@ import { slideMissed, glennSlide, slideTrack, couleTrack, harpTrack, glennFrames
 import { play } from "./game/play.ts";
 import { lanesOf, pedalTake, arcCues, arcCues2, pedalStep } from "./game/lanes.ts";
 import { resume, repeatLand, repeatSettle, stopAll } from "./game/repeat.ts";
-import { keysFrame, keysNow, keysWritten } from "./game/thumb-keys-play.ts";
+import { keysFrame, keysMoreNow, keysNow, keysWritten } from "./game/thumb-keys-play.ts";
 export { LADDER_ROW_MIN, SPLIT_FLOOR_MS, DOUBLE_MS, SLIDE_MIN_PX, DEMO_SLIDE_FROM, DEMO_SLIDE_FPS, SLUR_EARLY_SHARE, SLUR_EARLY_MAX_MS, SLUR_ROLL_MIN_MS, PREP_FRAME_MS, SAME_THUMB_PX, SLIDE_TAKE_MS, OWN_FRESH_S, EDGE_SHARE, TRAVEL_MIN, setTravelMin, PERFECT_MS, STEP_NOTES, FUOCO_NOTES, APPROACH_MS, CROWD_START, RESUME_COUNTS, RESUME_COUNT_MIN_S } from "./game/constants.ts";
 export { type Performed, BT_EARLY_MS, BT_LATE_MS, SWEEP_GRACE_S, type Contact, type KeyPress, type Rows } from "./game/types.ts";
 export { type Mark, type LaneGrade } from "./game/held.ts";
@@ -2681,7 +2681,7 @@ export class ProtoGame {
     const r = this.rep;
     if (!r || this.repeatView() === "none") return false;
     // D1510: the developer view's harpsichord: each press the next way with the printed ornaments (1, 2, 3), then off.
-    if (keysNow()) {
+    if (keysMoreNow()) {
       if (!r.latched) (r.latched = true), (this.repOrn = 1);
       else if (this.repOrn < 3) this.repOrn = (this.repOrn + 1) as 1 | 2 | 3;
       else r.latched = false;
@@ -2700,14 +2700,14 @@ export class ProtoGame {
   /** D1510: in the repeat, under way 2 or 3 (the player's printed ornaments free). */
   /** D1510: the pips on the repeat key (0 off the harpsichord's thumb keys). */
   repeatWays(): number {
-    return keysNow() ? this.repOrn : 0;
+    return keysMoreNow() ? this.repOrn : 0;
   }
   get repeatFrees(): boolean {
-    return keysNow() && this.repeatPass === 2 && this.repOrn >= 2;
+    return keysMoreNow() && this.repeatPass === 2 && this.repOrn >= 2;
   }
   /** D1510: in the repeat, under way 3 (the game's voices plain). */
   get repeatPlain(): boolean {
-    return keysNow() && this.repeatPass === 2 && this.repOrn === 3;
+    return keysMoreNow() && this.repeatPass === 2 && this.repOrn === 3;
   }
   /**
    * Stage one of the jump, when the scheduler's horizon reaches the section's end: from there the clock runs from the section's start (the
