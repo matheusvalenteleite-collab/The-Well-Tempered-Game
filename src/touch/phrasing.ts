@@ -391,7 +391,7 @@ export function phrase(notes: readonly OtherNote[], beat: number, inBar: (tick: 
     }
     // D370: inside a reading's slur a plucked or struck string held over into the next (SLUR_SHAPE.over).
     const role = art.marks?.get(`${n.voice}:${n.on}`)?.slur;
-    if (a === "join" && struck && (role === "first" || role === "mid")) overS[i] = Math.max(overS[i], style === "piano" ? SLUR_SHAPE.over.piano : SLUR_SHAPE.over.harpsichord);
+    if (a === "join" && struck && !W?.lengthsOnly && (role === "first" || role === "mid")) overS[i] = Math.max(overS[i], style === "piano" ? SLUR_SHAPE.over.piano : SLUR_SHAPE.over.harpsichord);
     if ((a === "join" || a === "syllable") && after) {
       hold = (after.on - n.on) / n.dur;
       // D294, the harpsichordist's finger pedal: a broken chord's notes held on into the next.
@@ -442,7 +442,8 @@ export function phrase(notes: readonly OtherNote[], beat: number, inBar: (tick: 
       // A voice's first note has no note before to lift.
       const first = !seen.has(n.voice);
       seen.add(n.voice);
-      if (first || art.marks!.get(`${n.voice}:${n.on}`)?.slur !== "first") return;
+      // D1584: FIGURE RULES change lengths only: no lean.
+      if (first || W?.lengthsOnly || art.marks!.get(`${n.voice}:${n.on}`)?.slur !== "first") return;
       const p = prevs.get(i);
       if (p !== undefined && (shapes[p].art === "join" || shapes[p].art === "syllable")) return;
       sh.nudge = Math.max(-0.02, Math.min(0.02, sh.nudge + (style === "piano" ? SLUR_SHAPE.lean.piano : SLUR_SHAPE.lean.other)));

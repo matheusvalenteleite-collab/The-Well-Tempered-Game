@@ -388,7 +388,7 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
                   )}
                 </span>
               </button>
-              {hear && f.kind === "fugue" && (
+              {hear && (f.kind === "fugue" || f.entries.length > 0) && (
                 // D272: the subject as the chosen reading plays it.
                 <button type="button" id={`hear-${id}`} className="tb-hear-btn" onClick={() => hear(id)}>
                   ♪ {tr("HEAR THE SUBJECT")}

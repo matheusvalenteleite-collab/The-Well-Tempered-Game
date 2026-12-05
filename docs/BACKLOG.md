@@ -3,6 +3,14 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## To do (Pieces, voices, high): suite gigues and other three-part movements imported as two voices (owner, 5 December 2026)
+The owner: "many pieces which are obviously three-part sinfonias like the gigues in most partitas and suites, were mistreated as two voice." Checked: every suite movement of batch 1 (BWV 806-811, 812-815, 817, 825-830; D1540) is in data/touch/more-bach.json with 2 voices, one per staff, because the source files are two-staff keyboard scores. Action: split each staff into its real voices (the fugal gigues first: three voices, sometimes four), as done for the WTC; machine-check the split against the print; fold into stage 2 (Repair) of the ALL-BACH plan so later imports split by texture, not by hand.
+
+## Idea (Listen mode): mixers and effects, as in the Ableton mode (owner, 5 December 2026)
+The owner: "listen mode will have kinds of mixers and effects options, like our ableton mode." Action: when listen mode is next designed, give it per-voice mixer and effects controls modelled on the Ableton mode; prototype first.
+## Waiting for the owner's ear (Sound, articulation): thin textures round 2, FIGURE RULES (Agricola, 5 December 2026)
+Five A/B clips (Invention 1 harpsichord and piano, Sinfonia 2, Duet 1 and Prelude II/2 on traverso): https://claude.ai/artifact/4hCJ8Bf3hH6vF4d7DXj5GM. B = the figure rules, note lengths only (no notes, no loudness). To try in the game: developer view, piece card, READING chip, READING: FIGURE RULES (TRIAL). If approved: make it the default reading for these pieces for players (D1580-D1589; docs/research/thin-textures/ROUND-2-HANDOFF.md).
+
 ## To do (Game, high): "Rate your experience" on the score screen (owner, 5 December 2026)
 The owner: "add to the score screen, a 'Rate your experience' bit where any player who finishes a piece up until the end is able to choose between 1 to 5 stars, and that decision is logged in somewhere handled by the feedback people. This will be important in the long run to get more specialised feedback from me." Only after a piece played to the end; one optional tap, never in the way of the next play; each rating logged with piece, voice, sound, tempo, version, date. The log's owner: the coordinator (no feedback team yet). Open before building: where the log lives (the game is a static site with no server) and a privacy line (no names, no tracking). Design note and prototype first; builder slot after the strings and the trial page. Filed from Tureck (second account).
 
@@ -15,6 +23,9 @@ Owner: "at some point someone will have to check voice separation in the prelude
 ## Approved, after batch 1 (Pieces): an /add-piece skill (owner, 5 December 2026)
 Owner: "after kirnberger's work is done, we could learn how to add pieces to the game in a more streamlined way". Kirnberger keeps a running recipe in docs/catalogue/ADD-A-PIECE.md during batch 1; afterwards it becomes a skill any session follows (owner says "add BWV 903", the session does the rest, piece arrives labelled provisional until its ornament check).
 
+## Done (built on dev, D1600) (Game, small; rule fix, no listening page needed): the cello under the harp in I/2, FLUTE & HARP
+Quantz (D1573, docs/research/thin-textures/TRIAL-CHECKS.md): at the game's balance the cello seat (src/touch/octave-seats.ts) is covered in 27 of 122 notes, bars 29-33. Breaks "the bass stays audible"; a level refit, may ship without a listening page.
+
 ## Approved (owner, 5 Dec 2026, D1502): All of Bach, the plan
 Plan: docs/reports/ALL-BACH-PLAN.md. Pipeline of seven stages, one catalogue column each; family order approved (next: rest of keyboard, then trio sonatas, organ, orchestral, sonatas with keyboard plus the solos 1001-1013 (owner: "solo works get in"; the player plays all of it, no band), cantatas pilot of 10, other vocal, print only). Cantatas from bach-cantatas.com files approved. bach-digital.de reachable (network unrestricted). First steps: the /add-piece skill, then the MORE BACH restructure before batch 2 reaches players.
 
@@ -23,12 +34,15 @@ Coordinator, 5 Dec: Tureck's Dürr (Sonnet, branch claude/second-account-batch, 
 
 Owner: "when Kirnberger is finished, i want him to update the catalogue, and to improve its horrible layout and interface, thus aiming for an official WTC Game catalogue which I can access to see the repertoire, including info relevant to me the game designer, such as articulation status, performance status". Action: after the batch 1 import, bring docs/catalogue (inventory.json, mockup.html) up to date with everything in the game and the import; redesign it as a page the owner opens by link (an Artifact), with per-piece designer status: articulation status (fed by Mattheson's docs/research), performance status, ornament check, playable/provisional. Show a prototype first. Fresh Kirnberger session (Sonnet) if the importer is past its token watch.
 
-## To do (Pieces, tempo): Prelude 15 in G major too slow at top tempo (owner, 5 December 2026)
+## Done (built on dev, D1601) (Pieces, tempo): Prelude 15 in G major too slow at top tempo (owner, 5 December 2026)
 Owner: "prelude 15 in g major is kind of slow even at the highest possible tempo; needs recalibration." Action: check the tempo range for Book I G major prelude (BWV 860) and raise its ceiling; check other fast preludes while there.
 
 ## To do (Pieces, catalogue): fugal preludes treated as fugues (owner, 5 December 2026)
 
+**HIGH PRIORITY (owner, 5 Dec): the E-flat prelude I/7 (BWV 852) first, "it's a piece i like".** Böhm builds it from Kittel's survey, docs/reports/FUGAL-PRELUDES.md (2 verified, 14 strong signals needing a score check).
+
 The owner, 5 December: "there are many fugal preludes which have not been treated as fugues, and thus, have not had their subjects recognised and all else. one example is prelude e flat major book i, a kind of experimental improvised fugal piece which has two initial sections, each presenting what will become a subject in the double fugue which follows." For the catalogue workers: survey the preludes (WTC and beyond) for fugal writing, then give each one the subject and entry analysis the fugues already have. Start with the E-flat prelude of Book I (BWV 852).
+Survey done 5 Dec (Kittel): two preludes verified fugal (BWV 852, 889), 14 more with a strong screen signal; 852 entry table drafted, needs a score check: see docs/reports/FUGAL-PRELUDES.md.
 
 ## To think about (Instruments): BAROQUE BAND on three-part pieces (owner, 5 December 2026)
 

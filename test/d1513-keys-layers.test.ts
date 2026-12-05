@@ -15,9 +15,10 @@ test("both off by default (the page switches step 1 on for players)", () => {
   assert.equal(MECH_DEFAULTS.keysMore, false);
 });
 
-test("D1530: players get step 1 (thumbKeys) and the drums' feel; keysMore stays in the developer view", () => {
+test("D1640: the thumb's keys off for everyone (owner: ornaments bugged); the drums' feel stays on", () => {
   const nm = src("new-mech.ts");
-  assert.match(nm, /lockMech\(\{ bow: true, thumbKeys: true, drumFeel: true, \.\.\.\(unlocked\(\) \? \{[^}]*keysMore: true/);
+  assert.match(nm, /lockMech\(\{ bow: true, thumbKeys: false, drumFeel: true, /);
+  assert.doesNotMatch(nm, /keysMore: true/);
 });
 
 test("the later layers read keysMoreNow: the son coupé and lean, the slides' ornaments, the repeat's ways", () => {

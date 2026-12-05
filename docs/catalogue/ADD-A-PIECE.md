@@ -1,6 +1,6 @@
 # Add a piece: from a BWV number to a playable piece (recipe, written during batch 1, D1540)
 
-Provisional: written from the keyboard-suite import. Becomes an /add-piece skill later.
+Now a skill: `.claude/skills/add-piece/SKILL.md` (D1591) is the working version; this page keeps the PDMX route and the history. Provisional: written from the keyboard-suite import.
 
 ## Steps
 1. **Source.** `data/sources/bach-<bwv>/` holds `pdmx/*.mxl` (CC0 MuseScore notes), `mutopia/*.ly` (signs, public domain), `manifest.json` (the movements cut into ranges, halves, bars, second-source disagreements). Fetch/cut with `tools/suites/pdmx_fetch.py` and `tools/suites/sources_pass.py`.

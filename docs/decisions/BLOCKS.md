@@ -27,3 +27,17 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (Pisendel 4, strings: smoothing the moving bow, bass floor on held top lines):** D1560-D1569.
 
 **5 Dec (Quantz, thin-texture trial listening page, TRIAL-PROPOSAL.md; owner started it early, a third builder for now):** D1570-D1579.
+
+**5 Dec (Agricola, thin-texture articulation round 2: deeper rules, toward the game; owner approved Opus, D1503):** D1580-D1589.
+
+**5 Dec (Walther, the /add-piece skill, proved on BWV 971; Sonnet):** D1590-D1599.
+
+**5 Dec (Graupner, two small fixes: the cello under the harp in I/2, the G major prelude I/15 tempo ceiling; Sonnet):** D1600-D1609.
+
+**5 Dec (Kittel, read-only survey: fugal preludes, subjects and entries, starting with BWV 852; Sonnet):** D1610-D1619.
+
+**5 Dec (Hasse, triage and fix of the repair-pass faults, docs/catalogue/FAULTS.md on claude/second-account-batch; Sonnet):** D1620-D1629.
+
+**5 Dec (Böhm, the E-flat prelude I/7 BWV 852 as a fugue: score check, subjects and entries; owner: high priority; Sonnet):** D1630-D1639.
+
+**5 Dec (CPE Bach, coordinator: thumb's keys off, WTC 3.85):** D1640-D1649. Next free: D1650.

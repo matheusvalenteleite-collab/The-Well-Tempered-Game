@@ -38,7 +38,9 @@ export function applyNewMech(): boolean {
     // D1453: and its harpsichord's ornaments plucked by the thumb's own moves (THE THUMB'S KEYS). D1510: and REPEAT shown there
     // (its three ways with the printed ornaments on the harpsichord, no settings switch to find first).
     // D1530: THE THUMB'S KEYS step 1 (trill and mordent) on for every player; its later layers (keysMore), the free bow and REPEAT stay in the developer view. The drums' feel (D1497, MECH.drumFeel) is on for every player too (the owner heard it: "drums are good").
-    lockMech({ bow: true, thumbKeys: true, drumFeel: true, ...(unlocked() ? { freeBow: true, keysMore: true, repeat: true } : {}) });
+    // D1640 (owner, 5 Dec: "ornaments are bugged on harpsichord. urgent"): THE THUMB'S KEYS OFF for everyone, the developer view too
+    // (keysMore needs them, so gestures 3-8 rest with them): a flick plays the whole printed ornament again, as before D1530.
+    lockMech({ bow: true, thumbKeys: false, drumFeel: true, ...(unlocked() ? { freeBow: true, repeat: true } : {}) });
     setBowLayersWanted(true);
   }
   return on;

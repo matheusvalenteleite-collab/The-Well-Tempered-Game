@@ -53,7 +53,7 @@ const M_: M[] = [
   { id: "bwv232-21", file: "4522056.mxl", range: [732, 837], meter: "2/2", bars: 106, first: 1, lines: 16, parts: [...T, 5, 6, 10, 15, 16, 17, 24, 25, 26, 29, 31, 38], copies: [[39, 38]], doubles: [[9, 15]], playable: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], alto: 12, entries: 35, ref: 168, normal: 165 },
   { id: "bwv232-22", file: "4745926.mxl", range: [1, 47], meter: "4/4", bars: 47, first: 1, lines: 17, parts: [...T, 9, 10, 11, 15, 16, 17, 24, 25, 27, 28, 29, 31, 38], copies: [[39, 38]], doubles: [], playable: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], alto: 12, entries: "none", ref: 63, normal: 63 },
   { id: "bwv232-22b", file: "4745926.mxl", range: [48, 168], meter: "3/8", bars: 121, first: 48, lines: 17, parts: [...T, 9, 10, 11, 15, 16, 17, 24, 25, 27, 28, 29, 31, 38], copies: [[39, 38]], doubles: [], playable: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], alto: 12, entries: 42, ref: 99, normal: 83 },
-  { id: "bwv232-23", file: "4822207.mxl", range: [1, 149], meter: "3/8", bars: 149, first: 1, lines: 20, parts: [...T, 5, 6, 9, 10, 15, 16, 17, 24, 27, 30, 32, 33, 34, 35, 36, 38], copies: [[39, 38]], doubles: [], playable: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], alto: 12, entries: 8, ref: 99, normal: 83 },
+  { id: "bwv232-23", file: "4822207.mxl", range: [1, 149], meter: "3/8", bars: 149, first: 0, lines: 20, parts: [...T, 5, 6, 9, 10, 15, 16, 17, 24, 27, 30, 32, 33, 34, 35, 36, 38], copies: [[39, 38]], doubles: [], playable: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], alto: 12, entries: 8, ref: 99, normal: 83 },
 ];
 
 const cutOf = (m: M) => {
@@ -80,7 +80,7 @@ for (const m of M_) {
     assert.ok(m.lines >= BIG_CHORUS);
     // The first measure is the movement's bar 1 (or the upbeat, bar 0): by the file's own numbers, within the movement's own count; the measure after the range is another movement's.
     const sFirst = s.measures[m.range[0] - 1];
-    assert.equal(sFirst.n, String(m.id === "bwv232-05" ? 101 : m.id === "bwv232-22b" ? 48 : m.first));
+    assert.equal(sFirst.n, String(m.id === "bwv232-05" ? 101 : m.id === "bwv232-22b" ? 48 : m.id === "bwv232-23" ? 1 : m.first));
     const after = s.measures[m.range[1]];
     if (after) assert.ok(after.n === "0" || after.n === "1" || (m.id === "bwv232-04" && after.n === "101") || (m.id === "bwv232-22" && after.n === "48"), `${m.id}: the measure after is ${after.n}`);
     // Every note the file has in these bars on its parts (each in the one layer, but Cum Sancto's Tromba I in two) is read: none dropped.

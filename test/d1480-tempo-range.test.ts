@@ -35,7 +35,7 @@ test("D1480: every piece's range: floor at least ♩ 20, 100% a stop, ceiling 15
     assert.ok(stops.length <= 33, `${id}: ${stops.length} stops`);
     for (let i = 1; i < stops.length; i++) assert.ok(Math.abs(stops[i] - stops[i - 1] - 0.05) < 1e-6, id);
     // the ceiling by load: the busiest line at most 10 notes a second there, unless held up by the 150% floor
-    if (r.busiest > 0 && r.max > 1.5 + 1e-9) assert.ok(R.loadAtRate(r, r.max) <= R.CEIL_LOAD + 1e-6, `${id}: ${R.loadAtRate(r, r.max)} notes a second at the ceiling`);
+    if (r.busiest > 0 && r.max > 1.5 + 1e-9 && !(id in R.CEIL_OVERRIDE)) assert.ok(R.loadAtRate(r, r.max) <= R.CEIL_LOAD + 1e-6, `${id}: ${R.loadAtRate(r, r.max)} notes a second at the ceiling`);
     // the bar's ends and the middle round-trip
     assert.equal(R.rateAtX(r, 0), r.min);
     assert.equal(R.rateAtX(r, 1), r.max);
