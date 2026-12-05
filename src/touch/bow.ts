@@ -395,6 +395,22 @@ export const AUDIBLE_BOW = {
    * lowpass from open down to ringDarkHarm × the note's pitch as it rings off, its colour held (not the pp's airier bowing). */
   ringDarkHarm: 2.5,
   ringDarkMinHz: 500,
+  /** D1560: a turn WITHIN a held note (the thumb swaying back on the same note) is a fine player's seamless change: a dip of
+   * turnDipDb over turnHoldS, no fresh bite (the owner, 5 Dec: the moving bow "a bit shaky"; every sway's turn was a full change,
+   * 10-15 dB and a bite, four or five on a 2 s note). The audible change stays where the stroke meets a new note. Off: as D1524. */
+  turnSeamless: true,
+  /** D1563: a join's change read later than this after the note began (ms) is played seamless (the note's own onset was the change). */
+  joinLateMs: 80,
+  turnDipDb: 3,
+  turnHoldS: 0.02,
+  /** D1561: through a turn the bow's level holds (a turn's momentary slowness is not a diminuendo): a fall waits levelHoldS after the
+   * bow last moved at BOW.slow or faster. */
+  levelHoldS: 0.18,
+  /** D1562: a still thumb on an upper line settles to floorDb too, as the bass does (D1522), instead of ringing off to silence (the
+   * owner, 5 Dec: tap-and-hold should sound the music, only less beautifully than swaying): over ringBassS, darkening to stillDarkK of
+   * the ring's full darkness (a plainer, flatter tone). Off: the upper line rings off (D1525). */
+  topFloor: true,
+  stillDarkK: 0.5,
 } as const;
 
 /** D1524: the free bow's change (AUDIBLE_BOW): its dip's gain, fall, hold and rise (s), for audibility `aud` (raised to turnFloor). */
@@ -450,6 +466,7 @@ export class FreeBowLevel {
   /** D1529: the stroke over (a still bow past restAfterS, THE AUDIBLE BOW): the note given way from it is a fresh stroke, not a slur. */
   resting = false;
   private ringFrom: number | null = null;
+  private lastFast: number | null = null;
   constructor(t0Ms: number, startDb = 0, bass = false) {
     this.db = startDb;
     this.t = t0Ms;
@@ -469,12 +486,17 @@ export class FreeBowLevel {
     const A = AUDIBLE_BOW;
     if (still && A.on) {
       this.resting = true;
-      const low = this.bass ? A.floorDb : -A.ringDb;
-      if (this.db > low) this.db = Math.max(low, this.db - (A.ringDb / (this.bass ? A.ringBassS : A.ringS)) * dt);
-      if (!this.bass) this.ringK = Math.min(1, ((this.ringFrom ??= this.db) - this.db) / A.ringDb);
+      const floor = this.bass || A.topFloor, low = floor ? A.floorDb : -A.ringDb;
+      if (this.db > low) this.db = Math.max(low, this.db - (A.ringDb / (floor ? A.ringBassS : A.ringS)) * dt);
+      const from = (this.ringFrom ??= this.db);
+      // D1562: an upper line's floor darkens with it (to stillDarkK), as far as it has settled; the bass stays as it is.
+      if (!this.bass) this.ringK = floor ? (from > low ? A.stillDarkK * Math.min(1, (from - this.db) / (from - low)) : 0) : Math.min(1, (from - this.db) / A.ringDb);
       return this.db;
     }
     const target = levelDbOf(speed);
+    // D1561: a turn's momentary slowness held through (AUDIBLE_BOW.levelHoldS).
+    if (A.on && speed >= BOW.slow) this.lastFast = tMs;
+    if (A.on && target < this.db && this.lastFast !== null && tMs - this.lastFast < A.levelHoldS * 1000) return this.db;
     const tau = target > this.db ? F.riseTau : still ? F.restTau : F.fallTau;
     this.db = target + (this.db - target) * Math.exp(-dt / tau);
     return this.db;

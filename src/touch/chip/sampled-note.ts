@@ -793,6 +793,14 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
       ringLp.frequency.setTargetAtTime(cmd.k <= 0 ? ny : ny * (lo / ny) ** Math.min(1, cmd.k), now, cmd.k <= 0 ? 0.01 : 0.03);
       return;
     }
+    if (audible && cmd.kind === "change" && cmd.inNote && AUDIBLE_BOW.turnSeamless && artic) {
+      // D1560: a turn within the held note, a fine player's seamless change: a small dip, no fresh bite.
+      const A = AUDIBLE_BOW, g = artic.gain;
+      g.cancelScheduledValues(now);
+      g.setTargetAtTime(10 ** (-A.turnDipDb / 20), now, A.dipFallS / 3);
+      g.setTargetAtTime(1, now + A.dipFallS + A.turnHoldS, A.dipRiseS / 3);
+      return;
+    }
     if (audible && cmd.kind === "change" && artic) {
       // D1524: a smooth dip (the bow slowing to turn, nearly silent), then the new stroke's bite.
       const sh = freeChangeShape(cmd.aud), a = artic.gain, up = now + sh.fall + sh.hold;
