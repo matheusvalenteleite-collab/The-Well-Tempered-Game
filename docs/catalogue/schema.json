@@ -346,7 +346,8 @@
             }
           },
           "additionalProperties": false
-        }
+        },
+        "tier": { "enum": ["checked", "guessed", "holes"], "description": "From the other branch (Tureck's profile model): checked, guessed or holes. Kept beside my profile; reconcile when the catalogue resumes." }
       }
     },
     "family": {
@@ -427,6 +428,10 @@
         "text"
       ],
       "description": "The fixed list of things the catalogue may claim to know. A new key needs a decision number."
+    },
+    "holding": {
+      "enum": ["hand", "notes", "script", "unclear", "missing"],
+      "description": "hand: checked by a person (the owner, a scholar's book, a session that compared it with the print) · notes: read straight off the notes in the file (key, voices, bars) · script: guessed by a program, unchecked · unclear: the data has a zero that may mean 'none' or 'never looked' · missing: not held."
     },
     "judgement": {
       "type": "object",

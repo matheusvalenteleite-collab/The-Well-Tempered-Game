@@ -84,6 +84,7 @@ function fromInventory(inv) {
       },
       ent,
       dn: r.decisions && r.decisions.count ? r.decisions.count : undefined,
+      raw: r,
     };
   });
 }
@@ -132,9 +133,36 @@ let pieces = fromInv ? fromInventory(rd("docs/catalogue/inventory.json")) : from
 for (const p of pieces) {
   p.f = p.f || FAMILY[p.c] || "keyboard";
   p.x = p.x || texture({ title: p.t, kind: /^wtc\dp/.test(p.id) ? "prelude" : "fugue" }, p.c);
+  if (p.raw) { p.pf = profile(p, p.raw); p.tier = tier(p.pf); }
   delete p.raw;
   for (const k of Object.keys(p)) if (p[k] === undefined) delete p[k];
   if (p.kn) for (const k of Object.keys(p.kn)) if (p.kn[k] === undefined) delete p.kn[k];
+}
+
+/* Completeness profile (Tureck/owner, 5 Dec): per piece, which fundamental facts we hold and how.
+ * h = held, checked by hand or from a scholar/print · f = held, read straight off the notes in the file
+ * s = held, guessed by a script · u = can't tell (a zero that may mean "none" or "never looked") · m = missing
+ * A fact that does not apply to the piece's form is left out.
+ * PROVISIONAL provenance: set per collection from what the decision log says (WTC entries: Ledbetter, D137/D197;
+ * WTC sections: editions). Stage 3 traces every fact to its import script or D-row and replaces this table. */
+const FACTS = ["form", "basics", "entries", "cs", "sections", "cadences", "source"];
+function profile(p, r) {
+  const wtcF = p.c === "wtc" && p.x === "fugue", wtc = p.c === "wtc";
+  const pf = {};
+  pf.form = wtc ? "h" : "s"; // outside the WTC every record says kind "fugue"; the form is guessed from the title
+  pf.basics = p.k && p.v && p.bars ? "f" : "m"; // key, metre, voices, bars
+  if (["fugue", "canon", "invention"].includes(p.x)) pf.entries = p.ent ? (wtcF ? "h" : "s") : "m";
+  if (p.x === "fugue") pf.cs = r.countersubjects ? (wtcF ? "h" : "s") : "u";
+  if (p.x !== "chorale") pf.sections = r.sections > 1 ? (wtc ? "h" : "s") : "u"; // 1 = "one section" or "never divided": can't tell
+  pf.cadences = r.cadences ? "s" : "m";
+  pf.source = r.licence ? "f" : "m"; // edition and licence named
+  return pf;
+}
+function tier(pf) {
+  const v = Object.values(pf);
+  if (v.includes("m") || v.includes("u")) return "holes";
+  if (v.includes("s")) return "guessed";
+  return "checked";
 }
 const map = rd("docs/catalogue/bach-map.json");
 const data = { from: fromInv ? "inventory.json" : "data/touch (mock-up stand-in)", at: new Date().toISOString().slice(0, 10), coll: COLL_LABEL, map, pieces };
