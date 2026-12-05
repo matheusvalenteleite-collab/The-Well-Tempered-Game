@@ -14,6 +14,9 @@ import { BAR } from "../protos.ts";
 /** Whether the thumb's keys play now: MECH.thumbKeys (the developer view) on the harpsichord. */
 export const keysNow = (): boolean => MECH.thumbKeys && styleOf(preset().id) === "harpsichord";
 
+/** D1513: and its later layers (gestures 3-8, the repeat's ways): the developer view only, till each is approved by ear. */
+export const keysMoreNow = (): boolean => keysNow() && MECH.keysMore;
+
 /** A written ornament the keys play (the trill and the mordent; the others as before). */
 export const keysWritten = (h: Held): boolean => !!h.orn && (h.orn.kind === "trill" || h.orn.kind === "mordent");
 
@@ -31,7 +34,7 @@ export function keysShake(self: ProtoGame, h: Held, c: Contact, t: number): bool
   if (!h.keys || h.keys.note !== h.note) {
     const th = self.shakeTh();
     h.keys = {
-      k: new ThumbKeys({ x: h.ax, y: h.ay, t: h.strikeMs ?? self.evMs() }, { reach: th.reach, quickMs: MECH.keysQuickMs, steep: th.steep, settleMs: MECH.keysSettleMs, rowPx: self.ladderRow, slideRows: MECH.keysSlideRows, stopMs: MECH.trillStopMs, turnRows: MECH.keysTurnRows }),
+      k: new ThumbKeys({ x: h.ax, y: h.ay, t: h.strikeMs ?? self.evMs() }, { reach: th.reach, quickMs: MECH.keysQuickMs, steep: th.steep, settleMs: MECH.keysSettleMs, rowPx: self.ladderRow, slideRows: MECH.keysSlideRows, stopMs: MECH.trillStopMs, turnRows: MECH.keysMore ? MECH.keysTurnRows : Infinity }),
       note: h.note,
       main: h.orn && (written || freed) ? h.orn.main : n.midi,
     };

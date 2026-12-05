@@ -5,7 +5,7 @@ import type { Held } from "./held.ts";
 import type { Contact } from "./types.ts";
 import type { ProtoGame } from "../proto-game.ts";
 import { keysGesture, slideGesture, slideSoundFor } from "../slide-sound.ts";
-import { keysNow } from "./thumb-keys-play.ts";
+import { keysMoreNow } from "./thumb-keys-play.ts";
 import { preset } from "../../touch/sound.ts";
 import { couleFill, couleTiming, GLENN, joinedByEar, keyboardSlide, SLIDE_TRACK_TAU, slidePitch, touchFamily } from "../glenn.ts";
 import { chordOf, strike, windowOf } from "../../touch/lanes.ts";
@@ -371,7 +371,7 @@ export function slideColour(self: ProtoGame, h: Held, i: number, to: number, exp
   if (!n || self.ornaments.has(`${self.voiceOf(h.k, i)}:${n.on}`)) return false;
   // D1064 (MECH.guitar): a guitar's slide a quick glide, settled early in the note, up to a fifth (guitaring.ts guitarSlide).
   // D1456, D1457: the thumb's keys' harpsichord: the port de voix and the coulé.
-  const kg = keysNow() ? keysGesture(h.midi, to, self.msOf(n.on, n.on + n.dur), scaleOfKey(keyAt(self.f, n.on))) : null;
+  const kg = keysMoreNow() ? keysGesture(h.midi, to, self.msOf(n.on, n.on + n.dur), scaleOfKey(keyAt(self.f, n.on))) : null;
   const g = kg ?? (guitarNow(v.patch) ? guitarSlide(h.midi, to, self.msOf(n.on, n.on + n.dur)) : slideGesture(preset().id, h.midi, to, self.msOf(n.on, n.on + n.dur), scaleOfKey(keyAt(self.f, n.on)), MECH.upThird, v.patch));
   self.slideGestures.push({ i, name: g.name, from: h.midi, to });
   if (self.slideGestures.length > 64) self.slideGestures.shift();

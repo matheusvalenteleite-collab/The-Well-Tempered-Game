@@ -362,6 +362,8 @@ export const MECH_DEFAULTS = {
   freeBow: false,
   /** D1453, THE THUMB'S KEYS (src/touch/thumb-keys.ts): on the harpsichord each ornament note plucked as the thumb moves (the neighbour as the first quick leg passes the reach, the next at each turn). The developer view only (new-mech.ts applyNewMech, unlocked devices); off for every player. */
   thumbKeys: false,
+  /** D1513: the thumb's keys' later layers (gestures 3-8: the turn, the slides' port de voix, cheute and coulé, the son coupé, the lean; and REPEAT's three ways). Kept apart from thumbKeys so that step 1 (trill and mordent) can reach players alone; each layer only after its own page is approved by ear. The developer view only. */
+  keysMore: false,
   /** D1453: no ornament begun within this of the strike (the landing's roll), ms. */
   keysSettleMs: 25,
   /** D1453: a first leg running on past this many rows is a slide (the keys give way). */
@@ -443,7 +445,7 @@ export function asRecorded<T extends Partial<Record<string, unknown>>>(m: T | un
 export const MECH: Mech = { ...MECH_DEFAULTS };
 
 /** D1055: parameters set by the page, not the Lab's MECHANICS panel (no control: THE OLD LAB as it was; THE NEW LAB holds the bow on). */
-export const PAGE_MECH: readonly MechKey[] = ["bow", "freeBow", "thumbKeys", "guitar", "tilt", "synth", "repeat", "tempoMap"];
+export const PAGE_MECH: readonly MechKey[] = ["bow", "freeBow", "thumbKeys", "keysMore", "guitar", "tilt", "synth", "repeat", "tempoMap"];
 /** D1055: parameters a page holds whatever a preset, a reset or a stored setting says (THE NEW LAB's bow; the developer view's NEW MECHANICS). */
 const MECH_LOCK: Partial<Mech> = {};
 export function lockMech(values: Partial<Mech>) {

@@ -3,7 +3,7 @@ import { type Contact, type KeyPress, SWOOSH_PX, SWOOSH_V } from "./types.ts";
 import type { Held } from "./held.ts";
 import { PAD_SPLIT, SWEEP_STEP } from "./scoring.ts";
 import { bowedNow, BowHand, freeBowNow } from "../bowing.ts";
-import { keysFreed, keysNow, keysShake, keysSide, keysWritten } from "./thumb-keys-play.ts";
+import { keysFreed, keysMoreNow, keysNow, keysShake, keysSide, keysWritten } from "./thumb-keys-play.ts";
 import { relaxDb } from "../../touch/bow.ts";
 import { BAR, dynamic, levelOf } from "../protos.ts";
 import { MECH } from "../mechanics.ts";
@@ -222,7 +222,7 @@ export function move(self: ProtoGame, id: number, c: Contact, ts: number) {
   // (Not in a slide's follow-through, D486: its overshoot settling on the note is no ornament.)
   const keys = keysNow() && h.open && !(h.slFollow !== undefined && self.evMs() < h.slFollow);
   // D1458, D1459: its sideways moves: a flick cuts the note short (then nothing more on it); a lean lets the next note come late.
-  if (keys && keysSide(self, h, c, self.evMs())) return void (self.slideTrack(h, null), self.couleTrack(h, null), self.harpTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
+  if (keys && keysMoreNow() && keysSide(self, h, c, self.evMs())) return void (self.slideTrack(h, null), self.couleTrack(h, null), self.harpTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
   if (keys && keysShake(self, h, c, t)) return void (self.slideTrack(h, null), self.couleTrack(h, null), self.harpTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
   if (!(keys && (keysWritten(h) || keysFreed(self, h))) && h.orn && h.open && (!h.orn.done || (h.trill && t <= h.orn.by))) return self.ornamentShake(h, c, t);
   // D376 (MECH.glenn): Glenn's slide (glennSlide). D378: the shake read all the same (D376's "no ornament
