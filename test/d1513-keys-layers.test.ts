@@ -10,13 +10,15 @@ import { ThumbKeys, type KeyEvent } from "../src/touch/thumb-keys.ts";
 
 const src = (p: string) => readFileSync(new URL(`../src/bench/${p}`, import.meta.url), "utf8");
 
-test("both off for every player", () => {
+test("both off by default (the page switches step 1 on for players)", () => {
   assert.equal(MECH_DEFAULTS.thumbKeys, false);
   assert.equal(MECH_DEFAULTS.keysMore, false);
 });
 
-test("the developer view turns both on", () => {
-  assert.match(src("new-mech.ts"), /thumbKeys: true, keysMore: true/);
+test("D1530: players get step 1 (thumbKeys); keysMore stays in the developer view", () => {
+  const nm = src("new-mech.ts");
+  assert.match(nm, /lockMech\(\{ bow: true, thumbKeys: true, \.\.\.\(unlocked\(\) \? \{[^}]*keysMore: true/);
+  assert.doesNotMatch(nm, /lockMech\(\{[^)]*\} : \{\}\)[^;]*\);[\s\S]{0,0}keysMore: true, thumbKeys/);
 });
 
 test("the later layers read keysMoreNow: the son coupé and lean, the slides' ornaments, the repeat's ways", () => {

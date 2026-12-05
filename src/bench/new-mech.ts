@@ -37,7 +37,8 @@ export function applyNewMech(): boolean {
     // D1474: the developer view's STRING CONSORT bowed freely (THE FREE BOW, a prototype for the owner); every player as before.
     // D1453: and its harpsichord's ornaments plucked by the thumb's own moves (THE THUMB'S KEYS). D1510: and REPEAT shown there
     // (its three ways with the printed ornaments on the harpsichord, no settings switch to find first).
-    lockMech({ bow: true, ...(unlocked() ? { freeBow: true, thumbKeys: true, keysMore: true, repeat: true } : {}) });
+    // D1530: THE THUMB'S KEYS step 1 (trill and mordent) on for every player; its later layers (keysMore), the free bow and REPEAT stay in the developer view. The drums' feel (D1497, MECH.drumFeel) is on for every player too (the owner heard it: "drums are good").
+    lockMech({ bow: true, thumbKeys: true, drumFeel: true, ...(unlocked() ? { freeBow: true, keysMore: true, repeat: true } : {}) });
     setBowLayersWanted(true);
   }
   return on;

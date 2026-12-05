@@ -4,15 +4,18 @@
  * (D1480's audit: every other tick-to-seconds conversion reads the played tempo).
  */
 import { tempoOf } from "./tempi.ts";
+import { playedTempo } from "./played-tempo.ts";
+import { MECH } from "../bench/mechanics.ts";
 
 /** The seconds of one beat of `ticksPerBeat / tpq` quarter notes at the piece's own tempo. */
 export function ownBeatS(id: string, quarters: number): number {
-  return quarters * (60 / tempoOf(id));
+  // MECH.drumFeel off (every player until the owner has heard it): the played tempo, as before D1497.
+  return quarters * (60 / (MECH.drumFeel ? tempoOf(id) : playedTempo(id)));
 }
 
 /** The played beat (ritards kept) scaled back by the slider to the piece's own tempo: what the groove's feel is chosen from. */
 export function feelOf(beatS: number, piece: string | undefined, t: number): number {
-  if (!piece) return beatS;
+  if (!piece || !MECH.drumFeel) return beatS;
   const d = tempoOf(piece);
   return t > 0 && d > 0 ? (beatS * t) / d : beatS;
 }
