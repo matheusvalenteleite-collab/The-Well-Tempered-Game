@@ -6,7 +6,7 @@ import type { LegatoWhy } from "../lab/events.ts";
 import { LEGATO_INK, legatoGapMs } from "../articulation.ts";
 import { MECH } from "../mechanics.ts";
 import { exprFamily, GLENN, isKeyboard, joinedByEar, joinedSound, overHoldS, SLIDE_TRACK_TAU, slideGlideTau, slurRingS, touchFamily } from "../glenn.ts";
-import { type Play, voicing } from "../../touch/chip.ts";
+import { type Play, type Sounding, voicing } from "../../touch/chip.ts";
 import { barAcross, dynamic, stepNear } from "../protos.ts";
 import { growthAt } from "../../touch/band-growth.ts";
 import { TOUCH_NEUTRAL, touchKind } from "../../touch/touch-expr.ts";
@@ -21,7 +21,7 @@ import { HARP_GLISS, harpNow } from "../harp-gliss.ts";
 import { FUOCO_NOTES, HOLD_MAX } from "./constants.ts";
 import { GLISS, glissMs, slideSoundFor } from "../slide-sound.ts";
 import { joinOf, type OutBow } from "../../touch/bow.ts";
-import { bowedNow } from "../bowing.ts";
+import { bowedNow, freeBowNow } from "../bowing.ts";
 import { guitarNow } from "../guitaring.ts";
 import { LEFT_HAND, lhOf, lhSkip } from "../../touch/guitar.ts";
 import { contextSteps, realiseNote, shakeOf } from "../../touch/ornament-play.ts";
@@ -250,6 +250,8 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
     const bowChange = touchFam === "strings" && !setRelease && !slide;
     // D1058 (MECH.bow): the bow giving way, moving: the new note enters under it as a slur and is decided after (bowing.ts).
     let bowCarry: OutBow | null = null;
+    // D1478 (THE FREE BOW): the notes given way to at a pass, left sounding until the pass is decided (bowing.ts BowHand.joined).
+    const bowGive: Sounding[] = [];
     const bowing = bowChange && bowedNow() && !!h.bow;
     // D1063 (MECH.guitar): a join on a guitar is the left hand's (no pick): going up a hammer-on, down a pull-off, a set-and-release
     // a pull-off (guitar.ts lhOf); the note given way to stops at once (one string), not ringing on. Not a slide, a chord or an ornament.
@@ -285,9 +287,11 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
         // D427: on a bowed string a two-thumb join is a bow change: the note given way to stops at the change (chip.ts giveWay).
         else if (bowChange) {
           const out = bowing ? (o.bow?.out(self.evMs()) ?? null) : null;
-          const carry = !!out && joinOf(out, 0, 0).kind === "pending";
+          // D1472 (THE FREE BOW): every handover a slur (legato = passing the note), the bow's level carried on.
+          const carry = !!out && (freeBowNow() || joinOf(out, 0, 0).kind === "pending");
           if (carry) bowCarry = out;
-          for (const sd of o.sounds) sd.stop(now, carry ? "slur" : "bow");
+          if (carry && freeBowNow() && h.bow?.free) bowGive.push(...o.sounds);
+          else for (const sd of o.sounds) sd.stop(now, carry ? "slur" : "bow");
         }
         else for (const sd of o.sounds) sd.stop(now + min);
         o.sounds = [];
@@ -300,11 +304,11 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
     // D1058: a handover (the bow lifted a moment ago, within the legato gap): its bow as it lifted.
     if (bowing && !bowCarry && legato) {
       const lb = self.lastBow[h.k];
-      if (lb && self.evMs() - lb.ms <= 250 && joinOf(lb, 0, 0).kind === "pending") bowCarry = lb;
+      if (lb && self.evMs() - lb.ms <= 250 && (freeBowNow() || joinOf(lb, 0, 0).kind === "pending")) bowCarry = lb;
     }
     if (bowCarry && h.bow) {
-      h.bow.joined(bowCarry, self.evMs());
-      self.bowNext = { ev: self.evTs, colour: bowCarry.colour };
+      h.bow.joined(bowCarry, self.evMs(), bowGive, notes[i] ? self.timeAt(notes[i].on + notes[i].dur) - self.timeAt(notes[i].on) : undefined);
+      self.bowNext = { ev: self.evTs, colour: h.bow.start, ...(h.bow.startDb !== undefined ? { db: h.bow.startDb } : {}) };
     } else self.bowNext = null;
     // D205: an ornamented note, struck right, plays its ornament from the moment it is struck, then holds its main note.
     const n0 = notes[i];

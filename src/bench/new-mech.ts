@@ -34,7 +34,8 @@ export function saveNewMech(on: boolean) {
 export function applyNewMech(): boolean {
   const on = !unlocked() || newMechStored();
   if (on) {
-    lockMech({ bow: true });
+    // D1474: the developer view's STRING CONSORT bowed freely (THE FREE BOW, a prototype for the owner); every player as before.
+    lockMech({ bow: true, ...(unlocked() ? { freeBow: true } : {}) });
     setBowLayersWanted(true);
   }
   return on;

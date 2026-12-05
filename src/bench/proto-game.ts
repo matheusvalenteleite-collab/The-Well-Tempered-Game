@@ -39,7 +39,7 @@ import { FormLayer } from "../touch/fugue-form.ts";
 import { continuoFor, type ContinuoScript, TRIO_ID, trioLayout } from "../touch/trio.ts";
 import { stageFor, type StageScript } from "../touch/stage.ts";
 import { BAND_GROWTH, type GrowthSpec, lengthCaps, type MuteSpec, PIECE_GROWTH, unisonAt, unisonLate, type UnisonSpan, unisonSpans, type UnisonSpec } from "../touch/band-growth.ts";
-import { BREAKS_OFF, tempoOf } from "../touch/tempi.ts";
+import { BREAKS_OFF } from "../touch/tempi.ts";
 import { choroStyleOf, setChoroStyle } from "../touch/choro-flute.ts";
 import { MECH, relMs } from "./mechanics.ts";
 import { type Arc, arcOf, handsAt, liftAt, lineAt, pedalSpans } from "./arc.ts";
@@ -51,7 +51,7 @@ import { type BandEvent, BandTime, waitPoints } from "./band-time.ts";
 import { pianoKey, pianoKeys } from "./placed.ts";
 import type { LabEvent, LadderWhy } from "./lab/events.ts";
 import { hardForAccent, type StrikeSource } from "../touch/hard-tap.ts";
-import { bowedNow } from "./bowing.ts";
+import { bowedNow, freeBowNow } from "./bowing.ts";
 import { guitarNow, guitarPlay } from "./guitaring.ts";
 import { handsPlay } from "./synthing.ts";
 import type { HandsPlay } from "../touch/synth-hands.ts";
@@ -277,7 +277,7 @@ export class ProtoGame {
     this.listeners = new Crowd(f.kind === "prelude" ? CROWD_LEAVE_PRELUDE : CROWD_LEAVE);
     this.crowd = this.listeners.meter();
     // D1177: CHORINHO's flute plays this piece in its style (choro-flute.ts: its pace at its own tempo, its character), the player's notes too.
-    setChoroStyle(choroStyleOf(f, tempoOf(f.id)));
+    setChoroStyle(choroStyleOf(f, o.bpm));
     this.proto = proto;
     this.startTick = from;
     this.ornaments = ornamentsOf(f);
@@ -739,7 +739,10 @@ export class ProtoGame {
     if (bowedNow()) {
       const p = args[4] ?? {};
       const nx = this.bowNext && this.bowNext.ev === this.evTs ? this.bowNext : null;
-      args[4] = { ...p, bow: nx ? nx.colour : 0, ...(nx && p.legato ? { slur: true } : {}) };
+      // D1470 (THE FREE BOW): the note's starting level (a slur's carried, else its thumb's: the line's, BowHand.startDb).
+      const hb = [...this.held.values()].find((x) => x.bow && x.t0 === this.evTs)?.bow;
+      const db = p.bowDb ?? nx?.db ?? hb?.startDb ?? (freeBowNow() ? 0 : undefined);
+      args[4] = { ...p, bow: p.bow ?? (nx ? nx.colour : hb?.free ? hb.start : 0), ...(nx && p.legato ? { slur: true } : {}), ...(db !== undefined ? { bowDb: db } : {}) };
     }
     // D1061-D1065 (MECH.guitar): the player's guitar note played by the guitarist's hands (Play.guitar: guitaring.ts guitarPlay).
     const gp = args[3]?.patch;
@@ -782,7 +785,7 @@ export class ProtoGame {
   /** D1063: when the player's guitar was last picked (the audio clock), for a join's left hand (lhSkip). */
   gtrPickAt = -1;
   /** D1058: the join being sounded carries the bow on (its colour), for the event `ev` (touchNote). */
-  bowNext: { ev: number | null; colour: number } | null = null;
+  bowNext: { ev: number | null; colour: number; db?: number } | null = null;
   /** D1055: the sounds a held thumb's bow reaches (its notes; in BLUETOOTH MODE the note it scored). */
   bowSounds(h: Held): Sounding[] {
     return h.armed?.state === "hit" ? [...h.sounds, ...h.armed.own] : h.sounds;

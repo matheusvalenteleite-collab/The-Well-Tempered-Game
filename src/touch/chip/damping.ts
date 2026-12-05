@@ -68,7 +68,7 @@ export interface Sounding {
   synth?: (cmd: SynthCmd) => void;
 }
 /** D1055: what the bow asks of a bowed note (chip.ts sampledNote). */
-export type BowCmd = { kind: "colour"; c: number } | { kind: "change"; aud: number } | { kind: "bite" } | { kind: "spicc" };
+export type BowCmd = { kind: "colour"; c: number } | { kind: "level"; db: number } | { kind: "vib"; cents: number } | { kind: "change"; aud: number } | { kind: "bite" } | { kind: "spicc" } | { kind: "loure"; s: number; db: number } | { kind: "lifted"; gapS: number; spicc: boolean };
 
 /** The part of an AudioParam rampTrim uses (a test's fake has it too). */
 export interface TrimParam {

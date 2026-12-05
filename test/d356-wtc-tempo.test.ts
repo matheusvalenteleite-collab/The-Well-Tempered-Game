@@ -91,11 +91,10 @@ test("D356: a SLOW run is kept apart (never replaces the A nor the best score); 
   assert.equal(lite.readLite().best.wtc1f02, undefined);
   // The page: SLOW on a WTC fugue goes apart, any other run as before; the tempo on the result; the hint, translated.
   const app = src("src/bench/BenchApp.tsx");
-  assert.match(app, /const apart = step === "slow" && isWtcFugue\(f\.id\);/);
+  assert.match(app, /const apart = keptApart\(isWtcFugue\(f\.id\), shareOfNormal\(f\.id, playedRate\)\);/);
   assert.match(app, /recordLite\(f\.id, r\.failedBar !== null, platform === "mobile", apart \? undefined : r\.grade\)/);
   assert.match(app, /apart \? recordLiteSlow\(f\.id, r\.grade, r\.sheet\.final\) : recordLiteBest\(f\.id, r\.sheet\.final, played\[0\] \?\? voice\)/);
   assert.match(app, /id="result-tempo"/);
-  assert.match(app, /tempoOpen\(id, full, tempoEarned\(id, lite\)\)/);
-  assert.match(app, /id="pop-tempo-hint"[\s\S]{0,80}tr\("A B ON THIS FUGUE UNLOCKS TEMPO"\)/);
+  assert.match(app, /const opensTempo = \(id: string\) => APP\.lite && hasTempoRange\(id\);/);
   for (const d of ["src/i18n/pt.ts", "src/i18n/es.ts"]) for (const k of ["A B ON THIS FUGUE UNLOCKS TEMPO", "KEPT APART FROM YOUR BEST"]) assert.match(src(d), new RegExp(`"${k}": "`), `${d} ${k}`);
 });

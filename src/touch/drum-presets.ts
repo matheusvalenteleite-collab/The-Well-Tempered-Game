@@ -35,7 +35,7 @@ import { backbeats, DRUM_SCRIPTS, dynGain, fillsFor, type Fill } from "./jazz-dr
 import { PIECE_SOUND } from "./piece-sound.ts";
 import { GRIDS, GRID_STEP_S, gridBeat, layoutOf, type FillVoice } from "./drum-grids.ts";
 import { tailorHits, tailoredGrid } from "./drum-tailor.ts";
-import { tempoOf } from "./tempi.ts";
+import { playedTempo } from "./played-tempo.ts";
 import { FILL_STROKE_S, JITTER_S, fillPlan, fillSlice, rand, seedOf, styleSalt, type FillFeel, type FillSpec, type PlannedFill } from "./drum-fills.ts";
 
 export type DrumCharacter = "electronic" | "acoustic" | "percussion";
@@ -90,7 +90,7 @@ function factsOf(id: string): PieceFacts {
   const tpq = known ? f.tpq : 480;
   const den = known ? Number(f.meter.split("/")[1]) : 4;
   return {
-    beatS: (b.ticks / tpq) * (60 / tempoOf(id)),
+    beatS: (b.ticks / tpq) * (60 / playedTempo(id)),
     per: b.perBar,
     compound: b.ticks !== tpq * (4 / den),
     sound: PIECE_SOUND[id] ?? "chip",

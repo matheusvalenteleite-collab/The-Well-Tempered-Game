@@ -2,7 +2,8 @@
 import { type Contact, type KeyPress, SWOOSH_PX, SWOOSH_V } from "./types.ts";
 import type { Held } from "./held.ts";
 import { PAD_SPLIT, SWEEP_STEP } from "./scoring.ts";
-import { bowedNow, BowHand } from "../bowing.ts";
+import { bowedNow, BowHand, freeBowNow } from "../bowing.ts";
+import { relaxDb } from "../../touch/bow.ts";
 import { BAR, dynamic, levelOf } from "../protos.ts";
 import { MECH } from "../mechanics.ts";
 import { fxNow, GuitarHand, guitarNow } from "../guitaring.ts";
@@ -36,7 +37,11 @@ export function down(self: ProtoGame, id: number, c: Contact, ts: number) {
   // D311: where across it landed (the attack); BLUETOOTH MODE's next notes of the voice take it too.
   h.land = self.landAt(c);
   // D1055 (MECH.bow): the thumb's bow from its landing (its place along its own bar, in px).
-  if (bowedNow() && self.proto.layout === "bars") h.bow = new BowHand(self.evMs(), h.land * c.w * BAR, c.w * BAR);
+  // D1470 (THE FREE BOW): a détaché note starts at its line's level, drifting back to today's since its last note let go.
+  if (bowedNow() && self.proto.layout === "bars") {
+    const lb = freeBowNow() ? self.lastBow[h.k] : undefined;
+    h.bow = new BowHand(self.evMs(), h.land * c.w * BAR, c.w * BAR, null, freeBowNow() ? relaxDb(lb?.db ?? 0, lb ? self.evMs() - lb.ms : 0) : undefined, c.side);
+  }
   // D1061 (MECH.guitar): the thumb's pick and bend from its landing (strength across its bar).
   if (MECH.guitar && self.proto.layout === "bars" && guitarNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch)) h.guitar = new GuitarHand(self.evMs(), h.land, c.w * BAR, fxNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch));
   // D1158 (MECH.synth): the thumb's flick, push and shake on a synthesizer's or chip's note (synthing.ts).
@@ -189,7 +194,7 @@ export function move(self: ProtoGame, id: number, c: Contact, ts: number) {
     if (h.armed?.state === "hit") for (const s of h.armed.own) s.shape?.(sv);
   }
   // D1055: the bow (MECH.bow): the thumb's motion along its own bar.
-  if (h.bow && !h.passive && self.proto.layout === "bars") h.bow.move(self.evMs(), self.landAt(c) * c.w * BAR, self.bowSounds(h));
+  if (h.bow && !h.passive && self.proto.layout === "bars") h.bow.move(self.evMs(), self.landAt(c) * c.w * BAR, self.bowSounds(h), undefined, c.y);
   // D1061, D1062: the guitar's hard pick and bend (MECH.guitar): the thumb across its own bar from its landing.
   if (h.guitar && !h.passive && self.proto.layout === "bars") h.guitar.move(self.evMs(), self.landAt(c), self.bowSounds(h));
   // D1158: the synthesizer's and chip's flick, push and shake (MECH.synth): the thumb across its own bar from its landing.

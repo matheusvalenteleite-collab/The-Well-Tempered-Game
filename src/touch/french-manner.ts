@@ -17,7 +17,7 @@
 import type { TouchFugue } from "./fugue.ts";
 
 /** D1450: the French manner on (the listening render sets it; nothing in the game does). */
-export const FRENCH = { ornaments: false, band: false, spreadS: 0.02, spreadDownbeatS: 0.03 };
+export const FRENCH = { ornaments: false, band: false, spreadS: 0.02, spreadDownbeatS: 0.03, performed: false };
 
 /** A note at least this long (s) takes the French trill and the pincé double; shorter ones are played as before ("si courts"). */
 const LONG_S = 0.45;
@@ -101,6 +101,143 @@ export function frenchParts(parts: [number, number, number][], signs: string, on
       t += 2 * u;
     }
     out.push([Math.round(t), Math.max(1, Math.round(on + dur - t)), N]);
+    return out;
+  }
+  return parts;
+}
+
+/**
+ * D1452 (listening page only; FRENCH.performed off in the game): each trill and mordent a performance, not a template (the owner on round
+ * one: "still robotic ... too identical"). Its shape is decided by its place in the music: a cadential trill (the line resolves by step as the
+ * bass falls a fifth or rises a fourth) leans longest, starts slowest, and slows a little into its stop; a trill on a strong beat leans
+ * moderately; a passing one hardly leans and shakes quickly. Within those bounds a fixed, seeded variation (the same every time: a player's
+ * habit, never noise) sets the lean, the start and end speeds, the acceleration's length and curve, the stop, the long-short pairing of the
+ * two notes (players rarely alternate evenly) and a slow wobble of the beats. Speeds after measured trills: piano recordings 8.6 to 12.1
+ * notes a second (MERL TR2004-078), pianists on a Disklavier 10.1 +/- 1.5 (Performance of Piano Trills: Effects of Hands, Fingers, Notes and
+ * Emotions); Couperin 1716: begin slower than you end, the gradation imperceptible. No harpsichord measurement of the lean or the acceleration
+ * was found: those ranges are judgement. Loudness stays as it is: a harpsichord's quill gives every note nearly the same strength.
+ * Pitches as frenchParts's: the sign's own notes only.
+ */
+export interface TrillPlace {
+  cadential: boolean;
+  strong: boolean;
+  /** A number fixed for this note (its voice, onset, pitch): the same performance every time. */
+  seed: number;
+}
+const rnd = (seed: number) => {
+  let x = Math.abs(Math.floor(seed)) % 2147483646 || 1;
+  return () => {
+    x = (x * 16807) % 2147483647;
+    return x / 2147483647;
+  };
+};
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export function frenchPerformed(parts: [number, number, number][], signs: string, on: number, dur: number, midi: number, secPerTick: number, graces: number, place: TrillPlace): [number, number, number][] {
+  const noteS = dur * secPerTick;
+  if (parts.length < 2) return parts;
+  const r = rnd(place.seed * 7919 + 17);
+  const longEnough = noteS >= LONG_S && parts.length >= 3;
+  const N = midi;
+  const tick = (x: number) => x / secPerTick;
+  const isTrill = /[TtODU]/.test(signs);
+  const wavy = /[Ww]/.test(signs) && !isTrill && parts.length === 4 && parts[0][2] > N;
+  if (longEnough && (isTrill || wavy) && parts.findIndex((p, i) => i >= graces && p[2] > N) >= 0) {
+    const firstU = parts.findIndex((p, i) => i >= graces && p[2] > N);
+    const U = parts[firstU][2];
+    const head = parts.slice(0, firstU).map((p) => [...p] as [number, number, number]);
+    const closing = parts[parts.length - 2][2] < N;
+    const L = closing ? parts[parts.length - 2][2] : null;
+    const bodyEnd = closing ? parts.length - 2 : parts.length - 1;
+    let lastL = -1;
+    for (let i = firstU + 1; i < bodyEnd; i++) if (parts[i][2] < N) lastL = i;
+    const turn = lastL > 0 ? parts.slice(firstU + 1, Math.min(bodyEnd, lastL + 2)).map((p) => p[2]) : [];
+    const start = head.length ? head[head.length - 1][0] + head[head.length - 1][1] : on;
+    const end = on + dur;
+    const spanS = (end - start) * secPerTick;
+    // The place decides the ranges; the seed picks within them.
+    const kind = place.cadential ? 2 : place.strong ? 1 : 0;
+    const leanShare = [lerp(0.1, 0.22, r()), lerp(0.18, 0.34, r()), lerp(0.34, 0.5, r())][kind];
+    const leanCap = [0.3, 0.55, 0.8][kind];
+    const appuiS = Math.min(leanCap, spanS * leanShare);
+    const startRate = [lerp(7, 9.5, r()), lerp(5.5, 8, r()), lerp(4.5, 6.5, r())][kind];
+    const topRate = lerp(8.6, 12.1, r());
+    const rampS = lerp(0.3, 0.9, r()) * (kind === 2 ? 1.2 : 1);
+    const curve = lerp(0.7, 1.6, r());
+    const stopShare = [lerp(0.1, 0.15, r()), lerp(0.12, 0.18, r()), lerp(0.18, 0.26, r())][kind];
+    const stopS = Math.max(0.1, spanS * stopShare);
+    const pair = lerp(0.03, 0.1, r()) * (r() < 0.5 ? 1 : -1); // the upper note's beats this much longer (or shorter) than the main note's
+    const wobA = lerp(0.02, 0.05, r()), wobF = lerp(0.6, 1.4, r()), wobP = r() * 6.283;
+    const slowInto = kind === 2 ? lerp(0.1, 0.2, r()) : 0; // a cadential trill eases before its stop
+    const out: [number, number, number][] = [...head];
+    let t = start;
+    out.push([Math.round(t), Math.max(1, Math.round(tick(appuiS))), U]);
+    t += tick(appuiS);
+    const stopAt = end - tick(stopS) - (L !== null ? tick(1 / 10) : 0);
+    const after = turn.length ? turn[turn.length - 1] : U;
+    const pitchAt = (k: number) => (k < turn.length ? turn[k] : ((k - turn.length) % 2 === 0) === (after === U) ? N : U);
+    const beats: [number, number, number][] = [];
+    let el = 0;
+    for (let k = 0; ; k++) {
+      const ramp = Math.min(1, el / rampS) ** curve;
+      let rate = startRate + (topRate - startRate) * ramp;
+      const left = (stopAt - t) * secPerTick;
+      if (slowInto && left < 0.25) rate *= 1 - slowInto * (1 - left / 0.25);
+      const p = pitchAt(k);
+      const d = (1 / rate) * (1 + (p === U ? pair : -pair)) * (1 + wobA * Math.sin(wobF * 6.283 * el + wobP));
+      if (t + tick(d) > stopAt && beats.length >= turn.length + 2) break;
+      if (t + tick(d) > end - tick(0.06)) break;
+      beats.push([Math.round(t), Math.max(1, Math.round(tick(d))), p]);
+      t += tick(d);
+      el += d;
+    }
+    if (beats.length < turn.length + 2) return parts;
+    while (beats.length > turn.length + 1 && (beats[beats.length - 1][2] === N) === (L === null)) beats.pop();
+    t = beats[beats.length - 1][0] + beats[beats.length - 1][1];
+    out.push(...beats);
+    if (L !== null) {
+      const ld = lerp(0.08, 0.11, r());
+      out.push([Math.round(t), Math.max(1, Math.round(tick(ld))), L]);
+      t += tick(ld);
+    }
+    out.push([Math.round(t), Math.max(1, Math.round(end - t)), N]);
+    return out;
+  }
+  if (longEnough && /[Mm]/.test(signs) && !graces && parts.length === 3 && parts[1][2] < N) {
+    // The pincé: one to three beats by the note's length and place, each 38 to 62 ms, the first a little longer or shorter than the rest.
+    const Lm = parts[1][2];
+    const beatsN = place.cadential || noteS >= 1.2 ? (r() < 0.6 ? 3 : 2) : noteS >= 0.7 || place.strong ? 2 : r() < 0.5 ? 1 : 2;
+    const u0 = lerp(0.038, 0.062, r());
+    const firstX = lerp(0.85, 1.25, r());
+    const out: [number, number, number][] = [];
+    let t = on;
+    const lean = lerp(-0.18, 0.18, r()); // the main note of each beat this much longer (or shorter) than the note below
+    for (let k = 0; k < beatsN; k++) {
+      const u = tick(u0 * (k === 0 ? firstX : lerp(0.82, 1.18, r())));
+      const a = Math.max(1, Math.round(u * (1 + lean))), b = Math.max(1, Math.round(u * (1 - lean)));
+      out.push([Math.round(t), a, N], [Math.round(t + a), b, Lm]);
+      t += a + b;
+    }
+    out.push([Math.round(t), Math.max(1, Math.round(on + dur - t)), N]);
+    return out;
+  }
+  // Every other ornament (a turn, a slide, a mordent with its turn, a trill after printed grace notes, a long appoggiatura): the same notes,
+  // their quick notes a little faster or slower and unequal by this one's seed, as no two a player makes are alike; the last held to the end.
+  if (parts.length >= 2) {
+    const quickScale = lerp(0.8, 1.22, r());
+    const tilt = lerp(-0.12, 0.12, r());
+    const out: [number, number, number][] = [];
+    let t = on;
+    const n = parts.length - 1;
+    for (let k = 0; k < n; k++) {
+      const long = parts[k][1] * secPerTick > 0.2; // a long appoggiatura: its length by taste, within 12%
+      const f = long ? lerp(0.88, 1.12, r()) : quickScale * (1 + tilt * (n > 1 ? (2 * k) / (n - 1) - 1 : 0));
+      const d = Math.max(1, Math.round(parts[k][1] * f));
+      out.push([Math.round(t), d, parts[k][2]]);
+      t += d;
+    }
+    if (t >= on + dur - 1) return parts;
+    out.push([Math.round(t), Math.max(1, Math.round(on + dur - t)), parts[n][2]]);
     return out;
   }
   return parts;

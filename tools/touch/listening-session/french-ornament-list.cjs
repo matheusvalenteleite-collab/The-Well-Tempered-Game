@@ -17,7 +17,7 @@ for (const [id,ali,b0,b1,bpm] of [['bwv988-00',null,1,16,56],['bwv791','sinfo05'
     const ch=len>=0.45&&((/[TtODU]/.test(ss)&&!(g&&g.length))||(/[Ww]/.test(ss)&&!fromAbove)||(/[Mm]/.test(ss)&&!/J/.test(ss)&&!(g&&g.length)));
     const seen=changed.some(c=>c[0]<=t+0.01&&c[1]>t);
     const bar=p.bars.filter(b=>b.on<=on).at(-1).n;
-    list.push({bar,voice:v,note:nm(n[2]),sign:kind(s||'',g&&g.length),len:+(n[1]*spq).toFixed(2),french:ch,seen,at:+t.toFixed(1)}); }
+    list.push({bar,voice:v,midi:n[2],note:nm(n[2]),sign:kind(s||'',g&&g.length),len:+(n[1]*spq).toFixed(2),french:ch,seen,at:+t.toFixed(1)}); }
   list.sort((a,b)=>a.at-b.at||a.voice-b.voice); out[id]=list;
   console.log(id, list.length, 'changed', list.filter(x=>x.french).length);
   for(const x of list) console.log(' bar',x.bar,'v',x.voice,x.note,x.sign,x.len+'s',x.french?'FRENCH':'', x.french&&!x.seen?'NOT SEEN':'', x.at);

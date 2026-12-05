@@ -3,9 +3,13 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
-## Waiting for the owner's ear (Sounds, high): the French harpsichord, D1450-D1451 (4-5 December 2026, night)
+## Waiting for the owner's ear (Sounds, high): full tempo control, D1480-D1481 (5 December 2026)
 
-Listening page only, nothing in the game: Goldberg Aria bars 1-16 and Sinfonia 5 bars 9-17, A today / B Bach's printed ornaments in the French manner / C B plus spread chords and ringing bass: https://claude.ai/artifact/7npkWpHqChgPpwgkkDy3p8. The question: B into the harpsichord, and C with it? Recommendation: B yes, C if liked in both. French Suite 5 needs its printed signs read in first. Report: docs/reports/FRENCH-HARPSICHORD-PAGE.md.
+Built on the dev branch, not deployed (version untouched): the TEMPO slider on every piece card (play.html, pick a piece, right column under YOUR VOICE and in the PLAY pop-up). Listening page, today's vs the drummer/texture/effects following the played tempo, at 60% and 150% on three fugues: https://claude.ai/artifact/2hnDsCeZQKTVrZzoHsyotN. The follow-the-tempo change is the only sound change; at the default tempo A and B are identical. Decide: ship the slider with it, or the slider alone (then the drum fills stay planned for the default tempo). Open: LISTEN's slider and the card do not yet share floor and ceiling; a hit-timing sweep of every piece's fastest bar at its ceiling; a deploy (version bump) once heard.
+
+## Waiting for the owner's ear (Sounds, high): the French harpsichord, round two, D1450-D1452 (5 December 2026)
+
+Listening page only, nothing in the game: https://claude.ai/artifact/7npkWpHqChgPpwgkkDy3p8 (version 2). Round one was "robotic and too identical"; B2 makes each trill and mordent its own performance, shaped by its place in the music. The question: is B2 human enough to become the harpsichord's way of playing Bach's printed ornaments, and should C come with it? Report: docs/reports/FRENCH-HARPSICHORD-PAGE.md.
 
 ## Waiting for the owner's ear (Sounds, high): the night's instrument repairs, D1405-D1406 (4-5 December 2026)
 
@@ -45,7 +49,7 @@ The owner again, 4 December: "Board is now a plain information page; questions g
 
 The owner, 4 December: "Board: hire professionals to work on the board (design, build). Parked; start nothing."
 
-## To do (Sounds, high): ornaments across the whole game (owner, 4 December 2026)
+## Low priority: ornaments across the whole game (owner, 4 December 2026; LOWERED 5 Dec: "Put ornaments across whole game as low priority and let's work on something else next")
 
 The owner, 4 December: "Ornaments are TWO jobs: (1) improve ornaments across the whole game, all or most instruments, maybe Bach's table only; (2) harpsichord-specific French practice (Couperin, Rameau) with richer ornament mechanics than other instruments. Board cards c1, c2." His answer (Q3, 4 December): start with the ornaments across the whole game; never call it 'Job 1' or 'Job 2'. His observations: mordents at a note's start are hard or impossible; any player ornament takes time to be recognised, so it cannot be placed at will; the player should be able to ornament, release, and ornament the same note again (impossible now). Related: the trills items below.
 

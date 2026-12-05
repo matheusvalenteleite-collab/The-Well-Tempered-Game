@@ -1,0 +1,19 @@
+# Strings: handoff for the two-thumb bow build (Pisendel, 5 Dec 2026)
+
+The owner said YES to building the two-thumb bow (via the coordinator, 5 Dec): listening page first, machine-checked; nothing to players. Quick taps without motion: slurred (my lean, he left it to us). Read first: docs/reports/STRINGS-FOR-THE-OWNER.md (what he expects), then the last two sections of docs/design/STRINGS-FREE-EXPRESSION.md (the mapping, fixes B and C, the leading-thumb louré). Sign reports "Pisendel (strings)"; owner reports plain English, no numbers or decision numbers. Decisions: D1478-D1479 left in this block, then claim a new one.
+
+## Plan check (done before handing off)
+- No separate pre-test: the listening page made first is the pre-test for what can be heard (louré vs plain slur, lifted vs on-string bow change, down- vs up-bow character). Comfort at speed and the reading of real thumbs can only be tried by playing, so the playable prototype follows in the developer view.
+- Risk to watch: a bow change decided only once the new thumb moves can sound late on fast notes. Decide at once when the thumb lands already moving (the speed estimate at landing); otherwise within about a third of the note, at most 0.25 s; no clear stroke = slur.
+
+## Order
+1. Sounds (sampled-note.ts bowCmd): a "louré" swell at a slurred note's start (a few dB over about a sixth of the note); a "lifted" bow change (a short gap, then the bite; the spiccato recording on short notes); down/up character on FreeBowLevel (down: slightly heavier start and a slight fade at constant speed; up: lighter start and a slight growth). Small, speed stays the main control.
+2. Listening page: render.cjs BOWLINE plays the line by script (the game's demonstration skips notes on I/4: don't use PLAYER). Add a BOWLINE_PASS=<flow|against|conv|div|today> that scripts each pass's two strokes, alternating thumbs (left thumb on even notes), and drives the pass decision through the same code as the game. Same passage as before (I/4 violin bars 14-22, cello bars 1-9). Extend tools/touch/strings-free/check.py: no dip in slurs, a dip and re-attack in on-string changes, a gap in lifted ones, a pulse at louré notes, plus every check it already makes. Encode with encode.sh (one gain per passage). Update the existing page https://claude.ai/artifact/B6HDuKB67UNXd88G1JBcnK (same file path in a new session: read it first with the Artifact tool, then publish by url).
+3. Playable: bow.ts a direction reader (a stroke counts after about 6 points of travel: fix C, also replaces the 0.8-point reversal threshold for bow changes on a held note) and a pass classifier (leading side × outgoing last direction × incoming first direction × landing speed → flow slur, louré, on-string change, lifted change); bowing.ts BowHand keeps its last stroke direction on screen (careful: positions along the bar are mirrored, + toward the screen's middle; convert to screen left/right by the thumb's side); play.ts the bowChange branch (where `carry` is decided under freeBowNow) waits for the classifier instead of always carrying (the new note enters as a slur, then the decision applies); fix B in BowHand.move (vibrato only within about 1.5 mm, 10 points, of the resting height and below a slide's vertical speed; else ease back to 0).
+4. Tests (test/d1470-free-bow.test.ts: the classifier's six cases, the thresholds), tsc, the full tier, push. Hit-tests only if the layout changes (it shouldn't).
+
+## Gotchas learned
+- render.cjs: under BOW/BOWLINE g.evMs is set to the audio clock (the demo's wall clock was inconsistent). BowHand times are ms on that clock.
+- touchNote (proto-game.ts) respects Play.bowDb/bow when given; the free bow's level lives on its own gain (bowDyn) in sampled-note.ts.
+- MECH.freeBow is on only for unlocked devices (new-mech.ts) and only on STRING CONSORT (bowing.ts freeBowNow).
+- The full tier takes about 4 minutes; run it in the background.

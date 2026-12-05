@@ -294,6 +294,12 @@ export interface OutBow {
   dir: -1 | 0 | 1;
   stillMs: number;
   colour: number;
+  /** D1470 (MECH.freeBow): the bow's level as it gives way (dB against today's); else 0. */
+  db?: number;
+  /** D1478 (THE FREE BOW): the bow's last stroke on the screen (+1 →, -1 ←, 0 none), the thumb's side, and when that stroke began (ms). */
+  sdir?: -1 | 0 | 1;
+  side?: "left" | "right";
+  strokeT?: number;
 }
 /** The bow giving way, read from its tracker at the landing (none: no bow there, today's join). */
 export const outBowOf = (b: BowTracker | undefined, t: number): OutBow | null => (b ? { moving: b.moving(t), dir: b.dir, stillMs: b.stillMs(t), colour: b.colour(t) } : null);
@@ -310,4 +316,246 @@ export function joinOf(out: OutBow | null, inDir: -1 | 0 | 1, sinceMs: number): 
   if (inDir === 0) return sinceMs >= BOW_TURN.joinDecideMs ? { kind: "change", aud: 1 } : { kind: "pending" };
   if (inDir === out.dir) return { kind: "carry" };
   return { kind: "change", aud: turnAudibility(out.stillMs + sinceMs) };
+}
+
+/**
+ * D1470-D1479, THE FREE BOW (MECH.freeBow: the developer view's STRING CONSORT; docs/design/STRINGS-FREE-EXPRESSION.md). D1383 lifted
+ * D508's cap: the player's own loudness is free. The bow's speed is now the note's LOUDNESS as well as its colour, one rising curve
+ * (a faster bow is louder and fuller; a slower one softer and airier), over FREE_BOW's range (about 18 dB): the way a violinist's
+ * bow speed makes the sound (Galamian's sounding point, speed and weight; Flesch). A thumb held still keeps its level for REST_AFTER_S,
+ * then the note settles softer (a bow drawn more and more slowly), never silent. The bar is the bow's length: its end stops the bow,
+ * so a loud stroke must turn sooner (a bow change), as on a violin. A small up-and-down rock of the holding thumb is the left hand's
+ * vibrato, the pitch following the thumb itself (vibFollow). Never a note added; never judged or scored.
+ */
+export const FREE_BOW = {
+  /** dB against today's sound at the bow speeds still, slow, normal, full and top (bar widths a second: BOW). */
+  dbStill: -8,
+  dbSlow: -4,
+  dbNormal: 0,
+  dbFull: 8,
+  dbTop: 10,
+  top: 4,
+  /** A level rising, falling while the bow moves, settling once still (s). */
+  riseTau: 0.07,
+  fallTau: 0.2,
+  restTau: 1.1,
+  /** A still thumb holds its level this long before it settles (a fast line tapped without sway keeps its level). */
+  restAfterS: 0.45,
+  /** A lifted line's level drifts back to today's over this (s) before its next détaché note takes it. */
+  relaxTau: 1.5,
+  /** The vibrato: cents per px of the thumb's rock about its own centre (followed over centreTau s), at most vibMax; under jitterPx nothing. */
+  vibCentsPerPx: 4,
+  vibMax: 40,
+  centreTau: 0.2,
+  jitterPx: 0.8,
+  /** D1478 (fix B): the vibrato only within restPx of the thumb's resting height and while its centre moves slower than slidePxS (a slide); else back to the written pitch over backTau. */
+  restPx: 10,
+  slidePxS: 60,
+  backTau: 0.05,
+} as const;
+
+/** D1470: the level (dB against today's) a bow speed asks for: one rising curve, log-linear between FREE_BOW's points. */
+export function levelDbOf(speed: number): number {
+  const F = FREE_BOW;
+  const pts: [number, number][] = [
+    [BOW.still, F.dbStill],
+    [BOW.slow, F.dbSlow],
+    [BOW.normal, F.dbNormal],
+    [BOW.full, F.dbFull],
+    [F.top, F.dbTop],
+  ];
+  if (!(speed > pts[0][0])) return F.dbStill;
+  for (let i = 1; i < pts.length; i++) {
+    const [s1, d1] = pts[i];
+    if (speed <= s1) {
+      const [s0, d0] = pts[i - 1];
+      return d0 + ((d1 - d0) * (Math.log(speed) - Math.log(s0))) / (Math.log(s1) - Math.log(s0));
+    }
+  }
+  return F.dbTop;
+}
+
+/** D1470: the colour (bow.ts layerMix: -1 the pp recording, 1 the ff) at a level: softer airier, louder fuller, the same curve. */
+export function colourOfDb(db: number): number {
+  if (!Number.isFinite(db)) return 0;
+  return db < 0 ? Math.max(-1, db / -FREE_BOW.dbStill) : Math.min(1, db / FREE_BOW.dbFull);
+}
+
+/** D1470: a lifted line's level `ms` after its last note let go: back toward today's (0 dB) over RELAX_TAU. */
+export function relaxDb(db: number, ms: number): number {
+  return db * Math.exp(-Math.max(0, ms) / 1000 / FREE_BOW.relaxTau);
+}
+
+/**
+ * D1470: one held note's free bow: its level from the bow's speed (levelDbOf), smoothed (a rise quick, a fall slower, a still bow's
+ * settling slowest and only after REST_AFTER_S), from `startDb` (a slur's carried level, a détaché note's line level).
+ */
+export class FreeBowLevel {
+  db: number;
+  private t: number;
+  private stillSince: number | null = null;
+  constructor(t0Ms: number, startDb = 0) {
+    this.db = startDb;
+    this.t = t0Ms;
+  }
+  /** The level at tMs for the bow's speed now (bar widths a second), `held` once past MIN_HOLD_S. */
+  step(tMs: number, speed: number, held: boolean): number {
+    const dt = Math.max(0, tMs - this.t) / 1000;
+    this.t = tMs;
+    if (!held) return this.db;
+    const F = FREE_BOW;
+    const still = !(speed > BOW.still);
+    if (!still) this.stillSince = null;
+    else if (this.stillSince === null) this.stillSince = tMs;
+    if (still && tMs - (this.stillSince ?? tMs) < F.restAfterS * 1000) return this.db;
+    const target = levelDbOf(speed);
+    const tau = target > this.db ? F.riseTau : still ? F.restTau : F.fallTau;
+    this.db = target + (this.db - target) * Math.exp(-dt / tau);
+    return this.db;
+  }
+}
+
+/**
+ * D1471: the left hand's vibrato from the holding thumb's height (px, down +): the pitch follows the thumb's rock about its own
+ * slowly-followed centre (up sharper), FREE_BOW.vibCentsPerPx, within ±vibMax; a wobble under jitterPx nothing; a slow drift none.
+ */
+export class VibFollow {
+  private c: number | null = null;
+  private t = 0;
+  private rest: number | null = null;
+  private cv = 0;
+  cents = 0;
+  push(tMs: number, y: number): number {
+    const F = FREE_BOW;
+    if (this.c === null) {
+      this.c = this.rest = y;
+      this.t = tMs;
+      return (this.cents = 0);
+    }
+    const dt = Math.max(0, tMs - this.t) / 1000;
+    this.t = tMs;
+    const c0 = this.c;
+    this.c = y + (this.c - y) * Math.exp(-dt / F.centreTau);
+    // D1478 (fix B): a slide (the thumb away from its resting height, or its centre on the move) is no vibrato: the note slid from stays in tune.
+    if (dt > 0) this.cv = Math.abs(this.c - c0) / dt;
+    if (Math.abs(y - this.rest!) > F.restPx || this.cv > F.slidePxS) return (this.cents *= Math.exp(-dt / F.backTau));
+    const d = this.c - y;
+    const a = Math.max(0, Math.abs(d) - F.jitterPx) * Math.sign(d);
+    return (this.cents = Math.max(-F.vibMax, Math.min(F.vibMax, a * F.vibCentsPerPx)));
+  }
+}
+
+/**
+ * D1478, THE TWO-THUMB BOW (THE FREE BOW; the owner's idea, 5 Dec: docs/design/STRINGS-FREE-EXPRESSION.md, "Two-thumb passes"). One
+ * bow lies across the whole phone: a thumb moving right (→, screen +1) draws a DOWN-BOW, moving left (←, -1) an UP-BOW, for both
+ * thumbs. A STROKE counts only after STROKE.minPx of travel (fix C: a resting thumb's wobble or a vibrato's sideways drift is no
+ * stroke, and no bow change on a held note). At a PASS (the note handed from one thumb to the other) the outgoing thumb's last stroke
+ * and the incoming thumb's first decide how the bow joins the notes (passOf). The incoming note enters at once as a slur; the decision
+ * comes with the new thumb's first stroke (at once for a thumb landing on the move), or, with none within the window, a slur.
+ */
+export const STROKE = {
+  /** Travel (px along the bar, about 1 mm) before a direction counts, and before a turn counts as a bow change. */
+  minPx: 6,
+  /** Back from the turn by this much (px): the thumb has left it (the stall's end). */
+  leavePx: 1.5,
+  /** A thumb landing on the move (brushPx within brushMs of the landing: a brush, not a settle) has its first stroke at once. */
+  brushPx: 3,
+  brushMs: 40,
+} as const;
+
+/** D1478: the pass's window and the shapes of its joins (s, dB). */
+export const PASS = {
+  /** The decision waits for the new thumb's first stroke at most a third of the note, and never more than maxS. */
+  share: 1 / 3,
+  maxS: 0.25,
+  /** The note given way to keeps sounding this long while the pass is undecided (a slur's own overlap), then slurs out. */
+  holdS: 0.05,
+  /** The louré: a swell of loureDb over about loureShare of the note (within loureMinS..loureMaxS), then back; never a dip. */
+  loureDb: 5,
+  loureShare: 1 / 5,
+  loureMinS: 0.08,
+  loureMaxS: 0.25,
+  /** The lifted bow change: the new note set down gapS after the landing (at most gapShare of the note; at least minGapS after the decision), with a bite; a note under spiccS the spiccato. */
+  gapS: 0.06,
+  gapShare: 0.25,
+  minGapS: 0.02,
+  spiccS: 0.3,
+  /** A stroke's own character: down-bow heavier at its start and easing at an even speed, up-bow lighter and growing (dB, s). */
+  startDb: 1.5,
+  startTau: 0.2,
+  driftDbPerS: 0.8,
+  driftMaxDb: 1.5,
+} as const;
+
+/** D1478: the four joins. flow: one bow, seamless; loure: one bow, each note gently pressed; change: a bow change on the string (détaché); lifted: a lifted bow change. */
+export type PassKind = "flow" | "loure" | "change" | "lifted";
+
+/**
+ * D1478, THE PASS CLASSIFIER. `path` the way the music travels across the phone (+1 left thumb to right, -1 right to left); `out`
+ * the outgoing thumb's last stroke (screen: +1 →, -1 ←; 0 none ever); `inn` the incoming thumb's first stroke (0 none in the window).
+ * The same way both: a slur, seamless when it follows the path (flow), pressed when against it (louré). Opposite ways: the thumbs
+ * converging (the outgoing one moving along the path, toward the other) a bow change on the string; diverging, a lifted one. A thumb
+ * that never strokes carries the bow on (a slur).
+ */
+export function passOf(path: 1 | -1, out: -1 | 0 | 1, inn: -1 | 0 | 1): PassKind {
+  if (inn === 0 || out === 0) return "flow";
+  if (inn === out) return inn === path ? "flow" : "loure";
+  return out === path ? "change" : "lifted";
+}
+
+/** D1478: the pass's decision window (ms) for a note of `noteS` s (unknown: the most). */
+export const passWindowMs = (noteS?: number): number => 1000 * Math.min(PASS.maxS, noteS !== undefined && noteS > 0 ? noteS * PASS.share : PASS.maxS);
+
+/** D1478: a stroke's character (dB added to the free bow's level) `e` s after it began, by its direction (screen: +1 down-bow, -1 up-bow). */
+export function strokeDb(dir: -1 | 0 | 1, e: number): number {
+  if (!dir || !(e >= 0)) return 0;
+  const P = PASS;
+  return dir * (P.startDb * Math.exp(-e / P.startTau) - Math.min(P.driftMaxDb, P.driftDbPerS * e));
+}
+
+/**
+ * D1478 (fix C), THE STROKE READER: one thumb's direction along its bar (px, any sign convention: the caller converts to the screen).
+ * `first` the first stroke (once STROKE.minPx from the landing), `dir` the stroke now; a turn counts once the thumb has come back
+ * STROKE.minPx from the furthest point (a smaller back-and-forth is ignored), reported with how long the bow lingered at the turn.
+ */
+export class StrokeReader {
+  first: -1 | 0 | 1 = 0;
+  dir: -1 | 0 | 1 = 0;
+  private origin: number;
+  private ext: number;
+  private extT: number;
+  private leaveT: number | null = null;
+  private t0: number;
+  constructor(t: number, pos: number) {
+    this.origin = this.ext = pos;
+    this.extT = this.t0 = t;
+  }
+  /** A new position: a turn returns { stallMs }, else null. */
+  push(t: number, pos: number): { stallMs: number } | null {
+    if (this.dir === 0) {
+      const go = Math.abs(pos - this.origin);
+      if (go >= STROKE.minPx || (go >= STROKE.brushPx && t - this.t0 <= STROKE.brushMs)) {
+        this.dir = this.first = Math.sign(pos - this.origin) as -1 | 1;
+        this.ext = pos;
+        this.extT = t;
+      }
+      return null;
+    }
+    const d = this.dir;
+    if ((pos - this.ext) * d > 0) {
+      this.ext = pos;
+      this.extT = t;
+      this.leaveT = null;
+      return null;
+    }
+    const back = (this.ext - pos) * d;
+    if (back >= STROKE.leavePx && this.leaveT === null) this.leaveT = t;
+    if (back < STROKE.minPx) return null;
+    const stallMs = Math.max(0, (this.leaveT ?? t) - this.extT);
+    this.dir = -d as -1 | 1;
+    this.ext = pos;
+    this.extT = t;
+    this.leaveT = null;
+    return { stallMs };
+  }
 }
