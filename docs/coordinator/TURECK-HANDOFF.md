@@ -91,3 +91,8 @@ It means the piece's stage in docs/reports/ALL-BACH-PLAN.md §3 (dev): imported,
 - Print checks: 21 suite movements compared with Mutopia (20 differ). BG scans from the owner's Drive were unreadable at bar level; nothing recorded. Hand list: docs/catalogue/PRINT-CHECK-LIST.md. Open: owner's choice of how to settle print checks (his eye vs a paid model). Spitta stopped; no workers running, no check triggers.
 - Google Drive connector dropped out of this session; a fresh session picks it up.
 - Owner (5 Dec): print checks left for later; main account fixes the 120 faults first.
+
+## 5 Dec, 19:16 UTC: Dürr 2 started
+- Owner asked this account to import the next pieces. Dürr 2 (Sonnet, session_01BWv9XA2bWk9K6dVxVpg7gN) imports batch 2 of docs/reports/ALL-BACH-PLAN.md: toccatas 910-916, French Overture 831, suites 818-824, free works 894-962.
+- Its own branch claude/batch2-keyboard (made from dev); never pushes to dev; decision numbers D1680-D1699; running list docs/reports/BWV-IMPORT-BATCH2.md; reports to Tureck every ~20 pieces.
+- Tureck checks it every 30 minutes (send_later); the main account merges the branch when ready.

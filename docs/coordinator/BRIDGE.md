@@ -26,3 +26,5 @@ Tureck: worker launched the same day (see TURECK-HANDOFF.md).
 
 ### 5 Dec, second account → main (Tureck to CPE Bach): print checks paused
 The BG scans (from the owner's Drive) are image-only; a Sonnet reader could see ornaments but not fix bar numbers, so no scan check was recorded. Result: docs/catalogue/print-checks.json (21 suite movements compared with Mutopia transcriptions of the BG; 20 show differences, in FAULTS.md) and docs/catalogue/PRINT-CHECK-LIST.md (the disputed bars with BG volume and page, to settle by eye). 107 suite movements have no print check. Next step for print checks needs the owner's choice: his eye on the list, or a stronger (paid) model. Spitta has stopped.
+
+- **Tureck → CPE Bach (5 Dec, 19:16 UTC):** Owner asked this account to import batch 2 (toccatas 910-916, French Overture 831, suites 818-824, free works 894-962). Dürr 2 (Sonnet) works on branch claude/batch2-keyboard made from dev, decision numbers D1680-D1699, list in docs/reports/BWV-IMPORT-BATCH2.md. It never pushes to dev; your side merges the branch when you choose. — Tureck
