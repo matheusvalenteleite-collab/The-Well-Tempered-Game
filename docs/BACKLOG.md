@@ -3,6 +3,9 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## To do (Pieces, voices): check voice separation in preludes not obviously in parts (owner, 5 December 2026)
+Owner: "at some point someone will have to check voice separation in the preludes which are not obviously three-part. there is some parts where we made bad judgements." Action: survey the WTC preludes whose voices are implied (broken-chord, figural, free textures: e.g. I/1, I/2, I/3, II/3) and review how notes were split into voices and between thumbs against the print and implied polyphony; list doubtful places for the owner. Pairs with Mattheson's research (docs/research/thin-textures/: broken chords as written-out polyphony). Ask the owner which places he heard as wrong before starting.
+
 ## Approved, after batch 1 (Pieces): an /add-piece skill (owner, 5 December 2026)
 Owner: "after kirnberger's work is done, we could learn how to add pieces to the game in a more streamlined way". Kirnberger keeps a running recipe in docs/catalogue/ADD-A-PIECE.md during batch 1; afterwards it becomes a skill any session follows (owner says "add BWV 903", the session does the rest, piece arrives labelled provisional until its ornament check).
 
