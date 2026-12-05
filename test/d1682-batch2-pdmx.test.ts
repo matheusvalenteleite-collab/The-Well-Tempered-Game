@@ -8,7 +8,7 @@ import { liteTabOf, MORE_SECTIONS } from "../src/bench/lite.ts";
 await loadExtras();
 // id, notes (voices + band voices), source folder, licence
 const P: [string, number, string, string][] = [
-  ["bwv914", 2980, "914", "Public Domain"], ["bwv927", 357, "927", "CC0"], ["bwv929", 297, "929", "CC0"],
+  ["bwv914", 2980, "914", "Public Domain"], ["bwv917", 654, "917", "CC0"], ["bwv927", 357, "927", "CC0"], ["bwv929", 297, "929", "CC0"],
   ["bwv931", 141, "931", "Public Domain"], ["bwv953", 904, "953", "CC0"], ["bwv961", 562, "961", "Public Domain"],
 ];
 test("D1682: in the MORE tab, provisional, with credit", () => {

@@ -2848,7 +2848,7 @@ const CU3_CANTUS: Spec[] = [
 
 /**
  * D1682: batch 2, works with no Mutopia file, from PDMX MusicXML (CC0, MuseScore users' notes; data/sources/bach-<bwv>/pdmx/). Every note the file holds, MORE tab only, PROVISIONAL
- * UNTIL ORNAMENT CHECK. BWV 953 (Fugue in C, three parts), 914 (Toccata in E minor), 927, 929, 931 (little preludes), 961 (Fughetta in C minor).
+ * UNTIL ORNAMENT CHECK. BWV 953 (Fugue in C, three parts), 914 (Toccata in E minor), 917 (Fantasia in G minor), 927, 929, 931 (little preludes), 961 (Fughetta in C minor).
  */
 const PDMX_B2: Spec[] = [
   {
@@ -2862,6 +2862,12 @@ const PDMX_B2: Spec[] = [
     dir: "bach-914", mutopia: 0, xml: "1938956.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/2728316/scores/1938956",
     xmlRanges: [[1, 142]], xmlVoices: ["1:1", "1:2|1:3|1:4", "2:5", "2:6|2:7|2:8"], voiceNames: ["Upper", "Upper inner", "Lower", "Lower inner"], entries: false, keepOrnaments: true,
     credit: "PDMX · MUSESCORE SCORE 1938956 BY SALUELS · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv917", collection: "keyboard", number: 208, title: "Fantasia in G minor, BWV 917", short: "FANTASIA G MINOR (917)", bwv: "917", key: "g",
+    dir: "bach-917", mutopia: 0, xml: "5990475.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/192342/scores/5990475",
+    xmlRanges: [[1, 61]], xmlVoices: ["1:1|2:1", "1:2", "2:5", "2:6|2:7"], voiceNames: ["Upper", "Upper inner", "Lower", "Lower inner"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 5990475 BY LAURENTIU B. · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
   },
   {
     id: "bwv927", collection: "little", number: 16, title: "Prelude in F major, BWV 927", short: "PRELUDE F MAJOR (927)", bwv: "927", key: "F",

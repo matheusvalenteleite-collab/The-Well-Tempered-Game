@@ -91,7 +91,7 @@ const REFERENCE: Record<string, number> = {
   "bwv943": 88,
   "bwv952": 84,
   "bwv953": 80,
-  "bwv914": 84,
+  "bwv914": 84, "bwv917": 66,
   "bwv927": 84,
   "bwv929": 76,
   "bwv931": 72,
