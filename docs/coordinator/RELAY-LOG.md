@@ -21,3 +21,4 @@ Newest first. Purpose: the consultant and the owner can check the coordinator di
 | 5 Dec | "primary account" three-job batch (DUB, articulation report, jazz piano) | 3 Sonnet workers on branch claude/second-account-batch | Sessions session_01BWv9XAaDHJvSTNbnJ2Z8fD (DUB), session_01BWv9X9ZScsgoBaP2zNaLjY (articulation), session_01BWv9XCuDazRjCzA5Sb1Mhz (jazz piano); not deployed, nothing on dev |
 | 5 Dec | (jazz piano worker note, no owner words) | owner | Jazz piano note and links passed on; asked Q24 (rolled chord) |
 | 5 Dec | (DUB worker note, no owner words) | owner | DUB links passed on; batch complete, final report given |
+| 5 Dec | "yes, and feel free to deploy Opus 5.5 workers where required; I need optimal coordination" | Opus 5.5 designer session_01BWv9XCR2w4tdTC2Qqrq6NU (DUB as real instrument spec) | Standing leave for Opus where design judgement is required; Sonnet builder follows from the spec |
