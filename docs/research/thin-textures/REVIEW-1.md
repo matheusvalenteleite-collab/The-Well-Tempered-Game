@@ -27,11 +27,11 @@ to sound. The format discipline (rules that find figures in the notes, with coun
   correctly (72 63 62 63 60 63...). Good.
 - **I/20:** counts agree within one or two (broken-chord eighths by leap: 71 + 87 against the claimed 72 + 88; repeated
   LH eighths 16, exact). Description of the opening is correct. Good.
-- **II/12: not reliable as written.** The profile counts 17 "sigh" pairs (a downbeat eighth falling a step). I find 4 per
-  voice on the beat; 18 only if any eighth in the lower voice counts. Worse, its own example, bar 11 (A♭/C to B♭/D♭), is
-  a *rising* step in the data (C/A♭, C/A♭, D♭/B♭), so it is not a sigh, and the rule "Bach slurs sighs in bars 11, 57f
-  and 60" mixes a rising slur with falling ones. One rule has an empty "why"; the only breath says "check in data". This
-  profile must be redone before it goes on a listening page, since it is one of the three proposed trials.
+- **II/12: one real error, since fixed.** Its own example, bar 11 (A♭/C to B♭/D♭), is a *rising* step in the data, so
+  the "falling sigh" rule did not cover Bach's slur there; the researcher has widened the rule to downbeat steps both ways.
+  *Correction:* this review first said the sigh count (about 16-17) did not match the data. That was my counting error:
+  I had missed the right hand's parallel thirds. Counting them, the right hand has 21 falling downbeat-eighth steps on any
+  beat, so the profile's count stands. The empty "why" and the breath marked "check in data" still need filling.
 - **II/1** (bar 21 bass slur, Tomita on Altnickol's lessons) and **II/5** (Tomita's triplet note) are quoted with a source;
   I find them plausible and consistent with what I know of the Henle prefaces. No page numbers, as the profiles admit.
 - **No fabrication found** in what I checked. The flags ("not verified") are honest. One inconsistency: GENERAL-RULES §3
@@ -113,7 +113,7 @@ it, but every trial clip must pass the masking check, because hold-over makes th
 
 - **I/20: keep.** Figure articulation alone, harpsichord, A = now, B = recipe. Add one piano clip with the modern values,
   so you can judge decision 1 by ear.
-- **II/12: keep, but only after the profile is redone** (sigh count, the bar-11 example, the breaths). It tests sighs and
+- **II/12: keep** (the bar-11 rule is now fixed; fill in its breaths). It tests sighs and
   galant grouping, which nothing else in the set does.
 - **I/2: change the test.** Instead of waiting for hold-over, compare A = now, B = recipe with the game's voice on lute or
   harp allowed to ring, C = B plus room sound. If B or C already "carries", hold-over can wait; if not, hold-over goes up
