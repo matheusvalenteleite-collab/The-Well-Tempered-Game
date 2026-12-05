@@ -32,3 +32,6 @@ One screen driven by the sound's roster and the piece's voice count. Mock-up str
 4. Pick logic: FIFO replacement when full; selection feeds the voice-to-instrument mapping used by playback; remembered in settings storage.
 5. Tests: pick sorting, skip rule, FIFO, remembered choice; no sound change, so no listening page needed.
 6. Do not add the screen behind a settings switch (owner's rule).
+
+## Long-run direction (D1774, owner)
+The stage background should eventually always show the chosen band, in sync with the music including the player's part. This needs a separate long study (animation drivers, per-band stages, frame cost). The picker's pixel characters are built as a reusable kit (`src/touch/band/` sprites keyed by instrument id) so that study can start from them.

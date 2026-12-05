@@ -3,7 +3,10 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
-## Designing (Sounds, menus): band character picker, PSYCH first (owner, 5 December 2026; Mizler, Sonnet, mock-ups, branch claude/band-picker, D1770-D1779)
+## Building (Sound, articulation): FIGURE RULES per piece, default only where it fits (owner, 5 December 2026; Agricola 3, Sonnet, dev, D1780-D1789)
+The owner: "make figure rules default for where it fits, and off for where game is better." Action: per-piece verdict table (docs/research/thin-textures/PER-PIECE-DEFAULT.md), starting from the 12 density flags; per-piece default; READING chip kept; release 3.87.
+
+## Building (Sounds, menus): band character picker, PSYCH first (owner, 5 December 2026; chose variant C, band room, and "choose best" for the rest, D1772-D1773; Mizler, Sonnet, building on branch claude/band-picker, D1770-D1779)
 The owner: "when you choose psych for a two part piece, you get an additional popup screen asking you to choose which two instruments, and this screen has a pictorial representation of psych and you choose the characters as in a snes or game boy game." Action: 2-3 mock-up variants (original pixel art) for the owner to choose; then a build, generalised to the other band sounds.
 
 ## Building (Menus): "NEW" button with an update digest by version; fuller digest in developer mode (owner, 5 Dec; D1720; Mattheson, Sonnet, branch claude/whats-new)
