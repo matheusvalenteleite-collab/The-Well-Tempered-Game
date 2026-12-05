@@ -3,6 +3,8 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Importing (Pieces): batch 3, trio sonatas 525-530 and 1036-1040 (owner, 5 Dec: "we can start some importing work in here as well"; D1671; Walther, Sonnet, branch claude/batch3-trio-sonatas, running list docs/reports/BWV-IMPORT-BATCH3.md; merged after layout A)
+
 ## Long run, always open (Film): raw material for a documentary, "like Get Back" (owner, 5 December 2026, D1670)
 A Sonnet "film crew" session archives each day on branch claude/film-archive, folder docs/film/: chronicle with the owner's exact words, scene candidates, screenshots and a short video of each new live version. The owner may add phone videos or voice notes in docs/film/owner/. Later options, not chosen yet: a weekly narrative by Opus; a backfill of the story so far; a brief for a human crew.
 
@@ -26,7 +28,7 @@ Five A/B clips (Invention 1 harpsichord and piano, Sinfonia 2, Duet 1 and Prelud
 ## To do (Game, high): "Rate your experience" on the score screen (owner, 5 December 2026)
 The owner: "add to the score screen, a 'Rate your experience' bit where any player who finishes a piece up until the end is able to choose between 1 to 5 stars, and that decision is logged in somewhere handled by the feedback people. This will be important in the long run to get more specialised feedback from me." Only after a piece played to the end; one optional tap, never in the way of the next play; each rating logged with piece, voice, sound, tempo, version, date. The log's owner: the coordinator (no feedback team yet). Open before building: where the log lives (the game is a static site with no server) and a privacy line (no names, no tracking). Design note and prototype first; builder slot after the strings and the trial page. Filed from Tureck (second account).
 
-## Designing (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026; again 5 Dec: "it's a mess!!! ... even more with the introduction of suites and partitas"; Kirnberger, Sonnet, making mock-ups)
+## Building (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026; again 5 Dec: "it's a mess!!! ... even more with the introduction of suites and partitas"; owner chose layout A, drill down, D1671; Kirnberger, Sonnet, building on claude/more-bach-redesign)
 Owner: "if we're going to have a lot of new music added to developer mode, we're going to have to completely restructure the MORE BACH selection system, because right now it's become hard to navigate." Action: design a new way to browse a large repertoire (by collection and genre, then work, then movement; search or quick jump), using the SAME organisation as the official catalogue (do the two together, one taxonomy). MORE BACH stays behind the ricercar. Prototypes at both phone sizes for the owner before building; hit-tests and selection-overlap after. Should land before Stage 1 imports beyond batch 1 reach players.
 
 ## To do (Pieces, voices): check voice separation in preludes not obviously in parts (owner, 5 December 2026)
