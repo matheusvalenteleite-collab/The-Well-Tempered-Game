@@ -3,6 +3,9 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Long run, always open (Film): raw material for a documentary, "like Get Back" (owner, 5 December 2026, D1670)
+A Sonnet "film crew" session archives each day on branch claude/film-archive, folder docs/film/: chronicle with the owner's exact words, scene candidates, screenshots and a short video of each new live version. The owner may add phone videos or voice notes in docs/film/owner/. Later options, not chosen yet: a weekly narrative by Opus; a backfill of the story so far; a brief for a human crew.
+
 ## Long run, always open (Video, Art of Fugue): Contrapunctus 14 combinations on YouTube (owner, 5 December 2026, D1644)
 Owner: "a youtube video on combinations of bach's subjects in that fugue, starting from where he left off, all the way into combinations involving the fourth subject, with all their due citations and references mentioned at all times, up until a few ones which we will eventually create ourselves... a project that is always ongoing but sometimes faster sometimes slower." The fault-counting and WILD bookkeeping are NOT part of it (D1643). Prior material: branch claude/wtc-fugue-composition-1hbjfb, docs/xiv/. Pace set by the owner. Owner: much more research is needed before any video is made; research comes first. Outline + research plan: Forkel (Sonnet, session_01G74UPBJjJ9Z2YM7zCar6GD), docs/xiv/video/OUTLINE.md on the fugue branch.
 

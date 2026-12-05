@@ -44,4 +44,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 
 **5 Dec (Agricola 2, Sonnet: FIGURE RULES as players' default, release 3.86):** D1650-D1659.
 
-**5 Dec (Hasse 2, Sonnet: easy fixes, D1641 repeats):** D1660-D1669. Next free: D1670.
+**5 Dec (Hasse 2, Sonnet: easy fixes, D1641 repeats):** D1660-D1669.
+**5 Dec (CPE Bach, coordinator: film crew):** D1670. Next free: D1671.
