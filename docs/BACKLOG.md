@@ -32,7 +32,7 @@ Hasse 2 (5 Dec, D1661): the skip already exists (the optional REPEAT key, develo
 ## Standing (Pieces): the owner's stars, docs/owner/STARS.md (owner, 5 December 2026)
 When the owner calls a piece promising, add it to docs/owner/STARS.md with his words; starred pieces go first through print check, voice split and dressing. First two: English Suite 3 Prelude (the long zoom-out camera, keep it) and English Suite 6 Gigue.
 
-## Building (Pieces, voices, high; Spitta, Sonnet, branch claude/suite-voice-split, D1730-D1739): suite gigues and other three-part movements imported as two voices (owner, 5 December 2026)
+## Building (Pieces, voices, high; Spitta, Sonnet, branch claude/suite-voice-split, D1730-D1739): suite gigues and other three-part movements. 8 fugal gigues MERGED to dev 5 Dec (D1730); next 826-6 and 828-1; chordal dances wait for a call on which lines are playable (stage 2 proposal in docs/reports/SUITE-VOICE-SPLIT.md) imported as two voices (owner, 5 December 2026)
 The owner: "many pieces which are obviously three-part sinfonias like the gigues in most partitas and suites, were mistreated as two voice." Checked: every suite movement of batch 1 (BWV 806-811, 812-815, 817, 825-830; D1540) is in data/touch/more-bach.json with 2 voices, one per staff, because the source files are two-staff keyboard scores. Action: split each staff into its real voices (the fugal gigues first: three voices, sometimes four), as done for the WTC; machine-check the split against the print; fold into stage 2 (Repair) of the ALL-BACH plan so later imports split by texture, not by hand.
 
 ## Idea (Listen mode): mixers and effects, as in the Ableton mode (owner, 5 December 2026)
