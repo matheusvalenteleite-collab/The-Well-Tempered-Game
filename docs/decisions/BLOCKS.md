@@ -17,3 +17,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (CPE Bach, coordinator):** D1500-D1509 (range file D1500-D1599.md). Other sessions: the next free tens after D1509.
 
 **5 Dec (d'Anglebert, harpsichord gestures; D1455-D1459 were reserved in D1454):** D1510-D1519 (D1500-D1509 collided with the coordinator's block; renumbered).
+
+**5 Dec (Pisendel, strings: the bow's length):** D1520-D1529.
