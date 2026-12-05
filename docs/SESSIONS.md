@@ -76,3 +76,4 @@ presses anything on GitHub (sessions merge their own deploy PRs by the API, D119
 | Keyboard suites print reading 2: Partita 4 onward | session_01G74UPC1QmvfyhVGavefQTu | RETIRED (Partitas 4 and 5 done); was: the print reading from Partita 4 (handoff at the top of docs/research/KEYBOARD-SUITES-PRINT-READING.md); Sonnet | none |
 | Keyboard suites print reading, from Partita 6 Toccata | session_01G74UPBxo27DuAP5bBBkAHS | RETIRED 1 Dec evening (handed off) | none |
 | BATCH3-NEXT design review | session_01G74UPCftYjGzSoxEeSSvFa | RETIRED as the hub on 1 Dec evening (replaced by the coordinator above) (Batch 3 rounds 1-3, the releases 3.61-3.63, D1190-D1198); messages to it go unread | (D1190-D1198 used) |
+| Quantz (thin-texture trial page) | builds the listening page in docs/research/thin-textures/TRIAL-PROPOSAL.md; D1570-D1579; owner approved a third builder while Kirnberger finishes (5 Dec) | running |
