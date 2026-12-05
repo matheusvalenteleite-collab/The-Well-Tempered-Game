@@ -58,3 +58,8 @@ These numbers are the outgoing coordinator's; the main account has its own list.
 - Owner, 5 Dec: Tureck stays his conversation partner and delegates long work ("you shouldn't be doing heavy jobs yourself").
 - Gabrieli (Opus 5.5, owner approved): session_01BWv9XBkKXoE95QB1CcitAh, DUB Kingston concepts, design only, docs/design/DUB-KINGSTON-CONCEPTS.md.
 - Project SCHMIEDER (catalogue), owner 5 Dec: brief docs/catalogue/PROJECT-SCHMIEDER.md. Kirnberger (Sonnet 5.5) session_01BWv9XCZgqbXPZxAoZVR3hj: inventory. Schmieder (Opus 5.5) session_01BWv9XBBPcwjfP1mpq7XtJg: plan, schema, mock-up. Owner approved three Opus sessions at once for this (over the cap of two).
+
+### DUB answers (5 Dec, on Gabrieli's DUB-KINGSTON-CONCEPTS.md)
+- No silencing: the player may not cut any voice Bach wrote (so concept A is out, and so is B's later cut layer).
+- The siren counts as sound: the repeats of a written note may bend in pitch.
+- Build of B (CATCH, easy version): the owner asked for more explanation first. Not approved yet.
