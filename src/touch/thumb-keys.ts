@@ -9,9 +9,12 @@
  * stops on the neighbour, the main note after `stopMs`. A first leg that runs on past `slideRows` is a slide, not an ornament: the
  * driver gives up (`abort`) and the slide plays as before. After an ornament, a rest of REARM_MS lets the same note take another.
  * Notes only from the print's own pitch and its neighbours (the game adds none; the player ornaments, D1493).
+ * D1455, THE TURN (cadence): back on the main note, a thumb running on past where it struck by `turnRows` (the far side from
+ * the first leg) plucks the other neighbour ("other"); its turn back, the main note again. Up, down past, back: upper, main,
+ * lower, main.
  */
 
-export type KeyEvent = "aux" | "main" | "abort" | null;
+export type KeyEvent = "aux" | "main" | "other" | "abort" | null;
 
 export interface KeyThresholds {
   /** px the thumb must travel along the bar for a leg (the shake's reach). */
@@ -28,6 +31,8 @@ export interface KeyThresholds {
   slideRows: number;
   /** Stopped on the neighbour this long: the main note (ms). */
   stopMs: number;
+  /** D1455: back on the main note, running on past where it struck by this many rows (the far side): the other neighbour. */
+  turnRows: number;
 }
 
 const REARM_MS = 60;
@@ -47,7 +52,7 @@ export class ThumbKeys {
   /** The first leg's way: 1 up (y decreasing), -1 down. */
   dir: 1 | -1 = 1;
   /** Which note sounds now. */
-  sounding: "main" | "aux" = "main";
+  sounding: "main" | "aux" | "other" = "main";
   /** Notes plucked in the ornament under way (the neighbour and the main notes after the strike). */
   notes = 0;
   /** Ornaments begun on this note. */
@@ -104,8 +109,17 @@ export class ThumbKeys {
       if (along > 0.75) (this.ext = p), (this.lastMove = t);
       // The first leg running on: a slide.
       if (this.notes === 1 && Math.abs(this.origin.y - y) > th.slideRows * th.rowPx) {
+        // Given up: no longer under way, so the slide's own moves reach the slide.
         this.dead = true;
+        this.started = false;
         return "abort";
+      }
+      // D1455: back on the main note and running on past where it struck, the far side: the other neighbour (a turn).
+      if (this.sounding === "main" && this.legDir !== this.dir && (y - this.origin.y) * this.dir > th.turnRows * th.rowPx) {
+        this.notes++;
+        this.lastMove = t;
+        this.sounding = "other";
+        return "other";
       }
       return null;
     }
@@ -115,21 +129,22 @@ export class ThumbKeys {
     this.ext = p;
     this.lastMove = t;
     this.notes++;
-    this.sounding = this.legDir === this.dir ? "aux" : "main";
+    // From a neighbour: the main note; from the main note: the neighbour on the leg's side (D1455: the far side's, after a turn).
+    this.sounding = this.sounding !== "main" ? "main" : this.legDir === this.dir ? "aux" : "other";
     return this.sounding;
   }
 
   /** Each frame: stopped on the neighbour, the main note; at rest after an ornament, ready for another. */
   tick(t: number): KeyEvent {
     if (this.dead || !this.started) return null;
-    if (t - this.lastMove < (this.sounding === "aux" ? this.th.stopMs : REARM_MS)) return null;
+    if (t - this.lastMove < (this.sounding !== "main" ? this.th.stopMs : REARM_MS)) return null;
     const was = this.sounding;
-    this.finished = this.notes + (was === "aux" ? 1 : 0);
+    this.finished = this.notes + (was !== "main" ? 1 : 0);
     this.started = false;
     this.sounding = "main";
     this.still = { ...this.ext, t };
     this.hist = [this.still];
     this.strikeT = -Infinity;
-    return was === "aux" ? "main" : null;
+    return was !== "main" ? "main" : null;
   }
 }

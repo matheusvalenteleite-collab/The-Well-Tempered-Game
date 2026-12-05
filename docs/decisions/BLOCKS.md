@@ -13,3 +13,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (strings with free expression):** D1470-D1479.
 
 **5 Dec (full-tempo build, moved up: the strings session holds D1470-D1479):** D1480-D1489.
+
+**5 Dec (d'Anglebert, harpsichord gestures; D1455-D1459 were reserved in D1454):** D1500-D1509.

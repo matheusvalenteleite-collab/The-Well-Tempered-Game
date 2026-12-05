@@ -7,7 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ThumbKeys, type KeyEvent } from "../src/touch/thumb-keys.ts";
 
-const TH = { reach: 4, quickMs: 50, steep: 1.5, settleMs: 25, rowPx: 40, slideRows: 0.7, stopMs: 250 };
+const TH = { reach: 4, quickMs: 50, steep: 1.5, settleMs: 25, rowPx: 40, slideRows: 0.7, stopMs: 250, turnRows: 0.5 };
 const start = () => new ThumbKeys({ x: 100, y: 200, t: 0 }, TH);
 
 /** Feed points every `dt` ms from (x, y0) to (x, y1); the events returned. */
@@ -80,6 +80,7 @@ test("a first leg running on past slideRows is a slide: abort, then nothing", ()
   const r = leg(k, 40, 200, 160, 60, 6);
   assert.deepEqual(r.evs, ["aux", "abort"]);
   assert.equal(k.dead, true);
+  assert.equal(k.started, false, "no longer under way: the slide's moves pass on to the slide");
   assert.equal(k.feed(100, 200, r.t + 20), null);
 });
 
@@ -94,4 +95,35 @@ test("after an ornament and a rest, the same note takes another", () => {
   assert.deepEqual(again.evs, ["aux"]);
   assert.equal(k.dir, -1);
   assert.equal(k.ornaments, 2);
+});
+
+test("D1455: up, down past the note, back: upper, main, lower, main (a turn)", () => {
+  const k = start();
+  const evs: KeyEvent[] = [];
+  let r = leg(k, 40, 200, 193, 24);
+  evs.push(...r.evs);
+  r = leg(k, r.t, 193, 222, 60);
+  evs.push(...r.evs);
+  r = leg(k, r.t, 222, 200, 40);
+  evs.push(...r.evs);
+  assert.deepEqual(evs, ["aux", "main", "other", "main"]);
+  assert.equal(k.notes, 4);
+});
+
+test("D1455: stopped on the lower note, the main note after stopMs", () => {
+  const k = start();
+  let r = leg(k, 40, 200, 193, 24);
+  r = leg(k, r.t, 193, 222, 60);
+  assert.deepEqual(r.evs, ["main", "other"]);
+  assert.equal(k.tick(r.t + 260), "main");
+  assert.equal(k.finished, 4);
+});
+
+test("D1455: a trill's turn back short of the far side stays a trill", () => {
+  const k = start();
+  let r = leg(k, 40, 200, 193, 24);
+  r = leg(k, r.t, 193, 205, 30);
+  assert.deepEqual(r.evs, ["main"]);
+  r = leg(k, r.t, 205, 193, 30);
+  assert.deepEqual(r.evs, ["aux"]);
 });

@@ -17,7 +17,17 @@ Code: `src/touch/thumb-keys.ts` (driver), `src/bench/game/thumb-keys-play.ts` (i
 `MECH.keysQuickMs`, `MECH.keysSettleMs`, `MECH.keysSlideRows`. Test: `test/d1453-thumb-keys.test.ts`. Page tools:
 `tools/touch/listening-session/keys-ab.cjs`, `keys-ab-check.cjs`, `build-keys-page.cjs`.
 
-## Step 2, proposed: the vocabulary (D1454)
+## Step 2, built (developer view): all eight gestures and the three repeat ways (D1455-D1459, D1500-D1502)
+
+The owner: "build all six". Built as in D1454 below (vertical = which notes, sideways = when and how long; chained in time, split
+across thumbs, never blended into one stroke). Machine-checked page covering all eight, A today against B new:
+https://claude.ai/artifact/8B8nSpygskZkPkrVj5CXuY (90 checks pass: every note a clear fundamental at its pitch, no hiss, no
+clipping, none dropped or added; each gesture's own test; variants differ; one solo line, so masking is N/A). The suspension and
+inégalité clips sound the same in A and B by design: the lean changes the verdict (the late note PERFECT), not the notes. The son
+coupé is checked against a control clip (the same note let go at the same moment). Repeat ways: D1500. Fixes found by the page:
+D1501, D1502. Tools: `keys8-ab.cjs`, `keys8-check.cjs`, `build-keys8-page.cjs`.
+
+## Step 2, the plan: the vocabulary (D1454)
 
 The ladder's vertical is pitch; sideways (sway) is free. So the two axes carry different things: **vertical = which notes** (the
 ornament's pitches), **sideways = when and how long** (the harpsichord's only expressive resource besides pitch: timing and length;
@@ -60,7 +70,7 @@ start trills by accident. So: two vocabularies, chained freely in time, split fr
 
 Options for a repeated section, chosen in the prototype: (i) the printed ornaments on both passes; (ii) the player may drop or
 replace a printed ornament on the repeat (the player's own ornament sounds instead, never marked wrong); (iii) the game varies the repeat by
-leaving its own printed ornaments to the player (it never adds any). Not built yet.
+leaving its own printed ornaments to the player (it never adds any). Built: D1500.
 
 ## Step 3, after the owner has heard 1 and 2: doubles
 

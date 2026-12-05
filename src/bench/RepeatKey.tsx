@@ -21,6 +21,7 @@ export function RepeatKey({ game }: { game: RefObject<ProtoGame | null> }) {
     return () => cancelAnimationFrame(raf);
   }, [game]);
   if (view === "none") return null;
+  const ways = game.current?.repeatWays() ?? 0;
   const press = (e: ReactPointerEvent) => {
     if (e.button > 0) return;
     e.preventDefault();
@@ -45,6 +46,8 @@ export function RepeatKey({ game }: { game: RefObject<ProtoGame | null> }) {
             <circle cx="5" cy="10.5" r="1.7" fill="currentColor" />
             <rect x="10" y="1" width="1.6" height="14" fill="currentColor" />
             <rect x="14.5" y="1" width="4.2" height="14" fill="currentColor" />
+            {/* D1500: the harpsichord's repeat way (1 the print again, 2 ornaments the player's own, 3 the print's ornaments left out): pips, no letters. */}
+            {view === "latched" && ways > 0 && [0, 1, 2].slice(0, ways).map((i) => <circle key={i} cx={23} cy={3 + i * 5} r="1.3" fill="currentColor" />)}
           </svg>
         </button>
       ))}

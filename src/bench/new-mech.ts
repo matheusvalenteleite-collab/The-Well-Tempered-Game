@@ -35,8 +35,9 @@ export function applyNewMech(): boolean {
   const on = !unlocked() || newMechStored();
   if (on) {
     // D1474: the developer view's STRING CONSORT bowed freely (THE FREE BOW, a prototype for the owner); every player as before.
-    // D1453: and its harpsichord's ornaments plucked by the thumb's own moves (THE THUMB'S KEYS).
-    lockMech({ bow: true, ...(unlocked() ? { freeBow: true, thumbKeys: true } : {}) });
+    // D1453: and its harpsichord's ornaments plucked by the thumb's own moves (THE THUMB'S KEYS). D1500: and REPEAT shown there
+    // (its three ways with the printed ornaments on the harpsichord, no settings switch to find first).
+    lockMech({ bow: true, ...(unlocked() ? { freeBow: true, thumbKeys: true, repeat: true } : {}) });
     setBowLayersWanted(true);
   }
   return on;
