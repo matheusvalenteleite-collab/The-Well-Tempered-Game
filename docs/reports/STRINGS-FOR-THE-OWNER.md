@@ -48,6 +48,32 @@ Earlier I proposed that "opposite directions = bow change, same direction = slur
 
 The game learns a thumb's direction only once it starts to move. So for the passes to work, **land already moving, or start moving the moment you land**. This is the brushing motion your thumbs fell into naturally. A thumb that lands and waits is a slur.
 
+## Which thumb leads changes the picture (added after your note)
+
+You're right: the arrow depends on which thumb plays first. When the music passes from the left thumb to the right, it travels rightward across the phone. When it passes from right to left, it travels leftward. That gives each pass a second meaning on top of the bow's direction: **do your strokes follow the music's path, or run against it?**
+
+| The music passes | Your strokes | What it is | What you hear |
+|---|---|---|---|
+| left → right | → → (following the path) | **one unbroken bow**, a down-bow | a seamless line, the notes melting into each other |
+| right → left | ← ← (following the path) | **one unbroken bow**, an up-bow | the same seamlessness, but light and growing |
+| left → right | ← ← (against the path) | **one bow, each note gently pressed**: what string players call *louré* or *portato* | the notes stay joined, but each one leans in softly: a pulse inside the slur, very Baroque |
+| right → left | → → (against the path) | the same pressed slur, on a down-bow | joined, each note leaning in, with more weight |
+| either way | → ← (toward each other) | **a bow change on the string** | the clean, connected détaché |
+| either way | ← → (away from each other) | **a lifted bow change** | separated, crisper, bounced when quick |
+
+Two more things shape every pass:
+
+- **How fast the new thumb is moving when it lands.** A gentle brush makes the joins smooth; a quick, hard brush accents the new note (a strong, bitten stroke). This is the same rule as on one thumb: speed is energy.
+- **Which bow the note gets is yours.** With converging thumbs, starting on the left gives the first note a down-bow; starting on the right gives it an up-bow. A violinist plans exactly this, putting the down-bows on the strong beats.
+
+**What I'd keep:** all of the above. Each is a real string stroke (seamless slur, pressed slur, détaché, lifted détaché, accent), each is a different motion of the thumbs, and none needs the two thumbs to time anything together.
+
+**What I'd leave out:** anything that needs both thumbs to move at exactly the same moment, or a gesture whose effect you couldn't hear at once, such as where along the bar you touch changing the tone colour. Too subtle for the ear, and too much to think about.
+
+**What I'm not sure of:** whether "with or against the path" is easy to feel while playing. The listening page will play the same passage each way. If the pressed slur feels like a puzzle, the fallback is simple: same direction = slur, and nothing more.
+
+*Pisendel (strings)*
+
 ## What I recommend
 
 Build it, keep everything else in the free bow as it is, and make a new listening page. The page will play one passage four ways (all slurred down-bow, all slurred up-bow, toward each other, away from each other) so you can hear the four characters before you play them.
@@ -56,3 +82,5 @@ Build it, keep everything else in the free bow as it is, and make a new listenin
 
 1. May I build this, with the listening page? I recommend yes.
 2. On quick notes that you simply tap without moving, should they be slurred together (smooth), or should each get its own bow (separate)? I lean toward slurred, so that separating them is your choice.
+
+*Pisendel (strings)*
