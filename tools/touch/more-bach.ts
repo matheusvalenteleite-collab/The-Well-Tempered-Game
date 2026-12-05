@@ -128,6 +128,8 @@ interface Spec {
   unfold?: true;
   /** D1121: a sign written on a tied note's continuation restrikes the note there, the sign on it (tools/wtc/lily.py SIGN_SPLITS_TIE): BWV 645's trills on tied-in notes. */
   signSplitsTie?: true;
+  /** D1680: LilyPond's \\skip leaves the duration of the next bare note alone (tools/wtc/lily.py SKIP_KEEPS_DURATION): BWV 910. */
+  skipKeepsDur?: true;
   /** D1154: ornaments and fermatas the edition draws as `^\\markup{\\musicglyph #"scripts.mordent"}` read as the signs they draw (tools/wtc/lily.py MARKUP_ORNAMENTS): Gréco's BWV 614, nine drawn ornaments the reader did not see. */
   markupOrnaments?: true;
   /** D1121: each sign kept on the voice the edition writes it in (BWV 645 bar 20: the hymn's appoggiatura on the E♭ the right hand also strikes), not the first voice holding that note. */
@@ -1222,6 +1224,41 @@ const ITALIAN_CONCERTO: Spec[] = BWV971_MOVEMENTS.map(([name, , mid], i): Spec =
   keepOrnaments: true,
   credit: "MUTOPIA PROJECT · TYPESET BY BORIS DUŠEK AND JAY ANDERSON FROM THE BACH-GESELLSCHAFT EDITION (1853) · CC BY-SA 3.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
 }));
+
+/**
+ * D1680: BATCH 2 of the all-Bach plan (docs/reports/ALL-BACH-PLAN.md), the rest of the keyboard works, by the /add-piece skill (developer MORE tab only; PROVISIONAL UNTIL THE ORNAMENT CHECK AND A SECOND WITNESS).
+ * TOCCATA IN F-SHARP MINOR, BWV 910: Mutopia 1814 (Imre Polik, from the Bach-Gesellschaft 1853; public domain; data/sources/bach-910/SOURCE.md). One score, five sections
+ * (the two staves carry the voices as drawn); the metre changes (4/4, 3/2, 4/4, 6/8) are kept as `meters`. The LilyPond has no \repeat volta.
+ */
+const BATCH2: Spec[] = [
+  {
+    id: "bwv910",
+    collection: "keyboard",
+    number: 200,
+    title: "Toccata in F-sharp minor, BWV 910",
+    short: "TOCCATA F♯ MINOR",
+    bwv: "910",
+    key: "f#",
+    dir: "bach-910",
+    mutopia: 1814,
+    lyDir: "mutopia/1814",
+    ly: "bwv910.ly",
+    score: 0,
+    mid: "bwv910.mid",
+    lyVoices: ["upper:1", "upper:2|upper|upper:3", "lower|lower:1|lower:2|lower:3"],
+    voiceNames: ["Upper", "Middle", "Lower"],
+    meters: [
+      { bar: 1, meter: "4/4" },
+      { bar: 19, meter: "3/2" },
+      { bar: 48, meter: "4/4" },
+      { bar: 135, meter: "6/8" },
+    ],
+    entries: false,
+    keepOrnaments: true,
+    skipKeepsDur: true,
+    credit: "MUTOPIA PROJECT · TYPESET BY IMRE POLIK FROM THE BACH-GESELLSCHAFT EDITION (1853) · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+];
 
 /**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
@@ -2760,7 +2797,7 @@ const CU3_CANTUS: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -3108,10 +3145,11 @@ const ticks = (f: string) => {
   return Math.round((n / d) * 4 * TPQ);
 };
 
-export function readLy(path: string, score = 0, asWritten = true, signSplitsTie = false, markupOrnaments = false): LyScore {
+export function readLy(path: string, score = 0, asWritten = true, signSplitsTie = false, markupOrnaments = false, skipKeepsDur = false): LyScore {
   const args = ["-I", `${ROOT}tools/touch/lily_json.py`, path, String(score)];
   if (asWritten) args.push("--as-written");
   if (signSplitsTie) args.push("--sign-splits-tie");
+  if (skipKeepsDur) args.push("--skip-keeps-dur");
   if (markupOrnaments) args.push("--markup-ornaments");
   return JSON.parse(execFileSync("python3", args, { encoding: "utf8", maxBuffer: 64 << 20 }));
 }
@@ -3177,7 +3215,7 @@ const KERN_SIGN: Record<string, string> = { "trill-mark": "T", trill: "T", start
 
 export function readPiece(s: Spec): Read {
   const dir = s.lyDir ? `${SRC}${s.dir}/${s.lyDir}/` : `${SRC}${s.dir}/mutopia/${s.mutopia}/`;
-  const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1", s.markupOrnaments ?? false) : null;
+  const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1", s.markupOrnaments ?? false, s.skipKeepsDur ?? false) : null;
   const m = s.mid ? readMidi(readFileSync(`${dir}${s.mid}`)) : null;
   const k = m ? TPQ / m.division : 1;
   const cutBars = (on: number): number | null => {

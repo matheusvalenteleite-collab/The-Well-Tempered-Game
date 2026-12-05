@@ -72,6 +72,8 @@ const REFERENCE: Record<string, number> = {
   "bwv903-2": 76,
   // D1590: the Italian Concerto (editorial, quarter notes a minute; the print marks no tempo words beyond the movement names): I [Allegro] 2/4 at
   // ♩ = 112; II Andante 3/4 at ♩ = 60 (the semiquavers of the right hand about 4 a second); III Presto 2/2 at 𝅗𝅥 = 88. Harpsichordists take about these.
+  // D1680: Toccata in F-sharp minor, BWV 910 (editorial, quarter notes a minute; the print marks no tempo).
+  bwv910: 80,
   "bwv971-1": 112, "bwv971-2": 60, "bwv971-3": 176 /* 𝅗𝅥 = 88 */,
   // D754: the Albinoni Fugue (harpsichordists about ♩ 66-80).
   "bwv951": 72,
