@@ -7,3 +7,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **4 Dec night (Coordinator 4):** night revamp D1400-D1449; French ornament research D1450-D1459.
 
 **5 Dec (full-tempo design session):** D1460-D1469.
+
+**5 Dec (full-tempo build):** D1470-D1479.
