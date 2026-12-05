@@ -2760,7 +2760,72 @@ const CU3_CANTUS: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+/**
+ * D1700: the ORGAN TRIO SONATAS, BWV 525-530 (batch 3 of the all-Bach plan; developer MORE tab only; the "TRIO SONATAS" shelf), every movement, each sonata one work
+ * (a folder of its movements, `suite<bwv>` sections in lite.ts). BWV 528 and 529 from the Mutopia Project's public-domain LilyPond (data/sources/bach-528, bach-529);
+ * the rest from the sources named in docs/reports/BWV-IMPORT-BATCH3.md. Three staves, three lines (right hand, left hand, pedal): no divisi. The pieces take the
+ * organ's own sound (chamberOrgan, the existing default: nothing for the owner to hear first). PROVISIONAL UNTIL THE ORNAMENT CHECK: the credit says so.
+ */
+const ORGAN_THREE = ["Right hand", "Left hand", "Pedal"];
+const TRIO_SONATAS_MUTOPIA: Spec[] = [
+  ...(
+    [
+      ["I. Adagio – Vivace", "4/4", "SonataIV.mid", 0],
+      ["II. Andante", "4/4", "SonataIV-1.mid", 1],
+      ["III. [Un poco] Allegro", "3/8", "SonataIV-2.mid", 2],
+    ] as [string, string, string, number][]
+  ).map(([name, , mid, score], i): Spec => ({
+    id: `bwv528-${i + 1}`,
+    collection: "keyboard",
+    number: 300 + i,
+    title: `Trio Sonata No. 4 in E minor, BWV 528: ${name}`,
+    short: `TRIO SONATA 4 ${["I", "II", "III"][i]}`,
+    bwv: `528/${i + 1}`,
+    key: "e",
+    dir: "bach-528",
+    mutopia: 780,
+    lyDir: "mutopia/780",
+    ly: "SonataIV-lys/SonataIV.ly",
+    score,
+    mid,
+    lyVoices: ["right", "left", "feet"],
+    // The Adagio is four bars of 4/4, the Vivace 3/4 from bar 5 (the print's own change: \\time 3/4).
+    ...(i === 0 ? { meters: [{ bar: 1, meter: "4/4" }, { bar: 5, meter: "3/4" }] } : {}),
+    voiceNames: ORGAN_THREE,
+    entries: false,
+    keepOrnaments: true,
+    credit: "MUTOPIA PROJECT · TYPESET FROM THE NEUE BACH-AUSGABE (BA 5057) · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  })),
+  ...(
+    [
+      ["I. Allegro", "bwv529.mid", 0, "rightOne", "leftOne", "pedalOne"],
+      ["II. Largo", "bwv529-a4-1.mid", 2, "rightTwo", "leftTwo", "pedalTwo"],
+      ["III. Allegro", "bwv529-a4-2.mid", 4, "rightThree", "leftThree", "pedalThree"],
+    ] as [string, string, number, string, string, string][]
+  ).map(([name, mid, score, r, l, p], i): Spec => ({
+    id: `bwv529-${i + 1}`,
+    collection: "keyboard",
+    number: 310 + i,
+    title: `Trio Sonata No. 5 in C major, BWV 529: ${name}`,
+    short: `TRIO SONATA 5 ${["I", "II", "III"][i]}`,
+    bwv: `529/${i + 1}`,
+    key: "C",
+    dir: "bach-529",
+    mutopia: 703,
+    lyDir: "mutopia/703",
+    ly: "bwv529.ly",
+    score,
+    mid,
+    lyVoices: [r, l, p],
+    voiceNames: ORGAN_THREE,
+    entries: false,
+    keepOrnaments: true,
+    credit: "MUTOPIA PROJECT · TYPESET FROM THE EDITION PETERS 8656 · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  })),
+];
+const TRIO_SONATAS: Spec[] = [...TRIO_SONATAS_MUTOPIA];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
