@@ -65,3 +65,11 @@ Checks to print on the page: note counts per clip, each part alone clear (fundam
 **Page:** https://claude.ai/artifact/SNhFfvDUmRUJAsbpRni1tC (change, violin alone, still O/N/M, bass O/N/F; lifted dropped: −3.6 dB, below the bar).
 
 **OWNER'S VERDICT (5 Dec, direct to Pisendel 4):** "audible bow much better now." Still top line: C (moving thumb) promising but "a bit shaky, the bowing not smooth enough in the sampled audio"; improve that before any playable prototype. Bass held still: B (the floor) a good conservative idea for beginners; wants an analogue of B for top lines held still: tap-and-hold sounds the music, but less beautifully than playing with the horizontals (sways). Next: (1) find and smooth C's shake (level/vibrato steps from the thumb's motion? layer crossfades?); (2) a floor for upper lines held still (no ring-off to silence; a plainer, flatter sustain), then a page C-smooth vs C and still-with-floor vs moving.
+
+## Pisendel 4, second round: smoother moving bow, floor for still top lines (D1560-D1563, 5 Dec)
+
+**Built (developer view, behind `AUDIBLE_BOW`):** D1560 a sway's turn inside a held note is seamless (`inNote`: a 3 dB dip, no bite; sampled-note.ts/damping.ts); D1561 FreeBowLevel holds the level `levelHoldS` (0.18 s) through a turn; D1562 a top line held still falls to a floor, not to silence (`topFloor`); D1563 a change read later than `joinLateMs` (80 ms) after a note began (the join, and the first stroke on a carried bow, src/bench/bowing.ts) is seamless: this removed the sharp ~20 dB V 0.28 s into joined notes after a slow start. Tests in test/d1470-free-bow.test.ts.
+
+**Measured** (tools/touch/strings-audible, clip `smooth`, Fugue I/4 bars 14-22, voice 0; S still/ring-off, T still/floor, C moving/old, D moving/new): sudden dips (≥ 6 dB for 30 ms under the local level) C 20, D 0; level-step p90 4.8 → 1.6 dB; in the mix D 8.6 dB fuller at C's dips at the line's own pitch; floor: S's ends 38 dB under T's alone, 5.9 dB in the mix. Masking and note counts OK. (The dip measure uses the LOCAL level so the gesture's slow swell does not count as shake.)
+
+**Page (awaiting the owner's ear):** https://claude.ai/artifact/VkdHCkujyF7GUyr4iV2NJm. Next after his verdict: a playable prototype of the moving bow; T is the beginner's tap-and-hold for top lines.
