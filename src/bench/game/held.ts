@@ -6,6 +6,7 @@ import type { SynthHand } from "../synthing.ts";
 import { type Play, type Sounding, voicing } from "../../touch/chip.ts";
 import type { Shake } from "../../touch/ornament-play.ts";
 import { ShakeReader } from "../../touch/free-ornament.ts";
+import type { ThumbKeys } from "../../touch/thumb-keys.ts";
 import type { PianoTrill } from "../../touch/piano-trill.ts";
 import type { AccentWhy } from "../accent.ts";
 import { StrikeSlot } from "../../touch/hard-tap.ts";
@@ -61,6 +62,8 @@ export interface Held {
   tone?: { v: ReturnType<typeof voicing>; play: Play };
   /** D314: a shake under way on its note (D353: free-ornament.ts ShakeReader), the note it is on, the legs counted. */
   free?: { r: ShakeReader; note: number; legs: number };
+  /** D1453: the thumb's keys (the developer view's harpsichord, thumb-keys-play.ts). */
+  keys?: { k: ThumbKeys; note: number; main: number; aux?: number; rec?: Performed };
   /** D1396: a touch that landed again on a note its thumb had let go, still sounding in the score: silent until it shakes (an ornament as a fresh attack), judging nothing. */
   reland?: boolean;
   /** D353: when its note was struck (ms on the audio clock): the shake's landing. */
