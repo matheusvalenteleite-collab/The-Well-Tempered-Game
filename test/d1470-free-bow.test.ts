@@ -5,7 +5,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BOW, colourOfDb, FREE_BOW, FreeBowLevel, levelDbOf, relaxDb, VibFollow } from "../src/touch/bow.ts";
+import { BOW, colourOfDb, FREE_BOW, FreeBowLevel, levelDbOf, PASS, passOf, passWindowMs, relaxDb, STROKE, StrokeReader, strokeDb, VibFollow } from "../src/touch/bow.ts";
 import { BowHand, freeBowNow } from "../src/bench/bowing.ts";
 import { MECH } from "../src/bench/mechanics.ts";
 import { setPreset } from "../src/touch/sound.ts";
@@ -76,7 +76,126 @@ test("D1472-D1474: the glue: off by default; a free hand sends level and vibrato
   assert.ok((out.db ?? 0) > 3);
   const b = new BowHand(600, 0, 200, null, 0);
   b.joined(out, 600);
-  assert.equal(b.startDb, out.db, "the slur carries the level on");
+  assert.equal(b.startDb, out.db, "the slur carries the level on (no side: no stroke character)");
   const old = new BowHand(0, 0, 200);
   assert.equal(old.startDb, undefined, "the bow as before without THE FREE BOW");
+});
+
+test("D1478: the pass classifier: the same way a slur (seamless with the music's path, pressed against it); converging an on-string change, diverging a lifted one", () => {
+  // left thumb to right (path +1)
+  assert.equal(passOf(1, 1, 1), "flow", "→ → along the path: one down-bow, seamless");
+  assert.equal(passOf(1, -1, -1), "loure", "← ← against the path: the pressed slur");
+  assert.equal(passOf(1, 1, -1), "change", "→ ← converging: a bow change on the string");
+  assert.equal(passOf(1, -1, 1), "lifted", "← → diverging: a lifted bow change");
+  // right thumb to left (path -1)
+  assert.equal(passOf(-1, -1, -1), "flow", "← ← along the path: one up-bow, seamless");
+  assert.equal(passOf(-1, 1, 1), "loure", "→ → against the path");
+  assert.equal(passOf(-1, -1, 1), "change", "the right thumb ←, the left →: converging");
+  assert.equal(passOf(-1, 1, -1), "lifted", "diverging");
+  // no stroke: a slur
+  assert.equal(passOf(1, 1, 0), "flow");
+  assert.equal(passOf(-1, 0, 1), "flow");
+  assert.ok(Math.abs(passWindowMs(0.3) - 100) < 1e-9);
+  assert.equal(passWindowMs(3), PASS.maxS * 1000);
+  assert.equal(passWindowMs(), PASS.maxS * 1000);
+});
+
+test("D1478 (fix C): a direction counts after about 1 mm of travel; a smaller wobble is no stroke and no turn", () => {
+  const r = new StrokeReader(0, 100);
+  let turns = 0;
+  for (let t = 0; t < 1000; t += 16) if (r.push(t, 100 + (t % 32 ? 2.5 : -2.5))) turns++;
+  assert.equal(r.first, 0, "a ±2.5 px wobble: no stroke");
+  assert.equal(turns, 0);
+  const s = new StrokeReader(0, 100);
+  s.push(48, 100 + STROKE.minPx - 1);
+  assert.equal(s.first, 0);
+  s.push(64, 100 + STROKE.minPx);
+  assert.equal(s.first, 1);
+  s.push(80, 140);
+  assert.equal(s.push(96, 140 - STROKE.minPx + 1), null, "back under 1 mm: no turn");
+  assert.ok(s.push(112, 140 - STROKE.minPx), "back 1 mm: a turn");
+  assert.equal(s.dir, -1);
+  assert.equal(s.first, 1);
+  // a thumb landing on the move (a brush): its first stroke at once
+  const b = new StrokeReader(0, 100);
+  b.push(16, 100 - STROKE.brushPx);
+  assert.equal(b.first, -1);
+  const late = new StrokeReader(0, 100);
+  late.push(STROKE.brushMs + 16, 100 - STROKE.brushPx);
+  assert.equal(late.first, 0, "a slow settle after the landing is no brush");
+});
+
+test("D1478: a stroke's character: down-bow heavier at the start and easing, up-bow lighter and growing; small", () => {
+  assert.ok(strokeDb(1, 0) > 1 && strokeDb(-1, 0) < -1);
+  assert.ok(strokeDb(1, 3) < 0 && strokeDb(-1, 3) > 0);
+  for (const e of [0, 0.1, 0.5, 1, 3, 10]) assert.ok(Math.abs(strokeDb(1, e)) <= 2 && Math.abs(strokeDb(-1, e)) <= 2);
+  assert.equal(strokeDb(0, 1), 0);
+});
+
+test("D1478 (fix B): the vibrato only near the resting height: a slide's note keeps its pitch", () => {
+  const v = new VibFollow();
+  let peak = 0;
+  for (let t = 0; t <= 600; t += 8) v.push(t, 200 + 5 * Math.sin((2 * Math.PI * 5.5 * t) / 1000));
+  for (let t = 608; t <= 900; t += 8) peak = Math.max(peak, Math.abs(v.push(t, 200 + 5 * Math.sin((2 * Math.PI * 5.5 * t) / 1000))));
+  assert.ok(peak > 8, `a rock in place still a vibrato: ${peak}`);
+  const w = new VibFollow();
+  let last = 0;
+  for (let t = 0; t <= 400; t += 8) last = w.push(t, 200 + Math.min(60, (t / 1000) * 400));
+  assert.ok(Math.abs(last) < 1, `a slide of 60 px: the pitch back to the written note (${last} cents)`);
+});
+
+/** A free hand on the `side` thumb stroking `dir` on the screen (+1 →) at `pxS` from tMs for `ms`, recording what its sounds hear. */
+const stroke = (h: BowHand, side: "left" | "right", dir: 1 | -1, t0: number, ms: number, cmds: BowCmd[], from = 110) => {
+  const sd = { bow: (c: BowCmd) => cmds.push(c), stop: () => {} } as never;
+  const sg = side === "left" ? 1 : -1;
+  for (let t = t0 + 16, x = from; t <= t0 + ms; t += 16) h.move(t, (x += sg * dir * 4), [sd], undefined, 300);
+};
+
+test("D1478: a pass through the glue: decided by the new thumb's first stroke; the notes given way to let go as the pass asks", () => {
+  for (const [lDir, rDir, want, how] of [
+    [1, 1, "flow", "slur"],
+    [-1, -1, "loure", "slur"],
+    [1, -1, "change", "bow"],
+    [-1, 1, "lifted", "bow"],
+  ] as const) {
+    const a = new BowHand(0, 110, 200, null, 0, "left");
+    stroke(a, "left", lDir, 0, 400, []);
+    const out = a.out(400)!;
+    assert.equal(out.sdir, lDir);
+    assert.equal(out.side, "left");
+    const stops: (string | undefined)[] = [];
+    const give = [{ stop: (_: unknown, h?: string) => stops.push(h) }] as never[];
+    const b = new BowHand(400, 110, 200, null, 0, "right");
+    b.joined(out, 400, give, 0.25);
+    assert.equal(stops.length, 0, "the note given way to sounds on while undecided");
+    const cmds: BowCmd[] = [];
+    stroke(b, "right", rDir, 400, 64, cmds);
+    assert.equal(b.passKind, want, `${lDir} ${rDir}`);
+    assert.deepEqual(stops, [how]);
+    if (want === "loure") assert.ok(cmds.some((c) => c.kind === "loure"));
+    if (want === "change") assert.ok(cmds.some((c) => c.kind === "change" && c.aud === 1));
+    if (want === "lifted") assert.ok(cmds.some((c) => c.kind === "lifted" && c.spicc), "a short note bounced");
+    if (want === "flow") assert.ok(!cmds.some((c) => c.kind === "change" || c.kind === "loure" || c.kind === "lifted"));
+  }
+});
+
+test("D1478: a thumb landing still: the pass a slur (the quick taps slurred); the note given way to slurs out after PASS.holdS", () => {
+  const a = new BowHand(0, 110, 200, null, 0, "left");
+  stroke(a, "left", 1, 0, 300, []);
+  const stops: (string | undefined)[] = [];
+  const b = new BowHand(300, 110, 200, null, 0, "right");
+  b.joined(a.out(300)!, 300, [{ stop: (_: unknown, h?: string) => stops.push(h) }] as never[], 0.2);
+  const cmds: BowCmd[] = [];
+  const sd = { bow: (c: BowCmd) => cmds.push(c) } as never;
+  b.tick(300 + PASS.holdS * 1000 + 1, [sd]);
+  assert.deepEqual(stops, ["slur"]);
+  assert.equal(b.passKind, null);
+  b.tick(300 + passWindowMs(0.2) + 1, [sd]);
+  assert.equal(b.passKind, "flow");
+  assert.ok(!cmds.some((c) => c.kind === "change" || c.kind === "lifted"));
+  // the same thumb again (lift and land): no pass
+  const c = new BowHand(600, 110, 200, null, 0, "right");
+  const st2: (string | undefined)[] = [];
+  c.joined(b.out(600)!, 600, [{ stop: (_: unknown, h?: string) => st2.push(h) }] as never[]);
+  assert.deepEqual(st2, ["slur"]);
 });

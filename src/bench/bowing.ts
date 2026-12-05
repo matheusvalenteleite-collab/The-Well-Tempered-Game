@@ -6,7 +6,7 @@
  * bow giving way (bow.ts joinOf). Nothing is judged or scored by it. Only STRING CONSORT is bowed (bowedNow): its violin, viola and
  * cello have the pp and ff layers (sampled.ts bowLayers); every other sound, and MECH.bow off, exactly as before.
  */
-import { BowTracker, colourOfDb, FreeBowLevel, joinOf, MIN_HOLD_S, outBowOf, VibFollow, type OutBow } from "../touch/bow.ts";
+import { BowTracker, colourOfDb, FreeBowLevel, joinOf, MIN_HOLD_S, outBowOf, PASS, passOf, passWindowMs, StrokeReader, strokeDb, turnAudibility, VibFollow, type OutBow, type PassKind } from "../touch/bow.ts";
 import type { Sounding } from "../touch/chip.ts";
 import { preset } from "../touch/sound.ts";
 import { MECH } from "./mechanics.ts";
@@ -28,24 +28,49 @@ export class BowHand {
   private vib: VibFollow | null;
   private sentDb = 0;
   private sentVib = 0;
-  constructor(tMs: number, pos: number, barPx: number, out: OutBow | null = null, startDb?: number) {
+  /** D1478 (THE FREE BOW): the thumb's side (its bar's + toward the screen's middle: → on the left thumb, ← on the right). */
+  readonly side: "left" | "right" | undefined;
+  private readonly sgn: 1 | -1;
+  /** D1478: the thumb's strokes (fix C), the bow's stroke now (screen: +1 down-bow →, -1 up-bow ←; since when, ms), the pass pending. */
+  private reader: StrokeReader | null;
+  private stroke: { dir: -1 | 0 | 1; t: number };
+  private pass: { path: 1 | -1; out: -1 | 0 | 1; give: readonly Sounding[]; at: number; winMs: number; noteS: number | undefined; done: boolean; gave: boolean } | null = null;
+  /** D1478: how the last pass into this note joined (the tests', the developer's). */
+  passKind: PassKind | null = null;
+  constructor(tMs: number, pos: number, barPx: number, out: OutBow | null = null, startDb?: number, side?: "left" | "right") {
     this.tr = new BowTracker(tMs, pos, barPx);
     this.join = null;
     this.free = startDb !== undefined ? new FreeBowLevel(tMs, startDb) : null;
     this.vib = this.free ? new VibFollow() : null;
     this.sentDb = startDb ?? 0;
+    this.side = side;
+    this.sgn = side === "right" ? -1 : 1;
+    this.reader = this.free ? new StrokeReader(tMs, pos) : null;
+    this.stroke = { dir: 0, t: tMs };
     if (out) this.joined(out, tMs);
   }
-  /** D1470: the level the note starts at (dB; THE FREE BOW), else undefined. */
+  /** D1470: the level the note starts at (dB; THE FREE BOW: D1478 with its stroke's character), else undefined. */
   get startDb(): number | undefined {
-    return this.free?.db;
+    return this.free ? this.sentDb : undefined;
   }
-  /** D1058: this thumb's note joined from `out` at tMs: a moving bow given way to, the join decided once this bow has a way (joinOf). */
-  joined(out: OutBow, tMs: number) {
-    // D1472 (THE FREE BOW): every handover a slur, the bow's level carried on (legato = passing the note; no timing of the bow).
+  /** D1478: the level to sound at tMs: the bow's speed's (FreeBowLevel) and the stroke's character (strokeDb). */
+  private levelAt(tMs: number): number {
+    return (this.free?.db ?? 0) + (this.side ? strokeDb(this.stroke.dir, (tMs - this.stroke.t) / 1000) : 0);
+  }
+  /**
+   * D1058: this thumb's note joined from `out` at tMs: a moving bow given way to, the join decided once this bow has a way (joinOf).
+   * D1478 (THE FREE BOW): `give` the notes given way to (left sounding while the pass is undecided), `noteS` the new note's length.
+   */
+  joined(out: OutBow, tMs: number, give: readonly Sounding[] = [], noteS?: number) {
+    // D1472 (THE FREE BOW): the bow's level carried on (legato = passing the note), the note entering as a slur. D1478: the bow's
+    // stroke carried too; from the other thumb, a PASS: decided by the two thumbs' strokes (passOf) once the new one strokes.
     if (this.free) {
-      this.free.db = this.sentDb = out.db ?? 0;
+      this.free.db = out.db ?? 0;
+      this.stroke = { dir: out.sdir ?? 0, t: out.strokeT ?? tMs };
+      this.sentDb = this.levelAt(tMs);
       this.sent = colourOfDb(this.free.db);
+      if (out.side && this.side && out.side !== this.side) this.pass = { path: out.side === "left" ? 1 : -1, out: out.sdir ?? 0, give, at: tMs, winMs: passWindowMs(noteS), noteS, done: false, gave: false };
+      else for (const sd of give) sd.stop(undefined, "slur");
       return;
     }
     if (joinOf(out, 0, 0).kind !== "pending") return;
@@ -67,13 +92,64 @@ export class BowHand {
       const c = this.vib.push(tMs, y);
       if (Math.abs(c - this.sentVib) > 0.5 || (c === 0 && this.sentVib !== 0)) (this.sentVib = c), sounds.forEach((s) => s.bow?.({ kind: "vib", cents: c }));
     }
+    // D1478 (fix C): the strokes; a turn of STROKE.minPx or more on the held note a bow change (a smaller back-and-forth nothing).
+    if (this.reader) {
+      const had = this.reader.first;
+      const turn = this.reader.push(tMs, pos);
+      const dir = (this.sgn * this.reader.dir) as -1 | 0 | 1;
+      if (turn) this.stroke = { dir, t: tMs };
+      if (turn && (tMs - this.tr.t0) / 1000 >= MIN_HOLD_S) {
+        const aud = turnAudibility(turn.stallMs);
+        sounds.forEach((s) => s.bow?.({ kind: "change", aud }));
+        say?.(`↔ BOW CHANGE on the held note (${dir > 0 ? "down-bow →" : "up-bow ←"})`);
+      } else if (!had && dir && (!this.pass || this.pass.done)) {
+        // The first stroke: a fresh note's bow; on a carried bow the other way (after its pass), a bow change.
+        if (this.stroke.dir && this.stroke.dir !== dir) sounds.forEach((s) => s.bow?.({ kind: "change", aud: 1 }));
+        if (this.stroke.dir !== dir) this.stroke = { dir, t: this.stroke.dir ? tMs : this.tr.t0 };
+      }
+    }
     this.apply(tMs, this.tr.move(tMs, pos), sounds, say);
+  }
+  /** D1478: the pass decided: the notes given way to let go (a slur, or a bow change), the new note's join sent. */
+  private decide(kind: PassKind, inn: -1 | 0 | 1, tMs: number, send: (c: Parameters<NonNullable<Sounding["bow"]>>[0]) => void, say?: (l: string) => void) {
+    const p = this.pass!;
+    p.done = true;
+    this.passKind = kind;
+    const bowChange = kind === "change" || kind === "lifted";
+    if (!p.gave) for (const sd of p.give) sd.stop(undefined, bowChange ? "bow" : "slur");
+    p.gave = true;
+    const n = p.noteS ?? 1;
+    if (kind === "loure") send({ kind: "loure", s: Math.max(PASS.loureMinS, Math.min(PASS.loureMaxS, n * PASS.loureShare)), db: PASS.loureDb });
+    else if (kind === "change") send({ kind: "change", aud: 1 });
+    else if (kind === "lifted") send({ kind: "lifted", gapS: Math.max(PASS.minGapS, Math.min(PASS.gapS, n * PASS.gapShare) - (tMs - p.at) / 1000), spicc: n < PASS.spiccS });
+    if ((bowChange || !this.stroke.dir) && inn) this.stroke = { dir: inn, t: tMs };
+    say?.(kind === "flow" ? "⌒ PASS: one bow, seamless" : kind === "loure" ? "⌒ PASS: one bow, the note pressed (louré)" : kind === "change" ? "↔ PASS: a bow change on the string" : "↔ PASS: a lifted bow change");
+  }
+  /** D1478: a pass still undecided as its note gives way or lifts: a slur (the notes given way to let go as one). */
+  private settle() {
+    const p = this.pass;
+    if (!p || p.done) return;
+    p.done = true;
+    this.passKind = "flow";
+    if (!p.gave) for (const sd of p.give) sd.stop(undefined, "slur");
+    p.gave = true;
   }
   tick(tMs: number, sounds: readonly Sounding[], say?: (l: string) => void) {
     this.apply(tMs, this.tr.tick(tMs), sounds, say);
   }
   private apply(tMs: number, evs: ReturnType<BowTracker["tick"]>, sounds: readonly Sounding[], say?: (l: string) => void) {
     const send = (c: Parameters<NonNullable<Sounding["bow"]>>[0]) => sounds.forEach((s) => s.bow?.(c));
+    // D1478: a pass waits for the new thumb's first stroke (within its window), the note given way to held only PASS.holdS.
+    const p = this.pass;
+    if (p && !p.done) {
+      const inn = (this.sgn * (this.reader?.first ?? 0)) as -1 | 0 | 1;
+      if (inn) this.decide(passOf(p.path, p.out, inn), inn, tMs, send, say);
+      else if (tMs - p.at >= p.winMs) this.decide("flow", 0, tMs, send, say);
+      else if (!p.gave && tMs - p.at >= PASS.holdS * 1000) {
+        for (const sd of p.give) sd.stop(undefined, "slur");
+        p.gave = true;
+      }
+    }
     const j = this.join;
     if (j && !j.done) {
       // (a thumb resting before its join, a prepared one: its way from the join on)
@@ -82,18 +158,21 @@ export class BowHand {
       else if (r.kind === "change") (j.done = true), send({ kind: "change", aud: r.aud }), say?.(`⌒ BOW CHANGE at the join: the other way (${r.aud < 0.2 ? "a quick turn, nearly seamless" : r.aud < 1 ? "a short stall" : "a stall: a fresh attack"})`);
     }
     for (const e of evs) {
+      // D1478 (fix C): under THE FREE BOW the stroke reader's turns are the bow changes (move), not the tracker's.
+      if (e.kind === "change" && this.free) continue;
       if (e.kind === "bite") send({ kind: "bite" }), say?.("⚡ BOW: a flick, a biting attack");
       else if (e.kind === "soft") say?.("BOW: a soft start, swelling in");
       else send({ kind: "change", aud: e.aud }), say?.(`↔ BOW CHANGE on the held note (stall ${e.stallMs} ms${e.aud < 0.2 ? ", nearly seamless" : ""})`);
     }
     if (this.free) {
       // D1470: the bow's speed the level and the colour, one curve (bow.ts levelDbOf, colourOfDb).
-      const db = this.free.step(tMs, this.tr.speed(tMs), (tMs - this.tr.t0) / 1000 >= MIN_HOLD_S);
+      this.free.step(tMs, this.tr.speed(tMs), (tMs - this.tr.t0) / 1000 >= MIN_HOLD_S);
+      const db = this.levelAt(tMs);
       if (Math.abs(db - this.sentDb) > 0.1) {
         this.sentDb = db;
         send({ kind: "level", db });
       }
-      const fc = colourOfDb(db);
+      const fc = colourOfDb(this.free.db);
       if (Math.abs(fc - this.sent) > 0.01) (this.sent = fc), send({ kind: "colour", c: fc });
       return;
     }
@@ -105,6 +184,7 @@ export class BowHand {
   }
   /** At the lift: a flick lifted within SPICC_LIFT_MS ends on the spiccato (true: the notes have ended themselves). */
   lift(tMs: number, sounds: readonly Sounding[], say?: (l: string) => void): boolean {
+    this.settle();
     if (this.tr.lift(tMs) !== "spicc" || !sounds.some((s) => s.bow)) return false;
     sounds.forEach((s) => s.bow?.({ kind: "spicc" }));
     say?.("• BOW: flick and lift, a spiccato");
@@ -113,6 +193,8 @@ export class BowHand {
   /** The bow as it gives way to the next note (for that note's join). */
   out(tMs: number): OutBow | null {
     const o = outBowOf(this.tr, tMs);
-    return o && this.free ? { ...o, db: this.free.db } : o;
+    if (!o || !this.free) return o;
+    this.settle();
+    return { ...o, db: this.free.db, sdir: this.stroke.dir, strokeT: this.stroke.t, ...(this.side ? { side: this.side } : {}) };
   }
 }

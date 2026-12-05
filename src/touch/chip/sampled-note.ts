@@ -785,36 +785,65 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
       const up = now + 0.009 + sh.still;
       a.setTargetAtTime(10 ** (sh.accentDb / 20), up, sh.a / 3);
       if (sh.accentDb) a.setTargetAtTime(1, up + sh.a, sh.accentS / 3);
-    } else if (cmd.kind === "spicc") {
-      const sp = bl?.spicc ? SAMPLED[bl.spicc] : null;
-      const sset = sp?.set;
-      const sn = sset ? nearestSample(sset, midi) : null;
-      const sr = sset && sn !== null ? loaded(sset, sn) : undefined;
-      if (!sp || !sset || sn === null || !sr) {
-        if (sset && sn !== null) loadOne(ctx, sset, sn);
-        return;
-      }
-      const rate = rateFor(sset, sn, baseHz) * 2 ** ((cents + (p.detune ?? 0)) / 1200);
-      const left = (noteInfo(sset, sn)?.len ?? 1) - sr.onset - (now - t) * rate;
-      if (left < 0.06) return;
-      stopped = true;
-      const s2 = bag.src(ctx.createBufferSource());
-      s2.buffer = sr.buffer;
-      s2.playbackRate.value = rate;
-      const sg = bag.add(ctx.createGain());
-      sg.gain.setValueAtTime(0, now);
-      sg.gain.setTargetAtTime(sp.gain / inst.gain, now, 0.004);
-      s2.connect(sg).connect(mix);
-      s2.start(now, sr.onset + (now - t) * rate);
-      for (const gn of [bowL.mf, bowL.pp, bowL.ff]) if (gn) (gn.gain.cancelScheduledValues(now), gn.gain.setTargetAtTime(0, now, 0.006));
-      for (const x of srcs) halt(x.src, now + 0.06);
-      const ring = left / rate;
-      if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(now);
-      else (g.gain.cancelScheduledValues(now), g.gain.setValueAtTime(levelAt(now), now));
-      g.gain.setTargetAtTime(0, now + ring, 0.02);
-      halt(s2, now + ring + 0.15);
-      for (const l of lfos) halt(l, now + ring + 0.2);
+    } else if (cmd.kind === "spicc") spiccAt(now, false);
+    else if (cmd.kind === "loure" && artic) {
+      // D1478, THE LOURÉ (a same-way pass against the music's path): the same bow, the new note gently pressed: a swell of
+      // cmd.db over cmd.s, then back (never a dip, never a new attack).
+      const a = artic.gain;
+      a.cancelScheduledValues(now);
+      a.setTargetAtTime(10 ** (cmd.db / 20), now, cmd.s / 6);
+      a.setTargetAtTime(1, now + cmd.s, cmd.s / 2);
+    } else if (cmd.kind === "lifted" && artic) {
+      // D1478, THE LIFTED BOW CHANGE (diverging thumbs): the bow off the string for cmd.gapS, then set down with a bite (the ff's
+      // front); a short note the consort's spiccato recording, fresh from its start (a bounced stroke).
+      const a = artic.gain;
+      const on = now + cmd.gapS;
+      a.cancelScheduledValues(now);
+      a.setTargetAtTime(0, now, 0.004);
+      if (cmd.spicc && spiccAt(on, true)) return;
+      a.setTargetAtTime(1, on, 0.005);
+      if (!bowL.ff) return;
+      setMix(1, on, 0.004);
+      biteEnd = on + BOW_ATTACK.biteS;
+      setMix(bowC, biteEnd, BOW_ATTACK.biteTau);
     }
+  };
+  /**
+   * D1057: the note ends on the consort's spiccato recording from `at`: from where the note is (a flick lifted), or `fresh` from the
+   * recording's start (D1478: a lifted stroke on a short note). False when there is none (or not loaded yet: asked for).
+   */
+  const spiccAt = (at: number, fresh: boolean): boolean => {
+    const sp = bl?.spicc ? SAMPLED[bl.spicc] : null;
+    const sset = sp?.set;
+    const sn = sset ? nearestSample(sset, midi) : null;
+    const sr = sset && sn !== null ? loaded(sset, sn) : undefined;
+    if (!bowL || !sp || !sset || sn === null || !sr) {
+      if (sset && sn !== null) loadOne(ctx, sset, sn);
+      return false;
+    }
+    const rate = rateFor(sset, sn, baseHz) * 2 ** ((cents + (p.detune ?? 0)) / 1200);
+    const from = sr.onset + (fresh ? 0 : (at - t) * rate);
+    const left = (noteInfo(sset, sn)?.len ?? 1) - from;
+    if (left < 0.06) return false;
+    stopped = true;
+    const s2 = bag.src(ctx.createBufferSource());
+    s2.buffer = sr.buffer;
+    s2.playbackRate.value = rate;
+    const sg = bag.add(ctx.createGain());
+    sg.gain.setValueAtTime(0, at);
+    sg.gain.setTargetAtTime(sp.gain / inst.gain, at, 0.004);
+    s2.connect(sg).connect(mix);
+    s2.start(at, from);
+    for (const gn of [bowL.mf, bowL.pp, bowL.ff]) if (gn) (gn.gain.cancelScheduledValues(at), gn.gain.setTargetAtTime(0, at, 0.006));
+    for (const x of srcs) halt(x.src, at + 0.06);
+    const ring = left / rate;
+    if (artic && fresh) (artic.gain.cancelScheduledValues(at), artic.gain.setTargetAtTime(1, at, 0.004));
+    if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(at);
+    else (g.gain.cancelScheduledValues(at), g.gain.setValueAtTime(levelAt(at), at));
+    g.gain.setTargetAtTime(0, at + ring, 0.02);
+    halt(s2, at + ring + 0.15);
+    for (const l of lfos) halt(l, at + ring + 0.2);
+    return true;
   };
   // D1308: the push's answer (Sounding.synth "push"): the three vowels crossfaded, the level kept (vox-bend.ts bendMix); flick and shake nothing.
   const vboxCmd = (cmd: SynthCmd) => {
