@@ -15,6 +15,7 @@
 import { PATCHES, presetById, slotOf, type Patch } from "./sound.ts";
 import { SAMPLED } from "./sampled.ts";
 import type { Character } from "./character.ts";
+import { bandBy } from "./band/picks.ts";
 
 /** How a voice is played: a keyboard's table, or the singers' way. */
 export type Kind = "harpsichord" | "piano" | "organ" | "sung" | "solo";
@@ -206,7 +207,7 @@ export function kindsOf(soundId: string, count: number): Kind[] {
     if (pr.id === "chamberOrgan" || pr.id === "organSampled") return "organ";
     if (pr.id === "vocalSynth") return "sung";
     if (pr.id === "soloVoices") return "solo";
-    const by = pr.by?.[count];
+    const by = bandBy(pr, count);
     const id = by ? by[Math.min(v, by.length - 1)][0] : pr.slots?.[slotOf(v, count)];
     return patchKind(id ? (PATCHES as Record<string, Patch>)[id] : null, count > 1 && v === count - 1);
   });
