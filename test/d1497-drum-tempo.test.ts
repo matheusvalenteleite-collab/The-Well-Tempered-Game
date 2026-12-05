@@ -6,12 +6,15 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { MECH, MECH_DEFAULTS } from "../src/bench/mechanics.ts";
 import { tempoOf } from "../src/touch/tempi.ts";
 import { setPlayedTempo } from "../src/touch/played-tempo.ts";
 import { kitBeat, stylesFor, type KitContext } from "../src/touch/drum-presets.ts";
 import { GRIDS, layoutOf } from "../src/touch/drum-grids.ts";
 import { FUGUES, beatOf, fugueById } from "../src/touch/fugue.ts";
 import { formOf } from "../src/touch/fugue-form.ts";
+
+MECH.drumFeel = true;
 
 /** The strokes of 16 beats from bar 9 at the slider's setting `k` (positions in beats from the first beat). */
 function strokes(id: string, style: string, k: number): { at: number; piece: string }[] {
@@ -74,4 +77,18 @@ test("D1497: the legacy characters pick their kit from the piece's own tempo, no
     }
     setPlayedTempo(f.id, null);
   }
+});
+
+test("D1497: players (MECH.drumFeel off) keep the old pattern selection, the kit and the feel follow the played tempo", () => {
+  assert.equal(MECH_DEFAULTS.drumFeel, false, "off in the defaults (the page switches it on for players, D1530)");
+  const id = "wtc1f16";
+  const own = JSON.stringify(stylesFor(id));
+  setPlayedTempo(id, tempoOf(id) * 2);
+  const old = (MECH.drumFeel = false, strokes(id, "poprock", 2).length);
+  const on = (MECH.drumFeel = true, strokes(id, "poprock", 2).length);
+  MECH.drumFeel = false;
+  assert.notEqual(old, on, "the flag changes the pattern at x2");
+  assert.equal(old, strokes(id, "poprock", 2).length, "off: stable");
+  setPlayedTempo(id, null);
+  assert.equal(JSON.stringify(stylesFor(id)), own);
 });
