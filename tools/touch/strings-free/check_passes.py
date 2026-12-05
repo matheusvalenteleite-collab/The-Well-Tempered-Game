@@ -6,7 +6,7 @@ Variants (render-passes.sh): T the free bow before the passes, R every thumb →
 2 the joins are what each pass claims (the player alone; each pass's kind from the render's own log; the envelope around the new
   note's start in frames of two periods of the lower pitch). The controls are the same notes played otherwise: R and L swap flow
   and louré at every pass, and T is the plain slur the owner heard on D1475's page (whose own joins already dip 5-9 dB on the
-  cello). Flow and louré: their dip below the old note within 1 dB of T's on average, 3 dB at worst. On-string change: 3 dB deeper
+  cello). Flow (Both> and Both<, D1495): its dip below the old note within 1 dB of T's on average, 3 dB at worst. On-string change: 3 dB deeper
   than flow at the same notes on average, and a re-attack of 4 dB. Lifted: a gap 6 dB deeper than flow on average and deeper at
   every note, except after a bounced note (shorter than 0.3 s: its spiccato rings on through the gap, as a bounced string does;
   counted). Louré: a pulse, its swell (the loudest 20 ms in its first 0.3 s or half, against its own level from half to nine
@@ -70,14 +70,14 @@ for clip in ("cello", "violin"):
             T = measure(L["T"]["x"], t, f0, nl)
             M.setdefault(k, []).append({"v": v, "t": round(t, 3), **measure(L[v]["x"], t, f0, nl), "dipT": T["dipPre"]})
     kinds = {v: sorted(set(k for k, _ in joins(L[v]))) for v in "RLCD"}
-    r["2 passes per variant"] = [kinds, set(kinds["R"]) == {"flow", "loure"} and set(kinds["L"]) == {"flow", "loure"} and kinds["C"] == ["change"] and kinds["D"] == ["lifted"]]
-    fl, lo, ch, li = M.get("flow", []), M.get("loure", []), M.get("change", []), M.get("lifted", [])
-    # the controls: T's slur at the same note, and flow at the same note (R and L swap flow and louré at every pass)
-    ft = {j["t"]: j for j in fl}
+    r["2 passes per variant"] = [kinds, kinds["R"] == ["flow"] and kinds["L"] == ["flow"] and kinds["C"] == ["change"] and kinds["D"] == ["lifted"]]
+    fl, ch, li = M.get("flow", []), M.get("change", []), M.get("lifted", [])
+    # the controls: T's slur at the same note, and flow (R: Both>) at the same note (D1495: Both> and Both< alike seamless)
+    ft = {j["t"]: j for j in fl if j["v"] == "R"}
     def vs(js, key, f):
         return [f(j, ft[j["t"]]) for j in js if j["t"] in ft]
     mean = lambda xs: float(np.mean(xs)) if xs else float("nan")
-    for nm, js in (("flow", fl), ("loure", lo)):
+    for nm, js in (("flow Both>", [j for j in fl if j["v"] == "R"]), ("flow Both<", [j for j in fl if j["v"] == "L"])):
         dd = [j["dipPre"] - j["dipT"] for j in js]
         r[f"2 {nm}: its dip against T's slur (mean, worst dB; >= -1, >= -3)"] = [[round(mean(dd), 1), round(min(dd), 1)], mean(dd) >= -1 and min(dd) >= -3]
     dd = vs(ch, "dipPre", lambda j, f: f["dipPre"] - j["dipPre"])
@@ -89,8 +89,6 @@ for clip in ("cello", "violin"):
     dd = vs(lg, "dipPre", lambda j, f: f["dipPre"] - j["dipPre"])
     r["2 lifted (not after a bounced note): gap deeper than flow (mean dB >= 6, every one >= 1; pairs)"] = [[round(mean(dd), 1), round(min(dd), 1) if dd else None, len(dd)], bool(dd) and mean(dd) >= 6 and min(dd) >= 1]
     r["2 lifted: after a bounced note (info: the bounce rings on)"] = [len(li) - len(lg), True]
-    lt = {j["t"]: j["swell"] for j in lo}; pr = [lt[j["t"]] - j["swell"] for j in fl if j["t"] in lt]
-    if pr: r["2 loure: a pulse, its swell over flow's at the same notes (mean dB, pairs; >= 1.5)"] = [[round(float(np.mean(pr)), 2), len(pr)], float(np.mean(pr)) >= 1.5]
     R.setdefault("joins", {})[clip] = M
     lv = {v: round(db(rms(L[v]["x"], mine[0][0], mine[-1][1])), 1) for v in VS}
     r["2 player's level alone dBFS (info)"] = [lv, True]
