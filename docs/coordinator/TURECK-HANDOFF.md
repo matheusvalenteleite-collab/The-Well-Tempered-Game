@@ -63,3 +63,5 @@ These numbers are the outgoing coordinator's; the main account has its own list.
 - No silencing: the player may not cut any voice Bach wrote (so concept A is out, and so is B's later cut layer).
 - The siren counts as sound: the repeats of a written note may bend in pitch.
 - Build of B (CATCH, easy version): the owner asked for more explanation first. Not approved yet.
+- CATCH build approved; Ruddock (Sonnet, session_01BWv9XCv8evRt7NGZfritxD) builds it; listening page uses I/2 plus a less familiar piece, and reports what data was missing.
+- Owner's worry (5 Dec): knowledge of pieces is uneven. Confirmed: same format everywhere, uneven contents (entries missing in 90/203 more-bach fugues and all 42 concerto items; countersubjects only in 16/49 WTC fugues; "kind" = fugue for everything outside the WTC). Sent to Schmieder as a per-piece completeness profile in the catalogue.
