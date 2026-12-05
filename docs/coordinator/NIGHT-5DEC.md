@@ -1,5 +1,3 @@
-# Night of 5-6 Dec: coordinator log (CPE Bach 2)
-
 # Night shift, 5-6 Dec 2026 (CPE Bach 2)
 
 The owner, going to bed: "coordinate a lot of work nonstop across the night". Hourly check-ins 00:43-08:43 Madrid (trig_01E2HnN8BEVTh4TFMgdkKtyc); morning brief at 08:43.
@@ -22,3 +20,7 @@ The owner, going to bed: "coordinate a lot of work nonstop across the night". Ho
 - 21:25 3.88 LIVE (Agricola 3, PR #569). Merged to dev: Spitta batches 1-2 (D1731-D1732), Kirnberger layout A (D1672-1675), Mizler band room + mock-ups (D1775-1799); 2324/2324.
 - 21:26 owner: "revert the no inner line rule for the dances ... think per piece." Relayed to Spitta (incl. revisiting FS5).
 - 21:28 Walther told to merge dev and place its pieces; Kirnberger given its finishing list.
+- 21:30 Mizler band-in-box mock-ups (G ghost / N one-colour / S silhouettes) https://claude.ai/artifact/2pRziNYz9uaEK2z3G9ZXwG; docs merged to dev. Owner choice for morning brief; Mizler recommends S.
+- 21:45 Walther batch 3 merged to dev (organ trio sonatas 525-530 + 1039, 22 pieces, MORE provisional; 2333/2333). 1036/1037/1038/1040 blocked: no free source. Note for owner: 526/527/530 from Tobis, licence CC BY-NC (non-commercial).
+- 21:47 Kirnberger finished (accents fine, rows ordered); merged. Spitta D1733 used the withdrawn outer-only rule: NOT merged, sent back to redo per piece.
+- 22:0x: Telemann page machine-checked (9 clips, loudness matched within ~1 dB, tonal; Detroit brightest; variants differ). Merged claude/techno-sounds to dev 2b43c094 (tsc, full 2335/2335, build OK). Not deployed: awaits owner's ear. Telemann told to stop.
