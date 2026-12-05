@@ -260,3 +260,65 @@ Bars are numbered as in the game data (bar 0 is a pickup). One line per fault: p
 - **wtc2p04** · bars 17, 50 · second source: bars 17, 50 differ in length from the second source (Humdrum kern)
 - **wtc2p10** · bars 48→48 · missing bars: bar numbers jump (48→48): a bar is missing or the numbering was reset
 - **wtc2p11** · bars 21 · second source: bar 21 differs in length from the second source (Humdrum kern)
+
+## Print checks (suite movements; against the Bach-Gesellschaft as typeset by Mutopia)
+
+Written by `tools/catalogue/print-check.cjs`. Counts: no print in the repo 107, differences 20, agrees 1. Movements with no print in the repo are listed in `docs/catalogue/print-checks.json` with what is needed.
+
+- **bwv806-8** · bars 5 · print check: bar 5, 0.5 of a whole note in: print shows mordent on G5; the game has no ornament mark there
+- **bwv806-8** · bars 6 · print check: bar 6, 0.5 of a whole note in: print shows mordent on A5; the game has no ornament mark there
+- **bwv806-8** · bars 48 · print check: bar 48, 0 of a whole note in: print shows mordent on A4; the game has no ornament mark there
+- **bwv806-8** · bars 47 · print check: bars 47: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv806-9** · bars 16-17, 20, 26, 37 · print check: bars 16-17, 20, 26, 37: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv807-5** · bars 23, 27, 45-46, 55 · print check: bars 23, 27, 45-46, 55: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv807-6** · bars 5, 13, 16, 24 · print check: bars 5, 13, 16, 24: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv807-7** · bars 13, 24, 36, 41, 60, 63 · print check: bars 13, 24, 36, 41, 60, 63: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv825-1** · bars 19 · print check: bar 19, 0.13 of a whole note in: print shows prall on Bb4; the game has no ornament mark there
+- **bwv825-1** · bars 19 · print check: bar 19, 0.63 of a whole note in: print shows prall on Bb4; the game has no ornament mark there
+- **bwv825-1** · bars 8, 10-11, 14-16 · print check: bars 8, 10-11, 14-16: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv825-2** · bars 5, 7, 21, 35 · print check: bars 5, 7, 21, 35: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv825-3** · bars 64 · print check: bar 64, 0 of a whole note in: print shows prall on A4; the game has no ornament mark there
+- **bwv825-3** · bars 83 · print check: bar 83, 0.58 of a whole note in: print shows prall on D4; the game has no ornament mark there
+- **bwv825-3** · bars 1-4, 6, 8, 10-12, 16-17, 21-27, 57-60, 62-63, 65-68, 70-77, 84 · print check: bars 1-4, 6, 8, 10-12, 16-17, 21-27, 57-60, 62-63, 65-68, 70-77, 84: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv825-4** · bars 2 · print check: bar 2, 0 of a whole note in: print shows mordent on Ab4; the game has no ornament mark there
+- **bwv825-4** · bars 19 · print check: bar 19, 0.38 of a whole note in: print shows prall on F#4; the game has no ornament mark there
+- **bwv825-4** · bars 27 · print check: bar 27, 0.63 of a whole note in: print shows mordent on A4; the game has no ornament mark there
+- **bwv825-4** · bars 5, 7, 13-15, 20, 22-23 · print check: bars 5, 7, 13-15, 20, 22-23: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv825-6** · bars 13-14 · print check: bars 13-14: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv825-7** · bars 2, 8-15, 17-47 · print check: bars 2, 8-15, 17-47: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv826-1** · bars 1, 5, 21, 25, 28, 41, 52, 59, 68, 70, 82, 84 · print check: bars 1, 5, 21, 25, 28, 41, 52, 59, 68, 70, 82, 84: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv826-2** · bars 3, 5, 7, 11, 16, 19-20, 26 · print check: bars 3, 5, 7, 11, 16, 19-20, 26: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv829-1** · bars 9, 32, 39-40, 61 · print check: bars 9, 32, 39-40, 61: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv829-2** · bars 1 · print check: bar 1, 0.94 of a whole note in: print shows mordent on D5; the game has no ornament mark there
+- **bwv829-2** · bars 2 · print check: bar 2, 0.63 of a whole note in: print shows prall on F#5; the game has no ornament mark there
+- **bwv829-2** · bars 3 · print check: bar 3, 0 of a whole note in: print shows small-note:appoggiatura on E4; the game has no ornament mark there
+- **bwv829-2** · bars 10 · print check: bar 10, 0.5 of a whole note in: print shows mordent on G#5; the game has no ornament mark there
+- **bwv829-2** · bars 10 · print check: bar 10, 0.88 of a whole note in: print shows prall on E5; the game has no ornament mark there
+- **bwv829-2** · bars 14 · print check: bar 14, 0.75 of a whole note in: print shows mordent on B5; the game has no ornament mark there
+- **bwv829-2** · bars 22 · print check: bar 22, 0.5 of a whole note in: print shows mordent on E4; the game has no ornament mark there
+- **bwv829-2** · bars 26 · print check: bar 26, 0.88 of a whole note in: print shows prall on A4; the game has no ornament mark there
+- **bwv829-2** · bars 27 · print check: bar 27, 0.75 of a whole note in: print shows small-note:appoggiatura on G4; the game has no ornament mark there
+- **bwv829-2** · bars 15 · print check: bar 15, 0 of a whole note in: the game has ornament "grace" but the print transcription shows no sign there
+- **bwv829-2** · bars 8, 13, 17-18, 21, 24, 28 · print check: bars 8, 13, 17-18, 21, 24, 28: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv829-3** · bars 32 · print check: bar 32, 0.25 of a whole note in: print shows prall on E5; the game has no ornament mark there
+- **bwv829-3** · bars 59, 91 · print check: bars 59, 91: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv829-4** · bars 0 · print check: bar 0, 0.06 of a whole note in: print shows small-note:grace on A4; the game has no ornament mark there
+- **bwv829-4** · bars 1 · print check: bar 1, 0 of a whole note in: print shows small-note:grace on A4; the game has no ornament mark there
+- **bwv829-4** · bars 2 · print check: bar 2, 0 of a whole note in: print shows small-note:grace on A3; the game has no ornament mark there
+- **bwv829-4** · bars 2 · print check: bar 2, 0.5 of a whole note in: print shows small-note:grace on B4; the game has no ornament mark there
+- **bwv829-4** · bars 4 · print check: bar 4, 0 of a whole note in: print shows small-note:grace on G4; the game has no ornament mark there
+- **bwv829-4** · bars 16 · print check: bar 16, 0.25 of a whole note in: print shows small-note:grace on A5; the game has no ornament mark there
+- **bwv829-4** · bars 18 · print check: bar 18, 0.5 of a whole note in: print shows small-note:grace on F#5; the game has no ornament mark there
+- **bwv829-4** · bars 20 · print check: bar 20, 0 of a whole note in: print shows small-note:grace on C5; the game has no ornament mark there
+- **bwv829-4** · bars 22 · print check: bar 22, 0 of a whole note in: print shows small-note:grace on E5; the game has no ornament mark there
+- **bwv829-4** · bars 6, 9, 13, 15, 23, 26-27, 29, 31, 37 · print check: bars 6, 9, 13, 15, 23, 26-27, 29, 31, 37: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv829-5** · bars 15, 25, 48 · print check: bars 15, 25, 48: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv829-6** · bars 1 · print check: bar 1, 0 of a whole note in: print shows mordent on G4; the game has no ornament mark there
+- **bwv829-6** · bars 2 · print check: bar 2, 0 of a whole note in: print shows small-note:grace on B4; the game has no ornament mark there
+- **bwv829-6** · bars 7 · print check: bar 7, 0 of a whole note in: print shows prall on C5; the game has no ornament mark there
+- **bwv829-6** · bars 17 · print check: bar 17, 0 of a whole note in: print shows mordent on D5; the game has no ornament mark there
+- **bwv829-6** · bars 29 · print check: bar 29, 0 of a whole note in: print shows mordent on G5; the game has no ornament mark there
+- **bwv829-6** · bars 39 · print check: bar 39, 0 of a whole note in: print shows mordent on G4; the game has no ornament mark there
+- **bwv829-6** · bars 28 · print check: bar 28, 0 of a whole note in: the game has ornament "grace" but the print transcription shows no sign there
+- **bwv829-6** · bars 11 · print check: bars 11: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
+- **bwv829-7** · bars 13-14, 16-17, 24-25, 49 · print check: bars 13-14, 16-17, 24-25, 49: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it

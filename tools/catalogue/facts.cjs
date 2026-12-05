@@ -11,6 +11,7 @@ const inv = JSON.parse(fs.readFileSync(INV, "utf8"));
 const R = (p) => path.join(ROOT, p);
 const ls = (d) => { try { return fs.readdirSync(R(d)); } catch { return []; } };
 const read = (p) => { try { return fs.readFileSync(R(p), "utf8"); } catch { return ""; } };
+let pcheck = {}; try { pcheck = JSON.parse(fs.readFileSync(path.join(__dirname, "../../docs/catalogue/print-checks.json"), "utf8")).pieces; } catch {}
 let repair = {}; try { repair = JSON.parse(fs.readFileSync(path.join(__dirname, "../../docs/catalogue/repair.json"), "utf8")).pieces; } catch {}
 const stem = (f, re) => f.replace(re, "");
 
@@ -83,6 +84,7 @@ for (const p of inv.pieces) {
   const parts = { tempoAndCharacter: ch ? "set (" + ch.c + ")" : "unknown", sound: p.defaultSound || "unknown", articulation: artInGame ? art.state : "not in the game yet", voicesSplit: p.preludePlan ? "prelude plan exists" : "unknown" };
   const st = { 1: { via: ["in the game's registry (inventory; stage 1 Import)"] } };
   if (repair[id] && repair[id].result === "pass") st[2] = { via: ["docs/catalogue/repair.json: repair pass, " + repair[id].checks.length + " checks run, all passed (" + repair[id].checks.map((c) => c.check).join(", ") + ")"] };
+  if (pcheck[id] && pcheck[id].status === "agrees" && st[2] && !pcheck[id].note) st[3] = { via: ["docs/catalogue/print-checks.json: " + pcheck[id].compared] };
   if (pc) st[3] = { via: [pc.file + ": " + pc.line] };
   if (ch && artInGame) st[4] = { via: ["tempo/character: src/touch/character.ts", "articulation: " + art.via[0]] };
   if (period.has(id)) st[5] = { via: [period.get(id) + " (reading approved by the owner by ear)"] };

@@ -12,6 +12,7 @@ git worktree add -q --detach -f "$WT" "origin/$DEV"
 trap 'git worktree remove --force "$WT" 2>/dev/null || true' EXIT
 node tools/catalogue/extract.cjs --root "$WT"                 # docs/catalogue/inventory.json
 node tools/catalogue/repair-pass.cjs --root "$WT"                # docs/catalogue/repair.json, FAULTS.md (read-only checks)
+node tools/catalogue/print-check.cjs --root "$WT"             # docs/catalogue/print-checks.json, FAULTS.md print section
 node tools/catalogue/facts.cjs --root "$WT"                   # docs/catalogue/facts.json
 node tools/catalogue/build.cjs                                # catalogue.json, catalogue.html, holes.json, more-bach-groups.json
 node tools/catalogue/validate.cjs                             # schema
