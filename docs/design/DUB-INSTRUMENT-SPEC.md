@@ -1,3 +1,5 @@
+> **SUPERSEDED (5 Dec 2026):** the owner rejected this whole design (the held push and every other mechanic); DUB will be redesigned from scratch. Nothing from it is built into the game. **Reusable tooling** (batch branch only): `tools/touch/dub/render-dub.cjs` renders any piece through the real engine offline (job file: piece, player voice, stems, scripted gesture track); `tools/touch/dub/checks.py` runs the machine checks (parts present, pyin per line, echo adds no notes, variants differ, masking, phone-speaker bass, gesture effect, loudness). Check 9 (frame cost) was never built. `src/touch/dub-batch.ts` (patches, desk) is a throwaway sketch; its levels were not finished and several checks still failed.
+
 # DUB: the mixing desk as an instrument (design spec, 5 Dec 2026)
 
 **COVER NOTE (for the owner)**
