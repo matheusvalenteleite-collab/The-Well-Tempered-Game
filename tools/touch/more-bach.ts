@@ -1291,7 +1291,7 @@ const fs5 = (o: {
 };
 // The voices offered, by the research's two-thumb fit (docs/research/KEYBOARD-SUITES.md): A (the Allemande, Courante, Sarabande, Bourrée, Gigue): the
 // soprano and the bass (each hand of a two-line dance; the Gigue's middle voice too, a real line of its own); B (the Gavotte, the Loure): the top
-// line only. The inner voices that only fill in (the middle voices of the Allemande, Sarabande, Gavotte and Loure) sound but are not offered.
+// line only. D1733: decided per piece, not by a blanket rule: the Allemande and Sarabande middle voices move on their own beats but run under one note a second (dull, D1085), the Gavotte and Loure ones are lockstep chord fill; none is offered, all sound.
 const THREE_PARTS = ["Soprano", "Middle voice", "Bass"];
 const FRENCH_SUITE_5: Spec[] = [
   // The Allemande's first bar from the file's second time: its first time lacks a G3 (the middle voice's first note) that the second time, and Mutopia's print, have.

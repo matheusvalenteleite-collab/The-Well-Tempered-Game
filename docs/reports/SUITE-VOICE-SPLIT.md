@@ -47,3 +47,51 @@ Full table: from `/tmp` scripts, not kept; rerun the concurrency count (onsets w
 4. **Classify and set `playable` by texture:** if the search leaves few band-only notes (under ~3%) and every line is mostly continuous, all lines playable (fugal); if the lines are chordal (adjacent lines sound together at under about 70% of their notes with parallel motion), only the outer lines are playable and the inner ones are ensemble (FS5 precedent).
 5. **Flag for a human/ear check** the movements where band-only exceeds ~3% or a line is silent over four bars (here 810-7, 828-7): those are the ones where N or the texture is mis-read.
 6. A split changes no sound (same notes, same instruments), so it needs no listening page, but the part-writing check against the printed score is only as good as the source's layers; where a PDMX score has real voice layers, prefer them (D1129's xmlVoices) and use the search only to fill in what they leave.
+
+## D1733: the chordal dances, decided per piece
+
+The owner withdrew the outer-voices-only rule. Criterion per dance: outer lines always playable; an inner line is playable when under 85% of its onsets coincide with another line's (it moves on its own beats), band-only when it is lockstep chord fill. "Off the others' beats" = share of its onsets not shared with another line. Crude: no printed edition was checked and nobody has heard these; an ear and eye check is still needed.
+
+One line per dance:
+
+- bwv809-4: outer lines playable; line 1 band-only (off the others' beats 10%, stepwise 46%); line 2 band-only (off the others' beats 3%, stepwise 44%)
+- bwv811-4: outer lines playable; line 1 band-only (off the others' beats 5%, stepwise 67%); line 2 band-only (off the others' beats 10%, stepwise 65%)
+- bwv809-2: outer lines playable; line 1 playable (off the others' beats 25%, stepwise 70%)
+- bwv807-4: outer lines playable; line 1 playable (off the others' beats 24%, stepwise 52%); line 2 playable (off the others' beats 16%, stepwise 56%)
+- bwv828-3: outer lines playable; line 1 playable (off the others' beats 40%, stepwise 44%)
+- bwv811-2: outer lines playable; line 1 playable (off the others' beats 28%, stepwise 68%)
+- bwv812-1: outer lines playable; line 1 playable (off the others' beats 47%, stepwise 50%)
+- bwv815-3: outer lines playable; line 1 playable (off the others' beats 44%, stepwise 49%)
+- bwv827-2: outer lines playable; line 1 playable (off the others' beats 62%, stepwise 59%)
+- bwv813-1: outer lines playable; line 1 playable (off the others' beats 63%, stepwise 55%)
+- bwv828-6: outer lines playable; line 1 playable (off the others' beats 27%, stepwise 50%)
+- bwv825-1: outer lines playable; line 1 playable (off the others' beats 25%, stepwise 58%)
+- bwv827-4: outer lines playable; line 1 playable (off the others' beats 34%, stepwise 72%)
+- bwv815-1: outer lines playable; line 1 playable (off the others' beats 57%, stepwise 40%)
+- bwv812-2: outer lines playable; line 1 playable (off the others' beats 36%, stepwise 59%)
+- bwv806-4: outer lines playable; line 1 band-only (off the others' beats 13%, stepwise 52%)
+- bwv828-2: outer lines playable; line 1 playable (off the others' beats 44%, stepwise 40%)
+- bwv829-4: outer lines playable; line 1 playable (off the others' beats 16%, stepwise 69%)
+- bwv806-3: outer lines playable; line 1 playable (off the others' beats 30%, stepwise 70%)
+- bwv826-3: outer lines playable; line 1 playable (off the others' beats 49%, stepwise 56%)
+- bwv830-5: outer lines playable; line 1 playable (off the others' beats 46%, stepwise 60%); line 2 playable (off the others' beats 41%, stepwise 67%)
+- bwv811-5: outer lines playable; line 1 playable (off the others' beats 55%, stepwise 57%); line 2 playable (off the others' beats 38%, stepwise 49%)
+- bwv806-2: outer lines playable; line 1 playable (off the others' beats 52%, stepwise 61%); line 2 playable (off the others' beats 31%, stepwise 61%)
+- bwv806-7: outer lines playable; line 1 playable (off the others' beats 35%, stepwise 76%); line 2 playable (off the others' beats 21%, stepwise 56%)
+- bwv813-3: outer lines playable; line 1 band-only (off the others' beats 5%, stepwise 78%)
+- bwv817-4: outer lines playable; line 1 band-only (off the others' beats 8%, stepwise 48%)
+- bwv817-3: outer lines playable; line 1 playable (off the others' beats 24%, stepwise 60%); line 2 playable (off the others' beats 22%, stepwise 59%)
+- bwv812-5: outer lines playable; line 1 band-only (off the others' beats 14%, stepwise 68%)
+- bwv810-4: outer lines playable; line 1 band-only (off the others' beats 12%, stepwise 72%)
+- bwv814-6: outer lines playable; line 1 band-only (off the others' beats 11%, stepwise 67%)
+- bwv814-3: outer lines playable; line 1 playable (off the others' beats 30%, stepwise 58%)
+- bwv808-4: outer lines playable; line 1 band-only (off the others' beats 10%, stepwise 39%); line 2 playable (off the others' beats 25%, stepwise 55%)
+- bwv808-6: outer lines playable; line 1 playable (off the others' beats 26%, stepwise 71%)
+- bwv812-4: outer lines playable; line 1 playable (off the others' beats 25%, stepwise 73%)
+- bwv825-6: outer lines playable; line 1 band-only (off the others' beats 0%, stepwise 62%); line 2 playable (off the others' beats 21%, stepwise 57%)
+- bwv811-6: outer lines playable; line 1 playable (off the others' beats 18%, stepwise 68%)
+- bwv807-6: outer lines playable; line 1 band-only (off the others' beats 11%, stepwise 63%)
+- bwv810-6: outer lines playable; line 1 playable (off the others' beats 19%, stepwise 76%)
+- bwv812-3: outer lines playable; line 1 band-only (off the others' beats 0%, stepwise 43%); line 2 band-only (off the others' beats 0%, stepwise 44%)
+
+French Suite 5 revisited: the 816-1 Allemande and 816-3 Sarabande middle voices move on their own beats but run at 0.8 and 0.9 notes a second (dull lines, not offered), so both stay as before; 816-2, 816-5 two-hand; 816-4 Gavotte and 816-6 Loure stay top-line-only per the earlier two-thumb fit research (owner flag: say if the Gavotte/Loure inner lines should be offered).
