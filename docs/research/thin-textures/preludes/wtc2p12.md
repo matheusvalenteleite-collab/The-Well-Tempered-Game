@@ -9,7 +9,8 @@ id wtc2p12 · 2/4 · 2 voices plus dyads · 70 bars · eighth upbeat · a binary
 - **The slur in bar 60** is in A2 and B2. **High confidence that the slurred sighs are Bach's.**
 
 ## 3. Figures (counted in the data)
-- Sigh pairs (a downbeat eighth falling a step to the next eighth): **17.** For example bar 11 (A♭/C to B♭/D♭) and bars 57-58 (F/A♭ to E/G).
+- Sigh pairs (a downbeat eighth, single or in thirds, falling a step to the next eighth; counted by the upper note): **16**, nearly all in the right hand: bars 3, 4, 9, 10, 15, 16, 29-32, 37, 38, 42, 44, 57 and the left hand's 70. Bar 57 is A♭/F to G/E. *Corrected 5 Dec after REVIEW-1: the first count missed the thirds, and the bar 11 example was wrong.*
+- **Bar 11, where Bach's own slur stands, is a rising step** (A♭/C to B♭/D♭), as is bar 12. Rising downbeat pairs: 6 (bars 11, 12, 28, 40, 47, 70). So the source slur covers the downbeat pair as such, not only the falling sigh.
 - 32nd and turn groups: 9 groups, 45 notes.
 - Stepwise sixteenth pairs: 49.
 - Eighths: 50 step, 63 leap, 17 repeated.
@@ -19,7 +20,7 @@ id wtc2p12 · 2/4 · 2 voices plus dyads · 70 bars · eighth upbeat · a binary
 { "id": "wtc2p12", "character": "plaintive, galant", "tempoClass": "andante",
   "metre": [2,1],
   "rules": [
-    { "voice": "all", "bars": null, "find": "downbeat 8th falling a step to the next 8th (sigh)", "do": "slur2", "why": "Bach slurs sighs in bars 11, 57f and 60", "basis": "source", "touches": 34 },
+    { "voice": "all", "bars": null, "find": "downbeat 8th (or third) moving a step to the next 8th, either direction", "do": "slur2", "why": "Bach slurs the downbeat pair in bars 11 (rising) and 57f (falling), and bar 60", "basis": "source", "touches": 44 },
     { "voice": "all", "bars": null, "find": "32nd/turn group into a longer note", "do": "slurGroup", "why": "ornament", "basis": "treatise", "touches": 45 },
     { "voice": "all", "bars": null, "find": "stepwise 16th pair", "do": "slur2", "why": "", "basis": "treatise", "touches": 98 },
     { "voice": "all", "bars": null, "find": "8th then 8th, leap", "do": "half", "why": "", "basis": "treatise", "touches": 63 }

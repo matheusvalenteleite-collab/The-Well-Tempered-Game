@@ -2,14 +2,14 @@
 
 Drawn from the 48 WTC prelude profiles in `preludes/` (5 Dec 2026). The Inventions, Sinfonias and other two-part pieces come next and will test these rules. Research only: nothing here is in the game yet. Every rule keeps to the owner's walls: no added notes, and loudness is never tied to the score. Articulation here means **length and timing only**.
 
-Basis tally over the 210 recipe rules: 14 from Bach's own sources, 120 from the treatises, 76 our judgement. Bach marked almost nothing in these preludes, so the rules are mostly the treatises' general practice applied figure by figure. They are not Bach's instructions for each piece.
+Basis tally over the 210 recipe rules: 14 from Bach's own sources, 120 from the treatises, 76 our judgement. **The "treatise" rules are mostly unverified paraphrase of general practice, not checked quotations** (REVIEW-1); read them as general practice. Bach marked almost nothing in these preludes, so the rules are mostly the treatises' general practice applied figure by figure. They are not Bach's instructions for each piece.
 
 ## 1. Why the thin pieces sound mechanical
 
-Four causes, found independently by all four researchers:
+Four causes. The four researchers agree on them, but they worked from one brief, so the agreement is not independent evidence (REVIEW-1):
 
 1. **One touch for every figure.** The game shortens notes by interval (rule E): steps a little, leaps more, repeated notes most. It does not ask *what figure* a note belongs to. In a fugue the counterpoint varies the figures, so that is enough. In a prelude one figure repeats for 20-40 bars, and the same touch on the same figure is a machine.
-2. **Hidden voices flattened into one line.** Many preludes are broken chords or pivot figures that hide two to four voices in one line (I/1, 2, 3, 6, 13, 15, 21; II/3, 13, 15, 17, 21, 23). A harpsichordist holds the chord notes down (*overlegato*), so the harmony rings while the figure moves on. The game plays each note only for its written length, so what should be a sounding chord comes out as a thin, dry string of notes. **This is a main reason the two band instruments "don't carry the piece".** The texture Bach wrote depends on resonance that our renderings remove.
+2. **Hidden voices flattened into one line.** Many preludes are broken chords or pivot figures that hide two to four voices in one line (I/1, 2, 3, 6, 13, 15, 21; II/3, 13, 15, 17, 21, 23). A harpsichordist holds the chord notes down (*overlegato*), so the harmony rings while the figure moves on. The game plays each note only for its written length, so what should be a sounding chord comes out as a thin, dry string of notes. **This is probably one reason the two band instruments "don't carry the piece"; untested until a listening page tries it** (REVIEW-1). The texture Bach wrote depends on resonance that our renderings remove.
 3. **No metre.** The beat structure is weak or missing (rule M shortens strong beats less, but only slightly). In a dance or a concerto-like prelude the bar must be felt.
 4. **No form.** There are no breaths at the cadences and no change of touch between sections. Many preludes change character halfway: I/2's free close, I/10's presto, II/3's Allegro fughetta, II/5's sonata form.
 
@@ -34,15 +34,15 @@ Each rule finds a figure, not an interval. A builder applies them in order. Wher
 
 ## 3. The rules beyond the figure
 
-- **The two voices contrast.** When one line is slurred, the other is usually detached. In two-part writing the hands seldom share a touch for long: the treatises' figure rules give this contrast automatically, because the two hands rarely play the same figure at once. **This is the single most useful general rule for two-part pieces**: it makes the two lines audible as two characters, which is what the owner misses when the band "plays robotically".
-- **Metre by timing, not loudness.** The first beat of a bar (and of a hypermetric group) gets a **lean**: a hair of extra length, or the following note placed a hair late. Couperin's *suspension* (L'art de toucher le clavecin, 1716) is exactly this. It is how a harpsichord, which cannot accent, shows the beat. II/6's revisions strengthen beat 1 (Tomita), which is source support for this.
+- **The two voices contrast.** When one line is slurred, the other is usually detached. *This should come out of the figure rules, never be imposed as a rule of its own* (REVIEW-1). In two-part writing the hands seldom share a touch for long: the treatises' figure rules give this contrast automatically, because the two hands rarely play the same figure at once. **This is the single most useful general rule for two-part pieces**: it makes the two lines audible as two characters, which is what the owner misses when the band "plays robotically".
+- **Metre by timing, not loudness.** The first beat of a bar where the harmony changes (not every bar mechanically; REVIEW-1) gets a **lean**: a hair of extra length, or the following note placed a hair late. Couperin's *suspension* (L'art de toucher le clavecin, 1716) is exactly this. It is how a harpsichord, which cannot accent, shows the beat. II/6's revisions strengthen beat 1 (Tomita), which is source support for this.
 - **Breaths at cadences.** At each section cadence the last note is released early, and the new phrase may start a little late. Typically 2-4 per prelude; the profiles list them.
 - **A different touch for each section.** Where the piece changes character (I/2, I/10, I/21; II/3, II/5), the touch changes with it. Within a section, keep it consistent: the treatises say to articulate a figure alike each time it returns. This is rule S, applied to figures as well as subjects.
-- **Tempo character from the print's word or the dance type.** Bach's own tempo words are few (I/24 Andante; II/16 Largo, secondary source; II/3's Allegro at bar 25). A tempo change within a piece is **not yet in the format**.
+- **Tempo character from the print's word or the dance type.** Bach's own tempo words are few: I/2's Presto, Adagio and Allegro at its close; I/10's Presto; I/24 Andante; II/3's Allegro at bar 25; II/16 Largo (secondary source). A tempo change within a piece is **not yet in the format**.
 
 ## 4. What the game cannot do yet (capabilities a builder would add)
 
-In order of how many pieces need them:
+**Build order (REVIEW-1, adopted):** (a) the figure engine in the present format; (b) one per-note timing field, serving lean, slowing at cadences, triplet assimilation and over-dotting; (c) hold-over, shared by harpsichord, piano, plucked and synth; (d) a tempo change at a bar; (e) spreading. The list below is by how many pieces need each:
 
 1. **Hold-over** (overlegato): a chord note sounds past its written end, until the harmony or the voice moves. Needed by the recipes of 12 preludes (and mentioned in 5 more); 200-700 notes each where it applies. On keyboards and plucked instruments only (§5). It changes length, not loudness, and adds no notes.
 2. **Lean** (agogic stress): a note slightly longer, or its successor slightly late. The format has `accent`, but that is loudness and so is barred for score-driven use.
@@ -54,10 +54,14 @@ Preludes whose recipes need **none** of these (22), and so could be prototyped w
 
 ## 5. Each instrument family
 
-Period rules apply to the baroque families only (D1188): not on PIANO or STRING CONSORT.
+**Policy (REVIEW-1, adopted here).** One figure engine for every sound; what changes is the values.
+- **Harpsichord, organ, plucked, baroque band:** period values, as below.
+- **Piano and string consort (D1188):** the same figure engine with modern values (smaller releases, slurs as phrasing); hold-over becomes pedal-like resonance.
+- **Synthesized sounds:** free.
+- **The player's own notes are never altered by a recipe**: recipes shape the band's lines only.
 
 - **Harpsichord and organ:** everything above. Hold-over and spreading are their native means. The organ cannot spread, and holds over less (the room provides it).
-- **Bowed strings (violin, cello, viol):** a slur means one bow. A detached note means a separate bow (off the string in quick allegro passages, on it in slow ones). They cannot hold a broken chord over except across strings with an open string ringing (bariolage, II/6 bars 18-19). **So a violin cannot carry a broken-chord prelude alone. It thins exactly the texture that needs resonance.** Give such lines to the keyboard, lute or harp, and give the strings the lines with real melody.
+- **Bowed strings (violin, cello, viol):** a slur means one bow. A detached note means a separate bow (off the string in quick allegro passages, on it in slow ones). They cannot hold a broken chord over except across strings with an open string ringing (bariolage, II/6 bars 18-19). Bach's solo violin and cello works show a string player can carry broken chords, by string crossing and ringing open strings; but in the game's renderings a bowed line holds no chord, so prefer to give such lines to the keyboard, lute or harp, and give the strings the lines with real melody.
 - **Winds (flute, oboe, recorder, trumpet):** a slur means one breath with no tonguing. Detached notes are tongued, with Quantz's paired syllables (ti-ri) for quick stepwise notes. Broken chords on a wind sound like an exercise, so avoid them as a wind's part. Long notes and sighs suit winds best.
 - **Plucked (lute, harp):** every note is a fresh pluck (no slurs except left-hand ligados on a lute, by step). They let broken chords ring by nature (campanella on the lute; a harp's strings ring unless damped). So a plucked instrument does the hold-over for free. It is the natural partner for the broken-chord preludes.
 
@@ -66,6 +70,10 @@ Period rules apply to the baroque families only (D1188): not on PIANO or STRING 
 ## 6. For the player's gestures (loudness and expression are the player's, D1383)
 
 The profiles' section 6 lists where a player's swell, push or hold makes musical sense: the peak of a pedal point, a deceptive cadence, a free ending. Bach's own piano/forte in II/18 (secondary source) belong here as hints, never as automatic loudness.
+
+## 6b. What articulation alone will not fix (REVIEW-1)
+
+Grid-exact timing; a band partner that does not follow the player; identical attacks on every note; no room sound; tempo; repeats played identically. Each needs its own work; the listening trial should keep them apart from articulation.
 
 ## 7. Cautions for a builder
 
@@ -80,4 +88,6 @@ Three pieces, each testing one thing, A = the game now, B = the recipe:
 
 1. **I/20** (energetic, invention-like, two parts): the figure rules and voice contrast alone, possible in the present format.
 2. **II/12** (plaintive, galant, two parts): sighs, slurred groups and breaths, also possible in the present format.
-3. **I/2** (motoric broken chords, which the owner finds dull): hold-over on harpsichord versus none. This needs capability 1, so it is the one to build last.
+3. **I/2** (motoric broken chords, which the owner finds dull): A = the game now, B = the recipe on a ringing lute or harp, C = B plus room sound. This tests the "doesn't carry" diagnosis **before** hold-over is built.
+
+Changes after REVIEW-1: I/20 gains one piano clip (the modern-values policy); II/12's sigh rule was corrected against the data (bar 11's source slur is on a rising step).
