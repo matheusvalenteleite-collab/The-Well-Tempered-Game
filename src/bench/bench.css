@@ -1395,3 +1395,11 @@
 .ls-tempo-thumb { position: absolute; top: 0; width: 8px; height: 16px; margin-left: -4px; background: var(--tg-shine); box-shadow: 1px 1px 0 #b8322a; }
 .ls-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .ls-steps .ls-small { min-width: 0; padding: 2px; font-size: 6px; }
+
+/* D1740: RATE YOUR EXPERIENCE, a quiet row between the score and AGAIN. */
+.tb-rate { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px auto 6px; flex-wrap: wrap; }
+.tb-rate-label { font-family: var(--tg-pixel); font-size: 8px; letter-spacing: 1px; color: var(--tg-muted, #9a93a8); }
+.tb-rate-stars { display: inline-flex; gap: 2px; }
+.tb-rate-star { min-width: 40px; min-height: 40px; padding: 0; font-size: 22px; line-height: 1; color: var(--tg-muted, #9a93a8); background: transparent; border: 0; cursor: pointer; opacity: 0.55; }
+.tb-rate-star.on { color: var(--tg-gold, #f2c14e); opacity: 1; }
+.tb-rate-send { padding: 4px 8px; font-family: var(--tg-pixel); font-size: 7px; color: var(--tg-muted, #9a93a8); background: transparent; border: 1px solid var(--tg-muted, #9a93a8); cursor: pointer; }

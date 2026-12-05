@@ -147,7 +147,9 @@ import { hasConsortStops } from "../touch/consort-stops.ts";
 import { outcomesOf, takeId, TakePlayer, takeName, type Take } from "./takes/take.ts";
 import { askToKeep, lasting, putTake, starTake, takeCounts, takesOf } from "./takes/store.ts";
 import { backingFor, gains, readMix } from "./takes/myfugue.ts";
-import { onHomeScreen, TakesPanel, takeVoiceWord } from "./TakesPanel.tsx";
+import { onHomeScreen, TakesPanel, takeVoiceWord, saveFile } from "./TakesPanel.tsx";
+import { RateStars } from "./RateStars.tsx";
+import { dayOf, readRatings, ratingsCsv } from "./ratings.ts";
 import { clearStopChanges, hasStops, voicePatch } from "../touch/registration.ts";
 import { CLEAR, clearOffered, clearOn, setClearOn } from "../touch/chip/player-clear.ts";
 import { ARROW_KEYS, arrowOf, dynamic, easyOf, KEY_ROWS, type KeysLayout, keyId, keyRow, menuOf, midiId, moveOf, offered, PROTOS, protoById, roadAlone, takesHer, type Platform, type ProtoId } from "./protos.ts";
@@ -2097,6 +2099,15 @@ export function BenchApp() {
               >
                 {tr("COPY REPORT")}
               </button>
+            )}
+            {/* D1740: RATE YOUR EXPERIENCE: only a piece played whole to its end; one optional tap, kept on the device. */}
+            {phase.failedBar === null && from === 0 && !run && !lesson && !APP.glenn && (
+              <RateStars
+                key={`${f.id}-${phase.score}-${phase.right}`}
+                full={full}
+                make={(stars) => ({ stars, piece: f.id, voice: played[0] ?? voice, sound: soundNow, bpm, tempoPct: Math.round((100 * bpm) / tempoOf(f.id)), app: VERSION, day: dayOf(new Date()) })}
+                send={() => saveFile("wtc-ratings.csv", ratingsCsv(readRatings()), "text/csv")}
+              />
             )}
             <div className="tb-result-nav">
               <button type="button" id="again" className="tb-play" autoFocus onClick={() => start()}>
