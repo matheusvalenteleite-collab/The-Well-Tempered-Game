@@ -64,6 +64,7 @@ fs.mkdirSync(outDir, { recursive: true });
       const proto = protoById('ladder');
       const g = new ProtoGame(f, [pv], from, proto, { bpm, legato: false, easy: easyOf(proto.id), fail: false, bt: false, reading, ornHint: false, scale: false, mute }, ch);
       g.wall = () => 0;
+      if (desk) desk.rewire(ch);
       const seenNotes = [];
       { const n0 = ch.note.bind(ch); ch.note = (m, at, dur, v, pl = {}) => { seenNotes.push({ m, at: +at.toFixed(3), dur: +dur.toFixed(3), lead: !!pl.lead }); return n0(m, at, dur, v, pl); }; }
       ch.mine.gain.value = g.lift ?? 1;
