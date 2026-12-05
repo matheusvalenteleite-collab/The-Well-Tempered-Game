@@ -3,6 +3,10 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Approved, queued (Pieces): all of Bach in two stages, D1501 (5 December 2026)
+
+Plan: docs/reports/BWV-COVERAGE-AND-INCLUSION-PLAN.md (today 30.6% of BWV numbers whole, 41.4% partly; Stage 1 from free files, confirmed file for 59%, target 65-70%; Stage 2 with print reading, about 85-90%, estimated). Stage 1 pieces enter the catalogue and the developer view only; players only after the ornament check and later steps. Cantata files approved (non-commercial; game stays free). Solos 1001-1013 included. Start: after the two rooms, a cheap-model importer, batch 1 = keyboard suites (sources in repo).
+
 ## Waiting for the owner's ear (Sounds, high): full tempo control, D1480-D1481 (5 December 2026)
 
 Built on the dev branch, not deployed (version untouched): the TEMPO slider on every piece card (play.html, pick a piece, right column under YOUR VOICE and in the PLAY pop-up). Listening page, today's vs the drummer/texture/effects following the played tempo, at 60% and 150% on three fugues: https://claude.ai/artifact/2hnDsCeZQKTVrZzoHsyotN. The follow-the-tempo change is the only sound change; at the default tempo A and B are identical. Decide: ship the slider with it, or the slider alone (then the drum fills stay planned for the default tempo). Open: LISTEN's slider and the card do not yet share floor and ceiling; a hit-timing sweep of every piece's fastest bar at its ceiling; a deploy (version bump) once heard.
