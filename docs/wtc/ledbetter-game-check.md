@@ -158,8 +158,8 @@ analysis on the same claims see docs/wtc/ledbetter-check.md.
 
 - · `section b.3-4 added (early version, not encoded) [check]`: no section starts here
 - ✓ `section b.10-24 section 2 (stile antico)`: a section starts at bar 10
-- · `entry b.25 soprano Bb (score; double-fugue semiquaver subject with slow countersubject in bass; L.: stile antico subject)`: a prelude: the study finds no entries in preludes
-- · `entry b.61 bass`: a prelude: the study finds no entries in preludes
+- · `entry b.25 soprano Bb (score; double-fugue semiquaver subject with slow countersubject in bass; L.: stile antico subject)`: a prelude: the study found no entries in preludes; since D1630 the game marks 852's: 22-note semiquaver subject at 25:1.25 (alto strand), slow subject head at 25 (bass)
+- ✓ `entry b.61 bass`: since D1630 the slow subject is entered in the bass at 61:3 (`61+2 B t2`), the b.25 pitches
 
 ### wtc1f07
 
