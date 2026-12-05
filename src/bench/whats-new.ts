@@ -18,6 +18,12 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    v: "WTC 3.87",
+    date: "5 Dec",
+    p: ["The READING of each piece is now chosen piece by piece: FIGURE RULES where it fits, THE GAME'S own where it plays better. The READING chip still lets you switch, and marks which one is the default."],
+    d: ["Per-piece default (D1780-D1783): THE GAME'S on wtc1p05, p18, p22, p23 and bwv774 everywhere, and on the modern sounds for wtc2p07, p09, p10, p18, bwv775, 777, 781, 794, 802, 805; table in docs/research/thin-textures/PER-PIECE-DEFAULT.md."],
+  },
+  {
     v: "WTC 3.86",
     date: "5 Dec",
     p: ["FIGURE RULES, a reading of how the lines move, is now the default on the 56 pieces it serves; the READING chip on the piece's card lets you pick THE GAME'S own instead."],
