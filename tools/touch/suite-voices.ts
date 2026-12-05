@@ -1,0 +1,231 @@
+/**
+ * D1730: THE SUITE MOVEMENTS SPLIT INTO THEIR VOICES. The suites of batch 1 (D1540) were imported as two hands, one voice per staff; a fugal gigue or a
+ * chordal allemande writes three or four lines there. This tool reads each chosen movement's notes (every layer of the file, through more-bach.ts's
+ * VOICE_PROBE) and gives each note a line by a beam search over the notes alone (the St Anne prelude's, tools/touch/st-anne-prelude-voices.ts, for N
+ * lines; the file's layers only a mild prior, since PDMX also writes ornaments, chord tones and cross-staff passages into them). A chord tone no line
+ * can take becomes a band-only note of the nearest line (10 + v, D1144); no note is left out or added, and the multiset of notes before and after is
+ * checked here. Writes data/sources/bach-<bwv>/pdmx/<id>-voices.json and tools/touch/suite-voices.json (the movements split, read by more-bach.ts).
+ * Run: `node tools/touch/suite-voices.ts [id…]`.
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { parsePitch } from "../../src/music/pitch.ts";
+import type { XmlPart } from "./musicxml.ts";
+import { SPECS, build, VOICE_MAP_ORDER, VOICE_PROBE } from "./more-bach.ts";
+
+type XNote = XmlPart["notes"][number];
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const BAND = 10;
+
+/** The movements split, with the number of lines, their names and the lines a player takes (the others sound as the band). */
+const THREE = ["Soprano", "Middle voice", "Bass"];
+const FOUR = ["Soprano", "Alto", "Tenor", "Bass"];
+export const SPLIT: Record<string, { n: number; names: string[]; playable?: number[] }> = {
+  "bwv812-6": { n: 3, names: THREE },
+  "bwv811-8": { n: 3, names: THREE },
+  "bwv810-7": { n: 3, names: THREE },
+  "bwv827-7": { n: 3, names: THREE },
+  "bwv828-7": { n: 3, names: THREE },
+  "bwv829-7": { n: 3, names: THREE },
+  "bwv830-7": { n: 3, names: THREE },
+  "bwv808-7": { n: 3, names: THREE },
+};
+
+const W_BAND = 30, W_OUTER = 45, W_CROSS = 10, W_RECENT = 4, W_UNISON = 3, W_LAYER = 1.5, W_CHAIN = 9, BEAM = 300;
+
+type Line = { p: number; e: number; l: string };
+type Node = { cost: number; lines: Line[]; prev: Node | null; put: [XNote, number][]; chain: Map<XNote, number> };
+
+/** The lines of one movement's notes (onsets running on through the whole movement): N lines, -1 never; 10 + v a chord tone band-only. */
+export function assign(notes: XNote[], N: number, barTicks: number, hand: (n: XNote) => number = () => 0): Map<XNote, number> {
+  const out = new Map<XNote, number>();
+  const midi = (n: XNote) => parsePitch(n[2]).midi;
+  const sortedP = notes.map(midi).sort((a, b) => a - b);
+  const HOME = Array.from({ length: N }, (_, v) => sortedP[Math.floor(((N - v - 0.5) / N) * (sortedP.length - 1))]);
+  // A second notehead of the same pitch at the same onset (the file's doubled notes): kept, as a band-only note of its twin's line below.
+  // The twin kept in the lines is the one that continues a layer's line (the other layer's lone notehead is then the twin).
+  const endsAt = new Set(notes.map((n) => `${n[3]}:${n[4]}@${n[0] + n[1]}`));
+  const seen = new Map<string, XNote>();
+  const twins = new Map<XNote, XNote>();
+  const score = (n: XNote) => (endsAt.has(`${n[3]}:${n[4]}@${n[0]}`) ? 2 : 0) + (notes.some((o) => o !== n && o[3] === n[3] && o[4] === n[4] && o[0] === n[0] + n[1]) ? 1 : 0);
+  for (const n of [...notes].sort((p, q) => q[1] - p[1] || score(q) - score(p) || VOICE_MAP_ORDER(p, q))) {
+    const k = `${n[0]}:${midi(n)}`;
+    if (seen.has(k)) twins.set(n, seen.get(k)!);
+    else seen.set(k, n);
+  }
+  const live = notes.filter((n) => !twins.has(n));
+  const onsets = [...new Set(live.map((n) => n[0]))].sort((a, b) => a - b);
+  const at = new Map<number, XNote[]>();
+  for (const n of live) (at.get(n[0]) ?? at.set(n[0], []).get(n[0])!).push(n);
+  const layer = (n: XNote) => `${n[3]}:${n[4]}`;
+  const pred = new Map<XNote, XNote>();
+  const byLayerEnd = new Map<string, XNote[]>();
+  const byLayerOn = new Map<string, XNote[]>();
+  for (const n of live) {
+    const a = `${layer(n)}@${n[0] + n[1]}`, b = `${layer(n)}@${n[0]}`;
+    (byLayerEnd.get(a) ?? byLayerEnd.set(a, []).get(a)!).push(n);
+    (byLayerOn.get(b) ?? byLayerOn.set(b, []).get(b)!).push(n);
+  }
+  for (const n of live) {
+    const before = byLayerEnd.get(`${layer(n)}@${n[0]}`) ?? [];
+    const with_ = byLayerOn.get(`${layer(n)}@${n[0]}`) ?? [];
+    if (before.length === 1 && with_.length === 1) pred.set(n, before[0]);
+  }
+  const preds = new Set(pred.values());
+  let beam: Node[] = [{ cost: 0, lines: HOME.map(() => ({ p: -1, e: 0, l: "" })), prev: null, put: [], chain: new Map() }];
+  // The notes sounding at each onset, for the outer-voice test: a sweep over the sorted onsets.
+  const byOn = [...live].sort((a, b) => a[0] - b[0]);
+  for (const t of onsets) {
+    const fresh = at.get(t)!.sort((p, q) => midi(q) - midi(p));
+    const sounding = byOn.filter((n) => n[0] <= t && n[0] + n[1] > t).map(midi);
+    const top = Math.max(...sounding), bottom = Math.min(...sounding);
+    const next = new Map<string, Node>();
+    for (const s of beam) {
+      const free = s.lines.map((ln, v) => (ln.e <= t ? v : -1)).filter((v) => v >= 0);
+      const pick: number[] = new Array(fresh.length).fill(-1);
+      const used = new Set<number>();
+      const rec = (i: number) => {
+        if (i < fresh.length) {
+          pick[i] = -1;
+          rec(i + 1);
+          for (const v of free) {
+            if (used.has(v)) continue;
+            used.add(v);
+            pick[i] = v;
+            rec(i + 1);
+            used.delete(v);
+          }
+          pick[i] = -1;
+          return;
+        }
+        let cost = s.cost;
+        const lines = s.lines.slice();
+        const pitchAt: number[] = s.lines.map((ln) => (ln.e > t ? ln.p : -1));
+        fresh.forEach((n, j) => {
+          const m = midi(n);
+          const v = pick[j];
+          if (v < 0) {
+            cost += W_BAND + (m === top || m === bottom ? W_OUTER : 0);
+            return;
+          }
+          const ln = s.lines[v];
+          const from = ln.p < 0 ? HOME[v] : ln.p;
+          const leap = Math.abs(m - from);
+          const rest = ln.p < 0 ? 0 : t - ln.e;
+          cost += (leap + Math.max(0, leap - 7)) * (rest >= barTicks ? 0.3 : rest >= barTicks / 2 ? 0.6 : 1);
+          if (ln.l && ln.l !== layer(n)) cost += W_LAYER;
+          const pr = pred.get(n);
+          if (pr && s.chain.get(pr) !== v) cost += W_CHAIN;
+          lines[v] = { p: m, e: n[0] + n[1], l: layer(n) };
+          pitchAt[v] = m;
+        });
+        for (let a = 0; a < N; a++)
+          for (let b = a + 1; b < N; b++) {
+            if (pitchAt[a] < 0 || pitchAt[b] < 0) continue;
+            if (pitchAt[a] < pitchAt[b]) cost += W_CROSS;
+            else if (pitchAt[a] === pitchAt[b]) cost += W_UNISON;
+          }
+        const recent = s.lines.map((ln) => (ln.p >= 0 && ln.e <= t && t - ln.e < barTicks / 2 ? ln.p : -1));
+        fresh.forEach((n, j) => {
+          const v = pick[j];
+          if (v < 0) return;
+          const m = midi(n);
+          for (let w = 0; w < N; w++) {
+            if (w === v || recent[w] < 0 || pitchAt[w] >= 0) continue;
+            if ((w < v && m > recent[w]) || (w > v && m < recent[w])) cost += W_RECENT;
+          }
+        });
+        const key = lines.map((ln) => `${ln.p}.${ln.e}`).join(",");
+        const old = next.get(key);
+        if (!old || old.cost > cost) {
+          const chain = new Map([...s.chain].filter(([n]) => n[0] + n[1] > t));
+          fresh.forEach((n, j) => preds.has(n) && chain.set(n, pick[j]));
+          next.set(key, { cost, lines, prev: s, put: fresh.map((n, j) => [n, pick[j]] as [XNote, number]), chain });
+        }
+      };
+      rec(0);
+    }
+    beam = [...next.values()].sort((a, b) => a.cost - b.cost).slice(0, BEAM);
+  }
+  for (let s: Node | null = beam[0]; s; s = s.prev) for (const [n, v] of s.put) out.set(n, v);
+  // A chord tone no line takes: the band-only note of the nearest line among those sounding with it.
+  const lineNotes = live.filter((n) => out.get(n)! >= 0);
+  for (const n of live.filter((n) => out.get(n)! < 0)) {
+    const m = midi(n);
+    const near = lineNotes
+      .filter((o) => o[0] < n[0] + n[1] && o[0] + o[1] > n[0])
+      .sort((p, q) => Math.abs(midi(p) - m) - Math.abs(midi(q) - m) || Math.abs(p[0] - n[0]) - Math.abs(q[0] - n[0]) || midi(q) - midi(p))[0];
+    out.set(n, BAND + (near ? out.get(near)! : 1 - 1));
+  }
+  // An exact twin (the same onset, length and pitch) written twice in one hand is left out as D1129's -1, as the two-hand build already merges it; one in the other hand (which the two-hand build sounds twice), or of another length, is its twin's line's band-only note.
+  for (const [n, tw] of twins) out.set(n, n[1] === tw[1] && hand(n) === hand(tw) ? -1 : BAND + (out.get(tw)! >= BAND ? out.get(tw)! - BAND : out.get(tw)!));
+  return out;
+}
+
+type Built = { voices: readonly (readonly (readonly number[])[])[]; bandVoices?: readonly { notes: readonly (readonly number[])[] }[] };
+/** Every note of a built piece, the band-only ones too, as a sorted multiset key. */
+const key = (f: Built) => [...f.voices.flat(), ...(f.bandVoices ?? []).flatMap((b) => b.notes)].map((n) => `${n[0]}:${n[1]}:${n[2]}`).sort().join("|");
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const only = process.argv.slice(2);
+  const ids = Object.keys(SPLIT).filter((i) => !only.length || only.includes(i));
+  for (const id of ids) {
+    const row = JSON.parse(readFileSync(new URL("./suite-specs.json", import.meta.url), "utf8")).find((r: { id: string }) => r.id === id);
+    const s = { ...SPECS.find((x) => x.id === id)!, xmlVoiceMap: undefined, xmlVoices: row.voices as string[], voiceNames: row.voiceNames as string[] }; // the two-hand baseline, whatever the config now says
+    const cfg = SPLIT[id];
+    VOICE_PROBE.on = true;
+    VOICE_PROBE.rows.length = 0;
+    const before = build({ ...s }).f as Built;
+    const rows = VOICE_PROBE.rows.filter((r) => r.id === id).slice();
+    VOICE_PROBE.on = false;
+    // The notes of every range, onsets shifted onto the movement's own ticks, each tied to its original.
+    const shifted: XNote[] = [];
+    const orig = new Map<XNote, XNote>();
+    const barOf = new Map<XNote, number>();
+    for (const r of rows)
+      for (const n of r.notes) {
+        const c = [n[0] + r.shift, Math.min(n[1], r.end - n[0] - r.shift), ...n.slice(2)] as XNote; // a note running past its range's end is cut there, as the build cuts it
+        shifted.push(c);
+        orig.set(c, n);
+        barOf.set(n, r.bar(n));
+      }
+    const barTicks = (build({ ...s }).f as unknown as { barTicks: number }).barTicks;
+    const handOf = (n: XNote) => s.xmlVoices!.findIndex((v) => v.split("|").some((l) => l.split("@")[0] === `${n[3]}:${n[4]}`));
+    const voice = assign(shifted, cfg.n, barTicks, handOf);
+    const bars: Record<string, number[]> = {};
+    const byBar = new Map<number, XNote[]>();
+    for (const c of shifted) {
+      const n = orig.get(c)!;
+      (byBar.get(barOf.get(n)!) ?? byBar.set(barOf.get(n)!, []).get(barOf.get(n)!)!).push(n);
+    }
+    const voiceOf = new Map<XNote, number>([...orig].map(([c, n]) => [n, voice.get(c)!]));
+    for (const [b, ns] of [...byBar].sort((a, c) => a[0] - c[0])) bars[String(b)] = ns.sort(VOICE_MAP_ORDER).map((n) => voiceOf.get(n)!);
+    const file = `${ROOT}data/sources/${s.dir}/pdmx/${id}-voices.json`;
+    const about = `D1730: the line of each note of ${id}, by bar: ${cfg.names.map((n, i) => `${i} ${n}`).join(", ")}; 10 + a line: a chord tone (or a second notehead of one key) sounding as that line's band-only note (D363, D1144). In each bar the notes in more-bach.ts VOICE_MAP_ORDER. Written by tools/touch/suite-voices.ts; -1: an exact second notehead of one key (the two-hand build merges it too).`;
+    writeFileSync(file, JSON.stringify({ about, bars }).replace(/\],"/g, '],\n"') + "\n");
+    const after = build({ ...s, xmlVoices: undefined, xmlVoiceMap: `${id}-voices.json`, voiceNames: cfg.names, playable: cfg.playable ?? cfg.names.map((_, i) => i) }).f as Built;
+    const raw = shifted.filter((n) => voice.get(n)! >= 0).map((n) => `${n[0]}:${n[1]}:${parsePitch(n[2]).midi}`).sort().join("|");
+    const same = key(after) === raw;
+    const merged = [...voice.values()].filter((v) => v < 0).length;
+    const count = (f: (v: number) => boolean) => [...voice.values()].filter(f).length;
+    console.log(`${id}: ${shifted.length} notes; lines ${cfg.names.map((_, v) => count((x) => x === v)).join("/")}, band-only ${count((x) => x >= BAND)}; multiset of the file's notes ${same ? "IDENTICAL" : "DIFFERS"} (${merged} exact doubled noteheads left out as D1129's -1, the two-hand build merges them too; the two-hand build holds ${key(before).split("|").length}, this ${key(after).split("|").length})`);
+    // The part-writing check: a line's leaps of an octave or more with less than a beat between, and the bars where lines cross.
+    const leaps: string[] = [];
+    cfg.names.forEach((_, v) => {
+      const ln = shifted.filter((n) => voice.get(n) === v).sort((a, b) => a[0] - b[0]);
+      for (let i = 1; i < ln.length; i++) {
+        const d = Math.abs(parsePitch(ln[i][2]).midi - parsePitch(ln[i - 1][2]).midi);
+        if (d >= 12 && ln[i][0] - (ln[i - 1][0] + ln[i - 1][1]) < 1920) leaps.push(`${v}@${barOf.get(orig.get(ln[i])!)}`);
+      }
+    });
+    const crossBars = new Set<number>();
+    for (const a of shifted) for (const b of shifted) {
+      const va = voice.get(a)!, vb = voice.get(b)!;
+      if (va < 0 || vb < 0 || va >= vb || va >= BAND || vb >= BAND || a === b) continue;
+      if (a[0] < b[0] + b[1] && b[0] < a[0] + a[1] && parsePitch(a[2]).midi < parsePitch(b[2]).midi) crossBars.add(barOf.get(orig.get(a)!)!);
+    }
+    console.log(`   octave+ leaps within a beat: ${leaps.length}${leaps.length ? " (" + leaps.slice(0, 12).join(" ") + ")" : ""}; bars with a crossing: ${crossBars.size}`);
+    if (!same) process.exitCode = 1;
+  }
+  if (!only.length) writeFileSync(new URL("./suite-voices.json", import.meta.url), JSON.stringify(Object.fromEntries(Object.entries(SPLIT).map(([k, v]) => [k, { names: v.names, ...(v.playable ? { playable: v.playable } : {}) }])), null, 1) + "\n");
+}
