@@ -1,0 +1,39 @@
+# Band-room gameplay stage: mock-ups (D1790-D1795, 5 Dec 2026, Mizler)
+
+Mock-ups only; nothing is built. Artifact: https://claude.ai/artifact/U6hUAEfc1nwFThwtSQHqDh
+Shots: `docs/design/shots/stage-{A,B,C}-{932,667}[-world].png` (`-world` adds the piece's imp / rain).
+
+## Owner's brief (5 Dec)
+The band room is the basis of the future gameplay background: you see the group playing, yourself included, without getting in the way of the lanes. Long term the picture changes dramatically: the chosen instruments are always the background, in sync with the music including the player's part. The imp can stand on the stage with the band; on the rain piece it rains on the band.
+
+## What the current stage does (src/touch/stage-bg.ts, stage/*)
+Each fugue has a pixel-art journey scene under a veil (alpha about .4, .62 in QUIET), darkest in the middle band behind the notes. Modes FULL / QUIET / OFF. Slow motion, no flashing. It does not show the player's band.
+
+**Kept:** the veil logic, the dark middle band, slow motion only, STAGE FULL / QUIET / OFF, the per-piece world as an overlay.
+**Replaced:** the journey scene as the default picture, by the chosen band (the sprite kit of the band room), the player's own figure included.
+
+## Layout wall
+At 932x430 the notes box is about x 22-78%, the play line at about 36%; the wings (0-22%, 78-100%) are the thumb zones. No figure, prop or world element enters the box. No words, no strobe.
+
+## Variants
+- **A. Wings.** Band split to both wings (left x 6 / 16.5, right 83.5 / 94), veil .5; the imp stands at the right edge with the band, outside the box.
+- **B. Back row.** Four small figures on a riser behind the box, veil .62: the whole band in one line, but behind the lanes.
+- **C. Pit light.** Dark room; the player's figure lit (.62), the others dim (.2); the same wing positions as A.
+
+## Legibility (orange note vs the brightest 1% of the background; same at both sizes)
+| Variant | Mean luminance | Brightest 1% | Contrast | Worst pixel |
+|---|---|---|---|---|
+| A | .011 | .015 | 6.6:1 | 6.3:1 |
+| B | .007 | .011 | 7.0:1 | 6.1:1 |
+| C | .005 | .006 | 7.6:1 | 7.3:1 |
+
+All pass (above 6:1). B is lowest in the worst pixel because its figures sit behind the box.
+
+## Imp and rain
+The imp stands with the band in the wing (height about 10% of the frame), never in the box. Rain falls over the wings and the band only, slowly, as pixels with no flash.
+
+## For the owner to decide
+1. Which variant (recommendation: A; C if he wants the player singled out).
+2. May B's figures sit behind the box at all?
+3. Per-piece world props (rain, imp) as in the mock-up: wings only?
+4. The long-term study: figures animated in sync with the notes, the player's own figure following his thumbs. Needs a plan before any build.
