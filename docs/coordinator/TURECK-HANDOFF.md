@@ -90,3 +90,4 @@ It means the piece's stage in docs/reports/ALL-BACH-PLAN.md §3 (dev): imported,
 - CPE Bach ruled the stage order (BRIDGE.md). Spitta (Sonnet, session_01BWv9X9XUo6c5uJo693UmXK) ran the repair pass: 713/833 Repaired, 120 faults (docs/catalogue/FAULTS.md, repair.json, tools/catalogue/repair-pass.cjs). Catalogue v7 published at https://claude.ai/artifact/Hy2663JLvUhqoh8zhVr9qf.
 - Print checks: 21 suite movements compared with Mutopia (20 differ). BG scans from the owner's Drive were unreadable at bar level; nothing recorded. Hand list: docs/catalogue/PRINT-CHECK-LIST.md. Open: owner's choice of how to settle print checks (his eye vs a paid model). Spitta stopped; no workers running, no check triggers.
 - Google Drive connector dropped out of this session; a fresh session picks it up.
+- Owner (5 Dec): print checks left for later; main account fixes the 120 faults first.
