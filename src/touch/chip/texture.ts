@@ -1,6 +1,6 @@
 /** Texture gain: onsets, held notes, accents. Moved from chip.ts (code audit, Phase 2, D1135); move only. */
 import type { TouchFugue } from "../fugue.ts";
-import { tempoOf } from "../tempi.ts";
+import { playedTempo } from "../played-tempo.ts";
 
 /** D601: a fugue's first attack (any voice), memoised. */
 const firstOn = new Map<string, number>();
@@ -46,11 +46,12 @@ export function lastOnset(f: TouchFugue): number {
 }
 const texMemo = new Map<string, { span: number; at: Float32Array }>();
 export function textureGain(f: TouchFugue, tick: number): number {
-  let m = texMemo.get(f.id);
+  const texKey = `${f.id}:${playedTempo(f.id)}`;
+  let m = texMemo.get(texKey);
   if (!m) {
     // per sixteenth of a beat: the sounding voices' share of the window from there
     const span = Math.max(1, Math.round(f.tpq / 8));
-    const tps = (tempoOf(f.id) * f.tpq) / 60;
+    const tps = (playedTempo(f.id) * f.tpq) / 60;
     // D607: a held note's share falling as it is held (a plucked or struck note dies away; a held one counted less)
     const held = (s: number) => Math.max(HELD_MIN, Math.exp(-Math.max(0, s) / HELD_S));
     const n = Math.ceil(f.length / span) + 2;
@@ -67,7 +68,7 @@ export function textureGain(f: TouchFugue, tick: number): number {
       at[i] = Math.max(0, acc / win);
     }
     m = { span, at };
-    texMemo.set(f.id, m);
+    texMemo.set(texKey, m);
   }
   const i = Math.max(0, Math.min(m.at.length - 1, Math.floor(tick / m.span)));
   const s = m.at[i] / (f.voices.length > 1 ? f.voices.length - 1 + BASS_TEXTURE : 1);

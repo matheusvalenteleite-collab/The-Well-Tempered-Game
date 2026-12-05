@@ -20,7 +20,7 @@ import { capellaReading } from "./capella-readings.ts";
 import { worldOf } from "./prelude-plan.ts";
 import { beatOf, type TouchFugue } from "./fugue.ts";
 import { formOf } from "./form-points.ts";
-import { tempoOf } from "./tempi.ts";
+import { playedTempo } from "./played-tempo.ts";
 import { wholeReadingOf } from "./readings.ts";
 import { wholeMarks, wholePlan } from "./whole-reading.ts";
 import { ART_HOLD } from "./phrasing.ts";
@@ -115,7 +115,7 @@ export const SWELL_SURGE_DB = 1.5;
 const memo = new Map<string, SfxEvent[]>();
 /** The piece's effects by tick (memoised), from its world's list (or `kinds`). */
 export function sfxPlan(f: TouchFugue, kinds: readonly SfxKind[] = PILOT_SFX[worldOf(f.id)] ?? []): SfxEvent[] {
-  const key = `${f.id}:${kinds.join(",")}`;
+  const key = `${f.id}:${kinds.join(",")}:${playedTempo(f.id)}`;
   const hit = memo.get(key);
   if (hit) return hit;
   const F = formOf(f);
@@ -479,7 +479,7 @@ const vnoise = (x: number, seed: number) => {
   return hash(i, seed) + (hash(i + 1, seed) - hash(i, seed)) * u * u * (3 - 2 * u);
 };
 /** The piece's nominal ticks a second (its tempo: the textures' clock, continuous across the beats). */
-export const tpsOf = (f: TouchFugue) => (f.tpq * tempoOf(f.id)) / 60;
+export const tpsOf = (f: TouchFugue) => (f.tpq * playedTempo(f.id)) / 60;
 /** A mod's factor at a tick (`sec`: the texture's clock, s). */
 export function modAt(f: TouchFugue, m: Mod, tick: number, sec: number, seed = 0): number {
   switch (m.t) {

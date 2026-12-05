@@ -16,7 +16,7 @@
  * for a phone's frame budget. The CANONS setting (⚙): MORPH or OFF.
  */
 import type { TouchFugue } from "./fugue.ts";
-import { tempoOf } from "./tempi.ts";
+import { playedTempo } from "./played-tempo.ts";
 import { CANONS, echoPairs, type EchoGeo, type EchoNote, type EchoPair } from "./canon-echo.ts";
 
 /* ---------- the setting ---------- */
@@ -66,16 +66,16 @@ export interface Shape {
 }
 /** The segment's length: half a bar, a bar or two bars, whichever lasts nearest 2¼ s at the piece's tempo. */
 export function unitOf(f: TouchFugue): number {
-  const tps = (tempoOf(f.id) * f.tpq) / 60;
+  const tps = (playedTempo(f.id) * f.tpq) / 60;
   return [0.5, 1, 2].map((k) => k * f.barTicks).sort((a, b) => Math.abs(a / tps - 2.25) - Math.abs(b / tps - 2.25))[0];
 }
-const memo = new WeakMap<TouchFugue, Shape[]>();
+const memo = new WeakMap<TouchFugue, { bpm: number; v: Shape[] }>();
 /** The canon's shapes, in time: every answered leader note in exactly one. */
 export function ribbonShapes(f: TouchFugue): Shape[] {
   const spec = CANONS[f.id];
   if (!spec) return [];
   const had = memo.get(f);
-  if (had) return had;
+  if (had && had.bpm === playedTempo(f.id)) return had.v;
   const q = f.tpq, unit = unitOf(f);
   const flight = Math.max(1.5, Math.min(3, unit / q - 0.5)) * q;
   const pairs = echoPairs(f);
@@ -125,7 +125,7 @@ export function ribbonShapes(f: TouchFugue): Shape[] {
     for (const part of parts) shapes.push(shape(f, li, part.list, part.big, L.contrary, part.big ? 2.5 * q : flight));
   });
   shapes.sort((a, b) => a.start - b.start);
-  memo.set(f, shapes);
+  memo.set(f, { bpm: playedTempo(f.id), v: shapes });
   return shapes;
 }
 function shape(f: TouchFugue, leg: number, list: EchoPair[], big: boolean, contrary: boolean, flight: number): Shape {
