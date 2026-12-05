@@ -1,7 +1,7 @@
 # State of play (kept by CPE Bach, the coordinator; rewritten at every milestone; read this first after a compaction)
 
-Updated 5 Dec 2026, afternoon: owner ruled the bow's simple rule (D1495: >> / << continue the bow, >< / <> change it; hand-over factor and louré parked); Pisendel rebuilds after 3.82 ships. Rameau releasing 3.82; d'Anglebert planning free ornaments. Gould/Tureck voice sheets done.
-- Live: WTC 3.81. Next release 3.82 (bundled): tempo slider (approved by ear, D1492) + Pisendel's new bow in the developer view; harpsichord B2 wiring ON HOLD (owner not convinced it is optimal; d'Anglebert's free-ornament plan comes first).
+Updated 5 Dec 2026, 12:05: WTC 3.82 LIVE (tempo slider for players; bow in developer view). Pisendel rebuilding bow to the simple rule (D1495). d'Anglebert working: faster ornaments, then ~8-gesture vocabulary. DUB can start (one builder slot free after Rameau).
+- Live: WTC 3.82 (5 Dec). Next: Pisendel's simple-rule bow (dev view), d'Anglebert's ornaments; harpsichord B2 wiring ON HOLD.
 - Running: Pisendel, strings two-thumb bow build (Opus, session_01G74UPCx7rmGCATymgMuR6y): listening page first, then dev view. Input sent: report on vertical+horizontal comfort; section on carrying horizontal mechanics to other instruments.
 - Queued: d'Anglebert (Opus, session_01G74UPDyuJEUsJYjLnpRTUV) starts when Pisendel reports: faster ornament response, ~8-gesture vocabulary (vertical vs horizontal sets, what one thumb can combine, split across thumbs), a test of player-added passing notes (D1493). Then DUB (Sonnet).
 - Open questions for the owner: none blocking. Later: may a player drop/replace printed ornaments on repeats; should the game vary repeats itself (to be tried in d'Anglebert's prototypes).
