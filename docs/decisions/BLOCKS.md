@@ -51,10 +51,12 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (Kirnberger, Sonnet: build MORE BACH layout A, branch claude/more-bach-redesign):** D1672-D1679.
 **5 Dec (Walther, Sonnet: batch 3 trio sonatas, branch claude/batch3-trio-sonatas):** D1700-D1719.
 **5 Dec (Mattheson, Sonnet: NEW button / update digest, branch claude/whats-new):** D1720-D1729.
-**5 Dec (Spitta, Sonnet: suite voice split, branch claude/suite-voice-split):** D1730-D1739 (D1730 used).
+**5 Dec (Spitta, Sonnet: suite voice split, branch claude/suite-voice-split):** D1730-D1739 (D1730-D1732 used).
 **5 Dec (Burney, Sonnet: Rate your experience, branch claude/rate-experience):** D1740-D1749.
 **5 Dec (Quantz, Opus, owner approved: gesture improvisation round, branch claude/gesture-improv):** D1750-D1769.
 **5 Dec (Mizler, Sonnet: band character picker mock-ups, branch claude/band-picker):** D1770-D1779.
 **5 Dec (Agricola 3, Sonnet: FIGURE RULES per-piece default, dev builder):** D1780-D1789 (D1780-D1783 used).
 **5 Dec (Mizler, second job: band room as gameplay background, mock-ups):** D1790-D1799. Next free: D1800.
 **5 Dec (coordinator: film crew glimpses):** D1800-D1802. Next free: D1803.
+**5 Dec night (coordinator):** D1810-D1819 claimed for Telemann (Berlin minimal + Detroit techno sounds, branch claude/techno-sounds). Next free: D1820.
+**5 Dec (Mizler, third job: band inside the box):** D1803-D1806. D1807-D1809 unused. Next free: D1820.

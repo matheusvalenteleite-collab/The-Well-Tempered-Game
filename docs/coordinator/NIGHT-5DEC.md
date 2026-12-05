@@ -1,0 +1,24 @@
+# Night of 5-6 Dec: coordinator log (CPE Bach 2)
+
+# Night shift, 5-6 Dec 2026 (CPE Bach 2)
+
+The owner, going to bed: "coordinate a lot of work nonstop across the night". Hourly check-ins 00:43-08:43 Madrid (trig_01E2HnN8BEVTh4TFMgdkKtyc); morning brief at 08:43.
+
+## Waiting to merge (after 3.88 is live)
+- Spitta 826-6 / 828-1 (D1731), Kirnberger layout A (D1672-D1675), Mizler band room (D1775-D1778): test-merged together, 2324/2324.
+
+## Night jobs given (20:59)
+- Agricola 3: ship 3.88 (Burney's rating + Quantz gesture round, dev-only view).
+- Spitta: remaining multi-voice suite movements.
+- Walther: place batch 3 under layout A; keep hunting sources.
+- Kirnberger: accent font check, row order, place batch 2.
+- Mizler: gameplay-background mock-ups.
+
+## Log
+- 21:05 owner: "default beatles and abbey road is rooftop concert" relayed to Mizler (rooftop scene for BEATLES and ABBEY ROAD band room, first).
+- 21:12 owner: club scenes for BERLIN and the other synth sounds (relayed to Mizler); Telemann (Sonnet, owner chose) started for the Berlin minimal + Detroit techno sounds.
+- 21:20 owner on stage mock-ups A/B/C: "the player is never looking at the thumb buttons. the band should be inside the music box. in the background but somehow still visible." Relayed to Mizler for a new round; clubs mapped one each provisionally.
+- 21:15 Spitta batch 2 (808-1 starred, 806-1, 830-1; D1732) ready, queued. 806-1/830-1 lines follow register: want an ear check. Told it to proceed with chordal dances on the FS5 precedent (outer voices only), listed for the owner.
+- 21:25 3.88 LIVE (Agricola 3, PR #569). Merged to dev: Spitta batches 1-2 (D1731-D1732), Kirnberger layout A (D1672-1675), Mizler band room + mock-ups (D1775-1799); 2324/2324.
+- 21:26 owner: "revert the no inner line rule for the dances ... think per piece." Relayed to Spitta (incl. revisiting FS5).
+- 21:28 Walther told to merge dev and place its pieces; Kirnberger given its finishing list.
