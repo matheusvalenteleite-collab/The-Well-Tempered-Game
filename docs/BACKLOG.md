@@ -3,6 +3,9 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## To do (Game, high): "Rate your experience" on the score screen (owner, 5 December 2026)
+The owner: "add to the score screen, a 'Rate your experience' bit where any player who finishes a piece up until the end is able to choose between 1 to 5 stars, and that decision is logged in somewhere handled by the feedback people. This will be important in the long run to get more specialised feedback from me." Only after a piece played to the end; one optional tap, never in the way of the next play; each rating logged with piece, voice, sound, tempo, version, date. The log's owner: the coordinator (no feedback team yet). Open before building: where the log lives (the game is a static site with no server) and a privacy line (no names, no tracking). Design note and prototype first; builder slot after the strings and the trial page. Filed from Tureck (second account).
+
 ## Approved, before the import grows (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026)
 Owner: "if we're going to have a lot of new music added to developer mode, we're going to have to completely restructure the MORE BACH selection system, because right now it's become hard to navigate." Action: design a new way to browse a large repertoire (by collection and genre, then work, then movement; search or quick jump), using the SAME organisation as the official catalogue (do the two together, one taxonomy). MORE BACH stays behind the ricercar. Prototypes at both phone sizes for the owner before building; hit-tests and selection-overlap after. Should land before Stage 1 imports beyond batch 1 reach players.
 
@@ -12,7 +15,9 @@ Owner: "at some point someone will have to check voice separation in the prelude
 ## Approved, after batch 1 (Pieces): an /add-piece skill (owner, 5 December 2026)
 Owner: "after kirnberger's work is done, we could learn how to add pieces to the game in a more streamlined way". Kirnberger keeps a running recipe in docs/catalogue/ADD-A-PIECE.md during batch 1; afterwards it becomes a skill any session follows (owner says "add BWV 903", the session does the rest, piece arrives labelled provisional until its ornament check).
 
-## Approved, next for Kirnberger (Pieces, catalogue): the official WTC Game catalogue (owner, 5 December 2026)
+## Approved, being built by Dürr on the second account (Pieces, catalogue): the official WTC Game catalogue (owner, 5 December 2026)
+Coordinator, 5 Dec: Tureck's Dürr (Sonnet, branch claude/second-account-batch, docs/catalogue + tools/catalogue; Schmieder's plan PLAN.md) is this same catalogue. One catalogue, not two: Dürr builds it, refreshes from the dev branch to include Kirnberger's 121 suite movements, and adds the designer-status fields asked for below (articulation status from docs/research/thin-textures, performance status, ornament check, playable/provisional). Kirnberger does no catalogue work; the main account keeps the MORE BACH menu (game code), on Dürr's taxonomy. HOLES feeds the voice-separation and fugal-prelude items.
+
 Owner: "when Kirnberger is finished, i want him to update the catalogue, and to improve its horrible layout and interface, thus aiming for an official WTC Game catalogue which I can access to see the repertoire, including info relevant to me the game designer, such as articulation status, performance status". Action: after the batch 1 import, bring docs/catalogue (inventory.json, mockup.html) up to date with everything in the game and the import; redesign it as a page the owner opens by link (an Artifact), with per-piece designer status: articulation status (fed by Mattheson's docs/research), performance status, ornament check, playable/provisional. Show a prototype first. Fresh Kirnberger session (Sonnet) if the importer is past its token watch.
 
 ## To do (Pieces, tempo): Prelude 15 in G major too slow at top tempo (owner, 5 December 2026)
