@@ -57,3 +57,4 @@ These numbers are the outgoing coordinator's; the main account has its own list.
 - Owner, 5 Dec: "the berlin instrument will become berlin dub techno. whereas DUB will be kingston roots." Tureck chose DUB (Kingston) first; BERLIN DUB TECHNO after.
 - Owner, 5 Dec: Tureck stays his conversation partner and delegates long work ("you shouldn't be doing heavy jobs yourself").
 - Gabrieli (Opus 5.5, owner approved): session_01BWv9XBkKXoE95QB1CcitAh, DUB Kingston concepts, design only, docs/design/DUB-KINGSTON-CONCEPTS.md.
+- Project SCHMIEDER (catalogue), owner 5 Dec: brief docs/catalogue/PROJECT-SCHMIEDER.md. Kirnberger (Sonnet 5.5) session_01BWv9XCZgqbXPZxAoZVR3hj: inventory. Schmieder (Opus 5.5) session_01BWv9XBBPcwjfP1mpq7XtJg: plan, schema, mock-up. Owner approved three Opus sessions at once for this (over the cap of two).
