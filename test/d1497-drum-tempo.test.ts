@@ -6,7 +6,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MECH } from "../src/bench/mechanics.ts";
+import { MECH, MECH_DEFAULTS } from "../src/bench/mechanics.ts";
 import { tempoOf } from "../src/touch/tempi.ts";
 import { setPlayedTempo } from "../src/touch/played-tempo.ts";
 import { kitBeat, stylesFor, type KitContext } from "../src/touch/drum-presets.ts";
@@ -80,7 +80,7 @@ test("D1497: the legacy characters pick their kit from the piece's own tempo, no
 });
 
 test("D1497: players (MECH.drumFeel off) keep the old pattern selection, the kit and the feel follow the played tempo", () => {
-  assert.equal(MECH.drumFeel, false, "off by default");
+  assert.equal(MECH_DEFAULTS.drumFeel, false, "off in the defaults (the page switches it on for players, D1530)");
   const id = "wtc1f16";
   const own = JSON.stringify(stylesFor(id));
   setPlayedTempo(id, tempoOf(id) * 2);
