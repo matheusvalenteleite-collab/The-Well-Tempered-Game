@@ -27,6 +27,7 @@ import { versionLine, Wordmark } from "./Intro.tsx";
 import { GRADE_INK, LiteGrid, PixelGear, storedTab, storeTab } from "./LiteGrid.tsx";
 import { popTitle } from "./PlayPop.tsx";
 import { filmOf } from "./films.ts";
+import { TempoBar, type TempoBarProps } from "./TempoBar.tsx";
 import { SOUND_GROUPS } from "./SoundSelect.tsx";
 import { aofLabel, invOf } from "./aof-label.ts";
 import { AOF_IDS, GOLD_IDS, INV_IDS, BEFORE_JUDGING, bestScore, liteAll, liteFirstVisit, liteLevel, liteSuggested, liteTabs, liteTabOf, type LiteTab } from "./lite.ts";
@@ -96,7 +97,8 @@ export interface SelectionProps {
   /** D442, the Glenn pilot: a key's prelude or fugue played (the fugue only once its prelude is finished). */
   playPiece?: (id: string) => void;
   /** Design studio (D463): the chosen piece's TEMPO, one button cycling SLOW · DEFAULT · FAST; `locked` until an A opens it (D356). */
-  tempo?: { word: string; beat: string; locked: boolean; cycle: () => void; /** D980: shown, not chosen (I/5's and I/21's preludes, slow only). */ fixed?: boolean };
+  /** D1470: the TEMPO slider (TempoBar), or its three steps while a pre-made sound is chosen. */
+  tempo?: TempoBarProps;
   /** D458: the chosen piece's SAVED PERFORMANCES (how many; opens them), under PLAY. */
   takes?: { n: number; open: () => void };
   /** D449: HEAR THE SUBJECT inside ABOUT THIS FUGUE: the sound's play, and its stop (the box closed). */
@@ -513,17 +515,8 @@ function Chosen({ piece, voice, singing, setVoice, hear, best, scores, bestOld, 
         </>
       )}
       {(tempo || sound) && (
-        <div className="sel-knobs">
-          {tempo && (
-            <button type="button" id="sel-tempo" className={`sel-knob${tempo.locked ? " locked" : ""}${tempo.fixed ? " fixed" : ""}`} aria-label={`${tr("TEMPO")}: ${tempo.word}${tempo.fixed ? ` ${tempo.beat}` : ""}`} disabled={tempo.fixed} title={tempo.locked ? tr("A B ON THIS FUGUE UNLOCKS TEMPO") : undefined} onClick={tempo.cycle}>
-              <span className="sel-knob-k">{tr("TEMPO")}</span>
-              <b>
-                {tempo.locked ? "🔒 " : ""}
-                {tempo.word}
-                {tempo.fixed ? ` ${tempo.beat}` : ""}
-              </b>
-            </button>
-          )}
+        <div className={`sel-knobs${tempo ? " has-tempo" : ""}`}>
+          {tempo && <TempoBar {...tempo} />}
           {sound && (
             // D455 (the owner: "sounds deserve a selection screen similar to drums, as opposed to this boring unfolding list"): a button opening the sounds' grid.
             <button type="button" className={`sel-knob${sound.locked ? " locked" : ""}`} id="sel-sound-knob" disabled={sound.locked} aria-haspopup="dialog" title={sound.locked ? tr("A B ON THIS FUGUE UNLOCKS SOUND") : undefined} onClick={() => setSoundGrid(true)}>

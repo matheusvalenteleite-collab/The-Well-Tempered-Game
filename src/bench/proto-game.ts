@@ -39,7 +39,7 @@ import { FormLayer } from "../touch/fugue-form.ts";
 import { continuoFor, type ContinuoScript, TRIO_ID, trioLayout } from "../touch/trio.ts";
 import { stageFor, type StageScript } from "../touch/stage.ts";
 import { BAND_GROWTH, type GrowthSpec, lengthCaps, type MuteSpec, PIECE_GROWTH, unisonAt, unisonLate, type UnisonSpan, unisonSpans, type UnisonSpec } from "../touch/band-growth.ts";
-import { BREAKS_OFF, tempoOf } from "../touch/tempi.ts";
+import { BREAKS_OFF } from "../touch/tempi.ts";
 import { choroStyleOf, setChoroStyle } from "../touch/choro-flute.ts";
 import { MECH, relMs } from "./mechanics.ts";
 import { type Arc, arcOf, handsAt, liftAt, lineAt, pedalSpans } from "./arc.ts";
@@ -277,7 +277,7 @@ export class ProtoGame {
     this.listeners = new Crowd(f.kind === "prelude" ? CROWD_LEAVE_PRELUDE : CROWD_LEAVE);
     this.crowd = this.listeners.meter();
     // D1177: CHORINHO's flute plays this piece in its style (choro-flute.ts: its pace at its own tempo, its character), the player's notes too.
-    setChoroStyle(choroStyleOf(f, tempoOf(f.id)));
+    setChoroStyle(choroStyleOf(f, o.bpm));
     this.proto = proto;
     this.startTick = from;
     this.ornaments = ornamentsOf(f);

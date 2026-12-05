@@ -28,8 +28,8 @@ import { BachTalk } from "./Bach.tsx";
 import { accuracy, passed, TRACKS, type Line, type Run } from "./lessons.ts";
 import { answer, askFirst, nextLesson, recordLesson, skipLesson, triesAt } from "./tutorial.ts";
 import { LessonMap, PlayedBefore } from "./LessonMap.tsx";
-import { PRELUDE_TEMPO, tempoOf } from "../touch/tempi.ts";
-import { fugueOfPrelude, preludeReady, slowOnly } from "../touch/prelude-plan.ts";
+import { tempoOf } from "../touch/tempi.ts";
+import { fugueOfPrelude, preludeReady } from "../touch/prelude-plan.ts";
 import { presetById, setBacking, setPreset } from "../touch/sound.ts";
 import { ownSoundFor, soundFor } from "../touch/piece-sound.ts";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -113,7 +113,7 @@ import { filmOf } from "./films.ts";
 const GlennFilm = lazy(() => import("./GlennFilm.tsx").then((m) => ({ default: m.GlennFilm })));
 import { keepRun, LabRecorder } from "./lab/log.ts";
 import type { ReactNode } from "react";
-import { bookTwoNews, bookTwoOpen, BOOK_TWO_SEEN, LITE_HINT, liteAll, liteVoice, saveLastVoice, forgetLastVoice, liteExtra, liteNextOrder, litePlatform, liteTabOf, liteTabs, litePlatformPref, readLite, saveLitePlatform, recordLite, recordLiteBest, recordLiteSlow, RULE_LEVELS, soundUnlocked, tempoEarned, startHere, writeLite } from "./lite.ts";
+import { bookTwoNews, bookTwoOpen, BOOK_TWO_SEEN, LITE_HINT, liteAll, liteVoice, saveLastVoice, forgetLastVoice, liteExtra, liteNextOrder, litePlatform, liteTabOf, liteTabs, litePlatformPref, readLite, saveLitePlatform, recordLite, recordLiteBest, recordLiteSlow, RULE_LEVELS, soundUnlocked, startHere, writeLite } from "./lite.ts";
 import { GRADE_INK, LiteGrid } from "./LiteGrid.tsx";
 import { pieceTitle, Selection } from "./Selection.tsx";
 import { HowTo, type ClipNote } from "./HowTo.tsx";
@@ -126,7 +126,10 @@ import { VersionTap } from "./Secret.tsx";
 import { UPRIGHT_QUERY } from "./Sideways.tsx";
 import { PlayPop, popTitle } from "./PlayPop.tsx";
 import { hymnLink } from "./hymn-links.ts";
-import { forgetStep, isWtcFugue, nextStep, openingStep, readSteps, saveStep, stepBeat, stepTempi, stepWord, tempoOpen, type TempoStep } from "./tempo-steps.ts";
+import { isWtcFugue, stepBeat, stepTempi } from "./tempo-steps.ts";
+import { TempoBar, rateWord } from "./TempoBar.tsx";
+import { bpmAtRate, forgetRate, hasTempoRange, keptApart, nearestStep, rangeOf, rateOfBpm, readRates, saveRate, usesSteps } from "./tempo-range.ts";
+import { setPlayedTempo } from "../touch/played-tempo.ts";
 import { ToolsButton, ToolsPanel } from "./ToolsPanel.tsx";
 import { mineGain, practiceOptions, practiceRun, readTools, type PracticeRun, type ToolsState } from "./practice.ts";
 import { tt } from "./tools-i18n.ts";
@@ -275,7 +278,7 @@ export function sane(p: Pick): Pick {
 }
 
 /** D237: "title" is the pop-up over the cards (HOME, the wheel, the minimal page's grid). */
-type Phase = { kind: "home" } | { kind: "title" } | { kind: "play" } | { kind: "result"; stage?: { won: boolean; fugue: string }; her?: boolean; right: number; wrong: number; missed: number; stray: number; of: number; score: number; grade: string; captured: number; entries: number; maxStreak: number; failedBar: number | null; lastBar?: number; free?: { mordents: number; shorts: number; trills: number }; progress?: number; sheet?: Sheet; best?: { before: number | null; fresh: boolean; old?: number | null } | null; art?: ArtStats; lanes?: { exact: number; relative: number }; report?: string; seal: { kind: string; earned: boolean; why: string } | null; tempo?: { step: TempoStep; beat: string; apart: boolean }; feats?: FeatId[]; opened?: Tier[]; next?: string | null } | { kind: "settings" } | { kind: "achievements"; fresh?: FeatId[] } | { kind: "lessons"; focus?: ProtoId } | { kind: "talk"; lines: Line[]; next: "play" | "again" | "advance" | "watch" } | { kind: "mtalk"; title: string; lines: Line[]; choices?: { label: string; act: () => void }[]; extra?: ReactNode; done?: () => void };
+type Phase = { kind: "home" } | { kind: "title" } | { kind: "play" } | { kind: "result"; stage?: { won: boolean; fugue: string }; her?: boolean; right: number; wrong: number; missed: number; stray: number; of: number; score: number; grade: string; captured: number; entries: number; maxStreak: number; failedBar: number | null; lastBar?: number; free?: { mordents: number; shorts: number; trills: number }; progress?: number; sheet?: Sheet; best?: { before: number | null; fresh: boolean; old?: number | null } | null; art?: ArtStats; lanes?: { exact: number; relative: number }; report?: string; seal: { kind: string; earned: boolean; why: string } | null; tempo?: { beat: string; pct: number; apart: boolean }; feats?: FeatId[]; opened?: Tier[]; next?: string | null } | { kind: "settings" } | { kind: "achievements"; fresh?: FeatId[] } | { kind: "lessons"; focus?: ProtoId } | { kind: "talk"; lines: Line[]; next: "play" | "again" | "advance" | "watch" } | { kind: "mtalk"; title: string; lines: Line[]; choices?: { label: string; act: () => void }[]; extra?: ReactNode; done?: () => void };
 
 /** D375: a lesson's box holds at least this many staff steps (a passage of a few notes still reads as a tune). */
 const ZOOM_ROWS = 10;
@@ -384,8 +387,8 @@ export function BenchApp() {
     keepBtLag(l);
   };
   const [chosen, setChosen] = useState<Record<string, string>>(() => load<Record<string, string>>(SOUND_KEY, {}));
-  // D351: the tempo step chosen for each MORE BACH and CHORALES piece (tempo-steps.ts), kept on the device.
-  const [tempoSteps, setTempoSteps] = useState<Record<string, TempoStep>>(readSteps);
+  // D1470: the tempo rate chosen for each piece (tempo-range.ts: a share of the tempo PLAY plays today), kept on the device (D351's three steps before).
+  const [tempoRates, setTempoRates] = useState<Record<string, number>>(readRates);
   const [herSound, setHerSoundRaw] = useState<string>(() => load<string>(HER_SOUND_KEY, HER_SOUND));
   // D327: ⚙ TUNING: INSTRUMENT DEFAULT (the sound's own, instrument-tuning.ts) or a temperament at a pitch; applied below, once the sound is known.
   const [tuningPref, setTuningPrefRaw] = useState<TuningPref>(() => tuningPrefOf(load<unknown>(APP.lite ? LITE_TUNING_KEY : TUNING_KEY, null)));
@@ -467,14 +470,6 @@ export function BenchApp() {
   // D342: THE MANUAL's lessons on the box (their aids are drawn over it).
   const from = run ? run.from : startTick(f, pick.share);
   const voice = run ? run.voice : pick.voice;
-  // D351: a MORE BACH or CHORALES piece at the tempo chosen on its pop-up (SLOW · DEFAULT · FAST, kept per piece), once unlocked.
-  // D356: a WTC fugue's too, in the friends' view once finished with an A or better (tempoEarned), in the unlocked view always.
-  const opensTempo = (id: string) => APP.lite && tempoOpen(id, full, tempoEarned(id, lite));
-  // D594: where nothing is chosen (or the button is shut), the step the piece opens on (tempi.ts OPENING_STEP: I/24's, II/22's FAST).
-  const stepOf = (id: string): TempoStep => (opensTempo(id) ? (tempoSteps[id] ?? openingStep(id)) : openingStep(id));
-  const tempi = opensTempo(f.id) ? stepTempi(f.id) : null;
-  const step = stepOf(f.id);
-  const bpm = run ? run.bpm : tempi ? tempi[step] : tempoOf(f.id);
   // D216, KIMIKO (D219: WITH KIMIKO ISHIZAKA, a switch in LADDER and SUBJECT): the player over Kimiko
   // Ishizaka's recording, the game on her time; only where she is timed (whatever pieces
   // data/recordings/ishizaka-ticks.json holds); her track let go when the switch or the piece is left.
@@ -496,6 +491,23 @@ export function BenchApp() {
   };
   const sound = bStage ? (bStage.sound ?? "pianoSampled") : soundAt(f.id);
   const soundNow = kimiko ? herSound : sound;
+  // D1470 (D1460's design, the owner: "Yes about tempo work"): every piece with a tempo record has the TEMPO slider on its card:
+  // a rate over the tempo PLAY plays today (tempoOf), from 40% to up to 200%, in steps of 5% (tempo-range.ts). D351's three steps
+  // (SLOW · DEFAULT · FAST) remain for the pre-made sounds (a recording per step), which pick the nearest step to the rate.
+  // D863: leaving a piece forgets its rate. D594: a piece that opens on FAST has that tempo as its centre (tempoOf).
+  const opensTempo = (id: string) => APP.lite && hasTempoRange(id);
+  const premade = !run && usesSteps(sound);
+  const rate = opensTempo(f.id) && !run ? (tempoRates[f.id] ?? 1) : 1;
+  const tempoCentre = tempoOf(f.id);
+  const steppedNow = premade && !!stepTempi(f.id) ? nearestStep(f.id, tempoCentre, rate) : null;
+  const bpm = run ? run.bpm : steppedNow ? steppedNow.bpm : bpmAtRate(tempoCentre, Math.max(rangeOf(f.id).min, Math.min(rangeOf(f.id).max, rate)));
+  // The rate the run really has over the centre (a pre-made sound's step, else the stop chosen): what the 85% rule and the result read.
+  const playedRate = run ? 1 : steppedNow ? rateOfBpm(tempoCentre, steppedNow.bpm) : rate;
+  // D1470 (the audit): the drummer, the textures, the canon ribbon, the morph and the world's sfx read the played tempo, not tempoOf.
+  const playedBefore = useRef<string | null>(null);
+  if (playedBefore.current && playedBefore.current !== f.id) setPlayedTempo(playedBefore.current, null);
+  setPlayedTempo(f.id, bpm);
+  playedBefore.current = f.id;
   // D272: on play.html a fugue is played by its chosen reading (D274: at the recordings' tempo, never the
   // book's: the owner, "fugues should not be too fast").
   // D282: a tutorial step may name its reading.
@@ -543,7 +555,7 @@ export function BenchApp() {
       save(SOUND_KEY, rest);
       return rest;
     });
-    setTempoSteps(forgetStep(old));
+    setTempoRates(forgetRate(old));
     forgetDrumPreset(old);
     forgetLastVoice(old);
   }, [pick.piece]);
@@ -816,7 +828,7 @@ export function BenchApp() {
     // D720: MY FUGUE's takes behind (theirs the voices muted in the band).
     const backs = lt ? listenBacking.current : (overTakes.current ?? []);
     // D1129: a piece's own tempo map (its metre changes: the St Anne fugue) in every mode but KIMIKO and BASICS; other maps in the game proper only (D1083).
-    const g = new ProtoGame(f, ls ? [ls.voice] : played, ls ? ls.tick : lt ? lt.from : prac ? prac.from : from, proto, { bpm: lt ? (listenBpm.current ?? lt.bpm) : bpm, legato: pick.legato, easy: run?.easy ?? easyOf(proto.id), fail: run ? run.fail : true, her: kimiko, bt: APP.lite ? btLite(ch.ctx) : hp.btFor(lag), scale: false, ...(run ? { until: run.until, wait: run.wait, solo: run.solo, coach: run.coach, demo: watching, guide: !watching && run.proto === "ladder" && lesson?.pl === "mobile", ...(run.click ? { click: run.click } : {}), ...(run.demoStyle ? { demoStyle: run.demoStyle } : {}), ...(run.quiet ? { quiet: run.quiet } : {}), ...(run.tut ?? {}), ...(bStage ? { dress: BASICS_DRESS } : {}) } : {}), reading, ornHint: run ? !!run.ornHint : !hintSeen.includes("ornament"), ...(clock ? { clock } : {}), ...(prac ? practiceOptions(prac) : {}), ...(lt ? { fail: false, until: lt.until, ornHint: false } : {}), ...(backs.length ? { mute: backs.map((t) => t.voice) } : {}), ...(lt && backs.length ? { until: f.length } : {}), ...(!run && !prac && !lt && !watching && !kimiko && !bStage && !ls && !backs.length && repeatSectionsOf(f).length ? { repeat: repeatSectionsOf(f) } : {}), ...(((!run && !prac && !lt && !watching && !backs.length) || tempoMapSpecOf(f.id)?.own) && !kimiko && !bStage && tempoMapSpecOf(f.id) ? { tempoMap: { spec: tempoMapSpecOf(f.id)!, defaultBpm: tempi ? tempi.default : tempoOf(f.id) } } : {}), ...(ls ? { allBand: true, carry: true, fail: false, ornHint: false, bpm: rateBpm(bpm, ls.rate) } : {}) }, ch);
+    const g = new ProtoGame(f, ls ? [ls.voice] : played, ls ? ls.tick : lt ? lt.from : prac ? prac.from : from, proto, { bpm: lt ? (listenBpm.current ?? lt.bpm) : bpm, legato: pick.legato, easy: run?.easy ?? easyOf(proto.id), fail: run ? run.fail : true, her: kimiko, bt: APP.lite ? btLite(ch.ctx) : hp.btFor(lag), scale: false, ...(run ? { until: run.until, wait: run.wait, solo: run.solo, coach: run.coach, demo: watching, guide: !watching && run.proto === "ladder" && lesson?.pl === "mobile", ...(run.click ? { click: run.click } : {}), ...(run.demoStyle ? { demoStyle: run.demoStyle } : {}), ...(run.quiet ? { quiet: run.quiet } : {}), ...(run.tut ?? {}), ...(bStage ? { dress: BASICS_DRESS } : {}) } : {}), reading, ornHint: run ? !!run.ornHint : !hintSeen.includes("ornament"), ...(clock ? { clock } : {}), ...(prac ? practiceOptions(prac) : {}), ...(lt ? { fail: false, until: lt.until, ornHint: false } : {}), ...(backs.length ? { mute: backs.map((t) => t.voice) } : {}), ...(lt && backs.length ? { until: f.length } : {}), ...(!run && !prac && !lt && !watching && !kimiko && !bStage && !ls && !backs.length && repeatSectionsOf(f).length ? { repeat: repeatSectionsOf(f) } : {}), ...(((!run && !prac && !lt && !watching && !backs.length) || tempoMapSpecOf(f.id)?.own) && !kimiko && !bStage && tempoMapSpecOf(f.id) ? { tempoMap: { spec: tempoMapSpecOf(f.id)!, defaultBpm: (opensTempo(f.id) && stepTempi(f.id)?.default) || tempoOf(f.id) } } : {}), ...(ls ? { allBand: true, carry: true, fail: false, ornHint: false, bpm: rateBpm(bpm, ls.rate) } : {}) }, ch);
     // D457: LISTEN: the take as the player's voice.
     if (lt) g.listen = new TakePlayer(lt);
     // D720: MY FUGUE: the other voices' takes, and the mixer (the takes', the band's, the live voice's levels).
@@ -1123,8 +1135,8 @@ export function BenchApp() {
         } else if (APP.lite) {
           // D237: the minimal page keeps only the pieces finished (its own key), nothing of the bench's.
           // D264: nothing to unlock (all open): the piece kept as finished, no toast.
-          // D356: a WTC fugue at SLOW: kept as finished, its grade and score apart (never its best, never what opens the tempo).
-          const apart = step === "slow" && isWtcFugue(f.id);
+          // D356, D1470: a WTC fugue played under 85% of the tempo PLAY plays today (was: at SLOW): kept as finished, its grade and score apart (never its best, never what opens the tempo).
+          const apart = keptApart(isWtcFugue(f.id), playedRate);
           // D376: THE EXPRESSION LAB's runs (Glenn's judging) never touch play.html's progress or bests.
           if (!APP.glenn) recordLite(f.id, r.failedBar !== null, platform === "mobile", apart ? undefined : r.grade);
           const opened: Tier[] = [];
@@ -1132,7 +1144,7 @@ export function BenchApp() {
           const whole = r.failedBar === null && from === 0 && !APP.glenn;
           const best = whole ? (apart ? recordLiteSlow(f.id, r.grade, r.sheet.final) : recordLiteBest(f.id, r.sheet.final, played[0] ?? voice)) : null;
           // D356: the tempo played, on the result.
-          const tempo = tempi ? { step, beat: stepBeat(f.id, tempi[step]), apart } : undefined;
+          const tempo = opensTempo(f.id) ? { beat: stepBeat(f.id, bpm), pct: Math.round(playedRate * 100), apart } : undefined;
           // D308: read after the best score is kept (the cards show it; it was read before, so they did not until a reload).
           setLite(readLite());
           setPhase({ kind: "result", ...r, best, seal: null, tempo, opened, next: nextIn(liteNextOrder(f.id, platform === "mobile"), f.id) });
@@ -2025,8 +2037,8 @@ export function BenchApp() {
             )}
             {phase.tempo && (
               // D356: the tempo the run was played at; at SLOW (a WTC fugue) its best kept apart.
-              <p className={`tb-lane-line tb-result-tempo tb-pop-tempo-${phase.tempo.step}`} id="result-tempo">
-                {tr("TEMPO")} · {stepWord(phase.tempo.step)} · {phase.tempo.beat}
+              <p className="tb-lane-line tb-result-tempo" id="result-tempo">
+                {tr("TEMPO")} · {phase.tempo.beat} · {phase.tempo.pct}%
                 {phase.tempo.apart ? ` · ${tr("KEPT APART FROM YOUR BEST")}` : ""}
               </p>
             )}
@@ -2435,7 +2447,7 @@ export function BenchApp() {
           takes={{ n: takeCount[f.id] ?? 0, open: () => setTakesOpen(true) }}
           // D463 (design studio): TEMPO and SOUND on the selection's right column.
           // D980: a prelude offered at the slow tempo only (I/5, I/21) shows it, fixed; other preludes no TEMPO (D861).
-          tempo={stepTempi(f.id) ? { word: stepWord(step), beat: stepBeat(f.id, (tempi ?? stepTempi(f.id)!)[step]), locked: !tempi, cycle: () => tempi && setTempoSteps(saveStep(f.id, nextStep(step))) } : slowOnly(f.id) && PRELUDE_TEMPO[f.id] ? { word: stepWord("slow"), beat: `${PRELUDE_TEMPO[f.id].unit} ${PRELUDE_TEMPO[f.id].unitBpm.slow}`, locked: false, fixed: true, cycle: () => {} } : undefined}
+          tempo={hasTempoRange(f.id) ? { id: f.id, rate, steps: premade && !!stepTempi(f.id), locked: !APP.lite, set: (r) => setTempoRates(saveRate(f.id, r)) } : undefined}
           sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: ownSoundFor(f.id), ownName: ownSoundFor(f.id) ? presetById(ownSoundFor(f.id)!).name : undefined, set: setSound } : undefined}
           note={
             lag !== null && lag > 0.02 ? (
@@ -2460,23 +2472,17 @@ export function BenchApp() {
         <PlayPop id={f.id} voice={pick.voice} singing={voicesFrom(f, from)} setVoice={(v) => setPick({ voice: v })} play={() => start()} {...(full ? { listen: () => startListen() } : {})} close={home} rules={RULE_LEVELS[proto.id]} {...(APP.lite ? { sound, setSound, tuning: tuningShort(tuning), plain: !full } : {})} learn={APP.dev && TRACKS[platform].some((l) => l.mode === proto.id) ? () => setPhase({ kind: "lessons", focus: proto.id }) : undefined}>
           {/* D420: what each thumb piston holds (the single stops, TUTTI, ROOM, the pedal's 16′), set before the run. */}
           {hasStops(presetById(soundNow).id) && !lesson && <PistonSettings presetId={presetById(soundNow).id} piece={f.id} />}
-          {tempi && (
-            // D351: SLOW · DEFAULT · FAST, one button cycling them (D434: the sound stays the piece's own).
-            <button type="button" id="pop-tempo" className={`tb-pop-tempo tb-pop-tempo-${step}`} aria-label={`${tr("TEMPO")}: ${stepWord(step)}`} onClick={() => setTempoSteps(saveStep(f.id, nextStep(step)))}>
-              <span className="tb-pop-tempo-k">{tr("TEMPO")}</span> <b>{stepWord(step)}</b> <span className="tb-pop-tempo-v">{stepBeat(f.id, tempi[step])}</span>
-            </button>
+          {opensTempo(f.id) && !lesson && (
+            // D1470: the card's TEMPO slider, here too (D351's one button cycling three steps before).
+            <div id="pop-tempo" className="tb-pop-tempo-bar">
+              <TempoBar id={f.id} rate={rate} steps={premade && !!stepTempi(f.id)} set={(r) => setTempoRates(saveRate(f.id, r))} />
+            </div>
           )}
           {clearKnob && !kimiko && !lesson && (
             // D1223: CLEAR VOICE before the run (MORE BACH's pieces: the Mass's choruses), TEMPO's dress; also in the pause.
             <button type="button" id="pop-clear" className={`tb-pop-tempo tb-pop-clear${clearKnob.on ? " on" : ""}`} role="switch" aria-checked={clearKnob.on} aria-label={`${tr("CLEAR VOICE")}: ${clearKnob.on ? tr("ON") : tr("OFF")}`} onClick={clearKnob.toggle}>
               <span className="tb-pop-tempo-k">{tr("CLEAR VOICE")}</span> <b>{clearKnob.on ? tr("ON") : tr("OFF")}</b>
             </button>
-          )}
-          {APP.lite && !tempi && isWtcFugue(f.id) && lite.beaten.includes(f.id) && (
-            // D356: a WTC fugue finished but not with an A: the one quiet line saying what opens its tempo.
-            <p className="tg-card-sub tb-pop-tempo-hint" id="pop-tempo-hint">
-              {tr("A B ON THIS FUGUE UNLOCKS TEMPO")}
-            </p>
           )}
           {APP.lite && !lesson && (takeCount[f.id] ?? 0) > 0 && (
             // D458: the fugue's SAVED PERFORMANCES, with their count.
@@ -2515,7 +2521,7 @@ export function BenchApp() {
           my={{
             singing: voicesFrom(f, from),
             sound: soundNow,
-            tempo: tempi ? stepWord(step) : undefined,
+            tempo: opensTempo(f.id) ? rateWord(f.id, playedRate) : undefined,
             bpm,
             listenAll: (set) => {
               // D720: LISTEN TO MY FUGUE: the starred takes together at the set's tempo, the rest by the game.

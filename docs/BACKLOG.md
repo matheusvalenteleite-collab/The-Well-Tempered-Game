@@ -3,6 +3,10 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Waiting for the owner's ear (Sounds, high): full tempo control, D1470-D1471 (5 December 2026)
+
+Built on the dev branch, not deployed (version untouched): the TEMPO slider on every piece card (play.html, pick a piece, right column under YOUR VOICE and in the PLAY pop-up). Listening page, today's vs the drummer/texture/effects following the played tempo, at 60% and 150% on three fugues: https://claude.ai/artifact/2hnDsCeZQKTVrZzoHsyotN. The follow-the-tempo change is the only sound change; at the default tempo A and B are identical. Decide: ship the slider with it, or the slider alone (then the drum fills stay planned for the default tempo). Open: LISTEN's slider and the card do not yet share floor and ceiling; a hit-timing sweep of every piece's fastest bar at its ceiling; a deploy (version bump) once heard.
+
 ## Waiting for the owner's ear (Sounds, high): the French harpsichord, round two, D1450-D1452 (5 December 2026)
 
 Listening page only, nothing in the game: https://claude.ai/artifact/7npkWpHqChgPpwgkkDy3p8 (version 2). Round one was "robotic and too identical"; B2 makes each trill and mordent its own performance, shaped by its place in the music. The question: is B2 human enough to become the harpsichord's way of playing Bach's printed ornaments, and should C come with it? Report: docs/reports/FRENCH-HARPSICHORD-PAGE.md.

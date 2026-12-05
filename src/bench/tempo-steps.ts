@@ -18,7 +18,7 @@
  */
 import { lang, type Lang } from "../i18n/index.ts";
 import { MORE_INDEX, CHORALE_INDEX } from "../touch/fugue.ts";
-import { MORE_TEMPO, TEMPO, fastTempo, openingStep, type PieceTempo } from "../touch/tempi.ts";
+import { MORE_TEMPO, PRELUDE_TEMPO, TEMPO, fastTempo, openingStep, type PieceTempo } from "../touch/tempi.ts";
 
 export type TempoStep = "slow" | "default" | "fast";
 export const TEMPO_STEPS: readonly TempoStep[] = ["slow", "default", "fast"];
@@ -60,7 +60,7 @@ export function stepKind(id: string): StepKind | null {
 }
 
 /** A piece's tempo record (the WTC's file for its fugues and the unfinished fugue, else MORE BACH's). */
-const recordOf = (id: string): PieceTempo | undefined => TEMPO[id] ?? MORE_TEMPO[id];
+const recordOf = (id: string): PieceTempo | undefined => TEMPO[id] ?? MORE_TEMPO[id] ?? PRELUDE_TEMPO[id];
 
 /** The three tempi of a MORE BACH or CHORALES piece or (D356) a WTC fugue (quarter notes a minute), or null for any other. */
 export function stepTempi(id: string): Record<TempoStep, number> | null {

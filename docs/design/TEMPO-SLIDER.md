@@ -89,3 +89,32 @@ Claimed D1460-D1469 (BLOCKS.md). D1460 is the design row in `docs/decisions/D140
 
 - `docs/design/TEMPO-SLIDER.md` (this note), `docs/design/tempo-slider/*.png` (screenshots).
 - `public/dev/tempo-slider/` : `index.html` (the mock-up; the slider's CSS block marked "THE SLIDER" is what moves into `selection.css`), `touch.css`, `bench.css`, `selection.css` and the two font files, copied from the build (they are the real stylesheets, so the card is the real card). Reopen after a CSS change by copying the build's files again.
+
+## 9. Build notes and the audit (D1470, 5 Dec 2026)
+
+**Built, on the dev branch (not deployed, no version bump).** The owner's go-ahead: "Yes about tempo work" (D1470), with slow runs kept apart from the best score.
+**Path to the slider:** play.html (the game), pick a piece on any tab (WTC, Art of Fugue, Inventions, Goldberg, MORE BACH, chorales; a key's PRELUDE too): the TEMPO bar is in the right column under YOUR VOICE, above SOUND; the same bar is in the PLAY pop-up. The bench (non-lite) pages show it dimmed, as the old knob was locked there.
+**Files:** `src/bench/tempo-range.ts` (range, stops, ceiling, 85% rule, pre-made fallback, storage key `tb-lite-tempo-v2`), `src/bench/TempoBar.tsx` (the control), `src/touch/played-tempo.ts` (the tempo a run is played at), CSS in `selection.css`. Tests: `test/d1470-tempo-range.test.ts`.
+**Differences from the design as written:** (1) the floor is the larger of 40% and the share that still rounds to ♩ 20 (I/1: 40% is ♩ 20, as the design's example); (2) on a narrow card (667) the centre reads "100%" where the wide card reads "DEFAULT" (the word did not fit beside a three-digit tempo in ♪. pieces: selection-overlap caught it); (3) the 85% rule is by the rate chosen, not the rounded tempo; (4) a piece that opens on FAST (I/24, II/22, ten Art of Fugue pieces, Inventions 10, Sinfonia 6) has that tempo as its 100% centre, so its old DEFAULT step (about 71%) is now under 85% and its run is kept apart; the old SLOW/DEFAULT marks sit on the bar; (5) LISTEN keeps its own slider (0.5-1.6 over the card's tempo); sharing its floor and ceiling with the card is not done (see BACKLOG).
+
+### The audit: who read `tempoOf(id)` instead of the tempo played
+
+| Module | Reads for | Now | Heard? |
+|---|---|---|---|
+| `score-drums.ts` `clockOf` (and its plan memo) | the drummer's beat length for score-style drums | `playedTempo`; plan memo keyed by tempo | yes: fills, grid |
+| `drum-presets.ts` `factsOf` | the beat length for every kit preset; fill plans | `playedTempo` | yes |
+| `rock-drums.ts` `formOf` | rock/abbey drum fills (memo keyed by tempo) | `playedTempo` | yes |
+| `chip/texture.ts` `textureGain` | the texture's loudness curve (a held note's share falls with seconds) | `playedTempo`; memo keyed by tempo | yes: the texture's level at slow/fast |
+| `world-sfx.ts` `tpsOf` (used by `chip/sfx.ts`, `chip/drums.ts`) | the world's effects' clock | `playedTempo`; `sfxPlan` memo keyed by tempo | yes |
+| `canon-ribbon.ts` `unitOf` | the canon ribbon's segment length (about 2¼ s) | `playedTempo`; memo keyed | seen, not heard |
+| `fugue-morph.ts` | the morphs' timing (seconds to ticks) | `playedTempo`; memos keyed | seen |
+| `proto-game.ts` choro style | CHORINHO's flute pace | the run's `bpm` (`o.bpm`) | yes |
+| `soundlab/summary.ts` | the Sound Lab's text | `playedTempo` | no |
+| `HearSubject.tsx` | the subject's playing and the "♩ =" shown | `playedTempo` | yes (follows the card) |
+| `HowTo.tsx` | a how-to clip at the piece's own default | **left on `tempoOf` on purpose**: a demonstration clip, not a run | no change |
+| `basics/material.ts`, `lessons.ts`, `lab/LabApp.tsx`, `soundlab/lab-engine.ts` | the tutorial and the labs: their own tempo | not on the slider (design section 1) | no change |
+| `difficulty.ts` | measures at `standardTempo` | unchanged on purpose | no change |
+
+`playedTempo(id)` is `tempoOf(id)` until BenchApp sets the tempo of the piece shown (and forgets it when another piece is chosen), so at the centre every module computes exactly what it did. Test: no listed module mentions `tempoOf`; the drummer's beat, the ribbon unit and the memo keys are checked.
+**Edge checks done by machine (test file):** every written ornament of the 96 fugues and 48 preludes (realised at the floor, the centre and the ceiling of its piece): the written main note ends it, every part lies inside the note, no part under 25 ms, nothing sounds outside the note (so no note is added or lost by tempo). The tempo-mapped pieces take the played tempo as their reference (`defaultBpm` is the step's own tempo). Judging windows keep D290's clamp (milliseconds, not tied to tempo).
+**Not done:** a full hit-timing sweep of the fastest bar of every piece at its ceiling; LISTEN sharing `tempo-range.ts`.

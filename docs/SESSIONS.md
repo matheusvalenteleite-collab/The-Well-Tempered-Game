@@ -7,7 +7,7 @@ another session messages it (the remote tools' send_message); the owner never ne
 
 | session (title) | id | works on | decision numbers |
 |---|---|---|---|
-| Full tempo control: build (Sonnet 5.5) | session_01G74UPCkS9ZcmN7kRRyx2yk | started 5 Dec by Coordinator 3 (owner: "Yes about tempo work"): builds D1460's slider on dev, audit of tempoOf() users first, listening page where sound changes; no deploy | new block in BLOCKS.md |
+| Full tempo control: build (Sonnet 5.5) | session_01G74UPCkS9ZcmN7kRRyx2yk | BUILT 5 Dec (D1470-D1471), awaiting the owner's ear on the listening page; started 5 Dec by Coordinator 3 (owner: "Yes about tempo work"): builds D1460's slider on dev, audit of tempoOf() users first, listening page where sound changes; no deploy | new block in BLOCKS.md |
 | Strings with free expression (Opus 5.5) | session_01G74UPChM7FJr71yxAaCLAi | started 5 Dec by Coordinator 3 (D1379): violinist-like bowing by the thumbs, playable prototype + listening page; nothing to players | block from BLOCKS.md |
 | Full tempo control: design + prototype (Sonnet 5.5) | session_01G74UPCt9zijESxs5T89WXm | DONE (D1460, docs/design/TEMPO-SLIDER.md); build waits for the owner; started 5 Dec by Coordinator 3 (D1374, D1378): design and a piece-card slider prototype only, docs/design/TEMPO-SLIDER.md; no gameplay change | block from BLOCKS.md |
 | French harpsichord: listening page (Opus 5.5) | session_01G74UPDyuJEUsJYjLnpRTUV | round two done (D1452), waits for his ear; started 4 Dec night by Coordinator 3 (owner: "yes, start the harpsichord page. but also another piece."): Goldberg Aria + a French Suite 5 movement, A today / B French manner / C B + spread chords; listening page only, nothing to players | D1450-D1459 |
