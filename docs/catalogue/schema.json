@@ -4,119 +4,506 @@
   "title": "The Well-Tempered Game: catalogue",
   "description": "Project Schmieder, Stage 2 (5 Dec 2026). One record per playable unit (a movement as the game loads it), each tied to a Bach work by its BWV number; plus the whole-Bach map (docs/catalogue/bach-map.json). Facts and judgements are kept apart: every judgement in `knowledge` carries its source and a confidence. The catalogue is GENERATED from the game's files by script (tools/catalogue/); nothing in it is typed by hand except `curated` fields, which say so.",
   "type": "object",
-  "required": ["generated", "pieces"],
+  "required": [
+    "generated",
+    "pieces"
+  ],
   "properties": {
     "generated": {
       "type": "object",
-      "required": ["at", "commit", "by"],
+      "required": [
+        "at",
+        "commit",
+        "by"
+      ],
       "properties": {
-        "at": { "type": "string", "format": "date-time" },
-        "commit": { "type": "string", "description": "The git commit the game's files were read at." },
-        "by": { "type": "string", "description": "The script that wrote this file, e.g. tools/catalogue/extract.cjs." },
-        "live": { "type": "string", "description": "The live version mark when generated, e.g. 'WTC 3.81'." }
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "commit": {
+          "type": "string",
+          "description": "The git commit the game's files were read at."
+        },
+        "by": {
+          "type": "string",
+          "description": "The script that wrote this file, e.g. tools/catalogue/extract.cjs."
+        },
+        "live": {
+          "type": "string",
+          "description": "The live version mark when generated, e.g. 'WTC 3.81'."
+        }
       }
     },
-    "pieces": { "type": "array", "items": { "$ref": "#/$defs/piece" } },
+    "pieces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/piece"
+      }
+    },
     "underway": {
       "type": "array",
       "description": "Music not yet loadable in any view of the game: on a branch, approved, or only wished for. Same shape as a piece, without the `game` block.",
-      "items": { "$ref": "#/$defs/piece" }
+      "items": {
+        "$ref": "#/$defs/piece"
+      }
+    },
+    "works": {
+      "type": "array",
+      "description": "The whole-Bach list, work by work (BWV 1-1128), from Wikipedia's list; Bach Digital check pending.",
+      "items": {
+        "type": "object",
+        "required": [
+          "n",
+          "title",
+          "group",
+          "coverage"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "coverage": {
+            "enum": [
+              "whole",
+              "part",
+              "none",
+              "underway"
+            ]
+          },
+          "pieces": {
+            "type": "integer"
+          },
+          "movements": {
+            "type": "integer"
+          },
+          "bd": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "holes": {
+      "type": "object",
+      "description": "Per collection, per fact: how many pieces it applies to and how many we hold (the one-glance gap view).",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "worksSource": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "checkedAgainst": {
+          "type": "string"
+        }
+      }
     }
   },
   "$defs": {
     "piece": {
       "type": "object",
-      "required": ["id", "work", "title", "family", "texture", "status"],
+      "required": [
+        "id",
+        "work",
+        "title",
+        "family",
+        "texture",
+        "status"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "description": "The game's own id (data/touch/*.json), e.g. 'wtc1f01', 'bwv1080-05', 'chor003'. Unique across the catalogue. For an underway piece: 'u:' + the proposed id." },
+        "id": {
+          "type": "string",
+          "description": "The game's own id (data/touch/*.json), e.g. 'wtc1f01', 'bwv1080-05', 'chor003'. Unique across the catalogue. For an underway piece: 'u:' + the proposed id."
+        },
         "work": {
           "type": "object",
-          "required": ["bwv"],
+          "required": [
+            "bwv"
+          ],
           "properties": {
-            "bwv": { "type": "string", "pattern": "^(\\d{1,4}[a-z]?|Anh\\. ?[IVX]* ?\\d+|deest)$", "description": "The work's main number only: '846', '1080', '153', 'Anh. 113'. The key that ties a piece to the whole-Bach map." },
-            "part": { "type": "string", "description": "The movement or part within the work, as BWV or the edition gives it: '1' for 153/1, 'Prelude', 'II. Adagio', 'Var. 13'." },
-            "group": { "type": "string", "description": "The bach-map.json group id the number falls in (computed, never typed)." },
-            "isArrangement": { "type": "boolean", "description": "Bach's own arrangement of another work (e.g. a harpsichord concerto from a lost violin concerto), or a reconstruction (BWV 1059)." }
+            "bwv": {
+              "type": "string",
+              "pattern": "^(\\d{1,4}[a-z]?|Anh\\. ?[IVX]* ?\\d+|deest)$",
+              "description": "The work's main number only: '846', '1080', '153', 'Anh. 113'. The key that ties a piece to the whole-Bach map."
+            },
+            "part": {
+              "type": "string",
+              "description": "The movement or part within the work, as BWV or the edition gives it: '1' for 153/1, 'Prelude', 'II. Adagio', 'Var. 13'."
+            },
+            "group": {
+              "type": "string",
+              "description": "The bach-map.json group id the number falls in (computed, never typed)."
+            },
+            "isArrangement": {
+              "type": "boolean",
+              "description": "Bach's own arrangement of another work (e.g. a harpsichord concerto from a lost violin concerto), or a reconstruction (BWV 1059)."
+            }
           }
         },
-        "title": { "type": "string", "description": "The standard title, as the game's pop-up shows it ('Fugue 2 in C minor', 'Contrapunctus 5', 'Aus meines Herzens Grunde')." },
-        "inventedName": { "type": "string", "description": "WTC pieces only (the owner's rule): the game's evocative title ('No Room to Breathe'). Absent for every other piece." },
-        "family": { "$ref": "#/$defs/family" },
-        "collection": { "type": "string", "description": "The game's collection code (src/touch/fugue.ts Collection: 'wtc', 'aof', 'inv', 'chorale', 'hconcerto' …)." },
-        "texture": { "$ref": "#/$defs/texture" },
-        "voices": { "type": "integer", "minimum": 1, "maximum": 12, "description": "Voices as the game holds them (player voices plus band-only voices)." },
-        "key": { "type": "string", "description": "Lower case for minor: 'C', 'c#', 'Eb'." },
-        "meter": { "type": "string" },
-        "bars": { "type": "integer", "minimum": 1 },
+        "title": {
+          "type": "string",
+          "description": "The standard title, as the game's pop-up shows it ('Fugue 2 in C minor', 'Contrapunctus 5', 'Aus meines Herzens Grunde')."
+        },
+        "inventedName": {
+          "type": "string",
+          "description": "WTC pieces only (the owner's rule): the game's evocative title ('No Room to Breathe'). Absent for every other piece."
+        },
+        "family": {
+          "$ref": "#/$defs/family"
+        },
+        "collection": {
+          "type": "string",
+          "description": "The game's collection code (src/touch/fugue.ts Collection: 'wtc', 'aof', 'inv', 'chorale', 'hconcerto' …)."
+        },
+        "texture": {
+          "$ref": "#/$defs/texture"
+        },
+        "voices": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Voices as the game holds them (player voices plus band-only voices)."
+        },
+        "key": {
+          "type": "string",
+          "description": "Lower case for minor: 'C', 'c#', 'Eb'."
+        },
+        "meter": {
+          "type": "string"
+        },
+        "bars": {
+          "type": "integer",
+          "minimum": 1
+        },
         "status": {
           "type": "object",
-          "required": ["stage", "pct"],
+          "required": [
+            "stage",
+            "pct"
+          ],
           "properties": {
-            "stage": { "$ref": "#/$defs/stage" },
-            "pct": { "enum": [0, 10, 25, 40, 60, 75, 85, 90, 100], "description": "The coordinator's scale (COORDINATOR.md): 0 decided · 10 queued · 25 research/design · 40 design done · 60 being built · 75 built on the test copy · 85 waiting for his ear · 90 approved for release · 100 live." },
-            "views": { "type": "array", "items": { "enum": ["player", "developer"] }, "uniqueItems": true, "description": "Where the piece can be opened on the live site." },
-            "tab": { "type": "string", "description": "The play.html tab it sits in ('THE 48', 'MORE BACH', 'CHORALES' …)." },
-            "since": { "type": "string", "format": "date", "description": "First live (or first decided, for underway pieces), from git history." },
-            "evidence": { "type": "array", "items": { "type": "string", "pattern": "^(D\\d{1,5}|[0-9a-f]{7,40}|BACKLOG|branch:.+)$" }, "minItems": 1, "description": "Decision numbers, commits or branches that prove the status. A status without evidence is a check failure." }
+            "stage": {
+              "$ref": "#/$defs/stage"
+            },
+            "pct": {
+              "enum": [
+                0,
+                10,
+                25,
+                40,
+                60,
+                75,
+                85,
+                90,
+                100
+              ],
+              "description": "The coordinator's scale (COORDINATOR.md): 0 decided · 10 queued · 25 research/design · 40 design done · 60 being built · 75 built on the test copy · 85 waiting for his ear · 90 approved for release · 100 live."
+            },
+            "views": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "player",
+                  "developer"
+                ]
+              },
+              "uniqueItems": true,
+              "description": "Where the piece can be opened on the live site."
+            },
+            "tab": {
+              "type": "string",
+              "description": "The play.html tab it sits in ('THE 48', 'MORE BACH', 'CHORALES' …)."
+            },
+            "since": {
+              "type": "string",
+              "format": "date",
+              "description": "First live (or first decided, for underway pieces), from git history."
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(D\\d{1,5}|[0-9a-f]{7,40}|BACKLOG|branch:.+)$"
+              },
+              "minItems": 1,
+              "description": "Decision numbers, commits or branches that prove the status. A status without evidence is a check failure."
+            }
           }
         },
         "game": {
           "type": "object",
           "description": "What the game does with it (facts read from src/; absent for underway pieces).",
           "properties": {
-            "stars": { "type": "integer", "minimum": 1, "maximum": 5 },
-            "seal": { "type": "string" },
-            "defaultSound": { "type": "string" },
-            "playerPart": { "type": "string" },
-            "articulation": { "type": "boolean", "description": "Has researched articulation data." },
-            "ornaments": { "type": "boolean", "description": "Has ornaments from the print." },
-            "recording": { "type": "boolean", "description": "Has a reference recording in data/recordings." }
+            "stars": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "seal": {
+              "type": "string"
+            },
+            "defaultSound": {
+              "type": "string"
+            },
+            "playerPart": {
+              "type": "string"
+            },
+            "articulation": {
+              "type": "boolean",
+              "description": "Has researched articulation data."
+            },
+            "ornaments": {
+              "type": "boolean",
+              "description": "Has ornaments from the print."
+            },
+            "recording": {
+              "type": "boolean",
+              "description": "Has a reference recording in data/recordings."
+            }
           }
         },
         "source": {
           "type": "object",
-          "required": ["licence"],
+          "required": [
+            "licence"
+          ],
           "properties": {
-            "edition": { "type": "string", "description": "The printed edition behind the encoding ('Bach-Gesellschaft 1885', 'Dörffel c. 1875')." },
-            "encoder": { "type": "string", "description": "Who typed it ('Craig Sapp', 'Mutopia: Pierre-Luc Gauthier')." },
-            "url": { "type": "string" },
-            "licence": { "$ref": "#/$defs/licence" }
+            "edition": {
+              "type": "string",
+              "description": "The printed edition behind the encoding ('Bach-Gesellschaft 1885', 'Dörffel c. 1875')."
+            },
+            "encoder": {
+              "type": "string",
+              "description": "Who typed it ('Craig Sapp', 'Mutopia: Pierre-Luc Gauthier')."
+            },
+            "url": {
+              "type": "string"
+            },
+            "licence": {
+              "$ref": "#/$defs/licence"
+            }
           }
         },
         "knowledge": {
           "type": "object",
           "description": "What we know about the music itself. Every value is a judgement with its source and confidence.",
-          "propertyNames": { "$ref": "#/$defs/knowledgeKey" },
-          "additionalProperties": { "$ref": "#/$defs/judgement" }
+          "propertyNames": {
+            "$ref": "#/$defs/knowledgeKey"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/judgement"
+          }
         },
-        "curated": { "type": "array", "items": { "type": "string" }, "description": "Names of fields set by hand rather than by script (should stay short)." },
-        "note": { "type": "string", "maxLength": 280, "description": "One or two sentences, shown only in the unfolded box." }
+        "curated": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of fields set by hand rather than by script (should stay short)."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 280,
+          "description": "One or two sentences, shown only in the unfolded box."
+        },
+        "profile": {
+          "type": "object",
+          "description": "Completeness: for each fundamental fact, do we hold it, and did a person check it or did a program guess it? (Added by the builder, 5 Dec 2026, at the owner's request: knowledge of the pieces is uneven.)",
+          "propertyNames": {
+            "$ref": "#/$defs/factKey"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/profileEntry"
+          }
+        },
+        "duplicates": {
+          "type": "object",
+          "description": "Repeats flagged, never hidden. identicalMusic: other pieces whose note data is byte-identical (found by hashing the voices). sameTitle: other chorales with the same title (maybe another harmonisation).",
+          "properties": {
+            "identicalMusic": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "sameTitle": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            }
+          },
+          "additionalProperties": false
+        }
       }
     },
-    "family": { "enum": ["keyboard", "organ", "chamber", "orchestral", "vocal", "lute", "late", "additions"], "description": "As bach-map.json `families`; 'late' = canons, Musical Offering, Art of Fugue." },
+    "family": {
+      "enum": [
+        "keyboard",
+        "organ",
+        "chamber",
+        "orchestral",
+        "vocal",
+        "lute",
+        "late",
+        "additions"
+      ],
+      "description": "As bach-map.json `families`; 'late' = canons, Musical Offering, Art of Fugue."
+    },
     "texture": {
-      "enum": ["fugue", "canon", "prelude", "invention", "chorale", "chorale-prelude", "dance", "variation", "concerto-mvt", "aria", "chorus", "free"],
+      "enum": [
+        "fugue",
+        "canon",
+        "prelude",
+        "invention",
+        "chorale",
+        "chorale-prelude",
+        "dance",
+        "variation",
+        "concerto-mvt",
+        "aria",
+        "chorus",
+        "free"
+      ],
       "description": "The piece's main way of being made, one value. Mixed cases (a fugal chorus, a gigue in fugue) take the stronger and say the other in knowledge.form."
     },
     "stage": {
-      "enum": ["live", "developer", "built", "building", "approved", "researching", "wanted", "parked", "dropped", "absent"],
+      "enum": [
+        "live",
+        "developer",
+        "built",
+        "building",
+        "approved",
+        "researching",
+        "wanted",
+        "parked",
+        "dropped",
+        "absent"
+      ],
       "description": "live: a player can open it on the live site · developer: live, but only in the developer view · built: on the dev branch, not deployed · building: a session is making it · approved: the owner said yes, nobody started · researching: sources or design under way · wanted: the owner or a decision named it, nothing decided · parked / dropped: by the owner · absent: in the whole-Bach map only."
     },
-    "licence": { "enum": ["public-domain", "cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa", "other", "unknown"] },
+    "licence": {
+      "enum": [
+        "public-domain",
+        "cc0",
+        "cc-by",
+        "cc-by-sa",
+        "cc-by-nc",
+        "cc-by-nc-sa",
+        "other",
+        "unknown"
+      ]
+    },
     "knowledgeKey": {
-      "enum": ["form", "isFugue", "subject", "answer", "countersubject", "entries", "laterSubjects", "stretto", "inversion", "augmentation", "sections", "cadences", "keyPlan", "ornaments", "articulation", "tempo", "text"],
+      "enum": [
+        "form",
+        "isFugue",
+        "subject",
+        "answer",
+        "countersubject",
+        "entries",
+        "laterSubjects",
+        "stretto",
+        "inversion",
+        "augmentation",
+        "sections",
+        "cadences",
+        "keyPlan",
+        "ornaments",
+        "articulation",
+        "tempo",
+        "text"
+      ],
       "description": "The fixed list of things the catalogue may claim to know. A new key needs a decision number."
     },
     "judgement": {
       "type": "object",
-      "required": ["value", "confidence", "source"],
+      "required": [
+        "value",
+        "confidence",
+        "source"
+      ],
       "properties": {
-        "value": { "description": "true/false, a count, a short string, or a list of bars." },
-        "confidence": { "enum": ["certain", "likely", "doubtful", "unknown"], "description": "certain: in the score or two independent sources agree · likely: one good source · doubtful: sources disagree or the machine's finder is unsure · unknown: not looked at yet." },
-        "source": { "enum": ["score", "machine", "scholar", "editor", "owner", "session"], "description": "score: read off the notes · machine: a finder in src/wtc (fugue.ts, entries.ts) · scholar: a cited book (Ledbetter, Keller, Williams) · editor: the edition's own marking · owner: he said so · session: a Claude session's judgement, unchecked." },
-        "cite": { "type": "string", "description": "Book and page, file and function, or D-number." },
-        "checked": { "type": "string", "description": "Who confirmed it and when ('audit 2026-12-…', 'owner')." }
+        "value": {
+          "description": "true/false, a count, a short string, or a list of bars."
+        },
+        "confidence": {
+          "enum": [
+            "certain",
+            "likely",
+            "doubtful",
+            "unknown"
+          ],
+          "description": "certain: in the score or two independent sources agree · likely: one good source · doubtful: sources disagree or the machine's finder is unsure · unknown: not looked at yet."
+        },
+        "source": {
+          "enum": [
+            "score",
+            "machine",
+            "scholar",
+            "editor",
+            "owner",
+            "session"
+          ],
+          "description": "score: read off the notes · machine: a finder in src/wtc (fugue.ts, entries.ts) · scholar: a cited book (Ledbetter, Keller, Williams) · editor: the edition's own marking · owner: he said so · session: a Claude session's judgement, unchecked."
+        },
+        "cite": {
+          "type": "string",
+          "description": "Book and page, file and function, or D-number."
+        },
+        "checked": {
+          "type": "string",
+          "description": "Who confirmed it and when ('audit 2026-12-…', 'owner')."
+        }
+      }
+    },
+    "factKey": {
+      "enum": [
+        "form",
+        "subject",
+        "countersubject",
+        "sections",
+        "cadences",
+        "ornaments",
+        "articulation",
+        "source"
+      ],
+      "description": "The fundamental facts the completeness profile tracks."
+    },
+    "profileEntry": {
+      "type": "object",
+      "required": [
+        "state",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "checked",
+            "program",
+            "default",
+            "missing",
+            "na"
+          ],
+          "description": "checked: a person or a printed edition gave it · program: a script or finder in the game guessed it · default: only a data default (e.g. kind says fugue for every piece outside the WTC), NOT a fact · missing: applies, but we hold nothing · na: does not apply, or absence cannot be told from 'none'."
+        },
+        "basis": {
+          "type": "string",
+          "description": "One short phrase: where it comes from, or why it is missing."
+        }
       }
     }
   }

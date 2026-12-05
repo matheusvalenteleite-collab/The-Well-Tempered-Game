@@ -1,3 +1,5 @@
+> **Stage 3 stopped (5 Dec 2026, owner's order: this account now does DUB only).** Done: BWV list parsed (bwv-list.json, 1128 works, Wikipedia, Bach Digital pending), underway.json, schema extended (profile, duplicates), build.cjs + validate.cjs written; **build.cjs does not yet pass the schema** (voices above 12 in some pieces; BWV strings like "36(2)", "70 & 70a"), and page.template.html is still the mock-up copy. Not published.
+
 # Project Schmieder, Stage 2: the plan
 
 *Schmieder, 5 Dec 2026. Built on Kirnberger's inventory (712 pieces, game WTC 3.82). Mock-up: `docs/catalogue/mockup.html` (open it on the phone, sideways).*
