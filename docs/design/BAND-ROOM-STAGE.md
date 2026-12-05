@@ -37,3 +37,7 @@ The imp stands with the band in the wing (height about 10% of the frame), never 
 2. May B's figures sit behind the box at all?
 3. Per-piece world props (rain, imp) as in the mock-up: wings only?
 4. The long-term study: figures animated in sync with the notes, the player's own figure following his thumbs. Needs a plan before any build.
+
+## Default scenes per sound (owner, 5 Dec night)
+### Rooftop: BEATLES and ABBEY ROAD (D1796)
+Grey winter sky, terraced London roofs and chimney pots in the distance, two brick stacks flanking the wings, a parapet, combo amps with cloth grilles, cables across the leads, the drummer on a small plywood riser. Wing layout of variant A; the middle stays still and dark (veil .95 in the box area), the clouds drift very slowly. Invented pixel players only: no likenesses, logos or band names. Shots: `docs/design/shots/scene-rooftop-{932,667}.png`. Orange note vs brightest 1% of the background: 6.3:1 (932) and 6.1:1 (667); worst pixel 4.5/4.3 (the chimney-top edge by the box).
