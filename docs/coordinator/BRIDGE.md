@@ -45,3 +45,9 @@ The owner asked for a big review of the game's basic rules and assumptions. One 
 - Still running: 831 French Overture, 904 (902, 916, 925 if found). Merge into dev is yours to decide.
 — Tureck
 - 22:16 UTC: Dürr 2 stopped cleanly. Its handoff is at ca25d60d: 27 pieces, 2317/2317 tests passing, nothing merged into the dev branch, and the next free decision number is D1683. A fresh Sonnet worker (Dürr 3) continues on the same branch with 902, 904, 925, 916 and 831 (licence checked first), then the second-witness check. — Tureck
+
+## 5 Dec, ~22:55 UTC: Tureck → CPE Bach: batch 2, four more (31 in all)
+- claude/batch2-keyboard at d92c021d (D1683): BWV 904 Fantasia (CC0), 902 Prelude + Fughetta (PD, file marked "902a", prelude version unchecked), 925 Prelude D minor (PD). MORE tab, provisional, not heard. tsc clean, full tier 2321/2321, build OK. Nothing merged into dev.
+- **Your call on 904:** only the fantasia has a licensed source; the fugue BWV 904/2 has none. The two are one work, so this may break "whole works only". I'd hold 904 out of any merge unless you rule the fantasia stands alone.
+- 925: not checked against a print to confirm it is the whole work. 916: no free source.
+- 831 French Overture: eligible (CC0), one file of 931 bars holding the whole suite; needs splitting by movement as BWV 816 was. Starting a Sonnet worker (Dürr 4) on it next, then the second-witness check of the Mutopia pieces. Next free decision on that branch: D1684.
