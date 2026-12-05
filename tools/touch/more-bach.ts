@@ -21,7 +21,7 @@
  * Run: node tools/touch/more-bach.ts   (needs python3 for the LilyPond reader)
  */
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parsePitch } from "../../src/music/pitch.ts";
 import { TPQ } from "../../src/wtc/kern.ts";
@@ -1319,6 +1319,8 @@ type SuiteRow = {
   P: number; bar: number; repeats: NonNullable<Spec["repeats"]>; bars: number; flags: string[];
 };
 const SUITE_ROWS: SuiteRow[] = JSON.parse(readFileSync(new URL("./suite-specs.json", import.meta.url), "utf8"));
+/** D1730: the movements split into their real voices (tools/touch/suite-voices.ts writes this file): id -> {names, playable?}; the notes' lines are in data/sources/bach-<bwv>/pdmx/<id>-voices.json. */
+const SUITE_SPLIT: Record<string, { names: string[]; playable?: number[] }> = existsSync(new URL("./suite-voices.json", import.meta.url)) ? JSON.parse(readFileSync(new URL("./suite-voices.json", import.meta.url), "utf8")) : {};
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -1336,11 +1338,11 @@ const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   xmlPrint: true,
   ...(r.pickup ? { xmlPickup: true as const } : {}),
   xmlRanges: r.ranges,
-  xmlVoices: r.voices,
+  ...(SUITE_SPLIT[r.id] ? { xmlVoiceMap: `${r.id}-voices.json` } : { xmlVoices: r.voices }),
   keepOrnaments: true,
   ...(r.repeats.length ? { repeats: r.repeats } : {}),
-  voiceNames: r.voiceNames,
-  playable: r.voices.map((_, i) => i),
+  voiceNames: SUITE_SPLIT[r.id]?.names ?? r.voiceNames,
+  playable: SUITE_SPLIT[r.id]?.playable ?? (SUITE_SPLIT[r.id]?.names ?? r.voices).map((_, i) => i),
   entries: false,
   credit: `PDMX · MUSESCORE SCORE ${r.xmlId} BY ${r.xmlUser.toUpperCase()} · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK`,
 }));
@@ -2846,6 +2848,8 @@ function voiceMapped(s: Spec, notes: XmlPart["notes"], barOf: (n: XmlPart["notes
   return out;
 }
 
+/** D1730: tools/touch/suite-voices.ts reads each movement's notes (with their file layers and bars) through this probe; off in the build. */
+export const VOICE_PROBE: { on: boolean; rows: { id: string; notes: XmlPart["notes"]; bar: (n: XmlPart["notes"][number]) => number; shift: number; end: number }[] } = { on: false, rows: [] };
 /** D756: a movement from a file holding the whole work (Spec.xmlRanges), its voices from one part's layers (xmlVoices). */
 function readXmlRanges(s: Spec, x: XmlScore): Read {
   if (!s.xmlVoices && !s.xmlVoiceMap) throw new Error(`${s.id}: xmlRanges wants xmlVoices or xmlVoiceMap`);
@@ -2933,6 +2937,8 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
       }
       orn.push(...marks.values());
     }
+    // D1730: the notes of each range with their bar (the voice-split tool's probe; off in the build).
+    if (VOICE_PROBE.on) { const b0 = base; VOICE_PROBE.rows.push({ id: s.id, notes: part.filter((n) => n[0] >= a && n[0] < z), bar: (n) => bars.filter((b) => b.on <= n[0] - a + b0).at(-1)!.n, shift: b0 - a, end: z - a + b0 }); }
     // D1129: the voices note by note (Spec.xmlVoiceMap), each bar's notes in VOICE_MAP_ORDER.
     const mapped = s.xmlVoiceMap ? voiceMapped(s, part.filter((n) => n[0] >= a && n[0] < z), (n) => bars.filter((b) => b.on <= n[0] - a + base).at(-1)!.n) : null;
     for (const n of part) {
