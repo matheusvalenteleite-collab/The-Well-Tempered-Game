@@ -1,0 +1,252 @@
+<meta charset="utf-8">
+<title>Contrapunctus 14 Combinations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research workbench for a composer and a reviewer
+   IDEA a score-reader's desk: each finding is a page of piano roll you can hear, with the judges' marks pencilled on
+   PICTURE Bach's own triple combination (233-239) drawn large as a coloured roll, playable
+   COLOUR white ground, near-black ink; four subject colours that match their timbres; grey free voices; violet for editors
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT laptop: title and figures across the top, the big roll beneath, then the ledger, then the findings; phone: stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#e9ebee);--mute:light-dark(#59606b,#a2a9b4);--rule:light-dark(#e1e4e8,#2b2f36);--panel:light-dark(#f5f6f8,#1a1d21);
+--s1:light-dark(#2f6fb5,#6ea6e8);--s2:light-dark(#c27a12,#e9a443);--s3:light-dark(#2e8b57,#5cc48a);--m:light-dark(#c0304a,#ef6b80);--free:light-dark(#a3abb5,#5f6874);--new:light-dark(#7b4fc9,#a98aed);--mark:light-dark(#16181b,#f2f3f5)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;max-width:22ch}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
+h3{font-size:17px;margin:0;font-weight:600}
+p{margin:0 0 10px;max-width:72ch}
+.lede{font-size:17px;max-width:68ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px 24px;margin:18px 0 8px}
+.figs b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:10px 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.sw-S1{background:var(--s1)}.sw-S2{background:var(--s2)}.sw-S3{background:var(--s3)}.sw-M{background:var(--m)}.sw-free{background:var(--free)}.sw-new{background:var(--new)}
+.marks svg{vertical-align:-3px;margin-right:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger{max-height:560px;overflow:auto;border:1px solid var(--rule);border-radius:6px}
+.ledger thead th{position:sticky;top:0;background:var(--bg);z-index:1}
+.ledger a{color:inherit;font-weight:600}
+.finding{border-top:2px solid var(--ink);padding-top:18px;margin-top:40px}
+.finding .what{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:4px 32px;margin:8px 0 6px}
+.finding .what p{margin:0}
+.clip{border:1px solid var(--rule);border-radius:8px;padding:14px;margin:14px 0;background:var(--bg)}
+.clip header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:6px}
+.clip header .id{font-weight:800;font-size:17px}
+.badge{font-size:13px;padding:2px 10px;border-radius:12px;border:1px solid var(--rule);overflow-wrap:anywhere}
+.badge.ed{border-color:var(--new);color:var(--new)}
+.badge.gen{border-style:dashed}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button.play{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;min-width:84px}
+button.chip{display:inline-flex;align-items:center;gap:6px}
+button.chip i{width:12px;height:12px;border-radius:3px}
+button.chip[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.roll{position:relative;overflow-x:auto;border-radius:4px;background:var(--panel)}
+.roll canvas{display:block}
+.roll .head{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.7;left:0;pointer-events:none;display:none}
+.hero .roll canvas{min-height:300px}
+details{margin-top:8px}
+summary{cursor:pointer;font-size:14px;color:var(--mute)}
+.verdict{font-size:14px;margin:6px 0 0}
+.verdict b{font-weight:600}
+#status{font-size:14px;color:var(--mute)}
+.probe{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}button{min-height:36px;padding:4px 10px;font-size:13px}.clip{padding:10px}}
+</style>
+
+<div class="band"><div class="wrap">
+<h1>Contrapunctus 14: every combination we have tested, heard and judged</h1>
+<p class="lede" id="lede">Loading the clips…</p>
+<div class="figs" id="figs"></div>
+</div></div>
+
+<div class="band hero" style="padding-top:0"><div class="wrap">
+<div id="hero"></div>
+<div class="legend" id="legend"></div>
+<div class="legend marks small">
+<span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--mark)"/></svg>C1, the project's pair judge (filled: error; open: licence or warning)</span>
+<span><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="none" stroke="var(--mark)" stroke-width="1.6"/></svg>Fux, first species on the half-note skeleton</span>
+<span><svg width="14" height="14"><path d="M7 1L13 7L7 13L1 7Z" fill="none" stroke="var(--mark)" stroke-width="1.6"/></svg>Chorale judge (Kirnberger level 5)</span>
+</div>
+<p class="small mute">Marks on the roll carry no words; each one is listed under its roll with the judge, the bar and beat, and the voices. A Fux fault is a fault in Fux's first species, not yet a fault in Bach: Bach's own bars collect them too. Bach's own counts for each kind of fault are step 2 and are not on this page yet.</p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>The ledger</h2>
+<p class="small mute">One row per clip. "C1 tier" is the pair judge's result on that clip; "worst" is the gravest fault any judge found (C1 above Fux above the chorale judge; errors above licences above warnings).</p>
+<div class="ledger scroll"><table id="ledger"><thead><tr><th>Clip</th><th>Finding</th><th>Voices, top to bottom</th><th>C1 tier</th><th>Worst violation</th><th>Bach's verdict</th></tr></thead><tbody></tbody></table></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap" id="findings"></div></div>
+
+<div class="band small mute"><div class="wrap">
+<p>Sources: the clips of the listening pages and Lab 1 on <code>claude/xiv-completion</code> (data/xiv/inventory, listen, listen2, listen3, listen4, lab1), merged and judged by <code>tools/xiv/merged.ts</code>. Not here: Tovey's combinations (his notes are not in the repository; the file is CC BY-NC and was not committed) and the trio and habit studies (their judge compares a student's line with Fux's solution and does not apply to free four-voice texture). Sound: synthesised in the browser at crotchet = 90.</p>
+<p id="status"></p>
+</div></div>
+<span class="probe" id="probe"></span>
+
+<script>
+{
+const SECTIONS=[
+ {key:'bach',title:"Bach's own devices in the fragment",note:"Each passage where Bach combines a subject with itself or with another, as he wrote it, free voices included.",tested:"A1-A10 from the inventory, bars 37-230, through all three judges. Bach's text is the calibration: what the judges flag here measures the judges."},
+ {key:'triple',title:"The triple combination, Bach's order and new orders",note:"The three subjects together: Bach's bars 233-239, then the same three in orders he did not write.",tested:"Bach's text (with his free soprano) and three orders found by C1 (Listening 1, 8-10), at Bach's alignment."},
+ {key:'stretto',title:"Each subject in stretto with itself",note:"Two entries of one subject, the second a few beats later, at the fourth, fifth or octave.",tested:"Lab 1: six strettos for each of S1, S2, S3 and the 12-note main theme, the ones C1's pair judge passed."},
+ {key:'quad',title:"The main theme added to the three subjects",note:"Whether the Art of Fugue's main theme can sound as a fourth subject with the three, and in which voice.",tested:"C1's best voicings (Listening 1), Nottebohm's combination as he prints it (N1-N4), and C2's search (C2-1 to C2-9), each four voices."},
+ {key:'aug',title:"The main theme in augmentation",note:"The theme in long notes against the faster subjects.",tested:"Nottebohm's example (N5, three voices) and C2's augmented voicing (C2-10)."},
+ {key:'nottebohm2',title:"Nottebohm's two-voice examples",note:"Nottebohm's smaller combinations of the theme with one subject, inverted or augmented.",tested:"B9-B11 as he prints them, judged with the two-voice Fux engine and C1."},
+ {key:'editor',title:"Riemann's completion (1895)",note:"An editor's ending: his placements of the subjects and every free note are his, not Bach's.",tested:"His whole ending (R0, bars 240-288) and the four combinations in it (R1-R4)."}];
+const SUBJ={S1:{name:'S1',timbre:'organ flute'},S2:{name:'S2',timbre:'oboe'},S3:{name:'S3 (B-A-C-H)',timbre:'string'},M:{name:'main theme',timbre:'principal'},free:{name:'free voices',timbre:'soft organ'}};
+const SECNAME=Object.fromEntries(SECTIONS.map(s=>[s.key,s.title]));
+const NAMES=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pn=m=>NAMES[m%12]+(Math.floor(m/12)-1);
+let DATA=null,SPQ=60/90;
+
+/* ---------- sound ---------- */
+const HARM={S1:[0,1,.22,.06,.02],S2:[0,.45,1,.85,.7,.55,.42,.3,.22,.14,.09,.06,.04],S3:Array.from({length:17},(_,n)=>n?1/n:0),M:[0,1,.72,.5,.36,.26,.18,.12,.08,.05],free:[0,1,.12,.04]};
+/* per-timbre gains from the offline calibration: equal RMS at D4, the three brighter timbres 2 dB under, free voices 5 dB under */
+const GAIN={S1:1.0,S2:1.44,S3:1.07,M:1.17,free:0.55};
+const waveCache=new WeakMap();
+function waves(ctx){let w=waveCache.get(ctx);if(w)return w;w={};for(const k in HARM){const a=HARM[k];w[k]=ctx.createPeriodicWave(new Float32Array(a.length),new Float32Array(a))}waveCache.set(ctx,w);return w}
+function bassComp(m,s){return Math.pow(10,Math.max(0,60-m)*(s==='S1'?0.22:0.1)/20)}
+function schedule(ctx,dest,clip,on,t0,from){
+ const w=waves(ctx);const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;comp.connect(dest);
+ const master=ctx.createGain();master.gain.value=0.14;master.connect(comp);
+ const lfo=ctx.createOscillator();lfo.frequency.value=5.3;const lg=ctx.createGain();lg.gain.value=9;lfo.connect(lg);lfo.start(t0);
+ let end=t0;
+ for(const [v,s,m,at,dur] of clip.notes){
+  if(!on.has(s))continue;
+  const a=t0+(at-from)*SPQ,len=Math.max(.08,dur*SPQ-.03),b=a+len;end=Math.max(end,b+.2);
+  const o=ctx.createOscillator();o.setPeriodicWave(w[s]);o.frequency.value=440*Math.pow(2,(m-69)/12);
+  const g=ctx.createGain();const peak=GAIN[s]*bassComp(m,s);const att=s==='S3'?.06:s==='S2'?.03:.025;
+  g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(peak,a+att);g.gain.setValueAtTime(peak,Math.max(a+att,b-.05));g.gain.linearRampToValueAtTime(0,b);
+  let node=o;
+  if(s==='S3'){lg.connect(o.detune);const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=Math.min(6000,o.frequency.value*8);o.connect(f);node=f}
+  if(s==='S2'){const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=Math.min(6000,o.frequency.value*10);o.connect(f);node=f}
+  node.connect(g);g.connect(master);o.start(a);o.stop(b+.02);
+ }
+ lfo.stop(end);return end;
+}
+let AC=null,cur=null;
+function stop(){if(!cur)return;try{cur.out.disconnect()}catch(e){}cancelAnimationFrame(cur.raf);cur.btn.textContent='Play';cur.head.style.display='none';cur=null}
+function play(clip,ui){
+ const was=cur&&cur.clip===clip;stop();if(was)return;
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){status('Sound could not start in this browser.');return}
+ const out=AC.createGain();out.connect(AC.destination);
+ const span=lo(clip),t0=AC.currentTime+.08,end=schedule(AC,out,clip,ui.on,t0,span[0]);
+ cur={clip,out,btn:ui.btn,head:ui.head,raf:0};ui.btn.textContent='Stop';ui.head.style.display='block';
+ const tick=()=>{if(!cur||cur.clip!==clip)return;const q=(AC.currentTime-t0)/SPQ+span[0];
+  const x=ui.geo.x(q);ui.head.style.left=x+'px';const r=ui.box;if(x>r.scrollLeft+r.clientWidth*.8||x<r.scrollLeft)r.scrollLeft=x-r.clientWidth*.2;
+  if(AC.currentTime>end){stop();return}cur.raf=requestAnimationFrame(tick)};tick();
+}
+window.__synth={schedule,DATA:()=>DATA,SPQ:()=>SPQ,lo:c=>lo(c)};
+
+/* ---------- drawing ---------- */
+function lo(c){let a=1e9,b=-1e9;for(const n of c.notes){a=Math.min(a,n[3]);b=Math.max(b,n[3]+n[4])}return[a,b]}
+function colour(v){const p=document.getElementById('probe');p.style.color=`var(${v})`;return getComputedStyle(p).color}
+function noteCol(c,s){if(s==='free')return colour(c.section==='editor'?'--new':'--free');return colour({S1:'--s1',S2:'--s2',S3:'--s3',M:'--m'}[s])}
+function sounding(c,v,t){for(const n of c.notes)if(n[0]===v&&n[3]<=t+1e-6&&t<n[3]+n[4]-1e-6)return n[2];return null}
+function draw(c,ui,tall){
+ const box=ui.box,cv=ui.cv,[a,b]=lo(c),dur=b-a;let pl=1e9,ph=-1e9;for(const n of c.notes){pl=Math.min(pl,n[2]);ph=Math.max(ph,n[2])}pl-=2;ph+=3;
+ const pad=8,cw=box.clientWidth,pxq=Math.max((cw-2*pad)/dur,tall?14:11),W=Math.round(dur*pxq+2*pad);
+ const row=Math.max(4,Math.min(tall?11:8,(tall?330:220)/(ph-pl))),H=Math.round((ph-pl)*row+16);
+ const dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+ const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ const X=q=>pad+(q-a)*pxq,Y=m=>8+(ph-m)*row;ui.geo={x:X};
+ const rule=colour('--rule'),ink=colour('--mark');
+ g.strokeStyle=rule;g.lineWidth=1;
+ for(let q=Math.ceil(a/4)*4;q<=b;q+=4){g.beginPath();g.moveTo(X(q)+.5,0);g.lineTo(X(q)+.5,H);g.stroke()}
+ g.font='12px "Libre Franklin",system-ui';g.fillStyle=colour('--mute');
+ for(let q=Math.ceil(a/4)*4;q<=b;q+=4)if(c.from>=100||q%8===0)g.fillText(c.from>=100?String(Math.floor(q/4)+1):'',X(q)+3,H-4);
+ for(const [v,s,m,at,d] of c.notes){g.globalAlpha=ui.on.has(s)?1:.18;g.fillStyle=noteCol(c,s);const x=X(at),w=Math.max(2,d*pxq-1.5);g.beginPath();g.roundRect?g.roundRect(x,Y(m)-row/2,w,row-1,2):g.rect(x,Y(m)-row/2,w,row-1);g.fill()}
+ g.globalAlpha=1;
+ for(const f of c.faults){
+  const x=X(f.t);g.strokeStyle=ink;g.fillStyle=ink;g.globalAlpha=.16;
+  if(f.t2!=null&&f.t2>f.t){g.fillRect(x,0,(f.t2-f.t)*pxq,H)}else{g.fillRect(x-.5,0,1,H)}
+  g.globalAlpha=.9;g.lineWidth=1.6;
+  const ys=(f.voices||[]).map(v=>sounding(c,v,f.t)).filter(m=>m!=null).map(Y);if(!ys.length)ys.push(5);
+  const filled=f.grade==='error';
+  for(const y of ys){g.beginPath();
+   if(f.judge==='C1')g.arc(x,y,4.5,0,7);else if(f.judge==='Fux')g.rect(x-4,y-4,8,8);else{g.moveTo(x,y-5.5);g.lineTo(x+5.5,y);g.lineTo(x,y+5.5);g.lineTo(x-5.5,y);g.closePath()}
+   if(filled&&f.judge==='C1')g.fill();else g.stroke()}
+ }
+ g.globalAlpha=1;
+}
+
+/* ---------- page ---------- */
+function c1tier(c){return c.C1.errors?`errors ${c.C1.errors}`:c.C1.licences?`licences ${c.C1.licences}`:'clean'}
+function badges(c){
+ const out=[];
+ if(c.section==='editor')out.push(`<span class="badge ed">Editor's notes: Riemann 1895. Violet notes are his; the subject placements are his.</span>`);
+ else if(c.composed)out.push(`<span class="badge ed">Editor's change: ${esc(c.composed)}</span>`);
+ if(['quad','aug','triple','stretto'].includes(c.section)&&!/Bach|Nottebohm/.test(c.source)&&c.id!=='BACH'&&!/^N/.test(c.id))out.push(`<span class="badge gen">Placed by the generator (${esc(c.source.split(' ')[0])}); every note is a subject note, none added</span>`);
+ if(c.section==='bach'||c.id==='BACH')out.push(`<span class="badge">Bach's text</span>`);
+ if(/^N|^B\d/.test(c.id))out.push(`<span class="badge">Nottebohm's text</span>`);
+ return out.join('');
+}
+function verdict(c){
+ const errs=c.faults.filter(f=>f.grade==='error');
+ return `<p class="verdict"><b>C1:</b> ${c1tier(c)}${c.C1.warnings?` (${c.C1.warnings} warnings)`:''}. <b>Fux:</b> ${c.Fux.errors} errors, ${c.Fux.warnings} warnings. <b>Chorale:</b> ${c.Chorale.errors} errors, ${c.Chorale.warnings} warnings.${errs.length?'':' No judge reports an error.'}</p>`;
+}
+function faultTable(c){
+ if(!c.faults.length)return '<p class="small mute">No judge marks anything.</p>';
+ const order={C1:0,Fux:1,Chorale:2};const fs=[...c.faults].sort((p,q)=>p.t-q.t||order[p.judge]-order[q.judge]);
+ return `<details><summary>All ${fs.length} marks, with judge, bar and voices</summary><div class="scroll"><table><thead><tr><th>Bar:beat</th><th>Judge</th><th>Grade</th><th>What</th><th>Voices</th></tr></thead><tbody>${fs.map(f=>`<tr><td class="n">${esc(f.at)}</td><td>${esc(f.judge)}</td><td>${esc(f.grade)}</td><td>${esc(f.what)}</td><td>${esc((f.voices||[]).join('-')||'all')}</td></tr>`).join('')}</tbody></table></div></details>`;
+}
+const UIS=[];
+function clipHTML(c,hero){
+ const subs=Object.keys(SUBJ).filter(s=>c.subjects[s]);
+ return `<div class="clip" id="clip-${esc(c.id)}"><header><span class="id">${esc(c.id)}</span><span>${esc(c.line)}</span></header>
+ <div class="small mute">${esc(c.source)}${c.order?` · voices ${esc(c.order)}`:''}${c.also&&c.also.length?` · same notes as ${esc(c.also.join(', '))}`:''}</div>
+ <div class="ctrl"><button class="play" data-id="${esc(c.id)}">Play</button>${subs.map(s=>`<button class="chip" aria-pressed="true" data-s="${s}" title="${esc(SUBJ[s].timbre)}"><i class="sw-${s==='free'&&c.section==='editor'?'new':s}"></i>${esc(SUBJ[s].name)} · ${c.subjects[s]} notes</button>`).join('')}${badges(c)}</div>
+ <div class="roll" data-roll="${esc(c.id)}"><canvas></canvas><div class="head"></div></div>
+ ${verdict(c)}${hero?'':faultTable(c)}</div>`;
+}
+function bind(root,c,tall){
+ const el=root.querySelector(`#clip-${CSS.escape(c.id)}`)||root;const box=el.querySelector('.roll');
+ const ui={box,cv:box.querySelector('canvas'),head:box.querySelector('.head'),btn:el.querySelector('.play'),on:new Set(Object.keys(c.subjects)),geo:null};
+ ui.btn.onclick=()=>play(c,ui);
+ el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(ui.on.has(s))ui.on.delete(s);else ui.on.add(s);b.setAttribute('aria-pressed',ui.on.has(s));draw(c,ui,tall)});
+ UIS.push({c,ui,tall});draw(c,ui,tall);
+}
+function status(t){document.getElementById('status').textContent=t}
+function render(){
+ const C=DATA.clips,by=id=>C.find(c=>c.id===id);
+ const c1err=C.filter(c=>c.C1.errors),tot=k=>C.reduce((s,c)=>s+c[k].errors,0);
+ document.getElementById('lede').textContent=`${C.length} clips from every listening page and Lab 1, each one playable and judged by the project's three existing judges. C1, the pair judge calibrated on Bach, finds errors in ${c1err.length} clips only: ${c1err.map(c=>c.id).join(', ')}. The Fux and chorale judges mark nearly everything, Bach's own bars included, so their marks are information about Fux and Kirnberger, not yet verdicts on Bach.`;
+ document.getElementById('figs').innerHTML=[[C.length,'clips, duplicates merged'],[C.filter(c=>c.C1.errors===0&&c.C1.licences===0).length,'clean by C1'],[tot('C1'),`C1 errors, in ${c1err.length} clips`],[tot('Fux'),'Fux errors'],[tot('Chorale'),'chorale-judge errors']].map(([n,t])=>`<div><b>${n}</b><span>${esc(t)}</span></div>`).join('');
+ document.getElementById('legend').innerHTML=['S1','S2','S3','M','free','new'].map(s=>s==='new'?`<span><i class="sw-new"></i>editor's notes (Riemann)</span>`:`<span><i class="sw-${s}"></i>${esc(SUBJ[s].name)}: ${esc(SUBJ[s].timbre)}</span>`).join('');
+ const hero=by('BACH');const h=document.getElementById('hero');h.innerHTML=`<h2>Where the autograph stops: Bach's triple, bars 233-239</h2>`+clipHTML(hero,true);bind(h,hero,true);
+ document.querySelector('#ledger tbody').innerHTML=C.map(c=>`<tr><td><a href="#clip-${esc(c.id)}">${esc(c.id)}</a></td><td>${esc(SECNAME[c.section])}</td><td>${esc(c.order||c.voices.join(' / '))}</td><td class="n">${c1tier(c)}</td><td>${c.worst?`${esc(c.worst.judge)} ${esc(c.worst.grade)}: ${esc(c.worst.what)} at ${esc(c.worst.at)}`:'none'}</td><td class="mute">step 2, not yet counted</td></tr>`).join('');
+ const F=document.getElementById('findings');
+ F.innerHTML=SECTIONS.map(s=>{const cs=C.filter(c=>c.section===s.key);const e=cs.filter(c=>c.C1.errors);const cl=cs.filter(c=>!c.C1.errors&&!c.C1.licences);
+  return `<section class="finding" id="f-${s.key}"><h2>${esc(s.title)}</h2><div class="what"><p><b>In short.</b> ${esc(s.note)}</p><p><b>Tested.</b> ${esc(s.tested)}</p></div>
+  <p><b>Verdict.</b> C1: ${cl.length} of ${cs.length} clean${e.length?`; errors in ${e.map(c=>`${c.id} (${c.faults.filter(f=>f.judge==='C1'&&f.grade==='error').map(f=>`${f.what} at ${f.at}`).join('; ')})`).join(', ')}`:', no errors'}. Fux errors ${cs.reduce((t,c)=>t+c.Fux.errors,0)}, chorale-judge errors ${cs.reduce((t,c)=>t+c.Chorale.errors,0)}, listed under each clip.</p>
+  ${cs.map(c=>clipHTML(c,false)).join('')}</section>`}).join('');
+ for(const c of C)bind(F,c,false);
+ status('All clips loaded.');
+}
+const redraw=()=>{for(const u of UIS)draw(u.c,u.ui,u.tall)};
+let rt=0;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(redraw,120)});ro.observe(document.body);
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw)}catch(e){}
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+fetch('merged-data.json').then(r=>r.json()).then(d=>{DATA=d;SPQ=60/d.tempo;render();window.__ready=true}).catch(e=>{document.getElementById('lede').textContent='The clip data did not load: '+e.message});
+}
+</script>
