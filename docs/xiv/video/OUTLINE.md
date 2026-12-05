@@ -105,7 +105,7 @@ speech.
   S1 b. 1, S2 b. 114, S3 b. 193). No external source needed; the B-A-C-H reading is common knowledge.
 
 - **Established:** The entries (S1 b. 1, S2 b. 114, S3 b. 193) are in `data/touch/aof-entries.txt`, reviewed bar by bar.
-- **Research needed:** Check against the score; find a source for B-A-C-H as the third subject's opening and for the claim of three subjects (the Forkel/Spitta-era literature is unread here).
+- **Research needed:** Check against the score; find a source for B-A-C-H as the third subject's opening and for the claim of three subjects.
 
 ### 2. Bach's last bars, 233-239 (2:00)
 - **Heard:** BACH (233:2 to the end), S2 in the alto, S3 in the tenor, S1 in the bass, the soprano free; the cadence
