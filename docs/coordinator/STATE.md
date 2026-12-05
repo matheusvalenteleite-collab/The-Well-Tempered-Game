@@ -1,7 +1,7 @@
 # State of play (coordinator; read this first). CPE Bach 2 (session_01G74UPEztcbcKAUZ7S5E1eP), updated 5 Dec 2026 ~15:35
 
 - Live: WTC 3.83 (Rameau done, verified live; full tier re-run green 2288/2288 at 15:35).
-- Running: Pisendel 4 (Sonnet, session_01G74UPD9GLVZoxeQ9cdVsfx) makes the strings audible-bow A/B page for D1522-D1526 (Pisendel 3 compacted, stopped; D1527-D1529 free); relay only after machine checks. Kirnberger (Sonnet, session_01G74UPBfSFAuM6UaFPtRUJA) BWV importer batch 1 suites, D1540-D1549. Mattheson (Opus, session_01G74UPEL9D6ugnxc1Jk93pj) talk only with owner on boring 2-/3-part pieces; notes to docs/notes/MATTHESON-THIN-TEXTURES.md.
+- Running: Pisendel 4 (Opus over cap, owner approved, session_01G74UPFEi4MHhuPhb3i2hyc) makes the strings audible-bow A/B page for D1522-D1526 (Pisendel 3 compacted, stopped; D1527-D1529 free); relay only after machine checks. Kirnberger (Sonnet, session_01G74UPBfSFAuM6UaFPtRUJA) BWV importer batch 1 suites, D1540-D1549. Mattheson (Opus, session_01G74UPEL9D6ugnxc1Jk93pj) talk only with owner on boring 2-/3-part pieces; notes to docs/notes/MATTHESON-THIN-TEXTURES.md.
 - Filed today: fugal preludes as fugues; BAROQUE BAND bass on 3-part pieces; G major prelude (Book I assumed) too slow at top tempo: small fix for next release.
 - Next Opus job after strings: harpsichord round 2 (main trill musicality: upper-note start, acceleration, unevenness; cheute as sigh by timing; sideways rethought, my pick spreading/arpègement; D1514, docs/design/HARPSICHORD-HANDOFF.md). Owner said "strings first".
 - Waiting for the owner's ear (older): night revamp page; LISTEN jump pick A/B/C; CAPELLA verdict; Instruments 2 piano.
