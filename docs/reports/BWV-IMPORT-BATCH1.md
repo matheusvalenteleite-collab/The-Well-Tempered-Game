@@ -12,3 +12,5 @@
 - Bar numbers of the suites were not checked against a print.
 
 **Needs the owner:** nothing now. When he wants to hear them: MORE tab (behind the unlock), sections ENGLISH SUITE n / FRENCH SUITE n / PARTITA n.
+
+**BWV 816 (French Suite 5) is not in this batch** because it was already imported whole (D1085, seven dances) before it began; it stays in section `suite`. Recipe for the next piece: docs/catalogue/ADD-A-PIECE.md. The catalogue and MORE BACH menu redesign is not mine (Dürr builds it).
