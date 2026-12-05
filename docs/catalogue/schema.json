@@ -90,6 +90,13 @@
           "propertyNames": { "$ref": "#/$defs/knowledgeKey" },
           "additionalProperties": { "$ref": "#/$defs/judgement" }
         },
+        "profile": {
+          "type": "object",
+          "description": "Completeness profile (owner, via Tureck, 5 Dec): for each fundamental fact that applies to the piece's form, how we hold it. A fact that does not apply is left out (no countersubject for a chorale). Computed by the build script from `knowledge` and the game files, never typed.",
+          "propertyNames": { "enum": ["form", "basics", "entries", "countersubject", "sections", "cadences", "source"] },
+          "additionalProperties": { "$ref": "#/$defs/holding" }
+        },
+        "tier": { "enum": ["checked", "guessed", "holes"], "description": "checked: every applicable fact held and checked by hand or read off the notes · guessed: none missing, but some guessed by a script · holes: at least one missing or can't-tell. Listening pages may draw on 'checked' and 'guessed' pieces (PLAN.md, the listening rule)." },
         "curated": { "type": "array", "items": { "type": "string" }, "description": "Names of fields set by hand rather than by script (should stay short)." },
         "note": { "type": "string", "maxLength": 280, "description": "One or two sentences, shown only in the unfolded box." }
       }
@@ -107,6 +114,10 @@
     "knowledgeKey": {
       "enum": ["form", "isFugue", "subject", "answer", "countersubject", "entries", "laterSubjects", "stretto", "inversion", "augmentation", "sections", "cadences", "keyPlan", "ornaments", "articulation", "tempo", "text"],
       "description": "The fixed list of things the catalogue may claim to know. A new key needs a decision number."
+    },
+    "holding": {
+      "enum": ["hand", "notes", "script", "unclear", "missing"],
+      "description": "hand: checked by a person (the owner, a scholar's book, a session that compared it with the print) · notes: read straight off the notes in the file (key, voices, bars) · script: guessed by a program, unchecked · unclear: the data has a zero that may mean 'none' or 'never looked' · missing: not held."
     },
     "judgement": {
       "type": "object",

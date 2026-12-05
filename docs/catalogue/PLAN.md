@@ -4,8 +4,10 @@
 
 ## For the owner (read this part)
 
-**What the catalogue will show.** One page, two views.
+**What the catalogue will show.** One page, three views.
 - **PIECES:** all 712 pieces in the game, plus the ones under way. Tap chips to narrow: status, kind of music, collection, form, voices, what we know, score licence. Every chip shows its count, so "4-voice fugues" or "chorales with doubtful data" are one tap. Tap a piece and its box unfolds: BWV, game name, form, status on the coordinator's 0-100 scale, what we know about it (with who says so and how sure), and the score's edition and licence.
+- **HOLES (your suspicion, confirmed):** what we know is very uneven. Every piece gets a *completeness profile*: seven fundamental facts (form; key, metre and voices; subject entries; countersubject; sections; cadences; edition and licence), each marked as checked by hand, guessed by a script, or missing. One screen shows collections against facts, with a count of the holes; tap a hole to see the pieces. Today, on the provisional reading in the mock-up: **386 of 712 pieces have no holes** (the 370 chorales and **16 WTC fugues**), **none is fully checked by hand**, and the big holes are sections (246 pieces), countersubjects (72: for 32 WTC fugues we can't tell "none" from "never looked") and cadences (63, all the preludes). Outside the WTC every piece is filed as a "fugue", so its form is a guess.
+- **The listening rule (proposed):** a listening page may use **any piece with no holes**, as long as the facts its clips rely on are held and not guessed. Today that is 16 WTC fugues, not just the C minor: Book I nos. 2, 3, 7, 9, 12, 13, 14, 16, 18, 21, 23; Book II nos. 1, 5, 8, 13, 16. Every hole filled adds a piece.
 - **ALL BACH:** the whole catalogue BWV 1-1128 in Bach's own chapters (cantatas, organ, keyboard, lute, chamber, orchestra, canons and late counterpoint). A bar per chapter shows how much of it is in the game. This answers "what's missing?" at a glance: today a good share of the keyboard music, a corner of the organ, none of the chamber music.
 - **What it never does:** invent facts. Every claim about the music says its source (the score, the game's finder, a scholar, the edition, you, or a session) and its confidence. The page is written by a script from the game's own files, so it cannot drift from the game.
 
@@ -15,16 +17,19 @@
 | 1. Inventory | Kirnberger (Sonnet) | done |
 | 2. Plan, data shape, mock-up | Schmieder (Opus) | done (this) |
 | 3. Build the real page from the script; whole-Bach list work by work (~1,100 rows) | one Sonnet builder | about 2 hours, one builder slot |
+| 3b. Trace every fact to its source (hand or script), so the profiles stop being provisional | the same builder | about 1 more hour |
 | 4. Musical audit of the "what we know" column on ~24 pieces | Opus (your yes needed) | about 1 hour; optional |
+| 5. Filling holes, collection by collection (countersubjects of the WTC first) | Sonnet, with an Opus check | an hour or two per collection; your call which first |
 | Refresh | any session, one command | minutes |
 
-**Checks that prove it right** (each a test the builder writes; the page will not be published if one fails):
+**Checks that prove it right** (seven; each a test the builder writes; the page will not be published if one fails):
 1. Every game piece appears exactly once; nothing appears that the game lacks (Kirnberger's count already proves 712 = 712).
 2. Every status has evidence (a decision number, commit or BACKLOG line); none is typed from memory.
 3. 30 BWV numbers and titles spot-checked against Bach Digital (or Wikipedia's BWV list if that site stays out of reach).
 4. Duplicates flagged, not hidden: the 370 chorales hold known repeats of the same melody and harmonisation.
-5. Your questions answered in three taps or fewer, tested on the seven in the mock-up's "Quick questions".
-6. Fits both phone sizes (932×430, 667×375), no sideways scroll, tap targets at least 32 px: already true of the mock-up.
+5. Profiles honest: no fact marked "checked by hand" without a name and a date, and a zero that may mean "none" or "never looked" is shown as a hole, never as "none".
+6. Your questions answered in three taps or fewer, tested on the nine in the mock-up's "Quick questions".
+7. Fits both phone sizes (932×430, 667×375), no sideways scroll, tap targets at least 32 px: already true of the mock-up.
 
 **Three questions for you** (my recommendation first):
 1. **Where does it live, and may it name the WTC fugues both ways?** *Recommend:* a private page (an artifact link) for you and the sessions first, not inside the game; and yes to showing the invented name in grey beside the real title, exactly as the game's play pop-up already does ("BWV 847 · Fugue in C minor" with "The Imp"). If you'd rather keep the two apart outside the game, the box shows only the invented name.
