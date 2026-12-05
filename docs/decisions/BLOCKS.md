@@ -59,4 +59,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (Mizler, second job: band room as gameplay background, mock-ups):** D1790-D1799. Next free: D1800.
 **5 Dec (coordinator: film crew glimpses):** D1800-D1802. Next free: D1803.
 **5 Dec night (coordinator):** D1810-D1819 claimed for Telemann (Berlin minimal + Detroit techno sounds, branch claude/techno-sounds). Next free: D1820.
-**5 Dec (Mizler, third job: band inside the box):** D1803-D1806. Next free: D1807.
+**5 Dec (Mizler, third job: band inside the box):** D1803-D1806. D1807-D1809 unused. Next free: D1820.
