@@ -50,7 +50,7 @@ ok("5e nothing is 'checked' by hand-only claims without the WTC (none fully chec
 // 5f-5j. the four facts, holes.json, the MORE BACH groups
 const facts = rd("docs/catalogue/facts.json"), holesJ = rd("docs/catalogue/holes.json"), grp = rd("docs/catalogue/more-bach-groups.json");
 ok("5f every piece carries all four facts", cat.pieces.every((p) => p.facts && ["articulation", "performance", "ornament", "playable"].every((k) => p.facts[k] && p.facts[k].state)));
-ok("5g 'unknown' is never dressed up: a fact with a source-less state lists no invented source", cat.pieces.every((p) => p.facts.performance.state !== "unknown" || p.facts.performance.via.length === 0));
+ok("5g every stage claim carries its source; stage 3-5 only with a named file", cat.pieces.every((p) => p.facts.performance.via.length > 0 && (![3, 4, 5].includes(p.facts.performance.stage) || /\.(md|json|ts)/.test(p.facts.performance.via.join()))));
 ok("5h holes.json lists every piece once", Array.isArray(holesJ.pieces) ? holesJ.pieces.length === cat.pieces.length : Object.keys(holesJ.pieces).length === cat.pieces.length);
 const gp = grp.pieces || grp.groups || grp;
 const gcount = JSON.stringify(grp).length;

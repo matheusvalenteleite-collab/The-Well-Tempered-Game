@@ -44,7 +44,16 @@ for (const d of ls("data/sources")) {
   if (/^## .*Checked against/m.test(t) || /^## How checked/m.test(t)) checkedSrc.set(d, f);
 }
 
+// print check (stage 3): a SOURCE.md that says it was checked against the print
+const printChecked = new Map();
+for (const d of ls("data/sources")) {
+  const mm = /^bach-(\d+)$/.exec(d), f = `data/sources/${d}/SOURCE.md`, tx = read(f);
+  const h = tx && /^## (Checked against[^\n]*|How checked[^\n]*|The [^\n]*differences[^\n]*print|BWV [^\n]*read from the Bach-Gesellschaft print)/m.exec(tx);
+  if (mm && h) printChecked.set(+mm[1], { file: f, line: h[0].replace(/^##\s*/, "") });
+}
+
 const out = {};
+const stageEvidence = {};
 const tally = { articulation: {}, performance: {}, ornament: {}, playable: {} };
 const bump = (k, s) => (tally[k][s] = (tally[k][s] || 0) + 1);
 
@@ -64,13 +73,24 @@ for (const p of inv.pieces) {
     else art = { state: "generic tables only", via: ["the game's generic tables per instrument (docs/research/thin-textures/BRIEF.md)"] };
   }
   if (profile.has(id) && !art.via.includes(profile.get(id))) art.also = [profile.get(id)];
-  // 2. PERFORMANCE (tempo, character, default sound)
+  // 2. PERFORMANCE = how far the piece has got through the pipeline of docs/reports/ALL-BACH-PLAN.md section 3 (CPE Bach's ruling, 5 Dec):
+  //    imported, repaired, print-checked, dressed, heard, playable. Furthest stage with evidence; no evidence -> not claimed.
   const ch = character.get(id);
-  const perf = ch ? { state: "character set", character: ch.c, via: ["src/touch/character.ts: " + ch.why] } : { state: "sound only (no tempo or character set)", via: [] };
-  if (p.defaultSound) perf.via.push("default sound " + p.defaultSound + " (inventory)");
-  else if (!ch) { perf.state = "unknown"; }
-  if (p.preludePlan) perf.via.push("prelude plan: " + p.preludePlan.why);
-  if (books[id] && Array.isArray(books[id]) && books[id].some((r) => r.tempo || r.tempoText)) perf.via.push("tempo from the books (data/touch/readings.json, shown only)");
+  const pvx = provisional.get(p.bwvNumber), pc = printChecked.get(p.bwvNumber);
+  const playableNow = !pvx && !p.reconstruction && !/developer-only/.test(p.visibility);
+  const artInGame = art.state === "reading approved by ear" || art.state === "by the music (band)";
+  const parts = { tempoAndCharacter: ch ? "set (" + ch.c + ")" : "unknown", sound: p.defaultSound || "unknown", articulation: artInGame ? art.state : "not in the game yet", voicesSplit: p.preludePlan ? "prelude plan exists" : "unknown" };
+  const st = { 1: { via: ["in the game's registry (inventory; stage 1 Import)"] } };
+  if (pc) st[3] = { via: [pc.file + ": " + pc.line] };
+  if (ch && artInGame) st[4] = { via: ["tempo/character: src/touch/character.ts", "articulation: " + art.via[0]] };
+  if (period.has(id)) st[5] = { via: [period.get(id) + " (reading approved by the owner by ear)"] };
+  if (playableNow) st[6] = { via: ["inventory: visibility " + p.visibility + ", not provisional (stage 6 Playable)"] };
+  const NAMES = { 1: "1 Imported", 2: "2 Repaired", 3: "3 Print-checked", 4: "4 Dressed", 5: "5 Heard", 6: "6 Playable" };
+  const top = Math.max(...Object.keys(st).map(Number));
+  for (const k of Object.keys(st)) stageEvidence[NAMES[k]] = (stageEvidence[NAMES[k]] || 0) + 1;
+  const perf = { state: NAMES[top], stage: top, via: st[top].via.slice(), parts, unrecorded: [] };
+  if (top < 6 && pvx) perf.via.push(pvx.file + ": " + pvx.line);
+  perf.unrecorded = [2, 3, 4, 5].filter((n) => n < top && !st[n]).map((n) => NAMES[n].slice(2)); // earlier stages with no record
   // 3. ORNAMENTS
   const n = p.ornaments;
   const pv = provisional.get(p.bwvNumber);
@@ -89,7 +109,7 @@ for (const p of inv.pieces) {
 const doc = {
   generatedBy: "tools/catalogue/facts.cjs",
   note: "Generated, never hand-edited. 'unknown' means no source was found; nothing is guessed. Meaning of each fact: docs/catalogue/PLAN.md, 'The four added facts'.",
-  read: inv.read, tally, pieces: out,
+  read: inv.read, tally, stageEvidence, pieces: out,
 };
 fs.writeFileSync(OUT, JSON.stringify(doc));
 console.log("facts:", Object.keys(out).length, "pieces", JSON.stringify(tally));

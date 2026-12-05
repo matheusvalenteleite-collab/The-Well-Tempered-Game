@@ -224,13 +224,14 @@ const holesPieces = pieces.map((p) => {
   const fc = p.facts;
   if (fc.articulation.state === "generic tables only") gaps.push({ fact: "articulation", state: "generic", basis: fc.articulation.via[0] });
   if (fc.articulation.state === "researched profile, not in the game") gaps.push({ fact: "articulation", state: "researched, not applied", basis: fc.articulation.via[0] });
+  if (fc.performance.stage < 6) gaps.push({ fact: "performance", state: fc.performance.state, basis: fc.performance.via.join("; ") });
   if (fc.ornament.check === "pending") gaps.push({ fact: "ornament", state: "check pending", basis: fc.ornament.via.slice(-1)[0] });
   if (fc.playable.state === "provisional") gaps.push({ fact: "playable", state: "provisional", basis: fc.playable.via[0] });
   return { id: p.id, bwv: p.work.bwv + (p.work.part ? "/" + p.work.part : ""), title: p.title, collection: p.collection, texture: p.texture, tier: p.tier,
     ...(p.voices ? { voices: p.voices } : {}), ...(p.key ? { key: p.key } : {}), entries: p.knowledge.entries ? p.knowledge.entries.value : 0,
     prelude: (() => { const r = inv.pieces.find((x) => x.id === p.id); return r && r.preludePlan ? { offer: r.preludePlan.offer, why: r.preludePlan.why, ready: r.preludePlan.ready } : undefined; })(),
     profile: Object.fromEntries(FACTS.filter((f) => p.profile[f]).map((f) => [f, p.profile[f].state])),
-    facts: { articulation: fc.articulation.state, performance: fc.performance.state, ornamentCheck: fc.ornament.check, playable: fc.playable.state },
+    facts: { articulation: fc.articulation.state, performance: fc.performance.state, performanceParts: fc.performance.parts, performanceUnrecorded: fc.performance.unrecorded, ornamentCheck: fc.ornament.check, playable: fc.playable.state },
     gaps };
 });
 fs.writeFileSync(path.join(ROOT, "docs/catalogue/holes.json"), JSON.stringify({
@@ -304,7 +305,7 @@ const compact = [...pieces, ...underway].map((p) => {
   if (k.entries) o.ent = k.entries.value;
   if (p.duplicates) { if (p.duplicates.identicalMusic) o.dm = p.duplicates.identicalMusic; if (p.duplicates.sameTitle) o.dt = p.duplicates.sameTitle; }
   if (p.note) o.note = p.note;
-  if (p.facts) { const f = p.facts; o.fa = { a: f.articulation.state, p: f.performance.state, o: f.ornament.check === "pending" ? "check pending" : f.ornament.state + " · check unknown", l: f.playable.state }; o.fv = { a: f.articulation.via.join("; "), p: f.performance.via.join("; "), o: f.ornament.via.join("; "), l: f.playable.via.join("; ") }; }
+  if (p.facts) { const f = p.facts; o.fa = { a: f.articulation.state, p: f.performance.state, o: f.ornament.check === "pending" ? "check pending" : f.ornament.state + " · check unknown", l: f.playable.state }; o.fv = { a: f.articulation.via.join("; "), p: f.performance.via.join("; ") + " · parts of Dressing: " + Object.entries(f.performance.parts).map(([k, v]) => k + " " + v).join(", ") + (f.performance.unrecorded.length ? " · no record for: " + f.performance.unrecorded.join(", ") : ""), o: f.ornament.via.join("; "), l: f.playable.via.join("; ") }; }
   const mg = mbOf.get(p.id); if (mg) { o.mg = mg[0]; o.ms = mg[1]; }
   return o;
 });
