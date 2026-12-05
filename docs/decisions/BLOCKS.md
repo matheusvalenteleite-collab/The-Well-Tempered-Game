@@ -35,3 +35,7 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (Graupner, two small fixes: the cello under the harp in I/2, the G major prelude I/15 tempo ceiling; Sonnet):** D1600-D1609.
 
 **5 Dec (Kittel, read-only survey: fugal preludes, subjects and entries, starting with BWV 852; Sonnet):** D1610-D1619.
+
+**5 Dec (Hasse, triage and fix of the repair-pass faults, docs/catalogue/FAULTS.md on claude/second-account-batch; Sonnet):** D1620-D1629.
+
+**5 Dec (Böhm, the E-flat prelude I/7 BWV 852 as a fugue: score check, subjects and entries; owner: high priority; Sonnet):** D1630-D1639.
