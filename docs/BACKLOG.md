@@ -14,7 +14,7 @@ The owner: "many pieces which are obviously three-part sinfonias like the gigues
 
 ## Idea (Listen mode): mixers and effects, as in the Ableton mode (owner, 5 December 2026)
 The owner: "listen mode will have kinds of mixers and effects options, like our ableton mode." Action: when listen mode is next designed, give it per-voice mixer and effects controls modelled on the Ableton mode; prototype first.
-## Waiting for the owner's ear (Sound, articulation): thin textures round 2, FIGURE RULES (Agricola, 5 December 2026)
+## Approved, building (Sound, articulation): thin textures round 2, FIGURE RULES as players' default (owner: "B better: make it default", D1642; Agricola 2 builds, 5 December 2026)
 Five A/B clips (Invention 1 harpsichord and piano, Sinfonia 2, Duet 1 and Prelude II/2 on traverso): https://claude.ai/artifact/4hCJ8Bf3hH6vF4d7DXj5GM. B = the figure rules, note lengths only (no notes, no loudness). To try in the game: developer view, piece card, READING chip, READING: FIGURE RULES (TRIAL). If approved: make it the default reading for these pieces for players (D1580-D1589; docs/research/thin-textures/ROUND-2-HANDOFF.md).
 
 ## To do (Game, high): "Rate your experience" on the score screen (owner, 5 December 2026)
