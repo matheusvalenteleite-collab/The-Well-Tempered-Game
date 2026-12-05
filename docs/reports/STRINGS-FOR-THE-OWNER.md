@@ -82,3 +82,14 @@ Build it, keep everything else in the free bow as it is, and make a new listenin
 2. On quick notes that you simply tap without moving, should they be slurred together (smooth), or should each get its own bow (separate)? I lean toward slurred, so that separating them is your choice.
 
 *Pisendel (strings)*
+
+## Sideways and up-and-down on one thumb (added 5 Dec, after the build)
+
+Doing both at the same moment is hard, as you found with trills. The two-thumb bow mostly avoids it by putting them at different moments: the sideways brush that decides how the bow joins happens as the thumb lands, and the up-and-down things (the vibrato rock, a slide to the next note) come later in the note. Two safeguards keep them from spoiling each other: a small sideways wobble while you rock for vibrato is no longer read as a bow change, and once the thumb leaves its resting height (a slide) the vibrato lets go, so the pitch stays true. What stays hard is a big sway and a big rock at once; I did not ask for that anywhere. Comfort itself can only be judged by your thumbs.
+
+## The horizontal mechanics on other instruments
+
+- **Speed is energy.** How fast the holding thumb moves sideways could set the loudness of any sustained sound: winds (breath), voices, organ swell. Not the harpsichord or lute, whose notes die away by themselves.
+- **The direction at a hand-over.** Thumbs moving the same way = joined; toward each other = re-articulated; away = detached. On winds this maps to slurred, tongued and separated notes; on voices to one vowel, a new syllable, a breath; on the harpsichord to overlapping (legato) versus lifted touches.
+- **The landing brush.** A thumb landing on the move as a sharper attack: a harder pluck on the harpsichord, a stronger tongue on a wind.
+- **Keep apart from vertical gestures.** Trills and slides stay up-and-down; the sideways vocabulary should act at the landing or on held notes, not during a shake.
