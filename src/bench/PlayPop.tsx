@@ -7,13 +7,13 @@ import { lang, partName, pieceName, tr, trCanvas, voiceName } from "../i18n/inde
 import { useEffect, useState, type ReactNode } from "react";
 import { fugueById } from "../touch/fugue.ts";
 import { showFamilies } from "../touch/voice-inks.ts";
-import { PIECE_SOUND } from "../touch/piece-sound.ts";
+import { ownSoundFor } from "../touch/piece-sound.ts";
 import { creditFor, presetById } from "../touch/sound.ts";
 import { inkOf } from "../touch/MusicBox.tsx";
 import { cardById } from "./cards.ts";
 import { formalTitle } from "./FuguePicker.tsx";
 import { SoundSelect } from "./SoundSelect.tsx";
-import { soundsFor } from "./capella-sounds.ts";
+import { soundsFor, visibleSounds } from "./capella-sounds.ts";
 import { fugueOf, isPrelude } from "./stages.ts";
 import { markLegend } from "../touch/readings.ts";
 import { STRONG_SIDE } from "../touch/touch-expr.ts";
@@ -90,8 +90,8 @@ export const POP_SOUNDS: readonly [id: string, name: string][] = [
 const shortSound = (name: string) => name.replace(/ \(SAMPLED\)$/, "");
 /** D246: the row for a piece: its own sound first where the row does not hold it (marked `own`: underlined in gold). */
 export function popSounds(id: string): (readonly [id: string, name: string, own: boolean])[] {
-  const own = PIECE_SOUND[id];
-  const row = POP_SOUNDS.map(([sid, name]) => [sid, name, sid === own] as const);
+  const own = ownSoundFor(id);
+  const row = visibleSounds(POP_SOUNDS).map(([sid, name]) => [sid, name, sid === own] as const);
   return !own || POP_SOUNDS.some(([sid]) => sid === own) ? row : [[own, shortSound(presetById(own).name), true] as const, ...row];
 }
 
@@ -222,7 +222,7 @@ export function PlayPop({ id, voice, singing, setVoice, play, listen, close, lea
         {sound !== undefined && setSound && !plain && !soundLocked && (
           <div className="tb-pop-sounds" role="group" aria-label="Sound">
             {/* D303: one dropdown, the piece's own sound first and starred (was a row of buttons). */}
-            <SoundSelect id="pop-sound" value={sound} set={setSound} sounds={soundsFor(id)} own={PIECE_SOUND[id]} />
+            <SoundSelect id="pop-sound" value={sound} set={setSound} sounds={soundsFor(id)} own={ownSoundFor(id)} />
             {/* D292: the recorded piano's credit (CC BY 3.0) while it is the sound. */}
             {/* D327: the tuning it plays in (the sound's own unless ⚙ TUNING chose another). */}
             {tuning && <p className="tb-pop-lock tb-pop-tuning" id="pop-tuning">{trCanvas(tuning)}</p>}

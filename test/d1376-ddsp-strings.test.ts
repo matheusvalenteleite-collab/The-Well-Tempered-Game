@@ -2,7 +2,7 @@
  * D1376: DDSP STRINGS and DDSP STRINGS + YOU on Fugue I/2 (D1370, D1375): MIDI-DDSP's violin, viola and cello rendered in advance, the player's
  * line too (DDSP STRINGS), or live on STRING CONSORT's own instrument (DDSP STRINGS + YOU). Both offered on Fugue I/2 only, kept once chosen.
  */
-import { test } from "node:test";
+import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { playerSound, presetById } from "../src/touch/sound.ts";
@@ -13,7 +13,12 @@ import { resolveTuning } from "../src/touch/instrument-tuning.ts";
 import { bowedNow } from "../src/bench/bowing.ts";
 import { BOWED_PRESETS } from "../src/bench/bowing.ts";
 
+import { forceUnlocked } from "../src/bench/unlock.ts";
+
 const P = "wtc1f02";
+// D1373: DDSP STRINGS and its twin are the developer view's now: these checks run on an unlocked device (a player's is in d1373-developer-only.test.ts).
+before(() => forceUnlocked(true));
+after(() => forceUnlocked(false));
 
 test("D1376: both offered on Fugue I/2 only, kept once chosen (D1311's lesson), at A = 440 equal", () => {
   for (const id of ["ddspStrings", "ddspYou"]) {
@@ -31,7 +36,7 @@ test("D1376: both offered on Fugue I/2 only, kept once chosen (D1311's lesson), 
   const src = readFileSync(new URL("../src/bench/capella-sounds.ts", import.meta.url), "utf8");
   assert.match(src, /DDSP_PIECES: ReadonlySet<string> = new Set\(\["wtc1f02"\]\)/);
   assert.match(src, /DDSP_SOUNDS: readonly \[id: string, name: string\]\[\] = \[\["ddspStrings", "DDSP STRINGS"\], \["ddspYou", "DDSP STRINGS \+ YOU"\]\]/);
-  assert.match(src, /if \(DDSP_PIECES\.has\(piece\)\) return \[\.\.\.pop, \.\.\.DDSP_SOUNDS\]/);
+  assert.match(src, /if \(DDSP_PIECES\.has\(piece\)\) return visibleSounds\(\[\.\.\.pop, \.\.\.DDSP_SOUNDS\]\)/); // D1373: developer view only
   assert.equal(typeof bowedNow, "function");
 });
 
