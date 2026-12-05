@@ -3,6 +3,9 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Designing (Sounds, menus): band character picker, PSYCH first (owner, 5 December 2026; Mizler, Sonnet, mock-ups, branch claude/band-picker, D1770-D1779)
+The owner: "when you choose psych for a two part piece, you get an additional popup screen asking you to choose which two instruments, and this screen has a pictorial representation of psych and you choose the characters as in a snes or game boy game." Action: 2-3 mock-up variants (original pixel art) for the owner to choose; then a build, generalised to the other band sounds.
+
 ## Building (Menus): "NEW" button with an update digest by version; fuller digest in developer mode (owner, 5 Dec; D1720; Mattheson, Sonnet, branch claude/whats-new)
 
 ## Importing (Pieces): batch 3, trio sonatas 525-530 and 1036-1040 (owner, 5 Dec: "we can start some importing work in here as well"; D1671; Walther, Sonnet, branch claude/batch3-trio-sonatas, running list docs/reports/BWV-IMPORT-BATCH3.md; merged after layout A)
