@@ -50,4 +50,7 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (CPE Bach, coordinator: MORE BACH layout A):** D1671.
 **5 Dec (Kirnberger, Sonnet: build MORE BACH layout A, branch claude/more-bach-redesign):** D1672-D1679.
 **5 Dec (Walther, Sonnet: batch 3 trio sonatas, branch claude/batch3-trio-sonatas):** D1700-D1719.
-**5 Dec (Mattheson, Sonnet: NEW button / update digest, branch claude/whats-new):** D1720-D1729. Next free: D1730.
+**5 Dec (Mattheson, Sonnet: NEW button / update digest, branch claude/whats-new):** D1720-D1729.
+**5 Dec (Spitta, Sonnet: suite voice split, branch claude/suite-voice-split):** D1730-D1739.
+**5 Dec (Burney, Sonnet: Rate your experience, branch claude/rate-experience):** D1740-D1749.
+**5 Dec (Quantz, Opus, owner approved: gesture improvisation round, branch claude/gesture-improv):** D1750-D1769. Next free: D1770.

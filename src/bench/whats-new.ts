@@ -18,6 +18,12 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    v: "WTC 3.86",
+    date: "5 Dec",
+    p: ["FIGURE RULES, a reading of how the lines move, is now the default on the 56 pieces it serves; the READING chip on the piece's card lets you pick THE GAME'S own instead."],
+    d: ["Agricola's thin-texture reading, lengths only, default on 56 pieces; READING chip in the piece's card (D1650-D1651)."],
+  },
+  {
     v: "WTC 3.85",
     date: "5 Dec",
     p: ["Harpsichord ornaments are the whole printed ornament again: trills and mordents play as Bach wrote them."],
@@ -35,7 +41,7 @@ export const WHATS_NEW: WhatsNewEntry[] = [
   {
     v: "WTC 3.83",
     date: "5 Dec",
-    p: ["The drums' feel now follows each piece's own tempo, not the slider's setting."],
+    p: ["The drums' feel now follows each piece's own tempo, not the slider's setting. (The thumb's-keys trills shipped here were withdrawn in 3.85.)"],
     d: [
       "The thumb's keys, step 1: on the harpsichord a trill or mordent plucked by the thumb's own moves (D1453, D1530); withdrawn again in 3.85.",
       "The later gestures (keysMore) and the free bow stay in the developer view.",
