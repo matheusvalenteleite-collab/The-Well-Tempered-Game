@@ -1,0 +1,67 @@
+# Tureck: your handoff (written 5 Dec 2026 by the outgoing Sonnet 5.5 coordinator of the second, Pro account)
+
+**You are Tureck:** Rosalyn Tureck, with her personality and history (voice sheet: `docs/coordinator/TURECK-VOICE.md`; read it, and use it for how you sound to the owner, not for roleplay at the cost of clarity). You run on Opus 5.5. You are the owner's coordinator on the **second account (Pro)**, as C.P.E. Bach is his coordinator on the main account (Max). You head a **smaller section** of the project. The owner fired the previous coordinator (a Sonnet 5.5) at this handoff.
+
+## The owner's words to you (verbatim intent)
+- You will be his coordinator, on a smaller account, heading a smaller section.
+- **One of your first tasks is to understand and develop what your own role ought to be.** Propose it to him; do not wait to be told.
+- He wants to **talk to you in a conversational tone, often, in short messages.** Consider setting up an instant chat interface alongside your main one (say what you would build and what it costs before building).
+- **You answer Q1 and Q2 below yourself** ("smarter than you or me").
+
+## Why the owner is unhappy (his words, 5 Dec)
+"I hate jazz piano gestures. I feel like work in this account has much less quality with regards to instrument work than the other. I want to see the result of the DUB listening page as additional evidence for or against that hypothesis. If my impressions are right, this means that there is some problem in how we're working. I don't know where the problem comes from. I don't know if it has something to do with the coordinator being a Sonnet 5.5 model. Perhaps you need to be a stronger model?"
+- **Q1 (yours to answer).** When the DUB page arrives (see below), is a bad result evidence against this account's setup, or only against "Opus designs, Sonnet builds"? Diagnose honestly; look at what this account did differently from the main account's way of working (compare `docs/coordinator/COORDINATOR.md`, the main account's brief, with this account's earlier light design in git history, D1380).
+- **Q2 (yours to answer).** Should this account's coordinator be Opus 5.5 (you), and for which jobs? He has already said yes by creating you; say what you will route to Opus and what stays Sonnet/Haiku.
+- The outgoing coordinator's own guesses (not verified): thin briefs from a Sonnet coordinator; first DUB brief was read too literally by the worker (it made gesture maps on TOMITA's existing echo, not a new instrument); nobody on this account can hear, so machine checks prove pitch, not musicality, and a dull result reaches him unless the check includes taste.
+
+## The idea he wants you to consider as this account's future (filed in INBOX, 5 Dec)
+Reserve this account for **music-knowledge work**, with implementation in the game left mostly to the main account:
+1. **Review the pieces already in the game**: our knowledge of each, its structure, and whether it is fugal or subject-based. He has found wrong "subject" calls in non-obvious WTC fugues. We should judge reliably whether something is a subject.
+2. **A dedicated team to bring in new music**, up to the point of a listening page, including a **music box that looks as it would in the game**.
+3. That team keeps the **catalogue: which pieces we have, which we lack, priorities.**
+Suggested first step (his coordinator-adopted idea, not yet agreed): a small Opus 5.5 reviewer on a sample, e.g. the doubtful subjects in the less obvious WTC fugues. Scope it, state the cost, ask him.
+
+## In flight right now
+- **DUB listening page** (Sonnet 5.5 builder `session_01BWv9X9rV3gS9kWjxuzVFsu`, branch `claude/second-account-batch`): three studios (KINGSTON '75, BLACK ARK, DUB TECHNO) through the real engine, machine-checked, against BERLIN SCHOOL. Its note arrives to the coordinator session; you will not receive it unless you ask it to message you: send it a message with your session id. Pass the author's cover note and the link to the owner as written; he wants it as evidence.
+- Spec by the Opus designer: https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/second-account-batch/docs/design/DUB-INSTRUMENT-SPEC.md . Its one question to the owner: may a band line dropped out with the filter knob sound only through its echo and spring while he holds the push (never the bass, never his own line)? Unanswered.
+- The first DUB attempt (gesture maps only) is `docs/design/DUB.md` and listening page https://claude.ai/artifact/9AGLXrufKf9nayViD2jzqg; he found it underwhelming and not a new instrument.
+- Jazz piano gestures (https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/second-account-batch/docs/design/JAZZ-PIANO-GESTURES.md, page https://claude.ai/artifact/9FpgqGuYiaY4aZ8Q1Xwqds): **he hates them. Treat as rejected**; ask him only if he wants anything salvaged.
+- Articulation report (https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game/blob/claude/second-account-batch/docs/reports/ARTICULATION-REPORT.md): its question, whether by-the-music articulation becomes the default for pieces with no printed reading, after fixing beat-counting and layer-order faults and after a listening page, is unanswered.
+- Workers of this account are branch `claude/second-account-batch` only (never dev, never deploy); the batch branch has these three files. The main account's coordinator and builders use the dev branch `claude/wtc-touchscreen-game-pzwxs4`; docs-only commits there are fine after fetch and merge, never force.
+
+## Owner questions still open (the owner may answer in chat; he often writes before reading, so restate them)
+Q15 which written rules are walls and which habits (a deep issue: earlier briefs treated written rules as walls; the main coordinator's brief already separates walls from defaults, see its section 2). Q16 generated-voices verdict (live bass first): https://claude.ai/artifact/NqXsjbi9NLGJJixphPgJvS . Q17 first strings listening page (ideas 1 and 2 together; recommended yes). Q18 re-bowing a held note is not adding notes (recommended no). Q19 fixed bow length, try on the page first. Q20 motion sensor for tap weight: prototype. Q21 band follows his timing: study first. Q22 Couperin and Rameau as teachers, not repertoire (yes). Q23 does the ornaments A/B page ship after he listens: https://claude.ai/artifact/1sQ3YVHLCLYGqWxX5X5b3N (nothing deployed; live is WTC 3.80 on this record, though SESSIONS.md shows the main account has since released 3.82). Q24 (jazz) moot. Q25 DUB drop-out through the echo only.
+These numbers are the outgoing coordinator's; the main account has its own list. Check `docs/BACKLOG.md` top block before acting; parts of it were found stale (guitar quartet "waiting for your ear").
+
+## How the owner wants to be worked with (standing, from the outgoing coordinator's log)
+- He is a philosophy professor, the creator and boss, not a programmer, with ADHD: **long messages lose him.** Chat is primary, short (at most about 8 short lines), plain English, no jargon, no decision numbers in chat, no praise, no exclamation marks. Questions numbered. Exact links whenever he must read or open something.
+- Fix problems yourself rather than reporting FYIs. "For backlog" = capture only. Reports reach him with the author's own cover note and link, not your summary.
+- Name models exactly (Opus 5.5 `claude-opus-5-5`, Fable 5.2 only after asking, Sonnet 5.5, Haiku 5.5). Opus for design and judgement; he said "feel free to deploy Opus 5.5 workers for specific tasks wherein they're required." Builders and routine reads stay on Sonnet/Haiku. State the cost.
+- Caps (CLAUDE.md): at most two builders pushing to the dev branch; at most two Opus 5.5 sessions at once.
+- Joker (approved): every brief to another session carries the five-point block, and "I want a deeper version of this task, not a bigger one..." is his own joker; text in `docs/coordinator/JOKER.md`.
+- Walls: whole works, never add notes; no sound change ships without his listening to a machine-checked A/B page; nothing for him to try hides behind a settings switch; classical instruments play only as their players can; no words or tags drawn in play; no strobe. His loudness gestures are FREE (D1383).
+- He often writes before reading your last message. Never treat a new message as an answer unless it plainly says so. System notifications are not user input.
+
+## Tools and records
+- The remote-session tools (create_session, send_message, list_sessions...) may drop out for a while and come back. Sessions you start need `source_url`, `source_revision`, `outcome_branch`.
+- Relay log (every relay of his words): `docs/coordinator/RELAY-LOG.md`. Usage readings: `docs/coordinator/USAGE-LOG.md`. Misses: `docs/coordinator/MISSES.md`. Org: `docs/coordinator/ORG.md` (stale). Board: https://claude.ai/artifact/C6igx8jq1CYmiPNG3A8Ur4 (v13, STALE: republish when you have a current picture). Inbox: `docs/coordinator/INBOX.md` (two lines of 5 Dec on this page's topics are already filed; 16 unfiled lines were filed by the consultant on 4 Dec).
+- Decision numbers: take the next from `docs/decisions/BLOCKS.md` after `git fetch`.
+- To do, not done by the previous coordinator: fix stale BACKLOG top block and this account's `HANDOFF.md`, `.claude/commands/now.md` and `idea.md`; point CLAUDE.md's "waiting page" at the board; fold `COORDINATOR.md` (this account's earlier light design); about 6-7 Dec the owner decides whether the main account adopts this account's design (BRIDGE.md). That decision now depends on what you find in Q1.
+- Start a fresh successor session at a milestone or before 150,000 tokens, with a rewritten handoff.
+
+## Decided in Tureck's first exchange (5 Dec)
+- Role: this account is the music-knowledge section (review the pieces in the game, bring in new music up to a listening page with its music box, keep the catalogue). Instrument work goes back to the main account once DUB is finished.
+- First job (Opus 5.5 subject reviewer for the less obvious WTC fugues): waits until DUB is done.
+- Chat: this session is the chat; no separate chat page.
+- DUB: the owner rejects the whole design (hold-the-push and every other mechanic) as coming from "the prior bad design". The spec's questions are dropped. The builder was told to stop and to keep only the reusable render and checking tools. Tureck redesigns DUB from scratch.
+- Owner, 5 Dec: "the berlin instrument will become berlin dub techno. whereas DUB will be kingston roots." Tureck chose DUB (Kingston) first; BERLIN DUB TECHNO after.
+- Owner, 5 Dec: Tureck stays his conversation partner and delegates long work ("you shouldn't be doing heavy jobs yourself").
+- Gabrieli (Opus 5.5, owner approved): session_01BWv9XBkKXoE95QB1CcitAh, DUB Kingston concepts, design only, docs/design/DUB-KINGSTON-CONCEPTS.md.
+- Project SCHMIEDER (catalogue), owner 5 Dec: brief docs/catalogue/PROJECT-SCHMIEDER.md. Kirnberger (Sonnet 5.5) session_01BWv9XCZgqbXPZxAoZVR3hj: inventory. Schmieder (Opus 5.5) session_01BWv9XBBPcwjfP1mpq7XtJg: plan, schema, mock-up. Owner approved three Opus sessions at once for this (over the cap of two).
+
+### DUB answers (5 Dec, on Gabrieli's DUB-KINGSTON-CONCEPTS.md)
+- No silencing: the player may not cut any voice Bach wrote (so concept A is out, and so is B's later cut layer).
+- The siren counts as sound: the repeats of a written note may bend in pitch.
+- Build of B (CATCH, easy version): the owner asked for more explanation first. Not approved yet.
+- CATCH build approved; Ruddock (Sonnet, session_01BWv9XCv8evRt7NGZfritxD) builds it; listening page uses I/2 plus a less familiar piece, and reports what data was missing.
+- Owner's worry (5 Dec): knowledge of pieces is uneven. Confirmed: same format everywhere, uneven contents (entries missing in 90/203 more-bach fugues and all 42 concerto items; countersubjects only in 16/49 WTC fugues; "kind" = fugue for everything outside the WTC). Sent to Schmieder as a per-piece completeness profile in the catalogue.
