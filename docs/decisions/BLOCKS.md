@@ -27,3 +27,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (Pisendel 4, strings: smoothing the moving bow, bass floor on held top lines):** D1560-D1569.
 
 **5 Dec (Quantz, thin-texture trial listening page, TRIAL-PROPOSAL.md; owner started it early, a third builder for now):** D1570-D1579.
+
+**5 Dec (Agricola, thin-texture articulation round 2: deeper rules, toward the game; owner approved Opus, D1503):** D1580-D1589.
