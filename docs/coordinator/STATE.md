@@ -10,3 +10,5 @@
 - Catalogue (second account): branch origin/claude/second-account-batch (docs/catalogue/*), not merged to dev; reports CATALOGUE-AND-CHEAP-SOURCES.md and BWV-COVERAGE-AND-INCLUSION-PLAN.md.
 - Rules learned today (COORDINATOR.md §6-7, MISSES.md): links never inside code-block trees; token watch (Opus cap 2 incl. coordinator; compacted/3h+ workers hand off); listening pages must prove differences plainly audible; in-chat helpers never push, the coordinator commits their reports.
 - Owner's ways: tap cards for questions, plain-text trees with percentages, strong positions, verified CPE Bach quotes only (CPE-BACH-VOICE.md 20-28), no D-numbers/ms/dB to him.
+
+**16:30 owner:** suites import (D1540) is on dev, not live. Owner chose to WAIT: release 3.84 = suites + audible bow together, after he has heard Pisendel 4's moving-bow fix page. Kirnberger finished and stopped.
