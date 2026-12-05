@@ -1,5 +1,6 @@
 # State of play (coordinator; read this first). CPE Bach 2 (session_01G74UPEztcbcKAUZ7S5E1eP), updated 5 Dec 2026 ~15:35
 
+- 5 Dec owner: ALL-BACH-PLAN approved in full (D1502); solos 1001-1013 get in (family 6). Release 3.84 approved after Pisendel 4 pushes.
 - Live: WTC 3.83 (Rameau done, verified live; full tier re-run green 2288/2288 at 15:35).
 - Running: Pisendel 4 (Opus, session_01G74UPFEi4MHhuPhb3i2hyc) strings: audible bow page https://claude.ai/artifact/SNhFfvDUmRUJAsbpRni1tC passed checks; owner: "audible bow much better now"; now smoothing the moving bow (C, sideways reversals sent as full bow changes) and carrying the bass floor (B) to held top lines; block D1560-D1569. Kirnberger (Sonnet) batch 1: 121 movements, BWV 816 missing (asked why), told to finish, write ADD-A-PIECE.md + handoff, stop at ~140k. Mattheson done and idle (D1550, research in docs/research/thin-textures/).
 - Filed today: fugal preludes as fugues; BAROQUE BAND bass on 3-part pieces; G major prelude (Book I assumed) too slow at top tempo: small fix for next release.
