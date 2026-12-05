@@ -86,11 +86,16 @@ for (const p of inv.pieces) {
   if (period.has(id)) st[5] = { via: [period.get(id) + " (reading approved by the owner by ear)"] };
   if (playableNow) st[6] = { via: ["inventory: visibility " + p.visibility + ", not provisional (stage 6 Playable)"] };
   const NAMES = { 1: "1 Imported", 2: "2 Repaired", 3: "3 Print-checked", 4: "4 Dressed", 5: "5 Heard", 6: "6 Playable" };
-  const top = Math.max(...Object.keys(st).map(Number));
+  // a stage means "passed everything up to here": the furthest n with stages 1..n ALL on record
   for (const k of Object.keys(st)) stageEvidence[NAMES[k]] = (stageEvidence[NAMES[k]] || 0) + 1;
-  const perf = { state: NAMES[top], stage: top, via: st[top].via.slice(), parts, unrecorded: [] };
-  if (top < 6 && pvx) perf.via.push(pvx.file + ": " + pvx.line);
-  perf.unrecorded = [2, 3, 4, 5].filter((n) => n < top && !st[n]).map((n) => NAMES[n].slice(2)); // earlier stages with no record
+  let top = 0; while (st[top + 1]) top++;
+  const beyond = Object.keys(st).map(Number).filter((n) => n > top && n < 6);
+  const perf = { state: NAMES[top], stage: top, via: st[top].via.slice(), parts, openToPlayers: !!st[6], unrecorded: [] };
+  if (st[6]) perf.via.push(st[6].via[0] + " (open to players is a mark, not a stage)");
+  else if (pvx) perf.via.push(pvx.file + ": " + pvx.line);
+  const nextMissing = [2, 3, 4, 5].find((n) => !st[n]);
+  perf.unrecorded = [2, 3, 4, 5].filter((n) => n > top && !st[n]).map((n) => NAMES[n].slice(2));
+  for (const n of beyond) perf.via.push("on record but out of sequence (an earlier stage has no record): " + NAMES[n] + " – " + st[n].via[0]);
   // 3. ORNAMENTS
   const n = p.ornaments;
   const pv = provisional.get(p.bwvNumber);
@@ -104,7 +109,7 @@ for (const p of inv.pieces) {
   else if (/developer-only/.test(p.visibility)) pl = { state: "developer view only", via: ["inventory: visibility " + p.visibility] };
   else pl = { state: "playable", via: ["inventory: visibility " + p.visibility] };
   out[id] = { articulation: art, performance: perf, ornament: orn, playable: pl };
-  bump("articulation", art.state); bump("performance", perf.state); bump("ornament", orn.check === "pending" ? "check pending" : orn.state + ", check unknown"); bump("playable", pl.state);
+  bump("articulation", art.state); bump("performance", perf.state + (perf.openToPlayers ? " · open to players" : "")); bump("ornament", orn.check === "pending" ? "check pending" : orn.state + ", check unknown"); bump("playable", pl.state);
 }
 const doc = {
   generatedBy: "tools/catalogue/facts.cjs",

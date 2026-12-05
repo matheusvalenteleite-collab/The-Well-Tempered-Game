@@ -305,7 +305,7 @@ const compact = [...pieces, ...underway].map((p) => {
   if (k.entries) o.ent = k.entries.value;
   if (p.duplicates) { if (p.duplicates.identicalMusic) o.dm = p.duplicates.identicalMusic; if (p.duplicates.sameTitle) o.dt = p.duplicates.sameTitle; }
   if (p.note) o.note = p.note;
-  if (p.facts) { const f = p.facts; o.fa = { a: f.articulation.state, p: f.performance.state, o: f.ornament.check === "pending" ? "check pending" : f.ornament.state + " · check unknown", l: f.playable.state }; o.fv = { a: f.articulation.via.join("; "), p: f.performance.via.join("; ") + " · parts of Dressing: " + Object.entries(f.performance.parts).map(([k, v]) => k + " " + v).join(", ") + (f.performance.unrecorded.length ? " · no record for: " + f.performance.unrecorded.join(", ") : ""), o: f.ornament.via.join("; "), l: f.playable.via.join("; ") }; }
+  if (p.facts) { const f = p.facts; o.fa = { a: f.articulation.state, p: f.performance.state, op: f.performance.openToPlayers ? 1 : 0, o: f.ornament.check === "pending" ? "check pending" : f.ornament.state + " · check unknown", l: f.playable.state }; o.fv = { a: f.articulation.via.join("; "), p: f.performance.via.join("; ") + " · parts of Dressing: " + Object.entries(f.performance.parts).map(([k, v]) => k + " " + v).join(", ") + (f.performance.unrecorded.length ? " · no record for: " + f.performance.unrecorded.join(", ") : ""), o: f.ornament.via.join("; "), l: f.playable.via.join("; ") }; }
   const mg = mbOf.get(p.id); if (mg) { o.mg = mg[0]; o.ms = mg[1]; }
   return o;
 });

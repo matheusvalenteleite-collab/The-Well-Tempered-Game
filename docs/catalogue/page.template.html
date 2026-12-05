@@ -128,6 +128,7 @@ details.row[open]>summary{background:color-mix(in srgb,var(--panel) 70%,transpar
     <p><span class="dot st-live"></span> live · <span class="dot st-developer"></span> developer view only · <span class="dot st-underway"></span> underway · <span class="dot st-absent"></span> not in the game</p>
     <p>Knowledge: <span class="dot c-certain"></span> certain <span class="dot c-likely"></span> likely <span class="dot c-doubtful"></span> doubtful. Each says who knows it: score, machine, scholar, editor.</p>
     <p><b>HOLES</b>: what we know, collection by collection. Each square is one fundamental fact: <span class="sq q-h"></span> held (checked by hand, or read off the notes) <span class="sq q-s"></span> guessed (a script found it; nobody has checked) <span class="sq q-m"></span> missing or can't tell. The number is how many pieces lack it; tap to see them.</p>
+    <p><b>Open to players</b> means it is in the game; the stage shows what has been checked. A stage means everything up to it is on record.</p>
     <p><b>Four facts</b> (each with its source, or “unknown”): articulation, performance status (how far the piece has got: 1 Imported · 2 Repaired · 3 Print-checked · 4 Dressed · 5 Heard · 6 Playable), ornament check, playable or provisional. MORE BACH pieces also carry their group.</p>
     <p><b>ALL BACH</b>: the whole BWV, 1 to 1128, by chapter; green = in the game, gold = some movements only.</p>
   </div>
@@ -244,7 +245,7 @@ function box(p){
   const pk=FACTS.filter(f=>p.pf[f]);
   rows.push(["Profile",`<span class="pf">${pk.map(f=>`<span class="pq" title="${PFC[p.pf[f]]}"><span class="sq q-${p.pf[f]}"></span>${FACTN[f]}</span>`).join("")}</span><span style="color:var(--mute);display:block;margin-top:3px">${pk.map(f=>`${FACTN[f]}: ${(p.pb||{})[f]||""}`).join(" · ")}<br>${TIER[p.tier]}${p.miss[0]!=="nothing"?" · missing: "+p.miss.map(f=>FACTN[f].toLowerCase()).join(", "):""}${p.guess.length?" · guessed: "+p.guess.map(f=>FACTN[f].toLowerCase()).join(", "):""}</span>`]);
   if(p.fa){const F4=[["Articulation","a"],["Performance (stage)","p"],["Ornament check","o"],["Playable?","l"]];
-    rows.push(["Four facts",F4.map(([n,k])=>`<b style="color:var(--ink)">${n}:</b> ${k==="p"?STG(p.fa[k]):""}${p.fa[k]}<br><span style="color:var(--mute)">${(p.fv[k]||"no source found: unknown").replace(/</g,"&lt;")}</span>`).join("<br>")]);}
+    rows.push(["Four facts",F4.map(([n,k])=>`<b style="color:var(--ink)">${n}:</b> ${k==="p"?STG(p.fa[k]):""}${p.fa[k]}${k==="p"&&p.fa.op?` <span style="border:1px solid var(--line);border-radius:999px;padding:0 6px;font-size:10px">open to players</span>`:""}<br><span style="color:var(--mute)">${(p.fv[k]||"no source found: unknown").replace(/</g,"&lt;")}</span>`).join("<br>")]);}
   if(p.mg)rows.push(["MORE BACH",`${p.mg} › ${p.ms}`]);
   if(p.note)rows.push(["Note",p.note]);
   if(p.dm||p.dt){const nm=ids=>ids.slice(0,6).map(i=>{const q=pieces.find(x=>x.id===i);return q?q.t+(q.b?` (BWV ${q.b})`:""):i}).join("; ")+(ids.length>6?` and ${ids.length-6} more`:"");
