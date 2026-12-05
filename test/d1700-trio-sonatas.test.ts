@@ -77,6 +77,35 @@ test("D1701: BWV 525's repeats and bar counts", () => {
   assert.deepEqual(fugueById("bwv525-3").repeats!.map((r) => [r.fromBar, r.toBar]), [[1, 32], [33, 64]]);
 });
 
+/** D1703: BWV 526, 527, 530 from the Tobis Notenarchiv (CC BY-NC 4.0). Notes of the file at import (rests and graces out, ties joined), the first endings the game leaves out not counted. */
+const TOBIS: Record<string, { ids: string[]; notes: number[] }> = {
+  "526": { ids: ["bwv526-1", "bwv526-2", "bwv526-3"], notes: [2019, 899, 2182] },
+  "527": { ids: ["bwv527-1", "bwv527-2", "bwv527-3"], notes: [2097, 728, 2212] },
+  "530": { ids: ["bwv530-1", "bwv530-2", "bwv530-3"], notes: [2337, 864, 2060] },
+};
+
+test("D1703: BWV 526, 527 and 530 are shelves in order, MORE-only, provisional, three voices, nothing added or lost", () => {
+  for (const [bwv, w] of Object.entries(TOBIS)) {
+    assert.deepEqual(MORE_BACH.filter((f) => f.id.startsWith(`bwv${bwv}-`)).map((f) => f.id), w.ids);
+    assert.deepEqual(MORE_SECTIONS.find((s) => s.id === `suite${bwv}`)?.ids, w.ids);
+    w.ids.forEach((id, i) => {
+      const f = fugueById(id);
+      assert.equal(liteTabOf(id), "MORE", id);
+      assert.match(f.credit!, /CC BY-NC 4\.0 · PROVISIONAL/, id);
+      assert.equal(f.voices.length, 3, id);
+      assert.equal(total(f), w.notes[i], id);
+    });
+    assert.match(readFileSync(new URL(`../data/sources/bach-${bwv}/SOURCE.md`, import.meta.url), "utf8"), /provisional/i);
+  }
+});
+
+test("D1703: first endings left out, repeats kept (527/II bar 8; 530/II bars 16 and 41, the upbeat bar 0)", () => {
+  assert.deepEqual(["bwv527-2", "bwv530-2"].map((id) => fugueById(id).bars.length), [33, 41]);
+  assert.deepEqual(fugueById("bwv527-2").repeats!.map((r) => [r.fromBar, r.toBar]), [[1, 7], [10, 33]]);
+  assert.deepEqual(fugueById("bwv530-2").repeats!.map((r) => [r.fromBar, r.toBar]), [[0, 15], [17, 39]]);
+  assert.equal(fugueById("bwv530-2").bars[0].n, 0);
+});
+
 test("D1702: BWV 1039's movements keep their metres and bar counts", () => {
   assert.deepEqual(PDMX["1039"].ids.map((id) => [fugueById(id).meter, fugueById(id).bars.length]), [["12/8", 28], ["3/4", 113], ["4/4", 18], ["2/2", 143]]);
 });

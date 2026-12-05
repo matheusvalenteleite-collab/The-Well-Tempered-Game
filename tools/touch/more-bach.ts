@@ -2884,7 +2884,50 @@ const TRIO_SONATAS_1039: Spec[] = [
     credit: "PDMX · MUSESCORE SCORE 1666461 · CC0 · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
   })),
 ];
-const TRIO_SONATAS: Spec[] = [...TRIO_SONATAS_MUTOPIA, ...TRIO_SONATAS_PDMX, ...TRIO_SONATAS_1039];
+// File bars of each Tobis movement (measure counts), and the first endings the game leaves out (527/II bar 8; 530/II bars 16 and 41, the pickup bar being 0).
+const TOBIS_SHAPE: Record<string, Partial<Spec>> = {
+  "526/1": { xmlRanges: [[1, 78]] },
+  "526/2": { xmlRanges: [[1, 48]] },
+  "526/3": { xmlRanges: [[1, 172]] },
+  "527/1": { xmlRanges: [[1, 160]] },
+  "527/2": { xmlByIndex: true, xmlRanges: [[1, 7], [9, 34]], repeats: [{ fromBar: 1, toBar: 7 }, { fromBar: 10, toBar: 33 }] },
+  "527/3": { xmlRanges: [[1, 180]] },
+  "530/1": { xmlRanges: [[1, 180]] },
+  "530/2": { xmlByIndex: true, xmlPrint: true, xmlPickup: true, xmlRanges: [[1, 16], [18, 41], [43, 43]], repeats: [{ fromBar: 0, toBar: 15 }, { fromBar: 17, toBar: 39 }] },
+  "530/3": { xmlRanges: [[1, 77]] },
+};
+const TRIO_SONATAS_TOBIS: Spec[] = [
+  // D1703: BWV 526, 527, 530 from the Tobis Notenarchiv MusicXML (CC BY-NC 4.0); two parts (manuals 0:1, 0:2; pedal 1:1). No second witness: provisional.
+  ...(
+    [
+      [526, 2, "c", "Trio Sonata No. 2 in C minor", [["I. Vivace", "c"], ["II. Largo", "Eb"], ["III. Allegro", "c"]]],
+      [527, 3, "d", "Trio Sonata No. 3 in D minor", [["I. Andante", "d"], ["II. Adagio e dolce", "F"], ["III. Vivace", "d"]]],
+      [530, 6, "G", "Trio Sonata No. 6 in G major", [["I. Vivace", "G"], ["II. Lento", "e"], ["III. Allegro", "G"]]],
+    ] as [number, number, string, string, [string, string][]][]
+  ).flatMap(([bwv, n, , title, movs], w) =>
+    movs.map(([name, key], i): Spec => ({
+      id: `bwv${bwv}-${i + 1}`,
+      collection: "keyboard",
+      number: 340 + w * 3 + i,
+      title: `${title}, BWV ${bwv}: ${name}`,
+      short: `TRIO SONATA ${n} ${["I", "II", "III"][i]}`,
+      bwv: `${bwv}/${i + 1}`,
+      key,
+      dir: `bach-${bwv}`,
+      mutopia: 0,
+      xml: `BWV_0${bwv}_${i + 1}.xml`,
+      xmlDir: "tobis",
+      xmlParts: [0, 1],
+      xmlVoices: ["0:1:1", "0:2:2", "1:1:1"],
+      ...TOBIS_SHAPE[`${bwv}/${i + 1}`],
+      voiceNames: ORGAN_THREE,
+      entries: false,
+      keepOrnaments: true,
+      credit: "TOBIS NOTENARCHIV · CC BY-NC 4.0 · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+    })),
+  ),
+];
+const TRIO_SONATAS: Spec[] = [...TRIO_SONATAS_MUTOPIA, ...TRIO_SONATAS_PDMX, ...TRIO_SONATAS_1039, ...TRIO_SONATAS_TOBIS];
 
 export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
