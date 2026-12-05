@@ -34,3 +34,42 @@ Next strings session, first job: make the bow itself audible and characterful (t
 
 D1522–D1529 are still unused. The next strings session starts from this plan.
 
+## Pisendel 3 (strings, audible bow): (a)-(d) built in the developer view, no page yet; stopped at compaction (5 Dec)
+
+**Built and pushed (D1522-D1526, all full checks green):** every piece sits behind `AUDIBLE_BOW` in src/touch/bow.ts (`on: false` gives the old free bow; renders of the old version set it through PRE, e.g. `PRE='(await import("/src/touch/bow.ts")).AUDIBLE_BOW.on=false'`; check the PRE syntax in render.cjs).
+- (a) Bite, D1523: `biteAt` in src/touch/chip/sampled-note.ts, a fresh ff onset (5/60/100 ms, +1 dB) on "bite", on "lifted" set-down and after every change.
+- (b) Change, D1524: `freeChangeShape(aud)` dip of 10-15 dB, held 16-28 ms, then the bite (sampled-note.ts bowCmd, only when `bowDyn` is set, i.e. the free bow).
+- (c) Still bow rings off, D1525 (FreeBowLevel.step); restart bite, D1526 (BowHand.apply, `rung`).
+- (d) Bass floor, D1522: FreeBowLevel/BowHand take `bass`; touch-input.ts and render.cjs pass "lowest voice".
+- test/d1470-free-bow.test.ts updated: ring-off, bass floor, old behaviour with `on=false`.
+
+**Not done: the A/B page (Job 2) and its machine checks (Job 3).** Render with tools/touch/listening-session/render.cjs (dev server on PORT 5300; see tools/touch/strings-free/render-bowlen.sh), old = PRE switch off:
+1. Bite: cello wtc1f04 voice 4 bars 1-9, BOWLINE_PASS=div, BOWLINE_GEST=1, alone and in the mix.
+2. Change and turns: same, PASS=conv (aud 1) and PASS=right (turns, aud 0.5); violin bwv772 voice 0 bars 1-7.
+3. Still against moving: an upper line with long notes, no GEST (still thumb) old against new, plus new with GEST.
+4. Held bass: voice 4 still. Old −8 dB against new −10 dB is too small to claim; present "new without the floor (rings off) / new with the floor", old for reference.
+Checks to print on the page: note counts per clip, each part alone clear (fundamental at the written pitch, low noise), no masking, and for each claimed difference a margin over ≥ 30 ms windows (the dip ≥ 6 dB solo and ≥ 4 dB in the mix; the bite's level and high-band energy over 60 ms; the level at the ends of long notes). Drop any clip whose margin isn't plainly audible. Existing checkers: tools/touch/strings-free/check*.py, page-data.py, encode*.sh.
+
+## Pisendel 4 (strings, audible bow): measured, refined (D1527-D1529), the A/B page made (5 Dec)
+
+**Judged by measurement (sessions cannot hear), refined, all still developer view behind `AUDIBLE_BOW.on`:**
+- D1527: the change's dip held 30/42 ms (was 16/28: only 17 ms at 6 dB under, too short to hear in the mix); a still bow's ringing note darkens as a free string does (BowCmd "ring", lowpass down to 2.5 × the pitch; upper lines only).
+- D1528: the bite follows the note's vibrato/muffle/detune (no beating).
+- D1529: a note given way from a rung-off bow (OutBow.rested) starts afresh at 0 dB with a bite, not at the dying level (the old way: notes up to 18 dB under). Fixed in bench/game/touch-input.ts AND render.cjs; render.cjs's bass test also counted standIn's added line (now `n0 - 1`).
+- Musical judgement: a baroque player's change is a small softness, not a gap; a stopped bow lets the string ring and darken briefly, then it is silent; the bass is bowed through (continuo never dies). Those are what the model now does.
+
+**Page tools:** tools/touch/strings-audible/render.sh (clips change, violin, lifted, still, bass; O = AUDIBLE_BOW off, N = on, M = moving thumb, F = no bass floor), check.py (margins: dip ≥ 6 dB/30 ms alone, ≥ 4 dB mix; ends of long notes; starts ≥ −3 dB; masking; notes identical), encode.sh and page-data.py. render.cjs SKIPS keys whose .json exists: delete before re-rendering; restart vite after source edits.
+
+**Not done:** a test for the touch-input rested start (source grep via test/*-src.ts); the owner's verdict; nothing ships until he has listened.
+
+**Page:** https://claude.ai/artifact/SNhFfvDUmRUJAsbpRni1tC (change, violin alone, still O/N/M, bass O/N/F; lifted dropped: −3.6 dB, below the bar).
+
+**OWNER'S VERDICT (5 Dec, direct to Pisendel 4):** "audible bow much better now." Still top line: C (moving thumb) promising but "a bit shaky, the bowing not smooth enough in the sampled audio"; improve that before any playable prototype. Bass held still: B (the floor) a good conservative idea for beginners; wants an analogue of B for top lines held still: tap-and-hold sounds the music, but less beautifully than playing with the horizontals (sways). Next: (1) find and smooth C's shake (level/vibrato steps from the thumb's motion? layer crossfades?); (2) a floor for upper lines held still (no ring-off to silence; a plainer, flatter sustain), then a page C-smooth vs C and still-with-floor vs moving.
+
+## Pisendel 4, second round: smoother moving bow, floor for still top lines (D1560-D1563, 5 Dec)
+
+**Built (developer view, behind `AUDIBLE_BOW`):** D1560 a sway's turn inside a held note is seamless (`inNote`: a 3 dB dip, no bite; sampled-note.ts/damping.ts); D1561 FreeBowLevel holds the level `levelHoldS` (0.18 s) through a turn; D1562 a top line held still falls to a floor, not to silence (`topFloor`); D1563 a change read later than `joinLateMs` (80 ms) after a note began (the join, and the first stroke on a carried bow, src/bench/bowing.ts) is seamless: this removed the sharp ~20 dB V 0.28 s into joined notes after a slow start. Tests in test/d1470-free-bow.test.ts.
+
+**Measured** (tools/touch/strings-audible, clip `smooth`, Fugue I/4 bars 14-22, voice 0; S still/ring-off, T still/floor, C moving/old, D moving/new): sudden dips (≥ 6 dB for 30 ms under the local level) C 20, D 0; level-step p90 4.8 → 1.6 dB; in the mix D 8.6 dB fuller at C's dips at the line's own pitch; floor: S's ends 38 dB under T's alone, 5.9 dB in the mix. Masking and note counts OK. (The dip measure uses the LOCAL level so the gesture's slow swell does not count as shake.)
+
+**Page (awaiting the owner's ear):** https://claude.ai/artifact/VkdHCkujyF7GUyr4iV2NJm. Next after his verdict: a playable prototype of the moving bow; T is the beginner's tap-and-hold for top lines.

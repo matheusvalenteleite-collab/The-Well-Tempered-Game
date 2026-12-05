@@ -5,11 +5,12 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BOW, colourOfDb, FREE_BOW, FreeBowLevel, levelDbOf, PASS, passOf, passWindowMs, relaxDb, STROKE, StrokeReader, strokeDb, VibFollow } from "../src/touch/bow.ts";
+import { AUDIBLE_BOW, BOW, colourOfDb, FREE_BOW, FreeBowLevel, levelDbOf, PASS, passOf, passWindowMs, relaxDb, STROKE, StrokeReader, strokeDb, VibFollow } from "../src/touch/bow.ts";
 import { BowHand, freeBowNow } from "../src/bench/bowing.ts";
 import { MECH } from "../src/bench/mechanics.ts";
 import { setPreset } from "../src/touch/sound.ts";
 import type { BowCmd } from "../src/touch/chip/damping.ts";
+import { gameSource } from "./game-src.ts";
 
 test("D1470: one rising curve: faster is louder, from a still bow's floor to the top's ceiling (about 18 dB)", () => {
   let last = -Infinity;
@@ -31,14 +32,74 @@ test("D1470: a still thumb holds its level REST_AFTER_S, then settles softer; a 
   const f = new FreeBowLevel(0, 0);
   for (let t = 0; t <= 400; t += 16) f.step(t, 0, true);
   assert.ok(Math.abs(f.db) < 1e-9, "held while still under REST_AFTER_S");
-  for (let t = 416; t <= 3000; t += 16) f.step(t, 0, true);
-  assert.ok(f.db < -5 && f.db > FREE_BOW.dbStill - 0.01, `settled softer: ${f.db}`);
+  for (let t = 416; t <= 6000; t += 16) f.step(t, 0, true);
+  // D1562: a still upper bow settles to the floor too (AUDIBLE_BOW.topFloor); D1525 (topFloor off): it rings off (ringDb).
+  assert.ok(Math.abs(f.db - AUDIBLE_BOW.floorDb) < 0.01, `upper line at the floor: ${f.db}`);
+  (AUDIBLE_BOW as { topFloor: boolean }).topFloor = false;
+  try {
+    const r = new FreeBowLevel(0, 0);
+    for (let t = 0; t <= 3000; t += 16) r.step(t, 0, true);
+    assert.ok(r.db <= -AUDIBLE_BOW.ringDb + 0.01, `rang off: ${r.db}`);
+  } finally { (AUDIBLE_BOW as { topFloor: boolean }).topFloor = true; }
+  const b = new FreeBowLevel(0, 0, true);
+  for (let t = 0; t <= 6000; t += 16) b.step(t, 0, true);
+  assert.ok(Math.abs(b.db - AUDIBLE_BOW.floorDb) < 0.01, `bass held at its floor: ${b.db}`);
+  (AUDIBLE_BOW as { on: boolean }).on = false;
+  try {
+    const o = new FreeBowLevel(0, 0);
+    for (let t = 0; t <= 3000; t += 16) o.step(t, 0, true);
+    assert.ok(o.db < -5 && o.db > FREE_BOW.dbStill - 0.01, `old: settled softer: ${o.db}`);
+  } finally { (AUDIBLE_BOW as { on: boolean }).on = true; }
   const g = new FreeBowLevel(0, 0);
   for (let t = 0; t <= 400; t += 16) g.step(t, BOW.full, true);
   assert.ok(g.db > FREE_BOW.dbFull - 0.5, `rose to full: ${g.db}`);
   const h = new FreeBowLevel(0, 3);
   h.step(50, BOW.full, false);
   assert.equal(h.db, 3, "nothing before MIN_HOLD_S");
+});
+
+test("D1527, D1529: a ringing note darkens (ringK 0 to 1, upper lines only); a moving bow clears it; a rested bow is marked", () => {
+  (AUDIBLE_BOW as { topFloor: boolean }).topFloor = false;
+  try { ring(); } finally { (AUDIBLE_BOW as { topFloor: boolean }).topFloor = true; }
+  // D1562: at the upper line's floor, darkened only to stillDarkK.
+  const u = new FreeBowLevel(0, 0);
+  for (let t = 0; t <= 6000; t += 16) u.step(t, 0, true);
+  assert.ok(Math.abs(u.ringK - AUDIBLE_BOW.stillDarkK) < 0.01 && u.resting, `floor darkened to stillDarkK: ${u.ringK}`);
+});
+function ring() {
+  const f = new FreeBowLevel(0, 0);
+  for (let t = 0; t <= 400; t += 16) f.step(t, 0, true);
+  assert.equal(f.ringK, 0, "no darkening while the stroke holds");
+  for (let t = 416; t <= 3000; t += 16) f.step(t, 0, true);
+  assert.ok(f.ringK > 0.95, `rung off fully dark: ${f.ringK}`);
+  assert.equal(f.resting, true, "the bow is resting");
+  f.step(3016, BOW.full, true);
+  assert.equal(f.ringK, 0, "a moving bow clears the darkening");
+  assert.equal(f.resting, false, "and is no longer resting");
+  const b = new FreeBowLevel(0, 0, true);
+  for (let t = 0; t <= 6000; t += 16) b.step(t, 0, true);
+  assert.equal(b.ringK, 0, "the bass's floor is bowed, never darkened");
+}
+
+test("D1561: a turn's momentary slowness does not drop the level; a real slowing does, after levelHoldS", () => {
+  const f = new FreeBowLevel(0, 0);
+  for (let t = 0; t <= 600; t += 16) f.step(t, BOW.full, true);
+  const top = f.db;
+  for (let t = 616; t <= 600 + AUDIBLE_BOW.levelHoldS * 1000 - 20; t += 16) f.step(t, 0.02, true);
+  assert.equal(f.db, top, "held through the turn");
+  for (let t = 800; t <= 1400; t += 16) f.step(t, BOW.slow * 0.9, true);
+  assert.ok(f.db < top - 3, `then falls: ${f.db}`);
+});
+
+test("D1560: a sway's turn within a held note is sent as a seamless change (inNote)", () => {
+  const b = new BowHand(0, 110, 200, null, 0);
+  const cmds: BowCmd[] = [];
+  const sd = { bow: (c: BowCmd) => cmds.push(c) } as never;
+  let x = 110;
+  for (let t = 0; t <= 400; t += 16) b.move(t, (x += 6), [sd]);
+  for (let t = 416; t <= 800; t += 16) b.move(t, (x -= 6), [sd]);
+  const ch = cmds.filter((c) => c.kind === "change");
+  assert.ok(ch.length >= 1 && ch.every((c) => c.kind === "change" && c.inNote), JSON.stringify(ch));
 });
 
 test("D1471: the vibrato follows the thumb's rock, within ±vibMax; a slow drift and a jitter give none", () => {
@@ -199,4 +260,24 @@ test("D1478: a thumb landing still: the pass a slur (the quick taps slurred); th
   const st2: (string | undefined)[] = [];
   c.joined(b.out(600)!, 600, [{ stop: (_: unknown, h?: string) => st2.push(h) }] as never[]);
   assert.deepEqual(st2, ["slur"]);
+});
+
+test("D1529: a note given way from a rung-off bow starts afresh (0 dB), not at the dying level; only with AUDIBLE_BOW on", () => {
+  assert.match(gameSource(), /lb\?\.rested && AUDIBLE_BOW\.on \? 0 : relaxDb\(/);
+});
+
+test("D1563: a join's bow change read late (a slow start) is seamless; read at once it stays a real change", () => {
+  const run = (step: number) => {
+    const cmds: BowCmd[] = [];
+    const sd = { bow: (c: BowCmd) => cmds.push(c) } as never;
+    const a = new BowHand(0, 0, 200, null, 0);
+    for (let t = 16, x = 0; t <= 400; t += 16) a.move(t, (x += 8), [sd]);
+    const b = new BowHand(400, 180, 200, null, 0);
+    b.joined(a.out(400)!, 400);
+    for (let t = 416, x = 180; t <= 900; t += 16) b.move(t, (x -= step), [sd]);
+    return cmds.filter((c) => c.kind === "change") as { aud: number; inNote?: boolean }[];
+  };
+  const quick = run(8), slow = run(0.6);
+  assert.ok(quick.length && !quick[0].inNote, `the other way at once: a real change ${JSON.stringify(quick)}`);
+  assert.ok(slow.length && slow[0].inNote, `the other way only slowly: seamless ${JSON.stringify(slow)}`);
 });

@@ -156,7 +156,7 @@ const INJECT = process.env.READING ? (() => {
         while (S.i < S.notes.length && g.timeAt(S.notes[S.i][0]) <= now + dt) {
           const [on, du, midi] = S.notes[S.i++], t0 = g.timeAt(on), t1 = g.timeAt(on + du), prev = S.last && Math.abs(S.last.t1 - t0) < 0.01 ? S.last : null;
           const out = prev ? prev.hand.out(Math.max(ms, t0 * 1000)) : null;
-          const startDb = free ? (prev ? (out?.db ?? 0) : relaxDb(S.last?.hand.free?.db ?? 0, S.last ? (t0 - S.last.t1) * 1000 : 0)) : undefined;
+          const startDb = free ? (prev ? (out?.db ?? 0) : (S.last?.hand.free?.resting && S.BOWM.AUDIBLE_BOW.on ? 0 : relaxDb(S.last?.hand.free?.db ?? 0, S.last ? (t0 - S.last.t1) * 1000 : 0))) : undefined;
           // D1479: BOWLINE_PASS=<right|left|conv|div> the two-thumb bow (bowing.ts BowHand.joined: the pass decided by the strokes, the
           // note given way to left to it): the thumbs alternate (the passage's first note the left thumb's), each landing on the move
           // (a brush) and stroking one way through its note: right every thumb → (down-bow), left every thumb ← (up-bow), conv the left
@@ -165,7 +165,7 @@ const INJECT = process.env.READING ? (() => {
           const k = S.k = (S.k ?? -1) + 1, side = BL.pass ? (k % 2 ? 'right' : 'left') : undefined;
           const sdir = { right: 1, left: -1, conv: side === 'left' ? 1 : -1, div: side === 'left' ? -1 : 1 }[BL.pass] ?? 1, pdir = (side === 'right' ? -1 : 1) * sdir;
           const x0 = BL.pass ? (pdir > 0 ? 12 : 208) : 110;
-          const hand = new S.BH.BowHand(t0 * 1000, x0, barPx, null, startDb, side);
+          const hand = new S.BH.BowHand(t0 * 1000, x0, barPx, null, startDb, side, +BL.voice === n0 - 1); /* n0: the piece's own lines (standIn adds the player's) */
           // D1520: where the new note stands (a beat, after a longer note, a leap: the bow's natural turn, bow.ts bowSpotOf).
           const pn = S.notes[S.i - 2], spot = { beat: S.WR.metricPlace((t) => S.FG.inBar(f, t), on, beat) < 2, noteS: t1 - t0, midi, ...(pn ? { prevS: g.timeAt(pn[0] + pn[1]) - g.timeAt(pn[0]), prevMidi: pn[2] } : {}) };
           if (prev && free) hand.joined(out, t0 * 1000, prev.sds, t1 - t0, spot);

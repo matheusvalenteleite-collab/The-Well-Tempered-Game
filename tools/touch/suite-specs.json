@@ -1,0 +1,8017 @@
+[
+ {
+  "id": "bwv806-1",
+  "bwv": "806",
+  "suiteNo": 1,
+  "kind": "English",
+  "number": 1,
+  "movement": "Prelude",
+  "key": "A",
+  "keyWords": "A major",
+  "xml": "770056.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770056",
+  "xmlUser": "verits99",
+  "xmlId": 770056,
+  "ranges": [
+   [
+    1,
+    37
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 11520,
+  "repeats": [],
+  "bars": 37,
+  "metres": [
+   "12/8"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv806-2",
+  "bwv": "806",
+  "suiteNo": 1,
+  "kind": "English",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "A",
+  "keyWords": "A major",
+  "xml": "770056.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770056",
+  "xmlUser": "verits99",
+  "xmlId": 770056,
+  "ranges": [
+   [
+    38,
+    53,
+    7200
+   ],
+   [
+    70,
+    85
+   ],
+   [
+    102,
+    102
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 17,
+    "toBar": 32,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 33,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv806-3",
+  "bwv": "806",
+  "suiteNo": 1,
+  "kind": "English",
+  "number": 3,
+  "movement": "Courante I",
+  "key": "A",
+  "keyWords": "A major",
+  "xml": "770056.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770056",
+  "xmlUser": "verits99",
+  "xmlId": 770056,
+  "ranges": [
+   [
+    103,
+    112,
+    10560
+   ],
+   [
+    123,
+    132
+   ],
+   [
+    143,
+    143
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 10,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 11,
+    "toBar": 20,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 21,
+  "metres": [
+   "6/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     10
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv806-4",
+  "bwv": "806",
+  "suiteNo": 1,
+  "kind": "English",
+  "number": 4,
+  "movement": "Courante II",
+  "key": "A",
+  "keyWords": "A major",
+  "xml": "770056.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770056",
+  "xmlUser": "verits99",
+  "xmlId": 770056,
+  "ranges": [
+   [
+    144,
+    151,
+    10560
+   ],
+   [
+    160,
+    175
+   ],
+   [
+    192,
+    192
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "6/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv806-5",
+  "bwv": "806",
+  "suiteNo": 1,
+  "kind": "English",
+  "number": 5,
+  "movement": "Double I",
+  "key": "A",
+  "keyWords": "A major",
+  "xml": "770056.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770056",
+  "xmlUser": "verits99",
+  "xmlId": 770056,
+  "ranges": [
+   [
+    193,
+    200,
+    10560
+   ],
+   [
+    209,
+    224
+   ],
+   [
+    241,
+    241
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "3/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv806-6",
+  "bwv": "806",
+  "suiteNo": 1,
+  "kind": "English",
+  "number": 6,
+  "movement": "Double II",
+  "key": "A",
+  "keyWords": "A major",
+  "xml": "770056.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770056",
+  "xmlUser": "verits99",
+  "xmlId": 770056,
+  "ranges": [
+   [
+    242,
+    249,
+    10560
+   ],
+   [
+    258,
+    273
+   ],
+   [
+    290,
+    290
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "3/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv806-7",
+  "bwv": "806",
+  "suiteNo": 1,
+  "kind": "English",
+  "number": 7,
+  "movement": "Sarabande",
+  "key": "A",
+  "keyWords": "A major",
+  "xml": "770056.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770056",
+  "xmlUser": "verits99",
+  "xmlId": 770056,
+  "ranges": [
+   [
+    292,
+    299
+   ],
+   [
+    308,
+    331
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 32
+   }
+  ],
+  "bars": 32,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv806-8",
+  "bwv": "806",
+  "suiteNo": 1,
+  "kind": "English",
+  "number": 8,
+  "movement": "Bourrée I",
+  "key": "A",
+  "keyWords": "A major",
+  "xml": "770056.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770056",
+  "xmlUser": "verits99",
+  "xmlId": 770056,
+  "ranges": [
+   [
+    356,
+    356,
+    5760
+   ],
+   [
+    373,
+    373
+   ],
+   [
+    358,
+    371
+   ],
+   [
+    388,
+    419
+   ],
+   [
+    452,
+    452
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 1920,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 1920
+   },
+   {
+    "fromBar": 17,
+    "toBar": 48,
+    "upbeat": 1920,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 49,
+  "metres": [
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 3/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1,
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     48
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv806-9",
+  "bwv": "806",
+  "suiteNo": 1,
+  "kind": "English",
+  "number": 9,
+  "movement": "Bourrée II",
+  "key": "A",
+  "keyWords": "A major",
+  "xml": "770056.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770056",
+  "xmlUser": "verits99",
+  "xmlId": 770056,
+  "ranges": [
+   [
+    469,
+    469
+   ],
+   [
+    454,
+    468
+   ],
+   [
+    505,
+    505
+   ],
+   [
+    486,
+    504
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 16
+   },
+   {
+    "fromBar": 17,
+    "toBar": 36
+   }
+  ],
+  "bars": 36,
+  "metres": [
+   "1/4",
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 1/4, 3/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     17
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv806-10",
+  "bwv": "806",
+  "suiteNo": 1,
+  "kind": "English",
+  "number": 10,
+  "movement": "Gigue",
+  "key": "A",
+  "keyWords": "A major",
+  "xml": "770056.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770056",
+  "xmlUser": "verits99",
+  "xmlId": 770056,
+  "ranges": [
+   [
+    575,
+    590,
+    4800
+   ],
+   [
+    607,
+    630
+   ],
+   [
+    655,
+    655
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 17,
+    "toBar": 40,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 41,
+  "metres": [
+   "6/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv807-1",
+  "bwv": "807",
+  "suiteNo": 2,
+  "kind": "English",
+  "number": 1,
+  "movement": "Prelude",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "770546.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770546",
+  "xmlUser": "verits99",
+  "xmlId": 770546,
+  "ranges": [
+   [
+    1,
+    164
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [],
+  "bars": 164,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv807-2",
+  "bwv": "807",
+  "suiteNo": 2,
+  "kind": "English",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "770546.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770546",
+  "xmlUser": "verits99",
+  "xmlId": 770546,
+  "ranges": [
+   [
+    165,
+    176,
+    7200
+   ],
+   [
+    189,
+    200
+   ],
+   [
+    213,
+    213
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 13,
+    "toBar": 24,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv807-3",
+  "bwv": "807",
+  "suiteNo": 2,
+  "kind": "English",
+  "number": 3,
+  "movement": "Courante",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "770546.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770546",
+  "xmlUser": "verits99",
+  "xmlId": 770546,
+  "ranges": [
+   [
+    214,
+    225,
+    10560
+   ],
+   [
+    238,
+    249
+   ],
+   [
+    262,
+    262
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 13,
+    "toBar": 24,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "3/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv807-4",
+  "bwv": "807",
+  "suiteNo": 2,
+  "kind": "English",
+  "number": 4,
+  "movement": "Sarabande",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "770546.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770546",
+  "xmlUser": "verits99",
+  "xmlId": 770546,
+  "ranges": [
+   [
+    264,
+    319
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [],
+  "bars": 56,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (not found (the file may write each half once, or vary its repeats))"
+  ],
+  "halves_status": "not found (the file may write each half once, or vary its repeats)",
+  "differing": []
+ },
+ {
+  "id": "bwv807-5",
+  "bwv": "807",
+  "suiteNo": 2,
+  "kind": "English",
+  "number": 5,
+  "movement": "Bourrée I",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "770546.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770546",
+  "xmlUser": "verits99",
+  "xmlId": 770546,
+  "ranges": [
+   [
+    320,
+    343,
+    5760
+   ],
+   [
+    368,
+    399
+   ],
+   [
+    432,
+    432
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 1920,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 24,
+    "upbeat": 1920
+   },
+   {
+    "fromBar": 25,
+    "toBar": 56,
+    "upbeat": 1920,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 57,
+  "metres": [
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 3/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     24
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     56
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv807-6",
+  "bwv": "807",
+  "suiteNo": 2,
+  "kind": "English",
+  "number": 6,
+  "movement": "Bourrée II",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "770546.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770546",
+  "xmlUser": "verits99",
+  "xmlId": 770546,
+  "ranges": [
+   [
+    441,
+    441
+   ],
+   [
+    434,
+    440
+   ],
+   [
+    465,
+    465
+   ],
+   [
+    450,
+    464
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "1/4",
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 1/4, 3/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv807-7",
+  "bwv": "807",
+  "suiteNo": 2,
+  "kind": "English",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "770546.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/770546",
+  "xmlUser": "verits99",
+  "xmlId": 770546,
+  "ranges": [
+   [
+    539,
+    573,
+    4800
+   ],
+   [
+    608,
+    647
+   ],
+   [
+    688,
+    761
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 5760,
+  "repeats": [],
+  "bars": 149,
+  "metres": [
+   "6/8"
+  ],
+  "flags": [
+   "repeats only partly found: partly found: 74 bars sit in no written-out repeat"
+  ],
+  "halves_status": "partly found: 74 bars sit in no written-out repeat",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     34
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     35,
+     74
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv808-1",
+  "bwv": "808",
+  "suiteNo": 3,
+  "kind": "English",
+  "number": 1,
+  "movement": "Prelude",
+  "key": "g",
+  "keyWords": "G minor",
+  "xml": "774921.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/774921",
+  "xmlUser": "verits99",
+  "xmlId": 774921,
+  "ranges": [
+   [
+    1,
+    213
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 2880,
+  "repeats": [],
+  "bars": 213,
+  "metres": [
+   "3/8"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv808-2",
+  "bwv": "808",
+  "suiteNo": 3,
+  "kind": "English",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "g",
+  "keyWords": "G minor",
+  "xml": "774921.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/774921",
+  "xmlUser": "verits99",
+  "xmlId": 774921,
+  "ranges": [
+   [
+    214,
+    225,
+    7200
+   ],
+   [
+    238,
+    249
+   ],
+   [
+    262,
+    262
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 13,
+    "toBar": 24,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv808-3",
+  "bwv": "808",
+  "suiteNo": 3,
+  "kind": "English",
+  "number": 3,
+  "movement": "Courante",
+  "key": "g",
+  "keyWords": "G minor",
+  "xml": "774921.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/774921",
+  "xmlUser": "verits99",
+  "xmlId": 774921,
+  "ranges": [
+   [
+    263,
+    278,
+    10560
+   ],
+   [
+    295,
+    310
+   ],
+   [
+    327,
+    327
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 17,
+    "toBar": 32,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 33,
+  "metres": [
+   "3/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv808-4",
+  "bwv": "808",
+  "suiteNo": 3,
+  "kind": "English",
+  "number": 4,
+  "movement": "Sarabande",
+  "key": "g",
+  "keyWords": "G minor",
+  "xml": "774921.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/774921",
+  "xmlUser": "verits99",
+  "xmlId": 774921,
+  "ranges": [
+   [
+    329,
+    376
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [],
+  "bars": 48,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (not found (the file may write each half once, or vary its repeats))"
+  ],
+  "halves_status": "not found (the file may write each half once, or vary its repeats)",
+  "differing": []
+ },
+ {
+  "id": "bwv808-5",
+  "bwv": "808",
+  "suiteNo": 3,
+  "kind": "English",
+  "number": 5,
+  "movement": "Gavotte I",
+  "key": "g",
+  "keyWords": "G minor",
+  "xml": "774921.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/774921",
+  "xmlUser": "verits99",
+  "xmlId": 774921,
+  "ranges": [
+   [
+    385,
+    385
+   ],
+   [
+    378,
+    384
+   ],
+   [
+    419,
+    419
+   ],
+   [
+    394,
+    418
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 34
+   }
+  ],
+  "bars": 34,
+  "metres": [
+   "2/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 2/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv808-6",
+  "bwv": "808",
+  "suiteNo": 3,
+  "kind": "English",
+  "number": 6,
+  "movement": "Gavotte II",
+  "key": "g",
+  "keyWords": "G minor",
+  "xml": "774921.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/774921",
+  "xmlUser": "verits99",
+  "xmlId": 774921,
+  "ranges": [
+   [
+    450,
+    450
+   ],
+   [
+    447,
+    449
+   ],
+   [
+    466,
+    466
+   ],
+   [
+    455,
+    465
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 4
+   },
+   {
+    "fromBar": 5,
+    "toBar": 16
+   }
+  ],
+  "bars": 16,
+  "metres": [
+   "2/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 2/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv808-7",
+  "bwv": "808",
+  "suiteNo": 3,
+  "kind": "English",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "g",
+  "keyWords": "G minor",
+  "xml": "774921.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/774921",
+  "xmlUser": "verits99",
+  "xmlId": 774921,
+  "ranges": [
+   [
+    514,
+    533,
+    10560
+   ],
+   [
+    554,
+    577
+   ],
+   [
+    602,
+    602
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 20,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 21,
+    "toBar": 44,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 45,
+  "metres": [
+   "12/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     20
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     44
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv809-1",
+  "bwv": "809",
+  "suiteNo": 4,
+  "kind": "English",
+  "number": 1,
+  "movement": "Prelude",
+  "key": "F",
+  "keyWords": "F major",
+  "xml": "775341.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/775341",
+  "xmlUser": "verits99",
+  "xmlId": 775341,
+  "ranges": [
+   [
+    1,
+    108
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [],
+  "bars": 108,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv809-2",
+  "bwv": "809",
+  "suiteNo": 4,
+  "kind": "English",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "F",
+  "keyWords": "F major",
+  "xml": "775341.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/775341",
+  "xmlUser": "verits99",
+  "xmlId": 775341,
+  "ranges": [
+   [
+    109,
+    120,
+    7200
+   ],
+   [
+    133,
+    144
+   ],
+   [
+    157,
+    157
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 13,
+    "toBar": 24,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv809-3",
+  "bwv": "809",
+  "suiteNo": 4,
+  "kind": "English",
+  "number": 3,
+  "movement": "Courante",
+  "key": "F",
+  "keyWords": "F major",
+  "xml": "775341.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/775341",
+  "xmlUser": "verits99",
+  "xmlId": 775341,
+  "ranges": [
+   [
+    158,
+    165,
+    10560
+   ],
+   [
+    174,
+    185
+   ],
+   [
+    198,
+    198
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 9,
+    "toBar": 20,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 21,
+  "metres": [
+   "3/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv809-4",
+  "bwv": "809",
+  "suiteNo": 4,
+  "kind": "English",
+  "number": 4,
+  "movement": "Sarabande",
+  "key": "F",
+  "keyWords": "F major",
+  "xml": "775341.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/775341",
+  "xmlUser": "verits99",
+  "xmlId": 775341,
+  "ranges": [
+   [
+    200,
+    207
+   ],
+   [
+    216,
+    231
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv809-5",
+  "bwv": "809",
+  "suiteNo": 4,
+  "kind": "English",
+  "number": 5,
+  "movement": "Menuet I",
+  "key": "F",
+  "keyWords": "F major",
+  "xml": "775341.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/775341",
+  "xmlUser": "verits99",
+  "xmlId": 775341,
+  "ranges": [
+   [
+    265,
+    265
+   ],
+   [
+    250,
+    263
+   ],
+   [
+    280,
+    295
+   ],
+   [
+    312,
+    312
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 16
+   },
+   {
+    "fromBar": 17,
+    "toBar": 32
+   }
+  ],
+  "bars": 32,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1,
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv809-6",
+  "bwv": "809",
+  "suiteNo": 4,
+  "kind": "English",
+  "number": 6,
+  "movement": "Menuet II",
+  "key": "F",
+  "keyWords": "F major",
+  "xml": "775341.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/775341",
+  "xmlUser": "verits99",
+  "xmlId": 775341,
+  "ranges": [
+   [
+    313,
+    319
+   ],
+   [
+    328,
+    351
+   ],
+   [
+    376,
+    376
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 32
+   }
+  ],
+  "bars": 32,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv809-7",
+  "bwv": "809",
+  "suiteNo": 4,
+  "kind": "English",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "F",
+  "keyWords": "F major",
+  "xml": "775341.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/775341",
+  "xmlUser": "verits99",
+  "xmlId": 775341,
+  "ranges": [
+   [
+    409,
+    432,
+    10560
+   ],
+   [
+    457,
+    484
+   ],
+   [
+    513,
+    513
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 24,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 25,
+    "toBar": 52,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 53,
+  "metres": [
+   "12/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     24
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv810-1",
+  "bwv": "810",
+  "suiteNo": 5,
+  "kind": "English",
+  "number": 1,
+  "movement": "Prelude",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "778371.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/778371",
+  "xmlUser": "verits99",
+  "xmlId": 778371,
+  "ranges": [
+   [
+    1,
+    156
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [],
+  "bars": 156,
+  "metres": [
+   "6/8"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv810-2",
+  "bwv": "810",
+  "suiteNo": 5,
+  "kind": "English",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "778371.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/778371",
+  "xmlUser": "verits99",
+  "xmlId": 778371,
+  "ranges": [
+   [
+    157,
+    168,
+    7200
+   ],
+   [
+    181,
+    192
+   ],
+   [
+    205,
+    205
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 13,
+    "toBar": 24,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv810-3",
+  "bwv": "810",
+  "suiteNo": 5,
+  "kind": "English",
+  "number": 3,
+  "movement": "Courante",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "778371.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/778371",
+  "xmlUser": "verits99",
+  "xmlId": 778371,
+  "ranges": [
+   [
+    206,
+    217,
+    10560
+   ],
+   [
+    230,
+    245
+   ],
+   [
+    262,
+    262
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 13,
+    "toBar": 28,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 29,
+  "metres": [
+   "3/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     28
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv810-4",
+  "bwv": "810",
+  "suiteNo": 5,
+  "kind": "English",
+  "number": 4,
+  "movement": "Sarabande",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "778371.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/778371",
+  "xmlUser": "verits99",
+  "xmlId": 778371,
+  "ranges": [
+   [
+    264,
+    271
+   ],
+   [
+    280,
+    295
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv810-5",
+  "bwv": "810",
+  "suiteNo": 5,
+  "kind": "English",
+  "number": 5,
+  "movement": "Passepied I",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "778371.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/778371",
+  "xmlUser": "verits99",
+  "xmlId": 778371,
+  "ranges": [
+   [
+    312,
+    392,
+    1920
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 2880,
+  "repeats": [],
+  "bars": 81,
+  "metres": [
+   "2/8",
+   "3/8"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (not found (the file may write each half once, or vary its repeats))",
+   "metres in the file: 2/8, 3/8"
+  ],
+  "halves_status": "not found (the file may write each half once, or vary its repeats)",
+  "differing": []
+ },
+ {
+  "id": "bwv810-6",
+  "bwv": "810",
+  "suiteNo": 5,
+  "kind": "English",
+  "number": 6,
+  "movement": "Passepied II",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "778371.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/778371",
+  "xmlUser": "verits99",
+  "xmlId": 778371,
+  "ranges": [
+   [
+    401,
+    401
+   ],
+   [
+    394,
+    400
+   ],
+   [
+    425,
+    425
+   ],
+   [
+    410,
+    424
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 2880,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "1/8",
+   "2/8",
+   "3/8"
+  ],
+  "flags": [
+   "metres in the file: 1/8, 2/8, 3/8"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv810-7",
+  "bwv": "810",
+  "suiteNo": 5,
+  "kind": "English",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "778371.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/778371",
+  "xmlUser": "verits99",
+  "xmlId": 778371,
+  "ranges": [
+   [
+    524,
+    571
+   ],
+   [
+    620,
+    667
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 2880,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 48
+   },
+   {
+    "fromBar": 49,
+    "toBar": 96
+   }
+  ],
+  "bars": 96,
+  "metres": [
+   "3/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv811-1",
+  "bwv": "811",
+  "suiteNo": 6,
+  "kind": "English",
+  "number": 1,
+  "movement": "Prelude",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "779796.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/779796",
+  "xmlUser": "verits99",
+  "xmlId": 779796,
+  "ranges": [
+   [
+    1,
+    195
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 8640,
+  "repeats": [],
+  "bars": 195,
+  "metres": [
+   "9/8"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv811-2",
+  "bwv": "811",
+  "suiteNo": 6,
+  "kind": "English",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "779796.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/779796",
+  "xmlUser": "verits99",
+  "xmlId": 779796,
+  "ranges": [
+   [
+    196,
+    207,
+    7200
+   ],
+   [
+    220,
+    231
+   ],
+   [
+    244,
+    244
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 13,
+    "toBar": 24,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "3/2",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 3/2, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv811-3",
+  "bwv": "811",
+  "suiteNo": 6,
+  "kind": "English",
+  "number": 3,
+  "movement": "Courante",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "779796.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/779796",
+  "xmlUser": "verits99",
+  "xmlId": 779796,
+  "ranges": [
+   [
+    245,
+    260,
+    10560
+   ],
+   [
+    277,
+    292
+   ],
+   [
+    309,
+    309
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 17,
+    "toBar": 32,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 33,
+  "metres": [
+   "3/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv811-4",
+  "bwv": "811",
+  "suiteNo": 6,
+  "kind": "English",
+  "number": 4,
+  "movement": "Sarabande",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "779796.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/779796",
+  "xmlUser": "verits99",
+  "xmlId": 779796,
+  "ranges": [
+   [
+    311,
+    318
+   ],
+   [
+    327,
+    342
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/2",
+   "6/4"
+  ],
+  "flags": [
+   "metres in the file: 3/2, 6/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv811-5",
+  "bwv": "811",
+  "suiteNo": 6,
+  "kind": "English",
+  "number": 5,
+  "movement": "Double",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "779796.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/779796",
+  "xmlUser": "verits99",
+  "xmlId": 779796,
+  "ranges": [
+   [
+    360,
+    366
+   ],
+   [
+    375,
+    390
+   ],
+   [
+    407,
+    407
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv811-6",
+  "bwv": "811",
+  "suiteNo": 6,
+  "kind": "English",
+  "number": 6,
+  "movement": "Gavotte I",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "779796.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/779796",
+  "xmlUser": "verits99",
+  "xmlId": 779796,
+  "ranges": [
+   [
+    408,
+    415,
+    3840
+   ],
+   [
+    424,
+    447
+   ],
+   [
+    472,
+    472
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 3840,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 3840
+   },
+   {
+    "fromBar": 9,
+    "toBar": 32,
+    "upbeat": 3840,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 33,
+  "metres": [
+   "2/2",
+   "2/4"
+  ],
+  "flags": [
+   "metres in the file: 2/2, 2/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv811-7",
+  "bwv": "811",
+  "suiteNo": 6,
+  "kind": "English",
+  "number": 7,
+  "movement": "Gavotte II",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "779796.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/779796",
+  "xmlUser": "verits99",
+  "xmlId": 779796,
+  "ranges": [
+   [
+    481,
+    481
+   ],
+   [
+    474,
+    480
+   ],
+   [
+    489,
+    504
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "2/2",
+   "2/4"
+  ],
+  "flags": [
+   "metres in the file: 2/2, 2/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1
+    ]
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv811-8",
+  "bwv": "811",
+  "suiteNo": 6,
+  "kind": "English",
+  "number": 8,
+  "movement": "Gigue",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "779796.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/779796",
+  "xmlUser": "verits99",
+  "xmlId": 779796,
+  "ranges": [
+   [
+    555,
+    578
+   ],
+   [
+    603,
+    634
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 24
+   },
+   {
+    "fromBar": 25,
+    "toBar": 56
+   }
+  ],
+  "bars": 56,
+  "metres": [
+   "12/16"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv812-1",
+  "bwv": "812",
+  "suiteNo": 1,
+  "kind": "French",
+  "number": 1,
+  "movement": "Allemande",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "757631.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/757631",
+  "xmlUser": "verits99",
+  "xmlId": 757631,
+  "ranges": [
+   [
+    1,
+    11
+   ],
+   [
+    24,
+    36
+   ],
+   [
+    49,
+    49
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 12
+   },
+   {
+    "fromBar": 13,
+    "toBar": 24
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [
+   "upbeat flagged but not found in the first measure"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     11,
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv812-2",
+  "bwv": "812",
+  "suiteNo": 1,
+  "kind": "French",
+  "number": 2,
+  "movement": "Courante",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "757631.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/757631",
+  "xmlUser": "verits99",
+  "xmlId": 757631,
+  "ranges": [
+   [
+    50,
+    60,
+    10560
+   ],
+   [
+    71,
+    83
+   ],
+   [
+    98,
+    98
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 10,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 11,
+    "toBar": 24,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "3/4",
+   "6/4"
+  ],
+  "flags": [
+   "metres in the file: 3/4, 6/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv812-3",
+  "bwv": "812",
+  "suiteNo": 1,
+  "kind": "French",
+  "number": 3,
+  "movement": "Sarabande",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "757631.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/757631",
+  "xmlUser": "verits99",
+  "xmlId": 757631,
+  "ranges": [
+   [
+    100,
+    107
+   ],
+   [
+    116,
+    131
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv812-4",
+  "bwv": "812",
+  "suiteNo": 1,
+  "kind": "French",
+  "number": 4,
+  "movement": "Menuet I",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "757631.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/757631",
+  "xmlUser": "verits99",
+  "xmlId": 757631,
+  "ranges": [
+   [
+    149,
+    155
+   ],
+   [
+    164,
+    180
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv812-5",
+  "bwv": "812",
+  "suiteNo": 1,
+  "kind": "French",
+  "number": 5,
+  "movement": "Menuet II",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "757631.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/757631",
+  "xmlUser": "verits99",
+  "xmlId": 757631,
+  "ranges": [
+   [
+    197,
+    212
+   ],
+   [
+    229,
+    252
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 16
+   },
+   {
+    "fromBar": 17,
+    "toBar": 40
+   }
+  ],
+  "bars": 40,
+  "metres": [
+   "2/2",
+   "3/4"
+  ],
+  "flags": [
+   "metres in the file: 2/2, 3/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv812-6",
+  "bwv": "812",
+  "suiteNo": 1,
+  "kind": "French",
+  "number": 6,
+  "movement": "Gigue",
+  "key": "d",
+  "keyWords": "D minor",
+  "xml": "757631.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/757631",
+  "xmlUser": "verits99",
+  "xmlId": 757631,
+  "ranges": [
+   [
+    278,
+    289
+   ],
+   [
+    302,
+    317
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 12
+   },
+   {
+    "fromBar": 13,
+    "toBar": 28
+   }
+  ],
+  "bars": 28,
+  "metres": [
+   "2/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv813-1",
+  "bwv": "813",
+  "suiteNo": 2,
+  "kind": "French",
+  "number": 1,
+  "movement": "Allemande",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "759376.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/759376",
+  "xmlUser": "verits99",
+  "xmlId": 759376,
+  "ranges": [
+   [
+    1,
+    8
+   ],
+   [
+    17,
+    26
+   ],
+   [
+    37,
+    37
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 18
+   }
+  ],
+  "bars": 19,
+  "metres": [
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "upbeat flagged but not found in the first measure",
+   "metres in the file: 3/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     18
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv813-2",
+  "bwv": "813",
+  "suiteNo": 2,
+  "kind": "French",
+  "number": 2,
+  "movement": "Courante",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "759376.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/759376",
+  "xmlUser": "verits99",
+  "xmlId": 759376,
+  "ranges": [
+   [
+    39,
+    62
+   ],
+   [
+    87,
+    119
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 24
+   },
+   {
+    "fromBar": 25,
+    "toBar": 57
+   }
+  ],
+  "bars": 57,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv813-3",
+  "bwv": "813",
+  "suiteNo": 2,
+  "kind": "French",
+  "number": 3,
+  "movement": "Sarabande",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "759376.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/759376",
+  "xmlUser": "verits99",
+  "xmlId": 759376,
+  "ranges": [
+   [
+    154,
+    161
+   ],
+   [
+    170,
+    185
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "2/2",
+   "3/4"
+  ],
+  "flags": [
+   "metres in the file: 2/2, 3/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv813-4",
+  "bwv": "813",
+  "suiteNo": 2,
+  "kind": "French",
+  "number": 4,
+  "movement": "Air",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "759376.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/759376",
+  "xmlUser": "verits99",
+  "xmlId": 759376,
+  "ranges": [
+   [
+    203,
+    205
+   ],
+   [
+    210,
+    222
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 4
+   },
+   {
+    "fromBar": 5,
+    "toBar": 16
+   }
+  ],
+  "bars": 16,
+  "metres": [
+   "2/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     4
+    ]
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv813-5",
+  "bwv": "813",
+  "suiteNo": 2,
+  "kind": "French",
+  "number": 5,
+  "movement": "Menuet",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "759376.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/759376",
+  "xmlUser": "verits99",
+  "xmlId": 759376,
+  "ranges": [
+   [
+    236,
+    241,
+    3840
+   ],
+   [
+    248,
+    265
+   ],
+   [
+    284,
+    284
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 3840,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 6,
+    "upbeat": 3840
+   },
+   {
+    "fromBar": 7,
+    "toBar": 24,
+    "upbeat": 3840,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "2/2",
+   "3/8"
+  ],
+  "flags": [
+   "metres in the file: 2/2, 3/8"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     6
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv813-6",
+  "bwv": "813",
+  "suiteNo": 2,
+  "kind": "French",
+  "number": 6,
+  "movement": "Gigue",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "759376.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/759376",
+  "xmlUser": "verits99",
+  "xmlId": 759376,
+  "ranges": [
+   [
+    286,
+    317,
+    1440
+   ],
+   [
+    350,
+    401
+   ],
+   [
+    454,
+    454
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 1440,
+  "bar": 2880,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 32,
+    "upbeat": 1440
+   },
+   {
+    "fromBar": 33,
+    "toBar": 84,
+    "upbeat": 1440,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 85,
+  "metres": [
+   "3/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     32
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     84
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv814-1",
+  "bwv": "814",
+  "suiteNo": 3,
+  "kind": "French",
+  "number": 1,
+  "movement": "Allemande",
+  "key": "b",
+  "keyWords": "B minor",
+  "xml": "762581.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762581",
+  "xmlUser": "verits99",
+  "xmlId": 762581,
+  "ranges": [
+   [
+    1,
+    12
+   ],
+   [
+    25,
+    36
+   ],
+   [
+    49,
+    49
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 12
+   },
+   {
+    "fromBar": 13,
+    "toBar": 24
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [
+   "upbeat flagged but not found in the first measure"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv814-2",
+  "bwv": "814",
+  "suiteNo": 3,
+  "kind": "French",
+  "number": 2,
+  "movement": "Courante",
+  "key": "b",
+  "keyWords": "B minor",
+  "xml": "762581.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762581",
+  "xmlUser": "verits99",
+  "xmlId": 762581,
+  "ranges": [
+   [
+    50,
+    61,
+    10560
+   ],
+   [
+    74,
+    89
+   ],
+   [
+    106,
+    106
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 13,
+    "toBar": 28,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 29,
+  "metres": [
+   "3/4",
+   "6/4"
+  ],
+  "flags": [
+   "metres in the file: 3/4, 6/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     28
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv814-3",
+  "bwv": "814",
+  "suiteNo": 3,
+  "kind": "French",
+  "number": 3,
+  "movement": "Sarabande",
+  "key": "b",
+  "keyWords": "B minor",
+  "xml": "762581.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762581",
+  "xmlUser": "verits99",
+  "xmlId": 762581,
+  "ranges": [
+   [
+    108,
+    115
+   ],
+   [
+    124,
+    139
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 3/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv814-4",
+  "bwv": "814",
+  "suiteNo": 3,
+  "kind": "French",
+  "number": 4,
+  "movement": "Anglaise",
+  "key": "b",
+  "keyWords": "B minor",
+  "xml": "762581.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762581",
+  "xmlUser": "verits99",
+  "xmlId": 762581,
+  "ranges": [
+   [
+    157,
+    164
+   ],
+   [
+    173,
+    196
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 32
+   }
+  ],
+  "bars": 32,
+  "metres": [
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 3/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv814-5",
+  "bwv": "814",
+  "suiteNo": 3,
+  "kind": "French",
+  "number": 5,
+  "movement": "Menuet",
+  "key": "b",
+  "keyWords": "B minor",
+  "xml": "762581.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762581",
+  "xmlUser": "verits99",
+  "xmlId": 762581,
+  "ranges": [
+   [
+    222,
+    236
+   ],
+   [
+    253,
+    273
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 16
+   },
+   {
+    "fromBar": 17,
+    "toBar": 36
+   }
+  ],
+  "bars": 36,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv814-6",
+  "bwv": "814",
+  "suiteNo": 3,
+  "kind": "French",
+  "number": 6,
+  "movement": "Trio",
+  "key": "b",
+  "keyWords": "B minor",
+  "xml": "762581.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762581",
+  "xmlUser": "verits99",
+  "xmlId": 762581,
+  "ranges": [
+   [
+    294,
+    301
+   ],
+   [
+    310,
+    325
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv814-7",
+  "bwv": "814",
+  "suiteNo": 3,
+  "kind": "French",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "b",
+  "keyWords": "B minor",
+  "xml": "762581.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762581",
+  "xmlUser": "verits99",
+  "xmlId": 762581,
+  "ranges": [
+   [
+    378,
+    411,
+    1920
+   ],
+   [
+    446,
+    479
+   ],
+   [
+    514,
+    514
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 2880,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 34,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 35,
+    "toBar": 68,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 69,
+  "metres": [
+   "3/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     34
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     68
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv815-1",
+  "bwv": "815",
+  "suiteNo": 4,
+  "kind": "French",
+  "number": 1,
+  "movement": "Allemande",
+  "key": "Eb",
+  "keyWords": "E-flat major",
+  "xml": "762891.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762891",
+  "xmlUser": "verits99",
+  "xmlId": 762891,
+  "ranges": [
+   [
+    1,
+    10
+   ],
+   [
+    21,
+    30
+   ],
+   [
+    41,
+    41
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 10
+   },
+   {
+    "fromBar": 11,
+    "toBar": 20
+   }
+  ],
+  "bars": 21,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [
+   "upbeat flagged but not found in the first measure"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     10
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv815-2",
+  "bwv": "815",
+  "suiteNo": 4,
+  "kind": "French",
+  "number": 2,
+  "movement": "Courante",
+  "key": "Eb",
+  "keyWords": "E-flat major",
+  "xml": "762891.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762891",
+  "xmlUser": "verits99",
+  "xmlId": 762891,
+  "ranges": [
+   [
+    42,
+    57,
+    4800
+   ],
+   [
+    74,
+    93
+   ],
+   [
+    114,
+    114
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 17,
+    "toBar": 36,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 37,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv815-3",
+  "bwv": "815",
+  "suiteNo": 4,
+  "kind": "French",
+  "number": 3,
+  "movement": "Sarabande",
+  "key": "Eb",
+  "keyWords": "E-flat major",
+  "xml": "762891.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762891",
+  "xmlUser": "verits99",
+  "xmlId": 762891,
+  "ranges": [
+   [
+    116,
+    123
+   ],
+   [
+    132,
+    147
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 3/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv815-4",
+  "bwv": "815",
+  "suiteNo": 4,
+  "kind": "French",
+  "number": 4,
+  "movement": "Gavotte",
+  "key": "Eb",
+  "keyWords": "E-flat major",
+  "xml": "762891.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762891",
+  "xmlUser": "verits99",
+  "xmlId": 762891,
+  "ranges": [
+   [
+    173,
+    173
+   ],
+   [
+    166,
+    171
+   ],
+   [
+    180,
+    194
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 22
+   }
+  ],
+  "bars": 22,
+  "metres": [
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 3/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1,
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv815-5",
+  "bwv": "815",
+  "suiteNo": 4,
+  "kind": "French",
+  "number": 5,
+  "movement": "Menuet",
+  "key": "Eb",
+  "keyWords": "E-flat major",
+  "xml": "762891.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762891",
+  "xmlUser": "verits99",
+  "xmlId": 762891,
+  "ranges": [
+   [
+    210,
+    216
+   ],
+   [
+    225,
+    232
+   ],
+   [
+    241,
+    241
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 16
+   }
+  ],
+  "bars": 16,
+  "metres": [
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "metres in the file: 3/4, 4/4"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     16
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv815-6",
+  "bwv": "815",
+  "suiteNo": 4,
+  "kind": "French",
+  "number": 6,
+  "movement": "Air",
+  "key": "Eb",
+  "keyWords": "E-flat major",
+  "xml": "762891.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762891",
+  "xmlUser": "verits99",
+  "xmlId": 762891,
+  "ranges": [
+   [
+    243,
+    247
+   ],
+   [
+    254,
+    270
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 6
+   },
+   {
+    "fromBar": 7,
+    "toBar": 22
+   }
+  ],
+  "bars": 22,
+  "metres": [
+   "4/4",
+   "6/8"
+  ],
+  "flags": [
+   "metres in the file: 4/4, 6/8"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     6
+    ]
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv815-7",
+  "bwv": "815",
+  "suiteNo": 4,
+  "kind": "French",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "Eb",
+  "keyWords": "E-flat major",
+  "xml": "762891.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/762891",
+  "xmlUser": "verits99",
+  "xmlId": 762891,
+  "ranges": [
+   [
+    288,
+    313
+   ],
+   [
+    340,
+    373
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 26
+   },
+   {
+    "fromBar": 27,
+    "toBar": 60
+   }
+  ],
+  "bars": 60,
+  "metres": [
+   "6/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv817-1",
+  "bwv": "817",
+  "suiteNo": 6,
+  "kind": "French",
+  "number": 1,
+  "movement": "Allemande",
+  "key": "E",
+  "keyWords": "E major",
+  "xml": "765086.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/765086",
+  "xmlUser": "verits99",
+  "xmlId": 765086,
+  "ranges": [
+   [
+    1,
+    12
+   ],
+   [
+    25,
+    40
+   ],
+   [
+    57,
+    57
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 12
+   },
+   {
+    "fromBar": 13,
+    "toBar": 28
+   }
+  ],
+  "bars": 29,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [
+   "upbeat flagged but not found in the first measure"
+  ],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     28
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv817-2",
+  "bwv": "817",
+  "suiteNo": 6,
+  "kind": "French",
+  "number": 2,
+  "movement": "Courante",
+  "key": "E",
+  "keyWords": "E major",
+  "xml": "765086.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/765086",
+  "xmlUser": "verits99",
+  "xmlId": 765086,
+  "ranges": [
+   [
+    58,
+    73,
+    5280
+   ],
+   [
+    90,
+    105
+   ],
+   [
+    122,
+    122
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 17,
+    "toBar": 32,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 33,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv817-3",
+  "bwv": "817",
+  "suiteNo": 6,
+  "kind": "French",
+  "number": 3,
+  "movement": "Sarabande",
+  "key": "E",
+  "keyWords": "E major",
+  "xml": "765086.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/765086",
+  "xmlUser": "verits99",
+  "xmlId": 765086,
+  "ranges": [
+   [
+    124,
+    131
+   ],
+   [
+    140,
+    155
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv817-4",
+  "bwv": "817",
+  "suiteNo": 6,
+  "kind": "French",
+  "number": 4,
+  "movement": "Gavotte",
+  "key": "E",
+  "keyWords": "E major",
+  "xml": "765086.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/765086",
+  "xmlUser": "verits99",
+  "xmlId": 765086,
+  "ranges": [
+   [
+    172,
+    179,
+    3840
+   ],
+   [
+    188,
+    199
+   ],
+   [
+    212,
+    212
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 3840,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 3840
+   },
+   {
+    "fromBar": 9,
+    "toBar": 20,
+    "upbeat": 3840,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 21,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv817-5",
+  "bwv": "817",
+  "suiteNo": 6,
+  "kind": "French",
+  "number": 5,
+  "movement": "Polonaise",
+  "key": "E",
+  "keyWords": "E major",
+  "xml": "765086.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/765086",
+  "xmlUser": "verits99",
+  "xmlId": 765086,
+  "ranges": [
+   [
+    213,
+    220
+   ],
+   [
+    229,
+    244
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv817-6",
+  "bwv": "817",
+  "suiteNo": 6,
+  "kind": "French",
+  "number": 6,
+  "movement": "Menuet",
+  "key": "E",
+  "keyWords": "E major",
+  "xml": "765086.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/765086",
+  "xmlUser": "verits99",
+  "xmlId": 765086,
+  "ranges": [
+   [
+    262,
+    269
+   ],
+   [
+    278,
+    293
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv817-7",
+  "bwv": "817",
+  "suiteNo": 6,
+  "kind": "French",
+  "number": 7,
+  "movement": "Bourrée",
+  "key": "E",
+  "keyWords": "E major",
+  "xml": "765086.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/765086",
+  "xmlUser": "verits99",
+  "xmlId": 765086,
+  "ranges": [
+   [
+    310,
+    321,
+    5760
+   ],
+   [
+    334,
+    363
+   ],
+   [
+    394,
+    394
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 1920,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 1920
+   },
+   {
+    "fromBar": 13,
+    "toBar": 42,
+    "upbeat": 1920,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 43,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     42
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv817-8",
+  "bwv": "817",
+  "suiteNo": 6,
+  "kind": "French",
+  "number": 8,
+  "movement": "Gigue",
+  "key": "E",
+  "keyWords": "E major",
+  "xml": "765086.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/765086",
+  "xmlUser": "verits99",
+  "xmlId": 765086,
+  "ranges": [
+   [
+    395,
+    418,
+    4800
+   ],
+   [
+    443,
+    466
+   ],
+   [
+    491,
+    491
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 24,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 25,
+    "toBar": 48,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 49,
+  "metres": [
+   "6/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     24
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     48
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv825-1",
+  "bwv": "825",
+  "suiteNo": 1,
+  "kind": "Partita",
+  "number": 1,
+  "movement": "Praeludium",
+  "key": "Bb",
+  "keyWords": "B-flat major",
+  "xml": "785016.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/785016",
+  "xmlUser": "verits99",
+  "xmlId": 785016,
+  "ranges": [
+   [
+    1,
+    21
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [],
+  "bars": 21,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv825-2",
+  "bwv": "825",
+  "suiteNo": 1,
+  "kind": "Partita",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "Bb",
+  "keyWords": "B-flat major",
+  "xml": "785016.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/785016",
+  "xmlUser": "verits99",
+  "xmlId": 785016,
+  "ranges": [
+   [
+    22,
+    22,
+    7200
+   ],
+   [
+    41,
+    43
+   ],
+   [
+    26,
+    27
+   ],
+   [
+    46,
+    46
+   ],
+   [
+    29,
+    34
+   ],
+   [
+    53,
+    54
+   ],
+   [
+    37,
+    39
+   ],
+   [
+    58,
+    77
+   ],
+   [
+    98,
+    98
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 18,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 19,
+    "toBar": 38,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 39,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1,
+     2,
+     3,
+     6,
+     13,
+     14,
+     18
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv825-3",
+  "bwv": "825",
+  "suiteNo": 1,
+  "kind": "Partita",
+  "number": 3,
+  "movement": "Corrente",
+  "key": "Bb",
+  "keyWords": "B-flat major",
+  "xml": "785016.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/785016",
+  "xmlUser": "verits99",
+  "xmlId": 785016,
+  "ranges": [
+   [
+    99,
+    180,
+    4800
+   ],
+   [
+    241,
+    248
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 5760,
+  "repeats": [],
+  "bars": 90,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [
+   "repeats only partly found: partly found: 28 bars sit in no written-out repeat"
+  ],
+  "halves_status": "partly found: 28 bars sit in no written-out repeat",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv825-4",
+  "bwv": "825",
+  "suiteNo": 1,
+  "kind": "Partita",
+  "number": 4,
+  "movement": "Sarabande",
+  "key": "Bb",
+  "keyWords": "B-flat major",
+  "xml": "785016.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/785016",
+  "xmlUser": "verits99",
+  "xmlId": 785016,
+  "ranges": [
+   [
+    249,
+    260
+   ],
+   [
+    273,
+    288
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 12
+   },
+   {
+    "fromBar": 13,
+    "toBar": 28
+   }
+  ],
+  "bars": 28,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv825-5",
+  "bwv": "825",
+  "suiteNo": 1,
+  "kind": "Partita",
+  "number": 5,
+  "movement": "Menuet I",
+  "key": "Bb",
+  "keyWords": "B-flat major",
+  "xml": "785016.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/785016",
+  "xmlUser": "verits99",
+  "xmlId": 785016,
+  "ranges": [
+   [
+    306,
+    320
+   ],
+   [
+    337,
+    358
+   ],
+   [
+    381,
+    381
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 16
+   },
+   {
+    "fromBar": 17,
+    "toBar": 38
+   }
+  ],
+  "bars": 38,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv825-6",
+  "bwv": "825",
+  "suiteNo": 1,
+  "kind": "Partita",
+  "number": 6,
+  "movement": "Menuet II",
+  "key": "Bb",
+  "keyWords": "B-flat major",
+  "xml": "785016.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/785016",
+  "xmlUser": "verits99",
+  "xmlId": 785016,
+  "ranges": [
+   [
+    382,
+    389
+   ],
+   [
+    398,
+    405
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 16
+   }
+  ],
+  "bars": 16,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv825-7",
+  "bwv": "825",
+  "suiteNo": 1,
+  "kind": "Partita",
+  "number": 7,
+  "movement": "Giga",
+  "key": "Bb",
+  "keyWords": "B-flat major",
+  "xml": "785016.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/785016",
+  "xmlUser": "verits99",
+  "xmlId": 785016,
+  "ranges": [
+   [
+    453,
+    456
+   ],
+   [
+    473,
+    473
+   ],
+   [
+    458,
+    468
+   ],
+   [
+    485,
+    516
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 16
+   },
+   {
+    "fromBar": 17,
+    "toBar": 48
+   }
+  ],
+  "bars": 48,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     5
+    ]
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv826-1",
+  "bwv": "826",
+  "suiteNo": 2,
+  "kind": "Partita",
+  "number": 1,
+  "movement": "Sinfonia",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "787496.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/787496",
+  "xmlUser": "verits99",
+  "xmlId": 787496,
+  "ranges": [
+   [
+    1,
+    91
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [],
+  "bars": 91,
+  "metres": [
+   "3/4",
+   "4/4"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))",
+   "metres in the file: 3/4, 4/4"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv826-2",
+  "bwv": "826",
+  "suiteNo": 2,
+  "kind": "Partita",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "787496.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/787496",
+  "xmlUser": "verits99",
+  "xmlId": 787496,
+  "ranges": [
+   [
+    92,
+    107,
+    6240
+   ],
+   [
+    124,
+    139
+   ],
+   [
+    156,
+    156
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 1440,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 1440
+   },
+   {
+    "fromBar": 17,
+    "toBar": 32,
+    "upbeat": 1440,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 33,
+  "metres": [
+   "2/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv826-3",
+  "bwv": "826",
+  "suiteNo": 2,
+  "kind": "Partita",
+  "number": 3,
+  "movement": "Courante",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "787496.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/787496",
+  "xmlUser": "verits99",
+  "xmlId": 787496,
+  "ranges": [
+   [
+    157,
+    168,
+    10560
+   ],
+   [
+    181,
+    192
+   ],
+   [
+    205,
+    205
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 13,
+    "toBar": 24,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "3/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv826-4",
+  "bwv": "826",
+  "suiteNo": 2,
+  "kind": "Partita",
+  "number": 4,
+  "movement": "Sarabande",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "787496.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/787496",
+  "xmlUser": "verits99",
+  "xmlId": 787496,
+  "ranges": [
+   [
+    207,
+    214
+   ],
+   [
+    223,
+    238
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24
+   }
+  ],
+  "bars": 24,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv826-5",
+  "bwv": "826",
+  "suiteNo": 2,
+  "kind": "Partita",
+  "number": 5,
+  "movement": "Rondeaux",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "787496.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/787496",
+  "xmlUser": "verits99",
+  "xmlId": 787496,
+  "ranges": [
+   [
+    256,
+    368
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 2880,
+  "repeats": [],
+  "bars": 113,
+  "metres": [
+   "3/8"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv826-6",
+  "bwv": "826",
+  "suiteNo": 2,
+  "kind": "Partita",
+  "number": 6,
+  "movement": "Capriccio",
+  "key": "c",
+  "keyWords": "C minor",
+  "xml": "787496.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/787496",
+  "xmlUser": "verits99",
+  "xmlId": 787496,
+  "ranges": [
+   [
+    369,
+    560
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 3840,
+  "repeats": [],
+  "bars": 192,
+  "metres": [
+   "2/4"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement; written-out repeats found, check)"
+  ],
+  "halves_status": "free movement; written-out repeats found, check",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv827-1",
+  "bwv": "827",
+  "suiteNo": 3,
+  "kind": "Partita",
+  "number": 1,
+  "movement": "Fantasia",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "789831.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/789831",
+  "xmlUser": "verits99",
+  "xmlId": 789831,
+  "ranges": [
+   [
+    1,
+    120
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 2880,
+  "repeats": [],
+  "bars": 120,
+  "metres": [
+   "3/8"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv827-2",
+  "bwv": "827",
+  "suiteNo": 3,
+  "kind": "Partita",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "789831.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/789831",
+  "xmlUser": "verits99",
+  "xmlId": 789831,
+  "ranges": [
+   [
+    129,
+    129
+   ],
+   [
+    122,
+    128
+   ],
+   [
+    145,
+    145
+   ],
+   [
+    138,
+    144
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 16
+   }
+  ],
+  "bars": 16,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv827-3",
+  "bwv": "827",
+  "suiteNo": 3,
+  "kind": "Partita",
+  "number": 3,
+  "movement": "Corrente",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "789831.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/789831",
+  "xmlUser": "verits99",
+  "xmlId": 789831,
+  "ranges": [
+   [
+    154,
+    173,
+    4320
+   ],
+   [
+    194,
+    229
+   ],
+   [
+    266,
+    266
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 1440,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 20,
+    "upbeat": 1440
+   },
+   {
+    "fromBar": 21,
+    "toBar": 56,
+    "upbeat": 1440,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 57,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     20
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     56
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv827-4",
+  "bwv": "827",
+  "suiteNo": 3,
+  "kind": "Partita",
+  "number": 4,
+  "movement": "Sarabande",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "789831.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/789831",
+  "xmlUser": "verits99",
+  "xmlId": 789831,
+  "ranges": [
+   [
+    280,
+    280
+   ],
+   [
+    269,
+    279
+   ],
+   [
+    308,
+    308
+   ],
+   [
+    293,
+    301
+   ],
+   [
+    318,
+    318
+   ],
+   [
+    303,
+    307
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 12
+   },
+   {
+    "fromBar": 13,
+    "toBar": 28
+   }
+  ],
+  "bars": 28,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     1
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     13,
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv827-5",
+  "bwv": "827",
+  "suiteNo": 3,
+  "kind": "Partita",
+  "number": 5,
+  "movement": "Burlesca",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "789831.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/789831",
+  "xmlUser": "verits99",
+  "xmlId": 789831,
+  "ranges": [
+   [
+    325,
+    339
+   ],
+   [
+    356,
+    356
+   ],
+   [
+    381,
+    381
+   ],
+   [
+    358,
+    380
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 16
+   },
+   {
+    "fromBar": 17,
+    "toBar": 40
+   }
+  ],
+  "bars": 40,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     17
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv827-6",
+  "bwv": "827",
+  "suiteNo": 3,
+  "kind": "Partita",
+  "number": 6,
+  "movement": "Scherzo",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "789831.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/789831",
+  "xmlUser": "verits99",
+  "xmlId": 789831,
+  "ranges": [
+   [
+    405,
+    416,
+    1920
+   ],
+   [
+    429,
+    448
+   ],
+   [
+    469,
+    469
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 1920,
+  "bar": 3840,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 1920
+   },
+   {
+    "fromBar": 13,
+    "toBar": 32,
+    "upbeat": 1920,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 33,
+  "metres": [
+   "2/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv827-7",
+  "bwv": "827",
+  "suiteNo": 3,
+  "kind": "Partita",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "a",
+  "keyWords": "A minor",
+  "xml": "789831.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/789831",
+  "xmlUser": "verits99",
+  "xmlId": 789831,
+  "ranges": [
+   [
+    470,
+    493,
+    10560
+   ],
+   [
+    518,
+    543
+   ],
+   [
+    570,
+    570
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 24,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 25,
+    "toBar": 50,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 51,
+  "metres": [
+   "12/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     24
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     50
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv828-1",
+  "bwv": "828",
+  "suiteNo": 4,
+  "kind": "Partita",
+  "number": 1,
+  "movement": "Ouverture",
+  "key": "D",
+  "keyWords": "D major",
+  "xml": "790836.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/790836",
+  "xmlUser": "verits99",
+  "xmlId": 790836,
+  "ranges": [
+   [
+    1,
+    128
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [],
+  "bars": 128,
+  "metres": [
+   "2/2",
+   "9/8"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement; written-out repeats found, check)",
+   "metres in the file: 2/2, 9/8"
+  ],
+  "halves_status": "free movement; written-out repeats found, check",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     18
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv828-2",
+  "bwv": "828",
+  "suiteNo": 4,
+  "kind": "Partita",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "D",
+  "keyWords": "D major",
+  "xml": "790836.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/790836",
+  "xmlUser": "verits99",
+  "xmlId": 790836,
+  "ranges": [
+   [
+    129,
+    152,
+    6720
+   ],
+   [
+    177,
+    208
+   ],
+   [
+    241,
+    241
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 24,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 25,
+    "toBar": 56,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 57,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     24
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     56
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv828-3",
+  "bwv": "828",
+  "suiteNo": 4,
+  "kind": "Partita",
+  "number": 3,
+  "movement": "Courante",
+  "key": "D",
+  "keyWords": "D major",
+  "xml": "790836.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/790836",
+  "xmlUser": "verits99",
+  "xmlId": 790836,
+  "ranges": [
+   [
+    242,
+    257,
+    10560
+   ],
+   [
+    274,
+    297
+   ],
+   [
+    322,
+    322
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 17,
+    "toBar": 40,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 41,
+  "metres": [
+   "3/2"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv828-4",
+  "bwv": "828",
+  "suiteNo": 4,
+  "kind": "Partita",
+  "number": 4,
+  "movement": "Aria",
+  "key": "D",
+  "keyWords": "D major",
+  "xml": "790836.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/790836",
+  "xmlUser": "verits99",
+  "xmlId": 790836,
+  "ranges": [
+   [
+    323,
+    338,
+    2880
+   ],
+   [
+    355,
+    390
+   ],
+   [
+    427,
+    427
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 3840,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 17,
+    "toBar": 52,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 53,
+  "metres": [
+   "2/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv828-5",
+  "bwv": "828",
+  "suiteNo": 4,
+  "kind": "Partita",
+  "number": 5,
+  "movement": "Sarabande",
+  "key": "D",
+  "keyWords": "D major",
+  "xml": "790836.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/790836",
+  "xmlUser": "verits99",
+  "xmlId": 790836,
+  "ranges": [
+   [
+    429,
+    440
+   ],
+   [
+    453,
+    478
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 12
+   },
+   {
+    "fromBar": 13,
+    "toBar": 38
+   }
+  ],
+  "bars": 38,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv828-6",
+  "bwv": "828",
+  "suiteNo": 4,
+  "kind": "Partita",
+  "number": 6,
+  "movement": "Menuet",
+  "key": "D",
+  "keyWords": "D major",
+  "xml": "790836.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/790836",
+  "xmlUser": "verits99",
+  "xmlId": 790836,
+  "ranges": [
+   [
+    506,
+    513
+   ],
+   [
+    522,
+    541
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 8
+   },
+   {
+    "fromBar": 9,
+    "toBar": 28
+   }
+  ],
+  "bars": 28,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv828-7",
+  "bwv": "828",
+  "suiteNo": 4,
+  "kind": "Partita",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "D",
+  "keyWords": "D major",
+  "xml": "790836.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/790836",
+  "xmlUser": "verits99",
+  "xmlId": 790836,
+  "ranges": [
+   [
+    563,
+    610
+   ],
+   [
+    659,
+    676
+   ],
+   [
+    725,
+    726
+   ],
+   [
+    679,
+    690
+   ],
+   [
+    739,
+    739
+   ],
+   [
+    692,
+    706
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 4320,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 48
+   },
+   {
+    "fromBar": 49,
+    "toBar": 96
+   }
+  ],
+  "bars": 96,
+  "metres": [
+   "9/16"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": [
+     67,
+     68,
+     81
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv829-1",
+  "bwv": "829",
+  "suiteNo": 5,
+  "kind": "Partita",
+  "number": 1,
+  "movement": "Praeambulum",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "792431.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/792431",
+  "xmlUser": "verits99",
+  "xmlId": 792431,
+  "ranges": [
+   [
+    1,
+    95
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [],
+  "bars": 95,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv829-2",
+  "bwv": "829",
+  "suiteNo": 5,
+  "kind": "Partita",
+  "number": 2,
+  "movement": "Allemande",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "792431.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/792431",
+  "xmlUser": "verits99",
+  "xmlId": 792431,
+  "ranges": [
+   [
+    96,
+    107,
+    7200
+   ],
+   [
+    120,
+    135
+   ],
+   [
+    152,
+    152
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 13,
+    "toBar": 28,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 29,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     28
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv829-3",
+  "bwv": "829",
+  "suiteNo": 5,
+  "kind": "Partita",
+  "number": 3,
+  "movement": "Corrente",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "792431.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/792431",
+  "xmlUser": "verits99",
+  "xmlId": 792431,
+  "ranges": [
+   [
+    153,
+    246,
+    1440
+   ],
+   [
+    279,
+    282
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 1440,
+  "bar": 2880,
+  "repeats": [],
+  "bars": 98,
+  "metres": [
+   "3/8"
+  ],
+  "flags": [
+   "repeats only partly found: partly found: 65 bars sit in no written-out repeat"
+  ],
+  "halves_status": "partly found: 65 bars sit in no written-out repeat",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     62,
+     63,
+     64,
+     65
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv829-4",
+  "bwv": "829",
+  "suiteNo": 5,
+  "kind": "Partita",
+  "number": 4,
+  "movement": "Sarabande",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "792431.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/792431",
+  "xmlUser": "verits99",
+  "xmlId": 792431,
+  "ranges": [
+   [
+    283,
+    298,
+    3360
+   ],
+   [
+    315,
+    338
+   ],
+   [
+    363,
+    363
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 2400,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 2400
+   },
+   {
+    "fromBar": 17,
+    "toBar": 40,
+    "upbeat": 2400,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 41,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv829-5",
+  "bwv": "829",
+  "suiteNo": 5,
+  "kind": "Partita",
+  "number": 5,
+  "movement": "Tempo di Minuetto",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "792431.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/792431",
+  "xmlUser": "verits99",
+  "xmlId": 792431,
+  "ranges": [
+   [
+    364,
+    375
+   ],
+   [
+    388,
+    427
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 12
+   },
+   {
+    "fromBar": 13,
+    "toBar": 52
+   }
+  ],
+  "bars": 52,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv829-6",
+  "bwv": "829",
+  "suiteNo": 5,
+  "kind": "Partita",
+  "number": 6,
+  "movement": "Passepied",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "792431.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/792431",
+  "xmlUser": "verits99",
+  "xmlId": 792431,
+  "ranges": [
+   [
+    468,
+    483,
+    1920
+   ],
+   [
+    500,
+    531
+   ],
+   [
+    564,
+    564
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 2880,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 17,
+    "toBar": 48,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 49,
+  "metres": [
+   "3/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     16
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     48
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv829-7",
+  "bwv": "829",
+  "suiteNo": 5,
+  "kind": "Partita",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "792431.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/792431",
+  "xmlUser": "verits99",
+  "xmlId": 792431,
+  "ranges": [
+   [
+    565,
+    596,
+    4800
+   ],
+   [
+    629,
+    660
+   ],
+   [
+    693,
+    693
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 960,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 32,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 33,
+    "toBar": 64,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 65,
+  "metres": [
+   "6/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     32
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     64
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv830-1",
+  "bwv": "830",
+  "suiteNo": 6,
+  "kind": "Partita",
+  "number": 1,
+  "movement": "Toccata",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "795281.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/795281",
+  "xmlUser": "verits99",
+  "xmlId": 795281,
+  "ranges": [
+   [
+    1,
+    108
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [],
+  "bars": 108,
+  "metres": [
+   "2/2"
+  ],
+  "flags": [
+   "no repeat found: the file's measures once as written (free movement (no halves expected))"
+  ],
+  "halves_status": "free movement (no halves expected)",
+  "differing": []
+ },
+ {
+  "id": "bwv830-2",
+  "bwv": "830",
+  "suiteNo": 6,
+  "kind": "Partita",
+  "number": 2,
+  "movement": "Allemanda",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "795281.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/795281",
+  "xmlUser": "verits99",
+  "xmlId": 795281,
+  "ranges": [
+   [
+    109,
+    116,
+    7200
+   ],
+   [
+    125,
+    136
+   ],
+   [
+    149,
+    149
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 9,
+    "toBar": 20,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 21,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     8
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv830-3",
+  "bwv": "830",
+  "suiteNo": 6,
+  "kind": "Partita",
+  "number": 3,
+  "movement": "Corrente",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "795281.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/795281",
+  "xmlUser": "verits99",
+  "xmlId": 795281,
+  "ranges": [
+   [
+    150,
+    203,
+    2400
+   ],
+   [
+    258,
+    319
+   ],
+   [
+    382,
+    382
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 2880,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 54,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 55,
+    "toBar": 116,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 117,
+  "metres": [
+   "3/8"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     54
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     116
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv830-4",
+  "bwv": "830",
+  "suiteNo": 6,
+  "kind": "Partita",
+  "number": 4,
+  "movement": "Air",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "795281.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/795281",
+  "xmlUser": "verits99",
+  "xmlId": 795281,
+  "ranges": [
+   [
+    383,
+    395,
+    3840
+   ],
+   [
+    408,
+    423
+   ],
+   [
+    440,
+    443
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 3840,
+  "bar": 7680,
+  "repeats": [],
+  "bars": 33,
+  "metres": [
+   "2/2"
+  ],
+  "flags": [
+   "repeats only partly found: partly found: 4 bars sit in no written-out repeat"
+  ],
+  "halves_status": "partly found: 4 bars sit in no written-out repeat",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     28
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv830-5",
+  "bwv": "830",
+  "suiteNo": 6,
+  "kind": "Partita",
+  "number": 5,
+  "movement": "Sarabande",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "795281.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/795281",
+  "xmlUser": "verits99",
+  "xmlId": 795281,
+  "ranges": [
+   [
+    444,
+    455,
+    3840
+   ],
+   [
+    468,
+    491
+   ],
+   [
+    516,
+    516
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 1920,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 1920
+   },
+   {
+    "fromBar": 13,
+    "toBar": 36,
+    "upbeat": 1920,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 37,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": [
+     12
+    ]
+   },
+   {
+    "half": 2,
+    "bars": [
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bwv830-6",
+  "bwv": "830",
+  "suiteNo": 6,
+  "kind": "Partita",
+  "number": 6,
+  "movement": "Tempo di Gavotta",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "795281.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/795281",
+  "xmlUser": "verits99",
+  "xmlId": 795281,
+  "ranges": [
+   [
+    517,
+    528
+   ],
+   [
+    541,
+    560
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 12
+   },
+   {
+    "fromBar": 13,
+    "toBar": 32
+   }
+  ],
+  "bars": 32,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": []
+   }
+  ]
+ },
+ {
+  "id": "bwv830-7",
+  "bwv": "830",
+  "suiteNo": 6,
+  "kind": "Partita",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "e",
+  "keyWords": "E minor",
+  "xml": "795281.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/795281",
+  "xmlUser": "verits99",
+  "xmlId": 795281,
+  "ranges": [
+   [
+    581,
+    604
+   ],
+   [
+    629,
+    629
+   ],
+   [
+    658,
+    658
+   ],
+   [
+    631,
+    632
+   ],
+   [
+    661,
+    662
+   ],
+   [
+    635,
+    642
+   ],
+   [
+    671,
+    671
+   ],
+   [
+    644,
+    656
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 15360,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 24
+   },
+   {
+    "fromBar": 25,
+    "toBar": 52
+   }
+  ],
+  "bars": 52,
+  "metres": [
+   "8/4"
+  ],
+  "flags": [],
+  "halves_status": "found",
+  "differing": [
+   {
+    "half": 1,
+    "bars": []
+   },
+   {
+    "half": 2,
+    "bars": [
+     26,
+     29,
+     30,
+     39
+    ]
+   }
+  ]
+ }
+]

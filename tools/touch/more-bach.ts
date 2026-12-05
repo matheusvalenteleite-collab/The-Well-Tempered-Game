@@ -1277,6 +1277,47 @@ const FRENCH_SUITE_5: Spec[] = [
 ];
 
 /**
+ * D1540, THE KEYBOARD SUITES, BATCH 1 (D1501; the developer view only: the MORE tab behind the unlock): the English Suites BWV 806-811, the French
+ * Suites BWV 812-815 and 817, the Partitas BWV 825-830, every movement, from MuseScore user verits99's whole-suite files (PDMX, CC0;
+ * data/sources/bach-<bwv>/SOURCE.md). The list is tools/touch/suite-specs.json, written by tools/suites/make_suite_specs.py from the sources
+ * pass's manifests: each movement put together as the print plays it once through (each half from its first pass, the bars that differ between
+ * the passes from the second), the written-out da capo copies left out (the REPEAT button and the da capo are the game's); each hand one voice;
+ * the notes are the file's, none added. PROVISIONAL UNTIL THE ORNAMENT CHECK: the file's written-out ornaments sound as written, the print's
+ * signs not yet put in; no piece reaches players before that check (D1501).
+ */
+type SuiteRow = {
+  id: string; bwv: string; suiteNo: number; kind: string; number: number; movement: string; key: string; keyWords: string; xml: string;
+  xmlUrl: string; xmlUser: string; xmlId: number; ranges: [number, number, number?][]; voices: string[]; voiceNames: string[]; pickup: boolean;
+  P: number; bar: number; repeats: NonNullable<Spec["repeats"]>; bars: number; flags: string[];
+};
+const SUITE_ROWS: SuiteRow[] = JSON.parse(readFileSync(new URL("./suite-specs.json", import.meta.url), "utf8"));
+const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
+  id: r.id,
+  collection: "suite",
+  number: r.number,
+  title: `${r.kind} ${r.kind === "Partita" ? "" : "Suite "}No. ${r.suiteNo} in ${r.keyWords}, ${r.movement}`.replace("Partita No.", "Partita No."),
+  short: r.movement.toUpperCase(),
+  bwv: r.bwv,
+  key: r.key,
+  dir: `bach-${r.bwv}`,
+  mutopia: 0,
+  xml: r.xml,
+  xmlDir: "pdmx",
+  page: r.xmlUrl,
+  xmlByIndex: true,
+  xmlPrint: true,
+  ...(r.pickup ? { xmlPickup: true as const } : {}),
+  xmlRanges: r.ranges,
+  xmlVoices: r.voices,
+  keepOrnaments: true,
+  ...(r.repeats.length ? { repeats: r.repeats } : {}),
+  voiceNames: r.voiceNames,
+  playable: r.voices.map((_, i) => i),
+  entries: false,
+  credit: `PDMX · MUSESCORE SCORE ${r.xmlId} BY ${r.xmlUser.toUpperCase()} · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK`,
+}));
+
+/**
  * D1087-D1091, THE MASS IN B MINOR, BWV 232 (data/sources/mass-b-minor/SOURCE.md; docs/research/MASS-IN-B-MINOR.md): kuwitt's
  * CC0 full score (four files, 27 movements), each movement cut out by the file's measures (the bar numbers restart at each);
  * its invisible notes read as rests and its parts' transpositions applied (D1087); the continuo once (the file writes it
@@ -2691,7 +2732,7 @@ const CU3_CANTUS: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its

@@ -1,0 +1,111 @@
+== bwv772 total 458 covered 423
+   SUBJECT(rule S)                                          299  
+   16th step pairs from 8th                                  12  6..21
+   16th leaps >=4th detached                                 23  2..21
+   8ths step portato                                         56  1..21
+   8ths leap staccato                                        26  2..21
+   long tied suspensions held                                 7  4..22
+== bwv773 total 634 covered 552
+   SUBJECT(rule S)                                          184  
+   16th step pairs                                          244  3..26
+   16th leaps                                                74  4..22
+   8ths rep carried                                          18  3..25
+   long held                                                 32  4..27
+== bwv774 total 496 covered 438
+   SUBJECT(rule S)                                          111  
+   16th step pairs                                          212  3..57
+   16th leaps                                                23  5..58
+   8ths leap staccato                                        50  4..54
+   8ths step portato                                         20  3..53
+   long held                                                 22  11..59
+== bwv775 total 443 covered 377
+   SUBJECT(rule S)                                          240  
+   16th runs >=5 slurGroup                                   43  16..51
+   16th leaps                                                 8  25..51
+   8ths leap staccato                                        51  3..51
+   8ths step portato                                         22  4..51
+   long held                                                 13  14..52
+== bwv776 total 733 covered 716
+   SUBJECT(rule S)                                          457  
+   16th step pairs                                          172  4..31
+   16th leaps                                                34  4..31
+   8ths step portato                                         24  4..32
+   8ths leap staccato                                        15  4..32
+   quarters+ held (cantus)                                   14  1..32
+== bwv777 total 547 covered 407
+   SUBJECT(rule S)                                          120  
+   syncopated 8ths join                                      32  9..55
+   32nd pairs slur2                                         146  3..61
+   16th step pairs                                           16  3..59
+   8ths step portato                                         31  9..59
+   8ths leap staccato                                        62  4..60
+== bwv778 total 473 covered 392
+   SUBJECT(rule S)                                          262  
+   16th runs slurGroup                                       41  3..22
+   16th leaps                                                16  5..21
+   dotted 8th (held)                                         18  1..23
+   8ths leap                                                 48  1..23
+   long/pedal held                                            7  15..23
+== bwv779 total 598 covered 515
+   SUBJECT(rule S)                                           96  
+   8ths leap staccato                                       122  3..33
+   16th step pairs                                          214  4..33
+   16th leaps                                                83  5..29
+== bwv780 total 558 covered 487
+   SUBJECT(rule S)                                          338  
+   long/dissonant held                                       25  13..34
+   sighs 16th->8th                                           82  13..33
+   16th step pairs                                           38  14..33
+   16th leaps                                                 4  24..26
+== bwv781 total 439 covered 439
+   SUBJECT(rule S)                                          101  
+   8th leaps staccato                                       157  2..32
+   8th steps portato                                        156  4..31
+   long held                                                 25  7..32
+== bwv782 total 568 covered 522
+   SUBJECT(rule S)                                          302  
+   16th runs slurGroup                                       72  3..22
+   16th step pairs                                           81  3..23
+   16th leaps                                                21  5..23
+   8ths step portato                                          9  5..23
+   8ths leap                                                 23  5..23
+   long held                                                 14  9..23
+== bwv783 total 685 covered 654
+   SUBJECT(rule S)                                          392  
+   repeated/long cantus notes                                 7  2..21
+   16th step pairs                                          102  2..21
+   16th broken-chord holdOver                               122  2..20
+   8ths leap                                                 31  2..21
+== bwv784 total 564 covered 528
+   SUBJECT(rule S)                                           90  
+   16th broken chords holdOver                              275  1..25
+   8ths leap staccato                                       116  1..25
+   8ths step portato                                         21  1..25
+   16th step pairs                                           26  6..24
+== bwv785 total 592 covered 541
+   SUBJECT(rule S)                                          218  
+   32nd groups slurGroup                                    185  3..19
+   16th leaps staccato                                       98  2..19
+   8ths leap                                                 40  2..19
+== bwv786 total 477 covered 391
+   SUBJECT(rule S)                                          112  
+   8th leaps staccato                                        48  1..21
+   8th steps portato                                         37  1..17
+   16th runs slurGroup                                       14  11..20
+   16th step pairs                                          142  2..21
+   16th leaps                                                38  8..18
+LEAN bwv772 38
+LEAN bwv773 43
+LEAN bwv774 97
+LEAN bwv775 91
+LEAN bwv776 52
+LEAN bwv777 89
+LEAN bwv778 39
+LEAN bwv779 65
+LEAN bwv780 46
+LEAN bwv781 58
+LEAN bwv782 41
+LEAN bwv783 34
+LEAN bwv784 37
+LEAN bwv785 31
+LEAN bwv786 42

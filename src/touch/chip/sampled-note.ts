@@ -25,7 +25,7 @@ const fxCarry = (chip: object, now: number): { fuzz: number; echo: number } => F
 import { BRASS_EDGE, BRASS_NEUTRAL, brassEdgeDb, brassMix, brassOf, GUITAR_VIB, LUTE_TAU } from "../touch-expr.ts";
 import type { TremulantParts } from "./timbre.ts";
 import { LIP_VIB } from "../shake-voice.ts";
-import { BOW_ATTACK, bowChangeShape, layerMix } from "../bow.ts";
+import { AUDIBLE_BOW, BOW_ATTACK, bowChangeShape, freeChangeShape, layerMix } from "../bow.ts";
 import type { Chip } from "../chip.ts";
 import { voxCoda, voxOnset } from "./vox-cons.ts";
 import { voxVibrato } from "./vox-vibrato.ts";
@@ -222,6 +222,9 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // D1470 (MECH.freeBow): the free bow's level (Sounding.bow "level"), the player's own, from Play.bowDb.
   const bowDyn = bl && p.bowDb !== undefined ? bag.add(ctx.createGain()) : null;
   if (bowDyn) (bowDyn.gain.value = 10 ** (p.bowDb! / 20)), (src = src.connect(bowDyn));
+  // D1527 (THE AUDIBLE BOW): a lifted bow's ringing note darkens (Sounding.bow "ring"): open (Nyquist: the filter passes all) until then.
+  const ringLp = bowDyn && AUDIBLE_BOW.on ? bag.add(ctx.createBiquadFilter()) : null;
+  if (ringLp) (ringLp.type = "lowpass"), (ringLp.Q.value = 0.5), (ringLp.frequency.value = ctx.sampleRate / 2), (src = src.connect(ringLp));
   // D346, SOLO VOICES on a phone's speaker (the owner: "too warm and distorted … just a little bit less"):
   // the singers a little lower into the limiter and its soft clip (PHONE_VOICES.trim) and the low mids a
   // little thinner (a gentle dip where the small speaker booms); a computer as before.
@@ -756,9 +759,57 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     if (bowL.pp) bowL.pp.gain.value = m.pp * BOW_LAYER_GAIN;
     if (bowL.ff) bowL.ff.gain.value = m.ff * BOW_LAYER_GAIN;
   }
+  /**
+   * D1523, THE BITE (THE AUDIBLE BOW, MECH.freeBow: bowDyn): a fresh onset of the ff recording (the mf's if not loaded) beside the
+   * note from `at`: its scratch and weight over AUDIBLE_BOW's rise, hold and fall, then gone (the note's own layers sound on).
+   */
+  const biteAt = (at: number) => {
+    if (!bl) return;
+    const rf = loaded(bl.ff, near), bset = rf ? bl.ff : set, br = rf ?? rec;
+    const A = AUDIBLE_BOW, s2 = bag.src(ctx.createBufferSource());
+    s2.buffer = br.buffer;
+    // D1528: in tune with the note as it sounds now (its vibrato and its muffle too, as retune), not beating against it.
+    s2.playbackRate.value = rateFor(bset, near, baseHz) * 2 ** ((cents + vibC + (p.detune ?? 0) + (muffled ? -35 : 0)) / 1200);
+    const bg = bag.add(ctx.createGain()), pk = 10 ** (A.biteDb / 20) * (rf ? BOW_LAYER_GAIN : 1), up = at + A.biteRiseS, top = up + A.biteHoldS, end2 = top + A.biteFallS;
+    bg.gain.setValueAtTime(0, at);
+    bg.gain.linearRampToValueAtTime(pk, up);
+    bg.gain.setValueAtTime(pk, top);
+    bg.gain.linearRampToValueAtTime(0, end2);
+    s2.connect(bg).connect(mix);
+    s2.start(at, br.onset);
+    halt(s2, end2 + 0.02);
+  };
+  /** D1522-D1526: the free bow audible (MECH.freeBow; AUDIBLE_BOW.on false the free bow as before). */
+  const audible = !!bowDyn && AUDIBLE_BOW.on;
   const bowCmd = (cmd: BowCmd) => {
     if (stopped || !bowL) return;
     const now = ctx.currentTime;
+    if (audible && cmd.kind === "bite") return void biteAt(now);
+    if (cmd.kind === "ring") {
+      // D1527: from open (k 0) down to ringDarkHarm × the pitch (k 1), log-even as the note rings off.
+      if (!ringLp) return;
+      const ny = ctx.sampleRate / 2, lo = Math.min(ny, Math.max(AUDIBLE_BOW.ringDarkMinHz, AUDIBLE_BOW.ringDarkHarm * baseHz));
+      ringLp.frequency.cancelScheduledValues(now);
+      ringLp.frequency.setTargetAtTime(cmd.k <= 0 ? ny : ny * (lo / ny) ** Math.min(1, cmd.k), now, cmd.k <= 0 ? 0.01 : 0.03);
+      return;
+    }
+    if (audible && cmd.kind === "change" && cmd.inNote && AUDIBLE_BOW.turnSeamless && artic) {
+      // D1560: a turn within the held note, a fine player's seamless change: a small dip, no fresh bite.
+      const A = AUDIBLE_BOW, g = artic.gain;
+      g.cancelScheduledValues(now);
+      g.setTargetAtTime(10 ** (-A.turnDipDb / 20), now, A.dipFallS / 3);
+      g.setTargetAtTime(1, now + A.dipFallS + A.turnHoldS, A.dipRiseS / 3);
+      return;
+    }
+    if (audible && cmd.kind === "change" && artic) {
+      // D1524: a smooth dip (the bow slowing to turn, nearly silent), then the new stroke's bite.
+      const sh = freeChangeShape(cmd.aud), a = artic.gain, up = now + sh.fall + sh.hold;
+      a.cancelScheduledValues(now);
+      a.setTargetAtTime(sh.floor, now, sh.fall / 3);
+      a.setTargetAtTime(1, up, sh.rise / 3);
+      biteAt(up);
+      return;
+    }
     if (cmd.kind === "level") {
       if (bowDyn) (bowDyn.gain.cancelScheduledValues(now), bowDyn.gain.setTargetAtTime(10 ** (cmd.db / 20), now, 0.015));
       return;
@@ -802,6 +853,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
       a.setTargetAtTime(0, now, 0.004);
       if (cmd.spicc && spiccAt(on, true)) return;
       a.setTargetAtTime(1, on, 0.005);
+      if (audible) return void biteAt(on);
       if (!bowL.ff) return;
       setMix(1, on, 0.004);
       biteEnd = on + BOW_ATTACK.biteS;

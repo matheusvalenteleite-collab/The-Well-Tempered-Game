@@ -52,7 +52,7 @@ const piece = (id: string) => fugueById(id);
 const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).reduce((t, b) => t + b.notes.length, 0);
 
 test("D1085: seven dances, the real names, in the MORE tab's own section and nowhere in the main game", () => {
-  assert.deepEqual(MORE_BACH.filter((f) => f.collection === "suite").map((f) => f.id), IDS);
+  assert.deepEqual(MORE_BACH.filter((f) => f.collection === "suite" && f.id.startsWith("bwv816-")).map((f) => f.id), IDS);
   const sec = MORE_SECTIONS.find((s) => s.id === "suite")!;
   assert.equal(sec.title, "FRENCH SUITE 5");
   assert.deepEqual(sec.ids, IDS);

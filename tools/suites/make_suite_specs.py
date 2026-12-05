@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""D1540: turns data/sources/bach-<bwv>/manifest.json (the sources pass) into tools/touch/suite-specs.json, the movement list
+that tools/touch/more-bach.ts reads to build the keyboard suites (English 806-811, French 812-815 and 817, Partitas 825-830).
+A movement is put together as the print plays it once through; each half from its first pass, a bar that differs between the
+passes (the second ending, which carries the next half's upbeat) from the second pass. Notes only from the file; none added.
+Run:  python3 tools/suites/make_suite_specs.py [bwv ...]"""
+import json, os, re, sys
+from fractions import Fraction as F
+sys.path.insert(0, os.path.dirname(__file__))
+from xmlsuite import read_xml
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SUITES = [806, 807, 808, 809, 810, 811, 812, 813, 814, 815, 817, 825, 826, 827, 828, 829, 830]
+KEY = {806: "A", 807: "a", 808: "g", 809: "F", 810: "e", 811: "d", 812: "d", 813: "c", 814: "b", 815: "Eb", 817: "E",
+       825: "Bb", 826: "c", 827: "a", 828: "D", 829: "G", 830: "e"}
+KEYWORD = {"A": "A major", "a": "A minor", "g": "G minor", "F": "F major", "e": "E minor", "d": "D minor", "c": "C minor",
+           "b": "B minor", "Eb": "E-flat major", "E": "E major", "Bb": "B-flat major", "D": "D major", "G": "G major"}
+NAMES = {"Bourree": "Bourrée", "Menuet": "Menuet", "Praeludium": "Praeludium", "Giga": "Giga", "Gigue": "Gigue", "Ouverture": "Ouverture",
+         "Allemande": "Allemande", "Courante": "Courante", "Sarabande": "Sarabande", "Corrente": "Corrente", "Rondeaux": "Rondeaux",
+         "Capriccio": "Capriccio", "Fantasia": "Fantasia", "Sinfonia": "Sinfonia", "Burlesca": "Burlesca", "Scherzo": "Scherzo",
+         "Aria": "Aria", "Air": "Air", "Tempo di Gavotta": "Tempo di Gavotta", "Prelude": "Prelude", "Gavotte": "Gavotte",
+         "Passepied": "Passepied", "Anglaise": "Anglaise", "Polonaise": "Polonaise", "Loure": "Loure", "Minuet": "Minuet",
+         "Angloise": "Angloise", "Air": "Air", "Bourrée": "Bourrée", "Gigue": "Gigue", "Menuetto": "Menuetto"}
+
+
+def pretty(name):
+    return " ".join(NAMES.get(w, w) for w in name.split(" "))
+
+
+def sections(mv):
+    """Ordered (first, last_exclusive) file-measure stretches for one pass of the movement, the bars' print numbers, repeats, notes."""
+    s, e = mv["file_measures"]
+    hs = mv["halves"]
+    flags = []
+    bars = []  # (file idx) in print order
+    repeats = []
+    ok = bool(hs) and mv["halves_found"] and mv["halves_status"].startswith("found")
+    if not ok and hs and mv["halves_status"].startswith("partly"):
+        # Each half's first pass, then the stretches that sit in no written-out repeat that lie beyond them.
+        last = s
+        for h in hs:
+            f0, f1 = h["file_first_pass"]
+            bars += list(range(f0, f1))
+            last = max(last, f1)
+        for st in mv["unrepeated_stretches"]:
+            a, b = st["file_range"]
+            for i in range(a, b):
+                if i >= last and i not in bars:
+                    bars.append(i)
+        flags.append("repeats only partly found: " + mv["halves_status"])
+        return bars, [], flags
+    if not ok:
+        return list(range(s, e)), [], ["no repeat found: the file's measures once as written (" + mv["halves_status"] + ")"]
+    for h in hs:
+        p0, p1 = h["print_bars"]
+        f0, f1 = h["file_first_pass"]
+        g0, g1 = h["file_second_pass"]
+        diff = set(h["print_bars_differing_between_passes"])
+        idx = {}
+        for k, i in enumerate(range(f0, f1)):
+            idx[p0 + k] = i
+        for x in diff:
+            j = g1 - 1 - (p1 - x)
+            if j < g0 or x < p0 or x > p1:
+                flags.append(f"half {h['half']}: bar {x} differing but not alignable")
+                continue
+            idx[x] = j
+        bars += [idx[k] for k in sorted(idx)]
+        repeats.append([p0, p1])
+    return bars, repeats, flags
+
+
+def ranges_of(idxs, skip):
+    out = []
+    for i in idxs:
+        if out and out[-1][1] == i:  # 0-based idx i is 1-based i+1; contiguous if previous to == i
+            out[-1][1] = i + 1
+        else:
+            out.append([i + 1, i + 1])
+    if skip and out:
+        out[0].append(skip)
+    return out
+
+
+def build(bwv):
+    man = json.load(open(f"{ROOT}/data/sources/bach-{bwv}/manifest.json"))
+    notes = next(f for f in man["files"] if f.get("role", "").startswith("notes") and f["file"].startswith("pdmx/"))
+    path = f"{ROOT}/data/sources/bach-{bwv}/{notes['file']}"
+    ms = read_xml(path)
+    suite_no = int(re.search(r"No\. (\d+)", man["suite"]).group(1))
+    kind = "English" if bwv < 812 else "French" if bwv < 820 else "Partita"
+    out = []
+    n = 0
+    for mv in man["movements"]:
+        if "da capo" in mv["name"].lower():
+            continue
+        n += 1
+        idxs, reps, flags = sections(mv)
+        first = ms[idxs[0]]
+        nominal = F(first["nominal"]) if not isinstance(first["nominal"], F) else first["nominal"]
+        bar = int(nominal * 7680)
+        # the upbeat: where the first sounding note lies in the first measure of the movement
+        ons = [n_["in"] for n_ in first["notes"] if not n_.get("grace")]
+        P = 0
+        skip = 0
+        if mv["upbeat"] and ons:
+            P = int((nominal - min(ons)) * 7680)
+            if P <= 0 or P >= bar:
+                P = 0
+            else:
+                skip = bar - P
+        if mv["upbeat"] and P == 0:
+            flags.append("upbeat flagged but not found in the first measure")
+        layers = {}
+        for k in mv["layers"]:
+            layers.setdefault(k.split(":")[0], []).append(k)
+        staves = sorted(layers)
+        # every layer of each staff (the manifest lists only those above a share of the notes; a thin layer is still the hand's)
+        voices = ["|".join(f"{st}:{v}" for v in range(1, 9)) for st in staves]
+        names = ["Right hand", "Left hand"] if len(voices) == 2 else ["Keyboard"] if len(voices) == 1 else [f"Staff {s}" for s in staves]
+        metres = sorted({m_["metre"] for m_ in mv["metres_in_file"]})
+        if len(metres) > 1:
+            flags.append("metres in the file: " + ", ".join(metres))
+        rg = ranges_of(idxs, skip)
+        # repeats as the print marks them (bar numbers; 0 is the upbeat bar)
+        rp = []
+        if reps and len(reps) == 2:
+            a = reps[0][1]
+            b = reps[1][1] - reps[1][0] + 1
+            rp = [{"fromBar": 0 if P else 1, "toBar": a, **({"upbeat": P} if P else {})},
+                  {"fromBar": a + 1, "toBar": a + b, **({"upbeat": P, "fromUpbeat": True} if P else {})}]
+        out.append({
+            "id": f"bwv{bwv}-{n}", "bwv": str(bwv), "suiteNo": suite_no, "kind": kind, "number": n, "movement": pretty(mv["name"]),
+            "key": KEY[bwv], "keyWords": KEYWORD[KEY[bwv]], "xml": notes["file"].split("/")[1], "xmlUrl": notes["url"], "xmlUser": notes["user"],
+            "xmlId": notes["id"], "ranges": rg, "voices": voices, "voiceNames": names, "pickup": bool(P), "P": P, "bar": bar,
+            "repeats": rp, "bars": len(idxs), "metres": metres, "flags": flags, "halves_status": mv["halves_status"],
+            "differing": [{"half": h["half"], "bars": h["print_bars_differing_between_passes"]} for h in mv["halves"]],
+        })
+    return out
+
+
+if __name__ == "__main__":
+    want = [int(a) for a in sys.argv[1:]] or SUITES
+    res = []
+    for b in want:
+        res += build(b)
+    dst = f"{ROOT}/tools/touch/suite-specs.json"
+    old = json.load(open(dst)) if os.path.exists(dst) and sys.argv[1:] else []
+    keep = [o for o in old if int(o["bwv"]) not in want]
+    allr = sorted(keep + res, key=lambda o: (int(o["bwv"]), o["number"]))
+    json.dump(allr, open(dst, "w"), indent=1, ensure_ascii=False)
+    for o in res:
+        print(o["id"], o["movement"], "bars", o["bars"], "P", o["P"], "bar", o["bar"], o["ranges"][:4], "..." if len(o["ranges"]) > 4 else "", o["flags"], o["voices"])

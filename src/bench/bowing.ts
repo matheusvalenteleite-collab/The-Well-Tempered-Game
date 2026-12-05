@@ -6,7 +6,7 @@
  * bow giving way (bow.ts joinOf). Nothing is judged or scored by it. Only STRING CONSORT is bowed (bowedNow): its violin, viola and
  * cello have the pp and ff layers (sampled.ts bowLayers); every other sound, and MECH.bow off, exactly as before.
  */
-import { BOW_LENGTH, bowRunsOut, bowUseRate, type BowSpot, BowTracker, colourOfDb, FreeBowLevel, joinOf, MIN_HOLD_S, outBowOf, PASS, passOf, passWindowMs, StrokeReader, strokeDb, turnAudibility, VibFollow, type OutBow, type PassKind } from "../touch/bow.ts";
+import { AUDIBLE_BOW, BOW, BOW_LENGTH, bowRunsOut, bowUseRate, type BowSpot, BowTracker, colourOfDb, FreeBowLevel, joinOf, MIN_HOLD_S, outBowOf, PASS, passOf, passWindowMs, StrokeReader, strokeDb, turnAudibility, VibFollow, type OutBow, type PassKind } from "../touch/bow.ts";
 import type { Sounding } from "../touch/chip.ts";
 import { preset } from "../touch/sound.ts";
 import { MECH } from "./mechanics.ts";
@@ -42,10 +42,17 @@ export class BowHand {
   private usedT: number;
   private spot: BowSpot | undefined;
   private owedTurn = false;
-  constructor(tMs: number, pos: number, barPx: number, out: OutBow | null = null, startDb?: number, side?: "left" | "right") {
+  /** D1526: the bow rung off (THE AUDIBLE BOW): set moving again, a fresh bite. */
+  private rung = false;
+  /** D1527: the ring-off's darkening last sent (0 bowed). */
+  private sentRing = 0;
+  /** D1529: a fresh stroke after a rested bow: its bite at the first tick with sounds. */
+  private biteOwed = false;
+  /** `bass` (D1522): the player's line the lowest voice (a still note thins to AUDIBLE_BOW.floorDb, never dies). */
+  constructor(tMs: number, pos: number, barPx: number, out: OutBow | null = null, startDb?: number, side?: "left" | "right", bass = false) {
     this.tr = new BowTracker(tMs, pos, barPx);
     this.join = null;
-    this.free = startDb !== undefined ? new FreeBowLevel(tMs, startDb) : null;
+    this.free = startDb !== undefined ? new FreeBowLevel(tMs, startDb, bass) : null;
     this.vib = this.free ? new VibFollow() : null;
     this.sentDb = startDb ?? 0;
     this.side = side;
@@ -71,7 +78,11 @@ export class BowHand {
     // D1472 (THE FREE BOW): the bow's level carried on (legato = passing the note), the note entering as a slur. D1478: the bow's
     // stroke carried too; from the other thumb, a PASS: decided by the two thumbs' strokes (passOf) once the new one strokes.
     if (this.free) {
-      this.free.db = out.db ?? 0;
+      // D1529 (THE AUDIBLE BOW): from a bow whose stroke was over (a still thumb's note rung off), not its dying level carried on:
+      // the bow set down afresh at the line's level, with a bite (a still thumb's every note one stroke, D1525).
+      const fresh = AUDIBLE_BOW.on && !!out.rested;
+      this.free.db = fresh ? 0 : (out.db ?? 0);
+      if (fresh) this.biteOwed = true;
       this.stroke = { dir: out.sdir ?? 0, t: out.strokeT ?? tMs };
       this.sentDb = this.levelAt(tMs);
       this.sent = colourOfDb(this.free.db);
@@ -117,11 +128,13 @@ export class BowHand {
       if (turn && (tMs - this.tr.t0) / 1000 >= MIN_HOLD_S) {
         const aud = turnAudibility(turn.stallMs);
         this.used = 0;
-        sounds.forEach((s) => s.bow?.({ kind: "change", aud }));
+        sounds.forEach((s) => s.bow?.({ kind: "change", aud, inNote: true })); /* D1560: a turn within the held note, seamless */
         say?.(`↔ BOW CHANGE on the held note (${dir > 0 ? "down-bow →" : "up-bow ←"})`);
       } else if (!had && dir && (!this.pass || this.pass.done)) {
         // The first stroke: a fresh note's bow; on a carried bow the other way (after its pass), a bow change.
-        if (this.stroke.dir && this.stroke.dir !== dir) (this.used = 0), sounds.forEach((s) => s.bow?.({ kind: "change", aud: 1 }));
+        // D1563: read late (a slow start, the note already sounding), the change belongs to the note's onset: seamless.
+        const late = AUDIBLE_BOW.on && tMs - this.tr.t0 > AUDIBLE_BOW.joinLateMs;
+        if (this.stroke.dir && this.stroke.dir !== dir) (this.used = 0), sounds.forEach((s) => s.bow?.({ kind: "change", aud: 1, ...(late ? { inNote: true } : {}) }));
         if (this.stroke.dir !== dir) this.stroke = { dir, t: this.stroke.dir ? tMs : this.tr.t0 };
       }
     }
@@ -187,7 +200,8 @@ export class BowHand {
       // (a thumb resting before its join, a prepared one: its way from the join on)
       const r = joinOf(j.out, j.away === 0 ? this.tr.away : this.tr.dir, tMs - j.at);
       if (r.kind === "carry") (j.done = true), say?.("⌒ BOW CARRIED ON: the same way along its bar (a slur)");
-      else if (r.kind === "change") (j.done = true), send({ kind: "change", aud: r.aud }), say?.(`⌒ BOW CHANGE at the join: the other way (${r.aud < 0.2 ? "a quick turn, nearly seamless" : r.aud < 1 ? "a short stall" : "a stall: a fresh attack"})`);
+      // D1563: read late (a slow start: the new note already sounding), the change is part of the note's onset, seamless as a turn.
+      else if (r.kind === "change") (j.done = true), send({ kind: "change", aud: r.aud, ...(AUDIBLE_BOW.on && tMs - j.at > AUDIBLE_BOW.joinLateMs ? { inNote: true } : {}) }), say?.(`⌒ BOW CHANGE at the join: the other way (${r.aud < 0.2 ? "a quick turn, nearly seamless" : r.aud < 1 ? "a short stall" : "a stall: a fresh attack"})`);
     }
     for (const e of evs) {
       // D1478 (fix C): under THE FREE BOW the stroke reader's turns are the bow changes (move), not the tracker's.
@@ -198,12 +212,20 @@ export class BowHand {
     }
     if (this.free) {
       // D1470: the bow's speed the level and the colour, one curve (bow.ts levelDbOf, colourOfDb).
-      this.free.step(tMs, this.tr.speed(tMs), (tMs - this.tr.t0) / 1000 >= MIN_HOLD_S);
+      const v = this.tr.speed(tMs);
+      if (this.biteOwed && sounds.length) (this.biteOwed = false), send({ kind: "bite" }), say?.("⚡ BOW: set down afresh, a new stroke");
+      if (this.rung && v > BOW.still) (this.rung = false), send({ kind: "bite" }), say?.("⚡ BOW: set moving again, a fresh stroke");
+      this.free.step(tMs, v, (tMs - this.tr.t0) / 1000 >= MIN_HOLD_S);
+      if (AUDIBLE_BOW.on && this.free.db < AUDIBLE_BOW.rungDb) this.rung = true;
       const db = this.levelAt(tMs);
       if (Math.abs(db - this.sentDb) > 0.1) {
         this.sentDb = db;
         send({ kind: "level", db });
       }
+      // D1527: a lifted bow rings off darkening, its colour held (no bow on the string: not the pp's airier bowing).
+      const rk = this.free.ringK;
+      if (Math.abs(rk - this.sentRing) > 0.01 || (rk === 0 && this.sentRing !== 0)) (this.sentRing = rk), send({ kind: "ring", k: rk });
+      if (rk > 0) return;
       const fc = colourOfDb(this.free.db);
       if (Math.abs(fc - this.sent) > 0.01) (this.sent = fc), send({ kind: "colour", c: fc });
       return;
@@ -227,6 +249,6 @@ export class BowHand {
     const o = outBowOf(this.tr, tMs);
     if (!o || !this.free) return o;
     this.settle();
-    return { ...o, db: this.free.db, sdir: this.stroke.dir, strokeT: this.stroke.t, used: this.used, ...(this.side ? { side: this.side } : {}) };
+    return { ...o, db: this.free.db, ...(this.free.resting ? { rested: true } : {}), sdir: this.stroke.dir, strokeT: this.stroke.t, used: this.used, ...(this.side ? { side: this.side } : {}) };
   }
 }

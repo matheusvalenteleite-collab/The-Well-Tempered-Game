@@ -4,7 +4,7 @@ import type { Held } from "./held.ts";
 import { PAD_SPLIT, SWEEP_STEP } from "./scoring.ts";
 import { bowedNow, BowHand, freeBowNow } from "../bowing.ts";
 import { keysFreed, keysMoreNow, keysNow, keysShake, keysSide, keysWritten } from "./thumb-keys-play.ts";
-import { relaxDb } from "../../touch/bow.ts";
+import { AUDIBLE_BOW, relaxDb } from "../../touch/bow.ts";
 import { BAR, dynamic, levelOf } from "../protos.ts";
 import { MECH } from "../mechanics.ts";
 import { fxNow, GuitarHand, guitarNow } from "../guitaring.ts";
@@ -41,7 +41,7 @@ export function down(self: ProtoGame, id: number, c: Contact, ts: number) {
   // D1470 (THE FREE BOW): a détaché note starts at its line's level, drifting back to today's since its last note let go.
   if (bowedNow() && self.proto.layout === "bars") {
     const lb = freeBowNow() ? self.lastBow[h.k] : undefined;
-    h.bow = new BowHand(self.evMs(), h.land * c.w * BAR, c.w * BAR, null, freeBowNow() ? relaxDb(lb?.db ?? 0, lb ? self.evMs() - lb.ms : 0) : undefined, c.side);
+    h.bow = new BowHand(self.evMs(), h.land * c.w * BAR, c.w * BAR, null, freeBowNow() ? (lb?.rested && AUDIBLE_BOW.on ? 0 : relaxDb(lb?.db ?? 0, lb ? self.evMs() - lb.ms : 0)) : undefined, c.side, self.tracks[h.k]?.voice === self.f.voices.length - 1);
   }
   // D1061 (MECH.guitar): the thumb's pick and bend from its landing (strength across its bar).
   if (MECH.guitar && self.proto.layout === "bars" && guitarNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch)) h.guitar = new GuitarHand(self.evMs(), h.land, c.w * BAR, fxNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch));
