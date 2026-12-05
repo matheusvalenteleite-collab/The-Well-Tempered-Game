@@ -25,6 +25,7 @@ import { chordOf, type LaneNote, sweep } from "../../touch/lanes.ts";
 import type { ProtoGame } from "../proto-game.ts";
 import { sungAt } from "../../touch/sung.ts";
 import { bandPhraseDb } from "../../touch/band-phrase.ts";
+import { FRENCH, spreadDelay, tenueLength } from "../../touch/french-manner.ts";
 import type { OtherNote } from "../../touch/voice-mode.ts";
 
 /** One frame: the beat (or the band) and the others scheduled ahead; the window panned; notes gone by marked missed. True at the end. */
@@ -204,7 +205,9 @@ export function step(self: ProtoGame): boolean {
     const sh0 = self.shapes[self.nextOther - 1];
     // D612: a low brass note's length capped (never a joined one: the reading's slurs and ties as they are).
     const cap = !n.band && sh0.art !== "join" && sh0.art !== "syllable" && !sh0.over ? self.lengthCaps?.get(`${n.voice}:${n.on}`) : undefined;
-    const sh = cap !== undefined && cap < sh0.hold ? { ...sh0, hold: cap } : sh0;
+    const sh1 = cap !== undefined && cap < sh0.hold ? { ...sh0, hold: cap } : sh0;
+    // D1451 (listening page only, FRENCH.band off in the game): the accompaniment's chords spread from the bass, its broken chords ringing.
+    const sh = FRENCH.band && !n.band ? frenchShape(self.f, n, sh1, self.ornaments.has(`${n.voice}:${n.on}`)) : sh1;
     // D302: a joined note held over the next one's onset (sh.over), crossfaded into it.
     // D328: a sound held over a point where the band may wait, scheduled longer, stopped once it is settled.
     const hx = self.bandT ? self.bandT.crossing(n.on, n.on + n.dur * sh.hold) : -1;
@@ -482,4 +485,12 @@ export function sweepMisses(self: ProtoGame, now: number, before = Infinity) {
 /** D1287: a sustained synthesized patch (oscillators, no recording, no pipe, not plucked): its ornaments can be one tone (SYNTH_TRILL.oneTone). */
 export function oneToneSynth(pt: Patch | null | undefined): boolean {
   return !!pt && !pt.sample && !pt.pipe && !!pt.osc?.length && pt.amp.s > 0 && !pt.vox;
+}
+
+/** D1451: a band note's shape in the French manner (listening page only): its onset spread (nudge), its length held as a tenue (hold). */
+function frenchShape<S extends { nudge: number; hold: number }>(f: ProtoGame["f"], n: { voice: number; on: number; dur: number }, sh: S, ornamented: boolean): S {
+  const pos = inBar(f, n.on);
+  const nudge = sh.nudge + spreadDelay(f, n.voice, n.on, pos === 0);
+  const len = ornamented ? n.dur : tenueLength(f, n.voice, n.on, n.dur, n.on - pos + f.barTicks);
+  return { ...sh, nudge, hold: len > n.dur ? len / n.dur : sh.hold };
 }

@@ -10,6 +10,7 @@ import ornamentsData from "../../data/wtc/ornaments.json" with { type: "json" };
 import { keySteps, MORDENT_NOTE_S, mordentUnit, ornamentUnit, realise, TRILL_SETTLE, trillUnit } from "../music/ornaments.ts";
 import { MECH } from "../bench/mechanics.ts";
 import { parsePitch } from "../music/pitch.ts";
+import { FRENCH, frenchParts } from "./french-manner.ts";
 import { beatOf, type TouchFugue, type TouchNote } from "./fugue.ts";
 import type { FreeKind } from "./free-ornament.ts";
 
@@ -141,7 +142,9 @@ export function realiseNote(f: TouchFugue, o: Ornament, on: number, dur: number,
   const steps = contextSteps(f, on, midi, o.signs);
   const nachschlag = /[TtODU]/.test(o.signs) && !o.signs.includes("R") && nachschlagAt(f, on, midi, dur, bpm);
   const parts = realise({ midi, at: on / q, dur: dur / q }, o.signs, o.graces, { unit: ornamentUnit(bpm / 2), quick: mordentUnit(60 / bpm), trillUnit: trillUnit(60 / bpm, MECH.trillPerSecond), settle: MECH.trillSettle, prevMidi, ...steps, diatonic: true, nachschlag });
-  return parts.map((p) => [Math.round(p.at * q), Math.max(1, Math.round(p.dur * q)), p.midi]);
+  const ticks = parts.map((p): [number, number, number] => [Math.round(p.at * q), Math.max(1, Math.round(p.dur * q)), p.midi]);
+  // D1450 (listening page only, FRENCH.ornaments off in the game): the same notes in the French manner.
+  return FRENCH.ornaments ? frenchParts(ticks, o.signs, on, dur, midi, 60 / bpm / q, o.graces.length) : ticks;
 }
 
 /**
