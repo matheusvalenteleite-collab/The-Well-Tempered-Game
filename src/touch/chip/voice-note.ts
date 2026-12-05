@@ -193,8 +193,8 @@ export function voiceNote(self: Chip, midi: number, at: number, dur: number, v: 
   const synth = p.hands && dg ? handsChip(self, { p, o, dg, timbre: v.timbre, vib: xvib, vibLfo: xvib ? ((lfos0[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: end - t > 0.45 ? 9 : 0, t, lfos: vibs, bag, live: () => !stopped }) : undefined;
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
-    src.connect(g).connect(pan).connect(self.busOf(p, v.patch));
-  } else src.connect(g).connect(self.busOf(p, v.patch));
+    src.connect(g).connect(pan).connect(self.busOf(p, v.patch, midi));
+  } else src.connect(g).connect(self.busOf(p, v.patch, midi));
   self.send(pan ?? g, p.room, bag);
   o.start(t);
   halt(o, end + 0.05);

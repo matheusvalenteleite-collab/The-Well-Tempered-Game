@@ -334,6 +334,45 @@ export const breathGain = (s: number) => 10 ** ((BREATH_DB * clampS(s)) / 20);
 export const breathTone = (s: number) => BREATH_TONE_DB * clampS(s);
 export const breathVib = (base: number, s: number) => Math.max(0, base + BREATH_VIB_CENTS * Math.max(0, clampS(s)));
 
+/**
+ * D1751, THE FREE BREATH (MECH.freeBreath): the held sway a real messa di voce (D1383: the player's loudness free), per
+ * instrument and register as its players can (D1108): a flute swells most in its upper octaves and cannot be loud low nor
+ * very soft high; an oboe's lowest notes will not go very soft; a clarinet fades to nothing. `up`/`down`: dB at the sway's
+ * edges; `tone`: the brightness following (louder brighter, the overblown edge; softer rounder), dB at the edges.
+ */
+export interface BreathRange {
+  up: number;
+  down: number;
+  toneUp: number;
+  toneDown: number;
+}
+export const FREE_BREATH = {
+  flute: { up: 8, down: 10, lowMidi: 67, lowUp: 4, highMidi: 81, highDown: 6 },
+  oboe: { up: 9, down: 8, lowMidi: 62, lowDown: 4 },
+  clarinet: { up: 9, down: 12 },
+  bassoon: { up: 8, down: 8 },
+  other: { up: 7, down: 8 },
+  toneUp: 6,
+  toneDown: 4,
+};
+/** The free breath's range for a recording (Patch.sample) at `midi` (an alto flute's registers a fourth lower). */
+export function breathRangeOf(sample: string | undefined, midi: number): BreathRange {
+  const F = FREE_BREATH, n = (sample ?? "").toLowerCase();
+  let up: number, down: number;
+  if (n.includes("flute")) {
+    const shift = n.includes("alto") ? 5 : 0, f = F.flute;
+    up = midi + shift < f.lowMidi ? f.lowUp : f.up;
+    down = midi + shift > f.highMidi ? f.highDown : f.down;
+  } else if (n.includes("oboe")) (up = F.oboe.up), (down = midi < F.oboe.lowMidi ? F.oboe.lowDown : F.oboe.down);
+  else if (n.includes("clarinet")) (up = F.clarinet.up), (down = F.clarinet.down);
+  else if (n.includes("bassoon")) (up = F.bassoon.up), (down = F.bassoon.down);
+  else (up = F.other.up), (down = F.other.down);
+  return { up, down, toneUp: F.toneUp * (up / F.flute.up), toneDown: F.toneDown };
+}
+/** D1751: the free breath's level (dB) and brightness (dB) at sustain value s. */
+export const freeBreathDb = (r: BreathRange, s: number) => (clampS(s) >= 0 ? r.up * clampS(s) : r.down * clampS(s));
+export const freeBreathTone = (r: BreathRange, s: number) => (clampS(s) >= 0 ? r.toneUp * clampS(s) : r.toneDown * clampS(s));
+
 /** D385: the line around a landing on the piano: the reading's level here (`lineDb`) and an accent's weight in the strong zone (`accentDb`). */
 export interface LineAt {
   lineDb?: number;

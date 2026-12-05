@@ -3,6 +3,9 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Designing (Visuals, gameplay, direction): the band room becomes the gameplay background (owner, 5 December 2026; Mizler, Sonnet, mock-ups after the picker build, D1790-D1799)
+The owner: "band room design is the basis for what i want visual background of gameplay to be in the future. i.e. you see the group playing including yourself, in a way that doesn't get in the way of the playable aspects of the game which you ought to track visually." A standing direction for the stage visuals. Action: 2-3 mock-ups first (the band animating, the player's own character among them, the playable layer fully legible; no words, no strobe), then the owner chooses.
+
 ## Building (Sound, articulation): FIGURE RULES per piece, default only where it fits (owner, 5 December 2026; Agricola 3, Sonnet, dev, D1780-D1789)
 The owner: "make figure rules default for where it fits, and off for where game is better." Action: per-piece verdict table (docs/research/thin-textures/PER-PIECE-DEFAULT.md), starting from the 12 density flags; per-piece default; READING chip kept; release 3.87.
 
@@ -12,6 +15,9 @@ The owner: "when you choose psych for a two part piece, you get an additional po
 ## Building (Menus): "NEW" button with an update digest by version; fuller digest in developer mode (owner, 5 Dec; D1720; Mattheson, Sonnet, branch claude/whats-new)
 
 ## Importing (Pieces): batch 3, trio sonatas 525-530 and 1036-1040 (owner, 5 Dec: "we can start some importing work in here as well"; D1671; Walther, Sonnet, branch claude/batch3-trio-sonatas, running list docs/reports/BWV-IMPORT-BATCH3.md; merged after layout A)
+
+## Long run, always open (Film): GLIMPSES, a film-mode excerpt with sound every hour for the owner (5 Dec, D1800)
+The film crew posts one excerpt per hour (08:17-23:17 Madrid) on a single Glimpses artifact page, newest first; listening first, then the visual. Owner asked for every 30 minutes; the scheduler's minimum is one hour.
 
 ## Long run, always open (Film): raw material for a documentary, "like Get Back" (owner, 5 December 2026, D1670)
 A Sonnet "film crew" session archives each day on branch claude/film-archive, folder docs/film/: chronicle with the owner's exact words, scene candidates, screenshots and a short video of each new live version. The owner may add phone videos or voice notes in docs/film/owner/. Later options, not chosen yet: a weekly narrative by Opus; a backfill of the story so far; a brief for a human crew.
@@ -26,7 +32,7 @@ Hasse 2 (5 Dec, D1661): the skip already exists (the optional REPEAT key, develo
 ## Standing (Pieces): the owner's stars, docs/owner/STARS.md (owner, 5 December 2026)
 When the owner calls a piece promising, add it to docs/owner/STARS.md with his words; starred pieces go first through print check, voice split and dressing. First two: English Suite 3 Prelude (the long zoom-out camera, keep it) and English Suite 6 Gigue.
 
-## Building (Pieces, voices, high; Spitta, Sonnet, branch claude/suite-voice-split, D1730-D1739): suite gigues and other three-part movements imported as two voices (owner, 5 December 2026)
+## Building (Pieces, voices, high; Spitta, Sonnet, branch claude/suite-voice-split, D1730-D1739): suite gigues and other three-part movements. 8 fugal gigues MERGED to dev 5 Dec (D1730); next 826-6 and 828-1; chordal dances wait for a call on which lines are playable (stage 2 proposal in docs/reports/SUITE-VOICE-SPLIT.md) imported as two voices (owner, 5 December 2026)
 The owner: "many pieces which are obviously three-part sinfonias like the gigues in most partitas and suites, were mistreated as two voice." Checked: every suite movement of batch 1 (BWV 806-811, 812-815, 817, 825-830; D1540) is in data/touch/more-bach.json with 2 voices, one per staff, because the source files are two-staff keyboard scores. Action: split each staff into its real voices (the fugal gigues first: three voices, sometimes four), as done for the WTC; machine-check the split against the print; fold into stage 2 (Repair) of the ALL-BACH plan so later imports split by texture, not by hand.
 
 ## Idea (Listen mode): mixers and effects, as in the Ableton mode (owner, 5 December 2026)

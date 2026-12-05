@@ -152,8 +152,8 @@ export function singNote(self: Chip, midi: number, at: number, dur: number, v: V
   const dyn = bag.add(ctx.createGain());
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
-    tail.connect(g).connect(dyn).connect(pan).connect(self.busOf(p, pt));
-  } else tail.connect(g).connect(dyn).connect(self.busOf(p, pt));
+    tail.connect(g).connect(dyn).connect(pan).connect(self.busOf(p, pt, midi));
+  } else tail.connect(g).connect(dyn).connect(self.busOf(p, pt, midi));
   self.send(pan ?? dyn, p.room, bag);
   self.fxSend(pan ?? dyn, pt.send, bag);
   o.start(t);

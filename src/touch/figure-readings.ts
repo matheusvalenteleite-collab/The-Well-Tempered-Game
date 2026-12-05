@@ -8,6 +8,7 @@
  * the plucked bands the plucked ones (no slurs: a fresh pluck per note, breaths only), every other sound the period values.
  */
 import type { Reading } from "./readings.ts";
+import { GAME_DEFAULT } from "./figure-defaults.ts";
 
 export const FIGURES_KEY = "tb-figures-v1";
 /** D1583: the bands of plucked strings alone (a fresh pluck per note). */
@@ -23,23 +24,49 @@ export function loadFigureReadings(): Promise<void> {
   loading.catch(() => (loading = null));
   return loading;
 }
-let chosen: boolean | null = null;
-/** D1650: whether this device plays by FIGURE RULES: the default for every player (stored "0" = the player chose THE GAME'S). */
-export function figuresChosen(): boolean {
-  if (chosen === null) {
-    try {
-      chosen = localStorage.getItem(FIGURES_KEY) !== "0";
-    } catch {
-      chosen = true;
-    }
-    if (chosen) void loadFigureReadings();
-  }
-  return chosen;
-}
-export function chooseFigures(on: boolean) {
-  chosen = on;
+/** D1780: an explicit choice for every piece at once (tests, and a 3.86 device that stored "0"); null = each piece's own default. */
+let chosen: boolean | null | undefined;
+/** D1780: the pieces this device chose a reading for by the READING chip (stored). */
+let perPiece: Record<string, boolean> | null = null;
+export const FIGURES_PIECE_KEY = "tb-figures-piece-v1";
+function readStore() {
+  if (chosen !== undefined) return;
+  chosen = null;
+  perPiece = {};
   try {
-    localStorage.setItem(FIGURES_KEY, on ? "1" : "0");
+    if (localStorage.getItem(FIGURES_KEY) === "0") chosen = false;
+    for (const [k, v] of Object.entries(JSON.parse(localStorage.getItem(FIGURES_PIECE_KEY) ?? "{}") as Record<string, unknown>)) if (typeof v === "boolean") perPiece[k] = v;
+  } catch {
+    /* no storage or a bad value: the defaults */
+  }
+}
+/** D1780: whether FIGURE RULES is this piece's default on this sound (data: figure-defaults.ts). */
+export function figuresDefault(id: string, sound: string | null | undefined, notPeriod: (s?: string | null) => boolean): boolean {
+  return !GAME_DEFAULT[id]?.includes(figuresFor(sound, notPeriod));
+}
+/** D1780: whether this device plays the piece by FIGURE RULES now: the chip's choice for the piece, else the all-pieces choice, else the default. */
+export function figuresOn(id: string, sound: string | null | undefined, notPeriod: (s?: string | null) => boolean): boolean {
+  readStore();
+  const on = perPiece![id] ?? chosen ?? figuresDefault(id, sound, notPeriod);
+  if (on) void loadFigureReadings();
+  return on;
+}
+/** The all-pieces choice (false: THE GAME'S everywhere; null: each piece's default). */
+export function figuresChosen(): boolean {
+  readStore();
+  return chosen ?? true;
+}
+/** D1780: a piece's reading chosen by the chip (on = FIGURE RULES), or with no id every piece's (true clears all choices: each default again). */
+export function chooseFigures(on: boolean, id?: string) {
+  readStore();
+  if (id) perPiece![id] = on;
+  else {
+    chosen = on ? null : false;
+    perPiece = {};
+  }
+  try {
+    if (!id) localStorage.setItem(FIGURES_KEY, on ? "1" : "0");
+    localStorage.setItem(FIGURES_PIECE_KEY, JSON.stringify(perPiece));
   } catch {
     /* no storage: this page only */
   }
@@ -52,7 +79,7 @@ export const figuresFor = (sound: string | null | undefined, notPeriod: (s?: str
   sound && PLUCKED_FIGURES.has(sound) ? "figuresPlucked" : notPeriod(sound) ? "figuresModern" : "figures";
 /** The FIGURE RULES reading a piece plays by on a sound (null: not chosen, no such piece, or not yet loaded). */
 export function figureReading(id: string, sound: string | null | undefined, notPeriod: (s?: string | null) => boolean): Reading | null {
-  if (!figuresChosen()) return null;
+  if (!figuresOn(id, sound, notPeriod)) return null;
   return FIGURE_READINGS.get(id)?.[figuresFor(sound, notPeriod)] ?? null;
 }
 /** The pieces tools/touch/readings.ts wrote FIGURE RULES for (test/d1584-figure-readings checks the list against the data). */
