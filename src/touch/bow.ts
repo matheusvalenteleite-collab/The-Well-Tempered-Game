@@ -300,6 +300,8 @@ export interface OutBow {
   sdir?: -1 | 0 | 1;
   side?: "left" | "right";
   strokeT?: number;
+  /** D1520: the share of the bow used so far (a seamless bow carried on keeps it; a bow change starts a fresh one). */
+  used?: number;
 }
 /** The bow giving way, read from its tracker at the landing (none: no bow there, today's join). */
 export const outBowOf = (b: BowTracker | undefined, t: number): OutBow | null => (b ? { moving: b.moving(t), dir: b.dir, stillMs: b.stillMs(t), colour: b.colour(t) } : null);
@@ -484,7 +486,54 @@ export const PASS = {
 } as const;
 
 /** D1478, D1495: the three joins. flow: one bow, seamless; change: a bow change on the string (détaché); lifted: a lifted bow change. (D1478's louré, a pressed slur, is parked: D1495.) */
-export type PassKind = "flow" | "change" | "lifted";
+export type PassKind = "flow" | "change" | "lifted" | "turn";
+
+/**
+ * D1520, THE BOW'S LENGTH (THE FREE BOW; docs/reports/STRINGS-CONTINUOUS-BOW.md). A real bow lasts a few seconds: about eight at a
+ * medium level, longer soft, shorter loud. A seamless bow carried from note to note (Both> or Both<, D1495) uses it up; when it is
+ * used up the bow is turned, quietly ("turn"), on the next written note, never inside a held one (a held note is never re-struck)
+ * and never softer after (the turn's dip is the bow change's own, then back to the player's level, D1383). "endless": no length
+ * (before D1520); "a": the turn as soon as the bow is used up; "b" (the developer view's): from `nearShare` of the bow on, the turn
+ * waits for the first natural spot (bowSpotOf), at the latest when the bow is used up.
+ */
+export type BowLengthMode = "endless" | "a" | "b";
+export const BOW_LENGTH = {
+  mode: "b" as BowLengthMode,
+  /** Seconds of one bow at the free bow's level 0 (a medium level), halved for every `halfDb` louder, within [minS, maxS]. */
+  midS: 8,
+  halfDb: 6,
+  minS: 2.5,
+  maxS: 20,
+  nearShare: 0.6,
+  /** The turn's audibility (bowChangeShape): a brief, light lift at the new note, heard but quick (the page's check: about as deep as a supple real bow change). */
+  aud: 0.5,
+  /** A leap: this many semitones or more (a fourth). */
+  leapSemis: 5,
+};
+/** D1520: the share of a bow used a second at the free bow's level `db`. */
+export const bowUseRate = (db: number): number => 1 / Math.max(BOW_LENGTH.minS, Math.min(BOW_LENGTH.maxS, BOW_LENGTH.midS * 2 ** (-db / BOW_LENGTH.halfDb)));
+/** D1520: where a new note stands in the music: on a beat, after a longer note, a leap from the note before. */
+export interface BowSpot {
+  beat: boolean;
+  /** The note given way to's length and pitch, and the new note's. */
+  prevS?: number;
+  prevMidi?: number;
+  noteS?: number;
+  midi?: number;
+}
+/** D1520: a natural spot for a bow change: the new note on a beat, after a note longer than it, or a leap of a fourth or more. */
+export function bowSpotOf(sp: BowSpot | undefined): "beat" | "long" | "leap" | null {
+  if (!sp) return null;
+  if (sp.prevMidi !== undefined && sp.midi !== undefined && Math.abs(sp.midi - sp.prevMidi) >= BOW_LENGTH.leapSemis) return "leap";
+  if (sp.prevS !== undefined && sp.noteS !== undefined && sp.prevS > sp.noteS * 1.2) return "long";
+  return sp.beat ? "beat" : null;
+}
+/** D1520: whether a seamless pass with `used` of the bow gone turns the bow here. */
+export function bowRunsOut(mode: BowLengthMode, used: number, sp: BowSpot | undefined): boolean {
+  if (mode === "endless") return false;
+  if (used >= 1) return true;
+  return mode === "b" && used >= BOW_LENGTH.nearShare && bowSpotOf(sp) !== null;
+}
 
 /**
  * D1478, D1495 (the owner's simple rule, 5 Dec), THE PASS CLASSIFIER. `path` the hand-over (+1 left thumb to right, -1 right to
