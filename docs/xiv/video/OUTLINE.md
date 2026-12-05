@@ -9,35 +9,39 @@ proposed a combination, where, and what it sounds like.
 The outline is also a research plan. "Established" below means in the repository's data or checked by an earlier
 session; everything else is unverified. Priorities:
 
-1. **Nottebohm 1881, first hand** (IMSLP; needs a human past the check): title, venue, original pagination, his
-   examples as he prints them. Our clips N1-N5 and B9-B11 are second-hand reconstructions. Highest priority:
-   sections 4-8 rest on him.
+1. **Nottebohm, first hand**: still not read. Tried 5 Dec: IMSLP search returned only a bot check; the four
+   *Bach-Jahrbuch* PDFs fetched as unreadable compressed streams. Secondary sources give "J. S. Bach's letzte Fuge",
+   *Musik-Welt* 1880/81, Nr. 20 and 21, pp. 232-236 and 244-246 (reprinted in Thomas Daniel, *Bachs unvollendete
+   Quadrupelfuge*, Köln 2010): **unconfirmed**; the repository's "1881" conflicts with "1880/81". Needs a human to
+   open the IMSLP page, or a text export of the PDFs. Our clips N1-N5 and B9-B11 are second-hand reconstructions.
+   Highest priority: sections 4-8 rest on him.
 2. **The autograph and the print**: P 200 (Beilage 3 for the last page) against the 1751 print. Check bars 233-239,
    every bar number cited in section 3 (the inventory's numbers were never rechecked against a score), and what the
    print says at the break (C. P. E. Bach's note; not yet read in this project).
-3. **Tovey**, *Companion to "The Art of Fugue"* and his completion: nothing read. Need the book (scan or library):
-   date, the pages on the fourth subject, his combinations in notes.
-4. **Riemann's edition**: title page, publisher, date, his preface; whether his is the first printed completion.
-5. **The Obituary (1754)**: full reference and the exact wording at p. 168; which fugue it means (the four readings
-   in L3 are not recorded with authors in the repository).
+3. **Tovey**: the IMSLP page "Invertible Fugue on Four Subjects" is now read (see key): first published 1931, OUP,
+   as an appendix to his edition of the *Art of Fugue* (not the *Companion*). Still needed: his notes and his text
+   on the fourth subject; the IMSLP scores (Rectus, Inversus, 6 pp. each) are public domain and can be read.
+4. **Riemann's edition**: IMSLP's page says "London: Augener, 1895"; only a summary of the page was read, so
+   publisher and date are **half-verified**. Still needed: title page, his preface, file number (1026912 or
+   1026913), and whether his is the first printed completion.
+5. **The Obituary (1754)**: reference and wording at p. 168 now confirmed from an archive.org OCR (see key). Still
+   needed: a look at the scan for exact spelling, and which fugue it means (the four readings in L3 are not
+   recorded with authors in the repository).
 6. **The layering literature** (Hughes's thesis, Büsing, Daniel, Butler, MacKnight, Milka, Wolff): authors, titles,
    years, pages for each claim that section 11 would attribute.
 7. **Other completions** (Moroney 1989, Göncz, Korsyn, Walcha): not in the outline yet; decide whether any belongs.
 8. **The theme's forms**: the 12-note form (Contrapunctus 1) and the 14-note form (Contrapunctus 5): check against the
    score, and who first proposed the 14-note form in this context (the clips credit Rechtsteiner's endnote e).
 
-## Questions for the owner (at most 5)
+## Questions (open ones for the owner; (1) and (5) wait until the research is done)
 
 1. **One video or a series?** As planned the running time is about 28 minutes. Recommended: one long video that can
    be cut at sections 7 and 11 into three parts, if you prefer.
-2. **Tovey.** Nothing of his is in the repository (`data/xiv/completions/tovey.json` holds no notes). Can you supply
-   scans or photographs of his *Companion* pages, so that section 9 can be heard and cited by page? Until then it is
-   spoken only.
-3. **Nottebohm at first hand.** The clips cite his page numbers (pp. 2, 3, 7, 8) as the repository recorded them,
-   apparently from Rechtsteiner's re-edition, not from the 1881 printing. May a session read the IMSLP file
-   (needs a human past the check) so that title, venue and pages can be written correctly?
-4. **The machine's verdicts.** Recommended: leave them out entirely, as above. Say if you want even a plain
-   "this one has two parallel fifths" in the commentary on Nottebohm's change (N3).
+2. **Tovey** (the coordinator asks the owner). Can the owner supply scans or photographs of his text, so that
+   section 9 can be heard and cited by page? The IMSLP scores can be read without help; his prose cannot.
+3. **Nottebohm at first hand.** Settled in principle (read the IMSLP file), but a bot check blocks the session:
+   a human needs to open it, or paste a text export.
+4. **Settled:** no machine verdicts anywhere in the video.
 5. **Section 11 and the finale.** Which form of the theme (12-note, Contrapunctus 1; 14-note, Contrapunctus 5) do you
    want as the default? Only your ear decides (the project's rule); sections 8 and 11 give the clips to compare.
 
@@ -46,17 +50,24 @@ session; everything else is unverified. Priorities:
 - **Autograph** P 200 (Beilage 3 for the last page): bars 1-239; the fragment breaks off at 239 (REVIEW-1 §1.1; the
   1751 print stops at 233).
 - **Obituary** (1754), p. 168, "4 Themata" in "allen 4 Stimmen", then inverted "Note für Note": checked in the print
-  by an earlier session (REVIEW-1 §1.5). Full venue (Mizler's *Musikalische Bibliothek*, vol. 4, part 1, Leipzig 1754,
-  authors C. P. E. Bach and J. F. Agricola) is from memory: **[to verify]**.
-- **Nottebohm**, 1881: the article proposing the main theme as the fourth subject. Exact title, venue and original
-  pagination **[to verify]**. Page numbers below are the clips' own (re-edition; Rechtsteiner's endnote e is the
+  by an earlier session (REVIEW-1 §1.5). **Verified 5 Dec** against an archive.org OCR of Mizler (ed.), *Musikalische
+  Bibliothek* IV/1 (Leipzig 1754), printed p. 168 (item 8, *Die Kunst der Fuge*): "die letzte, welche 4 Themata
+  enthalten, und nachgehends in allen 4 Stimmen Note für Note umgekehrt werden sollte". The OCR is noisy ("Rote",
+  "umgekebret"), so the spelling is to be checked on the scan. Authorship (C. P. E. Bach and Agricola) and the
+  Bach-Jahrbuch 17 (1920) reprint pages: **[to verify]**.
+- **Nottebohm**: the article proposing the main theme as the fourth subject. Secondary sources only: "J. S. Bach's
+  letzte Fuge", *Musik-Welt* 1880/81, Nr. 20-21, pp. 232-236, 244-246 **[to verify]**; the repository's "1881" is
+  unreconciled with this. Page numbers below are the clips' own (re-edition; Rechtsteiner's endnote e is the
   editor's, not Nottebohm's).
-- **Riemann**, edition of the *Kunst der Fuge*, 1895, with his own ending, bars 240-288 (IMSLP 1026913; retyped by
-  Ryoichi Kazumi, CC BY 4.0). Publisher and exact title **[to verify]**. (His *Analysis of Bach's WTC*, trans.
+- **Riemann**, edition of the *Kunst der Fuge*, 1895, with his own ending, bars 240-288 (IMSLP file 1026912 or 1026913 **[to verify]**; "Complete Score", 17 pp.,
+  retyped by Ryoichi Kazumi). IMSLP's source line reads "edition by Riemann (London: Augener, 1895)" (summary of the
+  page only; **half-verified**). Exact title **[to verify]**. (His *Analysis of Bach's WTC*, trans.
   Shedlock, is a different book: do not cite it here.)
-- **Tovey**, Donald Francis, *A Companion to "The Art of Fugue"* (Oxford University Press; 1931 per the project's
-  literature list, "partly unverified"), with his completion of the last fugue: **[to verify]** date, pages, edition.
-  Not read in this project; every statement about his combinations stays "[to verify]" until a scan is supplied.
+- **Tovey**, Donald Francis, "Invertible Fugue on Four Subjects", first published 1931, Oxford: Oxford University
+  Press, as an appendix to his edition of *Die Kunst der Fuge* (**verified** on the IMSLP page; scores Rectus and
+  Inversus, 6 pp. each, public domain; the *Companion* title in the project's list is a different book, **[to verify]**
+  whether it says anything on this). His notes and text are not read; every statement about his combinations
+  stays "[to verify]" until they are.
 - **Others named in REVIEW-1 / PLAN-4R** (Wolff on the autograph; Butler, Hughes, MacKnight, Daniel, Milka, Büsing on
   the length and the layering): cited by name only, **[to verify]** every title and page before any is spoken.
   Modern completions compared by Paz, Knights, Padilla and Tidhar, *Empirical Musicology Review* 17/1 (2023): 2-10
@@ -186,11 +197,11 @@ speech.
 - **Heard:** nothing yet. Placeholder for his completion if a scan is supplied (question 2).
 - **Said:** Tovey brings the main theme back as the fourth subject; his is the best known of the old completions.
   Say only what can be quoted: nothing is quoted until verified.
-- **Cite:** Tovey, *A Companion to "The Art of Fugue"* (Oxford University Press, 1931 **[to verify]**), pages
-  **[to verify]**. Not read here.
+- **Cite:** Tovey, "Invertible Fugue on Four Subjects" (Oxford: OUP, 1931, appendix to his edition of *Die Kunst der
+  Fuge*; verified on IMSLP), pages **[to verify]**. Scores readable on IMSLP; his prose not read here.
 
-- **Established:** Nothing: not read.
-- **Research needed:** The whole of it: book, completion, date, pages, what he combines and how.
+- **Established:** title, publisher, year and public-domain scores (IMSLP). Nothing of what he combines.
+- **Research needed:** read the IMSLP scores (what he combines and how); his notes or text, pages.
 
 ### 10. Riemann's completion (4:00)
 - **Heard:** R1 (theme on top at 255, S2's head rewritten), R2 (theme in the tenor, 261), R3 (in the bass in G minor,
@@ -198,8 +209,8 @@ speech.
   extract only).
 - **Said:** the first printed completion of the fugue as a quadruple fugue, built entry by entry. The violet notes
   in the clips are Riemann's free notes, not subject notes: the video says so in speech, as the page does.
-- **Cite:** Riemann, ed. 1895, bars 255:1-261:1, 261:2-269:1, 269:1-279:1, 279:1-289:2 (clips R1-R4), IMSLP 1026913
-  **[title and publisher to verify]**. "First printed completion": **[to verify]** before saying it.
+- **Cite:** Riemann, ed. 1895, bars 255:1-261:1, 261:2-269:1, 269:1-279:1, 279:1-289:2 (clips R1-R4), IMSLP 1026912/1026913
+  **[title to verify; publisher half-verified: Augener, London]**. "First printed completion": **[to verify]** before saying it.
 
 - **Established:** The notes of R1-R4 retyped by Ryoichi Kazumi (CC BY 4.0) from IMSLP 1026913; bar ranges as in the clips.
 - **Research needed:** Edition title page, publisher, date; Riemann's own words on his ending; check the retyping against the scan; whether it is the first printed completion.
