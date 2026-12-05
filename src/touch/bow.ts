@@ -300,6 +300,8 @@ export interface OutBow {
   sdir?: -1 | 0 | 1;
   side?: "left" | "right";
   strokeT?: number;
+  /** D1520: the share of the bow used so far (a seamless bow carried on keeps it; a bow change starts a fresh one). */
+  used?: number;
 }
 /** The bow giving way, read from its tracker at the landing (none: no bow there, today's join). */
 export const outBowOf = (b: BowTracker | undefined, t: number): OutBow | null => (b ? { moving: b.moving(t), dir: b.dir, stillMs: b.stillMs(t), colour: b.colour(t) } : null);
@@ -470,11 +472,6 @@ export const PASS = {
   maxS: 0.25,
   /** The note given way to keeps sounding this long while the pass is undecided (a slur's own overlap), then slurs out. */
   holdS: 0.05,
-  /** The louré: a swell of loureDb over about loureShare of the note (within loureMinS..loureMaxS), then back; never a dip. */
-  loureDb: 5,
-  loureShare: 1 / 5,
-  loureMinS: 0.08,
-  loureMaxS: 0.25,
   /** The lifted bow change: the new note set down gapS after the landing (at most gapShare of the note; at least minGapS after the decision), with a bite; a note under spiccS the spiccato. */
   gapS: 0.06,
   gapShare: 0.25,
@@ -483,34 +480,81 @@ export const PASS = {
   /** A stroke's own character: down-bow heavier at its start and easing at an even speed, up-bow lighter and growing (dB, s). */
   startDb: 1.5,
   startTau: 0.2,
-  driftDbPerS: 0.8,
+  /** D1495: the easing (down-bow) or growing (up-bow) peaks driftMaxDb at driftPeakS and then settles back, so a long seamless bow (Both> or Both<) does not drift ever further: the two directions stay level with each other. */
+  driftPeakS: 1.2,
   driftMaxDb: 1.5,
 } as const;
 
-/** D1478: the four joins. flow: one bow, seamless; loure: one bow, each note gently pressed; change: a bow change on the string (détaché); lifted: a lifted bow change. */
-export type PassKind = "flow" | "loure" | "change" | "lifted";
+/** D1478, D1495: the three joins. flow: one bow, seamless; change: a bow change on the string (détaché); lifted: a lifted bow change. (D1478's louré, a pressed slur, is parked: D1495.) */
+export type PassKind = "flow" | "change" | "lifted" | "turn";
 
 /**
- * D1478, THE PASS CLASSIFIER. `path` the way the music travels across the phone (+1 left thumb to right, -1 right to left); `out`
- * the outgoing thumb's last stroke (screen: +1 →, -1 ←; 0 none ever); `inn` the incoming thumb's first stroke (0 none in the window).
- * The same way both: a slur, seamless when it follows the path (flow), pressed when against it (louré). Opposite ways: the thumbs
- * converging (the outgoing one moving along the path, toward the other) a bow change on the string; diverging, a lifted one. A thumb
- * that never strokes carries the bow on (a slur).
+ * D1520, THE BOW'S LENGTH (THE FREE BOW; docs/reports/STRINGS-CONTINUOUS-BOW.md). A real bow lasts a few seconds: about eight at a
+ * medium level, longer soft, shorter loud. A seamless bow carried from note to note (Both> or Both<, D1495) uses it up; when it is
+ * used up the bow is turned, quietly ("turn"), on the next written note, never inside a held one (a held note is never re-struck)
+ * and never softer after (the turn's dip is the bow change's own, then back to the player's level, D1383). "endless": no length
+ * (before D1520); "a": the turn as soon as the bow is used up; "b" (the developer view's): from `nearShare` of the bow on, the turn
+ * waits for the first natural spot (bowSpotOf), at the latest when the bow is used up.
+ */
+export type BowLengthMode = "endless" | "a" | "b";
+export const BOW_LENGTH = {
+  mode: "b" as BowLengthMode,
+  /** Seconds of one bow at the free bow's level 0 (a medium level), halved for every `halfDb` louder, within [minS, maxS]. */
+  midS: 8,
+  halfDb: 6,
+  minS: 2.5,
+  maxS: 20,
+  nearShare: 0.6,
+  /** The turn's audibility (bowChangeShape): a brief, light lift at the new note, heard but quick (the page's check: about as deep as a supple real bow change). */
+  aud: 0.5,
+  /** A leap: this many semitones or more (a fourth). */
+  leapSemis: 5,
+};
+/** D1520: the share of a bow used a second at the free bow's level `db`. */
+export const bowUseRate = (db: number): number => 1 / Math.max(BOW_LENGTH.minS, Math.min(BOW_LENGTH.maxS, BOW_LENGTH.midS * 2 ** (-db / BOW_LENGTH.halfDb)));
+/** D1520: where a new note stands in the music: on a beat, after a longer note, a leap from the note before. */
+export interface BowSpot {
+  beat: boolean;
+  /** The note given way to's length and pitch, and the new note's. */
+  prevS?: number;
+  prevMidi?: number;
+  noteS?: number;
+  midi?: number;
+}
+/** D1520: a natural spot for a bow change: the new note on a beat, after a note longer than it, or a leap of a fourth or more. */
+export function bowSpotOf(sp: BowSpot | undefined): "beat" | "long" | "leap" | null {
+  if (!sp) return null;
+  if (sp.prevMidi !== undefined && sp.midi !== undefined && Math.abs(sp.midi - sp.prevMidi) >= BOW_LENGTH.leapSemis) return "leap";
+  if (sp.prevS !== undefined && sp.noteS !== undefined && sp.prevS > sp.noteS * 1.2) return "long";
+  return sp.beat ? "beat" : null;
+}
+/** D1520: whether a seamless pass with `used` of the bow gone turns the bow here. */
+export function bowRunsOut(mode: BowLengthMode, used: number, sp: BowSpot | undefined): boolean {
+  if (mode === "endless") return false;
+  if (used >= 1) return true;
+  return mode === "b" && used >= BOW_LENGTH.nearShare && bowSpotOf(sp) !== null;
+}
+
+/**
+ * D1478, D1495 (the owner's simple rule, 5 Dec), THE PASS CLASSIFIER. `path` the hand-over (+1 left thumb to right, -1 right to
+ * left); `out` the outgoing thumb's last stroke (screen: +1 →, -1 ←; 0 none ever); `inn` the incoming thumb's first stroke (0 none in
+ * the window). The same way both (Both> or Both<, whichever thumb hands to which): one bow carried on, seamless. Opposite ways: Toward
+ * (the thumbs converging, ><) a bow change on the string; Away (diverging, <>) a lifted one. A thumb that never strokes carries the bow on.
  */
 export function passOf(path: 1 | -1, out: -1 | 0 | 1, inn: -1 | 0 | 1): PassKind {
   if (inn === 0 || out === 0) return "flow";
-  if (inn === out) return inn === path ? "flow" : "loure";
+  if (inn === out) return "flow";
   return out === path ? "change" : "lifted";
 }
 
 /** D1478: the pass's decision window (ms) for a note of `noteS` s (unknown: the most). */
 export const passWindowMs = (noteS?: number): number => 1000 * Math.min(PASS.maxS, noteS !== undefined && noteS > 0 ? noteS * PASS.share : PASS.maxS);
 
-/** D1478: a stroke's character (dB added to the free bow's level) `e` s after it began, by its direction (screen: +1 down-bow, -1 up-bow). */
+/** D1478, D1495: a stroke's character (dB added to the free bow's level) `e` s after it began, by its direction (screen: +1 down-bow, -1 up-bow). */
 export function strokeDb(dir: -1 | 0 | 1, e: number): number {
   if (!dir || !(e >= 0)) return 0;
-  const P = PASS;
-  return dir * (P.startDb * Math.exp(-e / P.startTau) - Math.min(P.driftMaxDb, P.driftDbPerS * e));
+  const P = PASS, u = e / P.driftPeakS;
+  return dir * (P.startDb * Math.exp(-e / P.startTau) - P.driftMaxDb * u * Math.exp(1 - u));
 }
 
 /**

@@ -307,7 +307,10 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
       if (lb && self.evMs() - lb.ms <= 250 && (freeBowNow() || joinOf(lb, 0, 0).kind === "pending")) bowCarry = lb;
     }
     if (bowCarry && h.bow) {
-      h.bow.joined(bowCarry, self.evMs(), bowGive, notes[i] ? self.timeAt(notes[i].on + notes[i].dur) - self.timeAt(notes[i].on) : undefined);
+      // D1520: where the new note stands (a beat, after a longer note, a leap), for the bow's natural turn.
+      const nS = notes[i] ? self.timeAt(notes[i].on + notes[i].dur) - self.timeAt(notes[i].on) : undefined, pn = notes[i - 1];
+      const spot = notes[i] ? { beat: metricPlace((t) => inBar(self.f, t), notes[i].on, self.beat) < 2, noteS: nS, midi: notes[i].midi, ...(pn ? { prevS: self.timeAt(pn.on + pn.dur) - self.timeAt(pn.on), prevMidi: pn.midi } : {}) } : undefined;
+      h.bow.joined(bowCarry, self.evMs(), bowGive, nS, spot);
       self.bowNext = { ev: self.evTs, colour: h.bow.start, ...(h.bow.startDb !== undefined ? { db: h.bow.startDb } : {}) };
     } else self.bowNext = null;
     // D205: an ornamented note, struck right, plays its ornament from the moment it is struck, then holds its main note.
@@ -452,7 +455,10 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
     }
   }
   // D364: sounded by an appoggiatura's lift: unjudged for time (its moment the player's).
-  const perfect = Math.abs(offMs) <= perfMs || grace !== null || !!appo;
+  // D1459: the note before was leaned on (the thumb's sideways lean, the developer view's harpsichord): this one late is still PERFECT.
+  const leant = offMs > perfMs && !slide && self.keysLeanEnds.has(n.on);
+  if (leant) self.keysSides.relieved++;
+  const perfect = Math.abs(offMs) <= perfMs || grace !== null || !!appo || leant;
   if (grace) self.graces[grace]++;
   self.combo++;
   self.hits++;

@@ -123,3 +123,5 @@ The owner, playing the prototype: passing a note with both thumbs going the same
 
 
 **Built (5 Dec, D1478-D1479, developer view only).** The two-thumb passes as above, with fixes B and C; louré +5 dB (3 dB measured too faint on the cello); the lifted gap timed from the landing so the new note is not late. Listening page https://claude.ai/artifact/B6HDuKB67UNXd88G1JBcnK. Open: the owner's ear on the five versions, and whether louré stays.
+
+**Simple rule (5 Dec, D1495, the owner).** Both> (→ →) and Both< (← ←) carry the bow on, seamless, whichever thumb hands to which; Toward (→ ←) a bow change on the string, Away (← →) a lifted one. The hand-over direction and louré are parked, not rejected. A long seamless bow's easing (down) or growing (up) settles back after about a second, so the two directions stay level.
