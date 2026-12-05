@@ -146,6 +146,8 @@ const REFERENCE: Record<string, number> = {
   // dance on harpsichord recordings: the Allemande about ♩ 60-72, the Courante ♩ 80-92, the Sarabande ♩ 54-60, the Gavotte 𝅗𝅥 about 50-56,
   // the Bourrée 𝅗𝅥 about 52-58, the Loure ♩ 54-60, the Gigue ♩. about 66-76 in 12/16: three quarters a bar at ♩ 132).
   "bwv816-1": 66, "bwv816-2": 84, "bwv816-3": 60, "bwv816-4": 100, "bwv816-5": 108, "bwv816-6": 56, "bwv816-7": 132,
+  // D1684: the French Overture, BWV 831 (editorial, quarter notes a minute: Ouverture grave, then dances at the usual harpsichord pace; Passepieds ♩. about 57).
+  "bwv831-1": 60, "bwv831-2": 108, "bwv831-3": 120, "bwv831-4": 120, "bwv831-5": 86, "bwv831-6": 86, "bwv831-7": 45, "bwv831-8": 144, "bwv831-9": 144, "bwv831-10": 96, "bwv831-11": 90,
   // D1101: the Prelude in G minor, BWV 930 (editorial, quarter notes a minute: the print has no tempo word; the file's Presto ♩ = 184 is its typesetter's, too fast for the right hand's leaps).
   "bwv930": 120,
   // D1116: the Orgelbüchlein, Christmas (editorial, quarter notes a minute, the research's usual tempi: docs/research/ORGELBUECHLEIN.md §3; 610 Bach's Largo, ♩ = 40, the game's floor).

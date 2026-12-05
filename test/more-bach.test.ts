@@ -25,7 +25,7 @@ const lastBar = (id: string) => fugueById(id).bars.at(-1)!.n;
 /** D757: the Goldberg's pieces: the Aria and the thirty variations. */
 const GOLD = 31;
 /** D1085: French Suite 5's seven dances. */
-const SUITE = 7 + 121; // D1540: and the 121 movements of the keyboard suites of batch 1 (BWV 806-811, 812-815, 817, 825-830), collection "suite" too
+const SUITE = 7 + 121 + 11; /* D1684: and BWV 831's 11 */ // D1540: and the 121 movements of the keyboard suites of batch 1 (BWV 806-811, 812-815, 817, 825-830), collection "suite" too
 /** D1101: LITTLE PRELUDES: the Prelude in G minor, BWV 930. */
 const LITTLE = 1 + 14 + 3 + 1; // D1681: and BWV 924, 926, 928, 933-943
 /** D1116: the Orgelbüchlein, its first slice: the ten Christmas preludes (BWV 603-612). */
@@ -154,8 +154,8 @@ test("D340: the tabs: BOOK I, BOOK II, MORE BACH (its five sections, Contrapunct
   // D727: THE ART OF FUGUE its own tab (its pieces still kept in MORE_SECTIONS' first, shown under AOF).
   assert.deepEqual(LITE_TABS.map(([t]) => t), ["I", "II", "AOF", "INV", "GOLD", "MORE", "CHORALES"]);
   // D751: and the Four Duets after the Sinfonias.
-  assert.deepEqual(MORE_SECTIONS.map((s) => s.title), ["ART OF FUGUE", "MUSICAL OFFERING", "INVENTIONS", "SINFONIAS", "FOUR DUETS", "FANTASIAS AND FUGUES", "LITTLE PRELUDES", "SCHÜBLER CHORALES", "ORGELBÜCHLEIN", "CLAVIER-ÜBUNG III", "PRELUDES AND FUGUES", "ORGAN FUGUES", "GOLDBERG VARIATIONS", "FRENCH SUITE 5", "ENGLISH SUITE 1", "ENGLISH SUITE 2", "ENGLISH SUITE 3", "ENGLISH SUITE 4", "ENGLISH SUITE 5", "ENGLISH SUITE 6", "FRENCH SUITE 1", "FRENCH SUITE 2", "FRENCH SUITE 3", "FRENCH SUITE 4", "FRENCH SUITE 6", "ITALIAN CONCERTO", "TOCCATA F♯ MINOR", "PARTITA 1", "PARTITA 2", "PARTITA 3", "PARTITA 4", "PARTITA 5", "PARTITA 6", "CONCERTO", "HARPSICHORD CONCERTOS", "MOTET", "CANTATA", "MASS IN B MINOR"]);
-  assert.deepEqual(MORE_SECTIONS.map((s) => s.ids.length), [20, 16, 15, 15, 4, 12 + 4 + 3 /* D1682: 914, 917, 953, 961; D1683: 904, 902 x2 */, LITTLE, SCHUEBLER, ORGEL, 23 /* D1203: and 684, 686, 688; D1202: CLAVIER-ÜBUNG III */, 1, 5, GOLD, 7, 10, 7, 7, 7, 7, 8, 6, 6, 7, 7, 8, 3, 1, 7, 6, 7, 7, 7, 7, 3, 42, 2, 2, MASS]);
+  assert.deepEqual(MORE_SECTIONS.map((s) => s.title), ["ART OF FUGUE", "MUSICAL OFFERING", "INVENTIONS", "SINFONIAS", "FOUR DUETS", "FANTASIAS AND FUGUES", "LITTLE PRELUDES", "SCHÜBLER CHORALES", "ORGELBÜCHLEIN", "CLAVIER-ÜBUNG III", "PRELUDES AND FUGUES", "ORGAN FUGUES", "GOLDBERG VARIATIONS", "FRENCH SUITE 5", "ENGLISH SUITE 1", "ENGLISH SUITE 2", "ENGLISH SUITE 3", "ENGLISH SUITE 4", "ENGLISH SUITE 5", "ENGLISH SUITE 6", "FRENCH SUITE 1", "FRENCH SUITE 2", "FRENCH SUITE 3", "FRENCH SUITE 4", "FRENCH SUITE 6", "ITALIAN CONCERTO", "TOCCATA F♯ MINOR", "FRENCH OVERTURE", "PARTITA 1", "PARTITA 2", "PARTITA 3", "PARTITA 4", "PARTITA 5", "PARTITA 6", "CONCERTO", "HARPSICHORD CONCERTOS", "MOTET", "CANTATA", "MASS IN B MINOR"]);
+  assert.deepEqual(MORE_SECTIONS.map((s) => s.ids.length), [20, 16, 15, 15, 4, 12 + 4 + 3 /* D1682: 914, 917, 953, 961; D1683: 904, 902 x2 */, LITTLE, SCHUEBLER, ORGEL, 23 /* D1203: and 684, 686, 688; D1202: CLAVIER-ÜBUNG III */, 1, 5, GOLD, 7, 10, 7, 7, 7, 7, 8, 6, 6, 7, 7, 8, 3, 1, 11 /* D1684 */, 7, 6, 7, 7, 7, 7, 3, 42, 2, 2, MASS]);
   assert.equal(MORE_SECTIONS[0].ids.at(-1), "bwv1080-14");
   // D964: the Musical Offering whole, as one work: the ricercars first, the canons, the trio sonata's four movements.
   assert.deepEqual(MORE_SECTIONS[1].ids, ["bwv1079-ric3", "bwv1079-ric6", "bwv1079-3a", "bwv1079-3b", "bwv1079-3c", "bwv1079-3d", "bwv1079-3e", "bwv1079-4", "bwv1079-2", "bwv1079-9", "bwv1079-6", "bwv1079-7", "bwv1079-8a", "bwv1079-8b", "bwv1079-8c", "bwv1079-8d"]);

@@ -28,7 +28,8 @@ test("D1540: 121 movements in 17 suites, each its own MORE section, the movement
 });
 
 test("D1540: every movement is MORE-only, real name, provisional label in the credit, never in the main game", () => {
-  for (const s of SPECS.filter((q) => q.collection === "suite" && !q.id.startsWith("bwv816-"))) {
+  // D1684: BWV 831 (PDMX) is checked by test/d1684-bwv831.test.ts, as 816 is by its own: its ranges skip and cut label bars, so a whole-range count of the source does not apply.
+  for (const s of SPECS.filter((q) => q.collection === "suite" && !q.id.startsWith("bwv816-") && !q.id.startsWith("bwv831-"))) {
     const f = fugueById(s.id);
     assert.equal(liteTabOf(s.id), "MORE", s.id);
     assert.match(f.credit!, /CC0 · PROVISIONAL UNTIL ORNAMENT CHECK/, s.id);
@@ -39,7 +40,7 @@ test("D1540: every movement is MORE-only, real name, provisional label in the cr
 
 test("D1540: no note added: the game holds at most the source's notes, losing only unisons of layers struck together", () => {
   const cache = new Map<string, ReturnType<typeof readMusicXml>>();
-  for (const s of SPECS.filter((q) => q.collection === "suite" && !q.id.startsWith("bwv816-"))) {
+  for (const s of SPECS.filter((q) => q.collection === "suite" && !q.id.startsWith("bwv816-") && !q.id.startsWith("bwv831-"))) {
     const path = new URL(`data/sources/${s.dir}/pdmx/${s.xml}`, ROOT).pathname;
     const x = cache.get(path) ?? readMusicXml(path);
     cache.set(path, x);

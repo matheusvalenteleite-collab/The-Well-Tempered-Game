@@ -372,6 +372,7 @@ function moreBachSounds(): Record<string, string> {
     "bwv998-3": "gameboy",
     // D1085: French Suite 5, all seven dances on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv816-${n}`, "harpsichordSampled"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => [`bwv831-${n}`, "harpsichordSampled"])),
     // D1540: the keyboard suites of batch 1, every movement on the harpsichord (the keyboard's own sound, the existing default: no new voicing; BWV 806-811, 812-815, 817, 825-830, movements per suite below).
     ...Object.fromEntries(Object.entries({ 806: 10, 807: 7, 808: 7, 809: 7, 810: 7, 811: 8, 812: 6, 813: 6, 814: 7, 815: 7, 817: 8, 825: 7, 826: 6, 827: 7, 828: 7, 829: 7, 830: 7 }).flatMap(([b, m]) => Array.from({ length: m }, (_, i) => [`bwv${b}-${i + 1}`, "harpsichordSampled"]))),
     // D1590: the Italian Concerto, BWV 971 (3 movements), on the harpsichord: the keyboard's own sound, the existing default (no new voicing, nothing to hear first).

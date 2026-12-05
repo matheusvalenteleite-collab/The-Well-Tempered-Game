@@ -28,12 +28,12 @@ Not yet compared with a second source (PDMX); repeats and metre are as printed.
 | 925 Prelude D minor | PDMX 4698251 (TempoValued) | Public Domain | in (D1683); whole work NOT verified against a print; no second witness |
 | 916 | no PDMX row found | | no source |
 | 903, 906, 930, 951, 971, 825-830 | earlier batches | | already in |
-| 831 French Overture | PDMX 5103414 (E. J. Maurath) | CC0 in metadata (CSV `license_conflict` true) | eligible; not started (whole suite, 931 bars, would need splitting by movement) |
+| 831 French Overture | PDMX 5103414 (E. J. Maurath) | CC0 in metadata (CSV `license_conflict` true) | **DONE (D1684): 11 movements `bwv831-1`..`-11`, provisional, ornament check pending** |
 | 818-824, 894, 896-901, 905, 907-909, 911-913, 915, 918-923, 932, 945-951, 954-960, 962 | none found so far | | no source |
 
 ## Handoff (for the next session)
 
-**State:** branch `claude/batch2-keyboard`, D1683 commit is the latest (see git log). 31 pieces in, 358 in `more-bach.json`. D1680-D1683 used; **next free is D1684** (range D1680-D1699). tsc clean, full tests 2317/2317 at 94a8718f.
+**State:** branch `claude/batch2-keyboard`, D1684 commit is the latest (see git log). 42 pieces in, 369 in `more-bach.json`. D1680-D1684 used; **next free is D1685** (range D1680-D1699). tsc clean, full tests 2317/2317 at 94a8718f.
 
 **Share-alike (CC BY-SA 3.0):** 924 and 933-944 (944 is two pieces: fantasia and fugue). Their SOURCE.md files carry the licence and attribution. Flag before anything ships beyond the developer MORE tab. All other pieces are Public Domain or CC0. No CC BY-NC or unknown licence is used.
 
@@ -48,7 +48,7 @@ Not yet compared with a second source (PDMX); repeats and metre are as printed.
 6. Update tests: d343 (+n), more-bach.test.ts (LITTLE, totals, section counts, fugal list), d363 WITH_BAND, d640 totals and d952 hand-overs (take from the failure), d1101 order list, d1682 test.
 
 **Next (not started):**
-- 831 French Overture: metadata says cc-zero and public domain, so it may be imported. The file is one part, 2 staves, 931 measures with 6 repeats and 3 endings, probably all 11 movements: split by movement as the BWV 816 import did. Not started.
+- 831 French Overture: metadata says cc-zero and public domain, so it may be imported. The file is one part, 2 staves, 931 measures with 6 repeats and 3 endings, probably all 11 movements: split by movement as the BWV 816 import did. Done in D1684. Caveats: the Ouverture's fugue/reprise repeat flags (file measures 40 forward, 182 backward) are left unmarked and both ending-1 and the final chord are in; da capo copies are left out; the Gavotte I structure was inferred from the file; the dataset CSV says `license_conflict` true while the metadata says cc-zero. Second witness (task 2) not done.
 - 916: no PDMX row found.
 - Checks for the owner or a later session: 925 against a print (whole work?), 902's prelude version.
 - Second-witness comparison for the Mutopia pieces against PDMX (`tools/suites/align.py`).

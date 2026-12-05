@@ -184,6 +184,8 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv929": [0],
   "bwv917": [3],
   "bwv904": [0, 1, 2, 3], "bwv925": [0, 1, 2], // D1683: band notes in voices 0-2
+  // D1684: BWV 831 (chords' extra notes, both hands; the Gigue only in the right).
+  "bwv831-1": [0, 1], "bwv831-2": [0, 1], "bwv831-3": [0, 1], "bwv831-5": [0, 1], "bwv831-6": [0, 1], "bwv831-7": [0, 1], "bwv831-9": [0, 1], "bwv831-10": [0], "bwv831-11": [0, 1],
   // D1116: the Orgelbüchlein's Christmas preludes: a chord's extra note in the left hand (603, 607) and the pedal's two lines at 611's close.
   "bwv603": [2],
   "bwv607": [2],

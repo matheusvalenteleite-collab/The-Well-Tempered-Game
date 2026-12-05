@@ -69,7 +69,9 @@ interface Spec {
    * work; a repeat the edition writes out, taken once): the bars numbered again from 1, the time signature the
    * first range's. Instead of fromBar/toBar.
    */
-  xmlRanges?: [from: number, to: number, skip?: number][];
+  xmlRanges?: [from: number, to: number, skip?: number, cut?: number][];
+  /** D1684: the piece's metre where the first range starts at a label bar whose own time signature is the previous dance's. */
+  xmlMeter?: string;
   /**
    * D1085: the bars numbered as the print numbers them (with `xmlByIndex`): in the order the ranges are put together, from 1 (from 0 with `xmlPickup`: the
    * first range's first measure holds the upbeat alone), whatever the file's own numbers and written-out repeats; a range's third value is the ticks of
@@ -2914,7 +2916,45 @@ const PDMX_B2: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+
+/**
+ * D1684: the French Overture in B minor, BWV 831, from PDMX score 5103414 (edward.maurath, metadata cc-zero): the whole suite in one file (931 measures,
+ * repeats written out only in part), cut into its movements the way BWV 816 is (FRENCH_SUITE_5): each half from its first pass, the bars that differ
+ * between the passes from the second, the da capo copies of the Gavotte, Passepied and Bourrée left out. The dances' upbeats sit in the tail of a "label
+ * bar" that also holds the previous dance's last chord (skip = the ticks of that chord left out; cut = the ticks kept of the last bar, where a
+ * movement's final chord stands in the next dance's label bar). PROVISIONAL UNTIL THE ORNAMENT CHECK; the notes are the file's, none added.
+ */
+const OV_CREDIT = "PDMX · MUSESCORE SCORE 5103414 BY EDWARD.MAURATH · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK";
+const OV_HANDS = [1, 2].map((st) => [1, 2, 3, 4, 5, 6, 7, 8].map((v) => `${st}:${v}`).join("|"));
+const ovDance = (s: number, a: number, b: number, skip: number, cut?: number): [number, number, number?, number?][] => [
+  [s, s + a - 1, skip], [s + 2 * a, s + 2 * a], [s + 2 * a + 1, s + 2 * a + b - 2],
+  cut === undefined ? [s + 2 * a + 2 * b - 1, s + 2 * a + 2 * b] : [s + 2 * a + 2 * b - 1, s + 2 * a + 2 * b, 0, cut],
+];
+const ov = (n: number, name: string, short: string, o: { ranges: [number, number, number?, number?][]; a: number; b: number; P: number; meter?: string }): Spec => ({
+  id: `bwv831-${n}`, collection: "suite", number: n, title: `French Overture in B minor, BWV 831, ${name}`, short, bwv: "831", key: "b",
+  dir: "bach-831", mutopia: 0, xml: "5103414.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/272961/scores/5103414",
+  xmlByIndex: true, xmlPrint: true, ...(o.P ? { xmlPickup: true as const } : {}),
+  xmlRanges: o.ranges, ...(o.meter ? { xmlMeter: o.meter } : {}), xmlVoices: OV_HANDS, voiceNames: TWO_HANDS, keepOrnaments: true, entries: false, playable: [0, 1],
+  repeats: [
+    { fromBar: o.P ? 0 : 1, toBar: o.a, ...(o.P ? { upbeat: o.P } : {}) },
+    { fromBar: o.a + 1, toBar: o.a + o.b, ...(o.P ? { upbeat: o.P, fromUpbeat: true } : {}) },
+  ],
+  credit: OV_CREDIT,
+});
+const OVERTURE_831: Spec[] = [
+  { ...ov(1, "Ouverture", "OUVERTURE", { ranges: [[1, 18], [39, 40], [41, 184]], a: 20, b: 0, P: 0 }), repeats: [{ fromBar: 1, toBar: 20 }] },
+  ov(2, "Courante", "COURANTE", { ranges: [[185, 196], [209, 209], [210, 220], [233, 233]], a: 12, b: 12, P: 960, meter: "3/2" }),
+  ov(3, "Gavotte I", "GAVOTTE I", { ranges: [[234, 241], [250, 250], [251, 265], [282, 282, 0, 3840]], a: 8, b: 16, P: 3840 }),
+  ov(4, "Gavotte II", "GAVOTTE II", { ranges: ovDance(282, 8, 16, 3840, 3840), a: 8, b: 16, P: 3840 }),
+  ov(5, "Passepied I", "PASSEPIED I", { ranges: ovDance(378, 8, 24, 5760, 1920), a: 8, b: 24, P: 1920, meter: "3/8" }),
+  ov(6, "Passepied II", "PASSEPIED II", { ranges: ovDance(442, 8, 16, 1920, 1920), a: 8, b: 16, P: 960 }),
+  ov(7, "Sarabande", "SARABANDE", { ranges: [[555, 565], [578, 578], [579, 593], [610, 610, 0, 3840]], a: 12, b: 16, P: 0 }),
+  ov(8, "Bourrée I", "BOURRÉE I", { ranges: ovDance(610, 12, 12, 3840, 4800), a: 12, b: 12, P: 1920, meter: "2/2" }),
+  ov(9, "Bourrée II", "BOURRÉE II", { ranges: ovDance(658, 12, 16, 4800, 4800), a: 12, b: 16, P: 2880 }),
+  ov(10, "Gigue", "GIGUE", { ranges: ovDance(762, 16, 32, 6240), a: 16, b: 32, P: 1440, meter: "3/4" }),
+  ov(11, "Echo", "ECHO", { ranges: [[859, 889], [891, 891], [892, 931]], a: 32, b: 40, P: 0 }),
+];
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -3058,9 +3098,10 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   const hy = () => (hyp ??= hyphensOf(x.parts, s.joins));
   let base = 0;
   const placed: { fb: number; tb: number; a: number; z: number; base: number }[] = [];
-  for (const [fb, tb, skip] of s.xmlRanges!) {
+  for (const [fb, tb, skip, cut] of s.xmlRanges!) {
     const a = start(fb) + (skip ?? 0);
-    const z = end(tb);
+    // D1684: `cut` = ticks kept of the last bar (a movement's final chord sitting in the next dance's label bar, which also holds that dance's upbeat).
+    const z = cut !== undefined ? start(tb) + cut : end(tb);
     placed.push({ fb, tb, a, z, base });
     if (s.xmlByIndex && s.xmlPrint) for (let i = fb; i <= tb; i++) bars.push({ n: bars.length - (s.xmlPickup ? 1 : 0) + 1 + (s.xmlBarBase ?? 0), on: Math.max(x.measures[i - 1].on, a) - a + base });
     else if (s.xmlByIndex) for (let i = fb; i <= tb; i++) bars.push({ n: i - first + 1 + (s.xmlBarBase ?? 0), on: x.measures[i - 1].on - a + base });
@@ -3133,7 +3174,7 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   }
   if (lost.size) throw new Error(`${s.id}: MusicXML layers ${[...lost].join(", ")} not in ${(s.xmlVoices ?? []).join(", ")}`);
   const a0 = start(s.xmlRanges![0][0]);
-  const meter = [...x.measures].filter((m) => m.on <= a0 && m.time).at(-1)?.time ?? x.meter;
+  const meter = s.xmlMeter ?? [...x.measures].filter((m) => m.on <= a0 && m.time).at(-1)?.time ?? x.meter;
   let shaped = voices.map(sortVoice);
   if (s.foldTrills)
     shaped = shaped.map((v) => {
