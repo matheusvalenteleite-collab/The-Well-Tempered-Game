@@ -2846,7 +2846,50 @@ const CU3_CANTUS: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+/**
+ * D1682: batch 2, works with no Mutopia file, from PDMX MusicXML (CC0, MuseScore users' notes; data/sources/bach-<bwv>/pdmx/). Every note the file holds, MORE tab only, PROVISIONAL
+ * UNTIL ORNAMENT CHECK. BWV 953 (Fugue in C, three parts), 914 (Toccata in E minor), 927, 929, 931 (little preludes), 961 (Fughetta in C minor).
+ */
+const PDMX_B2: Spec[] = [
+  {
+    id: "bwv953", collection: "keyboard", number: 206, title: "Fugue in C major, BWV 953", short: "FUGUE C MAJOR (953)", bwv: "953", key: "C",
+    dir: "bach-953", mutopia: 0, xml: "6372769.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/78301/scores/6372769",
+    xmlParts: [0, 1, 2], xmlRanges: [[1, 36]], xmlVoices: ["0:1:1", "1:1:1", "2:1:1"], voiceNames: THREE, entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 6372769 BY FRANCESCO FORTI · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv914", collection: "keyboard", number: 207, title: "Toccata in E minor, BWV 914", short: "TOCCATA E MINOR (914)", bwv: "914", key: "e",
+    dir: "bach-914", mutopia: 0, xml: "1938956.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/2728316/scores/1938956",
+    xmlRanges: [[1, 142]], xmlVoices: ["1:1", "1:2|1:3|1:4", "2:5", "2:6|2:7|2:8"], voiceNames: ["Upper", "Upper inner", "Lower", "Lower inner"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 1938956 BY SALUELS · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv927", collection: "little", number: 16, title: "Prelude in F major, BWV 927", short: "PRELUDE F MAJOR (927)", bwv: "927", key: "F",
+    dir: "bach-927", mutopia: 0, xml: "131312.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/13172/scores/131312",
+    xmlRanges: [[1, 15]], xmlVoices: ["1:1|1:2|1:3|1:4", "2:5|2:2"], voiceNames: TWO_HANDS, entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 131312 BY VERITS99 · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv929", collection: "little", number: 17, title: "Prelude in G minor, BWV 929", short: "PRELUDE G MINOR (929)", bwv: "929", key: "g",
+    dir: "bach-929", mutopia: 0, xml: "131314.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/13172/scores/131314",
+    xmlRanges: [[1, 32]], xmlVoices: ["1:1|1:2", "2:5"], voiceNames: TWO_HANDS, entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 131314 BY VERITS99 · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv931", collection: "little", number: 18, title: "Prelude in A minor, BWV 931", short: "PRELUDE A MINOR (931)", bwv: "931", key: "a",
+    dir: "bach-931", mutopia: 0, xml: "5139000.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/12259527/scores/5139000",
+    xmlParts: [0, 1, 2, 3], xmlRanges: [[1, 8]], xmlVoices: ["0:1:1", "1:1:1", "2:1:1", "3:1:1"], voiceNames: ["Voice 1", "Voice 2", "Voice 3", "Voice 4"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 5139000 BY FLAGUE · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv961", collection: "keyboard", number: 209, title: "Fughetta in C minor, BWV 961", short: "FUGHETTA C MINOR (961)", bwv: "961", key: "c",
+    dir: "bach-961", mutopia: 0, xml: "4575288.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/17996632/scores/4575288",
+    xmlParts: [0, 1], xmlRanges: [[1, 27]], xmlVoices: ["0:1:1", "1:1:1"], voiceNames: ["Upper", "Lower"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 4575288 BY TRENDYJUMP · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+];
+
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its

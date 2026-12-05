@@ -178,6 +178,10 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv971-3": [0, 1],
   // D1680: the Toccata BWV 910: divisi in both hands.
   "bwv910": [1, 2],
+  // D1682: the Toccata BWV 914 (divisi in both hands) and the little preludes BWV 927, 929 (a chord's extra note).
+  "bwv914": [0, 1, 2, 3],
+  "bwv927": [0],
+  "bwv929": [0],
   // D1116: the Orgelbüchlein's Christmas preludes: a chord's extra note in the left hand (603, 607) and the pedal's two lines at 611's close.
   "bwv603": [2],
   "bwv607": [2],
