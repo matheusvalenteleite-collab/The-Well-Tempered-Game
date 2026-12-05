@@ -94,6 +94,7 @@ import { slideMissed, glennSlide, slideTrack, couleTrack, harpTrack, glennFrames
 import { play } from "./game/play.ts";
 import { lanesOf, pedalTake, arcCues, arcCues2, pedalStep } from "./game/lanes.ts";
 import { resume, repeatLand, repeatSettle, stopAll } from "./game/repeat.ts";
+import { keysFrame, keysNow, keysWritten } from "./game/thumb-keys-play.ts";
 export { LADDER_ROW_MIN, SPLIT_FLOOR_MS, DOUBLE_MS, SLIDE_MIN_PX, DEMO_SLIDE_FROM, DEMO_SLIDE_FPS, SLUR_EARLY_SHARE, SLUR_EARLY_MAX_MS, SLUR_ROLL_MIN_MS, PREP_FRAME_MS, SAME_THUMB_PX, SLIDE_TAKE_MS, OWN_FRESH_S, EDGE_SHARE, TRAVEL_MIN, setTravelMin, PERFECT_MS, STEP_NOTES, FUOCO_NOTES, APPROACH_MS, CROWD_START, RESUME_COUNTS, RESUME_COUNT_MIN_S } from "./game/constants.ts";
 export { type Performed, BT_EARLY_MS, BT_LATE_MS, SWEEP_GRACE_S, type Contact, type KeyPress, type Rows } from "./game/types.ts";
 export { type Mark, type LaneGrade } from "./game/held.ts";
@@ -1563,10 +1564,14 @@ export class ProtoGame {
    */
   shakeFrames() {
     const ms = this.chip.heard() * 1000;
+    const keys = keysNow();
     for (const [id, h] of this.held) {
-      if (h.orn && h.open && (!h.orn.done || (h.trill && this.now <= h.orn.by))) {
+      // D1453: the thumb's keys (the developer view's harpsichord) read instead.
+      if (keys && h.keys && h.keys.note === h.note) keysFrame(this, h, ms);
+      else if (keys && keysWritten(h)) void 0;
+      else if (h.orn && h.open && (!h.orn.done || (h.trill && this.now <= h.orn.by))) {
         if (this.now <= h.orn.by) (h.orn.read.tick(ms), this.ornamentLegs(h, this.now));
-      } else if (h.free && h.free.note === h.note && this.freeReadable(h)) {
+      } else if (!keys && h.free && h.free.note === h.note && this.freeReadable(h)) {
         const n = this.tracks[h.k].notes[h.note];
         if (this.now < n.on + n.dur) this.freeGesture(h, h.free.r.tick(ms), this.now);
         this.freeRearm(h, ms);

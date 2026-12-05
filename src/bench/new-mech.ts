@@ -35,7 +35,8 @@ export function applyNewMech(): boolean {
   const on = !unlocked() || newMechStored();
   if (on) {
     // D1474: the developer view's STRING CONSORT bowed freely (THE FREE BOW, a prototype for the owner); every player as before.
-    lockMech({ bow: true, ...(unlocked() ? { freeBow: true } : {}) });
+    // D1453: and its harpsichord's ornaments plucked by the thumb's own moves (THE THUMB'S KEYS).
+    lockMech({ bow: true, ...(unlocked() ? { freeBow: true, thumbKeys: true } : {}) });
     setBowLayersWanted(true);
   }
   return on;
