@@ -3,6 +3,9 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Approved, before the import grows (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026)
+Owner: "if we're going to have a lot of new music added to developer mode, we're going to have to completely restructure the MORE BACH selection system, because right now it's become hard to navigate." Action: design a new way to browse a large repertoire (by collection and genre, then work, then movement; search or quick jump), using the SAME organisation as the official catalogue (do the two together, one taxonomy). MORE BACH stays behind the ricercar. Prototypes at both phone sizes for the owner before building; hit-tests and selection-overlap after. Should land before Stage 1 imports beyond batch 1 reach players.
+
 ## To do (Pieces, voices): check voice separation in preludes not obviously in parts (owner, 5 December 2026)
 Owner: "at some point someone will have to check voice separation in the preludes which are not obviously three-part. there is some parts where we made bad judgements." Action: survey the WTC preludes whose voices are implied (broken-chord, figural, free textures: e.g. I/1, I/2, I/3, II/3) and review how notes were split into voices and between thumbs against the print and implied polyphony; list doubtful places for the owner. Pairs with Mattheson's research (docs/research/thin-textures/: broken chords as written-out polyphony). Ask the owner which places he heard as wrong before starting.
 
