@@ -1261,6 +1261,55 @@ const BATCH2: Spec[] = [
 ];
 
 /**
+ * D1681: the other Mutopia keyboard works of batch 2, each as the file types it (every note; the extra streams to band voices, D363), developer MORE tab only, PROVISIONAL
+ * UNTIL THE ORNAMENT CHECK (the credit says so). The little preludes (BWV 924, 926, 928, 933-943) go in LITTLE PRELUDES (the section of BWV 930); the Preludio con Fuga
+ * BWV 895, the Fantasia and Fugue BWV 944 and the Fugue BWV 952 in their own sections. Each \repeat volta is played once as printed and kept as `repeats` (the REPEAT button).
+ * Their SOURCE.md files list the licences (the Hajo Dezelski and JD Erickson files are CC BY-SA 3.0, share-alike) and what the independent MusicXML says.
+ */
+const PD_MUT = (who: string, from: string) => `MUTOPIA PROJECT · TYPESET BY ${who} FROM ${from} · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK`;
+const SA_MUT = (who: string, from: string) => `MUTOPIA PROJECT · TYPESET BY ${who} FROM ${from} · CC BY-SA 3.0 · PROVISIONAL UNTIL ORNAMENT CHECK`;
+const mutOne = (o: {
+  id: string; collection: Spec["collection"]; number: number; title: string; short: string; bwv: string; key: string; dir: string; mutopia: number; ly: string; mid?: string;
+  voices: string[]; names?: string[]; score?: number; credit: string; repeats?: Spec["repeats"]; lyDir?: string; skipKeepsDur?: true;
+}): Spec => ({
+  id: o.id, collection: o.collection, number: o.number, title: o.title, short: o.short, bwv: o.bwv, key: o.key, dir: o.dir, mutopia: o.mutopia,
+  lyDir: o.lyDir ?? `mutopia/${o.mutopia}`, ly: o.ly, score: o.score ?? 0, ...(o.mid ? { mid: o.mid } : {}), lyVoices: o.voices, voiceNames: o.names ?? TWO_HANDS,
+  entries: false, keepOrnaments: true, ...(o.skipKeepsDur ? { skipKeepsDur: true } : {}), ...(o.repeats ? { repeats: o.repeats } : {}), credit: o.credit,
+});
+const HAJO = (n: string) => SA_MUT("HAJO DEZELSKI", `THE BACH-GESELLSCHAFT EDITION (BAND 36, ${n}; NAUMANN 1890)`);
+const halves = (a: number, b: number): Spec["repeats"] => [{ fromBar: 1, toBar: a }, { fromBar: a + 1, toBar: b }];
+const BATCH2_MUTOPIA: Spec[] = [
+  mutOne({ id: "bwv924", collection: "little", number: 2, title: "Prelude in C major, BWV 924", short: "PRELUDE C MAJOR (924)", bwv: "924", key: "C", dir: "bach-924", mutopia: 978, ly: "bwv924_prelude_c_major_mutopia.ly", mid: "bwv924_prelude_c_major_mutopia.mid", voices: ["upper:1|upper:2", "lower"], credit: SA_MUT("JD ERICKSON", "THE BACH-GESELLSCHAFT EDITION (1853)") }),
+  mutOne({ id: "bwv926", collection: "little", number: 3, title: "Prelude in D minor, BWV 926", short: "PRELUDE D MINOR (926)", bwv: "926", key: "d", dir: "bach-926", mutopia: 69, ly: "bach-praeludium-02.ly", mid: "bach-praeludium-02.mid", voices: ["upper|ii", "lower"], credit: PD_MUT("ALLEN GARVIN", "THE BACH-GESELLSCHAFT EDITION") }),
+  mutOne({ id: "bwv928", collection: "little", number: 4, title: "Prelude in F major, BWV 928", short: "PRELUDE F MAJOR (928)", bwv: "928", key: "F", dir: "bach-928", mutopia: 63, ly: "bach-praeludium-10.ly", mid: "bach-praeludium-10.mid", voices: ["upper|upper:1|upper:2", "lower|lower:1|lower:2"], credit: PD_MUT("ALLEN GARVIN", "THE BACH-GESELLSCHAFT EDITION") }),
+  mutOne({ id: "bwv933", collection: "little", number: 5, title: "Prelude in C major, BWV 933", short: "PRELUDE C MAJOR (933)", bwv: "933", key: "C", dir: "bach-933", mutopia: 1537, ly: "bwv933.ly", mid: "bwv933.mid", voices: ["upper:1|upper:2", "lower"], repeats: halves(8, 16), credit: HAJO("NO. 1") }),
+  mutOne({ id: "bwv934", collection: "little", number: 6, title: "Prelude in C minor, BWV 934", short: "PRELUDE C MINOR (934)", bwv: "934", key: "c", dir: "bach-934", mutopia: 1572, ly: "bwv-934.ly", mid: "bwv-934.mid", voices: ["upper:1|upper:2", "lower"], repeats: halves(20, 40), credit: HAJO("NO. 2") }),
+  mutOne({ id: "bwv935", collection: "little", number: 7, title: "Prelude in D minor, BWV 935", short: "PRELUDE D MINOR (935)", bwv: "935", key: "d", dir: "bach-935", mutopia: 1573, ly: "bwv-935.ly", mid: "bwv-935.mid", voices: ["upper", "lower|lower:1|lower:2"], repeats: halves(24, 48), credit: HAJO("NO. 3") }),
+  mutOne({ id: "bwv936", collection: "little", number: 8, title: "Prelude in D major, BWV 936", short: "PRELUDE D MAJOR (936)", bwv: "936", key: "D", dir: "bach-936", mutopia: 1576, ly: "bwv-936.ly", mid: "bwv-936.mid", voices: ["upper:1|upper:2", "lower"], repeats: halves(20, 48), credit: HAJO("NO. 4") }),
+  mutOne({ id: "bwv937", collection: "little", number: 9, title: "Prelude in E major, BWV 937", short: "PRELUDE E MAJOR (937)", bwv: "937", key: "E", dir: "bach-937", mutopia: 1591, ly: "bwv-937.ly", mid: "bwv-937.mid", voices: ["upper:1|upper:2", "lower"], repeats: halves(10, 20), credit: HAJO("NO. 5") }),
+  mutOne({ id: "bwv938", collection: "little", number: 10, title: "Prelude in E minor, BWV 938", short: "PRELUDE E MINOR (938)", bwv: "938", key: "e", dir: "bach-938", mutopia: 1592, ly: "bwv-938.ly", mid: "bwv-938.mid", voices: ["upper", "lower"], repeats: halves(20, 48), credit: HAJO("NO. 6") }),
+  mutOne({ id: "bwv939", collection: "little", number: 11, title: "Prelude in C major, BWV 939", short: "PRELUDE C MAJOR (939)", bwv: "939", key: "C", dir: "bach-939", mutopia: 1593, ly: "bwv-939.ly", mid: "bwv-939.mid", voices: ["upper:1|upper:2", "lower"], credit: HAJO("NO. 1") }),
+  mutOne({ id: "bwv940", collection: "little", number: 12, title: "Prelude in D minor, BWV 940", short: "PRELUDE D MINOR (940)", bwv: "940", key: "d", dir: "bach-940", mutopia: 1594, ly: "bwv-940.ly", mid: "bwv-940.mid", voices: ["upper:1|upper:2|upper:3", "lower:1|lower:2"], credit: HAJO("NO. 2") }),
+  mutOne({ id: "bwv941", collection: "little", number: 13, title: "Prelude in E minor, BWV 941", short: "PRELUDE E MINOR (941)", bwv: "941", key: "e", dir: "bach-941", mutopia: 1595, ly: "bwv-941.ly", mid: "bwv-941.mid", voices: ["upper:1|upper:2", "lower:1|lower:2"], credit: HAJO("NO. 3") }),
+  mutOne({ id: "bwv942", collection: "little", number: 14, title: "Prelude in A minor, BWV 942", short: "PRELUDE A MINOR (942)", bwv: "942", key: "a", dir: "bach-942", mutopia: 1599, ly: "bwv-942.ly", mid: "bwv-942.mid", voices: ["upper", "lower"], credit: HAJO("NO. 4") }),
+  mutOne({ id: "bwv943", collection: "little", number: 15, title: "Prelude in C major, BWV 943", short: "PRELUDE C MAJOR (943)", bwv: "943", key: "C", dir: "bach-943", mutopia: 1533, ly: "bwv-943.ly", mid: "bwv-943.mid", voices: ["upper:1|upper:2", "lower"], credit: HAJO("C-DUR") }),
+  mutOne({ id: "bwv952", collection: "keyboard", number: 205, title: "Fugue in C major, BWV 952", short: "FUGUE C MAJOR (952)", bwv: "952", key: "C", dir: "bach-952", mutopia: 254, ly: "fugue-c-major.ly", mid: "fugue-c-major.mid", voices: ["upper", "lower"], credit: PD_MUT("JACOB LEE", "AN UNNAMED EDITION") }),
+  // Preludio con Fuga BWV 895 (Mutopia 492, Naumann 1890, public domain): the one LilyPond has two scores, 0 the prelude and 1 the fugue.
+  ...[0, 1].map((i) => mutOne({
+    id: `bwv895-${i + 1}`, collection: "keyboard", number: 201 + i, title: `${["Prelude", "Fugue"][i]} in A minor, BWV 895`, short: `${["PRELUDE", "FUGUE"][i]} A MINOR (895)`, bwv: `895/${i + 1}`, key: "a",
+    dir: "bach-895", mutopia: 492, lyDir: "mutopia/492/bwv895-lys/", ly: "bwv895.ly", score: i,
+    voices: i === 0 ? ["upper:1", "upper:2", "lower:1", "lower:2"] : ["upper:1", "upper:2", "lower:1", "lower:2|lower:3"],
+    names: ["Voice 1", "Voice 2", "Voice 3", "Voice 4"], credit: PD_MUT("ANDREAS SCHERER", "ERNST NAUMANN'S EDITION (BREITKOPF UND HÄRTEL, 1890)"),
+  })),
+  // Fantasia and Fugue in A minor BWV 944 (Mutopia 1601 and 1606, Hajo Dezelski, CC BY-SA 3.0).
+  ...[0, 1].map((i) => mutOne({
+    id: `bwv944-${i + 1}`, collection: "keyboard", number: 203 + i, title: `${["Fantasia", "Fugue"][i]} in A minor, BWV 944`, short: `${["FANTASIA", "FUGUE"][i]} A MINOR (944)`, bwv: `944/${i + 1}`, key: "a",
+    dir: "bach-944", mutopia: [1601, 1606][i], ly: `bwv-944-${i + 1}.ly`, mid: `bwv-944-${i + 1}.mid`, voices: ["upper:1", "upper:2", "lower:1", "lower:2"],
+    names: ["Voice 1", "Voice 2", "Voice 3", "Voice 4"], credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1853)"),
+  })),
+];
+
+/**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
  * file (PDMX, score 764746, CC0; data/sources/bach-816/SOURCE.md). The file writes every repeat out (452 measures); each movement is put together
  * as the print plays it ONCE through (each half once, the second ending's last bars, which carry the next half's upbeat), the bars numbered as the
@@ -2797,7 +2846,7 @@ const CU3_CANTUS: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its

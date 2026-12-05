@@ -1,0 +1,19 @@
+[
+ {
+  "id": 254,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=254",
+  "title": "Fugue in C major",
+  "opus": "BWV 952",
+  "source": "Unknown",
+  "license": "Public Domain",
+  "maintainer": "Jacob Lee alphac",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV952/fugue-c-major/fugue-c-major.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV952/fugue-c-major/fugue-c-major.mid"
+  ],
+  "kept": [
+   "fugue-c-major.ly",
+   "fugue-c-major.mid"
+  ]
+ }
+]

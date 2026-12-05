@@ -1,0 +1,19 @@
+[
+ {
+  "id": 69,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=69",
+  "title": "Praeludium 2",
+  "opus": "BWV 926",
+  "source": "Bach-Gesellschaft",
+  "license": "Public Domain",
+  "maintainer": "Allen Garvin",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV926/bach-praeludium-02/bach-praeludium-02.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV926/bach-praeludium-02/bach-praeludium-02.mid"
+  ],
+  "kept": [
+   "bach-praeludium-02.ly",
+   "bach-praeludium-02.mid"
+  ]
+ }
+]

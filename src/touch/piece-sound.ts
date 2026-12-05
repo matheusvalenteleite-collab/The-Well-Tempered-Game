@@ -378,6 +378,26 @@ function moreBachSounds(): Record<string, string> {
     ...Object.fromEntries([1, 2, 3].map((n) => [`bwv971-${n}`, "harpsichordSampled"])),
     // D1680: the Toccata in F-sharp minor, BWV 910 (batch 2), on the harpsichord: the existing default, no new voicing.
     "bwv910": "harpsichordSampled",
+    // D1681: the other keyboard pieces of batch 2 (little preludes, BWV 895, 944, 952), the same.
+    "bwv924": "harpsichordSampled",
+    "bwv926": "harpsichordSampled",
+    "bwv928": "harpsichordSampled",
+    "bwv933": "harpsichordSampled",
+    "bwv934": "harpsichordSampled",
+    "bwv935": "harpsichordSampled",
+    "bwv936": "harpsichordSampled",
+    "bwv937": "harpsichordSampled",
+    "bwv938": "harpsichordSampled",
+    "bwv939": "harpsichordSampled",
+    "bwv940": "harpsichordSampled",
+    "bwv941": "harpsichordSampled",
+    "bwv942": "harpsichordSampled",
+    "bwv943": "harpsichordSampled",
+    "bwv952": "harpsichordSampled",
+    "bwv895-1": "harpsichordSampled",
+    "bwv895-2": "harpsichordSampled",
+    "bwv944-1": "harpsichordSampled",
+    "bwv944-2": "harpsichordSampled",
     // D1101: the Prelude in G minor, BWV 930, on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
     "bwv930": "harpsichordSampled",
     // D1118: the Orgelbüchlein's Christmas preludes on PIPE ORGAN, its default registration (as the chorales: no new voicing). The line-by-line colours (one a line, Bach's marks) wait for the owner's listening page.
