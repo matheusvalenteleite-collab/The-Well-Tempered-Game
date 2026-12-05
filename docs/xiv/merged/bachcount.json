@@ -1,0 +1,4003 @@
+{
+ "bars": {
+  "C14": 239,
+  "AoF": 1225,
+  "WTC": 1400
+ },
+ "pieces": {
+  "C14": [
+   "Contrapunctus 14"
+  ],
+  "AoF": [
+   "Contrapunctus 1",
+   "Contrapunctus 2",
+   "Contrapunctus 3",
+   "Contrapunctus 4",
+   "Contrapunctus 5",
+   "Contrapunctus 6",
+   "Contrapunctus 7",
+   "Contrapunctus 8",
+   "Contrapunctus 9",
+   "Contrapunctus 10",
+   "Contrapunctus 11"
+  ],
+  "WTC": [
+   "WTC I/1",
+   "WTC I/2",
+   "WTC I/3",
+   "WTC I/5",
+   "WTC I/7",
+   "WTC I/8",
+   "WTC I/9",
+   "WTC I/12",
+   "WTC I/13",
+   "WTC I/16",
+   "WTC I/17",
+   "WTC I/18",
+   "WTC I/20",
+   "WTC I/23",
+   "WTC I/24",
+   "WTC II/2",
+   "WTC II/3",
+   "WTC II/5",
+   "WTC II/6",
+   "WTC II/7",
+   "WTC II/8",
+   "WTC II/10",
+   "WTC II/13",
+   "WTC II/14",
+   "WTC II/17",
+   "WTC II/19",
+   "WTC II/20",
+   "WTC II/23"
+  ],
+  "skipped": [
+   "WTC I/4 (2/2, 5 voices)",
+   "WTC I/6 (3/4, 3 voices)",
+   "WTC I/10 (3/4, 2 voices)",
+   "WTC I/11 (3/8, 3 voices)",
+   "WTC I/14 (6/4, 4 voices)",
+   "WTC I/15 (6/8, 3 voices)",
+   "WTC I/19 (9/8, 3 voices)",
+   "WTC I/21 (3/4, 3 voices)",
+   "WTC I/22 (2/2, 5 voices)",
+   "WTC II/1 (2/4, 3 voices)",
+   "WTC II/4 (12/16, 3 voices)",
+   "WTC II/9 (4/2, 4 voices)",
+   "WTC II/11 (6/16, 3 voices)",
+   "WTC II/12 (2/4, 3 voices)",
+   "WTC II/15 (3/8, 3 voices)",
+   "WTC II/16 (3/4, 4 voices)",
+   "WTC II/18 (6/8, 3 voices)",
+   "WTC II/21 (3/4, 3 voices)",
+   "WTC II/22 (3/2, 4 voices)",
+   "WTC II/24 (3/8, 3 voices)"
+  ]
+ },
+ "counts": {
+  "C1|error|appoggiatura": {
+   "C14": {
+    "n": 2,
+    "bars": [
+     39,
+     110
+    ],
+    "examples": [
+     "39:1 appoggiatura M9",
+     "110:1 appoggiatura M16"
+    ]
+   },
+   "AoF": {
+    "n": 40,
+    "examples": [
+     "Contrapunctus 1 23:3",
+     "Contrapunctus 4 79:1",
+     "Contrapunctus 8 145:1"
+    ]
+   },
+   "WTC": {
+    "n": 57,
+    "examples": [
+     "WTC I/3 9:1",
+     "WTC I/24 74:3",
+     "WTC II/13 36:1"
+    ]
+   },
+   "whats": [
+    "appoggiatura M9",
+    "appoggiatura M16",
+    "appoggiatura m9",
+    "appoggiatura m16",
+    "appoggiatura d4",
+    "appoggiatura M2",
+    "appoggiatura A2",
+    "appoggiatura M14",
+    "appoggiatura M21",
+    "appoggiatura m2",
+    "appoggiatura A16",
+    "appoggiatura M7"
+   ]
+  },
+  "C1|error|appoggiatura|A1": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 2,
+    "examples": [
+     "WTC II/7 21:1",
+     "WTC II/7 68:1"
+    ]
+   },
+   "whats": [
+    "appoggiatura A1",
+    "appoggiatura A8"
+   ]
+  },
+  "C1|error|appoggiatura|A2": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 3,
+    "examples": [
+     "Contrapunctus 4 67:1",
+     "Contrapunctus 11 54:3",
+     "Contrapunctus 11 60:3"
+    ]
+   },
+   "WTC": {
+    "n": 0,
+    "examples": []
+   },
+   "whats": [
+    "appoggiatura A2",
+    "appoggiatura A16"
+   ]
+  },
+  "C1|error|appoggiatura|A4": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 3,
+    "examples": [
+     "WTC I/17 10:3",
+     "WTC I/24 74:3",
+     "WTC II/2 20:3"
+    ]
+   },
+   "whats": [
+    "appoggiatura A4"
+   ]
+  },
+  "C1|error|appoggiatura|A5": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 1,
+    "examples": [
+     "WTC II/7 58:3"
+    ]
+   },
+   "whats": [
+    "appoggiatura A5"
+   ]
+  },
+  "C1|error|appoggiatura|M2": {
+   "C14": {
+    "n": 2,
+    "bars": [
+     39,
+     110
+    ],
+    "examples": [
+     "39:1 appoggiatura M9",
+     "110:1 appoggiatura M16"
+    ]
+   },
+   "AoF": {
+    "n": 25,
+    "examples": [
+     "Contrapunctus 1 23:3",
+     "Contrapunctus 5 59:1",
+     "Contrapunctus 8 83:3"
+    ]
+   },
+   "WTC": {
+    "n": 38,
+    "examples": [
+     "WTC I/3 9:1",
+     "WTC II/3 2:1",
+     "WTC II/13 36:1"
+    ]
+   },
+   "whats": [
+    "appoggiatura M9",
+    "appoggiatura M16",
+    "appoggiatura M2",
+    "appoggiatura M23"
+   ]
+  },
+  "C1|error|appoggiatura|M7": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 3,
+    "examples": [
+     "Contrapunctus 8 69:3",
+     "Contrapunctus 8 123:1",
+     "Contrapunctus 11 66:3"
+    ]
+   },
+   "WTC": {
+    "n": 2,
+    "examples": [
+     "WTC II/13 59:1",
+     "WTC II/17 8:1"
+    ]
+   },
+   "whats": [
+    "appoggiatura M14",
+    "appoggiatura M21",
+    "appoggiatura M7"
+   ]
+  },
+  "C1|error|appoggiatura|d4": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 1,
+    "examples": [
+     "Contrapunctus 3 60:1"
+    ]
+   },
+   "WTC": {
+    "n": 2,
+    "examples": [
+     "WTC I/7 34:3",
+     "WTC II/7 68:3"
+    ]
+   },
+   "whats": [
+    "appoggiatura d4",
+    "appoggiatura d11"
+   ]
+  },
+  "C1|error|appoggiatura|m2": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 8,
+    "examples": [
+     "Contrapunctus 1 75:3",
+     "Contrapunctus 4 75:1",
+     "Contrapunctus 4 131:1"
+    ]
+   },
+   "WTC": {
+    "n": 9,
+    "examples": [
+     "WTC I/17 26:3",
+     "WTC I/24 60:3",
+     "WTC II/17 20:3"
+    ]
+   },
+   "whats": [
+    "appoggiatura m9",
+    "appoggiatura m16",
+    "appoggiatura m2"
+   ]
+  },
+  "C1|error|dissonance": {
+   "C14": {
+    "n": 9,
+    "bars": [
+     24,
+     72,
+     111,
+     131,
+     157,
+     177,
+     207,
+     224
+    ],
+    "examples": [
+     "24:3 dissonance A13",
+     "72:1 dissonance A1",
+     "72:1 dissonance A5",
+     "111:1 dissonance m16",
+     "131:1 dissonance d11",
+     "157:3 dissonance M14"
+    ]
+   },
+   "AoF": {
+    "n": 66,
+    "examples": [
+     "Contrapunctus 1 17:3",
+     "Contrapunctus 4 99:4.5",
+     "Contrapunctus 9 105:3"
+    ]
+   },
+   "WTC": {
+    "n": 265,
+    "examples": [
+     "WTC I/2 11:3",
+     "WTC I/17 13:3",
+     "WTC II/7 56:3"
+    ]
+   },
+   "whats": [
+    "dissonance A13",
+    "dissonance A1",
+    "dissonance A5",
+    "dissonance m16",
+    "dissonance d11",
+    "dissonance M14",
+    "dissonance m2",
+    "dissonance m23",
+    "dissonance m9",
+    "dissonance A12",
+    "dissonance d4",
+    "dissonance M7"
+   ]
+  },
+  "C1|error|dissonance|A1": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     72
+    ],
+    "examples": [
+     "72:1 dissonance A1"
+    ]
+   },
+   "AoF": {
+    "n": 5,
+    "examples": [
+     "Contrapunctus 4 38:1.5",
+     "Contrapunctus 4 66:1.5",
+     "Contrapunctus 4 99:4.5"
+    ]
+   },
+   "WTC": {
+    "n": 52,
+    "examples": [
+     "WTC I/7 24:2.25",
+     "WTC I/17 14:3",
+     "WTC II/7 56:3"
+    ]
+   },
+   "whats": [
+    "dissonance A1",
+    "dissonance A8",
+    "dissonance A15"
+   ]
+  },
+  "C1|error|dissonance|A5": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     72
+    ],
+    "examples": [
+     "72:1 dissonance A5"
+    ]
+   },
+   "AoF": {
+    "n": 9,
+    "examples": [
+     "Contrapunctus 1 44:1",
+     "Contrapunctus 2 79:3",
+     "Contrapunctus 9 75:3"
+    ]
+   },
+   "WTC": {
+    "n": 34,
+    "examples": [
+     "WTC I/2 28:3",
+     "WTC I/17 11:1",
+     "WTC II/2 21:1"
+    ]
+   },
+   "whats": [
+    "dissonance A5",
+    "dissonance A12"
+   ]
+  },
+  "C1|error|dissonance|A6": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     24
+    ],
+    "examples": [
+     "24:3 dissonance A13"
+    ]
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 0,
+    "examples": []
+   },
+   "whats": [
+    "dissonance A13"
+   ]
+  },
+  "C1|error|dissonance|M7": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     157
+    ],
+    "examples": [
+     "157:3 dissonance M14"
+    ]
+   },
+   "AoF": {
+    "n": 13,
+    "examples": [
+     "Contrapunctus 2 77:3",
+     "Contrapunctus 8 116:3",
+     "Contrapunctus 11 95:3"
+    ]
+   },
+   "WTC": {
+    "n": 11,
+    "examples": [
+     "WTC I/2 30:1",
+     "WTC I/5 15:1",
+     "WTC I/17 27:3"
+    ]
+   },
+   "whats": [
+    "dissonance M14",
+    "dissonance M7",
+    "dissonance M21"
+   ]
+  },
+  "C1|error|dissonance|d1": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 2,
+    "examples": [
+     "Contrapunctus 4 35:3.5",
+     "Contrapunctus 9 106:1.5"
+    ]
+   },
+   "WTC": {
+    "n": 35,
+    "examples": [
+     "WTC I/7 31:3",
+     "WTC I/17 26:3",
+     "WTC II/17 19:1"
+    ]
+   },
+   "whats": [
+    "dissonance d8",
+    "dissonance d29",
+    "dissonance d22",
+    "dissonance d15"
+   ]
+  },
+  "C1|error|dissonance|d4": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     131
+    ],
+    "examples": [
+     "131:1 dissonance d11"
+    ]
+   },
+   "AoF": {
+    "n": 4,
+    "examples": [
+     "Contrapunctus 2 77:1",
+     "Contrapunctus 3 60:1",
+     "Contrapunctus 9 101:3"
+    ]
+   },
+   "WTC": {
+    "n": 50,
+    "examples": [
+     "WTC I/2 27:1",
+     "WTC I/17 11:1",
+     "WTC II/7 63:1"
+    ]
+   },
+   "whats": [
+    "dissonance d11",
+    "dissonance d4",
+    "dissonance d18"
+   ]
+  },
+  "C1|error|dissonance|m2": {
+   "C14": {
+    "n": 4,
+    "bars": [
+     111,
+     177,
+     207,
+     224
+    ],
+    "examples": [
+     "111:1 dissonance m16",
+     "177:1 dissonance m16",
+     "207:1 dissonance m2",
+     "224:1 dissonance m23"
+    ]
+   },
+   "AoF": {
+    "n": 33,
+    "examples": [
+     "Contrapunctus 1 17:3",
+     "Contrapunctus 4 79:1",
+     "Contrapunctus 10 80:3"
+    ]
+   },
+   "WTC": {
+    "n": 83,
+    "examples": [
+     "WTC I/2 11:3",
+     "WTC I/17 11:3",
+     "WTC II/7 16:3"
+    ]
+   },
+   "whats": [
+    "dissonance m16",
+    "dissonance m2",
+    "dissonance m23",
+    "dissonance m9"
+   ]
+  },
+  "C1|error|unresolved": {
+   "C14": {
+    "n": 6,
+    "bars": [
+     38,
+     94,
+     99,
+     206,
+     224
+    ],
+    "examples": [
+     "38:3 unresolved M9",
+     "94:3 unresolved M2",
+     "99:1 unresolved d12",
+     "206:4 unresolved m2",
+     "206:4 unresolved M9",
+     "224:4 unresolved M2"
+    ]
+   },
+   "AoF": {
+    "n": 74,
+    "examples": [
+     "Contrapunctus 1 21:4",
+     "Contrapunctus 3 34:1",
+     "Contrapunctus 7 11:2"
+    ]
+   },
+   "WTC": {
+    "n": 75,
+    "examples": [
+     "WTC I/1 5:2",
+     "WTC I/17 25:4.5",
+     "WTC II/7 20:3"
+    ]
+   },
+   "whats": [
+    "unresolved M9",
+    "unresolved M2",
+    "unresolved d12",
+    "unresolved m2",
+    "unresolved M16",
+    "unresolved m9",
+    "unresolved A9",
+    "unresolved d21",
+    "unresolved A5",
+    "unresolved d14",
+    "unresolved d5",
+    "unresolved A2"
+   ]
+  },
+  "C1|error|unresolved|A1": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 1,
+    "examples": [
+     "Contrapunctus 9 105:1"
+    ]
+   },
+   "WTC": {
+    "n": 11,
+    "examples": [
+     "WTC I/7 35:4",
+     "WTC I/17 34:4",
+     "WTC II/7 56:1"
+    ]
+   },
+   "whats": [
+    "unresolved A1",
+    "unresolved A8"
+   ]
+  },
+  "C1|error|unresolved|A2": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 4,
+    "examples": [
+     "Contrapunctus 2 73:3",
+     "Contrapunctus 8 182:4",
+     "Contrapunctus 11 73:4"
+    ]
+   },
+   "WTC": {
+    "n": 1,
+    "examples": [
+     "WTC I/20 8:4.5"
+    ]
+   },
+   "whats": [
+    "unresolved A9",
+    "unresolved A2"
+   ]
+  },
+  "C1|error|unresolved|A5": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 2,
+    "examples": [
+     "Contrapunctus 4 132:1",
+     "Contrapunctus 5 13:1"
+    ]
+   },
+   "WTC": {
+    "n": 3,
+    "examples": [
+     "WTC I/12 16:2",
+     "WTC I/17 7:2",
+     "WTC II/2 20:4.75"
+    ]
+   },
+   "whats": [
+    "unresolved A5"
+   ]
+  },
+  "C1|error|unresolved|M2": {
+   "C14": {
+    "n": 4,
+    "bars": [
+     38,
+     94,
+     206,
+     224
+    ],
+    "examples": [
+     "38:3 unresolved M9",
+     "94:3 unresolved M2",
+     "206:4 unresolved M9",
+     "224:4 unresolved M2"
+    ]
+   },
+   "AoF": {
+    "n": 57,
+    "examples": [
+     "Contrapunctus 1 21:4",
+     "Contrapunctus 3 11:4",
+     "Contrapunctus 6 53:4"
+    ]
+   },
+   "WTC": {
+    "n": 37,
+    "examples": [
+     "WTC I/1 5:2",
+     "WTC I/20 70:3",
+     "WTC II/6 15:4.5"
+    ]
+   },
+   "whats": [
+    "unresolved M9",
+    "unresolved M2",
+    "unresolved M16",
+    "unresolved M23"
+   ]
+  },
+  "C1|error|unresolved|P4": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 2,
+    "examples": [
+     "WTC I/3 5:2",
+     "WTC I/3 46:2"
+    ]
+   },
+   "whats": [
+    "unresolved P4"
+   ]
+  },
+  "C1|error|unresolved|d1": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 6,
+    "examples": [
+     "WTC I/12 45:2",
+     "WTC II/7 20:3",
+     "WTC II/7 59:1"
+    ]
+   },
+   "whats": [
+    "unresolved d22",
+    "unresolved d8",
+    "unresolved d15"
+   ]
+  },
+  "C1|error|unresolved|d5": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     99
+    ],
+    "examples": [
+     "99:1 unresolved d12"
+    ]
+   },
+   "AoF": {
+    "n": 1,
+    "examples": [
+     "Contrapunctus 6 14:1"
+    ]
+   },
+   "WTC": {
+    "n": 2,
+    "examples": [
+     "WTC I/12 17:2",
+     "WTC I/12 22:2"
+    ]
+   },
+   "whats": [
+    "unresolved d12",
+    "unresolved d5"
+   ]
+  },
+  "C1|error|unresolved|d7": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 3,
+    "examples": [
+     "Contrapunctus 3 28:3",
+     "Contrapunctus 5 12:3",
+     "Contrapunctus 6 55:2"
+    ]
+   },
+   "WTC": {
+    "n": 0,
+    "examples": []
+   },
+   "whats": [
+    "unresolved d21",
+    "unresolved d14"
+   ]
+  },
+  "C1|error|unresolved|m2": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     206
+    ],
+    "examples": [
+     "206:4 unresolved m2"
+    ]
+   },
+   "AoF": {
+    "n": 6,
+    "examples": [
+     "Contrapunctus 2 26:4",
+     "Contrapunctus 8 81:4",
+     "Contrapunctus 10 114:2"
+    ]
+   },
+   "WTC": {
+    "n": 13,
+    "examples": [
+     "WTC I/12 38:4",
+     "WTC I/20 57:3",
+     "WTC II/5 10:4"
+    ]
+   },
+   "whats": [
+    "unresolved m2",
+    "unresolved m9",
+    "unresolved m16"
+   ]
+  },
+  "C1|licence|appoggiatura": {
+   "C14": {
+    "n": 3,
+    "bars": [
+     67,
+     137,
+     227
+    ],
+    "examples": [
+     "67:3 appoggiatura P11",
+     "137:1 appoggiatura P11",
+     "227:3 appoggiatura d12"
+    ]
+   },
+   "AoF": {
+    "n": 24,
+    "examples": [
+     "Contrapunctus 1 72:3",
+     "Contrapunctus 8 86:1",
+     "Contrapunctus 11 38:1"
+    ]
+   },
+   "WTC": {
+    "n": 30,
+    "examples": [
+     "WTC I/3 28:3",
+     "WTC I/24 36:1",
+     "WTC II/10 62:1"
+    ]
+   },
+   "whats": [
+    "appoggiatura P11",
+    "appoggiatura d12",
+    "appoggiatura d7",
+    "appoggiatura P4",
+    "appoggiatura d5",
+    "appoggiatura d19",
+    "appoggiatura m14",
+    "appoggiatura m7",
+    "appoggiatura P18"
+   ]
+  },
+  "C1|licence|appoggiatura|P4": {
+   "C14": {
+    "n": 2,
+    "bars": [
+     67,
+     137
+    ],
+    "examples": [
+     "67:3 appoggiatura P11",
+     "137:1 appoggiatura P11"
+    ]
+   },
+   "AoF": {
+    "n": 8,
+    "examples": [
+     "Contrapunctus 1 75:3",
+     "Contrapunctus 7 19:3",
+     "Contrapunctus 8 147:1"
+    ]
+   },
+   "WTC": {
+    "n": 18,
+    "examples": [
+     "WTC I/5 26:3",
+     "WTC I/24 36:1",
+     "WTC II/5 11:3"
+    ]
+   },
+   "whats": [
+    "appoggiatura P11",
+    "appoggiatura P4",
+    "appoggiatura P18"
+   ]
+  },
+  "C1|licence|appoggiatura|d5": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     227
+    ],
+    "examples": [
+     "227:3 appoggiatura d12"
+    ]
+   },
+   "AoF": {
+    "n": 2,
+    "examples": [
+     "Contrapunctus 2 22:3",
+     "Contrapunctus 6 37:1"
+    ]
+   },
+   "WTC": {
+    "n": 3,
+    "examples": [
+     "WTC II/7 48:3",
+     "WTC II/7 68:3",
+     "WTC II/10 62:1"
+    ]
+   },
+   "whats": [
+    "appoggiatura d12",
+    "appoggiatura d5",
+    "appoggiatura d19"
+   ]
+  },
+  "C1|licence|appoggiatura|d7": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 2,
+    "examples": [
+     "Contrapunctus 1 72:3",
+     "Contrapunctus 3 57:1"
+    ]
+   },
+   "WTC": {
+    "n": 0,
+    "examples": []
+   },
+   "whats": [
+    "appoggiatura d7"
+   ]
+  },
+  "C1|licence|appoggiatura|m7": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 12,
+    "examples": [
+     "Contrapunctus 8 45:3",
+     "Contrapunctus 8 172:3",
+     "Contrapunctus 11 38:1"
+    ]
+   },
+   "WTC": {
+    "n": 9,
+    "examples": [
+     "WTC I/3 28:3",
+     "WTC I/20 86:1",
+     "WTC II/23 21:1"
+    ]
+   },
+   "whats": [
+    "appoggiatura m14",
+    "appoggiatura m7"
+   ]
+  },
+  "C1|licence|dissonance": {
+   "C14": {
+    "n": 15,
+    "bars": [
+     28,
+     42,
+     47,
+     71,
+     79,
+     95,
+     109,
+     110,
+     113,
+     157,
+     189,
+     207,
+     212,
+     225
+    ],
+    "examples": [
+     "28:1 dissonance A4",
+     "42:3 dissonance d12",
+     "42:3 dissonance d7",
+     "47:1 dissonance M16",
+     "71:3 dissonance d5",
+     "79:1 dissonance P4"
+    ]
+   },
+   "AoF": {
+    "n": 412,
+    "examples": [
+     "Contrapunctus 1 16:3",
+     "Contrapunctus 6 52:3",
+     "Contrapunctus 9 47:1"
+    ]
+   },
+   "WTC": {
+    "n": 685,
+    "examples": [
+     "WTC I/1 5:3",
+     "WTC I/20 58:1",
+     "WTC II/10 39:1"
+    ]
+   },
+   "whats": [
+    "dissonance A4",
+    "dissonance d12",
+    "dissonance d7",
+    "dissonance M16",
+    "dissonance d5",
+    "dissonance P4",
+    "dissonance M2",
+    "dissonance M9",
+    "dissonance m14",
+    "dissonance P11",
+    "dissonance P18",
+    "dissonance m7"
+   ]
+  },
+  "C1|licence|dissonance|A2": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 16,
+    "examples": [
+     "Contrapunctus 1 70:3",
+     "Contrapunctus 8 28:3",
+     "Contrapunctus 11 54:3"
+    ]
+   },
+   "WTC": {
+    "n": 2,
+    "examples": [
+     "WTC I/20 9:1",
+     "WTC II/6 16:3"
+    ]
+   },
+   "whats": [
+    "dissonance A9",
+    "dissonance A2",
+    "dissonance A16"
+   ]
+  },
+  "C1|licence|dissonance|A4": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     28
+    ],
+    "examples": [
+     "28:1 dissonance A4"
+    ]
+   },
+   "AoF": {
+    "n": 7,
+    "examples": [
+     "Contrapunctus 2 11:1",
+     "Contrapunctus 2 58:3",
+     "Contrapunctus 8 50:1"
+    ]
+   },
+   "WTC": {
+    "n": 44,
+    "examples": [
+     "WTC I/2 10:1",
+     "WTC I/16 19:3",
+     "WTC II/7 17:3"
+    ]
+   },
+   "whats": [
+    "dissonance A4",
+    "dissonance A11",
+    "dissonance A18"
+   ]
+  },
+  "C1|licence|dissonance|M2": {
+   "C14": {
+    "n": 8,
+    "bars": [
+     47,
+     95,
+     110,
+     157,
+     189,
+     207,
+     212,
+     225
+    ],
+    "examples": [
+     "47:1 dissonance M16",
+     "95:1 dissonance M2",
+     "110:1 dissonance M9",
+     "157:4 dissonance M9",
+     "189:1 dissonance M16",
+     "207:1 dissonance M9"
+    ]
+   },
+   "AoF": {
+    "n": 184,
+    "examples": [
+     "Contrapunctus 1 16:3",
+     "Contrapunctus 5 63:3",
+     "Contrapunctus 8 154:1"
+    ]
+   },
+   "WTC": {
+    "n": 263,
+    "examples": [
+     "WTC I/1 5:3",
+     "WTC I/23 5:3",
+     "WTC II/10 36:1"
+    ]
+   },
+   "whats": [
+    "dissonance M16",
+    "dissonance M2",
+    "dissonance M9",
+    "dissonance M23"
+   ]
+  },
+  "C1|licence|dissonance|P4": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     79
+    ],
+    "examples": [
+     "79:1 dissonance P4"
+    ]
+   },
+   "AoF": {
+    "n": 125,
+    "examples": [
+     "Contrapunctus 1 16:3",
+     "Contrapunctus 5 51:1",
+     "Contrapunctus 10 52:3"
+    ]
+   },
+   "WTC": {
+    "n": 255,
+    "examples": [
+     "WTC I/1 8:3",
+     "WTC I/23 33:3",
+     "WTC II/10 85:3"
+    ]
+   },
+   "whats": [
+    "dissonance P4",
+    "dissonance P11",
+    "dissonance P18",
+    "dissonance P25"
+   ]
+  },
+  "C1|licence|dissonance|d5": {
+   "C14": {
+    "n": 3,
+    "bars": [
+     42,
+     71,
+     109
+    ],
+    "examples": [
+     "42:3 dissonance d12",
+     "71:3 dissonance d5",
+     "109:1 dissonance d5"
+    ]
+   },
+   "AoF": {
+    "n": 17,
+    "examples": [
+     "Contrapunctus 1 33:1",
+     "Contrapunctus 4 26:3",
+     "Contrapunctus 8 148:3"
+    ]
+   },
+   "WTC": {
+    "n": 55,
+    "examples": [
+     "WTC I/2 7:3",
+     "WTC I/12 41:1",
+     "WTC II/2 26:2"
+    ]
+   },
+   "whats": [
+    "dissonance d12",
+    "dissonance d5",
+    "dissonance d19"
+   ]
+  },
+  "C1|licence|dissonance|d7": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     42
+    ],
+    "examples": [
+     "42:3 dissonance d7"
+    ]
+   },
+   "AoF": {
+    "n": 8,
+    "examples": [
+     "Contrapunctus 1 72:3",
+     "Contrapunctus 8 116:3",
+     "Contrapunctus 9 12:1"
+    ]
+   },
+   "WTC": {
+    "n": 1,
+    "examples": [
+     "WTC II/20 26:3"
+    ]
+   },
+   "whats": [
+    "dissonance d7",
+    "dissonance d14"
+   ]
+  },
+  "C1|licence|dissonance|m7": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     113
+    ],
+    "examples": [
+     "113:1 dissonance m14"
+    ]
+   },
+   "AoF": {
+    "n": 55,
+    "examples": [
+     "Contrapunctus 1 64:3",
+     "Contrapunctus 8 116:1",
+     "Contrapunctus 11 38:1"
+    ]
+   },
+   "WTC": {
+    "n": 65,
+    "examples": [
+     "WTC I/3 7:1",
+     "WTC I/18 8:3",
+     "WTC II/10 76:3"
+    ]
+   },
+   "whats": [
+    "dissonance m14",
+    "dissonance m7",
+    "dissonance m21"
+   ]
+  },
+  "C1|licence|parallel": {
+   "C14": {
+    "n": 2,
+    "bars": [
+     135,
+     180
+    ],
+    "examples": [
+     "135:4 parallel fifths",
+     "180:2 parallel octaves"
+    ]
+   },
+   "AoF": {
+    "n": 48,
+    "examples": [
+     "Contrapunctus 1 61:3",
+     "Contrapunctus 4 137:1.5",
+     "Contrapunctus 9 117:1"
+    ]
+   },
+   "WTC": {
+    "n": 299,
+    "examples": [
+     "WTC I/1 15:3.5",
+     "WTC I/18 8:1",
+     "WTC II/8 12:1.5"
+    ]
+   },
+   "whats": [
+    "parallel fifths",
+    "parallel octaves"
+   ]
+  },
+  "C1|licence|parallel|fifths": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     135
+    ],
+    "examples": [
+     "135:4 parallel fifths"
+    ]
+   },
+   "AoF": {
+    "n": 19,
+    "examples": [
+     "Contrapunctus 1 74:1",
+     "Contrapunctus 4 96:4",
+     "Contrapunctus 9 117:1"
+    ]
+   },
+   "WTC": {
+    "n": 80,
+    "examples": [
+     "WTC I/3 6:4",
+     "WTC I/18 27:1",
+     "WTC I/24 56:1"
+    ]
+   },
+   "whats": [
+    "parallel fifths"
+   ]
+  },
+  "C1|licence|parallel|octaves": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     180
+    ],
+    "examples": [
+     "180:2 parallel octaves"
+    ]
+   },
+   "AoF": {
+    "n": 29,
+    "examples": [
+     "Contrapunctus 1 61:3",
+     "Contrapunctus 5 34:3",
+     "Contrapunctus 8 132:2"
+    ]
+   },
+   "WTC": {
+    "n": 219,
+    "examples": [
+     "WTC I/1 15:3.5",
+     "WTC I/18 8:1",
+     "WTC II/8 41:2.5"
+    ]
+   },
+   "whats": [
+    "parallel octaves"
+   ]
+  },
+  "C1|licence|unresolved": {
+   "C14": {
+    "n": 4,
+    "bars": [
+     32,
+     38,
+     145,
+     168
+    ],
+    "examples": [
+     "32:3 unresolved m7",
+     "38:3 unresolved m7",
+     "145:4 unresolved m7",
+     "168:4 unresolved m7"
+    ]
+   },
+   "AoF": {
+    "n": 34,
+    "examples": [
+     "Contrapunctus 1 12:3",
+     "Contrapunctus 4 21:3",
+     "Contrapunctus 7 56:1"
+    ]
+   },
+   "WTC": {
+    "n": 28,
+    "examples": [
+     "WTC I/1 11:4.5",
+     "WTC I/20 52:3",
+     "WTC II/5 20:3"
+    ]
+   },
+   "whats": [
+    "unresolved m7",
+    "unresolved m14",
+    "unresolved M14",
+    "unresolved M7",
+    "unresolved m21"
+   ]
+  },
+  "C1|licence|unresolved|M7": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 5,
+    "examples": [
+     "Contrapunctus 1 64:4",
+     "Contrapunctus 2 38:2",
+     "Contrapunctus 4 20:3"
+    ]
+   },
+   "WTC": {
+    "n": 4,
+    "examples": [
+     "WTC I/12 45:4",
+     "WTC I/24 15:3",
+     "WTC I/24 52:2.5"
+    ]
+   },
+   "whats": [
+    "unresolved M14",
+    "unresolved M7"
+   ]
+  },
+  "C1|licence|unresolved|m7": {
+   "C14": {
+    "n": 4,
+    "bars": [
+     32,
+     38,
+     145,
+     168
+    ],
+    "examples": [
+     "32:3 unresolved m7",
+     "38:3 unresolved m7",
+     "145:4 unresolved m7",
+     "168:4 unresolved m7"
+    ]
+   },
+   "AoF": {
+    "n": 29,
+    "examples": [
+     "Contrapunctus 1 12:3",
+     "Contrapunctus 4 34:3",
+     "Contrapunctus 7 56:1"
+    ]
+   },
+   "WTC": {
+    "n": 24,
+    "examples": [
+     "WTC I/1 11:4.5",
+     "WTC I/20 52:3",
+     "WTC II/10 49:1"
+    ]
+   },
+   "whats": [
+    "unresolved m7",
+    "unresolved m14",
+    "unresolved m21"
+   ]
+  },
+  "C1|warning|bass-fourth": {
+   "C14": {
+    "n": 19,
+    "bars": [
+     58,
+     59,
+     60,
+     65,
+     66,
+     67,
+     71,
+     79,
+     84,
+     85,
+     112,
+     132,
+     137,
+     146,
+     184,
+     186,
+     217,
+     225,
+     230
+    ],
+    "examples": [
+     "58:1 fourth over the bass, not a suspension (6/4)",
+     "59:1 fourth over the bass, not a suspension (6/4)",
+     "60:3 fourth over the bass, not a suspension (6/4)",
+     "65:3 fourth over the bass, not a suspension (6/4)",
+     "66:3 fourth over the bass, not a suspension (6/4)",
+     "67:3 fourth over the bass, not a suspension (6/4)"
+    ]
+   },
+   "AoF": {
+    "n": 235,
+    "examples": [
+     "Contrapunctus 1 15:3",
+     "Contrapunctus 5 50:3",
+     "Contrapunctus 9 75:1"
+    ]
+   },
+   "WTC": {
+    "n": 274,
+    "examples": [
+     "WTC I/1 8:3",
+     "WTC I/20 82:3",
+     "WTC II/8 30:3"
+    ]
+   },
+   "whats": [
+    "fourth over the bass, not a suspension (6/4)"
+   ]
+  },
+  "C1|warning|no-chord": {
+   "C14": {
+    "n": 79,
+    "bars": [
+     16,
+     21,
+     23,
+     31,
+     34,
+     36,
+     43,
+     44,
+     47,
+     49,
+     57,
+     62,
+     68,
+     69,
+     70,
+     71,
+     73,
+     78,
+     80,
+     82,
+     90,
+     92,
+     99,
+     100,
+     101,
+     103,
+     106,
+     108,
+     109,
+     111,
+     113,
+     114,
+     129,
+     131,
+     136,
+     140,
+     142,
+     143,
+     144,
+     149,
+     151,
+     152,
+     160,
+     161,
+     171,
+     172,
+     174,
+     177,
+     180,
+     181,
+     182,
+     184,
+     188,
+     189,
+     191,
+     203,
+     206,
+     207,
+     212,
+     213,
+     214,
+     216,
+     217,
+     220,
+     221,
+     224,
+     226,
+     227,
+     228,
+     229,
+     235,
+     237,
+     238
+    ],
+    "examples": [
+     "16:1 strong beat that is no triad or seventh chord",
+     "16:3 strong beat that is no triad or seventh chord",
+     "21:1 strong beat that is no triad or seventh chord",
+     "23:1 strong beat that is no triad or seventh chord",
+     "31:1 strong beat that is no triad or seventh chord",
+     "34:3 strong beat that is no triad or seventh chord"
+    ]
+   },
+   "AoF": {
+    "n": 369,
+    "examples": [
+     "Contrapunctus 1 9:1",
+     "Contrapunctus 4 49:3",
+     "Contrapunctus 8 134:3"
+    ]
+   },
+   "WTC": {
+    "n": 399,
+    "examples": [
+     "WTC I/1 8:3",
+     "WTC I/20 41:3",
+     "WTC II/7 59:3"
+    ]
+   },
+   "whats": [
+    "strong beat that is no triad or seventh chord"
+   ]
+  },
+  "Chorale|error|augSecond": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 7,
+    "examples": [
+     "Contrapunctus 2 36:1",
+     "Contrapunctus 4 98:3",
+     "Contrapunctus 8 114:3"
+    ]
+   },
+   "WTC": {
+    "n": 1,
+    "examples": [
+     "WTC II/2 13:1"
+    ]
+   },
+   "whats": [
+    "augSecond"
+   ]
+  },
+  "Chorale|error|parallel": {
+   "C14": {
+    "n": 4,
+    "bars": [
+     37,
+     77,
+     135,
+     210
+    ],
+    "examples": [
+     "37:1 parallel octaves",
+     "77:3 parallel fifths",
+     "135:3 parallel octaves",
+     "210:3 parallel octaves"
+    ]
+   },
+   "AoF": {
+    "n": 110,
+    "examples": [
+     "Contrapunctus 1 13:3",
+     "Contrapunctus 6 10:3",
+     "Contrapunctus 9 116:3"
+    ]
+   },
+   "WTC": {
+    "n": 117,
+    "examples": [
+     "WTC I/1 6:1",
+     "WTC I/18 9:3",
+     "WTC II/8 21:3"
+    ]
+   },
+   "whats": [
+    "parallel octaves",
+    "parallel fifths"
+   ]
+  },
+  "Chorale|error|parallel|fifths": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     77
+    ],
+    "examples": [
+     "77:3 parallel fifths"
+    ]
+   },
+   "AoF": {
+    "n": 65,
+    "examples": [
+     "Contrapunctus 1 13:3",
+     "Contrapunctus 6 28:1",
+     "Contrapunctus 11 49:1"
+    ]
+   },
+   "WTC": {
+    "n": 50,
+    "examples": [
+     "WTC I/1 16:1",
+     "WTC I/20 79:1",
+     "WTC II/10 13:1"
+    ]
+   },
+   "whats": [
+    "parallel fifths"
+   ]
+  },
+  "Chorale|error|parallel|octaves": {
+   "C14": {
+    "n": 3,
+    "bars": [
+     37,
+     135,
+     210
+    ],
+    "examples": [
+     "37:1 parallel octaves",
+     "135:3 parallel octaves",
+     "210:3 parallel octaves"
+    ]
+   },
+   "AoF": {
+    "n": 45,
+    "examples": [
+     "Contrapunctus 1 31:3",
+     "Contrapunctus 5 80:3",
+     "Contrapunctus 7 24:3"
+    ]
+   },
+   "WTC": {
+    "n": 67,
+    "examples": [
+     "WTC I/1 6:1",
+     "WTC I/12 54:1",
+     "WTC II/7 26:3"
+    ]
+   },
+   "whats": [
+    "parallel octaves"
+   ]
+  },
+  "Chorale|warning|contrary": {
+   "C14": {
+    "n": 2,
+    "bars": [
+     89,
+     90
+    ],
+    "examples": [
+     "89:3 contrary octaves",
+     "90:3 contrary octaves"
+    ]
+   },
+   "AoF": {
+    "n": 30,
+    "examples": [
+     "Contrapunctus 1 23:1",
+     "Contrapunctus 5 53:3",
+     "Contrapunctus 10 19:3"
+    ]
+   },
+   "WTC": {
+    "n": 42,
+    "examples": [
+     "WTC I/2 22:1",
+     "WTC I/24 14:1",
+     "WTC II/8 46:1"
+    ]
+   },
+   "whats": [
+    "contrary octaves",
+    "contrary fifths"
+   ]
+  },
+  "Chorale|warning|contrary|fifths": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 16,
+    "examples": [
+     "Contrapunctus 1 62:3",
+     "Contrapunctus 4 86:3",
+     "Contrapunctus 10 19:3"
+    ]
+   },
+   "WTC": {
+    "n": 14,
+    "examples": [
+     "WTC I/8 9:1",
+     "WTC II/3 8:3",
+     "WTC II/8 42:3"
+    ]
+   },
+   "whats": [
+    "contrary fifths"
+   ]
+  },
+  "Chorale|warning|contrary|octaves": {
+   "C14": {
+    "n": 2,
+    "bars": [
+     89,
+     90
+    ],
+    "examples": [
+     "89:3 contrary octaves",
+     "90:3 contrary octaves"
+    ]
+   },
+   "AoF": {
+    "n": 14,
+    "examples": [
+     "Contrapunctus 1 23:1",
+     "Contrapunctus 5 53:3",
+     "Contrapunctus 9 89:1"
+    ]
+   },
+   "WTC": {
+    "n": 28,
+    "examples": [
+     "WTC I/2 22:1",
+     "WTC I/20 55:1",
+     "WTC II/5 47:1"
+    ]
+   },
+   "whats": [
+    "contrary octaves"
+   ]
+  },
+  "Chorale|warning|crossing": {
+   "C14": {
+    "n": 11,
+    "bars": [
+     93,
+     95,
+     96,
+     183,
+     206,
+     226,
+     227,
+     228
+    ],
+    "examples": [
+     "93:1 crossing",
+     "95:1 crossing",
+     "95:3 crossing",
+     "96:1 crossing",
+     "96:3 crossing",
+     "183:1 crossing"
+    ]
+   },
+   "AoF": {
+    "n": 110,
+    "examples": [
+     "Contrapunctus 1 23:3",
+     "Contrapunctus 5 90:1",
+     "Contrapunctus 9 91:3"
+    ]
+   },
+   "WTC": {
+    "n": 149,
+    "examples": [
+     "WTC I/1 10:3",
+     "WTC I/20 12:3",
+     "WTC II/7 63:1"
+    ]
+   },
+   "whats": [
+    "crossing"
+   ]
+  },
+  "Chorale|warning|range": {
+   "C14": {
+    "n": 3,
+    "bars": [
+     110,
+     111,
+     230
+    ],
+    "examples": [
+     "110:1 range E5",
+     "111:3 range E5",
+     "230:3 range G5"
+    ]
+   },
+   "AoF": {
+    "n": 81,
+    "examples": [
+     "Contrapunctus 2 73:1",
+     "Contrapunctus 7 12:1",
+     "Contrapunctus 10 88:1"
+    ]
+   },
+   "WTC": {
+    "n": 131,
+    "examples": [
+     "WTC I/1 18:3",
+     "WTC I/18 41:1",
+     "WTC II/7 39:3"
+    ]
+   },
+   "whats": [
+    "range E5",
+    "range G5",
+    "range F3",
+    "range A4",
+    "range B2",
+    "range F5",
+    "range Bb4",
+    "range Eb5",
+    "range Bb2",
+    "range A5",
+    "range D5",
+    "range B4"
+   ]
+  },
+  "Chorale|warning|spacing": {
+   "C14": {
+    "n": 69,
+    "bars": [
+     24,
+     29,
+     30,
+     39,
+     40,
+     58,
+     59,
+     74,
+     79,
+     81,
+     86,
+     90,
+     91,
+     93,
+     95,
+     99,
+     104,
+     109,
+     110,
+     111,
+     112,
+     113,
+     137,
+     145,
+     147,
+     157,
+     179,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     190,
+     203,
+     206,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227,
+     228,
+     230,
+     231,
+     232,
+     234
+    ],
+    "examples": [
+     "24:3 spacing over an octave",
+     "29:3 spacing over an octave",
+     "30:1 spacing over an octave",
+     "30:3 spacing over an octave",
+     "39:1 spacing over an octave",
+     "39:3 spacing over an octave"
+    ]
+   },
+   "AoF": {
+    "n": 374,
+    "examples": [
+     "Contrapunctus 1 29:1",
+     "Contrapunctus 5 38:1",
+     "Contrapunctus 10 50:3"
+    ]
+   },
+   "WTC": {
+    "n": 266,
+    "examples": [
+     "WTC I/1 10:3",
+     "WTC I/20 12:3",
+     "WTC II/5 11:1"
+    ]
+   },
+   "whats": [
+    "spacing over an octave",
+    "spacing over a twelfth"
+   ]
+  },
+  "Fux|error|consonance-bass": {
+   "C14": {
+    "n": 99,
+    "bars": [
+     11,
+     14,
+     17,
+     19,
+     20,
+     24,
+     27,
+     28,
+     39,
+     42,
+     43,
+     47,
+     58,
+     60,
+     61,
+     64,
+     65,
+     67,
+     78,
+     84,
+     85,
+     87,
+     88,
+     95,
+     97,
+     98,
+     99,
+     100,
+     102,
+     110,
+     111,
+     112,
+     113,
+     130,
+     137,
+     144,
+     145,
+     146,
+     147,
+     150,
+     154,
+     157,
+     163,
+     164,
+     165,
+     166,
+     172,
+     173,
+     177,
+     179,
+     182,
+     184,
+     185,
+     186,
+     187,
+     189,
+     190,
+     191,
+     192,
+     204,
+     205,
+     206,
+     211,
+     212,
+     213,
+     216,
+     224,
+     225,
+     226,
+     227,
+     228,
+     230,
+     233,
+     234
+    ],
+    "examples": [
+     "11:3 consonance-bass M9",
+     "11:3 consonance-bass M9",
+     "14:1 consonance-bass d5",
+     "17:3 consonance-bass d12",
+     "19:1 consonance-bass P11",
+     "19:1 consonance-bass m2"
+    ]
+   },
+   "AoF": {
+    "n": 1085,
+    "examples": [
+     "Contrapunctus 1 10:3",
+     "Contrapunctus 6 17:3",
+     "Contrapunctus 9 103:1"
+    ]
+   },
+   "WTC": {
+    "n": 1172,
+    "examples": [
+     "WTC I/1 6:3",
+     "WTC I/17 32:1",
+     "WTC II/10 21:1"
+    ]
+   },
+   "whats": [
+    "consonance-bass M9",
+    "consonance-bass d5",
+    "consonance-bass d12",
+    "consonance-bass P11",
+    "consonance-bass m2",
+    "consonance-bass m7",
+    "consonance-bass A11",
+    "consonance-bass A9",
+    "consonance-bass A4",
+    "consonance-bass d7",
+    "consonance-bass m14",
+    "consonance-bass M16"
+   ]
+  },
+  "Fux|error|consonance-bass|A1": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 3,
+    "examples": [
+     "Contrapunctus 6 27:1",
+     "Contrapunctus 11 66:1",
+     "Contrapunctus 11 110:1"
+    ]
+   },
+   "WTC": {
+    "n": 23,
+    "examples": [
+     "WTC I/7 35:1",
+     "WTC II/7 30:3",
+     "WTC II/17 12:1"
+    ]
+   },
+   "whats": [
+    "consonance-bass A8",
+    "consonance-bass A15",
+    "consonance-bass A1"
+   ]
+  },
+  "Fux|error|consonance-bass|A2": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     28
+    ],
+    "examples": [
+     "28:1 consonance-bass A9"
+    ]
+   },
+   "AoF": {
+    "n": 21,
+    "examples": [
+     "Contrapunctus 1 15:1",
+     "Contrapunctus 8 28:3",
+     "Contrapunctus 11 22:1"
+    ]
+   },
+   "WTC": {
+    "n": 3,
+    "examples": [
+     "WTC I/1 13:3",
+     "WTC II/6 16:3",
+     "WTC II/20 7:1"
+    ]
+   },
+   "whats": [
+    "consonance-bass A9",
+    "consonance-bass A2",
+    "consonance-bass A16"
+   ]
+  },
+  "Fux|error|consonance-bass|A4": {
+   "C14": {
+    "n": 10,
+    "bars": [
+     27,
+     28,
+     95,
+     100,
+     130,
+     173,
+     187,
+     191,
+     192,
+     204
+    ],
+    "examples": [
+     "27:3 consonance-bass A11",
+     "28:1 consonance-bass A4",
+     "95:1 consonance-bass A11",
+     "100:3 consonance-bass A4",
+     "130:3 consonance-bass A11",
+     "173:1 consonance-bass A4"
+    ]
+   },
+   "AoF": {
+    "n": 76,
+    "examples": [
+     "Contrapunctus 1 15:1",
+     "Contrapunctus 7 14:3",
+     "Contrapunctus 11 22:1"
+    ]
+   },
+   "WTC": {
+    "n": 63,
+    "examples": [
+     "WTC I/1 13:3",
+     "WTC I/17 10:3",
+     "WTC II/6 16:3"
+    ]
+   },
+   "whats": [
+    "consonance-bass A11",
+    "consonance-bass A4",
+    "consonance-bass A18"
+   ]
+  },
+  "Fux|error|consonance-bass|A5": {
+   "C14": {
+    "n": 3,
+    "bars": [
+     184,
+     189,
+     216
+    ],
+    "examples": [
+     "184:3 consonance-bass A12",
+     "189:1 consonance-bass A5",
+     "216:1 consonance-bass A5"
+    ]
+   },
+   "AoF": {
+    "n": 21,
+    "examples": [
+     "Contrapunctus 1 44:1",
+     "Contrapunctus 4 42:1",
+     "Contrapunctus 8 17:3"
+    ]
+   },
+   "WTC": {
+    "n": 29,
+    "examples": [
+     "WTC I/1 19:1",
+     "WTC I/17 18:3",
+     "WTC II/6 13:3"
+    ]
+   },
+   "whats": [
+    "consonance-bass A12",
+    "consonance-bass A5",
+    "consonance-bass A19"
+   ]
+  },
+  "Fux|error|consonance-bass|A6": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 1,
+    "examples": [
+     "Contrapunctus 4 67:1"
+    ]
+   },
+   "WTC": {
+    "n": 0,
+    "examples": []
+   },
+   "whats": [
+    "consonance-bass A13"
+   ]
+  },
+  "Fux|error|consonance-bass|M2": {
+   "C14": {
+    "n": 17,
+    "bars": [
+     11,
+     24,
+     47,
+     58,
+     64,
+     88,
+     95,
+     110,
+     111,
+     147,
+     154,
+     172,
+     182,
+     189,
+     190,
+     212
+    ],
+    "examples": [
+     "11:3 consonance-bass M9",
+     "11:3 consonance-bass M9",
+     "24:1 consonance-bass M9",
+     "47:1 consonance-bass M16",
+     "58:1 consonance-bass M2",
+     "64:1 consonance-bass M2"
+    ]
+   },
+   "AoF": {
+    "n": 225,
+    "examples": [
+     "Contrapunctus 1 14:1",
+     "Contrapunctus 7 24:1",
+     "Contrapunctus 11 13:3"
+    ]
+   },
+   "WTC": {
+    "n": 266,
+    "examples": [
+     "WTC I/1 14:1",
+     "WTC I/24 10:3",
+     "WTC II/13 8:3"
+    ]
+   },
+   "whats": [
+    "consonance-bass M9",
+    "consonance-bass M16",
+    "consonance-bass M2",
+    "consonance-bass M23"
+   ]
+  },
+  "Fux|error|consonance-bass|M7": {
+   "C14": {
+    "n": 6,
+    "bars": [
+     61,
+     102,
+     150,
+     154,
+     157,
+     166
+    ],
+    "examples": [
+     "61:1 consonance-bass M7",
+     "102:1 consonance-bass M14",
+     "150:1 consonance-bass M7",
+     "154:3 consonance-bass M14",
+     "157:3 consonance-bass M14",
+     "166:1 consonance-bass M7"
+    ]
+   },
+   "AoF": {
+    "n": 83,
+    "examples": [
+     "Contrapunctus 1 30:3",
+     "Contrapunctus 4 105:3",
+     "Contrapunctus 9 75:3"
+    ]
+   },
+   "WTC": {
+    "n": 54,
+    "examples": [
+     "WTC I/1 26:3",
+     "WTC I/24 16:1",
+     "WTC II/10 24:1"
+    ]
+   },
+   "whats": [
+    "consonance-bass M7",
+    "consonance-bass M14",
+    "consonance-bass M21"
+   ]
+  },
+  "Fux|error|consonance-bass|P4": {
+   "C14": {
+    "n": 20,
+    "bars": [
+     19,
+     58,
+     60,
+     65,
+     67,
+     84,
+     85,
+     88,
+     112,
+     182,
+     205,
+     225,
+     228,
+     230,
+     233,
+     234
+    ],
+    "examples": [
+     "19:1 consonance-bass P11",
+     "19:3 consonance-bass P11",
+     "58:1 consonance-bass P11",
+     "60:3 consonance-bass P11",
+     "65:3 consonance-bass P4",
+     "67:3 consonance-bass P11"
+    ]
+   },
+   "AoF": {
+    "n": 301,
+    "examples": [
+     "Contrapunctus 1 15:3",
+     "Contrapunctus 5 82:1",
+     "Contrapunctus 9 55:3"
+    ]
+   },
+   "WTC": {
+    "n": 328,
+    "examples": [
+     "WTC I/1 8:3",
+     "WTC I/18 34:3",
+     "WTC II/7 31:1"
+    ]
+   },
+   "whats": [
+    "consonance-bass P11",
+    "consonance-bass P4",
+    "consonance-bass P18",
+    "consonance-bass P25"
+   ]
+  },
+  "Fux|error|consonance-bass|d1": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 2,
+    "examples": [
+     "Contrapunctus 7 59:1",
+     "Contrapunctus 11 164:1"
+    ]
+   },
+   "WTC": {
+    "n": 15,
+    "examples": [
+     "WTC I/7 31:3",
+     "WTC II/7 59:1",
+     "WTC II/17 38:3"
+    ]
+   },
+   "whats": [
+    "consonance-bass d22",
+    "consonance-bass d15",
+    "consonance-bass d29",
+    "consonance-bass d8"
+   ]
+  },
+  "Fux|error|consonance-bass|d4": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     224
+    ],
+    "examples": [
+     "224:1 consonance-bass d11"
+    ]
+   },
+   "AoF": {
+    "n": 10,
+    "examples": [
+     "Contrapunctus 4 51:3",
+     "Contrapunctus 6 69:1",
+     "Contrapunctus 9 118:1"
+    ]
+   },
+   "WTC": {
+    "n": 27,
+    "examples": [
+     "WTC I/2 27:1",
+     "WTC I/17 24:1",
+     "WTC II/17 11:3"
+    ]
+   },
+   "whats": [
+    "consonance-bass d11",
+    "consonance-bass d4",
+    "consonance-bass d18"
+   ]
+  },
+  "Fux|error|consonance-bass|d5": {
+   "C14": {
+    "n": 13,
+    "bars": [
+     14,
+     17,
+     42,
+     78,
+     98,
+     102,
+     137,
+     146,
+     185,
+     186,
+     204,
+     206,
+     211
+    ],
+    "examples": [
+     "14:1 consonance-bass d5",
+     "17:3 consonance-bass d12",
+     "42:3 consonance-bass d12",
+     "78:1 consonance-bass d12",
+     "98:1 consonance-bass d12",
+     "102:3 consonance-bass d5"
+    ]
+   },
+   "AoF": {
+    "n": 92,
+    "examples": [
+     "Contrapunctus 1 18:1",
+     "Contrapunctus 5 28:1",
+     "Contrapunctus 9 49:3"
+    ]
+   },
+   "WTC": {
+    "n": 81,
+    "examples": [
+     "WTC I/2 7:3",
+     "WTC I/12 53:3",
+     "WTC II/7 22:3"
+    ]
+   },
+   "whats": [
+    "consonance-bass d5",
+    "consonance-bass d12",
+    "consonance-bass d19"
+   ]
+  },
+  "Fux|error|consonance-bass|d7": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     42
+    ],
+    "examples": [
+     "42:3 consonance-bass d7"
+    ]
+   },
+   "AoF": {
+    "n": 19,
+    "examples": [
+     "Contrapunctus 1 54:3",
+     "Contrapunctus 7 58:3",
+     "Contrapunctus 8 179:3"
+    ]
+   },
+   "WTC": {
+    "n": 6,
+    "examples": [
+     "WTC I/20 78:1",
+     "WTC II/2 27:1",
+     "WTC II/20 26:3"
+    ]
+   },
+   "whats": [
+    "consonance-bass d7",
+    "consonance-bass d14",
+    "consonance-bass d21"
+   ]
+  },
+  "Fux|error|consonance-bass|m2": {
+   "C14": {
+    "n": 5,
+    "bars": [
+     19,
+     177,
+     224
+    ],
+    "examples": [
+     "19:1 consonance-bass m2",
+     "19:3 consonance-bass m2",
+     "177:1 consonance-bass m16",
+     "224:1 consonance-bass m23",
+     "224:1 consonance-bass m23"
+    ]
+   },
+   "AoF": {
+    "n": 58,
+    "examples": [
+     "Contrapunctus 1 25:1",
+     "Contrapunctus 4 79:1",
+     "Contrapunctus 8 180:1"
+    ]
+   },
+   "WTC": {
+    "n": 74,
+    "examples": [
+     "WTC I/2 7:3",
+     "WTC I/12 49:1",
+     "WTC II/7 45:1"
+    ]
+   },
+   "whats": [
+    "consonance-bass m2",
+    "consonance-bass m16",
+    "consonance-bass m23",
+    "consonance-bass m9"
+   ]
+  },
+  "Fux|error|consonance-bass|m7": {
+   "C14": {
+    "n": 22,
+    "bars": [
+     19,
+     20,
+     39,
+     43,
+     87,
+     88,
+     97,
+     99,
+     113,
+     144,
+     145,
+     163,
+     164,
+     165,
+     177,
+     179,
+     212,
+     213,
+     226,
+     227
+    ],
+    "examples": [
+     "19:3 consonance-bass m7",
+     "20:1 consonance-bass m7",
+     "39:1 consonance-bass m7",
+     "43:3 consonance-bass m14",
+     "87:1 consonance-bass m14",
+     "87:3 consonance-bass m7"
+    ]
+   },
+   "AoF": {
+    "n": 173,
+    "examples": [
+     "Contrapunctus 1 10:3",
+     "Contrapunctus 6 77:3",
+     "Contrapunctus 9 66:3"
+    ]
+   },
+   "WTC": {
+    "n": 203,
+    "examples": [
+     "WTC I/1 6:3",
+     "WTC I/20 20:3",
+     "WTC II/10 48:1"
+    ]
+   },
+   "whats": [
+    "consonance-bass m7",
+    "consonance-bass m14",
+    "consonance-bass m21"
+   ]
+  },
+  "Fux|error|converging-leap-into-octave": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 2,
+    "examples": [
+     "WTC I/20 5:1",
+     "WTC II/10 10:1"
+    ]
+   },
+   "whats": [
+    "converging-leap-into-octave"
+   ]
+  },
+  "Fux|error|melodic": {
+   "C14": {
+    "n": 11,
+    "bars": [
+     24,
+     34,
+     78,
+     109,
+     130,
+     132,
+     136,
+     182,
+     186,
+     206,
+     226
+    ],
+    "examples": [
+     "24:1 melodic m7",
+     "34:3 melodic M6",
+     "78:3 melodic A4",
+     "109:1 melodic M7",
+     "130:3 melodic d7",
+     "132:1 melodic M6"
+    ]
+   },
+   "AoF": {
+    "n": 154,
+    "examples": [
+     "Contrapunctus 1 30:1",
+     "Contrapunctus 5 82:3",
+     "Contrapunctus 8 137:1"
+    ]
+   },
+   "WTC": {
+    "n": 344,
+    "examples": [
+     "WTC I/1 14:1",
+     "WTC I/9 21:1",
+     "WTC II/8 23:3"
+    ]
+   },
+   "whats": [
+    "melodic m7",
+    "melodic M6",
+    "melodic A4",
+    "melodic M7",
+    "melodic d7",
+    "melodic A5",
+    "melodic A8"
+   ]
+  },
+  "Fux|error|melodic-major-sixth": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 4,
+    "examples": [
+     "WTC I/3 42:3",
+     "WTC II/8 4:3",
+     "WTC II/10 8:1"
+    ]
+   },
+   "whats": [
+    "melodic-major-sixth M6"
+   ]
+  },
+  "Fux|error|melodic-major-sixth|M6": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 4,
+    "examples": [
+     "WTC I/3 42:3",
+     "WTC II/8 4:3",
+     "WTC II/10 8:1"
+    ]
+   },
+   "whats": [
+    "melodic-major-sixth M6"
+   ]
+  },
+  "Fux|error|melodic|A1": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 1,
+    "examples": [
+     "Contrapunctus 11 62:1"
+    ]
+   },
+   "WTC": {
+    "n": 0,
+    "examples": []
+   },
+   "whats": [
+    "melodic A8"
+   ]
+  },
+  "Fux|error|melodic|A4": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     78
+    ],
+    "examples": [
+     "78:3 melodic A4"
+    ]
+   },
+   "AoF": {
+    "n": 29,
+    "examples": [
+     "Contrapunctus 1 76:3",
+     "Contrapunctus 4 48:3",
+     "Contrapunctus 9 22:3"
+    ]
+   },
+   "WTC": {
+    "n": 17,
+    "examples": [
+     "WTC I/1 14:1",
+     "WTC I/20 79:3",
+     "WTC II/5 14:3"
+    ]
+   },
+   "whats": [
+    "melodic A4"
+   ]
+  },
+  "Fux|error|melodic|A5": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 6,
+    "examples": [
+     "Contrapunctus 4 93:1",
+     "Contrapunctus 11 64:1",
+     "Contrapunctus 11 143:3"
+    ]
+   },
+   "WTC": {
+    "n": 3,
+    "examples": [
+     "WTC I/17 30:3",
+     "WTC II/6 6:1",
+     "WTC II/6 11:1"
+    ]
+   },
+   "whats": [
+    "melodic A5"
+   ]
+  },
+  "Fux|error|melodic|M6": {
+   "C14": {
+    "n": 6,
+    "bars": [
+     34,
+     132,
+     182,
+     186,
+     206,
+     226
+    ],
+    "examples": [
+     "34:3 melodic M6",
+     "132:1 melodic M6",
+     "182:3 melodic M6",
+     "186:1 melodic M6",
+     "206:3 melodic M6",
+     "226:3 melodic M6"
+    ]
+   },
+   "AoF": {
+    "n": 65,
+    "examples": [
+     "Contrapunctus 1 30:1",
+     "Contrapunctus 5 81:1",
+     "Contrapunctus 8 81:3"
+    ]
+   },
+   "WTC": {
+    "n": 251,
+    "examples": [
+     "WTC I/1 21:3",
+     "WTC I/8 80:1",
+     "WTC II/8 22:1"
+    ]
+   },
+   "whats": [
+    "melodic M6"
+   ]
+  },
+  "Fux|error|melodic|M7": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     109
+    ],
+    "examples": [
+     "109:1 melodic M7"
+    ]
+   },
+   "AoF": {
+    "n": 7,
+    "examples": [
+     "Contrapunctus 2 33:1",
+     "Contrapunctus 6 4:1",
+     "Contrapunctus 10 36:3"
+    ]
+   },
+   "WTC": {
+    "n": 13,
+    "examples": [
+     "WTC I/2 18:3",
+     "WTC I/20 58:1",
+     "WTC II/2 23:3"
+    ]
+   },
+   "whats": [
+    "melodic M7"
+   ]
+  },
+  "Fux|error|melodic|d7": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     130
+    ],
+    "examples": [
+     "130:3 melodic d7"
+    ]
+   },
+   "AoF": {
+    "n": 3,
+    "examples": [
+     "Contrapunctus 9 127:3",
+     "Contrapunctus 11 23:3",
+     "Contrapunctus 11 158:3"
+    ]
+   },
+   "WTC": {
+    "n": 1,
+    "examples": [
+     "WTC I/20 78:1"
+    ]
+   },
+   "whats": [
+    "melodic d7"
+   ]
+  },
+  "Fux|error|melodic|m7": {
+   "C14": {
+    "n": 2,
+    "bars": [
+     24,
+     136
+    ],
+    "examples": [
+     "24:1 melodic m7",
+     "136:3 melodic m7"
+    ]
+   },
+   "AoF": {
+    "n": 43,
+    "examples": [
+     "Contrapunctus 1 57:3",
+     "Contrapunctus 6 75:3",
+     "Contrapunctus 8 87:1"
+    ]
+   },
+   "WTC": {
+    "n": 59,
+    "examples": [
+     "WTC I/1 27:1",
+     "WTC I/16 24:3",
+     "WTC II/13 8:3"
+    ]
+   },
+   "whats": [
+    "melodic m7"
+   ]
+  },
+  "Fux|error|parallel-perfect": {
+   "C14": {
+    "n": 4,
+    "bars": [
+     37,
+     77,
+     135,
+     210
+    ],
+    "examples": [
+     "37:1 parallel-perfect",
+     "77:3 parallel-perfect",
+     "135:3 parallel-perfect",
+     "210:3 parallel-perfect"
+    ]
+   },
+   "AoF": {
+    "n": 131,
+    "examples": [
+     "Contrapunctus 1 13:3",
+     "Contrapunctus 6 16:3",
+     "Contrapunctus 9 93:1"
+    ]
+   },
+   "WTC": {
+    "n": 143,
+    "examples": [
+     "WTC I/1 6:1",
+     "WTC I/17 28:3",
+     "WTC II/7 27:3"
+    ]
+   },
+   "whats": [
+    "parallel-perfect"
+   ]
+  },
+  "Fux|error|perfect-approach": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     123
+    ],
+    "examples": [
+     "123:3 perfect-approach"
+    ]
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 7,
+    "examples": [
+     "WTC II/6 3:1",
+     "WTC II/13 4:3",
+     "WTC II/13 6:1"
+    ]
+   },
+   "whats": [
+    "perfect-approach"
+   ]
+  },
+  "Fux|error|prefer-imperfect-consonances": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 5,
+    "examples": [
+     "WTC I/3 37:1",
+     "WTC I/8 5:1",
+     "WTC I/24 5:1"
+    ]
+   },
+   "whats": [
+    "prefer-imperfect-consonances"
+   ]
+  },
+  "Fux|error|unison-leap": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 10,
+    "examples": [
+     "WTC I/3 40:1",
+     "WTC I/8 5:3",
+     "WTC I/20 5:3"
+    ]
+   },
+   "whats": [
+    "unison-leap"
+   ]
+  },
+  "Fux|error|unison-only-at-ends": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 5,
+    "examples": [
+     "WTC I/3 40:3",
+     "WTC I/8 6:1",
+     "WTC I/20 5:3"
+    ]
+   },
+   "whats": [
+    "unison-only-at-ends"
+   ]
+  },
+  "Fux|error|upper-dissonance": {
+   "C14": {
+    "n": 41,
+    "bars": [
+     17,
+     24,
+     27,
+     33,
+     39,
+     47,
+     57,
+     64,
+     65,
+     78,
+     98,
+     110,
+     111,
+     130,
+     137,
+     146,
+     147,
+     166,
+     172,
+     177,
+     182,
+     185,
+     189,
+     190,
+     191,
+     192,
+     204,
+     206,
+     212,
+     217,
+     225,
+     228,
+     233
+    ],
+    "examples": [
+     "17:3 upper-dissonance m7",
+     "24:1 upper-dissonance M2",
+     "27:3 upper-dissonance M9",
+     "33:1 upper-dissonance m7",
+     "39:1 upper-dissonance M9",
+     "47:1 upper-dissonance m7"
+    ]
+   },
+   "AoF": {
+    "n": 467,
+    "examples": [
+     "Contrapunctus 1 13:3",
+     "Contrapunctus 5 21:3",
+     "Contrapunctus 9 55:3"
+    ]
+   },
+   "WTC": {
+    "n": 521,
+    "examples": [
+     "WTC I/1 7:3",
+     "WTC I/17 33:3",
+     "WTC II/7 53:3"
+    ]
+   },
+   "whats": [
+    "upper-dissonance m7",
+    "upper-dissonance M2",
+    "upper-dissonance M9",
+    "upper-dissonance A5",
+    "upper-dissonance m9",
+    "upper-dissonance m16",
+    "upper-dissonance A2",
+    "upper-dissonance M7",
+    "upper-dissonance M16",
+    "upper-dissonance m2",
+    "upper-dissonance d7",
+    "upper-dissonance A9"
+   ]
+  },
+  "Fux|error|upper-dissonance|A1": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 1,
+    "examples": [
+     "Contrapunctus 9 105:3"
+    ]
+   },
+   "WTC": {
+    "n": 26,
+    "examples": [
+     "WTC I/7 32:3",
+     "WTC I/17 7:1",
+     "WTC II/17 23:3"
+    ]
+   },
+   "whats": [
+    "upper-dissonance A1",
+    "upper-dissonance A8"
+   ]
+  },
+  "Fux|error|upper-dissonance|A2": {
+   "C14": {
+    "n": 2,
+    "bars": [
+     130,
+     204
+    ],
+    "examples": [
+     "130:3 upper-dissonance A2",
+     "204:3 upper-dissonance A9"
+    ]
+   },
+   "AoF": {
+    "n": 22,
+    "examples": [
+     "Contrapunctus 1 25:1",
+     "Contrapunctus 4 67:1",
+     "Contrapunctus 9 103:1"
+    ]
+   },
+   "WTC": {
+    "n": 0,
+    "examples": []
+   },
+   "whats": [
+    "upper-dissonance A2",
+    "upper-dissonance A9"
+   ]
+  },
+  "Fux|error|upper-dissonance|A5": {
+   "C14": {
+    "n": 3,
+    "bars": [
+     57,
+     177,
+     233
+    ],
+    "examples": [
+     "57:1 upper-dissonance A5",
+     "177:3 upper-dissonance A5",
+     "233:3 upper-dissonance A5"
+    ]
+   },
+   "AoF": {
+    "n": 17,
+    "examples": [
+     "Contrapunctus 1 43:1",
+     "Contrapunctus 5 80:1",
+     "Contrapunctus 9 39:3"
+    ]
+   },
+   "WTC": {
+    "n": 17,
+    "examples": [
+     "WTC I/2 18:3",
+     "WTC I/12 46:1",
+     "WTC II/2 24:1"
+    ]
+   },
+   "whats": [
+    "upper-dissonance A5",
+    "upper-dissonance A12"
+   ]
+  },
+  "Fux|error|upper-dissonance|M2": {
+   "C14": {
+    "n": 11,
+    "bars": [
+     24,
+     27,
+     39,
+     110,
+     137,
+     147,
+     206,
+     225,
+     228
+    ],
+    "examples": [
+     "24:1 upper-dissonance M2",
+     "27:3 upper-dissonance M9",
+     "39:1 upper-dissonance M9",
+     "110:1 upper-dissonance M9",
+     "137:3 upper-dissonance M9",
+     "147:1 upper-dissonance M16"
+    ]
+   },
+   "AoF": {
+    "n": 170,
+    "examples": [
+     "Contrapunctus 1 18:3",
+     "Contrapunctus 5 58:3",
+     "Contrapunctus 8 183:3"
+    ]
+   },
+   "WTC": {
+    "n": 207,
+    "examples": [
+     "WTC I/1 8:3",
+     "WTC I/20 49:1",
+     "WTC II/8 9:3"
+    ]
+   },
+   "whats": [
+    "upper-dissonance M2",
+    "upper-dissonance M9",
+    "upper-dissonance M16"
+   ]
+  },
+  "Fux|error|upper-dissonance|M7": {
+   "C14": {
+    "n": 2,
+    "bars": [
+     147,
+     233
+    ],
+    "examples": [
+     "147:1 upper-dissonance M7",
+     "233:1 upper-dissonance M7"
+    ]
+   },
+   "AoF": {
+    "n": 46,
+    "examples": [
+     "Contrapunctus 1 25:1",
+     "Contrapunctus 4 116:1",
+     "Contrapunctus 10 89:3"
+    ]
+   },
+   "WTC": {
+    "n": 35,
+    "examples": [
+     "WTC I/1 10:3",
+     "WTC I/12 55:1",
+     "WTC II/5 25:1"
+    ]
+   },
+   "whats": [
+    "upper-dissonance M7",
+    "upper-dissonance M14"
+   ]
+  },
+  "Fux|error|upper-dissonance|d1": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 1,
+    "examples": [
+     "Contrapunctus 4 99:3"
+    ]
+   },
+   "WTC": {
+    "n": 13,
+    "examples": [
+     "WTC I/12 23:3",
+     "WTC I/17 12:1",
+     "WTC II/7 28:3"
+    ]
+   },
+   "whats": [
+    "upper-dissonance d8",
+    "upper-dissonance d15"
+   ]
+  },
+  "Fux|error|upper-dissonance|d7": {
+   "C14": {
+    "n": 3,
+    "bars": [
+     177,
+     185,
+     191
+    ],
+    "examples": [
+     "177:1 upper-dissonance d7",
+     "185:3 upper-dissonance d7",
+     "191:1 upper-dissonance d7"
+    ]
+   },
+   "AoF": {
+    "n": 14,
+    "examples": [
+     "Contrapunctus 2 26:3",
+     "Contrapunctus 6 4:3",
+     "Contrapunctus 8 114:3"
+    ]
+   },
+   "WTC": {
+    "n": 3,
+    "examples": [
+     "WTC I/16 29:1",
+     "WTC I/16 33:3",
+     "WTC I/20 78:3"
+    ]
+   },
+   "whats": [
+    "upper-dissonance d7",
+    "upper-dissonance d14"
+   ]
+  },
+  "Fux|error|upper-dissonance|m2": {
+   "C14": {
+    "n": 6,
+    "bars": [
+     64,
+     111,
+     166,
+     190,
+     191,
+     217
+    ],
+    "examples": [
+     "64:1 upper-dissonance m9",
+     "111:1 upper-dissonance m16",
+     "166:3 upper-dissonance m2",
+     "190:1 upper-dissonance m9",
+     "191:3 upper-dissonance m9",
+     "217:3 upper-dissonance m9"
+    ]
+   },
+   "AoF": {
+    "n": 64,
+    "examples": [
+     "Contrapunctus 1 17:3",
+     "Contrapunctus 5 22:3",
+     "Contrapunctus 9 76:3"
+    ]
+   },
+   "WTC": {
+    "n": 69,
+    "examples": [
+     "WTC I/1 11:3",
+     "WTC I/17 32:3",
+     "WTC II/14 30:1"
+    ]
+   },
+   "whats": [
+    "upper-dissonance m9",
+    "upper-dissonance m16",
+    "upper-dissonance m2"
+   ]
+  },
+  "Fux|error|upper-dissonance|m7": {
+   "C14": {
+    "n": 14,
+    "bars": [
+     17,
+     33,
+     47,
+     65,
+     78,
+     98,
+     146,
+     172,
+     182,
+     189,
+     192,
+     212
+    ],
+    "examples": [
+     "17:3 upper-dissonance m7",
+     "33:1 upper-dissonance m7",
+     "47:1 upper-dissonance m7",
+     "65:3 upper-dissonance m7",
+     "78:1 upper-dissonance m7",
+     "98:1 upper-dissonance m7"
+    ]
+   },
+   "AoF": {
+    "n": 132,
+    "examples": [
+     "Contrapunctus 1 13:3",
+     "Contrapunctus 4 117:1",
+     "Contrapunctus 9 55:3"
+    ]
+   },
+   "WTC": {
+    "n": 151,
+    "examples": [
+     "WTC I/1 7:3",
+     "WTC I/18 40:1",
+     "WTC II/5 35:3"
+    ]
+   },
+   "whats": [
+    "upper-dissonance m7",
+    "upper-dissonance m14",
+    "upper-dissonance m21"
+   ]
+  },
+  "Fux|error|vertical-consonance": {
+   "C14": {
+    "n": 3,
+    "bars": [
+     7,
+     123,
+     196
+    ],
+    "examples": [
+     "7:3 vertical-consonance m7",
+     "123:3 vertical-consonance d5",
+     "196:3 vertical-consonance d5"
+    ]
+   },
+   "AoF": {
+    "n": 7,
+    "examples": [
+     "Contrapunctus 2 5:3",
+     "Contrapunctus 4 8:1",
+     "Contrapunctus 8 8:3"
+    ]
+   },
+   "WTC": {
+    "n": 23,
+    "examples": [
+     "WTC I/2 4:3",
+     "WTC I/8 4:3",
+     "WTC II/13 71:1"
+    ]
+   },
+   "whats": [
+    "vertical-consonance m7",
+    "vertical-consonance d5",
+    "vertical-consonance M9",
+    "vertical-consonance P4",
+    "vertical-consonance d7",
+    "vertical-consonance M16",
+    "vertical-consonance M2",
+    "vertical-consonance m2",
+    "vertical-consonance A1"
+   ]
+  },
+  "Fux|error|vertical-consonance|A1": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 1,
+    "examples": [
+     "WTC II/17 4:3"
+    ]
+   },
+   "whats": [
+    "vertical-consonance A1"
+   ]
+  },
+  "Fux|error|vertical-consonance|M2": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 1,
+    "examples": [
+     "Contrapunctus 2 5:3"
+    ]
+   },
+   "WTC": {
+    "n": 11,
+    "examples": [
+     "WTC I/3 38:1",
+     "WTC I/3 41:3",
+     "WTC II/13 71:1"
+    ]
+   },
+   "whats": [
+    "vertical-consonance M9",
+    "vertical-consonance M16",
+    "vertical-consonance M2"
+   ]
+  },
+  "Fux|error|vertical-consonance|P4": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 1,
+    "examples": [
+     "Contrapunctus 4 6:3"
+    ]
+   },
+   "WTC": {
+    "n": 5,
+    "examples": [
+     "WTC I/8 4:1",
+     "WTC II/13 4:3",
+     "WTC II/13 74:1"
+    ]
+   },
+   "whats": [
+    "vertical-consonance P4"
+   ]
+  },
+  "Fux|error|vertical-consonance|d5": {
+   "C14": {
+    "n": 2,
+    "bars": [
+     123,
+     196
+    ],
+    "examples": [
+     "123:3 vertical-consonance d5",
+     "196:3 vertical-consonance d5"
+    ]
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 2,
+    "examples": [
+     "WTC I/2 4:3",
+     "WTC II/7 10:3"
+    ]
+   },
+   "whats": [
+    "vertical-consonance d5"
+   ]
+  },
+  "Fux|error|vertical-consonance|d7": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 2,
+    "examples": [
+     "Contrapunctus 4 8:1",
+     "Contrapunctus 9 12:1"
+    ]
+   },
+   "WTC": {
+    "n": 0,
+    "examples": []
+   },
+   "whats": [
+    "vertical-consonance d7"
+   ]
+  },
+  "Fux|error|vertical-consonance|m2": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 0,
+    "examples": []
+   },
+   "WTC": {
+    "n": 1,
+    "examples": [
+     "WTC I/12 4:3"
+    ]
+   },
+   "whats": [
+    "vertical-consonance m2"
+   ]
+  },
+  "Fux|error|vertical-consonance|m7": {
+   "C14": {
+    "n": 1,
+    "bars": [
+     7
+    ],
+    "examples": [
+     "7:3 vertical-consonance m7"
+    ]
+   },
+   "AoF": {
+    "n": 3,
+    "examples": [
+     "Contrapunctus 8 7:3",
+     "Contrapunctus 8 8:3",
+     "Contrapunctus 11 6:1"
+    ]
+   },
+   "WTC": {
+    "n": 3,
+    "examples": [
+     "WTC I/3 42:1",
+     "WTC I/24 6:3",
+     "WTC II/7 8:3"
+    ]
+   },
+   "whats": [
+    "vertical-consonance m7"
+   ]
+  },
+  "Fux|warning|direct-perfect": {
+   "C14": {
+    "n": 28,
+    "bars": [
+     30,
+     38,
+     42,
+     47,
+     55,
+     58,
+     62,
+     66,
+     74,
+     79,
+     81,
+     83,
+     85,
+     93,
+     95,
+     99,
+     104,
+     128,
+     135,
+     157,
+     169,
+     182,
+     183,
+     192,
+     211,
+     222
+    ],
+    "examples": [
+     "30:3 direct-perfect",
+     "38:1 direct-perfect",
+     "42:3 direct-perfect",
+     "47:3 direct-perfect",
+     "55:3 direct-perfect",
+     "58:3 direct-perfect"
+    ]
+   },
+   "AoF": {
+    "n": 210,
+    "examples": [
+     "Contrapunctus 1 20:3",
+     "Contrapunctus 5 69:3",
+     "Contrapunctus 9 50:1"
+    ]
+   },
+   "WTC": {
+    "n": 365,
+    "examples": [
+     "WTC I/1 6:1",
+     "WTC I/13 14:1",
+     "WTC II/7 59:3"
+    ]
+   },
+   "whats": [
+    "direct-perfect"
+   ]
+  },
+  "Fux|warning|false-fifth": {
+   "C14": {
+    "n": 5,
+    "bars": [
+     42,
+     47,
+     59,
+     102,
+     231
+    ],
+    "examples": [
+     "42:1 false-fifth",
+     "47:1 false-fifth",
+     "59:3 false-fifth",
+     "102:1 false-fifth",
+     "231:1 false-fifth"
+    ]
+   },
+   "AoF": {
+    "n": 68,
+    "examples": [
+     "Contrapunctus 1 14:3",
+     "Contrapunctus 7 54:1",
+     "Contrapunctus 11 64:1"
+    ]
+   },
+   "WTC": {
+    "n": 58,
+    "examples": [
+     "WTC I/1 18:1",
+     "WTC I/17 30:3",
+     "WTC II/6 23:1"
+    ]
+   },
+   "whats": [
+    "false-fifth"
+   ]
+  },
+  "Fux|warning|prefer-contrary-motion": {
+   "C14": {
+    "n": 0,
+    "bars": [],
+    "examples": []
+   },
+   "AoF": {
+    "n": 2,
+    "examples": [
+     "Contrapunctus 3 5:3",
+     "Contrapunctus 10 4:3"
+    ]
+   },
+   "WTC": {
+    "n": 5,
+    "examples": [
+     "WTC I/7 3:3",
+     "WTC I/20 5:1",
+     "WTC II/6 3:3"
+    ]
+   },
+   "whats": [
+    "prefer-contrary-motion"
+   ]
+  },
+  "Fux|warning|triad": {
+   "C14": {
+    "n": 55,
+    "bars": [
+     12,
+     19,
+     23,
+     31,
+     34,
+     36,
+     37,
+     43,
+     44,
+     61,
+     62,
+     68,
+     73,
+     76,
+     80,
+     82,
+     87,
+     88,
+     90,
+     94,
+     106,
+     109,
+     110,
+     113,
+     114,
+     129,
+     132,
+     136,
+     144,
+     145,
+     146,
+     149,
+     152,
+     154,
+     161,
+     179,
+     181,
+     182,
+     186,
+     205,
+     206,
+     211,
+     212,
+     213,
+     217,
+     220,
+     221,
+     224,
+     226,
+     227,
+     228
+    ],
+    "examples": [
+     "12:1 triad",
+     "19:3 triad",
+     "23:1 triad",
+     "31:1 triad",
+     "34:3 triad",
+     "36:1 triad"
+    ]
+   },
+   "AoF": {
+    "n": 299,
+    "examples": [
+     "Contrapunctus 1 9:3",
+     "Contrapunctus 6 45:1",
+     "Contrapunctus 8 169:3"
+    ]
+   },
+   "WTC": {
+    "n": 692,
+    "examples": [
+     "WTC I/1 8:3",
+     "WTC I/13 17:1",
+     "WTC II/10 39:1"
+    ]
+   },
+   "whats": [
+    "triad"
+   ]
+  }
+ }
+}
