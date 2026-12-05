@@ -72,8 +72,6 @@ Two more things shape every pass:
 
 **What I'm not sure of:** whether "with or against the path" is easy to feel while playing. The listening page will play the same passage each way. If the pressed slur feels like a puzzle, the fallback is simple: same direction = slur, and nothing more.
 
-*Pisendel (strings)*
-
 ## What I recommend
 
 Build it, keep everything else in the free bow as it is, and make a new listening page. The page will play one passage four ways (all slurred down-bow, all slurred up-bow, toward each other, away from each other) so you can hear the four characters before you play them.
