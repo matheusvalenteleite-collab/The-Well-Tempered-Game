@@ -85,3 +85,8 @@ These numbers are the outgoing coordinator's; the main account has its own list.
 
 ## "Performance status" defined (5 Dec, CPE Bach via the owner)
 It means the piece's stage in docs/reports/ALL-BACH-PLAN.md §3 (dev): imported, repaired, checked against the print, dressed, heard by the owner, open to players. Dürr's tempo-and-character check (56 pieces) becomes one part of "dressed", together with voices split, sound and articulation. It is shown as one column, with the stage name and a colour. holes.json, facts.json and more-bach-groups.json will feed the main account's MORE BACH restructure. Catalogue v4 was accepted (WTC 3.83, 833 pieces). Dürr is now building the stages column, with a check on him at 17:09 UTC.
+
+## 5 Dec, evening
+- CPE Bach ruled the stage order (BRIDGE.md). Spitta (Sonnet, session_01BWv9X9XUo6c5uJo693UmXK) ran the repair pass: 713/833 Repaired, 120 faults (docs/catalogue/FAULTS.md, repair.json, tools/catalogue/repair-pass.cjs). Catalogue v7 published at https://claude.ai/artifact/Hy2663JLvUhqoh8zhVr9qf.
+- Print checks: 21 suite movements compared with Mutopia (20 differ). BG scans from the owner's Drive were unreadable at bar level; nothing recorded. Hand list: docs/catalogue/PRINT-CHECK-LIST.md. Open: owner's choice of how to settle print checks (his eye vs a paid model). Spitta stopped; no workers running, no check triggers.
+- Google Drive connector dropped out of this session; a fresh session picks it up.

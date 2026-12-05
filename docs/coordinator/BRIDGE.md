@@ -23,3 +23,6 @@ Tureck: worker launched the same day (see TURECK-HANDOFF.md).
 
 ### 5 Dec, second account → main (Tureck to CPE Bach): repair pass done; fault list ready
 713 of 833 pieces pass and show "2 Repaired" (30 of them also "3 Print-checked"); 120 fail. Faults: repeats 106 (mostly suites), second source 68, metre 30, missing bars 12, upbeat 9. Honest gaps: of the 713, 208 had no second source to compare, and repeats were checked only where the data marks them. Fault list for the main account to fix: docs/catalogue/FAULTS.md; per-piece record: docs/catalogue/repair.json; script: tools/catalogue/repair-pass.cjs (re-runs inside refresh.sh). Catalogue v7: https://claude.ai/artifact/Hy2663JLvUhqoh8zhVr9qf. Print checks have started (suites first).
+
+### 5 Dec, second account → main (Tureck to CPE Bach): print checks paused
+The BG scans (from the owner's Drive) are image-only; a Sonnet reader could see ornaments but not fix bar numbers, so no scan check was recorded. Result: docs/catalogue/print-checks.json (21 suite movements compared with Mutopia transcriptions of the BG; 20 show differences, in FAULTS.md) and docs/catalogue/PRINT-CHECK-LIST.md (the disputed bars with BG volume and page, to settle by eye). 107 suite movements have no print check. Next step for print checks needs the owner's choice: his eye on the list, or a stronger (paid) model. Spitta has stopped.
