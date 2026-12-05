@@ -68,3 +68,24 @@ test("D1584: a lengths-only plan adds no mark or slur loudness (bandDb), and the
   assert.match(pop, /!plain && hasFigures\(id\)/);
   assert.doesNotMatch(src("src/bench/settings-logic.ts"), /figures/i, "never behind a settings switch");
 });
+
+test("D1780: each piece its own default by sound family (figure-defaults.ts); the chip's choice is kept per piece", async () => {
+  const { figuresOn, figuresDefault, chooseFigures } = await import("../src/touch/figure-readings.ts");
+  const { GAME_DEFAULT } = await import("../src/touch/figure-defaults.ts");
+  const { periodSound } = await import("../src/touch/readings.ts");
+  const np = (s?: string | null) => !periodSound(s);
+  chooseFigures(true); // every piece its own default again
+  assert.equal(figuresOn("bwv772", "pianoSampled", np), true);
+  assert.equal(figuresOn("bwv774", "harpsichordSampled", np), false, "flagged in both families");
+  assert.equal(figuresOn("bwv777", "pianoSampled", np), false, "modern flag");
+  assert.equal(figuresOn("bwv777", "harpsichordSampled", np), true, "period values unflagged");
+  assert.equal(figuresOn("wtc1p18", "guitarQuartet", np), false);
+  for (const id of "wtc2p07 wtc2p09 wtc2p10 wtc2p18 bwv774 bwv775 bwv777 bwv781 bwv794 bwv802 bwv805".split(" ")) assert.ok(GAME_DEFAULT[id]?.includes("figuresModern"), `${id}: a density flag defaults to THE GAME'S`);
+  chooseFigures(true, "bwv777");
+  assert.equal(figuresOn("bwv777", "pianoSampled", np), true, "the chip's choice for the piece wins");
+  assert.equal(figuresDefault("bwv777", "pianoSampled", np), false, "and the default stays the default");
+  assert.equal(figuresOn("bwv772", "pianoSampled", np), true);
+  chooseFigures(false);
+  assert.equal(figuresOn("bwv772", "pianoSampled", np), false, "an all-pieces choice of THE GAME'S");
+  chooseFigures(true);
+});
