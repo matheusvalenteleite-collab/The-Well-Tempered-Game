@@ -22,3 +22,4 @@ Newest first. Purpose: the consultant and the owner can check the coordinator di
 | 5 Dec | (jazz piano worker note, no owner words) | owner | Jazz piano note and links passed on; asked Q24 (rolled chord) |
 | 5 Dec | (DUB worker note, no owner words) | owner | DUB links passed on; batch complete, final report given |
 | 5 Dec | "yes, and feel free to deploy Opus 5.5 workers where required; I need optimal coordination" | Opus 5.5 designer session_01BWv9XCR2w4tdTC2Qqrq6NU (DUB as real instrument spec) | Standing leave for Opus where design judgement is required; Sonnet builder follows from the spec |
+| 5 Dec | (DUB Opus designer note, no owner words) | owner; Sonnet builder started for the three-studio page | Spec link passed on; asked Q25 (drop-out through echo only) |
