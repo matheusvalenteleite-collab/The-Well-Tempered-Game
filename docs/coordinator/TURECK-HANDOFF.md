@@ -48,3 +48,9 @@ These numbers are the outgoing coordinator's; the main account has its own list.
 - Decision numbers: take the next from `docs/decisions/BLOCKS.md` after `git fetch`.
 - To do, not done by the previous coordinator: fix stale BACKLOG top block and this account's `HANDOFF.md`, `.claude/commands/now.md` and `idea.md`; point CLAUDE.md's "waiting page" at the board; fold `COORDINATOR.md` (this account's earlier light design); about 6-7 Dec the owner decides whether the main account adopts this account's design (BRIDGE.md). That decision now depends on what you find in Q1.
 - Start a fresh successor session at a milestone or before 150,000 tokens, with a rewritten handoff.
+
+## Decided in Tureck's first exchange (5 Dec)
+- Role: this account is the music-knowledge section (review the pieces in the game, bring in new music up to a listening page with its music box, keep the catalogue). Instrument work goes back to the main account once DUB is finished.
+- First job (Opus 5.5 subject reviewer for the less obvious WTC fugues): waits until DUB is done.
+- Chat: this session is the chat; no separate chat page.
+- DUB: the owner rejects the whole design (hold-the-push and every other mechanic) as coming from "the prior bad design". The spec's questions are dropped. The builder was told to stop and to keep only the reusable render and checking tools. Tureck redesigns DUB from scratch.
