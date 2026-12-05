@@ -74,3 +74,11 @@ These numbers are the outgoing coordinator's; the main account has its own list.
 ### Owner (5 Dec, late): DUB parked; no more new instruments on this account
 - Ruddock's CATCH page (https://claude.ai/artifact/HyuTAhayNZmGMYyXQU6yfb) rejected: "not musical at all, ruins the whole musical experience". Ruddock stopped.
 - This account stops new-instrument work and will be used for other kinds of work (to be chosen by the owner). Primary account stays the boss.
+
+### CPE Bach's ruling (5 Dec, relayed by the owner): catalogue KEPT and WIDENED
+- Dürr's catalogue is the official WTC Game catalogue; the main account cancels its own. Keep PIECES / HOLES / ALL BACH; HOLES feeds main-account jobs (implied-voice separation, fugal preludes as fugues).
+- Add per piece: articulation status (docs/research/thin-textures/ on dev), performance status, ornament check, playable/provisional.
+- Main's Kirnberger: no catalogue work; adds 121 suite movements on dev (MORE BACH 203 -> 324) and writes docs/catalogue/ADD-A-PIECE.md on dev (folder clash: we must not use that name). Refresh our inventory from dev after it lands.
+- MORE BACH menu redesign: main account, game code, using Dürr's grouping.
+- "Rate your experience": filed on main, high; main coordinator owns the log; design note first.
+- Dürr briefed with all of this.
