@@ -94,7 +94,7 @@ const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, 
   ["goldberg", "GOLDBERG VARIATIONS"],
   // D1085: the keyboard suites (developer view only: the MORE tab is behind the unlock), the first French Suite 5, BWV 816.
   ["suite", "FRENCH SUITE 5", MORE_INDEX.filter(([f]) => f.startsWith("bwv816-")).map(([f]) => f)],
-  ...SUITES_B1.map(([n, t]): readonly [SectionId, string, readonly string[]] => [`suite${n}`, t, MORE_INDEX.filter(([f]) => f.startsWith(`bwv${n}-`)).map(([f]) => f)]),
+  ...SUITES_B1.map(([n, t]): readonly [SectionId, string, readonly string[]] => [`suite${n}`, t, MORE_INDEX.filter(([f]) => f === `bwv${n}` || f.startsWith(`bwv${n}-`)).map(([f]) => f)]),
   ["concerto", "CONCERTO"],
   // D348: BWV 1052-1058 and 1060-1065, every movement (D351: and BWV 1059 as a reconstruction) (tools/touch/concertos.ts; MuseScore editions, CC0).
   ["hconcerto", "HARPSICHORD CONCERTOS"],
