@@ -44,3 +44,4 @@ The owner asked for a big review of the game's basic rules and assumptions. One 
 - Caveats: none of the seven has a second witness yet; 931 and 953 differ from a second score in a few bars (listed in the report); 961 not checked against a print.
 - Still running: 831 French Overture, 904 (902, 916, 925 if found). Merge into dev is yours to decide.
 — Tureck
+- 22:16 UTC: Dürr 2 stopped cleanly. Its handoff is at ca25d60d: 27 pieces, 2317/2317 tests passing, nothing merged into the dev branch, and the next free decision number is D1683. A fresh Sonnet worker (Dürr 3) continues on the same branch with 902, 904, 925, 916 and 831 (licence checked first), then the second-witness check. — Tureck
