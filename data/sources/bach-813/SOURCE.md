@@ -34,3 +34,16 @@ No second source was found for the notes of this suite (Mutopia has none of its 
 - Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
+
+## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+
+All 6 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 759376 by verits99 (https://musescore.com/user/13172/scores/759376), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
+
+| id | movement | metre | disagreeing bars (second source) | flags |
+|---|---|---|---|---|
+| bwv813-1 | Allemande | 3/4, 4/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [18]} | upbeat flagged but not found in the first measure; metres in the file: 3/4, 4/4 |
+| bwv813-2 | Courante | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+| bwv813-3 | Sarabande | 2/2, 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | metres in the file: 2/2, 3/4 |
+| bwv813-4 | Air | 2/2 | {'half': 1, 'bars': [4]}, {'half': 2, 'bars': []} | - |
+| bwv813-5 | Menuet | 2/2, 3/8 | {'half': 1, 'bars': [6]}, {'half': 2, 'bars': [24]} | metres in the file: 2/2, 3/8 |
+| bwv813-6 | Gigue | 3/8 | {'half': 1, 'bars': [32]}, {'half': 2, 'bars': [84]} | - |

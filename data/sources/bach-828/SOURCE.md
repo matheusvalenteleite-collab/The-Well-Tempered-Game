@@ -48,3 +48,17 @@ The same user's twin "BWV 828: Partita IV (A = 415 Hz) - Harpsichord sound" (sco
 - Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
+
+## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+
+All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 790836 by verits99 (https://musescore.com/user/13172/scores/790836), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
+
+| id | movement | metre | disagreeing bars (second source) | flags |
+|---|---|---|---|---|
+| bwv828-1 | Ouverture | 2/2, 9/8 | {'half': 1, 'bars': [18]} | no repeat found: the file's measures once as written (free movement; written-out repeats found, check); metres in the file: 2/2, 9/8 |
+| bwv828-2 | Allemande | 4/4 | {'half': 1, 'bars': [24]}, {'half': 2, 'bars': [56]} | - |
+| bwv828-3 | Courante | 3/2 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [40]} | - |
+| bwv828-4 | Aria | 2/4 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [52]} | - |
+| bwv828-5 | Sarabande | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+| bwv828-6 | Menuet | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+| bwv828-7 | Gigue | 9/16 | {'half': 1, 'bars': []}, {'half': 2, 'bars': [67, 68, 81]} | - |

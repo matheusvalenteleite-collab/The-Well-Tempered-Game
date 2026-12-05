@@ -47,3 +47,16 @@ The same user's twin "BWV 826: Partita II (A = 415 Hz) - Harpsichord sound" (sco
 - Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
+
+## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+
+All 6 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 787496 by verits99 (https://musescore.com/user/13172/scores/787496), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
+
+| id | movement | metre | disagreeing bars (second source) | flags |
+|---|---|---|---|---|
+| bwv826-1 | Sinfonia | 3/4, 4/4 | - | no repeat found: the file's measures once as written (free movement (no halves expected)); metres in the file: 3/4, 4/4 |
+| bwv826-2 | Allemande | 2/2 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [32]} | - |
+| bwv826-3 | Courante | 3/2 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [24]} | - |
+| bwv826-4 | Sarabande | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+| bwv826-5 | Rondeaux | 3/8 | - | no repeat found: the file's measures once as written (free movement (no halves expected)) |
+| bwv826-6 | Capriccio | 2/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | no repeat found: the file's measures once as written (free movement; written-out repeats found, check) |

@@ -48,3 +48,20 @@ The same user's twin "BWV 806: English Suite I (A = 415 Hz) - Harpsichord sound"
 - Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
+
+## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+
+All 10 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 770056 by verits99 (https://musescore.com/user/13172/scores/770056), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
+
+| id | movement | metre | disagreeing bars (second source) | flags |
+|---|---|---|---|---|
+| bwv806-1 | Prelude | 12/8 | - | no repeat found: the file's measures once as written (free movement (no halves expected)) |
+| bwv806-2 | Allemande | 4/4 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [32]} | - |
+| bwv806-3 | Courante I | 6/4 | {'half': 1, 'bars': [10]}, {'half': 2, 'bars': [20]} | - |
+| bwv806-4 | Courante II | 6/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [24]} | - |
+| bwv806-5 | Double I | 3/2 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [24]} | - |
+| bwv806-6 | Double II | 3/2 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [24]} | - |
+| bwv806-7 | Sarabande | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+| bwv806-8 | Bourrée I | 3/4, 4/4 | {'half': 1, 'bars': [1, 16]}, {'half': 2, 'bars': [48]} | metres in the file: 3/4, 4/4 |
+| bwv806-9 | Bourrée II | 1/4, 3/4, 4/4 | {'half': 1, 'bars': [1]}, {'half': 2, 'bars': [17]} | metres in the file: 1/4, 3/4, 4/4 |
+| bwv806-10 | Gigue | 6/8 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [40]} | - |
