@@ -1,4 +1,4 @@
-// D1453-D1459, D1500: the machine checks of THE THUMB'S KEYS eight-gesture page (sessions cannot hear).
+// D1453-D1459, D1510: the machine checks of THE THUMB'S KEYS eight-gesture page (sessions cannot hear).
 // usage: node keys8-check.cjs <dir of keys8-ab.cjs output>. Per clip, before and after: every sounded note a clear fundamental at its
 // pitch, not silent, little hiss, no clipping; then each gesture's own test (note counts, names, the cut's silence, the verdicts);
 // the variants differ where they claim to (the plain control does not). One solo line: masking between lines is N/A.

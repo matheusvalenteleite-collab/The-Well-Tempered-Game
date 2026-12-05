@@ -1,4 +1,4 @@
-// D1453-D1459, D1500: THE THUMB'S KEYS, all eight gestures, A/B renderer (harpsichord). The same scripted thumb on the same checkout,
+// D1453-D1459, D1510: THE THUMB'S KEYS, all eight gestures, A/B renderer (harpsichord). The same scripted thumb on the same checkout,
 // the old reader (label before: MECH.thumbKeys off) and the thumb's keys (label after: on). Steps carry dx (sideways) too; a note in
 // `slideIn` is reached by the previous note's thumb sliding onto it; `late` strikes a note that many ms after its written time.
 // usage: PORT=5310 node keys8-ab.cjs <out dir> <before|after>

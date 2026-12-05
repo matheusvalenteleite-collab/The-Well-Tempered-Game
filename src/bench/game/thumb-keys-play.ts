@@ -17,7 +17,7 @@ export const keysNow = (): boolean => MECH.thumbKeys && styleOf(preset().id) ===
 /** A written ornament the keys play (the trill and the mordent; the others as before). */
 export const keysWritten = (h: Held): boolean => !!h.orn && (h.orn.kind === "trill" || h.orn.kind === "mordent");
 
-/** D1500: on the repeat under way 2 or 3, a printed ornament the player's own: the keys follow the thumb (any ornament, or none), unmarked. */
+/** D1510: on the repeat under way 2 or 3, a printed ornament the player's own: the keys follow the thumb (any ornament, or none), unmarked. */
 export const keysFreed = (self: ProtoGame, h: Held): boolean => !!h.orn && self.repeatFrees;
 
 /** The held note's moves, read by the keys. True once an ornament is under way (no slide meanwhile). */

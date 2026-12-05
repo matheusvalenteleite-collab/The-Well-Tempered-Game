@@ -1,4 +1,4 @@
-// D1453-D1459, D1500: builds THE THUMB'S KEYS page for all eight gestures. usage: node build-keys8-page.cjs <dir of keys8-ab.cjs output (with mp3/ and check.json)> <out.html>
+// D1453-D1459, D1510: builds THE THUMB'S KEYS page for all eight gestures. usage: node build-keys8-page.cjs <dir of keys8-ab.cjs output (with mp3/ and check.json)> <out.html>
 // Each clip: A today, B the thumb's keys; a drawing of the scripted thumb on the focus note and where each version plucks.
 const fs = require('fs');
 const { CLIPS } = require('./keys8-ab.cjs');

@@ -2680,7 +2680,7 @@ export class ProtoGame {
   pressRepeat(): boolean {
     const r = this.rep;
     if (!r || this.repeatView() === "none") return false;
-    // D1500: the developer view's harpsichord: each press the next way with the printed ornaments (1, 2, 3), then off.
+    // D1510: the developer view's harpsichord: each press the next way with the printed ornaments (1, 2, 3), then off.
     if (keysNow()) {
       if (!r.latched) (r.latched = true), (this.repOrn = 1);
       else if (this.repOrn < 3) this.repOrn = (this.repOrn + 1) as 1 | 2 | 3;
@@ -2691,21 +2691,21 @@ export class ProtoGame {
     return true;
   }
   /**
-   * D1500, the repeat's way with the printed ornaments (the developer view's harpsichord): 1 the print's ornaments on both passes; 2 on
+   * D1510, the repeat's way with the printed ornaments (the developer view's harpsichord): 1 the print's ornaments on both passes; 2 on
    * the repeat the player's own notes free (a printed ornament may be left out or replaced by the player's own: the keys follow the
    * thumb, never marked wrong); 3 as 2, and the game's other voices play their notes plain on the repeat (their printed ornaments left
    * to the player: the game never adds any).
    */
   repOrn: 1 | 2 | 3 = 1;
-  /** D1500: in the repeat, under way 2 or 3 (the player's printed ornaments free). */
-  /** D1500: the pips on the repeat key (0 off the harpsichord's thumb keys). */
+  /** D1510: in the repeat, under way 2 or 3 (the player's printed ornaments free). */
+  /** D1510: the pips on the repeat key (0 off the harpsichord's thumb keys). */
   repeatWays(): number {
     return keysNow() ? this.repOrn : 0;
   }
   get repeatFrees(): boolean {
     return keysNow() && this.repeatPass === 2 && this.repOrn >= 2;
   }
-  /** D1500: in the repeat, under way 3 (the game's voices plain). */
+  /** D1510: in the repeat, under way 3 (the game's voices plain). */
   get repeatPlain(): boolean {
     return keysNow() && this.repeatPass === 2 && this.repOrn === 3;
   }
