@@ -1,0 +1,59 @@
+<title>Thin Textures Trial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a listening sheet for one person
+   IDEA a printed programme with numbered items and a pencil tick per item
+   PICTURE the clips themselves, each a row of A/B/C players to choose between
+   COLOUR paper white, black ink, one deep red for the chosen take
+   TYPE Cormorant Garamond 600 for titles + Source Sans 3
+   LAYOUT one column of numbered items; the tally of picks sticks to the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#141210,#ece8e2);--soft:light-dark(#5c5650,#a8a097);--rule:light-dark(#d9d4cd,#3a3530);--red:light-dark(#a3201a,#e2695e);--pick:light-dark(#f7ebe9,#2a1b19)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-block:clamp(24px,4vw,56px) 120px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:600 clamp(34px,5vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0 0 12px}
+.lead{max-width:64ch;margin:0 0 8px}
+.lead.s{color:var(--soft);font-size:15px}
+.clip{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;border-top:1px solid var(--rule);padding-block:24px}
+.num{font:600 40px/1 "Cormorant Garamond",Georgia,serif;color:var(--red)}
+h2{font:600 26px/1.1 "Cormorant Garamond",Georgia,serif;margin:4px 0 2px}
+.meta{color:var(--soft);margin:0 0 12px;font-size:15px}
+.opts{display:grid;gap:8px}
+.pick{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,300px);align-items:center;gap:4px 12px;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;cursor:pointer}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick b{font-size:20px}
+.pick span{font-size:15px}
+.pick audio{width:100%;height:36px}
+.pick:has(input:checked){border-color:var(--red);background:var(--pick)}
+.pick:has(input:checked) b{color:var(--red)}
+.pick:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.ask{font-weight:600;margin:14px 0 4px}
+.note{margin:12px 0 0;font-size:15px}
+.chk{color:var(--soft);font-size:14px;margin:4px 0 0}
+.tally{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--rule);padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+.tally div{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.tally output{font-weight:600;white-space:nowrap}
+@media(max-width:600px){.clip{grid-template-columns:minmax(0,1fr)}.num{font-size:30px}.pick{grid-template-columns:28px minmax(0,1fr)}.pick audio{grid-column:1/-1}}
+</style>
+<div class="wrap">
+<h1>Thin textures: note lengths</h1>
+<p class="lead">Four passages in two voices. A is the game as it is. B changes only how long notes last: slurs, short second notes, small breaths before a new section. Nothing is louder, softer, faster or slower, and no note is added.</p>
+<p class="lead s">Every clip is at the same loudness. Tap a row to choose it; your picks show at the bottom.</p>
+<!--CLIPS-->
+<p class="lead s">Afterwards, one line: does the music now carry?</p>
+</div>
+<div class="tally"><div>Your picks: <output id="t">none yet</output></div></div>
+<script>
+{
+  const t = document.getElementById('t');
+  const show = () => { const p = [1, 2, 3, 4].map((i) => { const c = document.querySelector(`input[name=p${i}]:checked`); return c ? `${i} ${c.value}` : null; }).filter(Boolean); t.textContent = p.length ? p.join(', ') : 'none yet'; };
+  try { const s = JSON.parse(localStorage.getItem('thinTrial') || '{}'); Object.entries(s).forEach(([k, v]) => { const e = document.getElementById(k + v); if (e) e.checked = true; }); } catch (e) {}
+  document.addEventListener('change', () => { show(); try { const s = {}; document.querySelectorAll('input:checked').forEach((e) => { s[e.name] = e.value; }); localStorage.setItem('thinTrial', JSON.stringify(s)); } catch (e) {} });
+  document.addEventListener('play', (e) => { document.querySelectorAll('audio').forEach((a) => { if (a !== e.target) a.pause(); }); }, true);
+  show();
+}
+</script>
