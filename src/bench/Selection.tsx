@@ -97,7 +97,7 @@ export interface SelectionProps {
   /** D442, the Glenn pilot: a key's prelude or fugue played (the fugue only once its prelude is finished). */
   playPiece?: (id: string) => void;
   /** Design studio (D463): the chosen piece's TEMPO, one button cycling SLOW · DEFAULT · FAST; `locked` until an A opens it (D356). */
-  /** D1470: the TEMPO slider (TempoBar), or its three steps while a pre-made sound is chosen. */
+  /** D1480: the TEMPO slider (TempoBar), or its three steps while a pre-made sound is chosen. */
   tempo?: TempoBarProps;
   /** D458: the chosen piece's SAVED PERFORMANCES (how many; opens them), under PLAY. */
   takes?: { n: number; open: () => void };

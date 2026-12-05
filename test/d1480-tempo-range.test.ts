@@ -1,5 +1,5 @@
 /**
- * D1470 (D1460's design, built): the TEMPO slider's range, ceiling, 85% rule and the pre-made sounds' fallback, and the audit:
+ * D1480 (D1460's design, built): the TEMPO slider's range, ceiling, 85% rule and the pre-made sounds' fallback, and the audit:
  * no module that turns ticks into seconds reads the piece's default tempo while a run's tempo exists.
  */
 import { test } from "node:test";
@@ -19,7 +19,7 @@ const { RECORDED_SOUNDS } = await import("../src/bench/listen.ts");
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const IDS = [...Object.keys(TEMPO), ...Object.keys(MORE_TEMPO), ...Object.keys(PRELUDE_TEMPO)];
 
-test("D1470: every piece's range: floor at least ♩ 20, 100% a stop, ceiling 150-200% and by load, stops of 5%", () => {
+test("D1480: every piece's range: floor at least ♩ 20, 100% a stop, ceiling 150-200% and by load, stops of 5%", () => {
   assert.ok(IDS.length > 400);
   for (const id of IDS) {
     assert.ok(R.hasTempoRange(id), id);
@@ -44,7 +44,7 @@ test("D1470: every piece's range: floor at least ♩ 20, 100% a stop, ceiling 15
   }
 });
 
-test("D1470: the design's examples: I/1 ♩ 49 from ♩ 20 to ♩ 98; the busiest pieces stop earlier; a prelude has the slider", () => {
+test("D1480: the design's examples: I/1 ♩ 49 from ♩ 20 to ♩ 98; the busiest pieces stop earlier; a prelude has the slider", () => {
   const a = R.rangeOf("wtc1f01");
   assert.equal(a.centre, 49);
   assert.equal(R.bpmAtRate(a.centre, a.min), 20);
@@ -61,7 +61,7 @@ test("D1470: the design's examples: I/1 ♩ 49 from ♩ 20 to ♩ 98; the busies
   assert.equal(R.nudgeRate(a, a.min, -1), a.min);
 });
 
-test("D1470: marks: today's SLOW and FAST lie inside every piece's bar (those with steps)", () => {
+test("D1480: marks: today's SLOW and FAST lie inside every piece's bar (those with steps)", () => {
   for (const id of IDS.filter((x) => steps.stepTempi(x))) {
     const r = R.rangeOf(id);
     const m = R.marksOf(id, r);
@@ -71,7 +71,7 @@ test("D1470: marks: today's SLOW and FAST lie inside every piece's bar (those wi
   }
 });
 
-test("D1470: the 85% rule: a WTC fugue under 85% of the centre is kept apart, from 85% up it counts; other pieces never", () => {
+test("D1480: the 85% rule: a WTC fugue under 85% of the centre is kept apart, from 85% up it counts; other pieces never", () => {
   assert.equal(R.keptApart(true, 0.8), true);
   assert.equal(R.keptApart(true, 0.75), true);
   assert.equal(R.keptApart(true, 0.85), false);
@@ -85,7 +85,7 @@ test("D1470: the 85% rule: a WTC fugue under 85% of the centre is kept apart, fr
   assert.match(app, /const apart = keptApart\(isWtcFugue\(f\.id\), playedRate\);/);
 });
 
-test("D1470: pre-made sounds keep SLOW · NORMAL · FAST: the nearest step to any rate, exactly a step's tempo", () => {
+test("D1480: pre-made sounds keep SLOW · NORMAL · FAST: the nearest step to any rate, exactly a step's tempo", () => {
   for (const s of ["capellaRec", "popChoir"]) assert.ok(R.usesSteps(s) && RECORDED_SOUNDS.has(s), s);
   assert.equal(R.usesSteps("pianoSampled"), false);
   const id = "wtc1f01";
@@ -104,7 +104,7 @@ test("D1470: pre-made sounds keep SLOW · NORMAL · FAST: the nearest step to an
   assert.match(app, /const premade = !run && usesSteps\(sound\);/);
 });
 
-test("D1470: the rate is kept per piece on the device and forgotten when the piece is left (D863); the centre is not stored", () => {
+test("D1480: the rate is kept per piece on the device and forgotten when the piece is left (D863); the centre is not stored", () => {
   store.clear();
   assert.deepEqual(R.readRates(), {});
   R.saveRate("wtc1f01", 1.25);
@@ -118,7 +118,7 @@ test("D1470: the rate is kept per piece on the device and forgotten when the pie
   assert.deepEqual(R.readRates(), { d: 0.5 });
 });
 
-test("D1470, the audit: every module that turns ticks into seconds reads the played tempo, not tempoOf", () => {
+test("D1480, the audit: every module that turns ticks into seconds reads the played tempo, not tempoOf", () => {
   for (const f of ["src/touch/score-drums.ts", "src/touch/drum-presets.ts", "src/touch/rock-drums.ts", "src/touch/chip/texture.ts", "src/touch/canon-ribbon.ts", "src/touch/fugue-morph.ts", "src/touch/world-sfx.ts", "src/bench/soundlab/summary.ts", "src/bench/HearSubject.tsx"]) {
     const s = src(f);
     assert.doesNotMatch(s, /\btempoOf\b/, `${f} still reads the default tempo`);
@@ -133,7 +133,7 @@ test("D1470, the audit: every module that turns ticks into seconds reads the pla
   assert.match(src("src/touch/world-sfx.ts"), /kinds\.join\(","\)\}:\$\{playedTempo\(f\.id\)\}/);
 });
 
-test("D1470: playedTempo is the default until a run's tempo is set; the drummer's beat, the canon ribbon and the morph follow it", async () => {
+test("D1480: playedTempo is the default until a run's tempo is set; the drummer's beat, the canon ribbon and the morph follow it", async () => {
   const { fugueById } = await import("../src/touch/fugue.ts");
   const { clockOf } = await import("../src/touch/score-drums.ts");
   const id = "wtc1f01";
@@ -154,7 +154,7 @@ test("D1470: playedTempo is the default until a run's tempo is set; the drummer'
   assert.equal(unitOf(f), u0);
 });
 
-test("D1470, edge check: every written ornament of every WTC piece at the floor, the centre and the ceiling: the same pitches, inside the note, none lost, none added, no part under 25 ms", async () => {
+test("D1480, edge check: every written ornament of every WTC piece at the floor, the centre and the ceiling: the same pitches, inside the note, none lost, none added, no part under 25 ms", async () => {
   const { fugueById } = await import("../src/touch/fugue.ts");
   const { ornamentsOf, realiseNote } = await import("../src/touch/ornament-play.ts");
   let checked = 0;

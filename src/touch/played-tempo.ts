@@ -1,5 +1,5 @@
 /**
- * D1470 (the full-tempo build, D1460's audit): the tempo the piece is being PLAYED at, quarter notes a minute.
+ * D1480 (the full-tempo build, D1460's audit): the tempo the piece is being PLAYED at, quarter notes a minute.
  * Every module that turns ticks into seconds for the sound or the stage (the drummer, the chip texture, the canon
  * ribbon, the fugue morph, the world's sfx, the choro style) reads it instead of `tempoOf(id)`, the piece's
  * default, so that a slower or faster run (the card's TEMPO slider) keeps them in step with the notes. BenchApp

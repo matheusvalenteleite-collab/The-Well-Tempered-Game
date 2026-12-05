@@ -1,4 +1,4 @@
-// D1470: builds the full-tempo listening page. usage: node build-tempo-page.cjs <mp3 dir> <check.json> <out.html>
+// D1480: builds the full-tempo listening page. usage: node build-tempo-page.cjs <mp3 dir> <check.json> <out.html>
 const fs = require('fs');
 const [mp3, checkFile, out] = process.argv.slice(2);
 const chk = JSON.parse(fs.readFileSync(checkFile, 'utf8'));

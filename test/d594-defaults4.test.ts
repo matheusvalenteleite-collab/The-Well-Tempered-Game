@@ -51,7 +51,7 @@ test("D594: the button keeps all three; a player's DEFAULT is kept on a fugue th
   assert.deepEqual(steps.readSteps(), {});
   // The game: where nothing is chosen or the button is shut, the opening step.
   const app = src("src/bench/BenchApp.tsx");
-  // D1470: the centre of the slider is tempoOf (the opening step's tempo); a rate over it, none chosen = 1.
+  // D1480: the centre of the slider is tempoOf (the opening step's tempo); a rate over it, none chosen = 1.
   assert.match(app, /const tempoCentre = tempoOf\(f\.id\);/);
   assert.match(app, /tempoRates\[f\.id\] \?\? 1/);
 });

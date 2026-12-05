@@ -49,7 +49,7 @@ test("D980: PRELUDE | FUGUE in the right column; COMING for a prelude not ready;
   assert.match(pre, /id="sel-stage-fugue" class=""/);
   assert.match(pre, /id="sel-piece-name"[^>]*>PRELUDE IN D MAJOR/);
   assert.match(pre, /id="sel-voice-0"/, "the voice picker shown for a ready prelude");
-  assert.match(pre, /id="sel-tempo"/, "TEMPO shown on a prelude (D1470: the slider, centred on its slow tempo)");
+  assert.match(pre, /id="sel-tempo"/, "TEMPO shown on a prelude (D1480: the slider, centred on its slow tempo)");
   assert.match(pre, /id="tile-wtc1f05"[^>]*aria-pressed="true"/, "the key's tile lit");
   assert.match(pre, /id="ppip-wtc1f09"/, "I/9's prelude finished: its P");
   assert.doesNotMatch(pre, /id="ppip-wtc1f05"/);

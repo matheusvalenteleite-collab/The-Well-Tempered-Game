@@ -580,7 +580,7 @@ html:has(.tb-sel, .tb-intro) #wtc-version { display: none; }
 .sel-actions .sel-learn { min-height: 26px; padding: 3px 4px; font-size: 7px; line-height: 1.2; }
 .sel-actions .sel-pair .sel-listen { padding: 4px 2px; font-size: 7px; }
 
-/* ---- THE SLIDER (D1470: from public/dev/tempo-slider) ---- */
+/* ---- THE SLIDER (D1480: from public/dev/tempo-slider) ---- */
 .sel-tempo { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 3px 4px 4px; box-sizing: border-box; font-family: var(--tg-pixel); color: var(--tg-fg); background: #1e1c32; border: 1px solid #78789f; touch-action: none; }
 .sel-tempo.drag { border-color: var(--tg-shine); }
 .sel-tempo-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }

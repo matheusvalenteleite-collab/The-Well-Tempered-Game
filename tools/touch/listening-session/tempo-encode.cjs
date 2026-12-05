@@ -1,4 +1,4 @@
-// D1470: the full-tempo page's clips as mp3: each pair (A, B) gets ONE gain (A matched to -20 LUFS), so a level difference between them is real.
+// D1480: the full-tempo page's clips as mp3: each pair (A, B) gets ONE gain (A matched to -20 LUFS), so a level difference between them is real.
 // usage: node tempo-encode.cjs <render dir> <out dir>
 const { execFileSync, spawnSync } = require('child_process');
 const fs = require('fs');

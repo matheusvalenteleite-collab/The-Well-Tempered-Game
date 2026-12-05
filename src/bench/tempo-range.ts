@@ -1,5 +1,5 @@
 /**
- * D1470 (D1460's design, built): the piece card's TEMPO slider. One function for every piece's range, so the card,
+ * D1480 (D1460's design, built): the piece card's TEMPO slider. One function for every piece's range, so the card,
  * LISTEN and the tests cannot disagree.
  *
  * The centre of the bar is the tempo PLAY plays today (`tempoOf`), so every piece opens exactly as before. A rate is a

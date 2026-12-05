@@ -387,7 +387,7 @@ export function BenchApp() {
     keepBtLag(l);
   };
   const [chosen, setChosen] = useState<Record<string, string>>(() => load<Record<string, string>>(SOUND_KEY, {}));
-  // D1470: the tempo rate chosen for each piece (tempo-range.ts: a share of the tempo PLAY plays today), kept on the device (D351's three steps before).
+  // D1480: the tempo rate chosen for each piece (tempo-range.ts: a share of the tempo PLAY plays today), kept on the device (D351's three steps before).
   const [tempoRates, setTempoRates] = useState<Record<string, number>>(readRates);
   const [herSound, setHerSoundRaw] = useState<string>(() => load<string>(HER_SOUND_KEY, HER_SOUND));
   // D327: ⚙ TUNING: INSTRUMENT DEFAULT (the sound's own, instrument-tuning.ts) or a temperament at a pitch; applied below, once the sound is known.
@@ -491,7 +491,7 @@ export function BenchApp() {
   };
   const sound = bStage ? (bStage.sound ?? "pianoSampled") : soundAt(f.id);
   const soundNow = kimiko ? herSound : sound;
-  // D1470 (D1460's design, the owner: "Yes about tempo work"): every piece with a tempo record has the TEMPO slider on its card:
+  // D1480 (D1460's design, the owner: "Yes about tempo work"): every piece with a tempo record has the TEMPO slider on its card:
   // a rate over the tempo PLAY plays today (tempoOf), from 40% to up to 200%, in steps of 5% (tempo-range.ts). D351's three steps
   // (SLOW · DEFAULT · FAST) remain for the pre-made sounds (a recording per step), which pick the nearest step to the rate.
   // D863: leaving a piece forgets its rate. D594: a piece that opens on FAST has that tempo as its centre (tempoOf).
@@ -503,7 +503,7 @@ export function BenchApp() {
   const bpm = run ? run.bpm : steppedNow ? steppedNow.bpm : bpmAtRate(tempoCentre, Math.max(rangeOf(f.id).min, Math.min(rangeOf(f.id).max, rate)));
   // The rate the run really has over the centre (a pre-made sound's step, else the stop chosen): what the 85% rule and the result read.
   const playedRate = run ? 1 : steppedNow ? rateOfBpm(tempoCentre, steppedNow.bpm) : rate;
-  // D1470 (the audit): the drummer, the textures, the canon ribbon, the morph and the world's sfx read the played tempo, not tempoOf.
+  // D1480 (the audit): the drummer, the textures, the canon ribbon, the morph and the world's sfx read the played tempo, not tempoOf.
   const playedBefore = useRef<string | null>(null);
   if (playedBefore.current && playedBefore.current !== f.id) setPlayedTempo(playedBefore.current, null);
   setPlayedTempo(f.id, bpm);
@@ -1135,7 +1135,7 @@ export function BenchApp() {
         } else if (APP.lite) {
           // D237: the minimal page keeps only the pieces finished (its own key), nothing of the bench's.
           // D264: nothing to unlock (all open): the piece kept as finished, no toast.
-          // D356, D1470: a WTC fugue played under 85% of the tempo PLAY plays today (was: at SLOW): kept as finished, its grade and score apart (never its best, never what opens the tempo).
+          // D356, D1480: a WTC fugue played under 85% of the tempo PLAY plays today (was: at SLOW): kept as finished, its grade and score apart (never its best, never what opens the tempo).
           const apart = keptApart(isWtcFugue(f.id), playedRate);
           // D376: THE EXPRESSION LAB's runs (Glenn's judging) never touch play.html's progress or bests.
           if (!APP.glenn) recordLite(f.id, r.failedBar !== null, platform === "mobile", apart ? undefined : r.grade);
@@ -2473,7 +2473,7 @@ export function BenchApp() {
           {/* D420: what each thumb piston holds (the single stops, TUTTI, ROOM, the pedal's 16′), set before the run. */}
           {hasStops(presetById(soundNow).id) && !lesson && <PistonSettings presetId={presetById(soundNow).id} piece={f.id} />}
           {opensTempo(f.id) && !lesson && (
-            // D1470: the card's TEMPO slider, here too (D351's one button cycling three steps before).
+            // D1480: the card's TEMPO slider, here too (D351's one button cycling three steps before).
             <div id="pop-tempo" className="tb-pop-tempo-bar">
               <TempoBar id={f.id} rate={rate} steps={premade && !!stepTempi(f.id)} set={(r) => setTempoRates(saveRate(f.id, r))} />
             </div>

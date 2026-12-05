@@ -1,5 +1,5 @@
 /**
- * D1470: the piece card's TEMPO slider (D1460's design, built): ‹ the bar › with the reading above it. Drag the bar (coarse),
+ * D1480: the piece card's TEMPO slider (D1460's design, built): ‹ the bar › with the reading above it. Drag the bar (coarse),
  * tap ‹ › (one stop), tap the number (back to the centre). While a pre-made sound is chosen the bar is today's three steps.
  */
 import { useRef, useState } from "react";

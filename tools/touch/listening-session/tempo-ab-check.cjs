@@ -1,4 +1,4 @@
-// D1470: the machine checks of the full-tempo listening page (sessions cannot hear). usage: node tempo-ab-check.cjs <render dir> <out.json>
+// D1480: the machine checks of the full-tempo listening page (sessions cannot hear). usage: node tempo-ab-check.cjs <render dir> <out.json>
 // Renders (render.cjs, bars 9-12): <piece>-A<t> today's (the drummer, texture and effects keyed to the piece's DEFAULT tempo while the notes play at t),
 // -B<t> new (PLAYED=1: they follow the played tempo), -And<t>/-Bnd<t> the same without drums, -A100/-B100 at the default (control), -A60b a second A (determinism).
 // Checks per piece and tempo: (1) the clip holds the part it tests: the same notes in A and B (every voice's count equal, none lost, none added), the drum track
