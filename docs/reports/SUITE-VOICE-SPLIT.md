@@ -20,6 +20,9 @@ A beam search over the movement's notes in time order. Each note goes to one of 
 | 830-7 | 1391 | 483/436/456 | 13 | identical |
 | 808-7 | 872 | 340/233/295 | 2 | identical |
 | 826-6 (3 voices) | 2384 | 872/706/792 | 14 | identical |
+| 808-1 (4 voices, starred) | 2379 | 824/508/437/582 | 25 | identical (3 exact doubled noteheads left out) |
+| 830-1 (4 voices) | 2711 | 942/617/621/482 | 44 | identical |
+| 806-1 (4 voices) | 862 | 321/169/205/148 | 18 | identical |
 | 828-1 (4 voices: Soprano, Alto, Tenor, Bass) | 2936 | 1067/612/583/597 | 73 | identical (4 exact doubled noteheads left out) |
 
 "Identical" = the file's (onset, length, pitch) multiset, minus exact doubled noteheads, equals voices + band-only notes in the built JSON (notes running past a range end are clipped by the build, and the tool clips alike). Exact doubled noteheads (same onset, length, pitch, same hand; D1129's -1) are left out: 812-6 loses one, 811-8 one and 808-7 one that the two-hand build had kept; no other movement changes in count. Only these eight pieces differ in `more-bach.json` (I patched them into HEAD's file: regenerating the whole file also shifts bar numbering by one in 812-1, 813-1, 814-1, 815-1, 817-1, 537 and 232-23, which was already so at HEAD's generator, not touched here).
@@ -32,7 +35,7 @@ Part-writing, read bar by bar against the file's layers: 812-6 (subject in the m
 **810-7 and 828-7 re-examined; no change made.** I could not compare with a printed edition: no Bach-Gesellschaft/NBA images or text are reachable from here, and IMSLP scans are page images, not notes; the PDMX file is the only source I can read, and its layers are not a printed voice-leading. What I could do by machine: for every band-only note, count the notes sounding with it. In 810-7, 10 of 14 band-only notes sound as a fourth pitch (cadence chords, bars 44-46 and 93-94: real chord tones beyond three voices); 1 (bar 21) doubles the middle voice's own pitch, and 3 (bars 29, 30, 38) are a second note of the middle voice (a double stop). In 828-7, 15 of 33 are fourth pitches (bars 46, 94 and the cadences); the other 18 are unison doublings of a line's own pitch (bars 32, 34-36, 41-44, 46, 48, 89-94: parallel-third passages and cadence chords written with a doubled note), which cannot go to another line without a clash. Moving any of them into a line would put two notes on one voice at once, so reducing them further needs a human reading of the print; I leave them band-only, as chord tones, and no note is lost. An editor's eye on those bars (810-7: 21, 29, 30, 38; 828-7: 35, 36, 46, 94) remains the check not done.
 
 ## Survey of the rest (share of onsets with 3+ sounding notes of at least 240 ticks)
-- **Fugal/imitative, still to split:** 806-1 Prelude (80%, mostly chordal), 830-1 Toccata (31%, but fugal middle).
+- **Fugal/imitative:** all split (808-1, 806-1, 830-1 in D1732).
 - **Chordal 3-4 part (sarabandes, allemandes, courantes, doubles; 60-100%):** e.g. 811-4, 809-4, 812-3, 806-7, 808-4, 806-2, 828-2, 830-5. Honestly polyphonic in texture but chordal, so by the FS5 precedent (BWV 816: Soprano, Middle voice, Bass, `playable` = outer voices) they would be three or four lines with only the outer ones playable. Splitting them is a design choice for the owner (how many playable lines on a thumb game), not a data fix.
 - **Honestly melody + bass, leave alone:** gigues 806-10, 807-7, 813-6, 814-7, 817-8, 825-7; the bourrées, menuets, gavottes I, passepieds I; 817-1/5/7; 827-1; 830-3/6; 825-3; 829-3; 813-4/5; 814-5; 815-5.
 Full table: from `/tmp` scripts, not kept; rerun the concurrency count (onsets with 3+ notes sounding) to reproduce.
