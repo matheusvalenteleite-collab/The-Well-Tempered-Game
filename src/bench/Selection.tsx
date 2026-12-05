@@ -11,6 +11,7 @@
  * play) and a big ▶ PLAY under the right thumb. The first visit (nothing played, no lesson done): the
  * TUTORIAL glows, the grid is dimmed but works, and the right column says in one sentence where to start.
  */
+import { WhatsNew } from "./WhatsNew.tsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { auditionUrl, soundBlurb } from "../touch/sound-blurbs.ts";
 import { FugueAbout } from "./FugueAbout.tsx";
@@ -219,12 +220,16 @@ export function Selection(p: SelectionProps) {
             </button>
           </div>
           {/* D452: HOW TO PLAY, the game in words, under SETTINGS. */}
-          {p.howTo && (
-            <button type="button" id="lite-howto" className="tb-settings-btn sel-settings sel-howto" onClick={p.howTo}>
-              <span aria-hidden="true">?</span>
-              <span>{tr("HOW TO PLAY")}</span>
-            </button>
-          )}
+          {/* D1721: NEW (what's new, WhatsNew.tsx) beside HOW TO PLAY. */}
+          <div className="sel-help-row">
+            {p.howTo && (
+              <button type="button" id="lite-howto" className="tb-settings-btn sel-settings sel-howto" onClick={p.howTo}>
+                <span aria-hidden="true">?</span>
+                <span>{tr("HOW TO PLAY")}</span>
+              </button>
+            )}
+            <WhatsNew />
+          </div>
         </div>
       </aside>
       <section className="sel-col sel-centre" id="sel-centre" aria-label={tr("BOOK")}>
