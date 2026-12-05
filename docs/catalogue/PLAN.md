@@ -32,7 +32,7 @@
 3. **The musical audit (stage 4): Opus for about an hour, or skip?** *Recommend:* yes, after stage 3. The machine's subject and countersubject finds are good but not certain; an hour on a sample of 24 pieces tells us how far to trust the "what we know" column, and marks the doubtful ones honestly.
 
 ## Three things I noticed (for Tureck)
-- **Licences.** 372 pieces (the chorales, 2 cantata and 2 motet pieces) come from non-commercial scores (CC BY-NC-SA / BY-NC). Fine for a free game; a problem the day anything is sold. The catalogue makes this a one-tap list. *Who:* nobody now; note it in BACKLOG. *Cost:* nil.
+- **Licences.** 372 pieces come from non-commercial scores (CC BY-NC-SA / BY-NC). Already settled (Tureck's handoff: the game stays free, so these are fine); the catalogue keeps them a one-tap list in case that ever changes. *Cost:* nil.
 - **No per-piece status exists** (Kirnberger). Live and developer-view come from the game; "under way / approved / parked" must come from a small hand-kept list (`docs/catalogue/underway.json`) the coordinator updates, each line with its D-number. *Who:* the coordinator, a line per change. *Cost:* minutes a week.
 - **Mass in B minor has no no. 25** (Kirnberger's find; probably the Osanna repeat). One line from the owner or the stage-3 builder checks the print. *Cost:* a minute.
 
