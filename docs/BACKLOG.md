@@ -3,9 +3,9 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
-## Waiting for the owner's ear (Sounds, high): the French harpsichord, D1450-D1451 (4-5 December 2026, night)
+## Waiting for the owner's ear (Sounds, high): the French harpsichord, round two, D1450-D1452 (5 December 2026)
 
-Listening page only, nothing in the game: Goldberg Aria bars 1-16 and Sinfonia 5 bars 9-17, A today / B Bach's printed ornaments in the French manner / C B plus spread chords and ringing bass: https://claude.ai/artifact/7npkWpHqChgPpwgkkDy3p8. The question: B into the harpsichord, and C with it? Recommendation: B yes, C if liked in both. French Suite 5 needs its printed signs read in first. Report: docs/reports/FRENCH-HARPSICHORD-PAGE.md.
+Listening page only, nothing in the game: https://claude.ai/artifact/7npkWpHqChgPpwgkkDy3p8 (version 2). Round one was "robotic and too identical"; B2 makes each trill and mordent its own performance, shaped by its place in the music. The question: is B2 human enough to become the harpsichord's way of playing Bach's printed ornaments, and should C come with it? Report: docs/reports/FRENCH-HARPSICHORD-PAGE.md.
 
 ## Waiting for the owner's ear (Sounds, high): the night's instrument repairs, D1405-D1406 (4-5 December 2026)
 

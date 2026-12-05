@@ -9,6 +9,16 @@
      81
     ],
     [
+     3.75,
+     4.29,
+     78
+    ],
+    [
+     4.29,
+     6.43,
+     74
+    ],
+    [
      6.43,
      7.5,
      67
@@ -19,9 +29,29 @@
      67
     ],
     [
+     10.71,
+     12.86,
+     62
+    ],
+    [
      15,
      15.8,
      76
+    ],
+    [
+     17.14,
+     18.75,
+     69
+    ],
+    [
+     18.75,
+     19.29,
+     78
+    ],
+    [
+     21.43,
+     22.23,
+     81
     ],
     [
      23.57,
@@ -29,18 +59,13 @@
      67
     ],
     [
+     24.64,
+     25.45,
+     52
+    ],
+    [
      27.86,
      28.66,
-     73
-    ],
-    [
-     33.21,
-     34.82,
-     79
-    ],
-    [
-     36.43,
-     38.04,
      73
     ],
     [
@@ -49,20 +74,73 @@
      54
     ],
     [
-     24.64,
-     25.45,
-     52
+     33.21,
+     34.82,
+     79
     ],
     [
-     25.71,
-     30,
-     55
+     35.89,
+     36.43,
+     76
+    ],
+    [
+     36.43,
+     38.04,
+     73
+    ],
+    [
+     43.39,
+     44.6,
+     73
+    ],
+    [
+     48.21,
+     48.88,
+     74
+    ],
+    [
+     49.29,
+     51.43,
+     74
     ]
    ],
    "Amel": 93,
    "Bmel": 92,
+   "B2mel": 93,
    "Bacc": 99,
    "Cacc": 99,
+   "trills": [
+    {
+     "at": 7.5,
+     "len": 1.61,
+     "leanA": 89,
+     "leanB": 500,
+     "leanB2": 535,
+     "countA": "18",
+     "countB": "10",
+     "countB2": "8"
+    },
+    {
+     "at": 33.21,
+     "len": 1.61,
+     "leanA": 89,
+     "leanB": 500,
+     "leanB2": 333,
+     "countA": "18",
+     "countB": "10",
+     "countB2": "10"
+    },
+    {
+     "at": 36.43,
+     "len": 1.61,
+     "leanA": 89,
+     "leanB": 500,
+     "leanB2": 454,
+     "countA": "18",
+     "countB": "10",
+     "countB2": "8"
+    }
+   ],
    "res": [
     {
      "name": "A: every written note of its lines sounds",
@@ -90,6 +168,11 @@
      "detail": "84 written notes"
     },
     {
+     "name": "B2mel: every written note of its lines sounds",
+     "ok": true,
+     "detail": "84 written notes"
+    },
+    {
      "name": "Bacc: every written note of its lines sounds",
      "ok": true,
      "detail": "69 written notes"
@@ -107,7 +190,7 @@
     {
      "name": "B differs from A only inside ornamented notes",
      "ok": true,
-     "detail": "11 of 21 ornamented notes re-timed; 0 changes elsewhere; notes A 242, B 228"
+     "detail": "20 of 21 ornamented notes re-timed; 0 changes elsewhere; notes A 242, B 224"
     },
     {
      "name": "B keeps every note of each ornament (none dropped)",
@@ -117,7 +200,7 @@
     {
      "name": "C differs from B only by onsets spread (<= 0.1 s) and lengths held longer (same notes)",
      "ok": true,
-     "detail": "100 notes spread, 6 held as tenues, 0 other changes; notes B 228, C 228"
+     "detail": "96 notes spread, 6 held as tenues, 0 other changes; notes B 224, C 224"
     },
     {
      "name": "Amel alone: a clear fundamental at the written pitch",
@@ -136,6 +219,16 @@
     },
     {
      "name": "Bmel alone: not silent under notes, little hiss, no clipping",
+     "ok": true,
+     "detail": "0 silent, hf 0.33%, peak 0.31"
+    },
+    {
+     "name": "B2mel alone: a clear fundamental at the written pitch",
+     "ok": true,
+     "detail": "93% of 84 notes"
+    },
+    {
+     "name": "B2mel alone: not silent under notes, little hiss, no clipping",
      "ok": true,
      "detail": "0 silent, hf 0.33%, peak 0.31"
     },
@@ -182,7 +275,7 @@
     {
      "name": "B mix: line 0 keeps a clear pitch (not masked)",
      "ok": true,
-     "detail": "93% in the mix, 92% alone"
+     "detail": "95% in the mix, 93% alone"
     },
     {
      "name": "B mix: line 1 keeps a clear pitch (not masked)",
@@ -197,7 +290,7 @@
     {
      "name": "C mix: line 0 keeps a clear pitch (not masked)",
      "ok": true,
-     "detail": "93% in the mix, 92% alone"
+     "detail": "95% in the mix, 93% alone"
     },
     {
      "name": "C mix: line 1 keeps a clear pitch (not masked)",
@@ -212,10 +305,30 @@
     {
      "name": "C: the melody as clear as in B (the spread chords do not smear it)",
      "ok": true,
-     "detail": "C 93%, B 93%"
+     "detail": "C 95%, B 95%"
     },
     {
-     "name": "A, B, C at the same level (within 1.5 dB)",
+     "name": "B2: no two trills played alike",
+     "ok": true,
+     "detail": "3 trills: 0 repeats in B2 (round one's B: 2 repeats)"
+    },
+    {
+     "name": "B2: no two other ornaments played alike",
+     "ok": true,
+     "detail": "16 other ornaments: 0 repeats in B2 (round one's B: 3 repeats)"
+    },
+    {
+     "name": "B2 differs from round one's B (a new performance, not the same template)",
+     "ok": true,
+     "detail": "61 notes timed differently from B"
+    },
+    {
+     "name": "B (round one): nothing added",
+     "ok": true,
+     "detail": "0 added"
+    },
+    {
+     "name": "A, B2, C at the same level (within 1.5 dB)",
      "ok": true,
      "detail": "-27.1 / -27.2 / -27.1 dB"
     }
@@ -224,24 +337,14 @@
   "bwv791": {
    "changed": [
     [
-     6,
-     6.9,
-     74
+     0,
+     2.1,
+     75
     ],
     [
-     14.4,
-     15.6,
-     72
-    ],
-    [
-     28.8,
-     30,
-     70
-    ],
-    [
-     31.2,
-     32.1,
-     80
+     0,
+     2.1,
+     67
     ],
     [
      2.4,
@@ -254,20 +357,203 @@
      72
     ],
     [
+     6,
+     6.9,
+     74
+    ],
+    [
+     7.2,
+     9.3,
+     74
+    ],
+    [
+     8.4,
+     9.3,
+     71
+    ],
+    [
+     9.6,
+     11.7,
+     77
+    ],
+    [
+     9.6,
+     11.7,
+     74
+    ],
+    [
      14.4,
      15.6,
+     72
+    ],
+    [
+     14.4,
+     15.6,
+     72
+    ],
+    [
+     16.8,
+     17.7,
+     72
+    ],
+    [
+     18,
+     20.1,
+     69
+    ],
+    [
+     20.4,
+     21.3,
+     77
+    ],
+    [
+     21.6,
+     23.7,
+     74
+    ],
+    [
+     24,
+     24.9,
+     77
+    ],
+    [
+     24,
+     24.9,
+     74
+    ],
+    [
+     25.2,
+     26.1,
+     75
+    ],
+    [
+     25.2,
+     26.1,
      72
     ],
     [
      28.8,
      30,
      70
+    ],
+    [
+     28.8,
+     30,
+     70
+    ],
+    [
+     31.2,
+     32.1,
+     80
     ]
    ],
    "Amel": 93,
    "Bmel": 92,
+   "B2mel": 92,
    "Bacc": 98,
    "Cacc": 98,
+   "trills": [
+    {
+     "at": 3.6,
+     "len": 4.8,
+     "leanA": 1833,
+     "leanB": 1833,
+     "leanB2": 1802,
+     "countA": "12",
+     "countB": "14",
+     "countB2": "14"
+    },
+    {
+     "at": 13.2,
+     "len": 0.9,
+     "leanA": 102,
+     "leanB": 102,
+     "leanB2": 102,
+     "countA": "9",
+     "countB": "9",
+     "countB2": "9"
+    },
+    {
+     "at": 14.4,
+     "len": 1.2,
+     "leanA": 0,
+     "leanB": 0,
+     "leanB2": 0,
+     "countA": "6",
+     "countB": "10",
+     "countB2": "10"
+    },
+    {
+     "at": 14.4,
+     "len": 1.2,
+     "leanA": 0,
+     "leanB": 0,
+     "leanB2": 0,
+     "countA": "6",
+     "countB": "10",
+     "countB2": "10"
+    },
+    {
+     "at": 16.8,
+     "len": 0.9,
+     "leanA": 75,
+     "leanB": 75,
+     "leanB2": 76,
+     "countA": "7",
+     "countB": "7",
+     "countB2": "7"
+    },
+    {
+     "at": 20.4,
+     "len": 0.9,
+     "leanA": 75,
+     "leanB": 75,
+     "leanB2": 77,
+     "countA": "7",
+     "countB": "7",
+     "countB2": "7"
+    },
+    {
+     "at": 27.6,
+     "len": 0.9,
+     "leanA": 44,
+     "leanB": 44,
+     "leanB2": 44,
+     "countA": "10",
+     "countB": "10",
+     "countB2": "10"
+    },
+    {
+     "at": 28.8,
+     "len": 1.2,
+     "leanA": 0,
+     "leanB": 0,
+     "leanB2": 0,
+     "countA": "6",
+     "countB": "10",
+     "countB2": "10"
+    },
+    {
+     "at": 28.8,
+     "len": 1.2,
+     "leanA": 0,
+     "leanB": 0,
+     "leanB2": 0,
+     "countA": "6",
+     "countB": "10",
+     "countB2": "10"
+    },
+    {
+     "at": 31.2,
+     "len": 0.9,
+     "leanA": 100,
+     "leanB": 233,
+     "leanB2": 174,
+     "countA": "8",
+     "countB": "6",
+     "countB2": "6"
+    }
+   ],
    "res": [
     {
      "name": "A: every written note of its lines sounds",
@@ -295,6 +581,11 @@
      "detail": "59 written notes"
     },
     {
+     "name": "B2mel: every written note of its lines sounds",
+     "ok": true,
+     "detail": "59 written notes"
+    },
+    {
      "name": "Bacc: every written note of its lines sounds",
      "ok": true,
      "detail": "48 written notes"
@@ -312,12 +603,12 @@
     {
      "name": "B differs from A only inside ornamented notes",
      "ok": true,
-     "detail": "8 of 29 ornamented notes re-timed; 0 changes elsewhere; notes A 176, B 186"
+     "detail": "22 of 24 ornamented notes re-timed; 0 changes elsewhere; notes A 176, B 186"
     },
     {
      "name": "B keeps every note of each ornament (none dropped)",
      "ok": true,
-     "detail": "all 29 ornamented notes keep their pitches"
+     "detail": "all 24 ornamented notes keep their pitches"
     },
     {
      "name": "C differs from B only by onsets spread (<= 0.1 s) and lengths held longer (same notes)",
@@ -343,6 +634,16 @@
      "name": "Bmel alone: not silent under notes, little hiss, no clipping",
      "ok": true,
      "detail": "0 silent, hf 0.49%, peak 0.34"
+    },
+    {
+     "name": "B2mel alone: a clear fundamental at the written pitch",
+     "ok": true,
+     "detail": "92% of 59 notes"
+    },
+    {
+     "name": "B2mel alone: not silent under notes, little hiss, no clipping",
+     "ok": true,
+     "detail": "0 silent, hf 0.49%, peak 0.36"
     },
     {
      "name": "Bacc alone: a clear fundamental at the written pitch",
@@ -397,7 +698,7 @@
     {
      "name": "B mix: line 2 keeps a clear pitch (not masked)",
      "ok": true,
-     "detail": "98% in the mix, 98% alone"
+     "detail": "96% in the mix, 98% alone"
     },
     {
      "name": "C mix: line 0 keeps a clear pitch (not masked)",
@@ -420,7 +721,27 @@
      "detail": "C 90%, B 88%"
     },
     {
-     "name": "A, B, C at the same level (within 1.5 dB)",
+     "name": "B2: no two trills played alike",
+     "ok": true,
+     "detail": "8 trills: 0 repeats in B2 (round one's B: 2 repeats)"
+    },
+    {
+     "name": "B2: no two other ornaments played alike",
+     "ok": true,
+     "detail": "14 other ornaments: 0 repeats in B2 (round one's B: 2 repeats)"
+    },
+    {
+     "name": "B2 differs from round one's B (a new performance, not the same template)",
+     "ok": true,
+     "detail": "56 notes timed differently from B"
+    },
+    {
+     "name": "B (round one): nothing added",
+     "ok": true,
+     "detail": "0 added"
+    },
+    {
+     "name": "A, B2, C at the same level (within 1.5 dB)",
      "ok": true,
      "detail": "-26.9 / -26.8 / -26.4 dB"
     }

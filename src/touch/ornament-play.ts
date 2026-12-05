@@ -10,7 +10,7 @@ import ornamentsData from "../../data/wtc/ornaments.json" with { type: "json" };
 import { keySteps, MORDENT_NOTE_S, mordentUnit, ornamentUnit, realise, TRILL_SETTLE, trillUnit } from "../music/ornaments.ts";
 import { MECH } from "../bench/mechanics.ts";
 import { parsePitch } from "../music/pitch.ts";
-import { FRENCH, frenchParts } from "./french-manner.ts";
+import { FRENCH, frenchParts, frenchPerformed, type TrillPlace } from "./french-manner.ts";
 import { beatOf, type TouchFugue, type TouchNote } from "./fugue.ts";
 import type { FreeKind } from "./free-ornament.ts";
 
@@ -144,7 +144,9 @@ export function realiseNote(f: TouchFugue, o: Ornament, on: number, dur: number,
   const parts = realise({ midi, at: on / q, dur: dur / q }, o.signs, o.graces, { unit: ornamentUnit(bpm / 2), quick: mordentUnit(60 / bpm), trillUnit: trillUnit(60 / bpm, MECH.trillPerSecond), settle: MECH.trillSettle, prevMidi, ...steps, diatonic: true, nachschlag });
   const ticks = parts.map((p): [number, number, number] => [Math.round(p.at * q), Math.max(1, Math.round(p.dur * q)), p.midi]);
   // D1450 (listening page only, FRENCH.ornaments off in the game): the same notes in the French manner.
-  return FRENCH.ornaments ? frenchParts(ticks, o.signs, on, dur, midi, 60 / bpm / q, o.graces.length) : ticks;
+  if (!FRENCH.ornaments) return ticks;
+  // D1452: each one a performance shaped by its place (FRENCH.performed), else D1450's one French template.
+  return FRENCH.performed ? frenchPerformed(ticks, o.signs, on, dur, midi, 60 / bpm / q, o.graces.length, trillPlace(f, on, midi, dur)) : frenchParts(ticks, o.signs, on, dur, midi, 60 / bpm / q, o.graces.length);
 }
 
 /**
@@ -294,6 +296,30 @@ export function freeOrnamentParts(f: TouchFugue, kind: FreeKind, noteOn: number,
     parts = parts.slice(1).map((p, k, a) => ({ ...p, at: p.at - shift, dur: k === a.length - 1 ? p.dur + shift : p.dur }));
   }
   return parts.map((p) => [Math.round(p.at * q), Math.max(1, Math.round(p.dur * q)), p.midi]);
+}
+
+/**
+ * D1452: a trill's place in the music: cadential when its line then moves by step while the bass falls a fifth or rises a fourth (or the line
+ * resolves onto a bar's first beat), strong when it starts on a beat; its seed from its voice, onset and pitch.
+ */
+export function trillPlace(f: TouchFugue, on: number, midi: number, dur: number): TrillPlace {
+  const vn = voiceNote(f, on, midi);
+  const voice = f.voices.findIndex((v) => v.some((n) => n[0] === on && n[2] === midi));
+  const bassAt = (t: number) => {
+    let low = Infinity;
+    for (const v of f.voices) for (const n of v) if (n[0] <= t && n[0] + n[1] > t && n[2] < low) low = n[2];
+    return low;
+  };
+  const next = vn?.next;
+  const step = !!next && Math.abs(next[2] - midi) <= 2 && next[0] <= on + dur + 1;
+  const b0 = bassAt(on), b1 = next ? bassAt(next[0]) : Infinity;
+  const fifth = Number.isFinite(b0) && Number.isFinite(b1) && (((b0 - b1) % 12) + 12) % 12 === 7;
+  const beat = beatOf(f, on).ticks;
+  const strong = beat > 0 && (on - (f.bars.filter((b) => b.on <= on).at(-1)?.on ?? 0)) % beat === 0;
+  // (a short note after the trill, by step, leading onto a bar's first beat counts as the trill's own ending: the cadence lands after it)
+  const after = vn && next ? f.voices[voice]?.find((n) => n[0] === next[0] + next[1]) : undefined;
+  const downbeat = !!next && (f.bars.some((b) => b.on === next[0]) || (!!after && next[1] <= dur / 2 && Math.abs(after[2] - next[2]) <= 2 && f.bars.some((b) => b.on === after[0])));
+  return { cadential: step && (fifth || (downbeat && dur >= beat)), strong, seed: voice * 100003 + on * 31 + midi };
 }
 
 /** The voice's note sounding `midi` at `on` (any voice), its neighbours in the voice. */

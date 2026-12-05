@@ -1,6 +1,7 @@
 // D1450: the machine checks of the French harpsichord listening page (sessions cannot hear). usage: node french-check.cjs <render dir> <out.json> <piece> [<piece> …]
 // From render.cjs's clips with NOTES=1 SCORE=1 (SUF -A today, -B the French ornaments, -C B + the band's spread chords and tenues; -Amel/-Bmel the
 // melody alone, -Bacc/-Cacc the accompaniment alone):
+// D1452 round two: B below is B2 (each ornament a performance); C is B2 plus the band's manner; round one's B is checked as 'B (round one)'.
 //  1. notes: every written note of the passage is sounded in every clip that has its line; B sounds no pitch A does not sound at that point
 //     (nothing added: only the signs' own notes, re-timed); B differs from A only inside ornamented notes; C has exactly B's notes, onsets moved
 //     at most 0.1 s and lengths held longer.
@@ -40,12 +41,14 @@ const hiss = (x) => { let hf = 0, tot = 0; const N = 2048; for (let i0 = 0; i0 +
 const out = { allOk: true, pieces: {} };
 for (const id of pieces) {
   const res = []; const say = (name, ok, detail) => { res.push({ name, ok, detail }); if (!ok) out.allOk = false; };
-  const C = {}; for (const k of ['A', 'B', 'C', 'Amel', 'Bmel', 'Bacc', 'Cacc']) C[k] = load(`${id}-${k}`);
+  const C = {}; for (const k of ['A', 'B', 'B2', 'C', 'Amel', 'Bmel', 'B2mel', 'B2acc', 'Cacc']) C[k] = load(`${id}-${k}`);
+  C.Bacc = C.B2acc; // D1452: C is B2 plus the band's manner; its baseline is B2
+  const Bfull = C.B; C.B = C.B2;
   const score = C.A.score, mel = [0], acc = score.map((_, v) => v).filter((v) => !C.Amel.score || v !== 0);
   const melV = id === 'bwv791' ? [0, 1] : [0], accV = id === 'bwv791' ? [2] : [1, 2];
   const written = (vs) => vs.flatMap((v) => score[v]);
   // 1. notes
-  for (const [k, vs] of [['A', [...melV, ...accV]], ['B', [...melV, ...accV]], ['C', [...melV, ...accV]], ['Amel', melV], ['Bmel', melV], ['Bacc', accV], ['Cacc', accV]]) {
+  for (const [k, vs] of [['A', [...melV, ...accV]], ['B', [...melV, ...accV]], ['C', [...melV, ...accV]], ['Amel', melV], ['Bmel', melV], ['B2mel', melV], ['Bacc', accV], ['Cacc', accV]]) {
     const miss = written(vs).filter(([s, e, m]) => !C[k].log.some((n) => n.midi === m && n.at >= s - 0.01 && n.at < e));
     say(`${k}: every written note of its lines sounds`, miss.length === 0, miss.length ? miss.slice(0, 6).map((w) => `${w[2]}@${w[0].toFixed(2)}`).join(' ') : `${written(vs).length} written notes`);
   }
@@ -64,12 +67,16 @@ for (const id of pieces) {
   const inA = new Set(C.A.log.map(key));
   const diffB = C.B.log.filter((n) => !inA.has(key(n)));
   // ornamented spans: written notes during which A sounds more than one note starting inside them at a pitch other than the written one
-  const orn = written([...melV, ...accV]).filter(([s, e, m]) => C.A.log.some((n) => n.at > s - 0.005 && n.at < e - 0.01 && n.midi !== m && Math.abs(n.midi - m) <= 2));
+  // the printed ornaments (french-ornament-list.cjs's orn.json, ORN=<file>): each written note that carries a sign, by its voice; else guessed
+  // from A (a note with a neighbour starting inside it).
+  const ORNF = process.env.ORN ? JSON.parse(fs.readFileSync(process.env.ORN, 'utf8'))[id] : null;
+  const orn = ORNF ? ORNF.map((o) => score[o.voice].find((w) => Math.abs(w[0] - o.at) < 0.06 && w[2] === o.midi)).filter(Boolean)
+    : written([...melV, ...accV]).filter(([s, e, m]) => C.A.log.some((n) => n.at > s - 0.005 && n.at < e - 0.01 && n.midi !== m && Math.abs(n.midi - m) <= 2));
   const outside = diffB.filter((n) => !orn.some(([s, e]) => n.at >= s - 0.005 && n.at < e));
   const changed = orn.filter(([s, e]) => diffB.some((n) => n.at >= s - 0.005 && n.at < e));
   say('B differs from A only inside ornamented notes', outside.length === 0 && changed.length > 0, `${changed.length} of ${orn.length} ornamented notes re-timed; ${outside.length} changes elsewhere; notes A ${C.A.log.length}, B ${C.B.log.length}`);
   // and drops none: every pitch A sounds inside an ornamented note, B sounds there too (the sign's own notes, all of them)
-  const dropped = orn.filter(([s, e]) => { const ps = (log) => new Set(log.filter((n) => n.at >= s - 0.005 && n.at < e - 0.005).map((n) => n.midi)); const a = ps(C.A.log), b = ps(C.B.log); return [...a].some((m) => !b.has(m)); });
+  const dropped = orn.filter(([s, e, m]) => { const ps = (log) => new Set(log.filter((n) => n.at >= s - 0.005 && n.at < e - 0.005).map((n) => n.midi)); const a = ps(C.A.log.filter((n) => Math.abs(n.midi - m) <= 4)), b = ps(C.B.log.filter((n) => Math.abs(n.midi - m) <= 4)); return [...a].some((m) => !b.has(m)); });
   say('B keeps every note of each ornament (none dropped)', dropped.length === 0, dropped.length ? dropped.map(([s, , m]) => `${m}@${s.toFixed(2)}`).join(' ') : `all ${orn.length} ornamented notes keep their pitches`);
   out.pieces[id] = { changed: changed.map(([s, e, m]) => [+s.toFixed(2), +e.toFixed(2), m]) };
   // C vs B: onsets moved at most 0.1 s, lengths only longer
@@ -84,7 +91,7 @@ for (const id of pieces) {
   // (every B note found in C at its pitch, and as many notes: C adds nothing to B, which adds nothing to A)
   say('C differs from B only by onsets spread (<= 0.1 s) and lengths held longer (same notes)', bad === 0 && cl.length === bl.length && moved > 0 && held > 0, `${moved} notes spread, ${held} held as tenues, ${bad} other changes; notes B ${bl.length}, C ${cl.length}`);
   // 2. lines alone sound as notes
-  for (const [k, vs] of [['Amel', melV], ['Bmel', melV], ['Bacc', accV], ['Cacc', accV]]) {
+  for (const [k, vs] of [['Amel', melV], ['Bmel', melV], ['B2mel', melV], ['Bacc', accV], ['Cacc', accV]]) {
     const sh = share(C[k].x, written(vs)), hs = hiss(C[k].x);
     const silent = written(vs).filter(([s, e]) => db(rms(C[k].x, s + 0.01, Math.min(e, s + 0.15))) < -50).length;
     say(`${k} alone: a clear fundamental at the written pitch`, sh.ok >= 0.9, `${(100 * sh.ok).toFixed(0)}% of ${sh.n} notes`);
@@ -100,14 +107,31 @@ for (const id of pieces) {
   say('C: the held notes ring on past their written end (accompaniment alone, against B)', testable.length > 0 && ring.length / testable.length >= 0.7, `${ring.length} of ${testable.length} measurable tenues >= 6 dB louder after the written end`);
   // 4. masking
   for (const k of ['A', 'B', 'C']) for (const v of [...melV, ...accV]) {
-    const alone = share((melV.includes(v) ? C[k === 'C' ? 'Bmel' : k === 'A' ? 'Amel' : 'Bmel'] : C[k === 'C' ? 'Cacc' : 'Bacc']).x, score[v]).ok;
+    const alone = share((melV.includes(v) ? C[k === 'A' ? 'Amel' : 'B2mel'] : C[k === 'C' ? 'Cacc' : 'Bacc']).x, score[v]).ok;
     const mix = share(C[k].x, score[v]).ok;
     say(`${k} mix: line ${v} keeps a clear pitch (not masked)`, mix >= 0.6 && mix >= alone - 0.1, `${(100 * mix).toFixed(0)}% in the mix, ${(100 * alone).toFixed(0)}% alone`);
   }
   const mB = share(C.B.x, written(melV)).ok, mC = share(C.C.x, written(melV)).ok;
   say('C: the melody as clear as in B (the spread chords do not smear it)', mC >= mB - 0.05, `C ${(100 * mC).toFixed(0)}%, B ${(100 * mB).toFixed(0)}%`);
+  // D1452: no two ornaments of a kind played alike in B2 (lean, count, every beat's length to 5 ms); B (round one) counted for comparison.
+  const melW = written(melV);
+  const sig = (log, [s0, e0, m]) => { const ps = log.filter((n) => n.at >= s0 - 0.005 && n.at < e0 - 0.005 && Math.abs(n.midi - m) <= 2).sort((a, b) => a.at - b.at); return ps.length < 3 ? null : ps.length + ':' + ps.slice(0, -1).map((n) => Math.round(n.dur * 200)).join(','); };
+  const seenSpan = new Set(); const uniq = (w) => { const k = w[0].toFixed(2) + ':' + w[2]; if (seenSpan.has(k)) return false; seenSpan.add(k); return true; }; // a unison of two voices is one ornament heard
+  const trillSpans = orn.filter((w) => melW.includes(w) && C.A.log.filter((n) => n.at >= w[0] - 0.005 && n.at < w[1] - 0.005 && Math.abs(n.midi - w[2]) <= 2).length >= 6);
+  const mordSpans = orn.filter((w) => melW.includes(w) && !trillSpans.includes(w));
+  seenSpan.clear(); const tS = trillSpans.filter(uniq); seenSpan.clear(); const mS = mordSpans.filter(uniq);
+  const dup = (log, spans) => { const seen = new Map(); let d = 0; for (const w of spans) { const g = sig(log, w); if (!g) continue; if (seen.has(g)) d++; else seen.set(g, 1); } return { d, n: spans.length }; };
+  for (const [what, spans] of [['trills', tS], ['other ornaments', mS]]) {
+    const b2 = dup(C.B2.log, spans), b1 = dup(Bfull.log, spans);
+    say(`B2: no two ${what} played alike`, b2.d === 0, `${b2.n} ${what}: ${b2.d} repeats in B2 (round one's B: ${b1.d} repeats)`);
+  }
+  const lean = (log, w) => { const ps = log.filter((n) => n.at >= w[0] - 0.005 && n.at < w[1] - 0.005 && n.midi > w[2] && n.midi - w[2] <= 2).sort((a, b) => b.dur - a.dur); return ps[0] ? Math.round(ps[0].dur * 1000) : 0; };
+  out.pieces[id].trills = trillSpans.map((w) => ({ at: +w[0].toFixed(2), len: +(w[1] - w[0]).toFixed(2), leanA: lean(C.A.log, w), leanB: lean(Bfull.log, w), leanB2: lean(C.B2.log, w), countA: sig(C.A.log, w)?.split(':')[0], countB: sig(Bfull.log, w)?.split(':')[0], countB2: sig(C.B2.log, w)?.split(':')[0] }));
+  const diffB2B = C.B2.log.filter((n) => !new Set(Bfull.log.map(key)).has(key(n))).length;
+  say('B2 differs from round one\'s B (a new performance, not the same template)', diffB2B > 0, `${diffB2B} notes timed differently from B`);
+  for (const [k, kk] of [['B (round one)', Bfull]]) { const added = kk.log.filter((n) => ![...PA.entries()].filter(([t]) => Math.abs(t - winOf(n.at)) < 0.6).some(([, ss]) => ss.has(n.midi))); say(`${k}: nothing added`, added.length === 0, `${added.length} added`); }
   const L = ['A', 'B', 'C'].map((k) => db(rms(C[k].x, 0, C[k].x.length / SR)));
-  say('A, B, C at the same level (within 1.5 dB)', Math.max(...L) - Math.min(...L) <= 1.5, L.map((l) => l.toFixed(1)).join(' / ') + ' dB');
+  say('A, B2, C at the same level (within 1.5 dB)', Math.max(...L) - Math.min(...L) <= 1.5, L.map((l) => l.toFixed(1)).join(' / ') + ' dB');
   void barOf; void mel; void acc;
   out.pieces[id].res = res;
   for (const r of res) console.log(r.ok ? 'PASS' : 'FAIL', id, '-', r.name, '|', r.detail);
