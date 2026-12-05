@@ -50,6 +50,7 @@ const INJECT = process.env.READING ? (() => {
     const ctx = await b.newContext(process.env.MIX === 'computer' ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
     const p = await ctx.newPage();
     if (STEP || process.env.NOTES || process.env.REC || process.env.LIFT_DB || process.env.SCORE || process.env.PROTO || process.env.EASY) await p.addInitScript(([s, nt, rc, lf, sc, pt, ez]) => { window.__renderStep = s; window.__renderNotes = nt; window.__renderRec = rc; window.__renderLift = lf; window.__renderScore = sc; window.__renderProto = pt; window.__renderEasy = ez; }, [STEP, !!process.env.NOTES, process.env.REC || '', process.env.LIFT_DB || '', !!process.env.SCORE, process.env.PROTO || '', process.env.EASY || '']);
+    if (process.env.PLAYED) await p.addInitScript(() => { window.__renderPlayed = true; });
     p.on('pageerror', (e) => console.error('pageerror', id, e.message));
     await p.goto(`http://localhost:${PORT}/bench.html`);
     await p.addScriptTag({ content: SRC });
@@ -87,6 +88,8 @@ const INJECT = process.env.READING ? (() => {
       const STEP = (window.__renderStep || '');
       const stT = STEP ? (await import('/src/bench/tempo-steps.ts')).stepTempi(f.id) : null;
       const bpm = stT ? stT[STEP] : tempoOf(f.id) * TEMPO;
+      // D1480: PLAYED=1 gives the modules that read the played tempo (the drummer, the texture, the sfx: src/touch/played-tempo.ts) this render's bpm; without it they keep the piece's default (the game before D1480).
+      if (window.__renderPlayed) (await import('/src/touch/played-tempo.ts')).setPlayedTempo(f.id, bpm);
       const beat = fm.beatOf(f);
       // The piece's own tempo map (D1129: its metre changes), as the game plays it; its default set to the played tempo so every
       // section scales by the same TEMPO (at TEMPO 1 exactly the game's: refBpm = defaultBpm).

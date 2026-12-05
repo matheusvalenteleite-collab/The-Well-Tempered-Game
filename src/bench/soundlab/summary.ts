@@ -13,7 +13,7 @@ import { FORM_REG, climaxRamp, formOf as soundFormOf } from "../../touch/fugue-f
 import { busoniLeads, planOf, type Colour } from "../../touch/colour.ts";
 import { busoniReaches, presetById } from "../../touch/sound.ts";
 import { wholeReadingOf } from "../../touch/readings.ts";
-import { tempoOf } from "../../touch/tempi.ts";
+import { playedTempo } from "../../touch/played-tempo.ts";
 import type { LabSettings } from "./lab-state.ts";
 
 export interface SummaryItem {
@@ -57,7 +57,7 @@ export function summaryOf(f: TouchFugue, s: LabSettings, sound: string): Summary
   const zonesOn = s.form && sf.clear;
   const reg = FORM_REG[sound];
   const beat = beatOf(f).ticks;
-  const beatS = (beat / f.tpq) * (60 / tempoOf(f.id));
+  const beatS = (beat / f.tpq) * (60 / playedTempo(f.id));
   const out: SummaryItem[] = [];
   const dn = drums?.name ?? "";
   let prevEpisode = false;

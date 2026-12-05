@@ -27,7 +27,7 @@
  * blur. The ⚙ CANONS & FUGUES setting (MORPH / OFF) covers it.
  */
 import type { TouchEntry, TouchFugue } from "./fugue.ts";
-import { tempoOf } from "./tempi.ts";
+import { playedTempo } from "./played-tempo.ts";
 import { canonsMode, ease, easeOut, mix } from "./canon-ribbon.ts";
 import type { EchoGeo } from "./canon-echo.ts";
 
@@ -69,14 +69,14 @@ const formKey = (e: TouchEntry) => `${e.theme ?? 1}:${!!e.inverted}:${e.scale ??
 const plain = (e: TouchEntry) => !e.inverted && (e.scale ?? 1) === 1;
 const transformed = (e: TouchEntry) => !!e.inverted || (e.scale ?? 1) !== 1;
 
-const memo = new WeakMap<TouchFugue, FugueMorph[]>();
+const memo = new WeakMap<TouchFugue, { bpm: number; v: FugueMorph[] }>();
 /** The fugue's morphs, in time order: its transformed entries, at most one in 8 bars, the first of each form always. */
 export function fugueMorphs(f: TouchFugue): FugueMorph[] {
   const had = memo.get(f);
-  if (had) return had;
+  if (had && had.bpm === playedTempo(f.id)) return had.v;
   const out: FugueMorph[] = [];
   const es = [...f.entries].sort((a, b) => a.on - b.on || a.voice - b.voice);
-  const q = f.tpq, bpm = tempoOf(f.id), qs = (sec: number) => ((sec * bpm) / 60) * q;
+  const q = f.tpq, bpm = playedTempo(f.id), qs = (sec: number) => ((sec * bpm) / 60) * q;
   const steps = (v: number) => {
     const m = new Map<number, number>();
     for (const n of f.voices[v]) m.set(n[0], Math.max(n[3], m.get(n[0]) ?? -Infinity));
@@ -174,17 +174,21 @@ export function fugueMorphs(f: TouchFugue): FugueMorph[] {
     last = t.on;
   }
   out.sort((a, b) => a.n.start - b.n.start);
-  memo.set(f, out);
+  memo.set(f, { bpm: playedTempo(f.id), v: out });
   return out;
 }
 
 /** The entries a morph builds ("voice:onset"): the box leaves their subject effect off while the morphs are on. */
 export function morphedKeys(f: TouchFugue): ReadonlySet<string> {
   if (canonsMode() === "off") return EMPTY;
-  return keyMemo.get(f) ?? (keyMemo.set(f, new Set(fugueMorphs(f).map((m) => m.key))), keyMemo.get(f)!);
+  const bpm = playedTempo(f.id), k = keyMemo.get(f);
+  if (k && k.bpm === bpm) return k.v;
+  const v = new Set(fugueMorphs(f).map((m) => m.key));
+  keyMemo.set(f, { bpm, v });
+  return v;
 }
 const EMPTY: ReadonlySet<string> = new Set();
-const keyMemo = new WeakMap<TouchFugue, Set<string>>();
+const keyMemo = new WeakMap<TouchFugue, { bpm: number; v: Set<string> }>();
 
 /** The box's geometry, as the canons' (canon-echo.ts EchoGeo), with the subject's gold for the emblem. */
 export type MorphGeo = EchoGeo & {
