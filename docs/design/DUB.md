@@ -10,7 +10,7 @@
 - One caution: while a line is dropped out, its written notes are not heard dry, only through the echo, so "whole works only" is bent for those seconds.
 - **Question: is a drop-out (a line vanishing, kept alive only by its echo, 3 to 4 seconds) acceptable as a player gesture, or must every written note always sound dry?**
 
-Listening page (private): see the link in the session report. Files: `tools/research/dub/build.py`. Rebuild: see the end.
+Listening page (private): https://claude.ai/artifact/9AGLXrufKf9nayViD2jzqg . Files: `tools/research/dub/build.py`. Rebuild: see the end.
 
 ## The design
 
@@ -43,7 +43,7 @@ A = today's BERLIN SCHOOL (the game's own render). B = DUB 1. C = DUB 2. One lou
 
 | Check | Result |
 |---|---|
-| Each line alone sounds as notes at the written pitches | 94 to 100 percent of judged notes within 100 cents; median error 1.3 cents; hiss above 8 kHz far below the notes |
+| Each line alone sounds as notes at the written pitches | 93 to 100 percent of judged notes within 100 cents; median error 1.3 cents; hiss above 8 kHz far below the notes |
 | Each clip contains the parts | stem note counts match the written counts, per line |
 | Echo never silent during a gesture | yes |
 | Echo carries written pitches | at most 6 percent of windows have a top pitch class that was not written (1 to 2 windows per clip: wtc 6.0 s; invention 23.0 and 36.5 s) |
