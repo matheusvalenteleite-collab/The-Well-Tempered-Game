@@ -417,10 +417,10 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     const ap = pt.autopan;
     if (ap) clocked(pan.pan, t, end + pt.amp.r, (x) => Math.max(-0.35, Math.min(0.35, v.pan + ap.depth * Math.sin(2 * Math.PI * ap.rate * x))));
     src.connect(g);
-    (gate ? (g.connect(gate), gate) : g).connect(dyn).connect(pan).connect(self.busOf(p, pt));
+    (gate ? (g.connect(gate), gate) : g).connect(dyn).connect(pan).connect(self.busOf(p, pt, midi));
   } else {
     src.connect(g);
-    (gate ? (g.connect(gate), gate) : g).connect(dyn).connect(self.busOf(p, pt));
+    (gate ? (g.connect(gate), gate) : g).connect(dyn).connect(self.busOf(p, pt, midi));
   }
   self.send(pan ?? dyn, p.room, bag);
   // D297: the preset's own effect (the echo, the hall), from this voice's patch.
@@ -474,7 +474,7 @@ export function patchNote(self: Chip, midi: number, at: number, dur: number, v: 
     ? handsPatch(self, { p, pt, t, f0, peak, fl, f2: f2n, mix, sidF, trim: hsTrim!, vib: xvib, vibLfo: xvib ? ((lfos[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: pt.vib?.depth ?? 0, pwm: pwmShakes, dyn, lfos, bag, live: () => !stopped })
     : null;
   const synth = hk && bold
-    ? handsBold(self, { p, pt, t, end, midi, f0, peak, fl, f2: f2n, mix, trim: hsTrim!, vib: xvib, vibLfo: xvib ? ((lfos[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: pt.vib?.depth ?? 0, detunes: tuned.map((o) => o.detune), oscs: oscs.map((o, i) => ({ o, wave: pt.osc[i]?.wave ?? "" })), chain: hch, fx: fxG, dyn, outTo: pan ?? self.busOf(p, pt), bus: self.busOf(p, pt), lfos, bag, live: () => !stopped }, legacy)
+    ? handsBold(self, { p, pt, t, end, midi, f0, peak, fl, f2: f2n, mix, trim: hsTrim!, vib: xvib, vibLfo: xvib ? ((lfos[lfoN] as OscillatorNode | undefined) ?? null) : null, vibBase: pt.vib?.depth ?? 0, detunes: tuned.map((o) => o.detune), oscs: oscs.map((o, i) => ({ o, wave: pt.osc[i]?.wave ?? "" })), chain: hch, fx: fxG, dyn, outTo: pan ?? self.busOf(p, pt, midi), bus: self.busOf(p, pt, midi), lfos, bag, live: () => !stopped }, legacy)
     : (legacy ?? undefined);
   return {
     shape,

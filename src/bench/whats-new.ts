@@ -18,6 +18,12 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    v: "WTC 3.88",
+    date: "5 Dec",
+    p: ["After a piece played whole to its end, a quiet row of five stars lets you rate your experience; one optional tap, kept on your device only."],
+    d: ["Rate your experience (D1740-D1743): stars stay on the device, SEND RATINGS exports wtc-ratings.csv.", "Suites: the eight fugal gigues now play as three real voices in the MORE tab (D1730).", "Developer view only, awaiting the owner's ear: the band makes room (D1750) and the free breath on winds (D1751)."],
+  },
+  {
     v: "WTC 3.87",
     date: "5 Dec",
     p: ["The READING of each piece is now chosen piece by piece: FIGURE RULES where it fits, THE GAME'S own where it plays better. The READING chip still lets you switch, and marks which one is the default."],
