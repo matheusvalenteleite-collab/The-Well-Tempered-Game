@@ -285,6 +285,8 @@ export interface WholePlan {
   levelAt?: (v: number, tick: number) => number;
   /** TRIAL: the hairpins' and fp's swell on it (dB). */
   swellAt?: (v: number, tick: number) => number;
+  /** D1584: FIGURE RULES: lengths only: bandDb adds no mark or slur loudness; phrasing.ts no slur lean or overhold. */
+  lengthsOnly?: boolean;
 }
 
 const memo = new WeakMap<WholeReading, Map<string, WholePlan>>();
@@ -616,7 +618,7 @@ export function buildWhole(f: TouchFugue, W: WholeReading): WholePlan {
   // TRIAL (sound.ts EXPRESSIVE_ALL): the printed terrace alone (dB, as printed: no phone range), and the swell on it (hairpins, fp).
   const printedAt = (v: number, t: number) => base(v, t);
   const swellAt = (v: number, t: number) => env(v, t) + fpAt(v, t);
-  return { notes, dynAt, lineDynAt, paletteAt, ending: endingOf(W, f.length, f.barTicks), fermatas, subject, levelAt: printedAt, swellAt };
+  return { notes, dynAt, lineDynAt, paletteAt, ending: endingOf(W, f.length, f.barTicks), fermatas, subject, levelAt: printedAt, swellAt, ...(W.lengthsOnly ? { lengthsOnly: true } : {}) };
 }
 
 /** A note's place in the metre: 0 the bar's first beat, 1 another beat, 2 between (the palettes' weight, the slur's shape). `inBar`: fugue.ts inBar. */
@@ -644,10 +646,12 @@ export function bandDb(plan: WholePlan, inBar: (tick: number) => number, v: numb
   const g = plan.notes.get(key(v, on));
   const pal = plan.paletteAt(v, on);
   const place = metricPlace(inBar, on, beat);
-  let db = (g?.dyn ?? plan.dynAt(v, on)) + (g?.markDb ?? 0) + pal.weight[place];
+  // D1584: a lengths-only reading (FIGURE RULES) ties no loudness to its marks or slurs (the owner's rule: loudness never tied to the score).
+  const lengths = !!plan.lengthsOnly;
+  let db = (g?.dyn ?? plan.dynAt(v, on)) + (lengths ? 0 : (g?.markDb ?? 0)) + pal.weight[place];
   if (v === bass) db += pal.bassDb;
   if (pal.entryDb || pal.othersDb) db += plan.subject.has(key(v, on)) ? pal.entryDb : pal.othersDb;
-  if (g?.slur) db += slurShapeDb(g.slur, place < 2);
+  if (g?.slur && !lengths) db += slurShapeDb(g.slur, place < 2);
   if (g?.phrase) db += phraseArchDb(g.phrase.x);
   return db;
 }

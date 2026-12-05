@@ -114,6 +114,16 @@ const EDITIONS = [
   // (today WTC II prelude 1, approved by the owner, D1166, D1186). A prelude has no first entry: its subject marks are empty.
   { id: "period", author: "PERIOD RULES", work: "C.P.E. Bach (1753) and Türk (1789), applied by rule", year: 1789 },
 ];
+/**
+ * D1584 (trial, developer view): FIGURE RULES, the thin-texture figure engine's readings (tools/touch/thin/figure-engine.py,
+ * D1581): lengths only (marks, slurs, breaths; no level), one per family's values. Kept out of readings.json in their own chunk,
+ * data/touch/figure-readings.json, loaded only when the developer view chooses them (src/touch/figure-readings.ts).
+ */
+const FIGURE_EDITIONS = [
+  { id: "figures", author: "FIGURE RULES", work: "The figure rules, period values (thin textures, round 2)", year: 2026 },
+  { id: "figuresModern", author: "FIGURE RULES", work: "The figure rules, modern values (thin textures, round 2)", year: 2026 },
+  { id: "figuresPlucked", author: "FIGURE RULES", work: "The figure rules, plucked values (thin textures, round 2)", year: 2026 },
+];
 /** D1187: the pieces a whole-piece reading may name: a piece with no subject (a prelude) is read with no subject marks. */
 const PIECE_IDS = new Set<string>(([...JSON.parse(readFileSync("data/touch/pieces.json", "utf8")), ...JSON.parse(readFileSync("data/touch/more-bach.json", "utf8"))] as { id: string }[]).map((p) => p.id));
 /** D392: a file read from another volume of the edition than the edition's own (its work and year). */
@@ -127,8 +137,10 @@ const EDITION_FILES: Record<string, { work: string; year: number }> = {
 // deno-lint-ignore no-explicit-any
 type Any = any;
 const pick = (o: Any, keys: string[]) => Object.fromEntries(keys.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]));
-for (const ed of EDITIONS) {
-  const dir = `docs/wtc/readings/${ed.id}`;
+const FIGURES: Record<string, Record<string, unknown>> = {};
+for (const ed of [...EDITIONS, ...FIGURE_EDITIONS] as (typeof EDITIONS[number] & { book2?: { work: string; year: number } })[]) {
+  const figures = FIGURE_EDITIONS.some((x) => x.id === ed.id);
+  const dir = figures ? "docs/wtc/readings/figures" : `docs/wtc/readings/${ed.id}`;
   if (!existsSync(dir)) continue;
   for (const file of readdirSync(dir).filter((n) => n.endsWith(`-${ed.id}.json`)).sort()) {
     const B: Any = JSON.parse(readFileSync(`${dir}/${file}`, "utf8"));
@@ -151,6 +163,8 @@ for (const ed of EDITIONS) {
       rules: (B.rules ?? []).map((x: Any) => pick(x, ["scope", "art"])),
       sections: (B.sections ?? []).map((x: Any) => pick(x, ["beforeBar", "at"])),
       ornaments: (B.ornaments ?? []).map((x: Any) => pick(x, ["v", "on", "sign", "optional", "realisation"])),
+      // D1584: FIGURE RULES change lengths only: the band's mark and slur loudness is not applied (whole-reading.ts bandDb).
+      ...(figures ? { lengthsOnly: true } : {}),
     };
     // The subject's marks, derived from the first entry (the README's "superset" rule): a slur joined inside, the
     // dot, wedge and marcato short, portato detached (as the books' extractions code it), tenuto neither (full
@@ -169,7 +183,7 @@ for (const ed of EDITIONS) {
       return { join, short, accent: a.has("accent") || a.has("marcato") ? true : null };
     });
     const vol = EDITION_FILES[file] ?? (/^wtc2f/.test(id) ? ed.book2 : undefined);
-    (out[id] ??= []).push({
+    (figures ? ((FIGURES[id] ??= {}), (FIGURES[id][ed.id] = [] as unknown[]) as unknown[]) : (out[id] ??= [])).push({
       id: ed.id,
       author: ed.author,
       work: vol?.work ?? ed.work,
@@ -179,7 +193,7 @@ for (const ed of EDITIONS) {
       tempoText: B.tempo?.text ?? null,
       character: B.character ?? null,
       // D1187: PERIOD RULES are rules applied to the notes, not an edition's marks.
-      basis: ed.id === "period" ? "rule" : "explicit",
+      basis: ed.id === "period" || figures ? "rule" : "explicit",
       quote: null,
       notes,
       legato: false,
@@ -194,5 +208,8 @@ for (const ed of EDITIONS) {
   }
 }
 writeFileSync("data/touch/readings.json", JSON.stringify(out));
+// D1584: one reading per piece and family values ({piece: {figures, figuresModern, figuresPlucked}}).
+writeFileSync("data/touch/figure-readings.json", JSON.stringify(Object.fromEntries(Object.entries(FIGURES).sort().map(([id, v]) => [id, Object.fromEntries(Object.entries(v).map(([k, a]) => [k, (a as unknown[])[0]]))]))));
+console.log(`${Object.keys(FIGURES).length} pieces with FIGURE RULES (data/touch/figure-readings.json)`);
 const ids = Object.keys(out).sort();
 console.log(`${ids.length} pieces with a reading:`, ids.map((id) => `${id.slice(-2)}:${out[id].length}`).join(" "));
