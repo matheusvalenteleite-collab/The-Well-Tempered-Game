@@ -1,0 +1,23 @@
+# CRAFT: making game clips (living how-to)
+
+Scripts: `tools/film/glimpse/` (capture.cjs, build.cjs, page.html). Needs `npx vite build` then `npx vite preview --port 5310`, Playwright Chromium, ffmpeg.
+
+## Recipe that works (round 1, 5 Dec)
+1. **Film mode = LISTEN mode** (D1295, developer view). Enabled by `localStorage tb-unlock-all=1` in the headless browser only. The game plays itself, draws the music box, section name, BAR n / N, scrub strip.
+2. **Capture**: `node tools/film/glimpse/capture.cjs <outdir> <tileId> <seconds>` (e.g. `wtc1f12`). Context must have `hasTouch:true` (the title click does nothing without touch), viewport 932x430, chromium arg `--autoplay-policy=no-user-gesture-required`.
+3. **Picture**: CDP `Page.startScreencast` (jpeg q90), frames saved with epoch timestamps (~57 fps raw). `Element.prototype.requestFullscreen` and `screen.orientation.lock` are stubbed in an init script; without that stub the game asks for fullscreen and the frames come out 573x430 or 800x600 (squashed or wrong layout).
+4. **Sound**: init script replaces the `BaseAudioContext.destination` getter with a GainNode feeding the real destination and a MediaStreamAudioDestinationNode; MediaRecorder (opus webm) records it. Real game audio, no stand-in. Recording starts at `__rec()`; frames from that instant on are aligned (screencast timestamps are epoch seconds).
+5. **Build**: `node tools/film/glimpse/build.cjs <dir> <startSec> <durSec> <gainDb> <out.mp4>`: concat frames with their true durations, fps=30, fade in 0.5 s, fade out 1.5 s on picture and sound, +6 dB gain (raw capture peaks near -10 dB), libx264 crf 24, yuv420p, aac 128k, faststart. 26 s is ~2.3 MB.
+6. **Checks**: ffprobe size 932x430; volumedetect overall (mean about -20 dB, peak below -3 dB, never 0); per-second mean volume, no second below about -45 dB except the faded edges; extract a frame mid-clip and look at it (the game must fill the frame, bars counter moving).
+7. **Publish**: page.html with a JS array of glimpses; mp4s uploaded as assets of the artifact (`Artifact` publish with `url`, `file_path`, `asset:true`); republish page with the `/_blob/<id>` urls. URL in `URL.txt`.
+
+## Failed
+- Playwright `recordVideo`: the game lands in the top-left (about 572x307 of 932x430), grey elsewhere. Unusable.
+- Screencast with maxWidth/maxHeight, or with `Emulation.setDeviceMetricsOverride`: wrong frame sizes. Fixed by the fullscreen stub above (cause: the game's fullscreen request resizes the viewport).
+- No-touch context: right frame size but the title click never advances.
+
+## Choosing excerpts
+Choose for sound first (a full phrase, cadence at the end), then look (several coloured voices on screen, a named section). Bar to seconds: bar length = beats x 60 / tempo; the capture logs "BAR n / N" every 0.2 s in `bars.json`, so cut on bar lines.
+
+## Open improvements (one per round)
+Start the clip later than the first note onset trim; cut exactly at a bar line with the fade across the barline; crop for phones; 60 fps; pick the stage and sound via the selection UI (`#sel-sound-knob`, `#sel-stage-*`) in capture.cjs (not yet scripted).

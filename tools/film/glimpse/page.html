@@ -1,0 +1,39 @@
+<title>Glimpses</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#0d0b12;--fg:#e9e4f2;--dim:#8d86a0;--accent:#f0a64a;--card:#16131f;color-scheme:dark}
+:root[data-theme="light"],:root:not([data-theme="dark"]){}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,'Times New Roman',serif;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:980px;margin:0 auto}
+h1{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin:0 0 4px;font-weight:normal}
+.sub{color:var(--dim);margin:0 0 22px;font-style:italic}
+figure{margin:0 0 30px;min-width:0}
+video{display:block;width:100%;aspect-ratio:932/430;background:#000;border-radius:6px}
+figcaption{padding:10px 2px 0}
+.t{font-size:17px;color:var(--fg)}
+.m{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:2px 0 4px}
+.l{color:var(--dim)}
+.new video{box-shadow:0 0 0 1px #3a3350,0 10px 40px #0008}
+h2{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);font-weight:normal;margin:38px 0 16px;border-top:1px solid #2a2538;padding-top:16px}
+.older{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:26px}
+.older figure{margin:0}
+</style>
+<main>
+<h1>Glimpses</h1>
+<p class="sub">A short look into the game, once an hour. Press play; sound on.</p>
+<div id="top"></div>
+<div id="rest"></div>
+</main>
+<script>
+const G=[/*GLIMPSES*/];
+function fig(g,cls){const f=document.createElement('figure');if(cls)f.className=cls;
+const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=g.src;f.appendChild(v);
+const c=document.createElement('figcaption');
+const t=document.createElement('div');t.className='t';t.textContent=g.piece;
+const m=document.createElement('div');m.className='m';m.textContent=g.bars+' · '+g.sound+' · '+g.when;
+const l=document.createElement('div');l.className='l';l.textContent=g.line;
+c.append(t,m,l);f.appendChild(c);return f}
+if(G.length){document.getElementById('top').appendChild(fig(G[0],'new'));
+if(G.length>1){const h=document.createElement('h2');h.textContent='Earlier';const w=document.createElement('div');w.className='older';G.slice(1,30).forEach(g=>w.appendChild(fig(g)));const r=document.getElementById('rest');r.append(h,w)}}
+else document.getElementById('top').textContent='The first glimpse is on its way.';
+</script>
