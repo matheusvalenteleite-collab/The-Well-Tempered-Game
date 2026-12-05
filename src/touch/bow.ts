@@ -356,6 +356,46 @@ export const FREE_BOW = {
   backTau: 0.05,
 } as const;
 
+/**
+ * D1522-D1526, THE AUDIBLE BOW (MECH.freeBow only; the owner, 5 Dec: "the whole bowing sound effect is too shy or inaudible").
+ * `on` false: the free bow as before (the listening page's old clips). (a) D1523 THE BITE: a stroke's start, a set-down and a bow change
+ * start a fresh onset of the ff recording beside the note (rise, hold, fall: its scratch and its weight), not only a crossfade to the ff's
+ * sustain. (b) D1524 THE BOW CHANGE: a smooth dip of dipDb over about 45 ms, then the bite; a quick turn never under turnFloor. (c) D1525
+ * TAP AND HOLD: a still thumb plays one stroke (FREE_BOW.restAfterS), then the bow lifts and the note rings off, falling ringDb over ringS
+ * (the violin's quicker, the cello's slower); a moving thumb sustains. D1526: a bow set moving again after ringing off bites afresh.
+ * (d) D1522 THE BASS FLOOR (the owner's, under the standing rule "the bass stays audible"): the player's line the lowest voice, a still
+ * note thins only to floorDb and never dies.
+ */
+export const AUDIBLE_BOW = {
+  on: true,
+  biteRiseS: 0.005,
+  biteHoldS: 0.06,
+  biteFallS: 0.1,
+  /** The fresh onset's level against the note's (at 0 dB the two together about +3 dB, more at the onset's own peak). */
+  biteDb: 1,
+  /** The dip at audibility 0 and 1 (dB), its fall, hold (at 0 and 1) and rise (s). */
+  dipDb0: 10,
+  dipDb1: 15,
+  dipFallS: 0.012,
+  dipHold0: 0.016,
+  dipHold1: 0.028,
+  dipRiseS: 0.01,
+  turnFloor: 0.5,
+  /** The ring-off: dB fallen over ringS (s), the upper lines' and the bass's. */
+  ringDb: 48,
+  ringS: 0.8,
+  ringBassS: 1.6,
+  /** A bow below this (dB) has rung off: set moving again, a fresh bite. */
+  rungDb: -20,
+  floorDb: -10,
+} as const;
+
+/** D1524: the free bow's change (AUDIBLE_BOW): its dip's gain, fall, hold and rise (s), for audibility `aud` (raised to turnFloor). */
+export function freeChangeShape(aud: number): { floor: number; fall: number; hold: number; rise: number } {
+  const A = AUDIBLE_BOW, k = Math.max(A.turnFloor, Math.min(1, Number.isFinite(aud) ? aud : 1));
+  return { floor: 10 ** (-(A.dipDb0 + k * (A.dipDb1 - A.dipDb0)) / 20), fall: A.dipFallS, hold: A.dipHold0 + k * (A.dipHold1 - A.dipHold0), rise: A.dipRiseS };
+}
+
 /** D1470: the level (dB against today's) a bow speed asks for: one rising curve, log-linear between FREE_BOW's points. */
 export function levelDbOf(speed: number): number {
   const F = FREE_BOW;
@@ -396,9 +436,12 @@ export class FreeBowLevel {
   db: number;
   private t: number;
   private stillSince: number | null = null;
-  constructor(t0Ms: number, startDb = 0) {
+  /** D1525, D1522: the line the lowest voice (its still note thins to the floor, never dies). */
+  readonly bass: boolean;
+  constructor(t0Ms: number, startDb = 0, bass = false) {
     this.db = startDb;
     this.t = t0Ms;
+    this.bass = bass;
   }
   /** The level at tMs for the bow's speed now (bar widths a second), `held` once past MIN_HOLD_S. */
   step(tMs: number, speed: number, held: boolean): number {
@@ -410,6 +453,13 @@ export class FreeBowLevel {
     if (!still) this.stillSince = null;
     else if (this.stillSince === null) this.stillSince = tMs;
     if (still && tMs - (this.stillSince ?? tMs) < F.restAfterS * 1000) return this.db;
+    // D1525 (THE AUDIBLE BOW): the stroke over, the bow lifts: the note rings off (the bass to its floor, D1522), steadily in dB.
+    const A = AUDIBLE_BOW;
+    if (still && A.on) {
+      const low = this.bass ? A.floorDb : -A.ringDb;
+      if (this.db > low) this.db = Math.max(low, this.db - (A.ringDb / (this.bass ? A.ringBassS : A.ringS)) * dt);
+      return this.db;
+    }
     const target = levelDbOf(speed);
     const tau = target > this.db ? F.riseTau : still ? F.restTau : F.fallTau;
     this.db = target + (this.db - target) * Math.exp(-dt / tau);

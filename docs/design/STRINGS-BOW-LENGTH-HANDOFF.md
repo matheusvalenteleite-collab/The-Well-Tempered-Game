@@ -34,3 +34,18 @@ Next strings session, first job: make the bow itself audible and characterful (t
 
 D1522–D1529 are still unused. The next strings session starts from this plan.
 
+## Pisendel 3 (strings, audible bow): (a)-(d) built in the developer view, no page yet; stopped at compaction (5 Dec)
+
+**Built and pushed (D1522-D1526, all full checks green):** every piece sits behind `AUDIBLE_BOW` in src/touch/bow.ts (`on: false` gives the old free bow; renders of the old version set it through PRE, e.g. `PRE='(await import("/src/touch/bow.ts")).AUDIBLE_BOW.on=false'`; check the PRE syntax in render.cjs).
+- (a) Bite, D1523: `biteAt` in src/touch/chip/sampled-note.ts, a fresh ff onset (5/60/100 ms, +1 dB) on "bite", on "lifted" set-down and after every change.
+- (b) Change, D1524: `freeChangeShape(aud)` dip of 10-15 dB, held 16-28 ms, then the bite (sampled-note.ts bowCmd, only when `bowDyn` is set, i.e. the free bow).
+- (c) Still bow rings off, D1525 (FreeBowLevel.step); restart bite, D1526 (BowHand.apply, `rung`).
+- (d) Bass floor, D1522: FreeBowLevel/BowHand take `bass`; touch-input.ts and render.cjs pass "lowest voice".
+- test/d1470-free-bow.test.ts updated: ring-off, bass floor, old behaviour with `on=false`.
+
+**Not done: the A/B page (Job 2) and its machine checks (Job 3).** Render with tools/touch/listening-session/render.cjs (dev server on PORT 5300; see tools/touch/strings-free/render-bowlen.sh), old = PRE switch off:
+1. Bite: cello wtc1f04 voice 4 bars 1-9, BOWLINE_PASS=div, BOWLINE_GEST=1, alone and in the mix.
+2. Change and turns: same, PASS=conv (aud 1) and PASS=right (turns, aud 0.5); violin bwv772 voice 0 bars 1-7.
+3. Still against moving: an upper line with long notes, no GEST (still thumb) old against new, plus new with GEST.
+4. Held bass: voice 4 still. Old −8 dB against new −10 dB is too small to claim; present "new without the floor (rings off) / new with the floor", old for reference.
+Checks to print on the page: note counts per clip, each part alone clear (fundamental at the written pitch, low noise), no masking, and for each claimed difference a margin over ≥ 30 ms windows (the dip ≥ 6 dB solo and ≥ 4 dB in the mix; the bite's level and high-band energy over 60 ms; the level at the ends of long notes). Drop any clip whose margin isn't plainly audible. Existing checkers: tools/touch/strings-free/check*.py, page-data.py, encode*.sh.

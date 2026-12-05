@@ -41,7 +41,7 @@ export function down(self: ProtoGame, id: number, c: Contact, ts: number) {
   // D1470 (THE FREE BOW): a détaché note starts at its line's level, drifting back to today's since its last note let go.
   if (bowedNow() && self.proto.layout === "bars") {
     const lb = freeBowNow() ? self.lastBow[h.k] : undefined;
-    h.bow = new BowHand(self.evMs(), h.land * c.w * BAR, c.w * BAR, null, freeBowNow() ? relaxDb(lb?.db ?? 0, lb ? self.evMs() - lb.ms : 0) : undefined, c.side);
+    h.bow = new BowHand(self.evMs(), h.land * c.w * BAR, c.w * BAR, null, freeBowNow() ? relaxDb(lb?.db ?? 0, lb ? self.evMs() - lb.ms : 0) : undefined, c.side, self.tracks[h.k]?.voice === self.f.voices.length - 1);
   }
   // D1061 (MECH.guitar): the thumb's pick and bend from its landing (strength across its bar).
   if (MECH.guitar && self.proto.layout === "bars" && guitarNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch)) h.guitar = new GuitarHand(self.evMs(), h.land, c.w * BAR, fxNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch));
