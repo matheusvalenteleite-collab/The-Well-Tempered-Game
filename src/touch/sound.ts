@@ -187,6 +187,7 @@ export const PIECE_VOICE_DB: Readonly<Record<string, Readonly<Record<string, Rea
   // D1105 (measured with the bus compressor out, D1104): CHORINHO BWV 998/1's bass 7.0 (3.8); PSYCH Contrapunctus 4's v1 5.5 (2.5);
   // BOSSA NOVA II/7's v1 5.7 (2.6).
   chorinho: { "bwv998-1": { 1: 2 } },
+  fluteHarp: { wtc1p02: { 1: 12 } }, // D1600: cello under the harp, bars 29-33 (Quantz D1573); +12 dB leaves 1 of 122 cello notes covered (was 28)
   krautrock: { "bwv1080-04": { 1: 1.5 } },
   bossaNova: { wtc2f07: { 1: 1.5 } },
   pianoSampled: { wtc1f08: { 1: 3.5 } }, // alto 7.5 LU under (harpsichord 2.3)
