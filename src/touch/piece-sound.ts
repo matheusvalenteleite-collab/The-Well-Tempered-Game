@@ -1,4 +1,5 @@
-import { WITHDRAWN_D890, playerSound, trialSoundFor } from "./sound.ts";
+import { DEVELOPER_ONLY_SOUNDS, WITHDRAWN_D890, playerSound, trialSoundFor } from "./sound.ts";
+import { unlocked } from "../bench/unlock.ts";
 import { fugueOfPrelude, preludeReady } from "./prelude-plan.ts";
 
 /**
@@ -436,12 +437,19 @@ function moreBachSounds(): Record<string, string> {
   return out;
 }
 
+/** D1373: a piece's own sound as a player has it: SID 64 (developer view only) becomes CLASSIC CHIP, the console family's default (D288). */
+export const ownSoundFor = (id: string): string | undefined => {
+  const s = PIECE_SOUND[id];
+  return s !== undefined && DEVELOPER_ONLY_SOUNDS.has(s) && !unlocked() ? "chip" : s;
+};
 /** The sound a piece opens with: the player's choice for it, else its own, else the game's default. */
 export function soundFor(id: string, chosen: Readonly<Record<string, string>>, fallback: string): string {
   // D86x: a piece trial (sound.ts PIECE_TRIALS, `?trial=`) plays the piece on its own sound.
   // D890: a choice of a withdrawn sound (PET SOUNDS, TRACKER, MEGA FM) falls back to the piece's own.
   const c = chosen[id];
-  const s = trialSoundFor(id) ?? (c !== undefined && !WITHDRAWN_D890.has(c) ? c : undefined) ?? PIECE_SOUND[id] ?? fallback;
+  // D1373: a stored choice of a developer-view sound (SID 64, DDSP STRINGS, DDSP STRINGS + YOU) on a locked device opens on the piece's own.
+  const gone = c !== undefined && DEVELOPER_ONLY_SOUNDS.has(c) && !unlocked();
+  const s = trialSoundFor(id) ?? (c !== undefined && !gone && !WITHDRAWN_D890.has(c) ? c : undefined) ?? ownSoundFor(id) ?? fallback;
   // D249: a choice of a withdrawn preset (the organ, kept from before) opens on its stand-in;
   // D292: anything else not among the five (TRAVERSO, an unknown id) on CLASSIC CHIP.
   return playerSound(s);

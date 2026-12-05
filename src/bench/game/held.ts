@@ -61,6 +61,8 @@ export interface Held {
   tone?: { v: ReturnType<typeof voicing>; play: Play };
   /** D314: a shake under way on its note (D353: free-ornament.ts ShakeReader), the note it is on, the legs counted. */
   free?: { r: ShakeReader; note: number; legs: number };
+  /** D1396: a touch that landed again on a note its thumb had let go, still sounding in the score: silent until it shakes (an ornament as a fresh attack), judging nothing. */
+  reland?: boolean;
   /** D353: when its note was struck (ms on the audio clock): the shake's landing. */
   strikeMs?: number;
   /** D353: an ornament was read on it (written or free): its thumb's reference returns to the landing at the lift. */

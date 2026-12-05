@@ -91,7 +91,6 @@ test("D1014-D1017: every offered sound's patches hold and slide as before, but t
     "abbeyRoad:a2Guitar": "finger/bass",
     "bossaNova:b2Guitar": "finger/plucked",
     "chorinho:c27": "finger/plucked",
-    "chorinho:c2Bandolim": "finger/piano",
     "chorinho:c2Cavaco": "finger/plucked",
     "krautrock:k2Clean": "finger/bass",
     "krautrock:k2Fuzz": "finger/bass",
@@ -114,7 +113,16 @@ test("D1014-D1017: every offered sound's patches hold and slide as before, but t
     // D1017: PSYCH's synthesizer a synthesizer's slide, its Moog the bassist's.
     "krautrock:k2Moog": "breath/bass",
     "krautrock:k2Synth": "breath/synth",
+    // D1405 (night revamp, D1108): the acoustic band voices slide as their own players (the trumpet's lip, the singer's,
+    // the flutist's, the reed player's; the bandolim a plucked string's, no longer the piano's grace notes).
+    "abbeyRoad:a2Trumpet": "@brass",
+    "beatles:a3Vox": "@voice",
+    "bossaNova:b2Flute": "@flute",
+    "bossaNova:b2Sax": "@reed",
+    "chorinho:c2Bandolim": "finger/plucked",
   };
+  // D1405: "@x" keeps the snapshot's hold and changes the slide only.
+  for (const [key, v] of Object.entries(changed)) if (v.startsWith("@")) changed[key] = `${BEFORE[key].split("/")[0]}/${v.slice(1)}`;
   const now: Record<string, string> = {};
   for (const p of PRESETS) {
     const k = touchKind(p.id);

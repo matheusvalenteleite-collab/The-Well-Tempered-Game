@@ -40,6 +40,12 @@ export function setRecordedVoices(v: readonly number[] | null) {
  * this a chosen CAPELLA fell back to CLASSIC CHIP (the owner, 2 Dec: "i cannot choose capella or caplle achoir … it doesn't behave as the
  * other buttons do"). Which pieces offer them stays with the pickers (pieceExtraSounds). */
 const OFFERED_PROTOTYPES: ReadonlySet<string> = new Set(["capella", "capellaChoir", "capellaRec", "popChoir", "ddspStrings", "ddspYou"]);
+/**
+ * D1373 (the owner, 4 Dec 2026): DDSP STRINGS and DDSP STRINGS + YOU are rejected ("i don't like DDSP STRINGS at all") and SID 64 goes to the
+ * developer view only (INBOX 4 Dec): none is in a player's picker (capella-sounds.ts `visibleSounds`), a stored choice of one opens on the
+ * piece's own sound, and a piece whose own was SID 64 opens on CLASSIC CHIP (piece-sound.ts `soundFor`). The presets and their files stay.
+ */
+export const DEVELOPER_ONLY_SOUNDS: ReadonlySet<string> = new Set(["sid64", "ddspStrings", "ddspYou"]);
 export const offered = (id: string) => PRESETS.some((p) => p.id === id) || OFFERED_PROTOTYPES.has(id);
 /** D292: a stored choice as one of the five: a withdrawn one's stand-in (RETIRED), anything else not offered (TRAVERSO, an unknown id) CLASSIC CHIP. */
 export function playerSound(id: string): string {

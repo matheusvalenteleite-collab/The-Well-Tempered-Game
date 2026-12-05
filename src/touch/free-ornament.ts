@@ -128,6 +128,9 @@ export class ShakeReader {
   last: P;
   /** Whether a leg is under way now faster than reach / Lm (no slide meanwhile, D353). */
   fast = false;
+  /** D1396: read a two-leg form as soon as the thumb turns back from a quick first leg begun in time (the ornament sounds
+   * a leg earlier; the second leg's later verdict is not read again), and a trill still upgrades it. Off for the written signs. */
+  earlyRead = false;
   private th: ShakeThresholds;
   /** The leg under way: its direction (0 before the first), its start, its extreme so far. */
   private dir: 0 | 1 | -1 = 0;
@@ -205,8 +208,14 @@ export class ShakeReader {
       return null;
     }
     const was = this.count;
-    const g = this.counted(leg);
+    let g = this.counted(leg);
     if (this.count > was) this.turns++;
+    // D1396: the first quick, steep leg the thumb turned back from, begun within S of the landing: the form is read now.
+    if (this.earlyRead && !g && !this.kind && this.turns === 1 && this.count === 1 && this.legs.length === 1 && this.legs[0].a.t - this.start.t <= this.th.S) {
+      this.form = this.legs[0].dir < 0 ? "down" : "up";
+      this.formAt = this.legs[0].a.t;
+      g = this.kind = this.form;
+    }
     return g;
   }
 

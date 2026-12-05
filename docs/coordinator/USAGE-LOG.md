@@ -1,0 +1,4 @@
+# Usage log (owner's readings of the 5-hour limit; for the token-usage audits)
+- 2026-12-04 18:05 (owner's clock): 57% of the 5-hour limit used; the window started about an hour earlier, around 17:00. That is about 57% in one hour, so the allowance would run out in under two hours at this pace. Running then: two Opus 5.5 read-only sessions (articulation audit, vocal analysis), the GENERATED VOICES builder, the guitar worker (ended 17:05), this Sonnet 5.5 coordinator. Account not stated by the owner (to confirm).
+- 2026-12-04 (owner): the account at 57% is THIS account (his @uned account, second account, where the coordinator runs). The other account (his @gmail, main) is Max, planned to drop to Pro in about two months, and is maxed out until 23:00 on 4 Dec.
+- 6 Dec... 4 Dec 18:58 usage: @uned 94% (83% at 18:53). Start nothing new until reset. Owner: no Busoni button; wants it on by default.

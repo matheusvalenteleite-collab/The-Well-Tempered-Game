@@ -941,6 +941,30 @@ export const TRIALS: Preset[] = [
  * the continuo in the middle. Known before it can join: un-slimmed, Cum Sancto decodes about 148 MB (the budget is 25).
  */
 export const PROTOTYPES: Preset[] = [
+  // D1390: GUITAR QUARTET (D1283, D1285, D1289; the owner chose round 6's clip C, 2 Dec): four classical guitars, no drums, no other bass:
+  // Carlos Vaquero's recordings (CC BY-NC 4.0), the upper players on gqUpper (cvGuitar), the lower on gqLow (cvGuitarLow: a bass line kept
+  // on the bass strings, the seventh string's B1 and the low D; D1283: the bottom part is a seven- or eight-string guitar playing Bach's bass
+  // where written); the salon room, seats within ±0.34. Here for the listening page (round 7) until the owner has heard it.
+  {
+    id: "guitarQuartet",
+    name: "GUITAR QUARTET",
+    gain: 1.51,
+    phoneGain: 0.59,
+    slots: ["gqUpper", "gqPlayer2", "gqPlayer4", "gqLow2", "gqLow"],
+    room: 0.35,
+    fx: "salon",
+    // D1390 round 2: a different recording for each player (upper: Vaquero's bright position and the other classical guitar; lower: the nylon
+    // guitar, Vaquero's lowest string, the same darker for the fifth voice). Five voices: two upper, three low (the owner preferred it, 4 Dec).
+    by: {
+      1: [["gqUpper", 0]],
+      2: [["gqUpper", -0.2], ["gqLow", 0.2]],
+      3: [["gqUpper", -0.2], ["gqPlayer2", 0], ["gqLow", 0.2]],
+      4: [["gqUpper", -0.3], ["gqPlayer2", -0.1], ["gqPlayer4", 0.1], ["gqLow", 0.3]],
+      5: [["gqUpper", -0.34], ["gqPlayer2", -0.17], ["gqPlayer4", 0], ["gqLow2", 0.17], ["gqLow", 0.34]],
+    },
+    chain: BAND_CHAINS.bossaNova,
+    slim: { rate: 32000, pluckedS: 6, stride: 1, oneLayer: true },
+  },
   // D1265 (the owner, 2 Dec: ACCORDION "sounding very badly and poor": "either we put some serious work into getting some real sampled sounds or it's not worth having"): ACCORDION out of every picker, its code kept here, unused, until real sampled accordion recordings exist (BACKLOG).
   // D1263, ACCORDION: a concert accordion played as a classical accordionist plays Bach (the owner, 1 Dec: VAUDEVILLE "a pointless
   // instrument; its one interest is the accordion's first appearance", reworked into a solo accordion). One instrument for every voice,

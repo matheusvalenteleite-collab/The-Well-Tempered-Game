@@ -9,7 +9,6 @@ import { parsePitch } from "../src/music/pitch.ts";
 import { nachschlagAt, ORNAMENT_ALIAS, ornamentsOf, realiseNote, twoLegKind } from "../src/touch/ornament-play.ts";
 import { ShakeReader, shakeThresholds } from "../src/touch/free-ornament.ts";
 import { MECH_DEFAULTS, MECH_SPEC, resetMech, withMech } from "../src/bench/mechanics.ts";
-import { ornamentUnit } from "../src/music/ornaments.ts";
 import { ProtoGame, type Rows } from "../src/bench/proto-game.ts";
 import { protoById } from "../src/bench/protos.ts";
 import { tempoOf } from "../src/touch/tempi.ts";
@@ -199,6 +198,7 @@ function fakeChip(clock: { t: number }, heard: Heard[]) {
     tick() {},
   } as unknown as Chip;
 }
+let lastHeard: Heard[] = [];
 type Move = (dy: number, dx: number, ms: number) => void;
 const msOf = (g: ProtoGame, a: number, b: number) => (g.timeAt(b) - g.timeAt(a)) * 1000;
 /**
@@ -208,6 +208,7 @@ const msOf = (g: ProtoGame, a: number, b: number) => (g.timeAt(b) - g.timeAt(a))
 function play(id: string, voice: number, during: (g: ProtoGame, i: number, move: Move, wait: (ms: number) => void) => void, after?: (g: ProtoGame, i: number) => void) {
   const clock = { t: 0 };
   const heard: Heard[] = [];
+  lastHeard = heard;
   const realNow = performance.now.bind(performance);
   Object.defineProperty(performance, "now", { value: () => clock.t * 1000, configurable: true, writable: true });
   try {
@@ -376,7 +377,7 @@ test("D353: no reading on a run's notes, on a note riders follow, nor on a note 
   const notes = g.tracks[0].notes;
   for (const k of g.performed.keys()) {
     const i = Number(k.split(":")[1]);
-    assert.ok(msOf(g, notes[i].on, notes[i].on + notes[i].dur) >= 100 + 2 * (60000 / g.bpm) * ornamentUnit(g.bpm / 2), `${k} long enough`);
+    assert.ok(msOf(g, notes[i].on, notes[i].on + notes[i].dur) >= 100 + 2 * 40, `${k} long enough`);
     assert.ok(!notes[i + 1]?.ride, `${k}: no riders after`);
   }
   assert.ok(g.performed.size > 3);
@@ -427,4 +428,90 @@ test("D362: the overlay drawn above the signs, the player's sign stepping aside 
   assert.match(box, /if \(sounding\.has\(n\.on\)\)/);
   assert.match(box, /Math\.max\(3, Math\.round\(hh \* 0\.6\)\)/);
   assert.match(box, /Math\.min\(y, y0 - 3\) : Math\.max\(y, y0 \+ 3\)/);
+});
+
+// ---- D1396: an ornament at will (early read, re-arm after a rest, short notes squeezed, a re-land after a release) ----
+
+/** A long note (a crotchet or more, 1.2 s at this tempo) not near a falling second. */
+const roomy = (g: ProtoGame, i: number) => {
+  const n = g.tracks[0].notes[i];
+  return !g.ornamentAt(0, i) && n.dur >= g.f.tpq && g.timeAt(n.on) >= 1 && msOf(g, n.on, n.on + n.dur) >= 700;
+};
+
+test("D1396: a mordent sounds at the thumb's first turn-back, before the second leg is finished", () => {
+  resetMech();
+  let at = -1;
+  let early: boolean | undefined;
+  play("wtc1f02", 0, (g, i, move, wait) => {
+    if (at >= 0 || !roomy(g, i)) return;
+    at = i;
+    move(5, 0, 40); // one quick leg down...
+    move(-5, 0, 20); // ...and the turn back (the second leg only begun)
+    wait(20);
+    early = g.performed.has(`0:${i}`);
+  });
+  assert.ok(at >= 0);
+  assert.equal(early, true, "heard at the turn");
+});
+
+test("D1396: a plain tap and a slow slide stay plain (no early read)", () => {
+  resetMech();
+  const { g } = play("wtc1f02", 0, (g, i, move, wait) => {
+    if (i % 2) return wait(150); // a tap held still
+    move(14, 0, 400); // a slow slide
+  });
+  assert.equal(g.performed.size, 0, [...g.performed.keys()].join());
+});
+
+test("D1396: after a rest the same held thumb can ornament the note a second time", () => {
+  resetMech();
+  let at = -1;
+  const seen: number[] = [];
+  play("wtc1f02", 0, (g, i, move, wait) => {
+    if (at >= 0 || !roomy(g, i) || msOf(g, g.tracks[0].notes[i].on, g.tracks[0].notes[i].on + g.tracks[0].notes[i].dur) < 1100) return;
+    at = i;
+    legs(move, 2, -1, 5, 50);
+    seen.push(lastHeard.length);
+    wait(250);
+    legs(move, 2, -1, 5, 50);
+    seen.push(lastHeard.length);
+  });
+  assert.ok(at >= 0);
+  assert.ok(seen[1] > seen[0], `a second ornament sounded: ${seen}`);
+});
+
+test("D1396: a thumb that lifted and lands again on the same note shakes a fresh ornament (a new attack), with no stray penalty", () => {
+  resetMech();
+  let at = -1;
+  let before = 0;
+  let after = 0;
+  let strays = 0;
+  const { g } = play("wtc1f02", 0, (g, i, move, wait) => {
+    if (at >= 0 || !roomy(g, i) || msOf(g, g.tracks[0].notes[i].on, g.tracks[0].notes[i].on + g.tracks[0].notes[i].dur) < 1100) return;
+    at = i;
+    const n = g.tracks[0].notes[i];
+    const side = i % 2 ? "right" : "left";
+    const c = { side, x: side === "left" ? 60 : W - 60, y: ROWS.yOf(n.step), w: W, h: 390 } as const;
+    wait(150);
+    g.up(i + 1, performance.now());
+    wait(60);
+    before = lastHeard.length;
+    const id = 1000 + i;
+    g.down(id, c, performance.now());
+    let y = c.y;
+    const mv = (dy: number) => {
+      (y += dy), g.move(id, { ...c, y }, performance.now());
+      g.step();
+    };
+    mv(5);
+    mv(-5);
+    wait(80);
+    after = lastHeard.length;
+    g.up(id, performance.now());
+    strays = g.diagCounts.STRAY ?? 0;
+  });
+  assert.ok(at >= 0);
+  assert.ok(after > before, `the re-land sounded an ornament (${before} → ${after})`);
+  assert.equal(strays, 0);
+  assert.ok(g.performed.has(`0:${at}`));
 });

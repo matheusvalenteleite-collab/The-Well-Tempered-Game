@@ -1,0 +1,430 @@
+{
+ "allOk": true,
+ "pieces": {
+  "bwv988-00": {
+   "changed": [
+    [
+     2.14,
+     2.95,
+     81
+    ],
+    [
+     6.43,
+     7.5,
+     67
+    ],
+    [
+     7.5,
+     9.11,
+     67
+    ],
+    [
+     15,
+     15.8,
+     76
+    ],
+    [
+     23.57,
+     25.71,
+     67
+    ],
+    [
+     27.86,
+     28.66,
+     73
+    ],
+    [
+     33.21,
+     34.82,
+     79
+    ],
+    [
+     36.43,
+     38.04,
+     73
+    ],
+    [
+     30,
+     30.54,
+     54
+    ],
+    [
+     24.64,
+     25.45,
+     52
+    ],
+    [
+     25.71,
+     30,
+     55
+    ]
+   ],
+   "Amel": 93,
+   "Bmel": 92,
+   "Bacc": 99,
+   "Cacc": 99,
+   "res": [
+    {
+     "name": "A: every written note of its lines sounds",
+     "ok": true,
+     "detail": "153 written notes"
+    },
+    {
+     "name": "B: every written note of its lines sounds",
+     "ok": true,
+     "detail": "153 written notes"
+    },
+    {
+     "name": "C: every written note of its lines sounds",
+     "ok": true,
+     "detail": "153 written notes"
+    },
+    {
+     "name": "Amel: every written note of its lines sounds",
+     "ok": true,
+     "detail": "84 written notes"
+    },
+    {
+     "name": "Bmel: every written note of its lines sounds",
+     "ok": true,
+     "detail": "84 written notes"
+    },
+    {
+     "name": "Bacc: every written note of its lines sounds",
+     "ok": true,
+     "detail": "69 written notes"
+    },
+    {
+     "name": "Cacc: every written note of its lines sounds",
+     "ok": true,
+     "detail": "69 written notes"
+    },
+    {
+     "name": "B: no pitch that A does not sound at that point (nothing added)",
+     "ok": true,
+     "detail": "none added"
+    },
+    {
+     "name": "B differs from A only inside ornamented notes",
+     "ok": true,
+     "detail": "11 of 21 ornamented notes re-timed; 0 changes elsewhere; notes A 242, B 228"
+    },
+    {
+     "name": "B keeps every note of each ornament (none dropped)",
+     "ok": true,
+     "detail": "all 21 ornamented notes keep their pitches"
+    },
+    {
+     "name": "C differs from B only by onsets spread (<= 0.1 s) and lengths held longer (same notes)",
+     "ok": true,
+     "detail": "100 notes spread, 6 held as tenues, 0 other changes; notes B 228, C 228"
+    },
+    {
+     "name": "Amel alone: a clear fundamental at the written pitch",
+     "ok": true,
+     "detail": "93% of 84 notes"
+    },
+    {
+     "name": "Amel alone: not silent under notes, little hiss, no clipping",
+     "ok": true,
+     "detail": "0 silent, hf 0.35%, peak 0.31"
+    },
+    {
+     "name": "Bmel alone: a clear fundamental at the written pitch",
+     "ok": true,
+     "detail": "92% of 84 notes"
+    },
+    {
+     "name": "Bmel alone: not silent under notes, little hiss, no clipping",
+     "ok": true,
+     "detail": "0 silent, hf 0.33%, peak 0.31"
+    },
+    {
+     "name": "Bacc alone: a clear fundamental at the written pitch",
+     "ok": true,
+     "detail": "99% of 69 notes"
+    },
+    {
+     "name": "Bacc alone: not silent under notes, little hiss, no clipping",
+     "ok": true,
+     "detail": "0 silent, hf 0.34%, peak 0.22"
+    },
+    {
+     "name": "Cacc alone: a clear fundamental at the written pitch",
+     "ok": true,
+     "detail": "99% of 69 notes"
+    },
+    {
+     "name": "Cacc alone: not silent under notes, little hiss, no clipping",
+     "ok": true,
+     "detail": "0 silent, hf 0.30%, peak 0.21"
+    },
+    {
+     "name": "C: the held notes ring on past their written end (accompaniment alone, against B)",
+     "ok": true,
+     "detail": "5 of 6 measurable tenues >= 6 dB louder after the written end"
+    },
+    {
+     "name": "A mix: line 0 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "95% in the mix, 93% alone"
+    },
+    {
+     "name": "A mix: line 1 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "98% in the mix, 100% alone"
+    },
+    {
+     "name": "A mix: line 2 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "96% in the mix, 96% alone"
+    },
+    {
+     "name": "B mix: line 0 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "93% in the mix, 92% alone"
+    },
+    {
+     "name": "B mix: line 1 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "98% in the mix, 100% alone"
+    },
+    {
+     "name": "B mix: line 2 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "96% in the mix, 96% alone"
+    },
+    {
+     "name": "C mix: line 0 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "93% in the mix, 92% alone"
+    },
+    {
+     "name": "C mix: line 1 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "100% in the mix, 100% alone"
+    },
+    {
+     "name": "C mix: line 2 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "96% in the mix, 96% alone"
+    },
+    {
+     "name": "C: the melody as clear as in B (the spread chords do not smear it)",
+     "ok": true,
+     "detail": "C 93%, B 93%"
+    },
+    {
+     "name": "A, B, C at the same level (within 1.5 dB)",
+     "ok": true,
+     "detail": "-27.1 / -27.2 / -27.1 dB"
+    }
+   ]
+  },
+  "bwv791": {
+   "changed": [
+    [
+     6,
+     6.9,
+     74
+    ],
+    [
+     14.4,
+     15.6,
+     72
+    ],
+    [
+     28.8,
+     30,
+     70
+    ],
+    [
+     31.2,
+     32.1,
+     80
+    ],
+    [
+     2.4,
+     3.3,
+     72
+    ],
+    [
+     3.6,
+     8.4,
+     72
+    ],
+    [
+     14.4,
+     15.6,
+     72
+    ],
+    [
+     28.8,
+     30,
+     70
+    ]
+   ],
+   "Amel": 93,
+   "Bmel": 92,
+   "Bacc": 98,
+   "Cacc": 98,
+   "res": [
+    {
+     "name": "A: every written note of its lines sounds",
+     "ok": true,
+     "detail": "107 written notes"
+    },
+    {
+     "name": "B: every written note of its lines sounds",
+     "ok": true,
+     "detail": "107 written notes"
+    },
+    {
+     "name": "C: every written note of its lines sounds",
+     "ok": true,
+     "detail": "107 written notes"
+    },
+    {
+     "name": "Amel: every written note of its lines sounds",
+     "ok": true,
+     "detail": "59 written notes"
+    },
+    {
+     "name": "Bmel: every written note of its lines sounds",
+     "ok": true,
+     "detail": "59 written notes"
+    },
+    {
+     "name": "Bacc: every written note of its lines sounds",
+     "ok": true,
+     "detail": "48 written notes"
+    },
+    {
+     "name": "Cacc: every written note of its lines sounds",
+     "ok": true,
+     "detail": "48 written notes"
+    },
+    {
+     "name": "B: no pitch that A does not sound at that point (nothing added)",
+     "ok": true,
+     "detail": "none added"
+    },
+    {
+     "name": "B differs from A only inside ornamented notes",
+     "ok": true,
+     "detail": "8 of 29 ornamented notes re-timed; 0 changes elsewhere; notes A 176, B 186"
+    },
+    {
+     "name": "B keeps every note of each ornament (none dropped)",
+     "ok": true,
+     "detail": "all 29 ornamented notes keep their pitches"
+    },
+    {
+     "name": "C differs from B only by onsets spread (<= 0.1 s) and lengths held longer (same notes)",
+     "ok": true,
+     "detail": "91 notes spread, 32 held as tenues, 0 other changes; notes B 186, C 186"
+    },
+    {
+     "name": "Amel alone: a clear fundamental at the written pitch",
+     "ok": true,
+     "detail": "93% of 59 notes"
+    },
+    {
+     "name": "Amel alone: not silent under notes, little hiss, no clipping",
+     "ok": true,
+     "detail": "0 silent, hf 0.47%, peak 0.38"
+    },
+    {
+     "name": "Bmel alone: a clear fundamental at the written pitch",
+     "ok": true,
+     "detail": "92% of 59 notes"
+    },
+    {
+     "name": "Bmel alone: not silent under notes, little hiss, no clipping",
+     "ok": true,
+     "detail": "0 silent, hf 0.49%, peak 0.34"
+    },
+    {
+     "name": "Bacc alone: a clear fundamental at the written pitch",
+     "ok": true,
+     "detail": "98% of 48 notes"
+    },
+    {
+     "name": "Bacc alone: not silent under notes, little hiss, no clipping",
+     "ok": true,
+     "detail": "0 silent, hf 0.20%, peak 0.18"
+    },
+    {
+     "name": "Cacc alone: a clear fundamental at the written pitch",
+     "ok": true,
+     "detail": "98% of 48 notes"
+    },
+    {
+     "name": "Cacc alone: not silent under notes, little hiss, no clipping",
+     "ok": true,
+     "detail": "0 silent, hf 0.14%, peak 0.23"
+    },
+    {
+     "name": "C: the held notes ring on past their written end (accompaniment alone, against B)",
+     "ok": true,
+     "detail": "27 of 32 measurable tenues >= 6 dB louder after the written end"
+    },
+    {
+     "name": "A mix: line 0 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "90% in the mix, 90% alone"
+    },
+    {
+     "name": "A mix: line 1 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "90% in the mix, 97% alone"
+    },
+    {
+     "name": "A mix: line 2 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "98% in the mix, 98% alone"
+    },
+    {
+     "name": "B mix: line 0 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "87% in the mix, 87% alone"
+    },
+    {
+     "name": "B mix: line 1 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "90% in the mix, 97% alone"
+    },
+    {
+     "name": "B mix: line 2 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "98% in the mix, 98% alone"
+    },
+    {
+     "name": "C mix: line 0 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "90% in the mix, 87% alone"
+    },
+    {
+     "name": "C mix: line 1 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "90% in the mix, 97% alone"
+    },
+    {
+     "name": "C mix: line 2 keeps a clear pitch (not masked)",
+     "ok": true,
+     "detail": "96% in the mix, 98% alone"
+    },
+    {
+     "name": "C: the melody as clear as in B (the spread chords do not smear it)",
+     "ok": true,
+     "detail": "C 90%, B 88%"
+    },
+    {
+     "name": "A, B, C at the same level (within 1.5 dB)",
+     "ok": true,
+     "detail": "-26.9 / -26.8 / -26.4 dB"
+    }
+   ]
+  }
+ }
+}

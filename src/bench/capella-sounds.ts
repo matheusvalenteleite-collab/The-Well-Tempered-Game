@@ -8,6 +8,8 @@
 import { capellaPieces } from "../touch/sound/capella-seats.ts";
 import { loadCapellaReadings } from "../touch/capella-readings.ts";
 import { POP_SOUNDS } from "./PlayPop.tsx";
+import { visibleSounds } from "./visible-sounds.ts";
+export { visibleSounds };
 import { POP_CHOIR_INDEX } from "./game/pop-choir-pieces.ts";
 
 /** The pieces CAPELLA has line-ups for: every movement of the Mass (capella-seats.ts, D1278). */
@@ -30,7 +32,7 @@ export const pieceExtraSounds = (piece: string): readonly [string, string][] => 
   // D1360, D1364: POP CHOIR on each piece it sings (its recorded singers), beside CAPELLA's on the Mass.
   const pop: readonly [string, string][] = POP_CHOIR_PIECES.has(piece) ? [POP_CHOIR_SOUND] : [];
   // D1376: DDSP STRINGS and DDSP STRINGS + YOU on Fugue I/2.
-  if (DDSP_PIECES.has(piece)) return [...pop, ...DDSP_SOUNDS];
+  if (DDSP_PIECES.has(piece)) return visibleSounds([...pop, ...DDSP_SOUNDS]);
   if (!CAPELLA_PIECES.has(piece)) return pop;
   void loadCapellaReadings();
   return [...CAPELLA_SOUNDS, ...(RECORDED_PIECES.has(piece) ? [RECORDED_SOUND] : []), ...pop];
@@ -38,5 +40,5 @@ export const pieceExtraSounds = (piece: string): readonly [string, string][] => 
 /** Every sound a picker offers on a piece. */
 export const soundsFor = (piece: string): readonly [string, string][] => {
   const extra = pieceExtraSounds(piece);
-  return extra.length ? [...POP_SOUNDS, ...extra] : POP_SOUNDS;
+  return visibleSounds(extra.length ? [...POP_SOUNDS, ...extra] : POP_SOUNDS);
 };

@@ -8,7 +8,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - **docs/DECISIONS.md** is the index; the log is split by number into `docs/decisions/` (`grep -n "^| D123 " docs/decisions/*.md`). Every decision is a D-number row; the code cites them (`D123`). Take the next number from docs/decisions/BLOCKS.md after `git fetch`.
 - **Split files (code audit, 30 Nov):** `sound.ts`, `stage-bg.ts`, `chip.ts` and `proto-game.ts` are now hubs; most of their code lives in `src/touch/sound/`, `src/touch/stage/`, `src/touch/chip/` and `src/bench/game/` (big methods as functions taking `self`). A merge conflict there: take dev's hub and re-apply your change in the file that now holds the code (`grep -rn "function <name>" src/`). Tests read the source through `test/*-src.ts`.
 - **docs/INSTRUMENT-PROJECT.md:** the instrument research project (D1165, 1 Dec): the owner's notes on every instrument, to work through; researched articulation is a priority. Listening-page tools: `tools/touch/listening-session/`.
-- **docs/SESSIONS.md:** who does what (the owner talks only to the COORDINATOR session; the others work and report when something is ready). Keep it current.
+- **docs/SESSIONS.md:** who does what (the owner talks mainly to the COORDINATOR session, brief docs/coordinator/COORDINATOR.md, D1372; he may hold one-on-ones with any session, which then tells the coordinator in one line what he decided). Keep it current.
 - **docs/BACKLOG.md:** what is approved, parked or paused, newest first. Read it before starting.
 - **docs/audits/CODE-AUDIT-PHASE1.md:** the code audit. Phase 2's quick wins are done (D1050-D1053); what remains is in BACKLOG. **docs/PROJECT-BRIEF.md:** a two-page description of the game to paste into Claude chat.
 
@@ -19,7 +19,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 
 ## The owner's standing rules (never break without asking)
 - Whole works only; **never add notes**. Ornaments come from the print, and written trills are always played. Editors' standard solutions of puzzle canons are allowed.
-- **Loudness is never tied to the score.** The bass stays audible. Any loudness effect on the player's own voice is subtle (D508).
+- **Loudness is never tied to the score.** The bass stays audible. **The player's own loudness gestures are FREE (D1383, owner 4 Dec: freedom of expression comes before the old "subtle" limit of D508; the more the better).** What guards the polyphony is the game's automatic balance, not a cap on the player.
 - **No words or tags drawn in play** for morphs, canons or entries. No strobe.
 - Legato = passing a note from thumb to thumb; never teach hold-and-lift. Don't offer dull lines as the player's part.
 - Live hit-tests at 932×430 and 667×375. Invented names only for the WTC pieces. MORE BACH stays behind the ricercar.
@@ -34,15 +34,15 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 ## Working style (to save the owner's tokens)
 - **Session limits (owner approved, 4 Dec; replaces "one or two workers at most").** At most two builders at a time (any session that pushes to the dev branch, docs-only writers included, since they share one branch and decision numbers), and at most two Opus 5.5 sessions at once of any kind (six used the whole 5-hour allowance in 40 minutes, docs/SESSIONS.md). Read-only analysts and report writers don't count toward the builder cap. Any Opus 5.5 job needs the owner's yes first, with the model named and the cost stated; Fable 5.2 only after asking. Sonnet and Haiku 5.5 helpers for reads and routine work, and small reads by the coordinator, need no approval. Workers report only when something is ready to see or decide, never with progress notes.
 - **Don't inspect every frame.** Look at screenshots or video frames only when the change is visual and the risk is real (new visuals, layout changes, a reported visual bug). For routine changes, passing tests and hit-tests are enough.
-- Use the strongest model only for design and judgement; routine merges, refits and imports can use a cheaper model or lower effort.
+- Use Opus 5.5 only for design and judgement; routine merges, refits and imports can use a cheaper model or lower effort.
 - Start fresh sessions rather than letting one run for days; this file plus BACKLOG carries the context.
 
 ## Reading cheaply
 - Read only BACKLOG's top section (up to the first `---` or the first 60 lines), not the whole file.
 - Pipe tests through `| tail -30`; grep decision rows with `| cut -c1-400`.
 - One task per session; write a handoff and start fresh before 150,000 tokens.
-- Workers return at most 5 lines and put findings in files. The strongest model only for design and anything the owner will hear.
-- On the second account the owner talks to the coordinator: docs/coordinator/COORDINATOR.md.
+- Workers return at most 5 lines and put findings in files. Opus 5.5 only for design and anything the owner will hear.
+- One coordinator per account, both on docs/coordinator/COORDINATOR.md (D1372); misses logged in docs/coordinator/MISSES.md.
 
 ## Live, priority, waiting
 - **Live:** see `src/bench/version.ts` ("WTC x.yy"); release history in docs/RELEASES.md.

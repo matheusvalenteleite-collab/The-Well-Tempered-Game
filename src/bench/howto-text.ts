@@ -436,9 +436,9 @@ export const REF: RefRow[] = [
     title: L("SETTINGS", "CONFIGURAÇÕES", "AJUSTES"),
     lines: [
       L(
-        "LANGUAGE, VOLUME; BUSONI'S MARKINGS on or off; STAGE (each fugue's world behind the box: FULL, QUIET, OFF) and its WORLD SOUNDS; CANONS & FUGUES (MORPH or OFF: the canons' ribbon and the fugues' morphs); PISTONS for the organ and the harpsichord; SOUND DELAY: nothing to do on the speaker or wired headphones; with Bluetooth, tap along to the clicks.",
-        "IDIOMA, VOLUME; MARCAÇÕES DE BUSONI ligadas ou não; CENÁRIO (o mundo de cada fuga atrás da caixa: CHEIO, DISCRETO, DESLIGADO) e os SONS DO CENÁRIO; CÂNONES E FUGAS (ANIMADOS ou DESLIGADOS: a faixa dos cânones e as transformações das fugas); PISTÕES para o órgão e o cravo; ATRASO DO SOM: nada a fazer no alto-falante ou com fone com fio; com Bluetooth, toque junto com os cliques.",
-        "IDIOMA, VOLUMEN; INDICACIONES DE BUSONI sí o no; ESCENARIO (el mundo de cada fuga detrás de la caja: COMPLETO, DISCRETO, APAGADO) y sus SONIDOS; CÁNONES Y FUGAS (ANIMADOS o APAGADOS: la cinta de los cánones y las transformaciones de las fugas); PISTONES para el órgano y el clave; RETARDO DEL SONIDO: nada que hacer con el altavoz o auriculares con cable; con Bluetooth, toca al ritmo de los clics.",
+        "LANGUAGE, VOLUME; STAGE (each fugue's world behind the box: FULL, QUIET, OFF) and its WORLD SOUNDS; CANONS & FUGUES (MORPH or OFF: the canons' ribbon and the fugues' morphs); PISTONS for the organ and the harpsichord; SOUND DELAY: nothing to do on the speaker or wired headphones; with Bluetooth, tap along to the clicks.",
+        "IDIOMA, VOLUME; CENÁRIO (o mundo de cada fuga atrás da caixa: CHEIO, DISCRETO, DESLIGADO) e os SONS DO CENÁRIO; CÂNONES E FUGAS (ANIMADOS ou DESLIGADOS: a faixa dos cânones e as transformações das fugas); PISTÕES para o órgão e o cravo; ATRASO DO SOM: nada a fazer no alto-falante ou com fone com fio; com Bluetooth, toque junto com os cliques.",
+        "IDIOMA, VOLUMEN; ESCENARIO (el mundo de cada fuga detrás de la caja: COMPLETO, DISCRETO, APAGADO) y sus SONIDOS; CÁNONES Y FUGAS (ANIMADOS o APAGADOS: la cinta de los cánones y las transformaciones de las fugas); PISTONES para el órgano y el clave; RETARDO DEL SONIDO: nada que hacer con el altavoz o auriculares con cable; con Bluetooth, toca al ritmo de los clics.",
       ),
     ],
   },

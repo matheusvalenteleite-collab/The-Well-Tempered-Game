@@ -1,0 +1,165 @@
+{
+ "ddsp-stem-soprano-alone": {
+  "notes": 70,
+  "pitched": 70,
+  "within100": 70,
+  "median_cents": 6.3,
+  "hnr_db_median": 16.6,
+  "silent_share_in_notes": 0.041,
+  "peak": 0.158
+ },
+ "ddsp-stem-alto-alone": {
+  "notes": 88,
+  "pitched": 88,
+  "within100": 88,
+  "median_cents": 11.3,
+  "hnr_db_median": 16.2,
+  "silent_share_in_notes": 0.04,
+  "peak": 0.147
+ },
+ "ddsp-stem-bass-alone": {
+  "notes": 51,
+  "pitched": 51,
+  "within100": 51,
+  "median_cents": 11.3,
+  "hnr_db_median": 13.5,
+  "silent_share_in_notes": 0.041,
+  "peak": 0.172
+ },
+ "pop-stem-soprano-alone": {
+  "notes": 70,
+  "pitched": 70,
+  "within100": 70,
+  "median_cents": 1.3,
+  "hnr_db_median": 15.1,
+  "silent_share_in_notes": 0.079,
+  "peak": 0.505
+ },
+ "pop-stem-alto-alone": {
+  "notes": 88,
+  "pitched": 88,
+  "within100": 88,
+  "median_cents": 1.3,
+  "hnr_db_median": 16.6,
+  "silent_share_in_notes": 0.037,
+  "peak": 0.435
+ },
+ "pop-stem-bass-alone": {
+  "notes": 51,
+  "pitched": 50,
+  "within100": 50,
+  "median_cents": 5.0,
+  "hnr_db_median": 14.3,
+  "silent_share_in_notes": 0.052,
+  "peak": 0.444
+ },
+ "game-STRING-CONSORT-soprano-alone": {
+  "notes": 70,
+  "pitched": 70,
+  "within100": 69,
+  "median_cents": 8.7,
+  "hnr_db_median": 15.6,
+  "silent_share_in_notes": 0.37,
+  "peak": 0.158
+ },
+ "game-STRING-CONSORT-alto-alone": {
+  "notes": 88,
+  "pitched": 88,
+  "within100": 88,
+  "median_cents": 1.3,
+  "hnr_db_median": 18.9,
+  "silent_share_in_notes": 0.394,
+  "peak": 0.143
+ },
+ "game-STRING-CONSORT-bass-alone": {
+  "notes": 51,
+  "pitched": 51,
+  "within100": 51,
+  "median_cents": 8.7,
+  "hnr_db_median": 8.2,
+  "silent_share_in_notes": 0.298,
+  "peak": 0.312
+ },
+ "masking-1-ddsp-live-soprano": {
+  "soprano": "40/42",
+  "alto": "45/45",
+  "bass": "9/9"
+ },
+ "masking-2-pop-live-soprano": {
+  "soprano": "38/42",
+  "alto": "45/45",
+  "bass": "9/9"
+ },
+ "masking-4-ddsp-live-bass": {
+  "soprano": "42/42",
+  "alto": "45/45",
+  "bass": "7/9"
+ },
+ "masking-3-game-today": {
+  "soprano": "34/42",
+  "alto": "37/45",
+  "bass": "9/9"
+ },
+ "masking-5-ddsp-all-generated": {
+  "soprano": "42/42",
+  "alto": "45/45",
+  "bass": "9/9"
+ },
+ "clip-1-ddsp-live-soprano": {
+  "secs": 36.8,
+  "peak": 0.369
+ },
+ "clip-2-pop-live-soprano": {
+  "secs": 36.8,
+  "peak": 0.912
+ },
+ "clip-3-game-today": {
+  "secs": 36.8,
+  "peak": 0.384
+ },
+ "clip-4-ddsp-live-bass": {
+  "secs": 36.8,
+  "peak": 0.437
+ },
+ "clip-5-ddsp-all-generated": {
+  "secs": 36.8,
+  "peak": 0.239
+ },
+ "live-line-present-1-ddsp-live-soprano": "39/42 notes up by >= 3 dB",
+ "live-line-present-2-pop-live-soprano": "35/42 notes up by >= 3 dB",
+ "live-line-present-4-ddsp-live-bass": "6/9 notes up by >= 3 dB",
+ "differ-from-3": {
+  "1-ddsp-live-soprano": 1.35,
+  "2-pop-live-soprano": 3.4,
+  "4-ddsp-live-bass": 1.25,
+  "5-ddsp-all-generated": 1.54
+ },
+ "differ-1-vs-2": 0.88,
+ "line-levels-db-rms-in-own-notes (soprano, alto, bass)": {
+  "1-ddsp-live-soprano": [
+   -28.6,
+   -29.1,
+   -28.2
+  ],
+  "2-pop-live-soprano": [
+   -20.7,
+   -19.6,
+   -19.6
+  ],
+  "4-ddsp-live-bass": [
+   -28.6,
+   -29.1,
+   -28.2
+  ],
+  "3-game-today": [
+   -34.4,
+   -35.4,
+   -28.6
+  ],
+  "5-ddsp-all-generated": [
+   -28.6,
+   -29.1,
+   -28.2
+  ]
+ }
+}

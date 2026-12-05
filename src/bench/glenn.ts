@@ -29,6 +29,7 @@
  *   D424: on strings, voices and synths a SET-AND-RELEASE is the slur and a slide's portamento follows the
  *     thumb (touchFamily, joinedSound, slidePitch below); a two-thumb join on a synth retriggers.
  */
+import type { Patch } from "../touch/sound.ts";
 import { MECH } from "./mechanics.ts";
 import type { TouchFugue } from "../touch/fugue.ts";
 
@@ -100,10 +101,16 @@ export function exprFamily(presetId: string): ExprFamily {
 export const isKeyboard = (presetId: string): boolean => ["plucked", "piano", "organ"].includes(exprFamily(presetId));
 
 /** Over-legato's cap for a sound (s; 0: none, the old join). */
-export function overHoldS(presetId: string): number {
+export function overHoldS(presetId: string, patch?: Patch | null): number {
   const f = exprFamily(presetId);
+  // D1405 (night revamp; D1108): the bands are "plucked" as a whole, but over-legato (the note given way ringing on) is a
+  // plucked or struck instrument's: a tongued wind or brass (Patch.bow) or a singer cannot sound two of its notes at once, so on
+  // those voices the join is their own (the tongue's). The electric and synthesized voices (Hammond, Moog, mellotron) stay free.
+  if (patch && f === "plucked" && !isStruckOrPlucked(patch)) return 0;
   return f === "plucked" ? GLENN.overHoldS.plucked : f === "piano" ? GLENN.overHoldS.piano : 0;
 }
+/** D1405: a band voice that may ring on under the next note: not a tongued wind or brass, not a singer. */
+export const isStruckOrPlucked = (patch: Patch): boolean => !patch.bow && !(patch.sample ?? "").startsWith("voice");
 /** Inside a slide's slur: how long the note given way to rings at least (s). */
 export const slurRingS = (presetId: string): number => GLENN.slurRingS[presetId] ?? GLENN.slurRingS.other;
 /** The piano's level inside a slide's slur at place `pos` (0 the note slid from), dB: only lower. */

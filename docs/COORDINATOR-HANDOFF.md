@@ -1,3 +1,21 @@
+# Coordinator handoff (4 Dec 2026): from Coordinator 2 (session_01G74UPBET4xbNjRoGZ89ijU) to Coordinator 3
+
+## From Coordinator 4 (instrument work), 4 Dec night: handed to Coordinator 3 (owner: "i'll hand over")
+- Three night sessions, launched with the owner's yes: (1) Night revamp, Opus 5.5, session_01G74UPEcpJibETdwZgjk5mL: report docs/reports/INSTRUMENT-REVAMP-NIGHT.md + obvious fixes on dev (incl. BUSONI switch removed), sound changes on a listening page, D1400-D1449; (2) French harpsichord ornaments research, Opus 5.5, session_01G74UPDurxyDQzD8odauudk: docs/research/FRENCH-ORNAMENTS-HARPSICHORD.md, D1450-D1459; (3) Harpsichord slim vs full, Sonnet 5.5, session_01G74UPFJ6DZVCkXtqjX66NF: docs/reports/HARPSICHORD-SLIM-VS-FULL.md.
+- NO DEPLOY until the owner hears the revamp's listening page (link at the top of its report). Pass each report's cover note on as written.
+- Waits for the owner: that listening page; the three reports; "walls vs habits" (which standing rules he'd bend for expression; INBOX 4 Dec, after the strings audit).
+
+
+The owner asked for a fresh coordinator (4 Dec). What Coordinator 2 did (2 Dec): the MIDI-DDSP trial (D1370, D1375-D1376):
+the owner judged MIDI-DDSP strings "significantly better" than STRING CONSORT/WINDS; **WTC 3.77** shipped DDSP STRINGS and
+DDSP STRINGS + YOU on Fugue I/2 (SOUND › ENSEMBLES; SLOW/NORMAL/FAST only; the band at STRING CONSORT's level, quieter than
+POP CHOIR). **Waiting on the owner:** how the two modes play, and whether his live string sits in the AI band; that decides
+the next step: more pieces, or (b) a feasibility check of live DDSP in a phone browser (no build). Worker
+session_01G74UPBevjfC3BKwQF76y93 (Sonnet) is idle and knows the work; docs/research/AI-INSTRUMENTS.md, tools/playback/ddsp/.
+Note: much happened on 3-4 Dec without Coordinator 2 (live is now WTC 3.80; a second-account coordinator on trial,
+docs/coordinator/; ornaments at will D1396; strings audit D1383). Read SESSIONS.md and docs/coordinator/ before acting.
+Coordinator 2's numbers D1370-D1379: D1370, D1375, D1376 used; D1371-D1374, D1377-D1379 free.
+
 # Coordinator handoff (2 Dec 2026, evening): from the first coordinator to the next
 
 > **4 Dec:** on the second account the owner now talks to a light coordinator on Sonnet (docs/coordinator/COORDINATOR.md, D1380). This file stays the main account's handoff.

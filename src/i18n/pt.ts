@@ -100,6 +100,11 @@ export const PT: Record<string, string> = {
   "THIS SOUND HAS ITS OWN COLOURS HERE": "ESTE SOM TEM CORES PRÓPRIAS AQUI",
   // D303: the sound dropdown's groups.
   "THIS PIECE": "ESTA PEÇA",
+  // D1403-D1404 (night revamp): the picker's new line and the sound names that had no translation.
+  "NOW PLAYING": "TOCANDO AGORA",
+  "CAPELLA CHOIR": "CORO CAPELLA",
+  "CAPELLA · RECORDED": "CAPELLA · GRAVADA",
+  "POP CHOIR": "CORO POP",
   "INSTRUMENTS": "INSTRUMENTOS",
   "GAME CONSOLES": "CONSOLES DE VIDEOGAME",
   "SYNTHESIZERS": "SINTETIZADORES",
@@ -573,8 +578,6 @@ export const PT: Record<string, string> = {
   "DRUMS OFF": "BATERIA DESLIGADA",
   "A BACKING TRACK · NEVER SCORED": "UM ACOMPANHAMENTO · NUNCA PONTUADO",
   "NO MARKS FOR THIS FUGUE: YOUR OWN ARTICULATION": "SEM SINAIS NESTA FUGA: SUA PRÓPRIA ARTICULAÇÃO",
-  "BUSONI'S MARKINGS": "MARCAÇÕES DE BUSONI",
-  "BUSONI'S MARKINGS ARE OFF (SETTINGS): YOUR OWN ARTICULATION": "MARCAÇÕES DE BUSONI DESLIGADAS (CONFIGURAÇÕES): SUA PRÓPRIA ARTICULAÇÃO",
   "THE MARKS OVER THE SUBJECT, WHERE THE FUGUE HAS THEM": "OS SINAIS SOBRE O SUJEITO, QUANDO A FUGA OS TEM",
   "Your thumb's landing is the note: on the line, PERFECT; a little early or late, GOOD.": "O polegar que pousa é a nota: na linha, PERFEITO; um pouco antes ou depois, BOM.",
   "Keep the thumb down for the note's length (HELD); lifted before half of it is TOO SOON. Where the music rests, lift: held through a rest is REST!": "Mantenha o polegar durante toda a nota (SUSTENTOU); solto antes da metade é CEDO DEMAIS. Onde a música pausa, solte: segurar durante a pausa é PAUSA!",

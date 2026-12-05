@@ -45,6 +45,9 @@ export function soundOptions(sounds: readonly Sound[], own?: string): { group: s
 
 export function SoundSelect({ id, value, set, sounds, own }: { id: string; value: string; set: (id: string) => void; sounds: readonly Sound[]; own?: string }) {
   const groups = soundOptions(sounds, own);
+  // D1403: a value outside the list (WITH KIMIKO's TRAVERSO, a stored sound no longer offered on the piece) was shown as the
+  // list's first entry (HARPSICHORD) while another sound played: it now gets an option of its own, at the top.
+  if (value && !groups.some(({ items }) => items.some(([sid]) => sid === value))) groups.unshift({ group: "NOW PLAYING", items: [[value, presetById(value).name]] });
   return (
     <label className="tb-sound-select">
       <span>{tr("SOUND")}</span>

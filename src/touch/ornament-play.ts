@@ -7,9 +7,10 @@
  * computer's keys the ornamented note, once struck, plays its ornament and holds its main note.
  */
 import ornamentsData from "../../data/wtc/ornaments.json" with { type: "json" };
-import { keySteps, mordentUnit, ornamentUnit, realise, TRILL_SETTLE, trillUnit } from "../music/ornaments.ts";
+import { keySteps, MORDENT_NOTE_S, mordentUnit, ornamentUnit, realise, TRILL_SETTLE, trillUnit } from "../music/ornaments.ts";
 import { MECH } from "../bench/mechanics.ts";
 import { parsePitch } from "../music/pitch.ts";
+import { FRENCH, frenchParts } from "./french-manner.ts";
 import { beatOf, type TouchFugue, type TouchNote } from "./fugue.ts";
 import type { FreeKind } from "./free-ornament.ts";
 
@@ -141,7 +142,9 @@ export function realiseNote(f: TouchFugue, o: Ornament, on: number, dur: number,
   const steps = contextSteps(f, on, midi, o.signs);
   const nachschlag = /[TtODU]/.test(o.signs) && !o.signs.includes("R") && nachschlagAt(f, on, midi, dur, bpm);
   const parts = realise({ midi, at: on / q, dur: dur / q }, o.signs, o.graces, { unit: ornamentUnit(bpm / 2), quick: mordentUnit(60 / bpm), trillUnit: trillUnit(60 / bpm, MECH.trillPerSecond), settle: MECH.trillSettle, prevMidi, ...steps, diatonic: true, nachschlag });
-  return parts.map((p) => [Math.round(p.at * q), Math.max(1, Math.round(p.dur * q)), p.midi]);
+  const ticks = parts.map((p): [number, number, number] => [Math.round(p.at * q), Math.max(1, Math.round(p.dur * q)), p.midi]);
+  // D1450 (listening page only, FRENCH.ornaments off in the game): the same notes in the French manner.
+  return FRENCH.ornaments ? frenchParts(ticks, o.signs, on, dur, midi, 60 / bpm / q, o.graces.length) : ticks;
 }
 
 /**
@@ -272,9 +275,12 @@ export function shakeOf(o: Ornament): Shake | null {
  * kept), the player's ornament realised from the shake; `prevMidi`, the note before (a written W's
  * snapped form).
  */
-export function freeOrnamentParts(f: TouchFugue, kind: FreeKind, noteOn: number, midi: number, from: number, until: number, bpm: number, written?: string, opts: { prevMidi?: number; nachschlag?: boolean } = {}): [number, number, number][] {
+export function freeOrnamentParts(f: TouchFugue, kind: FreeKind, noteOn: number, midi: number, from: number, until: number, bpm: number, written?: string, opts: { prevMidi?: number; nachschlag?: boolean; fresh?: boolean } = {}): [number, number, number][] {
   const q = f.tpq;
-  if (until - from < q / 8) return [];
+  // D1396: the two-note forms (mordent, Pralltriller, Schneller, short Trillo) squeeze into what is left (two of the quick
+  // notes, MORDENT_NOTE_S each, at least); the trill and the turn need a 32nd.
+  const quickForm = kind !== "trill" && kind !== "turn";
+  if (until - from < (quickForm ? Math.max(1, (2 * MORDENT_NOTE_S * bpm * q) / 60) : q / 8)) return [];
   const signs = written ?? (kind === "mordent" ? "M" : kind === "trill" ? "T" : kind === "turn" ? "S" : "W");
   const steps = contextSteps(f, noteOn, midi, signs);
   const unit = ornamentUnit(bpm / 2);
@@ -283,7 +289,7 @@ export function freeOrnamentParts(f: TouchFugue, kind: FreeKind, noteOn: number,
   // The up-down forms named (the Pralltriller, the Schneller: main, upper, main) are W's snapped form, from the main note.
   const prevMidi = !written && (kind === "pralltriller" || kind === "schneller") ? midi + 1 : opts.prevMidi;
   let parts = realise({ midi, at: from / q, dur: (until - from) / q }, signs, [], { unit, quick: mordentUnit(60 / bpm), trillUnit: trillUnit(60 / bpm, MECH.trillPerSecond), settle: MECH.trillSettle, prevMidi, ...steps, diatonic: true, nachschlag: !!opts.nachschlag && /[TtODU]/.test(signs) && !signs.includes("R") });
-  if (parts.length > 1 && parts[0].midi === midi) {
+  if (!opts.fresh && parts.length > 1 && parts[0].midi === midi) {
     const shift = parts[1].at - parts[0].at;
     parts = parts.slice(1).map((p, k, a) => ({ ...p, at: p.at - shift, dur: k === a.length - 1 ? p.dur + shift : p.dur }));
   }

@@ -31,7 +31,7 @@ import { LessonMap, PlayedBefore } from "./LessonMap.tsx";
 import { PRELUDE_TEMPO, tempoOf } from "../touch/tempi.ts";
 import { fugueOfPrelude, preludeReady, slowOnly } from "../touch/prelude-plan.ts";
 import { presetById, setBacking, setPreset } from "../touch/sound.ts";
-import { PIECE_SOUND, soundFor } from "../touch/piece-sound.ts";
+import { ownSoundFor, soundFor } from "../touch/piece-sound.ts";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LegendMap } from "./LegendMap.tsx";
 import { resetLive } from "../touch/music-events.ts";
@@ -100,7 +100,7 @@ import { HearSubject, type Performed } from "./HearSubject.tsx";
 import { applyDrumPreset, applyLiteDrums, chooseDrumPreset, forgetDrumPreset, cycleDrumPreset, drumPresetOf, liteDrums, setLiteDrums } from "./LiteDrums.tsx";
 import { curatedFor, drumMenuFor, forgetDrumStyle, homeFor, setDrumStyle } from "../touch/drum-library.ts";
 import { ornamented } from "./hear-sound.ts";
-import { busoniOn, markOf, playReading, readingsOf, setBusoniOn, type MarkNote } from "../touch/readings.ts";
+import { markOf, playReading, readingsOf, type MarkNote } from "../touch/readings.ts";
 import { LensTally } from "./basics/lens.ts";
 import { ACTS, ACTS_READY, FINALE, beatFor, stagePassed as basicsPassed, type Stage } from "./basics/plan.ts";
 import { basicsRun, nextAt, stageOf, versionAt, type BasicsAt } from "./basics/runner.ts";
@@ -484,7 +484,7 @@ export function BenchApp() {
   const kimiko = herHere && pick.her;
   const hm = kimiko ? herMap(f.id) : null;
   // D219: the sound playing: WITH KIMIKO, the player's voice's own (TRAVERSO unless changed in ⚙ SOUND).
-  // D265's lock (a piece's own sound until an A or S) lifted by D327: every sound open from the start.
+  // D265's lock (a piece's own sound until an A or S) lifted by D327; play.html locks again until B on the fugue (D463, below).
   // D342 (the owner's decision 4): a lesson sounds on the instrument that makes its rudiment audible (D369: Parts 0–II the piano).
   // D351, D356: each tempo step once had its own sound (tempo-steps.ts). D434 (the owner: "keep each fugue own sound at
   // every tempo"): the piece's own sound, or the one the player chose for it, at every step.
@@ -502,9 +502,8 @@ export function BenchApp() {
   // D369: the friends too play the reading chosen on HEAR THE SUBJECT (D344's for the fugue until they choose).
   // D373: a tutorial step's own marks (its reading, placed on the passage's notes).
   // D385: on the piano BUSONI's whole-piece reading is the default where it exists (readings.ts bestReading).
-  // D393: only BUSONI's, on every instrument, unless Settings' BUSONI'S MARKINGS is off.
+  // D393: only BUSONI's, on every instrument, (always on, D1255).
   // D1187: a prelude too where it has a reading (WTC II/1's PERIOD RULES); playReading is null for every other prelude.
-  const [busoni, setBusoni] = useState(busoniOn);
   // D462: the fugue's world behind the box (stage-bg.ts): FULL, QUIET or OFF.
   const [stageBg, setStageBg] = useState(stageBgMode);
   // D970: the canons' rolling ribbon, MORPH (the default) or OFF.
@@ -512,7 +511,7 @@ export function BenchApp() {
   const [sfx, setSfx] = useState(sfxOn);
   // D1223, CLEAR VOICE: the player's line a little more distinct (chip/player-clear.ts), by piece; re-read on a change.
   const [, setClearTick] = useState(0);
-  const reading = run?.tut?.reading ? run.tut.reading : run?.reading ? (run.reading === "busoni" && !busoni ? null : (readingsOf(run.piece).find((x) => x.id === run.reading) ?? null)) : APP.lite && !run ? (busoni ? playReading(f.id, soundNow) : null) : null;
+  const reading = run?.tut?.reading ? run.tut.reading : run?.reading ? ((readingsOf(run.piece).find((x) => x.id === run.reading) ?? null)) : APP.lite && !run ? playReading(f.id, soundNow) : null;
   // D327: the tuning in force: the sound's own (INSTRUMENT DEFAULT) or the one chosen; the samples retuned by tuning.ts hz() (sampled.ts rateFor).
   // D379: a tutorial step's own temperament (the fugue track's comparison), at the baroque A.
   const tuning = run?.tuning ? { id: run.tuning, a: 415 } : resolveTuning(tuningPref, soundNow, f.id);
@@ -2214,8 +2213,6 @@ export function BenchApp() {
               }}
             />
           </label>
-          {/* D393: the one switch for the reading (no other toggle anywhere): BUSONI on by default. */}
-          <Choice id="busoni" label="BUSONI'S MARKINGS" options={BUSONI_SWITCH[lang()] ?? BUSONI_SWITCH.en} value={busoni ? "on" : "off"} set={(v) => (setBusoniOn(v === "on"), setBusoni(v === "on"))} />
           {/* D462 (design studio): each fugue's world behind its box. */}
           <Choice id="stage" label="STAGE" options={STAGE_SWITCH[lang()] ?? STAGE_SWITCH.en} value={stageBg} set={(v) => (saveStageMode(v), setStageBg(v))} />
           {/* D970 (canons session): the canons' rolling ribbon (canon-ribbon.ts): the leader's line morphing into the follower. */}
@@ -2367,7 +2364,7 @@ export function BenchApp() {
           {prelude && <p className="tg-panel-note tb-note">PRELUDE · PLAYED ON HIGHWAY</p>}
           <ModeHow id={proto.id} scale={scaleOn} />
           <From f={f} pick={pick} setPick={setPick} from={from} />
-          <SoundFold key={kimiko ? "her" : "all"} value={soundNow} set={setSound} own={kimiko ? undefined : PIECE_SOUND[f.id]} extra={kimiko ? [] : pieceExtraSounds(f.id)} />
+          <SoundFold key={kimiko ? "her" : "all"} value={soundNow} set={setSound} own={kimiko ? undefined : ownSoundFor(f.id)} extra={kimiko ? [] : pieceExtraSounds(f.id)} />
           {kimiko && <p className="tg-panel-note tb-note">WITH KIMIKO: this sets your voice only; equal temperament at her A.</p>}
           <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow, f.id)} />
           <HeadphonesFold hp={hp} lag={lag} setLag={setLag} chip={ensureChip} />
@@ -2439,7 +2436,7 @@ export function BenchApp() {
           // D463 (design studio): TEMPO and SOUND on the selection's right column.
           // D980: a prelude offered at the slow tempo only (I/5, I/21) shows it, fixed; other preludes no TEMPO (D861).
           tempo={stepTempi(f.id) ? { word: stepWord(step), beat: stepBeat(f.id, (tempi ?? stepTempi(f.id)!)[step]), locked: !tempi, cycle: () => tempi && setTempoSteps(saveStep(f.id, nextStep(step))) } : slowOnly(f.id) && PRELUDE_TEMPO[f.id] ? { word: stepWord("slow"), beat: `${PRELUDE_TEMPO[f.id].unit} ${PRELUDE_TEMPO[f.id].unitBpm.slow}`, locked: false, fixed: true, cycle: () => {} } : undefined}
-          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "").replace(/ · .*$/, "")), sounds: soundsFor(f.id), own: PIECE_SOUND[f.id], ownName: PIECE_SOUND[f.id] ? presetById(PIECE_SOUND[f.id]).name : undefined, set: setSound } : undefined}
+          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: ownSoundFor(f.id), ownName: ownSoundFor(f.id) ? presetById(ownSoundFor(f.id)!).name : undefined, set: setSound } : undefined}
           note={
             lag !== null && lag > 0.02 ? (
               <p className="tg-note tb-lag-note sel-lag" id="sel-lag-note">
@@ -2660,12 +2657,6 @@ const SFX_SWITCH: Record<string, ["on" | "off", string][]> = {
   en: [["on", "ON"], ["off", "OFF"]],
   pt: [["on", "LIGADOS"], ["off", "DESLIGADOS"]],
   es: [["on", "ACTIVADOS"], ["off", "DESACTIVADOS"]],
-};
-/** D393: the words of Settings' BUSONI'S MARKINGS switch (the markings, plural, in Portuguese and Spanish). */
-const BUSONI_SWITCH: Record<string, ["on" | "off", string][]> = {
-  en: [["on", "ON"], ["off", "OFF"]],
-  pt: [["on", "LIGADAS"], ["off", "DESLIGADAS"]],
-  es: [["on", "ACTIVADAS"], ["off", "DESACTIVADAS"]],
 };
 /** D239: the bench's modes whose first-game rule has been played past. */
 const HINTS_KEY = "tb-hints-v1";
