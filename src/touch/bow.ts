@@ -302,6 +302,8 @@ export interface OutBow {
   strokeT?: number;
   /** D1520: the share of the bow used so far (a seamless bow carried on keeps it; a bow change starts a fresh one). */
   used?: number;
+  /** D1529: the giving bow's stroke was over (lifted or thinning, THE AUDIBLE BOW): the new note a fresh stroke with a bite. */
+  rested?: boolean;
 }
 /** The bow giving way, read from its tracker at the landing (none: no bow there, today's join). */
 export const outBowOf = (b: BowTracker | undefined, t: number): OutBow | null => (b ? { moving: b.moving(t), dir: b.dir, stillMs: b.stillMs(t), colour: b.colour(t) } : null);
@@ -373,12 +375,13 @@ export const AUDIBLE_BOW = {
   biteFallS: 0.1,
   /** The fresh onset's level against the note's (at 0 dB the two together about +3 dB, more at the onset's own peak). */
   biteDb: 1,
-  /** The dip at audibility 0 and 1 (dB), its fall, hold (at 0 and 1) and rise (s). */
+  /** The dip at audibility 0 and 1 (dB), its fall, hold (at 0 and 1) and rise (s). D1527: holds 16/28 ms measured only 17 ms at 6 dB
+   * under (too shy to hear in the mix, the owner D1521); 30/42 ms give a change heard as a baroque bow's (L. Mozart's small softness). */
   dipDb0: 10,
   dipDb1: 15,
   dipFallS: 0.012,
-  dipHold0: 0.016,
-  dipHold1: 0.028,
+  dipHold0: 0.03,
+  dipHold1: 0.042,
   dipRiseS: 0.01,
   turnFloor: 0.5,
   /** The ring-off: dB fallen over ringS (s), the upper lines' and the bass's. */
@@ -388,6 +391,10 @@ export const AUDIBLE_BOW = {
   /** A bow below this (dB) has rung off: set moving again, a fresh bite. */
   rungDb: -20,
   floorDb: -10,
+  /** D1527: a lifted bow's ringing note darkens as a free string does (its high partials die first, the bow's noise at once): a
+   * lowpass from open down to ringDarkHarm × the note's pitch as it rings off, its colour held (not the pp's airier bowing). */
+  ringDarkHarm: 2.5,
+  ringDarkMinHz: 500,
 } as const;
 
 /** D1524: the free bow's change (AUDIBLE_BOW): its dip's gain, fall, hold and rise (s), for audibility `aud` (raised to turnFloor). */
@@ -438,6 +445,11 @@ export class FreeBowLevel {
   private stillSince: number | null = null;
   /** D1525, D1522: the line the lowest voice (its still note thins to the floor, never dies). */
   readonly bass: boolean;
+  /** D1527: how far a lifted bow's note has rung off (0 bowed, 1 rung by ringDb; upper lines only: the bass's floor is bowed). */
+  ringK = 0;
+  /** D1529: the stroke over (a still bow past restAfterS, THE AUDIBLE BOW): the note given way from it is a fresh stroke, not a slur. */
+  resting = false;
+  private ringFrom: number | null = null;
   constructor(t0Ms: number, startDb = 0, bass = false) {
     this.db = startDb;
     this.t = t0Ms;
@@ -450,14 +462,16 @@ export class FreeBowLevel {
     if (!held) return this.db;
     const F = FREE_BOW;
     const still = !(speed > BOW.still);
-    if (!still) this.stillSince = null;
+    if (!still) (this.stillSince = null), (this.ringFrom = null), (this.ringK = 0), (this.resting = false);
     else if (this.stillSince === null) this.stillSince = tMs;
     if (still && tMs - (this.stillSince ?? tMs) < F.restAfterS * 1000) return this.db;
     // D1525 (THE AUDIBLE BOW): the stroke over, the bow lifts: the note rings off (the bass to its floor, D1522), steadily in dB.
     const A = AUDIBLE_BOW;
     if (still && A.on) {
+      this.resting = true;
       const low = this.bass ? A.floorDb : -A.ringDb;
       if (this.db > low) this.db = Math.max(low, this.db - (A.ringDb / (this.bass ? A.ringBassS : A.ringS)) * dt);
+      if (!this.bass) this.ringK = Math.min(1, ((this.ringFrom ??= this.db) - this.db) / A.ringDb);
       return this.db;
     }
     const target = levelDbOf(speed);

@@ -49,3 +49,19 @@ D1522–D1529 are still unused. The next strings session starts from this plan.
 3. Still against moving: an upper line with long notes, no GEST (still thumb) old against new, plus new with GEST.
 4. Held bass: voice 4 still. Old −8 dB against new −10 dB is too small to claim; present "new without the floor (rings off) / new with the floor", old for reference.
 Checks to print on the page: note counts per clip, each part alone clear (fundamental at the written pitch, low noise), no masking, and for each claimed difference a margin over ≥ 30 ms windows (the dip ≥ 6 dB solo and ≥ 4 dB in the mix; the bite's level and high-band energy over 60 ms; the level at the ends of long notes). Drop any clip whose margin isn't plainly audible. Existing checkers: tools/touch/strings-free/check*.py, page-data.py, encode*.sh.
+
+## Pisendel 4 (strings, audible bow): measured, refined (D1527-D1529), the A/B page made (5 Dec)
+
+**Judged by measurement (sessions cannot hear), refined, all still developer view behind `AUDIBLE_BOW.on`:**
+- D1527: the change's dip held 30/42 ms (was 16/28: only 17 ms at 6 dB under, too short to hear in the mix); a still bow's ringing note darkens as a free string does (BowCmd "ring", lowpass down to 2.5 × the pitch; upper lines only).
+- D1528: the bite follows the note's vibrato/muffle/detune (no beating).
+- D1529: a note given way from a rung-off bow (OutBow.rested) starts afresh at 0 dB with a bite, not at the dying level (the old way: notes up to 18 dB under). Fixed in bench/game/touch-input.ts AND render.cjs; render.cjs's bass test also counted standIn's added line (now `n0 - 1`).
+- Musical judgement: a baroque player's change is a small softness, not a gap; a stopped bow lets the string ring and darken briefly, then it is silent; the bass is bowed through (continuo never dies). Those are what the model now does.
+
+**Page tools:** tools/touch/strings-audible/render.sh (clips change, violin, lifted, still, bass; O = AUDIBLE_BOW off, N = on, M = moving thumb, F = no bass floor), check.py (margins: dip ≥ 6 dB/30 ms alone, ≥ 4 dB mix; ends of long notes; starts ≥ −3 dB; masking; notes identical), encode.sh and page-data.py. render.cjs SKIPS keys whose .json exists: delete before re-rendering; restart vite after source edits.
+
+**Not done:** a test for the touch-input rested start (source grep via test/*-src.ts); the owner's verdict; nothing ships until he has listened.
+
+**Page:** https://claude.ai/artifact/SNhFfvDUmRUJAsbpRni1tC (change, violin alone, still O/N/M, bass O/N/F; lifted dropped: −3.6 dB, below the bar).
+
+**OWNER'S VERDICT (5 Dec, direct to Pisendel 4):** "audible bow much better now." Still top line: C (moving thumb) promising but "a bit shaky, the bowing not smooth enough in the sampled audio"; improve that before any playable prototype. Bass held still: B (the floor) a good conservative idea for beginners; wants an analogue of B for top lines held still: tap-and-hold sounds the music, but less beautifully than playing with the horizontals (sways). Next: (1) find and smooth C's shake (level/vibrato steps from the thumb's motion? layer crossfades?); (2) a floor for upper lines held still (no ring-off to silence; a plainer, flatter sustain), then a page C-smooth vs C and still-with-floor vs moving.
