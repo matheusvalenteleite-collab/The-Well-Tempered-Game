@@ -171,7 +171,7 @@
         "voices": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 12,
+          "maximum": 40,
           "description": "Voices as the game holds them (player voices plus band-only voices)."
         },
         "key": {
@@ -347,7 +347,14 @@
           },
           "additionalProperties": false
         },
-        "tier": { "enum": ["checked", "guessed", "holes"], "description": "From the other branch (Tureck's profile model): checked, guessed or holes. Kept beside my profile; reconcile when the catalogue resumes." }
+        "tier": {
+          "enum": [
+            "checked",
+            "guessed",
+            "holes"
+          ],
+          "description": "From the other branch (Tureck's profile model): checked, guessed or holes. Kept beside my profile; reconcile when the catalogue resumes."
+        }
       }
     },
     "family": {
@@ -430,7 +437,13 @@
       "description": "The fixed list of things the catalogue may claim to know. A new key needs a decision number."
     },
     "holding": {
-      "enum": ["hand", "notes", "script", "unclear", "missing"],
+      "enum": [
+        "hand",
+        "notes",
+        "script",
+        "unclear",
+        "missing"
+      ],
       "description": "hand: checked by a person (the owner, a scholar's book, a session that compared it with the print) · notes: read straight off the notes in the file (key, voices, bars) · script: guessed by a program, unchecked · unclear: the data has a zero that may mean 'none' or 'never looked' · missing: not held."
     },
     "judgement": {
@@ -477,15 +490,14 @@
     "factKey": {
       "enum": [
         "form",
-        "subject",
+        "basics",
+        "entries",
         "countersubject",
         "sections",
         "cadences",
-        "ornaments",
-        "articulation",
         "source"
       ],
-      "description": "The fundamental facts the completeness profile tracks."
+      "description": "The seven fundamental facts the completeness profile tracks (Schmieder, 5 Dec)."
     },
     "profileEntry": {
       "type": "object",
@@ -497,13 +509,13 @@
       "properties": {
         "state": {
           "enum": [
-            "checked",
-            "program",
-            "default",
-            "missing",
-            "na"
+            "hand",
+            "notes",
+            "script",
+            "unclear",
+            "missing"
           ],
-          "description": "checked: a person or a printed edition gave it · program: a script or finder in the game guessed it · default: only a data default (e.g. kind says fugue for every piece outside the WTC), NOT a fact · missing: applies, but we hold nothing · na: does not apply, or absence cannot be told from 'none'."
+          "description": "hand: checked by a person (the owner, a scholar's book, a session that compared it with the print) · notes: read straight off the notes in the file (key, voices, bars) · script: guessed by a program, unchecked · unclear: the data has a zero that may mean 'none' or 'never looked' · missing: not held."
         },
         "basis": {
           "type": "string",

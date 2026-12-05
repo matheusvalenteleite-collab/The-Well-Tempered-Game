@@ -46,6 +46,8 @@ const list = [...works.values()].sort((a, b) => a.n - b.n).map((w) => ({
   n: w.n, bwv: String(w.n), title: w.title, date: w.date, key: w.key, scoring: w.scoring, chapter: w.chapter, bg: w.bg, nbe: w.nbe, info: w.info, bd: w.bd,
   versions: w.versions.length, movements: w.movements,
 }));
+// Wikipedia lists BWV 1046 only as 1046.1/1046.2/1046a, so the fallback row is the early Sinfonia version; name the concerto.
+const w1046 = list.find((w) => w.n === 1046); if (w1046) w1046.title = "Brandenburg Concerto No. 1";
 const missing = []; for (let i = 1; i <= 1128; i++) if (!works.has(i)) missing.push(i);
 const out = {
   source: "Wikipedia, 'List of compositions by Johann Sebastian Bach', main BWV table (BWV 2a numbering), read 5 Dec 2026. Bach Digital pending: bach-digital.de refused connections from this environment (connection reset), so no row has been checked against it.",

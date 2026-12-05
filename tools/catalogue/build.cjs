@@ -26,8 +26,18 @@ const COLL_LABEL = {
   ofugue: "Organ fugues", concerto: "Concertos", hconcerto: "Harpsichord concertos", motet: "Motets",
   cantata: "Cantatas", chorale: "Chorales", mass: "Mass in B minor",
 };
-const FACTS = ["form", "subject", "countersubject", "sections", "cadences", "ornaments", "articulation", "source"];
-const FACT_LABEL = { form: "Form", subject: "Subject", countersubject: "Countersubject", sections: "Sections", cadences: "Cadences", ornaments: "Ornaments", articulation: "Articulation", source: "Score source" };
+// The 7 fundamental facts (Tureck/owner, 5 Dec; Schmieder's profile). Holdings: hand = checked by a person or a print
+// (h) · notes = read straight off the notes in the file (f) · script = guessed by a program (s) · unclear = a zero that may
+// mean "none" or "never looked" (u) · missing = not held (m) · na = does not apply (left out).
+const FACTS = ["form", "basics", "entries", "countersubject", "sections", "cadences", "source"];
+const FACT_LABEL = { form: "Form", basics: "Key, metre, voices", entries: "Subject entries", countersubject: "Countersubject", sections: "Sections", cadences: "Cadences", source: "Edition, licence" };
+const HOLD_CH = { hand: "h", notes: "f", script: "s", unclear: "u", missing: "m" };
+function tierOf(prof) {
+  const v = Object.values(prof).map((e) => e.state);
+  if (v.includes("missing") || v.includes("unclear")) return "holes";
+  if (v.includes("script")) return "guessed";
+  return "checked";
+}
 
 // Form: one value per piece, and WHERE it came from. "kind":"fugue" in the game's data is only a default outside the WTC,
 // so it is never read here; the form comes from the WTC titles (an edition), or from a rule on collection and title.
@@ -82,26 +92,27 @@ for (const r of inv.pieces) if (r.collection === "chorale") (byTitle[norm(r.titl
 const pieces = inv.pieces.map((r) => {
   const coll = r.collection;
   const [tex, texState, texBasis] = texture(r.title, coll, r.kind);
-  const bwvMain = String(r.bwv).split("/")[0];
-  const part = String(r.bwv).includes("/") ? String(r.bwv).split("/").slice(1).join("/") : undefined;
+  const raw = String(r.bwv);
+  const m0 = raw.match(/^(\d{1,4}[a-z]?)(.*)$/) || [0, raw, ""];
+  const bwvMain = m0[1];
+  const rest = m0[2].replace(/^[\/.]/, "").replace(/[()]/g, "").replace(/\s*&\s*/g, " & ").trim();
+  const part = rest || undefined;
   const dev = /developer/.test(r.visibility || "");
   const decided = r.decisions && r.decisions.ids && r.decisions.ids[0];
   const lic = licence(r.licence || r.credit, coll);
   const isFug = tex === "fugue", hasSubj = tex === "fugue" || tex === "invention";
   const E = r.entries || 0;
   const prof = {};
-  prof.form = { state: texState, basis: texBasis };
-  prof.subject = !hasSubj ? { state: "na", basis: "not a fugue or invention" }
-    : E > 0 ? { state: "program", basis: `the game's finder: ${E} entries` } : { state: "missing", basis: "the finder has found no entries" };
-  prof.countersubject = !isFug ? { state: "na", basis: "not a fugue" }
-    : r.countersubjects > 0 ? { state: "program", basis: `the game's finder: ${r.countersubjects}` } : { state: "missing", basis: "none recorded" };
-  prof.sections = coll === "chorale" ? { state: "na", basis: "a chorale is one section" }
-    : r.sections > 1 ? { state: "checked", basis: `${r.sections} sections, entered from the editions` } : { state: "missing", basis: "none recorded" };
-  prof.cadences = r.cadences > 0 ? { state: "program", basis: `${r.cadences} found by the game's finder` } : { state: "missing", basis: "none found" };
-  prof.ornaments = r.ornaments ? { state: "checked", basis: "from the printed edition" } : { state: "na", basis: "none recorded (the piece may have none)" };
-  prof.articulation = coll === "chorale" ? { state: "na", basis: "sung chorale" }
-    : r.articulation ? { state: "checked", basis: "researched (instrument project)" } : { state: "missing", basis: "not researched" };
-  prof.source = r.credit ? { state: "checked", basis: "credit line in the score file" } : { state: "missing", basis: "no credit line" };
+  const wtc = coll === "wtc", wtcF = wtc && tex === "fugue";
+  // PROVISIONAL provenance, set per collection from what the decision log says (WTC entries: Ledbetter, D137/D197; WTC
+  // sections: editions). Stage 3b traces each fact to its import script or D-row and replaces this.
+  prof.form = { state: wtc ? "hand" : "script", basis: wtc ? "the edition's own titles (Prelude / Fugue)" : texBasis };
+  prof.basics = r.key && r.voices && r.bars ? { state: "notes", basis: "key, voices and bars read off the notes" } : { state: "missing", basis: "key, voices or bars absent" };
+  if (["fugue", "canon", "invention"].includes(tex)) prof.entries = E > 0 ? { state: wtcF ? "hand" : "script", basis: wtcF ? `${E} entries (WTC: Ledbetter-checked, D137/D197)` : `the game's finder: ${E} entries` } : { state: "missing", basis: "the finder has found no entries" };
+  if (tex === "fugue") prof.countersubject = r.countersubjects > 0 ? { state: wtcF ? "hand" : "script", basis: `${r.countersubjects} recorded` } : { state: "unclear", basis: "zero: none, or never looked" };
+  if (coll !== "chorale") prof.sections = r.sections > 1 ? { state: wtc ? "hand" : "script", basis: `${r.sections} sections, ${wtc ? "entered from the editions" : "a script's reading"}` } : { state: "unclear", basis: "1 may mean one section or never divided" };
+  prof.cadences = r.cadences > 0 ? { state: "script", basis: `${r.cadences} found by the game's finder` } : { state: "missing", basis: "none found" };
+  prof.source = r.licence ? { state: "notes", basis: "edition and licence named in the score file" } : { state: "missing", basis: "no licence named" };
   const k = {};
   k.form = tex === "free" || texState === "default" ? { value: tex, confidence: "unknown", source: "machine", cite: "default: nobody has looked" }
     : { value: tex, confidence: texState === "checked" ? "certain" : "likely", source: texState === "checked" ? "editor" : "machine", cite: texBasis };
@@ -113,7 +124,7 @@ const pieces = inv.pieces.map((r) => {
   if (r.articulation) k.articulation = { value: true, confidence: "certain", source: "session", cite: "instrument project (docs/INSTRUMENT-PROJECT.md)" };
   const rec = {
     id: r.id,
-    work: { bwv: bwvMain, ...(part ? { part } : {}), group: groupOf(+bwvMain.replace(/\D/g, "")) },
+    work: { bwv: bwvMain, ...(part ? { part } : {}), group: groupOf(+bwvMain.replace(/\D/g, "")) || "unknown" },
     title: r.title || r.id,
     ...(coll === "wtc" && r.gameName && r.gameName.en && r.kind === "fugue" ? { inventedName: r.gameName.en } : {}),
     family: FAMILY[coll] || "keyboard",
@@ -129,6 +140,7 @@ const pieces = inv.pieces.map((r) => {
     knowledge: k,
     profile: prof,
   };
+  rec.tier = tierOf(prof);
   if (!rec.game.defaultSound) delete rec.game.defaultSound;
   const dm = (byHash[noteHash[r.id]] || []).filter((x) => x !== r.id);
   const dt = coll === "chorale" ? (byTitle[norm(r.title)] || []).filter((x) => x !== r.id && !dm.includes(x)) : [];
@@ -147,7 +159,7 @@ for (const g of under.groups) {
     underway.push({
       id: `u:bwv${n}`, work: { bwv: String(n), group: groupOf(n) }, title: w.title, family: g.family, collection: g.collection, texture: g.texture,
       status: { stage: g.stage, pct: g.pct, evidence: g.evidence }, note: g.note.slice(0, 280),
-      profile: Object.fromEntries(FACTS.map((f) => [f, { state: "missing", basis: "not in the game yet" }])),
+      profile: Object.fromEntries(FACTS.map((f) => [f, { state: "missing", basis: "not in the game yet" }])), tier: "holes",
     });
   }
 }
@@ -176,18 +188,19 @@ const works = bwvList.works.map((w) => {
   return { n: w.n, title: String(w.title).slice(0, 200), group: groupOf(w.n), coverage, ...(ps.length ? { pieces: ps.length } : {}), ...(movements ? { movements } : {}), ...(w.bd ? { bd: w.bd } : {}) };
 });
 
-// ---- holes: per collection, per fact, how many apply and how many we hold ----
+// ---- holes: per collection, per fact, how many pieces it applies to and how we hold them ----
 const holes = {};
 for (const p of pieces) {
   const h = holes[p.collection] || (holes[p.collection] = { _n: 0 });
   h._n++;
   for (const f of FACTS) {
-    const e = p.profile[f], c = h[f] || (h[f] = { applies: 0, held: 0, checked: 0, missing: 0, deflt: 0 });
-    if (e.state === "na") continue;
+    const e = p.profile[f];
+    if (!e) continue; // does not apply
+    const c = h[f] || (h[f] = { applies: 0, hand: 0, notes: 0, script: 0, unclear: 0, missing: 0 });
     c.applies++;
-    if (e.state === "checked") { c.held++; c.checked++; } else if (e.state === "program") c.held++;
-    else if (e.state === "missing") c.missing++; else if (e.state === "default") c.deflt++;
+    c[e.state]++;
   }
+  p.tier = tierOf(p.profile);
 }
 
 const catalogue = {
@@ -201,34 +214,43 @@ if (errs.length) { console.error(errs.slice(0, 30).join("\n")); console.error(`$
 fs.writeFileSync(path.join(ROOT, "docs/catalogue/catalogue.json"), JSON.stringify(catalogue));
 
 // ---- the page: compact data into the template ----
-const STATE_CH = { checked: "C", program: "P", default: "D", missing: "M", na: "-" };
 const compact = [...pieces, ...underway].map((p) => {
-  const dev = p.status.stage;
+  const k = p.knowledge || {};
   const o = {
     id: p.id, t: p.title, c: p.collection, f: p.family, x: p.texture, b: p.work.bwv + (p.work.part ? "/" + p.work.part : ""),
-    st: dev, pct: p.status.pct, ev: p.status.evidence[0], pf: FACTS.map((f) => STATE_CH[p.profile[f].state]).join(""),
-    pb: Object.fromEntries(FACTS.filter((f) => p.profile[f].state !== "na").map((f) => [f, p.profile[f].basis])),
+    st: p.status.stage, pct: p.status.pct, ev: p.status.evidence[0],
+    pf: Object.fromEntries(FACTS.filter((f) => p.profile[f]).map((f) => [f, HOLD_CH[p.profile[f].state]])),
+    pb: Object.fromEntries(FACTS.filter((f) => p.profile[f]).map((f) => [f, p.profile[f].basis])),
+    tier: p.tier || "holes",
   };
   if (p.inventedName) o.n = p.inventedName;
   if (p.voices) o.v = p.voices;
   if (p.key) o.k = p.key;
   if (p.bars) o.bars = p.bars;
-  if (p.meter) o.m = p.meter;
   if (p.status.tab) o.tab = p.status.tab;
-  if (p.source) { o.lic = p.source.licence; if (p.source.edition) o.cr = p.source.edition; }
-  if (p.knowledge && p.knowledge.entries) o.ent = p.knowledge.entries.value;
-  if (p.knowledge && p.knowledge.subject) o.sc = p.knowledge.subject.confidence;
-  if (p.knowledge && p.knowledge.countersubject) o.cs = 1;
+  if (p.source) { o.lic = p.source.licence; if (p.source.edition) o.cr = p.source.edition.slice(0, 160); }
+  o.kn = {
+    subject: k.subject ? (k.subject.confidence === "likely" ? "m" : "d") : undefined,
+    cs: k.countersubject ? "m" : undefined,
+    sec: k.sections ? "s" : undefined,
+    cad: k.cadences ? "m" : undefined,
+    orn: k.ornaments ? "e" : undefined,
+    art: k.articulation ? "s" : undefined,
+  };
+  for (const kk of Object.keys(o.kn)) if (!o.kn[kk]) delete o.kn[kk];
+  if (k.entries) o.ent = k.entries.value;
   if (p.duplicates) { if (p.duplicates.identicalMusic) o.dm = p.duplicates.identicalMusic; if (p.duplicates.sameTitle) o.dt = p.duplicates.sameTitle; }
   if (p.note) o.note = p.note;
   return o;
 });
+const worksLite = works.map((w) => ({ n: w.n, t: w.title, c: w.coverage, ...(w.pieces ? { p: w.pieces } : {}), ...(w.movements ? { m: w.movements } : {}), ...(w.bd ? { bd: w.bd } : {}) }));
 const data = {
-  at: new Date().toISOString().slice(0, 10), live: version, commit, coll: COLL_LABEL, facts: FACT_LABEL, factKeys: FACTS, map,
-  worksSource: catalogue.worksSource, pieces: compact, works, holes,
+  from: "inventory.json + underway.json + bwv-list.json", at: new Date().toISOString().slice(0, 10), live: version, commit,
+  coll: COLL_LABEL, facts: FACT_LABEL, map, worksSource: catalogue.worksSource, pieces: compact, works: worksLite,
 };
 const tpl = fs.readFileSync(path.join(ROOT, "docs/catalogue/page.template.html"), "utf8");
 if (!tpl.includes("/*DATA*/")) throw new Error("no DATA block in page.template.html");
 fs.writeFileSync(path.join(ROOT, "docs/catalogue/catalogue.html"), tpl.replace(/\/\*DATA\*\/[\s\S]*?\/\*END\*\//, () => `/*DATA*/${JSON.stringify(data)}/*END*/`));
 const cov = works.reduce((a, w) => ((a[w.coverage] = (a[w.coverage] || 0) + 1), a), {});
-console.log(`catalogue: ${pieces.length} pieces, ${underway.length} underway, ${works.length} works ${JSON.stringify(cov)}; schema OK; page written`);
+const tiers = pieces.reduce((a, p) => ((a[p.tier] = (a[p.tier] || 0) + 1), a), {});
+console.log(`catalogue: ${pieces.length} pieces ${JSON.stringify(tiers)}, ${underway.length} underway, ${works.length} works ${JSON.stringify(cov)}; schema OK; page written`);

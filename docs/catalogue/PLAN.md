@@ -1,4 +1,4 @@
-> **Stage 3 stopped (5 Dec 2026, owner's order: this account now does DUB only).** Done: BWV list parsed (bwv-list.json, 1128 works, Wikipedia, Bach Digital pending), underway.json, schema extended (profile, duplicates), build.cjs + validate.cjs written; **build.cjs does not yet pass the schema** (voices above 12 in some pieces; BWV strings like "36(2)", "70 & 70a"), and page.template.html is still the mock-up copy. Not published.
+> **Stage 3 built (5 Dec 2026).** `node tools/catalogue/build.cjs` writes catalogue.json + catalogue.html; `node tools/catalogue/check.cjs` runs the page checks (all pass). Provenance is provisional per collection (stage 3b, tracing each fact, not done). Bach Digital pending on every check. Published as a private artifact.
 
 # Project Schmieder, Stage 2: the plan
 
