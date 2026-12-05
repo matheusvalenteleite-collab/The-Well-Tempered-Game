@@ -20,7 +20,7 @@ Hasse 2 (5 Dec, D1661): the skip already exists (the optional REPEAT key, develo
 ## Standing (Pieces): the owner's stars, docs/owner/STARS.md (owner, 5 December 2026)
 When the owner calls a piece promising, add it to docs/owner/STARS.md with his words; starred pieces go first through print check, voice split and dressing. First two: English Suite 3 Prelude (the long zoom-out camera, keep it) and English Suite 6 Gigue.
 
-## To do (Pieces, voices, high): suite gigues and other three-part movements imported as two voices (owner, 5 December 2026)
+## Building (Pieces, voices, high; Spitta, Sonnet, branch claude/suite-voice-split, D1730-D1739): suite gigues and other three-part movements imported as two voices (owner, 5 December 2026)
 The owner: "many pieces which are obviously three-part sinfonias like the gigues in most partitas and suites, were mistreated as two voice." Checked: every suite movement of batch 1 (BWV 806-811, 812-815, 817, 825-830; D1540) is in data/touch/more-bach.json with 2 voices, one per staff, because the source files are two-staff keyboard scores. Action: split each staff into its real voices (the fugal gigues first: three voices, sometimes four), as done for the WTC; machine-check the split against the print; fold into stage 2 (Repair) of the ALL-BACH plan so later imports split by texture, not by hand.
 
 ## Idea (Listen mode): mixers and effects, as in the Ableton mode (owner, 5 December 2026)
@@ -29,7 +29,7 @@ The owner: "listen mode will have kinds of mixers and effects options, like our 
 (Original note:)  as players' default (owner: "B better: make it default", D1642; Agricola 2 builds, 5 December 2026)
 Five A/B clips (Invention 1 harpsichord and piano, Sinfonia 2, Duet 1 and Prelude II/2 on traverso): https://claude.ai/artifact/4hCJ8Bf3hH6vF4d7DXj5GM. B = the figure rules, note lengths only (no notes, no loudness). To try in the game: developer view, piece card, READING chip, READING: FIGURE RULES (TRIAL). If approved: make it the default reading for these pieces for players (D1580-D1589; docs/research/thin-textures/ROUND-2-HANDOFF.md).
 
-## To do (Game, high): "Rate your experience" on the score screen (owner, 5 December 2026)
+## Designing (Game, high; Burney, Sonnet, branch claude/rate-experience, D1740-D1749): "Rate your experience" on the score screen (owner, 5 December 2026)
 The owner: "add to the score screen, a 'Rate your experience' bit where any player who finishes a piece up until the end is able to choose between 1 to 5 stars, and that decision is logged in somewhere handled by the feedback people. This will be important in the long run to get more specialised feedback from me." Only after a piece played to the end; one optional tap, never in the way of the next play; each rating logged with piece, voice, sound, tempo, version, date. The log's owner: the coordinator (no feedback team yet). Open before building: where the log lives (the game is a static site with no server) and a privacy line (no names, no tracking). Design note and prototype first; builder slot after the strings and the trial page. Filed from Tureck (second account).
 
 ## Building (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026; again 5 Dec: "it's a mess!!! ... even more with the introduction of suites and partitas"; owner chose layout A, drill down, D1671; Kirnberger, Sonnet, building on claude/more-bach-redesign)
