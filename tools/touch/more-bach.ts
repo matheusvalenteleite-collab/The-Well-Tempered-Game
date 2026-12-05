@@ -2848,7 +2848,7 @@ const CU3_CANTUS: Spec[] = [
 
 /**
  * D1682: batch 2, works with no Mutopia file, from PDMX MusicXML (CC0, MuseScore users' notes; data/sources/bach-<bwv>/pdmx/). Every note the file holds, MORE tab only, PROVISIONAL
- * UNTIL ORNAMENT CHECK. BWV 953 (Fugue in C, three parts), 914 (Toccata in E minor), 917 (Fantasia in G minor), 927, 929, 931 (little preludes), 961 (Fughetta in C minor).
+ * UNTIL ORNAMENT CHECK. BWV 953 (Fugue in C, three parts), 914 (Toccata in E minor), 917 (Fantasia in G minor), 927, 929, 931 (little preludes), 961 (Fughetta in C minor); D1683: 904 (Fantasia in A minor), 902 (Prelude and Fughetta in G), 925 (Prelude in D minor).
  */
 const PDMX_B2: Spec[] = [
   {
@@ -2892,6 +2892,25 @@ const PDMX_B2: Spec[] = [
     dir: "bach-961", mutopia: 0, xml: "4575288.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/17996632/scores/4575288",
     xmlParts: [0, 1], xmlRanges: [[1, 27]], xmlVoices: ["0:1:1", "1:1:1"], voiceNames: ["Upper", "Lower"], entries: false, keepOrnaments: true,
     credit: "PDMX · MUSESCORE SCORE 4575288 BY TRENDYJUMP · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  // D1683: BWV 904 (Fantasia), 902 (Prelude and Fughetta) and 925 (Prelude in D minor), from PDMX.
+  {
+    id: "bwv904", collection: "keyboard", number: 210, title: "Fantasia in A minor, BWV 904", short: "FANTASIA A MINOR (904)", bwv: "904", key: "a",
+    dir: "bach-904", mutopia: 0, xml: "5611031.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/30760930/scores/5611031",
+    xmlRanges: [[1, 85]], xmlVoices: ["1:1", "1:2|1:3|1:4", "2:5", "2:6|2:7"], voiceNames: ["Upper", "Upper inner", "Lower", "Lower inner"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 5611031 BY NILIANOFTS1 · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  ...[0, 1].map((i): Spec => ({
+    id: `bwv902-${i + 1}`, collection: "keyboard", number: 211 + i, title: `${["Prelude", "Fughetta"][i]} in G major, BWV 902`, short: `${["PRELUDE", "FUGHETTA"][i]} G MAJOR (902)`, bwv: `902/${i + 1}`, key: "G",
+    dir: "bach-902", mutopia: 0, xml: "4938215.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/20144407/scores/4938215",
+    xmlParts: [0, 1, 2], xmlRanges: [[[1, 33], [34, 93]][i] as [number, number]], xmlVoices: ["0:1:1", "1:1:1", "2:1:1"], voiceNames: THREE_PARTS, entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 4938215 BY QUINTIN MORENO · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  })),
+  {
+    id: "bwv925", collection: "little", number: 19, title: "Prelude in D minor, BWV 925", short: "PRELUDE D MINOR (925)", bwv: "925", key: "d",
+    dir: "bach-925", mutopia: 0, xml: "4698251.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/9008147/scores/4698251",
+    xmlParts: [0, 1, 2, 3], xmlRanges: [[1, 18]], xmlVoices: ["0:1:1", "1:1:1", "2:1:1", "3:1:1"], voiceNames: ["Voice 1", "Voice 2", "Voice 3", "Voice 4"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 4698251 BY TEMPOVALUED · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
   },
 ];
 

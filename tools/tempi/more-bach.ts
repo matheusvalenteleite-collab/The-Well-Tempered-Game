@@ -96,6 +96,8 @@ const REFERENCE: Record<string, number> = {
   "bwv929": 76,
   "bwv931": 72,
   "bwv961": 84,
+  // D1683: editorial guesses (quarter notes a minute; the 3/8 fughetta by its eighths in threes).
+  "bwv904": 72, "bwv902-1": 80, "bwv902-2": 96, "bwv925": 88,
   "bwv895-1": 80,
   "bwv895-2": 72,
   "bwv944-1": 60,

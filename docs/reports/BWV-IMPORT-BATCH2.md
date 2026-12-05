@@ -1,6 +1,6 @@
 # BWV import, batch 2 (rest of keyboard): running list
 
-**Report (27 pieces in):** 27 pieces in the MORE tab, developer only, provisional: 910, 914, 917, 924, 926-929, 931, 933-943, 952, 953, 961, 895 (2), 944 (2).
+**Report (31 pieces in):** 31 pieces in the MORE tab, developer only, provisional: 902 (2), 904, 910, 914, 917, 924, 925, 926-929, 931, 933-943, 952, 953, 961, 895 (2), 944 (2).
 CC BY-SA 3.0 (share-alike) ones: 924, 933-944; the rest Public Domain or CC0. No note added anywhere.
 `SKIP_KEEPS_DURATION` flag added to `tools/wtc/lily.py` (off for all earlier pieces).
 `more-bach.ts` does not rebuild identically here: new pieces are merged into the committed JSON, nothing else changes.
@@ -23,13 +23,17 @@ Not yet compared with a second source (PDMX); repeats and metre are as printed.
 | 953 Fugue C | PDMX 6372769 (Francesco Forti) | CC0 | in (D1682); 2nd score differs in bars 2, 8, 10, 19, 22, 32 |
 | 961 Fughetta C minor | PDMX 4575288 (TrendyJump) | Public Domain | in (D1682); whole work not verified against a print; 2nd row identical, not independent |
 | 952 Fugue C | Mutopia 254 | Public Domain | in |
+| 904 Fantasia A minor | PDMX 5611031 (Nilianofts1) | CC0 | in (D1683); fugue BWV 904/2 has no licensed source; no second witness |
+| 902 Prelude and Fughetta G | PDMX 4938215 (Quintin Moreno) | Public Domain | in (D1683), two pieces; file labelled "902a", prelude version unchecked; no second witness |
+| 925 Prelude D minor | PDMX 4698251 (TempoValued) | Public Domain | in (D1683); whole work NOT verified against a print; no second witness |
+| 916 | no PDMX row found | | no source |
 | 903, 906, 930, 951, 971, 825-830 | earlier batches | | already in |
-| 831 French Overture; 904 (and 902, 916, 925 if found) | PDMX CC0 rows seen | CC0 | to do |
+| 831 French Overture | PDMX 5103414 (E. J. Maurath) | CC0 in metadata (CSV `license_conflict` true) | eligible; not started (whole suite, 931 bars, would need splitting by movement) |
 | 818-824, 894, 896-901, 905, 907-909, 911-913, 915, 918-923, 932, 945-951, 954-960, 962 | none found so far | | no source |
 
 ## Handoff (for the next session)
 
-**State:** branch `claude/batch2-keyboard`, last data commit 94a8718f. 27 pieces in, 354 pieces in `more-bach.json`. D1680-D1682 used; **next free is D1683** (range D1680-D1699). tsc clean, full tests 2317/2317 at 94a8718f.
+**State:** branch `claude/batch2-keyboard`, D1683 commit is the latest (see git log). 31 pieces in, 358 in `more-bach.json`. D1680-D1683 used; **next free is D1684** (range D1680-D1699). tsc clean, full tests 2317/2317 at 94a8718f.
 
 **Share-alike (CC BY-SA 3.0):** 924 and 933-944 (944 is two pieces: fantasia and fugue). Their SOURCE.md files carry the licence and attribution. Flag before anything ships beyond the developer MORE tab. All other pieces are Public Domain or CC0. No CC BY-NC or unknown licence is used.
 
@@ -44,11 +48,9 @@ Not yet compared with a second source (PDMX); repeats and metre are as printed.
 6. Update tests: d343 (+n), more-bach.test.ts (LITTLE, totals, section counts, fugal list), d363 WITH_BAND, d640 totals and d952 hand-overs (take from the failure), d1101 order list, d1682 test.
 
 **Next (not started):**
-- 831 French Overture: PDMX row 5103414 (1146 bars, CC0 in the CSV but `license_conflict` is True: check the metadata licence first; skip if not CC0/PD).
-- 904 Fantasia: PDMX row 5611031 (85 bars, CC0; fantasia only, the fugue needs its own source).
-- 902 Prelude and Fughetta: PDMX row 4938215 (93 bars, PD).
-- 925 Praeludium: PDMX row 4698251 (18 bars, PD; only "Praeludium ex d", may not be the whole work). 916 if a row is found.
-- These fetches (`fetch1.py` into scratchpad `raw4`) had not returned; refetch with Zenodo single-id fetch if missing.
+- 831 French Overture: metadata says cc-zero and public domain, so it may be imported. The file is one part, 2 staves, 931 measures with 6 repeats and 3 endings, probably all 11 movements: split by movement as the BWV 816 import did. Not started.
+- 916: no PDMX row found.
+- Checks for the owner or a later session: 925 against a print (whole work?), 902's prelude version.
 - Second-witness comparison for the Mutopia pieces against PDMX (`tools/suites/align.py`).
 - "No source" list above stays unless a licensed free source turns up.
 

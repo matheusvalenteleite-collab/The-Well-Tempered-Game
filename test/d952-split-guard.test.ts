@@ -20,6 +20,7 @@ const KNOWN: Record<string, [number, string]> = {
   // D1127: read in the notes: five in variation 15 (bars 120-128), where Bach breaks the ground up among the voices; the rest voices re-entering near the note another left (bars 75, 255, 269, 271). Metzger's file keeps each line on its own voice.
   bwv582: [9, "variation 15's ground broken among the voices, and fugue voices re-entering near another's last note"],
   "bwv944-2": [10, "fugue's runs passed hand to hand as written (D1681; hand-overs counted, not yet read against the print)"],
+  "bwv902-1": [8, "prelude's runs passed hand to hand as written (D1683; hand-overs counted, not yet read against the print)"],
   bwv914: [37, "toccata's runs passed hand to hand as written (D1682; hand-overs counted, not yet read against the print)"],
   bwv910: [9, "toccata's runs and arpeggios passed hand to hand as written (D1680; hand-overs counted, not yet read against the print)"],
   "bwv998-2": [5, "broken-chord episodes passing between the fugue's voices (bars 55, 63)"],

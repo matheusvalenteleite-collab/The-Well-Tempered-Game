@@ -400,6 +400,7 @@ function moreBachSounds(): Record<string, string> {
     "bwv929": "harpsichordSampled",
     "bwv931": "harpsichordSampled",
     "bwv961": "harpsichordSampled",
+    "bwv904": "harpsichordSampled", "bwv902-1": "harpsichordSampled", "bwv902-2": "harpsichordSampled", "bwv925": "harpsichordSampled",
     "bwv895-1": "harpsichordSampled",
     "bwv895-2": "harpsichordSampled",
     "bwv944-1": "harpsichordSampled",
