@@ -82,7 +82,23 @@ test("D1480: the 85% rule: a WTC fugue under 85% of the centre is kept apart, fr
   const c = R.rangeOf("wtc1f01").centre;
   assert.equal(R.keptApart(true, R.rateOfBpm(c, R.bpmAtRate(c, 0.85))), R.rateOfBpm(c, R.bpmAtRate(c, 0.85)) < 0.85);
   const app = src("src/bench/BenchApp.tsx");
-  assert.match(app, /const apart = keptApart\(isWtcFugue\(f\.id\), playedRate\);/);
+  assert.match(app, /const apart = keptApart\(isWtcFugue\(f\.id\), shareOfNormal\(f\.id, playedRate\)\);/);
+});
+
+test("D1494: kept apart counts against the NORMAL tempo, not the tempo a FAST-opening piece opens on", async () => {
+  const { OPENING_STEP, TEMPO: T } = await import("../src/touch/tempi.ts");
+  const id = Object.keys(OPENING_STEP).find((k) => OPENING_STEP[k] === "fast" && T[k] && tempoOf(k) > T[k].normal * 1.2);
+  assert.ok(id, "a fast-opening WTC fugue exists");
+  const normal = T[id!].normal, c = tempoOf(id!);
+  // a run AT the normal tempo is a rate under 1 over the fast centre, yet counts in full
+  assert.ok(R.shareOfNormal(id!, normal / c) >= 0.99 && R.shareOfNormal(id!, normal / c) <= 1.01);
+  assert.equal(R.keptApart(true, R.shareOfNormal(id!, normal / c)), false);
+  // under 85% of normal is kept apart; at the centre it counts
+  assert.equal(R.keptApart(true, R.shareOfNormal(id!, (normal * 0.8) / c)), true);
+  assert.equal(R.keptApart(true, R.shareOfNormal(id!, 1)), false);
+  // a piece that opens on its normal tempo: unchanged (share = rate)
+  const plain = Object.keys(T).find((k) => OPENING_STEP[k] !== "fast")!;
+  assert.equal(R.shareOfNormal(plain, 0.8), 0.8);
 });
 
 test("D1480: pre-made sounds keep SLOW · NORMAL · FAST: the nearest step to any rate, exactly a step's tempo", () => {
