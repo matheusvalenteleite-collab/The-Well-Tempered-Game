@@ -1434,3 +1434,10 @@
 .tb-more-go { font: 10px var(--tg-pixel); color: var(--tg-muted); }
 .tb-more-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px 14px; }
 .tb-more-chip { font: 9px var(--tg-pixel); min-height: 40px; padding: 0 12px; background: var(--tg-box); border: 2px solid var(--tg-shine); color: var(--tg-shine); cursor: pointer; }
+/* D1740: RATE YOUR EXPERIENCE, a quiet row between the score and AGAIN. */
+.tb-rate { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px auto 6px; flex-wrap: wrap; }
+.tb-rate-label { font-family: var(--tg-pixel); font-size: 8px; letter-spacing: 1px; color: var(--tg-muted, #9a93a8); }
+.tb-rate-stars { display: inline-flex; gap: 2px; }
+.tb-rate-star { min-width: 40px; min-height: 40px; padding: 0; font-size: 22px; line-height: 1; color: var(--tg-muted, #9a93a8); background: transparent; border: 0; cursor: pointer; opacity: 0.55; }
+.tb-rate-star.on { color: var(--tg-gold, #f2c14e); opacity: 1; }
+.tb-rate-send { padding: 4px 8px; font-family: var(--tg-pixel); font-size: 7px; color: var(--tg-muted, #9a93a8); background: transparent; border: 1px solid var(--tg-muted, #9a93a8); cursor: pointer; }
