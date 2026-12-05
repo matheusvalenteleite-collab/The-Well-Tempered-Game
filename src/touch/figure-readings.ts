@@ -1,14 +1,13 @@
 /**
- * D1584 (trial, the developer view only): FIGURE RULES, the thin-texture figure engine's readings (tools/touch/thin/
+ * D1584, D1650 (the players' default reading for the pieces it serves; the READING chip in the piece's card chooses THE GAME'S instead): FIGURE RULES, the thin-texture figure engine's readings (tools/touch/thin/
  * figure-engine.py, D1581; docs/research/thin-textures/ROUND-2-PLAN.md) for the WTC preludes it serves, the Inventions,
  * Sinfonias and Duets. Lengths only: marks, slurs and breaths, never a note added or removed and no level tied to the score
  * (whole-reading.ts bandDb skips a lengthsOnly reading's mark and slur loudness). Chosen per device in the piece's card
- * (PlayPop: READING), where the owner plays, never behind a settings switch; players hear nothing of it (unlocked() only).
+ * (PlayPop: READING), where the owner plays, never behind a settings switch; D1650: on for every player unless the chip says otherwise.
  * Each family its own values (D1583): the modern sounds (NOT_PERIOD: PIANO, STRING CONSORT, ...; D1188) the modern values,
  * the plucked bands the plucked ones (no slurs: a fresh pluck per note, breaths only), every other sound the period values.
  */
 import type { Reading } from "./readings.ts";
-import { unlocked } from "../bench/unlock.ts";
 
 export const FIGURES_KEY = "tb-figures-v1";
 /** D1583: the bands of plucked strings alone (a fresh pluck per note). */
@@ -25,14 +24,13 @@ export function loadFigureReadings(): Promise<void> {
   return loading;
 }
 let chosen: boolean | null = null;
-/** Whether this device plays by FIGURE RULES (the developer view only; stored per device). */
+/** D1650: whether this device plays by FIGURE RULES: the default for every player (stored "0" = the player chose THE GAME'S). */
 export function figuresChosen(): boolean {
-  if (!unlocked()) return false;
   if (chosen === null) {
     try {
-      chosen = localStorage.getItem(FIGURES_KEY) === "1";
+      chosen = localStorage.getItem(FIGURES_KEY) !== "0";
     } catch {
-      chosen = false;
+      chosen = true;
     }
     if (chosen) void loadFigureReadings();
   }
