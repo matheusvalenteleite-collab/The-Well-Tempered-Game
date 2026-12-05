@@ -2,6 +2,8 @@
 
 Newest first within each line; not updated routinely. Live version: see `src/bench/version.ts`.
 
+**Release steps (D1721):** each deploy bumps `src/bench/version.ts` AND adds one entry at the top of `WHATS_NEW` in `src/bench/whats-new.ts` (`p`: 1-3 plain lines a player cares about; `d`: developer-view lines). Skip internal, test and docs-only changes.
+
 ## Released and pending (as of 24 Nov 2026)
 - **Live:** WTC 3.87 (5 Dec): FIGURE RULES' default is now per piece and sound family: THE GAME'S on wtc1p05, p18, p22, p23 and bwv774 (every family) and on the modern sounds for ten density-flagged pieces; FIGURE RULES elsewhere. The READING chip still switches any piece and marks the default (D1780-D1783; docs/research/thin-textures/PER-PIECE-DEFAULT.md).
 - **Was live:** WTC 3.86 (5 Dec): FIGURE RULES (Agricola's thin-texture reading, lengths only) is the default reading on the 56 pieces it serves; the READING chip in the piece's card lets players choose THE GAME'S (D1650-D1651).
