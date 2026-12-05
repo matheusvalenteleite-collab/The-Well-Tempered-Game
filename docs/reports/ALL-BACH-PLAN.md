@@ -38,7 +38,7 @@ Stages 1-2 are cheap and fast; 3 is the volume job; 4-5 are where the owner's ta
 | 3 | Organ trio sonatas 525-530 + chamber trio sonatas 1036-1040 | 11 | true three-voice counterpoint: the ideal fit for two thumbs and a band |
 | 4 | Organ: Orgelbüchlein rest, Great Eighteen, free preludes and fugues 531-582 | about 100 | Mutopia files confirmed; few ornaments |
 | 5 | Orchestral and concertos: Brandenburgs, orchestral suites, violin concertos | 17 | band engine already runs 6-8 voices |
-| 6 | Sonatas with keyboard: violin, gamba, flute 1014-1035; and the solos 1001-1013 (violin, cello, flute) | 35 | needs the strings and flute work to be ready; solos: how two thumbs share one line is designed first |
+| 6 | Sonatas with keyboard: violin, gamba, flute 1014-1035; and the solos 1001-1013 (violin, cello, flute) | 35 | needs the strings and flute work to be ready; solos: the player plays every note, no band (owner); only which thumb takes which note is designed |
 | 7 | Cantatas: pilot of 10, then the rest (choruses, contrapuntal arias; no secco recitatives) | 200 | biggest gap; files exist for all; needs licence yes |
 | 8 | Other vocal: motets, Magnificat, Passions, secular cantatas | about 40 | needs a new file reader |
 | 9 | Print only: canons, Neumeister, additions | about 55 | no free files |
