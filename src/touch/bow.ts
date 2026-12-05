@@ -294,6 +294,8 @@ export interface OutBow {
   dir: -1 | 0 | 1;
   stillMs: number;
   colour: number;
+  /** D1470 (MECH.freeBow): the bow's level as it gives way (dB against today's); else 0. */
+  db?: number;
 }
 /** The bow giving way, read from its tracker at the landing (none: no bow there, today's join). */
 export const outBowOf = (b: BowTracker | undefined, t: number): OutBow | null => (b ? { moving: b.moving(t), dir: b.dir, stillMs: b.stillMs(t), colour: b.colour(t) } : null);
@@ -310,4 +312,121 @@ export function joinOf(out: OutBow | null, inDir: -1 | 0 | 1, sinceMs: number): 
   if (inDir === 0) return sinceMs >= BOW_TURN.joinDecideMs ? { kind: "change", aud: 1 } : { kind: "pending" };
   if (inDir === out.dir) return { kind: "carry" };
   return { kind: "change", aud: turnAudibility(out.stillMs + sinceMs) };
+}
+
+/**
+ * D1470-D1479, THE FREE BOW (MECH.freeBow: the developer view's STRING CONSORT; docs/design/STRINGS-FREE-EXPRESSION.md). D1383 lifted
+ * D508's cap: the player's own loudness is free. The bow's speed is now the note's LOUDNESS as well as its colour, one rising curve
+ * (a faster bow is louder and fuller; a slower one softer and airier), over FREE_BOW's range (about 18 dB): the way a violinist's
+ * bow speed makes the sound (Galamian's sounding point, speed and weight; Flesch). A thumb held still keeps its level for REST_AFTER_S,
+ * then the note settles softer (a bow drawn more and more slowly), never silent. The bar is the bow's length: its end stops the bow,
+ * so a loud stroke must turn sooner (a bow change), as on a violin. A small up-and-down rock of the holding thumb is the left hand's
+ * vibrato, the pitch following the thumb itself (vibFollow). Never a note added; never judged or scored.
+ */
+export const FREE_BOW = {
+  /** dB against today's sound at the bow speeds still, slow, normal, full and top (bar widths a second: BOW). */
+  dbStill: -8,
+  dbSlow: -4,
+  dbNormal: 0,
+  dbFull: 8,
+  dbTop: 10,
+  top: 4,
+  /** A level rising, falling while the bow moves, settling once still (s). */
+  riseTau: 0.07,
+  fallTau: 0.2,
+  restTau: 1.1,
+  /** A still thumb holds its level this long before it settles (a fast line tapped without sway keeps its level). */
+  restAfterS: 0.45,
+  /** A lifted line's level drifts back to today's over this (s) before its next détaché note takes it. */
+  relaxTau: 1.5,
+  /** The vibrato: cents per px of the thumb's rock about its own centre (followed over centreTau s), at most vibMax; under jitterPx nothing. */
+  vibCentsPerPx: 4,
+  vibMax: 40,
+  centreTau: 0.2,
+  jitterPx: 0.8,
+} as const;
+
+/** D1470: the level (dB against today's) a bow speed asks for: one rising curve, log-linear between FREE_BOW's points. */
+export function levelDbOf(speed: number): number {
+  const F = FREE_BOW;
+  const pts: [number, number][] = [
+    [BOW.still, F.dbStill],
+    [BOW.slow, F.dbSlow],
+    [BOW.normal, F.dbNormal],
+    [BOW.full, F.dbFull],
+    [F.top, F.dbTop],
+  ];
+  if (!(speed > pts[0][0])) return F.dbStill;
+  for (let i = 1; i < pts.length; i++) {
+    const [s1, d1] = pts[i];
+    if (speed <= s1) {
+      const [s0, d0] = pts[i - 1];
+      return d0 + ((d1 - d0) * (Math.log(speed) - Math.log(s0))) / (Math.log(s1) - Math.log(s0));
+    }
+  }
+  return F.dbTop;
+}
+
+/** D1470: the colour (bow.ts layerMix: -1 the pp recording, 1 the ff) at a level: softer airier, louder fuller, the same curve. */
+export function colourOfDb(db: number): number {
+  if (!Number.isFinite(db)) return 0;
+  return db < 0 ? Math.max(-1, db / -FREE_BOW.dbStill) : Math.min(1, db / FREE_BOW.dbFull);
+}
+
+/** D1470: a lifted line's level `ms` after its last note let go: back toward today's (0 dB) over RELAX_TAU. */
+export function relaxDb(db: number, ms: number): number {
+  return db * Math.exp(-Math.max(0, ms) / 1000 / FREE_BOW.relaxTau);
+}
+
+/**
+ * D1470: one held note's free bow: its level from the bow's speed (levelDbOf), smoothed (a rise quick, a fall slower, a still bow's
+ * settling slowest and only after REST_AFTER_S), from `startDb` (a slur's carried level, a détaché note's line level).
+ */
+export class FreeBowLevel {
+  db: number;
+  private t: number;
+  private stillSince: number | null = null;
+  constructor(t0Ms: number, startDb = 0) {
+    this.db = startDb;
+    this.t = t0Ms;
+  }
+  /** The level at tMs for the bow's speed now (bar widths a second), `held` once past MIN_HOLD_S. */
+  step(tMs: number, speed: number, held: boolean): number {
+    const dt = Math.max(0, tMs - this.t) / 1000;
+    this.t = tMs;
+    if (!held) return this.db;
+    const F = FREE_BOW;
+    const still = !(speed > BOW.still);
+    if (!still) this.stillSince = null;
+    else if (this.stillSince === null) this.stillSince = tMs;
+    if (still && tMs - (this.stillSince ?? tMs) < F.restAfterS * 1000) return this.db;
+    const target = levelDbOf(speed);
+    const tau = target > this.db ? F.riseTau : still ? F.restTau : F.fallTau;
+    this.db = target + (this.db - target) * Math.exp(-dt / tau);
+    return this.db;
+  }
+}
+
+/**
+ * D1471: the left hand's vibrato from the holding thumb's height (px, down +): the pitch follows the thumb's rock about its own
+ * slowly-followed centre (up sharper), FREE_BOW.vibCentsPerPx, within ±vibMax; a wobble under jitterPx nothing; a slow drift none.
+ */
+export class VibFollow {
+  private c: number | null = null;
+  private t = 0;
+  cents = 0;
+  push(tMs: number, y: number): number {
+    const F = FREE_BOW;
+    if (this.c === null) {
+      this.c = y;
+      this.t = tMs;
+      return (this.cents = 0);
+    }
+    const dt = Math.max(0, tMs - this.t) / 1000;
+    this.t = tMs;
+    this.c = y + (this.c - y) * Math.exp(-dt / F.centreTau);
+    const d = this.c - y;
+    const a = Math.max(0, Math.abs(d) - F.jitterPx) * Math.sign(d);
+    return (this.cents = Math.max(-F.vibMax, Math.min(F.vibMax, a * F.vibCentsPerPx)));
+  }
 }

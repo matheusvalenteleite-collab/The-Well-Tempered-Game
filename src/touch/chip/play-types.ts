@@ -67,6 +67,8 @@ export interface Play {
    * applied to a bowed note (the bow replaces it).
    */
   bow?: number;
+  /** D1470 (MECH.freeBow): a bowed note's starting level, dB against today's (its line's, or a slur's carried); the bow then sets it (Sounding.bow "level"). */
+  bowDb?: number;
   /** D429: the band's bowed note giving way, at the next note's onset (its end less `tie`), as a bow change or a slur (giveWay). */
   give?: GiveWay;
   /**

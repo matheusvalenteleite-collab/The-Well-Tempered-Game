@@ -219,6 +219,9 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // D1058: a bowed note's bow changes (Sounding.bow "change": bow.ts bowChangeShape) on their own gain.
   const artic = bl ? bag.add(ctx.createGain()) : null;
   if (artic) src = mix.connect(artic);
+  // D1470 (MECH.freeBow): the free bow's level (Sounding.bow "level"), the player's own, from Play.bowDb.
+  const bowDyn = bl && p.bowDb !== undefined ? bag.add(ctx.createGain()) : null;
+  if (bowDyn) (bowDyn.gain.value = 10 ** (p.bowDb! / 20)), (src = src.connect(bowDyn));
   // D346, SOLO VOICES on a phone's speaker (the owner: "too warm and distorted … just a little bit less"):
   // the singers a little lower into the limiter and its soft clip (PHONE_VOICES.trim) and the low mids a
   // little thinner (a gentle dip where the small speaker booms); a computer as before.
@@ -677,10 +680,12 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   else letGo(end);
   let stopped = false;
   let cents = 0;
+  // D1471 (MECH.freeBow): the left hand's vibrato, the thumb's rock (Sounding.bow "vib").
+  let vibC = 0;
   let muffled = false;
   const shape = p.hold ? self.touchShape({ ...xs, vib: xvib ? { depth: xvib, base: finger || lip ? 0 : (pt.vib?.depth ?? 0), finger, lip } : undefined, ...(bvib ? { breathVib: bvib } : {}), ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}), swell: p.hold === "swell", blend: lip ? undefined : blend, trem: p.hold === "trem" ? motor : undefined }, () => !stopped) : undefined;
   const retune = (tc: number, at?: number) => {
-    const off = 2 ** ((cents + (p.detune ?? 0) + (muffled ? -35 : 0)) / 1200);
+    const off = 2 ** ((cents + vibC + (p.detune ?? 0) + (muffled ? -35 : 0)) / 1200);
     for (const x of srcs) x.src.playbackRate.setTargetAtTime(rateFor(x.set, x.m, baseHz * x.mult) * off, Math.max(ctx.currentTime, at ?? 0), tc);
     // D1065: the feedback at the string's pitch, bent and slid with it.
     if (fb) (fb.o1.frequency.setTargetAtTime(baseHz * off, Math.max(ctx.currentTime, at ?? 0), tc), fb.o2.frequency.setTargetAtTime(2 * baseHz * off, Math.max(ctx.currentTime, at ?? 0), tc));
@@ -754,6 +759,15 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   const bowCmd = (cmd: BowCmd) => {
     if (stopped || !bowL) return;
     const now = ctx.currentTime;
+    if (cmd.kind === "level") {
+      if (bowDyn) (bowDyn.gain.cancelScheduledValues(now), bowDyn.gain.setTargetAtTime(10 ** (cmd.db / 20), now, 0.015));
+      return;
+    }
+    if (cmd.kind === "vib") {
+      vibC = cmd.cents;
+      retune(0.012);
+      return;
+    }
     if (cmd.kind === "colour") {
       bowC = cmd.c;
       if (now < biteEnd) setMix(bowC, biteEnd, BOW_ATTACK.biteTau);
