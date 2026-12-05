@@ -138,6 +138,8 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
     case "orchestraOrgan": // D590: the strings carry the lines (the winds and the organ join them by stage)
       return "bowed";
     case "berlinSchool": // D586
+    case "berlinMinimal": // D1812
+    case "detroitTechno": // D1813
       return "synth";
     case "harpsichordSampled":
       return "plucked";
