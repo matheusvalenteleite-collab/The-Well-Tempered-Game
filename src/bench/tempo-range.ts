@@ -19,6 +19,10 @@ export const CEIL_MIN_SHARE = 1.5;
 /** The busiest line's notes a second at the ceiling (the owner's cap on what a thumb is asked). */
 export const CEIL_LOAD = 10;
 export const STEP_SHARE = 0.05;
+/** D1601: a piece whose load cap leaves its top tempo under the recordings' fast end gets its ceiling (a share of the centre) set by hand.
+ *  I/15 (the G major gigue, owner 5 Dec: "slow even at the highest possible tempo"): the cap gave 180% = ♩ 99, 1.19 times the recordings' median (83);
+ *  200% = ♩ 110 is the fast end of the recordings (range 54-109). Nothing else changes. */
+export const CEIL_OVERRIDE: Record<string, number> = { wtc1p15: 2 };
 /** Shades on the bar: the game's own load (D312) and today's FAST limit (D481). */
 export const LOAD_PLAIN = 5.5;
 export const LOAD_BROWN = 7.5;
@@ -45,7 +49,7 @@ export function rangeOf(id: string): TempoRange {
   const centre = tempoOf(id);
   const rec = recordOf(id);
   const busiest = rec && rec.normal > 0 && rec.busiest > 0 ? (rec.busiest * centre) / rec.normal : 0;
-  const ceil = busiest > 0 ? Math.min(CEIL_SHARE, Math.max(CEIL_MIN_SHARE, CEIL_LOAD / busiest)) : CEIL_SHARE;
+  const ceil = CEIL_OVERRIDE[id] ?? (busiest > 0 ? Math.min(CEIL_SHARE, Math.max(CEIL_MIN_SHARE, CEIL_LOAD / busiest)) : CEIL_SHARE);
   const floor = Math.max(FLOOR_SHARE, (MIN_BPM - 0.5) / centre); // the whole-number tempo played is never under ♩ 20
   return {
     centre,
