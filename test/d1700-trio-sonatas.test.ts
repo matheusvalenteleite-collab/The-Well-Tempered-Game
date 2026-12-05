@@ -48,3 +48,35 @@ test("D1700: source folders carry their terms", () => {
     assert.match(t, /provisional/i);
   }
 });
+
+/** D1701, D1702: BWV 525 and 1039 from PDMX (public domain, CC0). Notes of the file at import (rests and graces out, ties joined by the reader). */
+const PDMX: Record<string, { ids: string[]; notes: number[]; credit: RegExp }> = {
+  "525": { ids: ["bwv525-1", "bwv525-2", "bwv525-3"], notes: [1540, 1042, 1208], credit: /PUBLIC DOMAIN · PROVISIONAL/ },
+  "1039": { ids: ["bwv1039-1", "bwv1039-2", "bwv1039-3", "bwv1039-4"], notes: [998, 2175, 497, 2074], credit: /CC0 · PROVISIONAL/ },
+};
+
+test("D1701, D1702: BWV 525 and 1039 are shelves in order, MORE-only, provisional, three voices, nothing added or lost", () => {
+  for (const [bwv, w] of Object.entries(PDMX)) {
+    assert.deepEqual(MORE_BACH.filter((f) => f.id.startsWith(`bwv${bwv}-`)).map((f) => f.id), w.ids);
+    assert.deepEqual(MORE_SECTIONS.find((s) => s.id === `suite${bwv}`)?.ids, w.ids);
+    w.ids.forEach((id, i) => {
+      const f = fugueById(id);
+      assert.equal(liteTabOf(id), "MORE", id);
+      assert.match(f.credit!, w.credit, id);
+      assert.equal(f.voices.length, 3, id);
+      assert.equal(total(f), w.notes[i], id);
+    });
+    assert.match(readFileSync(new URL(`../data/sources/bach-${bwv}/SOURCE.md`, import.meta.url), "utf8"), /provisional/i);
+  }
+});
+
+test("D1701: BWV 525's repeats and bar counts", () => {
+  assert.deepEqual(["bwv525-1", "bwv525-2", "bwv525-3"].map((id) => fugueById(id).bars.length), [58, 30, 64]);
+  assert.equal(fugueById("bwv525-1").repeats, undefined);
+  assert.deepEqual(fugueById("bwv525-2").repeats!.map((r) => [r.fromBar, r.toBar]), [[1, 13], [14, 30]]);
+  assert.deepEqual(fugueById("bwv525-3").repeats!.map((r) => [r.fromBar, r.toBar]), [[1, 32], [33, 64]]);
+});
+
+test("D1702: BWV 1039's movements keep their metres and bar counts", () => {
+  assert.deepEqual(PDMX["1039"].ids.map((id) => [fugueById(id).meter, fugueById(id).bars.length]), [["12/8", 28], ["3/4", 113], ["4/4", 18], ["2/2", 143]]);
+});

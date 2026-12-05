@@ -2823,7 +2823,68 @@ const TRIO_SONATAS_MUTOPIA: Spec[] = [
     credit: "MUTOPIA PROJECT · TYPESET FROM THE EDITION PETERS 8656 · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
   })),
 ];
-const TRIO_SONATAS: Spec[] = [...TRIO_SONATAS_MUTOPIA];
+const TRIO_SONATAS_PDMX: Spec[] = [
+  // D1701: BWV 525 from PDMX (MuseScore scores 115160, 115448, 115603 by one uploader, each marked Public Domain); one organ part, the layers 1:1 (right hand), 2:5 (left), 3:9 (pedal).
+  ...(
+    [
+      ["I. [Allegro]", "115160.mxl", "https://musescore.com/score/115160"],
+      ["II. Adagio", "115448.mxl", "https://musescore.com/score/115448"],
+      ["III. Allegro", "115603.mxl", "https://musescore.com/score/115603"],
+    ] as [string, string, string][]
+  ).map(([name, xml, page], i): Spec => ({
+    id: `bwv525-${i + 1}`,
+    collection: "keyboard",
+    number: 320 + i,
+    title: `Trio Sonata No. 1 in E-flat major, BWV 525: ${name}`,
+    short: `TRIO SONATA 1 ${["I", "II", "III"][i]}`,
+    bwv: `525/${i + 1}`,
+    key: "Eb",
+    dir: "bach-525",
+    mutopia: 0,
+    xml,
+    xmlDir: "pdmx",
+    page,
+    xmlVoices: ["1:1", "2:5", "3:9"],
+    // The file's own repeat signs: II bars 1-13 and 14-30 (bar 14 is a two-eighth upbeat bar of the file), III bars 1-32 and 33-64; I has none.
+    ...(i === 1 ? { repeats: [{ fromBar: 1, toBar: 13 }, { fromBar: 14, toBar: 30 }] } : i === 2 ? { repeats: [{ fromBar: 1, toBar: 32 }, { fromBar: 33, toBar: 64 }] } : {}),
+    voiceNames: ORGAN_THREE,
+    entries: false,
+    keepOrnaments: true,
+    credit: "PDMX · MUSESCORE USER (SCORES 115160, 115448, 115603) · PUBLIC DOMAIN · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+  })),
+];
+const TRIO_SONATAS_1039: Spec[] = [
+  // D1702: BWV 1039 (two flutes and continuo) from PDMX: MuseScore score 1666461, "Flute sound" (CC0), all four movements in one file, the rest bars between them (29, 143) left out.
+  ...(
+    [
+      ["I. Adagio", "G", [[1, 28]], "12/8"],
+      ["II. Allegro ma non presto", "G", [[30, 142]], "3/4"],
+      ["III. Adagio e piano", "e", [[144, 161]], "4/4"],
+      ["IV. Presto", "G", [[162, 304]], "2/2"],
+    ] as [string, string, [number, number][], string][]
+  ).map(([name, key, xmlRanges], i): Spec => ({
+    id: `bwv1039-${i + 1}`,
+    collection: "keyboard",
+    number: 330 + i,
+    title: `Trio Sonata in G major, BWV 1039: ${name}`,
+    short: `TRIO SONATA 1039 ${["I", "II", "III", "IV"][i]}`,
+    bwv: `1039/${i + 1}`,
+    key,
+    dir: "bach-1039",
+    mutopia: 0,
+    xml: "1666461.mxl",
+    xmlDir: "pdmx",
+    page: "https://musescore.com/score/1666461",
+    xmlParts: [0, 1, 2],
+    xmlRanges,
+    xmlVoices: ["0:1:1", "1:1:1", "2:1:1"],
+    voiceNames: ["Flute I", "Flute II", "Continuo"],
+    entries: false,
+    keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 1666461 · CC0 · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+  })),
+];
+const TRIO_SONATAS: Spec[] = [...TRIO_SONATAS_MUTOPIA, ...TRIO_SONATAS_PDMX, ...TRIO_SONATAS_1039];
 
 export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
