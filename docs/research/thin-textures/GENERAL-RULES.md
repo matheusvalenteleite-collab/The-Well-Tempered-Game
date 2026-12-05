@@ -35,6 +35,7 @@ Each rule finds a figure, not an interval. A builder applies them in order. Wher
 ## 3. The rules beyond the figure
 
 - **The two voices contrast.** When one line is slurred, the other is usually detached. *This should come out of the figure rules, never be imposed as a rule of its own* (REVIEW-1). In two-part writing the hands seldom share a touch for long: the treatises' figure rules give this contrast automatically, because the two hands rarely play the same figure at once. **This is the single most useful general rule for two-part pieces**: it makes the two lines audible as two characters, which is what the owner misses when the band "plays robotically".
+- **Three voices (the Sinfonias, `sinfonias/FINDINGS.md`):** the quick notes pass from voice to voice, so the contrast becomes *one voice runs, the other two take the opposite touch*, the inner voice taking whatever the runner is not doing. Exceptions: in BWV 791 the two upper voices share one legato against the bass; BWV 788 and 792 move mostly in eighths and need a **slur-by-threes** rule (new). Rule S matters more here (BWV 792 has 31 entries); in BWV 795 each of the three subjects needs its own touch.
 - **Metre by timing, not loudness.** The first beat of a bar where the harmony changes (not every bar mechanically; REVIEW-1) gets a **lean**: a hair of extra length, or the following note placed a hair late. Couperin's *suspension* (L'art de toucher le clavecin, 1716) is exactly this. It is how a harpsichord, which cannot accent, shows the beat. II/6's revisions strengthen beat 1 (Tomita), which is source support for this.
 - **Breaths at cadences.** At each section cadence the last note is released early, and the new phrase may start a little late. Typically 2-4 per prelude; the profiles list them.
 - **A different touch for each section.** Where the piece changes character (I/2, I/10, I/21; II/3, II/5), the touch changes with it. Within a section, keep it consistent: the treatises say to articulate a figure alike each time it returns. This is rule S, applied to figures as well as subjects.
@@ -80,6 +81,7 @@ Grid-exact timing; a band partner that does not follow the player; identical att
 - **Voice numbers are not hands:** in I/18, I/22 and I/23 the data's voices do not match the hands. Rules must name data voices.
 - **I/15's encoding:** its quick notes are stored as 320-tick triplets. Check them against the print's 24/16 before applying figure counts.
 - **Unverified sources:** Ledbetter is cited only at second hand (Wikipedia); no autograph (P 415, BL Add. 35021) was inspected directly. Bachvereniging (allofbach.com) is a secondary source for II/16 and II/18; Henle/Tomita prefaces are quoted without page numbers. Each profile's section 7 says what is open.
+- `src/touch/character.ts` calls BWV 791's bass "walking"; the source (Dadelsen, BA 5150 preface) calls it lute-like and broken. For the owner or a builder to correct; this research changes no code.
 - Some counts are upper bounds (e.g. I/22's sigh count); the profiles say so.
 
 ## 8. Suggested first prototype (for the owner's ear, with a machine-checked listening page)
