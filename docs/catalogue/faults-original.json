@@ -1,0 +1,1730 @@
+{
+ "note": "The 120 failing pieces of the first repair pass (1 Dec run, 833 pieces), before the rulings of D1620-D1629. Input of tools/catalogue/faults-ruled.cjs.",
+ "pieces": {
+  "wtc1p15": {
+   "family": "Well-Tempered Clavier: preludes",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "1-18",
+     "what": "bars 1-18 last 4 quarter-notes in the data, but the time signature 24/16 makes a bar 6 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    },
+    {
+     "check": "upbeat",
+     "bars": "1",
+     "what": "the first bar (numbered 1, so not a pickup) lasts 4 quarter-notes, less than a bar (6)"
+    },
+    {
+     "check": "second source",
+     "bars": "0",
+     "what": "the second source (Humdrum kern) begins with a pickup bar but the game's first bar is bar 1 and full length"
+    }
+   ]
+  },
+  "wtc1f18": {
+   "family": "Well-Tempered Clavier: fugues",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "32",
+     "what": "bar 32 differs in length from the second source (Humdrum kern)"
+    }
+   ]
+  },
+  "wtc1f19": {
+   "family": "Well-Tempered Clavier: fugues",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "51",
+     "what": "bar 51 differs in length from the second source (Humdrum kern)"
+    }
+   ]
+  },
+  "wtc2p03": {
+   "family": "Well-Tempered Clavier: preludes",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "25-49",
+     "what": "bars 25-49 last 1.5 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "wtc2f03": {
+   "family": "Well-Tempered Clavier: fugues",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "26",
+     "what": "bar 26 differs in length from the second source (Humdrum kern)"
+    }
+   ]
+  },
+  "wtc2p04": {
+   "family": "Well-Tempered Clavier: preludes",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "17, 50",
+     "what": "bars 17, 50 differ in length from the second source (Humdrum kern)"
+    }
+   ]
+  },
+  "wtc2f08": {
+   "family": "Well-Tempered Clavier: fugues",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "33",
+     "what": "bar 33 differs in length from the second source (Humdrum kern)"
+    }
+   ]
+  },
+  "wtc2f09": {
+   "family": "Well-Tempered Clavier: fugues",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "1-4, 8, 10, 39",
+     "what": "bars 1-4, 8, 10, 39 differ in length from the second source (Humdrum kern)"
+    }
+   ]
+  },
+  "wtc2p10": {
+   "family": "Well-Tempered Clavier: preludes",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "48→48",
+     "what": "bar numbers jump (48→48): a bar is missing or the numbering was reset"
+    }
+   ]
+  },
+  "wtc2f10": {
+   "family": "Well-Tempered Clavier: fugues",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "30, 51",
+     "what": "bars 30, 51 differ in length from the second source (Humdrum kern)"
+    }
+   ]
+  },
+  "wtc2p11": {
+   "family": "Well-Tempered Clavier: preludes",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "21",
+     "what": "bar 21 differs in length from the second source (Humdrum kern)"
+    }
+   ]
+  },
+  "wtc2f17": {
+   "family": "Well-Tempered Clavier: fugues",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "14, 19",
+     "what": "bars 14, 19 differ in length from the second source (Humdrum kern)"
+    }
+   ]
+  },
+  "bwv988-02": {
+   "family": "Goldberg Variations",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "15→17, 32→34",
+     "what": "bar numbers jump (15→17, 32→34): a bar is missing or the numbering was reset"
+    }
+   ]
+  },
+  "bwv988-04": {
+   "family": "Goldberg Variations",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "15→17, 32→34",
+     "what": "bar numbers jump (15→17, 32→34): a bar is missing or the numbering was reset"
+    }
+   ]
+  },
+  "bwv988-06": {
+   "family": "Goldberg Variations",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "15→18, 33→36",
+     "what": "bar numbers jump (15→18, 33→36): a bar is missing or the numbering was reset"
+    }
+   ]
+  },
+  "bwv988-16": {
+   "family": "Goldberg Variations",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "17-47",
+     "what": "bars 17-47 last 1.5 quarter-notes in the data, but the time signature 2/2 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    },
+    {
+     "check": "missing bars",
+     "bars": "15→17, 47→50",
+     "what": "bar numbers jump (15→17, 47→50): a bar is missing or the numbering was reset"
+    }
+   ]
+  },
+  "bwv988-25": {
+   "family": "Goldberg Variations",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "15→17, 32→34",
+     "what": "bar numbers jump (15→17, 32→34): a bar is missing or the numbering was reset"
+    }
+   ]
+  },
+  "bwv988-30": {
+   "family": "Goldberg Variations",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "1, 10",
+     "what": "bars 1, 10 last 0.5 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    },
+    {
+     "check": "metre",
+     "bars": "9",
+     "what": "bar 9 lasts 3.5 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    },
+    {
+     "check": "upbeat",
+     "bars": "1",
+     "what": "the first bar (numbered 1, so not a pickup) lasts 0.5 quarter-notes, less than a bar (4)"
+    }
+   ]
+  },
+  "bwv816-1": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 92640"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 92640"
+    }
+   ]
+  },
+  "bwv816-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 92160 but bar 16 ends at tick 92640"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 92160 but bar 17 starts at tick 92640"
+    }
+   ]
+  },
+  "bwv816-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 61440 but bar 8 ends at tick 65280"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 61440 but bar 9 starts at tick 65280"
+    }
+   ]
+  },
+  "bwv816-5": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "10",
+     "what": "repeat 1 ends at tick 76800 but bar 10 ends at tick 78720"
+    },
+    {
+     "check": "repeats",
+     "bars": "11",
+     "what": "repeat 2 starts at tick 76800 but bar 11 starts at tick 78720"
+    }
+   ]
+  },
+  "bwv816-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 92160 but bar 8 ends at tick 95040"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 92160 but bar 9 starts at tick 95040"
+    }
+   ]
+  },
+  "bwv816-7": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "24",
+     "what": "repeat 1 ends at tick 138240 but bar 24 ends at tick 138720"
+    },
+    {
+     "check": "repeats",
+     "bars": "25",
+     "what": "repeat 2 starts at tick 138240 but bar 25 starts at tick 138720"
+    }
+   ]
+  },
+  "bwv806-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 122880 but bar 16 ends at tick 123360"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 122880 but bar 17 starts at tick 123360"
+    }
+   ]
+  },
+  "bwv806-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "10",
+     "what": "repeat 1 ends at tick 115200 but bar 10 ends at tick 116160"
+    },
+    {
+     "check": "repeats",
+     "bars": "11",
+     "what": "repeat 2 starts at tick 115200 but bar 11 starts at tick 116160"
+    }
+   ]
+  },
+  "bwv806-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 92160 but bar 8 ends at tick 93120"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 92160 but bar 9 starts at tick 93120"
+    }
+   ]
+  },
+  "bwv806-5": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 92160 but bar 8 ends at tick 93120"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 92160 but bar 9 starts at tick 93120"
+    }
+   ]
+  },
+  "bwv806-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 92160 but bar 8 ends at tick 93120"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 92160 but bar 9 starts at tick 93120"
+    }
+   ]
+  },
+  "bwv806-8": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 122880 but bar 16 ends at tick 124800"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 122880 but bar 17 starts at tick 124800"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (4/4 → 3/4); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv806-9": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-806/manifest.json) reads 37 bars once through, but the game data has 36"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (1/4 → 4/4 → 3/4); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv806-10": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 92160 but bar 16 ends at tick 93120"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 92160 but bar 17 starts at tick 93120"
+    }
+   ]
+  },
+  "bwv807-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 92640"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 92640"
+    }
+   ]
+  },
+  "bwv807-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 138240 but bar 12 ends at tick 139200"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 138240 but bar 13 starts at tick 139200"
+    }
+   ]
+  },
+  "bwv807-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the source says this dance is in two halves, but the game data marks no repeats"
+    }
+   ]
+  },
+  "bwv807-5": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "24",
+     "what": "repeat 1 ends at tick 184320 but bar 24 ends at tick 186240"
+    },
+    {
+     "check": "repeats",
+     "bars": "25",
+     "what": "repeat 2 starts at tick 184320 but bar 25 starts at tick 186240"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (4/4 → 3/4); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv807-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-807/manifest.json) reads 25 bars once through, but the game data has 24"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (1/4 → 4/4 → 3/4); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv807-7": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the source says this dance is in two halves, but the game data marks no repeats"
+    }
+   ]
+  },
+  "bwv808-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 92640"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 92640"
+    }
+   ]
+  },
+  "bwv808-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 184320 but bar 16 ends at tick 185280"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 184320 but bar 17 starts at tick 185280"
+    }
+   ]
+  },
+  "bwv808-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the source says this dance is in two halves, but the game data marks no repeats"
+    }
+   ]
+  },
+  "bwv808-5": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-808/manifest.json) reads 35 bars once through, but the game data has 34"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (4/4 → 2/4); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv808-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-808/manifest.json) reads 17 bars once through, but the game data has 16"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (2/4 → 4/4 → 2/4); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv808-7": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "20",
+     "what": "repeat 1 ends at tick 230400 but bar 20 ends at tick 231360"
+    },
+    {
+     "check": "repeats",
+     "bars": "21",
+     "what": "repeat 2 starts at tick 230400 but bar 21 starts at tick 231360"
+    }
+   ]
+  },
+  "bwv809-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 92640"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 92640"
+    }
+   ]
+  },
+  "bwv809-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 92160 but bar 8 ends at tick 93120"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 92160 but bar 9 starts at tick 93120"
+    }
+   ]
+  },
+  "bwv809-7": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "24",
+     "what": "repeat 1 ends at tick 276480 but bar 24 ends at tick 277440"
+    },
+    {
+     "check": "repeats",
+     "bars": "25",
+     "what": "repeat 2 starts at tick 276480 but bar 25 starts at tick 277440"
+    }
+   ]
+  },
+  "bwv810-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 92640"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 92640"
+    }
+   ]
+  },
+  "bwv810-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 138240 but bar 12 ends at tick 139200"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 138240 but bar 13 starts at tick 139200"
+    }
+   ]
+  },
+  "bwv810-5": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (3/8 → 2/8); the game data has one metre (3/8)"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the source says this dance is in two halves, but the game data marks no repeats"
+    }
+   ]
+  },
+  "bwv810-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-810/manifest.json) reads 25 bars once through, but the game data has 24"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (1/8 → 3/8 → 2/8); the game data has one metre (3/8)"
+    }
+   ]
+  },
+  "bwv811-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 92640"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 92640"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (4/4 → 3/2); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv811-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 184320 but bar 16 ends at tick 185280"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 184320 but bar 17 starts at tick 185280"
+    }
+   ]
+  },
+  "bwv811-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (6/4 → 3/2); the game data has one metre (6/4)"
+    }
+   ]
+  },
+  "bwv811-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 61440 but bar 8 ends at tick 65280"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 61440 but bar 9 starts at tick 65280"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (2/2 → 2/4); the game data has one metre (2/2)"
+    }
+   ]
+  },
+  "bwv811-7": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-811/manifest.json) reads 25 bars once through, but the game data has 24"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (2/4 → 2/2 → 2/4); the game data has one metre (2/2)"
+    }
+   ]
+  },
+  "bwv812-1": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "1",
+     "what": "bar 1 lasts 0.25 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    },
+    {
+     "check": "upbeat",
+     "bars": "1",
+     "what": "the first bar (numbered 1, so not a pickup) lasts 0.25 quarter-notes, less than a bar (4)"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-812/manifest.json) reads 24 bars once through, but the game data has 25"
+    },
+    {
+     "check": "second source",
+     "bars": "0",
+     "what": "the notes source has a pickup, but the game data has no pickup bar 0"
+    }
+   ]
+  },
+  "bwv812-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "10",
+     "what": "repeat 1 ends at tick 115200 but bar 10 ends at tick 116160"
+    },
+    {
+     "check": "repeats",
+     "bars": "11",
+     "what": "repeat 2 starts at tick 115200 but bar 11 starts at tick 116160"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (6/4 → 3/4); the game data has one metre (6/4)"
+    }
+   ]
+  },
+  "bwv812-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (3/4 → 3/4); the game data has one metre (3/4)"
+    }
+   ]
+  },
+  "bwv812-5": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (3/4 → 2/2); the game data has one metre (3/4)"
+    }
+   ]
+  },
+  "bwv813-1": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "1",
+     "what": "bar 1 lasts 0.25 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    },
+    {
+     "check": "upbeat",
+     "bars": "1",
+     "what": "the first bar (numbered 1, so not a pickup) lasts 0.25 quarter-notes, less than a bar (4)"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-813/manifest.json) reads 18 bars once through, but the game data has 19"
+    },
+    {
+     "check": "second source",
+     "bars": "0",
+     "what": "the notes source has a pickup, but the game data has no pickup bar 0"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (4/4 → 3/4); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv813-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (3/4 → 2/2); the game data has one metre (3/4)"
+    }
+   ]
+  },
+  "bwv813-5": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "24",
+     "what": "no note sounds anywhere in bar 24: a bar may have been lost in the import"
+    },
+    {
+     "check": "repeats",
+     "bars": "6",
+     "what": "repeat 1 ends at tick 46080 but bar 6 ends at tick 49920"
+    },
+    {
+     "check": "repeats",
+     "bars": "7",
+     "what": "repeat 2 starts at tick 46080 but bar 7 starts at tick 49920"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (2/2 → 3/8); the game data has one metre (2/2)"
+    }
+   ]
+  },
+  "bwv813-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "32",
+     "what": "repeat 1 ends at tick 92160 but bar 32 ends at tick 93600"
+    },
+    {
+     "check": "repeats",
+     "bars": "33",
+     "what": "repeat 2 starts at tick 92160 but bar 33 starts at tick 93600"
+    }
+   ]
+  },
+  "bwv814-1": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "1",
+     "what": "bar 1 lasts 0.75 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    },
+    {
+     "check": "upbeat",
+     "bars": "1",
+     "what": "the first bar (numbered 1, so not a pickup) lasts 0.75 quarter-notes, less than a bar (4)"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-814/manifest.json) reads 24 bars once through, but the game data has 25"
+    },
+    {
+     "check": "second source",
+     "bars": "0",
+     "what": "the notes source has a pickup, but the game data has no pickup bar 0"
+    }
+   ]
+  },
+  "bwv814-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 138240 but bar 12 ends at tick 139200"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 138240 but bar 13 starts at tick 139200"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (6/4 → 3/4); the game data has one metre (6/4)"
+    }
+   ]
+  },
+  "bwv814-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (3/4 → 4/4); the game data has one metre (3/4)"
+    }
+   ]
+  },
+  "bwv814-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (4/4 → 3/4); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv814-7": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "34",
+     "what": "repeat 1 ends at tick 97920 but bar 34 ends at tick 98880"
+    },
+    {
+     "check": "repeats",
+     "bars": "35",
+     "what": "repeat 2 starts at tick 97920 but bar 35 starts at tick 98880"
+    }
+   ]
+  },
+  "bwv815-1": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "1",
+     "what": "bar 1 lasts 0.25 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    },
+    {
+     "check": "upbeat",
+     "bars": "1",
+     "what": "the first bar (numbered 1, so not a pickup) lasts 0.25 quarter-notes, less than a bar (4)"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-815/manifest.json) reads 20 bars once through, but the game data has 21"
+    },
+    {
+     "check": "second source",
+     "bars": "0",
+     "what": "the notes source has a pickup, but the game data has no pickup bar 0"
+    }
+   ]
+  },
+  "bwv815-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 92160 but bar 16 ends at tick 93120"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 92160 but bar 17 starts at tick 93120"
+    }
+   ]
+  },
+  "bwv815-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (3/4 → 4/4); the game data has one metre (3/4)"
+    }
+   ]
+  },
+  "bwv815-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (4/4 → 3/4); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv815-5": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (3/4 → 4/4); the game data has one metre (3/4)"
+    }
+   ]
+  },
+  "bwv815-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (4/4 → 6/8); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv817-1": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "1",
+     "what": "bar 1 lasts 0.25 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    },
+    {
+     "check": "upbeat",
+     "bars": "1",
+     "what": "the first bar (numbered 1, so not a pickup) lasts 0.25 quarter-notes, less than a bar (4)"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-817/manifest.json) reads 28 bars once through, but the game data has 29"
+    },
+    {
+     "check": "second source",
+     "bars": "0",
+     "what": "the notes source has a pickup, but the game data has no pickup bar 0"
+    }
+   ]
+  },
+  "bwv817-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 92160 but bar 16 ends at tick 92640"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 92160 but bar 17 starts at tick 92640"
+    }
+   ]
+  },
+  "bwv817-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 61440 but bar 8 ends at tick 65280"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 61440 but bar 9 starts at tick 65280"
+    }
+   ]
+  },
+  "bwv817-7": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 94080"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 94080"
+    }
+   ]
+  },
+  "bwv817-8": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "24",
+     "what": "repeat 1 ends at tick 138240 but bar 24 ends at tick 139200"
+    },
+    {
+     "check": "repeats",
+     "bars": "25",
+     "what": "repeat 2 starts at tick 138240 but bar 25 starts at tick 139200"
+    }
+   ]
+  },
+  "bwv825-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "18",
+     "what": "repeat 1 ends at tick 138240 but bar 18 ends at tick 138720"
+    },
+    {
+     "check": "repeats",
+     "bars": "19",
+     "what": "repeat 2 starts at tick 138240 but bar 19 starts at tick 138720"
+    }
+   ]
+  },
+  "bwv825-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "89",
+     "what": "no note sounds anywhere in bar 89: a bar may have been lost in the import"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (mutopia, recorded in data/sources/bach-825/manifest.json) reads 88 bars once through, but the game data has 89"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the source says this dance is in two halves, but the game data marks no repeats"
+    }
+   ]
+  },
+  "bwv825-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (3/4 → 3/4); the game data has one metre (3/4)"
+    }
+   ]
+  },
+  "bwv826-1": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "30-90",
+     "what": "bars 30-90 last 3 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (4/4 → 3/4); the game data has one metre (4/4)"
+    }
+   ]
+  },
+  "bwv826-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 122880 but bar 16 ends at tick 124320"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 122880 but bar 17 starts at tick 124320"
+    }
+   ]
+  },
+  "bwv826-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 138240 but bar 12 ends at tick 139200"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 138240 but bar 13 starts at tick 139200"
+    }
+   ]
+  },
+  "bwv826-5": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "113",
+     "what": "no note sounds anywhere in bar 113: a bar may have been lost in the import"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-826/manifest.json) reads 112 bars once through, but the game data has 113"
+    }
+   ]
+  },
+  "bwv826-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-826/manifest.json) reads 96 bars once through, but the game data has 192"
+    }
+   ]
+  },
+  "bwv827-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-827/manifest.json) reads 17 bars once through, but the game data has 16"
+    }
+   ]
+  },
+  "bwv827-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "20",
+     "what": "repeat 1 ends at tick 115200 but bar 20 ends at tick 116640"
+    },
+    {
+     "check": "repeats",
+     "bars": "21",
+     "what": "repeat 2 starts at tick 115200 but bar 21 starts at tick 116640"
+    }
+   ]
+  },
+  "bwv827-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-827/manifest.json) reads 29 bars once through, but the game data has 28"
+    }
+   ]
+  },
+  "bwv827-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 46080 but bar 12 ends at tick 48000"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 46080 but bar 13 starts at tick 48000"
+    }
+   ]
+  },
+  "bwv827-7": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "24",
+     "what": "repeat 1 ends at tick 276480 but bar 24 ends at tick 277440"
+    },
+    {
+     "check": "repeats",
+     "bars": "25",
+     "what": "repeat 2 starts at tick 276480 but bar 25 starts at tick 277440"
+    }
+   ]
+  },
+  "bwv828-1": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "7-8, 10-11, 13, 16-17, 25-26, 28-29, 31, 34-35",
+     "what": "bars 7-8, 10-11, 13, 16-17, 25-26, 28-29, 31, 34-35 last 3.997916666666667 quarter-notes in the data, but the time signature 2/2 makes a bar 4 quarter-notes (a few ticks off: bar-line drift)"
+    },
+    {
+     "check": "metre",
+     "bars": "12, 30",
+     "what": "bars 12, 30 last 3.9916666666666667 quarter-notes in the data, but the time signature 2/2 makes a bar 4 quarter-notes (a few ticks off: bar-line drift)"
+    },
+    {
+     "check": "metre",
+     "bars": "14-15, 32-33",
+     "what": "bars 14-15, 32-33 last 3.995833333333333 quarter-notes in the data, but the time signature 2/2 makes a bar 4 quarter-notes (a few ticks off: bar-line drift)"
+    },
+    {
+     "check": "metre",
+     "bars": "36-127",
+     "what": "bars 36-127 last 4.5 quarter-notes in the data, but the time signature 2/2 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source (verits99, recorded in data/sources/bach-828/manifest.json) reads 110 bars once through, but the game data has 128"
+    },
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the notes source changes metre inside the movement (2/2 → 9/8); the game data has one metre (2/2)"
+    }
+   ]
+  },
+  "bwv828-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "13-15, 32-34",
+     "what": "bars 13-15, 32-34 last 3.997916666666667 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (a few ticks off: bar-line drift)"
+    },
+    {
+     "check": "repeats",
+     "bars": "24",
+     "what": "repeat 1 ends at tick 184308 but bar 24 ends at tick 185268"
+    },
+    {
+     "check": "repeats",
+     "bars": "25",
+     "what": "repeat 2 starts at tick 184308 but bar 25 starts at tick 185268"
+    }
+   ]
+  },
+  "bwv828-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 184320 but bar 16 ends at tick 185280"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 184320 but bar 17 starts at tick 185280"
+    }
+   ]
+  },
+  "bwv828-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 61440 but bar 16 ends at tick 62400"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 61440 but bar 17 starts at tick 62400"
+    }
+   ]
+  },
+  "bwv829-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 92640"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 92640"
+    }
+   ]
+  },
+  "bwv829-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the source says this dance is in two halves, but the game data marks no repeats"
+    }
+   ]
+  },
+  "bwv829-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 92160 but bar 16 ends at tick 94560"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 92160 but bar 17 starts at tick 94560"
+    }
+   ]
+  },
+  "bwv829-6": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 46080 but bar 16 ends at tick 47040"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 46080 but bar 17 starts at tick 47040"
+    }
+   ]
+  },
+  "bwv829-7": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "32",
+     "what": "repeat 1 ends at tick 184320 but bar 32 ends at tick 185280"
+    },
+    {
+     "check": "repeats",
+     "bars": "33",
+     "what": "repeat 2 starts at tick 184320 but bar 33 starts at tick 185280"
+    }
+   ]
+  },
+  "bwv830-1": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "3-4, 7, 15-16, 19, 91-92, 94-96, 99-100, 103, 105-107",
+     "what": "bars 3-4, 7, 15-16, 19, 91-92, 94-96, 99-100, 103, 105-107 last 4.025 quarter-notes in the data, but the time signature 2/2 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "bwv830-2": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 61440 but bar 8 ends at tick 61920"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 61440 but bar 9 starts at tick 61920"
+    }
+   ]
+  },
+  "bwv830-3": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "54",
+     "what": "repeat 1 ends at tick 155520 but bar 54 ends at tick 156000"
+    },
+    {
+     "check": "repeats",
+     "bars": "55",
+     "what": "repeat 2 starts at tick 155520 but bar 55 starts at tick 156000"
+    }
+   ]
+  },
+  "bwv830-4": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "second source",
+     "bars": "-",
+     "what": "the source says this dance is in two halves, but the game data marks no repeats"
+    }
+   ]
+  },
+  "bwv830-5": {
+   "family": "Suites (English, French, Partitas, Overture)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "27",
+     "what": "bar 27 lasts 3.00625 quarter-notes in the data, but the time signature 3/4 makes a bar 3 quarter-notes (a few ticks off: bar-line drift)"
+    },
+    {
+     "check": "metre",
+     "bars": "30",
+     "what": "bar 30 lasts 2.99375 quarter-notes in the data, but the time signature 3/4 makes a bar 3 quarter-notes (a few ticks off: bar-line drift)"
+    },
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 69120 but bar 12 ends at tick 71040"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 69120 but bar 13 starts at tick 71040"
+    }
+   ]
+  },
+  "bwv228-2": {
+   "family": "Other: motet",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "78",
+     "what": "numbering starts at bar 78, not 0 or 1: the piece is an excerpt or the earlier bars are missing"
+    }
+   ]
+  },
+  "bwv232-05": {
+   "family": "B-minor Mass",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "101",
+     "what": "numbering starts at bar 101, not 0 or 1: the piece is an excerpt or the earlier bars are missing"
+    }
+   ]
+  },
+  "bwv232-22b": {
+   "family": "B-minor Mass",
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "48",
+     "what": "numbering starts at bar 48, not 0 or 1: the piece is an excerpt or the earlier bars are missing"
+    }
+   ]
+  },
+  "bwv232-23": {
+   "family": "B-minor Mass",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "1",
+     "what": "bar 1 lasts 0.5 quarter-notes in the data, but the time signature 3/8 makes a bar 1.5 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    },
+    {
+     "check": "upbeat",
+     "bars": "1",
+     "what": "the first bar (numbered 1, so not a pickup) lasts 0.5 quarter-notes, less than a bar (1.5)"
+    }
+   ]
+  },
+  "bwv552-2": {
+   "family": "Clavier-Übung III",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "37-116",
+     "what": "bars 37-116 last 6 quarter-notes in the data, but the time signature 4/2 makes a bar 8 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "bwv537": {
+   "family": "Other: ofugue",
+   "faults": [
+    {
+     "check": "upbeat",
+     "bars": "0",
+     "what": "bar 0 is marked as a pickup but lasts 4 quarter-notes, not less than a full bar (4)"
+    }
+   ]
+  },
+  "bwv543-2": {
+   "family": "Other: ofugue",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "150",
+     "what": "bar 150 lasts 4 quarter-notes in the data, but the time signature 6/8 makes a bar 3 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "chor011": {
+   "family": "Chorales (370)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "13-28",
+     "what": "bars 13-28 last 3 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "chor130": {
+   "family": "Chorales (370)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "7",
+     "what": "bar 7 lasts 16 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    },
+    {
+     "check": "metre",
+     "bars": "8",
+     "what": "bar 8 lasts 2 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    },
+    {
+     "check": "second source",
+     "bars": "7",
+     "what": "bar 7 differs in length from the second source (Humdrum kern)"
+    }
+   ]
+  },
+  "chor197": {
+   "family": "Chorales (370)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "21",
+     "what": "bar 21 lasts 1 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    }
+   ]
+  },
+  "chor252": {
+   "family": "Chorales (370)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "16-29",
+     "what": "bars 16-29 last 3 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "chor280": {
+   "family": "Chorales (370)",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "9",
+     "what": "bar 9 lasts 1 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    },
+    {
+     "check": "metre",
+     "bars": "10-24",
+     "what": "bars 10-24 last 3 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "bwv1065-2": {
+   "family": "Other: hconcerto",
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "37",
+     "what": "bar 37 lasts 4 quarter-notes in the data, but the time signature 3/4 makes a bar 3 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  }
+ }
+}
