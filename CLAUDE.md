@@ -45,6 +45,6 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - One coordinator per account, both on docs/coordinator/COORDINATOR.md (D1372); misses logged in docs/coordinator/MISSES.md.
 
 ## Live, priority, waiting
-- **Live:** see `src/bench/version.ts` ("WTC x.yy"); release history in docs/RELEASES.md.
+- **Live:** see `src/bench/version.ts` ("WTC x.yy"); release history in docs/RELEASES.md.  Each deploy also adds its digest entry in `src/bench/whats-new.ts` (D1721).
 - **Owner's top priority:** gestures that let the player improvise on the sound; then the instrument project (docs/INSTRUMENT-PROJECT.md).
 - **Waiting for the owner's ear:** https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (kept by the gesture session; update when one is decided).

@@ -24,5 +24,5 @@ No names, no account, no identifier, no user agent, no time of day, no location.
 ## Where the owner finds them
 Developer view (unlocked): SEND RATINGS on the result saves `wtc-ratings.csv` (columns: day, piece, voice, sound, bpm, tempoPct, version, stars).
 
-## Open question for the owner
-Option 2 (friends' ratings reach you, a third party sees them), yes or no?
+## Decided (D1743, owner)
+Option 1 only: ratings stay on the device; no form service.
