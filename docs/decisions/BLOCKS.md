@@ -31,3 +31,7 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (Agricola, thin-texture articulation round 2: deeper rules, toward the game; owner approved Opus, D1503):** D1580-D1589.
 
 **5 Dec (Walther, the /add-piece skill, proved on BWV 971; Sonnet):** D1590-D1599.
+
+**5 Dec (Graupner, two small fixes: the cello under the harp in I/2, the G major prelude I/15 tempo ceiling; Sonnet):** D1600-D1609.
+
+**5 Dec (Kittel, read-only survey: fugal preludes, subjects and entries, starting with BWV 852; Sonnet):** D1610-D1619.
