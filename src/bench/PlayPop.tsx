@@ -19,6 +19,8 @@ import { markLegend } from "../touch/readings.ts";
 import { STRONG_SIDE } from "../touch/touch-expr.ts";
 import { coloursLoaded, hasColours, loadColours } from "../touch/colour.ts";
 import type { RuleLevels } from "./lite.ts";
+import { chooseFigures, figuresChosen, hasFigures, loadFigureReadings } from "../touch/figure-readings.ts";
+import { unlocked } from "./unlock.ts";
 
 /** D344: HOW TO PLAY's three levels, in order (pt BÁSICO / INTERMEDIÁRIO / AVANÇADO, es BÁSICO / INTERMEDIO / AVANZADO). */
 const LEVELS: readonly [keyof RuleLevels, string][] = [
@@ -111,6 +113,12 @@ export function PlayPop({ id, voice, singing, setVoice, play, listen, close, lea
     if (!coloursLoaded()) void loadColours().then(setPlans, () => {});
   }, []);
   const colours = sound !== undefined && hasColours(id, sound);
+  // D1584 (trial, the developer view): the piece's READING, the game's own or FIGURE RULES (stored per device; loaded on choosing).
+  const [figures, setFigures] = useState(figuresChosen);
+  const figuresOffered = !plain && unlocked() && hasFigures(id);
+  useEffect(() => {
+    if (figuresOffered && figures) void loadFigureReadings();
+  }, [figuresOffered, figures]);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => {
       if (e.code !== "Escape") return;
@@ -228,6 +236,21 @@ export function PlayPop({ id, voice, singing, setVoice, play, listen, close, lea
             {tuning && <p className="tb-pop-lock tb-pop-tuning" id="pop-tuning">{trCanvas(tuning)}</p>}
             {creditFor(sound) && <p className="tb-pop-lock" id="pop-credit">{creditFor(sound)}</p>}
           </div>
+        )}
+        {figuresOffered && (
+          // D1584: where the owner plays, never behind a switch in settings (CLAUDE.md); lengths only, never a note.
+          <button
+            type="button"
+            id="pop-figures"
+            className="tb-learn"
+            aria-pressed={figures}
+            onClick={() => {
+              chooseFigures(!figures);
+              setFigures(!figures);
+            }}
+          >
+            READING: {figures ? "FIGURE RULES (TRIAL)" : "THE GAME'S"}
+          </button>
         )}
         {learn && (
           <button type="button" id="learn" className="tb-learn" onClick={learn}>
