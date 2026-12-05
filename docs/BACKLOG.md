@@ -3,6 +3,12 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Approved, after batch 1 (Pieces): an /add-piece skill (owner, 5 December 2026)
+Owner: "after kirnberger's work is done, we could learn how to add pieces to the game in a more streamlined way". Kirnberger keeps a running recipe in docs/catalogue/ADD-A-PIECE.md during batch 1; afterwards it becomes a skill any session follows (owner says "add BWV 903", the session does the rest, piece arrives labelled provisional until its ornament check).
+
+## Approved, next for Kirnberger (Pieces, catalogue): the official WTC Game catalogue (owner, 5 December 2026)
+Owner: "when Kirnberger is finished, i want him to update the catalogue, and to improve its horrible layout and interface, thus aiming for an official WTC Game catalogue which I can access to see the repertoire, including info relevant to me the game designer, such as articulation status, performance status". Action: after the batch 1 import, bring docs/catalogue (inventory.json, mockup.html) up to date with everything in the game and the import; redesign it as a page the owner opens by link (an Artifact), with per-piece designer status: articulation status (fed by Mattheson's docs/research), performance status, ornament check, playable/provisional. Show a prototype first. Fresh Kirnberger session (Sonnet) if the importer is past its token watch.
+
 ## To do (Pieces, tempo): Prelude 15 in G major too slow at top tempo (owner, 5 December 2026)
 Owner: "prelude 15 in g major is kind of slow even at the highest possible tempo; needs recalibration." Action: check the tempo range for Book I G major prelude (BWV 860) and raise its ceiling; check other fast preludes while there.
 
