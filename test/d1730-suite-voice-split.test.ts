@@ -11,14 +11,14 @@ import { loadExtras, MORE_BACH, type TouchFugue } from "../src/touch/fugue.ts";
 await loadExtras();
 const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).reduce((t, b) => t + b.notes.length, 0);
 /** id: [notes in the two-hand import, notes now] (the difference is the exact doubled noteheads the two-hand build kept). */
-const NOTES: Record<string, [number, number]> = { "bwv812-6": [590, 589], "bwv811-8": [1501, 1500], "bwv810-7": [867, 867], "bwv827-7": [1024, 1024], "bwv828-7": [1191, 1191], "bwv829-7": [1286, 1286], "bwv830-7": [1388, 1388], "bwv808-7": [871, 870] };
+const NOTES: Record<string, [number, number]> = { "bwv812-6": [590, 589], "bwv811-8": [1501, 1500], "bwv810-7": [867, 867], "bwv827-7": [1024, 1024], "bwv828-7": [1191, 1191], "bwv829-7": [1286, 1286], "bwv830-7": [1388, 1388], "bwv808-7": [871, 870], "bwv826-6": [2384, 2384], "bwv828-1": [2933, 2932] };
 
-test("D1730: eight fugal gigues in three voices, no note added or dropped", () => {
+test("D1730: eight fugal gigues, the Capriccio 826-6 (three voices) and the overture 828-1 (four voices), no note added or dropped, no note added or dropped", () => {
   for (const [id, [before, after]] of Object.entries(NOTES)) {
     const f = MORE_BACH.find((x) => x.id === id)!;
     assert.ok(f, id);
-    assert.deepEqual(f.voiceNames, ["Soprano", "Middle voice", "Bass"], id);
-    assert.equal(f.voices.length, 3, id);
+    assert.deepEqual(f.voiceNames, id === "bwv828-1" ? ["Soprano", "Alto", "Tenor", "Bass"] : ["Soprano", "Middle voice", "Bass"], id);
+    assert.equal(f.voices.length, id === "bwv828-1" ? 4 : 3, id);
     assert.equal(total(f), after, id);
     assert.ok(before - after <= 1 && before >= after, `${id}: at most one doubled notehead left out`);
     for (const v of f.voices) assert.ok(v.length > 20, `${id}: every line carries notes`);
