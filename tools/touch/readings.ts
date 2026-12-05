@@ -140,7 +140,7 @@ const pick = (o: Any, keys: string[]) => Object.fromEntries(keys.filter((k) => o
 const FIGURES: Record<string, Record<string, unknown>> = {};
 for (const ed of [...EDITIONS, ...FIGURE_EDITIONS] as (typeof EDITIONS[number] & { book2?: { work: string; year: number } })[]) {
   const figures = FIGURE_EDITIONS.some((x) => x.id === ed.id);
-  const dir = `docs/wtc/readings/${figures ? "figures" : ed.id}`;
+  const dir = figures ? "docs/wtc/readings/figures" : `docs/wtc/readings/${ed.id}`;
   if (!existsSync(dir)) continue;
   for (const file of readdirSync(dir).filter((n) => n.endsWith(`-${ed.id}.json`)).sort()) {
     const B: Any = JSON.parse(readFileSync(`${dir}/${file}`, "utf8"));
