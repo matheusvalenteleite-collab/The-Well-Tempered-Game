@@ -1,4 +1,4 @@
-# Who does what: the sessions (kept by the coordinator; updated 4 Dec 2026)
+# Who does what: the sessions (kept by the coordinator; updated 5 Dec 2026)
 
 **The owner talks to one session: the COORDINATOR** (title "Coordinator: talk to Claude here"). It relays the owner's words to
 the working sessions, keeps the waiting page, merges deploys, watches for clashes and answers "what's going on". The working
@@ -7,7 +7,15 @@ another session messages it (the remote tools' send_message); the owner never ne
 
 | session (title) | id | works on | decision numbers |
 |---|---|---|---|
-| Agricola: thin textures round 2 (Opus 5.5) | session_01G74UPBRcnMtCppyFn426Fj | DONE 5 Dec, ARCHIVED (page re-checked by coordinator), waiting for the owner's ear (D1580-D1589): figure engine, FIGURE RULES edition (developer view: piece card, READING chip), page https://claude.ai/artifact/4hCJ8Bf3hH6vF4d7DXj5GM; handoff docs/research/thin-textures/ROUND-2-HANDOFF.md | D1580-D1589 |
+| Hasse 2: easy fixes and house cleaning (Sonnet 5.5) | session_01G74UPDiGwpxkEJWiiAvEQa | DONE 5 Dec (D1660-D1662, docs only; archived): checks confirmed; dance repeats need print bar numbers per dance (data only, open); 543-2 b.150 and 1065-2 b.37 left unchanged. | D1660-D1669 |
+| Forkel: Contrapunctus 14 video outline + research plan (Sonnet 5.5) | session_01G74UPBJjJ9Z2YM7zCar6GD | STARTED 5 Dec (D1644): outline only, on the fugue branch claude/wtc-fugue-composition-1hbjfb; owner: much more research before any video | none |
+| Film crew: daily archivist for a future documentary (Sonnet 5.5) | session_01G74UPEU7gkJScEQdbMJPYL | STARTED 5 Dec (D1670): woken nightly 23:47 Madrid (scheduled task trig_01YGmkn2w1SuKU2tfuoEpdog); writes docs/film/ on branch claude/film-archive only. Not a builder. |
+| Kirnberger: MORE BACH selection redesign (Sonnet 5.5) | session_01G74UPDodAEsKAKNfDbkcYe | BUILDING 5 Dec: owner chose layout A, drill down (D1671); builds on branch claude/more-bach-redesign, then pushes to dev itself (second builder since Hasse 2 finished); D1672-D1679; coordinator merges when a builder slot frees. |
+| Walther: batch 3 import, trio sonatas 525-530 and 1036-1040 (Sonnet 5.5) | session_01G74UPFJnscsSjDH52ePTqD | STARTED 5 Dec by CPE Bach 2 (owner: "start some importing work in here as well"; D1671); branch claude/batch3-trio-sonatas, not dev; D1700-D1719; list docs/reports/BWV-IMPORT-BATCH3.md. |
+| Mattheson: NEW button, update digest (player + fuller developer view) (Sonnet 5.5) | session_01G74UPDgbkAoDRhSceUJKcD | STARTED 5 Dec by CPE Bach 2 (owner request; D1720); branch claude/whats-new, not dev; D1720-D1729; screenshots in docs/screens/. |
+| FUGUE generator (Opus 5.5) | session_01BsnCBRhCLtJwyxSSXt6sqN | STOPPED and ARCHIVED 5 Dec: owner cancelled the Contrapunctus 14 bookkeeping (D1643); work on claude/wtc-fugue-composition-1hbjfb (9a197d6e) | — |
+| Agricola 2: FIGURE RULES as players' default + WTC 3.86 (Sonnet 5.5) | session_01G74UPCvQAvULmQfjRr25aw | STARTED 5 Dec by CPE Bach 2 after the owner's verdict "B better: make it default" (D1642): makes FIGURE RULES the players' default on served pieces, READING chip out of the developer view, releases 3.86 | D1650-D1659 |
+| Agricola: thin textures round 2 (Opus 5.5) | session_01G74UPBRcnMtCppyFn426Fj | DONE 5 Dec, ARCHIVED; owner approved B as default (D1642, Agricola 2 builds) (D1580-D1589): figure engine, FIGURE RULES edition (developer view: piece card, READING chip), page https://claude.ai/artifact/4hCJ8Bf3hH6vF4d7DXj5GM; handoff docs/research/thin-textures/ROUND-2-HANDOFF.md | D1580-D1589 |
 | Full tempo control: build (Sonnet 5.5) | session_01G74UPCkS9ZcmN7kRRyx2yk | BUILT 5 Dec (D1480-D1481), awaiting the owner's ear on the listening page; started 5 Dec by Coordinator 3 (owner: "Yes about tempo work"): builds D1460's slider on dev, audit of tempoOf() users first, listening page where sound changes; no deploy | new block in BLOCKS.md |
 | Rameau: release WTC 3.82 (Sonnet 5.5) | session_01G74UPFSKKaZK3xam9qCFq5 | DONE: 3.82 LIVE (PR 563, D1494); started 5 Dec by CPE Bach: tempo slider (approved) + Pisendel's bow in the developer view; B2 stays off | D1494 |
 | Rameau: release WTC 3.83 (Sonnet 5.5) | session_01G74UPBMrKekuPprXGEzwM4 | DONE: 3.83 LIVE (PR 564, D1530) | D1530 |

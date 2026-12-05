@@ -3,8 +3,19 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Building (Menus): "NEW" button with an update digest by version; fuller digest in developer mode (owner, 5 Dec; D1720; Mattheson, Sonnet, branch claude/whats-new)
+
+## Importing (Pieces): batch 3, trio sonatas 525-530 and 1036-1040 (owner, 5 Dec: "we can start some importing work in here as well"; D1671; Walther, Sonnet, branch claude/batch3-trio-sonatas, running list docs/reports/BWV-IMPORT-BATCH3.md; merged after layout A)
+
+## Long run, always open (Film): raw material for a documentary, "like Get Back" (owner, 5 December 2026, D1670)
+A Sonnet "film crew" session archives each day on branch claude/film-archive, folder docs/film/: chronicle with the owner's exact words, scene candidates, screenshots and a short video of each new live version. The owner may add phone videos or voice notes in docs/film/owner/. Later options, not chosen yet: a weekly narrative by Opus; a backfill of the story so far; a brief for a human crew.
+
+## Long run, always open (Video, Art of Fugue): Contrapunctus 14 combinations on YouTube (owner, 5 December 2026, D1644)
+Owner: "a youtube video on combinations of bach's subjects in that fugue, starting from where he left off, all the way into combinations involving the fourth subject, with all their due citations and references mentioned at all times, up until a few ones which we will eventually create ourselves... a project that is always ongoing but sometimes faster sometimes slower." The fault-counting and WILD bookkeeping are NOT part of it (D1643). Prior material: branch claude/wtc-fugue-composition-1hbjfb, docs/xiv/. Pace set by the owner. Owner: much more research is needed before any video is made; research comes first. Outline + research plan: Forkel (Sonnet, session_01G74UPBJjJ9Z2YM7zCar6GD), docs/xiv/video/OUTLINE.md on the fugue branch.
+
 ## To do (Pieces, repeats): the seven dances' two-halves repeats, skippable (owner, 5 December 2026, D1641)
 bwv807-4, 807-7, 808-4, 810-5, 825-3, 829-3, 830-4 (Hasse, D1623; docs/catalogue/FAULTS-RULED.md). Mark the repeats as printed; give the player a way to skip a repeat (check first whether the game already has one for other suites). Sonnet builder.
+Hasse 2 (5 Dec, D1661): the skip already exists (the optional REPEAT key, developer flag MECH.repeat); not built because the source files carry no half boundaries. Needs the bar where each half ends, from a print; then it is data only.
 
 ## Standing (Pieces): the owner's stars, docs/owner/STARS.md (owner, 5 December 2026)
 When the owner calls a piece promising, add it to docs/owner/STARS.md with his words; starred pieces go first through print check, voice split and dressing. First two: English Suite 3 Prelude (the long zoom-out camera, keep it) and English Suite 6 Gigue.
@@ -21,7 +32,7 @@ Five A/B clips (Invention 1 harpsichord and piano, Sinfonia 2, Duet 1 and Prelud
 ## To do (Game, high): "Rate your experience" on the score screen (owner, 5 December 2026)
 The owner: "add to the score screen, a 'Rate your experience' bit where any player who finishes a piece up until the end is able to choose between 1 to 5 stars, and that decision is logged in somewhere handled by the feedback people. This will be important in the long run to get more specialised feedback from me." Only after a piece played to the end; one optional tap, never in the way of the next play; each rating logged with piece, voice, sound, tempo, version, date. The log's owner: the coordinator (no feedback team yet). Open before building: where the log lives (the game is a static site with no server) and a privacy line (no names, no tracking). Design note and prototype first; builder slot after the strings and the trial page. Filed from Tureck (second account).
 
-## Approved, before the import grows (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026)
+## Building (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026; again 5 Dec: "it's a mess!!! ... even more with the introduction of suites and partitas"; owner chose layout A, drill down, D1671; Kirnberger, Sonnet, building on claude/more-bach-redesign)
 Owner: "if we're going to have a lot of new music added to developer mode, we're going to have to completely restructure the MORE BACH selection system, because right now it's become hard to navigate." Action: design a new way to browse a large repertoire (by collection and genre, then work, then movement; search or quick jump), using the SAME organisation as the official catalogue (do the two together, one taxonomy). MORE BACH stays behind the ricercar. Prototypes at both phone sizes for the owner before building; hit-tests and selection-overlap after. Should land before Stage 1 imports beyond batch 1 reach players.
 
 ## To do (Pieces, voices): check voice separation in preludes not obviously in parts (owner, 5 December 2026)

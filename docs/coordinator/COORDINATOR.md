@@ -71,3 +71,5 @@ Archive a worker session as soon as it is FINISHED and its work is pushed (archi
 ## 8. What you don't do
 - No numbered question series, no versioned boards, no inbox-and-filer layers, no self-written relay logs, no new rule paragraph per complaint (fix the gate or the word list instead). This page doesn't grow beyond one page.
 - Keep one log, docs/coordinator/MISSES.md: each time he corrects a reading or finds something broken, one line: date, his words, the cause (misread / rule-as-wall / gate / too many questions / wrong model). It is how this design is judged.
+
+**Session titles get a picture (owner, 5 Dec: "to make my usage of claude app more lively").** Every session's title starts with one emoji for its kind of work: 🎼 coordinator, 🎹 game build / articulation, 🎻 strings and sound, 📚 pieces, catalogue, menus, 🧹 fixes and house cleaning, 📜 research and the video, 🎬 film crew, 🚀 release, 🎧 listening page, 🎨 design mock-ups. Set it at create_session; retitle with set_session_title.
