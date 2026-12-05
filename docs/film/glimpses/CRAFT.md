@@ -22,3 +22,5 @@ Choose for sound first (a full phrase, cadence at the end), then look (several c
 
 ## Open improvements (one per round)
 Start the clip later than the first note onset trim; cut exactly at a bar line with the fade across the barline; crop for phones; 60 fps; pick the stage and sound via the selection UI (`#sel-sound-knob`, `#sel-stage-*`) in capture.cjs (not yet scripted).
+
+- Tabs: after clicking `#tab-book-X`, wait 2.5 s before looking for tiles (600 ms was too short). INV works (bwv772-801: inventions 772-786, sinfonias 787-801). MORE and CHORALES show no `[id^=tile-]` (different layout, still to investigate).

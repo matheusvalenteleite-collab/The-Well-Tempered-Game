@@ -32,7 +32,7 @@ const [,, out, tile, secs] = process.argv;
  await p.goto('http://localhost:5310/play.html');
  await p.waitForTimeout(2500);
  await p.mouse.click(466,215); await p.waitForTimeout(2500);
- if(process.env.TAB){await p.click('#tab-book-'+process.env.TAB);await p.waitForTimeout(600);}
+ if(process.env.TAB){await p.click('#tab-book-'+process.env.TAB);await p.waitForTimeout(2500);}
  await p.click('#tile-'+tile); await p.waitForTimeout(1000);
  await p.click('#sel-listen');
  await p.waitForTimeout(300);
