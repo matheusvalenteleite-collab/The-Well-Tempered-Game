@@ -818,7 +818,7 @@ export const PRESETS: Preset[] = [
       4: [["dtLead", 0.27, 1.2], ["dtSeq", -0.3], ["dtStrings", 0.13, 1.41], ["dtBass", 0]],
       5: [["dtLead", 0.27, 1.2], ["dtSeq", -0.3, 0.9], ["dtStrings", 0.13], ["dtSeq", 0.3, 0.84], ["dtBass", 0]] },
   },
-  // D589, FLUTE & HARP (SEA_SEND): the alto flute on top, the harp on the middle voice, the cello on the bass; four and five
+  // D589, FLUTE & HARP (SEA_SEND): the alto flute on top, the harp on the middle voice, the bassoon on the bass (D1899; the cello before); four and five
   // voices the viola above the harp (a second harp's line in five). Seated as Debussy's trio, the harp in the middle.
   {
     id: "fluteHarp",
@@ -828,17 +828,18 @@ export const PRESETS: Preset[] = [
     // D586-D590: matched to the median of twelve offered sounds (D436's way: I/21 b. 1-8, II/9 b. 1-5, Herr Bach on top; measured).
     gain: 1,
     phoneGain: 1.2,
-    slots: ["seaFlute", "seaViola", "seaHarp", "seaHarp", "seaCello"],
+    slots: ["seaFlute", "seaViola", "seaHarp", "seaHarp", "seaBassoon"],
     room: 0,
     fx: "hall",
     by: {
       1: [["seaFlute", 0]],
-      2: [["seaFlute", -0.14], ["seaCello", 0.12]],
-      3: [["seaFlute", -0.16], ["seaHarp", 0], ["seaCello", 0.16]],
-      4: [["seaFlute", -0.18], ["seaViola", 0.1], ["seaHarp", -0.04], ["seaCello", 0.18]],
-      5: [["seaFlute", -0.18], ["seaViola", 0.1], ["seaHarp", -0.06], ["seaHarp", 0.04, 0.9], ["seaCello", 0.18]],
+      2: [["seaFlute", -0.14], ["seaBassoon", 0.12]],
+      3: [["seaFlute", -0.16], ["seaHarp", 0], ["seaBassoon", 0.16]],
+      4: [["seaFlute", -0.18], ["seaViola", 0.1], ["seaHarp", -0.04], ["seaBassoon", 0.18]],
+      5: [["seaFlute", -0.18], ["seaViola", 0.1], ["seaHarp", -0.06], ["seaHarp", 0.04, 0.9], ["seaBassoon", 0.18]],
     },
-    slim: BAND_SLIM,
+    // D1899: the bassoon set every fourth semitone (the patch's maxShift 2), to hold the 25 MB budget (bwv232-21 was 25.64).
+    slim: { ...BAND_SLIM, strides: { trioBassoon: 4 } },
   },
   // D590, ORCHESTRA & ORGAN (ORCH_SEND): the string quartet seated as Förster's (the first violin left, the cello right),
   // a second viola in five; the woodwinds, the horn and the organ joining the lines by stage (stage.ts), in the church.

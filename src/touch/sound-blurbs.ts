@@ -92,9 +92,9 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     es: "Banda de foso: xilófono, clarinete, fagot, trombón bajo",
   },
   fluteHarp: {
-    en: "Alto flute, harp, viola and cello, in a hall",
-    pt: "Flauta contralto, harpa, viola e violoncelo, num salão",
-    es: "Flauta contralto, arpa, viola y violonchelo, en una sala",
+    en: "Alto flute, harp, viola and bassoon, in a hall",
+    pt: "Flauta contralto, harpa, viola e fagote, num salão",
+    es: "Flauta contralto, arpa, viola y fagot, en una sala",
   },
   orchestraOrgan: {
     en: "String quartet, then winds, horn and organ, in a church",
