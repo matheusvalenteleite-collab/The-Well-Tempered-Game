@@ -1587,6 +1587,26 @@ const BWV994: Spec[] = [{
   unfold: true as const,
 }];
 
+/**
+ * D1944: Suite in C minor for lute, BWV 997 (five movements: Prelude, Fuga, Sarabande, Gigue, Double), Mutopia 50-54 (David Megginson's guitar transcription in A minor,
+ * source edition not named, Public Domain). One staff each; the Sarabande, Gigue and Double have written repeats, read unfolded and always played (`unfold`, as D1120).
+ */
+const BWV997_MOVEMENTS: [string, string, string, string, string, string][] = [
+  ["Prelude", "PRELUDE", "50", "bwv997-01prelude", "GuitarStaff", "4/4"], ["Fuga", "FUGA", "51", "bwv997-02fuga", "TrebleStaff", "6/8"],
+  ["Sarabande", "SARABANDE", "52", "bwv997-03sarabande", "GuitarStaff", "3/4"], ["Gigue", "GIGUE", "53", "bwv997-04gigue", "GuitarStaff", "6/8"],
+  ["Double", "DOUBLE", "54", "bwv997-05double", "GuitarStaff", "6/8"],
+];
+const VOICES_997 = [["GuitarStaff"], ["treble|TrebleStaff|TrebleStaff/v1", "bass"], ["treble", "GuitarStaff"], ["GuitarStaff"], ["GuitarStaff"]];
+const NAMES_997 = [["Lute"], ["Lute, upper", "Lute, lower"], ["Lute, upper", "Lute, lower"], ["Lute"], ["Lute"]];
+const BWV997: Spec[] = BWV997_MOVEMENTS.map(([name, sh, mid, stem], i) => ({
+  ...mutOne({
+    id: `bwv997-${i + 1}`, collection: "keyboard", number: 1209 + i, title: `Suite in C minor for lute (in A minor), BWV 997: ${name}`, short: `LUTE SUITE 997 ${sh}`,
+    bwv: `997/${i + 1}`, key: "a", dir: "bach-997", mutopia: Number(mid), lyDir: `mutopia/${mid}`, ly: `${stem}.ly`, score: 0, voices: VOICES_997[i], names: NAMES_997[i],
+    credit: PD_MUT("DAVID MEGGINSON", "A GUITAR TRANSCRIPTION IN A MINOR, SOURCE EDITION NOT NAMED"),
+  }),
+  ...(i >= 2 ? { unfold: true as const } : {}),
+}));
+
 
 /**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
@@ -3621,7 +3641,7 @@ const ORGAN_CHORALES: Spec[] = [
   ocPiece({ number: 5, title: "Gottes Sohn ist kommen", bwv: "724", key: "G", mutopia: 701, ly: "bwv724.ly", lyVoices: ["right/v1", "left/v2", "left/v3", "pedal"], lyAside: { "left/v4": "left/v3" }, playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("724", "NO. 701") }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BWV994, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_CHORALES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BWV994, ...BWV997, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_CHORALES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);

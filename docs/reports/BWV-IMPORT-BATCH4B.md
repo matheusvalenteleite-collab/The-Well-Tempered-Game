@@ -20,9 +20,10 @@ Branch `claude/batch4b-imports`; decisions D1865-D1879; piece numbers (keyboard 
 | flute-kbd | Sonata in B minor for flute and harpsichord, BWV 1030 (3 movements: Andante, Largo e dolce, Presto) | Public Domain (Mutopia 645, Urs Metzger, from the autograph) | D1877 | No second source; tempi editorial; Largo and Presto read unfolded (endings played in turn); the Presto's 12/16 section as typeset |
 | violin-kbd | Sonata No. 4 in C minor for violin and harpsichord, BWV 1017 (4 movements) | Public Domain (Mutopia 1733, Ryan Prince, Bach-Gesellschaft) | D1878 | No second source; tempi editorial; Siciliano and last Allegro read unfolded (endings played in turn) |
 | capriccios | Applicatio in C major, BWV 994 | Public Domain (Mutopia 66, Allen Garvin, Bach-Gesellschaft) | D1943 | No second source; tempo editorial; both halves' repeats played in turn |
+| lute | Suite in C minor (in A minor), BWV 997, five movements | Public Domain (Mutopia 50-54, David Megginson, source "Unknown") | D1944 | No second source; guitar transcription in A minor; tempi editorial; Sarabande, Gigue, Double repeats played in turn |
 
 ## Next
-Mutopia-sourced first: lute 997/999, vn-concertos 1041/1042, Brandenburgs 1046/1047/1050, then the rest of flute-solo, lute, gamba, violin-kbd (1014, 1015: PDMX), variations, capriccios, canons, kbd-concertos, vn-concertos, brandenburg, orch-suites, overture, trio-sonatas/additions/latin, then the vocal groups.
+Mutopia-sourced first: lute 999, vn-concertos 1041/1042, Brandenburgs 1046/1047/1050, then the rest of flute-solo, lute, gamba, violin-kbd (1014, 1015: PDMX), variations, capriccios, canons, kbd-concertos, vn-concertos, brandenburg, orch-suites, overture, trio-sonatas/additions/latin, then the vocal groups.
 
 ## Blocked
 - BWV 1031 (flute sonata in E-flat): Mutopia has only the Siciliano; the whole work is not available, so it stays out.

@@ -76,6 +76,8 @@ const REFERENCE: Record<string, number> = {
   bwv910: 80,
   // D1943: Applicatio, BWV 994 (editorial; the print marks no tempo).
   bwv994: 92,
+  // D1944: Lute Suite BWV 997 (editorial; the print marks 60 and 100 for the first two, no more; 6/8 and 3/4 movements by the dotted or written pulse).
+  "bwv997-1": 60, "bwv997-2": 66, "bwv997-3": 56, "bwv997-4": 84, "bwv997-5": 84,
   // D1681: batch 2's other keyboard pieces (editorial, quarter notes a minute; the prints mark none; 3/8 and 9/8 pieces by the dotted pulse).
   "bwv924": 72,
   "bwv926": 88,

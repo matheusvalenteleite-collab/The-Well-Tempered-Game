@@ -443,6 +443,7 @@ function moreBachSounds(): Record<string, string> {
     ...Object.fromEntries([1, 2, 3].map((n) => [`bwv1030-${n}`, "super16"])),
     // D1878: the Violin Sonata BWV 1017.
     ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1017-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`bwv997-${n}`, "super16"])), // D1944: the Lute Suite 997
     bwv994: "super16", // D1943: Applicatio, as the other new Mutopia keyboard pieces
     // D1143: Clavier-Übung III's "Allein Gott" trio (676) and fughetta (677) on PIPE ORGAN (their line-ups, chosen D1149, in presets.ts `pieces`, for the owner's ear).
     "bwv676": "chamberOrgan",
