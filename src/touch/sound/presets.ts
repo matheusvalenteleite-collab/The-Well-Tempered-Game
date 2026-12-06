@@ -1,6 +1,6 @@
 /** The sounds (PRESETS), their seats, the trial sounds, and the octave seats merged in. Moved from sound.ts (code audit, Phase 2, D1119); move only. */
 import { capellaPieces } from "./capella-seats.ts";
-import { BAND_CHAINS, type ChainSpec } from "../band-fx.ts";
+import { BAND_CHAINS, type ChainSpec, SYNTH_BAND_CHAINS } from "../band-fx.ts";
 import type { Slim } from "../sampled.ts";
 import { OCTAVE_SEATS } from "../octave-seats.ts";
 import type { PatchId } from "./patches.ts";
@@ -24,7 +24,7 @@ export type Groove = "rock" | "jazz" | "bossa" | "brushes" | "chamber" | "chipMa
 /** The drums' sound: a band's kit, a console's noise channel, an analog drum machine's circuits; D503: the recorded brush kit (Swirly Drums); D520/D522: the recorded Latin percussion (VCSL); D523: the rock kit. */
 // D527: and the drum library's synthesized kits (drum-grids.ts): a 909, a LinnDrum, a glitch kit.
 // D568-D569: an arcade's chip kit (ARCADE) and a modern analog kit read from the score (SCORE SYNTH).
-export type Kit = "acoustic" | "chip" | "analog" | "brushes" | "latin" | "rock" | "bossa" | "pet" | "tr909" | "linn" | "glitch" | "arcade" | "synth";
+export type Kit = "acoustic" | "chip" | "analog" | "brushes" | "latin" | "rock" | "bossa" | "pet" | "tr909" | "linn" | "glitch" | "arcade" | "synth" | "lm1" | "industrial";
 
 /** D297: the presets' own effects (chip.ts: the SNES's echo, and the reverbs of REVERBS). */
 export type FxKind = "spc" | "echo" | "hall" | "cathedral" | "plate" | "space" | "spring" | "salon" | "band" | "chamber" | "club" | "studio" | "inner" | "bossa" | "goldStar";
@@ -992,6 +992,24 @@ export const TRIALS: Preset[] = [
  * the continuo in the middle. Known before it can join: un-slimmed, Cum Sancto decodes about 148 MB (the budget is 25).
  */
 export const PROTOTYPES: Preset[] = [
+  // Dnew-synthpop-bands-1/2, THE SYNTH BANDS (branch only: prototypes until the owner has heard them; NEW WAVE retired in
+  // round 2, docs/reviews/synthpop-bands.md). Seated top = the lead (the player's line), bottom = the bass, the inner voices between.
+  {
+    id: "synthPop", name: "SYNTH POP", gain: 1.32, phoneGain: 1.59,
+    slots: ["spLead", "spBell", "spStrings", "spHook", "spBass"], room: 0,
+    by: { 1: [["spLead", 0]], 2: [["spLead", 0.2], ["spBass", -0.05]], 3: [["spLead", 0.22], ["spHook", -0.25], ["spBass", 0]],
+      4: [["spLead", 0.22], ["spStrings", 0.28], ["spHook", -0.25], ["spBass", 0]],
+      5: [["spLead", 0.22], ["spBell", -0.3], ["spStrings", 0.28], ["spHook", -0.15], ["spBass", 0]] },
+    chain: SYNTH_BAND_CHAINS.synthPop,
+  },
+  {
+    id: "darkWave", name: "DARKWAVE", gain: 1.32, phoneGain: 1.59,
+    slots: ["dwLead", "dwBell", "dwChoir", "dwSync", "dwBass"], room: 0,
+    by: { 1: [["dwLead", 0]], 2: [["dwLead", 0.18], ["dwBass", -0.05]], 3: [["dwLead", 0.2], ["dwSync", -0.25], ["dwBass", 0]],
+      4: [["dwLead", 0.2], ["dwChoir", 0.28], ["dwSync", -0.25], ["dwBass", 0]],
+      5: [["dwLead", 0.2], ["dwBell", -0.3], ["dwChoir", 0.28], ["dwSync", -0.15], ["dwBass", 0]] },
+    chain: SYNTH_BAND_CHAINS.darkWave,
+  },
   // D1390: GUITAR QUARTET (D1283, D1285, D1289; the owner chose round 6's clip C, 2 Dec): four classical guitars, no drums, no other bass:
   // Carlos Vaquero's recordings (CC BY-NC 4.0), the upper players on gqUpper (cvGuitar), the lower on gqLow (cvGuitarLow: a bass line kept
   // on the bass strings, the seventh string's B1 and the low D; D1283: the bottom part is a seven- or eight-string guitar playing Bach's bass

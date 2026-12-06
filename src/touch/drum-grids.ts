@@ -32,7 +32,7 @@ export interface Grid {
 /** The fills' voice (drum-fills.ts: the snare and toms, the jazz kit's, a machine's, the congas'; D514's timpani and frame drums'). */
 export type FillVoice = "rock" | "jazz" | "chip" | "machine" | "latin" | "timpani" | "frame";
 /** The kit that sounds a style: a recorded one (sampled.ts kitRock: Big Rusty; kitClub: Virtuosity) or a synthesized one (chip.ts drum). */
-export type KitVoice = "kitRock" | "kitClub" | "chip" | "analog" | "tr909" | "linn" | "glitch" | "arcade";
+export type KitVoice = "kitRock" | "kitClub" | "chip" | "analog" | "tr909" | "linn" | "glitch" | "arcade" | "synth" | "lm1" | "industrial";
 export interface GridStyle {
   duple: Grid;
   triple: Grid;
@@ -75,6 +75,25 @@ export interface GridStyle {
   metreGain?: Partial<Record<"duple" | "triple" | "compound", number>>;
   /** D565-D566: a drummer's hands: each stroke off the grid by up to this (s, seeded: the same every time; only where the steps leave room). */
   humanS?: number;
+  /**
+   * Dnew-synthpop-bands-2: a programmed song's second section: these grids in place of the metre's in every other phrase
+   * (the phrases cut at the piece's cadences, drum-presets.ts phraseAt; every 8 bars where none are marked).
+   */
+  b?: Partial<Record<"duple" | "triple" | "compound", Grid>>;
+  /** Dnew-synthpop-bands-2: the turnaround: one grid bar played in the fugue bar before a cadence arrives (its last grid bar). */
+  turn?: Partial<Record<"duple" | "triple" | "compound", Grid>>;
+  /** Dnew-synthpop-bands-2: the arrival's crash (and the kick under it) on a cadence's downbeat, this firm (0: none). */
+  land?: number;
+}
+
+/** Dnew-synthpop-bands-2: where the fugue bar sits among the piece's phrases (drum-presets.ts phraseAt). */
+export interface GridPhrase {
+  /** The phrases passed (cadences, or 8-bar spans): the sections alternate A, B. */
+  section: number;
+  /** The bar before a cadence's arrival (the turnaround). */
+  turn: boolean;
+  /** The arrival's bar (a cadence on its downbeat). */
+  land: boolean;
 }
 
 /** The velocity of each grid char. */
@@ -325,6 +344,85 @@ export const GRIDS: Readonly<Record<string, GridStyle>> = {
     rate: 1.1,
     share: 0.46,
   },
+  // Dnew-synthpop-bands-1/3, THE SYNTH BANDS' drummers (branch only). Original patterns, no record's.
+  // Dnew-synthpop-bands-3, SYNTH POP (the Human League's Dare: an LM-1 programmed as a song). VERSE (A): the kick on 1,
+  // the and of 2 and 3, varied in the second bar; the snare and the clap together on the backbeat, a ghost before the
+  // next bar; sixteenth hats accented on the beat, the open hat on the last off-beat; the cabasa on the off-beats.
+  // CHORUS (B, every other phrase: the phrases cut at the piece's cadences): four on the floor, the open hat on every
+  // off-beat, the cabasa in sixteenths. The bar before a cadence: a fill on the toms into the crash and kick of the arrival.
+  synthpop: {
+    duple: g(4, 4, { kick: "#... ..x. X... ....|#... ..x. X..o ..x.", snare: ".... #... .... #...|.... #... .... #..-", clap: ".... x... .... x...|.... x... .... X...", hat: "xo-o xo-o xo-o xo..|xo-o xo-o xo-o xo-.", openhat: ".... .... .... ..o.|.... .... .... ....", shaker: "..o. ..o. ..o. ..o." }),
+    triple: g(3, 4, { kick: "#... .... ..x.|#... ..x. ....", snare: ".... #... ....|.... #... ..-.", clap: ".... x... ....", hat: "xo-o xo-o xo..|xo-o xo-o xo-o", openhat: ".... .... ..o.|.... .... ....", shaker: "..o. ..o. ..o." }),
+    compound: g(4, 3, { kick: "#.. ... X.x ...|#.. ..x X.. ..o", snare: "... #.. ... #..|... #.. ... #.-", clap: "... x.. ... x..", hat: "xo- xo- xo- xo.|xo- xo- xo- xo-", openhat: "... ... ... ..o|... ... ... ...", shaker: ".o. .o. .o. .o." }),
+    b: {
+      duple: g(4, 4, { kick: "#... X... #... X...|#... X... #..x X...", snare: ".... #... .... #...|.... #... .... #.-.", clap: ".... X... .... X...", hat: "x-.- x-.- x-.- x-.-", openhat: "..x. ..x. ..x. ..x.", shaker: "-o-o -o-o -o-o -o-o" }),
+      triple: g(3, 4, { kick: "#... X... X...|#... X... X..x", snare: ".... #... ....|.... #... #...", clap: ".... X... ....", hat: "x-.- x-.- x-.-", openhat: "..x. ..x. ..x.", shaker: "-o-o -o-o -o-o" }),
+      compound: g(4, 3, { kick: "#.. X.. #.. X..", snare: "... #.. ... #..", clap: "... X.. ... X..", hat: "x.- x.- x.- x.-", openhat: ".x. .x. .x. .x.", shaker: "-oo -oo -oo -oo" }),
+    },
+    turn: {
+      duple: g(4, 4, { kick: "#... .... ..x. ....", snare: ".... #... ..-o ....", clap: ".... x... .... ....", hat: "xo-o xo-o .... ....", tomHigh: ".... .... .... x.x.", tomLow: ".... .... .... ..xX" }),
+      triple: g(3, 4, { kick: "#... .... ....", snare: ".... #... ....", clap: ".... x... ....", hat: "xo-o xo.. ....", tomHigh: ".... ..o. x.x.", tomLow: ".... .... ..xX" }),
+      compound: g(4, 3, { kick: "#.. ... ... ...", snare: "... #.. .-o ...", clap: "... x.. ... ...", hat: "xo- xo- ... ...", tomHigh: "... ... ... x.x", tomLow: "... ... ... .xX" }),
+    },
+    land: 0.5,
+    bpm: [100, 128],
+    climax: "crash",
+    fill: "machine",
+    kit: "lm1",
+    share: 5.5,
+  },
+  // Dnew-synthpop-bands-3, DARKWAVE (Depeche Mode, Some Great Reward to Black Celebration: sampled and industrial hits).
+  // VERSE (A): half-time, the gated snare on 3, the kick pushing around it, metal struck (the rim: the clank) off the beat,
+  // closed hats with ghosts. CHORUS (B): the backbeat doubled to 2 and 4 with the clap, the kick on the off-sixteenths, the
+  // clank answering. The bar before a cadence: the metal toms rolling down into the arrival's crash.
+  darkwave: {
+    duple: g(4, 4, { kick: "#... .... ..x. ...o|#... ...x ..x. ....", snare: ".... .... #... ....|.... .... #... ..-.", rim: ".... ..x. .... ....|.... ..x. .... x...", hat: "x.o- x.o- x.o- x.o-|x.o- x.o- x.o- x...", openhat: ".... .... .... ....|.... .... .... ..o.", tomLow: ".... .... .... ....|.... .... .... o..." }),
+    triple: g(3, 4, { kick: "#... .... ..x.|#... ...x ....", snare: ".... #... ....|.... #... ..-.", rim: ".... .... x...|..x. .... x...", hat: "x.o- x.o- x.o-|x.o- x.o- x...", openhat: ".... .... ....|.... .... ..o." }),
+    compound: g(4, 3, { kick: "#.. ... ..x ...|#.. ..x ... ..o", snare: "... ... #.. ...|... ... #.. .-.", rim: "... .x. ... ...|... .x. ... x..", hat: "xo- xo- xo- xo-|xo- xo- xo- x..", openhat: "... ... ... ...|... ... ... ..o" }),
+    b: {
+      duple: g(4, 4, { kick: "#... ..x. #... ..x.|#... ..x. #.x. ....", snare: ".... #... .... #...|.... #... .... #..-", clap: ".... x... .... x...", rim: "..o. .... ..o. ....|..o. .... ..x. ..o.", hat: "x-x- x-x- x-x- x-x-", shaker: "...o ...o ...o ...o" }),
+      triple: g(3, 4, { kick: "#... ..x. #...|#... ..x. ..x.", snare: ".... #... #...", clap: ".... x... x...", rim: "..o. .... ..o.", hat: "x-x- x-x- x-x-" }),
+      compound: g(4, 3, { kick: "#.. ..x #.. ..x", snare: "... #.. ... #..", clap: "... x.. ... x..", rim: ".o. ... .o. ...", hat: "x-x x-x x-x x-x" }),
+    },
+    turn: {
+      duple: g(4, 4, { kick: "#... .... #.#. ....", snare: ".... .... #... ....", rim: ".... ..x. .... ....", hat: "x.o- x.o- .... ....", tomHigh: ".... .... .... x.x.", tomLow: ".... .... .... ..xX" }),
+      triple: g(3, 4, { kick: "#... .... ....", snare: ".... #... ....", hat: "x.o- x... ....", tomHigh: ".... .... x.x.", tomLow: ".... .... ..xX" }),
+      compound: g(4, 3, { kick: "#.. ... #.. ...", snare: "... ... #.. ...", hat: "xo- xo- ... ...", tomHigh: "... ... ... x.x", tomLow: "... ... ... .xX" }),
+    },
+    land: 0.45,
+    bpm: [64, 96],
+    climax: "open",
+    fill: "machine",
+    kit: "industrial",
+    layer: { kick: 0.4, snare: 0.5 },
+    send: 1.2,
+    share: 6.5,
+  },
+  // Dnew-synthpop-bands-3, BERLIN (BERLIN SCHOOL's own: Tangerine Dream's and Klaus Schulze's electronic drums under the
+  // sequencers): the sixteenth hats running with the sequence, the kick syncopated against it, a soft backbeat; the second
+  // section the toms answering in the gaps and the ride for the hats; the bar before a cadence a roll down the toms.
+  berlin: {
+    duple: g(4, 4, { kick: "#... ..x. ..x. ....|#... ..x. ..x. ..o.", snare: ".... x... .... x...|.... x... .... x.-.", hat: "xoxo Xoxo xoxo Xoxo", openhat: ".... .... .... ....|.... .... .... ...o" }),
+    triple: g(3, 4, { kick: "#... ..x. ....|#... .... ..x.", snare: ".... x... ....|.... x... ..-.", hat: "xoxo Xoxo xoxo" }),
+    compound: g(4, 3, { kick: "#.. .x. ..x ...|#.. .x. ... ..o", snare: "... x.. ... x..", hat: "xoo Xoo xoo Xoo" }),
+    b: {
+      duple: g(4, 4, { kick: "#... ..x. #... ..x.|#..x ..x. #... ....", snare: ".... x... .... x...", ride: "x.o. x.o. x.o. x.o.", hat: ".o.o .o.o .o.o .o.o", tomHigh: ".... .... ...o ....|.... .... .... ..o.", tomLow: ".... ...o .... ....|.... .... .... o..." }),
+      triple: g(3, 4, { kick: "#... ..x. ....|#..x .... ..x.", snare: ".... x... ....", ride: "x.o. x.o. x.o.", hat: ".o.o .o.o .o.o", tomHigh: ".... .... ...o|.... .... ..o." }),
+      compound: g(4, 3, { kick: "#.. .x. #.. .x.", snare: "... x.. ... x..", ride: "x.o x.o x.o x.o", hat: ".o. .o. .o. .o.", tomHigh: "... ... ..o ...|... ... ... .o.", tomLow: "... ..o ... ...|... ... ... o.." }),
+    },
+    turn: {
+      duple: g(4, 4, { kick: "#... .... ..x. ....", snare: ".... x... ..-o ....", hat: "xoxo Xoxo .... ....", tomHigh: ".... .... .... x.x.", tomLow: ".... .... .... ..xX" }),
+      triple: g(3, 4, { kick: "#... .... ....", snare: ".... x... ....", hat: "xoxo xo.. ....", tomHigh: ".... ..o. x.x.", tomLow: ".... .... ..xX" }),
+      compound: g(4, 3, { kick: "#.. ... ... ...", snare: "... x.. .-o ...", hat: "xoo xoo ... ...", tomHigh: "... ... ... x.x", tomLow: "... ... ... .xX" }),
+    },
+    land: 0.42,
+    bpm: [100, 132],
+    climax: "open",
+    fill: "machine",
+    kit: "synth",
+    share: 4.4,
+  },
+
   // LINNDRUM (80s synth-pop): the big snare with the clap on the backbeat, the sixteenth hats, the kick on 1, 3 and its push.
   linn: {
     duple: g(4, 4, { kick: "#... ..x. X... ....", snare: ".... X... .... X...", clap: ".... x... .... x...", hat: "xoxo xoxo xoxo xoxo" }),
@@ -519,9 +617,16 @@ export interface GridHit {
  * One fugue beat of a written style: the strokes of the drummer's pulses it holds (or the half pulse), each by the zone
  * (`kind`) and the climax's busier half (`top`). `bar` is the fugue's bar (counted from 0), `b` the beat in it.
  */
-export function gridBeat(st: GridStyle, b: number, per: number, compound: boolean, beatS: number, bar: number, kind: "subject" | "episode" | "climax", top: boolean, feelS: number = beatS): GridHit[] {
+export function gridBeat(st: GridStyle, b: number, per: number, compound: boolean, beatS: number, bar: number, kind: "subject" | "episode" | "climax", top: boolean, feelS: number = beatS, phrase?: GridPhrase): GridHit[] {
   const L = layoutOf(st, per, compound, beatS, feelS);
-  const { grid, r, Pb } = L;
+  const { r, Pb } = L;
+  const cls = L.grid === st.duple ? "duple" : L.grid === st.triple ? "triple" : "compound";
+  // Dnew-synthpop-bands-2: the B section's grid (same pulses and steps as A's, else A kept), and the turnaround's. The climax
+  // always plays B (the last, biggest chorus), so it stays fuller than the subject (D527).
+  const bGrid = phrase && (phrase.section % 2 === 1 || kind === "climax") ? st.b?.[cls] : undefined;
+  const grid = bGrid && bGrid.pulses === L.grid.pulses && bGrid.steps === L.grid.steps ? bGrid : L.grid;
+  const tGrid = phrase?.turn && kind !== "episode" ? st.turn?.[cls] : undefined;
+  const turn = tGrid && tGrid.pulses === grid.pulses && tGrid.steps === grid.steps ? tGrid : undefined;
   const steps = grid.steps;
   const stepS = L.pulseS / steps;
   const stride = stepS >= GRID_STEP_S ? 1 : steps % 2 === 0 && 2 * stepS >= GRID_STEP_S ? 2 : steps;
@@ -536,8 +641,19 @@ export function gridBeat(st: GridStyle, b: number, per: number, compound: boolea
   const ep = kind === "episode";
   for (const sp of spans) {
     const gq = gridPulse(sp.i, Pb, grid.pulses, bar);
-    const gp = gq.gp;
+    let gp = gq.gp;
     const gbar = st.hold ? Math.floor(gq.gbar / st.hold) : gq.gbar;
+    // The turnaround: the fugue bar's last grid bar (its last pulses when the bar is shorter than the grid's).
+    const Pg = grid.pulses;
+    let rows = grid.rows;
+    if (turn) {
+      if (Pb < Pg) (gp = Pg - Pb + sp.i), (rows = turn.rows);
+      else if (sp.i >= Pb - Pg) (gp = sp.i - (Pb - Pg)), (rows = turn.rows);
+    }
+    if (phrase?.land && st.land && sp.i === 0 && sp.from === 0 && kind !== "episode") {
+      out.push({ piece: "crash", at: Math.max(0, sp.at0), vel: st.land });
+      out.push({ piece: "kick", at: Math.max(0, sp.at0), vel: Math.min(0.8, st.land + 0.2) });
+    }
     for (let s = 0; s < steps; s += stride) {
       const u0 = s / steps;
       if (u0 < sp.from - 1e-9 || u0 >= sp.to - 1e-9) continue;
@@ -546,9 +662,9 @@ export function gridBeat(st: GridStyle, b: number, per: number, compound: boolea
       if (at < 0 || at >= 1) continue;
       // D565-D566: the hands a few ms off the grid (never the beat's first stroke, never closer than GRID_STEP_S).
       if (st.humanS && s > 0 && stepS * stride >= GRID_STEP_S + 2 * st.humanS) at = Math.min(0.999, Math.max(0, at + ((jitter(bar * 97 + sp.i * steps + s, 3) - 0.5) * 2 * st.humanS) / beatS));
-      for (const [piece0, row] of Object.entries(grid.rows) as [KitPiece, string][]) {
+      for (const [piece0, row] of Object.entries(rows) as [KitPiece, string][]) {
         const bars = barsOf(row);
-        const line = bars[gbar % bars.length];
+        const line = rows === grid.rows ? bars[gbar % bars.length] : bars[0];
         const ch = line[gp * steps + s] ?? ".";
         let vel = VEL[ch] ?? 0;
         if (!vel) continue;
@@ -604,7 +720,7 @@ export function gridBeat(st: GridStyle, b: number, per: number, compound: boolea
 /** The pieces a written style strikes (its recordings to load), its fills' and landings' included. */
 export function gridPieces(st: GridStyle): KitPiece[] {
   const set = new Set<KitPiece>(["kick", "crash", "rim"]);
-  for (const gr of [st.duple, st.triple, st.compound]) for (const p of Object.keys(gr.rows) as KitPiece[]) set.add(p);
+  for (const gr of [st.duple, st.triple, st.compound, ...Object.values(st.b ?? {}), ...Object.values(st.turn ?? {})]) for (const p of Object.keys(gr.rows) as KitPiece[]) set.add(p);
   if (st.climax === "ride") set.add("ride");
   if (st.climax === "open") set.add("openhat");
   if (st.climax === "comp") set.add("snare");

@@ -827,6 +827,10 @@
    ],
    "reasons": [
     {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
+    {
      "d": "D1134",
      "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
@@ -1709,6 +1713,10 @@
    "ownVoiceIn": [],
    "reasons": [
     {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
+    {
      "d": "D423",
      "what": "THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPALS"
     },
@@ -2041,6 +2049,10 @@
     "bwv689"
    ],
    "reasons": [
+    {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
     {
      "d": "D1142",
      "what": "THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPER VIEW; 650's HYMN IN THE RHYTHM ORGANISTS PLAY (the owner, 30 Nov 2026, on the listening page: \"u choose the best\"; chosen by me)"
@@ -5156,6 +5168,10 @@
    "ownVoiceIn": [],
    "reasons": [
     {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
+    {
      "d": "D1173",
      "what": "THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner, 1 Dec 2026: organ 2, D1156; the lines apart, D; articulation E, then \"SM for organ, SM for brass\", D1169; brass 4 \"without the p"
     },
@@ -5166,10 +5182,6 @@
     {
      "d": "D1139",
      "what": "BWV 582, THE PASSACAGLIA AND FUGUE: THE FULL ORGAN THROUGHOUT (the owner, 30 Nov 2026, on the listening page https://claude.ai/artifact/Tmnf9C6eaoShHjXhWiv4T6: \"B for the passacaglia, full organ throu"
-    },
-    {
-     "d": "D1138",
-     "what": "THE ST ANNE FUGUE: FULL ORGAN, TEMPO SETTING 3; THE ORGAN AREA KEPT (the owner, 30 Nov 2026: \"choose the best\", on the listening page https://claude.ai/artifact/XHWt2DEHtgPpw7EVuo78FQ)"
     }
    ],
    "justification": "",
@@ -6354,6 +6366,10 @@
    ],
    "ownVoiceIn": [],
    "reasons": [
+    {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
     {
      "d": "D1173",
      "what": "THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner, 1 Dec 2026: organ 2, D1156; the lines apart, D; articulation E, then \"SM for organ, SM for brass\", D1169; brass 4 \"without the p"
@@ -8540,6 +8556,211 @@
    "improvement": ""
   },
   {
+   "id": "dwBass",
+   "name": "dwBass",
+   "kind": "synthesized",
+   "family": "bass",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.dwBass)"
+   },
+   "specs": {
+    "method": "saw + square (detune 5); filter, hp, one, lane",
+    "level": 0.34
+   },
+   "instruments": [
+    "dwBass"
+   ],
+   "sounds": [
+    {
+     "id": "darkWave",
+     "name": "DARKWAVE",
+     "status": "hidden",
+     "seats": [
+      "bass"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "dwBell",
+   "name": "dwBell",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.dwBell)"
+   },
+   "specs": {
+    "method": "sine; fm, filter, one",
+    "level": 0.4
+   },
+   "instruments": [
+    "dwBell"
+   ],
+   "sounds": [
+    {
+     "id": "darkWave",
+     "name": "DARKWAVE",
+     "status": "hidden",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "dwChoir",
+   "name": "dwChoir",
+   "kind": "synthesized",
+   "family": "voice",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.dwChoir)"
+   },
+   "specs": {
+    "method": "saw; vowel, breath, lane",
+    "level": 0.62
+   },
+   "instruments": [
+    "dwChoir"
+   ],
+   "sounds": [
+    {
+     "id": "darkWave",
+     "name": "DARKWAVE",
+     "status": "hidden",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "dwLead",
+   "name": "dwLead",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.dwLead)"
+   },
+   "specs": {
+    "method": "saw + square (detune 7); filter, vib, drift, one, lane",
+    "level": 0.3
+   },
+   "instruments": [
+    "dwLead"
+   ],
+   "sounds": [
+    {
+     "id": "darkWave",
+     "name": "DARKWAVE",
+     "status": "hidden",
+     "seats": [
+      "lead"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "dwSync",
+   "name": "dwSync",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.dwSync)"
+   },
+   "specs": {
+    "method": "hardSync; filter, one, lane",
+    "level": 0.3
+   },
+   "instruments": [
+    "dwSync"
+   ],
+   "sounds": [
+    {
+     "id": "darkWave",
+     "name": "DARKWAVE",
+     "status": "hidden",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
    "id": "horn",
    "name": "horn",
    "kind": "recorded",
@@ -8852,6 +9073,211 @@
      "what": "49 designated sounds"
     }
    ],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "spBass",
+   "name": "spBass",
+   "kind": "synthesized",
+   "family": "bass",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.spBass)"
+   },
+   "specs": {
+    "method": "saw + square (detune -4); filter, hp, one, lane",
+    "level": 0.33
+   },
+   "instruments": [
+    "spBass"
+   ],
+   "sounds": [
+    {
+     "id": "synthPop",
+     "name": "SYNTH POP",
+     "status": "hidden",
+     "seats": [
+      "bass"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "spBell",
+   "name": "spBell",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.spBell)"
+   },
+   "specs": {
+    "method": "saw + saw (detune -7); filter, one",
+    "level": 0.3
+   },
+   "instruments": [
+    "spBell"
+   ],
+   "sounds": [
+    {
+     "id": "synthPop",
+     "name": "SYNTH POP",
+     "status": "hidden",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "spHook",
+   "name": "spHook",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.spHook)"
+   },
+   "specs": {
+    "method": "saw + pulse25 (detune 6); filter, chiff, hp, one, lane",
+    "level": 0.32
+   },
+   "instruments": [
+    "spHook"
+   ],
+   "sounds": [
+    {
+     "id": "synthPop",
+     "name": "SYNTH POP",
+     "status": "hidden",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "spLead",
+   "name": "spLead",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.spLead)"
+   },
+   "specs": {
+    "method": "saw + saw (detune 6); filter, vib, one, lane",
+    "level": 0.28
+   },
+   "instruments": [
+    "spLead"
+   ],
+   "sounds": [
+    {
+     "id": "synthPop",
+     "name": "SYNTH POP",
+     "status": "hidden",
+     "seats": [
+      "lead"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "spStrings",
+   "name": "spStrings",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.spStrings)"
+   },
+   "specs": {
+    "method": "saw + saw (detune 8) + saw (detune -8); filter, drift, lane",
+    "level": 0.23
+   },
+   "instruments": [
+    "spStrings"
+   ],
+   "sounds": [
+    {
+     "id": "synthPop",
+     "name": "SYNTH POP",
+     "status": "hidden",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
    "justification": "",
    "improvement": ""
   },

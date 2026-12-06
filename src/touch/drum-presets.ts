@@ -33,7 +33,7 @@ import { fugueById, keyAt, beatOf, type TouchFugue } from "./fugue.ts";
 import { climaxRamp, resolvedAt, formAt, formOf, type FormKind, type FugueForm } from "./fugue-form.ts";
 import { backbeats, DRUM_SCRIPTS, dynGain, fillsFor, type Fill } from "./jazz-drums.ts";
 import { PIECE_SOUND } from "./piece-sound.ts";
-import { GRIDS, GRID_STEP_S, gridBeat, layoutOf, type FillVoice } from "./drum-grids.ts";
+import { GRIDS, GRID_STEP_S, gridBeat, layoutOf, type FillVoice, type GridPhrase } from "./drum-grids.ts";
 import { tailorHits, tailoredGrid } from "./drum-tailor.ts";
 import { playedTempo } from "./played-tempo.ts";
 import { ownBeatS, feelOf } from "./drum-feel.ts";
@@ -621,6 +621,28 @@ function outStrokes(style: FillVoice, beatS: number, g: number, p: { tonic: numb
   return out;
 }
 
+/** Dnew-synthpop-bands-2: the bars where the piece's cadences arrive (memo by piece and bar length), counted as patternHits counts bars. */
+const cadMemo = new Map<string, number[]>();
+/** The phrase a fugue bar is in (a programmed style's sections and turnarounds): cut at the cadences (two bars apart at least), else every 8 bars. */
+export function phraseAt(piece: string | undefined, bar: number, barTicks: number, off: number): GridPhrase {
+  const key = `${piece}|${barTicks}|${off}`;
+  let arr = cadMemo.get(key);
+  if (!arr) {
+    arr = [];
+    const f = piece ? fugueById(piece) : undefined;
+    const cads = (f && f.id === piece ? f.cadences : undefined) ?? [];
+    for (const c of cads) {
+      const cb = Math.floor((c.on - off) / Math.max(1, barTicks) + 1e-6) + (off >= barTicks / 2 ? 1 : 0);
+      if (cb >= 2 && (!arr.length || cb - arr[arr.length - 1] >= 2)) arr.push(cb);
+    }
+    cadMemo.set(key, arr);
+  }
+  if (!arr.length) return { section: Math.floor(bar / 8), turn: bar % 8 === 7, land: bar > 0 && bar % 8 === 0 };
+  let section = 0;
+  for (const cb of arr) if (cb <= bar) section++;
+  return { section, turn: arr.includes(bar + 1), land: arr.includes(bar) };
+}
+
 /** A beat of the zone's pattern. */
 function patternHits(style: KitStyle, cx: KitContext, kind: FormKind, g: number, arc: number, p: { tonic: number; dominant: number }): KitHit[] {
   const { b, per, compound, beatS } = cx;
@@ -640,7 +662,9 @@ function patternHits(style: KitStyle, cx: KitContext, kind: FormKind, g: number,
   const grid = tailoredGrid(cx.piece, style, GRIDS[style]);
   if (grid) {
     const bar = Math.max(0, Math.floor((cx.tick - b * cx.beat) / Math.max(1, cx.form.barTicks) + 0.5));
-    for (const h of gridBeat(grid, b, per, compound, beatS, bar, kind, top, feelBeatS(cx))) hit(h.piece, h.at, h.vel);
+    const bt = Math.max(1, cx.form.barTicks);
+    const phrase = grid.b || grid.turn || grid.land ? phraseAt(cx.piece, bar, bt, (((cx.tick - b * cx.beat) % bt) + bt) % bt) : undefined;
+    for (const h of gridBeat(grid, b, per, compound, beatS, bar, kind, top, feelBeatS(cx), phrase)) hit(h.piece, h.at, h.vel);
     return out;
   }
   switch (style) {

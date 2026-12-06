@@ -4098,6 +4098,114 @@
    "fx": "salon"
   },
   {
+   "id": "synthPop",
+   "name": "SYNTH POP",
+   "status": "hidden",
+   "declaredIn": "PROTOTYPES",
+   "chip": false,
+   "lineups": {
+    "slots": [
+     "spLead",
+     "spBell",
+     "spStrings",
+     "spHook",
+     "spBass"
+    ],
+    "by1": [
+     "spLead"
+    ],
+    "by2": [
+     "spLead",
+     "spBass"
+    ],
+    "by3": [
+     "spLead",
+     "spHook",
+     "spBass"
+    ],
+    "by4": [
+     "spLead",
+     "spStrings",
+     "spHook",
+     "spBass"
+    ],
+    "by5": [
+     "spLead",
+     "spBell",
+     "spStrings",
+     "spHook",
+     "spBass"
+    ]
+   },
+   "also": [],
+   "instruments": [
+    "spBass",
+    "spBell",
+    "spHook",
+    "spLead",
+    "spStrings"
+   ],
+   "credit": null,
+   "tuning": null,
+   "gain": 1.32,
+   "phoneGain": 1.59,
+   "fx": null
+  },
+  {
+   "id": "darkWave",
+   "name": "DARKWAVE",
+   "status": "hidden",
+   "declaredIn": "PROTOTYPES",
+   "chip": false,
+   "lineups": {
+    "slots": [
+     "dwLead",
+     "dwBell",
+     "dwChoir",
+     "dwSync",
+     "dwBass"
+    ],
+    "by1": [
+     "dwLead"
+    ],
+    "by2": [
+     "dwLead",
+     "dwBass"
+    ],
+    "by3": [
+     "dwLead",
+     "dwSync",
+     "dwBass"
+    ],
+    "by4": [
+     "dwLead",
+     "dwChoir",
+     "dwSync",
+     "dwBass"
+    ],
+    "by5": [
+     "dwLead",
+     "dwBell",
+     "dwChoir",
+     "dwSync",
+     "dwBass"
+    ]
+   },
+   "also": [],
+   "instruments": [
+    "dwBass",
+    "dwBell",
+    "dwChoir",
+    "dwLead",
+    "dwSync"
+   ],
+   "credit": null,
+   "tuning": null,
+   "gain": 1.32,
+   "phoneGain": 1.59,
+   "fx": null
+  },
+  {
    "id": "guitarQuartet",
    "name": "GUITAR QUARTET",
    "status": "hidden",
@@ -9794,6 +9902,126 @@
     "minimal"
    ]
   },
+  "spLead": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "synthPop"
+   ]
+  },
+  "spHook": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "synthPop"
+   ]
+  },
+  "spStrings": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "synthPop"
+   ]
+  },
+  "spBell": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "synthPop"
+   ]
+  },
+  "spBass": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "bass",
+   "usedBy": [
+    "synthPop"
+   ]
+  },
+  "dwLead": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "darkWave"
+   ]
+  },
+  "dwChoir": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "voice",
+   "usedBy": [
+    "darkWave"
+   ]
+  },
+  "dwSync": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "darkWave"
+   ]
+  },
+  "dwBell": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "darkWave"
+   ]
+  },
+  "dwBass": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "bass",
+   "usedBy": [
+    "darkWave"
+   ]
+  },
   "vdXylo": {
    "kind": "recorded",
    "sample": "vaudXylo",
@@ -11909,6 +12137,7 @@
     "soloVoices"
    ],
    "synthesized": [
+    "dwChoir",
     "tomChoir"
    ]
   },
@@ -11967,10 +12196,12 @@
    "synthesized": [
     "bsBass",
     "dtBass",
+    "dwBass",
     "gbBass",
     "mnBass",
     "sidBass",
     "solBass",
+    "spBass",
     "tomBass"
    ]
   },
@@ -12134,6 +12365,9 @@
     "dtLead",
     "dtSeq",
     "dtStrings",
+    "dwBell",
+    "dwLead",
+    "dwSync",
     "gbHarm",
     "gbLead",
     "gbThin",
@@ -12151,6 +12385,10 @@
     "solLead",
     "solNasal",
     "solSquare",
+    "spBell",
+    "spHook",
+    "spLead",
+    "spStrings",
     "tomStrings",
     "tomWhistle",
     "vocDa",

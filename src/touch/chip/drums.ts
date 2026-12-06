@@ -270,6 +270,118 @@ export function drum(self: Chip, d: Drum, at: number, vel: number, kit: Kit = "a
         return tone("sine", 140, 90, 0.36, lvl * 1.8);
     }
   }
+  // Dnew-synthpop-bands-3: SYNTH POP's LM-1 (the LinnDrum and the DMX of Dare: a short, punchy kick with its beater's click,
+  // the snare's crack with its sizzle, the clap, the cabasa for the shaker, tight hats) and DARKWAVE's INDUSTRIAL kit (the
+  // sampled hits of Some Great Reward: a heavy kick, a gated snare with a metal ring, metal struck for the rim (the clank),
+  // hats and cymbals of inharmonic squares, toms with a metal edge).
+  const metal = (fs: readonly number[], type: BiquadFilterType, fc: number, len: number, level: number, q = 0.8) => {
+    const fl = bag.add(ctx.createBiquadFilter());
+    fl.type = type;
+    fl.frequency.value = fc;
+    fl.Q.value = q;
+    const mg = bag.add(ctx.createGain());
+    mg.gain.setValueAtTime(level, at);
+    mg.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    fl.connect(mg).connect(g);
+    for (const f of fs) {
+      const o = bag.src(ctx.createOscillator());
+      o.type = "square";
+      o.frequency.value = f;
+      o.connect(fl);
+      o.start(at);
+      halt(o, at + len + 0.02);
+    }
+  };
+  const gated = (f: number, q: number, hold: number, level = lvl) => {
+    const n = bag.src(self.noise());
+    const fl = bag.add(ctx.createBiquadFilter());
+    fl.type = "bandpass";
+    fl.frequency.value = f;
+    fl.Q.value = q;
+    const ng = bag.add(ctx.createGain());
+    ng.gain.setValueAtTime(0, at);
+    ng.gain.linearRampToValueAtTime(level, at + 0.002);
+    ng.gain.setValueAtTime(level * 0.7, at + hold);
+    ng.gain.linearRampToValueAtTime(0, at + hold + 0.025);
+    n.connect(fl).connect(ng).connect(g);
+    n.start(at, Math.random() * 0.5);
+    halt(n, at + hold + 0.05);
+  };
+  const CYM = [205.3, 304.4, 369.6, 522.7, 540, 800] as const;
+  if (kit === "lm1") {
+    switch (d) {
+      case "kick":
+        noise("highpass", 3500, 0.7, 0.007);
+        tone("triangle", 180, 70, 0.06, lvl * 0.6);
+        return tone("sine", 112, 50, 0.24, lvl * 2.3);
+      case "snare":
+        noise("bandpass", 1900, 0.55, 0.2);
+        noise("highpass", 5200, 0.7, 0.13);
+        return tone("triangle", 196, 176, 0.09, lvl * 1.0);
+      case "clap":
+        return clap(1150, 0.22);
+      case "hat":
+      case "brush":
+        return noise("highpass", 8200, 1.1, 0.038);
+      case "shaker":
+        return noise("bandpass", 7500, 1.2, 0.07, 0.012);
+      case "openhat":
+        noise("highpass", 7800, 1.1, 0.32);
+        return metal(CYM, "highpass", 8000, 0.25, lvl * 0.06);
+      case "ride":
+        return noise("bandpass", 6000, 1.3, 0.45);
+      case "crash":
+        noise("highpass", 4300, 0.6, 1.4);
+        return metal(CYM, "highpass", 6000, 0.8, lvl * 0.05);
+      case "rim":
+        return tone("triangle", 1700, 1650, 0.03, lvl * 0.8);
+      case "tomHigh":
+        noise("bandpass", 900, 1, 0.03);
+        return tone("sine", 250, 165, 0.3, lvl * 1.6);
+      case "tomLow":
+        noise("bandpass", 600, 1, 0.035);
+        return tone("sine", 165, 95, 0.38, lvl * 1.8);
+    }
+  }
+  if (kit === "industrial") {
+    switch (d) {
+      case "kick":
+        noise("highpass", 2400, 0.7, 0.014);
+        tone("square", 70, 45, 0.08, lvl * 0.35);
+        return tone("sine", 92, 40, 0.42, lvl * 2.6);
+      case "snare":
+        gated(1500, 0.45, 0.11);
+        metal([540, 813, 1247], "bandpass", 1600, 0.16, lvl * 0.35, 2.5);
+        return tone("triangle", 180, 160, 0.1, lvl * 1.1);
+      case "clap":
+        clap(950, 0.18);
+        return metal([813, 1247], "bandpass", 1300, 0.1, lvl * 0.2, 3);
+      case "hat":
+      case "brush":
+        noise("highpass", 9000, 1, 0.03);
+        return metal(CYM, "highpass", 7200, 0.045, lvl * 0.12);
+      case "shaker":
+        return gated(6500, 1.5, 0.04, lvl * 0.7);
+      case "openhat":
+        noise("highpass", 8500, 1, 0.2);
+        return metal(CYM, "highpass", 7000, 0.28, lvl * 0.1);
+      case "ride":
+        return metal(CYM, "bandpass", 5200, 0.5, lvl * 0.14, 1.2);
+      case "crash":
+        noise("highpass", 3800, 0.6, 1.3);
+        return metal(CYM, "highpass", 5000, 1.0, lvl * 0.1);
+      case "rim":
+        // the clank: a hammer on a sheet of metal (inharmonic partials, a short ring)
+        noise("bandpass", 3000, 1.5, 0.02);
+        return metal([1180, 1730, 2470, 3310], "bandpass", 2400, 0.14, lvl * 0.5, 1.6);
+      case "tomHigh":
+        metal([470, 690], "bandpass", 700, 0.1, lvl * 0.15, 2);
+        return tone("sine", 210, 140, 0.3, lvl * 1.6);
+      case "tomLow":
+        metal([330, 485], "bandpass", 500, 0.12, lvl * 0.15, 2);
+        return tone("sine", 140, 85, 0.4, lvl * 1.8);
+    }
+  }
   if (kit === "glitch") {
     switch (d) {
       case "kick":

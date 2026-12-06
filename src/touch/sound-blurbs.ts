@@ -138,6 +138,16 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Techno minimal: pulso seco, acordes dub, sub profundo",
     es: "Techno minimal: pulso seco, acordes dub, sub profundo",
   },
+  synthPop: {
+    en: "Bright analog leads, string machine, sequenced bass, 80s machine drums",
+    pt: "Leads analógicos brilhantes, string machine, baixo sequenciado, bateria eletrônica anos 80",
+    es: "Leads analógicos brillantes, string machine, bajo secuenciado, caja de ritmos ochentera",
+  },
+  darkWave: {
+    en: "Dark analog synths, short echoes, industrial drums",
+    pt: "Sintetizadores escuros, ecos curtos, bateria industrial",
+    es: "Sintes analógicos oscuros, ecos cortos, batería industrial",
+  },
   minimal: {
     en: "Two acid lines and a blip, after Plastikman",
     pt: "Duas linhas acid e um blip, à maneira de Plastikman",

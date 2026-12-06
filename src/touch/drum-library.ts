@@ -102,6 +102,10 @@ export const STYLES: readonly StyleInfo[] = [
   S("breakbeat", "electronic", "BREAKBEAT", [D, C], "grid", "the classic breaks re-written: the kick's double, the snare's ghosts, swing, a layered kick and snare; 12/8 a half-time shuffle (D565)"),
   S("dnb", "electronic", "DRUM&BASS", [D, C], "grid", "jungle / drum'n'bass at 170: the two-step, the broken second bar (for the quick fugues)"),
   S("triphop", "electronic", "TRIP-HOP", [D, C], "grid", "trip-hop: slow, heavy, pitched down, the sixteenths lazy (for the slow fugues)"),
+  // Dnew-synthpop-bands-1/2: the synth bands' own (branch only).
+  S("synthpop", "electronic", "SYNTH POP", [D, T, C], "grid", "the LM-1 of Dare programmed as a song: a verse and a chorus that change at the cadences, the snare and clap on the backbeat, sixteenth hats, the cabasa, tom fills into a crash (SYNTH POP's own)"),
+  S("darkwave", "electronic", "DARKWAVE", [D, T, C], "grid", "sampled and industrial hits: a gated snare, metal struck, a half-time verse and a backbeat chorus that change at the cadences, metal toms into a crash (DARKWAVE's own)"),
+  S("berlin", "electronic", "BERLIN", [D, T, C], "grid", "electronic drums under the sequencers: running sixteenth hats, a syncopated kick, the toms answering in the second section, a roll into each cadence (BERLIN SCHOOL's own)"),
   S("linn", "electronic", "LINNDRUM", [D], "grid", "an 80s LinnDrum: the big snare and clap, the sixteenth hats"),
   S("lofi", "electronic", "LO-FI", [D, C], "grid", "lo-fi hip-hop: the kick behind the beat, the sixteenths lazy, the kit dull"),
   S("idm", "electronic", "IDM GLITCH", [D, T, C], "grid", "IDM / glitch: the break cut up, displaced kicks, stuttered ghosts, clicks, a layered kick and snare (D565)"),
@@ -181,10 +185,13 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   // D586-D590, the setups' new sounds: BERLIN SCHOOL a drum machine of its time; VAUDEVILLE the score's period kits (the
   // slapstick's blocks and ratchet once the drums session's STOOGES lands, FUGUE_STYLES); FLUTE & HARP the brushes and the frame
   // cymbal washes (its SWELL likewise); ORCHESTRA & ORGAN the timpani and the field drums.
-  berlinSchool: ["scoreSynth", "machine", "techno", "idm", "linn"],
+  // Dnew-synthpop-bands-3: BERLIN offered second until the owner hears it (as HOME it needs D601's drum-peak refit).
+  berlinSchool: ["scoreSynth", "berlin", "machine", "techno", "idm"],
   berlinMinimal: ["minimal", "techno", "scoreSynth", "machine", "idm"],
   detroitTechno: ["detroit", "techno", "house", "machine", "scoreSynth"],
   // D2006: MINIMAL's own style first.
+  synthPop: ["synthpop", "linn", "machine", "house", "techno"],
+  darkWave: ["darkwave", "triphop", "linn", "machine", "idm"],
   minimal: ["acid", "minimal", "techno"],
   vaudeville: ["stooges", "frame", "castanets"],
   accordion: ["none", "frame", "swell"], // D1263: a solo instrument

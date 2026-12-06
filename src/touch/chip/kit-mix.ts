@@ -79,7 +79,7 @@ export function synthKitOf(style: string): Kit | null {
   if (style === "chip") return "chip";
   if (style === "scoreSynth") return "synth";
   const k = GRIDS[style]?.kit;
-  return k === "analog" || k === "tr909" || k === "linn" || k === "glitch" || k === "chip" || k === "arcade" ? k : null;
+  return k === "analog" || k === "tr909" || k === "linn" || k === "glitch" || k === "chip" || k === "arcade" || k === "synth" || k === "lm1" || k === "industrial" ? k : null;
 }
 /** D527: a kit style's level (its share of KIT_DRUMS.level; a synthesized kit's on chip.ts drum's scale), a phone's share, its low drums' harmonics on a phone. */
 export function kitMix(style: string): { share: number; phone: number; low: number } {
@@ -89,7 +89,7 @@ export function kitMix(style: string): { share: number; phone: number; low: numb
   if (L in KIT_DRUMS.style) return { share: KIT_DRUMS.style[L], phone: KIT_DRUMS.phoneStyle[L], low: KIT_DRUMS.phoneLow.style[L] };
   const g = GRIDS[style];
   const sk = g?.kit;
-  return { share: g?.share ?? 1, phone: g?.phone ?? 1, low: g?.low ?? (sk === "analog" || sk === "tr909" ? 7 : sk === "linn" ? 4 : sk === "glitch" ? 2 : sk === "chip" || sk === "arcade" ? 0 : 1) };
+  return { share: g?.share ?? 1, phone: g?.phone ?? 1, low: g?.low ?? (sk === "analog" || sk === "tr909" || sk === "industrial" || sk === "synth" ? 7 : sk === "linn" || sk === "lm1" ? 4 : sk === "glitch" ? 2 : sk === "chip" || sk === "arcade" ? 0 : 1) };
 }
 /**
  * D532: the score-driven styles' levels (their share of KIT_DRUMS.level, a phone's share, the low drums' harmonics on a

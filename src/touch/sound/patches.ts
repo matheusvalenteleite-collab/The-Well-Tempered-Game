@@ -723,6 +723,23 @@ export const PATCHES = {
   acid303sq: P({ osc: [{ wave: "square" }], filter: { freq: 1.3, q: 7, env: 2.6, envDecay: 0.07, poles: 4 }, drive: 0.8, slide: 0.06, amp: { a: 0.003, d: 0.3, s: 0.7, r: 0.03 }, send: 0.12, level: 0.34 }),
   acidStab: P({ osc: [{ wave: "pulse25" }, { wave: "sine", gain: 0.3 }], filter: { freq: 2, q: 2, env: 1.5, envDecay: 0.06, poles: 2 }, amp: { a: 0.003, d: 0.12, s: 0.2, r: 0.05 }, send: 0.3, level: 0.36 }),
   acid303: P({ osc: [{ wave: "saw" }], filter: { freq: 2.2, q: 6, env: 2.4, envDecay: 0.09, poles: 4 }, drive: 0.9, slide: 0.06, hp: 36, amp: { a: 0.003, d: 0.3, s: 0.7, r: 0.03 }, send: 0.05, level: 0.32 }),
+  // Dnew-synthpop-bands-1/4, THE SYNTH BANDS (docs/reviews/synthpop-bands.md; branch only until the owner hears them). Original
+  // sounds after each style's palette, no recording, riff or sample of any band.
+  // SYNTH POP (round 2: the Human League's Dare): a bright two-saw lead with a late vibrato; a polysynth's brass, swelling a
+  // little; a bright string ensemble; a plucked pulse in the middle (the arpeggiator's voice); a clean sequenced bass.
+  spLead: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: 6, gain: 0.7 }], filter: { freq: 5, q: 1, env: 1.2, envDecay: 0.2, poles: 2 }, amp: { a: 0.004, d: 0.3, s: 0.7, r: 0.08 }, vib: { depth: 4, rate: 5.5, delay: 0.35 }, send: 0.14, level: 0.28, one: {}, lane: "spLead" }),
+  spHook: P({ osc: [{ wave: "saw" }, { wave: "pulse25", detune: 6, gain: 0.5 }], filter: { freq: 2.6, q: 1.4, env: 2.6, envDecay: 0.14, poles: 2 }, chiff: { level: 0.4, time: 0.012, at: 8 }, hp: 90, amp: { a: 0.002, d: 0.4, s: 0.45, r: 0.08 }, send: 0.1, level: 0.32, one: {}, lane: "spHook" }),
+  spStrings: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: 8 }, { wave: "saw", detune: -8 }], filter: { freq: 4.5, q: 0.6 }, amp: { a: 0.015, d: 0.3, s: 0.85, r: 0.2 }, drift: { cents: 3, rate: 0.5 }, send: 0.26, level: 0.23, lane: "spStrings" }),
+  spBell: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: -7, gain: 0.8 }], filter: { freq: 2.2, q: 1, env: 2, envDecay: 0.3, poles: 2 }, amp: { a: 0.02, d: 0.5, s: 0.7, r: 0.12 }, send: 0.2, level: 0.3, one: {} }),
+  spBass: P({ osc: [{ wave: "saw" }, { wave: "square", detune: -4, gain: 0.35 }], filter: { freq: 2, q: 1.6, env: 2.2, envDecay: 0.08, poles: 4 }, hp: 40, amp: { a: 0.002, d: 0.18, s: 0.5, r: 0.03 }, send: 0.02, level: 0.33, one: {}, lane: "spBass" }),
+  // DARKWAVE (round 2: towards Depeche Mode): a cold lead (a saw and a square, the filter half open, a vibrato late), its echo
+  // short and dark; a sampler's "aah"; a hard-synced middle voice; a metallic FM bell; a tight, sequenced bass. Nothing pulses
+  // (a tremolo would read as notes struck again).
+  dwLead: P({ osc: [{ wave: "saw" }, { wave: "square", detune: 7, gain: 0.7 }], filter: { freq: 3, q: 2, env: 1.4, envDecay: 0.25, poles: 4 }, amp: { a: 0.006, d: 0.35, s: 0.75, r: 0.1 }, vib: { depth: 5, rate: 4.8, delay: 0.45 }, drift: { cents: 3, rate: 0.08 }, send: 0.16, level: 0.3, one: {}, lane: "dwLead" }),
+  dwChoir: P({ osc: [{ wave: "saw" }], vowel: [330, 760], breath: 0.1, amp: { a: 0.03, d: 0.2, s: 0.85, r: 0.16 }, send: 0.24, level: 0.62, lane: "dwPad" }),
+  dwSync: P({ osc: [{ wave: "hardSync" }], filter: { freq: 3, q: 2, env: 1.6, envDecay: 0.16, poles: 2 }, amp: { a: 0.003, d: 0.3, s: 0.6, r: 0.07 }, send: 0.14, level: 0.3, one: {}, lane: "dwSync" }),
+  dwBell: P({ osc: [{ wave: "sine" }], fm: { ratio: 3, index: 2.6, to: 0.3, time: 0.4 }, filter: { freq: 4200, hz: true, q: 0.5 }, amp: { a: 0.002, d: 0.5, s: 0.35, r: 0.1 }, send: 0.18, level: 0.4, one: {} }),
+  dwBass: P({ osc: [{ wave: "saw" }, { wave: "square", detune: 5, gain: 0.45 }], filter: { freq: 1.6, q: 2.6, env: 2.4, envDecay: 0.09, poles: 4 }, hp: 40, amp: { a: 0.002, d: 0.22, s: 0.55, r: 0.04 }, send: 0.03, level: 0.34, one: {}, lane: "dwBass" }),
   // D588, VAUDEVILLE (VAUD_SEND): the xylophone struck (its recordings, VSCO's), the clarinet held (VSCO's, CHORINHO's), the
   // bassoon with its short notes (Iowa's, ZELENKA TRIO's, the compass and the tongue), the bass trombone (Iowa's, BACH BRASS's).
   vdXylo: P({ osc: [{ wave: "sine" }, { wave: "sine", octave: 2, gain: 0.25 }], amp: { a: 0.001, d: 0.5, s: 0, r: 0.08 }, send: VAUD_SEND, level: 0.75, sample: "vaudXylo", one: {} }),

@@ -1001,4 +1001,35 @@ export const BAND_CHAINS = {
   },
   // (D890: PET SOUNDS' Gold Star chain withdrawn with it; the goldStar66 era and the goldStar reverb stay, engine features.)
 } as const satisfies Record<string, ChainSpec>;
+/**
+ * Dnew-synthpop-bands-1: THE SYNTH BANDS' chains (SYNTH POP, DARKWAVE; NEW WAVE retired in round 2), kept apart from BAND_CHAINS (D560's
+ * promoted v2 bands, each with its retired "V2" id and credit) while they wait for the owner's ear; same stages, same caps.
+ */
+export const SYNTH_BAND_CHAINS = {
+  synthPop: {
+    band: "synthPop",
+    lanes: {
+      spLead: [{ kind: "eq", bands: [{ type: "peaking", hz: 2000, db: 1.5, q: 1 }, { type: "lowpass", hz: 7000, q: 0.6 }] }, { kind: "place", pan: -0.2 }, { kind: "echo", time: 0.36, beats: 0.75, feedback: 0.22, hp: 400, lp: 2800, mix: 0.14, pan: 0.4 }],
+      spHook: [{ kind: "adt", delay: 0.014, depth: 0.003, rate: 0.7, spread: 0.5, level: 0.7 }, { kind: "eq", bands: [{ type: "lowpass", hz: 6000, q: 0.6 }] }, { kind: "echo", time: 0.36, beats: 0.75, feedback: 0.2, hp: 400, lp: 3000, mix: 0.12, pan: -0.4 }],
+      spStrings: [{ kind: "adt", delay: 0.02, depth: 0.004, rate: 0.5, spread: 0.6, level: 0.8 }, { kind: "eq", bands: [{ type: "lowpass", hz: 6000, q: 0.6 }] }],
+      spBass: [{ kind: "eq", bands: [{ type: "peaking", hz: 800, db: 2, q: 1 }] }],
+    },
+    bus: [{ kind: "eq", bands: [{ type: "lowpass", hz: 9000, q: 0.6 }] }, { kind: "comp", model: "glue" }],
+    reverb: { ir: "plate", seconds: 2.2, phoneSeconds: 1.3, rt60: 1.8, predelay: 0.02, hp: 300, lp: 6000, level: 0.6 },
+  },
+  // Dnew-synthpop-bands-1/4, DARKWAVE (branch only): cold and wide: the lead doubled, its echo a short dark slap (110 ms, one
+  // repeat heard, under 2.2 kHz: no echo smears the polyphony), the "aah" and the synced voice on either side, the bass dry;
+  // the bus dark (a lowpass at 7 kHz) and glued; a plate of 2 s with its lows cut.
+  darkWave: {
+    band: "darkWave",
+    lanes: {
+      dwLead: [{ kind: "adt", delay: 0.016, depth: 0.003, rate: 0.4, spread: 0.4, level: 0.45 }, { kind: "echo", time: 0.11, feedback: 0.12, hp: 700, lp: 2200, mix: 0.1, pan: 0.45 }],
+      dwPad: [{ kind: "eq", bands: [{ type: "lowpass", hz: 5000, q: 0.6 }] }, { kind: "place", pan: 0.3 }],
+      dwSync: [{ kind: "eq", bands: [{ type: "lowpass", hz: 6000, q: 0.6 }] }, { kind: "place", pan: -0.3 }],
+      dwBass: [{ kind: "eq", bands: [{ type: "peaking", hz: 700, db: 2, q: 1 }] }],
+    },
+    bus: [{ kind: "eq", bands: [{ type: "lowpass", hz: 7000, q: 0.6 }] }, { kind: "comp", model: "glue" }],
+    reverb: { ir: "plate", seconds: 2, phoneSeconds: 1.3, rt60: 1.7, predelay: 0.03, hp: 450, lp: 4500, brightness: 0.3, level: 0.6, phoneLevel: 0.5 },
+  },
+} as const satisfies Record<string, ChainSpec>;
 export type ChainBand = keyof typeof BAND_CHAINS;

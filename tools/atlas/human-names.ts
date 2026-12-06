@@ -20,6 +20,8 @@ export const HUMAN: Record<string, string> = {
   modVibe: "Vibraphone, modern", anaVoice: "Analogue voice", anaString: "Analogue strings", anaWind: "Analogue wind", anaBrass: "Analogue brass", anaTimp: "Analogue timpani", anaBass: "Analogue bass",
   sidVoice: "Chip voice (SID)", sidString: "Chip strings (SID)", sidWind: "Chip wind (SID)", sidBrass: "Chip brass (SID)", sidTimp: "Chip timpani (SID)", sidFloor: "Chip floor tom (SID)",
   rcTenor: "Tenor, synthesized", lttpHarp: "Harp, game-style", lttpHorn: "Horn, game-style", lttpTrumpet: "Trumpet, game-style", lttpStrings: "Strings, game-style", smwMarimba: "Marimba, game-style",
+  spLead: "Synthesizer lead (SYNTH POP)", spHook: "Synthesizer hook (SYNTH POP)", spStrings: "String machine (SYNTH POP)", spBell: "Synthesizer bell (SYNTH POP)", spBass: "Sequenced synth bass (SYNTH POP)",
+  dwLead: "Synthesizer lead (DARKWAVE)", dwChoir: "Synthesizer choir (DARKWAVE)", dwSync: "Sync synthesizer (DARKWAVE)", dwBell: "Synthesizer bell (DARKWAVE)", dwBass: "Synth bass (DARKWAVE)",
 };
 /** Synthesizer families named by a short set prefix: the role comes from the id's tail. */
 const SETS: Record<string, string> = { carlos: "Carlos", pk: "PK", gs: "GS", smb: "SMB", z: "Z", mm: "MM", cv: "CV", smw: "SMW", lttp: "LTTP", md: "MD", rc: "RC", gb: "GB", sid: "SID", sol: "SOL", ana: "Analogue", fm: "FM" };
