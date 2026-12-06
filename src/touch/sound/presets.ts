@@ -818,6 +818,15 @@ export const PRESETS: Preset[] = [
       4: [["dtLead", 0.27, 1.2], ["dtSeq", -0.3], ["dtStrings", 0.13, 1.41], ["dtBass", 0]],
       5: [["dtLead", 0.27, 1.2], ["dtSeq", -0.3, 0.9], ["dtStrings", 0.13], ["dtSeq", 0.3, 0.84], ["dtBass", 0]] },
   },
+  // D1971 (MINIMAL, the lead designer's D1898 prototype; the owner, 6 Dec: "very promising. Thumbs up").
+  {
+    id: "minimal", name: "MINIMAL", gain: 1.32, phoneGain: 1.59,
+    slots: ["acidTop", "acid303sq", "acidStab", "acid303sq", "acid303"], room: 0, fx: "space",
+    // D1898: the blip and the stab are short notes; raised so no inner line sits >12 dB under the 303s (machine check 4b).
+    by: { 1: [["acid303", 0]], 2: [["acidTop", 0.24], ["acid303", -0.06]], 3: [["acidTop", 0.27, 1.6], ["acid303sq", -0.3], ["acid303", 0]],
+      4: [["acidTop", 0.27, 1.6], ["acid303sq", -0.3], ["acidStab", 0.2, 1.9], ["acid303", 0]],
+      5: [["acidTop", 0.27, 1.6], ["acid303sq", -0.3], ["acidStab", 0.13, 1.9], ["acid303sq", 0.3, 0.9], ["acid303", 0]] },
+  },
   // D589, FLUTE & HARP (SEA_SEND): the alto flute on top, the harp on the middle voice, the bassoon on the bass (D1899; the cello before); four and five
   // voices the viola above the harp (a second harp's line in five). Seated as Debussy's trio, the harp in the middle.
   {

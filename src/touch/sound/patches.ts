@@ -716,6 +716,13 @@ export const PATCHES = {
   dtSeq: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: 11, gain: 0.8 }, { wave: "saw", detune: -11, gain: 0.8 }], filter: { freq: 3, q: 2, env: 2, envDecay: 0.14, poles: 4 }, amp: { a: 0.01, d: 0.4, s: 0.5, r: 0.12 }, send: 0.14, level: 0.26 }),
   dtStrings: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: 9, gain: 0.8 }, { wave: "saw", detune: -9, gain: 0.8 }, { wave: "triangle", octave: 1, gain: 0.25 }], filter: { freq: 2.8, q: 0.9, poles: 2, sweep: { rate: 0.04, octaves: 0.4 } }, amp: { a: 0.09, d: 0.4, s: 0.9, r: 0.22 }, vib: { depth: 3, rate: 4.6, delay: 0.6 }, drift: { cents: 3, rate: 0.07 }, send: 0.16, level: 0.26 }),
   dtBass: P({ osc: [{ wave: "saw" }, { wave: "square", gain: 0.5 }, { wave: "sine", octave: -1, gain: 0.4 }], filter: { freq: 1500, hz: true, q: 1.6, env: 1.6, envDecay: 0.12 }, drive: 0.5, hp: 38, amp: { a: 0.003, d: 0.2, s: 0.5, r: 0.05 }, drift: { cents: 2, rate: 0.05 }, send: 0, level: 0.28 }),
+  // D1971 (the lead designer's D1898 prototype, approved by the owner 6 Dec). MINIMAL after Plastikman: two 303s and a blip, no pad.
+  // The 303: a resonant 4-pole low-pass whose envelope snaps shut on every note, mild drive, a glide only into notes the score
+  // already joins (D302). No accent: loudness is never tied to the score.
+  acidTop: P({ osc: [{ wave: "sine" }, { wave: "sine", octave: 1, gain: 0.15 }], filter: { freq: 6, q: 0.7 }, amp: { a: 0.002, d: 0.18, s: 0.25, r: 0.06 }, send: 0.42, level: 0.5 }),
+  acid303sq: P({ osc: [{ wave: "square" }], filter: { freq: 1.3, q: 7, env: 2.6, envDecay: 0.07, poles: 4 }, drive: 0.8, slide: 0.06, amp: { a: 0.003, d: 0.3, s: 0.7, r: 0.03 }, send: 0.12, level: 0.34 }),
+  acidStab: P({ osc: [{ wave: "pulse25" }, { wave: "sine", gain: 0.3 }], filter: { freq: 2, q: 2, env: 1.5, envDecay: 0.06, poles: 2 }, amp: { a: 0.003, d: 0.12, s: 0.2, r: 0.05 }, send: 0.3, level: 0.36 }),
+  acid303: P({ osc: [{ wave: "saw" }], filter: { freq: 2.2, q: 6, env: 2.4, envDecay: 0.09, poles: 4 }, drive: 0.9, slide: 0.06, hp: 36, amp: { a: 0.003, d: 0.3, s: 0.7, r: 0.03 }, send: 0.05, level: 0.32 }),
   // D588, VAUDEVILLE (VAUD_SEND): the xylophone struck (its recordings, VSCO's), the clarinet held (VSCO's, CHORINHO's), the
   // bassoon with its short notes (Iowa's, ZELENKA TRIO's, the compass and the tongue), the bass trombone (Iowa's, BACH BRASS's).
   vdXylo: P({ osc: [{ wave: "sine" }, { wave: "sine", octave: 2, gain: 0.25 }], amp: { a: 0.001, d: 0.5, s: 0, r: 0.08 }, send: VAUD_SEND, level: 0.75, sample: "vaudXylo", one: {} }),

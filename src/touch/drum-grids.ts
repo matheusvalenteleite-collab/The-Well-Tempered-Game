@@ -285,6 +285,18 @@ export const GRIDS: Readonly<Record<string, GridStyle>> = {
     share: 1.7,
     send: 0.05,
   },
+  // D1971 (D1898), ACID (MINIMAL's): a four on the floor, the dry off-beat hat, a sparse rim (the dub throw), no clap.
+  acid: {
+    duple: g(4, 4, { kick: "#... #... #... #...", hat: "..x. ..x. ..x. ..x.", rim: ".... ..o. .... .o..|.... ..o. ..o. ...." }),
+    triple: g(3, 4, { kick: "#... #... #...", hat: "..x. ..x. ..x.", rim: ".... ..o. ...." }),
+    compound: g(4, 3, { kick: "#.. #.. #.. #..", hat: ".x. .x. .x. .x.", rim: "... ..o ... .o." }),
+    bpm: [118, 130],
+    climax: "open",
+    fill: "machine",
+    kit: "tr909",
+    share: 1.5,
+    send: 0.12,
+  },
   // D1815, DETROIT (DETROIT TECHNO's): the 909's four on the floor, claps on 2 and 4, open hat off the beat, closed sixteenths, a shaker-like ghost.
   detroit: {
     duple: g(4, 4, { kick: "#... #... #... #...", clap: ".... X... .... X...", openhat: "..x. ..x. ..x. ..x.", hat: "o.-. o.-. o.-. o.-." }),
