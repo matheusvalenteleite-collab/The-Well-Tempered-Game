@@ -28,7 +28,7 @@ html, body { margin: 0; background: #0b0d18; color: #e8e6f0; font-family: "Press
 .al-note { color: #f7c948; font-size: 10px; }
 .al-foot { color: #5d6488; font-size: 9px; line-height: 1.7; margin-top: 24px; }
 @media (max-width: 760px) {
-  .al-page { grid-template-columns: 1fr; grid-template-rows: 40vh auto; height: auto; min-height: 100vh; padding: 12px 16px; }
+  .al-page { grid-template-columns: 1fr; height: auto; min-height: 100vh; padding: 12px 16px; }
   .al-player h2 { font-size: 13px; }
   .al-bpm { min-width: 0; }
 }
@@ -51,3 +51,35 @@ html, body { margin: 0; background: #0b0d18; color: #e8e6f0; font-family: "Press
 .al-fill { height: 100%; width: 0; }
 .al-knob { position: absolute; top: 10px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: #e8e4ff; border: 3px solid; box-sizing: border-box; pointer-events: none; }
 .al-seek-bar { position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; font-size: 8px; color: #f7c948; background: #151a2e; border: 1px solid #2e3657; pointer-events: none; }
+/* Folder browser: breadcrumbs, a Back button, a tile grid (two columns on a phone), the playing piece marked. */
+.al-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.al-crumbs button { font: inherit; font-size: 9px; min-height: 36px; padding: 6px 8px; color: #8a91b4; background: #151a2e; border: 1px solid #2e3657; border-radius: 6px; cursor: pointer; }
+.al-crumbs button.here { color: #f7c948; border-color: #f7c948; }
+.al-crumbs button:disabled { opacity: .35; cursor: default; }
+.al-crumbs .al-now { color: #f7c948; }
+.al-grid { display: grid; grid-template-columns: 1fr; align-content: start; gap: 6px; }
+.al-grid .al-piece, .al-grid .al-folder { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-height: 44px; padding: 8px; background: #151a2e; border: 1px solid #2e3657; border-radius: 6px; }
+.al-scroll .al-grid button, .al-grid button { width: auto; }
+.al-grid .al-folder { color: #f7c948; }
+.al-grid .al-folder.has { border-color: #f7c948; }
+.al-grid .al-piece.on { background: #27305a; border-color: #f7c948; }
+.al-none { font-size: 10px; color: #8a91b4; }
+/* Level mixer: a lane a voice (+ drums): meter beside a vertical fader, pan, M and S. */
+.al-levels { align-items: stretch; }
+.al-lane { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 84px; padding-top: 6px; border-top: 4px solid var(--ink); }
+.al-lname { font-size: 7px; color: #8a91b4; text-align: center; min-height: 20px; line-height: 1.4; }
+.al-fader { display: flex; gap: 6px; height: 120px; }
+.al-vfader { writing-mode: vertical-lr; direction: rtl; width: 32px; height: 120px; margin: 0; accent-color: var(--ink); }
+.al-meter { position: relative; width: 6px; height: 120px; background: #232a48; border-radius: 3px; overflow: hidden; }
+.al-meter span { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: var(--ink); }
+.al-pan { width: 76px; accent-color: var(--ink); }
+.al-ms { display: flex; gap: 6px; }
+.al-ms button { font: inherit; font-size: 10px; width: 38px; min-height: 44px; color: #8a91b4; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; cursor: pointer; }
+.al-ms button.on { color: #0b0d18; background: #e85a5a; border-color: #e85a5a; }
+.al-ms button.on.solo { background: #f7c948; border-color: #f7c948; }
+@media (max-width: 760px) {
+  .al-page { grid-template-rows: auto auto; }
+  .al-player { order: -1; overflow: visible; }
+  .al-list { max-height: 60vh; }
+  .al-grid { grid-template-columns: 1fr 1fr; }
+}

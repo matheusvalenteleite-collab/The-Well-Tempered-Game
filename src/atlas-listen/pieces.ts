@@ -2,13 +2,16 @@
  * The Atlas LISTEN tab's pieces: the game's tabs (lite.ts LITE_TABS) in the game's order, MORE BACH by its sections (those with a
  * tab of their own left out, as the game does), every chorale. Every piece the game holds is here once (test/atlas-listen.test.ts).
  */
-import { AOF_IDS, CHORALE_IDS, GOLD_IDS, INV_IDS, LITE_TABS, MORE_SECTIONS, OWN_TAB_SECTIONS, type LiteTab } from "../bench/lite.ts";
+import { AOF_IDS, areaOf, CHORALE_IDS, GOLD_IDS, INV_IDS, LITE_TABS, MORE_SECTIONS, OWN_TAB_SECTIONS, type LiteTab } from "../bench/lite.ts";
 import { PIECES } from "../touch/fugue.ts";
 
 export interface ListenGroup {
   tab: string;
   section: string;
   ids: string[];
+  /** MORE BACH: the section's id and the area (a sub-folder, ORGAN) it sits in. */
+  sectionId?: string;
+  area?: string;
 }
 
 const wtc = (book: 1 | 2) => PIECES.filter((p) => p.id.startsWith(`wtc${book}`)).map((p) => p.id);
@@ -22,7 +25,7 @@ export function listenGroups(): ListenGroup[] {
     else if (tab === "INV") out.push({ tab: title, section: "", ids: [...INV_IDS] });
     else if (tab === "GOLD") out.push({ tab: title, section: "", ids: [...GOLD_IDS] });
     else if (tab === "MORE") {
-      for (const s of MORE_SECTIONS) if (!OWN_TAB_SECTIONS.includes(s.id) && s.ids.length) out.push({ tab: title, section: s.title, ids: [...s.ids] });
+      for (const s of MORE_SECTIONS) if (!OWN_TAB_SECTIONS.includes(s.id) && s.ids.length) out.push({ tab: title, section: s.title, ids: [...s.ids], sectionId: s.id, area: areaOf(s.id)?.title });
     } else if (tab === "CHORALES") out.push({ tab: title, section: "", ids: [...CHORALE_IDS] });
   }
   // A piece listed twice (a section's own list and another's) is kept where it first stands.

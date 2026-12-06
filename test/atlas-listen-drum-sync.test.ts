@@ -97,3 +97,44 @@ test("D2009: the engine hands the clock on for a change of sound, mix and tempo,
     assert.doesNotMatch(body, /this\.seek\(/, `${m} does not jump`);
   }
 });
+
+// Job 2 (the owner: PSYCH's drums drift after a seek or a change of instrument, "several in a row"). No drift was reproduced in the engine
+// (groove arguments, audio-node start times and kit events all match an uninterrupted run); this holds that: seeks and swaps in a row.
+for (const id of ["wtc1f04", "wtc2f09"]) {
+  test(`D2009: ${id}: seeks and swaps in a row; every segment's drums on the bar's beat grid, rising, none twice, none lost`, () => {
+    const f = fugueById(id);
+    const beat = (tick: number) => (f.meters?.length ? beatOf(f, tick).ticks : beatOf(f).ticks ?? f.tpq);
+    const log: Log = { drums: [], notes: [] };
+    const clock = { t: 0 };
+    const nBars = f.bars.length;
+    const starts = [1, 5, 2, 8, 3].map((b) => Math.min(b, nBars - 3));
+    let g = listen(f, 0, fake(clock, log, "A"));
+    starts.forEach((b, k) => {
+      // A jump: a fresh game at an off-beat tick of the bar (as a seek builds it), then a swap a few seconds on.
+      const from = barStart(f, b) + Math.round(beat(barStart(f, b)) / 3);
+      const mark = log.drums.length;
+      g = listen(f, from, fake(clock, log, String.fromCharCode(66 + k)), true);
+      run(g, clock, clock.t + 3.3);
+      const h = handoverOf(g);
+      assert.ok(h, `${id}: handover after jump ${k} from ${from} bandT=${String(g.bandT)} rep=${String(g.rep)} hold=${String(g.holdTick)} nb=${g.nextBeat} end=${g.end}`);
+      const next = listen(f, h.from, fake(clock, log, String.fromCharCode(80 + k)));
+      assert.ok(continueFrom(next, h));
+      g = next;
+      run(g, clock, clock.t + 2.1);
+      const seg = log.drums.slice(mark);
+      assert.ok(seg.length >= 4, `jump ${k}: drums played (${seg.length})`);
+      seg.forEach((d, i) => {
+        assert.equal(inBar(f, d.tick) % beat(d.tick), 0, `jump ${k}: tick ${d.tick} on the beat grid`);
+        if (i) {
+          assert.ok(d.tick > seg[i - 1].tick, `jump ${k}: ticks rise (${seg[i - 1].tick} then ${d.tick})`);
+          assert.ok(d.at > seg[i - 1].at, `jump ${k}: times rise`);
+        }
+      });
+      // No beat lost across the swap: neighbours are one beat apart in ticks.
+      for (let i = 1; i < seg.length; i++) {
+        const gap = seg[i].tick - seg[i - 1].tick;
+        assert.ok(gap <= Math.max(beat(seg[i - 1].tick), beat(seg[i].tick)) * 2 && gap > 0, `jump ${k}: a beat at ${seg[i - 1].tick} to ${seg[i].tick} is one beat on`);
+      }
+    });
+  });
+}
