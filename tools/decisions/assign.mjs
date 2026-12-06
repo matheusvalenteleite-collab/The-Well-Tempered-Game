@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 export const PLACEHOLDER = /Dnew-[A-Za-z0-9._-]*?-\d+(?!\d)/g;
 const DIRS = ["docs", "src", "test"];
-const SKIP = new Set(["node_modules", ".git", "dist"]);
+const SKIP = new Set(["node_modules", ".git", "dist", ".claude"]);
 const TEXT = /\.(md|ts|tsx|mjs|cjs|js|json|css|html|txt)$/;
 
 function* walk(dir) {

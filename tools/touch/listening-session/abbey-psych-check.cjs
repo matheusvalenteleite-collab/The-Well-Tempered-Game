@@ -1,4 +1,4 @@
-// Dnew-abbey-road-psych-1: the machine checks of the ABBEY ROAD drummers' listening page (the five Ringo drummers against today's).
+// D2034: the machine checks of the ABBEY ROAD drummers' listening page (the five Ringo drummers against today's).
 // usage: node abbey-psych-check.cjs <render dir> <out.json>   (ONLY=<ids> limits the pieces; renders by abbey-psych-render.sh)
 // Clips per piece (the first 40 s, ABBEY ROAD forced): -A today's drums, -rain -tnk -ticket -together -daylife the five, -N no drums.
 // The drum track of a clip is the clip minus N (the same music, sample for sample; the drums alone).

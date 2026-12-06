@@ -1654,7 +1654,7 @@ export class Chip {
     for (const h of rockBeat(style, b, per, compound, cx?.tick ?? 0, beat, beatS, form, cx?.dynDb ?? 0)) this.scheduleKitHit({ voice: "rock", style, piece: h.piece, tick: (cx?.tick ?? 0) + h.at * beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => this.kitHit(style, h.piece, w, v, h));
   }
 
-  /** Dnew-abbey-road-psych-1: the kit's buses (one a setting) and the open hat still ringing (a closed hat chokes it). */
+  /** D2034: the kit's buses (one a setting) and the open hat still ringing (a closed hat chokes it). */
   private kitBuses = new Map<KitBus, { input: AudioNode; dest: AudioNode }>();
   private openHat: { g: GainNode; t: number } | null = null;
   private kitBus(B: KitBus): AudioNode {
@@ -1720,7 +1720,7 @@ export class Chip {
       p.pan.value = ROCK_DRUMS.pan[piece];
       out = hp.connect(p);
     }
-    // Dnew-abbey-road-psych-1: the Ringo drummers' kit through its bus (compressed, darker, a dip where the voices speak),
+    // D2034: the Ringo drummers' kit through its bus (compressed, darker, a dip where the voices speak),
     // then where every drum joins (D2032: the DRUMS fader moves it too).
     out.connect(S.bus ? this.kitBus(S.bus) : this.drumOut());
     this.fxSend(out, S.send, bag);
@@ -1734,7 +1734,7 @@ export class Chip {
       if (piece === "openhat") this.openHat = { g, t };
     }
     if (x?.cut) g.gain.setTargetAtTime(0, t + x.cut, 0.04);
-    // Dnew-abbey-road-psych-1: a damped drum (a tea towel on it, EMI 1967-69) let die after `damp` seconds.
+    // D2034: a damped drum (a tea towel on it, EMI 1967-69) let die after `damp` seconds.
     const damp = S.damp?.[piece];
     if (damp) g.gain.setTargetAtTime(0, t + damp, damp * 0.3);
     // A closed hat or a stroke soon choked by the next is let go short; the cymbals ring.

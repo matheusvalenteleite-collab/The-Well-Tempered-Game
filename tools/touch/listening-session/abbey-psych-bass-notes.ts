@@ -1,4 +1,4 @@
-// Dnew-abbey-road-psych-2: the bass's written notes (the lowest voice's MIDI pitches, bars fromBar..toBar) of each clip, for
+// D2035: the bass's written notes (the lowest voice's MIDI pitches, bars fromBar..toBar) of each clip, for
 // abbey-psych-check.cjs's "the bass alone sounds at its written pitches". usage: node abbey-psych-bass-notes.ts <render dir> > notes.json
 import { readFileSync } from "node:fs";
 import { fugueById, registerPieces, type TouchFugue } from "../../../src/touch/fugue.ts";

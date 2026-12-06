@@ -855,7 +855,7 @@ export const KRAUT_ECHO = { feedback: 0.24, mix: 0.2, hp: 300, lp: 2600 } as con
 export const ABBEY2_TRIM_DB = -7.1;
 export const PET2_TRIM_DB = -15.5;
 /**
- * Dnew-abbey-road-psych-2: ABBEY ROAD's bass lane, three ways (the owner, 6 Dec: "a bit more of drive, just a touch? or
+ * D2035: ABBEY ROAD's bass lane, three ways (the owner, 6 Dec: "a bit more of drive, just a touch? or
  * presence?"). "today": D1105's (the Rickenbacker's 150 Hz warmth, the top closed at 1.6 kHz). "drive": a touch of
  * valve/tape breakup (driven into the tape curve, then trimmed back to today's loudness). "presence": the Rickenbacker's
  * growl and the pick's attack opened (a lift at 900 Hz and 2.2 kHz, the top closed at 3 kHz instead of 1.6), Paul's 1969
@@ -925,7 +925,7 @@ export const BAND_CHAINS = {
       // D931: on a phone 1 dB up (the bus tape's harmonics, what a phone heard of it, gone): within D645's 6 LU.
       // D1105: on a phone 3.2 dB up (was 1): measured with the bus's Fairchild out of the measure (D1104), the bass 6.2-7.2 LU
       // under the loudest voice in II/15's prelude, I/16, Goldberg 4 and BWV 790 (past D645's 6); now within about 5.
-      // Dnew-abbey-road-psych-2: the bass's lane by ABBEY_BASS (today's, a touch of drive, or presence).
+      // D2035: the bass's lane by ABBEY_BASS (today's, a touch of drive, or presence).
       get bass() {
         return ABBEY_BASS_LANES[ABBEY_BASS.variant];
       },

@@ -19,7 +19,7 @@ import { TOUCH_KINDS } from "../src/touch/touch-expr.ts";
 import { COLOURS } from "../tools/touch/colour-plans/index.ts";
 import { ABBEY_DRUMS } from "../src/touch/psych-drums.ts";
 
-// Dnew-abbey-road-psych-1: these describe D523/D535's drummer, kept as "today" (the listening page's A).
+// D2034: these describe D523/D535's drummer, kept as "today" (the listening page's A).
 ABBEY_DRUMS.variant = "today";
 
 installFakeAudio(0, true);
@@ -147,7 +147,8 @@ test("D523: the chip plays the rock kit for ABBEY ROAD alone, on the clock it is
   assert.equal(grooveNow()?.kit, "rock", "DRUMS off: still the band's drummer");
   setDrums(true);
   setPreset("chip");
-  for (const p of PRESETS) assert.equal(p.groove === "abbeyRock", p.id === "abbeyRoad" || p.id === "beatles", p.id);
+  for (const p of PRESETS) assert.equal(p.groove === "abbeyRock", p.id === "abbeyRoad", p.id);
+  assert.equal(PRESETS.find((p) => p.id === "beatles")?.groove, "beatlesRock");
   assert.ok(ROCK_DRUMS.styles.abbey.level > 0);
 });
 

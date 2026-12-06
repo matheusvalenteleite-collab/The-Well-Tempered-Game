@@ -1,5 +1,5 @@
 /**
- * Dnew-abbey-road-psych-1: ABBEY ROAD's drums, five Ringo drummers beside today's (rock-drums.ts `abbey`, kept as
+ * D2034: ABBEY ROAD's drums, five Ringo drummers beside today's (rock-drums.ts `abbey`, kept as
  * "today"), chosen by ABBEY_DRUMS.variant. The owner rejected a first three (6 Dec: "too barebones, badly mixed, and way
  * too simple sounding. i want to see the ringo potential in this"); these are each worked out from one Ringo track, in
  * its manner, never a transcription (no figure copied long enough to count as a recreation):

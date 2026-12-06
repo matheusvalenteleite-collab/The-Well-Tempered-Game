@@ -78,6 +78,7 @@ export const STYLES: readonly StyleInfo[] = [
   S("rock", "rock", "ROCK", [D], "kit", "straight rock: the kick on 1 and 3, the snare on the backbeat, the hats in eighths (D514's ROCK KIT)"),
   S("poprock", "rock", "POP ROCK", [D], "grid", "pop-rock: the kick's push on the and of 3, a tambourine on 2 and 4"),
   S("abbey", "rock", "ABBEY ROAD", [D, C], "rockBand", "Ringo, 1967-69: the hat and cross-stick, melodic tom fills into the entries (ABBEY ROAD's own, D523)"),
+  S("beatles", "rock", "BEAT GROUP", [D, C], "rockBand", "the mid-sixties beat-group drummer: driving eighths, the snare a hair behind, the open hat every other bar (BEATLES' own, D2017)"),
   S("psych", "rock", "PSYCH", [D, T, C], "grid", "psychedelic: loose, the ride washing, a soft crash on the bar, the floor tom"),
   S("motorik", "rock", "MOTORIK", [D], "rockBand", "Klaus Dinger's motorik: hypnotic, constant, no rolls (KRAUTROCK's own, D525)"),
   S("liebezeit", "rock", "LIEBEZEIT", [D, T, C], "grid", "Jaki Liebezeit on Tago Mago: interlocking toms and hats, the snare's ghosts, a loop evolving every six bars, never a fill (D566)"),
@@ -147,7 +148,7 @@ export const PLANNED_STYLES: readonly { id: string; family: Family; label: strin
  */
 export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   abbeyRoad: ["abbey", "psych", "poprock", "rock", "ballad", "shuffle", "pet"],
-  beatles: ["abbey", "psych", "poprock", "rock", "ballad", "shuffle", "pet"], // D1262
+  beatles: ["beatles", "abbey", "psych", "poprock", "rock", "ballad", "shuffle", "pet"], // D1262
   krautrock: ["motorik", "liebezeit", "rock", "psych", "techno", "idm"],
   bossaNova: ["bossa", "baiao", "choro", "brushes", "lofi"],
   salsa: ["salsa", "choro", "baiao", "bossa"],

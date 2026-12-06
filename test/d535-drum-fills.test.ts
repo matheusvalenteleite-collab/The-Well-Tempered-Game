@@ -18,7 +18,7 @@ import { liveEvents, outputLevelNow, resetLive } from "../src/touch/music-events
 import { saveStageMode } from "../src/touch/stage-bg.ts";
 import { ABBEY_DRUMS } from "../src/touch/psych-drums.ts";
 
-// Dnew-abbey-road-psych-1: these describe D523/D535's drummer, kept as "today" (the listening page's A).
+// D2034: these describe D523/D535's drummer, kept as "today" (the listening page's A).
 ABBEY_DRUMS.variant = "today";
 
 installFakeAudio(0, true);

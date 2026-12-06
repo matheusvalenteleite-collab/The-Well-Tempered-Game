@@ -1,4 +1,4 @@
-// Dnew-abbey-road-psych-1: the ABBEY ROAD drummers' page clips as mp3. Each piece gets ONE gain (its A matched to -20 LUFS),
+// D2034: the ABBEY ROAD drummers' page clips as mp3. Each piece gets ONE gain (its A matched to -20 LUFS),
 // so a level difference between today's drums and the five Ringo drummers is real.
 // usage: node abbey-psych-encode.cjs <render dir> <out dir>   (PIECES=<ids> to limit)
 const { execFileSync, spawnSync } = require('child_process');

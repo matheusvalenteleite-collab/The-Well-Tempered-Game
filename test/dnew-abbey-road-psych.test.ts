@@ -1,6 +1,6 @@
 /**
- * Dnew-abbey-road-psych-1/2: ABBEY ROAD's drummers redone as five Ringo drummers (RAIN, TOMORROW NEVER KNOWS, TICKET TO
- * RIDE, COME TOGETHER, A DAY IN THE LIFE; "today" kept), the owner's pick COME TOGETHER steadied ("steady", Dnew-abbey-road-psych-3,
+ * D2034/2: ABBEY ROAD's drummers redone as five Ringo drummers (RAIN, TOMORROW NEVER KNOWS, TICKET TO
+ * RIDE, COME TOGETHER, A DAY IN THE LIFE; "today" kept), the owner's pick COME TOGETHER steadied ("steady", D2036,
  * the default), and the bass (presence).
  */
 import { test } from "node:test";
@@ -32,7 +32,7 @@ const play = (v: PsychDrummer, id: string, beatS: number) => {
   return { f, form, beat, beats };
 };
 
-test("Dnew-abbey-road-psych-1/3: five drummers and the steadied COME TOGETHER, the default; rockBeat hands ABBEY ROAD to the chosen one, with its kit", () => {
+test("D2034/3: five drummers and the steadied COME TOGETHER, the default; rockBeat hands ABBEY ROAD to the chosen one, with its kit", () => {
   assert.deepEqual(PSYCH, ["rain", "tnk", "ticket", "together", "daylife", "steady"]);
   assert.equal(ABBEY_DRUMS.variant, "steady");
   assert.equal(ROCK_DRUMS.styles.abbey, PSYCH_KITS.steady);
@@ -50,7 +50,7 @@ test("Dnew-abbey-road-psych-1/3: five drummers and the steadied COME TOGETHER, t
   ABBEY_DRUMS.variant = "steady";
 });
 
-test("Dnew-abbey-road-psych-3: the steady COME TOGETHER: its groove, its kit, the tom runs about a third as often", () => {
+test("D2036: the steady COME TOGETHER: its groove, its kit, the tom runs about a third as often", () => {
   assert.deepEqual(PSYCH_KITS.steady, PSYCH_KITS.together);
   for (const [id, bs] of [["bwv54-3", 0.71], ["wtc1f16", 1.03], ["wtc2f07", 0.48]] as const) {
     const tomBeats = (v: PsychDrummer) => play(v, id, bs).beats.filter((b) => b.hs.some((h) => h.piece === "tomHigh" || h.piece === "tomLow")).length;
@@ -59,7 +59,7 @@ test("Dnew-abbey-road-psych-3: the steady COME TOGETHER: its groove, its kit, th
   }
 });
 
-test("Dnew-abbey-road-psych-1: one level throughout (loudness never the score's); nothing after the final chord; strokes in the beat", () => {
+test("D2034: one level throughout (loudness never the score's); nothing after the final chord; strokes in the beat", () => {
   for (const v of PSYCH) {
     for (const g of FUGUES) {
       const num = Number(g.meter.split("/")[0]);
@@ -80,7 +80,7 @@ test("Dnew-abbey-road-psych-1: one level throughout (loudness never the score's)
   }
 });
 
-test("Dnew-abbey-road-psych-1: each drummer busy and shaded (ghosts against accents, toms, several pieces), and a fill into every cadence", () => {
+test("D2034: each drummer busy and shaded (ghosts against accents, toms, several pieces), and a fill into every cadence", () => {
   for (const id of ["bwv54-3", "wtc1f16", "wtc2f07"]) {
     for (const v of PSYCH) {
       const { form, beat, beats } = play(v, id, id === "wtc1f16" ? 1.03 : id === "bwv54-3" ? 0.71 : 0.48);
@@ -90,7 +90,7 @@ test("Dnew-abbey-road-psych-1: each drummer busy and shaded (ghosts against acce
       assert.ok(all.some((h) => h.vel < 0.3) && all.some((h) => h.vel > 0.8), `${v} ${id}: ghosts and accents`);
       assert.ok(new Set(all.map((h) => h.piece + (h.pitch ?? ""))).size >= 7, `${v} ${id}: the kit, three toms`);
       for (const c of form.cadences ?? []) {
-        if (v === "steady") continue; // fills only now and then (Dnew-abbey-road-psych-3)
+        if (v === "steady") continue; // fills only now and then (D2036)
         const before = beats.filter((b) => b.tick < c && b.tick >= c - beat);
         assert.ok(before.some((b) => b.hs.some((h) => h.piece === "tomHigh" || h.piece === "tomLow" || h.piece === "snare")), `${v} ${id}: a fill into ${c}`);
       }
@@ -98,7 +98,7 @@ test("Dnew-abbey-road-psych-1: each drummer busy and shaded (ghosts against acce
   }
 });
 
-test("Dnew-abbey-road-psych-1: the drummers differ from one another", () => {
+test("D2034: the drummers differ from one another", () => {
   const seen = new Map<string, PsychDrummer>();
   for (const v of PSYCH) {
     const { beats } = play(v, "wtc1f16", 1.03);
@@ -108,7 +108,7 @@ test("Dnew-abbey-road-psych-1: the drummers differ from one another", () => {
   }
 });
 
-test("Dnew-abbey-road-psych-2: the bass three ways, the pick presence; every lane builds within CHAIN_CAP", () => {
+test("D2035: the bass three ways, the pick presence; every lane builds within CHAIN_CAP", () => {
   assert.equal(ABBEY_BASS.variant, "presence");
   for (const v of ["today", "drive", "presence"] as const) {
     ABBEY_BASS.variant = v;

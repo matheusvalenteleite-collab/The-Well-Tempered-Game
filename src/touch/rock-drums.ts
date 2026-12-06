@@ -35,7 +35,7 @@ import { FILL_AFTER_FILL, fillBeats, fillSlice, nextVariant, rand, seedOf } from
 import { playedTempo } from "./played-tempo.ts";
 import { ABBEY_DRUMS, psychBeat } from "./psych-drums.ts";
 
-export type RockStyle = "abbey" | "motorik";
+export type RockStyle = "abbey" | "beatles" | "motorik";
 /** The kit's pieces (Big Rusty Drums: sampled.ts ROCK_KIT, two strengths each). */
 export type KitPiece = "kick" | "snare" | "rim" | "hat" | "openhat" | "crash" | "ride" | "tomHigh" | "tomLow";
 /** A struck piece: `at` beats from the beat, `vel` 0-1. */
@@ -48,9 +48,9 @@ export interface KitHit {
   dur?: number;
   /** D535: a flam's or a ruff's grace note. */
   grace?: boolean;
-  /** Dnew-abbey-road-psych-1: the recording pitched (semitones: three toms from the kit's two). */
+  /** D2034: the recording pitched (semitones: three toms from the kit's two). */
   pitch?: number;
-  /** Dnew-abbey-road-psych-1: the stroke let go after this long (s): a half-open ("sloshy") hat. */
+  /** D2034: the stroke let go after this long (s): a half-open ("sloshy") hat. */
   cut?: number;
 }
 
@@ -60,6 +60,8 @@ export interface RockMoment {
   from: number;
   at: number;
   why: string;
+  /** D2017: the entry comes after an episode (BEATLES' only fills). */
+  afterEpisode?: boolean;
   /** D535: which of drum-fills.ts's rock fills (never the one before), for a fill or the final flourish. */
   variant?: number;
 }
@@ -71,7 +73,7 @@ export interface RockForm {
   episodes: [number, number][];
   /** The final chord's beat (tick): the drums stop on it. */
   finalAt: number;
-  /** Dnew-abbey-road-psych-1: the cadences' arrivals (ticks, on the beat; the last chord's not): the Ringo drummers fill into them. */
+  /** D2034: the cadences' arrivals (ticks, on the beat; the last chord's not): the Ringo drummers fill into them. */
   cadences?: number[];
 }
 
@@ -129,7 +131,7 @@ export function formOf(f: TouchFugue, beat: number, style: RockStyle): RockForm 
   const episodes: [number, number][] = fp.seams.filter((x) => x.kind === "episode" && x.end - x.on >= EPISODE_BARS * bar).map((x) => [x.on, x.end]);
   const moments: RockMoment[] = [];
   const first = entries[0];
-  const intro = style === "abbey" && first ? beatOf(f, Math.min(first.end, entries[1]?.on ?? first.end), beat) : 0;
+  const intro = style !== "motorik" && first ? beatOf(f, Math.min(first.end, entries[1]?.on ?? first.end), beat) : 0;
   const finalEntry = entries.length > 1 ? entries[entries.length - 1] : undefined;
   const finalLand = finalEntry ? beatOf(f, finalEntry.on, beat) : -1;
   let lastFill = -Infinity;
@@ -158,6 +160,12 @@ export function formOf(f: TouchFugue, beat: number, style: RockStyle): RockForm 
       prevLand = at;
       return;
     }
+    // D2017: BEATLES fills only into an entry after an episode; the groove carries on.
+    if (style === "beatles" && !afterEpisode) {
+      moments.push({ kind: "accent", from: at, at, why: `${what}: the groove carries on` });
+      prevLand = at;
+      return;
+    }
     // D535: not every entry: after a fill the next is left to its crash more often than not (seeded: the same each time).
     const seed = seedOf(at, 17);
     if (prevFilled && rand(seed, 2) >= FILL_AFTER_FILL) {
@@ -171,7 +179,7 @@ export function formOf(f: TouchFugue, beat: number, style: RockStyle): RockForm 
     const room = Math.max(1, Math.floor((at - prevLand) / beat + 1e-6) - 1);
     const beats = Math.max(afterEpisode ? Math.min(2, room) : 1, fillBeats((at - prevLand) / bar, beatS, per, room));
     const variant = nextVariant("rock", prevVar, seed);
-    moments.push({ kind: "fill", from: Math.max(0, at - beats * beat), at, why: `${afterEpisode ? "after the episode, " : ""}${what}`, variant });
+    moments.push({ kind: "fill", from: Math.max(0, at - beats * beat), at, why: `${afterEpisode ? "after the episode, " : ""}${what}`, variant, ...(afterEpisode ? { afterEpisode: true } : {}) });
     prevVar = variant;
     prevFilled = true;
     prevLand = at;
@@ -191,8 +199,10 @@ const within = (spans: readonly [number, number][], tick: number) => spans.some(
  * `beat` ticks, `beatS` seconds as it sounds), the fugue's form, Busoni's level here (`dynDb`).
  */
 export function rockBeat(style: RockStyle, b: number, per: number, compound: boolean, tick: number, beat: number, beatS: number, form: RockForm, dynDb = 0): KitHit[] {
-  // Dnew-abbey-road-psych-1: ABBEY ROAD's psychedelic drummers (psych-drums.ts), one level throughout; "today" is `abbey` below.
+  // D2034: ABBEY ROAD's psychedelic drummers (psych-drums.ts), one level throughout; "today" is `abbey` below.
   if (style === "abbey" && ABBEY_DRUMS.variant !== "today") return psychBeat(ABBEY_DRUMS.variant, b, per, compound, tick, beat, beatS, form);
+  // D2017: BEATLES keeps one level throughout, as PSYCH's groove: never the score's.
+  if (style === "beatles") return studio(style, b, per, compound, tick, beat, beatS, form);
   const g = dynGain(dynDb);
   const half = beat / 2;
   const out: KitHit[] = [];
@@ -312,6 +322,113 @@ function motorik(b: number, per: number, compound: boolean, beat: number, beatS:
     else hit("snare", 0, 0.7 * soft);
     if (even && b === 2) hit("kick", compound ? 2 / 3 : 0.5, 0.6 * soft);
     if (per % 2 === 1 && b === per - 1 && even) hit("snare", compound ? 2 / 3 : 0.5, 0.5 * soft);
+  }
+  return out;
+}
+
+/**
+ * D2017: BEATLES' drums (ABBEY ROAD's stay D523's, awaiting a psychedelic redo), rebuilt on what makes PSYCH's motorik good (measured:
+ * a steady, even groove the whole piece through, about 17 dB under the band, never over it): the groove from the first
+ * entry (lighter there), the drummer's crotchet half the fugue's beat under a slow beat (as motorik's), no crash on every
+ * entry (a fill and a crash only into an entry after an episode), one level throughout (never the score's).
+ * BEATLES (the mid-sixties beat-group drummer): eighths on the hat, the kick on 1 and 3 and the "and" of 2, the snare a
+ * little behind the beat, the cross-stick in episodes, the open hat closing every other bar. ABBEY ROAD (the late-sixties
+ * studio kit: damped, tea-towel toms, a soft snare): a tight, quiet hat, the kick on 1 and 3 and the "and" of 4, the
+ * snare's soft stroke; in episodes the hat gives way to a rolling figure on the damped toms. Original patterns.
+ */
+export const STUDIO_LAYBACK_S = 0.01;
+interface Slot {
+  off: number;
+  len: number;
+  q: "down" | "back" | "mid" | "other";
+  idx: number;
+  last: boolean;
+}
+function slotsOf(b: number, per: number, compound: boolean, beatS: number): { slots: Slot[]; dbl: boolean } {
+  const role = (i: number, n: number): Slot["q"] => (i === 0 ? "down" : backbeats(n).includes(i) ? "back" : n >= 4 && i === n / 2 ? "mid" : "other");
+  const dbl = !compound && beatS >= MOTORIK_DOUBLE_FROM_S;
+  if (dbl) {
+    // The drummer's bar of four crotchets over two of the fugue's beats (each beat two crotchets).
+    return {
+      dbl,
+      slots: [0, 1].map((k) => {
+        const i = ((b % 2) * 2 + k) % 4;
+        return { off: k / 2, len: 0.5, q: role(i, 4), idx: i, last: i === 3 };
+      }),
+    };
+  }
+  return { dbl, slots: [{ off: 0, len: 1, q: role(b, per), idx: b, last: b === per - 1 }] };
+}
+
+function studio(style: RockStyle, b: number, per: number, compound: boolean, tick: number, beat: number, beatS: number, form: RockForm): KitHit[] {
+  const half = beat / 2;
+  const out: KitHit[] = [];
+  const hit = (piece: KitPiece, at: number, vel: number) => out.push({ piece, at, vel: Math.min(1, vel) });
+  const abbey = false; // (ABBEY ROAD keeps abbey() above.)
+  void style;
+  if (tick > form.finalAt + half) return out;
+  if (Math.abs(tick - form.finalAt) < half) {
+    hit("crash", 0, abbey ? 0.6 : 0.7);
+    hit("kick", 0, abbey ? 0.75 : 0.8);
+    if (abbey) hit("tomLow", 0, 0.55);
+    return out;
+  }
+  const brk = form.moments.find((m) => m.kind === "break" && tick >= m.from - half && tick < m.at - half);
+  const roll = form.moments.find((m) => (m.kind === "final" || (m.kind === "fill" && m.afterEpisode)) && tick >= m.from - half && tick < m.at - half);
+  const land = form.moments.find((m) => m.kind === "fill" && m.afterEpisode && Math.abs(tick - m.at) < half);
+  const episode = within(form.episodes, tick);
+  const intro = tick < form.intro;
+  const { slots, dbl } = slotsOf(b, per, compound, beatS);
+  const subs = (s: Slot) => (compound ? [0, 1 / 3, 2 / 3] : [0, 0.5]).map((x) => s.off + x * s.len);
+  if (brk) {
+    // The break: the drums out (D523), the final entry bare.
+    return out;
+  }
+  if (roll) {
+    const beats = Math.max(1, Math.round((roll.at - roll.from) / beat));
+    const role = roll.kind === "final" ? ("fill" as const) : ("roll" as const);
+    const spec = { feel: "rock" as const, variant: roll.variant ?? 0, beats, beatS, compound, lo: abbey ? 0.35 : 0.38, hi: abbey ? 0.6 : 0.66, seed: seedOf(roll.at, 17) };
+    for (const h of fillSlice(spec, roll.from, beat, tick, roll.at)) {
+      // ABBEY ROAD's fills on the damped toms and snare only (no cymbal in them).
+      const piece = (abbey && (h.piece === "crash" || h.piece === "ride" || h.piece === "openhat") ? "tomLow" : h.piece) as KitPiece;
+      const before = out.length;
+      hit(piece, h.t, h.vel);
+      if (out.length > before) Object.assign(out[out.length - 1], { role, dur: Math.max(0, roll.at - (tick + h.t * beat)) }, h.grace ? { grace: true } : {});
+    }
+    return out;
+  }
+  const lay = dbl || !compound ? STUDIO_LAYBACK_S / beatS : 0;
+  const soft = episode ? DRIFT : intro ? 0.85 : 1;
+  const drummerBar = Math.floor(tick / (beat * (dbl ? 2 : Math.max(1, per))));
+  if (land) {
+    hit("crash", 0, abbey ? 0.4 : 0.45);
+    hit("kick", 0, abbey ? 0.7 : 0.75);
+  }
+  for (const s of slots) {
+    const landed = !!land && s.off === 0;
+    // The kick.
+    // (Before the second entry the hat and the cross-stick alone, D523.)
+    if (!landed && !intro && s.q === "down") hit("kick", s.off, (abbey ? 0.78 : 0.8) * soft);
+    if (!intro && s.q === "mid") hit("kick", s.off, (abbey ? 0.7 : 0.75) * soft);
+    if (!abbey && s.q === "back" && s.idx === 1 && !intro) hit("kick", s.off + (compound ? 2 / 3 : 0.5) * s.len, 0.5 * soft);
+    if (abbey && s.last && !intro && !episode) hit("kick", s.off + (compound ? 2 / 3 : 0.5) * s.len, 0.45);
+    // The snare (a hair behind), the cross-stick in the first entry and the episodes.
+    if (s.q === "back") {
+      if (intro || episode) hit("rim", s.off + lay, abbey ? 0.45 : 0.55);
+      else hit("snare", s.off + lay, abbey ? 0.46 : (per === 3 && b === 2 && !dbl ? 0.6 : 0.72));
+    }
+    // The time: the hat, or ABBEY ROAD's damped toms in the episodes.
+    if (abbey && episode) {
+      if (s.q === "down" || s.q === "mid") hit("tomLow", s.off, 0.38);
+      if (s.last) hit("tomHigh", s.off + (compound ? 2 / 3 : 0.5) * s.len, 0.32);
+      continue;
+    }
+    subs(s).forEach((at, j) => {
+      if (landed && j === 0) return;
+      const open = !abbey && !intro && !episode && s.last && j === subs(s).length - 1 && drummerBar % 2 === 1;
+      const v = abbey ? (j === 0 ? 0.42 : 0.28) : j === 0 ? 0.5 : 0.34;
+      hit(open ? "openhat" : "hat", at, v * soft);
+    });
   }
   return out;
 }

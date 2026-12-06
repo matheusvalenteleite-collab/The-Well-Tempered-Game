@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dnew-abbey-road-psych-1: renders the ABBEY ROAD drummers' listening clips (serial; the dev server on PORT, default 5300;
+# D2034: renders the ABBEY ROAD drummers' listening clips (serial; the dev server on PORT, default 5300;
 # restart it after editing the drum code, or Vite's hot update loads a second copy of psych-drums.ts and the variant is lost).
 # usage: abbey-psych-render.sh <outdir>   (PIECES=<ids> to change the pieces)
 # Per piece (the first 40 s, ABBEY ROAD forced): -A today's drums, -rain -tnk -ticket -together -daylife the five Ringo
