@@ -69,7 +69,9 @@ test("D523: the drums follow the form: fills into the entries, a break before th
   const { f, beat } = beatOf4("wtc1f02");
   const form = formOf(f, beat, "abbey");
   const kinds = form.moments.map((m) => m.kind);
-  assert.ok(kinds.filter((k) => k === "fill").length >= 4);
+  // Dnew-claude-beatles-abbey-drums-1: a fill only after an episode; other entries an accent, the groove carrying on.
+  assert.ok(kinds.filter((k) => k === "fill" || k === "accent").length >= 4);
+  assert.ok(form.moments.filter((m) => m.kind === "fill").every((m) => m.afterEpisode));
   assert.equal(kinds.filter((k) => k === "break").length, 1);
   assert.equal(kinds.at(-1), "final");
   assert.ok(form.episodes.length >= 3, "the episodes found");
@@ -106,9 +108,10 @@ test("D523: the groove: the backbeat, quieter in the episodes and in p, sixteent
     const p = rockBeat("abbey", 1, 4, false, tick, beat, 0.8, form, -6);
     assert.ok(mf.some((h) => h.piece === "snare"));
     const sum = (hs: { vel: number }[]) => hs.reduce((s, h) => s + h.vel, 0);
-    assert.ok(sum(p) < sum(mf), "Busoni's p quieter");
-    assert.equal(rockBeat("abbey", 1, 4, false, tick, beat, SIXTEENTHS_FROM_S, form).filter((h) => h.piece === "hat").length, 4);
-    assert.equal(rockBeat("abbey", 1, 4, false, tick, beat, 0.6, form).filter((h) => h.piece === "hat").length, 2);
+    assert.equal(sum(p), sum(mf), "Dnew-claude-beatles-abbey-drums-1: the drums are not tied to the score's loudness");
+    // Dnew-claude-beatles-abbey-drums-1: a slow beat holds two drummer crotchets, each with its two eighths.
+    assert.equal(rockBeat("abbey", 1, 4, false, tick, beat, 0.6, form).filter((h) => h.piece === "hat").length, 4);
+    assert.equal(rockBeat("abbey", 1, 4, false, tick, beat, 0.5, form).filter((h) => h.piece === "hat").length, 2);
   }
   // Every fugue's form computes, its strokes within the beat.
   for (const g of FUGUES) {
@@ -143,7 +146,8 @@ test("D523: the chip plays the rock kit for ABBEY ROAD alone, on the clock it is
   assert.equal(grooveNow()?.kit, "rock", "DRUMS off: still the band's drummer");
   setDrums(true);
   setPreset("chip");
-  for (const p of PRESETS) assert.equal(p.groove === "abbeyRock", p.id === "abbeyRoad" || p.id === "beatles", p.id);
+  for (const p of PRESETS) assert.equal(p.groove === "abbeyRock", p.id === "abbeyRoad", p.id);
+  assert.equal(PRESETS.find((p) => p.id === "beatles")?.groove, "beatlesRock");
   assert.ok(ROCK_DRUMS.styles.abbey.level > 0);
 });
 

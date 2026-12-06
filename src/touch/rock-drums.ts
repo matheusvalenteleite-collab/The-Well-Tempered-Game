@@ -346,8 +346,9 @@ function studio(style: RockStyle, b: number, per: number, compound: boolean, tic
   for (const s of slots) {
     const landed = !!land && s.off === 0;
     // The kick.
-    if (!landed && s.q === "down") hit("kick", s.off, (abbey ? 0.78 : 0.8) * soft);
-    if (s.q === "mid") hit("kick", s.off, (abbey ? 0.7 : 0.75) * soft);
+    // (Before the second entry the hat and the cross-stick alone, D523.)
+    if (!landed && !intro && s.q === "down") hit("kick", s.off, (abbey ? 0.78 : 0.8) * soft);
+    if (!intro && s.q === "mid") hit("kick", s.off, (abbey ? 0.7 : 0.75) * soft);
     if (!abbey && s.q === "back" && s.idx === 1 && !intro) hit("kick", s.off + (compound ? 2 / 3 : 0.5) * s.len, 0.5 * soft);
     if (abbey && s.last && !intro && !episode) hit("kick", s.off + (compound ? 2 / 3 : 0.5) * s.len, 0.45);
     // The snare (a hair behind), the cross-stick in the first entry and the episodes.
