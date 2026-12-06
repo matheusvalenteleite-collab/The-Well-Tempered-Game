@@ -158,7 +158,7 @@ The owner answered all 28 page-1 lines (verbatim in dev's BACKLOG). He also set 
    - Lines already planned as pages: i6 (organs) and b2 (Goldberg 13).
    - h2 needs a new sample set first.
    - a1-a3 are paperwork, with no listening.
-   - The same page carries the accepted lines that waited for his ear: bow, piano, wind, echo, f7 (free bow, room, breath) and d1383 (brass and organ sway).
+   - The same page carries the accepted lines that waited for his ear: bow, piano, wind, echo, f7 (free bow, breath; band room confirmed 6 Dec on EbLEr82kV3NLkAUE7QxjSr, so it is off this page) and d1383 (brass and organ sway).
    - Machine checks as CLAUDE.md requires.
 4. **Studies** (Opus, his yes first):
    - WP8: mechanics, thumb thresholds plus p2 legato (slides mixed with hand-overs, his priority);
