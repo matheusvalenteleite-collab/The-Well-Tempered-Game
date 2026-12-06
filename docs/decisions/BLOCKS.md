@@ -102,3 +102,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec (Atlas desktop, builder 2):** D1971 used (desktop Tabs Atlas, claude/atlas-desktop). Next free: D1972.
 **6 Dec (Gerber, no re-land):** D1961-D1962 entered in docs/decisions/D1900-D1999.md (carried from claude/study-ornaments-lift). Next free: D1972 stays as above.
 **6 Dec ~13:00 (Telemann, Sonnet):** D1975-D1978 used (BWV back; TOOLS retired; recordings UI retired; band/f3 report). Next free: D1979.
+**6 Dec (Gerber, consort buttons):** D1979 used (7 mm consort buttons, guard band; the D1954 row is on claude/rules-controls-review). Next free: D1989 (D1972-D1988 are on the rules branch).
