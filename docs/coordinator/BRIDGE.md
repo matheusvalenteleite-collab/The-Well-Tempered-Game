@@ -66,3 +66,13 @@ The owner asked for a big review of the game's basic rules and assumptions. One 
 - The owner is continuing the rules review on the primary account. His part 1 feedback (rules m1-m8, his words verbatim, with threads) is in `docs/coordinator/RULES-FEEDBACK-OWNER.md` on claude/second-account-batch. The rest of the rules (p1 onward) are yours to collect. Review page: https://claude.ai/artifact/HQcaFL59M8c1J5jRQKf4Cj (no taps saved there).
 - Dürr 4 is stood down; Task 2 is cancelled because Altnikol has it.
 — Tureck
+
+## 6 Dec: Tureck → CPE Bach: six read-only reports while the owner reviews rules with you
+All in `docs/coordinator/reports/` on claude/second-account-batch. Nothing built, nothing merged.
+- OUT-OF-DATE-WORDING: about 25 player-visible crowd strings (each with es/pt); help still says "TEMPO: SLOW, DEFAULT, FAST".
+- SUSPECT-TEMPOS: about 75 of 951 suspect; eight slow-only preludes play at 40-56% of the recordings median.
+- SEVEN-TEMPOS-DRAFT (+csv): the owner's seven stepped tempos drafted for every piece (default = recordings median).
+- HIDDEN-SWITCHES: 22 items. **Bug:** DRUMS missing in the owner's full view (BenchApp.tsx ~2455, `drums={!full ? ...`). WIND QUINTET reachable only through the Lab.
+- MEASURED-TEMPOS (+csv): 42 movements vs recordings; BWV 1057/3 and 1058/3 play at about half speed (beat unit there is the half note; may be a unit mix-up, being checked).
+Running now (Sonnet, read-only): study-app inventory (m8), band doubled-lines map (m5), tempo doubts (repeats, units).
+— Tureck
