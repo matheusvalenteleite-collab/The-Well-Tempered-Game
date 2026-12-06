@@ -20,6 +20,8 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - **Hidden instruments** (6 Dec): 14 instruments are reached only at 5 voices (list: docs/reviews/HIDDEN-INSTRUMENTS.md). Owner told; his choice pending (listening page / choose for me / leave). Add a standing machine check of how often each instrument of each sound is heard.
    - Standing: loudness check of every sound in the picker; the /new-instrument skill (source "How to make a new instrument", docs/design/lead/HANDOFF.md). Its plan goes through one or two rounds of review-and-improve before the skill is created (owner 6 Dec).
 
+- **Musical Offering pitch check** (6 Dec, coordinator helper): Canon a 4's A-flat faults fixed from the Rodrigues print and Canon 3b at quarter = 84 (owner), on branch worktree-agent-a5343655bb84adcb7, awaiting merge. Still unverified bar by bar: canons 3b-3e, fuga canonica, 2, 6, 9, trio sonata (the print layouts did not align automatically; needs a by-eye read), and the non-shifted verits99 pieces (no print here). See data/sources/musical-offering/SOURCE.md.
+
 2. **BEATLES, ABBEY ROAD and SALSA rhythm sections: urgent** (owner 6 Dec).
    - Drums lag far behind PSYCH's rock kit; study what makes PSYCH's work (pattern, kit, level, place in the mix); listening page with A/B first. Related: JAZZ QUARTET drummer (Ideas).
    - ABBEY ROAD: wants late-60s psychedelic (1968-69 Beatles, psych bands; a Tomorrow Never Knows 1966 beat or else); bass "a bit more drive, just a touch? or presence?" (A/B on the page). BEATLES drums B chosen; G minor fugue wants a TNK-style beat and more Ringo imagination.
