@@ -8,6 +8,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 ## 1. Live (most important first)
 
+- **BEATLES guitars to be improved** (owner 6 Dec: the sound team will know what to do). Instrument project (docs/INSTRUMENT-PROJECT.md). Guitars now labelled LEAD / RHYTHM / 12-STRING (Dnew-claude-beatles-hofner-1); the sounds are unchanged.
 - **ABBEY ROAD drums: late-60s psychedelic direction** (owner 6 Dec). ABBEY ROAD = the Beatles from 1966 on (Revolver, Tomorrow Never Knows, through 1968-69) plus other psychedelic bands; BEATLES = the Beatles up to 1966. ABBEY ROAD's drums are unchanged (D523) until this redo: a Tomorrow Never Knows-style beat (the 1966 loop-like tom pattern); a listening page with A/B clips before shipping; the G minor fugue (WTC I/16) is the place to try the TNK beat. BEATLES drums are done (variant B, D2017); more Ringo imagination per piece on BEATLES stays within the pre-1966 beat-group style (owner: he loved B on the B-flat major fugue and C minor).
 - **Duet 1 (BWV 802): a new default sound** (owner, 6 Dec): BERLIN SCHOOL disappoints, so choose a completely different sound that brings out what is special in the piece. Prepare a listening page with 3-4 candidates; the owner chooses. Low cost: a Sonnet helper can draft the candidates.
 
