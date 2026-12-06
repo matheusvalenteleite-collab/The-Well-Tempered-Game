@@ -46,3 +46,6 @@ Part 1 (m1 to m8) is on branch `claude/second-account-batch`, docs/coordinator/R
 - **Loudness rules need rewriting from scratch.** l1 is self-contradictory (a missed note is silence); skill-dependent loudness is welcome where the instrument behaves so. l4: colour first, subtle loudness allowed. l5: treat subject salience like player salience, and test whether articulation already makes the subject stand out.
 - **Polyphony as a principle**, of which "the bass stays audible" (l2) is one consequence.
 - **The l5 test** (a proposal): pick 4-6 fugues; render each with (A) no subject lift, (B) today's lift, (C) the player's line coloured; machine-measure how far the subject and the player's line stand out in each; the owner listens blind. The result decides both the rule and the next work.
+
+## The 18 rules the owner did not comment on (owner, 6 Dec)
+"on the rules i didn't comment on, the professional reviewer will analyse tureck's comments, and he will make his own judgements." So CPE Bach's proposed Keep/Change/Drop is not adopted; the reviewer judges p1-p4, p6, l3, s1-s4, o1, o3, o4, o6, x1-x5 himself from Tureck's comments.
