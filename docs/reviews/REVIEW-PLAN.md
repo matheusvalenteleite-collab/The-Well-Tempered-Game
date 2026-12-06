@@ -144,6 +144,34 @@ Gate C answered (6 Dec, verbatim in dev's BACKLOG top). Rows for his accepted li
 - **WP10, lift.** First a study of subtler ways to reach lift's original aim (the subject heard as it enters). Then a machine-checked listening page: 3 to 5 fugues with good articulation and performance studies, each in four versions (no lift, lift, lift on the player's voice only, and subtler lift).
 - **WP11, scoring (f2).** A big research job and audit: he is "not happy at all"; scoring is "highly irrelevant to when i play". Reconsider, perhaps simplify, make it intuitive. It will want an Opus slot, asked of him first.
 
+
+## Order after page 1's verdicts (6 Dec, noon)
+
+The owner answered all 28 page-1 lines (verbatim in dev's BACKLOG). He also set a new rule: every instrument vote needs at least a minimal, machine-checked listening page first.
+
+1. **Explanations:** the page is https://claude.ai/artifact/UW5xJ2EffZqinYt43C9TRj, version 2, which adds save, tn, r4 and the passing-note answer. Saving: the hide is built but held, because "save" could mean the recordings or the preset idea; his tap on the page settles it.
+2. **Rows:**
+   - D1951-D1960 go to dev (builder 1).
+   - The 18 accepted page-1 lines are staged next, with numbers from BLOCKS.md.
+3. **Instrument listening pages** (before any instrument vote).
+   - One minimal page covers the instrument-page sound lines i1-i5, h1, h3, b1 and b3.
+   - Lines already planned as pages: i6 (organs) and b2 (Goldberg 13).
+   - h2 needs a new sample set first.
+   - a1-a3 are paperwork, with no listening.
+   - The same page carries the accepted lines that waited for his ear: bow, piano, wind, echo, f7 (free bow, room, breath) and d1383 (brass and organ sway).
+   - Machine checks as CLAUDE.md requires.
+4. **Studies** (Opus, his yes first):
+   - WP8: mechanics, thumb thresholds plus p2 legato (slides mixed with hand-overs, his priority);
+   - WP9: ornaments and trills;
+   - WP10: lift, settling r4;
+   - WP11: scoring, f2 with g1;
+   - WP12: a quality standard for main-game pieces plus a revamp of default sound, tempo and voice (more, x2, stars, an outside examiner).
+   - Then:
+     - redraft r3 (fit all of Bach) and r5 (Carlos and Jarre as the synth bar);
+     - ask r6 (retire recorded instruments?) after the instrument pages;
+     - tutorial (teach) after the game settles.
+5. **Atlas:** after his Tabs/Desk pick.
+
 ## 3. Order and dependencies
 
 ```

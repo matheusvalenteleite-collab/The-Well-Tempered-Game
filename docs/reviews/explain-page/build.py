@@ -26,7 +26,7 @@ body='''
 </style>
 <div class="wrap">
 <h1>Your game, explained</h1>
-<p class="lede">First a walk through the game as it stands, screen by screen. Then plain answers to the lines you asked about: band, room, trill (and your "spin"), f3 and f5. Where my earlier line was wrong, I say so. Each answer ends with one question to tap.</p>
+<p class="lede">First a walk through the game as it stands, screen by screen. Then plain answers to the lines you asked about: band, room, trill (and your "spin"), f3 and f5, and from page 1 save, tn, r4 and your question on passing notes. Where my earlier line was wrong, I say so. Each answer ends with one question to tap.</p>
 <div class="status" id="status">Connecting…</div>
 <h2>A walk through the game</h2>
 <p class="why">As on the live site (version 3.88), seen from a player's phone.</p>
@@ -41,6 +41,8 @@ body='''
 <div class="box"><b>Only on your phone</b> (the unlocked developer view): <span class='k'>TOOLS</span> (the practice loops, below), the MORE BACH and CHORALES tabs, the "unlocked" section in Settings, and some test sounds. Players never see these, so on your phone you are seeing two games at once.</div>
 <h2>The answers</h2>
 <div id="list">ITEMS</div>
+<h2>From page 1: save, tn, r4, and your passing-note question</h2>
+<div id="list2">ITEMS2</div>
 <p class="note">Facts read from the code on 6 December (dev branch, with the files and lines in docs/reviews/explain-page/ on the review branch).</p>
 </div>
 '''
@@ -79,11 +81,30 @@ def item(a):
     if fix: s+=f'<p class="fix"><span class="lbl">Correction</span>{fix}</p>'
     s+=f'<p><b>{q}</b></p><div class="acts"><button class="y" data-id="{id}" data-v="accept">{lb[0]}</button><button class="n" data-id="{id}" data-v="reject">{lb[1]}</button><button class="c" data-id="{id}" data-v="comment">Comment</button></div><div class="cbox" id="cb-{id}"><textarea id="ta-{id}" aria-label="Comment" placeholder="Your comment"></textarea><div class="saved" id="sv-{id}"></div></div></div></div>'
     return s
+
+ans2=[
+("save","Save: what exists today, and which you mean",
+ "Two different things exist today. <b>(a) Recordings:</b> <span class='k'>SAVE THIS PERFORMANCE</span> on the result screen keeps your run, and the piece card lists your saved performances. <b>(b) Silent memory:</b> without asking, the game remembers on your phone your last voice and some per-piece choices such as tempo.",
+ "My page-1 line was about (b): remember your choices only when you press a button (\u201cnever automatic\u201d = never remembered without your say). A preset you name and save (sound, tempo, voice) would be a new feature, which nobody has built. Your page-2 answer said to retire \u201cthe whole save mechanics\u201d and hide it. A builder has the hiding ready but holds it until you say which you meant.",
+ None,"Hide the recordings (a) from the game for now?",["Yes, hide (a)","No: I meant the preset idea; keep (a)"]),
+("tn","tn: what the \u201cinvented names\u201d test is",
+ "A test is a check the computer runs by itself before every release; if it fails, the release stops. <b>tn</b> would check your rule that the 48 WTC pieces show only invented names: no BWV number, no key, no \u201cprelude\u201d or \u201cfugue\u201d in a name, and no two names alike. It changes nothing you see; it only stops a future change from breaking the rule by accident.",
+ None,None,"Add this test?",["Yes","No"]),
+("r4","r4: does the game lift your line when you play a subject?",
+ "<b>Yes, slightly.</b> When your line states the subject, the game raises it a little (2 dB), right notes and wrong alike. Each band voice that states the subject gets a smaller lift (1 dB), even when you are not playing the subject.",
+ "My r4 line proposed that the game should stop lifting your line on its own and treat yours like the others. You asked for the lift listening page (3 to 5 fugues: no lift, lift as now, your voice only, subtler kinds). r4 is settled there, by ear.",
+ None,"Decide r4 on the lift listening page?",["Yes","No (comment)"]),
+("r1b","Your question: why are passing notes counted as notes, not ornaments?",
+ "Only because my line drew the border at printed signs: a trill or mordent sign tells the player which extra notes to play, so they come from the text, while a passing note filling a third has no sign. But the period itself did not draw the border there. French ornament tables list the <i>coul\u00e9</i> that fills a third, and Quantz (<i>Versuch</i>, 1752, ch. XIII) treats a player's own unwritten additions over plain intervals as part of the art of ornamenting.",
+ "So the cheap fix is no clause at all. r1 already says \u201cyour own live ornaments are performance of the text\u201d; a passing note you add live in period style is one of them. The rule stays one sentence: the game never adds a note; you may ornament.",
+ None,"Drop the r1b clause and let r1 cover your passing notes?",["Yes","No"]),
+]
+body=body.replace('ITEMS2',''.join(item(a) for a in ans2))
 body=body.replace('ITEMS',''.join(item(a) for a in ans))
 src=open('../foundations-page/foundations.html').read()
 js=src[src.index('function paint(){'):src.rindex('</script>')]
 i=js.index(' $("tally")'); j=js.index(' for(const [id] of ALL)')
 js=js[:i]+js[j:]
 js=js.replace('const go=e.target.closest("[data-go]");if(go){$("it-"+go.dataset.go).scrollIntoView({behavior:"smooth",block:"center"});return}\n','')
-pre='<script>\n{\nconst ALL='+json.dumps([[a[0]] for a in ans])+';\nconst S={};let db=null;\nconst $=id=>document.getElementById(id);\nconst esc=s=>String(s).replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}[c]));\n'
+pre='<script>\n{\nconst ALL='+json.dumps([[a[0]] for a in ans+ans2])+';\nconst S={};let db=null;\nconst $=id=>document.getElementById(id);\nconst esc=s=>String(s).replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}[c]));\n'
 open('explain.html','w').write(head+css+extra+body+pre+js+'</script>\n')
