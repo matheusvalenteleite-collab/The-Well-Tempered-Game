@@ -9,7 +9,7 @@ sound change ships without the owner listening; classical instruments play only 
 tied to the score; the bass stays audible). Plan and show prototypes (listening pages) before building.
 
 
-## TOP ITEM (coordinator, 6 Dec 2026, Dnew): three sounds fail the lift study's own clarity checks with no lift at all
+## TOP ITEM (coordinator, 6 Dec 2026): three sounds fail the lift study's own clarity checks with no lift at all
 
 The second per-instrument lift page (docs/reviews/study-ornaments-lift/L4-performers-lift-plan.md; checks in
 tools/touch/listening-session/lift-family-2/CHECK.md, commit 2c33bd56) rendered each sound plain (clip A) and checked every voice.
@@ -18,7 +18,13 @@ tools/touch/listening-session/lift-family-2/CHECK.md, commit 2c33bd56) rendered 
 - **BACH BRASS** (bachBrass): the bass is masked (clear in 13 of 45 notes).
 **Possible rule break in the live game:** solo voices and Bach brass may break "the bass stays audible" (CLAUDE.md). Confirm on
 the live mix first (these were study renders); a level refit that fixes that rule may ship without the owner listening.
-Their lift page waits until these sounds pass; the chip passed and has its page (https://claude.ai/artifact/Lb3myD2LaibQyBqvgDPeoe).
+Their lift page waits until these sounds pass.
+
+## SECOND ITEM (owner, 6 Dec 2026, D1969): the chip sound is harsh and fatiguing
+
+On the chip lift page the owner chose no lift and called the lift "too coarse, nagging to the ear", "and so is the whole chip
+sound". Make the chip timbre gentler (CLASSIC CHIP first; check its relatives). The owner hears it on a listening page before
+anything ships.
 
 ## PRIORITY ORDER (the owner and the coordinator, 1 Dec 2026, late evening; supersedes the tracker's order)
 

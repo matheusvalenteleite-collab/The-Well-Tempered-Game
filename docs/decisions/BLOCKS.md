@@ -78,4 +78,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec ~11:35 (coordinator, CPE Bach 2):** D1951-D1960 claimed for the review sub-coordinator (WP1/WP4, branch claude/rules-controls-review). Next free: D1961.
 **6 Dec ~12:10 (coordinator, CPE Bach 2):** D1961-D1970 claimed for the ornaments + lift study lead (Opus, branch claude/study-ornaments-lift). Next free: D1971.
 **6 Dec (ornaments + lift study):** D1961 used (owner: every ornament on a held note; re-land retracted). D1962 used (printed ornament on the player's line plays only if he shakes). D1963-D1970 still held by the study.
-**6 Dec (ornaments + lift study):** D1963-D1966 used (owner on the ornament page: P1 middle setting, P2, P3, P4a). D1967 used (r4 plan). D1968 used (owner: C for all five instruments). D1969-D1970 still held by the study.
+**6 Dec (ornaments + lift study):** D1963-D1966 used (owner on the ornament page: P1 middle setting, P2, P3, P4a). D1967 used (r4 plan). D1968 used (owner: C for all five instruments). D1969 used (chip: no lift). D1970 still held by the study.
