@@ -19,6 +19,7 @@ import { nextSectionTick, prevSectionTick, rateBpm, sectionsOf } from "../bench/
 import { bpmAtRate, hasTempoRange, nearestStep, rangeOf, usesSteps } from "../bench/tempo-range.ts";
 import { stepTempi } from "../bench/tempo-steps.ts";
 import { tempoMapSpecOf } from "../bench/tempo-map-flag.ts";
+import { continueFrom, handoverOf, type Handover } from "../bench/game/handover.ts";
 import { RecordedBand, loadRecorded, recordedReady, recordedSeconds, recordedUrl } from "../bench/game/recorded-band.ts";
 
 export interface ListenState {
@@ -206,6 +207,20 @@ export class ListenEngine {
     this.restartHere();
   }
 
+  /**
+   * Dnew-claude-atlas-listen-drum-sync-1: a change of sound, mix, voice or tempo while it plays: one transport. The game is built anew for the
+   * new sound on the playing one's clock (handover.ts): its first beat where the old one would have struck it, its voices from the first
+   * note not yet scheduled; what was scheduled plays out. No fade, no gap, the drums never restarted or moved. Where the clock cannot be
+   * handed on (a band that waits, a repeat), a jump as before.
+   */
+  private carryOn(): void {
+    const old = this.game;
+    // Paused, or a jump under way (its build reads the new settings): nothing to hand on.
+    if (this.paused || !old || !this.chip) return this.emit();
+    const h = handoverOf(old);
+    if (!h || !this.build(h)) this.seek(this.here());
+  }
+
   async setSound(sound: string): Promise<void> {
     const at = this.here();
     this.sound = sound;
@@ -213,8 +228,7 @@ export class ListenEngine {
     this.applySound();
     if (this.chip) await this.prepare();
     this.tick = at;
-    if (!this.paused) this.seek(at);
-    else this.emit();
+    this.carryOn();
   }
 
   /**
@@ -228,8 +242,7 @@ export class ListenEngine {
     setVoiceMix(voices && voices.some((v) => v && v.length) ? { preset: presetById(this.sound).id, count: f.voices.length, voices } : null);
     if (this.chip) await this.prepare();
     this.tick = at;
-    if (!this.paused) this.seek(at);
-    else this.emit();
+    this.carryOn();
   }
 
   /** Each voice's instrument now (the mixer's first, else the sound's own; null: the classic chip). */
@@ -245,9 +258,9 @@ export class ListenEngine {
   }
 
   private restartHere(): void {
-    const at = this.here();
     if (this.chip && !this.paused) void this.prepare();
-    this.seek(at);
+    this.tick = this.here();
+    this.carryOn();
   }
 
   prev(): void {
@@ -264,12 +277,15 @@ export class ListenEngine {
     if (t !== null) this.seek(t);
   }
 
-  /** The listen ProtoGame (BenchApp's options for `ls`). */
-  private build(): void {
+  /**
+   * The listen ProtoGame (BenchApp's options for `ls`). `h`: on the playing game's clock (carryOn); false where the new game cannot
+   * run on it (nothing changed then).
+   */
+  private build(h?: Handover): boolean {
     const f = this.f;
     const ch = this.chip;
-    if (!f || !ch) return;
-    this.game?.stopAll();
+    if (!f || !ch) return false;
+    const old = this.game;
     const proto = protoById(stageMode(f, "mobile", "ladder"));
     const bpm = this.bpm();
     const reading = playReading(f.id, this.sound);
@@ -277,7 +293,7 @@ export class ListenEngine {
     const g = new ProtoGame(
       f,
       [this.voice],
-      this.tick,
+      h ? h.from : this.tick,
       proto,
       {
         bpm,
@@ -289,12 +305,20 @@ export class ListenEngine {
         reading,
         ...(spec ? { tempoMap: { spec, defaultBpm: (hasTempoRange(f.id) && stepTempi(f.id)?.default) || tempoOf(f.id) } } : {}),
         allBand: true,
-        carry: true,
+        // The notes sounding at a jump carried in (D1292); at a handover they are the old game's, ringing on.
+        carry: !h,
         fail: false,
         ornHint: false,
       },
       ch,
     );
+    if (h) {
+      if (!continueFrom(g, h)) return false;
+      // The old game's scheduled notes and strokes play out; only its recording stops (the new sound's, if any, starts on the clock).
+      old?.recBand?.stopAll(0.05);
+      if (old) old.recBand = null;
+      this.unframe(this.raf);
+    } else old?.stopAll();
     ch.mine.gain.value = mineGain(readTools(f).balance, null) * g.lift;
     ch.setClear(clearOn(f.id, f.voices.length) ? CLEAR.spec : null, this.voice === f.voices.length - 1);
     this.game = g;
@@ -328,6 +352,7 @@ export class ListenEngine {
     };
     this.raf = this.frame(loop);
     this.emit();
+    return true;
   }
 
   private emit(): void {
