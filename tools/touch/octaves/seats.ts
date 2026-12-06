@@ -62,7 +62,7 @@ export const SUBS: Readonly<Record<string, Partial<Record<PatchId, { near: reado
   // (D637: II/2's tenor down to C2, past the viola, on the band's cello: two cellos, as STRING CONSORT's low viola, D632.)
   baroqueBand: { bandOboe: { near: ["bandViola"] }, bandViolin: { near: ["bandViola"] }, bandViola: { near: ["bandViolin", "bandOboe"], stretch: ["bandCello"] } },
   // D1925: woodwinds first: no line of its own for the harpsichord (it was oboe I's far substitute: 23 of the 29 three-voice seatings had it on a line); the oboes' low lines go to the bassoon, then the cello.
-  oboeTrio: { trioOboe1: { near: ["trioOboe2", "trioBassoon"] }, trioOboe2: { near: ["trioOboe1", "trioBassoon"], far: ["trioBassoon"] }, trioBassoon: { near: ["trioOboe2", "trioOboe1"] } },
+  oboeTrio: { trioOboe1: { near: ["trioOboe2"], far: ["trioBassoon"] }, trioOboe2: { near: ["trioOboe1"], far: ["trioBassoon"] }, trioBassoon: { near: [] } },
   bachBrass: { bachHorn: { near: ["bachTrumpet"] }, bachTrombone: { near: ["bachHorn", "bachTrumpet"] }, bachTrumpet: { near: ["bachHorn", "bachTrombone"] }, bachTrumpetMute: { near: ["bachTrumpet"] } },
   // JAZZ QUARTET: the vibraphone stays the lead (traded only, never replaced: the band's one voice of its own).
   jazzQuartet: {},
@@ -364,11 +364,16 @@ export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
         let best = [st, Infinity, 0, 0];
         // (D850: on the reach alone, only an instrument that leaves none past its reach unstretched may take the line.)
         const ok = (c: PatchId) => st > 0 || pastReach(c, line) === 0;
-        for (const c of cands) {
-          if (!ok(c)) continue;
-          const k = key(c);
-          const i = k.findIndex((x, j) => x !== best[j]);
-          if (i >= 0 && k[i] < best[i]) (best = k), (pick = c);
+        // D1927: ZELENKA TRIO's seats are by family: an oboe's line goes to the other oboe, a bassoon's to a bassoon; the other family only where no one of its own family leaves it unstretched.
+        const sameFamily = (c: PatchId) => sound !== "oboeTrio" || /Oboe/.test(c) === /Oboe/.test(seat[0]);
+        for (const pool of sound === "oboeTrio" ? [cands.filter(sameFamily), cands] : [cands]) {
+          for (const c of pool) {
+            if (!ok(c)) continue;
+            const k = key(c);
+            const i = k.findIndex((x, j) => x !== best[j]);
+            if (i >= 0 && k[i] < best[i]) (best = k), (pick = c);
+          }
+          if (best[0] === 0) break;
         }
         // (Its own kept where none does better on the stretch; D850: on the reach alone, where none reaches further without stretching.)
         if (st > 0 ? best[0] >= st : best[0] > 0 || pastReach(pick, line) > 0) pick = seat[0];

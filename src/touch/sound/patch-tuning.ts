@@ -144,6 +144,8 @@ export const TRIO_SWELL = { db: 1.5, min: 0.8, tone: 1.5 } as const;
  */
 export const TRIO_COMPASS = {
   oboe: { lo: 58, hi: 89 },
+  /** D1927: oboe II as a taille (oboe da caccia, to F3): the second oboe of every ZELENKA piece seats on the alto. */
+  oboe2: { lo: 53, hi: 89 },
   bassoon: { lo: 34, hi: 75 },
   cello: { lo: 36, hi: 81 },
   harpsichord: { lo: 33, hi: 89 },
