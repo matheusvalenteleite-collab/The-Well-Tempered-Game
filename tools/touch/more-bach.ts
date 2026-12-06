@@ -3351,7 +3351,7 @@ const ORGAN_CHORALES: Spec[] = [
 ];
 
 /**
- * D2002: the free organ works BWV 531, 540, 549, 569 and 572 from PDMX MusicXML copies (MuseScore scores 5244939, 5170793, 5205642, 5249065, 5157919;
+ * D2003: the free organ works BWV 531, 540, 549, 569 and 572 from PDMX MusicXML copies (MuseScore scores 5244939, 5170793, 5205642, 5249065, 5157919;
  * CC0, no licence conflict; data/sources/bach-<bwv>/pdmx/, SOURCE.md; docs/reports/BWV-ORGAN-PDMX-IMPORT.md). MORE tab only, provisional; every layer is listed,
  * no note is added (the bar counts and note counts are checked in test/d1971-organ-pdmx.test.ts). The file's measures are taken by index (the fugues' bar
  * numbers restart in the files) and numbered from 1 in each movement. BWV 540's pedal is written at 16-foot pitch (down to C1): read an octave up.

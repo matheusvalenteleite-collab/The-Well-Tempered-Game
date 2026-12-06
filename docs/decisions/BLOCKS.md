@@ -100,8 +100,9 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec (review builder):** D1951-D1960 entered in docs/decisions/D1900-D1999.md. Next free: D1961.
 **6 Dec ~12:10 (coordinator, CPE Bach 2):** D1961-D1970 claimed for the ornaments + lift study lead (Opus, branch claude/study-ornaments-lift). Next free: D1971.
 **6 Dec ~13:00 (Tureck, second-account coordinator, owner: "import them already"):** D1971-D1980 claimed for the PDMX organ-works import (BWV 531, 540, 541, 549, 569, 572, maybe 532/564/553), branch claude/second-account-batch. Next free: D1981 (dev's own next: D1979 now used by this row)
-**6 Dec (second-account batch):** D2002 entered (shared row; D1971 was taken by the Atlas page) in docs/decisions/D1900-D1999.md. Next free: D1981 (dev's own next: D1979 now used by this row)
+**6 Dec (second-account batch):** D2003 entered (shared row; D1971 was taken by the Atlas page) in docs/decisions/D1900-D1999.md. Next free: D1981 (dev's own next: D1979 now used by this row)
 **6 Dec (Atlas desktop, builder 2):** D1971 used (desktop Tabs Atlas, claude/atlas-desktop). Next free: D1972.
 **6 Dec (Gerber, no re-land):** D1961-D1962 entered in docs/decisions/D1900-D1999.md (carried from claude/study-ornaments-lift). Next free: D1972 stays as above.
 **6 Dec ~13:00 (Telemann, Sonnet):** D1975-D1978 used (BWV back; TOOLS retired; recordings UI retired; band/f3 report). Next free: D1979.
 **6 Dec (Gerber, consort buttons):** one decision used, written as a Dnew placeholder and numbered at merge (D2001; the D1954 row is on claude/rules-controls-review).
+**6 Dec (Gerber, Atlas coverage):** D2002 used (coverage display, human instrument names, LISTEN roadmap). Next free after the D2000 block's last row.
