@@ -246,13 +246,9 @@ const REFERENCE: Record<string, number> = {
  * reference itself (`median`: difficulty and stars) is unchanged. D783: and BWV 998's Fugue (data/tempi/998-recordings.csv:
  * fastest 78.98, the reference 80).
  */
+// Dnew-claude-agent-a5343655bb84adcb7-2 (owner, 6 Dec): Canon a 2 violini in unisono 1.4x the old default (60 -> 84); the reference stays 60.
+const OWNER_NORMAL: Record<string, number> = { "bwv1079-3b": 84 };
 const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2": 78 };
-/**
- * D2013: NORMAL set by the owner's ear, overriding every rule above (6 Dec 2026, BWV 998's Fugue on SALSA:
- * "sounds nice", wants ♩ = 105, about x1.34 the 78 it had). The reference (`median`) stays 80.
- */
-// Dnew-tempo-3b-1 (owner, 6 Dec): Canon a 2 violini in unisono 1.4x the old default (60 -> 84).
-const OWNER_NORMAL: Record<string, number> = { "bwv998-2": 105, "bwv1079-3b": 84 };
 /**
  * D1175: pieces never slowed for playability (the owner, 1 Dec 2026: "slowing down a piece … to make it playable is prohibited"; "put 543
  * back at 72 with shared runs"): NORMAL is the reference; the runs too quick for the player are shared with the band instead (the
