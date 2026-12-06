@@ -838,7 +838,8 @@ export const PRESETS: Preset[] = [
       4: [["seaFlute", -0.18], ["seaViola", 0.1], ["seaHarp", -0.04], ["seaBassoon", 0.18]],
       5: [["seaFlute", -0.18], ["seaViola", 0.1], ["seaHarp", -0.06], ["seaHarp", 0.04, 0.9], ["seaBassoon", 0.18]],
     },
-    slim: BAND_SLIM,
+    // D1895: the bassoon set every fourth semitone (the patch's maxShift 2), to hold the 25 MB budget (bwv232-21 was 25.64).
+    slim: { ...BAND_SLIM, strides: { trioBassoon: 4 } },
   },
   // D590, ORCHESTRA & ORGAN (ORCH_SEND): the string quartet seated as Förster's (the first violin left, the cello right),
   // a second viola in five; the woodwinds, the horn and the organ joining the lines by stage (stage.ts), in the church.

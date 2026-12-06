@@ -133,7 +133,7 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
   // reed, the bass trombone's lip. D589: FLUTE & HARP's the flutist's slur, the harpist's plucked grace, the strings' bow.
   if (presetId === "accordion") return "reed"; // D1263
   if (presetId === "vaudeville") return patch?.sample === "vaudXylo" ? "mallet" : patch?.sample === "brassBass" ? "brass" : "reed";
-  if (presetId === "fluteHarp") return patch?.sample === "seaHarp" ? "plucked" : patch?.sample === "consortViola" || patch?.sample === "consortCello" ? "bowed" : "flute";
+  if (presetId === "fluteHarp") return patch?.sample === "seaHarp" ? "plucked" : patch?.sample === "trioBassoon" ? "reed" /* D1895: the bassoonist's */ : patch?.sample === "consortViola" || patch?.sample === "consortCello" ? "bowed" : "flute";
   switch (presetId) {
     case "orchestraOrgan": // D590: the strings carry the lines (the winds and the organ join them by stage)
       return "bowed";
