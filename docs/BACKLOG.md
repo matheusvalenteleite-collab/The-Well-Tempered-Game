@@ -3,6 +3,23 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, answers on the plain-English explain page (verbatim, filed by CPE Bach)
+
+Page: https://claude.ai/artifact/UW5xJ2EffZqinYt43C9TRj.
+
+- **band**: no vote. "this is something which only appears in a lesson in the tutorial, right? but the tutorial has such an irrelevant place in our game right now that it shouldn't even be a relevant question. the obvious answer is that our game currently has no 'band follows' mechanics under construction, retire that lesson and leave the idea of this type of gameplay feature to the backlog."
+- **room**: accept
+- **trill**: accept
+- **spin**: accept
+- **f3**: no vote. "i don't know what this is about. this is about preludes? what's the source of that rule and why does it exist? i don't understand your suggestion"
+- **f5**: no vote. "retire this, now we have LISTEN and it does similar things to what we wanted this tool to do. so we don't need tool, retire it completely."
+- **save**: no vote. "retire the recordings mechanics (a) / about (b): i want us to build that feature in the future, but it's not high priority"
+- **tn**: no vote. "i don't know why the fugues don't show their bwv name. i like bwv names too. i don't understand why this test has a reason to exist."
+- **r4**: accept
+- **r1b**: accept
+
+---
+
 ## Owner, 6 Dec, verdicts on the rules page (page 1 of the review; verbatim, filed by CPE Bach)
 
 Page: https://claude.ai/artifact/VzQtqQuTojd9q36HkQNSDa. Line ids as on the page (RULES-CONTROLS-REVIEW.md, branch claude/rules-controls-review).
