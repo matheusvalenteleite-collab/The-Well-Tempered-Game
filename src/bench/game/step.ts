@@ -217,7 +217,7 @@ export function step(self: ProtoGame): boolean {
     const ext = hx >= 0 ? self.bandT!.waitMaxS + 0.25 : 0;
     // D339: the band's shaped time (phrasing.ts RUBATO): a note let go before the next ends where it puts it.
     const len0 = self.timeAt(n.on + n.dur * sh.hold) - self.timeAt(n.on) + sh.over + sh.stretch;
-    // Dnew-lift-c-build-1: the family lift (harpsichord, strings, oboe, organ, piano sounds only): each instrument's lift at the entries (lift-family.ts).
+    // D2007: the family lift (harpsichord, strings, oboe, organ, piano sounds only): each instrument's lift at the entries (lift-family.ts).
     const fb = FAMILY.on && !n.band ? famBand(self.f, self.subj.cues, (t) => self.timeAt(t), n.voice, n.on, len0) : null;
     const len = len0 + (fb ? fb.extS + fb.earlyS - fb.cutS - fb.lateS : 0);
     const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge - (fb?.earlyS ?? 0) + (fb?.lateS ?? 0));

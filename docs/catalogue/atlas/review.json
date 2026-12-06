@@ -1272,6 +1272,10 @@
    ],
    "reasons": [
     {
+     "d": "D1966",
+     "what": "A sideways flick gives the turn on plucked sounds (P4a)"
+    },
+    {
      "d": "D1640",
      "what": "THE THUMB'S KEYS OFF FOR EVERYONE, THE DEVELOPER VIEW TOO"
     },
@@ -1282,10 +1286,6 @@
     {
      "d": "D1583",
      "what": "EACH FAMILY ITS VALUES"
-    },
-    {
-     "d": "D1550",
-     "what": "ARTICULATION FOR FEW-VOICE PIECES: ONE FIGURE ENGINE, VALUES BY INSTRUMENT FAMILY; II/5 DOTS AS TRIPLETS; FIRST TRIAL CHOSEN"
     }
    ],
    "justification": "",
@@ -7709,6 +7709,191 @@
     {
      "d": "D1263",
      "what": "ACCORDION: A CONCERT ACCORDION IN THE PICKER (the owner, 1 Dec: VAUDEVILLE \"a pointless instrument; its one interest is the accordion's first appearance\" → \"a solo instrument as a classical accordioni"
+    }
+   ],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "acid303",
+   "name": "acid303",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.acid303)"
+   },
+   "specs": {
+    "method": "saw; filter, drive, slide, hp",
+    "level": 0.32
+   },
+   "instruments": [
+    "acid303"
+   ],
+   "sounds": [
+    {
+     "id": "minimal",
+     "name": "MINIMAL",
+     "status": "picker",
+     "seats": [
+      "bass",
+      "lead"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [
+    {
+     "d": "D2006",
+     "what": "MINIMAL ships into the sound picker (SYNTHESIZERS), alone of the lead designer's four (D1898, branch claude/lead-designer, never merged)"
+    }
+   ],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "acid303sq",
+   "name": "acid303sq",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.acid303sq)"
+   },
+   "specs": {
+    "method": "square; filter, drive, slide",
+    "level": 0.34
+   },
+   "instruments": [
+    "acid303sq"
+   ],
+   "sounds": [
+    {
+     "id": "minimal",
+     "name": "MINIMAL",
+     "status": "picker",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [
+    {
+     "d": "D2006",
+     "what": "MINIMAL ships into the sound picker (SYNTHESIZERS), alone of the lead designer's four (D1898, branch claude/lead-designer, never merged)"
+    }
+   ],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "acidStab",
+   "name": "acidStab",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.acidStab)"
+   },
+   "specs": {
+    "method": "pulse25 + sine; filter",
+    "level": 0.36
+   },
+   "instruments": [
+    "acidStab"
+   ],
+   "sounds": [
+    {
+     "id": "minimal",
+     "name": "MINIMAL",
+     "status": "picker",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [
+    {
+     "d": "D2006",
+     "what": "MINIMAL ships into the sound picker (SYNTHESIZERS), alone of the lead designer's four (D1898, branch claude/lead-designer, never merged)"
+    }
+   ],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "acidTop",
+   "name": "acidTop",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.acidTop)"
+   },
+   "specs": {
+    "method": "sine + sine +1 oct; filter",
+    "level": 0.5
+   },
+   "instruments": [
+    "acidTop"
+   ],
+   "sounds": [
+    {
+     "id": "minimal",
+     "name": "MINIMAL",
+     "status": "picker",
+     "seats": [
+      "lead"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [
+    {
+     "d": "D2006",
+     "what": "MINIMAL ships into the sound picker (SYNTHESIZERS), alone of the lead designer's four (D1898, branch claude/lead-designer, never merged)"
     }
    ],
    "justification": "",

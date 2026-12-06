@@ -85,6 +85,7 @@ export const POP_SOUNDS: readonly [id: string, name: string][] = [
   ["berlinSchool", "BERLIN SCHOOL"],
   ["berlinMinimal", "BERLIN MINIMAL"],
   ["detroitTechno", "DETROIT TECHNO"],
+  ["minimal", "MINIMAL"],
   ["fluteHarp", "FLUTE & HARP"],
   ["orchestraOrgan", "ORCHESTRA & ORGAN"],
 ];

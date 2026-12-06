@@ -1,5 +1,5 @@
 /**
- * THE FAMILY LIFT (Dnew-lift-c-build-1, owner chose C on the listening page, 6 Dec; chip excluded, D1969): the performer's lift, each instrument its own way,
+ * THE FAMILY LIFT (D2007, owner chose C on the listening page, 6 Dec; chip excluded, D1969): the performer's lift, each instrument its own way,
  * for the harpsichord, strings, oboe, organ and piano sounds only; every other sound is unchanged. Entries: the player's own subject +1.5 dB, the band's 0 dB.
  * Never a note added or dropped; level is never the means (the page's renders calibrate the side-effects of colour away, FAMILY.lv).
  * The band's other voices (band notes, step.ts) may take timing and touch; the PLAYER's own note takes colour only (timbre, attack, vibrato,
@@ -18,7 +18,7 @@ import type { SubjectCues } from "./subject-fx.ts";
 import { preset } from "./sound.ts";
 
 export type FamilyId = "harpsichord" | "strings" | "oboe" | "organ" | "piano";
-/** The sound ids that carry the lift, and the family each follows (Dnew-lift-c-build-1). */
+/** The sound ids that carry the lift, and the family each follows (D2007). */
 const SOUND_FAMILY: Readonly<Record<string, FamilyId>> = {
   harpsichordSampled: "harpsichord", stringConsort: "strings", oboeTrio: "oboe", chamberOrgan: "organ", pianoSampled: "piano",
 };

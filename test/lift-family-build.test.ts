@@ -1,5 +1,5 @@
 /**
- * Dnew-lift-c-build-1: the family lift (owner chose C, 6 Dec): for the harpsichord, strings, oboe, organ and piano sounds only, each instrument's lift
+ * D2007: the family lift (owner chose C, 6 Dec): for the harpsichord, strings, oboe, organ and piano sounds only, each instrument's lift
  * at the subject's entries; the player's own subject +1.5 dB, the band's 0 dB. Colour only on the player's own notes; the organ's one
  * registration from entry to rest; every other sound byte for byte as before.
  */
