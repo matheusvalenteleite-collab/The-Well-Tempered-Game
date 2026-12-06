@@ -1,4 +1,4 @@
-# Source: Bach, Fantasia in G (Pi`ece d'orgue), BWV 572 (D1971; provisional)
+# Source: Bach, Fantasia in G (Pi`ece d'orgue), BWV 572 (D1979; provisional)
 
 Fetched 6 December 2026 (second-account batch, PDMX organ imports). PDMX MusicXML copy of MuseScore score 5157919, file `pdmx/Qmeg5Gb6nzwY1BJBth1fWcr9R5ULvvb164h1oEWnHGrsmP.mxl`. Collection `ofugue`, MORE tab only. Licence: CC0 (public domain) as listed by PDMX; no conflicting licence field was found.
 

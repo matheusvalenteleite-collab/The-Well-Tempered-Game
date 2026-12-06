@@ -1,4 +1,4 @@
-# Source: Bach, Praeludium in a, BWV 569 (D1971; provisional)
+# Source: Bach, Praeludium in a, BWV 569 (D1979; provisional)
 
 Fetched 6 December 2026 (second-account batch, PDMX organ imports). PDMX MusicXML copy of MuseScore score 5249065, file `pdmx/QmWhkTLwi6GrHwC5TJb1gaevLunCwMBGihWqzQJpLcWkqD.mxl`. Collection `ofugue`, MORE tab only. Licence: CC0 (public domain) as listed by PDMX; no conflicting licence field was found.
 

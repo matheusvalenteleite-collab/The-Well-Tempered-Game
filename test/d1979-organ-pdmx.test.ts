@@ -1,5 +1,5 @@
 /**
- * D1971: five Bach organ works from PDMX MusicXML (CC0), developer MORE tab only (ORGAN FUGUES),
+ * D1979: five Bach organ works from PDMX MusicXML (CC0), developer MORE tab only (ORGAN FUGUES),
  * provisional, whole works; no note added or dropped, unisons of two layers merged (D363).
  * BWV 541 was skipped (the file holds 165 of 188 bars).
  */
@@ -20,7 +20,7 @@ const PIECES: Record<string, [number, number, string]> = {
   "bwv569": [1759, 152, "3/4"], "bwv572": [3129, 203, "12/8"],
 };
 
-test("D1971: MORE tab only, in the organ-fugues section, provisional credit", () => {
+test("D1979: MORE tab only, in the organ-fugues section, provisional credit", () => {
   for (const id of Object.keys(PIECES)) {
     assert.equal(liteTabOf(id), "MORE", id);
     const f = fugueById(id);
@@ -30,7 +30,7 @@ test("D1971: MORE tab only, in the organ-fugues section, provisional credit", ()
   }
 });
 
-test("D1971: notes, bars and meters as read from the files", () => {
+test("D1979: notes, bars and meters as read from the files", () => {
   for (const [id, [notes, bars, meter]] of Object.entries(PIECES)) {
     const f = fugueById(id);
     assert.equal(total(f), notes, `${id} notes`);
@@ -44,11 +44,11 @@ test("D1971: notes, bars and meters as read from the files", () => {
   assert.equal(b("bwv549-1") + b("bwv549-2"), 88);
 });
 
-test("D1971: BWV 541 is not imported (its file is incomplete)", () => {
+test("D1979: BWV 541 is not imported (its file is incomplete)", () => {
   assert.ok(!/"bwv541[-"]/.test(readFileSync("data/touch/extras-index.json", "utf8")));
 });
 
-test("D1971: SOURCE.md names the licence and says provisional", () => {
+test("D1979: SOURCE.md names the licence and says provisional", () => {
   for (const n of [531, 540, 549, 569, 572]) {
     const p = `data/sources/bach-${n}/SOURCE.md`;
     assert.ok(existsSync(p), p);
