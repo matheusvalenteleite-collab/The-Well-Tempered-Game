@@ -1232,3 +1232,103 @@ D2010: bass +2.5 dB on SALSA in BWV 795 (4.3 LU under on the phone model, now 1.
 
 - DONE 6 Dec (D2013-D2016, branch atlas-folders-export-mixer, merged): **Atlas LISTEN export and share** (owner, 6 Dec): an Export button that renders the piece with the current set-up (sound, tempo, per-voice mix, drums) to an audio file in a widely playable format (e.g. M4A or MP3). Where the phone allows, a Share button opens the phone's share sheet, so he can send it straight to WhatsApp. Check whether the artifact page may download files and open the share sheet. If it can't, fall back to download only.
   Note: the owner-reported PSYCH drum drift could not be reproduced by machine.
+
+- **Organ trio colours and the big organ pieces (done 6 Dec, D2022):** owner chose "what's most historically accurate": variant B is the default for the trio sonatas BWV 525-530 and the 14 big preludes, toccatas and fugues (BWV 565 pedal lifted); variant C dropped.
+
+
+## Archived 6 Dec 2026 (evening), previous section 1 "Live" of the rebuilt BACKLOG, verbatim
+
+## 1. Live (most important first)
+
+- **BOSSA NOVA: tenor sax as default lead** (owner, 6 Dec): done, D2021 (top seat in 2-5 voices, flute inside in 5; MORE BACH 2-5 voice maps too). Awaits his ear on the live site; level refit only if he hears the bass covered.
+- **BEATLES and ABBEY ROAD drums: urgent improvement** (owner, 6 Dec). Their drums lag far behind PSYCH's rock kit, which the owner singles out as especially good. Study what makes PSYCH's drums work (pattern, kit sounds, level, place in the mix) and bring both up to that standard; a listening page with A/B clips before shipping. Related: the JAZZ QUARTET drummer (Ideas).
+- **Duet 1 (BWV 802): a new default sound** (owner, 6 Dec): BERLIN SCHOOL disappoints, so choose a completely different sound that brings out what is special in the piece. Prepare a listening page with 3-4 candidates; the owner chooses. Low cost: a Sonnet helper can draft the candidates.
+
+1. **The instrument research project** (D1165, top priority since owner 6 Dec; gestures are now medium).
+   - Brief and every note: docs/INSTRUMENT-PROJECT.md.
+   - listening tools tools/touch/listening-session/.
+   - Open: **HARPSICHORD**, the centre (owner 4 Dec: ornaments in French practice, the same instrument in every piece; D246 conflict to rule on; the French round two awaits the ear).
+   - **PIANO** (owner 6 Dec: Türk's trial "underwhelming… go deeper"; branch claude/instrument-piano unmerged; next a cheap audit of the piano's limits, docs/coordinator/notes/piano-limits.md, then a round whose clips differ audibly).
+   - instrument order after that: organ, brass, voices.
+   - strings (the strings gameplay report to bring back). Owner 6 Dec, BWV 527/2 on STRING CONSORT: the pairing works, the sound is "a bit off, stiff"; find why (bowing, vibrato, note shape) before refits.
+   - harp damping (Praetorius, stopped past 150k).
+   - band picks: FLUTE & HARP becomes DEBUSSY, TRAVERSO joins BAROQUE BAND and leaves the picker, WIND ENSEMBLE = WIND QUINTET flute-focused, ZELENKA TRIO woodwinds first (oboes and bassoon on the three main voices, harpsichord never on a line of its own; Couperin).
+   - MINIMAL on dev in the sound picker (D2006, Fasch), EDM and FORRÓ retired, SYNTH POP round 2 parked: brief in docs/reviews/SYNTHPOP-ROUND2-BRIEF.md (round 1 on claude/synthpop-study); free breath (B): oboe close, traverso needs more, a new listening page first.
+   - **CAVAQUINHO** (owner 6 Dec, after BWV 672 on CHORINHO: "currently a lackluster instrument"). Give it its distinctive features: pick mechanics (strokes, tremolo, down/up picking) and rhythmic playing, within the rule that the game never adds notes. Not started.
+   - Standing: loudness check of every sound in the picker (a test, then refits), the /new-instrument skill (source: "How to make a new instrument", docs/design/lead/HANDOFF.md).
+
+2. **Gestures that let the player improvise on the sound** (MEDIUM priority since owner 6 Dec; was top, "a strong priority", 3.35).
+   - Status: Quantz's next round finished 5 Dec, its listening page awaits the owner's ear (see section 2)
+   - Standing principles (D1240): the shake gives the most noticeable effect on every instrument; "hold grows an echo" to propose where an instrument lacks it.
+   - Batch 3 (SWITCHED-ON, GAME BOY, TOMITA) released in 3.61.
+   - lab only: CLASSIC CHIP, SID 64 (owner 4 Dec: not retired, developer mode), VOCAL SYNTH.
+   - not built: SUPER 16-BIT, BERLIN SCHOOL (owner 4 Dec: split from DUB, keep both; DUB "a great new idea to start working on").
+   - Open: PSYCH's guitar plain at the tap with effects by gesture (approved 28 Nov)
+   - TOMITA's throw and SWITCHED-ON's ladder unmeasured on a real phone; the beat lock; tilt PARKED for research (D1071, src/touch/tilt.ts); trills on every instrument after TOMITA's (D1286); the user's manual with playable animations (not started)
+   - Design: docs/design/GESTURES-MAP.md.
+   - Detail: archive, "Instrument gestures, by batches".
+
+3. **Full tempo control.** Built (D1480-D1481); the owner 6 Dec asked for seven stepped tempos (3 slow, default, 3 fast: fast, very fast, wild) replacing the slider.
+   - Decision waiting: ship with the follow-the-tempo drum change (listening page in section 2)
+   - Owner session: Biber fixed the drums (D1497).
+
+4. **Articulation research** (HIGH, owner 1 Dec and 4 Dec: "improving articulation and performance").
+   - Researched articulation beyond the WTC fugues and the Art of Fugue, by instrument; the Mass in B minor is its first target (item 14)
+   - A medium-detailed report for the owner (4 Dec) is owed; period rules: docs/ARTICULATION-PERIOD-RULES.md; Mattheson's thin-texture research: docs/research/thin-textures/.
+
+5. **Ornaments across the game** (one item, LOW priority since 5 Dec: "let's work on something else next").
+   - Covers the player's ornaments at will (shipped 3.81, D1373), TOMITA's trills, the harpsichord's French practice (Couperin, Rameau; capacity-blocked, Opus judge after a limit reset; not started), and the owner's complaint 6 Dec (mordents at a note's start impossible, spins rare, a continued trill takes effort).
+   - Written trills are always played.
+
+6. **Study leads' outputs** (owner 6 Dec: acted on after the reviews).
+   - (a) Legato mechanics, slides mixed with hand-overs ("a priority thing to be analysed").
+   - scoring system as its own project ("a big research and audit", f2).
+   - a quality standard every main-game piece must pass.
+   - the revamp of default sounds, tempos and voices with an outside examiner (x2; the stars system feeds it, docs/owner/STARS.md).
+   - lift: family lift option C built for harpsichord, strings, oboe, organ, piano (branch claude/lift-c-build, D2008); plucked, voices, brass later (second page); chip none (D1969).
+   - shake/sway thresholds; the tutorial's revamp after the game improves.
+   - (b) Ornaments and lift study (branch claude/study-ornaments-lift, D1961-D1962 merged)
+   - Verdict lines, verbatim: archive, "verdicts on the rules page" and "on the foundations page".
+
+7. **Release the items waiting for the owner's ear** (section 2): a checklist, not new work; each needs the owner's yes before it ships.
+
+8. **BWV numbers back on the 48's cards** (owner 6 Dec: "bwv back"; WTC pieces keep their invented name, BWV shown too). Telemann built it (D1975-D1978); confirm it is in the next deploy (status unverified in SESSIONS.md).
+
+9. **Import and catalogue.** All of Bach: docs/reports/ALL-BACH-PLAN.md (D1502; two stages D1501).
+   - Batch 3 trio sonatas done; batches 4 (Forkel 2, organ groups) and 4b (Forkel 3: solo violin and cello works, 1030, 1017, 994, 997) merged into dev 6 Dec.
+   - the official catalogue by Dürr (docs/catalogue; status unverified).
+   - the OMR trial on BWV 912 (Naumann, D1890-D1894).
+   - Blocked set: organ BWV 531, 532, 540, 541, 546, 553/557, 564, 569, 572 have no free source (see Parked: print access)
+   - Standing: owner stars; MORE BACH stays behind the ricercar and goes to the main game eventually, with a stricter standard (item 6).
+
+10. **Fugal preludes** (owner 5 Dec: the E-flat prelude I/7, BWV 852, first, "a piece i like"). Kittel 2 verified 852 and 889; **14 more with a strong signal** need a score check: docs/reports/FUGAL-PRELUDES.md (Böhm builds it).
+
+11. **The seven dances' repeats, skippable** (D1641): bwv807-4, 807-7, 808-4, 810-5, 825-3, 829-3, 830-4.
+    - The skip exists (optional REPEAT key, MECH.repeat); the source files lack the half boundaries, so it needs the print (see Parked: print access); then data only.
+
+12. **Band room as the gameplay background + band character picker** (owner 5 Dec: variant C, the band room; "this is the basis for the visual background of gameplay"; "band makes room … yes C", 6 Dec).
+    - Mizler, claude/band-picker, D1770-D1799; mock-ups of the playing band with the player among them, the playable layer legible, no words, no strobe.
+    - Band in the box: all designs rejected; a fresh team starts from docs/briefs/BAND-AVATAR-BRIEF.md.
+    - Default scenes: BEATLES/ABBEY ROAD a rooftop concert, BERLIN (reworked minimal techno) a discotheque; techno sounds by Telemann, claude/techno-sounds, D1810-D1819 (BERLIN MINIMAL and DETROIT TECHNO rejected).
+
+13. **"Rate your experience"** on the score screen (owner 5 Dec): after a piece played to the end, one optional tap, 1-5 stars, logged with piece, voice, sound, tempo, version and date.
+    - Burney, claude/rate-experience, D1740-D1749; the log's owner is undecided (coordinator).
+
+14. **Mass in B minor: articulation and voice colours** (HIGH, owner 1 Dec).
+    - Research done (docs/research/MASS-B-MINOR-ARTICULATION.md); Kyrie I's prototype (D1189) awaited the ear (status unverified); next Et in terra pax.
+    - Voice colours too alike: D1222 fixed it (done)
+    - Many-voice drawing: subjects on top, CLEAR VOICE, the returning-voice gauge are built (D1220-D1224); the CLEAR VOICE page awaits the ear.
+
+15. **BAROQUE BAND on three-part pieces + selection screen and favourites.** The owner 5 Dec: BAROQUE BAND's bass sounds orchestral on three-part pieces; why, and should they default to it? The CAPELLA Baroque ensemble with real singers (top priority 1 Dec, plan approved D1251; owner's 4 Dec feedback in the archive).
+    - Designs owed: selection screen without the pop-up; a star on every piece plus filters (difficulty in five tiers: Beginner, Easy, Normal, Hard, Expert, owner 6 Dec)
+    - MORE BACH restructure layout A built (Kirnberger, merged)
+    - Also **voice-count survey fixes** (below).
+
+**Voice split round 2** (D2011, D2012; branch claude/voice-split-round2, on dev 6 Dec): BWV 998 needs no split; 827-6, 637, 939, 902-2, 988-29 re-split by line; 721 left as it was. **Human check owed:** 637 and 939 (band-only above 3%), 988-29 (leaps and hand-overs against the print), 944-1 (block chords). Triage: docs/reviews/VOICE-SPLIT-ROUND2.md. Counts toward the voice-count survey below.
+
+**Voice-count survey fixes** (queued for a builder; round 2 above did the suites, 998 and the first re-splits): branch claude/voice-count-survey 67212019, docs/reports/VOICE-COUNT-SURVEY.md: **25 certain, 13 probable** pieces whose voice count is wrong. Part of item 9's quality.
+
+**Atlas movements** (owner 6 Dec): for multi-movement works the Atlas shows movements held vs total (for example "3 of 6"). Atlas builder; no session yet. Atlas itself: TABS layout chosen 6 Dec, desktop first, phone later (brief verbatim in the archive).
+
+16. **SYNTHS FOR BIG PIECES** (owner, 6 Dec; live design item, Opus, "eventually"): synth sounds, and bands generally, must handle pieces of 6+ voices by design: give each extra voice a distinct timbre, register and pan from the sound's palette, instead of the bass-seat clamp. CLASSIC CHIP's per-voice distinct sounds (Osanna, BWV 232) are the model. MANY VOICES finding (6 Dec): voices 6+ all fall to the bass seat via the clamp in byOf/slotOf in src/touch/sound.ts; 71 pieces affected, ORCHESTRA & ORGAN fails on 8. Report: docs/reviews/MANY-VOICES.md. Owner informed; the fix is not yet asked for.
+

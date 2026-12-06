@@ -4,6 +4,10 @@ The owner's listening impressions, dated and in his words. They inform sound cho
 
 | date | piece | sound | tempo | impression | follow-up |
 |---|---|---|---|---|---|
+| 6 Dec | Fugue in G# minor BWV 887 (WTC II 18) | BOSSA NOVA: soprano Flute + Guitar, alto Saxophone, bass Bass + Electric piano (Rhodes) | x1.00 (83 BPM) | "the first time i saw any promise to this fugue in our game." | made the default (BACKLOG item 7); candidate star |
+| 6 Dec | Chorale prelude BWV 684 (hymn in the bass) | BEATLES, vocals layered on the bass line | — | Layering the vocals on the hymn "greatly improves the experience". | BACKLOG item 12: hymn layer |
+| 6 Dec | French Suite, Menuet I and II | default | default | The default tempo is OK; not all dances are too slow. | minuets untouched by the dance-tempi raise |
+| 6 Dec | Fugue in A-flat major BWV 862 and its prelude | CHORINHO: flute, clarinet, cavaquinho, seven-string guitar | — | Chosen as the default for both (screenshot). | BACKLOG item 7 |
 | 6 Dec | BWV 998 fugue | SALSA (trumpet soprano, trombone alto, bass) | 105 BPM (x1.34) | Sounds nice; likes the trumpet-trombone interplay in the upper voices, like the brass duet in Sinfonia 9 on SALSA. | Default tempo set to 105 (D2013). |
 | 6 Dec | Osanna (BWV 232) | CLASSIC CHIP | — | Positive: "creative job... lots of different sounds used in a clever way, it sounds good". | BACKLOG: SYNTHS FOR BIG PIECES; CLASSIC CHIP's per-voice distinct sounds are the model |
 | 6 Dec | Fugues in C minor, B-flat major, G minor; ABBEY ROAD | BEATLES drums B; ABBEY ROAD | — | BEATLES drums B chosen. C minor fugue: works well, right direction. B-flat major fugue: loved it. G minor fugue: wants a Tomorrow Never Knows-style beat and more Ringo imagination. ABBEY ROAD: wants late-60s psychedelic (1968-69 Beatles, psych bands; the 1966 TNK beat or else). | BACKLOG: BEATLES and ABBEY ROAD drums |
