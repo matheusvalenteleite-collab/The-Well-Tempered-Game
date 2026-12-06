@@ -1,43 +1,59 @@
 /**
- * Dnew-abbey-road-psych-1/2: ABBEY ROAD's drummers redone in the 1966-69 manner (TOMORROW NEVER KNOWS, COME TOGETHER,
- * A DAY IN THE LIFE; "today" kept for the listening page's A), and the bass three ways (today, a touch of drive, presence).
+ * Dnew-abbey-road-psych-1/2: ABBEY ROAD's drummers redone as five Ringo drummers (RAIN, TOMORROW NEVER KNOWS, TICKET TO
+ * RIDE, COME TOGETHER, A DAY IN THE LIFE; "today" kept, the default until the owner picks), and the bass (presence).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { installFakeAudio } from "./fake-audio.ts";
 import { Chip } from "../src/touch/chip.ts";
-import { FUGUES, fugueById } from "../src/touch/fugue.ts";
-import { formOf, rockBeat } from "../src/touch/rock-drums.ts";
-import { ABBEY_DRUMS, ABBEY_DRUMS_VARIANTS, PSYCH_KIT, psychBeat } from "../src/touch/psych-drums.ts";
-import { ABBEY_BASS, ABBEY_BASS_LANES, BAND_CHAINS, CHAIN_CAP, buildChain, chainCost, type ChainSpec } from "../src/touch/band-fx.ts";
+import { FUGUES, fugueById, loadExtras } from "../src/touch/fugue.ts";
+import { formOf, rockBeat, type KitHit } from "../src/touch/rock-drums.ts";
+import { ABBEY_DRUMS, ABBEY_DRUMS_VARIANTS, PSYCH_KITS, psychBeat, type PsychDrummer } from "../src/touch/psych-drums.ts";
+import { ABBEY_BASS, ABBEY_BASS_LANES, BAND_CHAINS, CHAIN_CAP, chainCost, type ChainSpec } from "../src/touch/band-fx.ts";
 import { ABBEY_TODAY_KIT, ROCK_DRUMS } from "../src/touch/chip/band-kits.ts";
 
 installFakeAudio(0, true);
-const beatOf = (id: string) => {
+await loadExtras();
+const shape = (id: string) => {
   const f = fugueById(id);
-  return { f, beat: f.barTicks / Number(f.meter.split("/")[0]), per: Number(f.meter.split("/")[0]) };
+  const num = Number(f.meter.split("/")[0]);
+  const compound = num % 3 === 0 && num > 3;
+  const per = compound ? num / 3 : num;
+  return { f, per, compound, beat: f.barTicks / per };
 };
-const PSYCH = ABBEY_DRUMS_VARIANTS.filter((v) => v !== "today") as Exclude<(typeof ABBEY_DRUMS_VARIANTS)[number], "today">[];
+const PSYCH = ABBEY_DRUMS_VARIANTS.filter((v) => v !== "today") as PsychDrummer[];
+/** A drummer through a whole piece: each beat's strokes (tick, the beat's hits). */
+const play = (v: PsychDrummer, id: string, beatS: number) => {
+  const { f, per, compound, beat } = shape(id);
+  const form = formOf(f, beat, "abbey");
+  const beats: { tick: number; hs: KitHit[] }[] = [];
+  for (let t = 0; t <= form.finalAt + 2 * beat; t += beat) beats.push({ tick: t, hs: psychBeat(v, Math.round((t % f.barTicks) / beat) % per, per, compound, t, beat, beatS, form) });
+  return { f, form, beat, beats };
+};
 
-test("Dnew-abbey-road-psych-1: the default stays today (owner rejected the three); rockBeat hands ABBEY ROAD to a psych drummer when chosen", () => {
+test("Dnew-abbey-road-psych-1: five drummers; the default stays today until the owner picks; rockBeat hands ABBEY ROAD to the chosen one, with its kit", () => {
+  assert.deepEqual(PSYCH, ["rain", "tnk", "ticket", "together", "daylife"]);
   assert.equal(ABBEY_DRUMS.variant, "today");
   assert.equal(ROCK_DRUMS.styles.abbey, ABBEY_TODAY_KIT);
-  const { f, beat, per } = beatOf("wtc1f16");
+  const { f, beat, per } = shape("wtc1f16");
   const form = formOf(f, beat, "abbey");
   const t = form.intro + 4 * f.barTicks;
-  const today = rockBeat("abbey", 1, per, false, t, beat, 0.8, form);
-  assert.ok(today.length > 0);
-  ABBEY_DRUMS.variant = "together";
-  assert.deepEqual(rockBeat("abbey", 1, per, false, t, beat, 0.8, form), psychBeat("together", 1, per, false, t, beat, 0.8, form));
-  assert.equal(ROCK_DRUMS.styles.abbey, PSYCH_KIT, "the damped kit with the psych drummer");
+  for (const v of PSYCH) {
+    ABBEY_DRUMS.variant = v;
+    assert.deepEqual(rockBeat("abbey", 1, per, false, t, beat, 0.8, form), psychBeat(v, 1, per, false, t, beat, 0.8, form));
+    assert.equal(ROCK_DRUMS.styles.abbey, PSYCH_KITS[v]);
+    assert.ok(PSYCH_KITS[v].bus && PSYCH_KITS[v].choke, `${v}: through the bus, the hat choked`);
+  }
   ABBEY_DRUMS.variant = "today";
 });
 
 test("Dnew-abbey-road-psych-1: one level throughout (loudness never the score's); nothing after the final chord; strokes in the beat", () => {
   for (const v of PSYCH) {
     for (const g of FUGUES) {
-      const { beat, per } = { beat: g.barTicks / Number(g.meter.split("/")[0]), per: Number(g.meter.split("/")[0]) };
-      const compound = per % 3 === 0 && /\/(8|16)$/.test(g.meter);
+      const num = Number(g.meter.split("/")[0]);
+      const compound = num % 3 === 0 && num > 3;
+      const per = compound ? num / 3 : num;
+      const beat = g.barTicks / per;
       const form = formOf(g, beat, "abbey");
       for (const beatS of [0.4, 0.9]) {
         for (let t = 0; t < form.finalAt + 3 * beat; t += beat) {
@@ -52,25 +68,31 @@ test("Dnew-abbey-road-psych-1: one level throughout (loudness never the score's)
   }
 });
 
-test("Dnew-abbey-road-psych-1: COME TOGETHER's run down the toms every other bar; the three drummers differ", () => {
-  const { f, beat, per } = beatOf("wtc1f16");
-  const form = formOf(f, beat, "abbey");
-  let runs = 0;
-  const seen: Record<string, string> = {};
-  for (let bar = 1; bar < 7; bar++) {
-    const t = bar * f.barTicks + (per - 1) * beat;
-    const hs = psychBeat("together", per - 1, per, false, t, beat, 0.6, form);
-    if (hs.some((h) => h.piece === "tomHigh") && hs.some((h) => h.piece === "tomLow")) runs++;
+test("Dnew-abbey-road-psych-1: each drummer busy and shaded (ghosts against accents, toms, several pieces), and a fill into every cadence", () => {
+  for (const id of ["bwv54-3", "wtc1f16", "wtc2f07"]) {
+    for (const v of PSYCH) {
+      const { form, beat, beats } = play(v, id, id === "wtc1f16" ? 1.03 : id === "bwv54-3" ? 0.71 : 0.48);
+      const all = beats.flatMap((b) => b.hs);
+      const bars = form.finalAt / shape(id).f.barTicks;
+      assert.ok(all.length / bars >= 6, `${v} ${id}: ${(all.length / bars).toFixed(1)} strokes a bar`);
+      assert.ok(all.some((h) => h.vel < 0.3) && all.some((h) => h.vel > 0.8), `${v} ${id}: ghosts and accents`);
+      assert.ok(new Set(all.map((h) => h.piece + (h.pitch ?? ""))).size >= 7, `${v} ${id}: the kit, three toms`);
+      for (const c of form.cadences ?? []) {
+        const before = beats.filter((b) => b.tick < c && b.tick >= c - beat);
+        assert.ok(before.some((b) => b.hs.some((h) => h.piece === "tomHigh" || h.piece === "tomLow" || h.piece === "snare")), `${v} ${id}: a fill into ${c}`);
+      }
+    }
   }
-  assert.equal(runs, 3, "bars 1, 3, 5: every other bar");
+});
+
+test("Dnew-abbey-road-psych-1: the five drummers differ from one another", () => {
+  const seen = new Map<string, PsychDrummer>();
   for (const v of PSYCH) {
-    const hs: string[] = [];
-    for (let t = 2 * f.barTicks; t < 6 * f.barTicks; t += beat) for (const h of psychBeat(v, Math.round((t % f.barTicks) / beat) % per, per, false, t, beat, 0.6, form)) hs.push(`${h.piece}@${h.at.toFixed(2)}`);
-    seen[v] = hs.join(" ");
+    const { beats } = play(v, "wtc1f16", 1.03);
+    const s = beats.slice(8, 24).flatMap((b) => b.hs.map((h) => `${h.piece}${h.pitch ?? ""}@${h.at.toFixed(2)}`)).join(" ");
+    assert.ok(!seen.has(s), `${v} plays as ${seen.get(s)}`);
+    seen.set(s, v);
   }
-  assert.notEqual(seen.tnk, seen.together);
-  assert.notEqual(seen.together, seen.daylife);
-  assert.notEqual(seen.tnk, seen.daylife);
 });
 
 test("Dnew-abbey-road-psych-2: the bass three ways, the pick presence; every lane builds within CHAIN_CAP", () => {
@@ -79,14 +101,11 @@ test("Dnew-abbey-road-psych-2: the bass three ways, the pick presence; every lan
     ABBEY_BASS.variant = v;
     assert.equal(BAND_CHAINS.abbeyRoad.lanes?.bass, ABBEY_BASS_LANES[v]);
     new Chip();
-    const spec = BAND_CHAINS.abbeyRoad as ChainSpec;
-    const cost = chainCost(spec);
+    const cost = chainCost(BAND_CHAINS.abbeyRoad as ChainSpec);
     assert.ok(cost.nodes <= CHAIN_CAP.nodes, `${v}: ${JSON.stringify(cost)}`);
-    const last = ABBEY_BASS_LANES[v].at(-1)!;
-    assert.equal(last.kind, "gain");
+    assert.equal(ABBEY_BASS_LANES[v].at(-1)!.kind, "gain");
   }
   ABBEY_BASS.variant = "presence";
   assert.ok(ABBEY_BASS_LANES.drive.some((s) => s.kind === "tape"), "the drive a touch of tape breakup");
   assert.ok(!ABBEY_BASS_LANES.presence.some((s) => s.kind === "tape" || s.kind === "fuzz"), "presence clean");
-  void buildChain;
 });

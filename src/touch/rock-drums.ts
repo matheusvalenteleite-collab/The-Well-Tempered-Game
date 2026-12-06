@@ -48,6 +48,10 @@ export interface KitHit {
   dur?: number;
   /** D535: a flam's or a ruff's grace note. */
   grace?: boolean;
+  /** Dnew-abbey-road-psych-1: the recording pitched (semitones: three toms from the kit's two). */
+  pitch?: number;
+  /** Dnew-abbey-road-psych-1: the stroke let go after this long (s): a half-open ("sloshy") hat. */
+  cut?: number;
 }
 
 /** A moment of the form on the clock: a roll (or a pick-up) from `from` to `at` (ticks), what lands at `at`, and why. */
@@ -67,6 +71,8 @@ export interface RockForm {
   episodes: [number, number][];
   /** The final chord's beat (tick): the drums stop on it. */
   finalAt: number;
+  /** Dnew-abbey-road-psych-1: the cadences' arrivals (ticks, on the beat; the last chord's not): the Ringo drummers fill into them. */
+  cadences?: number[];
 }
 
 /** No two fills nearer than this (bars): a later entry in stretto gets a crash only. */
@@ -172,7 +178,8 @@ export function formOf(f: TouchFugue, beat: number, style: RockStyle): RockForm 
     lastFill = at;
   });
   if (finalLand !== finalAt) moments.push({ kind: "final", from: Math.max(0, finalAt - 2 * beat), at: finalAt, why: "the final chord: the closing flourish", variant: nextVariant("rock", prevVar, seedOf(finalAt, 17)) });
-  const out: RockForm = { intro, moments: moments.sort((a, b) => a.at - b.at), episodes, finalAt };
+  const cadences = (f.cadences ?? []).map((c) => beatOf(f, c.on, beat)).filter((t) => t > intro && t < finalAt - bar);
+  const out: RockForm = { intro, moments: moments.sort((a, b) => a.at - b.at), episodes, finalAt, cadences };
   memo.set(key, out);
   return out;
 }

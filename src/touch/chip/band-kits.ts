@@ -1,7 +1,7 @@
 /** The Latin and rock kits and grooves. Moved from chip.ts (code audit, Phase 2, D1135); move only. */
 import type { LatinBand, LatinPiece } from "../latin-drums.ts";
 import type { KitPiece as RockPiece, RockStyle } from "../rock-drums.ts";
-import { ABBEY_DRUMS, PSYCH_KIT } from "../psych-drums.ts";
+import { ABBEY_DRUMS, psychKit, type KitBus } from "../psych-drums.ts";
 
 /**
  * D520 SALSA's and D522 CHORINHO's percussion (chip.ts Chip.latin, latin-drums.ts): the kit's `level` (measured: where
@@ -104,10 +104,10 @@ export const ROCK_DRUMS = {
     // D931: each 1.5 dB under (1 before): the bands calmer.
     // Dnew-abbey-road-psych-1: the psychedelic drummers on PSYCH's kit settings (psych-drums.ts PSYCH_KIT); "today" as D931 left it.
     get abbey() {
-      return ABBEY_DRUMS.variant === "today" ? ABBEY_TODAY_KIT : PSYCH_KIT;
+      return ABBEY_DRUMS.variant === "today" ? ABBEY_TODAY_KIT : psychKit(ABBEY_DRUMS.variant);
     },
     motorik: { level: 0.84, phone: 1.25, send: 0.08 },
-  } as Record<RockStyle, { level: number; phone: number; send: number; damp?: Partial<Record<RockPiece, number>> }>,
+  } as Record<RockStyle, { level: number; phone: number; send: number; damp?: Partial<Record<RockPiece, number>>; bus?: KitBus; choke?: boolean }>,
 };
 /** D523: the groove each rock band's drums play (sound.ts Preset.groove), by style. */
 export const ROCK_GROOVES: Readonly<Record<string, RockStyle>> = { abbeyRock: "abbey", motorik: "motorik" };

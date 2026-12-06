@@ -1,237 +1,331 @@
 /**
- * Dnew-abbey-road-psych-1: ABBEY ROAD's drums made late-60s psychedelic (the owner, 6 Dec: "1968-69 Beatles and psych
- * bands, a Tomorrow Never Knows style beat or else; more Ringo imagination"; PSYCH's kit, which he singles out, the
- * model). Three new drummers beside today's (rock-drums.ts `abbey`, kept as "today"), chosen by ABBEY_DRUMS.variant:
+ * Dnew-abbey-road-psych-1: ABBEY ROAD's drums, five Ringo drummers beside today's (rock-drums.ts `abbey`, kept as
+ * "today"), chosen by ABBEY_DRUMS.variant. The owner rejected a first three (6 Dec: "too barebones, badly mixed, and way
+ * too simple sounding. i want to see the ringo potential in this"); these are each worked out from one Ringo track, in
+ * its manner, never a transcription (no figure copied long enough to count as a recreation):
  *
- * - "tnk", TOMORROW NEVER KNOWS (1966): Ringo's loop-like beat, the snare's backbeat answered by the kick on the "and"
- *   of 2 and a floor-tom stroke on the "and" of 3, a tom pick-up into the next bar, the hat in eighths opened on the
- *   last; the same loop the whole piece through, never a fill but into the final chord (in the manner of the record, not
- *   a transcription).
- * - "together", COME TOGETHER / ABBEY ROAD (1969, the album's own): the kick on 1 and 3, a soft, deadened ("tea towel")
- *   snare on 2 and 4, the hat in eighths; every second bar the last beat a sixteenth-triplet run down the toms (the
- *   song's hook); in compound time the 12/8 of "I Want You (She's So Heavy)". A fill and a crash only into an entry
- *   after an episode; the episodes on the cross-stick.
- * - "daylife", A DAY IN THE LIFE (1967): sparse, the toms answering every second bar, melodic and tumbling; into every
- *   entry the toms' answer.
+ * - "rain", RAIN (1966): heavy and loose, the half-open "sloshy" hat on the beat, the snare's ghosted drags, the kick
+ *   pushing the "and"; fills that start off the beat, flammed, round the snare and down the toms in sixteenths and
+ *   sextuplets.
+ * - "tnk", TOMORROW NEVER KNOWS (1966): the loop. A tight sixteenth hat accenting the off-beats, the kick syncopated, the
+ *   floor and the low rack tom inside the loop itself, everything squashed by the bus (the record's limiter); at a phrase
+ *   end only a stutter, at a cadence a short tom-and-snare stammer.
+ * - "ticket", TICKET TO RIDE (1965): the broken beat: the floor tom and a ghosted snare stammering on 1 and 3 under the
+ *   ride's quavers, the backbeat solid; turnarounds and fills round the three toms.
+ * - "together", COME TOGETHER (1969): laid back and deadened (the tea towel), the hat's "swish" open on the "and"; every
+ *   second bar the last beat a sextuplet run from the snare down the three toms.
+ * - "daylife", A DAY IN THE LIFE (1967): the toms as a second melody: a soft off-beat hat, the floor tom on 2, the rack
+ *   toms answering; every second bar a flammed tom phrase falling down the kit; fills that tumble.
  *
- * What makes PSYCH's drums work (D525, D931, D2017's measure), kept by all three: one steady groove the whole piece
- * through, ONE level (never Busoni's, never the score's), well under the band; under a slow beat (PSYCH_DOUBLE_FROM_S)
- * the drummer's bar over two of the fugue's beats; no crash on every entry; a drier, smaller kit (PSYCH_KIT: PSYCH's send
- * and phone lift, the toms and the snare damped, as EMI's 1967-69 close-miked, deadened kit).
+ * Shared, from how Ringo phrases (and what the first three lacked): a four-bar phrase (bars 1 and 3 the groove, 2 its
+ * answer, 4 the answer ending on a turnaround); a fill into every cadence (TouchFugue.cadences, by rock-drums.ts formOf)
+ * and into every entry after an episode, its landing a crash with the kick; ghost notes, a slightly late snare, every
+ * stroke's level and place a little varied (seeded: the same each time); the toms three (two rack toms and a floor tom,
+ * the 1968 Ludwig), pitched from the kit's two (KitHit.pitch). ONE level for the whole piece (never Busoni's, never the
+ * score's): the episodes a little softer (PSYCH_DRIFT), the snare on the cross-stick for COME TOGETHER and TICKET TO
+ * RIDE, the ghosts left out. The kit (PSYCH_KITS): deadened kick, damped snare and toms, and the whole kit through one bus
+ * (chip.ts kitHit: a compressor, a low shelf leaving the bass its band, and a dip where the voices speak), as EMI's
+ * 1966-69 close-miked kit.
  * Never the score, the streak or the verdicts (D482); the form only: rock-drums.ts formOf.
  */
-import type { KitHit, KitPiece, RockForm, RockMoment } from "./rock-drums.ts";
-import { fillSlice, seedOf } from "./drum-fills.ts";
+import type { KitHit, KitPiece, RockForm } from "./rock-drums.ts";
+import { rand, seedOf } from "./drum-fills.ts";
 
-export type AbbeyDrums = "today" | "tnk" | "together" | "daylife";
-export const ABBEY_DRUMS_VARIANTS: readonly AbbeyDrums[] = ["today", "tnk", "together", "daylife"];
-/** Which drummer ABBEY ROAD's kit plays (the listening page's switch; the shipping default the pick). */
+export type AbbeyDrums = "today" | "rain" | "tnk" | "ticket" | "together" | "daylife";
+export type PsychDrummer = Exclude<AbbeyDrums, "today">;
+export const ABBEY_DRUMS_VARIANTS: readonly AbbeyDrums[] = ["today", "rain", "tnk", "ticket", "together", "daylife"];
+/** Which drummer ABBEY ROAD's kit plays (the listening page's switch; the shipping default the owner's pick). */
 export const ABBEY_DRUMS: { variant: AbbeyDrums } = { variant: "today" };
 
 /** A beat this long (s) or longer is two of the drummer's crotchets (the drummer between about 70 and 140 to the minute). */
 export const PSYCH_DOUBLE_FROM_S = 0.85;
 /** The episodes this much quieter (a factor): the groove kept, the form only felt (PSYCH's DRIFT). */
 export const PSYCH_DRIFT = 0.84;
-/**
- * The new drummers' kit (chip.ts kitHit by band-kits.ts ROCK_DRUMS.styles.abbey): PSYCH's level, phone lift and send
- * (D525, D931), and the damped pieces (`damp`: seconds before the stroke is let die, a 1960s tea towel on the drum).
- */
-export const PSYCH_KIT = { level: 0.84, phone: 1.25, send: 0.08, damp: { tomHigh: 0.32, tomLow: 0.4, snare: 0.28 } as Partial<Record<KitPiece, number>> };
+/** A drummer's beat this short (s) or shorter fills over two of his beats into a landing (four into the final chord); else one (two). */
+export const PSYCH_FILL_TWO_BELOW_S = 0.8;
 
-type Hit = (piece: KitPiece, at: number, vel: number) => void;
-interface Cell {
-  /** The drummer's beat in his bar (0-3 in four, 0-2 in three). */
-  q: number;
-  /** His bar of three or four (true: a bar of three). */
-  triple: boolean;
-  /** The second bar of his two-bar phrase. */
-  odd: boolean;
-  /** The drummer's beat within the fugue's: from `off` (beats), `len` long. */
-  off: number;
-  len: number;
-  compound: boolean;
-  episode: boolean;
-  /** An entry lands on the next drummer's beat. */
-  before: boolean;
+/** The kit's bus (chip.ts kitHit): a compressor, a low shelf (the deadened kick: the bass's band left to the bass), a high
+ * shelf (the top), a peak cut where the voices speak, makeup. */
+export interface KitBus {
+  lowHz: number;
+  lowDb: number;
+  threshold: number;
+  ratio: number;
+  attack: number;
+  release: number;
+  shelfHz: number;
+  shelfDb: number;
+  dipHz: number;
+  dipQ: number;
+  dipDb: number;
+  makeupDb: number;
+}
+export interface PsychKit {
+  level: number;
+  phone: number;
+  send: number;
+  /** Seconds before a stroke is let die (a tea towel on the drum, a felt on the kick). */
+  damp: Partial<Record<KitPiece, number>>;
+  bus: KitBus;
+  /** A closed hat chokes a ringing open one. */
+  choke: true;
+}
+const BUS: KitBus = { lowHz: 180, lowDb: -9, threshold: -26, ratio: 4, attack: 0.008, release: 0.12, shelfHz: 7000, shelfDb: 0, dipHz: 2500, dipQ: 0.8, dipDb: -3, makeupDb: 5 };
+/** Each drummer's kit: the level set by the listening page's measure (the drums 13 to 17 dB under the music, 15 to 21 in the voices' band; the bass's band at least 3.5 dB under the music's). */
+export const PSYCH_KITS: Record<PsychDrummer, PsychKit> = {
+  rain: { level: 0.84, phone: 1.25, send: 0.12, damp: { kick: 0.16, snare: 0.24, tomHigh: 0.42, tomLow: 0.5 }, bus: { ...BUS, makeupDb: 2.5 }, choke: true },
+  tnk: { level: 0.84, phone: 1.25, send: 0.1, damp: { kick: 0.12, snare: 0.16, tomHigh: 0.3, tomLow: 0.4 }, bus: { ...BUS, threshold: -32, ratio: 8, attack: 0.004, release: 0.09, lowDb: -11, makeupDb: 0.5 }, choke: true },
+  ticket: { level: 0.84, phone: 1.25, send: 0.1, damp: { kick: 0.18, snare: 0.3, tomHigh: 0.42, tomLow: 0.55, ride: 0.22 }, bus: { ...BUS, makeupDb: -0.5 }, choke: true },
+  together: { level: 0.84, phone: 1.25, send: 0.05, damp: { kick: 0.12, snare: 0.15, tomHigh: 0.3, tomLow: 0.42 }, bus: { ...BUS, lowDb: -11, makeupDb: 3, shelfDb: -2 }, choke: true },
+  daylife: { level: 0.84, phone: 1.25, send: 0.1, damp: { kick: 0.14, snare: 0.2, tomHigh: 0.45, tomLow: 0.62 }, bus: { ...BUS, lowHz: 220, lowDb: -14, makeupDb: 4.4 }, choke: true },
+};
+/** The kit the drummer chosen plays on (band-kits.ts ROCK_DRUMS.styles.abbey). */
+export const psychKit = (v: PsychDrummer): PsychKit => PSYCH_KITS[v];
+
+/** The three toms from the kit's two (semitones): the high rack tom, the low rack tom, the floor tom. */
+export const TOMS = { T1: ["tomHigh", 2] as const, T2: ["tomHigh", -2.5] as const, FL: ["tomLow", -2] as const };
+/** A half-open ("sloshy") hat: the open hat let go after this long (s). */
+export const SLOSH_S = 0.2;
+const VEL: Record<string, number> = { X: 0.9, x: 0.66, g: 0.22, o: 0.55, s: 0.6, f: 0.7 };
+
+/** A bar: one grid a row (its length any multiple of 4: the steps of each of four beats; 12 for a compound bar of four). */
+type Row = "K" | "S" | "R" | "H" | "Y" | "T1" | "T2" | "FL";
+type Bar = Partial<Record<Row, string>>;
+interface Drummer {
+  /** The groove (bars 1 and 3 of the phrase) and its answer (bars 2 and 4), simple and compound. */
+  a: Bar;
+  b: Bar;
+  ca: Bar;
+  cb: Bar;
+  /** The phrase's last beat: one beat of strokes (tokens: `S`, `T1`, `FLX`, `K+FLx`, `.` a rest; a beat its tokens evenly). */
+  turn: string[];
+  /** Fills of two beats into a landing (only the last beat under a slow beat). */
+  fills: string[][];
+  /** The flourish into the final chord, four beats (the last two under a slow beat). */
+  final: string[];
+  /** The episodes' backbeat on the cross-stick. */
+  rim: boolean;
 }
 
-/** One beat of a psychedelic ABBEY ROAD drummer (as rock-drums.ts rockBeat; `dynDb` never read: one level throughout). */
-export function psychBeat(v: Exclude<AbbeyDrums, "today">, b: number, per: number, compound: boolean, tick: number, beat: number, beatS: number, form: RockForm): KitHit[] {
-  const out: KitHit[] = [];
-  const hit: Hit = (piece, at, vel) => void out.push({ piece, at, vel: Math.min(1, vel) });
-  const half = beat / 2;
-  const bar = Math.max(1, per) * beat;
-  if (tick > form.finalAt + half) return out;
-  if (Math.abs(tick - form.finalAt) < half) {
-    // The final chord: the crash, the kick and the floor tom; then the cymbal rings out.
-    hit("crash", 0, 0.7);
-    hit("kick", 0, 0.85);
-    hit("tomLow", 0, 0.65);
-    return out;
+const DRUMMERS: Record<PsychDrummer, Drummer> = {
+  rain: {
+    a: { H: "s-x-s-x-s-xgs-x-", S: "--g-X--g--g-X---", K: "X-----x-X--x----" },
+    b: { H: "s-x-s-x-s-x-o-x-", S: "--g-X-g---g-Xg-g", K: "X-----x-X-----x-" },
+    ca: { H: "s-xs-xs-xs-x", S: "--gX-g--gX--", K: "X----xX--x--" },
+    cb: { H: "s-xs-xs-xo-x", S: "--gX----gXgg", K: "X----xX-----" },
+    turn: ["Sf Sg T1x T2x", "Sx Sx T2x FLX", "Sg Sx Sx T1x T2x FLx"],
+    fills: [
+      ["Sf . Sx Sg", "T1x T2x FLx FLx"],
+      ["Sx Sx Sx T1x T1x T2x", "T2x FLx FLx Sx Sx FLX"],
+      ["Sf Sg Sx Sf", "T1x . T2x FLx"],
+    ],
+    final: ["Sx Sg Sx Sg", "Sf Sx T1x T1x", "T1x T2x T2x FLx", "Sx T1x T2x FLx FLx FLX"],
+    rim: false,
+  },
+  tnk: {
+    a: { H: "xgXgxgXgxgXgxgXg", K: "X--x----X-x-----", S: "----X--g----X---", FL: "-----------x----", T2: "--------------x-" },
+    b: { H: "xgXgxgXgxgXgxgo-", K: "X--x----X-x---x-", S: "----X--g----X-g-", FL: "------x----x----", T1: "-------------x--" },
+    ca: { H: "XgxXgxXgxXgx", K: "X--X-x------", S: "---X-----X--", FL: "-----x-----x" },
+    cb: { H: "XgxXgxXgxXo-", K: "X--X-x----x-", S: "---X-----X--", FL: "-----x------", T2: "----------x-" },
+    turn: ["Sx FLx Sx FLx", "T2x T2x FLx FLx", "Sx Sg FLx FLX"],
+    fills: [
+      ["K+FLx . FLx FLx", "Sx FLx Sx FLX"],
+      ["Hx Hx Sx Sx", "T1x T2x FLx K+FLX"],
+    ],
+    final: ["Sx Sx FLx FLx", "Sx Sx FLx FLx", "T1x T1x T2x T2x", "FLx FLx FLx FLX"],
+    rim: false,
+  },
+  ticket: {
+    a: { Y: "x-o-x-o-x-o-x-o-", FL: "X--x----x-------", S: "-g--X----g--X--g", K: "X-------X-x-----" },
+    b: { Y: "x-o-x-o-x-o-x-o-", FL: "X--x----x--x----", S: "-g--X-g--g--X--g", K: "X-------X-x---x-", T1: "-------------x--" },
+    ca: { Y: "x-ox-ox-ox-o", FL: "X-x---x-----", S: "-g-X--g--X--", K: "X-----X-x---" },
+    cb: { Y: "x-ox-ox-ox-o", FL: "X-x---x-----", S: "-g-X--g--X--", K: "X-----X-x---", T1: "----------x-" },
+    turn: ["Sx T1x FLx FLx", "Sf . FLx FLx", "T1x Sx T2x FLx"],
+    fills: [
+      ["Sx Sx T1x T1x", "T2x T2x FLx FLx"],
+      ["Sf Sg Sx .", "FLx Sx FLx FLX"],
+      ["Sx Sx Sx Sx Sx Sx", "T1x T2x FLx ."],
+    ],
+    final: ["Sx Sg Sx Sx", "T1x T1x T2x T2x", "FLx FLx Sx Sx", "Sf T1x T2x FLX"],
+    rim: true,
+  },
+  together: {
+    a: { H: "x-s-x-x-x-s-x-x-", K: "X-------X-----x-", S: "----X----g--X--g" },
+    b: { H: "x-s-x-x-x-s-----", K: "X-------X-x-----", S: "------X-----------X-----", T1: "-------------------xx---", T2: "---------------------xx-", FL: "-----------------------X" },
+    ca: { H: "x-xx-xx-xx-x", K: "X----xX-----", S: "---X--g--X--" },
+    cb: { H: "x-xx-xx-----", K: "X----xX-----", S: "------X-----------X-----", T1: "-------------------xx---", T2: "---------------------xx-", FL: "-----------------------X" },
+    turn: ["Sx T1x T1x T2x T2x FLx", "T1x T1x T2x FLx FLx FLx"],
+    fills: [
+      ["Sx . T1x T1x", "T2x T2x FLx FLx"],
+      ["Hx Sx Sx T1x T1x T2x", "T2x FLx FLx K+FLx FLx FLX"],
+      ["Sf . . Sg", "T1x T2x FLx ."],
+    ],
+    final: ["Sx Sg Sx Sg", "T1x T1x T1x T2x T2x T2x", "FLx FLx FLx FLx FLx FLx", "Sx T1x T2x FLx K+FLx FLX"],
+    rim: true,
+  },
+  daylife: {
+    a: { H: "--x---x---x---x-", K: "X-------x-----x-", FL: "----X------x----", T1: "--x-------------", T2: "-------x------x-", S: "------------x---" },
+    b: { H: "--x---x---------", K: "X-------x-------", FL: "----X-------xX-x", T1: "--------fx------", T2: "----------xx----", S: "-------g--------" },
+    ca: { H: "--x--x--x--x", K: "X-----x-----", FL: "---X-----x--", T1: "-x----------", T2: "-----x----x-", S: "---------X--" },
+    cb: { H: "--x--x------", K: "X-----x-----", FL: "---X------xX", T1: "------fx----", T2: "--------xx--" },
+    turn: ["T1f T2x FLx FLX", "T1x T1x T2x T2x FLx FLx"],
+    fills: [
+      ["T1f T1x T2x T2x", "FLx FLx FLx FLX"],
+      ["T1x . T2f .", "FLx T2x FLx K+FLX"],
+      ["T1x T1x T1x T2x T2x T2x", "FLx FLx FLx FLx Sx Sx"],
+    ],
+    final: ["T1x T1x T2x T2x", "FLx FLx T1x T1x", "T2x T2x FLx FLx", "T1f T2x FLx K+FLX"],
+    rim: false,
+  },
+};
+
+type Out = (piece: KitPiece, at: number, vel: number, x?: Partial<KitHit>) => void;
+
+/** One row's stroke: its piece (a tom pitched, the hat half-open or open) and its level; a flam its grace before. */
+function stroke(row: Row | "O" | "Z" | "C", ch: string, at: number, out: Out, step: number) {
+  const vel = VEL[ch];
+  if (vel === undefined) return;
+  if (row === "T1" || row === "T2" || row === "FL") {
+    const [piece, pitch] = TOMS[row];
+    if (ch === "f") out(piece, Math.max(0, at - Math.min(0.06, step * 0.4)), 0.3, { pitch, grace: true });
+    out(piece, at, vel, { pitch });
+    return;
   }
-  const afterEpisode = (m: RockMoment) => form.episodes.some(([, to]) => Math.abs(to - m.at) < bar);
-  const brk = form.moments.find((m) => m.kind === "break" && tick >= m.from - half && tick < m.at - half);
-  const fin = form.moments.find((m) => m.kind === "final" && tick >= m.from - half && tick < m.at - half);
-  const into = form.moments.find((m) => m.kind === "fill" && tick >= m.from - half && tick < m.at - half);
-  const land = form.moments.find((m) => m.kind !== "final" && Math.abs(tick - m.at) < half);
-  const episode = form.episodes.some(([a, z]) => tick >= a && tick < z);
-  const sub = compound ? [0, 1 / 3, 2 / 3] : [0, 0.5];
-  const roll = (m: RockMoment, lo: number, hi: number) => {
-    const beats = Math.max(1, Math.round((m.at - m.from) / beat));
-    const role = m.kind === "final" ? ("fill" as const) : ("roll" as const);
-    const spec = { feel: "rock" as const, variant: m.variant ?? 0, beats, beatS, compound, lo, hi, seed: seedOf(m.at, 23) };
-    for (const h of fillSlice(spec, m.from, beat, tick, m.at)) {
-      out.push({ piece: h.piece as KitPiece, at: h.t, vel: Math.min(1, h.vel), role, dur: Math.max(0, m.at - (tick + h.t * beat)), ...(h.grace ? { grace: true } : {}) });
-    }
-  };
-  // The flourish into the final chord: Ringo's tumble (drum-fills.ts), the only roll TOMORROW NEVER KNOWS plays.
-  if (fin) {
-    roll(fin, 0.4, 0.82);
-    return out;
+  if (row === "H" || row === "O" || row === "Z") {
+    if (ch === "o" || row === "O") return out("openhat", at, VEL.o);
+    if (ch === "s" || row === "Z") return out("openhat", at, VEL.s, { cut: SLOSH_S });
+    return out("hat", at, vel * 0.85);
   }
-  if (brk) {
-    // The break: the hat alone, softer (PSYCH's), COME TOGETHER's two toms picking up the final entry.
-    const n = Math.max(1, Math.round((brk.at - brk.from) / beat));
-    const k = Math.round((tick - brk.from) / beat);
-    for (const [j, at] of sub.entries()) hit("hat", at, j === 0 ? 0.36 : 0.26);
-    if (v === "together" && k === n - 1) (hit("tomHigh", compound ? 1 / 3 : 0.5, 0.5), hit("tomLow", compound ? 2 / 3 : 0.75, 0.62));
-    return out;
-  }
-  // COME TOGETHER: a fill only into an entry after an episode (Ringo's, sparing).
-  if (v === "together" && into && afterEpisode(into)) {
-    roll(into, 0.4, 0.8);
-    return out;
-  }
-  // A crash only on an entry after an episode (PSYCH's restraint; TOMORROW NEVER KNOWS's softer, the loop unbroken).
-  if (land && land.kind === "fill" && afterEpisode(land)) hit("crash", 0, v === "tnk" ? 0.38 : 0.5);
-  if (tick < form.intro) {
-    // The first entry alone: the band not yet in.
-    if (v === "daylife") {
-      for (const [j, at] of sub.entries()) hit("hat", at, j === 0 ? 0.3 : 0.2);
-      return out;
-    }
-    if (v === "together") {
-      for (const [j, at] of sub.entries()) hit("hat", at, j === 0 ? 0.4 : 0.26);
-      return out;
-    }
-  }
-  // The drummer's beats in this beat of the fugue: two under a slow beat, else one.
-  const k = !compound && beatS >= PSYCH_DOUBLE_FROM_S ? 2 : 1;
-  const perD = Math.max(1, per) * k;
-  const barIdx = Math.max(0, Math.round((tick - b * beat) / bar));
-  const triple = perD % 3 === 0 && perD % 4 !== 0;
-  const size = triple ? 3 : 4;
-  const nextLand = form.moments.find((m) => (m.kind === "fill" || m.kind === "accent" || m.kind === "break") && m.at > tick && m.at - tick <= beat + 1e-6);
-  for (let j = 0; j < k; j++) {
-    const g = barIdx * perD + b * k + j;
-    const q = g % size;
-    const odd = Math.floor(g / size) % 2 === 1;
-    const off = j / k;
-    const len = 1 / k;
-    const before = !!nextLand && Math.abs(tick + (off + len) * beat - nextLand.at) < (len * beat) / 2;
-    const cell: Cell = { q, triple, odd, off, len, compound, episode, before };
-    const at0 = out.length;
-    if (v === "tnk") tnk(cell, hit);
-    else if (v === "together") together(cell, hit, !!into && Math.abs(tick + (off + len) * beat - into.at) < (len * beat) / 2);
-    else daylife(cell, hit, !!into && Math.abs(tick + (off + len) * beat - into.at) < (len * beat) / 2);
-    // The drummer's beat placed in the fugue's: `at` in his beats to the fugue's; the first entry alone a little softer.
-    for (let i = at0; i < out.length; i++) {
-      out[i].at = off + out[i].at * len;
-      if (tick < form.intro) out[i].vel *= 0.8;
-      if (episode) out[i].vel *= PSYCH_DRIFT;
-    }
-  }
-  // Nothing under the crash's own stroke twice: a landing keeps the crash and the kick.
-  if (land && land.kind === "fill") {
-    const seen = new Set<string>();
-    return out.filter((h) => {
-      const key = `${h.piece}:${h.at.toFixed(3)}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-  }
-  return out;
+  const piece: KitPiece = row === "K" ? "kick" : row === "S" ? "snare" : row === "R" ? "rim" : row === "Y" ? "ride" : "crash";
+  if (ch === "f") out(piece, Math.max(0, at - Math.min(0.06, step * 0.4)), 0.3, { grace: true });
+  out(piece, at, vel);
 }
 
-/** The hat over one drummer's beat (eighths, or thirds in compound time), thinned in an episode, opened before an entry. */
-function hats(c: Cell, hit: Hit, down: number, up: number, openLast = false) {
-  const sub = c.compound ? [0, 1 / 3, 2 / 3] : [0, 0.5];
-  sub.forEach((at, j) => {
-    if (c.episode && j > 0 && !(c.before && j === sub.length - 1)) return;
-    const last = j === sub.length - 1;
-    const open = last && (c.before || openLast);
-    hit(open ? "openhat" : "hat", at, j === 0 ? down : open ? up * 0.95 : up);
+/** One beat (0-3) of a bar's grid. */
+function gridBeat(bar: Bar, q4: number, out: Out) {
+  for (const [row, grid] of Object.entries(bar) as [Row, string][]) {
+    const n = grid.length / 4;
+    for (let i = 0; i < n; i++) stroke(row, grid[q4 * n + i], i / n, out, 1 / n);
+  }
+}
+
+/** One beat of tokens (a fill's, a turnaround's). */
+function tokenBeat(beat: string, out: Out) {
+  const toks = beat.trim().split(/\s+/);
+  toks.forEach((tok, i) => {
+    if (tok === ".") return;
+    for (const part of tok.split("+")) {
+      const m = /^(T1|T2|FL|K|S|R|H|O|Z|Y|C)([XxgfoS]?)$/.exec(part);
+      if (!m) continue;
+      stroke(m[1] as Row, m[2] || "x", i / toks.length, out, 1 / toks.length);
+    }
   });
 }
 
-/** TOMORROW NEVER KNOWS: the loop. */
-function tnk(c: Cell, hit: Hit) {
-  const late = c.compound ? 2 / 3 : 0.5;
-  if (c.triple) {
-    if (c.q === 0) hit("kick", 0, 0.85);
-    else hit("snare", 0, c.q === 1 ? 0.8 : 0.66);
-    if (c.q === 1 && !c.episode) hit("kick", late, 0.58);
-    if (c.q === 2 && !c.episode) hit(c.odd ? "tomHigh" : "tomLow", c.compound ? 2 / 3 : 0.75, 0.48);
-    hats(c, hit, 0.46, 0.32);
-    return;
-  }
-  switch (c.q) {
-    case 0:
-      hit("kick", 0, 0.85);
-      break;
-    case 1:
-      hit("snare", 0, 0.8);
-      if (!c.episode) hit("kick", late, 0.6);
-      break;
-    case 2:
-      hit("kick", 0, 0.72);
-      if (!c.episode) hit("tomLow", late, 0.52);
-      break;
-    case 3:
-      hit("snare", 0, 0.84);
-      if (!c.episode) hit("tomHigh", c.compound ? 2 / 3 : 0.75, 0.44);
-      break;
-  }
-  hats(c, hit, c.q === 0 ? 0.5 : 0.42, 0.32, c.q === 3 && !c.episode && !c.compound);
+/** The landings a drummer fills into (ticks): the cadences, the entries after an episode; none in the break or the last bar. */
+const landMemo = new WeakMap<RockForm, number[]>();
+function landings(form: RockForm, bar: number): number[] {
+  let l = landMemo.get(form);
+  if (l) return l;
+  const brk = form.moments.filter((m) => m.kind === "break");
+  const afterEp = form.moments.filter((m) => m.kind === "fill" && form.episodes.some(([, to]) => Math.abs(to - m.at) < bar)).map((m) => m.at);
+  const all = [...(form.cadences ?? []), ...afterEp].filter((t) => t > form.intro && t < form.finalAt - bar && !brk.some((m) => t > m.from - bar && t <= m.at)).sort((a, b) => a - b);
+  l = all.filter((t, i) => i === 0 || t - all[i - 1] >= bar);
+  landMemo.set(form, l);
+  return l;
 }
 
-/** COME TOGETHER / ABBEY ROAD: the kick on 1 and 3, the deadened snare, the sixteenth-triplet run down the toms. */
-function together(c: Cell, hit: Hit, intoEntry: boolean) {
-  const snare: KitPiece = c.episode ? "rim" : "snare";
-  const run = c.odd && !c.episode && !intoEntry;
-  const last = c.triple ? 2 : 3;
-  if (c.q === 0) hit("kick", 0, 0.85);
-  else if (!c.triple && c.q === 2) hit("kick", 0, 0.74);
-  if (c.triple ? c.q >= 1 : c.q % 2 === 1) hit(snare, 0, c.triple && c.q === 2 ? 0.6 : 0.7);
-  // The push into the third beat (four) / the 12/8's kick on the last third of one.
-  if (!c.episode && !c.triple && c.q === 1) hit("kick", c.compound ? 2 / 3 : 0.75, 0.42);
-  if (c.q === last && run) {
-    // The run: the hat, then down the toms in sixteenth triplets (thirds in compound time).
-    const steps: [KitPiece, number, number][] = c.compound
-      ? [["tomHigh", 1 / 3, 0.52], ["tomLow", 2 / 3, 0.64]]
-      : [["hat", 1 / 6, 0.3], ["tomHigh", 1 / 3, 0.5], ["tomHigh", 1 / 2, 0.56], ["tomLow", 2 / 3, 0.62], ["tomLow", 5 / 6, 0.68]];
-    hit("hat", 0, 0.4);
-    for (const [p, at, vel] of steps) hit(p, at, vel);
-    return;
+/** One beat of a Ringo drummer for ABBEY ROAD (as rock-drums.ts rockBeat; one level throughout, so no `dynDb`). */
+export function psychBeat(v: PsychDrummer, b: number, per: number, compound: boolean, tick: number, beat: number, beatS: number, form: RockForm): KitHit[] {
+  const D = DRUMMERS[v];
+  const out: KitHit[] = [];
+  const half = beat / 2;
+  if (tick > form.finalAt + half) return out;
+  if (Math.abs(tick - form.finalAt) < half) {
+    // The final chord: the crash, the kick and the floor tom; then the cymbal rings out.
+    out.push({ piece: "crash", at: 0, vel: 0.85 }, { piece: "kick", at: 0, vel: 0.9 }, { piece: "tomLow", at: 0, vel: 0.75, pitch: TOMS.FL[1] });
+    return out;
   }
-  hats(c, hit, c.q === 0 ? 0.5 : 0.42, 0.3);
-}
-
-/** A DAY IN THE LIFE: sparse, the toms answering. */
-function daylife(c: Cell, hit: Hit, intoEntry: boolean) {
-  const last = c.triple ? 2 : 3;
-  const answer = c.q === last && (c.odd || intoEntry);
-  if (c.q === 0) hit("kick", 0, 0.8);
-  else if (!c.triple && c.q === 2) hit("kick", 0, 0.68);
-  if (!answer && !c.episode && (c.triple ? c.q === 1 : c.q % 2 === 1)) hit("snare", 0, 0.6);
-  if (answer) {
-    // The toms' answer, tumbling down (a little softer in an episode: the dialogue kept).
-    const steps: [KitPiece, number, number][] = c.compound
-      ? [["tomHigh", 0, 0.62], ["tomHigh", 1 / 3, 0.52], ["tomLow", 2 / 3, 0.66]]
-      : [["tomHigh", 0, 0.64], ["tomHigh", 0.25, 0.5], ["tomLow", 0.5, 0.68], ["tomLow", 0.75, 0.56]];
-    for (const [p, at, vel] of steps) hit(p, at, vel);
-    return;
+  // The drummer's beats in this beat of the fugue: two under a slow beat, else one.
+  const k = !compound && beatS >= PSYCH_DOUBLE_FROM_S ? 2 : 1;
+  const dlen = beat / k;
+  const dS = beatS / k;
+  const perD = Math.max(1, per) * k;
+  const fugueBar = Math.max(1, per) * beat;
+  const triple = perD % 3 === 0 && perD % 4 !== 0;
+  const size = triple ? 3 : 4;
+  const barIdx = Math.max(0, Math.round((tick - b * beat) / fugueBar));
+  const nFill = dS <= PSYCH_FILL_TWO_BELOW_S ? 2 : 1;
+  const nFinal = 2 * nFill;
+  const lands = landings(form, fugueBar);
+  const eps = dlen / 4;
+  for (let j = 0; j < k; j++) {
+    const s = tick + j * dlen;
+    const g = barIdx * perD + b * k + j;
+    const q = g % size;
+    const phrase = Math.floor(g / size) % 4;
+    const q4 = triple ? [0, 1, 3][q] : q;
+    const episode = form.episodes.some(([a, z]) => s >= a && s < z);
+    const intro = s < form.intro - eps;
+    const brk = form.moments.find((m) => m.kind === "break" && s >= m.from - eps && s < m.at - eps);
+    const into = lands.find((L) => L > s + eps && L - s <= nFill * dlen + eps);
+    const landing = lands.some((L) => Math.abs(L - s) < eps);
+    const beatHits: KitHit[] = [];
+    let fill = false;
+    const put: Out = (piece, at, vel, x) => void beatHits.push({ piece, at, vel, ...x });
+    const pick = <T>(xs: readonly T[], seed: number) => xs[Math.floor(rand(seed, 5) * xs.length) % xs.length];
+    if (s >= form.finalAt - nFinal * dlen - eps) {
+      // The flourish into the final chord.
+      const left = Math.round((form.finalAt - s) / dlen);
+      tokenBeat(D.final[D.final.length - left] ?? D.final[D.final.length - 1], put);
+      fill = true;
+    } else if (brk) {
+      // The break before the final entry: the hat (or ride) and the ghosts only, the last beat the turnaround.
+      if (s + dlen >= brk.at - eps) tokenBeat(pick(D.turn, seedOf(brk.at, 29)), put);
+      else {
+        const bar = compound ? D.ca : D.a;
+        gridBeat({ ...(bar.H ? { H: bar.H } : {}), ...(bar.Y ? { Y: bar.Y } : {}), S: (bar.S ?? "").replace(/[xX]/g, "-") }, q4, put);
+      }
+      fill = s + dlen >= brk.at - eps;
+    } else if (into !== undefined && !intro) {
+      // A fill into a cadence or an entry after an episode (seeded by its landing: the same each time).
+      const left = Math.round((into - s) / dlen);
+      const f = pick(D.fills, seedOf(into, 37));
+      tokenBeat(f[f.length - left] ?? f[f.length - 1], put);
+      fill = true;
+    } else {
+      const bar = phrase % 2 === 1 ? (compound ? D.cb : D.b) : compound ? D.ca : D.a;
+      if (phrase === 3 && q === size - 1 && !episode && !intro) {
+        tokenBeat(pick(D.turn, seedOf(s, 41)), put);
+        fill = true;
+      } else if (intro) {
+        // The first entry alone: the hat or the ride, the ghosts.
+        gridBeat({ ...(bar.H ? { H: bar.H } : {}), ...(bar.Y ? { Y: bar.Y } : {}), S: (D.a.S ?? "").replace(/[xX]/g, "-") }, q4, put);
+      } else {
+        gridBeat(bar, q4, put);
+      }
+    }
+    if (landing && !intro) {
+      // The landing: the crash and the kick; the hat's stroke under it left out.
+      for (let i = beatHits.length - 1; i >= 0; i--) if (beatHits[i].at === 0 && (beatHits[i].piece === "hat" || beatHits[i].piece === "openhat" || beatHits[i].piece === "ride" || beatHits[i].piece === "kick")) beatHits.splice(i, 1);
+      beatHits.push({ piece: "crash", at: 0, vel: 0.78 }, { piece: "kick", at: 0, vel: 0.9 });
+    }
+    const seed = seedOf(Math.round(s), 31);
+    beatHits.forEach((h, i) => {
+      // An episode: the ghosts out, the backbeat on the cross-stick (two of them), a little softer.
+      if (episode && !fill && !landing) {
+        if (h.vel < 0.3 && h.piece !== "hat") return;
+        if (D.rim && h.piece === "snare") h = { ...h, piece: "rim" };
+        h.vel *= PSYCH_DRIFT;
+      }
+      if (intro) h.vel *= 0.8;
+      // The hands: every stroke a little varied in level and place, the snare a touch late (laid back).
+      if (h.piece !== "crash") {
+        h.vel *= 1 + 0.16 * (rand(seed, i) - 0.5);
+        h.at += (rand(seed, i + 101) - 0.5) * 0.012 + (h.piece === "snare" || h.piece === "rim" ? 0.012 : 0);
+      }
+      out.push({ ...h, at: Math.max(0, (j + Math.min(0.999, h.at)) / k), vel: Math.min(1, h.vel) });
+    });
   }
-  hats(c, hit, 0.42, 0.28);
+  return out;
 }
