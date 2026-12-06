@@ -146,6 +146,7 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - Schübler "cantata version" beside 645 (CC0 file of cantata 140/4); French Suite 5 first slice; remaining Orgelbüchlein seasons, BWV 582 Adagio.
 - Grade in 1% steps (owner 6 Dec); remove the crowd completely; tutorial revamp; search with filters; an old-study-app mine for counterpoint tools; LEGATO 2 open sheet-music reader trial (nothing adopted).
 - Tests owed (Sonnet): three unguarded rules (no words in play, invented names only for WTC, listen-first); thumb-reach.cjs intro dismissal robust; automatic balance under extreme play.
+- **Passacaglia BWV 582 in the famous piano four-hands transcription** (owner, 6 Dec: "at some point"). Which transcription, its arranger and a licensed source to confirm first. The game's rule is whole works with no added notes, and an arranger's piano text is not Bach's organ text. So it enters as that arranger's published version, labelled as such, with every note taken from the print. Four hands also means four parts to share between player and band.
 
 ## 5. Standing
 
