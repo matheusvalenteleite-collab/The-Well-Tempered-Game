@@ -63,3 +63,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **5 Dec (Telemann, Sonnet: techno sounds, branch claude/techno-sounds):** D1810-D1819 (D1810-D1816 used). Next free after: D1820.
 **5 Dec night (coordinator):** D1820-D1829 claimed for Marpurg (Sonnet: import batch 2, rest of keyboard, branch claude/batch2-keyboard); D1830-D1839 for Kittel 2 (Sonnet: fugal preludes as fugues after BWV 852, branch claude/fugal-preludes). Next free: D1840.
 **6 Dec night (coordinator):** D1840-D1844 claimed for Hiller (Sonnet: more-bach.json rebuild bar-number shift, branch claude/more-bach-rebuild-fix). Next free: D1845.
+**6 Dec (coordinator, owner's word):** D1845-D1859 claimed for Forkel (Sonnet: import batch 4, everything missing, branch claude/batch4-imports); D1860-D1864 for Altnikol (Sonnet: second-witness check of batch 2, branch claude/batch2-witness). Next free: D1865.
