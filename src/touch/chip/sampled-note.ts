@@ -29,6 +29,8 @@ import { AUDIBLE_BOW, BOW_ATTACK, bowChangeShape, freeChangeShape, layerMix } fr
 import type { Chip } from "../chip.ts";
 import { voxCoda, voxOnset } from "./vox-cons.ts";
 import { voxVibrato } from "./vox-vibrato.ts";
+import { VOICE_LAB } from "../synth-lab.ts";
+import { voxAir } from "./vox-air.ts";
 
 /**
  * D190: a note on a recorded instrument: the nearest recording, retuned by its playback rate to the
@@ -265,6 +267,14 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     sh.gain.value = pt.shelf.db;
     src = src.connect(sh);
   }
+  // Dnew-capella-voice-1 (trial): a singer's upper formants brought back (VOICE_LAB.bright; 0 today's: no node).
+  if (pt.vox && VOICE_LAB.bright) {
+    const br = bag.add(ctx.createBiquadFilter());
+    br.type = "highshelf";
+    br.frequency.value = 4500;
+    br.gain.value = VOICE_LAB.bright;
+    src = src.connect(br);
+  }
   // D502: on a phone, a low instrument high-passed under the useful range of its fundamental there (Patch.phoneHp:
   // BACH BRASS's bass): the small speaker gives nothing of it, and it only fed the limiter (the "air" it took up).
   if (self.phone && pt.phoneHp) {
@@ -444,6 +454,8 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     voxOnset(vc, p.sung);
     voxCoda(vc, p.sung, voxClose);
   }
+  // Dnew-capella-voice-1 (trial): the air above the recordings' 7 kHz (VOICE_LAB.air; 0 today's: no node).
+  if (pt.vox && VOICE_LAB.air > 0) voxAir(ctx, bag, dyn, pan ?? outTo, top, VOICE_LAB.air);
   self.send(pan ?? dyn, p.room, bag);
   // D297: the preset's own effect (the echo, the hall), from this voice's patch.
   // D385: a whole-piece reading's palette (Play.roomMul): more or less of the room.
@@ -543,7 +555,9 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // D1273: a singer's run (Play.steps on a vox patch): the vibrato only once the run has reached its last note.
   const vibFrom = pt.vox && p.steps?.length ? Math.max(t, p.steps[p.steps.length - 1].at) : t;
   // D1273: a singer's vibrato from a real singer's measured curve (vox-vibrato.ts), on a note long enough for it; else the sine.
-  const vxVib = !xvib && pt.vox && pt.vib && !plucked && det.length && end - vibFrom > pt.vib.delay + 0.1 ? voxVibrato(ctx, bag, inst.cons?.slice(-1), midi * 31 + Math.round(at * 7), det, dyn.gain, vibFrom + pt.vib.delay, end, lfos) : false;
+  // Dnew-capella-voice-1 (trial): the singer's vibrato sooner and deeper (VOICE_LAB.vibDelay, VOICE_LAB.vib; null and 1 today's).
+  const vxDelay = pt.vox && pt.vib && VOICE_LAB.vibDelay !== null ? VOICE_LAB.vibDelay : (pt.vib?.delay ?? 0);
+  const vxVib = !xvib && pt.vox && pt.vib && !plucked && det.length && end - vibFrom > vxDelay + 0.1 ? voxVibrato(ctx, bag, inst.cons?.slice(-1), midi * 31 + Math.round(at * 7), det, dyn.gain, vibFrom + vxDelay, end, lfos, VOICE_LAB.vib) : false;
   if (!vxVib && !xvib && pt.vib && pt.vib.depth > 0 && !plucked && det.length && end - vibFrom > pt.vib.delay + 0.1) {
     const lfo = bag.src(ctx.createOscillator());
     lfos.push(lfo);

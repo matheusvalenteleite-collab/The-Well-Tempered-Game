@@ -15,7 +15,8 @@ import { follow, joins } from "../../touch/phrasing.ts";
 import { MECH } from "../mechanics.ts";
 import { isHarp } from "../harp-gliss.ts";
 import { HARP_DAMP_TAU } from "../../touch/harp-ring.ts";
-import { SYNTH_TRILL } from "../../touch/synth-lab.ts";
+import { SYNTH_TRILL, VOICE_LAB } from "../../touch/synth-lab.ts";
+import { onsetSeconds } from "../../touch/vox.ts";
 import type { Patch } from "../../touch/sound.ts";
 import { choroFluteOn, choroTongued } from "../../touch/choro-flute.ts";
 import { windJoin, windOf } from "../../touch/wind-art.ts";
@@ -69,6 +70,31 @@ function voxRun(self: ProtoGame, n: OtherNote): { n: OtherNote; k: number }[] | 
   if (!m) MERGED.set(self, (m = new Set()));
   for (const r of out.slice(1)) m.add(`${r.n.voice}:${r.n.on}`);
   return out;
+}
+
+/**
+ * Dnew-capella-voice-1 (trial, VOICE_LAB.legato): a singer's syllable held into the next syllable's consonant, as singers join their words
+ * (the consonant the articulation, not a silence before it); `end` kept where a written rest, a breath or a gap over VOICE_LAB.legatoMax
+ * follows, and within a melisma (the reading joins those already). A piece without words: every note carried to the next (20 ms apart).
+ */
+function voxHold(self: ProtoGame, voice: number, on: number, dur: number, end: number): number {
+  if (!VOICE_LAB.legato) return end;
+  const sg = sungAt(self.f, voice, on);
+  const wordless = !self.f.lyrics;
+  if (!wordless && (!sg || !sg.last)) return end;
+  const vs = self.f.voices[voice];
+  const i = vs.findIndex((x) => x[0] === on);
+  const nx = i >= 0 ? vs[i + 1] : undefined;
+  if (!nx || nx[0] > on + Math.max(dur, vs[i][1])) return end;
+  // a wordless line sung on its vowel: each note carried to the next, a breath's width apart (the throat's own re-articulation)
+  if (wordless) {
+    const t = self.timeAt(nx[0]) - 0.02;
+    return t > end && t - end <= VOICE_LAB.legatoMax ? t : end;
+  }
+  const ns = sungAt(self.f, voice, nx[0]);
+  if (!ns || ns.breath) return end;
+  const target = self.timeAt(nx[0]) - onsetSeconds(ns.onset) - (ns.onset.length ? 0.005 : 0.03);
+  return target > end && target - end <= VOICE_LAB.legatoMax ? target : end;
 }
 
 export function step(self: ProtoGame): boolean {
@@ -325,7 +351,7 @@ export function step(self: ProtoGame): boolean {
     if (run) {
       const last = run[run.length - 1];
       const shL = self.shapes[last.k];
-      const end = self.timeAt(last.n.on + last.n.dur * shL.hold) + shL.over + shL.nudge;
+      const end = voxHold(self, n.voice, last.n.on, last.n.dur, self.timeAt(last.n.on + last.n.dur * shL.hold) + shL.over + shL.nudge);
       const jL = joins(shL);
       const steps = run.slice(1).map((r) => ({ at: Math.max(at, self.timeAt(r.n.on) + self.shapes[r.k].nudge), cents: (r.n.midi - n.midi) * 100 }));
       const shortest = Math.min(...run.slice(0, -1).map((r) => self.timeAt(r.n.on + r.n.dur) - self.timeAt(r.n.on)));
@@ -386,7 +412,7 @@ export function step(self: ProtoGame): boolean {
     } else for (const [q, [pon, pdur, pmidi]] of parts.entries()) {
       const pat = orn ? Math.max(ch.ctx.currentTime, self.timeAt(pon) + sh.nudge) : atV;
       const last = q === parts.length - 1;
-      const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : trillMode === "organ" ? TRILL_KEY_OVERLAP : 0) : len;
+      const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : trillMode === "organ" ? TRILL_KEY_OVERLAP : 0) : vv.patch?.vox && !n.band ? voxHold(self, n.voice, n.on, n.dur, pat + len) - pat : len;
       // D1880 (MECH.harpRing): the band's harp left ringing past its written end, as a harpist does, to where a hand would stop it (harp-ring.ts); damped there quickly.
       const rEnd = !orn && !n.as && !jn.apart && isHarp(vv.patch) ? self.harpRing.get(`${n.voice}:${n.on}`) : undefined;
       const ring = rEnd !== undefined ? Math.max(0, self.timeAt(rEnd) + sh.nudge - (pat + plen)) : 0;
