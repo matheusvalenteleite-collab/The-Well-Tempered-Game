@@ -33,6 +33,7 @@ import type { TouchFugue } from "./fugue.ts";
 import { formOf as formPoints } from "./form-points.ts";
 import { FILL_AFTER_FILL, fillBeats, fillSlice, nextVariant, rand, seedOf } from "./drum-fills.ts";
 import { playedTempo } from "./played-tempo.ts";
+import { ABBEY_DRUMS, psychBeat } from "./psych-drums.ts";
 
 export type RockStyle = "abbey" | "beatles" | "motorik";
 /** The kit's pieces (Big Rusty Drums: sampled.ts ROCK_KIT, two strengths each). */
@@ -47,6 +48,10 @@ export interface KitHit {
   dur?: number;
   /** D535: a flam's or a ruff's grace note. */
   grace?: boolean;
+  /** D2034: the recording pitched (semitones: three toms from the kit's two). */
+  pitch?: number;
+  /** D2034: the stroke let go after this long (s): a half-open ("sloshy") hat. */
+  cut?: number;
 }
 
 /** A moment of the form on the clock: a roll (or a pick-up) from `from` to `at` (ticks), what lands at `at`, and why. */
@@ -68,6 +73,8 @@ export interface RockForm {
   episodes: [number, number][];
   /** The final chord's beat (tick): the drums stop on it. */
   finalAt: number;
+  /** D2034: the cadences' arrivals (ticks, on the beat; the last chord's not): the Ringo drummers fill into them. */
+  cadences?: number[];
 }
 
 /** No two fills nearer than this (bars): a later entry in stretto gets a crash only. */
@@ -179,7 +186,8 @@ export function formOf(f: TouchFugue, beat: number, style: RockStyle): RockForm 
     lastFill = at;
   });
   if (finalLand !== finalAt) moments.push({ kind: "final", from: Math.max(0, finalAt - 2 * beat), at: finalAt, why: "the final chord: the closing flourish", variant: nextVariant("rock", prevVar, seedOf(finalAt, 17)) });
-  const out: RockForm = { intro, moments: moments.sort((a, b) => a.at - b.at), episodes, finalAt };
+  const cadences = (f.cadences ?? []).map((c) => beatOf(f, c.on, beat)).filter((t) => t > intro && t < finalAt - bar);
+  const out: RockForm = { intro, moments: moments.sort((a, b) => a.at - b.at), episodes, finalAt, cadences };
   memo.set(key, out);
   return out;
 }
@@ -191,6 +199,8 @@ const within = (spans: readonly [number, number][], tick: number) => spans.some(
  * `beat` ticks, `beatS` seconds as it sounds), the fugue's form, Busoni's level here (`dynDb`).
  */
 export function rockBeat(style: RockStyle, b: number, per: number, compound: boolean, tick: number, beat: number, beatS: number, form: RockForm, dynDb = 0): KitHit[] {
+  // D2034: ABBEY ROAD's psychedelic drummers (psych-drums.ts), one level throughout; "today" is `abbey` below.
+  if (style === "abbey" && ABBEY_DRUMS.variant !== "today") return psychBeat(ABBEY_DRUMS.variant, b, per, compound, tick, beat, beatS, form);
   // D2017: BEATLES keeps one level throughout, as PSYCH's groove: never the score's.
   if (style === "beatles") return studio(style, b, per, compound, tick, beat, beatS, form);
   const g = dynGain(dynDb);

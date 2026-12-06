@@ -1,6 +1,7 @@
 /** The Latin and rock kits and grooves. Moved from chip.ts (code audit, Phase 2, D1135); move only. */
 import type { LatinBand, LatinPiece } from "../latin-drums.ts";
 import type { KitPiece as RockPiece, RockStyle } from "../rock-drums.ts";
+import { ABBEY_DRUMS, psychKit, type KitBus } from "../psych-drums.ts";
 
 /**
  * D520 SALSA's and D522 CHORINHO's percussion (chip.ts Chip.latin, latin-drums.ts): the kit's `level` (measured: where
@@ -90,6 +91,8 @@ export const LATIN_GROOVE: Readonly<Record<string, LatinBand>> = { salsaBand: "s
  * strokes' own variation (`vary`: each stroke's level within ±`db` dB and its pitch within ±`cents`, a hash of its time:
  * no two strokes the same recording played the same, as no drummer strikes twice alike). `styles`: each band's own.
  */
+/** D931: ABBEY ROAD's kit before D2034 (its "today" drummer). */
+export const ABBEY_TODAY_KIT = { level: 0.84, phone: 1.8, send: 0.14 };
 export const ROCK_DRUMS = {
   ref: -30,
   hp: 45,
@@ -99,11 +102,14 @@ export const ROCK_DRUMS = {
   pan: { kick: -0.06, snare: -0.08, rim: -0.08, hat: -0.2, openhat: -0.2, crash: 0.06, ride: 0.1, tomHigh: -0.12, tomLow: 0.08 } as Record<RockPiece, number>,
   styles: {
     // D931: each 1.5 dB under (1 before): the bands calmer.
-    abbey: { level: 0.84, phone: 1.8, send: 0.14 },
+    // D2034: the psychedelic drummers on PSYCH's kit settings (psych-drums.ts PSYCH_KIT); "today" as D931 left it.
+    get abbey() {
+      return ABBEY_DRUMS.variant === "today" ? ABBEY_TODAY_KIT : psychKit(ABBEY_DRUMS.variant);
+    },
     // D2017: BEATLES' own style (ABBEY ROAD unchanged, awaiting a psychedelic redo).
     beatles: { level: 0.84, phone: 1.8, send: 0.14 },
     motorik: { level: 0.84, phone: 1.25, send: 0.08 },
-  } as Record<RockStyle, { level: number; phone: number; send: number }>,
+  } as Record<RockStyle, { level: number; phone: number; send: number; damp?: Partial<Record<RockPiece, number>>; bus?: KitBus; choke?: boolean }>,
 };
 /** D523: the groove each rock band's drums play (sound.ts Preset.groove), by style. */
 export const ROCK_GROOVES: Readonly<Record<string, RockStyle>> = { abbeyRock: "abbey", beatlesRock: "beatles", motorik: "motorik" };

@@ -17,6 +17,10 @@ import { FUGUES, fugueById } from "../src/touch/fugue.ts";
 import { PIECE_SOUND } from "../src/touch/piece-sound.ts";
 import { TOUCH_KINDS } from "../src/touch/touch-expr.ts";
 import { COLOURS } from "../tools/touch/colour-plans/index.ts";
+import { ABBEY_DRUMS } from "../src/touch/psych-drums.ts";
+
+// D2034: these describe D523/D535's drummer, kept as "today" (the listening page's A).
+ABBEY_DRUMS.variant = "today";
 
 installFakeAudio(0, true);
 const beatOf4 = (id: string) => {

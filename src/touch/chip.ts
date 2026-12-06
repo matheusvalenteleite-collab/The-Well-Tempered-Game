@@ -45,6 +45,7 @@ import { type Opening, soundPlans } from "./chip/plans.ts";
 import { BOSSA_DRUMS, BRUSH_RMS, type BrushKit, type GrooveContext, JAZZ_DRUMS, KIT_DRUMS, PET_DRUMS } from "./chip/drum-kits.ts";
 import { drumFilesFor, type KitEvent, PHONE_LOW_CURVE, type SfxScheduled } from "./chip/kit-mix.ts";
 import { CHORO_ENSEMBLE, LATIN_HP, LATIN_KIT, LATIN_LP, PD_AROUND_SOFTEN, PD_SLIM_SHELF, ROCK_DRUMS, TAMB_NEW } from "./chip/band-kits.ts";
+import type { KitBus } from "./psych-drums.ts";
 import { ACCENT_MAX, firstOnset, lastOnset, RING_SHARE, ROLL_SHARE, sfxShare, textureGain } from "./chip/texture.ts";
 import { sampledNote } from "./chip/sampled-note.ts";
 import { patchNote } from "./chip/patch-note.ts";
@@ -1650,10 +1651,44 @@ export class Chip {
     const f = cx?.piece;
     const beat = cx?.beat ?? 1;
     const form = f ? rockFormOf(f, beat, style) : { intro: 0, moments: [], episodes: [], finalAt: Infinity };
-    for (const h of rockBeat(style, b, per, compound, cx?.tick ?? 0, beat, beatS, form, cx?.dynDb ?? 0)) this.scheduleKitHit({ voice: "rock", style, piece: h.piece, tick: (cx?.tick ?? 0) + h.at * beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => this.kitHit(style, h.piece, w, v));
+    for (const h of rockBeat(style, b, per, compound, cx?.tick ?? 0, beat, beatS, form, cx?.dynDb ?? 0)) this.scheduleKitHit({ voice: "rock", style, piece: h.piece, tick: (cx?.tick ?? 0) + h.at * beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => this.kitHit(style, h.piece, w, v, h));
   }
 
-  private kitHit(style: RockStyle, piece: RockPiece, at: number, vel: number) {
+  /** D2034: the kit's buses (one a setting) and the open hat still ringing (a closed hat chokes it). */
+  private kitBuses = new Map<KitBus, { input: AudioNode; dest: AudioNode }>();
+  private openHat: { g: GainNode; t: number } | null = null;
+  private kitBus(B: KitBus): AudioNode {
+    const dest = this.drumOut();
+    const bus = this.kitBuses.get(B);
+    if (bus && bus.dest === dest) return bus.input;
+    const ctx = this.ctx;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = B.threshold;
+    comp.ratio.value = B.ratio;
+    comp.attack.value = B.attack;
+    comp.release.value = B.release;
+    comp.knee.value = 6;
+    const low = ctx.createBiquadFilter();
+    low.type = "lowshelf";
+    low.frequency.value = B.lowHz;
+    low.gain.value = B.lowDb;
+    const shelf = ctx.createBiquadFilter();
+    shelf.type = "highshelf";
+    shelf.frequency.value = B.shelfHz;
+    shelf.gain.value = B.shelfDb;
+    const dip = ctx.createBiquadFilter();
+    dip.type = "peaking";
+    dip.frequency.value = B.dipHz;
+    dip.Q.value = B.dipQ;
+    dip.gain.value = B.dipDb;
+    const make = ctx.createGain();
+    make.gain.value = 10 ** (B.makeupDb / 20);
+    comp.connect(low).connect(shelf).connect(dip).connect(make).connect(dest);
+    this.kitBuses.set(B, { input: comp, dest });
+    return comp;
+  }
+
+  private kitHit(style: RockStyle, piece: RockPiece, at: number, vel: number, x?: { pitch?: number; cut?: number }) {
     this.rockLog.push({ piece, at, vel });
     if (this.rockLog.length > 512) this.rockLog.splice(0, 256);
     const ctx = this.ctx;
@@ -1671,7 +1706,7 @@ export class Chip {
     const bag = new Bag();
     const src = bag.src(ctx.createBufferSource());
     src.buffer = rec.buffer;
-    src.playbackRate.value = 2 ** ((ROCK_DRUMS.vary.cents * 2 * r) / 1200);
+    src.playbackRate.value = 2 ** ((ROCK_DRUMS.vary.cents * 2 * r + (x?.pitch ?? 0) * 100) / 1200);
     const g = bag.add(ctx.createGain());
     g.gain.value = S.level * (this.phone ? S.phone : 1) * ROCK_DRUMS.pieces[piece] * vel * 10 ** ((ROCK_DRUMS.ref - (ROCK_KIT_RMS[m] ?? ROCK_DRUMS.ref) + ROCK_DRUMS.vary.db * 2 * r) / 20);
     const hp = bag.add(ctx.createBiquadFilter());
@@ -1685,11 +1720,25 @@ export class Chip {
       p.pan.value = ROCK_DRUMS.pan[piece];
       out = hp.connect(p);
     }
-    out.connect(this.drumOut());
+    // D2034: the Ringo drummers' kit through its bus (compressed, darker, a dip where the voices speak),
+    // then where every drum joins (D2032: the DRUMS fader moves it too).
+    out.connect(S.bus ? this.kitBus(S.bus) : this.drumOut());
     this.fxSend(out, S.send, bag);
     src.start(t, rec.onset);
+    if (S.choke) {
+      // A closed hat chokes the open one ringing; a half-open ("sloshy") hat let go after its `cut`.
+      if (piece === "hat" && this.openHat && this.openHat.t < t) {
+        this.openHat.g.gain.setTargetAtTime(0, t, 0.012);
+        this.openHat = null;
+      }
+      if (piece === "openhat") this.openHat = { g, t };
+    }
+    if (x?.cut) g.gain.setTargetAtTime(0, t + x.cut, 0.04);
+    // D2034: a damped drum (a tea towel on it, EMI 1967-69) let die after `damp` seconds.
+    const damp = S.damp?.[piece];
+    if (damp) g.gain.setTargetAtTime(0, t + damp, damp * 0.3);
     // A closed hat or a stroke soon choked by the next is let go short; the cymbals ring.
-    halt(src, t + (piece === "crash" || piece === "ride" ? 3 : piece === "openhat" ? 1.2 : piece === "tomLow" || piece === "tomHigh" ? 1.5 : 0.9));
+    halt(src, t + (damp ? damp * 2.5 : piece === "crash" || piece === "ride" ? 3 : piece === "openhat" ? 1.2 : piece === "tomLow" || piece === "tomHigh" ? 1.5 : 0.9));
   }
 
   /** D525: the band's echo (BAND_ECHO), built at its first send; its delay follows the beat as it sounds. */
