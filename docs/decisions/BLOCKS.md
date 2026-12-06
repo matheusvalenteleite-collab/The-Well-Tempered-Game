@@ -65,3 +65,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec night (coordinator):** D1840-D1844 claimed for Hiller (Sonnet: more-bach.json rebuild bar-number shift, branch claude/more-bach-rebuild-fix). Next free: D1845.
 **6 Dec (coordinator, owner's word):** D1845-D1859 claimed for Forkel (Sonnet: import batch 4, everything missing, branch claude/batch4-imports); D1860-D1864 for Altnikol (Sonnet: second-witness check of batch 2, branch claude/batch2-witness). Next free: D1865.
 **6 Dec ~07:05 (coordinator, owner: "import more if anything still hasn't"):** D1865-D1879 claimed for Forkel 3 (Sonnet: import batch 4b, non-organ groups, branch claude/batch4b-imports). Sweelinck (source hunt, report only) uses none. Next free: D1880.
+**6 Dec ~07:08 (coordinator, owner approved an Opus job):** D1880-D1889 claimed for Praetorius (Opus 5.5: instrument project, next instruments, branch claude/instrument-next). Next free: D1890.
+**6 Dec ~07:09 (coordinator, owner: yes to the page-reading trial):** D1890-D1894 claimed for Naumann (Sonnet: OMR trial on BWV 912, branch claude/omr-trial). Next free: D1895.
