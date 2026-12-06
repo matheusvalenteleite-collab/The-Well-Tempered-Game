@@ -3,6 +3,28 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, verdicts on the foundations page (page 2 of the review; verbatim, filed by CPE Bach)
+Page: https://claude.ai/artifact/A2BijsJPbdoW4jfHsgmpaA (line ids are the review's, see docs/reviews/ on claude/rules-controls-review). Sent to the review's sub-coordinator to act on. New big studies he calls for: **scoring (f2)**, **ornaments and trills (trill)**, **lift (listening page + study of subtler ways)**, **shake/sway thresholds (thumbs)**. He decided: **saving retired and hidden from the main game for now (save2)**.
+
+- **f1**: accept
+- **f2**: (no tap). "we need a big research and audit on scoring system; right now it's a part of the game i'm not happy at all and is highly irrelevant to when i play; it ought to be reconsidered, perhaps simplified, perhaps made more intuitive, i don't know., this is a big job."
+- **f3**: (no tap). "i don't understand. this rule seems outdated to when i was still considering the player playing multiple voices or switching mid game, but we're not doing this anymore, are we?"
+- **f4**: accept
+- **f5**: (no tap). "i don't even remember where the practice loops are in the game. that's how disconnected i am to this mess of a game that this has become. i'll need much more information about what this is, where it is, etc. "
+- **f6**: (no tap). "i want to keep this idea because it makes sense from the point of view of: the game playing the piece is like a performer playing it. so if performers do it, why shouldn't we?"
+- **f7**: accept
+- **f8**: accept. "sometimes i play wrong notes by accident trying to change stops on organ, or articulation in string instruments, or anything which requires pressing a button on thumb screens. apart from that, my palm rarely leads to mistake, only sometimes when i'm lying down in bed and i need to play weirdly. also you should notice that i often play with my index fingers instead of thumbs when i'm laying down in bed. but this has not led to many big differences in how the game feels, though i think thumbs are a bit better at control. index are a bit better for shaking i think, but not for horizontal movement. i think this makes sense anatomically. "
+- **f9**: accept
+- **f10**: accept
+- **band**: (no tap). "i need more explanation ELI5"
+- **room**: (no tap). "which instruments have that feature? it's not clear to me. CPE ought to make me a report which explains that kind of thing. "
+- **thumbs**: (no tap). "thresholds for shakes and sways need analysis because we've been working on those mechanics quite strongly in the last weeks, so it's not obvious whether old values are still good"
+- **trill**: (no tap). "i need more explanation, but i want to tell you i'm generally unhappy with ornaments and embellishments right now. there are many notes which i find it hard to do nice ornaments, and end up performing a boring mordent which sounds uninteresting. i rarely achieve a spin. and doing a continued trill requires a lot of effort, maybe that's fair, but if only one could go back to the trill midway that would be a bit less worrying (when a big trill comes, i put so much effort into the shaking that it's tiresome). "
+- **lift**: (no tap). "I'll need a listening page of 3 or 5 fugues that we have good articulation and performance study on, with and without lift, and with lift only for player voice, and with other types of lift which are more sophisticated (we need a study on ways of achieving our original objective that are more sophisticated than the rudimentary ones we've been using so far, there be any)"
+- **d1383**: accept
+- **more2**: accept
+- **save2**: (no tap). "the whole save mechanics ought to be retired for the time being, and put to the wardrobe. it requires a lot of work but is not a real priority. so let's hide it from main game for the time being. "
+
 ## Owner, 6 Dec, how the Atlas should work (desktop first; filed by CPE Bach)
 Sent to the review's sub-coordinator as the brief for the Atlas redesign (last stage of the review). The owner's words, condensed:
 - **Opens on the BWV list**, 1 to the last, compact, every item clickable.
