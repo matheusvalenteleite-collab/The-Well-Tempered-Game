@@ -1311,6 +1311,35 @@ const BATCH2_MUTOPIA: Spec[] = [
   })),
 ];
 
+
+/**
+ * D1865: the solo-violin Partita No. 1 in B minor, BWV 1002 (batch 4b), all eight movements (four dances, each followed by its Double), from the
+ * Mutopia Project's LilyPond (Erik Sandberg, from the autograph, public domain; data/sources/bach-1002/SOURCE.md). The double stops are the
+ * LilyPond's own chords (the band's divisi, D363); nothing is added.
+ */
+const BWV1002_MOVEMENTS: [string, string][] = [
+  ["Allemanda", "violin.mid"], ["Double", "violin-1.mid"], ["Corrente", "violin-2.mid"], ["Double (Presto)", "violin-3.mid"],
+  ["Sarabande", "violin-4.mid"], ["Double", "violin-5.mid"], ["Tempo di Borea", "violin-6.mid"], ["Double", "violin-7.mid"],
+];
+// Repeats read from the .ly skeletons (D1865): a = first section's last bar (the first ending where there are two), b = last bar, c = the second section's first bar, P = the pickup in ticks (tpq 1920).
+const BWV1002_REPEATS: Spec["repeats"][] = [
+  [{ fromBar: 0, toBar: 12, upbeat: 480 }, { fromBar: 14, toBar: 25, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 12, upbeat: 480 }, { fromBar: 13, toBar: 24, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 32, upbeat: 960 }, { fromBar: 33, toBar: 80, upbeat: 960, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 32, upbeat: 480 }, { fromBar: 33, toBar: 80, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 1, toBar: 8 }, { fromBar: 10, toBar: 33 }],
+  [{ fromBar: 1, toBar: 8 }, { fromBar: 10, toBar: 33 }],
+  [{ fromBar: 0, toBar: 20, upbeat: 1920 }, { fromBar: 21, toBar: 68, upbeat: 1920, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 20, upbeat: 2880 }, { fromBar: 21, toBar: 68, upbeat: 2880, fromUpbeat: true }],
+];
+const BWV1002: Spec[] = BWV1002_MOVEMENTS.map(([name, mid], i): Spec => ({
+  repeats: BWV1002_REPEATS[i],
+  id: `bwv1002-${i + 1}`, collection: "keyboard", number: 1100 + i, title: `Partita No. 1 in B minor for solo violin, BWV 1002: ${name}`,
+  short: `PARTITA 1002 ${["ALLEMANDA", "DOUBLE", "CORRENTE", "DOUBLE", "SARABANDE", "DOUBLE", "BOREA", "DOUBLE"][i]}`, bwv: `1002/${i + 1}`, key: "b", dir: "bach-1002", mutopia: 180,
+  lyDir: "mutopia/180/partita-1-lys", ly: `${i + 1}-violin.ly`, score: 0, mid, lyVoices: ["A|B"], voiceNames: ["Violin"], entries: false, keepOrnaments: true,
+  credit: PD_MUT("ERIK SANDBERG", "THE AUTOGRAPH"),
+}));
+
 /**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
  * file (PDMX, score 764746, CC0; data/sources/bach-816/SOURCE.md). The file writes every repeat out (452 measures); each movement is put together
@@ -3153,7 +3182,7 @@ const TRIO_SONATAS_TOBIS: Spec[] = [
 ];
 const TRIO_SONATAS: Spec[] = [...TRIO_SONATAS_MUTOPIA, ...TRIO_SONATAS_PDMX, ...TRIO_SONATAS_1039, ...TRIO_SONATAS_TOBIS];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);

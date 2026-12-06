@@ -1,0 +1,14 @@
+# BWV import batch 4b (Forkel 3): progress and blocked list
+
+Branch `claude/batch4b-imports`; decisions D1865-D1879; piece numbers (keyboard collection) from 1100.
+
+## Done
+| Group | Work | Licence | Decision | Notes |
+|---|---|---|---|---|
+| violin-solo | Partita 1 in B minor, BWV 1002 (8 movements) | Public Domain (Mutopia, Sandberg, from the autograph) | D1865 | No independent second source. Movements 1, 5, 6: the repeat mechanism cannot skip first endings, so the section is replayed through the first-ending bar. `tools/wtc/lily.py` patched to accept `\repeat "volta"` (quoted); every Mutopia solo-violin file needed it. |
+
+## Next
+violin-solo 1001, 1003, 1004, 1005, 1006 (check licences; CC BY-SA means share-alike, tell the coordinator), then cello, flute-kbd, flute-solo, lute, gamba, violin-kbd, variations, capriccios, canons, kbd-concertos, vn-concertos, brandenburg, orch-suites, overture, trio-sonatas/additions/latin, then the vocal groups.
+
+## Blocked
+(none yet)
