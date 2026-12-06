@@ -1029,7 +1029,13 @@ class Parser:
                 self.skip_braces()
             return None
         if c in ("times", "scaleDurations"):
-            f = self.parse_fraction()
+            if c == "scaleDurations" and self.at("scheme"):  # \scaleDurations #'(2 . 3) { ... }
+                m = re.fullmatch(r"#'?\(\s*(\d+)\s*\.\s*(\d+)\s*\)", self.next().value.strip())
+                if not m:
+                    raise LilyError(f"line {t.line}: cannot read the \\scaleDurations pair")
+                f = F(int(m.group(1)), int(m.group(2)))
+            else:
+                f = self.parse_fraction()
             return Scale(f, self.parse_music())
         if c == "tuplet":
             f = self.parse_fraction()

@@ -2908,6 +2908,27 @@ const ORGAN_FUGUES: Spec[] = [
     playable: [0, 1, 2],
     credit: "MUTOPIA PROJECT · TYPESET BY GÉRARD GRÉCO FROM THE BACH-GESELLSCHAFT EDITION · CC BY-SA 3.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
   },
+  {
+    id: "bwv565",
+    collection: "ofugue",
+    number: 11,
+    title: "Toccata and Fugue in D minor, BWV 565",
+    short: "TOCCATA AND FUGUE IN D MINOR",
+    bwv: "565",
+    key: "d",
+    dir: "bach-565",
+    lyDir: "mutopia/1780",
+    mutopia: 1780,
+    ly: "ToccataFugue.ly",
+    score: 0,
+    lyVoices: ["RH:1", "RH:2", "LH:1|LH:2|LH:3", "staff1"],
+    keepOrnaments: true,
+    voiceNames: ["Soprano", "Alto", "Left hand", "Pedal"],
+    entries: false,
+    defaultVoice: 0,
+    playable: [0, 1, 2],
+    credit: "MUTOPIA PROJECT · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
 ];
 
 /**
