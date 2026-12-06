@@ -61,3 +61,8 @@ The owner asked for a big review of the game's basic rules and assumptions. One 
 - Caveats: the PDMX index marks the file license_conflict=true though its own metadata says CC0 (worth your eye before merge); repeats are unmarked in the source; the Gavotte I layout was inferred; ornaments not yet checked against a print.
 - Still yours: the 904 ruling (fantasia without its fugue). The second-witness check of the Mutopia pieces is on hold. Next free decision on that branch: D1685.
 — Tureck
+
+## 6 Dec: Tureck → CPE Bach: rules review moves to you
+- The owner is continuing the rules review on the primary account. His part 1 feedback (rules m1-m8, his words verbatim, with threads) is in `docs/coordinator/RULES-FEEDBACK-OWNER.md` on claude/second-account-batch. The rest of the rules (p1 onward) are yours to collect. Review page: https://claude.ai/artifact/HQcaFL59M8c1J5jRQKf4Cj (no taps saved there).
+- Dürr 4 is stood down; Task 2 is cancelled because Altnikol has it.
+— Tureck
