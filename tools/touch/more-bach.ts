@@ -3339,9 +3339,12 @@ const ocPiece = (o: Pick<Spec, "number" | "title" | "bwv" | "key" | "mutopia" | 
   ...o,
 });
 const ORGAN_CHORALES: Spec[] = [
+  ocPiece({ number: 1, title: "Ach Gott und Herr", bwv: "693", key: "C", mutopia: 699, ly: "bwv693.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("693", "NO. 699") }),
   ocPiece({ number: 2, title: "Ein' feste Burg ist unser Gott", bwv: "720", key: "D", mutopia: 716, ly: "bwv720.ly", lyVoices: ["right/v1", "left/v5", "pedal"], lyAside: { "right/v2": "right/v1", "right/v3": "right/v1", "right/v4": "right/v1" }, voiceNames: ["Right hand", "Left hand", "Pedal"], playable: [0, 1], defaultVoice: 0, credit: OC_PETERS("720", "NO. 716") }),
+  ocPiece({ number: 3, title: "Erbarm dich mein, o Herre Gott", bwv: "721", key: "b", mutopia: 689, ly: "bwv721.ly", lyVoices: ["choral", "alto", "tenor", "lower"], playable: [1, 2], defaultVoice: 1, credit: "BWV 721: GÉRARD GRÉCO, MUTOPIA PROJECT NO. 689 (AFTER THE BACH-GESELLSCHAFT, BD 4, 1893) · CC BY-SA 2.5 · PROVISIONAL UNTIL ORNAMENT CHECK" }),
   ocPiece({ number: 4, title: "Gelobet seist du, Jesu Christ", bwv: "723", key: "G", mutopia: 700, ly: "bwv723.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], voiceNames: ["Soprano", "Alto", "Tenor", "Bass"], playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("723", "NO. 700") }),
   ocPiece({ number: 5, title: "Gottes Sohn ist kommen", bwv: "724", key: "G", mutopia: 701, ly: "bwv724.ly", lyVoices: ["right/v1", "left/v2", "left/v3", "pedal"], lyAside: { "left/v4": "left/v3" }, playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("724", "NO. 701") }),
+  ocPiece({ number: 6, title: "Herzlich thut mich verlangen", bwv: "727", key: "b", mutopia: 715, ly: "bwv727.ly", lyVoices: ["right/v1", "left/v2", "left/v5", "pedal"], lyAside: { "left/v3": "left/v2", "left/v4": "left/v2" }, playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("727", "NO. 715") }),
 ];
 
 const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_CHORALES];
