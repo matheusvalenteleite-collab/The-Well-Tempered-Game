@@ -22,6 +22,8 @@ On the free breath / band makes room listening page (https://claude.ai/artifact/
 
 The owner, verbatim: "i love the TABS atplas prototype, go on." Prototype: https://claude.ai/artifact/W34Er6azg26sP8pq1jzc78. Build the desktop Atlas on the Tabs layout; phone later.
 
+Owner, 6 Dec (relayed by CPE Bach 2), verbatim: "the film crew's outputs go into the atlas as well, of course. associated to the specific pieces, or as examples of some instruments, etc." So: each Film crew output gets a place in the Atlas, under its piece or as an example under an instrument. After the Tabs build, when the Film crew is re-enabled.
+
 ---
 
 ## Owner, 6 Dec, answers on the plain-English explain page (verbatim, filed by CPE Bach)
