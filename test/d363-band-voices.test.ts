@@ -35,6 +35,8 @@ const WITH_BAND: Record<string, number[]> = {
   // II/15: the alto's chord (b. 30) only; the soprano's D2 E2 in b. 62 (Rother's second layer) are the bass's run (tools/wtc/corrections.ts).
   wtc2f15: [1],
   wtc2f17: [3],
+  bwv910: [0, 1], bwv926: [0], bwv928: [0, 1], bwv952: [0], // D1820: extra streams folded in
+  "bwv895-1": [0, 1], "bwv895-2": [0, 1], // D1820: the prelude and fugue in A minor: two voices each fold in
   "bwv1080-05": [0, 1, 3],
   "bwv1080-06": [0],
   "bwv1080-07": [0],

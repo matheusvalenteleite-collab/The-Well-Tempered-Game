@@ -1224,6 +1224,27 @@ const ITALIAN_CONCERTO: Spec[] = BWV971_MOVEMENTS.map(([name, , mid], i): Spec =
 }));
 
 /**
+ * D1820: batch 2 of the All of Bach plan (docs/reports/BWV-IMPORT-BATCH2.md), sub-batch A: the free keyboard works whose Mutopia LilyPond is public domain
+ * (BWV 910, 895, 926, 928, 952), read as printed (the MIDI made from the same LilyPond only lines up the ticks), MORE tab, developer view, default sound,
+ * PROVISIONAL UNTIL THE ORNAMENT CHECK: the credit says so. Each folder's SOURCE.md names the Mutopia page, typesetter and edition.
+ */
+const b2pd = (o: { id: string; collection: "keyboard" | "little"; number: number; title: string; short: string; bwv: string; key: string; dir: string; mutopia: number; ly: string; score?: number; mid: string; by: string; edition: string; repeats?: Spec["repeats"]; lyVoices?: string[]; lyAside?: Record<string, string>; voiceNames?: string[] }): Spec => ({
+  id: o.id, collection: o.collection, number: o.number, title: o.title, short: o.short, bwv: o.bwv, key: o.key,
+  dir: o.dir, mutopia: o.mutopia, lyDir: `mutopia/${o.mutopia}`, ly: o.ly, score: o.score ?? 0, mid: o.mid,
+  lyVoices: o.lyVoices ?? ["upper", "lower"], voiceNames: o.voiceNames ?? TWO_HANDS, entries: false, keepOrnaments: true,
+  ...(o.repeats ? { repeats: o.repeats } : {}), ...(o.lyAside ? { lyAside: o.lyAside } : {}),
+  credit: `MUTOPIA PROJECT · TYPESET BY ${o.by} FROM THE ${o.edition} · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK`,
+});
+const BATCH2_A: Spec[] = [
+  b2pd({ id: "bwv910", collection: "keyboard", number: 110, title: "Toccata in F-sharp minor, BWV 910", short: "TOCCATA IN F# MINOR", bwv: "910", key: "f#", dir: "bach-910", mutopia: 1814, ly: "bwv910.ly", mid: "bwv910.mid", by: "IMRE POLIK", edition: "BACH-GESELLSCHAFT EDITION (1853)" }),
+  b2pd({ id: "bwv895-1", collection: "keyboard", number: 120, title: "Prelude and Fugue in A minor, BWV 895: Prelude", short: "A MINOR PRELUDE", bwv: "895/1", key: "a", dir: "bach-895", mutopia: 492, ly: "bwv895-lys/bwv895.ly", score: 0, mid: "bwv895.mid", by: "ANDREAS SCHERER", edition: "NAUMANN EDITION, BREITKOPF UND HÄRTEL (1890)" }),
+  b2pd({ id: "bwv895-2", collection: "keyboard", number: 121, title: "Prelude and Fugue in A minor, BWV 895: Fugue", short: "A MINOR FUGUE", bwv: "895/2", key: "a", dir: "bach-895", mutopia: 492, ly: "bwv895-lys/bwv895.ly", score: 1, mid: "bwv895-1.mid", by: "ANDREAS SCHERER", edition: "NAUMANN EDITION, BREITKOPF UND HÄRTEL (1890)" }),
+  b2pd({ id: "bwv926", collection: "little", number: 2, title: "Prelude in D minor, BWV 926", short: "PRELUDE IN D MINOR", bwv: "926", key: "d", dir: "bach-926", mutopia: 69, ly: "bach-praeludium-02.ly", mid: "bach-praeludium-02.mid", by: "ALLEN GARVIN", edition: "BACH-GESELLSCHAFT EDITION", lyAside: { ii: "upper" } }),
+  b2pd({ id: "bwv928", collection: "little", number: 3, title: "Prelude in F major, BWV 928", short: "PRELUDE IN F MAJOR", bwv: "928", key: "F", dir: "bach-928", mutopia: 63, ly: "bach-praeludium-10.ly", mid: "bach-praeludium-10.mid", by: "ALLEN GARVIN", edition: "BACH-GESELLSCHAFT EDITION" }),
+  b2pd({ id: "bwv952", collection: "keyboard", number: 111, title: "Fugue in C major, BWV 952", short: "FUGUE IN C MAJOR", bwv: "952", key: "C", dir: "bach-952", mutopia: 254, ly: "fugue-c-major.ly", mid: "fugue-c-major.mid", by: "JACOB LEE", edition: "SOURCE MUTOPIA GIVES AS UNKNOWN" }),
+];
+
+/**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
  * file (PDMX, score 764746, CC0; data/sources/bach-816/SOURCE.md). The file writes every repeat out (452 measures); each movement is put together
  * as the print plays it ONCE through (each half once, the second ending's last bars, which carry the next half's upbeat), the bars numbered as the
@@ -2931,7 +2952,7 @@ const TRIO_SONATAS_TOBIS: Spec[] = [
 ];
 const TRIO_SONATAS: Spec[] = [...TRIO_SONATAS_MUTOPIA, ...TRIO_SONATAS_PDMX, ...TRIO_SONATAS_1039, ...TRIO_SONATAS_TOBIS];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2_A, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its

@@ -378,6 +378,8 @@ function moreBachSounds(): Record<string, string> {
     ...Object.fromEntries([1, 2, 3].map((n) => [`bwv971-${n}`, "harpsichordSampled"])),
     // D1101: the Prelude in G minor, BWV 930, on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
     "bwv930": "harpsichordSampled",
+    // D1820: batch 2 keyboard works (sub-batch A: BWV 910, 895, 926, 928, 952) on the harpsichord: the keyboard's own sound, the existing default (no new voicing, nothing for the owner to hear first).
+    ...Object.fromEntries(["bwv910", "bwv895-1", "bwv895-2", "bwv926", "bwv928", "bwv952"].map((id) => [id, "harpsichordSampled"])),
     // D1118: the Orgelbüchlein's Christmas preludes on PIPE ORGAN, its default registration (as the chorales: no new voicing). The line-by-line colours (one a line, Bach's marks) wait for the owner's listening page.
     ...Object.fromEntries(["599", "600", "601", "602", "603", "604", "605", "606", "607", "608", "609", "610", "611", "612", "613", "614", "615", "616", "617"].map((n) => [`bwv${n}`, "chamberOrgan"])), // D1154: and Advent, New Year, Candlemas
     // D1117, D1118, D1139: the Passacaglia and Fugue on PIPE ORGAN, the full organ throughout (its line-up in sound/presets.ts).
