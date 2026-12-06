@@ -1538,6 +1538,22 @@ const BWV1012: Spec[] = BWV1012_MOVEMENTS.map(([name, sh, mid, ly, v, repeats], 
   credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879, BAND 27)"), ...(repeats ? { repeats } : {}),
 }));
 
+/**
+ * D1877: BWV 1030, Sonata in B minor for flute and harpsichord obbligato (three movements), Mutopia 645 (Urs Metzger, from the autograph, Public Domain): one
+ * LilyPond file (`score.ly`) with five scores (the Andante; the Largo e dolce for layout and again unfolded for MIDI; the Presto; the Presto with a metronome staff).
+ * Lines: the flute, the harpsichord's right and left hand; extra voices go to the band (D363). The repeats (the Largo's and the Presto's) are written with
+ * alternative endings: read unfolded, always played (`unfold`, as D1120), so no ending is left out and none added.
+ */
+const BWV1030_MOVEMENTS: [string, string, number][] = [["Andante", "ANDANTE", 0], ["Largo e dolce", "LARGO E DOLCE", 1], ["Presto", "PRESTO", 3]];
+const BWV1030: Spec[] = BWV1030_MOVEMENTS.map(([name, sh, score], i) => ({
+  ...mutOne({
+    id: `bwv1030-${i + 1}`, collection: "keyboard", number: 1201 + i, title: `Sonata in B minor for flute and harpsichord, BWV 1030: ${name}`, short: `FLUTE SONATA 1030 ${sh}`,
+    bwv: `1030/${i + 1}`, key: i === 1 ? "D" : "b", dir: "bach-1030", mutopia: 645, lyDir: "mutopia/645", ly: "score.ly", score, voices: ["flute", "treble", "bass"], names: ["Flute", "Harpsichord, right hand", "Harpsichord, left hand"],
+    credit: PD_MUT("URS METZGER", "THE AUTOGRAPH"),
+  }),
+  ...(i > 0 ? { unfold: true as const } : {}),
+}));
+
 
 
 /**
@@ -3524,7 +3540,7 @@ const LEIPZIG: Spec[] = [
   lzPiece({ number: 18, title: "Vor deinen Thron tret ich", bwv: "668", key: "G", lyDir: "mutopia/BWV668/vordeinenT", ly: "vordeinenT.ly", lyVoices: ["dessus", "basse", "pedale"], voiceNames: ["Soprano", "Middle voices", "Pedal"], playable: [1], defaultVoice: 1, credit: LZ_BYSA25("668", "NO. 712") }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);

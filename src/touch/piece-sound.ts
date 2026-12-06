@@ -439,6 +439,8 @@ function moreBachSounds(): Record<string, string> {
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1010-${n}`, "super16"])),
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1011-${n}`, "super16"])),
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1012-${n}`, "super16"])),
+    // D1877: the Flute Sonata BWV 1030.
+    ...Object.fromEntries([1, 2, 3].map((n) => [`bwv1030-${n}`, "super16"])),
     // D1143: Clavier-Übung III's "Allein Gott" trio (676) and fughetta (677) on PIPE ORGAN (their line-ups, chosen D1149, in presets.ts `pieces`, for the owner's ear).
     "bwv676": "chamberOrgan",
     "bwv677": "chamberOrgan",

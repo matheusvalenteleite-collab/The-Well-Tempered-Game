@@ -17,9 +17,10 @@ Branch `claude/batch4b-imports`; decisions D1865-D1879; piece numbers (keyboard 
 | cello-suites | Suite 4 in E-flat major, BWV 1010 (7 movements) | Public Domain (Mutopia 518, Scherer, Schirmer 1916) | D1874 | No second source; tempi editorial; Bourrée I da capo not written out; 6 acciaccaturas as ornament data |
 | cello-suites | Suite 5 in C minor, BWV 1011 (7 movements) | Public Domain (Mutopia 2219, Dezelski, Icking edition) | D1875 | No second source; tempi editorial; Gavotte I da capo not written out; two voices on one staff become band voices |
 | cello-suites | Suite 6 in D major, BWV 1012 (7 movements) | CC BY-SA 3.0 (Mutopia 1494, 1503-1508, Dezelski, Bach-Gesellschaft 1879) | D1876 | No second source; tempi editorial; Gavotte I da capo not written out |
+| flute-kbd | Sonata in B minor for flute and harpsichord, BWV 1030 (3 movements: Andante, Largo e dolce, Presto) | Public Domain (Mutopia 645, Urs Metzger, from the autograph) | D1877 | No second source; tempi editorial; Largo and Presto read unfolded (endings played in turn); the Presto's 12/16 section as typeset |
 
 ## Next
 cello suites 1007-1012 (Mutopia typesets; check each .rdf licence), then flute-kbd, flute-solo, lute, gamba, violin-kbd, variations, capriccios, canons, kbd-concertos, vn-concertos, brandenburg, orch-suites, overture, trio-sonatas/additions/latin, then the vocal groups.
 
 ## Blocked
-(none yet)
+- BWV 1031 (flute sonata in E-flat): Mutopia has only the Siciliano; the whole work is not available, so it stays out.
