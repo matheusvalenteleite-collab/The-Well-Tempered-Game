@@ -35,7 +35,8 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - **CAVAQUINHO** (owner 6 Dec, after BWV 672 on CHORINHO: "currently a lackluster instrument"). Give it its distinctive features: pick mechanics (strokes, tremolo, down/up picking) and rhythmic playing, within the rule that the game never adds notes. Not started.
    - Standing: loudness check of every sound in the picker (a test, then refits), the /new-instrument skill (source: "How to make a new instrument", docs/design/lead/HANDOFF.md).
 
-3. **Full tempo control.** Built (D1480-D1481); the owner 6 Dec asked for seven stepped tempos (3 slow, default, 3 fast: fast, very fast, wild) replacing the slider.
+3. **Dances' default tempi** (owner 6 Dec): DONE on claude/dance-tempi (Dnew-dance-tempi-1), 52 dances at recording pace, awaiting the owner's ear (a deploy bumps the version).
+3b. **Full tempo control.** Built (D1480-D1481); the owner 6 Dec asked for seven stepped tempos (3 slow, default, 3 fast: fast, very fast, wild) replacing the slider.
    - Decision waiting: ship with the follow-the-tempo drum change (listening page in section 2)
    - Owner session: Biber fixed the drums (D1497).
 
