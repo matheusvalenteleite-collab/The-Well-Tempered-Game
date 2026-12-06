@@ -325,6 +325,17 @@ export const GRIDS: Readonly<Record<string, GridStyle>> = {
     rate: 1.1,
     share: 0.46,
   },
+  // D1981, SYNTH POP candidates: the Linn kit, kick on 1 and 3, snare and clap on 2 and 4, straight sixteenth hats (accented on the beat).
+  synthpop: {
+    duple: g(4, 4, { kick: "#... .... #... ....", snare: ".... X... .... X...", clap: ".... x... .... x...", hat: "xooo xooo xooo xooo" }),
+    triple: g(3, 4, { kick: "#... .... ....", snare: ".... X... X...", clap: ".... x... x...", hat: "xooo xooo xooo" }),
+    compound: g(4, 3, { kick: "#.. ... #.. ...", snare: "... X.. ... X..", clap: "... x.. ... x..", hat: "xoo xoo xoo xoo" }),
+    bpm: [104, 128],
+    climax: "crash",
+    fill: "machine",
+    kit: "linn",
+    share: 2.2,
+  },
   // LINNDRUM (80s synth-pop): the big snare with the clap on the backbeat, the sixteenth hats, the kick on 1, 3 and its push.
   linn: {
     duple: g(4, 4, { kick: "#... ..x. X... ....", snare: ".... X... .... X...", clap: ".... x... .... x...", hat: "xoxo xoxo xoxo xoxo" }),

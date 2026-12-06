@@ -827,6 +827,28 @@ export const PRESETS: Preset[] = [
       4: [["acidTop", 0.27, 1.6], ["acid303sq", -0.3], ["acidStab", 0.2, 1.9], ["acid303", 0]],
       5: [["acidTop", 0.27, 1.6], ["acid303sq", -0.3], ["acidStab", 0.13, 1.9], ["acid303sq", 0.3, 0.9], ["acid303", 0]] },
   },
+  // D1981, SYNTH POP candidates (branch only; docs/design/synthpop/STUDY.md): seated top = lead, bottom = the sequencer bass.
+  {
+    id: "spMono", name: "SYNTH POP A1", gain: 1.32, phoneGain: 1.59,
+    slots: ["mlLead", "mlSquare", "mlHollow", "mlSquare", "mlBass"], room: 0, fx: "studio",
+    by: { 1: [["mlBass", 0]], 2: [["mlLead", 0.24], ["mlBass", -0.06]], 3: [["mlLead", 0.27], ["mlSquare", -0.3], ["mlBass", 0]],
+      4: [["mlLead", 0.27], ["mlSquare", -0.3], ["mlHollow", 0.2], ["mlBass", 0]],
+      5: [["mlLead", 0.27], ["mlSquare", -0.3], ["mlHollow", 0.13], ["mlSquare", 0.3, 0.9], ["mlBass", 0]] },
+  },
+  {
+    id: "spHighBass", name: "SYNTH POP A2", gain: 1.32, phoneGain: 1.59,
+    slots: ["nhLead", "nhStrings", "nhHook", "nhStrings", "nhBass"], room: 0, fx: "space",
+    by: { 1: [["nhBass", 0]], 2: [["nhLead", 0.24], ["nhBass", -0.06]], 3: [["nhLead", 0.27], ["nhHook", -0.25], ["nhBass", 0]],
+      4: [["nhLead", 0.27], ["nhStrings", 0.2], ["nhHook", -0.25], ["nhBass", 0]],
+      5: [["nhLead", 0.27], ["nhStrings", 0.2], ["nhHook", -0.25], ["nhStrings", 0.3, 0.9], ["nhBass", 0]] },
+  },
+  {
+    id: "spSampler", name: "SYNTH POP A3", gain: 1.32, phoneGain: 1.59,
+    slots: ["smBell", "smChoir", "smCrush", "smChoir", "smBass"], room: 0, fx: "space",
+    by: { 1: [["smBass", 0]], 2: [["smBell", 0.24], ["smBass", -0.06]], 3: [["smBell", 0.27], ["smChoir", -0.25], ["smBass", 0]],
+      4: [["smBell", 0.27], ["smChoir", -0.25], ["smCrush", 0.2], ["smBass", 0]],
+      5: [["smBell", 0.27], ["smCrush", -0.3], ["smChoir", 0.13], ["smCrush", 0.3, 0.9], ["smBass", 0]] },
+  },
   // D589, FLUTE & HARP (SEA_SEND): the alto flute on top, the harp on the middle voice, the bassoon on the bass (D1899; the cello before); four and five
   // voices the viola above the harp (a second harp's line in five). Seated as Debussy's trio, the harp in the middle.
   {

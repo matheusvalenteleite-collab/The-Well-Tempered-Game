@@ -723,6 +723,21 @@ export const PATCHES = {
   acid303sq: P({ osc: [{ wave: "square" }], filter: { freq: 1.3, q: 7, env: 2.6, envDecay: 0.07, poles: 4 }, drive: 0.8, slide: 0.06, amp: { a: 0.003, d: 0.3, s: 0.7, r: 0.03 }, send: 0.12, level: 0.34 }),
   acidStab: P({ osc: [{ wave: "pulse25" }, { wave: "sine", gain: 0.3 }], filter: { freq: 2, q: 2, env: 1.5, envDecay: 0.06, poles: 2 }, amp: { a: 0.003, d: 0.12, s: 0.2, r: 0.05 }, send: 0.3, level: 0.36 }),
   acid303: P({ osc: [{ wave: "saw" }], filter: { freq: 2.2, q: 6, env: 2.4, envDecay: 0.09, poles: 4 }, drive: 0.9, slide: 0.06, hp: 36, amp: { a: 0.003, d: 0.3, s: 0.7, r: 0.03 }, send: 0.05, level: 0.32 }),
+  // D1981, SYNTH POP candidates (docs/design/synthpop/STUDY.md; branch only, for the owner's ear). A1 MONO LINES: small dry monosynths, short gates.
+  mlLead: P({ osc: [{ wave: "pulse25" }], filter: { freq: 3, q: 1, env: 1, envDecay: 0.1, poles: 2 }, amp: { a: 0.003, d: 0.2, s: 0.45, r: 0.04 }, send: 0.06, level: 0.4 }),
+  mlSquare: P({ osc: [{ wave: "square" }], filter: { freq: 2.5, q: 1.5, env: 1.5, envDecay: 0.08, poles: 2 }, amp: { a: 0.003, d: 0.15, s: 0.35, r: 0.03 }, send: 0.05, level: 0.38 }),
+  mlHollow: P({ osc: [{ wave: "triangle" }, { wave: "pulse12", gain: 0.3 }], filter: { freq: 4, q: 0.7 }, amp: { a: 0.003, d: 0.2, s: 0.4, r: 0.04 }, send: 0.05, level: 0.5 }),
+  mlBass: P({ osc: [{ wave: "square" }, { wave: "sine", octave: -1, gain: 0.5 }], filter: { freq: 1.6, q: 3, env: 2, envDecay: 0.06, poles: 4 }, hp: 36, amp: { a: 0.002, d: 0.18, s: 0.5, r: 0.03 }, send: 0.03, level: 0.36 }),
+  // A2 HIGH BASS (New Order): a thin pulse lead, a synthesized chorused high bass with a pick, a string machine (25 ms), the sequencer bass.
+  nhLead: P({ osc: [{ wave: "pulse50" }], filter: { freq: 4, q: 0.7 }, amp: { a: 0.004, d: 0.3, s: 0.6, r: 0.08 }, vib: { depth: 4, rate: 5.5, delay: 0.3 }, send: 0.15, level: 0.34 }),
+  nhHook: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: 12, gain: 0.7 }, { wave: "saw", detune: -12, gain: 0.5 }], filter: { freq: 3, q: 1, env: 2, envDecay: 0.1, poles: 2 }, chiff: { level: 0.6, time: 0.02, at: 8 }, amp: { a: 0.002, d: 0.6, s: 0.3, r: 0.1 }, send: 0.12, echo: 0.2, level: 0.32 }),
+  nhStrings: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: 8 }, { wave: "saw", detune: -8 }], filter: { freq: 3, q: 0.5 }, amp: { a: 0.025, d: 0.3, s: 0.8, r: 0.25 }, drift: { cents: 4, rate: 0.5 }, send: 0.3, level: 0.26 }),
+  nhBass: P({ osc: [{ wave: "saw" }, { wave: "sine", octave: -1, gain: 0.5 }], filter: { freq: 1.6, q: 3, env: 2, envDecay: 0.07, poles: 4 }, hp: 36, amp: { a: 0.002, d: 0.2, s: 0.5, r: 0.03 }, send: 0.03, level: 0.34 }),
+  // A3 SAMPLER (Depeche Mode 1983-86, Pet Shop Boys): a struck-metal FM bell, a breathy "ooh", a crushed pluck, an FM bass.
+  smBell: P({ osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.2 }], fm: { ratio: 3.5, index: 2.4, to: 0.25, time: 0.3 }, filter: { freq: 5000, hz: true, q: 0.5 }, amp: { a: 0.002, d: 0.5, s: 0.35, r: 0.1 }, send: 0.2, echo: 0.25, level: 0.34 }),
+  smChoir: P({ osc: [{ wave: "saw" }], vowel: [400, 800], breath: 0.2, amp: { a: 0.03, d: 0.2, s: 0.8, r: 0.15 }, send: 0.3, level: 0.6 }),
+  smCrush: P({ osc: [{ wave: "pulse25" }], bits: 7, filter: { freq: 4, q: 1, env: 1.5, envDecay: 0.08, poles: 2 }, amp: { a: 0.002, d: 0.25, s: 0.45, r: 0.05 }, send: 0.1, level: 0.9 }),
+  smBass: P({ osc: [{ wave: "sine" }, { wave: "triangle", gain: 0.5 }], fm: { ratio: 1, index: 1.4, to: 0.3, time: 0.12 }, hp: 36, amp: { a: 0.002, d: 0.3, s: 0.5, r: 0.05 }, send: 0.03, level: 0.5 }),
   // D588, VAUDEVILLE (VAUD_SEND): the xylophone struck (its recordings, VSCO's), the clarinet held (VSCO's, CHORINHO's), the
   // bassoon with its short notes (Iowa's, ZELENKA TRIO's, the compass and the tongue), the bass trombone (Iowa's, BACH BRASS's).
   vdXylo: P({ osc: [{ wave: "sine" }, { wave: "sine", octave: 2, gain: 0.25 }], amp: { a: 0.001, d: 0.5, s: 0, r: 0.08 }, send: VAUD_SEND, level: 0.75, sample: "vaudXylo", one: {} }),
