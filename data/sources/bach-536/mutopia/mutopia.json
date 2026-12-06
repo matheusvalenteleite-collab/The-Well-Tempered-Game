@@ -1,0 +1,20 @@
+[
+ {
+  "id": 954,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=954",
+  "title": "Prélude et fugue en la majeur",
+  "opus": "BWV 536",
+  "source": "Bach Gesellschaft",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Gérard Gréco",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV536/Prelude-et-fugue-en-la-majeur/Prelude-et-fugue-en-la-majeur.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV536/Prelude-et-fugue-en-la-majeur/Prelude-et-fugue-en-la-majeur-mids.zip"
+  ],
+  "kept": [
+   "Prelude-et-fugue-en-la-majeur.ly",
+   "Prelude-et-fugue-en-la-majeur-1.mid",
+   "Prelude-et-fugue-en-la-majeur.mid"
+  ]
+ }
+]

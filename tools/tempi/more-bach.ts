@@ -168,7 +168,7 @@ const REFERENCE: Record<string, number> = {
   "bwv552-1": 108 /* 𝅗𝅥 = 54 */,
   // D1155: the organ fugues (editorial, quarter notes a minute; no tempo words in the print): 537 alla breve 𝅗𝅥 = 58 (a grave, chromatic fugue, about 4½
   // minutes); 542 ♩ = 76 (about 6 minutes); 543 in 6/8 ♩. = 72 (about 4 minutes); 544 ♩ = 72, calm (about 5 minutes); 578 ♩ = 72 (about 4 minutes).
-  "bwv537": 116 /* 𝅗𝅥 = 58 */, "bwv542": 76, "bwv543-2": 108 /* ♩. = 72 */, "bwv544": 72, "bwv578": 72, "bwv533-1": 96, "bwv533-2": 84,
+  "bwv537": 116 /* 𝅗𝅥 = 58 */, "bwv542": 76, "bwv543-2": 108 /* ♩. = 72 */, "bwv544": 72, "bwv578": 72, "bwv533-1": 96, "bwv533-2": 84, "bwv536-1": 72, "bwv536-2": 96,
   // D1143: Clavier-Übung III's "Allein Gott" settings (editorial; the print has no tempo words): the trio 676 in 6/8 at ♩. = 56 (84 quarter notes a
   // minute: about 4½ minutes, as organists commonly take it, an easy-going pastorale, not a gigue); the fughetta 677 at ♩ = 76 (about a minute, its
   // detached quavers clear; Mutopia's own MIDI tempo too).
