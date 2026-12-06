@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Chip } from "../src/touch/chip.ts";
 import { backingOn } from "../src/touch/sound.ts";
+import { DRUMS, resetMixer, setStrip } from "../src/touch/chip/mixer.ts";
 import { NO_DRUMS, STYLES, chosenStyle, drumStyleFor, styleInfo } from "../src/touch/drum-library.ts";
 import { BAND_KITS, GAME_DRUMS_KEY, applyDrumChoice, drumOptions, gameDrumsLabel } from "../src/atlas-listen/drums.ts";
 import { ListenEngine } from "../src/atlas-listen/engine.ts";
@@ -183,4 +184,26 @@ test("atlas sound and drums changes use the no-gap swap like the mix (Dnew-atlas
   assert.match(sound, /swapSound\(/);
   assert.match(drums, /swapSound\(/);
   assert.doesNotMatch(sound + drums, /applySound\(\);\s*if \(this\.chip\) await this\.prepare/, "no state set before the load");
+});
+
+test("atlas drums fader: the drum bus gain follows it, and every drummer joins through that bus (owner bug, 6 Dec)", () => {
+  installFakeAudio(0);
+  const c = new Chip();
+  try {
+    assert.equal(c.drumOut(), c.master, "mixer at its default: the game's own route, bit for bit");
+    setStrip(DRUMS, { level: 0.3 });
+    const bus = c.drumOut() as GainNode;
+    assert.notEqual(bus, c.master);
+    assert.ok(Math.abs(bus.gain.value - 0.3) < 1e-6, "the strip's gain is the fader's");
+  } finally {
+    resetMixer();
+  }
+  // Every band groove (brushes, latin, rock, bossa, pet) ends in drumOut(), never straight in the master (the bug: the fader moved nothing).
+  const s = src("src/touch/chip.ts");
+  for (const m of ["brushes(", "latin(", "rockDrums(", "bossaDrums(", "petDrums("]) {
+    const a = s.indexOf(`  ${m}`);
+    const b = s.indexOf("\n  }\n", a);
+    assert.ok(a > 0, m);
+    assert.doesNotMatch(s.slice(a, b), /\.connect\(this\.master\)/, `${m} joins through drumOut()`);
+  }
 });
