@@ -8,8 +8,6 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 ## 1. Live (most important first)
 
-- **SALSA: the bass falls too far back** (owner, 6 Dec, Sinfonia 9 in F minor at x1.44). This breaks the rule that the bass stays audible, so a level refit may ship without the owner's listen. He liked the soprano/alto brass duet: keep it as it is.
-
 1. **Gestures that let the player improvise on the sound** (owner's top priority; "a strong priority", 3.35).
    - Status: Quantz's next round finished 5 Dec, its listening page awaits the owner's ear (see section 2)
    - Standing principles (D1240): the shake gives the most noticeable effect on every instrument; "hold grows an echo" to propose where an instrument lacks it.
