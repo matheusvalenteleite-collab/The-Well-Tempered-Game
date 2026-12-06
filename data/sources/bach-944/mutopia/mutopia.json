@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1606,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1606",
+  "title": "Fuge A-moll BWV 944",
+  "opus": "BWV 944",
+  "source": "Bach-Gesellschaft Edition 1853 Band 3",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV944/bwv-944-2/bwv-944-2.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV944/bwv-944-2/bwv-944-2.mid"
+  ],
+  "kept": [
+   "bwv-944-2.ly",
+   "bwv-944-2.mid"
+  ]
+ }
+]
