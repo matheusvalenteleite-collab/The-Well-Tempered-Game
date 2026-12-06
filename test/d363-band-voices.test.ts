@@ -225,7 +225,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv543-2": [2, 3],
   "bwv544": [2, 3],
   "bwv578": [3],
-  // D2021: and the 16′ reed (the pedal, last) in the big preludes, toccatas and fugues too.
+  // D2022: and the 16′ reed (the pedal, last) in the big preludes, toccatas and fugues too.
   "bwv533-1": [0, 1, 4],
   "bwv533-2": [0, 1, 2],
   "bwv536-1": [1, 3],

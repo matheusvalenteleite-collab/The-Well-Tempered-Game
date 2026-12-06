@@ -226,7 +226,7 @@ export interface PhraseContext {
   /** D309: a bar's ticks. */
   bar?: number;
   character?: Character;
-  /** D2021: each hand keeps its own stop (fugue-form.ts OWN_HAND_STOPS): no printed-level terrace of the stops. */
+  /** D2022: each hand keeps its own stop (fugue-form.ts OWN_HAND_STOPS): no printed-level terrace of the stops. */
   ownStops?: boolean;
   /** D309: a quaver's ticks (the character moves quavers and longer; else half a beat). */
   quaver?: number;

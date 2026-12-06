@@ -1,4 +1,4 @@
-/** D2021: the organ trio sonatas a colour for each hand; the big preludes on D1173's full organ, lines apart. */
+/** D2022: the organ trio sonatas a colour for each hand; the big preludes on D1173's full organ, lines apart. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

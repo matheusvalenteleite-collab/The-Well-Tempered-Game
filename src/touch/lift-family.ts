@@ -90,7 +90,7 @@ export function famPlayer(f: TouchFugue, cues: SubjectCues, voice: number, on: n
     else if (other) { play.tone = -FAMILY.stringTone; play.vib = 0; }
   } else if (fam === "oboe") { if (sn?.head) { play.crisp = 1; play.tone = 4; } }
   const oreg = fam === "organ" ? organReg(f, cues, voice, on) : null;
-  // D2021: in the trio sonatas each hand keeps its own stop (fugue-form.ts OWN_HAND_STOPS): no stretch registration.
+  // D2022: in the trio sonatas each hand keeps its own stop (fugue-form.ts OWN_HAND_STOPS): no stretch registration.
   if (oreg && !OWN_HAND_STOPS.has(f.id)) play.famReg = oreg;
   const cls = oreg ? (oreg[0] === "reed" ? "subj" : "other") : sn ? "subj" : other ? "other" : "plain";
   if (cls === "plain") return null;
@@ -132,7 +132,7 @@ export function famBand(f: TouchFugue, cues: SubjectCues, timeAt: (t: number) =>
     if (!sn && (near || (other && lenS >= 0.3))) out.cutS = cap(FAMILY.breathMs, 0.3); /* a breath at the end of a long note under an entry */
   } else if (fam === "organ") {
     const reg = organReg(f, cues, voice, on);
-    if (!OWN_HAND_STOPS.has(f.id)) pl.colour = { reg }; // D2021: the trios' hands keep their stops
+    if (!OWN_HAND_STOPS.has(f.id)) pl.colour = { reg }; // D2022: the trios' hands keep their stops
     cls = reg[0] === "reed" ? "subj" : "other";
     if (!sn && other) out.cutS = Math.min(0.12 * lenS, 0.06);
   }

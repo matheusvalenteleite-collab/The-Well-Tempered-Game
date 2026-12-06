@@ -11,7 +11,7 @@ import { liteTabOf } from "../src/bench/lite.ts";
 await loadExtras();
 const NOTES: Record<string, number> = { "bwv536-1": 635, "bwv536-2": 1774 };
 const IDS = Object.keys(NOTES);
-const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).filter((b) => !b.as).reduce((t, b) => t + b.notes.length, 0); // D2021: a 16′ reed seat (bandVoices .as) is a stop, not notes of the score
+const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).filter((b) => !b.as).reduce((t, b) => t + b.notes.length, 0); // D2022: a 16′ reed seat (bandVoices .as) is a stop, not notes of the score
 
 test("D1849: prelude then fugue, MORE tab only, in the organ-fugues section", () => {
   assert.deepEqual(MORE_BACH.filter((f) => f.id.startsWith("bwv536-")).map((f) => f.id), IDS);

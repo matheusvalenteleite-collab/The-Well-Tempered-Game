@@ -259,7 +259,7 @@ export function withForm(plan: Colour | null, form: Colour | null): Colour | nul
 }
 
 /**
- * D2021: the pieces whose line-up gives each hand its own stop (the organ trio sonatas, BWV 525-530:
+ * D2022: the pieces whose line-up gives each hand its own stop (the organ trio sonatas, BWV 525-530:
  * the right hand the Principal, the left hand the flutes, presets.ts TRIO_B). The form's registration (FORM_REG) would put every
  * manual on one stop and undo it, so on the organ it stands aside there (its level, shelf and room stay). A Set, so a harness's
  * renamed copy of a piece can join it.

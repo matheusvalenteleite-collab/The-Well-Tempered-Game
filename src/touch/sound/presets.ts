@@ -163,14 +163,14 @@ const CU3_FLUTES_4_B = (bass: number) => [["orgFlute", 0.05], ["orgFlute", -0.02
 const OB_FLUTES = [["orgFlute", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
 const OB_REED_SOLO = [["orgTrompete", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
 /**
- * D2021: the six organ trio sonatas (BWV 525-530), each hand its own manual, as Bach wrote them ("a 2 Clav. e Pedale"):
+ * D2022: the six organ trio sonatas (BWV 525-530), each hand its own manual, as Bach wrote them ("a 2 Clav. e Pedale"):
  * TRIO_B the right hand on the Principal 8′, the left hand on the flutes, the pedal Subbass 16′ with Principal 8′; chosen by the owner (6 Dec, "most historically accurate") over
  * a soft-pedal variant C (dropped). Only existing stops.
  */
 export const TRIO_B = [["orgPrincipal", 0.06], ["orgFlute", -0.06], ["orgPedal", 0]] as const;
 export const TRIO_SONATA_IDS = [525, 526, 527, 528, 529, 530].flatMap((n) => [1, 2, 3].map((m) => `bwv${n}-${m}`));
 /**
- * D2021: the big preludes, toccatas and fugues on the five organ fugues' full organ (D1173): the plenum, the lines
+ * D2022: the big preludes, toccatas and fugues on the five organ fugues' full organ (D1173): the plenum, the lines
  * placed apart, the pedal's plenum 3 dB lighter with a Posaune 16′ under it (its own seat, Spec.reed16). By voice count (the pedal last).
  */
 export const PLENO_APART_IDS = ["bwv531-1", "bwv531-2", "bwv533-1", "bwv533-2", "bwv536-1", "bwv536-2", "bwv540-1", "bwv540-2", "bwv549-1", "bwv549-2", "bwv565", "bwv568", "bwv569", "bwv572"] as const;
@@ -385,7 +385,7 @@ export const PRESETS: Preset[] = [
       bwv684: { 4: [["orgFlute", 0.05], ["orgFlute", -0.03], ["orgPrincipal", 0.02], ["orgTrompete", 0, 0.8]] },
       bwv686: { 6: [["orgPleno", 0.08], ["orgPleno", -0.06], ["orgPleno", 0.04], ["orgPleno", -0.02], ["orgPedalPleno", 0.01], ["orgPedalPleno", -0.01]] },
       bwv688: { 3: [["orgFlute", 0.05], ["orgFlute", -0.04, 1.6], ["orgTrompete", 0, 0.8]] },
-      // D2021: the trio sonatas, a colour for each hand (TRIO_B), and the big preludes on D1173's full organ, lines apart.
+      // D2022: the trio sonatas, a colour for each hand (TRIO_B), and the big preludes on D1173's full organ, lines apart.
       ...Object.fromEntries(TRIO_SONATA_IDS.map((id) => [id, { 3: TRIO_B }])),
       ...Object.fromEntries(PLENO_APART_IDS.map((id) => { const n = PLENO_APART_COUNT[id] ?? 4; return [id, { [n]: id === "bwv565" ? PLENO_APART_565 : PLENO_APART[n] }]; })),
     },
