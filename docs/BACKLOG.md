@@ -152,6 +152,7 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - **The solo-voices synth into a Swingle Singers sound** (owner, 6 Dec). Scat voices with personality that rock, jazz and swing, over a jazz background (a rhythm section). Builds on the paused generated-voices work (section 3). As in all bands, the background plays Bach's own lines and adds no notes.
 - **SALSA horns** (owner, 6 Dec): the trumpets should play like salsa trumpeters (punchy attack, bright lead, shakes and falls on long notes, within no-added-notes); try trombones: the classic salsa brass duet is two trombones (Willie Colón, Palmieri's La Perfecta) or trumpet + trombone. A trombone could also give the bass seat the more interesting instrument the owner wanted.
 - **BWV 527/1: the opening much slower than the main part** (owner, 6 Dec). First check the print (Neue Bach-Ausgabe or Bach-Gesellschaft) for a tempo word or section break at the intro; then build a slower tempo for those bars (a tempo map, no notes changed) and put it on a listening page.
+- **Big pieces (Mass, cantatas) arranged for the bands** (owner, 6 Dec, after Et in unum on PSYCH: "a lot of potential"). How a band covers many voices: which lines each instrument takes, doublings, who drops out where, all from Bach's own parts (no added notes). Joins the Mass articulation and colours item; a design job before any build.
 
 ## 5. Standing
 
