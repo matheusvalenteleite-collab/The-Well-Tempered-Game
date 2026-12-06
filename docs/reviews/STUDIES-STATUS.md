@@ -31,6 +31,6 @@ Last updated: 6 Dec (evening).
 **Question.** What must a piece meet to be in the main game (outside MORE BACH), and what should the default sound, tempo and voice be for each piece (x2: the owner's ear picks, measurement suggests; stars; an outside examiner)?
 **Who holds it.** This session, after study 2.
 **Plan.** Draft the standard from existing decisions; measure every piece against it; propose defaults per piece for the owner's ear.
-**State.** Not started.
-**Findings so far.** None yet.
-**Needs the owner.** Nothing yet.
+**State.** Design written: `study-quality/Q1` (rules, 960-piece inventory), `Q2` (design). Waits for the owner.
+**Findings so far.** No code gate for the main game (a hand-kept list; catalogue.json stale). CHORALES (368 main-game pieces) is CC BY-NC-SA, against the project's own "never NC" rule. Outside the WTC, tempo is editorial and sound and voice come from a rule. "Stars" means three things, none recording sound, tempo or voice. Proposal: a machine gate for entry (licence, not provisional, tests, playable part, one `mainGame` field with a test); the owner's ear picks defaults on cards of ~20 pieces; an outside examiner as a fresh session for correctness only.
+**Needs the owner.** Five questions at the end of Q2 (two gates; CHORALES licence; scope of ear cards; examiner; which stars).
