@@ -3,6 +3,18 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, later (filed by CPE Bach)
+- **FLUTE & HARP becomes DEBUSSY:** renamed and reconfigured to feel like a Debussy chamber ensemble (Debussy's Sonata is flute, viola and harp, our top three already). Check how the newly approved bassoon bass fits.
+- **TRAVERSO is not a solo sound:** once the traverso is good, it joins the band ensembles (BAROQUE BAND first) with some protagonism. Drop it as a picker entry.
+- **WIND ENSEMBLE = WIND QUINTET, flute-focused (owner's choice).** No baroque wind band: ZELENKA TRIO is the oboe-and-bassoon ensemble to develop. Start from the hidden WIND QUINTET (trialWinds): replace the horn; use the traverso if the owner approves it; an oboe (and perhaps a bassoon) different from BAROQUE BAND's and ZELENKA's (today the quintet shares its oboe recording with ZELENKA's oboe II). Status: docs/coordinator/notes/wind-ensemble-status.md.
+- **Game Atlas (owner, 6 Dec):** a living database of the game, built from the code so it cannot go stale: instruments first, then pieces, mechanics and rules. Worker Atlas, branch claude/game-atlas.
+- **MORE BACH goes to the main game eventually;** developer mode then gets a new category for pieces the owner isn't ready to release.
+- **Save settings per piece:** the player may lock his own setup for a piece (instrument, tempo, voice, everything), only when he chooses; not automatic.
+- **Grade in 1% steps from 0 to 100,** so beating 91% with 92% feels like progress.
+- **Remove the crowd completely** (one can reach a fugue's end without a tap).
+- **Band in the box: all designs rejected (G/N/S and A/B/C).** Old teams stood down; a fresh top team starts from docs/briefs/BAND-AVATAR-BRIEF.md (the player is the avatar; musicians lined up at the yellow line, music arriving from the right).
+- **Rules review:** his comments part 2 in docs/coordinator/RULES-FEEDBACK-OWNER-2.md; he wants an expert reviewer given real time for it.
+
 ## Owner, 6 Dec (filed by CPE Bach)
 - **Difficulty in five tiers:** Beginner, Easy, Normal, Hard, Expert; every piece recalculated; a change of tempo changes the tier. Needs a worker.
 - **Search with filters** in the revamped piece-selection screen (tier first; others to design): e.g. every Beginner piece, wherever it lives, in one easy list.
