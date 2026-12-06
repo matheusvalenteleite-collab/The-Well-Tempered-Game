@@ -421,7 +421,7 @@ function moreBachSounds(): Record<string, string> {
     // D1144: and its prelude, on the same full organ.
     "bwv552-1": "chamberOrgan",
     // D1155: the organ fugues on PIPE ORGAN, its default registration, until the owner has heard the listening page (the plenum at Chorton; BACH BRASS).
-    ...Object.fromEntries(["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578", "bwv533-1", "bwv533-2", "bwv536-1", "bwv536-2", "bwv565", "bwv568", "bwv720", "bwv723", "bwv724"].map((id) => [id, "chamberOrgan"])),
+    ...Object.fromEntries(["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578", "bwv533-1", "bwv533-2", "bwv536-1", "bwv536-2", "bwv565", "bwv568", "bwv693", "bwv720", "bwv721", "bwv723", "bwv724", "bwv727"].map((id) => [id, "chamberOrgan"])),
     // D1700: the organ trio sonatas on PIPE ORGAN, the default organ until the owner has heard them.
     ...Object.fromEntries([1, 2, 3].flatMap((n) => [`bwv525-${n}`, `bwv526-${n}`, `bwv527-${n}`, `bwv528-${n}`, `bwv529-${n}`, `bwv530-${n}`]).map((id) => [id, "chamberOrgan"])),
     // D1702: the flute trio sonata (1039), two flutes and continuo, on SUPER 16-BIT (its flute and cello, as the concertos) until the owner has heard it.
