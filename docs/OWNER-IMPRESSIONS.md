@@ -4,6 +4,7 @@ The owner's listening impressions, dated and in his words. They inform sound cho
 
 | date | piece | sound | tempo | impression | follow-up |
 |---|---|---|---|---|---|
+| 6 Dec | Trio Sonata 3, first movement (BWV 527/1) | PSYCH | — | "such an incredible piece"; liked it a lot with PSYCH, "as usual". The little intro "ought to be in much slower tempo" than the main part. | starred (docs/owner/STARS.md); BACKLOG: slow intro |
 | 6 Dec | Trio Sonata 1, third movement (BWV 525/3) | DETROIT TECHNO | — | "surprised me as kinda cool and balanced", "though still a bit boring". | none asked; a candidate pairing to keep in mind |
 | 6 Dec | Trio Sonata 3, second movement (BWV 527/2) | STRING CONSORT | — | "worked well as a string consort trio"; but the instrument "requires improvement… it still sounds a bit off, stiff". | BACKLOG: strings in the instrument project (stiffness) |
 | 6 Dec | Chorale prelude BWV 672 | CHORINHO: flute and clarinet on soprano and alto, cavaquinho on tenor, seven-string guitar on bass | — | "sounded cool"; flute and clarinet a duo with "nice interplay again". The cavaquinho "didn't sound like the most ideal choice"; it is "currently a lackluster instrument in the game". He imagines a lot of pick mechanics and rhythmic playing for it. | BACKLOG: cavaquinho's distinctive features (instrument project) |
