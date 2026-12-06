@@ -169,6 +169,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv543-2": { 4: [["s2Trumpet", -0.22], ["s2Trumpet", -0.08], ["s2Tres", 0.24], ["s2Bass", 0.02]] },
     bwv544: { 4: [["s2Trumpet", -0.22], ["s2Trumpet", -0.08], ["s2Tres", 0.24], ["s2Bass", 0.02]] },
     bwv578: { 4: [["s2Trumpet", -0.22], ["s2Trumpet", -0.08], ["s2Tres", 0.24], ["s2Bass", 0.02]] },
+    "bwv533-1": { 5: [["s2Tres", -0.24], ["s2Trumpet", -0.12], ["s2Trombone", -0.02], ["s2Tres", 0.24], ["s2Bass", 0.04]] },
   },
   abbeyRoad: {
     "bwv906-1": { 2: [["a2Guitar", 0], ["a2Guitar", 0]] },
@@ -398,6 +399,8 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv543-2": { 4: [["bandViolin", -0.2, 1.11], ["bandViola", -0.04, 0.85], ["bandViola", 0.16, 1.32], ["bandCello", 0.05]] },
     bwv544: { 4: [["bandViolin", -0.2, 1.11], ["bandViola", -0.04, 0.85], ["bandCello", 0.16, 1.32], ["bandCello", 0.05]] },
     bwv578: { 4: [["bandViolin", -0.2, 1.11], ["bandViola", -0.04, 0.85], ["bandCello", 0.16, 1.32], ["bandCello", 0.05]] },
+    "bwv533-1": { 5: [["bandViola", -0.22, 1.11], ["bandViolin", 0.22, 1.11], ["bandOboe", -0.06, 0.85], ["bandViola", 0.12, 1.32], ["bandCello", 0.04]] },
+    "bwv533-2": { 3: [["bandViolin", -0.18, 1.11], ["bandCello", 0.1, 0.85], ["bandCello", 0.05]] },
   },
   oboeTrio: {
     "bwv1080-07": { 4: [["trioOboe1", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
@@ -510,6 +513,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv543-2": { 4: [["trioOboe1", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
     bwv544: { 4: [["trioOboe1", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
     bwv578: { 4: [["trioOboe1", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
+    "bwv533-1": { 5: [["trioHarpsi", -0.2], ["trioOboe2", 0.2], ["trioHarpsi", -0.08], ["trioBassoon", 0.1], ["trioCello", 0]] },
   },
   bachBrass: {
     "bwv1080-c15": { 2: [["bachHorn", -0.1], ["bachBass", 0.08]] },
@@ -584,6 +588,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     bwv666: { 4: [["bachTrumpet", -0.18], ["bachHorn", -0.06], ["bachTrombone", 0.08], ["bachHorn", 0.12]] },
     bwv667: { 5: [["bachTrumpet", -0.2], ["bachTrumpet", -0.08], ["bachHorn", 0.02], ["bachTrombone", 0.16], ["bachBass", 0.1]] },
     bwv582: { 4: [["bachTrumpet", -0.18], ["bachTrumpet", -0.06], ["bachHorn", 0.08], ["bachBass", 0.12]] },
+    "bwv533-1": { 5: [["bachHorn", -0.2], ["bachTrumpetMute", -0.08], ["bachHorn", 0.02], ["bachTrombone", 0.16], ["bachBass", 0.1]] },
   },
   chorinho: {
     bwv951: { 3: [["c2Cavaco", -0.16], ["c2Bandolim", 0.12], ["c27", -0.04]] },
@@ -625,6 +630,8 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     bwv675: { 3: [["c2Cavaco", -0.16], ["c2Bandolim", 0.12], ["c27", -0.04]] },
     bwv676: { 3: [["c2Cavaco", -0.16], ["c2Bandolim", 0.12], ["c27", -0.04]] },
     bwv688: { 3: [["c2Cavaco", -0.16], ["c2Bandolim", 0.12], ["c27", -0.04]] },
+    "bwv533-1": { 5: [["c2Cavaco", -0.2], ["c2Clarinet", -0.08], ["c2Bandolim", 0.1], ["c2Cavaco", 0.24], ["c27", -0.04]] },
+    "bwv533-2": { 3: [["c2Cavaco", -0.16], ["c2Bandolim", 0.12], ["c27", -0.04]] },
   },
   bossaNova: {
     "bwv1080-c15": { 2: [["b2Guitar", -0.1], ["b2Guitar", 0.06]] },
@@ -669,6 +676,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     bwv665: { 5: [["b2Flute", -0.12], ["b2Rhodes", 0.16], ["b2Guitar", -0.2], ["b2Guitar", 0.04], ["b2Bass", -0.02]] },
     bwv666: { 4: [["b2Flute", -0.12], ["b2Rhodes", 0.16], ["b2Guitar", 0.04], ["b2Guitar", -0.02]] },
     "bwv552-1": { 5: [["b2Flute", -0.12], ["b2Rhodes", 0.16], ["b2Guitar", -0.2], ["b2Guitar", 0.04], ["b2Bass", -0.02]] },
+    "bwv533-1": { 5: [["b2Guitar", -0.12], ["b2Rhodes", 0.16], ["b2Sax", -0.2], ["b2Guitar", 0.04], ["b2Bass", -0.02]] },
   },
   fluteHarp: {
     "bwv1080-c15": { 2: [["seaHarp", -0.14], ["seaCello", 0.12]] },
@@ -707,6 +715,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv232-27": { 9: [["seaFlute", 0.45], ["seaViola", 0.3375], ["seaHarp", 0.225], ["seaHarp", 0.1125], ["seaHarp", 0], ["seaHarp", -0.1125], ["seaHarp", -0.225], ["seaCello", -0.3375], ["seaCello", -0.45]] },
     bwv666: { 4: [["seaFlute", -0.18], ["seaViola", 0.1], ["seaHarp", -0.04], ["seaHarp", 0.18]] },
     bwv542: { 4: [["seaFlute", -0.18], ["seaHarp", 0.1], ["seaHarp", -0.04], ["seaCello", 0.18]] },
+    "bwv533-1": { 5: [["seaHarp", -0.18], ["seaViola", 0.1], ["seaHarp", -0.06], ["seaHarp", 0.04, 0.9], ["seaCello", 0.18]] },
   },
   orchestraOrgan: {
     "bwv1080-07": { 4: [["orViolin1", -0.24], ["orViola", -0.08], ["orViola", 0.08], ["orCello", 0.24]] },
@@ -816,6 +825,8 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv543-2": { 4: [["orViolin1", -0.24], ["orViola", -0.08], ["orViola", 0.08], ["orCello", 0.24]] },
     bwv544: { 4: [["orViolin1", -0.24], ["orViola", -0.08], ["orCello", 0.08], ["orCello", 0.24]] },
     bwv578: { 4: [["orViolin1", -0.24], ["orViola", -0.08], ["orCello", 0.08], ["orCello", 0.24]] },
+    "bwv533-1": { 5: [["orViola", -0.24], ["orViolin2", -0.1], ["orViola", 0.04], ["orViola", 0.14, 0.92], ["orCello", 0.24]] },
+    "bwv533-2": { 3: [["orViolin1", -0.2], ["orCello", 0.06], ["orCello", 0.2]] },
   },
   stringConsort: {
     "bwv1080-13i": { 3: [["consViola", -0.2], ["consViola", 0.04], ["consCello", 0.2]] },
@@ -895,6 +906,8 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     bwv542: { 4: [["consViolin", -0.24], ["consCello", -0.08], ["consCello", 0.08], ["consCello", 0.24]] },
     bwv544: { 4: [["consViolin", -0.24], ["consViolin", -0.08], ["consCello", 0.08], ["consCello", 0.24]] },
     bwv578: { 4: [["consViolin", -0.24], ["consViolin", -0.08], ["consCello", 0.08], ["consCello", 0.24]] },
+    "bwv533-1": { 5: [["consViola", -0.24], ["consViolin", -0.12], ["consViola", 0], ["consViola", 0.12], ["consCello", 0.24]] },
+    "bwv533-2": { 3: [["consViolin", -0.2], ["consCello", 0.04], ["consCello", 0.2]] },
   },
   trialWinds: {
     "bwv1080-07": { 4: [["trialFlute", -0.2], ["trialClarinet", -0.07], ["trialClarinet", 0.07], ["trialBassoon", 0.2]] },
@@ -1085,6 +1098,8 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv543-2": { 4: [["trialFlute", -0.2], ["trialClarinet", -0.07], ["trialHorn", 0.07], ["trialBassoon", 0.2]] },
     bwv544: { 4: [["trialFlute", -0.2], ["trialClarinet", -0.07], ["trialHorn", 0.07], ["trialBassoon", 0.2]] },
     bwv578: { 4: [["trialFlute", -0.2], ["trialClarinet", -0.07], ["trialHorn", 0.07], ["trialBassoon", 0.2]] },
+    "bwv533-1": { 5: [["trialHorn", -0.22], ["trialOboe", -0.08], ["trialClarinet", 0.08], ["trialHorn", 0.22], ["trialBassoon", 0.14]] },
+    "bwv533-2": { 3: [["trialOboe", -0.18], ["trialHorn", 0], ["trialBassoon", 0.18]] },
   },
   super16: {
     "bwv1080-c15": { 2: [["s16Harpsi", 0.25], ["s16Bassoon", -0.1]] },
@@ -1150,6 +1165,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     bwv542: { 4: [["s16Violin", 0.25], ["s16Harpsi", -0.25], ["s16Harpsi", 0.12], ["s16Bassoon", 0]] },
     bwv544: { 4: [["s16Violin", 0.25], ["s16Harpsi", -0.25], ["s16Harpsi", 0.12], ["s16Bassoon", 0]] },
     bwv578: { 4: [["s16Violin", 0.25], ["s16Harpsi", -0.25], ["s16Harpsi", 0.12], ["s16Bassoon", 0]] },
+    "bwv533-1": { 5: [["s16Harpsi", 0.25], ["s16Flute", -0.3, 0.84], ["s16Harpsi", 0.1], ["s16Strings", -0.12, 0.94], ["s16Bassoon", 0]] },
   },
   soloVoices: {
     "bwv1080-05": { 4: [["singS", -0.18], ["singS2", -0.06], ["singT", 0.06], ["singB", 0.18]] },
@@ -1268,6 +1284,8 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     bwv688: { 3: [["singS", -0.15], ["singB", 0], ["singB", 0.15]] },
     bwv542: { 4: [["singS", -0.18], ["singA", -0.06], ["singB", 0.06], ["singB", 0.18]] },
     bwv544: { 4: [["singS", -0.18], ["singA", -0.06], ["singB", 0.06], ["singB", 0.18]] },
+    "bwv533-1": { 5: [["singA", -0.2], ["singS2", -0.1], ["singA", 0], ["singT", 0.1], ["singB", 0.2]] },
+    "bwv533-2": { 3: [["singS", -0.15], ["singB", 0], ["singB", 0.15]] },
   },
   harpsichordSampled: {
     "bwv232-01": { 13: [["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0], ["harpsiSampled", 0]] },
@@ -1366,6 +1384,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv232-23": { 20: [["jqVibes", 0.45], ["jqVibes", 0.4026], ["jqVibes", 0.3553], ["jqVibes", 0.3079], ["jqVibes", 0.2605], ["jqPiano", 0.2132], ["jqPiano", 0.1658], ["jqPiano", 0.1184], ["jqVibes", 0.0711], ["jqPiano", 0.0237], ["jqPiano", -0.0237], ["jqVibes", -0.0711], ["jqPiano", -0.1184], ["jqPiano", -0.1658], ["jqPiano", -0.2132], ["jqPiano", -0.2605], ["jqPiano", -0.3079], ["jqPiano", -0.3553], ["jqBass", -0.4026], ["jqBass", -0.45]] },
     "bwv232-27": { 9: [["jqVibes", 0.45], ["jqPiano", 0.3375], ["jqPiano", 0.225], ["jqPiano", 0.1125], ["jqPiano", 0], ["jqPiano", -0.1125], ["jqPiano", -0.225], ["jqBass", -0.3375], ["jqBass", -0.45]] },
     bwv666: { 4: [["jqVibes", -0.18], ["jqPiano", 0.12], ["jqPiano", 0.2], ["jqPiano", 0.04]] },
+    "bwv533-1": { 5: [["jqPiano", -0.18], ["jqPiano", 0.1], ["jqPiano", 0.16], ["jqPiano", 0.22], ["jqBass", 0.04]] },
   },
   krautrock: {
     "bwv988-23": { 4: [["k2Fuzz", 0], ["k2Synth", -0.1], ["k2Fuzz", 0], ["k2Moog", 0]] },
@@ -1389,5 +1408,6 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv232-22b": { 17: [["k2Tron", 0.45], ["k2Tron", 0.3937], ["k2Tron", 0.3375], ["k2Synth", 0.2813], ["k2Tron", 0.225], ["k2Synth", 0.1688], ["k2Synth", 0.1125], ["k2Tron", 0.0563], ["k2Synth", 0], ["k2Clean", -0.0563], ["k2Tron", -0.1125], ["k2Synth", -0.1688], ["k2Clean", -0.225], ["k2Clean", -0.2813], ["k2Fuzz", -0.3375], ["k2Moog", -0.3937], ["k2Moog", -0.45]] },
     "bwv232-23": { 20: [["k2Tron", 0.45], ["k2Tron", 0.4026], ["k2Tron", 0.3553], ["k2Synth", 0.3079], ["k2Tron", 0.2605], ["k2Synth", 0.2132], ["k2Synth", 0.1658], ["k2Synth", 0.1184], ["k2Tron", 0.0711], ["k2Synth", 0.0237], ["k2Clean", -0.0237], ["k2Tron", -0.0711], ["k2Synth", -0.1184], ["k2Synth", -0.1658], ["k2Clean", -0.2132], ["k2Clean", -0.2605], ["k2Fuzz", -0.3079], ["k2Fuzz", -0.3553], ["k2Moog", -0.4026], ["k2Moog", -0.45]] },
     bwv657: { 4: [["k2Fuzz", 0], ["k2Synth", -0.1], ["k2Fuzz", 0], ["k2Moog", 0]] },
+    "bwv533-1": { 5: [["k2Fuzz", 0], ["k2Synth", -0.1], ["k2Clean", 0], ["k2Fuzz", 0], ["k2Moog", 0]] },
   },
 };
