@@ -172,6 +172,11 @@ The owner answered all 28 page-1 lines (verbatim in dev's BACKLOG). He also set 
      - tutorial (teach) after the game settles.
 5. **Atlas:** after his Tabs/Desk pick.
 
+### Owner, 6 Dec (later)
+- tn settled differently: BWV numbers come back, small, beside the invented names on the 48 cards. The no-BWV test gets replaced. It goes to the first builder that frees up.
+- f3 dropped.
+- Free breath: right direction (the oboe is close to a player, the traverso less so). Refine both and make a new machine-checked listening page before it ships; this goes with step 3.
+
 ## 3. Order and dependencies
 
 ```
