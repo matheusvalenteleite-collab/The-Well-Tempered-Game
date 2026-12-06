@@ -67,3 +67,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec ~07:05 (coordinator, owner: "import more if anything still hasn't"):** D1865-D1879 claimed for Forkel 3 (Sonnet: import batch 4b, non-organ groups, branch claude/batch4b-imports). Sweelinck (source hunt, report only) uses none. Next free: D1880.
 **6 Dec ~07:08 (coordinator, owner approved an Opus job):** D1880-D1889 claimed for Praetorius (Opus 5.5: instrument project, next instruments, branch claude/instrument-next). Next free: D1890.
 **6 Dec ~07:09 (coordinator, owner: yes to the page-reading trial):** D1890-D1894 claimed for Naumann (Sonnet: OMR trial on BWV 912, branch claude/omr-trial). Next free: D1895.
+**6 Dec ~09:10 (lead designer, Opus, CPE Bach's go-ahead):** D1895-D1914 claimed for the lead designer (BAND IN THE BOX + four new electronic sounds, branch claude/lead-designer). Next free: D1915.
