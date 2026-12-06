@@ -3,6 +3,7 @@
 ## 6 Dec ~13:00: SONNET COORDINATOR REVERTED (owner). Coordinator is Opus again (CPE Bach 4, session_01G74UPEjH1SfMRsWSjm8SrS). Three Opus sessions now run with the owner's permission: coordinator + two study leads. Sonnet CPE Bach 3 stopped; its builder Telemann (session_01G74UPF3LTTYyJwUGv4yBJe: BWV on the 48's cards + retirements) continues and reports to the coordinator. Study lead 2 posted its plan; 4 Sonnet helpers running.
 
 - ~13:50: Atlas Tabs builder started: Gerber (Sonnet, session_01G74UPDSBa5nMgwormVbsRW, branch claude/atlas-tabs), reports to coordinator; coordinator republishes the page. Ear queue done: 4 of 5 pages already answered; only "ornaments at will" (live since 3.81, never heard) left, published https://claude.ai/artifact/PEoCD1uavpj7xMmdMseKFK (branch claude/ear-queue). Correction to owner: Atlas was ~40% (design done), not 60%.
+- ~13:52: Lead 1 confirmed deep studies only (legato → scoring → WP12). Free breath parked on claude/free-breath-2 (page BxJikEQ8UxRc9XD7papDpL, not for owner). It withdrew a BWV job it had sent "builder 1"; BWV on the 48 stays with Telemann; the "i1-i5 page" is now the coordinator's (check what it is).
 
 ## HANDOVER 6 Dec ~12:15 (owner approved restructure: "yes")
 **Why:** the owner felt the review lost focus ("i'm not even sure of what's going on") and that instrument work leaked into the review (free breath sent to the review lead: MISSES.md). Restructure:
