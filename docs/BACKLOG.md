@@ -3,6 +3,15 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, how the Atlas should work (desktop first; filed by CPE Bach)
+Sent to the review's sub-coordinator as the brief for the Atlas redesign (last stage of the review). The owner's words, condensed:
+- **Opens on the BWV list**, 1 to the last, compact, every item clickable.
+- **Category dividers** (e.g. Chorales), subtle, foldable; **closed by default**, each title showing its BWV range.
+- **Clicking opens a popup box**: big but not fullscreen, closed by clicking outside it (the list stays visible around it).
+- **Inside a piece's box**: info packed in separate compartments, not wordy; clickable things open their own boxes or lead to other places (new tabs or stacked boxes: the professionals choose).
+- **A second page, Instruments**, switchable: perhaps a paper document under the first (an old desk with papers and spreadsheets), perhaps sleek browser-style tabs. Compact; the game's instruments grouped as playable instruments or bands, opening into their sub-instruments.
+- **Computer first**; phone layout is a later task.
+
 ## Owner, 6 Dec, verdicts on the four new sounds (lead designer's page; filed by CPE Bach)
 Source: the lead designer's branch claude/lead-designer (not merged: its decision numbers D1895/D1896 collide with dev and presets.ts conflicts; renumber and merge dev in first).
 - **MINIMAL: approved ("sounds good and is very promising. Thumbs up").** Bring it into the sound picker when a builder is free (merge from claude/lead-designer after renumbering).
