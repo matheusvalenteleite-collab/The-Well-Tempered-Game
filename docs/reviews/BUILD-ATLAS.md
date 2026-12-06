@@ -23,3 +23,4 @@ The owner, 6 December, after hearing the first LISTEN tab (Atlas version 5): LIS
 - **ADVANCED**, opened by an "Advanced" button inside LISTEN: full, Ableton-like control over the voices and their sounds, including sub-instruments from other sources (any sound's instruments on any voice, not only the current sound's). The per-voice mixer and the layering move here.
 - **Drums** (owner, 6 Dec, added to the brief): their own control, separate from the instruments and independent of them. SIMPLE: a basic drums control (on/off, perhaps a style). ADVANCED: fuller drum control.
 - **Plan and mock-up first**, shown to the owner for approval, before any build.
+- **Layout** (owner, 6 Dec): the player controls (play/pause, seek bar, tempo) sit on top, above the instrument choice and other less relevant settings.
