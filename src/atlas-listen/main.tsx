@@ -21,7 +21,7 @@ import { barAt, fugueById, loadExtras } from "../touch/fugue.ts";
 import { inkOf } from "../touch/voice-inks.ts";
 import { ListenEngine, type ListenState } from "./engine.ts";
 import { installPacks } from "./assets.ts";
-import { bwvOf, listenGroups } from "./pieces.ts";
+import { bwvOf, listenGroups, whereInGame } from "./pieces.ts";
 import { buildTree } from "./browse.ts";
 import { Browser } from "./browser.tsx";
 import { DRUMS, LevelMixer, type Lane } from "./levels.tsx";
@@ -228,6 +228,7 @@ function App() {
             </div>
             <SeekBar f={f} pos={pos} seek={(t) => engine.seek(t)} ink={inkOf(st.voice, f.voices.length)} />
             {note && <p className="al-note">{note}</p>}
+            <p className="al-where-game">{whereInGame(f.id)}</p>
             <p className="al-foot">
               The game's own LISTEN: its sounds, its band, its tempo (×1 is the game's). {RATE_MIN}× to {RATE_MAX}×.
             </p>

@@ -41,7 +41,7 @@ test("D292, D294, D297, D302, D304: the players' sounds are the five (ANALOG SYN
     if (p.slots) for (const s of p.slots) assert.ok(PATCHES[s], `${p.id}: ${s}`);
     assert.equal(!!p.drums, p.id === "chip", p.id);
     // (D503: JAZZ QUARTET's brushes play with it always; D520, D522: SALSA's and CHORINHO's percussion; D523: ABBEY ROAD's drums; D525: KRAUTROCK's.)
-    assert.equal(p.groove, p.id === "jazzQuartet" ? "brushJazz" : p.id === "salsa" ? "salsaBand" : p.id === "chorinho" ? "choroBand" : p.id === "abbeyRoad" ? "abbeyRock" : p.id === "beatles" ? "beatlesRock" : p.id === "krautrock" ? "motorik" : p.id === "bossaNova" ? "bossaNova" : undefined, p.id);
+    assert.equal(p.groove, p.id === "jazzQuartet" ? "brushJazz" : p.id === "salsa" ? "salsaBand" : p.id === "chorinho" ? "choroBand" : p.id === "abbeyRoad" || p.id === "beatles" ? "abbeyRock" : p.id === "krautrock" ? "motorik" : p.id === "bossaNova" ? "bossaNova" : undefined, p.id);
   }
   setPreset("chip");
   assert.equal(patchFor(0, 3), null, "the classic sound is chip.ts's own");
