@@ -1,7 +1,7 @@
 # Studies: legato, scoring, quality standard (status)
 
 Study lead: Opus session on branch `claude/rules-controls-review` (decision block D1951-D1960). Study only: nothing is built in the game from here. Helper findings go in `docs/reviews/study-legato/`, `study-scoring/`, `study-quality/`. Ornaments (WP9) and lift (WP10) are the other study lead's: `docs/reviews/STUDY-ORNAMENTS-LIFT-STATUS.md` on `claude/study-ornaments-lift`.
-Last updated: 6 Dec (afternoon).
+Last updated: 6 Dec (evening).
 
 ## Study 1: legato and the thumbs (WP8 + p2) — first
 
@@ -13,9 +13,9 @@ Last updated: 6 Dec (afternoon).
 3. *Thresholds measured* (helper): today's values against thumb reach and speed at 932×430 and 667×375; index fingers vs thumbs; which buttons sit where a thumb lands.
 4. *Design* (me): options, each checked against the rules (legato = thumb to thumb, never hold-and-lift; classical instruments play only as their players can).
 5. Prototypes on a listening and feel page, built by the coordinator's builders when the owner says yes.
-**State.** Steps 1-3 starting (helpers).
-**Findings so far.** None yet.
-**Needs the owner.** Nothing yet.
+**State.** Steps 1-4 done: `study-legato/L1` (code), `L2` (practice), `L3` (thresholds), `L4` (design). Step 5 waits for the owner.
+**Findings so far.** On strings, voices and winds a slide is already a slur and a hand-over a re-attack. On harpsichord, organ, piano and harp a slide is an ornament (coulé, mordent...), so mixing there mixes ornamented and plain joins. Only hand-overs are judged; four different windows decide "joined". D1951 is not in the code; the consort buttons (2 mm high) are the likeliest stray-note source.
+**Needs the owner.** L4's four questions: adopt slide = slurred / hand-over = re-attacked legato / lift = detached on every instrument; take ornaments off the ordinary slide; judge both alike or neither; approve the touch measurement and the consort-button fix. Then a listening and feel page.
 
 ## Study 2: scoring (WP11; f2 with g1)
 
