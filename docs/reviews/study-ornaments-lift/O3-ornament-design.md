@@ -9,6 +9,8 @@ Builds on O1 (code trace) and O2 (practice and other instruments).
 4. **No way back midway:** on a *printed* trill, once it stops it cannot start again in that note (the printed path has no re-arm). On a free trill it can, but only with a fresh 2-3 rock gesture, which is often read as "late" and comes out a turn or a mordent instead.
 5. **A finding for the owner:** on his own line on a phone, a printed ornament plays only if he shakes; tapped plainly, the note stays plain (D278, "on a phone the ornament is the player's"; the band and computer keys always play the print). This is by design, but it sits uneasily beside "written trills are always played": he should confirm which he wants.
 
+**Standing rule since D1961 (owner, 6 Dec): every ornament, existing or new, is made while the note is held; a lift never makes one.** All proposals below act on a held note.
+
 ## Proposals (each keeps: no added notes beyond the ornament the player asks for or the print gives; no words drawn; works for both thumbs at 932x430 and 667x375 because none needs more travel than today's shake)
 - **P1. A trill with momentum (the main cure for fatigue).** Once a trill is begun, each rock buys it time (about half a beat, at most 500 ms) instead of the trill dying 250 ms after the last rock. A slow, relaxed rock every half-beat keeps it going; stopping or lifting ends it with a clean landing on the main note. The player still decides how long it lasts; it simply costs a quarter of the motion.
 - **P2. Back into the trill midway.** A settled trill, printed or free, restarts on the first two rocks within the same note (no fresh early-read, so it cannot be misread as a mordent or a turn). The owner accepted this on the explain page (6 Dec).
