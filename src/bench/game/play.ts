@@ -139,6 +139,11 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
   const pid = preset().id;
   const fam = exprFamily(pid);
   const kbSlide = MECH.glenn && slide && isKeyboard(pid);
+  // Page-only (the legato listening page): C's re-attacked hand-over and slur, set by the page, never by a game setting.
+  const lc = (globalThis as { __legatoC?: { slide?: boolean; hand?: boolean } }).__legatoC;
+  const cNoOrn = !(v.ok && self.ornaments.has(`${self.voiceOf(h.k, i)}:${notes[i].on}`));
+  const cSlide = !!lc?.slide && slide && cNoOrn;
+  const cHand = !!lc?.hand && !slide;
   // D424: the owner's touches, each its own sound on strings, voices and synths (glenn.ts touchFamily,
   // joinedSound): SET-AND-RELEASE (a pull-off, a hold-over's resolution) and a SLIDE the slur (the same
   // bow, one vowel, the mono-synth legato); a JOIN, HANDOFF or OVERLAP a new bow, a soft new syllable, a
@@ -172,6 +177,7 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
   // D385: the piano's line: the reading's level (a whole-piece reading's printed dynamics, its phrase arcs and
   // palette), the thumb's zone about it (touch-expr.ts pianoDb), a reading's accent weighted in the strong zone.
   // D425: the touch's strike (the hard tap), given to the first note it sounds (a slide or a lift strikes nothing).
+  if ((cSlide || cHand) && fam === "piano") expr = { ...expr, level: (expr.level ?? 1) * (cSlide ? 0.7 : 0.85) };
   const strike = !slide && !h.strikeUsed && self.gesture !== "pull-off" && self.gesture !== "press" ? h.strike : undefined;
   if (strike) h.strikeUsed = true;
   const byTap = !!strike && strike.value !== null && !dynAns;
@@ -220,7 +226,7 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
       for (const sd of o.sounds) sd.stop(now + HARP_GLISS.ringS);
       o.sounds = [];
     }
-    const play: Play = { ...expr, legato: true };
+    const play: Play = { ...expr, legato: true, ...(cSlide ? { soft: Math.max(expr.soft ?? 0, GLENN.rearticSoft) } : {}) };
     h.sounds = [self.touchNote(pitches[0], now, HOLD_MAX, sv?.v ?? voiceV, play)];
     h.tone = { v: sv?.v ?? voiceV, play };
     self.tap?.({ kind: "drag", tick: self.now, track: h.k, i, side: h.side, from: h.midi, to: pitches[0], how: h.harp?.done ? "gliss" : "pluck", ...(h.harp?.done ? { fill: h.harp.notes.slice(0, h.harp.done) } : {}), dragMs: h.dragMs ?? 0 });
@@ -239,7 +245,7 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
     else h.sounds[0].glide?.(pitches[0]);
   } else {
     // D376 (MECH.glenn): a keyboard's slide strikes the next note (no bend); the note slid from rings into it (the slur's ring).
-    const ownRing = kbSlide ? self.chip.ctx.currentTime + slurRingS(pid) : undefined;
+    const ownRing = kbSlide ? self.chip.ctx.currentTime + (cSlide ? (fam === "plucked" ? GLENN.overHoldS.plucked : fam === "organ" ? 0 : slurRingS(pid)) : slurRingS(pid)) : undefined;
     for (const sd of h.sounds) if (ownRing !== undefined) sd.stop(ownRing);
     else sd.stop();
     // Joined to the note the other thumb still holds: that one gives way. D318: and to the note let go
@@ -362,7 +368,7 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
     } else {
       // D376 (MECH.glenn): on a voice or a wind, two thumbs re-articulate (a soft new syllable or tongue); a slide glides.
       // D424: not on a SET-AND-RELEASE (the slur on one vowel: no consonant, no new onset).
-      const rearticulate = MECH.glenn && fam === "sung" && !slide && legato && !piano && !(touchFam && setRelease);
+      const rearticulate = MECH.glenn && (fam === "sung" || cHand) && !slide && legato && !piano && !(touchFam && setRelease);
       const play: Play = rearticulate ? { ...expr, legato: false, soft: Math.max(expr.soft ?? 0, GLENN.rearticSoft) } : joinPlay(expr, legato);
       // D1063: the guitar's left hand on a join (the note before held by the other thumb, or let go within the legato gap).
       const gLh = gJoin && legato ? lhOf(gFrom ?? (pv >= 0 && notes[pv].state === "hit" ? notes[pv].midi : undefined), pitches[0], setRelease) : null;
