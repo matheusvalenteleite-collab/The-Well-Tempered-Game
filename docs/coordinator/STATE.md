@@ -54,3 +54,4 @@
 - Owner's ways: tap cards for questions, plain-text trees with percentages, strong positions, verified CPE Bach quotes only (CPE-BACH-VOICE.md 20-28), no D-numbers/ms/dB to him.
 
 **16:30 owner:** suites import (D1540) is on dev, not live. Owner chose to WAIT: release 3.84 = suites + audible bow together, after he has heard Pisendel 4's moving-bow fix page. Kirnberger finished and stopped.
+- 13:28 Legato page answered (EomiUEzA7ZkjYoPRm722iD): all joins yes on 8 instruments; keyboards+harp keep today's slide (T) where no ornament; build as heard: yes. Relayed to lead 1 for row + spec amend. Lift plan L4 (lead 2) approved to build page with conditions.
