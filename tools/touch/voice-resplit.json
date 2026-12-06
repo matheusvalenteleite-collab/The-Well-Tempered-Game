@@ -1,0 +1,57 @@
+{
+ "bwv637": {
+  "names": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "defaultVoice": 1
+ },
+ "bwv939": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   1,
+   2
+  ]
+ },
+ "bwv902-2": {
+  "names": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "bwv988-29": {
+  "names": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   1,
+   2,
+   3
+  ]
+ }
+}

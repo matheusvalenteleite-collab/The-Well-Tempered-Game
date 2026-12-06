@@ -568,5 +568,17 @@
    0,
    3
   ]
+ },
+ "bwv827-6": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   1,
+   2
+  ]
  }
 }

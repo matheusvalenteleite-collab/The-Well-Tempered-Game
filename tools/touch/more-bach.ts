@@ -4797,8 +4797,34 @@ export function rhythmFromMidi(s: Spec, r: Read, at: NonNullable<Spec["rhythmFro
   return moved;
 }
 
-export function build(s: Spec) {
-  const r = s.xml ? readXmlPiece(s) : readPiece(s);
+/**
+ * Voice split, round 2 (D2011): a piece whose edition does not follow its lines (a staff holding two lines, a part with block
+ * chords) is re-split after the build, note by note: tools/touch/voice-resplit.json names each such piece's lines and the lines a player takes, and
+ * tools/touch/voice-resplit/<id>.json gives each note's line (its codes, the notes of all the built voices in RESPLIT_ORDER; 10 + v a chord tone sounding
+ * as line v's band-only note, D1144). Written and checked by tools/touch/voice-resplit.ts: no note added or left out.
+ */
+const RESPLIT: Record<string, { names: string[]; playable?: number[]; defaultVoice?: number }> = existsSync(new URL("./voice-resplit.json", import.meta.url)) ? JSON.parse(readFileSync(new URL("./voice-resplit.json", import.meta.url), "utf8")) : {};
+export const RESPLIT_PROBE = { off: false };
+export const RESPLIT_ORDER = (p: { n: Note; vi: number }, q: { n: Note; vi: number }) => p.n[0] - q.n[0] || q.n[2] - p.n[2] || q.n[1] - p.n[1] || p.vi - q.vi;
+function resplit(s: Spec, r: Read): void {
+  const cfg = RESPLIT[s.id];
+  const all = r.voices.flatMap((v, vi) => v.map((n) => ({ n, vi }))).sort(RESPLIT_ORDER);
+  const { codes } = JSON.parse(readFileSync(new URL(`./voice-resplit/${s.id}.json`, import.meta.url), "utf8")) as { codes: number[] };
+  if (codes.length !== all.length) throw new Error(`${s.id}: the re-split has ${codes.length} notes, the build ${all.length}`);
+  const out = cfg.names.map(() => [] as Note[]);
+  all.forEach(({ n }, i) => {
+    const c = codes[i];
+    const banded = c >= BAND_CODE;
+    if (banded) BAND_ONLY.add(n);
+    out[banded ? c - BAND_CODE : c].push(n);
+  });
+  r.voices = out.map(sortVoice);
+}
+
+export function build(s0: Spec) {
+  const rs = RESPLIT[s0.id];
+  const s: Spec = rs && !RESPLIT_PROBE.off ? { ...s0, voiceNames: rs.names, playable: rs.playable, defaultVoice: rs.defaultVoice } : s0;
+  const r = s0.xml ? readXmlPiece(s0) : readPiece(s0);
   if (s.fixes) applyFixes(r, s.fixes);
   if (s.endAtLastNote) r.length = Math.max(...r.voices.flat().map((n) => n[0] + n[1]));
   if (s.canonJoin) {
@@ -4809,6 +4835,7 @@ export function build(s: Spec) {
   if (s.mutopiaSigns) applyMutopiaSigns(s, r);
   if (s.rhythmFromMidi) rhythmFromMidi(s, r, s.rhythmFromMidi);
   if (s.ret) applyReturn(r, s.ret);
+  if (rs && !RESPLIT_PROBE.off) resplit(s, r);
   // D1129: the metre changes (Spec.meters), each at its bar's tick; the first is the piece's meter.
   const meters = s.meters?.map((m) => {
     const on = r.bars.find((b) => b.n === m.bar)?.on;

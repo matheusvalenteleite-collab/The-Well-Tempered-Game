@@ -91,7 +91,9 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
     - MORE BACH restructure layout A built (Kirnberger, merged)
     - Also **voice-count survey fixes** (below).
 
-**Voice-count survey fixes** (queued for a builder): branch claude/voice-count-survey 67212019, docs/reports/VOICE-COUNT-SURVEY.md: **25 certain, 13 probable** pieces whose voice count is wrong. Part of item 9's quality.
+**Voice split round 2** (D2011, D2012; branch claude/voice-split-round2, on dev 6 Dec): BWV 998 needs no split; 827-6, 637, 939, 902-2, 988-29 re-split by line; 721 left as it was. **Human check owed:** 637 and 939 (band-only above 3%), 988-29 (leaps and hand-overs against the print), 944-1 (block chords). Triage: docs/reviews/VOICE-SPLIT-ROUND2.md. Counts toward the voice-count survey below.
+
+**Voice-count survey fixes** (queued for a builder; round 2 above did the suites, 998 and the first re-splits): branch claude/voice-count-survey 67212019, docs/reports/VOICE-COUNT-SURVEY.md: **25 certain, 13 probable** pieces whose voice count is wrong. Part of item 9's quality.
 
 **Atlas movements** (owner 6 Dec): for multi-movement works the Atlas shows movements held vs total (for example "3 of 6"). Atlas builder; no session yet. Atlas itself: TABS layout chosen 6 Dec, desktop first, phone later (brief verbatim in the archive).
 
@@ -148,6 +150,8 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - Tests owed (Sonnet): three unguarded rules (no words in play, invented names only for WTC, listen-first); thumb-reach.cjs intro dismissal robust; automatic balance under extreme play.
 - **Passacaglia BWV 582 in the famous piano four-hands transcription** (owner, 6 Dec: "at some point"). Which transcription, its arranger and a licensed source to confirm first. The game's rule is whole works with no added notes, and an arranger's piano text is not Bach's organ text. So it enters as that arranger's published version, labelled as such, with every note taken from the print. Four hands also means four parts to share between player and band.
 - **The solo-voices synth into a Swingle Singers sound** (owner, 6 Dec). Scat voices with personality that rock, jazz and swing, over a jazz background (a rhythm section). Builds on the paused generated-voices work (section 3). As in all bands, the background plays Bach's own lines and adds no notes.
+- **SALSA horns** (owner, 6 Dec): the trumpets should play like salsa trumpeters (punchy attack, bright lead, shakes and falls on long notes, within no-added-notes); try trombones: the classic salsa brass duet is two trombones (Willie Colón, Palmieri's La Perfecta) or trumpet + trombone. A trombone could also give the bass seat the more interesting instrument the owner wanted.
+- **BWV 527/1: the opening much slower than the main part** (owner, 6 Dec). First check the print (Neue Bach-Ausgabe or Bach-Gesellschaft) for a tempo word or section break at the intro; then build a slower tempo for those bars (a tempo map, no notes changed) and put it on a listening page.
 
 ## 5. Standing
 
