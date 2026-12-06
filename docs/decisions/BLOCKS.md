@@ -79,3 +79,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec (review builder):** D1951-D1960 entered in docs/decisions/D1900-D1999.md. Next free: D1961.
 **6 Dec ~12:10 (coordinator, CPE Bach 2):** D1961-D1970 claimed for the ornaments + lift study lead (Opus, branch claude/study-ornaments-lift). Next free: D1971.
 **6 Dec (Atlas desktop, builder 2):** D1971 used (desktop Tabs Atlas, claude/atlas-desktop). Next free: D1972.
+**6 Dec (Gerber, no re-land):** D1961-D1962 entered in docs/decisions/D1900-D1999.md (carried from claude/study-ornaments-lift). Next free: D1972 stays as above.

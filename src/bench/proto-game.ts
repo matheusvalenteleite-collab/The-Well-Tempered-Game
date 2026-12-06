@@ -1464,7 +1464,7 @@ export class ProtoGame {
    * computer's keys. True while a shake owns the thumb (no slide meanwhile).
    */
   freeShake(h: Held, c: Contact, t: number): boolean {
-    if (!this.freeReadable(h)) return false;
+    if (h.reland || !this.freeReadable(h)) return false; // D1961: a re-landed touch reads no ornament
     const i = h.note;
     const n = this.tracks[h.k].notes[i];
     if (!h.free || h.free.note !== i) h.free = { r: this.freeReader(h.ax, h.ay, h.strikeMs ?? this.evMs()), note: i, legs: 0 };

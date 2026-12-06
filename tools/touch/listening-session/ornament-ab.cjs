@@ -11,7 +11,6 @@ const mordent = (at) => ({ at, steps: [leg(7, 40), leg(-7, 40)] });
 const CLIPS = {
   start:  { title: 'Mordent right at the start', per: { 1: [mordent(0)], 3: [mordent(0)], 6: [mordent(0)] } },
   middle: { title: 'Mordent in the middle of the note', per: { 1: [mordent(250)], 3: [mordent(300)], 6: [mordent(250)] } },
-  reland: { title: 'Mordent, let go, mordent again', per: { 3: [mordent(0), { lift: 140, rest: 80 }, mordent(0)] } },
   twice:  { title: 'Mordent, rest, mordent on one held note', per: { 3: [mordent(0), mordent(330)] } },
   trill:  { title: 'Trill started at once', per: { 3: [{ at: 0, steps: [leg(6, 45), leg(-6, 45), leg(6, 45), leg(-6, 45), leg(6, 45), leg(-6, 45), leg(6, 45), leg(-6, 45)] }] } },
   plain:  { title: 'Plain taps and a slow slide (stay plain)', per: { 2: [{ at: 80, steps: [leg(7, 420)] }] } },

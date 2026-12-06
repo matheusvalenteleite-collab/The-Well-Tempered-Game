@@ -480,7 +480,7 @@ test("D1396: after a rest the same held thumb can ornament the note a second tim
   assert.ok(seen[1] > seen[0], `a second ornament sounded: ${seen}`);
 });
 
-test("D1396: a thumb that lifted and lands again on the same note shakes a fresh ornament (a new attack), with no stray penalty", () => {
+test("D1961 (retracts D1396 re-land): a thumb that lifted and lands again on the same note makes no ornament, and no stray", () => {
   resetMech();
   let at = -1;
   let before = 0;
@@ -511,7 +511,7 @@ test("D1396: a thumb that lifted and lands again on the same note shakes a fresh
     strays = g.diagCounts.STRAY ?? 0;
   });
   assert.ok(at >= 0);
-  assert.ok(after > before, `the re-land sounded an ornament (${before} → ${after})`);
+  assert.equal(after, before, `D1961: a re-land makes no ornament (${before} → ${after})`);
   assert.equal(strays, 0);
-  assert.ok(g.performed.has(`0:${at}`));
+  assert.ok(!g.performed.has(`0:${at}`));
 });
