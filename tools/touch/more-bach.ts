@@ -3708,6 +3708,9 @@ for (const [id, ex] of BWV582_TABLE) AOF_TABLE.set(id, ex);
 /** D1129: and the St Anne fugue's (data/touch/552-entries.txt: its three subjects, subject 1's returns in sections II and III). */
 export const BWV552_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/552-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
 for (const [id, ex] of BWV552_TABLE) AOF_TABLE.set(id, ex);
+/** D1835: and the English Suite preludes 2, 4, 5 (data/touch/suites-entries.txt: the subject and its returns, read off the notes). */
+export const SUITES_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/suites-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
+for (const [id, ex] of SUITES_TABLE) AOF_TABLE.set(id, ex);
 export function tableEntries(
   id: string,
   piece: { tpq: number; meter: string; bars: { n: number; on: number }[]; length: number; voices: Note[][]; key: string },
