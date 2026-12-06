@@ -1746,7 +1746,7 @@ const MASS_CHORUSES: MassMovement[] = [
     // The finder takes whole passages as the subject; the fugato's subject is Tenore's twelve notes from bar 48 and its answer Alto II's from bar 54 (a fourth above).
     theme: { subject: [14, 48, 12], answer: [13, 54, 12] } },
   // Part 4 file. Osanna: 3/8, 149 bars, double choir (S I A I T I B I = parts 24, 27, 30, 32; S II A II T II B II = 33-36).
-  { n: 23, name: "Osanna in excelsis", short: "OSANNA", key: "D", file: "4822207.mxl", range: [1, 149],
+  { n: 23, name: "Osanna in excelsis", short: "OSANNA", key: "D", file: "4822207.mxl", range: [1, 149], pickup: true,
     lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [5, "Flauto I"], [6, "Flauto II"], [9, "Oboe I"], [10, "Oboe II"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [24, "Soprano I"], [27, "Alto I"], [30, "Tenore I"], [32, "Basso I"], [33, "Soprano II"], [34, "Alto II"], [35, "Tenore II"], [36, "Basso II"], [38, "Continuo"]],
     playable: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], defaultVoice: 12, entries: true },
 ];
@@ -3126,7 +3126,20 @@ const TRIO_SONATAS_TOBIS: Spec[] = [
 ];
 const TRIO_SONATAS: Spec[] = [...TRIO_SONATAS_MUTOPIA, ...TRIO_SONATAS_PDMX, ...TRIO_SONATAS_1039, ...TRIO_SONATAS_TOBIS];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+/** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
+export const SPECS: Spec[] = (() => {
+  const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);
+  const moved = new Set(hoist.values());
+  const out: Spec[] = [];
+  for (const sp of SPECS_RAW) {
+    if (moved.has(sp.id)) continue;
+    out.push(sp);
+    const after = hoist.get(sp.id);
+    if (after) out.push(SPECS_RAW.find((x) => x.id === after)!);
+  }
+  return out;
+})();
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -4256,7 +4269,8 @@ export function build(s: Spec) {
     voiceNames: s.voiceNames,
     voices: r.voices,
     entries,
-    keys: (entries.length ? entries : cadences).map((e) => ({ on: e.on, key: e.key })).sort((a, b) => a.on - b.on),
+    // D1835: the three English Suite preludes keep their keys from the cadences, as committed (their entries are the subject's returns only)
+    keys: (entries.length && !SUITES_TABLE.has(s.id) ? entries : cadences).map((e) => ({ on: e.on, key: e.key })).sort((a, b) => a.on - b.on),
     spell: r.spell,
     sections: [{ name: "Whole", fromBar: r.bars[0]?.n ?? 1, toBar: r.bars.at(-1)?.n ?? 1, from: 0, to: r.length }],
     cadences,

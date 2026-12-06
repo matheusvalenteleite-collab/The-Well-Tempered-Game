@@ -70,6 +70,9 @@ def sections(mv):
     return bars, repeats, flags
 
 
+IMPLICIT_UPBEAT = {"bwv814-1", "bwv817-1"}
+
+
 def ranges_of(idxs, skip):
     out = []
     for i in idxs:
@@ -107,6 +110,11 @@ def build(bwv):
             P = int((nominal - min(ons)) * 7680)
             if P <= 0 or P >= bar:
                 P = 0
+                # an upbeat the file writes as a short implicit measure (number 0, its notes from 0, e.g. BWV 814 and 817 Allemandes): its own length
+                ln = first.get("len")
+                # Only where the committed data has it (814/817 Allemandes): 812-1, 813-1 and 815-1 are voice-mapped by bars counted from the upbeat as bar 1 (suite-voices), so they stay.
+                if f"bwv{bwv}-{n}" in IMPLICIT_UPBEAT and first.get("implicit") and ln is not None and 0 < ln < nominal:
+                    P = int(ln * 7680)  # no skip: the short measure holds only the upbeat
             else:
                 skip = bar - P
         if mv["upbeat"] and P == 0:
