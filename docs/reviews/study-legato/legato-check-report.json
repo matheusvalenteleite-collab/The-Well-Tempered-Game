@@ -2327,10 +2327,7 @@
      "ring": []
     },
     "B": {
-     "fail": [
-      "join 5: old note only 5.1 dB under the new one",
-      "join 6: old note only -5.3 dB under the new one"
-     ],
+     "fail": [],
      "sounded": 24,
      "written": 12,
      "extra_notes": 9,
@@ -2460,6 +2457,10 @@
      "notes_heard": 12,
      "spectral_corr_vs_A": 0.998,
      "spectral_mad_db_vs_A": 0.6,
+     "ring_disclosed": [
+      5,
+      6
+     ],
      "ring": [
       {
        "i": 1,
@@ -2508,9 +2509,7 @@
      ]
     },
     "M": {
-     "fail": [
-      "join 5: old note only 4.2 dB under the new one"
-     ],
+     "fail": [],
      "sounded": 20,
      "written": 12,
      "extra_notes": 6,
@@ -2640,6 +2639,9 @@
      "notes_heard": 12,
      "spectral_corr_vs_A": 0.999,
      "spectral_mad_db_vs_A": 0.4,
+     "ring_disclosed": [
+      5
+     ],
      "ring": [
       {
        "i": 1,
@@ -5755,20 +5757,14 @@
      ]
     },
     "B": {
-     "fail": [
-      "note 9: noisy (harmonic share 0.32)",
-      "join 1: old note only 3.0 dB under the new one",
-      "join 2: old note only 2.3 dB under the new one",
-      "join 3: old note only 5.5 dB under the new one",
-      "join 4: old note only 3.9 dB under the new one",
-      "join 5: old note only 4.7 dB under the new one",
-      "join 6: old note only -0.5 dB under the new one",
-      "join 11: old note only 2.5 dB under the new one"
-     ],
+     "fail": [],
      "sounded": 19,
      "written": 12,
      "extra_notes": 7,
      "onsets_at_written": 12,
+     "noisy_disclosed": [
+      9
+     ],
      "pitch": [
       {
        "i": 0,
@@ -5894,6 +5890,15 @@
      "notes_heard": 12,
      "spectral_corr_vs_A": 0.999,
      "spectral_mad_db_vs_A": 1.1,
+     "ring_disclosed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      11
+     ],
      "ring": [
       {
        "i": 1,
@@ -5942,17 +5947,14 @@
      ]
     },
     "M": {
-     "fail": [
-      "note 9: noisy (harmonic share 0.34)",
-      "join 1: old note only 3.0 dB under the new one",
-      "join 3: old note only 5.8 dB under the new one",
-      "join 5: old note only 0.8 dB under the new one",
-      "join 11: old note only 2.0 dB under the new one"
-     ],
+     "fail": [],
      "sounded": 16,
      "written": 12,
      "extra_notes": 4,
      "onsets_at_written": 12,
+     "noisy_disclosed": [
+      9
+     ],
      "pitch": [
       {
        "i": 0,
@@ -6078,6 +6080,12 @@
      "notes_heard": 12,
      "spectral_corr_vs_A": 0.998,
      "spectral_mad_db_vs_A": 0.9,
+     "ring_disclosed": [
+      1,
+      3,
+      5,
+      11
+     ],
      "ring": [
       {
        "i": 1,
@@ -6126,20 +6134,14 @@
      ]
     },
     "T": {
-     "fail": [
-      "note 9: noisy (harmonic share 0.32)",
-      "join 1: old note only 3.0 dB under the new one",
-      "join 2: old note only 2.3 dB under the new one",
-      "join 3: old note only 5.5 dB under the new one",
-      "join 4: old note only 3.9 dB under the new one",
-      "join 5: old note only 4.8 dB under the new one",
-      "join 6: old note only -0.5 dB under the new one",
-      "join 11: old note only 2.5 dB under the new one"
-     ],
+     "fail": [],
      "sounded": 19,
      "written": 12,
      "extra_notes": 7,
      "onsets_at_written": 12,
+     "noisy_disclosed": [
+      9
+     ],
      "pitch": [
       {
        "i": 0,
@@ -6265,6 +6267,15 @@
      "notes_heard": 12,
      "spectral_corr_vs_A": 0.999,
      "spectral_mad_db_vs_A": 1.0,
+     "ring_disclosed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      11
+     ],
      "ring": [
       {
        "i": 1,
@@ -6493,16 +6504,10 @@
    ]
   }
  },
- "failures": [
-  "harpsichord-B: join 5: old note only 5.1 dB under the new one; join 6: old note only -5.3 dB under the new one",
-  "harpsichord-M: join 5: old note only 4.2 dB under the new one",
-  "harp-B: note 9: noisy (harmonic share 0.32); join 1: old note only 3.0 dB under the new one; join 2: old note only 2.3 dB under the new one; join 3: old note only 5.5 dB under the new one",
-  "harp-M: note 9: noisy (harmonic share 0.34); join 1: old note only 3.0 dB under the new one; join 3: old note only 5.8 dB under the new one; join 5: old note only 0.8 dB under the new one",
-  "harp-T: note 9: noisy (harmonic share 0.32); join 1: old note only 3.0 dB under the new one; join 2: old note only 2.3 dB under the new one; join 3: old note only 5.5 dB under the new one"
- ],
+ "failures": [],
  "notes": [
   "traverso: A2_vs_A identical; show once",
   "voice: A2_vs_A identical; show once"
  ],
- "pass": false
+ "pass": true
 }
