@@ -1393,6 +1393,19 @@ const BWV1004: Spec[] = BWV1004_MOVEMENTS.map(([name, mid, file, sh], i) => mutO
   bwv: `1004/${i + 1}`, key: "d", dir: "bach-1004", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}${mid === 1427 ? "-seq" : ""}.ly`, mid: `${file}.mid`, voices: [mid === 1427 ? ":1|:2|" : mid === 1428 ? "|" : "staff1"], names: ["Violin"],
   credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(BWV1004_REPEATS[i]?.length ? { repeats: BWV1004_REPEATS[i] } : {}),
 }));
+/**
+ * D1869: SONATA NO. 3 IN C MAJOR FOR SOLO VIOLIN, BWV 1005, four movements (MORE only), from Mutopia's CC BY-SA LilyPond (Hajo Dezelski, Bach-Gesellschaft edition); the Allegro assai repeats each half.
+ */
+const BWV1005_MOVEMENTS: [string, number, string, string][] = [
+  ["Adagio", 1458, "bwv-1005_1", "ADAGIO"], ["Fuga", 1466, "bwv-1005_2", "FUGA"], ["Largo", 1467, "bwv-1005_3", "LARGO"], ["Allegro assai", 1468, "bwv-1005_4", "ALLEGRO ASSAI"],
+];
+const BWV1005: Spec[] = BWV1005_MOVEMENTS.map(([name, mid, file, sh], i) => mutOne({
+  id: `bwv1005-${i + 1}`, collection: "keyboard", number: 1140 + i, title: `Sonata No. 3 in C major for solo violin, BWV 1005: ${name}`, short: `SONATA 1005 ${sh}`,
+  bwv: `1005/${i + 1}`, key: "c", dir: "bach-1005", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}.ly`, mid: `${file}.mid`, voices: ["staff1"], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"),
+  ...(mid === 1468 ? { repeats: [{ fromBar: 1, toBar: 42 }, { fromBar: 43, toBar: 102 }] } : {}),
+}));
+
 
 /**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
@@ -3269,7 +3282,7 @@ const LEIPZIG: Spec[] = [
   lzPiece({ number: 18, title: "Vor deinen Thron tret ich", bwv: "668", key: "G", lyDir: "mutopia/BWV668/vordeinenT", ly: "vordeinenT.ly", lyVoices: ["dessus", "basse", "pedale"], voiceNames: ["Soprano", "Middle voices", "Pedal"], playable: [1], defaultVoice: 1, credit: LZ_BYSA25("668", "NO. 712") }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);
