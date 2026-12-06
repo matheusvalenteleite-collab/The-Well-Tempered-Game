@@ -148,6 +148,7 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - Tests owed (Sonnet): three unguarded rules (no words in play, invented names only for WTC, listen-first); thumb-reach.cjs intro dismissal robust; automatic balance under extreme play.
 - **Passacaglia BWV 582 in the famous piano four-hands transcription** (owner, 6 Dec: "at some point"). Which transcription, its arranger and a licensed source to confirm first. The game's rule is whole works with no added notes, and an arranger's piano text is not Bach's organ text. So it enters as that arranger's published version, labelled as such, with every note taken from the print. Four hands also means four parts to share between player and band.
 - **The solo-voices synth into a Swingle Singers sound** (owner, 6 Dec). Scat voices with personality that rock, jazz and swing, over a jazz background (a rhythm section). Builds on the paused generated-voices work (section 3). As in all bands, the background plays Bach's own lines and adds no notes.
+- **SALSA horns** (owner, 6 Dec): the trumpets should play like salsa trumpeters (punchy attack, bright lead, shakes and falls on long notes, within no-added-notes); try trombones: the classic salsa brass duet is two trombones (Willie Colón, Palmieri's La Perfecta) or trumpet + trombone. A trombone could also give the bass seat the more interesting instrument the owner wanted.
 
 ## 5. Standing
 
