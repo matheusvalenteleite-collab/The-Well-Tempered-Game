@@ -19,7 +19,8 @@ Last updated: 6 Dec (evening).
 **Why it feels this way (step 1, `O1-ornament-pipeline.md`).** The game decides at your thumb's *first* turn back, so a small wobble on landing is already a finished mordent. No gesture asks for the turn: it comes only from a shake begun late on a long note. A trill lives only while you keep up about four quick, steep rocks a second, and the sound runs at a fixed speed whatever you do, so the effort buys nothing you can hear. On a printed trill, once it stops it cannot start again in that note.
 **Proposals (step 3, `O3-ornament-design.md`).** (1) A trill with momentum: each rock buys it half a beat, so a relaxed rock keeps it going. (2) Back into the trill midway: two rocks restart it, printed or free. (3) A trill shaped like a player's: upper note held a moment, then speeding up, then a clean ending (same notes, new timing). (4) An aimable turn: a sideways flick on harpsichord, lute and harp. (5) The music picks the fine shape; your thumb picks the place.
 **State.** Prototypes being built and machine-checked for a listening page (today vs proposal).
-**Needs the owner.** One question: on your own line, a printed trill or mordent plays only if you shake; tapped plainly the note stays plain (the band and computer keys always play it). Keep that, or should a printed ornament always sound, with your shake only shaping it?
+**Owner's rulings (6 Dec).** D1961: every ornament is made on a held note; letting go and landing again never makes one (re-land retracted; spec handed to the coordinator). D1962: on your own line a printed ornament plays only if you shake (kept as now).
+**Needs the owner.** Nothing until the listening page is ready.
 
 ## Study 2: lift (WP10; settles r4)
 

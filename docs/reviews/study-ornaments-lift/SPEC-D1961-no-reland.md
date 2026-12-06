@@ -11,3 +11,6 @@
 2. `test/d353-ornaments.test.ts` (~line 495-517, the D1396 re-land test): invert it: after the re-land and shake, `after === before` (no ornament), `strays === 0`, and the note not newly `performed`.
 3. `tools/touch/listening-session/ornament-ab.cjs` / `ornament-ab-check.cjs`: the `reland` clip ("Mordent, let go, mordent again") is now a retracted behaviour; drop it from KEYS and claims (or flip its check to "after has no second ornament").
 4. Checks: `npx tsc --noEmit -p .`, `npm run test:full`, `npx vite build`.
+
+Also carry to dev:
+| D1962 | 6 Dec 2026 (owner, via the coordinator's tap card; ornaments + lift study). **On the player's own line a printed ornament plays only if he shakes (kept as now, D278).** Clarifies "written trills are always played": it holds for the band and for computer keys; on the player's line on a phone the print offers the ornament and the shake plays it; tapped plainly, the note stays plain. The study's trill proposals (O3, P1-P5) are designed on this basis. |
