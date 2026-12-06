@@ -208,7 +208,7 @@ test("D1085: tempo: one pace a dance, no tempo map; the real names; the default 
     assert.equal(PIECE_SOUND[id], "harpsichordSampled", `${id}: the existing sound, no new voicing`);
     assert.ok(VOICE_SCORES[id]?.length === piece(id).voices.length, `${id}: voice scores baked`);
   }
-  assert.deepEqual(IDS.map((id) => MORE_TEMPO[id].median), [66, 84, 60, 100, 108, 56, 132]);
+  assert.deepEqual(IDS.map((id) => MORE_TEMPO[id].median), [66, 104, 60, 120, 132, 56, 132]);
 });
 
 test("D1085: the voices offered are the two-thumb fit's: both hands where the fit is A, the top line where it is B; no lockstep inner filler (D1733: the Allemande and Sarabande middle voices are too sparse to offer, 0.8 and 0.9 notes a second)", () => {

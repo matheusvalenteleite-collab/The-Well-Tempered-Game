@@ -20,12 +20,15 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - **Hidden instruments** (6 Dec): 14 instruments are reached only at 5 voices (list: docs/reviews/HIDDEN-INSTRUMENTS.md). Owner told; his choice pending (listening page / choose for me / leave). Add a standing machine check of how often each instrument of each sound is heard.
    - Standing: loudness check of every sound in the picker; the /new-instrument skill (source "How to make a new instrument", docs/design/lead/HANDOFF.md). Its plan goes through one or two rounds of review-and-improve before the skill is created (owner 6 Dec).
 
+- **Musical Offering pitch check** (6 Dec, coordinator helper): Canon a 4's A-flat faults fixed from the Rodrigues print and Canon 3b at quarter = 84 (owner), on branch worktree-agent-a5343655bb84adcb7, awaiting merge. Still unverified bar by bar: canons 3b-3e, fuga canonica, 2, 6, 9, trio sonata (the print layouts did not align automatically; needs a by-eye read), and the non-shifted verits99 pieces (no print here). See data/sources/musical-offering/SOURCE.md.
+
 2. **BEATLES, ABBEY ROAD and SALSA rhythm sections: urgent** (owner 6 Dec).
    - Drums lag far behind PSYCH's rock kit; study what makes PSYCH's work (pattern, kit, level, place in the mix); listening page with A/B first. Related: JAZZ QUARTET drummer (Ideas).
    - ABBEY ROAD: wants late-60s psychedelic (1968-69 Beatles, psych bands; a Tomorrow Never Knows 1966 beat or else); bass "a bit more drive, just a touch? or presence?" (A/B on the page). BEATLES drums B chosen; G minor fugue wants a TNK-style beat and more Ringo imagination.
    - BEATLES fourth voice/double-tracking: current options sound "a bit out-dated"; he likes double-tracked voices if more Beatles-y (ADT-style). Opus sound job, after the ABBEY ROAD redo.
    - **SALSA percussion**: "really needs a substantial improvement". Design job (Opus), A/B page, queued next to the ABBEY ROAD redo.
 
+3. **Dances' default tempi** (owner 6 Dec): DONE on claude/dance-tempi (D2022), 52 dances at recording pace, awaiting the owner's ear (a deploy bumps the version).
 3. **Full tempo control: SHIP** (owner yes, 6 Dec evening). Built (D1480-D1481); seven stepped tempos (3 slow, default, fast, very fast, wild) replace the slider, with the follow-the-tempo drums (D1497). Explain to him what it entails; the page is in section 2.
 
 4. **Gestures that let the player improvise on the sound** (MEDIUM since owner 6 Dec; was top). Quantz's next round awaits his ear (section 2). Standing principles D1240 (the shake gives the most noticeable effect; "hold grows an echo" where an instrument lacks it). Batch 3 (SWITCHED-ON, GAME BOY, TOMITA) in 3.61; lab only: CLASSIC CHIP, SID 64, VOCAL SYNTH; not built: SUPER 16-BIT, BERLIN SCHOOL. Open: PSYCH's guitar plain at the tap with effects by gesture; TOMITA's throw and SWITCHED-ON's ladder unmeasured on a phone; tilt PARKED (D1071); trills on every instrument (D1286); the manual with playable animations. Design: docs/design/GESTURES-MAP.md; detail in the archive.
