@@ -38,6 +38,7 @@ export function pieceWord(f: Pick<TouchFugue, "id" | "kind" | "collection" | "sh
       // D1117: the Passacaglia and Fugue opens with its passacaglia.
       return f.id === "bwv582" ? "PASSACAGLIA" : "FUGA";
     case "orgel":
+    case "leipzig":
       // D1114: the Orgelbüchlein's chorale preludes (Bach's own heading in the autograph names each by its hymn).
       return "CHORAL";
     case "schuebler":

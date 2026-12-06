@@ -73,6 +73,7 @@ const PLACE: Record<string, (work: string) => readonly [string, string]> = {
   ofugue: () => ["organ", "PRELUDES, FUGUES & PASSACAGLIA"],
   cu3: (w) => (/Prelude and Fugue|Fuga/i.test(w) ? ["organ", "PRELUDES, FUGUES & PASSACAGLIA"] : ["organ", "CLAVIER-ÜBUNG III · HYMNS"]),
   orgel: () => ["organ", "ORGELBÜCHLEIN"],
+  leipzig: () => ["organ", "LEIPZIG CHORALES"],
   schuebler: () => ["organ", "SCHÜBLER CHORALES"],
   concerto: () => ["concertos", "VIOLIN CONCERTOS"],
   hconcerto: () => ["concertos", "HARPSICHORD CONCERTOS"],
@@ -138,15 +139,15 @@ export function browseMore(info: (id: string) => PieceInfo, sections: readonly {
   for (const sec of sections) {
     for (const id of sec.ids) {
       const f = info(id);
-      const one = sec.id === "orgel"; // D1672: the Orgelbüchlein is one work, its chorales the movements.
-      const { work, part } = one ? { work: "Orgelbüchlein", part: f.title } : split(sec.id, f.title);
+      const one = sec.id === "orgel" || sec.id === "leipzig"; // D1672: the Orgelbüchlein is one work, its chorales the movements (D1846: the Leipzig Chorales likewise).
+      const { work, part } = one ? { work: sec.id === "leipzig" ? "Leipzig Chorales" : "Orgelbüchlein", part: f.title } : split(sec.id, f.title);
       const [fam, shelf] = placeOf(sec.id, work);
       const base = bwvBase(f.bwv);
       // One work: the section, the title and (the harpsichord concertos and the like, whose titles may repeat) the BWV number.
-      const k = one ? "orgel" : sec.id === "mass" ? "mass" : `${sec.id}|${work}|${base}`;
+      const k = one ? sec.id : sec.id === "mass" ? "mass" : `${sec.id}|${work}|${base}`;
       let w = works.get(k);
       if (!w) {
-        w = { fam, shelf, work: { id, title: work, bwv: one ? "599–644" : base, key: keyName(f.key), movements: [] }, order: order++ };
+        w = { fam, shelf, work: { id, title: work, bwv: one ? (sec.id === "leipzig" ? "651–668" : "599–644") : base, key: keyName(f.key), movements: [] }, order: order++ };
         works.set(k, w);
       }
       const num = sec.id === "mass" ? id.split("-").pop()!.replace(/^0+/, "") : String(w.work.movements.length + 1);

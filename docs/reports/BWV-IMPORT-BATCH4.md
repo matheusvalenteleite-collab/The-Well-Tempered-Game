@@ -741,3 +741,11 @@ Forkel, 6 Dec. Scope: every BWV in docs/catalogue/catalogue.json with coverage `
 - Keyboard free works, suites, sonatas, trio sonatas: no free source found in either corpus.
 - Share-alike (CC BY-SA) Mutopia pieces must be flagged to the coordinator; the Orgelbüchlein and Leipzig Chorales are mostly CC BY-SA.
 - Import order: Orgelbüchlein 618-644, Leipzig 651-668, then 536/549/565/568 and the other organ hits, then keyboard, then the rest.
+
+## Group 1b: Leipzig Chorales BWV 651-668 (Forkel 2, 6 Dec; D1846-D1847)
+
+18 pieces imported (collection `leipzig`, ORGAN area, MORE only); 653b skipped (second version). Note counts equal the print's as-written counts, except: unfolded volta repeats (654, 656, 657, 658, 662, 663: played twice, no new notes) and merged unisons (652: 2, 659: 7, 660: 1, 667: 1, 668: 2).
+**Licences (share-alike, for the coordinator):** CC BY-SA 3.0 on 652, 655, 656, 659-667; CC BY-SA 2.5 on 658, 668; public domain on 651, 653, 654, 657.
+**Hymn voice** (left out of the offered lines): pedal 651, 658, 661, 663, 665, 667; top 652, 654, 659, 660, 662, 666; tenor 653; moves between voices 656; **unsettled** 655, 657, 664, 668 (668 probably on top). Checked from the line shapes, not from the print: confirm by ear or score.
+**Orgelbüchlein 618-644:** Forkel assumed the top voice; I did not re-check which of them carry the hymn elsewhere (e.g. 618-644 canonic or pedal-hymn pieces such as 622's alto/tenor lines). Still open.
+Open: 656's line distribution is lopsided (right/v4 5 notes, staff10 0): all notes are present (count equal), but the split between its lines is machine-made; 668's band is 263 notes.
