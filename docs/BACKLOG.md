@@ -125,6 +125,7 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 ## 4. Ideas / low
 
 - **JAZZ QUARTET drummer** (owner, 6 Dec): it still works sometimes, but often wants more variety and sophistication. Improve the drum patterns.
+- **Atlas LISTEN feedback box** (owner, 6 Dec, Atlas design): a text box for commentary on pieces as he hears them, plus a button that copies the current set-up (piece, sound, tempo, per-voice mix) so he can paste it into his note. Notes are saved where sessions can read them (artifact shared data) and go into docs/OWNER-IMPRESSIONS.md. Could share its store with the owner's backlog inbox below.
 - **Owner's backlog inbox** (owner, 6 Dec): a place where he can drop notes as they come, which pile up without interrupting the coordinator and are read in a batch later (when he sends them, or at a quiet moment). Probably a small artifact page with a shared list. Until then, the `/idea` skill files a note with a one-line reply.
 
 - **Subject-entry emphasis, piece by piece:** whether subject entrances deserve a boost, and of what character (loudness, touch, colour, style); may vary greatly between pieces. Owner-approved EXCEPTION TO STUDY to the rule that loudness is never tied to the score; nothing ships without the owner's ear. Low priority. (owner, 6 Dec)
