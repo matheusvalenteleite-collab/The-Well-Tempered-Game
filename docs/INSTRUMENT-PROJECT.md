@@ -9,6 +9,10 @@ sound change ships without the owner listening; classical instruments play only 
 tied to the score; the bass stays audible). Plan and show prototypes (listening pages) before building.
 
 
+## LIVE GOAL (owner, 6 Dec 2026): good articulation for every important piece
+
+Standing aim: every important piece gets researched articulation, not only notes and lengths. Coverage today (estimates): Mass 50%, WTC fugues 45%, Art of Fugue 40%, organ fugues 35%, Inventions/Sinfonias/Duets 30%, WTC preludes with figure rules 30%, other preludes 15%, everything else 10%. 460 of 545 MORE pieces have notes and lengths only. The gap is per-instrument tables, which exist only for harpsichord, piano and organ. Cheapest first step: switch layer-2 "by the music" articulation on for all fugues. Proposed order: Goldberg, suites, Musical Offering, organ chorale books. Map: docs/PIECE-KNOWLEDGE-REPORT.md.
+
 ## TOP ITEM (coordinator, 6 Dec 2026): three sounds fail the lift study's own clarity checks with no lift at all
 
 The second per-instrument lift page (docs/reviews/study-ornaments-lift/L4-performers-lift-plan.md; checks in

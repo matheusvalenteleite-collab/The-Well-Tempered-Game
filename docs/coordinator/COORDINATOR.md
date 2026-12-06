@@ -77,6 +77,12 @@ Archive a worker session as soon as it is FINISHED and its work is pushed (archi
 
 - **Memory across compaction (owner, 5 Dec: one chat as the main interface).** Keep docs/coordinator/STATE.md (≤15 lines) current at every milestone; after a compaction, read it first. The chat compacts itself; don't ask him to switch sessions unless the chat breaks.
 
+## 7b. Spot skills (owner, 6 Dec, standing)
+"If you're detecting opportunities where we could learn skills, please be aware." Whenever a job repeats or the same failure recurs, propose a skill in one line. Candidates: (1) /merge-worker (wait for load, run assign.mjs, full tier after the LAST dev merge, update the BACKLOG line; 6 Dec saw two number clashes, two skipped full tiers, one stuck on load) FIRST; (2) /listening-page (build and machine-check an A/B page); (3) /report (the standard chat report). The /new-instrument skill's plan gets one or two rounds of review-and-improve before it is created.
+
+## 7c. Hand-overs are yours (owner, 6 Dec, standing)
+"I never start anything myself... you need to keep track of those things yourself." You time and start your own successor (before ~150k tokens). The session chain was at depth 5 of 8 on 6 Dec. Next time try a one-shot scheduled task that creates a fresh session (may reset the chain; check the lineage); if it does not reset, warn the owner one hand-over before the limit.
+
 ## 8. What you don't do
 - No numbered question series, no versioned boards, no inbox-and-filer layers, no self-written relay logs, no new rule paragraph per complaint (fix the gate or the word list instead). This page doesn't grow beyond one page.
 - Keep one log, docs/coordinator/MISSES.md: each time he corrects a reading or finds something broken, one line: date, his words, the cause (misread / rule-as-wall / gate / too many questions / wrong model). It is how this design is judged.
