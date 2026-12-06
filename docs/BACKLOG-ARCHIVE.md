@@ -1224,3 +1224,8 @@ chosen (D1142): registration B for all six (flutes on the obbligato, the Trompet
 more (phone bass gap 5.4), 650's pedal hymn in the 9/8 rhythm organists play (the Mutopia MIDI's), and the section out of the
 developer view (MORE BACH › ORGAN › SCHÜBLER CHORALES). Next: the version bump and deploy (main session). **Later idea, not now:** a "cantata version" beside 645,
 from verits99's CC0 file of cantata 140/4 (data/sources/schuebler/pdmx/457396.mxl; it matches the organ piece within about 1%).
+
+
+## Done: SALSA's bass in Sinfonia 9 (6 Dec 2026)
+
+D2010: bass +2.5 dB on SALSA in BWV 795 (4.3 LU under on the phone model, now 1.9); the brass duet untouched. Was: **SALSA: the bass falls too far back** (owner, 6 Dec, Sinfonia 9 in F minor at x1.44). This breaks the rule that the bass stays audible, so a level refit may ship without the owner's listen. He liked the soprano/alto brass duet: keep it as it is.
