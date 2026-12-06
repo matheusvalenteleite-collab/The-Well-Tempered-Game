@@ -1,0 +1,12 @@
+# Build report: desktop Atlas, Tabs look (D1961)
+
+**Built.** `tools/atlas/build-page.ts` now fills `tools/atlas/atlas-page.html` (the ported Tabs prototype, Desk look and its switch removed) from the generated JSON and writes `docs/catalogue/atlas/index.html` (`npm run atlas`). The page is self-contained (no fonts or scripts from outside), light and dark.
+- BWV tab (default): all 1128 works, one row each with the coverage mark; 13 category dividers, closed by default, each with BWV range and count.
+- INSTRUMENTS tab: playable instruments and bands by status, then every instrument by family; all 38 sounds listed.
+- Popup boxes (work, sound, instrument, decision), stacked with a back step; click outside or Esc closes the top one. Sound and instrument boxes also show recordings, credits and the owner's notes (decisions open as boxes).
+- Data: only the generated JSON plus the decision log. `pieces.json` gained `works.list` (number, title, group, coverage) because it held only totals. The Schmieder section ranges are a fixed reference table in the page.
+- Dropped: the old phone-first tabs (families, sounds, recordings, pieces, review, mechanics, collections). Their JSON is still generated; the page no longer shows it.
+
+**Checks.** Playwright at 1440x900 and 390x844, light and dark: opens on BWV; 0 categories open; one click opens a category, then a work box, then a sound box, then an instrument box; back step; click outside and Esc close; decision box opens; INSTRUMENTS lists 38/38 sound ids; no horizontal scroll; no console errors; no external requests. All passed. New hard test in `test/atlas-fresh.test.ts` (tabs, no Desk, self-contained, every sound and work present); index.html staleness stays a warning, as before, because import sessions rebuild the catalogue.
+
+**Gaps.** The Review, Mechanics and Collections views are not in the Atlas any more (owner's brief did not list them; say if they should come back as tabs). Phone layout is only "usable" (no horizontal scroll), not designed.

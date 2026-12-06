@@ -81,3 +81,15 @@ test("atlas: collections.json lists every tab and mode (warning only on stalenes
   warn(renderCollections() === read("docs/catalogue/atlas/collections.json"), "collections.json is stale: a tab, collection or mode changed. Run `npm run atlas` and commit docs/catalogue/atlas/");
   for (const p of buildCollections().problems) console.warn(`ATLAS WARNING: ${p}`);
 });
+
+test("atlas: the page is the desktop Tabs Atlas (D1961): BWV and INSTRUMENTS tabs, every work and sound in the data, no external scripts, no Desk look", () => {
+  const html = read("docs/catalogue/atlas/index.html");
+  assert.ok(html.includes('id="tB"') && html.includes('id="tI"'), "the BWV and INSTRUMENTS tabs are missing");
+  assert.ok(!/deskmode|setLook/.test(html), "the Desk look should be gone");
+  assert.ok(!/<script[^>]+src=/.test(html) && !/<link[^>]+href="http/.test(html), "the page must be self-contained");
+  const data = JSON.parse(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/.exec(html)![1]);
+  const inst = JSON.parse(read("docs/catalogue/atlas/instruments.json"));
+  const pc = JSON.parse(read("docs/catalogue/atlas/pieces.json"));
+  assert.deepEqual(data.sounds.map((s: any) => s.id), inst.sounds.map((s: any) => s.id), "every sound is in the page (run `npm run atlas`)");
+  assert.equal(data.works.list.length, pc.works.total, "every work is in the page (run `npm run atlas`)");
+});
