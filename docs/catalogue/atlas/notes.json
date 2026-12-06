@@ -1,0 +1,15 @@
+{
+  "_about": "Hand-written facts for the Game Atlas, keyed by the same ids as instruments.json. Only what the owner or a decision said; everything else is read from the source. Each note: text, and the decisions it comes from.",
+  "sounds": {
+    "baroqueBand": [{ "text": "Its oboe was rebuilt on its own recording (TinySOL's). The owner, hearing it: the oboe sounds better; the violin and cello still weak, so they went back to the string consort's recordings until studied again.", "d": ["D1031"] }],
+    "vaudeville": [{ "text": "Retired for every player.", "d": ["D1265"] }],
+    "accordion": [{ "text": "Parked. The owner: only good instruments earn their keep; real sampled accordion sounds or nothing.", "d": ["D1265"] }],
+    "capella": [{ "text": "Bach's winds on their lines, today's strings, a line-up for every movement of the B minor Mass. The owner liked the third listening page (\"i like it! cool!\"). Offered only on some pieces.", "d": ["D1277", "D1278"] }]
+  },
+  "instruments": {
+    "altoM3": [{ "text": "BWV 54's alto: the oboe leading, a sung voice 3 dB under it. The owner's own pick.", "d": ["D912"] }],
+    "bandOboe": [{ "text": "BAROQUE BAND's own oboe, on TinySOL's recording (not the trio's).", "d": ["D1031"] }],
+    "capOboe": [{ "text": "CAPELLA's oboes play the ZELENKA TRIO's oboe I recording (Iowa), brightened, because Bach's winds were chosen by measuring vibrato (Iowa's oboes ±1-2 cents).", "d": ["D1275", "D1277"] }]
+  },
+  "families": {}
+}

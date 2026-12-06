@@ -47,7 +47,7 @@
  "detroitTechno:dtLead": "wah/synth",
  "detroitTechno:dtSeq": "wah/synth",
  "detroitTechno:dtStrings": "wah/synth",
- "fluteHarp:seaCello": "breath/bowed",
+ "fluteHarp:seaBassoon": "breath/reed",
  "fluteHarp:seaFlute": "breath/flute",
  "fluteHarp:seaHarp": "none/plucked",
  "fluteHarp:seaViola": "breath/bowed",
