@@ -83,14 +83,14 @@ Eight principles and the walls that remain. Each says what guards it.
 - **R1 The text.** The game plays Bach's whole works as printed and never adds, drops or changes a note. Printed ornaments and written trills are played; the player may add ornaments live; editors' standard canon solutions are text. Band instruments play only Bach's lines (octave doubling allowed). *Open:* D1493 passing notes (section 6).
 - **R2 Loudness.** The score never sets loudness: only the player's touch and the instrument's physics do. A wrong note sounds as loud as a right one; a missed note is silent because it was not played.
 - **R3 Polyphony.** Every line stays audible; the bass is never lowered. The game's automatic balance, not a cap on the player, guards it.
-- **R4 Salience.** A voice stands out by colour first; a subtle level change is allowed. The player's line and a subject entry get the same treatment; the game never lifts the player's line on its own (decided by the A/B/C render).
+- **R4 Salience.** A voice stands out by colour first; a subtle level change is allowed. The player's line and a subject entry get the same treatment; the game never lifts the player's line on its own (decided by the A/B/C render). *Revised (§9.4).*
 - **R5 Idiom.** Every instrument, synths included, plays only as a skilled player of it could.
 - **R6 Tempo.** Seven steps: three slow, the piece's own tempo (default), three fast. Slow steps keep their own best table. Recordings: three steps.
 - **R7 Nothing hidden.** Finished features are on for everyone; unfinished ones live only in the developer view; there are no feature switches.
-- **R8 Explicit saving.** A piece remembers settings only when the player saves them.
+- **R8 Explicit saving.** A piece remembers settings only when the player saves them. *Revised (§9.2).*
 - **Walls kept:** names (m4), no words in play (s1), sideways and phone first (s2-s4), no locks (o4), delete what is retired (o6), listen first (x1), dull lines never offered (p4), legato by hand-over or slide (p2), direction not landing (p3).
 
-**Switch decisions (R7):** freeBow → on for strings after a listen · bandRoom, freeBreath → already on, remove switch · thumbKeys → off until the ornament bug (D1640) is fixed, then on · tilt → delete · repeat, tempoMap → developer view until finished · guitar, synth hands → owner to try, then decide · hardTap, slurNext, prepPress, DYNAMICS B → owner to try or delete.
+**Switch decisions (R7)** *(revised, §9.1)*: freeBow → on for strings after a listen · bandRoom, freeBreath → already on, remove switch · thumbKeys → off until the ornament bug (D1640) is fixed, then on · tilt → delete · repeat, tempoMap → developer view until finished · guitar, synth hands → owner to try, then decide · hardTap, slurNext, prepPress, DYNAMICS B → owner to try or delete.
 
 ---
 
@@ -153,12 +153,35 @@ At most two builders at once (CLAUDE.md). Each job only after the owner accepts 
 | 1 | T-WORDS, T-NAMES, T-LISTEN tests | A | small |
 | 2 | Rewrite rules in CLAUDE.md, PROJECT-BRIEF (x5, l3 wording) | B (docs) | small |
 | 3 | Free bow on for strings: listening page first | A | medium |
-| 4 | Remove crowd; show % against best (g1, g2) | B | medium |
+| 4 | Remove crowd; show % against best (g1, g2); *see §9.3* | B | medium |
 | 5 | Seven tempo steps, slow table apart, default tempos fixed (R6) | A | medium |
 | 6 | Explicit save per piece (R8) | B | medium |
 | 7 | Switch clean-up: delete tilt and dead locks; switches per section 4 | A | small |
-| 8 | MORE BACH into main game with a dev-only unfinished category | B | medium |
+| 8 | MORE BACH into main game with a dev-only unfinished category; *see §9.5* | B | medium |
 | 9 | BASICS act 7, shaping the sound | A | medium |
 | 10 | Subject-lift A/B/C page (R4), then the decided change | A | medium |
 | 11 | Pause label size | B | tiny |
 | 12 | Piano velocity, wind articulation (listening pages) | Opus design, Sonnet build | large |
+
+---
+
+## 9. Revisions after the foundations (WP4, 6 Dec)
+
+The foundations (`docs/reviews/FOUNDATIONS.md`) move six WP0 verdicts. Each is marked where it stands above. Sources are tagged as before.
+
+**9.1 Switches (R7).**
+- *bandRoom, freeBreath.* [F] `mechanics.ts:370-372` defaults both to true, and `new-mech.ts:44` does not turn them off for players. So players have them, although their own comments (and D1750-D1751) say "developer view only, for the owner's ear". WP0's "already on" is right as a fact. [R] It is a breach of listen-first unless the owner heard them; they go on F7's listening page with the free bow, and stay on meanwhile only if he says so.
+- *REPEAT, TEMPO MAP.* WP0 said developer view until finished; F7 [R] says release both to players, since both work and the menu hides them. Revised verdict: release, pending his tap.
+
+**9.2 Saving (R8 against F5).** F5's "remember settings per piece" is read as R8's explicit save per piece: nothing is remembered unless the player saves it. F5 defers to R8.
+
+**9.3 The crowd (job 4 against F9).** If job 4 removes the crowd, a run can no longer end early, and F9's question ("at crowd 0, play on to the end?") becomes "with no crowd, does a run ever fail?" [R] No: it plays to the end and the grade says how it went. The tap page asks it in that form.
+
+**9.4 Lifts (R4 against F6).** R4 says the game never lifts the player's line on its own; F6 [R] says structural lifts (subject entries, phrasing weights) are allowed because they are tied to the music's shape, not to correctness. They are compatible only if the entry lift applies to every voice's entry alike, the player's included. The A/B/C render still decides; the tension is shown on the tap page.
+
+**9.5 MORE BACH (job 8 against F7).** F7 [R] keeps a real ricercar gate (the standing rule "MORE BACH stays behind the ricercar") and keeps the passphrase for the owner; job 8 is narrowed to that.
+
+**9.6 New lines from the foundations** (each needs his tap): the band follows every note, not only right ones (F6, a breach); the brass and organ sway freed and piano touch everywhere (F6, D1383); the four-note trill capped on a short note, main and upper kept (F6); a hidden tab pauses everything (F9); one slide threshold of 10 px, shake about 8 px (F8); palm and third-touch rejection (F8); the voice path, from one voice to the next voice to two voices (F3).
+
+[F] R2 and §6.3 (a missed note stays silent) agree with F4 and stand.
+
