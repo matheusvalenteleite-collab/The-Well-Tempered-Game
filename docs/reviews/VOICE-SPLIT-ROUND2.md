@@ -30,3 +30,9 @@ An E-flat Prelude whose right hand plays one note at a time (548 notes, none ove
 
 Violin and cello sonatas, suites and partitas (texture 3-4 at 11-59% of onsets) are one instrument playing implied polyphony; they are not split (D1733).
 Goldberg variations 5, 11, 14, 17, 20, 26 (hand-crossing, crossings 30-60%) are two-hand pieces by design.
+
+## Results (6 Dec, Dnew-claude-voice-split-round2-1 and -2)
+
+- **BWV 998:** no split (998-1, 998-3 two-line writing; 998-2 already three voices, 50 band-only notes; D1835).
+- **Split, machine check IDENTICAL:** 827-6 (suite route: 3 lines), 637 (4 lines, band-only 4.2%: human check), 939 (3 lines, band-only 5.6%: human check), 902-2 (4 lines, band-only 0.5%), 988-29 (4 lines; 22 octave leaps, 10 hand-overs: broken chords, read against the print).
+- **Not split:** 721 (four lines already follow the voices; five sound at once, the tenor's doubled line is chord tones; forcing four lines took the chorale's notes from the soprano), 931 and 895-1 (lines already follow), 944-1 (block chords, human check).
