@@ -1638,7 +1638,7 @@ export class Chip {
     hp.Q.value = 0.7;
     src.connect(g).connect(hp);
     let out: AudioNode = hp;
-    // Dnew-beatles-abbey-drums-1: ABBEY ROAD's damped kit: the top cut, the snare, toms and hats let go short (a fade, no click).
+    // Dnew-claude-beatles-abbey-drums-1: ABBEY ROAD's damped kit: the top cut, the snare, toms and hats let go short (a fade, no click).
     const damped = S.damp !== undefined && piece !== "kick" && piece !== "crash" && piece !== "ride";
     if (S.lp) {
       const lp = bag.add(ctx.createBiquadFilter());

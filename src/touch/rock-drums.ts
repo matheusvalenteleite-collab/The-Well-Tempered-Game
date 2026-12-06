@@ -57,7 +57,7 @@ export interface RockMoment {
   why: string;
   /** D535: which of drum-fills.ts's rock fills (never the one before), for a fill or the final flourish. */
   variant?: number;
-  /** Dnew-beatles-abbey-drums-1: the entry comes after an episode (BEATLES' and ABBEY ROAD's only fills). */
+  /** Dnew-claude-beatles-abbey-drums-1: the entry comes after an episode (BEATLES' and ABBEY ROAD's only fills). */
   afterEpisode?: boolean;
 }
 export interface RockForm {
@@ -153,7 +153,7 @@ export function formOf(f: TouchFugue, beat: number, style: RockStyle): RockForm 
       prevLand = at;
       return;
     }
-    // Dnew-beatles-abbey-drums-1: BEATLES and ABBEY ROAD fill only into an entry after an episode; the others the groove carries.
+    // Dnew-claude-beatles-abbey-drums-1: BEATLES and ABBEY ROAD fill only into an entry after an episode; the others the groove carries.
     if (style !== "motorik" && !afterEpisode) {
       moments.push({ kind: "accent", from: at, at, why: `${what}: the groove carries on` });
       prevLand = at;
@@ -191,7 +191,7 @@ const within = (spans: readonly [number, number][], tick: number) => spans.some(
  * `beat` ticks, `beatS` seconds as it sounds), the fugue's form, Busoni's level here (`dynDb`).
  */
 export function rockBeat(style: RockStyle, b: number, per: number, compound: boolean, tick: number, beat: number, beatS: number, form: RockForm, dynDb = 0): KitHit[] {
-  // Dnew-beatles-abbey-drums-1: BEATLES' and ABBEY ROAD's drums keep one level throughout, as PSYCH's groove: never the score's.
+  // Dnew-claude-beatles-abbey-drums-1: BEATLES' and ABBEY ROAD's drums keep one level throughout, as PSYCH's groove: never the score's.
   if (style !== "motorik") return studio(style, b, per, compound, tick, beat, beatS, form);
   const g = dynGain(dynDb);
   const half = beat / 2;
@@ -267,7 +267,7 @@ function motorik(b: number, per: number, compound: boolean, beat: number, beatS:
 }
 
 /**
- * Dnew-beatles-abbey-drums-1: BEATLES' and ABBEY ROAD's drums, rebuilt on what makes PSYCH's motorik good (measured:
+ * Dnew-claude-beatles-abbey-drums-1: BEATLES' and ABBEY ROAD's drums, rebuilt on what makes PSYCH's motorik good (measured:
  * a steady, even groove the whole piece through, about 17 dB under the band, never over it): the groove from the first
  * entry (lighter there), the drummer's crotchet half the fugue's beat under a slow beat (as motorik's), no crash on every
  * entry (a fill and a crash only into an entry after an episode), one level throughout (never the score's).

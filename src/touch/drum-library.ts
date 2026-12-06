@@ -77,8 +77,8 @@ const S = (id: string, family: Family, label: string, metres: Metre[], engine: E
 export const STYLES: readonly StyleInfo[] = [
   S("rock", "rock", "ROCK", [D], "kit", "straight rock: the kick on 1 and 3, the snare on the backbeat, the hats in eighths (D514's ROCK KIT)"),
   S("poprock", "rock", "POP ROCK", [D], "grid", "pop-rock: the kick's push on the and of 3, a tambourine on 2 and 4"),
-  S("abbey", "rock", "ABBEY ROAD", [D, C], "rockBand", "the 1969 studio kit: damped, a tight soft hat, rolling tom figures in the episodes, a fill only after an episode (ABBEY ROAD's own, D523, Dnew-beatles-abbey-drums-1)"),
-  S("beatles", "rock", "BEAT GROUP", [D, C], "rockBand", "the mid-sixties beat-group drummer: driving eighths, the snare a hair behind, the open hat every other bar (BEATLES' own, Dnew-beatles-abbey-drums-1)"),
+  S("abbey", "rock", "ABBEY ROAD", [D, C], "rockBand", "the 1969 studio kit: damped, a tight soft hat, rolling tom figures in the episodes, a fill only after an episode (ABBEY ROAD's own, D523, Dnew-claude-beatles-abbey-drums-1)"),
+  S("beatles", "rock", "BEAT GROUP", [D, C], "rockBand", "the mid-sixties beat-group drummer: driving eighths, the snare a hair behind, the open hat every other bar (BEATLES' own, Dnew-claude-beatles-abbey-drums-1)"),
   S("psych", "rock", "PSYCH", [D, T, C], "grid", "psychedelic: loose, the ride washing, a soft crash on the bar, the floor tom"),
   S("motorik", "rock", "MOTORIK", [D], "rockBand", "Klaus Dinger's motorik: hypnotic, constant, no rolls (KRAUTROCK's own, D525)"),
   S("liebezeit", "rock", "LIEBEZEIT", [D, T, C], "grid", "Jaki Liebezeit on Tago Mago: interlocking toms and hats, the snare's ghosts, a loop evolving every six bars, never a fill (D566)"),
