@@ -203,10 +203,11 @@ test("D297: a whole fugue on each period preset leaves nothing wired but the pre
     chip.note(60, 0, 0.1, voicing(0, 3));
     ctx.advance(1);
     const fixed = ctx.nodes.size;
+    const room0 = chip.roomMaker.size;
     let t = 1;
     for (const [v, notes] of f.voices.entries()) for (const [on, dur, m] of notes.slice(0, 40)) chip.note(m, 1 + on / 1920 / 2, dur / 1920 / 2, voicing(v, 3));
     for (; t < 200; t += 0.25) ctx.advance(t);
-    assert.equal(ctx.nodes.size - fixed, 0, id);
+    assert.equal(ctx.nodes.size - fixed - (chip.roomMaker.size - room0), 0, id); // D1750: the band's room nodes persist
     if (sampledNow().length) assert.ok((ctx.made.get("buffer") ?? 0) > 50, `${id}: played from the recordings`);
   }
   setPreset("chip");
