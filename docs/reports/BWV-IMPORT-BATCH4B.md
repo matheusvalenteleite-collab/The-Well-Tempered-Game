@@ -14,6 +14,7 @@ Branch `claude/batch4b-imports`; decisions D1865-D1879; piece numbers (keyboard 
 | cello-suites | Suite 1 in G major, BWV 1007 (7 movements) | Public Domain (Mutopia, Scherer, Schirmer ed. 1916) | D1871 | No second source; tempi from the typesetter's MIDI; Menuet I da capo not written out |
 | cello-suites | Suite 2 in D minor, BWV 1008 (7 movements) | CC BY-SA 3.0 (Mutopia, Dezelski, Bach-Gesellschaft ed. 1879) | D1872 | Share-alike; no second source; tempi editorial; Menuet I da capo not written out |
 | cello-suites | Suite 3 in C major, BWV 1009 (6 movements) | Public Domain (Mutopia, Samelis, Bach-Gesellschaft) | D1873 | No second source; tempi editorial; Bourrée I da capo not written out |
+| cello-suites | Suite 4 in E-flat major, BWV 1010 (7 movements) | Public Domain (Mutopia 518, Scherer, Schirmer 1916) | D1874 | No second source; tempi editorial; Bourrée I da capo not written out; 6 acciaccaturas as ornament data |
 
 ## Next
 cello suites 1007-1012 (Mutopia typesets; check each .rdf licence), then flute-kbd, flute-solo, lute, gamba, violin-kbd, variations, capriccios, canons, kbd-concertos, vn-concertos, brandenburg, orch-suites, overture, trio-sonatas/additions/latin, then the vocal groups.
