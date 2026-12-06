@@ -8,6 +8,8 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 ## 1. Live (most important first)
 
+- **BEATLES and ABBEY ROAD drums: urgent improvement** (owner, 6 Dec). Their drums lag far behind PSYCH's rock kit, which the owner singles out as especially good. Study what makes PSYCH's drums work (pattern, kit sounds, level, place in the mix) and bring both up to that standard; a listening page with A/B clips before shipping. Related: the JAZZ QUARTET drummer (Ideas).
+- **Duet 1 (BWV 802): a new default sound** (owner, 6 Dec): BERLIN SCHOOL disappoints, so choose a completely different sound that brings out what is special in the piece. Prepare a listening page with 3-4 candidates; the owner chooses. Low cost: a Sonnet helper can draft the candidates.
 - **SALSA: the bass falls too far back** (owner, 6 Dec, Sinfonia 9 in F minor at x1.44). This breaks the rule that the bass stays audible, so a level refit may ship without the owner's listen. He liked the soprano/alto brass duet: keep it as it is.
 
 1. **Gestures that let the player improvise on the sound** (owner's top priority; "a strong priority", 3.35).
@@ -60,7 +62,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 8. **BWV numbers back on the 48's cards** (owner 6 Dec: "bwv back"; WTC pieces keep their invented name, BWV shown too). Telemann built it (D1975-D1978); confirm it is in the next deploy (status unverified in SESSIONS.md).
 
 9. **Import and catalogue.** All of Bach: docs/reports/ALL-BACH-PLAN.md (D1502; two stages D1501).
-   - Batch 3 trio sonatas done; batches 4 (Forkel 2, organ groups) and 4b (Forkel 3, every non-organ group with a free source, D1943-D1950) running.
+   - Batch 3 trio sonatas done; batches 4 (Forkel 2, organ groups) and 4b (Forkel 3: solo violin and cello works, 1030, 1017, 994, 997) merged into dev 6 Dec.
    - the official catalogue by Dürr (docs/catalogue; status unverified).
    - the OMR trial on BWV 912 (Naumann, D1890-D1894).
    - Blocked set: organ BWV 531, 532, 540, 541, 546, 553/557, 564, 569, 572 have no free source (see Parked: print access)
@@ -124,8 +126,12 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 
 ## 4. Ideas / low
 
+- **Layering as lift, and layered defaults** (owner, 6 Dec, from Atlas LISTEN): adding a second instrument layer to a voice can serve as the lift on synth sounds, and on many band sounds too. Level-calibrate it so the voice doesn't jump in loudness. Also study layered defaults for thin 2- and 3-part pieces (e.g. Duet 2 on GAME BOY: lead+harmony / bass+wave). It's a sound change, so the owner listens first. Relates to the lift study (D1968/D1969).
+  - **Idle instruments** (owner, 6 Dec, a general principle, not only for one sound): when an ensemble sound has more instruments than the piece has voices, the spare ones can be used cleverly. Example: a 2-part piece on JAZZ QUARTET (Duet in G major: vibraphone and bass) leaves the piano free. It could step in to support whichever voice carries the subject, like a backing singer. There are other uses too, beyond lifting subjects; study them. A spare instrument only doubles a voice already in the score: no added notes. The owner listens first. Related: subject-entry emphasis (Ideas), the lift study (D1968/D1969), and the Atlas advanced view (D2007).
+- **Three voices, three colours** (owner, 6 Dec): in three-part pieces, give each voice its own registration, as if on separate manuals with the bass on pedals, even when the piece is normally played on one or two manuals. Consider it for the ORGAN default and the HARPSICHORD default (e.g. 8' and 4' choirs, buff stop); not for piano yet. The owner made the same point earlier about the chip synth. A listening page before any default changes.
 - **JAZZ QUARTET drummer** (owner, 6 Dec): it still works sometimes, but often wants more variety and sophistication. Improve the drum patterns.
 - **Atlas LISTEN feedback box** (owner, 6 Dec, Atlas design): a text box for commentary on pieces as he hears them, plus a button that copies the current set-up (piece, sound, tempo, per-voice mix) so he can paste it into his note. Notes are saved where sessions can read them (artifact shared data) and go into docs/OWNER-IMPRESSIONS.md. Could share its store with the owner's backlog inbox below.
+- **Atlas LISTEN export and share** (owner, 6 Dec): an Export button that renders the piece with the current set-up (sound, tempo, per-voice mix, drums) to an audio file in a widely playable format (e.g. M4A or MP3). Where the phone allows, a Share button opens the phone's share sheet, so he can send it straight to WhatsApp. Check whether the artifact page may download files and open the share sheet. If it can't, fall back to download only.
 - **Owner's backlog inbox** (owner, 6 Dec): a place where he can drop notes as they come, which pile up without interrupting the coordinator and are read in a batch later (when he sends them, or at a quiet moment). Probably a small artifact page with a shared list. Until then, the `/idea` skill files a note with a one-line reply.
 
 - **Subject-entry emphasis, piece by piece:** whether subject entrances deserve a boost, and of what character (loudness, touch, colour, style); may vary greatly between pieces. Owner-approved EXCEPTION TO STUDY to the rule that loudness is never tied to the score; nothing ships without the owner's ear. Low priority. (owner, 6 Dec)
