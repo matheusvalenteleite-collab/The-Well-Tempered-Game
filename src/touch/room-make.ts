@@ -58,6 +58,12 @@ export class BandRoom {
   constructor(ctx: BaseAudioContext) {
     this.ctx = ctx;
   }
+  /** Persistent nodes held (bucket gains plus dips): infrastructure, not leaks (D1750). */
+  get size(): number {
+    let n = this.dips.size;
+    for (const m of this.buckets.values()) n += m.size;
+    return n;
+  }
 
   /** The player's line now: the loudest live source's rise and pitch (0 dB when none). */
   now(): { rise: number; midi: number } {
@@ -97,6 +103,12 @@ export class BandRoom {
       m.set(b, g);
     } else this.update();
     return g;
+  }
+  /** Whether `n` is one of the room's own persistent nodes (D1750). */
+  owns(n: object): boolean {
+    for (const m of this.buckets.values()) for (const g of m.values()) if (g === n) return true;
+    for (const f of this.dips.values()) if (f === n) return true;
+    return false;
   }
   /** Where the player's note joins `dest`: through the presence dip. */
   lead(dest: AudioNode): AudioNode {

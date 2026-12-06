@@ -749,3 +749,12 @@ Forkel, 6 Dec. Scope: every BWV in docs/catalogue/catalogue.json with coverage `
 **Hymn voice** (left out of the offered lines): pedal 651, 658, 661, 663, 665, 667; top 652, 654, 659, 660, 662, 666; tenor 653; moves between voices 656; **unsettled** 655, 657, 664, 668 (668 probably on top). Checked from the line shapes, not from the print: confirm by ear or score.
 **Orgelbüchlein 618-644:** Forkel assumed the top voice; I did not re-check which of them carry the hymn elsewhere (e.g. 618-644 canonic or pedal-hymn pieces such as 622's alto/tenor lines). Still open.
 Open: 656's line distribution is lopsided (right/v4 5 notes, staff10 0): all notes are present (count equal), but the split between its lines is machine-made; 668's band is 263 notes.
+
+## Group 2: BWV 533 / 536 / 565 / 568 (Forkel 2, 6 Dec; D1848-D1852)
+
+533 (prelude and fugue), 536, 565 and 568 imported from Mutopia (collection `ofugue`, MORE only, provisional). 565 needed a `lily.py` fix for `\scaleDurations` (D1851). 568 is CC BY-SA 4.0 (flagged). 533's fugue is read by staff only (3 voices, no entries). 549 skipped on the coordinator's word. Lesson from 656: `unfold` numbering follows the written bars, so check the counts after each `unfold`.
+
+## Group 3: ORGAN CHORALES, a new MORE section (Forkel 2, 6 Dec; D1853)
+
+New collection `ochorale` ("ORGAN CHORALES", inside ORGAN, shown as one work "Organ Chorales"), wired like the Leipzig section. Batch 1: BWV 720, 723, 724 (Mutopia 716, 700, 701; Urs Metzger from the Peters Bach-Album; **all public domain**). Counts equal the LilyPond's (720: 1222 of 1223, 724: 420 of 421, the difference one merged unison each). **Hymn voice:** 724 the soprano (left out of the offered lines); **unsettled** 720 (the manual lines are both fast figuration, the cantus is in small streams sent to the band) and 723 (the hymn sits in two voices a fourth apart); both offer every manual line. Tempi (72, 66, 84) are editorial guesses.
+Fetched and surveyed, not yet imported: BWV 693 (699), 721 (689, **CC BY-SA 2.5**), 727 (715), 734 (717), 735 (724), 751 (884). PDMX-only organ hits are blocked while Zenodo times out (retry about 10:25 on 6 Dec).

@@ -37,7 +37,7 @@ import { parseExpert, placeExpert, type ExpertFugue } from "./expert.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const SRC = `${ROOT}data/sources/`;
 
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "leipzig" | "schuebler" | "concerto" | "motet" | "cantata" | "mass" | "cu3" | "ofugue";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "leipzig" | "ochorale" | "schuebler" | "concerto" | "motet" | "cantata" | "mass" | "cu3" | "ofugue";
 
 interface Spec {
   /**
@@ -3192,6 +3192,27 @@ const ORGAN_FUGUES: Spec[] = [
     playable: [0, 1, 2],
     credit: "MUTOPIA PROJECT · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
   },
+  {
+    id: "bwv568",
+    collection: "ofugue",
+    number: 12,
+    title: "Prelude in G major, BWV 568",
+    short: "PRELUDE IN G MAJOR",
+    bwv: "568",
+    key: "G",
+    dir: "bach-568",
+    lyDir: "mutopia/2197",
+    mutopia: 2197,
+    ly: "bwv-568.ly",
+    score: 0,
+    lyVoices: ["staff1:1", "staff1:2|staff1/v2", "staff3:1|staff3:2", "staff5"],
+    keepOrnaments: true,
+    voiceNames: ["Soprano", "Alto", "Left hand", "Pedal"],
+    entries: false,
+    defaultVoice: 0,
+    playable: [0, 1, 2],
+    credit: "MUTOPIA PROJECT · TYPESET BY ALEXANDER BROCK FROM THE BACH-GESELLSCHAFT EDITION (BREITKOPF UND HÄRTEL, B.W. XXXVIII) · CC BY-SA 4.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
 ];
 
 /**
@@ -3558,7 +3579,35 @@ const LEIPZIG: Spec[] = [
   lzPiece({ number: 18, title: "Vor deinen Thron tret ich", bwv: "668", key: "G", lyDir: "mutopia/BWV668/vordeinenT", ly: "vordeinenT.ly", lyVoices: ["dessus", "basse", "pedale"], voiceNames: ["Soprano", "Middle voices", "Pedal"], playable: [1], defaultVoice: 1, credit: LZ_BYSA25("668", "NO. 712") }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+/**
+ * D1853: ORGAN CHORALES, the stray chorale settings outside the Orgelbüchlein, the Leipzig set and Clavier-Übung III (Kirnberger,
+ * Neumeister and the rest), a MORE BACH section inside ORGAN, provisional. Mutopia's LilyPond (Urs Metzger from the Peters Bach-Album,
+ * public domain), data/sources/bach-<n>/SOURCE.md. Lines top first; the hymn is left out of `playable` where it sits in one voice
+ * (724 on top); where it was not settled (720, 723) every line but the pedal is offered, and the report says so. Small extra streams
+ * go to the band, so no note is dropped.
+ */
+const OC_PETERS = (bwv: string, id: string) => `BWV ${bwv}: URS METZGER, MUTOPIA PROJECT ${id} (AFTER THE PETERS BACH-ALBUM, ED. WOLFRAM) · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK`;
+const ocPiece = (o: Pick<Spec, "number" | "title" | "bwv" | "key" | "mutopia" | "ly" | "lyVoices" | "playable" | "defaultVoice" | "credit"> & Partial<Spec>): Spec => ({
+  id: `bwv${o.bwv}`,
+  collection: "ochorale",
+  short: o.title.toUpperCase(),
+  dir: `bach-${o.bwv}`,
+  lyDir: `mutopia/${o.mutopia}`,
+  mid: `bwv${o.bwv}.mid`,
+  score: 0,
+  voiceNames: ["Soprano", "Alto", "Tenor", "Bass"],
+  entries: false,
+  keepOrnaments: true,
+  page: `https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=${o.mutopia}`,
+  ...o,
+});
+const ORGAN_CHORALES: Spec[] = [
+  ocPiece({ number: 2, title: "Ein' feste Burg ist unser Gott", bwv: "720", key: "D", mutopia: 716, ly: "bwv720.ly", lyVoices: ["right/v1", "left/v5", "pedal"], lyAside: { "right/v2": "right/v1", "right/v3": "right/v1", "right/v4": "right/v1" }, voiceNames: ["Right hand", "Left hand", "Pedal"], playable: [0, 1], defaultVoice: 0, credit: OC_PETERS("720", "NO. 716") }),
+  ocPiece({ number: 4, title: "Gelobet seist du, Jesu Christ", bwv: "723", key: "G", mutopia: 700, ly: "bwv723.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], voiceNames: ["Soprano", "Alto", "Tenor", "Bass"], playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("723", "NO. 700") }),
+  ocPiece({ number: 5, title: "Gottes Sohn ist kommen", bwv: "724", key: "G", mutopia: 701, ly: "bwv724.ly", lyVoices: ["right/v1", "left/v2", "left/v3", "pedal"], lyAside: { "left/v4": "left/v3" }, playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("724", "NO. 701") }),
+];
+
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_CHORALES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);

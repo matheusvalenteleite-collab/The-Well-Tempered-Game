@@ -1,0 +1,19 @@
+[
+ {
+  "id": 716,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=716",
+  "title": "Ein' feste Burg ist unser Gott",
+  "opus": "BWV 720",
+  "source": "Bach-Album, Ernst H. Wolfram (editor), 6787, C. F. Peters, Leipzig",
+  "license": "Public Domain",
+  "maintainer": "Urs Metzger urs",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV720/bwv720/bwv720.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV720/bwv720/bwv720.mid"
+  ],
+  "kept": [
+   "bwv720.ly",
+   "bwv720.mid"
+  ]
+ }
+]

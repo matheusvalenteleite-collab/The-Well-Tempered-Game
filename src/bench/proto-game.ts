@@ -75,6 +75,7 @@ import { GLENN, nextStrongBeat, RingList, slidePhase, SlideSlur, slurRingS } fro
 import { SLIDE, SLIDE_CUE, type SlideMiss, slideReach } from "./slide-rule.ts";
 import { BOWED_SAMPLES } from "./slide-sound.ts";
 import { HARP_GLISS, harpDue, harpSpread } from "./harp-gliss.ts";
+import { harpRingEnds } from "../touch/harp-ring.ts";
 import { between, glideAt } from "./drag.ts";
 import type { LensStats } from "./basics/lens.ts";
 import { repeatHalves } from "./echo.ts";
@@ -194,6 +195,8 @@ export class ProtoGame {
   nextBeat: number;
   nextOther = 0;
   readonly shapes: Shape[];
+  /** D1880 (MECH.harpRing): where the band's harp rings past a written end, "voice:on" → its sounding end (ticks). */
+  readonly harpRing: Map<string, number>;
   held = new Map<number, Held>();
   readonly rit: ReturnType<typeof ritard> = { warp: (t: number) => t, unwarp: (w: number) => w };
   /**
@@ -491,6 +494,7 @@ export class ProtoGame {
     // D1173: the band's articulation by the music where it is the owner's pick (music-articulation.ts: the organ fugues on PIPE ORGAN and
     // BACH BRASS, SM): each note shortened before the phrasing reads it (a doubling of a line, the pedal's 16′ reed, as its line).
     // D1318: or the sound's own (articulationFor: the recorded Gloria's, much less detached).
+    this.harpRing = harpRingEnds(f, MECH.harpRing);
     const ma = articulationFor(f.id, preset().id);
     if (ma) {
       const lens = musicLengths(f, ma);

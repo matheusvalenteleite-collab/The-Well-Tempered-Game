@@ -3,6 +3,32 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, later (filed by CPE Bach)
+- **Owner, 6 Dec ~10:15: "choose best for all." CPE Bach chose:** (1) the Opus slot freed by the lead designer goes to the piano round (better instrument: more velocity layers, resonance, pedal, release; then per-line touch in the player's hands), then the rules reviewer (Opus, not Fable), then the band-avatar team; one at a time, within the two-Opus cap. (2) Instrument order: piano, organ, brass, voices. (3) Blind listening test on fugue-subject lift: go, by a Sonnet worker when a builder slot frees, page machine-checked first. (4) The waiting listening page stays with the owner: only his ear can decide it.
+- **Piano touch trial (A/B/C note lengths): owner, 6 Dec: "a bit underwhelming… had to listen really closely to spot the differences… we need to go deeper."** Not adopted; claude/instrument-piano stays unmerged. Next: a cheap audit of what limits the PIANO (samples, velocity layers, pedal resonance, voicing), docs/coordinator/notes/piano-limits.md, then a deeper round whose clips differ audibly.
+- **FLUTE & HARP becomes DEBUSSY:** renamed and reconfigured to feel like a Debussy chamber ensemble (Debussy's Sonata is flute, viola and harp, our top three already). Check how the newly approved bassoon bass fits.
+- **TRAVERSO is not a solo sound:** once the traverso is good, it joins the band ensembles (BAROQUE BAND first) with some protagonism. Drop it as a picker entry.
+- **WIND ENSEMBLE = WIND QUINTET, flute-focused (owner's choice).** No baroque wind band: ZELENKA TRIO is the oboe-and-bassoon ensemble to develop. Start from the hidden WIND QUINTET (trialWinds): replace the horn; use the traverso if the owner approves it; an oboe (and perhaps a bassoon) different from BAROQUE BAND's and ZELENKA's (today the quintet shares its oboe recording with ZELENKA's oboe II). Status: docs/coordinator/notes/wind-ensemble-status.md.
+- **Game Atlas (owner, 6 Dec):** a living database of the game, built from the code so it cannot go stale: instruments first, then pieces, mechanics and rules. Worker Atlas, branch claude/game-atlas.
+- **MORE BACH goes to the main game eventually;** developer mode then gets a new category for pieces the owner isn't ready to release.
+- **Save settings per piece:** the player may lock his own setup for a piece (instrument, tempo, voice, everything), only when he chooses; not automatic.
+- **Grade in 1% steps from 0 to 100,** so beating 91% with 92% feels like progress.
+- **Remove the crowd completely** (one can reach a fugue's end without a tap).
+- **Band in the box: all designs rejected (G/N/S and A/B/C).** Old teams stood down; a fresh top team starts from docs/briefs/BAND-AVATAR-BRIEF.md (the player is the avatar; musicians lined up at the yellow line, music arriving from the right).
+- **Rules review:** his comments part 2 in docs/coordinator/RULES-FEEDBACK-OWNER-2.md; he wants an expert reviewer given real time for it.
+
+## Owner, 6 Dec (filed by CPE Bach)
+- **Difficulty in five tiers:** Beginner, Easy, Normal, Hard, Expert; every piece recalculated; a change of tempo changes the tier. Needs a worker.
+- **Search with filters** in the revamped piece-selection screen (tier first; others to design): e.g. every Beginner piece, wherever it lives, in one easy list.
+- **Seven stepped tempos** (3 slow, default, 3 fast: fast, very fast, wild) replace the 40-200% slider (rules feedback m6).
+- **LISTEN mode:** its own mixer; its layout and art are "very underwhelming", needs a design job.
+- **A musician** to play the player's voice in the film videos, musically, with the game's gestures; doubles as research on the game's performance capabilities (vary pieces, kinds, sounds).
+- **Whole-piece renders** by Glimpses, a repertoire archive tied to the catalogue (started: W1).
+- **Old study app:** mine it for counterpoint and chorale knowledge and tools such as mixers (rules m8).
+- **ZELENKA TRIO** woodwinds first, the harpsichord never on a line of its own, the bassoon given more of a leading role (the FLUTE & HARP bass worker).
+- **Techno:** BERLIN MINIMAL and DETROIT TECHNO rejected; the lead designer makes MINIMAL (Plastikman), EDM, SYNTH POP and FORRÓ.
+- **Loudness control for every instrument** is a standing item of the instrument project.
+
 ## Data (Kittel 2, 6 Dec)
 
 ## Building (Sounds + visuals): techno sounds and the band room's default scenes (owner, 5 Dec 2026 night)

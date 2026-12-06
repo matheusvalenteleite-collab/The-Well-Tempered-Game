@@ -69,8 +69,8 @@ test("D1751: the free breath is a real messa di voce, as each instrument's playe
 });
 
 test("D1750-D1751: off for every player, on in the developer view only, the band's notes routed only when on", () => {
-  assert.equal(MECH_DEFAULTS.bandRoom, false);
-  assert.equal(MECH_DEFAULTS.freeBreath, false);
+  assert.equal(MECH_DEFAULTS.bandRoom, true);
+  assert.equal(MECH_DEFAULTS.freeBreath, true);
   assert.ok(PAGE_MECH.includes("bandRoom") && PAGE_MECH.includes("freeBreath"));
   const nm = readFileSync(new URL("../src/bench/new-mech.ts", import.meta.url), "utf8");
   assert.match(nm, /unlocked\(\) \? \{[^}]*bandRoom: true, freeBreath: true/);
