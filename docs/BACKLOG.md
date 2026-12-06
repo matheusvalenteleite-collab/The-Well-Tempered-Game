@@ -50,7 +50,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - scoring system as its own project ("a big research and audit", f2).
    - a quality standard every main-game piece must pass.
    - the revamp of default sounds, tempos and voices with an outside examiner (x2; the stars system feeds it, docs/owner/STARS.md).
-   - lift: family lift option C built for harpsichord, strings, oboe, organ, piano (branch claude/lift-c-build, D2007); plucked, voices, brass later (second page); chip none (D1969).
+   - lift: family lift option C built for harpsichord, strings, oboe, organ, piano (branch claude/lift-c-build, D2008); plucked, voices, brass later (second page); chip none (D1969).
    - shake/sway thresholds; the tutorial's revamp after the game improves.
    - (b) Ornaments and lift study (branch claude/study-ornaments-lift, D1961-D1962 merged)
    - Verdict lines, verbatim: archive, "verdicts on the rules page" and "on the foundations page".
