@@ -81,3 +81,5 @@ Archive a worker session as soon as it is FINISHED and its work is pushed (archi
 - Keep one log, docs/coordinator/MISSES.md: each time he corrects a reading or finds something broken, one line: date, his words, the cause (misread / rule-as-wall / gate / too many questions / wrong model). It is how this design is judged.
 
 **Session titles get a picture (owner, 5 Dec: "to make my usage of claude app more lively").** Every session's title starts with one emoji for its kind of work: 🎼 coordinator, 🎹 game build / articulation, 🎻 strings and sound, 📚 pieces, catalogue, menus, 🧹 fixes and house cleaning, 📜 research and the video, 🎬 film crew, 🚀 release, 🎧 listening page, 🎨 design mock-ups. Set it at create_session; retitle with set_session_title.
+
+**Owner's status page (studies; 6 Dec):** https://claude.ai/artifact/WBhttD2GFEpZ8Ya2FDUF3N, source docs/coordinator/studies-status.html; republish with action publish + url after reading it. Study leads' status files: docs/reviews/STUDIES-STATUS.md (claude/rules-controls-review), docs/reviews/STUDY-ORNAMENTS-LIFT-STATUS.md (claude/study-ornaments-lift).
