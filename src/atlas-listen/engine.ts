@@ -3,6 +3,7 @@
  * Nothing here makes a sound of its own: the Chip, the ProtoGame with `allBand`, the presets, the readings, the tuning, the
  * recorded bands are the game's. What differs from play.html: no Bluetooth delay (a computer: bt off), no score, no screen.
  */
+import { swapMix } from "./mix-swap.ts";
 import { mixerActive } from "../touch/chip/mixer.ts";
 import { Chip, openingOf } from "../touch/chip.ts";
 import { everyNote, fugueById, loadExtras, loadPiece, type TouchFugue } from "../touch/fugue.ts";
@@ -245,13 +246,16 @@ export class ListenEngine {
    * D2004, the mixer: each voice's instruments (null: the sound's own), heard from here. Under a mix the band is
    * the live band (a recording holds the sound's own line-up only).
    */
+  private mixGen = 0;
   async setMix(voices: readonly (readonly PatchId[] | null)[] | null): Promise<void> {
     const f = this.f;
     if (!f) return;
-    const at = this.here();
-    setVoiceMix(voices && voices.some((v) => v && v.length) ? { preset: presetById(this.sound).id, count: f.voices.length, voices } : null);
-    if (this.chip) await this.prepare();
-    this.tick = at;
+    const next = voices && voices.some((v) => v && v.length) ? { preset: presetById(this.sound).id, count: f.voices.length, voices } : null;
+    // Dnew-layer-gap-fix-1: the old mix keeps sounding until the new instruments are loaded; then the switch and the handover in one turn.
+    const gen = ++this.mixGen;
+    const ok = await swapMix({ get: voiceMixNow, set: setVoiceMix }, next, () => (this.chip ? this.prepare() : Promise.resolve()), () => gen === this.mixGen && this.f === f);
+    if (!ok) return;
+    this.tick = this.here();
     this.carryOn();
   }
 
