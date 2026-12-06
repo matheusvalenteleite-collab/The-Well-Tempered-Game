@@ -1,6 +1,6 @@
 # State of play (coordinator; read this first). Updated 6 Dec 2026 ~12:15 by CPE Bach 2 at handover to a Sonnet coordinator.
 
-## 6 Dec ~13:00: SONNET COORDINATOR REVERTED (owner). Coordinator is Opus again (CPE Bach 4, fresh session). Three Opus sessions now run with the owner's permission: coordinator + two study leads. Sonnet CPE Bach 3 stopped; its builder Telemann (session_01G74UPF3LTTYyJwUGv4yBJe: BWV on the 48's cards + retirements) continues and reports to the coordinator. Study lead 2 posted its plan; 4 Sonnet helpers running.
+## 6 Dec ~13:00: SONNET COORDINATOR REVERTED (owner). Coordinator is Opus again (CPE Bach 4, session_01G74UPEjH1SfMRsWSjm8SrS). Three Opus sessions now run with the owner's permission: coordinator + two study leads. Sonnet CPE Bach 3 stopped; its builder Telemann (session_01G74UPF3LTTYyJwUGv4yBJe: BWV on the 48's cards + retirements) continues and reports to the coordinator. Study lead 2 posted its plan; 4 Sonnet helpers running.
 
 ## HANDOVER 6 Dec ~12:15 (owner approved restructure: "yes")
 **Why:** the owner felt the review lost focus ("i'm not even sure of what's going on") and that instrument work leaked into the review (free breath sent to the review lead: MISSES.md). Restructure:
