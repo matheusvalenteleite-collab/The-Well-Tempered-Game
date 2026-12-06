@@ -168,7 +168,8 @@ const OB_REED_SOLO = [["orgTrompete", 0.05], ["orgFlute", -0.02], ["orgFlute", 0
  * pedal. Only existing stops. B is active until the owner picks on the listening page (public/dev/organ-trio/); the winner is this one word.
  */
 export const TRIO_B = [["orgPrincipal", 0.06], ["orgFlute", -0.06], ["orgPedal", 0]] as const;
-export const TRIO_C = [["orgPrincipal", 0.06], ["orgFlute", -0.06], ["orgPedalSoft", 0]] as const;
+// The soft pedal lifted 4 dB (x1.6): unlifted it stood 6.5-8.2 LU under the hands on the phone model (the bass rule, D645).
+export const TRIO_C = [["orgPrincipal", 0.06], ["orgFlute", -0.06], ["orgPedalSoft", 0, 1.6]] as const;
 export const TRIO_SONATA_IDS = [525, 526, 527, 528, 529, 530].flatMap((n) => [1, 2, 3].map((m) => `bwv${n}-${m}`));
 /**
  * Dnew-claude-organ-trio-colours-1: the big preludes, toccatas and fugues on the five organ fugues' full organ (D1173): the plenum, the lines
@@ -181,6 +182,8 @@ const PLENO_APART: Readonly<Record<number, Slot[]>> = {
   4: [["orgPleno", -0.35], ["orgPleno", 0.35], ["orgPleno", -0.15], ...PLENO_PEDAL],
   5: [["orgPleno", -0.35], ["orgPleno", 0.35], ["orgPleno", -0.15], ["orgPleno", 0.15], ...PLENO_PEDAL],
 };
+/** BWV 565: its pedal (and the reed under it) 4 dB up (x1.57): at 0.7 it stood 8.1 LU under the manuals on the phone model (the bass rule, D645). */
+const PLENO_APART_565: Slot[] = [...PLENO_APART[4].slice(0, 3), ["orgPedalPleno", 0.1, 1.1], ["orgPosaune16", 0.1, 0.47]];
 /** The voice counts of PLENO_APART_IDS (533-1 five lines, 533-2 three, the rest four). */
 const PLENO_APART_COUNT: Readonly<Record<string, number>> = { "bwv533-1": 5, "bwv533-2": 3 };
 export const PRESETS: Preset[] = [
@@ -386,7 +389,7 @@ export const PRESETS: Preset[] = [
       bwv688: { 3: [["orgFlute", 0.05], ["orgFlute", -0.04, 1.6], ["orgTrompete", 0, 0.8]] },
       // Dnew-claude-organ-trio-colours-1: the trio sonatas, a colour for each hand (TRIO_B; TRIO_C ready), and the big preludes on D1173's full organ, lines apart.
       ...Object.fromEntries(TRIO_SONATA_IDS.map((id) => [id, { 3: TRIO_B }])),
-      ...Object.fromEntries(PLENO_APART_IDS.map((id) => { const n = PLENO_APART_COUNT[id] ?? 4; return [id, { [n]: PLENO_APART[n] }]; })),
+      ...Object.fromEntries(PLENO_APART_IDS.map((id) => { const n = PLENO_APART_COUNT[id] ?? 4; return [id, { [n]: id === "bwv565" ? PLENO_APART_565 : PLENO_APART[n] }]; })),
     },
     by: {
       2: [["orgPrincipal", 0.04], ["orgPedal", 0]],

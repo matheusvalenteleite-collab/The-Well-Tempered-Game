@@ -1,5 +1,5 @@
 {
- "allOk": false,
+ "allOk": true,
  "pieces": {
   "bwv525-1": {
    "Aphone": {
@@ -11,8 +11,8 @@
     "phone": -30
    },
    "Cphone": {
-    "full": -22.8,
-    "phone": -30.7
+    "full": -20.7,
+    "phone": -30
    },
    "res": [
     {
@@ -113,7 +113,7 @@
     {
      "name": "C: line 2 alone not silent, little hiss, no clipping",
      "ok": true,
-     "detail": "0 silent, hf 0.00%, peak 0.19"
+     "detail": "0 silent, hf 0.00%, peak 0.29"
     },
     {
      "name": "B: the right hand alone a different colour from A (flutes to the Principal: centroid or level)",
@@ -128,12 +128,12 @@
     {
      "name": "C: the pedal alone differs from B's (orgPedalSoft: centroid or level)",
      "ok": true,
-     "detail": "centroid B 447 Hz, C 214 Hz; level B -30.2, C -28.7 dB"
+     "detail": "centroid B 447 Hz, C 214 Hz; level B -30.2, C -24.7 dB"
     },
     {
      "name": "B and C: the whole differs from A (mix centroid >= 5% or level >= 1 dB)",
      "ok": true,
-     "detail": "A 429, B 714 Hz; centroid 429 -> 714 Hz; level -25.6 -> -26.3 dB; C: centroid 429 -> 544 Hz; level -25.6 -> -25.7 dB"
+     "detail": "A 429, B 714 Hz; centroid 429 -> 714 Hz; level -25.6 -> -26.3 dB; C: centroid 429 -> 402 Hz; level -25.6 -> -23.2 dB"
     },
     {
      "name": "A mix: line 0 (Right hand) keeps a clear pitch (not masked)",
@@ -168,7 +168,7 @@
     {
      "name": "C mix: line 0 (Right hand) keeps a clear pitch (not masked)",
      "ok": true,
-     "detail": "100% in the mix, 100% alone"
+     "detail": "99% in the mix, 100% alone"
     },
     {
      "name": "C mix: line 1 (Left hand) keeps a clear pitch (not masked)",
@@ -192,8 +192,8 @@
     },
     {
      "name": "C: the pedal audible on the phone model (gap <= 6 LU)",
-     "ok": false,
-     "detail": "8.2 LU (lines alone -31.9 / -36.9 / -40.1 LUFS)"
+     "ok": true,
+     "detail": "4.2 LU (lines alone -31.9 / -36.9 / -36.1 LUFS)"
     }
    ]
   },
@@ -207,8 +207,8 @@
     "phone": -30
    },
    "Cphone": {
-    "full": -23.1,
-    "phone": -30.7
+    "full": -21.2,
+    "phone": -30
    },
    "res": [
     {
@@ -309,7 +309,7 @@
     {
      "name": "C: line 2 alone not silent, little hiss, no clipping",
      "ok": true,
-     "detail": "0 silent, hf 0.01%, peak 0.18"
+     "detail": "0 silent, hf 0.01%, peak 0.28"
     },
     {
      "name": "B: the right hand alone a different colour from A (flutes to the Principal: centroid or level)",
@@ -324,12 +324,12 @@
     {
      "name": "C: the pedal alone differs from B's (orgPedalSoft: centroid or level)",
      "ok": true,
-     "detail": "centroid B 456 Hz, C 239 Hz; level B -30.9, C -29.5 dB"
+     "detail": "centroid B 456 Hz, C 240 Hz; level B -30.9, C -25.4 dB"
     },
     {
      "name": "B and C: the whole differs from A (mix centroid >= 5% or level >= 1 dB)",
      "ok": true,
-     "detail": "A 433, B 690 Hz; centroid 433 -> 690 Hz; level -25.8 -> -26.5 dB; C: centroid 433 -> 542 Hz; level -25.8 -> -26.0 dB"
+     "detail": "A 433, B 690 Hz; centroid 433 -> 690 Hz; level -25.8 -> -26.5 dB; C: centroid 433 -> 410 Hz; level -25.8 -> -23.7 dB"
     },
     {
      "name": "A mix: line 0 (Right hand) keeps a clear pitch (not masked)",
@@ -364,7 +364,7 @@
     {
      "name": "C mix: line 0 (Right hand) keeps a clear pitch (not masked)",
      "ok": true,
-     "detail": "99% in the mix, 100% alone"
+     "detail": "94% in the mix, 100% alone"
     },
     {
      "name": "C mix: line 1 (Left hand) keeps a clear pitch (not masked)",
@@ -388,8 +388,8 @@
     },
     {
      "name": "C: the pedal audible on the phone model (gap <= 6 LU)",
-     "ok": false,
-     "detail": "7.0 LU (lines alone -32.8 / -37.9 / -39.8 LUFS)"
+     "ok": true,
+     "detail": "2.9 LU (lines alone -32.8 / -37.9 / -35.7 LUFS)"
     }
    ]
   },
@@ -403,8 +403,8 @@
     "phone": -29.7
    },
    "Cphone": {
-    "full": -22.7,
-    "phone": -30.4
+    "full": -20.5,
+    "phone": -29.6
    },
    "res": [
     {
@@ -505,7 +505,7 @@
     {
      "name": "C: line 2 alone not silent, little hiss, no clipping",
      "ok": true,
-     "detail": "0 silent, hf 0.00%, peak 0.17"
+     "detail": "0 silent, hf 0.00%, peak 0.27"
     },
     {
      "name": "B: the right hand alone a different colour from A (flutes to the Principal: centroid or level)",
@@ -520,12 +520,12 @@
     {
      "name": "C: the pedal alone differs from B's (orgPedalSoft: centroid or level)",
      "ok": true,
-     "detail": "centroid B 476 Hz, C 216 Hz; level B -29.8, C -28.3 dB"
+     "detail": "centroid B 476 Hz, C 216 Hz; level B -29.8, C -24.3 dB"
     },
     {
      "name": "B and C: the whole differs from A (mix centroid >= 5% or level >= 1 dB)",
      "ok": true,
-     "detail": "A 444, B 757 Hz; centroid 444 -> 757 Hz; level -25.5 -> -26.4 dB; C: centroid 444 -> 569 Hz; level -25.5 -> -25.7 dB"
+     "detail": "A 444, B 757 Hz; centroid 444 -> 757 Hz; level -25.5 -> -26.4 dB; C: centroid 444 -> 408 Hz; level -25.5 -> -23.1 dB"
     },
     {
      "name": "A mix: line 0 (Right hand) keeps a clear pitch (not masked)",
@@ -560,7 +560,7 @@
     {
      "name": "C mix: line 0 (Right hand) keeps a clear pitch (not masked)",
      "ok": true,
-     "detail": "100% in the mix, 100% alone"
+     "detail": "93% in the mix, 100% alone"
     },
     {
      "name": "C mix: line 1 (Left hand) keeps a clear pitch (not masked)",
@@ -584,19 +584,19 @@
     },
     {
      "name": "C: the pedal audible on the phone model (gap <= 6 LU)",
-     "ok": false,
-     "detail": "6.5 LU (lines alone -32.2 / -36.2 / -38.7 LUFS)"
+     "ok": true,
+     "detail": "2.4 LU (lines alone -32.2 / -36.2 / -34.6 LUFS)"
     }
    ]
   },
   "bwv565": {
    "Aphone": {
-    "full": -22.2,
-    "phone": -31.5
+    "full": -21.3,
+    "phone": -31.2
    },
    "Bphone": {
-    "full": -22.3,
-    "phone": -30.9
+    "full": -21.3,
+    "phone": -30.6
    },
    "res": [
     {
@@ -647,7 +647,7 @@
     {
      "name": "A: line 3 alone not silent, little hiss, no clipping",
      "ok": true,
-     "detail": "0 silent, hf 0.00%, peak 0.19"
+     "detail": "0 silent, hf 0.00%, peak 0.27"
     },
     {
      "name": "B: line 0 (Soprano) alone, a clear pitch at the written notes",
@@ -687,12 +687,12 @@
     {
      "name": "B: line 3 alone not silent, little hiss, no clipping",
      "ok": true,
-     "detail": "0 silent, hf 0.00%, peak 0.16"
+     "detail": "0 silent, hf 0.00%, peak 0.25"
     },
     {
      "name": "B: the lines placed apart (side/mid energy at least twice A's) and the full organ brighter (centroid >= 10% up)",
      "ok": true,
-     "detail": "side/mid A 0.032, B 0.084; centroid A 447, B 526 Hz"
+     "detail": "side/mid A 0.030, B 0.071; centroid A 380, B 428 Hz"
     },
     {
      "name": "A mix: line 0 (Soprano) keeps a clear pitch (not masked)",
@@ -702,7 +702,7 @@
     {
      "name": "A mix: line 1 (Alto) keeps a clear pitch (not masked)",
      "ok": true,
-     "detail": "99% in the mix, 100% alone"
+     "detail": "100% in the mix, 100% alone"
     },
     {
      "name": "A mix: line 2 (Left hand) keeps a clear pitch (not masked)",
@@ -736,13 +736,13 @@
     },
     {
      "name": "A: the pedal audible on the phone model (gap <= 6 LU)",
-     "ok": false,
-     "detail": "6.8 LU (lines alone -34.3 / -36.6 / -40.6 / -41.1 LUFS)"
+     "ok": true,
+     "detail": "3.9 LU (lines alone -34.3 / -36.6 / -40.6 / -38.2 LUFS)"
     },
     {
      "name": "B: the pedal audible on the phone model (gap <= 6 LU)",
-     "ok": false,
-     "detail": "8.1 LU (lines alone -33.8 / -35.8 / -39.6 / -41.9 LUFS)"
+     "ok": true,
+     "detail": "4.2 LU (lines alone -33.8 / -35.8 / -39.6 / -38.0 LUFS)"
     }
    ]
   },
