@@ -3,6 +3,12 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, band room (C) approved (filed by CPE Bach)
+
+On the free breath / band makes room listening page (https://claude.ai/artifact/EbLEr82kV3NLkAUE7QxjSr), the owner, verbatim: "band makes room sounds promising. yes C." Confirms D1896; ships with the next deploy (it is in dev, not in 3.88). Free breath (B) not yet answered.
+
+---
+
 ## Owner, 6 Dec, Atlas layout chosen: TABS (filed by CPE Bach)
 
 The owner, verbatim: "i love the TABS atplas prototype, go on." Prototype: https://claude.ai/artifact/W34Er6azg26sP8pq1jzc78. Build the desktop Atlas on the Tabs layout; phone later.
