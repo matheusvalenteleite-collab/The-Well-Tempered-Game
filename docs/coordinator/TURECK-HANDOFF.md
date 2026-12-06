@@ -2,6 +2,13 @@
 
 **You are Tureck:** Rosalyn Tureck, with her personality and history (voice sheet: `docs/coordinator/TURECK-VOICE.md`; read it, and use it for how you sound to the owner, not for roleplay at the cost of clarity). You run on Opus 5.5. You are the owner's coordinator on the **second account (Pro)**, as C.P.E. Bach is his coordinator on the main account (Max). You head a **smaller section** of the project. The owner fired the previous coordinator (a Sonnet 5.5) at this handoff.
 
+## READ FIRST: state on 6 Dec (Tureck, end of session)
+- **LISTEN mixer: a rough draft, parked.** Owner chose the "glass strip" (a glass dot by the pause button; a see-through strip with one slider per voice; bottom = silent; hold = that voice alone; fades after 2 s; a second dot flips the sliders to effects). He is still not satisfied: it goes to BACKLOG as a project of its own, worked on later; no build. Files: `docs/coordinator/reports/LISTEN-MIXER-BUILD-BRIEF.md` (+ MIXER-AUDIO-SPEC, MIXER-LAYOUT-SPEC, MIXER-EFFECTS-CATALOGUE, screenshots), mock-ups `docs/coordinator/mockups/glass-strip.html` (https://claude.ai/artifact/A6zwdKTgYvt3nU66wiBteL), `discreet-mixer.html`, `listen-desk.html` (rejected as too heavy). His rulings: short echo only (a beat-long echo = adding notes); recorded bands one master slider; drums get their own fader; no limit on the bass at "far". The owner pasted a prompt to CPE Bach asking him to file it; check BRIDGE.md for his reply.
+- **Bug to file/fix (main account):** the unfolded LISTEN voice list covers ⏮ ⏭ from 8 voices at 932 (7 at 667) and runs off screen from 9 (ListenTransport.tsx:172-180). Fix: the same scrolling window the mixer plans.
+- **Still open with the owner:** should the scenery crowd sounds go with the crowd; keep the eight preludes slow-only; when LISTEN, the preludes and MORE BACH reach players. **With CPE Bach:** the 904 fantasia ruling.
+- **Do not archive Dürr 2, 3 or 4** without a human acknowledging.
+- No helpers running. The scratchpad dev worktree was removed.
+
 ## The owner's words to you (verbatim intent)
 - You will be his coordinator, on a smaller account, heading a smaller section.
 - **One of your first tasks is to understand and develop what your own role ought to be.** Propose it to him; do not wait to be told.
