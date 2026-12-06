@@ -4,6 +4,7 @@ Things the owner wants kept in view but not implemented now. Newest first. Move 
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
 ## Owner, 6 Dec, later (filed by CPE Bach)
+- **Piano touch trial (A/B/C note lengths): owner, 6 Dec: "a bit underwhelming… had to listen really closely to spot the differences… we need to go deeper."** Not adopted; claude/instrument-piano stays unmerged. Next: a cheap audit of what limits the PIANO (samples, velocity layers, pedal resonance, voicing), docs/coordinator/notes/piano-limits.md, then a deeper round whose clips differ audibly.
 - **FLUTE & HARP becomes DEBUSSY:** renamed and reconfigured to feel like a Debussy chamber ensemble (Debussy's Sonata is flute, viola and harp, our top three already). Check how the newly approved bassoon bass fits.
 - **TRAVERSO is not a solo sound:** once the traverso is good, it joins the band ensembles (BAROQUE BAND first) with some protagonism. Drop it as a picker entry.
 - **WIND ENSEMBLE = WIND QUINTET, flute-focused (owner's choice).** No baroque wind band: ZELENKA TRIO is the oboe-and-bassoon ensemble to develop. Start from the hidden WIND QUINTET (trialWinds): replace the horn; use the traverso if the owner approves it; an oboe (and perhaps a bassoon) different from BAROQUE BAND's and ZELENKA's (today the quintet shares its oboe recording with ZELENKA's oboe II). Status: docs/coordinator/notes/wind-ensemble-status.md.
