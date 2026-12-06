@@ -49,3 +49,20 @@ test("atlas listen: the sample packs build the same twice", () => {
   };
   assert.equal(hashes(), hashes());
 });
+
+test("atlas listen: in sync with the game (its sounds, every sample file, its pieces)", () => {
+  // Sounds: the page's picker reads the game's own list (soundsFor) and the game's PRESETS; nothing of its own.
+  assert.doesNotMatch(read("src/atlas-listen/main.tsx"), /PRESETS\s*=|const SOUNDS\b/);
+  // Samples: every file the game can fetch under public/samples is packed (MP3 wire; Opus/AAC/Ogg copies aside).
+  const out = mkdtempSync(join(tmpdir(), "al-sync-"));
+  try {
+    execFileSync(process.execPath, ["tools/atlas/listen-packs.mjs", out], { cwd: new URL("..", import.meta.url), stdio: "pipe" });
+    const index = JSON.parse(readFileSync(join(out, "packs", "index.json"), "utf8")) as Record<string, unknown>;
+    const root = new URL("../public/", import.meta.url).pathname;
+    const walk = (d: string): string[] => readdirSync(join(root, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+    const game = walk("samples").filter((f) => !/\.(webm|m4a|ogg)$/.test(f) && !f.endsWith("/pack.mp3"));
+    assert.deepEqual(game.filter((f) => !(f in index)), [], "sample files of the game missing from the Atlas packs: run npm run atlas:listen");
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});

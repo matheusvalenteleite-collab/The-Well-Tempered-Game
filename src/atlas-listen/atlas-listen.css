@@ -32,3 +32,22 @@ html, body { margin: 0; background: #0b0d18; color: #e8e6f0; font-family: "Press
   .al-player h2 { font-size: 13px; }
   .al-bpm { min-width: 0; }
 }
+/* Dnew-claude-atlas-listen-1: each voice named by its instrument (the hand small beneath); the mixer, a glass strip (Tureck's brief): one column a voice in its ink. */
+.al-voices button { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 44px; }
+.al-hand { font-size: 7px; color: #8a91b4; }
+.al-row .al-mixdot { position: relative; width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.24); backdrop-filter: blur(10px); }
+.al-mixdot i { position: absolute; inset: 15px; border-radius: 50%; background: rgba(255,255,255,.6); }
+.al-row .al-mixdot.on { background: rgba(255,255,255,.22); }
+.al-glass { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; padding: 12px 10px; border-radius: 24px; background: rgba(22,26,36,.32); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); }
+.al-strip { display: flex; flex-direction: column; gap: 6px; min-width: 120px; padding-top: 6px; border-top: 4px solid var(--ink); }
+.al-strip button, .al-glass .al-reset { font: inherit; font-size: 9px; min-height: 44px; padding: 6px 10px; text-align: left; color: #8a91b4; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; cursor: pointer; }
+.al-strip button.on { color: #fff; background: color-mix(in srgb, var(--ink) 34%, transparent); border-color: var(--ink); }
+.al-glass .al-reset { width: 44px; text-align: center; font-size: 16px; align-self: flex-end; }
+.al-glass .al-reset:disabled { opacity: .3; cursor: default; }
+/* Dnew-claude-atlas-listen-2: the seek bar, thumb-sized: a 48 px band takes the finger, a 12 px track, a 28 px handle. */
+.al-map .ls-map { height: 56px; margin: 0; }
+.al-seek { position: relative; height: 48px; margin: 6px 0 18px; touch-action: none; cursor: pointer; }
+.al-track { position: absolute; left: 0; right: 0; top: 18px; height: 12px; border-radius: 6px; background: #232a48; overflow: hidden; }
+.al-fill { height: 100%; width: 0; }
+.al-knob { position: absolute; top: 10px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: #e8e4ff; border: 3px solid; box-sizing: border-box; pointer-events: none; }
+.al-seek-bar { position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; font-size: 8px; color: #f7c948; background: #151a2e; border: 1px solid #2e3657; pointer-events: none; }

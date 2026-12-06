@@ -5,7 +5,7 @@
  */
 import { Chip, openingOf } from "../touch/chip.ts";
 import { everyNote, fugueById, loadExtras, loadPiece, type TouchFugue } from "../touch/fugue.ts";
-import { presetById, setPreset } from "../touch/sound.ts";
+import { ownPatchIdFor, patchIdFor, pieceLineUp, presetById, setPieceLayout, setPreset, setVoiceMix, voiceMixNow, type PatchId } from "../touch/sound.ts";
 import { setTuning } from "../touch/tuning.ts";
 import { resolveTuning, tuningPrefOf } from "../touch/instrument-tuning.ts";
 import { playReading } from "../touch/readings.ts";
@@ -102,7 +102,7 @@ export class ListenEngine {
     );
     const ir = presetById(this.sound).ir;
     if (ir) void ch.loadRoom(ir);
-    const u = recordedUrl(f.id, this.sound, this.bpm(), null, ch.phone);
+    const u = voiceMixNow() ? null : recordedUrl(f.id, this.sound, this.bpm(), null, ch.phone);
     if (u) void loadRecorded(u, ch.ctx, ch.phone);
     return Promise.resolve(p).then(() => undefined);
   }
@@ -110,6 +110,8 @@ export class ListenEngine {
   private applySound(): void {
     if (!this.f) return;
     setPreset(presetById(this.sound).id);
+    // The piece's own line-up on the sound, as Chip.prepare sets it (here before the first ▶ too: the voices' names read it).
+    setPieceLayout(pieceLineUp(presetById(this.sound).id, this.f));
     const t = resolveTuning(tuningPrefOf(null), this.sound, this.f.id);
     setTuning(t.id, t.a);
   }
@@ -123,6 +125,7 @@ export class ListenEngine {
     this.sound = sound;
     this.voice = f.voices.some((_, i) => i === voice) ? voice : 0;
     this.rate = 1;
+    setVoiceMix(null);
     this.tick = f.bars[0]?.on ?? 0;
     this.paused = true;
     this.applySound();
@@ -206,11 +209,39 @@ export class ListenEngine {
   async setSound(sound: string): Promise<void> {
     const at = this.here();
     this.sound = sound;
+    setVoiceMix(null);
     this.applySound();
     if (this.chip) await this.prepare();
     this.tick = at;
     if (!this.paused) this.seek(at);
     else this.emit();
+  }
+
+  /**
+   * Dnew-claude-atlas-listen-1, the mixer: each voice's instruments (null: the sound's own), heard from here. Under a mix the band is
+   * the live band (a recording holds the sound's own line-up only).
+   */
+  async setMix(voices: readonly (readonly PatchId[] | null)[] | null): Promise<void> {
+    const f = this.f;
+    if (!f) return;
+    const at = this.here();
+    setVoiceMix(voices && voices.some((v) => v && v.length) ? { preset: presetById(this.sound).id, count: f.voices.length, voices } : null);
+    if (this.chip) await this.prepare();
+    this.tick = at;
+    if (!this.paused) this.seek(at);
+    else this.emit();
+  }
+
+  /** Each voice's instrument now (the mixer's first, else the sound's own; null: the classic chip). */
+  instruments(): (PatchId | null)[] {
+    const f = this.f;
+    return f ? f.voices.map((_, v) => patchIdFor(v, f.voices.length)) : [];
+  }
+
+  /** Each voice's instrument on the sound itself. */
+  ownInstruments(): (PatchId | null)[] {
+    const f = this.f;
+    return f ? f.voices.map((_, v) => ownPatchIdFor(v, f.voices.length)) : [];
   }
 
   private restartHere(): void {
@@ -272,7 +303,7 @@ export class ListenEngine {
       this.fade = false;
     }
     // D1318: the band as a recording where the sound has one at this tempo (else the live band, as in the game).
-    const rurl = !spec ? recordedUrl(f.id, presetById(this.sound).id, g.bpm, null, ch.phone, { mute: g.o.mute }) : null;
+    const rurl = !spec && !voiceMixNow() ? recordedUrl(f.id, presetById(this.sound).id, g.bpm, null, ch.phone, { mute: g.o.mute }) : null;
     if (rurl) {
       const take = (buf: Awaited<ReturnType<typeof loadRecorded>>, late: boolean) => {
         if (!buf || this.game !== g || g.recBand) return;
