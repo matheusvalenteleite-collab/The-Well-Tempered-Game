@@ -32,6 +32,7 @@ import { Crowd, CROWD_LEAVE, CROWD_LEAVE_PRELUDE, GOOD_TIMING, PERFORMANCE_WEIGH
 import { keySignature, type Ornament, ornamentMark, ornamentsOf, type Shake, shakeOf } from "../touch/ornament-play.ts";
 import { SubjectSound } from "../touch/subject-fx.ts";
 import { bandTrimDb, entryGain, isSoloPiece, liftGain, playerToneDb, soloLiftDb, soloTrimDb } from "../touch/player-lift.ts";
+import { FAMILY, famPlayer } from "../touch/lift-family.ts";
 import { busoniReaches, expressiveAll, PATCHES, patchIdFor, pieceLineUp, preset, registerAll, setPieceLayout } from "../touch/sound.ts";
 import { hasManualScript, manualScript } from "../touch/harpsi-manuals.ts";
 import { busoniLeads, ColourPlan, colourPlanFor, coloursLoaded, loadColours } from "../touch/colour.ts";
@@ -2929,6 +2930,8 @@ export class ProtoGame {
   /** D508: a note of the player's: its subject entry forward (PLAYER_ENTRY_DB), its tone (Play.tone) matched to the band's. */
   balanced(e: Play, voice: number, on: number): Play {
     const sn = this.subj.cues.note(voice, on);
+    const fp = FAMILY.on ? famPlayer(this.f, this.subj.cues, voice, on) : null;
+    if (fp) e = { ...e, ...fp.play, ...(fp.play.tone !== undefined ? { tone: (e.tone ?? 0) + fp.play.tone } : {}), level: (e.level ?? 1) * fp.lv };
     const lv = sn ? entryGain(true) : 1;
     if (lv === 1 && !this.tone) return e;
     return { ...e, ...(lv !== 1 ? { level: (e.level ?? 1) * lv } : {}), ...(this.tone ? { tone: (e.tone ?? 0) + this.tone } : {}) };

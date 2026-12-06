@@ -202,6 +202,8 @@ export interface Play {
   terrace?: number;
   /** TRIAL: the hairpins' and the palette's dB here: a small brightness (sound.ts swellToneDb). */
   swell?: number;
+  /** LIFT FAMILY STUDY (listening page only, FAMILY.on null in the game): the stops the PLAYER's note takes for a stretch (colour.ts bandRegistration). */
+  famReg?: import("../registration.ts").StopId[];
   /**
    * D504: the basso continuo joins this note (Patch.continuo), by the piece's continuo script where the note
    * starts (trio.ts ContinuoScript: the music's structure, never the player's score); "strong": on a strong beat

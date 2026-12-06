@@ -1,0 +1,970 @@
+{
+ "ok": true,
+ "families": [
+  {
+   "key": "harpsichord",
+   "sound": "harpsichordSampled",
+   "fugue": "wtc2f18",
+   "name": "WTC II, Fugue in G-sharp minor (BWV 887)",
+   "player": 1,
+   "fails": [],
+   "check6": {
+    "sA0": {
+     "notes": 55,
+     "clear": 55,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sA1": {
+     "notes": 44,
+     "clear": 44,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sA2": {
+     "notes": 12,
+     "clear": 12,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB0": {
+     "notes": 55,
+     "clear": 55,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB1": {
+     "notes": 44,
+     "clear": 44,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB2": {
+     "notes": 12,
+     "clear": 12,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    }
+   },
+   "check7": {
+    "sA0": {
+     "notes": 55,
+     "masked": 0,
+     "medianSepDb": 35.55,
+     "unisonsLeftOut": 0
+    },
+    "sA1": {
+     "notes": 44,
+     "masked": 0,
+     "medianSepDb": 47.21,
+     "unisonsLeftOut": 0
+    },
+    "sA2": {
+     "notes": 12,
+     "masked": 0,
+     "medianSepDb": 18.53,
+     "unisonsLeftOut": 0
+    },
+    "sB0": {
+     "notes": 55,
+     "masked": 0,
+     "medianSepDb": 36.4,
+     "unisonsLeftOut": 0
+    },
+    "sB1": {
+     "notes": 44,
+     "masked": 0,
+     "medianSepDb": 47.21,
+     "unisonsLeftOut": 0
+    },
+    "sB2": {
+     "notes": 12,
+     "masked": 0,
+     "medianSepDb": 18.53,
+     "unisonsLeftOut": 0
+    }
+   },
+   "means": {
+    "playerTimingMaxChangeMs": 0,
+    "leanMs (band subject first notes start later)": {
+     "n": 2,
+     "medianMs": 40
+    },
+    "fuller legato (band subject notes held longer)": {
+     "n": 37,
+     "medianMs": 30
+    },
+    "detached touch / released before the entry (others shorter)": {
+     "n": 5,
+     "of": 19,
+     "medianMs": -51.24
+    },
+    "no level change (touch and timing only)": {
+     "subj": 0,
+     "other": -0.01
+    }
+   },
+   "secs": 32.1,
+   "check1": {
+    "A": {
+     "written": 111,
+     "sent": 111,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "B": {
+     "written": 111,
+     "sent": 111,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "C": {
+     "written": 111,
+     "sent": 111,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    }
+   },
+   "levelDb": {
+    "subj": 0,
+    "other": -0.01
+   },
+   "levels": {
+    "rawRmsDbBvsA": 0,
+    "rawRmsDbCvsA": 0.68,
+    "gainDbA": 6.94,
+    "gainDbB": 6.93,
+    "finalRmsDb": {
+     "A": -22,
+     "B": -22,
+     "C": -21.32
+    },
+    "finalPeakDbfs": {
+     "A": -4.11,
+     "B": -4.03,
+     "C": -4.03
+    }
+   },
+   "cVsB": {
+    "playerSubject": {
+     "n": 30,
+     "min": 1.5,
+     "max": 1.5
+    },
+    "others": {
+     "n": 81,
+     "min": 0,
+     "max": 0
+    },
+    "timingChanges": 0
+   },
+   "maskFrac": {
+    "sA0": 0,
+    "sA1": 0,
+    "sA2": 0,
+    "sB0": 0,
+    "sB1": 0,
+    "sB2": 0
+   }
+  },
+  {
+   "key": "strings",
+   "sound": "stringConsort",
+   "fugue": "wtc1f02",
+   "name": "WTC I, Fugue in C minor (BWV 847)",
+   "player": 1,
+   "fails": [],
+   "check6": {
+    "sA0": {
+     "notes": 91,
+     "clear": 91,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sA1": {
+     "notes": 77,
+     "clear": 71,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "60@8.89 rank 4",
+      "60@11.46 rank 4",
+      "56@12.32 rank 3"
+     ]
+    },
+    "sA2": {
+     "notes": 83,
+     "clear": 82,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "46@23.68 rank 3"
+     ]
+    },
+    "sB0": {
+     "notes": 91,
+     "clear": 91,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB1": {
+     "notes": 77,
+     "clear": 71,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "60@8.89 rank 4",
+      "60@11.46 rank 4",
+      "56@12.32 rank 3"
+     ]
+    },
+    "sB2": {
+     "notes": 83,
+     "clear": 82,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "46@23.68 rank 3"
+     ]
+    }
+   },
+   "check7": {
+    "sA0": {
+     "notes": 91,
+     "masked": 9,
+     "medianSepDb": 12.35,
+     "unisonsLeftOut": 0
+    },
+    "sA1": {
+     "notes": 77,
+     "masked": 8,
+     "medianSepDb": 10.51,
+     "unisonsLeftOut": 0
+    },
+    "sA2": {
+     "notes": 83,
+     "masked": 14,
+     "medianSepDb": 16.57,
+     "unisonsLeftOut": 0
+    },
+    "sB0": {
+     "notes": 91,
+     "masked": 9,
+     "medianSepDb": 12.35,
+     "unisonsLeftOut": 0
+    },
+    "sB1": {
+     "notes": 77,
+     "masked": 8,
+     "medianSepDb": 11.28,
+     "unisonsLeftOut": 0
+    },
+    "sB2": {
+     "notes": 83,
+     "masked": 14,
+     "medianSepDb": 16.85,
+     "unisonsLeftOut": 0
+    }
+   },
+   "means": {
+    "playerTimingMaxChangeMs": 0,
+    "subject nearer the bridge (centroid B/A)": {
+     "n": 20,
+     "median": 1.13
+    },
+    "others sul tasto (centroid B/A)": {
+     "n": 50,
+     "median": 0.9
+    },
+    "bite at the start (centroid of the first 60 ms, B/A)": {
+     "n": 20,
+     "median": 1.11
+    },
+    "warm vibrato on long subject notes (pitch wobble, cents B-A)": {
+     "n": 1,
+     "median": 4.96
+    },
+    "bow change before the entry (others cut)": {
+     "n": 2,
+     "medianMs": -40
+    },
+    "the player's subject nearer the bridge (colour only)": {
+     "n": 20,
+     "median": 1.12
+    }
+   },
+   "secs": 32.6,
+   "check1": {
+    "A": {
+     "written": 251,
+     "sent": 251,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "B": {
+     "written": 251,
+     "sent": 251,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "C": {
+     "written": 251,
+     "sent": 251,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    }
+   },
+   "levelDb": {
+    "subj": 0,
+    "other": 0
+   },
+   "levels": {
+    "rawRmsDbBvsA": -0.02,
+    "rawRmsDbCvsA": 0.19,
+    "gainDbA": 6.77,
+    "gainDbB": 6.79,
+    "finalRmsDb": {
+     "A": -22,
+     "B": -22,
+     "C": -21.79
+    },
+    "finalPeakDbfs": {
+     "A": -4.13,
+     "B": -4.11,
+     "C": -4.11
+    }
+   },
+   "cVsB": {
+    "playerSubject": {
+     "n": 20,
+     "min": 1.5,
+     "max": 1.5
+    },
+    "others": {
+     "n": 231,
+     "min": 0,
+     "max": 0
+    },
+    "timingChanges": 0
+   },
+   "maskFrac": {
+    "sA0": 0.0989010989010989,
+    "sA1": 0.1038961038961039,
+    "sA2": 0.1686746987951807,
+    "sB0": 0.0989010989010989,
+    "sB1": 0.1038961038961039,
+    "sB2": 0.1686746987951807
+   }
+  },
+  {
+   "key": "oboe",
+   "sound": "oboeTrio",
+   "fugue": "wtc1f06",
+   "name": "WTC I, Fugue in D minor (BWV 851)",
+   "player": 1,
+   "fails": [],
+   "check6": {
+    "sA0": {
+     "notes": 54,
+     "clear": 54,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sA1": {
+     "notes": 37,
+     "clear": 36,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "59@8.12 rank 4"
+     ]
+    },
+    "sA2": {
+     "notes": 27,
+     "clear": 27,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB0": {
+     "notes": 54,
+     "clear": 54,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB1": {
+     "notes": 37,
+     "clear": 36,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "59@8.12 rank 4"
+     ]
+    },
+    "sB2": {
+     "notes": 27,
+     "clear": 27,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    }
+   },
+   "check7": {
+    "sA0": {
+     "notes": 54,
+     "masked": 2,
+     "medianSepDb": 23.92,
+     "unisonsLeftOut": 0
+    },
+    "sA1": {
+     "notes": 37,
+     "masked": 0,
+     "medianSepDb": 21.86,
+     "unisonsLeftOut": 0
+    },
+    "sA2": {
+     "notes": 27,
+     "masked": 1,
+     "medianSepDb": 14.66,
+     "unisonsLeftOut": 0
+    },
+    "sB0": {
+     "notes": 54,
+     "masked": 2,
+     "medianSepDb": 23.98,
+     "unisonsLeftOut": 0
+    },
+    "sB1": {
+     "notes": 37,
+     "masked": 0,
+     "medianSepDb": 21.86,
+     "unisonsLeftOut": 0
+    },
+    "sB2": {
+     "notes": 27,
+     "masked": 1,
+     "medianSepDb": 14.66,
+     "unisonsLeftOut": 0
+    }
+   },
+   "means": {
+    "playerTimingMaxChangeMs": 0,
+    "clear tongued start (centroid of the first 60 ms, B/A)": {
+     "n": 3,
+     "median": 1.08
+    },
+    "others breathe (gap in the note across the entry)": {
+     "n": 10,
+     "medianMs": -70
+    },
+    "the player's first note tongued (centroid of the first 60 ms, B/A)": {
+     "n": 1,
+     "median": 1.16
+    }
+   },
+   "secs": 30.2,
+   "check1": {
+    "A": {
+     "written": 121,
+     "sent": 154,
+     "ornamentExtras": 36,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 3
+    },
+    "B": {
+     "written": 121,
+     "sent": 154,
+     "ornamentExtras": 36,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 3
+    },
+    "C": {
+     "written": 121,
+     "sent": 154,
+     "ornamentExtras": 36,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 3
+    }
+   },
+   "levelDb": {
+    "subj": 0,
+    "other": -0.3
+   },
+   "levels": {
+    "rawRmsDbBvsA": -0.12,
+    "rawRmsDbCvsA": 0.05,
+    "gainDbA": 8.04,
+    "gainDbB": 8.16,
+    "finalRmsDb": {
+     "A": -22,
+     "B": -22,
+     "C": -21.83
+    },
+    "finalPeakDbfs": {
+     "A": -5.69,
+     "B": -5.65,
+     "C": -5.65
+    }
+   },
+   "cVsB": {
+    "playerSubject": {
+     "n": 19,
+     "min": 1.5,
+     "max": 1.5
+    },
+    "others": {
+     "n": 99,
+     "min": 0,
+     "max": 0
+    },
+    "timingChanges": 0
+   },
+   "maskFrac": {
+    "sA0": 0.037037037037037035,
+    "sA1": 0,
+    "sA2": 0.037037037037037035,
+    "sB0": 0.037037037037037035,
+    "sB1": 0,
+    "sB2": 0.037037037037037035
+   }
+  },
+  {
+   "key": "organ",
+   "sound": "chamberOrgan",
+   "fugue": "wtc1f01",
+   "name": "WTC I, Fugue in C major (BWV 846)",
+   "player": 2,
+   "fails": [],
+   "check6": {
+    "sA0": {
+     "notes": 53,
+     "clear": 53,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sA1": {
+     "notes": 48,
+     "clear": 48,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sA2": {
+     "notes": 31,
+     "clear": 31,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sA3": {
+     "notes": 25,
+     "clear": 25,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB0": {
+     "notes": 53,
+     "clear": 53,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB1": {
+     "notes": 48,
+     "clear": 48,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB2": {
+     "notes": 31,
+     "clear": 31,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB3": {
+     "notes": 25,
+     "clear": 25,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    }
+   },
+   "check7": {
+    "sA0": {
+     "notes": 52,
+     "masked": 2,
+     "medianSepDb": 17.4,
+     "unisonsLeftOut": 1
+    },
+    "sA1": {
+     "notes": 46,
+     "masked": 3,
+     "medianSepDb": 34.65,
+     "unisonsLeftOut": 2
+    },
+    "sA2": {
+     "notes": 30,
+     "masked": 2,
+     "medianSepDb": 12.51,
+     "unisonsLeftOut": 1
+    },
+    "sA3": {
+     "notes": 25,
+     "masked": 0,
+     "medianSepDb": 10.79,
+     "unisonsLeftOut": 0
+    },
+    "sB0": {
+     "notes": 52,
+     "masked": 3,
+     "medianSepDb": 10.84,
+     "unisonsLeftOut": 1
+    },
+    "sB1": {
+     "notes": 46,
+     "masked": 3,
+     "medianSepDb": 35.59,
+     "unisonsLeftOut": 2
+    },
+    "sB2": {
+     "notes": 30,
+     "masked": 3,
+     "medianSepDb": 10.95,
+     "unisonsLeftOut": 1
+    },
+    "sB3": {
+     "notes": 25,
+     "masked": 0,
+     "medianSepDb": 18.73,
+     "unisonsLeftOut": 0
+    }
+   },
+   "means": {
+    "playerTimingMaxChangeMs": 0,
+    "solo colour: reed stretches brighter than the principal (centroid B/A)": {
+     "n": 137,
+     "median": 2.14
+    },
+    "others on the gentler flute (centroid B/A)": {
+     "n": 20,
+     "median": 0.94
+    },
+    "articulated touch of the others during an entry (shorter notes)": {
+     "n": 14,
+     "medianMs": -60
+    },
+    "one registration for a whole stretch (changes in mid-line)": {
+     "changes": 0
+    },
+    "reedStretchesSoundingAtAnotherEntry": 1
+   },
+   "secs": 36,
+   "check1": {
+    "A": {
+     "written": 157,
+     "sent": 157,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "B": {
+     "written": 157,
+     "sent": 157,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "C": {
+     "written": 157,
+     "sent": 157,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    }
+   },
+   "levelDb": {
+    "subj": -0.01,
+    "other": 0
+   },
+   "levels": {
+    "rawRmsDbBvsA": 0.04,
+    "rawRmsDbCvsA": 0.19,
+    "gainDbA": 3.53,
+    "gainDbB": 3.49,
+    "finalRmsDb": {
+     "A": -22,
+     "B": -22,
+     "C": -21.85
+    },
+    "finalPeakDbfs": {
+     "A": -6.42,
+     "B": -4.16,
+     "C": -4.16
+    }
+   },
+   "cVsB": {
+    "playerSubject": {
+     "n": 19,
+     "min": 1.5,
+     "max": 1.5
+    },
+    "others": {
+     "n": 136,
+     "min": 0,
+     "max": 0
+    },
+    "timingChanges": 0
+   },
+   "maskFrac": {
+    "sA0": 0.038461538461538464,
+    "sA1": 0.06521739130434782,
+    "sA2": 0.06666666666666667,
+    "sA3": 0,
+    "sB0": 0.057692307692307696,
+    "sB1": 0.06521739130434782,
+    "sB2": 0.1,
+    "sB3": 0
+   }
+  },
+  {
+   "key": "piano",
+   "sound": "pianoSampled",
+   "fugue": "wtc1f20",
+   "name": "WTC I, Fugue in A minor (BWV 865)",
+   "player": 2,
+   "fails": [],
+   "check6": {
+    "sA0": {
+     "notes": 85,
+     "clear": 85,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sA1": {
+     "notes": 50,
+     "clear": 50,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sA2": {
+     "notes": 56,
+     "clear": 56,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sA3": {
+     "notes": 68,
+     "clear": 68,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB0": {
+     "notes": 85,
+     "clear": 85,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB1": {
+     "notes": 50,
+     "clear": 50,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB2": {
+     "notes": 56,
+     "clear": 56,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "sB3": {
+     "notes": 68,
+     "clear": 67,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "45@1.17 rank 3"
+     ]
+    }
+   },
+   "check7": {
+    "sA0": {
+     "notes": 83,
+     "masked": 0,
+     "medianSepDb": 19.21,
+     "unisonsLeftOut": 2
+    },
+    "sA1": {
+     "notes": 48,
+     "masked": 1,
+     "medianSepDb": 16.63,
+     "unisonsLeftOut": 2
+    },
+    "sA2": {
+     "notes": 53,
+     "masked": 5,
+     "medianSepDb": 8.94,
+     "unisonsLeftOut": 3
+    },
+    "sA3": {
+     "notes": 65,
+     "masked": 3,
+     "medianSepDb": 10.63,
+     "unisonsLeftOut": 3
+    },
+    "sB0": {
+     "notes": 83,
+     "masked": 0,
+     "medianSepDb": 17.16,
+     "unisonsLeftOut": 2
+    },
+    "sB1": {
+     "notes": 48,
+     "masked": 1,
+     "medianSepDb": 15.5,
+     "unisonsLeftOut": 2
+    },
+    "sB2": {
+     "notes": 53,
+     "masked": 5,
+     "medianSepDb": 8.67,
+     "unisonsLeftOut": 3
+    },
+    "sB3": {
+     "notes": 65,
+     "masked": 2,
+     "medianSepDb": 11.52,
+     "unisonsLeftOut": 3
+    }
+   },
+   "means": {
+    "playerTimingMaxChangeMs": 0,
+    "firm touch: band subject notes brighter (centroid B/A)": {
+     "n": 61,
+     "median": 1.1
+    },
+    "soft touch: band others rounder (centroid B/A)": {
+     "n": 133,
+     "median": 0.84
+    },
+    "the player's subject voiced firmer (centroid B/A)": {
+     "n": 40,
+     "median": 1.1
+    },
+    "melody lead (band subject notes early)": {
+     "n": 61,
+     "medianMs": -15
+    },
+    "pedal: not modelled in this sound, so none is lifted": "by omission"
+   },
+   "secs": 32.6,
+   "check1": {
+    "A": {
+     "written": 259,
+     "sent": 259,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "B": {
+     "written": 259,
+     "sent": 259,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "C": {
+     "written": 259,
+     "sent": 259,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    }
+   },
+   "levelDb": {
+    "subj": -0.03,
+    "other": 0
+   },
+   "levels": {
+    "rawRmsDbBvsA": 0.13,
+    "rawRmsDbCvsA": 0.41,
+    "gainDbA": 1.7,
+    "gainDbB": 1.56,
+    "finalRmsDb": {
+     "A": -22,
+     "B": -22,
+     "C": -21.73
+    },
+    "finalPeakDbfs": {
+     "A": -5.99,
+     "B": -6.21,
+     "C": -6.08
+    }
+   },
+   "cVsB": {
+    "playerSubject": {
+     "n": 39,
+     "min": 1.5,
+     "max": 1.5
+    },
+    "others": {
+     "n": 212,
+     "min": 0,
+     "max": 0
+    },
+    "timingChanges": 0
+   },
+   "maskFrac": {
+    "sA0": 0,
+    "sA1": 0.020833333333333332,
+    "sA2": 0.09433962264150944,
+    "sA3": 0.046153846153846156,
+    "sB0": 0,
+    "sB1": 0.020833333333333332,
+    "sB2": 0.09433962264150944,
+    "sB3": 0.03076923076923077
+   }
+  }
+ ]
+}

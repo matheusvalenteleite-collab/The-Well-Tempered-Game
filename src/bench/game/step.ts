@@ -7,6 +7,7 @@ import { musicLive, type Play, voicing } from "../../touch/chip.ts";
 import { growthAt } from "../../touch/band-growth.ts";
 import { entryGain, PERF } from "../../touch/player-lift.ts";
 import { liftPerf } from "../../touch/lift-perf.ts";
+import { FAMILY, famBand } from "../../touch/lift-family.ts";
 import { ORGAN_TRILL_PIECES, organistTrill, realiseHeld, trillPlan } from "../../touch/ornament-play.ts";
 /** D1164: an organist's trill note held this long (s) into the next (the keys passed finger to finger). */
 const TRILL_KEY_OVERLAP = 0.015;
@@ -219,10 +220,13 @@ export function step(self: ProtoGame): boolean {
     const len0 = self.timeAt(n.on + n.dur * sh.hold) - self.timeAt(n.on) + sh.over + sh.stretch;
     // LIFT STUDY (version D, off in the game): the performer's lift, time and touch at the subject's entries (lift-perf.ts).
     const lp = PERF.on && !n.band ? liftPerf(self.f, self.subj.cues, (t) => self.timeAt(t), n.voice, n.on, len0) : null;
-    const len = lp ? len0 - lp.cutS + lp.earlyS : len0;
-    const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge - (lp?.earlyS ?? 0));
+    // LIFT FAMILY STUDY (D1967, off in the game): each instrument's lift (lift-family.ts).
+    const fb = FAMILY.on && !n.band ? famBand(self.f, self.subj.cues, (t) => self.timeAt(t), n.voice, n.on, len0) : null;
+    const len = (lp ? len0 - lp.cutS + lp.earlyS : len0) + (fb ? fb.extS + fb.earlyS - fb.cutS - fb.lateS : 0);
+    const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge - (lp?.earlyS ?? 0) - (fb?.earlyS ?? 0) + (fb?.lateS ?? 0));
     // D213: the subject brighter and crisper, the others duller during an entry; the fugue's effect on the subject.
-    const sv = self.subj.shape(n.voice, n.on, voicing(n.voice, self.f.voices.length, false));
+    const sv0 = self.subj.shape(n.voice, n.on, voicing(n.voice, self.f.voices.length, false));
+    const sv = fb ? { ...sv0, play: { ...sv0.play, ...fb.play, level: (sv0.play.level ?? 1) * (fb.play.level ?? 1) } } : sv0;
     // D577: the sound's growth with the form (band-growth.ts: BACH BRASS veiled in the episodes, brighter and in a larger room toward the climax).
     const gw0 = self.growth ? growthAt(self.f, n.on, self.growth) : null;
     // D614: a veiled episode's trumpet on its mute (within the mute's recordings), the lowpass off it where the spec says.

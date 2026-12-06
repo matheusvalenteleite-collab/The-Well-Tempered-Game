@@ -1,0 +1,7 @@
+[
+ {"key":"harpsichord","title":"Harpsichord","sound":"harpsichordSampled","fugue":"wtc2f18"},
+ {"key":"strings","title":"String consort","sound":"stringConsort","fugue":"wtc1f02"},
+ {"key":"oboe","title":"Oboe trio","sound":"oboeTrio","fugue":"wtc1f06"},
+ {"key":"organ","title":"Chamber organ","sound":"chamberOrgan","fugue":"wtc1f01"},
+ {"key":"piano","title":"Piano","sound":"pianoSampled","fugue":"wtc1f20"}
+]

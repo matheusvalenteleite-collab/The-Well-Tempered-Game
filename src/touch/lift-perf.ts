@@ -10,9 +10,9 @@ import type { TouchFugue } from "./fugue.ts";
 import { PERF } from "./player-lift.ts";
 import type { SubjectCues } from "./subject-fx.ts";
 
-interface Head { voice: number; on: number; barEnd: number }
+export interface Head { voice: number; on: number; barEnd: number }
 const heads = new WeakMap<SubjectCues, Head[]>();
-function headsOf(f: TouchFugue, cues: SubjectCues): Head[] {
+export function headsOf(f: TouchFugue, cues: SubjectCues): Head[] {
   let h = heads.get(cues);
   if (!h) {
     h = [];
