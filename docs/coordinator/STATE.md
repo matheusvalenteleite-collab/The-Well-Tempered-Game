@@ -55,3 +55,4 @@
 
 **16:30 owner:** suites import (D1540) is on dev, not live. Owner chose to WAIT: release 3.84 = suites + audible bow together, after he has heard Pisendel 4's moving-bow fix page. Kirnberger finished and stopped.
 - 13:28 Legato page answered (EomiUEzA7ZkjYoPRm722iD): all joins yes on 8 instruments; keyboards+harp keep today's slide (T) where no ornament; build as heard: yes. Relayed to lead 1 for row + spec amend. Lift plan L4 (lead 2) approved to build page with conditions.
+- 13:31 Lead 1: legato row D1988, build spec L5 'The build' (8f9092fa, claude/rules-controls-review); rows renumbered D1979-D1987 after Telemann's D1975-78 clash; next free D1989. Legato build = small Sonnet job, queued for the slot Fasch frees.
