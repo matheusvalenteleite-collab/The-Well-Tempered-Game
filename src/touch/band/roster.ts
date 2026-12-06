@@ -32,12 +32,12 @@ export const BAND_PLAYERS: Readonly<Record<string, BandPlayer>> = {
   b2Bass: p("BASS", "BASS", { skin: SK.e, hc: "#2a2018", shirt: "#f0902f", pants: "#2b2b3b", inst: "bass", pal: { B: "#8a4a2a", N: "#4a2c1a" } }),
   // ABBEY ROAD
   a2Moog: p("MOOG", "MOOG", { skin: SK.a, hair: "long", hc: "#3a2418", shirt: "#e9e4d8", pants: "#e9e4d8", inst: "moog", pal: { K: "#c8c3b4" } }),
-  a2Guitar: p("GUITAR", "GUITAR", { skin: SK.b, hair: "long", hc: "#1d1a22", shirt: "#c9b27a", pants: "#3a3a4a", inst: "guitar", pal: { G: "#c0402f", N: "#c89a5a", D: "#401010" } }),
+  a2Guitar: p("LEAD", "LEAD GUITAR", { skin: SK.b, hair: "long", hc: "#1d1a22", shirt: "#c9b27a", pants: "#3a3a4a", inst: "guitar", pal: { G: "#c0402f", N: "#c89a5a", D: "#401010" } }),
   a2Trumpet: p("TRUMPET", "TRUMPET", { skin: SK.e, hc: "#2a2018", shirt: "#4a8fd0", pants: "#2a2a3a", inst: "trumpet" }),
   a2Hammond: p("HAMMOND", "HAMMOND ORGAN", { skin: SK.c, hc: "#5a3a22", shirt: "#8a4fb0", pants: "#2a2a3a", inst: "organ", pal: { K: "#5a3a22" } }),
   a2Bass: p("BASS", "BASS", { skin: SK.a, hc: "#3a2418", shirt: "#e9e4d8", pants: "#2a2a3a", inst: "bass", pal: { B: "#8a4a2a", N: "#4a2c1a" } }),
   // BEATLES
-  a3John: p("JOHN", "RHYTHM GUITAR", { skin: SK.b, hair: "long", hc: "#3a2418", shirt: "#e9e4d8", pants: "#2a2a3a", inst: "guitar", pal: { G: "#d8913a", N: "#c89a5a", D: "#2a1a08" } }),
+  a3John: p("RHYTHM", "RHYTHM GUITAR", { skin: SK.b, hair: "long", hc: "#3a2418", shirt: "#e9e4d8", pants: "#2a2a3a", inst: "guitar", pal: { G: "#d8913a", N: "#c89a5a", D: "#2a1a08" } }),
   a3Vox: p("VOX", "VOICE", { skin: SK.a, hc: "#6a4a28", shirt: "#4a8fd0", pants: "#2a2a3a", inst: "small", pal: { G: "#c8c3b4", N: "#8a8a99", D: "#1a1a22" } }),
   a3Hofner: p("12-STRING", "TWELVE-STRING", { skin: SK.e, hc: "#17121c", shirt: "#8a4fb0", pants: "#e9e4d8", inst: "guitar", pal: { G: "#4cc9d8", N: "#c89a5a", D: "#1a2a30" } }),
   a3Bass: p("BASS", "HÖFNER BASS", { skin: SK.c, hc: "#2a1a10", shirt: "#c9b27a", pants: "#33333f", inst: "bass", pal: { B: "#a8662d", N: "#4a2c1a" } }),
