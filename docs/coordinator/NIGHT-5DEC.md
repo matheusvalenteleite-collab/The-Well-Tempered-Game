@@ -32,3 +32,4 @@ The owner, going to bed: "coordinate a lot of work nonstop across the night". Ho
 - 01:10 UTC: merged Kittel 2's English Suite preludes 807-1, 809-1, 810-1 as fugues (20, 24, 11 entries; two-part, no split needed); machine readings, 809-1 mid-bar entries may be sequences (owner's score check). Rebuild bar-number shift logged in BACKLOG. Kittel 2 stopped. No builders running.
 
 - 01:16 UTC: started Hiller (Sonnet) on the more-bach rebuild bar-number shift (branch claude/more-bach-rebuild-fix, D1840-D1844).
+- 01:44 UTC check-in: Hiller is still working; nothing to merge. Kept to one builder: the jobs left in BACKLOG need the owner (organ, sound, print checks).
