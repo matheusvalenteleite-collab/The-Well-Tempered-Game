@@ -818,6 +818,35 @@ export const PRESETS: Preset[] = [
       4: [["dtLead", 0.27, 1.2], ["dtSeq", -0.3], ["dtStrings", 0.13, 1.41], ["dtBass", 0]],
       5: [["dtLead", 0.27, 1.2], ["dtSeq", -0.3, 0.9], ["dtStrings", 0.13], ["dtSeq", 0.3, 0.84], ["dtBass", 0]] },
   },
+  // D1898 (lead designer, SOUNDS.md D1896): four prototypes for the owner's ear; BERLIN MINIMAL and DETROIT TECHNO stay until he has listened.
+  {
+    id: "minimal", name: "MINIMAL", gain: 1.32, phoneGain: 1.59,
+    slots: ["acidTop", "acid303sq", "acidStab", "acid303sq", "acid303"], room: 0, fx: "space",
+    by: { 1: [["acid303", 0]], 2: [["acidTop", 0.24], ["acid303", -0.06]], 3: [["acidTop", 0.27], ["acid303sq", -0.3], ["acid303", 0]],
+      4: [["acidTop", 0.27], ["acid303sq", -0.3], ["acidStab", 0.2], ["acid303", 0]],
+      5: [["acidTop", 0.27], ["acid303sq", -0.3], ["acidStab", 0.13], ["acid303sq", 0.3, 0.9], ["acid303", 0]] },
+  },
+  {
+    id: "edm", name: "EDM", gain: 1.32, phoneGain: 1.59,
+    slots: ["edmLead", "edmPluck", "edmChord", "edmPluck", "edmBass"], room: 0, fx: "space",
+    by: { 1: [["edmLead", 0]], 2: [["edmLead", 0.2], ["edmBass", -0.06]], 3: [["edmLead", 0.24], ["edmPluck", -0.3], ["edmBass", 0]],
+      4: [["edmLead", 0.24], ["edmPluck", -0.3], ["edmChord", 0.2], ["edmBass", 0]],
+      5: [["edmLead", 0.24], ["edmPluck", -0.3], ["edmChord", 0.13], ["edmPluck", 0.3, 0.9], ["edmBass", 0]] },
+  },
+  {
+    id: "synthPop", name: "SYNTH POP", gain: 1.32, phoneGain: 1.59,
+    slots: ["spLead", "spHook", "spStrings", "spHook", "spBass"], room: 0, fx: "space",
+    by: { 1: [["spLead", 0]], 2: [["spLead", 0.24], ["spBass", -0.06]], 3: [["spLead", 0.27], ["spHook", -0.25], ["spBass", 0]],
+      4: [["spLead", 0.27], ["spStrings", -0.3], ["spHook", 0.2], ["spBass", 0]],
+      5: [["spLead", 0.27], ["spStrings", -0.3], ["spStrings", 0.13, 0.9], ["spHook", 0.3], ["spBass", 0]] },
+  },
+  {
+    id: "forro", name: "FORRÓ", gain: 1.2, phoneGain: 1.45,
+    slots: ["foAcc", "foAccIn", "foAccIn", "foAccIn", "foBass"], room: 0.1, fx: "club",
+    by: { 1: [["foAcc", 0]], 2: [["foAcc", 0.2], ["foBass", -0.06]], 3: [["foAcc", 0.24], ["foAccIn", -0.24], ["foBass", 0]],
+      4: [["foAcc", 0.24], ["foAccIn", -0.24], ["foAccIn", 0.12, 0.92], ["foBass", 0]],
+      5: [["foAcc", 0.24], ["foAccIn", -0.24], ["foAccIn", 0.12, 0.9], ["foAccIn", 0.3, 0.88], ["foBass", 0]] },
+  },
   // D589, FLUTE & HARP (SEA_SEND): the alto flute on top, the harp on the middle voice, the cello on the bass; four and five
   // voices the viola above the harp (a second harp's line in five). Seated as Debussy's trio, the harp in the middle.
   {
