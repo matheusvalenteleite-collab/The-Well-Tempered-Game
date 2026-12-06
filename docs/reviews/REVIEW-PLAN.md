@@ -46,6 +46,10 @@ The question underneath everything is this: **what is the player actually doing,
   - Decision rows D1938-D1942.
 - **Waits for:** the owner's taps. It will be re-read once WP1 is done, because the foundations may move some verdicts.
 
+### WP1-WP4: foundations. Done (6 Dec); waiting for the owner.
+- **Produced:** `docs/reviews/FOUNDATIONS.md` (F1-F10); WP0 revised in §9 of RULES-CONTROLS-REVIEW.md; the second tap page https://claude.ai/artifact/A2BijsJPbdoW4jfHsgmpaA (18 lines, six walls).
+- **Waits for:** the owner's taps on both pages; decision rows from the coordinator's next block.
+
 ### WP1: foundations (the deep package)
 
 Each study answers one question no one has fully asked. Each produces a short section of `docs/reviews/FOUNDATIONS.md` holding:
