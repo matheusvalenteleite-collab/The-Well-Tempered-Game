@@ -3,6 +3,66 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, Atlas layout chosen: TABS (filed by CPE Bach)
+
+The owner, verbatim: "i love the TABS atplas prototype, go on." Prototype: https://claude.ai/artifact/W34Er6azg26sP8pq1jzc78. Build the desktop Atlas on the Tabs layout; phone later.
+
+---
+
+## Owner, 6 Dec, answers on the plain-English explain page (verbatim, filed by CPE Bach)
+
+Page: https://claude.ai/artifact/UW5xJ2EffZqinYt43C9TRj.
+
+- **band**: no vote. "this is something which only appears in a lesson in the tutorial, right? but the tutorial has such an irrelevant place in our game right now that it shouldn't even be a relevant question. the obvious answer is that our game currently has no 'band follows' mechanics under construction, retire that lesson and leave the idea of this type of gameplay feature to the backlog."
+- **room**: accept
+- **trill**: accept
+- **spin**: accept
+- **f3**: no vote. "i don't know what this is about. this is about preludes? what's the source of that rule and why does it exist? i don't understand your suggestion"
+- **f5**: no vote. "retire this, now we have LISTEN and it does similar things to what we wanted this tool to do. so we don't need tool, retire it completely."
+- **save**: no vote. "retire the recordings mechanics (a) / about (b): i want us to build that feature in the future, but it's not high priority"
+- **tn**: no vote. "i don't know why the fugues don't show their bwv name. i like bwv names too. i don't understand why this test has a reason to exist."
+- **r4**: accept
+- **r1b**: accept
+
+---
+
+## Owner, 6 Dec, verdicts on the rules page (page 1 of the review; verbatim, filed by CPE Bach)
+
+Page: https://claude.ai/artifact/VzQtqQuTojd9q36HkQNSDa. Line ids as on the page (RULES-CONTROLS-REVIEW.md, branch claude/rules-controls-review).
+New study calls in his words below: legato mechanics, slides mixed with hand-overs (p2, priority); a quality standard every main-game piece must pass (more); a full revamp of default sounds/tempos/voices with an outside examiner (x2); the score system as its own project (g1); recorded instruments possibly retired (r6); synths judged by what Carlos or Jarre achieve, not live playing only (r5); R3 must fit all of Bach, not small fugues (r3); tutorial revamp after the game settles (teach). He asks for plain explanations of save, tn and r4.
+Owner, 6 Dec, mid-turn: "all the instrument votes require at least a minimal listening page. these are questions i cannot answer without listening."
+
+- **r1**: accept
+- **r1b**: no vote. "why are passing notes notes instead of ornament? in any case, if you think a clause is a cheap fix do it. but bear in mind that we're trying to optimise these rules, and not to bloat them with exceptions."
+- **r2**: accept
+- **r3**: no vote. "the issue with this rule is that it is designed for small fugues, but now our game is taking onboard all kinds of different music from Bach, so we need to be careful. consider this."
+- **r4**: no vote. "doesn't the game lift my line on its own when i'm playing a subject? i'm not sure what we ought to do here."
+- **r5**: no vote. "by a skilled synth player, i didn't mean only what one could do live, i meant what somebody like Wendy Carlos and Jean Michel Jarre can achieve, to give only two example of synth players I admire."
+- **r6**: no vote. "i'm still not sure what i think about the recorded instruments, in general. i feel like retiring them so as to focus only on the live ones."
+- **r7**: accept. "this is based on a general idea of trying to avoid bloating and keeping UI easy to navigate and accessible."
+- **p1**: accept
+- **p2**: no vote. "two mechanics are doing a single job: legato. this is something which our gameplay mechanics team needs to think about. it's a priority thing to be analysed. more and more, i've been playing in a way that mixes slides with hand-overs during melodies, as a way to try to make articulation richer, and i wish this idea was given some deep thought, among all of the game's mechanics, which needs to be analysed."
+- **g1**: no vote. "this was an initial idea, it needs more careful thought within a project of analysing score system of the game."
+- **g2**: accept
+- **x2**: accept. "this needs a complete revamp, i think many choices we made in the past, and many that were made automatically, are not ideal at all. that's one reason i wanted the stars system. i hope it was designed in a way that helps collecting my input about nice sounds for pieces, in nice tempos, in nice voices. but i could need some help with this as well, some outside examiner."
+- **x5**: accept
+- **more**: accept. "yes, but let's be very strict with which pieces we allow for main game, those need to pass some kind of check for previous work on articulation, performance, and all other relevant things. there must be a standard of quality common to all pieces in the main game, this is something we need to work on."
+- **save**: no vote. "i don't know what that means. if this is about giving the player the ability to save some preset (involving instrument, tempo, voice, etc), then it's just an addition to the game. i don't know what's the "never automatic" point is about."
+- **teach**: no vote. "the whole tutorial will need a revamp, a dedicated project will work on that as soon as possible, but first we improve the game. it's pointless to improve the tutorial when so much about the game is underway."
+- **tn**: no vote. "i don't know what that means"
+- **tl**: accept
+- **tw**: accept
+- **bow**: accept
+- **drop**: accept
+- **echo**: accept
+- **gl**: accept
+- **keys**: accept
+- **pause**: accept
+- **piano**: accept
+- **wind**: accept
+
+---
+
 ## Owner, 6 Dec, verdicts on the foundations page (page 2 of the review; verbatim, filed by CPE Bach)
 Page: https://claude.ai/artifact/A2BijsJPbdoW4jfHsgmpaA (line ids are the review's, see docs/reviews/ on claude/rules-controls-review). Sent to the review's sub-coordinator to act on. New big studies he calls for: **scoring (f2)**, **ornaments and trills (trill)**, **lift (listening page + study of subtler ways)**, **shake/sway thresholds (thumbs)**. He decided: **saving retired and hidden from the main game for now (save2)**.
 
