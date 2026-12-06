@@ -21,3 +21,7 @@ Three parts of one line each (0, 1, 2 = top to bottom). 633 notes in the prelude
 ## Checked against
 
 PDMX alone; no second witness was found, so no bars are compared. Repeats and metre as printed in the file (none).
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- no second free score found (searched PDMX, Mutopia); docs/reports/WITNESS-BATCH2.md

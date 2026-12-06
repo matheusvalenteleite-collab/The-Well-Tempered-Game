@@ -20,3 +20,7 @@ unison of two layers merges into one note (D363).
 ## Checked against
 
 PDMX alone; no second witness was found, so no bars are compared. Repeats and metre as printed in the file.
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- no second free score found (searched PDMX, Mutopia); docs/reports/WITNESS-BATCH2.md
