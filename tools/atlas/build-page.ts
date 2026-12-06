@@ -44,6 +44,9 @@ export function buildPage(): string {
     const rv = JSON.parse(readFileSync(join(DIR, "review.json"), "utf8"));
     (slim as any).review = rv;
   } catch { /* review.json missing: the Review tab shows a note */ }
+  try {
+    (slim as any).mech = JSON.parse(readFileSync(join(DIR, "mechanics.json"), "utf8"));
+  } catch { /* mechanics.json missing: the tab shows a note */ }
   const json = JSON.stringify(slim).replace(/</g, "\\u003c");
   return HTML.replace("__DATA__", () => json);
 }
@@ -123,12 +126,19 @@ details.fold>summary{cursor:pointer;font-size:.85rem}
       <button class="chip" data-tab="recordings" aria-pressed="false">Recordings</button>
       <button class="chip" data-tab="pieces" aria-pressed="false">Pieces</button>
       <button class="chip" data-tab="review" aria-pressed="false">Review</button>
+      <button class="chip" data-tab="mech" aria-pressed="false">Mechanics and rules</button>
     </div>
     <div class="row" id="prow" role="group" aria-label="Piece filter" hidden>
       <button class="chip" data-pst="all" aria-pressed="true">All</button>
       <button class="chip" data-pst="live" aria-pressed="false">In the game</button>
       <button class="chip" data-pst="dev" aria-pressed="false">Developer view only</button>
       <select id="col" aria-label="Collection"></select>
+    </div>
+    <div class="row" id="mrow" role="group" aria-label="Mechanics filter" hidden>
+      <button class="chip" data-mk="all" aria-pressed="true">All</button>
+      <button class="chip" data-mk="rules" aria-pressed="false">Rules</button>
+      <button class="chip" data-mk="controls" aria-pressed="false">Controls</button>
+      <select id="mgrp" aria-label="Control group"></select>
     </div>
     <div class="row" id="rrow" role="group" aria-label="Review filter" hidden>
       <button class="chip" data-rk="all" aria-pressed="true">All</button>
@@ -150,7 +160,7 @@ details.fold>summary{cursor:pointer;font-size:.85rem}
 <script>
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent);
-var S={tab:'families',st:'all',fam:'',q:'',pst:'all',col:'',rk:'all',lim:60};
+var S={tab:'families',st:'all',fam:'',q:'',pst:'all',col:'',rk:'all',mk:'all',mg:'',lim:60};
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function lab(id){return id.replace(/([a-z])([A-Z0-9])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').toLowerCase();}
 function inPicker(s){return s.status==='picker'||s.status==='offered-on-some-pieces';}
@@ -303,14 +313,35 @@ function reviewList(){
   });
   return out;
 }
+function mechList(){
+  var M=D.mech;if(!M)return ['<div class="empty">The mechanics data is missing. Run npm run atlas.</div>'];
+  var out=[];
+  if(S.mk!=='controls'&&!S.mg){
+    var rs=M.rules.filter(function(r){return hit(r.title+' '+r.text);});
+    if(rs.length)out.push('<p class="small">Standing rules the owner set. Each lists the automated test that guards it; a rule with none is held by review alone.</p>');
+    rs.forEach(function(r){
+      var t=r.tests.length?r.tests.map(function(x){return '<div class="mono">'+esc(x.file)+(x.ok?'':' (not found: check the test)')+'</div>';}).join(''):'<p class="small">'+(r.tool?'No automated test. Checked by a script before each release: <span class="mono">'+esc(r.tool)+'</span>.':'No automated test. Held by review.')+'</p>';
+      out.push('<details class="card"><summary><div class="head"><span class="name">'+esc(r.title)+'</span><span class="pill'+(r.tests.length?'':' off')+'">'+(r.tests.length?r.tests.length+' test'+(r.tests.length>1?'s':''):'no test')+'</span></div><div class="meta">Rule</div></summary><div class="body"><p>'+esc(r.text)+'</p><div><h3>Guarded by</h3>'+t+'</div>'+(r.d.length?'<div><h3>Decisions</h3><div class="small">'+esc(r.d.join(', '))+'</div></div>':'')+'</div></details>');
+    });
+  }
+  if(S.mk!=='rules'){
+    var cs=M.mechanics.filter(function(m){return(!S.mg||m.group===S.mg)&&hit(m.label+' '+m.text+' '+m.group+' '+m.key);});
+    if(cs.length)out.push('<p class="small">One card per control in the developer lab. Each shows what it changes, the game\u2019s value, the earlier game\u2019s value, its range and where it lives in the code.</p>');
+    cs.forEach(function(m){
+      var rng=m.kind==='number'?m.min+' to '+m.max+(m.unit?' '+m.unit:'')+' in steps of '+m.step:m.kind==='bool'?'on or off':(m.options||[]).map(function(o){return o.label;}).join(' / ');
+      out.push('<details class="card"><summary><div class="head"><span class="name">'+esc(m.label)+'</span><span class="pill">'+esc(m.default+(m.unit?' '+m.unit:''))+'</span></div><div class="meta">'+esc(m.group.toLowerCase())+(m.groupText?' \u00b7 '+esc(m.groupText):'')+'</div></summary><div class="body"><p>'+esc(m.text)+'</p><div class="kv"><div><strong>Game\u2019s value:</strong> '+esc(m.default)+'</div><div><strong>Earlier game\u2019s value:</strong> '+esc(m.classic)+'</div><div><strong>Range:</strong> '+esc(rng)+'</div><div><strong>In the code:</strong> <span class="mono">'+esc(m.file)+':'+m.line+'</span></div>'+(m.onPage?'<div>Also offered in the game\u2019s own settings.</div>':'')+'</div>'+(m.d.length?'<div><h3>Decisions</h3><div class="small">'+esc(m.d.join(', '))+'</div></div>':'')+'</div></details>');
+    });
+  }
+  return out.length?out:[];
+}
 function render(){
-  var P=S.tab==='pieces',RV=S.tab==='review';
-  document.getElementById('rrow').hidden=!RV;
-  document.getElementById('prow').hidden=!P;document.getElementById('irow').hidden=P||RV;
-  var items=S.tab==='families'?families():S.tab==='sounds'?sounds():P?pieces():RV?reviewList():recordings();
-  var noun=S.tab==='families'?'families':S.tab==='sounds'?'sounds':P?'pieces':RV?'instruments (summary table, then a card each)':'recordings';
+  var P=S.tab==='pieces',RV=S.tab==='review',MC=S.tab==='mech';
+  document.getElementById('rrow').hidden=!RV;document.getElementById('mrow').hidden=!MC;
+  document.getElementById('prow').hidden=!P;document.getElementById('irow').hidden=P||RV||MC;
+  var items=S.tab==='families'?families():S.tab==='sounds'?sounds():P?pieces():RV?reviewList():MC?mechList():recordings();
+  var noun=S.tab==='families'?'families':S.tab==='sounds'?'sounds':P?'pieces':RV?'instruments (summary table, then a card each)':MC?'cards (rules, then controls)':'recordings';
   var shown=P?items.slice(0,S.lim):items;
-  document.getElementById('count').textContent=(RV?Math.max(0,items.length-2):items.length)+' '+noun+(P&&items.length>shown.length?' (showing '+shown.length+')':'');
+  document.getElementById('count').textContent=(RV?Math.max(0,items.length-2):MC?items.filter(function(x){return x.indexOf('<details')===0;}).length:items.length)+' '+noun+(P&&items.length>shown.length?' (showing '+shown.length+')':'');
   var more=P&&items.length>shown.length?'<button class="chip" id="more">Show '+Math.min(60,items.length-shown.length)+' more</button>':'';
   var intro=P&&!S.q&&S.pst==='all'&&!S.col?'<p class="small">'+D.works.total+' works were considered from Bach\u2019s catalogue: '+D.works.coverage.whole+' are in the game whole, '+D.works.coverage.part+' in part, '+D.works.coverage.underway+' are underway and '+D.works.coverage.none+' are not in the game.</p>':'';
   document.getElementById('list').innerHTML=items.length?intro+shown.join('')+more:'<div class="empty">Nothing matches. Clear the search or the filters.</div>';
@@ -319,12 +350,16 @@ function render(){
 function setPressed(sel,attr,val){Array.prototype.forEach.call(document.querySelectorAll(sel),function(b){b.setAttribute('aria-pressed',b.getAttribute(attr)===val?'true':'false');});}
 document.querySelectorAll('[data-pst]').forEach(function(b){b.onclick=function(){S.pst=b.getAttribute('data-pst');S.lim=60;setPressed('[data-pst]','data-pst',S.pst);render();};});
 document.querySelectorAll('[data-rk]').forEach(function(b){b.onclick=function(){S.rk=b.getAttribute('data-rk');setPressed('[data-rk]','data-rk',S.rk);render();};});
+document.querySelectorAll('[data-mk]').forEach(function(b){b.onclick=function(){S.mk=b.getAttribute('data-mk');setPressed('[data-mk]','data-mk',S.mk);render();};});
 document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){S.tab=b.getAttribute('data-tab');S.lim=60;setPressed('[data-tab]','data-tab',S.tab);render();};});
 document.querySelectorAll('[data-st]').forEach(function(b){b.onclick=function(){S.st=b.getAttribute('data-st');setPressed('[data-st]','data-st',S.st);render();};});
 document.getElementById('q').addEventListener('input',function(e){S.q=e.target.value.trim();S.lim=60;render();});
 var csel=document.getElementById('col');
 csel.innerHTML='<option value="">All collections</option>'+Object.keys(D.collections).map(function(k){return '<option value="'+esc(k)+'">'+esc(D.collections[k].name)+' ('+D.collections[k].count+')</option>';}).join('');
 csel.onchange=function(){S.col=csel.value;S.lim=60;render();};
+var msel=document.getElementById('mgrp');
+if(D.mech){msel.innerHTML='<option value="">All control groups</option>'+D.mech.groups.map(function(g){return '<option value="'+esc(g.group)+'">'+esc(g.group.toLowerCase())+'</option>';}).join('');}
+msel.onchange=function(){S.mg=msel.value;render();};
 var sel=document.getElementById('fam');
 var fn=Object.keys(D.families).sort();
 sel.innerHTML='<option value="">All families</option>'+fn.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>';}).join('');
