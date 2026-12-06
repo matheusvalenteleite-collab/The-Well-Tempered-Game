@@ -32,7 +32,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - Plan and show prototypes before a big build. When the owner says "choose the best", choose, and say what you chose.
 
 ## Working style (to save the owner's tokens)
-- **Session limits (owner approved, 4 Dec; replaces "one or two workers at most").** At most two builders at a time (any session that pushes to the dev branch, docs-only writers included, since they share one branch and decision numbers), and at most two Opus 5.5 sessions at once of any kind (six used the whole 5-hour allowance in 40 minutes, docs/SESSIONS.md). Read-only analysts and report writers don't count toward the builder cap. Any Opus 5.5 job needs the owner's yes first, with the model named and the cost stated; Fable 5.2 only after asking. Sonnet and Haiku 5.5 helpers for reads and routine work, and small reads by the coordinator, need no approval. Workers report only when something is ready to see or decide, never with progress notes.
+- **Session limits (owner approved, 4 Dec; replaces "one or two workers at most").** At most two builders at a time (any session that pushes to the dev branch, docs-only writers included, since they share one branch and decision numbers), and at most two Opus 5.5 sessions at once of any kind (six used the whole 5-hour allowance in 40 minutes, docs/SESSIONS.md). Read-only analysts and report writers don't count toward the builder cap. **The coordinator's own merge helpers (Sonnet, merging and checking workers' branches) don't count either (owner, 6 Dec: the coordinator must stay free to answer him; delegate).** Any Opus 5.5 job needs the owner's yes first, with the model named and the cost stated; Fable 5.2 only after asking. Sonnet and Haiku 5.5 helpers for reads and routine work, and small reads by the coordinator, need no approval. Workers report only when something is ready to see or decide, never with progress notes.
 - **Don't inspect every frame.** Look at screenshots or video frames only when the change is visual and the risk is real (new visuals, layout changes, a reported visual bug). For routine changes, passing tests and hit-tests are enough.
 - Use Opus 5.5 only for design and judgement; routine merges, refits and imports can use a cheaper model or lower effort.
 - Start fresh sessions rather than letting one run for days; this file plus BACKLOG carries the context.
@@ -41,7 +41,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - Read only BACKLOG's top section (up to the first `---` or the first 60 lines), not the whole file.
 - Pipe tests through `| tail -30`; grep decision rows with `| cut -c1-400`.
 - One task per session; write a handoff and start fresh before 150,000 tokens.
-- Workers return at most 5 lines and put findings in files. Opus 5.5 only for design and anything the owner will hear.
+- **Quiet chat (owner, 6 Dec): every session and helper writes only essentials in chat: no narration of steps, no progress notes, no restating the task. Text only when something is ready, blocked or needs a decision; then at most 5 lines.** Workers return at most 5 lines and put findings in files. Opus 5.5 only for design and anything the owner will hear.
 - One coordinator per account, both on docs/coordinator/COORDINATOR.md (D1372); misses logged in docs/coordinator/MISSES.md.
 
 ## Live, priority, waiting

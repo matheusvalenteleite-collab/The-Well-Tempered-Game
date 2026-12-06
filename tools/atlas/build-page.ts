@@ -40,6 +40,10 @@ export function buildPage(): string {
       ev: p.evidence,
     })),
   };
+  try {
+    const rv = JSON.parse(readFileSync(join(DIR, "review.json"), "utf8"));
+    (slim as any).review = rv;
+  } catch { /* review.json missing: the Review tab shows a note */ }
   const json = JSON.stringify(slim).replace(/</g, "\\u003c");
   return HTML.replace("__DATA__", () => json);
 }
@@ -98,6 +102,13 @@ details.card>summary::-webkit-details-marker{display:none}
 .callout{background:var(--accent-soft);border-radius:.6rem;padding:.7rem .9rem;font-size:.92rem}
 .row[hidden]{display:none}
 .empty{color:var(--muted);padding:1.5rem 0;text-align:center}
+table.sum{width:100%;border-collapse:collapse;font-size:.82rem}
+table.sum th,table.sum td{padding:.3rem .45rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.sum td.n,table.sum th.n{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:.4rem}
+.blank{border:1px dashed var(--line);border-radius:.4rem;min-height:2.2rem;padding:.3rem .5rem;color:var(--muted);font-size:.82rem}
+details.fold{border-top:1px solid var(--line);padding-top:.35rem}
+details.fold>summary{cursor:pointer;font-size:.85rem}
 .tag{display:inline-block;font-size:.78rem;padding:.05rem .45rem;border:1px solid var(--line);border-radius:.4rem;margin:.1rem .15rem .1rem 0}
 @media (prefers-reduced-motion:no-preference){details.card{transition:border-color .15s}details.card[open]{border-color:var(--accent)}}
 </style>
@@ -111,12 +122,19 @@ details.card>summary::-webkit-details-marker{display:none}
       <button class="chip" data-tab="sounds" aria-pressed="false">Sounds</button>
       <button class="chip" data-tab="recordings" aria-pressed="false">Recordings</button>
       <button class="chip" data-tab="pieces" aria-pressed="false">Pieces</button>
+      <button class="chip" data-tab="review" aria-pressed="false">Review</button>
     </div>
     <div class="row" id="prow" role="group" aria-label="Piece filter" hidden>
       <button class="chip" data-pst="all" aria-pressed="true">All</button>
       <button class="chip" data-pst="live" aria-pressed="false">In the game</button>
       <button class="chip" data-pst="dev" aria-pressed="false">Developer view only</button>
       <select id="col" aria-label="Collection"></select>
+    </div>
+    <div class="row" id="rrow" role="group" aria-label="Review filter" hidden>
+      <button class="chip" data-rk="all" aria-pressed="true">All</button>
+      <button class="chip" data-rk="recorded" aria-pressed="false">Recorded</button>
+      <button class="chip" data-rk="synthesized" aria-pressed="false">Synthesized</button>
+      <button class="chip" data-rk="used" aria-pressed="false">Used by a piece</button>
     </div>
     <div class="row" id="irow" role="group" aria-label="Filter">
       <button class="chip" data-st="all" aria-pressed="true">All</button>
@@ -132,7 +150,7 @@ details.card>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent);
-var S={tab:'families',st:'all',fam:'',q:'',pst:'all',col:'',lim:60};
+var S={tab:'families',st:'all',fam:'',q:'',pst:'all',col:'',rk:'all',lim:60};
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function lab(id){return id.replace(/([a-z])([A-Z0-9])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').toLowerCase();}
 function inPicker(s){return s.status==='picker'||s.status==='offered-on-some-pieces';}
@@ -241,13 +259,58 @@ function pieces(){
   });
   return out;
 }
+var SEATN={lead:'lead',inner:'inner',bass:'bass'};
+function pname(id){return (D.review&&D.review.pieceNames&&D.review.pieceNames[id])||id;}
+function plist(ids){
+  if(!ids||!ids.length)return '<p class="small">None.</p>';
+  return '<details class="fold"><summary>'+ids.length+' piece'+(ids.length>1?'s':'')+' (show list)</summary><p class="small">'+ids.map(function(i){return esc(pname(i));}).join(' \u00b7 ')+'</p></details>';
+}
+function reviewList(){
+  var R=D.review;if(!R)return ['<div class="empty">The review data is missing. Run npm run atlas.</div>'];
+  var rows=R.rows.filter(function(r){
+    if(S.rk==='recorded'&&r.kind!=='recorded')return false;
+    if(S.rk==='synthesized'&&r.kind!=='synthesized')return false;
+    if(S.rk==='used'&&!r.prominence.pieces)return false;
+    return hit(r.id+' '+r.name+' '+r.family+' '+(r.provenance.source||'')+' '+r.provenance.licence);
+  });
+  var w=R.about.seatWeight;
+  var out=[];
+  out.push('<p class="small">One row per sound source: a recording (a folder of real notes) or a synthesized voice. Prominence counts every piece whose default line-up uses it, weighted by seat: lead '+w.lead+', bass '+w.bass+', inner '+w.inner+'. '+esc(R.about.voice)+' Justification and quality columns are left blank for the reviewer.</p>');
+  var t='<div class="tw"><table class="sum"><thead><tr><th>#</th><th>Source</th><th>Kind</th><th class="n">Pieces</th><th class="n">Weight</th><th class="n">Own voice</th><th>Licence</th></tr></thead><tbody>';
+  rows.forEach(function(r,i){t+='<tr><td class="n">'+(i+1)+'</td><td>'+esc(r.name)+'</td><td>'+(r.kind==='recorded'?'recorded':'synth')+'</td><td class="n">'+r.prominence.pieces+'</td><td class="n">'+r.prominence.weight+'</td><td class="n">'+r.ownVoiceIn.length+'</td><td>'+esc(r.provenance.licence)+'</td></tr>';});
+  out.push(t+'</tbody></table></div>');
+  rows.forEach(function(r){
+    var sp=r.specs,pv=r.provenance,pr=r.prominence;
+    var spec;
+    if(r.kind==='recorded'){
+      spec=[['Sampled pitches',sp.sampledPitches+(sp.range?' ('+sp.range+')':'')],['Velocity layers',sp.velocityLayers],['Round robins',sp.roundRobins||'none'],['Files',sp.files],['Longest sample',sp.longestSampleSeconds+' s'],['On disk',sp.onDisk+(sp.onDiskAllFormats?' (all formats '+sp.onDiskAllFormats+')':'')],['File format',sp.fileFormat],['In the game',sp.inGame||'\u2014']];
+    }else{
+      spec=[['Method',sp.method],['Level',sp.level]];
+    }
+    var specH='<div class="kv">'+spec.map(function(x){return '<div><strong>'+esc(x[0])+':</strong> '+esc(x[1])+'</div>';}).join('')+'</div>';
+    var snd=r.sounds.length?r.sounds.map(function(s){return '<div>'+esc(s.name)+' <span class="small">\u00b7 '+esc(s.seats.join(', '))+'</span></div>';}).join(''):'<p class="small">No sound uses it.</p>';
+    var why=r.reasons&&r.reasons.length?'<div><h3>Reasons on record</h3>'+r.reasons.map(function(x){return '<p class="small">'+esc(x.what)+' ('+esc([].concat(x.d||[]).join(', '))+')</p>';}).join('')+'</div>':'';
+    out.push('<details class="card"><summary><div class="head"><span class="name">'+esc(r.name)+'</span><span class="pill'+(pr.pieces?'':' off')+'">'+(pr.pieces?pr.pieces+' pieces':'unused by default')+'</span></div><div class="meta">'+(r.kind==='recorded'?'Recording':'Synthesized')+' \u00b7 '+esc(r.family||'')+' \u00b7 weight '+pr.weight+' (lead '+pr.lead+', inner '+pr.inner+', bass '+pr.bass+')</div></summary><div class="body">'
+      +'<div><h3>Provenance</h3><div class="kv"><div>'+esc(pv.source)+'</div><div><strong>Licence:</strong> '+esc(pv.licence)+'</div><div><strong>Where:</strong> <span class="mono">'+esc(pv.where||pv.code||'')+'</span></div>'+(pv.where&&pv.code?'<div class="small">Code: '+esc(pv.code)+'</div>':'')+'</div></div>'
+      +'<div><h3>Tech specs</h3>'+specH+'</div>'
+      +'<div><h3>Used by these sounds, and in which seat</h3>'+snd+'</div>'
+      +'<div><h3>Plays by default in</h3>'+plist(r.defaultIn)+'</div>'
+      +'<div><h3>Is the player\u2019s own voice by default in</h3>'+plist(r.ownVoiceIn)+'</div>'
+      +why
+      +'<div><h3>Justification</h3><div class="blank">'+esc(r.justification||'')+'</div></div>'
+      +'<div><h3>Quality / merits improvement</h3><div class="blank">'+esc(r.improvement||'')+'</div></div>'
+      +'</div></details>');
+  });
+  return out;
+}
 function render(){
-  var P=S.tab==='pieces';
-  document.getElementById('prow').hidden=!P;document.getElementById('irow').hidden=P;
-  var items=S.tab==='families'?families():S.tab==='sounds'?sounds():P?pieces():recordings();
-  var noun=S.tab==='families'?'families':S.tab==='sounds'?'sounds':P?'pieces':'recordings';
+  var P=S.tab==='pieces',RV=S.tab==='review';
+  document.getElementById('rrow').hidden=!RV;
+  document.getElementById('prow').hidden=!P;document.getElementById('irow').hidden=P||RV;
+  var items=S.tab==='families'?families():S.tab==='sounds'?sounds():P?pieces():RV?reviewList():recordings();
+  var noun=S.tab==='families'?'families':S.tab==='sounds'?'sounds':P?'pieces':RV?'instruments (summary table, then a card each)':'recordings';
   var shown=P?items.slice(0,S.lim):items;
-  document.getElementById('count').textContent=items.length+' '+noun+(P&&items.length>shown.length?' (showing '+shown.length+')':'');
+  document.getElementById('count').textContent=(RV?Math.max(0,items.length-2):items.length)+' '+noun+(P&&items.length>shown.length?' (showing '+shown.length+')':'');
   var more=P&&items.length>shown.length?'<button class="chip" id="more">Show '+Math.min(60,items.length-shown.length)+' more</button>':'';
   var intro=P&&!S.q&&S.pst==='all'&&!S.col?'<p class="small">'+D.works.total+' works were considered from Bach\u2019s catalogue: '+D.works.coverage.whole+' are in the game whole, '+D.works.coverage.part+' in part, '+D.works.coverage.underway+' are underway and '+D.works.coverage.none+' are not in the game.</p>':'';
   document.getElementById('list').innerHTML=items.length?intro+shown.join('')+more:'<div class="empty">Nothing matches. Clear the search or the filters.</div>';
@@ -255,6 +318,7 @@ function render(){
 }
 function setPressed(sel,attr,val){Array.prototype.forEach.call(document.querySelectorAll(sel),function(b){b.setAttribute('aria-pressed',b.getAttribute(attr)===val?'true':'false');});}
 document.querySelectorAll('[data-pst]').forEach(function(b){b.onclick=function(){S.pst=b.getAttribute('data-pst');S.lim=60;setPressed('[data-pst]','data-pst',S.pst);render();};});
+document.querySelectorAll('[data-rk]').forEach(function(b){b.onclick=function(){S.rk=b.getAttribute('data-rk');setPressed('[data-rk]','data-rk',S.rk);render();};});
 document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){S.tab=b.getAttribute('data-tab');S.lim=60;setPressed('[data-tab]','data-tab',S.tab);render();};});
 document.querySelectorAll('[data-st]').forEach(function(b){b.onclick=function(){S.st=b.getAttribute('data-st');setPressed('[data-st]','data-st',S.st);render();};});
 document.getElementById('q').addEventListener('input',function(e){S.q=e.target.value.trim();S.lim=60;render();});

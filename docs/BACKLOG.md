@@ -3,11 +3,17 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, loudness + instrument-creation skill (filed by CPE Bach)
+- **Loudness across all instruments (owner: "an important thing to add").** One machine check that every sound in the picker sits within a set band of the others on the phone model, run in the test suite; then refit the outliers (pure level refits may ship without a listening page). Also, found in the loudness summary (docs/coordinator/LOUDNESS.md): (a) no test that the automatic balance still holds under extreme player gestures; (b) the later piece-level tables (Art of Fugue, Inventions) were measured once and have no test; (c) computer-speaker playback is not level-matched; (d) the thin-textures cello buried in 27 of 122 notes (pending refit); (e) oboe d'amore a bit louder (owner, Capella 2). Sonnet builder; folds into the instrument reviewer's plan if it covers it.
+- **/new-instrument skill (owner: "streamlined… listening pages more quickly, without those stupid mistakes and redundant steps; take care of this when it's time").** Lead designer writes the steps it used for its four sounds in its handoff; after the instrument review a Sonnet session turns them into .claude/skills/new-instrument (research how it is played → build → seats → level match → machine-checked listening page → owner's ear → picker), proven on the reviewer's first instrument. Same path as /add-piece.
+- **Flaky thumb-reach:** tools/touch/thumb-reach.cjs failed twice (intro overlay intercepting clicks, timeout) then passed with no change; make its intro dismissal robust. Small, Sonnet.
+
 ## Owner, 6 Dec, to Glimpses (film crew) directly, copied to the coordinator
 - Glimpses keeps both: WHOLE pieces (other uses) and EXCERPTS (short segments, to assemble later into a demonstration video).
 - W1: "why does this still not sound like a performance by a great harpsichordist (Leonhardt, even Landowska)? Lack of ornamentation and embellishments is a pity." Feeds the rules review (ornaments from the print; the player-adds-passing-notes trial) and the instrument review (harpsichord quality, articulation, timing).
 - G2: harpsichord on that voice is not a smart choice. Experiments: bassoon in place of harpsichord; another instrument in place of harpsichord; different instruments for both bass and tenor.
 - G3 starts at the bass entrance; it should include the whole thing.
+- G2 needs per-voice renders (Glimpses has one SOUND per piece): queued for a Sonnet builder with the listening-session tools when a builder slot frees; clips to Glimpses to cut.
 - Multiplayer: overview docs/analysis/MULTIPLAYER.md (first prototype: take-and-pass); live two phones docs/analysis/MULTIPLAYER-LIVE.md (viable on wifi, about 13-15 builder-days, 1-2 day sync test first). Nothing queued until the owner says.
 
 ## Owner, 6 Dec, instrument review + rules review (both HIGH priority, filed by CPE Bach)
