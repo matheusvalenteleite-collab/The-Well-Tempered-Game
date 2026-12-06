@@ -549,7 +549,7 @@ export class ProtoGame {
     this.anchorTick = this.start;
     // D413: the beats kept on the passage's grid under his shorter lead (one before the first sounding, unheard).
     // D1291: LISTEN's beats on the grid too (its lead may be shorter than a beat).
-    // Dnew-claude-atlas-listen-drum-sync-1: LISTEN's beats on the bar's grid wherever it starts (a run begun between two beats, as a pause,
+    // D2009: LISTEN's beats on the bar's grid wherever it starts (a run begun between two beats, as a pause,
     // a sound or tempo change leaves it, put every drum beat off the music's by the remainder).
     this.nextBeat = o.allBand && !o.wait ? gridBeatAtOrAfter(f, this.entry, f.meters?.length ? beatOf(f, this.entry).ticks : this.beat) - (f.meters?.length ? beatOf(f, this.entry).ticks : this.beat) : o.demo && !o.wait ? this.entry - this.beat : this.start;
     // D328, THE LAB's BAND TIME (band-time.ts): the band waits for the player, or follows; never in the game (MECH.bandTime "fixed").
@@ -3057,7 +3057,7 @@ export class ProtoGame {
   }
 }
 
-/** Dnew-claude-atlas-listen-drum-sync-1: the first beat on the bar's grid at or after a tick (the bar's start plus whole beats). Pure. */
+/** D2009: the first beat on the bar's grid at or after a tick (the bar's start plus whole beats). Pure. */
 export function gridBeatAtOrAfter(f: TouchFugue, tick: number, beat: number): number {
   const bar = tick - inBar(f, tick);
   return bar + Math.ceil((tick - bar) / beat - 1e-6) * beat;

@@ -208,7 +208,7 @@ export class ListenEngine {
   }
 
   /**
-   * Dnew-claude-atlas-listen-drum-sync-1: a change of sound, mix, voice or tempo while it plays: one transport. The game is built anew for the
+   * D2009: a change of sound, mix, voice or tempo while it plays: one transport. The game is built anew for the
    * new sound on the playing one's clock (handover.ts): its first beat where the old one would have struck it, its voices from the first
    * note not yet scheduled; what was scheduled plays out. No fade, no gap, the drums never restarted or moved. Where the clock cannot be
    * handed on (a band that waits, a repeat), a jump as before.

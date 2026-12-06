@@ -1,5 +1,5 @@
 /**
- * Dnew-claude-atlas-listen-drum-sync-1 (the owner, 6 Dec: in Atlas LISTEN a change of instrument mid-piece knocked the drums out of step with
+ * D2009 (the owner, 6 Dec: in Atlas LISTEN a change of instrument mid-piece knocked the drums out of step with
  * the music): LISTEN's one transport across a change of sound, mix, voice or tempo. The next game takes the clock where the playing
  * one's scheduler stands: its next unscheduled beat (`beat`) sounds at the moment the old one would have struck it (`at`), and its
  * voices begin with the first note the old one had not yet scheduled (`other`). What the old game already scheduled (its look-ahead:

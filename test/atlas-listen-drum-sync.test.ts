@@ -1,4 +1,4 @@
-// Dnew-claude-atlas-listen-drum-sync-1: Atlas LISTEN's one transport. A change of sound mid-piece hands the clock on (src/bench/game/handover.ts):
+// D2009: Atlas LISTEN's one transport. A change of sound mid-piece hands the clock on (src/bench/game/handover.ts):
 // the drums and the voices after the swap strike exactly when an uninterrupted run strikes them, within one audio frame, none twice, none lost.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -51,7 +51,7 @@ function compare(id: string, swaps: number[], endS: number) {
 }
 
 for (const id of ["wtc1f04", "wtc1f01", "wtc2f09"]) {
-  test(`Dnew-claude-atlas-listen-drum-sync-1: ${id}: two sound swaps mid-piece; drums and voices on the uninterrupted run's times, within a frame`, () => {
+  test(`D2009: ${id}: two sound swaps mid-piece; drums and voices on the uninterrupted run's times, within a frame`, () => {
     const endS = 30;
     const { ref, got } = compare(id, [7.37, 16.91], endS);
     const settled = endS - 1; // the last second: look-ahead differences at the cut-off only
@@ -78,7 +78,7 @@ for (const id of ["wtc1f04", "wtc1f01", "wtc2f09"]) {
   });
 }
 
-test("Dnew-claude-atlas-listen-drum-sync-1: a run begun off the beat puts its drums on the bar's beat grid", () => {
+test("D2009: a run begun off the beat puts its drums on the bar's beat grid", () => {
   const f = fugueById("wtc1f04");
   const beat = beatOf(f).ticks ?? f.tpq;
   const log: Log = { drums: [], notes: [] };
@@ -88,7 +88,7 @@ test("Dnew-claude-atlas-listen-drum-sync-1: a run begun off the beat puts its dr
   for (const d of log.drums) assert.equal(inBar(f, d.tick) % beat, 0, `tick ${d.tick}`);
 });
 
-test("Dnew-claude-atlas-listen-drum-sync-1: the engine hands the clock on for a change of sound, mix and tempo, never a jump", async () => {
+test("D2009: the engine hands the clock on for a change of sound, mix and tempo, never a jump", async () => {
   const { readFileSync } = await import("node:fs");
   const src = readFileSync(new URL("../src/atlas-listen/engine.ts", import.meta.url), "utf8");
   for (const m of ["async setSound", "async setMix", "private restartHere"]) {
