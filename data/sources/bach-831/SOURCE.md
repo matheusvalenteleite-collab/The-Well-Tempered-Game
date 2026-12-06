@@ -39,3 +39,7 @@ a dance's last chord that sits in the next dance's bar is read up to the chord (
 ## Checked against
 
 PDMX alone; no second witness yet. Repeats and metre as printed in the file.
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- 831: second witness PDMX 6286907, 12 differing bars, print not reachable so unresolved (docs/reports/WITNESS-BATCH2.md)

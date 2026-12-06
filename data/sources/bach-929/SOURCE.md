@@ -18,3 +18,7 @@ One part on two staves: right hand `1:1|1:2`, left hand `2:5`.
 ## Checked against
 
 PDMX alone (no independent second witness found). 300 sounding notes, 297 in the game: three unisons of two layers merge into one note (D363).
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- 929: no usable independent second witness (804391 copy); docs/reports/WITNESS-BATCH2.md

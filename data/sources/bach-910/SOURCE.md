@@ -29,3 +29,7 @@ made from the same file and is not a witness.
 
 So **no independent second source exists and no disagreeing bars could be listed.** Ornament signs are kept as printed
 (`keepOrnaments`); not compared with the scan. Tempo (80 quarter notes a minute) is an editorial guess.
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- no second free score found (searched PDMX, Mutopia); docs/reports/WITNESS-BATCH2.md

@@ -21,3 +21,7 @@ One piano part on two staves in layers: upper `1:1`, upper inner `1:2|1:3|1:4`, 
 ## Checked against
 
 PDMX alone; no second witness was found, so no bars are compared. Repeats and metre as printed in the file (none).
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- no second free score found (searched PDMX, Mutopia); docs/reports/WITNESS-BATCH2.md

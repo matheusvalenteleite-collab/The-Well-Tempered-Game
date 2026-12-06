@@ -24,3 +24,7 @@ The Mutopia MIDI is made from the same file and is not a witness.
 | PDMX (MusicXML) | various | not yet compared (`tools/suites/align.py`); no disagreeing bars listed |
 
 Ornament signs are kept as printed (`keepOrnaments`); not compared with the scan. Tempo is an editorial guess.
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- 935: second witness PDMX 5737548, 0 differing bars, print not reachable so unresolved (docs/reports/WITNESS-BATCH2.md)
