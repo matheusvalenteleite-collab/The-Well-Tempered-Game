@@ -1497,7 +1497,7 @@ export class Chip {
       p.pan.value = pan;
       out = g.connect(p);
     }
-    out.connect(this.master);
+    out.connect(this.drumOut());
     this.fxSend(out, kit.send, bag);
     return hp;
   }
@@ -1632,7 +1632,7 @@ export class Chip {
       p.pan.value = pan;
       out = out.connect(p);
     }
-    out.connect(top && PD_AROUND_SOFTEN ? this.afterSoften : this.master);
+    out.connect(top && PD_AROUND_SOFTEN ? (mixerActive() ? this.stripFor(DRUMS, this.afterSoften).input : this.afterSoften) : this.drumOut());
     this.fxSend(out, LATIN_KIT.send, bag);
     src.start(t, rec.onset);
     halt(src, t + (damp ? damp + 0.2 : 1.5));
@@ -1655,11 +1655,12 @@ export class Chip {
   }
 
   /** Dnew-abbey-road-psych-1: the kit's buses (one a setting) and the open hat still ringing (a closed hat chokes it). */
-  private kitBuses = new Map<KitBus, AudioNode>();
+  private kitBuses = new Map<KitBus, { input: AudioNode; dest: AudioNode }>();
   private openHat: { g: GainNode; t: number } | null = null;
   private kitBus(B: KitBus): AudioNode {
-    let bus = this.kitBuses.get(B);
-    if (bus) return bus;
+    const dest = this.drumOut();
+    const bus = this.kitBuses.get(B);
+    if (bus && bus.dest === dest) return bus.input;
     const ctx = this.ctx;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = B.threshold;
@@ -1682,8 +1683,8 @@ export class Chip {
     dip.gain.value = B.dipDb;
     const make = ctx.createGain();
     make.gain.value = 10 ** (B.makeupDb / 20);
-    comp.connect(low).connect(shelf).connect(dip).connect(make).connect(this.master);
-    this.kitBuses.set(B, comp);
+    comp.connect(low).connect(shelf).connect(dip).connect(make).connect(dest);
+    this.kitBuses.set(B, { input: comp, dest });
     return comp;
   }
 
@@ -1719,8 +1720,9 @@ export class Chip {
       p.pan.value = ROCK_DRUMS.pan[piece];
       out = hp.connect(p);
     }
-    // Dnew-abbey-road-psych-1: the Ringo drummers' kit through its bus (compressed, darker, a dip where the voices speak).
-    out.connect(S.bus ? this.kitBus(S.bus) : this.master);
+    // Dnew-abbey-road-psych-1: the Ringo drummers' kit through its bus (compressed, darker, a dip where the voices speak),
+    // then where every drum joins (D2032: the DRUMS fader moves it too).
+    out.connect(S.bus ? this.kitBus(S.bus) : this.drumOut());
     this.fxSend(out, S.send, bag);
     src.start(t, rec.onset);
     if (S.choke) {
@@ -1886,7 +1888,7 @@ export class Chip {
       p.pan.value = PET_DRUMS.pan.sleigh;
       o = out.connect(p);
     }
-    o.connect(this.master);
+    o.connect(this.drumOut());
     this.fxSend(o, PET_DRUMS.send.sleigh, bag);
     nz.start(t);
     halt(nz, t + 0.6);

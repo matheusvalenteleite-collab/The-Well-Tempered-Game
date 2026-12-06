@@ -393,6 +393,21 @@ const moPiece = (o: Partial<Spec> & Pick<Spec, "id" | "number" | "title" | "shor
   credit: MO_PDMX,
   ...o,
 });
+/**
+ * Canon a 4: verits99's file writes A natural as A flat where the print has A natural (a natural sign against his own key signature),
+ * in the dux's bars 3, 4, 8 (twice) and 9 (G for A), and so in each entry (the dux copied at +7, +14, +21 bars; entries 2 and 4 an octave down).
+ * Read from the Rodrigues print (IMSLP 936489, p. 54). Pitch corrections to the print, no added notes (data/sources/musical-offering/SOURCE.md).
+ */
+const CANON4_FIXES: NonNullable<Spec["fixes"]> = [0, 1, 2, 3].flatMap((v) => {
+  const o = 7 * v, a = v % 2 ? "A3" : "A4";
+  return [
+    { voice: v, bar: 3 + o, nth: 2, to: a },
+    { voice: v, bar: 4 + o, nth: 3, to: a },
+    { voice: v, bar: 8 + o, nth: 2, to: a },
+    { voice: v, bar: 8 + o, nth: 12, to: a },
+    { voice: v, bar: 9 + o, nth: 1, to: a },
+  ];
+});
 const MO_CANONS: Spec[] = [
   moPiece({ id: "bwv1079-3a", number: 3, title: "Canon a 2 cancrizans", short: "CANON · CANCRIZANS", bwv: "1079/3a", xml: "143009.mxl", xmlTranspose: undefined, xmlParts: [0], xmlRanges: [[1, 18]], xmlVoices: ["1:1", "1:2"], octaves: { 1: 1 }, voiceNames: ["Forwards", "Backwards"], credit: "MUSESCORE USER ROLAND BOUMAN (PDMX) · CC0" }),
   moPiece({ id: "bwv1079-3b", number: 4, title: "Canon a 2 violini in unisono", short: "CANON · IN UNISONO", bwv: "1079/3b", xml: "234011.mxl", xmlParts: [0, 1], xmlRanges: [[1, 24], [33, 33]], xmlVoices: ["0:1:1", "1:1:1", "1:2:5"], voiceNames: ["Violin I", "Violin II", "Bass (the theme)"] }),
@@ -403,7 +418,7 @@ const MO_CANONS: Spec[] = [
   moPiece({ id: "bwv1079-2", number: 9, title: "Canon perpetuus super Thema Regium", short: "CANON PERPETUUS", bwv: "1079/2", xml: "237336.mxl", xmlParts: [0, 1], xmlRanges: [[1, 12], [18, 20]], xmlVoices: ["0:1:1", "1:1:1", "1:2:5"], voiceNames: ["Upper", "The theme", "Lower"] }),
   moPiece({ id: "bwv1079-9", number: 10, title: "Canon perpetuus (contrario motu)", short: "CANON PERPETUUS · CONTRARY MOTION", bwv: "1079/9", xml: "238486.mxl", xmlParts: [0, 1], xmlRanges: [[1, 62], [33, 45]], xmlVoices: ["0:1:1", "1:1:1", "1:2:5"], endChord: [1, 2], voiceNames: ["Upper", "Lower", "Continuo"] }),
   moPiece({ id: "bwv1079-6", number: 11, title: "Canon a 2 \"Quaerendo invenietis\"", short: "CANON A 2 · QUAERENDO", bwv: "1079/6", xml: "238516.mxl", xmlParts: [0], xmlRanges: [[1, 41]], xmlVoices: ["1:1", "2:5"], voiceNames: ["Upper", "Lower"] }),
-  moPiece({ id: "bwv1079-7", number: 12, title: "Canon a 4", short: "CANON A 4", bwv: "1079/7", xml: "238991.mxl", xmlParts: [0, 1], xmlRanges: [[1, 50]], xmlVoices: ["0:1:1", "0:2:5", "1:1:1", "1:2:5"], octaves: { 1: -1, 3: -1 }, voiceNames: ["First", "Second", "Third", "Fourth"] }),
+  moPiece({ id: "bwv1079-7", number: 12, title: "Canon a 4", short: "CANON A 4", bwv: "1079/7", xml: "238991.mxl", xmlParts: [0, 1], xmlRanges: [[1, 50]], xmlVoices: ["0:1:1", "0:2:5", "1:1:1", "1:2:5"], octaves: { 1: -1, 3: -1 }, fixes: CANON4_FIXES, voiceNames: ["First", "Second", "Third", "Fourth"] }),
 ];
 const TRIO_VOICES = ["Flute", "Violin", "Continuo"];
 const MO_TRIO: Spec[] = (
@@ -3122,6 +3137,7 @@ const ORGAN_FUGUES: Spec[] = [
   // reader names them by staff only: the top line of each hand is the player's, the others sound as band (nothing dropped; data/sources/bach-533/SOURCE.md).
   {
     id: "bwv533-1",
+    reed16: 4, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 7,
     title: "Prelude and Fugue in E minor, BWV 533, Prelude",
@@ -3143,6 +3159,7 @@ const ORGAN_FUGUES: Spec[] = [
   },
   {
     id: "bwv533-2",
+    reed16: 2, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 8,
     title: "Prelude and Fugue in E minor, BWV 533, Fugue",
@@ -3165,6 +3182,7 @@ const ORGAN_FUGUES: Spec[] = [
   // D1849: BWV 536 (Mutopia 954, Gérard Gréco, CC BY-SA 3.0; data/sources/bach-536/SOURCE.md).
   {
     id: "bwv536-1",
+    reed16: 3, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 9,
     title: "Prelude and Fugue in A major, BWV 536, Prelude",
@@ -3186,6 +3204,7 @@ const ORGAN_FUGUES: Spec[] = [
   },
   {
     id: "bwv536-2",
+    reed16: 3, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 10,
     title: "Prelude and Fugue in A major, BWV 536, Fugue",
@@ -3207,6 +3226,7 @@ const ORGAN_FUGUES: Spec[] = [
   },
   {
     id: "bwv565",
+    reed16: 3, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 11,
     title: "Toccata and Fugue in D minor, BWV 565",
@@ -3228,6 +3248,7 @@ const ORGAN_FUGUES: Spec[] = [
   },
   {
     id: "bwv568",
+    reed16: 3, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 12,
     title: "Prelude in G major, BWV 568",
@@ -3672,15 +3693,16 @@ const opPiece = (o: Partial<Spec> & Pick<Spec, "id" | "number" | "title" | "shor
   ...o,
 });
 const ORGAN_PDMX: Spec[] = [
-  opPiece({ id: "bwv531-1", number: 13, title: "Prelude and Fugue in C major, BWV 531, Prelude", short: "PRELUDE IN C MAJOR", bwv: "531/1", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[1, 40]], credit: OP_CREDIT(5244939) }),
-  opPiece({ id: "bwv531-2", number: 14, title: "Prelude and Fugue in C major, BWV 531, Fugue", short: "FUGUE IN C MAJOR", bwv: "531/2", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[41, 114]], credit: OP_CREDIT(5244939) }),
-  opPiece({ id: "bwv540-1", number: 15, title: "Toccata and Fugue in F major, BWV 540, Toccata", short: "TOCCATA IN F MAJOR", bwv: "540/1", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[1, 438]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
-  opPiece({ id: "bwv540-2", number: 16, title: "Toccata and Fugue in F major, BWV 540, Fugue", short: "FUGUE IN F MAJOR", bwv: "540/2", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[439, 608]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
-  opPiece({ id: "bwv549-1", number: 17, title: "Prelude and Fugue in C minor, BWV 549, Prelude", short: "PRELUDE IN C MINOR", bwv: "549/1", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[1, 29]], credit: OP_CREDIT(5205642) }),
-  opPiece({ id: "bwv549-2", number: 18, title: "Prelude and Fugue in C minor, BWV 549, Fugue", short: "FUGUE IN C MINOR", bwv: "549/2", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[30, 88]], credit: OP_CREDIT(5205642) }),
-  opPiece({ id: "bwv569", number: 19, title: "Prelude in A minor, BWV 569", short: "PRELUDE IN A MINOR", bwv: "569", key: "a", xml: "QmWhkTLwi6GrHwC5TJb1gaevLunCwMBGihWqzQJpLcWkqD.mxl", xmlRanges: [[1, 152]], xmlVoices: ["1:1", "1:2|1:3", "2:1|2:2|2:5|2:6", "3:9|3:10"], credit: OP_CREDIT(5249065) }),
+  opPiece({ id: "bwv531-1", reed16: 3, number: 13, title: "Prelude and Fugue in C major, BWV 531, Prelude", short: "PRELUDE IN C MAJOR", bwv: "531/1", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[1, 40]], credit: OP_CREDIT(5244939) }),
+  opPiece({ id: "bwv531-2", reed16: 3, number: 14, title: "Prelude and Fugue in C major, BWV 531, Fugue", short: "FUGUE IN C MAJOR", bwv: "531/2", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[41, 114]], credit: OP_CREDIT(5244939) }),
+  opPiece({ id: "bwv540-1", reed16: 3, number: 15, title: "Toccata and Fugue in F major, BWV 540, Toccata", short: "TOCCATA IN F MAJOR", bwv: "540/1", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[1, 438]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
+  opPiece({ id: "bwv540-2", reed16: 3, number: 16, title: "Toccata and Fugue in F major, BWV 540, Fugue", short: "FUGUE IN F MAJOR", bwv: "540/2", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[439, 608]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
+  opPiece({ id: "bwv549-1", reed16: 3, number: 17, title: "Prelude and Fugue in C minor, BWV 549, Prelude", short: "PRELUDE IN C MINOR", bwv: "549/1", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[1, 29]], credit: OP_CREDIT(5205642) }),
+  opPiece({ id: "bwv549-2", reed16: 3, number: 18, title: "Prelude and Fugue in C minor, BWV 549, Fugue", short: "FUGUE IN C MINOR", bwv: "549/2", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[30, 88]], credit: OP_CREDIT(5205642) }),
+  opPiece({ id: "bwv569", reed16: 3, number: 19, title: "Prelude in A minor, BWV 569", short: "PRELUDE IN A MINOR", bwv: "569", key: "a", xml: "QmWhkTLwi6GrHwC5TJb1gaevLunCwMBGihWqzQJpLcWkqD.mxl", xmlRanges: [[1, 152]], xmlVoices: ["1:1", "1:2|1:3", "2:1|2:2|2:5|2:6", "3:9|3:10"], credit: OP_CREDIT(5249065) }),
   opPiece({
     id: "bwv572",
+    reed16: 3, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
     number: 20,
     title: "Pièce d'orgue (Fantasia) in G major, BWV 572",
     short: "PIÈCE D'ORGUE IN G MAJOR",
@@ -4938,8 +4960,9 @@ export function build(s0: Spec) {
   // D1088: the doubling instruments, band-only voices of the voices they double, on an instrument of their own, `doublingDb` under the voices.
   const gain = Math.round(10 ** (-(s.doublingDb ?? 6) / 20) * 1000) / 1000;
   for (const [di, d] of (s.doublings ?? []).entries()) band.push({ of: d.of, notes: r.doubled![di], as: { seat: f.voices.length + di, gain } });
-  // D1173: the pedal's 16′ reed on its own seat (Spec.reed16).
-  if (s.reed16 !== undefined) band.push({ of: s.reed16, notes: r.voices[s.reed16].map((n) => [n[0], n[1], n[2] - 12, n[3] - 7] as Note), as: { seat: f.voices.length + (s.doublings?.length ?? 0), gain: 1 } });
+  // D1173: the pedal's 16′ reed on its own seat (Spec.reed16). D2022: within the stop's compass (its lowest pipe C, 16′:
+  // midi 24); a pedal note under the pedalboard's C (572's low B) is left to the plenum, never moved an octave.
+  if (s.reed16 !== undefined) band.push({ of: s.reed16, notes: r.voices[s.reed16].filter((n) => n[2] - 12 >= 24).map((n) => [n[0], n[1], n[2] - 12, n[3] - 7] as Note), as: { seat: f.voices.length + (s.doublings?.length ?? 0), gain: 1 } });
   const g = ornaments.length ? { ...f, ornaments } : f;
   return { f: band.length ? { ...g, bandVoices: band } : g, agree: r.agree, unplayed: r.unplayed ?? [], ornLost: (r.orn?.length ?? 0) - ornaments.length };
 }

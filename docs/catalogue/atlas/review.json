@@ -827,6 +827,10 @@
    ],
    "reasons": [
     {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
+    {
      "d": "D1134",
      "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
@@ -1709,6 +1713,10 @@
    "ownVoiceIn": [],
    "reasons": [
     {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
+    {
      "d": "D423",
      "what": "THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPALS"
     },
@@ -2041,6 +2049,10 @@
     "bwv689"
    ],
    "reasons": [
+    {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
     {
      "d": "D1142",
      "what": "THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPER VIEW; 650's HYMN IN THE RHYTHM ORGANISTS PLAY (the owner, 30 Nov 2026, on the listening page: \"u choose the best\"; chosen by me)"
@@ -4391,6 +4403,10 @@
    ],
    "reasons": [
     {
+     "d": "D2026",
+     "what": "BEATLES's bass is now Paul's Hofner (sample hofnerBass, D1347) in every voice count"
+    },
+    {
      "d": "D1347",
      "what": "BEATLES: A TWELVE-STRING THIRD GUITAR AND PAUL'S HOFNER BASS REBUILT (the owner, 2 Dec: \"i don't like hofner club. i prefer a 12 string guitar for fourth instrument… can hofner bass sound be improved?"
     },
@@ -4401,10 +4417,6 @@
     {
      "d": "D1267",
      "what": "BEATLES: THE FUZZ WITHDRAWN, THE TROPHY SEAT A ROCK VOICE ON FIVE VOICES, A TWELVE-STRING AND BILLY PRESTON'S RHODES OFFERED (the owner on D1266's build: \"black hofner club fuzz is bugged or something"
-    },
-    {
-     "d": "D1262",
-     "what": "BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYER (the owner, 2 Dec 2026, a standing rule: \"Don't make things so complicated. I don't wanna have to go to settings to try out some"
     }
    ],
    "justification": "",
@@ -4839,7 +4851,6 @@
    },
    "instruments": [
     "a2Bass",
-    "a3Bass",
     "abBass",
     "krBass"
    ],
@@ -4847,14 +4858,6 @@
     {
      "id": "abbeyRoad",
      "name": "ABBEY ROAD",
-     "status": "picker",
-     "seats": [
-      "bass"
-     ]
-    },
-    {
-     "id": "beatles",
-     "name": "BEATLES",
      "status": "picker",
      "seats": [
       "bass"
@@ -4884,20 +4887,20 @@
    "ownVoiceIn": [],
    "reasons": [
     {
-     "d": "D1348",
-     "what": "BEATLES: THE OWNER CHOSE THE TWELVE-STRING ONLY (page Var2BToPZZtwb6aNnJULHi: \"B but i want a better 12-string\")"
+     "d": "D645",
+     "what": "THE BASS AUDIBLE ON A PHONE: EVERY FUGUE'S BASS WITHIN 6 LU OF ITS LOUDEST VOICE, MEASURED AND HELD BY A TEST"
     },
     {
-     "d": "D1347",
-     "what": "BEATLES: A TWELVE-STRING THIRD GUITAR AND PAUL'S HOFNER BASS REBUILT (the owner, 2 Dec: \"i don't like hofner club. i prefer a 12 string guitar for fourth instrument… can hofner bass sound be improved?"
+     "d": "D633",
+     "what": "THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS"
     },
     {
-     "d": "D1262",
-     "what": "BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYER (the owner, 2 Dec 2026, a standing rule: \"Don't make things so complicated. I don't wanna have to go to settings to try out some"
+     "d": "D525",
+     "what": "KRAUTROCK: THE MOTORIK BEAT UNDER BACH, THE GUITAR'S ECHO BEHIND HIM"
     },
     {
-     "d": "D1261",
-     "what": "ABBEY ROAD AS THE BEATLES BUILT BEHIND A SWITCH: THE CHOICES ON D1260'S FOUR QUESTIONS (the owner, through the coordinator: \"rest choose best proceed\")"
+     "d": "D523",
+     "what": "ABBEY ROAD: TWO GUITARS, A ROCK PIANO, A PICKED BASS AND A DRUMMER WHO READS THE FUGUE"
     }
    ],
    "justification": "",
@@ -5156,6 +5159,10 @@
    "ownVoiceIn": [],
    "reasons": [
     {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
+    {
      "d": "D1173",
      "what": "THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner, 1 Dec 2026: organ 2, D1156; the lines apart, D; articulation E, then \"SM for organ, SM for brass\", D1169; brass 4 \"without the p"
     },
@@ -5166,10 +5173,6 @@
     {
      "d": "D1139",
      "what": "BWV 582, THE PASSACAGLIA AND FUGUE: THE FULL ORGAN THROUGHOUT (the owner, 30 Nov 2026, on the listening page https://claude.ai/artifact/Tmnf9C6eaoShHjXhWiv4T6: \"B for the passacaglia, full organ throu"
-    },
-    {
-     "d": "D1138",
-     "what": "THE ST ANNE FUGUE: FULL ORGAN, TEMPO SETTING 3; THE ORGAN AREA KEPT (the owner, 30 Nov 2026: \"choose the best\", on the listening page https://claude.ai/artifact/XHWt2DEHtgPpw7EVuo78FQ)"
     }
    ],
    "justification": "",
@@ -6209,6 +6212,10 @@
    ],
    "reasons": [
     {
+     "d": "D2026",
+     "what": "BEATLES's bass is now Paul's Hofner (sample hofnerBass, D1347) in every voice count"
+    },
+    {
      "d": "D1262",
      "what": "BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYER (the owner, 2 Dec 2026, a standing rule: \"Don't make things so complicated. I don't wanna have to go to settings to try out some"
     },
@@ -6219,10 +6226,6 @@
     {
      "d": "D1199",
      "what": "PSYCH'S GUITAR PLAIN AT THE TAP, ITS EFFECTS BY GESTURE (the owner, 28 Nov 2026: \"Things like delay and big effects ought to be such that you can add them by doing horizontal and vertical things, but "
-    },
-    {
-     "d": "D525",
-     "what": "KRAUTROCK: THE MOTORIK BEAT UNDER BACH, THE GUITAR'S ECHO BEHIND HIM"
     }
    ],
    "justification": "",
@@ -6354,6 +6357,10 @@
    ],
    "ownVoiceIn": [],
    "reasons": [
+    {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
     {
      "d": "D1173",
      "what": "THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner, 1 Dec 2026: organ 2, D1156; the lines apart, D; articulation E, then \"SM for organ, SM for brass\", D1169; brass 4 \"without the p"
@@ -8534,6 +8541,73 @@
     {
      "d": "D1811",
      "what": "Patches (src/touch/sound/patches.ts)"
+    }
+   ],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "hofnerBass",
+   "name": "hofnerBass",
+   "kind": "recorded",
+   "family": "bass",
+   "provenance": {
+    "source": "hofnerBass/    Black And Blue Basses, black Washburn AB-95 played with the fingers, neck pickup (the \"f\" layer, first round robin, E1-G3 every minor third; decay shortened: 2 s, tools/touch/import/hofner-bass.py), for BEATLES' Hofner bass. Karoryfer Samples. CC0 1.0.",
+    "licence": "CC0",
+    "where": "public/samples/hofnerBass/",
+    "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
+   },
+   "specs": {
+    "sampledPitches": 10,
+    "range": "E1 to G3",
+    "velocityLayers": 1,
+    "roundRobins": 0,
+    "files": 10,
+    "longestSampleSeconds": 2.1,
+    "onDisk": "207 kB",
+    "onDiskAllFormats": "432 kB",
+    "fileFormat": "80 kbit/s mono MP3, 44100 Hz (lossy: no bit depth)",
+    "inGame": null,
+    "bakes": 0
+   },
+   "instruments": [
+    "a3Bass"
+   ],
+   "sounds": [
+    {
+     "id": "beatles",
+     "name": "BEATLES",
+     "status": "picker",
+     "seats": [
+      "bass"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [
+    {
+     "d": "D2026",
+     "what": "BEATLES's bass is now Paul's Hofner (sample hofnerBass, D1347) in every voice count"
+    },
+    {
+     "d": "D1348",
+     "what": "BEATLES: THE OWNER CHOSE THE TWELVE-STRING ONLY (page Var2BToPZZtwb6aNnJULHi: \"B but i want a better 12-string\")"
+    },
+    {
+     "d": "D1347",
+     "what": "BEATLES: A TWELVE-STRING THIRD GUITAR AND PAUL'S HOFNER BASS REBUILT (the owner, 2 Dec: \"i don't like hofner club. i prefer a 12 string guitar for fourth instrument… can hofner bass sound be improved?"
+    },
+    {
+     "d": "D1262",
+     "what": "BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYER (the owner, 2 Dec 2026, a standing rule: \"Don't make things so complicated. I don't wanna have to go to settings to try out some"
     }
    ],
    "justification": "",
