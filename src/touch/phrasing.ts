@@ -16,6 +16,7 @@ import { accompaniment, type OtherNote } from "./voice-mode.ts";
 import type { TouchFugue } from "./fugue.ts";
 import { expressiveAll, preset, registerAll, STEPPED_SOUNDS, toneAll, toneLevelDb } from "./sound.ts";
 import { characterOf, type Character } from "./character.ts";
+import { OWN_HAND_STOPS } from "./fugue-form.ts";
 import { bandDb, CAESURA_S, metricPlace, PHRASE_BREATH_HOLD, slurShapeDb, WHOLE_HOLD, type WholePlan } from "./whole-reading.ts";
 import { BREATH, dbToLevel, decide, GAP_MAX_SHARE, kindsOf, noteHash, phraseBounds, pianoLevels, suspensions, type Kind, type KeyKind } from "./practice.ts";
 
@@ -225,6 +226,8 @@ export interface PhraseContext {
   /** D309: a bar's ticks. */
   bar?: number;
   character?: Character;
+  /** D2021: each hand keeps its own stop (fugue-form.ts OWN_HAND_STOPS): no printed-level terrace of the stops. */
+  ownStops?: boolean;
   /** D309: a quaver's ticks (the character moves quavers and longer; else half a beat). */
   quaver?: number;
   /** D309: each voice's way (else from the sound: practice.ts kindsOf). */
@@ -235,7 +238,7 @@ export interface PhraseContext {
 
 /** D309: the context of a piece at a tempo (quarter notes a minute), for phrase(). */
 export function phraseContext(f: TouchFugue, bpm: number, marks?: Marks, whole?: WholePlan | null, rate?: (tick: number) => number): PhraseContext {
-  return { ...(marks ? { marks } : {}), ...(whole ? { whole } : {}), ...(rate ? { sptAt: (t: number) => 60 / (bpm * f.tpq * rate(t)) } : {}), bass: f.voices.length - 1, spt: 60 / (bpm * f.tpq), score: accompaniment(f, 0, -1), cadences: f.cadences ?? [], bar: f.barTicks, quaver: f.tpq / 2, character: characterOf(f.id) };
+  return { ...(marks ? { marks } : {}), ...(whole ? { whole } : {}), ...(rate ? { sptAt: (t: number) => 60 / (bpm * f.tpq * rate(t)) } : {}), bass: f.voices.length - 1, spt: 60 / (bpm * f.tpq), score: accompaniment(f, 0, -1), cadences: f.cadences ?? [], bar: f.barTicks, quaver: f.tpq / 2, character: characterOf(f.id), ...(OWN_HAND_STOPS.has(f.id) ? { ownStops: true } : {}) };
 }
 
 /** D309: each voice's way under a style (the synthesized sounds by their patches). */
@@ -430,7 +433,7 @@ export function phrase(notes: readonly OtherNote[], beat: number, inBar: (tick: 
     }
     const final = !after || after.on > n.on + n.dur;
     // TRIAL (registerAll): the harpsichord's and the organ's terrace and swell.
-    const reg = W?.levelAt && W.swellAt && registerAll(preset().id) ? { terrace: W.levelAt(n.voice, n.on), swell: W.swellAt(n.voice, n.on) + W.paletteAt(n.voice, n.on).weight[metricPlace(inBar, n.on, beat)] } : {};
+    const reg = W?.levelAt && W.swellAt && registerAll(preset().id) ? { ...(art.ownStops ? {} : { terrace: W.levelAt(n.voice, n.on) }), swell: W.swellAt(n.voice, n.on) + W.paletteAt(n.voice, n.on).weight[metricPlace(inBar, n.on, beat)] } : {};
     const stretch = rb && a !== "join" && a !== "syllable" ? rb(n.on + n.dur * hold) - rb(n.on) : 0;
     return { level, hold, nudge, subject: sh.subject, art: a, legato: false, over: 0, final, stretch, ...reg, ...(db !== undefined ? { db } : {}), ...(pal ? { ...(pal.toneDb ? { tone: pal.toneDb } : {}), ...(pal.dampMul !== 1 ? { dampMul: pal.dampMul } : {}), ...(pal.roomMul !== 1 ? { roomMul: pal.roomMul } : {}) } : {}) };
   });

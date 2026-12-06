@@ -3122,6 +3122,7 @@ const ORGAN_FUGUES: Spec[] = [
   // reader names them by staff only: the top line of each hand is the player's, the others sound as band (nothing dropped; data/sources/bach-533/SOURCE.md).
   {
     id: "bwv533-1",
+    reed16: 4, // D2021: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 7,
     title: "Prelude and Fugue in E minor, BWV 533, Prelude",
@@ -3143,6 +3144,7 @@ const ORGAN_FUGUES: Spec[] = [
   },
   {
     id: "bwv533-2",
+    reed16: 2, // D2021: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 8,
     title: "Prelude and Fugue in E minor, BWV 533, Fugue",
@@ -3165,6 +3167,7 @@ const ORGAN_FUGUES: Spec[] = [
   // D1849: BWV 536 (Mutopia 954, Gérard Gréco, CC BY-SA 3.0; data/sources/bach-536/SOURCE.md).
   {
     id: "bwv536-1",
+    reed16: 3, // D2021: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 9,
     title: "Prelude and Fugue in A major, BWV 536, Prelude",
@@ -3186,6 +3189,7 @@ const ORGAN_FUGUES: Spec[] = [
   },
   {
     id: "bwv536-2",
+    reed16: 3, // D2021: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 10,
     title: "Prelude and Fugue in A major, BWV 536, Fugue",
@@ -3207,6 +3211,7 @@ const ORGAN_FUGUES: Spec[] = [
   },
   {
     id: "bwv565",
+    reed16: 3, // D2021: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 11,
     title: "Toccata and Fugue in D minor, BWV 565",
@@ -3228,6 +3233,7 @@ const ORGAN_FUGUES: Spec[] = [
   },
   {
     id: "bwv568",
+    reed16: 3, // D2021: the pedal's 16′ reed (D1173's full organ, lines apart).
     collection: "ofugue",
     number: 12,
     title: "Prelude in G major, BWV 568",
@@ -3672,15 +3678,16 @@ const opPiece = (o: Partial<Spec> & Pick<Spec, "id" | "number" | "title" | "shor
   ...o,
 });
 const ORGAN_PDMX: Spec[] = [
-  opPiece({ id: "bwv531-1", number: 13, title: "Prelude and Fugue in C major, BWV 531, Prelude", short: "PRELUDE IN C MAJOR", bwv: "531/1", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[1, 40]], credit: OP_CREDIT(5244939) }),
-  opPiece({ id: "bwv531-2", number: 14, title: "Prelude and Fugue in C major, BWV 531, Fugue", short: "FUGUE IN C MAJOR", bwv: "531/2", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[41, 114]], credit: OP_CREDIT(5244939) }),
-  opPiece({ id: "bwv540-1", number: 15, title: "Toccata and Fugue in F major, BWV 540, Toccata", short: "TOCCATA IN F MAJOR", bwv: "540/1", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[1, 438]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
-  opPiece({ id: "bwv540-2", number: 16, title: "Toccata and Fugue in F major, BWV 540, Fugue", short: "FUGUE IN F MAJOR", bwv: "540/2", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[439, 608]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
-  opPiece({ id: "bwv549-1", number: 17, title: "Prelude and Fugue in C minor, BWV 549, Prelude", short: "PRELUDE IN C MINOR", bwv: "549/1", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[1, 29]], credit: OP_CREDIT(5205642) }),
-  opPiece({ id: "bwv549-2", number: 18, title: "Prelude and Fugue in C minor, BWV 549, Fugue", short: "FUGUE IN C MINOR", bwv: "549/2", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[30, 88]], credit: OP_CREDIT(5205642) }),
-  opPiece({ id: "bwv569", number: 19, title: "Prelude in A minor, BWV 569", short: "PRELUDE IN A MINOR", bwv: "569", key: "a", xml: "QmWhkTLwi6GrHwC5TJb1gaevLunCwMBGihWqzQJpLcWkqD.mxl", xmlRanges: [[1, 152]], xmlVoices: ["1:1", "1:2|1:3", "2:1|2:2|2:5|2:6", "3:9|3:10"], credit: OP_CREDIT(5249065) }),
+  opPiece({ id: "bwv531-1", reed16: 3, number: 13, title: "Prelude and Fugue in C major, BWV 531, Prelude", short: "PRELUDE IN C MAJOR", bwv: "531/1", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[1, 40]], credit: OP_CREDIT(5244939) }),
+  opPiece({ id: "bwv531-2", reed16: 3, number: 14, title: "Prelude and Fugue in C major, BWV 531, Fugue", short: "FUGUE IN C MAJOR", bwv: "531/2", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[41, 114]], credit: OP_CREDIT(5244939) }),
+  opPiece({ id: "bwv540-1", reed16: 3, number: 15, title: "Toccata and Fugue in F major, BWV 540, Toccata", short: "TOCCATA IN F MAJOR", bwv: "540/1", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[1, 438]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
+  opPiece({ id: "bwv540-2", reed16: 3, number: 16, title: "Toccata and Fugue in F major, BWV 540, Fugue", short: "FUGUE IN F MAJOR", bwv: "540/2", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[439, 608]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
+  opPiece({ id: "bwv549-1", reed16: 3, number: 17, title: "Prelude and Fugue in C minor, BWV 549, Prelude", short: "PRELUDE IN C MINOR", bwv: "549/1", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[1, 29]], credit: OP_CREDIT(5205642) }),
+  opPiece({ id: "bwv549-2", reed16: 3, number: 18, title: "Prelude and Fugue in C minor, BWV 549, Fugue", short: "FUGUE IN C MINOR", bwv: "549/2", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[30, 88]], credit: OP_CREDIT(5205642) }),
+  opPiece({ id: "bwv569", reed16: 3, number: 19, title: "Prelude in A minor, BWV 569", short: "PRELUDE IN A MINOR", bwv: "569", key: "a", xml: "QmWhkTLwi6GrHwC5TJb1gaevLunCwMBGihWqzQJpLcWkqD.mxl", xmlRanges: [[1, 152]], xmlVoices: ["1:1", "1:2|1:3", "2:1|2:2|2:5|2:6", "3:9|3:10"], credit: OP_CREDIT(5249065) }),
   opPiece({
     id: "bwv572",
+    reed16: 3, // D2021: the pedal's 16′ reed (D1173's full organ, lines apart).
     number: 20,
     title: "Pièce d'orgue (Fantasia) in G major, BWV 572",
     short: "PIÈCE D'ORGUE IN G MAJOR",
@@ -4938,8 +4945,9 @@ export function build(s0: Spec) {
   // D1088: the doubling instruments, band-only voices of the voices they double, on an instrument of their own, `doublingDb` under the voices.
   const gain = Math.round(10 ** (-(s.doublingDb ?? 6) / 20) * 1000) / 1000;
   for (const [di, d] of (s.doublings ?? []).entries()) band.push({ of: d.of, notes: r.doubled![di], as: { seat: f.voices.length + di, gain } });
-  // D1173: the pedal's 16′ reed on its own seat (Spec.reed16).
-  if (s.reed16 !== undefined) band.push({ of: s.reed16, notes: r.voices[s.reed16].map((n) => [n[0], n[1], n[2] - 12, n[3] - 7] as Note), as: { seat: f.voices.length + (s.doublings?.length ?? 0), gain: 1 } });
+  // D1173: the pedal's 16′ reed on its own seat (Spec.reed16). D2021: within the stop's compass (its lowest pipe C, 16′:
+  // midi 24); a pedal note under the pedalboard's C (572's low B) is left to the plenum, never moved an octave.
+  if (s.reed16 !== undefined) band.push({ of: s.reed16, notes: r.voices[s.reed16].filter((n) => n[2] - 12 >= 24).map((n) => [n[0], n[1], n[2] - 12, n[3] - 7] as Note), as: { seat: f.voices.length + (s.doublings?.length ?? 0), gain: 1 } });
   const g = ornaments.length ? { ...f, ornaments } : f;
   return { f: band.length ? { ...g, bandVoices: band } : g, agree: r.agree, unplayed: r.unplayed ?? [], ornLost: (r.orn?.length ?? 0) - ornaments.length };
 }

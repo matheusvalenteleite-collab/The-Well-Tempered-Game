@@ -14,6 +14,7 @@ import type { TouchFugue } from "./fugue.ts";
 import type { Play } from "./chip.ts";
 import type { StopId } from "./registration.ts";
 import { headsOf } from "./lift-heads.ts";
+import { OWN_HAND_STOPS } from "./fugue-form.ts";
 import type { SubjectCues } from "./subject-fx.ts";
 import { preset } from "./sound.ts";
 
@@ -88,8 +89,10 @@ export function famPlayer(f: TouchFugue, cues: SubjectCues, voice: number, on: n
     if (sn) { play.tone = FAMILY.stringTone; play.crisp = sn.head ? FAMILY.stringBite : FAMILY.stringBite / 2; if (sn.long) play.vib = FAMILY.stringVib; }
     else if (other) { play.tone = -FAMILY.stringTone; play.vib = 0; }
   } else if (fam === "oboe") { if (sn?.head) { play.crisp = 1; play.tone = 4; } }
-  else if (fam === "organ") play.famReg = organReg(f, cues, voice, on);
-  const cls = fam === "organ" ? (play.famReg![0] === "reed" ? "subj" : "other") : sn ? "subj" : other ? "other" : "plain";
+  const oreg = fam === "organ" ? organReg(f, cues, voice, on) : null;
+  // D2021: in the trio sonatas each hand keeps its own stop (fugue-form.ts OWN_HAND_STOPS): no stretch registration.
+  if (oreg && !OWN_HAND_STOPS.has(f.id)) play.famReg = oreg;
+  const cls = oreg ? (oreg[0] === "reed" ? "subj" : "other") : sn ? "subj" : other ? "other" : "plain";
   if (cls === "plain") return null;
   return { play, lv: cls === "subj" ? FAMILY.lv.subj : FAMILY.lv.other };
 }
@@ -129,7 +132,7 @@ export function famBand(f: TouchFugue, cues: SubjectCues, timeAt: (t: number) =>
     if (!sn && (near || (other && lenS >= 0.3))) out.cutS = cap(FAMILY.breathMs, 0.3); /* a breath at the end of a long note under an entry */
   } else if (fam === "organ") {
     const reg = organReg(f, cues, voice, on);
-    pl.colour = { reg };
+    if (!OWN_HAND_STOPS.has(f.id)) pl.colour = { reg }; // D2021: the trios' hands keep their stops
     cls = reg[0] === "reed" ? "subj" : "other";
     if (!sn && other) out.cutS = Math.min(0.12 * lenS, 0.06);
   }

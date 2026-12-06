@@ -1232,3 +1232,5 @@ D2010: bass +2.5 dB on SALSA in BWV 795 (4.3 LU under on the phone model, now 1.
 
 - DONE 6 Dec (D2013-D2016, branch atlas-folders-export-mixer, merged): **Atlas LISTEN export and share** (owner, 6 Dec): an Export button that renders the piece with the current set-up (sound, tempo, per-voice mix, drums) to an audio file in a widely playable format (e.g. M4A or MP3). Where the phone allows, a Share button opens the phone's share sheet, so he can send it straight to WhatsApp. Check whether the artifact page may download files and open the share sheet. If it can't, fall back to download only.
   Note: the owner-reported PSYCH drum drift could not be reproduced by machine.
+
+- **Organ trio colours and the big organ pieces (done 6 Dec, D2021):** owner chose "what's most historically accurate": variant B is the default for the trio sonatas BWV 525-530 and the 14 big preludes, toccatas and fugues (BWV 565 pedal lifted); variant C dropped.

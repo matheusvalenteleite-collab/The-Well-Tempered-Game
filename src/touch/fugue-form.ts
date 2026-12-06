@@ -258,14 +258,29 @@ export function withForm(plan: Colour | null, form: Colour | null): Colour | nul
   return out;
 }
 
+/**
+ * D2021: the pieces whose line-up gives each hand its own stop (the organ trio sonatas, BWV 525-530:
+ * the right hand the Principal, the left hand the flutes, presets.ts TRIO_B). The form's registration (FORM_REG) would put every
+ * manual on one stop and undo it, so on the organ it stands aside there (its level, shelf and room stay). A Set, so a harness's
+ * renamed copy of a piece can join it.
+ */
+export const OWN_HAND_STOPS = new Set<string>([525, 526, 527, 528, 529, 530].flatMap((n) => [1, 2, 3].map((m) => `bwv${n}-${m}`)));
+
 /** A band-note form layer for a game: built once for a piece, asked per note. */
 export class FormLayer {
   readonly form: FugueForm;
+  private readonly ownStops: boolean;
   constructor(f: TouchFugue) {
     this.form = formOf(f);
+    this.ownStops = OWN_HAND_STOPS.has(f.id);
   }
   at(presetId: string, tick: number): FormColour | null {
-    return layerOn ? formColour(this.form, presetId, tick) : null;
+    const fc = layerOn ? formColour(this.form, presetId, tick) : null;
+    if (fc?.colour.reg && this.ownStops && presetId === "chamberOrgan") {
+      const { reg: _reg, ...colour } = fc.colour;
+      return { ...fc, colour };
+    }
+    return fc;
   }
 }
 

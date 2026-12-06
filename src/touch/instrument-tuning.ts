@@ -78,7 +78,8 @@ export const instrumentTuning = (sound: string): TuningAt => INSTRUMENT_TUNING[s
  * III (the owner's pick, D1156: the pitch of Bach's Leipzig organs, about a semitone above today's 440).
  */
 export const PIECE_TUNING: Readonly<Record<string, Readonly<Record<string, TuningAt>>>> = Object.fromEntries(
-  ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, { chamberOrgan: { id: "werckmeister", a: 465 } }]),
+  // D2021: and the big preludes, toccatas and fugues on the same full organ (at the same Chorton).
+  ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578", "bwv531-1", "bwv531-2", "bwv533-1", "bwv533-2", "bwv536-1", "bwv536-2", "bwv540-1", "bwv540-2", "bwv549-1", "bwv549-2", "bwv565", "bwv568", "bwv569", "bwv572"].map((id) => [id, { chamberOrgan: { id: "werckmeister", a: 465 } }]),
 );
 export const resolveTuning = (pref: TuningPref, sound: string, piece?: string): TuningAt => (pref === "instrument" ? ((piece ? PIECE_TUNING[piece]?.[sound] : undefined) ?? instrumentTuning(sound)) : pref);
 
