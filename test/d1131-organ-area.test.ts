@@ -6,7 +6,7 @@ import { areaOf, foldsOf, liteNextOrder, MORE_AREAS, MORE_SECTIONS, moreSectionO
 test("D1131: ORGAN holds the organ collections as sub-folders; the Four Duets stay outside it (D751)", () => {
   const organ = MORE_AREAS.find((a) => a.id === "organ")!;
   assert.equal(organ.title, "ORGAN");
-  assert.deepEqual(organ.sections, ["cu3", "schuebler", "orgel", "leipzig", "organpf", "ofugue"]);
+  assert.deepEqual(organ.sections, ["cu3", "schuebler", "orgel", "leipzig", "ochorale", "organpf", "ofugue"]);
   // D1155: the organ fugues, in BWV order.
   assert.deepEqual(MORE_SECTIONS.find((s) => s.id === "ofugue")!.ids, ["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578", "bwv533-1", "bwv533-2", "bwv536-1", "bwv536-2", "bwv565", "bwv568"]);
   // D1144, D1143: the prelude, the "Allein Gott" trio and fughetta, the fugue, in the 1739 book's order.
