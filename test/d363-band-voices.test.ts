@@ -221,6 +221,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv536-1": [1],
   "bwv536-2": [2],
   "bwv565": [0,1,2],
+  "bwv568": [2],
   // D1088: the Mass's Kyrie II: the flutes, oboes d'amore, violins, viola and bassoon doubling the voices (band-only voices on their own seats).
   "bwv232-03": [0, 0, 0, 1, 0, 1, 2, 3],
   // D1096: Kyrie I (flute I with oboe d'amore I, voice 1).

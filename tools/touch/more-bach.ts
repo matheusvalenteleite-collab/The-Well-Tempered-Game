@@ -2929,6 +2929,27 @@ const ORGAN_FUGUES: Spec[] = [
     playable: [0, 1, 2],
     credit: "MUTOPIA PROJECT · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
   },
+  {
+    id: "bwv568",
+    collection: "ofugue",
+    number: 12,
+    title: "Prelude in G major, BWV 568",
+    short: "PRELUDE IN G MAJOR",
+    bwv: "568",
+    key: "G",
+    dir: "bach-568",
+    lyDir: "mutopia/2197",
+    mutopia: 2197,
+    ly: "bwv-568.ly",
+    score: 0,
+    lyVoices: ["staff1:1", "staff1:2|staff1/v2", "staff3:1|staff3:2", "staff5"],
+    keepOrnaments: true,
+    voiceNames: ["Soprano", "Alto", "Left hand", "Pedal"],
+    entries: false,
+    defaultVoice: 0,
+    playable: [0, 1, 2],
+    credit: "MUTOPIA PROJECT · TYPESET BY ALEXANDER BROCK FROM THE BACH-GESELLSCHAFT EDITION (BREITKOPF UND HÄRTEL, B.W. XXXVIII) · CC BY-SA 4.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
 ];
 
 /**
