@@ -248,7 +248,7 @@ const REFERENCE: Record<string, number> = {
  */
 const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2": 78 };
 /**
- * Dnew-claude-voice-split-round2-3: NORMAL set by the owner's ear, overriding every rule above (6 Dec 2026, BWV 998's Fugue on SALSA:
+ * D2013: NORMAL set by the owner's ear, overriding every rule above (6 Dec 2026, BWV 998's Fugue on SALSA:
  * "sounds nice", wants ♩ = 105, about x1.34 the 78 it had). The reference (`median`) stays 80.
  */
 const OWNER_NORMAL: Record<string, number> = { "bwv998-2": 105 };

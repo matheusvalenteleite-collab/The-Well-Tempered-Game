@@ -73,13 +73,13 @@ test("D783: the tempi inside their recordings (both halves repeated where the pr
     const q = (f.length / f.tpq) * (id === "bwv906-1" || id === "bwv998-3" ? 2 : 1);
     const t = rows.filter((r) => r[0] === id).map((r) => { const [m, s] = r[4].split(":").map(Number); return q / ((m * 60 + s) / 60); }).sort((a, b) => a - b);
     counts.push(t.length);
-    // Dnew-claude-voice-split-round2-3: the owner set the 998 Fugue to 105 by ear, above the fastest recording: exempt from the range.
+    // D2013: the owner set the 998 Fugue to 105 by ear, above the fastest recording: exempt from the range.
     assert.ok(id === "bwv998-2" || (tempoOf(id) >= t[0] && tempoOf(id) <= t.at(-1)!), `${id}: ${tempoOf(id)} outside ${t[0].toFixed(1)}-${t.at(-1)!.toFixed(1)}`);
     assert.equal(OPENING_STEP[id], undefined);
     assert.ok(!(id in readings), id);
   }
   assert.deepEqual(counts, [30, 5, 63, 15, 65]);
   // The Fugue in E-flat was brought down to its fastest recording, floored (78.98; the reference 80); the owner's ear then set 105
-  // (Dnew-claude-voice-split-round2-3).
+  // (D2013).
   assert.equal(tempoOf("bwv998-2"), 105);
 });
