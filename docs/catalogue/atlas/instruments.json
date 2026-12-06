@@ -3034,6 +3034,59 @@
    "fx": "space"
   },
   {
+   "id": "minimal",
+   "name": "MINIMAL",
+   "status": "picker",
+   "declaredIn": "PRESETS",
+   "chip": false,
+   "lineups": {
+    "slots": [
+     "acidTop",
+     "acid303sq",
+     "acidStab",
+     "acid303sq",
+     "acid303"
+    ],
+    "by1": [
+     "acid303"
+    ],
+    "by2": [
+     "acidTop",
+     "acid303"
+    ],
+    "by3": [
+     "acidTop",
+     "acid303sq",
+     "acid303"
+    ],
+    "by4": [
+     "acidTop",
+     "acid303sq",
+     "acidStab",
+     "acid303"
+    ],
+    "by5": [
+     "acidTop",
+     "acid303sq",
+     "acidStab",
+     "acid303sq",
+     "acid303"
+    ]
+   },
+   "also": [],
+   "instruments": [
+    "acid303",
+    "acid303sq",
+    "acidStab",
+    "acidTop"
+   ],
+   "credit": null,
+   "tuning": null,
+   "gain": 1.32,
+   "phoneGain": 1.59,
+   "fx": "space"
+  },
+  {
    "id": "fluteHarp",
    "name": "FLUTE & HARP",
    "status": "picker",
@@ -9289,6 +9342,54 @@
     "detroitTechno"
    ]
   },
+  "acidTop": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "minimal"
+   ]
+  },
+  "acid303sq": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "minimal"
+   ]
+  },
+  "acidStab": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "minimal"
+   ]
+  },
+  "acid303": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "minimal"
+   ]
+  },
   "vdXylo": {
    "kind": "recorded",
    "sample": "vaudXylo",
@@ -11619,6 +11720,10 @@
    "synthesized": [
     "a2Hammond",
     "a2Moog",
+    "acid303",
+    "acid303sq",
+    "acidStab",
+    "acidTop",
     "bsLead",
     "bsSeq",
     "bsStrings",

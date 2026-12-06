@@ -17,7 +17,7 @@ A sixth tab, **LISTEN**: the game's own listen mode carried into the Atlas artif
 - Obstacles for embedding the game's audio: the page is deliberately self-contained (a test forbids external scripts and links) and the artifact is a single HTML file under 16 MB (it is about 1.2 MB now); the game's sound engine (`src/touch/sound/`, Web Audio) and its recordings/samples are separate files and large, so either bundle a small engine plus short clips into the page, or load the live game in an iframe from the Pages site (needs the artifact sandbox to allow it). Neither was tried.
 - Human instrument names (`tools/atlas/human-names.ts`) already give the picker labels the LISTEN tab can reuse.
 
-## LISTEN, next edition: SIMPLE and ADVANCED views (owner's brief, 6 Dec; D2006; not built)
+## LISTEN, next edition: SIMPLE and ADVANCED views (owner's brief, 6 Dec; D2007; not built)
 The owner, 6 December, after hearing the first LISTEN tab (Atlas version 5): LISTEN is already more complex than it needs to be. Two views:
 - **SIMPLE (the default):** minimal and friendly. The layering option (the per-voice mixer's doubling) comes out of it.
 - **ADVANCED**, opened by an "Advanced" button inside LISTEN: full, Ableton-like control over the voices and their sounds, including sub-instruments from other sources (any sound's instruments on any voice, not only the current sound's). The per-voice mixer and the layering move here.

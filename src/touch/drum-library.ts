@@ -96,6 +96,7 @@ export const STYLES: readonly StyleInfo[] = [
   S("machine", "electronic", "808", [D], "grid", "an analog 808: the electro kick, the clap on the backbeat, closed hats"),
   S("house", "electronic", "HOUSE 909", [D], "grid", "a 909's four on the floor, the clap on 2 and 4, the open hat off the beat"),
   S("techno", "electronic", "TECHNO", [D], "grid", "techno: four on the floor, the hats' sixteenths, the rim's syncopation"),
+  S("acid", "electronic", "ACID", [D], "grid", "acid techno: four on the floor, a dry off-beat hat, a sparse rim, no clap (MINIMAL's own, D1898, D2006)"),
   S("minimal", "electronic", "MINIMAL", [D], "grid", "minimal techno: a sparse four on the floor, a dry off-beat hat, a rim click, the clap on 4 only (BERLIN MINIMAL's own, D1814)"),
   S("detroit", "electronic", "DETROIT", [D], "grid", "Detroit techno: the 909's four on the floor, claps on 2 and 4, the open hat off the beat (DETROIT TECHNO's own, D1815)"),
   S("breakbeat", "electronic", "BREAKBEAT", [D, C], "grid", "the classic breaks re-written: the kick's double, the snare's ghosts, swing, a layered kick and snare; 12/8 a half-time shuffle (D565)"),
@@ -183,6 +184,8 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   berlinSchool: ["scoreSynth", "machine", "techno", "idm", "linn"],
   berlinMinimal: ["minimal", "techno", "scoreSynth", "machine", "idm"],
   detroitTechno: ["detroit", "techno", "house", "machine", "scoreSynth"],
+  // D2006: MINIMAL's own style first.
+  minimal: ["acid", "minimal", "techno"],
   vaudeville: ["stooges", "frame", "castanets"],
   accordion: ["none", "frame", "swell"], // D1263: a solo instrument
   fluteHarp: ["swell", "brushes", "psych", "jazzWaltz"],

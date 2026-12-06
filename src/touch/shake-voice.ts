@@ -46,7 +46,7 @@ export function shakeVoice(presetId: string, pt: Patch | null | undefined): Shak
   if (pt?.sample && WIND_SAMPLES[pt.sample] !== undefined) return { kind: "slur", tau: WIND_SAMPLES[pt.sample] };
   if (pt?.sample && STRING_SAMPLES.has(pt.sample)) return { kind: "slur", tau: STRING_TAU };
   // The synthesizers' trill: one voice stepping, its filter and envelope going on (a legato note re-ramps from silence in 20 ms).
-  if (presetId === "analog" || presetId === "berlinSchool" || presetId === "berlinMinimal" || presetId === "detroitTechno" || presetId === "tomita") return { kind: "slur", tau: 0.004 };
+  if (presetId === "analog" || presetId === "berlinSchool" || presetId === "berlinMinimal" || presetId === "detroitTechno" || presetId === "minimal" || presetId === "tomita") return { kind: "slur", tau: 0.004 };
   return null;
 }
 
