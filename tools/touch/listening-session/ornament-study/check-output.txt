@@ -1,0 +1,60 @@
+PASS tired_freeA - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 16 notes
+PASS tired_freeA - each note has a clear fundamental at its pitch, and is not silent | 16 notes
+PASS tired_freeA - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.01% peak 0.24
+PASS tired_freeB - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 52 notes
+PASS tired_freeB - each note has a clear fundamental at its pitch, and is not silent | 52 notes
+PASS tired_freeB - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.01% peak 0.24
+PASS tired_printA - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 16 notes
+PASS tired_printA - each note has a clear fundamental at its pitch, and is not silent | 16 notes
+PASS tired_printA - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.00% peak 0.21
+PASS tired_printB - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 26 notes
+PASS tired_printB - each note has a clear fundamental at its pitch, and is not silent | 26 notes
+PASS tired_printB - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.00% peak 0.21
+PASS again_freeA - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 28 notes
+PASS again_freeA - each note has a clear fundamental at its pitch, and is not silent | 28 notes
+PASS again_freeA - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.01% peak 0.24
+PASS again_freeB - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 26 notes
+PASS again_freeB - each note has a clear fundamental at its pitch, and is not silent | 26 notes
+PASS again_freeB - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.01% peak 0.24
+PASS again_printA - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 14 notes
+PASS again_printA - each note has a clear fundamental at its pitch, and is not silent | 14 notes
+PASS again_printA - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.00% peak 0.21
+PASS again_printB - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 24 notes
+PASS again_printB - each note has a clear fundamental at its pitch, and is not silent | 24 notes
+PASS again_printB - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.00% peak 0.21
+PASS shaped_freeA - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 30 notes
+PASS shaped_freeA - each note has a clear fundamental at its pitch, and is not silent | 30 notes
+PASS shaped_freeA - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.01% peak 0.24
+PASS shaped_freeB - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 28 notes
+PASS shaped_freeB - each note has a clear fundamental at its pitch, and is not silent | 28 notes
+PASS shaped_freeB - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.01% peak 0.24
+PASS shaped_printA - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 26 notes
+PASS shaped_printA - each note has a clear fundamental at its pitch, and is not silent | 26 notes
+PASS shaped_printA - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.00% peak 0.21
+PASS shaped_printB - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 24 notes
+PASS shaped_printB - each note has a clear fundamental at its pitch, and is not silent | 24 notes
+PASS shaped_printB - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.00% peak 0.21
+PASS flickA - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 8 notes
+PASS flickA - each note has a clear fundamental at its pitch, and is not silent | 8 notes
+PASS flickA - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.00% peak 0.17
+PASS flickB - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 8 notes
+PASS flickB - each note has a clear fundamental at its pitch, and is not silent | 8 notes
+PASS flickB - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.00% peak 0.17
+PASS flickC - every sounded note is the written note or its neighbour (+-2 semitones): no foreign pitch | 4 notes
+PASS flickC - each note has a clear fundamental at its pitch, and is not silent | 4 notes
+PASS flickC - little hiss (above 6 kHz under 5% of the energy), no clipping | hf 0.00% peak 0.16
+PASS tired_free - P1: B has trill notes after the point where A went plain (at least 5, and no pause over 0.2 s between its notes) | A's trill ends at 2.16 s with 12 notes; B has 48 notes, 35 after
+PASS tired_print - P1: B has trill notes after the point where A went plain (at least 5, and no pause over 0.2 s between its notes) | A's trill ends at 6.45 s with 12 notes; B has 22 notes, 9 after
+PASS again_free - P2: B has a second trill run after the rest (at least 6 notes alternating two pitches) | B runs: 12+10; A runs: 24
+PASS again_print - P2: B has a second trill run after the rest (at least 6 notes alternating two pitches) | B runs: 10+10; A runs: 10
+PASS again_print - P2: A (today) has only the first run | A runs 10
+PASS shaped_free - P3: B onset intervals accelerate (first three gaps at least 25% longer than the later ones) and A does not | B 126 ms then 88 ms; A 88 then 88
+PASS shaped_free - P3: same pitches, no extra notes (B has no more ornament notes than A, and the same pitch set) | A 26 notes, B 24; pitches B 57,59,61
+PASS shaped_free - P3: the end is clean (B ends on the main note, as A) | A ends on 59, B on 59
+PASS shaped_print - P3: B onset intervals accelerate (first three gaps at least 25% longer than the later ones) and A does not | B 126 ms then 88 ms; A 88 then 88
+PASS shaped_print - P3: same pitches, no extra notes (B has no more ornament notes than A, and the same pitch set) | A 22 notes, B 20; pitches B 61,60,58
+PASS shaped_print - P3: the end is clean (B ends on the main note, as A) | A ends on 60, B on 60
+PASS flick - P4: the flick gives the turn (four notes: upper, main, lower, main) | B notes 61 59 57 59
+PASS flick - P4: the same flick on today's code gives nothing | 0 ornament notes
+PASS flick - P4: today's nearest equivalent (a late vertical wag) also gives a turn, so the two sound alike by design | A notes 61 59 57 59
+ALL PASS

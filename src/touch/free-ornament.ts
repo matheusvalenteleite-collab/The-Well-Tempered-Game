@@ -30,6 +30,7 @@
  * Phase 1's, for the Lab; not read here.
  */
 import { MECH, type Mech } from "../bench/mechanics.ts";
+import { ORN_STUDY } from "./orn-study.ts";
 
 /** A leg ends when the thumb has made no progress for this long (ms). */
 export const STALL_MS = 50;
@@ -277,7 +278,8 @@ export class ShakeReader {
       this.legs[0] = asBefore(first);
       if (dur(this.legs[0]) > th.Lm) this.legs = [];
     }
-    if (dur(leg) > th.Lm) {
+    if (dur(leg) > (ORN_STUDY.momentum && this.kind === "trill" ? 2 * th.Lm : th.Lm)) {
+      // (ORN_STUDY.momentum, P1: a begun trill's legs may be twice as slow, the tired thumb.)
       // A slow leg (a sink, a drift) is no part of the ornament: what came before it is forgotten.
       this.legs = [];
       return null;

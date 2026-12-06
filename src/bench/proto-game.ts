@@ -90,7 +90,8 @@ import { step, sweepMisses } from "./game/step.ts";
 import { demoRun, demoPlan } from "./game/demo.ts";
 import { runEnd, verdict, judgeEntries, judgeEnd, results } from "./game/verdict.ts";
 import { down, strikeWith, move, up, prepareFor, prepLift, holdOvers, prepPress, slurNext, slurWaits } from "./game/touch-input.ts";
-import { ornamentLegs, freeReadable, freeGesture, freeOrnament, soundParts, trillStep } from "./game/ornaments.ts";
+import { ornamentLegs, freeReadable, freeGesture, freeOrnament, soundParts, trillStep, trillAgain, flickTurn } from "./game/ornaments.ts";
+import { ORN_STUDY, shapeTrill } from "../touch/orn-study.ts";
 import { slideMissed, glennSlide, slideTrack, couleTrack, harpTrack, glennFrames, slideInStart, slideInFire, slideTo, dragConnect, slideColour, slideTaken } from "./game/slides.ts";
 import { play } from "./game/play.ts";
 import { lanesOf, pedalTake, arcCues, arcCues2, pedalStep } from "./game/lanes.ts";
@@ -1469,6 +1470,7 @@ export class ProtoGame {
     const n = this.tracks[h.k].notes[i];
     if (!h.free || h.free.note !== i) h.free = { r: this.freeReader(h.ax, h.ay, h.strikeMs ?? this.evMs()), note: i, legs: 0 };
     if (t >= n.on + n.dur) return !!h.free.r.kind;
+    if (ORN_STUDY.flickTurn && flickTurn(this, h, c, t)) return true;
     this.freeGesture(h, h.free.r.feed(c.x, c.y, this.evMs()), t);
     return !!h.free.r.kind;
   }
@@ -1488,7 +1490,7 @@ export class ProtoGame {
     const r = fr.r;
     const rest = ms - Math.max(r.last.t, r.lastLeg);
     if (r.fast || rest < (r.kind === "trill" ? REARM_TRILL_MS : REARM_MS)) return;
-    if (r.kind === "trill" && h.trill && !h.trill.settled) return;
+    if (r.kind === "trill" && h.trill && (!h.trill.settled || ORN_STUDY.reenter)) return;
     h.free = { r: this.freeReader(r.last.x, r.last.y, ms), note: fr.note, legs: 0 };
   }
   /** D314/D353: a held note a free ornament may be read on (see freeShake). */
@@ -1523,6 +1525,8 @@ export class ProtoGame {
    */
   startTrill(h: Held, parts: [number, number, number][], t: number, main: number, v: ReturnType<typeof voicing>, play: Play, rec?: Performed, nachschlag = false) {
     const now = this.chip.ctx.currentTime;
+    // ORN_STUDY.shaped (P3): the trill's own notes retimed (a held upper note, then quickening).
+    if (ORN_STUDY.shaped) parts = shapeTrill(parts, this.secT(1, t) > 0 ? 1 / this.secT(1, t) : 0, 60 / this.bpmAt(t) / 2);
     // D385: on the piano a pianist's trill (piano-trill.ts); begun after the landing struck its upper note
     // (upperStruck), it goes on from the main note, and the upper note rings into it (no dry cut).
     const ptr = this.pianoTrillOf(parts, main, h.upperStruck || this.whole ? "main" : "upper", nachschlag);
@@ -1554,6 +1558,7 @@ export class ProtoGame {
   /** D319: a leg of the shake: the trill goes on. */
   trillOn(h: Held, t: number) {
     if (h.trill && !h.trill.settled) h.trill.last = Math.max(h.trill.last, t);
+    else if (h.trill && ORN_STUDY.reenter) trillAgain(this, h, t);
   }
   /** D319: each frame, the trills under way: their next notes sounded, or settled once the shaking stopped. */
   trills() {

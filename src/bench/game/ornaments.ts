@@ -10,8 +10,10 @@ import type { Performed } from "./types.ts";
 import { ornamentPlay } from "../../touch/ornament-level.ts";
 import { shakeVoice } from "../../touch/shake-voice.ts";
 import { preset } from "../../touch/sound.ts";
+import { styleOf } from "../../touch/phrasing.ts";
 import { PIANO_TRILL } from "../../touch/piano-trill.ts";
 import type { ProtoGame } from "../proto-game.ts";
+import { trillLifeMs, flickOf } from "../../touch/orn-study.ts";
 
 /** D278/D353: the written ornament's legs read so far: its notes begun, a trill kept going, done at `need`. */
 export function ornamentLegs(self: ProtoGame, h: Held, t: number, lift = false) {
@@ -163,7 +165,7 @@ export function trillStep(self: ProtoGame, h: Held, now: number) {
     h.sounds = r.live.map((x) => x.sd);
   };
   // Settled when the shaking stopped (or the note was judged ended under the thumb).
-  if (r.next < r.parts.length && (!h.open || (MECH.trillFollowsShake && now - r.last > self.ticksOf(MECH.trillStopMs, now)))) {
+  if (r.next < r.parts.length && (!h.open || (MECH.trillFollowsShake && now - r.last > self.ticksOf(trillLifeMs(MECH.trillStopMs, 60000 / self.bpmAt(now)), now)))) {
     // The shaking stopped: the main note, held, from the end of the trill's note now sounding.
     const prev = r.parts[r.next - 1];
     let from = prev ? Math.max(now, prev[0] + prev[1]) : now;
@@ -210,4 +212,40 @@ export function trillStep(self: ProtoGame, h: Held, now: number) {
     r.next++;
   }
   if (r.next >= r.parts.length) r.settled = true;
+}
+
+/** ORN_STUDY.reenter (P2): a counted leg on a settled trill; the second restarts it from the note above, to the note's end (the same record, nachschlag and voice). */
+export function trillAgain(self: ProtoGame, h: Held, t: number) {
+  const r = h.trill!;
+  const n = self.tracks[h.k].notes[h.note];
+  if (!n || !h.open) return;
+  const end = n.on + n.dur;
+  const tr = r as typeof r & { again?: number };
+  tr.again = (tr.again ?? 0) + 1;
+  if (tr.again < 2) return;
+  const parts = freeOrnamentParts(self.f, "trill", n.on, r.main, t, end, self.bpmAt(n.on), h.orn?.signs, { nachschlag: r.nachschlag });
+  if (!parts.length) return;
+  const tone = h.orn ?? h.tone;
+  if (!tone) return;
+  self.startTrill(h, parts, t, r.main, tone.v, tone.play, r.rec, r.nachschlag);
+}
+
+/**
+ * ORN_STUDY.flickTurn (P4): on a plucked sound (the harpsichord, the harp, the lute and guitars), a quick sideways flick (14 px or more in 180 ms, flatter
+ * than a 2:1 slope) on a held free note gives the turn (upper, main, lower, main) from now to the note's end; once a note. True when it fired.
+ */
+export function flickTurn(self: ProtoGame, h: Held, c: { x: number; y: number }, t: number): boolean {
+  const fr = h.free!;
+  const sm = (h.tone?.v.patch as { sample?: string } | undefined)?.sample ?? "";
+  if (styleOf(preset().id) !== "harpsichord" && !/harp|lute|guitar/i.test(sm)) return false;
+  const pts = ((h as Held & { flickPts?: { x: number; y: number; ms: number }[]; flickNote?: number }).flickPts ??= []);
+  const hh = h as Held & { flickNote?: number };
+  if (hh.flickNote === h.note) return false;
+  const ms = self.evMs();
+  pts.push({ x: c.x, y: c.y, ms });
+  while (pts.length && ms - pts[0].ms > 200) pts.shift();
+  if (!flickOf(pts, 14, 180) || fr.r.kind) return false;
+  hh.flickNote = h.note;
+  freeOrnament(self, h, "turn", t);
+  return true;
 }
