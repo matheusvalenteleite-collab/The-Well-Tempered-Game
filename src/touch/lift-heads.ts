@@ -1,4 +1,4 @@
-/** The subject entries' heads and the bar each begins (D2007; the study's lift-perf.ts helper, the only part the family lift uses). */
+/** The subject entries' heads and the bar each begins (D2008; the study's lift-perf.ts helper, the only part the family lift uses). */
 import type { TouchFugue } from "./fugue.ts";
 import type { SubjectCues } from "./subject-fx.ts";
 
