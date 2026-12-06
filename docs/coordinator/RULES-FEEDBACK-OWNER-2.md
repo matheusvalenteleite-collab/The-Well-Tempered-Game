@@ -4,6 +4,8 @@ Part 1 (m1 to m8) is on branch `claude/second-account-batch`, docs/coordinator/R
 
 **Owner's instruction for the review itself:** "we'll need an expert doing review on all that, you cannot do all that work yourself. rules are important. if we're going to review them, we need to dedicate some energy into doing so in the right way."
 
+**Owner, on the reviewer:** "the reviewer shoould know what I said, and what Tureck said, and distinguish clearly between both. the reviewer is smarter than us both so he'll jdge accordingly." So: the owner's words, Tureck's proposals and notes, and CPE Bach's threads are three separate sources, each labelled; none is binding on the reviewer.
+
 ---
 
 **p5. "Drag or slide means up and down. Sway means sideways."**

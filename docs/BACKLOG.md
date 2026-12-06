@@ -6,7 +6,8 @@ DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move
 ## Owner, 6 Dec, later (filed by CPE Bach)
 - **FLUTE & HARP becomes DEBUSSY:** renamed and reconfigured to feel like a Debussy chamber ensemble (Debussy's Sonata is flute, viola and harp, our top three already). Check how the newly approved bassoon bass fits.
 - **TRAVERSO is not a solo sound:** once the traverso is good, it joins the band ensembles (BAROQUE BAND first) with some protagonism. Drop it as a picker entry.
-- **WIND ENSEMBLE:** owner asked where it stands; report in docs/coordinator/notes/wind-ensemble-status.md. Traverso and the nice flute are candidates.
+- **WIND ENSEMBLE = WIND QUINTET, flute-focused (owner's choice).** No baroque wind band: ZELENKA TRIO is the oboe-and-bassoon ensemble to develop. Start from the hidden WIND QUINTET (trialWinds): replace the horn; use the traverso if the owner approves it; an oboe (and perhaps a bassoon) different from BAROQUE BAND's and ZELENKA's (today the quintet shares its oboe recording with ZELENKA's oboe II). Status: docs/coordinator/notes/wind-ensemble-status.md.
+- **Game Atlas (owner, 6 Dec):** a living database of the game, built from the code so it cannot go stale: instruments first, then pieces, mechanics and rules. Worker Atlas, branch claude/game-atlas.
 - **MORE BACH goes to the main game eventually;** developer mode then gets a new category for pieces the owner isn't ready to release.
 - **Save settings per piece:** the player may lock his own setup for a piece (instrument, tempo, voice, everything), only when he chooses; not automatic.
 - **Grade in 1% steps from 0 to 100,** so beating 91% with 92% feels like progress.
