@@ -4,7 +4,7 @@
  * committed docs/catalogue/atlas/instruments.json differs. Fix: `npm run atlas`.
  * Hand-written facts (owner verdicts, history) live in docs/catalogue/atlas/notes.json, keyed by id.
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const store = new Map<string, string>();
@@ -115,7 +115,7 @@ export async function buildInstruments() {
     fam.recordings.push(f); fam.instruments.push(...r.instruments.filter((i) => (instruments[i] as any).usedBy.length)); fam.sounds.push(...r.sounds);
   }
   for (const f of Object.values(families)) { f.recordings.sort(); f.instruments = [...new Set(f.instruments)].sort(); f.sounds = [...new Set(f.sounds)].sort(); }
-  for (const [id, v] of Object.entries(instruments) as [string, any][]) if (v.kind === "synthesized" && v.usedBy.length) (families[v.family] ??= { recordings: [], instruments: [], sounds: [] }); // keep keys
+  for (const [, v] of Object.entries(instruments) as [string, any][]) if (v.kind === "synthesized" && v.usedBy.length) (families[v.family] ??= { recordings: [], instruments: [], sounds: [] }); // keep keys
   const synthByFamily: Record<string, string[]> = {};
   for (const [id, v] of Object.entries(instruments) as [string, any][]) if (v.kind === "synthesized" && v.usedBy.length) (synthByFamily[v.family] ??= []).push(id);
   for (const [f, ids] of Object.entries(synthByFamily)) (families[f] as any).synthesized = ids.sort();
