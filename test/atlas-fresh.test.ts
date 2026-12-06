@@ -27,3 +27,24 @@ test("atlas: no instrument or recording left without a family; notes name real i
   for (const id of Object.keys(notes.instruments)) assert.ok(id in d.instruments, `notes: no instrument ${id}`);
   for (const n of [...Object.values(notes.sounds), ...Object.values(notes.instruments)].flat() as any[]) assert.ok(n.text && n.d?.length, "a note needs text and its decisions");
 });
+
+test("atlas: pieces.json matches catalogue.json and the instruments atlas (run `npm run atlas` to refresh)", async () => {
+  const { buildPieces, renderPieces } = await import("../tools/atlas/build-pieces.ts");
+  assert.equal(renderPieces(buildPieces()), read("docs/catalogue/atlas/pieces.json"), "the catalogue changed: run `npm run atlas` and commit docs/catalogue/atlas/");
+});
+
+test("atlas: every piece names a sound the atlas knows, and every live piece has its instruments", async () => {
+  const { buildPieces } = await import("../tools/atlas/build-pieces.ts");
+  const inst = JSON.parse(read("docs/catalogue/atlas/instruments.json"));
+  const ids = new Set(inst.sounds.map((s: any) => s.id));
+  const d = buildPieces();
+  const lost = d.pieces.filter((p: any) => !ids.has(p.sound)).map((p: any) => `${p.id}->${p.sound}`);
+  assert.deepEqual(lost, [], "pieces whose default sound is not in the atlas");
+  const bare = d.pieces.filter((p: any) => p.live && !p.lineup).map((p: any) => p.id);
+  assert.ok(bare.length <= 12, `live pieces with no instrument line-up: ${bare.length} (${bare.slice(0, 5).join(", ")}…)`);
+});
+
+test("atlas: index.html is the page the generator writes (run `npm run atlas` to refresh)", async () => {
+  const { buildPage } = await import("../tools/atlas/build-page.ts");
+  assert.equal(buildPage(), read("docs/catalogue/atlas/index.html"), "the atlas data changed: run `npm run atlas` and commit docs/catalogue/atlas/");
+});

@@ -12,6 +12,7 @@ export const PAGE_OUT = join(DIR, "index.html");
 export function buildPage(): string {
   const data = JSON.parse(readFileSync(join(DIR, "instruments.json"), "utf8"));
   const notes = JSON.parse(readFileSync(join(DIR, "notes.json"), "utf8"));
+  const pc = JSON.parse(readFileSync(join(DIR, "pieces.json"), "utf8"));
   const slim = {
     sounds: data.sounds.map((s: any) => {
       const by: Record<string, string[]> = {};
@@ -32,6 +33,12 @@ export function buildPage(): string {
     }])),
     recordings: data.recordings,
     families: data.families,
+    collections: pc.collections, lineups: pc.lineups, works: pc.works,
+    pieces: pc.pieces.map((p: any) => ({
+      id: p.id, t: p.title, n: p.name, b: p.bwv, c: p.col, g: p.group, x: p.texture, v: p.voices, k: p.key, m: p.meter,
+      r: p.bars, l: p.live ? 1 : 0, s: p.sound, u: p.lineup, p: p.play, ck: p.checked, a: p.art, o: p.orn, li: p.licence,
+      ev: p.evidence,
+    })),
   };
   const json = JSON.stringify(slim).replace(/</g, "\\u003c");
   return HTML.replace("__DATA__", () => json);
@@ -89,6 +96,7 @@ details.card>summary::-webkit-details-marker{display:none}
 .mono{font-family:var(--font-mono);font-size:.82rem}
 .small{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
 .callout{background:var(--accent-soft);border-radius:.6rem;padding:.7rem .9rem;font-size:.92rem}
+.row[hidden]{display:none}
 .empty{color:var(--muted);padding:1.5rem 0;text-align:center}
 .tag{display:inline-block;font-size:.78rem;padding:.05rem .45rem;border:1px solid var(--line);border-radius:.4rem;margin:.1rem .15rem .1rem 0}
 @media (prefers-reduced-motion:no-preference){details.card{transition:border-color .15s}details.card[open]{border-color:var(--accent)}}
@@ -97,13 +105,20 @@ details.card>summary::-webkit-details-marker{display:none}
   <h1>Game Atlas</h1>
   <p class="sub" id="sub"></p>
   <div class="bar">
-    <input type="search" id="q" placeholder="Search an instrument, sound or recording (try: oboe)" aria-label="Search">
+    <input type="search" id="q" placeholder="Search an instrument, sound, recording or piece (try: oboe, BWV 846)" aria-label="Search">
     <div class="row tabs" role="group" aria-label="View">
       <button class="chip" data-tab="families" aria-pressed="true">By family</button>
       <button class="chip" data-tab="sounds" aria-pressed="false">Sounds</button>
       <button class="chip" data-tab="recordings" aria-pressed="false">Recordings</button>
+      <button class="chip" data-tab="pieces" aria-pressed="false">Pieces</button>
     </div>
-    <div class="row" role="group" aria-label="Filter">
+    <div class="row" id="prow" role="group" aria-label="Piece filter" hidden>
+      <button class="chip" data-pst="all" aria-pressed="true">All</button>
+      <button class="chip" data-pst="live" aria-pressed="false">In the game</button>
+      <button class="chip" data-pst="dev" aria-pressed="false">Developer view only</button>
+      <select id="col" aria-label="Collection"></select>
+    </div>
+    <div class="row" id="irow" role="group" aria-label="Filter">
       <button class="chip" data-st="all" aria-pressed="true">All</button>
       <button class="chip" data-st="in" aria-pressed="false">In the picker</button>
       <button class="chip" data-st="out" aria-pressed="false">Not in the picker</button>
@@ -117,7 +132,7 @@ details.card>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent);
-var S={tab:'families',st:'all',fam:'',q:''};
+var S={tab:'families',st:'all',fam:'',q:'',pst:'all',col:'',lim:60};
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function lab(id){return id.replace(/([a-z])([A-Z0-9])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').toLowerCase();}
 function inPicker(s){return s.status==='picker'||s.status==='offered-on-some-pieces';}
@@ -203,22 +218,55 @@ function recordings(){
   return out;
 }
 
+var KEYN={C:'C',D:'D',E:'E',F:'F',G:'G',A:'A',B:'B'};
+function keyName(k){if(!k)return '';var m=k.charAt(0)===k.charAt(0).toUpperCase()?'major':'minor';var r=k.charAt(0).toUpperCase()+k.slice(1).replace('#','\u266f').replace(/b$/,'\u266d');return r+' '+m;}
+function pieces(){
+  var out=[];
+  D.pieces.forEach(function(p){
+    if(S.pst==='live'&&!p.l)return;
+    if(S.pst==='dev'&&p.l)return;
+    if(S.col&&p.c!==S.col)return;
+    var snd=soundById[p.s];
+    var hay=p.t+' '+(p.n||'')+' BWV '+p.b+' '+p.g+' '+p.x+' '+keyName(p.k)+' '+(snd?snd.name:p.s)+' '+(D.collections[p.c]?D.collections[p.c].name:'');
+    if(!hit(hay))return;
+    var li=p.u?D.lineups[p.u]:null;
+    var sn=snd?snd.name:lab(p.s);
+    var meta='BWV '+esc(p.b)+' \u00b7 '+esc(p.g)+' \u00b7 '+p.v+' voice'+(p.v>1?'s':'')+' \u00b7 '+esc(keyName(p.k))+' \u00b7 '+p.r+' bars';
+    var pill2='<span class="pill'+(p.l?'':' off')+'">'+(p.l?'In the game':'Developer view only')+'</span>';
+    var det='<div class="kv"><div><strong>Meter:</strong> '+esc(p.m)+'</div><div><strong>Kind:</strong> '+esc(p.x.replace(/-/g,' '))+'</div><div><strong>Collection:</strong> '+esc(D.collections[p.c]?D.collections[p.c].name:p.c)+'</div></div>'
+      +'<div><h3>Opens with</h3><p>'+esc(sn)+(snd?' \u00b7 '+pill(snd).replace(/<[^>]+>/g,'')+'':'')+'</p>'+(li?'<p class="small">'+(/\/slots$/.test(p.u)?'Synthesized channels: ':'With '+p.v+' voice'+(p.v>1?'s':'')+' it plays: ')+esc(/\/slots$/.test(p.u)?li.map(lab).join(', '):group(li))+'</p>':(snd?'<p class="small">No fixed line-up is recorded for '+p.v+' voices.</p>':''))+'</div>'
+      +'<div><h3>State of the score</h3><p>'+esc(p.p)+'. '+esc(p.ck)+'.</p><p class="small">Ornaments in the score: '+(p.o?p.o:'none')+'. Articulation: '+esc(p.a)+'. Licence: '+esc(p.li||'unknown')+'.</p></div>'
+      +(p.ev&&p.ev.length?'<p class="small">Records: '+esc(p.ev.join(', '))+'</p>':'');
+    out.push('<details class="card"><summary><div class="head"><span class="name">'+esc(p.t)+(p.n?' \u2014 \u201c'+esc(p.n)+'\u201d':'')+'</span>'+pill2+'</div><div class="meta">'+meta+'</div></summary><div class="body">'+det+'</div></details>');
+  });
+  return out;
+}
 function render(){
-  var items=S.tab==='families'?families():S.tab==='sounds'?sounds():recordings();
-  var noun=S.tab==='families'?'families':S.tab==='sounds'?'sounds':'recordings';
-  document.getElementById('count').textContent=items.length+' '+noun;
-  document.getElementById('list').innerHTML=items.length?items.join(''):'<div class="empty">Nothing matches. Clear the search or the filters.</div>';
+  var P=S.tab==='pieces';
+  document.getElementById('prow').hidden=!P;document.getElementById('irow').hidden=P;
+  var items=S.tab==='families'?families():S.tab==='sounds'?sounds():P?pieces():recordings();
+  var noun=S.tab==='families'?'families':S.tab==='sounds'?'sounds':P?'pieces':'recordings';
+  var shown=P?items.slice(0,S.lim):items;
+  document.getElementById('count').textContent=items.length+' '+noun+(P&&items.length>shown.length?' (showing '+shown.length+')':'');
+  var more=P&&items.length>shown.length?'<button class="chip" id="more">Show '+Math.min(60,items.length-shown.length)+' more</button>':'';
+  var intro=P&&!S.q&&S.pst==='all'&&!S.col?'<p class="small">'+D.works.total+' works were considered from Bach\u2019s catalogue: '+D.works.coverage.whole+' are in the game whole, '+D.works.coverage.part+' in part, '+D.works.coverage.underway+' are underway and '+D.works.coverage.none+' are not in the game.</p>':'';
+  document.getElementById('list').innerHTML=items.length?intro+shown.join('')+more:'<div class="empty">Nothing matches. Clear the search or the filters.</div>';
+  var mb=document.getElementById('more');if(mb)mb.onclick=function(){S.lim+=60;render();};
 }
 function setPressed(sel,attr,val){Array.prototype.forEach.call(document.querySelectorAll(sel),function(b){b.setAttribute('aria-pressed',b.getAttribute(attr)===val?'true':'false');});}
-document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){S.tab=b.getAttribute('data-tab');setPressed('[data-tab]','data-tab',S.tab);render();};});
+document.querySelectorAll('[data-pst]').forEach(function(b){b.onclick=function(){S.pst=b.getAttribute('data-pst');S.lim=60;setPressed('[data-pst]','data-pst',S.pst);render();};});
+document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){S.tab=b.getAttribute('data-tab');S.lim=60;setPressed('[data-tab]','data-tab',S.tab);render();};});
 document.querySelectorAll('[data-st]').forEach(function(b){b.onclick=function(){S.st=b.getAttribute('data-st');setPressed('[data-st]','data-st',S.st);render();};});
-document.getElementById('q').addEventListener('input',function(e){S.q=e.target.value.trim();render();});
+document.getElementById('q').addEventListener('input',function(e){S.q=e.target.value.trim();S.lim=60;render();});
+var csel=document.getElementById('col');
+csel.innerHTML='<option value="">All collections</option>'+Object.keys(D.collections).map(function(k){return '<option value="'+esc(k)+'">'+esc(D.collections[k].name)+' ('+D.collections[k].count+')</option>';}).join('');
+csel.onchange=function(){S.col=csel.value;S.lim=60;render();};
 var sel=document.getElementById('fam');
 var fn=Object.keys(D.families).sort();
 sel.innerHTML='<option value="">All families</option>'+fn.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>';}).join('');
 sel.onchange=function(){S.fam=sel.value;render();};
 var nrec=Object.keys(D.recordings).length;
-document.getElementById('sub').textContent=D.sounds.length+' sounds · '+Object.keys(D.instruments).length+' instrument settings · '+nrec+' real recordings. Generated from the game’s source.';
+document.getElementById('sub').textContent=D.sounds.length+' sounds · '+Object.keys(D.instruments).length+' instrument settings · '+nrec+' real recordings · '+D.pieces.length+' pieces. Generated from the game’s source.';
 render();
 })();
 </script>

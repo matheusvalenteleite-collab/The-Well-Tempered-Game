@@ -69,4 +69,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec ~07:09 (coordinator, owner: yes to the page-reading trial):** D1890-D1894 claimed for Naumann (Sonnet: OMR trial on BWV 912, branch claude/omr-trial). Next free: D1895.
 **6 Dec ~09:05 (coordinator, CPE Bach 2):** D1895-D1896 used (harp Resonant default; free breath + band makes room default). Next free: D1897.
 **6 Dec ~09:45 (coordinator, CPE Bach 2):** D1897-D1898 used by the lead designer (claude/lead-designer); D1900, D1914-D1915 seen on branches, avoid. D1920-D1924 claimed for Atlas (Sonnet: Game Atlas, instruments phase, branch claude/game-atlas). Next free: D1925.
-**6 Dec (Atlas):** D1920-D1921 used (Game Atlas phase 1: generated instruments catalogue + freshness test). Next free in Atlas block: D1922.
+**6 Dec (Atlas):** D1920-D1921 used (Game Atlas phase 1: generated instruments catalogue + freshness test). D1922-D1923 used (Atlas phase 2: pieces). Next free in Atlas block: D1924.
