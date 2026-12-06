@@ -12,7 +12,7 @@ import { installFakeAudio } from "./fake-audio.ts";
 import { Chip, REVERBS, ROCK_DRUMS, type GrooveContext } from "../src/touch/chip.ts";
 import { ABBEY_ROAD_CREDIT, DYNAMIC_SOUNDS, PATCHES, PRESETS, creditFor, grooveNow, offered, presetById, setDrums, setPreset } from "../src/touch/sound.ts";
 import { ROCK_KIT_FILES, ROCK_KIT_MIDIS, ROCK_KIT_SET, SAMPLED, fileOf, folderOf, noteInfo, sampledMidis } from "../src/touch/sampled.ts";
-import { formOf, rockBeat, SIXTEENTHS_FROM_S, momentsAsBars } from "../src/touch/rock-drums.ts";
+import { formOf, rockBeat, momentsAsBars } from "../src/touch/rock-drums.ts";
 import { FUGUES, fugueById } from "../src/touch/fugue.ts";
 import { PIECE_SOUND } from "../src/touch/piece-sound.ts";
 import { TOUCH_KINDS } from "../src/touch/touch-expr.ts";

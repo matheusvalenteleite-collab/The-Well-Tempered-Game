@@ -1631,23 +1631,37 @@ export class Chip {
     src.buffer = rec.buffer;
     src.playbackRate.value = 2 ** ((ROCK_DRUMS.vary.cents * 2 * r) / 1200);
     const g = bag.add(ctx.createGain());
-    g.gain.value = S.level * (this.phone ? S.phone : 1) * ROCK_DRUMS.pieces[piece] * vel * 10 ** ((ROCK_DRUMS.ref - (ROCK_KIT_RMS[m] ?? ROCK_DRUMS.ref) + ROCK_DRUMS.vary.db * 2 * r) / 20);
+    g.gain.value = S.level * (this.phone ? S.phone : 1) * ROCK_DRUMS.pieces[piece] * (piece === "snare" ? S.snare ?? 1 : 1) * vel * 10 ** ((ROCK_DRUMS.ref - (ROCK_KIT_RMS[m] ?? ROCK_DRUMS.ref) + ROCK_DRUMS.vary.db * 2 * r) / 20);
     const hp = bag.add(ctx.createBiquadFilter());
     hp.type = "highpass";
     hp.frequency.value = ROCK_DRUMS.hp;
     hp.Q.value = 0.7;
     src.connect(g).connect(hp);
     let out: AudioNode = hp;
+    // Dnew-beatles-abbey-drums-1: ABBEY ROAD's damped kit: the top cut, the snare, toms and hats let go short (a fade, no click).
+    const damped = S.damp !== undefined && piece !== "kick" && piece !== "crash" && piece !== "ride";
+    if (S.lp) {
+      const lp = bag.add(ctx.createBiquadFilter());
+      lp.type = "lowpass";
+      lp.frequency.value = S.lp;
+      lp.Q.value = 0.5;
+      out = out.connect(lp);
+    }
+    if (damped) {
+      const end = t + (piece === "hat" || piece === "rim" ? 0.6 : 1) * S.damp!;
+      g.gain.setValueAtTime(g.gain.value, end - 0.08);
+      g.gain.linearRampToValueAtTime(0, end);
+    }
     if (ctx.createStereoPanner) {
       const p = bag.add(ctx.createStereoPanner());
       p.pan.value = ROCK_DRUMS.pan[piece];
-      out = hp.connect(p);
+      out = out.connect(p);
     }
     out.connect(this.master);
     this.fxSend(out, S.send, bag);
     src.start(t, rec.onset);
     // A closed hat or a stroke soon choked by the next is let go short; the cymbals ring.
-    halt(src, t + (piece === "crash" || piece === "ride" ? 3 : piece === "openhat" ? 1.2 : piece === "tomLow" || piece === "tomHigh" ? 1.5 : 0.9));
+    halt(src, damped ? t + S.damp! + 0.02 : t + (piece === "crash" || piece === "ride" ? 3 : piece === "openhat" ? 1.2 : piece === "tomLow" || piece === "tomHigh" ? 1.5 : 0.9));
   }
 
   /** D525: the band's echo (BAND_ECHO), built at its first send; its delay follows the beat as it sounds. */

@@ -99,9 +99,11 @@ export const ROCK_DRUMS = {
   pan: { kick: -0.06, snare: -0.08, rim: -0.08, hat: -0.2, openhat: -0.2, crash: 0.06, ride: 0.1, tomHigh: -0.12, tomLow: 0.08 } as Record<RockPiece, number>,
   styles: {
     // D931: each 1.5 dB under (1 before): the bands calmer.
-    abbey: { level: 0.84, phone: 1.8, send: 0.14 },
+    // Dnew-beatles-abbey-drums-1: BEATLES' own; ABBEY ROAD's damped (`damp`: the snare, toms and hat stopped short, `lp` Hz the top cut) and drier.
+    abbey: { level: 0.84, phone: 1.25, send: 0.07, damp: 0.32, lp: 7000, snare: 1.5 },
+    beatles: { level: 0.84, phone: 1.25, send: 0.1 },
     motorik: { level: 0.84, phone: 1.25, send: 0.08 },
-  } as Record<RockStyle, { level: number; phone: number; send: number }>,
+  } as Record<RockStyle, { level: number; phone: number; send: number; damp?: number; lp?: number; snare?: number }>,
 };
 /** D523: the groove each rock band's drums play (sound.ts Preset.groove), by style. */
-export const ROCK_GROOVES: Readonly<Record<string, RockStyle>> = { abbeyRock: "abbey", motorik: "motorik" };
+export const ROCK_GROOVES: Readonly<Record<string, RockStyle>> = { abbeyRock: "abbey", beatlesRock: "beatles", motorik: "motorik" };
