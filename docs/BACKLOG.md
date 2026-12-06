@@ -8,6 +8,8 @@ DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move
 The owner, verbatim: "bwv back. drop easier to harder. the oboe sounds like a player a bit, the traverso a bit less, but both are in the right direction."
 - **tn:** show the BWV number (small) beside each WTC piece's invented name; the CLAUDE.md wall becomes "WTC pieces carry an invented name, with the BWV shown too".
 - **f3:** dropped (no easier-to-harder voice path).
+- **Later, low priority (owner, 6 Dec, D1977):** recordings / saving a performance: the owner wants the feature built in future (a preset save). Its UI is retired; `src/bench/takes/*` kept.
+- **Parked idea (D1978):** a "band follows the player" mechanic; only the Lab's BAND TIME prototype (D328) exists, not in the game.
 - **Free breath (B):** approved in direction; the oboe is close, the traverso needs more work toward a real player. Refine both; a new listening page before any change to it ships. **Instrument work, NOT the review's** (owner, 6 Dec: review and instrument work stay separate). Parked until an instrument session is started.
 
 ---

@@ -65,7 +65,7 @@
 .sel-left-foot { margin-top: auto; flex: none; display: grid; gap: 4px; }
 .sel-left .tb-lang-pick { display: flex; width: 100%; box-sizing: border-box; }
 .sel-left .tb-lang-pick button { flex: 1; min-width: 0; min-height: 22px; padding: 0; font-size: 7px; }
-.sel-left .sel-settings, .sel-left .tb-tools-btn { min-height: 22px; justify-content: center; gap: 5px; padding: 0 4px; font-size: 6px; box-shadow: 2px 2px 0 #b8322a; position: relative; }
+.sel-left .sel-settings { min-height: 22px; justify-content: center; gap: 5px; padding: 0 4px; font-size: 6px; box-shadow: 2px 2px 0 #b8322a; position: relative; }
 
 /* Centre: the strip and the grid of 24 (no scrolling); MORE BACH and CHORALES as their lists. */
 .sel-strip { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 24px; margin: env(safe-area-inset-top, 0px) -6px 4px; padding: 0 8px; background: #161e3a; }
@@ -105,7 +105,7 @@
 .sel-right .tb-lang-pick button { flex: 1; min-width: 0; min-height: 24px; padding: 0; font-size: 7px; }
 .sel-top-row { display: flex; flex-direction: column; gap: 4px; }
 .sel-top-row > * { flex: 1; min-width: 0; }
-.sel-right .sel-settings, .sel-right .tb-tools-btn { min-height: 24px; justify-content: center; gap: 5px; padding: 0 4px; font-size: 6px; box-shadow: 2px 2px 0 #b8322a; position: relative; }
+.sel-right .sel-settings { min-height: 24px; justify-content: center; gap: 5px; padding: 0 4px; font-size: 6px; box-shadow: 2px 2px 0 #b8322a; position: relative; }
 .sel-piece { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
 /* D401 (design studio): the picture gives way when the column's words need the room (a five-voice fugue's
    voice buttons, Portuguese and Spanish, the unlocked view's lines): it shrinks, centred, down to 34 px, so

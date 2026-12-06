@@ -659,6 +659,7 @@
 .tb-lite-num { position: absolute; left: 4px; bottom: 4px; min-width: 18px; padding: 3px 4px; font-family: var(--tg-pixel); font-size: 10px; line-height: 1; text-align: center; color: #1a1620; background: var(--tint, var(--tg-shine)); box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5); }
 .tb-lite-info { position: relative; display: grid; gap: 6px; align-content: center; min-width: 0; }
 .tb-lite-list .tb-lite-title { font-size: 8px; }
+.tb-lite-bwv { font-family: var(--tg-pixel); font-size: 6px; line-height: 1.4; color: var(--tg-muted); }
 .tb-lite-meta { font-family: var(--tg-pixel); font-size: 6px; line-height: 1.6; color: var(--tg-muted); }
 .tb-lite-list .tb-lite-start { position: static; justify-self: start; }
 .tb-lite-list .tb-lite-done { top: 4px; left: auto; right: 4px; }
@@ -935,7 +936,6 @@
 .tb-lang-pick button { min-width: 40px; min-height: 40px; padding: 0 6px; font-family: var(--tg-pixel); font-size: 8px; color: var(--tg-muted); background: transparent; border: 0; cursor: pointer; }
 .tb-lang-pick button.on { color: #1a1408; background: var(--tg-shine); }
 @media (max-width: 560px) { .tb-settings-btn span { display: none; } .tb-settings-btn { padding: 0 10px; } .tb-lang-pick button { min-width: 34px; } }
-.tb-lite-head .tb-tools-btn { min-height: 40px; }
 /* One book: a plain heading in place of the tab bar. */
 .tb-lite-list-head .tb-lite-book { margin: 8px 0 0; }
 /* START HERE unmistakable: the card's border breathes (still where motion is unwelcome). */
