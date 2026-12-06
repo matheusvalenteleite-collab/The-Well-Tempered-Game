@@ -11,7 +11,7 @@ export default defineConfig({
   publicDir: false,
   build: {
     outDir: "docs/catalogue/atlas/listen",
-    emptyOutDir: false,
+    emptyOutDir: true,
     assetsInlineLimit: 0,
     rollupOptions: {
       input: fileURLToPath(new URL("./atlas-listen.html", import.meta.url)),
