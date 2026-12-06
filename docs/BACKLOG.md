@@ -3,6 +3,12 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, Atlas layout chosen: TABS (filed by CPE Bach)
+
+The owner, verbatim: "i love the TABS atplas prototype, go on." Prototype: https://claude.ai/artifact/W34Er6azg26sP8pq1jzc78. Build the desktop Atlas on the Tabs layout; phone later.
+
+---
+
 ## Owner, 6 Dec, answers on the plain-English explain page (verbatim, filed by CPE Bach)
 
 Page: https://claude.ai/artifact/UW5xJ2EffZqinYt43C9TRj.
