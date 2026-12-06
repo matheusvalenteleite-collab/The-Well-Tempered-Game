@@ -4,6 +4,7 @@ The owner's listening impressions, dated and in his words. They inform sound cho
 
 | date | piece | sound | tempo | impression | follow-up |
 |---|---|---|---|---|---|
+| 6 Dec | Trio Sonata 1, third movement (BWV 525/3) | DETROIT TECHNO | — | "surprised me as kinda cool and balanced", "though still a bit boring". | none asked; a candidate pairing to keep in mind |
 | 6 Dec | Trio Sonata 3, second movement (BWV 527/2) | STRING CONSORT | — | "worked well as a string consort trio"; but the instrument "requires improvement… it still sounds a bit off, stiff". | BACKLOG: strings in the instrument project (stiffness) |
 | 6 Dec | Chorale prelude BWV 672 | CHORINHO: flute and clarinet on soprano and alto, cavaquinho on tenor, seven-string guitar on bass | — | "sounded cool"; flute and clarinet a duo with "nice interplay again". The cavaquinho "didn't sound like the most ideal choice"; it is "currently a lackluster instrument in the game". He imagines a lot of pick mechanics and rhythmic playing for it. | BACKLOG: cavaquinho's distinctive features (instrument project) |
 | 6 Dec | three-part pieces | organ (also harpsichord, chip) | — | The wisest choice on organ may be a different stop for each of the three voices, as if each played on its own manual and the bass on pedals, even where the piece is normally played on one or two manuals. Against period practice, but better for the polyphony. | See BACKLOG idea "Three voices, three colours". |
