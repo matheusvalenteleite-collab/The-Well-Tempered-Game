@@ -4403,6 +4403,10 @@
    ],
    "reasons": [
     {
+     "d": "D2026",
+     "what": "BEATLES's bass is now Paul's Hofner (sample hofnerBass, D1347) in every voice count"
+    },
+    {
      "d": "D1347",
      "what": "BEATLES: A TWELVE-STRING THIRD GUITAR AND PAUL'S HOFNER BASS REBUILT (the owner, 2 Dec: \"i don't like hofner club. i prefer a 12 string guitar for fourth instrument… can hofner bass sound be improved?"
     },
@@ -4413,10 +4417,6 @@
     {
      "d": "D1267",
      "what": "BEATLES: THE FUZZ WITHDRAWN, THE TROPHY SEAT A ROCK VOICE ON FIVE VOICES, A TWELVE-STRING AND BILLY PRESTON'S RHODES OFFERED (the owner on D1266's build: \"black hofner club fuzz is bugged or something"
-    },
-    {
-     "d": "D1262",
-     "what": "BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYER (the owner, 2 Dec 2026, a standing rule: \"Don't make things so complicated. I don't wanna have to go to settings to try out some"
     }
    ],
    "justification": "",
@@ -6212,6 +6212,10 @@
    ],
    "reasons": [
     {
+     "d": "D2026",
+     "what": "BEATLES's bass is now Paul's Hofner (sample hofnerBass, D1347) in every voice count"
+    },
+    {
      "d": "D1262",
      "what": "BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYER (the owner, 2 Dec 2026, a standing rule: \"Don't make things so complicated. I don't wanna have to go to settings to try out some"
     },
@@ -6222,10 +6226,6 @@
     {
      "d": "D1199",
      "what": "PSYCH'S GUITAR PLAIN AT THE TAP, ITS EFFECTS BY GESTURE (the owner, 28 Nov 2026: \"Things like delay and big effects ought to be such that you can add them by doing horizontal and vertical things, but "
-    },
-    {
-     "d": "D525",
-     "what": "KRAUTROCK: THE MOTORIK BEAT UNDER BACH, THE GUITAR'S ECHO BEHIND HIM"
     }
    ],
    "justification": "",
@@ -8594,6 +8594,10 @@
    "ownVoiceIn": [],
    "reasons": [
     {
+     "d": "D2026",
+     "what": "BEATLES's bass is now Paul's Hofner (sample hofnerBass, D1347) in every voice count"
+    },
+    {
      "d": "D1348",
      "what": "BEATLES: THE OWNER CHOSE THE TWELVE-STRING ONLY (page Var2BToPZZtwb6aNnJULHi: \"B but i want a better 12-string\")"
     },
@@ -8604,10 +8608,6 @@
     {
      "d": "D1262",
      "what": "BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYER (the owner, 2 Dec 2026, a standing rule: \"Don't make things so complicated. I don't wanna have to go to settings to try out some"
-    },
-    {
-     "d": "D1261",
-     "what": "ABBEY ROAD AS THE BEATLES BUILT BEHIND A SWITCH: THE CHOICES ON D1260'S FOUR QUESTIONS (the owner, through the coordinator: \"rest choose best proceed\")"
     }
    ],
    "justification": "",

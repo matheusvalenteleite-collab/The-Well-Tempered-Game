@@ -1,5 +1,5 @@
 /**
- * Atlas LISTEN, EXPORT: the piece on screen rendered offline, as the listener has it set (sound, instruments, tempo, mixer), to a WAV.
+ * Atlas LISTEN, EXPORT: the piece on screen rendered offline, as the listener has it set (sound, instruments, drums, tempo, mixer), to a WAV.
  * The render is the game's own listen engine on an OfflineAudioContext (a second engine, so the one the listener hears is untouched):
  * nothing here makes a sound of its own, the file is what the page plays.
  */
@@ -7,6 +7,7 @@ import { Chip } from "../touch/chip.ts";
 import { pieceLayoutNow, preset, setPieceLayout, setPreset, setVoiceMix, voiceMixNow, type PatchId } from "../touch/sound.ts";
 import { setTuning, tuningNow } from "../touch/tuning.ts";
 import { ListenEngine } from "./engine.ts";
+import { applyDrumChoice } from "./drums.ts";
 
 export const EXPORT_RATE = 44100;
 /** The room's ring-out after the last note (s), and the lead before the first (s). */
@@ -57,6 +58,8 @@ export interface ExportSetup {
   rate: number;
   /** The instruments per voice (the picker's), null where the sound's own. */
   mix: readonly (readonly PatchId[] | null)[] | null;
+  /** The drums (drums.ts): null as the game's switch has it (null here too), else a library style or "none". */
+  drums?: string | null;
 }
 
 /**
@@ -67,6 +70,7 @@ async function lengthOf(s: ExportSetup): Promise<number> {
   const e = new ListenEngine({ makeChip: () => new Chip(ac) });
   manualFrames(e);
   await e.setPiece(s.piece, s.sound, s.voice);
+  e.drums = s.drums ?? null;
   e.setRate(s.rate);
   if (s.mix) await e.setMix(s.mix);
   await e.play();
@@ -91,6 +95,7 @@ export async function renderPiece(s: ExportSetup, onProgress?: (done: number) =>
     const ac = new OfflineAudioContext(2, frames, EXPORT_RATE);
     const e = new ListenEngine({ makeChip: () => new Chip(ac) });
     const turn = manualFrames(e);
+    e.drums = s.drums ?? null;
     await e.setPiece(s.piece, s.sound, s.voice);
     e.setRate(s.rate);
     if (s.mix) await e.setMix(s.mix);
@@ -105,6 +110,7 @@ export async function renderPiece(s: ExportSetup, onProgress?: (done: number) =>
     setPreset(keepPreset);
     setPieceLayout(keepLayout);
     setTuning(keepTuning.id, keepTuning.a);
+    applyDrumChoice(s.piece, s.drums ?? null);
   }
 }
 
