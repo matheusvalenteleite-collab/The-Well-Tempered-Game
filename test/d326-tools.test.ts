@@ -196,11 +196,11 @@ test("D326: TOOLS' words in Portuguese and Spanish, the same blanks; every tt() 
   const vars = (x: string) => [...x.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
   assert.deepEqual(Object.keys(TOOLS_PT).sort(), Object.keys(TOOLS_ES).sort());
   for (const [k, v] of [...Object.entries(TOOLS_PT), ...Object.entries(TOOLS_ES)]) assert.equal(vars(v), vars(k), k);
-  for (const m of readFileSync("src/bench/ToolsPanel.tsx", "utf8").matchAll(/\btt\(\s*"((?:[^"\\]|\\.)*)"/g)) assert.ok(TOOLS_PT[m[1]], `pt lacks: ${m[1]}`);
+  for (const m of readFileSync("src/bench/BenchApp.tsx", "utf8").matchAll(/\btt\(\s*"((?:[^"\\]|\\.)*)"/g)) assert.ok(TOOLS_PT[m[1]], `pt lacks: ${m[1]}`);
   useLang("pt");
-  assert.equal(tt("TEMPO {n}%", { n: 60 }), "ANDAMENTO 60%");
+  assert.equal(tt("PRACTICE · BARS {bars}", { bars: "3-6" }), "PRÁTICA · COMPASSOS 3-6");
   useLang("es");
-  assert.equal(tt("LAST PRACTICE: {n} OF {m} RIGHT", { n: 3, m: 9 }), "ÚLTIMA PRÁCTICA: 3 DE 9 CORRECTAS");
+  assert.equal(tt("THE OTHERS · BARS {bars}", { bars: "3-6" }), "LOS OTROS · COMPASES 3-6");
   useLang("en");
-  assert.equal(tt("TOOLS"), "TOOLS");
+  assert.equal(tt("PRACTICE · BARS {bars}", { bars: "3-6" }), "PRACTICE · BARS 3-6");
 });

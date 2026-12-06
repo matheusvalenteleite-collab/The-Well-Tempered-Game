@@ -63,7 +63,7 @@ test("D343: locked, play.html is Book I's fugues on a phone; unlocked, all four 
   }
 });
 
-test("D343: the first screen: SETTINGS labelled, EN · PT · ES at hand, the tutorial first, cards without BWV or sound; no TOOLS for the friends", async () => {
+test("D343: the first screen: SETTINGS labelled, EN · PT · ES at hand, the tutorial first, cards with the BWV number (D1971) but no sound; no TOOLS for the friends", async () => {
   register("./tsx-hooks.mjs", import.meta.url);
   store.clear();
   const { createElement } = await import("react");
@@ -76,11 +76,12 @@ test("D343: the first screen: SETTINGS labelled, EN · PT · ES at hand, the tut
   // D489: Book I's tab first, Book II beside it.
   assert.match(html, /id="tab-book-I"/);
   assert.match(html, /id="tab-book-II"/);
-  assert.doesNotMatch(html, /BWV|SOUND:/);
+  assert.doesNotMatch(html, /SOUND:/);
+  assert.match(html, /id="bwv-wtc1f01"[^>]*>\s*BWV(<!-- -->)? (<!-- -->)?846</, "D1971: the BWV number shown on the card");
+  assert.equal(html.match(/class="tb-lite-bwv"/g)?.length, 24, "one on each of Book I's 24 cards");
   assert.equal(html.match(/class="tb-lite-card/g)?.length, 25, "the tutorial and Book I's 24 fugues");
   const app = src("src/bench/BenchApp.tsx");
-  assert.match(app, /beside=\{full \? <ToolsButton/);
-  assert.match(app, /APP\.lite && full && toolsOpen/);
+  assert.doesNotMatch(app, /ToolsButton|ToolsPanel|toolsOpen/, "D1971: the TOOLS panel is retired");
 });
 
 test("D343: the pop-up for the friends: the piece's name, the voice, PLAY; no BWV, no sound to choose (a recorded sound's credit kept)", async () => {

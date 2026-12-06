@@ -101,8 +101,6 @@ export interface SelectionProps {
   /** Design studio (D463): the chosen piece's TEMPO, one button cycling SLOW · DEFAULT · FAST; `locked` until an A opens it (D356). */
   /** D1480: the TEMPO slider (TempoBar), or its three steps while a pre-made sound is chosen. */
   tempo?: TempoBarProps;
-  /** D458: the chosen piece's SAVED PERFORMANCES (how many; opens them), under PLAY. */
-  takes?: { n: number; open: () => void };
   /** D449: HEAR THE SUBJECT inside ABOUT THIS FUGUE: the sound's play, and its stop (the box closed). */
   subject?: { play: (notes: Performed, voice: number) => Promise<number>; stop: () => void };
   /** D1223: CLEAR VOICE, the player's own line a little more distinct (pieces of three lines or more), on or off for the piece. */
@@ -314,11 +312,6 @@ export function Selection(p: SelectionProps) {
                 )}
               </>
             )
-          )}
-          {chosen && p.takes && p.takes.n > 0 && (
-            <button type="button" id="sel-takes" className="tb-pop-help sel-takes" onClick={p.takes.open}>
-              ● {tr("SAVED PERFORMANCES ({n})", { n: p.takes.n })}
-            </button>
           )}
           {chosen && p.learn && filmOf(pairKey) && (
             <button type="button" id="sel-learn" className="tb-play sel-play sel-learn" onClick={() => p.learn!(pairKey)}>

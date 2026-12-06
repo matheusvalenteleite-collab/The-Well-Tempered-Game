@@ -365,7 +365,10 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
                 <span className="tb-lite-info">
                   {here && <span className="tb-lite-start">{tr("START HERE")}</span>}
                   <span className="tb-lite-title">{name}</span>
-                  {/* D343: the level and the voices only (the BWV number and the sound's name were clutter for a newcomer). */}
+                  {/* D1971: the BWV number is back (owner, 6 Dec), small, under the invented name (D343 had dropped it). */}
+                  <span className="tb-lite-bwv" id={`bwv-${id}`}>
+                    BWV {f.bwv.split("/")[0]}
+                  </span>
                   <span className="tb-lite-level" style={{ color: lv.ink }}>
                     {tr(lv.label)}
                   </span>
