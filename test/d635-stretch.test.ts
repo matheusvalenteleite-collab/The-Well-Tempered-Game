@@ -36,6 +36,9 @@ const ALLOWED: readonly { sound: string; inst: string; notes: number; max: numbe
   // ZELENKA TRIO: the alto on the bassoon in I/3, II/1, II/12 and II/21 (D632: its line A#2-E3 at its lowest) reaches G#5-A#5 once each,
   // over the bassoon's D5; the only seat that covers both ends is the harpsichord, which would cost the trio an oboe line.
   { sound: "oboeTrio", inst: "trioBassoon", notes: 4, max: 8, why: "one note a fugue; the harpsichord on a reed line is not the trio" },
+  // D1925: II/15's soprano (D3-B5, a voice wider than any one reed) stays on oboe I: its four low notes (D3, E3) read 6-8 down from the
+  // oboe's A#3; the bassoon would stretch thirteen of its high notes, and the harpsichord is continuo only now.
+  { sound: "oboeTrio", inst: "trioOboe1", notes: 4, max: 8, why: "II/15's soprano D3-E3, four notes under the oboe; the woodwinds-first seating (D1925)" },
   // ORCHESTRA & ORGAN's stage doublings (stage.ts) follow their line: the second violin's oboe at its E3 (I/16, I/20, II/5:
   // under the oboe's A#3, its lowest note on the instrument too), the viola's horn at I/19's B5 (over the horn's F5).
   { sound: "orchestraOrgan", inst: "trialOboe", notes: 5, max: 6, why: "a stage doubling past the oboe's compass; the violin plays the line" },

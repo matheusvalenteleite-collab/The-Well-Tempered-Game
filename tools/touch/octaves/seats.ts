@@ -83,7 +83,7 @@ export const SUBS: Readonly<Record<string, Partial<Record<PatchId, { near: reado
  * D637: the sounds whose line-ups are chosen for the stretch first (the others' stretched notes are on the bass, which keeps
  * its instrument, or would cost the band its colour: ZELENKA TRIO's alto on the harpsichord for one note; test/d635's allow-list).
  */
-export const STRETCH_SEATS: ReadonlySet<string> = new Set(["super16", "soloVoices", "baroqueBand"]);
+export const STRETCH_SEATS: ReadonlySet<string> = new Set(["super16", "soloVoices", "baroqueBand", "oboeTrio"]);
 /** D637: an instrument kept on its line though some notes are read past STRETCH_MAX (a band's own colour: test/d635's allow-list). */
 export const STRETCH_KEPT: Readonly<Record<string, readonly PatchId[]>> = { vaudeville: ["vdXylo"] };
 /**

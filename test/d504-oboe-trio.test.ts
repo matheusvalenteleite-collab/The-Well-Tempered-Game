@@ -75,8 +75,9 @@ test("D504: one intimate room, one send for every player, seated within ±0.22 (
   assert.deepEqual(three.map(([id]) => id), ["trioOboe1", "trioOboe2", "trioBassoon"]);
   assert.ok(three[0][1] < 0 && three[1][1] > 0, "the two oboes either side");
   assert.deepEqual(p.by![2]!.map(([id]) => id), ["trioOboe1", "trioBassoon"]);
-  assert.deepEqual(p.by![4]!.map(([id]) => id), ["trioOboe1", "trioOboe2", "trioBassoon", "trioCello"]);
-  assert.deepEqual(p.by![5]!.map(([id]) => id), ["trioOboe1", "trioOboe2", "trioHarpsi", "trioBassoon", "trioCello"]);
+  // D1925: woodwinds first: the cello and the harpsichord are continuo only, never on a line of their own.
+  assert.deepEqual(p.by![4]!.map(([id]) => id), ["trioOboe1", "trioOboe2", "trioBassoon", "trioBassoon"]);
+  assert.deepEqual(p.by![5]!.map(([id]) => id), ["trioOboe1", "trioOboe2", "trioOboe2", "trioBassoon", "trioBassoon"]);
 });
 
 test("D504: the two oboes distinct (Iowa's straight oboe I, VSCO's vibrato oboe II, each its soft layer and short notes); the bassoon two dynamics and short notes", () => {
@@ -127,10 +128,10 @@ test("D504: the layout with the fewest folds: by's unless it folds over 1% of th
   assert.ok(total < 400, `${total}`);
   // I/11's alto reaches Bb2: oboe I, the bassoon and the cello (no folds); I/13 (the trio's) the two oboes and the bassoon, none folded.
   // D632: a piece's own line-up (the seats by range) where it has one: II/9's alto on the bassoon.
-  assert.deepEqual(trioLayout(fugueById("wtc2f09")).slots.map(([id]) => id), ["trioOboe1", "trioBassoon", "trioBassoon", "trioCello"]);
+  assert.deepEqual(trioLayout(fugueById("wtc2f09")).slots.map(([id]) => id), ["trioOboe1", "trioBassoon", "trioBassoon", "trioBassoon"]);
   const i11 = trioLayout(fugueById("wtc1f11"));
   assert.ok(i11.alt);
-  assert.deepEqual(i11.slots.map(([id]) => id), ["trioOboe1", "trioBassoon", "trioCello"]);
+  assert.deepEqual(i11.slots.map(([id]) => id), ["trioOboe1", "trioBassoon", "trioBassoon"]);
   assert.deepEqual(i11.folds, [0, 0, 0]);
   const i13 = trioLayout(fugueById("wtc1f13"));
   assert.ok(!i13.alt);
@@ -273,9 +274,9 @@ test("D504: through the chip: a bass note with the continuo sounds its instrumen
   assert.ok(strong.some((t) => Math.abs(t - TRIO_CONTINUO.late - TRIO_CONTINUO.spread) < 0.002), "the unison spread after the octave");
   // The player's bass note likewise.
   assert.equal(starts(2, 3, { continuo: "on", lead: true }).length, 3);
-  // Four voices: the cello is the bass; the continuo adds the harpsichord.
+  // Four voices (D1925): the bassoon is the bass, as in three; the continuo adds the cello and the harpsichord.
   assert.equal(starts(3, 4).length, 1);
-  assert.equal(starts(3, 4, { continuo: "on" }).length, 2);
+  assert.equal(starts(3, 4, { continuo: "on" }).length, 3);
   // An oboe has no continuo, whatever it is asked.
   assert.equal(starts(0, 3, { continuo: "on" }).length, 1);
   assert.ok(CONTINUO_HARPSI.level < 0.75 && CONTINUO_HARPSI.pan! < 0);
