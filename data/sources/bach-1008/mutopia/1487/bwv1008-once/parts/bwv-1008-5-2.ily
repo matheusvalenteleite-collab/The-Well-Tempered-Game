@@ -1,6 +1,6 @@
 \version "2.18.2"
 
-menuetII = \relative c' {
+menuetII = \context Staff \relative c' {
     \key d \major 
     \time 3/4
     \set Staff.midiInstrument = "cello"

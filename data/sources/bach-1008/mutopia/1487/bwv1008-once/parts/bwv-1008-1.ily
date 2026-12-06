@@ -1,6 +1,6 @@
 \version "2.18.2"
 
-prelude = \relative c' {
+prelude = \context Staff \relative c' {
     \key d \minor 
     \time 3/4
     \set Staff.midiInstrument = "cello"

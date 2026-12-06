@@ -1,7 +1,7 @@
 \version "2.18.2"
 
 
-allemande = \relative a' {
+allemande = \context Staff \relative a' {
     \key d \minor 
     \time 4/4
     \set Staff.midiInstrument = "cello"

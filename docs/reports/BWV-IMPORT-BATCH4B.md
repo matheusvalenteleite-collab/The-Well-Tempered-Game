@@ -12,6 +12,7 @@ Branch `claude/batch4b-imports`; decisions D1865-D1879; piece numbers (keyboard 
 | violin-solo | Sonata 3 in C major, BWV 1005 (4 movements) | CC BY-SA 3.0 (Mutopia, Dezelski, Bach-Gesellschaft ed.) | D1869 | Share-alike; no second source; only the Allegro assai repeats. |
 | violin-solo | Partita 3 in E major, BWV 1006 (7 movements) | CC BY-SA 3.0 (Mutopia, Dezelski, Bach-Gesellschaft ed.) | D1870 | Share-alike; no second source; strain-end spacer gaps as typeset; Menuet I da capo not written out; Gavotte repeat to be checked in replay. |
 | cello-suites | Suite 1 in G major, BWV 1007 (7 movements) | Public Domain (Mutopia, Scherer, Schirmer ed. 1916) | D1871 | No second source; tempi from the typesetter's MIDI; Menuet I da capo not written out |
+| cello-suites | Suite 2 in D minor, BWV 1008 (7 movements) | CC BY-SA 3.0 (Mutopia, Dezelski, Bach-Gesellschaft ed. 1879) | D1872 | Share-alike; no second source; tempi editorial; Menuet I da capo not written out |
 
 ## Next
 cello suites 1007-1012 (Mutopia typesets; check each .rdf licence), then flute-kbd, flute-solo, lute, gamba, violin-kbd, variations, capriccios, canons, kbd-concertos, vn-concertos, brandenburg, orch-suites, overture, trio-sonatas/additions/latin, then the vocal groups.

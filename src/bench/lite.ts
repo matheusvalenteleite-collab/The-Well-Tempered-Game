@@ -68,7 +68,7 @@ const SUITES_B1: readonly (readonly [number, string])[] = [
   [812, "FRENCH SUITE 1"], [813, "FRENCH SUITE 2"], [814, "FRENCH SUITE 3"], [815, "FRENCH SUITE 4"], [817, "FRENCH SUITE 6"],
   [971, "ITALIAN CONCERTO"], [910, "TOCCATA F♯ MINOR"],
   // D1700: the organ trio sonatas (batch 3, ALL-BACH-PLAN stage 3), one work each; BWV 528 and 529 first (Mutopia), the others as sources are found.
-  [525, "TRIO SONATA 1"], [526, "TRIO SONATA 2"], [527, "TRIO SONATA 3"], [528, "TRIO SONATA 4"], [529, "TRIO SONATA 5"], [530, "TRIO SONATA 6"], [1039, "TRIO SONATA (FLUTES)"], [1002, "PARTITA 1 (VIOLIN)"], [1001, "SONATA 1 (VIOLIN)"], [1003, "SONATA 2 (VIOLIN)"], [1004, "PARTITA 2 (VIOLIN)"], [1005, "SONATA 3 (VIOLIN)"], [1006, "PARTITA 3 (VIOLIN)"], [1007, "SUITE 1 (CELLO)"],
+  [525, "TRIO SONATA 1"], [526, "TRIO SONATA 2"], [527, "TRIO SONATA 3"], [528, "TRIO SONATA 4"], [529, "TRIO SONATA 5"], [530, "TRIO SONATA 6"], [1039, "TRIO SONATA (FLUTES)"], [1002, "PARTITA 1 (VIOLIN)"], [1001, "SONATA 1 (VIOLIN)"], [1003, "SONATA 2 (VIOLIN)"], [1004, "PARTITA 2 (VIOLIN)"], [1005, "SONATA 3 (VIOLIN)"], [1006, "PARTITA 3 (VIOLIN)"], [1007, "SUITE 1 (CELLO)"], [1008, "SUITE 2 (CELLO)"],
   [831, "FRENCH OVERTURE"], [825, "PARTITA 1"], [826, "PARTITA 2"], [827, "PARTITA 3"], [828, "PARTITA 4"], [829, "PARTITA 5"], [830, "PARTITA 6"],
 ];
 const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, string, readonly string[]])[] = [

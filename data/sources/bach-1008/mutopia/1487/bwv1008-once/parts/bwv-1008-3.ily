@@ -1,7 +1,7 @@
 \version "2.18.2"
 
 
-courante = \relative d'' {
+courante = \context Staff \relative d'' {
     \key d \minor
     \time 3/4
     \set Staff.midiInstrument = "cello"

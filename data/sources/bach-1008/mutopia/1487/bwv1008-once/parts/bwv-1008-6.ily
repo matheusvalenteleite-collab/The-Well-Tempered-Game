@@ -1,6 +1,6 @@
 \version "2.18.2"
 
-gigue = \relative a' {
+gigue = \context Staff \relative a' {
     \key d \minor 
     \time 3/8
     \set Staff.midiInstrument = "cello"

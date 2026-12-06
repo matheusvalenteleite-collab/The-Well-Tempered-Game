@@ -23,10 +23,10 @@ test("D1672: nothing lands in OTHER (every MORE section has a place)", () => {
 
 test("D1672: counts per family and in all", () => {
   const n = (id: string) => fam(id).nWorks;
-  assert.deepEqual(["keyboard", "organ", "concertos", "vocal", "learned"].map(n), [67, 39, 15, 3, 13]);
+  assert.deepEqual(["keyboard", "organ", "concertos", "vocal", "learned"].map(n), [68, 39, 15, 3, 13]);
   assert.equal(n("trio"), 7); // D1703: BWV 525-530 and 1039
-  assert.equal(fams.reduce((a, f) => a + f.nWorks, 0), 144);
-  assert.equal(fams.reduce((a, f) => a + f.nPieces, 0), 442) // D1865-D1871: BWV 1002, 1001, 1003, 1004, 1005, 1006, 1007 (39 pieces). D1845: and BWV 618-644;
+  assert.equal(fams.reduce((a, f) => a + f.nWorks, 0), 145);
+  assert.equal(fams.reduce((a, f) => a + f.nPieces, 0), 449) // D1865-D1872: BWV 1002, 1001, 1003, 1004, 1005, 1006, 1007 (39 pieces). D1845: and BWV 618-644;
 });
 
 test("D1673: the Orgelbüchlein is one work; the Mass is one work in four parts", () => {
