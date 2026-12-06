@@ -11,9 +11,15 @@ on an inner voice, string machine, synth bass) and FORRÓ (accordion, acoustic b
 with drum styles acid, edm, synthpop, xote/forro. Design sheet: `docs/design/lead/SOUNDS.md`.
 - Seats by range, from the generator (`tools/touch/octaves/seats.ts`): SYNTH POP's bass guitar hands its line to the string
   machine where it can't play it; SYNTH POP and FORRÓ may seat synth/unsampled patches beyond the 48 (`SYNTH_SEATS`).
-- All checks green on commit 3771379e (branch `claude/lead-designer`): tsc, full tier 2380/2380, vite build.
-- Listening page (machine-checked, 3 pieces × A + 4 sounds, bars 1-9, drums on): see the link given to CPE Bach;
-  check script and results in `tools/touch/listening-session/four-sounds-*.cjs`.
+- Machine checks found two faults, now fixed (D1898): the EDM lead's seven saws hid its fundamental (heard an octave high), so
+  it gained a centre sine and a narrower spread; MINIMAL's and EDM's inner voices were buried on WTC I/1, so they were raised.
+- Final run: 191/192 checks pass; every new sound passes all of its own. The one failure is A (today's PIANO, WTC I/1 bass):
+  the measure hears the octave above on low piano notes, a limit of the measure and not a fault of the new sounds.
+- tsc, full tier 2380/2380 and vite build pass after the fixes.
+- Listening page: https://claude.ai/artifact/QeuXtoEmcL65C8fVokXzxS (3 pieces × A + 4 sounds, bars 1-9, drums on, one-tap A/B).
+  Render: `PORT=5311 node tools/touch/listening-session/four-sounds-render.cjs <dir>`; check: `four-sounds-check.cjs <dir> <out.json>`.
+  Restart the vite dev server after any patch edit and render into an empty directory: render.cjs skips existing clips,
+  and a long-running server served stale sounds once.
 
 ## Waiting
 - The owner's ear on the four sounds. Nothing ships until he has listened.
