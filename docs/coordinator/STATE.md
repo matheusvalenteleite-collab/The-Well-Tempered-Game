@@ -14,7 +14,7 @@
    - Naumann blocked asking to pip install homr/oemer + fetch Audiveris: decide.
    - MINIMAL into the picker.
    - Re-enable later: Glimpses + Film crew triggers (disabled for the review push). Paused: Atlas phase 4, Forkel 2, Forkel 3, Couperin.
-4. **One status page** for the owner (artifact, URL in COORDINATOR.md/SESSIONS.md): each study, holder, findings, what needs him. Republish from the two leads' status files.
+4. **One status page** for the owner: https://claude.ai/artifact/WBhttD2GFEpZ8Ya2FDUF3N (source docs/coordinator/studies-status.html): each study, holder, findings, what needs him. Republish from the two leads' status files.
 **Rules learned (MISSES.md):** before delegating, check the job fits the session's remit (review vs instrument work). Every instrument vote needs at least a minimal machine-checked listening page. Briefs carrying the owner's ideas quote him verbatim, summary on top only.
 **Never touch** the owner's academic "Desk:" scheduled tasks.
 **Owner owes:** instrument review page (after listening), gestures page https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz.
