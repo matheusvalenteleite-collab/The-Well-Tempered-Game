@@ -91,7 +91,9 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
     - MORE BACH restructure layout A built (Kirnberger, merged)
     - Also **voice-count survey fixes** (below).
 
-**Voice-count survey fixes** (queued for a builder): branch claude/voice-count-survey 67212019, docs/reports/VOICE-COUNT-SURVEY.md: **25 certain, 13 probable** pieces whose voice count is wrong. Part of item 9's quality.
+**Voice split round 2** (D2011, D2012; branch claude/voice-split-round2, on dev 6 Dec): BWV 998 needs no split; 827-6, 637, 939, 902-2, 988-29 re-split by line; 721 left as it was. **Human check owed:** 637 and 939 (band-only above 3%), 988-29 (leaps and hand-overs against the print), 944-1 (block chords). Triage: docs/reviews/VOICE-SPLIT-ROUND2.md. Counts toward the voice-count survey below.
+
+**Voice-count survey fixes** (queued for a builder; round 2 above did the suites, 998 and the first re-splits): branch claude/voice-count-survey 67212019, docs/reports/VOICE-COUNT-SURVEY.md: **25 certain, 13 probable** pieces whose voice count is wrong. Part of item 9's quality.
 
 **Atlas movements** (owner 6 Dec): for multi-movement works the Atlas shows movements held vs total (for example "3 of 6"). Atlas builder; no session yet. Atlas itself: TABS layout chosen 6 Dec, desktop first, phone later (brief verbatim in the archive).
 

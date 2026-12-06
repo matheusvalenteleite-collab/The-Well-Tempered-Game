@@ -1,5 +1,5 @@
 /**
- * Dnew-claude-voice-split-round2-1: the MORE BACH pieces whose edition does not follow the lines are re-split into their real voices
+ * D2011: the MORE BACH pieces whose edition does not follow the lines are re-split into their real voices
  * (tools/touch/voice-resplit.ts, the codes in tools/touch/voice-resplit/<id>.json; BWV 827-6 by suite-voices.ts). No note is added or dropped:
  * the tool's machine check (the multiset of onset:length:midi, band-only notes too, identical before and after) is run when the split is made;
  * here the note totals, the lines and the playable sets are held.
@@ -20,7 +20,7 @@ const PIECES: Record<string, [number, string[], number[]]> = {
   "bwv988-29": [717, SATB, [0, 1, 2, 3]],
 };
 
-test("Dnew-claude-voice-split-round2-1: five pieces split by line, every note kept, every line carrying notes", () => {
+test("D2011: five pieces split by line, every note kept, every line carrying notes", () => {
   for (const [id, [notes, names, playable]] of Object.entries(PIECES)) {
     const f = MORE_BACH.find((x) => x.id === id)!;
     assert.ok(f, id);
@@ -32,7 +32,7 @@ test("Dnew-claude-voice-split-round2-1: five pieces split by line, every note ke
   }
 });
 
-test("Dnew-claude-voice-split-round2-1: BWV 721 stays as it was (four lines already follow the voices; its tenor's doubled line is chord tones)", () => {
+test("D2011: BWV 721 stays as it was (four lines already follow the voices; its tenor's doubled line is chord tones)", () => {
   const f = MORE_BACH.find((x) => x.id === "bwv721")!;
   assert.deepEqual(f.voiceNames, SATB);
   assert.deepEqual(f.voices.map((v) => v.length), [51, 311, 335, 269]);

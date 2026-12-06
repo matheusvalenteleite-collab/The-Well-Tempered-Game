@@ -122,7 +122,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv807-6": [0, 1, 2],
   "bwv810-6": [1, 2],
   "bwv812-3": [0, 1, 2, 3],
-  // Dnew-claude-voice-split-round2-1: the re-split pieces (tools/touch/voice-resplit.ts) and BWV 827 Menuet/Gigue 6: twins and chord tones on a line's own voice.
+  // D2011: the re-split pieces (tools/touch/voice-resplit.ts) and BWV 827 Menuet/Gigue 6: twins and chord tones on a line's own voice.
   "bwv827-6": [1, 2],
   bwv637: [0, 1, 2],
   bwv939: [0, 2],

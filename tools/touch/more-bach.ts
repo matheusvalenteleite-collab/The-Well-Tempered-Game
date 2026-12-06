@@ -4798,7 +4798,7 @@ export function rhythmFromMidi(s: Spec, r: Read, at: NonNullable<Spec["rhythmFro
 }
 
 /**
- * Voice split, round 2 (Dnew-claude-voice-split-round2-1): a piece whose edition does not follow its lines (a staff holding two lines, a part with block
+ * Voice split, round 2 (D2011): a piece whose edition does not follow its lines (a staff holding two lines, a part with block
  * chords) is re-split after the build, note by note: tools/touch/voice-resplit.json names each such piece's lines and the lines a player takes, and
  * tools/touch/voice-resplit/<id>.json gives each note's line (its codes, the notes of all the built voices in RESPLIT_ORDER; 10 + v a chord tone sounding
  * as line v's band-only note, D1144). Written and checked by tools/touch/voice-resplit.ts: no note added or left out.

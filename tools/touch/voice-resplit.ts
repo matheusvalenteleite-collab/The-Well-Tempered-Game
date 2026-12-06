@@ -1,5 +1,5 @@
 /**
- * Voice split, round 2 (Dnew-claude-voice-split-round2-1): the lines of the pieces whose edition does not follow them (tools/touch/voice-resplit.json),
+ * Voice split, round 2 (D2011): the lines of the pieces whose edition does not follow them (tools/touch/voice-resplit.json),
  * for the MORE BACH pieces that are not suite movements (those use suite-voices.ts). Builds each piece unsplit, gives every note a line by the beam
  * search of suite-voices.ts (the edition's voice a mild prior), writes tools/touch/voice-resplit/<id>.json (codes in RESPLIT_ORDER; 10 + v band-only),
  * then builds it split and checks that the multiset of notes (onset:length:midi, band-only notes too) is IDENTICAL. Run: `node tools/touch/voice-resplit.ts [id…]`.
