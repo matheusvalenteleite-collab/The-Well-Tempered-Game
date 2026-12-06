@@ -24,7 +24,7 @@ Last updated: 6 Dec (evening).
 **Plan.** Audit what the score counts now; research how music games and teachers judge playing; design a simpler, intuitive score; owner chooses.
 **State.** Design written: `study-scoring/S1` (today), `S2` (others; thin), `S3` (design). Waits for the owner.
 **Findings so far.** The saved best is points × performance (about 10× the note count), not a %. The crowd still ends runs, against D1955. Expression earns nothing, and slides break the LEGATO banner. Proposal: one whole-number % of the notes played right and in time against the player's own pulse; nothing in play; at the end, the % against your best, a bar strip of misses and up to three describing sentences.
-**Needs the owner.** The four questions at the end of S3.
+**Owner decided (D1976-D1979).** One %; a small ticking % in play; end sheet with the % against the best, misses strip plus mastery map, and three sentences in Gould's manner. **Next:** build, spec in study-scoring/S4-scoring-spec.md, waiting for a builder slot.
 
 ## Study 3: quality standard and defaults (WP12)
 
