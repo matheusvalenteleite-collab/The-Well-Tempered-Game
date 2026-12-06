@@ -173,6 +173,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv536-1": { 4: [["s2Tres", -0.22], ["s2Tres", -0.08], ["s2Tres", 0.24], ["s2Bass", 0.02]] },
     "bwv536-2": { 4: [["s2Trumpet", -0.22], ["s2Trumpet", -0.08], ["s2Tres", 0.24], ["s2Bass", 0.02]] },
     bwv568: { 4: [["s2Trumpet", -0.22], ["s2Trumpet", -0.08], ["s2Tres", 0.24], ["s2Bass", 0.02]] },
+    bwv720: { 3: [["s2Trumpet", -0.22], ["s2Tres", -0.08], ["s2Bass", 0.02]] },
   },
   abbeyRoad: {
     "bwv906-1": { 2: [["a2Guitar", 0], ["a2Guitar", 0]] },
@@ -408,6 +409,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv536-2": { 4: [["bandViolin", -0.2, 1.11], ["bandViola", -0.04, 0.85], ["bandCello", 0.16, 1.32], ["bandCello", 0.05]] },
     bwv565: { 4: [["bandViola", -0.2, 1.11], ["bandViola", -0.04, 0.85], ["bandCello", 0.16, 1.32], ["bandCello", 0.05]] },
     bwv568: { 4: [["bandViolin", -0.2, 1.11], ["bandOboe", -0.04, 0.85], ["bandCello", 0.16, 1.32], ["bandCello", 0.05]] },
+    bwv720: { 3: [["bandViolin", -0.18, 1.11], ["bandViola", 0.1, 0.85], ["bandCello", 0.05]] },
   },
   oboeTrio: {
     "bwv1080-07": { 4: [["trioOboe1", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
@@ -524,6 +526,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv536-1": { 4: [["trioHarpsi", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
     "bwv536-2": { 4: [["trioOboe1", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
     bwv565: { 4: [["trioHarpsi", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
+    bwv720: { 3: [["trioOboe1", -0.16], ["trioHarpsi", 0.12], ["trioCello", -0.02]] },
   },
   bachBrass: {
     "bwv1080-c15": { 2: [["bachHorn", -0.1], ["bachBass", 0.08]] },
@@ -932,6 +935,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv536-2": { 4: [["consViolin", -0.24], ["consViolin", -0.08], ["consCello", 0.08], ["consCello", 0.24]] },
     bwv565: { 4: [["consViola", -0.24], ["consViolin", -0.08], ["consCello", 0.08], ["consCello", 0.24]] },
     bwv568: { 4: [["consViolin", -0.24], ["consViolin", -0.08], ["consCello", 0.08], ["consCello", 0.24]] },
+    bwv720: { 3: [["consViolin", -0.2], ["consCello", 0.04], ["consCello", 0.2]] },
   },
   trialWinds: {
     "bwv1080-07": { 4: [["trialFlute", -0.2], ["trialClarinet", -0.07], ["trialClarinet", 0.07], ["trialBassoon", 0.2]] },
@@ -1128,6 +1132,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv536-2": { 4: [["trialFlute", -0.2], ["trialClarinet", -0.07], ["trialHorn", 0.07], ["trialBassoon", 0.2]] },
     bwv565: { 4: [["trialClarinet", -0.2], ["trialClarinet", -0.07], ["trialHorn", 0.07], ["trialBassoon", 0.2]] },
     bwv568: { 4: [["trialFlute", -0.2], ["trialOboe", -0.07], ["trialHorn", 0.07], ["trialBassoon", 0.2]] },
+    bwv720: { 3: [["trialFlute", -0.18], ["trialHorn", 0], ["trialBassoon", 0.18]] },
   },
   super16: {
     "bwv1080-c15": { 2: [["s16Harpsi", 0.25], ["s16Bassoon", -0.1]] },
