@@ -25,7 +25,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - **CAVAQUINHO** (owner 6 Dec, after BWV 672 on CHORINHO: "currently a lackluster instrument"). Give it its distinctive features: pick mechanics (strokes, tremolo, down/up picking) and rhythmic playing, within the rule that the game never adds notes. Not started.
    - Standing: loudness check of every sound in the picker (a test, then refits), the /new-instrument skill (source: "How to make a new instrument", docs/design/lead/HANDOFF.md).
 
-3. **Dances' default tempi** (owner 6 Dec): DONE on claude/dance-tempi (Dnew-dance-tempi-1), 52 dances at recording pace, awaiting the owner's ear (a deploy bumps the version).
+3. **Dances' default tempi** (owner 6 Dec): DONE on claude/dance-tempi (D2022), 52 dances at recording pace, awaiting the owner's ear (a deploy bumps the version).
 2. **Gestures that let the player improvise on the sound** (MEDIUM priority since owner 6 Dec; was top, "a strong priority", 3.35).
    - Status: Quantz's next round finished 5 Dec, its listening page awaits the owner's ear (see section 2)
    - Standing principles (D1240): the shake gives the most noticeable effect on every instrument; "hold grows an echo" to propose where an instrument lacks it.

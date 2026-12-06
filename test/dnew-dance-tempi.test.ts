@@ -1,5 +1,5 @@
 /**
- * Dnew-dance-tempi-1 (owner, 6 Dec: "just make their default time as fast as canonical recordings"): the dances' defaults are the recording
+ * D2022 (owner, 6 Dec: "just make their default time as fast as canonical recordings"): the dances' defaults are the recording
  * tempi and the playability cap (5.5 notes a second, 75% floor) no longer lowers them; the nine already at recording pace are unchanged.
  */
 import { test } from "node:test";

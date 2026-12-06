@@ -1239,4 +1239,4 @@ D2010: bass +2.5 dB on SALSA in BWV 795 (4.3 LU under on the phone model, now 1.
 The owner chose B (the new studio patterns, modelled on PSYCH's groove) for BEATLES (the Beatles up to 1966): D2017 (style `beatles`, groove `beatlesRock`). Original item: **BEATLES and ABBEY ROAD drums: urgent improvement** (owner, 6 Dec). Their drums lag far behind PSYCH's rock kit, which the owner singles out as especially good. Study what makes PSYCH's drums work (pattern, kit sounds, level, place in the mix) and bring both up to that standard; a listening page with A/B clips before shipping. Related: the JAZZ QUARTET drummer (Ideas).
 
 ## Done: the dances' default tempi (owner, 6 December 2026)
-52 MORE BACH gavottes, bourrées, courantes, correntes and passepieds now default to canonical-recording tempo, exempt from the playability cap (Dnew-dance-tempi-1; data/tempi/more-bach.json). Check by ear.
+52 MORE BACH gavottes, bourrées, courantes, correntes and passepieds now default to canonical-recording tempo, exempt from the playability cap (D2022; data/tempi/more-bach.json). Check by ear.
