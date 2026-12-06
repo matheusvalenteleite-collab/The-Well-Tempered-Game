@@ -82,7 +82,7 @@ test("atlas: collections.json lists every tab and mode (warning only on stalenes
   for (const p of buildCollections().problems) console.warn(`ATLAS WARNING: ${p}`);
 });
 
-test("atlas: the page is the desktop Tabs Atlas (D1961): BWV and INSTRUMENTS tabs, every work and sound in the data, no external scripts, no Desk look", () => {
+test("atlas: the page is the desktop Tabs Atlas (D1971): BWV and INSTRUMENTS tabs, every work and sound in the data, no external scripts, no Desk look", () => {
   const html = read("docs/catalogue/atlas/index.html");
   assert.ok(html.includes('id="tB"') && html.includes('id="tI"'), "the BWV and INSTRUMENTS tabs are missing");
   assert.ok(!/deskmode|setLook/.test(html), "the Desk look should be gone");

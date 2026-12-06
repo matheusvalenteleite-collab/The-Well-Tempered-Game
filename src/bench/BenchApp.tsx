@@ -147,6 +147,7 @@ import { hasConsortStops } from "../touch/consort-stops.ts";
 import { outcomesOf, takeId, TakePlayer, takeName, type Take } from "./takes/take.ts";
 import { askToKeep, lasting, putTake, starTake, takeCounts, takesOf } from "./takes/store.ts";
 import { backingFor, gains, readMix } from "./takes/myfugue.ts";
+import { SAVING_ENABLED } from "./saving.ts";
 import { onHomeScreen, TakesPanel, takeVoiceWord, saveFile } from "./TakesPanel.tsx";
 import { RateStars } from "./RateStars.tsx";
 import { dayOf, readRatings, ratingsCsv } from "./ratings.ts";
@@ -2052,7 +2053,7 @@ export function BenchApp() {
               </p>
             ))}
             {!APP.lite && phase.feats && phase.feats.length > 0 && <FeatToast fresh={phase.feats} open={() => setPhase({ kind: "achievements", fresh: phase.feats })} />}
-            {draftTake.current && draftTake.current.piece === f.id && (
+            {SAVING_ENABLED && draftTake.current && draftTake.current.piece === f.id && ( // D1959
               // D457: SAVE: the run kept as a take in the fugue's SAVED PERFORMANCES.
               <div className="tb-take-save" id="take-save-box">
                 {takeSaved ? (
@@ -2456,7 +2457,7 @@ export function BenchApp() {
           // D1223: CLEAR VOICE, on or off for the piece (from three lines).
           clear={clearKnob}
           // D458: the chosen fugue's SAVED PERFORMANCES.
-          takes={{ n: takeCount[f.id] ?? 0, open: () => setTakesOpen(true) }}
+          takes={SAVING_ENABLED ? { n: takeCount[f.id] ?? 0, open: () => setTakesOpen(true) } : undefined} /* D1959 */
           // D463 (design studio): TEMPO and SOUND on the selection's right column.
           // D980: a prelude offered at the slow tempo only (I/5, I/21) shows it, fixed; other preludes no TEMPO (D861).
           tempo={hasTempoRange(f.id) ? { id: f.id, rate, steps: premade && !!stepTempi(f.id), locked: !APP.lite, set: (r) => setTempoRates(saveRate(f.id, r)) } : undefined}
@@ -2496,7 +2497,7 @@ export function BenchApp() {
               <span className="tb-pop-tempo-k">{tr("CLEAR VOICE")}</span> <b>{clearKnob.on ? tr("ON") : tr("OFF")}</b>
             </button>
           )}
-          {APP.lite && !lesson && (takeCount[f.id] ?? 0) > 0 && (
+          {SAVING_ENABLED && APP.lite && !lesson && (takeCount[f.id] ?? 0) > 0 && ( // D1959
             // D458: the fugue's SAVED PERFORMANCES, with their count.
             <button type="button" id="pop-takes" className="tb-pop-help tb-pop-takes" onClick={() => setTakesOpen(true)}>
               ● {tr("SAVED PERFORMANCES ({n})", { n: takeCount[f.id] ?? 0 })}
@@ -2527,7 +2528,7 @@ export function BenchApp() {
           )}
         </PlayPop>
       )}
-      {APP.lite && takesOpen && (phase.kind === "title" || phase.kind === "home") && (
+      {SAVING_ENABLED && APP.lite && takesOpen && (phase.kind === "title" || phase.kind === "home") && (
         <TakesPanel
           piece={f.id}
           my={{

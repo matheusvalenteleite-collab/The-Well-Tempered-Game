@@ -1,4 +1,4 @@
-# Build report: desktop Atlas, Tabs look (D1961)
+# Build report: desktop Atlas, Tabs look (D1971)
 
 **Built.** `tools/atlas/build-page.ts` now fills `tools/atlas/atlas-page.html` (the ported Tabs prototype, Desk look and its switch removed) from the generated JSON and writes `docs/catalogue/atlas/index.html` (`npm run atlas`). The page is self-contained (no fonts or scripts from outside), light and dark.
 - BWV tab (default): all 1128 works, one row each with the coverage mark; 13 category dividers, closed by default, each with BWV range and count.
