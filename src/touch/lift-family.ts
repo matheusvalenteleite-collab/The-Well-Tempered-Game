@@ -8,6 +8,11 @@
  *   strings: the subject nearer the bridge (brighter), a bite at the start, warm vibrato on long notes; the others sul tasto, still, a bow change before the entry.
  *   oboe: the subject a clear tongued start; the others breathe (a gap at the end of a long note under the entry, or just before it).
  *   organ: a stretch of a voice (from a rest to a rest) sits on ONE registration: reed if it starts on a subject entry, else flute.
+ * Second page (plan L4, "Second page"):
+ *   plucked (guitarQuartet): the subject a rest stroke (shelf +3 nearer the bridge, a crisp head); the others a free stroke (shelf -3), a note ringing into an entry damped just before it.
+ *   voices (soloVoices; recorded singers have no vowel control, so a shelf stands for the vowel): the subject brighter, a clear onset, vibrato on long notes; the others darker, no vibrato, a breath before an entry.
+ *   brass (bachBrass): the subject a firmer tongue on its head and a broader sound (shelf +2); the others softer (shelf -2, no bite) and a breath before an entry.
+ *   chip (chip): the subject a more open filter (shelf +3), a crisp head, a delayed vibrato on long notes; the others a closed filter (shelf -3).
  */
 import type { TouchFugue } from "./fugue.ts";
 import type { Play } from "./chip.ts";
@@ -15,17 +20,19 @@ import type { StopId } from "./registration.ts";
 import { headsOf } from "./lift-perf.ts";
 import type { SubjectCues } from "./subject-fx.ts";
 
-export type FamilyId = "harpsichord" | "strings" | "oboe" | "organ" | "piano";
+export type FamilyId = "harpsichord" | "strings" | "oboe" | "organ" | "piano" | "plucked" | "voices" | "brass" | "chip";
 export const FAMILY: {
   on: FamilyId | null;
   /** Linear level factors for the subject's notes and the others', measured by the page's calibration so that colour changes no level. */
   lv: { subj: number; other: number };
   leanMs: number; joinMs: number; detachFrac: number; detachMaxMs: number; clearMs: number; clearCap: number; leadMs: number; breathMs: number;
   pianoTone: number; stringTone: number; stringBite: number; stringVib: number;
+  pluckTone: number; pluckBite: number; voiceTone: number; voiceBite: number; voiceVib: number; brassTone: number; brassBite: number; chipTone: number; chipBite: number; chipVib: number;
 } = {
   on: null, lv: { subj: 1, other: 1 },
   leanMs: 40, joinMs: 30, detachFrac: 0.15, detachMaxMs: 60, clearMs: 40, clearCap: 0.25, leadMs: 15, breathMs: 70,
   pianoTone: 4, stringTone: 3, stringBite: 0.6, stringVib: 30,
+  pluckTone: 5, pluckBite: 1, voiceTone: 6, voiceBite: 1, voiceVib: 30, brassTone: 6, brassBite: 1, chipTone: 5, chipBite: 1, chipVib: 30,
 };
 
 /** The render's log of each note's class (window.__famlog, set by the render driver only): the calibration reads it. */
@@ -65,6 +72,15 @@ export function famPlayer(f: TouchFugue, cues: SubjectCues, voice: number, on: n
     else if (other) { play.tone = -FAMILY.stringTone; play.vib = 0; }
   } else if (fam === "oboe") { if (sn?.head) { play.crisp = 1; play.tone = 4; } }
   else if (fam === "organ") play.famReg = organReg(f, cues, voice, on);
+  else if (fam === "plucked") {
+    if (sn) { play.tone = FAMILY.pluckTone; play.crisp = sn.head ? FAMILY.pluckBite : 0; } else if (other) play.tone = -FAMILY.pluckTone;
+  } else if (fam === "voices") {
+    if (sn) { play.tone = FAMILY.voiceTone; play.crisp = sn.head ? FAMILY.voiceBite : 0; if (sn.long) play.vib = FAMILY.voiceVib; } else if (other) { play.tone = -FAMILY.voiceTone; play.vib = 0; }
+  } else if (fam === "brass") {
+    if (sn) { play.tone = FAMILY.brassTone; play.crisp = sn.head ? FAMILY.brassBite : 0; } else if (other) play.tone = -FAMILY.brassTone;
+  } else if (fam === "chip") {
+    if (sn) { play.tone = FAMILY.chipTone; play.crisp = sn.head ? FAMILY.chipBite : 0; if (sn.long) play.vib = FAMILY.chipVib; } else if (other) play.tone = -FAMILY.chipTone;
+  }
   const cls = fam === "organ" ? (play.famReg![0] === "reed" ? "subj" : "other") : sn ? "subj" : other ? "other" : "plain";
   note(false, voice, on, cls);
   if (cls === "plain") return null;
@@ -104,6 +120,17 @@ export function famBand(f: TouchFugue, cues: SubjectCues, timeAt: (t: number) =>
   } else if (fam === "oboe") {
     if (sn?.head) { pl.crisp = 1; pl.tone = 4; }
     if (!sn && (near || (other && lenS >= 0.3))) out.cutS = cap(FAMILY.breathMs, 0.3); /* a breath at the end of a long note under an entry */
+  } else if (fam === "plucked") {
+    if (sn) { pl.tone = FAMILY.pluckTone; pl.crisp = sn.head ? FAMILY.pluckBite : 0; } else if (other) pl.tone = -FAMILY.pluckTone;
+    if (!sn && near) out.cutS = cap(FAMILY.clearMs, FAMILY.clearCap); /* the hand stops a ringing string just before the entry */
+  } else if (fam === "voices") {
+    if (sn) { pl.tone = FAMILY.voiceTone; pl.crisp = sn.head ? FAMILY.voiceBite : 0; if (sn.long) pl.vib = FAMILY.voiceVib; } else if (other) { pl.tone = -FAMILY.voiceTone; pl.vib = 0; pl.crisp = 0; }
+    if (!sn && near) out.cutS = cap(FAMILY.breathMs, 0.3); /* a breath before the entry */
+  } else if (fam === "brass") {
+    if (sn) { pl.tone = FAMILY.brassTone; pl.crisp = sn.head ? FAMILY.brassBite : 0; } else if (other) { pl.tone = -FAMILY.brassTone; pl.crisp = 0; }
+    if (!sn && near) out.cutS = cap(FAMILY.breathMs, 0.3);
+  } else if (fam === "chip") {
+    if (sn) { pl.tone = FAMILY.chipTone; pl.crisp = sn.head ? FAMILY.chipBite : 0; if (sn.long) pl.vib = FAMILY.chipVib; } else if (other) { pl.tone = -FAMILY.chipTone; pl.crisp = 0; }
   } else if (fam === "organ") {
     const reg = organReg(f, cues, voice, on);
     pl.colour = { reg };

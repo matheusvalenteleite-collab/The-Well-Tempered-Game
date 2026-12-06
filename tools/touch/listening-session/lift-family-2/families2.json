@@ -1,0 +1,26 @@
+[
+ {
+  "key": "plucked",
+  "title": "Guitar quartet",
+  "sound": "guitarQuartet",
+  "fugue": "wtc1f20"
+ },
+ {
+  "key": "voices",
+  "title": "Solo voices",
+  "sound": "soloVoices",
+  "fugue": "wtc1f01"
+ },
+ {
+  "key": "brass",
+  "title": "Bach brass",
+  "sound": "bachBrass",
+  "fugue": "wtc1f06"
+ },
+ {
+  "key": "chip",
+  "title": "Classic chip",
+  "sound": "chip",
+  "fugue": "wtc2f18"
+ }
+]
