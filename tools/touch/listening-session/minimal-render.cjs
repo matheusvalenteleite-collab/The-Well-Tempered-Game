@@ -1,4 +1,4 @@
-// D2004: MINIMAL machine check (from the lead designer's four-sounds-render, D1898): renders bars 1-9 of three pieces, A = the piece's default sound.
+// D2006: MINIMAL machine check (from the lead designer's four-sounds-render, D1898): renders bars 1-9 of three pieces, A = the piece's default sound.
 // usage: PORT=5311 node four-sounds-render.cjs <outdir>   (dev server on PORT). Files per <sound>--<piece>:
 //   <key>.f32/json  full mix (SCORE=1 NOTES=1);  <key>-nd  same, the kit's strokes off (music alone; mix minus this = the drum stem);
 //   <key>-s<v>      voice v alone (all other voices muted, kit off), for the pitch check.

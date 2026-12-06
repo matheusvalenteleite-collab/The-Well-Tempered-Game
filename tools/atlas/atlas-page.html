@@ -89,13 +89,14 @@ dt{color:var(--mute)}dd{margin:0}
  <input type="search" id="q" placeholder="BWV number or title" aria-label="Find a work">
  <label><input type="checkbox" id="only"> In the game only</label>
 </div>
-<div class="tabs" role="tablist"><button role="tab" id="tB" aria-selected="true">BWV</button><button role="tab" id="tI" aria-selected="false">INSTRUMENTS</button><button role="tab" id="tV" aria-selected="false">REVIEW</button><button role="tab" id="tM" aria-selected="false">MECHANICS</button><button role="tab" id="tC" aria-selected="false">COLLECTIONS</button></div>
+<div class="tabs" role="tablist"><button role="tab" id="tB" aria-selected="true">BWV</button><button role="tab" id="tI" aria-selected="false">INSTRUMENTS</button><button role="tab" id="tV" aria-selected="false">REVIEW</button><button role="tab" id="tM" aria-selected="false">MECHANICS</button><button role="tab" id="tC" aria-selected="false">COLLECTIONS</button><button role="tab" id="tL" aria-selected="false">LISTEN</button></div>
 <div class="room">
  <section class="sheet front" id="sB"><div class="page" id="pB"></div></section>
  <section class="sheet back" id="sI"><div class="page" id="pI"></div></section>
  <section class="sheet back" id="sV"><div class="page" id="pV"></div></section>
  <section class="sheet back" id="sM"><div class="page" id="pM"></div></section>
  <section class="sheet back" id="sC"><div class="page" id="pC"></div></section>
+ <section class="sheet back" id="sL"><iframe id="fL" title="Listen: the game's LISTEN" allow="autoplay" style="border:0;width:100%;height:100%;display:block"></iframe></section>
 </div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -122,8 +123,8 @@ let byBwv={},bySound={},sndById={},front='B';
 const open=new Set();
 const q=$('#q'),only=$('#only');
 
-const TABS=['B','I','V','M','C'];
-function setFront(f){front=f;for(const t of TABS){$('#s'+t).className='sheet '+(t===f?'front':'back');$('#t'+t).setAttribute('aria-selected',t===f)}only.disabled=f!=='B';q.placeholder=f==='B'?'BWV number or title':'Find in this tab';if(f!=='B')renderX(f)}
+const TABS=['B','I','V','M','C','L'];
+function setFront(f){front=f;for(const t of TABS){$('#s'+t).className='sheet '+(t===f?'front':'back');$('#t'+t).setAttribute('aria-selected',t===f)}only.disabled=f!=='B';q.placeholder=f==='B'?'BWV number or title':'Find in this tab';q.disabled=f==='L';if(f==='L'){const fr=$('#fL');if(!fr.src)fr.src='listen/index.html'}else if(f!=='B')renderX(f)}
 for(const t of TABS)$('#t'+t).onclick=()=>setFront(t);
 
 /* ---------- BWV list ---------- */

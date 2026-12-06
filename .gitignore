@@ -14,3 +14,4 @@ data/local/
 
 # Helper sessions' working copies (git worktrees): never committed.
 .claude/worktrees/
+docs/catalogue/atlas/listen/
