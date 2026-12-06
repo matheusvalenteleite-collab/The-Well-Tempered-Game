@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "generator": "tools/catalogue/repair-pass.cjs",
  "rule": "A piece passes only if every check that was run passed and at least one ran. Skipped checks are listed, never counted as passed. No note is added or changed; this file only reports.",
  "counts": {
-  "pieces": 833,
-  "passed": 713,
-  "failed": 120
+  "pieces": 960,
+  "passed": 825,
+  "failed": 135
  },
  "pieces": {
   "wtc1p01": {
@@ -9474,12 +9474,12 @@
    "checks": [
     {
      "check": "metre",
-     "ok": false,
+     "ok": true,
      "source": "game data (data/touch)"
     },
     {
      "check": "upbeat",
-     "ok": false,
+     "ok": true,
      "source": "game data (data/touch)"
     },
     {
@@ -9489,37 +9489,30 @@
     },
     {
      "check": "repeats",
-     "ok": true,
+     "ok": false,
      "source": "game data (data/touch)"
     },
     {
      "check": "second source",
-     "ok": false,
+     "ok": true,
      "source": "data/sources/bach-814/manifest.json (comparison already recorded by tools/suites/sources_pass.py, read not re-run)"
     }
    ],
    "skipped": [],
    "faults": [
     {
-     "check": "metre",
-     "bars": "1",
-     "what": "bar 1 lasts 0.75 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 93600"
     },
     {
-     "check": "upbeat",
-     "bars": "1",
-     "what": "the first bar (numbered 1, so not a pickup) lasts 0.75 quarter-notes, less than a bar (4)"
-    },
-    {
-     "check": "second source",
-     "bars": "-",
-     "what": "the notes source (verits99, recorded in data/sources/bach-814/manifest.json) reads 24 bars once through, but the game data has 25"
-    },
-    {
-     "check": "second source",
-     "bars": "0",
-     "what": "the notes source has a pickup, but the game data has no pickup bar 0"
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 93600"
     }
+   ],
+   "observations": [
+    "final bar 24 lasts 3 with a 0.75 pickup (does not add up to 4; the game trims final notes, so the print decides)"
    ]
   },
   "bwv814-2": {
@@ -10055,12 +10048,12 @@
    "checks": [
     {
      "check": "metre",
-     "ok": false,
+     "ok": true,
      "source": "game data (data/touch)"
     },
     {
      "check": "upbeat",
-     "ok": false,
+     "ok": true,
      "source": "game data (data/touch)"
     },
     {
@@ -10070,36 +10063,26 @@
     },
     {
      "check": "repeats",
-     "ok": true,
+     "ok": false,
      "source": "game data (data/touch)"
     },
     {
      "check": "second source",
-     "ok": false,
+     "ok": true,
      "source": "data/sources/bach-817/manifest.json (comparison already recorded by tools/suites/sources_pass.py, read not re-run)"
     }
    ],
    "skipped": [],
    "faults": [
     {
-     "check": "metre",
-     "bars": "1",
-     "what": "bar 1 lasts 0.25 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 92640"
     },
     {
-     "check": "upbeat",
-     "bars": "1",
-     "what": "the first bar (numbered 1, so not a pickup) lasts 0.25 quarter-notes, less than a bar (4)"
-    },
-    {
-     "check": "second source",
-     "bars": "-",
-     "what": "the notes source (verits99, recorded in data/sources/bach-817/manifest.json) reads 28 bars once through, but the game data has 29"
-    },
-    {
-     "check": "second source",
-     "bars": "0",
-     "what": "the notes source has a pickup, but the game data has no pickup bar 0"
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 92640"
     }
    ]
   },
@@ -12060,6 +12043,2323 @@
    "skipped": [],
    "faults": []
   },
+  "bwv971-1": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv971-2": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv971-3": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv910": {
+   "result": "fail",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": false,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "19-47",
+     "what": "bars 19-47 last 6 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    },
+    {
+     "check": "metre",
+     "bars": "135-198",
+     "what": "bars 135-198 last 3 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "bwv924": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv926": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv927": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv928": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv929": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv933": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv934": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv935": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv936": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv937": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv938": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv939": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv940": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv941": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv942": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv943": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv952": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv895-1": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv895-2": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv944-1": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv944-2": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv953": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv914": {
+   "result": "fail",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": false,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "14-141",
+     "what": "bars 14-141 last 4 quarter-notes in the data, but the time signature 3/2 makes a bar 6 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "bwv917": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv931": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv961": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv904": {
+   "result": "fail",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": false,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "75-85",
+     "what": "no note sounds anywhere in bars 75-85: a bar may have been lost in the import"
+    }
+   ]
+  },
+  "bwv902-1": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv902-2": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv925": {
+   "result": "pass",
+   "family": "Other: little",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv831-1": {
+   "result": "fail",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": false,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "20-143, 163",
+     "what": "bars 20-143, 163 last 3 quarter-notes in the data, but the time signature 2/2 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "bwv831-2": {
+   "result": "fail",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": false,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 138240 but bar 12 ends at tick 139200"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 138240 but bar 13 starts at tick 139200"
+    }
+   ],
+   "observations": [
+    "final bar 24 lasts 5 with a 0.5 pickup (does not add up to 6; the game trims final notes, so the print decides)"
+   ]
+  },
+  "bwv831-3": {
+   "result": "fail",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": false,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 61440 but bar 8 ends at tick 65280"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 61440 but bar 9 starts at tick 65280"
+    }
+   ]
+  },
+  "bwv831-4": {
+   "result": "fail",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": false,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 61440 but bar 8 ends at tick 65280"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 61440 but bar 9 starts at tick 65280"
+    }
+   ]
+  },
+  "bwv831-5": {
+   "result": "fail",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": false,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 23040 but bar 8 ends at tick 24960"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 23040 but bar 9 starts at tick 24960"
+    }
+   ],
+   "observations": [
+    "final bar 32 lasts 1 with a 1 pickup (does not add up to 1.5; the game trims final notes, so the print decides)"
+   ]
+  },
+  "bwv831-6": {
+   "result": "fail",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": false,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "8",
+     "what": "repeat 1 ends at tick 23040 but bar 8 ends at tick 24000"
+    },
+    {
+     "check": "repeats",
+     "bars": "9",
+     "what": "repeat 2 starts at tick 23040 but bar 9 starts at tick 24000"
+    }
+   ]
+  },
+  "bwv831-7": {
+   "result": "pass",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv831-8": {
+   "result": "fail",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": false,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 94080"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 94080"
+    }
+   ],
+   "observations": [
+    "final bar 24 lasts 2 with a 1 pickup (does not add up to 4; the game trims final notes, so the print decides)"
+   ]
+  },
+  "bwv831-9": {
+   "result": "fail",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": false,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "12",
+     "what": "repeat 1 ends at tick 92160 but bar 12 ends at tick 95040"
+    },
+    {
+     "check": "repeats",
+     "bars": "13",
+     "what": "repeat 2 starts at tick 92160 but bar 13 starts at tick 95040"
+    }
+   ]
+  },
+  "bwv831-10": {
+   "result": "fail",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": false,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "repeats",
+     "bars": "16",
+     "what": "repeat 1 ends at tick 92160 but bar 16 ends at tick 93600"
+    },
+    {
+     "check": "repeats",
+     "bars": "17",
+     "what": "repeat 2 starts at tick 92160 but bar 17 starts at tick 93600"
+    }
+   ],
+   "observations": [
+    "final bar 48 lasts 2.5 with a 0.75 pickup (does not add up to 3; the game trims final notes, so the print decides)"
+   ]
+  },
+  "bwv831-11": {
+   "result": "pass",
+   "family": "Suites (English, French, Partitas, Overture)",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv528-1": {
+   "result": "fail",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": false,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "5-64",
+     "what": "bars 5-64 last 3 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    }
+   ]
+  },
+  "bwv528-2": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv528-3": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv529-1": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv529-2": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv529-3": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv525-1": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv525-2": {
+   "result": "fail",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": false,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "14",
+     "what": "bar 14 lasts 0.5 quarter-notes in the data, but the time signature 12/8 makes a bar 6 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    }
+   ]
+  },
+  "bwv525-3": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv1039-1": {
+   "result": "pass",
+   "family": "Concertos",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv1039-2": {
+   "result": "pass",
+   "family": "Concertos",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv1039-3": {
+   "result": "pass",
+   "family": "Concertos",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv1039-4": {
+   "result": "pass",
+   "family": "Concertos",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv526-1": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv526-2": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv526-3": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv527-1": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv527-2": {
+   "result": "fail",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": false,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": false,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "missing bars",
+     "bars": "7→9",
+     "what": "bar numbers jump (7→9): a bar is missing or the numbering was reset"
+    },
+    {
+     "check": "repeats",
+     "bars": "7",
+     "what": "repeat 1 ends at tick 190080 but bar 7 ends at tick 40320"
+    }
+   ]
+  },
+  "bwv527-3": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv530-1": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv530-2": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "repeats",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv530-3": {
+   "result": "pass",
+   "family": "Other: keyboard",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
   "bwv1043-1": {
    "result": "pass",
    "family": "Concertos",
@@ -13042,17 +15342,17 @@
    ]
   },
   "bwv232-23": {
-   "result": "fail",
+   "result": "pass",
    "family": "B-minor Mass",
    "checks": [
     {
      "check": "metre",
-     "ok": false,
+     "ok": true,
      "source": "game data (data/touch)"
     },
     {
      "check": "upbeat",
-     "ok": false,
+     "ok": true,
      "source": "game data (data/touch)"
     },
     {
@@ -13071,18 +15371,7 @@
      "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
     }
    ],
-   "faults": [
-    {
-     "check": "metre",
-     "bars": "1",
-     "what": "bar 1 lasts 0.5 quarter-notes in the data, but the time signature 3/8 makes a bar 1.5 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
-    },
-    {
-     "check": "upbeat",
-     "bars": "1",
-     "what": "the first bar (numbered 1, so not a pickup) lasts 0.5 quarter-notes, less than a bar (1.5)"
-    }
-   ]
+   "faults": []
   },
   "bwv232-24": {
    "result": "pass",
@@ -13795,6 +16084,1466 @@
   "bwv617": {
    "result": "pass",
    "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv618": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv619": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv620": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv621": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv622": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv623": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv624": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv625": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv626": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv627": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv628": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [],
+   "observations": [
+    "final bar 16 lasts 4.5 with a 2 pickup (does not add up to 6; the game trims final notes, so the print decides)"
+   ]
+  },
+  "bwv629": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv630": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv631a": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv632": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv633": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv634": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv635": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv636": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv637": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [],
+   "observations": [
+    "final bar 16 lasts 3 with a 2 pickup (does not add up to 4; the game trims final notes, so the print decides)"
+   ]
+  },
+  "bwv638": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv639": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv640": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv641": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv642": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv643": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv644": {
+   "result": "pass",
+   "family": "Orgelbüchlein",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv651": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv652": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [],
+   "observations": [
+    "final bar 200 lasts 0.125 with a 1 pickup (does not add up to 3; the game trims final notes, so the print decides)"
+   ]
+  },
+  "bwv653": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv654": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv655": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv656": {
+   "result": "fail",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": false,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": [
+    {
+     "check": "metre",
+     "bars": "73-92, 94-103",
+     "what": "bars 73-92, 94-103 last 9 quarter-notes in the data, but the time signature 3/2 makes a bar 6 quarter-notes (unrecorded metre change or a missing or extra beat)"
+    },
+    {
+     "check": "metre",
+     "bars": "104",
+     "what": "bar 104 lasts 3 quarter-notes in the data, but the time signature 3/2 makes a bar 6 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)"
+    }
+   ]
+  },
+  "bwv657": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv658": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv659": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv660": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv661": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv662": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv663": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv664": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv665": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv666": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv667": {
+   "result": "pass",
+   "family": "Other: leipzig",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv668": {
+   "result": "pass",
+   "family": "Other: leipzig",
    "checks": [
     {
      "check": "metre",
@@ -14942,6 +18691,486 @@
   "bwv578": {
    "result": "pass",
    "family": "Other: ofugue",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv533-1": {
+   "result": "pass",
+   "family": "Other: ofugue",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv533-2": {
+   "result": "pass",
+   "family": "Other: ofugue",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv536-1": {
+   "result": "pass",
+   "family": "Other: ofugue",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv536-2": {
+   "result": "pass",
+   "family": "Other: ofugue",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv565": {
+   "result": "pass",
+   "family": "Other: ofugue",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv568": {
+   "result": "pass",
+   "family": "Other: ofugue",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv693": {
+   "result": "pass",
+   "family": "Other: ochorale",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv720": {
+   "result": "pass",
+   "family": "Other: ochorale",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv721": {
+   "result": "pass",
+   "family": "Other: ochorale",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv723": {
+   "result": "pass",
+   "family": "Other: ochorale",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv724": {
+   "result": "pass",
+   "family": "Other: ochorale",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv727": {
+   "result": "pass",
+   "family": "Other: ochorale",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv734": {
+   "result": "pass",
+   "family": "Other: ochorale",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv735": {
+   "result": "pass",
+   "family": "Other: ochorale",
+   "checks": [
+    {
+     "check": "metre",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "upbeat",
+     "ok": true,
+     "source": "game data (data/touch)"
+    },
+    {
+     "check": "missing bars",
+     "ok": true,
+     "source": "game data (data/touch)"
+    }
+   ],
+   "skipped": [
+    {
+     "check": "repeats",
+     "why": "the data carries no marked repeats for this piece (nothing to check; whether it should have any is the print check's question)"
+    },
+    {
+     "check": "second source",
+     "why": "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded"
+    }
+   ],
+   "faults": []
+  },
+  "bwv751": {
+   "result": "pass",
+   "family": "Other: ochorale",
    "checks": [
     {
      "check": "metre",

@@ -1,17 +1,15 @@
 # FAULTS: what the repair pass found
 
-Written by `tools/catalogue/repair-pass.cjs` (2026-12-05). It only reports; it adds or changes no note. A piece that fails here stays at stage 1 Imported until the fault is fixed or ruled a false alarm.
+Written by `tools/catalogue/repair-pass.cjs` (2026-12-06). It only reports; it adds or changes no note. A piece that fails here stays at stage 1 Imported until the fault is fixed or ruled a false alarm.
 
-**713 of 833 pieces passed; 120 have at least one fault.** Faults by kind: repeats 106, second source 68, metre 30, missing bars 12, upbeat 9.
+**825 of 960 pieces passed; 135 have at least one fault.** Faults by kind: repeats 127, second source 64, metre 35, missing bars 14, upbeat 6.
 
 Bars are numbered as in the game data (bar 0 is a pickup). One line per fault: piece, bars, check, what is wrong.
 
-## B-minor Mass (3 failing)
+## B-minor Mass (2 failing)
 
 - **bwv232-05** · bars 101 · missing bars: numbering starts at bar 101, not 0 or 1: the piece is an excerpt or the earlier bars are missing
 - **bwv232-22b** · bars 48 · missing bars: numbering starts at bar 48, not 0 or 1: the piece is an excerpt or the earlier bars are missing
-- **bwv232-23** · bars 1 · metre: bar 1 lasts 0.5 quarter-notes in the data, but the time signature 3/8 makes a bar 1.5 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)
-- **bwv232-23** · bars 1 · upbeat: the first bar (numbered 1, so not a pickup) lasts 0.5 quarter-notes, less than a bar (1.5)
 
 ## Chorales (370) (5 failing)
 
@@ -44,6 +42,22 @@ Bars are numbered as in the game data (bar 0 is a pickup). One line per fault: p
 
 - **bwv1065-2** · bars 37 · metre: bar 37 lasts 4 quarter-notes in the data, but the time signature 3/4 makes a bar 3 quarter-notes (unrecorded metre change or a missing or extra beat)
 
+## Other: keyboard (6 failing)
+
+- **bwv525-2** · bars 14 · metre: bar 14 lasts 0.5 quarter-notes in the data, but the time signature 12/8 makes a bar 6 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)
+- **bwv527-2** · bars 7→9 · missing bars: bar numbers jump (7→9): a bar is missing or the numbering was reset
+- **bwv527-2** · bars 7 · repeats: repeat 1 ends at tick 190080 but bar 7 ends at tick 40320
+- **bwv528-1** · bars 5-64 · metre: bars 5-64 last 3 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)
+- **bwv904** · bars 75-85 · missing bars: no note sounds anywhere in bars 75-85: a bar may have been lost in the import
+- **bwv910** · bars 19-47 · metre: bars 19-47 last 6 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)
+- **bwv910** · bars 135-198 · metre: bars 135-198 last 3 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)
+- **bwv914** · bars 14-141 · metre: bars 14-141 last 4 quarter-notes in the data, but the time signature 3/2 makes a bar 6 quarter-notes (unrecorded metre change or a missing or extra beat)
+
+## Other: leipzig (1 failing)
+
+- **bwv656** · bars 73-92, 94-103 · metre: bars 73-92, 94-103 last 9 quarter-notes in the data, but the time signature 3/2 makes a bar 6 quarter-notes (unrecorded metre change or a missing or extra beat)
+- **bwv656** · bars 104 · metre: bar 104 lasts 3 quarter-notes in the data, but the time signature 3/2 makes a bar 6 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)
+
 ## Other: motet (1 failing)
 
 - **bwv228-2** · bars 78 · missing bars: numbering starts at bar 78, not 0 or 1: the piece is an excerpt or the earlier bars are missing
@@ -53,7 +67,7 @@ Bars are numbered as in the game data (bar 0 is a pickup). One line per fault: p
 - **bwv537** · bars 0 · upbeat: bar 0 is marked as a pickup but lasts 4 quarter-notes, not less than a full bar (4)
 - **bwv543-2** · bars 150 · metre: bar 150 lasts 4 quarter-notes in the data, but the time signature 6/8 makes a bar 3 quarter-notes (unrecorded metre change or a missing or extra beat)
 
-## Suites (English, French, Partitas, Overture) (89 failing)
+## Suites (English, French, Partitas, Overture) (98 failing)
 
 - **bwv806-2** · bars 16 · repeats: repeat 1 ends at tick 122880 but bar 16 ends at tick 123360
 - **bwv806-2** · bars 17 · repeats: repeat 2 starts at tick 122880 but bar 17 starts at tick 123360
@@ -140,10 +154,8 @@ Bars are numbered as in the game data (bar 0 is a pickup). One line per fault: p
 - **bwv813-5** · bars - · second source: the notes source changes metre inside the movement (2/2 → 3/8); the game data has one metre (2/2)
 - **bwv813-6** · bars 32 · repeats: repeat 1 ends at tick 92160 but bar 32 ends at tick 93600
 - **bwv813-6** · bars 33 · repeats: repeat 2 starts at tick 92160 but bar 33 starts at tick 93600
-- **bwv814-1** · bars 1 · metre: bar 1 lasts 0.75 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)
-- **bwv814-1** · bars 1 · upbeat: the first bar (numbered 1, so not a pickup) lasts 0.75 quarter-notes, less than a bar (4)
-- **bwv814-1** · bars - · second source: the notes source (verits99, recorded in data/sources/bach-814/manifest.json) reads 24 bars once through, but the game data has 25
-- **bwv814-1** · bars 0 · second source: the notes source has a pickup, but the game data has no pickup bar 0
+- **bwv814-1** · bars 12 · repeats: repeat 1 ends at tick 92160 but bar 12 ends at tick 93600
+- **bwv814-1** · bars 13 · repeats: repeat 2 starts at tick 92160 but bar 13 starts at tick 93600
 - **bwv814-2** · bars 12 · repeats: repeat 1 ends at tick 138240 but bar 12 ends at tick 139200
 - **bwv814-2** · bars 13 · repeats: repeat 2 starts at tick 138240 but bar 13 starts at tick 139200
 - **bwv814-2** · bars - · second source: the notes source changes metre inside the movement (6/4 → 3/4); the game data has one metre (6/4)
@@ -173,10 +185,8 @@ Bars are numbered as in the game data (bar 0 is a pickup). One line per fault: p
 - **bwv816-6** · bars 9 · repeats: repeat 2 starts at tick 92160 but bar 9 starts at tick 95040
 - **bwv816-7** · bars 24 · repeats: repeat 1 ends at tick 138240 but bar 24 ends at tick 138720
 - **bwv816-7** · bars 25 · repeats: repeat 2 starts at tick 138240 but bar 25 starts at tick 138720
-- **bwv817-1** · bars 1 · metre: bar 1 lasts 0.25 quarter-notes in the data, but the time signature 4/4 makes a bar 4 quarter-notes (whole multiple/fraction of a bar: probably an unrecorded metre change or a merged/split bar)
-- **bwv817-1** · bars 1 · upbeat: the first bar (numbered 1, so not a pickup) lasts 0.25 quarter-notes, less than a bar (4)
-- **bwv817-1** · bars - · second source: the notes source (verits99, recorded in data/sources/bach-817/manifest.json) reads 28 bars once through, but the game data has 29
-- **bwv817-1** · bars 0 · second source: the notes source has a pickup, but the game data has no pickup bar 0
+- **bwv817-1** · bars 12 · repeats: repeat 1 ends at tick 92160 but bar 12 ends at tick 92640
+- **bwv817-1** · bars 13 · repeats: repeat 2 starts at tick 92160 but bar 13 starts at tick 92640
 - **bwv817-2** · bars 16 · repeats: repeat 1 ends at tick 92160 but bar 16 ends at tick 92640
 - **bwv817-2** · bars 17 · repeats: repeat 2 starts at tick 92160 but bar 17 starts at tick 92640
 - **bwv817-4** · bars 8 · repeats: repeat 1 ends at tick 61440 but bar 8 ends at tick 65280
@@ -240,6 +250,23 @@ Bars are numbered as in the game data (bar 0 is a pickup). One line per fault: p
 - **bwv830-5** · bars 30 · metre: bar 30 lasts 2.99375 quarter-notes in the data, but the time signature 3/4 makes a bar 3 quarter-notes (a few ticks off: bar-line drift)
 - **bwv830-5** · bars 12 · repeats: repeat 1 ends at tick 69120 but bar 12 ends at tick 71040
 - **bwv830-5** · bars 13 · repeats: repeat 2 starts at tick 69120 but bar 13 starts at tick 71040
+- **bwv831-1** · bars 20-143, 163 · metre: bars 20-143, 163 last 3 quarter-notes in the data, but the time signature 2/2 makes a bar 4 quarter-notes (unrecorded metre change or a missing or extra beat)
+- **bwv831-2** · bars 12 · repeats: repeat 1 ends at tick 138240 but bar 12 ends at tick 139200
+- **bwv831-2** · bars 13 · repeats: repeat 2 starts at tick 138240 but bar 13 starts at tick 139200
+- **bwv831-3** · bars 8 · repeats: repeat 1 ends at tick 61440 but bar 8 ends at tick 65280
+- **bwv831-3** · bars 9 · repeats: repeat 2 starts at tick 61440 but bar 9 starts at tick 65280
+- **bwv831-4** · bars 8 · repeats: repeat 1 ends at tick 61440 but bar 8 ends at tick 65280
+- **bwv831-4** · bars 9 · repeats: repeat 2 starts at tick 61440 but bar 9 starts at tick 65280
+- **bwv831-5** · bars 8 · repeats: repeat 1 ends at tick 23040 but bar 8 ends at tick 24960
+- **bwv831-5** · bars 9 · repeats: repeat 2 starts at tick 23040 but bar 9 starts at tick 24960
+- **bwv831-6** · bars 8 · repeats: repeat 1 ends at tick 23040 but bar 8 ends at tick 24000
+- **bwv831-6** · bars 9 · repeats: repeat 2 starts at tick 23040 but bar 9 starts at tick 24000
+- **bwv831-8** · bars 12 · repeats: repeat 1 ends at tick 92160 but bar 12 ends at tick 94080
+- **bwv831-8** · bars 13 · repeats: repeat 2 starts at tick 92160 but bar 13 starts at tick 94080
+- **bwv831-9** · bars 12 · repeats: repeat 1 ends at tick 92160 but bar 12 ends at tick 95040
+- **bwv831-9** · bars 13 · repeats: repeat 2 starts at tick 92160 but bar 13 starts at tick 95040
+- **bwv831-10** · bars 16 · repeats: repeat 1 ends at tick 92160 but bar 16 ends at tick 93600
+- **bwv831-10** · bars 17 · repeats: repeat 2 starts at tick 92160 but bar 17 starts at tick 93600
 
 ## Well-Tempered Clavier: fugues (7 failing)
 
@@ -263,7 +290,7 @@ Bars are numbered as in the game data (bar 0 is a pickup). One line per fault: p
 
 ## Print checks (suite movements; against the Bach-Gesellschaft as typeset by Mutopia)
 
-Written by `tools/catalogue/print-check.cjs`. Counts: no print in the repo 107, differences 20, agrees 1. Movements with no print in the repo are listed in `docs/catalogue/print-checks.json` with what is needed.
+Written by `tools/catalogue/print-check.cjs`. Counts: no print in the repo 118, differences 20, agrees 1. Movements with no print in the repo are listed in `docs/catalogue/print-checks.json` with what is needed.
 
 - **bwv806-8** · bars 5 · print check: bar 5, 0.5 of a whole note in: print shows mordent on G5; the game has no ornament mark there
 - **bwv806-8** · bars 6 · print check: bar 6, 0.5 of a whole note in: print shows mordent on A5; the game has no ornament mark there
@@ -302,15 +329,9 @@ Written by `tools/catalogue/print-check.cjs`. Counts: no print in the repo 107, 
 - **bwv829-2** · bars 8, 13, 17-18, 21, 24, 28 · print check: bars 8, 13, 17-18, 21, 24, 28: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
 - **bwv829-3** · bars 32 · print check: bar 32, 0.25 of a whole note in: print shows prall on E5; the game has no ornament mark there
 - **bwv829-3** · bars 59, 91 · print check: bars 59, 91: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
-- **bwv829-4** · bars 0 · print check: bar 0, 0.06 of a whole note in: print shows small-note:grace on A4; the game has no ornament mark there
-- **bwv829-4** · bars 1 · print check: bar 1, 0 of a whole note in: print shows small-note:grace on A4; the game has no ornament mark there
-- **bwv829-4** · bars 2 · print check: bar 2, 0 of a whole note in: print shows small-note:grace on A3; the game has no ornament mark there
-- **bwv829-4** · bars 2 · print check: bar 2, 0.5 of a whole note in: print shows small-note:grace on B4; the game has no ornament mark there
-- **bwv829-4** · bars 4 · print check: bar 4, 0 of a whole note in: print shows small-note:grace on G4; the game has no ornament mark there
 - **bwv829-4** · bars 16 · print check: bar 16, 0.25 of a whole note in: print shows small-note:grace on A5; the game has no ornament mark there
-- **bwv829-4** · bars 18 · print check: bar 18, 0.5 of a whole note in: print shows small-note:grace on F#5; the game has no ornament mark there
 - **bwv829-4** · bars 20 · print check: bar 20, 0 of a whole note in: print shows small-note:grace on C5; the game has no ornament mark there
-- **bwv829-4** · bars 22 · print check: bar 22, 0 of a whole note in: print shows small-note:grace on E5; the game has no ornament mark there
+- **bwv829-4** · bars 18 · print check: bar 18, 0 of a whole note in: the game has ornament "grace" but the print transcription shows no sign there
 - **bwv829-4** · bars 6, 9, 13, 15, 23, 26-27, 29, 31, 37 · print check: bars 6, 9, 13, 15, 23, 26-27, 29, 31, 37: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
 - **bwv829-5** · bars 15, 25, 48 · print check: bars 15, 25, 48: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it
 - **bwv829-6** · bars 1 · print check: bar 1, 0 of a whole note in: print shows mordent on G4; the game has no ornament mark there

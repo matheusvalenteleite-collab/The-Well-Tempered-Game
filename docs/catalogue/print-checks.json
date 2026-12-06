@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "generator": "tools/catalogue/print-check.cjs",
  "rule": "A print check is recorded only when it was run. 'compared' says against what. A Mutopia typesetting that names the Bach-Gesellschaft as its source is a transcription of the print, not the print itself. No note is added or changed.",
  "counts": {
-  "suite_movements": 128,
-  "no print in the repo": 107,
+  "suite_movements": 139,
+  "no print in the repo": 118,
   "differences": 20,
   "agrees": 1
  },
@@ -115,7 +115,7 @@
   },
   "bwv806-7": {
    "family": "Suites",
-   "ornaments_in_game": 12,
+   "ornaments_in_game": 17,
    "status": "no print in the repo",
    "compared": null,
    "differences": [],
@@ -199,7 +199,7 @@
   },
   "bwv807-4": {
    "family": "Suites",
-   "ornaments_in_game": 7,
+   "ornaments_in_game": 9,
    "status": "no print in the repo",
    "compared": null,
    "differences": [],
@@ -274,7 +274,7 @@
   },
   "bwv808-4": {
    "family": "Suites",
-   "ornaments_in_game": 10,
+   "ornaments_in_game": 16,
    "status": "no print in the repo",
    "compared": null,
    "differences": [],
@@ -1152,44 +1152,14 @@
   },
   "bwv829-4": {
    "family": "Suites",
-   "ornaments_in_game": 13,
+   "ornaments_in_game": 21,
    "status": "differences",
-   "compared": "data/sources/bach-829/signs/mutopia-421.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 26 sign(s) once through, 4 already written out in notes; 13 ornament mark(s) in the game",
+   "compared": "data/sources/bach-829/signs/mutopia-421.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 26 sign(s) once through, 4 already written out in notes; 21 ornament mark(s) in the game",
    "differences": [
-    {
-     "bar": 0,
-     "kind": "print has a sign the game lacks",
-     "what": "bar 0, 0.06 of a whole note in: print shows small-note:grace on A4; the game has no ornament mark there"
-    },
-    {
-     "bar": 1,
-     "kind": "print has a sign the game lacks",
-     "what": "bar 1, 0 of a whole note in: print shows small-note:grace on A4; the game has no ornament mark there"
-    },
-    {
-     "bar": 2,
-     "kind": "print has a sign the game lacks",
-     "what": "bar 2, 0 of a whole note in: print shows small-note:grace on A3; the game has no ornament mark there"
-    },
-    {
-     "bar": 2,
-     "kind": "print has a sign the game lacks",
-     "what": "bar 2, 0.5 of a whole note in: print shows small-note:grace on B4; the game has no ornament mark there"
-    },
-    {
-     "bar": 4,
-     "kind": "print has a sign the game lacks",
-     "what": "bar 4, 0 of a whole note in: print shows small-note:grace on G4; the game has no ornament mark there"
-    },
     {
      "bar": 16,
      "kind": "print has a sign the game lacks",
      "what": "bar 16, 0.25 of a whole note in: print shows small-note:grace on A5; the game has no ornament mark there"
-    },
-    {
-     "bar": 18,
-     "kind": "print has a sign the game lacks",
-     "what": "bar 18, 0.5 of a whole note in: print shows small-note:grace on F#5; the game has no ornament mark there"
     },
     {
      "bar": 20,
@@ -1197,9 +1167,9 @@
      "what": "bar 20, 0 of a whole note in: print shows small-note:grace on C5; the game has no ornament mark there"
     },
     {
-     "bar": 22,
-     "kind": "print has a sign the game lacks",
-     "what": "bar 22, 0 of a whole note in: print shows small-note:grace on E5; the game has no ornament mark there"
+     "bar": 18,
+     "kind": "game has a mark the print lacks",
+     "what": "bar 18, 0 of a whole note in: the game has ornament \"grace\" but the print transcription shows no sign there"
     },
     {
      "bar": "6, 9, 13, 15, 23, 26-27, 29, 31, 37",
@@ -1320,7 +1290,7 @@
   },
   "bwv830-5": {
    "family": "Suites",
-   "ornaments_in_game": 9,
+   "ornaments_in_game": 10,
    "status": "no print in the repo",
    "compared": null,
    "differences": [],
@@ -1341,6 +1311,94 @@
    "compared": null,
    "differences": [],
    "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 6 in E minor, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv831-1": {
+   "family": "Suites",
+   "ornaments_in_game": 54,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Ouverture: no sign file at all. Not downloaded."
+  },
+  "bwv831-2": {
+   "family": "Suites",
+   "ornaments_in_game": 17,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv831-3": {
+   "family": "Suites",
+   "ornaments_in_game": 5,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Gavotte I: no sign file at all. Not downloaded."
+  },
+  "bwv831-4": {
+   "family": "Suites",
+   "ornaments_in_game": 9,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Gavotte II: no sign file at all. Not downloaded."
+  },
+  "bwv831-5": {
+   "family": "Suites",
+   "ornaments_in_game": 10,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Passepied I: no sign file at all. Not downloaded."
+  },
+  "bwv831-6": {
+   "family": "Suites",
+   "ornaments_in_game": 12,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Passepied II: no sign file at all. Not downloaded."
+  },
+  "bwv831-7": {
+   "family": "Suites",
+   "ornaments_in_game": 4,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv831-8": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Bourrée I: no sign file at all. Not downloaded."
+  },
+  "bwv831-9": {
+   "family": "Suites",
+   "ornaments_in_game": 4,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Bourrée II: no sign file at all. Not downloaded."
+  },
+  "bwv831-10": {
+   "family": "Suites",
+   "ornaments_in_game": 21,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv831-11": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Echo: no sign file at all. Not downloaded."
   }
  },
  "step_2b": {

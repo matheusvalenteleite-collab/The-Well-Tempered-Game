@@ -242,11 +242,13 @@ fs.writeFileSync(path.join(ROOT, "docs/catalogue/holes.json"), JSON.stringify({
 
 // ---- the MORE BACH grouping, its own small file: docs/catalogue/more-bach-groups.json ----
 const SECT = new Map(inv.sections.map((s) => [s.id, s.title]));
+const TRIO = /^suite(5(2[5-9]|30)|1039)$/; // trio sonatas: organ (525-530) and chamber (1039), not keyboard suites
 const GROUPS = [
-  { id: "suites", title: "KEYBOARD SUITES AND PARTITAS", genre: "dance suite", test: (r) => r.section && /^suite/.test(r.section) },
+  { id: "suites", title: "KEYBOARD SUITES AND PARTITAS", genre: "dance suite", test: (r) => r.section && /^suite/.test(r.section) && !TRIO.test(r.section) },
   { id: "keyboard-studies", title: "KEYBOARD STUDIES AND VARIATIONS", genre: "keyboard", test: (r) => ["inv", "sin", "duet", "goldberg", "little"].includes(r.section) || (r.section === "keyboard" && r.bwvNumber !== 582) },
   { id: "cycles", title: "THE GREAT CONTRAPUNTAL CYCLES", genre: "fugue and canon cycle", test: (r) => ["aof", "mo"].includes(r.section) },
-  { id: "organ", title: "ORGAN", genre: "organ", test: (r) => ["orgel", "schuebler", "cu3", "ofugue", "organpf"].includes(r.section) || r.bwvNumber === 582 },
+  { id: "organ", title: "ORGAN", genre: "organ", test: (r) => ["orgel", "leipzig", "ochorale", "schuebler", "cu3", "ofugue", "organpf"].includes(r.section) || /^suite5(2[5-9]|30)$/.test(r.section) || r.bwvNumber === 582 },
+  { id: "chamber", title: "CHAMBER MUSIC", genre: "chamber", test: (r) => r.section === "suite1039" },
   { id: "concertos", title: "CONCERTOS", genre: "concerto", test: (r) => ["concerto", "hconcerto"].includes(r.section) },
   { id: "vocal", title: "MASS, MOTETS AND CANTATAS", genre: "vocal", test: (r) => ["mass", "motet", "cantata"].includes(r.section) },
 ];
