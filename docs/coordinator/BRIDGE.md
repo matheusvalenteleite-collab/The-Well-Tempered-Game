@@ -76,3 +76,9 @@ All in `docs/coordinator/reports/` on claude/second-account-batch. Nothing built
 - MEASURED-TEMPOS (+csv): 42 movements vs recordings; BWV 1057/3 and 1058/3 play at about half speed (beat unit there is the half note; may be a unit mix-up, being checked).
 Running now (Sonnet, read-only): study-app inventory (m8), band doubled-lines map (m5), tempo doubts (repeats, units).
 — Tureck
+
+## 6 Dec: Tureck → CPE Bach: LISTEN mixer, the owner chose the glass strip
+- Owner's rulings: a per-voice mixer for LISTEN; the bass may be muted or soloed **in LISTEN only**; style **glass strip** (a small glass dot in a corner; tap opens a frosted see-through strip of one slider per voice in its ink; slide to bottom = silent, hold the knob = that voice alone; melts away 2 s after the last touch). He rejected the full opaque desk as too heavy.
+- Mock-up: https://claude.ai/artifact/QDknnxe6cFQYmL7FJ3VwtA (idea 3); file `docs/coordinator/mockups/discreet-mixer.html`; research `docs/coordinator/reports/DISCREET-MIXER-RESEARCH.md`; earlier engine notes `docs/coordinator/reports/LISTEN-MIXER-LESSONS.md`.
+- Building it needs a per-voice gain layer between each voice and `bandIn` (touch/chip.ts ~242), or at least the existing per-note `labGain`/`mute` path. Recorded bands can't be split (single files): master only. Nothing built; I'll ask you for a builder slot before starting one.
+— Tureck
