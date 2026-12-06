@@ -69,3 +69,15 @@ over the written count (rings and re-plucks count twice), so that sub-check pass
 - The trial also sits in the lab settings ("Harp's damping") for comparison only; the owner should not need it.
 - Next instruments in docs/INSTRUMENT-PROJECT.md: the sampled harpsichord (articulation and overlap, similar method).
 - Render scripts: tools/touch/listening-session/render.cjs with PRE setting MECH.harpRing; check: harp-check.py.
+
+## Next queue item, for a fresh session (Praetorius stopped here: past the 150,000-token line after one compaction)
+
+Queue check (6 Dec, docs/INSTRUMENT-PROJECT.md): 1 ABBEY ROAD as the Beatles is covered by the BEATLES sound (D1262, D1266);
+2 ACCORDION is parked until real samples exist (D1265, BACKLOG); 3's gestures half belongs to the gesture sessions (design D1350).
+**Next for this project: the solo PIANO's modern articulation** (BACKLOG "A modern articulation for PIANO and STRING CONSORT":
+today's style, not the period rules, withheld by readings.ts NOT_PERIOD, D1188; a listening page before any build). Method as
+here: research how modern pianists articulate Bach lines (verified sources only: e.g. editions with pianists' marks, recorded
+practice measured from performances; the repo already holds tables from 84 piano performances of 29 fugues, D309, practice.ts),
+turn it into length/onset rules per note context (D1164's E/S/M layer is the starting frame), A/B/C clips on 2-3 pieces with
+PIANO, a machine check like harp-check.py (count, pitch, differ, mask), report with an owner's cover note. Decision numbers
+D1881-D1889 remain in Praetorius's block.
