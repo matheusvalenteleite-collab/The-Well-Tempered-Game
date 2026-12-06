@@ -10,8 +10,8 @@ import { useEffect, useState, type PointerEvent as ReactPointerEvent } from "rea
 import { lang, tr } from "../i18n/index.ts";
 import { CONSORT_STOPS, chooseConsortStop, consortStop, consortStopLabel, hasConsortStops, onConsortStop, openConsortPiece, type ConsortStop } from "./consort-stops.ts";
 
-/** The feet's height (bench.css --tb-stop-rows, in 47 px rows): the pistons' strip, D495's 28 px (was 58). */
-const CONSORT_ROWS = Math.round(((28 + 2) / 47) * 100) / 100;
+/** The feet's height (bench.css --tb-stop-rows, in 47 px rows): D2001's two rows of 46 px buttons (7 mm and more on both phones, no gaps) and the guard band above them (bench.css .tb-consort-guard, 14 px). */
+const CONSORT_ROWS = Math.round(((46 * 2 + 2 + 14) / 47) * 100) / 100;
 
 export function ConsortStops({ presetId, piece }: { presetId: string; piece: string }) {
   const [stop, setStop] = useState<ConsortStop>(() => consortStop(presetId).stop);
@@ -32,6 +32,7 @@ export function ConsortStops({ presetId, piece }: { presetId: string; piece: str
       <style>{`.tb-has-side-stops { --tb-stop-rows: ${CONSORT_ROWS}; --tb-stop-rows-right: ${CONSORT_ROWS}; }`}</style>
       {(["left", "right"] as const).map((side) => (
         <span key={side} className={`tg-reg tb-stops-side tb-consort tb-stops-${side}`} id={`consort-${side}`} role="group" aria-label={tr("STOPS")}>
+          <span className="tb-consort-guard" aria-hidden="true" />
           {CONSORT_STOPS.map((s) => (
             <button
               key={s}

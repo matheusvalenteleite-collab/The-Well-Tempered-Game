@@ -92,4 +92,24 @@ test("atlas: the page is the desktop Tabs Atlas (D1971): BWV and INSTRUMENTS tab
   const pc = JSON.parse(read("docs/catalogue/atlas/pieces.json"));
   assert.deepEqual(data.sounds.map((s: any) => s.id), inst.sounds.map((s: any) => s.id), "every sound is in the page (run `npm run atlas`)");
   assert.equal(data.works.list.length, pc.works.total, "every work is in the page (run `npm run atlas`)");
+  for (const id of ["tV", "tM", "tC"]) assert.ok(html.includes(`id="${id}"`), `the ${id} tab is missing (Review, Mechanics, Collections)`);
+  assert.equal(data.review.rows.length, JSON.parse(read("docs/catalogue/atlas/review.json")).rows.length, "every reviewed voice is in the page (run `npm run atlas`)");
+  assert.equal(data.mech.mechanics.length, JSON.parse(read("docs/catalogue/atlas/mechanics.json")).mechanics.length, "every control is in the page (run `npm run atlas`)");
+  assert.equal(data.coll.tabs.length, JSON.parse(read("docs/catalogue/atlas/collections.json")).tabs.length, "every tab of the game is in the page (run `npm run atlas`)");
+});
+
+test("atlas (D2002): work entries carry held counts and flagged totals; instruments have human names; no multi-movement work claims to be whole without a known total", async () => {
+  const pc = JSON.parse(read("docs/catalogue/atlas/pieces.json"));
+  const l = pc.works.list as any[];
+  assert.ok(l.every((w) => w.length === 7), "each work is [n, title, group, coverage, held pieces, held movements, standard total]");
+  const mass = l.find((w) => w[0] === 232);
+  assert.equal(mass[6], 27, "Mass: the hand table's standard total");
+  const html = read("docs/catalogue/atlas/index.html");
+  assert.ok(html.includes("total not verified") || html.includes("Total not verified"), "unverified totals are flagged on the page");
+  const { humanName } = await import("../tools/atlas/human-names.ts");
+  const inst = JSON.parse(read("docs/catalogue/atlas/instruments.json"));
+  const raw = Object.keys(inst.instruments).filter((id) => humanName(id) === id);
+  assert.deepEqual(raw, [], "add a human name in tools/atlas/human-names.ts for: " + raw.join(", "));
+  const data = JSON.parse(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/.exec(html)![1]);
+  assert.equal(Object.keys(data.human).length, Object.keys(inst.instruments).length, "every instrument has a human name in the page");
 });

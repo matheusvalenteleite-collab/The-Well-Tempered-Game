@@ -44,6 +44,11 @@ const PLAY: Record<string, string> = {
   playable: "Playable", provisional: "Playable, provisional", "developer view only": "Developer view only",
 };
 
+/** The movements of a multi-movement work, where the standard count is known (D1980). catalogue.json holds NO movement totals; Bach Digital
+ *  (the source to check against) was unreachable, so each is flagged "standard count, not checked" on the page. A work missing here reads
+ *  "total not verified": the Atlas never guesses a total. */
+export const MOVEMENT_TOTALS: Record<number, number> = { 232: 27, 244: 68, 245: 40, 248: 64, 1050: 3, 1051: 3 };
+
 export function buildPieces(): any {
   const cat = JSON.parse(readFileSync(join(ROOT, "docs", "catalogue", "catalogue.json"), "utf8"));
   const atlas = JSON.parse(readFileSync(join(DIR, "instruments.json"), "utf8"));
@@ -74,7 +79,7 @@ export function buildPieces(): any {
     collections: Object.fromEntries(Object.keys(usedCollections).sort().map((k) => [k, { name: COLLECTIONS[k] ?? k, count: usedCollections[k] }])),
     lineups,
     pieces,
-    works: { total: cat.works.length, coverage: cover, list: cat.works.map((w: any) => [w.n, w.title, w.group, w.coverage]) },
+    works: { total: cat.works.length, coverage: cover, list: cat.works.map((w: any) => [w.n, w.title, w.group, w.coverage, w.pieces ?? null, w.movements ?? null, MOVEMENT_TOTALS[w.n] ?? null]) },
   };
 }
 
