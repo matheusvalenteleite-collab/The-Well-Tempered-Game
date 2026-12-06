@@ -23,9 +23,10 @@ Builds on S3 (the design) and S1 (the code today). Supersedes S3 where they diff
 ## 4. The commentary in Gould's manner (D1979)
 **The problem.** The sentences describe *this* run, so they cannot be things Gould said. Any sentence about the player's playing is newly written.
 
-**The lead's position, which differs a little from the coordinator's.** "Built only from verified, cited remarks, never invented words" cannot by itself produce a sentence about a particular run. The honest form has two parts, and the page keeps them visibly apart:
-- **(a) A describing sentence written in his manner,** from the voice sheet docs/coordinator/GOULD-VOICE.md §3: long and looping, with a dry hinge ("however", "I think"), a contrarian opening, and mock-pedantic words used half-seriously. It is never in quotation marks and is attributed as **"after Glenn Gould"**, not "— Glenn Gould". This is the same practice as the CPE Bach commentary (COORDINATOR.md §6), made explicit because Gould is a recent public figure.
-- **(b) Optionally, one verified quotation** where it genuinely fits, in quotation marks, with its source on a tap. Use only the items GOULD-VOICE.md §2 marks as verified, never the UNVERIFIED "state of wonder and serenity" line.
+**Amended by the owner (6 Dec): "i meant something freer."** The lines are freely written in Gould's manner, not limited to things he verifiably said.
+- **What they may do.** Use his wit and voice his known views on tempo, the pulse, counterpoint, the inner voices, the piano as against the harpsichord, and recording against the concert hall, applied to this run. For example, a remark that the player let the alto speak, or that the tempo would suit a studio rather than a hall. Style guide: docs/coordinator/GOULD-VOICE.md §3 (long and looping, a dry hinge, a contrarian opening, mock-pedantic words used half-seriously).
+- **The one guard.** They are presented as **"in the manner of Glenn Gould"**: never in quotation marks, never "— Glenn Gould", never as something he said. This is the same practice as the CPE Bach commentary (COORDINATOR.md §6).
+- **The optional quotation is dropped** unless the owner asks for it again. If it ever returns, it uses only items GOULD-VOICE.md §2 marks as verified, in quotation marks, with the source on a tap.
 
 **Where the content comes from.** Data the game already has: loudness by passage (subject entries against episodes), slides against hand-overs, the player's own ornaments, the tempo curve (where he slowed or pressed), and the bars mastered this run.
 
@@ -34,11 +35,9 @@ Builds on S3 (the design) and S1 (the code today). Supersedes S3 where they diff
 - The bank is written once, from the voice sheet, by an Opus session, since the owner will read it.
 - Every line is checked against GOULD-VOICE.md §4 ("What he would never say"):
   - no applause or contest talk;
-  - no "authenticity" creed;
-  - no claim that he heard the player;
-  - no invented feelings or anecdotes;
+  - no claim to be a real quotation, and no invented biographical anecdote presented as fact;
   - at most one "!".
-- **His stance fits the design:** describe, never grade. He disliked the concert as contest, so the lines never praise or blame a score.
+- **Opinion is allowed; grading is not.** A line may take a view of the playing as he might (a tempo he would have chosen, a voice he would have brought out). It never praises or blames the % or the best: he disliked the concert as contest.
 - **The owner approves the bank** on a reading page before it ships. That is a text change, not a sound change, but he chose the voice.
 - **Choosing the lines:** pick the three most marked facts of the run, each over a threshold; if none clears its threshold, show fewer. Never repeat the same line in two consecutive runs of one piece.
 
@@ -47,7 +46,7 @@ Builds on S3 (the design) and S1 (the code today). Supersedes S3 where they diff
 - Nothing ends a run early.
 - No banner text in play (extend T-WORDS, D1940, if built).
 - The mastery map only grows.
-- Every commentary line in the bank passes a word check: no quotation marks unless it is a listed verified quotation; no forbidden words (applause, authentic, I heard, ...).
+- Every commentary line in the bank passes a word check: no quotation marks; the attribution reads "in the manner of Glenn Gould"; no forbidden words (applause, ...).
 
 ## 6. Order of work
 1. The % and the removals (one builder).
