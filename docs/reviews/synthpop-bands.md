@@ -46,3 +46,19 @@ Owner's verdict on round 1 (via the coordinator): keep DARKWAVE and SYNTH POP, r
 Note: BERLIN SCHOOL's own voicing on the G minor fugue has 19 dB between its loudest and quietest voice (live today, not changed here); every voice still passes the masking test. Renders: `render.cjs` skips any item whose `.json` exists, so delete both `.f32` and `.json` before re-rendering. The A/B clips were rendered just before the climax was set to always play the chorus section; in play, a climax can now be one section fuller than the clip.
 
 **For the owner to decide:** do the round-2 SYNTH POP, DARKWAVE and the new drums (all three styles) go into the game.
+
+## Round 3 (6 Dec; Dnew-synthpop-bands-5)
+The genre expert's must-fix list (`docs/reviews/synthpop-bands-expert.md`), applied before the owner hears. Same page, now with a climax clip per style: https://claude.ai/artifact/H9Fa2AevFLPprHpMWTJeqf
+
+- **Sections:** a cut at a cadence needs at least 4 bars since the last (BERLIN SCHOOL 8, `phraseBars`); the fill (and crash) only when moving into a chorus. No more flipping every 2-4 bars on I/5 and I/4.
+- **DARKWAVE:** verse snare on 2 and 4 (no half time), even eighth hats, no open hat in the verse; the lead's vibrato removed.
+- **BERLIN SCHOOL:** no crash on cadences (`land: 0`), the chorus ride replaced by sixteenth hats, eighth hats in the verse.
+- **SYNTH POP:** the inner hook (spHook) has no dotted echo, the lead's echo is lighter; two-level eighth hats; hats and clap down 3 dB.
+- **Levels:** a new grid field `trim` takes hats, open hat, clap, crash and shaker down 3 dB in all three styles (BERLIN SCHOOL's toms too). For BERLIN SCHOOL this was not enough (margin 1.3 dB on the I/2 fugue; trimming the hats further gained only 0.3 dB, since kick and snare carry the stem and its quietest voice sits 19 dB under the loudest in today's voicing), so its whole kit came down 3 dB (`share` 4.4 to 3.1), kick and snare included. A judgement call against the "not kick and snare" advice; the alternative is raising BERLIN SCHOOL's quiet voice, which is a live sound.
+- **Climax clips:** SYNTH POP on I/2 bars 25-31, DARKWAVE on I/1 bars 20-27, BERLIN SCHOOL on I/16 bars 26-33 (A for the two bands has no drums: round 1 had none).
+
+**Machine check:** check 5 now asks for the drum stem 3 dB or more under the quietest voice, and 5b under it in at least 90% of the 250 ms windows where that voice sounds. **232 of 232 pass** (173 on the nine passages, 59 on the three climax clips). Margins now 4.8 to 13.3 dB (were as little as 1 dB).
+
+**Deferred expert items (not must-fix):** a DARKWAVE SLOW style keeping the half-time verse for slow pieces; SYNTH POP's chorus kick on all four beats; a thinner SYNTH POP lead; a third tom; DARKWAVE's layered snare.
+
+**For the owner to decide:** unchanged: do SYNTH POP, DARKWAVE and the new drums (all three styles) go into the game.

@@ -10,7 +10,8 @@
 // (4c) NO LINE MASKED (echoes, reverb, the other voices and the drums together): the rest of the mix = the full mix minus
 //      the voice alone; for >=70% of the voice's notes the voice is louder than the rest at one of its own first three
 //      harmonics (Goertzel over the note's first 200 ms);
-// (5) the drum stem (full mix minus the kit-off render) quieter than the quietest voice.
+// (5) the drum stem (full mix minus the kit-off render) 3 dB or more under the quietest voice; (5b) under it in >=90% of
+//     the 250 ms windows where that voice sounds.
 const fs = require('fs');
 const [dA, dB, out] = process.argv.slice(2), SR = 32000;
 const ITEMS = JSON.parse(process.env.ITEMS);
@@ -50,7 +51,7 @@ for (const [sound, piece, , , drums] of ITEMS) {
     let hf = 0, tot2 = 0; const N = 2048; for (let i0 = 0; i0 + N <= x.length; i0 += N * 4) for (let b = 1; b < N / 2; b += 8) { const p = gz(x, i0, N, b * SR / N); tot2 += p; if (b * SR / N > 6000) hf += p; }
     let nh = 0, nt = 0; for (const [on, end, midi] of sc) { const i0 = Math.round((on + 0.05) * SR), n = 4096; if (end - on < 0.18 || i0 + n > x.length) continue; const f0 = hz(midi); let tp = 0, hp = 0; for (let f = 100; f < 7000; f += 25) { const p = gz(x, i0, n, f), h = f / f0, near = Math.abs(h - Math.round(h)) * f0 < 0.06 * f0 && Math.round(h) >= 1; tp += p; if (near) hp += p; } nh += tp - hp; nt += tp; }
     const nonHarm = nt ? nh / nt : 0, pk = peak(x);
-    solo.push({ v, db: db(rms(x)), clear: ctot ? clear / ctot : 0 });
+    solo.push({ v, x, db: db(rms(x)), clear: ctot ? clear / ctot : 0 });
     say(item, v, '2 plays as notes alone: written pitch in top 3 for >=80% of notes, none silent', tot >= 3 && ok / tot >= 0.8 && silent === 0, `${ok}/${tot} (${(100 * ok / Math.max(1, tot)).toFixed(0)}%), silent ${silent}${bad.length ? '; e.g. ' + bad.slice(0, 4).join(', ') : ''}`);
     say(item, v, '2b little hiss (>6 kHz under 5%), no clipping', hf / tot2 < 0.05 && pk < 0.99, `hf ${(100 * hf / tot2).toFixed(2)}% peak ${pk.toFixed(2)}`);
     say(item, v, '2c not distorted into noise: off-harmonic energy under 60%', nonHarm < 0.6, `off-harmonic ${(100 * nonHarm).toFixed(0)}%`);
@@ -70,7 +71,15 @@ for (const [sound, piece, , , drums] of ITEMS) {
     // reported, not judged; 4c still judges every voice unmasked.
     const musicSame = drums && rms(sub(AN.m, ND.m)) / rms(AN.m) < 0.05;
     say(item, 'all', musicSame ? '4b mix peak <0.99 (voice levels as live, unchanged: reported only)' : '4b voice levels (solo) within 12 dB, mix peak <0.99', (musicSame || mx - mn <= 12) && peak(M.f) < 0.99, `solo dB ${lv.map((v) => v.toFixed(1))}; spread ${(mx - mn).toFixed(1)}; peak ${peak(M.f).toFixed(2)}`);
-    say(item, 'all', '5 drums under the band: drum stem quieter than the quietest voice', rms(stemB) < 10 ** (mn / 20), `drum stem ${db(rms(stemB)).toFixed(1)} dB (A ${db(rms(stemA)).toFixed(1)}), quietest voice ${mn.toFixed(1)}, music ${db(rms(ND.m)).toFixed(1)}`);
+    // Dnew-synthpop-bands-5 (the genre review: a 1 dB margin is too thin): at least 3 dB under the quietest voice.
+    say(item, 'all', '5 drums under the band: drum stem 3 dB or more under the quietest voice', rms(stemB) < 10 ** ((mn - 3) / 20), `drum stem ${db(rms(stemB)).toFixed(1)} dB (A ${db(rms(stemA)).toFixed(1)}), quietest voice ${mn.toFixed(1)}, margin ${(mn - db(rms(stemB))).toFixed(1)}, music ${db(rms(ND.m)).toFixed(1)}`);
+    // 5b: moment by moment (250 ms): where the quietest voice sounds, the drums under it in at least 90% of the windows.
+    const q = solo.find((s) => s.db === mn), W = SR / 4; let under = 0, n5 = 0, worst = -99;
+    for (let i0 = 0; i0 + W <= Math.min(q.x.length, stemB.length); i0 += W) {
+      const vq = db(rms(q.x, i0, W)); if (vq < mn - 12) continue;
+      const vd = db(rms(stemB, i0, W)); n5++; if (vd < vq) under++; worst = Math.max(worst, vd - vq);
+    }
+    say(item, 'all', '5b drums under the quietest voice while it sounds (250 ms windows, >=90%)', n5 > 0 && under / n5 >= 0.9, `${under}/${n5} windows under; worst drum excess ${worst.toFixed(1)} dB`);
   }
   summary[item] = { notes: counts.reduce((a, b) => a + b, 0), stemA: +db(rms(stemA)).toFixed(1), stemB: +db(rms(stemB)).toFixed(1), clear: solo.map((s) => Math.round(100 * s.clear)) };
 }

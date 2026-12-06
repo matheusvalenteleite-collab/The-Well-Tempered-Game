@@ -732,10 +732,10 @@ export const PATCHES = {
   spStrings: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: 8 }, { wave: "saw", detune: -8 }], filter: { freq: 4.5, q: 0.6 }, amp: { a: 0.015, d: 0.3, s: 0.85, r: 0.2 }, drift: { cents: 3, rate: 0.5 }, send: 0.26, level: 0.23, lane: "spStrings" }),
   spBell: P({ osc: [{ wave: "saw" }, { wave: "saw", detune: -7, gain: 0.8 }], filter: { freq: 2.2, q: 1, env: 2, envDecay: 0.3, poles: 2 }, amp: { a: 0.02, d: 0.5, s: 0.7, r: 0.12 }, send: 0.2, level: 0.3, one: {} }),
   spBass: P({ osc: [{ wave: "saw" }, { wave: "square", detune: -4, gain: 0.35 }], filter: { freq: 2, q: 1.6, env: 2.2, envDecay: 0.08, poles: 4 }, hp: 40, amp: { a: 0.002, d: 0.18, s: 0.5, r: 0.03 }, send: 0.02, level: 0.33, one: {}, lane: "spBass" }),
-  // DARKWAVE (round 2: towards Depeche Mode): a cold lead (a saw and a square, the filter half open, a vibrato late), its echo
+  // DARKWAVE (round 2: towards Depeche Mode): a cold lead (a saw and a square, the filter half open; Dnew-synthpop-bands-5: no vibrato, it holds dead straight), its echo
   // short and dark; a sampler's "aah"; a hard-synced middle voice; a metallic FM bell; a tight, sequenced bass. Nothing pulses
   // (a tremolo would read as notes struck again).
-  dwLead: P({ osc: [{ wave: "saw" }, { wave: "square", detune: 7, gain: 0.7 }], filter: { freq: 3, q: 2, env: 1.4, envDecay: 0.25, poles: 4 }, amp: { a: 0.006, d: 0.35, s: 0.75, r: 0.1 }, vib: { depth: 5, rate: 4.8, delay: 0.45 }, drift: { cents: 3, rate: 0.08 }, send: 0.16, level: 0.3, one: {}, lane: "dwLead" }),
+  dwLead: P({ osc: [{ wave: "saw" }, { wave: "square", detune: 7, gain: 0.7 }], filter: { freq: 3, q: 2, env: 1.4, envDecay: 0.25, poles: 4 }, amp: { a: 0.006, d: 0.35, s: 0.75, r: 0.1 }, drift: { cents: 3, rate: 0.08 }, send: 0.16, level: 0.3, one: {}, lane: "dwLead" }),
   dwChoir: P({ osc: [{ wave: "saw" }], vowel: [330, 760], breath: 0.1, amp: { a: 0.03, d: 0.2, s: 0.85, r: 0.16 }, send: 0.24, level: 0.62, lane: "dwPad" }),
   dwSync: P({ osc: [{ wave: "hardSync" }], filter: { freq: 3, q: 2, env: 1.6, envDecay: 0.16, poles: 2 }, amp: { a: 0.003, d: 0.3, s: 0.6, r: 0.07 }, send: 0.14, level: 0.3, one: {}, lane: "dwSync" }),
   dwBell: P({ osc: [{ wave: "sine" }], fm: { ratio: 3, index: 2.6, to: 0.3, time: 0.4 }, filter: { freq: 4200, hz: true, q: 0.5 }, amp: { a: 0.002, d: 0.5, s: 0.35, r: 0.1 }, send: 0.18, level: 0.4, one: {} }),

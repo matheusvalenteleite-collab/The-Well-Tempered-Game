@@ -84,6 +84,10 @@ export interface GridStyle {
   turn?: Partial<Record<"duple" | "triple" | "compound", Grid>>;
   /** Dnew-synthpop-bands-2: the arrival's crash (and the kick under it) on a cadence's downbeat, this firm (0: none). */
   land?: number;
+  /** Dnew-synthpop-bands-5: the fewest bars between section switches (drum-presets.ts phraseAt; 4 when unset). */
+  phraseBars?: number;
+  /** Dnew-synthpop-bands-5: pieces struck softer by this factor (the cymbals, hats and clap under the quietest voice; kick and snare kept). */
+  trim?: Partial<Record<KitPiece, number>>;
 }
 
 /** Dnew-synthpop-bands-2: where the fugue bar sits among the piece's phrases (drum-presets.ts phraseAt). */
@@ -351,20 +355,21 @@ export const GRIDS: Readonly<Record<string, GridStyle>> = {
   // CHORUS (B, every other phrase: the phrases cut at the piece's cadences): four on the floor, the open hat on every
   // off-beat, the cabasa in sixteenths. The bar before a cadence: a fill on the toms into the crash and kick of the arrival.
   synthpop: {
-    duple: g(4, 4, { kick: "#... ..x. X... ....|#... ..x. X..o ..x.", snare: ".... #... .... #...|.... #... .... #..-", clap: ".... x... .... x...|.... x... .... X...", hat: "xo-o xo-o xo-o xo..|xo-o xo-o xo-o xo-.", openhat: ".... .... .... ..o.|.... .... .... ....", shaker: "..o. ..o. ..o. ..o." }),
-    triple: g(3, 4, { kick: "#... .... ..x.|#... ..x. ....", snare: ".... #... ....|.... #... ..-.", clap: ".... x... ....", hat: "xo-o xo-o xo..|xo-o xo-o xo-o", openhat: ".... .... ..o.|.... .... ....", shaker: "..o. ..o. ..o." }),
-    compound: g(4, 3, { kick: "#.. ... X.x ...|#.. ..x X.. ..o", snare: "... #.. ... #..|... #.. ... #.-", clap: "... x.. ... x..", hat: "xo- xo- xo- xo.|xo- xo- xo- xo-", openhat: "... ... ... ..o|... ... ... ...", shaker: ".o. .o. .o. .o." }),
+    duple: g(4, 4, { kick: "#... ..x. X... ....|#... ..x. X..o ..x.", snare: ".... #... .... #...|.... #... .... #..-", clap: ".... x... .... x...|.... x... .... X...", hat: "X.x. X.x. X.x. X...|X.x. X.x. X.x. X-x-", openhat: ".... .... .... ..o.|.... .... .... ....", shaker: "..o. ..o. ..o. ..o." }),
+    triple: g(3, 4, { kick: "#... .... ..x.|#... ..x. ....", snare: ".... #... ....|.... #... ..-.", clap: ".... x... ....", hat: "X.x. X.x. X.x.|X.x. X.x. X-x-", openhat: ".... .... ..o.|.... .... ....", shaker: "..o. ..o. ..o." }),
+    compound: g(4, 3, { kick: "#.. ... X.x ...|#.. ..x X.. ..o", snare: "... #.. ... #..|... #.. ... #.-", clap: "... x.. ... x..", hat: "X.x X.x X.x X.x|X.x X.x X.x X-x", openhat: "... ... ... ..o|... ... ... ...", shaker: ".o. .o. .o. .o." }),
     b: {
       duple: g(4, 4, { kick: "#... X... #... X...|#... X... #..x X...", snare: ".... #... .... #...|.... #... .... #.-.", clap: ".... X... .... X...", hat: "x-.- x-.- x-.- x-.-", openhat: "..x. ..x. ..x. ..x.", shaker: "-o-o -o-o -o-o -o-o" }),
       triple: g(3, 4, { kick: "#... X... X...|#... X... X..x", snare: ".... #... ....|.... #... #...", clap: ".... X... ....", hat: "x-.- x-.- x-.-", openhat: "..x. ..x. ..x.", shaker: "-o-o -o-o -o-o" }),
       compound: g(4, 3, { kick: "#.. X.. #.. X..", snare: "... #.. ... #..", clap: "... X.. ... X..", hat: "x.- x.- x.- x.-", openhat: ".x. .x. .x. .x.", shaker: "-oo -oo -oo -oo" }),
     },
     turn: {
-      duple: g(4, 4, { kick: "#... .... ..x. ....", snare: ".... #... ..-o ....", clap: ".... x... .... ....", hat: "xo-o xo-o .... ....", tomHigh: ".... .... .... x.x.", tomLow: ".... .... .... ..xX" }),
-      triple: g(3, 4, { kick: "#... .... ....", snare: ".... #... ....", clap: ".... x... ....", hat: "xo-o xo.. ....", tomHigh: ".... ..o. x.x.", tomLow: ".... .... ..xX" }),
-      compound: g(4, 3, { kick: "#.. ... ... ...", snare: "... #.. .-o ...", clap: "... x.. ... ...", hat: "xo- xo- ... ...", tomHigh: "... ... ... x.x", tomLow: "... ... ... .xX" }),
+      duple: g(4, 4, { kick: "#... .... ..x. ....", snare: ".... #... ..-o ....", clap: ".... x... .... ....", hat: "X.x. X.x. .... ....", tomHigh: ".... .... .... x.x.", tomLow: ".... .... .... ..xX" }),
+      triple: g(3, 4, { kick: "#... .... ....", snare: ".... #... ....", clap: ".... x... ....", hat: "X.x. X... ....", tomHigh: ".... ..o. x.x.", tomLow: ".... .... ..xX" }),
+      compound: g(4, 3, { kick: "#.. ... ... ...", snare: "... #.. .-o ...", clap: "... x.. ... ...", hat: "X.x X.x ... ...", tomHigh: "... ... ... x.x", tomLow: "... ... ... .xX" }),
     },
     land: 0.5,
+    trim: { hat: 0.71, openhat: 0.71, clap: 0.71, crash: 0.71, shaker: 0.71 },
     bpm: [100, 128],
     climax: "crash",
     fill: "machine",
@@ -372,24 +377,25 @@ export const GRIDS: Readonly<Record<string, GridStyle>> = {
     share: 5.5,
   },
   // Dnew-synthpop-bands-3, DARKWAVE (Depeche Mode, Some Great Reward to Black Celebration: sampled and industrial hits).
-  // VERSE (A): half-time, the gated snare on 3, the kick pushing around it, metal struck (the rim: the clank) off the beat,
-  // closed hats with ghosts. CHORUS (B): the backbeat doubled to 2 and 4 with the clap, the kick on the off-sixteenths, the
+  // VERSE (A): the gated snare on 2 and 4 (Dnew-synthpop-bands-5: no half time), the kick pushing around it, metal struck (the rim: the clank) off the beat,
+  // flat eighth hats. CHORUS (B): the backbeat with the clap, the kick on the off-sixteenths, the
   // clank answering. The bar before a cadence: the metal toms rolling down into the arrival's crash.
   darkwave: {
-    duple: g(4, 4, { kick: "#... .... ..x. ...o|#... ...x ..x. ....", snare: ".... .... #... ....|.... .... #... ..-.", rim: ".... ..x. .... ....|.... ..x. .... x...", hat: "x.o- x.o- x.o- x.o-|x.o- x.o- x.o- x...", openhat: ".... .... .... ....|.... .... .... ..o.", tomLow: ".... .... .... ....|.... .... .... o..." }),
-    triple: g(3, 4, { kick: "#... .... ..x.|#... ...x ....", snare: ".... #... ....|.... #... ..-.", rim: ".... .... x...|..x. .... x...", hat: "x.o- x.o- x.o-|x.o- x.o- x...", openhat: ".... .... ....|.... .... ..o." }),
-    compound: g(4, 3, { kick: "#.. ... ..x ...|#.. ..x ... ..o", snare: "... ... #.. ...|... ... #.. .-.", rim: "... .x. ... ...|... .x. ... x..", hat: "xo- xo- xo- xo-|xo- xo- xo- x..", openhat: "... ... ... ...|... ... ... ..o" }),
+    duple: g(4, 4, { kick: "#... .... ..x. ...o|#... ...x ..x. ...o", snare: ".... #... .... #...|.... #... .... #..-", rim: ".... ..x. .... ....|.... ..x. .... x...", hat: "x.x. x.x. x.x. x.x.", tomLow: ".... .... .... ....|.... .... .... o..." }),
+    triple: g(3, 4, { kick: "#... .... ..x.|#... ...x ....", snare: ".... #... ....|.... #... ..-.", rim: ".... .... x...|..x. .... x...", hat: "x.x. x.x. x.x." }),
+    compound: g(4, 3, { kick: "#.. ... ..x ...|#.. ..x ... ..o", snare: "... #.. ... #..|... #.. ... #.-", rim: "... .x. ... ...|... .x. ... x..", hat: "x.x x.x x.x x.x" }),
     b: {
-      duple: g(4, 4, { kick: "#... ..x. #... ..x.|#... ..x. #.x. ....", snare: ".... #... .... #...|.... #... .... #..-", clap: ".... x... .... x...", rim: "..o. .... ..o. ....|..o. .... ..x. ..o.", hat: "x-x- x-x- x-x- x-x-", shaker: "...o ...o ...o ...o" }),
+      duple: g(4, 4, { kick: "#... ..x. #... ..x.|#... ..x. #.x. ....", snare: ".... #... .... #...|.... #... .... #..-", clap: ".... x... .... x...", rim: "..o. .... ..o. ....|..o. .... ..x. ..o.", hat: "x-x- x-x- x-x- x-x-", openhat: ".... .... .... ....|.... .... .... ..x.", shaker: "...o ...o ...o ...o" }),
       triple: g(3, 4, { kick: "#... ..x. #...|#... ..x. ..x.", snare: ".... #... #...", clap: ".... x... x...", rim: "..o. .... ..o.", hat: "x-x- x-x- x-x-" }),
       compound: g(4, 3, { kick: "#.. ..x #.. ..x", snare: "... #.. ... #..", clap: "... x.. ... x..", rim: ".o. ... .o. ...", hat: "x-x x-x x-x x-x" }),
     },
     turn: {
-      duple: g(4, 4, { kick: "#... .... #.#. ....", snare: ".... .... #... ....", rim: ".... ..x. .... ....", hat: "x.o- x.o- .... ....", tomHigh: ".... .... .... x.x.", tomLow: ".... .... .... ..xX" }),
-      triple: g(3, 4, { kick: "#... .... ....", snare: ".... #... ....", hat: "x.o- x... ....", tomHigh: ".... .... x.x.", tomLow: ".... .... ..xX" }),
-      compound: g(4, 3, { kick: "#.. ... #.. ...", snare: "... ... #.. ...", hat: "xo- xo- ... ...", tomHigh: "... ... ... x.x", tomLow: "... ... ... .xX" }),
+      duple: g(4, 4, { kick: "#... .... #.#. ....", snare: ".... .... #... ....", rim: ".... ..x. .... ....", hat: "x.x. x.x. .... ....", tomHigh: ".... .... .... x.x.", tomLow: ".... .... .... ..xX" }),
+      triple: g(3, 4, { kick: "#... .... ....", snare: ".... #... ....", hat: "x.x. x... ....", tomHigh: ".... .... x.x.", tomLow: ".... .... ..xX" }),
+      compound: g(4, 3, { kick: "#.. ... #.. ...", snare: "... ... #.. ...", hat: "x.x x.x ... ...", tomHigh: "... ... ... x.x", tomLow: "... ... ... .xX" }),
     },
     land: 0.45,
+    trim: { hat: 0.71, openhat: 0.71, clap: 0.71, crash: 0.71, shaker: 0.71 },
     bpm: [64, 96],
     climax: "open",
     fill: "machine",
@@ -399,28 +405,30 @@ export const GRIDS: Readonly<Record<string, GridStyle>> = {
     share: 6.5,
   },
   // Dnew-synthpop-bands-3, BERLIN (BERLIN SCHOOL's own: Tangerine Dream's and Klaus Schulze's electronic drums under the
-  // sequencers): the sixteenth hats running with the sequence, the kick syncopated against it, a soft backbeat; the second
-  // section the toms answering in the gaps and the ride for the hats; the bar before a cadence a roll down the toms.
+  // sequencers): eighth hats (sixteenths in the second section), the kick syncopated against the sequence, a soft backbeat; the second
+  // section the toms answering in the gaps (no ride, no crash: Dnew-synthpop-bands-5); sections 8 bars at least, a roll down the toms before the second.
   berlin: {
-    duple: g(4, 4, { kick: "#... ..x. ..x. ....|#... ..x. ..x. ..o.", snare: ".... x... .... x...|.... x... .... x.-.", hat: "xoxo Xoxo xoxo Xoxo", openhat: ".... .... .... ....|.... .... .... ...o" }),
-    triple: g(3, 4, { kick: "#... ..x. ....|#... .... ..x.", snare: ".... x... ....|.... x... ..-.", hat: "xoxo Xoxo xoxo" }),
-    compound: g(4, 3, { kick: "#.. .x. ..x ...|#.. .x. ... ..o", snare: "... x.. ... x..", hat: "xoo Xoo xoo Xoo" }),
+    duple: g(4, 4, { kick: "#... ..x. ..x. ....|#... ..x. ..x. ..o.", snare: ".... x... .... x...|.... x... .... x.-.", hat: "x.x. X.x. x.x. X.x.", openhat: ".... .... .... ....|.... .... .... ...o" }),
+    triple: g(3, 4, { kick: "#... ..x. ....|#... .... ..x.", snare: ".... x... ....|.... x... ..-.", hat: "x.x. X.x. x.x." }),
+    compound: g(4, 3, { kick: "#.. .x. ..x ...|#.. .x. ... ..o", snare: "... x.. ... x..", hat: "x.. X.. x.. X.." }),
     b: {
-      duple: g(4, 4, { kick: "#... ..x. #... ..x.|#..x ..x. #... ....", snare: ".... x... .... x...", ride: "x.o. x.o. x.o. x.o.", hat: ".o.o .o.o .o.o .o.o", tomHigh: ".... .... ...o ....|.... .... .... ..o.", tomLow: ".... ...o .... ....|.... .... .... o..." }),
-      triple: g(3, 4, { kick: "#... ..x. ....|#..x .... ..x.", snare: ".... x... ....", ride: "x.o. x.o. x.o.", hat: ".o.o .o.o .o.o", tomHigh: ".... .... ...o|.... .... ..o." }),
-      compound: g(4, 3, { kick: "#.. .x. #.. .x.", snare: "... x.. ... x..", ride: "x.o x.o x.o x.o", hat: ".o. .o. .o. .o.", tomHigh: "... ... ..o ...|... ... ... .o.", tomLow: "... ..o ... ...|... ... ... o.." }),
+      duple: g(4, 4, { kick: "#... ..x. #... ..x.|#..x ..x. #... ....", snare: ".... x... .... x...", hat: "xoxo Xoxo xoxo Xoxo", tomHigh: ".... .... ...o ....|.... .... .... ..o.", tomLow: ".... ...o .... ....|.... .... .... o..." }),
+      triple: g(3, 4, { kick: "#... ..x. ....|#..x .... ..x.", snare: ".... x... ....", hat: "xoxo Xoxo xoxo", tomHigh: ".... .... ...o|.... .... ..o." }),
+      compound: g(4, 3, { kick: "#.. .x. #.. .x.", snare: "... x.. ... x..", hat: "xoo Xoo xoo Xoo", tomHigh: "... ... ..o ...|... ... ... .o.", tomLow: "... ..o ... ...|... ... ... o.." }),
     },
     turn: {
-      duple: g(4, 4, { kick: "#... .... ..x. ....", snare: ".... x... ..-o ....", hat: "xoxo Xoxo .... ....", tomHigh: ".... .... .... x.x.", tomLow: ".... .... .... ..xX" }),
-      triple: g(3, 4, { kick: "#... .... ....", snare: ".... x... ....", hat: "xoxo xo.. ....", tomHigh: ".... ..o. x.x.", tomLow: ".... .... ..xX" }),
-      compound: g(4, 3, { kick: "#.. ... ... ...", snare: "... x.. .-o ...", hat: "xoo xoo ... ...", tomHigh: "... ... ... x.x", tomLow: "... ... ... .xX" }),
+      duple: g(4, 4, { kick: "#... .... ..x. ....", snare: ".... x... ..-o ....", hat: "x.x. X.x. .... ....", tomHigh: ".... .... .... x.x.", tomLow: ".... .... .... ..xX" }),
+      triple: g(3, 4, { kick: "#... .... ....", snare: ".... x... ....", hat: "x.x. x... ....", tomHigh: ".... ..o. x.x.", tomLow: ".... .... ..xX" }),
+      compound: g(4, 3, { kick: "#.. ... ... ...", snare: "... x.. .-o ...", hat: "x.. x.. ... ...", tomHigh: "... ... ... x.x", tomLow: "... ... ... .xX" }),
     },
-    land: 0.42,
+    land: 0,
+    phraseBars: 8,
+    trim: { hat: 0.71, openhat: 0.71, crash: 0.71, tomHigh: 0.71, tomLow: 0.71 },
     bpm: [100, 132],
     climax: "open",
     fill: "machine",
     kit: "synth",
-    share: 4.4,
+    share: 3.1,
   },
 
   // LINNDRUM (80s synth-pop): the big snare with the clap on the backbeat, the sixteenth hats, the kick on 1, 3 and its push.
@@ -704,6 +712,7 @@ export function gridBeat(st: GridStyle, b: number, per: number, compound: boolea
     }
   }
   // No piece struck twice closer than GRID_STEP_S (a climax's added stroke against the written one): the louder kept.
+  if (st.trim) for (const h of out) h.vel *= st.trim[h.piece] ?? 1;
   out.sort((a, b) => a.at - b.at || b.vel - a.vel);
   const last = new Map<KitPiece, GridHit>();
   return out.filter((h) => {

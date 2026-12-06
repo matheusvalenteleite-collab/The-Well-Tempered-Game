@@ -1009,8 +1009,8 @@ export const SYNTH_BAND_CHAINS = {
   synthPop: {
     band: "synthPop",
     lanes: {
-      spLead: [{ kind: "eq", bands: [{ type: "peaking", hz: 2000, db: 1.5, q: 1 }, { type: "lowpass", hz: 7000, q: 0.6 }] }, { kind: "place", pan: -0.2 }, { kind: "echo", time: 0.36, beats: 0.75, feedback: 0.22, hp: 400, lp: 2800, mix: 0.14, pan: 0.4 }],
-      spHook: [{ kind: "adt", delay: 0.014, depth: 0.003, rate: 0.7, spread: 0.5, level: 0.7 }, { kind: "eq", bands: [{ type: "lowpass", hz: 6000, q: 0.6 }] }, { kind: "echo", time: 0.36, beats: 0.75, feedback: 0.2, hp: 400, lp: 3000, mix: 0.12, pan: -0.4 }],
+      spLead: [{ kind: "eq", bands: [{ type: "peaking", hz: 2000, db: 1.5, q: 1 }, { type: "lowpass", hz: 7000, q: 0.6 }] }, { kind: "place", pan: -0.2 }, { kind: "echo", time: 0.36, beats: 0.75, feedback: 0.15, hp: 400, lp: 2800, mix: 0.09, pan: 0.4 }],
+      spHook: [{ kind: "adt", delay: 0.014, depth: 0.003, rate: 0.7, spread: 0.5, level: 0.7 }, { kind: "eq", bands: [{ type: "lowpass", hz: 6000, q: 0.6 }] }],
       spStrings: [{ kind: "adt", delay: 0.02, depth: 0.004, rate: 0.5, spread: 0.6, level: 0.8 }, { kind: "eq", bands: [{ type: "lowpass", hz: 6000, q: 0.6 }] }],
       spBass: [{ kind: "eq", bands: [{ type: "peaking", hz: 800, db: 2, q: 1 }] }],
     },

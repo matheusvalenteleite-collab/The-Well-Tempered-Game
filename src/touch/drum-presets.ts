@@ -623,9 +623,14 @@ function outStrokes(style: FillVoice, beatS: number, g: number, p: { tonic: numb
 
 /** Dnew-synthpop-bands-2: the bars where the piece's cadences arrive (memo by piece and bar length), counted as patternHits counts bars. */
 const cadMemo = new Map<string, number[]>();
-/** The phrase a fugue bar is in (a programmed style's sections and turnarounds): cut at the cadences (two bars apart at least), else every 8 bars. */
-export function phraseAt(piece: string | undefined, bar: number, barTicks: number, off: number): GridPhrase {
-  const key = `${piece}|${barTicks}|${off}`;
+/**
+ * The phrase a fugue bar is in (a programmed style's sections and turnarounds): cut at the cadences at least `minBars`
+ * apart (Dnew-synthpop-bands-5: 4 bars, BERLIN 8; no verse and chorus flipping every 2 bars, as I/4 and I/5 did), else
+ * every max(8, minBars) bars. The turnaround (fill) and the landing only where a verse turns to a chorus (an odd section
+ * begins): a fill every 8 bars at most.
+ */
+export function phraseAt(piece: string | undefined, bar: number, barTicks: number, off: number, minBars = 4): GridPhrase {
+  const key = `${piece}|${barTicks}|${off}|${minBars}`;
   let arr = cadMemo.get(key);
   if (!arr) {
     arr = [];
@@ -633,14 +638,23 @@ export function phraseAt(piece: string | undefined, bar: number, barTicks: numbe
     const cads = (f && f.id === piece ? f.cadences : undefined) ?? [];
     for (const c of cads) {
       const cb = Math.floor((c.on - off) / Math.max(1, barTicks) + 1e-6) + (off >= barTicks / 2 ? 1 : 0);
-      if (cb >= 2 && (!arr.length || cb - arr[arr.length - 1] >= 2)) arr.push(cb);
+      if (cb >= minBars && cb - (arr.length ? arr[arr.length - 1] : 0) >= minBars) arr.push(cb);
     }
     cadMemo.set(key, arr);
   }
-  if (!arr.length) return { section: Math.floor(bar / 8), turn: bar % 8 === 7, land: bar > 0 && bar % 8 === 0 };
+  if (!arr.length) {
+    const n = Math.max(8, minBars);
+    const s = Math.floor(bar / n);
+    return { section: s, turn: bar % n === n - 1 && s % 2 === 0, land: bar > 0 && bar % n === 0 && s % 2 === 1 };
+  }
   let section = 0;
   for (const cb of arr) if (cb <= bar) section++;
-  return { section, turn: arr.includes(bar + 1), land: arr.includes(bar) };
+  // arr[j] starts section j + 1: a chorus (odd) when j is even.
+  const toChorus = (b: number) => {
+    const j = arr!.indexOf(b);
+    return j >= 0 && j % 2 === 0;
+  };
+  return { section, turn: toChorus(bar + 1), land: toChorus(bar) };
 }
 
 /** A beat of the zone's pattern. */
@@ -663,7 +677,7 @@ function patternHits(style: KitStyle, cx: KitContext, kind: FormKind, g: number,
   if (grid) {
     const bar = Math.max(0, Math.floor((cx.tick - b * cx.beat) / Math.max(1, cx.form.barTicks) + 0.5));
     const bt = Math.max(1, cx.form.barTicks);
-    const phrase = grid.b || grid.turn || grid.land ? phraseAt(cx.piece, bar, bt, (((cx.tick - b * cx.beat) % bt) + bt) % bt) : undefined;
+    const phrase = grid.b || grid.turn || grid.land ? phraseAt(cx.piece, bar, bt, (((cx.tick - b * cx.beat) % bt) + bt) % bt, grid.phraseBars) : undefined;
     for (const h of gridBeat(grid, b, per, compound, beatS, bar, kind, top, feelBeatS(cx), phrase)) hit(h.piece, h.at, h.vel);
     return out;
   }
