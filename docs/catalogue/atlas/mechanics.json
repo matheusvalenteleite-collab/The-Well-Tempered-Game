@@ -1,0 +1,2930 @@
+{
+ "mechanics": [
+  {
+   "key": "timing",
+   "group": "TIMING UNITS",
+   "groupText": "How the timing windows scale with the tempo",
+   "label": "Timing units",
+   "text": "ABSOLUTE (the earlier game's, preset A): every window in ms as set, at any tempo. RELATIVE: each window marked RELATIVE ↔ is as set when the notes are the reference time between notes apart and scales with the time between them: set × clamp(time between notes, KNEE, 2 × REFERENCE) / REFERENCE, never under RELATIVE FLOOR. The double contact stays in ms (a thumb's own motion).",
+   "kind": "choice",
+   "default": "relative",
+   "classic": "absolute",
+   "file": "src/bench/mechanics.ts",
+   "line": 25,
+   "d": [
+    "D329"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "absolute",
+     "label": "ABSOLUTE (WTC 1.51's)"
+    },
+    {
+     "value": "relative",
+     "label": "RELATIVE to the time between notes (the game's)"
+    }
+   ]
+  },
+  {
+   "key": "refIoiMs",
+   "group": "TIMING UNITS",
+   "groupText": "How the timing windows scale with the tempo",
+   "label": "Reference IOI",
+   "text": "RELATIVE: the time between notes at which every window is as set (II/18's quaver at 83 bpm: 361 ms, so RELATIVE equals today's values there).",
+   "kind": "number",
+   "default": "360",
+   "classic": "360",
+   "file": "src/bench/mechanics.ts",
+   "line": 27,
+   "d": [],
+   "onPage": false,
+   "min": 150,
+   "max": 1000,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "kneeIoiMs",
+   "group": "TIMING UNITS",
+   "groupText": "How the timing windows scale with the tempo",
+   "label": "Knee",
+   "text": "RELATIVE: faster than this the windows stop shrinking (timing is judged roughly in proportion above about 250 ms between notes and in fixed ms below: Friberg and Sundberg 1995).",
+   "kind": "number",
+   "default": "250",
+   "classic": "250",
+   "file": "src/bench/mechanics.ts",
+   "line": 29,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 500,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "relFloorMs",
+   "group": "TIMING UNITS",
+   "groupText": "How the timing windows scale with the tempo",
+   "label": "Relative floor",
+   "text": "RELATIVE: no window narrower than this (touches arrive in 16 ms frames; the sound's own jitter), unless set narrower.",
+   "kind": "number",
+   "default": "30",
+   "classic": "30",
+   "file": "src/bench/mechanics.ts",
+   "line": 31,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 80,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "ownFreshBeats",
+   "group": "TIMING UNITS",
+   "groupText": "How the timing windows scale with the tempo",
+   "label": "Last touch counts for (beats)",
+   "text": "RELATIVE: a thumb's last touch is its reference for this many beats (ABSOLUTE: LADDER › Last touch counts for, in seconds)…",
+   "kind": "number",
+   "default": "3",
+   "classic": "3",
+   "file": "src/bench/mechanics.ts",
+   "line": 33,
+   "d": [],
+   "onPage": false,
+   "min": 0.5,
+   "max": 8,
+   "step": 0.5,
+   "unit": "beats"
+  },
+  {
+   "key": "ownFreshMinS",
+   "group": "TIMING UNITS",
+   "groupText": "How the timing windows scale with the tempo",
+   "label": "…at least",
+   "text": "…and never less than this.",
+   "kind": "number",
+   "default": "1.5",
+   "classic": "1.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 35,
+   "d": [],
+   "onPage": false,
+   "min": 0.5,
+   "max": 5,
+   "step": 0.5,
+   "unit": "s"
+  },
+  {
+   "key": "earlyMs",
+   "group": "TIMING",
+   "groupText": "How near its time a touch must land to take a note",
+   "label": "Early window",
+   "text": "How early a touch may take a note. RELATIVE: × the passage's usual time between notes (its median) / REFERENCE.",
+   "kind": "number",
+   "default": "250",
+   "classic": "250",
+   "file": "src/bench/mechanics.ts",
+   "line": 38,
+   "d": [],
+   "onPage": false,
+   "min": 40,
+   "max": 400,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "lateMs",
+   "group": "TIMING",
+   "groupText": "How near its time a touch must land to take a note",
+   "label": "Late window",
+   "text": "How late a touch may take a note. RELATIVE: × the passage's median time between notes / REFERENCE.",
+   "kind": "number",
+   "default": "250",
+   "classic": "250",
+   "file": "src/bench/mechanics.ts",
+   "line": 40,
+   "d": [],
+   "onPage": false,
+   "min": 40,
+   "max": 400,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "splitHalfway",
+   "group": "TIMING",
+   "groupText": "How near its time a touch must land to take a note",
+   "label": "Split windows halfway",
+   "text": "A note's window stops halfway to its neighbours (), so one touch never takes the next note.",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 42,
+   "d": [
+    "D290"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "splitFloorMs",
+   "group": "TIMING",
+   "groupText": "How near its time a touch must land to take a note",
+   "label": "Split floor",
+   "text": "The narrowest a split window gets on either side. RELATIVE: × the passage's median time between notes / REFERENCE.",
+   "kind": "number",
+   "default": "60",
+   "classic": "60",
+   "file": "src/bench/mechanics.ts",
+   "line": 44,
+   "d": [],
+   "onPage": false,
+   "min": 20,
+   "max": 200,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "perfectMs",
+   "group": "TIMING",
+   "groupText": "How near its time a touch must land to take a note",
+   "label": "PERFECT within",
+   "text": "A right note this near its time scores PERFECT, else GOOD. RELATIVE: × the note's own time to its nearer neighbour / REFERENCE (70 ms at 361 ms: 19%; 49 ms at 250 ms and faster).",
+   "kind": "number",
+   "default": "70",
+   "classic": "70",
+   "file": "src/bench/mechanics.ts",
+   "line": 46,
+   "d": [],
+   "onPage": false,
+   "min": 20,
+   "max": 200,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "doubleMs",
+   "group": "TIMING",
+   "groupText": "How near its time a touch must land to take a note",
+   "label": "Double contact",
+   "text": "A second contact this soon after a strike is ignored (a rolling thumb). Always in ms.",
+   "kind": "number",
+   "default": "40",
+   "classic": "120",
+   "file": "src/bench/mechanics.ts",
+   "line": 48,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 300,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "doubleSameThumb",
+   "group": "TIMING",
+   "groupText": "How near its time a touch must land to take a note",
+   "label": "Double: the same thumb only",
+   "text": "only the thumb that struck the note, landing again within the double contact, is a double; the other thumb's landing is judged for itself (on, the game's since ; off, the earlier game's: any thumb).",
+   "kind": "bool",
+   "default": "on",
+   "classic": "off",
+   "file": "src/bench/mechanics.ts",
+   "line": 50,
+   "d": [
+    "D329"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "btEarlyMs",
+   "group": "TIMING",
+   "groupText": "How near its time a touch must land to take a note",
+   "label": "Bluetooth: extra early",
+   "text": "BLUETOOTH MODE widens the window early by this.",
+   "kind": "number",
+   "default": "20",
+   "classic": "20",
+   "file": "src/bench/mechanics.ts",
+   "line": 52,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "btLateMs",
+   "group": "TIMING",
+   "groupText": "How near its time a touch must land to take a note",
+   "label": "Bluetooth: extra late",
+   "text": "BLUETOOTH MODE widens the window late by this.",
+   "kind": "number",
+   "default": "25",
+   "classic": "25",
+   "file": "src/bench/mechanics.ts",
+   "line": 53,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "boxZoom",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Box zoom",
+   "text": "AUTO (the game's): the bars shown chosen once per round so the voice's typical note is about 1/18 of the box (1.5 to 4 bars, at least 3 s ahead); the rows narrowed, rarely and eased over 1.3 s while the thumbs are still, where the next 4 bars use under 70% of the range (never under 60% of the piece's, never clipping). OFF: the whole piece over three bars (). Applies from the next round.",
+   "kind": "choice",
+   "default": "auto",
+   "classic": "auto",
+   "file": "src/bench/mechanics.ts",
+   "line": 58,
+   "d": [
+    "D377",
+    "D247"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "auto",
+     "label": "AUTO (the game's)"
+    },
+    {
+     "value": "off",
+     "label": "OFF (D247: the whole piece, 3 bars)"
+    }
+   ]
+  },
+  {
+   "key": "directionRef",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Direction measured from",
+   "text": "Where a thumb's move is measured from.",
+   "kind": "choice",
+   "default": "own",
+   "classic": "own",
+   "file": "src/bench/mechanics.ts",
+   "line": 63,
+   "d": [],
+   "onPage": false,
+   "options": [
+    {
+     "value": "own",
+     "label": "Its own last touch"
+    },
+    {
+     "value": "either",
+     "label": "Or the note the other thumb holds (D318)"
+    }
+   ]
+  },
+  {
+   "key": "ladderRowMin",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Smallest row",
+   "text": "Rows are the box's step height, never smaller than this; the other LADDER sizes are in rows.",
+   "kind": "number",
+   "default": "18",
+   "classic": "18",
+   "file": "src/bench/mechanics.ts",
+   "line": 56,
+   "d": [],
+   "onPage": false,
+   "min": 8,
+   "max": 40,
+   "step": 1,
+   "unit": "px"
+  },
+  {
+   "key": "ownFreshS",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Last touch counts for",
+   "text": "After this long (or after a slide) a thumb's next touch is free. RELATIVE: TIMING UNITS › Last touch counts for (beats) instead.",
+   "kind": "number",
+   "default": "3",
+   "classic": "3",
+   "file": "src/bench/mechanics.ts",
+   "line": 65,
+   "d": [],
+   "onPage": false,
+   "min": 0.5,
+   "max": 10,
+   "step": 0.5,
+   "unit": "s"
+  },
+  {
+   "key": "repeatRows",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Repeat band",
+   "text": "A repeated note: within this many rows of the last touch.",
+   "kind": "number",
+   "default": "2.5",
+   "classic": "2.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 67,
+   "d": [],
+   "onPage": false,
+   "min": 0.5,
+   "max": 6,
+   "step": 0.25,
+   "unit": "rows"
+  },
+  {
+   "key": "stepLeewayRows",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Step leeway",
+   "text": "A step or third may land this many rows the wrong way.",
+   "kind": "number",
+   "default": "1",
+   "classic": "1",
+   "file": "src/bench/mechanics.ts",
+   "line": 69,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 3,
+   "step": 0.25,
+   "unit": "rows"
+  },
+  {
+   "key": "leapRows",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Leap needs",
+   "text": "A fourth or more: at least this many rows the right way.",
+   "kind": "number",
+   "default": "0.5",
+   "classic": "0.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 71,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 3,
+   "step": 0.05,
+   "unit": "rows"
+  },
+  {
+   "key": "travelMin",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Line travel (TRAVEL_MIN)",
+   "text": "Over a fourth or more of the line, the thumb must have moved this many rows the right way.",
+   "kind": "number",
+   "default": "0.25",
+   "classic": "0.25",
+   "file": "src/bench/mechanics.ts",
+   "line": 73,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "unit": "rows"
+  },
+  {
+   "key": "runs",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Fast runs",
+   "text": "STRICT (the earlier game's): each landing judged from its own thumb's last touch, and the line's travel. LENIENT: inside a run (RUN NOTES or more stepwise one way, each less than RUN time between notes after the one before) a landing is right if it goes the run's way, or level within the step leeway, from EITHER thumb's last touch; no line travel; at the run's last note the landings' fitted travel must go the run's way by RUN TRAVEL: RUN ✓, or RUN ✗ and the notes right only by the run rule re-judged WRONG (points taken back).",
+   "kind": "choice",
+   "default": "lenient",
+   "classic": "strict",
+   "file": "src/bench/mechanics.ts",
+   "line": 83,
+   "d": [
+    "D332"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "strict",
+     "label": "STRICT (WTC 1.51's)"
+    },
+    {
+     "value": "lenient",
+     "label": "LENIENT inside fast runs (the game's)"
+    }
+   ]
+  },
+  {
+   "key": "runMinNotes",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Run: at least",
+   "text": "a run is this many notes or more, each a step the same way.",
+   "kind": "number",
+   "default": "4",
+   "classic": "4",
+   "file": "src/bench/mechanics.ts",
+   "line": 85,
+   "d": [
+    "D332"
+   ],
+   "onPage": false,
+   "min": 3,
+   "max": 12,
+   "step": 1,
+   "unit": "notes"
+  },
+  {
+   "key": "runIoiMs",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Run: notes closer than",
+   "text": "each note of a run follows the one before by less than this (at the written tempo).",
+   "kind": "number",
+   "default": "200",
+   "classic": "200",
+   "file": "src/bench/mechanics.ts",
+   "line": 87,
+   "d": [
+    "D332"
+   ],
+   "onPage": false,
+   "min": 80,
+   "max": 400,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "runTravelRows",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Run: travel at least",
+   "text": "LENIENT: at a run's last note the thumbs' landings over it, fitted by a straight line (height against time), must travel the run's way at least this many drawn rows per step it spans (a row is a staff step as drawn); else RUN ✗ and every note right only by the run rule is re-judged WRONG (its points taken back, a slip).",
+   "kind": "number",
+   "default": "0.5",
+   "classic": "0.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 89,
+   "d": [
+    "D332"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 1.5,
+   "step": 0.05,
+   "unit": "rows/step"
+  },
+  {
+   "key": "runOtherThumb",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Run: either thumb",
+   "text": "'s leniency inside a run: a landing right if it goes the run's way from EITHER thumb's last touch (on, ), or from its own thumb's only (off: the game's since fast passages a little stricter).",
+   "kind": "bool",
+   "default": "off",
+   "classic": "off",
+   "file": "src/bench/mechanics.ts",
+   "line": 100,
+   "d": [
+    "D332",
+    "D369"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "runOwnShare",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Run: own rule at least",
+   "text": "(the owner: fast passages \"a little bit more difficult … without simply reverting\"): RUN ✓ also needs at least this share of the run's struck notes right by the ladder's own rule (each thumb judged from its own last touch, with the line's travel), not by the run's leniency alone; else RUN ✗ and the notes right only by leniency are re-judged WRONG. 0: 's rule. The owner's logs: 8.3% of run notes wrong, strict 16.7%, the game's (0.85, either thumb off) 12.8%.",
+   "kind": "number",
+   "default": "0.85",
+   "classic": "0.85",
+   "file": "src/bench/mechanics.ts",
+   "line": 98,
+   "d": [
+    "D369",
+    "D332"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "runTravelMaxRows",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Run: travel at most",
+   "text": "LENIENT: …and at most this many drawn rows per step it spans: landings flung far beyond the run's drawn distance are no run played (random taps fit large travels either way): RUN ✗.",
+   "kind": "number",
+   "default": "2",
+   "classic": "2",
+   "file": "src/bench/mechanics.ts",
+   "line": 91,
+   "d": [
+    "D332"
+   ],
+   "onPage": false,
+   "min": 1,
+   "max": 6,
+   "step": 0.25,
+   "unit": "rows/step"
+  },
+  {
+   "key": "edgeShare",
+   "group": "LADDER",
+   "groupText": "How a thumb's move up or down is judged",
+   "label": "Bar end (EDGE_SHARE)",
+   "text": "A thumb that travelled into the bar's end (this share of its height) may stay there.",
+   "kind": "number",
+   "default": "0.12",
+   "classic": "0.12",
+   "file": "src/bench/mechanics.ts",
+   "line": 75,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 0.4,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "touchTolerance",
+   "group": "INTENTION",
+   "groupText": "Reading what the player meant",
+   "label": "Touch tolerance",
+   "text": "a note's hold within this share of the player's recent holds (same note value) is consistent: ARTICULATION credited, whatever the touch.",
+   "kind": "number",
+   "default": "0.15",
+   "classic": "0.15",
+   "file": "src/bench/mechanics.ts",
+   "line": 321,
+   "d": [
+    "D325"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 0.6,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "artCap",
+   "group": "INTENTION",
+   "groupText": "Reading what the player meant",
+   "label": "Articulation cap",
+   "text": "articulation's points at most this share of the run's.",
+   "kind": "number",
+   "default": "0.3",
+   "classic": "0.3",
+   "file": "src/bench/mechanics.ts",
+   "line": 323,
+   "d": [
+    "D325"
+   ],
+   "onPage": false,
+   "min": 0.05,
+   "max": 1,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "agogicShare",
+   "group": "INTENTION",
+   "groupText": "Reading what the player meant",
+   "label": "Agogic delay",
+   "text": "b: a strong beat or a dissonance this share of a beat late is still PERFECT, if the next note is back on the pulse.",
+   "kind": "number",
+   "default": "0.15",
+   "classic": "0.15",
+   "file": "src/bench/mechanics.ts",
+   "line": 325,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 0.4,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "breathLateMs",
+   "group": "INTENTION",
+   "groupText": "Reading what the player meant",
+   "label": "Breath re-entry",
+   "text": "b: a note after a rest or a cadence this late is still PERFECT.",
+   "kind": "number",
+   "default": "120",
+   "classic": "120",
+   "file": "src/bench/mechanics.ts",
+   "line": 327,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 300,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "broadenShare",
+   "group": "INTENTION",
+   "groupText": "Reading what the player meant",
+   "label": "Final broadening",
+   "text": "b: in the last two bars, late by up to this share of a beat (growing to the end) is still PERFECT.",
+   "kind": "number",
+   "default": "0.2",
+   "classic": "0.2",
+   "file": "src/bench/mechanics.ts",
+   "line": 329,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 0.5,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "legatoGapMs",
+   "group": "LEGATO",
+   "groupText": "Joining notes",
+   "label": "Legato gap",
+   "text": "A note let go at most this long before the next is struck still joins it… RELATIVE: × the note's length / REFERENCE.",
+   "kind": "number",
+   "default": "90",
+   "classic": "90",
+   "file": "src/bench/mechanics.ts",
+   "line": 103,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 300,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "legatoGapShare",
+   "group": "LEGATO",
+   "groupText": "Joining notes",
+   "label": "…or share of the note",
+   "text": "…or this share of the note's length, whichever is longer.",
+   "kind": "number",
+   "default": "0.35",
+   "classic": "0.35",
+   "file": "src/bench/mechanics.ts",
+   "line": 105,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "slides",
+   "group": "SLIDES",
+   "groupText": "Sliding between notes",
+   "label": "Slides",
+   "text": "A held thumb moved on to the next note plays it.",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 108,
+   "d": [],
+   "onPage": false
+  },
+  {
+   "key": "slideMinPx",
+   "group": "SLIDES",
+   "groupText": "Sliding between notes",
+   "label": "Slide threshold",
+   "text": "The least travel of a held thumb that slides.",
+   "kind": "number",
+   "default": "10",
+   "classic": "10",
+   "file": "src/bench/mechanics.ts",
+   "line": 110,
+   "d": [],
+   "onPage": false,
+   "min": 2,
+   "max": 60,
+   "step": 1,
+   "unit": "px"
+  },
+  {
+   "key": "slideReachRows",
+   "group": "SLIDES",
+   "groupText": "Sliding between notes",
+   "label": "Slide reach",
+   "text": "The thumb must come within this many rows of the next note's height.",
+   "kind": "number",
+   "default": "0.5",
+   "classic": "0.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 112,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "unit": "rows"
+  },
+  {
+   "key": "ornGestures",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Ornament gestures",
+   "text": "the thumb's shake is read for ornaments, written and free (the contour reader: the gesture mirrors the ornament, as small as you like, as quick as the tempo asks). Off: a written ornament plays itself, as on a computer's keys; no free ones. Never changes a note's verdict.",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 115,
+   "d": [
+    "D353"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "freeOrnaments",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Free ornaments",
+   "text": "A shake on a plain held note plays your own ornament (): down and back a mordent; up and back a Pralltriller, Schneller or short trill (named by the music); three legs or more a trill.",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 117,
+   "d": [
+    "D314"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "shakeReachRows",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Reach (least leg)",
+   "text": "each leg of a shake travels at least this many rows… ('s: 0.4)",
+   "kind": "number",
+   "default": "0.15",
+   "classic": "0.15",
+   "file": "src/bench/mechanics.ts",
+   "line": 119,
+   "d": [
+    "D353",
+    "D314"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "unit": "rows"
+  },
+  {
+   "key": "shakeReachMinPx",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…at least",
+   "text": "…and at least this many px (the owner's: 3 px, about half a millimetre; a still thumb's jitter stays under about 2.3 px).",
+   "kind": "number",
+   "default": "3",
+   "classic": "3",
+   "file": "src/bench/mechanics.ts",
+   "line": 121,
+   "d": [],
+   "onPage": false,
+   "min": 1,
+   "max": 30,
+   "step": 0.5,
+   "unit": "px"
+  },
+  {
+   "key": "shakeSteep",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Shake steepness",
+   "text": "A leg along the bar: its up-down travel at least this many times its sideways travel ('s sideways shaping is not a shake).",
+   "kind": "number",
+   "default": "1.5",
+   "classic": "1.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 123,
+   "d": [
+    "D311"
+   ],
+   "onPage": false,
+   "min": 0.5,
+   "max": 4,
+   "step": 0.1,
+   "unit": "×"
+  },
+  {
+   "key": "shakeWholeLeg",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Steepness over the whole leg",
+   "text": "judged from turning point to turning point (an elliptical thumb's large shakes recovered); off: where the reach is first passed ('s).",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 125,
+   "d": [
+    "D353",
+    "D314"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "ornLegBeats",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Mordent leg at most",
+   "text": "each leg of a two-leg shake (and every leg of any) at most this share of a beat at the tempo played…",
+   "kind": "number",
+   "default": "0.3",
+   "classic": "0.3",
+   "file": "src/bench/mechanics.ts",
+   "line": 127,
+   "d": [
+    "D353"
+   ],
+   "onPage": false,
+   "min": 0.05,
+   "max": 1,
+   "step": 0.05,
+   "unit": "beat"
+  },
+  {
+   "key": "ornLegMinMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…never under",
+   "text": "…but at least this long in ms (fast tempi)…",
+   "kind": "number",
+   "default": "90",
+   "classic": "90",
+   "file": "src/bench/mechanics.ts",
+   "line": 129,
+   "d": [],
+   "onPage": false,
+   "min": 30,
+   "max": 300,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "ornLegMaxMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…never over",
+   "text": "…and at most this long (slow tempi: keeps a slow wobble out).",
+   "kind": "number",
+   "default": "220",
+   "classic": "220",
+   "file": "src/bench/mechanics.ts",
+   "line": 131,
+   "d": [],
+   "onPage": false,
+   "min": 60,
+   "max": 600,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "trillLegBeats",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Trill leg at most",
+   "text": "a trill's legs (three or more) on average at most this share of a beat, even quicker…",
+   "kind": "number",
+   "default": "0.2",
+   "classic": "0.2",
+   "file": "src/bench/mechanics.ts",
+   "line": 133,
+   "d": [
+    "D353"
+   ],
+   "onPage": false,
+   "min": 0.05,
+   "max": 1,
+   "step": 0.05,
+   "unit": "beat"
+  },
+  {
+   "key": "trillLegMinMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…never under",
+   "text": "…but at least this long in ms…",
+   "kind": "number",
+   "default": "70",
+   "classic": "70",
+   "file": "src/bench/mechanics.ts",
+   "line": 135,
+   "d": [],
+   "onPage": false,
+   "min": 30,
+   "max": 300,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "trillLegMaxMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…never over",
+   "text": "…and at most this long.",
+   "kind": "number",
+   "default": "160",
+   "classic": "160",
+   "file": "src/bench/mechanics.ts",
+   "line": 137,
+   "d": [],
+   "onPage": false,
+   "min": 50,
+   "max": 500,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "ornStartBeats",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Begun within",
+   "text": "a two-leg shake's first leg begun within this share of a beat of the landing (on the beat); later it is LATE: on a long note, the turn after the note…",
+   "kind": "number",
+   "default": "0.6",
+   "classic": "0.6",
+   "file": "src/bench/mechanics.ts",
+   "line": 139,
+   "d": [
+    "D353"
+   ],
+   "onPage": false,
+   "min": 0.1,
+   "max": 2,
+   "step": 0.05,
+   "unit": "beat"
+  },
+  {
+   "key": "ornStartMinMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…never under",
+   "text": "…but at least this long in ms…",
+   "kind": "number",
+   "default": "180",
+   "classic": "180",
+   "file": "src/bench/mechanics.ts",
+   "line": 141,
+   "d": [],
+   "onPage": false,
+   "min": 50,
+   "max": 600,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "ornStartMaxMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…never over",
+   "text": "…and at most this long.",
+   "kind": "number",
+   "default": "500",
+   "classic": "500",
+   "file": "src/bench/mechanics.ts",
+   "line": 143,
+   "d": [],
+   "onPage": false,
+   "min": 100,
+   "max": 1500,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "turnAfterShare",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Turn after the note: from",
+   "text": "a late two-leg shake begun past this share of its note sounds the turn after the note (C. P. E. Bach I.2.4 §21)…",
+   "kind": "number",
+   "default": "0.4",
+   "classic": "0.4",
+   "file": "src/bench/mechanics.ts",
+   "line": 145,
+   "d": [
+    "D353"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 0.9,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "turnAfterMinMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…on a note of at least",
+   "text": "…on a note of a beat or more and at least this long; not before a falling second (§22: there the shake keeps its own meaning).",
+   "kind": "number",
+   "default": "600",
+   "classic": "600",
+   "file": "src/bench/mechanics.ts",
+   "line": 147,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 2000,
+   "step": 50,
+   "unit": "ms"
+  },
+  {
+   "key": "trillEnding",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Trill ending",
+   "text": "RULE (C. P. E. Bach, Versuch I.2.3 §§13, 16): the Nachschlag (the step below, then the note) on a note of a beat or more, after a leap, or before a cadence; none in a falling series or on a short note; else settled on the note. SETTLE (the Explication's): every trill settles on its note. The band's trills and yours.",
+   "kind": "choice",
+   "default": "rule",
+   "classic": "rule",
+   "file": "src/bench/mechanics.ts",
+   "line": 149,
+   "d": [
+    "D353"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "rule",
+     "label": "RULE (C. P. E. Bach)"
+    },
+    {
+     "value": "settle",
+     "label": "SETTLE (the Explication)"
+    }
+   ]
+  },
+  {
+   "key": "holdOver",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Hold-over appoggiatura",
+   "text": "one thumb rests PREPARED on the note while the other holds the note before, a step away, past the beat: the held note sounds over the beat as the appoggiatura, and your lift sounds the note (the pull-off), unjudged for time. Only on a strong beat, a note of a beat or more, the note before joined (C. P. E. Bach, Versuch I.2.2 §9). Lifted past the share below, the note is missed, as without it.",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 159,
+   "d": [
+    "D364"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "holdOverShare",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…lift before",
+   "text": "The lift sounds the note before this share of it (later: missed).",
+   "kind": "number",
+   "default": "0.75",
+   "classic": "0.75",
+   "file": "src/bench/mechanics.ts",
+   "line": 161,
+   "d": [],
+   "onPage": false,
+   "min": 0.3,
+   "max": 0.95,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "holdOverFermataShare",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…on a fermata",
+   "text": "The same on a fermata or the last note.",
+   "kind": "number",
+   "default": "0.9",
+   "classic": "0.9",
+   "file": "src/bench/mechanics.ts",
+   "line": 163,
+   "d": [],
+   "onPage": false,
+   "min": 0.3,
+   "max": 0.98,
+   "step": 0.02,
+   "unit": ""
+  },
+  {
+   "key": "holdOverShortMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…short within",
+   "text": "A lift this soon after the note's PERFECT window is the short appoggiatura (I.2.2 §13): the note at its full level.",
+   "kind": "number",
+   "default": "80",
+   "classic": "80",
+   "file": "src/bench/mechanics.ts",
+   "line": 165,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 300,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "holdOverSound",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…the held note",
+   "text": "Tied over the beat, like a suspension (the default), or struck again as the grace is armed (necessarily about 70 ms late): compare.",
+   "kind": "choice",
+   "default": "tied",
+   "classic": "tied",
+   "file": "src/bench/mechanics.ts",
+   "line": 167,
+   "d": [],
+   "onPage": false,
+   "options": [
+    {
+     "value": "tied",
+     "label": "TIED (a suspension)"
+    },
+    {
+     "value": "struck",
+     "label": "STRUCK AGAIN"
+    }
+   ]
+  },
+  {
+   "key": "holdOverSoft",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "…the note after it",
+   "text": "The note after a long appoggiatura at this level (C. P. E. Bach's Abzug, I.2.2 §7), where the instrument has dynamics (not the harpsichord or the organ).",
+   "kind": "number",
+   "default": "0.7",
+   "classic": "0.7",
+   "file": "src/bench/mechanics.ts",
+   "line": 169,
+   "d": [],
+   "onPage": false,
+   "min": 0.3,
+   "max": 1,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "slideConfirmMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Slide confirmed after",
+   "text": "a slide is confirmed only once the thumb has not turned back for this long and no fast leg is under way (a large shake's first leg is no slide); judged at the moment it reached the note. 0: at once ('s).",
+   "kind": "number",
+   "default": "60",
+   "classic": "60",
+   "file": "src/bench/mechanics.ts",
+   "line": 151,
+   "d": [
+    "D353",
+    "D289"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 200,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "trillPerSecond",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Trill speed",
+   "text": "A trill's notes a second, the band's and the player's (to the nearest subdivision of the beat).",
+   "kind": "number",
+   "default": "10",
+   "classic": "10",
+   "file": "src/bench/mechanics.ts",
+   "line": 171,
+   "d": [],
+   "onPage": false,
+   "min": 4,
+   "max": 20,
+   "step": 1,
+   "unit": "/s"
+  },
+  {
+   "key": "trillSettle",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Trill settle",
+   "text": "A long trill ends on its main note for this share of the note.",
+   "kind": "number",
+   "default": "0.15",
+   "classic": "0.15",
+   "file": "src/bench/mechanics.ts",
+   "line": 173,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 0.5,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "trillFollowsShake",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Trill follows the shake",
+   "text": "The player's trill goes on while the thumb shakes and settles when it stops (off: the first shake plays the whole trill).",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 175,
+   "d": [],
+   "onPage": false
+  },
+  {
+   "key": "trillStopMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Shaking stopped after",
+   "text": "No leg for this long: the trill settles on its main note.",
+   "kind": "number",
+   "default": "250",
+   "classic": "250",
+   "file": "src/bench/mechanics.ts",
+   "line": 177,
+   "d": [],
+   "onPage": false,
+   "min": 100,
+   "max": 800,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "keysQuickMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Thumb's keys: quick within",
+   "text": "The harpsichord's thumb's keys (developer view, ): a first leg covering the reach within this starts an ornament; slower is a drift.",
+   "kind": "number",
+   "default": "50",
+   "classic": "50",
+   "file": "src/bench/mechanics.ts",
+   "line": 384,
+   "d": [
+    "D1453"
+   ],
+   "onPage": false,
+   "min": 20,
+   "max": 150,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "keysSettleMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Thumb's keys: landing settle",
+   "text": "No ornament starts within this of the strike (the landing's own roll).",
+   "kind": "number",
+   "default": "25",
+   "classic": "25",
+   "file": "src/bench/mechanics.ts",
+   "line": 380,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "keysTurnRows",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Thumb's keys: turn past",
+   "text": "Back on the main note, running on past where it struck by this many rows plucks the other neighbour (a turn).",
+   "kind": "number",
+   "default": "0.5",
+   "classic": "0.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 386,
+   "d": [],
+   "onPage": false,
+   "min": 0.2,
+   "max": 1.5,
+   "step": 0.05,
+   "unit": "rows"
+  },
+  {
+   "key": "keysFlickBar",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Thumb's keys: flick across",
+   "text": "A sideways flick across this share of the bar cuts the note short (son coupé).",
+   "kind": "number",
+   "default": "0.3",
+   "classic": "0.3",
+   "file": "src/bench/mechanics.ts",
+   "line": 388,
+   "d": [],
+   "onPage": false,
+   "min": 0.1,
+   "max": 0.8,
+   "step": 0.05,
+   "unit": "bar"
+  },
+  {
+   "key": "keysFlickMs",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Thumb's keys: flick within",
+   "text": "The flick's time.",
+   "kind": "number",
+   "default": "90",
+   "classic": "90",
+   "file": "src/bench/mechanics.ts",
+   "line": 390,
+   "d": [],
+   "onPage": false,
+   "min": 30,
+   "max": 200,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "keysLeanBar",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Thumb's keys: lean",
+   "text": "A held note's thumb this far sideways lets the next note come late (suspension, inégalité).",
+   "kind": "number",
+   "default": "0.15",
+   "classic": "0.15",
+   "file": "src/bench/mechanics.ts",
+   "line": 392,
+   "d": [],
+   "onPage": false,
+   "min": 0.05,
+   "max": 0.5,
+   "step": 0.01,
+   "unit": "bar"
+  },
+  {
+   "key": "keysSlideRows",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Thumb's keys: slide past",
+   "text": "A first leg running on past this many rows is a slide, not an ornament.",
+   "kind": "number",
+   "default": "0.7",
+   "classic": "0.7",
+   "file": "src/bench/mechanics.ts",
+   "line": 382,
+   "d": [],
+   "onPage": false,
+   "min": 0.3,
+   "max": 2,
+   "step": 0.05,
+   "unit": "rows"
+  },
+  {
+   "key": "accentLateBeats",
+   "group": "READING ACCENTS",
+   "groupText": "Accents the player can give",
+   "label": "Accent: lean at most",
+   "text": "under MECHANICS: CLASSIC only (otherwise an accent is the strong zone on time): struck on time or up to this share of a beat late (an agogic lean), the note before let go, the accent held.",
+   "kind": "number",
+   "default": "0.15",
+   "classic": "0.15",
+   "file": "src/bench/mechanics.ts",
+   "line": 180,
+   "d": [
+    "D338",
+    "D387"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 0.5,
+   "step": 0.01,
+   "unit": "beat"
+  },
+  {
+   "key": "accentGapMs",
+   "group": "READING ACCENTS",
+   "groupText": "Accents the player can give",
+   "label": "Accent: gap before",
+   "text": "CLASSIC only: the note before an accent let go at least this long before it (a small silence of articulation).",
+   "kind": "number",
+   "default": "15",
+   "classic": "15",
+   "file": "src/bench/mechanics.ts",
+   "line": 182,
+   "d": [
+    "D338"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 150,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "accentHoldShare",
+   "group": "READING ACCENTS",
+   "groupText": "Accents the player can give",
+   "label": "Accent: held at least",
+   "text": "CLASSIC only: an accent held at least this share of its written length (from its written onset).",
+   "kind": "number",
+   "default": "0.85",
+   "classic": "0.85",
+   "file": "src/bench/mechanics.ts",
+   "line": 184,
+   "d": [
+    "D338"
+   ],
+   "onPage": false,
+   "min": 0.3,
+   "max": 1,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "expression",
+   "group": "EXPRESSION",
+   "groupText": "Loudness and colour from the thumb",
+   "label": "Expression (D311)",
+   "text": "Where a thumb lands across its bar shapes the attack; sideways while held, the sustain.",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 187,
+   "d": [],
+   "onPage": false
+  },
+  {
+   "key": "thumbCross",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "Thumbs cross",
+   "text": "A touch on the half where the other thumb is down (the other half free) is the other thumb ().",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 196,
+   "d": [
+    "D318"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "slurNext",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "Slur's second thumb",
+   "text": "While the other thumb holds the note before, a landing is for the next note: struck a little early, or waiting for it (; 's double contact only for the same thumb).",
+   "kind": "bool",
+   "default": "off",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 198,
+   "d": [
+    "D318",
+    "D290"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "slurEarlyShare",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "…early by up to",
+   "text": "This share of the time between the two notes. Landed earlier (while the other thumb holds), the thumb waits for its note.",
+   "kind": "number",
+   "default": "0.5",
+   "classic": "0.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 200,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 0.9,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "slurEarlyMaxMs",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "…and at most",
+   "text": "Landed earlier, the thumb waits and strikes its note then. RELATIVE: no cap in ms (the share alone).",
+   "kind": "number",
+   "default": "250",
+   "classic": "250",
+   "file": "src/bench/mechanics.ts",
+   "line": 202,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 400,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "waitSounds",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "Waiting note sounds",
+   "text": "A thumb landed early, resting on its note while the other holds the note before: AT ITS TIME (the default: or, once the other lets go, from the early reach above on), or WHEN THE OTHER THUMB LIFTS (the release sounds it, from the note's own early window on, judged then; held past its time, it sounds at its time): organ and wind legato.",
+   "kind": "choice",
+   "default": "time",
+   "classic": "time",
+   "file": "src/bench/mechanics.ts",
+   "line": 219,
+   "d": [
+    "D329",
+    "D318"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "time",
+     "label": "AT ITS TIME (D318)"
+    },
+    {
+     "value": "lift",
+     "label": "WHEN THE OTHER THUMB LIFTS"
+    }
+   ]
+  },
+  {
+   "key": "waitTakeMs",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "Waiting note: taken over within",
+   "text": "a waiting thumb's note struck on its time is taken over by a touch landing for it this soon after (used the double contact's time). RELATIVE: × the note's own time to its nearer neighbour / REFERENCE.",
+   "kind": "number",
+   "default": "120",
+   "classic": "120",
+   "file": "src/bench/mechanics.ts",
+   "line": 212,
+   "d": [
+    "D329",
+    "D318"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 300,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "slurRollMinMs",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "Thumbs together",
+   "text": "Two thumbs landing closer than this are a chord pressed, not a slur (0: a thumb put down on its next note in the same moment the other strikes may wait for it, ).",
+   "kind": "number",
+   "default": "0",
+   "classic": "40",
+   "file": "src/bench/mechanics.ts",
+   "line": 204,
+   "d": [
+    "D329"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 150,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "sameThumbPx",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "Same thumb within",
+   "text": "A contact this close to a thumb still down is that thumb rolling (a double contact).",
+   "kind": "number",
+   "default": "24",
+   "classic": "24",
+   "file": "src/bench/mechanics.ts",
+   "line": 206,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 80,
+   "step": 2,
+   "unit": "px"
+  },
+  {
+   "key": "slideTakeover",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "Landing takes a drift's slide",
+   "text": "The other thumb landing on the note a drifting thumb just slid onto takes it over, joined.",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 208,
+   "d": [],
+   "onPage": false
+  },
+  {
+   "key": "slideTakeMs",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "…within",
+   "text": "How soon after the slide. RELATIVE: × the note's own time to its nearer neighbour / REFERENCE.",
+   "kind": "number",
+   "default": "120",
+   "classic": "120",
+   "file": "src/bench/mechanics.ts",
+   "line": 210,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 300,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "joinedSound",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "Joined sound in the gap",
+   "text": "A note joined within the legato gap sounds joined (no fresh attack).",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 221,
+   "d": [],
+   "onPage": false
+  },
+  {
+   "key": "cancelJoins",
+   "group": "SLURS",
+   "groupText": "Slurs",
+   "label": "Cancel still joins",
+   "text": "A touch iOS takes back with no other thumb down ends its note for the join.",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 223,
+   "d": [],
+   "onPage": false
+  },
+  {
+   "key": "prepare",
+   "group": "PREPARED",
+   "groupText": "Preparing a note before it sounds",
+   "label": "Prepared notes (B+)",
+   "text": "; the game's since (). A thumb landing on the next note before its window while the other holds the note before rests PREPARED (no sound). It sounds when the other thumb lifts (PULL-OFF, timed at the lift) or, with PRESS on, when you press it (over-legato); never by itself. A landing in the note's window while the other holds is a HAMMER-ON (B's strike). Both sound slurred (no fresh attack).",
+   "kind": "bool",
+   "default": "on",
+   "classic": "off",
+   "file": "src/bench/mechanics.ts",
+   "line": 231,
+   "d": [
+    "D334",
+    "D337"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "prepShare",
+   "group": "PREPARED",
+   "groupText": "Preparing a note before it sounds",
+   "label": "…from",
+   "text": "This share of the time between the two notes early (1: a whole note early; from the other thumb's strike in any case).",
+   "kind": "number",
+   "default": "1",
+   "classic": "1",
+   "file": "src/bench/mechanics.ts",
+   "line": 233,
+   "d": [],
+   "onPage": false,
+   "min": 0.2,
+   "max": 1,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "prepLate",
+   "group": "PREPARED",
+   "groupText": "Preparing a note before it sounds",
+   "label": "Not sounded by its late window",
+   "text": "MISSED, or the other thumb's lift still sounds it whenever it comes (judged late).",
+   "kind": "choice",
+   "default": "miss",
+   "classic": "miss",
+   "file": "src/bench/mechanics.ts",
+   "line": 235,
+   "d": [],
+   "onPage": false,
+   "options": [
+    {
+     "value": "miss",
+     "label": "MISSED"
+    },
+    {
+     "value": "lift",
+     "label": "The lift sounds it, late"
+    }
+   ]
+  },
+  {
+   "key": "prepPress",
+   "group": "PREPARED",
+   "groupText": "Preparing a note before it sounds",
+   "label": "PRESS sounds it",
+   "text": "An optional third gesture: pressing the resting thumb (a small move down or inward) sounds the prepared note, the other still down: over-legato, both sound. Off: on the owner's iPhone the contact's size cannot show a press (SENSOR log, ).",
+   "kind": "bool",
+   "default": "off",
+   "classic": "off",
+   "file": "src/bench/mechanics.ts",
+   "line": 241,
+   "d": [
+    "D334"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "pressMovePx",
+   "group": "PREPARED",
+   "groupText": "Preparing a note before it sounds",
+   "label": "Press: moves by",
+   "text": "The resting thumb moved down or inward by more than this from where it settled.",
+   "kind": "number",
+   "default": "4",
+   "classic": "4",
+   "file": "src/bench/mechanics.ts",
+   "line": 243,
+   "d": [],
+   "onPage": false,
+   "min": 1,
+   "max": 15,
+   "step": 0.5,
+   "unit": "px"
+  },
+  {
+   "key": "pressSettleMs",
+   "group": "PREPARED",
+   "groupText": "Preparing a note before it sounds",
+   "label": "Press: settles over",
+   "text": "Where the thumb is this long after landing is where a press is measured from.",
+   "kind": "number",
+   "default": "60",
+   "classic": "60",
+   "file": "src/bench/mechanics.ts",
+   "line": 245,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 200,
+   "step": 10,
+   "unit": "ms"
+  },
+  {
+   "key": "dragMeaning",
+   "group": "DRAG",
+   "groupText": "Dragging a thumb",
+   "label": "A drag means",
+   "text": "A held thumb slid on to the next note (free play: another row). Connect: a glide on a sound that bends; on a keyboard a coulé across a third, a Schleifer into a note from below (). Counts as joined for the legato chain, earns nothing more.",
+   "kind": "choice",
+   "default": "join",
+   "classic": "join",
+   "file": "src/bench/mechanics.ts",
+   "line": 252,
+   "d": [
+    "D321"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "join",
+     "label": "Joined, earns nothing, breaks the chain (D218)"
+    },
+    {
+     "value": "connect",
+     "label": "Connect: glide, coulé, Schleifer (D321)"
+    }
+   ]
+  },
+  {
+   "key": "slideGlide",
+   "group": "DRAG",
+   "groupText": "Dragging a thumb",
+   "label": "Strings' slide",
+   "text": "(a listening page first): follow, today's (the slid note keeps the level of the note slid from); enter, the same glide, the arriving note entering with its own level; speed, the glide into the arriving note timed by the thumb's speed (fast: quick; slow: gradual; at most a quarter of the note).",
+   "kind": "choice",
+   "default": "speed",
+   "classic": "speed",
+   "file": "src/bench/mechanics.ts",
+   "line": 269,
+   "d": [
+    "D1072"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "follow",
+     "label": "Follow (today's)"
+    },
+    {
+     "value": "enter",
+     "label": "Enter at its own level"
+    },
+    {
+     "value": "speed",
+     "label": "Glide timed by the thumb"
+    }
+   ]
+  },
+  {
+   "key": "organTrill",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Organ trill",
+   "text": "(for the owner's ear): now, the trill on the beat's grid, every note a fresh pipe; organist, from the upper note leaned, even at the speed below, the keys passed finger to finger; grow, the same beginning slower.",
+   "kind": "choice",
+   "default": "now",
+   "classic": "now",
+   "file": "src/bench/mechanics.ts",
+   "line": 295,
+   "d": [
+    "D1164"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "now",
+     "label": "Now"
+    },
+    {
+     "value": "organist",
+     "label": "Organist"
+    },
+    {
+     "value": "grow",
+     "label": "Organist, growing"
+    },
+    {
+     "value": "keys",
+     "label": "Two pipes, keys (D1172)"
+    },
+    {
+     "value": "keysGrow",
+     "label": "Two pipes, keys, growing (D1172)"
+    },
+    {
+     "value": "auto",
+     "label": "Two pipes: the long growing, the short even (D1175)"
+    }
+   ]
+  },
+  {
+   "key": "organTrillGrowTo",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Organ trill grows to",
+   "text": "the speed a growing organ trill reaches, notes a second.",
+   "kind": "number",
+   "default": "8",
+   "classic": "8",
+   "file": "src/bench/mechanics.ts",
+   "line": 299,
+   "d": [
+    "D1175"
+   ],
+   "onPage": false,
+   "min": 4,
+   "max": 12,
+   "step": 0.5,
+   "unit": "/s"
+  },
+  {
+   "key": "trillGrowMinS",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Trill grows from",
+   "text": "with the organ trill on Auto (the organ fugues' own), a trill this long (s) or longer begins slowly and quickens; a shorter one is even.",
+   "kind": "number",
+   "default": "2",
+   "classic": "2",
+   "file": "src/bench/mechanics.ts",
+   "line": 297,
+   "d": [
+    "D1175"
+   ],
+   "onPage": false,
+   "min": 0.5,
+   "max": 6,
+   "step": 0.25,
+   "unit": "s"
+  },
+  {
+   "key": "organTrillPerSecond",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Organ trill speed",
+   "text": "the organist's trill, notes a second.",
+   "kind": "number",
+   "default": "7.5",
+   "classic": "7.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 300,
+   "d": [
+    "D1164"
+   ],
+   "onPage": false,
+   "min": 4,
+   "max": 12,
+   "step": 0.5,
+   "unit": "/s"
+  },
+  {
+   "key": "organTrillEntry",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Organ trill entry",
+   "text": "where the organist's trill notes enter the pipe's recording (s past a struck note's): further in, less of the pipe's speech.",
+   "kind": "number",
+   "default": "0.045",
+   "classic": "0.045",
+   "file": "src/bench/mechanics.ts",
+   "line": 302,
+   "d": [
+    "D1164"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 0.4,
+   "step": 0.01,
+   "unit": "s"
+  },
+  {
+   "key": "brassTrill",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Brass trill",
+   "text": "(for the owner's ear): now, each note tongued; lip, slurred as a lip trill.",
+   "kind": "choice",
+   "default": "now",
+   "classic": "now",
+   "file": "src/bench/mechanics.ts",
+   "line": 307,
+   "d": [
+    "D1164"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "now",
+     "label": "Now"
+    },
+    {
+     "value": "lip",
+     "label": "Lip trill"
+    },
+    {
+     "value": "lips",
+     "label": "One tone, lips (D1172)"
+    },
+    {
+     "value": "lipsGrow",
+     "label": "One tone, lips, growing (D1172)"
+    },
+    {
+     "value": "auto",
+     "label": "One tone: the long growing, the short even (D1179)"
+    }
+   ]
+  },
+  {
+   "key": "brassTrillGrowTo",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Brass trill grows to",
+   "text": "the speed a growing lip trill reaches, notes a second.",
+   "kind": "number",
+   "default": "7.5",
+   "classic": "7.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 309,
+   "d": [
+    "D1179"
+   ],
+   "onPage": false,
+   "min": 4,
+   "max": 12,
+   "step": 0.5,
+   "unit": "/s"
+  },
+  {
+   "key": "trillGrowFrom",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Trill growing from",
+   "text": "a growing trill's first speed, notes a second.",
+   "kind": "number",
+   "default": "4.5",
+   "classic": "4.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 315,
+   "d": [
+    "D1172"
+   ],
+   "onPage": false,
+   "min": 2,
+   "max": 10,
+   "step": 0.5,
+   "unit": "/s"
+  },
+  {
+   "key": "trillGrowOver",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Trill growing over",
+   "text": "how long a growing trill takes to reach its speed (s).",
+   "kind": "number",
+   "default": "1.2",
+   "classic": "1.2",
+   "file": "src/bench/mechanics.ts",
+   "line": 316,
+   "d": [
+    "D1172"
+   ],
+   "onPage": false,
+   "min": 0.2,
+   "max": 3,
+   "step": 0.1,
+   "unit": "s"
+  },
+  {
+   "key": "trillJitter",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Trill unevenness",
+   "text": "each trill note's length moved by up to this share (a hand's unevenness).",
+   "kind": "number",
+   "default": "0.04",
+   "classic": "0.04",
+   "file": "src/bench/mechanics.ts",
+   "line": 317,
+   "d": [
+    "D1172"
+   ],
+   "onPage": false,
+   "min": 0,
+   "max": 0.15,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "brassTrillPerSecond",
+   "group": "ORNAMENTS",
+   "groupText": "Trills, mordents and other ornaments",
+   "label": "Brass trill speed",
+   "text": "the lip trill, notes a second.",
+   "kind": "number",
+   "default": "7",
+   "classic": "7",
+   "file": "src/bench/mechanics.ts",
+   "line": 318,
+   "d": [
+    "D1164"
+   ],
+   "onPage": false,
+   "min": 4,
+   "max": 12,
+   "step": 0.5,
+   "unit": "/s"
+  },
+  {
+   "key": "organTrillJoined",
+   "group": "DRAG",
+   "groupText": "Dragging a thumb",
+   "label": "Organ trill joined",
+   "text": "(off, for the owner's ear): on the organ a trill's notes after the first enter joined, the held note at full voice. Off: each trill note a fresh pipe onset.",
+   "kind": "bool",
+   "default": "off",
+   "classic": "off",
+   "file": "src/bench/mechanics.ts",
+   "line": 287,
+   "d": [
+    "D1163"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "harpGliss",
+   "group": "DRAG",
+   "groupText": "Dragging a thumb",
+   "label": "Harp's slide",
+   "text": "(on for every player since the owner listened): on FLUTE & HARP's harp a slide over a fourth or more a harpist's glissando (the strings between, timed by the thumb, lighter), a shorter one a fresh pluck; a join a fresh pluck, the string before ringing on. Off: the old harp.",
+   "kind": "bool",
+   "default": "on",
+   "classic": "on",
+   "file": "src/bench/mechanics.ts",
+   "line": 276,
+   "d": [
+    "D1124",
+    "D1141"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "harpRing",
+   "group": "DRAG",
+   "groupText": "Dragging a thumb",
+   "label": "Harp's damping",
+   "text": "(trial, for the owner's ear): FLUTE & HARP's band harp rings past each written end until a note a step away or the same string is struck, as a harpist damps (clash: at most a beat more, rests kept); resonant: two beats, through rests. Off: damped at the written end.",
+   "kind": "choice",
+   "default": "resonant",
+   "classic": "resonant",
+   "file": "src/bench/mechanics.ts",
+   "line": 282,
+   "d": [
+    "D1880"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "off",
+     "label": "Off"
+    },
+    {
+     "value": "clash",
+     "label": "Ring, damp the clashes"
+    },
+    {
+     "value": "resonant",
+     "label": "Resonant"
+    }
+   ]
+  },
+  {
+   "key": "glideMaxShare",
+   "group": "DRAG",
+   "groupText": "Dragging a thumb",
+   "label": "Glide at most",
+   "text": "In a passage the glide lasts the drag's time, at most this share of the note it arrives on.",
+   "kind": "number",
+   "default": "0.5",
+   "classic": "0.5",
+   "file": "src/bench/mechanics.ts",
+   "line": 254,
+   "d": [],
+   "onPage": false,
+   "min": 0.1,
+   "max": 1,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "upThird",
+   "group": "DRAG",
+   "groupText": "Dragging a thumb",
+   "label": "Keyboard, up a third",
+   "text": "Dragged up a third on a keyboard: the Schleifer (the held note struck again, the step, the note) or the passing note (coulé).",
+   "kind": "choice",
+   "default": "schleifer",
+   "classic": "schleifer",
+   "file": "src/bench/mechanics.ts",
+   "line": 256,
+   "d": [],
+   "onPage": false,
+   "options": [
+    {
+     "value": "schleifer",
+     "label": "Schleifer"
+    },
+    {
+     "value": "coule",
+     "label": "Coulé (passing note)"
+    }
+   ]
+  },
+  {
+   "key": "fillTiming",
+   "group": "DRAG",
+   "groupText": "Dragging a thumb",
+   "label": "Fill notes' speed",
+   "text": "A keyboard's coulé or Schleifer: at the trill's speed, or the drag's own time shared out.",
+   "kind": "choice",
+   "default": "trill",
+   "classic": "trill",
+   "file": "src/bench/mechanics.ts",
+   "line": 258,
+   "d": [],
+   "onPage": false,
+   "options": [
+    {
+     "value": "trill",
+     "label": "The trill's speed"
+    },
+    {
+     "value": "drag",
+     "label": "The drag's time"
+    }
+   ]
+  },
+  {
+   "key": "tapDelayMs",
+   "group": "SENSOR",
+   "groupText": "Tilt, shake and the phone's sensors",
+   "label": "Tap strength: delay the attack",
+   "text": "SENSOR's PLAY WITH IT: 0 starts the note at once and adjusts it when the tap's spike is read; more waits up to this long to strike it at that strength.",
+   "kind": "number",
+   "default": "0",
+   "classic": "0",
+   "file": "src/bench/mechanics.ts",
+   "line": 332,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 40,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "tapWindowMs",
+   "group": "SENSOR",
+   "groupText": "Tilt, shake and the phone's sensors",
+   "label": "Tap strength: read over",
+   "text": "SENSOR's PLAY WITH IT: the spike is read over this long after the touch.",
+   "kind": "number",
+   "default": "30",
+   "classic": "30",
+   "file": "src/bench/mechanics.ts",
+   "line": 334,
+   "d": [],
+   "onPage": false,
+   "min": 10,
+   "max": 60,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "dynPedalMs",
+   "group": "DYNAMICS",
+   "groupText": "Loudness over time",
+   "label": "Pedal: averaged over",
+   "text": "FREE PLAY's DYNAMICS B · PEDAL + STRIKE: the places across of the thumbs' landings over this long set the running level (±6 dB).",
+   "kind": "number",
+   "default": "1000",
+   "classic": "1000",
+   "file": "src/bench/mechanics.ts",
+   "line": 337,
+   "d": [
+    "D335"
+   ],
+   "onPage": false,
+   "min": 200,
+   "max": 3000,
+   "step": 100,
+   "unit": "ms"
+  },
+  {
+   "key": "dynRampMs",
+   "group": "DYNAMICS",
+   "groupText": "Loudness over time",
+   "label": "Strike: correction ramp",
+   "text": "the note starts at once at the place's or the pedal's level; when the motion peak is read (≤ ~40 ms) its level moves to include the strike over this long (no click).",
+   "kind": "number",
+   "default": "12",
+   "classic": "12",
+   "file": "src/bench/mechanics.ts",
+   "line": 339,
+   "d": [
+    "D335"
+   ],
+   "onPage": false,
+   "min": 2,
+   "max": 40,
+   "step": 1,
+   "unit": "ms"
+  },
+  {
+   "key": "dynWait",
+   "group": "DYNAMICS",
+   "groupText": "Loudness over time",
+   "label": "Strike: wait for it",
+   "text": "hold every attack back until the motion peak is read (at most the wait below) and strike it at the whole level, the piano's layer included. Off (default): at once, corrected.",
+   "kind": "bool",
+   "default": "off",
+   "classic": "off",
+   "file": "src/bench/mechanics.ts",
+   "line": 341,
+   "d": [
+    "D335"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "dynWaitMs",
+   "group": "DYNAMICS",
+   "groupText": "Loudness over time",
+   "label": "Strike: wait at most",
+   "text": "wait for it on: the longest the attack waits for the peak.",
+   "kind": "number",
+   "default": "35",
+   "classic": "35",
+   "file": "src/bench/mechanics.ts",
+   "line": 343,
+   "d": [
+    "D335"
+   ],
+   "onPage": false,
+   "min": 5,
+   "max": 60,
+   "step": 5,
+   "unit": "ms"
+  },
+  {
+   "key": "hardTap",
+   "group": "DYNAMICS",
+   "groupText": "Loudness over time",
+   "label": "Hard tap (motion sensor)",
+   "text": "off (the game's): the accent is the strong zone on time; the phone's motion sensor is never asked for (no permission dialog). On: 's hard tap: the sensor asked on the PLAY tap, an accent a hard tap anywhere across the strip, the piano +3 dB on a hard unmarked note, Settings › TAP STRENGTH and its calibration.",
+   "kind": "bool",
+   "default": "off",
+   "classic": "off",
+   "file": "src/bench/mechanics.ts",
+   "line": 348,
+   "d": [
+    "D506",
+    "D425"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "bandTime",
+   "group": "BAND TIME",
+   "groupText": "How the band follows the player",
+   "label": "The band's time",
+   "text": "A prototype (): FIXED is the game's. WAITS: the pulse fixed, but at a cadence, the final chord and after your breath (a lift at a rest) the band holds what it sounds until your next note, at most the wait below. FOLLOWS: that, and its tempo follows your onsets, smoothed and bounded; you are judged against where the band is.",
+   "kind": "choice",
+   "default": "fixed",
+   "classic": "fixed",
+   "file": "src/bench/mechanics.ts",
+   "line": 351,
+   "d": [
+    "D328"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "fixed",
+     "label": "FIXED (the game's)"
+    },
+    {
+     "value": "waits",
+     "label": "WAITS at cadences and breaths"
+    },
+    {
+     "value": "follows",
+     "label": "FOLLOWS (and waits)"
+    }
+   ]
+  },
+  {
+   "key": "bandWaitMaxMs",
+   "group": "BAND TIME",
+   "groupText": "How the band follows the player",
+   "label": "Waits at most",
+   "text": "The longest the band holds for your note; then it goes on.",
+   "kind": "number",
+   "default": "400",
+   "classic": "400",
+   "file": "src/bench/mechanics.ts",
+   "line": 353,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 1000,
+   "step": 20,
+   "unit": "ms"
+  },
+  {
+   "key": "bandSmooth",
+   "group": "BAND TIME",
+   "groupText": "How the band follows the player",
+   "label": "Following: smoothing",
+   "text": "FOLLOWS: each new note's weight in the band's estimate of your lateness (lower: smoother, slower to follow).",
+   "kind": "number",
+   "default": "0.3",
+   "classic": "0.3",
+   "file": "src/bench/mechanics.ts",
+   "line": 355,
+   "d": [],
+   "onPage": false,
+   "min": 0.05,
+   "max": 1,
+   "step": 0.05,
+   "unit": ""
+  },
+  {
+   "key": "bandBoundPct",
+   "group": "BAND TIME",
+   "groupText": "How the band follows the player",
+   "label": "Following: at most",
+   "text": "FOLLOWS: the band's tempo stays within this of the written (set at each beat, never within one).",
+   "kind": "number",
+   "default": "4",
+   "classic": "4",
+   "file": "src/bench/mechanics.ts",
+   "line": 357,
+   "d": [],
+   "onPage": false,
+   "min": 0,
+   "max": 10,
+   "step": 0.5,
+   "unit": "%"
+  },
+  {
+   "key": "bandDriftMaxMs",
+   "group": "BAND TIME",
+   "groupText": "How the band follows the player",
+   "label": "Following: drift cap",
+   "text": "FOLLOWS: how far the band may fall behind (or run ahead of) the written time by its tempo; it is pulled back toward it and gives way no further.",
+   "kind": "number",
+   "default": "250",
+   "classic": "250",
+   "file": "src/bench/mechanics.ts",
+   "line": 359,
+   "d": [],
+   "onPage": false,
+   "min": 50,
+   "max": 1000,
+   "step": 25,
+   "unit": "ms"
+  },
+  {
+   "key": "choroPerc",
+   "group": "BAND TIME",
+   "groupText": "How the band follows the player",
+   "label": "CHORINHO's percussion",
+   "text": "PANDEIRO is the game's: a recorded pandeiro played as a regional's (the thumb's bass muted then ringing, the fingertips and the heel with their jingles, the tresillo's accents, samba's early third and fourth sixteenths, varied by the fugue's acts), the tamborim, the agogô and the ganzá light around it, the whole under the band (). OFF: the old sound, for comparison. Never tied to your notes.",
+   "kind": "choice",
+   "default": "pandeiro",
+   "classic": "pandeiro",
+   "file": "src/bench/mechanics.ts",
+   "line": 409,
+   "d": [
+    "D1183",
+    "D1181"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "pandeiro",
+     "label": "PANDEIRO (the game's)"
+    },
+    {
+     "value": "off",
+     "label": "OFF (the old sound)"
+    }
+   ]
+  },
+  {
+   "key": "choroTamborim",
+   "group": "BAND TIME",
+   "groupText": "How the band follows the player",
+   "label": "CHORINHO's tamborim (D1184)",
+   "text": "With PANDEIRO above. NEW is the game's since (the owner's yes); OLD: 's tamborim (a muted hand drum pitched up: a soft knock). NEW: a real tamborim struck with a stick, open and muted strokes (MeanRaccoon's recording, CC0), at the same level and in the same pattern, approved by the owner ().",
+   "kind": "choice",
+   "default": "new",
+   "classic": "new",
+   "file": "src/bench/mechanics.ts",
+   "line": 411,
+   "d": [
+    "D1186",
+    "D522"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "old",
+     "label": "OLD"
+    },
+    {
+     "value": "new",
+     "label": "NEW (a real tamborim)"
+    }
+   ]
+  },
+  {
+   "key": "choroFlute",
+   "group": "BAND TIME",
+   "groupText": "How the band follows the player",
+   "label": "CHORINHO's flute",
+   "text": "BY THE PIECE is the game's: CHORINHO's flute tongued and slurred as a choro flautist plays (fast pieces slur two/tongue two, drier, little vibrato; moderate slur three/tongue one; slow ones more legato, more vibrato on the long notes), every note entered where its recording speaks, and PSYCH's flute's detached notes too. OFF: the old sound, for comparison. B and C: 's prototype (tongued on every eighth; C with its vibrato). Never a note added.",
+   "kind": "choice",
+   "default": "piece",
+   "classic": "piece",
+   "file": "src/bench/mechanics.ts",
+   "line": 413,
+   "d": [
+    "D1177",
+    "D1174"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "piece",
+     "label": "BY THE PIECE (the game's)"
+    },
+    {
+     "value": "off",
+     "label": "OFF (the old sound)"
+    },
+    {
+     "value": "choro",
+     "label": "B (prototype)"
+    },
+    {
+     "value": "choroVib",
+     "label": "C (prototype + vibrato)"
+    }
+   ]
+  },
+  {
+   "key": "windArt",
+   "group": "BAND TIME",
+   "groupText": "How the band follows the player",
+   "label": "Every wind by the piece",
+   "text": "BY THE PIECE is the game's: CHORINHO's clarinet, VAUDEVILLE's clarinet, BOSSA NOVA's alto flute and sax, FLUTE & HARP's alto flute, JAZZ QUARTET's sax, BAROQUE BAND's oboe and the WIND QUINTET trials tongued and slurred as their players do (choro, baroque, swing, bossa, classical), each note entered where its recording speaks (no breath swell), a joined note no longer a string's bow change, vibrato as each tradition asks (). OFF: the old sound, for comparison. Never a note added.",
+   "kind": "choice",
+   "default": "piece",
+   "classic": "piece",
+   "file": "src/bench/mechanics.ts",
+   "line": 416,
+   "d": [
+    "D1183",
+    "D1182"
+   ],
+   "onPage": false,
+   "options": [
+    {
+     "value": "piece",
+     "label": "BY THE PIECE (the game's)"
+    },
+    {
+     "value": "off",
+     "label": "OFF (the old sound)"
+    }
+   ]
+  },
+  {
+   "key": "glenn",
+   "group": "MECHANICS",
+   "groupText": "General",
+   "label": "Glenn's mechanics (off: CLASSIC)",
+   "text": "the game's since ; off, MECHANICS: CLASSIC, the game before it. on harpsichord, lute and piano the note left rings until its thumb lifts (at most 400 ms, the piano 250); a slide on a keyboard strikes the next note and begins a slur to the next detach or strong beat; a slide arrives within 0.15 row, a shake's legs alternate; joined means a gap of 25 ms or less; an accent needs no hold; on strings, winds and voices two thumbs re-articulate and a slide glides, timed by the thumb.",
+   "kind": "bool",
+   "default": "on",
+   "classic": "off",
+   "file": "src/bench/mechanics.ts",
+   "line": 363,
+   "d": [
+    "D378",
+    "D376"
+   ],
+   "onPage": false
+  },
+  {
+   "key": "cancel",
+   "group": "CANCELS",
+   "groupText": "Gestures that cancel a note",
+   "label": "A touch the phone takes back",
+   "text": "iOS sometimes cancels a touch when the other thumb lands.",
+   "kind": "choice",
+   "default": "overlap",
+   "classic": "overlap",
+   "file": "src/bench/mechanics.ts",
+   "line": 193,
+   "d": [],
+   "onPage": false,
+   "options": [
+    {
+     "value": "overlap",
+     "label": "Rings on while the other thumb is down (D308)"
+    },
+    {
+     "value": "always",
+     "label": "Always rings to its end (D293)"
+    },
+    {
+     "value": "lift",
+     "label": "Counts as a lift"
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "group": "TIMING UNITS",
+   "text": "How the timing windows scale with the tempo"
+  },
+  {
+   "group": "TIMING",
+   "text": "How near its time a touch must land to take a note"
+  },
+  {
+   "group": "LADDER",
+   "text": "How a thumb's move up or down is judged"
+  },
+  {
+   "group": "INTENTION",
+   "text": "Reading what the player meant"
+  },
+  {
+   "group": "LEGATO",
+   "text": "Joining notes"
+  },
+  {
+   "group": "SLIDES",
+   "text": "Sliding between notes"
+  },
+  {
+   "group": "ORNAMENTS",
+   "text": "Trills, mordents and other ornaments"
+  },
+  {
+   "group": "READING ACCENTS",
+   "text": "Accents the player can give"
+  },
+  {
+   "group": "EXPRESSION",
+   "text": "Loudness and colour from the thumb"
+  },
+  {
+   "group": "SLURS",
+   "text": "Slurs"
+  },
+  {
+   "group": "PREPARED",
+   "text": "Preparing a note before it sounds"
+  },
+  {
+   "group": "DRAG",
+   "text": "Dragging a thumb"
+  },
+  {
+   "group": "SENSOR",
+   "text": "Tilt, shake and the phone's sensors"
+  },
+  {
+   "group": "DYNAMICS",
+   "text": "Loudness over time"
+  },
+  {
+   "group": "BAND TIME",
+   "text": "How the band follows the player"
+  },
+  {
+   "group": "MECHANICS",
+   "text": "General"
+  },
+  {
+   "group": "CANCELS",
+   "text": "Gestures that cancel a note"
+  }
+ ],
+ "rules": [
+  {
+   "id": "no-added-notes",
+   "title": "The game never adds notes",
+   "text": "Whole works only. Ornaments come from the print, and a written trill is always played. The one test case is the player adding passing notes on the harpsichord, in period style; the game itself still adds nothing.",
+   "d": [
+    "D1493"
+   ],
+   "tests": [
+    {
+     "file": "test/d1101-bwv930.test.ts",
+     "ok": true
+    },
+    {
+     "file": "test/d1520-bow-length.test.ts",
+     "ok": true
+    },
+    {
+     "file": "test/d319-trills.test.ts",
+     "ok": true
+    }
+   ],
+   "tool": ""
+  },
+  {
+   "id": "free-loudness",
+   "title": "The player's own loudness is free",
+   "text": "Loudness is never tied to the score, and the player's own loudness gestures have no cap. What protects the polyphony is the game's automatic balance, which lifts nearby band lines and the bass when the player gets loud.",
+   "d": [
+    "D508",
+    "D1383"
+   ],
+   "tests": [
+    {
+     "file": "test/d1750-band-room.test.ts",
+     "ok": true
+    },
+    {
+     "file": "test/d508-balance.test.ts",
+     "ok": true
+    }
+   ],
+   "tool": ""
+  },
+  {
+   "id": "bass-audible",
+   "title": "The bass stays audible",
+   "text": "On a phone's small speaker the bass is given a pulse so it does not vanish, and held bass notes do not fade away.",
+   "d": [
+    "D291",
+    "D645",
+    "D1095"
+   ],
+   "tests": [
+    {
+     "file": "test/phone-bass.test.ts",
+     "ok": true
+    },
+    {
+     "file": "test/d645-bass-phone.test.ts",
+     "ok": true
+    },
+    {
+     "file": "test/d1095-held-bass.test.ts",
+     "ok": true
+    }
+   ],
+   "tool": ""
+  },
+  {
+   "id": "no-strobe",
+   "title": "No strobe",
+   "text": "Nothing on screen flashes faster than a few times a second.",
+   "d": [],
+   "tests": [
+    {
+     "file": "test/studio-subject-skin.test.ts",
+     "ok": true
+    }
+   ],
+   "tool": ""
+  },
+  {
+   "id": "no-words-in-play",
+   "title": "No words or tags drawn in play",
+   "text": "Morphs, canons and entries are shown by the music and the shapes, never by a printed label.",
+   "d": [],
+   "tests": [],
+   "tool": ""
+  },
+  {
+   "id": "legato-handover",
+   "title": "Legato means passing a note from thumb to thumb",
+   "text": "The game teaches the hand-over, never hold-and-lift. Two thumbs overlapping for a moment count as legato.",
+   "d": [
+    "D293"
+   ],
+   "tests": [
+    {
+     "file": "test/overlap-legato.test.ts",
+     "ok": true
+    }
+   ],
+   "tool": ""
+  },
+  {
+   "id": "instrument-idiom",
+   "title": "Classical instruments play only as their players can",
+   "text": "A lute's long leap is a fresh pluck and a harp never slides like a string; only synthesized sounds are free to try anything.",
+   "d": [
+    "D1108",
+    "D1405"
+   ],
+   "tests": [
+    {
+     "file": "test/d1405-instrument-idiom.test.ts",
+     "ok": true
+    }
+   ],
+   "tool": ""
+  },
+  {
+   "id": "kept-sounds",
+   "title": "Three players' favourites stay",
+   "text": "ZELENKA TRIO, FLUTE & HARP and BACH BRASS stay in the game.",
+   "d": [
+    "D1067"
+   ],
+   "tests": [
+    {
+     "file": "test/d502-brass.test.ts",
+     "ok": true
+    }
+   ],
+   "tool": ""
+  },
+  {
+   "id": "more-bach-hidden",
+   "title": "MORE BACH stays behind the ricercar",
+   "text": "The extra works are not offered to every player; they sit behind the passphrase.",
+   "d": [],
+   "tests": [
+    {
+     "file": "test/book2-unlock.test.ts",
+     "ok": true
+    }
+   ],
+   "tool": ""
+  },
+  {
+   "id": "invented-names",
+   "title": "Invented names only for the Well-Tempered pieces",
+   "text": "Other works keep their catalogue names.",
+   "d": [],
+   "tests": [],
+   "tool": ""
+  },
+  {
+   "id": "listen-first",
+   "title": "No sound change ships without the owner listening",
+   "text": "A listening page with A/B clips comes first, and it is checked by machine before the owner hears it: each clip holds its part, each part sounds as notes, and no line masks the others. Pure level fixes for a rule violation are the exception.",
+   "d": [],
+   "tests": [],
+   "tool": ""
+  },
+  {
+   "id": "hit-tests",
+   "title": "Every control is reachable by a thumb",
+   "text": "Live hit-tests run at 932×430 and 667×375, the two phone sizes, before any deploy.",
+   "d": [],
+   "tests": [],
+   "tool": "tools/touch/thumb-reach.cjs"
+  }
+ ]
+}

@@ -18,7 +18,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node tools/run-tests.mjs quick",
     "test:full": "node tools/run-tests.mjs full",
-    "atlas": "node tools/atlas/build-instruments.ts && node tools/atlas/build-pieces.ts && node tools/atlas/build-review.ts && node tools/atlas/build-page.ts",
+    "atlas": "node tools/atlas/build-instruments.ts && node tools/atlas/build-pieces.ts && node tools/atlas/build-review.ts && node tools/atlas/build-mechanics.ts && node tools/atlas/build-collections.ts && node tools/atlas/build-page.ts",
     "report:m1": "node tools/m1/report.ts",
     "dev": "vite",
     "build": "node tools/sample-manifest.mjs && tsc --noEmit && vite build",

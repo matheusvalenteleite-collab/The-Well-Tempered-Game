@@ -1,0 +1,493 @@
+{
+ "tabs": [
+  {
+   "id": "I",
+   "name": "WTC BOOK I",
+   "access": "everyone",
+   "text": "The 24 fugues of Book I of the Well-Tempered Clavier, each with its own picture and world. The first thing a new player sees.",
+   "pieces": 24,
+   "playable": 24,
+   "groups": [
+    {
+     "name": "Book I",
+     "count": 24
+    }
+   ],
+   "sample": [
+    "Fugue 1 in C major",
+    "Fugue 2 in C minor",
+    "Fugue 3 in C♯ major",
+    "Fugue 4 in C♯ minor"
+   ]
+  },
+  {
+   "id": "II",
+   "name": "WTC BOOK II",
+   "access": "everyone",
+   "text": "The 24 fugues of Book II. Open from the start.",
+   "pieces": 24,
+   "playable": 24,
+   "groups": [
+    {
+     "name": "Book II",
+     "count": 24
+    }
+   ],
+   "sample": [
+    "Fugue 1 in C major",
+    "Fugue 2 in C minor",
+    "Fugue 3 in C♯ major",
+    "Fugue 4 in C♯ minor"
+   ]
+  },
+  {
+   "id": "AOF",
+   "name": "THE ART OF FUGUE",
+   "access": "everyone",
+   "text": "The Art of Fugue: its fugues and canons, as a grid of tiles like the two books.",
+   "pieces": 20,
+   "playable": 20,
+   "groups": [
+    {
+     "name": "The Art of Fugue",
+     "count": 20
+    }
+   ],
+   "sample": [
+    "Contrapunctus XIV (unfinished)",
+    "Contrapunctus 1",
+    "Contrapunctus 2",
+    "Contrapunctus 3"
+   ]
+  },
+  {
+   "id": "INV",
+   "name": "INVENTIONS AND SINFONIAS",
+   "access": "everyone",
+   "text": "The 15 two-part Inventions and the 15 three-part Sinfonias.",
+   "pieces": 30,
+   "playable": 30,
+   "groups": [
+    {
+     "name": "Inventions and Sinfonias",
+     "count": 30
+    }
+   ],
+   "sample": [
+    "Invention 1 in C major",
+    "Invention 2 in C minor",
+    "Invention 3 in D major",
+    "Invention 4 in D minor"
+   ]
+  },
+  {
+   "id": "GOLD",
+   "name": "GOLDBERG VARIATIONS",
+   "access": "everyone",
+   "text": "The Goldberg Variations: the aria, the variations and the closing pieces.",
+   "pieces": 31,
+   "playable": 31,
+   "groups": [
+    {
+     "name": "Goldberg Variations",
+     "count": 31
+    }
+   ],
+   "sample": [
+    "Goldberg Variations, Aria",
+    "Goldberg Variations, Variation 1",
+    "Goldberg Variations, Variation 2",
+    "Goldberg Variations, Variation 3, Canone all'Unisono"
+   ]
+  },
+  {
+   "id": "MORE",
+   "name": "MORE BACH",
+   "access": "passphrase",
+   "text": "Everything else: the Musical Offering, the suites and partitas, concertos, organ works, motets and more. Hidden from ordinary players.",
+   "pieces": 286,
+   "playable": 251,
+   "groups": [
+    {
+     "name": "The Musical Offering",
+     "count": 16
+    },
+    {
+     "name": "Duets",
+     "count": 4
+    },
+    {
+     "name": "Free keyboard works",
+     "count": 5
+    },
+    {
+     "name": "Lute works",
+     "count": 3
+    },
+    {
+     "name": "French Suites",
+     "count": 41
+    },
+    {
+     "name": "English Suites",
+     "count": 46
+    },
+    {
+     "name": "Partitas",
+     "count": 41
+    },
+    {
+     "name": "Violin concertos",
+     "count": 3
+    },
+    {
+     "name": "Motets",
+     "count": 2
+    },
+    {
+     "name": "Cantata chorales",
+     "count": 2
+    },
+    {
+     "name": "Latin church works",
+     "count": 27
+    },
+    {
+     "name": "Orgelbüchlein",
+     "count": 19
+    },
+    {
+     "name": "Schübler Chorales",
+     "count": 6
+    },
+    {
+     "name": "Free organ works",
+     "count": 8
+    },
+    {
+     "name": "Clavier-Übung III",
+     "count": 21
+    },
+    {
+     "name": "Harpsichord concertos",
+     "count": 42
+    }
+   ],
+   "sample": [
+    "Ricercar a 3",
+    "Ricercar a 6",
+    "Canon a 2 cancrizans",
+    "Canon a 2 violini in unisono"
+   ]
+  },
+  {
+   "id": "CHORALES",
+   "name": "CHORALES",
+   "access": "passphrase",
+   "text": "Bach's four-part chorales, in plain four-voice texture. Hidden from ordinary players.",
+   "pieces": 370,
+   "playable": 370,
+   "groups": [
+    {
+     "name": "Four-part chorales",
+     "count": 195
+    },
+    {
+     "name": "Cantata chorales",
+     "count": 139
+    },
+    {
+     "name": "Passion chorales",
+     "count": 33
+    },
+    {
+     "name": "Motets",
+     "count": 3
+    }
+   ],
+   "sample": [
+    "Aus meines Herzens Grunde",
+    "Ich dank dir, lieber Herre",
+    "Ach Gott, vom Himmel sieh darein",
+    "Es ist das Heil uns kommen her"
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "id": "wtc",
+   "name": "The Well-Tempered Clavier",
+   "count": 96,
+   "playable": 96,
+   "tab": "WTC BOOK I",
+   "access": "everyone",
+   "hiddenPreludes": 48
+  },
+  {
+   "id": "aof",
+   "name": "The Art of Fugue",
+   "count": 20,
+   "playable": 20,
+   "tab": "THE ART OF FUGUE",
+   "access": "everyone",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "mo",
+   "name": "The Musical Offering",
+   "count": 16,
+   "playable": 16,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "inv",
+   "name": "Two-part Inventions",
+   "count": 15,
+   "playable": 15,
+   "tab": "INVENTIONS AND SINFONIAS",
+   "access": "everyone",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "sin",
+   "name": "Three-part Sinfonias",
+   "count": 15,
+   "playable": 15,
+   "tab": "INVENTIONS AND SINFONIAS",
+   "access": "everyone",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "duet",
+   "name": "Duets",
+   "count": 4,
+   "playable": 4,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "keyboard",
+   "name": "Free keyboard and lute works",
+   "count": 8,
+   "playable": 8,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "goldberg",
+   "name": "Goldberg Variations",
+   "count": 31,
+   "playable": 31,
+   "tab": "GOLDBERG VARIATIONS",
+   "access": "everyone",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "suite",
+   "name": "French, English suites and Partitas",
+   "count": 128,
+   "playable": 121,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "concerto",
+   "name": "Violin concertos",
+   "count": 3,
+   "playable": 3,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "motet",
+   "name": "Motets",
+   "count": 2,
+   "playable": 2,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "cantata",
+   "name": "Cantata chorales (as pieces)",
+   "count": 2,
+   "playable": 2,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "mass",
+   "name": "Latin church works",
+   "count": 27,
+   "playable": 0,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "little",
+   "name": "Little Prelude",
+   "count": 1,
+   "playable": 0,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "orgel",
+   "name": "Orgelbüchlein",
+   "count": 19,
+   "playable": 19,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "schuebler",
+   "name": "Schübler Chorales",
+   "count": 6,
+   "playable": 6,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "cu3",
+   "name": "Clavier-Übung III and organ works",
+   "count": 23,
+   "playable": 23,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "ofugue",
+   "name": "Organ fugues",
+   "count": 5,
+   "playable": 5,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "hconcerto",
+   "name": "Harpsichord concertos",
+   "count": 42,
+   "playable": 42,
+   "tab": "MORE BACH",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  },
+  {
+   "id": "chorale",
+   "name": "Four-part chorales",
+   "count": 370,
+   "playable": 370,
+   "tab": "CHORALES",
+   "access": "passphrase",
+   "hiddenPreludes": 0
+  }
+ ],
+ "modes": [
+  {
+   "id": "ladder",
+   "name": "LADDER",
+   "platform": "Phone",
+   "how": [
+    "Touch either bar, anywhere along it.",
+    "Higher when the tune rises, lower when it falls.",
+    "Slide for a run. Across the bar: the note's colour."
+   ],
+   "short": "TOUCH A BAR, UP AS THE TUNE RISES",
+   "text": "The phone's way: two bars, one under each thumb. Touch a bar higher when the tune rises, lower when it falls; slide for a run."
+  },
+  {
+   "id": "keys",
+   "name": "HIGHWAY",
+   "platform": "Computer",
+   "how": [
+    "Press the lane's key as the note lands: full points.",
+    "Another key the right way: half · G shared · SPACE repeats.",
+    "Hold long notes; let go at the rests."
+   ],
+   "short": "HOME ROW · ONE FINGER PER LANE",
+   "text": "The computer's way: notes come down lanes and a home-row key takes each lane."
+  },
+  {
+   "id": "arrows",
+   "name": "SPACE + WASD + ←↑↓→",
+   "platform": "Computer",
+   "how": [
+    "Press the key drawn on the note as it arrives.",
+    "→ ← a step · ↑ ↓ a leap · SPACE the same note.",
+    "A third (↗ ↘): either the step or the leap."
+   ],
+   "short": "PRESS THE ARROW SHOWN ON EACH NOTE",
+   "text": "The computer's way: press the arrow or letter drawn on each note."
+  },
+  {
+   "id": "piano",
+   "name": "MIDI CONTROLLER",
+   "platform": "Computer",
+   "how": [
+    "Play the key the note falls onto.",
+    "On your MIDI keyboard · a wrong key is heard."
+   ],
+   "short": "THE KEY UNDER EACH FALLING NOTE",
+   "text": "A MIDI keyboard: play the key each falling note lands on. Offered only when a keyboard is connected."
+  }
+ ],
+ "tiers": [
+  {
+   "id": "EASY",
+   "fugues": 10,
+   "opens": "open from the start"
+  },
+  {
+   "id": "INTERMEDIATE",
+   "fugues": 6,
+   "opens": "after finishing 5 easy fugues"
+  },
+  {
+   "id": "HARD",
+   "fugues": 7,
+   "opens": "after finishing 4 intermediate fugues"
+  },
+  {
+   "id": "BOSS",
+   "fugues": 1,
+   "opens": "after finishing 23 other Book I fugues"
+  }
+ ],
+ "levels": [
+  {
+   "id": "keys",
+   "text": "Rules shown for the computer's lane mode",
+   "basics": 3,
+   "intermediate": 1,
+   "advanced": 0
+  },
+  {
+   "id": "highway",
+   "text": "Rules shown for the lanes used by the preludes",
+   "basics": 3,
+   "intermediate": 1,
+   "advanced": 0
+  },
+  {
+   "id": "ladder",
+   "text": "Rules shown for the phone's two-bar mode",
+   "basics": 7,
+   "intermediate": 7,
+   "advanced": 6
+  }
+ ],
+ "problems": []
+}
