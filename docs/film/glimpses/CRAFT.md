@@ -24,3 +24,12 @@ Choose for sound first (a full phrase, cadence at the end), then look (several c
 Start the clip later than the first note onset trim; cut exactly at a bar line with the fade across the barline; crop for phones; 60 fps; pick the stage and sound via the selection UI (`#sel-sound-knob`, `#sel-stage-*`) in capture.cjs (not yet scripted).
 
 - Tabs: after clicking `#tab-book-X`, wait 2.5 s before looking for tiles (600 ms was too short). INV works (bwv772-801: inventions 772-786, sinfonias 787-801). MORE and CHORALES show no `[id^=tile-]` (different layout, still to investigate).
+
+## R5 notes
+- **Build bug (fixed in build.cjs):** never put `-ss` after `-i` together with fade filters: the fades see the uncut timestamps and the clip goes black and silent a few seconds in. Cut audio with input `-ss` on a wav (`ffmpeg -i audio.webm a_full.wav`), cut picture with `trim=start=S:duration=D,setpts=PTS-STARTPTS` before `fade`. Always check frames at 8, 14 and 20 s and per-second means, not only the overall mean (the broken clip still showed mean -22.5 dB).
+- Pick the cut from bars.json (bar start times) so it lands on bar lines; Contrapunctus 3 runs about 3.3 s per bar.
+- AOF ids bwv1080-01..14; sounds seen: 1080-01 Berlin School, 1080-03 Tomita, 1080-09 Psych. GOLD: 988-05 Game Boy, 988-18 Psych, 988-25 Vocal Synth.
+
+
+## Page bug (6 Dec): "UNDEFINED" labels
+Cause: the template had `const G=[/*GLIMPSES*/];` and the fill step inserted a whole JSON list, giving `[[...]]`, so every `g.piece` etc. was undefined (rounds 1-5 all affected). Fixed: template is now `const G=/*GLIMPSES*/[];` and the fill replaces `/*GLIMPSES*/[]` with the list. Before each publish, load the filled page in headless Chromium and check that no figure's text contains "undefined" (scratchpad chk.cjs idea: list `figure` innerText).
