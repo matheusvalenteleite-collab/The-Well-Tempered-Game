@@ -32,3 +32,16 @@ The player's own subject gets the column-one colour means (timbre, vibrato, stro
 ## Open, for later
 - Whether a means belongs to the sound (the instrument decides) or to the piece (Busoni's reading, the colour plan); first answer: to the sound.
 - Pieces that are not fugues (preludes, inventions): the same means at the subject-cue points the game already has.
+
+## Second page (coordinator's go, 6 Dec): plucked, voices, brass, chips
+
+Same plan as the first page (A no lift, B the family's means, C = B + player's own subject +1.5 dB, band 0), same machine checks, same level calibration (lv.json). Means, using the Play fields the first page already used (tone shelf, crisp attack, vib, cuts), unless the sound offers a truer control:
+
+| Family (sound) | Subject (band: all; player: colour only) | Other voices (band only) |
+|---|---|---|
+| **Plucked** (guitarQuartet) | Rest stroke: fuller, rounder head (crisp on the entry's head), plucked nearer the bridge (+3 dB shelf) | Free stroke further from the bridge (-3 dB shelf); a note ringing across an entry is damped just before it (40 ms, at most 25%) |
+| **Voices** (soloVoices) | A brighter vowel (the voice's own brightness/formant control if it has one, else +3 dB shelf), a clear onset on the head, vibrato on long notes | Darker vowel, no vibrato; a breath before the entry (70 ms, at most 30%) |
+| **Brass** (bachBrass) | A firmer tongue on the head; a broader sound on long notes (+2 dB shelf) | The soft legato tongue (softTongue); a breath before the entry |
+| **Chips** (chip, then gameboy if time) | A wider duty or more open filter (the chip's own timbre control), a delayed vibrato on long notes | Narrower duty or closed filter |
+
+Harp (fluteHarp) is left for later: its harp is one voice beside a flute, so the family question is the flute's (already the oboe's answer) and the harp's damping.
