@@ -22,6 +22,10 @@ import { inkOf } from "../touch/voice-inks.ts";
 import { ListenEngine, type ListenState } from "./engine.ts";
 import { installPacks } from "./assets.ts";
 import { bwvOf, listenGroups } from "./pieces.ts";
+import { buildTree } from "./browse.ts";
+import { Browser } from "./browser.tsx";
+import { DRUMS, LevelMixer, type Lane } from "./levels.tsx";
+import { download, encodeWav, exportName, renderPiece } from "./export.ts";
 import { fitFor, shortName } from "./ranges.ts";
 import { SeekBar } from "./seek.tsx";
 import "../bench/fonts/press-start-2p.css";
@@ -46,7 +50,9 @@ const soundOf = (id: string) => soundFor(id, {}, "harpsichordSampled");
 
 function App() {
   const groups = useMemo(listenGroups, []);
-  const [q, setQ] = useState("");
+  const root = useMemo(() => buildTree(groups, pieceTitle), [groups]);
+  const [levelsOpen, setLevelsOpen] = useState(false);
+  const [busy, setBusy] = useState<number | null>(null);
   const [st, setSt] = useState<ListenState | null>(null);
   const [note, setNote] = useState("");
   const [drag, setDrag] = useState<number | null>(null);
@@ -67,11 +73,6 @@ function App() {
   }, []);
 
   const f = st ? fugueById(st.piece) : null;
-  const words = q.trim().toLowerCase();
-  const shown = groups
-    .map((g) => ({ ...g, ids: words ? g.ids.filter((id) => `${pieceTitle(id)} ${bwvOf(id)} ${id} ${g.section} ${g.tab}`.toLowerCase().includes(words)) : g.ids }))
-    .filter((g) => g.ids.length);
-
   const pick = (id: string) => {
     setNote("");
     void engine.setPiece(id, soundOf(id)).then(() => void engine.play().then((ok) => !ok && setNote("The sound is off: press ▶.")));
@@ -109,6 +110,23 @@ function App() {
     setMixState(clean);
     void engine.setMix(clean.some(Boolean) ? clean : null);
   };
+  const lanes: Lane[] = f ? [...f.voices.map((_, v) => ({ v, name: nameOf(v), ink: inkOf(v, f.voices.length) })), { v: DRUMS, name: "DRUMS", ink: "#8a91b4" }] : [];
+  const exportWav = async () => {
+    if (!f || !st || busy !== null) return;
+    if (st.playing) engine.toggle();
+    setNote("");
+    setBusy(0);
+    try {
+      const r = await renderPiece({ piece: st.piece, sound: st.sound, voice: st.voice, rate: st.rate, mix: mix.some(Boolean) ? mix : null }, (d) => setBusy(d));
+      const name = exportName(pieceTitle(f.id), bwvOf(f.id), st.sound, st.rate);
+      download(encodeWav(r.left, r.right, r.rate), name);
+      setNote(`Saved ${name}`);
+    } catch (e) {
+      setNote(`The export failed: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy(null);
+    }
+  };
   const reset = () => {
     setMixState([]);
     void engine.setMix(null);
@@ -116,25 +134,7 @@ function App() {
 
   return (
     <div className="al-page">
-      <aside className="al-list">
-        <input className="al-search" type="search" placeholder="Search: title, BWV, key…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the pieces" />
-        <div className="al-scroll" role="listbox" aria-label="Pieces">
-          {shown.map((g) => (
-            <section key={g.tab + g.section}>
-              <h3>
-                {g.tab}
-                {g.section ? <span> · {g.section}</span> : null}
-              </h3>
-              {g.ids.map((id) => (
-                <button type="button" key={id} role="option" aria-selected={st?.piece === id} className={st?.piece === id ? "on" : ""} onClick={() => pick(id)}>
-                  <span className="al-t">{pieceTitle(id)}</span>
-                  <span className="al-b">{bwvOf(id)}</span>
-                </button>
-              ))}
-            </section>
-          ))}
-        </div>
-      </aside>
+      <Browser root={root} playing={st?.piece} pick={pick} title={pieceTitle} bwv={bwvOf} />
       <main className="al-player">
         {f && st ? (
           <>
@@ -178,6 +178,15 @@ function App() {
                 </button>
               </div>
             )}
+            <div className="al-row">
+              <button type="button" className={levelsOpen ? "on" : ""} aria-expanded={levelsOpen} onClick={() => setLevelsOpen(!levelsOpen)}>
+                LEVELS
+              </button>
+              <button type="button" onClick={() => void exportWav()} disabled={busy !== null}>
+                {busy === null ? "EXPORT WAV" : `RENDERING ${Math.round(busy * 100)}%`}
+              </button>
+            </div>
+            {levelsOpen && <LevelMixer engine={engine} lanes={lanes} />}
             <div className="al-row al-tempo">
               <label htmlFor="al-rate">TEMPO</label>
               <input

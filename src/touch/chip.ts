@@ -51,6 +51,7 @@ import { patchNote } from "./chip/patch-note.ts";
 import { singNote } from "./chip/sing-note.ts";
 import { voiceNote, noteNow } from "./chip/voice-note.ts";
 import { drum, groove, kit, worldBeat, petHit, swoosh } from "./chip/drums.ts";
+import { DRUMS, StripNode, mixerActive, onMixer } from "./chip/mixer.ts";
 import { sfxSound, curveSound, toon, layer } from "./chip/sfx.ts";
 import { bandChain, chainOn, fxInput, guitarStage, touchStage } from "./chip/chains.ts";
 import { type ClearChain, clearChain, clearFor, type ClearSpec } from "./chip/player-clear.ts";
@@ -349,12 +350,43 @@ export class Chip {
    */
   busOf(p: Play, pt?: Patch | null, midi?: number): AudioNode {
     if (p.into) return p.into;
+    // Atlas LISTEN's mixer: a band note of voice v through that voice's strip (only while the mixer is off its default).
+    if (p.mixVoice !== undefined && mixerActive()) return this.stripFor(p.mixVoice, this.busOfRoom(p, pt, midi)).input;
+    return this.busOfRoom(p, pt, midi);
+  }
+  private busOfRoom(p: Play, pt?: Patch | null, midi?: number): AudioNode {
     // D1750 (MECH.bandRoom): a band note through its register's room gain, the player's through the presence dip.
     if (MECH.bandRoom && midi !== undefined) {
       const to = this.busOfPlain(p, pt);
       return !p.lead || p.asBand ? this.roomMaker.band(to, midi) : this.roomMaker.lead(to);
     }
     return this.busOfPlain(p, pt);
+  }
+  /** Atlas LISTEN's mixer: one strip per (voice, destination), made at first use. */
+  readonly strips = new Map<number, Map<AudioNode, StripNode>>();
+  private mixOff: (() => void) | null = null;
+  stripFor(v: number, to: AudioNode): StripNode {
+    let m = this.strips.get(v);
+    if (!m) this.strips.set(v, (m = new Map()));
+    let st = m.get(to);
+    if (!st) {
+      m.set(to, (st = new StripNode(this.ctx, v, to)));
+      this.mixOff ??= onMixer(() => {
+        const t = this.ctx.currentTime;
+        for (const mm of this.strips.values()) for (const x of mm.values()) x.sync(t);
+      });
+    }
+    return st;
+  }
+  /** The loudest strip peak of voice v (-1: the drums), 0..1, for the meter. */
+  meterOf(v: number): number {
+    let m = 0;
+    for (const x of this.strips.get(v)?.values() ?? []) m = Math.max(m, x.peak());
+    return m;
+  }
+  /** Where a drum hit joins: the master, or (mixer off its default) the drums' strip. */
+  drumOut(): AudioNode {
+    return mixerActive() ? this.stripFor(DRUMS, this.master).input : this.master;
   }
   /** D1750: THE BAND MAKES ROOM's controller (room-make.ts), this chip's own. */
   readonly roomMaker: BandRoom;

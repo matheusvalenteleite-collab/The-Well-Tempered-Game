@@ -3,6 +3,7 @@
  * Nothing here makes a sound of its own: the Chip, the ProtoGame with `allBand`, the presets, the readings, the tuning, the
  * recorded bands are the game's. What differs from play.html: no Bluetooth delay (a computer: bt off), no score, no screen.
  */
+import { mixerActive } from "../touch/chip/mixer.ts";
 import { Chip, openingOf } from "../touch/chip.ts";
 import { everyNote, fugueById, loadExtras, loadPiece, type TouchFugue } from "../touch/fugue.ts";
 import { ownPatchIdFor, patchIdFor, pieceLineUp, presetById, setPieceLayout, setPreset, setVoiceMix, voiceMixNow, type PatchId } from "../touch/sound.ts";
@@ -103,7 +104,7 @@ export class ListenEngine {
     );
     const ir = presetById(this.sound).ir;
     if (ir) void ch.loadRoom(ir);
-    const u = voiceMixNow() ? null : recordedUrl(f.id, this.sound, this.bpm(), null, ch.phone);
+    const u = voiceMixNow() || mixerActive() ? null : recordedUrl(f.id, this.sound, this.bpm(), null, ch.phone);
     if (u) void loadRecorded(u, ch.ctx, ch.phone);
     return Promise.resolve(p).then(() => undefined);
   }
@@ -231,6 +232,15 @@ export class ListenEngine {
     this.carryOn();
   }
 
+  /** The listener's mixer changed between default and not (or back): rebuild the band on the playing clock, live band when off default. Level/pan/mute/solo moves within an active mixer need no rebuild. */
+  private mixWas = false;
+  mixerChanged(): void {
+    const a = mixerActive();
+    if (a !== this.mixWas) {
+      this.mixWas = a;
+      if (this.f) this.carryOn();
+    }
+  }
   /**
    * D2004, the mixer: each voice's instruments (null: the sound's own), heard from here. Under a mix the band is
    * the live band (a recording holds the sound's own line-up only).
@@ -327,7 +337,7 @@ export class ListenEngine {
       this.fade = false;
     }
     // D1318: the band as a recording where the sound has one at this tempo (else the live band, as in the game).
-    const rurl = !spec && !voiceMixNow() ? recordedUrl(f.id, presetById(this.sound).id, g.bpm, null, ch.phone, { mute: g.o.mute }) : null;
+    const rurl = !spec && !voiceMixNow() && !mixerActive() ? recordedUrl(f.id, presetById(this.sound).id, g.bpm, null, ch.phone, { mute: g.o.mute }) : null;
     if (rurl) {
       const take = (buf: Awaited<ReturnType<typeof loadRecorded>>, late: boolean) => {
         if (!buf || this.game !== g || g.recBand) return;

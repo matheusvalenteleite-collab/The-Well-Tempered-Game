@@ -132,6 +132,8 @@ export interface Play {
   detune?: number;
   /** D223: where the note joins the sound in place of its bus (D299: no longer used by BLUETOOTH MODE). */
   into?: AudioNode;
+  /** Atlas LISTEN's mixer: the voice index whose strip this band note joins (set only while the mixer is off its default). */
+  mixVoice?: number;
   /** D252: false: not doubled by the coupling (the coupling's own notes). */
   couple?: boolean;
   /**
