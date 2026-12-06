@@ -1,5 +1,5 @@
 /**
- * D326 (D1971: the TOOLS panel is retired; only the practice tag's words stay): TOOLS' words in Portuguese and Spanish, kept beside the panel (not in pt.ts / es.ts, which other
+ * D326 (D1975: the TOOLS panel is retired; only the practice tag's words stay): TOOLS' words in Portuguese and Spanish, kept beside the panel (not in pt.ts / es.ts, which other
  * work changes at the same time); `tt` is `tr` for them (English the key, `{n}` blanks filled).
  */
 import { lang, tr } from "../i18n/index.ts";

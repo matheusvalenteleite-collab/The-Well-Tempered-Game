@@ -14,3 +14,5 @@ One line each time the owner corrects a reading or finds something broken: date 
 - 6 Dec 00:25 (CPE Bach 2): started Marpurg on batch 2 without checking that claude/batch2-keyboard already held an earlier session's batch-2 work (D1680-D1684). Marpurg caught it before pushing; now continuing on the existing branch. Lesson: `git branch -r | grep <topic>` before starting any import job.
 
 - **6 Dec (CPE Bach 2):** handed the free-breath refinement (oboe, traverso) to the review sub-coordinator, mixing instrument sound work into the rules/foundations review. The owner caught it. Fix: withdrawn and parked as instrument work. Lesson: before delegating, check the job belongs to that session's remit, not only that nobody else owns it.
+
+- **6 Dec ~13:00, CPE Bach 2: put the coordinator on Sonnet to free an Opus slot.** Owner: "a terrible idea. the coordinator ought always to be an intelligent strong model, otherwise things get messed up." Lesson: never downgrade the coordinator to save a slot; ask the owner for an extra Opus instead (he allows it on request).

@@ -883,7 +883,7 @@ export function BenchApp() {
     // D223: drawn with the screen's delay taken in.
     // D376: THE EXPRESSION LAB records every take too (the Lab's log, tagged GLENN, kept with the Lab's RUNS).
     const glennTake = APP.glenn && !watching;
-    // D1971: play.html no longer records its runs as takes (the saved performances are retired; only the Lab's GLENN log is kept).
+    // D1975: play.html no longer records its runs as takes (the saved performances are retired; only the Lab's GLENN log is kept).
     const rec =
       glennTake && !watching
         ? new LabRecorder(
@@ -1079,7 +1079,7 @@ export function BenchApp() {
             setPhase({ kind: platform === "mobile" ? "home" : "title" });
             return;
           }
-          // D326: a practice run keeps nothing (no grade, no best, no retuned delay): again at once (LOOP), else home. D1971: no TOOLS panel any more.
+          // D326: a practice run keeps nothing (no grade, no best, no retuned delay): again at once (LOOP), else home. D1975: no TOOLS panel any more.
           if (prac.loop) return void setPhase({ kind: "play" });
           practice.current = null;
           setPhase({ kind: "home" });

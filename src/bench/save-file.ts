@@ -1,4 +1,4 @@
-/** A text handed to the player as a file (the game's CSV of ratings). Moved out of TakesPanel.tsx (D1971). */
+/** A text handed to the player as a file (the game's CSV of ratings). Moved out of TakesPanel.tsx (D1975). */
 export function saveFile(name: string, text: string, type = "application/json") {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement("a");

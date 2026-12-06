@@ -1,2 +1,2 @@
-/* D326: the practice tag in the title bar (the TOOLS panel is retired, D1971; the tag also names LISTEN's PLAY FROM HERE). */
+/* D326: the practice tag in the title bar (the TOOLS panel is retired, D1975; the tag also names LISTEN's PLAY FROM HERE). */
 .tb-tools-tag { flex: none; padding: 2px 5px; font-family: var(--tg-pixel); font-size: 6px; line-height: 1.4; color: #2a2216; background: var(--tg-shine); white-space: nowrap; }
