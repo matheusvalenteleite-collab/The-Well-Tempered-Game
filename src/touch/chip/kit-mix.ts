@@ -157,7 +157,7 @@ export function kitFiles(style: string): { set: string; notes: number[] }[] {
 /** D526: the band a library style's latin engine plays (SALSA's, CHORINHO's). */
 export const LATIN_STYLE: Readonly<Record<string, LatinBand>> = { salsa: "salsa", choro: "chorinho" };
 /** D526: the rock band a library style's engine plays (ABBEY ROAD's, KRAUTROCK's). */
-export const ROCK_STYLE: Readonly<Record<string, RockStyle>> = { abbey: "abbey", beatles: "beatles", motorik: "motorik" };
+export const ROCK_STYLE: Readonly<Record<string, RockStyle>> = { abbey: "abbey", motorik: "motorik" };
 /** D526: every file any library style may play (its engine's recordings; none for a synthesized kit). */
 export function drumFilesFor(style: string): { set: string; notes: number[] }[] {
   switch (styleInfo(style).engine) {

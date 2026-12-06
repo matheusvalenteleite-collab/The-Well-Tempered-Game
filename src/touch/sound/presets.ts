@@ -16,7 +16,6 @@ export type Groove = "rock" | "jazz" | "bossa" | "brushes" | "chamber" | "chipMa
   | "choroBand"
   // D523: ABBEY ROAD's rock drums; D525: KRAUTROCK's motorik beat (rock-drums.ts: the fugue's own form, the rock kit).
   | "abbeyRock"
-  | "beatlesRock"
   | "motorik"
   // D521: BOSSA NOVA's drums (bossa-drums.ts: the bossa on the score's eighths, the piece's form).
   | "bossaNova"
@@ -163,6 +162,28 @@ const OB_PRINCIPALS = [["orgPrincipal", 0.05], ["orgPrincipal", -0.02], ["orgPri
 const CU3_FLUTES_4_B = (bass: number) => [["orgFlute", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgFlute", -0.05, bass]] as const;
 const OB_FLUTES = [["orgFlute", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
 const OB_REED_SOLO = [["orgTrompete", 0.05], ["orgFlute", -0.02], ["orgFlute", 0.02], ["orgPedalSoft", 0]] as const;
+/**
+ * D2022: the six organ trio sonatas (BWV 525-530), each hand its own manual, as Bach wrote them ("a 2 Clav. e Pedale"):
+ * TRIO_B the right hand on the Principal 8′, the left hand on the flutes, the pedal Subbass 16′ with Principal 8′; chosen by the owner (6 Dec, "most historically accurate") over
+ * a soft-pedal variant C (dropped). Only existing stops.
+ */
+export const TRIO_B = [["orgPrincipal", 0.06], ["orgFlute", -0.06], ["orgPedal", 0]] as const;
+export const TRIO_SONATA_IDS = [525, 526, 527, 528, 529, 530].flatMap((n) => [1, 2, 3].map((m) => `bwv${n}-${m}`));
+/**
+ * D2022: the big preludes, toccatas and fugues on the five organ fugues' full organ (D1173): the plenum, the lines
+ * placed apart, the pedal's plenum 3 dB lighter with a Posaune 16′ under it (its own seat, Spec.reed16). By voice count (the pedal last).
+ */
+export const PLENO_APART_IDS = ["bwv531-1", "bwv531-2", "bwv533-1", "bwv533-2", "bwv536-1", "bwv536-2", "bwv540-1", "bwv540-2", "bwv549-1", "bwv549-2", "bwv565", "bwv568", "bwv569", "bwv572"] as const;
+const PLENO_PEDAL: Slot[] = [["orgPedalPleno", 0.1, 0.7], ["orgPosaune16", 0.1, 0.3]];
+const PLENO_APART: Readonly<Record<number, Slot[]>> = {
+  3: [["orgPleno", -0.35], ["orgPleno", 0.35], ...PLENO_PEDAL],
+  4: [["orgPleno", -0.35], ["orgPleno", 0.35], ["orgPleno", -0.15], ...PLENO_PEDAL],
+  5: [["orgPleno", -0.35], ["orgPleno", 0.35], ["orgPleno", -0.15], ["orgPleno", 0.15], ...PLENO_PEDAL],
+};
+/** BWV 565: its pedal (and the reed under it) 4 dB up (x1.57): at 0.7 it stood 8.1 LU under the manuals on the phone model (the bass rule, D645). */
+const PLENO_APART_565: Slot[] = [...PLENO_APART[4].slice(0, 3), ["orgPedalPleno", 0.1, 1.1], ["orgPosaune16", 0.1, 0.47]];
+/** The voice counts of PLENO_APART_IDS (533-1 five lines, 533-2 three, the rest four). */
+const PLENO_APART_COUNT: Readonly<Record<string, number>> = { "bwv533-1": 5, "bwv533-2": 3 };
 export const PRESETS: Preset[] = [
   // D209: the game's own sound: 2A03-like pulses of three widths over a triangle (on a phone, D291, a pulse bass).
   // D436: +2.8 dB, and on a phone +3 dB more (it stood 5.8 dB under the median there, 2.8 on a computer).
@@ -364,6 +385,9 @@ export const PRESETS: Preset[] = [
       bwv684: { 4: [["orgFlute", 0.05], ["orgFlute", -0.03], ["orgPrincipal", 0.02], ["orgTrompete", 0, 0.8]] },
       bwv686: { 6: [["orgPleno", 0.08], ["orgPleno", -0.06], ["orgPleno", 0.04], ["orgPleno", -0.02], ["orgPedalPleno", 0.01], ["orgPedalPleno", -0.01]] },
       bwv688: { 3: [["orgFlute", 0.05], ["orgFlute", -0.04, 1.6], ["orgTrompete", 0, 0.8]] },
+      // D2022: the trio sonatas, a colour for each hand (TRIO_B), and the big preludes on D1173's full organ, lines apart.
+      ...Object.fromEntries(TRIO_SONATA_IDS.map((id) => [id, { 3: TRIO_B }])),
+      ...Object.fromEntries(PLENO_APART_IDS.map((id) => { const n = PLENO_APART_COUNT[id] ?? 4; return [id, { [n]: id === "bwv565" ? PLENO_APART_565 : PLENO_APART[n] }]; })),
     },
     by: {
       2: [["orgPrincipal", 0.04], ["orgPedal", 0]],
@@ -708,7 +732,7 @@ export const PRESETS: Preset[] = [
     gain: 0.93 * 10 ** (-1.5 / 20),
     phoneGain: 0.87 * 10 ** (-1.5 / 20),
     slots: ["a2Guitar", "a3John", "a3Vox", "a3Hofner", "a3Bass"],
-    groove: "beatlesRock",
+    groove: "abbeyRock",
     kit: "rock",
     room: 0,
     fx: "studio",
@@ -772,10 +796,11 @@ export const PRESETS: Preset[] = [
     fx: "bossa",
     by: {
       1: [["b2Guitar", 0]],
-      2: [["b2Flute", -0.1], ["b2Guitar", 0.06]],
-      3: [["b2Flute", -0.12], ["b2Guitar", 0.06], ["b2Bass", -0.02]],
-      4: [["b2Flute", -0.12], ["b2Rhodes", 0.16], ["b2Guitar", 0.04], ["b2Bass", -0.02]],
-      5: [["b2Flute", -0.12], ["b2Rhodes", 0.16], ["b2Sax", -0.2], ["b2Guitar", 0.04], ["b2Bass", -0.02]],
+      // D2021 (owner, 6 Dec): the tenor sax is the lead, Getz's seat on top; in five voices the alto flute sits inside.
+      2: [["b2Sax", -0.1], ["b2Guitar", 0.06]],
+      3: [["b2Sax", -0.12], ["b2Guitar", 0.06], ["b2Bass", -0.02]],
+      4: [["b2Sax", -0.12], ["b2Rhodes", 0.16], ["b2Guitar", 0.04], ["b2Bass", -0.02]],
+      5: [["b2Sax", -0.12], ["b2Rhodes", 0.16], ["b2Flute", -0.2], ["b2Guitar", 0.04], ["b2Bass", -0.02]],
     },
     chain: BAND_CHAINS.bossaNova,
     slim: BAND_SLIM,

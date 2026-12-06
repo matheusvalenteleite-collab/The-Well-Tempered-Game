@@ -193,6 +193,8 @@ export class ListenEngine {
     this.jumpT = window.setTimeout(() => {
       if (gen !== this.gen || this.paused) return;
       this.fade = true;
+      // D-seek: the old game's strokes scheduled ahead (up to a look-ahead) are not the new place's: cut while the output is shut.
+      ch.cutDrums();
       this.build();
     }, 60);
     this.emit();

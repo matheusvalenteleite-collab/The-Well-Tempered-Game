@@ -63,7 +63,7 @@ each score's MusicXML kept as `pdmx/<musescore id>.mxl`, with its PDMX metadata 
 - Not used: verits99's "Canone inverso" (the crab canon written out four times), a second cancrizans (Gabriele
   Cardosi's, for recorders, transposed) and a second per tonos (__papageno__'s, for strings).
 
-## Pitch check against the Rodrigues print (6 Dec 2026, D2018)
+## Pitch check against the Rodrigues print (6 Dec 2026, D2023)
 The verits99 files are written a semitone low (three sharps) and shifted up, so a G natural meant as G sharp sounds as
 A flat. Checked note by note against Rodrigues (IMSLP 936489) by decoding the PDF's notation glyphs: the Canon a 4
 (BWV 1079/7) had it in bars 3, 4, 8 (twice) and 9 of the dux and the same bars of every entry; all are A, and bar 9's
