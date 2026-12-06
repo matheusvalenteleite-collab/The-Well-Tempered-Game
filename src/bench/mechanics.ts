@@ -275,6 +275,12 @@ export const MECH_DEFAULTS = {
    */
   harpGliss: true,
   /**
+   * D1880, THE HARPIST'S DAMPING (src/touch/harp-ring.ts; trial for the owner's ear, off for every player): FLUTE & HARP's band harp
+   * left ringing past each written end until a note a step away or the same string is struck ("clash"), or longer and through rests
+   * ("resonant"). Off: each harp note damped at its written end, as before.
+   */
+  harpRing: "off" as "off" | "clash" | "resonant",
+  /**
    * D1163, THE ORGAN'S TRILL JOINED (developer-only, off; the owner: "weird as hell"): on an organ stop (Patch.pipe) a trill's notes
    * after the first enter joined (legato: the pipe already speaking, past its onset). Off: each trill note a fresh pipe onset.
    */
@@ -644,6 +650,7 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "brassTrillPerSecond", group: "ORNAMENTS", label: "Brass trill speed", help: "D1164: the lip trill, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
   { key: "organTrillJoined", group: "DRAG", label: "Organ trill joined", help: "D1163 (off, for the owner's ear): on the organ a trill's notes after the first enter joined, the held note at full voice. Off: each trill note a fresh pipe onset.", kind: "bool" },
   { key: "harpGliss", group: "DRAG", label: "Harp's slide", help: "D1124, D1141 (on for every player since the owner listened): on FLUTE & HARP's harp a slide over a fourth or more a harpist's glissando (the strings between, timed by the thumb, lighter), a shorter one a fresh pluck; a join a fresh pluck, the string before ringing on. Off: the old harp.", kind: "bool" },
+  { key: "harpRing", group: "DRAG", label: "Harp's damping", help: "D1880 (trial, for the owner's ear): FLUTE & HARP's band harp rings past each written end until a note a step away or the same string is struck, as a harpist damps (clash: at most a beat more, rests kept); resonant: two beats, through rests. Off: damped at the written end.", kind: "choice", options: [["off", "Off"], ["clash", "Ring, damp the clashes"], ["resonant", "Resonant"]] },
   { key: "glideMaxShare", group: "DRAG", label: "Glide at most", help: "In a passage the glide lasts the drag's time, at most this share of the note it arrives on.", kind: "number", min: 0.1, max: 1, step: 0.05 },
   { key: "upThird", group: "DRAG", label: "Keyboard, up a third", help: "Dragged up a third on a keyboard: the Schleifer (the held note struck again, the step, the note) or the passing note (coulé).", kind: "choice", options: [["schleifer", "Schleifer"], ["coule", "Coulé (passing note)"]] },
   { key: "fillTiming", group: "DRAG", label: "Fill notes' speed", help: "A keyboard's coulé or Schleifer: at the trill's speed, or the drag's own time shared out.", kind: "choice", options: [["trill", "The trill's speed"], ["drag", "The drag's time"]] },
