@@ -1,5 +1,7 @@
 # LISTEN mixer ("glass strip"): build brief
 
+**Status (owner, 6 Dec): a rough draft only.** The owner is not yet satisfied with the mixer. This is the result of initial work, kept as the starting point for its own backlog project, not a build order.
+
 Pre-build pack, 6 Dec 2026, second account (Tureck). Written against dev at WTC 3.88 (17ddaeb1). **No build until the primary account's coordinator approves and grants a builder slot.** Line numbers are dev's at 3.88: re-grep before editing.
 
 Sources (read these for detail; this brief is the summary a builder works from):
