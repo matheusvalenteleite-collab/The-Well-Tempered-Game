@@ -10,7 +10,7 @@ import { liteTabOf } from "../src/bench/lite.ts";
 
 await loadExtras();
 const NOTES: Record<string, number> = {
-  bwv651: 2865, bwv652: 2164, bwv653: 1051, bwv654: 1586, bwv655: 1913, bwv656: 2669, bwv657: 1445, bwv658: 1159, bwv659: 924,
+  bwv651: 2865, bwv652: 2164, bwv653: 1051, bwv654: 1586, bwv655: 1913, bwv656: 2670, bwv657: 1445, bwv658: 1159, bwv659: 924,
   bwv660: 933, bwv661: 1316, bwv662: 1679, bwv663: 2300, bwv664: 2426, bwv665: 1347, bwv666: 1061, bwv667: 964, bwv668: 832,
 };
 const IDS = Object.keys(NOTES);
