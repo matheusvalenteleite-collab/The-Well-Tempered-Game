@@ -4804,7 +4804,6 @@
     "wtc1p23"
    ],
    "ownVoiceIn": [
-    "bwv988-29",
     "wtc1f12",
     "wtc1p12",
     "wtc1p23"
@@ -6987,7 +6986,9 @@
     "wtc1f23",
     "wtc1p12"
    ],
-   "ownVoiceIn": [],
+   "ownVoiceIn": [
+    "bwv988-29"
+   ],
    "reasons": [],
    "justification": "",
    "improvement": ""
