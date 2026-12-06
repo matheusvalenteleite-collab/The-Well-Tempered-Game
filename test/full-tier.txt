@@ -15,3 +15,4 @@ test/d860-crowd-time.test.ts
 test/d308-release.test.ts
 test/d631-octaves.test.ts
 test/audio-load.test.ts
+test/atlas-listen.test.ts
