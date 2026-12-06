@@ -4,7 +4,6 @@ Things the owner wants kept in view but not implemented now. Newest first. Move 
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
 ## Data (Kittel 2, 6 Dec)
-- Rebuilding data/touch/more-bach.json from scratch (node tools/touch/more-bach.ts) in the 6 Dec container shifted bar numbers on bwv814-1, bwv817-1, bwv232-23 and bwv537 (D1100 test failed); the three English Suite prelude entries were patched in by hand instead. Find why before the next full rebuild (Kittel 2).
 
 ## Building (Sounds + visuals): techno sounds and the band room's default scenes (owner, 5 Dec 2026 night)
 The owner: "default beatles and abbey road is rooftop concert" and "default berlin (reworked as minimal techno) is a discotheque. same for other synth. develop the berlin minimal techno one and another one that is more detroit techno". Scenes: Mizler (claude/band-picker). Sounds: Telemann, Sonnet (owner's choice), claude/techno-sounds, D1810-D1819, listening page first; BERLIN SCHOOL stays until the owner has listened.
