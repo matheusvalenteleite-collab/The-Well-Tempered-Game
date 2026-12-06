@@ -169,6 +169,8 @@ const REFERENCE: Record<string, number> = {
   // D1155: the organ fugues (editorial, quarter notes a minute; no tempo words in the print): 537 alla breve 𝅗𝅥 = 58 (a grave, chromatic fugue, about 4½
   // minutes); 542 ♩ = 76 (about 6 minutes); 543 in 6/8 ♩. = 72 (about 4 minutes); 544 ♩ = 72, calm (about 5 minutes); 578 ♩ = 72 (about 4 minutes).
   "bwv537": 116 /* 𝅗𝅥 = 58 */, "bwv542": 76, "bwv543-2": 108 /* ♩. = 72 */, "bwv544": 72, "bwv578": 72, "bwv533-1": 96, "bwv533-2": 84, "bwv536-1": 72, "bwv536-2": 96, "bwv565": 80, "bwv568": 69, "bwv693": 60, "bwv727": 56, "bwv721": 60, "bwv734": 60, "bwv735": 72, "bwv751": 60, "bwv720": 72, "bwv723": 66, "bwv724": 84,
+  // D2003: the PDMX organ works (EDITORIAL GUESSES, quarter notes a minute; the print has no tempo words, only 572's French ones, which one tempo cannot follow): 531 prelude 66, fugue 72; 540 toccata in 3/8 at ♪ = 180 (quarter 90, about 7 minutes), fugue 2/2 at 𝅗𝅥 = 52; 549 prelude 72, fugue 76; 569 ♩ = 84 (about 5 minutes); 572 a middle 80 for Très vitement (♩. = 53), Gravement and Lentement alike.
+  "bwv531-1": 66, "bwv531-2": 72, "bwv540-1": 90, "bwv540-2": 104, "bwv549-1": 72, "bwv549-2": 76, "bwv569": 84, "bwv572": 80,
   // D1143: Clavier-Übung III's "Allein Gott" settings (editorial; the print has no tempo words): the trio 676 in 6/8 at ♩. = 56 (84 quarter notes a
   // minute: about 4½ minutes, as organists commonly take it, an easy-going pastorale, not a gigue); the fughetta 677 at ♩ = 76 (about a minute, its
   // detached quavers clear; Mutopia's own MIDI tempo too).

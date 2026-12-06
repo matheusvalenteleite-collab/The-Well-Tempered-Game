@@ -1,0 +1,13 @@
+Context: The Well-Tempered Game (Bach on a sideways phone, two thumbs). The owner wants a big review of the game's basic rules and all its assumptions, because the game has changed a lot since it began. Your job is one slice of the evidence. Read-only on the repo; write ONLY your output file.
+
+Repo snapshot (dev branch): /tmp/claude-0/s/297527436416/scratchpad/dev
+Decision rows look like "| D123 | ... |" in docs/decisions/*.md.
+
+From YOUR files, extract every rule, principle or assumption that is meant to govern the game going forward: how play works, scoring and grades, the crowd, gestures, difficulty, tempo, what the player's part may be, sound and balance, visuals and worlds, words on screen, repertoire and sources, names, teaching/guide, menus and hidden areas, languages, phone sizes, and the working process (listening pages, deploys, sessions). Skip one-off fixes and per-piece values unless they set a general rule.
+
+For each, one table row:
+| D-numbers | Area | The rule/assumption in one plain sentence | Status | Note |
+Status is one of: IN FORCE / SUPERSEDED (by Dxxx) / CONTRADICTED (by Dxxx or later practice) / LOOKS DATED (say why in Note: e.g. assumes the game is only WTC fugues, assumes one account, assumes Book I only, assumes a feature that was removed).
+Merge rows that say the same thing. Note when the owner stated it himself ("owner:") versus a session's choice.
+
+Write the table to the output file named in your task, with a 5-line summary at the top: count of rows, the 5 rules that matter most, and the 5 most dated assumptions. Reply to me in at most 5 lines.

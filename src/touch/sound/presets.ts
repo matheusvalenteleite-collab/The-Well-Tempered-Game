@@ -818,7 +818,7 @@ export const PRESETS: Preset[] = [
       4: [["dtLead", 0.27, 1.2], ["dtSeq", -0.3], ["dtStrings", 0.13, 1.41], ["dtBass", 0]],
       5: [["dtLead", 0.27, 1.2], ["dtSeq", -0.3, 0.9], ["dtStrings", 0.13], ["dtSeq", 0.3, 0.84], ["dtBass", 0]] },
   },
-  // D2003 (MINIMAL, the lead designer's D1898 prototype; the owner, 6 Dec: "very promising. Thumbs up").
+  // D2004 (MINIMAL, the lead designer's D1898 prototype; the owner, 6 Dec: "very promising. Thumbs up").
   {
     id: "minimal", name: "MINIMAL", gain: 1.32, phoneGain: 1.59,
     slots: ["acidTop", "acid303sq", "acidStab", "acid303sq", "acid303"], room: 0, fx: "space",

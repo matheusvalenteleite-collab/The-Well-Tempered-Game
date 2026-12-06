@@ -1,4 +1,4 @@
-// D2003: MINIMAL only (copied from the lead designer's four-sounds-check, D1898).
+// D2004: MINIMAL only (copied from the lead designer's four-sounds-check, D1898).
 // Lead designer, four new sounds listening page: machine checks. usage: node four-sounds-check.cjs <raw dir (four-sounds-render.cjs)> <out.json>
 // Per clip (piece x sound): (1) the notes: the game's own check (every written note found, per voice) and the same written counts as A;
 // (2) each voice alone: pitch tracking (Goertzel, written MIDI or its octave within the top 3 of 40..96, not the wrong octave: fundamental octave exact) for >=80% of notes, not silent, little hiss;
