@@ -11,6 +11,8 @@ import { ORGAN_TRILL_PIECES, organistTrill, realiseHeld, trillPlan } from "../..
 const TRILL_KEY_OVERLAP = 0.015;
 import { follow, joins } from "../../touch/phrasing.ts";
 import { MECH } from "../mechanics.ts";
+import { isHarp } from "../harp-gliss.ts";
+import { HARP_DAMP_TAU } from "../../touch/harp-ring.ts";
 import { SYNTH_TRILL } from "../../touch/synth-lab.ts";
 import type { Patch } from "../../touch/sound.ts";
 import { choroFluteOn, choroTongued } from "../../touch/choro-flute.ts";
@@ -377,6 +379,9 @@ export function step(self: ProtoGame): boolean {
       const pat = orn ? Math.max(ch.ctx.currentTime, self.timeAt(pon) + sh.nudge) : atV;
       const last = q === parts.length - 1;
       const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : trillMode === "organ" ? TRILL_KEY_OVERLAP : 0) : len;
+      // D1880 (MECH.harpRing): the band's harp left ringing past its written end, as a harpist does, to where a hand would stop it (harp-ring.ts); damped there quickly.
+      const rEnd = !orn && !n.as && !jn.apart && isHarp(vv.patch) ? self.harpRing.get(`${n.voice}:${n.on}`) : undefined;
+      const ring = rEnd !== undefined ? Math.max(0, self.timeAt(rEnd) + sh.nudge - (pat + plen)) : 0;
       // D302: an ornament's first note joined from the note before as the note was; its last joined to the next.
       // D339: the piano's colour by its level (Play.vel) on every part.
       // D385: a whole-piece reading's palette (the dampers, the room) on every part.
@@ -392,8 +397,8 @@ export function step(self: ProtoGame): boolean {
       const phr = sg0?.phraseDb ? 10 ** (sg0.phraseDb / 20) : 1;
       const tdb = ptr?.db[q] ?? 0;
       const tr = ptr ? { vel: (jn.vel ?? 0) + tdb, dampMul: Math.max(PIANO_TRILL.dampMul, jn.dampMul ?? 1), altSample: ptr.partner[q] } : {};
-      const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, self.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb * phr, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...sung, ...(!last ? { spare: SPARE_ORNAMENT } : spare ? { spare } : {}) });
-      if (sd) self.band.push({ sd, until: pat + plen + (last ? ext : 0) + 0.6, end: pat + plen + (last ? ext : 0) });
+      const sd = ch.note(pmidi, pat, plen + ring + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(ring ? { dampTau: HARP_DAMP_TAU } : {}), ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, self.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb * phr, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...sung, ...(!last ? { spare: SPARE_ORNAMENT } : spare ? { spare } : {}) });
+      if (sd) self.band.push({ sd, until: pat + plen + ring + (last ? ext : 0) + 0.6, end: pat + plen + ring + (last ? ext : 0) });
       if (sd && last && ext) self.bandT!.hold(hx, sd, orn ? pon + pdur : n.on + n.dur * sh.hold, sh.over + sh.nudge);
     }
     for (const sd of n.as ? [] : self.subj.layers(ch, sv.sn, n.midi, at, len + ext, vv, follow(sh, self.feel) * (self.labGain?.[n.voice] ?? 1))) {

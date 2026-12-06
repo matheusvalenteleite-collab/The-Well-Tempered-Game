@@ -622,7 +622,8 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     }
     // D503: the vibraphone's pedal, the bass's left hand (SampledInstrument.pedal): by how long the note was held.
     // (D308: a thumb lifted is -40 dB within 120 ms all the same.)
-    if (inst.pedal && !tie) tau = Math.min(s - t < inst.pedal.short ? inst.pedal.shortTau : inst.pedal.tau, lift ? LIFT_TAU : Infinity);
+    if (inst.pedal && !tie) tau = Math.min(p.dampTau ?? (s - t < inst.pedal.short ? inst.pedal.shortTau : inst.pedal.tau), lift ? LIFT_TAU : Infinity);
+    // D1880: a string a harpist left ringing, stopped by a hand (Play.dampTau).
     // D385: a palette's sparing half pedal, a trill's half-seated dampers (Play.dampMul: the dampers slower).
     // D405: never past DAMP_MUL_MAX (D389's x1.8), nor DAMP_MUL_HIGH from C6, where a ringing string carries most.
     const mul = dm && damp && p.dampMul ? dampMulFor(midi, p.dampMul) : 1;
