@@ -162,7 +162,8 @@ export function bandColour(c: Colour, voice: number, count: number, phone: boole
  * The registration a note takes: the player's (always for the player's own note, and for every note
  * under the player's TUTTI); else, where the band's colour has stops, those for the band.
  */
-export function bandRegistration(live: Registration, p: Pick<Play, "lead" | "colour">): Registration {
+export function bandRegistration(live: Registration, p: Pick<Play, "lead" | "colour" | "famReg">): Registration {
+  if (p.lead && p.famReg) return { stops: [...p.famReg], tutti: true };
   if (p.lead || !p.colour?.reg || live.tutti) return live;
   return { stops: [...p.colour.reg], tutti: true };
 }

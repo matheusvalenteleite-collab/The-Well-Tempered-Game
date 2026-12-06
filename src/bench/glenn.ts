@@ -295,6 +295,7 @@ const TOUCH_FAMILIES: Readonly<Record<string, TouchFamily>> = {
   berlinSchool: "synths",
   berlinMinimal: "synths",
   detroitTechno: "synths",
+  minimal: "synths",
   orchestraOrgan: "strings",
 };
 /** D424: a preset's family for the touches' sounds (null: a keyboard, the lute, any other: unchanged). */

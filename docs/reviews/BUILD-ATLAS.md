@@ -16,3 +16,10 @@ A sixth tab, **LISTEN**: the game's own listen mode carried into the Atlas artif
 - Where to hook in: `tools/atlas/atlas-page.html` holds the whole page; add a tab in `TABS` (`['B','I','V','M','C']`), a `#tL` tab button and `#sL`/`#pL` sheet in the markup, and a `renderX('L')` branch (renderX dispatches on the tab letter; `I` is routed to `renderI`). Data comes through `buildPage()` in `tools/atlas/build-page.ts` (`slim`), which substitutes `__DATA__`.
 - Obstacles for embedding the game's audio: the page is deliberately self-contained (a test forbids external scripts and links) and the artifact is a single HTML file under 16 MB (it is about 1.2 MB now); the game's sound engine (`src/touch/sound/`, Web Audio) and its recordings/samples are separate files and large, so either bundle a small engine plus short clips into the page, or load the live game in an iframe from the Pages site (needs the artifact sandbox to allow it). Neither was tried.
 - Human instrument names (`tools/atlas/human-names.ts`) already give the picker labels the LISTEN tab can reuse.
+
+## LISTEN, next edition: SIMPLE and ADVANCED views (owner's brief, 6 Dec; D2007; not built)
+The owner, 6 December, after hearing the first LISTEN tab (Atlas version 5): LISTEN is already more complex than it needs to be. Two views:
+- **SIMPLE (the default):** minimal and friendly. The layering option (the per-voice mixer's doubling) comes out of it.
+- **ADVANCED**, opened by an "Advanced" button inside LISTEN: full, Ableton-like control over the voices and their sounds, including sub-instruments from other sources (any sound's instruments on any voice, not only the current sound's). The per-voice mixer and the layering move here.
+- **Drums** (owner, 6 Dec, added to the brief): their own control, separate from the instruments and independent of them. SIMPLE: a basic drums control (on/off, perhaps a style). ADVANCED: fuller drum control.
+- **Plan and mock-up first**, shown to the owner for approval, before any build.

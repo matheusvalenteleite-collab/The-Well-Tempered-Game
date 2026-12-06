@@ -106,4 +106,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec ~13:00 (Telemann, Sonnet):** D1975-D1978 used (BWV back; TOOLS retired; recordings UI retired; band/f3 report). Next free: D1979.
 **6 Dec (Gerber, consort buttons):** one decision used, written as a Dnew placeholder and numbered at merge (D2001; the D1954 row is on claude/rules-controls-review).
 **6 Dec (Gerber, Atlas coverage):** D2002 used (coverage display, human instrument names, LISTEN roadmap). Next free after the D2000 block's last row.
+**6 Dec (Fasch, MINIMAL):** one decision, placeholder numbered at merge: D2006.
 **6 Dec (ornaments + lift study):** D1963-D1969 entered (carried from claude/study-ornaments-lift: ornament P1-P4a, the performer's lift per instrument, C for five instruments, chip no lift). D1970 released.
