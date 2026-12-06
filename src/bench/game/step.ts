@@ -6,6 +6,7 @@ import { doublingPatch, doublingSeat, PATCHES, preset } from "../../touch/sound.
 import { musicLive, type Play, voicing } from "../../touch/chip.ts";
 import { growthAt } from "../../touch/band-growth.ts";
 import { entryGain } from "../../touch/player-lift.ts";
+import { FAMILY, famBand, famEntryGain } from "../../touch/lift-family.ts";
 import { ORGAN_TRILL_PIECES, organistTrill, realiseHeld, trillPlan } from "../../touch/ornament-play.ts";
 /** D1164: an organist's trill note held this long (s) into the next (the keys passed finger to finger). */
 const TRILL_KEY_OVERLAP = 0.015;
@@ -215,10 +216,14 @@ export function step(self: ProtoGame): boolean {
     const hx = self.bandT ? self.bandT.crossing(n.on, n.on + n.dur * sh.hold) : -1;
     const ext = hx >= 0 ? self.bandT!.waitMaxS + 0.25 : 0;
     // D339: the band's shaped time (phrasing.ts RUBATO): a note let go before the next ends where it puts it.
-    const len = self.timeAt(n.on + n.dur * sh.hold) - self.timeAt(n.on) + sh.over + sh.stretch;
-    const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge);
+    const len0 = self.timeAt(n.on + n.dur * sh.hold) - self.timeAt(n.on) + sh.over + sh.stretch;
+    // D2007: the family lift (harpsichord, strings, oboe, organ, piano sounds only): each instrument's lift at the entries (lift-family.ts).
+    const fb = FAMILY.on && !n.band ? famBand(self.f, self.subj.cues, (t) => self.timeAt(t), n.voice, n.on, len0) : null;
+    const len = len0 + (fb ? fb.extS + fb.earlyS - fb.cutS - fb.lateS : 0);
+    const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge - (fb?.earlyS ?? 0) + (fb?.lateS ?? 0));
     // D213: the subject brighter and crisper, the others duller during an entry; the fugue's effect on the subject.
-    const sv = self.subj.shape(n.voice, n.on, voicing(n.voice, self.f.voices.length, false));
+    const sv0 = self.subj.shape(n.voice, n.on, voicing(n.voice, self.f.voices.length, false));
+    const sv = fb ? { ...sv0, play: { ...sv0.play, ...fb.play, level: (sv0.play.level ?? 1) * (fb.play.level ?? 1) } } : sv0;
     // D577: the sound's growth with the form (band-growth.ts: BACH BRASS veiled in the episodes, brighter and in a larger room toward the climax).
     const gw0 = self.growth ? growthAt(self.f, n.on, self.growth) : null;
     // D614: a veiled episode's trumpet on its mute (within the mute's recordings), the lowpass off it where the spec says.
@@ -230,7 +235,7 @@ export function step(self: ProtoGame): boolean {
     // D1273: a singer's syllable a few ms off the beat, each singer and syllable its own (singers are never exactly together); a run's notes keep its time.
     const atV = vv.patch?.vox && !n.band && sungAt(self.f, n.voice, n.on)?.first ? Math.max(ch.ctx.currentTime, at + voxJitter(n.voice, n.on)) : at;
     // D508: the band's balance: the voice's trim, and its subject's entry a little forward (not where Busoni's palette brings it out).
-    const bal = (self.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, self.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (self.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1) * (vv.patch?.phrase ? 10 ** (bandPhraseDb(self.f, n.voice, n.on, vv.patch) / 20) : 1);
+    const bal = (self.trims[n.voice] ?? 1) * (sv.sn ? famEntryGain(false) ?? entryGain(false, self.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (self.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1) * (vv.patch?.phrase ? 10 ** (bandPhraseDb(self.f, n.voice, n.on, vv.patch) / 20) : 1);
     const prev = self.lastOther.get(n.voice);
     // D363: a band-only voice's note (a divisi) sounds as its parent but is not its line: no ornament of the line's, not its line's last note.
     if (!n.band) self.lastOther.set(n.voice, n.midi);
