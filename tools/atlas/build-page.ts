@@ -1,5 +1,5 @@
 // Game Atlas, page generator (D-number in docs/reviews/BUILD-ATLAS.md). Reads the JSON the other builders write in
-// docs/catalogue/atlas/ (pieces, instruments, notes) plus the decision log, fills tools/atlas/atlas-page.html (the Tabs look: a
+// docs/catalogue/atlas/ (pieces, instruments, notes, review, mechanics, collections) plus the decision log, fills tools/atlas/atlas-page.html (the Tabs look: a
 // BWV tab and an INSTRUMENTS tab, popup boxes over the list) and writes docs/catalogue/atlas/index.html. Run with `npm run atlas`.
 // A developer tool: nothing here touches the game. Plain English on the face; decision numbers only inside a box.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -32,6 +32,9 @@ export function buildPage(): string {
   const data = JSON.parse(readFileSync(join(DIR, "instruments.json"), "utf8"));
   const notes = JSON.parse(readFileSync(join(DIR, "notes.json"), "utf8"));
   const pc = JSON.parse(readFileSync(join(DIR, "pieces.json"), "utf8"));
+  const rv = JSON.parse(readFileSync(join(DIR, "review.json"), "utf8"));
+  const mc = JSON.parse(readFileSync(join(DIR, "mechanics.json"), "utf8"));
+  const cl = JSON.parse(readFileSync(join(DIR, "collections.json"), "utf8"));
   const cited = new Set<string>();
   const addNotes = (ns: any[]) => (ns || []).forEach((n) => (n.d || []).forEach((d: string) => cited.add(d)));
   const slim = {
@@ -60,8 +63,13 @@ export function buildPage(): string {
         licence: p.licence, edition: p.edition, evidence: p.evidence,
       };
     }),
+    review: { about: { seatWeight: rv.about.seatWeight }, rows: rv.rows, pieceNames: rv.pieceNames },
+    mech: { mechanics: mc.mechanics, groups: mc.groups, rules: mc.rules },
+    coll: { tabs: cl.tabs, collections: cl.collections, modes: cl.modes, tiers: cl.tiers, levels: cl.levels },
     dec: {} as Record<string, [string, string]>,
   };
+  for (const r of rv.rows) for (const x of r.reasons || []) [].concat(x.d || []).forEach((d: string) => cited.add(d));
+  for (const r of mc.rules) (r.d || []).forEach((d: string) => cited.add(d));
   slim.dec = decisionsCited(cited);
   const json = JSON.stringify(slim).replace(/</g, "\\u003c");
   const html = readFileSync(join(here, "atlas-page.html"), "utf8");

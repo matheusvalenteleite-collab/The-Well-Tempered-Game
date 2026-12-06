@@ -87,10 +87,13 @@ dt{color:var(--mute)}dd{margin:0}
  <input type="search" id="q" placeholder="BWV number or title" aria-label="Find a work">
  <label><input type="checkbox" id="only"> In the game only</label>
 </div>
-<div class="tabs" role="tablist"><button role="tab" id="tB" aria-selected="true">BWV</button><button role="tab" id="tI" aria-selected="false">INSTRUMENTS</button></div>
+<div class="tabs" role="tablist"><button role="tab" id="tB" aria-selected="true">BWV</button><button role="tab" id="tI" aria-selected="false">INSTRUMENTS</button><button role="tab" id="tV" aria-selected="false">REVIEW</button><button role="tab" id="tM" aria-selected="false">MECHANICS</button><button role="tab" id="tC" aria-selected="false">COLLECTIONS</button></div>
 <div class="room">
  <section class="sheet front" id="sB"><div class="page" id="pB"></div></section>
  <section class="sheet back" id="sI"><div class="page" id="pI"></div></section>
+ <section class="sheet back" id="sV"><div class="page" id="pV"></div></section>
+ <section class="sheet back" id="sM"><div class="page" id="pM"></div></section>
+ <section class="sheet back" id="sC"><div class="page" id="pC"></div></section>
 </div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -108,8 +111,9 @@ let byBwv={},bySound={},sndById={},front='B';
 const open=new Set();
 const q=$('#q'),only=$('#only');
 
-function setFront(f){front=f;$('#sB').className='sheet '+(f==='B'?'front':'back');$('#sI').className='sheet '+(f==='I'?'front':'back');$('#tB').setAttribute('aria-selected',f==='B');$('#tI').setAttribute('aria-selected',f==='I');q.disabled=only.disabled=f!=='B'}
-$('#tB').onclick=()=>setFront('B');$('#tI').onclick=()=>setFront('I');
+const TABS=['B','I','V','M','C'];
+function setFront(f){front=f;for(const t of TABS){$('#s'+t).className='sheet '+(t===f?'front':'back');$('#t'+t).setAttribute('aria-selected',t===f)}only.disabled=f!=='B';q.placeholder=f==='B'?'BWV number or title':'Find in this tab';if(f!=='B')renderX(f)}
+for(const t of TABS)$('#t'+t).onclick=()=>setFront(t);
 
 /* ---------- BWV list ---------- */
 const num=b=>parseInt(String(b),10);
@@ -141,7 +145,7 @@ $('#pB').addEventListener('click',e=>{
  const r=e.target.closest('.row');if(r){openWork(+r.dataset.w);return}
  const s=e.target.closest('.sec>button');if(s)toggleSec(s);
 });
-q.addEventListener('input',renderB);only.addEventListener('change',renderB);
+q.addEventListener('input',()=>front==='B'?renderB():renderX(front));only.addEventListener('change',renderB);
 
 /* ---------- Instruments ---------- */
 function isBand(s){const fam=new Set((s.instruments||[]).map(i=>(D.instruments[i]||{}).family||i));return fam.size>1}
@@ -173,7 +177,7 @@ function push(title,body,after){
  sc.addEventListener('mousedown',e=>{if(e.target===sc)pop()});
  sc.querySelector('.close').onclick=pop;
  const bk=sc.querySelector('.back');if(bk)bk.onclick=pop;
- sc.addEventListener('click',e=>{const t=e.target.closest('[data-ow],[data-os],[data-oi],[data-od]');if(!t)return;const d=t.dataset;d.ow?openWork(+d.ow):d.os?openSound(d.os):d.oi?openInst(d.oi):openDec(d.od)});
+ sc.addEventListener('click',e=>{const t=e.target.closest('[data-ow],[data-os],[data-oi],[data-od],[data-ov]');if(!t)return;const d=t.dataset;d.ow?openWork(+d.ow):d.os?openSound(d.os):d.oi?openInst(d.oi):d.ov?openReview(d.ov):openDec(d.od)});
  document.body.appendChild(sc);stack.push({el:sc,t:String(title).slice(0,40)});after&&after(sc);sc.querySelector('.close').focus();
 }
 function pop(){const s=stack.pop();s&&s.el.remove()}
@@ -229,9 +233,85 @@ function openInst(id){
 }
 function openDec(d){const r=D.dec[d]||['Not found',''];push(d,`<div class="grid"><div class="box wide"><h4>${esc(r[0])}</h4><p style="margin:0;font-size:14px">${esc(r[1])}</p></div></div>`)}
 
+
+/* ---------- Review, Mechanics, Collections (one list each; a row opens a box) ---------- */
+const rowB=(attr,id,t,g)=>`<button class="row" ${attr}="${esc(id)}"><span class="n"></span><span></span><span class="t">${esc(t)}</span><span class="g">${esc(g||'')}</span></button>`;
+const secB=(key,title,small,right,rows)=>{const o=open.has(key)||!!q.value.trim();return `<div class="sec${o?' open':''}" data-s="${esc(key)}"><button aria-expanded="${o}"><span class="chev">&#9656;</span><span class="st">${esc(title)}<small>${esc(small)}</small></span><span class="cov">${esc(right||'')}</span></button><div class="rows">${rows}</div></div>`};
+const decChips=ds=>(ds||[]).map(d=>`<button class="chip" data-od="${esc(d)}" title="${esc((D.dec[d]||[''])[0])}">${esc(d)}</button>`).join(' ');
+const hitQ=(...xs)=>{const t=q.value.trim().toLowerCase();return !t||xs.some(x=>String(x??'').toLowerCase().includes(t))};
+const byId=(a,id)=>a.find(x=>x.id===id);
+const sound1=id=>{const s=sndById[id];return s?`<button class="chip" data-os="${esc(id)}">${esc(s.name)}</button>`:`<span class="chip" style="color:var(--ink)">${esc(id)}</span>`};
+function renderX(f){
+ const el=$('#p'+f);let h='';
+ if(f==='V'){
+  const rows=D.review.rows,fams={};rows.forEach(r=>{if(hitQ(r.name,r.id,r.family,r.kind,(r.provenance||{}).source))(fams[r.family]??=[]).push(r)});
+  h=`<div class="head"><h2>Review of the instruments</h2><p>${rows.length} voices: where each comes from, what it is made of, how much of the repertoire it carries. Each row opens a box.</p></div>`;
+  const ks=Object.keys(fams).sort();
+  for(const k of ks)h+=secB('V:'+k,k,fams[k].length+' voices','',fams[k].map(r=>rowB('data-ov',r.id,r.name,(r.kind==='recorded'?'recorded':'synthesized')+(r.prominence?' · '+r.prominence.pieces+' pieces':''))).join(''));
+  if(!ks.length)h+=`<div class="empty">Nothing matches “${esc(q.value)}”.</div>`;
+ }else if(f==='M'){
+  const M=D.mech;
+  h=`<div class="head"><h2>Mechanics</h2><p>${M.rules.length} standing rules with the tests that guard them, and ${M.mechanics.length} controls of the lab, by group.</p></div>`;
+  const rr=M.rules.filter(r=>hitQ(r.title,r.text,r.id));
+  if(rr.length)h+=secB('M:rules','Standing rules',rr.length+' rules','What the game never does',rr.map(r=>rowB('data-mr',r.id,r.title,(r.tests||[]).length+' tests')).join(''));
+  const gs={};M.mechanics.forEach(c=>{if(hitQ(c.label,c.text,c.key,c.group))(gs[c.group]??=[]).push(c)});
+  for(const g of Object.keys(gs))h+=secB('M:'+g,g,gs[g].length+' controls',(M.groups.find(x=>x.group===g)||{}).text,gs[g].map(c=>rowB('data-mc',c.key,c.label,c.onPage===false?'not on the page':'')).join(''));
+  if(!rr.length&&!Object.keys(gs).length)h+=`<div class="empty">Nothing matches “${esc(q.value)}”.</div>`;
+ }else{
+  const C=D.coll;
+  h=`<div class="head"><h2>Collections</h2><p>The tabs of the game, its collections, its ways of playing and its levels.</p></div>`;
+  const t=C.tabs.filter(x=>hitQ(x.name,x.text)),c=C.collections.filter(x=>hitQ(x.name,x.tab)),m=C.modes.filter(x=>hitQ(x.name,x.text,x.platform)),tl=[...C.tiers.map(x=>['T',x.id,x.id+' fugues',x.fugues+' fugues']),...C.levels.map(x=>['L',x.id,'Rules for '+x.id,''])].filter(x=>hitQ(x[2]));
+  if(t.length)h+=secB('C:tabs','Tabs of the game',t.length+' tabs','',t.map(x=>rowB('data-ct',x.id,x.name,x.pieces+' pieces')).join(''));
+  if(c.length)h+=secB('C:cols','Collections',c.length+' collections','',c.map(x=>rowB('data-cc',x.id,x.name,x.count+' pieces')).join(''));
+  if(m.length)h+=secB('C:modes','Ways of playing',m.length+' modes','',m.map(x=>rowB('data-cm',x.id,x.name,x.platform)).join(''));
+  if(tl.length)h+=secB('C:tiers','Tiers and levels',tl.length+' entries','',tl.map(x=>rowB('data-cx',x[0]+':'+x[1],x[2],x[3])).join(''));
+  if(!t.length&&!c.length&&!m.length&&!tl.length)h+=`<div class="empty">Nothing matches “${esc(q.value)}”.</div>`;
+ }
+ el.innerHTML=h;
+}
+for(const f of ['V','M','C'])$('#p'+f).addEventListener('click',e=>{
+ const r=e.target.closest('.row');
+ if(r){const d=r.dataset;d.ov?openReview(d.ov):d.mr?openRule(d.mr):d.mc?openControl(d.mc):d.ct?openColl('t',d.ct):d.cc?openColl('c',d.cc):d.cm?openColl('m',d.cm):openColl('x',d.cx);return}
+ const s=e.target.closest('.sec>button');if(s)toggleSec(s);
+});
+const yn=v=>v===true?'yes':v===false?'no':v;
+function openReview(id){
+ const r=byId(D.review.rows,id);if(!r)return;const sp=r.specs||{},pv=r.provenance||{},pr=r.prominence||{};
+ const names=D.review.pieceNames,pl=ids=>(ids||[]).map(i=>esc(names[i]||i)).join(' · ')||'none';
+ const specs=r.kind==='recorded'?[['Sampled pitches',esc(sp.sampledPitches)],['Range',esc(sp.range)],['Velocity layers',esc(sp.velocityLayers)],['Round robins',esc(sp.roundRobins)],['Files',esc(sp.files)],['Longest sample',sp.longestSampleSeconds!=null?esc(sp.longestSampleSeconds)+' s':''],['On disk',esc(sp.onDisk)],['File format',esc(sp.fileFormat)],['In the game',esc(yn(sp.inGame))]]:[['Method',esc(sp.method)],['Level',esc(sp.level)]];
+ const body=`<div class="grid">
+ <div class="box"><h4>About</h4>${dl([['Kind',esc(r.kind)],['Family',esc(r.family)],['Source',esc(pv.source)],['Licence',esc(pv.licence)],['Where',esc(pv.where)],['Code',esc(pv.code)]])}</div>
+ <div class="box"><h4>Specifications</h4>${dl(specs)}</div>
+ <div class="box"><h4>Sounds that seat it</h4><div class="chips">${(r.sounds||[]).map(s=>sound1(s.id)+`<span class="note" style="margin:0">${esc((s.seats||[]).join(', '))}</span>`).join('')||'<span class="note">none</span>'}</div></div>
+ <div class="box"><h4>Prominence in the repertoire</h4>${dl([['Pieces',esc(pr.pieces)],['Weighted',esc(pr.weight)],['As lead',esc(pr.lead)],['As inner voice',esc(pr.inner)],['As bass',esc(pr.bass)]])}<p class="note">Weighted: lead ${esc(D.review.about.seatWeight.lead)}, bass ${esc(D.review.about.seatWeight.bass)}, inner ${esc(D.review.about.seatWeight.inner)}.</p></div>
+ ${(r.reasons||[]).length?`<div class="box wide"><h4>Why it is in the game</h4>${r.reasons.map(x=>`<p class="note" style="margin:0 0 6px">${esc(x.what)} ${decChips(x.d?[].concat(x.d):[])}</p>`).join('')}</div>`:''}
+ <div class="box wide"><h4>Default sound of (${(r.defaultIn||[]).length})</h4><p class="note" style="margin:0">${pl(r.defaultIn)}</p></div>
+ ${(r.ownVoiceIn||[]).length?`<div class="box wide"><h4>The player's own voice in (${r.ownVoiceIn.length})</h4><p class="note" style="margin:0">${pl(r.ownVoiceIn)}</p></div>`:''}</div>`;
+ push(r.name,body);
+}
+function openRule(id){
+ const r=byId(D.mech.rules,id);if(!r)return;
+ push(r.title,`<div class="grid"><div class="box wide"><h4>The rule</h4><p style="margin:0;font-size:14px">${esc(r.text)}</p><p class="note">${decChips(r.d)}</p></div>
+ <div class="box wide"><h4>Tests that guard it</h4>${(r.tests||[]).map(t=>`<p class="note" style="margin:0 0 4px"><span class="pill ${t.ok?'on':'warn'}">${t.ok?'found':'moved'}</span> ${esc(t.file)}</p>`).join('')||'<p class="note" style="margin:0">none listed</p>'}${r.tool?`<p class="note">Tool: ${esc(r.tool)}</p>`:''}</div></div>`);
+}
+function openControl(key){
+ const c=D.mech.mechanics.find(x=>x.key===key);if(!c)return;
+ push(c.label,`<div class="grid"><div class="box wide"><h4>${esc(c.group)}</h4><p style="margin:0;font-size:14px">${esc(c.text)}</p></div>
+ <div class="box"><h4>Values</h4>${dl([['Kind',esc(c.kind)],['Default',esc(c.default)],['Classic',esc(c.classic)],['Minimum',esc(c.min)],['Maximum',esc(c.max)],['Step',esc(c.step)],['Unit',esc(c.unit)],['Options',c.options?esc([].concat(c.options).map(o=>typeof o==='object'?(o.label||o.id||o.value||JSON.stringify(o)):o).join(', ')):'']])}</div>
+ <div class="box"><h4>Where</h4>${dl([['Key',esc(c.key)],['Source',esc(c.file?c.file+(c.line?':'+c.line:''):'')],['On the page',esc(yn(c.onPage))]])}<p class="note">${esc(c.groupText)}</p></div></div>`);
+}
+function openColl(k,id){
+ const C=D.coll;let title='',body='';
+ if(k==='t'){const x=byId(C.tabs,id);if(!x)return;title=x.name;body=`<div class="grid"><div class="box wide"><h4>${esc(x.access)}</h4><p style="margin:0;font-size:14px">${esc(x.text)}</p></div><div class="box"><h4>Count</h4>${dl([['Pieces',esc(x.pieces)],['Playable',esc(x.playable)]])}</div><div class="box"><h4>Groups</h4>${dl((x.groups||[]).map(g=>[esc(g.name),esc(g.count)]))}</div><div class="box wide"><h4>First of them</h4><p class="note" style="margin:0">${esc((x.sample||[]).join(' · '))}</p></div></div>`}
+ else if(k==='c'){const x=byId(C.collections,id);if(!x)return;title=x.name;body=`<div class="grid"><div class="box"><h4>The collection</h4>${dl([['Tab',esc(x.tab)],['Access',esc(x.access)],['Pieces',esc(x.count)],['Playable',esc(x.playable)],['Hidden preludes',esc(x.hiddenPreludes)]])}</div></div>`}
+ else if(k==='m'){const x=byId(C.modes,id);if(!x)return;title=x.name;body=`<div class="grid"><div class="box wide"><h4>${esc(x.short)}</h4><p style="margin:0;font-size:14px">${esc(x.text)}</p></div><div class="box wide"><h4>How it plays</h4>${(x.how||[]).map(l=>`<p class="note" style="margin:0 0 4px">${esc(l)}</p>`).join('')}<p class="note">Platform: ${esc(x.platform)}</p></div></div>`}
+ else{const [a,b]=id.split(':');if(a==='T'){const x=byId(C.tiers,b);if(!x)return;title=x.id+' fugues';body=`<div class="grid"><div class="box"><h4>Tier</h4>${dl([['Fugues',esc(x.fugues)],['Opens',esc(x.opens)]])}</div></div>`}else{const x=byId(C.levels,b);if(!x)return;title='Rules for '+x.id;body=`<div class="grid"><div class="box wide"><h4>${esc(x.text)}</h4>${dl([['Basics',esc(x.basics)],['Intermediate',esc(x.intermediate)],['Advanced',esc(x.advanced)]])}</div></div>`}}
+ push(title,body);
+}
+
 /* ---------- start ---------- */
 for(const p of D.pieces){(byBwv[num(p.bwv)]??=[]).push(p);(bySound[p.sound]??=[]).push(p)}
 for(const s of D.sounds)sndById[s.id]=s;
-renderB();renderI();
+renderB();renderI();renderX('V');renderX('M');renderX('C');
 }
 </script>

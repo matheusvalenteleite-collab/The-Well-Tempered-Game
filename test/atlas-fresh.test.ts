@@ -92,4 +92,8 @@ test("atlas: the page is the desktop Tabs Atlas (D1971): BWV and INSTRUMENTS tab
   const pc = JSON.parse(read("docs/catalogue/atlas/pieces.json"));
   assert.deepEqual(data.sounds.map((s: any) => s.id), inst.sounds.map((s: any) => s.id), "every sound is in the page (run `npm run atlas`)");
   assert.equal(data.works.list.length, pc.works.total, "every work is in the page (run `npm run atlas`)");
+  for (const id of ["tV", "tM", "tC"]) assert.ok(html.includes(`id="${id}"`), `the ${id} tab is missing (Review, Mechanics, Collections)`);
+  assert.equal(data.review.rows.length, JSON.parse(read("docs/catalogue/atlas/review.json")).rows.length, "every reviewed voice is in the page (run `npm run atlas`)");
+  assert.equal(data.mech.mechanics.length, JSON.parse(read("docs/catalogue/atlas/mechanics.json")).mechanics.length, "every control is in the page (run `npm run atlas`)");
+  assert.equal(data.coll.tabs.length, JSON.parse(read("docs/catalogue/atlas/collections.json")).tabs.length, "every tab of the game is in the page (run `npm run atlas`)");
 });
