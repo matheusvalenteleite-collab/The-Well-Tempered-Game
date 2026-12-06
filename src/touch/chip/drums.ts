@@ -25,7 +25,7 @@ export function drum(self: Chip, d: Drum, at: number, vel: number, kit: Kit = "a
   const bag = new Bag();
   const g = bag.add(ctx.createGain());
   // D514: on a phone, a drum machine's low drums' harmonics (lowHarmonics), `low` their level.
-  if (low > 0 && (d === "kick" || d === "tomLow" || d === "tomHigh")) self.lowHarmonics(bag, g, self.master, low);
+  if (low > 0 && (d === "kick" || d === "tomLow" || d === "tomHigh")) self.lowHarmonics(bag, g, self.drumOut(), low);
   // D344: the friends' backing drums below and behind: softer, and nothing under BACKING_HIGHPASS_HZ (the bass's room).
   const back = backingOn();
   if (back) {
@@ -33,8 +33,8 @@ export function drum(self: Chip, d: Drum, at: number, vel: number, kit: Kit = "a
     hp.type = "highpass";
     hp.frequency.value = BACKING_HIGHPASS_HZ;
     hp.Q.value = 0.7;
-    g.connect(hp).connect(self.master);
-  } else g.connect(self.master);
+    g.connect(hp).connect(self.drumOut());
+  } else g.connect(self.drumOut());
   const lvl = 0.22 * vel * gain * (back ? BACKING_LEVEL : 1);
   const noise = (type: BiquadFilterType, f: number, q: number, len: number, attack = 0.001) => {
     const n = bag.src(self.noise());
@@ -474,7 +474,7 @@ export function kit(self: Chip, style: string, h: KitHit, at: number) {
     p.pan.value = KIT_DRUMS.pan[h.piece];
     last = out.connect(p);
   }
-  last.connect(self.master);
+  last.connect(self.drumOut());
   // D566: a dry, close kit's smaller share of the room (LIEBEZEIT).
   self.fxSend(last, GRIDS[style]?.send ?? KIT_DRUMS.send, bag);
   src.start(t, rec.onset);
@@ -579,7 +579,7 @@ export function petHit(self: Chip, h: PetHit, at: number) {
     p.pan.value = PET_DRUMS.pan[h.piece];
     out = lv.connect(p);
   }
-  out.connect(self.master);
+  out.connect(self.drumOut());
   self.fxSend(out, PET_DRUMS.send[h.piece], bag);
   src.start(t, rec.onset);
   halt(src, t + (h.piece === "crash" ? 3 : h.piece === "timp" ? 2.5 : 1.5));

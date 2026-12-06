@@ -1,4 +1,5 @@
 /** The game's frame step and the sweep of missed notes. Moved out of ProtoGame (proto-game.ts) as functions of the engine (code audit, Phase 2, D1145): each body as before, `this` written `self`; the method a one-line call. */
+import { mixerActive } from "../../touch/chip/mixer.ts";
 import { beatOf, inBar, meterAt } from "../../touch/fugue.ts";
 import { fillsFor } from "../../touch/jazz-drums.ts";
 import { LATIN_SOUNDS, latinPlan } from "../../touch/latin-drums.ts";
@@ -223,7 +224,9 @@ export function step(self: ProtoGame): boolean {
     const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge - (fb?.earlyS ?? 0) + (fb?.lateS ?? 0));
     // D213: the subject brighter and crisper, the others duller during an entry; the fugue's effect on the subject.
     const sv0 = self.subj.shape(n.voice, n.on, voicing(n.voice, self.f.voices.length, false));
-    const sv = fb ? { ...sv0, play: { ...sv0.play, ...fb.play, level: (sv0.play.level ?? 1) * (fb.play.level ?? 1) } } : sv0;
+    const sv1 = fb ? { ...sv0, play: { ...sv0.play, ...fb.play, level: (sv0.play.level ?? 1) * (fb.play.level ?? 1) } } : sv0;
+    // Atlas LISTEN's mixer: a band note joins its voice's strip (only while the mixer is off its default).
+    const sv = mixerActive() ? { ...sv1, play: { ...sv1.play, mixVoice: n.voice } } : sv1;
     // D577: the sound's growth with the form (band-growth.ts: BACH BRASS veiled in the episodes, brighter and in a larger room toward the climax).
     const gw0 = self.growth ? growthAt(self.f, n.on, self.growth) : null;
     // D614: a veiled episode's trumpet on its mute (within the mute's recordings), the lowpass off it where the spec says.
