@@ -26,14 +26,16 @@ h2{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)
 </main>
 <script>
 const G=/*GLIMPSES*/[];
-function fig(g,cls){const f=document.createElement('figure');if(cls)f.className=cls;
+const W=/*WHOLES*/[];
+function fig(g,cls,pre){pre=pre||'G';const f=document.createElement('figure');if(cls)f.className=cls;
 const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=g.src;f.appendChild(v);
 const c=document.createElement('figcaption');
-const t=document.createElement('div');t.className='t';t.textContent=g.piece;
+const t=document.createElement('div');t.className='t';t.textContent=pre+g.n+' · '+g.piece;
 const m=document.createElement('div');m.className='m';m.textContent=g.bars+' · '+g.sound+' · '+g.when;
 const l=document.createElement('div');l.className='l';l.textContent=g.line;
 c.append(t,m,l);f.appendChild(c);return f}
 if(G.length){document.getElementById('top').appendChild(fig(G[0],'new'));
 if(G.length>1){const h=document.createElement('h2');h.textContent='Earlier';const w=document.createElement('div');w.className='older';G.slice(1,30).forEach(g=>w.appendChild(fig(g)));const r=document.getElementById('rest');r.append(h,w)}}
 else document.getElementById('top').textContent='The first glimpse is on its way.';
+if(W.length){const h=document.createElement('h2');h.textContent='Whole pieces';const w=document.createElement('div');w.className='older';W.slice(0,30).forEach(g=>w.appendChild(fig(g,'','W')));document.getElementById('rest').append(h,w)}
 </script>

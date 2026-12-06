@@ -1,12 +1,12 @@
 # Glimpses log
 
-| Date, time (Madrid) | Piece | Bars | Sound | Caption |
+| No., date, time (Madrid) | Piece | Bars | Sound | Caption |
 |---|---|---|---|---|
-| 2026-12-05 20:30 | The Requiem, WTC I fugue 12 in F minor | 1–6 | Vocal synth | Listen for the subject entering alone, then answered a fifth higher while the first voice winds on beneath it. |
-| 2026-12-05 22:25 | Goldberg Variations, variation 13 (G major) | 1–6 | Super 16-bit | Listen for the long, ornamented right-hand song floating over a slow, walking bass, in a quiet night room. |
-| 2026-12-05 23:25 | Invention 8 in F major (BWV 779) | 1–13 | Switched-On | Listen for the two voices chasing each other in quick imitation over a dawn branch, the same bright figure passed hand to hand. |
-| 2026-12-06 08:25 | Sinfonia 4 in D minor (BWV 790) | 1–6 | Abbey Road | Three voices enter one after another over the same subject; hear how each new entry keeps the others audible. |
-| 2026-12-06 08:24 | Contrapunctus 3, The Art of Fugue (BWV 1080) | 7–14 | Tomita | Four voices in D minor; hear the subject enter in one voice after another while the others keep moving underneath. |
+| G1 · 2026-12-05 20:30 | The Requiem, WTC I fugue 12 in F minor | 1–6 | Vocal synth | Listen for the subject entering alone, then answered a fifth higher while the first voice winds on beneath it. |
+| G2 · 2026-12-05 22:25 | Goldberg Variations, variation 13 (G major) | 1–6 | Super 16-bit | Listen for the long, ornamented right-hand song floating over a slow, walking bass, in a quiet night room. |
+| G3 · 2026-12-05 23:25 | Invention 8 in F major (BWV 779) | 1–13 | Switched-On | Listen for the two voices chasing each other in quick imitation over a dawn branch, the same bright figure passed hand to hand. |
+| G4 · 2026-12-06 08:25 | Sinfonia 4 in D minor (BWV 790) | 1–6 | Abbey Road | Three voices enter one after another over the same subject; hear how each new entry keeps the others audible. |
+| G5 · 2026-12-06 08:24 | Contrapunctus 3, The Art of Fugue (BWV 1080) | 7–14 | Tomita | Four voices in D minor; hear the subject enter in one voice after another while the others keep moving underneath. |
 
 Method: LISTEN mode as film mode, 932x430, headless Chromium; game audio captured from the Web Audio output; frames via CDP screencast (fullscreen stubbed so the layout is the real one). Scripts live in the session scratchpad; rebuild notes in HANDOFF.md when written.
 
@@ -19,3 +19,9 @@ Pieces: WTC I f12 x1, Goldberg 13 x1, Invention 8 x1, Sinfonia 4 x1, Art of Fugu
 - R3: INV tab does list tiles; the 600 ms wait was too short. TAB wait raised to 2.5 s in capture.cjs (helped: inventions and sinfonias now reachable; MORE and CHORALES still list none, they use a sectioned page, not investigated). Gain from raw peak again (-7.6 -> +4.1 dB, final peak -3.8 dB, mean -19.9): no clipping.
 - R4: chose the excerpt from per-second levels of the raw capture before building (helped: confirmed a steady level, no quiet stretch, so no trimming needed). Gain +4.5 dB from raw peak -8.0: final peak -3.6, mean -19.5. Piece sound read with snd.cjs for four sinfonias first (790 Abbey Road, 796 SID 64, 797 and 799 Classic Chip); picked the one unseen sound with the cleanest timbre for three voices.
 - R5: FOUND AND FIXED A BUILD BUG: build.cjs used output -ss, so the fades saw uncut timestamps and any clip starting later than ~0 s went black and silent after (length minus start) seconds (the first R5 build was silent after 8 s). Now audio is converted to wav and cut with input -ss, picture is cut with the trim filter before the fades (helped: sound and picture in every second, peak -3.4 dB, mean -16.2). Check a frame at 8, 14, 20 s plus per-second means. Also compared the sounds of six pieces first (snd.cjs).
+
+## 6 Dec: numbering, event-aware cuts, whole pieces (owner's notes via coordinator)
+- Glimpses are numbered G1… (stable `n` in glimpses.json, shown on the page); whole pieces W1… (wholes.json, section "Whole pieces").
+- Cut rule: start and end by the music; end ON or AFTER a musical event (e.g. a bass subject entry), never just before one. G5 (Contrapunctus 3, bars 7-14) ends just before the bass subject: to be replaced by a re-cut when the next Art of Fugue round runs.
+- W1 · 2026-12-06 09:10 · Invention 13 in A minor (BWV 784) · Harpsichord · game's tempo ♩72 · bars 1-25, 1:25, 6.8 MB · stored in docs/film/archive/ and on the page. Checks: peak -3.6 dB, mean -20 dB, frames at 5 times 230-340 KB, one frame inspected.
+- Whole-piece tally (pieces / kinds / sounds): Invention 13 / invention / harpsichord. Next wholes: a suite dance, a trio sonata, a prelude, a Goldberg variation with Game Boy or Psych.

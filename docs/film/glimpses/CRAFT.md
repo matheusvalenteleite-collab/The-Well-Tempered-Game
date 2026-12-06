@@ -33,3 +33,9 @@ Start the clip later than the first note onset trim; cut exactly at a bar line w
 
 ## Page bug (6 Dec): "UNDEFINED" labels
 Cause: the template had `const G=[/*GLIMPSES*/];` and the fill step inserted a whole JSON list, giving `[[...]]`, so every `g.piece` etc. was undefined (rounds 1-5 all affected). Fixed: template is now `const G=/*GLIMPSES*/[];` and the fill replaces `/*GLIMPSES*/[]` with the list. Before each publish, load the filled page in headless Chromium and check that no figure's text contains "undefined" (scratchpad chk.cjs idea: list `figure` innerText).
+
+## Whole pieces (6 Dec)
+- `tools/film/glimpse/capture-whole.cjs`: same as capture.cjs but screencast every 2nd frame (~30 fps, ~200 MB of jpegs per 85 s: delete the capture folder after the build) and it stops by itself 6 s (TAIL=) after the last bar. Usage: `[TAB=INV] node capture-whole.cjs <outdir> <tileId> 200`.
+- Build: `node build.cjs <dir> 0 <seconds up to the end bar> <gain> out.mp4`, gain = -3.5 - raw peak. 85 s came to 6.8 MB (crf 24): fine under the 20 MiB asset cap; pieces over ~4 min need a lower crf budget or go to the repo archive only.
+- Archive: docs/film/archive/ (one mp4 per piece + INDEX.md with piece, catalogue id, sound, tempo, bars, length, date).
+- Numbering: G = glimpses, W = whole pieces; never renumber.
