@@ -79,6 +79,11 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec (review builder):** D1951-D1960 entered in docs/decisions/D1900-D1999.md. Next free: D1961.
 **6 Dec ~12:10 (coordinator, CPE Bach 2):** D1961-D1970 claimed for the ornaments + lift study lead (Opus, branch claude/study-ornaments-lift). Next free: D1971.
 **6 Dec (Atlas desktop, builder 2):** D1971 used (desktop Tabs Atlas, claude/atlas-desktop). Next free: D1972.
+<<<<<<< HEAD
 **6 Dec (legato study lead, claude/rules-controls-review):** D1972-D1975 used (legato pair, slide ornaments kept, neither join judged, consort buttons). Next free: D1976.
 **6 Dec (scoring study lead, claude/rules-controls-review):** D1976-D1979 used (one %, ticking %, end sheet with mastery map, Gould commentary). Next free: D1980.
 **6 Dec (quality study lead, claude/rules-controls-review):** D1980-D1983 used (two gates, CHORALES to MORE, ear cards and tempos, examiner). Next free: D1984.
+=======
+**6 Dec ~13:00 (Telemann, Sonnet):** D1975-D1978 used (BWV back; TOOLS retired; recordings UI retired; band/f3 report). Next free: D1979.
+>>>>>>> 1e3848e94d54b682fa7f4c3747f43a40c9346b9a
+**6 Dec (legato study lead, claude/rules-controls-review):** D1984 used (legato pair as heard). Next free: D1985.

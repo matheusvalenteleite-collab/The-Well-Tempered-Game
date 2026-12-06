@@ -1,4 +1,4 @@
-/** D1959: saving retired for now. The save controls are gated behind SAVING_ENABLED (false); the code and stored data stay. */
+/** D1959, then D1977: saving retired. The flag stays false; the save controls are gone from the UI (the takes library stays as inert code). */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -10,14 +10,8 @@ test("D1959: saving is off", () => {
   assert.equal(SAVING_ENABLED, false);
 });
 
-test("D1959: every save entry point in BenchApp sits behind SAVING_ENABLED", () => {
-  const gated = (needle: string) => {
-    const at = bench.indexOf(needle);
-    assert.ok(at > 0, needle);
-    return bench.slice(Math.max(0, at - 400), at).includes("SAVING_ENABLED");
-  };
-  assert.ok(gated('id="take-save-box"'), "SAVE THIS PERFORMANCE");
-  assert.ok(gated('id="pop-takes"'), "pop-up SAVED PERFORMANCES");
-  assert.ok(gated("<TakesPanel"), "the panel");
-  assert.match(bench, /takes=\{SAVING_ENABLED \?/, "piece card SAVED PERFORMANCES");
+test("D1977: no save entry point is left in BenchApp", () => {
+  for (const needle of ['id="take-save-box"', 'id="pop-takes"', "<TakesPanel", "SAVE THIS PERFORMANCE"]) {
+    assert.ok(!bench.includes(needle), `${needle} is gone`);
+  }
 });

@@ -15,7 +15,7 @@ Last updated: 6 Dec (evening).
 5. Prototypes on a listening and feel page, built by the coordinator's builders when the owner says yes.
 **State.** Steps 1-4 done: `study-legato/L1` (code), `L2` (practice), `L3` (thresholds), `L4` (design). Step 5 waits for the owner.
 **Findings so far.** On strings, voices and winds a slide is already a slur and a hand-over a re-attack. On harpsichord, organ, piano and harp a slide is an ornament (coulé, mordent...), so mixing there mixes ornamented and plain joins. Only hand-overs are judged; four different windows decide "joined". D1951 is not in the code; the consort buttons (2 mm high) are the likeliest stray-note source.
-**Owner decided (D1972-D1975).** The pair adopted on every instrument; slide ornaments kept on keyboards and harp (C amended: ornament where it applies, slur elsewhere); neither join judged; consort-button fix approved, touch measurement not. **Next:** the A/B listening page, spec in study-legato/L5-listening-spec.md, waiting for a builder slot.
+**Owner decided (D1972-D1975).** The pair adopted on every instrument; slide ornaments kept on keyboards and harp (C amended: ornament where it applies, slur elsewhere); neither join judged; consort-button fix approved, touch measurement not. **Heard (D1984):** pair approved on all eight; keyboards and harp keep today's slide. **Next:** build as heard, spec in study-legato/L5 "The build", waiting for a builder slot.
 
 ## Study 2: scoring (WP11; f2 with g1)
 
