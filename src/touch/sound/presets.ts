@@ -822,16 +822,18 @@ export const PRESETS: Preset[] = [
   {
     id: "minimal", name: "MINIMAL", gain: 1.32, phoneGain: 1.59,
     slots: ["acidTop", "acid303sq", "acidStab", "acid303sq", "acid303"], room: 0, fx: "space",
-    by: { 1: [["acid303", 0]], 2: [["acidTop", 0.24], ["acid303", -0.06]], 3: [["acidTop", 0.27], ["acid303sq", -0.3], ["acid303", 0]],
-      4: [["acidTop", 0.27], ["acid303sq", -0.3], ["acidStab", 0.2], ["acid303", 0]],
-      5: [["acidTop", 0.27], ["acid303sq", -0.3], ["acidStab", 0.13], ["acid303sq", 0.3, 0.9], ["acid303", 0]] },
+    // D1898: the blip and the stab are short notes; raised so no inner line sits >12 dB under the 303s (machine check 4b).
+    by: { 1: [["acid303", 0]], 2: [["acidTop", 0.24], ["acid303", -0.06]], 3: [["acidTop", 0.27, 1.6], ["acid303sq", -0.3], ["acid303", 0]],
+      4: [["acidTop", 0.27, 1.6], ["acid303sq", -0.3], ["acidStab", 0.2, 1.9], ["acid303", 0]],
+      5: [["acidTop", 0.27, 1.6], ["acid303sq", -0.3], ["acidStab", 0.13, 1.9], ["acid303sq", 0.3, 0.9], ["acid303", 0]] },
   },
   {
     id: "edm", name: "EDM", gain: 1.32, phoneGain: 1.59,
     slots: ["edmLead", "edmPluck", "edmChord", "edmPluck", "edmBass"], room: 0, fx: "space",
-    by: { 1: [["edmLead", 0]], 2: [["edmLead", 0.2], ["edmBass", -0.06]], 3: [["edmLead", 0.24], ["edmPluck", -0.3], ["edmBass", 0]],
-      4: [["edmLead", 0.24], ["edmPluck", -0.3], ["edmChord", 0.2], ["edmBass", 0]],
-      5: [["edmLead", 0.24], ["edmPluck", -0.3], ["edmChord", 0.13], ["edmPluck", 0.3, 0.9], ["edmBass", 0]] },
+    // D1898: the pluck decays fast; raised so it is not buried under the lead in a fugue (machine check 4b).
+    by: { 1: [["edmLead", 0]], 2: [["edmLead", 0.2], ["edmBass", -0.06]], 3: [["edmLead", 0.24], ["edmPluck", -0.3, 2], ["edmBass", 0]],
+      4: [["edmLead", 0.24], ["edmPluck", -0.3, 2.6], ["edmChord", 0.2], ["edmBass", 0]],
+      5: [["edmLead", 0.24], ["edmPluck", -0.3, 2.6], ["edmChord", 0.13], ["edmPluck", 0.3, 2.3], ["edmBass", 0]] },
   },
   {
     id: "synthPop", name: "SYNTH POP", gain: 1.32, phoneGain: 1.59,
