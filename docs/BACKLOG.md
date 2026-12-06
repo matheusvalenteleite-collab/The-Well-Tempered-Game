@@ -30,7 +30,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - strings (the strings gameplay report to bring back).
    - harp damping (Praetorius, stopped past 150k).
    - band picks: FLUTE & HARP becomes DEBUSSY, TRAVERSO joins BAROQUE BAND and leaves the picker, WIND ENSEMBLE = WIND QUINTET flute-focused, ZELENKA TRIO woodwinds first (oboes and bassoon on the three main voices, harpsichord never on a line of its own; Couperin).
-   - MINIMAL on dev in the sound picker (D2004, Fasch), EDM and FORRÓ retired, SYNTH POP round 2 parked: brief in docs/reviews/SYNTHPOP-ROUND2-BRIEF.md (round 1 on claude/synthpop-study); free breath (B): oboe close, traverso needs more, a new listening page first.
+   - MINIMAL on dev in the sound picker (Dnew-claude-minimal-sound-1, Fasch), EDM and FORRÓ retired, SYNTH POP round 2 parked: brief in docs/reviews/SYNTHPOP-ROUND2-BRIEF.md (round 1 on claude/synthpop-study); free breath (B): oboe close, traverso needs more, a new listening page first.
    - Standing: loudness check of every sound in the picker (a test, then refits), the /new-instrument skill (source: "How to make a new instrument", docs/design/lead/HANDOFF.md).
 
 3. **Full tempo control.** Built (D1480-D1481); the owner 6 Dec asked for seven stepped tempos (3 slow, default, 3 fast: fast, very fast, wild) replacing the slider.

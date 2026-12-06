@@ -285,7 +285,7 @@ export const GRIDS: Readonly<Record<string, GridStyle>> = {
     share: 1.7,
     send: 0.05,
   },
-  // D2004 (D1898), ACID (MINIMAL's): a four on the floor, the dry off-beat hat, a sparse rim (the dub throw), no clap.
+  // Dnew-claude-minimal-sound-1 (D1898), ACID (MINIMAL's): a four on the floor, the dry off-beat hat, a sparse rim (the dub throw), no clap.
   acid: {
     duple: g(4, 4, { kick: "#... #... #... #...", hat: "..x. ..x. ..x. ..x.", rim: ".... ..o. .... .o..|.... ..o. ..o. ...." }),
     triple: g(3, 4, { kick: "#... #... #...", hat: "..x. ..x. ..x.", rim: ".... ..o. ...." }),
