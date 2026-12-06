@@ -79,3 +79,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec (review builder):** D1951-D1960 entered in docs/decisions/D1900-D1999.md. Next free: D1961.
 **6 Dec ~12:10 (coordinator, CPE Bach 2):** D1961-D1970 claimed for the ornaments + lift study lead (Opus, branch claude/study-ornaments-lift). Next free: D1971.
 **6 Dec ~13:00 (Tureck, second-account coordinator, owner: "import them already"):** D1971-D1980 claimed for the PDMX organ-works import (BWV 531, 540, 541, 549, 569, 572, maybe 532/564/553), branch claude/second-account-batch. Next free: D1981.
+**6 Dec (second-account batch):** D1971 entered (shared row) in docs/decisions/D1900-D1999.md. Next free: D1981.

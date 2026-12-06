@@ -222,6 +222,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv536-2": [2],
   "bwv565": [0,1,2],
   "bwv568": [2],
+  "bwv531-1": [1, 2], "bwv531-2": [1, 2], "bwv540-1": [1, 2], "bwv540-2": [1, 2], "bwv549-1": [2], "bwv549-2": [2], "bwv569": [2], "bwv572": [1, 2], // D1971: the PDMX organ works
   "bwv720": [0],
   "bwv724": [2],
   "bwv735": [0, 2], // D1856: its tiny streams (right/v2, v3; left/v6, v7) ride on the right-hand upper and the left hand.
