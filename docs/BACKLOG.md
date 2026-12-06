@@ -32,7 +32,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - strings (the strings gameplay report to bring back).
    - harp damping (Praetorius, stopped past 150k).
    - band picks: FLUTE & HARP becomes DEBUSSY, TRAVERSO joins BAROQUE BAND and leaves the picker, WIND ENSEMBLE = WIND QUINTET flute-focused, ZELENKA TRIO woodwinds first (oboes and bassoon on the three main voices, harpsichord never on a line of its own; Couperin).
-   - MINIMAL approved by the owner 6 Dec (bring from claude/lead-designer after renumbering), EDM and FORRÓ retired, SYNTH POP a research project; free breath (B): oboe close, traverso needs more, a new listening page first.
+   - MINIMAL on dev in the sound picker (D2006, Fasch), EDM and FORRÓ retired, SYNTH POP round 2 parked: brief in docs/reviews/SYNTHPOP-ROUND2-BRIEF.md (round 1 on claude/synthpop-study); free breath (B): oboe close, traverso needs more, a new listening page first.
    - Standing: loudness check of every sound in the picker (a test, then refits), the /new-instrument skill (source: "How to make a new instrument", docs/design/lead/HANDOFF.md).
 
 3. **Full tempo control.** Built (D1480-D1481); the owner 6 Dec asked for seven stepped tempos (3 slow, default, 3 fast: fast, very fast, wild) replacing the slider.
@@ -52,7 +52,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - scoring system as its own project ("a big research and audit", f2).
    - a quality standard every main-game piece must pass.
    - the revamp of default sounds, tempos and voices with an outside examiner (x2; the stars system feeds it, docs/owner/STARS.md).
-   - lift (a listening page of 3-5 fugues, with and without lift and subtler kinds).
+   - lift: family lift option C built for harpsichord, strings, oboe, organ, piano (branch claude/lift-c-build, D2008); plucked, voices, brass later (second page); chip none (D1969).
    - shake/sway thresholds; the tutorial's revamp after the game improves.
    - (b) Ornaments and lift study (branch claude/study-ornaments-lift, D1961-D1962 merged)
    - Verdict lines, verbatim: archive, "verdicts on the rules page" and "on the foundations page".
@@ -135,7 +135,7 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - **Owner's backlog inbox** (owner, 6 Dec): a place where he can drop notes as they come, which pile up without interrupting the coordinator and are read in a batch later (when he sends them, or at a quiet moment). Probably a small artifact page with a shared list. Until then, the `/idea` skill files a note with a one-line reply.
 
 - **Subject-entry emphasis, piece by piece:** whether subject entrances deserve a boost, and of what character (loudness, touch, colour, style); may vary greatly between pieces. Owner-approved EXCEPTION TO STUDY to the rule that loudness is never tied to the score; nothing ships without the owner's ear. Low priority. (owner, 6 Dec)
-- **Atlas LISTEN tab** (owner goal, 6 Dec; D2002): BUILT and merged to dev (branch claude/atlas-listen): every piece on the game's LISTEN engine and sound picker, tempo, thumb-sized seek bar, voice buttons naming the instrument playing, a per-voice mixer (glass strips: add or remove the sound's own instruments that can play the voice, doubling allowed). Full sample packs (`npm run atlas:listen`, 155 MB). Next: the coordinator publishes it in the Atlas artifact.
+- **Atlas LISTEN tab** (owner goal, 6 Dec; D2002): BUILT and merged to dev (branch claude/atlas-listen): every piece on the game's LISTEN engine and sound picker, tempo, thumb-sized seek bar, voice buttons naming the instrument playing, a per-voice mixer (glass strips: add or remove the sound's own instruments that can play the voice, doubling allowed). Full sample packs (`npm run atlas:listen`, 155 MB). Published (Atlas version 5). **Next edition, owner's brief (6 Dec, D2007), plan and mock-up for his approval before any build:** LISTEN gets two views. SIMPLE (the default): minimal and friendly, with no layering; he finds LISTEN already more complex than it needs to be. ADVANCED, opened by an "Advanced" button inside LISTEN: full Ableton-like control over the voices and their sounds, including sub-instruments from other sources (any sound's instruments on any voice); the per-voice mixer and layering move here. Drums get their own control, independent of the instruments: SIMPLE a basic one (on/off, perhaps a style), ADVANCED fuller. Brief in docs/reviews/BUILD-ATLAS.md.
 - **Voice labels in the game name the instrument playing** (owner via coordinator, 6 Dec): the game's voice buttons show the hand's name (SOPRANO…) where the Atlas LISTEN tab now shows the instrument (humanName); fix in the game later, not yet.
 - **Later: heavier instruments in Atlas LISTEN via a direct link to the live game**, rather than packing samples (owner, 6 Dec).
 - **LISTEN mode redesign** (owner 6 Dec: "very underwhelming"); per-voice mixers and effects as in the Ableton mode (5 Dec); design A (D1291).

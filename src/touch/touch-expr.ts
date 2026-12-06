@@ -74,6 +74,7 @@ export const TOUCH_KINDS: Readonly<Record<string, TouchKind>> = {
   berlinSchool: "synth",
   berlinMinimal: "synth",
   detroitTechno: "synth",
+  minimal: "synth",
   vaudeville: "band",
   accordion: "band", // D1263
   fluteHarp: "band",
@@ -246,6 +247,7 @@ export const TOUCH_LEVEL_DB: Readonly<Record<string, readonly [soft: number, str
   berlinSchool: [-4, 3],
   berlinMinimal: [-4, 3],
   detroitTechno: [-4, 3],
+  minimal: [-4, 3],
   vaudeville: [-2, 2],
   accordion: [-2, 2], // D1263 (VAUDEVILLE's until measured)
   fluteHarp: [-2, 2],

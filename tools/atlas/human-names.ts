@@ -10,6 +10,7 @@ export const HUMAN: Record<string, string> = {
   orgPrincipal: "Organ, principal", orgFlute: "Organ, flute stop", orgTrompete: "Organ, trumpet stop", orgPedal: "Organ pedal 16'", orgPedal8: "Organ pedal 8'", orgPedalSoft: "Organ pedal, soft",
   orgSubbass: "Organ, subbass 16'", orgPosaune16: "Organ, posaune 16'", organFlute: "Organ, flute", organReed: "Organ, reed", pedalBourdon: "Organ pedal, bourdon", rockOrgan: "Rock organ",
   leadGuitar: "Electric guitar, lead", rhythmGuitar: "Electric guitar, rhythm", bassGuitar: "Electric bass", nylonGuitar: "Classical guitar (nylon)", uprightBass: "Double bass, upright", softBass: "Bass, soft",
+  acidTop: "Synth, soft sine top (MINIMAL)", acid303sq: "Acid bass synth, square", acidStab: "Synth stab, short", acid303: "Acid bass synth, saw",
   mutedTrumpet: "Trumpet, muted", vibraphone: "Vibraphone", jazzPiano: "Piano, jazz", rhodes: "Electric piano (Rhodes)", bells: "Bells",
   pianoFm: "Piano, FM synthesis", pianoFmBass: "Piano, bass register, FM synthesis", pianoSampled: "Piano, recorded", pianoBassSampled: "Piano, bass register, recorded", pianoInnerSampled: "Piano, inner voices, recorded",
   sopDah: "Soprano voice, “dah”", altoDoo: "Alto voice, “doo”", tenDah: "Tenor voice, “dah”", bassDm: "Bass voice, “dm”", choirOo: "Choir, “oo”",
