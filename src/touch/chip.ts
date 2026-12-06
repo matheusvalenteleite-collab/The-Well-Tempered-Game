@@ -45,12 +45,14 @@ import { type Opening, soundPlans } from "./chip/plans.ts";
 import { BOSSA_DRUMS, BRUSH_RMS, type BrushKit, type GrooveContext, JAZZ_DRUMS, KIT_DRUMS, PET_DRUMS } from "./chip/drum-kits.ts";
 import { drumFilesFor, type KitEvent, PHONE_LOW_CURVE, type SfxScheduled } from "./chip/kit-mix.ts";
 import { CHORO_ENSEMBLE, LATIN_HP, LATIN_KIT, LATIN_LP, PD_AROUND_SOFTEN, PD_SLIM_SHELF, ROCK_DRUMS, TAMB_NEW } from "./chip/band-kits.ts";
+import type { KitBus } from "./psych-drums.ts";
 import { ACCENT_MAX, firstOnset, lastOnset, RING_SHARE, ROLL_SHARE, sfxShare, textureGain } from "./chip/texture.ts";
 import { sampledNote } from "./chip/sampled-note.ts";
 import { patchNote } from "./chip/patch-note.ts";
 import { singNote } from "./chip/sing-note.ts";
 import { voiceNote, noteNow } from "./chip/voice-note.ts";
 import { drum, groove, kit, worldBeat, petHit, swoosh } from "./chip/drums.ts";
+import { DRUMS, StripNode, mixerActive, onMixer } from "./chip/mixer.ts";
 import { sfxSound, curveSound, toon, layer } from "./chip/sfx.ts";
 import { bandChain, chainOn, fxInput, guitarStage, touchStage } from "./chip/chains.ts";
 import { type ClearChain, clearChain, clearFor, type ClearSpec } from "./chip/player-clear.ts";
@@ -349,12 +351,43 @@ export class Chip {
    */
   busOf(p: Play, pt?: Patch | null, midi?: number): AudioNode {
     if (p.into) return p.into;
+    // Atlas LISTEN's mixer: a band note of voice v through that voice's strip (only while the mixer is off its default).
+    if (p.mixVoice !== undefined && mixerActive()) return this.stripFor(p.mixVoice, this.busOfRoom(p, pt, midi)).input;
+    return this.busOfRoom(p, pt, midi);
+  }
+  private busOfRoom(p: Play, pt?: Patch | null, midi?: number): AudioNode {
     // D1750 (MECH.bandRoom): a band note through its register's room gain, the player's through the presence dip.
     if (MECH.bandRoom && midi !== undefined) {
       const to = this.busOfPlain(p, pt);
       return !p.lead || p.asBand ? this.roomMaker.band(to, midi) : this.roomMaker.lead(to);
     }
     return this.busOfPlain(p, pt);
+  }
+  /** Atlas LISTEN's mixer: one strip per (voice, destination), made at first use. */
+  readonly strips = new Map<number, Map<AudioNode, StripNode>>();
+  private mixOff: (() => void) | null = null;
+  stripFor(v: number, to: AudioNode): StripNode {
+    let m = this.strips.get(v);
+    if (!m) this.strips.set(v, (m = new Map()));
+    let st = m.get(to);
+    if (!st) {
+      m.set(to, (st = new StripNode(this.ctx, v, to)));
+      this.mixOff ??= onMixer(() => {
+        const t = this.ctx.currentTime;
+        for (const mm of this.strips.values()) for (const x of mm.values()) x.sync(t);
+      });
+    }
+    return st;
+  }
+  /** The loudest strip peak of voice v (-1: the drums), 0..1, for the meter. */
+  meterOf(v: number): number {
+    let m = 0;
+    for (const x of this.strips.get(v)?.values() ?? []) m = Math.max(m, x.peak());
+    return m;
+  }
+  /** Where a drum hit joins: the master, or (mixer off its default) the drums' strip. */
+  drumOut(): AudioNode {
+    return mixerActive() ? this.stripFor(DRUMS, this.master).input : this.master;
   }
   /** D1750: THE BAND MAKES ROOM's controller (room-make.ts), this chip's own. */
   readonly roomMaker: BandRoom;
@@ -794,7 +827,7 @@ export class Chip {
     const t = Math.max(at, this.ctx.currentTime);
     this.makeRoom(t);
     this.sweep();
-    const bag = new Bag();
+    const bag = Bag.of("voice");
     let sd: Sounding;
     try {
       this.period();
@@ -1169,7 +1202,17 @@ export class Chip {
    * `beatS` seconds. D482: D186's layers that grew with the player's run (shaker, clap, kick) gone.
    */
   groove(at: number, beatS: number, b: number, bar: number, per: number, compound: boolean, cx?: GrooveContext) {
-    return groove(this, at, beatS, b, bar, per, compound, cx);
+    const was = Bag.tag;
+    Bag.tag = "drum";
+    try {
+      return groove(this, at, beatS, b, bar, per, compound, cx);
+    } finally {
+      Bag.tag = was;
+    }
+  }
+  /** D-seek: the drummer's strokes still scheduled (or ringing) stopped: a jump of LISTEN, the output closed (and the notes scheduled ahead with them). */
+  cutDrums(): number {
+    return Bag.cut(this.ctx, "drum") + Bag.cut(this.ctx, "voice");
   }
 
   /** D526: every stroke scheduled (the tests, and the studio's music events later: the tick and the velocity played). */
@@ -1454,7 +1497,7 @@ export class Chip {
       p.pan.value = pan;
       out = g.connect(p);
     }
-    out.connect(this.master);
+    out.connect(this.drumOut());
     this.fxSend(out, kit.send, bag);
     return hp;
   }
@@ -1589,7 +1632,7 @@ export class Chip {
       p.pan.value = pan;
       out = out.connect(p);
     }
-    out.connect(top && PD_AROUND_SOFTEN ? this.afterSoften : this.master);
+    out.connect(top && PD_AROUND_SOFTEN ? (mixerActive() ? this.stripFor(DRUMS, this.afterSoften).input : this.afterSoften) : this.drumOut());
     this.fxSend(out, LATIN_KIT.send, bag);
     src.start(t, rec.onset);
     halt(src, t + (damp ? damp + 0.2 : 1.5));
@@ -1608,10 +1651,44 @@ export class Chip {
     const f = cx?.piece;
     const beat = cx?.beat ?? 1;
     const form = f ? rockFormOf(f, beat, style) : { intro: 0, moments: [], episodes: [], finalAt: Infinity };
-    for (const h of rockBeat(style, b, per, compound, cx?.tick ?? 0, beat, beatS, form, cx?.dynDb ?? 0)) this.scheduleKitHit({ voice: "rock", style, piece: h.piece, tick: (cx?.tick ?? 0) + h.at * beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => this.kitHit(style, h.piece, w, v));
+    for (const h of rockBeat(style, b, per, compound, cx?.tick ?? 0, beat, beatS, form, cx?.dynDb ?? 0)) this.scheduleKitHit({ voice: "rock", style, piece: h.piece, tick: (cx?.tick ?? 0) + h.at * beat, when: at + h.at * beatS, vel: h.vel, ...(h.role ? { role: h.role } : {}), ...(h.dur !== undefined ? { dur: h.dur } : {}) }, (w, v) => this.kitHit(style, h.piece, w, v, h));
   }
 
-  private kitHit(style: RockStyle, piece: RockPiece, at: number, vel: number) {
+  /** D2034: the kit's buses (one a setting) and the open hat still ringing (a closed hat chokes it). */
+  private kitBuses = new Map<KitBus, { input: AudioNode; dest: AudioNode }>();
+  private openHat: { g: GainNode; t: number } | null = null;
+  private kitBus(B: KitBus): AudioNode {
+    const dest = this.drumOut();
+    const bus = this.kitBuses.get(B);
+    if (bus && bus.dest === dest) return bus.input;
+    const ctx = this.ctx;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = B.threshold;
+    comp.ratio.value = B.ratio;
+    comp.attack.value = B.attack;
+    comp.release.value = B.release;
+    comp.knee.value = 6;
+    const low = ctx.createBiquadFilter();
+    low.type = "lowshelf";
+    low.frequency.value = B.lowHz;
+    low.gain.value = B.lowDb;
+    const shelf = ctx.createBiquadFilter();
+    shelf.type = "highshelf";
+    shelf.frequency.value = B.shelfHz;
+    shelf.gain.value = B.shelfDb;
+    const dip = ctx.createBiquadFilter();
+    dip.type = "peaking";
+    dip.frequency.value = B.dipHz;
+    dip.Q.value = B.dipQ;
+    dip.gain.value = B.dipDb;
+    const make = ctx.createGain();
+    make.gain.value = 10 ** (B.makeupDb / 20);
+    comp.connect(low).connect(shelf).connect(dip).connect(make).connect(dest);
+    this.kitBuses.set(B, { input: comp, dest });
+    return comp;
+  }
+
+  private kitHit(style: RockStyle, piece: RockPiece, at: number, vel: number, x?: { pitch?: number; cut?: number }) {
     this.rockLog.push({ piece, at, vel });
     if (this.rockLog.length > 512) this.rockLog.splice(0, 256);
     const ctx = this.ctx;
@@ -1629,7 +1706,7 @@ export class Chip {
     const bag = new Bag();
     const src = bag.src(ctx.createBufferSource());
     src.buffer = rec.buffer;
-    src.playbackRate.value = 2 ** ((ROCK_DRUMS.vary.cents * 2 * r) / 1200);
+    src.playbackRate.value = 2 ** ((ROCK_DRUMS.vary.cents * 2 * r + (x?.pitch ?? 0) * 100) / 1200);
     const g = bag.add(ctx.createGain());
     g.gain.value = S.level * (this.phone ? S.phone : 1) * ROCK_DRUMS.pieces[piece] * vel * 10 ** ((ROCK_DRUMS.ref - (ROCK_KIT_RMS[m] ?? ROCK_DRUMS.ref) + ROCK_DRUMS.vary.db * 2 * r) / 20);
     const hp = bag.add(ctx.createBiquadFilter());
@@ -1643,11 +1720,25 @@ export class Chip {
       p.pan.value = ROCK_DRUMS.pan[piece];
       out = hp.connect(p);
     }
-    out.connect(this.master);
+    // D2034: the Ringo drummers' kit through its bus (compressed, darker, a dip where the voices speak),
+    // then where every drum joins (D2032: the DRUMS fader moves it too).
+    out.connect(S.bus ? this.kitBus(S.bus) : this.drumOut());
     this.fxSend(out, S.send, bag);
     src.start(t, rec.onset);
+    if (S.choke) {
+      // A closed hat chokes the open one ringing; a half-open ("sloshy") hat let go after its `cut`.
+      if (piece === "hat" && this.openHat && this.openHat.t < t) {
+        this.openHat.g.gain.setTargetAtTime(0, t, 0.012);
+        this.openHat = null;
+      }
+      if (piece === "openhat") this.openHat = { g, t };
+    }
+    if (x?.cut) g.gain.setTargetAtTime(0, t + x.cut, 0.04);
+    // D2034: a damped drum (a tea towel on it, EMI 1967-69) let die after `damp` seconds.
+    const damp = S.damp?.[piece];
+    if (damp) g.gain.setTargetAtTime(0, t + damp, damp * 0.3);
     // A closed hat or a stroke soon choked by the next is let go short; the cymbals ring.
-    halt(src, t + (piece === "crash" || piece === "ride" ? 3 : piece === "openhat" ? 1.2 : piece === "tomLow" || piece === "tomHigh" ? 1.5 : 0.9));
+    halt(src, t + (damp ? damp * 2.5 : piece === "crash" || piece === "ride" ? 3 : piece === "openhat" ? 1.2 : piece === "tomLow" || piece === "tomHigh" ? 1.5 : 0.9));
   }
 
   /** D525: the band's echo (BAND_ECHO), built at its first send; its delay follows the beat as it sounds. */
@@ -1797,7 +1888,7 @@ export class Chip {
       p.pan.value = PET_DRUMS.pan.sleigh;
       o = out.connect(p);
     }
-    o.connect(this.master);
+    o.connect(this.drumOut());
     this.fxSend(o, PET_DRUMS.send.sleigh, bag);
     nz.start(t);
     halt(nz, t + 0.6);

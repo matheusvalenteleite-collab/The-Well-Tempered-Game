@@ -278,6 +278,30 @@
    "notes": [
     "D1376: DDSP STRINGS + YOU's clip: the same band recording (its live line is the player's)"
    ]
+  },
+  "berlinMinimal": {
+   "lufs": -23.2,
+   "peakDb": -1.2,
+   "gainDb": 8.9,
+   "drums": "minimal",
+   "strokes": 21,
+   "bytes": 21429
+  },
+  "detroitTechno": {
+   "lufs": -23,
+   "peakDb": -3.3,
+   "gainDb": 4.3,
+   "drums": "detroit",
+   "strokes": 38,
+   "bytes": 21429
+  },
+  "minimal": {
+   "lufs": -23,
+   "peakDb": -1.8,
+   "gainDb": 5.1,
+   "drums": "acid",
+   "strokes": 21,
+   "bytes": 21429
   }
  }
 }

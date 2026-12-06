@@ -1,0 +1,105 @@
+/* The Atlas LISTEN tab: a computer page first (1440), stacked at 390. Colours are the game's (bench.css). */
+html, body { margin: 0; background: #0b0d18; color: #e8e6f0; font-family: "Press Start 2P", monospace; }
+.al-page { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 24px; height: 100vh; box-sizing: border-box; padding: 20px; }
+.al-list { display: flex; flex-direction: column; min-height: 0; gap: 10px; }
+.al-search { font: inherit; font-size: 11px; padding: 10px; background: #151a2e; color: inherit; border: 2px solid #2e3657; border-radius: 6px; }
+.al-scroll { overflow-y: auto; min-height: 0; flex: 1; padding-right: 6px; }
+.al-scroll h3 { font-size: 10px; color: #f7c948; margin: 16px 0 6px; letter-spacing: 1px; }
+.al-scroll h3 span { color: #8a91b4; }
+.al-scroll button { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; font: inherit; font-size: 10px; line-height: 1.5; padding: 7px 8px; background: none; color: inherit; border: 0; border-radius: 4px; cursor: pointer; }
+.al-scroll button:hover { background: #1b2140; }
+.al-scroll button.on { background: #27305a; color: #fff; }
+.al-b { color: #8a91b4; white-space: nowrap; }
+.al-player { min-width: 0; overflow-y: auto; }
+.al-player h2 { font-size: 18px; line-height: 1.5; margin: 4px 0 6px; }
+.al-bwv { color: #8a91b4; font-size: 12px; }
+.al-sub { font-size: 10px; color: #8a91b4; margin: 0 0 18px; line-height: 1.6; }
+.al-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0; font-size: 10px; }
+.al-row select { font: inherit; font-size: 11px; padding: 8px; background: #151a2e; color: inherit; border: 2px solid #2e3657; border-radius: 6px; }
+.al-row button { font: inherit; font-size: 10px; padding: 9px 12px; background: #151a2e; color: inherit; border: 2px solid #2e3657; border-radius: 6px; cursor: pointer; }
+.al-row button.on { background: #27305a; color: #fff; }
+.al-row button:disabled { opacity: 0.4; cursor: default; }
+.al-tempo input[type="range"] { flex: 1 1 260px; max-width: 520px; }
+.al-bpm { min-width: 150px; }
+.al-transport button { font-size: 16px; min-width: 52px; }
+.al-transport .al-play { font-size: 20px; min-width: 80px; background: #f7c948; color: #0b0d18; border-color: #f7c948; }
+.al-where { margin-left: 8px; color: #8a91b4; }
+.al-map { margin: 18px 0; position: relative; }
+.al-note { color: #f7c948; font-size: 10px; }
+.al-where-game { color: #5d6488; font-size: 9px; letter-spacing: 0.04em; margin-top: 14px; }
+.al-foot { color: #5d6488; font-size: 9px; line-height: 1.7; margin-top: 24px; }
+@media (max-width: 760px) {
+  .al-page { grid-template-columns: 1fr; height: auto; min-height: 100vh; padding: 12px 16px; }
+  .al-player h2 { font-size: 13px; }
+  .al-bpm { min-width: 0; }
+}
+/* D2004: each voice named by its instrument (the hand small beneath); the mixer, a glass strip (Tureck's brief): one column a voice in its ink. */
+.al-voices button { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 44px; }
+.al-hand { font-size: 7px; color: #8a91b4; }
+.al-row .al-mixdot { position: relative; width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.24); backdrop-filter: blur(10px); }
+.al-mixdot i { position: absolute; inset: 15px; border-radius: 50%; background: rgba(255,255,255,.6); }
+.al-row .al-mixdot.on { background: rgba(255,255,255,.22); }
+.al-glass { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; padding: 12px 10px; border-radius: 24px; background: rgba(22,26,36,.32); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); }
+.al-strip { display: flex; flex-direction: column; gap: 6px; min-width: 120px; padding-top: 6px; border-top: 4px solid var(--ink); }
+.al-strip button, .al-glass .al-reset { font: inherit; font-size: 9px; min-height: 44px; padding: 6px 10px; text-align: left; color: #8a91b4; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; cursor: pointer; }
+.al-strip button.on { color: #fff; background: color-mix(in srgb, var(--ink) 34%, transparent); border-color: var(--ink); }
+.al-glass .al-reset { width: 44px; text-align: center; font-size: 16px; align-self: flex-end; }
+.al-glass .al-reset:disabled { opacity: .3; cursor: default; }
+/* D2005: the seek bar, thumb-sized: a 48 px band takes the finger, a 12 px track, a 28 px handle. */
+.al-map .ls-map { height: 56px; margin: 0; }
+.al-seek { position: relative; height: 48px; margin: 6px 0 18px; touch-action: none; cursor: pointer; }
+.al-track { position: absolute; left: 0; right: 0; top: 18px; height: 12px; border-radius: 6px; background: #232a48; overflow: hidden; }
+.al-fill { height: 100%; width: 0; }
+.al-knob { position: absolute; top: 10px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: #e8e4ff; border: 3px solid; box-sizing: border-box; pointer-events: none; }
+.al-seek-bar { position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; font-size: 8px; color: #f7c948; background: #151a2e; border: 1px solid #2e3657; pointer-events: none; }
+/* Folder browser: breadcrumbs, a Back button, a tile grid (two columns on a phone), the playing piece marked. */
+.al-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.al-crumbs button { font: inherit; font-size: 9px; min-height: 36px; padding: 6px 8px; color: #8a91b4; background: #151a2e; border: 1px solid #2e3657; border-radius: 6px; cursor: pointer; }
+.al-crumbs button.here { color: #f7c948; border-color: #f7c948; }
+.al-crumbs button:disabled { opacity: .35; cursor: default; }
+.al-crumbs .al-now { color: #f7c948; }
+.al-grid { display: grid; grid-template-columns: 1fr; align-content: start; gap: 6px; }
+.al-grid .al-piece, .al-grid .al-folder { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-height: 44px; padding: 8px; background: #151a2e; border: 1px solid #2e3657; border-radius: 6px; }
+.al-scroll .al-grid button, .al-grid button { width: auto; }
+.al-grid .al-folder { color: #f7c948; }
+.al-grid .al-folder.has { border-color: #f7c948; }
+.al-grid .al-piece.on { background: #27305a; border-color: #f7c948; }
+.al-none { font-size: 10px; color: #8a91b4; }
+/* The track panel (layout B, Ableton's track headers): ~300px beside the game view; under it where the window is narrow. */
+.al-stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+.al-main { min-width: 0; }
+.al-tracks { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; }
+.al-track { position: relative; display: grid; grid-template-columns: 1fr 78px; grid-template-areas: "head head" "level ms" "pan ms" "choices choices"; gap: 5px 8px; padding: 8px 8px 8px 14px; background: #151a2e; border: 1px solid #2e3657; border-radius: 6px; }
+.al-tracks .al-track { height: auto; top: auto; left: auto; right: auto; overflow: visible; }
+.al-tab { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 6px 0 0 6px; background: var(--ink); }
+.al-thead { grid-area: head; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.al-tname { font-size: 7px; color: #8a91b4; letter-spacing: 1px; }
+.al-pick { font: inherit; font-size: 9px; min-height: 36px; padding: 6px 8px; text-align: left; color: #e8e6f0; background: #0f1326; border: 1px solid #2e3657; border-radius: 6px; cursor: pointer; width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; }
+.al-pick:disabled { cursor: default; opacity: 1; }
+.al-level { grid-area: level; position: relative; height: 22px; display: flex; align-items: center; }
+.al-level .al-meter { position: absolute; inset: 7px 0; height: auto; width: auto; }
+.al-level input { position: relative; width: 100%; margin: 0; accent-color: var(--ink); background: transparent; }
+.al-meter { position: relative; height: 8px; background: #232a48; border-radius: 4px; overflow: hidden; }
+.al-meter span { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink); opacity: .55; }
+.al-pan { grid-area: pan; width: 100%; margin: 0; accent-color: var(--ink); }
+.al-ms { grid-area: ms; display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
+.al-choices { grid-area: choices; display: flex; flex-wrap: wrap; gap: 4px; }
+.al-choices button { font: inherit; font-size: 8px; min-height: 36px; padding: 4px 8px; color: #8a91b4; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; cursor: pointer; }
+.al-choices button.on { color: #fff; background: color-mix(in srgb, var(--ink) 34%, transparent); border-color: var(--ink); }
+.al-trackfoot { display: flex; justify-content: flex-end; }
+.al-trackfoot .al-reset { font: inherit; font-size: 9px; min-height: 36px; padding: 6px 10px; color: #8a91b4; background: #151a2e; border: 1px solid #2e3657; border-radius: 6px; cursor: pointer; }
+.al-trackfoot .al-reset:disabled { opacity: .3; cursor: default; }
+@media (max-width: 1100px) {
+  .al-stage { grid-template-columns: minmax(0, 1fr); }
+  .al-tracks { position: static; }
+  .al-track { grid-template-columns: 1fr 1fr 78px; grid-template-areas: "head head head" "level pan ms" "choices choices choices"; }
+}
+.al-ms button { font: inherit; font-size: 10px; width: 38px; min-height: 44px; color: #8a91b4; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; cursor: pointer; }
+.al-ms button.on { color: #0b0d18; background: #e85a5a; border-color: #e85a5a; }
+.al-ms button.on.solo { background: #f7c948; border-color: #f7c948; }
+@media (max-width: 760px) {
+  .al-page { grid-template-rows: auto auto; }
+  .al-player { order: -1; overflow: visible; }
+  .al-list { max-height: 60vh; }
+  .al-grid { grid-template-columns: 1fr 1fr; }
+}

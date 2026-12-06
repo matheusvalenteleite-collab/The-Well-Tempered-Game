@@ -1,0 +1,1682 @@
+[
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv525-1-A"
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv525-1-A-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv525-1-A-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv525-1-A-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv525-1-B"
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv525-1-B-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv525-1-B-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv525-1-B-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv525-1-C"
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv525-1-C-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv525-1-C-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv525-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 100,
+  "from": 1,
+  "to": 11,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv525-1-C-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv530-1-A"
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv530-1-A-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv530-1-A-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv530-1-A-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv530-1-B"
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv530-1-B-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv530-1-B-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv530-1-B-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv530-1-C"
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv530-1-C-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv530-1-C-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv530-1",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 120,
+  "from": 1,
+  "to": 25,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv530-1-C-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv527-2-A"
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv527-2-A-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv527-2-A-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.03
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv527-2-A-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv527-2-B"
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv527-2-B-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv527-2-B-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv527-2-B-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv527-2-C"
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv527-2-C-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv527-2-C-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv527-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 60,
+  "from": 1,
+  "to": 8,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.06
+   ],
+   [
+    "orgFlute",
+    -0.06
+   ],
+   [
+    "orgPedalSoft",
+    0,
+    1.6
+   ]
+  ],
+  "ownStops": true,
+  "name": "bwv527-2-C-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv565",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 80,
+  "from": 49,
+  "to": 56,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0,
+    1.4
+   ]
+  ],
+  "name": "bwv565-A"
+ },
+ {
+  "id": "bwv565",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 80,
+  "from": 49,
+  "to": 56,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0,
+    1.4
+   ]
+  ],
+  "name": "bwv565-A-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv565",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 80,
+  "from": 49,
+  "to": 56,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0,
+    1.4
+   ]
+  ],
+  "name": "bwv565-A-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv565",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 80,
+  "from": 49,
+  "to": 56,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0,
+    1.4
+   ]
+  ],
+  "name": "bwv565-A-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv565",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 80,
+  "from": 49,
+  "to": 56,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0,
+    1.4
+   ]
+  ],
+  "name": "bwv565-A-solo3",
+  "solo": 3
+ },
+ {
+  "id": "bwv565",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   465
+  ],
+  "bpm": 80,
+  "from": 49,
+  "to": 56,
+  "slots": [
+   [
+    "orgPleno",
+    -0.35
+   ],
+   [
+    "orgPleno",
+    0.35
+   ],
+   [
+    "orgPleno",
+    -0.15
+   ],
+   [
+    "orgPedalPleno",
+    0.1,
+    1.1
+   ]
+  ],
+  "reed": [
+   "orgPosaune16",
+   0.1,
+   0.47
+  ],
+  "name": "bwv565-B"
+ },
+ {
+  "id": "bwv565",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   465
+  ],
+  "bpm": 80,
+  "from": 49,
+  "to": 56,
+  "slots": [
+   [
+    "orgPleno",
+    -0.35
+   ],
+   [
+    "orgPleno",
+    0.35
+   ],
+   [
+    "orgPleno",
+    -0.15
+   ],
+   [
+    "orgPedalPleno",
+    0.1,
+    1.1
+   ]
+  ],
+  "reed": [
+   "orgPosaune16",
+   0.1,
+   0.47
+  ],
+  "name": "bwv565-B-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv565",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   465
+  ],
+  "bpm": 80,
+  "from": 49,
+  "to": 56,
+  "slots": [
+   [
+    "orgPleno",
+    -0.35
+   ],
+   [
+    "orgPleno",
+    0.35
+   ],
+   [
+    "orgPleno",
+    -0.15
+   ],
+   [
+    "orgPedalPleno",
+    0.1,
+    1.1
+   ]
+  ],
+  "reed": [
+   "orgPosaune16",
+   0.1,
+   0.47
+  ],
+  "name": "bwv565-B-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv565",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   465
+  ],
+  "bpm": 80,
+  "from": 49,
+  "to": 56,
+  "slots": [
+   [
+    "orgPleno",
+    -0.35
+   ],
+   [
+    "orgPleno",
+    0.35
+   ],
+   [
+    "orgPleno",
+    -0.15
+   ],
+   [
+    "orgPedalPleno",
+    0.1,
+    1.1
+   ]
+  ],
+  "reed": [
+   "orgPosaune16",
+   0.1,
+   0.47
+  ],
+  "name": "bwv565-B-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv565",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   465
+  ],
+  "bpm": 80,
+  "from": 49,
+  "to": 56,
+  "slots": [
+   [
+    "orgPleno",
+    -0.35
+   ],
+   [
+    "orgPleno",
+    0.35
+   ],
+   [
+    "orgPleno",
+    -0.15
+   ],
+   [
+    "orgPedalPleno",
+    0.1,
+    1.1
+   ]
+  ],
+  "reed": [
+   "orgPosaune16",
+   0.1,
+   0.47
+  ],
+  "name": "bwv565-B-solo3",
+  "solo": 3
+ },
+ {
+  "id": "bwv540-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 104,
+  "from": 18,
+  "to": 27,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv540-2-A"
+ },
+ {
+  "id": "bwv540-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 104,
+  "from": 18,
+  "to": 27,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv540-2-A-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv540-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 104,
+  "from": 18,
+  "to": 27,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv540-2-A-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv540-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 104,
+  "from": 18,
+  "to": 27,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv540-2-A-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv540-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   415
+  ],
+  "bpm": 104,
+  "from": 18,
+  "to": 27,
+  "slots": [
+   [
+    "orgPrincipal",
+    0.05
+   ],
+   [
+    "orgPrincipal",
+    -0.02
+   ],
+   [
+    "orgPrincipal",
+    0.02
+   ],
+   [
+    "orgPedal",
+    0
+   ]
+  ],
+  "name": "bwv540-2-A-solo3",
+  "solo": 3
+ },
+ {
+  "id": "bwv540-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   465
+  ],
+  "bpm": 104,
+  "from": 18,
+  "to": 27,
+  "slots": [
+   [
+    "orgPleno",
+    -0.35
+   ],
+   [
+    "orgPleno",
+    0.35
+   ],
+   [
+    "orgPleno",
+    -0.15
+   ],
+   [
+    "orgPedalPleno",
+    0.1,
+    0.7
+   ]
+  ],
+  "reed": [
+   "orgPosaune16",
+   0.1,
+   0.3
+  ],
+  "name": "bwv540-2-B"
+ },
+ {
+  "id": "bwv540-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   465
+  ],
+  "bpm": 104,
+  "from": 18,
+  "to": 27,
+  "slots": [
+   [
+    "orgPleno",
+    -0.35
+   ],
+   [
+    "orgPleno",
+    0.35
+   ],
+   [
+    "orgPleno",
+    -0.15
+   ],
+   [
+    "orgPedalPleno",
+    0.1,
+    0.7
+   ]
+  ],
+  "reed": [
+   "orgPosaune16",
+   0.1,
+   0.3
+  ],
+  "name": "bwv540-2-B-solo0",
+  "solo": 0
+ },
+ {
+  "id": "bwv540-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   465
+  ],
+  "bpm": 104,
+  "from": 18,
+  "to": 27,
+  "slots": [
+   [
+    "orgPleno",
+    -0.35
+   ],
+   [
+    "orgPleno",
+    0.35
+   ],
+   [
+    "orgPleno",
+    -0.15
+   ],
+   [
+    "orgPedalPleno",
+    0.1,
+    0.7
+   ]
+  ],
+  "reed": [
+   "orgPosaune16",
+   0.1,
+   0.3
+  ],
+  "name": "bwv540-2-B-solo1",
+  "solo": 1
+ },
+ {
+  "id": "bwv540-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   465
+  ],
+  "bpm": 104,
+  "from": 18,
+  "to": 27,
+  "slots": [
+   [
+    "orgPleno",
+    -0.35
+   ],
+   [
+    "orgPleno",
+    0.35
+   ],
+   [
+    "orgPleno",
+    -0.15
+   ],
+   [
+    "orgPedalPleno",
+    0.1,
+    0.7
+   ]
+  ],
+  "reed": [
+   "orgPosaune16",
+   0.1,
+   0.3
+  ],
+  "name": "bwv540-2-B-solo2",
+  "solo": 2
+ },
+ {
+  "id": "bwv540-2",
+  "preset": "chamberOrgan",
+  "tuning": [
+   "werckmeister",
+   465
+  ],
+  "bpm": 104,
+  "from": 18,
+  "to": 27,
+  "slots": [
+   [
+    "orgPleno",
+    -0.35
+   ],
+   [
+    "orgPleno",
+    0.35
+   ],
+   [
+    "orgPleno",
+    -0.15
+   ],
+   [
+    "orgPedalPleno",
+    0.1,
+    0.7
+   ]
+  ],
+  "reed": [
+   "orgPosaune16",
+   0.1,
+   0.3
+  ],
+  "name": "bwv540-2-B-solo3",
+  "solo": 3
+ }
+]

@@ -83,6 +83,9 @@ export const POP_SOUNDS: readonly [id: string, name: string][] = [
   // (D890: PET SOUNDS, TRACKER and MEGA FM withdrawn.)
   // D586-D590: the setups' new sounds (BERLIN SCHOOL's synthesizers; VAUDEVILLE's pit band; FLUTE & HARP; ORCHESTRA & ORGAN, staged).
   ["berlinSchool", "BERLIN SCHOOL"],
+  ["berlinMinimal", "BERLIN MINIMAL"],
+  ["detroitTechno", "DETROIT TECHNO"],
+  ["minimal", "MINIMAL"],
   ["fluteHarp", "FLUTE & HARP"],
   ["orchestraOrgan", "ORCHESTRA & ORGAN"],
 ];

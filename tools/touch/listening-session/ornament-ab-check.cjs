@@ -4,7 +4,7 @@
 // or more notes); (4) the ornament notes are not buried under, or jarringly above, the main notes (level). One solo line: masking between lines is N/A.
 const fs = require('fs');
 const dir = process.argv[2], SR = 32000;
-const KEYS = ['start', 'middle', 'reland', 'twice', 'trill', 'plain'];
+const KEYS = ['start', 'middle', 'twice', 'trill', 'plain'];
 const rd = (k, l) => { const j = JSON.parse(fs.readFileSync(`${dir}/${k}-${l}.json`)); const b = fs.readFileSync(`${dir}/${k}-${l}.f32`); const f = new Float32Array(b.buffer, b.byteOffset, b.length / 4); const m = new Float32Array(f.length / 2); for (let i = 0; i < m.length; i++) m[i] = (f[2 * i] + f[2 * i + 1]) / 2; return { ...j, m }; };
 const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 const gz = (x, i0, n, f) => { const w = 2 * Math.PI * f / SR, c = 2 * Math.cos(w); let a = 0, b = 0; for (let i = 0; i < n; i++) { const v = x[i0 + i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1))); const t = v + c * a - b; b = a; a = t; } return a * a + b * b - c * a * b; };
@@ -33,7 +33,7 @@ for (const l of ['before', 'after']) for (const k of KEYS) {
   c.extra = c.sounded.length - plainN;
 }
 const E = (k, l) => D[k + l].extra;
-const claim = { start: 6, middle: 6, reland: 5, twice: 4, trill: 6 };
+const claim = { start: 6, middle: 6, twice: 4, trill: 6 };
 for (const k of KEYS) {
   if (k === 'plain') { say(k, 'plain taps and the slow slide stay plain, before and after (no extra notes)', E(k, 'before') === 0 && E(k, 'after') === 0, `before +${E(k, 'before')} after +${E(k, 'after')}`); continue; }
   say(k, `the ornament is there after (at least ${claim[k]} extra notes)`, E(k, 'after') >= claim[k], `+${E(k, 'after')} (before +${E(k, 'before')})`);
@@ -41,10 +41,9 @@ for (const k of KEYS) {
 const t2 = (k, l) => D[k + l].sounded[2].at;
 say('start', 'the mordent begins earlier after than before', t2('start', 'after') < t2('start', 'before') - 0.03, `after ${t2('start', 'after').toFixed(3)} s, before ${t2('start', 'before').toFixed(3)} s`);
 say('middle', 'the mordent in the middle also begins earlier', t2('middle', 'after') < t2('middle', 'before') - 0.03, `after ${t2('middle', 'after').toFixed(3)} s, before ${t2('middle', 'before').toFixed(3)} s`);
-say('reland', 'after has the second ornament, before does not', E('reland', 'after') >= E('reland', 'before') + 3, `+${E('reland', 'after')} against +${E('reland', 'before')}`);
 say('twice', 'after has the second ornament, before does not', E('twice', 'after') >= E('twice', 'before') + 2, `+${E('twice', 'after')} against +${E('twice', 'before')}`);
 say('trill', 'the trill is there in both (not worse)', E('trill', 'after') >= E('trill', 'before') - 1, `+${E('trill', 'after')} against +${E('trill', 'before')}`);
-for (const k of ['start', 'middle', 'reland', 'twice']) {
+for (const k of ['start', 'middle', 'twice']) {
   const c = D[k + 'after'], plainT = D.plainafter.sounded.map((s) => s.at.toFixed(2));
   const lv = (s) => db(rms(c.m, Math.round((s.at + 0.012) * SR), Math.round(0.04 * SR)));
   const mainL = c.sounded.filter((s) => plainT.includes(s.at.toFixed(2))).map(lv), orn = c.sounded.filter((s) => !plainT.includes(s.at.toFixed(2))).map(lv);

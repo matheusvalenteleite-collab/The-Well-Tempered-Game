@@ -18,3 +18,9 @@ Newest first. Purpose: the consultant and the owner can check the coordinator di
 | 4 Dec | (auditor report, no owner words) | owner | Strings audit redo cover note passed on with link; asked Q17-Q19 |
 | 4 Dec | (consultant report, no owner words) | owner | Instrument report cover note passed on with link; asked Q20-Q23 |
 | 4 Dec | (builder report, no owner words) | owner | Player-ornaments builder note passed on with commit and A/B page links; asked Q23 |
+| 5 Dec | "primary account" three-job batch (DUB, articulation report, jazz piano) | 3 Sonnet workers on branch claude/second-account-batch | Sessions session_01BWv9XAaDHJvSTNbnJ2Z8fD (DUB), session_01BWv9X9ZScsgoBaP2zNaLjY (articulation), session_01BWv9XCuDazRjCzA5Sb1Mhz (jazz piano); not deployed, nothing on dev |
+| 5 Dec | (jazz piano worker note, no owner words) | owner | Jazz piano note and links passed on; asked Q24 (rolled chord) |
+| 5 Dec | (DUB worker note, no owner words) | owner | DUB links passed on; batch complete, final report given |
+| 5 Dec | "yes, and feel free to deploy Opus 5.5 workers where required; I need optimal coordination" | Opus 5.5 designer session_01BWv9XCR2w4tdTC2Qqrq6NU (DUB as real instrument spec) | Standing leave for Opus where design judgement is required; Sonnet builder follows from the spec |
+| 5 Dec | (DUB Opus designer note, no owner words) | owner; Sonnet builder started for the three-studio page | Spec link passed on; asked Q25 (drop-out through echo only) |
+| 5 Dec | "I'm firing you... set up the new Opus 5.5 Coordinator, Tureck" | Tureck (Opus 5.5) | Handoff docs/coordinator/TURECK-HANDOFF.md; Tureck answers Q1, Q2 herself |

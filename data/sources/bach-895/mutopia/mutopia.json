@@ -1,0 +1,22 @@
+[
+ {
+  "id": 492,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=492",
+  "title": "Preludio con Fuga",
+  "opus": "BWV 895",
+  "source": "Naumann; Breitkopf und Härtel, 1890",
+  "license": "Public Domain",
+  "maintainer": "Andreas Scherer andreas_mutopia",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV895/bwv895/bwv895-lys.zip",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV895/bwv895/bwv895-mids.zip"
+  ],
+  "kept": [
+   "bwv895-lys/fuga.ly",
+   "bwv895-lys/preludio.ly",
+   "bwv895-lys/bwv895.ly",
+   "bwv895-1.mid",
+   "bwv895.mid"
+  ]
+ }
+]

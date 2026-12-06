@@ -1,0 +1,1549 @@
+{
+ "generated": "2026-12-06",
+ "generator": "tools/catalogue/print-check.cjs",
+ "rule": "A print check is recorded only when it was run. 'compared' says against what. A Mutopia typesetting that names the Bach-Gesellschaft as its source is a transcription of the print, not the print itself. No note is added or changed.",
+ "counts": {
+  "suite_movements": 139,
+  "no print in the repo": 118,
+  "differences": 20,
+  "agrees": 1
+ },
+ "pieces": {
+  "bwv816-1": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 5 in G major, Allemande: the one typesetting in the repo (Mutopia 99) names no edition. Not downloaded."
+  },
+  "bwv816-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 5 in G major, Courante: the one typesetting in the repo (Mutopia 99) names no edition. Not downloaded."
+  },
+  "bwv816-3": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 5 in G major, Sarabande: the one typesetting in the repo (Mutopia 99) names no edition. Not downloaded."
+  },
+  "bwv816-4": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 5 in G major, Gavotte: the one typesetting in the repo (Mutopia 99) names no edition. Not downloaded."
+  },
+  "bwv816-5": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 5 in G major, Bourrée: the one typesetting in the repo (Mutopia 99) names no edition. Not downloaded."
+  },
+  "bwv816-6": {
+   "family": "Suites",
+   "ornaments_in_game": 7,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 5 in G major, Loure: the one typesetting in the repo (Mutopia 99) names no edition. Not downloaded."
+  },
+  "bwv816-7": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 5 in G major, Gigue: the one typesetting in the repo (Mutopia 99) names no edition. Not downloaded."
+  },
+  "bwv806-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Prelude\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv806-2": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Allemande\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv806-3": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Courante I\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv806-4": {
+   "family": "Suites",
+   "ornaments_in_game": 3,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Courante II\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv806-5": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Double I\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv806-6": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Double II\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv806-7": {
+   "family": "Suites",
+   "ornaments_in_game": 17,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Sarabande\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv806-8": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "differences",
+   "compared": "data/sources/bach-806/signs/mutopia-85.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 16 sign(s) once through, 11 already written out in notes; 2 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": 5,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 5, 0.5 of a whole note in: print shows mordent on G5; the game has no ornament mark there"
+    },
+    {
+     "bar": 6,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 6, 0.5 of a whole note in: print shows mordent on A5; the game has no ornament mark there"
+    },
+    {
+     "bar": 48,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 48, 0 of a whole note in: print shows mordent on A4; the game has no ornament mark there"
+    },
+    {
+     "bar": "47",
+     "kind": "doubtful bars",
+     "what": "bars 47: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null,
+   "not_compared": "bars 38 could not be matched to the print by the earlier source pass"
+  },
+  "bwv806-9": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-806/signs/mutopia-86.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 1 sign(s) once through, 1 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "16-17, 20, 26, 37",
+     "kind": "doubtful bars",
+     "what": "bars 16-17, 20, 26, 37: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv806-10": {
+   "family": "Suites",
+   "ornaments_in_game": 3,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Gigue\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv807-1": {
+   "family": "Suites",
+   "ornaments_in_game": 8,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Prelude\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv807-2": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Allemande\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv807-3": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Courante\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv807-4": {
+   "family": "Suites",
+   "ornaments_in_game": 9,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Sarabande\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv807-5": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-807/signs/mutopia-82.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 4 sign(s) once through, 4 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "23, 27, 45-46, 55",
+     "kind": "doubtful bars",
+     "what": "bars 23, 27, 45-46, 55: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null,
+   "not_compared": "bars 38 could not be matched to the print by the earlier source pass"
+  },
+  "bwv807-6": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "differences",
+   "compared": "data/sources/bach-807/signs/mutopia-83.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 1 sign(s) once through, 0 already written out in notes; 1 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "5, 13, 16, 24",
+     "kind": "doubtful bars",
+     "what": "bars 5, 13, 16, 24: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv807-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-807/signs/mutopia-84.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 13 sign(s) once through, 13 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "13, 24, 36, 41, 60, 63",
+     "kind": "doubtful bars",
+     "what": "bars 13, 24, 36, 41, 60, 63: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv808-1": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 3 in G minor, Prelude: no sign file at all. Not downloaded."
+  },
+  "bwv808-2": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 3 in G minor, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv808-3": {
+   "family": "Suites",
+   "ornaments_in_game": 3,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 3 in G minor, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv808-4": {
+   "family": "Suites",
+   "ornaments_in_game": 16,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 3 in G minor, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv808-5": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 3 in G minor, Gavotte I: no sign file at all. Not downloaded."
+  },
+  "bwv808-6": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 3 in G minor, Gavotte II: no sign file at all. Not downloaded."
+  },
+  "bwv808-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 3 in G minor, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv809-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 4 in F major, Prelude: no sign file at all. Not downloaded."
+  },
+  "bwv809-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 4 in F major, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv809-3": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 4 in F major, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv809-4": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 4 in F major, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv809-5": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 4 in F major, Menuet I: no sign file at all. Not downloaded."
+  },
+  "bwv809-6": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 4 in F major, Menuet II: no sign file at all. Not downloaded."
+  },
+  "bwv809-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 4 in F major, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv810-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 5 in E minor, Prelude: no sign file at all. Not downloaded."
+  },
+  "bwv810-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 5 in E minor, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv810-3": {
+   "family": "Suites",
+   "ornaments_in_game": 4,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 5 in E minor, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv810-4": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 5 in E minor, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv810-5": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 5 in E minor, Passepied I: no sign file at all. Not downloaded."
+  },
+  "bwv810-6": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 5 in E minor, Passepied II: no sign file at all. Not downloaded."
+  },
+  "bwv810-7": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 5 in E minor, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv811-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 6 in D minor, Prelude: no sign file at all. Not downloaded."
+  },
+  "bwv811-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 6 in D minor, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv811-3": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 6 in D minor, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv811-4": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 6 in D minor, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv811-5": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 6 in D minor, Double: no sign file at all. Not downloaded."
+  },
+  "bwv811-6": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 6 in D minor, Gavotte I: no sign file at all. Not downloaded."
+  },
+  "bwv811-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 6 in D minor, Gavotte II: no sign file at all. Not downloaded."
+  },
+  "bwv811-8": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for English Suite No. 6 in D minor, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv812-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 1 in D minor, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv812-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 1 in D minor, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv812-3": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 1 in D minor, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv812-4": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 1 in D minor, Menuet I: no sign file at all. Not downloaded."
+  },
+  "bwv812-5": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 1 in D minor, Menuet II: no sign file at all. Not downloaded."
+  },
+  "bwv812-6": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 1 in D minor, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv813-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 2 in C minor, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv813-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 2 in C minor, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv813-3": {
+   "family": "Suites",
+   "ornaments_in_game": 3,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 2 in C minor, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv813-4": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 2 in C minor, Air: no sign file at all. Not downloaded."
+  },
+  "bwv813-5": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 2 in C minor, Menuet: no sign file at all. Not downloaded."
+  },
+  "bwv813-6": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 2 in C minor, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv814-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 3 in B minor, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv814-2": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 3 in B minor, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv814-3": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 3 in B minor, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv814-4": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 3 in B minor, Anglaise: no sign file at all. Not downloaded."
+  },
+  "bwv814-5": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 3 in B minor, Menuet: no sign file at all. Not downloaded."
+  },
+  "bwv814-6": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 3 in B minor, Trio: no sign file at all. Not downloaded."
+  },
+  "bwv814-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 3 in B minor, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv815-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 4 in E-flat major, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv815-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 4 in E-flat major, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv815-3": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 4 in E-flat major, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv815-4": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 4 in E-flat major, Gavotte: no sign file at all. Not downloaded."
+  },
+  "bwv815-5": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 4 in E-flat major, Menuet: no sign file at all. Not downloaded."
+  },
+  "bwv815-6": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 4 in E-flat major, Air: no sign file at all. Not downloaded."
+  },
+  "bwv815-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 4 in E-flat major, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv817-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 6 in E major, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv817-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 6 in E major, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv817-3": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 6 in E major, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv817-4": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 6 in E major, Gavotte: no sign file at all. Not downloaded."
+  },
+  "bwv817-5": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 6 in E major, Polonaise: no sign file at all. Not downloaded."
+  },
+  "bwv817-6": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 6 in E major, Menuet: no sign file at all. Not downloaded."
+  },
+  "bwv817-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 6 in E major, Bourrée: no sign file at all. Not downloaded."
+  },
+  "bwv817-8": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Suite No. 6 in E major, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv825-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-825/signs/mutopia-474.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 18 sign(s) once through, 16 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": 19,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 19, 0.13 of a whole note in: print shows prall on Bb4; the game has no ornament mark there"
+    },
+    {
+     "bar": 19,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 19, 0.63 of a whole note in: print shows prall on Bb4; the game has no ornament mark there"
+    },
+    {
+     "bar": "8, 10-11, 14-16",
+     "kind": "doubtful bars",
+     "what": "bars 8, 10-11, 14-16: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv825-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-825/signs/mutopia-474.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 9 sign(s) once through, 9 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "5, 7, 21, 35",
+     "kind": "doubtful bars",
+     "what": "bars 5, 7, 21, 35: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv825-3": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-825/signs/mutopia-474.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 11 sign(s) once through, 9 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": 64,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 64, 0 of a whole note in: print shows prall on A4; the game has no ornament mark there"
+    },
+    {
+     "bar": 83,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 83, 0.58 of a whole note in: print shows prall on D4; the game has no ornament mark there"
+    },
+    {
+     "bar": "1-4, 6, 8, 10-12, 16-17, 21-27, 57-60, 62-63, 65-68, 70-77, 84",
+     "kind": "doubtful bars",
+     "what": "bars 1-4, 6, 8, 10-12, 16-17, 21-27, 57-60, 62-63, 65-68, 70-77, 84: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv825-4": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-825/signs/mutopia-474.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 15 sign(s) once through, 12 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": 2,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 2, 0 of a whole note in: print shows mordent on Ab4; the game has no ornament mark there"
+    },
+    {
+     "bar": 19,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 19, 0.38 of a whole note in: print shows prall on F#4; the game has no ornament mark there"
+    },
+    {
+     "bar": 27,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 27, 0.63 of a whole note in: print shows mordent on A4; the game has no ornament mark there"
+    },
+    {
+     "bar": "5, 7, 13-15, 20, 22-23",
+     "kind": "doubtful bars",
+     "what": "bars 5, 7, 13-15, 20, 22-23: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv825-5": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "agrees",
+   "compared": "data/sources/bach-825/signs/mutopia-474.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 0 sign(s) once through, 0 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [],
+   "needs": null,
+   "note": "the print transcription shows no ornament sign and the game has none: agreement on an empty list"
+  },
+  "bwv825-6": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "differences",
+   "compared": "data/sources/bach-825/signs/mutopia-474.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 2 sign(s) once through, 0 already written out in notes; 2 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "13-14",
+     "kind": "doubtful bars",
+     "what": "bars 13-14: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv825-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-825/signs/mutopia-474.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 0 sign(s) once through, 0 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "2, 8-15, 17-47",
+     "kind": "doubtful bars",
+     "what": "bars 2, 8-15, 17-47: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null,
+   "not_compared": "bars 3, 6 could not be matched to the print by the earlier source pass"
+  },
+  "bwv826-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-826/signs/mutopia-602.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 4 sign(s) once through, 4 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "1, 5, 21, 25, 28, 41, 52, 59, 68, 70, 82, 84",
+     "kind": "doubtful bars",
+     "what": "bars 1, 5, 21, 25, 28, 41, 52, 59, 68, 70, 82, 84: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv826-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-826/signs/mutopia-602.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 5 sign(s) once through, 5 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "3, 5, 7, 11, 16, 19-20, 26",
+     "kind": "doubtful bars",
+     "what": "bars 3, 5, 7, 11, 16, 19-20, 26: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv826-3": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Courante\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv826-4": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Sarabande\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv826-5": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Rondeaux\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv826-6": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "no Bach-Gesellschaft sign list for the movement \"Capriccio\" (Mutopia typeset other movements of this suite only)"
+  },
+  "bwv827-1": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 3 in A minor, Fantasia: no sign file at all. Not downloaded."
+  },
+  "bwv827-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 3 in A minor, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv827-3": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 3 in A minor, Corrente: no sign file at all. Not downloaded."
+  },
+  "bwv827-4": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 3 in A minor, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv827-5": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 3 in A minor, Burlesca: no sign file at all. Not downloaded."
+  },
+  "bwv827-6": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 3 in A minor, Scherzo: no sign file at all. Not downloaded."
+  },
+  "bwv827-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 3 in A minor, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv828-1": {
+   "family": "Suites",
+   "ornaments_in_game": 9,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 4 in D major, Ouverture: no sign file at all. Not downloaded."
+  },
+  "bwv828-2": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 4 in D major, Allemande: no sign file at all. Not downloaded."
+  },
+  "bwv828-3": {
+   "family": "Suites",
+   "ornaments_in_game": 10,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 4 in D major, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv828-4": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 4 in D major, Aria: no sign file at all. Not downloaded."
+  },
+  "bwv828-5": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 4 in D major, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv828-6": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 4 in D major, Menuet: no sign file at all. Not downloaded."
+  },
+  "bwv828-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 4 in D major, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv829-1": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-829/signs/mutopia-421.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 0 sign(s) once through, 0 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "9, 32, 39-40, 61",
+     "kind": "doubtful bars",
+     "what": "bars 9, 32, 39-40, 61: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv829-2": {
+   "family": "Suites",
+   "ornaments_in_game": 3,
+   "status": "differences",
+   "compared": "data/sources/bach-829/signs/mutopia-421.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 14 sign(s) once through, 3 already written out in notes; 3 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": 1,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 1, 0.94 of a whole note in: print shows mordent on D5; the game has no ornament mark there"
+    },
+    {
+     "bar": 2,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 2, 0.63 of a whole note in: print shows prall on F#5; the game has no ornament mark there"
+    },
+    {
+     "bar": 3,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 3, 0 of a whole note in: print shows small-note:appoggiatura on E4; the game has no ornament mark there"
+    },
+    {
+     "bar": 10,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 10, 0.5 of a whole note in: print shows mordent on G#5; the game has no ornament mark there"
+    },
+    {
+     "bar": 10,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 10, 0.88 of a whole note in: print shows prall on E5; the game has no ornament mark there"
+    },
+    {
+     "bar": 14,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 14, 0.75 of a whole note in: print shows mordent on B5; the game has no ornament mark there"
+    },
+    {
+     "bar": 22,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 22, 0.5 of a whole note in: print shows mordent on E4; the game has no ornament mark there"
+    },
+    {
+     "bar": 26,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 26, 0.88 of a whole note in: print shows prall on A4; the game has no ornament mark there"
+    },
+    {
+     "bar": 27,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 27, 0.75 of a whole note in: print shows small-note:appoggiatura on G4; the game has no ornament mark there"
+    },
+    {
+     "bar": 15,
+     "kind": "game has a mark the print lacks",
+     "what": "bar 15, 0 of a whole note in: the game has ornament \"grace\" but the print transcription shows no sign there"
+    },
+    {
+     "bar": "8, 13, 17-18, 21, 24, 28",
+     "kind": "doubtful bars",
+     "what": "bars 8, 13, 17-18, 21, 24, 28: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv829-3": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-829/signs/mutopia-421.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 2 sign(s) once through, 1 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": 32,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 32, 0.25 of a whole note in: print shows prall on E5; the game has no ornament mark there"
+    },
+    {
+     "bar": "59, 91",
+     "kind": "doubtful bars",
+     "what": "bars 59, 91: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv829-4": {
+   "family": "Suites",
+   "ornaments_in_game": 21,
+   "status": "differences",
+   "compared": "data/sources/bach-829/signs/mutopia-421.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 26 sign(s) once through, 4 already written out in notes; 21 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": 16,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 16, 0.25 of a whole note in: print shows small-note:grace on A5; the game has no ornament mark there"
+    },
+    {
+     "bar": 20,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 20, 0 of a whole note in: print shows small-note:grace on C5; the game has no ornament mark there"
+    },
+    {
+     "bar": 18,
+     "kind": "game has a mark the print lacks",
+     "what": "bar 18, 0 of a whole note in: the game has ornament \"grace\" but the print transcription shows no sign there"
+    },
+    {
+     "bar": "6, 9, 13, 15, 23, 26-27, 29, 31, 37",
+     "kind": "doubtful bars",
+     "what": "bars 6, 9, 13, 15, 23, 26-27, 29, 31, 37: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv829-5": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-829/signs/mutopia-421.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 1 sign(s) once through, 1 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "15, 25, 48",
+     "kind": "doubtful bars",
+     "what": "bars 15, 25, 48: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv829-6": {
+   "family": "Suites",
+   "ornaments_in_game": 5,
+   "status": "differences",
+   "compared": "data/sources/bach-829/signs/mutopia-421.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 11 sign(s) once through, 1 already written out in notes; 5 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": 1,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 1, 0 of a whole note in: print shows mordent on G4; the game has no ornament mark there"
+    },
+    {
+     "bar": 2,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 2, 0 of a whole note in: print shows small-note:grace on B4; the game has no ornament mark there"
+    },
+    {
+     "bar": 7,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 7, 0 of a whole note in: print shows prall on C5; the game has no ornament mark there"
+    },
+    {
+     "bar": 17,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 17, 0 of a whole note in: print shows mordent on D5; the game has no ornament mark there"
+    },
+    {
+     "bar": 29,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 29, 0 of a whole note in: print shows mordent on G5; the game has no ornament mark there"
+    },
+    {
+     "bar": 39,
+     "kind": "print has a sign the game lacks",
+     "what": "bar 39, 0 of a whole note in: print shows mordent on G4; the game has no ornament mark there"
+    },
+    {
+     "bar": 28,
+     "kind": "game has a mark the print lacks",
+     "what": "bar 28, 0 of a whole note in: the game has ornament \"grace\" but the print transcription shows no sign there"
+    },
+    {
+     "bar": "11",
+     "kind": "doubtful bars",
+     "what": "bars 11: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv829-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "differences",
+   "compared": "data/sources/bach-829/signs/mutopia-421.signs.json: Mutopia typesetting naming the Bach-Gesellschaft (a transcription of the print, not the scan); 22 sign(s) once through, 22 already written out in notes; 0 ornament mark(s) in the game",
+   "differences": [
+    {
+     "bar": "13-14, 16-17, 24-25, 49",
+     "kind": "doubtful bars",
+     "what": "bars 13-14, 16-17, 24-25, 49: the print transcription and the notes the game uses differ in notes, and no ornament sign explains it"
+    }
+   ],
+   "needs": null
+  },
+  "bwv830-1": {
+   "family": "Suites",
+   "ornaments_in_game": 3,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 6 in E minor, Toccata: no sign file at all. Not downloaded."
+  },
+  "bwv830-2": {
+   "family": "Suites",
+   "ornaments_in_game": 3,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 6 in E minor, Allemanda: no sign file at all. Not downloaded."
+  },
+  "bwv830-3": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 6 in E minor, Corrente: no sign file at all. Not downloaded."
+  },
+  "bwv830-4": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 6 in E minor, Air: no sign file at all. Not downloaded."
+  },
+  "bwv830-5": {
+   "family": "Suites",
+   "ornaments_in_game": 10,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 6 in E minor, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv830-6": {
+   "family": "Suites",
+   "ornaments_in_game": 1,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 6 in E minor, Tempo di Gavotta: no sign file at all. Not downloaded."
+  },
+  "bwv830-7": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for Partita No. 6 in E minor, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv831-1": {
+   "family": "Suites",
+   "ornaments_in_game": 54,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Ouverture: no sign file at all. Not downloaded."
+  },
+  "bwv831-2": {
+   "family": "Suites",
+   "ornaments_in_game": 17,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Courante: no sign file at all. Not downloaded."
+  },
+  "bwv831-3": {
+   "family": "Suites",
+   "ornaments_in_game": 5,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Gavotte I: no sign file at all. Not downloaded."
+  },
+  "bwv831-4": {
+   "family": "Suites",
+   "ornaments_in_game": 9,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Gavotte II: no sign file at all. Not downloaded."
+  },
+  "bwv831-5": {
+   "family": "Suites",
+   "ornaments_in_game": 10,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Passepied I: no sign file at all. Not downloaded."
+  },
+  "bwv831-6": {
+   "family": "Suites",
+   "ornaments_in_game": 12,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Passepied II: no sign file at all. Not downloaded."
+  },
+  "bwv831-7": {
+   "family": "Suites",
+   "ornaments_in_game": 4,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Sarabande: no sign file at all. Not downloaded."
+  },
+  "bwv831-8": {
+   "family": "Suites",
+   "ornaments_in_game": 2,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Bourrée I: no sign file at all. Not downloaded."
+  },
+  "bwv831-9": {
+   "family": "Suites",
+   "ornaments_in_game": 4,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Bourrée II: no sign file at all. Not downloaded."
+  },
+  "bwv831-10": {
+   "family": "Suites",
+   "ornaments_in_game": 21,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Gigue: no sign file at all. Not downloaded."
+  },
+  "bwv831-11": {
+   "family": "Suites",
+   "ornaments_in_game": 0,
+   "status": "no print in the repo",
+   "compared": null,
+   "differences": [],
+   "needs": "Bach-Gesellschaft vol. 3 (English Suites BWV 806-811), vol. 3/13 (French/Partitas) or a Mutopia/IMSLP typesetting that names it, for French Overture in B minor, BWV 831, Echo: no sign file at all. Not downloaded."
+  }
+ },
+ "step_2b": {
+  "note": "Open pieces with the most ornament marks. A print check needs the print named below; none is in the repo for these, so nothing was compared.",
+  "pieces": [
+   {
+    "id": "wtc2p04",
+    "title": "Prelude 4 in C♯ minor",
+    "ornaments": 67,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft vol. 14 (WTC) scan or a typesetting naming it; data/sources/bach-wtc/kern says 'Bach Gesellschaft Edition xiv' in its header (YOR) but carries no ornament signs to compare"
+   },
+   {
+    "id": "bwv988-00",
+    "title": "Goldberg Variations, Aria",
+    "ornaments": 45,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft volume for this work (scan or a typesetting naming it)"
+   },
+   {
+    "id": "bwv1080-c15",
+    "title": "Canon alla Ottava",
+    "ornaments": 31,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft volume for this work (scan or a typesetting naming it)"
+   },
+   {
+    "id": "bwv988-16",
+    "title": "Goldberg Variations, Variation 16, Ouverture",
+    "ornaments": 29,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft volume for this work (scan or a typesetting naming it)"
+   },
+   {
+    "id": "bwv1080-08",
+    "title": "Contrapunctus 8",
+    "ornaments": 24,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft volume for this work (scan or a typesetting naming it)"
+   },
+   {
+    "id": "wtc2f13",
+    "title": "Fugue 13 in F♯ major",
+    "ornaments": 22,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft vol. 14 (WTC) scan or a typesetting naming it; data/sources/bach-wtc/kern says 'Bach Gesellschaft Edition xiv' in its header (YOR) but carries no ornament signs to compare"
+   },
+   {
+    "id": "wtc2p13",
+    "title": "Prelude 13 in F♯ major",
+    "ornaments": 20,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft vol. 14 (WTC) scan or a typesetting naming it; data/sources/bach-wtc/kern says 'Bach Gesellschaft Edition xiv' in its header (YOR) but carries no ornament signs to compare"
+   },
+   {
+    "id": "bwv988-10",
+    "title": "Goldberg Variations, Variation 10, Fughetta",
+    "ornaments": 20,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft volume for this work (scan or a typesetting naming it)"
+   },
+   {
+    "id": "bwv988-23",
+    "title": "Goldberg Variations, Variation 23",
+    "ornaments": 20,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft volume for this work (scan or a typesetting naming it)"
+   },
+   {
+    "id": "bwv988-07",
+    "title": "Goldberg Variations, Variation 7",
+    "ornaments": 19,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft volume for this work (scan or a typesetting naming it)"
+   },
+   {
+    "id": "bwv988-25",
+    "title": "Goldberg Variations, Variation 25",
+    "ornaments": 19,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft volume for this work (scan or a typesetting naming it)"
+   },
+   {
+    "id": "wtc1p04",
+    "title": "Prelude 4 in C♯ minor",
+    "ornaments": 18,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft vol. 14 (WTC) scan or a typesetting naming it; data/sources/bach-wtc/kern says 'Bach Gesellschaft Edition xiv' in its header (YOR) but carries no ornament signs to compare"
+   },
+   {
+    "id": "wtc2f20",
+    "title": "Fugue 20 in A minor",
+    "ornaments": 18,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft vol. 14 (WTC) scan or a typesetting naming it; data/sources/bach-wtc/kern says 'Bach Gesellschaft Edition xiv' in its header (YOR) but carries no ornament signs to compare"
+   },
+   {
+    "id": "wtc1f06",
+    "title": "Fugue 6 in D minor",
+    "ornaments": 16,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft vol. 14 (WTC) scan or a typesetting naming it; data/sources/bach-wtc/kern says 'Bach Gesellschaft Edition xiv' in its header (YOR) but carries no ornament signs to compare"
+   },
+   {
+    "id": "bwv988-13",
+    "title": "Goldberg Variations, Variation 13",
+    "ornaments": 14,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft volume for this work (scan or a typesetting naming it)"
+   },
+   {
+    "id": "bwv988-27",
+    "title": "Goldberg Variations, Variation 27, Canone alla Nona",
+    "ornaments": 14,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft volume for this work (scan or a typesetting naming it)"
+   },
+   {
+    "id": "wtc1p08",
+    "title": "Prelude 8 in E♭ minor",
+    "ornaments": 12,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft vol. 14 (WTC) scan or a typesetting naming it; data/sources/bach-wtc/kern says 'Bach Gesellschaft Edition xiv' in its header (YOR) but carries no ornament signs to compare"
+   },
+   {
+    "id": "wtc1p11",
+    "title": "Prelude 11 in F major",
+    "ornaments": 12,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft vol. 14 (WTC) scan or a typesetting naming it; data/sources/bach-wtc/kern says 'Bach Gesellschaft Edition xiv' in its header (YOR) but carries no ornament signs to compare"
+   },
+   {
+    "id": "wtc2p23",
+    "title": "Prelude 23 in B major",
+    "ornaments": 12,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft vol. 14 (WTC) scan or a typesetting naming it; data/sources/bach-wtc/kern says 'Bach Gesellschaft Edition xiv' in its header (YOR) but carries no ornament signs to compare"
+   },
+   {
+    "id": "wtc1f11",
+    "title": "Fugue 11 in F major",
+    "ornaments": 11,
+    "status": "no print in the repo",
+    "needs": "the Bach-Gesellschaft vol. 14 (WTC) scan or a typesetting naming it; data/sources/bach-wtc/kern says 'Bach Gesellschaft Edition xiv' in its header (YOR) but carries no ornament signs to compare"
+   }
+  ]
+ }
+}

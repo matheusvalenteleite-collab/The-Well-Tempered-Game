@@ -1,0 +1,19 @@
+[
+ {
+  "id": 2197,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2197",
+  "title": "BWV 568",
+  "opus": "BWV 568",
+  "source": "Leipzig: Breitkopf und Härtel B.W. XXXVIII",
+  "license": "Creative Commons Attribution-ShareAlike 4.0",
+  "maintainer": "Alexander Brock alexander",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV568/bwv-568/bwv-568.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV568/bwv-568/bwv-568.mid"
+  ],
+  "kept": [
+   "bwv-568.ly",
+   "bwv-568.mid"
+  ]
+ }
+]

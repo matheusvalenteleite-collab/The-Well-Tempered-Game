@@ -1,3 +1,4 @@
+node_modules
 node_modules/
 __pycache__/
 *.pyc
@@ -14,3 +15,4 @@ data/local/
 
 # Helper sessions' working copies (git worktrees): never committed.
 .claude/worktrees/
+docs/catalogue/atlas/listen/

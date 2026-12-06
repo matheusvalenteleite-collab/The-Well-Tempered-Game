@@ -14,6 +14,7 @@ import { type Groove, type Kit, type Preset, PRESETS, type Slot, TRAVERSO, TRIAL
 import type { Patch } from "./sound/patch-types.ts";
 import { PATCHES, type PatchId } from "./sound/patches.ts";
 import { PIECE_TRIALS, pieceTrial } from "./sound/trials.ts";
+import { bandBy } from "./band/picks.ts";
 export { type Wave, SHAPES, type ShapedWave, isShaped, harmonicsOf } from "./sound/waves.ts";
 export { type Osc, type Patch, type ContinuoPart, type Sing, type Vowel, type VoiceType, VOWELS, CONSONANTS } from "./sound/patch-types.ts";
 export { SALON_SEND, ORGAN_SEND, STRING_BOW, STRING_BOW_CHANGE, STRING_SLUR, type GiveWay, type BowEntry, bowEntry, giveWayFall, CONSORT_SEND, CELLO_PHONE_LIFT, CONSORT_CELLO_PHONE_LIFT, PIANO_PHONE_LIFT, VOICE_SEND, HARPSI_ONE, PIANO_ONE, TRIAL_SEND, WIND_TONGUE, BASS_PHONE_LIFT, LOW_PHONE_LIFT, PIZZ_PHONE_LIFT, BAND_SEND, CONTINUO, CONSOLE_CELLO_PHONE_LIFT, BAND_CELLO_PHONE_LIFT, TRIO_SEND, TRIO_JOIN, TRIO_TONGUE, TRIO_SWELL, TRIO_COMPASS, TRIO_CONTINUO, inCompass, TRIO_BASSOON_PHONE_LIFT, TRIO_CELLO_PHONE_LIFT, CONTINUO_CELLO, CONTINUO_HARPSI, BRASS_SEND, TRUMPET_ALTO, BRASS_BASS_SEND, BRASS_BASS_R, BRASS_BASS_PHONE_HP, BRASS_BASS_PHONE_LIFT, BRASS_HORN_PHONE_LIFT, BRASS_TONGUE, JAZZ_SEND, JAZZ_MOTOR, JAZZ_PIANO_SHELF, JAZZ_I6_LEVEL, JAZZ_SAX_SHELF, JAZZ_GUITAR_SHELF, JAZZ_BASS_PHONE_LIFT, BASS_PHONE_EXCITE, JAZZ_BASS_PHONE_EXCITE, BOSSA2_BASS_PHONE_EXCITE, SALSA2_BASS_PHONE_EXCITE, ABBEY2_BASS_PHONE_EXCITE, KRAUT2_MOOG_PHONE_LIFT, SALSA2_BASS_LEVEL, JAZZ_BASS_WOOD, ABBEY_SEND, ABBEY_PIANO_SHELF, ABBEY_GUITAR_SHELF, ROCK_BASS_PHONE_LIFT, ROCK_BASS_WOOD, KRAUT_SEND, KRAUT_ECHO, KRAUT_GUITAR_SHELF, CHORO_SEND, CHORO_CAVACO_SHELF, CHORO_CAVACO_HP, CHORO_BASS_PHONE_LIFT, SALSA_SEND, SALSA_PIANO_SHELF, SALSA_BASS_ROUND, SALSA_BASS_PHONE_LIFT, BOSSA_SEND, SALSA2_SEND, SALSA2_TRUMPET_LEVEL, SALSA2_BITE, SALSA2_TRES_COURSES, SALSA2_TRES_SHELF, BOSSA2_SEND, BOSSA2_SUBTONE, BOSSA2_THUMB, CHORO2_SEND, CHORO2_COURSES, CHORO2_TREMOLO, CHORO2_BANDOLIM_SHELF, CHORO2_FLUTE_SHELF, BOSSA_GUITAR_PHONE_LIFT, BOSSA_PIANO_SHELF, KRAUT2_SEND, KRAUT2_LEVEL, ABBEY2_SEND, ABBEY2_LEVEL, BERLIN_SEND, VAUD_SEND, SEA_SEND, ORCH_SEND, ORCH_STAGE_DB } from "./sound/patch-tuning.ts";
@@ -113,7 +114,9 @@ export function sampledNow(): SampledId[] {
   // D578: a piece's own line-up (Preset.pieces) its recordings alone.
   // (D613: and the preset's `also`: BACH BRASS's entries' horn doubles with a piece's own line-up.)
   const own = pieceLayout?.only && pieceLayout.preset === current.id ? [...pieceLayout.slots.map(([id]) => id), ...(current.also ?? [])] : null;
-  const ids = own ?? [...(current.slots ?? []), ...Object.values(current.by ?? {}).flatMap((vs) => (vs ?? []).map(([id]) => id)), ...alts, ...(current.also ?? [])];
+  // D2004: and the Atlas mixer's instruments.
+  const mixed = voiceMix && voiceMix.preset === current.id ? voiceMix.voices.flatMap((v) => v ?? []) : [];
+  const ids = [...(own ?? [...(current.slots ?? []), ...Object.values(current.by ?? {}).flatMap((vs) => (vs ?? []).map(([id]) => id)), ...alts, ...(current.also ?? [])]), ...mixed];
   // TRIAL: and a doubling instrument's (Patch.double: BAROQUE BAND's continuo harpsichord). D504: and a continuo's (Patch.continuo).
   const pts: Patch[] = ids.flatMap((id) => {
     const p: Patch = PATCHES[id];
@@ -150,6 +153,8 @@ export function seatPitchesOf(f: { voices: readonly unknown[]; bandVoices?: read
 export function samplePitchesNow(id: SampledId): number[] | null {
   const l = pieceLayout;
   if (!l?.pitches || l.preset !== current.id || l.slots.length <= l.count) return null;
+  // D2004: the Atlas mixer moves instruments between voices: every pitch.
+  if (voiceMix && voiceMix.preset === current.id) return null;
   const out = new Set<number>();
   l.slots.forEach(([pid], seat) => {
     const p: Patch = PATCHES[pid];
@@ -168,7 +173,7 @@ export function pieceLineUp(presetId: string, f: { id: string; voices: readonly 
   const tr = pieceTrial ? PIECE_TRIALS[pieceTrial] : null;
   const pr = presetById(presetId);
   const trim = PIECE_VOICE_DB[pr.id]?.[f.id];
-  let slots = (tr && tr.sound === pr.id ? tr.pieces[f.id]?.[f.voices.length] : undefined) ?? pr.pieces?.[f.id]?.[f.voices.length] ?? (trim ? pr.by?.[f.voices.length] : undefined);
+  let slots = (tr && tr.sound === pr.id ? tr.pieces[f.id]?.[f.voices.length] : undefined) ?? pr.pieces?.[f.id]?.[f.voices.length] ?? (trim ? bandBy(pr, f.voices.length) : undefined);
   if (!slots) return null;
   // D1098: a voice measured weak on its sound in one piece (PIECE_VOICE_DB), its seat's level raised there.
   if (trim) slots = slots.map((sl, v): Slot => (trim[v] ? [sl[0], sl[1], (sl[2] ?? 1) * 10 ** (trim[v] / 20)] : sl));
@@ -200,6 +205,7 @@ export const PIECE_VOICE_DB: Readonly<Record<string, Readonly<Record<string, Rea
   salsa: {
     "bwv988-28": { 1: 3 }, // alto 7.1 (2.7)
     "bwv998-2": { 2: 2.5 }, // D1099: bass 6.3 (2.2)
+    "bwv795": { 2: 2.5 }, // D2010: bass 4.3 LU under the alto on a phone, owner: too far back (measured +3 dB: 1.5 under, computer bass +4 LU over the voices)
   },
   super16: {
     "bwv1043-1": { 2: 3, 3: 1.5, 4: 1.5 }, // 7.0 (2.4), 7.0 (3.8), 8.9 (5.7)
@@ -239,18 +245,57 @@ export function pieceLevel(presetId: string, pieceId: string, phone: boolean): n
 
 /** D297: a voice's entry in the preset's own layout for its number of voices (Preset.by), if it has one. */
 const byOf = (voice: number, count: number) => {
-  const vs = pieceLayout && pieceLayout.preset === current.id && pieceLayout.count === count ? pieceLayout.slots : current.by?.[count];
+  const vs = pieceLayout && pieceLayout.preset === current.id && pieceLayout.count === count ? pieceLayout.slots : bandBy(current, count);
   return vs ? vs[Math.min(voice, vs.length - 1)] : null;
 };
 
-/** A voice's patch in the ensemble now, or null for the classic chip sound. */
+/**
+ * D2004, the Atlas LISTEN tab's per-voice mixer: for one sound and one number of voices, each voice's instruments
+ * (the first in the voice's own seat, the others with it in unison, as a continuo's parts: ContinuoPart.from -1, always);
+ * null for a voice keeps the sound's own. Only the Atlas page (src/atlas-listen) sets it: the game never does, so its sound is unchanged.
+ */
+let voiceMix: { preset: string; count: number; voices: readonly (readonly PatchId[] | null)[] } | null = null;
+const MIX_PATCHES = new Map<string, Patch>();
+export function setVoiceMix(m: { preset: string; count: number; voices: readonly (readonly PatchId[] | null)[] } | null): void {
+  voiceMix = m;
+  MIX_PATCHES.clear();
+}
+export const voiceMixNow = () => voiceMix;
+const mixOf = (voice: number, count: number): readonly PatchId[] | null => {
+  const m = voiceMix;
+  if (!m || m.preset !== current.id || m.count !== count) return null;
+  const vs = m.voices[voice];
+  return vs && vs.length ? vs : null;
+};
+/** The mixer's instrument for a voice: one alone is the patch itself; more, the first alone (doublingPatch) with the others joined. */
+function mixPatch(ids: readonly PatchId[]): Patch {
+  if (ids.length === 1) return PATCHES[ids[0]];
+  const key = ids.join("+");
+  let p = MIX_PATCHES.get(key);
+  if (!p) {
+    const { sub: _s, under: _u, ...main } = doublingPatch(ids[0]);
+    p = { ...main, continuo: ids.slice(1).map((id) => ({ patch: doublingPatch(id), level: MIX_DOUBLE_LEVEL, from: -1 })) } as Patch;
+    MIX_PATCHES.set(key, p);
+  }
+  return p;
+}
+/** An instrument joining a voice in the mixer: a little under the voice's own (two in unison sound louder than one). */
+export const MIX_DOUBLE_LEVEL = 0.8;
 /** D576: a voice's instrument (its patch's id) in the ensemble now, or null (the classic chip). */
 export function patchIdFor(voice: number, count: number): PatchId | null {
+  const mx = mixOf(voice, count);
+  return mx ? mx[0] : ownPatchIdFor(voice, count);
+}
+/** D2004: a voice's instrument on the sound itself (the Atlas mixer's apart). */
+export function ownPatchIdFor(voice: number, count: number): PatchId | null {
   const by = byOf(voice, count);
   if (by) return by[0];
   return current.slots ? current.slots[slotOf(voice, count)] : null;
 }
+/** A voice's patch in the ensemble now, or null for the classic chip sound. */
 export function patchFor(voice: number, count: number): Patch | null {
+  const mx = mixOf(voice, count);
+  if (mx) return mixPatch(mx);
   const by = byOf(voice, count);
   if (by) return PATCHES[by[0]];
   return current.slots ? PATCHES[current.slots[slotOf(voice, count)]] : null;

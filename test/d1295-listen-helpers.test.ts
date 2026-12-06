@@ -83,11 +83,10 @@ test("D1295: LISTEN records nothing: its end returns before any best, seal, take
   const loop = app.slice(app.indexOf("const loop = () => {\n      rec?.frame();"));
   const end = loop.indexOf("// D1295: LISTEN to its end");
   assert.ok(end > 0, "LISTEN's own end");
-  for (const rec of ["recordLite(", "recordBest(", "recordSeal(", "recordFugue(", "recordPrelude(", "recordLiteBest(", "recordLesson(", "setTakeSaved(", "draftTake.current ="]) {
+  for (const rec of ["recordLite(", "recordBest(", "recordSeal(", "recordFugue(", "recordPrelude(", "recordLiteBest(", "recordLesson("]) {
     assert.ok(loop.indexOf(rec) > end, `${rec} comes only after LISTEN's end (which returns)`);
   }
   assert.match(loop.slice(end, end + 400), /return;/);
-  assert.match(app, /const takeable = [^;]*&& !ls;/, "no take recorded in LISTEN");
   assert.match(app, /\{\.\.\.\(full \? \{ listen:/, "the entry only in the developer view");
   assert.match(read("src/bench/Selection.tsx"), /\{p\.listen && \(/, "an optional button only");
 });

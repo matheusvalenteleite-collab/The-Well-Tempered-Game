@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1537,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1537",
+  "title": "Praeludium Nr. 1",
+  "opus": "BWV 933",
+  "source": "Bach-Gesellschaft Edition Band 36 / Ernst Naumann 1890",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV933/bwv933/bwv933.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV933/bwv933/bwv933.mid"
+  ],
+  "kept": [
+   "bwv933.ly",
+   "bwv933.mid"
+  ]
+ }
+]

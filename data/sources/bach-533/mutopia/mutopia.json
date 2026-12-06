@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1843,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1843",
+  "title": "Prélude en mi mineur",
+  "opus": "BWV 533",
+  "source": "Bach-Gesellschaft Ausgabe IMSLP",
+  "license": "Public Domain",
+  "maintainer": "Pierre Pouillon pierre",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV533/BWV533/BWV533.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV533/BWV533/BWV533.mid"
+  ],
+  "kept": [
+   "BWV533.ly",
+   "BWV533.mid"
+  ]
+ }
+]

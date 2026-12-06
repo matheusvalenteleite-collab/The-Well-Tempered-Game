@@ -31,6 +31,7 @@ import { LessonMap, PlayedBefore } from "./LessonMap.tsx";
 import { tempoOf } from "../touch/tempi.ts";
 import { fugueOfPrelude, preludeReady } from "../touch/prelude-plan.ts";
 import { presetById, setBacking, setPreset } from "../touch/sound.ts";
+import { needsPicker } from "../touch/band/picks.ts";
 import { ownSoundFor, soundFor } from "../touch/piece-sound.ts";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LegendMap } from "./LegendMap.tsx";
@@ -113,7 +114,7 @@ import { filmOf } from "./films.ts";
 const GlennFilm = lazy(() => import("./GlennFilm.tsx").then((m) => ({ default: m.GlennFilm })));
 import { keepRun, LabRecorder } from "./lab/log.ts";
 import type { ReactNode } from "react";
-import { bookTwoNews, bookTwoOpen, BOOK_TWO_SEEN, LITE_HINT, liteAll, liteVoice, saveLastVoice, forgetLastVoice, liteExtra, liteNextOrder, litePlatform, liteTabOf, liteTabs, litePlatformPref, readLite, saveLitePlatform, recordLite, recordLiteBest, recordLiteSlow, RULE_LEVELS, soundUnlocked, startHere, writeLite } from "./lite.ts";
+import { bookTwoNews, bookTwoOpen, BOOK_TWO_SEEN, LITE_HINT, liteVoice, saveLastVoice, forgetLastVoice, liteExtra, liteNextOrder, litePlatform, liteTabOf, liteTabs, litePlatformPref, readLite, saveLitePlatform, recordLite, recordLiteBest, recordLiteSlow, RULE_LEVELS, soundUnlocked, startHere, writeLite } from "./lite.ts";
 import { GRADE_INK, LiteGrid } from "./LiteGrid.tsx";
 import { pieceTitle, Selection } from "./Selection.tsx";
 import { HowTo, type ClipNote } from "./HowTo.tsx";
@@ -127,10 +128,9 @@ import { UPRIGHT_QUERY } from "./Sideways.tsx";
 import { PlayPop, popTitle } from "./PlayPop.tsx";
 import { hymnLink } from "./hymn-links.ts";
 import { isWtcFugue, stepBeat, stepTempi } from "./tempo-steps.ts";
-import { TempoBar, rateWord } from "./TempoBar.tsx";
+import { TempoBar } from "./TempoBar.tsx";
 import { bpmAtRate, forgetRate, hasTempoRange, keptApart, nearestStep, rangeOf, rateOfBpm, readRates, saveRate, shareOfNormal, usesSteps } from "./tempo-range.ts";
 import { setPlayedTempo } from "../touch/played-tempo.ts";
-import { ToolsButton, ToolsPanel } from "./ToolsPanel.tsx";
 import { mineGain, practiceOptions, practiceRun, readTools, type PracticeRun, type ToolsState } from "./practice.ts";
 import { tt } from "./tools-i18n.ts";
 import { tierCards } from "./tiers.ts";
@@ -143,10 +143,9 @@ import { HardTapCalibrate, HardTapSetting } from "../touch/HardTapPanel.tsx";
 import { PistonSettings, RegistrationStops } from "../touch/RegistrationStops.tsx";
 import { ConsortStops } from "../touch/ConsortStops.tsx";
 import { hasConsortStops } from "../touch/consort-stops.ts";
-import { outcomesOf, takeId, TakePlayer, takeName, type Take } from "./takes/take.ts";
-import { askToKeep, lasting, putTake, starTake, takeCounts, takesOf } from "./takes/store.ts";
-import { backingFor, gains, readMix } from "./takes/myfugue.ts";
-import { onHomeScreen, TakesPanel, takeVoiceWord, saveFile } from "./TakesPanel.tsx";
+import { TakePlayer, type Take } from "./takes/take.ts";
+import { gains, readMix } from "./takes/myfugue.ts";
+import { saveFile } from "./save-file.ts";
 import { RateStars } from "./RateStars.tsx";
 import { dayOf, readRatings, ratingsCsv } from "./ratings.ts";
 import { clearStopChanges, hasStops, voicePatch } from "../touch/registration.ts";
@@ -427,11 +426,6 @@ export function BenchApp() {
   const [lesson, setLesson] = useState<{ pl: Platform; n: number; run: Run } | null>(null);
   // D280: the tutorial's demonstration under way (the game plays the step, the thumbs shown).
   const [watching, setWatching] = useState(false);
-  // D326, TOOLS: the panel open; the practice run under way (null: a scored run); the last practice's tally.
-  const [toolsOpen, setToolsOpen] = useState(false);
-  /** D458: SAVED PERFORMANCES open over the pop-up; the takes each piece has. */
-  const [takesOpen, setTakesOpen] = useState(false);
-  const [takeCount, setTakeCount] = useState<Record<string, number>>({});
   /** D457: a take being listened to (LISTEN), for the run being made. */
   const listening = useRef<Take | null>(null);
   /** D720, MY FUGUE: the starred takes heard with the take listened to (LISTEN TO MY FUGUE), at the set's tempo; or under a voice being recorded (RECORD). */
@@ -445,10 +439,7 @@ export function BenchApp() {
   const lsSec = useRef("");
   const overTakes = useRef<Take[] | null>(null);
   /** D457: the run just finished, as a take not yet saved (the score card's SAVE); then what saving said. */
-  const draftTake = useRef<Take | null>(null);
-  const [takeSaved, setTakeSaved] = useState<{ name: string; lasting: boolean; home: boolean } | null>(null);
   const practice = useRef<PracticeRun | null>(null);
-  const [practiced, setPracticed] = useState<{ piece: string; right: number; of: number } | null>(null);
   const recRef = useRef<LabRecorder | null>(null);
   // D689, BASICS v2 (design studio): where the tutorial is (act, stage, DO or PROVE, the misses, the tempo
   // notches), and what it shows between the takes (Glenn's card, a clip, a hint).
@@ -789,7 +780,6 @@ export function BenchApp() {
   useEffect(prepareRecorded, [soundNow, f, voice, bpm]);
   // D458: how many takes each piece has (the pop-up's SAVED PERFORMANCES).
   useEffect(() => {
-    if (APP.lite) void takeCounts().then(setTakeCount);
   }, []);
 
   useEffect(wantHer, [phase.kind, f.id, hm]);
@@ -893,19 +883,16 @@ export function BenchApp() {
     // D223: drawn with the screen's delay taken in.
     // D376: THE EXPRESSION LAB records every take too (the Lab's log, tagged GLENN, kept with the Lab's RUNS).
     const glennTake = APP.glenn && !watching;
-    // D457: on play.html every run of a piece is recorded (its take, and its log to judge it again), for SAVE on the score card.
-    // D862: not a TWO HANDS run (a take is one voice's).
-    const takeable = APP.lite && !APP.glenn && !watching && !run && !prac && !lt && !kimiko && !ls;
-    draftTake.current = null;
+    // D1975: play.html no longer records its runs as takes (the saved performances are retired; only the Lab's GLENN log is kept).
     const rec =
-      (glennTake || takeable) && !watching
+      glennTake && !watching
         ? new LabRecorder(
             g,
             () => ch.heard(),
             {
               app: VERSION,
               at: new Date().toISOString(),
-              passage: { piece: f.id, voice, fromBar: barAt(f, from), toBar: barAt(f, Math.max(from, (run?.until ?? f.length) - 1)), bpm, tempoPct: Math.round((100 * bpm) / tempoOf(f.id)), proto: proto.id === "ladder" ? "ladder" : "keys", wait: !!run?.wait, bt: !!g.bt, reading: reading?.id ?? null, sound: soundNow, ...(takeable ? { fail: true, legato: pick.legato, ornHint: !hintSeen.includes("ornament") } : {}) },
+              passage: { piece: f.id, voice, fromBar: barAt(f, from), toBar: barAt(f, Math.max(from, (run?.until ?? f.length) - 1)), bpm, tempoPct: Math.round((100 * bpm) / tempoOf(f.id)), proto: proto.id === "ladder" ? "ladder" : "keys", wait: !!run?.wait, bt: !!g.bt, reading: reading?.id ?? null, sound: soundNow, },
               device: { w: window.innerWidth, h: window.innerHeight, dpr: window.devicePixelRatio || 1, ua: navigator.userAgent, lag: ch.lag },
               area: { w: 0, h: 0 },
             },
@@ -922,7 +909,6 @@ export function BenchApp() {
       keepRun(log, `${MECH.glenn ? "PLAY" : "CLASSIC"} · ${popTitle(f.id)} · ${presetById(soundNow).name} · ♩ ${Math.round(bpm)}${t ? ` · ${t.right}/${t.of} right · ${t.legato}/${t.legatoOf} joined · ${t.slides} slides` : ""}${stopped ? " · stopped" : ""}`);
     };
     recRef.current = rec;
-    if (takeable) g.takeRec = g.takeRecorder();
     // D689, BASICS v2: the take's lens (its pass rule reads it); each miss counted (the help steps), and the move
     // made against the move needed kept for a moment (the aids show them side by side).
     const bs = bStage && bas ? { st: bStage, at: bas } : null;
@@ -1093,13 +1079,10 @@ export function BenchApp() {
             setPhase({ kind: platform === "mobile" ? "home" : "title" });
             return;
           }
-          // D326: a practice run keeps nothing (no grade, no best, no retuned delay): again at once (LOOP), else back to TOOLS with its tally.
+          // D326: a practice run keeps nothing (no grade, no best, no retuned delay): again at once (LOOP), else home. D1975: no TOOLS panel any more.
           if (prac.loop) return void setPhase({ kind: "play" });
-          const t = g.results();
-          if (!prac.listen) setPracticed({ piece: f.id, right: t.right, of: t.of });
           practice.current = null;
           setPhase({ kind: "home" });
-          setToolsOpen(true);
           return;
         }
         if (lt) {
@@ -1107,16 +1090,9 @@ export function BenchApp() {
           listening.current = null;
           listenBacking.current = [];
           setPhase({ kind: platform === "mobile" ? "home" : "title" });
-          setTakesOpen(true);
           return;
         }
         const r = g.results();
-        // D457: the run as a take, kept until SAVE (or the next run).
-        if (takeable && rec && g.takeRec) {
-          const at = new Date().toISOString();
-          draftTake.current = { v: 1, id: takeId(at), piece: f.id, voice: played[0] ?? voice, voices: f.voices.length, at, grade: r.failedBar === null ? r.grade : "", score: r.score, failedBar: r.failedBar, sound: soundNow, reading: reading?.id ?? null, bpm, tempoPct: Math.round((100 * bpm) / tempoOf(f.id)), lag: ch.lag ?? 0, app: VERSION, from, until: g.failedAt !== null ? Math.min(g.end, g.failedAt + f.barTicks) : g.end, notes: g.takeRec.notes, calls: g.takeRec.calls, out: outcomesOf(rec.log.verdicts, g.tracks.map((t) => t.notes.length)), log: rec.finish() };
-          setTakeSaved(null);
-        }
         // D314: an ornament shaken: its first-time hint is done.
         if (r.shakes.hit > 0 && !run) seenId("ornament");
         // D299's retune of a Bluetooth delay after each run: D494, gone (the delay stays as the player tapped it).
@@ -1301,7 +1277,6 @@ export function BenchApp() {
     const ch = ensureChip();
     setLesson(null);
     practice.current = practiceRun(f, s, pick.voice, bpm, listen);
-    setToolsOpen(false);
     setNote("");
     void ch.resume().catch(() => {});
     setPhase({ kind: "play" });
@@ -1453,7 +1428,7 @@ export function BenchApp() {
   // D237: ✕ goes back to the cards (HOME, the wheel as it was left, the minimal page's grid).
   const home = () => ((basOn.current = false), setBas(null), setHostView(null), (waitingHer.current = null), (listening.current = null), (listenBacking.current = []), (overTakes.current = null), setLesson(null), setWatching(false), setPhase({ kind: "home" }));
   // D373: ✕ in a lesson goes back to the tutorial's selection screen, the lesson chosen there.
-  const quit = () => (setPaused(false), practice.current && !practice.current.fromListen && setToolsOpen(true), home());
+  const quit = () => (setPaused(false), home());
   /** D308: PAUSE (not with KIMIKO: her recording keeps the time; not in a lesson's step, which waits anyway). */
   const [paused, setPaused] = useState(false);
   /** D425: the hard tap's calibration offered over the run's start (the run held until it closes). */
@@ -1959,18 +1934,6 @@ export function BenchApp() {
             <span className="tg-hud-title">{lesson ? `${tr("LESSON")} ${lesson.n + 1} · ${tr(TRACKS[lesson.pl][lesson.n].english)}` : APP.lite ? liteTitle(f) : `BENCH · ${proto.name}`}</span>
             {/* D700: BASICS names its piece's key when it renders (frame.current can still hold the screen before's). */}
             <span className="tg-hud-bar">{APP.lite && lang() !== "en" ? keyWordsIn(bStage ? f.key : hudKey) : keyName(bStage ? f.key : hudKey)}</span>
-            {playing && listening.current && (
-              // D457: a take played back, named in the title bar.
-              <span className="tb-tools-tag" id="listen-tag">
-                {tr("LISTENING")} · {listenBacking.current.length ? tr("MY FUGUE") : takeName(listening.current, takeVoiceWord(listening.current.piece))}
-              </span>
-            )}
-            {playing && !listening.current && overTakes.current && (
-              // D720: a voice recorded over MY FUGUE's takes.
-              <span className="tb-tools-tag" id="over-tag">
-                ● {tr("RECORDING OVER MY FUGUE")}
-              </span>
-            )}
             {playing && practice.current && (
               // D326: a practice run (or THE OTHERS) named in the title bar.
               <span className="tb-tools-tag" id="tools-tag">
@@ -2051,36 +2014,6 @@ export function BenchApp() {
               </p>
             ))}
             {!APP.lite && phase.feats && phase.feats.length > 0 && <FeatToast fresh={phase.feats} open={() => setPhase({ kind: "achievements", fresh: phase.feats })} />}
-            {draftTake.current && draftTake.current.piece === f.id && (
-              // D457: SAVE: the run kept as a take in the fugue's SAVED PERFORMANCES.
-              <div className="tb-take-save" id="take-save-box">
-                {takeSaved ? (
-                  <p className="tb-take-saved" id="take-saved" role="status">
-                    {tr("SAVED")} · {takeSaved.name}
-                    {!takeSaved.lasting ? <span className="tb-takes-note">{tr("THIS BROWSER KEEPS THEM ONLY UNTIL YOU LEAVE THE PAGE. SAVE A BACKUP TO KEEP THEM.")}</span> : !takeSaved.home ? <span className="tb-takes-note">{tr("ON AN IPHONE, ADD THE GAME TO YOUR HOME SCREEN TO KEEP THEM: SAFARI CLEARS A SITE'S RECORDINGS AFTER SEVEN DAYS WITHOUT A VISIT.")}</span> : null}
-                  </p>
-                ) : (
-                  <button
-                    type="button"
-                    id="take-save"
-                    className="tb-take-btn tb-take-save-btn"
-                    onClick={() => {
-                      const t = draftTake.current;
-                      if (!t) return;
-                      void askToKeep();
-                      void putTake(t).then(async (kept) => {
-                        // D720: a voice's first take is its take in MY FUGUE.
-                        if (!(await takesOf(t.piece)).some((x) => x.voice === t.voice && x.star && x.id !== t.id)) await starTake(t);
-                        setTakeSaved({ name: takeName(t, takeVoiceWord(t.piece)), lasting: kept && (await lasting()), home: onHomeScreen() });
-                        setTakeCount(await takeCounts());
-                      });
-                    }}
-                  >
-                    ● {tr("SAVE THIS PERFORMANCE")}
-                  </button>
-                )}
-              </div>
-            )}
             {phase.report && full && (
               // D259: what went wrong, to copy and send (the owner's reports from the phone).
               <button
@@ -2444,7 +2377,6 @@ export function BenchApp() {
           playPiece={APP.glennPilot ? (id: string) => (stopHearing(), begin(id)) : undefined}
           // D988: PRELUDE | FUGUE in the developer view only, for now.
           preludes={unlocked()}
-          beside={full ? <ToolsButton open={() => (setPhase({ kind: "home" }), setToolsOpen(true))} /> : undefined}
           // D449: HEAR THE SUBJECT inside ABOUT THIS FUGUE, silenced when the box closes.
           subject={{ play: playSubject, stop: stopHearing }}
           // D452: HOW TO PLAY, the guide, under SETTINGS.
@@ -2455,11 +2387,10 @@ export function BenchApp() {
           // D1223: CLEAR VOICE, on or off for the piece (from three lines).
           clear={clearKnob}
           // D458: the chosen fugue's SAVED PERFORMANCES.
-          takes={{ n: takeCount[f.id] ?? 0, open: () => setTakesOpen(true) }}
           // D463 (design studio): TEMPO and SOUND on the selection's right column.
           // D980: a prelude offered at the slow tempo only (I/5, I/21) shows it, fixed; other preludes no TEMPO (D861).
           tempo={hasTempoRange(f.id) ? { id: f.id, rate, steps: premade && !!stepTempi(f.id), locked: !APP.lite, set: (r) => setTempoRates(saveRate(f.id, r)) } : undefined}
-          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: ownSoundFor(f.id), ownName: ownSoundFor(f.id) ? presetById(ownSoundFor(f.id)!).name : undefined, set: setSound } : undefined}
+          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: ownSoundFor(f.id), ownName: ownSoundFor(f.id) ? presetById(ownSoundFor(f.id)!).name : undefined, set: setSound, band: (sid) => (needsPicker(presetById(sid), f.voices.length, f.id) ? { preset: sid, count: f.voices.length } : null) } : undefined}
           note={
             lag !== null && lag > 0.02 ? (
               <p className="tg-note tb-lag-note sel-lag" id="sel-lag-note">
@@ -2476,8 +2407,7 @@ export function BenchApp() {
           <GlennFilm film={filmOf(film)!} chip={ensureChip} close={() => setFilm(null)} />
         </Suspense>
       )}
-      {APP.lite && platform !== "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && <LiteGrid soundOf={soundAt} beaten={lite.beaten} best={lite.best} scores={lite.scores} bestOld={lite.bestOld} scoresOld={lite.scoresOld} current={opened && pick.piece} open={open} hear={(id) => (setPick({ piece: id, share: 0, voice: -1 }), setHearing(id))} settings={() => setPhase({ kind: "settings" })} setLang={(l: Lang) => (setLang(l), setLite(readLite()))} beside={full ? <ToolsButton open={() => (setPhase({ kind: "home" }), setToolsOpen(true))} /> : undefined} />}
-      {APP.lite && full && toolsOpen && phase.kind === "home" && <ToolsPanel f={f} voice={pick.voice} pieces={liteAll(platform === "mobile")} setPiece={(id) => setPick({ piece: id, share: 0, voice: -1 })} setVoice={(v) => setPick({ voice: v })} practice={practise} close={() => setToolsOpen(false)} last={practiced?.piece === f.id ? practiced : null} />}
+      {APP.lite && platform !== "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && <LiteGrid soundOf={soundAt} beaten={lite.beaten} best={lite.best} scores={lite.scores} bestOld={lite.bestOld} scoresOld={lite.scoresOld} current={opened && pick.piece} open={open} hear={(id) => (setPick({ piece: id, share: 0, voice: -1 }), setHearing(id))} settings={() => setPhase({ kind: "settings" })} setLang={(l: Lang) => (setLang(l), setLite(readLite()))} />}
       {APP.lite && hearing && phase.kind === "home" && <HearSubject id={hearing} play={playSubject} stop={stopHearing} close={() => setHearing(null)} />}
       {phase.kind === "title" && (
         <PlayPop id={f.id} voice={pick.voice} singing={voicesFrom(f, from)} setVoice={(v) => setPick({ voice: v })} play={() => start()} {...(full ? { listen: () => startListen() } : {})} close={home} rules={RULE_LEVELS[proto.id]} {...(APP.lite ? { sound, setSound, tuning: tuningShort(tuning), plain: !full } : {})} learn={APP.dev && TRACKS[platform].some((l) => l.mode === proto.id) ? () => setPhase({ kind: "lessons", focus: proto.id }) : undefined}>
@@ -2493,12 +2423,6 @@ export function BenchApp() {
             // D1223: CLEAR VOICE before the run (MORE BACH's pieces: the Mass's choruses), TEMPO's dress; also in the pause.
             <button type="button" id="pop-clear" className={`tb-pop-tempo tb-pop-clear${clearKnob.on ? " on" : ""}`} role="switch" aria-checked={clearKnob.on} aria-label={`${tr("CLEAR VOICE")}: ${clearKnob.on ? tr("ON") : tr("OFF")}`} onClick={clearKnob.toggle}>
               <span className="tb-pop-tempo-k">{tr("CLEAR VOICE")}</span> <b>{clearKnob.on ? tr("ON") : tr("OFF")}</b>
-            </button>
-          )}
-          {APP.lite && !lesson && (takeCount[f.id] ?? 0) > 0 && (
-            // D458: the fugue's SAVED PERFORMANCES, with their count.
-            <button type="button" id="pop-takes" className="tb-pop-help tb-pop-takes" onClick={() => setTakesOpen(true)}>
-              ● {tr("SAVED PERFORMANCES ({n})", { n: takeCount[f.id] ?? 0 })}
             </button>
           )}
           {APP.lite && !lesson && (() => {
@@ -2525,58 +2449,6 @@ export function BenchApp() {
             </p>
           )}
         </PlayPop>
-      )}
-      {APP.lite && takesOpen && (phase.kind === "title" || phase.kind === "home") && (
-        <TakesPanel
-          piece={f.id}
-          my={{
-            singing: voicesFrom(f, from),
-            sound: soundNow,
-            tempo: opensTempo(f.id) ? rateWord(f.id, playedRate) : undefined,
-            bpm,
-            listenAll: (set) => {
-              // D720: LISTEN TO MY FUGUE: the starred takes together at the set's tempo, the rest by the game.
-              const { main, backing } = backingFor(set, null);
-              if (!main) return;
-              setTakesOpen(false);
-              listening.current = main;
-              listenBacking.current = backing;
-              listenBpm.current = bpm;
-              overTakes.current = null;
-              setPick({ voice: main.voice });
-              const ch = ensureChip();
-              setNote("");
-              void ch.resume().catch(() => {});
-              setPhase({ kind: "play" });
-            },
-            record: (v, set) => {
-              // D720: RECORD a voice over the starred takes of the others (a run like any, scored and kept as usual).
-              setTakesOpen(false);
-              listening.current = null;
-              listenBacking.current = [];
-              overTakes.current = backingFor(set, v).backing;
-              setPick({ voice: v });
-              const ch = ensureChip();
-              setNote("");
-              void ch.resume().catch(() => {});
-              setPhase({ kind: "play" });
-            },
-          }}
-          close={() => (setTakesOpen(false), void takeCounts().then(setTakeCount))}
-          listen={(t) => {
-            // D457: LISTEN: the take played back as its voice (the run made for it), from the pop-up.
-            setTakesOpen(false);
-            listening.current = t;
-            listenBacking.current = [];
-            listenBpm.current = null;
-            overTakes.current = null;
-            setPick({ voice: t.voice });
-            const ch = ensureChip();
-            setNote("");
-            void ch.resume().catch(() => {});
-            setPhase({ kind: "play" });
-          }}
-        />
       )}
       {phase.kind === "achievements" && <Achievements close={back} tab={phase.fresh?.length ? "feats" : "seals"} fresh={phase.fresh} />}
       {phase.kind === "lessons" && <LessonMap platform={platform} focus={phase.focus} play={beginLesson} close={back} />}

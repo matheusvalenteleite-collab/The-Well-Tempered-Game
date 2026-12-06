@@ -34,7 +34,7 @@ test("D297: the ten new presets follow the five; no piece opens on them; phrased
     // D340: but the MORE BACH and CHORALES tabs' asked-for exceptions (the chorales and the Ricercar a 6 on PIPE ORGAN, BWV 1043 on SUPER 16-BIT). D348: and the harpsichord concertos. D1088: and the Mass's Kyrie II on SOLO VOICES. D1092: Gratias and Dona nobis pacem on ORCHESTRA & ORGAN, provisional (the owner choosing). D1094: and the Mass's other movements (bwv232-NN). D1118: and the Orgelbüchlein (bwv599-644) on PIPE ORGAN.
     // D355: and the pieces given a sound of their own (tools/touch/colour-plans).
     // D980: a ready prelude on its fugue's sound, by its fugue's plan.
-    assert.ok(!Object.entries(PIECE_SOUND).some(([p, s]) => s === id && !COLOURS[p] && !(preludeReady(p) && COLOURS[fugueOfPrelude(p)]) && !/^(chor\d{3}|bwv552-[12]|bwv6(69|7[0-9]|8[0-9])|bwv1043-\d|bwv1079-ric6|bwv1079-8[a-d]|bwv228-\d|bwv54-\d|bwv232-\d\d|bwv64[5-9]|bwv650|bwv10(5[2-9]|6[0-5])-\d)$/.test(p) && !/^bwv(582|599|6[0-4]\d|537|542|543-2|544|578)$/.test(p)), id); // D1155: and the organ fugues
+    assert.ok(!Object.entries(PIECE_SOUND).some(([p, s]) => s === id && !COLOURS[p] && !(preludeReady(p) && COLOURS[fugueOfPrelude(p)]) && !/^(chor\d{3}|bwv552-[12]|bwv6(5[1-9]|6[0-8]|69|7[0-9]|8[0-9])|bwv1043-\d|bwv1079-ric6|bwv1079-8[a-d]|bwv228-\d|bwv54-\d|bwv232-\d\d|bwv64[5-9]|bwv650|bwv10(5[2-9]|6[0-5])-\d|bwv5(2[5-9]|30)-\d|bwv1039-\d|bwv10(0[1-9]|1[0-2]|17|30)-\d|bwv997-\d|bwv(531|540|549|569|572)(-\d)?|bwv(693|72[0-47]|73[45]|751)|bwv994)$/.test(p) && !/^bwv(582|599|6[0-4]\d[a-z]?|537|542|543-2|544|578|53[36]-[12]|565|568)$/.test(p)), id); // D1155: and the organ fugues
     // D305: VOCAL SYNTH sung as singers sing.
     // D309: PIPE ORGAN the organ's way, SOLO VOICES the singers' legato.
     assert.equal(styleOf(id), id === "vocalSynth" ? "sung" : id === "chamberOrgan" ? "organ" : id === "soloVoices" ? "solo" : "plain");
@@ -203,10 +203,11 @@ test("D297: a whole fugue on each period preset leaves nothing wired but the pre
     chip.note(60, 0, 0.1, voicing(0, 3));
     ctx.advance(1);
     const fixed = ctx.nodes.size;
+    const room0 = chip.roomMaker.size;
     let t = 1;
     for (const [v, notes] of f.voices.entries()) for (const [on, dur, m] of notes.slice(0, 40)) chip.note(m, 1 + on / 1920 / 2, dur / 1920 / 2, voicing(v, 3));
     for (; t < 200; t += 0.25) ctx.advance(t);
-    assert.equal(ctx.nodes.size - fixed, 0, id);
+    assert.equal(ctx.nodes.size - fixed - (chip.roomMaker.size - room0), 0, id); // D1750: the band's room nodes persist
     if (sampledNow().length) assert.ok((ctx.made.get("buffer") ?? 0) > 50, `${id}: played from the recordings`);
   }
   setPreset("chip");

@@ -22,6 +22,8 @@ await loadExtras();
 
 // D366: the divisi of Rother's edition (one staff a voice; its chords and second lines on a staff) in 12 of the 48.
 const WITH_BAND: Record<string, number[]> = {
+  "bwv997-1": [0], "bwv997-2": [0], "bwv997-3": [1], "bwv997-4": [0], "bwv997-5": [0], // D1944: the Lute Suite (chords as band voices)
+  bwv994: [0, 1], // D1943: Applicatio (the upper staff has up to three voices)
   wtc1f06: [2],
   wtc1f07: [1],
   wtc1f15: [0, 2],
@@ -35,6 +37,10 @@ const WITH_BAND: Record<string, number[]> = {
   // II/15: the alto's chord (b. 30) only; the soprano's D2 E2 in b. 62 (Rother's second layer) are the bass's run (tools/wtc/corrections.ts).
   wtc2f15: [1],
   wtc2f17: [3],
+  // D1681: batch 2's keyboard pieces: the overlapping lines of the little preludes, BWV 895 and 952, kept as band-only voices (divisi).
+  bwv924: [0], bwv926: [0], bwv928: [0, 1], bwv933: [0], bwv934: [0], bwv935: [1], bwv936: [0], bwv937: [0], bwv940: [0, 1], bwv941: [0, 1], bwv943: [0, 1], bwv952: [0], "bwv895-2": [3],
+  // D1865: the Partita BWV 1002 (violin): chords of the solo violin.
+  "bwv1001-1": [0], "bwv1001-2": [0], "bwv1001-3": [0], "bwv1003-1": [0], "bwv1003-2": [0], "bwv1003-3": [0], "bwv1004-2": [0], "bwv1004-3": [0], "bwv1004-5": [0], "bwv1005-1": [0], "bwv1005-2": [0], "bwv1005-3": [0], "bwv1006-1": [0], "bwv1006-2": [0], "bwv1006-3": [0], "bwv1006-4": [0], "bwv1006-5": [0], "bwv1006-6": [0], "bwv1007-2": [0], "bwv1007-4": [0], "bwv1008-2": [0], "bwv1008-3": [0], "bwv1008-4": [0], "bwv1008-5": [0], "bwv1009-1": [0], "bwv1009-2": [0], "bwv1009-4": [0], "bwv1009-5": [0], "bwv1009-6": [0], "bwv1010-1": [0], "bwv1010-2": [0], "bwv1010-3": [0], "bwv1010-4": [0], "bwv1010-6": [0], "bwv1011-1": [0], "bwv1011-2": [0], "bwv1011-3": [0], "bwv1011-5": [0], "bwv1012-2": [0], "bwv1012-4": [0], "bwv1012-5": [0], "bwv1012-6": [0], "bwv1012-7": [0], "bwv1030-1": [1], "bwv1030-2": [1, 2], "bwv1030-3": [1, 2], "bwv1008-7": [0], "bwv1002-1": [0], "bwv1002-5": [0], "bwv1002-7": [0], "bwv1002-8": [0],
   "bwv1080-05": [0, 1, 3],
   "bwv1080-06": [0],
   "bwv1080-07": [0],
@@ -66,107 +72,111 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv816-7": [0, 1, 2],
   "bwv816-1": [2],
   // D1540: the keyboard suites of batch 1: the notes a hand's other layers write at once with its top line (the voices offered only).
-  "bwv806-1": [0, 1],
-  "bwv806-2": [0, 1],
-  "bwv806-3": [0, 1],
-  "bwv806-4": [0, 1],
+  "bwv806-1": [0, 1, 2, 3],
   "bwv806-5": [0, 1],
   "bwv806-6": [0, 1],
-  "bwv806-7": [0, 1],
   "bwv806-8": [1],
   "bwv806-9": [1],
   "bwv806-10": [1],
   "bwv807-1": [0, 1],
   "bwv807-2": [0, 1],
   "bwv807-3": [0, 1],
-  "bwv807-4": [0, 1],
   "bwv807-5": [1],
-  "bwv807-6": [0, 1],
   "bwv807-7": [0],
-  "bwv808-1": [0, 1],
+  "bwv808-1": [0, 1, 2, 3],
+  // D1733: the chordal dances (FS5 rule): inner chord tones band-only
+  "bwv809-4": [0, 1, 2, 3],
+  "bwv811-4": [1, 2, 3],
+  "bwv809-2": [0, 1, 2],
+  "bwv807-4": [1, 2, 3],
+  "bwv828-3": [0, 1, 2],
+  "bwv811-2": [0, 1, 2],
+  "bwv812-1": [0, 1, 2],
+  "bwv815-3": [0, 1, 2],
+  "bwv827-2": [0, 1, 2],
+  "bwv813-1": [0, 1, 2],
+  "bwv828-6": [0, 1, 2],
+  "bwv825-1": [1, 2],
+  "bwv827-4": [1, 2],
+  "bwv815-1": [0, 1, 2],
+  "bwv812-2": [0, 1, 2],
+  "bwv806-4": [0, 1, 2],
+  "bwv828-2": [0, 1, 2],
+  "bwv829-4": [0, 1],
+  "bwv806-3": [0, 1, 2],
+  "bwv826-3": [0, 1, 2],
+  "bwv830-5": [0, 1, 2, 3],
+  "bwv811-5": [0, 1, 2, 3],
+  "bwv806-2": [0, 1, 2, 3],
+  "bwv806-7": [0, 1, 2, 3],
+  "bwv813-3": [1],
+  "bwv817-3": [0, 1, 2],
+  "bwv812-5": [1],
+  "bwv810-4": [0, 1, 2],
+  "bwv814-6": [1],
+  "bwv814-3": [0, 1, 2],
+  "bwv808-4": [0, 1, 2, 3],
+  "bwv812-4": [1],
+  "bwv825-6": [2],
+  "bwv811-6": [0, 1],
+  "bwv807-6": [0, 1, 2],
+  "bwv810-6": [1, 2],
+  "bwv812-3": [0, 1, 2, 3],
+  // D2011: the re-split pieces (tools/touch/voice-resplit.ts) and BWV 827 Menuet/Gigue 6: twins and chord tones on a line's own voice.
+  "bwv827-6": [1, 2],
+  bwv637: [0, 1, 2],
+  bwv939: [0, 2],
+  "bwv902-2": [2, 3],
   "bwv808-2": [0, 1],
   "bwv808-3": [0, 1],
-  "bwv808-4": [0, 1],
-  "bwv808-6": [1],
   "bwv808-7": [1],
   "bwv809-1": [0, 1],
-  "bwv809-2": [0, 1],
   "bwv809-3": [0, 1],
-  "bwv809-4": [0, 1],
   "bwv809-6": [0, 1],
   "bwv809-7": [0],
   "bwv810-1": [0, 1],
   "bwv810-2": [0, 1],
   "bwv810-3": [0, 1],
-  "bwv810-4": [0, 1],
-  "bwv810-6": [0],
   "bwv810-7": [0, 1, 2],
   "bwv811-1": [0, 1],
-  "bwv811-2": [0, 1],
   "bwv811-3": [0, 1],
-  "bwv811-4": [0, 1],
-  "bwv811-5": [0, 1],
-  "bwv811-6": [0],
   "bwv811-8": [0, 1],
-  "bwv812-1": [0, 1],
-  "bwv812-2": [0, 1],
-  "bwv812-3": [0, 1],
-  "bwv812-4": [0, 1],
-  "bwv812-5": [0, 1],
   "bwv812-6": [2],
-  "bwv813-1": [0, 1],
   "bwv813-2": [0],
-  "bwv813-3": [1],
   "bwv814-1": [0, 1],
   "bwv814-2": [0, 1],
-  "bwv814-3": [0, 1],
   "bwv814-4": [0, 1],
-  "bwv814-6": [0, 1],
-  "bwv815-1": [0, 1],
   "bwv815-2": [0, 1],
-  "bwv815-3": [0, 1],
   "bwv815-4": [0],
   "bwv815-6": [0],
   "bwv815-7": [0],
   "bwv817-2": [0, 1],
-  "bwv817-3": [0, 1],
-  "bwv817-4": [0],
   "bwv817-6": [0],
-  "bwv825-1": [0, 1],
   "bwv825-2": [0, 1],
   "bwv825-3": [0, 1],
   "bwv825-4": [0, 1],
   "bwv825-5": [0],
-  "bwv825-6": [0, 1],
   "bwv825-7": [0, 1],
   "bwv826-1": [0, 1],
   "bwv826-2": [0, 1],
-  "bwv826-3": [0, 1],
   "bwv826-4": [0],
   "bwv826-5": [0, 1],
-  "bwv826-6": [0, 1],
-  "bwv827-2": [0, 1],
+  "bwv826-6": [0, 1, 2],
   "bwv827-3": [0, 1],
-  "bwv827-4": [0, 1],
   "bwv827-5": [0, 1],
   "bwv827-7": [0, 1],
-  "bwv828-1": [0, 1],
-  "bwv828-2": [0, 1],
-  "bwv828-3": [0, 1],
+  "bwv828-1": [0, 1, 2, 3],
   "bwv828-4": [0, 1],
   "bwv828-5": [0, 1],
-  "bwv828-6": [0, 1],
   "bwv828-7": [0, 1, 2],
   "bwv829-1": [0, 1],
   "bwv829-2": [0, 1],
-  "bwv829-4": [0, 1],
   "bwv829-5": [0],
   "bwv829-6": [0, 1],
   "bwv829-7": [1, 2],
-  "bwv830-1": [0, 1],
+  "bwv830-1": [0, 1, 2, 3],
   "bwv830-2": [0, 1],
   "bwv830-4": [0],
-  "bwv830-5": [0, 1],
   "bwv830-7": [0, 1],
   // D1101: BWV 930's Prelude: the inner held notes of bars 12-16 and 40-42 in the right hand's other layers, and the left hand's held low notes under its running line (the voices offered only).
   "bwv930": [0, 1],
@@ -174,6 +184,16 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv971-1": [0, 1],
   "bwv971-2": [1],
   "bwv971-3": [0, 1],
+  // D1680: the Toccata BWV 910: divisi in both hands.
+  "bwv910": [1, 2],
+  // D1682: the Toccata BWV 914 (divisi in both hands) and the little preludes BWV 927, 929 (a chord's extra note).
+  "bwv914": [0, 1, 2, 3],
+  "bwv927": [0],
+  "bwv929": [0],
+  "bwv917": [3],
+  "bwv904": [0, 1, 2, 3], "bwv925": [0, 1, 2], // D1683: band notes in voices 0-2
+  // D1684: BWV 831 (chords' extra notes, both hands; the Gigue only in the right).
+  "bwv831-1": [0, 1], "bwv831-2": [0, 1], "bwv831-3": [0, 1], "bwv831-5": [0, 1], "bwv831-6": [0, 1], "bwv831-7": [0, 1], "bwv831-9": [0, 1], "bwv831-10": [0], "bwv831-11": [0, 1],
   // D1116: the Orgelbüchlein's Christmas preludes: a chord's extra note in the left hand (603, 607) and the pedal's two lines at 611's close.
   "bwv603": [2],
   "bwv607": [2],
@@ -182,6 +202,8 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv599": [4],
   "bwv615": [3],
   "bwv616": [1],
+  // D1845: BWV 618-644: band-only notes beside a line (620, 627, 630, 632, 640).
+  "bwv620": [2], "bwv627": [2], "bwv630": [2], "bwv632": [1, 2], "bwv640": [2],
   // D1117: BWV 582: the chord notes in short voices of their own, and the tenor's second line in variation 20 (left/v14).
   "bwv582": [0, 1, 2, 3],
   // D1144: the St Anne prelude: a chord's fifth manual note, a band-only note of the line nearest it (bwv552-1-voices.json's 10 + a line).
@@ -203,6 +225,17 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv543-2": [2, 3],
   "bwv544": [2, 3],
   "bwv578": [3],
+  // D2022: and the 16′ reed (the pedal, last) in the big preludes, toccatas and fugues too.
+  "bwv533-1": [0, 1, 4],
+  "bwv533-2": [0, 1, 2],
+  "bwv536-1": [1, 3],
+  "bwv536-2": [2, 3],
+  "bwv565": [0, 1, 2, 3],
+  "bwv568": [2, 3],
+  "bwv531-1": [1, 2, 3], "bwv531-2": [1, 2, 3], "bwv540-1": [1, 2, 3], "bwv540-2": [1, 2, 3], "bwv549-1": [2, 3], "bwv549-2": [2, 3], "bwv569": [2, 3], "bwv572": [1, 2, 3], // D2003: the PDMX organ works
+  "bwv720": [0],
+  "bwv724": [2],
+  "bwv735": [0, 2], // D1856: its tiny streams (right/v2, v3; left/v6, v7) ride on the right-hand upper and the left hand.
   // D1088: the Mass's Kyrie II: the flutes, oboes d'amore, violins, viola and bassoon doubling the voices (band-only voices on their own seats).
   "bwv232-03": [0, 0, 0, 1, 0, 1, 2, 3],
   // D1096: Kyrie I (flute I with oboe d'amore I, voice 1).
@@ -219,7 +252,11 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv232-09": [9],
   "bwv232-12": [5, 4, 14, 14],
   "bwv232-21": [7],
+  // D1846: the Leipzig Chorales
+  bwv651: [0, 1], bwv652: [1], bwv653: [1, 3], bwv655: [1], bwv656: [1, 2], bwv657: [2], bwv658: [2], bwv659: [2], bwv660: [2], bwv662: [2], bwv663: [0, 1, 2], bwv664: [1, 2], bwv665: [1, 3], bwv666: [2, 3], bwv668: [1],
 };
+// D1733: the chordal dances (FS5 rule) keep lockstep inner chord tones as band-only notes of lines no one may take (decided per piece, D1733): those always sound.
+const DANCES = new Set(["bwv809-4", "bwv811-4", "bwv809-2", "bwv807-4", "bwv828-3", "bwv811-2", "bwv812-1", "bwv815-3", "bwv827-2", "bwv813-1", "bwv828-6", "bwv825-1", "bwv827-4", "bwv815-1", "bwv812-2", "bwv806-4", "bwv828-2", "bwv829-4", "bwv806-3", "bwv826-3", "bwv830-5", "bwv811-5", "bwv806-2", "bwv806-7", "bwv813-3", "bwv817-4", "bwv817-3", "bwv812-5", "bwv810-4", "bwv814-6", "bwv814-3", "bwv808-4", "bwv808-6", "bwv812-4", "bwv825-6", "bwv811-6", "bwv807-6", "bwv810-6", "bwv812-3"]);
 const ALL = [...PIECES, ...MORE_BACH];
 const overlaps = (ns: TouchNote[]) => ns.some((n, i) => ns.some((m, j) => i !== j && m[0] < n[0] && n[0] < m[0] + m[1]));
 
@@ -232,7 +269,7 @@ test("D363: the band-only voices are D361's divisi exactly: 18 voices of 12 of t
     for (const b of f.bandVoices ?? []) {
       assert.ok(b.of >= 0 && b.of < f.voices.length && b.notes.length > 0, `${f.id} band voice of ${b.of}`);
       // D1100: a doubling's parent (BandVoice.as) may be a line no one is offered: Qui tollis's cello-and-continuo bass (even crotchets, repeated notes: dull), whose continuo part is its doubling.
-      assert.ok(b.as || !f.playable || f.playable.includes(b.of), `${f.id}: its parent a voice the player may take`);
+      assert.ok(b.as || !f.playable || f.playable.includes(b.of) || DANCES.has(f.id), `${f.id}: its parent a voice the player may take`);
     }
 });
 

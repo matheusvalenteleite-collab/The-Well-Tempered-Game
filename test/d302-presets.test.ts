@@ -49,7 +49,7 @@ function noteNodes(presetId: string, voice: number, count: number, play = {}) {
   const before = new Set(ctx.nodes);
   const sources = ctx.sources.size;
   chip.note(64, 1, 0.8, voicing(voice, count), play);
-  return { made: [...ctx.nodes].filter((n) => !before.has(n)), sources: ctx.sources.size - sources };
+  return { made: [...ctx.nodes].filter((n) => !before.has(n) && !chip.roomMaker.owns(n)) /* D1750: the room's nodes are infrastructure */, sources: ctx.sources.size - sources };
 }
 
 test("D302: a sung note: a new syllable comes from its consonant into the vowel, the pitch scooped; joined, the vowel goes on and the pitch glides", () => {

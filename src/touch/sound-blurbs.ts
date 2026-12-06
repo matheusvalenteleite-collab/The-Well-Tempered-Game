@@ -92,9 +92,9 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     es: "Banda de foso: xilófono, clarinete, fagot, trombón bajo",
   },
   fluteHarp: {
-    en: "Alto flute, harp, viola and cello, in a hall",
-    pt: "Flauta contralto, harpa, viola e violoncelo, num salão",
-    es: "Flauta contralto, arpa, viola y violonchelo, en una sala",
+    en: "Alto flute, harp, viola and bassoon, in a hall",
+    pt: "Flauta contralto, harpa, viola e fagote, num salão",
+    es: "Flauta contralto, arpa, viola y fagot, en una sala",
   },
   orchestraOrgan: {
     en: "String quartet, then winds, horn and organ, in a church",
@@ -132,6 +132,21 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     en: "Pulse lead, plucked sequencer, glassy pad, punchy bass",
     pt: "Solo de pulso, sequenciador, pad vítreo, baixo firme",
     es: "Solista de pulso, secuenciador, pad vítreo, bajo firme",
+  },
+  berlinMinimal: {
+    en: "Sparse minimal techno: dry pulse, dub stabs, deep sub",
+    pt: "Techno minimal: pulso seco, acordes dub, sub profundo",
+    es: "Techno minimal: pulso seco, acordes dub, sub profundo",
+  },
+  minimal: {
+    en: "Two acid lines and a blip, after Plastikman",
+    pt: "Duas linhas acid e um blip, à maneira de Plastikman",
+    es: "Dos líneas acid y un blip, al modo de Plastikman",
+  },
+  detroitTechno: {
+    en: "Detroit techno: warm saw lead, chord strings, punchy bass",
+    pt: "Techno de Detroit: solo de serra, cordas, baixo firme",
+    es: "Techno de Detroit: solo de sierra, cuerdas, bajo firme",
   },
   tomita: {
     en: "Synth whistle, strings, flute, choir and bass, space echo",
@@ -196,7 +211,7 @@ export const AUDITION_SOUNDS: readonly string[] = [
   "harpsichordSampled", "pianoSampled", "chamberOrgan",
   "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "fluteHarp", "orchestraOrgan",
   "chip", "gameboy", "super16", "sid64",
-  "analog", "berlinSchool", "tomita",
+  "analog", "berlinSchool", "berlinMinimal", "detroitTechno", "minimal", "tomita",
   "vocalSynth", "soloVoices",
   // D1310: CAPELLA's two, on their own phrase (the Mass's: Cum Sancto Spiritu's first bars; I/2 has no words to sing).
   "capella", "capellaChoir",

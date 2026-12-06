@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1591,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1591",
+  "title": "Praeludium Nr. 5",
+  "opus": "BWV 937",
+  "source": "Bach-Gesellschaft Edition Band 36 / Ernst Naumann 1890",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV937/bwv-937/bwv-937.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV937/bwv-937/bwv-937.mid"
+  ],
+  "kept": [
+   "bwv-937.ly",
+   "bwv-937.mid"
+  ]
+ }
+]

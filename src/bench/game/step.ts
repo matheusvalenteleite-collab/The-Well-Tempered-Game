@@ -1,4 +1,5 @@
 /** The game's frame step and the sweep of missed notes. Moved out of ProtoGame (proto-game.ts) as functions of the engine (code audit, Phase 2, D1145): each body as before, `this` written `self`; the method a one-line call. */
+import { mixerActive } from "../../touch/chip/mixer.ts";
 import { beatOf, inBar, meterAt } from "../../touch/fugue.ts";
 import { fillsFor } from "../../touch/jazz-drums.ts";
 import { LATIN_SOUNDS, latinPlan } from "../../touch/latin-drums.ts";
@@ -6,12 +7,16 @@ import { doublingPatch, doublingSeat, PATCHES, preset } from "../../touch/sound.
 import { musicLive, type Play, voicing } from "../../touch/chip.ts";
 import { growthAt } from "../../touch/band-growth.ts";
 import { entryGain } from "../../touch/player-lift.ts";
+import { FAMILY, famBand, famEntryGain } from "../../touch/lift-family.ts";
 import { ORGAN_TRILL_PIECES, organistTrill, realiseHeld, trillPlan } from "../../touch/ornament-play.ts";
 /** D1164: an organist's trill note held this long (s) into the next (the keys passed finger to finger). */
 const TRILL_KEY_OVERLAP = 0.015;
 import { follow, joins } from "../../touch/phrasing.ts";
 import { MECH } from "../mechanics.ts";
-import { SYNTH_TRILL } from "../../touch/synth-lab.ts";
+import { isHarp } from "../harp-gliss.ts";
+import { HARP_DAMP_TAU } from "../../touch/harp-ring.ts";
+import { SYNTH_TRILL, VOICE_LAB } from "../../touch/synth-lab.ts";
+import { onsetSeconds } from "../../touch/vox.ts";
 import type { Patch } from "../../touch/sound.ts";
 import { choroFluteOn, choroTongued } from "../../touch/choro-flute.ts";
 import { windJoin, windOf } from "../../touch/wind-art.ts";
@@ -65,6 +70,31 @@ function voxRun(self: ProtoGame, n: OtherNote): { n: OtherNote; k: number }[] | 
   if (!m) MERGED.set(self, (m = new Set()));
   for (const r of out.slice(1)) m.add(`${r.n.voice}:${r.n.on}`);
   return out;
+}
+
+/**
+ * D2025 (trial, VOICE_LAB.legato): a singer's syllable held into the next syllable's consonant, as singers join their words
+ * (the consonant the articulation, not a silence before it); `end` kept where a written rest, a breath or a gap over VOICE_LAB.legatoMax
+ * follows, and within a melisma (the reading joins those already). A piece without words: every note carried to the next (20 ms apart).
+ */
+function voxHold(self: ProtoGame, voice: number, on: number, dur: number, end: number): number {
+  if (!VOICE_LAB.legato) return end;
+  const sg = sungAt(self.f, voice, on);
+  const wordless = !self.f.lyrics;
+  if (!wordless && (!sg || !sg.last)) return end;
+  const vs = self.f.voices[voice];
+  const i = vs.findIndex((x) => x[0] === on);
+  const nx = i >= 0 ? vs[i + 1] : undefined;
+  if (!nx || nx[0] > on + Math.max(dur, vs[i][1])) return end;
+  // a wordless line sung on its vowel: each note carried to the next, a breath's width apart (the throat's own re-articulation)
+  if (wordless) {
+    const t = self.timeAt(nx[0]) - 0.02;
+    return t > end && t - end <= VOICE_LAB.legatoMax ? t : end;
+  }
+  const ns = sungAt(self.f, voice, nx[0]);
+  if (!ns || ns.breath) return end;
+  const target = self.timeAt(nx[0]) - onsetSeconds(ns.onset) - (ns.onset.length ? 0.005 : 0.03);
+  return target > end && target - end <= VOICE_LAB.legatoMax ? target : end;
 }
 
 export function step(self: ProtoGame): boolean {
@@ -213,10 +243,16 @@ export function step(self: ProtoGame): boolean {
     const hx = self.bandT ? self.bandT.crossing(n.on, n.on + n.dur * sh.hold) : -1;
     const ext = hx >= 0 ? self.bandT!.waitMaxS + 0.25 : 0;
     // D339: the band's shaped time (phrasing.ts RUBATO): a note let go before the next ends where it puts it.
-    const len = self.timeAt(n.on + n.dur * sh.hold) - self.timeAt(n.on) + sh.over + sh.stretch;
-    const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge);
+    const len0 = self.timeAt(n.on + n.dur * sh.hold) - self.timeAt(n.on) + sh.over + sh.stretch;
+    // D2008: the family lift (harpsichord, strings, oboe, organ, piano sounds only): each instrument's lift at the entries (lift-family.ts).
+    const fb = FAMILY.on && !n.band ? famBand(self.f, self.subj.cues, (t) => self.timeAt(t), n.voice, n.on, len0) : null;
+    const len = len0 + (fb ? fb.extS + fb.earlyS - fb.cutS - fb.lateS : 0);
+    const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge - (fb?.earlyS ?? 0) + (fb?.lateS ?? 0));
     // D213: the subject brighter and crisper, the others duller during an entry; the fugue's effect on the subject.
-    const sv = self.subj.shape(n.voice, n.on, voicing(n.voice, self.f.voices.length, false));
+    const sv0 = self.subj.shape(n.voice, n.on, voicing(n.voice, self.f.voices.length, false));
+    const sv1 = fb ? { ...sv0, play: { ...sv0.play, ...fb.play, level: (sv0.play.level ?? 1) * (fb.play.level ?? 1) } } : sv0;
+    // Atlas LISTEN's mixer: a band note joins its voice's strip (only while the mixer is off its default).
+    const sv = mixerActive() ? { ...sv1, play: { ...sv1.play, mixVoice: n.voice } } : sv1;
     // D577: the sound's growth with the form (band-growth.ts: BACH BRASS veiled in the episodes, brighter and in a larger room toward the climax).
     const gw0 = self.growth ? growthAt(self.f, n.on, self.growth) : null;
     // D614: a veiled episode's trumpet on its mute (within the mute's recordings), the lowpass off it where the spec says.
@@ -228,7 +264,7 @@ export function step(self: ProtoGame): boolean {
     // D1273: a singer's syllable a few ms off the beat, each singer and syllable its own (singers are never exactly together); a run's notes keep its time.
     const atV = vv.patch?.vox && !n.band && sungAt(self.f, n.voice, n.on)?.first ? Math.max(ch.ctx.currentTime, at + voxJitter(n.voice, n.on)) : at;
     // D508: the band's balance: the voice's trim, and its subject's entry a little forward (not where Busoni's palette brings it out).
-    const bal = (self.trims[n.voice] ?? 1) * (sv.sn ? entryGain(false, self.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (self.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1) * (vv.patch?.phrase ? 10 ** (bandPhraseDb(self.f, n.voice, n.on, vv.patch) / 20) : 1);
+    const bal = (self.trims[n.voice] ?? 1) * (sv.sn ? famEntryGain(false) ?? entryGain(false, self.whole?.paletteAt(n.voice, n.on).entryDb ?? 0) : 1) * (self.labGain?.[n.voice] ?? 1) * (n.as?.gain ?? 1) * (vv.patch?.phrase ? 10 ** (bandPhraseDb(self.f, n.voice, n.on, vv.patch) / 20) : 1);
     const prev = self.lastOther.get(n.voice);
     // D363: a band-only voice's note (a divisi) sounds as its parent but is not its line: no ornament of the line's, not its line's last note.
     if (!n.band) self.lastOther.set(n.voice, n.midi);
@@ -315,7 +351,7 @@ export function step(self: ProtoGame): boolean {
     if (run) {
       const last = run[run.length - 1];
       const shL = self.shapes[last.k];
-      const end = self.timeAt(last.n.on + last.n.dur * shL.hold) + shL.over + shL.nudge;
+      const end = voxHold(self, n.voice, last.n.on, last.n.dur, self.timeAt(last.n.on + last.n.dur * shL.hold) + shL.over + shL.nudge);
       const jL = joins(shL);
       const steps = run.slice(1).map((r) => ({ at: Math.max(at, self.timeAt(r.n.on) + self.shapes[r.k].nudge), cents: (r.n.midi - n.midi) * 100 }));
       const shortest = Math.min(...run.slice(0, -1).map((r) => self.timeAt(r.n.on + r.n.dur) - self.timeAt(r.n.on)));
@@ -376,7 +412,10 @@ export function step(self: ProtoGame): boolean {
     } else for (const [q, [pon, pdur, pmidi]] of parts.entries()) {
       const pat = orn ? Math.max(ch.ctx.currentTime, self.timeAt(pon) + sh.nudge) : atV;
       const last = q === parts.length - 1;
-      const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : trillMode === "organ" ? TRILL_KEY_OVERLAP : 0) : len;
+      const plen = orn ? self.timeAt(pon + pdur) - self.timeAt(pon) + (last ? sh.over : trillMode === "organ" ? TRILL_KEY_OVERLAP : 0) : vv.patch?.vox && !n.band ? voxHold(self, n.voice, n.on, n.dur, pat + len) - pat : len;
+      // D1880 (MECH.harpRing): the band's harp left ringing past its written end, as a harpist does, to where a hand would stop it (harp-ring.ts); damped there quickly.
+      const rEnd = !orn && !n.as && !jn.apart && isHarp(vv.patch) ? self.harpRing.get(`${n.voice}:${n.on}`) : undefined;
+      const ring = rEnd !== undefined ? Math.max(0, self.timeAt(rEnd) + sh.nudge - (pat + plen)) : 0;
       // D302: an ornament's first note joined from the note before as the note was; its last joined to the next.
       // D339: the piano's colour by its level (Play.vel) on every part.
       // D385: a whole-piece reading's palette (the dampers, the room) on every part.
@@ -392,8 +431,8 @@ export function step(self: ProtoGame): boolean {
       const phr = sg0?.phraseDb ? 10 ** (sg0.phraseDb / 20) : 1;
       const tdb = ptr?.db[q] ?? 0;
       const tr = ptr ? { vel: (jn.vel ?? 0) + tdb, dampMul: Math.max(PIANO_TRILL.dampMul, jn.dampMul ?? 1), altSample: ptr.partner[q] } : {};
-      const sd = ch.note(pmidi, pat, plen + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, self.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb * phr, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...sung, ...(!last ? { spare: SPARE_ORNAMENT } : spare ? { spare } : {}) });
-      if (sd) self.band.push({ sd, until: pat + plen + (last ? ext : 0) + 0.6, end: pat + plen + (last ? ext : 0) });
+      const sd = ch.note(pmidi, pat, plen + ring + (last ? ext : 0) + (ptr?.over[q] ?? 0), vv, { ...sv.play, ...art, ...(ring ? { dampTau: HARP_DAMP_TAU } : {}), ...(q === 0 ? bowIn : {}), ...(last && !ext ? bowOut : {}), ...tr, level: follow(sh, self.feel) * (sv.play.level ?? 1) * 10 ** (tdb / 20) * bal * fdb * phr, ...(cl ? { colour: cl } : {}), ...(ct ? { continuo: ct } : {}), ...(gw && gw.roomMul !== 1 ? { roomMul: (art.roomMul ?? 1) * gw.roomMul } : {}), ...(orn ? {} : uni), ...(sg ? { stage: sg } : {}), ...sung, ...(!last ? { spare: SPARE_ORNAMENT } : spare ? { spare } : {}) });
+      if (sd) self.band.push({ sd, until: pat + plen + ring + (last ? ext : 0) + 0.6, end: pat + plen + ring + (last ? ext : 0) });
       if (sd && last && ext) self.bandT!.hold(hx, sd, orn ? pon + pdur : n.on + n.dur * sh.hold, sh.over + sh.nudge);
     }
     for (const sd of n.as ? [] : self.subj.layers(ch, sv.sn, n.midi, at, len + ext, vv, follow(sh, self.feel) * (self.labGain?.[n.voice] ?? 1))) {

@@ -12,6 +12,7 @@
  * TUTORIAL glows, the grid is dimmed but works, and the right column says in one sentence where to start.
  */
 import { WhatsNew } from "./WhatsNew.tsx";
+import { BandRoom } from "./BandRoom.tsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { auditionUrl, soundBlurb } from "../touch/sound-blurbs.ts";
 import { FugueAbout } from "./FugueAbout.tsx";
@@ -100,8 +101,6 @@ export interface SelectionProps {
   /** Design studio (D463): the chosen piece's TEMPO, one button cycling SLOW · DEFAULT · FAST; `locked` until an A opens it (D356). */
   /** D1480: the TEMPO slider (TempoBar), or its three steps while a pre-made sound is chosen. */
   tempo?: TempoBarProps;
-  /** D458: the chosen piece's SAVED PERFORMANCES (how many; opens them), under PLAY. */
-  takes?: { n: number; open: () => void };
   /** D449: HEAR THE SUBJECT inside ABOUT THIS FUGUE: the sound's play, and its stop (the box closed). */
   subject?: { play: (notes: Performed, voice: number) => Promise<number>; stop: () => void };
   /** D1223: CLEAR VOICE, the player's own line a little more distinct (pieces of three lines or more), on or off for the piece. */
@@ -121,7 +120,7 @@ export interface SelectionProps {
     choose?: (id: string) => void;
   };
   /** Design studio (D463): the chosen piece's SOUND, a native list (the system's wheel on a phone). */
-  sound?: { locked?: boolean; value: string; name: string; sounds: readonly (readonly [id: string, name: string])[]; own?: string; ownName?: string; set: (id: string) => void };
+  sound?: { locked?: boolean; value: string; name: string; sounds: readonly (readonly [id: string, name: string])[]; own?: string; ownName?: string; set: (id: string) => void; band?: (id: string) => { preset: string; count: number } | null };
 }
 
 export function Selection(p: SelectionProps) {
@@ -313,11 +312,6 @@ export function Selection(p: SelectionProps) {
                 )}
               </>
             )
-          )}
-          {chosen && p.takes && p.takes.n > 0 && (
-            <button type="button" id="sel-takes" className="tb-pop-help sel-takes" onClick={p.takes.open}>
-              ● {tr("SAVED PERFORMANCES ({n})", { n: p.takes.n })}
-            </button>
           )}
           {chosen && p.learn && filmOf(pairKey) && (
             <button type="button" id="sel-learn" className="tb-play sel-play sel-learn" onClick={() => p.learn!(pairKey)}>
@@ -685,8 +679,12 @@ function SoundGrid({ sound, close }: { sound: NonNullable<SelectionProps["sound"
     const a = clip.current;
     return () => a?.pause();
   }, []);
+  // D1775: a band with more players than the piece has voices asks who plays (the band room, D1772-D1773).
+  const [room, setRoom] = useState<{ preset: string; count: number } | null>(null);
   const pick = (sid: string) => {
     sound.set(sid);
+    const ask = sound.band?.(sid);
+    if (ask) setRoom(ask);
     const url = auditionUrl(sid);
     const a = clip.current;
     if (!a || !url) return stopClip();
@@ -709,6 +707,7 @@ function SoundGrid({ sound, close }: { sound: NonNullable<SelectionProps["sound"
   if (more.length) groups.push(["MORE", more]);
   return (
     <div className="tb-pop-veil" onClick={(e) => e.target === e.currentTarget && close()}>
+      {room && <BandRoom preset={room.preset} count={room.count} close={(changed) => (setRoom(null), changed && sound.set(room.preset))} />}
       <div className="sel-drumgrid sel-soundgrid" role="dialog" aria-modal="true" aria-label={tr("SOUND")} id="sound-grid">
         <header className="sel-drumgrid-head sel-soundgrid-head">
           <h2>{tr("SOUND")}</h2>

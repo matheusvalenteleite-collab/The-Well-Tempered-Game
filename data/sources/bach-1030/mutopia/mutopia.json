@@ -1,0 +1,32 @@
+[
+ {
+  "id": 645,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=645",
+  "title": "Sonata in B minor for flute and harpsichord",
+  "opus": "BWV 1030",
+  "source": "Autograph",
+  "license": "Public Domain",
+  "maintainer": "Urs Metzger urs",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1030/bwv1030/bwv1030-lys.zip",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1030/bwv1030/bwv1030-mids.zip"
+  ],
+  "kept": [
+   "clavecin_1.ly",
+   "clavecin_2.ly",
+   "clavecin_3.ly",
+   "flute_1.ly",
+   "flute_2.ly",
+   "flute_3.ly",
+   "flute_part.ly",
+   "global.ly",
+   "header.ly",
+   "metronom_3.ly",
+   "score.ly",
+   "triolen.ly",
+   "score-1.mid",
+   "score-2.mid",
+   "score.mid"
+  ]
+ }
+]

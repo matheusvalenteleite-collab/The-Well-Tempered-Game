@@ -36,8 +36,9 @@ function playFugue(piece: string, preset: string, chip: Chip, ctx: FakeAudioCont
     if (done) break;
   }
   // Let the last rings end.
+  // D1750: the band's room nodes (bucket gains, dips) are persistent infrastructure, not leaks.
   ctx.advance(ctx.currentTime + 10);
-  return { peak, left: ctx.nodes.size - fixed, made: ctx.totalMade() };
+  return { peak, left: ctx.nodes.size - fixed - chip.roomMaker.size, made: ctx.totalMade() };
 }
 
 test("every note's nodes are disconnected once it has ended: a whole fugue leaves nothing wired", () => {

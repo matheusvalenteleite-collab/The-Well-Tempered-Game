@@ -12,7 +12,7 @@ if (tier !== "quick" && tier !== "full") {
   console.error("usage: node tools/run-tests.mjs quick|full [node --test options]");
   process.exit(2);
 }
-const all = readdirSync("test").filter((f) => f.endsWith(".test.ts")).map((f) => `test/${f}`).sort();
+const all = readdirSync("test").filter((f) => f.endsWith(".test.ts") && !f.startsWith(".claude")).map((f) => `test/${f}`).sort();
 const slow = readFileSync("test/full-tier.txt", "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
 const missing = slow.filter((f) => !existsSync(f));
 if (missing.length) {

@@ -1,0 +1,32 @@
+[
+ {
+  "id": 890,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=890",
+  "title": "Suite No. 3 in C Major",
+  "opus": "BWV 1009",
+  "source": "Bach Gesellschaft",
+  "license": "Public Domain",
+  "maintainer": "Stelios Samelis",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1009/cellosuite3/cellosuite3-lys.zip",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1009/cellosuite3/cellosuite3-mids.zip"
+  ],
+  "kept": [
+   "cellosuite3-lys/cellosuite3_2_allemande.ly",
+   "cellosuite3-lys/cellosuite3_5_bourree.ly",
+   "cellosuite3-lys/cellosuite3_3_courante.ly",
+   "cellosuite3-lys/cellosuite3_4_sarabande.ly",
+   "cellosuite3-lys/bwv1009-viola.ly",
+   "cellosuite3-lys/cellosuite3_6_gigue.ly",
+   "cellosuite3-lys/cellosuite3_1_prelude.ly",
+   "cellosuite3-lys/cellosuite3.ly",
+   "cellosuite3-lys/header.ily",
+   "cellosuite3-5.mid",
+   "cellosuite3-1.mid",
+   "cellosuite3.mid",
+   "cellosuite3-2.mid",
+   "cellosuite3-4.mid",
+   "cellosuite3-3.mid"
+  ]
+ }
+]

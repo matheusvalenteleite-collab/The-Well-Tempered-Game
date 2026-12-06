@@ -37,3 +37,4 @@ psychedelic rock. Real recorded instruments over synthetic stand-ins; dislikes r
 - This second account is his @uned account; it hit 57% of its 5-hour limit within an hour on 4 Dec. The main account (@gmail) is Max, to be downgraded to Pro in about two months, and was maxed out until 23:00 on 4 Dec. Spend on both accordingly; log readings in USAGE-LOG.md.
 - Reports: he does not want my summaries. Authors write an owner-ready cover note at the top of their report; I pass it on as written.
 - Priority: instrument work, with the harpsichord (ornamentation in the French style) at its centre.
+- Standing rule: the owner's listening impressions (liked or disliked piece X on sound Y, at a given tempo) are feedback. Log each one, dated and in his words, in docs/OWNER-IMPRESSIONS.md, and let it inform sound choices, defaults and recommended pairings (owner, 6 Dec).

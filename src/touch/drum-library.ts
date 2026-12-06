@@ -78,6 +78,7 @@ export const STYLES: readonly StyleInfo[] = [
   S("rock", "rock", "ROCK", [D], "kit", "straight rock: the kick on 1 and 3, the snare on the backbeat, the hats in eighths (D514's ROCK KIT)"),
   S("poprock", "rock", "POP ROCK", [D], "grid", "pop-rock: the kick's push on the and of 3, a tambourine on 2 and 4"),
   S("abbey", "rock", "ABBEY ROAD", [D, C], "rockBand", "Ringo, 1967-69: the hat and cross-stick, melodic tom fills into the entries (ABBEY ROAD's own, D523)"),
+  S("beatles", "rock", "BEAT GROUP", [D, C], "rockBand", "the mid-sixties beat-group drummer: driving eighths, the snare a hair behind, the open hat every other bar (BEATLES' own, D2017)"),
   S("psych", "rock", "PSYCH", [D, T, C], "grid", "psychedelic: loose, the ride washing, a soft crash on the bar, the floor tom"),
   S("motorik", "rock", "MOTORIK", [D], "rockBand", "Klaus Dinger's motorik: hypnotic, constant, no rolls (KRAUTROCK's own, D525)"),
   S("liebezeit", "rock", "LIEBEZEIT", [D, T, C], "grid", "Jaki Liebezeit on Tago Mago: interlocking toms and hats, the snare's ghosts, a loop evolving every six bars, never a fill (D566)"),
@@ -96,6 +97,9 @@ export const STYLES: readonly StyleInfo[] = [
   S("machine", "electronic", "808", [D], "grid", "an analog 808: the electro kick, the clap on the backbeat, closed hats"),
   S("house", "electronic", "HOUSE 909", [D], "grid", "a 909's four on the floor, the clap on 2 and 4, the open hat off the beat"),
   S("techno", "electronic", "TECHNO", [D], "grid", "techno: four on the floor, the hats' sixteenths, the rim's syncopation"),
+  S("acid", "electronic", "ACID", [D], "grid", "acid techno: four on the floor, a dry off-beat hat, a sparse rim, no clap (MINIMAL's own, D1898, D2006)"),
+  S("minimal", "electronic", "MINIMAL", [D], "grid", "minimal techno: a sparse four on the floor, a dry off-beat hat, a rim click, the clap on 4 only (BERLIN MINIMAL's own, D1814)"),
+  S("detroit", "electronic", "DETROIT", [D], "grid", "Detroit techno: the 909's four on the floor, claps on 2 and 4, the open hat off the beat (DETROIT TECHNO's own, D1815)"),
   S("breakbeat", "electronic", "BREAKBEAT", [D, C], "grid", "the classic breaks re-written: the kick's double, the snare's ghosts, swing, a layered kick and snare; 12/8 a half-time shuffle (D565)"),
   S("dnb", "electronic", "DRUM&BASS", [D, C], "grid", "jungle / drum'n'bass at 170: the two-step, the broken second bar (for the quick fugues)"),
   S("triphop", "electronic", "TRIP-HOP", [D, C], "grid", "trip-hop: slow, heavy, pitched down, the sixteenths lazy (for the slow fugues)"),
@@ -144,7 +148,7 @@ export const PLANNED_STYLES: readonly { id: string; family: Family; label: strin
  */
 export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   abbeyRoad: ["abbey", "psych", "poprock", "rock", "ballad", "shuffle", "pet"],
-  beatles: ["abbey", "psych", "poprock", "rock", "ballad", "shuffle", "pet"], // D1262
+  beatles: ["beatles", "abbey", "psych", "poprock", "rock", "ballad", "shuffle", "pet"], // D1262
   krautrock: ["motorik", "liebezeit", "rock", "psych", "techno", "idm"],
   bossaNova: ["bossa", "baiao", "choro", "brushes", "lofi"],
   salsa: ["salsa", "choro", "baiao", "bossa"],
@@ -179,6 +183,10 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   // slapstick's blocks and ratchet once the drums session's STOOGES lands, FUGUE_STYLES); FLUTE & HARP the brushes and the frame
   // cymbal washes (its SWELL likewise); ORCHESTRA & ORGAN the timpani and the field drums.
   berlinSchool: ["scoreSynth", "machine", "techno", "idm", "linn"],
+  berlinMinimal: ["minimal", "techno", "scoreSynth", "machine", "idm"],
+  detroitTechno: ["detroit", "techno", "house", "machine", "scoreSynth"],
+  // D2006: MINIMAL's own style first.
+  minimal: ["acid", "minimal", "techno"],
   vaudeville: ["stooges", "frame", "castanets"],
   accordion: ["none", "frame", "swell"], // D1263: a solo instrument
   fluteHarp: ["swell", "brushes", "psych", "jazzWaltz"],

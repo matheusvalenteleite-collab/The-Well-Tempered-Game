@@ -11,9 +11,10 @@ import { presetById } from "../touch/sound.ts";
 import { Emblem } from "./FuguePicker.tsx";
 import { keyLabel } from "./emblem.ts";
 import { pieceWord } from "./piece-word.ts";
-import { areaOf, BEFORE_JUDGING, bestScore, CHORALE_IDS, foldOf, foldsOf, OWN_TAB_SECTIONS, liteAll, liteExtra, liteLevel, liteTabOf, liteTabs, MORE_SECTIONS, startHere, type LiteTab } from "./lite.ts";
+import { BEFORE_JUDGING, bestScore, CHORALE_IDS, foldOf, foldsOf, liteAll, liteExtra, liteLevel, liteTabOf, liteTabs, startHere, type LiteTab } from "./lite.ts";
 import { popTitle } from "./PlayPop.tsx";
 import { keyTint } from "../touch/MusicBox.tsx";
+import { MoreBar, MoreBody, navOf, storeNav, storedNav, useFamilies, validNav, type MoreNav } from "./MoreBrowse.tsx";
 
 /** D265: a sound's name as the list shows it. */
 export const soundName = (id: string): string => presetById(id).name.replace(/ \(SAMPLED\)$/, "");
@@ -135,6 +136,13 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
   const last = current && (liteAll(fuguesOnly).includes(current) || liteExtra(current)) && shown(liteTabOf(current)) ? current : null;
   const [tab, setTab] = useState<LiteTab>(() => (asked && shown(asked) ? asked : last ? liteTabOf(last) : storedTab()));
   const list = useRef<HTMLDivElement>(null);
+  // D1672: the MORE BACH drill-down (family → work → movement, or the search), kept for this visit, and the words searched.
+  const [rawNav, setRawNav] = useState<MoreNav>(storedNav);
+  const [q, setQ] = useState("");
+  const setNav = (n: MoreNav) => {
+    setRawNav(n);
+    storeNav(n);
+  };
   // The owner, 30 Nov 2026: the folders as the player left them, and the chosen piece's folder open.
   const [folds, setFolds] = useState<ReadonlySet<string>>(() => {
     const s = new Set(storedFolds());
@@ -152,32 +160,32 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
       return s;
     });
   };
-  // D350: a MORE BACH collection folded (the owner: "foldable … to ease up navigation"), its count on the fold.
-  const section = (s: (typeof MORE_SECTIONS)[number]) => (
-    <details key={s.id} className="tb-lite-section tb-lite-fold" aria-label={s.title} open={folds.has(`more-${s.id}`)} onToggle={toggle(`more-${s.id}`)}>
-      <summary className="tb-lite-book" id={`section-${s.id}`}>
-        {tr(s.title)} <span className="tb-lite-fold-n">· {s.ids.length}</span>
-      </summary>
-      <ol className="tb-lite-list">
-        {s.ids.map((id, i) => (
-          <ExtraCard key={id} id={id} n={i + 1} done={won.has(id)} grade={best[id]} score={bestScore(scores, id)} open={open} hear={hear} sound={soundOf?.(id)} />
-        ))}
-      </ol>
-    </details>
-  );
   // Remember where the list was scrolled, per tab (this visit), and return there once the tab's cards are drawn.
   const restored = useRef<string | null>(null);
   const extraTabShown = tab === "MORE" || tab === "CHORALES";
   const drawn = !extraTabShown || extrasLoaded();
+  // D1672: MORE BACH keeps a scroll place per screen of the drill-down (the family, the work, the search), the other tabs one each.
+  const families = useFamilies(tab === "MORE" && drawn);
+  const nav: MoreNav = families ? (rawNav.find ? rawNav : validNav(families, rawNav)) : {};
+  const scrollKey = tab === "MORE" ? `MORE|${nav.f ?? ""}|${nav.w ?? ""}|${nav.find ? "find" : ""}` : tab;
+  // Back from a piece (D1132): the screen holding it opens, once, and its card is centred.
+  const located = useRef(false);
+  useLayoutEffect(() => {
+    if (!families || located.current) return;
+    located.current = true;
+    const at = last && liteTabOf(last) === "MORE" ? navOf(families, last) : null;
+    if (at) setNav(at);
+  });
   useLayoutEffect(() => {
     const box = list.current;
-    if (!box || !drawn || restored.current === tab) return;
-    restored.current = tab;
-    const at = storedScroll()[tab];
+    if (!box || !drawn || restored.current === scrollKey) return;
+    restored.current = scrollKey;
+    const at = storedScroll()[scrollKey];
     if (typeof at === "number" && at > 0) {
       box.scrollTop = at;
       return;
     }
+    if (tab === "MORE") box.scrollTop = 0;
     // D295: else the list opens on the chosen piece (its card in view), not at the top.
     if (!last || liteTabOf(last) !== tab) return;
     const card = document.getElementById(`card-${last}`);
@@ -190,13 +198,13 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
     const save = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (restored.current !== tab) return;
-        writeJson(() => sessionStorage, SCROLL_KEY, { ...storedScroll(), [tab]: Math.round(box.scrollTop) });
+        if (restored.current !== scrollKey) return;
+        writeJson(() => sessionStorage, SCROLL_KEY, { ...storedScroll(), [scrollKey]: Math.round(box.scrollTop) });
       });
     };
     box.addEventListener("scroll", save, { passive: true });
     return () => (cancelAnimationFrame(frame), box.removeEventListener("scroll", save));
-  }, [tab]);
+  }, [scrollKey]);
   const pick = (t: LiteTab) => {
     setTab(t);
     try {
@@ -253,31 +261,19 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
           ))}
         </div>
       ) : null}
+      {tab === "MORE" && families && <MoreBar families={families} nav={nav} setNav={setNav} q={q} setQ={setQ} />}
       </div>)}
+      {bare && tab === "MORE" && families && <MoreBar families={families} nav={nav} setNav={setNav} q={q} setQ={setQ} />}
       {waiting && (
         <p className="tb-lite-line" id="extras-loading" role="status">
           {failed ? "COULD NOT LOAD · CHECK THE CONNECTION AND OPEN THE TAB AGAIN" : "LOADING…"}
         </p>
       )}
-      {tab === "MORE" && !waiting && (
-        // D340: MORE BACH, in sections; each card as Book I's (the picture, the name, the voices, the level, the sound).
+      {tab === "MORE" && !waiting && families && (
+        // D1672 (the owner chose layout A, D1671): MORE BACH as a drill-down, family → work → movement, with FIND (more-browse.ts, MoreBrowse.tsx).
+        // D727, D750: THE ART OF FUGUE and THE INVENTIONS AND SINFONIAS have their own tabs. The ricercar gate (liteTabs) is unchanged.
         <>
-          {/* D727, D750: THE ART OF FUGUE and THE INVENTIONS AND SINFONIAS have their own tabs. */}
-          {MORE_SECTIONS.filter((s) => !OWN_TAB_SECTIONS.includes(s.id) && s.ids.length > 0).map((s) => {
-            // D1131: an area (ORGAN) stands where its first section would, its sub-folders inside it.
-            const a = areaOf(s.id);
-            if (!a) return section(s);
-            const inside = a.sections.map((x) => MORE_SECTIONS.find((m) => m.id === x)).filter((m): m is (typeof MORE_SECTIONS)[number] => !!m && m.ids.length > 0);
-            if (inside[0] !== s) return null;
-            return (
-              <details key={`area-${a.id}`} className="tb-lite-section tb-lite-fold tb-lite-area" aria-label={a.title} open={folds.has(`area-${a.id}`)} onToggle={toggle(`area-${a.id}`)}>
-                <summary className="tb-lite-book" id={`area-${a.id}`}>
-                  {tr(a.title)} <span className="tb-lite-fold-n">· {inside.length}</span>
-                </summary>
-                <div className="tb-lite-area-in">{inside.map(section)}</div>
-              </details>
-            );
-          })}
+          <MoreBody families={families} nav={nav} setNav={setNav} q={q} won={won} best={best} open={open} sound={soundOf} />
           <Credits lines={MORE_CREDITS} />
         </>
       )}
@@ -369,7 +365,10 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
                 <span className="tb-lite-info">
                   {here && <span className="tb-lite-start">{tr("START HERE")}</span>}
                   <span className="tb-lite-title">{name}</span>
-                  {/* D343: the level and the voices only (the BWV number and the sound's name were clutter for a newcomer). */}
+                  {/* D1975: the BWV number is back (owner, 6 Dec), small, under the invented name (D343 had dropped it). */}
+                  <span className="tb-lite-bwv" id={`bwv-${id}`}>
+                    BWV {f.bwv.split("/")[0]}
+                  </span>
                   <span className="tb-lite-level" style={{ color: lv.ink }}>
                     {tr(lv.label)}
                   </span>

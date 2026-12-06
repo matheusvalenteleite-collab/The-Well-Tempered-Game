@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1426,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1426",
+  "title": "BWV 1004 Chaconne",
+  "opus": "BWV 1004",
+  "source": "Bach-Gesellschaft Edition 1879 Band 27.1",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_5/bwv-1004_5.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1004/bwv-1004_5/bwv-1004_5.mid"
+  ],
+  "kept": [
+   "bwv-1004_5.ly",
+   "bwv-1004_5.mid"
+  ]
+ }
+]

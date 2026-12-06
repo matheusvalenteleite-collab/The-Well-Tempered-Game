@@ -37,7 +37,7 @@ import { parseExpert, placeExpert, type ExpertFugue } from "./expert.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const SRC = `${ROOT}data/sources/`;
 
-export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "schuebler" | "concerto" | "motet" | "cantata" | "mass" | "cu3" | "ofugue";
+export type Collection = "aof" | "mo" | "inv" | "sin" | "duet" | "keyboard" | "goldberg" | "suite" | "little" | "orgel" | "leipzig" | "ochorale" | "schuebler" | "concerto" | "motet" | "cantata" | "mass" | "cu3" | "ofugue";
 
 interface Spec {
   /**
@@ -69,7 +69,9 @@ interface Spec {
    * work; a repeat the edition writes out, taken once): the bars numbered again from 1, the time signature the
    * first range's. Instead of fromBar/toBar.
    */
-  xmlRanges?: [from: number, to: number, skip?: number][];
+  xmlRanges?: [from: number, to: number, skip?: number, cut?: number][];
+  /** D1684: the piece's metre where the first range starts at a label bar whose own time signature is the previous dance's. */
+  xmlMeter?: string;
   /**
    * D1085: the bars numbered as the print numbers them (with `xmlByIndex`): in the order the ranges are put together, from 1 (from 0 with `xmlPickup`: the
    * first range's first measure holds the upbeat alone), whatever the file's own numbers and written-out repeats; a range's third value is the ticks of
@@ -128,6 +130,8 @@ interface Spec {
   unfold?: true;
   /** D1121: a sign written on a tied note's continuation restrikes the note there, the sign on it (tools/wtc/lily.py SIGN_SPLITS_TIE): BWV 645's trills on tied-in notes. */
   signSplitsTie?: true;
+  /** D1680: LilyPond's \\skip leaves the duration of the next bare note alone (tools/wtc/lily.py SKIP_KEEPS_DURATION): BWV 910. */
+  skipKeepsDur?: true;
   /** D1154: ornaments and fermatas the edition draws as `^\\markup{\\musicglyph #"scripts.mordent"}` read as the signs they draw (tools/wtc/lily.py MARKUP_ORNAMENTS): Gréco's BWV 614, nine drawn ornaments the reader did not see. */
   markupOrnaments?: true;
   /** D1121: each sign kept on the voice the edition writes it in (BWV 645 bar 20: the hymn's appoggiatura on the E♭ the right hand also strikes), not the first voice holding that note. */
@@ -389,6 +393,21 @@ const moPiece = (o: Partial<Spec> & Pick<Spec, "id" | "number" | "title" | "shor
   credit: MO_PDMX,
   ...o,
 });
+/**
+ * Canon a 4: verits99's file writes A natural as A flat where the print has A natural (a natural sign against his own key signature),
+ * in the dux's bars 3, 4, 8 (twice) and 9 (G for A), and so in each entry (the dux copied at +7, +14, +21 bars; entries 2 and 4 an octave down).
+ * Read from the Rodrigues print (IMSLP 936489, p. 54). Pitch corrections to the print, no added notes (data/sources/musical-offering/SOURCE.md).
+ */
+const CANON4_FIXES: NonNullable<Spec["fixes"]> = [0, 1, 2, 3].flatMap((v) => {
+  const o = 7 * v, a = v % 2 ? "A3" : "A4";
+  return [
+    { voice: v, bar: 3 + o, nth: 2, to: a },
+    { voice: v, bar: 4 + o, nth: 3, to: a },
+    { voice: v, bar: 8 + o, nth: 2, to: a },
+    { voice: v, bar: 8 + o, nth: 12, to: a },
+    { voice: v, bar: 9 + o, nth: 1, to: a },
+  ];
+});
 const MO_CANONS: Spec[] = [
   moPiece({ id: "bwv1079-3a", number: 3, title: "Canon a 2 cancrizans", short: "CANON · CANCRIZANS", bwv: "1079/3a", xml: "143009.mxl", xmlTranspose: undefined, xmlParts: [0], xmlRanges: [[1, 18]], xmlVoices: ["1:1", "1:2"], octaves: { 1: 1 }, voiceNames: ["Forwards", "Backwards"], credit: "MUSESCORE USER ROLAND BOUMAN (PDMX) · CC0" }),
   moPiece({ id: "bwv1079-3b", number: 4, title: "Canon a 2 violini in unisono", short: "CANON · IN UNISONO", bwv: "1079/3b", xml: "234011.mxl", xmlParts: [0, 1], xmlRanges: [[1, 24], [33, 33]], xmlVoices: ["0:1:1", "1:1:1", "1:2:5"], voiceNames: ["Violin I", "Violin II", "Bass (the theme)"] }),
@@ -399,7 +418,7 @@ const MO_CANONS: Spec[] = [
   moPiece({ id: "bwv1079-2", number: 9, title: "Canon perpetuus super Thema Regium", short: "CANON PERPETUUS", bwv: "1079/2", xml: "237336.mxl", xmlParts: [0, 1], xmlRanges: [[1, 12], [18, 20]], xmlVoices: ["0:1:1", "1:1:1", "1:2:5"], voiceNames: ["Upper", "The theme", "Lower"] }),
   moPiece({ id: "bwv1079-9", number: 10, title: "Canon perpetuus (contrario motu)", short: "CANON PERPETUUS · CONTRARY MOTION", bwv: "1079/9", xml: "238486.mxl", xmlParts: [0, 1], xmlRanges: [[1, 62], [33, 45]], xmlVoices: ["0:1:1", "1:1:1", "1:2:5"], endChord: [1, 2], voiceNames: ["Upper", "Lower", "Continuo"] }),
   moPiece({ id: "bwv1079-6", number: 11, title: "Canon a 2 \"Quaerendo invenietis\"", short: "CANON A 2 · QUAERENDO", bwv: "1079/6", xml: "238516.mxl", xmlParts: [0], xmlRanges: [[1, 41]], xmlVoices: ["1:1", "2:5"], voiceNames: ["Upper", "Lower"] }),
-  moPiece({ id: "bwv1079-7", number: 12, title: "Canon a 4", short: "CANON A 4", bwv: "1079/7", xml: "238991.mxl", xmlParts: [0, 1], xmlRanges: [[1, 50]], xmlVoices: ["0:1:1", "0:2:5", "1:1:1", "1:2:5"], octaves: { 1: -1, 3: -1 }, voiceNames: ["First", "Second", "Third", "Fourth"] }),
+  moPiece({ id: "bwv1079-7", number: 12, title: "Canon a 4", short: "CANON A 4", bwv: "1079/7", xml: "238991.mxl", xmlParts: [0, 1], xmlRanges: [[1, 50]], xmlVoices: ["0:1:1", "0:2:5", "1:1:1", "1:2:5"], octaves: { 1: -1, 3: -1 }, fixes: CANON4_FIXES, voiceNames: ["First", "Second", "Third", "Fourth"] }),
 ];
 const TRIO_VOICES = ["Flute", "Violin", "Continuo"];
 const MO_TRIO: Spec[] = (
@@ -1224,6 +1243,387 @@ const ITALIAN_CONCERTO: Spec[] = BWV971_MOVEMENTS.map(([name, , mid], i): Spec =
 }));
 
 /**
+ * D1680: BATCH 2 of the all-Bach plan (docs/reports/ALL-BACH-PLAN.md), the rest of the keyboard works, by the /add-piece skill (developer MORE tab only; PROVISIONAL UNTIL THE ORNAMENT CHECK AND A SECOND WITNESS).
+ * TOCCATA IN F-SHARP MINOR, BWV 910: Mutopia 1814 (Imre Polik, from the Bach-Gesellschaft 1853; public domain; data/sources/bach-910/SOURCE.md). One score, five sections
+ * (the two staves carry the voices as drawn); the metre changes (4/4, 3/2, 4/4, 6/8) are kept as `meters`. The LilyPond has no \repeat volta.
+ */
+const BATCH2: Spec[] = [
+  {
+    id: "bwv910",
+    collection: "keyboard",
+    number: 200,
+    title: "Toccata in F-sharp minor, BWV 910",
+    short: "TOCCATA F♯ MINOR",
+    bwv: "910",
+    key: "f#",
+    dir: "bach-910",
+    mutopia: 1814,
+    lyDir: "mutopia/1814",
+    ly: "bwv910.ly",
+    score: 0,
+    mid: "bwv910.mid",
+    lyVoices: ["upper:1", "upper:2|upper|upper:3", "lower|lower:1|lower:2|lower:3"],
+    voiceNames: ["Upper", "Middle", "Lower"],
+    meters: [
+      { bar: 1, meter: "4/4" },
+      { bar: 19, meter: "3/2" },
+      { bar: 48, meter: "4/4" },
+      { bar: 135, meter: "6/8" },
+    ],
+    entries: false,
+    keepOrnaments: true,
+    skipKeepsDur: true,
+    credit: "MUTOPIA PROJECT · TYPESET BY IMRE POLIK FROM THE BACH-GESELLSCHAFT EDITION (1853) · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+];
+
+/**
+ * D1681: the other Mutopia keyboard works of batch 2, each as the file types it (every note; the extra streams to band voices, D363), developer MORE tab only, PROVISIONAL
+ * UNTIL THE ORNAMENT CHECK (the credit says so). The little preludes (BWV 924, 926, 928, 933-943) go in LITTLE PRELUDES (the section of BWV 930); the Preludio con Fuga
+ * BWV 895, the Fantasia and Fugue BWV 944 and the Fugue BWV 952 in their own sections. Each \repeat volta is played once as printed and kept as `repeats` (the REPEAT button).
+ * Their SOURCE.md files list the licences (the Hajo Dezelski and JD Erickson files are CC BY-SA 3.0, share-alike) and what the independent MusicXML says.
+ */
+const PD_MUT = (who: string, from: string) => `MUTOPIA PROJECT · TYPESET BY ${who} FROM ${from} · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK`;
+const SA_MUT = (who: string, from: string) => `MUTOPIA PROJECT · TYPESET BY ${who} FROM ${from} · CC BY-SA 3.0 · PROVISIONAL UNTIL ORNAMENT CHECK`;
+const mutOne = (o: {
+  id: string; collection: Spec["collection"]; number: number; title: string; short: string; bwv: string; key: string; dir: string; mutopia: number; ly: string; mid?: string;
+  voices: string[]; names?: string[]; score?: number; credit: string; repeats?: Spec["repeats"]; lyDir?: string; skipKeepsDur?: true;
+}): Spec => ({
+  id: o.id, collection: o.collection, number: o.number, title: o.title, short: o.short, bwv: o.bwv, key: o.key, dir: o.dir, mutopia: o.mutopia,
+  lyDir: o.lyDir ?? `mutopia/${o.mutopia}`, ly: o.ly, score: o.score ?? 0, ...(o.mid ? { mid: o.mid } : {}), lyVoices: o.voices, voiceNames: o.names ?? TWO_HANDS,
+  entries: false, keepOrnaments: true, ...(o.skipKeepsDur ? { skipKeepsDur: true } : {}), ...(o.repeats ? { repeats: o.repeats } : {}), credit: o.credit,
+});
+const HAJO = (n: string) => SA_MUT("HAJO DEZELSKI", `THE BACH-GESELLSCHAFT EDITION (BAND 36, ${n}; NAUMANN 1890)`);
+const halves = (a: number, b: number): Spec["repeats"] => [{ fromBar: 1, toBar: a }, { fromBar: a + 1, toBar: b }];
+const BATCH2_MUTOPIA: Spec[] = [
+  mutOne({ id: "bwv924", collection: "little", number: 2, title: "Prelude in C major, BWV 924", short: "PRELUDE C MAJOR (924)", bwv: "924", key: "C", dir: "bach-924", mutopia: 978, ly: "bwv924_prelude_c_major_mutopia.ly", mid: "bwv924_prelude_c_major_mutopia.mid", voices: ["upper:1|upper:2", "lower"], credit: SA_MUT("JD ERICKSON", "THE BACH-GESELLSCHAFT EDITION (1853)") }),
+  mutOne({ id: "bwv926", collection: "little", number: 3, title: "Prelude in D minor, BWV 926", short: "PRELUDE D MINOR (926)", bwv: "926", key: "d", dir: "bach-926", mutopia: 69, ly: "bach-praeludium-02.ly", mid: "bach-praeludium-02.mid", voices: ["upper|ii", "lower"], credit: PD_MUT("ALLEN GARVIN", "THE BACH-GESELLSCHAFT EDITION") }),
+  mutOne({ id: "bwv928", collection: "little", number: 4, title: "Prelude in F major, BWV 928", short: "PRELUDE F MAJOR (928)", bwv: "928", key: "F", dir: "bach-928", mutopia: 63, ly: "bach-praeludium-10.ly", mid: "bach-praeludium-10.mid", voices: ["upper|upper:1|upper:2", "lower|lower:1|lower:2"], credit: PD_MUT("ALLEN GARVIN", "THE BACH-GESELLSCHAFT EDITION") }),
+  mutOne({ id: "bwv933", collection: "little", number: 5, title: "Prelude in C major, BWV 933", short: "PRELUDE C MAJOR (933)", bwv: "933", key: "C", dir: "bach-933", mutopia: 1537, ly: "bwv933.ly", mid: "bwv933.mid", voices: ["upper:1|upper:2", "lower"], repeats: halves(8, 16), credit: HAJO("NO. 1") }),
+  mutOne({ id: "bwv934", collection: "little", number: 6, title: "Prelude in C minor, BWV 934", short: "PRELUDE C MINOR (934)", bwv: "934", key: "c", dir: "bach-934", mutopia: 1572, ly: "bwv-934.ly", mid: "bwv-934.mid", voices: ["upper:1|upper:2", "lower"], repeats: halves(20, 40), credit: HAJO("NO. 2") }),
+  mutOne({ id: "bwv935", collection: "little", number: 7, title: "Prelude in D minor, BWV 935", short: "PRELUDE D MINOR (935)", bwv: "935", key: "d", dir: "bach-935", mutopia: 1573, ly: "bwv-935.ly", mid: "bwv-935.mid", voices: ["upper", "lower|lower:1|lower:2"], repeats: halves(24, 48), credit: HAJO("NO. 3") }),
+  mutOne({ id: "bwv936", collection: "little", number: 8, title: "Prelude in D major, BWV 936", short: "PRELUDE D MAJOR (936)", bwv: "936", key: "D", dir: "bach-936", mutopia: 1576, ly: "bwv-936.ly", mid: "bwv-936.mid", voices: ["upper:1|upper:2", "lower"], repeats: halves(20, 48), credit: HAJO("NO. 4") }),
+  mutOne({ id: "bwv937", collection: "little", number: 9, title: "Prelude in E major, BWV 937", short: "PRELUDE E MAJOR (937)", bwv: "937", key: "E", dir: "bach-937", mutopia: 1591, ly: "bwv-937.ly", mid: "bwv-937.mid", voices: ["upper:1|upper:2", "lower"], repeats: halves(10, 20), credit: HAJO("NO. 5") }),
+  mutOne({ id: "bwv938", collection: "little", number: 10, title: "Prelude in E minor, BWV 938", short: "PRELUDE E MINOR (938)", bwv: "938", key: "e", dir: "bach-938", mutopia: 1592, ly: "bwv-938.ly", mid: "bwv-938.mid", voices: ["upper", "lower"], repeats: halves(20, 48), credit: HAJO("NO. 6") }),
+  mutOne({ id: "bwv939", collection: "little", number: 11, title: "Prelude in C major, BWV 939", short: "PRELUDE C MAJOR (939)", bwv: "939", key: "C", dir: "bach-939", mutopia: 1593, ly: "bwv-939.ly", mid: "bwv-939.mid", voices: ["upper:1|upper:2", "lower"], credit: HAJO("NO. 1") }),
+  mutOne({ id: "bwv940", collection: "little", number: 12, title: "Prelude in D minor, BWV 940", short: "PRELUDE D MINOR (940)", bwv: "940", key: "d", dir: "bach-940", mutopia: 1594, ly: "bwv-940.ly", mid: "bwv-940.mid", voices: ["upper:1|upper:2|upper:3", "lower:1|lower:2"], credit: HAJO("NO. 2") }),
+  mutOne({ id: "bwv941", collection: "little", number: 13, title: "Prelude in E minor, BWV 941", short: "PRELUDE E MINOR (941)", bwv: "941", key: "e", dir: "bach-941", mutopia: 1595, ly: "bwv-941.ly", mid: "bwv-941.mid", voices: ["upper:1|upper:2", "lower:1|lower:2"], credit: HAJO("NO. 3") }),
+  mutOne({ id: "bwv942", collection: "little", number: 14, title: "Prelude in A minor, BWV 942", short: "PRELUDE A MINOR (942)", bwv: "942", key: "a", dir: "bach-942", mutopia: 1599, ly: "bwv-942.ly", mid: "bwv-942.mid", voices: ["upper", "lower"], credit: HAJO("NO. 4") }),
+  mutOne({ id: "bwv943", collection: "little", number: 15, title: "Prelude in C major, BWV 943", short: "PRELUDE C MAJOR (943)", bwv: "943", key: "C", dir: "bach-943", mutopia: 1533, ly: "bwv-943.ly", mid: "bwv-943.mid", voices: ["upper:1|upper:2", "lower"], credit: HAJO("C-DUR") }),
+  mutOne({ id: "bwv952", collection: "keyboard", number: 205, title: "Fugue in C major, BWV 952", short: "FUGUE C MAJOR (952)", bwv: "952", key: "C", dir: "bach-952", mutopia: 254, ly: "fugue-c-major.ly", mid: "fugue-c-major.mid", voices: ["upper", "lower"], credit: PD_MUT("JACOB LEE", "AN UNNAMED EDITION") }),
+  // Preludio con Fuga BWV 895 (Mutopia 492, Naumann 1890, public domain): the one LilyPond has two scores, 0 the prelude and 1 the fugue.
+  ...[0, 1].map((i) => mutOne({
+    id: `bwv895-${i + 1}`, collection: "keyboard", number: 201 + i, title: `${["Prelude", "Fugue"][i]} in A minor, BWV 895`, short: `${["PRELUDE", "FUGUE"][i]} A MINOR (895)`, bwv: `895/${i + 1}`, key: "a",
+    dir: "bach-895", mutopia: 492, lyDir: "mutopia/492/bwv895-lys/", ly: "bwv895.ly", score: i,
+    voices: i === 0 ? ["upper:1", "upper:2", "lower:1", "lower:2"] : ["upper:1", "upper:2", "lower:1", "lower:2|lower:3"],
+    names: ["Voice 1", "Voice 2", "Voice 3", "Voice 4"], credit: PD_MUT("ANDREAS SCHERER", "ERNST NAUMANN'S EDITION (BREITKOPF UND HÄRTEL, 1890)"),
+  })),
+  // Fantasia and Fugue in A minor BWV 944 (Mutopia 1601 and 1606, Hajo Dezelski, CC BY-SA 3.0).
+  ...[0, 1].map((i) => mutOne({
+    id: `bwv944-${i + 1}`, collection: "keyboard", number: 203 + i, title: `${["Fantasia", "Fugue"][i]} in A minor, BWV 944`, short: `${["FANTASIA", "FUGUE"][i]} A MINOR (944)`, bwv: `944/${i + 1}`, key: "a",
+    dir: "bach-944", mutopia: [1601, 1606][i], ly: `bwv-944-${i + 1}.ly`, mid: `bwv-944-${i + 1}.mid`, voices: ["upper:1", "upper:2", "lower:1", "lower:2"],
+    names: ["Voice 1", "Voice 2", "Voice 3", "Voice 4"], credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1853)"),
+  })),
+];
+
+
+/**
+ * D1865: the solo-violin Partita No. 1 in B minor, BWV 1002 (batch 4b), all eight movements (four dances, each followed by its Double), from the
+ * Mutopia Project's LilyPond (Erik Sandberg, from the autograph, public domain; data/sources/bach-1002/SOURCE.md). The double stops are the
+ * LilyPond's own chords (the band's divisi, D363); nothing is added.
+ */
+const BWV1002_MOVEMENTS: [string, string][] = [
+  ["Allemanda", "violin.mid"], ["Double", "violin-1.mid"], ["Corrente", "violin-2.mid"], ["Double (Presto)", "violin-3.mid"],
+  ["Sarabande", "violin-4.mid"], ["Double", "violin-5.mid"], ["Tempo di Borea", "violin-6.mid"], ["Double", "violin-7.mid"],
+];
+// Repeats read from the .ly skeletons (D1865): a = first section's last bar (the first ending where there are two), b = last bar, c = the second section's first bar, P = the pickup in ticks (tpq 1920).
+const BWV1002_REPEATS: Spec["repeats"][] = [
+  [{ fromBar: 0, toBar: 12, upbeat: 480 }, { fromBar: 14, toBar: 25, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 12, upbeat: 480 }, { fromBar: 13, toBar: 24, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 32, upbeat: 960 }, { fromBar: 33, toBar: 80, upbeat: 960, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 32, upbeat: 480 }, { fromBar: 33, toBar: 80, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 1, toBar: 8 }, { fromBar: 10, toBar: 33 }],
+  [{ fromBar: 1, toBar: 8 }, { fromBar: 10, toBar: 33 }],
+  [{ fromBar: 0, toBar: 20, upbeat: 1920 }, { fromBar: 21, toBar: 68, upbeat: 1920, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 20, upbeat: 2880 }, { fromBar: 21, toBar: 68, upbeat: 2880, fromUpbeat: true }],
+];
+const BWV1002: Spec[] = BWV1002_MOVEMENTS.map(([name, mid], i): Spec => ({
+  repeats: BWV1002_REPEATS[i],
+  id: `bwv1002-${i + 1}`, collection: "keyboard", number: 1100 + i, title: `Partita No. 1 in B minor for solo violin, BWV 1002: ${name}`,
+  short: `PARTITA 1002 ${["ALLEMANDA", "DOUBLE", "CORRENTE", "DOUBLE", "SARABANDE", "DOUBLE", "BOREA", "DOUBLE"][i]}`, bwv: `1002/${i + 1}`, key: "b", dir: "bach-1002", mutopia: 180,
+  lyDir: "mutopia/180/partita-1-lys", ly: `${i + 1}-violin.ly`, score: 0, mid, lyVoices: ["A|B"], voiceNames: ["Violin"], entries: false, keepOrnaments: true,
+  credit: PD_MUT("ERIK SANDBERG", "THE AUTOGRAPH"),
+}));
+
+/**
+ * D1866: SONATA NO. 1 IN G MINOR FOR SOLO VIOLIN, BWV 1001, four movements (MORE only), from Mutopia's CC BY-SA LilyPond typeset by Hajo Dezelski from the
+ * Bach-Gesellschaft edition (1879, Band 27.1). One staff each; the fugue's chords are the band's divisi (D363). Only the Presto has repeats (bars 1-54, 55-136).
+ */
+const BWV1001_MOVEMENTS: [string, number, string, string, string, Spec["repeats"]?][] = [
+  ["Adagio", 1429, "bwv-1001_1", "ADAGIO", "g"], ["Fuga", 1438, "bwv-1001_2", "FUGA", "g"], ["Siciliana", 1448, "bwv-1001_3", "SICILIANA", "g"],
+  ["Presto", 1439, "bwv-1001_4", "PRESTO", "g", [{ fromBar: 1, toBar: 54 }, { fromBar: 55, toBar: 136 }]],
+];
+const BWV1001: Spec[] = BWV1001_MOVEMENTS.map(([name, mid, file, sh, key, repeats], i) => mutOne({
+  id: `bwv1001-${i + 1}`, collection: "keyboard", number: 1110 + i, title: `Sonata No. 1 in G minor for solo violin, BWV 1001: ${name}`, short: `SONATA 1001 ${sh}`,
+  bwv: `1001/${i + 1}`, key, dir: "bach-1001", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}.ly`, mid: `${file}.mid`, voices: ["staff1"], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(repeats ? { repeats } : {}),
+}));
+
+const BWV1003_ANDANTE_REPEATS: Spec["repeats"] = [{ fromBar: 1, toBar: 11 }, { fromBar: 14, toBar: 28 }];
+const BWV1003_ALLEGRO_REPEATS: Spec["repeats"] = [{ fromBar: 1, toBar: 24 }, { fromBar: 25, toBar: 58 }];
+/**
+ * D1867: SONATA NO. 2 IN A MINOR FOR SOLO VIOLIN, BWV 1003, four movements (MORE only), from Mutopia's CC BY-SA LilyPond typeset by Hajo Dezelski from the
+ * Bach-Gesellschaft edition (1879, Band 27.1). One staff each; the chords and the fugue's other voices are the band's divisi (D363). The Andante and the
+ * Allegro have repeats (the Andante's first endings are inside the replayed span).
+ */
+const BWV1003_MOVEMENTS: [string, number, string, string, string, Spec["repeats"]?][] = [
+  ["Grave", 1449, "bwv-1003_1", "GRAVE", "a"], ["Fuga", 1455, "bwv-1003_2", "FUGA", "a"], ["Andante", 1456, "bwv-1003_3", "ANDANTE", "C", BWV1003_ANDANTE_REPEATS],
+  ["Allegro", 1457, "bwv-1003_4", "ALLEGRO", "a", BWV1003_ALLEGRO_REPEATS],
+];
+const BWV1003: Spec[] = BWV1003_MOVEMENTS.map(([name, mid, file, sh, key, repeats], i) => mutOne({
+  id: `bwv1003-${i + 1}`, collection: "keyboard", number: 1120 + i, title: `Sonata No. 2 in A minor for solo violin, BWV 1003: ${name}`, short: `SONATA 1003 ${sh}`,
+  bwv: `1003/${i + 1}`, key, dir: "bach-1003", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}${mid === 1456 ? "-seq" : ""}.ly`, mid: `${file}.mid`, voices: ["staff1"], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(repeats ? { repeats } : {}),
+}));
+
+/**
+ * D1868: PARTITA NO. 2 IN D MINOR FOR SOLO VIOLIN, BWV 1004, five movements (MORE only; the Ciaccona is the fifth), from Mutopia's CC BY-SA LilyPond
+ * typeset by Hajo Dezelski from the Bach-Gesellschaft edition (1879, Band 27.1). One staff each; the chords are the band's divisi (D363). The Allemanda,
+ * Corrente, Sarabanda and Giga repeat each half; the Sarabanda's second half has two endings (its `-seq` copy plays both in sequence, as for BWV 1003).
+ */
+const BWV1004_MOVEMENTS: [string, number, string, string][] = [
+  ["Allemanda", 1423, "bwv-1004_1", "ALLEMANDA"], ["Corrente", 1424, "bwv-1004_2", "CORRENTE"], ["Sarabanda", 1427, "bwv-1004_3_sarabanda", "SARABANDA"],
+  ["Giga", 1428, "bwv-1004_4_giga", "GIGA"], ["Ciaccona", 1426, "bwv-1004_5", "CIACCONA"],
+];
+// Allemanda, Corrente, Giga: each half repeated, the second half's pickup sits in the first half's last bar (as in BWV1002). Sarabanda: only the written repeat sign after bar 8 is applied (its second part is a nested volta with alternatives in the .ly that I could not reconcile with the print, so it plays once; see SOURCE.md). Ciaccona: none.
+const BWV1004_REPEATS: Spec["repeats"][] = [
+  [{ fromBar: 0, toBar: 16, upbeat: 480 }, { fromBar: 17, toBar: 32, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 24, upbeat: 480 }, { fromBar: 25, toBar: 54, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 1, toBar: 8 }],
+  [{ fromBar: 0, toBar: 20, upbeat: 960 }, { fromBar: 21, toBar: 40, upbeat: 960, fromUpbeat: true }],
+  [],
+];
+const BWV1004: Spec[] = BWV1004_MOVEMENTS.map(([name, mid, file, sh], i) => mutOne({
+  id: `bwv1004-${i + 1}`, collection: "keyboard", number: 1130 + i, title: `Partita No. 2 in D minor for solo violin, BWV 1004: ${name}`, short: `PARTITA 1004 ${sh}`,
+  bwv: `1004/${i + 1}`, key: "d", dir: "bach-1004", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}${mid === 1427 ? "-seq" : ""}.ly`, mid: `${file}.mid`, voices: [mid === 1427 ? ":1|:2|" : mid === 1428 ? "|" : "staff1"], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(BWV1004_REPEATS[i]?.length ? { repeats: BWV1004_REPEATS[i] } : {}),
+}));
+/**
+ * D1869: SONATA NO. 3 IN C MAJOR FOR SOLO VIOLIN, BWV 1005, four movements (MORE only), from Mutopia's CC BY-SA LilyPond (Hajo Dezelski, Bach-Gesellschaft edition); the Allegro assai repeats each half.
+ */
+const BWV1005_MOVEMENTS: [string, number, string, string][] = [
+  ["Adagio", 1458, "bwv-1005_1", "ADAGIO"], ["Fuga", 1466, "bwv-1005_2", "FUGA"], ["Largo", 1467, "bwv-1005_3", "LARGO"], ["Allegro assai", 1468, "bwv-1005_4", "ALLEGRO ASSAI"],
+];
+const BWV1005: Spec[] = BWV1005_MOVEMENTS.map(([name, mid, file, sh], i) => mutOne({
+  id: `bwv1005-${i + 1}`, collection: "keyboard", number: 1140 + i, title: `Sonata No. 3 in C major for solo violin, BWV 1005: ${name}`, short: `SONATA 1005 ${sh}`,
+  bwv: `1005/${i + 1}`, key: "c", dir: "bach-1005", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}.ly`, mid: `${file}.mid`, voices: ["staff1"], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"),
+  ...(mid === 1468 ? { repeats: [{ fromBar: 1, toBar: 42 }, { fromBar: 43, toBar: 102 }] } : {}),
+}));
+
+/**
+ * D1870: PARTITA NO. 3 IN E MAJOR FOR SOLO VIOLIN, BWV 1006, seven movements (MORE only), from Mutopia's CC BY-SA LilyPond (Hajo Dezelski,
+ * Bach-Gesellschaft edition). Two or three LilyPond voices per staff fold into one staff; the chords and second voices are the band's divisi (D363).
+ * Every repeat sign in the print is applied (Loure, Menuets, Bourree and Gigue by halves, the Gavotte's opening strain); the Menuet I da capo is not written out.
+ */
+const BWV1006_MOVEMENTS: [string, number, string, string, string, Spec["repeats"]?][] = [
+  ["Preludio", 1469, "bwv-1006_1", "PRELUDIO", "staff1:1|staff1:2"],
+  ["Loure", 1470, "bwv-1006_2", "LOURE", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 12, upbeat: 2880 }, { fromBar: 13, toBar: 24, upbeat: 2880, fromUpbeat: true }]],
+  ["Gavotte en Rondeau", 1471, "bwv-1006_3", "GAVOTTE EN RONDEAU", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 9, upbeat: 3840 }]],
+  ["Menuet I", 1472, "bwv-1006_4", "MENUET I", "staff1:1|staff1:2|staff1:3", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 34 }]],
+  ["Menuet II", 1473, "bwv-1006_5", "MENUET II", "staff1:1|staff1:2", [{ fromBar: 1, toBar: 16 }, { fromBar: 17, toBar: 32 }]],
+  ["Bourr\u00e9e", 1474, "bwv-1006_6", "BOURR\u00c9E", "staff1", [{ fromBar: 0, toBar: 16, upbeat: 1920 }, { fromBar: 17, toBar: 36, upbeat: 1920, fromUpbeat: true }]],
+  ["Gigue", 1475, "bwv-1006_7", "GIGUE", "staff1", [{ fromBar: 0, toBar: 16, upbeat: 960 }, { fromBar: 17, toBar: 32, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1006: Spec[] = BWV1006_MOVEMENTS.map(([name, mid, file, sh, vid, repeats], i) => mutOne({
+  id: `bwv1006-${i + 1}`, collection: "keyboard", number: 1150 + i, title: `Partita No. 3 in E major for solo violin, BWV 1006: ${name}`, short: `PARTITA 1006 ${sh}`,
+  bwv: `1006/${i + 1}`, key: "e", dir: "bach-1006", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}.ly`, mid: `${file}.mid`, voices: [vid], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(repeats ? { repeats } : {}),
+}));
+
+
+/**
+ * D1871: SUITE NO. 1 IN G MAJOR FOR CELLO, BWV 1007, seven movements (MORE only), from Mutopia's public-domain LilyPond (one file, seven scores).
+ * The cello plays on its own: chords and the two-voice bars come in as the band's divisi (D363). Every repeat sign in the print is applied; the
+ * Menuet I da capo after Menuet II is not written out.
+ */
+const BWV1007_MOVEMENTS: [string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e9lude", "PR\u00c9LUDE"],
+  ["Allemande", "ALLEMANDE", [{ fromBar: 0, toBar: 16, upbeat: 480 }, { fromBar: 17, toBar: 32, upbeat: 480, fromUpbeat: true }]],
+  ["Courante", "COURANTE", [{ fromBar: 0, toBar: 18, upbeat: 960 }, { fromBar: 19, toBar: 42, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 16 }]],
+  ["Menuet I", "MENUET I", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 24 }]],
+  ["Menuet II", "MENUET II", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 24 }]],
+  ["Gigue", "GIGUE", [{ fromBar: 0, toBar: 12, upbeat: 960 }, { fromBar: 13, toBar: 34, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1007: Spec[] = BWV1007_MOVEMENTS.map(([name, sh, repeats], i) => mutOne({
+  id: `bwv1007-${i + 1}`, collection: "keyboard", number: 1160 + i, title: `Suite No. 1 in G major for cello, BWV 1007: ${name}`, short: `SUITE 1007 ${sh}`,
+  bwv: `1007/${i + 1}`, key: "G", dir: "bach-1007", mutopia: 517, lyDir: "mutopia/517", ly: "bwv1007-once/bwv1007.ly", score: i, voices: ["staff1"], names: ["Cello"],
+  credit: PD_MUT("ANDREAS SCHERER", "THE SCHIRMER EDITION (1916)"), ...(repeats ? { repeats } : {}),
+}));
+
+
+/**
+ * D1872: SUITE NO. 2 IN D MINOR FOR CELLO, BWV 1008, seven movements (MORE only), from Mutopia's CC BY-SA LilyPond (Hajo Dezelski, Bach-Gesellschaft
+ * edition, one file, seven scores). Chords and two-voice bars are the band's divisi (D363). Every repeat sign in the print is applied; the Menuet I
+ * da capo after Menuet II is not written out.
+ */
+const BWV1008_MOVEMENTS: [string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e9lude", "PR\u00c9LUDE"],
+  ["Allemande", "ALLEMANDE", [{ fromBar: 0, toBar: 12, upbeat: 480 }, { fromBar: 13, toBar: 24, upbeat: 480, fromUpbeat: true }]],
+  ["Courante", "COURANTE", [{ fromBar: 0, toBar: 16, upbeat: 480 }, { fromBar: 17, toBar: 32, upbeat: 480, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", [{ fromBar: 1, toBar: 12 }, { fromBar: 13, toBar: 28 }]],
+  ["Menuet I", "MENUET I", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 24 }]],
+  ["Menuet II", "MENUET II", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 24 }]],
+  ["Gigue", "GIGUE", [{ fromBar: 0, toBar: 32, upbeat: 960 }, { fromBar: 33, toBar: 76, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1008: Spec[] = BWV1008_MOVEMENTS.map(([name, sh, repeats], i) => mutOne({
+  id: `bwv1008-${i + 1}`, collection: "keyboard", number: 1167 + i, title: `Suite No. 2 in D minor for cello, BWV 1008: ${name}`, short: `SUITE 1008 ${sh}`,
+  bwv: `1008/${i + 1}`, key: i === 5 ? "D" : "d", dir: "bach-1008", mutopia: 1487, lyDir: "mutopia/1487", ly: "bwv1008-once/bwv1008.ly", score: i, voices: ["staff1"], names: ["Cello"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(repeats ? { repeats } : {}),
+}));
+
+
+/**
+ * D1873: SUITE NO. 3 IN C MAJOR FOR CELLO, BWV 1009, six movements (MORE only), from Mutopia's public-domain LilyPond (one file, six scores; the
+ * Bourr\u00e9es I and II share one score, played as one movement). Chords and two-voice bars are the band's divisi (D363). Every repeat sign in the
+ * print is applied; the Bourr\u00e9e I da capo after Bourr\u00e9e II is not written out.
+ */
+const BWV1009_MOVEMENTS: [string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e9lude", "PR\u00c9LUDE"],
+  ["Allemande", "ALLEMANDE", [{ fromBar: 0, toBar: 12, upbeat: 1440 }, { fromBar: 13, toBar: 24, upbeat: 1440, fromUpbeat: true }]],
+  ["Courante", "COURANTE", [{ fromBar: 0, toBar: 40, upbeat: 960 }, { fromBar: 41, toBar: 84, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 24 }]],
+  ["Bourr\u00e9e I and II", "BOURR\u00c9E I-II", [
+    { fromBar: 0, toBar: 8, upbeat: 1920 }, { fromBar: 9, toBar: 28, upbeat: 1920, fromUpbeat: true },
+    { fromBar: 29, toBar: 36, upbeat: 1920, fromUpbeat: true }, { fromBar: 37, toBar: 52, upbeat: 1920, fromUpbeat: true },
+  ]],
+  ["Gigue", "GIGUE", [{ fromBar: 0, toBar: 48, upbeat: 960 }, { fromBar: 49, toBar: 108, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1009: Spec[] = BWV1009_MOVEMENTS.map(([name, sh, repeats], i) => mutOne({
+  id: `bwv1009-${i + 1}`, collection: "keyboard", number: 1174 + i, title: `Suite No. 3 in C major for cello, BWV 1009: ${name}`, short: `SUITE 1009 ${sh}`,
+  bwv: `1009/${i + 1}`, key: "C", dir: "bach-1009", mutopia: 890, lyDir: "mutopia/890", ly: "bwv1009-once/cellosuite3.ly", score: i, voices: ["staff1"], names: ["Cello"],
+  credit: PD_MUT("STELIOS SAMELIS", "THE BACH-GESELLSCHAFT EDITION"), ...(repeats ? { repeats } : {}),
+}));
+
+
+const BWV1010_MOVEMENTS: [string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e4ludium", "PR\u00c4LUDIUM"],
+  ["Allemande", "ALLEMANDE", [{ fromBar: 0, toBar: 16, upbeat: 960 }, { fromBar: 17, toBar: 40, upbeat: 960, fromUpbeat: true }]],
+  ["Courante", "COURANTE", [{ fromBar: 0, toBar: 26, upbeat: 960 }, { fromBar: 27, toBar: 64, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", [{ fromBar: 1, toBar: 12 }, { fromBar: 13, toBar: 32 }]],
+  ["Bourr\u00e9e I", "BOURR\u00c9E I", [{ fromBar: 0, toBar: 12, upbeat: 1920 }, { fromBar: 13, toBar: 48, upbeat: 1920, fromUpbeat: true }]],
+  ["Bourr\u00e9e II", "BOURR\u00c9E II", [{ fromBar: 0, toBar: 4, upbeat: 1920 }, { fromBar: 5, toBar: 12, upbeat: 1920, fromUpbeat: true }]],
+  ["Gigue", "GIGUE", [{ fromBar: 0, toBar: 10, upbeat: 960 }, { fromBar: 11, toBar: 42, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1010: Spec[] = BWV1010_MOVEMENTS.map(([name, sh, repeats], i) => mutOne({
+  id: `bwv1010-${i + 1}`, collection: "keyboard", number: 1180 + i, title: `Suite No. 4 in E-flat major for cello, BWV 1010: ${name}`, short: `SUITE 1010 ${sh}`,
+  bwv: `1010/${i + 1}`, key: "Eb", dir: "bach-1010", mutopia: 518, lyDir: "mutopia/518", ly: "bwv1010-once/bwv1010.ly", score: i, voices: ["staff1"], names: ["Cello"],
+  credit: PD_MUT("ANDREAS SCHERER", "THE SCHIRMER EDITION (1916)"), ...(repeats ? { repeats } : {}),
+}));
+
+const BWV1011_MOVEMENTS: [string, string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e4ludium", "PR\u00c4LUDIUM", ":1|:2|"],
+  ["Allemande", "ALLEMANDE", ":1|:2|", [{ fromBar: 0, toBar: 18, upbeat: 960 }, { fromBar: 19, toBar: 36, upbeat: 960, fromUpbeat: true }]],
+  ["Courante", "COURANTE", ":1|:2|", [{ fromBar: 0, toBar: 12, upbeat: 960 }, { fromBar: 13, toBar: 24, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", "|", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 20 }]],
+  ["Gavotte I", "GAVOTTE I", ":1|:2|", [{ fromBar: 0, toBar: 12, upbeat: 1920 }, { fromBar: 13, toBar: 36, upbeat: 1920, fromUpbeat: true }]],
+  ["Gavotte II", "GAVOTTE II", "|", [{ fromBar: 0, toBar: 4, upbeat: 1920 }, { fromBar: 5, toBar: 22, upbeat: 1920, fromUpbeat: true }]],
+  ["Gigue", "GIGUE", "|", [{ fromBar: 0, toBar: 24, upbeat: 960 }, { fromBar: 25, toBar: 72, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1011: Spec[] = BWV1011_MOVEMENTS.map(([name, sh, v, repeats], i) => mutOne({
+  id: `bwv1011-${i + 1}`, collection: "keyboard", number: 1187 + i, title: `Suite No. 5 in C minor for cello, BWV 1011: ${name}`, short: `SUITE 1011 ${sh}`,
+  bwv: `1011/${i + 1}`, key: "c", dir: "bach-1011", mutopia: 2219, lyDir: "mutopia/2219", ly: "bwv1011-once/bwv1011.ly", score: i, voices: [v], names: ["Cello"],
+  credit: PD_MUT("HAJO DEZELSKI", "THE WERNER ICKING ARCHIVE EDITION"), ...(repeats ? { repeats } : {}),
+}));
+
+/** D1876: Suite No. 6 in D major for cello, BWV 1012, seven Mutopia files (one per movement; CC BY-SA 3.0, Hajo Dezelski, Bach-Gesellschaft Edition 1879), repeats once as printed. */
+const BWV1012_MOVEMENTS: [string, string, number, string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e4ludium", "PR\u00c4LUDIUM", 1494, "bwv-1012-1.ly", "staff1:1|staff1:2"],
+  ["Allemande", "ALLEMANDE", 1503, "bwv-1012-2.ly", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 8, upbeat: 480 }, { fromBar: 9, toBar: 21, upbeat: 480, fromUpbeat: true }]],
+  ["Courante", "COURANTE", 1504, "bwv-1012-3.ly", "staff1", [{ fromBar: 0, toBar: 28, upbeat: 960 }, { fromBar: 29, toBar: 73, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", 1505, "bwv-1012-4.ly", "staff1:1|staff1:2|staff1:3", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 32 }]],
+  ["Gavotte I", "GAVOTTE I", 1506, "bwv-1012-5-1.ly", "staff1:1|staff1:2|staff1:3", [{ fromBar: 0, toBar: 8, upbeat: 3840 }, { fromBar: 9, toBar: 29, upbeat: 3840, fromUpbeat: true }]],
+  ["Gavotte II", "GAVOTTE II", 1507, "bwv-1012-5-2.ly", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 4, upbeat: 3840 }, { fromBar: 5, toBar: 25, upbeat: 3840, fromUpbeat: true }]],
+  ["Gigue", "GIGUE", 1508, "bwv-1012-6.ly", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 28, upbeat: 960 }, { fromBar: 29, toBar: 69, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1012: Spec[] = BWV1012_MOVEMENTS.map(([name, sh, mid, ly, v, repeats], i) => mutOne({
+  id: `bwv1012-${i + 1}`, collection: "keyboard", number: 1194 + i, title: `Suite No. 6 in D major for cello, BWV 1012: ${name}`, short: `SUITE 1012 ${sh}`,
+  bwv: `1012/${i + 1}`, key: "D", dir: "bach-1012", mutopia: mid, lyDir: `mutopia/${mid}`, ly, score: 0, voices: [v], names: ["Cello"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879, BAND 27)"), ...(repeats ? { repeats } : {}),
+}));
+
+/**
+ * D1877: BWV 1030, Sonata in B minor for flute and harpsichord obbligato (three movements), Mutopia 645 (Urs Metzger, from the autograph, Public Domain): one
+ * LilyPond file (`score.ly`) with five scores (the Andante; the Largo e dolce for layout and again unfolded for MIDI; the Presto; the Presto with a metronome staff).
+ * Lines: the flute, the harpsichord's right and left hand; extra voices go to the band (D363). The repeats (the Largo's and the Presto's) are written with
+ * alternative endings: read unfolded, always played (`unfold`, as D1120), so no ending is left out and none added.
+ */
+const BWV1030_MOVEMENTS: [string, string, number][] = [["Andante", "ANDANTE", 0], ["Largo e dolce", "LARGO E DOLCE", 1], ["Presto", "PRESTO", 3]];
+const BWV1030: Spec[] = BWV1030_MOVEMENTS.map(([name, sh, score], i) => ({
+  ...mutOne({
+    id: `bwv1030-${i + 1}`, collection: "keyboard", number: 1201 + i, title: `Sonata in B minor for flute and harpsichord, BWV 1030: ${name}`, short: `FLUTE SONATA 1030 ${sh}`,
+    bwv: `1030/${i + 1}`, key: i === 1 ? "D" : "b", dir: "bach-1030", mutopia: 645, lyDir: "mutopia/645", ly: "score.ly", score, voices: ["flute", "treble", "bass"], names: ["Flute", "Harpsichord, right hand", "Harpsichord, left hand"],
+    credit: PD_MUT("URS METZGER", "THE AUTOGRAPH"),
+  }),
+  ...(i > 0 ? { unfold: true as const } : {}),
+}));
+
+
+/**
+ * D1878: BWV 1017, Sonata No. 4 in C minor for violin and harpsichord obbligato (four movements: Siciliano, Allegro, Adagio, Allegro), Mutopia 1733 (Ryan Prince, from
+ * the Bach-Gesellschaft edition, Public Domain): one LilyPond file with four scores. Lines: the violin, the harpsichord's right and left hand; extra voices go to the band (D363).
+ * The Siciliano's and the last Allegro's repeats (written with alternative endings) are read unfolded, always played (`unfold`, as D1120): no ending left out, none added.
+ */
+const BWV1017_MOVEMENTS: [string, string, string, string[]][] = [
+  ["Siciliano", "SICILIANO", "c", ["Violino.", "RHOne", "LHOne"]], ["Allegro", "ALLEGRO", "c", ["staff1", "RHTwo", "LHTwo"]],
+  ["Adagio", "ADAGIO", "Eb", ["staff1", "RHTwo", "LHTwo"]], ["Allegro", "ALLEGRO II", "c", ["staff1", "RHTwo", "LHTwo"]],
+];
+const BWV1017: Spec[] = BWV1017_MOVEMENTS.map(([name, sh, key, v], i) => ({
+  ...mutOne({
+    id: `bwv1017-${i + 1}`, collection: "keyboard", number: 1204 + i, title: `Sonata No. 4 in C minor for violin and harpsichord, BWV 1017: ${name}`, short: `VIOLIN SONATA 1017 ${sh}`,
+    bwv: `1017/${i + 1}`, key, dir: "bach-1017", mutopia: 1733, lyDir: "mutopia/1733", ly: "bwv1017.ly", score: i, voices: v, names: ["Violin", "Harpsichord, right hand", "Harpsichord, left hand"],
+    credit: PD_MUT("RYAN PRINCE", "THE BACH-GESELLSCHAFT EDITION (BAND 9, 1860)"),
+  }),
+  ...(i === 0 || i === 3 ? { unfold: true as const } : {}),
+}));
+
+
+/**
+ * D1943: APPLICATIO, BWV 994 (the little keyboard piece in C major from Wilhelm Friedemann's Clavierbüchlein), Mutopia 66 (Allen Garvin, from the Bach-Gesellschaft edition,
+ * Public Domain): one score, two staves, two repeated halves (8 + 8 bars), read unfolded, always played (`unfold`, as D1120): no pass left out, none added.
+ */
+const BWV994: Spec[] = [{
+  ...mutOne({
+    id: "bwv994", collection: "keyboard", number: 1208, title: "Applicatio in C major, BWV 994", short: "APPLICATIO 994",
+    bwv: "994", key: "C", dir: "bach-994", mutopia: 66, lyDir: "mutopia/66", ly: "bach-applicatio.ly", score: 0, voices: ["upper", "lower"],
+    credit: PD_MUT("ALLEN GARVIN", "THE BACH-GESELLSCHAFT EDITION"),
+  }),
+  unfold: true as const,
+}];
+
+/**
+ * D1944: Suite in C minor for lute, BWV 997 (five movements: Prelude, Fuga, Sarabande, Gigue, Double), Mutopia 50-54 (David Megginson's guitar transcription in A minor,
+ * source edition not named, Public Domain). One staff each; the Sarabande, Gigue and Double have written repeats, read unfolded and always played (`unfold`, as D1120).
+ */
+const BWV997_MOVEMENTS: [string, string, string, string, string, string][] = [
+  ["Prelude", "PRELUDE", "50", "bwv997-01prelude", "GuitarStaff", "4/4"], ["Fuga", "FUGA", "51", "bwv997-02fuga", "TrebleStaff", "6/8"],
+  ["Sarabande", "SARABANDE", "52", "bwv997-03sarabande", "GuitarStaff", "3/4"], ["Gigue", "GIGUE", "53", "bwv997-04gigue", "GuitarStaff", "6/8"],
+  ["Double", "DOUBLE", "54", "bwv997-05double", "GuitarStaff", "6/8"],
+];
+const VOICES_997 = [["GuitarStaff"], ["treble|TrebleStaff|TrebleStaff/v1", "bass"], ["treble", "GuitarStaff"], ["GuitarStaff"], ["GuitarStaff"]];
+const NAMES_997 = [["Lute"], ["Lute, upper", "Lute, lower"], ["Lute, upper", "Lute, lower"], ["Lute"], ["Lute"]];
+const BWV997: Spec[] = BWV997_MOVEMENTS.map(([name, sh, mid, stem], i) => ({
+  ...mutOne({
+    id: `bwv997-${i + 1}`, collection: "keyboard", number: 1209 + i, title: `Suite in C minor for lute (in A minor), BWV 997: ${name}`, short: `LUTE SUITE 997 ${sh}`,
+    bwv: `997/${i + 1}`, key: "a", dir: "bach-997", mutopia: Number(mid), lyDir: `mutopia/${mid}`, ly: `${stem}.ly`, score: 0, voices: VOICES_997[i], names: NAMES_997[i],
+    credit: PD_MUT("DAVID MEGGINSON", "A GUITAR TRANSCRIPTION IN A MINOR, SOURCE EDITION NOT NAMED"),
+  }),
+  ...(i >= 2 ? { unfold: true as const } : {}),
+}));
+
+
+/**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
  * file (PDMX, score 764746, CC0; data/sources/bach-816/SOURCE.md). The file writes every repeat out (452 measures); each movement is put together
  * as the print plays it ONCE through (each half once, the second ending's last bars, which carry the next half's upbeat), the bars numbered as the
@@ -1291,7 +1691,7 @@ const fs5 = (o: {
 };
 // The voices offered, by the research's two-thumb fit (docs/research/KEYBOARD-SUITES.md): A (the Allemande, Courante, Sarabande, Bourrée, Gigue): the
 // soprano and the bass (each hand of a two-line dance; the Gigue's middle voice too, a real line of its own); B (the Gavotte, the Loure): the top
-// line only. The inner voices that only fill in (the middle voices of the Allemande, Sarabande, Gavotte and Loure) sound but are not offered.
+// line only. D1733: decided per piece, not by a blanket rule: the Allemande and Sarabande middle voices move on their own beats but run under one note a second (dull, D1085), the Gavotte and Loure ones are lockstep chord fill; none is offered, all sound.
 const THREE_PARTS = ["Soprano", "Middle voice", "Bass"];
 const FRENCH_SUITE_5: Spec[] = [
   // The Allemande's first bar from the file's second time: its first time lacks a G3 (the middle voice's first note) that the second time, and Mutopia's print, have.
@@ -1658,7 +2058,7 @@ const MASS_CHORUSES: MassMovement[] = [
     // The finder takes whole passages as the subject; the fugato's subject is Tenore's twelve notes from bar 48 and its answer Alto II's from bar 54 (a fourth above).
     theme: { subject: [14, 48, 12], answer: [13, 54, 12] } },
   // Part 4 file. Osanna: 3/8, 149 bars, double choir (S I A I T I B I = parts 24, 27, 30, 32; S II A II T II B II = 33-36).
-  { n: 23, name: "Osanna in excelsis", short: "OSANNA", key: "D", file: "4822207.mxl", range: [1, 149],
+  { n: 23, name: "Osanna in excelsis", short: "OSANNA", key: "D", file: "4822207.mxl", range: [1, 149], pickup: true,
     lines: [[1, "Tromba I"], [2, "Tromba II"], [3, "Tromba III"], [4, "Timpani"], [5, "Flauto I"], [6, "Flauto II"], [9, "Oboe I"], [10, "Oboe II"], [15, "Violino I"], [16, "Violino II"], [17, "Viola"], [24, "Soprano I"], [27, "Alto I"], [30, "Tenore I"], [32, "Basso I"], [33, "Soprano II"], [34, "Alto II"], [35, "Tenore II"], [36, "Basso II"], [38, "Continuo"]],
     playable: [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], defaultVoice: 12, entries: true },
 ];
@@ -1980,6 +2380,33 @@ const ORGELBUECHLEIN: Spec[] = [
   obPiece({ number: 17, title: "In dir ist Freude", bwv: "615", key: "G", lyDir: "mutopia/BWV615/bwv615", ly: "bwv615.ly", lyVoices: ["right/v4", "right/v1|right/v2", "left/v5", "left/v6", "pedal"], lyAside: { "right/v3": "right/v1|right/v2" }, voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [0, 3], defaultVoice: 0, unfold: true, credit: OB_METZGER("615", "NO. 1088", "CC BY-SA 3.0") }),
   obPiece({ number: 18, title: "Mit Fried und Freud ich fahr dahin", bwv: "616", key: "a", lyDir: "mutopia/BWV616/bwv616", ly: "bwv616.ly", lyVoices: ["right/v4", "right/v1|right/v2", "left/v5", "pedal"], lyAside: { "right/v3": "right/v1|right/v2" }, playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("616", "NO. 1089", "CC BY-SA 3.0") }),
   obPiece({ number: 19, title: "Herr Gott, nun schleuß den Himmel auf", bwv: "617", key: "a", lyDir: "mutopia/BWV617/bwv617", ly: "bwv617.ly", lyVoices: ["right/v2|right/v3", "right/v1", "left/v5", "pedal"], lyAside: { "right/v4": "right/v1" }, playable: [2, 3], defaultVoice: 2, unfold: true, credit: OB_METZGER("617", "NO. 1100", "CC BY-SA 3.0") }),
+  obPiece({ number: 20, title: "O Lamm Gottes, unschuldig", bwv: "618", key: "F", lyDir: "mutopia/BWV618/bwv618", ly: "bwv618.ly", lyVoices: ["right/v2", "right/v1", "pedal/v4", "left/v3"], playable: [0, 3], defaultVoice: 0, unfold: true, credit: OB_METZGER("618", "NO. 723", "PUBLIC DOMAIN") }),
+  obPiece({ number: 21, title: "Christe, du Lamm Gottes", bwv: "619", key: "F", lyDir: "mutopia/BWV619/bwv619", ly: "bwv619.ly", lyVoices: ["right/v1", "right/v2", "left/v3", "left/v4", "pedal"], voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [1, 2, 4], defaultVoice: 1, credit: OB_METZGER("619", "NO. 697", "PUBLIC DOMAIN") }),
+  obPiece({ number: 22, title: "Christus, der uns selig macht", bwv: "620", key: "a", lyDir: "mutopia/BWV620/bwv620", ly: "bwv620.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], lyAside: {"left/v4": "left/v3", "left/v5": "left/v3"}, playable: [1, 2], defaultVoice: 1, credit: OB_METZGER("620", "NO. 1131", "CC BY-SA 3.0") }),
+  obPiece({ number: 23, title: "Da Jesus an dem Kreuze stund", bwv: "621", key: "a", lyDir: "mutopia/BWV621/Da_Jesus_an_dem_Kreuze_stund", ly: "Da_Jesus_an_dem_Kreuze_stund.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], playable: [1, 2], defaultVoice: 1, credit: OB_BYSA25("621", "NO. 735") }),
+  obPiece({ number: 24, title: "O Mensch, bewein dein Sünde groß", bwv: "622", key: "Eb", lyDir: "mutopia/BWV622/OMenschMut", ly: "OMenschMut.ly", lyVoices: ["staff1", "staff2:2", "staff2:1", "staff3"], playable: [1, 2, 3], defaultVoice: 1, credit: "BWV 622: PIERRE POUILLON, MUTOPIA PROJECT NO. 1000 (AFTER FAURÉ'S 1917 EDITION) · PUBLIC DOMAIN" }),
+  obPiece({ number: 25, title: "Wir danken dir, Herr Jesu Christ", bwv: "623", key: "G", lyDir: "mutopia/BWV623/bwv623", ly: "bwv623.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("623", "NO. 1132", "CC BY-SA 3.0") }),
+  obPiece({ number: 26, title: "Hilf Gott, daß mir's gelinge", bwv: "624", key: "g", lyDir: "mutopia/BWV624/bwv624", ly: "bwv624.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [2], defaultVoice: 2, credit: OB_METZGER("624", "NO. 1133", "CC BY-SA 3.0") }),
+  obPiece({ number: 27, title: "Christ lag in Todesbanden", bwv: "625", key: "a", lyDir: "mutopia/BWV625/Christ_lag_in_Todesbanden", ly: "Christ_lag_in_Todesbanden.ly", lyVoices: ["dessus/v1", "dessus/v2", "basse/v3", "pedal/v4"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_BYSA25("625", "NO. 718") }),
+  obPiece({ number: 28, title: "Jesus Christus, unser Heiland, der den Tod überwand", bwv: "626", key: "a", lyDir: "mutopia/BWV626/bwv626", ly: "bwv626.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("626", "NO. 1134", "CC BY-SA 3.0") }),
+  obPiece({ number: 29, title: "Christ ist erstanden", bwv: "627", key: "a", lyDir: "mutopia/BWV627/bwv627", ly: "bwv627.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], lyAside: {"left/v4": "left/v3", "left/v5": "left/v3"}, playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("627", "NO. 1158", "CC BY-SA 3.0") }),
+  obPiece({ number: 30, title: "Erstanden ist der heil'ge Christ", bwv: "628", key: "D", lyDir: "mutopia/BWV628/bwv628", ly: "bwv628.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, credit: OB_METZGER("628", "NO. 1159", "CC BY-SA 3.0") }),
+  obPiece({ number: 31, title: "Erschienen ist der herrliche Tag", bwv: "629", key: "d", lyDir: "mutopia/BWV629/bwv629", ly: "bwv629.ly", lyVoices: ["right/v1", "left/v2", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, credit: OB_METZGER("629", "NO. 698", "CC BY-SA 3.0") }),
+  obPiece({ number: 32, title: "Heut triumphieret Gottes Sohn", bwv: "630", key: "d", lyDir: "mutopia/BWV630/bwv630", ly: "bwv630.ly", lyVoices: ["right/v1", "right/v2", "left/v3", "pedal"], lyAside: {"left/v4": "left/v3"}, playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("630", "NO. 1163", "CC BY-SA 3.0") }),
+  obPiece({ number: 33, title: "Komm, Gott Schöpfer, Heiliger Geist", bwv: "631a", key: "C", lyDir: "mutopia/BWV631a/bwv631a", ly: "bwv631a.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, credit: OB_METZGER("631a", "NO. 1164", "CC BY-SA 3.0") }),
+  obPiece({ number: 34, title: "Herr Jesu Christ, dich zu uns wend", bwv: "632", key: "F", lyDir: "mutopia/BWV632/bwv632", ly: "bwv632.ly", lyVoices: ["right/v2", "right/v1", "left/v6", "pedal"], lyAside: {"right/v3": "right/v1", "right/v4": "right/v1", "right/v5": "right/v1", "left/v10": "left/v6", "left/v7": "left/v6", "left/v9": "left/v6", "left/v8": "left/v6"}, playable: [1, 2], defaultVoice: 1, unfold: true, credit: OB_METZGER("632", "NO. 707", "CC BY-SA 3.0") }),
+  obPiece({ number: 35, title: "Liebster Jesu, wir sind hier", bwv: "633", key: "A", lyDir: "mutopia/BWV633/bwv633", ly: "bwv633.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "left/v4", "pedal"], voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [1, 2, 3, 4], defaultVoice: 2, unfold: true, credit: OB_METZGER("633", "NO. 708", "CC BY-SA 3.0") }),
+  obPiece({ number: 36, title: "Liebster Jesu, wir sind hier", bwv: "634", key: "A", lyDir: "mutopia/BWV634/bwv634", ly: "bwv634.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "left/v4", "pedal"], voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [1, 2, 3, 4], defaultVoice: 2, unfold: true, credit: OB_METZGER("634", "NO. 1172", "CC BY-SA 3.0") }),
+  obPiece({ number: 37, title: "Dies sind die heil'gen zehn Gebot", bwv: "635", key: "C", lyDir: "mutopia/BWV635/bwv635", ly: "bwv635.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("635", "NO. 1173", "CC BY-SA 3.0") }),
+  obPiece({ number: 38, title: "Vater unser im Himmelreich", bwv: "636", key: "a", lyDir: "mutopia/BWV636/bwv636", ly: "bwv636.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("636", "NO. 714", "PUBLIC DOMAIN") }),
+  obPiece({ number: 39, title: "Durch Adams Fall ist ganz verderbt", bwv: "637", key: "a", lyDir: "mutopia/BWV637/Durch_Adams_fall", ly: "Durch_Adams_fall.ly", lyVoices: ["dessus", "basse", "pedale"], voiceNames: ["Soprano", "Left hand", "Bass"], playable: [1], defaultVoice: 1, unfold: true, credit: OB_BYSA25("637", "NO. 775") }),
+  obPiece({ number: 40, title: "Es ist das Heil uns kommen her", bwv: "638", key: "D", lyDir: "mutopia/BWV638/bwv638", ly: "bwv638.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("638", "NO. 709", "CC BY-SA 3.0") }),
+  obPiece({ number: 41, title: "Ich ruf zu dir, Herr Jesu Christ", bwv: "639", key: "f", lyDir: "mutopia/BWV639/Ich_ruf_zu_dir", ly: "Ich_ruf_zu_dir.ly", lyVoices: ["dessus", "basse", "pedale"], voiceNames: ["Soprano", "Left hand", "Bass"], playable: [1], defaultVoice: 1, unfold: true, credit: OB_BYSA25("639", "NO. 756").replace("CC BY-SA 2.5", "CC BY-SA 3.0") }),
+  obPiece({ number: 42, title: "In dich hab ich gehoffet, Herr", bwv: "640", key: "e", lyDir: "mutopia/BWV640/In_dich_habe_ich_gehoffet", ly: "In_dich_habe_ich_gehoffet.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], playable: [1, 2, 3], defaultVoice: 1, credit: OB_BYSA25("640", "NO. 774") }),
+  obPiece({ number: 43, title: "Wenn wir in höchsten Nöten sein", bwv: "641", key: "G", lyDir: "mutopia/BWV641/bwv641", ly: "bwv641.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("641", "NO. 1174", "CC BY-SA 3.0") }),
+  obPiece({ number: 44, title: "Wer nur den lieben Gott läßt walten", bwv: "642", key: "a", lyDir: "mutopia/BWV642/bwv642", ly: "bwv642.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, unfold: true, credit: OB_METZGER("642", "NO. 1183", "CC BY-SA 3.0") }),
+  obPiece({ number: 45, title: "Alle Menschen müssen sterben", bwv: "643", key: "G", lyDir: "mutopia/BWV643/bwv643", ly: "bwv643.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 1, unfold: true, credit: OB_METZGER("643", "NO. 710", "PUBLIC DOMAIN") }),
+  obPiece({ number: 46, title: "Ach wie nichtig, ach wie flüchtig", bwv: "644", key: "d", lyDir: "mutopia/BWV644/bwv644", ly: "bwv644.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, credit: OB_METZGER("644", "NO. 1184", "CC BY-SA 3.0") }),
 ];
 
 /**
@@ -2705,6 +3132,142 @@ const ORGAN_FUGUES: Spec[] = [
     playable: [0, 1, 2],
     credit: OF_PDMX(4197871, "ANTOINE PORTES"),
   },
+  // D1848: BWV 533, Prelude and Fugue in E minor ("Little"), Pierre Pouillon's Mutopia LilyPond (Bach-Gesellschaft, public domain): the file holds the prelude,
+  // the fugue and a third score (both, for the MIDI). The fugue's three-part right and left hands are written as simultaneous music in one staff, so the
+  // reader names them by staff only: the top line of each hand is the player's, the others sound as band (nothing dropped; data/sources/bach-533/SOURCE.md).
+  {
+    id: "bwv533-1",
+    reed16: 4, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
+    collection: "ofugue",
+    number: 7,
+    title: "Prelude and Fugue in E minor, BWV 533, Prelude",
+    short: "PRELUDE IN E MINOR",
+    bwv: "533/1",
+    key: "e",
+    dir: "bach-533",
+    lyDir: "mutopia/1843",
+    mutopia: 1843,
+    ly: "BWV533.ly",
+    score: 0,
+    lyVoices: ["premiere|premiere:1|premiere:2|SopranOne", "seconde|seconde:1|seconde:2|sopranTwo", "TenorThree", "TenorFour", "staff1"],
+    keepOrnaments: true,
+    voiceNames: ["Soprano", "Alto", "Tenor", "Bass", "Pedal"],
+    entries: false,
+    defaultVoice: 0,
+    playable: [0, 1, 2, 3],
+    credit: "MUTOPIA PROJECT · TYPESET BY PIERRE POUILLON FROM THE BACH-GESELLSCHAFT EDITION · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv533-2",
+    reed16: 2, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
+    collection: "ofugue",
+    number: 8,
+    title: "Prelude and Fugue in E minor, BWV 533, Fugue",
+    short: "FUGUE IN E MINOR",
+    bwv: "533/2",
+    key: "e",
+    dir: "bach-533",
+    lyDir: "mutopia/1843",
+    mutopia: 1843,
+    ly: "BWV533.ly",
+    score: 1,
+    lyVoices: ["premiere", "seconde", "staff6"],
+    keepOrnaments: true,
+    voiceNames: ["Right hand", "Left hand", "Pedal"],
+    entries: false,
+    defaultVoice: 0,
+    playable: [0, 1],
+    credit: "MUTOPIA PROJECT · TYPESET BY PIERRE POUILLON FROM THE BACH-GESELLSCHAFT EDITION · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  // D1849: BWV 536 (Mutopia 954, Gérard Gréco, CC BY-SA 3.0; data/sources/bach-536/SOURCE.md).
+  {
+    id: "bwv536-1",
+    reed16: 3, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
+    collection: "ofugue",
+    number: 9,
+    title: "Prelude and Fugue in A major, BWV 536, Prelude",
+    short: "PRELUDE IN A MAJOR",
+    bwv: "536/1",
+    key: "A",
+    dir: "bach-536",
+    lyDir: "mutopia/954",
+    mutopia: 954,
+    ly: "Prelude-et-fugue-en-la-majeur.ly",
+    score: 0,
+    lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"],
+    keepOrnaments: true,
+    voiceNames: ["Soprano", "Alto", "Bass", "Pedal"],
+    entries: false,
+    defaultVoice: 0,
+    playable: [0, 1, 2],
+    credit: "MUTOPIA PROJECT · TYPESET BY GÉRARD GRÉCO FROM THE BACH-GESELLSCHAFT EDITION · CC BY-SA 3.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv536-2",
+    reed16: 3, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
+    collection: "ofugue",
+    number: 10,
+    title: "Prelude and Fugue in A major, BWV 536, Fugue",
+    short: "FUGUE IN A MAJOR",
+    bwv: "536/2",
+    key: "A",
+    dir: "bach-536",
+    lyDir: "mutopia/954",
+    mutopia: 954,
+    ly: "Prelude-et-fugue-en-la-majeur.ly",
+    score: 1,
+    lyVoices: ["dessus:1", "dessus:2", "basse|basse:1|basse:2", "pedale"],
+    keepOrnaments: true,
+    voiceNames: ["Soprano", "Alto", "Tenor", "Pedal"],
+    entries: false,
+    defaultVoice: 0,
+    playable: [0, 1, 2],
+    credit: "MUTOPIA PROJECT · TYPESET BY GÉRARD GRÉCO FROM THE BACH-GESELLSCHAFT EDITION · CC BY-SA 3.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv565",
+    reed16: 3, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
+    collection: "ofugue",
+    number: 11,
+    title: "Toccata and Fugue in D minor, BWV 565",
+    short: "TOCCATA AND FUGUE IN D MINOR",
+    bwv: "565",
+    key: "d",
+    dir: "bach-565",
+    lyDir: "mutopia/1780",
+    mutopia: 1780,
+    ly: "ToccataFugue.ly",
+    score: 0,
+    lyVoices: ["RH:1", "RH:2", "LH:1|LH:2|LH:3", "staff1"],
+    keepOrnaments: true,
+    voiceNames: ["Soprano", "Alto", "Left hand", "Pedal"],
+    entries: false,
+    defaultVoice: 0,
+    playable: [0, 1, 2],
+    credit: "MUTOPIA PROJECT · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv568",
+    reed16: 3, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
+    collection: "ofugue",
+    number: 12,
+    title: "Prelude in G major, BWV 568",
+    short: "PRELUDE IN G MAJOR",
+    bwv: "568",
+    key: "G",
+    dir: "bach-568",
+    lyDir: "mutopia/2197",
+    mutopia: 2197,
+    ly: "bwv-568.ly",
+    score: 0,
+    lyVoices: ["staff1:1", "staff1:2|staff1/v2", "staff3:1|staff3:2", "staff5"],
+    keepOrnaments: true,
+    voiceNames: ["Soprano", "Alto", "Left hand", "Pedal"],
+    entries: false,
+    defaultVoice: 0,
+    playable: [0, 1, 2],
+    credit: "MUTOPIA PROJECT · TYPESET BY ALEXANDER BROCK FROM THE BACH-GESELLSCHAFT EDITION (BREITKOPF UND HÄRTEL, B.W. XXXVIII) · CC BY-SA 4.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
 ];
 
 /**
@@ -2762,7 +3325,411 @@ const CU3_CANTUS: Spec[] = [
   },
 ];
 
-export const SPECS: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+/**
+ * D1682: batch 2, works with no Mutopia file, from PDMX MusicXML (CC0, MuseScore users' notes; data/sources/bach-<bwv>/pdmx/). Every note the file holds, MORE tab only, PROVISIONAL
+ * UNTIL ORNAMENT CHECK. BWV 953 (Fugue in C, three parts), 914 (Toccata in E minor), 917 (Fantasia in G minor), 927, 929, 931 (little preludes), 961 (Fughetta in C minor); D1683: 904 (Fantasia in A minor), 902 (Prelude and Fughetta in G), 925 (Prelude in D minor).
+ */
+const PDMX_B2: Spec[] = [
+  {
+    id: "bwv953", collection: "keyboard", number: 206, title: "Fugue in C major, BWV 953", short: "FUGUE C MAJOR (953)", bwv: "953", key: "C",
+    dir: "bach-953", mutopia: 0, xml: "6372769.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/78301/scores/6372769",
+    xmlParts: [0, 1, 2], xmlRanges: [[1, 36]], xmlVoices: ["0:1:1", "1:1:1", "2:1:1"], voiceNames: THREE, entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 6372769 BY FRANCESCO FORTI · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv914", collection: "keyboard", number: 207, title: "Toccata in E minor, BWV 914", short: "TOCCATA E MINOR (914)", bwv: "914", key: "e",
+    dir: "bach-914", mutopia: 0, xml: "1938956.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/2728316/scores/1938956",
+    xmlRanges: [[1, 142]], xmlVoices: ["1:1", "1:2|1:3|1:4", "2:5", "2:6|2:7|2:8"], voiceNames: ["Upper", "Upper inner", "Lower", "Lower inner"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 1938956 BY SALUELS · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv917", collection: "keyboard", number: 208, title: "Fantasia in G minor, BWV 917", short: "FANTASIA G MINOR (917)", bwv: "917", key: "g",
+    dir: "bach-917", mutopia: 0, xml: "5990475.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/192342/scores/5990475",
+    xmlRanges: [[1, 61]], xmlVoices: ["1:1|2:1", "1:2", "2:5", "2:6|2:7"], voiceNames: ["Upper", "Upper inner", "Lower", "Lower inner"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 5990475 BY LAURENTIU B. · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv927", collection: "little", number: 16, title: "Prelude in F major, BWV 927", short: "PRELUDE F MAJOR (927)", bwv: "927", key: "F",
+    dir: "bach-927", mutopia: 0, xml: "131312.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/13172/scores/131312",
+    xmlRanges: [[1, 15]], xmlVoices: ["1:1|1:2|1:3|1:4", "2:5|2:2"], voiceNames: TWO_HANDS, entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 131312 BY VERITS99 · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv929", collection: "little", number: 17, title: "Prelude in G minor, BWV 929", short: "PRELUDE G MINOR (929)", bwv: "929", key: "g",
+    dir: "bach-929", mutopia: 0, xml: "131314.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/13172/scores/131314",
+    xmlRanges: [[1, 32]], xmlVoices: ["1:1|1:2", "2:5"], voiceNames: TWO_HANDS, entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 131314 BY VERITS99 · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv931", collection: "little", number: 18, title: "Prelude in A minor, BWV 931", short: "PRELUDE A MINOR (931)", bwv: "931", key: "a",
+    dir: "bach-931", mutopia: 0, xml: "5139000.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/12259527/scores/5139000",
+    xmlParts: [0, 1, 2, 3], xmlRanges: [[1, 8]], xmlVoices: ["0:1:1", "1:1:1", "2:1:1", "3:1:1"], voiceNames: ["Voice 1", "Voice 2", "Voice 3", "Voice 4"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 5139000 BY FLAGUE · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  {
+    id: "bwv961", collection: "keyboard", number: 209, title: "Fughetta in C minor, BWV 961", short: "FUGHETTA C MINOR (961)", bwv: "961", key: "c",
+    dir: "bach-961", mutopia: 0, xml: "4575288.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/17996632/scores/4575288",
+    xmlParts: [0, 1], xmlRanges: [[1, 27]], xmlVoices: ["0:1:1", "1:1:1"], voiceNames: ["Upper", "Lower"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 4575288 BY TRENDYJUMP · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  // D1683: BWV 904 (Fantasia), 902 (Prelude and Fughetta) and 925 (Prelude in D minor), from PDMX.
+  {
+    id: "bwv904", collection: "keyboard", number: 210, title: "Fantasia in A minor, BWV 904", short: "FANTASIA A MINOR (904)", bwv: "904", key: "a",
+    dir: "bach-904", mutopia: 0, xml: "5611031.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/30760930/scores/5611031",
+    xmlRanges: [[1, 85]], xmlVoices: ["1:1", "1:2|1:3|1:4", "2:5", "2:6|2:7"], voiceNames: ["Upper", "Upper inner", "Lower", "Lower inner"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 5611031 BY NILIANOFTS1 · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+  ...[0, 1].map((i): Spec => ({
+    id: `bwv902-${i + 1}`, collection: "keyboard", number: 211 + i, title: `${["Prelude", "Fughetta"][i]} in G major, BWV 902`, short: `${["PRELUDE", "FUGHETTA"][i]} G MAJOR (902)`, bwv: `902/${i + 1}`, key: "G",
+    dir: "bach-902", mutopia: 0, xml: "4938215.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/20144407/scores/4938215",
+    xmlParts: [0, 1, 2], xmlRanges: [[[1, 33], [34, 93]][i] as [number, number]], xmlVoices: ["0:1:1", "1:1:1", "2:1:1"], voiceNames: THREE_PARTS, entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 4938215 BY QUINTIN MORENO · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  })),
+  {
+    id: "bwv925", collection: "little", number: 19, title: "Prelude in D minor, BWV 925", short: "PRELUDE D MINOR (925)", bwv: "925", key: "d",
+    dir: "bach-925", mutopia: 0, xml: "4698251.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/9008147/scores/4698251",
+    xmlParts: [0, 1, 2, 3], xmlRanges: [[1, 18]], xmlVoices: ["0:1:1", "1:1:1", "2:1:1", "3:1:1"], voiceNames: ["Voice 1", "Voice 2", "Voice 3", "Voice 4"], entries: false, keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 4698251 BY TEMPOVALUED · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  },
+];
+
+
+/**
+ * D1684: the French Overture in B minor, BWV 831, from PDMX score 5103414 (edward.maurath, metadata cc-zero): the whole suite in one file (931 measures,
+ * repeats written out only in part), cut into its movements the way BWV 816 is (FRENCH_SUITE_5): each half from its first pass, the bars that differ
+ * between the passes from the second, the da capo copies of the Gavotte, Passepied and Bourrée left out. The dances' upbeats sit in the tail of a "label
+ * bar" that also holds the previous dance's last chord (skip = the ticks of that chord left out; cut = the ticks kept of the last bar, where a
+ * movement's final chord stands in the next dance's label bar). PROVISIONAL UNTIL THE ORNAMENT CHECK; the notes are the file's, none added.
+ */
+const OV_CREDIT = "PDMX · MUSESCORE SCORE 5103414 BY EDWARD.MAURATH · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK";
+const OV_HANDS = [1, 2].map((st) => [1, 2, 3, 4, 5, 6, 7, 8].map((v) => `${st}:${v}`).join("|"));
+const ovDance = (s: number, a: number, b: number, skip: number, cut?: number): [number, number, number?, number?][] => [
+  [s, s + a - 1, skip], [s + 2 * a, s + 2 * a], [s + 2 * a + 1, s + 2 * a + b - 2],
+  cut === undefined ? [s + 2 * a + 2 * b - 1, s + 2 * a + 2 * b] : [s + 2 * a + 2 * b - 1, s + 2 * a + 2 * b, 0, cut],
+];
+const ov = (n: number, name: string, short: string, o: { ranges: [number, number, number?, number?][]; a: number; b: number; P: number; meter?: string }): Spec => ({
+  id: `bwv831-${n}`, collection: "suite", number: n, title: `French Overture in B minor, BWV 831, ${name}`, short, bwv: "831", key: "b",
+  dir: "bach-831", mutopia: 0, xml: "5103414.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/272961/scores/5103414",
+  xmlByIndex: true, xmlPrint: true, ...(o.P ? { xmlPickup: true as const } : {}),
+  xmlRanges: o.ranges, ...(o.meter ? { xmlMeter: o.meter } : {}), xmlVoices: OV_HANDS, voiceNames: TWO_HANDS, keepOrnaments: true, entries: false, playable: [0, 1],
+  repeats: [
+    { fromBar: o.P ? 0 : 1, toBar: o.a, ...(o.P ? { upbeat: o.P } : {}) },
+    { fromBar: o.a + 1, toBar: o.a + o.b, ...(o.P ? { upbeat: o.P, fromUpbeat: true } : {}) },
+  ],
+  credit: OV_CREDIT,
+});
+const OVERTURE_831: Spec[] = [
+  { ...ov(1, "Ouverture", "OUVERTURE", { ranges: [[1, 18], [39, 40], [41, 184]], a: 20, b: 0, P: 0 }), repeats: [{ fromBar: 1, toBar: 20 }] },
+  ov(2, "Courante", "COURANTE", { ranges: [[185, 196], [209, 209], [210, 220], [233, 233]], a: 12, b: 12, P: 960, meter: "3/2" }),
+  ov(3, "Gavotte I", "GAVOTTE I", { ranges: [[234, 241], [250, 250], [251, 265], [282, 282, 0, 3840]], a: 8, b: 16, P: 3840 }),
+  ov(4, "Gavotte II", "GAVOTTE II", { ranges: ovDance(282, 8, 16, 3840, 3840), a: 8, b: 16, P: 3840 }),
+  ov(5, "Passepied I", "PASSEPIED I", { ranges: ovDance(378, 8, 24, 5760, 1920), a: 8, b: 24, P: 1920, meter: "3/8" }),
+  ov(6, "Passepied II", "PASSEPIED II", { ranges: ovDance(442, 8, 16, 1920, 1920), a: 8, b: 16, P: 960 }),
+  ov(7, "Sarabande", "SARABANDE", { ranges: [[555, 565], [578, 578], [579, 593], [610, 610, 0, 3840]], a: 12, b: 16, P: 0 }),
+  ov(8, "Bourrée I", "BOURRÉE I", { ranges: ovDance(610, 12, 12, 3840, 4800), a: 12, b: 12, P: 1920, meter: "2/2" }),
+  ov(9, "Bourrée II", "BOURRÉE II", { ranges: ovDance(658, 12, 16, 4800, 4800), a: 12, b: 16, P: 2880 }),
+  ov(10, "Gigue", "GIGUE", { ranges: ovDance(762, 16, 32, 6240), a: 16, b: 32, P: 1440, meter: "3/4" }),
+  ov(11, "Echo", "ECHO", { ranges: [[859, 889], [891, 891], [892, 931]], a: 32, b: 40, P: 0 }),
+];
+
+/**
+ * D1700: the ORGAN TRIO SONATAS, BWV 525-530 (batch 3 of the all-Bach plan; developer MORE tab only; the "TRIO SONATAS" shelf), every movement, each sonata one work
+ * (a folder of its movements, `suite<bwv>` sections in lite.ts). BWV 528 and 529 from the Mutopia Project's public-domain LilyPond (data/sources/bach-528, bach-529);
+ * the rest from the sources named in docs/reports/BWV-IMPORT-BATCH3.md. Three staves, three lines (right hand, left hand, pedal): no divisi. The pieces take the
+ * organ's own sound (chamberOrgan, the existing default: nothing for the owner to hear first). PROVISIONAL UNTIL THE ORNAMENT CHECK: the credit says so.
+ */
+const ORGAN_THREE = ["Right hand", "Left hand", "Pedal"];
+const TRIO_SONATAS_MUTOPIA: Spec[] = [
+  ...(
+    [
+      ["I. Adagio – Vivace", "4/4", "SonataIV.mid", 0],
+      ["II. Andante", "4/4", "SonataIV-1.mid", 1],
+      ["III. [Un poco] Allegro", "3/8", "SonataIV-2.mid", 2],
+    ] as [string, string, string, number][]
+  ).map(([name, , mid, score], i): Spec => ({
+    id: `bwv528-${i + 1}`,
+    collection: "keyboard",
+    number: 300 + i,
+    title: `Trio Sonata No. 4 in E minor, BWV 528: ${name}`,
+    short: `TRIO SONATA 4 ${["I", "II", "III"][i]}`,
+    bwv: `528/${i + 1}`,
+    key: "e",
+    dir: "bach-528",
+    mutopia: 780,
+    lyDir: "mutopia/780",
+    ly: "SonataIV-lys/SonataIV.ly",
+    score,
+    mid,
+    lyVoices: ["right", "left", "feet"],
+    // The Adagio is four bars of 4/4, the Vivace 3/4 from bar 5 (the print's own change: \\time 3/4).
+    ...(i === 0 ? { meters: [{ bar: 1, meter: "4/4" }, { bar: 5, meter: "3/4" }] } : {}),
+    voiceNames: ORGAN_THREE,
+    entries: false,
+    keepOrnaments: true,
+    credit: "MUTOPIA PROJECT · TYPESET FROM THE NEUE BACH-AUSGABE (BA 5057) · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  })),
+  ...(
+    [
+      ["I. Allegro", "bwv529.mid", 0, "rightOne", "leftOne", "pedalOne"],
+      ["II. Largo", "bwv529-a4-1.mid", 2, "rightTwo", "leftTwo", "pedalTwo"],
+      ["III. Allegro", "bwv529-a4-2.mid", 4, "rightThree", "leftThree", "pedalThree"],
+    ] as [string, string, number, string, string, string][]
+  ).map(([name, mid, score, r, l, p], i): Spec => ({
+    id: `bwv529-${i + 1}`,
+    collection: "keyboard",
+    number: 310 + i,
+    title: `Trio Sonata No. 5 in C major, BWV 529: ${name}`,
+    short: `TRIO SONATA 5 ${["I", "II", "III"][i]}`,
+    bwv: `529/${i + 1}`,
+    key: "C",
+    dir: "bach-529",
+    mutopia: 703,
+    lyDir: "mutopia/703",
+    ly: "bwv529.ly",
+    score,
+    mid,
+    lyVoices: [r, l, p],
+    voiceNames: ORGAN_THREE,
+    entries: false,
+    keepOrnaments: true,
+    credit: "MUTOPIA PROJECT · TYPESET FROM THE EDITION PETERS 8656 · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+  })),
+];
+const TRIO_SONATAS_PDMX: Spec[] = [
+  // D1701: BWV 525 from PDMX (MuseScore scores 115160, 115448, 115603 by one uploader, each marked Public Domain); one organ part, the layers 1:1 (right hand), 2:5 (left), 3:9 (pedal).
+  ...(
+    [
+      ["I. [Allegro]", "115160.mxl", "https://musescore.com/score/115160"],
+      ["II. Adagio", "115448.mxl", "https://musescore.com/score/115448"],
+      ["III. Allegro", "115603.mxl", "https://musescore.com/score/115603"],
+    ] as [string, string, string][]
+  ).map(([name, xml, page], i): Spec => ({
+    id: `bwv525-${i + 1}`,
+    collection: "keyboard",
+    number: 320 + i,
+    title: `Trio Sonata No. 1 in E-flat major, BWV 525: ${name}`,
+    short: `TRIO SONATA 1 ${["I", "II", "III"][i]}`,
+    bwv: `525/${i + 1}`,
+    key: "Eb",
+    dir: "bach-525",
+    mutopia: 0,
+    xml,
+    xmlDir: "pdmx",
+    page,
+    xmlVoices: ["1:1", "2:5", "3:9"],
+    // The file's own repeat signs: II bars 1-13 and 14-30 (bar 14 is a two-eighth upbeat bar of the file), III bars 1-32 and 33-64; I has none.
+    ...(i === 1 ? { repeats: [{ fromBar: 1, toBar: 13 }, { fromBar: 14, toBar: 30 }] } : i === 2 ? { repeats: [{ fromBar: 1, toBar: 32 }, { fromBar: 33, toBar: 64 }] } : {}),
+    voiceNames: ORGAN_THREE,
+    entries: false,
+    keepOrnaments: true,
+    credit: "PDMX · MUSESCORE USER (SCORES 115160, 115448, 115603) · PUBLIC DOMAIN · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+  })),
+];
+const TRIO_SONATAS_1039: Spec[] = [
+  // D1702: BWV 1039 (two flutes and continuo) from PDMX: MuseScore score 1666461, "Flute sound" (CC0), all four movements in one file, the rest bars between them (29, 143) left out.
+  ...(
+    [
+      ["I. Adagio", "G", [[1, 28]], "12/8"],
+      ["II. Allegro ma non presto", "G", [[30, 142]], "3/4"],
+      ["III. Adagio e piano", "e", [[144, 161]], "4/4"],
+      ["IV. Presto", "G", [[162, 304]], "2/2"],
+    ] as [string, string, [number, number][], string][]
+  ).map(([name, key, xmlRanges], i): Spec => ({
+    id: `bwv1039-${i + 1}`,
+    collection: "keyboard",
+    number: 330 + i,
+    title: `Trio Sonata in G major, BWV 1039: ${name}`,
+    short: `TRIO SONATA 1039 ${["I", "II", "III", "IV"][i]}`,
+    bwv: `1039/${i + 1}`,
+    key,
+    dir: "bach-1039",
+    mutopia: 0,
+    xml: "1666461.mxl",
+    xmlDir: "pdmx",
+    page: "https://musescore.com/score/1666461",
+    xmlParts: [0, 1, 2],
+    xmlRanges,
+    xmlVoices: ["0:1:1", "1:1:1", "2:1:1"],
+    voiceNames: ["Flute I", "Flute II", "Continuo"],
+    entries: false,
+    keepOrnaments: true,
+    credit: "PDMX · MUSESCORE SCORE 1666461 · CC0 · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+  })),
+];
+// File bars of each Tobis movement (measure counts), and the first endings the game leaves out (527/II bar 8; 530/II bars 16 and 41, the pickup bar being 0).
+const TOBIS_SHAPE: Record<string, Partial<Spec>> = {
+  "526/1": { xmlRanges: [[1, 78]] },
+  "526/2": { xmlRanges: [[1, 48]] },
+  "526/3": { xmlRanges: [[1, 172]] },
+  "527/1": { xmlRanges: [[1, 160]] },
+  "527/2": { xmlByIndex: true, xmlRanges: [[1, 7], [9, 34]], repeats: [{ fromBar: 1, toBar: 7 }, { fromBar: 10, toBar: 33 }] },
+  "527/3": { xmlRanges: [[1, 180]] },
+  "530/1": { xmlRanges: [[1, 180]] },
+  "530/2": { xmlByIndex: true, xmlPrint: true, xmlPickup: true, xmlRanges: [[1, 16], [18, 41], [43, 43]], repeats: [{ fromBar: 0, toBar: 15 }, { fromBar: 17, toBar: 39 }] },
+  "530/3": { xmlRanges: [[1, 77]] },
+};
+const TRIO_SONATAS_TOBIS: Spec[] = [
+  // D1703: BWV 526, 527, 530 from the Tobis Notenarchiv MusicXML (CC BY-NC 4.0); two parts (manuals 0:1, 0:2; pedal 1:1). No second witness: provisional.
+  ...(
+    [
+      [526, 2, "c", "Trio Sonata No. 2 in C minor", [["I. Vivace", "c"], ["II. Largo", "Eb"], ["III. Allegro", "c"]]],
+      [527, 3, "d", "Trio Sonata No. 3 in D minor", [["I. Andante", "d"], ["II. Adagio e dolce", "F"], ["III. Vivace", "d"]]],
+      [530, 6, "G", "Trio Sonata No. 6 in G major", [["I. Vivace", "G"], ["II. Lento", "e"], ["III. Allegro", "G"]]],
+    ] as [number, number, string, string, [string, string][]][]
+  ).flatMap(([bwv, n, , title, movs], w) =>
+    movs.map(([name, key], i): Spec => ({
+      id: `bwv${bwv}-${i + 1}`,
+      collection: "keyboard",
+      number: 340 + w * 3 + i,
+      title: `${title}, BWV ${bwv}: ${name}`,
+      short: `TRIO SONATA ${n} ${["I", "II", "III"][i]}`,
+      bwv: `${bwv}/${i + 1}`,
+      key,
+      dir: `bach-${bwv}`,
+      mutopia: 0,
+      xml: `BWV_0${bwv}_${i + 1}.xml`,
+      xmlDir: "tobis",
+      xmlParts: [0, 1],
+      xmlVoices: ["0:1:1", "0:2:2", "1:1:1"],
+      ...TOBIS_SHAPE[`${bwv}/${i + 1}`],
+      voiceNames: ORGAN_THREE,
+      entries: false,
+      keepOrnaments: true,
+      credit: "TOBIS NOTENARCHIV · CC BY-NC 4.0 · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+    })),
+  ),
+];
+const TRIO_SONATAS: Spec[] = [...TRIO_SONATAS_MUTOPIA, ...TRIO_SONATAS_PDMX, ...TRIO_SONATAS_1039, ...TRIO_SONATAS_TOBIS];
+
+
+/**
+ * D1846: THE LEIPZIG CHORALES (BWV 651-668, the "Great Eighteen"), a MORE BACH section after the Orgelbüchlein; Mutopia's
+ * LilyPond files (Urs Metzger from the autograph, Peters or the Bach-Album; Gérard Gréco's 658 and 668 from the Bach-Gesellschaft),
+ * data/sources/orgel-leipzig/SOURCE.md. Lines top first by pitch; the hymn is left out of `playable` where it sits in one voice
+ * (651, 658, 661, 663, 665, 667 in the pedal; 652, 654, 659, 662, 666 and 660 on top; 653 in the tenor). Where the hymn moves between
+ * voices (656) or was not settled (655, 657, 664, 668) every line but the pedal is offered, and the report says so. Volta repeats played
+ * out (`unfold`); small extra streams go to the band, so no note is dropped. 653b (Fauré's version) is not imported.
+ */
+const lzPiece = (o: Pick<Spec, "number" | "title" | "bwv" | "key" | "lyDir" | "ly" | "lyVoices" | "playable" | "defaultVoice" | "credit"> & Partial<Spec>): Spec => ({ ...obPiece(o), collection: "leipzig", dir: "orgel-leipzig" });
+const LZ_BYSA25 = (bwv: string, id: string) => `BWV ${bwv}: GÉRARD GRÉCO, MUTOPIA PROJECT ${id} (AFTER THE BACH-GESELLSCHAFT EDITION) · CC BY-SA 2.5`;
+const LZ = (bwv: string, id: string, ed: string, lic: string) => `BWV ${bwv}: URS METZGER, MUTOPIA PROJECT ${id} (AFTER ${ed}) · ${lic}`;
+const LEIPZIG: Spec[] = [
+  lzPiece({ number: 1, title: "Fantasia super: Komm, Heiliger Geist", bwv: "651", key: "G", lyDir: "mutopia/BWV651/bwv651", ly: "bwv651.ly", lyVoices: ["right/v1", "right/v4", "left/v8", "pedal"], lyAside: { "left/v7": "right/v4", "right/v5": "right/v1", "right/v6": "right/v1", "right/v2": "right/v1", "right/v3": "right/v4" }, playable: [0, 1, 2], defaultVoice: 1, credit: LZ("651", "2008/02/19-633", "THE AUTOGRAPH", "PUBLIC DOMAIN") }),
+  lzPiece({ number: 2, title: "Komm, heiliger Geist, Herre Gott", bwv: "652", key: "G", lyDir: "mutopia/BWV652/bwv652", ly: "bwv652.ly", lyVoices: ["right/v1", "left/v2", "left/v4", "pedal"], lyAside: { "left/v3": "left/v2" }, playable: [1, 2, 3], defaultVoice: 2, credit: LZ("652", "2008/02/25-1325", "EDITION PETERS 8662", "CC BY-SA 3.0") }),
+  lzPiece({ number: 3, title: "An Wasserflüssen Babylon", bwv: "653", key: "G", lyDir: "mutopia/BWV653/bwv653", ly: "bwv653.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [0, 1, 3], defaultVoice: 1, credit: LZ("653", "2006/04/28-747", "THE PETERS BACH-ALBUM", "PUBLIC DOMAIN") }),
+  lzPiece({ number: 4, title: "Schmücke dich, o liebe Seele", bwv: "654", key: "Eb", lyDir: "mutopia/BWV654/bwv654", ly: "bwv654.ly", lyVoices: ["right/v1", "left/v2", "left/v3", "pedal"], playable: [1, 2, 3], defaultVoice: 2, unfold: true, credit: LZ("654", "2006/05/07-753", "THE PETERS BACH-ALBUM", "PUBLIC DOMAIN") }),
+  lzPiece({ number: 5, title: "Herr Jesu Christ, dich zu uns wend", bwv: "655", key: "G", lyDir: "mutopia/BWV655/bwv655", ly: "bwv655.ly", lyVoices: ["right", "left", "pedal"], voiceNames: ["Right hand", "Left hand", "Pedal"], playable: [1, 2], defaultVoice: 1, credit: LZ("655", "2007/12/29-1187", "EDITION PETERS 8660", "CC BY-SA 3.0") }),
+  lzPiece({ number: 6, title: "O Lamm Gottes unschuldig", bwv: "656", key: "A", lyDir: "mutopia/BWV656/bwv656-a4", ly: "bwv656-a4.ly", lyVoices: ["right/v1", "right/v6", "left/v10", "left/v11", "staff12"], lyAside: { "right/v2": "right/v1", "right/v3": "right/v6", "right/v4": "left/v10", "right/v5": "left/v10", "right/v7": "left/v10", "right/v8": "left/v10", "right/v9": "right/v6" }, voiceNames: ["Soprano", "Alto", "Tenor", "Bass", "Pedal"], playable: [1, 2, 3, 4], defaultVoice: 1, unfold: true, credit: LZ("656", "2007/12/29-1188", "EDITION PETERS 8662", "CC BY-SA 3.0") }),
+  lzPiece({ number: 7, title: "Nun danket alle Gott", bwv: "657", key: "G", lyDir: "mutopia/BWV657/bwv657", ly: "bwv657.ly", lyVoices: ["right/v1", "right/v4", "left/v5", "pedal"], lyAside: { "right/v2": "left/v5", "right/v3": "left/v5" }, playable: [2, 3], defaultVoice: 2, unfold: true, credit: LZ("657", "2006/05/07-754", "THE PETERS BACH-ALBUM", "PUBLIC DOMAIN") }),
+  lzPiece({ number: 8, title: "Von Gott will ich nicht lassen", bwv: "658", key: "c", lyDir: "mutopia/BWV658/Von_Gott_will_ich_nicht_lassen", ly: "Von_Gott_will_ich_nicht_lassen.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], lyAside: { "dessus:3": "dessus:1" }, playable: [1, 2], defaultVoice: 1, unfold: true, credit: LZ_BYSA25("658", "NO. 755") }),
+  lzPiece({ number: 9, title: "Nun komm, der Heiden Heiland", bwv: "659", key: "g", lyDir: "mutopia/BWV659/bwv659", ly: "bwv659.ly", lyVoices: ["right/v1", "left/v2", "left/v4", "pedal"], lyAside: { "left/v3": "left/v4" }, playable: [1, 2, 3], defaultVoice: 2, credit: LZ("659", "2008/02/19-1189", "EDITION PETERS 8662", "CC BY-SA 3.0") }),
+  lzPiece({ number: 10, title: "Nun komm, der Heiden Heiland (trio)", bwv: "660", key: "g", lyDir: "mutopia/BWV660/bwv660", ly: "bwv660.ly", lyVoices: ["staff1/v2", "staff3/v4", "staff13"], lyAside: { "staff3/v8": "staff1/v2", "staff3/v7": "staff3/v4", "staff3/v6": "staff3/v4", "staff3/v5": "staff13", "staff3/v12": "staff3/v4", "staff3/v11": "staff13", "staff3/v10": "staff13", "staff3/v9": "staff13" }, voiceNames: ["Hymn", "Left hand", "Pedal"], playable: [1, 2], defaultVoice: 1, credit: LZ("660", "2008/02/19-1190", "EDITION PETERS 8662", "CC BY-SA 3.0") }),
+  lzPiece({ number: 11, title: "Nun komm, der Heiden Heiland (pedal hymn)", bwv: "661", key: "g", lyDir: "mutopia/BWV661/bwv661", ly: "bwv661.ly", lyVoices: ["right/v1", "right/v2", "left/v3", "pedal"], playable: [0, 1, 2], defaultVoice: 1, credit: LZ("661", "2007/12/29-1191", "EDITION PETERS 8662", "CC BY-SA 3.0") }),
+  lzPiece({ number: 12, title: "Allein Gott in der Höh sei Ehr (I)", bwv: "662", key: "A", lyDir: "mutopia/BWV662/bwv662", ly: "bwv662.ly", lyVoices: ["right/v1", "left/v2", "left/v5", "pedal"], lyAside: { "left/v3": "left/v2", "left/v4": "left/v5" }, playable: [1, 2, 3], defaultVoice: 2, unfold: true, credit: LZ("662", "2008/01/05-1210", "EDITION PETERS 8661", "CC BY-SA 3.0") }),
+  lzPiece({ number: 13, title: "Allein Gott in der Höh sei Ehr (II)", bwv: "663", key: "G", lyDir: "mutopia/BWV663/bwv663-a4", ly: "bwv663-a4.ly", lyVoices: ["right/v1", "right/v5", "left/v6", "pedal"], lyAside: { "right/v4": "right/v5", "right/v2": "right/v1", "right/v3": "right/v1", "left/v8": "left/v6", "left/v7": "left/v6" }, playable: [0, 1, 2], defaultVoice: 1, unfold: true, credit: LZ("663", "2008/01/13-1212", "EDITION PETERS 8661", "CC BY-SA 3.0") }),
+  lzPiece({ number: 14, title: "Allein Gott in der Höh sei Ehr (trio)", bwv: "664", key: "A", lyDir: "mutopia/BWV664/bwv664", ly: "bwv664.ly", lyVoices: ["right/v1", "left/v4", "pedal"], lyAside: { "right/v2": "left/v4", "right/v3": "left/v4", "left/v6": "pedal", "left/v5": "pedal" }, voiceNames: ["Right hand", "Left hand", "Pedal"], playable: [1, 2], defaultVoice: 1, credit: LZ("664", "2008/01/20-1268", "THE AUTOGRAPH", "CC BY-SA 3.0") }),
+  lzPiece({ number: 15, title: "Jesus Christus, unser Heiland (I)", bwv: "665", key: "e", lyDir: "mutopia/BWV665/bwv665", ly: "bwv665.ly", lyVoices: ["right/v1", "right/v5", "left/v6", "left/v7", "pedal"], lyAside: { "right/v2": "left/v7", "right/v3": "right/v5", "right/v4": "right/v1" }, voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Pedal"], playable: [1, 2, 3], defaultVoice: 1, credit: LZ("665", "2008/01/23-1269", "EDITION PETERS 8661", "CC BY-SA 3.0") }),
+  lzPiece({ number: 16, title: "Jesus Christus, unser Heiland (II)", bwv: "666", key: "e", lyDir: "mutopia/BWV666/bwv666", ly: "bwv666.ly", lyVoices: ["right/v1", "right/v2", "left/v4", "left/v5"], lyAside: { "right/v3": "left/v4", "pedal": "left/v5" }, playable: [1, 2, 3], defaultVoice: 1, credit: LZ("666", "2008/01/26-1270", "EDITION PETERS 8661", "CC BY-SA 3.0") }),
+  lzPiece({ number: 17, title: "Komm, Gott Schöpfer, Heiliger Geist", bwv: "667", key: "C", lyDir: "mutopia/BWV667/bwv667", ly: "bwv667.ly", lyVoices: ["right/v1", "right/v5", "right/v6", "left/v7", "pedal"], lyAside: { "right/v2": "right/v1", "right/v3": "right/v1", "right/v4": "right/v1" }, voiceNames: ["Soprano", "Alto", "Tenor", "Bass", "Pedal"], playable: [1, 2, 3], defaultVoice: 1, credit: LZ("667", "2008/02/04-1273", "EDITION PETERS 8662", "CC BY-SA 3.0") }),
+  lzPiece({ number: 18, title: "Vor deinen Thron tret ich", bwv: "668", key: "G", lyDir: "mutopia/BWV668/vordeinenT", ly: "vordeinenT.ly", lyVoices: ["dessus", "basse", "pedale"], voiceNames: ["Soprano", "Middle voices", "Pedal"], playable: [1], defaultVoice: 1, credit: LZ_BYSA25("668", "NO. 712") }),
+];
+
+/**
+ * D1853: ORGAN CHORALES, the stray chorale settings outside the Orgelbüchlein, the Leipzig set and Clavier-Übung III (Kirnberger,
+ * Neumeister and the rest), a MORE BACH section inside ORGAN, provisional. Mutopia's LilyPond (Urs Metzger from the Peters Bach-Album,
+ * public domain), data/sources/bach-<n>/SOURCE.md. Lines top first; the hymn is left out of `playable` where it sits in one voice
+ * (724 on top); where it was not settled (720, 723) every line but the pedal is offered, and the report says so. Small extra streams
+ * go to the band, so no note is dropped.
+ */
+const OC_PETERS = (bwv: string, id: string) => `BWV ${bwv}: URS METZGER, MUTOPIA PROJECT ${id} (AFTER THE PETERS BACH-ALBUM, ED. WOLFRAM) · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK`;
+const ocPiece = (o: Pick<Spec, "number" | "title" | "bwv" | "key" | "mutopia" | "ly" | "lyVoices" | "playable" | "defaultVoice" | "credit"> & Partial<Spec>): Spec => ({
+  id: `bwv${o.bwv}`,
+  collection: "ochorale",
+  short: o.title.toUpperCase(),
+  dir: `bach-${o.bwv}`,
+  lyDir: `mutopia/${o.mutopia}`,
+  mid: `bwv${o.bwv}.mid`,
+  score: 0,
+  voiceNames: ["Soprano", "Alto", "Tenor", "Bass"],
+  entries: false,
+  keepOrnaments: true,
+  page: `https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=${o.mutopia}`,
+  ...o,
+});
+const ORGAN_CHORALES: Spec[] = [
+  ocPiece({ number: 1, title: "Ach Gott und Herr", bwv: "693", key: "C", mutopia: 699, ly: "bwv693.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("693", "NO. 699") }),
+  ocPiece({ number: 2, title: "Ein' feste Burg ist unser Gott", bwv: "720", key: "D", mutopia: 716, ly: "bwv720.ly", lyVoices: ["right/v1", "left/v5", "pedal"], lyAside: { "right/v2": "right/v1", "right/v3": "right/v1", "right/v4": "right/v1" }, voiceNames: ["Right hand", "Left hand", "Pedal"], playable: [0, 1], defaultVoice: 0, credit: OC_PETERS("720", "NO. 716") }),
+  ocPiece({ number: 3, title: "Erbarm dich mein, o Herre Gott", bwv: "721", key: "b", mutopia: 689, ly: "bwv721.ly", lyVoices: ["choral", "alto", "tenor", "lower"], playable: [1, 2], defaultVoice: 1, credit: "BWV 721: GÉRARD GRÉCO, MUTOPIA PROJECT NO. 689 (AFTER THE BACH-GESELLSCHAFT, BD 4, 1893) · CC BY-SA 2.5 · PROVISIONAL UNTIL ORNAMENT CHECK" }),
+  ocPiece({ number: 4, title: "Gelobet seist du, Jesu Christ", bwv: "723", key: "G", mutopia: 700, ly: "bwv723.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], voiceNames: ["Soprano", "Alto", "Tenor", "Bass"], playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("723", "NO. 700") }),
+  ocPiece({ number: 5, title: "Gottes Sohn ist kommen", bwv: "724", key: "G", mutopia: 701, ly: "bwv724.ly", lyVoices: ["right/v1", "left/v2", "left/v3", "pedal"], lyAside: { "left/v4": "left/v3" }, playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("724", "NO. 701") }),
+  ocPiece({ number: 6, title: "Herzlich thut mich verlangen", bwv: "727", key: "b", mutopia: 715, ly: "bwv727.ly", lyVoices: ["right/v1", "left/v2", "left/v5", "pedal"], lyAside: { "left/v3": "left/v2", "left/v4": "left/v2" }, playable: [1, 2], defaultVoice: 1, credit: OC_PETERS("727", "NO. 715") }),
+  ocPiece({ number: 7, title: "Nun freut euch, lieben Christen g'mein", bwv: "734", key: "G", mutopia: 717, ly: "bwv734.ly", lyVoices: ["right/v1", "left/v2", "pedal"], voiceNames: ["Right hand", "Left hand", "Pedal"], playable: [0, 1], defaultVoice: 0, credit: OC_PETERS("734", "NO. 717") }),
+  ocPiece({ number: 8, title: "Valet will ich dir geben", bwv: "735", key: "Bb", mutopia: 724, ly: "bwv735.ly", lyVoices: ["right/v4", "right/v1", "left/v5", "pedal"], lyAside: { "right/v2": "right/v4", "right/v3": "right/v4", "left/v6": "left/v5", "left/v7": "left/v5" }, voiceNames: ["Right hand, upper", "Right hand, lower", "Left hand", "Pedal"], playable: [0, 1, 2], defaultVoice: 0, credit: OC_PETERS("735", "NO. 724") }),
+  ocPiece({ number: 9, title: "In dulci jubilo", bwv: "751", key: "G", mutopia: 884, ly: "bwv751.ly", lyVoices: ["right", "left", "pedal"], voiceNames: ["Right hand", "Left hand", "Pedal"], playable: [0, 1], defaultVoice: 1, credit: "BWV 751: HANS FUGAL, MUTOPIA PROJECT NO. 884 (AFTER EDITION PETERS 6421) · PUBLIC DOMAIN · ATTRIBUTION DOUBTFUL · PROVISIONAL UNTIL ORNAMENT CHECK" }),
+];
+
+/**
+ * D2003: the free organ works BWV 531, 540, 549, 569 and 572 from PDMX MusicXML copies (MuseScore scores 5244939, 5170793, 5205642, 5249065, 5157919;
+ * CC0, no licence conflict; data/sources/bach-<bwv>/pdmx/, SOURCE.md; docs/reports/BWV-ORGAN-PDMX-IMPORT.md). MORE tab only, provisional; every layer is listed,
+ * no note is added (the bar counts and note counts are checked in test/d1971-organ-pdmx.test.ts). The file's measures are taken by index (the fugues' bar
+ * numbers restart in the files) and numbered from 1 in each movement. BWV 540's pedal is written at 16-foot pitch (down to C1): read an octave up.
+ */
+const OP_VOICES = ["1:1", "1:2|1:3|1:4", "2:5|2:6|2:7|2:8", "3:9"];
+const OP_NAMES = ["Right hand", "Right hand 2", "Left hand", "Pedal"];
+const OP_CREDIT = (score: number) => `MUSESCORE SCORE ${score} (PDMX) · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK`;
+const opPiece = (o: Partial<Spec> & Pick<Spec, "id" | "number" | "title" | "short" | "bwv" | "key" | "xml" | "xmlRanges" | "credit">): Spec => ({
+  collection: "ofugue",
+  dir: `bach-${o.bwv.split("/")[0]}`,
+  mutopia: 0,
+  xmlDir: "pdmx",
+  xmlByIndex: true,
+  xmlPrint: true,
+  xmlVoices: OP_VOICES,
+  voiceNames: OP_NAMES,
+  keepOrnaments: true,
+  entries: false,
+  defaultVoice: 0,
+  playable: [0, 1, 2],
+  ...o,
+});
+const ORGAN_PDMX: Spec[] = [
+  opPiece({ id: "bwv531-1", reed16: 3, number: 13, title: "Prelude and Fugue in C major, BWV 531, Prelude", short: "PRELUDE IN C MAJOR", bwv: "531/1", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[1, 40]], credit: OP_CREDIT(5244939) }),
+  opPiece({ id: "bwv531-2", reed16: 3, number: 14, title: "Prelude and Fugue in C major, BWV 531, Fugue", short: "FUGUE IN C MAJOR", bwv: "531/2", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[41, 114]], credit: OP_CREDIT(5244939) }),
+  opPiece({ id: "bwv540-1", reed16: 3, number: 15, title: "Toccata and Fugue in F major, BWV 540, Toccata", short: "TOCCATA IN F MAJOR", bwv: "540/1", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[1, 438]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
+  opPiece({ id: "bwv540-2", reed16: 3, number: 16, title: "Toccata and Fugue in F major, BWV 540, Fugue", short: "FUGUE IN F MAJOR", bwv: "540/2", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[439, 608]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
+  opPiece({ id: "bwv549-1", reed16: 3, number: 17, title: "Prelude and Fugue in C minor, BWV 549, Prelude", short: "PRELUDE IN C MINOR", bwv: "549/1", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[1, 29]], credit: OP_CREDIT(5205642) }),
+  opPiece({ id: "bwv549-2", reed16: 3, number: 18, title: "Prelude and Fugue in C minor, BWV 549, Fugue", short: "FUGUE IN C MINOR", bwv: "549/2", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[30, 88]], credit: OP_CREDIT(5205642) }),
+  opPiece({ id: "bwv569", reed16: 3, number: 19, title: "Prelude in A minor, BWV 569", short: "PRELUDE IN A MINOR", bwv: "569", key: "a", xml: "QmWhkTLwi6GrHwC5TJb1gaevLunCwMBGihWqzQJpLcWkqD.mxl", xmlRanges: [[1, 152]], xmlVoices: ["1:1", "1:2|1:3", "2:1|2:2|2:5|2:6", "3:9|3:10"], credit: OP_CREDIT(5249065) }),
+  opPiece({
+    id: "bwv572",
+    reed16: 3, // D2022: the pedal's 16′ reed (D1173's full organ, lines apart).
+    number: 20,
+    title: "Pièce d'orgue (Fantasia) in G major, BWV 572",
+    short: "PIÈCE D'ORGUE IN G MAJOR",
+    bwv: "572",
+    key: "G",
+    xml: "Qmeg5Gb6nzwY1BJBth1fWcr9R5ULvvb164h1oEWnHGrsmP.mxl",
+    xmlRanges: [[1, 203]],
+    // Très vitement 12/8 (bars 1-28), Gravement 2/2 (29-185 and on), Lentement from 186; bars 194-195 are written as half bars (2/4) in the file.
+    meters: [{ bar: 1, meter: "12/8" }, { bar: 29, meter: "2/2" }, { bar: 194, meter: "2/4" }, { bar: 196, meter: "2/2" }],
+    credit: OP_CREDIT(5157919),
+  }),
+];
+
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BWV994, ...BWV997, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_PDMX, ...ORGAN_CHORALES];
+/** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
+export const SPECS: Spec[] = (() => {
+  const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);
+  const moved = new Set(hoist.values());
+  const out: Spec[] = [];
+  for (const sp of SPECS_RAW) {
+    if (moved.has(sp.id)) continue;
+    out.push(sp);
+    const after = hoist.get(sp.id);
+    if (after) out.push(SPECS_RAW.find((x) => x.id === after)!);
+  }
+  return out;
+})();
 
 /**
  * D361: a sung part is one line, the MusicXML voice(s) carrying its words. Another voice written on its
@@ -2908,9 +3875,10 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   const hy = () => (hyp ??= hyphensOf(x.parts, s.joins));
   let base = 0;
   const placed: { fb: number; tb: number; a: number; z: number; base: number }[] = [];
-  for (const [fb, tb, skip] of s.xmlRanges!) {
+  for (const [fb, tb, skip, cut] of s.xmlRanges!) {
     const a = start(fb) + (skip ?? 0);
-    const z = end(tb);
+    // D1684: `cut` = ticks kept of the last bar (a movement's final chord sitting in the next dance's label bar, which also holds that dance's upbeat).
+    const z = cut !== undefined ? start(tb) + cut : end(tb);
     placed.push({ fb, tb, a, z, base });
     if (s.xmlByIndex && s.xmlPrint) for (let i = fb; i <= tb; i++) bars.push({ n: bars.length - (s.xmlPickup ? 1 : 0) + 1 + (s.xmlBarBase ?? 0), on: Math.max(x.measures[i - 1].on, a) - a + base });
     else if (s.xmlByIndex) for (let i = fb; i <= tb; i++) bars.push({ n: i - first + 1 + (s.xmlBarBase ?? 0), on: x.measures[i - 1].on - a + base });
@@ -2985,7 +3953,7 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   }
   if (lost.size) throw new Error(`${s.id}: MusicXML layers ${[...lost].join(", ")} not in ${(s.xmlVoices ?? []).join(", ")}`);
   const a0 = start(s.xmlRanges![0][0]);
-  const meter = [...x.measures].filter((m) => m.on <= a0 && m.time).at(-1)?.time ?? x.meter;
+  const meter = s.xmlMeter ?? [...x.measures].filter((m) => m.on <= a0 && m.time).at(-1)?.time ?? x.meter;
   let shaped = voices.map(sortVoice);
   if (s.foldTrills)
     shaped = shaped.map((v) => {
@@ -3114,10 +4082,11 @@ const ticks = (f: string) => {
   return Math.round((n / d) * 4 * TPQ);
 };
 
-export function readLy(path: string, score = 0, asWritten = true, signSplitsTie = false, markupOrnaments = false): LyScore {
+export function readLy(path: string, score = 0, asWritten = true, signSplitsTie = false, markupOrnaments = false, skipKeepsDur = false): LyScore {
   const args = ["-I", `${ROOT}tools/touch/lily_json.py`, path, String(score)];
   if (asWritten) args.push("--as-written");
   if (signSplitsTie) args.push("--sign-splits-tie");
+  if (skipKeepsDur) args.push("--skip-keeps-dur");
   if (markupOrnaments) args.push("--markup-ornaments");
   return JSON.parse(execFileSync("python3", args, { encoding: "utf8", maxBuffer: 64 << 20 }));
 }
@@ -3183,7 +4152,7 @@ const KERN_SIGN: Record<string, string> = { "trill-mark": "T", trill: "T", start
 
 export function readPiece(s: Spec): Read {
   const dir = s.lyDir ? `${SRC}${s.dir}/${s.lyDir}/` : `${SRC}${s.dir}/mutopia/${s.mutopia}/`;
-  const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1", s.markupOrnaments ?? false) : null;
+  const ly = s.ly ? readLy(`${dir}${s.ly}`, s.score ?? 0, !s.unfold, s.signSplitsTie ?? process.env.SIGN_SPLITS_TIE === "1", s.markupOrnaments ?? false, s.skipKeepsDur ?? false) : null;
   const m = s.mid ? readMidi(readFileSync(`${dir}${s.mid}`)) : null;
   const k = m ? TPQ / m.division : 1;
   const cutBars = (on: number): number | null => {
@@ -3539,6 +4508,9 @@ for (const [id, ex] of BWV582_TABLE) AOF_TABLE.set(id, ex);
 /** D1129: and the St Anne fugue's (data/touch/552-entries.txt: its three subjects, subject 1's returns in sections II and III). */
 export const BWV552_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/552-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
 for (const [id, ex] of BWV552_TABLE) AOF_TABLE.set(id, ex);
+/** D1835: and the English Suite preludes 2, 4, 5 (data/touch/suites-entries.txt: the subject and its returns, read off the notes). */
+export const SUITES_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/suites-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
+for (const [id, ex] of SUITES_TABLE) AOF_TABLE.set(id, ex);
 export function tableEntries(
   id: string,
   piece: { tpq: number; meter: string; bars: { n: number; on: number }[]; length: number; voices: Note[][]; key: string },
@@ -3847,8 +4819,34 @@ export function rhythmFromMidi(s: Spec, r: Read, at: NonNullable<Spec["rhythmFro
   return moved;
 }
 
-export function build(s: Spec) {
-  const r = s.xml ? readXmlPiece(s) : readPiece(s);
+/**
+ * Voice split, round 2 (D2011): a piece whose edition does not follow its lines (a staff holding two lines, a part with block
+ * chords) is re-split after the build, note by note: tools/touch/voice-resplit.json names each such piece's lines and the lines a player takes, and
+ * tools/touch/voice-resplit/<id>.json gives each note's line (its codes, the notes of all the built voices in RESPLIT_ORDER; 10 + v a chord tone sounding
+ * as line v's band-only note, D1144). Written and checked by tools/touch/voice-resplit.ts: no note added or left out.
+ */
+const RESPLIT: Record<string, { names: string[]; playable?: number[]; defaultVoice?: number }> = existsSync(new URL("./voice-resplit.json", import.meta.url)) ? JSON.parse(readFileSync(new URL("./voice-resplit.json", import.meta.url), "utf8")) : {};
+export const RESPLIT_PROBE = { off: false };
+export const RESPLIT_ORDER = (p: { n: Note; vi: number }, q: { n: Note; vi: number }) => p.n[0] - q.n[0] || q.n[2] - p.n[2] || q.n[1] - p.n[1] || p.vi - q.vi;
+function resplit(s: Spec, r: Read): void {
+  const cfg = RESPLIT[s.id];
+  const all = r.voices.flatMap((v, vi) => v.map((n) => ({ n, vi }))).sort(RESPLIT_ORDER);
+  const { codes } = JSON.parse(readFileSync(new URL(`./voice-resplit/${s.id}.json`, import.meta.url), "utf8")) as { codes: number[] };
+  if (codes.length !== all.length) throw new Error(`${s.id}: the re-split has ${codes.length} notes, the build ${all.length}`);
+  const out = cfg.names.map(() => [] as Note[]);
+  all.forEach(({ n }, i) => {
+    const c = codes[i];
+    const banded = c >= BAND_CODE;
+    if (banded) BAND_ONLY.add(n);
+    out[banded ? c - BAND_CODE : c].push(n);
+  });
+  r.voices = out.map(sortVoice);
+}
+
+export function build(s0: Spec) {
+  const rs = RESPLIT[s0.id];
+  const s: Spec = rs && !RESPLIT_PROBE.off ? { ...s0, voiceNames: rs.names, playable: rs.playable, defaultVoice: rs.defaultVoice } : s0;
+  const r = s0.xml ? readXmlPiece(s0) : readPiece(s0);
   if (s.fixes) applyFixes(r, s.fixes);
   if (s.endAtLastNote) r.length = Math.max(...r.voices.flat().map((n) => n[0] + n[1]));
   if (s.canonJoin) {
@@ -3859,6 +4857,7 @@ export function build(s: Spec) {
   if (s.mutopiaSigns) applyMutopiaSigns(s, r);
   if (s.rhythmFromMidi) rhythmFromMidi(s, r, s.rhythmFromMidi);
   if (s.ret) applyReturn(r, s.ret);
+  if (rs && !RESPLIT_PROBE.off) resplit(s, r);
   // D1129: the metre changes (Spec.meters), each at its bar's tick; the first is the piece's meter.
   const meters = s.meters?.map((m) => {
     const on = r.bars.find((b) => b.n === m.bar)?.on;
@@ -3887,7 +4886,8 @@ export function build(s: Spec) {
     voiceNames: s.voiceNames,
     voices: r.voices,
     entries,
-    keys: (entries.length ? entries : cadences).map((e) => ({ on: e.on, key: e.key })).sort((a, b) => a.on - b.on),
+    // D1835: the three English Suite preludes keep their keys from the cadences, as committed (their entries are the subject's returns only)
+    keys: (entries.length && !SUITES_TABLE.has(s.id) ? entries : cadences).map((e) => ({ on: e.on, key: e.key })).sort((a, b) => a.on - b.on),
     spell: r.spell,
     sections: [{ name: "Whole", fromBar: r.bars[0]?.n ?? 1, toBar: r.bars.at(-1)?.n ?? 1, from: 0, to: r.length }],
     cadences,
@@ -3960,8 +4960,9 @@ export function build(s: Spec) {
   // D1088: the doubling instruments, band-only voices of the voices they double, on an instrument of their own, `doublingDb` under the voices.
   const gain = Math.round(10 ** (-(s.doublingDb ?? 6) / 20) * 1000) / 1000;
   for (const [di, d] of (s.doublings ?? []).entries()) band.push({ of: d.of, notes: r.doubled![di], as: { seat: f.voices.length + di, gain } });
-  // D1173: the pedal's 16′ reed on its own seat (Spec.reed16).
-  if (s.reed16 !== undefined) band.push({ of: s.reed16, notes: r.voices[s.reed16].map((n) => [n[0], n[1], n[2] - 12, n[3] - 7] as Note), as: { seat: f.voices.length + (s.doublings?.length ?? 0), gain: 1 } });
+  // D1173: the pedal's 16′ reed on its own seat (Spec.reed16). D2022: within the stop's compass (its lowest pipe C, 16′:
+  // midi 24); a pedal note under the pedalboard's C (572's low B) is left to the plenum, never moved an octave.
+  if (s.reed16 !== undefined) band.push({ of: s.reed16, notes: r.voices[s.reed16].filter((n) => n[2] - 12 >= 24).map((n) => [n[0], n[1], n[2] - 12, n[3] - 7] as Note), as: { seat: f.voices.length + (s.doublings?.length ?? 0), gain: 1 } });
   const g = ornaments.length ? { ...f, ornaments } : f;
   return { f: band.length ? { ...g, bandVoices: band } : g, agree: r.agree, unplayed: r.unplayed ?? [], ornLost: (r.orn?.length ?? 0) - ornaments.length };
 }

@@ -1,0 +1,19 @@
+[
+ {
+  "id": 689,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=689",
+  "title": "Erbarm dich mein, o Herre Gott",
+  "opus": "BWV 721",
+  "source": "Bach-Gesellschaft Edition OrgelWerke Bd 4. 1893",
+  "license": "Creative Commons Attribution-ShareAlike 2.5",
+  "maintainer": "Gérard Gréco",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV721/bwv721/bwv721.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV721/bwv721/bwv721.mid"
+  ],
+  "kept": [
+   "bwv721.ly",
+   "bwv721.mid"
+  ]
+ }
+]

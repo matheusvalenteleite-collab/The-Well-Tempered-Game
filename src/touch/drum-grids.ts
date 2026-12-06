@@ -273,6 +273,41 @@ export const GRIDS: Readonly<Record<string, GridStyle>> = {
     kit: "tr909",
     share: 2.09,
   },
+  // D1814, MINIMAL (BERLIN MINIMAL's): a sparse four on the floor, a dry closed hat on the off-beat, a rim click and a soft clap on 4 only.
+  minimal: {
+    duple: g(4, 4, { kick: "#... #... #... #...", hat: "..x. ..x. ..x. ..x.", rim: ".... .... .... ..o.|.... ..o. .... ....", clap: ".... .... .... o..." }),
+    triple: g(3, 4, { kick: "#... #... #...", hat: "..x. ..x. ..x.", rim: ".... .... ..o." }),
+    compound: g(4, 3, { kick: "#.. #.. #.. #..", hat: ".x. .x. .x. .x.", rim: "... ... ... ..o" }),
+    bpm: [118, 130],
+    climax: "open",
+    fill: "machine",
+    kit: "tr909",
+    share: 1.7,
+    send: 0.05,
+  },
+  // D2006 (D1898), ACID (MINIMAL's): a four on the floor, the dry off-beat hat, a sparse rim (the dub throw), no clap.
+  acid: {
+    duple: g(4, 4, { kick: "#... #... #... #...", hat: "..x. ..x. ..x. ..x.", rim: ".... ..o. .... .o..|.... ..o. ..o. ...." }),
+    triple: g(3, 4, { kick: "#... #... #...", hat: "..x. ..x. ..x.", rim: ".... ..o. ...." }),
+    compound: g(4, 3, { kick: "#.. #.. #.. #..", hat: ".x. .x. .x. .x.", rim: "... ..o ... .o." }),
+    bpm: [118, 130],
+    climax: "open",
+    fill: "machine",
+    kit: "tr909",
+    share: 1.5,
+    send: 0.12,
+  },
+  // D1815, DETROIT (DETROIT TECHNO's): the 909's four on the floor, claps on 2 and 4, open hat off the beat, closed sixteenths, a shaker-like ghost.
+  detroit: {
+    duple: g(4, 4, { kick: "#... #... #... #...", clap: ".... X... .... X...", openhat: "..x. ..x. ..x. ..x.", hat: "o.-. o.-. o.-. o.-." }),
+    triple: g(3, 4, { kick: "#... #... #...", clap: ".... X... ....", openhat: "..x. ..x. ..x." }),
+    compound: g(4, 3, { kick: "#.. #.. #.. #..", clap: "... X.. ... X..", openhat: "..x ..x ..x ..x" }),
+    bpm: [122, 134],
+    climax: "crash",
+    fill: "machine",
+    kit: "tr909",
+    share: 2.0,
+  },
   // DRUM'N'BASS (jungle): the two-step at 170 (the kick on 1 and the and of 3, the snare on 2 and 4), the ghosts, the
   // second bar's broken kick; the club kit read fast. FITS duple and compound (its 12/8 a half-time two-step); in a
   // triple metre it plays a squeezed form and is not marked FITS.

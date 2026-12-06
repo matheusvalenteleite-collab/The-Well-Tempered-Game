@@ -6,6 +6,7 @@
 import type { TouchFugue } from "../../touch/fugue.ts";
 import { presetById, slotOf, type Preset } from "../../touch/sound.ts";
 import { TRIO_ID, trioLayout } from "../../touch/trio.ts";
+import { bandBy } from "../../touch/band/picks.ts";
 
 /** Each patch an offered sound plays, in plain words. */
 export const PATCH_NAMES: Readonly<Record<string, string>> = {
@@ -106,7 +107,7 @@ export function seatsOf(presetId: string, f: Pick<TouchFugue, "voices"> & { id?:
   const p: Preset = presetById(presetId);
   const n = f.voices.length;
   // D578: a piece's own line-up (Preset.pieces).
-  const by = p.id === TRIO_ID ? trioLayout(f).slots : ((f.id ? p.pieces?.[f.id]?.[n] : undefined) ?? p.by?.[n]);
+  const by = p.id === TRIO_ID ? trioLayout(f).slots : ((f.id ? p.pieces?.[f.id]?.[n] : undefined) ?? bandBy(p, n));
   return f.voices.map((_, v) => {
     if (by) {
       const s = by[Math.min(v, by.length - 1)];

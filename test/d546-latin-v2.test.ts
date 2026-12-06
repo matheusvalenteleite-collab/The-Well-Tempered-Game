@@ -47,8 +47,8 @@ test("D546-D548: the instruments the study signs for each band, top down", () =>
   const top = (id: string, n: number) => presetById(id).by![n]!.map(([pt]) => PATCHES[pt].sample ?? "synth");
   assert.deepEqual(top("salsa", 5), ["brassTrumpet", "brassTrombone", "brassTrombone", "choroGuitar", "jazzBass"]);
   assert.deepEqual(top("salsa", 3), ["brassTrumpet", "brassTrombone", "jazzBass"]);
-  assert.deepEqual(top("bossaNova", 5), ["bossaAltoFlute", "synth", "bossaSax", "bossaGuitar", "jazzBass"]);
-  assert.deepEqual(top("bossaNova", 2), ["bossaAltoFlute", "bossaGuitar"]);
+  assert.deepEqual(top("bossaNova", 5), ["bossaSax", "synth", "bossaAltoFlute", "bossaGuitar", "jazzBass"]);
+  assert.deepEqual(top("bossaNova", 2), ["bossaSax", "bossaGuitar"]);
   assert.deepEqual(top("chorinho", 5), ["trialFlute", "trialClarinet", "rockGuitar", "choroGuitar", "choroGuitar"]);
   assert.deepEqual(top("chorinho", 2), ["rockGuitar", "choroGuitar"]);
   // The articulations: the brass's bite, the tres's and the bandolim's courses, the bandolim's tremolo, the Suitcase's pan.

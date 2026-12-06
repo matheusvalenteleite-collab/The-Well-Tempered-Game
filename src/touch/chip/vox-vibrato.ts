@@ -38,7 +38,7 @@ function buffers(ctx: BaseAudioContext, part: keyof typeof VOX_VIBRATO, i: numbe
  * The vibrato on a sung note from `from` (s) to `end`: into every recording's detune (`det`) and the note's level (`level`, a gain param
  * at 1); false where the singer has no curves (the caller's sine stands in).
  */
-export function voxVibrato(ctx: BaseAudioContext, bag: Bag, part: string | undefined, seed: number, det: AudioParam[], level: AudioParam | null, from: number, end: number, lfos: AudioScheduledSourceNode[]): boolean {
+export function voxVibrato(ctx: BaseAudioContext, bag: Bag, part: string | undefined, seed: number, det: AudioParam[], level: AudioParam | null, from: number, end: number, lfos: AudioScheduledSourceNode[], depthMul = 1): boolean {
   const curves = part ? VOX_VIBRATO[part as keyof typeof VOX_VIBRATO] : undefined;
   if (!curves?.length) return false;
   const i = Math.abs(Math.round(seed)) % curves.length;
@@ -53,6 +53,7 @@ export function voxVibrato(ctx: BaseAudioContext, bag: Bag, part: string | undef
     s.loopStart = 1;
     s.loopEnd = buf.duration;
     const g = bag.add(ctx.createGain());
+    g.gain.value = depthMul;
     s.connect(depth);
     depth.connect(g);
     for (const p of to) g.connect(p);

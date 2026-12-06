@@ -97,3 +97,28 @@ Uncertainties on this table (all for a score check, not for guessing): (1) the s
 - **The 14 strong candidates.** Each needs a score check before its table can be written (the screen gives positions, not subjects): roughly half a session each, 7 sessions, much cheaper in Sonnet than Opus if the score is provided. Weak band: leave, unless the owner names pieces.
 - **Order.** Wiring + 852 first (the owner's example), then 889 (verified, two voices, small), then WTC I 11, 14, WTC II 24, 10, 8 and the English Suite openers.
 - **Do not** add notes or words in play; entries only mark existing notes.
+
+## 5. Verdicts on the 14 strong candidates and BWV 889 (Kittel 2, 5 Dec 2026, D1830-D1834)
+
+Method and limit: no printed score is available to a session, so each verdict rests on the notes in `data/wtc/preludes.json` and `data/touch/more-bach.json`: the opening figure, searched in every strand for exact and inverted returns (at most one interval wrong), with the entry's bar and beat. **Please check the starred ones against your score.**
+
+**Entered in the game (tables in `data/touch/prelude-entries.txt`, "HEAR THE SUBJECT" and entry marks switch on as for 852):**
+
+| Piece | Verdict | Subject and entries (bar+beat, 1 = first beat) |
+|---|---|---|
+| WTC II 20 A minor, BWV 889 | confirmed (D1830) | Subject right hand b.1 (beat 1.5), 3.9 quarters. Left hand b.2 (two octaves down), RH b.4 (a fifth up), LH b.5, LH b.8, RH b.9 (modified), LH b.11, RH b.13, then inverted LH b.17, RH b.18, RH b.25, LH b.26, RH b.31. 13 entries. |
+| WTC II 8 D♯ minor, BWV 877 | confirmed (D1831) | One-bar subject RH b.1 (4 quarters); LH b.2 (octave down), RH b.11 (a fifth up), LH b.12, LH b.28, RH b.29; head only (8 notes) RH b.19 beat 3 and b.34 beat 3.5. 8 entries. |
+| WTC II 10 E minor, BWV 879* | likely (D1832) | Two-bar subject RH b.1 (after a quaver rest), LH b.3, RH b.5, RH b.9 (a fifth up), LH b.11, RH b.13, LH b.19. 7 entries. |
+| WTC II 11 F, BWV 880* | partly (D1833) | An opening line that recurs: S b.1, S b.11, T b.12 (rhythm altered), S b.17 (a fifth down), T b.27, T b.29 (altered), B b.47, S b.57, S b.67. Not a fugal exposition (the other voices of b.1-3 do not answer it at once): a prelude with a returning subject. 9 entries. |
+
+**Rejected:** WTC I 2 C minor, WTC I 10 E minor (figuration; the "links" are cadential passages only); BWV 827 Partita 3 Fantasia (the opening figure returns nowhere in another strand, so the screen's links were sequences); English Suite 6 BWV 811 prelude (the opening line returns only once, b.19).
+
+**Doubtful, left without a table:** WTC I 11 F, WTC I 14 F♯ minor, WTC II 24 B minor (a periodic or sequential motif: the matches could be one figure repeated by sequence, not subject entries; needs your score).
+
+**Confirmed in the notes, not yet wired (the suites are built by a different pipeline, `tools/touch/more-bach.ts`, and the BACKLOG item restructuring MORE BACH and splitting the two-staff suites into real voices is open; entries for them should be written after that split):**
+- English Suite 2, BWV 807 prelude: head (RH, 8 notes) returns RH b.1, 19, 47, 110, 156 (ritornello, same pitch) and imitated in LH b.2, 4, 20, 51, 60, 82, 91, 113, 129, 160 (octave and double octave below, a fifth in places): ritornello with imitation.
+- English Suite 4, BWV 809 prelude: scale-subject RH b.1 (beat 1.25); LH b.2, RH b.5 (a fifth up), LH b.6, RH b.10 (octave up), b.12, 14, 27; and again b.89-102: an invention-like fugal prelude.
+- English Suite 5, BWV 810 prelude: head RH b.1; RH b.3 (a fourth up), b.20 (octave up), b.92; LH b.7, 36, 94, 123, 152: fugal returns, likelier ritornello-like.
+- BWV 906-1 (Fantasia): already has a table (`data/touch/906-998-entries.txt`, D780: its falling-chord motive, 15 entries); nothing to add.
+
+**Update (D1835-D1838): English Suites 2, 4, 5 now wired.** The three preludes are two-part writing (see SUITE-VOICE-SPLIT.md D1835), so no split was needed; their entries are in `data/touch/suites-entries.txt`, registered in `tools/touch/more-bach.ts`: BWV 807-1, 20 entries (subject RH b.1 beat 1.5, 2.75 quarters; LH b.2, b.4 and on; the right hand's same-pitch returns at b.19, 47, 110, 156 are its ritornello); BWV 809-1, 24 entries (13-note scale subject RH b.1, LH b.2, then at b.5-14, 27-28, 70-79, 89-106; the b.x beat 3.25 entries are the subject entering mid-bar); BWV 810-1, 11 entries (8-note head RH b.1, LH b.7, then b.20-152). Entries marked `mod` have one interval different. Machine reading only: please check against your score.

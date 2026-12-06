@@ -9,6 +9,27 @@ sound change ships without the owner listening; classical instruments play only 
 tied to the score; the bass stays audible). Plan and show prototypes (listening pages) before building.
 
 
+## LIVE GOAL (owner, 6 Dec 2026): good articulation for every important piece
+
+Standing aim: every important piece gets researched articulation, not only notes and lengths. Coverage today (estimates): Mass 50%, WTC fugues 45%, Art of Fugue 40%, organ fugues 35%, Inventions/Sinfonias/Duets 30%, WTC preludes with figure rules 30%, other preludes 15%, everything else 10%. 460 of 545 MORE pieces have notes and lengths only. The gap is per-instrument tables, which exist only for harpsichord, piano and organ. Cheapest first step: switch layer-2 "by the music" articulation on for all fugues. Proposed order: Goldberg, suites, Musical Offering, organ chorale books. Map: docs/PIECE-KNOWLEDGE-REPORT.md.
+
+## TOP ITEM (coordinator, 6 Dec 2026): three sounds fail the lift study's own clarity checks with no lift at all
+
+The second per-instrument lift page (docs/reviews/study-ornaments-lift/L4-performers-lift-plan.md; checks in
+tools/touch/listening-session/lift-family-2/CHECK.md, commit 2c33bd56) rendered each sound plain (clip A) and checked every voice.
+- **GUITAR QUARTET** (guitarQuartet): the alto alone is clear in 39 of 50 notes (needs 90%); 42/48 in another 4-voice fugue.
+- **SOLO VOICES** (soloVoices): each voice alone is clear in only 9-22 of its 25-53 notes; the lines mask one another; **the bass is not audible**.
+- **BACH BRASS** (bachBrass): the bass is masked (clear in 13 of 45 notes).
+**Possible rule break in the live game:** solo voices and Bach brass may break "the bass stays audible" (CLAUDE.md). Confirm on
+the live mix first (these were study renders); a level refit that fixes that rule may ship without the owner listening.
+Their lift page waits until these sounds pass.
+
+## SECOND ITEM (owner, 6 Dec 2026, D1969): the chip sound is harsh and fatiguing
+
+On the chip lift page the owner chose no lift and called the lift "too coarse, nagging to the ear", "and so is the whole chip
+sound". Make the chip timbre gentler (CLASSIC CHIP first; check its relatives). The owner hears it on a listening page before
+anything ships.
+
 ## PRIORITY ORDER (the owner and the coordinator, 1 Dec 2026, late evening; supersedes the tracker's order)
 
 The owner: "i made the other account focus solely on GUITAR ENSEMBLE for now (the successor of BOSSA NOVA, MUZAK was put to low or
@@ -38,6 +59,7 @@ HARP and BACH BRASS. you decide the rest of the order with the things i haven't 
   12. Prelude II/1's plucked bass on a sustaining instrument (an A/B).
   Then the gesture batches still to come (voices and winds; brass, organ, harpsichord, piano), and the USER'S MANUAL.
 - Open for the owner: the harpsichord, slim or full.
+- Open for the owner (D1880, 6 Dec): the harp's damping, A today / B rings with clashes stopped / C resonant; page https://claude.ai/artifact/WC1LsUPaYN9zWoXC1dmdE8, report docs/reports/INSTRUMENT-NEXT.md.
 
 ## Across the project
 
