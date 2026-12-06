@@ -49,3 +49,4 @@ The owner, going to bed: "coordinate a lot of work nonstop across the night". Ho
 - 07:30 UTC: Praetorius stopped (past 150k). Next item, solo PIANO modern articulation, needs a fresh Opus session and the owner's yes; handoff in INSTRUMENT-NEXT.md.
 - 07:40 UTC: merged Forkel 2's Leipzig chorales 651-668 (653b skipped, no source); full checks + overlap ok. Share-alike on 652, 655, 656, 658-668. Hymn voice unsettled on 655, 657, 664, 668.
 - 07:41 UTC: owner "yes piano": Türk (Opus) started on the solo PIANO's modern articulation, branch claude/instrument-piano, D1881-D1889; Praetorius archived. Opus count: CPE Bach + Türk = 2.
+- 07:44 UTC: morning brief sent to the owner; night check-in task deleted. Night shift ends.
