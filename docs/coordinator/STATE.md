@@ -1,4 +1,26 @@
-# State of play (coordinator; read this first). CPE Bach 2 (session_01G74UPEztcbcKAUZ7S5E1eP), updated 5 Dec 2026 ~18:45
+# State of play (coordinator; read this first). Updated 6 Dec 2026 ~12:15 by CPE Bach 2 at handover to a Sonnet coordinator.
+
+## 6 Dec ~13:00: SONNET COORDINATOR REVERTED (owner). Coordinator is Opus again (CPE Bach 4, session_01G74UPEjH1SfMRsWSjm8SrS). Three Opus sessions now run with the owner's permission: coordinator + two study leads. Sonnet CPE Bach 3 stopped; its builder Telemann (session_01G74UPF3LTTYyJwUGv4yBJe: BWV on the 48's cards + retirements) continues and reports to the coordinator. Study lead 2 posted its plan; 4 Sonnet helpers running.
+
+## HANDOVER 6 Dec ~12:15 (owner approved restructure: "yes")
+**Why:** the owner felt the review lost focus ("i'm not even sure of what's going on") and that instrument work leaked into the review (free breath sent to the review lead: MISSES.md). Restructure:
+1. **Review lead** (Opus, session_01G74UPEN3pF7Xu5qhsN9CsT, branch claude/rules-controls-review, D1951-D1960): DEEP STUDIES ONLY: legato (WP8 thumbs + p2: slides mixed with hand-overs) first, then scoring (WP11), then quality standard + defaults (WP12). Own Sonnet research helpers. No admin, building, listening pages, rows, BWV, Atlas. Status file docs/reviews/STUDIES-STATUS.md on its branch.
+2. **Second study lead** (Opus, branch claude/study-ornaments-lift, D1961-D1970): ornaments/trills (WP9) + lift (WP10). Brief quotes the owner verbatim.
+3. **Coordinator steps down to Sonnet** (this handover) to keep the two-Opus cap. The coordinator holds EVERYTHING ELSE, done by Sonnet builders it checks (max two builders):
+   - BWV numbers back on the 48's cards (invented name + BWV; replace the no-BWV test). CLAUDE.md already says so.
+   - Retire: recordings/save-performance mechanics (preset save later, low priority), the "band follows" lesson, the f5 tool (LISTEN replaces it). Drop f3 ("easier to harder").
+   - Decision rows D1951-D1960 + the 18 accepted lines of the rules page (BACKLOG top sections, verbatim).
+   - Atlas TABS build (builder 2, under the review lead until it finishes; then reports to the coordinator).
+   - Band room (C) ships in the next deploy (owner: "yes C"). Free breath (B): PARKED as instrument work ("oboe a bit like a player, traverso less, right direction").
+   - Forkel 3 merge (blocked: re-run full tier, re-sum totals in test/d640-all-pieces and test/d1672-more-browse; FORKEL3-HANDOFF.md). Check jazzVibes `down: 5` (24f2c587) vs dev `down: 4` at src/touch/sampled.ts:1025.
+   - Naumann blocked asking to pip install homr/oemer + fetch Audiveris: decide.
+   - MINIMAL into the picker.
+   - Re-enable later: Glimpses + Film crew triggers (disabled for the review push). Paused: Atlas phase 4, Forkel 2, Forkel 3, Couperin.
+4. **One status page** for the owner: https://claude.ai/artifact/WBhttD2GFEpZ8Ya2FDUF3N (source docs/coordinator/studies-status.html): each study, holder, findings, what needs him. Republish from the two leads' status files.
+**Rules learned (MISSES.md):** before delegating, check the job fits the session's remit (review vs instrument work). Every instrument vote needs at least a minimal machine-checked listening page. Briefs carrying the owner's ideas quote him verbatim, summary on top only.
+**Never touch** the owner's academic "Desk:" scheduled tasks.
+**Owner owes:** instrument review page (after listening), gestures page https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz.
+
 
 - 5 Dec ~19:05: Owner CANCELLED the Contrapunctus 14 project (D1643); FUGUE generator stopped, to archive once it confirms its push. FIGURE RULES approved as players' default (D1642): Agricola 2 (Sonnet, session_01G74UPCvQAvULmQfjRr25aw) builds + releases 3.86. Next free D1660.
 

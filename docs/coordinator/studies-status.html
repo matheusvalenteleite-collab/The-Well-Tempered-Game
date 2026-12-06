@@ -1,0 +1,85 @@
+<title>Game Studies Status</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE work: a status document the owner opens any time
+   IDEA a central bank bulletin: one ruled table of studies, verdict first
+   PICTURE the study track: each study as a row of stages, the current one marked
+   COLOUR white, ink, deep teal for "now", rule grey
+   TYPE Libre Caslon Text titles + Inter text
+   LAYOUT title and one-line answer across the top, the track full width, then a card per study */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6eaeb);--mute:light-dark(#5b6168,#9aa4a8);--rule:light-dark(#d9dde0,#26343a);--teal:light-dark(#0b5d63,#5fc2c9);--tint:light-dark(#eef5f5,#13262a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,46px)/1.08 "Libre Caslon Text",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:400 26px/1.15 "Libre Caslon Text",Georgia,serif;margin:0 0 6px}
+.lede{font-size:18px;max-width:62ch;margin:0}
+.upd{color:var(--mute);font-size:14px;margin-top:10px}
+.track{display:grid;gap:18px;margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid var(--rule);padding-top:14px}
+.row b{font-weight:600}
+.row small{display:block;color:var(--mute);font-size:14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.st{flex:1 1 7em;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;font-size:14px;color:var(--mute)}
+.st.now{background:var(--teal);border-color:var(--teal);color:var(--bg);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:20px}
+.card{border:1px solid var(--rule);border-radius:8px;padding:20px}
+.who{color:var(--mute);font-size:14px;margin:0 0 14px}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:8px 14px}
+dt{color:var(--mute);font-size:14px}
+dd{margin:0}
+.need{background:var(--tint);border-radius:6px;padding:10px 12px}
+blockquote{margin:6px 0 0;padding-left:12px;border-left:3px solid var(--teal);color:var(--mute);font-size:15px}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:8px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Studies status</h1>
+<p class="lede">Two deep studies of the game run at once. Nothing needs you yet: both leads are writing their plans.</p>
+<p class="upd">Updated 6 December, 12:45. Kept current by the coordinator.</p>
+
+<div class="track">
+  <div class="row"><div><b>Legato</b><small>Study lead 1</small></div>
+    <div class="steps"><span class="st now">Plan</span><span class="st">Research</span><span class="st">Findings</span><span class="st">Your choice</span></div></div>
+  <div class="row"><div><b>Scoring</b><small>Study lead 1, after legato</small></div>
+    <div class="steps"><span class="st">Plan</span><span class="st">Research</span><span class="st">Findings</span><span class="st">Your choice</span></div></div>
+  <div class="row"><div><b>Quality standard and defaults</b><small>Study lead 1, after scoring</small></div>
+    <div class="steps"><span class="st">Plan</span><span class="st">Research</span><span class="st">Findings</span><span class="st">Your choice</span></div></div>
+  <div class="row"><div><b>Ornaments and trills</b><small>Study lead 2</small></div>
+    <div class="steps"><span class="st now">Plan</span><span class="st">Research</span><span class="st">Findings</span><span class="st">Your choice</span></div></div>
+  <div class="row"><div><b>Lift</b><small>Study lead 2</small></div>
+    <div class="steps"><span class="st now">Plan</span><span class="st">Research</span><span class="st">Listening page</span><span class="st">Your choice</span></div></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cards">
+<div class="card">
+  <h2>Study lead 1: how the player shapes the line</h2>
+  <p class="who">The former rules reviewer, now on studies only. Each study has its own research helpers.</p>
+  <dl>
+    <dt>Now</dt><dd>Legato: slides mixed with hand-overs, and the thresholds of the thumbs' gestures.
+      <blockquote>"two mechanics are doing a single job: legato … i wish this idea was given some deep thought"</blockquote></dd>
+    <dt>Then</dt><dd>Scoring, then a quality standard and the game's defaults.</dd>
+    <dt>Found so far</dt><dd>Plan being written.</dd>
+    <dt>Needs you</dt><dd class="need">Nothing yet.</dd>
+  </dl>
+</div>
+<div class="card">
+  <h2>Study lead 2: ornaments and lift</h2>
+  <p class="who">New, started today. Its own research helpers.</p>
+  <dl>
+    <dt>Ornaments</dt><dd>Why ornaments end up as a dull mordent, why spins are rare, why long trills tire, and how to return to a trill midway.
+      <blockquote>"why does this still not sound like a performance by a great harpsichordist"</blockquote></dd>
+    <dt>Lift</dt><dd>Subtler ways to reach lift's purpose, ending in a listening page of 3 to 5 fugues: without lift, with it, on your voice only, and the subtler kinds.</dd>
+    <dt>Found so far</dt><dd>Plan being written.</dd>
+    <dt>Needs you</dt><dd class="need">Nothing yet. The lift page comes to you only after a machine check.</dd>
+  </dl>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<p class="upd">Everything else (BWV numbers on the cards, the retirements, the Atlas, band room, listening pages) is held by the coordinator, not by the studies. Instrument work stays separate and parked.</p>
+</div></section>

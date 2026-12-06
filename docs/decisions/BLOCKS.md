@@ -75,3 +75,8 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec ~10:40 (coordinator, CPE Bach 2):** D1924 and D1930-D1932 for Atlas (instrument review facts: provenance, specs, prominence, default counts). D1933-D1937 claimed for the Opus instrument reviewer. D1938-D1942 claimed for the Opus rules reviewer. Next free: D1943.
 **6 Dec ~10:30 (coordinator, CPE Bach 2):** D1943-D1950 for Forkel 3 (imports, claude/batch4b-imports). Next free: D1951.
 **6 Dec (Atlas):** D1920-D1921 used (Game Atlas phase 1: generated instruments catalogue + freshness test). D1922-D1923 used (Atlas phase 2: pieces). D1924 and D1930-D1932 used (instrument review). Next free in Atlas block: D1925-D1929.
+**6 Dec ~11:35 (coordinator, CPE Bach 2):** D1951-D1960 claimed for the review sub-coordinator (WP1/WP4, branch claude/rules-controls-review). Next free: D1961.
+**6 Dec (review builder):** D1951-D1960 entered in docs/decisions/D1900-D1999.md. Next free: D1961.
+**6 Dec ~12:10 (coordinator, CPE Bach 2):** D1961-D1970 claimed for the ornaments + lift study lead (Opus, branch claude/study-ornaments-lift). Next free: D1971.
+**6 Dec (Atlas desktop, builder 2):** D1971 used (desktop Tabs Atlas, claude/atlas-desktop). Next free: D1972.
+**6 Dec (legato study lead, claude/rules-controls-review):** D1972-D1975 used (legato pair, slide ornaments kept, neither join judged, consort buttons). Next free: D1976.

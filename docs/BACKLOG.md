@@ -3,6 +3,119 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec: BWV numbers back on the 48; f3 dropped; free breath in the right direction (filed by CPE Bach)
+
+The owner, verbatim: "bwv back. drop easier to harder. the oboe sounds like a player a bit, the traverso a bit less, but both are in the right direction."
+- **tn:** show the BWV number (small) beside each WTC piece's invented name; the CLAUDE.md wall becomes "WTC pieces carry an invented name, with the BWV shown too".
+- **f3:** dropped (no easier-to-harder voice path).
+- **Free breath (B):** approved in direction; the oboe is close, the traverso needs more work toward a real player. Refine both; a new listening page before any change to it ships. **Instrument work, NOT the review's** (owner, 6 Dec: review and instrument work stay separate). Parked until an instrument session is started.
+
+---
+
+## Owner, 6 Dec, band room (C) approved (filed by CPE Bach)
+
+On the free breath / band makes room listening page (https://claude.ai/artifact/EbLEr82kV3NLkAUE7QxjSr), the owner, verbatim: "band makes room sounds promising. yes C." Confirms D1896; ships with the next deploy (it is in dev, not in 3.88). Free breath (B) not yet answered.
+
+---
+
+## Owner, 6 Dec, Atlas layout chosen: TABS (filed by CPE Bach)
+
+The owner, verbatim: "i love the TABS atplas prototype, go on." Prototype: https://claude.ai/artifact/W34Er6azg26sP8pq1jzc78. Build the desktop Atlas on the Tabs layout; phone later.
+
+---
+
+## Owner, 6 Dec, answers on the plain-English explain page (verbatim, filed by CPE Bach)
+
+Page: https://claude.ai/artifact/UW5xJ2EffZqinYt43C9TRj.
+
+- **band**: no vote. "this is something which only appears in a lesson in the tutorial, right? but the tutorial has such an irrelevant place in our game right now that it shouldn't even be a relevant question. the obvious answer is that our game currently has no 'band follows' mechanics under construction, retire that lesson and leave the idea of this type of gameplay feature to the backlog."
+- **room**: accept
+- **trill**: accept
+- **spin**: accept
+- **f3**: no vote. "i don't know what this is about. this is about preludes? what's the source of that rule and why does it exist? i don't understand your suggestion"
+- **f5**: no vote. "retire this, now we have LISTEN and it does similar things to what we wanted this tool to do. so we don't need tool, retire it completely."
+- **save**: no vote. "retire the recordings mechanics (a) / about (b): i want us to build that feature in the future, but it's not high priority"
+- **tn**: no vote. "i don't know why the fugues don't show their bwv name. i like bwv names too. i don't understand why this test has a reason to exist."
+- **r4**: accept
+- **r1b**: accept
+
+---
+
+## Owner, 6 Dec, verdicts on the rules page (page 1 of the review; verbatim, filed by CPE Bach)
+
+Page: https://claude.ai/artifact/VzQtqQuTojd9q36HkQNSDa. Line ids as on the page (RULES-CONTROLS-REVIEW.md, branch claude/rules-controls-review).
+New study calls in his words below: legato mechanics, slides mixed with hand-overs (p2, priority); a quality standard every main-game piece must pass (more); a full revamp of default sounds/tempos/voices with an outside examiner (x2); the score system as its own project (g1); recorded instruments possibly retired (r6); synths judged by what Carlos or Jarre achieve, not live playing only (r5); R3 must fit all of Bach, not small fugues (r3); tutorial revamp after the game settles (teach). He asks for plain explanations of save, tn and r4.
+Owner, 6 Dec, mid-turn: "all the instrument votes require at least a minimal listening page. these are questions i cannot answer without listening."
+
+- **r1**: accept
+- **r1b**: no vote. "why are passing notes notes instead of ornament? in any case, if you think a clause is a cheap fix do it. but bear in mind that we're trying to optimise these rules, and not to bloat them with exceptions."
+- **r2**: accept
+- **r3**: no vote. "the issue with this rule is that it is designed for small fugues, but now our game is taking onboard all kinds of different music from Bach, so we need to be careful. consider this."
+- **r4**: no vote. "doesn't the game lift my line on its own when i'm playing a subject? i'm not sure what we ought to do here."
+- **r5**: no vote. "by a skilled synth player, i didn't mean only what one could do live, i meant what somebody like Wendy Carlos and Jean Michel Jarre can achieve, to give only two example of synth players I admire."
+- **r6**: no vote. "i'm still not sure what i think about the recorded instruments, in general. i feel like retiring them so as to focus only on the live ones."
+- **r7**: accept. "this is based on a general idea of trying to avoid bloating and keeping UI easy to navigate and accessible."
+- **p1**: accept
+- **p2**: no vote. "two mechanics are doing a single job: legato. this is something which our gameplay mechanics team needs to think about. it's a priority thing to be analysed. more and more, i've been playing in a way that mixes slides with hand-overs during melodies, as a way to try to make articulation richer, and i wish this idea was given some deep thought, among all of the game's mechanics, which needs to be analysed."
+- **g1**: no vote. "this was an initial idea, it needs more careful thought within a project of analysing score system of the game."
+- **g2**: accept
+- **x2**: accept. "this needs a complete revamp, i think many choices we made in the past, and many that were made automatically, are not ideal at all. that's one reason i wanted the stars system. i hope it was designed in a way that helps collecting my input about nice sounds for pieces, in nice tempos, in nice voices. but i could need some help with this as well, some outside examiner."
+- **x5**: accept
+- **more**: accept. "yes, but let's be very strict with which pieces we allow for main game, those need to pass some kind of check for previous work on articulation, performance, and all other relevant things. there must be a standard of quality common to all pieces in the main game, this is something we need to work on."
+- **save**: no vote. "i don't know what that means. if this is about giving the player the ability to save some preset (involving instrument, tempo, voice, etc), then it's just an addition to the game. i don't know what's the "never automatic" point is about."
+- **teach**: no vote. "the whole tutorial will need a revamp, a dedicated project will work on that as soon as possible, but first we improve the game. it's pointless to improve the tutorial when so much about the game is underway."
+- **tn**: no vote. "i don't know what that means"
+- **tl**: accept
+- **tw**: accept
+- **bow**: accept
+- **drop**: accept
+- **echo**: accept
+- **gl**: accept
+- **keys**: accept
+- **pause**: accept
+- **piano**: accept
+- **wind**: accept
+
+---
+
+## Owner, 6 Dec, verdicts on the foundations page (page 2 of the review; verbatim, filed by CPE Bach)
+Page: https://claude.ai/artifact/A2BijsJPbdoW4jfHsgmpaA (line ids are the review's, see docs/reviews/ on claude/rules-controls-review). Sent to the review's sub-coordinator to act on. New big studies he calls for: **scoring (f2)**, **ornaments and trills (trill)**, **lift (listening page + study of subtler ways)**, **shake/sway thresholds (thumbs)**. He decided: **saving retired and hidden from the main game for now (save2)**.
+
+- **f1**: accept
+- **f2**: (no tap). "we need a big research and audit on scoring system; right now it's a part of the game i'm not happy at all and is highly irrelevant to when i play; it ought to be reconsidered, perhaps simplified, perhaps made more intuitive, i don't know., this is a big job."
+- **f3**: (no tap). "i don't understand. this rule seems outdated to when i was still considering the player playing multiple voices or switching mid game, but we're not doing this anymore, are we?"
+- **f4**: accept
+- **f5**: (no tap). "i don't even remember where the practice loops are in the game. that's how disconnected i am to this mess of a game that this has become. i'll need much more information about what this is, where it is, etc. "
+- **f6**: (no tap). "i want to keep this idea because it makes sense from the point of view of: the game playing the piece is like a performer playing it. so if performers do it, why shouldn't we?"
+- **f7**: accept
+- **f8**: accept. "sometimes i play wrong notes by accident trying to change stops on organ, or articulation in string instruments, or anything which requires pressing a button on thumb screens. apart from that, my palm rarely leads to mistake, only sometimes when i'm lying down in bed and i need to play weirdly. also you should notice that i often play with my index fingers instead of thumbs when i'm laying down in bed. but this has not led to many big differences in how the game feels, though i think thumbs are a bit better at control. index are a bit better for shaking i think, but not for horizontal movement. i think this makes sense anatomically. "
+- **f9**: accept
+- **f10**: accept
+- **band**: (no tap). "i need more explanation ELI5"
+- **room**: (no tap). "which instruments have that feature? it's not clear to me. CPE ought to make me a report which explains that kind of thing. "
+- **thumbs**: (no tap). "thresholds for shakes and sways need analysis because we've been working on those mechanics quite strongly in the last weeks, so it's not obvious whether old values are still good"
+- **trill**: (no tap). "i need more explanation, but i want to tell you i'm generally unhappy with ornaments and embellishments right now. there are many notes which i find it hard to do nice ornaments, and end up performing a boring mordent which sounds uninteresting. i rarely achieve a spin. and doing a continued trill requires a lot of effort, maybe that's fair, but if only one could go back to the trill midway that would be a bit less worrying (when a big trill comes, i put so much effort into the shaking that it's tiresome). "
+- **lift**: (no tap). "I'll need a listening page of 3 or 5 fugues that we have good articulation and performance study on, with and without lift, and with lift only for player voice, and with other types of lift which are more sophisticated (we need a study on ways of achieving our original objective that are more sophisticated than the rudimentary ones we've been using so far, there be any)"
+- **d1383**: accept
+- **more2**: accept
+- **save2**: (no tap). "the whole save mechanics ought to be retired for the time being, and put to the wardrobe. it requires a lot of work but is not a real priority. so let's hide it from main game for the time being. "
+
+## Owner, 6 Dec, how the Atlas should work (desktop first; filed by CPE Bach)
+Sent to the review's sub-coordinator as the brief for the Atlas redesign (last stage of the review). The owner's words, condensed:
+- **Opens on the BWV list**, 1 to the last, compact, every item clickable.
+- **Category dividers** (e.g. Chorales), subtle, foldable; **closed by default**, each title showing its BWV range.
+- **Clicking opens a popup box**: big but not fullscreen, closed by clicking outside it (the list stays visible around it).
+- **Inside a piece's box**: info packed in separate compartments, not wordy; clickable things open their own boxes or lead to other places (new tabs or stacked boxes: the professionals choose).
+- **A second page, Instruments**, switchable: perhaps a paper document under the first (an old desk with papers and spreadsheets), perhaps sleek browser-style tabs. Compact; the game's instruments grouped as playable instruments or bands, opening into their sub-instruments.
+- **Computer first**; phone layout is a later task.
+
+The owner's message, verbatim:
+> when it opens, by default, it shows the BWV list from 1 to the last one, in a compact list format, every item clickable, subtle category dividers between sections (e.g. Chorales) which allow folding and unfolding - allowing for even more compactness and ease of navigation on the vertical line (by default categories are closed, their title shows their BWV range). things are clickable and open their environments as popupboxes that are big enough but don't fullscreen, they're easily closable by clicking outside of them (in the primary area still visible in the outskirts of popupox). inside a piece's popupbox you have a variety of info, neatly packed in their own compartments, avoiding being wordy, and there are clickable things which open their own popupboxes or take you to different environments [this might involve opening new tabs or some other form of boxes manipulation you find suitable in the review by top professionals]).
+>
+> these are rough ideas of how i imagine my flow using the atlas in my computer. i mostly think of it as a computer device right now. we'll later make it effective for phone manipulation too but this will be a further task.
+>
+> though by default the BWV page is on, there is the Instruments page too which you can switch to. maybe this looks like another document beneath the primary one, as if emulating a real desk with paper documents and spreadhseets as in an old style, maybe it's just a slick chrome style tab system and you can switch to instruments, which is another compact well organised page which has the game's instruments primarily in their classification as playable instruments or bands, and you can delve into those to see sub-instruments etc.
+
 ## Owner, 6 Dec, verdicts on the four new sounds (lead designer's page; filed by CPE Bach)
 Source: the lead designer's branch claude/lead-designer (not merged: its decision numbers D1895/D1896 collide with dev and presets.ts conflicts; renumber and merge dev in first).
 - **MINIMAL: approved ("sounds good and is very promising. Thumbs up").** Bring it into the sound picker when a builder is free (merge from claude/lead-designer after renumbering).
