@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1533,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1533",
+  "title": "Praeludium C-Dur",
+  "opus": "BWV 943",
+  "source": "Bach-Gesellschaft Edition Band 36 / Ernst Naumann 1890",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV943/bwv-943/bwv-943.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV943/bwv-943/bwv-943.mid"
+  ],
+  "kept": [
+   "bwv-943.ly",
+   "bwv-943.mid"
+  ]
+ }
+]

@@ -72,6 +72,36 @@ const REFERENCE: Record<string, number> = {
   "bwv903-2": 76,
   // D1590: the Italian Concerto (editorial, quarter notes a minute; the print marks no tempo words beyond the movement names): I [Allegro] 2/4 at
   // ♩ = 112; II Andante 3/4 at ♩ = 60 (the semiquavers of the right hand about 4 a second); III Presto 2/2 at 𝅗𝅥 = 88. Harpsichordists take about these.
+  // D1680: Toccata in F-sharp minor, BWV 910 (editorial, quarter notes a minute; the print marks no tempo).
+  bwv910: 80,
+  // D1681: batch 2's other keyboard pieces (editorial, quarter notes a minute; the prints mark none; 3/8 and 9/8 pieces by the dotted pulse).
+  "bwv924": 72,
+  "bwv926": 88,
+  "bwv928": 72,
+  "bwv933": 76,
+  "bwv934": 88,
+  "bwv935": 88,
+  "bwv936": 80,
+  "bwv937": 76,
+  "bwv938": 88,
+  "bwv939": 76,
+  "bwv940": 72,
+  "bwv941": 88,
+  "bwv942": 80,
+  "bwv943": 88,
+  "bwv952": 84,
+  "bwv953": 80,
+  "bwv914": 84, "bwv917": 66,
+  "bwv927": 84,
+  "bwv929": 76,
+  "bwv931": 72,
+  "bwv961": 84,
+  // D1683: editorial guesses (quarter notes a minute; the 3/8 fughetta by its eighths in threes).
+  "bwv904": 72, "bwv902-1": 80, "bwv902-2": 96, "bwv925": 88,
+  "bwv895-1": 80,
+  "bwv895-2": 72,
+  "bwv944-1": 60,
+  "bwv944-2": 84,
   "bwv971-1": 112, "bwv971-2": 60, "bwv971-3": 176 /* 𝅗𝅥 = 88 */,
   // D1700: the organ trio sonatas, BWV 528 and 529 (editorial, quarter notes a minute; Adagio about 56, Vivace 120, Andante 60, Allegro of 528 3/8 at ♪. = 66,
   // 529 I Allegro ♩ = 120, II Largo 6/8 at ♪ = 126, III Allegro 2/4 at ♩ = 120). Organists take about these.
@@ -123,6 +153,8 @@ const REFERENCE: Record<string, number> = {
   // dance on harpsichord recordings: the Allemande about ♩ 60-72, the Courante ♩ 80-92, the Sarabande ♩ 54-60, the Gavotte 𝅗𝅥 about 50-56,
   // the Bourrée 𝅗𝅥 about 52-58, the Loure ♩ 54-60, the Gigue ♩. about 66-76 in 12/16: three quarters a bar at ♩ 132).
   "bwv816-1": 66, "bwv816-2": 84, "bwv816-3": 60, "bwv816-4": 100, "bwv816-5": 108, "bwv816-6": 56, "bwv816-7": 132,
+  // D1684: the French Overture, BWV 831 (editorial, quarter notes a minute: Ouverture grave, then dances at the usual harpsichord pace; Passepieds ♩. about 57).
+  "bwv831-1": 60, "bwv831-2": 108, "bwv831-3": 120, "bwv831-4": 120, "bwv831-5": 86, "bwv831-6": 86, "bwv831-7": 45, "bwv831-8": 144, "bwv831-9": 144, "bwv831-10": 96, "bwv831-11": 90,
   // D1101: the Prelude in G minor, BWV 930 (editorial, quarter notes a minute: the print has no tempo word; the file's Presto ♩ = 184 is its typesetter's, too fast for the right hand's leaps).
   "bwv930": 120,
   // D1116: the Orgelbüchlein, Christmas (editorial, quarter notes a minute, the research's usual tempi: docs/research/ORGELBUECHLEIN.md §3; 610 Bach's Largo, ♩ = 40, the game's floor).

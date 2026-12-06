@@ -66,10 +66,10 @@ export type SectionId = Collection | "organpf" | `suite${number}`;
 const SUITES_B1: readonly (readonly [number, string])[] = [
   [806, "ENGLISH SUITE 1"], [807, "ENGLISH SUITE 2"], [808, "ENGLISH SUITE 3"], [809, "ENGLISH SUITE 4"], [810, "ENGLISH SUITE 5"], [811, "ENGLISH SUITE 6"],
   [812, "FRENCH SUITE 1"], [813, "FRENCH SUITE 2"], [814, "FRENCH SUITE 3"], [815, "FRENCH SUITE 4"], [817, "FRENCH SUITE 6"],
-  [971, "ITALIAN CONCERTO"],
+  [971, "ITALIAN CONCERTO"], [910, "TOCCATA F♯ MINOR"],
   // D1700: the organ trio sonatas (batch 3, ALL-BACH-PLAN stage 3), one work each; BWV 528 and 529 first (Mutopia), the others as sources are found.
   [525, "TRIO SONATA 1"], [526, "TRIO SONATA 2"], [527, "TRIO SONATA 3"], [528, "TRIO SONATA 4"], [529, "TRIO SONATA 5"], [530, "TRIO SONATA 6"], [1039, "TRIO SONATA (FLUTES)"],
-  [825, "PARTITA 1"], [826, "PARTITA 2"], [827, "PARTITA 3"], [828, "PARTITA 4"], [829, "PARTITA 5"], [830, "PARTITA 6"],
+  [831, "FRENCH OVERTURE"], [825, "PARTITA 1"], [826, "PARTITA 2"], [827, "PARTITA 3"], [828, "PARTITA 4"], [829, "PARTITA 5"], [830, "PARTITA 6"],
 ];
 const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, string, readonly string[]])[] = [
   ["aof", "ART OF FUGUE"],
@@ -96,7 +96,7 @@ const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, 
   ["goldberg", "GOLDBERG VARIATIONS"],
   // D1085: the keyboard suites (developer view only: the MORE tab is behind the unlock), the first French Suite 5, BWV 816.
   ["suite", "FRENCH SUITE 5", MORE_INDEX.filter(([f]) => f.startsWith("bwv816-")).map(([f]) => f)],
-  ...SUITES_B1.map(([n, t]): readonly [SectionId, string, readonly string[]] => [`suite${n}`, t, MORE_INDEX.filter(([f]) => f.startsWith(`bwv${n}-`)).map(([f]) => f)]),
+  ...SUITES_B1.map(([n, t]): readonly [SectionId, string, readonly string[]] => [`suite${n}`, t, MORE_INDEX.filter(([f]) => f === `bwv${n}` || f.startsWith(`bwv${n}-`)).map(([f]) => f)]),
   ["concerto", "CONCERTO"],
   // D348: BWV 1052-1058 and 1060-1065, every movement (D351: and BWV 1059 as a reconstruction) (tools/touch/concertos.ts; MuseScore editions, CC0).
   ["hconcerto", "HARPSICHORD CONCERTOS"],

@@ -21,6 +21,8 @@ REC = "https://zenodo.org/api/records/15571083/files/{}/content"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True)
+    # D1680: batch 2 (the rest of the keyboard): select by a BWV number regex instead of the suites, e.g. --bwv '8(18|19|2[0-4])|9[0-6]\d'
+    ap.add_argument("--bwv", help="regex of BWV numbers to select instead of the suites")
     a = ap.parse_args()
     raw = Path(a.raw)
     raw.mkdir(parents=True, exist_ok=True)
@@ -31,7 +33,8 @@ def main():
     sel = []
     for x in csv.DictReader(open(csvf, encoding="utf-8")):
         t = x["title"] + " " + x["song_name"] + " " + x["subtitle"]
-        if re.search(r"\bBWV\s*8(0[6-9]|1[0-7]|2[5-9]|30)\b|partita|french suite|english suite", t, re.I) and "bach" in (x["composer_name"] + x["artist_name"] + t).lower():
+        pat = rf"\bBWV\s*\.?\s*({a.bwv})\b" if a.bwv else r"\bBWV\s*8(0[6-9]|1[0-7]|2[5-9]|30)\b|partita|french suite|english suite"
+        if re.search(pat, t, re.I) and "bach" in (x["composer_name"] + x["artist_name"] + t).lower():
             sel.append({"id": x["metadata"].split("/")[-1][:-5], "mxl": x["mxl"][2:], "metadata": x["metadata"][2:], "license": x["license"], "conflict": x["license_conflict"],
                         "title": x["title"], "bars": x["song_length.bars"], "tracks": x["n_tracks"], "composer": x["composer_name"], "artist": x["artist_name"]})
     (raw / "sel.json").write_text(json.dumps(sel, indent=0), encoding="utf-8")

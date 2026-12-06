@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1595,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1595",
+  "title": "Praeludium Nr. 3",
+  "opus": "BWV 941",
+  "source": "Bach-Gesellschaft Edition Band 36 / Ernst Naumann 1890",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV941/bwv-941/bwv-941.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV941/bwv-941/bwv-941.mid"
+  ],
+  "kept": [
+   "bwv-941.ly",
+   "bwv-941.mid"
+  ]
+ }
+]

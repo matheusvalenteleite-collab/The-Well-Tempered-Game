@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1592,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1592",
+  "title": "Praeludium Nr. 6",
+  "opus": "BWV 938",
+  "source": "Bach-Gesellschaft Edition Band 36 / Ernst Naumann 1890",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV938/bwv-938/bwv-938.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV938/bwv-938/bwv-938.mid"
+  ],
+  "kept": [
+   "bwv-938.ly",
+   "bwv-938.mid"
+  ]
+ }
+]

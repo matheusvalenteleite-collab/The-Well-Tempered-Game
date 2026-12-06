@@ -35,6 +35,8 @@ const WITH_BAND: Record<string, number[]> = {
   // II/15: the alto's chord (b. 30) only; the soprano's D2 E2 in b. 62 (Rother's second layer) are the bass's run (tools/wtc/corrections.ts).
   wtc2f15: [1],
   wtc2f17: [3],
+  // D1681: batch 2's keyboard pieces: the overlapping lines of the little preludes, BWV 895 and 952, kept as band-only voices (divisi).
+  bwv924: [0], bwv926: [0], bwv928: [0, 1], bwv933: [0], bwv934: [0], bwv935: [1], bwv936: [0], bwv937: [0], bwv940: [0, 1], bwv941: [0, 1], bwv943: [0, 1], bwv952: [0], "bwv895-2": [3],
   "bwv1080-05": [0, 1, 3],
   "bwv1080-06": [0],
   "bwv1080-07": [0],
@@ -173,6 +175,16 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv971-1": [0, 1],
   "bwv971-2": [1],
   "bwv971-3": [0, 1],
+  // D1680: the Toccata BWV 910: divisi in both hands.
+  "bwv910": [1, 2],
+  // D1682: the Toccata BWV 914 (divisi in both hands) and the little preludes BWV 927, 929 (a chord's extra note).
+  "bwv914": [0, 1, 2, 3],
+  "bwv927": [0],
+  "bwv929": [0],
+  "bwv917": [3],
+  "bwv904": [0, 1, 2, 3], "bwv925": [0, 1, 2], // D1683: band notes in voices 0-2
+  // D1684: BWV 831 (chords' extra notes, both hands; the Gigue only in the right).
+  "bwv831-1": [0, 1], "bwv831-2": [0, 1], "bwv831-3": [0, 1], "bwv831-5": [0, 1], "bwv831-6": [0, 1], "bwv831-7": [0, 1], "bwv831-9": [0, 1], "bwv831-10": [0], "bwv831-11": [0, 1],
   // D1116: the Orgelbüchlein's Christmas preludes: a chord's extra note in the left hand (603, 607) and the pedal's two lines at 611's close.
   "bwv603": [2],
   "bwv607": [2],
