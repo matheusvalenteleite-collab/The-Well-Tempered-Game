@@ -28,7 +28,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - Open: **HARPSICHORD**, the centre (owner 4 Dec: ornaments in French practice, the same instrument in every piece; D246 conflict to rule on; the French round two awaits the ear).
    - **PIANO** (owner 6 Dec: Türk's trial "underwhelming… go deeper"; branch claude/instrument-piano unmerged; next a cheap audit of the piano's limits, docs/coordinator/notes/piano-limits.md, then a round whose clips differ audibly).
    - instrument order after that: organ, brass, voices.
-   - strings (the strings gameplay report to bring back).
+   - strings (the strings gameplay report to bring back). Owner 6 Dec, BWV 527/2 on STRING CONSORT: the pairing works, the sound is "a bit off, stiff"; find why (bowing, vibrato, note shape) before refits.
    - harp damping (Praetorius, stopped past 150k).
    - band picks: FLUTE & HARP becomes DEBUSSY, TRAVERSO joins BAROQUE BAND and leaves the picker, WIND ENSEMBLE = WIND QUINTET flute-focused, ZELENKA TRIO woodwinds first (oboes and bassoon on the three main voices, harpsichord never on a line of its own; Couperin).
    - MINIMAL on dev in the sound picker (D2006, Fasch), EDM and FORRÓ retired, SYNTH POP round 2 parked: brief in docs/reviews/SYNTHPOP-ROUND2-BRIEF.md (round 1 on claude/synthpop-study); free breath (B): oboe close, traverso needs more, a new listening page first.
