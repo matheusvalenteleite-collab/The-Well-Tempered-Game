@@ -103,3 +103,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec (Gerber, no re-land):** D1961-D1962 entered in docs/decisions/D1900-D1999.md (carried from claude/study-ornaments-lift). Next free: D1972 stays as above.
 **6 Dec ~13:00 (Telemann, Sonnet):** D1975-D1978 used (BWV back; TOOLS retired; recordings UI retired; band/f3 report). Next free: D1979.
 **6 Dec (Gerber, consort buttons):** one decision used, written as a Dnew placeholder and numbered at merge (D2001; the D1954 row is on claude/rules-controls-review).
+**6 Dec (Gerber, Atlas coverage):** D2002 used (coverage display, human instrument names, LISTEN roadmap). Next free after the D2000 block's last row.

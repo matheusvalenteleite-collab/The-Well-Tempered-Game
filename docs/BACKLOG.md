@@ -123,7 +123,7 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 ## 4. Ideas / low
 
 - **Subject-entry emphasis, piece by piece:** whether subject entrances deserve a boost, and of what character (loudness, touch, colour, style); may vary greatly between pieces. Owner-approved EXCEPTION TO STUDY to the rule that loudness is never tied to the score; nothing ships without the owner's ear. Low priority. (owner, 6 Dec)
-- **Atlas LISTEN tab** (long term): listening inside the Atlas, tied to LISTEN mode.
+- **Atlas LISTEN tab** (long term; owner goal, 6 Dec): the game's own LISTEN mode carried into the Atlas artifact so he can listen easily on a computer, with the game's instrument picker (change instrument at will, mid-listen) and a tempo control. Not built; the page's tab structure stays open for it (docs/reviews/BUILD-ATLAS.md, "LISTEN tab roadmap"). An Opus session ("Atlas LISTEN") builds it. D2002.
 - **LISTEN mode redesign** (owner 6 Dec: "very underwhelming"); per-voice mixers and effects as in the Ableton mode (5 Dec); design A (D1291).
 - Atlas desktop and review tabs are built; phone layout later. Whole-piece renders by Glimpses; a musician to play the player's voice in the film videos.
 - Clavier-Übung III hymns less boring (owner 1 Dec; 4 Dec: tempos of many CU III pieces wrongly assumed, "Allein Gott in der Höh" best in slow; medium).
