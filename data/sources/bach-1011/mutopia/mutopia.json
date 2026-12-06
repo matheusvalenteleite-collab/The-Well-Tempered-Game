@@ -1,0 +1,33 @@
+[
+ {
+  "id": 2219,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2219",
+  "title": "Suite 5 for Cello Solo",
+  "opus": "BWV1011",
+  "source": "Werner Icking",
+  "license": "Public Domain",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1011/bwv1011/bwv1011-lys.zip",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1011/bwv1011/bwv1011-mids.zip"
+  ],
+  "kept": [
+   "bwv1011-lys/bwv-1011-4_original.ly",
+   "bwv1011-lys/bwv-1011-5-1_original.ly",
+   "bwv1011-lys/bwv-1011-1_original.ly",
+   "bwv1011-lys/bwv-1011-6_original.ly",
+   "bwv1011-lys/bwv-1011-5-2_original.ly",
+   "bwv1011-lys/bwv-1011-3_original.ly",
+   "bwv1011-lys/bwv1011.ly",
+   "bwv1011-lys/bwv-1011-2_original.ly",
+   "bwv1011-lys/bwv1011-viola_original.ly",
+   "bwv1011-4.mid",
+   "bwv1011-2.mid",
+   "bwv1011-6.mid",
+   "bwv1011-5.mid",
+   "bwv1011.mid",
+   "bwv1011-3.mid",
+   "bwv1011-1.mid"
+  ]
+ }
+]
