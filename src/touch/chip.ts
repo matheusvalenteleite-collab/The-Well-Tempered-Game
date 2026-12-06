@@ -826,7 +826,7 @@ export class Chip {
     const t = Math.max(at, this.ctx.currentTime);
     this.makeRoom(t);
     this.sweep();
-    const bag = new Bag();
+    const bag = Bag.of("voice");
     let sd: Sounding;
     try {
       this.period();
@@ -1201,7 +1201,17 @@ export class Chip {
    * `beatS` seconds. D482: D186's layers that grew with the player's run (shaker, clap, kick) gone.
    */
   groove(at: number, beatS: number, b: number, bar: number, per: number, compound: boolean, cx?: GrooveContext) {
-    return groove(this, at, beatS, b, bar, per, compound, cx);
+    const was = Bag.tag;
+    Bag.tag = "drum";
+    try {
+      return groove(this, at, beatS, b, bar, per, compound, cx);
+    } finally {
+      Bag.tag = was;
+    }
+  }
+  /** D-seek: the drummer's strokes still scheduled (or ringing) stopped: a jump of LISTEN, the output closed (and the notes scheduled ahead with them). */
+  cutDrums(): number {
+    return Bag.cut(this.ctx, "drum") + Bag.cut(this.ctx, "voice");
   }
 
   /** D526: every stroke scheduled (the tests, and the studio's music events later: the tick and the velocity played). */

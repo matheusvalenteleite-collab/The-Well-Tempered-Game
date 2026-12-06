@@ -66,3 +66,13 @@ test("atlas listen: in sync with the game (its sounds, every sample file, its pi
     rmSync(out, { recursive: true, force: true });
   }
 });
+
+test("atlas listen: each piece says where it lives in the game (main, developer mode, or not at all)", async () => {
+  const { whereInGame } = await import("../src/atlas-listen/pieces.ts");
+  const groups = listenGroups();
+  const more = groups.find((g) => g.sectionId)!;
+  assert.equal(whereInGame("wtc1f01"), "In the main game");
+  assert.equal(whereInGame(more.ids[0]), "Developer mode only");
+  assert.equal(whereInGame("bwv99999-not-in-the-game"), "Not in the game");
+  assert.match(read("src/atlas-listen/main.tsx"), /whereInGame\(f\.id\)/);
+});
