@@ -22,7 +22,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - **Loudness is never tied to the score.** The bass stays audible. **The player's own loudness gestures are FREE (D1383, owner 4 Dec: freedom of expression comes before the old "subtle" limit of D508; the more the better).** What guards the polyphony is the game's automatic balance, not a cap on the player.
 - **No words or tags drawn in play** for morphs, canons or entries. No strobe.
 - Legato = passing a note from thumb to thumb; never teach hold-and-lift. Don't offer dull lines as the player's part.
-- Live hit-tests at 932×430 and 667×375. Invented names only for the WTC pieces. MORE BACH stays behind the ricercar.
+- Live hit-tests at 932×430 and 667×375. WTC pieces carry an invented name, with the BWV number shown too (owner, 6 Dec). MORE BACH stays behind the ricercar.
 - **No sound change ships without the owner listening** (a listening page with A/B clips); pure level refits that fix a rule violation may ship without that.
 - **A listening page is checked by machine before the owner hears it** (sessions cannot hear; three pages failed on 2 Dec): each clip must contain the part it tests (note counts), each tested part rendered ALONE must sound as notes (a clear fundamental at the written pitches, little noise: no hiss, no silence, no wrong instrument), variants must differ from A where they claim to, and no line may mask the others (not loudness alone: heavy distortion passed a loudness check and buried the polyphony).
 - **Classical instruments play only as their players can** (a lute's long leap is a fresh pluck, a harp never slides); synthesized sounds are free to try anything (D1108).
