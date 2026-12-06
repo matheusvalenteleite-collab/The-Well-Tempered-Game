@@ -28,7 +28,7 @@ function* walk(dir) {
   }
 }
 
-/** Highest D-number that has a row in docs/decisions/*.md (BLOCKS.md excluded). */
+/** Highest D-number: the larger of the highest row in docs/decisions/*.md (BLOCKS.md excluded) and BLOCKS.md's assign-floor. */
 export function highestDecision(root) {
   const dir = join(root, "docs", "decisions");
   let max = 0;
@@ -36,6 +36,11 @@ export function highestDecision(root) {
     if (!n.endsWith(".md") || n === "BLOCKS.md") continue;
     for (const m of readFileSync(join(dir, n), "utf8").matchAll(/^\| D(\d+) /gm)) max = Math.max(max, Number(m[1]));
   }
+  // Hand-claimed ranges not yet on dev: BLOCKS.md carries `<!-- assign-floor: 1999 -->`; numbers resume above it.
+  try {
+    const m = /<!--\s*assign-floor:\s*(\d+)\s*-->/.exec(readFileSync(join(dir, "BLOCKS.md"), "utf8"));
+    if (m) max = Math.max(max, Number(m[1]));
+  } catch { /* no BLOCKS.md: no floor */ }
   return max;
 }
 

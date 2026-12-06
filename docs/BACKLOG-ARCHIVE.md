@@ -1,3 +1,5 @@
+> Snapshot of the whole old BACKLOG, 6 Dec; live items are in BACKLOG.md.
+
 # Backlog archive: done, shipped and October-era sections, moved verbatim from BACKLOG.md (4 Dec 2026)
 
 

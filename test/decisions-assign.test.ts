@@ -45,3 +45,10 @@ test("dry run changes nothing; a real run replaces everywhere, repeats share a n
   assert.equal(mod.findPlaceholders(root).size, 0);
   assert.equal(mod.assign(root).size, 0);
 });
+
+test("BLOCKS.md assign-floor raises the start above hand-claimed ranges not yet on dev", () => {
+  const root = fixture();
+  writeFileSync(join(root, "docs/decisions/BLOCKS.md"), "<!-- assign-floor: 1999 -->\n");
+  assert.equal(mod.highestDecision(root), 1999);
+  assert.equal(mod.buildMapping([`${N}claude-a-1`], 2000).get(`${N}claude-a-1`), "D2000");
+});
