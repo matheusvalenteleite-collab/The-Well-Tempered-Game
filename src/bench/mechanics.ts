@@ -370,6 +370,8 @@ export const MECH_DEFAULTS = {
   bandRoom: true,
   /** D1751, THE FREE BREATH (touch-expr.ts breathRangeOf): the winds' held sway a real messa di voce (about 18 dB, per instrument and register, as its players can), the brightness following. The developer view only; off for every player. */
   freeBreath: true,
+  /** FREE BREATH 2 (trial, touch-expr.ts FREE_BREATH2): with the free breath, a reed's two recorded dynamics crossfaded by the breath, a flute's tone, pitch and crest vibrato following it. Off for every player until heard. */
+  freeBreath2: false,
   /** D1453, THE THUMB'S KEYS (src/touch/thumb-keys.ts): on the harpsichord each ornament note plucked as the thumb moves (the neighbour as the first quick leg passes the reach, the next at each turn). The developer view only (new-mech.ts applyNewMech, unlocked devices); off for every player. */
   thumbKeys: false,
   /** D1513: the thumb's keys' later layers (gestures 3-8: the turn, the slides' port de voix, cheute and coulé, the son coupé, the lean; and REPEAT's three ways). Kept apart from thumbKeys so that step 1 (trill and mordent) can reach players alone; each layer only after its own page is approved by ear. The developer view only. */

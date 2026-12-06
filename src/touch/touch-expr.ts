@@ -377,6 +377,39 @@ export function breathRangeOf(sample: string | undefined, midi: number): BreathR
 export const freeBreathDb = (r: BreathRange, s: number) => (clampS(s) >= 0 ? r.up * clampS(s) : r.down * clampS(s));
 export const freeBreathTone = (r: BreathRange, s: number) => (clampS(s) >= 0 ? r.toneUp * clampS(s) : r.toneDown * clampS(s));
 
+/**
+ * FREE BREATH 2 (MECH.freeBreath2, trial): the free breath refined (the owner, 6 Dec: "the oboe sounds like a player a bit, the
+ * traverso a bit less"). A reed with two recorded dynamics (ZELENKA TRIO's oboes, bassoon) crossfades from its own toward the
+ * other at equal power as the breath leaves it (breathLayerMix), the timbre carrying the dynamic, the raw level a little less
+ * (`reedScale`). A flute (one recording): its tone darkening toward a near-sine as it softens (a lowpass following the pitch,
+ * flute2Cutoff), its pitch rising a little with the breath and sinking as it fades (as a flute's does, flute2Cents), and a
+ * slow finger vibrato (flattement) only at the swell's crest (flute2Vib).
+ */
+export const FREE_BREATH2 = {
+  reedScale: 0.75,
+  /** the breath at which the crossing to the other layer is whole (half the way to the softest or loudest). */
+  reedReach: 0.5,
+  flute: { darkMult: 1.8, darkReach: 0.5, restMult: 8, stages: 2, openHz: 18000, cents: 7, vibRate: 4.6, vibCents: 9, vibFrom: 0.55, dbScale: 0.8 },
+};
+/** The crossfade's weights (own, other) at sustain value s; the other layer louder (`otherLoud`) or softer. */
+export function breathLayerMix(otherLoud: boolean, s: number): { own: number; other: number } {
+  const x = Math.max(0, Math.min(1, (otherLoud ? clampS(s) : -clampS(s)) / FREE_BREATH2.reedReach));
+  return { own: Math.cos((x * Math.PI) / 2), other: Math.sin((x * Math.PI) / 2) };
+}
+/** The flute's lowpass (Hz) at sustain value s for a note at f0: near-sine soft, the recording's own at rest, open loud. */
+export function flute2Cutoff(f0: number, s: number): number {
+  const F = FREE_BREATH2.flute, c = clampS(s);
+  const lo = Math.log(f0 * F.darkMult), mid = Math.log(Math.min(F.openHz, f0 * F.restMult)), hi = Math.log(F.openHz);
+  return Math.exp(c < 0 ? mid + (mid - lo) * Math.max(-1, c / F.darkReach) : mid + (hi - mid) * c);
+}
+/** The flute's pitch (cents) with the breath: sharper blown harder, flatter as it fades. */
+export const flute2Cents = (s: number) => FREE_BREATH2.flute.cents * clampS(s);
+/** The flute's finger vibrato (cents) at the swell's crest only. */
+export const flute2Vib = (s: number) => {
+  const F = FREE_BREATH2.flute;
+  return F.vibCents * Math.max(0, (clampS(s) - F.vibFrom) / (1 - F.vibFrom));
+};
+
 /** D385: the line around a landing on the piano: the reading's level here (`lineDb`) and an accent's weight in the strong zone (`accentDb`). */
 export interface LineAt {
   lineDb?: number;

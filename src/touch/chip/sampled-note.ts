@@ -22,7 +22,7 @@ import { type FxNote, psychFxNote } from "./psych-fx-note.ts";
 const FX_LAST = new WeakMap<object, FxNote>();
 /** D1199: where the last pedalboard stands now (a join's carry). */
 const fxCarry = (chip: object, now: number): { fuzz: number; echo: number } => FX_LAST.get(chip)?.state(now) ?? { fuzz: 0, echo: 0 };
-import { BRASS_EDGE, BRASS_NEUTRAL, brassEdgeDb, brassMix, brassOf, breathRangeOf, GUITAR_VIB, LUTE_TAU } from "../touch-expr.ts";
+import { BRASS_EDGE, BRASS_NEUTRAL, brassEdgeDb, brassMix, brassOf, breathLayerMix, breathRangeOf, flute2Cents, flute2Cutoff, flute2Vib, FREE_BREATH2, GUITAR_VIB, LUTE_TAU, TOUCH_TAU } from "../touch-expr.ts";
 import type { TremulantParts } from "./timbre.ts";
 import { LIP_VIB } from "../shake-voice.ts";
 import { AUDIBLE_BOW, BOW_ATTACK, bowChangeShape, freeChangeShape, layerMix } from "../bow.ts";
@@ -127,6 +127,19 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     };
     bowL = { mf: g0, pp: lay(bl.pp), ff: lay(bl.ff) };
   }
+  // FREE BREATH 2 (MECH.freeBreath2, trial): the player's held reed with two recorded dynamics: the other beside its own, at the same
+  // pitch, entered alike, silent until the breath leaves its own (touch-expr.ts breathLayerMix); its level evened as the layers are.
+  const fb2 = MECH.freeBreath && MECH.freeBreath2 && p.hold === "breath" && !!p.lead && !plucked;
+  const fluteFb2 = fb2 && (pt.sample ?? "").toLowerCase().includes("flute");
+  let reedL: { own: GainNode; other: GainNode; loud: boolean } | null = null;
+  if (fb2 && !fluteFb2 && inst.soft && (set === inst.set || set === inst.soft.set)) {
+    const loud = set === inst.soft.set;
+    const os = loud ? inst.set : inst.soft.set;
+    const r = loaded(os, near);
+    if (!r) loadOne(ctx, os, near);
+    else reedL = { own: g0, other: play(os, near, r, 1, 0), loud };
+  }
+  const reedK = reedL && inst.soft ? (reedL.loud ? 1 / inst.soft.gain : inst.soft.gain) : 1;
   // D1308 (trial): the player's sung note's vowel bent by the thumb's push (vox-bend.ts): its darker and brighter neighbours' recordings
   // beside the written vowel's, at the same pitch, entered alike, silent until pushed; a neighbour not yet loaded is asked for and left out.
   let vbend: { main: GainNode; dark?: GainNode; bright?: GainNode } | null = null;
@@ -337,6 +350,15 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // D311: the player's touch: the lute stop's or the echo manual's or a closed vowel's lowpass; a singer's swell.
   const xs = p.hold ? self.touchStage(src, p, baseHz, bag) : null;
   if (xs) src = xs.out;
+  // FREE BREATH 2: a flute's tone following its breath (touch-expr.ts flute2Cutoff).
+  // (Two stages: 24 dB an octave, the soft flute's upper partials gone, not merely dimmed.)
+  const fluteLp = fluteFb2 ? Array.from({ length: FREE_BREATH2.flute.stages }, () => bag.add(ctx.createBiquadFilter())) : null;
+  for (const f of fluteLp ?? []) {
+    f.type = "lowpass";
+    f.Q.value = 0.6;
+    f.frequency.value = flute2Cutoff(baseHz, 0);
+    src = src.connect(f);
+  }
   // D1061-D1065: the guitarist's hands and the amp (Play.guitar): the pick's place, the hard pick's snap, the pull-off's, PSYCH's stompbox; the feedback joins at `sum`.
   const gs = p.guitar && isGuitarSample(pt.sample) ? self.guitarStage(src, p, pt, t, bag) : null;
   if (gs) src = gs.out;
@@ -689,17 +711,43 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   const toRoom = MECH.bandRoom && p.lead && !p.asBand ? (db: number) => self.roomMaker.report(roomKey, db, midi, end + 0.5) : null;
   if (toRoom && bowDyn && p.bowDb) toRoom(p.bowDb);
   // D1751 (MECH.freeBreath): a wind's held sway a real messa di voce, per instrument and register.
-  const freeBreath = MECH.freeBreath && p.hold === "breath" && p.lead ? { range: breathRangeOf(pt.sample, midi), ...(toRoom ? { report: toRoom } : {}) } : undefined;
+  const range0 = breathRangeOf(pt.sample, midi);
+  // FREE BREATH 2: the timbre carrying more of the dynamic, the raw level a little less.
+  const k2 = reedL ? FREE_BREATH2.reedScale : fluteFb2 ? FREE_BREATH2.flute.dbScale : 1;
+  const range = k2 === 1 ? range0 : { ...range0, up: range0.up * k2, down: range0.down * k2 };
+  const freeBreath = MECH.freeBreath && p.hold === "breath" && p.lead ? { range, ...(toRoom ? { report: toRoom } : {}) } : undefined;
+  // FREE BREATH 2: a flute's finger vibrato (flattement), at the swell's crest only.
+  const fluteVib = fluteFb2 ? self.touchVibrato(det, t, 0, 0, FREE_BREATH2.flute.vibRate, bag, lfos) : null;
+  let breathC = 0;
   // D1471 (MECH.freeBow): the left hand's vibrato, the thumb's rock (Sounding.bow "vib").
   let vibC = 0;
   let muffled = false;
-  const shape = p.hold ? self.touchShape({ ...xs, ...(freeBreath ? { freeBreath } : {}), vib: xvib ? { depth: xvib, base: finger || lip ? 0 : (pt.vib?.depth ?? 0), finger, lip } : undefined, ...(bvib ? { breathVib: bvib } : {}), ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}), swell: p.hold === "swell", blend: lip ? undefined : blend, trem: p.hold === "trem" ? motor : undefined }, () => !stopped) : undefined;
+  const shape0 = p.hold ? self.touchShape({ ...xs, ...(freeBreath ? { freeBreath } : {}), vib: xvib ? { depth: xvib, base: finger || lip ? 0 : (pt.vib?.depth ?? 0), finger, lip } : undefined, ...(bvib ? { breathVib: bvib } : {}), ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}), swell: p.hold === "swell", blend: lip ? undefined : blend, trem: p.hold === "trem" ? motor : undefined }, () => !stopped) : undefined;
   const retune = (tc: number, at?: number) => {
-    const off = 2 ** ((cents + vibC + (p.detune ?? 0) + (muffled ? -35 : 0)) / 1200);
+    const off = 2 ** ((cents + vibC + breathC + (p.detune ?? 0) + (muffled ? -35 : 0)) / 1200);
     for (const x of srcs) x.src.playbackRate.setTargetAtTime(rateFor(x.set, x.m, baseHz * x.mult) * off, Math.max(ctx.currentTime, at ?? 0), tc);
     // D1065: the feedback at the string's pitch, bent and slid with it.
     if (fb) (fb.o1.frequency.setTargetAtTime(baseHz * off, Math.max(ctx.currentTime, at ?? 0), tc), fb.o2.frequency.setTargetAtTime(2 * baseHz * off, Math.max(ctx.currentTime, at ?? 0), tc));
   };
+  // FREE BREATH 2: the reed's layers crossfaded, the flute's tone, pitch and crest vibrato, with the breath.
+  const shape = shape0 && fb2 && (reedL || fluteFb2)
+    ? (s: number) => {
+        shape0(s);
+        if (stopped) return;
+        const now = ctx.currentTime;
+        if (reedL) {
+          const m = breathLayerMix(reedL.loud, s);
+          reedL.own.gain.setTargetAtTime(m.own, now, TOUCH_TAU);
+          reedL.other.gain.setTargetAtTime(m.other * reedK, now, TOUCH_TAU);
+        }
+        for (const f of fluteLp ?? []) f.frequency.setTargetAtTime(flute2Cutoff(baseHz, s), now, TOUCH_TAU);
+        if (fluteVib) fluteVib.gain.setTargetAtTime(flute2Vib(s), now, TOUCH_TAU);
+        if (fluteFb2) {
+          breathC = flute2Cents(s);
+          retune(TOUCH_TAU * 2);
+        }
+      }
+    : shape0;
   // D1065: LEAN's feedback (PSYCH's guitars, Play.guitar.amp): made when first wanted, a harmonic-rich tone at the note's pitch and its octave into `sum`.
   let fb: { o1: OscillatorNode; o2: OscillatorNode; g1: GainNode; g2: GainNode; on: boolean } | null = null;
   const guitarCmd = (cmd: GuitarCmd) => {
