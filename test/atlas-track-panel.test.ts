@@ -1,5 +1,5 @@
 /**
- * The Atlas LISTEN track panel (D2023, -2): the DRUMS row's choices (the game's own switch by default, read and never
+ * The Atlas LISTEN track panel (D2029, -2): the DRUMS row's choices (the game's own switch by default, read and never
  * written; OFF; the seven bands' drummers; every library style), what the engine does with them (a recorded take gives way, the export
  * carries them), and that each band's drummer really strikes under another sound.
  */
@@ -176,7 +176,7 @@ test("atlas tracks: a row a voice with instrument, level, pan, M and S, and a DR
   assert.doesNotMatch(m + t, /setLiteDrums|chooseDrumPreset|localStorage/, "never writes the game's stored drums choice");
 });
 
-test("atlas sound and drums changes use the no-gap swap like the mix (D2025)", () => {
+test("atlas sound and drums changes use the no-gap swap like the mix (D2031)", () => {
   const s = src("src/atlas-listen/engine.ts");
   const sound = s.slice(s.indexOf("async setSound("), s.indexOf("/** The listener's mixer changed"));
   const drums = s.slice(s.indexOf("async setDrums("), s.indexOf("/** Each voice's instrument now"));

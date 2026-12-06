@@ -42,7 +42,7 @@ applySynth();
 applySlurs();
 applyRepeat();
 applyTempoMap();
-// D2023: the game's own DRUMS switch, read (never written); the DRUMS row overrides it for this visit only.
+// D2029: the game's own DRUMS switch, read (never written); the DRUMS row overrides it for this visit only.
 applyLiteDrums();
 
 const engine = new ListenEngine();

@@ -70,6 +70,7 @@ html, body { margin: 0; background: #0b0d18; color: #e8e6f0; font-family: "Press
 .al-main { min-width: 0; }
 .al-tracks { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; }
 .al-track { position: relative; display: grid; grid-template-columns: 1fr 78px; grid-template-areas: "head head" "level ms" "pan ms" "choices choices"; gap: 5px 8px; padding: 8px 8px 8px 14px; background: #151a2e; border: 1px solid #2e3657; border-radius: 6px; }
+.al-tracks .al-track { height: auto; top: auto; left: auto; right: auto; overflow: visible; }
 .al-tab { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 6px 0 0 6px; background: var(--ink); }
 .al-thead { grid-area: head; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .al-tname { font-size: 7px; color: #8a91b4; letter-spacing: 1px; }

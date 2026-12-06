@@ -1,5 +1,5 @@
 /**
- * The track panel (D2024; the owner chose layout B, Ableton's track headers): one row a voice (a colour tab, the name,
+ * The track panel (D2030; the owner chose layout B, Ableton's track headers): one row a voice (a colour tab, the name,
  * the instrument picker, a level bar with its meter, a pan, M and S) and a DRUMS row whose picker holds every drummer. The levels are the
  * listener's own (mixer.ts, module state; left alone nothing is routed: the game's own sound), the instruments the engine's mix, the drums
  * the engine's choice (drums.ts): none of it is stored, none of it the game's setting.

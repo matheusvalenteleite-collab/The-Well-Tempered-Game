@@ -1,5 +1,5 @@
 /**
- * Atlas LISTEN's DRUMS row (D2023): any sound under any drummer, or none. Nothing here is stored: the game's own
+ * Atlas LISTEN's DRUMS row (D2029): any sound under any drummer, or none. Nothing here is stored: the game's own
  * choice (localStorage `tb-lite-drums`, the piece's `tb-lite-drum-preset:`) is only READ. The listener's pick lives in the engine.
  * Default (null): the game's own DRUMS switch (off: the seven bands drum on their own; on: every sound drums, HOME or the stored pick).
  * Else: the drum library's drummer (`setBacking` + `setDrumStyle`, in memory) stands in for the band's own ("never two drummers").
@@ -27,7 +27,7 @@ export const BAND_KITS: readonly { band: string; style: string }[] = [
   { band: "SALSA", style: "salsa" },
   { band: "CHORINHO", style: "choro" },
   { band: "ABBEY ROAD", style: "abbey" },
-  { band: "BEATLES", style: "beatles" },
+  { band: "BEATLES", style: "abbey" },
   { band: "PSYCH (KRAUTROCK)", style: "motorik" },
   { band: "BOSSA NOVA", style: "bossa" },
 ];
@@ -64,7 +64,7 @@ export function drumOptions(piece: string, sound: string): DrumOption[] {
   return [
     { key: "game", label: gameDrumsLabel(piece, sound), style: null, group: "game" },
     { key: "off", label: "OFF", style: NO_DRUMS, group: "off" },
-    ...BAND_KITS.map((k): DrumOption => ({ key: `kit:${k.style}`, label: k.band, style: k.style, group: "kits" })),
+    ...BAND_KITS.map((k): DrumOption => ({ key: `kit:${k.band}`, label: k.band, style: k.style, group: "kits" })),
     ...menu.map((m): DrumOption => ({ key: `style:${m.style}`, label: m.home ? `${m.name} (HOME)` : m.name, style: m.style, group: m.home ? "sound" : "all", fits: m.fits })),
   ];
 }
