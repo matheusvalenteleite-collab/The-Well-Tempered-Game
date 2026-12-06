@@ -25,3 +25,8 @@ Pieces: WTC I f12 x1, Goldberg 13 x1, Invention 8 x1, Sinfonia 4 x1, Art of Fugu
 - Cut rule: start and end by the music; end ON or AFTER a musical event (e.g. a bass subject entry), never just before one. G5 (Contrapunctus 3, bars 7-14) ends just before the bass subject: to be replaced by a re-cut when the next Art of Fugue round runs.
 - W1 · 2026-12-06 09:10 · Invention 13 in A minor (BWV 784) · Harpsichord · game's tempo ♩72 · bars 1-25, 1:25, 6.8 MB · stored in docs/film/archive/ and on the page. Checks: peak -3.6 dB, mean -20 dB, frames at 5 times 230-340 KB, one frame inspected.
 - Whole-piece tally (pieces / kinds / sounds): Invention 13 / invention / harpsichord. Next wholes: a suite dance, a trio sonata, a prelude, a Goldberg variation with Game Boy or Psych.
+
+## G6 — 6 Dec, 10:20 (Madrid)
+Contrapunctus 1 (Art of Fugue, BWV 1080-01), bars 1–8, 0:28, Berlin School, default stage, ♩72. Cut 0–28 s so it ends after bar 8 (on/after the later entries, per the 6 Dec cut rule). Checks: 932x430, 28.0 s, peak -4.0 dB, mean -20.1 dB, frames at 3/14/25 s real (270–340 KB), one frame inspected (game drawn, SUBJECT tags are the game's own). Caption kept to what the frame shows (no claim about the number of voices).
+Improvement tried: cut chosen from bar-start table (bars.json) before building, not from a guess; preview server restarted first (it dies between rounds; check :5310 at start).
+Tally update: Art of Fugue now x2 (C3 Tomita, C1 Berlin School); sound Berlin School added. Still to show: Game Boy / Psych Goldberg, a suite, trio sonata, plucked/brass sound, major prelude. G5 re-cut still owed.
