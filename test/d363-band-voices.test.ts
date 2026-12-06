@@ -220,13 +220,14 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv543-2": [2, 3],
   "bwv544": [2, 3],
   "bwv578": [3],
-  "bwv533-1": [0, 1],
-  "bwv533-2": [0, 1],
-  "bwv536-1": [1],
-  "bwv536-2": [2],
-  "bwv565": [0,1,2],
-  "bwv568": [2],
-  "bwv531-1": [1, 2], "bwv531-2": [1, 2], "bwv540-1": [1, 2], "bwv540-2": [1, 2], "bwv549-1": [2], "bwv549-2": [2], "bwv569": [2], "bwv572": [1, 2], // D2003: the PDMX organ works
+  // Dnew-claude-organ-trio-colours-1: and the 16′ reed (the pedal, last) in the big preludes, toccatas and fugues too.
+  "bwv533-1": [0, 1, 4],
+  "bwv533-2": [0, 1, 2],
+  "bwv536-1": [1, 3],
+  "bwv536-2": [2, 3],
+  "bwv565": [0, 1, 2, 3],
+  "bwv568": [2, 3],
+  "bwv531-1": [1, 2, 3], "bwv531-2": [1, 2, 3], "bwv540-1": [1, 2, 3], "bwv540-2": [1, 2, 3], "bwv549-1": [2, 3], "bwv549-2": [2, 3], "bwv569": [2, 3], "bwv572": [1, 2, 3], // D2003: the PDMX organ works
   "bwv720": [0],
   "bwv724": [2],
   "bwv735": [0, 2], // D1856: its tiny streams (right/v2, v3; left/v6, v7) ride on the right-hand upper and the left hand.
