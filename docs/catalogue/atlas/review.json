@@ -827,6 +827,10 @@
    ],
    "reasons": [
     {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
+    {
      "d": "D1134",
      "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
@@ -1709,6 +1713,10 @@
    "ownVoiceIn": [],
    "reasons": [
     {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
+    {
      "d": "D423",
      "what": "THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPALS"
     },
@@ -2041,6 +2049,10 @@
     "bwv689"
    ],
    "reasons": [
+    {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
     {
      "d": "D1142",
      "what": "THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPER VIEW; 650's HYMN IN THE RHYTHM ORGANISTS PLAY (the owner, 30 Nov 2026, on the listening page: \"u choose the best\"; chosen by me)"
@@ -5156,6 +5168,10 @@
    "ownVoiceIn": [],
    "reasons": [
     {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
+    {
      "d": "D1173",
      "what": "THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner, 1 Dec 2026: organ 2, D1156; the lines apart, D; articulation E, then \"SM for organ, SM for brass\", D1169; brass 4 \"without the p"
     },
@@ -5166,10 +5182,6 @@
     {
      "d": "D1139",
      "what": "BWV 582, THE PASSACAGLIA AND FUGUE: THE FULL ORGAN THROUGHOUT (the owner, 30 Nov 2026, on the listening page https://claude.ai/artifact/Tmnf9C6eaoShHjXhWiv4T6: \"B for the passacaglia, full organ throu"
-    },
-    {
-     "d": "D1138",
-     "what": "THE ST ANNE FUGUE: FULL ORGAN, TEMPO SETTING 3; THE ORGAN AREA KEPT (the owner, 30 Nov 2026: \"choose the best\", on the listening page https://claude.ai/artifact/XHWt2DEHtgPpw7EVuo78FQ)"
     }
    ],
    "justification": "",
@@ -6354,6 +6366,10 @@
    ],
    "ownVoiceIn": [],
    "reasons": [
+    {
+     "d": "D2022",
+     "what": "The organ trio sonatas get a colour for each hand; the big preludes get D1173's full organ"
+    },
     {
      "d": "D1173",
      "what": "THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner, 1 Dec 2026: organ 2, D1156; the lines apart, D; articulation E, then \"SM for organ, SM for brass\", D1169; brass 4 \"without the p"

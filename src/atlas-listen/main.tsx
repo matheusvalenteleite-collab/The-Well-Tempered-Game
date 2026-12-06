@@ -24,7 +24,7 @@ import { installPacks } from "./assets.ts";
 import { bwvOf, listenGroups, whereInGame } from "./pieces.ts";
 import { buildTree } from "./browse.ts";
 import { Browser } from "./browser.tsx";
-import { DRUMS, LevelMixer, type Lane } from "./levels.tsx";
+import { Tracks, type TrackRow } from "./tracks.tsx";
 import { download, encodeWav, exportName, renderPiece } from "./export.ts";
 import { fitFor, shortName } from "./ranges.ts";
 import { SeekBar } from "./seek.tsx";
@@ -42,7 +42,8 @@ applySynth();
 applySlurs();
 applyRepeat();
 applyTempoMap();
-applyLiteDrums(false);
+// D2029: the game's own DRUMS switch, read (never written); the DRUMS row overrides it for this visit only.
+applyLiteDrums();
 
 const engine = new ListenEngine();
 (window as unknown as { __atlasListen?: ListenEngine }).__atlasListen = engine;
@@ -51,14 +52,14 @@ const soundOf = (id: string) => soundFor(id, {}, "harpsichordSampled");
 function App() {
   const groups = useMemo(listenGroups, []);
   const root = useMemo(() => buildTree(groups, pieceTitle), [groups]);
-  const [levelsOpen, setLevelsOpen] = useState(false);
   const [busy, setBusy] = useState<number | null>(null);
   const [st, setSt] = useState<ListenState | null>(null);
   const [note, setNote] = useState("");
   const [drag, setDrag] = useState<number | null>(null);
   /** The mixer (D2004): each voice's instruments, null where the sound's own plays; kept for one piece on one sound. */
   const [mix, setMixState] = useState<(PatchId[] | null)[]>([]);
-  const [mixOpen, setMixOpen] = useState(false);
+  /** The DRUMS row's select key (drums.ts): "game" follows the game's own DRUMS switch. */
+  const [drumKey, setDrumKeyState] = useState("game");
   const pos = useRef(0);
   const first = groups[0]?.ids[1] ?? groups[0]?.ids[0] ?? "wtc1f01";
 
@@ -110,14 +111,18 @@ function App() {
     setMixState(clean);
     void engine.setMix(clean.some(Boolean) ? clean : null);
   };
-  const lanes: Lane[] = f ? [...f.voices.map((_, v) => ({ v, name: nameOf(v), ink: inkOf(v, f.voices.length) })), { v: DRUMS, name: "DRUMS", ink: "#8a91b4" }] : [];
+  const rows: TrackRow[] = f ? f.voices.map((_, v) => ({ v, name: nameOf(v), hand: f.voiceNames[v], ink: inkOf(v, f.voices.length), choices: choices[v] ?? [], playing: playing(v) })) : [];
+  const setDrumKey = (key: string, style: string | null) => {
+    setDrumKeyState(key);
+    void engine.setDrums(style);
+  };
   const exportWav = async () => {
     if (!f || !st || busy !== null) return;
     if (st.playing) engine.toggle();
     setNote("");
     setBusy(0);
     try {
-      const r = await renderPiece({ piece: st.piece, sound: st.sound, voice: st.voice, rate: st.rate, mix: mix.some(Boolean) ? mix : null }, (d) => setBusy(d));
+      const r = await renderPiece({ piece: st.piece, sound: st.sound, voice: st.voice, rate: st.rate, mix: mix.some(Boolean) ? mix : null, drums: engine.drums }, (d) => setBusy(d));
       const name = exportName(pieceTitle(f.id), bwvOf(f.id), st.sound, st.rate);
       download(encodeWav(r.left, r.right, r.rate), name);
       setNote(`Saved ${name}`);
@@ -137,7 +142,8 @@ function App() {
       <Browser root={root} playing={st?.piece} pick={pick} title={pieceTitle} bwv={bwvOf} />
       <main className="al-player">
         {f && st ? (
-          <>
+          <div className="al-stage">
+            <div className="al-main">
             <h2>
               {pieceTitle(f.id)} <span className="al-bwv">{bwvOf(f.id)}</span>
             </h2>
@@ -153,40 +159,12 @@ function App() {
                   {f.voiceNames[v] ? <small className="al-hand">{f.voiceNames[v]}</small> : null}
                 </button>
               ))}
-              {choices.some((c) => c.length > 1) && (
-                <button type="button" className={`al-mixdot${mixOpen ? " on" : ""}`} id="al-mixdot" aria-expanded={mixOpen} aria-label="Instruments per voice" onClick={() => setMixOpen(!mixOpen)}>
-                  <i />
-                </button>
-              )}
             </div>
-            {mixOpen && (
-              <div className="al-glass" id="al-mixer" role="group" aria-label="Instruments per voice">
-                {f.voices.map((_, v) => (
-                  <div className="al-strip" key={v} style={{ ["--ink" as string]: inkOf(v, f.voices.length) }} role="group" aria-label={`Voice ${v + 1}`}>
-                    {(choices[v] ?? []).map((id) => {
-                      const on = playing(v).includes(id);
-                      return (
-                        <button type="button" key={id} className={on ? "on" : ""} aria-pressed={on} onClick={() => flip(v, id)} title={shortName(id)}>
-                          {shortName(id)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
-                <button type="button" className="al-reset" aria-label="The sound's own instruments" onClick={reset} disabled={!mix.some(Boolean)}>
-                  ↺
-                </button>
-              </div>
-            )}
             <div className="al-row">
-              <button type="button" className={levelsOpen ? "on" : ""} aria-expanded={levelsOpen} onClick={() => setLevelsOpen(!levelsOpen)}>
-                LEVELS
-              </button>
               <button type="button" onClick={() => void exportWav()} disabled={busy !== null}>
                 {busy === null ? "EXPORT WAV" : `RENDERING ${Math.round(busy * 100)}%`}
               </button>
             </div>
-            {levelsOpen && <LevelMixer engine={engine} lanes={lanes} />}
             <div className="al-row al-tempo">
               <label htmlFor="al-rate">TEMPO</label>
               <input
@@ -232,7 +210,9 @@ function App() {
             <p className="al-foot">
               The game's own LISTEN: its sounds, its band, its tempo (×1 is the game's). {RATE_MIN}× to {RATE_MAX}×.
             </p>
-          </>
+            </div>
+            <Tracks engine={engine} piece={st.piece} sound={st.sound} rows={rows} flip={flip} mixed={mix.some(Boolean)} resetInstruments={reset} drumKey={drumKey} setDrumKey={setDrumKey} />
+          </div>
         ) : (
           <p className="al-note">Loading the pieces…</p>
         )}
