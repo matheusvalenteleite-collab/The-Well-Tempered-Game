@@ -197,6 +197,9 @@ const REFERENCE: Record<string, number> = {
   "bwv618": 56, "bwv619": 90, "bwv620": 60, "bwv621": 60, "bwv622": 50, "bwv623": 66, "bwv624": 66, "bwv625": 72, "bwv626": 84,
   "bwv627": 66, "bwv628": 90, "bwv629": 90, "bwv630": 100, "bwv631a": 72, "bwv632": 60, "bwv633": 60, "bwv634": 60, "bwv635": 66,
   "bwv636": 60, "bwv637": 60, "bwv638": 72, "bwv639": 50, "bwv640": 56, "bwv641": 66, "bwv642": 66, "bwv643": 60, "bwv644": 60,
+  // D1847: the Leipzig Chorales, BWV 651-668 (editorial, quarter notes a minute; the print has no tempo words; the note-rate cap lowers the busy ones).
+  "bwv651": 66, "bwv652": 60, "bwv653": 60, "bwv654": 60, "bwv655": 66, "bwv656": 56, "bwv657": 60, "bwv658": 66, "bwv659": 56,
+  "bwv660": 60, "bwv661": 66, "bwv662": 50, "bwv663": 60, "bwv664": 56, "bwv665": 66, "bwv666": 66, "bwv667": 50, "bwv668": 56,
   // D1120: the Schübler Chorales (editorial, quarter notes a minute; the print has no tempo words): Wachet auf ♩ = 66 (organists commonly take it about 60-72).
   "bwv645": 66,
   // D1122: Ach bleib bei uns ♩ = 66; Kommst du nun, Jesu (9/8) ♩. = 56 (the file's own MIDI ♩. = 60; organists about 50-60).

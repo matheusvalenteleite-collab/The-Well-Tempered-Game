@@ -234,6 +234,8 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv232-09": [9],
   "bwv232-12": [5, 4, 14, 14],
   "bwv232-21": [7],
+  // D1846: the Leipzig Chorales
+  bwv651: [0, 1], bwv652: [1], bwv653: [1, 3], bwv655: [1], bwv656: [1, 2], bwv657: [2], bwv658: [2], bwv659: [2], bwv660: [2], bwv662: [2], bwv663: [0, 1, 2], bwv664: [1, 2], bwv665: [1, 3], bwv666: [2, 3], bwv668: [1],
 };
 // D1733: the chordal dances (FS5 rule) keep lockstep inner chord tones as band-only notes of lines no one may take (decided per piece, D1733): those always sound.
 const DANCES = new Set(["bwv809-4", "bwv811-4", "bwv809-2", "bwv807-4", "bwv828-3", "bwv811-2", "bwv812-1", "bwv815-3", "bwv827-2", "bwv813-1", "bwv828-6", "bwv825-1", "bwv827-4", "bwv815-1", "bwv812-2", "bwv806-4", "bwv828-2", "bwv829-4", "bwv806-3", "bwv826-3", "bwv830-5", "bwv811-5", "bwv806-2", "bwv806-7", "bwv813-3", "bwv817-4", "bwv817-3", "bwv812-5", "bwv810-4", "bwv814-6", "bwv814-3", "bwv808-4", "bwv808-6", "bwv812-4", "bwv825-6", "bwv811-6", "bwv807-6", "bwv810-6", "bwv812-3"]);
