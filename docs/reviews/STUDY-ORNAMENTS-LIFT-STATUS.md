@@ -1,7 +1,7 @@
 # Study: ornaments and lift (status)
 
 Study lead: Opus session on branch `claude/study-ornaments-lift`. Decision block D1961-D1970. Study only: nothing is built in the game from here. Helper findings go in `docs/reviews/study-ornaments-lift/`.
-Last updated: 6 Dec.
+Last updated: 6 Dec (evening).
 
 ## Study 1: ornaments and trills (WP9)
 
@@ -15,7 +15,8 @@ Last updated: 6 Dec.
 3. *Design options* (me): candidate mechanics, each checked against the rules and the two thumb sizes. Starting points: (a) a trill you can re-enter by shaking again; (b) a trill that, once started, keeps going on a held thumb with little or no shaking (shake to start and to shape, hold to sustain); (c) a distinct, easy gesture for the turn; (d) the music proposing the likely ornament for a note so a small gesture gets a good one, the player still choosing whether and when.
 4. *Prototypes on a listening page* (A/B clips of the same passage), machine-checked before the owner hears it; then the owner chooses.
 
-**State.** Plan written; helpers 1 and 2 starting.
+**Findings so far (step 2 done; step 1 running).** Good players treat the ornament as a decision about *where*, and their hands supply *how*: a trill starts on a held upper note and then accelerates; its end is a clean landing (a turn or a stop on the note), never a ragged cut; repeats are varied slightly. Instruments that make ornaments cheap (Irish whistle cuts and rolls, guitar hammer-ons) do it by letting one small, quick motion stand for the whole figure. So the likely cure is the same: the player's gesture says *where and which*, and the game supplies the figure's speed and ending, still never adding a note the player did not ask for. Sources: `study-ornaments-lift/O2-ornament-practice.md` (treatise details unverified, flagged there).
+**State.** Steps 1 and 2 under way (2 done).
 **Needs the owner.** Nothing yet.
 
 ## Study 2: lift (WP10; settles r4)
@@ -28,5 +29,7 @@ Last updated: 6 Dec.
 3. *Choose 3 to 5 fugues* with the best articulation and performance studies in the repository.
 4. *Listening page*: each fugue in at least four versions: no lift; lift as now; lift on the player's voice only; one or two subtler kinds from step 2. Machine-checked (note counts, each line audible alone, no masking, variants really differ) before the owner hears it. His ear decides r4.
 
-**State.** Plan written; helpers 1 and 2 starting.
-**Needs the owner.** Nothing yet.
+**Findings (steps 1-3 done).** Today lift is loudness only: +2 dB on the player's subject, +1 dB on the band's, on top of a balance table that keeps inner voices audible. Performers on harpsichord and organ, who have no loudness to give, make an entry heard by time and touch: a small silence before it, the other voices played a little more detached, the entering note placed a hair early. Mixing engineers do it by carving a little room at the entering voice's pitch in the *other* voices instead of raising it. Hearing research supports onset timing, touch and unmasking as cues, with one caution (on the piano, a melody's early onset is mostly a side effect of playing it louder).
+**Design (step 3, `study-ornaments-lift/L3-lift-design.md`).** Five fugues: II/18, I/2, I/6, I/1, I/20. Five versions each, all on harpsichord: A no lift; B as now; C your voice only; D a performer's lift (time and touch, no decibels); E an engineer's lift (a soft 2 dB carve around the subject's pitch in the other voices, never the bass). No notes added or removed in any version.
+**State.** Building the clips (study branch only), then machine checks.
+**Needs the owner.** Nothing yet; the page comes when it passes the checks.
