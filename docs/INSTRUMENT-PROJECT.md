@@ -9,6 +9,17 @@ sound change ships without the owner listening; classical instruments play only 
 tied to the score; the bass stays audible). Plan and show prototypes (listening pages) before building.
 
 
+## TOP ITEM (coordinator, 6 Dec 2026, Dnew): three sounds fail the lift study's own clarity checks with no lift at all
+
+The second per-instrument lift page (docs/reviews/study-ornaments-lift/L4-performers-lift-plan.md; checks in
+tools/touch/listening-session/lift-family-2/CHECK.md, commit 2c33bd56) rendered each sound plain (clip A) and checked every voice.
+- **GUITAR QUARTET** (guitarQuartet): the alto alone is clear in 39 of 50 notes (needs 90%); 42/48 in another 4-voice fugue.
+- **SOLO VOICES** (soloVoices): each voice alone is clear in only 9-22 of its 25-53 notes; the lines mask one another; **the bass is not audible**.
+- **BACH BRASS** (bachBrass): the bass is masked (clear in 13 of 45 notes).
+**Possible rule break in the live game:** solo voices and Bach brass may break "the bass stays audible" (CLAUDE.md). Confirm on
+the live mix first (these were study renders); a level refit that fixes that rule may ship without the owner listening.
+Their lift page waits until these sounds pass; the chip passed and has its page (https://claude.ai/artifact/Lb3myD2LaibQyBqvgDPeoe).
+
 ## PRIORITY ORDER (the owner and the coordinator, 1 Dec 2026, late evening; supersedes the tracker's order)
 
 The owner: "i made the other account focus solely on GUITAR ENSEMBLE for now (the successor of BOSSA NOVA, MUZAK was put to low or

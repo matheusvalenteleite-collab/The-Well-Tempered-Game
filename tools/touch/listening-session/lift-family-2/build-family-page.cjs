@@ -3,10 +3,11 @@
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 const C = require('../lift-study/common.cjs');
-const FAMS = require('./families2.json'), FUGUES = require('../lift-study/fugues.json');
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
+const FAMS = require('./families2.json').filter((f) => !ONLY.length || ONLY.includes(f.key)), FUGUES = require('../lift-study/fugues.json');
 const [dir, out0] = process.argv.slice(2), out = out0 || __dirname;
 const rep = JSON.parse(fs.readFileSync(`${__dirname}/CHECK.json`, 'utf8'));
-if (!rep.ok) throw new Error('the checks did not pass: no page');
+if (ONLY.length ? FAMS.some((f) => (rep.families.find((x) => x.key === f.key)?.fails ?? ['missing']).length) : !rep.ok) throw new Error('the checks did not pass: no page'); // ONLY=chip: a page of the families that pass
 const gains = JSON.parse(fs.readFileSync(`${dir}/gains.json`, 'utf8'));
 const SR = C.SR, mp3dir = `${dir}/mp3`; fs.mkdirSync(mp3dir, { recursive: true });
 const TEXT = {
@@ -43,12 +44,12 @@ for (const [fi, F] of FAMS.entries()) {
 <p class="chk">Checked by machine: the same ${rr.check1.A.written} written notes in A, B and C, none added or dropped; each voice alone sounds at its written pitches; B has the same total loudness as A (one overall gain); C only brings your own subject entries 1.5 dB forward.</p></div></section>`);
 }
 const T = fs.readFileSync(`${__dirname}/../thin-trial-template.html`, 'utf8')
-  .replace('<title>Thin Textures Trial</title>', '<title>More instruments lift the subject their own way</title>').replace(/thinTrial/g, 'liftFamily2')
+  .replace('<title>Thin Textures Trial</title>', FAMS.length === 1 ? '<title>Chip Lift Trial</title>' : '<title>More instruments lift the subject their own way</title>').replace(/thinTrial/g, 'liftFamily2')
   .replace(/<h1>.*?<\/h1>/, '<h1>More instruments lift the subject their own way</h1>')
-  .replace(/<p class="lead">.*?\n/, '<p class="lead">Four more instruments, each with one fugue passage in three versions. A has no lift. B lifts the subject the way a player of that instrument can: by touch, timing, registration or bowing, never by loudness and never by adding a note. C is B, and your own subject entries 1.5 dB forward as well.</p>\n')
+  .replace(/<p class="lead">.*?\n/, '<p class="lead">' + (FAMS.length === 1 ? 'One more instrument, one fugue passage in three versions.' : 'Four more instruments, each with one fugue passage in three versions.') + ' A has no lift. B lifts the subject the way a player of that instrument can: by touch, timing, registration or bowing, never by loudness and never by adding a note. C is B, and your own subject entries 1.5 dB forward as well.</p>\n')
   .replace(/<p class="lead s">Every clip.*?\n/, '<p class="lead s">A and B have the same total loudness. Tap a row to choose a version; your picks show at the bottom.</p>\n')
   .replace('<p class="lead s">Afterwards, one line: does the music now carry?</p>', '<p class="lead s">Afterwards, one line: for which instruments does B (or C) beat A, and would you want the player’s own 1.5 dB as well?</p>')
-  .replace('<!--CLIPS-->', cards.join('\n')).replace('[1, 2, 3, 4]', '[1, 2, 3, 4]');
+  .replace('<!--CLIPS-->', cards.join('\n')).replace('[1, 2, 3, 4]', JSON.stringify(FAMS.map((_, i) => i + 1)).replace(/,/g, ', '));
 fs.writeFileSync(`${out}/lift-family-2.html`, T);
 fs.writeFileSync(`${dir}/clips.json`, JSON.stringify(notes, null, 1));
 console.log(`${out}/lift-family-2.html`, (fs.statSync(`${out}/lift-family-2.html`).size / 1048576).toFixed(1), 'MB'); console.log(JSON.stringify(notes));
