@@ -1395,3 +1395,49 @@
 .ls-tempo-thumb { position: absolute; top: 0; width: 8px; height: 16px; margin-left: -4px; background: var(--tg-shine); box-shadow: 1px 1px 0 #b8322a; }
 .ls-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .ls-steps .ls-small { min-width: 0; padding: 2px; font-size: 6px; }
+
+/* D1740: RATE YOUR EXPERIENCE, a quiet row between the score and AGAIN. */
+.tb-rate { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px auto 6px; flex-wrap: wrap; }
+.tb-rate-label { font-family: var(--tg-pixel); font-size: 8px; letter-spacing: 1px; color: var(--tg-muted, #9a93a8); }
+.tb-rate-stars { display: inline-flex; gap: 2px; }
+.tb-rate-star { min-width: 40px; min-height: 40px; padding: 0; font-size: 22px; line-height: 1; color: var(--tg-muted, #9a93a8); background: transparent; border: 0; cursor: pointer; opacity: 0.55; }
+.tb-rate-star.on { color: var(--tg-gold, #f2c14e); opacity: 1; }
+.tb-rate-send { padding: 4px 8px; font-family: var(--tg-pixel); font-size: 7px; color: var(--tg-muted, #9a93a8); background: transparent; border: 1px solid var(--tg-muted, #9a93a8); cursor: pointer; }
+/* D1672 (the owner chose layout A, D1671): MORE BACH as a drill-down: family tiles, works on shelves, a work's movements, FIND.
+   Every target is at least 44px high; the bar sits in the sticky band under the tabs. */
+.tb-more-bar { display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 8px auto 0; max-width: 760px; }
+.tb-more-btn { font-family: var(--tg-pixel); font-size: 10px; min-height: 44px; min-width: 56px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; background: #1a1f45; color: var(--tg-fg); border: 2px solid var(--tg-barline); box-shadow: 2px 2px 0 #b8322a; cursor: pointer; }
+.tb-more-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #b8322a; }
+.tb-more-find { margin-left: auto; }
+.tb-more-crumb { font-family: var(--tg-pixel); font-size: 10px; line-height: 1.5; color: var(--tg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tb-more-crumb b { color: var(--tg-shine); font-weight: 400; }
+.tb-more-input { flex: 1; min-width: 0; height: 44px; background: var(--tg-bg); color: var(--tg-fg); border: 2px solid var(--tg-barline); padding: 0 12px; font: 14px system-ui, sans-serif; outline: 0; }
+.tb-more-input:focus { border-color: var(--tg-shine); }
+.tb-more-body, .tb-more-fams { max-width: 760px; margin: 10px auto 0; }
+.tb-more-fams { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 900px; padding: 4px 4px 8px; }
+.tb-more-tile { background: var(--tg-box); border: 2px solid var(--tg-barline); padding: 12px 12px 10px; min-height: 116px; display: flex; flex-direction: column; text-align: left; color: var(--tg-fg); cursor: pointer; box-shadow: 4px 4px 0 #b8322a; }
+.tb-more-tile:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #b8322a; }
+.tb-more-tile.soon { opacity: 0.4; box-shadow: none; border-style: dashed; cursor: default; }
+.tb-more-tile h3 { font: 11px/1.4 var(--tg-pixel); color: var(--tg-shine); margin: 0 0 6px; }
+.tb-more-count { font: 9px/1.6 var(--tg-pixel); color: var(--tg-fg); }
+.tb-more-body > .tb-more-count { color: var(--tg-muted); margin: 6px 2px; }
+.tb-more-sample { margin-top: auto; padding-top: 6px; font: 11px/1.35 system-ui, sans-serif; color: var(--tg-muted); }
+.tb-more-shelf { font: 9px/1.5 var(--tg-pixel); color: var(--tg-shine); margin: 14px 2px 6px; display: flex; gap: 8px; }
+.tb-more-shelf em { color: var(--tg-muted); font-style: normal; }
+.tb-more-body section:first-child > .tb-more-shelf { margin-top: 2px; }
+.tb-more-works, .tb-more-mvs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tb-more-works { grid-template-columns: repeat(3, 1fr); }
+.tb-more-mvs { grid-template-columns: repeat(2, 1fr); }
+.tb-more-hits { grid-template-columns: 1fr; }
+.tb-more-work, .tb-more-mv { width: 100%; text-align: left; color: var(--tg-fg); background: var(--tg-box); border: 2px solid var(--tg-barline); padding: 6px 10px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: system-ui, sans-serif; }
+.tb-more-work { min-height: 56px; }
+.tb-more-mv { min-height: 50px; gap: 10px; }
+.tb-more-work.multi { box-shadow: 3px 3px 0 var(--tg-barline); }
+.tb-more-work:active, .tb-more-mv:active, .tb-more-tile:active:not(:disabled) { background: #1a1f45; }
+.tb-more-wt, .tb-more-mt { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.2; }
+.tb-more-wt small, .tb-more-mt small { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: var(--tg-muted); }
+.tb-more-n { font: 9px var(--tg-pixel); color: var(--tg-muted); min-width: 22px; }
+.tb-more-g { font: 10px var(--tg-pixel); color: var(--tg-shine); }
+.tb-more-go { font: 10px var(--tg-pixel); color: var(--tg-muted); }
+.tb-more-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px 14px; }
+.tb-more-chip { font: 9px var(--tg-pixel); min-height: 40px; padding: 0 12px; background: var(--tg-box); border: 2px solid var(--tg-shine); color: var(--tg-shine); cursor: pointer; }

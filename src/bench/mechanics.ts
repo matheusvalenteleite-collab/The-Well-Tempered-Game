@@ -275,6 +275,12 @@ export const MECH_DEFAULTS = {
    */
   harpGliss: true,
   /**
+   * D1880, THE HARPIST'S DAMPING (src/touch/harp-ring.ts; trial for the owner's ear, off for every player): FLUTE & HARP's band harp
+   * left ringing past each written end until a note a step away or the same string is struck ("clash"), or longer and through rests
+   * ("resonant"). Off: each harp note damped at its written end, as before.
+   */
+  harpRing: "resonant" as "off" | "clash" | "resonant",
+  /**
    * D1163, THE ORGAN'S TRILL JOINED (developer-only, off; the owner: "weird as hell"): on an organ stop (Patch.pipe) a trill's notes
    * after the first enter joined (legato: the pipe already speaking, past its onset). Off: each trill note a fresh pipe onset.
    */
@@ -360,6 +366,30 @@ export const MECH_DEFAULTS = {
   bow: false,
   /** D1470-D1474, THE FREE BOW (src/touch/bow.ts FREE_BOW): with the bow, its speed the loudness too (about 18 dB, D1383), a still thumb settling softer, a rock of the thumb the vibrato, every handover a slur. The developer view's STRING CONSORT only (new-mech.ts applyNewMech, unlocked devices); off for every player. */
   freeBow: false,
+  /** D1750, THE BAND MAKES ROOM (src/touch/room-make.ts): when the player's held line rises above its normal level (the free bow, the free breath), the band's lines near it are lifted toward audibility, the bass's floor kept, the player's presence a little out of their way. The game's automatic balance under D1383. The developer view only (new-mech.ts applyNewMech, unlocked devices); off for every player. */
+  bandRoom: true,
+  /** D1751, THE FREE BREATH (touch-expr.ts breathRangeOf): the winds' held sway a real messa di voce (about 18 dB, per instrument and register, as its players can), the brightness following. The developer view only; off for every player. */
+  freeBreath: true,
+  /** D1453, THE THUMB'S KEYS (src/touch/thumb-keys.ts): on the harpsichord each ornament note plucked as the thumb moves (the neighbour as the first quick leg passes the reach, the next at each turn). The developer view only (new-mech.ts applyNewMech, unlocked devices); off for every player. */
+  thumbKeys: false,
+  /** D1513: the thumb's keys' later layers (gestures 3-8: the turn, the slides' port de voix, cheute and coulé, the son coupé, the lean; and REPEAT's three ways). Kept apart from thumbKeys so that step 1 (trill and mordent) can reach players alone; each layer only after its own page is approved by ear. The developer view only. */
+  keysMore: false,
+  /** D1497/D1498 (Biber): the drums' feel and kit follow the piece's own tempo, not the TEMPO slider. Off in MECH_DEFAULTS (the old pattern selection: the Lab, recorded takes); on for every player at the page's start (new-mech.ts applyNewMech, D1530). */
+  drumFeel: false,
+  /** D1453: no ornament begun within this of the strike (the landing's roll), ms. */
+  keysSettleMs: 25,
+  /** D1453: a first leg running on past this many rows is a slide (the keys give way). */
+  keysSlideRows: 0.7,
+  /** D1453: the thumb's keys start an ornament only when the thumb covers the shake's reach within this (ms): a slower drift stays plain. */
+  keysQuickMs: 50,
+  /** D1455: the turn: back on the main note, the thumb running on past where it struck by this many rows (the far side) plucks the other neighbour. */
+  keysTurnRows: 0.5,
+  /** D1458: the son coupé: a sideways flick across this share of the bar within keysFlickMs cuts the note short (the thumb still down). */
+  keysFlickBar: 0.3,
+  /** D1458: the flick's time (ms). */
+  keysFlickMs: 90,
+  /** D1459: the lean: a held note's thumb this share of the bar sideways from its landing lets the next note come late (suspension, inégalité). */
+  keysLeanBar: 0.15,
   // THE GUITARIST'S HANDS AND THE AMP (D1061-D1066: src/touch/guitar.ts, src/touch/tilt.ts, src/bench/guitaring.ts). Off: every guitar as before.
   /** Every fretted, plucked guitar played by the thumb: the landing the pick's place, a flick a hard pick, a sideways push a bend (a quarter tone at most), a join a hammer-on or a pull-off, a slide a glide. play.html's default (D1066: new-mech.ts applyGuitarTilt); off in the Lab. */
   guitar: false,
@@ -427,7 +457,7 @@ export function asRecorded<T extends Partial<Record<string, unknown>>>(m: T | un
 export const MECH: Mech = { ...MECH_DEFAULTS };
 
 /** D1055: parameters set by the page, not the Lab's MECHANICS panel (no control: THE OLD LAB as it was; THE NEW LAB holds the bow on). */
-export const PAGE_MECH: readonly MechKey[] = ["bow", "freeBow", "guitar", "tilt", "synth", "repeat", "tempoMap"];
+export const PAGE_MECH: readonly MechKey[] = ["bow", "freeBow", "bandRoom", "freeBreath", "thumbKeys", "keysMore", "drumFeel", "guitar", "tilt", "synth", "repeat", "tempoMap"];
 /** D1055: parameters a page holds whatever a preset, a reset or a stored setting says (THE NEW LAB's bow; the developer view's NEW MECHANICS). */
 const MECH_LOCK: Partial<Mech> = {};
 export function lockMech(values: Partial<Mech>) {
@@ -576,6 +606,13 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "trillSettle", group: "ORNAMENTS", label: "Trill settle", help: "A long trill ends on its main note for this share of the note.", kind: "number", min: 0, max: 0.5, step: 0.05 },
   { key: "trillFollowsShake", group: "ORNAMENTS", label: "Trill follows the shake", help: "The player's trill goes on while the thumb shakes and settles when it stops (off: the first shake plays the whole trill).", kind: "bool" },
   { key: "trillStopMs", group: "ORNAMENTS", label: "Shaking stopped after", help: "No leg for this long: the trill settles on its main note.", kind: "number", min: 100, max: 800, step: 10, unit: "ms" },
+  { key: "keysQuickMs", group: "ORNAMENTS", label: "Thumb's keys: quick within", help: "The harpsichord's thumb's keys (developer view, D1453): a first leg covering the reach within this starts an ornament; slower is a drift.", kind: "number", min: 20, max: 150, step: 5, unit: "ms" },
+  { key: "keysSettleMs", group: "ORNAMENTS", label: "Thumb's keys: landing settle", help: "No ornament starts within this of the strike (the landing's own roll).", kind: "number", min: 0, max: 100, step: 5, unit: "ms" },
+  { key: "keysTurnRows", group: "ORNAMENTS", label: "Thumb's keys: turn past", help: "Back on the main note, running on past where it struck by this many rows plucks the other neighbour (a turn).", kind: "number", min: 0.2, max: 1.5, step: 0.05, unit: "rows" },
+  { key: "keysFlickBar", group: "ORNAMENTS", label: "Thumb's keys: flick across", help: "A sideways flick across this share of the bar cuts the note short (son coupé).", kind: "number", min: 0.1, max: 0.8, step: 0.05, unit: "bar" },
+  { key: "keysFlickMs", group: "ORNAMENTS", label: "Thumb's keys: flick within", help: "The flick's time.", kind: "number", min: 30, max: 200, step: 10, unit: "ms" },
+  { key: "keysLeanBar", group: "ORNAMENTS", label: "Thumb's keys: lean", help: "A held note's thumb this far sideways lets the next note come late (suspension, inégalité).", kind: "number", min: 0.05, max: 0.5, step: 0.01, unit: "bar" },
+  { key: "keysSlideRows", group: "ORNAMENTS", label: "Thumb's keys: slide past", help: "A first leg running on past this many rows is a slide, not an ornament.", kind: "number", min: 0.3, max: 2, step: 0.05, unit: "rows" },
   { key: "accentLateBeats", group: "READING ACCENTS", label: "Accent: lean at most", help: "D338, under MECHANICS: CLASSIC only (D387: otherwise an accent is the strong zone on time): struck on time or up to this share of a beat late (an agogic lean), the note before let go, the accent held.", kind: "number", min: 0, max: 0.5, step: 0.01, unit: "beat" },
   { key: "accentGapMs", group: "READING ACCENTS", label: "Accent: gap before", help: "D338, CLASSIC only: the note before an accent let go at least this long before it (a small silence of articulation).", kind: "number", min: 0, max: 150, step: 5, unit: "ms" },
   { key: "accentHoldShare", group: "READING ACCENTS", label: "Accent: held at least", help: "D338, CLASSIC only: an accent held at least this share of its written length (from its written onset).", kind: "number", min: 0.3, max: 1, step: 0.05 },
@@ -613,6 +650,7 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "brassTrillPerSecond", group: "ORNAMENTS", label: "Brass trill speed", help: "D1164: the lip trill, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
   { key: "organTrillJoined", group: "DRAG", label: "Organ trill joined", help: "D1163 (off, for the owner's ear): on the organ a trill's notes after the first enter joined, the held note at full voice. Off: each trill note a fresh pipe onset.", kind: "bool" },
   { key: "harpGliss", group: "DRAG", label: "Harp's slide", help: "D1124, D1141 (on for every player since the owner listened): on FLUTE & HARP's harp a slide over a fourth or more a harpist's glissando (the strings between, timed by the thumb, lighter), a shorter one a fresh pluck; a join a fresh pluck, the string before ringing on. Off: the old harp.", kind: "bool" },
+  { key: "harpRing", group: "DRAG", label: "Harp's damping", help: "D1880 (trial, for the owner's ear): FLUTE & HARP's band harp rings past each written end until a note a step away or the same string is struck, as a harpist damps (clash: at most a beat more, rests kept); resonant: two beats, through rests. Off: damped at the written end.", kind: "choice", options: [["off", "Off"], ["clash", "Ring, damp the clashes"], ["resonant", "Resonant"]] },
   { key: "glideMaxShare", group: "DRAG", label: "Glide at most", help: "In a passage the glide lasts the drag's time, at most this share of the note it arrives on.", kind: "number", min: 0.1, max: 1, step: 0.05 },
   { key: "upThird", group: "DRAG", label: "Keyboard, up a third", help: "Dragged up a third on a keyboard: the Schleifer (the held note struck again, the step, the note) or the passing note (coulé).", kind: "choice", options: [["schleifer", "Schleifer"], ["coule", "Coulé (passing note)"]] },
   { key: "fillTiming", group: "DRAG", label: "Fill notes' speed", help: "A keyboard's coulé or Schleifer: at the trill's speed, or the drag's own time shared out.", kind: "choice", options: [["trill", "The trill's speed"], ["drag", "The drag's time"]] },

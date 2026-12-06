@@ -1,0 +1,68 @@
+# THE ENTRIES OF THE ENGLISH SUITE PRELUDES 2, 4 AND 5 (D1835-D1838): BWV 807-1, 809-1 and 810-1 read as fugal preludes, as the WTC's
+# BWV 852/877/879/880/889 (data/touch/prelude-entries.txt). Read off the notes by the motif search in docs/reports/FUGAL-PRELUDES.md
+# section 5 (the subject's intervals recurring in either hand, with at most one interval wrong for "mod"); no printed score checked.
+# All three are two-part writing (3 or more notes sound at 0-5% of onsets), so the two hands ARE the two voices: no voice split (D1835).
+== bwv807-1 | G
+% the subject: the left hand answers it at once an octave lower (b.2), then again two octaves down (b.4); the right hand's
+% returns at the same pitch (b.19, 47, 110, 156) are the ritornello's.
+1+0.5 U len=2.75 ; G
+2+0.5 L ; G
+4+0.5 L ; G
+14+0.5 L mod ; G
+19+0.5 U mod ; G
+20+0.5 L ; G
+47+0.5 U ; G
+51+0.5 L ; G
+59+0.5 U ; G
+60+0.5 L ; G
+82+0.5 L ; G
+87+0.5 U ; G
+91+0.5 L ; G
+110+0.5 U ; G
+113+0.5 L ; G
+123+0.5 L mod ; G
+128+0.5 U mod ; G
+129+0.5 L ; G
+156+0.5 U ; G
+160+0.5 L ; G
+
+== bwv809-1 | G
+% the subject: a rising scale (C D E F G A) and its turn, 13 notes, right hand b.1, left hand b.2 an octave lower.
+1+0.25 U len=3.25 ; G
+2+0.25 L ; G
+5+2.25 U ; G
+6+2.25 L ; G
+10+0.25 U ; G
+12+2.25 U ; G
+13+2.25 L ; G
+14+2.25 U ; G
+18+0 U mod ; G
+27+2.25 U ; G
+28+2.25 L ; G
+70+0.25 L ; G
+77+2.25 L ; G
+78+2.25 L ; G
+79+2.25 L ; G
+89+0.25 U ; G
+90+0.25 L ; G
+93+2.25 U ; G
+94+2.25 L ; G
+98+0.25 U ; G
+100+2.25 U ; G
+101+2.25 L ; G
+102+2.25 U ; G
+106+0 U mod ; G
+
+== bwv810-1 | G
+% the head (B B E C B C A D-sharp), right hand b.1; the left hand answers it an octave lower at b.7.
+1+0.5 U len=3 ; G
+7+0.5 L ; G
+20+0.5 U ; G
+36+0.5 L ; G
+67+1.12 L mod ; G
+92+0.5 U ; G
+94+0.5 L mod ; G
+117+0.5 U ; G
+123+0.5 L ; G
+136+0.5 U ; G
+152+0.5 L ; G

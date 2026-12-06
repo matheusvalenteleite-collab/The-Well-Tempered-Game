@@ -61,7 +61,16 @@ export const BOOK_TWO_SEEN = "book2-open";
 export const bookTwoNews = (_st: Pick<LiteState, "beaten" | "seen"> = readLite()): boolean => false;
 /** D340: the MORE BACH tab's sections, in order, each its pieces (Contrapunctus 14, the unfinished fugue of pieces.json, closes the Art of Fugue). */
 /** D1131: a section's id: a collection, or a folder made of pieces taken from one ("organpf": BWV 582 from FANTASIAS AND FUGUES). */
-export type SectionId = Collection | "organpf";
+export type SectionId = Collection | "organpf" | `suite${number}`;
+/** D1540: the keyboard suites of batch 1 (BWV 806-811, 812-815, 817, 825-830), one folder each, developer view only; the movements are taken by id prefix. */
+const SUITES_B1: readonly (readonly [number, string])[] = [
+  [806, "ENGLISH SUITE 1"], [807, "ENGLISH SUITE 2"], [808, "ENGLISH SUITE 3"], [809, "ENGLISH SUITE 4"], [810, "ENGLISH SUITE 5"], [811, "ENGLISH SUITE 6"],
+  [812, "FRENCH SUITE 1"], [813, "FRENCH SUITE 2"], [814, "FRENCH SUITE 3"], [815, "FRENCH SUITE 4"], [817, "FRENCH SUITE 6"],
+  [971, "ITALIAN CONCERTO"], [910, "TOCCATA F♯ MINOR"],
+  // D1700: the organ trio sonatas (batch 3, ALL-BACH-PLAN stage 3), one work each; BWV 528 and 529 first (Mutopia), the others as sources are found.
+  [525, "TRIO SONATA 1"], [526, "TRIO SONATA 2"], [527, "TRIO SONATA 3"], [528, "TRIO SONATA 4"], [529, "TRIO SONATA 5"], [530, "TRIO SONATA 6"], [1039, "TRIO SONATA (FLUTES)"],
+  [831, "FRENCH OVERTURE"], [825, "PARTITA 1"], [826, "PARTITA 2"], [827, "PARTITA 3"], [828, "PARTITA 4"], [829, "PARTITA 5"], [830, "PARTITA 6"],
+];
 const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, string, readonly string[]])[] = [
   ["aof", "ART OF FUGUE"],
   ["mo", "MUSICAL OFFERING"],
@@ -77,6 +86,9 @@ const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, 
   ["schuebler", "SCHÜBLER CHORALES"],
   // D1114-D1116, D1154: the Orgelbüchlein in Bach's order by church season (Advent, Christmas, New Year, Candlemas so far; the other seasons follow), so the section is named for the book, not a season.
   ["orgel", "ORGELBÜCHLEIN"],
+  ["leipzig", "LEIPZIG CHORALES"],
+  // D1853: the stray organ chorales (Kirnberger, Neumeister and the rest), inside ORGAN, MORE only and provisional.
+  ["ochorale", "ORGAN CHORALES"],
   // D1129, D1131: Clavier-Übung III (the German Organ Mass), inside ORGAN (listed there first, MORE_AREAS); the St Anne prelude and fugue, BWV 552/1 and 552/2 (D1144: the prelude first, by its place in the book).
   ["cu3", "CLAVIER-ÜBUNG III"],
   // D1131: the organ's free works (the preludes and fugues; for now the Passacaglia and Fugue, BWV 582, D1127), inside ORGAN.
@@ -86,7 +98,8 @@ const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, 
   // D757: the Goldberg Variations, BWV 988 (in MORE BACH first, the owner: "If I like it, it'll be promoted").
   ["goldberg", "GOLDBERG VARIATIONS"],
   // D1085: the keyboard suites (developer view only: the MORE tab is behind the unlock), the first French Suite 5, BWV 816.
-  ["suite", "FRENCH SUITE 5"],
+  ["suite", "FRENCH SUITE 5", MORE_INDEX.filter(([f]) => f.startsWith("bwv816-")).map(([f]) => f)],
+  ...SUITES_B1.map(([n, t]): readonly [SectionId, string, readonly string[]] => [`suite${n}`, t, MORE_INDEX.filter(([f]) => f === `bwv${n}` || f.startsWith(`bwv${n}-`)).map(([f]) => f)]),
   ["concerto", "CONCERTO"],
   // D348: BWV 1052-1058 and 1060-1065, every movement (D351: and BWV 1059 as a reconstruction) (tools/touch/concertos.ts; MuseScore editions, CC0).
   ["hconcerto", "HARPSICHORD CONCERTOS"],
@@ -107,7 +120,7 @@ export const MORE_SECTIONS: readonly { id: SectionId; title: string; ids: string
  * in the owner's order (CLAVIER-ÜBUNG III, the Schübler chorales, the Orgelbüchlein, the preludes and fugues). An area
  * is listed where its first section stands in SECTION_OF; a sub-folder with no pieces yet is not shown.
  */
-export const MORE_AREAS: readonly { id: string; title: string; sections: readonly SectionId[] }[] = [{ id: "organ", title: "ORGAN", sections: ["cu3", "schuebler", "orgel", "organpf", "ofugue"] }];
+export const MORE_AREAS: readonly { id: string; title: string; sections: readonly SectionId[] }[] = [{ id: "organ", title: "ORGAN", sections: ["cu3", "schuebler", "orgel", "leipzig", "ochorale", "organpf", "ofugue"] }];
 /** D1131: the area a section sits in, if any. */
 export const areaOf = (section: SectionId) => MORE_AREAS.find((a) => a.sections.includes(section)) ?? null;
 /** D1131: the MORE tab's section a piece is listed in (not the sections with their own tabs). */

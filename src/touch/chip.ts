@@ -16,7 +16,7 @@ import { heldChange, isPedal, liveRegistration, onLiveRegistration, organPatchOf
 import { bandRegistration } from "./colour.ts";
 import { loadConsCuts } from "./chip/vox-cons-load.ts";
 import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument, setVowelsWanted, TAMB_FILES } from "./sampled.ts";
-import { bowGain, bowTone, brassMix, breathGain, breathTone, breathVib, BRIGHT_SPAN, fingerVib, holdMode, landing, messaGain, pulseWave, swellBrass, swellGain, TOUCH_NEUTRAL, TOUCH_TAU, touchKind, touchLevelDb, tremRate, vibDepth, wahAt, widthOf } from "./touch-expr.ts";
+import { bowGain, bowTone, brassMix, breathGain, breathTone, breathVib, freeBreathDb, freeBreathTone, type BreathRange, BRIGHT_SPAN, fingerVib, holdMode, landing, messaGain, pulseWave, swellBrass, swellGain, TOUCH_NEUTRAL, TOUCH_TAU, touchKind, touchLevelDb, tremRate, vibDepth, wahAt, widthOf } from "./touch-expr.ts";
 import { fuzzCurve, isGuitarSample, pickLanding } from "./guitar.ts";
 import { lipVib, swayHold, TREMULANT_SWAY, tremulantAt } from "./shake-voice.ts";
 import { type RoomId } from "./room.ts";
@@ -24,6 +24,7 @@ import { drumPiece, drumStyleFor } from "./drum-library.ts";
 import { type KitHit, type KitPiece } from "./drum-presets.ts";
 import { CHORO_MODES, CHORO_TODAY, type LatinBand, latinBeat, type LatinPiece, LOUD_FROM } from "./latin-drums.ts";
 import { MECH } from "../bench/mechanics.ts";
+import { BandRoom } from "./room-make.ts";
 import { BREAKS_OFF } from "./tempi.ts";
 import type { TouchFugue } from "./fugue.ts";
 import { tailorBrushes } from "./drum-tailor.ts";
@@ -245,6 +246,7 @@ export class Chip {
     // and a recording's way in, past the room and the compressor (it has its own room), into the limiter.
     this.mine = ctx.createGain();
     this.mine.connect(this.bandIn);
+    this.roomMaker = new BandRoom(ctx);
     this.recIn = ctx.createGain();
     this.recIn.connect(limit);
   }
@@ -345,8 +347,18 @@ export class Chip {
    * band's note into its patch's lane of the band's chain (Patch.lane, Preset.lanes), the player's through the lane's
    * own copy of their level.
    */
-  busOf(p: Play, pt?: Patch | null): AudioNode {
+  busOf(p: Play, pt?: Patch | null, midi?: number): AudioNode {
     if (p.into) return p.into;
+    // D1750 (MECH.bandRoom): a band note through its register's room gain, the player's through the presence dip.
+    if (MECH.bandRoom && midi !== undefined) {
+      const to = this.busOfPlain(p, pt);
+      return !p.lead || p.asBand ? this.roomMaker.band(to, midi) : this.roomMaker.lead(to);
+    }
+    return this.busOfPlain(p, pt);
+  }
+  /** D1750: THE BAND MAKES ROOM's controller (room-make.ts), this chip's own. */
+  readonly roomMaker: BandRoom;
+  private busOfPlain(p: Play, pt?: Patch | null): AudioNode {
     const lane = this.chain && pt ? this.laneOf(pt) : null;
     if (lane) {
       if (!p.lead || p.asBand) return lane;
@@ -740,7 +752,7 @@ export class Chip {
   }
 
   /** D311: a held note's answer to the thumb's sideways move (Sounding.shape), from the parts it has. */
-  touchShape(parts: { messa?: GainNode; wah?: { node: BiquadFilterNode; f0: number }; vib?: { depth: GainNode; base: number; finger?: boolean; lip?: boolean }; tremulant?: { amp: GainNode; pitch: GainNode }; trem?: { lfo: OscillatorNode; rate: number }; breath?: { gain: GainNode; shelf: BiquadFilterNode }; bowed?: boolean; breathVib?: GainNode; swell?: boolean; blend?: { forte: GainNode; piano: GainNode; b0: number } }, live: () => boolean): (s: number) => void {
+  touchShape(parts: { messa?: GainNode; wah?: { node: BiquadFilterNode; f0: number }; vib?: { depth: GainNode; base: number; finger?: boolean; lip?: boolean }; tremulant?: { amp: GainNode; pitch: GainNode }; trem?: { lfo: OscillatorNode; rate: number }; breath?: { gain: GainNode; shelf: BiquadFilterNode }; bowed?: boolean; freeBreath?: { range: BreathRange; report?: (db: number) => void }; breathVib?: GainNode; swell?: boolean; blend?: { forte: GainNode; piano: GainNode; b0: number } }, live: () => boolean): (s: number) => void {
     const ctx = this.ctx;
     return (s: number) => {
       if (!live()) return;
@@ -753,8 +765,12 @@ export class Chip {
         parts.blend.piano.gain.setTargetAtTime(mx.piano, now, TOUCH_TAU);
       }
       if (parts.breath) {
-        parts.breath.gain.gain.setTargetAtTime(parts.bowed ? bowGain(s) : breathGain(s), now, TOUCH_TAU);
-        parts.breath.shelf.gain.setTargetAtTime(parts.bowed ? bowTone(s) : breathTone(s), now, TOUCH_TAU);
+        // D1751 (MECH.freeBreath): the winds' free breath, its level reported to THE BAND MAKES ROOM (D1750).
+        const fr = parts.bowed ? undefined : parts.freeBreath;
+        const fdb = fr ? freeBreathDb(fr.range, s) : 0;
+        parts.breath.gain.gain.setTargetAtTime(parts.bowed ? bowGain(s) : fr ? 10 ** (fdb / 20) : breathGain(s), now, TOUCH_TAU);
+        parts.breath.shelf.gain.setTargetAtTime(parts.bowed ? bowTone(s) : fr ? freeBreathTone(fr.range, s) : breathTone(s), now, TOUCH_TAU);
+        fr?.report?.(fdb);
       }
       if (parts.breathVib) retarget(parts.breathVib.gain, breathVib(0, s), now);
       if (parts.wah) {

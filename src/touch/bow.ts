@@ -296,6 +296,14 @@ export interface OutBow {
   colour: number;
   /** D1470 (MECH.freeBow): the bow's level as it gives way (dB against today's); else 0. */
   db?: number;
+  /** D1478 (THE FREE BOW): the bow's last stroke on the screen (+1 →, -1 ←, 0 none), the thumb's side, and when that stroke began (ms). */
+  sdir?: -1 | 0 | 1;
+  side?: "left" | "right";
+  strokeT?: number;
+  /** D1520: the share of the bow used so far (a seamless bow carried on keeps it; a bow change starts a fresh one). */
+  used?: number;
+  /** D1529: the giving bow's stroke was over (lifted or thinning, THE AUDIBLE BOW): the new note a fresh stroke with a bite. */
+  rested?: boolean;
 }
 /** The bow giving way, read from its tracker at the landing (none: no bow there, today's join). */
 export const outBowOf = (b: BowTracker | undefined, t: number): OutBow | null => (b ? { moving: b.moving(t), dir: b.dir, stillMs: b.stillMs(t), colour: b.colour(t) } : null);
@@ -344,7 +352,72 @@ export const FREE_BOW = {
   vibMax: 40,
   centreTau: 0.2,
   jitterPx: 0.8,
+  /** D1478 (fix B): the vibrato only within restPx of the thumb's resting height and while its centre moves slower than slidePxS (a slide); else back to the written pitch over backTau. */
+  restPx: 10,
+  slidePxS: 60,
+  backTau: 0.05,
 } as const;
+
+/**
+ * D1522-D1526, THE AUDIBLE BOW (MECH.freeBow only; the owner, 5 Dec: "the whole bowing sound effect is too shy or inaudible").
+ * `on` false: the free bow as before (the listening page's old clips). (a) D1523 THE BITE: a stroke's start, a set-down and a bow change
+ * start a fresh onset of the ff recording beside the note (rise, hold, fall: its scratch and its weight), not only a crossfade to the ff's
+ * sustain. (b) D1524 THE BOW CHANGE: a smooth dip of dipDb over about 45 ms, then the bite; a quick turn never under turnFloor. (c) D1525
+ * TAP AND HOLD: a still thumb plays one stroke (FREE_BOW.restAfterS), then the bow lifts and the note rings off, falling ringDb over ringS
+ * (the violin's quicker, the cello's slower); a moving thumb sustains. D1526: a bow set moving again after ringing off bites afresh.
+ * (d) D1522 THE BASS FLOOR (the owner's, under the standing rule "the bass stays audible"): the player's line the lowest voice, a still
+ * note thins only to floorDb and never dies.
+ */
+export const AUDIBLE_BOW = {
+  on: true,
+  biteRiseS: 0.005,
+  biteHoldS: 0.06,
+  biteFallS: 0.1,
+  /** The fresh onset's level against the note's (at 0 dB the two together about +3 dB, more at the onset's own peak). */
+  biteDb: 1,
+  /** The dip at audibility 0 and 1 (dB), its fall, hold (at 0 and 1) and rise (s). D1527: holds 16/28 ms measured only 17 ms at 6 dB
+   * under (too shy to hear in the mix, the owner D1521); 30/42 ms give a change heard as a baroque bow's (L. Mozart's small softness). */
+  dipDb0: 10,
+  dipDb1: 15,
+  dipFallS: 0.012,
+  dipHold0: 0.03,
+  dipHold1: 0.042,
+  dipRiseS: 0.01,
+  turnFloor: 0.5,
+  /** The ring-off: dB fallen over ringS (s), the upper lines' and the bass's. */
+  ringDb: 48,
+  ringS: 0.8,
+  ringBassS: 1.6,
+  /** A bow below this (dB) has rung off: set moving again, a fresh bite. */
+  rungDb: -20,
+  floorDb: -10,
+  /** D1527: a lifted bow's ringing note darkens as a free string does (its high partials die first, the bow's noise at once): a
+   * lowpass from open down to ringDarkHarm × the note's pitch as it rings off, its colour held (not the pp's airier bowing). */
+  ringDarkHarm: 2.5,
+  ringDarkMinHz: 500,
+  /** D1560: a turn WITHIN a held note (the thumb swaying back on the same note) is a fine player's seamless change: a dip of
+   * turnDipDb over turnHoldS, no fresh bite (the owner, 5 Dec: the moving bow "a bit shaky"; every sway's turn was a full change,
+   * 10-15 dB and a bite, four or five on a 2 s note). The audible change stays where the stroke meets a new note. Off: as D1524. */
+  turnSeamless: true,
+  /** D1563: a join's change read later than this after the note began (ms) is played seamless (the note's own onset was the change). */
+  joinLateMs: 80,
+  turnDipDb: 3,
+  turnHoldS: 0.02,
+  /** D1561: through a turn the bow's level holds (a turn's momentary slowness is not a diminuendo): a fall waits levelHoldS after the
+   * bow last moved at BOW.slow or faster. */
+  levelHoldS: 0.18,
+  /** D1562: a still thumb on an upper line settles to floorDb too, as the bass does (D1522), instead of ringing off to silence (the
+   * owner, 5 Dec: tap-and-hold should sound the music, only less beautifully than swaying): over ringBassS, darkening to stillDarkK of
+   * the ring's full darkness (a plainer, flatter tone). Off: the upper line rings off (D1525). */
+  topFloor: true,
+  stillDarkK: 0.5,
+} as const;
+
+/** D1524: the free bow's change (AUDIBLE_BOW): its dip's gain, fall, hold and rise (s), for audibility `aud` (raised to turnFloor). */
+export function freeChangeShape(aud: number): { floor: number; fall: number; hold: number; rise: number } {
+  const A = AUDIBLE_BOW, k = Math.max(A.turnFloor, Math.min(1, Number.isFinite(aud) ? aud : 1));
+  return { floor: 10 ** (-(A.dipDb0 + k * (A.dipDb1 - A.dipDb0)) / 20), fall: A.dipFallS, hold: A.dipHold0 + k * (A.dipHold1 - A.dipHold0), rise: A.dipRiseS };
+}
 
 /** D1470: the level (dB against today's) a bow speed asks for: one rising curve, log-linear between FREE_BOW's points. */
 export function levelDbOf(speed: number): number {
@@ -386,9 +459,18 @@ export class FreeBowLevel {
   db: number;
   private t: number;
   private stillSince: number | null = null;
-  constructor(t0Ms: number, startDb = 0) {
+  /** D1525, D1522: the line the lowest voice (its still note thins to the floor, never dies). */
+  readonly bass: boolean;
+  /** D1527: how far a lifted bow's note has rung off (0 bowed, 1 rung by ringDb; upper lines only: the bass's floor is bowed). */
+  ringK = 0;
+  /** D1529: the stroke over (a still bow past restAfterS, THE AUDIBLE BOW): the note given way from it is a fresh stroke, not a slur. */
+  resting = false;
+  private ringFrom: number | null = null;
+  private lastFast: number | null = null;
+  constructor(t0Ms: number, startDb = 0, bass = false) {
     this.db = startDb;
     this.t = t0Ms;
+    this.bass = bass;
   }
   /** The level at tMs for the bow's speed now (bar widths a second), `held` once past MIN_HOLD_S. */
   step(tMs: number, speed: number, held: boolean): number {
@@ -397,10 +479,24 @@ export class FreeBowLevel {
     if (!held) return this.db;
     const F = FREE_BOW;
     const still = !(speed > BOW.still);
-    if (!still) this.stillSince = null;
+    if (!still) (this.stillSince = null), (this.ringFrom = null), (this.ringK = 0), (this.resting = false);
     else if (this.stillSince === null) this.stillSince = tMs;
     if (still && tMs - (this.stillSince ?? tMs) < F.restAfterS * 1000) return this.db;
+    // D1525 (THE AUDIBLE BOW): the stroke over, the bow lifts: the note rings off (the bass to its floor, D1522), steadily in dB.
+    const A = AUDIBLE_BOW;
+    if (still && A.on) {
+      this.resting = true;
+      const floor = this.bass || A.topFloor, low = floor ? A.floorDb : -A.ringDb;
+      if (this.db > low) this.db = Math.max(low, this.db - (A.ringDb / (floor ? A.ringBassS : A.ringS)) * dt);
+      const from = (this.ringFrom ??= this.db);
+      // D1562: an upper line's floor darkens with it (to stillDarkK), as far as it has settled; the bass stays as it is.
+      if (!this.bass) this.ringK = floor ? (from > low ? A.stillDarkK * Math.min(1, (from - this.db) / (from - low)) : 0) : Math.min(1, (from - this.db) / A.ringDb);
+      return this.db;
+    }
     const target = levelDbOf(speed);
+    // D1561: a turn's momentary slowness held through (AUDIBLE_BOW.levelHoldS).
+    if (A.on && speed >= BOW.slow) this.lastFast = tMs;
+    if (A.on && target < this.db && this.lastFast !== null && tMs - this.lastFast < A.levelHoldS * 1000) return this.db;
     const tau = target > this.db ? F.riseTau : still ? F.restTau : F.fallTau;
     this.db = target + (this.db - target) * Math.exp(-dt / tau);
     return this.db;
@@ -414,19 +510,182 @@ export class FreeBowLevel {
 export class VibFollow {
   private c: number | null = null;
   private t = 0;
+  private rest: number | null = null;
+  private cv = 0;
   cents = 0;
   push(tMs: number, y: number): number {
     const F = FREE_BOW;
     if (this.c === null) {
-      this.c = y;
+      this.c = this.rest = y;
       this.t = tMs;
       return (this.cents = 0);
     }
     const dt = Math.max(0, tMs - this.t) / 1000;
     this.t = tMs;
+    const c0 = this.c;
     this.c = y + (this.c - y) * Math.exp(-dt / F.centreTau);
+    // D1478 (fix B): a slide (the thumb away from its resting height, or its centre on the move) is no vibrato: the note slid from stays in tune.
+    if (dt > 0) this.cv = Math.abs(this.c - c0) / dt;
+    if (Math.abs(y - this.rest!) > F.restPx || this.cv > F.slidePxS) return (this.cents *= Math.exp(-dt / F.backTau));
     const d = this.c - y;
     const a = Math.max(0, Math.abs(d) - F.jitterPx) * Math.sign(d);
     return (this.cents = Math.max(-F.vibMax, Math.min(F.vibMax, a * F.vibCentsPerPx)));
+  }
+}
+
+/**
+ * D1478, THE TWO-THUMB BOW (THE FREE BOW; the owner's idea, 5 Dec: docs/design/STRINGS-FREE-EXPRESSION.md, "Two-thumb passes"). One
+ * bow lies across the whole phone: a thumb moving right (→, screen +1) draws a DOWN-BOW, moving left (←, -1) an UP-BOW, for both
+ * thumbs. A STROKE counts only after STROKE.minPx of travel (fix C: a resting thumb's wobble or a vibrato's sideways drift is no
+ * stroke, and no bow change on a held note). At a PASS (the note handed from one thumb to the other) the outgoing thumb's last stroke
+ * and the incoming thumb's first decide how the bow joins the notes (passOf). The incoming note enters at once as a slur; the decision
+ * comes with the new thumb's first stroke (at once for a thumb landing on the move), or, with none within the window, a slur.
+ */
+export const STROKE = {
+  /** Travel (px along the bar, about 1 mm) before a direction counts, and before a turn counts as a bow change. */
+  minPx: 6,
+  /** Back from the turn by this much (px): the thumb has left it (the stall's end). */
+  leavePx: 1.5,
+  /** A thumb landing on the move (brushPx within brushMs of the landing: a brush, not a settle) has its first stroke at once. */
+  brushPx: 3,
+  brushMs: 40,
+} as const;
+
+/** D1478: the pass's window and the shapes of its joins (s, dB). */
+export const PASS = {
+  /** The decision waits for the new thumb's first stroke at most a third of the note, and never more than maxS. */
+  share: 1 / 3,
+  maxS: 0.25,
+  /** The note given way to keeps sounding this long while the pass is undecided (a slur's own overlap), then slurs out. */
+  holdS: 0.05,
+  /** The lifted bow change: the new note set down gapS after the landing (at most gapShare of the note; at least minGapS after the decision), with a bite; a note under spiccS the spiccato. */
+  gapS: 0.06,
+  gapShare: 0.25,
+  minGapS: 0.02,
+  spiccS: 0.3,
+  /** A stroke's own character: down-bow heavier at its start and easing at an even speed, up-bow lighter and growing (dB, s). */
+  startDb: 1.5,
+  startTau: 0.2,
+  /** D1495: the easing (down-bow) or growing (up-bow) peaks driftMaxDb at driftPeakS and then settles back, so a long seamless bow (Both> or Both<) does not drift ever further: the two directions stay level with each other. */
+  driftPeakS: 1.2,
+  driftMaxDb: 1.5,
+} as const;
+
+/** D1478, D1495: the three joins. flow: one bow, seamless; change: a bow change on the string (détaché); lifted: a lifted bow change. (D1478's louré, a pressed slur, is parked: D1495.) */
+export type PassKind = "flow" | "change" | "lifted" | "turn";
+
+/**
+ * D1520, THE BOW'S LENGTH (THE FREE BOW; docs/reports/STRINGS-CONTINUOUS-BOW.md). A real bow lasts a few seconds: about eight at a
+ * medium level, longer soft, shorter loud. A seamless bow carried from note to note (Both> or Both<, D1495) uses it up; when it is
+ * used up the bow is turned, quietly ("turn"), on the next written note, never inside a held one (a held note is never re-struck)
+ * and never softer after (the turn's dip is the bow change's own, then back to the player's level, D1383). "endless": no length
+ * (before D1520); "a": the turn as soon as the bow is used up; "b" (the developer view's): from `nearShare` of the bow on, the turn
+ * waits for the first natural spot (bowSpotOf), at the latest when the bow is used up.
+ */
+export type BowLengthMode = "endless" | "a" | "b";
+export const BOW_LENGTH = {
+  mode: "b" as BowLengthMode,
+  /** Seconds of one bow at the free bow's level 0 (a medium level), halved for every `halfDb` louder, within [minS, maxS]. */
+  midS: 8,
+  halfDb: 6,
+  minS: 2.5,
+  maxS: 20,
+  nearShare: 0.6,
+  /** The turn's audibility (bowChangeShape): a brief, light lift at the new note, heard but quick (the page's check: about as deep as a supple real bow change). */
+  aud: 0.5,
+  /** A leap: this many semitones or more (a fourth). */
+  leapSemis: 5,
+};
+/** D1520: the share of a bow used a second at the free bow's level `db`. */
+export const bowUseRate = (db: number): number => 1 / Math.max(BOW_LENGTH.minS, Math.min(BOW_LENGTH.maxS, BOW_LENGTH.midS * 2 ** (-db / BOW_LENGTH.halfDb)));
+/** D1520: where a new note stands in the music: on a beat, after a longer note, a leap from the note before. */
+export interface BowSpot {
+  beat: boolean;
+  /** The note given way to's length and pitch, and the new note's. */
+  prevS?: number;
+  prevMidi?: number;
+  noteS?: number;
+  midi?: number;
+}
+/** D1520: a natural spot for a bow change: the new note on a beat, after a note longer than it, or a leap of a fourth or more. */
+export function bowSpotOf(sp: BowSpot | undefined): "beat" | "long" | "leap" | null {
+  if (!sp) return null;
+  if (sp.prevMidi !== undefined && sp.midi !== undefined && Math.abs(sp.midi - sp.prevMidi) >= BOW_LENGTH.leapSemis) return "leap";
+  if (sp.prevS !== undefined && sp.noteS !== undefined && sp.prevS > sp.noteS * 1.2) return "long";
+  return sp.beat ? "beat" : null;
+}
+/** D1520: whether a seamless pass with `used` of the bow gone turns the bow here. */
+export function bowRunsOut(mode: BowLengthMode, used: number, sp: BowSpot | undefined): boolean {
+  if (mode === "endless") return false;
+  if (used >= 1) return true;
+  return mode === "b" && used >= BOW_LENGTH.nearShare && bowSpotOf(sp) !== null;
+}
+
+/**
+ * D1478, D1495 (the owner's simple rule, 5 Dec), THE PASS CLASSIFIER. `path` the hand-over (+1 left thumb to right, -1 right to
+ * left); `out` the outgoing thumb's last stroke (screen: +1 →, -1 ←; 0 none ever); `inn` the incoming thumb's first stroke (0 none in
+ * the window). The same way both (Both> or Both<, whichever thumb hands to which): one bow carried on, seamless. Opposite ways: Toward
+ * (the thumbs converging, ><) a bow change on the string; Away (diverging, <>) a lifted one. A thumb that never strokes carries the bow on.
+ */
+export function passOf(path: 1 | -1, out: -1 | 0 | 1, inn: -1 | 0 | 1): PassKind {
+  if (inn === 0 || out === 0) return "flow";
+  if (inn === out) return "flow";
+  return out === path ? "change" : "lifted";
+}
+
+/** D1478: the pass's decision window (ms) for a note of `noteS` s (unknown: the most). */
+export const passWindowMs = (noteS?: number): number => 1000 * Math.min(PASS.maxS, noteS !== undefined && noteS > 0 ? noteS * PASS.share : PASS.maxS);
+
+/** D1478, D1495: a stroke's character (dB added to the free bow's level) `e` s after it began, by its direction (screen: +1 down-bow, -1 up-bow). */
+export function strokeDb(dir: -1 | 0 | 1, e: number): number {
+  if (!dir || !(e >= 0)) return 0;
+  const P = PASS, u = e / P.driftPeakS;
+  return dir * (P.startDb * Math.exp(-e / P.startTau) - P.driftMaxDb * u * Math.exp(1 - u));
+}
+
+/**
+ * D1478 (fix C), THE STROKE READER: one thumb's direction along its bar (px, any sign convention: the caller converts to the screen).
+ * `first` the first stroke (once STROKE.minPx from the landing), `dir` the stroke now; a turn counts once the thumb has come back
+ * STROKE.minPx from the furthest point (a smaller back-and-forth is ignored), reported with how long the bow lingered at the turn.
+ */
+export class StrokeReader {
+  first: -1 | 0 | 1 = 0;
+  dir: -1 | 0 | 1 = 0;
+  private origin: number;
+  private ext: number;
+  private extT: number;
+  private leaveT: number | null = null;
+  private t0: number;
+  constructor(t: number, pos: number) {
+    this.origin = this.ext = pos;
+    this.extT = this.t0 = t;
+  }
+  /** A new position: a turn returns { stallMs }, else null. */
+  push(t: number, pos: number): { stallMs: number } | null {
+    if (this.dir === 0) {
+      const go = Math.abs(pos - this.origin);
+      if (go >= STROKE.minPx || (go >= STROKE.brushPx && t - this.t0 <= STROKE.brushMs)) {
+        this.dir = this.first = Math.sign(pos - this.origin) as -1 | 1;
+        this.ext = pos;
+        this.extT = t;
+      }
+      return null;
+    }
+    const d = this.dir;
+    if ((pos - this.ext) * d > 0) {
+      this.ext = pos;
+      this.extT = t;
+      this.leaveT = null;
+      return null;
+    }
+    const back = (this.ext - pos) * d;
+    if (back >= STROKE.leavePx && this.leaveT === null) this.leaveT = t;
+    if (back < STROKE.minPx) return null;
+    const stallMs = Math.max(0, (this.leaveT ?? t) - this.extT);
+    this.dir = -d as -1 | 1;
+    this.ext = pos;
+    this.extT = t;
+    this.leaveT = null;
+    return { stallMs };
   }
 }

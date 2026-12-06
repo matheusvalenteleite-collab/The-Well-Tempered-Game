@@ -92,7 +92,7 @@ export const CHARACTER: Record<string, readonly [Character, string]> = {
   bwv781: [L, "9/8 gigue-like"],
   bwv786: [L, "a gigue-like invention"],
   bwv795: [A, "the chromatic, sighing sinfonia: slow, sustained lines"],
-  bwv791: [A, "a slow aria over a walking bass"],
+  bwv791: [A, "a slow aria over a broken, lute-like bass (Dadelsen, BA 5150 preface; thin-textures research, 5 Dec)"],
   bwv797: [L, "3/8 dance"],
   "bwv1043-1": [L, "Vivace: a concerto's driving ritornello"],
   "bwv1043-2": [A, "Largo ma non tanto: a cantabile siciliana for the two soloists"],

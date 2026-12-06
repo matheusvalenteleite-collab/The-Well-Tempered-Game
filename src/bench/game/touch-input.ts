@@ -3,7 +3,8 @@ import { type Contact, type KeyPress, SWOOSH_PX, SWOOSH_V } from "./types.ts";
 import type { Held } from "./held.ts";
 import { PAD_SPLIT, SWEEP_STEP } from "./scoring.ts";
 import { bowedNow, BowHand, freeBowNow } from "../bowing.ts";
-import { relaxDb } from "../../touch/bow.ts";
+import { keysFreed, keysMoreNow, keysNow, keysShake, keysSide, keysWritten } from "./thumb-keys-play.ts";
+import { AUDIBLE_BOW, relaxDb } from "../../touch/bow.ts";
 import { BAR, dynamic, levelOf } from "../protos.ts";
 import { MECH } from "../mechanics.ts";
 import { fxNow, GuitarHand, guitarNow } from "../guitaring.ts";
@@ -40,7 +41,7 @@ export function down(self: ProtoGame, id: number, c: Contact, ts: number) {
   // D1470 (THE FREE BOW): a détaché note starts at its line's level, drifting back to today's since its last note let go.
   if (bowedNow() && self.proto.layout === "bars") {
     const lb = freeBowNow() ? self.lastBow[h.k] : undefined;
-    h.bow = new BowHand(self.evMs(), h.land * c.w * BAR, c.w * BAR, null, freeBowNow() ? relaxDb(lb?.db ?? 0, lb ? self.evMs() - lb.ms : 0) : undefined);
+    h.bow = new BowHand(self.evMs(), h.land * c.w * BAR, c.w * BAR, null, freeBowNow() ? (lb?.rested && AUDIBLE_BOW.on ? 0 : relaxDb(lb?.db ?? 0, lb ? self.evMs() - lb.ms : 0)) : undefined, c.side, self.tracks[h.k]?.voice === self.f.voices.length - 1);
   }
   // D1061 (MECH.guitar): the thumb's pick and bend from its landing (strength across its bar).
   if (MECH.guitar && self.proto.layout === "bars" && guitarNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch)) h.guitar = new GuitarHand(self.evMs(), h.land, c.w * BAR, fxNow(voicing(self.tracks[h.k].voice, self.f.voices.length, true).patch));
@@ -217,7 +218,13 @@ export function move(self: ProtoGame, id: number, c: Contact, ts: number) {
   if (h.slideIn) return self.slideInMove(id, h, c, t);
   // D278: a note with an ornament to play: the thumb's moves are its notes, not a slide.
   // D319: and while its trill goes on (each leg keeps it going), after the shake was judged.
-  if (h.orn && h.open && (!h.orn.done || (h.trill && t <= h.orn.by))) return self.ornamentShake(h, c, t);
+  // D1453: the developer view's harpsichord: its trills and mordents (written or free) plucked by the thumb's own moves; once one is under way, no slide.
+  // (Not in a slide's follow-through, D486: its overshoot settling on the note is no ornament.)
+  const keys = keysNow() && h.open && !(h.slFollow !== undefined && self.evMs() < h.slFollow);
+  // D1458, D1459: its sideways moves: a flick cuts the note short (then nothing more on it); a lean lets the next note come late.
+  if (keys && keysMoreNow() && keysSide(self, h, c, self.evMs())) return void (self.slideTrack(h, null), self.couleTrack(h, null), self.harpTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
+  if (keys && keysShake(self, h, c, t)) return void (self.slideTrack(h, null), self.couleTrack(h, null), self.harpTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
+  if (!(keys && (keysWritten(h) || keysFreed(self, h))) && h.orn && h.open && (!h.orn.done || (h.trill && t <= h.orn.by))) return self.ornamentShake(h, c, t);
   // D376 (MECH.glenn): Glenn's slide (glennSlide). D378: the shake read all the same (D376's "no ornament
   // once a slide in its phase has gone half a row" starved the reader: the owner's legs are 2–7 rows).
   const gl = MECH.glenn && self.proto.id === "ladder" && self.rows ? self.glennLead(h, ms) : null;
@@ -231,7 +238,7 @@ export function move(self: ProtoGame, id: number, c: Contact, ts: number) {
   }
   // D314: any other held note: a shake along the bar is a free ornament (and, once begun, no slide).
   // D1396: a re-landed touch only ornaments (no slide).
-  if (self.freeShake(h, c, t) || h.reland) return void (self.slideTrack(h, null), self.couleTrack(h, null), self.harpTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
+  if ((!keys && self.freeShake(h, c, t)) || h.reland) return void (self.slideTrack(h, null), self.couleTrack(h, null), self.harpTrack(h, null), (h.slidePend = undefined), (h.gNear = undefined), (h.gWait = undefined));
   if (MECH.glenn && self.proto.id === "ladder" && self.rows) return void (self.slideTrack(h, gl && c.y), self.couleTrack(h, gl && c.y), self.harpTrack(h, gl && c.y), self.glennSlide(id, h, c, t, ms, gl));
   if (self.proto.id === "ladder" && self.rows) {
     // D208: a slide plays on only after a deliberate travel: a thumb's contact point wanders as it rolls

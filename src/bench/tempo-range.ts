@@ -6,7 +6,7 @@
  * share of the centre (1 = the centre): from FLOOR (40%, never under ♩ 20) to a ceiling by load (the busiest line at most
  * CEIL_LOAD notes a second, 200% at most, never under 150%), in steps of 5% of the centre. The tempo played is the nearest
  * whole quarter-note tempo. Pre-made sounds (a recording cannot be stretched, recorded-band.ts) keep today's three steps.
- * A WTC fugue played under APART_BELOW of the centre is kept apart from the best (D356's SLOW rule, now by the number).
+ * A WTC fugue played under APART_BELOW of its NORMAL tempo (D1494; not the tempo it opens on) is kept apart from the best (D356's SLOW rule, now by the number).
  */
 import { MORE_TEMPO, PRELUDE_TEMPO, TEMPO, tempoOf, type PieceTempo } from "../touch/tempi.ts";
 import { RECORDED_SOUNDS } from "./listen.ts";
@@ -19,6 +19,10 @@ export const CEIL_MIN_SHARE = 1.5;
 /** The busiest line's notes a second at the ceiling (the owner's cap on what a thumb is asked). */
 export const CEIL_LOAD = 10;
 export const STEP_SHARE = 0.05;
+/** D1601: a piece whose load cap leaves its top tempo under the recordings' fast end gets its ceiling (a share of the centre) set by hand.
+ *  I/15 (the G major gigue, owner 5 Dec: "slow even at the highest possible tempo"): the cap gave 180% = ♩ 99, 1.19 times the recordings' median (83);
+ *  200% = ♩ 110 is the fast end of the recordings (range 54-109). Nothing else changes. */
+export const CEIL_OVERRIDE: Record<string, number> = { wtc1p15: 2 };
 /** Shades on the bar: the game's own load (D312) and today's FAST limit (D481). */
 export const LOAD_PLAIN = 5.5;
 export const LOAD_BROWN = 7.5;
@@ -45,7 +49,7 @@ export function rangeOf(id: string): TempoRange {
   const centre = tempoOf(id);
   const rec = recordOf(id);
   const busiest = rec && rec.normal > 0 && rec.busiest > 0 ? (rec.busiest * centre) / rec.normal : 0;
-  const ceil = busiest > 0 ? Math.min(CEIL_SHARE, Math.max(CEIL_MIN_SHARE, CEIL_LOAD / busiest)) : CEIL_SHARE;
+  const ceil = CEIL_OVERRIDE[id] ?? (busiest > 0 ? Math.min(CEIL_SHARE, Math.max(CEIL_MIN_SHARE, CEIL_LOAD / busiest)) : CEIL_SHARE);
   const floor = Math.max(FLOOR_SHARE, (MIN_BPM - 0.5) / centre); // the whole-number tempo played is never under ♩ 20
   return {
     centre,
@@ -120,6 +124,16 @@ export function nearestStep(id: string, centre: number, rate: number): { step: T
 
 /** True where a run at this rate of the centre is kept apart from the best (a WTC fugue under 85%: D356's rule, by the number). */
 export const keptApart = (isWtc: boolean, rate: number): boolean => isWtc && rate < APART_BELOW - 1e-9;
+
+/**
+ * D1494 (the coordinator's ruling, 5 Dec): "kept apart" counts against the piece's NORMAL tempo (its record's `normal`), not the tempo it
+ * opens on (a piece that opens on FAST has a centre above normal: 85% of that would keep a normal-tempo run apart). `rate` is over the
+ * centre; this is the same run's share of the normal tempo.
+ */
+export const shareOfNormal = (id: string, rate: number): number => {
+  const normal = TEMPO[id]?.normal ?? MORE_TEMPO[id]?.normal ?? PRELUDE_TEMPO[id]?.normal;
+  return normal && normal > 0 ? r2((tempoOf(id) * rate) / normal) : rate;
+};
 
 /** The rate a tempo is, over the centre (rounded to a hundredth, so 85% is exact). */
 export const rateOfBpm = (centre: number, bpm: number): number => r2(bpm / centre);

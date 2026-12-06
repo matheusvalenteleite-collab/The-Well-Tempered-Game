@@ -18,6 +18,7 @@ import { hardTapDevice } from "./motion.ts";
 import { decide, type Kind } from "./practice.ts";
 import type { Character } from "./character.ts";
 import { capellaReading } from "./capella-readings.ts";
+import { figureReading } from "./figure-readings.ts";
 
 export type Level = "pp" | "p" | "mp" | "mf" | "f" | "ff";
 export interface ReadingNote {
@@ -92,6 +93,8 @@ export interface WholeReading {
   /** The edition's double bars (a new terrace). */
   sections: { beforeBar?: number; at?: number }[];
   ornaments: { v: number; on: number; sign: string; optional?: boolean; realisation?: unknown }[];
+  /** D1584: FIGURE RULES: lengths only (no mark or slur loudness: whole-reading.ts bandDb; no slur lean or overhold: phrasing.ts). */
+  lengthsOnly?: boolean;
 }
 
 export const READINGS = data as unknown as Record<string, Reading[]>;
@@ -192,6 +195,9 @@ export const wholeReadingOf = (id: string, sound?: string | null): Reading | nul
   // D1309 (trial): on CAPELLA's sounds the Mass plays by its print and its words (capella-readings.ts), once loaded.
   const cap = capellaReading(id, sound);
   if (cap) return cap;
+  // D1584 (trial): FIGURE RULES where the developer view chose them, each family its values (figure-readings.ts).
+  const fig = figureReading(id, sound, (s) => !periodSound(s));
+  if (fig) return fig;
   const rs = readingsOf(id);
   return rs.find((r) => r.id === WHOLE_DEFAULT && r.whole) ?? rs.find((r) => r.id === WHOLE_FALLBACK && r.whole) ?? (periodSound(sound) ? rs.find((r) => r.id === WHOLE_PERIOD && r.whole) : undefined) ?? null;
 };

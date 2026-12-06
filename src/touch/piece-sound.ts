@@ -372,10 +372,48 @@ function moreBachSounds(): Record<string, string> {
     "bwv998-3": "gameboy",
     // D1085: French Suite 5, all seven dances on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv816-${n}`, "harpsichordSampled"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => [`bwv831-${n}`, "harpsichordSampled"])),
+    // D1540: the keyboard suites of batch 1, every movement on the harpsichord (the keyboard's own sound, the existing default: no new voicing; BWV 806-811, 812-815, 817, 825-830, movements per suite below).
+    ...Object.fromEntries(Object.entries({ 806: 10, 807: 7, 808: 7, 809: 7, 810: 7, 811: 8, 812: 6, 813: 6, 814: 7, 815: 7, 817: 8, 825: 7, 826: 6, 827: 7, 828: 7, 829: 7, 830: 7 }).flatMap(([b, m]) => Array.from({ length: m }, (_, i) => [`bwv${b}-${i + 1}`, "harpsichordSampled"]))),
+    // D1590: the Italian Concerto, BWV 971 (3 movements), on the harpsichord: the keyboard's own sound, the existing default (no new voicing, nothing to hear first).
+    ...Object.fromEntries([1, 2, 3].map((n) => [`bwv971-${n}`, "harpsichordSampled"])),
+    // D1680: the Toccata in F-sharp minor, BWV 910 (batch 2), on the harpsichord: the existing default, no new voicing.
+    "bwv910": "harpsichordSampled",
+    // D1681: the other keyboard pieces of batch 2 (little preludes, BWV 895, 944, 952), the same.
+    "bwv924": "harpsichordSampled",
+    "bwv926": "harpsichordSampled",
+    "bwv928": "harpsichordSampled",
+    "bwv933": "harpsichordSampled",
+    "bwv934": "harpsichordSampled",
+    "bwv935": "harpsichordSampled",
+    "bwv936": "harpsichordSampled",
+    "bwv937": "harpsichordSampled",
+    "bwv938": "harpsichordSampled",
+    "bwv939": "harpsichordSampled",
+    "bwv940": "harpsichordSampled",
+    "bwv941": "harpsichordSampled",
+    "bwv942": "harpsichordSampled",
+    "bwv943": "harpsichordSampled",
+    "bwv952": "harpsichordSampled",
+    "bwv953": "harpsichordSampled",
+    "bwv914": "harpsichordSampled", "bwv917": "harpsichordSampled",
+    "bwv927": "harpsichordSampled",
+    "bwv929": "harpsichordSampled",
+    "bwv931": "harpsichordSampled",
+    "bwv961": "harpsichordSampled",
+    "bwv904": "harpsichordSampled", "bwv902-1": "harpsichordSampled", "bwv902-2": "harpsichordSampled", "bwv925": "harpsichordSampled",
+    "bwv895-1": "harpsichordSampled",
+    "bwv895-2": "harpsichordSampled",
+    "bwv944-1": "harpsichordSampled",
+    "bwv944-2": "harpsichordSampled",
     // D1101: the Prelude in G minor, BWV 930, on the harpsichord (the keyboard's own sound, the existing default: no new voicing, nothing for the owner to hear first).
     "bwv930": "harpsichordSampled",
     // D1118: the Orgelbüchlein's Christmas preludes on PIPE ORGAN, its default registration (as the chorales: no new voicing). The line-by-line colours (one a line, Bach's marks) wait for the owner's listening page.
     ...Object.fromEntries(["599", "600", "601", "602", "603", "604", "605", "606", "607", "608", "609", "610", "611", "612", "613", "614", "615", "616", "617"].map((n) => [`bwv${n}`, "chamberOrgan"])), // D1154: and Advent, New Year, Candlemas
+    // D1845: the Orgelbüchlein's remaining preludes, BWV 618-644 (631 is id bwv631a), on the same organ.
+    ...Object.fromEntries(["618", "619", "620", "621", "622", "623", "624", "625", "626", "627", "628", "629", "630", "631a", "632", "633", "634", "635", "636", "637", "638", "639", "640", "641", "642", "643", "644"].map((n) => [`bwv${n}`, "chamberOrgan"])),
+    // D1847: the Leipzig Chorales, BWV 651-668, on the same organ.
+    ...Object.fromEntries(Array.from({ length: 18 }, (_, i) => [`bwv${651 + i}`, "chamberOrgan"])),
     // D1117, D1118, D1139: the Passacaglia and Fugue on PIPE ORGAN, the full organ throughout (its line-up in sound/presets.ts).
     "bwv582": "chamberOrgan",
     // D1129, D1130: the St Anne fugue on PIPE ORGAN, on the full organ (D1138: its line-up in presets.ts `pieces`).
@@ -383,7 +421,11 @@ function moreBachSounds(): Record<string, string> {
     // D1144: and its prelude, on the same full organ.
     "bwv552-1": "chamberOrgan",
     // D1155: the organ fugues on PIPE ORGAN, its default registration, until the owner has heard the listening page (the plenum at Chorton; BACH BRASS).
-    ...Object.fromEntries(["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578"].map((id) => [id, "chamberOrgan"])),
+    ...Object.fromEntries(["bwv537", "bwv542", "bwv543-2", "bwv544", "bwv578", "bwv533-1", "bwv533-2", "bwv536-1", "bwv536-2", "bwv565", "bwv568", "bwv693", "bwv720", "bwv721", "bwv723", "bwv724", "bwv734", "bwv735", "bwv751", "bwv727"].map((id) => [id, "chamberOrgan"])),
+    // D1700: the organ trio sonatas on PIPE ORGAN, the default organ until the owner has heard them.
+    ...Object.fromEntries([1, 2, 3].flatMap((n) => [`bwv525-${n}`, `bwv526-${n}`, `bwv527-${n}`, `bwv528-${n}`, `bwv529-${n}`, `bwv530-${n}`]).map((id) => [id, "chamberOrgan"])),
+    // D1702: the flute trio sonata (1039), two flutes and continuo, on SUPER 16-BIT (its flute and cello, as the concertos) until the owner has heard it.
+    ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1039-${n}`, "super16"])),
     // D1143: Clavier-Übung III's "Allein Gott" trio (676) and fughetta (677) on PIPE ORGAN (their line-ups, chosen D1149, in presets.ts `pieces`, for the owner's ear).
     "bwv676": "chamberOrgan",
     "bwv677": "chamberOrgan",

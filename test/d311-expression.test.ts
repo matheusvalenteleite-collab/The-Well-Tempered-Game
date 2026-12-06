@@ -90,7 +90,7 @@ async function strike(presetId: string, play: Play, voice = 0, count = 3, midi =
   const made = [...ctx.nodes].filter((x) => !before.has(x));
   let peak = 0;
   for (let t = DOWN; t < DOWN + 0.4; t += 0.002) peak = Math.max(peak, level(made, ctx.destination, t));
-  return { sd, made, ctx, waves, peak, filters: made.filter((n) => n.kind === "filter") };
+  return { sd, made, ctx, waves, peak, filters: made.filter((n) => n.kind === "filter" && !chip.roomMaker.owns(n)) /* D1750: the room's dip is infrastructure */ };
 }
 const lowpasses = (s: Struck) => s.filters.filter((f) => (f as unknown as { type: string }).type === "lowpass").map((f) => (f.frequency as FakeParam).value);
 const ofType = (s: Struck, type: string) => s.filters.filter((f) => (f as unknown as { type: string }).type === type);

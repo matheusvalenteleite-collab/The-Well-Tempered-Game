@@ -1,0 +1,24 @@
+[
+ {
+  "id": 780,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=780",
+  "title": "Trio Sonata IV in e minor",
+  "opus": "BWV 528",
+  "source": "Neue Bach-Ausgabe BA 5057",
+  "license": "Public Domain",
+  "maintainer": "Felix Braun",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV528/SonataIV/SonataIV-lys.zip",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV528/SonataIV/SonataIV-mids.zip"
+  ],
+  "kept": [
+   "SonataIV-lys/Adagio.ly",
+   "SonataIV-lys/SonataIV.ly",
+   "SonataIV-lys/Allegro.ly",
+   "SonataIV-lys/Andante.ly",
+   "SonataIV-1.mid",
+   "SonataIV-2.mid",
+   "SonataIV.mid"
+  ]
+ }
+]

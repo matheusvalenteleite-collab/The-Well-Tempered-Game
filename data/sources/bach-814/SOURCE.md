@@ -53,3 +53,17 @@ The same user's twin "BWV 814: French Suite III (A = 415 Hz) - Harpsichord sound
 - Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
+
+## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+
+All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 762581 by verits99 (https://musescore.com/user/13172/scores/762581), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
+
+| id | movement | metre | disagreeing bars (second source) | flags |
+|---|---|---|---|---|
+| bwv814-1 | Allemande | 4/4 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [24]} | upbeat flagged but not found in the first measure |
+| bwv814-2 | Courante | 3/4, 6/4 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [28]} | metres in the file: 3/4, 6/4 |
+| bwv814-3 | Sarabande | 3/4, 4/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | metres in the file: 3/4, 4/4 |
+| bwv814-4 | Anglaise | 3/4, 4/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | metres in the file: 3/4, 4/4 |
+| bwv814-5 | Menuet | 3/4 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': []} | - |
+| bwv814-6 | Trio | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+| bwv814-7 | Gigue | 3/8 | {'half': 1, 'bars': [34]}, {'half': 2, 'bars': [68]} | - |

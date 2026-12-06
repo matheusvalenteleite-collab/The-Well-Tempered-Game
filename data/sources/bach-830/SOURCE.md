@@ -46,3 +46,17 @@ The same user's twin "BWV 830: Partita VI (A = 415 Hz) - harpsichord sound" (sco
 - Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
+
+## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+
+All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 795281 by verits99 (https://musescore.com/user/13172/scores/795281), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
+
+| id | movement | metre | disagreeing bars (second source) | flags |
+|---|---|---|---|---|
+| bwv830-1 | Toccata | 2/2 | - | no repeat found: the file's measures once as written (free movement (no halves expected)) |
+| bwv830-2 | Allemanda | 4/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [20]} | - |
+| bwv830-3 | Corrente | 3/8 | {'half': 1, 'bars': [54]}, {'half': 2, 'bars': [116]} | - |
+| bwv830-4 | Air | 2/2 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [28]} | repeats only partly found: partly found: 4 bars sit in no written-out repeat |
+| bwv830-5 | Sarabande | 3/4 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [36]} | - |
+| bwv830-6 | Tempo di Gavotta | 4/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+| bwv830-7 | Gigue | 8/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': [26, 29, 30, 39]} | - |

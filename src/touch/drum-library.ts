@@ -96,6 +96,8 @@ export const STYLES: readonly StyleInfo[] = [
   S("machine", "electronic", "808", [D], "grid", "an analog 808: the electro kick, the clap on the backbeat, closed hats"),
   S("house", "electronic", "HOUSE 909", [D], "grid", "a 909's four on the floor, the clap on 2 and 4, the open hat off the beat"),
   S("techno", "electronic", "TECHNO", [D], "grid", "techno: four on the floor, the hats' sixteenths, the rim's syncopation"),
+  S("minimal", "electronic", "MINIMAL", [D], "grid", "minimal techno: a sparse four on the floor, a dry off-beat hat, a rim click, the clap on 4 only (BERLIN MINIMAL's own, D1814)"),
+  S("detroit", "electronic", "DETROIT", [D], "grid", "Detroit techno: the 909's four on the floor, claps on 2 and 4, the open hat off the beat (DETROIT TECHNO's own, D1815)"),
   S("breakbeat", "electronic", "BREAKBEAT", [D, C], "grid", "the classic breaks re-written: the kick's double, the snare's ghosts, swing, a layered kick and snare; 12/8 a half-time shuffle (D565)"),
   S("dnb", "electronic", "DRUM&BASS", [D, C], "grid", "jungle / drum'n'bass at 170: the two-step, the broken second bar (for the quick fugues)"),
   S("triphop", "electronic", "TRIP-HOP", [D, C], "grid", "trip-hop: slow, heavy, pitched down, the sixteenths lazy (for the slow fugues)"),
@@ -179,6 +181,8 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   // slapstick's blocks and ratchet once the drums session's STOOGES lands, FUGUE_STYLES); FLUTE & HARP the brushes and the frame
   // cymbal washes (its SWELL likewise); ORCHESTRA & ORGAN the timpani and the field drums.
   berlinSchool: ["scoreSynth", "machine", "techno", "idm", "linn"],
+  berlinMinimal: ["minimal", "techno", "scoreSynth", "machine", "idm"],
+  detroitTechno: ["detroit", "techno", "house", "machine", "scoreSynth"],
   vaudeville: ["stooges", "frame", "castanets"],
   accordion: ["none", "frame", "swell"], // D1263: a solo instrument
   fluteHarp: ["swell", "brushes", "psych", "jazzWaltz"],

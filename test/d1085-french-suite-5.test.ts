@@ -52,7 +52,7 @@ const piece = (id: string) => fugueById(id);
 const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).reduce((t, b) => t + b.notes.length, 0);
 
 test("D1085: seven dances, the real names, in the MORE tab's own section and nowhere in the main game", () => {
-  assert.deepEqual(MORE_BACH.filter((f) => f.collection === "suite").map((f) => f.id), IDS);
+  assert.deepEqual(MORE_BACH.filter((f) => f.collection === "suite" && f.id.startsWith("bwv816-")).map((f) => f.id), IDS);
   const sec = MORE_SECTIONS.find((s) => s.id === "suite")!;
   assert.equal(sec.title, "FRENCH SUITE 5");
   assert.deepEqual(sec.ids, IDS);
@@ -211,7 +211,7 @@ test("D1085: tempo: one pace a dance, no tempo map; the real names; the default 
   assert.deepEqual(IDS.map((id) => MORE_TEMPO[id].median), [66, 84, 60, 100, 108, 56, 132]);
 });
 
-test("D1085: the voices offered are the two-thumb fit's: both hands where the fit is A, the top line where it is B; no inner filler", () => {
+test("D1085: the voices offered are the two-thumb fit's: both hands where the fit is A, the top line where it is B; no lockstep inner filler (D1733: the Allemande and Sarabande middle voices are too sparse to offer, 0.8 and 0.9 notes a second)", () => {
   assert.deepEqual(IDS.map((id) => voicesFrom(piece(id), 0)), [[0, 2], [0, 1], [0, 2], [0], [0, 1], [0], [0, 1, 2]]);
   for (const id of IDS) {
     const f = piece(id);

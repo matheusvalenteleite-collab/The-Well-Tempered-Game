@@ -1,0 +1,164 @@
+<title>Well-Tempered Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a status report the owner scans in a minute
+   IDEA an Urtext edition cover: a blue field with the title engraved, contents set below like a score's front matter
+   PICTURE the route every piece of work travels: worker, dev branch, your ear, live; each item placed on it
+   COLOUR white ground, Henle-like blue field, ink, one gold accent for "needs you"
+   TYPE EB Garamond for titles, Inter for text
+   LAYOUT blue band with finding + four figures; the route full width beneath; then two-column sections, one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#5b6476,#9aa4b8);--rule:light-dark(#e3e7ee,#262e40);--blue:light-dark(#22427f,#1b2d57);--blue2:light-dark(#2f5aa8,#7fa3e8);--gold:light-dark(#d9a21b,#f0be45);--soft:light-dark(#f4f6fa,#161d2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.cover{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.cover h1{font:600 clamp(34px,5vw,52px)/1.05 "EB Garamond",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+.cover p{margin:0;color:#d8e2f5;max-width:46ch}
+.cover p b{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
+.fig1{background:var(--blue);padding:14px 16px}
+.fig1 .n{font:600 34px/1 "EB Garamond",Georgia,serif;white-space:nowrap}
+.fig1 .l{font-size:13px;color:#c6d3ee;margin-top:6px}
+.fig1.hot .n{color:var(--gold)}
+h2{font:600 28px/1.1 "EB Garamond",Georgia,serif;letter-spacing:-.01em;margin:0 0 14px}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
+.stop{padding:14px 14px 18px 0;position:relative}
+.stop+.stop{padding-left:14px;border-left:1px solid var(--rule)}
+.stop::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.stop+.stop::before{left:14px}
+.stop.you::before{background:var(--gold);border-color:var(--gold)}
+.stop h3{font:600 15px/1.3 Inter,sans-serif;margin:8px 0 10px}
+.chip{display:block;font-size:14px;line-height:1.35;padding:7px 10px;margin-bottom:6px;background:var(--soft);border-left:3px solid var(--blue2)}
+.you .chip{border-left-color:var(--gold)}
+.chip small{display:block;color:var(--mute);font-size:13px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+section+section{margin-top:40px}
+.ask{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 18px;border:2px solid var(--gold);margin-bottom:10px}
+.ask b{display:block;font-size:17px}
+.ask span{color:var(--mute);font-size:14px}
+.btn{display:inline-block;padding:10px 16px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.look{border:1px solid var(--rule);border-left:3px solid var(--blue2)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:6px 10px 6px 0;border-bottom:1px solid var(--ink)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.k{font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 7px;background:var(--soft);white-space:nowrap}
+.tag.opus{background:var(--blue);color:#fff}
+.none{color:var(--mute);font-style:italic;margin:0}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
+@media(max-width:820px){.cover .wrap,.cols{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.stop:nth-child(3){padding-left:0;border-left:0}.stop:nth-child(3)::before{left:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400}}
+</style>
+
+<div class="band cover"><div class="wrap">
+  <div>
+    <h1>One page waits for your ear. Nothing else needs you.</h1>
+    <p>Report, 6 December, 10:25. <b>WTC 3.88</b> is live. The next deploy goes out once the Atlas and the cello suites reach the dev branch.</p>
+  </div>
+  <div class="figs">
+    <div class="fig1"><div class="n">WTC 3.88</div><div class="l">Live, deployed 13 h ago</div></div>
+    <div class="fig1 hot"><div class="n">1</div><div class="l">Waiting for you</div></div>
+    <div class="fig1"><div class="n">5</div><div class="l">Coming to you next</div></div>
+    <div class="fig1"><div class="n">5</div><div class="l">Workers active</div></div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>Where everything stands</h2>
+  <div class="route">
+    <div class="stop"><h3>Being built</h3>
+      <span class="chip">New styles: MINIMAL, EDM, SYNTH POP, FORRÓ<small>Lead designer</small></span>
+      <span class="chip">ZELENKA: woodwinds in front<small>Couperin</small></span>
+      <span class="chip">Violin sonata, lute works, Brandenburgs<small>Forkel 3</small></span>
+      <span class="chip">More organ chorales<small>Forkel 2</small></span>
+    </div>
+    <div class="stop"><h3>Checked, joining the game</h3>
+      <span class="chip">Game Atlas<small>Final checks running</small></span>
+      <span class="chip">Flute sonata BWV 1030<small>Next merge</small></span>
+      <span class="chip">Cello suites 1–6<small>Next merge</small></span>
+      <span class="chip">Bassoon in FLUTE &amp; HARP<small>On the dev branch</small></span>
+      <span class="chip">Organ chorales BWV 720, 723, 724<small>On the dev branch</small></span>
+    </div>
+    <div class="stop you"><h3>Your ear</h3>
+      <span class="chip">Gestures<small>Waiting now</small></span>
+    </div>
+    <div class="stop"><h3>Live</h3>
+      <span class="chip">WTC 3.88<small>13 h ago</small></span>
+    </div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <section>
+      <h2>Waiting for you</h2>
+      <div class="ask"><div><b>Gestures listening page</b><span>Choose which versions to keep</span></div><a class="btn" href="https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz">Listen</a></div>
+      <div class="ask look"><div><b>Game Atlas</b><span>Every instrument; all 833 pieces. No decision, just look</span></div><a class="btn ghost" href="https://claude.ai/artifact/3UDQYbPqfZY8uXi6PTsYmZ">Open</a></div>
+      <p class="none" style="margin-top:12px">No decisions pending: you said "choose best" this morning.</p>
+    </section>
+    <section>
+      <h2>Done today</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>What</th><th>Where you'll meet it</th></tr></thead>
+        <tbody>
+          <tr><td class="k" data-l="What">Bassoon in FLUTE &amp; HARP</td><td data-l="Meet it">DEBUSSY listening page</td></tr>
+          <tr><td class="k" data-l="What">Organ chorales BWV 720, 723, 724</td><td data-l="Meet it">MORE tab, next deploy</td></tr>
+          <tr><td class="k" data-l="What">Flute sonata BWV 1030</td><td data-l="Meet it">MORE tab, a later deploy</td></tr>
+          <tr><td class="k" data-l="What">Atlas: pieces tab</td><td data-l="Meet it">Game Atlas, now</td></tr>
+          <tr><td class="k" data-l="What">Your "choose best", recorded</td><td data-l="Meet it">Queue below</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Coming to you, in order</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>#</th><th>What</th><th>As</th></tr></thead>
+        <tbody>
+          <tr><td data-l="#">1</td><td class="k" data-l="What">MINIMAL · EDM · SYNTH POP · FORRÓ</td><td data-l="As">Listening page</td></tr>
+          <tr><td data-l="#">2</td><td class="k" data-l="What">ZELENKA, woodwinds in front</td><td data-l="As">Listening page</td></tr>
+          <tr><td data-l="#">3</td><td class="k" data-l="What">Cello suites 1–6</td><td data-l="As">MORE tab</td></tr>
+          <tr><td data-l="#">4</td><td class="k" data-l="What">BAROQUE BAND with traverso</td><td data-l="As">Listening page</td></tr>
+          <tr><td data-l="#">5</td><td class="k" data-l="What">DEBUSSY: bassoon or harp bass</td><td data-l="As">Listening page</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Queued</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Job</th><th>Model</th><th>Starts</th></tr></thead>
+        <tbody>
+          <tr><td class="k" data-l="Job">Piano round: richer instrument, then touch per line</td><td data-l="Model"><span class="tag opus">Opus</span></td><td data-l="Starts">When the lead designer hands off</td></tr>
+          <tr><td class="k" data-l="Job">Rules reviewer</td><td data-l="Model"><span class="tag opus">Opus</span></td><td data-l="Starts">After the piano</td></tr>
+          <tr><td class="k" data-l="Job">Band avatars</td><td data-l="Model"><span class="tag opus">Opus</span></td><td data-l="Starts">After the reviewer</td></tr>
+          <tr><td class="k" data-l="Job">Fugue-subject blind test</td><td data-l="Model"><span class="tag">Sonnet</span></td><td data-l="Starts">When a builder frees</td></tr>
+          <tr><td class="k" data-l="Job">WIND QUINTET rework</td><td data-l="Model"><span class="tag">Sonnet</span></td><td data-l="Starts">When a builder frees</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Workers</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Worker</th><th>Model</th><th>Now</th><th>Next</th></tr></thead>
+    <tbody>
+      <tr><td class="k" data-l="Worker">Lead designer</td><td data-l="Model"><span class="tag opus">Opus</span></td><td data-l="Now">Styles page</td><td data-l="Next">Hands off; its slot goes to the piano</td></tr>
+      <tr><td class="k" data-l="Worker">Couperin</td><td data-l="Model"><span class="tag">Sonnet</span></td><td data-l="Now">ZELENKA</td><td data-l="Next">BAROQUE BAND, then DEBUSSY</td></tr>
+      <tr><td class="k" data-l="Worker">Forkel 2</td><td data-l="Model"><span class="tag">Sonnet</span></td><td data-l="Now">Organ chorales</td><td data-l="Next">—</td></tr>
+      <tr><td class="k" data-l="Worker">Forkel 3</td><td data-l="Model"><span class="tag">Sonnet</span></td><td data-l="Now">Violin sonata, lute works, Brandenburgs</td><td data-l="Next">—</td></tr>
+      <tr><td class="k" data-l="Worker">Atlas</td><td data-l="Model"><span class="tag">Sonnet</span></td><td data-l="Now">Pieces tab done</td><td data-l="Next">Mechanics and rules</td></tr>
+    </tbody>
+  </table></div>
+</div></div>
+
+<footer class="band" style="padding-block:18px"><div class="wrap">Kept by the coordinator. The same link is updated with every report.</div></footer>

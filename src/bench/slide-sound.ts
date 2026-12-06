@@ -133,11 +133,13 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
   // reed, the bass trombone's lip. D589: FLUTE & HARP's the flutist's slur, the harpist's plucked grace, the strings' bow.
   if (presetId === "accordion") return "reed"; // D1263
   if (presetId === "vaudeville") return patch?.sample === "vaudXylo" ? "mallet" : patch?.sample === "brassBass" ? "brass" : "reed";
-  if (presetId === "fluteHarp") return patch?.sample === "seaHarp" ? "plucked" : patch?.sample === "consortViola" || patch?.sample === "consortCello" ? "bowed" : "flute";
+  if (presetId === "fluteHarp") return patch?.sample === "seaHarp" ? "plucked" : patch?.sample === "trioBassoon" ? "reed" /* D1899: the bassoonist's */ : patch?.sample === "consortViola" || patch?.sample === "consortCello" ? "bowed" : "flute";
   switch (presetId) {
     case "orchestraOrgan": // D590: the strings carry the lines (the winds and the organ join them by stage)
       return "bowed";
     case "berlinSchool": // D586
+    case "berlinMinimal": // D1812
+    case "detroitTechno": // D1813
       return "synth";
     case "harpsichordSampled":
       return "plucked";
@@ -289,6 +291,20 @@ export function slideGesture(presetId: string, from: number, to: number, noteMs:
       // chip: the arpeggio sweep through the scale between (a third: its passing note; a leap: every other step).
       return fit("arpeggio", sweep(from, to, scale), noteMs, 0.7);
   }
+}
+
+/**
+ * D1456, D1457 (the thumb's keys, the developer view's harpsichord): a slide or slide-in heard as d'Anglebert's table names it.
+ * Rising a step into the note: the PORT DE VOIX (the note below on the beat, a third of the note at most, then the note; a
+ * slide-in landed a row below the same); falling a step, its mirror, the CHEUTE (the note above on the beat). Across a third either way: the COULÉ (the passing note between, the player's own,
+ * D1493). Anything else: null (slideGesture as before). Never on a quick note.
+ */
+export function keysGesture(from: number, to: number, noteMs: number, scale: ReadonlySet<number>): Gesture | null {
+  if (noteMs < GESTURE.minNoteMs || to === from) return null;
+  const ic = intervalClass(from, to);
+  if (ic === "half" || ic === "step") return to > from ? fit("port de voix", [stepBelow(to, scale)], noteMs, 3) : fit("cheute", [stepAbove(to, scale)], noteMs, 3);
+  if (ic === "third") return fit("coulé", [passingNote(from, to, scale)], noteMs, 1.5);
+  return null;
 }
 
 /** The scale's notes strictly between two, every other one for a leap (at most four). */

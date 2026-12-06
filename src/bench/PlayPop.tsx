@@ -15,10 +15,11 @@ import { formalTitle } from "./FuguePicker.tsx";
 import { SoundSelect } from "./SoundSelect.tsx";
 import { soundsFor, visibleSounds } from "./capella-sounds.ts";
 import { fugueOf, isPrelude } from "./stages.ts";
-import { markLegend } from "../touch/readings.ts";
+import { markLegend, periodSound } from "../touch/readings.ts";
 import { STRONG_SIDE } from "../touch/touch-expr.ts";
 import { coloursLoaded, hasColours, loadColours } from "../touch/colour.ts";
 import type { RuleLevels } from "./lite.ts";
+import { chooseFigures, figuresDefault, figuresOn, hasFigures, loadFigureReadings } from "../touch/figure-readings.ts";
 
 /** D344: HOW TO PLAY's three levels, in order (pt BÁSICO / INTERMEDIÁRIO / AVANÇADO, es BÁSICO / INTERMEDIO / AVANZADO). */
 const LEVELS: readonly [keyof RuleLevels, string][] = [
@@ -82,6 +83,8 @@ export const POP_SOUNDS: readonly [id: string, name: string][] = [
   // (D890: PET SOUNDS, TRACKER and MEGA FM withdrawn.)
   // D586-D590: the setups' new sounds (BERLIN SCHOOL's synthesizers; VAUDEVILLE's pit band; FLUTE & HARP; ORCHESTRA & ORGAN, staged).
   ["berlinSchool", "BERLIN SCHOOL"],
+  ["berlinMinimal", "BERLIN MINIMAL"],
+  ["detroitTechno", "DETROIT TECHNO"],
   ["fluteHarp", "FLUTE & HARP"],
   ["orchestraOrgan", "ORCHESTRA & ORGAN"],
 ];
@@ -111,6 +114,16 @@ export function PlayPop({ id, voice, singing, setVoice, play, listen, close, lea
     if (!coloursLoaded()) void loadColours().then(setPlans, () => {});
   }, []);
   const colours = sound !== undefined && hasColours(id, sound);
+  // D1584, D1650 (for every player; FIGURE RULES the default): the piece's READING, the game's own or FIGURE RULES (stored per device; loaded on choosing).
+  // D1780: each piece its own default (figure-defaults.ts), by the sound's family; the chip's choice is kept for the piece.
+  const [, setFiguresTick] = useState(0);
+  const notPeriod = (s?: string | null) => !periodSound(s);
+  const figures = figuresOn(id, sound, notPeriod);
+  const figuresIsDefault = figuresDefault(id, sound, notPeriod);
+  const figuresOffered = !plain && hasFigures(id);
+  useEffect(() => {
+    if (figuresOffered && figures) void loadFigureReadings();
+  }, [figuresOffered, figures]);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => {
       if (e.code !== "Escape") return;
@@ -228,6 +241,23 @@ export function PlayPop({ id, voice, singing, setVoice, play, listen, close, lea
             {tuning && <p className="tb-pop-lock tb-pop-tuning" id="pop-tuning">{trCanvas(tuning)}</p>}
             {creditFor(sound) && <p className="tb-pop-lock" id="pop-credit">{creditFor(sound)}</p>}
           </div>
+        )}
+        {figuresOffered && (
+          // D1584: where the owner plays, never behind a switch in settings (CLAUDE.md); lengths only, never a note.
+          <button
+            type="button"
+            id="pop-figures"
+            className="tb-learn"
+            aria-pressed={figures}
+            onClick={() => {
+              chooseFigures(!figures, id);
+              setFiguresTick((n) => n + 1);
+            }}
+          >
+            {/* D1782: the current reading, its default marked (the piece's default differs by piece and sound family). */}
+            READING: {figures ? "FIGURE RULES" : "THE GAME'S"}
+            {figures === figuresIsDefault ? " · DEFAULT" : ""}
+          </button>
         )}
         {learn && (
           <button type="button" id="learn" className="tb-learn" onClick={learn}>

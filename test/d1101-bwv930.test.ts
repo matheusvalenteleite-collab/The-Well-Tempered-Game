@@ -37,11 +37,11 @@ const inVoice = (v: number, bar: number, unit: number, midi: number) => f.voices
 const signs = readMusicXml(new URL("data/sources/bach-930/pdmx/4883686.mxl", ROOT).pathname);
 
 test("D1101: the Prelude in G minor is the one piece of a new section, LITTLE PRELUDES, in the MORE tab only; the real title, no invented name", () => {
-  assert.deepEqual(MORE_BACH.filter((x) => x.collection === ("little" as never)).map((x) => x.id), ["bwv930"]);
+  assert.deepEqual(MORE_BACH.filter((x) => x.collection === ("little" as never)).map((x) => x.id), ["bwv924", "bwv926", "bwv927", "bwv928", "bwv929", ...Array.from({ length: 11 }, (_, i) => `bwv${933 + i}`), "bwv931", "bwv925", "bwv930"]);
   assert.ok(!PIECES.some((x) => x.id === "bwv930"), "not among the 96");
   const sec = MORE_SECTIONS.find((s) => s.id === ("little" as never))!;
   assert.equal(sec.title, "LITTLE PRELUDES");
-  assert.deepEqual(sec.ids, ["bwv930"]);
+  assert.ok(sec.ids.includes("bwv930"));
   // After FANTASIAS AND FUGUES.
   const titles = MORE_SECTIONS.map((s) => s.title);
   assert.equal(titles.indexOf("LITTLE PRELUDES"), titles.indexOf("FANTASIAS AND FUGUES") + 1);

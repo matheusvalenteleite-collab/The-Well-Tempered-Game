@@ -22,10 +22,10 @@ const IDS = ["599", "600", "601", "602", ...CHRISTMAS.map((c) => c.slice(3)), "6
 const HANDOFF = JSON.parse(readFileSync(new URL("../docs/research/handoff/orgelbuechlein-pieces.json", import.meta.url), "utf8")) as { bwv: string; title: string; voices: { hymn: boolean; offer_to_player: boolean }[]; chorales: string[] }[];
 
 test("D1114, D1116, D1154: Advent, Christmas, New Year and Candlemas (19 preludes), in Bach's order, one section of the MORE tab, real titles", () => {
-  assert.deepEqual(MORE_BACH.filter((f) => f.collection === "orgel").map((f) => f.id), IDS);
+  assert.deepEqual(MORE_BACH.filter((f) => f.collection === "orgel" && Number(f.id.slice(3, 6)) <= 617).map((f) => f.id), IDS) // D1845: 618-644 follow (test/d1845);
   const sec = MORE_SECTIONS.find((s) => s.id === "orgel")!;
   assert.equal(sec.title, "ORGELBÜCHLEIN");
-  assert.deepEqual(sec.ids, IDS);
+  assert.deepEqual(sec.ids.slice(0, IDS.length), IDS);
   for (const id of IDS) {
     const f = fugueById(id);
     const h = HANDOFF.find((p) => `bwv${p.bwv}` === id)!;

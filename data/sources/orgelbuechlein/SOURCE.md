@@ -103,3 +103,8 @@ the pedal once 609's octave is mended; of 639, 100% both ways.
   610, 619, 631, 639, but copies of the Mutopia files (their headers say so), with fingerings: no independent check.
 - IMSLP: not needed (Mutopia is complete); its scans (Bach-Gesellschaft Band 25.2, 1893; the autograph facsimile) are the
   print to settle disagreements and ornament signs.
+
+
+## Import status (D1845, 6 Dec 2026)
+
+BWV 618-644 are now imported into the MORE tab (developer only, provisional) from the files in `mutopia/`; BWV 599-617 and 603-612 were imported earlier (D1116, D1154). Licences as in the table above: share-alike (CC BY-SA 2.5/3.0) for 620, 621, 623-635, 637-642, 644; public domain for 618, 619, 622, 636, 643.

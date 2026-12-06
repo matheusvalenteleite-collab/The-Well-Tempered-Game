@@ -31,6 +31,7 @@ import { LessonMap, PlayedBefore } from "./LessonMap.tsx";
 import { tempoOf } from "../touch/tempi.ts";
 import { fugueOfPrelude, preludeReady } from "../touch/prelude-plan.ts";
 import { presetById, setBacking, setPreset } from "../touch/sound.ts";
+import { needsPicker } from "../touch/band/picks.ts";
 import { ownSoundFor, soundFor } from "../touch/piece-sound.ts";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LegendMap } from "./LegendMap.tsx";
@@ -128,7 +129,7 @@ import { PlayPop, popTitle } from "./PlayPop.tsx";
 import { hymnLink } from "./hymn-links.ts";
 import { isWtcFugue, stepBeat, stepTempi } from "./tempo-steps.ts";
 import { TempoBar, rateWord } from "./TempoBar.tsx";
-import { bpmAtRate, forgetRate, hasTempoRange, keptApart, nearestStep, rangeOf, rateOfBpm, readRates, saveRate, usesSteps } from "./tempo-range.ts";
+import { bpmAtRate, forgetRate, hasTempoRange, keptApart, nearestStep, rangeOf, rateOfBpm, readRates, saveRate, shareOfNormal, usesSteps } from "./tempo-range.ts";
 import { setPlayedTempo } from "../touch/played-tempo.ts";
 import { ToolsButton, ToolsPanel } from "./ToolsPanel.tsx";
 import { mineGain, practiceOptions, practiceRun, readTools, type PracticeRun, type ToolsState } from "./practice.ts";
@@ -146,7 +147,10 @@ import { hasConsortStops } from "../touch/consort-stops.ts";
 import { outcomesOf, takeId, TakePlayer, takeName, type Take } from "./takes/take.ts";
 import { askToKeep, lasting, putTake, starTake, takeCounts, takesOf } from "./takes/store.ts";
 import { backingFor, gains, readMix } from "./takes/myfugue.ts";
-import { onHomeScreen, TakesPanel, takeVoiceWord } from "./TakesPanel.tsx";
+import { SAVING_ENABLED } from "./saving.ts";
+import { onHomeScreen, TakesPanel, takeVoiceWord, saveFile } from "./TakesPanel.tsx";
+import { RateStars } from "./RateStars.tsx";
+import { dayOf, readRatings, ratingsCsv } from "./ratings.ts";
 import { clearStopChanges, hasStops, voicePatch } from "../touch/registration.ts";
 import { CLEAR, clearOffered, clearOn, setClearOn } from "../touch/chip/player-clear.ts";
 import { ARROW_KEYS, arrowOf, dynamic, easyOf, KEY_ROWS, type KeysLayout, keyId, keyRow, menuOf, midiId, moveOf, offered, PROTOS, protoById, roadAlone, takesHer, type Platform, type ProtoId } from "./protos.ts";
@@ -1136,7 +1140,7 @@ export function BenchApp() {
           // D237: the minimal page keeps only the pieces finished (its own key), nothing of the bench's.
           // D264: nothing to unlock (all open): the piece kept as finished, no toast.
           // D356, D1480: a WTC fugue played under 85% of the tempo PLAY plays today (was: at SLOW): kept as finished, its grade and score apart (never its best, never what opens the tempo).
-          const apart = keptApart(isWtcFugue(f.id), playedRate);
+          const apart = keptApart(isWtcFugue(f.id), shareOfNormal(f.id, playedRate));
           // D376: THE EXPRESSION LAB's runs (Glenn's judging) never touch play.html's progress or bests.
           if (!APP.glenn) recordLite(f.id, r.failedBar !== null, platform === "mobile", apart ? undefined : r.grade);
           const opened: Tier[] = [];
@@ -2049,7 +2053,7 @@ export function BenchApp() {
               </p>
             ))}
             {!APP.lite && phase.feats && phase.feats.length > 0 && <FeatToast fresh={phase.feats} open={() => setPhase({ kind: "achievements", fresh: phase.feats })} />}
-            {draftTake.current && draftTake.current.piece === f.id && (
+            {SAVING_ENABLED && draftTake.current && draftTake.current.piece === f.id && ( // D1959
               // D457: SAVE: the run kept as a take in the fugue's SAVED PERFORMANCES.
               <div className="tb-take-save" id="take-save-box">
                 {takeSaved ? (
@@ -2096,6 +2100,15 @@ export function BenchApp() {
               >
                 {tr("COPY REPORT")}
               </button>
+            )}
+            {/* D1740: RATE YOUR EXPERIENCE: only a piece played whole to its end; one optional tap, kept on the device. */}
+            {phase.failedBar === null && from === 0 && !run && !lesson && !APP.glenn && (
+              <RateStars
+                key={`${f.id}-${phase.score}-${phase.right}`}
+                full={full}
+                make={(stars) => ({ stars, piece: f.id, voice: played[0] ?? voice, sound: soundNow, bpm, tempoPct: Math.round((100 * bpm) / tempoOf(f.id)), app: VERSION, day: dayOf(new Date()) })}
+                send={() => saveFile("wtc-ratings.csv", ratingsCsv(readRatings()), "text/csv")}
+              />
             )}
             <div className="tb-result-nav">
               <button type="button" id="again" className="tb-play" autoFocus onClick={() => start()}>
@@ -2444,11 +2457,11 @@ export function BenchApp() {
           // D1223: CLEAR VOICE, on or off for the piece (from three lines).
           clear={clearKnob}
           // D458: the chosen fugue's SAVED PERFORMANCES.
-          takes={{ n: takeCount[f.id] ?? 0, open: () => setTakesOpen(true) }}
+          takes={SAVING_ENABLED ? { n: takeCount[f.id] ?? 0, open: () => setTakesOpen(true) } : undefined} /* D1959 */
           // D463 (design studio): TEMPO and SOUND on the selection's right column.
           // D980: a prelude offered at the slow tempo only (I/5, I/21) shows it, fixed; other preludes no TEMPO (D861).
           tempo={hasTempoRange(f.id) ? { id: f.id, rate, steps: premade && !!stepTempi(f.id), locked: !APP.lite, set: (r) => setTempoRates(saveRate(f.id, r)) } : undefined}
-          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: ownSoundFor(f.id), ownName: ownSoundFor(f.id) ? presetById(ownSoundFor(f.id)!).name : undefined, set: setSound } : undefined}
+          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: ownSoundFor(f.id), ownName: ownSoundFor(f.id) ? presetById(ownSoundFor(f.id)!).name : undefined, set: setSound, band: (sid) => (needsPicker(presetById(sid), f.voices.length, f.id) ? { preset: sid, count: f.voices.length } : null) } : undefined}
           note={
             lag !== null && lag > 0.02 ? (
               <p className="tg-note tb-lag-note sel-lag" id="sel-lag-note">
@@ -2484,7 +2497,7 @@ export function BenchApp() {
               <span className="tb-pop-tempo-k">{tr("CLEAR VOICE")}</span> <b>{clearKnob.on ? tr("ON") : tr("OFF")}</b>
             </button>
           )}
-          {APP.lite && !lesson && (takeCount[f.id] ?? 0) > 0 && (
+          {SAVING_ENABLED && APP.lite && !lesson && (takeCount[f.id] ?? 0) > 0 && ( // D1959
             // D458: the fugue's SAVED PERFORMANCES, with their count.
             <button type="button" id="pop-takes" className="tb-pop-help tb-pop-takes" onClick={() => setTakesOpen(true)}>
               ● {tr("SAVED PERFORMANCES ({n})", { n: takeCount[f.id] ?? 0 })}
@@ -2515,7 +2528,7 @@ export function BenchApp() {
           )}
         </PlayPop>
       )}
-      {APP.lite && takesOpen && (phase.kind === "title" || phase.kind === "home") && (
+      {SAVING_ENABLED && APP.lite && takesOpen && (phase.kind === "title" || phase.kind === "home") && (
         <TakesPanel
           piece={f.id}
           my={{

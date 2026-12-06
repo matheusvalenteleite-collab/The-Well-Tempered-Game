@@ -99,13 +99,18 @@ function internalChecks(p, obs) {
   else { const f = []; const byN = new Map(bars.map((b, i) => [b.n, i]));
     const end = Math.min(p.length, g.realEnd || p.length);
     let prevTo = null;
+    // D1620: in a piece with a pickup the game ends a repeat one pickup-length BEFORE the bar line and starts the next at that same tick
+    // (src/bench/repeat.ts plays repeats by ticks, so the pickup of the repeated section is not played twice). That is the convention, not a fault.
+    const pickLen = bars.length > 1 && bars[0].n === 0 ? bars[1].on - bars[0].on : 0;
     p.repeats.forEach((r, k) => {
       const a = byN.get(r.fromBar), b = byN.get(r.toBar);
       if (a === undefined || b === undefined) { f.push({ bars: `${r.fromBar}-${r.toBar}`, what: `repeat ${k + 1} runs from bar ${r.fromBar} to bar ${r.toBar}, and ${a === undefined ? "bar " + r.fromBar : "bar " + r.toBar} does not exist` }); return; }
       if (a > b) f.push({ bars: `${r.fromBar}-${r.toBar}`, what: `repeat ${k + 1} ends before it starts` });
-      if (bars[a].on !== r.from) f.push({ bars: "" + r.fromBar, what: `repeat ${k + 1} starts at tick ${r.from} but bar ${r.fromBar} starts at tick ${bars[a].on}` });
+      const upbeatFrom = pickLen > 0 && k > 0 && p.repeats[k - 1].to === r.from && Math.abs(bars[a].on - r.from - pickLen) <= 24;
+      if (bars[a].on !== r.from && !upbeatFrom) f.push({ bars: "" + r.fromBar, what: `repeat ${k + 1} starts at tick ${r.from} but bar ${r.fromBar} starts at tick ${bars[a].on}` });
       const toTick = b + 1 < bars.length ? bars[b + 1].on : p.length;
-      if (r.to !== toTick && !(b + 1 >= bars.length && r.to >= end)) f.push({ bars: "" + r.toBar, what: `repeat ${k + 1} ends at tick ${r.to} but bar ${r.toBar} ends at tick ${toTick}` });
+      const upbeatTo = pickLen > 0 && Math.abs(toTick - r.to - pickLen) <= 24;
+      if (r.to !== toTick && !upbeatTo && !(b + 1 >= bars.length && r.to >= end)) f.push({ bars: "" + r.toBar, what: `repeat ${k + 1} ends at tick ${r.to} but bar ${r.toBar} ends at tick ${toTick}` });
       if (prevTo !== null && r.fromBar <= prevTo) f.push({ bars: `${r.fromBar}`, what: `repeat ${k + 1} overlaps the one before it` });
       prevTo = r.toBar;
     });
@@ -123,7 +128,7 @@ function kernMeasures(text) {
   start(); let pendingBar = false, sawBar = false;
   for (const ln of lines) {
     if (!ln || ln.startsWith("!")) continue;
-    if (ln.startsWith("*")) continue;
+    if (ln.startsWith("*")) { if (/\*S\//.test(ln)) cur.ossia = true; continue; }
     if (ln.startsWith("=")) { const b0 = ln.split("\t")[0]; if (b0 !== "==" && !/\d/.test(b0)) continue; push(); start(); sawBar = true; continue; }
     const toks = ln.split("\t");
     toks.forEach((t, c) => {
@@ -132,7 +137,7 @@ function kernMeasures(text) {
       const first = t.split(" ")[0];
       if (/q/.test(first)) return; // grace
       const m = first.match(/(\d+)(\.*)/); if (!m) return;
-      let d = 4 / +m[1]; let dd = d; for (let i = 0; i < m[2].length; i++) { dd /= 2; d += dd; }
+      let d = m[1] === "0" ? 8 : m[1] === "00" ? 16 : 4 / +m[1]; /* kern "0" = breve, "00" = longa */ let dd = d; for (let i = 0; i < m[2].length; i++) { dd /= 2; d += dd; }
       if (/%/.test(first)) { const mm = first.match(/(\d+)%(\d+)/); if (mm) d = (4 * +mm[2]) / +mm[1]; }
       if (/\]|_/.test(first) && !/\[/.test(first)) { /* tie continuation: duration counts, not a new onset */ }
       else if (!/r/.test(first.replace(/[^a-zA-Z]/g, "").replace(/[a-gA-G]/g, ""))) cur.notes++;
@@ -140,7 +145,7 @@ function kernMeasures(text) {
     });
   }
   push();
-  return meas.map((m) => ({ dur: Math.max(0, ...m.per.filter((x) => x != null)), notes: m.notes }));
+  return meas.map((m) => ({ dur: Math.max(0, ...m.per.filter((x) => x != null)), notes: m.notes, ossia: !!m.ossia }));
 }
 function kernSecond(text, p, g) {
   const km = kernMeasures(text); const faults = []; const bars = g.bars, len = g.len;
@@ -151,7 +156,7 @@ function kernSecond(text, p, g) {
   if (km.length !== bars.length) faults.push({ bars: "-", what: `the second source has ${km.length} bars, the game data has ${bars.length}` });
   else {
     const bad = [];
-    for (let i = 0; i < km.length - 1; i++) { const gq = len[i] / TPQ; if (Math.abs(gq - km[i].dur) > 0.01 && !g.fer.has(i)) bad.push(bars[i].n); }
+    for (let i = 0; i < km.length - 1; i++) { const gq = len[i] / TPQ; if (Math.abs(gq - km[i].dur) > 0.01 && !g.fer.has(i) && !km[i].ossia) bad.push(bars[i].n); }
     if (bad.length) faults.push({ bars: ranges(bad), what: `bar${bad.length > 1 ? "s" : ""} ${ranges(bad)} ${bad.length > 1 ? "differ" : "differs"} in length from the second source (Humdrum kern)` });
   }
   return faults;
@@ -206,6 +211,7 @@ const family = (p) => {
   return col ? "Other: " + col : "Other";
 };
 
+const { ruleOf } = require("./rulings.cjs");
 const results = {}; const stat = { pass: 0, fail: 0 };
 for (const p of pieces) {
   const checks = [], skipped = [], faults = [], obs = [];
@@ -216,8 +222,12 @@ for (const p of pieces) {
     if (ss) { checks.push({ check: "second source", ok: ss.faults.length === 0, source: ss.name, ...(ss.conv ? { note: "conversion check only: the game's own source" } : {}) }); for (const f of ss.faults) faults.push({ check: "second source", bars: f.bars, what: f.what }); }
     else skipped.push({ check: "second source", why: "no second source in the repo that maps to this piece (data/sources holds only the game's own file, or an edition with no mapping or no parsable notes); nothing downloaded" });
   } catch (e) { skipped.push({ check: "all", why: "the pass crashed on this piece: " + e.message }); faults.push({ check: "pass error", bars: "-", what: "the repair pass could not read this piece: " + e.message }); }
+  // D1620: rulings (tools/catalogue/rulings.cjs). A FALSE ALARM stops being a fault; a NOTE FAULT or a parked DATA FIX stays one, with its ruling attached.
+  const ruled = [], open = [];
+  for (const f of faults) { const r = ruleOf(p.id, f); if (r && r.ruling === "FALSE ALARM") ruled.push({ ...f, ...r }); else open.push(r ? { ...f, ruling: r.ruling, why: r.why } : f); }
+  faults.length = 0; faults.push(...open);
   const pass = faults.length === 0 && checks.length > 0;
-  results[p.id] = { result: pass ? "pass" : "fail", family: family(p), checks, skipped, faults, ...(obs.length ? { observations: obs } : {}) };
+  results[p.id] = { result: pass ? "pass" : "fail", family: family(p), checks, skipped, faults, ...(ruled.length ? { ruled } : {}), ...(obs.length ? { observations: obs } : {}) };
   stat[pass ? "pass" : "fail"]++;
 }
 

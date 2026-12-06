@@ -93,6 +93,8 @@ class LilyError(Exception):
 STEPS = "CDEFGAB"
 # D1121: a sign on a tied continuation starts a note there (Parser.event); off by default, so no other piece's reading changes.
 SIGN_SPLITS_TIE = False
+# D1680: LilyPond's \skip does not change the duration the next bare note takes (Mutopia 1814, BWV 910: `\skip 4 cis [h cis a]` keeps the earlier 32nds); off by default so earlier pieces read as before.
+SKIP_KEEPS_DURATION = False
 PCS = (0, 2, 4, 5, 7, 9, 11)
 
 
@@ -1027,7 +1029,13 @@ class Parser:
                 self.skip_braces()
             return None
         if c in ("times", "scaleDurations"):
-            f = self.parse_fraction()
+            if c == "scaleDurations" and self.at("scheme"):  # \scaleDurations #'(2 . 3) { ... }
+                m = re.fullmatch(r"#'?\(\s*(\d+)\s*\.\s*(\d+)\s*\)", self.next().value.strip())
+                if not m:
+                    raise LilyError(f"line {t.line}: cannot read the \\scaleDurations pair")
+                f = F(int(m.group(1)), int(m.group(2)))
+            else:
+                f = self.parse_fraction()
             return Scale(f, self.parse_music())
         if c == "tuplet":
             f = self.parse_fraction()
@@ -1073,7 +1081,8 @@ class Parser:
                 self.parse_music()
                 self.warn(f"line {t.line}: \\skip with a music argument ignored")
                 return None
-            self.last_dur = d
+            if not SKIP_KEEPS_DURATION:
+                self.last_dur = d
             return Event("skip", [], [], d, t.line)
         if c == "key":
             if self.is_pitch(self.peek()):

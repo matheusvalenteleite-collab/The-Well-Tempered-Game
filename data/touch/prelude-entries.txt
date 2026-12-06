@@ -1,0 +1,99 @@
+# THE FUGAL PRELUDES' ENTRIES (D1630): a prelude that is a fugue in part gets a table like the fugues' (grammar as
+# data/wtc/expert-entries.txt; placed in the notes by tools/touch/expert.ts placeExpert, built in tools/touch/extract.ts).
+# Sources: P Prout, I Iliffe 1897, B Busoni 1893, L Ledbetter 2002 (docs/wtc/ledbetter-claims.txt), G the game's
+# own entry, read from the notes (tools/touch/prelude-entries scans; docs/reports/FUGAL-PRELUDES.md), which no source
+# names and none denies. The prelude voices are strands inferred from the corpus's staves, so a figure may be split
+# over two strands: "at" with n= marks the part of it that one strand holds.
+#
+# BWV 852 (E-flat), the owner's two "initial sections": b.1-9 presents the head of the semiquaver subject (theme 1)
+# in imitation, b.10-24 (stile antico) the head of the slow subject (theme 2); the double fugue is b.25-70 (Ledbetter:
+# both subjects together at b.25; the slow subject back in the bass at b.61:3 at the b.25 pitches). The first lines of
+# the file are the b.25 statements, which give each subject its shape (len=); the sections follow in order.
+# Theme 1, the semiquaver subject, 22 notes (7.75 quarters, 25:1.25 to 27:1): B-flat C D C B-flat A G F | G A B-flat
+# A G F | E-flat D C B-flat | E-flat E-flat E-flat D. Theme 2, the slow subject: B-flat E-flat D (the head, 4 quarters;
+# its continuation in the next strand is not marked).
+# In the minor (b.36-70) only the head of theme 1 recurs, B-flat C D-flat C B-flat A-flat G: "mod".
+
+== wtc1p07 | L G multi
+25 B t2 len=4 ; L G   # the slow subject, b.25 beat 1, bass (Ledbetter)
+25+0.25 A len=7.75 ; L G   # the semiquaver subject, b.25 beat 1.25 (Ledbetter, b.25-27)
+# section 1 (b.1-9): the head of theme 1 in imitation, four times
+1+0.25 A part ; G
+1+2.25 T part ; G
+2+0.25 S part at n=3 ; G   # the figure C D-flat E-flat F ... is split over the soprano and alto strands: the soprano's three notes
+2+2.25 T part ; G
+# section 2 (b.10-24): the head of theme 2
+10 T part t2 ; G
+# section 3 (b.25-70)
+27 T t2 ; G
+27+0.25 S ; G
+36+0.25 T mod n=7 ; G
+37+0.25 S mod n=7 ; G
+38+0.25 A mod n=7 ; G
+42 T t2 ; G
+42+0.25 S mod n=7 ; G
+47 T t2 ; G
+47+0.25 A mod n=7 ; G
+58+2.25 T mod n=7 ; G
+61+2 B t2 ; L G   # the bass, at the b.25 pitches (Ledbetter b.61:3)
+68 T t2 ; G
+68+0.25 A mod n=7 ; G
+
+# BWV 889 (WTC II A minor), D1830: a two-voice prelude in invention manner, an imitative piece in double counterpoint. The subject
+# is the 15-note figure of b.1 (RH, C D E F C B D-sharp E B-flat A C-sharp D G-sharp A B, a 32nd-note run answered by
+# a rest on the first beat; the left hand's line of b.1, A A G-sharp G F-sharp F E D, is its counter-line, and the two
+# exchange hands in b.2). Imitation is at the octave or double octave (b.2 LH, b.5 LH) and a fifth up (b.4-5, b.25);
+# "mod" = the head kept but a note or two altered; "inv" = the head turned upside down (b.17, 18, 26).
+== wtc2p20 | G
+1+0.125 U len=3.875 ; G   # the subject, right hand
+2+0.125 L ; G   # the same notes two octaves lower, left hand (the hands exchange with the counter-line)
+4+0.125 U ; G   # a fifth higher: G A B C G F-sharp A-sharp B...
+5+0.125 L ; G
+8+0.125 L mod n=8 ; G   # E F G A E D-sharp F-sharp G: the rise of the head begins a semitone lower
+9+0.125 U mod n=8 ; G   # B C D E B A-sharp C-sharp D: the same, a fifth above
+11+0.125 L mod n=11 ; G   # F-sharp G A B-flat F E G-sharp A E-flat D: first step a semitone
+13+0.125 U ; G   # the b.1 figure again, an octave lower
+17+0.125 L inv mod n=8 ; G   # C B A G-sharp C-sharp D B-flat A: the head upside down
+18+0.125 U inv mod n=8 ; G
+25+0.125 U ; G   # as b.4, the fifth up
+26+0.125 L inv mod n=8 ; G
+31+0.125 U mod n=11 ; G   # the closing statement: C-sharp D E F C B D-sharp E, first step a semitone
+
+# BWV 877 (WTC II D-sharp minor, D1831): a two-voice prelude in the same manner as BWV 889: the 16-note, one-bar subject
+# (D-sharp F-sharp E-sharp G-sharp ... E-sharp) in the right hand, answered at once in the left an octave lower (b.2),
+# then a fifth up (b.11-12) and back in the tonic (b.28-29); b.19 and b.34 keep the head only.
+== wtc2p08 | G
+1 U len=4 ; G   # the subject, right hand
+2 L ; G   # the same, an octave lower, left hand
+11 U ; G   # a fifth higher (A-sharp)
+12 L ; G
+19+0.5 U part n=8 ; G   # the head, D-sharp5
+28 L ; G   # the tonic again, two octaves lower than b.1
+29 U ; G
+34+2.5 U part n=8 ; G   # the head, D-sharp5, in the closing bars
+
+# BWV 879 (WTC II E minor, D1831): a two-voice prelude in 3/8 whose two-bar subject (G A B C A | B G F-sharp E D-sharp A,
+# b.1-2 RH) is imitated at the octave two bars later (b.3-4 LH) and returns in b.5, b.9 (a fifth up), b.11, b.13, b.19.
+== wtc2p10 | G
+1+0.25 U len=2.75 ; G   # the subject, right hand (the first quaver of the bar is a rest)
+3+0.25 L ; G   # the octave below
+5+0.25 U ; G
+9+0.25 U ; G   # a fifth higher: D5
+11+0.25 L ; G
+13+0.25 U ; G
+19+0.25 L ; G
+
+# BWV 880 (WTC II F major, D1831): a four-voice prelude (3/2) of which the opening line (E5 F G F E D C D C B-flat A,
+# b.1 soprano) is a subject, stated in the soprano at b.1 and b.11, in the tenor (b.12, 27, 29), the soprano b.17, 57, 67
+# and the bass b.47: the other voices in b.1-3 do not answer it at once (they enter with other lines), so this is a prelude
+# with a recurring subject, not a fugal exposition. Doubtful in the reading of b.12 and b.29 (rhythm altered).
+== wtc2p11 | G
+1+0.5 S len=5.5 ; G   # the subject, soprano
+11+0.5 S ; G
+12+4.5 T mod ; G   # rhythm altered
+17+0.5 S ; G   # a fifth lower (B4)
+27+0.5 T ; G
+29+0.5 T mod ; G
+47+0.5 B ; G
+57+0.5 S ; G
+67+0.5 S ; G   # A4

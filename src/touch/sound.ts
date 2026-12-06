@@ -14,6 +14,7 @@ import { type Groove, type Kit, type Preset, PRESETS, type Slot, TRAVERSO, TRIAL
 import type { Patch } from "./sound/patch-types.ts";
 import { PATCHES, type PatchId } from "./sound/patches.ts";
 import { PIECE_TRIALS, pieceTrial } from "./sound/trials.ts";
+import { bandBy } from "./band/picks.ts";
 export { type Wave, SHAPES, type ShapedWave, isShaped, harmonicsOf } from "./sound/waves.ts";
 export { type Osc, type Patch, type ContinuoPart, type Sing, type Vowel, type VoiceType, VOWELS, CONSONANTS } from "./sound/patch-types.ts";
 export { SALON_SEND, ORGAN_SEND, STRING_BOW, STRING_BOW_CHANGE, STRING_SLUR, type GiveWay, type BowEntry, bowEntry, giveWayFall, CONSORT_SEND, CELLO_PHONE_LIFT, CONSORT_CELLO_PHONE_LIFT, PIANO_PHONE_LIFT, VOICE_SEND, HARPSI_ONE, PIANO_ONE, TRIAL_SEND, WIND_TONGUE, BASS_PHONE_LIFT, LOW_PHONE_LIFT, PIZZ_PHONE_LIFT, BAND_SEND, CONTINUO, CONSOLE_CELLO_PHONE_LIFT, BAND_CELLO_PHONE_LIFT, TRIO_SEND, TRIO_JOIN, TRIO_TONGUE, TRIO_SWELL, TRIO_COMPASS, TRIO_CONTINUO, inCompass, TRIO_BASSOON_PHONE_LIFT, TRIO_CELLO_PHONE_LIFT, CONTINUO_CELLO, CONTINUO_HARPSI, BRASS_SEND, TRUMPET_ALTO, BRASS_BASS_SEND, BRASS_BASS_R, BRASS_BASS_PHONE_HP, BRASS_BASS_PHONE_LIFT, BRASS_HORN_PHONE_LIFT, BRASS_TONGUE, JAZZ_SEND, JAZZ_MOTOR, JAZZ_PIANO_SHELF, JAZZ_I6_LEVEL, JAZZ_SAX_SHELF, JAZZ_GUITAR_SHELF, JAZZ_BASS_PHONE_LIFT, BASS_PHONE_EXCITE, JAZZ_BASS_PHONE_EXCITE, BOSSA2_BASS_PHONE_EXCITE, SALSA2_BASS_PHONE_EXCITE, ABBEY2_BASS_PHONE_EXCITE, KRAUT2_MOOG_PHONE_LIFT, SALSA2_BASS_LEVEL, JAZZ_BASS_WOOD, ABBEY_SEND, ABBEY_PIANO_SHELF, ABBEY_GUITAR_SHELF, ROCK_BASS_PHONE_LIFT, ROCK_BASS_WOOD, KRAUT_SEND, KRAUT_ECHO, KRAUT_GUITAR_SHELF, CHORO_SEND, CHORO_CAVACO_SHELF, CHORO_CAVACO_HP, CHORO_BASS_PHONE_LIFT, SALSA_SEND, SALSA_PIANO_SHELF, SALSA_BASS_ROUND, SALSA_BASS_PHONE_LIFT, BOSSA_SEND, SALSA2_SEND, SALSA2_TRUMPET_LEVEL, SALSA2_BITE, SALSA2_TRES_COURSES, SALSA2_TRES_SHELF, BOSSA2_SEND, BOSSA2_SUBTONE, BOSSA2_THUMB, CHORO2_SEND, CHORO2_COURSES, CHORO2_TREMOLO, CHORO2_BANDOLIM_SHELF, CHORO2_FLUTE_SHELF, BOSSA_GUITAR_PHONE_LIFT, BOSSA_PIANO_SHELF, KRAUT2_SEND, KRAUT2_LEVEL, ABBEY2_SEND, ABBEY2_LEVEL, BERLIN_SEND, VAUD_SEND, SEA_SEND, ORCH_SEND, ORCH_STAGE_DB } from "./sound/patch-tuning.ts";
@@ -168,7 +169,7 @@ export function pieceLineUp(presetId: string, f: { id: string; voices: readonly 
   const tr = pieceTrial ? PIECE_TRIALS[pieceTrial] : null;
   const pr = presetById(presetId);
   const trim = PIECE_VOICE_DB[pr.id]?.[f.id];
-  let slots = (tr && tr.sound === pr.id ? tr.pieces[f.id]?.[f.voices.length] : undefined) ?? pr.pieces?.[f.id]?.[f.voices.length] ?? (trim ? pr.by?.[f.voices.length] : undefined);
+  let slots = (tr && tr.sound === pr.id ? tr.pieces[f.id]?.[f.voices.length] : undefined) ?? pr.pieces?.[f.id]?.[f.voices.length] ?? (trim ? bandBy(pr, f.voices.length) : undefined);
   if (!slots) return null;
   // D1098: a voice measured weak on its sound in one piece (PIECE_VOICE_DB), its seat's level raised there.
   if (trim) slots = slots.map((sl, v): Slot => (trim[v] ? [sl[0], sl[1], (sl[2] ?? 1) * 10 ** (trim[v] / 20)] : sl));
@@ -187,6 +188,7 @@ export const PIECE_VOICE_DB: Readonly<Record<string, Readonly<Record<string, Rea
   // D1105 (measured with the bus compressor out, D1104): CHORINHO BWV 998/1's bass 7.0 (3.8); PSYCH Contrapunctus 4's v1 5.5 (2.5);
   // BOSSA NOVA II/7's v1 5.7 (2.6).
   chorinho: { "bwv998-1": { 1: 2 } },
+  fluteHarp: { wtc1p02: { 1: 12 } }, // D1600: cello under the harp, bars 29-33 (Quantz D1573); +12 dB leaves 1 of 122 cello notes covered (was 28)
   krautrock: { "bwv1080-04": { 1: 1.5 } },
   bossaNova: { wtc2f07: { 1: 1.5 } },
   pianoSampled: { wtc1f08: { 1: 3.5 } }, // alto 7.5 LU under (harpsichord 2.3)
@@ -238,7 +240,7 @@ export function pieceLevel(presetId: string, pieceId: string, phone: boolean): n
 
 /** D297: a voice's entry in the preset's own layout for its number of voices (Preset.by), if it has one. */
 const byOf = (voice: number, count: number) => {
-  const vs = pieceLayout && pieceLayout.preset === current.id && pieceLayout.count === count ? pieceLayout.slots : current.by?.[count];
+  const vs = pieceLayout && pieceLayout.preset === current.id && pieceLayout.count === count ? pieceLayout.slots : bandBy(current, count);
   return vs ? vs[Math.min(voice, vs.length - 1)] : null;
 };
 

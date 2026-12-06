@@ -22,10 +22,10 @@ import { type FxNote, psychFxNote } from "./psych-fx-note.ts";
 const FX_LAST = new WeakMap<object, FxNote>();
 /** D1199: where the last pedalboard stands now (a join's carry). */
 const fxCarry = (chip: object, now: number): { fuzz: number; echo: number } => FX_LAST.get(chip)?.state(now) ?? { fuzz: 0, echo: 0 };
-import { BRASS_EDGE, BRASS_NEUTRAL, brassEdgeDb, brassMix, brassOf, GUITAR_VIB, LUTE_TAU } from "../touch-expr.ts";
+import { BRASS_EDGE, BRASS_NEUTRAL, brassEdgeDb, brassMix, brassOf, breathRangeOf, GUITAR_VIB, LUTE_TAU } from "../touch-expr.ts";
 import type { TremulantParts } from "./timbre.ts";
 import { LIP_VIB } from "../shake-voice.ts";
-import { BOW_ATTACK, bowChangeShape, layerMix } from "../bow.ts";
+import { AUDIBLE_BOW, BOW_ATTACK, bowChangeShape, freeChangeShape, layerMix } from "../bow.ts";
 import type { Chip } from "../chip.ts";
 import { voxCoda, voxOnset } from "./vox-cons.ts";
 import { voxVibrato } from "./vox-vibrato.ts";
@@ -222,6 +222,9 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // D1470 (MECH.freeBow): the free bow's level (Sounding.bow "level"), the player's own, from Play.bowDb.
   const bowDyn = bl && p.bowDb !== undefined ? bag.add(ctx.createGain()) : null;
   if (bowDyn) (bowDyn.gain.value = 10 ** (p.bowDb! / 20)), (src = src.connect(bowDyn));
+  // D1527 (THE AUDIBLE BOW): a lifted bow's ringing note darkens (Sounding.bow "ring"): open (Nyquist: the filter passes all) until then.
+  const ringLp = bowDyn && AUDIBLE_BOW.on ? bag.add(ctx.createBiquadFilter()) : null;
+  if (ringLp) (ringLp.type = "lowpass"), (ringLp.Q.value = 0.5), (ringLp.frequency.value = ctx.sampleRate / 2), (src = src.connect(ringLp));
   // D346, SOLO VOICES on a phone's speaker (the owner: "too warm and distorted … just a little bit less"):
   // the singers a little lower into the limiter and its soft clip (PHONE_VOICES.trim) and the low mids a
   // little thinner (a gentle dip where the small speaker booms); a computer as before.
@@ -426,7 +429,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // A join (the left hand's, no new pick) carries the pedals on from the note before; a fresh pick starts plain.
   const fxN = fxLane ? psychFxNote(ctx, bag, t, fxLane, self.mine.gain.value, p.guitar!.fx!.beat ?? 0.5, p.guitar!.lh ? fxCarry(self, t) : { fuzz: 0, echo: 0 }) : null;
   if (fxN) FX_LAST.set(self, fxN);
-  const outTo = fxN ? fxN.input : self.busOf(p, pt);
+  const outTo = fxN ? fxN.input : self.busOf(p, pt, midi);
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
     src.connect(g);
@@ -619,7 +622,8 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     }
     // D503: the vibraphone's pedal, the bass's left hand (SampledInstrument.pedal): by how long the note was held.
     // (D308: a thumb lifted is -40 dB within 120 ms all the same.)
-    if (inst.pedal && !tie) tau = Math.min(s - t < inst.pedal.short ? inst.pedal.shortTau : inst.pedal.tau, lift ? LIFT_TAU : Infinity);
+    if (inst.pedal && !tie) tau = Math.min(p.dampTau ?? (s - t < inst.pedal.short ? inst.pedal.shortTau : inst.pedal.tau), lift ? LIFT_TAU : Infinity);
+    // D1880: a string a harpist left ringing, stopped by a hand (Play.dampTau).
     // D385: a palette's sparing half pedal, a trill's half-seated dampers (Play.dampMul: the dampers slower).
     // D405: never past DAMP_MUL_MAX (D389's x1.8), nor DAMP_MUL_HIGH from C6, where a ringing string carries most.
     const mul = dm && damp && p.dampMul ? dampMulFor(midi, p.dampMul) : 1;
@@ -680,10 +684,16 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   else letGo(end);
   let stopped = false;
   let cents = 0;
+  // D1750 (MECH.bandRoom): the player's held line reports its level (the free bow's, the free breath's) to the band's room.
+  const roomKey = {};
+  const toRoom = MECH.bandRoom && p.lead && !p.asBand ? (db: number) => self.roomMaker.report(roomKey, db, midi, end + 0.5) : null;
+  if (toRoom && bowDyn && p.bowDb) toRoom(p.bowDb);
+  // D1751 (MECH.freeBreath): a wind's held sway a real messa di voce, per instrument and register.
+  const freeBreath = MECH.freeBreath && p.hold === "breath" && p.lead ? { range: breathRangeOf(pt.sample, midi), ...(toRoom ? { report: toRoom } : {}) } : undefined;
   // D1471 (MECH.freeBow): the left hand's vibrato, the thumb's rock (Sounding.bow "vib").
   let vibC = 0;
   let muffled = false;
-  const shape = p.hold ? self.touchShape({ ...xs, vib: xvib ? { depth: xvib, base: finger || lip ? 0 : (pt.vib?.depth ?? 0), finger, lip } : undefined, ...(bvib ? { breathVib: bvib } : {}), ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}), swell: p.hold === "swell", blend: lip ? undefined : blend, trem: p.hold === "trem" ? motor : undefined }, () => !stopped) : undefined;
+  const shape = p.hold ? self.touchShape({ ...xs, ...(freeBreath ? { freeBreath } : {}), vib: xvib ? { depth: xvib, base: finger || lip ? 0 : (pt.vib?.depth ?? 0), finger, lip } : undefined, ...(bvib ? { breathVib: bvib } : {}), ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}), swell: p.hold === "swell", blend: lip ? undefined : blend, trem: p.hold === "trem" ? motor : undefined }, () => !stopped) : undefined;
   const retune = (tc: number, at?: number) => {
     const off = 2 ** ((cents + vibC + (p.detune ?? 0) + (muffled ? -35 : 0)) / 1200);
     for (const x of srcs) x.src.playbackRate.setTargetAtTime(rateFor(x.set, x.m, baseHz * x.mult) * off, Math.max(ctx.currentTime, at ?? 0), tc);
@@ -756,11 +766,60 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     if (bowL.pp) bowL.pp.gain.value = m.pp * BOW_LAYER_GAIN;
     if (bowL.ff) bowL.ff.gain.value = m.ff * BOW_LAYER_GAIN;
   }
+  /**
+   * D1523, THE BITE (THE AUDIBLE BOW, MECH.freeBow: bowDyn): a fresh onset of the ff recording (the mf's if not loaded) beside the
+   * note from `at`: its scratch and weight over AUDIBLE_BOW's rise, hold and fall, then gone (the note's own layers sound on).
+   */
+  const biteAt = (at: number) => {
+    if (!bl) return;
+    const rf = loaded(bl.ff, near), bset = rf ? bl.ff : set, br = rf ?? rec;
+    const A = AUDIBLE_BOW, s2 = bag.src(ctx.createBufferSource());
+    s2.buffer = br.buffer;
+    // D1528: in tune with the note as it sounds now (its vibrato and its muffle too, as retune), not beating against it.
+    s2.playbackRate.value = rateFor(bset, near, baseHz) * 2 ** ((cents + vibC + (p.detune ?? 0) + (muffled ? -35 : 0)) / 1200);
+    const bg = bag.add(ctx.createGain()), pk = 10 ** (A.biteDb / 20) * (rf ? BOW_LAYER_GAIN : 1), up = at + A.biteRiseS, top = up + A.biteHoldS, end2 = top + A.biteFallS;
+    bg.gain.setValueAtTime(0, at);
+    bg.gain.linearRampToValueAtTime(pk, up);
+    bg.gain.setValueAtTime(pk, top);
+    bg.gain.linearRampToValueAtTime(0, end2);
+    s2.connect(bg).connect(mix);
+    s2.start(at, br.onset);
+    halt(s2, end2 + 0.02);
+  };
+  /** D1522-D1526: the free bow audible (MECH.freeBow; AUDIBLE_BOW.on false the free bow as before). */
+  const audible = !!bowDyn && AUDIBLE_BOW.on;
   const bowCmd = (cmd: BowCmd) => {
     if (stopped || !bowL) return;
     const now = ctx.currentTime;
+    if (audible && cmd.kind === "bite") return void biteAt(now);
+    if (cmd.kind === "ring") {
+      // D1527: from open (k 0) down to ringDarkHarm × the pitch (k 1), log-even as the note rings off.
+      if (!ringLp) return;
+      const ny = ctx.sampleRate / 2, lo = Math.min(ny, Math.max(AUDIBLE_BOW.ringDarkMinHz, AUDIBLE_BOW.ringDarkHarm * baseHz));
+      ringLp.frequency.cancelScheduledValues(now);
+      ringLp.frequency.setTargetAtTime(cmd.k <= 0 ? ny : ny * (lo / ny) ** Math.min(1, cmd.k), now, cmd.k <= 0 ? 0.01 : 0.03);
+      return;
+    }
+    if (audible && cmd.kind === "change" && cmd.inNote && AUDIBLE_BOW.turnSeamless && artic) {
+      // D1560: a turn within the held note, a fine player's seamless change: a small dip, no fresh bite.
+      const A = AUDIBLE_BOW, g = artic.gain;
+      g.cancelScheduledValues(now);
+      g.setTargetAtTime(10 ** (-A.turnDipDb / 20), now, A.dipFallS / 3);
+      g.setTargetAtTime(1, now + A.dipFallS + A.turnHoldS, A.dipRiseS / 3);
+      return;
+    }
+    if (audible && cmd.kind === "change" && artic) {
+      // D1524: a smooth dip (the bow slowing to turn, nearly silent), then the new stroke's bite.
+      const sh = freeChangeShape(cmd.aud), a = artic.gain, up = now + sh.fall + sh.hold;
+      a.cancelScheduledValues(now);
+      a.setTargetAtTime(sh.floor, now, sh.fall / 3);
+      a.setTargetAtTime(1, up, sh.rise / 3);
+      biteAt(up);
+      return;
+    }
     if (cmd.kind === "level") {
       if (bowDyn) (bowDyn.gain.cancelScheduledValues(now), bowDyn.gain.setTargetAtTime(10 ** (cmd.db / 20), now, 0.015));
+      toRoom?.(cmd.db);
       return;
     }
     if (cmd.kind === "vib") {
@@ -785,36 +844,66 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
       const up = now + 0.009 + sh.still;
       a.setTargetAtTime(10 ** (sh.accentDb / 20), up, sh.a / 3);
       if (sh.accentDb) a.setTargetAtTime(1, up + sh.a, sh.accentS / 3);
-    } else if (cmd.kind === "spicc") {
-      const sp = bl?.spicc ? SAMPLED[bl.spicc] : null;
-      const sset = sp?.set;
-      const sn = sset ? nearestSample(sset, midi) : null;
-      const sr = sset && sn !== null ? loaded(sset, sn) : undefined;
-      if (!sp || !sset || sn === null || !sr) {
-        if (sset && sn !== null) loadOne(ctx, sset, sn);
-        return;
-      }
-      const rate = rateFor(sset, sn, baseHz) * 2 ** ((cents + (p.detune ?? 0)) / 1200);
-      const left = (noteInfo(sset, sn)?.len ?? 1) - sr.onset - (now - t) * rate;
-      if (left < 0.06) return;
-      stopped = true;
-      const s2 = bag.src(ctx.createBufferSource());
-      s2.buffer = sr.buffer;
-      s2.playbackRate.value = rate;
-      const sg = bag.add(ctx.createGain());
-      sg.gain.setValueAtTime(0, now);
-      sg.gain.setTargetAtTime(sp.gain / inst.gain, now, 0.004);
-      s2.connect(sg).connect(mix);
-      s2.start(now, sr.onset + (now - t) * rate);
-      for (const gn of [bowL.mf, bowL.pp, bowL.ff]) if (gn) (gn.gain.cancelScheduledValues(now), gn.gain.setTargetAtTime(0, now, 0.006));
-      for (const x of srcs) halt(x.src, now + 0.06);
-      const ring = left / rate;
-      if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(now);
-      else (g.gain.cancelScheduledValues(now), g.gain.setValueAtTime(levelAt(now), now));
-      g.gain.setTargetAtTime(0, now + ring, 0.02);
-      halt(s2, now + ring + 0.15);
-      for (const l of lfos) halt(l, now + ring + 0.2);
+    } else if (cmd.kind === "spicc") spiccAt(now, false);
+    else if (cmd.kind === "loure" && artic) {
+      // D1478, THE LOURÉ (a same-way pass against the music's path): the same bow, the new note gently pressed: a swell of
+      // cmd.db over cmd.s, then back (never a dip, never a new attack).
+      const a = artic.gain;
+      a.cancelScheduledValues(now);
+      a.setTargetAtTime(10 ** (cmd.db / 20), now, cmd.s / 6);
+      a.setTargetAtTime(1, now + cmd.s, cmd.s / 2);
+    } else if (cmd.kind === "lifted" && artic) {
+      // D1478, THE LIFTED BOW CHANGE (diverging thumbs): the bow off the string for cmd.gapS, then set down with a bite (the ff's
+      // front); a short note the consort's spiccato recording, fresh from its start (a bounced stroke).
+      const a = artic.gain;
+      const on = now + cmd.gapS;
+      a.cancelScheduledValues(now);
+      a.setTargetAtTime(0, now, 0.004);
+      if (cmd.spicc && spiccAt(on, true)) return;
+      a.setTargetAtTime(1, on, 0.005);
+      if (audible) return void biteAt(on);
+      if (!bowL.ff) return;
+      setMix(1, on, 0.004);
+      biteEnd = on + BOW_ATTACK.biteS;
+      setMix(bowC, biteEnd, BOW_ATTACK.biteTau);
     }
+  };
+  /**
+   * D1057: the note ends on the consort's spiccato recording from `at`: from where the note is (a flick lifted), or `fresh` from the
+   * recording's start (D1478: a lifted stroke on a short note). False when there is none (or not loaded yet: asked for).
+   */
+  const spiccAt = (at: number, fresh: boolean): boolean => {
+    const sp = bl?.spicc ? SAMPLED[bl.spicc] : null;
+    const sset = sp?.set;
+    const sn = sset ? nearestSample(sset, midi) : null;
+    const sr = sset && sn !== null ? loaded(sset, sn) : undefined;
+    if (!bowL || !sp || !sset || sn === null || !sr) {
+      if (sset && sn !== null) loadOne(ctx, sset, sn);
+      return false;
+    }
+    const rate = rateFor(sset, sn, baseHz) * 2 ** ((cents + (p.detune ?? 0)) / 1200);
+    const from = sr.onset + (fresh ? 0 : (at - t) * rate);
+    const left = (noteInfo(sset, sn)?.len ?? 1) - from;
+    if (left < 0.06) return false;
+    stopped = true;
+    const s2 = bag.src(ctx.createBufferSource());
+    s2.buffer = sr.buffer;
+    s2.playbackRate.value = rate;
+    const sg = bag.add(ctx.createGain());
+    sg.gain.setValueAtTime(0, at);
+    sg.gain.setTargetAtTime(sp.gain / inst.gain, at, 0.004);
+    s2.connect(sg).connect(mix);
+    s2.start(at, from);
+    for (const gn of [bowL.mf, bowL.pp, bowL.ff]) if (gn) (gn.gain.cancelScheduledValues(at), gn.gain.setTargetAtTime(0, at, 0.006));
+    for (const x of srcs) halt(x.src, at + 0.06);
+    const ring = left / rate;
+    if (artic && fresh) (artic.gain.cancelScheduledValues(at), artic.gain.setTargetAtTime(1, at, 0.004));
+    if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(at);
+    else (g.gain.cancelScheduledValues(at), g.gain.setValueAtTime(levelAt(at), at));
+    g.gain.setTargetAtTime(0, at + ring, 0.02);
+    halt(s2, at + ring + 0.15);
+    for (const l of lfos) halt(l, at + ring + 0.2);
+    return true;
   };
   // D1308: the push's answer (Sounding.synth "push"): the three vowels crossfaded, the level kept (vox-bend.ts bendMix); flick and shake nothing.
   const vboxCmd = (cmd: SynthCmd) => {
@@ -831,6 +920,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     stop: (when = ctx.currentTime, how?: GiveWay) => {
       if (stopped || when >= end) return;
       stopped = true;
+      if (toRoom) self.roomMaker.clear(roomKey);
       // D427: a bowed note giving way to the next of its line: a bow change or a slur (giveWay).
       if (how && pt.bow && !plucked) return giveWay(Math.max(when, t + 0.02), how);
       // D339: a stop set ahead (the game's handover: the next note struck, this one let go 30 ms on) is a legato's, not a lift.

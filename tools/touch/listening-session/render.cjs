@@ -37,7 +37,7 @@ const INJECT = process.env.READING ? (() => {
       marks: (B.marks ?? []).map((m) => pick(m, ['v', 'on', 'art'])), slurs: (B.slurs ?? []).map((x) => pick(x, ['v', 'from', 'to', 'kind', 'lastShort'])),
       dyn: (B.dyn ?? []).map((x) => pick(x, ['on', 'voices', 'mark'])), hairpins: (B.hairpins ?? []).map((x) => pick(x, ['voices', 'from', 'to', 'dir'])),
       text: (B.text ?? []).map((x) => pick(x, ['on', 'voices', 'text', 'span'])), breaths: (B.breaths ?? []).map((x) => pick(x, ['v', 'on', 'kind'])),
-      rules: (B.rules ?? []).map((x) => pick(x, ['scope', 'art'])), sections: [], ornaments: (B.ornaments ?? []).map((x) => pick(x, ['v', 'on', 'sign', 'optional', 'realisation'])) } };
+      rules: (B.rules ?? []).map((x) => pick(x, ['scope', 'art'])), sections: [], ornaments: (B.ornaments ?? []).map((x) => pick(x, ['v', 'on', 'sign', 'optional', 'realisation'])), ...(B.lengthsOnly ? { lengthsOnly: true } : {}) } }; // D1587: as the game (no lean, no overhold)
 })() : null;
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
@@ -56,7 +56,7 @@ const INJECT = process.env.READING ? (() => {
     await p.addScriptTag({ content: SRC });
     await p.waitForTimeout(1500);
     const t0 = Date.now();
-    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, process_sets, UNSET, PLAYER, BEND, PREROLL_, process_bow, process_bowline]) => {
+    const r = await p.evaluate(async ([sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, process_sets, UNSET, PLAYER, BEND, PREROLL_, process_bow, process_bowline, process_breathline]) => {
       const N = 512, dt = N / SR;
       const fm = await import('/src/touch/fugue.ts');
       await fm.loadExtras(); await fm.loadPiece(id);
@@ -151,30 +151,67 @@ const INJECT = process.env.READING ? (() => {
       // at the line's level (relaxDb). Each held note's bow fed by BOWLINE_GEST=1's gestures (the messa di voce and the rocked
       // vibrato above), or left still (its BowHand only ticked).
       const BL = process_bowline;
-      const blState = BL ? { i: 0, live: [], last: null, BH: await import('/src/bench/bowing.ts'), BOWM: await import('/src/touch/bow.ts'), v: chipM.voicing(+BL.voice, n0, true), notes: f.voices[+BL.voice].filter((n) => n[0] >= from && n[0] < until) } : null;
+      const blState = BL ? { i: 0, live: [], last: null, BH: await import('/src/bench/bowing.ts'), BOWM: await import('/src/touch/bow.ts'), WR: await import('/src/touch/whole-reading.ts'), FG: await import('/src/touch/fugue.ts'), v: chipM.voicing(+BL.voice, n0, true), notes: f.voices[+BL.voice].filter((n) => n[0] >= from && n[0] < until) } : null;
       const blTick = () => { if (!blState) return; const S = blState, now = ac.currentTime, ms = now * 1000, barPx = 220, free = S.BH.freeBowNow();
         while (S.i < S.notes.length && g.timeAt(S.notes[S.i][0]) <= now + dt) {
           const [on, du, midi] = S.notes[S.i++], t0 = g.timeAt(on), t1 = g.timeAt(on + du), prev = S.last && Math.abs(S.last.t1 - t0) < 0.01 ? S.last : null;
           const out = prev ? prev.hand.out(Math.max(ms, t0 * 1000)) : null;
-          const startDb = free ? (prev ? (out?.db ?? 0) : relaxDb(S.last?.hand.free?.db ?? 0, S.last ? (t0 - S.last.t1) * 1000 : 0)) : undefined;
-          const hand = new S.BH.BowHand(t0 * 1000, 110, barPx, null, startDb);
-          if (prev) for (const sd of prev.sds) sd.stop(t0, free ? 'slur' : 'bow');
-          const play = { lead: true, ...(prev ? { legato: true } : {}), ...(prev && free ? { slur: true } : {}), bow: free ? S.BOWM.colourOfDb(startDb) : 0, ...(free ? { bowDb: startDb } : {}) };
-          const sd = g.touchNote(midi, t0, (t1 - t0) + 2, S.v, play);
-          const nt = { t0, t1, D: t1 - t0, hand, sds: [sd], x: 110, dir: 1, last: t0 * 1000, ended: false }; S.live.push(nt); S.last = nt; }
+          const startDb = free ? (prev ? (out?.db ?? 0) : (S.last?.hand.free?.resting && S.BOWM.AUDIBLE_BOW.on ? 0 : relaxDb(S.last?.hand.free?.db ?? 0, S.last ? (t0 - S.last.t1) * 1000 : 0))) : undefined;
+          // D1479: BOWLINE_PASS=<right|left|conv|div> the two-thumb bow (bowing.ts BowHand.joined: the pass decided by the strokes, the
+          // note given way to left to it): the thumbs alternate (the passage's first note the left thumb's), each landing on the move
+          // (a brush) and stroking one way through its note: right every thumb → (down-bow), left every thumb ← (up-bow), conv the left
+          // thumb → and the right ← (toward each other), div the left ← and the right → (away from each other). Its bar's + is toward
+          // the screen's middle (→ on the left thumb, ← on the right). Unset: no sides, no passes (the free bow before D1478).
+          const k = S.k = (S.k ?? -1) + 1, side = BL.pass ? (k % 2 ? 'right' : 'left') : undefined;
+          const sdir = { right: 1, left: -1, conv: side === 'left' ? 1 : -1, div: side === 'left' ? -1 : 1 }[BL.pass] ?? 1, pdir = (side === 'right' ? -1 : 1) * sdir;
+          const x0 = BL.pass ? (pdir > 0 ? 12 : 208) : 110;
+          const hand = new S.BH.BowHand(t0 * 1000, x0, barPx, null, startDb, side, +BL.voice === n0 - 1); /* n0: the piece's own lines (standIn adds the player's) */
+          // D1520: where the new note stands (a beat, after a longer note, a leap: the bow's natural turn, bow.ts bowSpotOf).
+          const pn = S.notes[S.i - 2], spot = { beat: S.WR.metricPlace((t) => S.FG.inBar(f, t), on, beat) < 2, noteS: t1 - t0, midi, ...(pn ? { prevS: g.timeAt(pn[0] + pn[1]) - g.timeAt(pn[0]), prevMidi: pn[2] } : {}) };
+          if (prev && free) hand.joined(out, t0 * 1000, prev.sds, t1 - t0, spot);
+          else if (prev) for (const sd of prev.sds) sd.stop(t0, 'bow');
+          const db0 = free ? hand.startDb : undefined;
+          const play = { lead: true, ...(prev ? { legato: true } : {}), ...(prev && free ? { slur: true } : {}), bow: free ? S.BOWM.colourOfDb(startDb) : 0, ...(free ? { bowDb: db0 } : {}) };
+          let sd = g.touchNote(midi, t0, (t1 - t0) + 2, S.v, play);
+          if (BL.pass && sd.bow) { const b0 = sd.bow; sd = { ...sd, bow: (c) => { if (!['level', 'colour', 'vib'].includes(c.kind)) (window.__bowLog ??= []).push([+t0.toFixed(3), +(ac.currentTime - t0).toFixed(3), c.kind, c.gapS ?? c.aud ?? c.s]); return b0(c); } }; }
+          const nt = { t0, t1, D: t1 - t0, hand, spot, sds: [sd], x: x0, dir: BL.pass ? pdir : 1, last: t0 * 1000, ended: false, side }; S.live.push(nt); S.last = nt; }
         for (const nt of S.live) { if (nt.ended) continue;
           const nextJoined = S.i < S.notes.length && Math.abs(g.timeAt(S.notes[S.i][0]) - nt.t1) < 0.01;
           if (now >= nt.t1 - 1e-6 && !nextJoined) { for (const sd of nt.sds) sd.stop(nt.t1); nt.ended = true; continue; }
           if (now >= nt.t1 + dt) { nt.ended = true; continue; }
           if (ms < nt.t0 * 1000) continue;
           const e = now - nt.t0, D = nt.D;
-          if (BL.gest && D >= 0.4) { const v = D >= 1 ? 0.08 + 2.6 * Math.sin(Math.PI * Math.min(1, e / D)) ** 4 : 1.0;
+          if (BL.pass) { const vs = Math.min(0.9 * barPx, 185 / D), v = e < 0.04 ? Math.max(vs, 0.6 * barPx) : vs; /* a gentle brush at the landing */
+            nt.x = Math.max(2, Math.min(218, nt.x + nt.dir * v * (ms - nt.last) / 1000)); nt.last = ms;
+            const amp = D >= 1 ? 7 : 3, von = D >= 0.6 ? Math.min(1, Math.max(0, (e - 0.35 * D) / 0.3)) : 0;
+            nt.hand.move(ms, nt.x, nt.sds, undefined, 200 + amp * von * Math.sin(2 * Math.PI * 5.5 * e));
+            { const P = (window.__passes ??= {}), key = nt.t0.toFixed(3); if (nt.hand.passKind && !(window.__passAt ??= {})[key]) window.__passAt[key] = Math.round(e * 1000); P[key] = nt.hand.passKind; if (nt.hand.passKind === 'turn') ((window.__turnSpot ??= {})[key] = S.BOWM.bowSpotOf(nt.spot) ?? 'none'); }
+          } else if (BL.gest && D >= 0.4) { const v = D >= 1 ? 0.08 + 2.6 * Math.sin(Math.PI * Math.min(1, e / D)) ** 4 : 1.0;
             nt.x += nt.dir * v * barPx * (ms - nt.last) / 1000; nt.last = ms;
             if (nt.x > 210) { nt.x = 420 - nt.x; nt.dir = -1; } else if (nt.x < 10) { nt.x = 20 - nt.x; nt.dir = 1; }
             const amp = D >= 1 ? 7 : 3, von = D >= 0.6 ? Math.min(1, Math.max(0, (e - 0.35 * D) / 0.3)) : 0;
             nt.hand.move(ms, nt.x, nt.sds, undefined, 200 + amp * von * Math.sin(2 * Math.PI * 5.5 * e));
           } else nt.hand.tick(ms, nt.sds); } };
       const relaxDb = blState ? blState.BOWM.relaxDb : null;
+      // D1751: BREATHLINE=<voice> plays that line by script like BOWLINE (a wind's: every written note on time through the player's own
+      // sound, a note joined to the one before passed thumb to thumb), each note held 0.8 s or more swelled by the held sway (its
+      // shape: from soft (-0.5) to full (+1) and back, a messa di voce), shorter notes left at the line's level. BREATH_GEST=0: still thumbs.
+      const BRL = process_breathline;
+      const brState = BRL ? { i: 0, live: [], last: null, v: chipM.voicing(+BRL.voice, n0, true), notes: f.voices[+BRL.voice].filter((n) => n[0] >= from && n[0] < until) } : null;
+      const brTick = () => { if (!brState) return; const S = brState, now = ac.currentTime;
+        while (S.i < S.notes.length && g.timeAt(S.notes[S.i][0]) <= now + dt) {
+          const [on, du, midi] = S.notes[S.i++], t0 = g.timeAt(on), t1 = g.timeAt(on + du), prev = S.last && Math.abs(S.last.t1 - t0) < 0.01 ? S.last : null;
+          if (prev) for (const sd of prev.sds) sd.stop(t0);
+          const sd = g.touchNote(midi, t0, (t1 - t0) + 2, S.v, { lead: true, touch: 0.5, ...(prev ? { legato: true } : {}) });
+          const nt = { t0, t1, D: t1 - t0, sds: [sd], ended: false }; S.live.push(nt); S.last = nt; }
+        for (const nt of S.live) { if (nt.ended) continue;
+          const nextJoined = S.i < S.notes.length && Math.abs(g.timeAt(S.notes[S.i][0]) - nt.t1) < 0.01;
+          if (now >= nt.t1 - 1e-6 && !nextJoined) { for (const sd of nt.sds) sd.stop(nt.t1); nt.ended = true; continue; }
+          if (now >= nt.t1 + dt) { nt.ended = true; continue; }
+          const e = now - nt.t0; if (e < 0 || !BRL.gest || nt.D < 0.8) continue;
+          const sv = -0.5 + 1.5 * Math.sin(Math.PI * Math.min(1, e / nt.D)) ** 2;
+          (window.__brDbg ??= { n: 0, max: -9 }).n++; window.__brDbg.max = Math.max(window.__brDbg.max, sv);
+          for (const sd of nt.sds) sd.shape?.(sv); } };
       const bendTick = (now) => { for (const b of bends) { const e = now - b.t0; const env = e < 0.3 ? 0 : e < 0.6 ? (e - 0.3) / 0.3 : e < 1.0 ? 1 : e < 1.3 ? 1 - (e - 1.0) / 0.3 : 0; if (e < 1.5) b.sd.synth({ kind: 'push', v: b.dir * 0.95 * env }); } };
       const log = window.__wtc.watch(ch);
       // D1318: NOTES=1 logs every note the band sends to the engine (Chip.single: pitch, time, length after the articulation, patch,
@@ -193,7 +230,7 @@ const INJECT = process.env.READING ? (() => {
       { const st = g.notes.map((n) => n.step), mid = (Math.min(...st) + Math.max(...st)) / 2, rowH = 12, y0 = 200 + mid * rowH; g.rows = { yOf: (s) => y0 - s * rowH, stepAt: (y) => Math.round((y0 - y) / rowH), rowH, xOf: () => 0 }; }
       const first = g.timeAt(from), z = g.timeAt(until);
       let k = 1, done = false;
-      const tick = () => { if (!done) done = g.step(); bowTick(); blTick(); if (BEND) bendTick(k * dt); k++; if (k * dt < dur - dt) ac.suspend(k * dt).then(tick); ac.resume(); };
+      const tick = () => { if (!done) done = g.step(); bowTick(); blTick(); brTick(); if (BEND) bendTick(k * dt); k++; if (k * dt < dur - dt) ac.suspend(k * dt).then(tick); ac.resume(); };
       ac.suspend(dt).then(tick);
       const buf = await ac.startRendering();
       const L = buf.getChannelData(0), R = buf.getChannelData(1);
@@ -207,8 +244,8 @@ const INJECT = process.env.READING ? (() => {
       // D1382: PROTO=<id> plays the demonstration in that mode (keys: a tap a note, no slides; default ladder).
       // D1382: SCORE=1 returns every line's written notes in the passage (`score[v]`; `fromS`: the clip's sample 0 on the recording's clock less PRE_S) (start and end in the clip's seconds, pitch): the machine check's truth.
       const score = window.__renderScore ? f.voices.map((vn) => vn.filter((n) => n[0] >= from && n[0] < until).map((n) => [g.timeAt(n[0]) - first + pre, g.timeAt(n[0] + n[1]) - first + pre, n[2]])) : null;
-      return { bowDbg: window.__bowDbg, ...(score ? { score, player: voice, fromS: g.timeAt(from) - g.timeAt(0) - pre } : {}), ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), ...(window.__recInfo ? { rec: window.__recInfo } : {}), preroll: pre, sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
-    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND, PREROLL, process.env.BOW || '', process.env.BOWLINE ? { voice: process.env.BOWLINE, gest: process.env.BOWLINE_GEST === '1' } : null]).catch((e) => ({ error: String(e) }));
+      return { brDbg: window.__brDbg ?? null, room: window.__roomDbg ?? null, bowDbg: window.__bowDbg, passes: window.__passes ?? null, turnSpot: window.__turnSpot ?? null, bowLen: blState ? blState.BOWM.BOW_LENGTH.mode : null, passAt: window.__passAt ?? null, bowLog: window.__bowLog ?? null, ...(score ? { score, player: voice, fromS: g.timeAt(from) - g.timeAt(0) - pre } : {}), ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), ...(window.__recInfo ? { rec: window.__recInfo } : {}), preroll: pre, sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND, PREROLL, process.env.BOW || '', process.env.BOWLINE ? { voice: process.env.BOWLINE, gest: process.env.BOWLINE_GEST === '1', pass: process.env.BOWLINE_PASS || '' } : null, process.env.BREATHLINE ? { voice: process.env.BREATHLINE, gest: process.env.BREATH_GEST !== '0' } : null]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${key}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
     fs.writeFileSync(`${outDir}/${key}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));

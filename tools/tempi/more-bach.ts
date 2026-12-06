@@ -24,6 +24,26 @@ const load = (f: string): Piece[] => JSON.parse(readFileSync(new URL(`data/touch
 // D348: and the HARPSICHORD CONCERTOS (tools/touch/concertos.ts: their reference tempi there).
 const pieces = [...load("more-bach.json"), ...load("chorales.json"), ...load("concertos.json")];
 
+/**
+ * D1540: the keyboard suites of batch 1 (BWV 806-811, 812-815, 817, 825-830): editorial, one tempo a dance by its name, quarter notes a minute
+ * (the usual pace of the dance on harpsichord recordings, as D1085's French Suite 5); a 3/8, 2/8 or 9/16 dance a fifth slower in quarters.
+ * Provisional like the pieces themselves: the game's own busiest-voice rule (below) still applies.
+ */
+const SUITE_DANCE: Record<string, number> = {
+  allemande: 66, allemanda: 66, courante: 84, corrente: 84, sarabande: 56, double: 84, gavotte: 100, "tempo di gavotta": 100, bourrée: 108,
+  menuet: 120, "tempo di minuetto": 120, passepied: 90, gigue: 120, giga: 120, anglaise: 100, burlesca: 108, polonaise: 90, air: 72, aria: 72, trio: 100,
+  prelude: 84, praeludium: 84, praeambulum: 84, toccata: 84, fantasia: 84, sinfonia: 72, ouverture: 72, capriccio: 120, rondeaux: 96, scherzo: 120,
+};
+const SUITE_NAME = new Map<string, string>(
+  (JSON.parse(readFileSync(new URL("tools/touch/suite-specs.json", ROOT), "utf8")) as { id: string; movement: string }[]).map((r) => [r.id, r.movement]),
+);
+const suiteRef = (p: Piece): number | undefined => {
+  const m = SUITE_NAME.get(p.id);
+  if (!m) return undefined;
+  const q = SUITE_DANCE[m.replace(/ (I|II)$/, "").toLowerCase()];
+  if (!q) throw new Error(`no dance tempo for ${p.id} ${m}`);
+  return ["3/8", "2/8", "1/8", "9/16"].includes(p.meter) ? Math.round(q * 0.8) : q;
+};
 /** Reference tempi, quarter notes a minute (in the meter's beat in the comment). */
 const REFERENCE: Record<string, number> = {
   // The Art of Fugue.
@@ -50,6 +70,46 @@ const REFERENCE: Record<string, number> = {
   bwv802: 44 /* ♪. = 29: a 3/8 bar about two seconds */, bwv803: 84, bwv804: 104 /* ♩. = 69 */, bwv805: 120 /* 𝅗𝅥 = 60 */,
   // D753: the Chromatic Fugue (harpsichordists about ♩ 72-84).
   "bwv903-2": 76,
+  // D1590: the Italian Concerto (editorial, quarter notes a minute; the print marks no tempo words beyond the movement names): I [Allegro] 2/4 at
+  // ♩ = 112; II Andante 3/4 at ♩ = 60 (the semiquavers of the right hand about 4 a second); III Presto 2/2 at 𝅗𝅥 = 88. Harpsichordists take about these.
+  // D1680: Toccata in F-sharp minor, BWV 910 (editorial, quarter notes a minute; the print marks no tempo).
+  bwv910: 80,
+  // D1681: batch 2's other keyboard pieces (editorial, quarter notes a minute; the prints mark none; 3/8 and 9/8 pieces by the dotted pulse).
+  "bwv924": 72,
+  "bwv926": 88,
+  "bwv928": 72,
+  "bwv933": 76,
+  "bwv934": 88,
+  "bwv935": 88,
+  "bwv936": 80,
+  "bwv937": 76,
+  "bwv938": 88,
+  "bwv939": 76,
+  "bwv940": 72,
+  "bwv941": 88,
+  "bwv942": 80,
+  "bwv943": 88,
+  "bwv952": 84,
+  "bwv953": 80,
+  "bwv914": 84, "bwv917": 66,
+  "bwv927": 84,
+  "bwv929": 76,
+  "bwv931": 72,
+  "bwv961": 84,
+  // D1683: editorial guesses (quarter notes a minute; the 3/8 fughetta by its eighths in threes).
+  "bwv904": 72, "bwv902-1": 80, "bwv902-2": 96, "bwv925": 88,
+  "bwv895-1": 80,
+  "bwv895-2": 72,
+  "bwv944-1": 60,
+  "bwv944-2": 84,
+  "bwv971-1": 112, "bwv971-2": 60, "bwv971-3": 176 /* 𝅗𝅥 = 88 */,
+  // D1700: the organ trio sonatas, BWV 528 and 529 (editorial, quarter notes a minute; Adagio about 56, Vivace 120, Andante 60, Allegro of 528 3/8 at ♪. = 66,
+  // 529 I Allegro ♩ = 120, II Largo 6/8 at ♪ = 126, III Allegro 2/4 at ♩ = 120). Organists take about these.
+  "bwv525-1": 100, "bwv525-2": 54, "bwv525-3": 126, "bwv1039-1": 63, "bwv1039-2": 120, "bwv1039-3": 56, "bwv1039-4": 168,
+  "bwv528-1": 120, "bwv528-2": 60, "bwv528-3": 132,
+  // D1703: BWV 526 (Vivace ♩ 120, Largo 54, Allegro 132), 527 (Andante 72, Adagio e dolce 6/8 60, Vivace 96), 530 (Vivace 120, Lento 6/8 60, Allegro 126), editorial.
+  "bwv526-1": 120, "bwv526-2": 54, "bwv526-3": 132, "bwv527-1": 72, "bwv527-2": 60, "bwv527-3": 96, "bwv530-1": 120, "bwv530-2": 60, "bwv530-3": 126,
+  "bwv529-1": 120, "bwv529-2": 63, "bwv529-3": 120,
   // D754: the Albinoni Fugue (harpsichordists about ♩ 66-80).
   "bwv951": 72,
   // D755: the C minor Fantasia and its unfinished Fugue (editorial).
@@ -93,6 +153,8 @@ const REFERENCE: Record<string, number> = {
   // dance on harpsichord recordings: the Allemande about ♩ 60-72, the Courante ♩ 80-92, the Sarabande ♩ 54-60, the Gavotte 𝅗𝅥 about 50-56,
   // the Bourrée 𝅗𝅥 about 52-58, the Loure ♩ 54-60, the Gigue ♩. about 66-76 in 12/16: three quarters a bar at ♩ 132).
   "bwv816-1": 66, "bwv816-2": 84, "bwv816-3": 60, "bwv816-4": 100, "bwv816-5": 108, "bwv816-6": 56, "bwv816-7": 132,
+  // D1684: the French Overture, BWV 831 (editorial, quarter notes a minute: Ouverture grave, then dances at the usual harpsichord pace; Passepieds ♩. about 57).
+  "bwv831-1": 60, "bwv831-2": 108, "bwv831-3": 120, "bwv831-4": 120, "bwv831-5": 86, "bwv831-6": 86, "bwv831-7": 45, "bwv831-8": 144, "bwv831-9": 144, "bwv831-10": 96, "bwv831-11": 90,
   // D1101: the Prelude in G minor, BWV 930 (editorial, quarter notes a minute: the print has no tempo word; the file's Presto ♩ = 184 is its typesetter's, too fast for the right hand's leaps).
   "bwv930": 120,
   // D1116: the Orgelbüchlein, Christmas (editorial, quarter notes a minute, the research's usual tempi: docs/research/ORGELBUECHLEIN.md §3; 610 Bach's Largo, ♩ = 40, the game's floor).
@@ -106,7 +168,7 @@ const REFERENCE: Record<string, number> = {
   "bwv552-1": 108 /* 𝅗𝅥 = 54 */,
   // D1155: the organ fugues (editorial, quarter notes a minute; no tempo words in the print): 537 alla breve 𝅗𝅥 = 58 (a grave, chromatic fugue, about 4½
   // minutes); 542 ♩ = 76 (about 6 minutes); 543 in 6/8 ♩. = 72 (about 4 minutes); 544 ♩ = 72, calm (about 5 minutes); 578 ♩ = 72 (about 4 minutes).
-  "bwv537": 116 /* 𝅗𝅥 = 58 */, "bwv542": 76, "bwv543-2": 108 /* ♩. = 72 */, "bwv544": 72, "bwv578": 72,
+  "bwv537": 116 /* 𝅗𝅥 = 58 */, "bwv542": 76, "bwv543-2": 108 /* ♩. = 72 */, "bwv544": 72, "bwv578": 72, "bwv533-1": 96, "bwv533-2": 84, "bwv536-1": 72, "bwv536-2": 96, "bwv565": 80, "bwv568": 69, "bwv693": 60, "bwv727": 56, "bwv721": 60, "bwv734": 60, "bwv735": 72, "bwv751": 60, "bwv720": 72, "bwv723": 66, "bwv724": 84,
   // D1143: Clavier-Übung III's "Allein Gott" settings (editorial; the print has no tempo words): the trio 676 in 6/8 at ♩. = 56 (84 quarter notes a
   // minute: about 4½ minutes, as organists commonly take it, an easy-going pastorale, not a gigue); the fughetta 677 at ♩ = 76 (about a minute, its
   // detached quavers clear; Mutopia's own MIDI tempo too).
@@ -126,6 +188,13 @@ const REFERENCE: Record<string, number> = {
   // D1154: the Orgelbüchlein, Advent, New Year and Candlemas (editorial, quarter notes a minute, the research's durations over the bars played: docs/research/ORGELBUECHLEIN.md §3).
   // 599 and 614 sit at the game's floor of 40 (614's estimate, 2:00 for 13 bars, would be ♩ 24: the floor holds); 600 𝅗𝅥 = 50, 615 𝅗𝅥 = 75, 617 𝅗𝅥. = 37 (the note-rate cap lowers the busy ones).
   "bwv599": 40, "bwv600": 100, "bwv601": 60, "bwv602": 50, "bwv613": 70, "bwv614": 40, "bwv615": 150, "bwv616": 60, "bwv617": 110,
+  // D1845: the Orgelbüchlein, Passion to Trinity and the catechism chorales, BWV 618-644 (editorial, quarter notes a minute, the print has no tempo words; the note-rate cap lowers the busy ones).
+  "bwv618": 56, "bwv619": 90, "bwv620": 60, "bwv621": 60, "bwv622": 50, "bwv623": 66, "bwv624": 66, "bwv625": 72, "bwv626": 84,
+  "bwv627": 66, "bwv628": 90, "bwv629": 90, "bwv630": 100, "bwv631a": 72, "bwv632": 60, "bwv633": 60, "bwv634": 60, "bwv635": 66,
+  "bwv636": 60, "bwv637": 60, "bwv638": 72, "bwv639": 50, "bwv640": 56, "bwv641": 66, "bwv642": 66, "bwv643": 60, "bwv644": 60,
+  // D1847: the Leipzig Chorales, BWV 651-668 (editorial, quarter notes a minute; the print has no tempo words; the note-rate cap lowers the busy ones).
+  "bwv651": 66, "bwv652": 60, "bwv653": 60, "bwv654": 60, "bwv655": 66, "bwv656": 56, "bwv657": 60, "bwv658": 66, "bwv659": 56,
+  "bwv660": 60, "bwv661": 66, "bwv662": 50, "bwv663": 60, "bwv664": 56, "bwv665": 66, "bwv666": 66, "bwv667": 50, "bwv668": 56,
   // D1120: the Schübler Chorales (editorial, quarter notes a minute; the print has no tempo words): Wachet auf ♩ = 66 (organists commonly take it about 60-72).
   "bwv645": 66,
   // D1122: Ach bleib bei uns ♩ = 66; Kommst du nun, Jesu (9/8) ♩. = 56 (the file's own MIDI ♩. = 60; organists about 50-60).
@@ -210,7 +279,7 @@ const even = (x: number) => Math.round(x / 2) * 2;
 const out: string[] = [];
 for (const f of pieces) {
   const concerto = f.collection === "hconcerto";
-  const ref = f.id.startsWith("chor") ? choraleRef(f) : concerto ? CONCERTO_REFERENCE[f.id] : REFERENCE[f.id];
+  const ref = f.id.startsWith("chor") ? choraleRef(f) : concerto ? CONCERTO_REFERENCE[f.id] : (REFERENCE[f.id] ?? suiteRef(f));
   if (!ref) throw new Error(`no reference tempo for ${f.id}`);
   // D348: a concerto movement by the lines the player may take, and the cap holds (no floor): the busiest at most 5.5 notes a second.
   const l = concerto ? busiestOf(f, f.playable) : busiest60(f);

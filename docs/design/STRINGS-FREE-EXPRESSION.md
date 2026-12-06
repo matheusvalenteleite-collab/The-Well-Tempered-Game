@@ -91,3 +91,37 @@ Machine checks (`tools/touch/strings-free/check.py`; all pass): every note of th
 2. **Landing weight** (motion sensor, D335) for the short notes' accents.
 3. The same bow for BAROQUE BAND's and ORCHESTRA & ORGAN's strings (no pp/ff recordings: level only).
 4. If B is approved: ship to players as STRING CONSORT's bow (a release), with the hit-tests at both phone sizes.
+
+## Two-thumb passes by direction (the owner's idea, 5 Dec; proposed, not built)
+
+The owner, playing the prototype: passing a note with both thumbs going the same way differs from passing it with the thumbs in conflict; the converging motion "must be the movement for doing the bow changes". Owner report: docs/reports/STRINGS-FOR-THE-OWNER.md.
+
+**Mapping (screen direction, the same for both thumbs: one bow across the phone).** → is a down-bow, ← an up-bow. At a pass, the outgoing thumb's last stroke direction (remembered even if it has since stopped) and the incoming thumb's first stroke direction decide:
+
+| Pass | Meaning | Sound (proposed) |
+|---|---|---|
+| → → | slur on one down-bow | no new attack; the stroke's character "down": the new note keeps the level, and the free bow's level relaxes a little over the stroke unless the speed rises |
+| ← ← | slur on one up-bow | no new attack; character "up": a light entry that tends to grow |
+| → ← (converging) | bow change, on the string (détaché) | the D1058 bow change at full audibility: a brief dip and a small fresh attack, level carried |
+| ← → (diverging) | bow change, lifted (separated détaché) | a short gap before the new note and a crisper attack (the bite); on short notes the spiccato recording, on long notes a martelé-like start |
+| incoming still | slur, the bow carried in its last direction | as → → or ← ← |
+| lift and land again | détaché, a fresh stroke in the new thumb's direction | unchanged |
+
+**Down-bow and up-bow character on a held note.** Down-bow: a slightly heavier start, and with a constant speed a slight natural diminuendo; up-bow: a lighter start and a slight natural crescendo (Galamian on the bow's weight distribution from frog to tip; the "rule of the down-bow" for strong beats in Muffat, *Florilegium secundum* (1698), preface, and Leopold Mozart, *Versuch* (1756), ch. 4). Small (a few dB at most), so speed stays the main control. Cited from memory; no pages checked.
+
+**Comfort.** Mirror-symmetric bimanual movements (converging, diverging) are more stable and easier to repeat fast than parallel ones (Kelso, "Phase transitions and critical behavior in human bimanual coordination", *American Journal of Physiology* 246, 1984). Here the thumbs alternate rather than move together, so this is an analogy that a play test should confirm; it fits the musical frequencies (bow changes common, long slurs chosen).
+
+**Deciding the direction (replaces fix A).** The incoming note sounds at its landing as a slur entry (no delay). Its thumb's direction is read from its first clear stroke: about 1 mm of travel (fix C's threshold), within a generous window (about a third of the note, at most 0.25 s); a bow change then adds its dip-and-attack (converging) or its gap-and-bite (diverging) at that moment; no clear stroke in the window = slur. A thumb landing already moving decides at once, so fast détaché needs the thumbs to land brushing, which is the natural motion. Risk to check in a play test: on very fast notes a late decision could make a bow change's attack sound late; if so, the window shrinks with the note length.
+
+**Fixes B and C kept:** vibrato only near the resting height and below a slide's speed; a direction counts only after about 1 mm of travel.
+
+**Open (owner's question 2):** quick notes tapped without moving: slurred (proposed) or each its own bow.
+
+**Build plan, on the owner's yes:** bow.ts (a direction reader with the 1 mm threshold; a pass classifier for the six cases; down/up character on FreeBowLevel), bowing.ts (BowHand keeps its last stroke direction; the pending pass), play.ts (the pass waits for the classifier instead of always carrying), sampled-note.ts (the lifted bow change: gap and bite; spiccato on short notes); tests; a listening page: one passage four ways (→→, ←←, →←, ←→) plus today's, machine-checked (joins: no dip in slurs, a dip and re-attack in bow changes, a gap in the lifted ones).
+
+**Leading thumb (the owner's follow-up, 5 Dec; proposed).** A same-direction pass is read against the hand-over's own direction (left thumb to right thumb = rightward): strokes WITH the hand-over's direction = a seamless slur (as above); strokes AGAINST it = louré/portato: the same bow (no bow change), each new note given a gentle swell at its start (a few dB, about a sixth of the note; never a dip to silence, never a note added). Converging and diverging are symmetric, so the leading thumb only chooses which bow (down or up) each note gets. The incoming stroke's speed at landing scales the attack: slow = smooth join, fast = bite (BOW_ATTACK's flick generalised to the pass). Left out: simultaneity gestures, contact point. Fallback if louré proves hard to feel: same direction = slur only. Signed in reports from now on as "Pisendel (strings)".
+
+
+**Built (5 Dec, D1478-D1479, developer view only).** The two-thumb passes as above, with fixes B and C; louré +5 dB (3 dB measured too faint on the cello); the lifted gap timed from the landing so the new note is not late. Listening page https://claude.ai/artifact/B6HDuKB67UNXd88G1JBcnK. Open: the owner's ear on the five versions, and whether louré stays.
+
+**Simple rule (5 Dec, D1495, the owner).** Both> (→ →) and Both< (← ←) carry the bow on, seamless, whichever thumb hands to which; Toward (→ ←) a bow change on the string, Away (← →) a lifted one. The hand-over direction and louré are parked, not rejected. A long seamless bow's easing (down) or growing (up) settles back after about a second, so the two directions stay level.

@@ -9,6 +9,256 @@ The owner, 5 Dec: "add to the score screen, a 'Rate your experience' bit where a
 - Only after a piece is played to the end; 1 to 5 stars; one tap, optional, never in the way of the next play.
 - Each rating logged with the piece, the voice played, the sound, the tempo, the version and the date, so ratings can be read per piece and per sound.
 - Open before building (Tureck, second account): the game is a static site with no server, so the log needs a home (a small collection service, or a shared artifact database), plus a line on privacy (no names, no tracking). No "feedback" team exists yet: the main coordinator names who owns the log. Filed from the second account; build on the dev branch by the main account.
+## Owner, 6 Dec: BWV numbers back on the 48; f3 dropped; free breath in the right direction (filed by CPE Bach)
+
+The owner, verbatim: "bwv back. drop easier to harder. the oboe sounds like a player a bit, the traverso a bit less, but both are in the right direction."
+- **tn:** show the BWV number (small) beside each WTC piece's invented name; the CLAUDE.md wall becomes "WTC pieces carry an invented name, with the BWV shown too".
+- **f3:** dropped (no easier-to-harder voice path).
+- **Free breath (B):** approved in direction; the oboe is close, the traverso needs more work toward a real player. Refine both; a new listening page before any change to it ships. **Instrument work, NOT the review's** (owner, 6 Dec: review and instrument work stay separate). Parked until an instrument session is started.
+
+---
+
+## Owner, 6 Dec, band room (C) approved (filed by CPE Bach)
+
+On the free breath / band makes room listening page (https://claude.ai/artifact/EbLEr82kV3NLkAUE7QxjSr), the owner, verbatim: "band makes room sounds promising. yes C." Confirms D1896; ships with the next deploy (it is in dev, not in 3.88). Free breath (B) not yet answered.
+
+---
+
+## Owner, 6 Dec, Atlas layout chosen: TABS (filed by CPE Bach)
+
+The owner, verbatim: "i love the TABS atplas prototype, go on." Prototype: https://claude.ai/artifact/W34Er6azg26sP8pq1jzc78. Build the desktop Atlas on the Tabs layout; phone later.
+
+---
+
+## Owner, 6 Dec, answers on the plain-English explain page (verbatim, filed by CPE Bach)
+
+Page: https://claude.ai/artifact/UW5xJ2EffZqinYt43C9TRj.
+
+- **band**: no vote. "this is something which only appears in a lesson in the tutorial, right? but the tutorial has such an irrelevant place in our game right now that it shouldn't even be a relevant question. the obvious answer is that our game currently has no 'band follows' mechanics under construction, retire that lesson and leave the idea of this type of gameplay feature to the backlog."
+- **room**: accept
+- **trill**: accept
+- **spin**: accept
+- **f3**: no vote. "i don't know what this is about. this is about preludes? what's the source of that rule and why does it exist? i don't understand your suggestion"
+- **f5**: no vote. "retire this, now we have LISTEN and it does similar things to what we wanted this tool to do. so we don't need tool, retire it completely."
+- **save**: no vote. "retire the recordings mechanics (a) / about (b): i want us to build that feature in the future, but it's not high priority"
+- **tn**: no vote. "i don't know why the fugues don't show their bwv name. i like bwv names too. i don't understand why this test has a reason to exist."
+- **r4**: accept
+- **r1b**: accept
+
+---
+
+## Owner, 6 Dec, verdicts on the rules page (page 1 of the review; verbatim, filed by CPE Bach)
+
+Page: https://claude.ai/artifact/VzQtqQuTojd9q36HkQNSDa. Line ids as on the page (RULES-CONTROLS-REVIEW.md, branch claude/rules-controls-review).
+New study calls in his words below: legato mechanics, slides mixed with hand-overs (p2, priority); a quality standard every main-game piece must pass (more); a full revamp of default sounds/tempos/voices with an outside examiner (x2); the score system as its own project (g1); recorded instruments possibly retired (r6); synths judged by what Carlos or Jarre achieve, not live playing only (r5); R3 must fit all of Bach, not small fugues (r3); tutorial revamp after the game settles (teach). He asks for plain explanations of save, tn and r4.
+Owner, 6 Dec, mid-turn: "all the instrument votes require at least a minimal listening page. these are questions i cannot answer without listening."
+
+- **r1**: accept
+- **r1b**: no vote. "why are passing notes notes instead of ornament? in any case, if you think a clause is a cheap fix do it. but bear in mind that we're trying to optimise these rules, and not to bloat them with exceptions."
+- **r2**: accept
+- **r3**: no vote. "the issue with this rule is that it is designed for small fugues, but now our game is taking onboard all kinds of different music from Bach, so we need to be careful. consider this."
+- **r4**: no vote. "doesn't the game lift my line on its own when i'm playing a subject? i'm not sure what we ought to do here."
+- **r5**: no vote. "by a skilled synth player, i didn't mean only what one could do live, i meant what somebody like Wendy Carlos and Jean Michel Jarre can achieve, to give only two example of synth players I admire."
+- **r6**: no vote. "i'm still not sure what i think about the recorded instruments, in general. i feel like retiring them so as to focus only on the live ones."
+- **r7**: accept. "this is based on a general idea of trying to avoid bloating and keeping UI easy to navigate and accessible."
+- **p1**: accept
+- **p2**: no vote. "two mechanics are doing a single job: legato. this is something which our gameplay mechanics team needs to think about. it's a priority thing to be analysed. more and more, i've been playing in a way that mixes slides with hand-overs during melodies, as a way to try to make articulation richer, and i wish this idea was given some deep thought, among all of the game's mechanics, which needs to be analysed."
+- **g1**: no vote. "this was an initial idea, it needs more careful thought within a project of analysing score system of the game."
+- **g2**: accept
+- **x2**: accept. "this needs a complete revamp, i think many choices we made in the past, and many that were made automatically, are not ideal at all. that's one reason i wanted the stars system. i hope it was designed in a way that helps collecting my input about nice sounds for pieces, in nice tempos, in nice voices. but i could need some help with this as well, some outside examiner."
+- **x5**: accept
+- **more**: accept. "yes, but let's be very strict with which pieces we allow for main game, those need to pass some kind of check for previous work on articulation, performance, and all other relevant things. there must be a standard of quality common to all pieces in the main game, this is something we need to work on."
+- **save**: no vote. "i don't know what that means. if this is about giving the player the ability to save some preset (involving instrument, tempo, voice, etc), then it's just an addition to the game. i don't know what's the "never automatic" point is about."
+- **teach**: no vote. "the whole tutorial will need a revamp, a dedicated project will work on that as soon as possible, but first we improve the game. it's pointless to improve the tutorial when so much about the game is underway."
+- **tn**: no vote. "i don't know what that means"
+- **tl**: accept
+- **tw**: accept
+- **bow**: accept
+- **drop**: accept
+- **echo**: accept
+- **gl**: accept
+- **keys**: accept
+- **pause**: accept
+- **piano**: accept
+- **wind**: accept
+
+---
+
+## Owner, 6 Dec, verdicts on the foundations page (page 2 of the review; verbatim, filed by CPE Bach)
+Page: https://claude.ai/artifact/A2BijsJPbdoW4jfHsgmpaA (line ids are the review's, see docs/reviews/ on claude/rules-controls-review). Sent to the review's sub-coordinator to act on. New big studies he calls for: **scoring (f2)**, **ornaments and trills (trill)**, **lift (listening page + study of subtler ways)**, **shake/sway thresholds (thumbs)**. He decided: **saving retired and hidden from the main game for now (save2)**.
+
+- **f1**: accept
+- **f2**: (no tap). "we need a big research and audit on scoring system; right now it's a part of the game i'm not happy at all and is highly irrelevant to when i play; it ought to be reconsidered, perhaps simplified, perhaps made more intuitive, i don't know., this is a big job."
+- **f3**: (no tap). "i don't understand. this rule seems outdated to when i was still considering the player playing multiple voices or switching mid game, but we're not doing this anymore, are we?"
+- **f4**: accept
+- **f5**: (no tap). "i don't even remember where the practice loops are in the game. that's how disconnected i am to this mess of a game that this has become. i'll need much more information about what this is, where it is, etc. "
+- **f6**: (no tap). "i want to keep this idea because it makes sense from the point of view of: the game playing the piece is like a performer playing it. so if performers do it, why shouldn't we?"
+- **f7**: accept
+- **f8**: accept. "sometimes i play wrong notes by accident trying to change stops on organ, or articulation in string instruments, or anything which requires pressing a button on thumb screens. apart from that, my palm rarely leads to mistake, only sometimes when i'm lying down in bed and i need to play weirdly. also you should notice that i often play with my index fingers instead of thumbs when i'm laying down in bed. but this has not led to many big differences in how the game feels, though i think thumbs are a bit better at control. index are a bit better for shaking i think, but not for horizontal movement. i think this makes sense anatomically. "
+- **f9**: accept
+- **f10**: accept
+- **band**: (no tap). "i need more explanation ELI5"
+- **room**: (no tap). "which instruments have that feature? it's not clear to me. CPE ought to make me a report which explains that kind of thing. "
+- **thumbs**: (no tap). "thresholds for shakes and sways need analysis because we've been working on those mechanics quite strongly in the last weeks, so it's not obvious whether old values are still good"
+- **trill**: (no tap). "i need more explanation, but i want to tell you i'm generally unhappy with ornaments and embellishments right now. there are many notes which i find it hard to do nice ornaments, and end up performing a boring mordent which sounds uninteresting. i rarely achieve a spin. and doing a continued trill requires a lot of effort, maybe that's fair, but if only one could go back to the trill midway that would be a bit less worrying (when a big trill comes, i put so much effort into the shaking that it's tiresome). "
+- **lift**: (no tap). "I'll need a listening page of 3 or 5 fugues that we have good articulation and performance study on, with and without lift, and with lift only for player voice, and with other types of lift which are more sophisticated (we need a study on ways of achieving our original objective that are more sophisticated than the rudimentary ones we've been using so far, there be any)"
+- **d1383**: accept
+- **more2**: accept
+- **save2**: (no tap). "the whole save mechanics ought to be retired for the time being, and put to the wardrobe. it requires a lot of work but is not a real priority. so let's hide it from main game for the time being. "
+
+## Owner, 6 Dec, how the Atlas should work (desktop first; filed by CPE Bach)
+Sent to the review's sub-coordinator as the brief for the Atlas redesign (last stage of the review). The owner's words, condensed:
+- **Opens on the BWV list**, 1 to the last, compact, every item clickable.
+- **Category dividers** (e.g. Chorales), subtle, foldable; **closed by default**, each title showing its BWV range.
+- **Clicking opens a popup box**: big but not fullscreen, closed by clicking outside it (the list stays visible around it).
+- **Inside a piece's box**: info packed in separate compartments, not wordy; clickable things open their own boxes or lead to other places (new tabs or stacked boxes: the professionals choose).
+- **A second page, Instruments**, switchable: perhaps a paper document under the first (an old desk with papers and spreadsheets), perhaps sleek browser-style tabs. Compact; the game's instruments grouped as playable instruments or bands, opening into their sub-instruments.
+- **Computer first**; phone layout is a later task.
+
+The owner's message, verbatim:
+> when it opens, by default, it shows the BWV list from 1 to the last one, in a compact list format, every item clickable, subtle category dividers between sections (e.g. Chorales) which allow folding and unfolding - allowing for even more compactness and ease of navigation on the vertical line (by default categories are closed, their title shows their BWV range). things are clickable and open their environments as popupboxes that are big enough but don't fullscreen, they're easily closable by clicking outside of them (in the primary area still visible in the outskirts of popupox). inside a piece's popupbox you have a variety of info, neatly packed in their own compartments, avoiding being wordy, and there are clickable things which open their own popupboxes or take you to different environments [this might involve opening new tabs or some other form of boxes manipulation you find suitable in the review by top professionals]).
+>
+> these are rough ideas of how i imagine my flow using the atlas in my computer. i mostly think of it as a computer device right now. we'll later make it effective for phone manipulation too but this will be a further task.
+>
+> though by default the BWV page is on, there is the Instruments page too which you can switch to. maybe this looks like another document beneath the primary one, as if emulating a real desk with paper documents and spreadhseets as in an old style, maybe it's just a slick chrome style tab system and you can switch to instruments, which is another compact well organised page which has the game's instruments primarily in their classification as playable instruments or bands, and you can delve into those to see sub-instruments etc.
+
+## Owner, 6 Dec, verdicts on the four new sounds (lead designer's page; filed by CPE Bach)
+Source: the lead designer's branch claude/lead-designer (not merged: its decision numbers D1895/D1896 collide with dev and presets.ts conflicts; renumber and merge dev in first).
+- **MINIMAL: approved ("sounds good and is very promising. Thumbs up").** Bring it into the sound picker when a builder is free (merge from claude/lead-designer after renumbering).
+- **EDM: retired for now** ("lackluster and doesn't sound distinctive at all. Lacks a drum beat that is distinctive... sounds were boring"). Don't ship it.
+- **SYNTH POP: not ready; a research project** (owner: "a genre that i'm fond of quite deeply... much more work, research, thought and energy... to give the vibe of playing with Depeche Mode or New Order"). Treat it as an instrument-project item, studying the sound world before building; don't ship the current draft.
+- **FORRÓ: retired, low priority** ("sounds horrible, retire the idea"). Kept here only as a low-priority idea.
+
+## Owner, 6 Dec, loudness + instrument-creation skill (filed by CPE Bach)
+- **Loudness across all instruments (owner: "an important thing to add").** One machine check that every sound in the picker sits within a set band of the others on the phone model, run in the test suite; then refit the outliers (pure level refits may ship without a listening page). Also, found in the loudness summary (docs/coordinator/LOUDNESS.md): (a) no test that the automatic balance still holds under extreme player gestures; (b) the later piece-level tables (Art of Fugue, Inventions) were measured once and have no test; (c) computer-speaker playback is not level-matched; (d) the thin-textures cello buried in 27 of 122 notes (pending refit); (e) oboe d'amore a bit louder (owner, Capella 2). Sonnet builder; folds into the instrument reviewer's plan if it covers it.
+- **/new-instrument skill (owner: "streamlined… listening pages more quickly, without those stupid mistakes and redundant steps; take care of this when it's time").** Lead designer writes the steps it used for its four sounds in its handoff; after the instrument review a Sonnet session turns them into .claude/skills/new-instrument (research how it is played → build → seats → level match → machine-checked listening page → owner's ear → picker), proven on the reviewer's first instrument. Same path as /add-piece.
+- **Flaky thumb-reach:** tools/touch/thumb-reach.cjs failed twice (intro overlay intercepting clicks, timeout) then passed with no change; make its intro dismissal robust. Small, Sonnet.
+- **Tests for three unguarded rules** (from the Atlas): no words drawn in play; invented names only for WTC pieces; listen-first (no sound ships without the owner's ear). Each needs a machine test (Sonnet).
+- **Organ works blocked, no free source:** BWV 531, 532, 540, 541, 546, 553/557, 564, 569, 572 (Zenodo/PDMX down; not on Mutopia). Look for another licensed source; 549 is on Mutopia as the prelude only, so it stays out.
+- **ZELENKA TRIO seats (owner, 6 Dec):** the three main voices are always bassoon and two oboes, each oboe with its own character; harpsichord and the rest take only continuo roles or the bass in four-voice pieces. Couperin is on it. The bassoon-louder A/B/C page is shelved.
+- **/new-instrument skill:** its source is now "How to make a new instrument" in docs/design/lead/HANDOFF.md; the instrument reviewer is checking it.
+
+## Owner, 6 Dec, to Glimpses (film crew) directly, copied to the coordinator
+- Glimpses keeps both: WHOLE pieces (other uses) and EXCERPTS (short segments, to assemble later into a demonstration video).
+- W1: "why does this still not sound like a performance by a great harpsichordist (Leonhardt, even Landowska)? Lack of ornamentation and embellishments is a pity." Feeds the rules review (ornaments from the print; the player-adds-passing-notes trial) and the instrument review (harpsichord quality, articulation, timing).
+- G2: harpsichord on that voice is not a smart choice. Experiments: bassoon in place of harpsichord; another instrument in place of harpsichord; different instruments for both bass and tenor.
+- G3 starts at the bass entrance; it should include the whole thing.
+- G2 needs per-voice renders (Glimpses has one SOUND per piece): queued for a Sonnet builder with the listening-session tools when a builder slot frees; clips to Glimpses to cut.
+- Multiplayer: overview docs/analysis/MULTIPLAYER.md (first prototype: take-and-pass); live two phones docs/analysis/MULTIPLAYER-LIVE.md (viable on wifi, about 13-15 builder-days, 1-2 day sync test first). Nothing queued until the owner says.
+
+## Owner, 6 Dec, instrument review + rules review (both HIGH priority, filed by CPE Bach)
+- Owner: the Atlas lacks provenance, tech specs, quality, prominence, pieces with each instrument by default, pieces with it as the player's default voice, the justification of the choice, whether it merits improvement. Wants an instrument review as the first stage of a structured plan (priorities, organisation, optimisation, what a top professional would add).
+- Plan: (1) Atlas (Sonnet) generates the fact columns now. (2) Opus instrument reviewer takes the first free Opus slot (the lead designer's), before the piano round, since it decides the order of all instrument work. (3) Opus rules reviewer next, in sequence (owner, 6 Dec: yes to both Opus jobs, in sequence, instrument review first; about a fifth of a 5-hour allowance each, unmeasured). Piano round and band avatars move after these two.
+
+## Owner, 6 Dec, later (filed by CPE Bach)
+- **Owner, 6 Dec ~10:15: "choose best for all." CPE Bach chose:** (1) the Opus slot freed by the lead designer goes to the piano round (better instrument: more velocity layers, resonance, pedal, release; then per-line touch in the player's hands), then the rules reviewer (Opus, not Fable), then the band-avatar team; one at a time, within the two-Opus cap. (2) Instrument order: piano, organ, brass, voices. (3) Blind listening test on fugue-subject lift: go, by a Sonnet worker when a builder slot frees, page machine-checked first. (4) The waiting listening page stays with the owner: only his ear can decide it.
+- **Piano touch trial (A/B/C note lengths): owner, 6 Dec: "a bit underwhelming… had to listen really closely to spot the differences… we need to go deeper."** Not adopted; claude/instrument-piano stays unmerged. Next: a cheap audit of what limits the PIANO (samples, velocity layers, pedal resonance, voicing), docs/coordinator/notes/piano-limits.md, then a deeper round whose clips differ audibly.
+- **FLUTE & HARP becomes DEBUSSY:** renamed and reconfigured to feel like a Debussy chamber ensemble (Debussy's Sonata is flute, viola and harp, our top three already). Check how the newly approved bassoon bass fits.
+- **TRAVERSO is not a solo sound:** once the traverso is good, it joins the band ensembles (BAROQUE BAND first) with some protagonism. Drop it as a picker entry.
+- **WIND ENSEMBLE = WIND QUINTET, flute-focused (owner's choice).** No baroque wind band: ZELENKA TRIO is the oboe-and-bassoon ensemble to develop. Start from the hidden WIND QUINTET (trialWinds): replace the horn; use the traverso if the owner approves it; an oboe (and perhaps a bassoon) different from BAROQUE BAND's and ZELENKA's (today the quintet shares its oboe recording with ZELENKA's oboe II). Status: docs/coordinator/notes/wind-ensemble-status.md.
+- **Game Atlas (owner, 6 Dec):** a living database of the game, built from the code so it cannot go stale: instruments first, then pieces, mechanics and rules. Worker Atlas, branch claude/game-atlas.
+- **MORE BACH goes to the main game eventually;** developer mode then gets a new category for pieces the owner isn't ready to release.
+- **Save settings per piece:** the player may lock his own setup for a piece (instrument, tempo, voice, everything), only when he chooses; not automatic.
+- **Grade in 1% steps from 0 to 100,** so beating 91% with 92% feels like progress.
+- **Remove the crowd completely** (one can reach a fugue's end without a tap).
+- **Band in the box: all designs rejected (G/N/S and A/B/C).** Old teams stood down; a fresh top team starts from docs/briefs/BAND-AVATAR-BRIEF.md (the player is the avatar; musicians lined up at the yellow line, music arriving from the right).
+- **Rules review:** his comments part 2 in docs/coordinator/RULES-FEEDBACK-OWNER-2.md; he wants an expert reviewer given real time for it.
+
+## Owner, 6 Dec (filed by CPE Bach)
+- **Difficulty in five tiers:** Beginner, Easy, Normal, Hard, Expert; every piece recalculated; a change of tempo changes the tier. Needs a worker.
+- **Search with filters** in the revamped piece-selection screen (tier first; others to design): e.g. every Beginner piece, wherever it lives, in one easy list.
+- **Seven stepped tempos** (3 slow, default, 3 fast: fast, very fast, wild) replace the 40-200% slider (rules feedback m6).
+- **LISTEN mode:** its own mixer; its layout and art are "very underwhelming", needs a design job.
+- **A musician** to play the player's voice in the film videos, musically, with the game's gestures; doubles as research on the game's performance capabilities (vary pieces, kinds, sounds).
+- **Whole-piece renders** by Glimpses, a repertoire archive tied to the catalogue (started: W1).
+- **Old study app:** mine it for counterpoint and chorale knowledge and tools such as mixers (rules m8).
+- **ZELENKA TRIO** woodwinds first, the harpsichord never on a line of its own, the bassoon given more of a leading role (the FLUTE & HARP bass worker).
+- **Techno:** BERLIN MINIMAL and DETROIT TECHNO rejected; the lead designer makes MINIMAL (Plastikman), EDM, SYNTH POP and FORRÓ.
+- **Loudness control for every instrument** is a standing item of the instrument project.
+
+## Data (Kittel 2, 6 Dec)
+
+## Building (Sounds + visuals): techno sounds and the band room's default scenes (owner, 5 Dec 2026 night)
+The owner: "default beatles and abbey road is rooftop concert" and "default berlin (reworked as minimal techno) is a discotheque. same for other synth. develop the berlin minimal techno one and another one that is more detroit techno". Scenes: Mizler (claude/band-picker). Sounds: Telemann, Sonnet (owner's choice), claude/techno-sounds, D1810-D1819, listening page first; BERLIN SCHOOL stays until the owner has listened.
+
+## Designing (Visuals, gameplay, direction): the band room becomes the gameplay background (owner, 5 December 2026; Mizler, Sonnet, mock-ups after the picker build, D1790-D1799)
+The owner: "band room design is the basis for what i want visual background of gameplay to be in the future. i.e. you see the group playing including yourself, in a way that doesn't get in the way of the playable aspects of the game which you ought to track visually." A standing direction for the stage visuals. Action: 2-3 mock-ups first (the band animating, the player's own character among them, the playable layer fully legible; no words, no strobe), then the owner chooses.
+
+## Building (Sound, articulation): FIGURE RULES per piece, default only where it fits (owner, 5 December 2026; Agricola 3, Sonnet, dev, D1780-D1789)
+The owner: "make figure rules default for where it fits, and off for where game is better." Action: per-piece verdict table (docs/research/thin-textures/PER-PIECE-DEFAULT.md), starting from the 12 density flags; per-piece default; READING chip kept; release 3.87.
+
+## Building (Sounds, menus): band character picker, PSYCH first (owner, 5 December 2026; chose variant C, band room, and "choose best" for the rest, D1772-D1773; Mizler, Sonnet, building on branch claude/band-picker, D1770-D1779)
+The owner: "when you choose psych for a two part piece, you get an additional popup screen asking you to choose which two instruments, and this screen has a pictorial representation of psych and you choose the characters as in a snes or game boy game." Action: 2-3 mock-up variants (original pixel art) for the owner to choose; then a build, generalised to the other band sounds.
+
+## Building (Menus): "NEW" button with an update digest by version; fuller digest in developer mode (owner, 5 Dec; D1720; Mattheson, Sonnet, branch claude/whats-new)
+
+## Importing (Pieces): batch 3, trio sonatas 525-530 and 1036-1040 (owner, 5 Dec: "we can start some importing work in here as well"; D1671; Walther, Sonnet, branch claude/batch3-trio-sonatas, running list docs/reports/BWV-IMPORT-BATCH3.md; merged after layout A)
+
+## Long run, always open (Film): GLIMPSES, a film-mode excerpt with sound every hour for the owner (5 Dec, D1800)
+The film crew posts one excerpt per hour (08:17-23:17 Madrid) on a single Glimpses artifact page, newest first; listening first, then the visual. Owner asked for every 30 minutes; the scheduler's minimum is one hour.
+
+## Long run, always open (Film): raw material for a documentary, "like Get Back" (owner, 5 December 2026, D1670)
+A Sonnet "film crew" session archives each day on branch claude/film-archive, folder docs/film/: chronicle with the owner's exact words, scene candidates, screenshots and a short video of each new live version. The owner may add phone videos or voice notes in docs/film/owner/. Later options, not chosen yet: a weekly narrative by Opus; a backfill of the story so far; a brief for a human crew.
+
+## Long run, always open (Video, Art of Fugue): Contrapunctus 14 combinations on YouTube (owner, 5 December 2026, D1644)
+Owner: "a youtube video on combinations of bach's subjects in that fugue, starting from where he left off, all the way into combinations involving the fourth subject, with all their due citations and references mentioned at all times, up until a few ones which we will eventually create ourselves... a project that is always ongoing but sometimes faster sometimes slower." The fault-counting and WILD bookkeeping are NOT part of it (D1643). Prior material: branch claude/wtc-fugue-composition-1hbjfb, docs/xiv/. Pace set by the owner. Owner: much more research is needed before any video is made; research comes first. Outline + research plan: Forkel (Sonnet, session_01G74UPBJjJ9Z2YM7zCar6GD), docs/xiv/video/OUTLINE.md on the fugue branch.
+
+## To do (Pieces, repeats): the seven dances' two-halves repeats, skippable (owner, 5 December 2026, D1641)
+bwv807-4, 807-7, 808-4, 810-5, 825-3, 829-3, 830-4 (Hasse, D1623; docs/catalogue/FAULTS-RULED.md). Mark the repeats as printed; give the player a way to skip a repeat (check first whether the game already has one for other suites). Sonnet builder.
+Hasse 2 (5 Dec, D1661): the skip already exists (the optional REPEAT key, developer flag MECH.repeat); not built because the source files carry no half boundaries. Needs the bar where each half ends, from a print; then it is data only.
+
+## Standing (Pieces): the owner's stars, docs/owner/STARS.md (owner, 5 December 2026)
+When the owner calls a piece promising, add it to docs/owner/STARS.md with his words; starred pieces go first through print check, voice split and dressing. First two: English Suite 3 Prelude (the long zoom-out camera, keep it) and English Suite 6 Gigue.
+
+## Building (Pieces, voices, high; Spitta, Sonnet, branch claude/suite-voice-split, D1730-D1739): suite gigues and other three-part movements. 8 fugal gigues MERGED to dev 5 Dec (D1730); next 826-6 and 828-1; chordal dances wait for a call on which lines are playable (stage 2 proposal in docs/reports/SUITE-VOICE-SPLIT.md) imported as two voices (owner, 5 December 2026)
+The owner: "many pieces which are obviously three-part sinfonias like the gigues in most partitas and suites, were mistreated as two voice." Checked: every suite movement of batch 1 (BWV 806-811, 812-815, 817, 825-830; D1540) is in data/touch/more-bach.json with 2 voices, one per staff, because the source files are two-staff keyboard scores. Action: split each staff into its real voices (the fugal gigues first: three voices, sometimes four), as done for the WTC; machine-check the split against the print; fold into stage 2 (Repair) of the ALL-BACH plan so later imports split by texture, not by hand.
+
+## Idea (Listen mode): mixers and effects, as in the Ableton mode (owner, 5 December 2026)
+The owner: "listen mode will have kinds of mixers and effects options, like our ableton mode." Action: when listen mode is next designed, give it per-voice mixer and effects controls modelled on the Ableton mode; prototype first.
+## Done, released as WTC 3.86 (Sound, articulation): thin textures round 2, FIGURE RULES default for players (D1650-D1651)
+(Original note:)  as players' default (owner: "B better: make it default", D1642; Agricola 2 builds, 5 December 2026)
+Five A/B clips (Invention 1 harpsichord and piano, Sinfonia 2, Duet 1 and Prelude II/2 on traverso): https://claude.ai/artifact/4hCJ8Bf3hH6vF4d7DXj5GM. B = the figure rules, note lengths only (no notes, no loudness). To try in the game: developer view, piece card, READING chip, READING: FIGURE RULES (TRIAL). If approved: make it the default reading for these pieces for players (D1580-D1589; docs/research/thin-textures/ROUND-2-HANDOFF.md).
+
+## Designing (Game, high; Burney, Sonnet, branch claude/rate-experience, D1740-D1749): "Rate your experience" on the score screen (owner, 5 December 2026)
+The owner: "add to the score screen, a 'Rate your experience' bit where any player who finishes a piece up until the end is able to choose between 1 to 5 stars, and that decision is logged in somewhere handled by the feedback people. This will be important in the long run to get more specialised feedback from me." Only after a piece played to the end; one optional tap, never in the way of the next play; each rating logged with piece, voice, sound, tempo, version, date. The log's owner: the coordinator (no feedback team yet). Open before building: where the log lives (the game is a static site with no server) and a privacy line (no names, no tracking). Design note and prototype first; builder slot after the strings and the trial page. Filed from Tureck (second account).
+
+## Building (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026; again 5 Dec: "it's a mess!!! ... even more with the introduction of suites and partitas"; owner chose layout A, drill down, D1671; Kirnberger, Sonnet, building on claude/more-bach-redesign) — BUILT on the branch (D1672-D1675), awaiting the coordinator's merge.
+Owner: "if we're going to have a lot of new music added to developer mode, we're going to have to completely restructure the MORE BACH selection system, because right now it's become hard to navigate." Action: design a new way to browse a large repertoire (by collection and genre, then work, then movement; search or quick jump), using the SAME organisation as the official catalogue (do the two together, one taxonomy). MORE BACH stays behind the ricercar. Prototypes at both phone sizes for the owner before building; hit-tests and selection-overlap after. Should land before Stage 1 imports beyond batch 1 reach players.
+
+## To do (Pieces, voices): check voice separation in preludes not obviously in parts (owner, 5 December 2026)
+Owner: "at some point someone will have to check voice separation in the preludes which are not obviously three-part. there is some parts where we made bad judgements." Action: survey the WTC preludes whose voices are implied (broken-chord, figural, free textures: e.g. I/1, I/2, I/3, II/3) and review how notes were split into voices and between thumbs against the print and implied polyphony; list doubtful places for the owner. Pairs with Mattheson's research (docs/research/thin-textures/: broken chords as written-out polyphony). Ask the owner which places he heard as wrong before starting.
+
+## Approved, after batch 1 (Pieces): an /add-piece skill (owner, 5 December 2026)
+Owner: "after kirnberger's work is done, we could learn how to add pieces to the game in a more streamlined way". Kirnberger keeps a running recipe in docs/catalogue/ADD-A-PIECE.md during batch 1; afterwards it becomes a skill any session follows (owner says "add BWV 903", the session does the rest, piece arrives labelled provisional until its ornament check).
+
+## Done (built on dev, D1600) (Game, small; rule fix, no listening page needed): the cello under the harp in I/2, FLUTE & HARP
+Quantz (D1573, docs/research/thin-textures/TRIAL-CHECKS.md): at the game's balance the cello seat (src/touch/octave-seats.ts) is covered in 27 of 122 notes, bars 29-33. Breaks "the bass stays audible"; a level refit, may ship without a listening page.
+
+## Approved (owner, 5 Dec 2026, D1502): All of Bach, the plan
+Plan: docs/reports/ALL-BACH-PLAN.md. Pipeline of seven stages, one catalogue column each; family order approved (next: rest of keyboard, then trio sonatas, organ, orchestral, sonatas with keyboard plus the solos 1001-1013 (owner: "solo works get in"; the player plays all of it, no band), cantatas pilot of 10, other vocal, print only). Cantatas from bach-cantatas.com files approved. bach-digital.de reachable (network unrestricted). First steps: the /add-piece skill, then the MORE BACH restructure before batch 2 reaches players.
+
+## Approved, being built by Dürr on the second account (Pieces, catalogue): the official WTC Game catalogue (owner, 5 December 2026)
+Coordinator, 5 Dec: Tureck's Dürr (Sonnet, branch claude/second-account-batch, docs/catalogue + tools/catalogue; Schmieder's plan PLAN.md) is this same catalogue. One catalogue, not two: Dürr builds it, refreshes from the dev branch to include Kirnberger's 121 suite movements, and adds the designer-status fields asked for below (articulation status from docs/research/thin-textures, performance status, ornament check, playable/provisional). Kirnberger does no catalogue work; the main account keeps the MORE BACH menu (game code), on Dürr's taxonomy. HOLES feeds the voice-separation and fugal-prelude items.
+
+Owner: "when Kirnberger is finished, i want him to update the catalogue, and to improve its horrible layout and interface, thus aiming for an official WTC Game catalogue which I can access to see the repertoire, including info relevant to me the game designer, such as articulation status, performance status". Action: after the batch 1 import, bring docs/catalogue (inventory.json, mockup.html) up to date with everything in the game and the import; redesign it as a page the owner opens by link (an Artifact), with per-piece designer status: articulation status (fed by Mattheson's docs/research), performance status, ornament check, playable/provisional. Show a prototype first. Fresh Kirnberger session (Sonnet) if the importer is past its token watch.
+
+## Done (built on dev, D1601) (Pieces, tempo): Prelude 15 in G major too slow at top tempo (owner, 5 December 2026)
+Owner: "prelude 15 in g major is kind of slow even at the highest possible tempo; needs recalibration." Action: check the tempo range for Book I G major prelude (BWV 860) and raise its ceiling; check other fast preludes while there.
+
+## To do (Pieces, catalogue): fugal preludes treated as fugues (owner, 5 December 2026)
+
+**HIGH PRIORITY (owner, 5 Dec): the E-flat prelude I/7 (BWV 852) first, "it's a piece i like".** Böhm builds it from Kittel's survey, docs/reports/FUGAL-PRELUDES.md (2 verified, 14 strong signals needing a score check).
+
+The owner, 5 December: "there are many fugal preludes which have not been treated as fugues, and thus, have not had their subjects recognised and all else. one example is prelude e flat major book i, a kind of experimental improvised fugal piece which has two initial sections, each presenting what will become a subject in the double fugue which follows." For the catalogue workers: survey the preludes (WTC and beyond) for fugal writing, then give each one the subject and entry analysis the fugues already have. Start with the E-flat prelude of Book I (BWV 852).
+Survey done 5 Dec (Kittel): two preludes verified fugal (BWV 852, 889), 14 more with a strong screen signal; 852 entry table drafted, needs a score check: see docs/reports/FUGAL-PRELUDES.md.
+
+## To think about (Instruments): BAROQUE BAND on three-part pieces (owner, 5 December 2026)
+
+The owner, 5 December: "baroque band sounds promising on three part pieces because the bass gets that orchestral feel which really adds to the music, and makes it sound full and fun and exciting. this is an observation i made which someone needs to think about." Open questions for the instrument work: what makes the bass orchestral there (doubling, register, continuo weight?), whether three-part pieces should default to it, and whether the same bass treatment helps other sounds.
+
+## Approved, queued (Pieces): all of Bach in two stages, D1501 (5 December 2026)
+
+Plan: docs/reports/BWV-COVERAGE-AND-INCLUSION-PLAN.md (today 30.6% of BWV numbers whole, 41.4% partly; Stage 1 from free files, confirmed file for 59%, target 65-70%; Stage 2 with print reading, about 85-90%, estimated). Stage 1 pieces enter the catalogue and the developer view only; players only after the ornament check and later steps. Cantata files approved (non-commercial; game stays free). Solos 1001-1013 included. Start: after the two rooms, a cheap-model importer, batch 1 = keyboard suites (sources in repo).
 
 ## Waiting for the owner's ear (Sounds, high): full tempo control, D1480-D1481 (5 December 2026)
 
