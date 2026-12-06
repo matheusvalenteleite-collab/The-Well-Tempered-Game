@@ -62,3 +62,12 @@ each score's MusicXML kept as `pdmx/<musescore id>.mxl`, with its PDMX metadata 
   second ending; II: its sections as Sapp's A B C B).
 - Not used: verits99's "Canone inverso" (the crab canon written out four times), a second cancrizans (Gabriele
   Cardosi's, for recorders, transposed) and a second per tonos (__papageno__'s, for strings).
+
+## Pitch check against the Rodrigues print (6 Dec 2026, Dnew-claude-agent-a5343655bb84adcb7-1)
+The verits99 files are written a semitone low (three sharps) and shifted up, so a G natural meant as G sharp sounds as
+A flat. Checked note by note against Rodrigues (IMSLP 936489) by decoding the PDF's notation glyphs: the Canon a 4
+(BWV 1079/7) had it in bars 3, 4, 8 (twice) and 9 of the dux and the same bars of every entry; all are A, and bar 9's
+second note is B flat (tools/touch/more-bach.ts CANON4_FIXES). The other canons (3b-3e, fuga canonica, 2, 6, 9) and the
+trio sonata: the automatic comparison could not align their printed solution layouts reliably, so they are NOT verified
+bar by bar; they stay unverified (listed in the BACKLOG line). The non-shifted verits99 pieces (English suites, 998,
+1039, Schubler, concertos) have no print reachable here beyond the Mutopia / Bach-Gesellschaft checks already noted.

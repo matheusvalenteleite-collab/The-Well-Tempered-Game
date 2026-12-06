@@ -393,6 +393,21 @@ const moPiece = (o: Partial<Spec> & Pick<Spec, "id" | "number" | "title" | "shor
   credit: MO_PDMX,
   ...o,
 });
+/**
+ * Canon a 4: verits99's file writes A natural as A flat where the print has A natural (a natural sign against his own key signature),
+ * in the dux's bars 3, 4, 8 (twice) and 9 (G for A), and so in each entry (the dux copied at +7, +14, +21 bars; entries 2 and 4 an octave down).
+ * Read from the Rodrigues print (IMSLP 936489, p. 54). Pitch corrections to the print, no added notes (data/sources/musical-offering/SOURCE.md).
+ */
+const CANON4_FIXES: NonNullable<Spec["fixes"]> = [0, 1, 2, 3].flatMap((v) => {
+  const o = 7 * v, a = v % 2 ? "A3" : "A4";
+  return [
+    { voice: v, bar: 3 + o, nth: 2, to: a },
+    { voice: v, bar: 4 + o, nth: 3, to: a },
+    { voice: v, bar: 8 + o, nth: 2, to: a },
+    { voice: v, bar: 8 + o, nth: 12, to: a },
+    { voice: v, bar: 9 + o, nth: 1, to: a },
+  ];
+});
 const MO_CANONS: Spec[] = [
   moPiece({ id: "bwv1079-3a", number: 3, title: "Canon a 2 cancrizans", short: "CANON · CANCRIZANS", bwv: "1079/3a", xml: "143009.mxl", xmlTranspose: undefined, xmlParts: [0], xmlRanges: [[1, 18]], xmlVoices: ["1:1", "1:2"], octaves: { 1: 1 }, voiceNames: ["Forwards", "Backwards"], credit: "MUSESCORE USER ROLAND BOUMAN (PDMX) · CC0" }),
   moPiece({ id: "bwv1079-3b", number: 4, title: "Canon a 2 violini in unisono", short: "CANON · IN UNISONO", bwv: "1079/3b", xml: "234011.mxl", xmlParts: [0, 1], xmlRanges: [[1, 24], [33, 33]], xmlVoices: ["0:1:1", "1:1:1", "1:2:5"], voiceNames: ["Violin I", "Violin II", "Bass (the theme)"] }),
@@ -403,7 +418,7 @@ const MO_CANONS: Spec[] = [
   moPiece({ id: "bwv1079-2", number: 9, title: "Canon perpetuus super Thema Regium", short: "CANON PERPETUUS", bwv: "1079/2", xml: "237336.mxl", xmlParts: [0, 1], xmlRanges: [[1, 12], [18, 20]], xmlVoices: ["0:1:1", "1:1:1", "1:2:5"], voiceNames: ["Upper", "The theme", "Lower"] }),
   moPiece({ id: "bwv1079-9", number: 10, title: "Canon perpetuus (contrario motu)", short: "CANON PERPETUUS · CONTRARY MOTION", bwv: "1079/9", xml: "238486.mxl", xmlParts: [0, 1], xmlRanges: [[1, 62], [33, 45]], xmlVoices: ["0:1:1", "1:1:1", "1:2:5"], endChord: [1, 2], voiceNames: ["Upper", "Lower", "Continuo"] }),
   moPiece({ id: "bwv1079-6", number: 11, title: "Canon a 2 \"Quaerendo invenietis\"", short: "CANON A 2 · QUAERENDO", bwv: "1079/6", xml: "238516.mxl", xmlParts: [0], xmlRanges: [[1, 41]], xmlVoices: ["1:1", "2:5"], voiceNames: ["Upper", "Lower"] }),
-  moPiece({ id: "bwv1079-7", number: 12, title: "Canon a 4", short: "CANON A 4", bwv: "1079/7", xml: "238991.mxl", xmlParts: [0, 1], xmlRanges: [[1, 50]], xmlVoices: ["0:1:1", "0:2:5", "1:1:1", "1:2:5"], octaves: { 1: -1, 3: -1 }, voiceNames: ["First", "Second", "Third", "Fourth"] }),
+  moPiece({ id: "bwv1079-7", number: 12, title: "Canon a 4", short: "CANON A 4", bwv: "1079/7", xml: "238991.mxl", xmlParts: [0, 1], xmlRanges: [[1, 50]], xmlVoices: ["0:1:1", "0:2:5", "1:1:1", "1:2:5"], octaves: { 1: -1, 3: -1 }, fixes: CANON4_FIXES, voiceNames: ["First", "Second", "Third", "Fourth"] }),
 ];
 const TRIO_VOICES = ["Flute", "Violin", "Continuo"];
 const MO_TRIO: Spec[] = (

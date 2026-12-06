@@ -11,6 +11,8 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 - **BEATLES and ABBEY ROAD drums: urgent improvement** (owner, 6 Dec). Their drums lag far behind PSYCH's rock kit, which the owner singles out as especially good. Study what makes PSYCH's drums work (pattern, kit sounds, level, place in the mix) and bring both up to that standard; a listening page with A/B clips before shipping. Related: the JAZZ QUARTET drummer (Ideas).
 - **Duet 1 (BWV 802): a new default sound** (owner, 6 Dec): BERLIN SCHOOL disappoints, so choose a completely different sound that brings out what is special in the piece. Prepare a listening page with 3-4 candidates; the owner chooses. Low cost: a Sonnet helper can draft the candidates.
 
+- **Musical Offering pitch check** (6 Dec, coordinator helper): Canon a 4's A-flat faults fixed from the Rodrigues print and Canon 3b at quarter = 84 (owner), on branch worktree-agent-a5343655bb84adcb7, awaiting merge. Still unverified bar by bar: canons 3b-3e, fuga canonica, 2, 6, 9, trio sonata (the print layouts did not align automatically; needs a by-eye read), and the non-shifted verits99 pieces (no print here). See data/sources/musical-offering/SOURCE.md.
+
 1. **Gestures that let the player improvise on the sound** (owner's top priority; "a strong priority", 3.35).
    - Status: Quantz's next round finished 5 Dec, its listening page awaits the owner's ear (see section 2)
    - Standing principles (D1240): the shake gives the most noticeable effect on every instrument; "hold grows an echo" to propose where an instrument lacks it.
