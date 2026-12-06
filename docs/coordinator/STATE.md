@@ -13,6 +13,7 @@
 - ~14:50 Lead 1: scoring rows D1976-D1979; spec docs/reviews/study-scoring/S4-scoring-spec.md QUEUED for builder (after Gerber queue or Telemann). Gould lines: fixed bank in his manner, "after Glenn Gould", owner approves the bank before ship.
 - ~15:00 OWNER quality: two gates YES; CHORALES out of main game to MORE until PD re-source; ear cards ~20 as proposed, tempos first; examiner fresh session correctness only; stars Q not asked yet. OWNER ornament page: idea "b" (read as idea 1, tired-thumb trill) → middle setting, no page; other 3 approved; asked what a late up-down wag does (lead 2 to answer).
 - ~15:05 Lead 1: all three studies at spec. Quality D1980-D1983, spec docs/reviews/study-quality/Q3-quality-spec.md (gate field+test, CHORALES to MORE, tempos helper, ear cards) QUEUED. Note: MORE is on the live site, so NC chorales stay public until re-sourced. Builder queue: Gerber (D1961 → Atlas 3 tabs → consort D1975); then scoring S4, quality Q3. Lift page DNUFtQy1Z1P6Zqjhsnu9V7 sent to owner.
+- ~15:08 Lead 2: D1963-D1966 (P1 middle 375 ms), spec docs/reviews/study-ornaments-lift/SPEC-D1963-D1966-ornaments.md QUEUED. Wag answer relayed (wag = turn today; sideways flick = same turn, second way).
 
 ## HANDOVER 6 Dec ~12:15 (owner approved restructure: "yes")
 **Why:** the owner felt the review lost focus ("i'm not even sure of what's going on") and that instrument work leaked into the review (free breath sent to the review lead: MISSES.md). Restructure:
