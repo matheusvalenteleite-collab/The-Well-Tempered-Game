@@ -75,6 +75,7 @@ export function buildPieces(): any {
     lineups,
     pieces,
     works: { total: cat.works.length, coverage: cover },
+    worklist: cat.works.map((w: any) => ({ n: w.n, title: w.title, group: w.group, coverage: w.coverage })),
   };
 }
 

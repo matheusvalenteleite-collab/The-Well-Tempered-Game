@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Game Atlas</title>
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#2c3a33,#101412);--deskink:light-dark(#e9efe9,#cfd6d1);--paper:light-dark(#fcfbf6,#1b1f1d);--paper2:light-dark(#f1efe6,#242927);--ink:light-dark(#1b2230,#e8e6df);--mute:light-dark(#646a73,#a2a7a3);--rule:light-dark(#dfe6ee,#2d3431);--red:light-dark(#c8323a,#ff7a7a);--blue:light-dark(#2348a0,#93b2ff);--hl:light-dark(#fff3c4,#3a3520);--shadow:light-dark(rgba(10,20,15,.35),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--desk);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px max(3vw,16px,env(safe-area-inset-right,0px)) 10px max(3vw,16px,env(safe-area-inset-left,0px));color:var(--deskink)}
+.bar h1{font:700 26px/1 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
+.bar .tag{font-size:13px;opacity:.8}
+.bar .gap{flex:1}
+.bar input[type=search]{font:inherit;font-size:15px;padding:7px 10px;border-radius:6px;border:1px solid transparent;background:var(--paper);color:var(--ink);width:min(320px,100%)}
+.bar label{font-size:14px;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.tabs{display:flex;gap:4px;padding:0 max(3vw,16px);align-items:flex-end}
+.tabs button{border:0;background:color-mix(in srgb,var(--paper) 55%,var(--desk));padding:8px 18px 7px;border-radius:9px 9px 0 0;font-weight:600;font-size:14px;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--paper)}
+.room{flex:1;position:relative;margin:0 max(3vw,16px) 0;min-height:0}
+.sheet{position:absolute;inset:0;background:var(--paper);overflow:auto;border-radius:0 8px 0 0}
+.sheet[hidden]{display:none}
+.page{padding:22px 28px 60px;background-image:linear-gradient(90deg,transparent 79px,color-mix(in srgb,var(--red) 45%,transparent) 79px,color-mix(in srgb,var(--red) 45%,transparent) 80px,transparent 80px)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;padding-left:60px;margin-bottom:14px}
+.head h2{font:700 30px/1.05 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.015em}
+.head p{margin:0;color:var(--mute);font-size:14px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.mk{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;border:1.6px solid var(--blue)}
+.mk.whole{background:var(--blue)}
+.mk.part{background:linear-gradient(90deg,var(--blue) 50%,transparent 50%)}
+.mk.underway{border-color:var(--red);border-style:dashed}
+.mk.none{border-color:transparent}
+.sec{border-top:1px solid var(--rule)}
+.sec>button{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;width:100%;text-align:left;background:none;border:0;padding:7px 0;gap:0 10px}
+.sec>button:hover{background:color-mix(in srgb,var(--hl) 60%,transparent)}
+.chev{justify-self:center;color:var(--mute);transition:transform .2s;font-size:12px}
+.sec.open .chev{transform:rotate(90deg)}
+.st{font:700 18px/1.2 Georgia,"Times New Roman",serif}
+.st small{font:400 13px system-ui,sans-serif;color:var(--mute);margin-left:10px;white-space:nowrap}
+.cov{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);white-space:nowrap}
+.covbar{width:90px;height:6px;background:var(--rule);border-radius:3px;overflow:hidden;display:flex}
+.covbar i{background:var(--blue)}.covbar b{background:color-mix(in srgb,var(--blue) 45%,transparent)}
+.rows{display:none;padding-bottom:8px}
+.sec.open .rows{display:block}
+.subh{font-size:12px;color:var(--mute);padding:8px 0 2px 76px;font-style:italic}
+.row{display:grid;grid-template-columns:46px 16px minmax(0,1fr) auto;align-items:center;gap:0 8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:3px 0;font-size:14px;line-height:1.35}
+.row:hover,.row:focus-visible{background:var(--hl);outline:none}
+.row .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+.row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .g{font-size:12px;color:var(--blue);white-space:nowrap;padding-right:6px}
+.row.dim .t{color:var(--mute)}
+.empty{padding:30px 76px;color:var(--mute)}
+.scrim{position:fixed;inset:0;z-index:10;background:rgba(10,16,13,.28);display:flex;align-items:center;justify-content:center;padding:4vh 4vw}
+.pop{position:relative;width:min(980px,100%);max-height:84vh;overflow:auto;background:var(--paper);border-radius:8px;box-shadow:0 18px 60px var(--shadow);padding:0 0 22px}
+.ph{position:sticky;top:0;background:var(--paper);display:flex;align-items:flex-start;gap:14px;padding:18px 22px 12px;border-bottom:1px solid var(--rule);z-index:1}
+.ph .crumb{font-size:12px;color:var(--mute);margin-bottom:3px}
+.ph h3{font:700 28px/1.08 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ph .x,.ph .bk{border:0;background:none;color:var(--mute);padding:2px 6px}
+.ph .x{margin-left:auto;font-size:26px;line-height:1}
+.ph .bk{font-size:14px;color:var(--blue);margin-top:2px;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--paper2);margin:6px 6px 0 0}
+.pill.on{background:color-mix(in srgb,var(--blue) 16%,var(--paper))}
+.pick{display:flex;flex-wrap:wrap;gap:6px;padding:14px 22px 0}
+.pick button{border:1px solid var(--rule);background:none;border-radius:6px;padding:5px 10px;font-size:13px}
+.pick button[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--paper));font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;padding:14px 22px 0}
+.box{border:1px solid var(--rule);border-radius:6px;padding:10px 13px 12px;background:color-mix(in srgb,var(--paper2) 40%,var(--paper))}
+.box h4{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--mute)}
+.box.wide{grid-column:1/-1}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid color-mix(in srgb,var(--blue) 35%,var(--rule));background:var(--paper);color:var(--blue);border-radius:5px;padding:3px 8px;font-size:13px}
+.chip:hover{background:var(--hl)}
+.list{max-height:240px;overflow:auto;font-size:14px}
+.list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:4px 2px}
+.list button:hover{background:var(--hl)}
+.go{display:inline-block;margin-top:8px;color:var(--blue);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.nt{margin:0 0 8px;font-size:14px}
+@media(max-width:700px){.page{padding:16px 10px 50px;background-image:none}.head{padding-left:0}.head h2{font-size:24px}.sec>button{grid-template-columns:24px minmax(0,1fr)}.cov{display:none}.row{grid-template-columns:40px 14px minmax(0,1fr)}.row .g{display:none}.subh{padding-left:54px}.empty{padding:20px 10px}.scrim{padding:2vh 2vw}.grid,.pick{padding-left:12px;padding-right:12px}.ph{padding:14px 12px 10px}.ph h3{font-size:22px}.bar .tag{display:none}}
+</style></head><body>
+<div class="bar">
+ <h1>Atlas</h1>
+ <span class="tag">The game's catalogue, generated from its own data</span>
+ <span class="gap"></span>
+ <input type="search" id="q" placeholder="BWV number or title" aria-label="Find a work">
+ <label id="onlyL"><input type="checkbox" id="only"> In the game only</label>
+</div>
+<div class="tabs" role="tablist"><button role="tab" id="tB" aria-selected="true">BWV</button><button role="tab" id="tI" aria-selected="false">INSTRUMENTS</button></div>
+<div class="room">
+ <section class="sheet" id="sB"><div class="page" id="pB"></div></section>
+ <section class="sheet" id="sI" hidden><div class="page" id="pI"></div></section>
+</div>
+<script>
+const DATA=__DATA__;
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SECS=[["Cantatas",1,224],["Motets",225,231],["Masses and Latin church music",232,243],["Passions and oratorios",244,249],["Four-part chorales",250,438],["Songs and arias",439,524],["Organ",525,771],["Keyboard",772,994],["Lute",995,1000],["Chamber music",1001,1040],["Concertos and orchestral suites",1041,1071],["Canons and the late works",1072,1080],["Additions to the catalogue",1081,1128]];
+const GN={"cantatas-sacred":"Sacred cantatas","cantatas-secular":"Secular cantatas","cantatas-other":"Doubtful and other cantatas","org-sonatas":"Trio sonatas","org-free":"Preludes, toccatas and fugues","org-various":"Other organ works","orgelbuechlein":"Orgelbüchlein","schuebler":"Schübler chorales","leipzig18":"Leipzig chorales","cu3-organ":"Clavier-Übung III","org-chorales":"Other chorale preludes","org-partitas":"Chorale partitas","inv-sin":"Inventions and sinfonias","duets":"Four duets","english":"English suites","french":"French suites","kbd-suites":"Other suites","partitas":"Partitas","overture":"Overture and small pieces","wtc1":"Well-Tempered Clavier I","wtc2":"Well-Tempered Clavier II","kbd-free":"Preludes, fugues, fantasias","kbd-sonatas":"Sonatas","kbd-concertos":"Concerto transcriptions","variations":"Variations","capriccios":"Capriccios","violin-solo":"Solo violin","cello":"Solo cello","flute-solo":"Solo flute","violin-kbd":"Violin and keyboard","gamba":"Gamba and keyboard","flute-kbd":"Flute and keyboard","trio-sonatas":"Trio sonatas","vn-concertos":"Violin concertos","brandenburg":"Brandenburg concertos","hpd-concertos":"Harpsichord concertos","orch-suites":"Orchestral suites","musical-offering":"Musical Offering","art-of-fugue":"Art of Fugue","neumeister":"Neumeister chorales","additions":"Additions","additions2":"Later additions","canons":"Canons","chorales":"Four-part chorales","songs":"Songs and arias","motets":"Motets","latin":"Latin church music","passions":"Passions and oratorios","lute":"Lute"};
+const COV={whole:"Whole work in the game",part:"Part of it in the game",underway:"Being imported",none:"Not in the game"};
+const ST={"picker":"In the sound picker","offered-on-some-pieces":"Offered on some pieces","hidden":"Hidden","developer-only":"Developer view only"};
+const stKey=s=>String(s).startsWith('hidden')?'hidden':s;
+const P=['id','title','bwv','col','group','texture','voices','key','meter','bars','live','sound','lineup','play','checked','art','orn','licence','edition','ev','name'];
+const D=DATA;D.pieces=D.pieces.map(a=>Object.fromEntries(P.map((k,i)=>[k,a[i]])));
+const byBwv={},bySound={},sndById={},works=D.works;
+const num=b=>parseInt(String(b),10);
+for(const p of D.pieces){(byBwv[num(p.bwv)]??=[]).push(p);(bySound[p.sound]??=[]).push(p)}
+for(const s of D.sounds)sndById[s.id]=s;
+const open=new Set();
+const q=$('#q'),only=$('#only');
+
+/* ---------- tabs ---------- */
+function setFront(f){$('#sB').hidden=f!=='B';$('#sI').hidden=f!=='I';$('#tB').setAttribute('aria-selected',f==='B');$('#tI').setAttribute('aria-selected',f==='I');$('#q').style.display=$('#onlyL').style.display=f==='B'?'':'none'}
+$('#tB').onclick=()=>setFront('B');$('#tI').onclick=()=>setFront('I');
+
+/* ---------- BWV list ---------- */
+function covMark(c){return `<span class="mk ${esc(c)}" title="${esc(COV[c]||'')}"></span>`}
+function renderB(){
+ const term=q.value.trim().toLowerCase(),o=only.checked;
+ const match=w=>(!o||w[3]!=='none')&&(!term||(/^\d+$/.test(term)&&String(w[0]).startsWith(term))||w[1].toLowerCase().includes(term));
+ const tot={whole:0,part:0,underway:0};works.forEach(w=>{if(tot[w[3]]!=null)tot[w[3]]++});
+ let h=`<div class="head"><h2>Bach-Werke-Verzeichnis, 1 to ${works.length}</h2><p>${tot.whole} whole works in the game, ${tot.part} in part, ${tot.underway} being imported</p><div class="legend">${['whole','part','underway'].map(c=>`<span>${covMark(c)} ${COV[c]}</span>`).join('')}</div></div>`;
+ let any=0;
+ for(const [name,a,b] of SECS){
+  const all=works.filter(w=>w[0]>=a&&w[0]<=b),ws=all.filter(match);
+  if(!all.length||(!ws.length&&(term||o)))continue;any++;
+  const inG=all.filter(w=>w[3]!=='none').length,wh=all.filter(w=>w[3]==='whole').length,pt=inG-wh;
+  const isOpen=open.has(name)||!!term;
+  let rows='',last='';
+  for(const w of ws){
+   if(w[2]!==last){last=w[2];const gn=GN[w[2]];if(gn&&gn!==name)rows+=`<div class="subh">${esc(gn)}</div>`}
+   const np=(byBwv[w[0]]||[]).length;
+   rows+=`<button class="row${w[3]==='none'?' dim':''}" data-w="${w[0]}"><span class="n">${w[0]}</span>${covMark(w[3])}<span class="t">${esc(w[1])}</span><span class="g">${np?np+(np>1?' pieces':' piece'):''}</span></button>`;
+  }
+  h+=`<div class="sec${isOpen?' open':''}" data-s="${esc(name)}"><button aria-expanded="${isOpen}"><span class="chev">&#9656;</span><span class="st">${esc(name)}<small>BWV ${a}&ndash;${b} &middot; ${all.length} works</small></span><span class="cov">${inG} of ${all.length} in the game<span class="covbar"><i style="width:${wh/all.length*100}%"></i><b style="width:${pt/all.length*100}%"></b></span></span></button><div class="rows">${rows}</div></div>`;
+ }
+ if(!any)h+=`<div class="empty">No work matches “${esc(q.value)}”.</div>`;
+ $('#pB').innerHTML=h;
+}
+function fold(e){const s=e.target.closest('.sec>button');if(!s)return false;const sec=s.parentNode,n=sec.dataset.s;open.has(n)?open.delete(n):open.add(n);sec.classList.toggle('open');s.setAttribute('aria-expanded',sec.classList.contains('open'));return true}
+$('#pB').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){openWork(+r.dataset.w);return}fold(e)});
+q.addEventListener('input',renderB);only.addEventListener('change',renderB);
+
+/* ---------- INSTRUMENTS ---------- */
+function isBand(s){const fam=new Set((s.instruments||[]).map(i=>(D.instruments[i]||{}).family||i));return fam.size>1}
+const famOf=s=>{const i=(s.instruments||[])[0];return i?((D.instruments[i]||{}).family||i):'synthesised and chip sounds'};
+function soundRows(l){
+ const fams=[...new Set(l.map(famOf))].sort();
+ return fams.map(f=>`<div class="subh">${esc(f)}</div>`+l.filter(s=>famOf(s)===f).map(s=>{const np=(bySound[s.id]||[]).length;return `<button class="row" data-s="${esc(s.id)}"><span class="n"></span><span></span><span class="t">${esc(s.name)}</span><span class="g">${esc(ST[stKey(s.status)]||'')}${np?' · '+np+' pieces':''}</span></button>`}).join('')).join('');
+}
+function renderI(){
+ const groups=[["Playable instruments","One instrument in every voice",D.sounds.filter(s=>!isBand(s))],["Bands","Several instruments sharing the voices",D.sounds.filter(isBand)]];
+ let h=`<div class="head"><h2>Instruments</h2><p>${D.sounds.length} sounds, ${Object.keys(D.instruments).length} instrument voices, ${Object.keys(D.families).length} families</p></div>`;
+ for(const [name,sub,list] of groups){
+  const k='I:'+name;
+  h+=`<div class="sec${open.has(k)?' open':''}" data-s="${esc(k)}"><button><span class="chev">&#9656;</span><span class="st">${esc(name)}<small>${list.length} sounds</small></span><span class="cov">${esc(sub)}</span></button><div class="rows">${soundRows(list)}</div></div>`;
+ }
+ const fams=Object.keys(D.families).sort();
+ h+=`<div class="sec${open.has('I:fam')?' open':''}" data-s="I:fam"><button><span class="chev">&#9656;</span><span class="st">Every instrument, by family<small>${fams.length} families</small></span><span class="cov">The parts the sounds are made of</span></button><div class="rows">${fams.map(f=>{const F=D.families[f],l=[...(F.instruments||[]),...(F.synthesized||[])];return `<div class="subh">${esc(f)}</div>`+l.map(i=>`<button class="row" data-i="${esc(i)}"><span class="n"></span><span></span><span class="t">${esc(i)}</span><span class="g">${esc((D.instruments[i]||{}).kind||'')}</span></button>`).join('')}).join('')}</div></div>`;
+ $('#pI').innerHTML=h;
+}
+$('#pI').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){r.dataset.s?openSound(r.dataset.s):openInst(r.dataset.i);return}fold(e)});
+
+/* ---------- boxes: a stack; a click outside, or Esc, closes the top one ---------- */
+const stack=[];
+const crumbOf=t=>String(t).replace(/<[^>]+>/g,'').slice(0,40);
+function push(title,body,after){
+ const sc=document.createElement('div');sc.className='scrim';const off=Math.min(stack.length,6)*22;
+ sc.innerHTML=`<div class="pop" role="dialog" aria-modal="true" style="transform:translate(${off}px,${off}px)"><div class="ph">${stack.length?'<button class="bk">← Back</button>':''}<div><div class="crumb">${esc(stack.map(s=>s.t).join(' › '))}</div><h3>${title}</h3></div><button class="x" aria-label="Close">×</button></div>${body}</div>`;
+ sc.addEventListener('mousedown',e=>{if(e.target===sc)pop()});
+ sc.querySelector('.x').onclick=pop;const bk=sc.querySelector('.bk');if(bk)bk.onclick=pop;
+ sc.addEventListener('click',e=>{const t=e.target.closest('[data-ow],[data-os],[data-oi],[data-od]');if(!t)return;const d=t.dataset;d.ow?openWork(+d.ow):d.os?openSound(d.os):d.oi?openInst(d.oi):openDec(d.od)});
+ document.body.appendChild(sc);stack.push({el:sc,t:crumbOf(title)});after&&after(sc);sc.querySelector('.x').focus();
+}
+function pop(){const s=stack.pop();s&&s.el.remove()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)pop()});
+
+const dl=rows=>`<dl>${rows.filter(r=>r[1]!==''&&r[1]!=null).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const sndLink=id=>{const s=sndById[id];return s?`<button class="chip" data-os="${esc(id)}">${esc(s.name)}</button>`:esc(id)};
+const decChips=ds=>(ds||[]).map(d=>`<button class="chip" data-od="${esc(d)}" title="${esc((D.dec[d]||[''])[0])}">${esc(d)}</button>`).join('');
+const notesBox=ns=>ns&&ns.length?`<div class="box wide"><h4>What the owner said, and what was decided</h4>${ns.map(n=>`<p class="nt">${esc(n.text)}</p><div class="chips" style="margin-bottom:8px">${decChips(n.d)}</div>`).join('')}</div>`:'';
+function pieceBody(p){
+ const lu=(D.lineups[p.lineup]||[]);
+ return `<div class="grid">
+ <div class="box"><h4>The music</h4>${dl([['Key',esc(p.key)],['Metre',esc(p.meter)],['Bars',esc(p.bars)],['Voices',esc(p.voices)],['Texture',esc(p.texture)],['Ornaments',p.orn?esc(p.orn)+' in the print':'none']])}</div>
+ <div class="box"><h4>In the game</h4>${dl([['Status',esc(p.play)],['Name in play',esc(p.name)],['Collection',esc((D.collections[p.col]||{}).name||p.col)+(p.group?' · '+esc(p.group):'')],['Checked',esc(p.checked)],['Articulation',esc(p.art)]])}</div>
+ <div class="box"><h4>Sound</h4><div class="chips">${sndLink(p.sound)}</div><p class="note">Line-up, voice by voice:</p><div class="chips">${lu.map(i=>`<button class="chip" data-oi="${esc(i)}">${esc(i)}</button>`).join('')||'<span class="note">no fixed line-up recorded</span>'}</div></div>
+ <div class="box"><h4>Source</h4>${dl([['Edition',esc(p.edition)||'not recorded'],['Licence',esc(p.licence)]])}</div>
+ <div class="box wide"><h4>Decisions behind it</h4><div class="chips">${decChips(p.ev)||'<span class="note">none cited</span>'}</div></div></div>`;
+}
+function openWork(n){
+ const w=works.find(x=>x[0]===n);if(!w)return;const ps=byBwv[n]||[];
+ const head=`<span class="pill ${w[3]==='none'?'':'on'}">${esc(COV[w[3]]||w[3])}</span><span class="pill">${esc(GN[w[2]]||w[2])}</span>`;
+ if(!ps.length){push(`BWV ${n}`,`<div class="grid"><div class="box wide"><h4>${esc(w[1])}</h4>${head}<p class="note">No piece from this work is in the game yet.</p></div></div>`);return}
+ const body=`<div class="grid" style="padding-bottom:0"><div class="box wide"><h4>${esc(w[1])}</h4>${head}</div></div>${ps.length>1?`<div class="pick">${ps.map((p,i)=>`<button data-pi="${i}" aria-pressed="${i===0}">${esc(p.title)}</button>`).join('')}</div>`:''}<div class="pb">${pieceBody(ps[0])}</div>`;
+ push(`BWV ${n}`,body,sc=>sc.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{sc.querySelectorAll('[data-pi]').forEach(x=>x.setAttribute('aria-pressed',x===b));sc.querySelector('.pb').innerHTML=pieceBody(ps[+b.dataset.pi])}));
+}
+function openSound(id){
+ const s=sndById[id];if(!s)return;const ps=bySound[id]||[];
+ const lus=Object.entries(s.by||{}).sort((a,b)=>a[0]-b[0]);
+ const body=`<div class="grid">
+ <div class="box"><h4>About</h4>${dl([['Status',esc(ST[stKey(s.status)]||s.status)],['Kind',isBand(s)?'Band':'Playable instrument'],['Tuning',s.tuning?esc((s.tuning.id||'equal')+(s.tuning.a?', A='+s.tuning.a:'')):'equal, A=440']])}</div>
+ <div class="box"><h4>Members</h4><div class="chips">${(s.instruments||[]).map(i=>`<button class="chip" data-oi="${esc(i)}">${esc(i)}</button>`).join('')||'<span class="note">synthesised on the fly</span>'}</div></div>
+ <div class="box"><h4>Who plays which voice</h4>${dl(lus.map(([k,v])=>[esc(k+' voices'),esc(v.join(', '))]))}</div>
+ <div class="box"><h4>Credit</h4><p class="note" style="margin:0">${esc(s.credit||'Made in the game; nothing to credit.')}</p></div>
+ ${notesBox(s.notes)}
+ <div class="box wide"><h4>Pieces that start on it (${ps.length})</h4><div class="list">${ps.map(p=>`<button data-ow="${num(p.bwv)}">BWV ${esc(p.bwv)} · ${esc(p.title)}</button>`).join('')||'<span class="note">none by default</span>'}</div></div></div>`;
+ push(esc(s.name),body);
+}
+function openInst(id){
+ const x=D.instruments[id]||{};const fam=x.family&&D.families[x.family];
+ const recs=Object.entries(D.recordings).filter(([,r])=>(r.instruments||[]).includes(id)).map(([k])=>k);
+ const pv=x.prov||{};
+ const body=`<div class="grid">
+ <div class="box"><h4>About</h4>${dl([['Made from',x.kind==='recorded'?'Recordings':esc(x.kind||'synthesis')],['Sample set',esc(x.sample||'')],['Family',esc(x.family||'')],['Recordings',esc(recs.join(', '))]])}</div>
+ <div class="box"><h4>Used in</h4><div class="chips">${(x.usedBy||[]).map(sndLink).join('')||'<span class="note">no sound</span>'}</div></div>
+ <div class="box"><h4>Credit and source</h4>${dl([['Source',esc(pv.source||'')],['Licence',esc(pv.licence||'')],['Where',esc(pv.where||pv.code||'')],['How it is made',esc(x.method||'')]])||''}</div>
+ ${notesBox(x.notes)}
+ ${fam?`<div class="box wide"><h4>Its family: ${esc(x.family)}</h4><div class="chips">${[...(fam.instruments||[]),...(fam.synthesized||[])].filter(i=>i!==id).map(i=>`<button class="chip" data-oi="${esc(i)}">${esc(i)}</button>`).join('')}</div><p class="note">Recordings: ${esc((fam.recordings||[]).join(', ')||'none')}</p></div>`:''}</div>`;
+ push(esc(id),body);
+}
+function openDec(d){const r=D.dec[d]||['Not found',''];push(esc(d),`<div class="grid"><div class="box wide"><h4>${esc(r[0])}</h4><p style="margin:0;font-size:14px">${esc(r[1])}</p></div></div>`)}
+
+setFront('B');renderB();renderI();
+}
+</script></body></html>

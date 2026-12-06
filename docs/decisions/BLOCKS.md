@@ -78,3 +78,4 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec ~11:35 (coordinator, CPE Bach 2):** D1951-D1960 claimed for the review sub-coordinator (WP1/WP4, branch claude/rules-controls-review). Next free: D1961.
 **6 Dec (review builder):** D1951-D1960 entered in docs/decisions/D1900-D1999.md. Next free: D1961.
 **6 Dec ~12:10 (coordinator, CPE Bach 2):** D1961-D1970 claimed for the ornaments + lift study lead (Opus, branch claude/study-ornaments-lift). Next free: D1971.
+**6 Dec (Gerber, Atlas Tabs build):** D1971 used. Next free: D1972.

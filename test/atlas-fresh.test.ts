@@ -48,7 +48,7 @@ test("atlas: every piece names a sound the atlas knows, and every live piece has
 
 test("atlas: index.html is the page the generator writes (run `npm run atlas` to refresh)", async () => {
   const { buildPage } = await import("../tools/atlas/build-page.ts");
-  warn(buildPage() === read("docs/catalogue/atlas/index.html"), "index.html is stale: the atlas data changed. Run `npm run atlas` and commit docs/catalogue/atlas/");
+  assert.equal(buildPage(), read("docs/catalogue/atlas/index.html"), "index.html is stale: run `npm run atlas` and commit docs/catalogue/atlas/");
 });
 
 test("atlas: review.json has provenance, specs and prominence for every instrument (warning only on staleness; needs ffprobe)", async () => {
