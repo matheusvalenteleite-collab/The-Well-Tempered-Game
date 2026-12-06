@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organ Trio Colours</title>
+<style>
+:root {
+  --bg: #f7f4ee; --card: #ffffff; --ink: #1f1c18; --muted: #6b645a; --line: #e3ddd2;
+  --pass: #2f6b3a; --pass-bg: #e6f2e7; --fail: #9a2f22; --fail-bg: #f8e4e0; --accent: #6a4a1c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17150f; --card: #221f18; --ink: #efe9dd; --muted: #a79f90; --line: #37322a;
+    --pass: #8fd19b; --pass-bg: #1f3423; --fail: #f0a397; --fail-bg: #3d211c; --accent: #e0b46e;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17150f; --card: #221f18; --ink: #efe9dd; --muted: #a79f90; --line: #37322a;
+  --pass: #8fd19b; --pass-bg: #1f3423; --fail: #f0a397; --fail-bg: #3d211c; --accent: #e0b46e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Georgia, "Times New Roman", serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.7rem; margin: 0 0 4px; }
+h2 { font-size: 1.25rem; margin: 32px 0 8px; color: var(--accent); }
+h3 { font-size: 1.05rem; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+.sub { color: var(--muted); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 12px 0; }
+.row { display: grid; grid-template-columns: 2.2rem 1fr; gap: 8px; align-items: center; margin: 8px 0; }
+.tag { font-weight: bold; font-size: 1.1rem; text-align: center; }
+audio { width: 100%; }
+.note { font-size: .9rem; color: var(--muted); }
+.badge { display: inline-block; font: 600 .78rem/1.6 system-ui, sans-serif; padding: 0 8px; border-radius: 99px; }
+.ok { background: var(--pass-bg); color: var(--pass); }
+.bad { background: var(--fail-bg); color: var(--fail); }
+ul { padding-left: 20px; margin: 0 0 12px; }
+li { margin: 4px 0; }
+.decide { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>Organ Trio Colours</h1>
+<p class="sub">PIPE ORGAN. Two questions: a colour for each hand in the trio sonatas, and the full organ for the big preludes and fugues. Every clip is played by the game itself, nothing added to the score.</p>
+
+<div class="card decide">
+<h3>What to decide</h3>
+<ul>
+<li><b>Trio sonatas:</b> A, B or C. My pick is <b>B</b>: the clearest three lines, at the pedal's usual strength. C's soft pedal had to be turned up 4 dB to stay audible on a phone.</li>
+<li><b>Big preludes and fugues:</b> A or B. In the Toccata in D minor the pedal is turned up in both A (3 dB) and B (4 dB): unlifted, it was too quiet on a phone.</li>
+</ul>
+</div>
+
+<h2>1. The trio sonatas (BWV 525-530)</h2>
+<p><b>A, today:</b> all three lines on the soft flutes (with a reed where a theme enters), and the pedal follows them onto its soft stop.<br>
+<b>B:</b> right hand on the Principal (8′ and 4′), left hand on the flutes, pedal on Subbass 16′ with Principal 8′. Each hand keeps its stop for the whole movement.<br>
+<b>C:</b> B, with the soft pedal (turned up 4 dB so it stays audible on a phone).</p>
+<p class="note">In B and C, the player's own line starts on its colour too, and the stop buttons light up to show it.</p>
+
+<div class="card"><h3>Sonata 1 in E♭, first movement, bars 1-11</h3>
+<div class="row"><span class="tag">A</span><audio controls preload="none" src="bwv525-1-A.mp3"></audio></div>
+<div class="row"><span class="tag">B</span><audio controls preload="none" src="bwv525-1-B.mp3"></audio></div>
+<div class="row"><span class="tag">C</span><audio controls preload="none" src="bwv525-1-C.mp3"></audio></div>
+</div>
+<div class="card"><h3>Sonata 6 in G, Vivace, bars 1-25</h3>
+<div class="row"><span class="tag">A</span><audio controls preload="none" src="bwv530-1-A.mp3"></audio></div>
+<div class="row"><span class="tag">B</span><audio controls preload="none" src="bwv530-1-B.mp3"></audio></div>
+<div class="row"><span class="tag">C</span><audio controls preload="none" src="bwv530-1-C.mp3"></audio></div>
+</div>
+<div class="card"><h3>Sonata 3 in D minor, Andante, bars 1-8</h3>
+<div class="row"><span class="tag">A</span><audio controls preload="none" src="bwv527-2-A.mp3"></audio></div>
+<div class="row"><span class="tag">B</span><audio controls preload="none" src="bwv527-2-B.mp3"></audio></div>
+<div class="row"><span class="tag">C</span><audio controls preload="none" src="bwv527-2-C.mp3"></audio></div>
+</div>
+
+<h2>2. The big preludes, toccatas and fugues (14 pieces)</h2>
+<p><b>A, today:</b> the manuals on the Principal, the pedal on its usual stops, at A = 415.<br>
+<b>B, the D1173 setup:</b> the full organ (plenum), the lines placed apart left and right, the pedal a little lighter with a Posaune 16′ reed under it, tuned high as in Bach's churches (A = 465).</p>
+<p class="note">B here changes only the stops, the placement and the tuning. D1173's articulation and organ trills are not carried over to these pieces.</p>
+
+<div class="card"><h3>Toccata and Fugue in D minor, BWV 565, bars 49-56 (the pedal turned up in both A and B)</h3>
+<div class="row"><span class="tag">A</span><audio controls preload="none" src="bwv565-A.mp3"></audio></div>
+<div class="row"><span class="tag">B</span><audio controls preload="none" src="bwv565-B.mp3"></audio></div>
+</div>
+<div class="card"><h3>Fugue in F, BWV 540, bars 18-27</h3>
+<div class="row"><span class="tag">A</span><audio controls preload="none" src="bwv540-2-A.mp3"></audio></div>
+<div class="row"><span class="tag">B</span><audio controls preload="none" src="bwv540-2-B.mp3"></audio></div>
+</div>
+
+<h2>Machine checks (before you listen)</h2>
+<p class="note">All clips matched to the same loudness (-20 LUFS), so you compare colour, not volume.</p>
+<div class="card">
+<ul>
+<li><span class="badge ok">pass</span> Every clip holds all its notes; none dropped or cut short.</li>
+<li><span class="badge ok">pass</span> Every line played alone sounds as clear notes at the written pitches (no hiss, no silence, no distortion).</li>
+<li><span class="badge ok">pass</span> No line buried in the mix.</li>
+<li><span class="badge ok">pass</span> B and C really differ from A: the right hand brighter, the pedal changed; the big B wider and brighter.</li>
+<li><span class="badge ok">pass</span> Bass audible on a phone, every clip: the pedal 2.4-5.4 LU under the loudest hand (the limit is 6). Trio C and BWV 565 pass after the pedal lift; before it they stood 6.5-8.2 LU under.</li>
+<li><span class="badge ok">pass</span> All 167 checks pass.</li>
+</ul>
+</div>
+</main>
+</body>
+</html>

@@ -998,6 +998,194 @@
      "orgFlute",
      "orgFlute",
      "orgTrompete"
+    ],
+    "piece:bwv525-1.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv525-2.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv525-3.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv526-1.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv526-2.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv526-3.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv527-1.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv527-2.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv527-3.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv528-1.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv528-2.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv528-3.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv529-1.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv529-2.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv529-3.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv530-1.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv530-2.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv530-3.3": [
+     "orgPrincipal",
+     "orgFlute",
+     "orgPedal"
+    ],
+    "piece:bwv531-1.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv531-2.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv533-1.5": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv533-2.3": [
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv536-1.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv536-2.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv540-1.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv540-2.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv549-1.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv549-2.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv565.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv568.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv569.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
+    ],
+    "piece:bwv572.4": [
+     "orgPleno",
+     "orgPleno",
+     "orgPleno",
+     "orgPedalPleno",
+     "orgPosaune16"
     ]
    },
    "also": [
