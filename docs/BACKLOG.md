@@ -11,6 +11,7 @@ DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move
 - **Save settings per piece:** the player may lock his own setup for a piece (instrument, tempo, voice, everything), only when he chooses; not automatic.
 - **Grade in 1% steps from 0 to 100,** so beating 91% with 92% feels like progress.
 - **Remove the crowd completely** (one can reach a fugue's end without a tap).
+- **Band in the box: all designs rejected (G/N/S and A/B/C).** Old teams stood down; a fresh top team starts from docs/briefs/BAND-AVATAR-BRIEF.md (the player is the avatar; musicians lined up at the yellow line, music arriving from the right).
 - **Rules review:** his comments part 2 in docs/coordinator/RULES-FEEDBACK-OWNER-2.md; he wants an expert reviewer given real time for it.
 
 ## Owner, 6 Dec (filed by CPE Bach)
