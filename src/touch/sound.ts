@@ -205,6 +205,7 @@ export const PIECE_VOICE_DB: Readonly<Record<string, Readonly<Record<string, Rea
   salsa: {
     "bwv988-28": { 1: 3 }, // alto 7.1 (2.7)
     "bwv998-2": { 2: 2.5 }, // D1099: bass 6.3 (2.2)
+    "bwv795": { 2: 2.5 }, // D2010: bass 4.3 LU under the alto on a phone, owner: too far back (measured +3 dB: 1.5 under, computer bass +4 LU over the voices)
   },
   super16: {
     "bwv1043-1": { 2: 3, 3: 1.5, 4: 1.5 }, // 7.0 (2.4), 7.0 (3.8), 8.9 (5.7)

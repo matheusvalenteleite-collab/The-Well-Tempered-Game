@@ -10,7 +10,6 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 - **BEATLES and ABBEY ROAD drums: urgent improvement** (owner, 6 Dec). Their drums lag far behind PSYCH's rock kit, which the owner singles out as especially good. Study what makes PSYCH's drums work (pattern, kit sounds, level, place in the mix) and bring both up to that standard; a listening page with A/B clips before shipping. Related: the JAZZ QUARTET drummer (Ideas).
 - **Duet 1 (BWV 802): a new default sound** (owner, 6 Dec): BERLIN SCHOOL disappoints, so choose a completely different sound that brings out what is special in the piece. Prepare a listening page with 3-4 candidates; the owner chooses. Low cost: a Sonnet helper can draft the candidates.
-- **SALSA: the bass falls too far back** (owner, 6 Dec, Sinfonia 9 in F minor at x1.44). This breaks the rule that the bass stays audible, so a level refit may ship without the owner's listen. He liked the soprano/alto brass duet: keep it as it is.
 
 1. **Gestures that let the player improvise on the sound** (owner's top priority; "a strong priority", 3.35).
    - Status: Quantz's next round finished 5 Dec, its listening page awaits the owner's ear (see section 2)
@@ -29,10 +28,11 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - Open: **HARPSICHORD**, the centre (owner 4 Dec: ornaments in French practice, the same instrument in every piece; D246 conflict to rule on; the French round two awaits the ear).
    - **PIANO** (owner 6 Dec: Türk's trial "underwhelming… go deeper"; branch claude/instrument-piano unmerged; next a cheap audit of the piano's limits, docs/coordinator/notes/piano-limits.md, then a round whose clips differ audibly).
    - instrument order after that: organ, brass, voices.
-   - strings (the strings gameplay report to bring back).
+   - strings (the strings gameplay report to bring back). Owner 6 Dec, BWV 527/2 on STRING CONSORT: the pairing works, the sound is "a bit off, stiff"; find why (bowing, vibrato, note shape) before refits.
    - harp damping (Praetorius, stopped past 150k).
    - band picks: FLUTE & HARP becomes DEBUSSY, TRAVERSO joins BAROQUE BAND and leaves the picker, WIND ENSEMBLE = WIND QUINTET flute-focused, ZELENKA TRIO woodwinds first (oboes and bassoon on the three main voices, harpsichord never on a line of its own; Couperin).
    - MINIMAL on dev in the sound picker (D2006, Fasch), EDM and FORRÓ retired, SYNTH POP round 2 parked: brief in docs/reviews/SYNTHPOP-ROUND2-BRIEF.md (round 1 on claude/synthpop-study); free breath (B): oboe close, traverso needs more, a new listening page first.
+   - **CAVAQUINHO** (owner 6 Dec, after BWV 672 on CHORINHO: "currently a lackluster instrument"). Give it its distinctive features: pick mechanics (strokes, tremolo, down/up picking) and rhythmic playing, within the rule that the game never adds notes. Not started.
    - Standing: loudness check of every sound in the picker (a test, then refits), the /new-instrument skill (source: "How to make a new instrument", docs/design/lead/HANDOFF.md).
 
 3. **Full tempo control.** Built (D1480-D1481); the owner 6 Dec asked for seven stepped tempos (3 slow, default, 3 fast: fast, very fast, wild) replacing the slider.
@@ -146,6 +146,8 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - Schübler "cantata version" beside 645 (CC0 file of cantata 140/4); French Suite 5 first slice; remaining Orgelbüchlein seasons, BWV 582 Adagio.
 - Grade in 1% steps (owner 6 Dec); remove the crowd completely; tutorial revamp; search with filters; an old-study-app mine for counterpoint tools; LEGATO 2 open sheet-music reader trial (nothing adopted).
 - Tests owed (Sonnet): three unguarded rules (no words in play, invented names only for WTC, listen-first); thumb-reach.cjs intro dismissal robust; automatic balance under extreme play.
+- **Passacaglia BWV 582 in the famous piano four-hands transcription** (owner, 6 Dec: "at some point"). Which transcription, its arranger and a licensed source to confirm first. The game's rule is whole works with no added notes, and an arranger's piano text is not Bach's organ text. So it enters as that arranger's published version, labelled as such, with every note taken from the print. Four hands also means four parts to share between player and band.
+- **The solo-voices synth into a Swingle Singers sound** (owner, 6 Dec). Scat voices with personality that rock, jazz and swing, over a jazz background (a rhythm section). Builds on the paused generated-voices work (section 3). As in all bands, the background plays Bach's own lines and adds no notes.
 
 ## 5. Standing
 
