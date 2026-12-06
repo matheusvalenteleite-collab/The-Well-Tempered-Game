@@ -107,3 +107,17 @@ test("atlas export: the render strikes every note of the piece, and its WAV is t
   assert.equal(dv.getInt16(44 + 4 * 4, true), -32768);
   assert.equal(exportName("Prelude in C", "BWV 846", "Harpsichord", 1), "Prelude in C BWV 846 - Harpsichord - x1.00.wav");
 });
+
+test("atlas export: the listener's sound, line-up and tuning are put back after a render", async () => {
+  installFakeAudio(0);
+  (globalThis as { OfflineAudioContext?: unknown }).OfflineAudioContext = FakeOffline;
+  (globalThis as { window?: unknown }).window = globalThis;
+  const { preset, pieceLayoutNow } = await import("../src/touch/sound.ts");
+  const { tuningNow } = await import("../src/touch/tuning.ts");
+  await loadPiece("inv01");
+  const before = { p: JSON.stringify(preset()), l: JSON.stringify(pieceLayoutNow()), t: JSON.stringify(tuningNow()) };
+  await renderPiece({ piece: "inv01", sound: "organ", voice: 0, rate: 1, mix: null });
+  assert.equal(JSON.stringify(preset()), before.p, "the preset is the listener's");
+  assert.equal(JSON.stringify(pieceLayoutNow()), before.l, "the line-up is the listener's");
+  assert.equal(JSON.stringify(tuningNow()), before.t, "the tuning is the listener's");
+});

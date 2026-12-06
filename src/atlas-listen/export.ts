@@ -4,7 +4,8 @@
  * nothing here makes a sound of its own, the file is what the page plays.
  */
 import { Chip } from "../touch/chip.ts";
-import { setVoiceMix, voiceMixNow, type PatchId } from "../touch/sound.ts";
+import { pieceLayoutNow, preset, setPieceLayout, setPreset, setVoiceMix, voiceMixNow, type PatchId } from "../touch/sound.ts";
+import { setTuning, tuningNow } from "../touch/tuning.ts";
 import { ListenEngine } from "./engine.ts";
 
 export const EXPORT_RATE = 44100;
@@ -79,7 +80,11 @@ async function lengthOf(s: ExportSetup): Promise<number> {
 /** Renders the setup to stereo samples. The listener's mixer (mixer.ts) is global state and applies as it stands. */
 export async function renderPiece(s: ExportSetup, onProgress?: (done: number) => void): Promise<Rendered> {
   // setPiece clears the instrument mix, a global the listener's engine reads: kept and put back after.
+  // So do the sound, the piece's line-up and the tuning (the engine's applySound): the listener's engine plays on, its drums and voices unchanged.
   const keep = voiceMixNow();
+  const keepPreset = preset();
+  const keepLayout = pieceLayoutNow();
+  const keepTuning = tuningNow();
   try {
     const secs = await lengthOf(s);
     const frames = Math.ceil((secs + LEAD + TAIL) * EXPORT_RATE);
@@ -97,6 +102,9 @@ export async function renderPiece(s: ExportSetup, onProgress?: (done: number) =>
     return { left: buf.getChannelData(0), right: buf.getChannelData(1), rate: EXPORT_RATE, seconds: secs };
   } finally {
     setVoiceMix(keep);
+    setPreset(keepPreset);
+    setPieceLayout(keepLayout);
+    setTuning(keepTuning.id, keepTuning.a);
   }
 }
 
