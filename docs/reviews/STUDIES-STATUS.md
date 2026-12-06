@@ -1,0 +1,36 @@
+# Studies: legato, scoring, quality standard (status)
+
+Study lead: Opus session on branch `claude/rules-controls-review` (decision block D1951-D1960). Study only: nothing is built in the game from here. Helper findings go in `docs/reviews/study-legato/`, `study-scoring/`, `study-quality/`. Ornaments (WP9) and lift (WP10) are the other study lead's: `docs/reviews/STUDY-ORNAMENTS-LIFT-STATUS.md` on `claude/study-ornaments-lift`.
+Last updated: 6 Dec (afternoon).
+
+## Study 1: legato and the thumbs (WP8 + p2) — first
+
+**Question.** Two mechanics do one job: legato. A note can pass smoothly by a *hand-over* (one thumb lands before the other lifts) or by a *slide* (one held thumb moves to the next note). The owner now mixes slides with hand-overs within a melody to vary the articulation. How do the two really differ today, in feel and in sound? Should they merge, divide the work, or become a deliberate pair of articulations (for example slide = slurred, hand-over = legato but re-attacked), so that mixing them is real musical phrasing and not an accident? WP8 adds re-measuring every thumb threshold (shake, sway, slide, timing window: late forgiven more than early, D1951) on both phone sizes, and keeping on-screen buttons from playing stray notes (D1954).
+**Who holds it.** This session (Opus), with Sonnet read-only helpers.
+**Plan.**
+1. *How legato works now* (helper, code): every path from thumb to note joining (hand-over, slide, release timing, re-attack, per-instrument handling, scoring), with every threshold and its value.
+2. *How players and instruments articulate* (helper, sources): slurs against tongued or re-bowed legato, how harpsichordists, organists, string and wind players mix them in Bach; how other touch instruments and games (expressive controllers, glide on synthesizers, string-instrument apps) separate glide from re-attack.
+3. *Thresholds measured* (helper): today's values against thumb reach and speed at 932×430 and 667×375; index fingers vs thumbs; which buttons sit where a thumb lands.
+4. *Design* (me): options, each checked against the rules (legato = thumb to thumb, never hold-and-lift; classical instruments play only as their players can).
+5. Prototypes on a listening and feel page, built by the coordinator's builders when the owner says yes.
+**State.** Steps 1-3 starting (helpers).
+**Findings so far.** None yet.
+**Needs the owner.** Nothing yet.
+
+## Study 2: scoring (WP11; f2 with g1)
+
+**Question.** The owner is "not happy at all": scoring is "highly irrelevant to when I play". What should a score measure in this game, and how should it show (accepted so far: a whole-number % against your best, 1 % steps that feel like progress, crowd removed)?
+**Who holds it.** This session, after study 1.
+**Plan.** Audit what the score counts now; research how music games and teachers judge playing; design a simpler, intuitive score; owner chooses.
+**State.** Not started.
+**Findings so far.** None yet.
+**Needs the owner.** Nothing yet.
+
+## Study 3: quality standard and defaults (WP12)
+
+**Question.** What must a piece meet to be in the main game (outside MORE BACH), and what should the default sound, tempo and voice be for each piece (x2: the owner's ear picks, measurement suggests; stars; an outside examiner)?
+**Who holds it.** This session, after study 2.
+**Plan.** Draft the standard from existing decisions; measure every piece against it; propose defaults per piece for the owner's ear.
+**State.** Not started.
+**Findings so far.** None yet.
+**Needs the owner.** Nothing yet.
