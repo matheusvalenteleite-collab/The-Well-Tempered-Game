@@ -16,8 +16,10 @@ Last updated: 6 Dec (evening).
 4. *Prototypes on a listening page* (A/B clips of the same passage), machine-checked before the owner hears it; then the owner chooses.
 
 **Findings so far (step 2 done; step 1 running).** Good players treat the ornament as a decision about *where*, and their hands supply *how*: a trill starts on a held upper note and then accelerates; its end is a clean landing (a turn or a stop on the note), never a ragged cut; repeats are varied slightly. Instruments that make ornaments cheap (Irish whistle cuts and rolls, guitar hammer-ons) do it by letting one small, quick motion stand for the whole figure. So the likely cure is the same: the player's gesture says *where and which*, and the game supplies the figure's speed and ending, still never adding a note the player did not ask for. Sources: `study-ornaments-lift/O2-ornament-practice.md` (treatise details unverified, flagged there).
-**State.** Steps 1 and 2 under way (2 done).
-**Needs the owner.** Nothing yet.
+**Why it feels this way (step 1, `O1-ornament-pipeline.md`).** The game decides at your thumb's *first* turn back, so a small wobble on landing is already a finished mordent. No gesture asks for the turn: it comes only from a shake begun late on a long note. A trill lives only while you keep up about four quick, steep rocks a second, and the sound runs at a fixed speed whatever you do, so the effort buys nothing you can hear. On a printed trill, once it stops it cannot start again in that note.
+**Proposals (step 3, `O3-ornament-design.md`).** (1) A trill with momentum: each rock buys it half a beat, so a relaxed rock keeps it going. (2) Back into the trill midway: two rocks restart it, printed or free. (3) A trill shaped like a player's: upper note held a moment, then speeding up, then a clean ending (same notes, new timing). (4) An aimable turn: a sideways flick on harpsichord, lute and harp. (5) The music picks the fine shape; your thumb picks the place.
+**State.** Prototypes being built and machine-checked for a listening page (today vs proposal).
+**Needs the owner.** One question: on your own line, a printed trill or mordent plays only if you shake; tapped plainly the note stays plain (the band and computer keys always play it). Keep that, or should a printed ornament always sound, with your shake only shaping it?
 
 ## Study 2: lift (WP10; settles r4)
 
@@ -31,5 +33,5 @@ Last updated: 6 Dec (evening).
 
 **Findings (steps 1-3 done).** Today lift is loudness only: +2 dB on the player's subject, +1 dB on the band's, on top of a balance table that keeps inner voices audible. Performers on harpsichord and organ, who have no loudness to give, make an entry heard by time and touch: a small silence before it, the other voices played a little more detached, the entering note placed a hair early. Mixing engineers do it by carving a little room at the entering voice's pitch in the *other* voices instead of raising it. Hearing research supports onset timing, touch and unmasking as cues, with one caution (on the piano, a melody's early onset is mostly a side effect of playing it louder).
 **Design (step 3, `study-ornaments-lift/L3-lift-design.md`).** Five fugues: II/18, I/2, I/6, I/1, I/20. Five versions each, all on harpsichord: A no lift; B as now; C your voice only; D a performer's lift (time and touch, no decibels); E an engineer's lift (a soft 2 dB carve around the subject's pitch in the other voices, never the bass). No notes added or removed in any version.
-**State.** Building the clips (study branch only), then machine checks.
+**State.** Clips being built (study branch only), then machine checks.
 **Needs the owner.** Nothing yet; the page comes when it passes the checks.
