@@ -174,3 +174,13 @@ test("atlas tracks: a row a voice with instrument, level, pan, M and S, and a DR
   assert.doesNotMatch(m, /applyLiteDrums\(false\)/, "Atlas no longer forces the drums off");
   assert.doesNotMatch(m + t, /setLiteDrums|chooseDrumPreset|localStorage/, "never writes the game's stored drums choice");
 });
+
+test("atlas sound and drums changes use the no-gap swap like the mix (Dnew-atlas-track-panel-3)", () => {
+  const s = src("src/atlas-listen/engine.ts");
+  const sound = s.slice(s.indexOf("async setSound("), s.indexOf("/** The listener's mixer changed"));
+  const drums = s.slice(s.indexOf("async setDrums("), s.indexOf("/** Each voice's instrument now"));
+  assert.match(s, /await swapMix\(port, next/);
+  assert.match(sound, /swapSound\(/);
+  assert.match(drums, /swapSound\(/);
+  assert.doesNotMatch(sound + drums, /applySound\(\);\s*if \(this\.chip\) await this\.prepare/, "no state set before the load");
+});

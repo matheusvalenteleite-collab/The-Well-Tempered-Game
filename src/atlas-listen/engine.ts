@@ -3,6 +3,7 @@
  * Nothing here makes a sound of its own: the Chip, the ProtoGame with `allBand`, the presets, the readings, the tuning, the
  * recorded bands are the game's. What differs from play.html: no Bluetooth delay (a computer: bt off), no score, no screen.
  */
+import { swapMix } from "./mix-swap.ts";
 import { mixerActive } from "../touch/chip/mixer.ts";
 import { applyDrumChoice } from "./drums.ts";
 import { Chip, openingOf } from "../touch/chip.ts";
@@ -226,14 +227,38 @@ export class ListenEngine {
     if (!h || !this.build(h)) this.seek(this.here());
   }
 
-  async setSound(sound: string): Promise<void> {
+  /**
+   * Dnew-atlas-track-panel-3 (the coordinator, same pattern as the mix): a new sound or drummer is put in (sound, mix, drums, the game's
+   * global preset) only for the moment its load is planned; the old state sounds while the files arrive; then the switch and the handover
+   * in one turn. A later pick supersedes an earlier one (nothing changes for the earlier).
+   */
+  private soundGen = 0;
+  private async swapSound(next: { sound: string; drums: string | null; mix: ReturnType<typeof voiceMixNow> }): Promise<void> {
+    const f = this.f;
     const at = this.here();
-    this.sound = sound;
-    setVoiceMix(null);
-    this.applySound();
-    if (this.chip) await this.prepare();
+    const gen = ++this.soundGen;
+    const port = {
+      get: () => ({ sound: this.sound, drums: this.drums, mix: voiceMixNow() }),
+      set: (m: { sound: string; drums: string | null; mix: ReturnType<typeof voiceMixNow> }) => {
+        this.sound = m.sound;
+        this.drums = m.drums;
+        setVoiceMix(m.mix);
+        this.applySound();
+      },
+    };
+    const ok = await swapMix(port, next, () => (this.chip ? this.prepare() : Promise.resolve()), () => gen === this.soundGen && this.f === f);
+    if (!ok) return;
     this.tick = at;
     this.carryOn();
+  }
+
+  async setSound(sound: string): Promise<void> {
+    if (!this.f) {
+      this.sound = sound;
+      setVoiceMix(null);
+      return;
+    }
+    await this.swapSound({ sound, drums: this.drums, mix: null });
   }
 
   /** The listener's mixer changed between default and not (or back): rebuild the band on the playing clock, live band when off default. Level/pan/mute/solo moves within an active mixer need no rebuild. */
@@ -249,13 +274,16 @@ export class ListenEngine {
    * D2004, the mixer: each voice's instruments (null: the sound's own), heard from here. Under a mix the band is
    * the live band (a recording holds the sound's own line-up only).
    */
+  private mixGen = 0;
   async setMix(voices: readonly (readonly PatchId[] | null)[] | null): Promise<void> {
     const f = this.f;
     if (!f) return;
-    const at = this.here();
-    setVoiceMix(voices && voices.some((v) => v && v.length) ? { preset: presetById(this.sound).id, count: f.voices.length, voices } : null);
-    if (this.chip) await this.prepare();
-    this.tick = at;
+    const next = voices && voices.some((v) => v && v.length) ? { preset: presetById(this.sound).id, count: f.voices.length, voices } : null;
+    // Dnew-layer-gap-fix-1: the old mix keeps sounding until the new instruments are loaded; then the switch and the handover in one turn.
+    const gen = ++this.mixGen;
+    const ok = await swapMix({ get: voiceMixNow, set: setVoiceMix }, next, () => (this.chip ? this.prepare() : Promise.resolve()), () => gen === this.mixGen && this.f === f);
+    if (!ok) return;
+    this.tick = this.here();
     this.carryOn();
   }
 
@@ -265,12 +293,11 @@ export class ListenEngine {
    */
   async setDrums(choice: string | null): Promise<void> {
     if (choice === this.drums) return;
-    const at = this.here();
-    this.drums = choice;
-    this.applySound();
-    if (this.chip) await this.prepare();
-    this.tick = at;
-    this.carryOn();
+    if (!this.f) {
+      this.drums = choice;
+      return;
+    }
+    await this.swapSound({ sound: this.sound, drums: choice, mix: voiceMixNow() });
   }
 
   /** Each voice's instrument now (the mixer's first, else the sound's own; null: the classic chip). */
