@@ -24,7 +24,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 2. **BEATLES, ABBEY ROAD and SALSA rhythm sections: urgent** (owner 6 Dec).
    - Drums lag far behind PSYCH's rock kit; study what makes PSYCH's work (pattern, kit, level, place in the mix); listening page with A/B first. Related: JAZZ QUARTET drummer (Ideas).
-   - ABBEY ROAD: wants late-60s psychedelic (1968-69 Beatles, psych bands; a Tomorrow Never Knows 1966 beat or else); bass "a bit more drive, just a touch? or presence?" (A/B on the page). BEATLES drums B chosen; G minor fugue wants a TNK-style beat and more Ringo imagination.
+   - ABBEY ROAD: on dev, not yet deployed: drums COME TOGETHER steadied, the default (D2034/D2036; A/B page https://claude.ai/artifact/MH1eiX62QGgjKU3wyrNCix), bass PRESENCE (D2035). BEATLES drums B chosen (D2017, untouched).
    - BEATLES fourth voice/double-tracking: current options sound "a bit out-dated"; he likes double-tracked voices if more Beatles-y (ADT-style). Opus sound job, after the ABBEY ROAD redo.
    - **SALSA percussion**: "really needs a substantial improvement". Design job (Opus), A/B page, queued next to the ABBEY ROAD redo.
 

@@ -31,8 +31,8 @@ test("D2017: BEATLES has its own groove and drummer; ABBEY ROAD keeps abbey", ()
   assert.equal(SOUND_STYLES.beatles[0], "beatles");
   assert.equal(SOUND_STYLES.abbeyRoad[0], "abbey");
   assert.ok(ROCK_DRUMS.styles.beatles.level > 0);
-  // ABBEY ROAD unchanged: no damping.
-  assert.equal((ROCK_DRUMS.styles.abbey as { damp?: number }).damp, undefined);
+  // ABBEY ROAD has its own drummer since D2034/D2036 (psych-drums.ts), not BEATLES' kit.
+  assert.notEqual(ROCK_DRUMS.styles.abbey, ROCK_DRUMS.styles.beatles);
 });
 
 test("D2017: the drums are never tied to the score's loudness", () => {
