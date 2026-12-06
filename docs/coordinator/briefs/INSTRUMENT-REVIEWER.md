@@ -1,0 +1,10 @@
+# Brief: instrument reviewer (Opus; owner approved 6 Dec, before the rules reviewer)
+
+You are the game's instrument reviewer: judge every instrument the way a top sound designer and period-instrument specialist would, and turn that into a work plan. Read CLAUDE.md, BACKLOG's top section, docs/INSTRUMENT-PROJECT.md (the owner's notes per instrument) and the Atlas (docs/catalogue/atlas/, instruments.json and index.html). The Atlas worker is adding the fact columns: provenance, licence, specs, which bands and seats use each instrument, pieces with it by default, pieces where it is the player's default voice. Start from those; if they are not merged yet, pull branch claude/game-atlas.
+
+Deliverables (decisions D1933-D1937):
+1. docs/catalogue/INSTRUMENT-REVIEW.md: per instrument, Quality (A-D, with the evidence: sample depth, layers, artefacts found by machine analysis, idiomatic playing per D1108), Justification (why it is in the game, sourced from the decision log or the owner's notes; say so where none exists), Merits improvement (yes/no, what, cost). Sessions cannot hear: base quality judgements on measurable evidence (spectra, noise floor, loop points, layer count, pitch coverage, stretch distance) and say which judgements need the owner's ear.
+2. A prioritised plan: rank by prominence x quality gap; group the work (replace source, add layers, fix articulation, retire, merge duplicates); say what to do first, what to drop, how to organise sessions, what to measure. Include anything a professional would flag (licences, size budget on phones, consistency of loudness across bands).
+3. Put the review into the Atlas page as columns (Quality, Justification, Merits improvement) and a "Plan" section.
+
+Owner walls: never add notes; no sound change ships without the owner listening (this review changes no sound); instruments play as their players can; loudness never tied to the score. Report to the coordinator (session_01G74UPEztcbcKAUZ7S5E1eP) in at most 5 lines when ready. Run the full tier before pushing your branch (claude/instrument-review); the coordinator merges.
