@@ -34,10 +34,10 @@ On strings, voices and winds, A and A2 may be identical (the hand-over is alread
 - Overall: "Build it as heard?" Yes / not yet.
 
 ## Out of scope
-Judging (D1974: none), the touch measurement (not approved), the consort buttons (D1975, a separate builder job), ornaments themselves (WP9).
+Judging (D1974: none), the touch measurement (not approved), the consort buttons (D1979, a separate builder job), ornaments themselves (WP9).
 
 ## The owner's answers (6 Dec, page https://claude.ai/artifact/EomiUEzA7ZkjYoPRm722iD, branch claude/legato-page 363a6c6c)
-Every row: slide and hand-over are two distinct joins, both right (yes on violin, traverso, voice, harpsichord, organ, piano, guitar, harp). Keyboards and harp: keep today's slide (T) everywhere. Overall: build it as heard. Logged as D1984.
+Every row: slide and hand-over are two distinct joins, both right (yes on violin, traverso, voice, harpsichord, organ, piano, guitar, harp). Keyboards and harp: keep today's slide (T) everywhere. Overall: build it as heard. Logged as D1988.
 
 ## The build (as heard)
 The page's hook (`globalThis.__legatoC` in `src/bench/game/play.ts`, page-only) becomes the game's behaviour, and the hook goes:

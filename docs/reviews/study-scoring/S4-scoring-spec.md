@@ -1,26 +1,26 @@
-# S4. Scoring: the spec for a builder (6 Dec; owner decided, D1976-D1979)
+# S4. Scoring: the spec for a builder (6 Dec; owner decided, D1980-D1983)
 
 Builds on S3 (the design) and S1 (the code today). Supersedes S3 where they differ.
 
-## 1. The score (D1976)
+## 1. The score (D1980)
 - **One whole-number %**: notes sounded right (pitch, order, on time) ÷ the piece's printed notes in the player's voice(s).
 - **On time** is judged against the player's own local pulse (a tempo followed over the last few beats, as the band already follows him), not a metronome. Rubato and a slow passage cost nothing.
 - A wrong note or a stray tap cancels one right note (floor 0), so random tapping cannot reach 100 %.
 - **Removed:** points, streak bonus and multipliers, the letter grade, the final score (points × performance), SAME TOUCH and the articulation bonus (D1974), all banners in play, the crowd and failing a run (D1955; today BenchApp.tsx:835, step.ts:432), the four quality bars as numbers. SLIP_CROWD and the dead scoring code go (D1956 housekeeping).
 - **The best:** one per piece, per voice, per speed (SLOW apart, D356). Old bests are not converted: they show once as "before WTC x.yy" and are replaced by the first new %.
 
-## 2. During play (D1977)
+## 2. During play (D1981)
 - A **small ticking %** at the screen edge: right notes so far ÷ the whole piece's notes. It starts at 0 and climbs to the final %; a stray tap can take it down by one.
 - Whole numbers only, no colour flashes, no sound, no text beside it (no words in play). It must stay out of every thumb zone (hit-tests at 932×430 and 667×375).
 
-## 3. The end sheet (D1978), in this order
+## 3. The end sheet (D1982), in this order
 1. **The % against the best:** "87 %, best 85 %: +2", or "first time: 87 %".
 2. **One strip of the piece, bar by bar**, carrying two layers so it is one picture, not two:
    - **this run's misses:** a faint mark on each bar with a missed or late note;
    - **the mastery map:** a bar is shaded once it has been played clean (every note right) in any run at that speed. It only grows. Beside it, "mastered: 41 of 72 bars". This is the long-fugue measure: progress that a whole clean run does not need.
-3. **Up to three sentences of commentary in Glenn Gould's manner** (D1979, section 4).
+3. **Up to three sentences of commentary in Glenn Gould's manner** (D1983, section 4).
 
-## 4. The commentary in Gould's manner (D1979)
+## 4. The commentary in Gould's manner (D1983)
 **The problem.** The sentences describe *this* run, so they cannot be things Gould said. Any sentence about the player's playing is newly written.
 
 **Amended by the owner (6 Dec): "i meant something freer."** The lines are freely written in Gould's manner, not limited to things he verifiably said.

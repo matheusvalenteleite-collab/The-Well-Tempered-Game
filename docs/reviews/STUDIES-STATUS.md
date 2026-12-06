@@ -15,7 +15,7 @@ Last updated: 6 Dec (evening).
 5. Prototypes on a listening and feel page, built by the coordinator's builders when the owner says yes.
 **State.** Steps 1-4 done: `study-legato/L1` (code), `L2` (practice), `L3` (thresholds), `L4` (design). Step 5 waits for the owner.
 **Findings so far.** On strings, voices and winds a slide is already a slur and a hand-over a re-attack. On harpsichord, organ, piano and harp a slide is an ornament (coulé, mordent...), so mixing there mixes ornamented and plain joins. Only hand-overs are judged; four different windows decide "joined". D1951 is not in the code; the consort buttons (2 mm high) are the likeliest stray-note source.
-**Owner decided (D1972-D1975).** The pair adopted on every instrument; slide ornaments kept on keyboards and harp (C amended: ornament where it applies, slur elsewhere); neither join judged; consort-button fix approved, touch measurement not. **Heard (D1984):** pair approved on all eight; keyboards and harp keep today's slide. **Next:** build as heard, spec in study-legato/L5 "The build", waiting for a builder slot.
+**Owner decided (D1972-D1979).** The pair adopted on every instrument; slide ornaments kept on keyboards and harp (C amended: ornament where it applies, slur elsewhere); neither join judged; consort-button fix approved, touch measurement not. **Heard (D1988):** pair approved on all eight; keyboards and harp keep today's slide. **Next:** build as heard, spec in study-legato/L5 "The build", waiting for a builder slot.
 
 ## Study 2: scoring (WP11; f2 with g1)
 
@@ -24,7 +24,7 @@ Last updated: 6 Dec (evening).
 **Plan.** Audit what the score counts now; research how music games and teachers judge playing; design a simpler, intuitive score; owner chooses.
 **State.** Design written: `study-scoring/S1` (today), `S2` (others; thin), `S3` (design). Waits for the owner.
 **Findings so far.** The saved best is points × performance (about 10× the note count), not a %. The crowd still ends runs, against D1955. Expression earns nothing, and slides break the LEGATO banner. Proposal: one whole-number % of the notes played right and in time against the player's own pulse; nothing in play; at the end, the % against your best, a bar strip of misses and up to three describing sentences.
-**Owner decided (D1976-D1979).** One %; a small ticking % in play; end sheet with the % against the best, misses strip plus mastery map, and three sentences in Gould's manner. **Next:** build, spec in study-scoring/S4-scoring-spec.md, waiting for a builder slot.
+**Owner decided (D1980-D1983).** One %; a small ticking % in play; end sheet with the % against the best, misses strip plus mastery map, and three sentences in Gould's manner. **Next:** build, spec in study-scoring/S4-scoring-spec.md, waiting for a builder slot.
 
 ## Study 3: quality standard and defaults (WP12)
 
@@ -33,4 +33,4 @@ Last updated: 6 Dec (evening).
 **Plan.** Draft the standard from existing decisions; measure every piece against it; propose defaults per piece for the owner's ear.
 **State.** Design written: `study-quality/Q1` (rules, 960-piece inventory), `Q2` (design). Waits for the owner.
 **Findings so far.** No code gate for the main game (a hand-kept list; catalogue.json stale). CHORALES (368 main-game pieces) is CC BY-NC-SA, against the project's own "never NC" rule. Outside the WTC, tempo is editorial and sound and voice come from a rule. "Stars" means three things, none recording sound, tempo or voice. Proposal: a machine gate for entry (licence, not provisional, tests, playable part, one `mainGame` field with a test); the owner's ear picks defaults on cards of ~20 pieces; an outside examiner as a fresh session for correctness only.
-**Owner decided (D1980-D1983).** Both gates; CHORALES to MORE until re-sourced; ear cards as proposed, recording tempos first; examiner = fresh session, correctness only. Stars question deferred to the first ear-card page. **Next:** build, spec in study-quality/Q3-quality-spec.md, waiting for a builder slot.
+**Owner decided (D1984-D1987).** Both gates; CHORALES to MORE until re-sourced; ear cards as proposed, recording tempos first; examiner = fresh session, correctness only. Stars question deferred to the first ear-card page. **Next:** build, spec in study-quality/Q3-quality-spec.md, waiting for a builder slot.

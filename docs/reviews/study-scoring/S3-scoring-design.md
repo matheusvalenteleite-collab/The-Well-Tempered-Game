@@ -59,4 +59,4 @@ The underlying mistake is a category error. Most of the score treats *expression
 4. Should there also be a mastery map that only grows (C)? Or no score at all (D)?
 
 ## The owner's answers (6 Dec)
-One % only: yes. During play: a small ticking %. End: all four (the % against the best, the strip of misses, three sentences, and the mastery map). The sentences are to be "done by Glenn Gould". Logged as D1976-D1979; the build spec is S4-scoring-spec.md.
+One % only: yes. During play: a small ticking %. End: all four (the % against the best, the strip of misses, three sentences, and the mastery map). The sentences are to be "done by Glenn Gould". Logged as D1980-D1983; the build spec is S4-scoring-spec.md.
