@@ -9588,14 +9588,14 @@
   },
   "a3Bass": {
    "kind": "recorded",
-   "sample": "rockBassHeld",
+   "sample": "paulBass",
    "sets": [
-    "rickBass"
+    "hofnerBass"
    ],
    "folders": [
-    "rickBass"
+    "hofnerBass"
    ],
-   "main": "rickBass",
+   "main": "hofnerBass",
    "articulationFolders": [],
    "family": "bass",
    "usedBy": [
@@ -11378,13 +11378,11 @@
    ],
    "instruments": [
     "a2Bass",
-    "a3Bass",
     "abBass",
     "krBass"
    ],
    "sounds": [
-    "abbeyRoad",
-    "beatles"
+    "abbeyRoad"
    ],
    "family": "bass",
    "articulations": []
@@ -11458,6 +11456,19 @@
    ],
    "sounds": [],
    "family": "piano",
+   "articulations": []
+  },
+  "hofnerBass": {
+   "sets": [
+    "hofnerBass"
+   ],
+   "instruments": [
+    "a3Bass"
+   ],
+   "sounds": [
+    "beatles"
+   ],
+   "family": "bass",
    "articulations": []
   },
   "xylophone": {
@@ -11943,6 +11954,7 @@
   },
   "bass": {
    "recordings": [
+    "hofnerBass",
     "jazzBass",
     "rickBass",
     "soloBass"

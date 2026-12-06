@@ -18,6 +18,16 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    v: "WTC 3.89",
+    date: "6 Dec",
+    p: [
+      "CAPELLA singers sound more like singers: a smoother upper voice, notes joined legato, and a later, gentler vibrato.",
+      "BEATLES has a Höfner bass, its guitars are labelled (lead, rhythm, 12-string), and a beat-group drummer plays the kit.",
+      "Dance movements open at the pace of good recordings.",
+    ],
+    d: ["Atlas LISTEN: new track and mixer panel with a drums row; the Atlas follows the new BEATLES labels.", "Organ trio sonatas and big preludes have new registrations; BOSSA NOVA's lead is the tenor sax; Canon a 4's accidentals fixed."],
+  },
+  {
     v: "WTC 3.88",
     date: "5 Dec",
     p: ["After a piece played whole to its end, a quiet row of five stars lets you rate your experience; one optional tap, kept on your device only."],

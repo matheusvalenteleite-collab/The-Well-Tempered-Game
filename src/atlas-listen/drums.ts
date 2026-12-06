@@ -27,7 +27,7 @@ export const BAND_KITS: readonly { band: string; style: string }[] = [
   { band: "SALSA", style: "salsa" },
   { band: "CHORINHO", style: "choro" },
   { band: "ABBEY ROAD", style: "abbey" },
-  { band: "BEATLES", style: "abbey" },
+  { band: "BEATLES", style: "beatles" },
   { band: "PSYCH (KRAUTROCK)", style: "motorik" },
   { band: "BOSSA NOVA", style: "bossa" },
 ];

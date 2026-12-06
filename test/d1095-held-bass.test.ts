@@ -11,7 +11,7 @@ test("D1095: the double bass pizzicato holds its long notes, and only it", () =>
   assert.equal(SAMPLED.jazzBass.sustain, HELD_BASS ? JAZZ_BASS_SUSTAIN : undefined);
   // D1261: and the picked bass of the BEATLES switch (developer view only, off), which holds as Paul plays.
   const held = Object.entries(SAMPLED).filter(([, s]) => s.sustain).map(([id]) => id);
-  assert.deepEqual(held, HELD_BASS ? ["jazzBass", "rockBassHeld"] : ["rockBassHeld"]);
+  assert.deepEqual(held, HELD_BASS ? ["jazzBass", "paulBass", "rockBassHeld"] : ["paulBass", "rockBassHeld"]);
   assert.ok(SAMPLED.jazzBass.plucked);
 });
 
