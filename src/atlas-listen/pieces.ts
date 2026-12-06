@@ -44,3 +44,18 @@ export function bwvOf(id: string): string {
   if (c) return `CHORALE ${Number(c[1])}`;
   return "";
 }
+
+/**
+ * Where a piece lives in the game (owner via coordinator, 6 Dec), derived from the game's own tabs (listenGroups), never by hand:
+ * the WTC books, THE ART OF FUGUE, the Inventions, Goldberg and the chorales are the main game; MORE BACH sits behind the ricercar
+ * (developer mode); a piece the catalogue holds but no tab lists is not in the game.
+ */
+export type WhereInGame = "In the main game" | "Developer mode only" | "Not in the game";
+let whereMap: Map<string, WhereInGame> | null = null;
+export function whereInGame(id: string): WhereInGame {
+  if (!whereMap) {
+    whereMap = new Map();
+    for (const g of listenGroups()) for (const i of g.ids) whereMap.set(i, g.tab === "MORE BACH" || g.sectionId ? "Developer mode only" : "In the main game");
+  }
+  return whereMap.get(id) ?? "Not in the game";
+}

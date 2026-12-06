@@ -16,7 +16,6 @@ export type Groove = "rock" | "jazz" | "bossa" | "brushes" | "chamber" | "chipMa
   | "choroBand"
   // D523: ABBEY ROAD's rock drums; D525: KRAUTROCK's motorik beat (rock-drums.ts: the fugue's own form, the rock kit).
   | "abbeyRock"
-  | "beatlesRock"
   | "motorik"
   // D521: BOSSA NOVA's drums (bossa-drums.ts: the bossa on the score's eighths, the piece's form).
   | "bossaNova"
@@ -708,7 +707,7 @@ export const PRESETS: Preset[] = [
     gain: 0.93 * 10 ** (-1.5 / 20),
     phoneGain: 0.87 * 10 ** (-1.5 / 20),
     slots: ["a2Guitar", "a3John", "a3Vox", "a3Hofner", "a3Bass"],
-    groove: "beatlesRock",
+    groove: "abbeyRock",
     kit: "rock",
     room: 0,
     fx: "studio",
@@ -772,10 +771,11 @@ export const PRESETS: Preset[] = [
     fx: "bossa",
     by: {
       1: [["b2Guitar", 0]],
-      2: [["b2Flute", -0.1], ["b2Guitar", 0.06]],
-      3: [["b2Flute", -0.12], ["b2Guitar", 0.06], ["b2Bass", -0.02]],
-      4: [["b2Flute", -0.12], ["b2Rhodes", 0.16], ["b2Guitar", 0.04], ["b2Bass", -0.02]],
-      5: [["b2Flute", -0.12], ["b2Rhodes", 0.16], ["b2Sax", -0.2], ["b2Guitar", 0.04], ["b2Bass", -0.02]],
+      // D2021 (owner, 6 Dec): the tenor sax is the lead, Getz's seat on top; in five voices the alto flute sits inside.
+      2: [["b2Sax", -0.1], ["b2Guitar", 0.06]],
+      3: [["b2Sax", -0.12], ["b2Guitar", 0.06], ["b2Bass", -0.02]],
+      4: [["b2Sax", -0.12], ["b2Rhodes", 0.16], ["b2Guitar", 0.04], ["b2Bass", -0.02]],
+      5: [["b2Sax", -0.12], ["b2Rhodes", 0.16], ["b2Flute", -0.2], ["b2Guitar", 0.04], ["b2Bass", -0.02]],
     },
     chain: BAND_CHAINS.bossaNova,
     slim: BAND_SLIM,
