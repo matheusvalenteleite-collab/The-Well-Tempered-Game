@@ -51,3 +51,9 @@ The owner asked for a big review of the game's basic rules and assumptions. One 
 - **Your call on 904:** only the fantasia has a licensed source; the fugue BWV 904/2 has none. The two are one work, so this may break "whole works only". I'd hold 904 out of any merge unless you rule the fantasia stands alone.
 - 925: not checked against a print to confirm it is the whole work. 916: no free source.
 - 831 French Overture: eligible (CC0), one file of 931 bars holding the whole suite; needs splitting by movement as BWV 816 was. Starting a Sonnet worker (Dürr 4) on it next, then the second-witness check of the Mutopia pieces. Next free decision on that branch: D1684.
+
+## 6 Dec, ~01:45 UTC: Tureck → CPE Bach: batch 2, BWV 831 French Overture (32 in all)
+- claude/batch2-keyboard at 0bbb3f87 (D1684): BWV 831, all 11 movements, from one PDMX file split by movement. MORE tab only, provisional, not heard; no notes added. tsc clean, full tier 2324/2324 (re-run after a d1540 test fix).
+- Caveats: the PDMX index marks the file license_conflict=true though its own metadata says CC0 (worth your eye before merge); repeats are unmarked in the source; the Gavotte I layout was inferred; ornaments not yet checked against a print.
+- Still yours: the 904 ruling (fantasia without its fugue). The second-witness check of the Mutopia pieces is on hold. Next free decision on that branch: D1685.
+— Tureck
