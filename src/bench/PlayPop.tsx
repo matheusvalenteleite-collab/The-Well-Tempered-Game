@@ -85,6 +85,11 @@ export const POP_SOUNDS: readonly [id: string, name: string][] = [
   ["berlinSchool", "BERLIN SCHOOL"],
   ["berlinMinimal", "BERLIN MINIMAL"],
   ["detroitTechno", "DETROIT TECHNO"],
+  ["minimal", "MINIMAL"],
+  ["edm", "EDM"],
+  ["synthPop", "SYNTH POP"],
+  // D1898: FORRÓ (an accordion band, with its zabumba and triangle).
+  ["forro", "FORRÓ"],
   ["fluteHarp", "FLUTE & HARP"],
   ["orchestraOrgan", "ORCHESTRA & ORGAN"],
 ];

@@ -74,6 +74,8 @@ export const SUBS: Readonly<Record<string, Partial<Record<PatchId, { near: reado
   // (SUPER 16-BIT's strings with the harpsichord; D890: TRACKER withdrawn), SOLO VOICES' singers a neighbouring voice's singer
   // (`stretch`: taken only where they leave fewer notes stretched, never for the compass alone).
   super16: {},
+  // D1898: SYNTH POP: the high bass guitar (a real instrument, rockBass's reach) gives its line to the string machine where it cannot play it.
+  synthPop: { spHook: { near: ["spStrings"] } },
   soloVoices: { singS: { near: [], stretch: ["singA"] }, singA: { near: [], stretch: ["singS", "singT"] }, singT: { near: [], stretch: ["singA", "singB"] } },
 };
 /**
@@ -81,6 +83,11 @@ export const SUBS: Readonly<Record<string, Partial<Record<PatchId, { near: reado
  * its instrument, or would cost the band its colour: ZELENKA TRIO's alto on the harpsichord for one note; test/d635's allow-list).
  */
 export const STRETCH_SEATS: ReadonlySet<string> = new Set(["super16", "soloVoices", "baroqueBand"]);
+/**
+ * D1898: bands whose upper voices are synthesized or free-reed (no recordings to stretch): beyond the 48 an upper line its
+ * seat's recorded instrument cannot play goes to one of these (FORRÓ's accordions, SYNTH POP's string machine), not to the bass.
+ */
+export const SYNTH_SEATS: ReadonlySet<string> = new Set(["forro", "synthPop"]);
 /** D637: an instrument kept on its line though some notes are read past STRETCH_MAX (a band's own colour: test/d635's allow-list). */
 export const STRETCH_KEPT: Readonly<Record<string, readonly PatchId[]>> = { vaudeville: ["vdXylo"] };
 /**
@@ -291,7 +298,7 @@ function worstOf(id: PatchId, line: readonly number[]): number {
 export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
   const p = presetById(sound);
   setPreset(p);
-  const cands = [...new Set([...Object.values(p.by ?? {}).flatMap((sl) => (sl ?? []).map((x) => x[0])), ...(p.slots ?? [])])].filter((id): id is PatchId => !!id && !!PATCHES[id as PatchId]?.sample);
+  const cands = [...new Set([...Object.values(p.by ?? {}).flatMap((sl) => (sl ?? []).map((x) => x[0])), ...(p.slots ?? [])])].filter((id): id is PatchId => !!id && (!!PATCHES[id as PatchId]?.sample || (SYNTH_SEATS.has(sound) && !!PATCHES[id as PatchId])));
   const out: Record<string, Record<number, Slot[]>> = {};
   const log: string[] = [];
   // D1125: a synthesized sound with family seats (family-seats.ts) has no recordings to stretch, but its big choruses are still seated.

@@ -238,6 +238,17 @@ export const GRIDS: Readonly<Record<string, GridStyle>> = {
     kit: "kitClub",
     share: 0.5,
   },
+  // D1898, XOTE (FORRÓ's): the zabumba's one stroke on 1 and the "and" of 2, the low tom's muted stroke on the 4, the bacalhau (the rim) off the beat, the triangle.
+  xote: {
+    duple: g(4, 4, { kick: "#... ..#. #... ....", tomLow: ".... .... .... x...", rim: "..o. ..o. ..o. ..o.", triangle: "o-x- o-x- o-x- o-x-" }),
+    triple: g(3, 4, { kick: "#... ..#. ....", tomLow: ".... .... x...", rim: "..o. ..o. ..o.", triangle: "o-x- o-x- o-x-" }),
+    compound: g(4, 3, { kick: "#.. ... #.. ...", tomLow: "... ... ... x..", rim: ".o. .o. .o. .o.", triangle: "oxo oxo oxo oxo" }),
+    bpm: [70, 100],
+    climax: "crash",
+    fill: "latin",
+    kit: "kitClub",
+    share: 0.5,
+  },
   // ELECTRONIC ------------------------------------------------------------------------------------------------
   // 808 (the analog drum machine, D514's ELECTRO): the electro kick's syncopation, the clap and the snare on the
   // backbeat, the closed hats in eighths with a sixteenth's flick.
@@ -284,6 +295,41 @@ export const GRIDS: Readonly<Record<string, GridStyle>> = {
     kit: "tr909",
     share: 1.7,
     send: 0.05,
+  },
+  // D1898, ACID (MINIMAL's): a four on the floor, the dry off-beat hat, a sparse rim (the dub throw), no clap.
+  acid: {
+    duple: g(4, 4, { kick: "#... #... #... #...", hat: "..x. ..x. ..x. ..x.", rim: ".... ..o. .... .o..|.... ..o. ..o. ...." }),
+    triple: g(3, 4, { kick: "#... #... #...", hat: "..x. ..x. ..x.", rim: ".... ..o. ...." }),
+    compound: g(4, 3, { kick: "#.. #.. #.. #..", hat: ".x. .x. .x. .x.", rim: "... ..o ... .o." }),
+    bpm: [118, 130],
+    climax: "open",
+    fill: "machine",
+    kit: "tr909",
+    share: 1.5,
+    send: 0.12,
+  },
+  // D1898, EDM (EDM's): four on the floor, the clap on 2 and 4, the open hat off the beat, the closed hats in eighths.
+  edm: {
+    duple: g(4, 4, { kick: "#... #... #... #...", clap: ".... o... .... o...", openhat: "..o. ..o. ..o. ..o.", hat: "x.x. x.x. x.x. x.x." }),
+    triple: g(3, 4, { kick: "#... #... #...", clap: ".... o... ....", openhat: "..o. ..o. ..o.", hat: "x.x. x.x. x.x." }),
+    compound: g(4, 3, { kick: "#.. #.. #.. #..", clap: "... o.. ... o..", openhat: "..o ..o ..o ..o", hat: "x.x x.x x.x x.x" }),
+    bpm: [120, 130],
+    climax: "open",
+    fill: "machine",
+    kit: "tr909",
+    share: 1.7,
+    send: 0.05,
+  },
+  // D1898, SYNTHPOP (SYNTH POP's): a LinnDrum's kick on 1, the "and" of 2 (the push) and 3, the snare on 2 and 4, straight hat eighths.
+  synthpop: {
+    duple: g(4, 4, { kick: "#... .... #.#. ....", snare: ".... X... .... X...", hat: "x.x. x.x. x.x. x.x." }),
+    triple: g(3, 4, { kick: "#... .... #.#.", snare: ".... X... ....", hat: "x.x. x.x. x.x." }),
+    compound: g(4, 3, { kick: "#.. ... #.x ...", snare: "... X.. ... X..", hat: "x.x x.x x.x x.x" }),
+    bpm: [110, 130],
+    climax: "crash",
+    fill: "machine",
+    kit: "linn",
+    share: 2.45,
   },
   // D1815, DETROIT (DETROIT TECHNO's): the 909's four on the floor, claps on 2 and 4, open hat off the beat, closed sixteenths, a shaker-like ghost.
   detroit: {

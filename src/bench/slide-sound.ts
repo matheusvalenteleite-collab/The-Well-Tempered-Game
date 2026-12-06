@@ -132,6 +132,7 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
   // D588: VAUDEVILLE's the player's instrument's own: the xylophone's quick grace (a mallet's), the clarinet's and the bassoon's
   // reed, the bass trombone's lip. D589: FLUTE & HARP's the flutist's slur, the harpist's plucked grace, the strings' bow.
   if (presetId === "accordion") return "reed"; // D1263
+  if (presetId === "forro") return patch?.sample === "jazzBass" ? "bass" : "reed"; // D1898: the accordion's reeds, the bassist's slide
   if (presetId === "vaudeville") return patch?.sample === "vaudXylo" ? "mallet" : patch?.sample === "brassBass" ? "brass" : "reed";
   if (presetId === "fluteHarp") return patch?.sample === "seaHarp" ? "plucked" : patch?.sample === "consortViola" || patch?.sample === "consortCello" ? "bowed" : "flute";
   switch (presetId) {
@@ -140,6 +141,9 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
     case "berlinSchool": // D586
     case "berlinMinimal": // D1812
     case "detroitTechno": // D1813
+    case "minimal": // D1898
+    case "edm":
+    case "synthPop":
       return "synth";
     case "harpsichordSampled":
       return "plucked";

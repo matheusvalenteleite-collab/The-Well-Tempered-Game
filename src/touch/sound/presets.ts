@@ -839,9 +839,10 @@ export const PRESETS: Preset[] = [
     by: { 1: [["spLead", 0]], 2: [["spLead", 0.24], ["spBass", -0.06]], 3: [["spLead", 0.27], ["spHook", -0.25], ["spBass", 0]],
       4: [["spLead", 0.27], ["spStrings", -0.3], ["spHook", 0.2], ["spBass", 0]],
       5: [["spLead", 0.27], ["spStrings", -0.3], ["spStrings", 0.13, 0.9], ["spHook", 0.3], ["spBass", 0]] },
+    // The high bass takes a voice only if every note lies within the recording's reach (a bassist's real range); else the strings.
   },
   {
-    id: "forro", name: "FORRÓ", gain: 1.2, phoneGain: 1.45,
+    id: "forro", name: "FORRÓ", gain: 1.2, phoneGain: 1.45, slim: BAND_SLIM,
     slots: ["foAcc", "foAccIn", "foAccIn", "foAccIn", "foBass"], room: 0.1, fx: "club",
     by: { 1: [["foAcc", 0]], 2: [["foAcc", 0.2], ["foBass", -0.06]], 3: [["foAcc", 0.24], ["foAccIn", -0.24], ["foBass", 0]],
       4: [["foAcc", 0.24], ["foAccIn", -0.24], ["foAccIn", 0.12, 0.92], ["foBass", 0]],

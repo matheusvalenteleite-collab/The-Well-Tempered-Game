@@ -15,9 +15,9 @@ export const SOUND_GROUPS: readonly [group: string, ids: readonly string[]][] = 
   // D430: BAROQUE BAND an ensemble; D433: BLEEPS AND BLOOPS retired.
   // D502: BACH BRASS an ensemble (a brass choir); D504: ZELENKA TRIO; D503: JAZZ QUARTET.
   // D1310: CAPELLA and CAPELLA CHOIR (offered on the Mass in B minor only: capella-sounds.ts).
-  ["ENSEMBLES", ["stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "fluteHarp", "orchestraOrgan", "capella", "capellaChoir", "capellaRec"]],
+  ["ENSEMBLES", ["stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "forro", "fluteHarp", "orchestraOrgan", "capella", "capellaChoir", "capellaRec"]],
   ["GAME CONSOLES", ["chip", "gameboy", "super16", "sid64"]],
-  ["SYNTHESIZERS", ["analog", "berlinSchool", "berlinMinimal", "detroitTechno", "tomita"]],
+  ["SYNTHESIZERS", ["analog", "berlinSchool", "berlinMinimal", "detroitTechno", "minimal", "edm", "synthPop", "tomita"]],
   // D1360: POP CHOIR (offered on Fugue I/1 only: capella-sounds.ts).
   ["VOICES", ["vocalSynth", "soloVoices"]],
   // D1382: GENERATED VOICES (the owner, 4 Dec 2026): the machine-generated voices, moved out of VOICES and ENSEMBLES.

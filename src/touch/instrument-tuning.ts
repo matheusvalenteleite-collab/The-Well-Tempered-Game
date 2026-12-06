@@ -44,6 +44,7 @@ export const INSTRUMENT_TUNING: Readonly<Record<string, TuningAt>> = {
   salsa: { id: "equal", a: 440 },
   // D522: CHORINHO likewise.
   chorinho: { id: "equal", a: 440 },
+  forro: { id: "equal", a: 440 }, // D1898
   abbeyRoad: { id: "equal", a: 440 },
   beatles: { id: "equal", a: 440 }, // D1262
   krautrock: { id: "equal", a: 440 },

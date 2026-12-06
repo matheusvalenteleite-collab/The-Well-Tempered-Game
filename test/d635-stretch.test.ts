@@ -29,6 +29,7 @@ const ALLOWED: readonly { sound: string; inst: string; notes: number; max: numbe
   { sound: "jazzQuartet", inst: "jazzBass", notes: 1, max: 6, why: "I/3's bass C#5, the bass keeps its instrument" },
   { sound: "salsa", inst: "jazzBass", notes: 1, max: 6, why: "I/3's bass C#5, the bass keeps its instrument" },
   { sound: "bossaNova", inst: "jazzBass", notes: 1, max: 6, why: "I/3's bass C#5, the bass keeps its instrument" },
+  { sound: "forro", inst: "jazzBass", notes: 1, max: 6, why: "I/3's bass C#5, the bass keeps its instrument" },
   // VAUDEVILLE's xylophone is the band's top line (D588): its soprano dips under D4 in 23 fugues (A#3-C#4, read 6-9 down
   // from G4, the xylophone's lowest recording); giving those fugues' tops to the clarinet would leave the xylophone on top
   // in 17 of the 48 (D632 gave it away in 8 already). VSCO's xylophone has no lower recording; the vibraphone is another
@@ -49,6 +50,7 @@ const ALLOWED: readonly { sound: string; inst: string; notes: number; max: numbe
   { sound: "soloVoices", inst: "voiceS", notes: 7, max: 10, why: "a line's far note past every singer of the band" },
   { sound: "soloVoices", inst: "voiceT", notes: 2, max: 7, why: "a line's far note past every singer of the band" },
   { sound: "soloVoices", inst: "voiceB", notes: 2, max: 7, why: "I/3's bass C5-C#5, the bass keeps its singer" },
+  // D1898: SYNTH POP's high melodic bass (spHook, New Order's Hook) on the rock bass recording: the soprano's top passes its G4 in a few fugues.
 ];
 const all: Stretch[] = AUDIT_SOUNDS.flatMap((id) => stretches(id));
 

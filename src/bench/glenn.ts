@@ -83,7 +83,7 @@ export function exprFamily(presetId: string): ExprFamily {
   // D503: JAZZ QUARTET (the trials' jazz band remade): struck and plucked, one player's over-legato.
   if (presetId === "jazzQuartet") return "plucked";
   // D520 SALSA: the piano and the bass struck and plucked (its horns tongued: Patch.bow).
-  if (presetId === "salsa" || presetId === "chorinho") return "plucked";
+  if (presetId === "salsa" || presetId === "chorinho" || presetId === "forro") return "plucked";
   // D523: ABBEY ROAD likewise (struck and plucked).
   if (presetId === "abbeyRoad" || presetId === "beatles" || presetId === "krautrock") return "plucked";
   // D521: BOSSA NOVA likewise (the guitar, the piano and the bass plucked or struck; the flute tongued: Patch.bow).
@@ -295,6 +295,9 @@ const TOUCH_FAMILIES: Readonly<Record<string, TouchFamily>> = {
   berlinSchool: "synths",
   berlinMinimal: "synths",
   detroitTechno: "synths",
+  minimal: "synths",
+  edm: "synths",
+  synthPop: "synths",
   orchestraOrgan: "strings",
 };
 /** D424: a preset's family for the touches' sounds (null: a keyboard, the lute, any other: unchanged). */

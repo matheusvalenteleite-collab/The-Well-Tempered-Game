@@ -138,6 +138,26 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Techno minimal: pulso seco, acordes dub, sub profundo",
     es: "Techno minimal: pulso seco, acordes dub, sub profundo",
   },
+  minimal: {
+    en: "Two acid lines and a blip, after Plastikman",
+    pt: "Duas linhas acid e um blip, à maneira de Plastikman",
+    es: "Dos líneas acid y un blip, al modo de Plastikman",
+  },
+  edm: {
+    en: "Festival supersaw, pluck and sub",
+    pt: "Supersaw de festival, pluck e sub",
+    es: "Supersaw de festival, pluck y sub",
+  },
+  synthPop: {
+    en: "New Order: a poly-synth, a high melodic bass, string machine",
+    pt: "New Order: poly-synth, baixo melódico agudo, string machine",
+    es: "New Order: poly-synth, bajo melódico agudo, string machine",
+  },
+  forro: {
+    en: "Accordion and upright bass, zabumba and triangle",
+    pt: "Sanfona e baixo acústico, zabumba e triângulo",
+    es: "Acordeón y contrabajo, zabumba y triángulo",
+  },
   detroitTechno: {
     en: "Detroit techno: warm saw lead, chord strings, punchy bass",
     pt: "Techno de Detroit: solo de serra, cordas, baixo firme",
@@ -204,9 +224,9 @@ export function soundBlurb(soundId: string, lang: BlurbLang = "en"): string {
  */
 export const AUDITION_SOUNDS: readonly string[] = [
   "harpsichordSampled", "pianoSampled", "chamberOrgan",
-  "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "fluteHarp", "orchestraOrgan",
+  "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "forro", "fluteHarp", "orchestraOrgan",
   "chip", "gameboy", "super16", "sid64",
-  "analog", "berlinSchool", "berlinMinimal", "detroitTechno", "tomita",
+  "analog", "berlinSchool", "berlinMinimal", "detroitTechno", "minimal", "edm", "synthPop", "tomita",
   "vocalSynth", "soloVoices",
   // D1310: CAPELLA's two, on their own phrase (the Mass's: Cum Sancto Spiritu's first bars; I/2 has no words to sing).
   "capella", "capellaChoir",
