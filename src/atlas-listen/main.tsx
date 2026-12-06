@@ -50,7 +50,7 @@ function App() {
   const [st, setSt] = useState<ListenState | null>(null);
   const [note, setNote] = useState("");
   const [drag, setDrag] = useState<number | null>(null);
-  /** The mixer (Dnew-claude-atlas-listen-1): each voice's instruments, null where the sound's own plays; kept for one piece on one sound. */
+  /** The mixer (D2004): each voice's instruments, null where the sound's own plays; kept for one piece on one sound. */
   const [mix, setMixState] = useState<(PatchId[] | null)[]>([]);
   const [mixOpen, setMixOpen] = useState(false);
   const pos = useRef(0);

@@ -1,5 +1,5 @@
 /**
- * The Atlas LISTEN mixer's instruments: who can join a voice (Dnew-claude-atlas-listen-1). An instrument of the sound now may take a
+ * The Atlas LISTEN mixer's instruments: who can join a voice (D2004). An instrument of the sound now may take a
  * voice only where its players can play the voice's every note (the owner's rule: classical instruments play only as their
  * players can, D1108); a synthesized sound is free. Ranges are the instruments' usual written compasses (MIDI), matched on the
  * human name (tools/atlas/human-names.ts), the most specific first. The sound's own instrument on a voice is always kept.

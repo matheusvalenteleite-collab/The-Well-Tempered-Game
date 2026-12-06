@@ -1,0 +1,168 @@
+<title>Discreet LISTEN Mixers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: four prototypes for one person to try by hand
+   IDEA the music is the mixer: each idea lives on or beside the moving voice lines, mostly see-through
+   PICTURE the sideways phone, live, with whichever idea is chosen working on it
+   COLOUR stone page; the game's night stage; the voice inks lead
+   TYPE Schibsted Grotesk
+   LAYOUT title, idea buttons, phone full width, then how-to and verdict for the chosen idea side by side; stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#171513,#ece8e2);--soft:light-dark(#5b5650,#a9a39b);--panel:light-dark(#fff,#211e1b);--edge:light-dark(#cfcac2,#38332e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--soft);margin:0 0 18px;max-width:64ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:600 15px/1.2 "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs .size{margin-left:auto}
+.wrap{width:100%;overflow:hidden}
+.phone{position:relative;width:932px;height:430px;border-radius:34px;background:#0b0d12;box-shadow:0 0 0 10px #000,0 0 0 11px #333;transform-origin:0 0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.phone canvas{position:absolute;inset:0;width:100%;height:100%}
+.gdot{position:absolute;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;cursor:pointer}
+.gdot::after{content:"";position:absolute;inset:16px;border-radius:50%;background:rgba(255,255,255,.55)}
+.glass{position:absolute;right:16px;bottom:16px;height:190px;padding:12px 10px;border-radius:24px;background:rgba(22,26,36,.32);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);display:flex;gap:4px;opacity:0;pointer-events:none;transition:opacity .35s}
+.glass.on{opacity:1;pointer-events:auto}
+.sl{position:relative;width:48px;cursor:ns-resize}
+.sl .t{position:absolute;left:22px;top:13px;bottom:13px;width:4px;border-radius:2px;background:rgba(255,255,255,.14)}
+.sl .f{position:absolute;left:22px;bottom:13px;width:4px;border-radius:2px}
+.sl .k{position:absolute;left:11px;width:26px;height:26px;margin-top:-13px;border-radius:50%;border:3px solid;transition:transform .15s}
+.sl.solo .k{transform:scale(1.3)}
+.below{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:14px 18px}
+.card h2{font-size:18px;margin:0 0 6px}
+.card ul{margin:0;padding-left:20px}
+.card p{margin:0;color:var(--soft)}
+.card li{margin-bottom:4px}
+.src{font-size:14px;color:var(--soft);margin-top:14px}
+.src a{color:inherit}
+@media(max-width:760px){.below{grid-template-columns:minmax(0,1fr)}.tabs .size{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.glass{transition:none}}
+</style>
+
+<div class="band">
+  <h1>Four quieter mixers</h1>
+  <p class="lede">Each one sits on or beside the moving music and is mostly see-through. Try them with a finger or a mouse; the voice lines grow, fade or vanish with what you do. These are pictures only: no sound plays.</p>
+  <div class="tabs" role="group" aria-label="Idea">
+    <button data-v="0">1 · Edge tabs</button>
+    <button data-v="1">2 · Beads</button>
+    <button data-v="2">3 · Glass strip</button>
+    <button data-v="3">4 · Orbit</button>
+    <button class="size" id="size" aria-pressed="false">Small phone 667×375</button>
+  </div>
+  <div class="wrap" id="wrap">
+    <div class="phone" id="phone">
+      <canvas id="cv"></canvas>
+      <div class="gdot" id="gdot" aria-label="Open the mixer"></div>
+      <div class="glass" id="glass"></div>
+    </div>
+  </div>
+  <div class="below">
+    <div class="card"><h2 id="howT"></h2><ul id="how"></ul></div>
+    <div class="card"><h2>My view</h2><p id="view"></p></div>
+  </div>
+  <p class="src">From the research: Google's Blob Opera (voices as blobs you drag), the Philharmonia's The Orchestra app (hold a section to hear it alone), Apple's glass controls, and spatial mixers where each sound is a dot you place. <a href="https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw">Blob Opera</a> · <a href="https://en.wikipedia.org/wiki/The_Orchestra_(app)">The Orchestra</a></p>
+</div>
+
+<script>
+{
+const INK=["#5cb2ff","#ff8c4a","#c78bff","#5fe08a"],N=4;
+const TXT=[
+ ["Edge tabs",["A faint tab in each voice's colour rests at the right end of its line.","Drag it up or down: the voice gets louder or softer, and its line thickens or thins.","Drag it right to the bottom: the voice goes silent, and the tab becomes a hollow outline.","Double-tap: silent and back again.","Hold still on it: that voice alone (hold again to undo)."],"The quietest of the four, and the closest to the rule that the picture is the control. It does not offer left-right placement or room."],
+ ["Beads",["Small glowing beads, one per voice, ride on hair-thin grooves at the right edge.","Higher bead, louder voice; the bead swells as it rises.","Drop a bead to the bottom: silent, shown as a hollow ring.","Hold a bead: that voice alone; the others shrink to rings.","Untouched for three seconds, the beads fade almost to nothing."],"The most readable at a glance: you see the whole balance as four heights. My pick, with the edge tabs a close second."],
+ ["Glass strip",["Only a small glass dot shows in the corner.","Tap it: a frosted strip appears, and the music shows through it, blurred.","One slider per voice, in its colour; slide to the bottom to silence it.","Hold a slider's knob: that voice alone.","The strip melts away two seconds after your last touch."],"The most familiar, like the phone's own volume control. It still covers a corner, and with five voices it gets wide on the small phone."],
+ ["Orbit",["Press and hold on an empty part of the screen: a see-through ring opens under your finger.","Each voice is a dot. Further from the centre is louder; left or right of the top is where it sits.","Pull a dot off the ring's rim: silent, shown hollow.","Hold a dot: that voice alone.","Let go on empty space: the ring melts away after two seconds."],"The only one that also places voices left and right, and the best base for room later. The hardest to learn, and a hold anywhere could clash with other gestures."]];
+const st={v:1,small:false,vo:INK.map((c,i)=>({lvl:1,pan:[-.6,-.2,.2,.6][i],mute:false,solo:false}))};
+const $=id=>document.getElementById(id);
+const ph=$("phone"),cv=$("cv"),wrap=$("wrap");
+let W=932,H=430,touchT=0,orbit=null,drag=null,lastTap={i:-1,t:0};
+const aud=i=>{const s=st.vo.some(o=>o.solo),o=st.vo[i];return !o.mute&&(!s||o.solo)};
+const laneY=i=>H*(.2+i*.19);
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const lines=INK.map((c,i)=>{let t=0,a=[];while(t<6000){const L=50+rnd()*110;a.push([t,L,(rnd()-.5)*40]);t+=L+8}return a});
+// geometry per idea
+const tabX=()=>W-30;
+const beadX=i=>W-28-(N-1-i)*46, gTop=()=>H*.16, gBot=()=>H*.84;
+const beadY=i=>gBot()-(gBot()-gTop())*st.vo[i].lvl/1.5;
+function orbitPos(i){const o=st.vo[i],R=orbit.R,r=o.mute?R*1.22:18+(R-18)*o.lvl/1.5,a=-Math.PI/2+o.pan*1.1;return [orbit.x+Math.cos(a)*r,orbit.y+Math.sin(a)*r]}
+function hit(x,y){
+  if(st.v===0){for(let i=0;i<N;i++)if(Math.abs(x-tabX())<28&&Math.abs(y-laneY(i))<30)return i}
+  if(st.v===1){for(let i=0;i<N;i++)if(Math.abs(x-beadX(i))<24&&y>gTop()-24&&y<gBot()+24)return i}
+  if(st.v===3&&orbit){for(let i=0;i<N;i++){const [px,py]=orbitPos(i);if(Math.hypot(x-px,y-py)<24)return i}}
+  return -1}
+function pt(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+let holdT=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const [x,y]=pt(e);touchT=performance.now();const i=hit(x,y);
+  clearTimeout(holdT);
+  if(i>=0){drag={i,x,y,y0:y,l0:st.vo[i].lvl,moved:false};
+    holdT=setTimeout(()=>{if(drag&&!drag.moved){const o=st.vo[i];o.solo=!o.solo;drag.done=true}},450);
+    if(st.v===0||st.v===1){const n=performance.now();if(lastTap.i===i&&n-lastTap.t<320){st.vo[i].mute=!st.vo[i].mute;if(!st.vo[i].mute&&st.vo[i].lvl<.1)st.vo[i].lvl=1;drag.done=true}lastTap={i,t:n}}
+    return}
+  if(st.v===3){if(orbit&&Math.hypot(x-orbit.x,y-orbit.y)<orbit.R*1.3){orbit.keep=performance.now();return}
+    holdT=setTimeout(()=>{const R=Math.min(120,H*.3);orbit={x:Math.max(R+20,Math.min(W-R-20,x)),y:Math.max(R+20,Math.min(H-30,y+R*.5)),R,keep:performance.now(),born:performance.now()}},350)}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=pt(e);if(Math.hypot(x-drag.x,y-drag.y)>6)drag.moved=true;if(!drag.moved||drag.done)return;touchT=performance.now();const o=st.vo[drag.i];
+  if(st.v===0){const l=drag.l0+(drag.y0-y)/90;if(l<=0.03){o.mute=true;o.lvl=Math.max(o.lvl,.4)}else{o.mute=false;o.lvl=Math.min(1.5,l)}}
+  if(st.v===1){const l=(gBot()-y)/(gBot()-gTop())*1.5;if(l<=0.05){o.mute=true}else{o.mute=false;o.lvl=Math.min(1.5,l)}}
+  if(st.v===3&&orbit){orbit.keep=performance.now();const dx=x-orbit.x,dy=y-orbit.y,d=Math.hypot(dx,dy);
+    let a=Math.atan2(dy,dx)+Math.PI/2;if(a>Math.PI)a-=2*Math.PI;o.pan=Math.max(-1,Math.min(1,a/1.1));
+    if(d>orbit.R*1.15)o.mute=true;else{o.mute=false;o.lvl=Math.max(.05,Math.min(1.5,(d-18)/(orbit.R-18)*1.5))}}});
+const up=()=>{clearTimeout(holdT);drag=null;if(orbit)orbit.keep=performance.now()};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+// glass strip (idea 3): real DOM blur
+const gl=$("glass");let glT=null;
+gl.innerHTML=INK.map((c,i)=>`<div class="sl" data-i="${i}"><div class="t"></div><div class="f" style="background:${c}"></div><div class="k" style="border-color:${c}"></div></div>`).join('');
+const sls=[...gl.querySelectorAll('.sl')];
+function glPaint(){sls.forEach((s,i)=>{const o=st.vo[i],h=s.clientHeight-26,l=o.mute?0:o.lvl/1.5;s.querySelector('.f').style.height=h*l+'px';const k=s.querySelector('.k');k.style.top=(13+h*(1-l))+'px';k.style.background=o.mute?'transparent':INK[i];s.classList.toggle('solo',o.solo);s.style.opacity=aud(i)?1:.45})}
+function glWake(){gl.classList.add('on');clearTimeout(glT);glT=setTimeout(()=>gl.classList.remove('on'),2000)}
+$("gdot").onclick=glWake;
+sls.forEach((s,i)=>{let ht=null,mv=false,y0=0;
+  s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);glWake();mv=false;y0=e.clientY;ht=setTimeout(()=>{if(!mv){st.vo[i].solo=!st.vo[i].solo;glPaint()}},450)};
+  s.onpointermove=e=>{if(!s.hasPointerCapture(e.pointerId))return;if(Math.abs(e.clientY-y0)>5)mv=true;if(!mv)return;glWake();const r=s.getBoundingClientRect(),sc=r.height/s.offsetHeight,y=(e.clientY-r.top)/sc,h=s.offsetHeight-26;let l=(1-(y-13)/h)*1.5;const o=st.vo[i];if(l<=.05)o.mute=true;else{o.mute=false;o.lvl=Math.min(1.5,l)}glPaint()};
+  s.onpointerup=()=>clearTimeout(ht)});
+// draw loop
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let x0=400,last=performance.now();
+function frame(now){const dt=now-last;last=now;if(!reduce)x0=(x0+dt*.06)%5000;
+  const d=devicePixelRatio||1,c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.fillStyle='#0b0d12';c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(255,255,255,.25)';c.fillRect(W*.3,0,1.5,H);
+  for(let i=0;i<N;i++){const o=st.vo[i],a=aud(i),th=a?3+o.lvl*5:2;c.fillStyle=a?INK[i]:'#8a8f99';c.globalAlpha=a?Math.min(1,.35+o.lvl*.5):.18;
+    lines[i].forEach(([t,L,dy])=>{const px=t-x0+W*.3;if(px+L<0||px>W)return;c.beginPath();c.roundRect(px,laneY(i)+dy*H/430-th/2,L,th,th/2);c.fill()})}
+  c.globalAlpha=1;
+  const idle=now-touchT,fade=idle<3000?1:Math.max(.25,1-(idle-3000)/800);
+  if(st.v===0)for(let i=0;i<N;i++){const o=st.vo[i],y=laneY(i),x=tabX(),act=drag&&drag.i===i;
+    if(act){c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=2;c.beginPath();c.moveTo(x,y-70);c.lineTo(x,y+70);c.stroke()}
+    const h=26+o.lvl*14,w=act?12:8;c.globalAlpha=(act?.9:.45)*fade;c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,w/2);
+    if(o.mute){c.strokeStyle=INK[i];c.lineWidth=2;c.stroke()}else{c.fillStyle=INK[i];c.fill()}
+    if(o.solo){c.globalAlpha=.6*fade;c.strokeStyle=INK[i];c.lineWidth=2;c.beginPath();c.roundRect(x-w/2-5,y-h/2-5,w+10,h+10,(w+10)/2);c.stroke()}
+    c.globalAlpha=1}
+  if(st.v===1){const so=st.vo.some(o=>o.solo);for(let i=0;i<N;i++){const o=st.vo[i],x=beadX(i);c.globalAlpha=.10*fade+.04;c.strokeStyle='#fff';c.lineWidth=1;c.beginPath();c.moveTo(x,gTop());c.lineTo(x,gBot());c.stroke();
+    const y=o.mute?gBot():beadY(i),r=o.mute||(so&&!o.solo)?7:8+o.lvl*4;c.globalAlpha=(drag&&drag.i===i?.95:.6)*fade;c.shadowColor=INK[i];c.shadowBlur=14;c.beginPath();c.arc(x,y,r,0,7);
+    if(o.mute||(so&&!o.solo)){c.strokeStyle=INK[i];c.lineWidth=2;c.stroke()}else{c.fillStyle=INK[i];c.fill()}c.shadowBlur=0;c.globalAlpha=1}}
+  $("gdot").style.display=st.v===2?'block':'none';if(st.v!==2)gl.classList.remove('on');
+  if(st.v===3&&orbit){const k=now-orbit.keep;const al=drag?1:k<2000?1:Math.max(0,1-(k-2000)/500);if(al<=0&&!drag)orbit=null;else{
+    const g=c.createRadialGradient(orbit.x,orbit.y,0,orbit.x,orbit.y,orbit.R*1.2);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(255,255,255,.02)');
+    c.globalAlpha=al;c.fillStyle=g;c.beginPath();c.arc(orbit.x,orbit.y,orbit.R*1.15,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=1;c.stroke();
+    c.setLineDash([3,5]);c.beginPath();c.arc(orbit.x,orbit.y,18+(orbit.R-18)/1.5,0,7);c.stroke();c.setLineDash([]);
+    c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(orbit.x,orbit.y,3,0,7);c.fill();
+    for(let i=0;i<N;i++){const [px,py]=orbitPos(i),o=st.vo[i];c.shadowColor=INK[i];c.shadowBlur=12;c.beginPath();c.arc(px,py,o.solo?13:10,0,7);
+      if(o.mute||!aud(i)){c.strokeStyle=INK[i];c.lineWidth=2.5;c.stroke()}else{c.fillStyle=INK[i];c.fill()}c.shadowBlur=0}
+    c.globalAlpha=1}}
+  if(st.v===2)glPaint();
+  requestAnimationFrame(frame)}
+function show(v){st.v=v;orbit=null;touchT=performance.now();document.querySelectorAll('.tabs [data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));
+  const T=TXT[v];$("howT").textContent='How '+T[0].toLowerCase()+' work'+(v===2?'s':'');$("how").innerHTML=T[1].map(s=>`<li>${s}</li>`).join('');$("view").textContent=T[2];
+  if(v===3){const R=Math.min(120,H*.3);orbit={x:W*.55,y:H*.62,R,keep:performance.now()+1500}}
+  if(v===2)glWake()}
+document.querySelectorAll('.tabs [data-v]').forEach(b=>b.onclick=()=>show(+b.dataset.v));
+function fit(){W=st.small?667:932;H=st.small?375:430;ph.style.width=W+'px';ph.style.height=H+'px';gl.style.height=(H*.44)+'px';
+  const s=Math.min(1,(wrap.clientWidth-24)/W);ph.style.transform=`translate(11px,11px) scale(${s})`;wrap.style.height=(H*s+24)+'px';
+  const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d}
+$("size").onclick=()=>{st.small=!st.small;$("size").setAttribute('aria-pressed',st.small);$("size").textContent=st.small?'Large phone 932×430':'Small phone 667×375';orbit=null;fit()};
+const ro=new ResizeObserver(fit);ro.observe(wrap);
+st.vo[3].lvl=1.35;st.vo[2].mute=true;
+show(1);fit();requestAnimationFrame(frame);
+}
+</script>

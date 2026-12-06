@@ -114,7 +114,7 @@ export function sampledNow(): SampledId[] {
   // D578: a piece's own line-up (Preset.pieces) its recordings alone.
   // (D613: and the preset's `also`: BACH BRASS's entries' horn doubles with a piece's own line-up.)
   const own = pieceLayout?.only && pieceLayout.preset === current.id ? [...pieceLayout.slots.map(([id]) => id), ...(current.also ?? [])] : null;
-  // Dnew-claude-atlas-listen-1: and the Atlas mixer's instruments.
+  // D2004: and the Atlas mixer's instruments.
   const mixed = voiceMix && voiceMix.preset === current.id ? voiceMix.voices.flatMap((v) => v ?? []) : [];
   const ids = [...(own ?? [...(current.slots ?? []), ...Object.values(current.by ?? {}).flatMap((vs) => (vs ?? []).map(([id]) => id)), ...alts, ...(current.also ?? [])]), ...mixed];
   // TRIAL: and a doubling instrument's (Patch.double: BAROQUE BAND's continuo harpsichord). D504: and a continuo's (Patch.continuo).
@@ -153,7 +153,7 @@ export function seatPitchesOf(f: { voices: readonly unknown[]; bandVoices?: read
 export function samplePitchesNow(id: SampledId): number[] | null {
   const l = pieceLayout;
   if (!l?.pitches || l.preset !== current.id || l.slots.length <= l.count) return null;
-  // Dnew-claude-atlas-listen-1: the Atlas mixer moves instruments between voices: every pitch.
+  // D2004: the Atlas mixer moves instruments between voices: every pitch.
   if (voiceMix && voiceMix.preset === current.id) return null;
   const out = new Set<number>();
   l.slots.forEach(([pid], seat) => {
@@ -249,7 +249,7 @@ const byOf = (voice: number, count: number) => {
 };
 
 /**
- * Dnew-claude-atlas-listen-1, the Atlas LISTEN tab's per-voice mixer: for one sound and one number of voices, each voice's instruments
+ * D2004, the Atlas LISTEN tab's per-voice mixer: for one sound and one number of voices, each voice's instruments
  * (the first in the voice's own seat, the others with it in unison, as a continuo's parts: ContinuoPart.from -1, always);
  * null for a voice keeps the sound's own. Only the Atlas page (src/atlas-listen) sets it: the game never does, so its sound is unchanged.
  */
@@ -285,7 +285,7 @@ export function patchIdFor(voice: number, count: number): PatchId | null {
   const mx = mixOf(voice, count);
   return mx ? mx[0] : ownPatchIdFor(voice, count);
 }
-/** Dnew-claude-atlas-listen-1: a voice's instrument on the sound itself (the Atlas mixer's apart). */
+/** D2004: a voice's instrument on the sound itself (the Atlas mixer's apart). */
 export function ownPatchIdFor(voice: number, count: number): PatchId | null {
   const by = byOf(voice, count);
   if (by) return by[0];

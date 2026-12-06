@@ -218,7 +218,7 @@ export class ListenEngine {
   }
 
   /**
-   * Dnew-claude-atlas-listen-1, the mixer: each voice's instruments (null: the sound's own), heard from here. Under a mix the band is
+   * D2004, the mixer: each voice's instruments (null: the sound's own), heard from here. Under a mix the band is
    * the live band (a recording holds the sound's own line-up only).
    */
   async setMix(voices: readonly (readonly PatchId[] | null)[] | null): Promise<void> {

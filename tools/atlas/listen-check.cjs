@@ -2,7 +2,7 @@
 // (window.__atlasListen) played into an OfflineAudioContext for SECONDS, for each piece × sound. Each clip must be non-silent and
 // pitched (most 40 ms windows periodic: normalised autocorrelation peak ≥ 0.5 at a lag between 40 Hz and 2 kHz).
 // usage: node tools/atlas/listen-check.cjs [dir=docs/catalogue/atlas/listen] [sounds=chip,sid64,analog] [pieces=wtc1f01,inv01,chor001] [mix=JSON]
-// (mix, Dnew-claude-atlas-listen-1: the mixer's voices, e.g. '[["c2Flute","c2Bandolim"],null,null,null]', set before ▶.)
+// (mix, D2004: the mixer's voices, e.g. '[["c2Flute","c2Bandolim"],null,null,null]', set before ▶.)
 const { chromium } = require('playwright');
 const http = require('http');
 const fs = require('fs');

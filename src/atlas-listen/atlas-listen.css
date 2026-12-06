@@ -32,7 +32,7 @@ html, body { margin: 0; background: #0b0d18; color: #e8e6f0; font-family: "Press
   .al-player h2 { font-size: 13px; }
   .al-bpm { min-width: 0; }
 }
-/* Dnew-claude-atlas-listen-1: each voice named by its instrument (the hand small beneath); the mixer, a glass strip (Tureck's brief): one column a voice in its ink. */
+/* D2004: each voice named by its instrument (the hand small beneath); the mixer, a glass strip (Tureck's brief): one column a voice in its ink. */
 .al-voices button { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 44px; }
 .al-hand { font-size: 7px; color: #8a91b4; }
 .al-row .al-mixdot { position: relative; width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.24); backdrop-filter: blur(10px); }
@@ -44,7 +44,7 @@ html, body { margin: 0; background: #0b0d18; color: #e8e6f0; font-family: "Press
 .al-strip button.on { color: #fff; background: color-mix(in srgb, var(--ink) 34%, transparent); border-color: var(--ink); }
 .al-glass .al-reset { width: 44px; text-align: center; font-size: 16px; align-self: flex-end; }
 .al-glass .al-reset:disabled { opacity: .3; cursor: default; }
-/* Dnew-claude-atlas-listen-2: the seek bar, thumb-sized: a 48 px band takes the finger, a 12 px track, a 28 px handle. */
+/* D2005: the seek bar, thumb-sized: a 48 px band takes the finger, a 12 px track, a 28 px handle. */
 .al-map .ls-map { height: 56px; margin: 0; }
 .al-seek { position: relative; height: 48px; margin: 6px 0 18px; touch-action: none; cursor: pointer; }
 .al-track { position: absolute; left: 0; right: 0; top: 18px; height: 12px; border-radius: 6px; background: #232a48; overflow: hidden; }

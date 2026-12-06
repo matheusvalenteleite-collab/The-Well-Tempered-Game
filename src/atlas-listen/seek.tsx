@@ -1,5 +1,5 @@
 /**
- * The Atlas LISTEN seek bar (Dnew-claude-atlas-listen-2): thumb-sized. The whole 48 px band takes the finger; the track shown is 12 px,
+ * The Atlas LISTEN seek bar (D2005): thumb-sized. The whole 48 px band takes the finger; the track shown is 12 px,
  * the handle 28 px; a tap jumps there, a drag shows the bar and jumps on release (as the game's map, ListenTransport.tsx).
  */
 import { useEffect, useRef, useState, type MutableRefObject, type PointerEvent as RPointerEvent } from "react";

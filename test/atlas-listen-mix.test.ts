@@ -1,5 +1,5 @@
 /**
- * The Atlas LISTEN mixer (Dnew-claude-atlas-listen-1): the game's sound untouched with no mix; a mix gives a voice its instruments
+ * The Atlas LISTEN mixer (D2004): the game's sound untouched with no mix; a mix gives a voice its instruments
  * (the first in its seat, the others joined in unison); the choices are the sound's own instruments that can play the voice.
  */
 import { test } from "node:test";
