@@ -193,6 +193,8 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv599": [4],
   "bwv615": [3],
   "bwv616": [1],
+  // D1845: BWV 618-644: band-only notes beside a line (620, 627, 630, 632, 640).
+  "bwv620": [2], "bwv627": [2], "bwv630": [2], "bwv632": [1, 2], "bwv640": [2],
   // D1117: BWV 582: the chord notes in short voices of their own, and the tenor's second line in variation 20 (left/v14).
   "bwv582": [0, 1, 2, 3],
   // D1144: the St Anne prelude: a chord's fifth manual note, a band-only note of the line nearest it (bwv552-1-voices.json's 10 + a line).

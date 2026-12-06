@@ -26,7 +26,7 @@ test("D1672: counts per family and in all", () => {
   assert.deepEqual(["keyboard", "organ", "concertos", "vocal", "learned"].map(n), [60, 35, 15, 3, 13]);
   assert.equal(n("trio"), 7); // D1703: BWV 525-530 and 1039
   assert.equal(fams.reduce((a, f) => a + f.nWorks, 0), 133);
-  assert.equal(fams.reduce((a, f) => a + f.nPieces, 0), 353);
+  assert.equal(fams.reduce((a, f) => a + f.nPieces, 0), 380) // D1845: and BWV 618-644;
 });
 
 test("D1673: the Orgelbüchlein is one work; the Mass is one work in four parts", () => {
