@@ -1,0 +1,34 @@
+[
+ {
+  "id": 518,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=518",
+  "title": "Suite 4 for Cello Solo",
+  "opus": "BWV1010",
+  "source": "Schirmer, 1916",
+  "license": "Public Domain",
+  "maintainer": "Andreas Scherer andreas_mutopia",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1010/bwv1010/bwv1010-lys.zip",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1010/bwv1010/bwv1010-mids.zip"
+  ],
+  "kept": [
+   "bwv1010-lys/bwv1010.ly",
+   "bwv1010-lys/bwv1010_courante.ly",
+   "bwv1010-lys/bwv1010_bourree_i.ly",
+   "bwv1010-lys/bwv1010_gigue.ly",
+   "bwv1010-lys/bwv1010_prelude.ly",
+   "bwv1010-lys/bwv1010_sarabande.ly",
+   "bwv1010-lys/bwv1010-viola.ly",
+   "bwv1010-lys/bwv1010_allemande.ly",
+   "bwv1010-lys/bwv1010_bourree_ii.ly",
+   "bwv1010-lys/header.ily",
+   "bwv1010-1.mid",
+   "bwv1010-3.mid",
+   "bwv1010-6.mid",
+   "bwv1010-5.mid",
+   "bwv1010-4.mid",
+   "bwv1010.mid",
+   "bwv1010-2.mid"
+  ]
+ }
+]

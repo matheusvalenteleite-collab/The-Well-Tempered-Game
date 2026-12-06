@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1468,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1468",
+  "title": "BWV 1005",
+  "opus": "BWV 1005",
+  "source": "Bach-Gesellschaft Edition 1879 Band 27.1",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1005/bwv-1005_4/bwv-1005_4.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1005/bwv-1005_4/bwv-1005_4.mid"
+  ],
+  "kept": [
+   "bwv-1005_4.ly",
+   "bwv-1005_4.mid"
+  ]
+ }
+]

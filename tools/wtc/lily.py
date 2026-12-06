@@ -1013,7 +1013,7 @@ class Parser:
             self._modal_transpose(a, b, scale, body, t.line)
             return Fixed(body)
         if c == "repeat":
-            kind = self.expect("word").value
+            kind = self.expect("str" if self.at("str") else "word").value  # Mutopia writes \repeat "volta" 2
             count = int(self.expect("num").value)
             body = self.parse_music()
             alts = []

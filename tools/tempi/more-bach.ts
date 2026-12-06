@@ -74,6 +74,10 @@ const REFERENCE: Record<string, number> = {
   // ♩ = 112; II Andante 3/4 at ♩ = 60 (the semiquavers of the right hand about 4 a second); III Presto 2/2 at 𝅗𝅥 = 88. Harpsichordists take about these.
   // D1680: Toccata in F-sharp minor, BWV 910 (editorial, quarter notes a minute; the print marks no tempo).
   bwv910: 80,
+  // D1943: Applicatio, BWV 994 (editorial; the print marks no tempo).
+  bwv994: 92,
+  // D1944: Lute Suite BWV 997 (editorial; the print marks 60 and 100 for the first two, no more; 6/8 and 3/4 movements by the dotted or written pulse).
+  "bwv997-1": 60, "bwv997-2": 66, "bwv997-3": 56, "bwv997-4": 84, "bwv997-5": 84,
   // D1681: batch 2's other keyboard pieces (editorial, quarter notes a minute; the prints mark none; 3/8 and 9/8 pieces by the dotted pulse).
   "bwv924": 72,
   "bwv926": 88,
@@ -107,6 +111,16 @@ const REFERENCE: Record<string, number> = {
   // 529 I Allegro ♩ = 120, II Largo 6/8 at ♪ = 126, III Allegro 2/4 at ♩ = 120). Organists take about these.
   "bwv525-1": 100, "bwv525-2": 54, "bwv525-3": 126, "bwv1039-1": 63, "bwv1039-2": 120, "bwv1039-3": 56, "bwv1039-4": 168,
   "bwv528-1": 120, "bwv528-2": 60, "bwv528-3": 132,
+  // D1865: Partita 1 for solo violin, BWV 1002 (editorial, quarter notes a minute; the print marks none; the Mutopia MIDI's 32, 76, 130, 109, 55, 140, 140, 160 are a typesetter's placeholders; the 9/8 Borea by its dotted pulse ♩. = 60).
+  // D1866: Sonata 1 for solo violin, BWV 1001 (editorial; the print marks none; the 12/8 Siciliana and the 3/8 Presto by the dotted pulse).
+  "bwv1001-1": 48, "bwv1001-2": 84, "bwv1001-3": 54, "bwv1001-4": 80,
+  "bwv1003-1": 48, "bwv1003-2": 84, "bwv1003-3": 60, "bwv1003-4": 88,
+  "bwv1004-1": 80, "bwv1004-2": 72, "bwv1004-3": 56, "bwv1004-4": 66, "bwv1004-5": 60, // D1868, editorial guesses
+  "bwv1005-1": 48, "bwv1005-2": 80, "bwv1005-3": 46, "bwv1005-4": 100, // D1869, editorial guesses
+  "bwv1006-1": 100, "bwv1006-2": 66, "bwv1006-3": 104, "bwv1006-4": 120, "bwv1006-5": 120, "bwv1006-6": 108, "bwv1006-7": 100, "bwv1007-1": 80, "bwv1007-2": 70, "bwv1007-3": 80, "bwv1007-4": 60, "bwv1007-5": 120, "bwv1007-6": 120, "bwv1007-7": 120, "bwv1008-1": 80, "bwv1008-2": 66, "bwv1008-3": 80, "bwv1008-4": 56, "bwv1008-5": 120, "bwv1008-6": 120, "bwv1008-7": 120, "bwv1009-1": 120, "bwv1009-2": 84, "bwv1009-3": 120, "bwv1009-4": 60, "bwv1009-5": 120, "bwv1009-6": 120, "bwv1010-1": 110, "bwv1010-2": 84, "bwv1010-3": 100, "bwv1010-4": 60, "bwv1010-5": 120, "bwv1010-6": 120, "bwv1010-7": 120, "bwv1011-1": 80, "bwv1011-2": 84, "bwv1011-3": 96, "bwv1011-4": 56, "bwv1011-5": 120, "bwv1011-6": 120, "bwv1011-7": 120, "bwv1012-1": 100, "bwv1012-2": 70, "bwv1012-3": 100, "bwv1012-4": 56, "bwv1012-5": 120, "bwv1012-6": 120, "bwv1012-7": 120, "bwv1030-1": 68, "bwv1030-2": 60, "bwv1030-3": 120, "bwv1017-1": 52, "bwv1017-2": 112, "bwv1017-3": 54, "bwv1017-4": 100, // D1872/D1876, editorial guesses (the print's MIDI tempi, 60/140/80, are placeholders)
+  //  // D1871, the typesetter's MIDI tempi (editorial; the print marks none; quarter notes a minute)
+  // D1870, editorial guesses (quarter notes a minute; the print marks none)
+  "bwv1002-1": 60, "bwv1002-2": 72, "bwv1002-3": 120, "bwv1002-4": 100, "bwv1002-5": 56, "bwv1002-6": 90, "bwv1002-7": 84, "bwv1002-8": 96,
   // D1703: BWV 526 (Vivace ♩ 120, Largo 54, Allegro 132), 527 (Andante 72, Adagio e dolce 6/8 60, Vivace 96), 530 (Vivace 120, Lento 6/8 60, Allegro 126), editorial.
   "bwv526-1": 120, "bwv526-2": 54, "bwv526-3": 132, "bwv527-1": 72, "bwv527-2": 60, "bwv527-3": 96, "bwv530-1": 120, "bwv530-2": 60, "bwv530-3": 126,
   "bwv529-1": 120, "bwv529-2": 63, "bwv529-3": 120,

@@ -1311,6 +1311,303 @@ const BATCH2_MUTOPIA: Spec[] = [
   })),
 ];
 
+
+/**
+ * D1865: the solo-violin Partita No. 1 in B minor, BWV 1002 (batch 4b), all eight movements (four dances, each followed by its Double), from the
+ * Mutopia Project's LilyPond (Erik Sandberg, from the autograph, public domain; data/sources/bach-1002/SOURCE.md). The double stops are the
+ * LilyPond's own chords (the band's divisi, D363); nothing is added.
+ */
+const BWV1002_MOVEMENTS: [string, string][] = [
+  ["Allemanda", "violin.mid"], ["Double", "violin-1.mid"], ["Corrente", "violin-2.mid"], ["Double (Presto)", "violin-3.mid"],
+  ["Sarabande", "violin-4.mid"], ["Double", "violin-5.mid"], ["Tempo di Borea", "violin-6.mid"], ["Double", "violin-7.mid"],
+];
+// Repeats read from the .ly skeletons (D1865): a = first section's last bar (the first ending where there are two), b = last bar, c = the second section's first bar, P = the pickup in ticks (tpq 1920).
+const BWV1002_REPEATS: Spec["repeats"][] = [
+  [{ fromBar: 0, toBar: 12, upbeat: 480 }, { fromBar: 14, toBar: 25, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 12, upbeat: 480 }, { fromBar: 13, toBar: 24, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 32, upbeat: 960 }, { fromBar: 33, toBar: 80, upbeat: 960, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 32, upbeat: 480 }, { fromBar: 33, toBar: 80, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 1, toBar: 8 }, { fromBar: 10, toBar: 33 }],
+  [{ fromBar: 1, toBar: 8 }, { fromBar: 10, toBar: 33 }],
+  [{ fromBar: 0, toBar: 20, upbeat: 1920 }, { fromBar: 21, toBar: 68, upbeat: 1920, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 20, upbeat: 2880 }, { fromBar: 21, toBar: 68, upbeat: 2880, fromUpbeat: true }],
+];
+const BWV1002: Spec[] = BWV1002_MOVEMENTS.map(([name, mid], i): Spec => ({
+  repeats: BWV1002_REPEATS[i],
+  id: `bwv1002-${i + 1}`, collection: "keyboard", number: 1100 + i, title: `Partita No. 1 in B minor for solo violin, BWV 1002: ${name}`,
+  short: `PARTITA 1002 ${["ALLEMANDA", "DOUBLE", "CORRENTE", "DOUBLE", "SARABANDE", "DOUBLE", "BOREA", "DOUBLE"][i]}`, bwv: `1002/${i + 1}`, key: "b", dir: "bach-1002", mutopia: 180,
+  lyDir: "mutopia/180/partita-1-lys", ly: `${i + 1}-violin.ly`, score: 0, mid, lyVoices: ["A|B"], voiceNames: ["Violin"], entries: false, keepOrnaments: true,
+  credit: PD_MUT("ERIK SANDBERG", "THE AUTOGRAPH"),
+}));
+
+/**
+ * D1866: SONATA NO. 1 IN G MINOR FOR SOLO VIOLIN, BWV 1001, four movements (MORE only), from Mutopia's CC BY-SA LilyPond typeset by Hajo Dezelski from the
+ * Bach-Gesellschaft edition (1879, Band 27.1). One staff each; the fugue's chords are the band's divisi (D363). Only the Presto has repeats (bars 1-54, 55-136).
+ */
+const BWV1001_MOVEMENTS: [string, number, string, string, string, Spec["repeats"]?][] = [
+  ["Adagio", 1429, "bwv-1001_1", "ADAGIO", "g"], ["Fuga", 1438, "bwv-1001_2", "FUGA", "g"], ["Siciliana", 1448, "bwv-1001_3", "SICILIANA", "g"],
+  ["Presto", 1439, "bwv-1001_4", "PRESTO", "g", [{ fromBar: 1, toBar: 54 }, { fromBar: 55, toBar: 136 }]],
+];
+const BWV1001: Spec[] = BWV1001_MOVEMENTS.map(([name, mid, file, sh, key, repeats], i) => mutOne({
+  id: `bwv1001-${i + 1}`, collection: "keyboard", number: 1110 + i, title: `Sonata No. 1 in G minor for solo violin, BWV 1001: ${name}`, short: `SONATA 1001 ${sh}`,
+  bwv: `1001/${i + 1}`, key, dir: "bach-1001", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}.ly`, mid: `${file}.mid`, voices: ["staff1"], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(repeats ? { repeats } : {}),
+}));
+
+const BWV1003_ANDANTE_REPEATS: Spec["repeats"] = [{ fromBar: 1, toBar: 11 }, { fromBar: 14, toBar: 28 }];
+const BWV1003_ALLEGRO_REPEATS: Spec["repeats"] = [{ fromBar: 1, toBar: 24 }, { fromBar: 25, toBar: 58 }];
+/**
+ * D1867: SONATA NO. 2 IN A MINOR FOR SOLO VIOLIN, BWV 1003, four movements (MORE only), from Mutopia's CC BY-SA LilyPond typeset by Hajo Dezelski from the
+ * Bach-Gesellschaft edition (1879, Band 27.1). One staff each; the chords and the fugue's other voices are the band's divisi (D363). The Andante and the
+ * Allegro have repeats (the Andante's first endings are inside the replayed span).
+ */
+const BWV1003_MOVEMENTS: [string, number, string, string, string, Spec["repeats"]?][] = [
+  ["Grave", 1449, "bwv-1003_1", "GRAVE", "a"], ["Fuga", 1455, "bwv-1003_2", "FUGA", "a"], ["Andante", 1456, "bwv-1003_3", "ANDANTE", "C", BWV1003_ANDANTE_REPEATS],
+  ["Allegro", 1457, "bwv-1003_4", "ALLEGRO", "a", BWV1003_ALLEGRO_REPEATS],
+];
+const BWV1003: Spec[] = BWV1003_MOVEMENTS.map(([name, mid, file, sh, key, repeats], i) => mutOne({
+  id: `bwv1003-${i + 1}`, collection: "keyboard", number: 1120 + i, title: `Sonata No. 2 in A minor for solo violin, BWV 1003: ${name}`, short: `SONATA 1003 ${sh}`,
+  bwv: `1003/${i + 1}`, key, dir: "bach-1003", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}${mid === 1456 ? "-seq" : ""}.ly`, mid: `${file}.mid`, voices: ["staff1"], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(repeats ? { repeats } : {}),
+}));
+
+/**
+ * D1868: PARTITA NO. 2 IN D MINOR FOR SOLO VIOLIN, BWV 1004, five movements (MORE only; the Ciaccona is the fifth), from Mutopia's CC BY-SA LilyPond
+ * typeset by Hajo Dezelski from the Bach-Gesellschaft edition (1879, Band 27.1). One staff each; the chords are the band's divisi (D363). The Allemanda,
+ * Corrente, Sarabanda and Giga repeat each half; the Sarabanda's second half has two endings (its `-seq` copy plays both in sequence, as for BWV 1003).
+ */
+const BWV1004_MOVEMENTS: [string, number, string, string][] = [
+  ["Allemanda", 1423, "bwv-1004_1", "ALLEMANDA"], ["Corrente", 1424, "bwv-1004_2", "CORRENTE"], ["Sarabanda", 1427, "bwv-1004_3_sarabanda", "SARABANDA"],
+  ["Giga", 1428, "bwv-1004_4_giga", "GIGA"], ["Ciaccona", 1426, "bwv-1004_5", "CIACCONA"],
+];
+// Allemanda, Corrente, Giga: each half repeated, the second half's pickup sits in the first half's last bar (as in BWV1002). Sarabanda: only the written repeat sign after bar 8 is applied (its second part is a nested volta with alternatives in the .ly that I could not reconcile with the print, so it plays once; see SOURCE.md). Ciaccona: none.
+const BWV1004_REPEATS: Spec["repeats"][] = [
+  [{ fromBar: 0, toBar: 16, upbeat: 480 }, { fromBar: 17, toBar: 32, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 24, upbeat: 480 }, { fromBar: 25, toBar: 54, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 1, toBar: 8 }],
+  [{ fromBar: 0, toBar: 20, upbeat: 960 }, { fromBar: 21, toBar: 40, upbeat: 960, fromUpbeat: true }],
+  [],
+];
+const BWV1004: Spec[] = BWV1004_MOVEMENTS.map(([name, mid, file, sh], i) => mutOne({
+  id: `bwv1004-${i + 1}`, collection: "keyboard", number: 1130 + i, title: `Partita No. 2 in D minor for solo violin, BWV 1004: ${name}`, short: `PARTITA 1004 ${sh}`,
+  bwv: `1004/${i + 1}`, key: "d", dir: "bach-1004", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}${mid === 1427 ? "-seq" : ""}.ly`, mid: `${file}.mid`, voices: [mid === 1427 ? ":1|:2|" : mid === 1428 ? "|" : "staff1"], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(BWV1004_REPEATS[i]?.length ? { repeats: BWV1004_REPEATS[i] } : {}),
+}));
+/**
+ * D1869: SONATA NO. 3 IN C MAJOR FOR SOLO VIOLIN, BWV 1005, four movements (MORE only), from Mutopia's CC BY-SA LilyPond (Hajo Dezelski, Bach-Gesellschaft edition); the Allegro assai repeats each half.
+ */
+const BWV1005_MOVEMENTS: [string, number, string, string][] = [
+  ["Adagio", 1458, "bwv-1005_1", "ADAGIO"], ["Fuga", 1466, "bwv-1005_2", "FUGA"], ["Largo", 1467, "bwv-1005_3", "LARGO"], ["Allegro assai", 1468, "bwv-1005_4", "ALLEGRO ASSAI"],
+];
+const BWV1005: Spec[] = BWV1005_MOVEMENTS.map(([name, mid, file, sh], i) => mutOne({
+  id: `bwv1005-${i + 1}`, collection: "keyboard", number: 1140 + i, title: `Sonata No. 3 in C major for solo violin, BWV 1005: ${name}`, short: `SONATA 1005 ${sh}`,
+  bwv: `1005/${i + 1}`, key: "c", dir: "bach-1005", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}.ly`, mid: `${file}.mid`, voices: ["staff1"], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"),
+  ...(mid === 1468 ? { repeats: [{ fromBar: 1, toBar: 42 }, { fromBar: 43, toBar: 102 }] } : {}),
+}));
+
+/**
+ * D1870: PARTITA NO. 3 IN E MAJOR FOR SOLO VIOLIN, BWV 1006, seven movements (MORE only), from Mutopia's CC BY-SA LilyPond (Hajo Dezelski,
+ * Bach-Gesellschaft edition). Two or three LilyPond voices per staff fold into one staff; the chords and second voices are the band's divisi (D363).
+ * Every repeat sign in the print is applied (Loure, Menuets, Bourree and Gigue by halves, the Gavotte's opening strain); the Menuet I da capo is not written out.
+ */
+const BWV1006_MOVEMENTS: [string, number, string, string, string, Spec["repeats"]?][] = [
+  ["Preludio", 1469, "bwv-1006_1", "PRELUDIO", "staff1:1|staff1:2"],
+  ["Loure", 1470, "bwv-1006_2", "LOURE", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 12, upbeat: 2880 }, { fromBar: 13, toBar: 24, upbeat: 2880, fromUpbeat: true }]],
+  ["Gavotte en Rondeau", 1471, "bwv-1006_3", "GAVOTTE EN RONDEAU", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 9, upbeat: 3840 }]],
+  ["Menuet I", 1472, "bwv-1006_4", "MENUET I", "staff1:1|staff1:2|staff1:3", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 34 }]],
+  ["Menuet II", 1473, "bwv-1006_5", "MENUET II", "staff1:1|staff1:2", [{ fromBar: 1, toBar: 16 }, { fromBar: 17, toBar: 32 }]],
+  ["Bourr\u00e9e", 1474, "bwv-1006_6", "BOURR\u00c9E", "staff1", [{ fromBar: 0, toBar: 16, upbeat: 1920 }, { fromBar: 17, toBar: 36, upbeat: 1920, fromUpbeat: true }]],
+  ["Gigue", 1475, "bwv-1006_7", "GIGUE", "staff1", [{ fromBar: 0, toBar: 16, upbeat: 960 }, { fromBar: 17, toBar: 32, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1006: Spec[] = BWV1006_MOVEMENTS.map(([name, mid, file, sh, vid, repeats], i) => mutOne({
+  id: `bwv1006-${i + 1}`, collection: "keyboard", number: 1150 + i, title: `Partita No. 3 in E major for solo violin, BWV 1006: ${name}`, short: `PARTITA 1006 ${sh}`,
+  bwv: `1006/${i + 1}`, key: "e", dir: "bach-1006", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}.ly`, mid: `${file}.mid`, voices: [vid], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(repeats ? { repeats } : {}),
+}));
+
+
+/**
+ * D1871: SUITE NO. 1 IN G MAJOR FOR CELLO, BWV 1007, seven movements (MORE only), from Mutopia's public-domain LilyPond (one file, seven scores).
+ * The cello plays on its own: chords and the two-voice bars come in as the band's divisi (D363). Every repeat sign in the print is applied; the
+ * Menuet I da capo after Menuet II is not written out.
+ */
+const BWV1007_MOVEMENTS: [string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e9lude", "PR\u00c9LUDE"],
+  ["Allemande", "ALLEMANDE", [{ fromBar: 0, toBar: 16, upbeat: 480 }, { fromBar: 17, toBar: 32, upbeat: 480, fromUpbeat: true }]],
+  ["Courante", "COURANTE", [{ fromBar: 0, toBar: 18, upbeat: 960 }, { fromBar: 19, toBar: 42, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 16 }]],
+  ["Menuet I", "MENUET I", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 24 }]],
+  ["Menuet II", "MENUET II", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 24 }]],
+  ["Gigue", "GIGUE", [{ fromBar: 0, toBar: 12, upbeat: 960 }, { fromBar: 13, toBar: 34, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1007: Spec[] = BWV1007_MOVEMENTS.map(([name, sh, repeats], i) => mutOne({
+  id: `bwv1007-${i + 1}`, collection: "keyboard", number: 1160 + i, title: `Suite No. 1 in G major for cello, BWV 1007: ${name}`, short: `SUITE 1007 ${sh}`,
+  bwv: `1007/${i + 1}`, key: "G", dir: "bach-1007", mutopia: 517, lyDir: "mutopia/517", ly: "bwv1007-once/bwv1007.ly", score: i, voices: ["staff1"], names: ["Cello"],
+  credit: PD_MUT("ANDREAS SCHERER", "THE SCHIRMER EDITION (1916)"), ...(repeats ? { repeats } : {}),
+}));
+
+
+/**
+ * D1872: SUITE NO. 2 IN D MINOR FOR CELLO, BWV 1008, seven movements (MORE only), from Mutopia's CC BY-SA LilyPond (Hajo Dezelski, Bach-Gesellschaft
+ * edition, one file, seven scores). Chords and two-voice bars are the band's divisi (D363). Every repeat sign in the print is applied; the Menuet I
+ * da capo after Menuet II is not written out.
+ */
+const BWV1008_MOVEMENTS: [string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e9lude", "PR\u00c9LUDE"],
+  ["Allemande", "ALLEMANDE", [{ fromBar: 0, toBar: 12, upbeat: 480 }, { fromBar: 13, toBar: 24, upbeat: 480, fromUpbeat: true }]],
+  ["Courante", "COURANTE", [{ fromBar: 0, toBar: 16, upbeat: 480 }, { fromBar: 17, toBar: 32, upbeat: 480, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", [{ fromBar: 1, toBar: 12 }, { fromBar: 13, toBar: 28 }]],
+  ["Menuet I", "MENUET I", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 24 }]],
+  ["Menuet II", "MENUET II", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 24 }]],
+  ["Gigue", "GIGUE", [{ fromBar: 0, toBar: 32, upbeat: 960 }, { fromBar: 33, toBar: 76, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1008: Spec[] = BWV1008_MOVEMENTS.map(([name, sh, repeats], i) => mutOne({
+  id: `bwv1008-${i + 1}`, collection: "keyboard", number: 1167 + i, title: `Suite No. 2 in D minor for cello, BWV 1008: ${name}`, short: `SUITE 1008 ${sh}`,
+  bwv: `1008/${i + 1}`, key: i === 5 ? "D" : "d", dir: "bach-1008", mutopia: 1487, lyDir: "mutopia/1487", ly: "bwv1008-once/bwv1008.ly", score: i, voices: ["staff1"], names: ["Cello"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(repeats ? { repeats } : {}),
+}));
+
+
+/**
+ * D1873: SUITE NO. 3 IN C MAJOR FOR CELLO, BWV 1009, six movements (MORE only), from Mutopia's public-domain LilyPond (one file, six scores; the
+ * Bourr\u00e9es I and II share one score, played as one movement). Chords and two-voice bars are the band's divisi (D363). Every repeat sign in the
+ * print is applied; the Bourr\u00e9e I da capo after Bourr\u00e9e II is not written out.
+ */
+const BWV1009_MOVEMENTS: [string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e9lude", "PR\u00c9LUDE"],
+  ["Allemande", "ALLEMANDE", [{ fromBar: 0, toBar: 12, upbeat: 1440 }, { fromBar: 13, toBar: 24, upbeat: 1440, fromUpbeat: true }]],
+  ["Courante", "COURANTE", [{ fromBar: 0, toBar: 40, upbeat: 960 }, { fromBar: 41, toBar: 84, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 24 }]],
+  ["Bourr\u00e9e I and II", "BOURR\u00c9E I-II", [
+    { fromBar: 0, toBar: 8, upbeat: 1920 }, { fromBar: 9, toBar: 28, upbeat: 1920, fromUpbeat: true },
+    { fromBar: 29, toBar: 36, upbeat: 1920, fromUpbeat: true }, { fromBar: 37, toBar: 52, upbeat: 1920, fromUpbeat: true },
+  ]],
+  ["Gigue", "GIGUE", [{ fromBar: 0, toBar: 48, upbeat: 960 }, { fromBar: 49, toBar: 108, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1009: Spec[] = BWV1009_MOVEMENTS.map(([name, sh, repeats], i) => mutOne({
+  id: `bwv1009-${i + 1}`, collection: "keyboard", number: 1174 + i, title: `Suite No. 3 in C major for cello, BWV 1009: ${name}`, short: `SUITE 1009 ${sh}`,
+  bwv: `1009/${i + 1}`, key: "C", dir: "bach-1009", mutopia: 890, lyDir: "mutopia/890", ly: "bwv1009-once/cellosuite3.ly", score: i, voices: ["staff1"], names: ["Cello"],
+  credit: PD_MUT("STELIOS SAMELIS", "THE BACH-GESELLSCHAFT EDITION"), ...(repeats ? { repeats } : {}),
+}));
+
+
+const BWV1010_MOVEMENTS: [string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e4ludium", "PR\u00c4LUDIUM"],
+  ["Allemande", "ALLEMANDE", [{ fromBar: 0, toBar: 16, upbeat: 960 }, { fromBar: 17, toBar: 40, upbeat: 960, fromUpbeat: true }]],
+  ["Courante", "COURANTE", [{ fromBar: 0, toBar: 26, upbeat: 960 }, { fromBar: 27, toBar: 64, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", [{ fromBar: 1, toBar: 12 }, { fromBar: 13, toBar: 32 }]],
+  ["Bourr\u00e9e I", "BOURR\u00c9E I", [{ fromBar: 0, toBar: 12, upbeat: 1920 }, { fromBar: 13, toBar: 48, upbeat: 1920, fromUpbeat: true }]],
+  ["Bourr\u00e9e II", "BOURR\u00c9E II", [{ fromBar: 0, toBar: 4, upbeat: 1920 }, { fromBar: 5, toBar: 12, upbeat: 1920, fromUpbeat: true }]],
+  ["Gigue", "GIGUE", [{ fromBar: 0, toBar: 10, upbeat: 960 }, { fromBar: 11, toBar: 42, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1010: Spec[] = BWV1010_MOVEMENTS.map(([name, sh, repeats], i) => mutOne({
+  id: `bwv1010-${i + 1}`, collection: "keyboard", number: 1180 + i, title: `Suite No. 4 in E-flat major for cello, BWV 1010: ${name}`, short: `SUITE 1010 ${sh}`,
+  bwv: `1010/${i + 1}`, key: "Eb", dir: "bach-1010", mutopia: 518, lyDir: "mutopia/518", ly: "bwv1010-once/bwv1010.ly", score: i, voices: ["staff1"], names: ["Cello"],
+  credit: PD_MUT("ANDREAS SCHERER", "THE SCHIRMER EDITION (1916)"), ...(repeats ? { repeats } : {}),
+}));
+
+const BWV1011_MOVEMENTS: [string, string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e4ludium", "PR\u00c4LUDIUM", ":1|:2|"],
+  ["Allemande", "ALLEMANDE", ":1|:2|", [{ fromBar: 0, toBar: 18, upbeat: 960 }, { fromBar: 19, toBar: 36, upbeat: 960, fromUpbeat: true }]],
+  ["Courante", "COURANTE", ":1|:2|", [{ fromBar: 0, toBar: 12, upbeat: 960 }, { fromBar: 13, toBar: 24, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", "|", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 20 }]],
+  ["Gavotte I", "GAVOTTE I", ":1|:2|", [{ fromBar: 0, toBar: 12, upbeat: 1920 }, { fromBar: 13, toBar: 36, upbeat: 1920, fromUpbeat: true }]],
+  ["Gavotte II", "GAVOTTE II", "|", [{ fromBar: 0, toBar: 4, upbeat: 1920 }, { fromBar: 5, toBar: 22, upbeat: 1920, fromUpbeat: true }]],
+  ["Gigue", "GIGUE", "|", [{ fromBar: 0, toBar: 24, upbeat: 960 }, { fromBar: 25, toBar: 72, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1011: Spec[] = BWV1011_MOVEMENTS.map(([name, sh, v, repeats], i) => mutOne({
+  id: `bwv1011-${i + 1}`, collection: "keyboard", number: 1187 + i, title: `Suite No. 5 in C minor for cello, BWV 1011: ${name}`, short: `SUITE 1011 ${sh}`,
+  bwv: `1011/${i + 1}`, key: "c", dir: "bach-1011", mutopia: 2219, lyDir: "mutopia/2219", ly: "bwv1011-once/bwv1011.ly", score: i, voices: [v], names: ["Cello"],
+  credit: PD_MUT("HAJO DEZELSKI", "THE WERNER ICKING ARCHIVE EDITION"), ...(repeats ? { repeats } : {}),
+}));
+
+/** D1876: Suite No. 6 in D major for cello, BWV 1012, seven Mutopia files (one per movement; CC BY-SA 3.0, Hajo Dezelski, Bach-Gesellschaft Edition 1879), repeats once as printed. */
+const BWV1012_MOVEMENTS: [string, string, number, string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e4ludium", "PR\u00c4LUDIUM", 1494, "bwv-1012-1.ly", "staff1:1|staff1:2"],
+  ["Allemande", "ALLEMANDE", 1503, "bwv-1012-2.ly", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 8, upbeat: 480 }, { fromBar: 9, toBar: 21, upbeat: 480, fromUpbeat: true }]],
+  ["Courante", "COURANTE", 1504, "bwv-1012-3.ly", "staff1", [{ fromBar: 0, toBar: 28, upbeat: 960 }, { fromBar: 29, toBar: 73, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", 1505, "bwv-1012-4.ly", "staff1:1|staff1:2|staff1:3", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 32 }]],
+  ["Gavotte I", "GAVOTTE I", 1506, "bwv-1012-5-1.ly", "staff1:1|staff1:2|staff1:3", [{ fromBar: 0, toBar: 8, upbeat: 3840 }, { fromBar: 9, toBar: 29, upbeat: 3840, fromUpbeat: true }]],
+  ["Gavotte II", "GAVOTTE II", 1507, "bwv-1012-5-2.ly", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 4, upbeat: 3840 }, { fromBar: 5, toBar: 25, upbeat: 3840, fromUpbeat: true }]],
+  ["Gigue", "GIGUE", 1508, "bwv-1012-6.ly", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 28, upbeat: 960 }, { fromBar: 29, toBar: 69, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1012: Spec[] = BWV1012_MOVEMENTS.map(([name, sh, mid, ly, v, repeats], i) => mutOne({
+  id: `bwv1012-${i + 1}`, collection: "keyboard", number: 1194 + i, title: `Suite No. 6 in D major for cello, BWV 1012: ${name}`, short: `SUITE 1012 ${sh}`,
+  bwv: `1012/${i + 1}`, key: "D", dir: "bach-1012", mutopia: mid, lyDir: `mutopia/${mid}`, ly, score: 0, voices: [v], names: ["Cello"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879, BAND 27)"), ...(repeats ? { repeats } : {}),
+}));
+
+/**
+ * D1877: BWV 1030, Sonata in B minor for flute and harpsichord obbligato (three movements), Mutopia 645 (Urs Metzger, from the autograph, Public Domain): one
+ * LilyPond file (`score.ly`) with five scores (the Andante; the Largo e dolce for layout and again unfolded for MIDI; the Presto; the Presto with a metronome staff).
+ * Lines: the flute, the harpsichord's right and left hand; extra voices go to the band (D363). The repeats (the Largo's and the Presto's) are written with
+ * alternative endings: read unfolded, always played (`unfold`, as D1120), so no ending is left out and none added.
+ */
+const BWV1030_MOVEMENTS: [string, string, number][] = [["Andante", "ANDANTE", 0], ["Largo e dolce", "LARGO E DOLCE", 1], ["Presto", "PRESTO", 3]];
+const BWV1030: Spec[] = BWV1030_MOVEMENTS.map(([name, sh, score], i) => ({
+  ...mutOne({
+    id: `bwv1030-${i + 1}`, collection: "keyboard", number: 1201 + i, title: `Sonata in B minor for flute and harpsichord, BWV 1030: ${name}`, short: `FLUTE SONATA 1030 ${sh}`,
+    bwv: `1030/${i + 1}`, key: i === 1 ? "D" : "b", dir: "bach-1030", mutopia: 645, lyDir: "mutopia/645", ly: "score.ly", score, voices: ["flute", "treble", "bass"], names: ["Flute", "Harpsichord, right hand", "Harpsichord, left hand"],
+    credit: PD_MUT("URS METZGER", "THE AUTOGRAPH"),
+  }),
+  ...(i > 0 ? { unfold: true as const } : {}),
+}));
+
+
+/**
+ * D1878: BWV 1017, Sonata No. 4 in C minor for violin and harpsichord obbligato (four movements: Siciliano, Allegro, Adagio, Allegro), Mutopia 1733 (Ryan Prince, from
+ * the Bach-Gesellschaft edition, Public Domain): one LilyPond file with four scores. Lines: the violin, the harpsichord's right and left hand; extra voices go to the band (D363).
+ * The Siciliano's and the last Allegro's repeats (written with alternative endings) are read unfolded, always played (`unfold`, as D1120): no ending left out, none added.
+ */
+const BWV1017_MOVEMENTS: [string, string, string, string[]][] = [
+  ["Siciliano", "SICILIANO", "c", ["Violino.", "RHOne", "LHOne"]], ["Allegro", "ALLEGRO", "c", ["staff1", "RHTwo", "LHTwo"]],
+  ["Adagio", "ADAGIO", "Eb", ["staff1", "RHTwo", "LHTwo"]], ["Allegro", "ALLEGRO II", "c", ["staff1", "RHTwo", "LHTwo"]],
+];
+const BWV1017: Spec[] = BWV1017_MOVEMENTS.map(([name, sh, key, v], i) => ({
+  ...mutOne({
+    id: `bwv1017-${i + 1}`, collection: "keyboard", number: 1204 + i, title: `Sonata No. 4 in C minor for violin and harpsichord, BWV 1017: ${name}`, short: `VIOLIN SONATA 1017 ${sh}`,
+    bwv: `1017/${i + 1}`, key, dir: "bach-1017", mutopia: 1733, lyDir: "mutopia/1733", ly: "bwv1017.ly", score: i, voices: v, names: ["Violin", "Harpsichord, right hand", "Harpsichord, left hand"],
+    credit: PD_MUT("RYAN PRINCE", "THE BACH-GESELLSCHAFT EDITION (BAND 9, 1860)"),
+  }),
+  ...(i === 0 || i === 3 ? { unfold: true as const } : {}),
+}));
+
+
+/**
+ * D1943: APPLICATIO, BWV 994 (the little keyboard piece in C major from Wilhelm Friedemann's Clavierbüchlein), Mutopia 66 (Allen Garvin, from the Bach-Gesellschaft edition,
+ * Public Domain): one score, two staves, two repeated halves (8 + 8 bars), read unfolded, always played (`unfold`, as D1120): no pass left out, none added.
+ */
+const BWV994: Spec[] = [{
+  ...mutOne({
+    id: "bwv994", collection: "keyboard", number: 1208, title: "Applicatio in C major, BWV 994", short: "APPLICATIO 994",
+    bwv: "994", key: "C", dir: "bach-994", mutopia: 66, lyDir: "mutopia/66", ly: "bach-applicatio.ly", score: 0, voices: ["upper", "lower"],
+    credit: PD_MUT("ALLEN GARVIN", "THE BACH-GESELLSCHAFT EDITION"),
+  }),
+  unfold: true as const,
+}];
+
+/**
+ * D1944: Suite in C minor for lute, BWV 997 (five movements: Prelude, Fuga, Sarabande, Gigue, Double), Mutopia 50-54 (David Megginson's guitar transcription in A minor,
+ * source edition not named, Public Domain). One staff each; the Sarabande, Gigue and Double have written repeats, read unfolded and always played (`unfold`, as D1120).
+ */
+const BWV997_MOVEMENTS: [string, string, string, string, string, string][] = [
+  ["Prelude", "PRELUDE", "50", "bwv997-01prelude", "GuitarStaff", "4/4"], ["Fuga", "FUGA", "51", "bwv997-02fuga", "TrebleStaff", "6/8"],
+  ["Sarabande", "SARABANDE", "52", "bwv997-03sarabande", "GuitarStaff", "3/4"], ["Gigue", "GIGUE", "53", "bwv997-04gigue", "GuitarStaff", "6/8"],
+  ["Double", "DOUBLE", "54", "bwv997-05double", "GuitarStaff", "6/8"],
+];
+const VOICES_997 = [["GuitarStaff"], ["treble|TrebleStaff|TrebleStaff/v1", "bass"], ["treble", "GuitarStaff"], ["GuitarStaff"], ["GuitarStaff"]];
+const NAMES_997 = [["Lute"], ["Lute, upper", "Lute, lower"], ["Lute, upper", "Lute, lower"], ["Lute"], ["Lute"]];
+const BWV997: Spec[] = BWV997_MOVEMENTS.map(([name, sh, mid, stem], i) => ({
+  ...mutOne({
+    id: `bwv997-${i + 1}`, collection: "keyboard", number: 1209 + i, title: `Suite in C minor for lute (in A minor), BWV 997: ${name}`, short: `LUTE SUITE 997 ${sh}`,
+    bwv: `997/${i + 1}`, key: "a", dir: "bach-997", mutopia: Number(mid), lyDir: `mutopia/${mid}`, ly: `${stem}.ly`, score: 0, voices: VOICES_997[i], names: NAMES_997[i],
+    credit: PD_MUT("DAVID MEGGINSON", "A GUITAR TRANSCRIPTION IN A MINOR, SOURCE EDITION NOT NAMED"),
+  }),
+  ...(i >= 2 ? { unfold: true as const } : {}),
+}));
+
+
 /**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
  * file (PDMX, score 764746, CC0; data/sources/bach-816/SOURCE.md). The file writes every repeat out (452 measures); each movement is put together
@@ -3397,7 +3694,7 @@ const ORGAN_PDMX: Spec[] = [
   }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_PDMX, ...ORGAN_CHORALES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BWV994, ...BWV997, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_PDMX, ...ORGAN_CHORALES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);
