@@ -30,3 +30,6 @@ Start the clip later than the first note onset trim; cut exactly at a bar line w
 - Pick the cut from bars.json (bar start times) so it lands on bar lines; Contrapunctus 3 runs about 3.3 s per bar.
 - AOF ids bwv1080-01..14; sounds seen: 1080-01 Berlin School, 1080-03 Tomita, 1080-09 Psych. GOLD: 988-05 Game Boy, 988-18 Psych, 988-25 Vocal Synth.
 
+
+## Page bug (6 Dec): "UNDEFINED" labels
+Cause: the template had `const G=[/*GLIMPSES*/];` and the fill step inserted a whole JSON list, giving `[[...]]`, so every `g.piece` etc. was undefined (rounds 1-5 all affected). Fixed: template is now `const G=/*GLIMPSES*/[];` and the fill replaces `/*GLIMPSES*/[]` with the list. Before each publish, load the filled page in headless Chromium and check that no figure's text contains "undefined" (scratchpad chk.cjs idea: list `figure` innerText).
