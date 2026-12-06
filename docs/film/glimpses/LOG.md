@@ -30,3 +30,8 @@ Pieces: WTC I f12 x1, Goldberg 13 x1, Invention 8 x1, Sinfonia 4 x1, Art of Fugu
 Contrapunctus 1 (Art of Fugue, BWV 1080-01), bars 1–8, 0:28, Berlin School, default stage, ♩72. Cut 0–28 s so it ends after bar 8 (on/after the later entries, per the 6 Dec cut rule). Checks: 932x430, 28.0 s, peak -4.0 dB, mean -20.1 dB, frames at 3/14/25 s real (270–340 KB), one frame inspected (game drawn, SUBJECT tags are the game's own). Caption kept to what the frame shows (no claim about the number of voices).
 Improvement tried: cut chosen from bar-start table (bars.json) before building, not from a guess; preview server restarted first (it dies between rounds; check :5310 at start).
 Tally update: Art of Fugue now x2 (C3 Tomita, C1 Berlin School); sound Berlin School added. Still to show: Game Boy / Psych Goldberg, a suite, trio sonata, plucked/brass sound, major prelude. G5 re-cut still owed.
+
+## G7 — 6 Dec, 11:20 (Madrid)
+Goldberg Variations, Variation 5 (BWV 988-05), bars 1–16 of 32, 0:32, Game Boy sound, ♩90. Cut 0–32.15 s: two whole 8-bar phrases, ending on a phrase boundary (bar 17 start). Checks: 932x430, 32.15 s, peak -4.7 dB, mean -18.6 dB, frames at 3/16/29 s real (320–390 KB), one frame inspected (game drawn, scale figures visible). Page chk: no "undefined", no errors.
+Improvement tried: preview server started with `setsid nohup` so it survives between commands (it died again at the start of this round; check :5310 first, restart if 000).
+Tally: Goldberg x2 (13 Super 16-bit, 5 Game Boy); sound Game Boy added. Still to show: Psych, a suite, trio sonata, plucked/brass sound, major prelude. G5 re-cut still owed. Caption wording is mine and unverified by ear beyond the frame; kept modest.
