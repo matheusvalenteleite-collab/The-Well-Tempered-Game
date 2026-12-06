@@ -3,13 +3,21 @@
 // mapping each "samples/…" or "recorded/…" path to [pack, offset, length] (src/atlas-listen/assets.ts reads them).
 // MP3 only (the page sets the game's wire to MP3); Opus/AAC copies and Ogg left out. Left out on purpose:
 //   recorded/popchoir (145 MB: POP CHOIR's band falls back to the live band), recorded/bwv232-04's -phone mixes (a computer page).
-// Deterministic: files in sorted order, no dates. usage: node tools/atlas/listen-packs.mjs [out=docs/catalogue/atlas/listen]
+// Scope (coordinator, 6 Dec): only a few sampled sounds ship (SHIPPED below: HARPSICHORD, GRAND PIANO, CHAMBER ORGAN, STRING
+// CONSORT); every other sampled sound and every recorded band falls back (synth / live band). `--all` packs everything (the later job).
+// Deterministic: files in sorted order, no dates. usage: node tools/atlas/listen-packs.mjs [out=docs/catalogue/atlas/listen] [--all]
 import fs from "node:fs";
 import path from "node:path";
-const out = path.resolve(process.argv[2] || "docs/catalogue/atlas/listen");
+const args = process.argv.slice(2);
+const ALL = args.includes("--all");
+const out = path.resolve(args.find((a) => !a.startsWith("--")) || "docs/catalogue/atlas/listen");
+export const SHIPPED = ["harpsichord", "harpsichordRel", "grand", "pipeOrgan", "pipePedal"]
+  .concat(["violin", "viola", "cello"].flatMap((i) => ["Solo", "SoloPp", "SoloFf", "Stac", "Pizz"].map((k) => i + k)))
+  .map((d) => `samples/${d}/`);
 const MAX = 14 * 1024 * 1024;
 const SKIP_EXT = new Set([".webm", ".m4a", ".ogg"]);
 const keep = (rel) => {
+  if (!ALL && !SHIPPED.some((d) => rel.startsWith(d))) return false;
   if (SKIP_EXT.has(path.extname(rel))) return rel.startsWith("recorded/wtc1f02/"); // DDSP STRINGS' band is Ogg only
   if (rel.startsWith("recorded/popchoir/")) return false;
   if (rel.startsWith("recorded/bwv232-04/") && rel.endsWith("-phone.mp3")) return false;

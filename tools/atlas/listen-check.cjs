@@ -80,14 +80,14 @@ function judge(L) {
       let s = '';
       for (let j = 0; j < u8.length; j += 0x8000) s += String.fromCharCode(...u8.subarray(j, j + 0x8000));
       const pk = window.__atlasPacks || { hits: [], misses: [] };
-      return { piece: e.f.id, sound: e.sound, hits: pk.hits.length, misses: [...new Set(pk.misses)].slice(0, 5), pcm: btoa(s) };
+      return { piece: e.f.id, sound: e.sound, hits: pk.hits.length, dirs: [...new Set(pk.hits.map((k) => k.split('/').slice(0, 2).join('/')))], misses: [...new Set(pk.misses)].slice(0, 5), pcm: btoa(s) };
     }, [id, sound, SR, SECONDS]).catch((err) => ({ error: String(err) }));
     if (r.error) { console.log(id, sound, 'ERROR', r.error); bad++; await p.close(); continue; }
     const L = new Float32Array(Buffer.from(r.pcm, 'base64').buffer.slice(0));
     const j = judge(L);
     const ok = j.rms > 2e-3 && j.share >= 0.5 && (!/Sampled|Organ/.test(sound) || r.hits > 0);
     if (!ok) bad++;
-    console.log(ok ? 'ok ' : 'BAD', id, sound, JSON.stringify(j), 'packed files', r.hits, r.misses.length ? 'missing ' + r.misses.join(' ') : '');
+    console.log(ok ? 'ok ' : 'BAD', id, sound, JSON.stringify(j), 'packed files', r.hits, (r.dirs || []).join(','), r.misses.length ? 'missing ' + r.misses.join(' ') : '');
     await p.close();
   }
   await b.close();
