@@ -31,5 +31,13 @@ test("wired at the bars' feet in a game, chosen on pointerdown, the pistons' flo
   assert.match(c, /--tb-stop-rows: \$\{CONSORT_ROWS\}/);
   const app = src("src/bench/BenchApp.tsx");
   assert.match(app, /\{consortOn && <ConsortStops presetId=\{presetById\(soundNow\)\.id\} piece=\{f\.id\} \/>\}/);
-  assert.match(src("src/bench/bench.css"), /\.tb-consort \.tg-piston:nth-child\(n \+ 4\) \{ grid-column: span 3; \}/);
+  assert.match(src("src/bench/bench.css"), /\.tb-consort \.tg-piston:nth-child\(n \+ 5\) \{ grid-column: span 3; \}/);
+});
+
+test("D2001: buttons 46 px (7 mm and more), no gaps, a guard band above the strip that takes a touch", () => {
+  const css = src("src/bench/bench.css");
+  assert.match(css, /\.tb-consort \.tg-piston \{ height: 46px;/);
+  assert.match(css, /\.tb-stops-side\.tb-consort \{ row-gap: 0; column-gap: 0; \}/);
+  assert.match(css, /\.tb-consort-guard \{[^}]*pointer-events: auto;/);
+  assert.match(src("src/touch/ConsortStops.tsx"), /className="tb-consort-guard"/);
 });
