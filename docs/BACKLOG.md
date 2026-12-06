@@ -12,6 +12,13 @@ Sent to the review's sub-coordinator as the brief for the Atlas redesign (last s
 - **A second page, Instruments**, switchable: perhaps a paper document under the first (an old desk with papers and spreadsheets), perhaps sleek browser-style tabs. Compact; the game's instruments grouped as playable instruments or bands, opening into their sub-instruments.
 - **Computer first**; phone layout is a later task.
 
+The owner's message, verbatim:
+> when it opens, by default, it shows the BWV list from 1 to the last one, in a compact list format, every item clickable, subtle category dividers between sections (e.g. Chorales) which allow folding and unfolding - allowing for even more compactness and ease of navigation on the vertical line (by default categories are closed, their title shows their BWV range). things are clickable and open their environments as popupboxes that are big enough but don't fullscreen, they're easily closable by clicking outside of them (in the primary area still visible in the outskirts of popupox). inside a piece's popupbox you have a variety of info, neatly packed in their own compartments, avoiding being wordy, and there are clickable things which open their own popupboxes or take you to different environments [this might involve opening new tabs or some other form of boxes manipulation you find suitable in the review by top professionals]).
+>
+> these are rough ideas of how i imagine my flow using the atlas in my computer. i mostly think of it as a computer device right now. we'll later make it effective for phone manipulation too but this will be a further task.
+>
+> though by default the BWV page is on, there is the Instruments page too which you can switch to. maybe this looks like another document beneath the primary one, as if emulating a real desk with paper documents and spreadhseets as in an old style, maybe it's just a slick chrome style tab system and you can switch to instruments, which is another compact well organised page which has the game's instruments primarily in their classification as playable instruments or bands, and you can delve into those to see sub-instruments etc.
+
 ## Owner, 6 Dec, verdicts on the four new sounds (lead designer's page; filed by CPE Bach)
 Source: the lead designer's branch claude/lead-designer (not merged: its decision numbers D1895/D1896 collide with dev and presets.ts conflicts; renumber and merge dev in first).
 - **MINIMAL: approved ("sounds good and is very promising. Thumbs up").** Bring it into the sound picker when a builder is free (merge from claude/lead-designer after renumbering).
