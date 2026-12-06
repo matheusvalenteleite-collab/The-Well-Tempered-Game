@@ -5,7 +5,7 @@ English Suites BWV 806-811, French Suites BWV 812-817, Partitas BWV 825-830. Hou
 **Honest summary first.**
 - No suite movement has an articulation reading in code. `src/touch/music-articulation.ts` lists only organ fugues and the Mass; `src/touch/figure-readings.ts` stops at BWV 805. Every suite movement is played by the instrument table alone (the plain-notes default), plus the few ornament signs in `data/touch/more-bach.json`.
 - **No slur or staccato mark has been verified for any movement.** The repo's by-eye reading of the Bach-Gesellschaft (BG) scans (docs/research/KEYBOARD-SUITES-PRINT-READING.md) recorded ornament signs, fermatas, tempo words and metres only. The BG is a 19th-century edition, not Bach's own print (Clavier-Uebung I, 1726-31, for the Partitas) nor a manuscript copy (English and French Suites). Where this dossier says "print", it means only what that reading recorded.
-- The period rules below are paraphrased from memory of Quantz (1752), C.P.E. Bach (Versuch, 1753), Mattheson (Der vollkommene Capellmeister, 1739) and Tuerk (1789). I give no section numbers and no quotations. All of it is **unverified** until checked against the books. Where it matters, I say what the scholars argue (Jones, Ledbetter, Schulenberg) without quoting them.
+- **Round 2 verification status (6 Dec).** The treatises (Quantz/Reilly, C.P.E. Bach/Mitchell, Mattheson/Harriss, Tuerk/Haggh), Little and Jenne, Ledbetter, Schulenberg, Fabian and Bazzana could **not** be read in this session: the books are not freely online and IMSLP is blocked. So the period rules below are still from memory unless a line says "checked". What was checked is listed in section V, with where I found it. **The percentages in the hold proposals are my own proposals: I found no source that gives a percentage for any dance, and no consensus figure.** Only the qualitative claims carry sources.
 - Bach's keyboard suites are almost entirely unslurred in the sources that survive: the evidence is that he left articulation to the player, so the right-hand-rule is "the print first, then the dance, then the instrument". This is the audit's own ordering (docs/ARTICULATION-AUDIT.md). The owner's rules hold throughout: no added notes; ornaments only from the print; the player's loudness gestures are free; no sound change ships without the owner listening.
 
 ## 1. How to read the proposals
@@ -14,145 +14,170 @@ The Goldberg dossier's note-class lengths are the starting point: repeated note 
 
 A note on **inequality** (notes inegales). French players of Bach's day made some even notes long-short in certain dances; whether Bach wanted this in his suites is contested, and the sources I know that bear on it are French, not German. Quantz speaks of unequal playing in a French manner, for the French style, and C.P.E. Bach, as I remember it, is not enthusiastic about it for the clavier. The repo's position (D1454, D1459) is that inegalite and its opposite, suspension, are the player's gestures, not the game's default. **This dossier proposes no default inegalite for any movement.** Where a French dance is a candidate (courante, sarabande, loure, air), it is listed as an option for the player's own gesture.
 
+## V. What was verified in round 2 (and what was not)
+
+**Checked, from reachable text (all secondary):**
+- Xun Zheng, "Analysis of J. S. Bach's Keyboard Partita No. 2 in C minor BWV 826: Differences in Realization of Expression on Harpsichord and Piano", DMus document, Indiana University Jacobs School of Music, 2023 (https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/f0b94116-dbb2-4620-a5d6-85a21b01a49b/content). One performer-scholar's argument about **one** partita, not a consensus. It cites Little and Jenne (2001 expanded ed.) and Couperin's L'art de toucher le clavecin (1716). Page numbers below are Zheng's own printed pages.
+  - Allemande (pp. 14-17): a keyboard allemande in the broken (style brise) manner; "slow and steady pacing", needs legato; on the harpsichord a "finger pedal" (holding a group of notes and releasing together; "over legato") with no gap between groups; on the piano over-legato is "mostly unnecessary" because the sound does not decay as fast. Limited rubato.
+  - Courante (pp. 18-21): French courante serious, grand, noble (Zheng p. 19, citing Little and Jenne pp. 114-5); beat 1 and beat 3 emphasised because the dance steps cross the bar line (p. 19); take "enough gap" for the downbeat on the harpsichord, a "slightly smaller" gap on the piano (p. 21); chords broken on both instruments. The Italian corrente: fast, 3/4 or 3/8, running, virtuoso, simple texture (p. 18, citing Grove "Courante", Little and Cusick 2001).
+  - Sarabande (pp. 22-25): slow triple, dotted rhythm on beats 2 and 3, "accenting the second beat by shortening the note before" (p. 23); suspended rhythmic figures; ornament the repeats.
+  - Sinfonia (pp. 5-14): the overture's dotted rhythm may be over-dotted (he names Schiff as doing so, Argerich and Gould as playing it as written); broken chords on both instruments; harpsichord: strong and weak notes made by length (Couperin's "aspiration" and "suspension", Couperin p. 14-15 as quoted by Zheng); fast running notes grouped in twos and threes, the strong held longer and the last note of the group left early; on the piano the same notes "short and clean", not over-held (pp. 13-14).
+- Wikipedia, Partita No. 4 (https://en.wikipedia.org/wiki/Partita_for_keyboard_No._4,_BWV_828): the Ouverture begins alla breve and "the rest of the movement" is 9/8; no metre is given there for the Courante.
+- Web search summaries (snippets only, not opened): Quantz, as summarised in a German-language secondary source I could not identify, has articulated notes in an allegro played short ("gestossen", syllable "ti") and in slow movements sustained ("getragen", "di") (unverified; cite Quantz/Reilly directly before use); a secondary article says Mattheson gives the courante the affect of hopefulness (unverified, article not identified).
+
+**Not checked (no reachable text):** Quantz, C.P.E. Bach, Mattheson, Tuerk themselves; Little and Jenne directly; Ledbetter; Schulenberg; Fabian; Bazzana. Everything the dances sections say on their authority remains "from memory, unverified".
+
+## P. Performance tradition (very incomplete)
+
+I could not listen to recordings, and found no published analysis of the named players' articulation in the suites. What exists is below; **no consensus per dance type can honestly be claimed.**
+
+- **Gould (piano).** Described as favouring a "pointillistic", non-legato, staccato-leaning style without pedal (Qobuz magazine, https://www.qobuz.com/se-en/magazine/story/2022/09/25/glenn-gould-extravaganza/). A Gramophone review of another recording calls some articulation "fussy", "like Glenn Gould at his most eccentric (as in the D major courante)" (https://gramophone.co.uk/review/bach-partitas-bwv82530-piano; wording from search snippet, not read in full). Zheng p. 5 says Gould plays the Partita 2 overture dotting as written.
+- **Perahia (piano).** A review praises "legato and detached articulations that are meaningful without exaggeration" (search snippet from a Gramophone review; the review page was not opened, so the attribution is unverified).
+- **Schiff (piano).** Over-dots the Partita 2 overture (Zheng p. 6).
+- **Harpsichord versus piano.** The only analysis I found is Zheng's (BWV 826): the harpsichord shapes with length and gaps (suspension, aspiration, "over legato"), the piano with weight, so the same gaps should be smaller on the piano (pp. 9-13, 16, 21).
+- **Not found:** anything on Leonhardt, Gilbert, Rousset, Ross, Staier, Esfahani, Hantai, Busoni's edition, Tureck, Hewitt, Levit. Do not treat these as checked. Busoni's edition could be read from IMSLP by a person; the sessions cannot. Fabian's book and Bazzana's book need a library.
+
+**Consequence for the hold proposals.** The only consensus I can support is this: all the sources I saw agree that the allemande and sarabande are played with sustained, joined lines, that the courante leans on beats 1 and 3, and that harpsichordists make accents with length and the piano with weight. The percentages stay proposals for a listening page.
+
 ## 2. By dance type
 
 ### Allemande (18 movements)
 
 - **Dancer's step and metre:** 4/4 or 2/2, moderate, no upbeat or a short upbeat of one sixteenth.
-- **Period rule (unverified, from memory):** Mattheson, as I remember, calls it a serious, ordered, contented music; the step is a grave, even walk. Quantz and the French-style writers treat it as a flowing, singing dance with running sixteenths. The player is meant to sustain a line, not bounce.
+- **Period rule (from memory, unverified unless marked; see section V):** Mattheson, as I remember, calls it a serious, ordered, contented music; the step is a grave, even walk. Quantz and the French-style writers treat it as a flowing, singing dance with running sixteenths. The player is meant to sustain a line, not bounce.
 - **Hold proposal:** step 95%; leap 85-90%; repeated note 75%; strong beat long note 95%; upbeat sixteenth 90%; slurred group (verified slur only) 100% inside, 55% on the last note.
 - **Exceptions:** The Partita allemandes (825-2, 826-2, 828-2, 829-2, 830-2) carry the most printed ornaments, so the ornament is the articulation there: do not shave a note that carries a trill. Broken-chord (style brise) passages: let each note ring into the next (the lute habit, unverified for Bach). Fermata chords hold in full.
 
 ### Courante (French) (15 movements)
 
 - **Dancer's step and metre:** 3/2 or 6/4, with the famous hemiola at cadences; one beat is one half note. Grave to moderately quick.
-- **Period rule (unverified, from memory):** Mattheson, as I remember, gives it a hopeful or sweet longing; the French courante was a stately, running step with hemiola, and the step suggests a gliding gait, not a hop. Whether its quavers should be played unequally is the contested point; no default.
+- **Period rule (from memory, unverified unless marked; see section V):** Mattheson, as I remember, gives it a hopeful or sweet longing; the French courante was a stately, running step with hemiola, and the step suggests a gliding gait, not a hop. Whether its quavers should be played unequally is the contested point; no default.
 - **Hold proposal:** step 95%; leap 85%; repeated note 70%; strong beat 95%; the hemiola pair (bars where 3/2 is felt as 2 x 3/4) lean on the first of each pair, not shorter; slurred group 55% on the last.
-- **Exceptions:** The hemiola cadence is a rhythm, not an articulation: do not cut it. The courantes that open with an upbeat (e.g. 806-3) need the upbeat at 90%. Check the metre label of 828-3 (see section 4).
+- **Exceptions:** The hemiola cadence is a rhythm, not an articulation: do not cut it. The courantes that open with an upbeat (e.g. 806-3) need the upbeat at 90%. The 828-3 metre label (3/2) is plausible; see section 4.
 
 ### Corrente (Italian) (4 movements)
 
 - **Dancer's step and metre:** 3/4 or 3/8, running continuous eighths or sixteenths, quick.
-- **Period rule (unverified, from memory):** The Italian corrente is a quick, evenly running piece in 3/4 or 3/8 (Mattheson, as I remember, contrasts it with the French courante). The step is a run, so the notes are even: **no inegalite**.
+- **Period rule (from memory, unverified unless marked; see section V):** The Italian corrente is a quick, evenly running piece in 3/4 or 3/8 (Mattheson, as I remember, contrasts it with the French courante). The step is a run, so the notes are even: **no inegalite**.
 - **Hold proposal:** step 90%; leap 80-85%; repeated note 70%; strong beat 90%; slurred group 55% on the last.
 - **Exceptions:** In the Partitas the title is "Corrente" in 825, 827, 829 and 830, and "Courante" in 826 and 828; the dance type follows the title and the metre, and the data labels 828-3 as 3/2, which is French. The game's `dtype` here is by title only, and the cross-check against the metre is the only guard.
 
 ### Sarabande (18 movements)
 
 - **Dancer's step and metre:** 3/4 (or 6/4), slow, with the weight often on the second beat.
-- **Period rule (unverified, from memory):** Mattheson, as I remember, gives it no joy, only ambition: a grave, ceremonial triple dance. Slow tempo, long notes, stress or lengthening of beat 2 is the French habit. Bach's sarabandes are often richly ornamented, so the ornament carries the expression.
+- **Period rule (from memory, unverified unless marked; see section V):** Mattheson, as I remember, gives it no joy, only ambition: a grave, ceremonial triple dance. Slow tempo, long notes, stress or lengthening of beat 2 is the French habit. Bach's sarabandes are often richly ornamented, so the ornament carries the expression.
 - **Hold proposal:** step 100% (legato); leap 90%; repeated note 80%; strong long note 100%; beat-2 note full value; slurred group 60% on the last.
 - **Exceptions:** Lean on beat 2 through a longer hold, not through loudness (loudness is free to the player, not tied to the score). 830-5 and 827-4 have the densest sign sets in the Partitas; every sign there is printed and must sound. Slow tempo makes any shortening audible, so keep cuts at the low end.
 
 ### Gigue / Giga (17 movements)
 
 - **Dancer's step and metre:** 6/8, 12/8, 12/16, 9/16, 3/8 and 8/4 appear in the data; quick, skipping.
-- **Period rule (unverified, from memory):** Mattheson, as I remember, gives it an impetuous, passionate character; the French and German gigue is dotted and skipping, the Italian giga is smoother and runs. Many of Bach's gigues are fugal with an inverted subject in the second half.
+- **Period rule (from memory, unverified unless marked; see section V):** Mattheson, as I remember, gives it an impetuous, passionate character; the French and German gigue is dotted and skipping, the Italian giga is smoother and runs. Many of Bach's gigues are fugal with an inverted subject in the second half.
 - **Hold proposal:** step 90%; leap 80%; repeated note 65%; strong beat 90%; the dotted long-short pair: the long note 90%, the short exactly as written; upbeat 85%.
 - **Exceptions:** Do not shorten the short of a dotted pair. Gigues in 3/8 and 12/16 are close to "giga" running; there use step 95%. 828-7 has about 75 small notes in the print and no wavy signs: those small notes are the ornament; each must sound as printed.
 
 ### Minuet (and Trio, Tempo di Minuetto) (13 movements)
 
 - **Dancer's step and metre:** 3/4, moderate, two bars to a step.
-- **Period rule (unverified, from memory):** Mattheson, as I remember, calls it moderate gaiety; the step is two bars long, a light, even walk. Notes are separated a little more than in the allemande.
+- **Period rule (from memory, unverified unless marked; see section V):** Mattheson, as I remember, calls it moderate gaiety; the step is two bars long, a light, even walk. Notes are separated a little more than in the allemande.
 - **Hold proposal:** step 90%; leap 80-85%; repeated note 65%; strong beat 90%; upbeat 85%; slurred group 55% on the last.
 - **Exceptions:** The Trio (814-6) is the same dance, often smoother. 829-5 is headed "Tempo di Minuetto" and is a dance of that kind with Bach's own title; treat it as a minuet in the lightness, not in the metre.
 
 ### Gavotte (8 movements)
 
 - **Dancer's step and metre:** cut time (2/2 or 4/4 felt as 2/2) with a **half-bar upbeat** of two quarter notes.
-- **Period rule (unverified, from memory):** Mattheson, as I remember, describes it as true rejoicing; the step has a skip, and the phrase begins on the third quarter, so the upbeat is the identifying feature.
+- **Period rule (from memory, unverified unless marked; see section V):** Mattheson, as I remember, describes it as true rejoicing; the step has a skip, and the phrase begins on the third quarter, so the upbeat is the identifying feature.
 - **Hold proposal:** step 90%; leap 80%; repeated note 65%; the two upbeat quarters 85%; the first beat after the upbeat 95%; slurred group 55% on the last.
 - **Exceptions:** The data labels 808-5/6 and 815-4 as 4/4 and 811-6/7 as 2/2: both are the same feel. Do not shorten the half-bar upbeat further than the rule, it is the dance. 830-6 is headed "Tempo di Gavotta" and is a longer, more singing dance; hold steps at 95%.
 
 ### Bourree (6 movements)
 
 - **Dancer's step and metre:** 4/4 or 2/2, quick, with a **quarter-note upbeat**.
-- **Period rule (unverified, from memory):** Mattheson, as I remember, gives it a contented, easy, even a little unconcerned air; it is smooth and skipping, played in two. The upbeat is a single quarter.
+- **Period rule (from memory, unverified unless marked; see section V):** Mattheson, as I remember, gives it a contented, easy, even a little unconcerned air; it is smooth and skipping, played in two. The upbeat is a single quarter.
 - **Hold proposal:** step 90%; leap 80-85%; repeated note 70%; the upbeat quarter 85%; strong beat 95%; slurred group 55% on the last.
 - **Exceptions:** Bourree II (806-9, 807-6) is often a smoother, sustained contrast; use step 95% there. Check 807-5/6 pair for the da-capo order (see section 4).
 
 ### Passepied (3 movements)
 
 - **Dancer's step and metre:** 3/8 (or 6/8), quick, one beat per bar.
-- **Period rule (unverified, from memory):** Mattheson, as I remember, gives it a frivolous, light character; the step is rapid and light. Bars are the beat, so legato across the bar line is the dance.
+- **Period rule (from memory, unverified unless marked; see section V):** Mattheson, as I remember, gives it a frivolous, light character; the step is rapid and light. Bars are the beat, so legato across the bar line is the dance.
 - **Hold proposal:** step 90%; leap 80%; repeated note 65%; strong beat 90%; slurred group 55% on the last.
 - **Exceptions:** Passepied II (810-6) is a contrast; smooth. The 3/8 metre label is correct for the dance but easy to mistake for a gigue.
 
 ### Polonaise (1 movements)
 
 - **Dancer's step and metre:** 3/4, moderate, with a long-short-short stress pattern.
-- **Period rule (unverified, from memory):** The Polish dance is stately and even; the player stresses the first beat by length, not by cutting the others.
+- **Period rule (from memory, unverified unless marked; see section V):** The Polish dance is stately and even; the player stresses the first beat by length, not by cutting the others.
 - **Hold proposal:** step 95%; leap 85%; repeated note 70%; strong beat 100%; slurred group 55% on the last.
 - **Exceptions:** Only one movement (817-5). The sign set is not read in the repo notes: **unverified**.
 
 ### Air / Aria (4 movements)
 
 - **Dancer's step and metre:** 2/2, 4/4 or 2/4; a song-like dance with a clear melody.
-- **Period rule (unverified, from memory):** The air is a singing piece; the player articulates as the line breathes. The Partita 4 Aria (828-4) is in the Italian style, running and light. Bach's Air in Partita 6 is notated in cut time and is a lively dance, not a song.
+- **Period rule (from memory, unverified unless marked; see section V):** The air is a singing piece; the player articulates as the line breathes. The Partita 4 Aria (828-4) is in the Italian style, running and light. Bach's Air in Partita 6 is notated in cut time and is a lively dance, not a song.
 - **Hold proposal:** step 95%; leap 85%; repeated note 70%; strong beat 95%; slurred group 55% on the last.
 - **Exceptions:** The title "Air" covers two different feels in the set (a song in 813-4, a dance in 815-6 and 830-4). Treat by hearing, not by title.
 
 ### Prelude (8 movements)
 
 - **Dancer's step and metre:** varies: 12/8 (806-1), 3/4 and 3/8 fugal pieces, 4/4 broken chord.
-- **Period rule (unverified, from memory):** The prelude is the free piece: Mattheson and C.P.E. Bach, as I remember, both treat free preluding as the place where the player may break the dance rules. The fugal preludes (807-1, 809-1, 810-1) follow the fugue rules in the Goldberg and WTC dossiers (subject entries marked in `data/touch/suites-entries.txt`, D1836-D1838).
+- **Period rule (from memory, unverified unless marked; see section V):** The prelude is the free piece: Mattheson and C.P.E. Bach, as I remember, both treat free preluding as the place where the player may break the dance rules. The fugal preludes (807-1, 809-1, 810-1) follow the fugue rules in the Goldberg and WTC dossiers (subject entries marked in `data/touch/suites-entries.txt`, D1836-D1838).
 - **Hold proposal:** steps in a running line 90-95%; leaps 85%; repeated note 70%; entry note of a subject: the first note at 95%, the rest as the line.
 - **Exceptions:** Broken-chord preludes (806-1): hold each note until the chord is complete, the lute-style habit (unverified for Bach; a listening page would test it). 825-1 Praeludium has 18 signs in the print and little else; the signs are the articulation.
 
 ### Overture (1 movements)
 
 - **Dancer's step and metre:** slow dotted opening in 2/2, then a fugal section, then the slow music again (828-1).
-- **Period rule (unverified, from memory):** The French overture is a double-dotted slow section. Quantz speaks of double-dotting in this context, as I remember; it is a performance practice, not a printed mark, so it is a **gesture**, not a default.
+- **Period rule (from memory, unverified unless marked; see section V):** The French overture is a double-dotted slow section. Quantz speaks of double-dotting in this context, as I remember; it is a performance practice, not a printed mark, so it is a **gesture**, not a default.
 - **Hold proposal:** slow section: dotted long note 100%, the short note short; fugal section as a fugue: step 95%, leap 85%, repeated note 70%.
-- **Exceptions:** The metre in the data changes inside the piece (cut time to 9/8 to 2/2?); see section 4. The print has about 18 signs.
+- **Exceptions:** The metre in the data changes inside the piece (alla breve, then 9/8 per Wikipedia; the return to the slow music is unverified); see section 4. The print has about 18 signs.
 
 ### Toccata (1 movements)
 
 - **Dancer's step and metre:** cut time with a free opening, a fugue, and a free ending (830-1).
-- **Period rule (unverified, from memory):** A toccata is the improvised-style piece. The player has the most freedom; the fugue part follows the fugue rules.
+- **Period rule (from memory, unverified unless marked; see section V):** A toccata is the improvised-style piece. The player has the most freedom; the fugue part follows the fugue rules.
 - **Hold proposal:** free section: as written, no shortening beyond the instrument table; fugue: step 95%, leap 85%, repeated note 70%.
 - **Exceptions:** 22 signs in the print by the repo reading; fermatas on the chords.
 
 ### Sinfonia (1 movements)
 
 - **Dancer's step and metre:** 4/4, three sections with tempo words (826-1).
-- **Period rule (unverified, from memory):** The three sections in Partita 2 are a grave opening, an andante-like section and a fugue; tempo words are in the print, I did not verify them: **unverified**.
+- **Period rule (from memory, unverified unless marked; see section V):** The three sections in Partita 2 are a grave opening, an andante-like section and a fugue; tempo words are in the print, I did not verify them: **unverified**.
 - **Hold proposal:** grave section: step 100%; andante: step 95%; fugue: step 95%, leap 85%, repeated note 70%.
 - **Exceptions:** Fermatas at bar 28 and 91 are in the print by the repo reading. The metre label 4/4 in the data hides three sections with different feel.
 
 ### Fantasia (1 movements)
 
 - **Dancer's step and metre:** 3/8, a two-voice invention (827-1).
-- **Period rule (unverified, from memory):** The Fantasia is a free, running piece with two voices in imitation; the player reads it as an invention.
+- **Period rule (from memory, unverified unless marked; see section V):** The Fantasia is a free, running piece with two voices in imitation; the player reads it as an invention.
 - **Hold proposal:** step 95%; leap 85%; repeated note 70%; slurred group 55% on the last.
 - **Exceptions:** Two voices throughout; no added notes.
 
 ### Double (3 movements)
 
 - **Dancer's step and metre:** 3/2, a running variation of the sarabande or courante (806-5/6, 811-5).
-- **Period rule (unverified, from memory):** A double is the same harmony with running notes in a smaller value. The step is the same as its parent.
+- **Period rule (from memory, unverified unless marked; see section V):** A double is the same harmony with running notes in a smaller value. The step is the same as its parent.
 - **Hold proposal:** step 95%; leap 85%; repeated note 70%.
 - **Exceptions:** Doubles are not in the Partitas. Data labels them 3/2, which fits a courante double.
 
 ### Character pieces (Rondeaux, Capriccio, Burlesca, Scherzo) (4 movements)
 
 - **Dancer's step and metre:** various.
-- **Period rule (unverified, from memory):** These are titled character pieces: Bach gives the title, which suggests a mood (burlesque, jest, capricious) but not an articulation. No period source I know prescribes one.
+- **Period rule (from memory, unverified unless marked; see section V):** These are titled character pieces: Bach gives the title, which suggests a mood (burlesque, jest, capricious) but not an articulation. No period source I know prescribes one.
 - **Hold proposal:** step 90%; leap 80%; repeated note 65%.
 - **Exceptions:** Burlesca (827-5) and Scherzo (827-6) have signs unread in the repo (b.19-20 and two open points).
 
 ### Anglaise (1 movements)
 
 - **Dancer's step and metre:** 4/4 (814-4).
-- **Period rule (unverified, from memory):** An English dance; the step is lively. Not in Mattheson's list as I remember it; **unverified**.
+- **Period rule (from memory, unverified unless marked; see section V):** An English dance; the step is lively. Not in Mattheson's list as I remember it; **unverified**.
 - **Hold proposal:** step 90%; leap 80%; repeated note 65%.
 - **Exceptions:** Single movement.
 
 ### Loure (1 movements)
 
 - **Dancer's step and metre:** 6/4 (816-6).
-- **Period rule (unverified, from memory):** A slow French dance with a lilting, stately step, a cousin of the sarabande; **unverified** against a period source.
+- **Period rule (from memory, unverified unless marked; see section V):** A slow French dance with a lilting, stately step, a cousin of the sarabande; **unverified** against a period source.
 - **Hold proposal:** step 100%; leap 90%; repeated note 80%.
 - **Exceptions:** Single movement.
 
@@ -271,7 +296,7 @@ A note on **inequality** (notes inegales). French players of Bach's day made som
 | bwv827-7 | P3 | Gigue | gigue | 12/8 | 51 | BG spot check: 1 short trill (b.44), fermata; heading "Gique", 12/8. | no reading; instrument table only; 0 ornament sign(s) in game data |
 | bwv828-1 | P4 | Ouverture | overture | 2/2 | 128 | BG read: slow section cut time (b.1-18), then 9/8 fugal section; about 18 short trills, small notes, fermata. No tempo word. | no reading; instrument table only; 9 ornament sign(s) in game data |
 | bwv828-2 | P4 | Allemande | allemande | 4/4 | 57 | BG read: 4 trills, 1 mordent (b.28); sixteenth triplets marked "3". | no reading; instrument table only; 0 ornament sign(s) in game data |
-| bwv828-3 | P4 | Courante | courante | 3/2 | 41 | BG read: about 21 trills, 1 mordent (b.5). BG metre read as 3/4 (scan blurred). | no reading; instrument table only; 10 ornament sign(s) in game data |
+| bwv828-3 | P4 | Courante | courante | 3/2 | 41 | BG read: about 21 trills, 1 mordent (b.5). BG scan read 3/4 but blurred: unverified, do not rely on it (data says 3/2). | no reading; instrument table only; 10 ornament sign(s) in game data |
 | bwv828-4 | P4 | Aria | air | 2/4 | 53 | BG read: 7 trills, all on the first note of a bar. | no reading; instrument table only; 0 ornament sign(s) in game data |
 | bwv828-5 | P4 | Sarabande | sarabande | 3/4 | 38 | BG read: 4 trills on the dotted figure; a printed figured-bass "6" (b.14). | no reading; instrument table only; 1 ornament sign(s) in game data |
 | bwv828-6 | P4 | Menuet | minuet | 3/4 | 28 | BG read: 5 trills (one a long trill under a slur, b.4). | no reading; instrument table only; 1 ornament sign(s) in game data |
@@ -296,7 +321,7 @@ A note on **inequality** (notes inegales). French players of Bach's day made som
 All of these are noted for the owner to decide; none was changed.
 
 1. **Overture metre (828-1).** One metre label for a piece that changes metre; the label should be checked against the print.
-2. **Partita 4 Courante (828-3).** Labelled 3/2 while the BG reading recorded 3/4 (a blurred scan); a French courante is normally 3/2 and this is the Partita where a French rather than an Italian dance is expected. Needs a check against the print.
+2. **Partita 4 Courante (828-3).** The game says 3/2; the earlier BG scan read recorded 3/4 but called the scan blurred. I could not check the 1731 print (IMSLP blocked) and found no reachable text giving the metre, so the scan reading is **unverified and should not be used**; 3/2 is plausible for a French courante and I do not call it an error.
 3. **Sinfonia (826-1).** A single 4/4 label for three sections.
 4. **Gavotta and Gigue labels.** 830-6 is "Tempo di Gavotta" but typed 4/4 while 830-4 Air is 2/2 and gavottes elsewhere are 2/2 or 4/4; 830-7 Gigue is typed 8/4, which looks like a data oddity (check the print). 825-7 Giga is typed 4/4; the dance is skipping, so check.
 5. **Dance type by title only.** The Partita 1, 3, 5 and 6 "Corrente" and the Partita 2 and 4 "Courante" follow the titles. The two types were not set from the music.
