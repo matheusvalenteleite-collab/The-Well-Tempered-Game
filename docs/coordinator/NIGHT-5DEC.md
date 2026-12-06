@@ -27,3 +27,4 @@ The owner, going to bed: "coordinate a lot of work nonstop across the night". Ho
 
 - Merged Spitta's per-piece inner-line redo (D1733) to dev, f8a208f6: tsc clean, full tier 2336/2336, build OK. 10 dances outer-only, 2 partial (808-4, 825-6), 27 every line. Owner flag: French Suite 5 inner lines (Allemande, Sarabande barred as dull; Gavotte, Loure top-line only). SESSIONS rows updated (Telemann, Kirnberger, Walther, Spitta done; Mizler parked).
 - 23:44 UTC: all workers idle. Started two Sonnet builders on approved work: Marpurg (import batch 2, rest of keyboard, MORE only, provisional) and Kittel 2 (fugal preludes as fugues, BWV 889 then the strong signals). No sound changes in either.
+- 00:05 UTC: merged Kittel 2 (982adf79): BWV 889, 877, 879, 880 entered as fugues (879, 880 flagged for the owner's score check); doubtful WTC I/11, I/14, II/24 left for the owner. Kittel 2 asked to try wiring the English Suite 2, 4, 5 preludes on Spitta's splits, else stop.
