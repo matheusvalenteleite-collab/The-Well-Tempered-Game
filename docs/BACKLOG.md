@@ -11,7 +11,7 @@ DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move
 - **A musician** to play the player's voice in the film videos, musically, with the game's gestures; doubles as research on the game's performance capabilities (vary pieces, kinds, sounds).
 - **Whole-piece renders** by Glimpses, a repertoire archive tied to the catalogue (started: W1).
 - **Old study app:** mine it for counterpoint and chorale knowledge and tools such as mixers (rules m8).
-- **ZELENKA TRIO** woodwinds first, the harpsichord never on a line of its own, the bassoon given more of a leading role (with Gerber's bass worker).
+- **ZELENKA TRIO** woodwinds first, the harpsichord never on a line of its own, the bassoon given more of a leading role (the FLUTE & HARP bass worker).
 - **Techno:** BERLIN MINIMAL and DETROIT TECHNO rejected; the lead designer makes MINIMAL (Plastikman), EDM, SYNTH POP and FORRÓ.
 - **Loudness control for every instrument** is a standing item of the instrument project.
 
