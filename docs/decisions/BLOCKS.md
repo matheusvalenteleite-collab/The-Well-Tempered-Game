@@ -80,4 +80,3 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec ~12:10 (coordinator, CPE Bach 2):** D1961-D1970 claimed for the ornaments + lift study lead (Opus, branch claude/study-ornaments-lift). Next free: D1971.
 **6 Dec (Atlas desktop, builder 2):** D1971 used (desktop Tabs Atlas, claude/atlas-desktop). Next free: D1972.
 **6 Dec ~13:00 (Telemann, Sonnet):** D1975-D1978 used (BWV back; TOOLS retired; recordings UI retired; band/f3 report). Next free: D1979.
-**6 Dec ~14:00 (Fasch, Opus, CPE Bach's go-ahead):** D1979-D1988 claimed (MINIMAL into the picker D1979; SYNTH POP study; branch claude/minimal-sound). Next free: D1989.
