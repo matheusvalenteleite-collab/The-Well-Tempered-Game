@@ -175,12 +175,12 @@ export const OCTAVE_SEATS: Readonly<Record<string, Readonly<Record<string, Parti
     wtc2p23: { 2: [["b2Guitar", -0.1], ["b2Guitar", 0.06]] },
   },
   fluteHarp: {
-    wtc2f15: { 3: [["seaViola", -0.16], ["seaHarp", 0], ["seaCello", 0.16]] },
-    wtc1p02: { 2: [["seaHarp", -0.14], ["seaCello", 0.12]] },
-    wtc2p05: { 3: [["seaHarp", -0.16], ["seaHarp", 0], ["seaCello", 0.16]] },
-    wtc2p07: { 2: [["seaHarp", -0.14], ["seaCello", 0.12]] },
-    wtc2p21: { 2: [["seaHarp", -0.14], ["seaCello", 0.12]] },
-    wtc2p23: { 2: [["seaHarp", -0.14], ["seaCello", 0.12]] },
+    wtc2f15: { 3: [["seaViola", -0.16], ["seaHarp", 0], ["seaBassoon", 0.16]] },
+    wtc1p02: { 2: [["seaHarp", -0.14], ["seaBassoon", 0.12]] },
+    wtc2p05: { 3: [["seaHarp", -0.16], ["seaHarp", 0], ["seaBassoon", 0.16]] },
+    wtc2p07: { 2: [["seaHarp", -0.14], ["seaBassoon", 0.12]] },
+    wtc2p21: { 2: [["seaHarp", -0.14], ["seaBassoon", 0.12]] },
+    wtc2p23: { 2: [["seaHarp", -0.14], ["seaBassoon", 0.12]] },
   },
   orchestraOrgan: {
     wtc1f04: { 5: [["orViolin1", -0.24], ["orViolin2", -0.1], ["orViola", 0.04], ["orCello", 0.14, 0.92], ["orCello", 0.24]] },
