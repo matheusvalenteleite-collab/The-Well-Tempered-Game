@@ -10,19 +10,6 @@ const OPEN = new Set<Bag>();
  * over a fugue), until the sound breaks up into hiss and the page is killed.
  */
 export class Bag {
-  /** D-seek: what the sound being built is (set around the drummer's strokes), so a jump can cut those still on the clock. */
-  static tag: string | null = null;
-  readonly kind: string | null = Bag.tag;
-  /** D-seek: a bag of this kind (cut together by `Bag.cut`). */
-  static of(kind: string): Bag {
-    const was = Bag.tag;
-    Bag.tag = kind;
-    try {
-      return new Bag();
-    } finally {
-      Bag.tag = was;
-    }
-  }
   private nodes: AudioNode[] = [];
   private live = 0;
   done = false;
@@ -111,23 +98,6 @@ export class Bag {
   static sweep(ctx: BaseAudioContext) {
     const now = ctx.currentTime;
     for (const b of OPEN) if (b.ctx === ctx && now > b.deadline() + SWEEP_GRACE_S) b.free();
-  }
-  /**
-   * D-seek: every sound of this kind on this context stopped now, started or not (a jump of LISTEN: the strokes the old game had
-   * already scheduled up to a look-ahead ahead must not sound on the new place's beat grid). The caller has the output closed.
-   */
-  static cut(ctx: BaseAudioContext, kind: string): number {
-    let n = 0;
-    for (const b of OPEN)
-      if (b.ctx === ctx && b.kind === kind)
-        for (const e of b.srcs)
-          try {
-            e.s.stop(0);
-            n++;
-          } catch {
-            /* never started */
-          }
-    return n;
   }
   /** D345: sounds not yet let go (for the tests and the measurements). */
   static open(ctx?: BaseAudioContext): number {

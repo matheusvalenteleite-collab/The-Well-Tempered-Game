@@ -248,11 +248,6 @@ const REFERENCE: Record<string, number> = {
  */
 const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2": 78 };
 /**
- * D2018: NORMAL set by the owner's ear, overriding every rule above (6 Dec 2026, BWV 998's Fugue on SALSA:
- * "sounds nice", wants ♩ = 105, about x1.34 the 78 it had). The reference (`median`) stays 80.
- */
-const OWNER_NORMAL: Record<string, number> = { "bwv998-2": 105 };
-/**
  * D1175: pieces never slowed for playability (the owner, 1 Dec 2026: "slowing down a piece … to make it playable is prohibited"; "put 543
  * back at 72 with shared runs"): NORMAL is the reference; the runs too quick for the player are shared with the band instead (the
  * player strikes every other note, the band sounds the ones between: src/bench/shared-runs.ts).
@@ -304,10 +299,10 @@ for (const f of pieces) {
   if (!ref) throw new Error(`no reference tempo for ${f.id}`);
   // D348: a concerto movement by the lines the player may take, and the cap holds (no floor): the busiest at most 5.5 notes a second.
   const l = concerto ? busiestOf(f, f.playable) : busiest60(f);
-  const normal = OWNER_NORMAL[f.id] ?? (NEVER_SLOWED.has(f.id) ? ref : Math.min(
+  const normal = NEVER_SLOWED.has(f.id) ? ref : Math.min(
     RECORDED_MAX[f.id] ?? Infinity,
     concerto ? Math.min(ref, Math.floor((CONCERTO_LOAD / l) * 60)) : Math.round(Math.max(FLOOR_SHARE * ref, Math.min(ref, (GAME_LOAD / l) * 60))),
-  ));
+  );
   const slow = Math.max(FLOOR, even(Math.max(MIN_SHARE * normal, Math.min(SLOW_SHARE * normal, (LOAD / l) * 60))));
   const { unit, perQuarter } = beatUnit(f.meter);
   const t = {

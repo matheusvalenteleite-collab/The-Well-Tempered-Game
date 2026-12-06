@@ -4,7 +4,6 @@ The owner's listening impressions, dated and in his words. They inform sound cho
 
 | date | piece | sound | tempo | impression | follow-up |
 |---|---|---|---|---|---|
-| 6 Dec | BWV 998 fugue | SALSA (trumpet soprano, trombone alto, bass) | 105 BPM (x1.34) | Sounds nice; likes the trumpet-trombone interplay in the upper voices, like the brass duet in Sinfonia 9 on SALSA. | Default tempo set to 105 (D2013). |
 | 6 Dec | Mass in B minor, Et in unum Dominum (BWV 232) | PSYCH | — | "super fun, promising as hell"; rock-y versions of the Mass pieces "sound so super nice"; "a lot of potential into improving the arrangements of these big pieces when they're used with band instruments". | starred; BACKLOG: arranging big pieces for bands |
 | 6 Dec | Trio Sonata 3, first movement (BWV 527/1) | PSYCH | — | "such an incredible piece"; liked it a lot with PSYCH, "as usual". The little intro "ought to be in much slower tempo" than the main part. | starred (docs/owner/STARS.md); BACKLOG: slow intro |
 | 6 Dec | Trio Sonata 1, third movement (BWV 525/3) | DETROIT TECHNO | — | "surprised me as kinda cool and balanced", "though still a bit boring". | none asked; a candidate pairing to keep in mind |
