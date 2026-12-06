@@ -66,7 +66,7 @@ export type SectionId = Collection | "organpf" | `suite${number}`;
 const SUITES_B1: readonly (readonly [number, string])[] = [
   [806, "ENGLISH SUITE 1"], [807, "ENGLISH SUITE 2"], [808, "ENGLISH SUITE 3"], [809, "ENGLISH SUITE 4"], [810, "ENGLISH SUITE 5"], [811, "ENGLISH SUITE 6"],
   [812, "FRENCH SUITE 1"], [813, "FRENCH SUITE 2"], [814, "FRENCH SUITE 3"], [815, "FRENCH SUITE 4"], [817, "FRENCH SUITE 6"],
-  [971, "ITALIAN CONCERTO"], [910, "TOCCATA F♯ MINOR"],
+  [971, "ITALIAN CONCERTO"], [910, "TOCCATA F♯ MINOR"], [994, "APPLICATIO"],
   // D1700: the organ trio sonatas (batch 3, ALL-BACH-PLAN stage 3), one work each; BWV 528 and 529 first (Mutopia), the others as sources are found.
   [525, "TRIO SONATA 1"], [526, "TRIO SONATA 2"], [527, "TRIO SONATA 3"], [528, "TRIO SONATA 4"], [529, "TRIO SONATA 5"], [530, "TRIO SONATA 6"], [1039, "TRIO SONATA (FLUTES)"], [1002, "PARTITA 1 (VIOLIN)"], [1001, "SONATA 1 (VIOLIN)"], [1003, "SONATA 2 (VIOLIN)"], [1004, "PARTITA 2 (VIOLIN)"], [1005, "SONATA 3 (VIOLIN)"], [1006, "PARTITA 3 (VIOLIN)"], [1007, "SUITE 1 (CELLO)"], [1008, "SUITE 2 (CELLO)"], [1009, "SUITE 3 (CELLO)"], [1010, "SUITE 4 (CELLO)"], [1011, "SUITE 5 (CELLO)"], [1012, "SUITE 6 (CELLO)"], [1030, "FLUTE SONATA 1030"], [1017, "VIOLIN SONATA 1017"],
   [831, "FRENCH OVERTURE"], [825, "PARTITA 1"], [826, "PARTITA 2"], [827, "PARTITA 3"], [828, "PARTITA 4"], [829, "PARTITA 5"], [830, "PARTITA 6"],

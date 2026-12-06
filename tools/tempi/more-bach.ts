@@ -74,6 +74,8 @@ const REFERENCE: Record<string, number> = {
   // ♩ = 112; II Andante 3/4 at ♩ = 60 (the semiquavers of the right hand about 4 a second); III Presto 2/2 at 𝅗𝅥 = 88. Harpsichordists take about these.
   // D1680: Toccata in F-sharp minor, BWV 910 (editorial, quarter notes a minute; the print marks no tempo).
   bwv910: 80,
+  // D1943: Applicatio, BWV 994 (editorial; the print marks no tempo).
+  bwv994: 92,
   // D1681: batch 2's other keyboard pieces (editorial, quarter notes a minute; the prints mark none; 3/8 and 9/8 pieces by the dotted pulse).
   "bwv924": 72,
   "bwv926": 88,
