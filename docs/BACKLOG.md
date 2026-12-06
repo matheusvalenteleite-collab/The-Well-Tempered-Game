@@ -3,10 +3,21 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, verdicts on the four new sounds (lead designer's page; filed by CPE Bach)
+Source: the lead designer's branch claude/lead-designer (not merged: its decision numbers D1895/D1896 collide with dev and presets.ts conflicts; renumber and merge dev in first).
+- **MINIMAL: approved ("sounds good and is very promising. Thumbs up").** Bring it into the sound picker when a builder is free (merge from claude/lead-designer after renumbering).
+- **EDM: retired for now** ("lackluster and doesn't sound distinctive at all. Lacks a drum beat that is distinctive... sounds were boring"). Don't ship it.
+- **SYNTH POP: not ready; a research project** (owner: "a genre that i'm fond of quite deeply... much more work, research, thought and energy... to give the vibe of playing with Depeche Mode or New Order"). Treat it as an instrument-project item, studying the sound world before building; don't ship the current draft.
+- **FORRÓ: retired, low priority** ("sounds horrible, retire the idea"). Kept here only as a low-priority idea.
+
 ## Owner, 6 Dec, loudness + instrument-creation skill (filed by CPE Bach)
 - **Loudness across all instruments (owner: "an important thing to add").** One machine check that every sound in the picker sits within a set band of the others on the phone model, run in the test suite; then refit the outliers (pure level refits may ship without a listening page). Also, found in the loudness summary (docs/coordinator/LOUDNESS.md): (a) no test that the automatic balance still holds under extreme player gestures; (b) the later piece-level tables (Art of Fugue, Inventions) were measured once and have no test; (c) computer-speaker playback is not level-matched; (d) the thin-textures cello buried in 27 of 122 notes (pending refit); (e) oboe d'amore a bit louder (owner, Capella 2). Sonnet builder; folds into the instrument reviewer's plan if it covers it.
 - **/new-instrument skill (owner: "streamlined… listening pages more quickly, without those stupid mistakes and redundant steps; take care of this when it's time").** Lead designer writes the steps it used for its four sounds in its handoff; after the instrument review a Sonnet session turns them into .claude/skills/new-instrument (research how it is played → build → seats → level match → machine-checked listening page → owner's ear → picker), proven on the reviewer's first instrument. Same path as /add-piece.
 - **Flaky thumb-reach:** tools/touch/thumb-reach.cjs failed twice (intro overlay intercepting clicks, timeout) then passed with no change; make its intro dismissal robust. Small, Sonnet.
+- **Tests for three unguarded rules** (from the Atlas): no words drawn in play; invented names only for WTC pieces; listen-first (no sound ships without the owner's ear). Each needs a machine test (Sonnet).
+- **Organ works blocked, no free source:** BWV 531, 532, 540, 541, 546, 553/557, 564, 569, 572 (Zenodo/PDMX down; not on Mutopia). Look for another licensed source; 549 is on Mutopia as the prelude only, so it stays out.
+- **ZELENKA TRIO seats (owner, 6 Dec):** the three main voices are always bassoon and two oboes, each oboe with its own character; harpsichord and the rest take only continuo roles or the bass in four-voice pieces. Couperin is on it. The bassoon-louder A/B/C page is shelved.
+- **/new-instrument skill:** its source is now "How to make a new instrument" in docs/design/lead/HANDOFF.md; the instrument reviewer is checking it.
 
 ## Owner, 6 Dec, to Glimpses (film crew) directly, copied to the coordinator
 - Glimpses keeps both: WHOLE pieces (other uses) and EXCERPTS (short segments, to assemble later into a demonstration video).

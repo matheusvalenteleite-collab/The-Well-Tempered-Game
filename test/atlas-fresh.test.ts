@@ -63,3 +63,21 @@ test("atlas: review.json has provenance, specs and prominence for every instrume
     warn(renderReview(await buildReview()) === read("docs/catalogue/atlas/review.json"), "review.json is stale: sounds, line-ups or samples changed. Run `npm run atlas` and commit docs/catalogue/atlas/");
   } catch (e) { console.warn(`ATLAS WARNING: review freshness not checked (${(e as Error).message})`); }
 });
+
+test("atlas: mechanics.json lists every lab control and every rule's guarding tests (warning only on staleness)", async () => {
+  const m = JSON.parse(read("docs/catalogue/atlas/mechanics.json"));
+  assert.ok(m.mechanics.length >= 100, "mechanics.json has too few controls");
+  assert.ok(m.rules.length >= 10, "mechanics.json has too few rules");
+  const { buildMechanics, renderMechanics } = await import("../tools/atlas/build-mechanics.ts");
+  warn(renderMechanics() === read("docs/catalogue/atlas/mechanics.json"), "mechanics.json is stale: a lab control or rule changed. Run `npm run atlas` and commit docs/catalogue/atlas/");
+  for (const p of buildMechanics().problems) console.warn(`ATLAS WARNING: rule test moved: ${p}`);
+});
+
+test("atlas: collections.json lists every tab and mode (warning only on staleness)", async () => {
+  const c = JSON.parse(read("docs/catalogue/atlas/collections.json"));
+  assert.ok(c.tabs.length >= 7, "collections.json has too few tabs");
+  assert.ok(c.modes.length >= 3, "collections.json has too few modes");
+  const { buildCollections, renderCollections } = await import("../tools/atlas/build-collections.ts");
+  warn(renderCollections() === read("docs/catalogue/atlas/collections.json"), "collections.json is stale: a tab, collection or mode changed. Run `npm run atlas` and commit docs/catalogue/atlas/");
+  for (const p of buildCollections().problems) console.warn(`ATLAS WARNING: ${p}`);
+});
