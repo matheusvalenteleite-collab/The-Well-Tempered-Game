@@ -8,6 +8,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 ## 1. Live (most important first)
 
+- **BOSSA NOVA: tenor sax as default lead** (owner, 6 Dec): done, Dnew-bossa-sax-1 (top seat in 2-5 voices, flute inside in 5; MORE BACH 2-5 voice maps too). Awaits his ear on the live site; level refit only if he hears the bass covered.
 - **BEATLES and ABBEY ROAD drums: urgent improvement** (owner, 6 Dec). Their drums lag far behind PSYCH's rock kit, which the owner singles out as especially good. Study what makes PSYCH's drums work (pattern, kit sounds, level, place in the mix) and bring both up to that standard; a listening page with A/B clips before shipping. Related: the JAZZ QUARTET drummer (Ideas).
 - **Duet 1 (BWV 802): a new default sound** (owner, 6 Dec): BERLIN SCHOOL disappoints, so choose a completely different sound that brings out what is special in the piece. Prepare a listening page with 3-4 candidates; the owner chooses. Low cost: a Sonnet helper can draft the candidates.
 

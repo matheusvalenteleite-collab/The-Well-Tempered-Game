@@ -200,8 +200,10 @@ export function seatsFor(sound: string) {
       const ex = pk.map((id, v) => excess(id, lines[v]));
       const left = [...pk];
       let lost = 0;
+      // (Dnew-bossa-sax-1: BOSSA NOVA's lead is the tenor sax, and the alto flute stands in for it where it cannot reach: not a loss.)
+      const lead = (id: PatchId): PatchId => (sound === "bossaNova" && count <= 5 && id === "b2Flute" ? ("b2Sax" as PatchId) : id);
       for (let v = 0; v < count; v++) {
-        const k = left.indexOf(seatOf(v)[0]);
+        const k = left.findIndex((id) => lead(id) === lead(seatOf(v)[0]));
         if (k < 0) lost++;
         else left.splice(k, 1);
       }

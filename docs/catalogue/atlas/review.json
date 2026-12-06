@@ -2982,92 +2982,6 @@
    "improvement": ""
   },
   {
-   "id": "altoFlute",
-   "name": "altoFlute",
-   "kind": "recorded",
-   "family": "flute",
-   "provenance": {
-    "source": "altoFlute/ and its tenor sax sax/, its Rhodes synthesized, no piano; its bass jazzBass/, its brushes jazzBrushes/, all here): altoFlute/  University of Iowa Electronic Music Studios, Musical Instrument Samples (Lawrence Fritts; theremin.music.uiowa.edu/MIS.html): \"may be downloaded and used for any projects, without restrictions\"; credited in the game. Alto flute with vibrato, the 2014 single notes, ff, 24-bit stereo (\"MIS Pitches - 2014/Woodwinds/Alto Flute\"): every minor third G3-Db6, and F6 (no E6 recorded). Changed: mono; onset kept 1 ms before the attack; held on to 4.3 s by crossfaded passages of each note's own steady stretch, a 0.3 s fade; each note's steady loudness (K-weighted) evened; mono 44.1 kHz 80 kbit/s MP3 (0.52 MB). Script: tools/playback/bossa/build_altoflute.py. Its tenor saxophone is sax/ (above), unchanged.",
-    "licence": "free use, no formal licence",
-    "where": "public/samples/altoFlute/",
-    "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
-   },
-   "specs": {
-    "sampledPitches": 12,
-    "range": "G3 to F6",
-    "velocityLayers": 1,
-    "roundRobins": 0,
-    "files": 12,
-    "longestSampleSeconds": 4.4,
-    "onDisk": "524 kB",
-    "onDiskAllFormats": "1.2 MB",
-    "fileFormat": "80 kbit/s mono MP3, 44100 Hz (lossy: no bit depth)",
-    "inGame": "32000 Hz, 16 bits",
-    "bakes": 1
-   },
-   "instruments": [
-    "b2Flute",
-    "seaFlute"
-   ],
-   "sounds": [
-    {
-     "id": "bossaNova",
-     "name": "BOSSA NOVA",
-     "status": "picker",
-     "seats": [
-      "lead"
-     ]
-    },
-    {
-     "id": "fluteHarp",
-     "name": "FLUTE & HARP",
-     "status": "picker",
-     "seats": [
-      "lead"
-     ]
-    }
-   ],
-   "prominence": {
-    "pieces": 14,
-    "weight": 42,
-    "lead": 14,
-    "inner": 0,
-    "bass": 0
-   },
-   "defaultIn": [
-    "bwv1079-3b",
-    "bwv1080-05",
-    "bwv1080-07",
-    "bwv777",
-    "bwv778",
-    "bwv903-2",
-    "bwv988-10",
-    "bwv988-19",
-    "bwv988-30",
-    "wtc1f17",
-    "wtc1p17",
-    "wtc2f07",
-    "wtc2f18",
-    "wtc2p18"
-   ],
-   "ownVoiceIn": [
-    "wtc1p17",
-    "wtc2p18"
-   ],
-   "reasons": [
-    {
-     "d": "D776",
-     "what": "ITS PLAYER LIFT (D703'S WAY)"
-    },
-    {
-     "d": "D547",
-     "what": "BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO"
-    }
-   ],
-   "justification": "",
-   "improvement": ""
-  },
-  {
    "id": "gbLead",
    "name": "gbLead",
    "kind": "synthesized",
@@ -4497,6 +4411,88 @@
    "improvement": ""
   },
   {
+   "id": "sax",
+   "name": "sax",
+   "kind": "recorded",
+   "family": "saxophone",
+   "provenance": {
+    "source": "eguitar/ ebass/ sax/   Karoryfer Samples, via tonejs-instruments (CC BY 3.0).",
+    "licence": "CC BY 3.0",
+    "where": "public/samples/sax/",
+    "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
+   },
+   "specs": {
+    "sampledPitches": 11,
+    "range": "C♯3 to G5",
+    "velocityLayers": 1,
+    "roundRobins": 0,
+    "files": 11,
+    "longestSampleSeconds": 4.6,
+    "onDisk": "503 kB",
+    "onDiskAllFormats": "1.2 MB",
+    "fileFormat": "80 kbit/s mono MP3, 44100 Hz (lossy: no bit depth)",
+    "inGame": "32000 Hz, 16 bits",
+    "bakes": 1
+   },
+   "instruments": [
+    "b2Sax",
+    "jqSax"
+   ],
+   "sounds": [
+    {
+     "id": "bossaNova",
+     "name": "BOSSA NOVA",
+     "status": "picker",
+     "seats": [
+      "inner",
+      "lead"
+     ]
+    },
+    {
+     "id": "jazzQuartet",
+     "name": "JAZZ QUARTET",
+     "status": "picker",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 9,
+    "weight": 25,
+    "lead": 8,
+    "inner": 1,
+    "bass": 0
+   },
+   "defaultIn": [
+    "bwv1080-05",
+    "bwv1080-07",
+    "bwv777",
+    "bwv778",
+    "bwv988-10",
+    "bwv988-19",
+    "bwv988-30",
+    "wtc1f06",
+    "wtc2p07"
+   ],
+   "ownVoiceIn": [
+    "wtc1f06",
+    "wtc2p07"
+   ],
+   "reasons": [
+    {
+     "d": "D578",
+     "what": "JAZZ QUARTET'S I/6 WITHOUT THE PIANO: THE TENOR SAXOPHONE INSIDE"
+    },
+    {
+     "d": "D547",
+     "what": "BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO"
+    }
+   ],
+   "justification": "",
+   "improvement": ""
+  },
+  {
    "id": "k2Moog",
    "name": "k2Moog",
    "kind": "synthesized",
@@ -4804,7 +4800,6 @@
     "wtc1p23"
    ],
    "ownVoiceIn": [
-    "bwv988-29",
     "wtc1f12",
     "wtc1p12",
     "wtc1p23"
@@ -4903,6 +4898,86 @@
     {
      "d": "D1261",
      "what": "ABBEY ROAD AS THE BEATLES BUILT BEHIND A SWITCH: THE CHOICES ON D1260'S FOUR QUESTIONS (the owner, through the coordinator: \"rest choose best proceed\")"
+    }
+   ],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "altoFlute",
+   "name": "altoFlute",
+   "kind": "recorded",
+   "family": "flute",
+   "provenance": {
+    "source": "altoFlute/ and its tenor sax sax/, its Rhodes synthesized, no piano; its bass jazzBass/, its brushes jazzBrushes/, all here): altoFlute/  University of Iowa Electronic Music Studios, Musical Instrument Samples (Lawrence Fritts; theremin.music.uiowa.edu/MIS.html): \"may be downloaded and used for any projects, without restrictions\"; credited in the game. Alto flute with vibrato, the 2014 single notes, ff, 24-bit stereo (\"MIS Pitches - 2014/Woodwinds/Alto Flute\"): every minor third G3-Db6, and F6 (no E6 recorded). Changed: mono; onset kept 1 ms before the attack; held on to 4.3 s by crossfaded passages of each note's own steady stretch, a 0.3 s fade; each note's steady loudness (K-weighted) evened; mono 44.1 kHz 80 kbit/s MP3 (0.52 MB). Script: tools/playback/bossa/build_altoflute.py. Its tenor saxophone is sax/ (above), unchanged.",
+    "licence": "free use, no formal licence",
+    "where": "public/samples/altoFlute/",
+    "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
+   },
+   "specs": {
+    "sampledPitches": 12,
+    "range": "G3 to F6",
+    "velocityLayers": 1,
+    "roundRobins": 0,
+    "files": 12,
+    "longestSampleSeconds": 4.4,
+    "onDisk": "524 kB",
+    "onDiskAllFormats": "1.2 MB",
+    "fileFormat": "80 kbit/s mono MP3, 44100 Hz (lossy: no bit depth)",
+    "inGame": "32000 Hz, 16 bits",
+    "bakes": 1
+   },
+   "instruments": [
+    "b2Flute",
+    "seaFlute"
+   ],
+   "sounds": [
+    {
+     "id": "bossaNova",
+     "name": "BOSSA NOVA",
+     "status": "picker",
+     "seats": [
+      "inner",
+      "lead"
+     ]
+    },
+    {
+     "id": "fluteHarp",
+     "name": "FLUTE & HARP",
+     "status": "picker",
+     "seats": [
+      "lead"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 7,
+    "weight": 21,
+    "lead": 7,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [
+    "bwv1079-3b",
+    "bwv903-2",
+    "wtc1f17",
+    "wtc1p17",
+    "wtc2f07",
+    "wtc2f18",
+    "wtc2p18"
+   ],
+   "ownVoiceIn": [
+    "wtc1p17",
+    "wtc2p18"
+   ],
+   "reasons": [
+    {
+     "d": "D776",
+     "what": "ITS PLAYER LIFT (D703'S WAY)"
+    },
+    {
+     "d": "D547",
+     "what": "BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO"
     }
    ],
    "justification": "",
@@ -5339,102 +5414,6 @@
    "improvement": ""
   },
   {
-   "id": "bossaGuitar",
-   "name": "bossaGuitar",
-   "kind": "recorded",
-   "family": "plucked",
-   "provenance": {
-    "source": "bossaGuitar/ bossaGuitarSoft/  University of Iowa Electronic Music Studios, Musical Instrument Samples (MIS): Guitar (a Raimundo 118 nylon-string classical guitar, Brian Penkrot, 2011, anechoic chamber), the mono scale files, one string per file: mf every semitone E2-B5 (bossaGuitar; C5 and E3 not cut, read from their neighbours), pp every whole tone (bossaGuitarSoft; E2 and E3 likewise), each note from the string a guitarist takes it on in the first positions. Source: https://theremin.music.uiowa.edu/MISguitar.html (\"may be downloaded and used for any projects, without restrictions\"); credit to the studios given as a courtesy.",
-    "licence": "free use, no formal licence",
-    "where": "public/samples/bossaGuitar/",
-    "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
-   },
-   "specs": {
-    "sampledPitches": 42,
-    "range": "E2 to B5",
-    "velocityLayers": 1,
-    "roundRobins": 0,
-    "files": 42,
-    "longestSampleSeconds": 3.6,
-    "onDisk": "1.2 MB",
-    "onDiskAllFormats": "2.7 MB",
-    "fileFormat": "64 kbit/s mono MP3, 44100 Hz (lossy: no bit depth)",
-    "inGame": null,
-    "bakes": 0
-   },
-   "instruments": [
-    "b2Guitar",
-    "bnGuitar",
-    "gqPlayer4"
-   ],
-   "sounds": [
-    {
-     "id": "bossaNova",
-     "name": "BOSSA NOVA",
-     "status": "picker",
-     "seats": [
-      "bass",
-      "inner",
-      "lead"
-     ]
-    },
-    {
-     "id": "guitarQuartet",
-     "name": "GUITAR QUARTET",
-     "status": "hidden",
-     "seats": [
-      "inner"
-     ]
-    }
-   ],
-   "prominence": {
-    "pieces": 9,
-    "weight": 15,
-    "lead": 1,
-    "inner": 6,
-    "bass": 3
-   },
-   "defaultIn": [
-    "bwv1080-05",
-    "bwv1080-07",
-    "bwv777",
-    "bwv778",
-    "bwv988-10",
-    "bwv988-19",
-    "bwv988-30",
-    "wtc2f07",
-    "wtc2p07"
-   ],
-   "ownVoiceIn": [
-    "bwv1080-05",
-    "bwv777",
-    "bwv778",
-    "bwv988-19",
-    "bwv988-30",
-    "wtc2p07"
-   ],
-   "reasons": [
-    {
-     "d": "D1014",
-     "what": "THE GUITARIST'S FINGER VIBRATO"
-    },
-    {
-     "d": "D633",
-     "what": "THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS"
-    },
-    {
-     "d": "D547",
-     "what": "BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO"
-    },
-    {
-     "d": "D521",
-     "what": "BOSSA NOVA: THE FLUTE, THE GRAND, A NYLON GUITAR, THE UPRIGHT BASS, AND A BOSSA THAT READS THE FUGUE'S FORM"
-    }
-   ],
-   "justification": "",
-   "improvement": ""
-  },
-  {
    "id": "soloBass",
    "name": "soloBass",
    "kind": "recorded",
@@ -5772,6 +5751,101 @@
     {
      "d": "D1010",
      "what": "THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED"
+    }
+   ],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "bossaGuitar",
+   "name": "bossaGuitar",
+   "kind": "recorded",
+   "family": "plucked",
+   "provenance": {
+    "source": "bossaGuitar/ bossaGuitarSoft/  University of Iowa Electronic Music Studios, Musical Instrument Samples (MIS): Guitar (a Raimundo 118 nylon-string classical guitar, Brian Penkrot, 2011, anechoic chamber), the mono scale files, one string per file: mf every semitone E2-B5 (bossaGuitar; C5 and E3 not cut, read from their neighbours), pp every whole tone (bossaGuitarSoft; E2 and E3 likewise), each note from the string a guitarist takes it on in the first positions. Source: https://theremin.music.uiowa.edu/MISguitar.html (\"may be downloaded and used for any projects, without restrictions\"); credit to the studios given as a courtesy.",
+    "licence": "free use, no formal licence",
+    "where": "public/samples/bossaGuitar/",
+    "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
+   },
+   "specs": {
+    "sampledPitches": 42,
+    "range": "E2 to B5",
+    "velocityLayers": 1,
+    "roundRobins": 0,
+    "files": 42,
+    "longestSampleSeconds": 3.6,
+    "onDisk": "1.2 MB",
+    "onDiskAllFormats": "2.7 MB",
+    "fileFormat": "64 kbit/s mono MP3, 44100 Hz (lossy: no bit depth)",
+    "inGame": null,
+    "bakes": 0
+   },
+   "instruments": [
+    "b2Guitar",
+    "bnGuitar",
+    "gqPlayer4"
+   ],
+   "sounds": [
+    {
+     "id": "bossaNova",
+     "name": "BOSSA NOVA",
+     "status": "picker",
+     "seats": [
+      "bass",
+      "inner",
+      "lead"
+     ]
+    },
+    {
+     "id": "guitarQuartet",
+     "name": "GUITAR QUARTET",
+     "status": "hidden",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 9,
+    "weight": 12,
+    "lead": 0,
+    "inner": 6,
+    "bass": 3
+   },
+   "defaultIn": [
+    "bwv1080-05",
+    "bwv1080-07",
+    "bwv777",
+    "bwv778",
+    "bwv988-10",
+    "bwv988-19",
+    "bwv988-30",
+    "wtc2f07",
+    "wtc2p07"
+   ],
+   "ownVoiceIn": [
+    "bwv1080-05",
+    "bwv777",
+    "bwv778",
+    "bwv988-19",
+    "bwv988-30"
+   ],
+   "reasons": [
+    {
+     "d": "D1014",
+     "what": "THE GUITARIST'S FINGER VIBRATO"
+    },
+    {
+     "d": "D633",
+     "what": "THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS"
+    },
+    {
+     "d": "D547",
+     "what": "BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO"
+    },
+    {
+     "d": "D521",
+     "what": "BOSSA NOVA: THE FLUTE, THE GRAND, A NYLON GUITAR, THE UPRIGHT BASS, AND A BOSSA THAT READS THE FUGUE'S FORM"
     }
    ],
    "justification": "",
@@ -6987,7 +7061,9 @@
     "wtc1f23",
     "wtc1p12"
    ],
-   "ownVoiceIn": [],
+   "ownVoiceIn": [
+    "bwv988-29"
+   ],
    "reasons": [],
    "justification": "",
    "improvement": ""
@@ -7543,79 +7619,6 @@
     {
      "d": "D349",
      "what": "Diagnosis"
-    }
-   ],
-   "justification": "",
-   "improvement": ""
-  },
-  {
-   "id": "sax",
-   "name": "sax",
-   "kind": "recorded",
-   "family": "saxophone",
-   "provenance": {
-    "source": "eguitar/ ebass/ sax/   Karoryfer Samples, via tonejs-instruments (CC BY 3.0).",
-    "licence": "CC BY 3.0",
-    "where": "public/samples/sax/",
-    "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
-   },
-   "specs": {
-    "sampledPitches": 11,
-    "range": "C♯3 to G5",
-    "velocityLayers": 1,
-    "roundRobins": 0,
-    "files": 11,
-    "longestSampleSeconds": 4.6,
-    "onDisk": "503 kB",
-    "onDiskAllFormats": "1.2 MB",
-    "fileFormat": "80 kbit/s mono MP3, 44100 Hz (lossy: no bit depth)",
-    "inGame": "32000 Hz, 16 bits",
-    "bakes": 1
-   },
-   "instruments": [
-    "b2Sax",
-    "jqSax"
-   ],
-   "sounds": [
-    {
-     "id": "bossaNova",
-     "name": "BOSSA NOVA",
-     "status": "picker",
-     "seats": [
-      "inner",
-      "lead"
-     ]
-    },
-    {
-     "id": "jazzQuartet",
-     "name": "JAZZ QUARTET",
-     "status": "picker",
-     "seats": [
-      "inner"
-     ]
-    }
-   ],
-   "prominence": {
-    "pieces": 1,
-    "weight": 1,
-    "lead": 0,
-    "inner": 1,
-    "bass": 0
-   },
-   "defaultIn": [
-    "wtc1f06"
-   ],
-   "ownVoiceIn": [
-    "wtc1f06"
-   ],
-   "reasons": [
-    {
-     "d": "D578",
-     "what": "JAZZ QUARTET'S I/6 WITHOUT THE PIANO: THE TENOR SAXOPHONE INSIDE"
-    },
-    {
-     "d": "D547",
-     "what": "BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO"
     }
    ],
    "justification": "",
@@ -10602,14 +10605,6 @@
   "wtc1f15": "Fugue 15 in G major (The Pinball)",
   "wtc1p02": "Prelude 2 in C minor",
   "wtc1p15": "Prelude 15 in G major",
-  "bwv1079-3b": "Canon a 2 violini in unisono",
-  "bwv777": "Invention 6 in E major",
-  "bwv778": "Invention 7 in E minor",
-  "bwv903-2": "Chromatic Fantasia and Fugue in D minor, Fugue",
-  "wtc1f17": "Fugue 17 in A♭ major (The Diary)",
-  "wtc1p17": "Prelude 17 in A♭ major",
-  "wtc2f18": "Fugue 18 in G♯ minor (The Gigue)",
-  "wtc2p18": "Prelude 18 in G♯ minor",
   "bwv1079-3a": "Canon a 2 cancrizans",
   "bwv1080-c15": "Canon alla Ottava",
   "bwv772": "Invention 1 in C major",
@@ -10625,6 +10620,7 @@
   "wtc2p04": "Prelude 4 in C♯ minor",
   "bwv951": "Fugue in B minor on a Theme by Albinoni",
   "wtc1f04": "Fugue 4 in C♯ minor (The Cross)",
+  "wtc1f17": "Fugue 17 in A♭ major (The Diary)",
   "wtc1p04": "Prelude 4 in C♯ minor",
   "wtc2f08": "Fugue 8 in D♯ minor (The Rain)",
   "bwv232-01": "Mass in B minor, BWV 232: 1. Kyrie eleison I",
@@ -10669,15 +10665,23 @@
   "bwv988-18": "Goldberg Variations, Variation 18, Canone alla Sesta",
   "wtc1p20": "Prelude 20 in A minor",
   "wtc2p22": "Prelude 22 in B♭ minor",
+  "bwv1079-3b": "Canon a 2 violini in unisono",
   "bwv1079-4": "Fuga canonica in Epidiapente",
   "bwv782": "Invention 11 in G minor",
   "bwv786": "Invention 15 in B minor",
+  "bwv903-2": "Chromatic Fantasia and Fugue in D minor, Fugue",
   "wtc1f13": "Fugue 13 in F♯ major (The Aquarium)",
   "wtc1f19": "Fugue 19 in A major (The Three Stooges)",
   "wtc1p13": "Prelude 13 in F♯ major",
+  "wtc1p17": "Prelude 17 in A♭ major",
+  "wtc2f18": "Fugue 18 in G♯ minor (The Gigue)",
+  "wtc2p18": "Prelude 18 in G♯ minor",
   "bwv774": "Invention 3 in D major",
   "bwv998-1": "Prelude, Fugue and Allegro in E-flat major, Prelude",
   "wtc2p15": "Prelude 15 in G major",
+  "bwv777": "Invention 6 in E major",
+  "bwv778": "Invention 7 in E minor",
+  "wtc2p07": "Prelude 7 in E♭ major",
   "bwv228-1": "Fürchte dich nicht, BWV 228: for double choir",
   "bwv228-2": "Fürchte dich nicht, BWV 228: fugue and chorale",
   "wtc1f10": "Fugue 10 in E minor (The Two Horsemen)",
@@ -10698,7 +10702,6 @@
   "wtc1p05": "Prelude 5 in D major",
   "wtc2f05": "Fugue 5 in D major (The Bell Tower)",
   "wtc2p05": "Prelude 5 in D major",
-  "wtc2p08": "Prelude 8 in D♯ minor",
-  "wtc2p07": "Prelude 7 in E♭ major"
+  "wtc2p08": "Prelude 8 in D♯ minor"
  }
 }
