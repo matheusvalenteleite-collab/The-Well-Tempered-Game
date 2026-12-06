@@ -127,10 +127,10 @@ export const STOP_LAB: { smooth: boolean } = { smooth: true };
 export const SYNTH_TRILL: { fit: boolean; oneTone: boolean; glide: number; oneToneSounds: string[] } = { fit: true, oneTone: true, glide: 0.012, oneToneSounds: ["tomita"] };
 
 /**
- * Dnew-capella-voice-1 (trial, listening page only): CAPELLA's singers made more musical (docs/reviews/capella-voice.md). All off = today's.
+ * Dnew-capella-voice-1 (owner chose D, 6 Dec; the default for every sung patch, not a switch): CAPELLA's singers made more musical (docs/reviews/capella-voice.md). Setting air 0, vib 1, vibDelay null, legato false gives the old sound A (tests only).
  * `air`: the air the 16 kHz / 7 kHz recordings lost (an exciter on each sung note: the voice above 3 kHz made to ring above 7 kHz, mixed at
  * `air` of the note's level) and `bright` dB of the singer's upper formants (a shelf at 4.5 kHz). `vib`: the vibrato's depth (1 today's) and
  * `vibDelay` (s) where it starts (today's: the patch's 0.55 s). `legato`: a syllable's vowel held into the next syllable's consonant (the
  * consonant the articulation, not a silence); a written rest or a breath (a gap over `legatoMax` s) kept.
  */
-export const VOICE_LAB: { air: number; bright: number; vib: number; vibDelay: number | null; legato: boolean; legatoMax: number } = { air: 0, bright: 0, vib: 1, vibDelay: null, legato: false, legatoMax: 0.4 };
+export const VOICE_LAB: { air: number; bright: number; vib: number; vibDelay: number | null; legato: boolean; legatoMax: number } = { air: 1, bright: 0, vib: 1.8, vibDelay: 0.2, legato: true, legatoMax: 0.4 };
