@@ -74,6 +74,8 @@ dt{color:var(--mute)}dd{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid color-mix(in srgb,var(--blue) 35%,var(--rule));background:var(--paper);color:var(--blue);border-radius:5px;padding:3px 8px;font-size:13px}
 .chip:hover{background:var(--hl)}
+.ct{font-size:10px;opacity:.6;margin-left:5px;font-family:ui-monospace,Menlo,monospace;font-weight:400}
+.cvg{display:inline-block;margin:0 0 0 6px;font-size:11px;opacity:.75;white-space:nowrap}
 .list{max-height:240px;overflow:auto;font-size:14px}
 .list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:4px 2px}
 .list button:hover{background:var(--hl)}
@@ -105,6 +107,15 @@ const LAST=D.works.list.length?D.works.list[D.works.list.length-1][0]:1128;
 const SECS=[["Cantatas",1,224],["Motets",225,231],["Masses and Latin church music",232,243],["Passions and oratorios",244,249],["Four-part chorales",250,438],["Songs and arias",439,524],["Organ",525,771],["Keyboard",772,994],["Lute",995,1000],["Chamber music",1001,1040],["Concertos and orchestral suites",1041,1071],["Canons and the late works",1072,1080],["Additions to the catalogue",1081,LAST]];
 const GN={"cantatas-sacred":"Sacred cantatas","cantatas-secular":"Secular cantatas","cantatas-other":"Doubtful and other cantatas","org-sonatas":"Trio sonatas","org-free":"Preludes, toccatas and fugues","org-various":"Other organ works","orgelbuechlein":"Orgelbüchlein","schuebler":"Schübler chorales","leipzig18":"Leipzig chorales","cu3-organ":"Clavier-Übung III","org-chorales":"Other chorale preludes","org-partitas":"Chorale partitas","inv-sin":"Inventions and sinfonias","duets":"Four duets","english":"English suites","french":"French suites","kbd-suites":"Other suites","partitas":"Partitas","overture":"Overture and small pieces","wtc1":"Well-Tempered Clavier I","wtc2":"Well-Tempered Clavier II","kbd-free":"Preludes, fugues, fantasias","kbd-sonatas":"Sonatas","kbd-concertos":"Concerto transcriptions","variations":"Variations","capriccios":"Capriccios","violin-solo":"Solo violin","cello":"Solo cello","flute-solo":"Solo flute","violin-kbd":"Violin and keyboard","gamba":"Gamba and keyboard","flute-kbd":"Flute and keyboard","trio-sonatas":"Trio sonatas","vn-concertos":"Violin concertos","brandenburg":"Brandenburg concertos","hpd-concertos":"Harpsichord concertos","orch-suites":"Orchestral suites","musical-offering":"Musical Offering","art-of-fugue":"Art of Fugue","neumeister":"Neumeister chorales","additions":"Additions","additions2":"Later additions"};
 const COV={whole:"Whole work in the game",part:"Part of it in the game",underway:"Being imported",none:"Not in the game"};
+/* What the game holds of a work (D1980). A multi-movement work is never shown as whole unless the standard count is known and met. */
+const MULTI=new Set(['cantatas-sacred','cantatas-secular','cantatas-other','motets','latin','passions','vn-concertos','hpd-concertos','brandenburg','musical-offering','art-of-fugue']);
+const isCant=w=>/^cantatas/.test(w[2]);
+function covOf(w){const c=w[3];if(c!=='whole'&&c!=='part')return c;if(!MULTI.has(w[2]))return c;return(w[6]!=null&&w[5]!=null&&w[5]>=w[6])?'whole':'part'}
+function heldShort(w){if(w[3]==='none'||w[3]==='underway')return '';const m=w[5];if(m==null)return '';if(isCant(w)&&w[3]==='whole')return m>1?m+' chorales only':'chorale only';return w[6]!=null?m+' of '+w[6]+' movements':m+(m>1?' movements':' movement')+' of ?'}
+function heldLong(w){if(w[3]==='none')return 'Nothing from this work is in the game.';const m=w[5],t=w[6];if(w[3]==='underway')return 'Being imported.';if(m==null)return MULTI.has(w[2])?'Movements held: not recorded in the catalogue. Total not verified.':'';
+ const held=isCant(w)&&w[3]==='whole'?`The game holds the chorale only (${m} movement${m>1?'s':''}), not the whole cantata.`:`The game holds ${m} movement${m>1?'s':''}${t!=null?' of '+t:''}.`;
+ return held+(t!=null?' Total: the standard count, not checked against Bach Digital (unreachable when this was written).':' Total not verified, so the work is not shown as whole.')}
+const hn=i=>(D.human&&D.human[i])||i;
 const ST={"picker":"In the sound picker","offered-on-some-pieces":"Offered on some pieces","hidden":"Hidden","developer-only":"Developer view only"};
 const stKey=s=>String(s).startsWith('hidden')?'hidden':s;
 let byBwv={},bySound={},sndById={},front='B';
@@ -121,19 +132,19 @@ function covMark(c){return `<span class="mk ${esc(c)}" title="${esc(COV[c])}"></
 function renderB(){
  const term=q.value.trim().toLowerCase(),o=only.checked;
  const match=w=>(!o||w[3]!=='none')&&(!term||(/^\d+$/.test(term)&&String(w[0]).startsWith(term))||w[1].toLowerCase().includes(term));
- const tot={whole:0,part:0,underway:0};D.works.list.forEach(w=>{if(tot[w[3]]!=null)tot[w[3]]++});
- let h=`<div class="head"><h2>Bach-Werke-Verzeichnis, 1 to ${D.works.list.length}</h2><p>${tot.whole} whole works in the game, ${tot.part} in part, ${tot.underway} being imported</p><div class="legend">${['whole','part','underway'].map(c=>`<span>${covMark(c)} ${esc(COV[c])}</span>`).join('')}</div></div>`;
+ const tot={whole:0,part:0,underway:0};D.works.list.forEach(w=>{const c=covOf(w);if(tot[c]!=null)tot[c]++});
+ let h=`<div class="head"><h2>Bach-Werke-Verzeichnis, 1 to ${D.works.list.length}</h2><p>${tot.whole} whole works in the game, ${tot.part} in part (a cantata of which only its chorale is held counts as part), ${tot.underway} being imported</p><div class="legend">${['whole','part','underway'].map(c=>`<span>${covMark(c)} ${esc(COV[c])}</span>`).join('')}</div></div>`;
  let any=0;
  for(const [name,a,b] of SECS){
   const all=D.works.list.filter(w=>w[0]>=a&&w[0]<=b),ws=all.filter(match);
   if(!all.length||(!ws.length&&(term||o)))continue;any++;
-  const inG=all.filter(w=>w[3]!=='none').length,wh=all.filter(w=>w[3]==='whole').length,pt=inG-wh;
+  const inG=all.filter(w=>w[3]!=='none').length,wh=all.filter(w=>covOf(w)==='whole').length,pt=inG-wh;
   const isOpen=open.has(name)||!!term;
   let rows='',last='';
   for(const w of ws){
    if(w[2]!==last){last=w[2];const gn=GN[w[2]];if(gn&&gn!==name)rows+=`<div class="sub">${esc(gn)}</div>`}
    const np=(byBwv[w[0]]||[]).length;
-   rows+=`<button class="row${w[3]==='none'?' dim':''}" data-w="${w[0]}"><span class="n">${w[0]}</span>${covMark(w[3])}<span class="t">${esc(w[1])}</span><span class="g">${np?np+(np>1?' pieces':' piece'):''}</span></button>`;
+   rows+=`<button class="row${w[3]==='none'?' dim':''}" data-w="${w[0]}"><span class="n">${w[0]}</span>${covMark(covOf(w))}<span class="t">${esc(w[1])}</span><span class="g">${esc(heldShort(w))||(np?np+(np>1?' pieces':' piece'):'')}</span></button>`;
   }
   h+=`<div class="sec${isOpen?' open':''}" data-s="${esc(name)}"><button aria-expanded="${isOpen}"><span class="chev">&#9656;</span><span class="st">${esc(name)}<small>BWV ${a}&ndash;${b} &middot; ${all.length} works</small></span><span class="cov">${inG} of ${all.length} in the game<span class="covbar"><i style="width:${wh/all.length*100}%"></i><b style="width:${pt/all.length*100}%"></b></span></span></button><div class="rows">${rows}</div></div>`;
  }
@@ -160,7 +171,7 @@ function renderI(){
   h+=`<div class="sec${isOpen?' open':''}" data-s="I:${esc(name)}"><button aria-expanded="${isOpen}"><span class="chev">&#9656;</span><span class="st">${esc(name)}<small>${list.length} sounds</small></span><span class="cov">${esc(sub)}</span></button><div class="rows">${rows}</div></div>`;
  }
  const fams=Object.keys(D.families).sort(),isOpen=open.has('I:fam');
- h+=`<div class="sec${isOpen?' open':''}" data-s="I:fam"><button aria-expanded="${isOpen}"><span class="chev">&#9656;</span><span class="st">Every instrument, by family<small>${fams.length} families</small></span><span class="cov">The parts the sounds are made of</span></button><div class="rows">${fams.map(f=>{const F=D.families[f],l=[...(F.instruments||[]),...(F.synthesized||[])];return `<div class="sub">${esc(f)}</div>`+l.map(i=>`<button class="row" data-i="${esc(i)}"><span class="n"></span><span></span><span class="t">${esc(i)}</span><span class="g">${esc((D.instruments[i]||{}).kind||'')}</span></button>`).join('')}).join('')}</div></div>`;
+ h+=`<div class="sec${isOpen?' open':''}" data-s="I:fam"><button aria-expanded="${isOpen}"><span class="chev">&#9656;</span><span class="st">Every instrument, by family<small>${fams.length} families</small></span><span class="cov">The parts the sounds are made of</span></button><div class="rows">${fams.map(f=>{const F=D.families[f],l=[...(F.instruments||[]),...(F.synthesized||[])];return `<div class="sub">${esc(f)}</div>`+l.map(i=>`<button class="row" data-i="${esc(i)}"><span class="n"></span><span></span><span class="t">${esc(hn(i))}<span class="ct">${esc(i)}</span></span><span class="g">${esc((D.instruments[i]||{}).kind||'')}</span></button>`).join('')}).join('')}</div></div>`;
  $('#pI').innerHTML=h;
 }
 $('#pI').addEventListener('click',e=>{
@@ -185,7 +196,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)pop()});
 
 const dl=rows=>`<dl>${rows.filter(r=>r[1]!==''&&r[1]!=null).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const sndLink=id=>{const s=sndById[id];return s?`<button class="chip" data-os="${esc(id)}">${esc(s.name)}</button>`:esc(id)};
-const instChip=i=>`<button class="chip" data-oi="${esc(i)}">${esc(i)}</button>`;
+const instChip=i=>`<button class="chip" data-oi="${esc(i)}" title="${esc(i)}">${esc(hn(i))}<span class="ct">${esc(i)}</span></button>`;
 const colName=c=>(D.collections[c]||{}).name||c;
 function notesBox(ns){
  if(!ns||!ns.length)return '';
@@ -202,9 +213,9 @@ function pieceBody(p){
 }
 function openWork(n){
  const w=D.works.list.find(x=>x[0]===n);if(!w)return;const ps=byBwv[n]||[];
- const head=`<span class="pill ${w[3]==='none'?'':'on'}">${esc(COV[w[3]])}</span><span class="pill">${esc(GN[w[2]]||w[2])}</span>`;
- if(!ps.length){push(`BWV ${n}`,`<div class="grid"><div class="box wide"><h4>${esc(w[1])}</h4>${head}<p class="note">No piece from this work is in the game yet.</p></div></div>`);return}
- const body=`<div class="grid" style="padding-bottom:0"><div class="box wide"><h4>${esc(w[1])}</h4>${head}</div></div>${ps.length>1?`<div class="pick">${ps.map((p,i)=>`<button data-pi="${i}" aria-pressed="${i===0}">${esc(p.title)}</button>`).join('')}</div>`:''}<div class="pb">${pieceBody(ps[0])}</div>`;
+ const hl=heldLong(w),head=`<span class="pill ${w[3]==='none'?'':'on'}">${esc(COV[covOf(w)])}</span><span class="pill">${esc(GN[w[2]]||w[2])}</span>`;
+ if(!ps.length){push(`BWV ${n}`,`<div class="grid"><div class="box wide"><h4>${esc(w[1])}</h4>${head}<p class="note">${esc(hl)||'No piece from this work is in the game yet.'}</p></div></div>`);return}
+ const body=`<div class="grid" style="padding-bottom:0"><div class="box wide"><h4>${esc(w[1])}</h4>${head}${hl?`<p class="note" style="margin:8px 0 0">${esc(hl)}</p>`:''}</div></div>${ps.length>1?`<div class="pick">${ps.map((p,i)=>`<button data-pi="${i}" aria-pressed="${i===0}">${esc(p.title)}</button>`).join('')}</div>`:''}<div class="pb">${pieceBody(ps[0])}</div>`;
  push(`BWV ${n}`,body,sc=>sc.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{sc.querySelectorAll('[data-pi]').forEach(x=>x.setAttribute('aria-pressed',x===b));sc.querySelector('.pb').innerHTML=pieceBody(ps[+b.dataset.pi])}));
 }
 function recsOf(ids){const m={};ids.forEach(i=>{const x=D.instruments[i];if(x&&x.main)m[x.main]=1});return Object.keys(m)}
@@ -215,7 +226,7 @@ function openSound(id){
  const body=`<div class="grid">
  <div class="box"><h4>About</h4>${dl([['Status',esc(ST[stKey(s.status)]||s.status)],['Kind',s.chip?'Synthesized chip voices':isBand(s)?'Band':'Playable instrument'],['Tuning',s.tuning?esc((s.tuning.id||'equal')+(s.tuning.a?', A='+s.tuning.a:'')):'equal, A=440']])}</div>
  <div class="box"><h4>Members</h4><div class="chips">${(s.instruments||[]).map(instChip).join('')||'<span class="note">synthesised on the fly</span>'}</div></div>
- <div class="box"><h4>Recordings</h4><div class="chips">${recs.map(r=>`<span class="chip" style="color:var(--ink)">${esc(r)}</span>`).join('')||'<span class="note">none: synthesized</span>'}</div></div>
+ <div class="box"><h4>Recordings</h4><div class="chips">${recs.map(r=>`<span class="chip" style="color:var(--ink)">${esc((D.humanRec||{})[r]||r)}</span>`).join('')||'<span class="note">none: synthesized</span>'}</div></div>
  <div class="box"><h4>Who plays which voice</h4>${lus.length?dl(lus.map(([k,v])=>[esc(k.replace('by','')+' voices'),esc(v.join(', '))])):'<p class="note" style="margin:0">No fixed line-up by number of voices.</p>'}</div>
  <div class="box"><h4>Credit</h4><p class="note" style="margin:0">${esc(s.credit||'Made in the game; nothing to credit.')}</p></div>
  ${notesBox(s.notes)}
@@ -223,13 +234,14 @@ function openSound(id){
  push(s.name,body);
 }
 function openInst(id){
+ const HR=D.humanRec||{};
  const x=D.instruments[id]||{};const fam=x.family&&D.families[x.family];
  const body=`<div class="grid">
- <div class="box"><h4>About</h4>${dl([['Made from',x.kind==='recorded'?'Recordings':esc(x.kind||'synthesis')],['Recording',esc(x.main||'')],['Sample set',esc(x.sample||'')],['Family',esc(x.family||'')]])}</div>
+ <div class="box"><h4>About</h4>${dl([['Made from',x.kind==='recorded'?'Recordings':esc(x.kind||'synthesis')],['Code name',esc(id)],['Recording',esc(x.main?(HR[x.main]?HR[x.main]+' ('+x.main+')':x.main):'')],['Sample set',esc(x.sample||'')],['Family',esc(x.family||'')]])}</div>
  <div class="box"><h4>Used in</h4><div class="chips">${(x.usedBy||[]).map(sndLink).join('')||'<span class="note">no sound</span>'}</div></div>
  ${notesBox(x.notes)}
  ${fam?`<div class="box wide"><h4>Its family: ${esc(x.family)}</h4><div class="chips">${[...(fam.instruments||[]),...(fam.synthesized||[])].filter(i=>i!==id).map(instChip).join('')}</div><p class="note">Recordings: ${esc((fam.recordings||[]).join(', ')||'none')}</p></div>`:''}</div>`;
- push(id,body);
+ push(hn(id),body);
 }
 function openDec(d){const r=D.dec[d]||['Not found',''];push(d,`<div class="grid"><div class="box wide"><h4>${esc(r[0])}</h4><p style="margin:0;font-size:14px">${esc(r[1])}</p></div></div>`)}
 
@@ -242,6 +254,7 @@ const hitQ=(...xs)=>{const t=q.value.trim().toLowerCase();return !t||xs.some(x=>
 const byId=(a,id)=>a.find(x=>x.id===id);
 const sound1=id=>{const s=sndById[id];return s?`<button class="chip" data-os="${esc(id)}">${esc(s.name)}</button>`:`<span class="chip" style="color:var(--ink)">${esc(id)}</span>`};
 function renderX(f){
+ if(f==='I'){renderI();return}
  const el=$('#p'+f);let h='';
  if(f==='V'){
   const rows=D.review.rows,fams={};rows.forEach(r=>{if(hitQ(r.name,r.id,r.family,r.kind,(r.provenance||{}).source))(fams[r.family]??=[]).push(r)});

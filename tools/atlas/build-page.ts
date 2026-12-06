@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { HUMAN_REC, humanName } from "./human-names.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, "..", "..");
@@ -66,8 +67,11 @@ export function buildPage(): string {
     review: { about: { seatWeight: rv.about.seatWeight }, rows: rv.rows, pieceNames: rv.pieceNames },
     mech: { mechanics: mc.mechanics, groups: mc.groups, rules: mc.rules },
     coll: { tabs: cl.tabs, collections: cl.collections, modes: cl.modes, tiers: cl.tiers, levels: cl.levels },
+    human: {} as Record<string, string>,
+    humanRec: HUMAN_REC as Record<string, string>,
     dec: {} as Record<string, [string, string]>,
   };
+  for (const [id, i] of Object.entries<any>(data.instruments)) slim.human[id] = humanName(id, i.family);
   for (const r of rv.rows) for (const x of r.reasons || []) [].concat(x.d || []).forEach((d: string) => cited.add(d));
   for (const r of mc.rules) (r.d || []).forEach((d: string) => cited.add(d));
   slim.dec = decisionsCited(cited);
