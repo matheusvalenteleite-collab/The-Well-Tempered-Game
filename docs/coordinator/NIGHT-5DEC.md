@@ -50,3 +50,4 @@ The owner, going to bed: "coordinate a lot of work nonstop across the night". Ho
 - 07:40 UTC: merged Forkel 2's Leipzig chorales 651-668 (653b skipped, no source); full checks + overlap ok. Share-alike on 652, 655, 656, 658-668. Hymn voice unsettled on 655, 657, 664, 668.
 - 07:41 UTC: owner "yes piano": Türk (Opus) started on the solo PIANO's modern articulation, branch claude/instrument-piano, D1881-D1889; Praetorius archived. Opus count: CPE Bach + Türk = 2.
 - 07:44 UTC: morning brief sent to the owner; night check-in task deleted. Night shift ends.
+- ~08:25 UTC: merged Forkel 2's BWV 533 (provisional, fugue voices at staff level) and 536; full checks (2368/2368), build and overlap ok. Türk's piano page ready, B recommended; branch held for the owner's ear.
