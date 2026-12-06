@@ -140,7 +140,7 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
     case "berlinSchool": // D586
     case "berlinMinimal": // D1812
     case "detroitTechno": // D1813
-    case "minimal": // D1971
+    case "minimal": // D1979
       return "synth";
     case "harpsichordSampled":
       return "plucked";
