@@ -803,6 +803,21 @@ export const PRESETS: Preset[] = [
       5: [["bsLead", 0.27, 1.2], ["bsSeq", -0.3, 0.9], ["bsStrings", 0.13], ["bsSeq", 0.3, 0.84], ["bsBass", 0]],
     },
   },
+  // D1812: BERLIN MINIMAL and D1813: DETROIT TECHNO (the owner, 5 Dec 2026), new beside BERLIN SCHOOL until he has listened (D1816).
+  {
+    id: "berlinMinimal", name: "BERLIN MINIMAL", gain: 1.32, phoneGain: 1.59,
+    slots: ["mnLead", "mnSeq", "mnPad", "mnSeq", "mnBass"], room: 0, fx: "space",
+    by: { 1: [["mnLead", 0]], 2: [["mnLead", 0.24], ["mnBass", -0.06]], 3: [["mnLead", 0.27], ["mnSeq", -0.3], ["mnBass", 0]],
+      4: [["mnLead", 0.27, 1.2], ["mnSeq", -0.3], ["mnPad", 0.13, 1.41], ["mnBass", 0]],
+      5: [["mnLead", 0.27, 1.2], ["mnSeq", -0.3, 0.9], ["mnPad", 0.13], ["mnSeq", 0.3, 0.84], ["mnBass", 0]] },
+  },
+  {
+    id: "detroitTechno", name: "DETROIT TECHNO", gain: 1.32, phoneGain: 1.59,
+    slots: ["dtLead", "dtSeq", "dtStrings", "dtSeq", "dtBass"], room: 0, fx: "space",
+    by: { 1: [["dtLead", 0]], 2: [["dtLead", 0.24], ["dtBass", -0.06]], 3: [["dtLead", 0.27], ["dtSeq", -0.3], ["dtBass", 0]],
+      4: [["dtLead", 0.27, 1.2], ["dtSeq", -0.3], ["dtStrings", 0.13, 1.41], ["dtBass", 0]],
+      5: [["dtLead", 0.27, 1.2], ["dtSeq", -0.3, 0.9], ["dtStrings", 0.13], ["dtSeq", 0.3, 0.84], ["dtBass", 0]] },
+  },
   // D589, FLUTE & HARP (SEA_SEND): the alto flute on top, the harp on the middle voice, the cello on the bass; four and five
   // voices the viola above the harp (a second harp's line in five). Seated as Debussy's trio, the harp in the middle.
   {

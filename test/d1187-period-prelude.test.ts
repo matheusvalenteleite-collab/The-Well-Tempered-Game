@@ -29,6 +29,7 @@ test("D1187: II/1 has a PERIOD RULES reading, played by default, with no subject
   const { playReading, readingsOf, wholeReadingOf, WHOLE_PERIOD, readingMarks, markOf } = await import("../src/touch/readings.ts");
   const { fugueById } = await import("../src/touch/fugue.ts");
   store.clear();
+  (await import("../src/touch/figure-readings.ts")).chooseFigures(false); // D1650: these test THE GAME's reading; FIGURE RULES is the players' default now
   const r = wholeReadingOf(ID)!;
   assert.equal(r?.id, WHOLE_PERIOD);
   assert.equal(r.author, "PERIOD RULES");

@@ -103,6 +103,13 @@ const REFERENCE: Record<string, number> = {
   "bwv944-1": 60,
   "bwv944-2": 84,
   "bwv971-1": 112, "bwv971-2": 60, "bwv971-3": 176 /* 𝅗𝅥 = 88 */,
+  // D1700: the organ trio sonatas, BWV 528 and 529 (editorial, quarter notes a minute; Adagio about 56, Vivace 120, Andante 60, Allegro of 528 3/8 at ♪. = 66,
+  // 529 I Allegro ♩ = 120, II Largo 6/8 at ♪ = 126, III Allegro 2/4 at ♩ = 120). Organists take about these.
+  "bwv525-1": 100, "bwv525-2": 54, "bwv525-3": 126, "bwv1039-1": 63, "bwv1039-2": 120, "bwv1039-3": 56, "bwv1039-4": 168,
+  "bwv528-1": 120, "bwv528-2": 60, "bwv528-3": 132,
+  // D1703: BWV 526 (Vivace ♩ 120, Largo 54, Allegro 132), 527 (Andante 72, Adagio e dolce 6/8 60, Vivace 96), 530 (Vivace 120, Lento 6/8 60, Allegro 126), editorial.
+  "bwv526-1": 120, "bwv526-2": 54, "bwv526-3": 132, "bwv527-1": 72, "bwv527-2": 60, "bwv527-3": 96, "bwv530-1": 120, "bwv530-2": 60, "bwv530-3": 126,
+  "bwv529-1": 120, "bwv529-2": 63, "bwv529-3": 120,
   // D754: the Albinoni Fugue (harpsichordists about ♩ 66-80).
   "bwv951": 72,
   // D755: the C minor Fantasia and its unfinished Fugue (editorial).

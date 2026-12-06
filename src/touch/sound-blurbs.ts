@@ -133,6 +133,16 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Solo de pulso, sequenciador, pad vítreo, baixo firme",
     es: "Solista de pulso, secuenciador, pad vítreo, bajo firme",
   },
+  berlinMinimal: {
+    en: "Sparse minimal techno: dry pulse, dub stabs, deep sub",
+    pt: "Techno minimal: pulso seco, acordes dub, sub profundo",
+    es: "Techno minimal: pulso seco, acordes dub, sub profundo",
+  },
+  detroitTechno: {
+    en: "Detroit techno: warm saw lead, chord strings, punchy bass",
+    pt: "Techno de Detroit: solo de serra, cordas, baixo firme",
+    es: "Techno de Detroit: solo de sierra, cuerdas, bajo firme",
+  },
   tomita: {
     en: "Synth whistle, strings, flute, choir and bass, space echo",
     pt: "Synth: assobio, cordas, flauta, coro e baixo, com eco",
@@ -196,7 +206,7 @@ export const AUDITION_SOUNDS: readonly string[] = [
   "harpsichordSampled", "pianoSampled", "chamberOrgan",
   "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "fluteHarp", "orchestraOrgan",
   "chip", "gameboy", "super16", "sid64",
-  "analog", "berlinSchool", "tomita",
+  "analog", "berlinSchool", "berlinMinimal", "detroitTechno", "tomita",
   "vocalSynth", "soloVoices",
   // D1310: CAPELLA's two, on their own phrase (the Mass's: Cum Sancto Spiritu's first bars; I/2 has no words to sing).
   "capella", "capellaChoir",

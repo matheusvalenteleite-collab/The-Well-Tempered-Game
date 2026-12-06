@@ -22,7 +22,7 @@ import { type FxNote, psychFxNote } from "./psych-fx-note.ts";
 const FX_LAST = new WeakMap<object, FxNote>();
 /** D1199: where the last pedalboard stands now (a join's carry). */
 const fxCarry = (chip: object, now: number): { fuzz: number; echo: number } => FX_LAST.get(chip)?.state(now) ?? { fuzz: 0, echo: 0 };
-import { BRASS_EDGE, BRASS_NEUTRAL, brassEdgeDb, brassMix, brassOf, GUITAR_VIB, LUTE_TAU } from "../touch-expr.ts";
+import { BRASS_EDGE, BRASS_NEUTRAL, brassEdgeDb, brassMix, brassOf, breathRangeOf, GUITAR_VIB, LUTE_TAU } from "../touch-expr.ts";
 import type { TremulantParts } from "./timbre.ts";
 import { LIP_VIB } from "../shake-voice.ts";
 import { AUDIBLE_BOW, BOW_ATTACK, bowChangeShape, freeChangeShape, layerMix } from "../bow.ts";
@@ -429,7 +429,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   // A join (the left hand's, no new pick) carries the pedals on from the note before; a fresh pick starts plain.
   const fxN = fxLane ? psychFxNote(ctx, bag, t, fxLane, self.mine.gain.value, p.guitar!.fx!.beat ?? 0.5, p.guitar!.lh ? fxCarry(self, t) : { fuzz: 0, echo: 0 }) : null;
   if (fxN) FX_LAST.set(self, fxN);
-  const outTo = fxN ? fxN.input : self.busOf(p, pt);
+  const outTo = fxN ? fxN.input : self.busOf(p, pt, midi);
   if (pan) {
     pan.pan.value = Math.max(-1, Math.min(1, v.pan));
     src.connect(g);
@@ -683,10 +683,16 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   else letGo(end);
   let stopped = false;
   let cents = 0;
+  // D1750 (MECH.bandRoom): the player's held line reports its level (the free bow's, the free breath's) to the band's room.
+  const roomKey = {};
+  const toRoom = MECH.bandRoom && p.lead && !p.asBand ? (db: number) => self.roomMaker.report(roomKey, db, midi, end + 0.5) : null;
+  if (toRoom && bowDyn && p.bowDb) toRoom(p.bowDb);
+  // D1751 (MECH.freeBreath): a wind's held sway a real messa di voce, per instrument and register.
+  const freeBreath = MECH.freeBreath && p.hold === "breath" && p.lead ? { range: breathRangeOf(pt.sample, midi), ...(toRoom ? { report: toRoom } : {}) } : undefined;
   // D1471 (MECH.freeBow): the left hand's vibrato, the thumb's rock (Sounding.bow "vib").
   let vibC = 0;
   let muffled = false;
-  const shape = p.hold ? self.touchShape({ ...xs, vib: xvib ? { depth: xvib, base: finger || lip ? 0 : (pt.vib?.depth ?? 0), finger, lip } : undefined, ...(bvib ? { breathVib: bvib } : {}), ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}), swell: p.hold === "swell", blend: lip ? undefined : blend, trem: p.hold === "trem" ? motor : undefined }, () => !stopped) : undefined;
+  const shape = p.hold ? self.touchShape({ ...xs, ...(freeBreath ? { freeBreath } : {}), vib: xvib ? { depth: xvib, base: finger || lip ? 0 : (pt.vib?.depth ?? 0), finger, lip } : undefined, ...(bvib ? { breathVib: bvib } : {}), ...(trX ? { tremulant: { amp: trX.amp, pitch: trX.pitch } } : {}), swell: p.hold === "swell", blend: lip ? undefined : blend, trem: p.hold === "trem" ? motor : undefined }, () => !stopped) : undefined;
   const retune = (tc: number, at?: number) => {
     const off = 2 ** ((cents + vibC + (p.detune ?? 0) + (muffled ? -35 : 0)) / 1200);
     for (const x of srcs) x.src.playbackRate.setTargetAtTime(rateFor(x.set, x.m, baseHz * x.mult) * off, Math.max(ctx.currentTime, at ?? 0), tc);
@@ -812,6 +818,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     }
     if (cmd.kind === "level") {
       if (bowDyn) (bowDyn.gain.cancelScheduledValues(now), bowDyn.gain.setTargetAtTime(10 ** (cmd.db / 20), now, 0.015));
+      toRoom?.(cmd.db);
       return;
     }
     if (cmd.kind === "vib") {
@@ -912,6 +919,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     stop: (when = ctx.currentTime, how?: GiveWay) => {
       if (stopped || when >= end) return;
       stopped = true;
+      if (toRoom) self.roomMaker.clear(roomKey);
       // D427: a bowed note giving way to the next of its line: a bow change or a slur (giveWay).
       if (how && pt.bow && !plucked) return giveWay(Math.max(when, t + 0.02), how);
       // D339: a stop set ahead (the game's handover: the next note struck, this one let go 30 ms on) is a legato's, not a lift.

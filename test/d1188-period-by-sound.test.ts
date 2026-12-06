@@ -82,6 +82,7 @@ async function played(reading: unknown): Promise<string[]> {
 test("D1188: on PIANO and STRING CONSORT II/1 plays exactly as before D1187 (no reading); on the harpsichord by the rules", async () => {
   const { playReading } = await import("../src/touch/readings.ts");
   store.clear();
+  (await import("../src/touch/figure-readings.ts")).chooseFigures(false); // D1650: these test THE GAME's reading; FIGURE RULES is the players' default now
   const before = await played(null);
   assert.ok(before.length > 200, `notes ${before.length}`);
   for (const s of ["pianoSampled", "stringConsort"]) assert.deepEqual(await played(playReading(ID, s)), before, s);

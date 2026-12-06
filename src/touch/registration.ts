@@ -28,11 +28,12 @@
  * chips' WAVE.
  */
 import { PATCHES, presetById, slotOf, type Patch } from "./sound.ts";
+import { bandBy } from "./band/picks.ts";
 
 /** A voice's patch on a preset (for the buttons: which stops a voice shows, and its default), whatever preset plays now. */
 export function voicePatch(presetId: string, voice: number, count: number): Patch | null {
   const pr = presetById(presetId);
-  const by = pr.by?.[count];
+  const by = bandBy(pr, count);
   if (by) return PATCHES[by[Math.min(Math.max(0, voice), by.length - 1)][0]];
   return pr.slots ? PATCHES[pr.slots[slotOf(Math.max(0, voice), count)]] : null;
 }

@@ -56,3 +56,7 @@ Not yet compared with a second source (PDMX); repeats and metre are as printed.
 
 **Open caveats:** 961 whole-work status unverified; 953 and 931 differ from their second scores in the bars listed; 914, 917, 927, 929 have no second witness. Everything is provisional until the ornament check.
 
+
+## Closing note (6 Dec, Marpurg, D1820)
+
+Dev merged into this branch; conflicts were in generated files and test counts only. Generated data keeps dev's versions with the 42 pieces added (the builder is not reproducible at HEAD, see above), so the diff to dev is additions only. **Nothing further to import:** every piece with a licensed source is in; the no-source list above stands. Remaining optional work: second-witness comparison of the Mutopia pieces against PDMX, and the ornament check. **Flag:** 924 and 933-944 are CC BY-SA 3.0 (share-alike); PDMX 831 is CC0 in its metadata but the PDMX CSV marks `license_conflict`. Totals after the merge: 391 pieces in `more-bach.json`, full tier 2352/2352.

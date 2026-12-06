@@ -3,6 +3,25 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Building (Sounds + visuals): techno sounds and the band room's default scenes (owner, 5 Dec 2026 night)
+The owner: "default beatles and abbey road is rooftop concert" and "default berlin (reworked as minimal techno) is a discotheque. same for other synth. develop the berlin minimal techno one and another one that is more detroit techno". Scenes: Mizler (claude/band-picker). Sounds: Telemann, Sonnet (owner's choice), claude/techno-sounds, D1810-D1819, listening page first; BERLIN SCHOOL stays until the owner has listened.
+
+## Designing (Visuals, gameplay, direction): the band room becomes the gameplay background (owner, 5 December 2026; Mizler, Sonnet, mock-ups after the picker build, D1790-D1799)
+The owner: "band room design is the basis for what i want visual background of gameplay to be in the future. i.e. you see the group playing including yourself, in a way that doesn't get in the way of the playable aspects of the game which you ought to track visually." A standing direction for the stage visuals. Action: 2-3 mock-ups first (the band animating, the player's own character among them, the playable layer fully legible; no words, no strobe), then the owner chooses.
+
+## Building (Sound, articulation): FIGURE RULES per piece, default only where it fits (owner, 5 December 2026; Agricola 3, Sonnet, dev, D1780-D1789)
+The owner: "make figure rules default for where it fits, and off for where game is better." Action: per-piece verdict table (docs/research/thin-textures/PER-PIECE-DEFAULT.md), starting from the 12 density flags; per-piece default; READING chip kept; release 3.87.
+
+## Building (Sounds, menus): band character picker, PSYCH first (owner, 5 December 2026; chose variant C, band room, and "choose best" for the rest, D1772-D1773; Mizler, Sonnet, building on branch claude/band-picker, D1770-D1779)
+The owner: "when you choose psych for a two part piece, you get an additional popup screen asking you to choose which two instruments, and this screen has a pictorial representation of psych and you choose the characters as in a snes or game boy game." Action: 2-3 mock-up variants (original pixel art) for the owner to choose; then a build, generalised to the other band sounds.
+
+## Building (Menus): "NEW" button with an update digest by version; fuller digest in developer mode (owner, 5 Dec; D1720; Mattheson, Sonnet, branch claude/whats-new)
+
+## Importing (Pieces): batch 3, trio sonatas 525-530 and 1036-1040 (owner, 5 Dec: "we can start some importing work in here as well"; D1671; Walther, Sonnet, branch claude/batch3-trio-sonatas, running list docs/reports/BWV-IMPORT-BATCH3.md; merged after layout A)
+
+## Long run, always open (Film): GLIMPSES, a film-mode excerpt with sound every hour for the owner (5 Dec, D1800)
+The film crew posts one excerpt per hour (08:17-23:17 Madrid) on a single Glimpses artifact page, newest first; listening first, then the visual. Owner asked for every 30 minutes; the scheduler's minimum is one hour.
+
 ## Long run, always open (Film): raw material for a documentary, "like Get Back" (owner, 5 December 2026, D1670)
 A Sonnet "film crew" session archives each day on branch claude/film-archive, folder docs/film/: chronicle with the owner's exact words, scene candidates, screenshots and a short video of each new live version. The owner may add phone videos or voice notes in docs/film/owner/. Later options, not chosen yet: a weekly narrative by Opus; a backfill of the story so far; a brief for a human crew.
 
@@ -11,22 +30,24 @@ Owner: "a youtube video on combinations of bach's subjects in that fugue, starti
 
 ## To do (Pieces, repeats): the seven dances' two-halves repeats, skippable (owner, 5 December 2026, D1641)
 bwv807-4, 807-7, 808-4, 810-5, 825-3, 829-3, 830-4 (Hasse, D1623; docs/catalogue/FAULTS-RULED.md). Mark the repeats as printed; give the player a way to skip a repeat (check first whether the game already has one for other suites). Sonnet builder.
+Hasse 2 (5 Dec, D1661): the skip already exists (the optional REPEAT key, developer flag MECH.repeat); not built because the source files carry no half boundaries. Needs the bar where each half ends, from a print; then it is data only.
 
 ## Standing (Pieces): the owner's stars, docs/owner/STARS.md (owner, 5 December 2026)
 When the owner calls a piece promising, add it to docs/owner/STARS.md with his words; starred pieces go first through print check, voice split and dressing. First two: English Suite 3 Prelude (the long zoom-out camera, keep it) and English Suite 6 Gigue.
 
-## To do (Pieces, voices, high): suite gigues and other three-part movements imported as two voices (owner, 5 December 2026)
+## Building (Pieces, voices, high; Spitta, Sonnet, branch claude/suite-voice-split, D1730-D1739): suite gigues and other three-part movements. 8 fugal gigues MERGED to dev 5 Dec (D1730); next 826-6 and 828-1; chordal dances wait for a call on which lines are playable (stage 2 proposal in docs/reports/SUITE-VOICE-SPLIT.md) imported as two voices (owner, 5 December 2026)
 The owner: "many pieces which are obviously three-part sinfonias like the gigues in most partitas and suites, were mistreated as two voice." Checked: every suite movement of batch 1 (BWV 806-811, 812-815, 817, 825-830; D1540) is in data/touch/more-bach.json with 2 voices, one per staff, because the source files are two-staff keyboard scores. Action: split each staff into its real voices (the fugal gigues first: three voices, sometimes four), as done for the WTC; machine-check the split against the print; fold into stage 2 (Repair) of the ALL-BACH plan so later imports split by texture, not by hand.
 
 ## Idea (Listen mode): mixers and effects, as in the Ableton mode (owner, 5 December 2026)
 The owner: "listen mode will have kinds of mixers and effects options, like our ableton mode." Action: when listen mode is next designed, give it per-voice mixer and effects controls modelled on the Ableton mode; prototype first.
-## Approved, building (Sound, articulation): thin textures round 2, FIGURE RULES as players' default (owner: "B better: make it default", D1642; Agricola 2 builds, 5 December 2026)
+## Done, released as WTC 3.86 (Sound, articulation): thin textures round 2, FIGURE RULES default for players (D1650-D1651)
+(Original note:)  as players' default (owner: "B better: make it default", D1642; Agricola 2 builds, 5 December 2026)
 Five A/B clips (Invention 1 harpsichord and piano, Sinfonia 2, Duet 1 and Prelude II/2 on traverso): https://claude.ai/artifact/4hCJ8Bf3hH6vF4d7DXj5GM. B = the figure rules, note lengths only (no notes, no loudness). To try in the game: developer view, piece card, READING chip, READING: FIGURE RULES (TRIAL). If approved: make it the default reading for these pieces for players (D1580-D1589; docs/research/thin-textures/ROUND-2-HANDOFF.md).
 
-## To do (Game, high): "Rate your experience" on the score screen (owner, 5 December 2026)
+## Designing (Game, high; Burney, Sonnet, branch claude/rate-experience, D1740-D1749): "Rate your experience" on the score screen (owner, 5 December 2026)
 The owner: "add to the score screen, a 'Rate your experience' bit where any player who finishes a piece up until the end is able to choose between 1 to 5 stars, and that decision is logged in somewhere handled by the feedback people. This will be important in the long run to get more specialised feedback from me." Only after a piece played to the end; one optional tap, never in the way of the next play; each rating logged with piece, voice, sound, tempo, version, date. The log's owner: the coordinator (no feedback team yet). Open before building: where the log lives (the game is a static site with no server) and a privacy line (no names, no tracking). Design note and prototype first; builder slot after the strings and the trial page. Filed from Tureck (second account).
 
-## Designing (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026; again 5 Dec: "it's a mess!!! ... even more with the introduction of suites and partitas"; Kirnberger, Sonnet, making mock-ups)
+## Building (Pieces, menus): restructure the MORE BACH selection (owner, 5 December 2026; again 5 Dec: "it's a mess!!! ... even more with the introduction of suites and partitas"; owner chose layout A, drill down, D1671; Kirnberger, Sonnet, building on claude/more-bach-redesign) — BUILT on the branch (D1672-D1675), awaiting the coordinator's merge.
 Owner: "if we're going to have a lot of new music added to developer mode, we're going to have to completely restructure the MORE BACH selection system, because right now it's become hard to navigate." Action: design a new way to browse a large repertoire (by collection and genre, then work, then movement; search or quick jump), using the SAME organisation as the official catalogue (do the two together, one taxonomy). MORE BACH stays behind the ricercar. Prototypes at both phone sizes for the owner before building; hit-tests and selection-overlap after. Should land before Stage 1 imports beyond batch 1 reach players.
 
 ## To do (Pieces, voices): check voice separation in preludes not obviously in parts (owner, 5 December 2026)

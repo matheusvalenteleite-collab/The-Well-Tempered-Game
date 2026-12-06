@@ -360,6 +360,10 @@ export const MECH_DEFAULTS = {
   bow: false,
   /** D1470-D1474, THE FREE BOW (src/touch/bow.ts FREE_BOW): with the bow, its speed the loudness too (about 18 dB, D1383), a still thumb settling softer, a rock of the thumb the vibrato, every handover a slur. The developer view's STRING CONSORT only (new-mech.ts applyNewMech, unlocked devices); off for every player. */
   freeBow: false,
+  /** D1750, THE BAND MAKES ROOM (src/touch/room-make.ts): when the player's held line rises above its normal level (the free bow, the free breath), the band's lines near it are lifted toward audibility, the bass's floor kept, the player's presence a little out of their way. The game's automatic balance under D1383. The developer view only (new-mech.ts applyNewMech, unlocked devices); off for every player. */
+  bandRoom: false,
+  /** D1751, THE FREE BREATH (touch-expr.ts breathRangeOf): the winds' held sway a real messa di voce (about 18 dB, per instrument and register, as its players can), the brightness following. The developer view only; off for every player. */
+  freeBreath: false,
   /** D1453, THE THUMB'S KEYS (src/touch/thumb-keys.ts): on the harpsichord each ornament note plucked as the thumb moves (the neighbour as the first quick leg passes the reach, the next at each turn). The developer view only (new-mech.ts applyNewMech, unlocked devices); off for every player. */
   thumbKeys: false,
   /** D1513: the thumb's keys' later layers (gestures 3-8: the turn, the slides' port de voix, cheute and coulé, the son coupé, the lean; and REPEAT's three ways). Kept apart from thumbKeys so that step 1 (trill and mordent) can reach players alone; each layer only after its own page is approved by ear. The developer view only. */
@@ -447,7 +451,7 @@ export function asRecorded<T extends Partial<Record<string, unknown>>>(m: T | un
 export const MECH: Mech = { ...MECH_DEFAULTS };
 
 /** D1055: parameters set by the page, not the Lab's MECHANICS panel (no control: THE OLD LAB as it was; THE NEW LAB holds the bow on). */
-export const PAGE_MECH: readonly MechKey[] = ["bow", "freeBow", "thumbKeys", "keysMore", "drumFeel", "guitar", "tilt", "synth", "repeat", "tempoMap"];
+export const PAGE_MECH: readonly MechKey[] = ["bow", "freeBow", "bandRoom", "freeBreath", "thumbKeys", "keysMore", "drumFeel", "guitar", "tilt", "synth", "repeat", "tempoMap"];
 /** D1055: parameters a page holds whatever a preset, a reset or a stored setting says (THE NEW LAB's bow; the developer view's NEW MECHANICS). */
 const MECH_LOCK: Partial<Mech> = {};
 export function lockMech(values: Partial<Mech>) {
