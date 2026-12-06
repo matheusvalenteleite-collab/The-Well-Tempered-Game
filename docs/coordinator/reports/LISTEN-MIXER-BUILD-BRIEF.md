@@ -26,7 +26,7 @@ Why not per-note gain (`labGain` / `o.mute`): heard about a beat late (look-ahea
 4. `src/touch/chip.ts` `busOfPlain` (:361, called at :354/:357): wrap the destination in `voiceBus(vox, dest)` when `vox` is set and `voiceMix` is non-null (+~25). Field `voiceMix: number[] | null`, **set to null at every non-LISTEN game start** (this keeps the bass guard D645 and the automatic balance intact).
 5. `src/touch/chip/chains.ts` `bandChain()` (:21-56): clear the voice buses next to `laneMine.clear()` (+3).
 6. **Sends gotcha:** room/fx/echo sends tap the note before `busOf`, so a bus gain alone leaves a muted voice ringing in the reverb and echo. Pass `vox` to the send helpers in `patch-note.ts` (:420-427), `sampled-note.ts` (:432-453), `sing-note.ts` (:155-158), `voice-note.ts` (:196-198) (+2 each) so the sends go through the voice's send-return gain.
-7. Do not use `Play.into` (bypasses lanes). Drums and recorded players carry no voice: they stay on the master, so **solo keeps the drums** (owner to confirm).
+7. Do not use `Play.into` (bypasses lanes). Recorded players carry no voice and stay on the master. Drums get their own bus and fader (owner, 6 Dec: see the rulings at the end).
 8. Solo: all other voice gains to 0, not stored; restore on lift.
 9. Level range 0 to 1.5 (mute = 0). Overs at 1.5 are caught by the master squeeze/limit/tanh ceiling; check the ceiling on a 5-voice render with one voice at 1.5.
 
@@ -41,7 +41,7 @@ Effects on the same buses (phase 2), each one value 0..1 per voice:
 No per-voice convolvers (about 10 on a phone: too heavy). Never: octave doubling (adds notes), sustain, tremolo on classical instruments. Chorus and saturation are for synthesized sounds only, later.
 
 ## Recorded bands
-Master-only (owner to confirm): if `recordedUrl(f.id, soundId, bpm, null, phone, {})` (bench/game/recorded-band.ts:111) is non-null, the strip shows a single master slider. Check the url, not `g.recBand` (it loads late). POP CHOIR and DDSP STRINGS have per-singer stems (`stemUrls`, :124): per-singer sliders are a later option.
+Master-only (owner, 6 Dec): if `recordedUrl(f.id, soundId, bpm, null, phone, {})` (bench/game/recorded-band.ts:111) is non-null, the strip shows a single master slider. Check the url, not `g.recBand` (it loads late). POP CHOIR and DDSP STRINGS have per-singer stems (`stemUrls`, :124): per-singer sliders are a later option.
 
 ## Layout (screen px; full table in MIXER-LAYOUT-SPEC.md §5)
 | | 932×430 | 667×375 |
@@ -81,8 +81,8 @@ New: `touch/chip/voice-bus.ts`, `bench/listen-mix.ts`, `bench/ListenMixer.tsx` (
 ## Existing bug to fix alongside (separate commit)
 The unfolded LISTEN voice list (`#ls-voice-N`, ListenTransport.tsx:172-180) is 48 px per voice from y6 and does not scroll: it covers ⏮ ⏭ from 8 voices at 932 (7 at 667) and runs off screen from 9. Give it the same scrolling window.
 
-## Still open for the owner
-1. Does a beat-long, rhythmic echo count as "adding notes"? (Recommended: yes; build only the smooth echo.)
-2. Recorded bands: one master slider only? (Recommended: yes; per-singer for POP CHOIR later.)
-3. Drums keep playing when one voice is soloed? (Recommended: yes.)
-4. Near/far "far" on the bass: no clamp, since muting the bass in LISTEN is already his choice? (Recommended: no clamp.)
+## Owner's rulings (6 Dec, tap cards)
+1. A beat-long, rhythmic echo counts as adding notes: build **only the smooth, short echo**.
+2. Recorded bands: **one master slider** for now; per-singer sliders for POP CHOIR later.
+3. **Drums get their own fader** on the strip (one more slider, last in the row, in the drum colour). Drums therefore need their own bus: route the drum players through a `voiceBus` keyed `DRUMS` (not the master). Solo treats drums as one more line: holding a voice silences the drums too; holding the drum knob leaves the drums alone. Pieces without drums show no drum slider. Width counts it as one more slider.
+4. Near/far on the bass: **no clamp**.
