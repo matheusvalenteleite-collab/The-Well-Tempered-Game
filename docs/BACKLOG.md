@@ -8,21 +8,10 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 ## 1. Live (most important first)
 
-- **ABBEY ROAD drums: late-60s psychedelic direction** (owner 6 Dec). ABBEY ROAD = the Beatles from 1966 on (Revolver, Tomorrow Never Knows, through 1968-69) plus other psychedelic bands; BEATLES = the Beatles up to 1966. ABBEY ROAD's drums are unchanged (D523) until this redo: a Tomorrow Never Knows-style beat (the 1966 loop-like tom pattern); a listening page with A/B clips before shipping; the G minor fugue (WTC I/16) is the place to try the TNK beat. BEATLES drums are done (variant B, D2017); more Ringo imagination per piece on BEATLES stays within the pre-1966 beat-group style (owner: he loved B on the B-flat major fugue and C minor).
+- **BEATLES and ABBEY ROAD drums: urgent improvement** (owner, 6 Dec). Their drums lag far behind PSYCH's rock kit, which the owner singles out as especially good. Study what makes PSYCH's drums work (pattern, kit sounds, level, place in the mix) and bring both up to that standard; a listening page with A/B clips before shipping. Related: the JAZZ QUARTET drummer (Ideas).
 - **Duet 1 (BWV 802): a new default sound** (owner, 6 Dec): BERLIN SCHOOL disappoints, so choose a completely different sound that brings out what is special in the piece. Prepare a listening page with 3-4 candidates; the owner chooses. Low cost: a Sonnet helper can draft the candidates.
 
-1. **Gestures that let the player improvise on the sound** (owner's top priority; "a strong priority", 3.35).
-   - Status: Quantz's next round finished 5 Dec, its listening page awaits the owner's ear (see section 2)
-   - Standing principles (D1240): the shake gives the most noticeable effect on every instrument; "hold grows an echo" to propose where an instrument lacks it.
-   - Batch 3 (SWITCHED-ON, GAME BOY, TOMITA) released in 3.61.
-   - lab only: CLASSIC CHIP, SID 64 (owner 4 Dec: not retired, developer mode), VOCAL SYNTH.
-   - not built: SUPER 16-BIT, BERLIN SCHOOL (owner 4 Dec: split from DUB, keep both; DUB "a great new idea to start working on").
-   - Open: PSYCH's guitar plain at the tap with effects by gesture (approved 28 Nov)
-   - TOMITA's throw and SWITCHED-ON's ladder unmeasured on a real phone; the beat lock; tilt PARKED for research (D1071, src/touch/tilt.ts); trills on every instrument after TOMITA's (D1286); the user's manual with playable animations (not started)
-   - Design: docs/design/GESTURES-MAP.md.
-   - Detail: archive, "Instrument gestures, by batches".
-
-2. **The instrument research project** (D1165, top priority after gestures).
+1. **The instrument research project** (D1165, top priority since owner 6 Dec; gestures are now medium).
    - Brief and every note: docs/INSTRUMENT-PROJECT.md.
    - listening tools tools/touch/listening-session/.
    - Open: **HARPSICHORD**, the centre (owner 4 Dec: ornaments in French practice, the same instrument in every piece; D246 conflict to rule on; the French round two awaits the ear).
@@ -34,6 +23,17 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - MINIMAL on dev in the sound picker (D2006, Fasch), EDM and FORRÓ retired, SYNTH POP round 2 parked: brief in docs/reviews/SYNTHPOP-ROUND2-BRIEF.md (round 1 on claude/synthpop-study); free breath (B): oboe close, traverso needs more, a new listening page first.
    - **CAVAQUINHO** (owner 6 Dec, after BWV 672 on CHORINHO: "currently a lackluster instrument"). Give it its distinctive features: pick mechanics (strokes, tremolo, down/up picking) and rhythmic playing, within the rule that the game never adds notes. Not started.
    - Standing: loudness check of every sound in the picker (a test, then refits), the /new-instrument skill (source: "How to make a new instrument", docs/design/lead/HANDOFF.md).
+
+2. **Gestures that let the player improvise on the sound** (MEDIUM priority since owner 6 Dec; was top, "a strong priority", 3.35).
+   - Status: Quantz's next round finished 5 Dec, its listening page awaits the owner's ear (see section 2)
+   - Standing principles (D1240): the shake gives the most noticeable effect on every instrument; "hold grows an echo" to propose where an instrument lacks it.
+   - Batch 3 (SWITCHED-ON, GAME BOY, TOMITA) released in 3.61.
+   - lab only: CLASSIC CHIP, SID 64 (owner 4 Dec: not retired, developer mode), VOCAL SYNTH.
+   - not built: SUPER 16-BIT, BERLIN SCHOOL (owner 4 Dec: split from DUB, keep both; DUB "a great new idea to start working on").
+   - Open: PSYCH's guitar plain at the tap with effects by gesture (approved 28 Nov)
+   - TOMITA's throw and SWITCHED-ON's ladder unmeasured on a real phone; the beat lock; tilt PARKED for research (D1071, src/touch/tilt.ts); trills on every instrument after TOMITA's (D1286); the user's manual with playable animations (not started)
+   - Design: docs/design/GESTURES-MAP.md.
+   - Detail: archive, "Instrument gestures, by batches".
 
 3. **Full tempo control.** Built (D1480-D1481); the owner 6 Dec asked for seven stepped tempos (3 slow, default, 3 fast: fast, very fast, wild) replacing the slider.
    - Decision waiting: ship with the follow-the-tempo drum change (listening page in section 2)
@@ -97,9 +97,12 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 **Atlas movements** (owner 6 Dec): for multi-movement works the Atlas shows movements held vs total (for example "3 of 6"). Atlas builder; no session yet. Atlas itself: TABS layout chosen 6 Dec, desktop first, phone later (brief verbatim in the archive).
 
+16. **SYNTHS FOR BIG PIECES** (owner, 6 Dec; live design item, Opus, "eventually"): synth sounds, and bands generally, must handle pieces of 6+ voices by design: give each extra voice a distinct timbre, register and pan from the sound's palette, instead of the bass-seat clamp. CLASSIC CHIP's per-voice distinct sounds (Osanna, BWV 232) are the model. MANY VOICES finding (6 Dec): voices 6+ all fall to the bass seat via the clamp in byOf/slotOf in src/touch/sound.ts; 71 pieces affected, ORCHESTRA & ORGAN fails on 8. Report: docs/reviews/MANY-VOICES.md. Owner informed; the fix is not yet asked for.
+
 ## 2. Waiting for the owner's ear
 
 The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (CLAUDE.md "Waiting for the owner's ear"). Titles; nothing ships on a sound without a yes.
+- Atlas LISTEN cuts drum strokes already scheduled before a jump (D2019, claude/atlas-seek-drift, on dev): built, awaiting the owner's ear in Atlas LISTEN.
 - Quantz's gesture improvisation page (round after the principles, D1240).
 - Full tempo control: today's vs the tempo-following drums/effects, https://claude.ai/artifact/2hnDsCeZQKTVrZzoHsyotN (D1480-D1481).
 - The French harpsichord, round two (B2/C ornaments), https://claude.ai/artifact/7npkWpHqChgPpwgkkDy3p8 (D1450-D1452).
@@ -128,6 +131,8 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 
 ## 4. Ideas / low
 
+- **ROCK VOICES** (owner, 6 Dec; ideas/low): a rock-styled vocal sound to mix with bands (e.g. PSYCH + SATB singers; or one or two lead singers plus backing vocals). Sits with SOLO VOICES -> Swingle item.
+- **ROCK VOICES** (owner, 6 Dec; ideas/low): a rock-styled vocal sound to mix with bands (e.g. PSYCH + SATB singers; or one or two lead singers plus backing vocals). Sits with SOLO VOICES -> Swingle item.
 - **Layering as lift, and layered defaults** (owner, 6 Dec, from Atlas LISTEN): adding a second instrument layer to a voice can serve as the lift on synth sounds, and on many band sounds too. Level-calibrate it so the voice doesn't jump in loudness. Also study layered defaults for thin 2- and 3-part pieces (e.g. Duet 2 on GAME BOY: lead+harmony / bass+wave). It's a sound change, so the owner listens first. Relates to the lift study (D1968/D1969).
   - **Idle instruments** (owner, 6 Dec, a general principle, not only for one sound): when an ensemble sound has more instruments than the piece has voices, the spare ones can be used cleverly. Example: a 2-part piece on JAZZ QUARTET (Duet in G major: vibraphone and bass) leaves the piano free. It could step in to support whichever voice carries the subject, like a backing singer. There are other uses too, beyond lifting subjects; study them. A spare instrument only doubles a voice already in the score: no added notes. The owner listens first. Related: subject-entry emphasis (Ideas), the lift study (D1968/D1969), and the Atlas advanced view (D2007).
 - **Three voices, three colours** (owner, 6 Dec): in three-part pieces, give each voice its own registration, as if on separate manuals with the bass on pedals, even when the piece is normally played on one or two manuals. Consider it for the ORGAN default and the HARPSICHORD default (e.g. 8' and 4' choirs, buff stop); not for piano yet. The owner made the same point earlier about the chip synth. A listening page before any default changes.

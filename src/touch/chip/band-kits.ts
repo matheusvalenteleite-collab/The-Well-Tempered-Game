@@ -100,10 +100,8 @@ export const ROCK_DRUMS = {
   styles: {
     // D931: each 1.5 dB under (1 before): the bands calmer.
     abbey: { level: 0.84, phone: 1.8, send: 0.14 },
-    // D2017: BEATLES' own style (ABBEY ROAD unchanged, awaiting a psychedelic redo).
-    beatles: { level: 0.84, phone: 1.8, send: 0.14 },
     motorik: { level: 0.84, phone: 1.25, send: 0.08 },
   } as Record<RockStyle, { level: number; phone: number; send: number }>,
 };
 /** D523: the groove each rock band's drums play (sound.ts Preset.groove), by style. */
-export const ROCK_GROOVES: Readonly<Record<string, RockStyle>> = { abbeyRock: "abbey", beatlesRock: "beatles", motorik: "motorik" };
+export const ROCK_GROOVES: Readonly<Record<string, RockStyle>> = { abbeyRock: "abbey", motorik: "motorik" };

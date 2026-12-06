@@ -16,7 +16,6 @@ export type Groove = "rock" | "jazz" | "bossa" | "brushes" | "chamber" | "chipMa
   | "choroBand"
   // D523: ABBEY ROAD's rock drums; D525: KRAUTROCK's motorik beat (rock-drums.ts: the fugue's own form, the rock kit).
   | "abbeyRock"
-  | "beatlesRock"
   | "motorik"
   // D521: BOSSA NOVA's drums (bossa-drums.ts: the bossa on the score's eighths, the piece's form).
   | "bossaNova"
@@ -708,7 +707,7 @@ export const PRESETS: Preset[] = [
     gain: 0.93 * 10 ** (-1.5 / 20),
     phoneGain: 0.87 * 10 ** (-1.5 / 20),
     slots: ["a2Guitar", "a3John", "a3Vox", "a3Hofner", "a3Bass"],
-    groove: "beatlesRock",
+    groove: "abbeyRock",
     kit: "rock",
     room: 0,
     fx: "studio",
