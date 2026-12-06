@@ -74,7 +74,7 @@ export function buildPieces(): any {
     collections: Object.fromEntries(Object.keys(usedCollections).sort().map((k) => [k, { name: COLLECTIONS[k] ?? k, count: usedCollections[k] }])),
     lineups,
     pieces,
-    works: { total: cat.works.length, coverage: cover },
+    works: { total: cat.works.length, coverage: cover, list: cat.works.map((w: any) => [w.n, w.title, w.group, w.coverage]) },
   };
 }
 
