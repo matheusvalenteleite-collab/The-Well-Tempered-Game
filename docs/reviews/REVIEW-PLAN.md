@@ -110,6 +110,8 @@ Two read-only research helpers. They write `docs/reviews/BENCHMARK.md` as a tabl
 
 ### WP5: instrument review (phase 2)
 
+**Status (6 Dec):** report and tap page done: https://claude.ai/artifact/VQmgmH2XA8UfeRgUqZZS67. Waits for his taps (gate D).
+
 Resume from `docs/catalogue/INSTRUMENT-REVIEW-HANDOFF.md` (claude/instrument-review, 7976b6d3).
 - **The work:** finish INSTRUMENT-REVIEW.md, the Atlas columns and the plan, using D1933-D1937.
 - **What it inherits from WP1:**
@@ -124,6 +126,8 @@ Resume from `docs/catalogue/INSTRUMENT-REVIEW-HANDOFF.md` (claude/instrument-rev
 - **Checks before each merge:** the full tier, tsc, vite build, thumb-reach and selection-overlap at both phone sizes. The coordinator merges.
 
 ### WP7: the Atlas page redesigned (the game designer's catalogue)
+
+**Status (6 Dec):** desktop prototype on real data, with two looks to choose (Tabs or Desk): https://claude.ai/artifact/W34Er6azg26sP8pq1jzc78. The spec (docs/reviews/ATLAS-SPEC.md) and the Sonnet build follow his answer. Phone layout is a later task, by his brief.
 
 The owner found the Atlas page "horrible" [O]. It is also the piece catalogue.
 
