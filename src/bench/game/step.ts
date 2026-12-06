@@ -73,7 +73,7 @@ function voxRun(self: ProtoGame, n: OtherNote): { n: OtherNote; k: number }[] | 
 }
 
 /**
- * Dnew-capella-voice-1 (trial, VOICE_LAB.legato): a singer's syllable held into the next syllable's consonant, as singers join their words
+ * D2025 (trial, VOICE_LAB.legato): a singer's syllable held into the next syllable's consonant, as singers join their words
  * (the consonant the articulation, not a silence before it); `end` kept where a written rest, a breath or a gap over VOICE_LAB.legatoMax
  * follows, and within a melisma (the reading joins those already). A piece without words: every note carried to the next (20 ms apart).
  */

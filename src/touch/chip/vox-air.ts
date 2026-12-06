@@ -1,5 +1,5 @@
 /**
- * Dnew-capella-voice-1 (trial), CAPELLA's singers: the air the recordings lost. The sung sets are kept at 16 kHz and low-passed at 7 kHz
+ * D2025 (trial), CAPELLA's singers: the air the recordings lost. The sung sets are kept at 16 kHz and low-passed at 7 kHz
  * (D1273, the memory ceiling), so nothing of a voice above 7 kHz is left: measured on Kyrie I's soprano alone, 5-8 kHz 10-15 dB under
  * VocalSet's own singers and 8-11 kHz 17 dB under (docs/reviews/capella-voice.md). A harmonic exciter puts it back without a byte of
  * memory: the note's voice above 4 kHz, rectified (no linear part: only the octaves and sum tones of its upper partials, so nothing of the

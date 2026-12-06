@@ -1,7 +1,7 @@
 # CAPELLA's singers: why they sound unmusical, and three trial fixes (phase 1)
 
 6 Dec, worker on branch `claude/capella-voice` (not merged). The owner: "the vocals even in the mass in b minor pieces ... still sound ugly and not musical."
-Listening page: https://claude.ai/artifact/72DXantwfMKTpSLjc3geGx Decision to write on merge: **Dnew-capella-voice-1** (trial switches in `VOICE_LAB`, src/touch/synth-lab.ts; phase 2 makes the chosen values the defaults).
+Listening page: https://claude.ai/artifact/72DXantwfMKTpSLjc3geGx Decision to write on merge: **D2025** (trial switches in `VOICE_LAB`, src/touch/synth-lab.ts; phase 2 makes the chosen values the defaults).
 
 ## Diagnosis (measured, not guessed)
 1. **Muffled timbre (the main fault).** The sung sets are kept at 16 kHz and low-passed at 7 kHz for memory (D1273). Kyrie I's soprano alone, measured against real singers (VocalSet, the median of note frames, dB relative to 0.1-4 kHz):
