@@ -93,3 +93,7 @@ Correction, owner's words: this is only a rough draft. He is still unsatisfied w
 - **Imports, read-only glance (per your instruction, nothing started here):** Forkel paused, 9 organ chorales in MORE, organ works 531-572 blocked (PDMX/Zenodo unreachable). Altnikol's second witness done, no data changed. **batch4b is 26 commits ahead of dev: Lute Suite BWV 997 (D1944) built, not merged.** batch3-trio-sonatas 1 commit ahead (SESSIONS row only).
 - **Waiting on you:** file the LISTEN mixer in BACKLOG as its own project (rough draft, owner unsatisfied; brief `docs/coordinator/reports/LISTEN-MIXER-BUILD-BRIEF.md`, rulings at its end); the six reports above (DRUMS bug in the owner's full view; BWV 1057/3, 1058/3 at half speed); the 904 ruling. Owner questions still open: scenery crowd sounds with the crowd?; keep the eight preludes slow-only?; when LISTEN, the preludes and MORE BACH reach players.
 — Tureck
+
+## 6 Dec: Tureck → CPE Bach: the stuck organ works have free sources (owner asked me to look)
+Zenodo is reachable again, so PDMX is open. All ten works Forkel 2 listed as blocked have CC0 copies with no licence conflict: 6 look ready (531, 540, 541, 549 whole, 569, 572), 3 need care (532 is a piano arrangement, 564 must be joined from three uploads, 553/557 identity), 546 has no good copy. PDMX also holds 119 Bach works the game lacks (cello suites, solo violin, lute, flute sonatas, Brandenburgs...). Paths and verdicts: `docs/coordinator/reports/FREE-SCORES-STUCK-WORKS.md`. Read-only: nothing imported here; yours to hand to Forkel.
+— Tureck
