@@ -3350,7 +3350,54 @@ const ORGAN_CHORALES: Spec[] = [
   ocPiece({ number: 9, title: "In dulci jubilo", bwv: "751", key: "G", mutopia: 884, ly: "bwv751.ly", lyVoices: ["right", "left", "pedal"], voiceNames: ["Right hand", "Left hand", "Pedal"], playable: [0, 1], defaultVoice: 1, credit: "BWV 751: HANS FUGAL, MUTOPIA PROJECT NO. 884 (AFTER EDITION PETERS 6421) · PUBLIC DOMAIN · ATTRIBUTION DOUBTFUL · PROVISIONAL UNTIL ORNAMENT CHECK" }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_CHORALES];
+/**
+ * D2002: the free organ works BWV 531, 540, 549, 569 and 572 from PDMX MusicXML copies (MuseScore scores 5244939, 5170793, 5205642, 5249065, 5157919;
+ * CC0, no licence conflict; data/sources/bach-<bwv>/pdmx/, SOURCE.md; docs/reports/BWV-ORGAN-PDMX-IMPORT.md). MORE tab only, provisional; every layer is listed,
+ * no note is added (the bar counts and note counts are checked in test/d1971-organ-pdmx.test.ts). The file's measures are taken by index (the fugues' bar
+ * numbers restart in the files) and numbered from 1 in each movement. BWV 540's pedal is written at 16-foot pitch (down to C1): read an octave up.
+ */
+const OP_VOICES = ["1:1", "1:2|1:3|1:4", "2:5|2:6|2:7|2:8", "3:9"];
+const OP_NAMES = ["Right hand", "Right hand 2", "Left hand", "Pedal"];
+const OP_CREDIT = (score: number) => `MUSESCORE SCORE ${score} (PDMX) · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK`;
+const opPiece = (o: Partial<Spec> & Pick<Spec, "id" | "number" | "title" | "short" | "bwv" | "key" | "xml" | "xmlRanges" | "credit">): Spec => ({
+  collection: "ofugue",
+  dir: `bach-${o.bwv.split("/")[0]}`,
+  mutopia: 0,
+  xmlDir: "pdmx",
+  xmlByIndex: true,
+  xmlPrint: true,
+  xmlVoices: OP_VOICES,
+  voiceNames: OP_NAMES,
+  keepOrnaments: true,
+  entries: false,
+  defaultVoice: 0,
+  playable: [0, 1, 2],
+  ...o,
+});
+const ORGAN_PDMX: Spec[] = [
+  opPiece({ id: "bwv531-1", number: 13, title: "Prelude and Fugue in C major, BWV 531, Prelude", short: "PRELUDE IN C MAJOR", bwv: "531/1", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[1, 40]], credit: OP_CREDIT(5244939) }),
+  opPiece({ id: "bwv531-2", number: 14, title: "Prelude and Fugue in C major, BWV 531, Fugue", short: "FUGUE IN C MAJOR", bwv: "531/2", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[41, 114]], credit: OP_CREDIT(5244939) }),
+  opPiece({ id: "bwv540-1", number: 15, title: "Toccata and Fugue in F major, BWV 540, Toccata", short: "TOCCATA IN F MAJOR", bwv: "540/1", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[1, 438]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
+  opPiece({ id: "bwv540-2", number: 16, title: "Toccata and Fugue in F major, BWV 540, Fugue", short: "FUGUE IN F MAJOR", bwv: "540/2", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[439, 608]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
+  opPiece({ id: "bwv549-1", number: 17, title: "Prelude and Fugue in C minor, BWV 549, Prelude", short: "PRELUDE IN C MINOR", bwv: "549/1", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[1, 29]], credit: OP_CREDIT(5205642) }),
+  opPiece({ id: "bwv549-2", number: 18, title: "Prelude and Fugue in C minor, BWV 549, Fugue", short: "FUGUE IN C MINOR", bwv: "549/2", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[30, 88]], credit: OP_CREDIT(5205642) }),
+  opPiece({ id: "bwv569", number: 19, title: "Prelude in A minor, BWV 569", short: "PRELUDE IN A MINOR", bwv: "569", key: "a", xml: "QmWhkTLwi6GrHwC5TJb1gaevLunCwMBGihWqzQJpLcWkqD.mxl", xmlRanges: [[1, 152]], xmlVoices: ["1:1", "1:2|1:3", "2:1|2:2|2:5|2:6", "3:9|3:10"], credit: OP_CREDIT(5249065) }),
+  opPiece({
+    id: "bwv572",
+    number: 20,
+    title: "Pièce d'orgue (Fantasia) in G major, BWV 572",
+    short: "PIÈCE D'ORGUE IN G MAJOR",
+    bwv: "572",
+    key: "G",
+    xml: "Qmeg5Gb6nzwY1BJBth1fWcr9R5ULvvb164h1oEWnHGrsmP.mxl",
+    xmlRanges: [[1, 203]],
+    // Très vitement 12/8 (bars 1-28), Gravement 2/2 (29-185 and on), Lentement from 186; bars 194-195 are written as half bars (2/4) in the file.
+    meters: [{ bar: 1, meter: "12/8" }, { bar: 29, meter: "2/2" }, { bar: 194, meter: "2/4" }, { bar: 196, meter: "2/2" }],
+    credit: OP_CREDIT(5157919),
+  }),
+];
+
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_PDMX, ...ORGAN_CHORALES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);

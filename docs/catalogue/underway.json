@@ -1,0 +1,37 @@
+{
+  "_about": "Hand-kept list of music NOT yet in the game, with where it stands. One group = a run of whole works. Every group carries evidence (a D-number or BACKLOG line); the builder refuses a group without it. Titles come from bwv-list.json, never typed here. Update a line when a status changes (Project Schmieder, 5 Dec 2026).",
+  "groups": [
+    {
+      "key": "orgelbuchlein-618-644",
+      "label": "Orgelbüchlein, Passiontide onward",
+      "bwv": [618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644],
+      "family": "organ", "collection": "orgel", "texture": "chorale-prelude",
+      "stage": "parked", "pct": 10, "evidence": ["BACKLOG", "D1131"],
+      "note": "19 of the 46 are in the game (BWV 599-617). The rest wait: the owner made the Orgelbüchlein's completion low priority on 1 Dec 2026."
+    },
+    {
+      "key": "partitas",
+      "label": "Partitas",
+      "bwv": [825, 826, 827, 828, 829, 830],
+      "family": "keyboard", "collection": "suite", "texture": "dance",
+      "stage": "parked", "pct": 25, "evidence": ["BACKLOG", "D1078", "D1151"],
+      "note": "Research done; the print was read for Partitas 1, 2 and the Allemanda of 6, then paused by the owner on 1 Dec 2026."
+    },
+    {
+      "key": "english-suites",
+      "label": "English Suites",
+      "bwv": [806, 807, 808, 809, 810, 811],
+      "family": "keyboard", "collection": "suite", "texture": "dance",
+      "stage": "parked", "pct": 10, "evidence": ["BACKLOG", "D1078"],
+      "note": "Low priority since 1 Dec 2026 (the owner)."
+    },
+    {
+      "key": "french-suites",
+      "label": "French Suites (the other five)",
+      "bwv": [812, 813, 814, 815, 817],
+      "family": "keyboard", "collection": "suite", "texture": "dance",
+      "stage": "parked", "pct": 10, "evidence": ["BACKLOG", "D1085"],
+      "note": "Suite 5 (BWV 816) is in the game, developer view; the others are low priority since 1 Dec 2026."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+<title>Rules Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision sheet for one reader, tap and go
+   IDEA the game's own piece card: dark stage, gold "now" line, one tap per rule
+   PICTURE the tally strip: every rule a cell, filling gold/blue/red as he decides
+   COLOUR white ground, near-black ink, gold #b8860b keep, blue #1f5fbf change, red #c0392b drop
+   TYPE Inter Tight + Inter
+   LAYOUT title and tally across the top; one column of rule cards grouped by area; phone same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141518,#ecebe6);--soft:light-dark(#5d6068,#a6a8ae);--line:light-dark(#e3e3e0,#2a2c30);--card:light-dark(#fafaf8,#18191c);--keep:light-dark(#9a6f00,#e0b43c);--chg:light-dark(#1f5fbf,#6fa3ff);--drop:light-dark(#b3261e,#ff7a6e);--talk:light-dark(#6b6f78,#9a9ea6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,46px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.lede{font-size:17px;max-width:62ch;margin:0 0 20px}
+.tally{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:4px;margin:8px 0 10px}
+.tally a{display:block;height:28px;border-radius:3px;background:var(--line);border:1px solid transparent}
+.tally a.keep{background:var(--keep)}.tally a.change{background:var(--chg)}.tally a.drop{background:var(--drop)}.tally a.talk{background:var(--talk)}
+.counts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--soft)}
+.counts b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.status{font-size:14px;color:var(--soft);margin-top:8px}
+h2{font:700 24px/1.15 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:34px 0 12px;padding-top:14px;border-top:3px solid var(--ink)}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 12px}
+.rule.decided{border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+.rt{font-weight:600;font-size:17px;margin:0 0 6px}
+.why{color:var(--soft);font-size:15px;margin:0 0 10px}
+.prop{font-size:15px;margin:0 0 12px}
+.prop .tag{font-weight:700}
+.prop .tag.keep{color:var(--keep)}.prop .tag.change{color:var(--chg)}.prop .tag.drop{color:var(--drop)}
+.new{display:block;margin-top:4px;padding-left:10px;border-left:3px solid var(--chg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btns button:hover{border-color:var(--soft)}
+.btns button:focus-visible{outline:2px solid var(--chg);outline-offset:2px}
+.btns button.rec::after{content:" ★";color:var(--keep)}
+.btns button.on.keep{background:var(--keep);border-color:var(--keep);color:#fff}
+.btns button.on.change{background:var(--chg);border-color:var(--chg);color:#fff}
+.btns button.on.drop{background:var(--drop);border-color:var(--drop);color:#fff}
+.btns button.on.talk{background:var(--talk);border-color:var(--talk);color:#fff}
+.foot{color:var(--soft);font-size:14px;margin-top:30px}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>The game's rules, one tap each</h1>
+  <p class="lede">The game has changed a lot, so here is every rule and assumption I found, with my proposal for each. Tap Keep, Change or Drop. ★ marks what I recommend. Nothing changes until you tap, and your taps are saved here.</p>
+  <div class="tally" id="tally" aria-label="Progress"></div>
+  <div class="counts" id="counts"></div>
+  <div class="status" id="status">Loading your earlier choices…</div>
+  <div id="list"></div>
+  <p class="foot">Read from the full decision log (about 1,700 entries) and from the game's code as it stands at WTC 3.87. — Tureck</p>
+</div></div>
+
+<script>
+{
+const R=[
+["Music"],
+["m1","The game never adds notes. Whole works only.","Still the core. But one decision lets you, the player, add your own ornaments live on the harpsichord.","change","The game never adds notes. The player may add his own ornaments live."],
+["m2","Ornaments come from the printed score, and written trills are always played.","Still true in the code.","keep"],
+["m3","Editors' standard solutions of puzzle canons are allowed.","Still needed for the Musical Offering and Goldberg canons.","keep"],
+["m4","Invented names only for the 48 of the Well-Tempered Clavier. Every other work keeps its standard title.","The game now holds far more than the 48, so the second half is worth writing down.","keep"],
+["m5","Every band instrument plays one of Bach's lines. Drums are unpitched and sit under the band.","Still true.","keep"],
+["m6","A piece is never slowed down to make it easier.","There is now a tempo slider from 40% to 200%. Play under 85% is kept apart from best scores.","change","The game starts at the piece's own tempo. The player may change it, and slow play is kept apart from best scores."],
+["m7","Classical instruments play only as their players can. Synthesized sounds may do anything.","Still true.","keep"],
+["m8","The old counterpoint-exercise rules (Fux, chorale exercises, the study app).","That app is gone. The rules linger in the log and confuse new sessions.","drop"],
+["Playing"],
+["p1","You play your own notes live. Nothing sounds for you, and a missed note stays silent.","Still true.","keep"],
+["p2","Legato means passing a note from thumb to thumb. Never teach hold-and-lift.","The game also joins notes when a held thumb slides up or down to the next one.","change","Legato is passing a note thumb to thumb, or sliding a held thumb to the next note. Never hold-and-lift."],
+["p3","The game judges which way your thumb moves, not exactly where it lands.","Still true.","keep"],
+["p4","Never offer a dull line as the player's part.","Still true.","keep"],
+["p5","Drag or slide means up and down. Sway means sideways.","The shared vocabulary, still used.","keep"],
+["p6","Tilting the phone as a gesture.","Retired in late November. It survives only as a hidden switch.","drop"],
+["p7","The free bow (bow speed sets loudness) stays in the hidden view.","It is built, and your rule since 4 Dec says loudness gestures are free, but players cannot reach it.","change","Put the free bow on STRING CONSORT for all players, after you hear it once."],
+["Loudness"],
+["l1","Loudness is never tied to right or wrong.","Still true.","keep"],
+["l2","The bass stays audible on a phone.","Still true and tested.","keep"],
+["l3","Your own loudness gestures are free.","Still true, but the game's description and old notes still say \"subtle\". I would fix those.","keep"],
+["l4","The player's line is never louder than the others. It stands out by colour.","Written before loudness gestures were freed.","change","The game never lifts your line above the others on its own. Your gestures may."],
+["l5","Subject entries get a small lift by their place in the score, right or wrong.","Still true.","keep"],
+["The screen"],
+["s1","No words, tags or strobe in play.","Still true. Fugue entries show small flags, which are pictures, not words.","keep"],
+["s2","Sideways phone only. Turn it upright and the game pauses.","Still true.","keep"],
+["s3","Phone first. On a computer the game plays only in the hidden view.","Still true.","keep"],
+["s4","Every change is tested at two phone sizes.","Still true.","keep"],
+["What is open"],
+["o1","Nothing you are meant to try hides behind a settings switch.","Your rule from 2 Dec.","keep"],
+["o2","MORE BACH stays hidden.","In fact it sits behind a seven-tap passphrase, with the chorales, the 48 preludes, LISTEN and TOOLS.","change","The hidden view holds only unfinished work. Each collection opens to all players once it is checked."],
+["o3","Seven switches in the hidden settings: new mechanics, guitar hands, synth hands, ornament slurs, tilt, repeat, tempo map.","This breaks the rule above.","change","Finished ones go on for everyone with no switch. Unfinished ones stay off until ready. Then the switches go."],
+["o4","No locks. Everything is open from the start.","True, but the old lock code still sits unused in the game.","keep"],
+["o5","A piece forgets its settings when you leave it.","The game now remembers tempo and reading for each piece.","drop"],
+["o6","Retired features are deleted, not hidden.","Still the right rule.","keep"],
+["Scoring"],
+["g1","Your grade comes from how you played: S 95, A 90, B 80, C 70.","Still true.","keep"],
+["g2","The crowd leaves if the last ten seconds go badly.","True in the code. The game's description still says six seconds.","keep"],
+["Sound and the way we work"],
+["x1","No sound change ships without your ear on a machine-checked A/B page.","Still true.","keep"],
+["x2","A piece's default sound is picked by a measurement.","In practice your ear decides now.","change","Your ear picks a piece's default sound. Measurement only suggests."],
+["x3","Everything is synthesized live.","Recorded bands now exist, such as the recorded Gloria.","drop"],
+["x4","Recorded bands offer only slow, normal and fast.","Still true, since recordings cannot be stretched.","keep"],
+["x5","The game's two-page description for Claude chat is current.","Written at WTC 3.34. Its tempos, loudness and crowd are out of date.","change","Rewrite it once you have decided this page."]
+];
+const L={keep:"Keep",change:"Change",drop:"Drop",talk:"Talk first"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rules=R.filter(r=>r.length>1);
+const choice={};
+const list=document.getElementById("list");
+list.innerHTML=R.map(r=>{
+  if(r.length===1)return `<h2>${esc(r[0])}</h2>`;
+  const [id,t,why,p,nw]=r;
+  const opts=["keep","change","drop","talk"].filter(o=>!(o==="change"&&p!=="change"));
+  return `<div class="rule" id="${id}"><p class="rt">${esc(t)}</p><p class="why">${esc(why)}</p>
+  <p class="prop">I propose: <span class="tag ${p}">${L[p]}</span>${nw?`<span class="new">${esc(nw)}</span>`:""}</p>
+  <div class="btns">${opts.map(o=>`<button type="button" class="${o}${o===p?" rec":""}" data-id="${id}" data-c="${o}">${o==="change"?"Change as proposed":L[o]}</button>`).join("")}</div></div>`;
+}).join("");
+function paint(){
+  document.querySelectorAll(".btns button").forEach(b=>b.classList.toggle("on",choice[b.dataset.id]===b.dataset.c));
+  rules.forEach(r=>document.getElementById(r[0]).classList.toggle("decided",!!choice[r[0]]));
+  document.getElementById("tally").innerHTML=rules.map(r=>`<a href="#${r[0]}" class="${choice[r[0]]||""}" title="${esc(r[1])}"></a>`).join("");
+  const n={keep:0,change:0,drop:0,talk:0};Object.values(choice).forEach(c=>{if(n[c]!=null)n[c]++});
+  const done=Object.keys(choice).length;
+  document.getElementById("counts").innerHTML=`<span><b>${done}</b> of ${rules.length} decided</span>`+["keep","change","drop","talk"].map(k=>`<span><i class="sw" style="background:var(--${k==="change"?"chg":k})"></i>${L[k]} <b>${n[k]}</b></span>`).join("");
+}
+paint();
+let db=null;const st=document.getElementById("status");
+const timer=setTimeout(()=>{if(!db)st.textContent="Could not reach saved choices. Your taps show here but may not be saved."},10000);
+(async()=>{
+  try{
+    db=await window.claude?.use?.("db");
+    if(!db){clearTimeout(timer);st.textContent="Saving is not available in this view. Open the page in Claude to save your taps.";return}
+    db.collection("decisions").onSnapshot(snap=>{
+      clearTimeout(timer);
+      const docs=snap.docs||[];
+      docs.forEach(d=>{const v=d.data?d.data():d;if(v&&L[v.choice])choice[d.id]=v.choice});
+      st.textContent="Your taps are saved as you go.";paint();
+    },()=>{clearTimeout(timer);st.textContent="Could not load saved choices."});
+  }catch(e){clearTimeout(timer);st.textContent="Saving is not available in this view."}
+})();
+list.addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-c]");if(!b)return;
+  const id=b.dataset.id,c=b.dataset.c;
+  if(choice[id]===c)return;
+  const prev=choice[id];choice[id]=c;paint();
+  if(!db)return;
+  try{await db.collection("decisions").doc(id).set({choice:c,at:Date.now()});st.textContent="Saved."}
+  catch(err){if(prev)choice[id]=prev;else delete choice[id];paint();st.textContent="That tap was not saved. Try again."}
+});
+}
+</script>

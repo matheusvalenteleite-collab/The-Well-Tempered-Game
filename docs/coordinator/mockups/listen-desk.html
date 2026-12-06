@@ -1,0 +1,202 @@
+<title>LISTEN Mixing Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a prototype for one person to judge by eye
+   IDEA a sideways phone in LISTEN mode with a real mixing desk sliding up over the music
+   PICTURE the phone itself at true proportions, live: strips move, meters dance, solo and mute work
+   COLOUR the game's night stage; voice inks lead (blue, orange, violet, green); page ground stone
+   TYPE Schibsted Grotesk throughout
+   LAYOUT title and state buttons across the top, phone below full width, three short notes underneath; phone stacks the notes */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#171513,#ece8e2);--soft:light-dark(#5b5650,#a9a39b);--panel:light-dark(#fff,#211e1b);--edge:light-dark(#cfcac2,#38332e);--accent:#c8371e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--soft);margin:0 0 18px;max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.size{margin-left:auto}
+.stagewrap{width:100%;overflow:hidden}
+.phone{position:relative;width:932px;height:430px;border-radius:34px;background:#0b0d12;box-shadow:0 0 0 10px #000,0 0 0 11px #333;transform-origin:0 0;overflow:hidden;color:#e9edf3;font-family:system-ui,sans-serif}
+.phone canvas{position:absolute;inset:0;width:100%;height:100%}
+.trans{position:absolute;left:24px;top:18px;display:flex;gap:10px}
+.ic{width:44px;height:44px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff22;display:grid;place-items:center;cursor:pointer;color:#e9edf3}
+.ic svg{width:20px;height:20px}
+.deskbtn{position:absolute;right:24px;top:18px}
+.desk{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(#141822f2,#0e1118fa);border-top:1px solid #ffffff1f;display:flex;gap:10px;padding:12px 18px 14px;transition:transform .35s ease}
+.desk.folded{transform:translateY(100%)}
+.presets{display:flex;flex-direction:column;gap:8px;width:52px}
+.pre{width:48px;height:48px;border-radius:12px;background:#ffffff10;border:1px solid #ffffff1c;display:grid;place-items:center;cursor:pointer}
+.pre svg{width:30px;height:30px}
+.pre.on{border-color:#fff;background:#ffffff26}
+.strips{flex:1;display:flex;gap:10px}
+.strip{flex:1;background:#ffffff08;border-radius:14px;border:1px solid #ffffff12;padding:8px;display:grid;grid-template-rows:44px 1fr 44px;gap:8px;position:relative}
+.strip.off{opacity:.38}
+.strip.master{flex:.8;background:#ffffff0d}
+.pan{position:relative;height:44px;border-radius:22px;background:#ffffff0c;cursor:ew-resize;touch-action:none}
+.pan::before{content:"";position:absolute;left:50%;top:12px;bottom:12px;width:1px;background:#ffffff30}
+.pan i{position:absolute;top:8px;width:28px;height:28px;margin-left:-14px;border-radius:50%;box-shadow:0 0 0 3px #0b0d12}
+.mid{display:grid;grid-template-columns:1fr 14px 30px;gap:6px;min-height:0}
+.fader{position:relative;cursor:ns-resize;touch-action:none}
+.fader .track{position:absolute;left:50%;top:6px;bottom:6px;width:6px;margin-left:-3px;border-radius:3px;background:#ffffff1c}
+.fader .fill{position:absolute;left:50%;bottom:6px;width:6px;margin-left:-3px;border-radius:3px}
+.fader .unity{position:absolute;left:18%;right:18%;height:1px;background:#ffffff55}
+.fader .cap{position:absolute;left:50%;width:46px;height:30px;margin:-15px 0 0 -23px;border-radius:9px;background:#e9edf3;box-shadow:0 2px 0 #0007}
+.fader .cap::after{content:"";position:absolute;left:8px;right:8px;top:14px;height:3px;border-radius:2px}
+.meter{background:#ffffff10;border-radius:4px;position:relative;overflow:hidden;margin:6px 0}
+.meter b{position:absolute;left:0;right:0;bottom:0;border-radius:4px}
+.room{position:relative;cursor:ns-resize;touch-action:none;display:grid;align-content:end;justify-items:center}
+.room svg{width:30px;height:100%}
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ms button{min-height:44px;border-radius:10px;border:1px solid #ffffff22;background:#ffffff0c;color:#e9edf3;font:700 17px system-ui;cursor:pointer}
+.ms .m[aria-pressed=true]{background:#e2463a;border-color:#e2463a}
+.ms .s[aria-pressed=true]{background:#f2c94c;border-color:#f2c94c;color:#111}
+.disc{position:absolute;inset:0;display:none;place-items:center;border-radius:14px}
+.rec .strip:not(.master) .disc{display:grid}
+.rec .strip:not(.master){opacity:.3;pointer-events:none}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.notes div{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:14px 16px}
+.notes h2{font-size:17px;margin:0 0 4px}
+.notes p{margin:0;color:var(--soft);font-size:15px}
+.cap-line{color:var(--soft);font-size:15px;margin:12px 0 0;min-height:1.5em}
+@media(max-width:760px){.notes{grid-template-columns:minmax(0,1fr)}.size{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.desk{transition:none}}
+</style>
+
+<div class="band">
+  <h1>LISTEN mixing desk</h1>
+  <p class="lede">A mock-up, not the game. Drag the faders, the pan dots and the room rings; tap M and S. The meters follow what you set.</p>
+  <div class="tabs" role="group" aria-label="View">
+    <button data-v="play" aria-pressed="false">While it plays</button>
+    <button data-v="open" aria-pressed="true">Desk open</button>
+    <button data-v="solo" aria-pressed="false">Bass soloed</button>
+    <button data-v="rec" aria-pressed="false">Recorded band</button>
+    <button class="size" id="size" aria-pressed="false">Small phone 667×375</button>
+  </div>
+  <div class="stagewrap" id="wrap">
+    <div class="phone" id="phone">
+      <canvas id="cv"></canvas>
+      <div class="trans">
+        <div class="ic" title="Back"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <div class="ic" id="pp" title="Pause"><svg viewBox="0 0 20 20"><rect x="5" y="4" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="11.6" y="4" width="3.4" height="12" rx="1" fill="currentColor"/></svg></div>
+      </div>
+      <div class="ic deskbtn" id="deskbtn" title="Mixing desk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3v14M10 3v14M15 3v14"/><rect x="2.6" y="11" width="4.8" height="3" rx="1" fill="currentColor"/><rect x="7.6" y="5" width="4.8" height="3" rx="1" fill="currentColor"/><rect x="12.6" y="9" width="4.8" height="3" rx="1" fill="currentColor"/></svg></div>
+      <div class="desk" id="desk">
+        <div class="presets" id="presets"></div>
+        <div class="strips" id="strips"></div>
+      </div>
+    </div>
+  </div>
+  <p class="cap-line" id="capline"></p>
+  <div class="notes">
+    <div><h2>What each strip holds</h2><p>Top: where the voice sits, left to right. Middle: its loudness, 0 to 150%, with a live meter, and a ring for how much hall it gets. Bottom: mute and solo. Colour is the voice's own; no names are drawn.</p></div>
+    <div><h2>How it stays out of the way</h2><p>The desk folds down three seconds after your last touch, so the music fills the screen again. The slider icon at the top right brings it back. Each piece remembers its own mix.</p></div>
+    <div><h2>The four presets</h2><p>Bass forward, top voice forward, inner voices forward, and back to the game's own balance. Solo silences the other voices, the bass included, here in LISTEN only.</p></div>
+  </div>
+</div>
+
+<script>
+{
+const V=[{ink:"#5cb2ff"},{ink:"#ff8c4a"},{ink:"#c78bff"},{ink:"#5fe08a"}];
+const st={mix:V.map((v,i)=>({lvl:1,pan:[-.35,.15,-.1,.3][i],room:.35,m:false,s:false})),master:1,mroom:.35,view:"open",small:false,playing:true,preset:3};
+const $=id=>document.getElementById(id);
+const PRE=[
+  {f:[1,1,1,1.5],d:"M4 26h22M6 26V12M12 26V16M18 26V14M24 26V4",hl:3},
+  {f:[1.5,1,1,1],d:"M4 26h22M6 26V4M12 26V14M18 26V16M24 26V12",hl:0},
+  {f:[.75,1.25,1.25,1],d:"M4 26h22M6 26V14M12 26V5M18 26V5M24 26V12",hl:1},
+  {f:[1,1,1,1],d:"M4 26h22M6 26V12M12 26V12M18 26V12M24 26V12",hl:-1}];
+$("presets").innerHTML=PRE.map((p,i)=>`<div class="pre" data-p="${i}"><svg viewBox="0 0 30 30" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="${p.d}" stroke="${p.hl<0?'#e9edf3':'#ffffff70'}"/>${p.hl>=0?`<path d="M${6+p.hl*6} 26V${p.d.split('M')[p.hl+2].split('V')[1]}" stroke="${V[p.hl].ink}"/>`:''}</svg></div>`).join('');
+const strip=(i,ink,master)=>`<div class="strip${master?' master':''}" data-i="${i}">
+  ${master?'<div style="display:grid;place-items:center"><svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="#e9edf3" stroke-width="2.4"><circle cx="15" cy="15" r="11"/><circle cx="15" cy="15" r="3" fill="#e9edf3"/></svg></div>':`<div class="pan" data-k="pan"><i style="background:${ink}"></i></div>`}
+  <div class="mid"><div class="fader" data-k="lvl"><div class="track"></div><div class="unity"></div><div class="fill" style="background:${ink}"></div><div class="cap"></div></div><div class="meter"><b style="background:${ink}"></b></div><div class="room" data-k="room"><svg viewBox="0 0 30 120" preserveAspectRatio="xMidYMax meet"></svg></div></div>
+  ${master?'<div></div>':`<div class="ms"><button class="m" aria-pressed="false" aria-label="Mute">M</button><button class="s" aria-pressed="false" aria-label="Solo">S</button></div>`}
+  ${master?'':`<div class="disc"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="16" fill="none" stroke="#e9edf3" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#e9edf3"/></svg></div>`}
+</div>`;
+$("strips").innerHTML=V.map((v,i)=>strip(i,v.ink,false)).join('')+strip(4,"#e9edf3",true);
+const S=[...document.querySelectorAll('.strip')];
+function audible(i){const any=st.mix.some(m=>m.s);const m=st.mix[i];return !m.m&&(!any||m.s)}
+function paint(){
+  S.forEach((el,i)=>{
+    const master=i===4,m=master?{lvl:st.master,room:st.mroom}:st.mix[i];
+    const f=el.querySelector('.fader'),H=f.clientHeight-12,y=6+H*(1-m.lvl/1.5);
+    f.querySelector('.cap').style.top=y+'px';
+    f.querySelector('.fill').style.height=(H*m.lvl/1.5)+'px';
+    f.querySelector('.unity').style.top=(6+H/3)+'px';
+    f.querySelector('.cap').style.setProperty('--x','');
+    const ink=master?'#e9edf3':V[i].ink;
+    f.querySelector('.cap').style.boxShadow=`0 2px 0 #0007, inset 0 -4px 0 ${ink}`;
+    const r=el.querySelector('.room svg'),h=Math.max(40,el.querySelector('.room').clientHeight),k=m.room;
+    r.setAttribute('viewBox',`0 0 30 ${h}`);
+    r.innerHTML=`<circle cx="15" cy="${h-16}" r="12" fill="none" stroke="#ffffff22" stroke-width="5"/><circle cx="15" cy="${h-16}" r="12" fill="none" stroke="${ink}" stroke-width="5" stroke-dasharray="${(k*75.4).toFixed(1)} 80" transform="rotate(-90 15 ${h-16})"/>`+[0,1,2].map(j=>`<path d="M${6-j*0} ${h-38-j*12} q9 -7 18 0" fill="none" stroke="${ink}" stroke-opacity="${k>j/3+.05?0.8-j*.2:0.12}" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+    if(!master){
+      el.querySelector('.pan i').style.left=(50+m.pan*42)+'%';
+      el.querySelector('.m').setAttribute('aria-pressed',m.m);
+      el.querySelector('.s').setAttribute('aria-pressed',m.s);
+      el.classList.toggle('off',!audible(i));
+    }
+  });
+  document.querySelectorAll('.pre').forEach((p,i)=>p.classList.toggle('on',i===st.preset));
+}
+function drag(el,k,i){
+  el.addEventListener('pointerdown',e=>{
+    el.setPointerCapture(e.pointerId);const r=el.getBoundingClientRect();const sc=r.height/el.offsetHeight||1;
+    const mv=ev=>{const m=i===4?null:st.mix[i];
+      if(k==='pan'){const x=(ev.clientX-r.left)/r.width;m.pan=Math.max(-1,Math.min(1,(x-.5)/.42))}
+      else{const y=(ev.clientY-r.top)/sc,H=el.offsetHeight-12;let v=(1-(y-6)/H);v=Math.max(0,Math.min(1,v));
+        if(k==='lvl'){let L=Math.round(v*1.5*20)/20;if(Math.abs(L-1)<.06)L=1;if(i===4)st.master=L;else m.lvl=L}
+        else{if(i===4)st.mroom=v;else m.room=v}}
+      st.preset=-1;touch();paint()};
+    mv(e);el.onpointermove=mv;el.onpointerup=()=>{el.onpointermove=null};
+  });
+}
+S.forEach((el,i)=>{el.querySelectorAll('[data-k]').forEach(c=>drag(c,c.dataset.k,i));
+  if(i<4){el.querySelector('.m').onclick=()=>{st.mix[i].m=!st.mix[i].m;touch();paint()};
+    el.querySelector('.s').onclick=()=>{st.mix[i].s=!st.mix[i].s;touch();paint()}}});
+document.querySelectorAll('.pre').forEach(p=>p.onclick=()=>{const P=PRE[+p.dataset.p];st.mix.forEach((m,i)=>{m.lvl=P.f[i];m.m=false;m.s=false});st.preset=+p.dataset.p;touch();paint()});
+let foldT=null;
+function touch(){if(st.view==='play'){clearTimeout(foldT);foldT=setTimeout(()=>$("desk").classList.add('folded'),3000)}}
+$("deskbtn").onclick=()=>{$("desk").classList.remove('folded');touch()};
+$("pp").onclick=()=>{st.playing=!st.playing};
+const CAP={play:"Folded while the music plays. Tap the slider icon, top right; the desk folds away again three seconds after your last touch.",
+ open:"The desk open over the lower part of the screen. The music still runs above it.",
+ solo:"The bass soloed: every other voice is silent and greyed. Solo two strips to hear just those two.",
+ rec:"A recorded band is one audio file, so its voices cannot be split. Only the master works; the voice strips show a disc and stay dimmed."};
+function view(v){st.view=v;clearTimeout(foldT);
+  document.querySelectorAll('.tabs [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  st.mix.forEach(m=>{m.s=false;m.m=false});if(v==='solo')st.mix[3].s=true;
+  $("desk").classList.toggle('folded',v==='play');$("desk").classList.toggle('rec',v==='rec');
+  $("capline").textContent=CAP[v];paint()}
+document.querySelectorAll('.tabs [data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+const ph=$("phone"),wrap=$("wrap");
+function fit(){const W=st.small?667:932,H=st.small?375:430;ph.style.width=W+'px';ph.style.height=H+'px';
+  $("desk").style.height=(st.small?262:300)+'px';
+  const s=Math.min(1,(wrap.clientWidth-24)/W);ph.style.transform=`translate(11px,11px) scale(${s})`;wrap.style.height=(H*s+24)+'px';
+  const cv=$("cv"),d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;paint()}
+$("size").onclick=()=>{st.small=!st.small;$("size").setAttribute('aria-pressed',st.small);$("size").textContent=st.small?'Large phone 932×430':'Small phone 667×375';fit()};
+const ro=new ResizeObserver(fit);ro.observe(wrap);
+// music: a slow scroll of each voice's notes, and meters that follow the mix
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const lines=V.map((v,i)=>{let t=0,a=[];const base=[.18,.34,.5,.7][i];while(t<4000){const len=40+rnd()*90;a.push([t,len,base+(rnd()-.5)*.14]);t+=len+6}return a});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let x=0,last=performance.now();const lvlNow=[0,0,0,0];
+function frame(now){const dt=now-last;last=now;if(st.playing&&!reduce)x=(x+dt*.06)%3000;
+  const cv=$("cv"),c=cv.getContext('2d'),d=devicePixelRatio||1,W=cv.width/d,H=cv.height/d;c.setTransform(d,0,0,d,0,0);
+  c.fillStyle='#0b0d12';c.fillRect(0,0,W,H);
+  c.strokeStyle='#ffffff10';c.lineWidth=1;for(let gx=-(x%120);gx<W;gx+=120){c.beginPath();c.moveTo(gx,0);c.lineTo(gx,H);c.stroke()}
+  c.fillStyle='#ffffff40';c.fillRect(W*.32,0,2,H);
+  lines.forEach((L,i)=>{const m=st.mix[i],on=audible(i)&&st.view!=='rec'||st.view==='rec';const g=on?Math.max(.15,Math.min(1,m.lvl/1.2)):.08;
+    c.globalAlpha=g;c.fillStyle=V[i].ink;const th=st.view==='rec'?8:6+m.lvl*5;
+    L.forEach(([t,len,y])=>{const px=t-x+W*.32;if(px+len<0||px>W)return;const yy=y*H*0.9+(m.pan*0);c.beginPath();c.roundRect(px,yy-th/2,len,th,th/2);c.fill()});
+    c.globalAlpha=1;
+    const tgt=st.playing?(on?(st.view==='rec'?1:m.lvl/1.5)*st.master/1.5*(0.55+0.45*Math.abs(Math.sin(now/180+i*1.7))):0):0;
+    lvlNow[i]+=(tgt-lvlNow[i])*.2;
+    const b=S[i].querySelector('.meter b');b.style.height=Math.min(100,lvlNow[i]*140)+'%'});
+  const mb=S[4].querySelector('.meter b');mb.style.height=Math.min(100,(lvlNow.reduce((a,b)=>a+b,0)/2.2)*140)+'%';
+  requestAnimationFrame(frame)}
+view('open');fit();requestAnimationFrame(frame);
+}
+</script>

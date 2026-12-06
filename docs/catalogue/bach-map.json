@@ -1,0 +1,424 @@
+{
+ "source": "Chapter structure of BWV 2a (1998) as listed in Wikipedia, 'List of compositions by Johann Sebastian Bach', section 'By genre' (read 5 Dec 2026). To be checked against Bach Digital (bach-digital.de) in Stage 3.",
+ "caveats": [
+  "A range counts BWV numbers, not works: some numbers are lost, doubtful or renumbered, and many have a, b, c versions.",
+  "BWV 3 (2022) numbers above 1128 are not yet mapped."
+ ],
+ "families": {
+  "vocal": "Vocal",
+  "organ": "Organ",
+  "keyboard": "Keyboard",
+  "lute": "Lute",
+  "chamber": "Chamber",
+  "orchestral": "Orchestra",
+  "late": "Canons & late counterpoint",
+  "additions": "Additions"
+ },
+ "groups": [
+  {
+   "id": "cantatas-sacred",
+   "family": "vocal",
+   "label": "Church cantatas",
+   "from": 1,
+   "to": 200,
+   "numbers": 200,
+   "note": "About 200 surviving; many chorales in the game come from these."
+  },
+  {
+   "id": "cantatas-secular",
+   "family": "vocal",
+   "label": "Secular cantatas",
+   "from": 201,
+   "to": 216,
+   "numbers": 16
+  },
+  {
+   "id": "cantatas-other",
+   "family": "vocal",
+   "label": "Cantatas: lost, doubtful",
+   "from": 217,
+   "to": 224,
+   "numbers": 8
+  },
+  {
+   "id": "motets",
+   "family": "vocal",
+   "label": "Motets",
+   "from": 225,
+   "to": 231,
+   "numbers": 7,
+   "note": "BWV 225-230 authentic; 231 renumbered."
+  },
+  {
+   "id": "latin",
+   "family": "vocal",
+   "label": "Masses, Magnificat",
+   "from": 232,
+   "to": 243,
+   "numbers": 12,
+   "note": "Mass in B minor = BWV 232."
+  },
+  {
+   "id": "passions",
+   "family": "vocal",
+   "label": "Passions, oratorios",
+   "from": 244,
+   "to": 249,
+   "numbers": 6
+  },
+  {
+   "id": "chorales",
+   "family": "vocal",
+   "label": "Four-part chorales",
+   "from": 250,
+   "to": 438,
+   "numbers": 189,
+   "note": "The separate settings; the 370 chorales also draw on cantatas and passions."
+  },
+  {
+   "id": "songs",
+   "family": "vocal",
+   "label": "Songs and arias",
+   "from": 439,
+   "to": 524,
+   "numbers": 86,
+   "note": "Schemelli, Anna Magdalena notebook."
+  },
+  {
+   "id": "org-sonatas",
+   "family": "organ",
+   "label": "Organ trio sonatas",
+   "from": 525,
+   "to": 530,
+   "numbers": 6
+  },
+  {
+   "id": "org-free",
+   "family": "organ",
+   "label": "Organ preludes, toccatas, fugues",
+   "from": 531,
+   "to": 582,
+   "numbers": 52,
+   "note": "Includes the Passacaglia, BWV 582."
+  },
+  {
+   "id": "org-various",
+   "family": "organ",
+   "label": "Organ trios, pieces, concertos",
+   "from": 583,
+   "to": 598,
+   "numbers": 16
+  },
+  {
+   "id": "orgelbuechlein",
+   "family": "organ",
+   "label": "Orgelbüchlein",
+   "from": 599,
+   "to": 644,
+   "numbers": 46
+  },
+  {
+   "id": "schuebler",
+   "family": "organ",
+   "label": "Schübler chorales",
+   "from": 645,
+   "to": 650,
+   "numbers": 6
+  },
+  {
+   "id": "leipzig18",
+   "family": "organ",
+   "label": "Leipzig chorales (Great Eighteen)",
+   "from": 651,
+   "to": 668,
+   "numbers": 18
+  },
+  {
+   "id": "cu3-organ",
+   "family": "organ",
+   "label": "Clavier-Übung III chorales",
+   "from": 669,
+   "to": 689,
+   "numbers": 21,
+   "note": "With the prelude and fugue BWV 552."
+  },
+  {
+   "id": "org-chorales",
+   "family": "organ",
+   "label": "Other chorale preludes",
+   "from": 690,
+   "to": 764,
+   "numbers": 75
+  },
+  {
+   "id": "org-partitas",
+   "family": "organ",
+   "label": "Chorale partitas, variations",
+   "from": 765,
+   "to": 771,
+   "numbers": 7,
+   "note": "Canonic Variations = BWV 769."
+  },
+  {
+   "id": "inv-sin",
+   "family": "keyboard",
+   "label": "Inventions and Sinfonias",
+   "from": 772,
+   "to": 801,
+   "numbers": 30
+  },
+  {
+   "id": "duets",
+   "family": "keyboard",
+   "label": "Four Duets",
+   "from": 802,
+   "to": 805,
+   "numbers": 4
+  },
+  {
+   "id": "english",
+   "family": "keyboard",
+   "label": "English Suites",
+   "from": 806,
+   "to": 811,
+   "numbers": 6
+  },
+  {
+   "id": "french",
+   "family": "keyboard",
+   "label": "French Suites",
+   "from": 812,
+   "to": 817,
+   "numbers": 6
+  },
+  {
+   "id": "kbd-suites",
+   "family": "keyboard",
+   "label": "Other suites, movements",
+   "from": 818,
+   "to": 824,
+   "numbers": 7
+  },
+  {
+   "id": "partitas",
+   "family": "keyboard",
+   "label": "Partitas (Clavier-Übung I)",
+   "from": 825,
+   "to": 830,
+   "numbers": 6
+  },
+  {
+   "id": "overture",
+   "family": "keyboard",
+   "label": "French Overture, other suites",
+   "from": 831,
+   "to": 845,
+   "numbers": 15
+  },
+  {
+   "id": "wtc1",
+   "family": "keyboard",
+   "label": "Well-Tempered Clavier I",
+   "from": 846,
+   "to": 869,
+   "numbers": 24
+  },
+  {
+   "id": "wtc2",
+   "family": "keyboard",
+   "label": "Well-Tempered Clavier II",
+   "from": 870,
+   "to": 893,
+   "numbers": 24
+  },
+  {
+   "id": "kbd-free",
+   "family": "keyboard",
+   "label": "Preludes, fantasias, toccatas, fugues",
+   "from": 894,
+   "to": 962,
+   "numbers": 69,
+   "note": "Chromatic Fantasia, Toccatas, Little Preludes."
+  },
+  {
+   "id": "kbd-sonatas",
+   "family": "keyboard",
+   "label": "Keyboard sonatas",
+   "from": 963,
+   "to": 970,
+   "numbers": 8
+  },
+  {
+   "id": "kbd-concertos",
+   "family": "keyboard",
+   "label": "Italian Concerto, transcriptions",
+   "from": 971,
+   "to": 987,
+   "numbers": 17
+  },
+  {
+   "id": "variations",
+   "family": "keyboard",
+   "label": "Goldberg and other variations",
+   "from": 988,
+   "to": 991,
+   "numbers": 4
+  },
+  {
+   "id": "capriccios",
+   "family": "keyboard",
+   "label": "Capriccios",
+   "from": 992,
+   "to": 994,
+   "numbers": 3
+  },
+  {
+   "id": "lute",
+   "family": "lute",
+   "label": "Lute works",
+   "from": 995,
+   "to": 1000,
+   "numbers": 6
+  },
+  {
+   "id": "violin-solo",
+   "family": "chamber",
+   "label": "Solo violin",
+   "from": 1001,
+   "to": 1006,
+   "numbers": 6
+  },
+  {
+   "id": "cello",
+   "family": "chamber",
+   "label": "Cello suites",
+   "from": 1007,
+   "to": 1012,
+   "numbers": 6
+  },
+  {
+   "id": "flute-solo",
+   "family": "chamber",
+   "label": "Solo flute partita",
+   "from": 1013,
+   "to": 1013,
+   "numbers": 1
+  },
+  {
+   "id": "violin-kbd",
+   "family": "chamber",
+   "label": "Violin with keyboard or continuo",
+   "from": 1014,
+   "to": 1026,
+   "numbers": 13
+  },
+  {
+   "id": "gamba",
+   "family": "chamber",
+   "label": "Gamba sonatas",
+   "from": 1027,
+   "to": 1029,
+   "numbers": 3
+  },
+  {
+   "id": "flute-kbd",
+   "family": "chamber",
+   "label": "Flute sonatas",
+   "from": 1030,
+   "to": 1035,
+   "numbers": 6
+  },
+  {
+   "id": "trio-sonatas",
+   "family": "chamber",
+   "label": "Trio sonatas",
+   "from": 1036,
+   "to": 1040,
+   "numbers": 5
+  },
+  {
+   "id": "vn-concertos",
+   "family": "orchestral",
+   "label": "Violin concertos",
+   "from": 1041,
+   "to": 1045,
+   "numbers": 5
+  },
+  {
+   "id": "brandenburg",
+   "family": "orchestral",
+   "label": "Brandenburg Concertos",
+   "from": 1046,
+   "to": 1051,
+   "numbers": 6
+  },
+  {
+   "id": "hpd-concertos",
+   "family": "orchestral",
+   "label": "Harpsichord concertos",
+   "from": 1052,
+   "to": 1065,
+   "numbers": 14
+  },
+  {
+   "id": "orch-suites",
+   "family": "orchestral",
+   "label": "Orchestral suites",
+   "from": 1066,
+   "to": 1071,
+   "numbers": 6
+  },
+  {
+   "id": "canons",
+   "family": "late",
+   "label": "Canons",
+   "from": 1072,
+   "to": 1078,
+   "numbers": 7,
+   "note": "With the Goldberg canons, BWV 1087."
+  },
+  {
+   "id": "musical-offering",
+   "family": "late",
+   "label": "Musical Offering",
+   "from": 1079,
+   "to": 1079,
+   "numbers": 1
+  },
+  {
+   "id": "art-of-fugue",
+   "family": "late",
+   "label": "Art of Fugue",
+   "from": 1080,
+   "to": 1080,
+   "numbers": 1
+  },
+  {
+   "id": "additions",
+   "family": "additions",
+   "label": "Later additions (mixed)",
+   "from": 1081,
+   "to": 1089,
+   "numbers": 9,
+   "note": "Each also belongs to a chapter above."
+  },
+  {
+   "id": "neumeister",
+   "family": "organ",
+   "label": "Neumeister chorales",
+   "from": 1090,
+   "to": 1120,
+   "numbers": 31,
+   "note": "1096 now given to Pachelbel."
+  },
+  {
+   "id": "additions2",
+   "family": "additions",
+   "label": "Later additions (1121-1128)",
+   "from": 1121,
+   "to": 1128,
+   "numbers": 8,
+   "note": "Organ fantasia, chorales, the aria BWV 1127."
+  }
+ ]
+}
