@@ -50,3 +50,16 @@ test("atlas: index.html is the page the generator writes (run `npm run atlas` to
   const { buildPage } = await import("../tools/atlas/build-page.ts");
   warn(buildPage() === read("docs/catalogue/atlas/index.html"), "index.html is stale: the atlas data changed. Run `npm run atlas` and commit docs/catalogue/atlas/");
 });
+
+test("atlas: review.json has provenance, specs and prominence for every instrument (warning only on staleness; needs ffprobe)", async () => {
+  const rv = JSON.parse(read("docs/catalogue/atlas/review.json"));
+  assert.ok(rv.rows.length >= 100, "review.json has too few rows");
+  for (const r of rv.rows) {
+    assert.ok(r.provenance?.source && r.provenance?.licence, `${r.id}: no provenance`);
+    assert.ok(r.specs && r.prominence, `${r.id}: no specs or prominence`);
+  }
+  try {
+    const { buildReview, renderReview } = await import("../tools/atlas/build-review.ts");
+    warn(renderReview(await buildReview()) === read("docs/catalogue/atlas/review.json"), "review.json is stale: sounds, line-ups or samples changed. Run `npm run atlas` and commit docs/catalogue/atlas/");
+  } catch (e) { console.warn(`ATLAS WARNING: review freshness not checked (${(e as Error).message})`); }
+});

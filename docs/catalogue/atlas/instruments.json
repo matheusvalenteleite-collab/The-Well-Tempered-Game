@@ -3045,63 +3045,63 @@
      "seaViola",
      "seaHarp",
      "seaHarp",
-     "seaCello"
+     "seaBassoon"
     ],
     "by1": [
      "seaFlute"
     ],
     "by2": [
      "seaFlute",
-     "seaCello"
+     "seaBassoon"
     ],
     "by3": [
      "seaFlute",
      "seaHarp",
-     "seaCello"
+     "seaBassoon"
     ],
     "by4": [
      "seaFlute",
      "seaViola",
      "seaHarp",
-     "seaCello"
+     "seaBassoon"
     ],
     "by5": [
      "seaFlute",
      "seaViola",
      "seaHarp",
      "seaHarp",
-     "seaCello"
+     "seaBassoon"
     ],
     "piece:wtc2f15.3": [
      "seaViola",
      "seaHarp",
-     "seaCello"
+     "seaBassoon"
     ],
     "piece:wtc1p02.2": [
      "seaHarp",
-     "seaCello"
+     "seaBassoon"
     ],
     "piece:wtc2p05.3": [
      "seaHarp",
      "seaHarp",
-     "seaCello"
+     "seaBassoon"
     ],
     "piece:wtc2p07.2": [
      "seaHarp",
-     "seaCello"
+     "seaBassoon"
     ],
     "piece:wtc2p21.2": [
      "seaHarp",
-     "seaCello"
+     "seaBassoon"
     ],
     "piece:wtc2p23.2": [
      "seaHarp",
-     "seaCello"
+     "seaBassoon"
     ]
    },
    "also": [],
    "instruments": [
-    "seaCello",
+    "seaBassoon",
     "seaFlute",
     "seaHarp",
     "seaViola"
@@ -9444,6 +9444,29 @@
     "fluteHarp"
    ]
   },
+  "seaBassoon": {
+   "kind": "recorded",
+   "sample": "trioBassoon",
+   "sets": [
+    "trioBassoon",
+    "trioBassoonMf",
+    "trioBassoonShort"
+   ],
+   "folders": [
+    "trioBassoon",
+    "trioBassoonMf",
+    "trioBassoonShort"
+   ],
+   "main": "trioBassoon",
+   "articulationFolders": [
+    "trioBassoonMf",
+    "trioBassoonShort"
+   ],
+   "family": "bassoon",
+   "usedBy": [
+    "fluteHarp"
+   ]
+  },
   "seaCello": {
    "kind": "recorded",
    "sample": "consortCello",
@@ -9456,9 +9479,7 @@
    "main": "cello",
    "articulationFolders": [],
    "family": "cello",
-   "usedBy": [
-    "fluteHarp"
-   ]
+   "usedBy": []
   },
   "orViolin1": {
    "kind": "recorded",
@@ -10222,7 +10243,6 @@
     "capella440",
     "capellaChoir",
     "capellaRec",
-    "fluteHarp",
     "oboeTrio",
     "orchestraOrgan",
     "soloVoices",
@@ -10549,6 +10569,7 @@
    ],
    "instruments": [
     "capBassoon",
+    "seaBassoon",
     "trioBassoon",
     "vdBassoon"
    ],
@@ -10557,6 +10578,7 @@
     "capella440",
     "capellaChoir",
     "capellaRec",
+    "fluteHarp",
     "oboeTrio"
    ],
    "family": "bassoon",
@@ -11301,7 +11323,6 @@
     "consCelloSpicc",
     "orCello",
     "s16Cello",
-    "seaCello",
     "trioCello"
    ],
    "sounds": [
@@ -11312,7 +11333,6 @@
     "capellaRec",
     "ddspStrings",
     "ddspYou",
-    "fluteHarp",
     "oboeTrio",
     "orchestraOrgan",
     "soloVoices",
@@ -11328,6 +11348,7 @@
    "instruments": [
     "capBassoon",
     "s16Bassoon",
+    "seaBassoon",
     "trialBassoon",
     "trioBassoon"
    ],
@@ -11336,6 +11357,7 @@
     "capella440",
     "capellaChoir",
     "capellaRec",
+    "fluteHarp",
     "oboeTrio",
     "super16",
     "trialWinds"
