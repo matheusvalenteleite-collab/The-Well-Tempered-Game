@@ -1372,6 +1372,29 @@ const BWV1003: Spec[] = BWV1003_MOVEMENTS.map(([name, mid, file, sh, key, repeat
 }));
 
 /**
+ * D1868: PARTITA NO. 2 IN D MINOR FOR SOLO VIOLIN, BWV 1004, five movements (MORE only; the Ciaccona is the fifth), from Mutopia's CC BY-SA LilyPond
+ * typeset by Hajo Dezelski from the Bach-Gesellschaft edition (1879, Band 27.1). One staff each; the chords are the band's divisi (D363). The Allemanda,
+ * Corrente, Sarabanda and Giga repeat each half; the Sarabanda's second half has two endings (its `-seq` copy plays both in sequence, as for BWV 1003).
+ */
+const BWV1004_MOVEMENTS: [string, number, string, string][] = [
+  ["Allemanda", 1423, "bwv-1004_1", "ALLEMANDA"], ["Corrente", 1424, "bwv-1004_2", "CORRENTE"], ["Sarabanda", 1427, "bwv-1004_3_sarabanda", "SARABANDA"],
+  ["Giga", 1428, "bwv-1004_4_giga", "GIGA"], ["Ciaccona", 1426, "bwv-1004_5", "CIACCONA"],
+];
+// Allemanda, Corrente, Giga: each half repeated, the second half's pickup sits in the first half's last bar (as in BWV1002). Sarabanda: only the written repeat sign after bar 8 is applied (its second part is a nested volta with alternatives in the .ly that I could not reconcile with the print, so it plays once; see SOURCE.md). Ciaccona: none.
+const BWV1004_REPEATS: Spec["repeats"][] = [
+  [{ fromBar: 0, toBar: 16, upbeat: 480 }, { fromBar: 17, toBar: 32, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 0, toBar: 24, upbeat: 480 }, { fromBar: 25, toBar: 54, upbeat: 480, fromUpbeat: true }],
+  [{ fromBar: 1, toBar: 8 }],
+  [{ fromBar: 0, toBar: 20, upbeat: 960 }, { fromBar: 21, toBar: 40, upbeat: 960, fromUpbeat: true }],
+  [],
+];
+const BWV1004: Spec[] = BWV1004_MOVEMENTS.map(([name, mid, file, sh], i) => mutOne({
+  id: `bwv1004-${i + 1}`, collection: "keyboard", number: 1130 + i, title: `Partita No. 2 in D minor for solo violin, BWV 1004: ${name}`, short: `PARTITA 1004 ${sh}`,
+  bwv: `1004/${i + 1}`, key: "d", dir: "bach-1004", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}${mid === 1427 ? "-seq" : ""}.ly`, mid: `${file}.mid`, voices: [mid === 1427 ? ":1|:2|" : mid === 1428 ? "|" : "staff1"], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(BWV1004_REPEATS[i]?.length ? { repeats: BWV1004_REPEATS[i] } : {}),
+}));
+
+/**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
  * file (PDMX, score 764746, CC0; data/sources/bach-816/SOURCE.md). The file writes every repeat out (452 measures); each movement is put together
  * as the print plays it ONCE through (each half once, the second ending's last bars, which carry the next half's upbeat), the bars numbered as the
@@ -3246,7 +3269,7 @@ const LEIPZIG: Spec[] = [
   lzPiece({ number: 18, title: "Vor deinen Thron tret ich", bwv: "668", key: "G", lyDir: "mutopia/BWV668/vordeinenT", ly: "vordeinenT.ly", lyVoices: ["dessus", "basse", "pedale"], voiceNames: ["Soprano", "Middle voices", "Pedal"], playable: [1], defaultVoice: 1, credit: LZ_BYSA25("668", "NO. 712") }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);
