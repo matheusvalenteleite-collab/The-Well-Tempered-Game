@@ -113,6 +113,7 @@ const REFERENCE: Record<string, number> = {
   "bwv1003-1": 48, "bwv1003-2": 84, "bwv1003-3": 60, "bwv1003-4": 88,
   "bwv1004-1": 80, "bwv1004-2": 72, "bwv1004-3": 56, "bwv1004-4": 66, "bwv1004-5": 60, // D1868, editorial guesses
   "bwv1005-1": 48, "bwv1005-2": 80, "bwv1005-3": 46, "bwv1005-4": 100, // D1869, editorial guesses
+  "bwv1006-1": 100, "bwv1006-2": 66, "bwv1006-3": 104, "bwv1006-4": 120, "bwv1006-5": 120, "bwv1006-6": 108, "bwv1006-7": 100, // D1870, editorial guesses (quarter notes a minute; the print marks none)
   "bwv1002-1": 60, "bwv1002-2": 72, "bwv1002-3": 120, "bwv1002-4": 100, "bwv1002-5": 56, "bwv1002-6": 90, "bwv1002-7": 84, "bwv1002-8": 96,
   // D1703: BWV 526 (Vivace ♩ 120, Largo 54, Allegro 132), 527 (Andante 72, Adagio e dolce 6/8 60, Vivace 96), 530 (Vivace 120, Lento 6/8 60, Allegro 126), editorial.
   "bwv526-1": 120, "bwv526-2": 54, "bwv526-3": 132, "bwv527-1": 72, "bwv527-2": 60, "bwv527-3": 96, "bwv530-1": 120, "bwv530-2": 60, "bwv530-3": 126,

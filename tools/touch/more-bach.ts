@@ -1406,6 +1406,26 @@ const BWV1005: Spec[] = BWV1005_MOVEMENTS.map(([name, mid, file, sh], i) => mutO
   ...(mid === 1468 ? { repeats: [{ fromBar: 1, toBar: 42 }, { fromBar: 43, toBar: 102 }] } : {}),
 }));
 
+/**
+ * D1870: PARTITA NO. 3 IN E MAJOR FOR SOLO VIOLIN, BWV 1006, seven movements (MORE only), from Mutopia's CC BY-SA LilyPond (Hajo Dezelski,
+ * Bach-Gesellschaft edition). Two or three LilyPond voices per staff fold into one staff; the chords and second voices are the band's divisi (D363).
+ * Every repeat sign in the print is applied (Loure, Menuets, Bourree and Gigue by halves, the Gavotte's opening strain); the Menuet I da capo is not written out.
+ */
+const BWV1006_MOVEMENTS: [string, number, string, string, string, Spec["repeats"]?][] = [
+  ["Preludio", 1469, "bwv-1006_1", "PRELUDIO", "staff1:1|staff1:2"],
+  ["Loure", 1470, "bwv-1006_2", "LOURE", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 12, upbeat: 2880 }, { fromBar: 13, toBar: 24, upbeat: 2880, fromUpbeat: true }]],
+  ["Gavotte en Rondeau", 1471, "bwv-1006_3", "GAVOTTE EN RONDEAU", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 9, upbeat: 3840 }]],
+  ["Menuet I", 1472, "bwv-1006_4", "MENUET I", "staff1:1|staff1:2|staff1:3", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 34 }]],
+  ["Menuet II", 1473, "bwv-1006_5", "MENUET II", "staff1:1|staff1:2", [{ fromBar: 1, toBar: 16 }, { fromBar: 17, toBar: 32 }]],
+  ["Bourr\u00e9e", 1474, "bwv-1006_6", "BOURR\u00c9E", "staff1", [{ fromBar: 0, toBar: 16, upbeat: 1920 }, { fromBar: 17, toBar: 36, upbeat: 1920, fromUpbeat: true }]],
+  ["Gigue", 1475, "bwv-1006_7", "GIGUE", "staff1", [{ fromBar: 0, toBar: 16, upbeat: 960 }, { fromBar: 17, toBar: 32, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1006: Spec[] = BWV1006_MOVEMENTS.map(([name, mid, file, sh, vid, repeats], i) => mutOne({
+  id: `bwv1006-${i + 1}`, collection: "keyboard", number: 1150 + i, title: `Partita No. 3 in E major for solo violin, BWV 1006: ${name}`, short: `PARTITA 1006 ${sh}`,
+  bwv: `1006/${i + 1}`, key: "e", dir: "bach-1006", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}.ly`, mid: `${file}.mid`, voices: [vid], names: ["Violin"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879)"), ...(repeats ? { repeats } : {}),
+}));
+
 
 /**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
@@ -3282,7 +3302,7 @@ const LEIPZIG: Spec[] = [
   lzPiece({ number: 18, title: "Vor deinen Thron tret ich", bwv: "668", key: "G", lyDir: "mutopia/BWV668/vordeinenT", ly: "vordeinenT.ly", lyVoices: ["dessus", "basse", "pedale"], voiceNames: ["Soprano", "Middle voices", "Pedal"], playable: [1], defaultVoice: 1, credit: LZ_BYSA25("668", "NO. 712") }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);
