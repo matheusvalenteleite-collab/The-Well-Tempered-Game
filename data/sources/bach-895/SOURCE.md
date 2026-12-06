@@ -23,3 +23,8 @@ one file, two scores (0 prelude, 1 fugue); `fuga.ly`/`preludio.ly` are includes.
 | PDMX (MusicXML) | various | not yet compared; no disagreeing bars listed |
 
 Ornament signs kept as printed; not compared with the scan. Tempo is an editorial guess.
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- 895 prelude: no usable independent second witness (5005268 bad); docs/reports/WITNESS-BATCH2.md
+- 895 fugue: no usable independent second witness (5005268 bad); docs/reports/WITNESS-BATCH2.md

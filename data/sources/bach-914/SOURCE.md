@@ -18,3 +18,7 @@ One harpsichord part on two staves in layers: upper `1:1`, upper inner `1:2|1:3|
 ## Checked against
 
 PDMX alone; no second witness was found, so no bars are compared. The 151 tie-stop notes are not counted (2980 sounding notes = 3131 - 151). Whole toccata (the other row, 2698796, was one fugue only and was not used).
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- 914: second witness PDMX 2698796, 11 differing bars, print not reachable so unresolved (docs/reports/WITNESS-BATCH2.md)

@@ -23,3 +23,8 @@ one file each. Four voices, one per LilyPond stream (the streams cross staves, s
 | PDMX (MusicXML) | various | not yet compared; no disagreeing bars listed |
 
 Ornament signs kept as printed; not compared with the scan. Tempo is an editorial guess.
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- 944 fantasia: no usable independent second witness (2553466 bad; 2175836 bad; 4996544 bad); docs/reports/WITNESS-BATCH2.md
+- 944 fugue: no usable independent second witness (2553466 bad; 2175836 partial; 4996544 bad); docs/reports/WITNESS-BATCH2.md

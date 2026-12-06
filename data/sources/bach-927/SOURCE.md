@@ -18,3 +18,7 @@ One part on two staves: right hand `1:1|1:2|1:3|1:4`, left hand `2:5|2:2`.
 ## Checked against
 
 PDMX alone (verits99 typeset the other Clavier-Büchlein pieces; no independent second witness found).
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- 927: no usable independent second witness (4685916 bad; 804376 copy); docs/reports/WITNESS-BATCH2.md

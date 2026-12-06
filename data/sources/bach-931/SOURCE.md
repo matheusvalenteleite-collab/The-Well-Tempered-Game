@@ -18,3 +18,7 @@ Four parts, one voice each (`0:1:1` ... `3:1:1`), named Voice 1-4.
 ## Checked against
 
 A second MuseScore score (4577041) was compared: 141 notes against 139; the notes differ in bars 3 and 8. Not read against a print; the first score is kept and the two bars are listed for the owner.
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- 931: second witness PDMX 4577041, 1 differing bars, print not reachable so unresolved (docs/reports/WITNESS-BATCH2.md)

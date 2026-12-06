@@ -20,3 +20,7 @@ attacks, all 444 in the game (434 in the lines, 10 band notes, D363).
 ## Checked against
 
 PDMX alone; no second witness was found. Repeats and metre as printed in the file (none).
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- no second free score found (searched PDMX, Mutopia); docs/reports/WITNESS-BATCH2.md

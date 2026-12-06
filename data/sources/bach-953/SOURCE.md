@@ -18,3 +18,7 @@ Three parts (violin, violin, cello in the file), one voice each: `0:1:1`, `1:1:1
 ## Checked against
 
 A second MuseScore score (4584480; 4656953 is identical to it) was compared: both have 904 notes, but the pitches differ in bars 2, 8, 10, 19, 22 and 32. Not read against a print; the first score is kept and these bars are listed for the owner.
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- 953: second witness PDMX 4584480, 5 differing bars, print not reachable so unresolved (docs/reports/WITNESS-BATCH2.md)

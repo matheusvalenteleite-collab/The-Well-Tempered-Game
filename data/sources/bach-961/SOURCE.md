@@ -18,3 +18,7 @@ Two parts, one voice each: upper `0`, lower `1`.
 ## Checked against
 
 A second row (4942262) has the same notes in every bar, but is by the same hands and is not an independent witness. The score is two parts and 27 bars; that it is the whole fughetta is not verified against a print (562 notes read, 564 sounding: two graces are kept as ornaments).
+
+## Checked against: second witness (Altnikol, 6 Dec)
+
+- 961: no usable independent second witness (6222768 bad; 4942262 copy); docs/reports/WITNESS-BATCH2.md
