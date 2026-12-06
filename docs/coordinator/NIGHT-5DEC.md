@@ -33,3 +33,4 @@ The owner, going to bed: "coordinate a lot of work nonstop across the night". Ho
 
 - 01:16 UTC: started Hiller (Sonnet) on the more-bach rebuild bar-number shift (branch claude/more-bach-rebuild-fix, D1840-D1844).
 - 01:44 UTC check-in: Hiller is still working; nothing to merge. Kept to one builder: the jobs left in BACKLOG need the owner (organ, sound, print checks).
+- 02:05 UTC: merged Hiller (bar-number fix). Only labels changed (BWV 537 bar numbers now start at 0 for the upbeat; repeat marks of 814-1/817-1; entry bars of 232-23); no notes. Full tests 2352/2352. Hiller stopped.
