@@ -1522,6 +1522,22 @@ const BWV1011: Spec[] = BWV1011_MOVEMENTS.map(([name, sh, v, repeats], i) => mut
   credit: PD_MUT("HAJO DEZELSKI", "THE WERNER ICKING ARCHIVE EDITION"), ...(repeats ? { repeats } : {}),
 }));
 
+/** D1876: Suite No. 6 in D major for cello, BWV 1012, seven Mutopia files (one per movement; CC BY-SA 3.0, Hajo Dezelski, Bach-Gesellschaft Edition 1879), repeats once as printed. */
+const BWV1012_MOVEMENTS: [string, string, number, string, string, Spec["repeats"]?][] = [
+  ["Pr\u00e4ludium", "PR\u00c4LUDIUM", 1494, "bwv-1012-1.ly", "staff1:1|staff1:2"],
+  ["Allemande", "ALLEMANDE", 1503, "bwv-1012-2.ly", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 8, upbeat: 480 }, { fromBar: 9, toBar: 21, upbeat: 480, fromUpbeat: true }]],
+  ["Courante", "COURANTE", 1504, "bwv-1012-3.ly", "staff1", [{ fromBar: 0, toBar: 28, upbeat: 960 }, { fromBar: 29, toBar: 73, upbeat: 960, fromUpbeat: true }]],
+  ["Sarabande", "SARABANDE", 1505, "bwv-1012-4.ly", "staff1:1|staff1:2|staff1:3", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 32 }]],
+  ["Gavotte I", "GAVOTTE I", 1506, "bwv-1012-5-1.ly", "staff1:1|staff1:2|staff1:3", [{ fromBar: 0, toBar: 8, upbeat: 3840 }, { fromBar: 9, toBar: 29, upbeat: 3840, fromUpbeat: true }]],
+  ["Gavotte II", "GAVOTTE II", 1507, "bwv-1012-5-2.ly", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 4, upbeat: 3840 }, { fromBar: 5, toBar: 25, upbeat: 3840, fromUpbeat: true }]],
+  ["Gigue", "GIGUE", 1508, "bwv-1012-6.ly", "staff1:1|staff1:2", [{ fromBar: 0, toBar: 28, upbeat: 960 }, { fromBar: 29, toBar: 69, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1012: Spec[] = BWV1012_MOVEMENTS.map(([name, sh, mid, ly, v, repeats], i) => mutOne({
+  id: `bwv1012-${i + 1}`, collection: "keyboard", number: 1194 + i, title: `Suite No. 6 in D major for cello, BWV 1012: ${name}`, short: `SUITE 1012 ${sh}`,
+  bwv: `1012/${i + 1}`, key: "D", dir: "bach-1012", mutopia: mid, lyDir: `mutopia/${mid}`, ly, score: 0, voices: [v], names: ["Cello"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879, BAND 27)"), ...(repeats ? { repeats } : {}),
+}));
+
 
 
 /**
@@ -3508,7 +3524,7 @@ const LEIPZIG: Spec[] = [
   lzPiece({ number: 18, title: "Vor deinen Thron tret ich", bwv: "668", key: "G", lyDir: "mutopia/BWV668/vordeinenT", ly: "vordeinenT.ly", lyVoices: ["dessus", "basse", "pedale"], voiceNames: ["Soprano", "Middle voices", "Pedal"], playable: [1], defaultVoice: 1, credit: LZ_BYSA25("668", "NO. 712") }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);
