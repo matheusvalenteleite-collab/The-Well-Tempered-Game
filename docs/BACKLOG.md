@@ -8,6 +8,7 @@ DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move
 - W1: "why does this still not sound like a performance by a great harpsichordist (Leonhardt, even Landowska)? Lack of ornamentation and embellishments is a pity." Feeds the rules review (ornaments from the print; the player-adds-passing-notes trial) and the instrument review (harpsichord quality, articulation, timing).
 - G2: harpsichord on that voice is not a smart choice. Experiments: bassoon in place of harpsichord; another instrument in place of harpsichord; different instruments for both bass and tenor.
 - G3 starts at the bass entrance; it should include the whole thing.
+- G2 needs per-voice renders (Glimpses has one SOUND per piece): queued for a Sonnet builder with the listening-session tools when a builder slot frees; clips to Glimpses to cut.
 - Multiplayer: overview docs/analysis/MULTIPLAYER.md (first prototype: take-and-pass); live two phones docs/analysis/MULTIPLAYER-LIVE.md (viable on wifi, about 13-15 builder-days, 1-2 day sync test first). Nothing queued until the owner says.
 
 ## Owner, 6 Dec, instrument review + rules review (both HIGH priority, filed by CPE Bach)
