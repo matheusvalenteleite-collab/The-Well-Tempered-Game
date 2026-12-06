@@ -280,6 +280,12 @@ export const MECH_DEFAULTS = {
    */
   organTrillJoined: false,
   /**
+   * D1881, A MODERN PIANIST'S TOUCH (trial, off: players hear no change until the owner chooses on the listening page): on the PIANO
+   * sound the band's lengths by the texture's note values (piano-modern.ts): "modern" the running value joined, longer values let go;
+   * "pedal" the same with a discreet half pedal on notes of 300 ms or longer.
+   */
+  pianoArtic: "off" as "off" | "modern" | "pedal",
+  /**
    * D1164, THE ORGANIST'S TRILL (developer-only, waiting for the owner's ear): on an organ stop, the band's trill as an organist plays
    * one: from the upper note, held a little longer (Bach's Explication: the trill begins above), then even at `organTrillPerSecond`
    * (unsnapped to the beat's grid), each note a key passed finger to finger (overlapping the next by a moment) whose pipe speaks
@@ -642,6 +648,7 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "trillGrowOver", group: "ORNAMENTS", label: "Trill growing over", help: "D1172: how long a growing trill takes to reach its speed (s).", kind: "number", min: 0.2, max: 3, step: 0.1, unit: "s" },
   { key: "trillJitter", group: "ORNAMENTS", label: "Trill unevenness", help: "D1172: each trill note's length moved by up to this share (a hand's unevenness).", kind: "number", min: 0, max: 0.15, step: 0.01 },
   { key: "brassTrillPerSecond", group: "ORNAMENTS", label: "Brass trill speed", help: "D1164: the lip trill, notes a second.", kind: "number", min: 4, max: 12, step: 0.5, unit: "/s" },
+  { key: "pianoArtic", group: "DRAG", label: "Piano: modern touch", help: "D1881 (trial, off, for the owner's ear): on the PIANO sound the band's lengths by note value: the running value joined with a slight overlap, longer values let go, a leap and a walking bass a little more, the bar's first beat held longer; Pedal adds a discreet syncopated pedal on the longer values only (300 ms or more, never the running value, never across a rest).", kind: "choice", options: [["off", "Off (today's)"], ["modern", "Modern touch"], ["pedal", "Modern touch with a light pedal"]] },
   { key: "organTrillJoined", group: "DRAG", label: "Organ trill joined", help: "D1163 (off, for the owner's ear): on the organ a trill's notes after the first enter joined, the held note at full voice. Off: each trill note a fresh pipe onset.", kind: "bool" },
   { key: "harpGliss", group: "DRAG", label: "Harp's slide", help: "D1124, D1141 (on for every player since the owner listened): on FLUTE & HARP's harp a slide over a fourth or more a harpist's glissando (the strings between, timed by the thumb, lighter), a shorter one a fresh pluck; a join a fresh pluck, the string before ringing on. Off: the old harp.", kind: "bool" },
   { key: "glideMaxShare", group: "DRAG", label: "Glide at most", help: "In a passage the glide lasts the drag's time, at most this share of the note it arrives on.", kind: "number", min: 0.1, max: 1, step: 0.05 },

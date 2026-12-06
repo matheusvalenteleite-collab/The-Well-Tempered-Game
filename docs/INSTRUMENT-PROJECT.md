@@ -38,6 +38,8 @@ HARP and BACH BRASS. you decide the rest of the order with the things i haven't 
   12. Prelude II/1's plucked bass on a sustaining instrument (an A/B).
   Then the gesture batches still to come (voices and winds; brass, organ, harpsichord, piano), and the USER'S MANUAL.
 - Open for the owner: the harpsichord, slim or full.
+- Open for the owner (D1881, 6 Dec): the solo PIANO's modern touch, A today / B modern (running notes joined, longer ones let go) /
+  C B with a light pedal on the longer notes; page https://claude.ai/artifact/9EGZ9jTJfPR1srq7EsbL2c, report docs/reports/INSTRUMENT-PIANO.md.
 
 ## Across the project
 

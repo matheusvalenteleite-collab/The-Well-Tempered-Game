@@ -16,6 +16,7 @@ import type { PreparedLine } from "./game/prepared-line.ts";
 import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type TouchFugue } from "../touch/fugue.ts";
 import { SHARED_RUNS, sharedRunNotes } from "./shared-runs.ts";
 import { articulationFor, musicLengths } from "../touch/music-articulation.ts";
+import { modernHolds } from "../touch/piano-modern.ts";
 import { chordOf, type LaneNote, laneNotes, type LaneOptions, options, strike, windowOf } from "../touch/lanes.ts";
 import { barAcross, barDynamic, contourCue, HOME_LANES, isRepeat, keyPlace, levelOf, type Move, moves, type Options, type Proto } from "./protos.ts";
 import { accompaniment, type OtherNote, subjectMarks } from "../touch/voice-mode.ts";
@@ -508,6 +509,18 @@ export class ProtoGame {
       this.shapes = new Array(this.others.length);
       for (const idx of groups.values()) shapeOf(idx.map((i) => this.others[i])).forEach((sh, k) => (this.shapes[idx[k]] = sh));
     } else this.shapes = shapeOf(this.others);
+    // D1881 (trial, MECH.pianoArtic, off): on the PIANO sound the band's lengths by the texture's note values (piano-modern.ts);
+    // a reading's own staccato kept. Lengths and dampers only.
+    if (MECH.pianoArtic !== "off" && styleOf(preset().id) === "piano") {
+      const mh = modernHolds(this.others, accompaniment(f, 0, -1), { mode: MECH.pianoArtic, beat: this.beat, inBar: (t) => inBar(f, t), sptAt: (t) => 1 / (this.tps * this.rate(t)), bass: f.voices.length - 1 });
+      this.shapes = this.shapes.map((sh, i) => {
+        const m = mh[i];
+        if (!m || sh.art === "detach" || sh.art === "short") return sh;
+        const damp = m.dampMul ? { dampMul: Math.max(sh.dampMul ?? 1, m.dampMul) } : {};
+        if (m.keep) return { ...sh, ...damp };
+        return { ...sh, hold: m.hold, over: m.over, art: m.hold >= 1 - 1e-9 ? "join" : "nonlegato", ...damp };
+      });
+    }
     // Waiting (the lessons): no count-in, the clock stops at each note until it is struck.
     // D338: the count-in by time (at most about 4 s, at least two beats), not whole bars.
     // D373: the tutorial's count-in in whole beats ("I count four, then you begin").
