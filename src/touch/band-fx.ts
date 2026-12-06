@@ -855,6 +855,27 @@ export const KRAUT_ECHO = { feedback: 0.24, mix: 0.2, hp: 300, lp: 2600 } as con
 export const ABBEY2_TRIM_DB = -7.1;
 export const PET2_TRIM_DB = -15.5;
 /**
+ * Dnew-abbey-road-psych-2: ABBEY ROAD's bass lane, three ways (the owner, 6 Dec: "a bit more of drive, just a touch? or
+ * presence?"). "today": D1105's (the Rickenbacker's 150 Hz warmth, the top closed at 1.6 kHz). "drive": a touch of
+ * valve/tape breakup (driven into the tape curve, then trimmed back to today's loudness). "presence": the Rickenbacker's
+ * growl and the pick's attack opened (a lift at 900 Hz and 2.2 kHz, the top closed at 3 kHz instead of 1.6), Paul's 1969
+ * sound; trimmed back to today's loudness. The trims (ABBEY_BASS_TRIM) measured on the bass alone, within 1 dB.
+ */
+export type AbbeyBass = "today" | "drive" | "presence";
+export const ABBEY_BASS: { variant: AbbeyBass } = { variant: "presence" };
+export const ABBEY_BASS_TRIM: Record<AbbeyBass, number> = { today: 0, drive: -15, presence: -2.5 };
+const ABBEY_BASS_PHONE_DB = 3.2;
+const abbeyBassTrim = (v: AbbeyBass): Stage => ({ kind: "gain", db: ABBEY_BASS_TRIM[v], phoneDb: ABBEY_BASS_PHONE_DB + ABBEY_BASS_TRIM[v] });
+export const ABBEY_BASS_LANES: Record<AbbeyBass, Stage[]> = {
+  today: [{ kind: "eq", bands: [{ type: "peaking", hz: 150, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 1600, q: 0.7 }] }, abbeyBassTrim("today")],
+  drive: [{ kind: "eq", bands: [{ type: "peaking", hz: 150, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 1600, q: 0.7 }] }, { kind: "gain", db: 9 }, { kind: "tape", drive: 2.2, bias: 0.12, rolloff: 4500 }, abbeyBassTrim("drive")],
+  presence: [
+    { kind: "eq", bands: [{ type: "peaking", hz: 150, db: 2.5, q: 0.9 }, { type: "peaking", hz: 900, db: 3, q: 1.1 }, { type: "peaking", hz: 2200, db: 2.5, q: 1.4 }, { type: "lowpass", hz: 3000, q: 0.7 }] },
+    abbeyBassTrim("presence"),
+  ],
+};
+
+/**
  * (The wetness, measured after the classic bands found their drafted rooms 6-10 dB too wet: the reverb's share of the band's
  * energy, without drums, I/20 b. 11-14, I/16 b. 7-9, I/17 b. 7-9, the reverb's return on and off. KRAUTROCK v2 1.7% against
  * v1's 1.5%: kept. ABBEY ROAD v2 2.2% (direct-to-reverberant 16 dB) against v1's under 0.1%, PET SOUNDS v2 4.9% (13 dB)
@@ -904,7 +925,10 @@ export const BAND_CHAINS = {
       // D931: on a phone 1 dB up (the bus tape's harmonics, what a phone heard of it, gone): within D645's 6 LU.
       // D1105: on a phone 3.2 dB up (was 1): measured with the bus's Fairchild out of the measure (D1104), the bass 6.2-7.2 LU
       // under the loudest voice in II/15's prelude, I/16, Goldberg 4 and BWV 790 (past D645's 6); now within about 5.
-      bass: [{ kind: "eq", bands: [{ type: "peaking", hz: 150, db: 2.5, q: 0.9 }, { type: "lowpass", hz: 1600, q: 0.7 }] }, { kind: "gain", db: 0, phoneDb: 3.2 }],
+      // Dnew-abbey-road-psych-2: the bass's lane by ABBEY_BASS (today's, a touch of drive, or presence).
+      get bass() {
+        return ABBEY_BASS_LANES[ABBEY_BASS.variant];
+      },
     },
     // D931: no bus tape (its drive 2.2 shaved about 5 dB off the band's transients) and the Fairchild eased
     // (ABBEY2_BUS_THRESHOLD): the tape's bump and its top kept as EQ, the top rolled lower (ABBEY2_TOP).

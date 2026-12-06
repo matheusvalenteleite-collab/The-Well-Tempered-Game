@@ -16,6 +16,10 @@ import { FILL_STROKE_S, FILL_VARIANTS, JITTER_S, fillBeats, fillStrokes, repetit
 import { HOME_ID, setDrumStyle } from "../src/touch/drum-library.ts";
 import { liveEvents, outputLevelNow, resetLive } from "../src/touch/music-events.ts";
 import { saveStageMode } from "../src/touch/stage-bg.ts";
+import { ABBEY_DRUMS } from "../src/touch/psych-drums.ts";
+
+// Dnew-abbey-road-psych-1: these describe D523/D535's drummer, kept as "today" (the listening page's A).
+ABBEY_DRUMS.variant = "today";
 
 installFakeAudio(0, true);
 const WTC = FUGUES.filter((f) => /^wtc|^bwv/.test(f.id) && f.kind !== "prelude");

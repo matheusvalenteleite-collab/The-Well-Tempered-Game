@@ -1688,8 +1688,11 @@ export class Chip {
     out.connect(this.master);
     this.fxSend(out, S.send, bag);
     src.start(t, rec.onset);
+    // Dnew-abbey-road-psych-1: a damped drum (a tea towel on it, EMI 1967-69) let die after `damp` seconds.
+    const damp = S.damp?.[piece];
+    if (damp) g.gain.setTargetAtTime(0, t + damp, damp * 0.3);
     // A closed hat or a stroke soon choked by the next is let go short; the cymbals ring.
-    halt(src, t + (piece === "crash" || piece === "ride" ? 3 : piece === "openhat" ? 1.2 : piece === "tomLow" || piece === "tomHigh" ? 1.5 : 0.9));
+    halt(src, t + (damp ? damp * 2.5 : piece === "crash" || piece === "ride" ? 3 : piece === "openhat" ? 1.2 : piece === "tomLow" || piece === "tomHigh" ? 1.5 : 0.9));
   }
 
   /** D525: the band's echo (BAND_ECHO), built at its first send; its delay follows the beat as it sounds. */

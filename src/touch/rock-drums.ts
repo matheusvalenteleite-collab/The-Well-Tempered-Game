@@ -33,6 +33,7 @@ import type { TouchFugue } from "./fugue.ts";
 import { formOf as formPoints } from "./form-points.ts";
 import { FILL_AFTER_FILL, fillBeats, fillSlice, nextVariant, rand, seedOf } from "./drum-fills.ts";
 import { playedTempo } from "./played-tempo.ts";
+import { ABBEY_DRUMS, psychBeat } from "./psych-drums.ts";
 
 export type RockStyle = "abbey" | "motorik";
 /** The kit's pieces (Big Rusty Drums: sampled.ts ROCK_KIT, two strengths each). */
@@ -183,6 +184,8 @@ const within = (spans: readonly [number, number][], tick: number) => spans.some(
  * `beat` ticks, `beatS` seconds as it sounds), the fugue's form, Busoni's level here (`dynDb`).
  */
 export function rockBeat(style: RockStyle, b: number, per: number, compound: boolean, tick: number, beat: number, beatS: number, form: RockForm, dynDb = 0): KitHit[] {
+  // Dnew-abbey-road-psych-1: ABBEY ROAD's psychedelic drummers (psych-drums.ts), one level throughout; "today" is `abbey` below.
+  if (style === "abbey" && ABBEY_DRUMS.variant !== "today") return psychBeat(ABBEY_DRUMS.variant, b, per, compound, tick, beat, beatS, form);
   const g = dynGain(dynDb);
   const half = beat / 2;
   const out: KitHit[] = [];
