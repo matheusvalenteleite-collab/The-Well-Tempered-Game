@@ -240,15 +240,24 @@ const REFERENCE: Record<string, number> = {
   "bwv228-1": 84, "bwv228-2": 72, "bwv54-1": 56, "bwv54-3": 112,
 };
 /**
+ * Dnew-dance-tempi-1 (owner, 6 Dec: "just make their default time as fast as canonical recordings"): the gavottes, bourrées, French courantes,
+ * Italian correntes and passepieds of MORE BACH play at the tempo of canonical (period-instrument) recordings, quarter notes a minute, by piece.
+ * They are NEVER lowered for playability (neither the 5.5 notes-a-second cap nor the 75% floor): the busiest ones pass 10 notes a second at the
+ * default, the owner's choice. The slider's ceiling stays by load (150% at least). Pieces already at recording pace (nine) are not listed.
+ */
+const DANCE_DEFAULT: Record<string, number> = { "bwv816-2": 104, "bwv806-3": 120, "bwv806-4": 120, "bwv807-3": 112, "bwv808-3": 112, "bwv809-3": 112, "bwv810-3": 112, "bwv811-3": 112, "bwv812-2": 120, "bwv813-2": 104, "bwv814-2": 120, "bwv815-2": 104, "bwv817-2": 104, "bwv826-3": 112, "bwv828-3": 112, "bwv1007-3": 100, "bwv1008-3": 100, "bwv1010-3": 104, "bwv1011-3": 108, "bwv1012-3": 112, "bwv825-3": 126, "bwv827-3": 126, "bwv829-3": 112, "bwv830-3": 96, "bwv1004-2": 108, "bwv816-4": 120, "bwv808-5": 120, "bwv808-6": 120, "bwv811-6": 120, "bwv811-7": 120, "bwv815-4": 120, "bwv817-4": 120, "bwv830-6": 120, "bwv1006-3": 132, "bwv1011-6": 120, "bwv1012-5": 128, "bwv1012-6": 128, "bwv816-5": 132, "bwv806-8": 132, "bwv806-9": 132, "bwv807-5": 132, "bwv807-6": 132, "bwv817-7": 132, "bwv1006-6": 132, "bwv1009-5": 132, "bwv1010-5": 132, "bwv1010-6": 132, "bwv810-5": 100, "bwv810-6": 100, "bwv829-6": 100, "bwv831-5": 100, "bwv831-6": 100 };
+/**
  * D733: where the reference (lowered for the load) is faster than every recording measured (data/tempi/inv-recordings.csv,
  * track durations on Apple Music's store pages, 14 complete sets of the Inventions and Sinfonias), NORMAL is the
  * fastest of them, floored: Invention 9 (fastest 66.5, the reference 72) and Sinfonia 4 (50.6, the reference 60). The
  * reference itself (`median`: difficulty and stars) is unchanged. D783: and BWV 998's Fugue (data/tempi/998-recordings.csv:
  * fastest 78.98, the reference 80).
  */
+// D2024 (owner, 6 Dec): Canon a 2 violini in unisono 1.4x the old default (60 -> 84); the reference stays 60.
+const OWNER_NORMAL: Record<string, number> = { "bwv1079-3b": 84 };
 const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2": 78 };
 /**
- * D2018: NORMAL set by the owner's ear, overriding every rule above (6 Dec 2026, BWV 998's Fugue on SALSA:
+ * D2023: NORMAL set by the owner's ear, overriding every rule above (6 Dec 2026, BWV 998's Fugue on SALSA:
  * "sounds nice", wants ♩ = 105, about x1.34 the 78 it had). The reference (`median`) stays 80.
  */
 const OWNER_NORMAL: Record<string, number> = { "bwv998-2": 105 };
@@ -300,11 +309,11 @@ const even = (x: number) => Math.round(x / 2) * 2;
 const out: string[] = [];
 for (const f of pieces) {
   const concerto = f.collection === "hconcerto";
-  const ref = f.id.startsWith("chor") ? choraleRef(f) : concerto ? CONCERTO_REFERENCE[f.id] : (REFERENCE[f.id] ?? suiteRef(f));
+  const ref = f.id.startsWith("chor") ? choraleRef(f) : concerto ? CONCERTO_REFERENCE[f.id] : (DANCE_DEFAULT[f.id] ?? REFERENCE[f.id] ?? suiteRef(f));
   if (!ref) throw new Error(`no reference tempo for ${f.id}`);
   // D348: a concerto movement by the lines the player may take, and the cap holds (no floor): the busiest at most 5.5 notes a second.
   const l = concerto ? busiestOf(f, f.playable) : busiest60(f);
-  const normal = OWNER_NORMAL[f.id] ?? (NEVER_SLOWED.has(f.id) ? ref : Math.min(
+  const normal = OWNER_NORMAL[f.id] ?? (NEVER_SLOWED.has(f.id) || f.id in DANCE_DEFAULT ? ref : Math.min(
     RECORDED_MAX[f.id] ?? Infinity,
     concerto ? Math.min(ref, Math.floor((CONCERTO_LOAD / l) * 60)) : Math.round(Math.max(FLOOR_SHARE * ref, Math.min(ref, (GAME_LOAD / l) * 60))),
   ));
