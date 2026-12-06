@@ -3,6 +3,18 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec (filed by CPE Bach)
+- **Difficulty in five tiers:** Beginner, Easy, Normal, Hard, Expert; every piece recalculated; a change of tempo changes the tier. Needs a worker.
+- **Search with filters** in the revamped piece-selection screen (tier first; others to design): e.g. every Beginner piece, wherever it lives, in one easy list.
+- **Seven stepped tempos** (3 slow, default, 3 fast: fast, very fast, wild) replace the 40-200% slider (rules feedback m6).
+- **LISTEN mode:** its own mixer; its layout and art are "very underwhelming", needs a design job.
+- **A musician** to play the player's voice in the film videos, musically, with the game's gestures; doubles as research on the game's performance capabilities (vary pieces, kinds, sounds).
+- **Whole-piece renders** by Glimpses, a repertoire archive tied to the catalogue (started: W1).
+- **Old study app:** mine it for counterpoint and chorale knowledge and tools such as mixers (rules m8).
+- **ZELENKA TRIO** woodwinds first, the harpsichord never on a line of its own, the bassoon given more of a leading role (with Gerber's bass worker).
+- **Techno:** BERLIN MINIMAL and DETROIT TECHNO rejected; the lead designer makes MINIMAL (Plastikman), EDM, SYNTH POP and FORRÓ.
+- **Loudness control for every instrument** is a standing item of the instrument project.
+
 ## Data (Kittel 2, 6 Dec)
 
 ## Building (Sounds + visuals): techno sounds and the band room's default scenes (owner, 5 Dec 2026 night)
