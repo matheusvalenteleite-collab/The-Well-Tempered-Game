@@ -1496,7 +1496,7 @@ export class Chip {
       p.pan.value = pan;
       out = g.connect(p);
     }
-    out.connect(this.master);
+    out.connect(this.drumOut());
     this.fxSend(out, kit.send, bag);
     return hp;
   }
@@ -1631,7 +1631,7 @@ export class Chip {
       p.pan.value = pan;
       out = out.connect(p);
     }
-    out.connect(top && PD_AROUND_SOFTEN ? this.afterSoften : this.master);
+    out.connect(top && PD_AROUND_SOFTEN ? (mixerActive() ? this.stripFor(DRUMS, this.afterSoften).input : this.afterSoften) : this.drumOut());
     this.fxSend(out, LATIN_KIT.send, bag);
     src.start(t, rec.onset);
     halt(src, t + (damp ? damp + 0.2 : 1.5));
@@ -1685,7 +1685,7 @@ export class Chip {
       p.pan.value = ROCK_DRUMS.pan[piece];
       out = hp.connect(p);
     }
-    out.connect(this.master);
+    out.connect(this.drumOut());
     this.fxSend(out, S.send, bag);
     src.start(t, rec.onset);
     // A closed hat or a stroke soon choked by the next is let go short; the cymbals ring.
@@ -1839,7 +1839,7 @@ export class Chip {
       p.pan.value = PET_DRUMS.pan.sleigh;
       o = out.connect(p);
     }
-    o.connect(this.master);
+    o.connect(this.drumOut());
     this.fxSend(o, PET_DRUMS.send.sleigh, bag);
     nz.start(t);
     halt(nz, t + 0.6);
