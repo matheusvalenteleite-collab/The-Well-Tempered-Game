@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1439,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1439",
+  "title": "BWV 1001 Presto",
+  "opus": "BWV 1001",
+  "source": "Bach-Gesellschaft Edition 1879 Band 27.1",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1001/bwv-1001_4/bwv-1001_4.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1001/bwv-1001_4/bwv-1001_4.mid"
+  ],
+  "kept": [
+   "bwv-1001_4.ly",
+   "bwv-1001_4.mid"
+  ]
+ }
+]

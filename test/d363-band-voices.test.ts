@@ -38,7 +38,7 @@ const WITH_BAND: Record<string, number[]> = {
   // D1681: batch 2's keyboard pieces: the overlapping lines of the little preludes, BWV 895 and 952, kept as band-only voices (divisi).
   bwv924: [0], bwv926: [0], bwv928: [0, 1], bwv933: [0], bwv934: [0], bwv935: [1], bwv936: [0], bwv937: [0], bwv940: [0, 1], bwv941: [0, 1], bwv943: [0, 1], bwv952: [0], "bwv895-2": [3],
   // D1865: the Partita BWV 1002 (violin): chords of the solo violin.
-  "bwv1002-1": [0], "bwv1002-5": [0], "bwv1002-7": [0], "bwv1002-8": [0],
+  "bwv1001-1": [0], "bwv1001-2": [0], "bwv1001-3": [0], "bwv1002-1": [0], "bwv1002-5": [0], "bwv1002-7": [0], "bwv1002-8": [0],
   "bwv1080-05": [0, 1, 3],
   "bwv1080-06": [0],
   "bwv1080-07": [0],

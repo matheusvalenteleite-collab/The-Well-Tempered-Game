@@ -6,9 +6,10 @@ Branch `claude/batch4b-imports`; decisions D1865-D1879; piece numbers (keyboard 
 | Group | Work | Licence | Decision | Notes |
 |---|---|---|---|---|
 | violin-solo | Partita 1 in B minor, BWV 1002 (8 movements) | Public Domain (Mutopia, Sandberg, from the autograph) | D1865 | No independent second source. Movements 1, 5, 6: the repeat mechanism cannot skip first endings, so the section is replayed through the first-ending bar. `tools/wtc/lily.py` patched to accept `\repeat "volta"` (quoted); every Mutopia solo-violin file needed it. |
+| violin-solo | Sonata 1 in G minor, BWV 1001 (4 movements) | CC BY-SA 3.0 (Mutopia, Dezelski, Bach-Gesellschaft ed.) | D1866 | Share-alike; no independent second source; only the Presto repeats. |
 
 ## Next
-violin-solo 1001, 1003, 1004, 1005, 1006 (check licences; CC BY-SA means share-alike, tell the coordinator), then cello, flute-kbd, flute-solo, lute, gamba, violin-kbd, variations, capriccios, canons, kbd-concertos, vn-concertos, brandenburg, orch-suites, overture, trio-sonatas/additions/latin, then the vocal groups.
+violin-solo 1003, 1004, 1005, 1006 (check licences; CC BY-SA means share-alike, tell the coordinator), then cello, flute-kbd, flute-solo, lute, gamba, violin-kbd, variations, capriccios, canons, kbd-concertos, vn-concertos, brandenburg, orch-suites, overture, trio-sonatas/additions/latin, then the vocal groups.
 
 ## Blocked
 (none yet)
