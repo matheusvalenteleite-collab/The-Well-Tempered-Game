@@ -44,7 +44,8 @@ function run(piece: string, preset: string | Preset, l: Partial<Lab>, seconds: n
   }
   ctx.advance(ctx.currentTime + 12);
   setLab(LAB_DEFAULT);
-  return { f, g, chip, ctx, calls, wired, left: ctx.nodes.size - fixed, made: ctx.totalMade() };
+  // D1750: the band's room nodes (bucket gains, dips) are persistent infrastructure, not leaks.
+  return { f, g, chip, ctx, calls, wired, left: ctx.nodes.size - fixed - chip.roomMaker.size, made: ctx.totalMade() };
 }
 
 /** The calls that are the voices' own notes (not the effect's small layer patches). */

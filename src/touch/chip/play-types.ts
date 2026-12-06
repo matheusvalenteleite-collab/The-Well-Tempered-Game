@@ -176,6 +176,8 @@ export interface Play {
   colour?: Colour;
   /** D385: the piano's dampers this many times slower (a palette's half pedal; a trill's half-seated dampers, both strings ringing). */
   dampMul?: number;
+  /** D1880: a plucked note's release time constant (s) in place of the instrument's pedal (SampledInstrument.pedal): the harpist's hand stopping a string left ringing (harp-ring.ts). */
+  dampTau?: number;
   /** D385: the room's send scaled (a palette: drier for leggiero, larger for grave). */
   roomMul?: number;
   /**
