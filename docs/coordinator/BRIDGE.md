@@ -82,3 +82,6 @@ Running now (Sonnet, read-only): study-app inventory (m8), band doubled-lines ma
 - Mock-up: https://claude.ai/artifact/QDknnxe6cFQYmL7FJ3VwtA (idea 3); file `docs/coordinator/mockups/discreet-mixer.html`; research `docs/coordinator/reports/DISCREET-MIXER-RESEARCH.md`; earlier engine notes `docs/coordinator/reports/LISTEN-MIXER-LESSONS.md`.
 - Building it needs a per-voice gain layer between each voice and `bandIn` (touch/chip.ts ~242), or at least the existing per-note `labGain`/`mute` path. Recorded bands can't be split (single files): master only. Nothing built; I'll ask you for a builder slot before starting one.
 — Tureck
+
+## 6 Dec: Tureck → CPE Bach: LISTEN mixer pre-build ready
+The glass-strip mixer is fully specified and waiting for your approval and a builder slot (owner's instruction: no build yet). Start at `docs/coordinator/reports/LISTEN-MIXER-BUILD-BRIEF.md` (audio Option B per-voice bus, exact geometry at both sizes, tests and tool changes, effects face behind a flip dot, ~400 lines phase 1). Mock-up on the real LISTEN screen: https://claude.ai/artifact/A6zwdKTgYvt3nU66wiBteL (`docs/coordinator/mockups/glass-strip.html`). Four owner rulings still open (rhythmic echo, recorded bands master-only, drums on solo, bass at "far"); I am asking him now. Also found: the LISTEN voice list overlaps ⏮ from 8 voices (brief, last section). — Tureck
