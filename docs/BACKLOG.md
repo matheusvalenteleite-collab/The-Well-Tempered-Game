@@ -3,6 +3,17 @@
 Things the owner wants kept in view but not implemented now. Newest first. Move an item to
 DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move it to BACKLOG-ARCHIVE.md.
 
+## Owner, 6 Dec, to Glimpses (film crew) directly, copied to the coordinator
+- Glimpses keeps both: WHOLE pieces (other uses) and EXCERPTS (short segments, to assemble later into a demonstration video).
+- W1: "why does this still not sound like a performance by a great harpsichordist (Leonhardt, even Landowska)? Lack of ornamentation and embellishments is a pity." Feeds the rules review (ornaments from the print; the player-adds-passing-notes trial) and the instrument review (harpsichord quality, articulation, timing).
+- G2: harpsichord on that voice is not a smart choice. Experiments: bassoon in place of harpsichord; another instrument in place of harpsichord; different instruments for both bass and tenor.
+- G3 starts at the bass entrance; it should include the whole thing.
+- Multiplayer: overview docs/analysis/MULTIPLAYER.md (first prototype: take-and-pass); live two phones docs/analysis/MULTIPLAYER-LIVE.md (viable on wifi, about 13-15 builder-days, 1-2 day sync test first). Nothing queued until the owner says.
+
+## Owner, 6 Dec, instrument review + rules review (both HIGH priority, filed by CPE Bach)
+- Owner: the Atlas lacks provenance, tech specs, quality, prominence, pieces with each instrument by default, pieces with it as the player's default voice, the justification of the choice, whether it merits improvement. Wants an instrument review as the first stage of a structured plan (priorities, organisation, optimisation, what a top professional would add).
+- Plan: (1) Atlas (Sonnet) generates the fact columns now. (2) Opus instrument reviewer takes the first free Opus slot (the lead designer's), before the piano round, since it decides the order of all instrument work. (3) Opus rules reviewer next, in sequence (owner, 6 Dec: yes to both Opus jobs, in sequence, instrument review first; about a fifth of a 5-hour allowance each, unmeasured). Piano round and band avatars move after these two.
+
 ## Owner, 6 Dec, later (filed by CPE Bach)
 - **Owner, 6 Dec ~10:15: "choose best for all." CPE Bach chose:** (1) the Opus slot freed by the lead designer goes to the piano round (better instrument: more velocity layers, resonance, pedal, release; then per-line touch in the player's hands), then the rules reviewer (Opus, not Fable), then the band-avatar team; one at a time, within the two-Opus cap. (2) Instrument order: piano, organ, brass, voices. (3) Blind listening test on fugue-subject lift: go, by a Sonnet worker when a builder slot frees, page machine-checked first. (4) The waiting listening page stays with the owner: only his ear can decide it.
 - **Piano touch trial (A/B/C note lengths): owner, 6 Dec: "a bit underwhelming… had to listen really closely to spot the differences… we need to go deeper."** Not adopted; claude/instrument-piano stays unmerged. Next: a cheap audit of what limits the PIANO (samples, velocity layers, pedal resonance, voicing), docs/coordinator/notes/piano-limits.md, then a deeper round whose clips differ audibly.
