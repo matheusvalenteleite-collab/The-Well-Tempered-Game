@@ -114,7 +114,9 @@ export function sampledNow(): SampledId[] {
   // D578: a piece's own line-up (Preset.pieces) its recordings alone.
   // (D613: and the preset's `also`: BACH BRASS's entries' horn doubles with a piece's own line-up.)
   const own = pieceLayout?.only && pieceLayout.preset === current.id ? [...pieceLayout.slots.map(([id]) => id), ...(current.also ?? [])] : null;
-  const ids = own ?? [...(current.slots ?? []), ...Object.values(current.by ?? {}).flatMap((vs) => (vs ?? []).map(([id]) => id)), ...alts, ...(current.also ?? [])];
+  // D2004: and the Atlas mixer's instruments.
+  const mixed = voiceMix && voiceMix.preset === current.id ? voiceMix.voices.flatMap((v) => v ?? []) : [];
+  const ids = [...(own ?? [...(current.slots ?? []), ...Object.values(current.by ?? {}).flatMap((vs) => (vs ?? []).map(([id]) => id)), ...alts, ...(current.also ?? [])]), ...mixed];
   // TRIAL: and a doubling instrument's (Patch.double: BAROQUE BAND's continuo harpsichord). D504: and a continuo's (Patch.continuo).
   const pts: Patch[] = ids.flatMap((id) => {
     const p: Patch = PATCHES[id];
@@ -151,6 +153,8 @@ export function seatPitchesOf(f: { voices: readonly unknown[]; bandVoices?: read
 export function samplePitchesNow(id: SampledId): number[] | null {
   const l = pieceLayout;
   if (!l?.pitches || l.preset !== current.id || l.slots.length <= l.count) return null;
+  // D2004: the Atlas mixer moves instruments between voices: every pitch.
+  if (voiceMix && voiceMix.preset === current.id) return null;
   const out = new Set<number>();
   l.slots.forEach(([pid], seat) => {
     const p: Patch = PATCHES[pid];
@@ -244,14 +248,53 @@ const byOf = (voice: number, count: number) => {
   return vs ? vs[Math.min(voice, vs.length - 1)] : null;
 };
 
-/** A voice's patch in the ensemble now, or null for the classic chip sound. */
+/**
+ * D2004, the Atlas LISTEN tab's per-voice mixer: for one sound and one number of voices, each voice's instruments
+ * (the first in the voice's own seat, the others with it in unison, as a continuo's parts: ContinuoPart.from -1, always);
+ * null for a voice keeps the sound's own. Only the Atlas page (src/atlas-listen) sets it: the game never does, so its sound is unchanged.
+ */
+let voiceMix: { preset: string; count: number; voices: readonly (readonly PatchId[] | null)[] } | null = null;
+const MIX_PATCHES = new Map<string, Patch>();
+export function setVoiceMix(m: { preset: string; count: number; voices: readonly (readonly PatchId[] | null)[] } | null): void {
+  voiceMix = m;
+  MIX_PATCHES.clear();
+}
+export const voiceMixNow = () => voiceMix;
+const mixOf = (voice: number, count: number): readonly PatchId[] | null => {
+  const m = voiceMix;
+  if (!m || m.preset !== current.id || m.count !== count) return null;
+  const vs = m.voices[voice];
+  return vs && vs.length ? vs : null;
+};
+/** The mixer's instrument for a voice: one alone is the patch itself; more, the first alone (doublingPatch) with the others joined. */
+function mixPatch(ids: readonly PatchId[]): Patch {
+  if (ids.length === 1) return PATCHES[ids[0]];
+  const key = ids.join("+");
+  let p = MIX_PATCHES.get(key);
+  if (!p) {
+    const { sub: _s, under: _u, ...main } = doublingPatch(ids[0]);
+    p = { ...main, continuo: ids.slice(1).map((id) => ({ patch: doublingPatch(id), level: MIX_DOUBLE_LEVEL, from: -1 })) } as Patch;
+    MIX_PATCHES.set(key, p);
+  }
+  return p;
+}
+/** An instrument joining a voice in the mixer: a little under the voice's own (two in unison sound louder than one). */
+export const MIX_DOUBLE_LEVEL = 0.8;
 /** D576: a voice's instrument (its patch's id) in the ensemble now, or null (the classic chip). */
 export function patchIdFor(voice: number, count: number): PatchId | null {
+  const mx = mixOf(voice, count);
+  return mx ? mx[0] : ownPatchIdFor(voice, count);
+}
+/** D2004: a voice's instrument on the sound itself (the Atlas mixer's apart). */
+export function ownPatchIdFor(voice: number, count: number): PatchId | null {
   const by = byOf(voice, count);
   if (by) return by[0];
   return current.slots ? current.slots[slotOf(voice, count)] : null;
 }
+/** A voice's patch in the ensemble now, or null for the classic chip sound. */
 export function patchFor(voice: number, count: number): Patch | null {
+  const mx = mixOf(voice, count);
+  if (mx) return mixPatch(mx);
   const by = byOf(voice, count);
   if (by) return PATCHES[by[0]];
   return current.slots ? PATCHES[current.slots[slotOf(voice, count)]] : null;

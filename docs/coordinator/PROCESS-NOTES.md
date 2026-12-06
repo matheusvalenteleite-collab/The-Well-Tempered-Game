@@ -2,6 +2,10 @@
 
 Coordination and process items the owner gave on 4 Dec 2026; they concern how the sessions work, not the game. Moved verbatim from the old BACKLOG (the full old file is in docs/BACKLOG-ARCHIVE.md under "Archived 6 Dec 2026"). Status on 6 Dec: the board is a plain information page (v12) and its professionals are parked; the Opus cap of two stands (CLAUDE.md); the 5-hour timing is logged in USAGE-LOG.md.
 
+## Standing (deploy checklist, 6 December 2026)
+
+Every deploy rebuilds Atlas LISTEN (`npm run atlas:listen && npm run atlas`) and republishes it (coordinator, 6 Dec; also in CLAUDE.md's merge checks).
+
 ## To do (Process, high): the 5-hour limit's timing, for the token-usage audits (owner, 4 December 2026)
 
 The owner, 4 December: "At 18:05 we were at 57% of the 5-hour limit, an hour after it started (~17:00). Highly relevant for the token-usage audits." Logged in docs/coordinator/USAGE-LOG.md.
