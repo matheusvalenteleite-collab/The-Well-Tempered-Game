@@ -45,6 +45,10 @@ export const BRIGHT_SLACK_DB = 1.5;
 export const BRIGHT_MAX_DB = 3;
 /** For the measurement (scan.cjs): raw, nothing of the balance applied; `soloRaw` (D851) the solo pieces' player at 0 dB alone. */
 export const BALANCE = { raw: false, soloRaw: false };
+/** LIFT STUDY (listening-page renders only; the game never changes these): the entry lift's decibels, mutable. */
+export const ENTRY = { player: PLAYER_ENTRY_DB, band: BAND_ENTRY_DB };
+/** LIFT STUDY, version D (the performer's lift: time and touch at each entry; off in the game). */
+export const PERF = { on: false, clearMs: 40, clearCap: 0.25, detachFrac: 0.1, detachMaxMs: 50, earlyMs: 25 };
 
 /** A piece's balance on a sound: per voice the band's trim `t`, the player's level `l`, the player's tone `h` (dB). */
 export interface Balance {
@@ -103,7 +107,7 @@ export function playerToneDb(id: string, sound: string, voice: number, count: nu
 /** A subject note's lift (a gain): the player's PLAYER_ENTRY_DB; the band's BAND_ENTRY_DB, none where Busoni's palette brings it out. */
 export function entryGain(player: boolean, busoniEntryDb = 0): number {
   if (BALANCE.raw) return 1;
-  const db = player ? PLAYER_ENTRY_DB : busoniEntryDb > 0 ? 0 : BAND_ENTRY_DB;
+  const db = player ? ENTRY.player : busoniEntryDb > 0 ? 0 : ENTRY.band;
   return 10 ** (db / 20);
 }
 

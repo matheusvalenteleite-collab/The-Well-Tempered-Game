@@ -1,0 +1,1762 @@
+{
+ "ok": true,
+ "fugues": [
+  {
+   "id": "wtc2f18",
+   "name": "WTC II, Fugue in G-sharp minor (BWV 887)",
+   "player": 1,
+   "fails": [],
+   "notes": [],
+   "secs": 32.1,
+   "entries": [
+    {
+     "voice": 0,
+     "form": "subject",
+     "bar": 1,
+     "player": false,
+     "whole": true,
+     "headIn": true,
+     "headAt": 0.75,
+     "notes": 27
+    },
+    {
+     "voice": 1,
+     "form": "answer",
+     "bar": 5,
+     "player": true,
+     "whole": true,
+     "headIn": true,
+     "headAt": 9.42,
+     "notes": 30
+    },
+    {
+     "voice": 2,
+     "form": "subject",
+     "bar": 13,
+     "player": false,
+     "whole": false,
+     "headIn": true,
+     "headAt": 26.77,
+     "notes": 12
+    }
+   ],
+   "check1": {
+    "A": {
+     "written": 111,
+     "sent": 111,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "B": {
+     "written": 111,
+     "sent": 111,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "C": {
+     "written": 111,
+     "sent": 111,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "D": {
+     "written": 111,
+     "sent": 111,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    }
+   },
+   "levels": {
+    "B": {
+     "player": {
+      "n": 30,
+      "median": 2,
+      "min": 2,
+      "max": 2
+     },
+     "band": {
+      "n": 39,
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "other": {
+      "n": 42,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    },
+    "C": {
+     "player": {
+      "n": 30,
+      "median": 2,
+      "min": 2,
+      "max": 2
+     },
+     "band": {
+      "n": 39,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "other": {
+      "n": 42,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    },
+    "D": {
+     "player": {
+      "n": 30,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "band": {
+      "n": 39,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "other": {
+      "n": 42,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    }
+   },
+   "perEntry": [
+    {
+     "voice": 0,
+     "bar": 1,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 1,
+     "bar": 5,
+     "form": "answer",
+     "player": true,
+     "B": 2,
+     "C": 2
+    },
+    {
+     "voice": 2,
+     "bar": 13,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    }
+   ],
+   "check4": {
+    "changedNotes": 11,
+    "farFromEntries": [],
+    "farN": 0,
+    "earlyMs": {
+     "n": 2,
+     "max": 25
+    },
+    "shortenedMs": {
+     "n": 9,
+     "max": 50
+    }
+   },
+   "check5": {
+    "cuts": 81,
+    "outsideMaxAbsDiff": 0,
+    "changedRmsDbRelA": -26,
+    "cutDepthDb": {
+     "n": 3,
+     "median": -2.02,
+     "min": -2.05,
+     "max": -2.01
+    },
+    "octaveAndHalfAwayDb": -0.04,
+    "lowestVoiceUncut": 2
+   },
+   "check6": {
+    "s0": {
+     "notes": 55,
+     "clear": 55,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s1": {
+     "notes": 44,
+     "clear": 44,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s2": {
+     "notes": 12,
+     "clear": 12,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es0": {
+     "notes": 55,
+     "clear": 55,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es1": {
+     "notes": 44,
+     "clear": 44,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es2": {
+     "notes": 12,
+     "clear": 12,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    }
+   },
+   "check7": {
+    "s0": {
+     "all": {
+      "notes": 55,
+      "masked": 0,
+      "medianSepDb": 37
+     },
+     "subjectNotes": {
+      "notes": 27,
+      "masked": 0,
+      "medianSepDb": 200.8
+     },
+     "unisonsLeftOut": 0
+    },
+    "s1": {
+     "all": {
+      "notes": 44,
+      "masked": 0,
+      "medianSepDb": 59.9
+     },
+     "subjectNotes": {
+      "notes": 30,
+      "masked": 0,
+      "medianSepDb": 61.7
+     },
+     "unisonsLeftOut": 0
+    },
+    "s2": {
+     "all": {
+      "notes": 12,
+      "masked": 0,
+      "medianSepDb": 20.9
+     },
+     "subjectNotes": {
+      "notes": 12,
+      "masked": 0,
+      "medianSepDb": 20.9
+     },
+     "unisonsLeftOut": 0
+    },
+    "Es0": {
+     "all": {
+      "notes": 55,
+      "masked": 0,
+      "medianSepDb": 36.5
+     },
+     "subjectNotes": {
+      "notes": 27,
+      "masked": 0,
+      "medianSepDb": 200.8
+     },
+     "unisonsLeftOut": 0
+    },
+    "Es1": {
+     "all": {
+      "notes": 44,
+      "masked": 0,
+      "medianSepDb": 60.3
+     },
+     "subjectNotes": {
+      "notes": 30,
+      "masked": 0,
+      "medianSepDb": 62.8
+     },
+     "unisonsLeftOut": 0
+    },
+    "Es2": {
+     "all": {
+      "notes": 12,
+      "masked": 0,
+      "medianSepDb": 21.7
+     },
+     "subjectNotes": {
+      "notes": 12,
+      "masked": 0,
+      "medianSepDb": 21.7
+     },
+     "unisonsLeftOut": 0
+    }
+   }
+  },
+  {
+   "id": "wtc1f02",
+   "name": "WTC I, Fugue in C minor (BWV 847)",
+   "player": 1,
+   "fails": [],
+   "notes": [],
+   "secs": 32.6,
+   "entries": [
+    {
+     "voice": 0,
+     "form": "subject",
+     "bar": 11,
+     "player": false,
+     "whole": true,
+     "headIn": true,
+     "headAt": 4.61,
+     "notes": 20
+    },
+    {
+     "voice": 1,
+     "form": "answer",
+     "bar": 15,
+     "player": true,
+     "whole": true,
+     "headIn": true,
+     "headAt": 18.32,
+     "notes": 20
+    }
+   ],
+   "check1": {
+    "A": {
+     "written": 251,
+     "sent": 251,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "B": {
+     "written": 251,
+     "sent": 251,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "C": {
+     "written": 251,
+     "sent": 251,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "D": {
+     "written": 251,
+     "sent": 251,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    }
+   },
+   "levels": {
+    "B": {
+     "player": {
+      "n": 20,
+      "median": 2,
+      "min": 2,
+      "max": 2
+     },
+     "band": {
+      "n": 20,
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "other": {
+      "n": 211,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    },
+    "C": {
+     "player": {
+      "n": 20,
+      "median": 2,
+      "min": 2,
+      "max": 2
+     },
+     "band": {
+      "n": 20,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "other": {
+      "n": 211,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    },
+    "D": {
+     "player": {
+      "n": 20,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "band": {
+      "n": 20,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "other": {
+      "n": 211,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    }
+   },
+   "perEntry": [
+    {
+     "voice": 0,
+     "bar": 11,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 1,
+     "bar": 15,
+     "form": "answer",
+     "player": true,
+     "B": 2,
+     "C": 2
+    }
+   ],
+   "check4": {
+    "changedNotes": 26,
+    "farFromEntries": [],
+    "farN": 0,
+    "earlyMs": {
+     "n": 1,
+     "max": 25
+    },
+    "shortenedMs": {
+     "n": 25,
+     "max": 42.9
+    }
+   },
+   "check5": {
+    "cuts": 40,
+    "outsideMaxAbsDiff": 0,
+    "changedRmsDbRelA": -25.9,
+    "cutDepthDb": {
+     "n": 26,
+     "median": -1.99,
+     "min": -2.59,
+     "max": -1.64
+    },
+    "octaveAndHalfAwayDb": -0.04,
+    "lowestVoiceUncut": 2
+   },
+   "check6": {
+    "s0": {
+     "notes": 91,
+     "clear": 91,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s1": {
+     "notes": 77,
+     "clear": 77,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s2": {
+     "notes": 83,
+     "clear": 81,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "39@4.18 rank 17",
+      "46@23.68 rank 3"
+     ]
+    },
+    "Es0": {
+     "notes": 91,
+     "clear": 91,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es1": {
+     "notes": 77,
+     "clear": 77,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es2": {
+     "notes": 83,
+     "clear": 81,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "39@4.18 rank 17",
+      "46@23.68 rank 3"
+     ]
+    }
+   },
+   "check7": {
+    "s0": {
+     "all": {
+      "notes": 91,
+      "masked": 0,
+      "medianSepDb": 25.1
+     },
+     "subjectNotes": {
+      "notes": 20,
+      "masked": 0,
+      "medianSepDb": 28.3
+     },
+     "unisonsLeftOut": 0
+    },
+    "s1": {
+     "all": {
+      "notes": 77,
+      "masked": 1,
+      "medianSepDb": 19.3
+     },
+     "subjectNotes": {
+      "notes": 20,
+      "masked": 1,
+      "medianSepDb": 25.5
+     },
+     "unisonsLeftOut": 0
+    },
+    "s2": {
+     "all": {
+      "notes": 83,
+      "masked": 2,
+      "medianSepDb": 14.2
+     },
+     "subjectNotes": {
+      "notes": 0,
+      "masked": 0,
+      "medianSepDb": null
+     },
+     "unisonsLeftOut": 0
+    },
+    "Es0": {
+     "all": {
+      "notes": 91,
+      "masked": 0,
+      "medianSepDb": 24.7
+     },
+     "subjectNotes": {
+      "notes": 20,
+      "masked": 0,
+      "medianSepDb": 28.4
+     },
+     "unisonsLeftOut": 0
+    },
+    "Es1": {
+     "all": {
+      "notes": 77,
+      "masked": 1,
+      "medianSepDb": 19.3
+     },
+     "subjectNotes": {
+      "notes": 20,
+      "masked": 1,
+      "medianSepDb": 26
+     },
+     "unisonsLeftOut": 0
+    },
+    "Es2": {
+     "all": {
+      "notes": 83,
+      "masked": 2,
+      "medianSepDb": 14.2
+     },
+     "subjectNotes": {
+      "notes": 0,
+      "masked": 0,
+      "medianSepDb": null
+     },
+     "unisonsLeftOut": 0
+    }
+   }
+  },
+  {
+   "id": "wtc1f06",
+   "name": "WTC I, Fugue in D minor (BWV 851)",
+   "player": 1,
+   "fails": [],
+   "notes": [],
+   "secs": 30.2,
+   "entries": [
+    {
+     "voice": 0,
+     "form": "subject",
+     "bar": 1,
+     "player": false,
+     "whole": true,
+     "headIn": true,
+     "headAt": 1.28,
+     "notes": 19
+    },
+    {
+     "voice": 1,
+     "form": "answer",
+     "bar": 3,
+     "player": true,
+     "whole": true,
+     "headIn": true,
+     "headAt": 7.59,
+     "notes": 19
+    },
+    {
+     "voice": 2,
+     "form": "subject",
+     "bar": 6,
+     "player": false,
+     "whole": true,
+     "headIn": true,
+     "headAt": 17.07,
+     "notes": 19
+    },
+    {
+     "voice": 0,
+     "form": "subject",
+     "bar": 8,
+     "player": false,
+     "whole": false,
+     "headIn": true,
+     "headAt": 23.38,
+     "notes": 11
+    }
+   ],
+   "check1": {
+    "A": {
+     "written": 121,
+     "sent": 154,
+     "ornamentExtras": 36,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 3
+    },
+    "B": {
+     "written": 121,
+     "sent": 154,
+     "ornamentExtras": 36,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 3
+    },
+    "C": {
+     "written": 121,
+     "sent": 154,
+     "ornamentExtras": 36,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 3
+    },
+    "D": {
+     "written": 121,
+     "sent": 154,
+     "ornamentExtras": 36,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 3
+    }
+   },
+   "levels": {
+    "B": {
+     "player": {
+      "n": 19,
+      "median": 2,
+      "min": 2,
+      "max": 2
+     },
+     "band": {
+      "n": 46,
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "other": {
+      "n": 53,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    },
+    "C": {
+     "player": {
+      "n": 19,
+      "median": 2,
+      "min": 2,
+      "max": 2
+     },
+     "band": {
+      "n": 46,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "other": {
+      "n": 53,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    },
+    "D": {
+     "player": {
+      "n": 19,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "band": {
+      "n": 46,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "other": {
+      "n": 53,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    }
+   },
+   "perEntry": [
+    {
+     "voice": 0,
+     "bar": 1,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 1,
+     "bar": 3,
+     "form": "answer",
+     "player": true,
+     "B": 2,
+     "C": 2
+    },
+    {
+     "voice": 2,
+     "bar": 6,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 0,
+     "bar": 8,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    }
+   ],
+   "check4": {
+    "changedNotes": 27,
+    "farFromEntries": [],
+    "farN": 0,
+    "earlyMs": {
+     "n": 3,
+     "max": 25
+    },
+    "shortenedMs": {
+     "n": 24,
+     "max": 50
+    }
+   },
+   "check5": {
+    "cuts": 87,
+    "outsideMaxAbsDiff": 0,
+    "changedRmsDbRelA": -25.5,
+    "cutDepthDb": {
+     "n": 39,
+     "median": -2.07,
+     "min": -2.41,
+     "max": -1.22
+    },
+    "octaveAndHalfAwayDb": -0.04,
+    "lowestVoiceUncut": 2
+   },
+   "check6": {
+    "s0": {
+     "notes": 54,
+     "clear": 54,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s1": {
+     "notes": 37,
+     "clear": 37,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s2": {
+     "notes": 27,
+     "clear": 27,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es0": {
+     "notes": 54,
+     "clear": 54,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es1": {
+     "notes": 37,
+     "clear": 37,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es2": {
+     "notes": 27,
+     "clear": 27,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    }
+   },
+   "check7": {
+    "s0": {
+     "all": {
+      "notes": 54,
+      "masked": 0,
+      "medianSepDb": 39.4
+     },
+     "subjectNotes": {
+      "notes": 28,
+      "masked": 0,
+      "medianSepDb": 41.4
+     },
+     "unisonsLeftOut": 0
+    },
+    "s1": {
+     "all": {
+      "notes": 37,
+      "masked": 1,
+      "medianSepDb": 26
+     },
+     "subjectNotes": {
+      "notes": 19,
+      "masked": 0,
+      "medianSepDb": 37.9
+     },
+     "unisonsLeftOut": 0
+    },
+    "s2": {
+     "all": {
+      "notes": 27,
+      "masked": 0,
+      "medianSepDb": 19.7
+     },
+     "subjectNotes": {
+      "notes": 18,
+      "masked": 0,
+      "medianSepDb": 21.6
+     },
+     "unisonsLeftOut": 0
+    },
+    "Es0": {
+     "all": {
+      "notes": 54,
+      "masked": 0,
+      "medianSepDb": 39.3
+     },
+     "subjectNotes": {
+      "notes": 28,
+      "masked": 0,
+      "medianSepDb": 41.8
+     },
+     "unisonsLeftOut": 0
+    },
+    "Es1": {
+     "all": {
+      "notes": 37,
+      "masked": 1,
+      "medianSepDb": 26.1
+     },
+     "subjectNotes": {
+      "notes": 19,
+      "masked": 0,
+      "medianSepDb": 39
+     },
+     "unisonsLeftOut": 0
+    },
+    "Es2": {
+     "all": {
+      "notes": 27,
+      "masked": 0,
+      "medianSepDb": 20.2
+     },
+     "subjectNotes": {
+      "notes": 18,
+      "masked": 0,
+      "medianSepDb": 23.5
+     },
+     "unisonsLeftOut": 0
+    }
+   }
+  },
+  {
+   "id": "wtc1f01",
+   "name": "WTC I, Fugue in C major (BWV 846)",
+   "player": 2,
+   "fails": [],
+   "notes": [],
+   "secs": 36,
+   "entries": [
+    {
+     "voice": 1,
+     "form": "subject",
+     "bar": 1,
+     "player": false,
+     "whole": true,
+     "headIn": true,
+     "headAt": 1.36,
+     "notes": 14
+    },
+    {
+     "voice": 0,
+     "form": "answer",
+     "bar": 2,
+     "player": false,
+     "whole": true,
+     "headIn": true,
+     "headAt": 8.71,
+     "notes": 14
+    },
+    {
+     "voice": 2,
+     "form": "answer",
+     "bar": 4,
+     "player": true,
+     "whole": true,
+     "headIn": true,
+     "headAt": 16.06,
+     "notes": 14
+    },
+    {
+     "voice": 3,
+     "form": "subject",
+     "bar": 5,
+     "player": false,
+     "whole": true,
+     "headIn": true,
+     "headAt": 23.4,
+     "notes": 14
+    },
+    {
+     "voice": 0,
+     "form": "subject",
+     "bar": 7,
+     "player": false,
+     "whole": false,
+     "headIn": true,
+     "headAt": 30.75,
+     "notes": 8
+    },
+    {
+     "voice": 2,
+     "form": "answer",
+     "bar": 7,
+     "player": true,
+     "whole": false,
+     "headIn": true,
+     "headAt": 31.97,
+     "notes": 6
+    }
+   ],
+   "check1": {
+    "A": {
+     "written": 157,
+     "sent": 157,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "B": {
+     "written": 157,
+     "sent": 157,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "C": {
+     "written": 157,
+     "sent": 157,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "D": {
+     "written": 157,
+     "sent": 157,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    }
+   },
+   "levels": {
+    "B": {
+     "player": {
+      "n": 20,
+      "median": 2,
+      "min": 2,
+      "max": 2
+     },
+     "band": {
+      "n": 50,
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "other": {
+      "n": 87,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    },
+    "C": {
+     "player": {
+      "n": 20,
+      "median": 2,
+      "min": 2,
+      "max": 2
+     },
+     "band": {
+      "n": 50,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "other": {
+      "n": 87,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    },
+    "D": {
+     "player": {
+      "n": 20,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "band": {
+      "n": 50,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "other": {
+      "n": 87,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    }
+   },
+   "perEntry": [
+    {
+     "voice": 1,
+     "bar": 1,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 0,
+     "bar": 2,
+     "form": "answer",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 2,
+     "bar": 4,
+     "form": "answer",
+     "player": true,
+     "B": 2,
+     "C": 2
+    },
+    {
+     "voice": 3,
+     "bar": 5,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 0,
+     "bar": 7,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 2,
+     "bar": 7,
+     "form": "answer",
+     "player": true,
+     "B": 2,
+     "C": 2
+    }
+   ],
+   "check4": {
+    "changedNotes": 58,
+    "farFromEntries": [],
+    "farN": 0,
+    "earlyMs": {
+     "n": 4,
+     "max": 25
+    },
+    "shortenedMs": {
+     "n": 54,
+     "max": 50
+    }
+   },
+   "check5": {
+    "cuts": 154,
+    "outsideMaxAbsDiff": 0,
+    "changedRmsDbRelA": -25.7,
+    "cutDepthDb": {
+     "n": 55,
+     "median": -1.99,
+     "min": -3.23,
+     "max": -1.36
+    },
+    "octaveAndHalfAwayDb": -0.04,
+    "lowestVoiceUncut": 3
+   },
+   "check6": {
+    "s0": {
+     "notes": 53,
+     "clear": 53,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s1": {
+     "notes": 48,
+     "clear": 48,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s2": {
+     "notes": 31,
+     "clear": 31,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s3": {
+     "notes": 25,
+     "clear": 25,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es0": {
+     "notes": 53,
+     "clear": 53,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es1": {
+     "notes": 48,
+     "clear": 48,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es2": {
+     "notes": 31,
+     "clear": 31,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es3": {
+     "notes": 25,
+     "clear": 25,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    }
+   },
+   "check7": {
+    "s0": {
+     "all": {
+      "notes": 52,
+      "masked": 1,
+      "medianSepDb": 27.2
+     },
+     "subjectNotes": {
+      "notes": 22,
+      "masked": 1,
+      "medianSepDb": 31.6
+     },
+     "unisonsLeftOut": 1
+    },
+    "s1": {
+     "all": {
+      "notes": 46,
+      "masked": 1,
+      "medianSepDb": 34.8
+     },
+     "subjectNotes": {
+      "notes": 14,
+      "masked": 0,
+      "medianSepDb": 200.5
+     },
+     "unisonsLeftOut": 2
+    },
+    "s2": {
+     "all": {
+      "notes": 30,
+      "masked": 1,
+      "medianSepDb": 16.3
+     },
+     "subjectNotes": {
+      "notes": 19,
+      "masked": 0,
+      "medianSepDb": 16.3
+     },
+     "unisonsLeftOut": 1
+    },
+    "s3": {
+     "all": {
+      "notes": 25,
+      "masked": 1,
+      "medianSepDb": 16.6
+     },
+     "subjectNotes": {
+      "notes": 14,
+      "masked": 1,
+      "medianSepDb": 15.5
+     },
+     "unisonsLeftOut": 0
+    },
+    "Es0": {
+     "all": {
+      "notes": 52,
+      "masked": 0,
+      "medianSepDb": 27.5
+     },
+     "subjectNotes": {
+      "notes": 22,
+      "masked": 0,
+      "medianSepDb": 30.4
+     },
+     "unisonsLeftOut": 1
+    },
+    "Es1": {
+     "all": {
+      "notes": 46,
+      "masked": 1,
+      "medianSepDb": 34.4
+     },
+     "subjectNotes": {
+      "notes": 14,
+      "masked": 0,
+      "medianSepDb": 200.5
+     },
+     "unisonsLeftOut": 2
+    },
+    "Es2": {
+     "all": {
+      "notes": 30,
+      "masked": 1,
+      "medianSepDb": 17.5
+     },
+     "subjectNotes": {
+      "notes": 19,
+      "masked": 0,
+      "medianSepDb": 17.5
+     },
+     "unisonsLeftOut": 1
+    },
+    "Es3": {
+     "all": {
+      "notes": 25,
+      "masked": 0,
+      "medianSepDb": 17.9
+     },
+     "subjectNotes": {
+      "notes": 14,
+      "masked": 0,
+      "medianSepDb": 16.4
+     },
+     "unisonsLeftOut": 0
+    }
+   }
+  },
+  {
+   "id": "wtc1f20",
+   "name": "WTC I, Fugue in A minor (BWV 865)",
+   "player": 2,
+   "fails": [],
+   "notes": [],
+   "secs": 32.6,
+   "entries": [
+    {
+     "voice": 3,
+     "form": "subject",
+     "bar": 8,
+     "player": false,
+     "whole": false,
+     "headIn": false,
+     "headAt": 0.75,
+     "notes": 14
+    },
+    {
+     "voice": 2,
+     "form": "answer",
+     "bar": 11,
+     "player": true,
+     "whole": true,
+     "headIn": true,
+     "headAt": 4.61,
+     "notes": 31
+    },
+    {
+     "voice": 0,
+     "form": "subject",
+     "bar": 14,
+     "player": false,
+     "whole": true,
+     "headIn": true,
+     "headAt": 16.61,
+     "notes": 37
+    },
+    {
+     "voice": 1,
+     "form": "subject",
+     "bar": 17,
+     "player": false,
+     "whole": true,
+     "headIn": true,
+     "headAt": 26.89,
+     "notes": 10
+    },
+    {
+     "voice": 2,
+     "form": "subject",
+     "bar": 18,
+     "player": true,
+     "whole": false,
+     "headIn": true,
+     "headAt": 28.61,
+     "notes": 9
+    }
+   ],
+   "check1": {
+    "A": {
+     "written": 259,
+     "sent": 259,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "B": {
+     "written": 259,
+     "sent": 259,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "C": {
+     "written": 259,
+     "sent": 259,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    },
+    "D": {
+     "written": 259,
+     "sent": 259,
+     "ornamentExtras": 0,
+     "stray": 0,
+     "missing": 0,
+     "playedAsTrill": 0
+    }
+   },
+   "levels": {
+    "B": {
+     "player": {
+      "n": 40,
+      "median": 2,
+      "min": 2,
+      "max": 2
+     },
+     "band": {
+      "n": 61,
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "other": {
+      "n": 158,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    },
+    "C": {
+     "player": {
+      "n": 40,
+      "median": 2,
+      "min": 2,
+      "max": 2
+     },
+     "band": {
+      "n": 61,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "other": {
+      "n": 158,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    },
+    "D": {
+     "player": {
+      "n": 40,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "band": {
+      "n": 61,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "other": {
+      "n": 158,
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "otherFieldDiffs": 0
+    }
+   },
+   "perEntry": [
+    {
+     "voice": 3,
+     "bar": 8,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 2,
+     "bar": 11,
+     "form": "answer",
+     "player": true,
+     "B": 2,
+     "C": 2
+    },
+    {
+     "voice": 0,
+     "bar": 14,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 1,
+     "bar": 17,
+     "form": "subject",
+     "player": false,
+     "B": 1,
+     "C": 0
+    },
+    {
+     "voice": 2,
+     "bar": 18,
+     "form": "subject",
+     "player": true,
+     "B": 2,
+     "C": 2
+    }
+   ],
+   "check4": {
+    "changedNotes": 47,
+    "farFromEntries": [],
+    "farN": 0,
+    "earlyMs": {
+     "n": 2,
+     "max": 25
+    },
+    "shortenedMs": {
+     "n": 45,
+     "max": 50
+    }
+   },
+   "check5": {
+    "cuts": 216,
+    "outsideMaxAbsDiff": 0,
+    "changedRmsDbRelA": -26.7,
+    "cutDepthDb": {
+     "n": 164,
+     "median": -2,
+     "min": -3.79,
+     "max": -1.26
+    },
+    "octaveAndHalfAwayDb": -0.04,
+    "lowestVoiceUncut": 3
+   },
+   "check6": {
+    "s0": {
+     "notes": 85,
+     "clear": 85,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s1": {
+     "notes": 50,
+     "clear": 50,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s2": {
+     "notes": 56,
+     "clear": 56,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "s3": {
+     "notes": 68,
+     "clear": 66,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "40@10.60 rank 12",
+      "38@27.76 rank 13"
+     ]
+    },
+    "Es0": {
+     "notes": 85,
+     "clear": 85,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es1": {
+     "notes": 50,
+     "clear": 50,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es2": {
+     "notes": 56,
+     "clear": 56,
+     "silent": 0,
+     "hissy": 0,
+     "bad": []
+    },
+    "Es3": {
+     "notes": 68,
+     "clear": 66,
+     "silent": 0,
+     "hissy": 0,
+     "bad": [
+      "40@10.60 rank 12",
+      "38@27.76 rank 13"
+     ]
+    }
+   },
+   "check7": {
+    "s0": {
+     "all": {
+      "notes": 83,
+      "masked": 0,
+      "medianSepDb": 22.6
+     },
+     "subjectNotes": {
+      "notes": 36,
+      "masked": 0,
+      "medianSepDb": 24.9
+     },
+     "unisonsLeftOut": 2
+    },
+    "s1": {
+     "all": {
+      "notes": 48,
+      "masked": 2,
+      "medianSepDb": 16.2
+     },
+     "subjectNotes": {
+      "notes": 10,
+      "masked": 0,
+      "medianSepDb": 24
+     },
+     "unisonsLeftOut": 2
+    },
+    "s2": {
+     "all": {
+      "notes": 53,
+      "masked": 4,
+      "medianSepDb": 11.6
+     },
+     "subjectNotes": {
+      "notes": 38,
+      "masked": 2,
+      "medianSepDb": 13.5
+     },
+     "unisonsLeftOut": 3
+    },
+    "s3": {
+     "all": {
+      "notes": 65,
+      "masked": 3,
+      "medianSepDb": 14
+     },
+     "subjectNotes": {
+      "notes": 14,
+      "masked": 0,
+      "medianSepDb": 18.6
+     },
+     "unisonsLeftOut": 3
+    },
+    "Es0": {
+     "all": {
+      "notes": 83,
+      "masked": 0,
+      "medianSepDb": 22.6
+     },
+     "subjectNotes": {
+      "notes": 36,
+      "masked": 0,
+      "medianSepDb": 25.1
+     },
+     "unisonsLeftOut": 2
+    },
+    "Es1": {
+     "all": {
+      "notes": 48,
+      "masked": 2,
+      "medianSepDb": 16.2
+     },
+     "subjectNotes": {
+      "notes": 10,
+      "masked": 0,
+      "medianSepDb": 24
+     },
+     "unisonsLeftOut": 2
+    },
+    "Es2": {
+     "all": {
+      "notes": 53,
+      "masked": 4,
+      "medianSepDb": 11.6
+     },
+     "subjectNotes": {
+      "notes": 38,
+      "masked": 2,
+      "medianSepDb": 14.1
+     },
+     "unisonsLeftOut": 3
+    },
+    "Es3": {
+     "all": {
+      "notes": 65,
+      "masked": 3,
+      "medianSepDb": 14.4
+     },
+     "subjectNotes": {
+      "notes": 14,
+      "masked": 0,
+      "medianSepDb": 18.8
+     },
+     "unisonsLeftOut": 3
+    }
+   }
+  }
+ ]
+}

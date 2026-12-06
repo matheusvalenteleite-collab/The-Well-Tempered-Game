@@ -1,0 +1,7 @@
+[
+ {"id":"wtc2f18","name":"WTC II, Fugue in G-sharp minor (BWV 887)","from":1,"to":14,"voices":3,"player":1},
+ {"id":"wtc1f02","name":"WTC I, Fugue in C minor (BWV 847)","from":10,"to":18,"voices":3,"player":1},
+ {"id":"wtc1f06","name":"WTC I, Fugue in D minor (BWV 851)","from":1,"to":9,"voices":3,"player":1},
+ {"id":"wtc1f01","name":"WTC I, Fugue in C major (BWV 846)","from":1,"to":7,"voices":4,"player":2},
+ {"id":"wtc1f20","name":"WTC I, Fugue in A minor (BWV 865)","from":10,"to":18,"voices":4,"player":2}
+]

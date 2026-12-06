@@ -18,7 +18,10 @@ const STEP = process.env.STEP || '';
 // the JSON's `preroll` says how much (sample 0 = tick 0 - preroll).
 const PREROLL = +(process.env.PREROLL || 0);
 // D1280: PRE=<js> runs in the page before the render (an async body; a trial's patch change for this render only, the game untouched).
-const PRE = process.env.PRE || '';
+// LIFT STUDY: LIFT_MODE=none|now|player|perf|carve sets the entry lift for this render only (player-lift.ts ENTRY, PERF); unset = the game as it is.
+// none: entries 0/0 dB; now: the game's (player 2, band 1); player: 2/0; perf (version D): 0/0 plus lift-perf.ts's time and touch; carve (version E): 0/0 (the cut is made offline, lift-study/carve.cjs).
+const LIFT_PRE = process.env.LIFT_MODE ? `const PL = await import('/src/touch/player-lift.ts'); const m = ${JSON.stringify(process.env.LIFT_MODE)}; if (m === 'now') { PL.ENTRY.player = 2; PL.ENTRY.band = 1; } else if (m === 'player') { PL.ENTRY.player = 2; PL.ENTRY.band = 0; } else if (m === 'none' || m === 'carve' || m === 'perf') { PL.ENTRY.player = 0; PL.ENTRY.band = 0; if (m === 'perf') PL.PERF.on = true; } else throw new Error('LIFT_MODE ' + m);\n` : '';
+const PRE = LIFT_PRE + (process.env.PRE || '');
 // D1308: PLAYER=<voice> plays that voice as the player (the demonstration's thumbs through the player's own path: CAPELLA's sung line);
 // BEND=1 with it pushes each of its notes held past 0.3 s (alternately darker and brighter, in, held, eased back: vox-bend.ts's demonstration).
 const PLAYER = process.env.PLAYER === undefined ? -1 : +process.env.PLAYER, BEND = !!process.env.BEND;
@@ -198,11 +201,16 @@ const INJECT = process.env.READING ? (() => {
       // shape: from soft (-0.5) to full (+1) and back, a messa di voce), shorter notes left at the line's level. BREATH_GEST=0: still thumbs.
       const BRL = process_breathline;
       const brState = BRL ? { i: 0, live: [], last: null, v: chipM.voicing(+BRL.voice, n0, true), notes: f.voices[+BRL.voice].filter((n) => n[0] >= from && n[0] < until) } : null;
+      if (brState) (window.__brDbg = { n: 0, max: -9, init: brState.notes.length });
       const brTick = () => { if (!brState) return; const S = brState, now = ac.currentTime;
         while (S.i < S.notes.length && g.timeAt(S.notes[S.i][0]) <= now + dt) {
           const [on, du, midi] = S.notes[S.i++], t0 = g.timeAt(on), t1 = g.timeAt(on + du), prev = S.last && Math.abs(S.last.t1 - t0) < 0.01 ? S.last : null;
           if (prev) for (const sd of prev.sds) sd.stop(t0);
-          const sd = g.touchNote(midi, t0, (t1 - t0) + 2, S.v, { lead: true, touch: 0.5, ...(prev ? { legato: true } : {}) });
+          let ex = { lead: true, touch: 0.5, ...(prev ? { legato: true } : {}) }, svp = null;
+          if (BRL.play) { svp = g.subj.shape(+BRL.voice, on, S.v); if (svp) ex = { ...ex, ...svp.play, level: (ex.level ?? 1) * (svp.play.level ?? 1) }; ex = g.balanced(ex, +BRL.voice, on); }
+          if (BRL.play) (window.__brDbg ??= { n: 0, max: -9 }).pl = [...(window.__brDbg.pl ?? []), [on, !!g.subj.cues.note(+BRL.voice, on), !!svp, ex.level ?? null]].slice(-400);
+          const sd = g.touchNote(midi, t0, (t1 - t0) + 2, S.v, ex);
+          if (svp) g.subj.layers(ch, svp.sn, midi, t0, t1 - t0, svp.v, ex.level ?? 1, true);
           const nt = { t0, t1, D: t1 - t0, sds: [sd], ended: false }; S.live.push(nt); S.last = nt; }
         for (const nt of S.live) { if (nt.ended) continue;
           const nextJoined = S.i < S.notes.length && Math.abs(g.timeAt(S.notes[S.i][0]) - nt.t1) < 0.01;
@@ -245,7 +253,7 @@ const INJECT = process.env.READING ? (() => {
       // D1382: SCORE=1 returns every line's written notes in the passage (`score[v]`; `fromS`: the clip's sample 0 on the recording's clock less PRE_S) (start and end in the clip's seconds, pitch): the machine check's truth.
       const score = window.__renderScore ? f.voices.map((vn) => vn.filter((n) => n[0] >= from && n[0] < until).map((n) => [g.timeAt(n[0]) - first + pre, g.timeAt(n[0] + n[1]) - first + pre, n[2]])) : null;
       return { brDbg: window.__brDbg ?? null, room: window.__roomDbg ?? null, bowDbg: window.__bowDbg, passes: window.__passes ?? null, turnSpot: window.__turnSpot ?? null, bowLen: blState ? blState.BOWM.BOW_LENGTH.mode : null, passAt: window.__passAt ?? null, bowLog: window.__bowLog ?? null, ...(score ? { score, player: voice, fromS: g.timeAt(from) - g.timeAt(0) - pre } : {}), ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), ...(window.__recInfo ? { rec: window.__recInfo } : {}), preroll: pre, sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
-    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND, PREROLL, process.env.BOW || '', process.env.BOWLINE ? { voice: process.env.BOWLINE, gest: process.env.BOWLINE_GEST === '1', pass: process.env.BOWLINE_PASS || '' } : null, process.env.BREATHLINE ? { voice: process.env.BREATHLINE, gest: process.env.BREATH_GEST !== '0' } : null]).catch((e) => ({ error: String(e) }));
+    }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND, PREROLL, process.env.BOW || '', process.env.BOWLINE ? { voice: process.env.BOWLINE, gest: process.env.BOWLINE_GEST === '1', pass: process.env.BOWLINE_PASS || '' } : null, process.env.BREATHLINE ? { voice: process.env.BREATHLINE, gest: process.env.BREATH_GEST !== '0' } : process.env.PLAYLINE ? { voice: process.env.PLAYLINE, gest: false, play: true } : null]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${key}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;
     fs.writeFileSync(`${outDir}/${key}.json`, JSON.stringify({...r, forced: !!force, unslim: UNSLIM}));

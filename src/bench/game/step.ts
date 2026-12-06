@@ -5,7 +5,8 @@ import { LATIN_SOUNDS, latinPlan } from "../../touch/latin-drums.ts";
 import { doublingPatch, doublingSeat, PATCHES, preset } from "../../touch/sound.ts";
 import { musicLive, type Play, voicing } from "../../touch/chip.ts";
 import { growthAt } from "../../touch/band-growth.ts";
-import { entryGain } from "../../touch/player-lift.ts";
+import { entryGain, PERF } from "../../touch/player-lift.ts";
+import { liftPerf } from "../../touch/lift-perf.ts";
 import { ORGAN_TRILL_PIECES, organistTrill, realiseHeld, trillPlan } from "../../touch/ornament-play.ts";
 /** D1164: an organist's trill note held this long (s) into the next (the keys passed finger to finger). */
 const TRILL_KEY_OVERLAP = 0.015;
@@ -215,8 +216,11 @@ export function step(self: ProtoGame): boolean {
     const hx = self.bandT ? self.bandT.crossing(n.on, n.on + n.dur * sh.hold) : -1;
     const ext = hx >= 0 ? self.bandT!.waitMaxS + 0.25 : 0;
     // D339: the band's shaped time (phrasing.ts RUBATO): a note let go before the next ends where it puts it.
-    const len = self.timeAt(n.on + n.dur * sh.hold) - self.timeAt(n.on) + sh.over + sh.stretch;
-    const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge);
+    const len0 = self.timeAt(n.on + n.dur * sh.hold) - self.timeAt(n.on) + sh.over + sh.stretch;
+    // LIFT STUDY (version D, off in the game): the performer's lift, time and touch at the subject's entries (lift-perf.ts).
+    const lp = PERF.on && !n.band ? liftPerf(self.f, self.subj.cues, (t) => self.timeAt(t), n.voice, n.on, len0) : null;
+    const len = lp ? len0 - lp.cutS + lp.earlyS : len0;
+    const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge - (lp?.earlyS ?? 0));
     // D213: the subject brighter and crisper, the others duller during an entry; the fugue's effect on the subject.
     const sv = self.subj.shape(n.voice, n.on, voicing(n.voice, self.f.voices.length, false));
     // D577: the sound's growth with the form (band-growth.ts: BACH BRASS veiled in the episodes, brighter and in a larger room toward the climax).
