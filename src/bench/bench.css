@@ -1044,7 +1044,7 @@
 .tb-stops-side .tg-piston-n { font-size: 8px; }
 .tb-stops-side.tb-consort { row-gap: 0; column-gap: 0; }
 .tb-consort .tg-piston { height: 46px; padding: 0 1px; border-width: 1px; border-radius: 3px; box-shadow: none; font-size: 9px; }
-/* D1979 (the owner: "Only the buttons"; D1954, legato study L3): buttons 46 px high (7 mm and more at 6.0 and 6.4 px/mm), the gaps folded into
+/* D2001 (the owner: "Only the buttons"; D1954, legato study L3): buttons 46 px high (7 mm and more at 6.0 and 6.4 px/mm), the gaps folded into
    them (none), and a 14 px guard band above the strip that takes a starting touch and plays nothing (a touch in or just over the strip never
    becomes a note or a counted stray). */
 .tb-consort-guard { grid-column: 1 / -1; grid-row: 1; height: 14px; pointer-events: auto; }

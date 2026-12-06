@@ -10,7 +10,7 @@ import { useEffect, useState, type PointerEvent as ReactPointerEvent } from "rea
 import { lang, tr } from "../i18n/index.ts";
 import { CONSORT_STOPS, chooseConsortStop, consortStop, consortStopLabel, hasConsortStops, onConsortStop, openConsortPiece, type ConsortStop } from "./consort-stops.ts";
 
-/** The feet's height (bench.css --tb-stop-rows, in 47 px rows): D1979's two rows of 46 px buttons (7 mm and more on both phones, no gaps) and the guard band above them (bench.css .tb-consort-guard, 14 px). */
+/** The feet's height (bench.css --tb-stop-rows, in 47 px rows): D2001's two rows of 46 px buttons (7 mm and more on both phones, no gaps) and the guard band above them (bench.css .tb-consort-guard, 14 px). */
 const CONSORT_ROWS = Math.round(((46 * 2 + 2 + 14) / 47) * 100) / 100;
 
 export function ConsortStops({ presetId, piece }: { presetId: string; piece: string }) {

@@ -34,7 +34,7 @@ test("wired at the bars' feet in a game, chosen on pointerdown, the pistons' flo
   assert.match(src("src/bench/bench.css"), /\.tb-consort \.tg-piston:nth-child\(n \+ 5\) \{ grid-column: span 3; \}/);
 });
 
-test("D1979: buttons 46 px (7 mm and more), no gaps, a guard band above the strip that takes a touch", () => {
+test("D2001: buttons 46 px (7 mm and more), no gaps, a guard band above the strip that takes a touch", () => {
   const css = src("src/bench/bench.css");
   assert.match(css, /\.tb-consort \.tg-piston \{ height: 46px;/);
   assert.match(css, /\.tb-stops-side\.tb-consort \{ row-gap: 0; column-gap: 0; \}/);
