@@ -9,7 +9,7 @@ const lufs = (args) => +/I:\s+(-?[\d.]+) LUFS/.exec(spawnSync('ffmpeg', ['-hide_
 fs.mkdirSync(outDir, { recursive: true });
 for (const id of (process.env.PIECES || 'bwv54-3 wtc1f16 wtc2f07').split(/[ ,]+/)) {
   const g = -20 - lufs([...raw, '-i', `${inDir}/${id}-A.f32`]);
-  for (const v of ['A', 'rain', 'tnk', 'ticket', 'together', 'daylife']) {
+  for (const v of (process.env.VARS || 'A rain tnk ticket together daylife').split(' ')) {
     const src = `${inDir}/${id}-${v}.f32`, secs = fs.statSync(src).size / 8 / 32000;
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...raw, '-i', src, '-af', `volume=${g.toFixed(2)}dB,alimiter=limit=0.891:attack=1:release=40:level=false,afade=t=out:st=${(secs - 1.2).toFixed(2)}:d=1.2`, '-b:a', '96k', `${outDir}/${id}-${v}.mp3`]);
   }

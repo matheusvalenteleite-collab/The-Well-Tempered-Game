@@ -13,7 +13,7 @@
 // 10th to the 90th percentile, dB: ghosts against accents), the share of energy by band (kick, toms, snare, cymbals).
 const fs = require('fs');
 const [dir, out] = process.argv.slice(2), SR = 32000;
-const V = ['A', 'rain', 'tnk', 'ticket', 'together', 'daylife'];
+const V = (process.env.VARS || 'A rain tnk ticket together daylife').split(' '); // A first; VARS='A together steady' for the steady page
 const rd = (k) => { const j = JSON.parse(fs.readFileSync(`${dir}/${k}.json`)); const b = fs.readFileSync(`${dir}/${k}.f32`); return { ...j, k, f: new Float32Array(b.buffer, b.byteOffset, b.length / 4) }; };
 const rms = (x) => { let s = 0; for (let i = 0; i < x.length; i++) s += x[i] * x[i]; return Math.sqrt(s / Math.max(1, x.length)); };
 const db = (v) => 20 * Math.log10(Math.max(v, 1e-9));

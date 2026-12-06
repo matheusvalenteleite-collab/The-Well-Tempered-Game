@@ -14,6 +14,10 @@
  *   ride's quavers, the backbeat solid; turnarounds and fills round the three toms.
  * - "together", COME TOGETHER (1969): laid back and deadened (the tea towel), the hat's "swish" open on the "and"; every
  *   second bar the last beat a sextuplet run from the snare down the three toms.
+ * - "steady", the owner's pick (6 Dec: COME TOGETHER "with a steadier beat and tom rolls much less often"): COME
+ *   TOGETHER's feel and fills, but its answer bar a groove (no run down the toms), the turnaround only every second
+ *   phrase, and a fill only where none came in the last six of the drummer's bars (a crash still marks every cadence):
+ *   about a third of the tom work. ABBEY ROAD's default.
  * - "daylife", A DAY IN THE LIFE (1967): the toms as a second melody: a soft off-beat hat, the floor tom on 2, the rack
  *   toms answering; every second bar a flammed tom phrase falling down the kit; fills that tumble.
  *
@@ -31,11 +35,12 @@
 import type { KitHit, KitPiece, RockForm } from "./rock-drums.ts";
 import { rand, seedOf } from "./drum-fills.ts";
 
-export type AbbeyDrums = "today" | "rain" | "tnk" | "ticket" | "together" | "daylife";
+export type AbbeyDrums = "today" | "rain" | "tnk" | "ticket" | "together" | "daylife" | "steady";
 export type PsychDrummer = Exclude<AbbeyDrums, "today">;
-export const ABBEY_DRUMS_VARIANTS: readonly AbbeyDrums[] = ["today", "rain", "tnk", "ticket", "together", "daylife"];
-/** Which drummer ABBEY ROAD's kit plays (the listening page's switch; the shipping default the owner's pick). */
-export const ABBEY_DRUMS: { variant: AbbeyDrums } = { variant: "today" };
+export const ABBEY_DRUMS_VARIANTS: readonly AbbeyDrums[] = ["today", "rain", "tnk", "ticket", "together", "daylife", "steady"];
+/** Which drummer ABBEY ROAD's kit plays: the owner's pick, COME TOGETHER steadied ("steady"; no switch in the game, the
+ * others kept for the listening pages only). */
+export const ABBEY_DRUMS: { variant: AbbeyDrums } = { variant: "steady" };
 
 /** A beat this long (s) or longer is two of the drummer's crotchets (the drummer between about 70 and 140 to the minute). */
 export const PSYCH_DOUBLE_FROM_S = 0.85;
@@ -76,6 +81,7 @@ export const PSYCH_KITS: Record<PsychDrummer, PsychKit> = {
   rain: { level: 0.84, phone: 1.25, send: 0.12, damp: { kick: 0.16, snare: 0.24, tomHigh: 0.42, tomLow: 0.5 }, bus: { ...BUS, makeupDb: 2.5 }, choke: true },
   tnk: { level: 0.84, phone: 1.25, send: 0.1, damp: { kick: 0.12, snare: 0.16, tomHigh: 0.3, tomLow: 0.4 }, bus: { ...BUS, threshold: -32, ratio: 8, attack: 0.004, release: 0.09, lowDb: -11, makeupDb: 0.5 }, choke: true },
   ticket: { level: 0.84, phone: 1.25, send: 0.1, damp: { kick: 0.18, snare: 0.3, tomHigh: 0.42, tomLow: 0.55, ride: 0.22 }, bus: { ...BUS, makeupDb: -0.5 }, choke: true },
+  steady: { level: 0.84, phone: 1.25, send: 0.05, damp: { kick: 0.12, snare: 0.15, tomHigh: 0.3, tomLow: 0.42 }, bus: { ...BUS, lowDb: -11, makeupDb: 3, shelfDb: -2 }, choke: true },
   together: { level: 0.84, phone: 1.25, send: 0.05, damp: { kick: 0.12, snare: 0.15, tomHigh: 0.3, tomLow: 0.42 }, bus: { ...BUS, lowDb: -11, makeupDb: 3, shelfDb: -2 }, choke: true },
   daylife: { level: 0.84, phone: 1.25, send: 0.1, damp: { kick: 0.14, snare: 0.2, tomHigh: 0.45, tomLow: 0.62 }, bus: { ...BUS, lowHz: 220, lowDb: -14, makeupDb: 4.4 }, choke: true },
 };
@@ -105,6 +111,10 @@ interface Drummer {
   final: string[];
   /** The episodes' backbeat on the cross-stick. */
   rim: boolean;
+  /** The turnaround every this many phrases (default 1). */
+  turnEvery?: number;
+  /** A fill only if none in the last this many of the drummer's bars (default 0: every landing). */
+  fillGapBars?: number;
 }
 
 const DRUMMERS: Record<PsychDrummer, Drummer> = {
@@ -162,6 +172,22 @@ const DRUMMERS: Record<PsychDrummer, Drummer> = {
     ],
     final: ["Sx Sg Sx Sg", "T1x T1x T1x T2x T2x T2x", "FLx FLx FLx FLx FLx FLx", "Sx T1x T2x FLx K+FLx FLX"],
     rim: true,
+  },
+  steady: {
+    a: { H: "x-s-x-x-x-s-x-x-", K: "X-------X-----x-", S: "----X----g--X--g" },
+    b: { H: "x-s-x-x-x-s-x-o-", K: "X-------X-x-----", S: "----X-------X--g" },
+    ca: { H: "x-xx-xx-xx-x", K: "X----xX-----", S: "---X--g--X--" },
+    cb: { H: "x-xx-xx-xx-o", K: "X----xX-x---", S: "---X-----X-g" },
+    turn: ["Sx T1x T1x T2x T2x FLx", "T1x T1x T2x FLx FLx FLx"],
+    fills: [
+      ["Sx . T1x T1x", "T2x T2x FLx FLx"],
+      ["Hx Sx Sx T1x T1x T2x", "T2x FLx FLx K+FLx FLx FLX"],
+      ["Sf . . Sg", "T1x T2x FLx ."],
+    ],
+    final: ["Sx Sg Sx Sg", "T1x T1x T1x T2x T2x T2x", "FLx FLx FLx FLx FLx FLx", "Sx T1x T2x FLx K+FLx FLX"],
+    rim: true,
+    turnEvery: 2,
+    fillGapBars: 6,
   },
   daylife: {
     a: { H: "--x---x---x---x-", K: "X-------x-----x-", FL: "----X------x----", T1: "--x-------------", T2: "-------x------x-", S: "------------x---" },
@@ -259,6 +285,9 @@ export function psychBeat(v: PsychDrummer, b: number, per: number, compound: boo
   const nFinal = 2 * nFill;
   const lands = landings(form, fugueBar);
   const eps = dlen / 4;
+  // The landings filled into: all, or (a steadier drummer) only those with none filled in the last fillGapBars bars.
+  const gap = (D.fillGapBars ?? 0) * size * dlen;
+  const filled = gap ? lands.filter(((last) => (L: number) => (L - last >= gap - eps ? ((last = L), true) : false))(-Infinity)) : lands;
   for (let j = 0; j < k; j++) {
     const s = tick + j * dlen;
     const g = barIdx * perD + b * k + j;
@@ -268,7 +297,7 @@ export function psychBeat(v: PsychDrummer, b: number, per: number, compound: boo
     const episode = form.episodes.some(([a, z]) => s >= a && s < z);
     const intro = s < form.intro - eps;
     const brk = form.moments.find((m) => m.kind === "break" && s >= m.from - eps && s < m.at - eps);
-    const into = lands.find((L) => L > s + eps && L - s <= nFill * dlen + eps);
+    const into = filled.find((L) => L > s + eps && L - s <= nFill * dlen + eps);
     const landing = lands.some((L) => Math.abs(L - s) < eps);
     const beatHits: KitHit[] = [];
     let fill = false;
@@ -295,7 +324,7 @@ export function psychBeat(v: PsychDrummer, b: number, per: number, compound: boo
       fill = true;
     } else {
       const bar = phrase % 2 === 1 ? (compound ? D.cb : D.b) : compound ? D.ca : D.a;
-      if (phrase === 3 && q === size - 1 && !episode && !intro) {
+      if (phrase === 3 && q === size - 1 && !episode && !intro && Math.floor(g / size / 4) % (D.turnEvery ?? 1) === (D.turnEvery ?? 1) - 1) {
         tokenBeat(pick(D.turn, seedOf(s, 41)), put);
         fill = true;
       } else if (intro) {
