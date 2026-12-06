@@ -1,0 +1,113 @@
+<title>Game Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE plain, for one reader who has lost the map of his own game
+   IDEA a programme booklet: first the house plan, then six short notes
+   PICTURE numbered stations of the tour, buttons drawn as small keys
+   COLOUR the review pages' paper and ink; brick rule marks a correction
+   TYPE EB Garamond for titles, Inter for text
+   LAYOUT one column: tour, then the answers, each ending in a tap */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#14130f);--ink:light-dark(#1b1a16,#ecebe5);--mute:light-dark(#6b685e,#a19d90);--rule:light-dark(#dedad0,#34322b);--card:light-dark(#ffffff,#1d1c17);--yes:light-dark(#2f7a46,#62c27f);--no:light-dark(#a8402c,#ec8a72);--open:light-dark(#cfcabd,#45423a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:600 clamp(32px,5vw,46px)/1.05 "EB Garamond",Georgia,serif;letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.tally{display:flex;gap:3px;height:34px;margin:0 0 8px}
+.tally i{flex:1;border-radius:2px;background:var(--open);cursor:pointer}
+.tally i.a{background:var(--yes)}.tally i.r{background:var(--no)}
+.counts{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:26px}
+.counts b{color:var(--ink);font-variant-numeric:tabular-nums}
+.status{font-size:13px;color:var(--mute);margin:-14px 0 22px}
+h2{font:600 24px/1.1 "EB Garamond",Georgia,serif;margin:30px 0 8px;padding-top:12px;border-top:1px solid var(--rule)}
+.item{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.num{font:600 14px/1.6 Inter,sans-serif;color:var(--mute);min-width:2.2em;font-variant-numeric:tabular-nums}
+.txt b{font-weight:600}
+.why{color:var(--mute);font-size:14px;margin-top:2px}
+.flag{display:inline-block;font-size:13px;color:var(--no);margin-left:6px}
+.acts{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.acts button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.acts button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.acts button.on.y{background:var(--yes);border-color:var(--yes);color:var(--bg)}
+.acts button.on.n{background:var(--no);border-color:var(--no);color:var(--bg)}
+.acts button.on.c{border-color:var(--ink)}
+.cbox{grid-column:2;display:none;margin-top:6px}
+.cbox.show{display:block}
+.cbox textarea{width:100%;min-height:64px;font:16px/1.4 Inter,sans-serif;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
+.cbox .saved{font-size:13px;color:var(--mute)}
+.sug{font-size:14px;margin-top:4px}.sug b{font-weight:600;color:var(--yes)}
+.note{font-size:13px;color:var(--mute);margin-top:30px}
+@media(max-width:600px){.acts button{flex:1}}
+
+.tour{counter-reset:st;margin:0;padding:0;list-style:none}
+.tour li{counter-increment:st;display:grid;grid-template-columns:2em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.tour li::before{content:counter(st);font:600 20px/1.2 "EB Garamond",Georgia,serif;color:var(--mute)}
+.k{font:500 12px/1 Inter,sans-serif;letter-spacing:.04em;border:1px solid var(--rule);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.box{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:15px}
+.ans h3{font:600 20px/1.25 "EB Garamond",Georgia,serif;margin:0 0 6px}
+.ans p{margin:6px 0}
+.lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-right:6px}
+.fix{border-left:3px solid var(--no);padding-left:10px}
+
+</style>
+<div class="wrap">
+<h1>Your game, explained</h1>
+<p class="lede">First a walk through the game as it stands, screen by screen. Then plain answers to the lines you asked about: band, room, trill (and your "spin"), f3 and f5. Where my earlier line was wrong, I say so. Each answer ends with one question to tap.</p>
+<div class="status" id="status">Connecting…</div>
+<h2>A walk through the game</h2>
+<p class="why">As on the live site (version 3.88), seen from a player's phone.</p>
+<ol class="tour">
+<li><div><b>The piece list</b> (first screen). <span class='k'>BEGIN</span> starts Glenn's lessons; then the collection tabs (WTC Book I, WTC Book II, The Art of Fugue, Inventions and Sinfonias, Goldberg Variations), the language, <span class='k'>SETTINGS</span>, <span class='k'>HOW TO PLAY</span> and <span class='k'>NEW</span> (what changed).</div></li>
+<li><div><b>The piece card</b> (after you tap a piece). Its picture, the <span class='k'>PRELUDE</span>/<span class='k'>FUGUE</span> switch, how many voices, your best score, <span class='k'>YOUR VOICE</span> (the line you play), the tempo, <span class='k'>SOUND</span> (the instrument picker), <span class='k'>HEAR THE SUBJECT</span>, <span class='k'>DRUMS</span>, <span class='k'>PLAY</span>, and your saved performances.</div></li>
+<li><div><b>The sound picker</b>. About 26 sounds: chips and synths (CLASSIC CHIP, GAME BOY, SWITCHED-ON, TOMITA…), keyboards (HARPSICHORD, PIANO, PIPE ORGAN), voices, and bands (STRING CONSORT, BAROQUE BAND, ZELENKA TRIO, BACH BRASS, JAZZ QUARTET, SALSA, CHORINHO, BOSSA NOVA, FLUTE &amp; HARP, ORCHESTRA &amp; ORGAN, the Beatles and Berlin styles). For players it opens on a fugue only after an A or B on it.</div></li>
+<li><div><b>Playing</b>. Your line runs between two thumb bars at the sides; you pass it from thumb to thumb. The band plays the other voices. Sway shapes loudness and colour; a shake makes ornaments.</div></li>
+<li><div><b>The result</b>. Score and grade, stars to rate the run, <span class='k'>SAVE THIS PERFORMANCE</span>, <span class='k'>COPY REPORT</span>, then <span class='k'>AGAIN</span> or <span class='k'>NEXT</span>. (Saving will be hidden, as you decided.)</div></li>
+<li><div><b>Settings</b>. Language, volume, stage, canons and fugues, world sounds, pistons, a headphone timing check, install as an app.</div></li>
+</ol>
+<div class="box"><b>Only on your phone</b> (the unlocked developer view): <span class='k'>TOOLS</span> (the practice loops, below), the MORE BACH and CHORALES tabs, the "unlocked" section in Settings, and some test sounds. Players never see these, so on your phone you are seeing two games at once.</div>
+<h2>The answers</h2>
+<div id="list"><div class="item ans" id="it-band"><div class="txt"><h3>Band: what the band does in the loudness lesson</h3><p>In the lesson <i>Loud and soft</i>, the band plays a little louder when you play loud and a little softer when you play soft: about 12% either way. Nowhere else does it do this.</p><p>The catch: it only listens to your <b>right</b> notes. On a wrong note it ignores how hard you played. So whether the band follows you depends on being right, which ties loudness to the score, against your rule.</p><p><b>Should the band follow how hard you play on every note, wrong ones too?</b></p><div class="acts"><button class="y" data-id="band" data-v="accept">Yes, every note</button><button class="n" data-id="band" data-v="reject">No, leave it</button><button class="c" data-id="band" data-v="comment">Comment</button></div><div class="cbox" id="cb-band"><textarea id="ta-band" aria-label="Comment" placeholder="Your comment"></textarea><div class="saved" id="sv-band"></div></div></div></div><div class="item ans" id="it-room"><div class="txt"><h3>Room: “the band making room” and “free breath”</h3><p><b>Free breath</b>: on a wind instrument, holding a note and swaying your thumb makes a real swell, soft to loud and back, like a player's breath. <b>The band making room</b>: while you swell, the band lines near you get a little louder and your note's harsh edge is softened, so you never drown them.</p><p><b>Which sounds have them:</b> the wind players of <b>ZELENKA TRIO</b> (oboes, bassoon), <b>FLUTE &amp; HARP</b> (flute, bassoon), <b>CHORINHO</b> (flute) and <b>BOSSA NOVA</b> (flute, sax). The band making room wakes only when you swell, so it works with those same four. On your phone only, <b>STRING CONSORT</b> has it too, through the free bow. No other sound has either.</p><p class="fix"><span class="lbl">Correction</span>I wrote that both were already live for every player. Not so: they are switched on in the next version, not in the live 3.88. No player has them yet.</p><p><b>Keep both away from players until you have heard them on the listening page (f7 puts them there)?</b></p><div class="acts"><button class="y" data-id="room" data-v="accept">Off until I hear them</button><button class="n" data-id="room" data-v="reject">Let them go out</button><button class="c" data-id="room" data-v="comment">Comment</button></div><div class="cbox" id="cb-room"><textarea id="ta-room" aria-label="Comment" placeholder="Your comment"></textarea><div class="saved" id="sv-room"></div></div></div></div><div class="item ans" id="it-trill"><div class="txt"><h3>Trill: what happens today</h3><p>On a note with a printed trill, rock your thumb up and down: the trill runs as long as you keep shaking. Stop for a quarter of a second and it settles on the main note. Two quick rocks give a mordent; a late one gives a turn.</p><p><b>Your wish, checked:</b> once a trill has settled, shaking again does nothing until the next note. So today you cannot get back into a trill midway, and one pause ends it, which is why a long trill is tiring.</p><p class="fix"><span class="lbl">Correction</span>I wrote that a trill on a very short note still gets all its notes. Wrong: on a note too short for a trill the game plays a turn instead, or nothing. That line is dropped; ornaments go to the ornament study.</p><p><b>In the ornament study, let a trill start again in the same note when you shake again?</b></p><div class="acts"><button class="y" data-id="trill" data-v="accept">Yes, try it</button><button class="n" data-id="trill" data-v="reject">No</button><button class="c" data-id="trill" data-v="comment">Comment</button></div><div class="cbox" id="cb-trill"><textarea id="ta-trill" aria-label="Comment" placeholder="Your comment"></textarea><div class="saved" id="sv-trill"></div></div></div></div><div class="item ans" id="it-spin"><div class="txt"><h3>Spin: what do you mean by it?</h3><p>You wrote that you rarely get a “spin”. Nothing in the game has that name, so I won't guess. My best guess is the turn: four quick notes curling round the main note (above, main, below, main).</p><p><b>Is your spin the turn?</b></p><div class="acts"><button class="y" data-id="spin" data-v="accept">Yes, the turn</button><button class="n" data-id="spin" data-v="reject">Something else (comment)</button><button class="c" data-id="spin" data-v="comment">Comment</button></div><div class="cbox" id="cb-spin"><textarea id="ta-spin" aria-label="Comment" placeholder="Your comment"></textarea><div class="saved" id="sv-spin"></div></div></div></div><div class="item ans" id="it-f3"><div class="txt"><h3>f3: do you still play several voices, or switch?</h3><p><b>No.</b> You play one voice for the whole run. You choose it on the piece card (<span class='k'>YOUR VOICE</span>) before you start, and it never changes during the piece. Both thumbs share that one line. No mode gives you two voices at once.</p><p>If you don't choose, the game picks: your last choice; otherwise, in WTC fugues, the easiest voice; in a fugue you haven't finished, the second voice to come in. Dull lines are never offered.</p><p class="fix"><span class="lbl">Correction</span>My f3 line ended with “then two voices at once”. Out of date: dropped.</p><p><b>Keep only a gentle path through a piece's voices (easier first, then harder), one voice at a time?</b></p><div class="acts"><button class="y" data-id="f3" data-v="accept">Yes</button><button class="n" data-id="f3" data-v="reject">No, leave it as it is</button><button class="c" data-id="f3" data-v="comment">Comment</button></div><div class="cbox" id="cb-f3"><textarea id="ta-f3" aria-label="Comment" placeholder="Your comment"></textarea><div class="saved" id="sv-f3"></div></div></div></div><div class="item ans" id="it-f5"><div class="txt"><h3>f5: where the practice loops are</h3><p>In <span class='k'>TOOLS</span>, the button next to <span class='k'>SETTINGS</span> on the piece list, <b>on your phone only</b>. There you pick a piece, set the bars (from, to), turn <span class='k'>LOOP</span> on to repeat them, slow the tempo (50 to 100%), turn on <span class='k'>WAIT FOR ME</span>, and solo or mute the other voices. Practice runs are not scored.</p><p>My f5 line, still open, would add loops by the piece's own sections, each getting a little faster on its own as you play it right. Players cannot reach TOOLS at all today.</p><p><b>Give TOOLS to every player, with the section loops of f5?</b></p><div class="acts"><button class="y" data-id="f5" data-v="accept">Yes</button><button class="n" data-id="f5" data-v="reject">Not yet</button><button class="c" data-id="f5" data-v="comment">Comment</button></div><div class="cbox" id="cb-f5"><textarea id="ta-f5" aria-label="Comment" placeholder="Your comment"></textarea><div class="saved" id="sv-f5"></div></div></div></div></div>
+<p class="note">Facts read from the code on 6 December (dev branch, with the files and lines in docs/reviews/explain-page/ on the review branch).</p>
+</div>
+<script>
+{
+const ALL=[["band"], ["room"], ["trill"], ["spin"], ["f3"], ["f5"]];
+const S={};let db=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function paint(){
+ let a=0,r=0;
+ for(const [id] of ALL){const s=S[id]||{};const it=$("it-"+id);
+  it.querySelector(".y").classList.toggle("on",s.choice==="accept");
+  it.querySelector(".n").classList.toggle("on",s.choice==="reject");
+  const ta=$("ta-"+id);if(s.comment&&document.activeElement!==ta){ta.value=s.comment;$("cb-"+id).classList.add("show");it.querySelector(".c").classList.add("on")}}
+}
+async function save(id,patch){
+ S[id]=Object.assign({},S[id]||{},patch);paint();
+ if(!db){$("status").textContent="Not saved: this view cannot store marks.";return}
+ try{await db.collection("verdicts").doc(id).set(Object.assign({},S[id],{at:new Date().toString()}));$("status").textContent="Saved."}
+ catch(e){$("status").textContent="Not saved ("+esc(e&&e.code||"error")+")."}
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-v]");if(!b)return;const id=b.dataset.id,v=b.dataset.v;
+ if(v==="comment"){const cb=$("cb-"+id);cb.classList.toggle("show");b.classList.toggle("on",cb.classList.contains("show"));if(cb.classList.contains("show"))$("ta-"+id).focus();return}
+ const cur=(S[id]||{}).choice;save(id,{choice:cur===v?"":v});
+});
+const timers={};
+document.addEventListener("input",e=>{const ta=e.target;if(!ta.id||!ta.id.startsWith("ta-"))return;const id=ta.id.slice(3);
+ clearTimeout(timers[id]);$("sv-"+id).textContent="…";
+ timers[id]=setTimeout(async()=>{await save(id,{comment:ta.value});$("sv-"+id).textContent="Comment saved."},900)});
+paint();
+(async()=>{
+ const t=setTimeout(()=>{$("status").textContent="Could not reach storage; marks will not be kept."},10000);
+ const d=await (window.claude?window.claude.use("db"):Promise.resolve(null));
+ if(!d){clearTimeout(t);$("status").textContent="Storage unavailable here; marks will not be kept.";return}
+ db=d;
+ db.collection("verdicts").onSnapshot(snap=>{clearTimeout(t);for(const doc of snap.docs){const v=doc.data()||{};S[doc.id]={choice:typeof v.choice==="string"?v.choice:"",comment:typeof v.comment==="string"?v.comment:""}}
+  $("status").textContent=snap.empty?"No marks yet.":"Marks loaded.";paint()},
+  err=>{clearTimeout(t);$("status").textContent="Could not load marks ("+esc(err&&err.code||"error")+")."});
+})();
+}
+</script>
