@@ -4,6 +4,7 @@
  * recorded bands are the game's. What differs from play.html: no Bluetooth delay (a computer: bt off), no score, no screen.
  */
 import { mixerActive } from "../touch/chip/mixer.ts";
+import { applyDrumChoice } from "./drums.ts";
 import { Chip, openingOf } from "../touch/chip.ts";
 import { everyNote, fugueById, loadExtras, loadPiece, type TouchFugue } from "../touch/fugue.ts";
 import { ownPatchIdFor, patchIdFor, pieceLineUp, presetById, setPieceLayout, setPreset, setVoiceMix, voiceMixNow, type PatchId } from "../touch/sound.ts";
@@ -50,6 +51,8 @@ export class ListenEngine {
   voice = 0;
   rate = 1;
   tick = 0;
+  /** The listener's drums (drums.ts): null follows the game's own DRUMS switch; a style id (or "none") plays that drummer, this visit only, never stored. */
+  drums: string | null = null;
   paused = true;
   private fade = false;
   private raf = 0;
@@ -104,7 +107,7 @@ export class ListenEngine {
     );
     const ir = presetById(this.sound).ir;
     if (ir) void ch.loadRoom(ir);
-    const u = voiceMixNow() || mixerActive() ? null : recordedUrl(f.id, this.sound, this.bpm(), null, ch.phone);
+    const u = voiceMixNow() || mixerActive() || this.drums !== null ? null : recordedUrl(f.id, this.sound, this.bpm(), null, ch.phone);
     if (u) void loadRecorded(u, ch.ctx, ch.phone);
     return Promise.resolve(p).then(() => undefined);
   }
@@ -116,6 +119,7 @@ export class ListenEngine {
     setPieceLayout(pieceLineUp(presetById(this.sound).id, this.f));
     const t = resolveTuning(tuningPrefOf(null), this.sound, this.f.id);
     setTuning(t.id, t.a);
+    applyDrumChoice(this.f.id, this.drums);
   }
 
   async setPiece(id: string, sound: string, voice = 0): Promise<void> {
@@ -255,6 +259,20 @@ export class ListenEngine {
     this.carryOn();
   }
 
+  /**
+   * The drums (drums.ts): null as the game's own DRUMS switch has it, else a library style or "none" under any sound. Heard from here on the
+   * playing clock; a recorded take (which carries the sound's own drummer) gives way to the live band whenever the choice is not the game's.
+   */
+  async setDrums(choice: string | null): Promise<void> {
+    if (choice === this.drums) return;
+    const at = this.here();
+    this.drums = choice;
+    this.applySound();
+    if (this.chip) await this.prepare();
+    this.tick = at;
+    this.carryOn();
+  }
+
   /** Each voice's instrument now (the mixer's first, else the sound's own; null: the classic chip). */
   instruments(): (PatchId | null)[] {
     const f = this.f;
@@ -337,7 +355,7 @@ export class ListenEngine {
       this.fade = false;
     }
     // D1318: the band as a recording where the sound has one at this tempo (else the live band, as in the game).
-    const rurl = !spec && !voiceMixNow() && !mixerActive() ? recordedUrl(f.id, presetById(this.sound).id, g.bpm, null, ch.phone, { mute: g.o.mute }) : null;
+    const rurl = !spec && !voiceMixNow() && !mixerActive() && this.drums === null ? recordedUrl(f.id, presetById(this.sound).id, g.bpm, null, ch.phone, { mute: g.o.mute }) : null;
     if (rurl) {
       const take = (buf: Awaited<ReturnType<typeof loadRecorded>>, late: boolean) => {
         if (!buf || this.game !== g || g.recBand) return;
