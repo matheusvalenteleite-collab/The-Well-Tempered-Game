@@ -1,0 +1,772 @@
+{
+ "orgPrincipal": {
+  "quality": "B (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D423 (THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPA); D349 (Diagnosis).",
+  "improvement": "Most prominent sound in the game (the organ manuals of 280+ pieces). Synthesised stops (D349, D423); the recorded VCSL organ exists (pipeOrgan) but carries few pieces. Next step: A/B the synthesised plenum against pipeOrgan on 3 organ chorales and a trio sonata (M), and measure onset/chiff consistency across the compass. Do not replace without the owner's ear.",
+  "evidence": "Synthesised: no artefacts to measure; idiom by design (registration as an organist draws it, D322/D349)."
+ },
+ "harpsichord": {
+  "quality": "B (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D1640 (THE THUMB'S KEYS OFF FOR EVERYONE, THE DEVELOPER VIEW TOO); D1588 (ROUND 2'S LISTENING PAGE); D1583 (EACH FAMILY ITS VALUES); D1550 (ARTICULATION FOR FEW-VOICE PIECES: ONE FIGURE ENGINE, VALUES BY INSTRU).",
+  "improvement": "Samples are clean (below). What limits it is the instrument model, not the recording: one recorded 8′ choir; the second 8′ and the 4′ are the same choir retuned from the neighbouring key (registration.ts D322), no plucking-point or quill variety, no round-robins (a repeated note is the identical waveform), flat levels (correct for a harpsichord). Work, in order: (1) a second recorded choir and a real 4′ from a CC0/CC-BY multi-stop harpsichord (L, 10-15 MB more on phones unless the 8′ set is thinned), (2) 2-3 round-robins per key from the same set (M), (3) the articulation and timing work in INSTRUMENT-REVIEW.md §W1 (M, a listening page). Tuning is already period (Werckmeister III at a = 415, instrument-tuning.ts).",
+  "evidence": "VCSL Harpsi4, CC0. 57 keys, one per semitone A1-F6; median pitch error 3 c (worst 9 c); onset 0.5 ms; harmonic-to-noise 18 dB; nothing clipped or late; full bandwidth (−60 dB at 15.5 kHz). Release (key-up) samples present. harpsichord/: 57 files; widest gap 1 semitones; pitch error median 3.3 c (worst 8.9 c); onset median 0.5 ms; harmonic-to-noise 18.0 dB"
+ },
+ "orgPedal": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D423 (THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPA); D349 (Diagnosis).",
+  "improvement": "Synthesised pedal (Subbass 16′ / Octavbass 8′, D423 lightened). Keep; check its loudness against each band's bass (§Loudness), S.",
+  "evidence": "Synthesised; D423 measured and lightened the 16′."
+ },
+ "cello": {
+  "quality": "B (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D1899 (FLUTE & HARP's BASS IS THE BASSOON, NOT THE CELLO); D1275 (CAPELLA'S ORCHESTRA: PERIOD PLAYERS CHOSEN BY MEASUREMENT); D1031 (BAROQUE BAND'S OWN OBOE, ON TINYSOL); D852 (THE SOLO OVER THE RIPIENO: A BALANCE OF ITS OWN FOR A SOLOIST OVER AN).",
+  "improvement": "34 pitches, close sampling (gap 2), clean onsets. Two notes are 17-38 c off (listed below): retune those files or add per-sample corrections (S, a pure tuning fix, still needs a listening check). One layer: no bow-pressure change; an mf/f layer from the same or a CC0 section set (M).",
+  "evidence": "Freesound flcellogrl, CC BY 3.0 (credit required: check the credits page carries it). cello/: 34 files; widest gap 2 semitones; pitch error median 0.9 c (worst 37.8 c); 2 >15 c (E2, E3); onset median 13.6 ms, 1 late >60 ms; harmonic-to-noise 21.2 dB"
+ },
+ "orgFlute": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D349 (Diagnosis).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "violaSus": {
+  "quality": "B (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D855 (BWV 54: WHAT CHANGED); D510 (THREE SOUNDS WITHDRAWN, THE FUGUES REALLOCATED, THE UPRIGHT BASS MENDE).",
+  "improvement": "13 pitches for its whole range (gap 4 semitones): notes are stretched up to two semitones, which shifts formants (a viola sounding like a cello or a violin). Fill the gaps from the same VSCO2 CE set (it has more pitches; M, about +0.5 MB).",
+  "evidence": "VSCO2 CE, CC0. Pitch 1 c median, clean. violaSus/: 13 files; widest gap 4 semitones; pitch error median 1.0 c (worst 5.8 c); onset median 16.3 ms; harmonic-to-noise 17.7 dB"
+ },
+ "violin": {
+  "quality": "C (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D1031 (BAROQUE BAND'S OWN OBOE, ON TINYSOL); D430 (BAROQUE BAND, ONE OF THE GAME'S SOUNDS).",
+  "improvement": "Only 11 pitches across the range (gap 5 semitones): every note is stretched up to ±2.5 semitones; E5 sits 18 c sharp. It leads 117-weight worth of pieces. Replace with a denser CC0/CC-BY set (VSCO2 CE solo violin, or TinySOL violin already in the game as violinSolo, which has 17 pitches and three dynamics) and A/B (M).",
+  "evidence": "VSO2 (tonejs), CC BY 3.0. violin/: 11 files; widest gap 5 semitones; pitch error median 6.2 c (worst 17.6 c); 1 >15 c (E5); onset median 4.0 ms; harmonic-to-noise 20.1 dB"
+ },
+ "grand": {
+  "quality": "A",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1266 (BEATLES: THREE GUITARS, BASS AND RINGO'S DRUMS ON FOUR VOICES (the own); D1262 (BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYE); D1162 (A WRONG STATEMENT OF MINE, CORRECTED, AND A BROKEN HARNESS NOTED (1 De); D735 (THE INVENTIONS' AND SINFONIAS' HOME DRUMS, BY THE FIT CRITERIA; NONE O).",
+  "improvement": "Salamander, two layers, 44 pitches; two notes 20+ c off (listed): per-sample correction (S). Piano is not a Bach-period instrument; it is a player's choice, so its quality matters less here.",
+  "evidence": "Salamander V3, CC BY 3.0. grand/: 44 files; widest gap 3 semitones; pitch error median 5.0 c (worst 22.5 c); 2 >15 c (C7-v12, C7-v7); onset median 13.4 ms; harmonic-to-noise 23.7 dB"
+ },
+ "pipeOrgan": {
+  "quality": "A (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D1173 (THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner); D1156 (THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in); D1139 (BWV 582, THE PASSACAGLIA AND FUGUE: THE FULL ORGAN THROUGHOUT (the own); D1138 (THE ST ANNE FUGUE: FULL ORGAN, TEMPO SETTING 3; THE ORGAN AREA KEPT (t).",
+  "improvement": "Recorded VCSL organ, clean (1 c). Candidate to carry more of the organ repertoire (see orgPrincipal).",
+  "evidence": "VCSL, CC0. pipeOrgan/: 21 files; widest gap 3 semitones; pitch error median 1.2 c (worst 5.3 c); onset median 20.1 ms; harmonic-to-noise 20.6 dB"
+ },
+ "jazzBass": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1095 (THE PLUCKED BASS'S LONG NOTES HELD); D645 (THE BASS AUDIBLE ON A PHONE: EVERY FUGUE'S BASS WITHIN 6 LU OF ITS LOU); D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D547 (BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO).",
+  "improvement": "Close sampling (gap 1); 3 files >15 c and one onset of 422 ms in the Hard layer: trim (S).",
+  "evidence": "Iowa? see source text: confirm the licence. jazzBass/: 40 files; widest gap 1 semitones; pitch error median 6.6 c (worst 30.2 c); 3 >15 c (F1, Fs1, G1); onset median 3.8 ms, 1 late >60 ms; harmonic-to-noise 21.6 dB | jazzBassHard/: 20 files; widest gap 2 semitones; pitch error median 5.6 c (worst 25.1 c); 3 >15 c (E2, Fs1, Fs2); onset median 4.2 ms; harmonic-to-noise 23.1 dB"
+ },
+ "flute": {
+  "quality": "B (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D1177 (CHORINHO'S FLUTE PLAYED BY THE PIECE, AND PSYCH'S FLUTE'S ONSETS, THE); D1174 (CHORINHO'S FLUTE \"PUFFED\" ON II/1: THE CAUSE MEASURED, AND A CHORO FLA); D548 (CHORINHO v2: A REGIONAL ON THE RADIO: THE BANDOLIM'S TREMOLO, NO PIANO); D522 (CHORINHO: BACH'S VOICES ON FLUTE, CLARINET, CAVAQUINHO, PIANO AND THE).",
+  "improvement": "10 pitches (gap 5) and two late onsets (≥60 ms: the note sounds after the beat). Trim onsets (S); replace with a denser set when the traverso project lands (D1588/9).",
+  "evidence": "VSO2, CC BY 3.0. flute/: 10 files; widest gap 5 semitones; pitch error median 1.4 c (worst 3.4 c); onset median 32.8 ms, 2 late >60 ms; harmonic-to-noise 26.3 dB"
+ },
+ "sidLead": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "bsLead": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1030 (THE SYNTHESIZERS' GLIDES SETTLED AS PSYCH'S (D1018)); D586 (I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "altoFlute": {
+  "quality": "C (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D776 (ITS PLAYER LIFT (D703'S WAY)); D547 (BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO).",
+  "improvement": "Pitch scattered: 8 of 12 files more than 15 c off, spread ±17 c (a per-sample error, not one offset); 3 late onsets. Per-sample tuning correction plus onset trim (S), or replace.",
+  "evidence": "Iowa MIS: free use, no formal licence. altoFlute/: 12 files; widest gap 4 semitones; pitch error median 20.8 c (worst 35.2 c); 8 >15 c (As5, Cs4, Cs6, E4…); onset median 25.5 ms, 3 late >60 ms; harmonic-to-noise 23.8 dB"
+ },
+ "gbLead": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1015 (GAME BOY'S DUTY STEP); D1010 (THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "jazzVibes": {
+  "quality": "A",
+  "merits": "no",
+  "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D549 (JAZZ QUARTET v2: THE MJQ ON ATLANTIC, THE PIANO KEPT); D503 (JAZZ QUARTET, WITH ITS BRUSHES).",
+  "improvement": "+10 c throughout, spread 0.6 c: vibraphones are tuned to A = 442, so this is the instrument, not an error. Keep.",
+  "evidence": "Iowa MIS: free use. jazzVibes/: 42 files; widest gap 1 semitones; pitch error median 10.3 c (worst 11.3 c); onset median 2.6 ms; harmonic-to-noise 32.5 dB | jazzVibesHard/: 21 files; widest gap 2 semitones; pitch error median 10.1 c (worst 19.4 c); 2 >15 c (C3, E3); onset median 2.5 ms; harmonic-to-noise 32.7 dB | jazzVibesSoft/: 20 files; widest gap 4 semitones; pitch error median 10.6 c (worst 12.5 c); onset median 3.4 ms; harmonic-to-noise 28.4 dB"
+ },
+ "violaSolo": {
+  "quality": "A (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1013 (STRING CONSORT: THE VIOLA A SHADE BRIGHTER THAN THE CELLO); D430 (BAROQUE BAND, ONE OF THE GAME'S SOUNDS); D365 ((the owner approved finishing them), and D358's proposals the owner s).",
+  "improvement": "TinySOL viola, close sampling (gap 2), three dynamics in sister folders (Pp, Ff); the Pp folder has 12 late onsets (>60 ms; a slow bow): trim or offset those (S).",
+  "evidence": "TinySOL, CC BY 4.0. violaSolo/: 20 files; widest gap 2 semitones; pitch error median 2.2 c (worst 7.7 c); onset median 25.9 ms; harmonic-to-noise 21.4 dB | violaSoloFf/: 20 files; widest gap 2 semitones; pitch error median 2.4 c (worst 9.6 c); onset median 8.7 ms; harmonic-to-noise 19.2 dB | violaSoloPp/: 20 files; widest gap 2 semitones; pitch error median 2.7 c (worst 11.6 c); onset median 64.0 ms, 12 late >60 ms; harmonic-to-noise 22.3 dB"
+ },
+ "solLead": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1030 (THE SYNTHESIZERS' GLIDES SETTLED AS PSYCH'S (D1018)).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "tomWhistle": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1191 (TOMITA'S FLUTE AND WHISTLE: THE BREATH AS AIR, AND MUCH LESS OF IT (th); D1030 (THE SYNTHESIZERS' GLIDES SETTLED AS PSYCH'S (D1018)).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "sidBass": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "a2Moog": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "bsBass": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D586 (I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "orgPedalSoft": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D349 (Diagnosis).",
+  "improvement": "Synthesised organ stop; part of the registration (D349). Keep.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "orgTrompete": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D357 (1. The stops one touch away); D349 (Diagnosis).",
+  "improvement": "Synthesised organ stop; part of the registration (D349). Keep.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "k2Synth": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1017 (PSYCH'S SYNTHESIZER AND MOOG SLIDE AS THEMSELVES); D575 (KRAUTROCK: THE GUITAR'S ECHO A COLOUR, AND A MINIMOOG-STYLE LEAD IN TH).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "trioBassoon": {
+  "quality": "A",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1899 (FLUTE & HARP's BASS IS THE BASSOON, NOT THE CELLO); D1135 (CHIP.TS, THE AUDIO ENGINE, SPLIT); D636 (THE FILLS: ANOTHER RECORDING OF THE SAME INSTRUMENT ALREADY IN THE REP); D504 (ZELENKA TRIO: TWO OBOES, A BASSOON, AND A CONTINUO THAT ENTERS WHERE T).",
+  "improvement": "Iowa, 40 files, 0.7 c, three articulations (Mf, Short). Keep.",
+  "evidence": "Iowa MIS: free use, no formal licence (see §Licences). trioBassoon/: 40 files; widest gap 2 semitones; pitch error median 0.7 c (worst 2.2 c); onset median 12.1 ms, 1 late >60 ms; harmonic-to-noise 27.2 dB | trioBassoonMf/: 41 files; widest gap 1 semitones; pitch error median 0.5 c (worst 3.6 c); onset median 17.4 ms, 1 late >60 ms; harmonic-to-noise 27.7 dB | trioBassoonShort/: 40 files; widest gap 2 semitones; pitch error median 1.4 c (worst 11.4 c); onset median 8.6 ms; harmonic-to-noise 25.0 dB"
+ },
+ "gbBass": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1010 (THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "trioOboe": {
+  "quality": "A",
+  "merits": "no",
+  "justification": "Decision rows naming it: D912 (BWV 54's alto: the oboe leading, a sung voice 3 dB under it. The owner); D1275 (CAPELLA's oboes play the ZELENKA TRIO's oboe I recording (Iowa), brigh); D1277 (CAPELLA's oboes play the ZELENKA TRIO's oboe I recording (Iowa), brigh); D1920 (THE GAME ATLAS: a living reference of the whole game, built in phases;); D859 (BWV 54: THE SUNG ALTO AND THE OBOE LAYERED (TRIALS m1-m3); v1 DROPPED).",
+  "improvement": "Iowa, 0.4 c, gap 1, three articulations. Keep.",
+  "evidence": "Iowa MIS: free use, no formal licence. trioOboe/: 35 files; widest gap 1 semitones; pitch error median 0.4 c (worst 4.1 c); onset median 10.9 ms; harmonic-to-noise 25.1 dB | trioOboeMf/: 35 files; widest gap 1 semitones; pitch error median 0.4 c (worst 2.0 c); onset median 12.6 ms, 2 late >60 ms; harmonic-to-noise 25.9 dB | trioOboeShort/: 35 files; widest gap 1 semitones; pitch error median 3.6 c (worst 10.3 c); onset median 8.4 ms; harmonic-to-noise 25.5 dB"
+ },
+ "brassTrumpet": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D609 (BACH BRASS V3: THE MAIN SETS AT MF); D546 (SALSA v2: FANIA'S NEW YORK, TROMBONE-LED, NO PIANO); D520 (SALSA: BACH'S VOICES ON TRUMPET, PIANO, TROMBONE AND BABY BASS, THE AF).",
+  "improvement": "Iowa, gap 3, a 7 c offset (Iowa's reference pitch); the P layer has 3 late onsets. Keep.",
+  "evidence": "Iowa MIS: free use. brassTrumpet/: 12 files; widest gap 3 semitones; pitch error median 6.8 c (worst 12.4 c); onset median 5.2 ms; harmonic-to-noise 25.8 dB | brassTrumpetP/: 12 files; widest gap 3 semitones; pitch error median 12.4 c (worst 29.2 c); 3 >15 c (As3, E3, E5); onset median 4.6 ms; harmonic-to-noise 27.1 dB"
+ },
+ "cleanGuitar": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1347 (BEATLES: A TWELVE-STRING THIRD GUITAR AND PAUL'S HOFNER BASS REBUILT (); D1269 (THE HOFNER SEAT WAS HISS: A CORRUPTED IMPORT, FOUND, FIXED AND GUARDED); D1267 (BEATLES: THE FUZZ WITHDRAWN, THE TROPHY SEAT A ROCK VOICE ON FIVE VOIC); D1262 (BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYE).",
+  "improvement": "16 pitches (gap 4), a 10 c offset. Keep; one global detune would fix the offset (S).",
+  "evidence": "CC0. cleanGuitar/: 16 files; widest gap 4 semitones; pitch error median 10.1 c (worst 16.9 c); 2 >15 c (As2, G2); onset median 3.2 ms; harmonic-to-noise 25.9 dB"
+ },
+ "k2Moog": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1033 (PSYCH'S MOOG LIFTED ON A COMPUTER (I/20'S BASS HEARD)); D1017 (PSYCH'S SYNTHESIZER AND MOOG SLIDE AS THEMSELVES).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "solBass": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "soloSoprano": {
+  "quality": "A (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1178 (BATCH 3, ROUND THREE: THE OWNER'S PICKS AS DEFAULTS, WHAT WAS SHY REDO); D358 (The principles).",
+  "improvement": "1 c, gap 1. Keep.",
+  "evidence": "CC BY 4.0. soloSoprano/: 22 files; widest gap 1 semitones; pitch error median 1.3 c (worst 2.9 c); onset median 4.3 ms; harmonic-to-noise 28.9 dB"
+ },
+ "tomBass": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "vocLa": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D305 (VOCAL SYNTH, articulation).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "rickBass": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1348 (BEATLES: THE OWNER CHOSE THE TWELVE-STRING ONLY (page Var2BToPZZtwb6aN); D1347 (BEATLES: A TWELVE-STRING THIRD GUITAR AND PAUL'S HOFNER BASS REBUILT (); D1262 (BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYE); D1261 (ABBEY ROAD AS THE BEATLES BUILT BEHIND A SWITCH: THE CHOICES ON D1260').",
+  "improvement": "Keep.",
+  "evidence": "CC0. rickBass/: 10 files; widest gap 3 semitones; pitch error median 4.8 c (worst 12.5 c); onset median 3.3 ms; harmonic-to-noise 23.1 dB"
+ },
+ "brassTrumpetMf": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D610 (BACH BRASS V3: THE EQ AND THE ROOM (AIR MEANS DISTANCE, NOT TREBLE)); D609 (BACH BRASS V3: THE MAIN SETS AT MF).",
+  "improvement": "Layer of brassTrumpet; keep.",
+  "evidence": "Iowa MIS: free use. brassTrumpetMf/: 12 files; widest gap 3 semitones; pitch error median 12.1 c (worst 24.2 c); 4 >15 c (As3, Cs4, Cs6, E5); onset median 6.7 ms; harmonic-to-noise 25.4 dB"
+ },
+ "pipePedal": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1173 (THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner); D1156 (THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in); D1139 (BWV 582, THE PASSACAGLIA AND FUGUE: THE FULL ORGAN THROUGHOUT (the own); D1138 (THE ST ANNE FUGUE: FULL ORGAN, TEMPO SETTING 3; THE ORGAN AREA KEPT (t).",
+  "improvement": "Recorded pedal; HNR 7.6 dB is the wind noise of real pipes, not a defect. Keep.",
+  "evidence": "VCSL, CC0. pipePedal/: 11 files; widest gap 3 semitones; pitch error median 2.1 c (worst 4.3 c); onset median 31.8 ms; harmonic-to-noise 7.6 dB"
+ },
+ "violinSolo": {
+  "quality": "B (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D1011 (STRING CONSORT'S OWN VIOLIN AND CELLO, ON TINYSOL (PHASE D, ITEM 1, TH).",
+  "improvement": "17 pitches, three dynamics; HNR 18 dB (bow noise, natural). Candidate to replace `violin` (see there).",
+  "evidence": "TinySOL, CC BY 4.0. violinSolo/: 17 files; widest gap 3 semitones; pitch error median 2.5 c (worst 14.6 c); onset median 6.5 ms; harmonic-to-noise 18.1 dB | violinSoloFf/: 17 files; widest gap 3 semitones; pitch error median 5.6 c (worst 17.5 c); 2 >15 c (B4, G5); onset median 5.8 ms; harmonic-to-noise 17.6 dB | violinSoloPp/: 17 files; widest gap 3 semitones; pitch error median 2.3 c (worst 8.1 c); onset median 6.8 ms; harmonic-to-noise 16.9 dB"
+ },
+ "guitar": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D548 (CHORINHO v2: A REGIONAL ON THE RADIO: THE BANDOLIM'S TREMOLO, NO PIANO); D546 (SALSA v2: FANIA'S NEW YORK, TROMBONE-LED, NO PIANO); D522 (CHORINHO: BACH'S VOICES ON FLUTE, CLARINET, CAVAQUINHO, PIANO AND THE).",
+  "improvement": "Keep.",
+  "evidence": "CC BY 3.0. guitar/: 15 files; widest gap 4 semitones; pitch error median 2.0 c (worst 11.4 c); onset median 0.6 ms; harmonic-to-noise 24.6 dB"
+ },
+ "vocDa": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "bossaGuitar": {
+  "quality": "C (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D1014 (THE GUITARIST'S FINGER VIBRATO); D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D547 (BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO); D521 (BOSSA NOVA: THE FLUTE, THE GRAND, A NYLON GUITAR, THE UPRIGHT BASS, AN).",
+  "improvement": "The whole set sits 21 c flat (35 of 42 files beyond 15 c, spread ±7 c): one global correction of +21 c fixes it (S, a tuning fix; play it to the owner once).",
+  "evidence": "Iowa MIS: free use. bossaGuitar/: 42 files; widest gap 2 semitones; pitch error median 20.1 c (worst 38.6 c); 35 >15 c (A2, A3, A4, A5…); onset median 3.0 ms; harmonic-to-noise 28.6 dB | bossaGuitarSoft/: 20 files; widest gap 4 semitones; pitch error median 20.1 c (worst 37.2 c); 16 >15 c (As2, As4, As5, C3…); onset median 3.8 ms; harmonic-to-noise 25.1 dB"
+ },
+ "soloBass": {
+  "quality": "A (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "Keep; no decision row found for the bass singer itself (it came with the SOLO VOICES set, D358/D1178).",
+  "evidence": "CC BY 4.0. soloBass/: 29 files; widest gap 1 semitones; pitch error median 1.5 c (worst 4.6 c); onset median 4.9 ms; harmonic-to-noise 19.1 dB"
+ },
+ "bassoon": {
+  "quality": "C (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS).",
+  "improvement": "Only 7 pitches (gap 7 semitones: up to 3.5 semitones of stretch) and 4 late onsets (median 83 ms). The Iowa trioBassoon set (40 files, gap 2, clean) already in the game is better in every measure: point this sound at it (S) and A/B.",
+  "evidence": "VSO2, CC BY 3.0. bassoon/: 7 files; widest gap 7 semitones; pitch error median 0.5 c (worst 2.3 c); onset median 83.0 ms, 4 late >60 ms; harmonic-to-noise 28.6 dB"
+ },
+ "gbHarm": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1015 (GAME BOY'S DUTY STEP); D1010 (THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "gbThin": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1015 (GAME BOY'S DUTY STEP); D1010 (THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "gbWave": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1010 (THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "brassBass": {
+  "quality": "C (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D502 (BACH BRASS, ITS OWN RECORDINGS, AND THE PLAYER'S FREEDOM ON IT).",
+  "improvement": "Two files 20-28 c off; its P layer (brassBassP) has 9 of 12 onsets late (median 72 ms): in a bass that drags the band. Trim and retune (S).",
+  "evidence": "Iowa MIS: free use. brassBass/: 12 files; widest gap 4 semitones; pitch error median 8.4 c (worst 27.8 c); 2 >15 c (C2, Fs3); onset median 21.9 ms; harmonic-to-noise 22.0 dB | brassBassP/: 12 files; widest gap 4 semitones; pitch error median 5.4 c (worst 17.9 c); 1 >15 c (Ds2); onset median 71.6 ms, 9 late >60 ms; harmonic-to-noise 24.6 dB"
+ },
+ "celloSolo": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1011 (STRING CONSORT'S OWN VIOLIN AND CELLO, ON TINYSOL (PHASE D, ITEM 1, TH); D500 (THE INTRO ON THE CONSORT'S CELLO, CLOSED BY BAROQUE BAND'S CADENCE).",
+  "improvement": "14 pitches, three dynamics. Keep.",
+  "evidence": "TinySOL, CC BY 4.0. celloSolo/: 14 files; widest gap 3 semitones; pitch error median 3.0 c (worst 11.9 c); onset median 10.5 ms; harmonic-to-noise 18.9 dB | celloSoloFf/: 14 files; widest gap 3 semitones; pitch error median 3.1 c (worst 11.0 c); onset median 1.9 ms; harmonic-to-noise 19.1 dB | celloSoloPp/: 14 files; widest gap 3 semitones; pitch error median 1.5 c (worst 6.3 c); onset median 33.9 ms; harmonic-to-noise 20.5 dB"
+ },
+ "sidSaw": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D603 (II/6: THE ALTO ON THE TRIANGLE, THE DRUMS HOUSE).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "tomFlute": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1191 (TOMITA'S FLUTE AND WHISTLE: THE BREATH AS AIR, AND MUCH LESS OF IT (th).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "eguitar": {
+  "quality": "A",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1262 (BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYE); D1261 (ABBEY ROAD AS THE BEATLES BUILT BEHIND A SWITCH: THE CHOICES ON D1260'); D1199 (PSYCH'S GUITAR PLAIN AT THE TAP, ITS EFFECTS BY GESTURE (the owner, 28); D525 (KRAUTROCK: THE MOTORIK BEAT UNDER BACH, THE GUITAR'S ECHO BEHIND HIM).",
+  "improvement": "Keep.",
+  "evidence": "CC BY 3.0. eguitar/: 16 files; widest gap 5 semitones; pitch error median 0.9 c (worst 7.3 c); onset median 1.4 ms; harmonic-to-noise 30.6 dB"
+ },
+ "oboeSolo": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1031 (BAROQUE BAND's own oboe, on TinySOL's recording (not the trio's)); D1920 (THE GAME ATLAS: a living reference of the whole game, built in phases;); D430 (BAROQUE BAND, ONE OF THE GAME'S SOUNDS).",
+  "improvement": "TinySOL oboe, 11 pitches; keep.",
+  "evidence": "TinySOL, CC BY 4.0. oboeSolo/: 11 files; widest gap 4 semitones; pitch error median 2.3 c (worst 6.2 c); onset median 13.4 ms, 1 late >60 ms; harmonic-to-noise 25.4 dB"
+ },
+ "orgPosaune16": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1173 (THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner).",
+  "improvement": "Synthesised organ stop; part of the registration (D349). Keep.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "solBloop": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "soloAlto": {
+  "quality": "A (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1340 (POP CHOIR: THE PLAYER'S LINE LIVE IN A PREPARED AI CHOIR, A PROTOTYPE); D856 (BWV 54: THREE VERSIONS OF THE ALTO, NOT OFFERED).",
+  "improvement": "Keep.",
+  "evidence": "CC BY 4.0. soloAlto/: 22 files; widest gap 1 semitones; pitch error median 1.8 c (worst 4.6 c); onset median 4.2 ms; harmonic-to-noise 26.5 dB"
+ },
+ "bsSeq": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1777 (Pickable allowlist); D586 (I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "vocRo": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "orgSubbass": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble).",
+  "improvement": "Synthesised organ stop; part of the registration (D349). Keep.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "soloTenor": {
+  "quality": "A (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1267 (BEATLES: THE FUZZ WITHDRAWN, THE TROPHY SEAT A ROCK VOICE ON FIVE VOIC).",
+  "improvement": "Keep.",
+  "evidence": "CC BY 4.0. soloTenor/: 23 files; widest gap 1 semitones; pitch error median 1.8 c (worst 4.4 c); onset median 5.2 ms; harmonic-to-noise 25.2 dB"
+ },
+ "tomChoir": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "b2Rhodes": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D547 (BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "brassTrombone": {
+  "quality": "C (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D631 (NO NOTE IN ANOTHER OCTAVE FROM THE ONE WRITTEN: THE FOLDS WITHDRAWN); D609 (BACH BRASS V3: THE MAIN SETS AT MF); D546 (SALSA v2: FANIA'S NEW YORK, TROMBONE-LED, NO PIANO).",
+  "improvement": "3 files >15 c (worst 27 c); P layer 6 late onsets. Retune and trim (S).",
+  "evidence": "Iowa MIS: free use. brassTrombone/: 12 files; widest gap 3 semitones; pitch error median 9.2 c (worst 27.0 c); 3 >15 c (C5, E2, G4); onset median 26.4 ms; harmonic-to-noise 20.7 dB | brassTromboneP/: 12 files; widest gap 3 semitones; pitch error median 10.0 c (worst 26.8 c); 2 >15 c (Cs3, G4); onset median 58.1 ms, 6 late >60 ms; harmonic-to-noise 29.1 dB"
+ },
+ "sidTri": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D603 (II/6: THE ALTO ON THE TRIANGLE, THE DRUMS HOUSE).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "solNasal": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "vocNe": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "brassHorn": {
+  "quality": "C (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D636 (THE FILLS: ANOTHER RECORDING OF THE SAME INSTRUMENT ALREADY IN THE REP); D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS).",
+  "improvement": "Pitch spread ±17 c (4 files >15 c, one 48 c): per-sample correction (S).",
+  "evidence": "Iowa MIS: free use. brassHorn/: 13 files; widest gap 3 semitones; pitch error median 9.0 c (worst 47.8 c); 4 >15 c (D3, D5, F2, F4); onset median 10.1 ms; harmonic-to-noise 26.0 dB | brassHornP/: 13 files; widest gap 3 semitones; pitch error median 8.6 c (worst 40.1 c); 2 >15 c (D5, F2); onset median 6.0 ms; harmonic-to-noise 28.9 dB"
+ },
+ "bsStrings": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D586 (I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "harp": {
+  "quality": "B (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D776 (ITS PLAYER LIFT (D703'S WAY)); D589 (II/18 ON FLUTE & HARP: FLOWING, NOT ASSERTIVE).",
+  "improvement": "22 files (gap 5), 3 files 15-30 c off; a harp never slides (D1108): check the slide tables exclude it (S).",
+  "evidence": "VSO2, CC BY 3.0. harp/: 22 files; widest gap 5 semitones; pitch error median 8.5 c (worst 30.1 c); 3 >15 c (A6, F7, G1); onset median 1.9 ms; harmonic-to-noise 24.2 dB"
+ },
+ "oboe": {
+  "quality": "C",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS).",
+  "improvement": "9 pitches (gap 5); the trio oboe is better: retire or merge into trioOboe (S).",
+  "evidence": "CC0. oboe/: 9 files; widest gap 5 semitones; pitch error median 2.2 c (worst 12.4 c); onset median 12.2 ms; harmonic-to-noise 24.0 dB | oboeSoft/: 9 files; widest gap 5 semitones; pitch error median 1.6 c (worst 3.5 c); onset median 13.8 ms; harmonic-to-noise 24.2 dB"
+ },
+ "solSquare": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "sidThin": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D603 (II/6: THE ALTO ON THE TRIANGLE, THE DRUMS HOUSE).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "a2Hammond": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "brassTromboneMf": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D609 (BACH BRASS V3: THE MAIN SETS AT MF).",
+  "improvement": "Layer; keep.",
+  "evidence": "Iowa MIS: free use. brassTromboneMf/: 12 files; widest gap 3 semitones; pitch error median 7.9 c (worst 36.9 c); 2 >15 c (E2, G4); onset median 26.7 ms, 1 late >60 ms; harmonic-to-noise 26.6 dB"
+ },
+ "orgPedal8": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D349 (Diagnosis).",
+  "improvement": "Synthesised organ stop; part of the registration (D349). Keep.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "sax": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D578 (JAZZ QUARTET'S I/6 WITHOUT THE PIANO: THE TENOR SAXOPHONE INSIDE); D547 (BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO).",
+  "improvement": "Karoryfer, clean (0.2 c). Keep for the jazz bands.",
+  "evidence": "CC BY 3.0. sax/: 11 files; widest gap 3 semitones; pitch error median 0.2 c (worst 3.1 c); onset median 7.6 ms; harmonic-to-noise 27.2 dB"
+ },
+ "accBass": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1263 (ACCORDION: A CONCERT ACCORDION IN THE PICKER (the owner, 1 Dec: VAUDEV).",
+  "improvement": "Parked by the owner with the accordion (D1263, D1265): leave parked, do not retire without asking.",
+  "evidence": "Synthesised."
+ },
+ "accClar": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1263 (ACCORDION: A CONCERT ACCORDION IN THE PICKER (the owner, 1 Dec: VAUDEV).",
+  "improvement": "Parked by the owner with the accordion (D1263, D1265): leave parked, do not retire without asking.",
+  "evidence": "Synthesised."
+ },
+ "brassTrumpetMute": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D614 (BACH BRASS V3: THE STRAIGHT-MUTED TRUMPET).",
+  "improvement": "Keep.",
+  "evidence": "VSCO2 CE, CC0. brassTrumpetMute/: 8 files; widest gap 5 semitones; pitch error median 5.5 c (worst 11.3 c); onset median 9.1 ms; harmonic-to-noise 20.4 dB"
+ },
+ "celloPizz": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1278 (CAPELLA'S ORCHESTRA FOR THE WHOLE MASS: A LINE-UP FOR EVERY MOVEMENT); D512 (STRING CONSORT'S ARTICULATION STOPS: ARCO, SPICCATO, PIZZICATO, CON SO).",
+  "improvement": "Pizzicato section, two layers; keep.",
+  "evidence": "celloPizz/: 26 files; widest gap 4 semitones; pitch error median 2.5 c (worst 113.5 c); 2 >15 c (D5-v1, E2-v1); onset median 2.8 ms; harmonic-to-noise 13.8 dB"
+ },
+ "celloStac": {
+  "quality": "C",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found; keep only if a band uses it (developer status).",
+  "evidence": "celloStac/: 26 files; widest gap 4 semitones; pitch error median 4.5 c (worst 20.3 c); 2 >15 c (E4-v1, G4-v2); onset median 9.7 ms; harmonic-to-noise 20.5 dB"
+ },
+ "clarinet": {
+  "quality": "C",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1280 (THE BREATH AS AIR, SOUND BY SOUND: FAR FEWER THAN THOUGHT; SEVEN UNUSE); D1265 (VAUDEVILLE RETIRED FOR EVERY PLAYER; ACCORDION PARKED (the owner, 2 De); D1263 (ACCORDION: A CONCERT ACCORDION IN THE PICKER (the owner, 1 Dec: VAUDEV); D1194 (THE CLICK FIX ON FOR EVERY NOTE (the owner, 1 Dec 2026: \"all waiting f).",
+  "improvement": "Weight 0, 5 late onsets (median 54 ms). Parked with the accordion (D1265); retire unless a band adopts it.",
+  "evidence": "clarinet/: 11 files; widest gap 5 semitones; pitch error median 1.4 c (worst 5.2 c); onset median 53.6 ms, 5 late >60 ms; harmonic-to-noise 28.3 dB"
+ },
+ "cvGuitar": {
+  "quality": "C",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1289 (GUITAR QUARTET ROUND 6: A CLASSICAL GUITARIST'S VIBRATO ON LONG NOTES,); D1286 (THE OWNER'S PICKS (2 Dec 2026: \"3 is best; traverso C, drums B. watch); D1285 (GUITAR QUARTET ROUND 5: A FULLY RECORDED CLASSICAL GUITAR, AND THE GUI).",
+  "improvement": "Hidden; cvGuitarLow 16 c sharp on average with 18 files >15 c. Fix only if the hidden sound returns.",
+  "evidence": "CC BY 3.0. cvGuitar/: 46 files; widest gap 3 semitones; pitch error median 4.8 c (worst 22.8 c); 3 >15 c (As5, B5, Cs5); onset median 2.8 ms; harmonic-to-noise 23.3 dB"
+ },
+ "cvGuitarLow": {
+  "quality": "C",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1289 (GUITAR QUARTET ROUND 6: A CLASSICAL GUITARIST'S VIBRATO ON LONG NOTES,); D1286 (THE OWNER'S PICKS (2 Dec 2026: \"3 is best; traverso C, drums B. watch); D1285 (GUITAR QUARTET ROUND 5: A FULLY RECORDED CLASSICAL GUITAR, AND THE GUI).",
+  "improvement": "As cvGuitar.",
+  "evidence": "CC BY 3.0. cvGuitarLow/: 32 files; widest gap 3 semitones; pitch error median 16.2 c (worst 38.7 c); 18 >15 c (A2, A3, A4, B3…); onset median 2.7 ms; harmonic-to-noise 24.5 dB"
+ },
+ "dtBass": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "dtLead": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "dtSeq": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "dtStrings": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "horn": {
+  "quality": "D",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1182 (EVERY WIND PLAYED AS ITS PLAYERS PLAY IT, BY THE PIECE, BEHIND ONE SWI); D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS).",
+  "improvement": "Weight 0, hidden, 10 pitches with a 14-semitone gap. Retire (brassHorn replaces it).",
+  "evidence": "horn/: 10 files; widest gap 14 semitones; pitch error median 0.1 c (worst 3.2 c); onset median 41.4 ms, 3 late >60 ms; harmonic-to-noise 27.6 dB"
+ },
+ "mnBass": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "mnLead": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "mnPad": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "mnSeq": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+  "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "organFlute": {
+  "quality": "C",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1286 (THE OWNER'S PICKS (2 Dec 2026: \"3 is best; traverso C, drums B. watch); D1280 (THE BREATH AS AIR, SOUND BY SOUND: FAR FEWER THAN THOUGHT; SEVEN UNUSE); D200 (49 designated sounds).",
+  "improvement": "Hidden, weight 0; superseded by orgFlute in the registration. Retire (S).",
+  "evidence": "Synthesised."
+ },
+ "timpLoud": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "Pitch reading is not meaningful for timpani (ignore the cents). Mis-filed as family 'voice' in the Atlas: correct the family to percussion.",
+  "evidence": "CC0. timpani/: 10 files; widest gap 6 semitones; pitch error median 37.1 c (worst 558.0 c); 5 >15 c (Cs3-v2, E3-v1, F2-v1, F2-v2…); onset median 1.8 ms; harmonic-to-noise -0.6 dB"
+ },
+ "tomStrings": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "traverso": {
+  "quality": "C (ear)",
+  "merits": "yes",
+  "justification": "Decision rows naming it: D1589 (TWO FIXES BEFORE THE PAGE); D1588 (ROUND 2'S LISTENING PAGE); D1286 (THE OWNER'S PICKS (2 Dec 2026: \"3 is best; traverso C, drums B. watch); D1280 (THE BREATH AS AIR, SOUND BY SOUND: FAR FEWER THAN THOUGHT; SEVEN UNUSE).",
+  "improvement": "The period-flute project (D1280, D1286, D1588-9): synthesised, hidden. A recorded traverso (none CC0 found yet) would serve the flute repertoire better than the modern VSO2 flute; keep hidden until a set is found (L).",
+  "evidence": "Synthesised."
+ },
+ "violaPizz": {
+  "quality": "C",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found; developer status; retire with its siblings unless a band adopts it.",
+  "evidence": "violaPizz/: 22 files; widest gap 4 semitones; pitch error median 5.8 c (worst 35.9 c); 3 >15 c (A4-v1, B5-v1, G5-v2); onset median 2.0 ms; harmonic-to-noise 16.8 dB"
+ },
+ "violaStac": {
+  "quality": "C",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found; developer status.",
+  "evidence": "violaStac/: 24 files; widest gap 4 semitones; pitch error median 2.1 c (worst 11.4 c); onset median 4.6 ms; harmonic-to-noise 23.1 dB"
+ },
+ "violinPizz": {
+  "quality": "C",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found; developer status.",
+  "evidence": "violinPizz/: 20 files; widest gap 4 semitones; pitch error median 12.0 c (worst 27.7 c); 4 >15 c (A5-v1, C4-v2, C5-v1, E4-v2); onset median 1.7 ms; harmonic-to-noise 23.9 dB"
+ },
+ "violinStac": {
+  "quality": "B",
+  "merits": "no",
+  "justification": "Decision rows naming it: D512 (STRING CONSORT'S ARTICULATION STOPS: ARCO, SPICCATO, PIZZICATO, CON SO).",
+  "improvement": "Used by D512 for short bow strokes; keep.",
+  "evidence": "violinStac/: 30 files; widest gap 4 semitones; pitch error median 1.4 c (worst 8.9 c); onset median 5.6 ms; harmonic-to-noise 22.9 dB"
+ },
+ "vocMi": {
+  "quality": "C (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
+  "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
+ },
+ "voxAlt_a": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "Vowel sets for the choir (offered/hidden); pitch 1-3 c, clean. Keep while a choir sound uses them; else retire with the choir (saves ~12 MB across 20 vowel folders).",
+  "evidence": "CC BY 4.0. voxAlt_a/: 12 files; widest gap 2 semitones; pitch error median 1.9 c (worst 4.5 c); onset median 4.6 ms; harmonic-to-noise 26.2 dB"
+ },
+ "voxBas_a": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "Vowel sets for the choir (offered/hidden); pitch 1-3 c, clean. Keep while a choir sound uses them; else retire with the choir (saves ~12 MB across 20 vowel folders).",
+  "evidence": "CC BY 4.0. voxBas_a/: 15 files; widest gap 2 semitones; pitch error median 0.6 c (worst 4.1 c); onset median 6.7 ms; harmonic-to-noise 19.3 dB"
+ },
+ "voxChoirA_a": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "Choir vowels; licence reads 'see source text': confirm it before any wider release. Weight 0.",
+  "evidence": "Licence to confirm. voxChoirA_a/: 10 files; widest gap 2 semitones; pitch error median 2.3 c (worst 10.4 c); onset median 5.2 ms; harmonic-to-noise 16.8 dB"
+ },
+ "voxChoirB_a": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "Choir vowels; licence reads 'see source text': confirm it before any wider release. Weight 0.",
+  "evidence": "Licence to confirm. voxChoirB_a/: 12 files; widest gap 2 semitones; pitch error median 3.0 c (worst 4.5 c); onset median 6.8 ms; harmonic-to-noise 12.2 dB"
+ },
+ "voxChoirS_a": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "Choir vowels; licence reads 'see source text': confirm it before any wider release. Weight 0.",
+  "evidence": "Licence to confirm. voxChoirS_a/: 12 files; widest gap 2 semitones; pitch error median 1.8 c (worst 3.8 c); onset median 4.8 ms; harmonic-to-noise 20.3 dB"
+ },
+ "voxChoirT_a": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "Choir vowels; licence reads 'see source text': confirm it before any wider release. Weight 0.",
+  "evidence": "Licence to confirm. voxChoirT_a/: 10 files; widest gap 2 semitones; pitch error median 1.9 c (worst 10.1 c); onset median 5.6 ms; harmonic-to-noise 16.9 dB"
+ },
+ "voxSop_a": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "Decision rows naming it: D1270 (CAPELLA, A BAROQUE CHURCH ENSEMBLE WITH SINGERS WHO SING THE WORDS: TH).",
+  "improvement": "Vowel sets for the choir (offered/hidden); pitch 1-3 c, clean. Keep while a choir sound uses them; else retire with the choir (saves ~12 MB across 20 vowel folders).",
+  "evidence": "CC BY 4.0. voxSop_a/: 12 files; widest gap 2 semitones; pitch error median 1.9 c (worst 4.4 c); onset median 4.4 ms; harmonic-to-noise 27.1 dB"
+ },
+ "voxTen_a": {
+  "quality": "B (ear)",
+  "merits": "no",
+  "justification": "No decision row found: nothing in the log says why it was chosen.",
+  "improvement": "Vowel sets for the choir (offered/hidden); pitch 1-3 c, clean. Keep while a choir sound uses them; else retire with the choir (saves ~12 MB across 20 vowel folders).",
+  "evidence": "CC BY 4.0. voxTen_a/: 12 files; widest gap 2 semitones; pitch error median 2.6 c (worst 5.0 c); onset median 5.0 ms; harmonic-to-noise 23.0 dB"
+ }
+}
