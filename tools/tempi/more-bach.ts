@@ -246,7 +246,7 @@ const REFERENCE: Record<string, number> = {
  * reference itself (`median`: difficulty and stars) is unchanged. D783: and BWV 998's Fugue (data/tempi/998-recordings.csv:
  * fastest 78.98, the reference 80).
  */
-// Dnew-claude-agent-a5343655bb84adcb7-2 (owner, 6 Dec): Canon a 2 violini in unisono 1.4x the old default (60 -> 84); the reference stays 60.
+// D2019 (owner, 6 Dec): Canon a 2 violini in unisono 1.4x the old default (60 -> 84); the reference stays 60.
 const OWNER_NORMAL: Record<string, number> = { "bwv1079-3b": 84 };
 const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2": 78 };
 /**

@@ -1,4 +1,4 @@
-/** Dnew-claude-agent-a5343655bb84adcb7-1/-2: Canon a 4's corrected A naturals (Rodrigues print p. 54) and Canon 3b's default tempo 84. */
+/** D2018/-2: Canon a 4's corrected A naturals (Rodrigues print p. 54) and Canon 3b's default tempo 84. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
