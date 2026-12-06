@@ -22,6 +22,7 @@ await loadExtras();
 
 // D366: the divisi of Rother's edition (one staff a voice; its chords and second lines on a staff) in 12 of the 48.
 const WITH_BAND: Record<string, number[]> = {
+  bwv994: [0, 1], // D1943: Applicatio (the upper staff has up to three voices)
   wtc1f06: [2],
   wtc1f07: [1],
   wtc1f15: [0, 2],
