@@ -8,7 +8,7 @@ DECISIONS.md (or delete it) when it is done or dropped. When an item ships, move
 The owner, verbatim: "bwv back. drop easier to harder. the oboe sounds like a player a bit, the traverso a bit less, but both are in the right direction."
 - **tn:** show the BWV number (small) beside each WTC piece's invented name; the CLAUDE.md wall becomes "WTC pieces carry an invented name, with the BWV shown too".
 - **f3:** dropped (no easier-to-harder voice path).
-- **Free breath (B):** approved in direction; the oboe is close, the traverso needs more work toward a real player. Refine both; a new listening page before any change to it ships.
+- **Free breath (B):** approved in direction; the oboe is close, the traverso needs more work toward a real player. Refine both; a new listening page before any change to it ships. **Instrument work, NOT the review's** (owner, 6 Dec: review and instrument work stay separate). Parked until an instrument session is started.
 
 ---
 

@@ -12,3 +12,5 @@ One line each time the owner corrects a reading or finds something broken: date 
 - 5 Dec (CPE Bach): builder cap breached. The coordinator's in-chat Sonnet report writer pushed docs to dev (BWV coverage report) while Rameau (release 3.83) and Pisendel 2/3 (strings) were both builders: three pushers on one branch. Docs-only writers count toward the cap. Fix: in-chat helpers write reports to the scratchpad or return them; the coordinator commits them itself (it is already a pusher) or waits for a free builder slot.
 
 - 6 Dec 00:25 (CPE Bach 2): started Marpurg on batch 2 without checking that claude/batch2-keyboard already held an earlier session's batch-2 work (D1680-D1684). Marpurg caught it before pushing; now continuing on the existing branch. Lesson: `git branch -r | grep <topic>` before starting any import job.
+
+- **6 Dec (CPE Bach 2):** handed the free-breath refinement (oboe, traverso) to the review sub-coordinator, mixing instrument sound work into the rules/foundations review. The owner caught it. Fix: withdrawn and parked as instrument work. Lesson: before delegating, check the job belongs to that session's remit, not only that nobody else owns it.
