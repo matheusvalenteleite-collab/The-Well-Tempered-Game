@@ -1,0 +1,19 @@
+[
+ {
+  "id": 717,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=717",
+  "title": "Nun freut euch, lieben Christen g'mein",
+  "opus": "BWV 734",
+  "source": "Bach-Album, Ernst H. Wolfram (editor), 6787, C. F. Peters, Leipzig",
+  "license": "Public Domain",
+  "maintainer": "Urs Metzger urs",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV734/bwv734/bwv734.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV734/bwv734/bwv734.mid"
+  ],
+  "kept": [
+   "bwv734.ly",
+   "bwv734.mid"
+  ]
+ }
+]

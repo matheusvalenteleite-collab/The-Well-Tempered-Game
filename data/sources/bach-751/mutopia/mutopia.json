@@ -1,0 +1,19 @@
+[
+ {
+  "id": 884,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=884",
+  "title": "In Dulci Jubilo",
+  "opus": "BWV 751",
+  "source": "Edition Peters, 6421",
+  "license": "Public Domain",
+  "maintainer": "Hans Fugal hans",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV751/bwv751/bwv751.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV751/bwv751/bwv751.mid"
+  ],
+  "kept": [
+   "bwv751.ly",
+   "bwv751.mid"
+  ]
+ }
+]
