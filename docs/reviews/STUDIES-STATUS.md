@@ -22,9 +22,9 @@ Last updated: 6 Dec (evening).
 **Question.** The owner is "not happy at all": scoring is "highly irrelevant to when I play". What should a score measure in this game, and how should it show (accepted so far: a whole-number % against your best, 1 % steps that feel like progress, crowd removed)?
 **Who holds it.** This session, after study 1.
 **Plan.** Audit what the score counts now; research how music games and teachers judge playing; design a simpler, intuitive score; owner chooses.
-**State.** Not started.
-**Findings so far.** None yet.
-**Needs the owner.** Nothing yet.
+**State.** Design written: `study-scoring/S1` (today), `S2` (others; thin), `S3` (design). Waits for the owner.
+**Findings so far.** The saved best is points × performance (about 10× the note count), not a %. The crowd still ends runs, against D1955. Expression earns nothing, and slides break the LEGATO banner. Proposal: one whole-number % of the notes played right and in time against the player's own pulse; nothing in play; at the end, the % against your best, a bar strip of misses and up to three describing sentences.
+**Needs the owner.** The four questions at the end of S3.
 
 ## Study 3: quality standard and defaults (WP12)
 
