@@ -51,6 +51,8 @@ export const NEAR_TOL = 1;
 export const TOL = 3;
 
 /** The substitutes by sound: for an instrument, the NEAR ones (taken where they cover) and the FAR (where the own misses by more than TOL). */
+/** D1925: instruments a sound keeps off every line of its own (they play only as the continuo: ZELENKA TRIO's cello and harpsichord). */
+export const NEVER_ON_A_LINE: Readonly<Record<string, readonly PatchId[]>> = { oboeTrio: ["trioHarpsi", "trioCello"] };
 export const SUBS: Readonly<Record<string, Partial<Record<PatchId, { near: readonly PatchId[]; far?: readonly PatchId[]; stretch?: readonly PatchId[] }>>>> = {
   // SALSA: the brass front line and the tres trade seats; the baby bass keeps the bass.
   salsa: { s2Trombone: { near: ["s2Trumpet", "s2Tres"] }, s2Trumpet: { near: ["s2Trombone", "s2Tres"] }, s2Tres: { near: ["s2Trumpet", "s2Trombone"] } },
@@ -59,7 +61,8 @@ export const SUBS: Readonly<Record<string, Partial<Record<PatchId, { near: reado
   beatles: { a2Guitar: { near: ["a3John", "a3Hofner"] }, a3John: { near: ["a2Guitar", "a3Hofner"] }, a3Hofner: { near: ["a3John", "a2Guitar"] }, a3Vox: { near: ["a3Hofner", "a3John"] } },
   // (D637: II/2's tenor down to C2, past the viola, on the band's cello: two cellos, as STRING CONSORT's low viola, D632.)
   baroqueBand: { bandOboe: { near: ["bandViola"] }, bandViolin: { near: ["bandViola"] }, bandViola: { near: ["bandViolin", "bandOboe"], stretch: ["bandCello"] } },
-  oboeTrio: { trioOboe1: { near: ["trioOboe2"], far: ["trioHarpsi"] }, trioOboe2: { near: ["trioBassoon"] }, trioBassoon: { near: ["trioOboe2"] } },
+  // D1925: woodwinds first: no line of its own for the harpsichord (it was oboe I's far substitute: 23 of the 29 three-voice seatings had it on a line); the oboes' low lines go to the bassoon, then the cello.
+  oboeTrio: { trioOboe1: { near: ["trioOboe2", "trioBassoon"] }, trioOboe2: { near: ["trioOboe1", "trioBassoon"], far: ["trioBassoon"] }, trioBassoon: { near: ["trioOboe2", "trioOboe1"] } },
   bachBrass: { bachHorn: { near: ["bachTrumpet"] }, bachTrombone: { near: ["bachHorn", "bachTrumpet"] }, bachTrumpet: { near: ["bachHorn", "bachTrombone"] }, bachTrumpetMute: { near: ["bachTrumpet"] } },
   // JAZZ QUARTET: the vibraphone stays the lead (traded only, never replaced: the band's one voice of its own).
   jazzQuartet: {},
@@ -291,7 +294,7 @@ function worstOf(id: PatchId, line: readonly number[]): number {
 export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
   const p = presetById(sound);
   setPreset(p);
-  const cands = [...new Set([...Object.values(p.by ?? {}).flatMap((sl) => (sl ?? []).map((x) => x[0])), ...(p.slots ?? [])])].filter((id): id is PatchId => !!id && !!PATCHES[id as PatchId]?.sample);
+  const cands = [...new Set([...Object.values(p.by ?? {}).flatMap((sl) => (sl ?? []).map((x) => x[0])), ...(p.slots ?? [])])].filter((id): id is PatchId => !!id && !!PATCHES[id as PatchId]?.sample && !NEVER_ON_A_LINE[sound]?.includes(id));
   const out: Record<string, Record<number, Slot[]>> = {};
   const log: string[] = [];
   // D1125: a synthesized sound with family seats (family-seats.ts) has no recordings to stretch, but its big choruses are still seated.

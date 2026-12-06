@@ -10,7 +10,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     chor133: { 4: [["bandViolin", -0.2, 1.11], ["bandViola", -0.04, 0.85], ["bandViola", 0.16, 1.32], ["bandCello", 0.05]] },
   },
   oboeTrio: {
-    chor133: { 4: [["trioOboe1", -0.2], ["trioHarpsi", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]] },
+    chor133: { 4: [["trioOboe1", -0.2], ["trioBassoon", 0.2], ["trioBassoon", -0.1], ["trioBassoon", 0.1]] },
   },
   orchestraOrgan: {
     chor133: { 4: [["orViolin1", -0.24], ["orViola", -0.08], ["orViola", 0.08], ["orCello", 0.24]] },

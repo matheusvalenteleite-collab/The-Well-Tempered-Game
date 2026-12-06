@@ -36,6 +36,7 @@ Rows are numbered D0, D1, ... Some carry a letter (D325b, D499b-d, D725b, D726b:
 | D1800–D1899 | [D1800-D1899.md](decisions/D1800-D1899.md) | 2 |
 | D1700–D1799 | [D1700-D1799.md](decisions/D1700-D1799.md) | 2 |
 | D1800–D1899 | [D1800-D1899.md](decisions/D1800-D1899.md) | 9 |
+| D1900–D1999 | [D1900-D1999.md](decisions/D1900-D1999.md) | 1 |
 | C1–C37, P1–P26 | [C-and-P.md](decisions/C-and-P.md) | 63 |
 
 Who takes which D-number block: [BLOCKS.md](decisions/BLOCKS.md) (not a range file; no rows).

@@ -508,9 +508,10 @@ export const PRESETS: Preset[] = [
   // two trebles sit), the bassoon between them a little right, the continuo cello in the middle, the harpsichord
   // behind centre-left; within ±0.2. Three voices: the two oboes and the bassoon (the continuo on the bassoon's
   // line where the script has it); where the middle voice lies under the oboe's compass (I/11's alto reaches Bb2),
-  // oboe I, the bassoon on the middle voice and the cello on the bass (trio.ts trioLayout). Two: oboe I and the
-  // bassoon. Four: the oboes, the bassoon and the cello (the continuo instrument as the fourth voice, the
-  // harpsichord joining it where the script has it). Five: the harpsichordist's right hand the middle voice.
+  // oboe I, the bassoon on the middle voice (alts). Two: oboe I and the bassoon. D1925, four and five: the woodwinds
+  // only (oboes above, bassoons below; five: oboe II doubled for the alto); the cello and the harpsichord are the
+  // continuo's, joining the bassoon's line at the phrase boundaries (the D504 script), and sit on no line of their own
+  // (seats.ts NEVER_ON_A_LINE).
   // D552 (approved, D560): the Archiv trio's chain; slimmed, the reeds' short notes kept (Slim.keep).
   {
     id: "oboeTrio",
@@ -527,11 +528,13 @@ export const PRESETS: Preset[] = [
       1: [["trioOboe1", 0]],
       2: [["trioOboe1", -0.14], ["trioBassoon", 0.08]],
       3: [["trioOboe1", -0.18], ["trioOboe2", 0.18], ["trioBassoon", 0.06]],
-      4: [["trioOboe1", -0.2], ["trioOboe2", 0.2], ["trioBassoon", 0.1], ["trioCello", -0.02]],
-      5: [["trioOboe1", -0.2], ["trioOboe2", 0.2], ["trioHarpsi", -0.08], ["trioBassoon", 0.1], ["trioCello", 0]],
+      // D1925: the woodwinds first (the owner, 6 Dec: "oboes and bassoon in interplay"): the cello and the harpsichord are the
+      // continuo's (the D504 script) and sit on no line of their own; a low middle voice goes to a second bassoon, as in a wind band.
+      4: [["trioOboe1", -0.2], ["trioOboe2", 0.2], ["trioBassoon", -0.1], ["trioBassoon", 0.1]],
+      5: [["trioOboe1", -0.2], ["trioOboe2", 0.2], ["trioOboe2", -0.08, 0.9], ["trioBassoon", -0.1], ["trioBassoon", 0.1]],
     },
     alts: {
-      3: [[["trioOboe1", -0.16], ["trioBassoon", 0.12], ["trioCello", -0.02]]],
+      3: [[["trioOboe1", -0.16], ["trioBassoon", 0.12], ["trioBassoon", -0.02]]],
     },
     chain: BAND_CHAINS.oboeTrio,
     slim: { ...BAND_SLIM, keep: ["trioOboe1Short", "trioOboe2Short", "trioBassoonShort"] },
