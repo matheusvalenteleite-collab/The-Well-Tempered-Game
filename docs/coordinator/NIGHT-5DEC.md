@@ -30,3 +30,5 @@ The owner, going to bed: "coordinate a lot of work nonstop across the night". Ho
 - 00:05 UTC: merged Kittel 2 (982adf79): BWV 889, 877, 879, 880 entered as fugues (879, 880 flagged for the owner's score check); doubtful WTC I/11, I/14, II/24 left for the owner. Kittel 2 asked to try wiring the English Suite 2, 4, 5 preludes on Spitta's splits, else stop.
 - 00:50 UTC: merged batch 2 (rest of keyboard: toccatas 910, 914, French Overture 831, little preludes and others, 42 pieces, MORE only, provisional); tsc, 2352/2352, build, selection overlap OK. Flags: 924 and 933-944 are CC BY-SA (share-alike); 831's source has a licence conflict in the PDMX table. Nothing heard, no sound change.
 - 01:10 UTC: merged Kittel 2's English Suite preludes 807-1, 809-1, 810-1 as fugues (20, 24, 11 entries; two-part, no split needed); machine readings, 809-1 mid-bar entries may be sequences (owner's score check). Rebuild bar-number shift logged in BACKLOG. Kittel 2 stopped. No builders running.
+
+- 01:16 UTC: started Hiller (Sonnet) on the more-bach rebuild bar-number shift (branch claude/more-bach-rebuild-fix, D1840-D1844).
