@@ -1,1 +1,13 @@
 id	state	owner	release	changed	note
+20261207-185622-1518	done	context	daily	2026-12-07T18:13:38Z	chat: listening to harp damping page
+20261207-185622-ddcc	released	tureck	daily	2026-12-07T18:13:38Z	VERDICT harp damping: B better than A
+20261207-185622-fe90	released	tureck	daily	2026-12-07T18:13:38Z	VERDICT harp damping: B low strings thin
+20261207-190127-3f33	held	tureck	daily	2026-12-07T18:13:38Z	Opus-size new harp gesture; held, budget low
+20261207-190130-e854	done	budget	daily	2026-12-07T18:13:38Z	85% of week used: budget low
+20261207-190132-22ec	done	budget	daily	2026-12-07T18:13:38Z	order: harp research, then bow meter
+20261207-190132-22ec.1	held	tureck	reset:1	2026-12-07T18:13:38Z	deep harp research session on opus
+20261207-190132-22ec.2	held	tureck	reset:2	2026-12-07T18:13:38Z	the bow meter
+20261207-190151-0eef	done	other	daily	2026-12-07T18:13:38Z	not the game: guitar strings
+20261207-190151-2427	released	main	daily	2026-12-07T18:13:38Z	for-main: Zelenka harp clicks
+20261207-190154-ad91	released	tureck	daily	2026-12-07T18:13:38Z	Q harp damping: is C just B with pedal
+20261207-190203-dc03	released	tureck	now	2026-12-07T18:13:38Z	BUG LISTEN drums broken on live site
