@@ -875,6 +875,18 @@ export class Chip {
   }
 
   /**
+   * Dnew-orchestra-organ-steal-1: the cap counts only the notes already started at `t` (and only they can be let go): the band's notes are
+   * scheduled up to half a second ahead, and a note still to start is not sounding, so it takes no room from one that is (nor is it cut
+   * before it begins). On for the staged sound alone (ORCHESTRA & ORGAN, set by ProtoGame); every other sound keeps the count it had.
+   */
+  startedCap = false;
+  private startedAt(t: number): number {
+    let n = 0;
+    for (const v of this.voices) if (!v.stolen && v.at <= t && v.until > t) n += v.w;
+    return n;
+  }
+
+  /**
    * D213: the subject's high shelf (Play.tone, dB) and its crisp attack (Play.crisp: the shelf lifted a
    * few dB more for the first 50 ms), one filter; none when neither is asked for.
    */
@@ -1001,15 +1013,16 @@ export class Chip {
   private makeRoom(t: number) {
     // Entries long past their end (their end never reported) are forgotten.
     if (this.voices.length > 4 * this.cap) this.voices = this.voices.filter((v) => v.until > t - 2);
-    let n = this.sounding(t);
+    const sk = this.startedCap;
+    let n = sk ? this.startedAt(t) : this.sounding(t);
     while (n >= this.cap) {
       let old: Live | null = null;
       // D1164: first a note already past its written end (in its release, counted 0.4 s on), the oldest: never a note still sounding while one is only ringing out.
-      for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && v.end <= t && (!old || v.at < old.at)) old = v;
+      for (const v of this.voices) if (!v.stolen && !v.lead && (!sk || v.at <= t) && v.until > t && v.end <= t && (!old || v.at < old.at)) old = v;
       // D1088: a doubling instrument's note first (the oldest); D1096: then an accompanying instrument's in a big chorus (spare 1);
       // then the oldest of the others (a sung voice, the continuo), never the player's own.
-      if (!old) for (const v of this.voices) if (!v.stolen && v.spare && v.until > t && (!old || v.spare > old.spare! || (v.spare === old.spare && v.at < old.at))) old = v;
-      if (!old) for (const v of this.voices) if (!v.stolen && !v.lead && v.until > t && (!old || v.at < old.at)) old = v;
+      if (!old) for (const v of this.voices) if (!v.stolen && v.spare && (!sk || v.at <= t) && v.until > t && (!old || v.spare > old.spare! || (v.spare === old.spare && v.at < old.at))) old = v;
+      if (!old) for (const v of this.voices) if (!v.stolen && !v.lead && (!sk || v.at <= t) && v.until > t && (!old || v.at < old.at)) old = v;
       if (!old) return;
       old.stolen = true;
       if (!old.spare) this.stolenOwn++;

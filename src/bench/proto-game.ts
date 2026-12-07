@@ -38,7 +38,7 @@ import { hasManualScript, manualScript } from "../touch/harpsi-manuals.ts";
 import { busoniLeads, ColourPlan, colourPlanFor, coloursLoaded, loadColours } from "../touch/colour.ts";
 import { FormLayer, OWN_HAND_STOPS } from "../touch/fugue-form.ts";
 import { continuoFor, type ContinuoScript, TRIO_ID, trioLayout } from "../touch/trio.ts";
-import { stageFor, type StageScript } from "../touch/stage.ts";
+import { STAGED_SOUNDS, stageFor, type StageScript } from "../touch/stage.ts";
 import { BAND_GROWTH, type GrowthSpec, lengthCaps, type MuteSpec, PIECE_GROWTH, unisonAt, unisonLate, type UnisonSpan, unisonSpans, type UnisonSpec } from "../touch/band-growth.ts";
 import { BREAKS_OFF } from "../touch/tempi.ts";
 import { choroStyleOf, setChoroStyle } from "../touch/choro-flute.ts";
@@ -320,6 +320,8 @@ export class ProtoGame {
     this.continuo = o.her ? null : continuoFor(f, preset().id);
     // D590: a staged sound's stages (stage.ts: by the form alone): its doubling parts join the lines from theirs.
     this.stage = o.her ? null : stageFor(f, preset().id);
+    // Dnew-orchestra-organ-steal-1: the staged sound's cap counts the notes started, not the ones scheduled ahead (chip.ts startedCap).
+    chip.startedCap = STAGED_SOUNDS.has(preset().id);
     // D576/D577: BACH BRASS's entries doubled in unison and its colour by the form (band-growth.ts), a fugue's only.
     const bg = o.her || f.kind !== "fugue" ? null : BAND_GROWTH[preset().id];
     this.unisons = bg?.unison ? unisonSpans(f, f.voices.map((_, v) => patchIdFor(v, f.voices.length)), bg.unison) : [];
