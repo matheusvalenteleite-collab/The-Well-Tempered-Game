@@ -872,11 +872,22 @@
    },
    "instruments": [
     "harpsiBassSampled",
+    "harpsiLive",
     "harpsiSampled",
     "s16Harpsi",
     "trioHarpsi"
    ],
    "sounds": [
+    {
+     "id": "harpsichordLive",
+     "name": "HARPSICHORD (LIVE STRIKE)",
+     "status": "picker",
+     "seats": [
+      "bass",
+      "inner",
+      "lead"
+     ]
+    },
     {
      "id": "harpsichordSampled",
      "name": "HARPSICHORD (SAMPLED)",
@@ -1276,6 +1287,10 @@
    ],
    "reasons": [
     {
+     "d": "D2043",
+     "what": "BWV 999, Prelude in D minor for lute"
+    },
+    {
      "d": "D2008",
      "what": "The family lift ships (owner chose C on the listening page; study D1968, chip excluded D1969)"
     },
@@ -1286,10 +1301,6 @@
     {
      "d": "D1878",
      "what": "BWV 1017, SONATA NO. 4 IN C MINOR FOR VIOLIN AND HARPSICHORD, ALL FOUR MOVEMENTS (Siciliano, Allegro, Adagio, Allegro) IN THE MORE TAB (DEVELOPER ONLY), PROVISIONAL"
-    },
-    {
-     "d": "D1877",
-     "what": "BWV 1030, SONATA IN B MINOR FOR FLUTE AND HARPSICHORD, ALL THREE MOVEMENTS (Andante, Largo e dolce, Presto) IN THE MORE TAB (DEVELOPER ONLY), PROVISIONAL"
     }
    ],
    "justification": "",

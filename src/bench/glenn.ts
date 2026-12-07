@@ -29,6 +29,7 @@
  *   D424: on strings, voices and synths a SET-AND-RELEASE is the slur and a slide's portamento follows the
  *     thumb (touchFamily, joinedSound, slidePitch below); a two-thumb join on a synth retriggers.
  */
+import { isHarpsiSound } from "../touch/sound/harpsi-live.ts";
 import type { Patch } from "../touch/sound.ts";
 import { MECH } from "./mechanics.ts";
 import type { TouchFugue } from "../touch/fugue.ts";
@@ -39,7 +40,7 @@ export const GLENN = {
   /** Over-legato's cap (s): plucked (harpsichord, lute) and piano. */
   overHoldS: { plucked: 0.4, piano: 0.25 },
   /** Inside a slide's slur, the note given way to rings at least this long (s). */
-  slurRingS: { harpsichordSampled: 0.11, pianoSampled: 0.035, other: 0.015 } as Record<string, number>,
+  slurRingS: { harpsichordSampled: 0.11, harpsichordLive: 0.11, pianoSampled: 0.035, other: 0.015 } as Record<string, number>,
   /** The piano's taper inside a slide's slur (dB by place: 0 the note slid from). */
   slurTaperDb: [0, -1.5, -2.5, -3.5, -4] as readonly number[],
   /** A slur ends after this many notes. */
@@ -73,7 +74,7 @@ export const glennOn = (): boolean => MECH.glenn;
 /** How each sound answers the gestures (by preset id). */
 export type ExprFamily = "plucked" | "piano" | "organ" | "bowed" | "sung" | "synth";
 export function exprFamily(presetId: string): ExprFamily {
-  if (presetId === "harpsichordSampled") return "plucked";
+  if (isHarpsiSound(presetId)) return "plucked";
   if (presetId === "pianoSampled") return "piano";
   if (presetId === "chamberOrgan" || presetId === "organSampled") return "organ";
   // D430: BAROQUE BAND as the consort (its strings bowed, its oboe tongued: Patch.bow).
@@ -353,7 +354,7 @@ export type KeyboardSlide = "hairpin" | "coule";
 /** D426: what a slide does on a sound (null: D424's families, TRAVERSO, any other: as before). */
 export function keyboardSlide(presetId: string): KeyboardSlide | null {
   if (presetId === "pianoSampled") return "hairpin";
-  if (presetId === "harpsichordSampled" || presetId === "chamberOrgan" || presetId === "organSampled") return "coule";
+  if (isHarpsiSound(presetId) || presetId === "chamberOrgan" || presetId === "organSampled") return "coule";
   return null;
 }
 

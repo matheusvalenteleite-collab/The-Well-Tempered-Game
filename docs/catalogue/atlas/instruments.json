@@ -3701,6 +3701,151 @@
    "fx": "cathedral"
   },
   {
+   "id": "harpsichordLive",
+   "name": "HARPSICHORD (LIVE STRIKE)",
+   "status": "picker",
+   "declaredIn": "PRESETS",
+   "chip": false,
+   "lineups": {
+    "slots": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by1": [
+     "harpsiLive"
+    ],
+    "by2": [
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by3": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by4": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by5": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by6": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by7": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by8": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by9": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by10": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by11": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by12": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ],
+    "by13": [
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive",
+     "harpsiLive"
+    ]
+   },
+   "also": [],
+   "instruments": [
+    "harpsiLive"
+   ],
+   "credit": null,
+   "tuning": {
+    "id": "werckmeister",
+    "a": 415
+   },
+   "gain": null,
+   "phoneGain": 1.12,
+   "fx": "salon"
+  },
+  {
    "id": "traverso",
    "name": "TRAVERSO",
    "status": "hidden (WITH KIMIKO's voice)",
@@ -6274,6 +6419,22 @@
    "family": "harpsichord",
    "usedBy": [
     "harpsichordSampled"
+   ]
+  },
+  "harpsiLive": {
+   "kind": "recorded",
+   "sample": "harpsichord",
+   "sets": [
+    "harpsichord"
+   ],
+   "folders": [
+    "harpsichord"
+   ],
+   "main": "harpsichord",
+   "articulationFolders": [],
+   "family": "harpsichord",
+   "usedBy": [
+    "harpsichordLive"
    ]
   },
   "harpsiBassSampled": {
@@ -10608,11 +10769,13 @@
    ],
    "instruments": [
     "harpsiBassSampled",
+    "harpsiLive",
     "harpsiSampled",
     "s16Harpsi",
     "trioHarpsi"
    ],
    "sounds": [
+    "harpsichordLive",
     "harpsichordSampled",
     "oboeTrio",
     "super16"
@@ -11678,11 +11841,13 @@
     "harpsichord"
    ],
    "instruments": [
+    "harpsiLive",
     "harpsiSampled",
     "s16Harpsi",
     "trioHarpsi"
    ],
    "sounds": [
+    "harpsichordLive",
     "harpsichordSampled",
     "oboeTrio",
     "super16"

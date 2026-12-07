@@ -56,6 +56,7 @@
  "gameboy:gbLead": "vibrato/slide8",
  "gameboy:gbThin": "vibrato/slide8",
  "gameboy:gbWave": "vibrato/slide8",
+ "harpsichordLive:harpsiLive": "none/plucked",
  "harpsichordSampled:harpsiSampled": "none/plucked",
  "jazzQuartet:jqBass": "none/bass",
  "jazzQuartet:jqPiano": "none/piano",

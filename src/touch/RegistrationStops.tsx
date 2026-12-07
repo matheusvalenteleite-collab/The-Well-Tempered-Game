@@ -18,6 +18,7 @@
  * shows none. The run starts on the piston matching the piece's colour plan at bar 1 for the player's
  * voice, else II. Each press is kept for the run (recordStopChange: the piston and each stop it moved).
  */
+import { isHarpsiSound } from "./sound/harpsi-live.ts";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { presetById, type Patch } from "./sound.ts";
 import { tr } from "../i18n/index.ts";
@@ -91,6 +92,7 @@ const PISTON_ROWS = Math.round(((28 + 2) / 47) * 100) / 100;
 const DEFAULT_NAMES: Readonly<Record<string, readonly string[]>> = {
   chamberOrgan: ["FLUTES", "PRINCIPALS", "PLENUM"],
   harpsichordSampled: ["LUTE", "8′", "8′+8′+4′"],
+  harpsichordLive: ["LUTE", "8′", "8′+8′+4′"],
 };
 /** D420: a piston's name under its numeral: a default's name where it holds one, else its stops (short). */
 export function pistonLabel(presetId: string, contents: readonly StopId[], short = false): string {
@@ -100,7 +102,7 @@ export function pistonLabel(presetId: string, contents: readonly StopId[], short
   const same = i >= 0 && def[i].length === contents.length && def[i].every((s) => contents.includes(s));
   if (same) return short && DEFAULT_NAMES[presetId][i] === "PRINCIPALS" ? tr("PRINC.") : tr(DEFAULT_NAMES[presetId][i]);
   const shown = contents.filter((s) => s !== "sub16");
-  return shown.length ? shown.map(shortLabel).join("+") : presetId === "harpsichordSampled" ? "8′" : tr("PRINC.");
+  return shown.length ? shown.map(shortLabel).join("+") : isHarpsiSound(presetId) ? "8′" : tr("PRINC.");
 }
 
 /** D1136: an organ line's colour as the stops that sound it (the flutes, the principals, the plenum; the pedal's by its family). */

@@ -29,7 +29,7 @@ export const toneAll = (id: string): boolean => EXPRESSIVE_ALL && TONE_SOUNDS.ha
  * terraceStops), the hairpins and the palette's weights a small brightness (chip.ts, a high shelf within
  * ±SWELL_TONE_DB). The colour plan's stops and the player's own win.
  */
-export const REGISTER_SOUNDS: ReadonlySet<string> = new Set(["harpsichordSampled", "chamberOrgan"]);
+export const REGISTER_SOUNDS: ReadonlySet<string> = new Set(["harpsichordSampled", "harpsichordLive", "chamberOrgan"]);
 export const registerAll = (id: string): boolean => EXPRESSIVE_ALL && REGISTER_SOUNDS.has(id);
 /** D431: whether Busoni's reading reaches this sound's level, tone or registration (the piano always; the others by EXPRESSIVE_ALL). */
 export const busoniReaches = (id: string): boolean => id === "pianoSampled" || expressiveAll(id) || toneAll(id) || registerAll(id);

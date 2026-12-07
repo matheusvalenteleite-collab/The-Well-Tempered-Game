@@ -88,6 +88,7 @@ export const POP_SOUNDS: readonly [id: string, name: string][] = [
   ["minimal", "MINIMAL"],
   ["fluteHarp", "FLUTE & HARP"],
   ["orchestraOrgan", "ORCHESTRA & ORGAN"],
+  ["harpsichordLive", "HARPSICHORD (LIVE STRIKE)"],
 ];
 
 /** "ORGAN (SAMPLED)" → "ORGAN". D1401: " · …" no longer cut (the last such name, CAPELLA · RECORDED, read as CAPELLA). */

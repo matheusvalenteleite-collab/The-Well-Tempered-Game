@@ -98,6 +98,11 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     }
     const g = bag.add(ctx.createGain());
     g.gain.value = gain;
+    // Dnew-harpsichord-variation-1: a strike entered a few ms into its recording (Patch.humanize skipMs) fades in over 1.5 ms: no click.
+    if (p.softIn && plucked && !choir) {
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(gain, t + 0.0015);
+    }
     // D322: another choir (the harpsichord's 8'+8' and 4'): a little brighter, plucked a little later.
     if (choir?.shelf) {
       const sh = bag.add(ctx.createBiquadFilter());

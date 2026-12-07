@@ -86,12 +86,14 @@ export const RESOLVE_ROOM = 0.05;
 export const FORM_REG: Readonly<Record<string, Readonly<Record<"subject" | "episode" | "climax", readonly StopId[]>>>> = {
   // The harpsichord: 8′ alone in the episodes, the second 8′ coupled for the entries, 8′ 8′ 4′ for the climax.
   harpsichordSampled: { episode: [], subject: ["unison"], climax: ["unison", "four"] },
+  harpsichordLive: { episode: [], subject: ["unison"], climax: ["unison", "four"] },
   // The organ: the flutes in the episodes, the principals (8′ 4′) for the entries, the plenum for the climax.
   chamberOrgan: { episode: ["flute", "sub16"], subject: ["principal", "sub16"], climax: ["principal", "mixture", "sub16"] },
 };
 /** The plenum's and the full harpsichord's own loudness (measured: D513) taken back, so the climax rises by CLIMAX_DB, not more. */
 export const REG_TRIM_DB: Readonly<Record<string, Readonly<Record<"subject" | "episode" | "climax", number>>>> = {
   harpsichordSampled: { episode: 0, subject: 0, climax: 0 },
+  harpsichordLive: { episode: 0, subject: 0, climax: 0 },
   chamberOrgan: { episode: 0, subject: 0, climax: 0 },
 };
 

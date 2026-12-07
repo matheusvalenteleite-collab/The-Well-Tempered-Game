@@ -25,6 +25,7 @@ export type TouchKind = "piano" | "harpsichord" | "organ" | "voice" | "singers" 
 export const TOUCH_KINDS: Readonly<Record<string, TouchKind>> = {
   pianoSampled: "piano",
   harpsichordSampled: "harpsichord",
+  harpsichordLive: "harpsichord",
   chamberOrgan: "organ",
   vocalSynth: "voice",
   soloVoices: "singers",
@@ -222,6 +223,7 @@ export const TOUCH_LEVEL_DB: Readonly<Record<string, readonly [soft: number, str
   bossaNova: [0, 0],
   // A buff stop's softer note, a firmer pluck (with the lute's darkness and the brighter pluck's shelf).
   harpsichordSampled: [-0.5, 1.5],
+  harpsichordLive: [-0.5, 1.5],
   // The swell box's shutters: the level with its brightness (ORGAN_SWELL_TONE), the echo manual's under it.
   chamberOrgan: [-1.5, 2.5],
   // The chips: the pulse's width (the thin one strong), the FM index, with a level.

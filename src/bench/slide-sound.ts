@@ -143,6 +143,7 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
     case "minimal": // D2006
       return "synth";
     case "harpsichordSampled":
+    case "harpsichordLive":
       return "plucked";
     case "pianoSampled":
       return "piano";

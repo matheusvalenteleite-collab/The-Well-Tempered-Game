@@ -166,6 +166,7 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   // D532: the period sounds' families take the period kits: the court's band and the brass the side drum and the
   // Janissaries, the dances' sounds the tabor and the castanets, the church's and the consort's the field drums.
   harpsichordSampled: ["frame", "castanets", "brushes"],
+  harpsichordLive: ["frame", "castanets", "brushes"],
   // D891: the PIPE ORGAN's timpani and field drums withdrawn: NO DRUMS its HOME (the chorales, the Ricercar a 6), the frame drum and the swell a choice.
   chamberOrgan: ["none", "frame", "swell"],
   soloVoices: ["frame", "brushes"],

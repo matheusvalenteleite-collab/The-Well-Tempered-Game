@@ -80,6 +80,13 @@ export const VOICE_SEND = 0.15;
 export const HARPSI_ONE = { span: 0.3, lo: 33, hi: 89, cents: 0.8 } as const;
 export const PIANO_ONE = { span: 0.4, lo: 21, hi: 108, cents: 0.5 } as const;
 
+/**
+ * Dnew-harpsichord-variation-1 (trial): HARPSICHORD (LIVE STRIKE). A harpsichord has no touch-loudness, so nothing here is a level
+ * (db 0): each strike differs by its onset (±2.5 ms, the player's own line too, ±1 ms), its tuning (±2.5 cents: a plucked string's
+ * pitch moves with the pluck), its brightness (±1.2 dB at the top, the plectrum's bite) and the pluck's attack, the recording
+ * entered up to 2.5 ms in (a harder or softer catch of the quill).
+ */
+export const HARPSI_LIVE_HUMANIZE = { ms: 2.5, cents: 2.5, db: 0, tone: 1.2, skipMs: 2.5, lead: true };
 /** D358: the recorded harpsichord (PATCHES.harpsiSampled), named here so BAROQUE BAND's continuo can double a line on it (Patch.double, D430). */
 export const HARPSI_SAMPLED: Patch = { osc: [{ wave: "saw" }, { wave: "pulse25", octave: 1, gain: 0.35 }], filter: { freq: 10, q: 1, env: 2, envDecay: 0.15 }, amp: { a: 0.002, d: 0.9, s: 0, r: 0.08 }, send: SALON_SEND, level: 0.36, sample: "harpsichord", one: HARPSI_ONE };
 
@@ -170,6 +177,7 @@ export const TRIO_CELLO_PHONE_LIFT = { hz: 700, db: 8 } as const;
 /** D504: the trio's continuo cello (the consort's recordings, bowed), as a voice and as a continuo part. */
 export const TRIO_CELLO: Patch = { osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.6, envDecay: 0.15 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, send: TRIO_SEND, level: 0.66, sample: "consortCello", bow: STRING_BOW, one: {}, phoneLift: TRIO_CELLO_PHONE_LIFT, compass: TRIO_COMPASS.cello };
 /** D504: the trio's harpsichord (the game's recorded one, placed by key), in the trio's room. */
+export const HARPSI_LIVE: Patch = { ...HARPSI_SAMPLED, humanize: HARPSI_LIVE_HUMANIZE };
 export const TRIO_HARPSI: Patch = { ...HARPSI_SAMPLED, send: TRIO_SEND, compass: TRIO_COMPASS.harpsichord };
 const dbGain = (db: number) => 10 ** (db / 20);
 /** D504: the continuo's two instruments on the bass (Patch.continuo; TRIO_CONTINUO's levels and seats). */

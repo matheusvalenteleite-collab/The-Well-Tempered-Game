@@ -898,6 +898,8 @@ export const PRESETS: Preset[] = [
     // D642: the cello (chromatic) thinned to every fourth semitone: the concertos held to 25 MB (bwv1043-3 was 25.9).
     slim: { ...BAND_SLIM, strides: { consortCello: 4 } },
   },
+  // Dnew-harpsichord-variation-1 (trial): the same harpsichord, each strike a little its own (patch-tuning.ts HARPSI_LIVE_HUMANIZE).
+  { id: "harpsichordLive", name: "HARPSICHORD (LIVE STRIKE)", slots: ["harpsiLive", "harpsiLive", "harpsiLive", "harpsiLive", "harpsiLive"], room: 0, fx: "salon", by: oneKeyboard("harpsiLive"), slim: BAND_SLIM, phoneGain: 1.12 },
 ];
 
 /**

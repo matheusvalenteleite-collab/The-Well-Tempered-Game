@@ -22,6 +22,7 @@ export interface TuningAt {
 /** The table: a sound (sound.ts preset id) → its tuning. A sound not named: TUNING_FALLBACK. */
 export const INSTRUMENT_TUNING: Readonly<Record<string, TuningAt>> = {
   harpsichordSampled: { id: "werckmeister", a: 415 },
+  harpsichordLive: { id: "werckmeister", a: 415 },
   chamberOrgan: { id: "werckmeister", a: 415 },
   organSampled: { id: "werckmeister", a: 415 },
   pianoSampled: { id: "equal", a: 440 },

@@ -249,6 +249,8 @@ export interface Play {
   ensTwin?: number;
   /** TRIAL (Patch.humanize): the note's own small unevenness already given (not given again on the way down). */
   humanized?: boolean;
+  /** Dnew-harpsichord-variation-1: the recording entered a few ms in (Play.skipIn): the sampled note fades in over 1.5 ms so the cut makes no click. */
+  softIn?: boolean;
   /** TRIAL (Patch.ensemble `skip`): seconds further into its recording the note is entered (a further player's bow already moving). */
   skipIn?: number;
 }

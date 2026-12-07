@@ -257,11 +257,13 @@ export function noteNow(self: Chip, midi: number, at: number, dur: number, v: Vo
   }
   // TRIAL (Patch.humanize): each note (each player's, under `ensemble`) a little different, by a fixed hash: onset, tuning, level, brightness.
   const hu = v.patch?.humanize;
-  if (hu && !p.humanized && !p.lead) {
+  if (hu && !p.humanized && (!p.lead || hu.lead)) {
     const key = Math.round(at * 1000), k = (p.ensTwin ?? 0) + 7;
-    const dt = (hu.ms * jitter11(midi, key, k, 5)) / 1000;
+    // The player's own line (hu.lead): the onset moved a third as far, the player's time his own.
+    const dt = ((p.lead ? hu.ms / 3 : hu.ms) * jitter11(midi, key, k, 5)) / 1000;
+    const skipIn = hu.skipMs ? (hu.skipMs * jitter01(midi, key, k, 9)) / 1000 : 0;
     const tone = hu.tone ? hu.tone * jitter11(midi, key, k, 8) : 0;
-    return self.noteNow(midi, Math.max(0, at + dt), dur, v, { ...p, humanized: true, level: (p.level ?? 1) * 10 ** ((hu.db * jitter11(midi, key, k, 6)) / 20), detune: (p.detune ?? 0) + hu.cents * jitter11(midi, key, k, 7), ...(tone ? { tone: (p.tone ?? 0) + tone } : {}) });
+    return self.noteNow(midi, Math.max(0, at + dt), dur, v, { ...p, humanized: true, ...(skipIn ? { skipIn: (p.skipIn ?? 0) + skipIn, softIn: true } : {}), level: (p.level ?? 1) * 10 ** ((hu.db * jitter11(midi, key, k, 6)) / 20), detune: (p.detune ?? 0) + hu.cents * jitter11(midi, key, k, 7), ...(tone ? { tone: (p.tone ?? 0) + tone } : {}) });
   }
   // D1270 (trial), CAPELLA's small choir (Patch.vox.section): the part sung by `n` more singers on the same recordings, each a few
   // cents and ms apart, entered elsewhere in the recording, a little softer, beside the first.

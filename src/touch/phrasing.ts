@@ -12,6 +12,7 @@
  *   Time: a few milliseconds early or late, the same each time (no randomness from run to run).
  * Pure: notes in, shapes out.
  */
+import { isHarpsiSound } from "./sound/harpsi-live.ts";
 import { accompaniment, type OtherNote } from "./voice-mode.ts";
 import type { TouchFugue } from "./fugue.ts";
 import { expressiveAll, preset, registerAll, STEPPED_SOUNDS, toneAll, toneLevelDb } from "./sound.ts";
@@ -31,7 +32,7 @@ export type Style = "plain" | "harpsichord" | "piano" | "organ" | "sung" | "solo
 export const styleOf = (soundId: string): Style =>
   // D358: the trial LUTE plucked as the harpsichord is (one player: the chord spread, the finger pedal). D501:
   // the CLAVICHORD played as a harpsichord is (its dynamics the player's touch and Busoni's, EXPRESSIVE_ALL).
-  soundId === "harpsichordSampled" ? "harpsichord" : soundId === "pianoSampled" ? "piano" : soundId === "chamberOrgan" || soundId === "organSampled" ? "organ" : soundId === "vocalSynth" ? "sung" : soundId === "soloVoices" ? "solo" : soundId === "analog" ? "switched" : "plain";
+  isHarpsiSound(soundId) ? "harpsichord" : soundId === "pianoSampled" ? "piano" : soundId === "chamberOrgan" || soundId === "organSampled" ? "organ" : soundId === "vocalSynth" ? "sung" : soundId === "soloVoices" ? "solo" : soundId === "analog" ? "switched" : "plain";
 
 /**
  * D294, the numbers (seconds, shares of the written length):

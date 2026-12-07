@@ -16,6 +16,7 @@ export const PATCH_NAMES: Readonly<Record<string, string>> = {
   gbThin: "Game Boy thin pulse",
   gbBass: "Game Boy wave bass",
   harpsiSampled: "harpsichord (recorded)",
+  harpsiLive: "harpsichord (recorded, each strike its own)",
   pianoSampled: "grand piano (Salamander, recorded)",
   solLead: "Moog-style lead",
   solSquare: "square wave",

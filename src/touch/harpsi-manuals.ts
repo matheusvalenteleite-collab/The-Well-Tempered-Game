@@ -26,7 +26,7 @@ import type { ColourEvent } from "./colour.ts";
 import type { StopId } from "./registration.ts";
 
 /** The pieces whose band is so registered, by sound (the harpsichord only). */
-export const SCRIPTED: Readonly<Record<string, readonly string[]>> = { harpsichordSampled: ["wtc2f02"] };
+export const SCRIPTED: Readonly<Record<string, readonly string[]>> = { harpsichordSampled: ["wtc2f02"], harpsichordLive: ["wtc2f02"] };
 export const hasManualScript = (pieceId: string, presetId: string): boolean => !!SCRIPTED[presetId]?.includes(pieceId);
 
 /** A stretch of the form: its manuals' stops (the lower for the entries, the upper for the rest). */

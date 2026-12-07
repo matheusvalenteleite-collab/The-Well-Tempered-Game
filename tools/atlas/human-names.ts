@@ -5,7 +5,7 @@ export const HUMAN: Record<string, string> = {
   violin: "Violin", violin2: "Violin, second line", viola: "Viola", cello: "Cello", oboe: "Oboe", flute: "Flute", clarinet: "Clarinet", bassoon: "Bassoon",
   viol: "Bass viol", gamba: "Viola da gamba", violone: "Violone", traverso: "Baroque flute (traverso)", theorbo: "Theorbo", lute: "Lute", harp: "Harp",
   lautenwerk: "Lautenwerk (gut-strung harpsichord)", sackbut: "Sackbut", clarino: "Clarino (baroque trumpet)", horn: "Horn", celesta: "Celesta", marimba: "Marimba",
-  harpsichord: "Harpsichord, synthesized", harpsiBass: "Harpsichord, bass register, synthesized", harpsiSampled: "Harpsichord, recorded", harpsiBassSampled: "Harpsichord, bass register, recorded",
+  harpsichord: "Harpsichord, synthesized", harpsiBass: "Harpsichord, bass register, synthesized", harpsiSampled: "Harpsichord, recorded", harpsiLive: "Harpsichord, recorded, live strike", harpsiBassSampled: "Harpsichord, bass register, recorded",
   organSampled: "Pipe organ, recorded", orgPleno: "Pipe organ, full, recorded", orgPedalPleno: "Pipe organ, pedal full, recorded",
   orgPrincipal: "Organ, principal", orgFlute: "Organ, flute stop", orgTrompete: "Organ, trumpet stop", orgPedal: "Organ pedal 16'", orgPedal8: "Organ pedal 8'", orgPedalSoft: "Organ pedal, soft",
   orgSubbass: "Organ, subbass 16'", orgPosaune16: "Organ, posaune 16'", organFlute: "Organ, flute", organReed: "Organ, reed", pedalBourdon: "Organ pedal, bourdon", rockOrgan: "Rock organ",

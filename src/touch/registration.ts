@@ -27,6 +27,7 @@
  * Later (the component takes them as they come): the piano's UNA CORDA, the voices' SYLLABLE, the
  * chips' WAVE.
  */
+import { isHarpsiSound } from "./sound/harpsi-live.ts";
 import { PATCHES, presetById, slotOf, type Patch } from "./sound.ts";
 import { bandBy } from "./band/picks.ts";
 
@@ -43,6 +44,7 @@ export type StopId = "unison" | "four" | "lute" | "flute" | "principal" | "reed"
 /** The buttons, by preset (in this order in the title bar). `label` is drawn as is (8′, 4′) or translated (RegistrationStops.tsx). */
 export const STOPS: Readonly<Record<string, readonly StopId[]>> = {
   harpsichordSampled: ["unison", "four", "lute"],
+  harpsichordLive: ["unison", "four", "lute"],
   chamberOrgan: ["flute", "principal", "reed", "mixture", "trem", "sub16"],
 };
 export const hasStops = (presetId: string) => !!STOPS[presetId];
@@ -69,7 +71,7 @@ export function organPatchOf(pt: Patch | null | undefined): OrganPatch | null {
 }
 export const isPedal = (pt: Patch | null | undefined) => (PEDALS as readonly string[]).includes(organPatchOf(pt) ?? "");
 export const isManual = (pt: Patch | null | undefined) => (MANUALS as readonly string[]).includes(organPatchOf(pt) ?? "");
-const HARPSI = new Set<Patch>([PATCHES.harpsiSampled, PATCHES.harpsiBassSampled]);
+const HARPSI = new Set<Patch>([PATCHES.harpsiSampled, PATCHES.harpsiLive, PATCHES.harpsiBassSampled]);
 export const isHarpsichord = (pt: Patch | null | undefined) => !!pt && HARPSI.has(pt);
 
 /** A voice's default registration, as stops (D349: every manual the Principal 8' and 4'; the pedal with its 16'). */
@@ -207,7 +209,7 @@ export function organPatch(_own: Patch, stops: readonly StopId[], midi: number):
  * pedal following its manual's family (pedalPatch), its 16′ drawn.
  */
 export function terraceStops(presetId: string, db: number): StopId[] {
-  if (presetId === "harpsichordSampled") return db <= -9 ? ["lute"] : db < -4.5 ? [] : db < -1.5 ? ["four"] : db < 2.5 ? ["unison"] : ["unison", "four"];
+  if (isHarpsiSound(presetId)) return db <= -9 ? ["lute"] : db < -4.5 ? [] : db < -1.5 ? ["four"] : db < 2.5 ? ["unison"] : ["unison", "four"];
   return db < -4.5 ? ["flute", "sub16"] : db < 2.5 ? ["principal", "sub16"] : db < 5.5 ? ["principal", "flute", "sub16"] : ["principal", "mixture", "sub16"];
 }
 
@@ -257,7 +259,7 @@ export interface Registered {
 export function registeredNote(presetId: string, reg: Registration, pt: Patch | null | undefined, lead: boolean, midi: number): Registered | null {
   if (!reg.stops || !pt || (!lead && !reg.tutti)) return null;
   const st = reg.stops;
-  if (presetId === "harpsichordSampled") {
+  if (isHarpsiSound(presetId)) {
     if (!isHarpsichord(pt)) return null;
     const r: Registered = {};
     if (st.includes("unison") || st.includes("four")) r.choirs = { unison: st.includes("unison") ? UNISON : undefined, four: st.includes("four") ? FOUR : undefined };
@@ -391,6 +393,7 @@ export const DEFAULT_PISTONS: Readonly<Record<string, Pistons>> = {
     ["principal", "mixture", "sub16"],
   ],
   harpsichordSampled: [["lute"], [], ["unison", "four"]],
+  harpsichordLive: [["lute"], [], ["unison", "four"]],
 };
 /** The piston a run starts on where nothing says otherwise (II: the principals, the 8′). */
 export const HOME_PISTON = 1;

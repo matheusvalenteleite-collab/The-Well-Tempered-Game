@@ -232,7 +232,7 @@ export interface Patch {
    * round-robin a sampler would have; one recording per note here): its onset within ±`ms`, its tuning within ±`cents`, its level
    * within ±`db` and its brightness within ±`tone` dB (the high shelf), by a fixed hash of the note. The band's notes only.
    */
-  humanize?: { ms: number; cents: number; db: number; tone?: number };
+  humanize?: { ms: number; cents: number; db: number; tone?: number; skipMs?: number; lead?: boolean };
   /**
    * TRIAL (as `ensemble`, inert unless set): the band's line of this instrument shaped by its phrases (bench/game/step.ts with
    * band-phrase.ts): a phrase runs between rests; its level rises to `peakDb` toward its middle and falls back by its end (an arch in

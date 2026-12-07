@@ -12,6 +12,7 @@
  * appoggiatura joined to its resolution), then a cadence arrival, then a repeated note, then the
  * interval; the fugue's character (character.ts) moves the interval rows of quavers and slower.
  */
+import { isHarpsiSound } from "./sound/harpsi-live.ts";
 import { PATCHES, presetById, slotOf, type Patch } from "./sound.ts";
 import { SAMPLED } from "./sampled.ts";
 import type { Character } from "./character.ts";
@@ -202,7 +203,7 @@ export function patchKind(p: Patch | null | undefined, bass: boolean): KeyKind {
 export function kindsOf(soundId: string, count: number): Kind[] {
   const pr = presetById(soundId);
   return Array.from({ length: count }, (_, v): Kind => {
-    if (pr.id === "harpsichordSampled") return "harpsichord";
+    if (isHarpsiSound(pr.id)) return "harpsichord";
     if (pr.id === "pianoSampled") return "piano";
     if (pr.id === "chamberOrgan" || pr.id === "organSampled") return "organ";
     if (pr.id === "vocalSynth") return "sung";

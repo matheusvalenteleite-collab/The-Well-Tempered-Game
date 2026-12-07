@@ -22,7 +22,7 @@ export type DragMeaning = "join" | "connect";
 export type DragFamily = "glide" | "fill";
 
 /** The keyboards: a struck or plucked string, a pipe: no pitch between the keys. */
-export const KEYBOARDS: ReadonlySet<string> = new Set(["harpsichordSampled", "pianoSampled", "chamberOrgan", "organSampled"]);
+export const KEYBOARDS: ReadonlySet<string> = new Set(["harpsichordSampled", "harpsichordLive", "pianoSampled", "chamberOrgan", "organSampled"]);
 
 /** How a sound connects two notes under a drag: a glide, or (a keyboard) an ornamental fill. */
 export const dragFamily = (presetId: string): DragFamily => (KEYBOARDS.has(presetId) ? "fill" : "glide");
