@@ -8,7 +8,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 ## 1. Live (most important first; 15 items)
 
-Data label fixes (Dnew-data-fixes-dec7-1..5; metres, bar pairing, 527/II repeat) are in dev; no sound change. Part B (619 pedal octave, 525 ornaments) is on branch claude/organ-data-fixes, waiting for the owner's ear.
+Data label fixes (Dnew-data-fixes-dec7-1..5; metres, bar pairing, 527/II repeat) are in dev; no sound change. Part B (619 pedal octave, 525 ornaments) is on branch claude/organ-data-fixes, WAITING FOR THE OWNER'S EAR: https://claude.ai/artifact/8DaTQf6Fvk86DMMDYizGH7 (A/B clips, machine-checked; Dnew-data-fixes-dec7-6, -7). On "ship": merge that branch into dev (tests, assign.mjs), deploy, then move the line to the archive.
 
 1. **The instrument research project** (D1165; top priority, owner 6 Dec). Brief and every note: docs/INSTRUMENT-PROJECT.md; listening tools tools/touch/listening-session/. Opus queue (owner 6 Dec): ABBEY ROAD drums+bass redo first (item 2), then SALSA percussion, then this project.
    - **HARPSICHORD**, the centre (owner 4 Dec: ornaments in French practice, one instrument in every piece; D246 conflict to rule on; French round two awaits the ear).

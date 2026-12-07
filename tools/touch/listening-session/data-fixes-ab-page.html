@@ -1,0 +1,126 @@
+<title>Organ Data Fixes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+/* Layout: one narrow column; each fix is a section with a before/after pair of players and "listen here" jump buttons. */
+:root {
+  --bg: #f3f5f7; --fg: #1b2530; --muted: #5a6877; --card: #ffffff; --line: #d5dce3;
+  --accent: #0f6b73; --accent-fg: #ffffff; --soft: #e4eef0; --warn: #8a5a00;
+  --display: "Newsreader", Georgia, serif; --body: "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12181f; --fg: #e6ebf0; --muted: #9aa8b6; --card: #1a222b; --line: #2c3743;
+  --accent: #5cc0c8; --accent-fg: #0b1418; --soft: #1c2f33; --warn: #e0b45a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12181f; --fg: #e6ebf0; --muted: #9aa8b6; --card: #1a222b; --line: #2c3743;
+  --accent: #5cc0c8; --accent-fg: #0b1418; --soft: #1c2f33; --warn: #e0b45a; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: 2rem; } h2 { font-size: 1.4rem; }
+p { margin: 0; max-width: 65ch; }
+.lede { color: var(--muted); }
+.label { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card.fixed { border-color: var(--accent); }
+.card h3 { margin: 0; font-size: 1rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.tag { font-size: .75rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: var(--soft); color: var(--accent); }
+audio { width: 100%; min-width: 0; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; font-size: .875rem; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); cursor: pointer; }
+button.ghost { background: transparent; color: var(--accent); }
+button:focus-visible, audio:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+.passage { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.note { font-size: .875rem; color: var(--muted); }
+.checks { font-size: .875rem; color: var(--muted); padding-left: 18px; margin: 0; }
+.check-box { background: var(--soft); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="label">Waiting for your ear</span>
+    <h1>Two organ fixes to hear</h1>
+    <p class="lede">Both change what you hear, so nothing ships until you say yes. In each pair, the left clip is the game as it is now and the right clip has the fix. No note is added in either case. Every clip is the same chamber organ, same tempo, same loudness.</p>
+  </header>
+
+  <section>
+    <span class="label">Fix 1</span>
+    <h2>Trio Sonata in E-flat, BWV 525: the written ornaments</h2>
+    <p>The print has a short trill (or a mordent in the slow movement) at a few places. The game has been skipping them. After the fix the player's line plays them, as your rules say written ornaments are played. Listen at the marked seconds: the right clip flutters on the note, the left plays it plain.</p>
+
+    <div class="passage" id="p1">
+      <h3 style="margin:0;font-size:1.05rem">I. Allegro, bars 1 to 9</h3>
+      <p class="note">Trills in the middle line at 0:04 (bar 2) and at 0:22 (bar 8, two in a row).</p>
+      <div class="pair" data-pair data-jumps="4,21.5"></div>
+    </div>
+    <div class="passage" id="p2">
+      <h3 style="margin:0;font-size:1.05rem">II. Adagio, bars 9 to 13</h3>
+      <p class="note">One mordent (a quick dip to the note below and back) at 0:13, bar 11.</p>
+      <div class="pair" data-pair data-jumps="12"></div>
+    </div>
+    <div class="passage" id="p3">
+      <h3 style="margin:0;font-size:1.05rem">III. Allegro, bars 29 to 33</h3>
+      <p class="note">One trill in the top line at 0:05, bar 31.</p>
+      <div class="pair" data-pair data-jumps="4"></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">Fix 2</span>
+    <h2>Chorale prelude "Christe, du Lamm Gottes", BWV 619: the pedal an octave up</h2>
+    <p>The pedal line was set an octave lower than the print. The fix puts it where the score has it. Listen to the bass: on the right it is an octave higher. The notes and rhythm are the same.</p>
+    <div class="passage" id="p4">
+      <p class="note">Bars 1 to 8. The pedal holds a long note at the start (0:00 to 0:09), then walks down in steps.</p>
+      <div class="pair" data-pair data-jumps="0,9"></div>
+    </div>
+  </section>
+
+  <section class="check-box">
+    <span class="label">Checked by machine first</span>
+    <ul class="checks">
+      <li>Same notes before and after: written note counts per line match, and the clips are the same length. The only count that moves is one trilled note in 525 III, which the game now counts by its trill.</li>
+      <li>525: the two clips differ at the ornaments and almost nowhere else (about 30 dB quieter outside); each ornament adds its neighbour note, heard after and not before.</li>
+      <li>525 I, each of the two lines played alone: every note has a clear pitch at the written note, no hiss.</li>
+      <li>619: the lowest sounding pitch of all 33 pedal notes sits an octave higher after, and 33 of 33 sit an octave lower before. Level of the mix within 0.1 dB. The pedal alone is 3 dB under the whole mix, so it stays audible.</li>
+    </ul>
+    <p class="note">Not checked: how it sounds to a person. That is why you are here. Tell the coordinator "ship 525", "ship 619", both or neither.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var clips = [
+    { id: 'bwv525-1' }, { id: 'bwv525-2' }, { id: 'bwv525-3' }, { id: 'bwv619' }
+  ];
+  var all = [];
+  function mk(label, tag, kind, src, fixed) {
+    var c = document.createElement('div'); c.className = 'card' + (fixed ? ' fixed' : '');
+    var h = document.createElement('h3'); h.textContent = label + ' ';
+    var t = document.createElement('span'); t.className = 'tag'; t.textContent = tag; h.appendChild(t); c.appendChild(h);
+    var a = document.createElement('audio'); a.controls = true; a.preload = 'none'; a.src = src; a.setAttribute('aria-label', label + ' ' + tag);
+    a.addEventListener('play', function () { all.forEach(function (o) { if (o !== a) o.pause(); }); });
+    all.push(a); c.appendChild(a); return { card: c, audio: a };
+  }
+  document.querySelectorAll('[data-pair]').forEach(function (el, i) {
+    var id = clips[i].id;
+    var A = mk('A', 'as now', 'before', 'audio/before-' + id + '.mp3', false);
+    var B = mk('B', 'with the fix', 'after', 'audio/after-' + id + '.mp3', true);
+    var jumps = el.getAttribute('data-jumps').split(',').map(Number);
+    jumps.forEach(function (s) {
+      [A, B].forEach(function (x) {
+        var j = document.createElement('div'); j.className = 'jump';
+        var b = document.createElement('button'); b.className = 'ghost'; b.type = 'button';
+        var m = Math.floor(s / 60), r = Math.floor(s % 60);
+        b.textContent = 'Play from ' + m + ':' + (r < 10 ? '0' : '') + r;
+        b.addEventListener('click', function () { all.forEach(function (o) { o.pause(); }); try { x.audio.currentTime = s; } catch (e) {} x.audio.play(); });
+        j.appendChild(b); x.card.appendChild(j);
+      });
+    });
+    el.appendChild(A.card); el.appendChild(B.card);
+  });
+})();
+</script>
