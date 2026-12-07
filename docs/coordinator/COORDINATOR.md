@@ -84,13 +84,14 @@ Archive a worker session as soon as it is FINISHED and its work is pushed (archi
 "I never start anything myself... you need to keep track of those things yourself." You time and start your own successor (before ~150k tokens). The session chain was at depth 5 of 8 on 6 Dec. Next time try a one-shot scheduled task that creates a fresh session (may reset the chain; check the lineage); if it does not reset, warn the owner one hand-over before the limit.
 
 ## 7d. Kellner's digests (owner, 7 Dec, standing)
-The owner drops thoughts with **Kellner** (a Haiku chat, docs/assistant/KELLNER.md on branch `claude/assistant-inbox`); a
-scheduled Sonnet sorter (DISPATCHER.md there) files most into INBOX.md on dev and sends you ONE message only when items need
-Opus or him. On "Digest from Kellner": `git fetch -q origin claude/assistant-inbox && git show FETCH_HEAD:docs/assistant/DIGEST-tureck.md | tail -30`;
-handle every new item in one turn (an Opus job still needs his yes with the cost, on a tap card); then append `- <id> taken`
-(or `done`) per item to docs/assistant/ACK-tureck.md on that branch and push it. The digest's "Filed to BACKLOG" line is the
-sorter's call: overrule it freely. Never re-capture a digest item into INBOX. His budget state and his reset order are in
-docs/assistant/STATE.md there. "First thing at the reset" means first in line for his tap, not started unattended.
+The owner drops thoughts with **Kellner** (a Haiku chat; `/kellner`); a Sonnet **sorter** (one long-lived session) files
+ideas into INBOX.md on dev and sends you "Digest from Kellner" for what needs a coordinator: urgent bugs at once; verdicts,
+decisions, questions and Opus jobs in a batch, at most once a day while his budget is low. On it, or whenever you start:
+**/digest** (docs/assistant/DIGEST.md on branch `claude/assistant-inbox`): handle every item in one turn, ack each id.
+An Opus job still needs his yes, with the cost; "first thing at the reset" = first on his tap card, never started
+unattended. His budget is in STATE.md there, read from the real usage meter. After publishing any page he will judge,
+a worker runs **/register-page** so his verdicts reach it. "Restart the sorter" / "is the assistant working?" →
+**/assistant-check**. Never re-capture a digest item into INBOX.
 
 ## 8. What you don't do
 - No numbered question series, no versioned boards, no inbox-and-filer layers, no self-written relay logs, no new rule paragraph per complaint (fix the gate or the word list instead). This page doesn't grow beyond one page.
