@@ -1,4 +1,4 @@
-# Bach organ works from PDMX: import report (D1979, 6 Dec 2026)
+# Bach organ works from PDMX: import report (D2003, 6 Dec 2026)
 
 All in the MORE tab, section ORGAN FUGUES, provisional (credit "PROVISIONAL UNTIL ORNAMENT CHECK"), default organ sound, editorial tempo guesses in `tools/tempi/more-bach.ts`. Licence CC0 (public domain) for every file. Notes are read as the file prints them; none added or dropped (unisons of two layers merged, D363). Sources: `data/sources/bach-<bwv>/`.
 

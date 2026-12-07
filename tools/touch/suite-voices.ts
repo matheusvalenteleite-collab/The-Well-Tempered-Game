@@ -74,6 +74,7 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv807-6": { n: 3, names: THREE, playable: [0, 2] },
   "bwv810-6": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv812-3": { n: 4, names: FOUR, playable: [0, 3] },
+  "bwv827-6": { n: 3, names: THREE, playable: [0, 1, 2] },
 };
 
 const W_BAND = 30, W_OUTER = 45, W_CROSS = 10, W_RECENT = 4, W_UNISON = 3, W_LAYER = 1.5, W_CHAIN = 9, BEAM = 300;

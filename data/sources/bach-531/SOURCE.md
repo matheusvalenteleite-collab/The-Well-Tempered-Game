@@ -1,4 +1,4 @@
-# Source: Bach, Praeludium und Fuge in C, BWV 531 (D1979; provisional)
+# Source: Bach, Praeludium und Fuge in C, BWV 531 (D2003; provisional)
 
 Fetched 6 December 2026 (second-account batch, PDMX organ imports). PDMX MusicXML copy of MuseScore score 5244939, file `pdmx/QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl`. Collection `ofugue`, MORE tab only. Licence: CC0 (public domain) as listed by PDMX; no conflicting licence field was found.
 

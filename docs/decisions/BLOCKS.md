@@ -1,4 +1,25 @@
-# Decision-number blocks (moved whole from CLAUDE.md, 4 Dec 2026)
+# Decision numbers: assigned at merge (6 Dec 2026)
+
+**No session claims a block any more.** A branch writes each new decision as a row `Dnew-<branch>-<n>` in the right range file (the branch name with its slash made a dash, for example the slug of `claude/foo` is `claude-foo`; n counts 1, 2, 3 on that branch), and the code and tests cite the same placeholder. Placeholders never reach dev.
+
+**Whoever merges a branch into dev** (the coordinator's merge helper, or a session merging its own deploy PR) runs, after `git fetch` and the merge, before the commit is finished:
+
+```bash
+node tools/decisions/assign.mjs --dry   # prints the mapping
+node tools/decisions/assign.mjs         # replaces the placeholders across docs/ src/ test/
+```
+
+The numbers are the highest D row on dev plus 1, in order of branch name then n; the same placeholder everywhere gets the same number. Put the mapping in the merge commit message. Rows land in the range file that holds the highest numbers (open `D1900-D1999.md`, or start the next range file when it passes D1999). A row whose number is already cited in prose elsewhere (docs, BACKLOG) is renumbered the same way: write the placeholder there too.
+
+**Last hand-claimed ranges (still on unmerged branches):** D1979-D1988 (claude/rules-controls-review) and D1989 upward (Fasch, claude/minimal-sound; taken as far as D1999). Real numbers resume above them: the tool starts at the larger of (highest row on dev) and the floor below, plus 1, so the first assigned number is D2000. Once both branches are merged and nothing claimed is left above the highest row on dev, delete the floor line.
+
+<!-- assign-floor: 1999 -->
+
+Test: `test/decisions-assign.test.ts`. The scheme itself is the row recorded on 6 Dec (Agricola 2).
+
+---
+
+# History: hand-claimed blocks (until 6 Dec 2026, kept for reference; next free was D1979, taken by the ranges above)
 
 Take the next number from the end of the newest range file (it was D1210 when this was written; the blocks below are far past it) and say which. Before taking a number, `git fetch` and check the newest range file: numbers clashed six times on 1 Dec.
 
@@ -79,7 +100,12 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec (review builder):** D1951-D1960 entered in docs/decisions/D1900-D1999.md. Next free: D1961.
 **6 Dec ~12:10 (coordinator, CPE Bach 2):** D1961-D1970 claimed for the ornaments + lift study lead (Opus, branch claude/study-ornaments-lift). Next free: D1971.
 **6 Dec ~13:00 (Tureck, second-account coordinator, owner: "import them already"):** D1971-D1980 claimed for the PDMX organ-works import (BWV 531, 540, 541, 549, 569, 572, maybe 532/564/553), branch claude/second-account-batch. Next free: D1981 (dev's own next: D1979 now used by this row)
-**6 Dec (second-account batch):** D1979 entered (shared row; D1971 was taken by the Atlas page) in docs/decisions/D1900-D1999.md. Next free: D1981 (dev's own next: D1979 now used by this row)
+**6 Dec (second-account batch):** D2003 entered (shared row; D1971 was taken by the Atlas page) in docs/decisions/D1900-D1999.md. Next free: D1981 (dev's own next: D1979 now used by this row)
 **6 Dec (Atlas desktop, builder 2):** D1971 used (desktop Tabs Atlas, claude/atlas-desktop). Next free: D1972.
 **6 Dec (Gerber, no re-land):** D1961-D1962 entered in docs/decisions/D1900-D1999.md (carried from claude/study-ornaments-lift). Next free: D1972 stays as above.
 **6 Dec ~13:00 (Telemann, Sonnet):** D1975-D1978 used (BWV back; TOOLS retired; recordings UI retired; band/f3 report). Next free: D1979.
+**6 Dec (Gerber, consort buttons):** one decision used, written as a Dnew placeholder and numbered at merge (D2001; the D1954 row is on claude/rules-controls-review).
+**6 Dec (Gerber, Atlas coverage):** D2002 used (coverage display, human instrument names, LISTEN roadmap). Next free after the D2000 block's last row.
+**6 Dec (Fasch, MINIMAL):** one decision, placeholder numbered at merge: D2006.
+**6 Dec (ornaments + lift study):** D1963-D1969 entered (carried from claude/study-ornaments-lift: ornament P1-P4a, the performer's lift per instrument, C for five instruments, chip no lift). D1970 released.
+**7 Dec (live fix):** D1980 used.

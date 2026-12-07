@@ -1,5 +1,7 @@
 # State of play (coordinator; read this first). Updated 6 Dec 2026 ~12:15 by CPE Bach 2 at handover to a Sonnet coordinator.
 
+## OWNER ASKED TO BE TOLD (6 Dec, for an acquaintance): (1) DONE 6 Dec 17:25, told him: keyboard partitas revised on dev (827-6, 830-1), live at next release; tell him again when live; (2) when the organ trio sonatas are in the developer game (live site, developer view, after his A/B on the organ page and a deploy). Tell him the moment each is true.
+
 ## 6 Dec ~13:00: SONNET COORDINATOR REVERTED (owner). Coordinator is Opus again (CPE Bach 4, session_01G74UPEjH1SfMRsWSjm8SrS). Three Opus sessions now run with the owner's permission: coordinator + two study leads. Sonnet CPE Bach 3 stopped; its builder Telemann (session_01G74UPF3LTTYyJwUGv4yBJe: BWV on the 48's cards + retirements) continues and reports to the coordinator. Study lead 2 posted its plan; 4 Sonnet helpers running.
 
 ## HANDOVER 6 Dec ~12:15 (owner approved restructure: "yes")

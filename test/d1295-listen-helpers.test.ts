@@ -87,7 +87,7 @@ test("D1295: LISTEN records nothing: its end returns before any best, seal, take
     assert.ok(loop.indexOf(rec) > end, `${rec} comes only after LISTEN's end (which returns)`);
   }
   assert.match(loop.slice(end, end + 400), /return;/);
-  assert.match(app, /\{\.\.\.\(full \? \{ listen:/, "the entry only in the developer view");
+  assert.match(app, /listen: \(id\?: string\) => startListen/, "D1980: the entry in the main game too");
   assert.match(read("src/bench/Selection.tsx"), /\{p\.listen && \(/, "an optional button only");
 });
 
@@ -153,7 +153,7 @@ test("D1300, D1336: LISTEN's tempo, the result card's HEAR IT FROM BAR n, the po
   const app = read("src/bench/BenchApp.tsx");
   assert.match(app, /full && phase\.failedBar !== null && \(/, "HEAR IT FROM BAR n: after the crowd left, the developer view");
   assert.match(app, /startListen\(\{ tick: hearFrom\(f, phase\.failedBar!\)/);
-  assert.match(app, /\.\.\.\(full \? \{ listen: \(\) => startListen\(\) \} : \{\}\)/, "the MORE BACH pop-up's LISTEN");
+  assert.match(app, /listen: \(\) => startListen\(\)/, "the MORE BACH pop-up's LISTEN");
   assert.match(app, /bpm: rateBpm\(bpm, ls\.rate\)/, "the slider's rate is the run's tempo");
   assert.match(read("src/bench/PlayPop.tsx"), /\{listen && \(/);
   assert.match(read("src/bench/Selection.tsx"), /sel-listen-prelude[\s\S]*sel-listen-fugue/);

@@ -6,15 +6,15 @@ import { COLOURS } from "../tools/touch/colour-plans/index.ts";
 import { fugueOfPrelude, preludeReady } from "../src/touch/prelude-plan.ts";
 
 test("D292, D294, D297, D302, D304: the players' sounds are the five (ANALOG SYNTH now SWITCHED-ON), then the ten new presets, in order; every piece opens on one of the five", () => {
-  assert.deepEqual(PRESETS.map((p) => p.id), ["chip", "gameboy", "harpsichordSampled", "pianoSampled", "analog", "super16", "sid64", "chamberOrgan", "vocalSynth", "soloVoices", "tomita", "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "berlinSchool", "berlinMinimal", "detroitTechno", "fluteHarp", "orchestraOrgan"]);
-  assert.deepEqual(PRESETS.map((p) => p.name), ["CLASSIC CHIP", "GAME BOY", "HARPSICHORD (SAMPLED)", "PIANO (SAMPLED)", "SWITCHED-ON", "SUPER 16-BIT", "SID 64", "PIPE ORGAN", "VOCAL SYNTH", "SOLO VOICES", "TOMITA", "STRING CONSORT", "BAROQUE BAND", "ZELENKA TRIO", "BACH BRASS", "JAZZ QUARTET", "SALSA", "CHORINHO", "ABBEY ROAD", "BEATLES", "PSYCH", "BOSSA NOVA", "BERLIN SCHOOL", "BERLIN MINIMAL", "DETROIT TECHNO", "FLUTE & HARP", "ORCHESTRA & ORGAN"]);
+  assert.deepEqual(PRESETS.map((p) => p.id), ["chip", "gameboy", "harpsichordSampled", "pianoSampled", "analog", "super16", "sid64", "chamberOrgan", "vocalSynth", "soloVoices", "tomita", "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "berlinSchool", "berlinMinimal", "detroitTechno", "minimal", "fluteHarp", "orchestraOrgan"]);
+  assert.deepEqual(PRESETS.map((p) => p.name), ["CLASSIC CHIP", "GAME BOY", "HARPSICHORD (SAMPLED)", "PIANO (SAMPLED)", "SWITCHED-ON", "SUPER 16-BIT", "SID 64", "PIPE ORGAN", "VOCAL SYNTH", "SOLO VOICES", "TOMITA", "STRING CONSORT", "BAROQUE BAND", "ZELENKA TRIO", "BACH BRASS", "JAZZ QUARTET", "SALSA", "CHORINHO", "ABBEY ROAD", "BEATLES", "PSYCH", "BOSSA NOVA", "BERLIN SCHOOL", "BERLIN MINIMAL", "DETROIT TECHNO", "MINIMAL", "FLUTE & HARP", "ORCHESTRA & ORGAN"]);
   // D302: TEMPLE 64 and AGENT 64 remade; D304: their successors withdrawn too: a stored choice of any opens on NOCTURNE 32-BIT.
   for (const gone of ["temple64", "agent64", "forest64", "party64"]) assert.equal(playerSound(gone), "super16", gone);
   // D510: LUTE, CLAVICHORD and NOCTURNE 32-BIT withdrawn: a stored choice on the nearest kept sound.
   assert.deepEqual(["lute", "clavichord", "nocturne32", "trialClavichord"].map(playerSound), ["harpsichordSampled", "pianoSampled", "super16", "pianoSampled"]);
   const ids = PRESETS.map((p) => p.id);
   // D340: the MORE BACH and CHORALES tabs' exceptions, asked for: the chorales and the Ricercar a 6 on PIPE ORGAN, BWV 1043 on SUPER 16-BIT's strings. D348: and the harpsichord concertos on its harpsichord and strings. D1088: and the Mass's Kyrie II on SOLO VOICES. D1092: Gratias and Dona nobis pacem on ORCHESTRA & ORGAN, provisional (the owner choosing). D1094: and the Mass's other movements (bwv232-NN). D1100: and the Pleni sunt coeli (bwv232-22b). D1120: and the Schübler Chorales (bwv645-650) on PIPE ORGAN.
-  const D340 = /^(chor\d{3}|bwv6[0-6]\d[a-z]?|bwv599|bwv582|bwv552-[12]|bwv537|bwv542|bwv543-2|bwv544|bwv578|bwv53[36]-[12]|bwv565|bwv568|bwv(531|540|549|569|572)(-\d)?|bwv(693|72[0-47]|73[45]|751)|bwv6(69|7[0-9]|8[0-9])|bwv5(2[5-9]|30)-\d|bwv1039-\d|bwv1043-\d|bwv1079-ric6|bwv1079-8[a-d]|bwv228-\d|bwv54-\d|bwv232-\d\d[b]?|bwv64[5-9]|bwv650|bwv10(5[2-9]|6[0-5])-\d)$/;
+  const D340 = /^(chor\d{3}|bwv6[0-6]\d[a-z]?|bwv599|bwv582|bwv552-[12]|bwv537|bwv542|bwv543-2|bwv544|bwv578|bwv53[36]-[12]|bwv565|bwv568|bwv(531|540|549|569|572)(-\d)?|bwv(693|72[0-47]|73[45]|751)|bwv994|bwv999|bwv10(42|47|14|15)-\d|bwv6(69|7[0-9]|8[0-9])|bwv5(2[5-9]|30)-\d|bwv1039-\d|bwv10(0[1-9]|1[0-2]|17|30)-\d|bwv997-\d|bwv1043-\d|bwv1079-ric6|bwv1079-8[a-d]|bwv228-\d|bwv54-\d|bwv232-\d\d[b]?|bwv64[5-9]|bwv650|bwv10(5[2-9]|6[0-5])-\d)$/;
   // D355: and the pieces given a sound of their own (tools/touch/colour-plans), on any of the fifteen.
   // D980: a ready prelude on its fugue's sound, by its fugue's plan.
   for (const [piece, id] of Object.entries(PIECE_SOUND).filter(([p]) => !D340.test(p) && !COLOURS[p] && !(preludeReady(p) && COLOURS[fugueOfPrelude(p)]))) assert.ok(ids.slice(0, 5).includes(id), `${piece}: ${id} (D297: never a period preset)`);
@@ -41,7 +41,7 @@ test("D292, D294, D297, D302, D304: the players' sounds are the five (ANALOG SYN
     if (p.slots) for (const s of p.slots) assert.ok(PATCHES[s], `${p.id}: ${s}`);
     assert.equal(!!p.drums, p.id === "chip", p.id);
     // (D503: JAZZ QUARTET's brushes play with it always; D520, D522: SALSA's and CHORINHO's percussion; D523: ABBEY ROAD's drums; D525: KRAUTROCK's.)
-    assert.equal(p.groove, p.id === "jazzQuartet" ? "brushJazz" : p.id === "salsa" ? "salsaBand" : p.id === "chorinho" ? "choroBand" : p.id === "abbeyRoad" || p.id === "beatles" ? "abbeyRock" : p.id === "krautrock" ? "motorik" : p.id === "bossaNova" ? "bossaNova" : undefined, p.id);
+    assert.equal(p.groove, p.id === "jazzQuartet" ? "brushJazz" : p.id === "salsa" ? "salsaBand" : p.id === "chorinho" ? "choroBand" : p.id === "abbeyRoad" ? "abbeyRock" : p.id === "beatles" ? "beatlesRock" : p.id === "krautrock" ? "motorik" : p.id === "bossaNova" ? "bossaNova" : undefined, p.id);
   }
   setPreset("chip");
   assert.equal(patchFor(0, 3), null, "the classic sound is chip.ts's own");

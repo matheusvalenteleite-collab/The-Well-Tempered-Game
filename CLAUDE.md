@@ -5,7 +5,7 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 ## Where things are
 - **Dev branch:** `claude/wtc-touchscreen-game-pzwxs4`. **Deploy branch (GitHub Pages):** `claude/fux-gradus-two-voice-dataset-ouu87h`; deploy = PR dev → deploy branch, merged.
 - **Live site:** https://matheusvalenteleite-collab.github.io/The-Well-Tempered-Game/play.html. The version mark is in `src/bench/version.ts` ("WTC x.yy"); bump it by 0.01 per deploy.
-- **docs/DECISIONS.md** is the index; the log is split by number into `docs/decisions/` (`grep -n "^| D123 " docs/decisions/*.md`). Every decision is a D-number row; the code cites them (`D123`). Take the next number from docs/decisions/BLOCKS.md after `git fetch`.
+- **docs/DECISIONS.md** is the index; the log is split by number into `docs/decisions/` (`grep -n "^| D123 " docs/decisions/*.md`). Every decision is a D-number row; the code cites them (`D123`). A branch writes its decisions as `Dnew-<branch>-<n>` and never claims a number; the merger into dev runs `node tools/decisions/assign.mjs` (docs/decisions/BLOCKS.md).
 - **Split files (code audit, 30 Nov):** `sound.ts`, `stage-bg.ts`, `chip.ts` and `proto-game.ts` are now hubs; most of their code lives in `src/touch/sound/`, `src/touch/stage/`, `src/touch/chip/` and `src/bench/game/` (big methods as functions taking `self`). A merge conflict there: take dev's hub and re-apply your change in the file that now holds the code (`grep -rn "function <name>" src/`). Tests read the source through `test/*-src.ts`.
 - **docs/INSTRUMENT-PROJECT.md:** the instrument research project (D1165, 1 Dec): the owner's notes on every instrument, to work through; researched articulation is a priority. Listening-page tools: `tools/touch/listening-session/`.
 - **docs/SESSIONS.md:** who does what (the owner talks mainly to the COORDINATOR session, brief docs/coordinator/COORDINATOR.md, D1372; he may hold one-on-ones with any session, which then tells the coordinator in one line what he decided). Keep it current.
@@ -13,9 +13,10 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - **docs/audits/CODE-AUDIT-PHASE1.md:** the code audit. Phase 2's quick wins are done (D1050-D1053); what remains is in BACKLOG. **docs/PROJECT-BRIEF.md:** a two-page description of the game to paste into Claude chat.
 
 ## Checks before any merge or deploy
+**The merging session updates the item's line in docs/BACKLOG.md in the same merge** (done items go to docs/BACKLOG-ARCHIVE.md).
 **The owner never presses anything on GitHub (D1196): a session merges its own deploy PR by the API** (`gh api -X PUT repos/matheusvalenteleite-collab/The-Well-Tempered-Game/pulls/<n>/merge -f merge_method=merge`), after the checks below, and confirms the Pages run and the live version.
 **Run the full tier (`npm run test:full`) before pushing to the dev branch, not only before a deploy** (1 Dec: a push checked by the quick tier alone broke `test/d640-all-pieces` and blocked every deploy until fixed). Several sessions share the dev branch: fetch and merge just before pushing, never force.
-`npx tsc --noEmit -p .` (no memory flag needed any more) · `npm run test:full` (everyday work: `npm test`, the quick tier, which skips the 14 exhaustive files listed in `test/full-tier.txt`; the Pages build runs the full tier) · `npx vite build` · `node tools/touch/thumb-reach.cjs` (needs `npx vite preview --port 5310` running). · `node tools/touch/selection-overlap.cjs` (D1304: every piece card's right column, no overlap, at both phone sizes; same preview server). End commits with the attribution lines the session gives.
+`npx tsc --noEmit -p .` (no memory flag needed any more) · `npm run test:full` (everyday work: `npm test`, the quick tier, which skips the 14 exhaustive files listed in `test/full-tier.txt`; the Pages build runs the full tier) · `npx vite build` · `node tools/touch/thumb-reach.cjs` (needs `npx vite preview --port 5310` running). · `node tools/touch/selection-overlap.cjs` (D1304: every piece card's right column, no overlap, at both phone sizes; same preview server). · **Every deploy rebuilds Atlas LISTEN (`npm run atlas:listen && npm run atlas`) and republishes it** (6 Dec). End commits with the attribution lines the session gives.
 
 ## The owner's standing rules (never break without asking)
 - Whole works only; **never add notes**. Ornaments come from the print, and written trills are always played (band and computer keys always play them; on the player's own line the print offers the ornament and his shake plays it). Editors' standard solutions of puzzle canons are allowed. (Under test, D1493: the PLAYER adding passing notes on the harpsichord, in period style; the game itself still never adds notes.)
@@ -46,5 +47,5 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 
 ## Live, priority, waiting
 - **Live:** see `src/bench/version.ts` ("WTC x.yy"); release history in docs/RELEASES.md.  Each deploy also adds its digest entry in `src/bench/whats-new.ts` (D1721).
-- **Owner's top priority:** gestures that let the player improvise on the sound; then the instrument project (docs/INSTRUMENT-PROJECT.md).
+- **Owner's top priority:** the instrument project (docs/INSTRUMENT-PROJECT.md); gestures for improvising on the sound are medium priority (owner, 6 Dec).
 - **Waiting for the owner's ear:** https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (kept by the gesture session; update when one is decided).

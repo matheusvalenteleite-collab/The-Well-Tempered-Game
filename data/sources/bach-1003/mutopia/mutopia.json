@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1457,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1457",
+  "title": "BWV 1003 Allegro",
+  "opus": "BWV 1003",
+  "source": "Bach-Gesellschaft Edition 1879 Band 27.1",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1003/bwv-1003_4/bwv-1003_4.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1003/bwv-1003_4/bwv-1003_4.mid"
+  ],
+  "kept": [
+   "bwv-1003_4.ly",
+   "bwv-1003_4.mid"
+  ]
+ }
+]

@@ -132,6 +132,8 @@ export interface Play {
   detune?: number;
   /** D223: where the note joins the sound in place of its bus (D299: no longer used by BLUETOOTH MODE). */
   into?: AudioNode;
+  /** Atlas LISTEN's mixer: the voice index whose strip this band note joins (set only while the mixer is off its default). */
+  mixVoice?: number;
   /** D252: false: not doubled by the coupling (the coupling's own notes). */
   couple?: boolean;
   /**
@@ -202,6 +204,8 @@ export interface Play {
   terrace?: number;
   /** TRIAL: the hairpins' and the palette's dB here: a small brightness (sound.ts swellToneDb). */
   swell?: number;
+  /** D2008 (the family lift, organ): the stops the PLAYER's note takes for a stretch, one registration from entry to rest (colour.ts bandRegistration). */
+  famReg?: import("../registration.ts").StopId[];
   /**
    * D504: the basso continuo joins this note (Patch.continuo), by the piece's continuo script where the note
    * starts (trio.ts ContinuoScript: the music's structure, never the player's score); "strong": on a strong beat

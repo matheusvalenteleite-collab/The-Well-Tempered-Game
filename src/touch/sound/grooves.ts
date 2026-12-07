@@ -51,6 +51,7 @@ export function grooveHits(g: Groove, b: number, bar: number, per: number, compo
       for (const s of subs) out.push({ drum: "hat", at: s, vel: 0.26 });
       break;
     case "abbeyRock":
+    case "beatlesRock":
       if (b === 0 || (per === 4 && b === 2)) out.push({ drum: "kick", at: 0, vel: 0.6 });
       if (back) out.push({ drum: "snare", at: 0, vel: 0.5 });
       for (const s of subs) out.push({ drum: "hat", at: s, vel: s ? 0.22 : 0.3 });

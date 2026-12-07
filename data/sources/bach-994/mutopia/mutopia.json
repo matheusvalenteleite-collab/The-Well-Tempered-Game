@@ -1,0 +1,19 @@
+[
+ {
+  "id": 66,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=66",
+  "title": "Applicatio",
+  "opus": "BWV 994",
+  "source": "Bach-Gesellschaft",
+  "license": "Public Domain",
+  "maintainer": "Allen Garvin",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV994/bach-applicatio/bach-applicatio.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV994/bach-applicatio/bach-applicatio.mid"
+  ],
+  "kept": [
+   "bach-applicatio.ly",
+   "bach-applicatio.mid"
+  ]
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "id": 54,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=54",
+  "title": "Lute Suite BWV 997: 5. Double",
+  "opus": "BWV 997",
+  "source": "Unknown",
+  "license": "Public Domain",
+  "maintainer": "David Megginson david",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV997/bwv997-05double/bwv997-05double.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV997/bwv997-05double/bwv997-05double.mid"
+  ],
+  "kept": [
+   "bwv997-05double.ly",
+   "bwv997-05double.mid"
+  ]
+ }
+]

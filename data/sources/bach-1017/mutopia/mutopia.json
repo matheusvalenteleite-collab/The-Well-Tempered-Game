@@ -1,0 +1,22 @@
+[
+ {
+  "id": 1733,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1733",
+  "title": "Sonata for Violin and Clavier No.4",
+  "opus": "BWV 1017",
+  "source": "Leipzig: Breitkopf & Härtel, (1860). Plate B.W.IX",
+  "license": "Public Domain",
+  "maintainer": "Ryan Prince rprincerp",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1017/bwv1017/bwv1017.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1017/bwv1017/bwv1017-mids.zip"
+  ],
+  "kept": [
+   "bwv1017.ly",
+   "bwv1017-1.mid",
+   "bwv1017-2.mid",
+   "bwv1017-3.mid",
+   "bwv1017.mid"
+  ]
+ }
+]

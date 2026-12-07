@@ -426,6 +426,33 @@ function moreBachSounds(): Record<string, string> {
     ...Object.fromEntries([1, 2, 3].flatMap((n) => [`bwv525-${n}`, `bwv526-${n}`, `bwv527-${n}`, `bwv528-${n}`, `bwv529-${n}`, `bwv530-${n}`]).map((id) => [id, "chamberOrgan"])),
     // D1702: the flute trio sonata (1039), two flutes and continuo, on SUPER 16-BIT (its flute and cello, as the concertos) until the owner has heard it.
     ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1039-${n}`, "super16"])),
+    // D1865: the solo violin partita BWV 1002 on SUPER 16-BIT (its violin, as the concertos) until the owner has heard it.
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`bwv1002-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1001-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1003-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`bwv1004-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1005-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1006-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1006a-${n}`, "harpsichordSampled"])), // D2049: the keyboard suite 1006a, as the other new Mutopia keyboard pieces
+    ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1027-${n}`, "harpsichordSampled"])), "bwv1000-1": "harpsichordSampled", // D2050: the gamba sonata 1027 and the lute fugue 1000 (PDMX), the default keyboard sound, no sound change
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1007-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1008-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`bwv1009-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1010-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1011-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1012-${n}`, "super16"])),
+    // D1877: the Flute Sonata BWV 1030.
+    ...Object.fromEntries([1, 2, 3].map((n) => [`bwv1030-${n}`, "super16"])),
+    // D1878: the Violin Sonata BWV 1017.
+    ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1017-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`bwv997-${n}`, "super16"])), // D1944: the Lute Suite 997
+    bwv994: "super16", // D1943: Applicatio, as the other new Mutopia keyboard pieces
+    // D2043..6: BWV 999, 1042, 1047, 1014, 1015 on the default (no sound change).
+    bwv999: "super16",
+    ...Object.fromEntries([1, 2, 3].map((n) => [`bwv1042-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3].map((n) => [`bwv1047-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1014-${n}`, "super16"])),
+    ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1015-${n}`, "super16"])),
     // D1143: Clavier-Übung III's "Allein Gott" trio (676) and fughetta (677) on PIPE ORGAN (their line-ups, chosen D1149, in presets.ts `pieces`, for the owner's ear).
     "bwv676": "chamberOrgan",
     "bwv677": "chamberOrgan",

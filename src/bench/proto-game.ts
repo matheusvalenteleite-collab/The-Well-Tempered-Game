@@ -32,10 +32,11 @@ import { Crowd, CROWD_LEAVE, CROWD_LEAVE_PRELUDE, GOOD_TIMING, PERFORMANCE_WEIGH
 import { keySignature, type Ornament, ornamentMark, ornamentsOf, type Shake, shakeOf } from "../touch/ornament-play.ts";
 import { SubjectSound } from "../touch/subject-fx.ts";
 import { bandTrimDb, entryGain, isSoloPiece, liftGain, playerToneDb, soloLiftDb, soloTrimDb } from "../touch/player-lift.ts";
+import { FAMILY, famEntryGain, famPlayer } from "../touch/lift-family.ts";
 import { busoniReaches, expressiveAll, PATCHES, patchIdFor, pieceLineUp, preset, registerAll, setPieceLayout } from "../touch/sound.ts";
 import { hasManualScript, manualScript } from "../touch/harpsi-manuals.ts";
 import { busoniLeads, ColourPlan, colourPlanFor, coloursLoaded, loadColours } from "../touch/colour.ts";
-import { FormLayer } from "../touch/fugue-form.ts";
+import { FormLayer, OWN_HAND_STOPS } from "../touch/fugue-form.ts";
 import { continuoFor, type ContinuoScript, TRIO_ID, trioLayout } from "../touch/trio.ts";
 import { stageFor, type StageScript } from "../touch/stage.ts";
 import { BAND_GROWTH, type GrowthSpec, lengthCaps, type MuteSpec, PIECE_GROWTH, unisonAt, unisonLate, type UnisonSpan, unisonSpans, type UnisonSpec } from "../touch/band-growth.ts";
@@ -548,7 +549,9 @@ export class ProtoGame {
     this.anchorTick = this.start;
     // D413: the beats kept on the passage's grid under his shorter lead (one before the first sounding, unheard).
     // D1291: LISTEN's beats on the grid too (its lead may be shorter than a beat).
-    this.nextBeat = (o.demo || o.allBand) && !o.wait ? this.entry - this.beat : this.start;
+    // D2009: LISTEN's beats on the bar's grid wherever it starts (a run begun between two beats, as a pause,
+    // a sound or tempo change leaves it, put every drum beat off the music's by the remainder).
+    this.nextBeat = o.allBand && !o.wait ? gridBeatAtOrAfter(f, this.entry, f.meters?.length ? beatOf(f, this.entry).ticks : this.beat) - (f.meters?.length ? beatOf(f, this.entry).ticks : this.beat) : o.demo && !o.wait ? this.entry - this.beat : this.start;
     // D328, THE LAB's BAND TIME (band-time.ts): the band waits for the player, or follows; never in the game (MECH.bandTime "fixed").
     // D340: a chorale's band WAITS (its own `bandTime`) after each fermata, as at a cadence, whatever MECH says.
     const bandMode = MECH.bandTime !== "fixed" ? MECH.bandTime : (f.bandTime ?? "fixed");
@@ -2924,7 +2927,9 @@ export class ProtoGame {
   /** D508: a note of the player's: its subject entry forward (PLAYER_ENTRY_DB), its tone (Play.tone) matched to the band's. */
   balanced(e: Play, voice: number, on: number): Play {
     const sn = this.subj.cues.note(voice, on);
-    const lv = sn ? entryGain(true) : 1;
+    const fp = FAMILY.on ? famPlayer(this.f, this.subj.cues, voice, on) : null;
+    if (fp) e = { ...e, ...fp.play, ...(fp.play.tone !== undefined ? { tone: (e.tone ?? 0) + fp.play.tone } : {}), level: (e.level ?? 1) * fp.lv };
+    const lv = sn ? famEntryGain(true) ?? entryGain(true) : 1;
     if (lv === 1 && !this.tone) return e;
     return { ...e, ...(lv !== 1 ? { level: (e.level ?? 1) * lv } : {}), ...(this.tone ? { tone: (e.tone ?? 0) + this.tone } : {}) };
   }
@@ -2944,7 +2949,8 @@ export class ProtoGame {
       const pal = W.paletteAt(v, n.on);
       const place = metricPlace((t) => inBar(this.f, t), n.on, this.beat);
       // TRIAL (sound.ts registerAll): the harpsichord's and the organ's terrace and swell (chip.ts noteNow).
-      if (W.levelAt && W.swellAt && registerAll(preset().id)) (out.terrace = W.levelAt(v, n.on)), (out.swell = W.swellAt(v, n.on) + pal.weight[place]);
+      // D2022: not the terrace of the stops where each hand keeps its own (fugue-form.ts OWN_HAND_STOPS).
+      if (W.levelAt && W.swellAt && registerAll(preset().id)) (OWN_HAND_STOPS.has(this.f.id) ? 0 : (out.terrace = W.levelAt(v, n.on))), (out.swell = W.swellAt(v, n.on) + pal.weight[place]);
       out.lineDb = W.lineDynAt(v, n.on) + pal.weight[place] + (g?.phrase ? phraseArchDb(g.phrase.x) : 0) + (v === this.f.voices.length - 1 ? pal.bassDb : 0) + (W.subject.has(`${v}:${n.on}`) ? pal.entryDb : pal.othersDb);
       if (pal.dampMul !== 1) out.dampMul = pal.dampMul;
       if (pal.roomMul !== 1) out.roomMul = pal.roomMul;
@@ -3050,4 +3056,10 @@ export class ProtoGame {
     ].filter(Boolean);
     return [...head, ...this.diag].join("\n");
   }
+}
+
+/** D2009: the first beat on the bar's grid at or after a tick (the bar's start plus whole beats). Pure. */
+export function gridBeatAtOrAfter(f: TouchFugue, tick: number, beat: number): number {
+  const bar = tick - inBar(f, tick);
+  return bar + Math.ceil((tick - bar) / beat - 1e-6) * beat;
 }

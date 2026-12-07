@@ -1,5 +1,5 @@
 /**
- * D1979: five Bach organ works from PDMX MusicXML (CC0), developer MORE tab only (ORGAN FUGUES),
+ * D2003: five Bach organ works from PDMX MusicXML (CC0), developer MORE tab only (ORGAN FUGUES),
  * provisional, whole works; no note added or dropped, unisons of two layers merged (D363).
  * BWV 541 was skipped (the file holds 165 of 188 bars).
  */
@@ -10,7 +10,7 @@ import { fugueById, loadExtras, type TouchFugue } from "../src/touch/fugue.ts";
 import { liteTabOf } from "../src/bench/lite.ts";
 
 await loadExtras();
-const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).reduce((t, b) => t + b.notes.length, 0);
+const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).filter((b) => !b.as).reduce((t, b) => t + b.notes.length, 0); // D2022: a 16′ reed seat (bandVoices .as) is a stop, not notes of the score
 
 // id: [notes kept, bars, meter]
 const PIECES: Record<string, [number, number, string]> = {
@@ -20,7 +20,7 @@ const PIECES: Record<string, [number, number, string]> = {
   "bwv569": [1759, 152, "3/4"], "bwv572": [3129, 203, "12/8"],
 };
 
-test("D1979: MORE tab only, in the organ-fugues section, provisional credit", () => {
+test("D2003: MORE tab only, in the organ-fugues section, provisional credit", () => {
   for (const id of Object.keys(PIECES)) {
     assert.equal(liteTabOf(id), "MORE", id);
     const f = fugueById(id);
@@ -30,7 +30,7 @@ test("D1979: MORE tab only, in the organ-fugues section, provisional credit", ()
   }
 });
 
-test("D1979: notes, bars and meters as read from the files", () => {
+test("D2003: notes, bars and meters as read from the files", () => {
   for (const [id, [notes, bars, meter]] of Object.entries(PIECES)) {
     const f = fugueById(id);
     assert.equal(total(f), notes, `${id} notes`);
@@ -44,11 +44,11 @@ test("D1979: notes, bars and meters as read from the files", () => {
   assert.equal(b("bwv549-1") + b("bwv549-2"), 88);
 });
 
-test("D1979: BWV 541 is not imported (its file is incomplete)", () => {
+test("D2003: BWV 541 is not imported (its file is incomplete)", () => {
   assert.ok(!/"bwv541[-"]/.test(readFileSync("data/touch/extras-index.json", "utf8")));
 });
 
-test("D1979: SOURCE.md names the licence and says provisional", () => {
+test("D2003: SOURCE.md names the licence and says provisional", () => {
   for (const n of [531, 540, 549, 569, 572]) {
     const p = `data/sources/bach-${n}/SOURCE.md`;
     assert.ok(existsSync(p), p);

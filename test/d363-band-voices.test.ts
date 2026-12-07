@@ -22,6 +22,11 @@ await loadExtras();
 
 // D366: the divisi of Rother's edition (one staff a voice; its chords and second lines on a staff) in 12 of the 48.
 const WITH_BAND: Record<string, number[]> = {
+  "bwv997-1": [0], "bwv997-2": [0], "bwv997-3": [1], "bwv997-4": [0], "bwv997-5": [0], // D1944: the Lute Suite (chords as band voices)
+  "bwv999": [0], "bwv1014-1": [0, 1], "bwv1014-2": [0, 1], "bwv1015-4": [1], "bwv1042-1": [0], "bwv1042-2": [0], "bwv1042-3": [0], // Dnew-imports-dec7
+  // Dnew-imports-dec7b: BWV 1006a (Mutopia) and the lute fugue 1000 (PDMX): chord tones as band voices.
+  "bwv1000-1": [1, 2], "bwv1006a-1": [0, 1], "bwv1006a-2": [0, 1], "bwv1006a-3": [0, 1], "bwv1006a-4": [0, 1], "bwv1006a-5": [1], "bwv1006a-6": [1], "bwv1006a-7": [1],
+  bwv994: [0, 1], // D1943: Applicatio (the upper staff has up to three voices)
   wtc1f06: [2],
   wtc1f07: [1],
   wtc1f15: [0, 2],
@@ -37,6 +42,8 @@ const WITH_BAND: Record<string, number[]> = {
   wtc2f17: [3],
   // D1681: batch 2's keyboard pieces: the overlapping lines of the little preludes, BWV 895 and 952, kept as band-only voices (divisi).
   bwv924: [0], bwv926: [0], bwv928: [0, 1], bwv933: [0], bwv934: [0], bwv935: [1], bwv936: [0], bwv937: [0], bwv940: [0, 1], bwv941: [0, 1], bwv943: [0, 1], bwv952: [0], "bwv895-2": [3],
+  // D1865: the Partita BWV 1002 (violin): chords of the solo violin.
+  "bwv1001-1": [0], "bwv1001-2": [0], "bwv1001-3": [0], "bwv1003-1": [0], "bwv1003-2": [0], "bwv1003-3": [0], "bwv1004-2": [0], "bwv1004-3": [0], "bwv1004-5": [0], "bwv1005-1": [0], "bwv1005-2": [0], "bwv1005-3": [0], "bwv1006-1": [0], "bwv1006-2": [0], "bwv1006-3": [0], "bwv1006-4": [0], "bwv1006-5": [0], "bwv1006-6": [0], "bwv1007-2": [0], "bwv1007-4": [0], "bwv1008-2": [0], "bwv1008-3": [0], "bwv1008-4": [0], "bwv1008-5": [0], "bwv1009-1": [0], "bwv1009-2": [0], "bwv1009-4": [0], "bwv1009-5": [0], "bwv1009-6": [0], "bwv1010-1": [0], "bwv1010-2": [0], "bwv1010-3": [0], "bwv1010-4": [0], "bwv1010-6": [0], "bwv1011-1": [0], "bwv1011-2": [0], "bwv1011-3": [0], "bwv1011-5": [0], "bwv1012-2": [0], "bwv1012-4": [0], "bwv1012-5": [0], "bwv1012-6": [0], "bwv1012-7": [0], "bwv1030-1": [1], "bwv1030-2": [1, 2], "bwv1030-3": [1, 2], "bwv1008-7": [0], "bwv1002-1": [0], "bwv1002-5": [0], "bwv1002-7": [0], "bwv1002-8": [0],
   "bwv1080-05": [0, 1, 3],
   "bwv1080-06": [0],
   "bwv1080-07": [0],
@@ -118,6 +125,11 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv807-6": [0, 1, 2],
   "bwv810-6": [1, 2],
   "bwv812-3": [0, 1, 2, 3],
+  // D2011: the re-split pieces (tools/touch/voice-resplit.ts) and BWV 827 Menuet/Gigue 6: twins and chord tones on a line's own voice.
+  "bwv827-6": [1, 2],
+  bwv637: [0, 1, 2],
+  bwv939: [0, 2],
+  "bwv902-2": [2, 3],
   "bwv808-2": [0, 1],
   "bwv808-3": [0, 1],
   "bwv808-7": [1],
@@ -216,13 +228,14 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv543-2": [2, 3],
   "bwv544": [2, 3],
   "bwv578": [3],
-  "bwv533-1": [0, 1],
-  "bwv533-2": [0, 1],
-  "bwv536-1": [1],
-  "bwv536-2": [2],
-  "bwv565": [0,1,2],
-  "bwv568": [2],
-  "bwv531-1": [1, 2], "bwv531-2": [1, 2], "bwv540-1": [1, 2], "bwv540-2": [1, 2], "bwv549-1": [2], "bwv549-2": [2], "bwv569": [2], "bwv572": [1, 2], // D1979: the PDMX organ works
+  // D2022: and the 16′ reed (the pedal, last) in the big preludes, toccatas and fugues too.
+  "bwv533-1": [0, 1, 4],
+  "bwv533-2": [0, 1, 2],
+  "bwv536-1": [1, 3],
+  "bwv536-2": [2, 3],
+  "bwv565": [0, 1, 2, 3],
+  "bwv568": [2, 3],
+  "bwv531-1": [1, 2, 3], "bwv531-2": [1, 2, 3], "bwv540-1": [1, 2, 3], "bwv540-2": [1, 2, 3], "bwv549-1": [2, 3], "bwv549-2": [2, 3], "bwv569": [2, 3], "bwv572": [1, 2, 3], // D2003: the PDMX organ works
   "bwv720": [0],
   "bwv724": [2],
   "bwv735": [0, 2], // D1856: its tiny streams (right/v2, v3; left/v6, v7) ride on the right-hand upper and the left hand.

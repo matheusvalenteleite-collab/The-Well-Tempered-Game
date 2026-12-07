@@ -21,6 +21,8 @@ import type { Chip, Play } from "../src/touch/chip.ts";
 await loadExtras();
 const dB = (g: number) => 20 * Math.log10(g);
 const SOLO = ["hconcerto", "concerto", "cantata"];
+/** Dnew-imports-dec7: BWV 1042 and 1047 (MORE tab, provisional) have no measured SOLO_LOUD row yet (the scan needs a browser render; BACKLOG): they use D508's match without a trim, as soloLiftDb falls back to. */
+const UNCALIBRATED = ["bwv1042-1", "bwv1042-2", "bwv1042-3", "bwv1047-1", "bwv1047-2", "bwv1047-3"];
 const soloIds = (): string[] => {
   const out: string[] = [];
   for (const [id] of Object.entries(PIECE_SOUND)) {
@@ -32,7 +34,7 @@ const soloIds = (): string[] => {
 
 test("D851: the solo pieces are the collections with a soloist over an orchestra, and only they", () => {
   const ids = soloIds();
-  assert.equal(ids.length, 42 + 3 + 2, ids.join(" "));
+  assert.equal(ids.length, 42 + 3 + 2 + UNCALIBRATED.length, ids.join(" "));
   for (const id of ids) assert.ok(isSoloPiece(fugueById(id)), id);
   for (const f of FUGUES) assert.ok(!isSoloPiece(f), f.id);
   for (const id of ["bwv1080-01", "bwv772", "bwv228-1", "bwv1079-ric6", "chor001"]) assert.ok(!isSoloPiece(fugueById(id)), id);
@@ -41,6 +43,7 @@ test("D851: the solo pieces are the collections with a soloist over an orchestra
 test("D852: SOLO_LOUD: every solo piece on its own sound, every voice a player can choose, its level within bounds, both paths; the continuo's floor within the band's", () => {
   assert.ok(SOLO_TARGET_DB >= 0 && SOLO_TARGET_DB <= 3);
   for (const id of soloIds()) {
+    if (UNCALIBRATED.includes(id)) { assert.ok(!SOLO_LOUD[id], id); continue; }
     const f = fugueById(id);
     const row = SOLO_LOUD[id];
     assert.ok(row, `${id}: a row`);

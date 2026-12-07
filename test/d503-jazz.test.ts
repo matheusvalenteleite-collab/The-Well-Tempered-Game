@@ -114,7 +114,7 @@ test("D503: the recordings: the vibraphone C3-F6 (mf every semitone, pp and ff e
   // since II/15's alto, the one that wanted G2, left the vibraphone: tools/touch/octaves/audit.ts -x).
   // D640: the bass to C1 and the vibraphone to G#2 (the other playable pieces, every note read within 5: collections.ts -x).
   assert.deepEqual(reachOf(SAMPLED.jazzBass, "jazzBass"), { lo: 24, hi: 73 });
-  assert.deepEqual(reachOf(SAMPLED.jazzVibes, "jazzVibes"), { lo: 44, hi: 91 });
+  assert.deepEqual(reachOf(SAMPLED.jazzVibes, "jazzVibes"), { lo: 43, hi: 91 }); // D1871: down 5 (was 4), for the cello suite BWV 1007's G2: a declared reach only, no sound changes for the 48 or the earlier pieces.
 });
 
 test("D503: the player's touch: LANDING the mallet, the weight, the pluck (three zones); SWAY the motor's speed; the slide the instrument's own", () => {

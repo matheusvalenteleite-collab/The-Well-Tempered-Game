@@ -74,6 +74,16 @@ const REFERENCE: Record<string, number> = {
   // ♩ = 112; II Andante 3/4 at ♩ = 60 (the semiquavers of the right hand about 4 a second); III Presto 2/2 at 𝅗𝅥 = 88. Harpsichordists take about these.
   // D1680: Toccata in F-sharp minor, BWV 910 (editorial, quarter notes a minute; the print marks no tempo).
   bwv910: 80,
+  // D1943: Applicatio, BWV 994 (editorial; the print marks no tempo).
+  bwv994: 92,
+  // D1944: Lute Suite BWV 997 (editorial; the print marks 60 and 100 for the first two, no more; 6/8 and 3/4 movements by the dotted or written pulse).
+  "bwv997-1": 60, "bwv997-2": 66, "bwv997-3": 56, "bwv997-4": 84, "bwv997-5": 84,
+  // Dnew-imports-dec7-6: BWV 999, 1042, 1047, 1014, 1015 (editorial, as the Italian Concerto's: the pulse of the written metre, 2/2 by the half note, 6/8 and 3/8 by the dotted pulse; the prints mark none).
+  bwv999: 76,
+  "bwv1042-1": 76, "bwv1042-2": 52, "bwv1042-3": 88,
+  "bwv1047-1": 76, "bwv1047-2": 58, "bwv1047-3": 104,
+  "bwv1014-1": 50, "bwv1014-2": 76, "bwv1014-3": 62, "bwv1014-4": 112,
+  "bwv1015-1": 52, "bwv1015-2": 112, "bwv1015-3": 58, "bwv1015-4": 84,
   // D1681: batch 2's other keyboard pieces (editorial, quarter notes a minute; the prints mark none; 3/8 and 9/8 pieces by the dotted pulse).
   "bwv924": 72,
   "bwv926": 88,
@@ -107,6 +117,17 @@ const REFERENCE: Record<string, number> = {
   // 529 I Allegro ♩ = 120, II Largo 6/8 at ♪ = 126, III Allegro 2/4 at ♩ = 120). Organists take about these.
   "bwv525-1": 100, "bwv525-2": 54, "bwv525-3": 126, "bwv1039-1": 63, "bwv1039-2": 120, "bwv1039-3": 56, "bwv1039-4": 168,
   "bwv528-1": 120, "bwv528-2": 60, "bwv528-3": 132,
+  // D1865: Partita 1 for solo violin, BWV 1002 (editorial, quarter notes a minute; the print marks none; the Mutopia MIDI's 32, 76, 130, 109, 55, 140, 140, 160 are a typesetter's placeholders; the 9/8 Borea by its dotted pulse ♩. = 60).
+  // D1866: Sonata 1 for solo violin, BWV 1001 (editorial; the print marks none; the 12/8 Siciliana and the 3/8 Presto by the dotted pulse).
+  "bwv1001-1": 48, "bwv1001-2": 84, "bwv1001-3": 54, "bwv1001-4": 80,
+  "bwv1003-1": 48, "bwv1003-2": 84, "bwv1003-3": 60, "bwv1003-4": 88,
+  "bwv1004-1": 80, "bwv1004-2": 72, "bwv1004-3": 56, "bwv1004-4": 66, "bwv1004-5": 60, // D1868, editorial guesses
+  "bwv1005-1": 48, "bwv1005-2": 80, "bwv1005-3": 46, "bwv1005-4": 100, // D1869, editorial guesses
+  "bwv1006a-1": 100, "bwv1006a-2": 66, "bwv1006a-3": 104, "bwv1006a-4": 120, "bwv1006a-5": 120, "bwv1006a-6": 108, "bwv1006a-7": 100, "bwv1027-1": 54, "bwv1027-2": 108, "bwv1027-3": 60, "bwv1027-4": 76, "bwv1000-1": 80, // Dnew-imports-dec7b-1, editorial guesses, as 1006
+  "bwv1006-1": 100, "bwv1006-2": 66, "bwv1006-3": 104, "bwv1006-4": 120, "bwv1006-5": 120, "bwv1006-6": 108, "bwv1006-7": 100, "bwv1007-1": 80, "bwv1007-2": 70, "bwv1007-3": 80, "bwv1007-4": 60, "bwv1007-5": 120, "bwv1007-6": 120, "bwv1007-7": 120, "bwv1008-1": 80, "bwv1008-2": 66, "bwv1008-3": 80, "bwv1008-4": 56, "bwv1008-5": 120, "bwv1008-6": 120, "bwv1008-7": 120, "bwv1009-1": 120, "bwv1009-2": 84, "bwv1009-3": 120, "bwv1009-4": 60, "bwv1009-5": 120, "bwv1009-6": 120, "bwv1010-1": 110, "bwv1010-2": 84, "bwv1010-3": 100, "bwv1010-4": 60, "bwv1010-5": 120, "bwv1010-6": 120, "bwv1010-7": 120, "bwv1011-1": 80, "bwv1011-2": 84, "bwv1011-3": 96, "bwv1011-4": 56, "bwv1011-5": 120, "bwv1011-6": 120, "bwv1011-7": 120, "bwv1012-1": 100, "bwv1012-2": 70, "bwv1012-3": 100, "bwv1012-4": 56, "bwv1012-5": 120, "bwv1012-6": 120, "bwv1012-7": 120, "bwv1030-1": 68, "bwv1030-2": 60, "bwv1030-3": 120, "bwv1017-1": 52, "bwv1017-2": 112, "bwv1017-3": 54, "bwv1017-4": 100, // D1872/D1876, editorial guesses (the print's MIDI tempi, 60/140/80, are placeholders)
+  //  // D1871, the typesetter's MIDI tempi (editorial; the print marks none; quarter notes a minute)
+  // D1870, editorial guesses (quarter notes a minute; the print marks none)
+  "bwv1002-1": 60, "bwv1002-2": 72, "bwv1002-3": 120, "bwv1002-4": 100, "bwv1002-5": 56, "bwv1002-6": 90, "bwv1002-7": 84, "bwv1002-8": 96,
   // D1703: BWV 526 (Vivace ♩ 120, Largo 54, Allegro 132), 527 (Andante 72, Adagio e dolce 6/8 60, Vivace 96), 530 (Vivace 120, Lento 6/8 60, Allegro 126), editorial.
   "bwv526-1": 120, "bwv526-2": 54, "bwv526-3": 132, "bwv527-1": 72, "bwv527-2": 60, "bwv527-3": 96, "bwv530-1": 120, "bwv530-2": 60, "bwv530-3": 126,
   "bwv529-1": 120, "bwv529-2": 63, "bwv529-3": 120,
@@ -169,7 +190,7 @@ const REFERENCE: Record<string, number> = {
   // D1155: the organ fugues (editorial, quarter notes a minute; no tempo words in the print): 537 alla breve 𝅗𝅥 = 58 (a grave, chromatic fugue, about 4½
   // minutes); 542 ♩ = 76 (about 6 minutes); 543 in 6/8 ♩. = 72 (about 4 minutes); 544 ♩ = 72, calm (about 5 minutes); 578 ♩ = 72 (about 4 minutes).
   "bwv537": 116 /* 𝅗𝅥 = 58 */, "bwv542": 76, "bwv543-2": 108 /* ♩. = 72 */, "bwv544": 72, "bwv578": 72, "bwv533-1": 96, "bwv533-2": 84, "bwv536-1": 72, "bwv536-2": 96, "bwv565": 80, "bwv568": 69, "bwv693": 60, "bwv727": 56, "bwv721": 60, "bwv734": 60, "bwv735": 72, "bwv751": 60, "bwv720": 72, "bwv723": 66, "bwv724": 84,
-  // D1979: the PDMX organ works (EDITORIAL GUESSES, quarter notes a minute; the print has no tempo words, only 572's French ones, which one tempo cannot follow): 531 prelude 66, fugue 72; 540 toccata in 3/8 at ♪ = 180 (quarter 90, about 7 minutes), fugue 2/2 at 𝅗𝅥 = 52; 549 prelude 72, fugue 76; 569 ♩ = 84 (about 5 minutes); 572 a middle 80 for Très vitement (♩. = 53), Gravement and Lentement alike.
+  // D2003: the PDMX organ works (EDITORIAL GUESSES, quarter notes a minute; the print has no tempo words, only 572's French ones, which one tempo cannot follow): 531 prelude 66, fugue 72; 540 toccata in 3/8 at ♪ = 180 (quarter 90, about 7 minutes), fugue 2/2 at 𝅗𝅥 = 52; 549 prelude 72, fugue 76; 569 ♩ = 84 (about 5 minutes); 572 a middle 80 for Très vitement (♩. = 53), Gravement and Lentement alike.
   "bwv531-1": 66, "bwv531-2": 72, "bwv540-1": 90, "bwv540-2": 104, "bwv549-1": 72, "bwv549-2": 76, "bwv569": 84, "bwv572": 80,
   // D1143: Clavier-Übung III's "Allein Gott" settings (editorial; the print has no tempo words): the trio 676 in 6/8 at ♩. = 56 (84 quarter notes a
   // minute: about 4½ minutes, as organists commonly take it, an easy-going pastorale, not a gigue); the fughetta 677 at ♩ = 76 (about a minute, its
@@ -226,13 +247,26 @@ const REFERENCE: Record<string, number> = {
   "bwv228-1": 84, "bwv228-2": 72, "bwv54-1": 56, "bwv54-3": 112,
 };
 /**
+ * Dnew-dance-tempi-1 (owner, 6 Dec: "just make their default time as fast as canonical recordings"): the gavottes, bourrées, French courantes,
+ * Italian correntes and passepieds of MORE BACH play at the tempo of canonical (period-instrument) recordings, quarter notes a minute, by piece.
+ * They are NEVER lowered for playability (neither the 5.5 notes-a-second cap nor the 75% floor): the busiest ones pass 10 notes a second at the
+ * default, the owner's choice. The slider's ceiling stays by load (150% at least). Pieces already at recording pace (nine) are not listed.
+ */
+const DANCE_DEFAULT: Record<string, number> = { "bwv816-2": 104, "bwv806-3": 120, "bwv806-4": 120, "bwv807-3": 112, "bwv808-3": 112, "bwv809-3": 112, "bwv810-3": 112, "bwv811-3": 112, "bwv812-2": 120, "bwv813-2": 104, "bwv814-2": 120, "bwv815-2": 104, "bwv817-2": 104, "bwv826-3": 112, "bwv828-3": 112, "bwv1007-3": 100, "bwv1008-3": 100, "bwv1010-3": 104, "bwv1011-3": 108, "bwv1012-3": 112, "bwv825-3": 126, "bwv827-3": 126, "bwv829-3": 112, "bwv830-3": 96, "bwv1004-2": 108, "bwv816-4": 120, "bwv808-5": 120, "bwv808-6": 120, "bwv811-6": 120, "bwv811-7": 120, "bwv815-4": 120, "bwv817-4": 120, "bwv830-6": 120, "bwv1006-3": 132, "bwv1011-6": 120, "bwv1012-5": 128, "bwv1012-6": 128, "bwv816-5": 132, "bwv806-8": 132, "bwv806-9": 132, "bwv807-5": 132, "bwv807-6": 132, "bwv817-7": 132, "bwv1006-6": 132, "bwv1009-5": 132, "bwv1010-5": 132, "bwv1010-6": 132, "bwv810-5": 100, "bwv810-6": 100, "bwv829-6": 100, "bwv831-5": 100, "bwv831-6": 100 };
+/**
  * D733: where the reference (lowered for the load) is faster than every recording measured (data/tempi/inv-recordings.csv,
  * track durations on Apple Music's store pages, 14 complete sets of the Inventions and Sinfonias), NORMAL is the
  * fastest of them, floored: Invention 9 (fastest 66.5, the reference 72) and Sinfonia 4 (50.6, the reference 60). The
  * reference itself (`median`: difficulty and stars) is unchanged. D783: and BWV 998's Fugue (data/tempi/998-recordings.csv:
  * fastest 78.98, the reference 80).
  */
+// D2024 (owner, 6 Dec): Canon a 2 violini in unisono 1.4x the old default (60 -> 84); the reference stays 60.
+const OWNER_NORMAL: Record<string, number> = { "bwv1079-3b": 84, "bwv998-2": 105 }; // (D2023/D2024: two sessions each declared this; merged into one)
 const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2": 78 };
+/**
+ * D2023: NORMAL set by the owner's ear, overriding every rule above (6 Dec 2026, BWV 998's Fugue on SALSA:
+ * "sounds nice", wants ♩ = 105, about x1.34 the 78 it had). The reference (`median`) stays 80.
+ */
 /**
  * D1175: pieces never slowed for playability (the owner, 1 Dec 2026: "slowing down a piece … to make it playable is prohibited"; "put 543
  * back at 72 with shared runs"): NORMAL is the reference; the runs too quick for the player are shared with the band instead (the
@@ -281,14 +315,14 @@ const even = (x: number) => Math.round(x / 2) * 2;
 const out: string[] = [];
 for (const f of pieces) {
   const concerto = f.collection === "hconcerto";
-  const ref = f.id.startsWith("chor") ? choraleRef(f) : concerto ? CONCERTO_REFERENCE[f.id] : (REFERENCE[f.id] ?? suiteRef(f));
+  const ref = f.id.startsWith("chor") ? choraleRef(f) : concerto ? CONCERTO_REFERENCE[f.id] : (DANCE_DEFAULT[f.id] ?? REFERENCE[f.id] ?? suiteRef(f));
   if (!ref) throw new Error(`no reference tempo for ${f.id}`);
   // D348: a concerto movement by the lines the player may take, and the cap holds (no floor): the busiest at most 5.5 notes a second.
   const l = concerto ? busiestOf(f, f.playable) : busiest60(f);
-  const normal = NEVER_SLOWED.has(f.id) ? ref : Math.min(
+  const normal = OWNER_NORMAL[f.id] ?? (NEVER_SLOWED.has(f.id) || f.id in DANCE_DEFAULT ? ref : Math.min(
     RECORDED_MAX[f.id] ?? Infinity,
     concerto ? Math.min(ref, Math.floor((CONCERTO_LOAD / l) * 60)) : Math.round(Math.max(FLOOR_SHARE * ref, Math.min(ref, (GAME_LOAD / l) * 60))),
-  );
+  ));
   const slow = Math.max(FLOOR, even(Math.max(MIN_SHARE * normal, Math.min(SLOW_SHARE * normal, (LOAD / l) * 60))));
   const { unit, perQuarter } = beatUnit(f.meter);
   const t = {
