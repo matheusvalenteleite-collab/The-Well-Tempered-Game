@@ -433,8 +433,8 @@ function moreBachSounds(): Record<string, string> {
     ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`bwv1004-${n}`, "super16"])),
     ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1005-${n}`, "super16"])),
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1006-${n}`, "super16"])),
-    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1006a-${n}`, "harpsichordSampled"])), // Dnew-imports-dec7b-1: the keyboard suite 1006a, as the other new Mutopia keyboard pieces
-    ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1027-${n}`, "harpsichordSampled"])), "bwv1000-1": "harpsichordSampled", // Dnew-imports-dec7b-2: the gamba sonata 1027 and the lute fugue 1000 (PDMX), the default keyboard sound, no sound change
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1006a-${n}`, "harpsichordSampled"])), // D2049: the keyboard suite 1006a, as the other new Mutopia keyboard pieces
+    ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1027-${n}`, "harpsichordSampled"])), "bwv1000-1": "harpsichordSampled", // D2050: the gamba sonata 1027 and the lute fugue 1000 (PDMX), the default keyboard sound, no sound change
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1007-${n}`, "super16"])),
     ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`bwv1008-${n}`, "super16"])),
     ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`bwv1009-${n}`, "super16"])),

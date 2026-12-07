@@ -8,8 +8,6 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 ## 1. Live (most important first; 15 items)
 
-Imports, 7 Dec (claude/imports-dec7b, Dnew-imports-dec7b-1..4): BWV 1006a (Mutopia, CC BY-SA 3.0), 1027 and 1000 (PDMX CC0) added as provisional MORE pieces; 1048, 1032, 1049, 1051 skipped (reasons in data/sources/bach-1000/SOURCE.md). Waits for merge into dev; ornaments to be checked against the print.
-
 Research docs, 7 Dec (docs only, no code or data change): docs/research/articulation/ORGAN-PDMX-NEWCOMERS.md (6 printed short trills missing from the data: 540 x2, 572 x4), FLUTE-TRIO-1039.md, NEW-IMPORTS-DEC7.md (tempo proposals for 999/1042/1047/1014/1015; unit question) and WTC-PRELUDES-UNREAD.md (26 readings). Awaiting the coordinator and the owner.
 
 Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no sound change. Part B (619 pedal octave, 525 ornaments) is on branch claude/organ-data-fixes, waiting for the owner's ear.
