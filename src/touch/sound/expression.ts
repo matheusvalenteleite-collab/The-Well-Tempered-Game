@@ -21,7 +21,7 @@ export const expressiveAll = (id: string): boolean => EXPRESSIVE_ALL && DYNAMIC_
  * (touch-expr.ts landing, as if the thumb landed TONE_DB_SPAN dB further toward the strong side per bar's
  * width), and the loudness only a little (a quarter of it, within ±TONE_LEVEL_DB): chip.ts Chip.toned.
  */
-export const TONE_SOUNDS: ReadonlySet<string> = new Set(["chip", "gameboy", "sid64", "super16", "analog", "tomita", "berlinSchool", "berlinMinimal", "detroitTechno", "minimal"]);
+export const TONE_SOUNDS: ReadonlySet<string> = new Set(["chip", "chipSoft", "chipSofter", "gameboy", "sid64", "super16", "analog", "tomita", "berlinSchool", "berlinMinimal", "detroitTechno", "minimal"]);
 export const toneAll = (id: string): boolean => EXPRESSIVE_ALL && TONE_SOUNDS.has(id);
 /**
  * TRIAL, EXPRESSIVE_ALL on the harpsichord and the organ (the owner: "give harpsichord and organ some tone

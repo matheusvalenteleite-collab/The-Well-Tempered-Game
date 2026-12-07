@@ -96,6 +96,7 @@ Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no s
 
 The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (CLAUDE.md "Waiting for the owner's ear"). Titles; nothing ships on a sound without a yes.
 - (Dropped 6 Dec: the board link, a retired habit; the coordinator design was adopted 4 Dec, D1372.)
+- Gentler CLASSIC CHIP (instrument project C3, Dnew-classic-chip-gentler-1..3, claude/classic-chip-gentler): CLASSIC CHIP (SOFT) and (SOFTER) built in the picker, GAME CONSOLES, right after CLASSIC CHIP; A/B page https://claude.ai/artifact/WvG7zEKuG5wcYZkFWanHn4 awaiting the owner's ear; diagnosis in docs/research/classic-chip-harshness.md. Nothing ships without a yes.
 - Atlas LISTEN cuts drum strokes already scheduled before a jump (D2019, claude/atlas-seek-drift, on dev): built, awaiting the owner's ear in Atlas LISTEN.
 - Quantz's gesture improvisation page (round after the principles, D1240).
 - Full tempo control: today's vs the tempo-following drums/effects, https://claude.ai/artifact/2hnDsCeZQKTVrZzoHsyotN (D1480-D1481).

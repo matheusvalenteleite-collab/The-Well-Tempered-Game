@@ -11,7 +11,7 @@ import { PATCHES } from "../src/touch/sound/patches.ts";
 import { slideFamily } from "../src/bench/slide-sound.ts";
 import { overHoldS } from "../src/bench/glenn.ts";
 
-const SYNTHETIC = new Set(["chip", "gameboy", "super16", "sid64", "analog", "berlinSchool", "tomita", "vocalSynth"]);
+const SYNTHETIC = new Set(["chip", "chipSoft", "chipSofter", "gameboy", "super16", "sid64", "analog", "berlinSchool", "tomita", "vocalSynth"]);
 const offeredIds = [...PRESETS.map((p) => p.id), "capella", "capellaChoir", "capellaRec", "popChoir", "ddspStrings", "ddspYou"];
 const voices = (id: string) => ((presetById(id) as { slots?: string[] }).slots ?? []).map((s) => [s, (PATCHES as Record<string, any>)[s]] as const);
 

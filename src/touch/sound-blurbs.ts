@@ -107,6 +107,16 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Ondas de pulso de videogame sobre um baixo triangular",
     es: "Ondas de pulso de consola sobre un bajo triangular",
   },
+  chipSoft: {
+    en: "Chip pulse waves, rounded: a gentler lead",
+    pt: "Ondas de pulso arredondadas: solo mais suave",
+    es: "Ondas de pulso redondeadas: un solo más suave",
+  },
+  chipSofter: {
+    en: "Chip pulse waves, soft and warm: very gentle",
+    pt: "Ondas de pulso suaves e quentes: bem delicado",
+    es: "Ondas de pulso suaves y cálidas: muy delicado",
+  },
   gameboy: {
     en: "Handheld console: two pulse channels and a wave channel",
     pt: "Portátil: dois canais de pulso e um canal de onda",
@@ -210,7 +220,7 @@ export function soundBlurb(soundId: string, lang: BlurbLang = "en"): string {
 export const AUDITION_SOUNDS: readonly string[] = [
   "harpsichordSampled", "pianoSampled", "chamberOrgan",
   "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "fluteHarp", "orchestraOrgan",
-  "chip", "gameboy", "super16", "sid64",
+  "chip", "chipSoft", "chipSofter", "gameboy", "super16", "sid64",
   "analog", "berlinSchool", "berlinMinimal", "detroitTechno", "minimal", "tomita",
   "vocalSynth", "soloVoices",
   // D1310: CAPELLA's two, on their own phrase (the Mass's: Cum Sancto Spiritu's first bars; I/2 has no words to sing).

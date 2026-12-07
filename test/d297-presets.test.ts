@@ -28,8 +28,8 @@ test("D297: the ten new presets follow the five; no piece opens on them; phrased
   assert.equal(presetById("analog").name, "SWITCHED-ON");
   assert.equal(presetById("carlos").id, "analog");
   // D365: then STRING CONSORT and LUTE (test/d365-consort-lute.test.ts).
-  assert.deepEqual(PRESETS.slice(5, 11).map((p) => p.id), NEW);
-  assert.deepEqual(PRESETS.slice(5, 11).map((p) => p.name), ["SUPER 16-BIT", "SID 64", "PIPE ORGAN", "VOCAL SYNTH", "SOLO VOICES", "TOMITA"]);
+  assert.deepEqual(PRESETS.slice(7, 13).map((p) => p.id), NEW);
+  assert.deepEqual(PRESETS.slice(7, 13).map((p) => p.name), ["SUPER 16-BIT", "SID 64", "PIPE ORGAN", "VOCAL SYNTH", "SOLO VOICES", "TOMITA"]);
   for (const id of NEW) {
     // D340: but the MORE BACH and CHORALES tabs' asked-for exceptions (the chorales and the Ricercar a 6 on PIPE ORGAN, BWV 1043 on SUPER 16-BIT). D348: and the harpsichord concertos. D1088: and the Mass's Kyrie II on SOLO VOICES. D1092: Gratias and Dona nobis pacem on ORCHESTRA & ORGAN, provisional (the owner choosing). D1094: and the Mass's other movements (bwv232-NN). D1118: and the Orgelbüchlein (bwv599-644) on PIPE ORGAN.
     // D355: and the pieces given a sound of their own (tools/touch/colour-plans).

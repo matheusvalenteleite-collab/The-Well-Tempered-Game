@@ -29,6 +29,8 @@ export const TOUCH_KINDS: Readonly<Record<string, TouchKind>> = {
   vocalSynth: "voice",
   soloVoices: "singers",
   chip: "chip",
+  chipSoft: "chip",
+  chipSofter: "chip",
   gameboy: "chip",
   sid64: "chip",
   super16: "console",
@@ -226,6 +228,8 @@ export const TOUCH_LEVEL_DB: Readonly<Record<string, readonly [soft: number, str
   chamberOrgan: [-1.5, 2.5],
   // The chips: the pulse's width (the thin one strong), the FM index, with a level.
   chip: [-2, 2.5],
+  chipSoft: [-2, 2.5],
+  chipSofter: [-2, 2.5],
   gameboy: [-3, 1],
   sid64: [-3, 1],
   // The consoles' and the synthesizers' filter (TOMITA's patches hardly answer it: the level does).

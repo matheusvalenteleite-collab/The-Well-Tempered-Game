@@ -157,6 +157,8 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   pianoSampled: ["jazz", "brushes", "jazzWaltz", "bebop", "ballad", "triphop"],
   // D892: CLASSIC CHIP without its drum (the owner): NO DRUMS its HOME, the chip kit out of its family (GAME BOY and SID 64 keep it).
   chip: ["none", "machine", "linn", "idm", "breakbeat"],
+  chipSoft: ["none", "machine", "linn", "idm", "breakbeat"], // Dnew-classic-chip-gentler-1: as CLASSIC CHIP
+  chipSofter: ["none", "machine", "linn", "idm", "breakbeat"],
   gameboy: ["chip", "idm", "machine", "breakbeat"],
   sid64: ["chip", "linn", "idm", "machine", "techno"],
   super16: ["lofi", "chip", "breakbeat", "triphop", "linn"],

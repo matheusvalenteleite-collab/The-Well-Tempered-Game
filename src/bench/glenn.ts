@@ -285,6 +285,8 @@ const TOUCH_FAMILIES: Readonly<Record<string, TouchFamily>> = {
   soloVoices: "voices",
   vocalSynth: "voices",
   chip: "synths",
+  chipSoft: "synths",
+  chipSofter: "synths",
   gameboy: "synths",
   super16: "synths",
   sid64: "synths",

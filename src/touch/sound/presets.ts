@@ -190,6 +190,14 @@ export const PRESETS: Preset[] = [
   // D436: +2.8 dB, and on a phone +3 dB more (it stood 5.8 dB under the median there, 2.8 on a computer).
   // D645: its pulse bass on a phone +2 dB more (phoneBass: II/11 6.1 LU under its loudest voice alone on the phone model).
   { id: "chip", levels: { wtc2f11: { gain: 0.8, phoneGain: 1.24 }, wtc2f17: { gain: 0.76, phoneGain: 1.32 } }, name: "CLASSIC CHIP", top: 9000, slots: null, drums: "chipMarch", kit: "chip", room: 0.22, gain: 1.38, phoneGain: 1.41, phoneBass: 1.26 },
+  // Dnew-classic-chip-gentler-1: CLASSIC CHIP made gentler (the owner finds it harsh, D1969); the same drums, kit and room. SOFT keeps the
+  // pulses at a wider duty with their upper harmonics eased; SOFTER is rounder still (a pulse blended with a triangle).
+  { id: "chipSoft", name: "CLASSIC CHIP (SOFT)", top: 9000, slots: ["csLead", "csHarm", "csHarm", "csHarm", "csBass"], room: 0.22, gain: 1.38, phoneGain: 1.41,
+    by: { 1: [["csBass", 0]], 2: [["csLead", 0.35], ["csBass", -0.35]], 3: [["csLead", 0.35], ["csHarm", 0], ["csBass", -0.35]],
+      4: [["csLead", 0.35], ["csHarm", 0.12], ["csHarm", -0.12], ["csBass", -0.35]], 5: [["csLead", 0.35], ["csHarm", 0.17], ["csHarm", 0], ["csHarm", -0.17], ["csBass", -0.35]] } },
+  { id: "chipSofter", name: "CLASSIC CHIP (SOFTER)", top: 9000, slots: ["cfLead", "cfHarm", "cfHarm", "cfHarm", "cfBass"], room: 0.22, gain: 1.38, phoneGain: 1.41,
+    by: { 1: [["cfBass", 0]], 2: [["cfLead", 0.35], ["cfBass", -0.35]], 3: [["cfLead", 0.35], ["cfHarm", 0], ["cfBass", -0.35]],
+      4: [["cfLead", 0.35], ["cfHarm", 0.12], ["cfHarm", -0.12], ["cfBass", -0.35]], 5: [["cfLead", 0.35], ["cfHarm", 0.17], ["cfHarm", 0], ["cfHarm", -0.17], ["cfBass", -0.35]] } },
   // D294: GAME BOY (in place of D292's ROUND CHIP): the DMG's pulses and wave channel; no drums (DRUMS stays the classic chip's).
   { id: "gameboy", levels: { wtc1f03: { gain: 1.12, phoneGain: 0.89 }, wtc2f04: { gain: 1.14, phoneGain: 0.88 } }, name: "GAME BOY", top: 9000, slots: ["gbLead", "gbHarm", "gbWave", "gbThin", "gbBass"], room: 0.18 },
   // D190: recorded, every voice on the one instrument (as Bach played his fugues).

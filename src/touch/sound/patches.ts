@@ -189,6 +189,15 @@ export const PATCHES = {
   gbThin: P({ osc: [{ wave: "pulse12" }], steps: { from: 14, to: 8, period: 2 }, amp: { a: 0.002, d: 0.3, s: 8 / 14, r: 0.012 }, level: 0.75 }),
   gbWave: P({ osc: [{ wave: "gbHollow" }], amp: { a: 0.002, d: 0.05, s: 1, r: 0.012 }, level: 0.14 }),
   gbBass: P({ osc: [{ wave: "gbSaw" }], amp: { a: 0.002, d: 0.05, s: 1, r: 0.012 }, level: 0.35 }),
+  // Dnew-classic-chip-gentler-1 (D1969: the owner finds CLASSIC CHIP harsh). The harshness is the 2-4 kHz of its thin 12.5 % pulse on top
+  // (docs/research/classic-chip-harshness.md): these keep the band-limited pulse, widen the duty (25 %, 50 %), close a gentle two-pole
+  // low-pass over the upper harmonics (a multiple of the note, so a high note keeps its colour) and ease the attack in over 8-14 ms.
+  csLead: P({ osc: [{ wave: "pulse25" }], filter: { freq: 5, q: 0.5, poles: 2 }, amp: { a: 0.008, d: 0.25, s: 0.62, r: 0.03 }, level: 0.26 }),
+  csHarm: P({ osc: [{ wave: "pulse50" }], filter: { freq: 5, q: 0.5, poles: 2 }, amp: { a: 0.008, d: 0.25, s: 0.62, r: 0.03 }, level: 0.22 }),
+  csBass: P({ osc: [{ wave: "triangle" }, { wave: "pulse50", gain: 0.22 }], filter: { freq: 7, q: 0.5, poles: 2 }, amp: { a: 0.008, d: 0.12, s: 0.9, r: 0.03 }, level: 0.13 }),
+  cfLead: P({ osc: [{ wave: "pulse50" }, { wave: "triangle", gain: 0.5 }], filter: { freq: 3.2, q: 0.5, poles: 2 }, amp: { a: 0.014, d: 0.3, s: 0.66, r: 0.04 }, level: 0.17 }),
+  cfHarm: P({ osc: [{ wave: "triangle" }, { wave: "pulse50", gain: 0.3 }], filter: { freq: 3.2, q: 0.5, poles: 2 }, amp: { a: 0.014, d: 0.3, s: 0.66, r: 0.04 }, level: 0.16 }),
+  cfBass: P({ osc: [{ wave: "triangle" }, { wave: "pulse50", gain: 0.18 }], filter: { freq: 5, q: 0.5, poles: 2 }, amp: { a: 0.012, d: 0.12, s: 0.9, r: 0.04 }, level: 0.14 }),
   // D297, three period presets (the research report "Polyphony on Game Hardware", §6.1-6.3): each voice
   // its own instrument and its own way of speaking, the outer voices the most unlike (R1); vibrato only
   // on sustained voices, late, at rates at least 0.6 Hz apart, never on the bass (R4); the effect sent

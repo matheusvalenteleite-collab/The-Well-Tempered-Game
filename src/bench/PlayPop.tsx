@@ -45,6 +45,8 @@ export function popTitle(id: string): string {
 /** D292: now the five sounds the players have (sound.ts PRESETS), in their order; D297: fifteen; D302: seventeen; D304: fifteen. */
 export const POP_SOUNDS: readonly [id: string, name: string][] = [
   ["chip", "CLASSIC CHIP"],
+  ["chipSoft", "CLASSIC CHIP (SOFT)"],
+  ["chipSofter", "CLASSIC CHIP (SOFTER)"],
   ["gameboy", "GAME BOY"],
   ["harpsichordSampled", "HARPSICHORD"],
   ["pianoSampled", "PIANO"],

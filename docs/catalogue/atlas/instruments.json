@@ -16,6 +16,110 @@
    "fx": null
   },
   {
+   "id": "chipSoft",
+   "name": "CLASSIC CHIP (SOFT)",
+   "status": "picker",
+   "declaredIn": "PRESETS",
+   "chip": false,
+   "lineups": {
+    "slots": [
+     "csLead",
+     "csHarm",
+     "csHarm",
+     "csHarm",
+     "csBass"
+    ],
+    "by1": [
+     "csBass"
+    ],
+    "by2": [
+     "csLead",
+     "csBass"
+    ],
+    "by3": [
+     "csLead",
+     "csHarm",
+     "csBass"
+    ],
+    "by4": [
+     "csLead",
+     "csHarm",
+     "csHarm",
+     "csBass"
+    ],
+    "by5": [
+     "csLead",
+     "csHarm",
+     "csHarm",
+     "csHarm",
+     "csBass"
+    ]
+   },
+   "also": [],
+   "instruments": [
+    "csBass",
+    "csHarm",
+    "csLead"
+   ],
+   "credit": null,
+   "tuning": null,
+   "gain": 1.38,
+   "phoneGain": 1.41,
+   "fx": null
+  },
+  {
+   "id": "chipSofter",
+   "name": "CLASSIC CHIP (SOFTER)",
+   "status": "picker",
+   "declaredIn": "PRESETS",
+   "chip": false,
+   "lineups": {
+    "slots": [
+     "cfLead",
+     "cfHarm",
+     "cfHarm",
+     "cfHarm",
+     "cfBass"
+    ],
+    "by1": [
+     "cfBass"
+    ],
+    "by2": [
+     "cfLead",
+     "cfBass"
+    ],
+    "by3": [
+     "cfLead",
+     "cfHarm",
+     "cfBass"
+    ],
+    "by4": [
+     "cfLead",
+     "cfHarm",
+     "cfHarm",
+     "cfBass"
+    ],
+    "by5": [
+     "cfLead",
+     "cfHarm",
+     "cfHarm",
+     "cfHarm",
+     "cfBass"
+    ]
+   },
+   "also": [],
+   "instruments": [
+    "cfBass",
+    "cfHarm",
+    "cfLead"
+   ],
+   "credit": null,
+   "tuning": null,
+   "gain": 1.38,
+   "phoneGain": 1.41,
+   "fx": null
+  },
+  {
    "id": "gameboy",
    "name": "GAME BOY",
    "status": "picker",
@@ -7304,6 +7408,78 @@
     "gameboy"
    ]
   },
+  "csLead": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "chipSoft"
+   ]
+  },
+  "csHarm": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "chipSoft"
+   ]
+  },
+  "csBass": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "bass",
+   "usedBy": [
+    "chipSoft"
+   ]
+  },
+  "cfLead": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "chipSofter"
+   ]
+  },
+  "cfHarm": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "synthesizer (no recording)",
+   "usedBy": [
+    "chipSofter"
+   ]
+  },
+  "cfBass": {
+   "kind": "synthesized",
+   "sample": null,
+   "sets": [],
+   "folders": [],
+   "main": null,
+   "articulationFolders": [],
+   "family": "bass",
+   "usedBy": [
+    "chipSofter"
+   ]
+  },
   "s16Violin": {
    "kind": "recorded",
    "sample": "violin16",
@@ -11978,6 +12154,8 @@
    ],
    "synthesized": [
     "bsBass",
+    "cfBass",
+    "csBass",
     "dtBass",
     "gbBass",
     "mnBass",
@@ -12143,6 +12321,10 @@
     "bsLead",
     "bsSeq",
     "bsStrings",
+    "cfHarm",
+    "cfLead",
+    "csHarm",
+    "csLead",
     "dtLead",
     "dtSeq",
     "dtStrings",

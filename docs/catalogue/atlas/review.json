@@ -1276,6 +1276,10 @@
    ],
    "reasons": [
     {
+     "d": "D2043",
+     "what": "BWV 999, Prelude in D minor for lute"
+    },
+    {
      "d": "D2008",
      "what": "The family lift ships (owner chose C on the listening page; study D1968, chip excluded D1969)"
     },
@@ -1286,10 +1290,6 @@
     {
      "d": "D1878",
      "what": "BWV 1017, SONATA NO. 4 IN C MINOR FOR VIOLIN AND HARPSICHORD, ALL FOUR MOVEMENTS (Siciliano, Allegro, Adagio, Allegro) IN THE MORE TAB (DEVELOPER ONLY), PROVISIONAL"
-    },
-    {
-     "d": "D1877",
-     "what": "BWV 1030, SONATA IN B MINOR FOR FLUTE AND HARPSICHORD, ALL THREE MOVEMENTS (Andante, Largo e dolce, Presto) IN THE MORE TAB (DEVELOPER ONLY), PROVISIONAL"
     }
    ],
    "justification": "",
@@ -8139,6 +8139,130 @@
    "improvement": ""
   },
   {
+   "id": "cfBass",
+   "name": "cfBass",
+   "kind": "synthesized",
+   "family": "bass",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.cfBass)"
+   },
+   "specs": {
+    "method": "triangle + pulse50; filter",
+    "level": 0.14
+   },
+   "instruments": [
+    "cfBass"
+   ],
+   "sounds": [
+    {
+     "id": "chipSofter",
+     "name": "CLASSIC CHIP (SOFTER)",
+     "status": "picker",
+     "seats": [
+      "bass",
+      "lead"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "cfHarm",
+   "name": "cfHarm",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.cfHarm)"
+   },
+   "specs": {
+    "method": "triangle + pulse50; filter",
+    "level": 0.16
+   },
+   "instruments": [
+    "cfHarm"
+   ],
+   "sounds": [
+    {
+     "id": "chipSofter",
+     "name": "CLASSIC CHIP (SOFTER)",
+     "status": "picker",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "cfLead",
+   "name": "cfLead",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.cfLead)"
+   },
+   "specs": {
+    "method": "pulse50 + triangle; filter",
+    "level": 0.17
+   },
+   "instruments": [
+    "cfLead"
+   ],
+   "sounds": [
+    {
+     "id": "chipSofter",
+     "name": "CLASSIC CHIP (SOFTER)",
+     "status": "picker",
+     "seats": [
+      "lead"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
    "id": "clarinet",
    "name": "clarinet",
    "kind": "recorded",
@@ -8215,6 +8339,130 @@
      "what": "THE CLICK FIX ON FOR EVERY NOTE (the owner, 1 Dec 2026: \"all waiting for my ear is approved, and wherever there's doubt choose best\")"
     }
    ],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "csBass",
+   "name": "csBass",
+   "kind": "synthesized",
+   "family": "bass",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.csBass)"
+   },
+   "specs": {
+    "method": "triangle + pulse50; filter",
+    "level": 0.13
+   },
+   "instruments": [
+    "csBass"
+   ],
+   "sounds": [
+    {
+     "id": "chipSoft",
+     "name": "CLASSIC CHIP (SOFT)",
+     "status": "picker",
+     "seats": [
+      "bass",
+      "lead"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "csHarm",
+   "name": "csHarm",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.csHarm)"
+   },
+   "specs": {
+    "method": "pulse50; filter",
+    "level": 0.22
+   },
+   "instruments": [
+    "csHarm"
+   ],
+   "sounds": [
+    {
+     "id": "chipSoft",
+     "name": "CLASSIC CHIP (SOFT)",
+     "status": "picker",
+     "seats": [
+      "inner"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
+   "justification": "",
+   "improvement": ""
+  },
+  {
+   "id": "csLead",
+   "name": "csLead",
+   "kind": "synthesized",
+   "family": "synthesizer (no recording)",
+   "provenance": {
+    "source": "Our own synthesis code (Web Audio); no recording.",
+    "licence": "ours",
+    "where": null,
+    "code": "src/touch/sound/patches.ts (PATCHES.csLead)"
+   },
+   "specs": {
+    "method": "pulse25; filter",
+    "level": 0.26
+   },
+   "instruments": [
+    "csLead"
+   ],
+   "sounds": [
+    {
+     "id": "chipSoft",
+     "name": "CLASSIC CHIP (SOFT)",
+     "status": "picker",
+     "seats": [
+      "lead"
+     ]
+    }
+   ],
+   "prominence": {
+    "pieces": 0,
+    "weight": 0,
+    "lead": 0,
+    "inner": 0,
+    "bass": 0
+   },
+   "defaultIn": [],
+   "ownVoiceIn": [],
+   "reasons": [],
    "justification": "",
    "improvement": ""
   },

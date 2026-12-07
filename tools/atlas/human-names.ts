@@ -22,7 +22,7 @@ export const HUMAN: Record<string, string> = {
   rcTenor: "Tenor, synthesized", lttpHarp: "Harp, game-style", lttpHorn: "Horn, game-style", lttpTrumpet: "Trumpet, game-style", lttpStrings: "Strings, game-style", smwMarimba: "Marimba, game-style",
 };
 /** Synthesizer families named by a short set prefix: the role comes from the id's tail. */
-const SETS: Record<string, string> = { carlos: "Carlos", pk: "PK", gs: "GS", smb: "SMB", z: "Z", mm: "MM", cv: "CV", smw: "SMW", lttp: "LTTP", md: "MD", rc: "RC", gb: "GB", sid: "SID", sol: "SOL", ana: "Analogue", fm: "FM" };
+const SETS: Record<string, string> = { carlos: "Carlos", pk: "PK", gs: "GS", smb: "SMB", z: "Z", mm: "MM", cv: "CV", smw: "SMW", lttp: "LTTP", md: "MD", rc: "RC", gb: "GB", sid: "SID", sol: "SOL", ana: "Analogue", fm: "FM", cs: "Soft chip", cf: "Softer chip" };
 const ROLES: Record<string, string> = { Lead: "lead", Harm: "harmony", Thin: "thin voice", Wave: "wave voice", Echo: "echo voice", Bass: "bass", Reed: "reed", Pluck: "pluck", Clarinet: "clarinet", Wood: "wood", Chug: "chug", Saw: "saw voice", Keys: "keys", Strings: "strings", Mid: "middle voice", Tri: "triangle voice", Square: "square voice", Nasal: "nasal voice", Bloop: "bloop voice", Bell: "bell", Clav: "clavinet", Marimba: "marimba" };
 
 /** Band and ensemble sets: a prefix names the set (as the game's picker does), the tail names the instrument. */
