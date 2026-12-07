@@ -219,6 +219,8 @@ export const JAZZ_BASS_PHONE_EXCITE = { ...BASS_PHONE_EXCITE, db: 6 } as const;
 export const BOSSA2_BASS_PHONE_EXCITE = { ...BASS_PHONE_EXCITE, db: 8 } as const;
 export const SALSA2_BASS_PHONE_EXCITE = { ...BASS_PHONE_EXCITE, db: 12 } as const;
 /** D645: ABBEY ROAD's picked bass (I/16 7.6 LU under), its recordings stronger in the low band: more of the mix. */
+/** Dnew-claude-picker-bass-refit-1: the synthesized basses of BERLIN MINIMAL, DETROIT TECHNO and MINIMAL on a phone (13-18, 6-9 and 6-9 LU under the loudest line): their harmonics made from the low band. */
+export const PICKER_BASS_PHONE_EXCITE = { ...BASS_PHONE_EXCITE, db: 22 } as const;
 export const ABBEY2_BASS_PHONE_EXCITE = { ...BASS_PHONE_EXCITE, db: 14 } as const;
 /** D645: KRAUTROCK's Moog on a phone (I/20 11.5, II/22 10.7 LU under): its upper partials lifted (Patch.phoneLift on a synthesized patch: chip.ts patchNote). */
 export const KRAUT2_MOOG_PHONE_LIFT = { hz: 400, db: 14 } as const;
