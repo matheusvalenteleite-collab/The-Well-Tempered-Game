@@ -64,6 +64,8 @@ interface Spec {
   xmlVoiceMap?: string;
   /** D1129: the metre changes inside the piece, by the print's bar numbers and time signatures (the first on bar 1): stored as `meters` in ticks, the first the piece's `meter`. */
   meters?: { bar: number; meter: string }[];
+  /** Dnew-data-fixes-dec7-4: the file writes 2/4 half bars where the print has 4/4: bars taken in pairs, the metre 4/4 (label only; every note stays where it is). */
+  pairBars?: true;
   /**
    * D756: the bars taken, as ranges of the file's bar numbers joined in order (a movement of a file holding a whole
    * work; a repeat the edition writes out, taken once): the bars numbered again from 1, the time signature the
@@ -1187,6 +1189,8 @@ const GOLDBERG: Spec[] = [
     ...(GOLDBERG_CANON_JOIN.has(n) ? { canonJoin: GOLDBERG_CANON_BY[n] ?? (true as const) } : {}),
     entries: n === 10,
     ...(GOLDBERG_PLAYABLE[n] ? { playable: GOLDBERG_PLAYABLE[n], defaultVoice: GOLDBERG_PLAYABLE[n][0] } : {}),
+    // Dnew-data-fixes-dec7-2: Variation 16's French overture is 2/2, its fugue 3/8 from bar 17, the last chord 2/2 (label only).
+    ...(n === 16 ? { meters: [{ bar: 1, meter: "2/2" }, { bar: 17, meter: "3/8" }, { bar: 50, meter: "2/2" }] } : {}),
     ...(GOLDBERG_FIXES[n] ? { fixes: GOLDBERG_FIXES[n] } : {}),
     ...(GOLDBERG_ORN_FIXES[n] ? { ornFixes: GOLDBERG_ORN_FIXES[n] } : {}),
     credit: GOLDBERG_CREDIT,
@@ -1836,6 +1840,11 @@ type SuiteRow = {
 const SUITE_ROWS: SuiteRow[] = JSON.parse(readFileSync(new URL("./suite-specs.json", import.meta.url), "utf8"));
 /** D1730: the movements split into their real voices (tools/touch/suite-voices.ts writes this file): id -> {names, playable?}; the notes' lines are in data/sources/bach-<bwv>/pdmx/<id>-voices.json. */
 const SUITE_SPLIT: Record<string, { names: string[]; playable?: number[] }> = existsSync(new URL("./suite-voices.json", import.meta.url)) ? JSON.parse(readFileSync(new URL("./suite-voices.json", import.meta.url), "utf8")) : {};
+/** Dnew-data-fixes-dec7-3: the metres the files leave unmarked (label only, no note moves): the Ouverture's fugue in 9/8 from bar 36; the Sinfonia's 3/4 from bar 30. */
+const SUITE_METERS: Record<string, { bar: number; meter: string }[]> = {
+  "bwv828-1": [{ bar: 1, meter: "2/2" }, { bar: 36, meter: "9/8" }],
+  "bwv826-1": [{ bar: 1, meter: "4/4" }, { bar: 30, meter: "3/4" }],
+};
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -1856,6 +1865,7 @@ const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   ...(SUITE_SPLIT[r.id] ? { xmlVoiceMap: `${r.id}-voices.json` } : { xmlVoices: r.voices }),
   keepOrnaments: true,
   ...(r.repeats.length ? { repeats: r.repeats } : {}),
+  ...(SUITE_METERS[r.id] ? { meters: SUITE_METERS[r.id] } : {}),
   voiceNames: SUITE_SPLIT[r.id]?.names ?? r.voiceNames,
   playable: SUITE_SPLIT[r.id]?.playable ?? (SUITE_SPLIT[r.id]?.names ?? r.voices).map((_, i) => i),
   entries: false,
@@ -3676,10 +3686,10 @@ const TOBIS_SHAPE: Record<string, Partial<Spec>> = {
   "526/1": { xmlRanges: [[1, 78]] },
   "526/2": { xmlRanges: [[1, 48]] },
   "526/3": { xmlRanges: [[1, 172]] },
-  "527/1": { xmlRanges: [[1, 160]] },
+  "527/1": { xmlRanges: [[1, 160]], pairBars: true },
   "527/2": { xmlByIndex: true, xmlRanges: [[1, 7], [9, 34]], repeats: [{ fromBar: 1, toBar: 7 }, { fromBar: 10, toBar: 33 }] },
   "527/3": { xmlRanges: [[1, 180]] },
-  "530/1": { xmlRanges: [[1, 180]] },
+  "530/1": { xmlRanges: [[1, 180]], pairBars: true },
   "530/2": { xmlByIndex: true, xmlPrint: true, xmlPickup: true, xmlRanges: [[1, 16], [18, 41], [43, 43]], repeats: [{ fromBar: 0, toBar: 15 }, { fromBar: 17, toBar: 39 }] },
   "530/3": { xmlRanges: [[1, 77]] },
 };
@@ -4973,6 +4983,11 @@ export function build(s0: Spec) {
   if (s.rhythmFromMidi) rhythmFromMidi(s, r, s.rhythmFromMidi);
   if (s.ret) applyReturn(r, s.ret);
   if (rs && !RESPLIT_PROBE.off) resplit(s, r);
+  if (s.pairBars) {
+    r.bars = r.bars.filter((_, i) => i % 2 === 0).map((b, i) => ({ n: i + 1, on: b.on }));
+    const [a, b] = r.meter.split("/").map(Number);
+    r.meter = `${a * 2}/${b}`;
+  }
   // D1129: the metre changes (Spec.meters), each at its bar's tick; the first is the piece's meter.
   const meters = s.meters?.map((m) => {
     const on = r.bars.find((b) => b.n === m.bar)?.on;
@@ -5022,9 +5037,11 @@ export function build(s0: Spec) {
       ? {
           repeats: s.repeats.map((rp) => {
             const at = (n: number) => r.bars.find((b) => b.n === n)?.on;
+            // Dnew-data-fixes-dec7-1: the section ends where the next bar that exists begins (a first ending left out, as 527/II bar 8, leaves a gap in the numbers).
+            const nextBarOn = (n: number) => r.bars.find((b) => b.n > n)?.on;
             const from = at(rp.fromBar);
             if (from === undefined) throw new Error(`${s.id}: no bar ${rp.fromBar} for a repeat`);
-            return { fromBar: rp.fromBar, toBar: rp.toBar, from: from - (rp.fromUpbeat ? (rp.upbeat ?? 0) : 0), to: at(rp.toBar + 1) !== undefined ? at(rp.toBar + 1)! - (rp.upbeat ?? 0) : r.length };
+            return { fromBar: rp.fromBar, toBar: rp.toBar, from: from - (rp.fromUpbeat ? (rp.upbeat ?? 0) : 0), to: nextBarOn(rp.toBar) !== undefined ? nextBarOn(rp.toBar)! - (rp.upbeat ?? 0) : r.length };
           }),
         }
       : {}),

@@ -445,7 +445,7 @@ function moreBachSounds(): Record<string, string> {
     ...Object.fromEntries([1, 2, 3, 4].map((n) => [`bwv1017-${n}`, "super16"])),
     ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`bwv997-${n}`, "super16"])), // D1944: the Lute Suite 997
     bwv994: "super16", // D1943: Applicatio, as the other new Mutopia keyboard pieces
-    // Dnew-imports-dec7-1..6: BWV 999, 1042, 1047, 1014, 1015 on the default (no sound change).
+    // D2043..6: BWV 999, 1042, 1047, 1014, 1015 on the default (no sound change).
     bwv999: "super16",
     ...Object.fromEntries([1, 2, 3].map((n) => [`bwv1042-${n}`, "super16"])),
     ...Object.fromEntries([1, 2, 3].map((n) => [`bwv1047-${n}`, "super16"])),

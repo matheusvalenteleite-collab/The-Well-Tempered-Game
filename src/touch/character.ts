@@ -114,7 +114,7 @@ export const CHARACTER: Record<string, readonly [Character, string]> = {
   "bwv1055-1": [L, "Allegro: a concerto's driving ritornello, 4/4"],
   "bwv1055-2": [A, "Larghetto: a cantabile slow movement over the strings"],
   "bwv1055-3": [L, "Allegro ma non tanto: a concerto's driving ritornello, 3/8"],
-  "bwv1056-1": [L, "(Allegro): a concerto's driving ritornello, 4/8"],
+  "bwv1056-1": [L, "(Allegro): a concerto's driving ritornello, 2/4"],
   "bwv1056-2": [A, "Largo: a cantabile slow movement over the strings"],
   "bwv1056-3": [L, "Presto: a concerto's driving ritornello, 3/8"],
   "bwv1057-1": [L, "(Allegro): a concerto's driving ritornello, 3/8"],
