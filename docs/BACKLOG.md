@@ -97,6 +97,7 @@ Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no s
 The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (CLAUDE.md "Waiting for the owner's ear"). Titles; nothing ships on a sound without a yes.
 - (Dropped 6 Dec: the board link, a retired habit; the coordinator design was adopted 4 Dec, D1372.)
 - Atlas LISTEN cuts drum strokes already scheduled before a jump (D2019, claude/atlas-seek-drift, on dev): built, awaiting the owner's ear in Atlas LISTEN.
+- Organ trills (BWV 540, 572) and the Dec 7 imports' tempi (Dnew-organ-trills-tempi-1..3, branch claude/organ-trills-import-tempi, not on dev): https://claude.ai/artifact/MTr6RXEVhsB14xDgojg1GR
 - Quantz's gesture improvisation page (round after the principles, D1240).
 - Full tempo control: today's vs the tempo-following drums/effects, https://claude.ai/artifact/2hnDsCeZQKTVrZzoHsyotN (D1480-D1481).
 - The French harpsichord, round two (B2/C ornaments), https://claude.ai/artifact/7npkWpHqChgPpwgkkDy3p8 (D1450-D1452).
