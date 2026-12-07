@@ -2,7 +2,8 @@
 
 | kind of task | who does it | model | needs the owner? |
 |---|---|---|---|
-| A thought for later | the coordinator: one line into INBOX.md | Sonnet (its own) | no |
+| A thought for later | **Kellner** captures it (docs/assistant/ on `claude/assistant-inbox`); or the coordinator, one line into INBOX.md | Haiku (Kellner) | no |
+| Sorting Kellner's captures, releasing them at the right time (daily 07:13, Sunday reset 09:43 and 13:43, or on "now") | the dispatcher (scheduled, fresh session) | Sonnet | no |
 | Filing INBOX into BACKLOG; tidying, trimming docs | `filer` helper | Haiku | no |
 | "What's going on" | `reader` helper reads; coordinator writes three items | Sonnet | no |
 | A question about how something works (code, a piece, a sound) | `reader` helper | Sonnet | no |

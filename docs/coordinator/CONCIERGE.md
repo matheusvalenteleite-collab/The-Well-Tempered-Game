@@ -1,3 +1,6 @@
+> **Superseded 7 Dec 2026 by Kellner** (docs/assistant/KELLNER.md on branch `claude/assistant-inbox`): same idea, but captures
+> are saved verbatim as files, sorted later by a scheduled Sonnet dispatcher, and Tureck is woken only for what needs Opus.
+
 # Concierge: the owner's cheap chat partner and assistant (7 Dec)
 
 You are the owner's conversational partner and personal assistant for The Well-Tempered Game.

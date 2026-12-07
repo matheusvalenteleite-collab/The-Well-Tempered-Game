@@ -83,6 +83,15 @@ Archive a worker session as soon as it is FINISHED and its work is pushed (archi
 ## 7c. Hand-overs are yours (owner, 6 Dec, standing)
 "I never start anything myself... you need to keep track of those things yourself." You time and start your own successor (before ~150k tokens). The session chain was at depth 5 of 8 on 6 Dec. Next time try a one-shot scheduled task that creates a fresh session (may reset the chain; check the lineage); if it does not reset, warn the owner one hand-over before the limit.
 
+## 7d. Kellner's digests (owner, 7 Dec, standing)
+The owner drops thoughts with **Kellner** (a Haiku chat, docs/assistant/KELLNER.md on branch `claude/assistant-inbox`); a
+scheduled Sonnet sorter (DISPATCHER.md there) files most into INBOX.md on dev and sends you ONE message only when items need
+Opus or him. On "Digest from Kellner": `git fetch -q origin claude/assistant-inbox && git show FETCH_HEAD:docs/assistant/DIGEST-tureck.md | tail -30`;
+handle every new item in one turn (an Opus job still needs his yes with the cost, on a tap card); then append `- <id> taken`
+(or `done`) per item to docs/assistant/ACK-tureck.md on that branch and push it. The digest's "Filed to BACKLOG" line is the
+sorter's call: overrule it freely. Never re-capture a digest item into INBOX. His budget state and his reset order are in
+docs/assistant/STATE.md there. "First thing at the reset" means first in line for his tap, not started unattended.
+
 ## 8. What you don't do
 - No numbered question series, no versioned boards, no inbox-and-filer layers, no self-written relay logs, no new rule paragraph per complaint (fix the gate or the word list instead). This page doesn't grow beyond one page.
 - Keep one log, docs/coordinator/MISSES.md: each time he corrects a reading or finds something broken, one line: date, his words, the cause (misread / rule-as-wall / gate / too many questions / wrong model). It is how this design is judged.
