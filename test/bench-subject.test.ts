@@ -46,7 +46,7 @@ function expected(f: TouchFugue, from: number): [string[], string[]] {
 const game = (f: TouchFugue, from: number, easy: EasyLevel = "timing", log?: { midi: number; at: number; v: Voicing; lead: boolean }[]) => {
   const clock = { t: 0 };
   const g = new ProtoGame(f, 0, from, protoById("subject"), { bpm: 60, legato: false, easy }, fakeChip(clock, log));
-  g.wall = () => 0; // Dnew-ladder-flake-1: frozen touch clock (touches are stamped 0): machine load cannot shift a judged note
+  g.wall = () => 0; // D2061: frozen touch clock (touches are stamped 0): machine load cannot shift a judged note
   return { g, clock };
 };
 
