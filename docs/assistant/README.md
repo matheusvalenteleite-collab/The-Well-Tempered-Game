@@ -1,24 +1,25 @@
-# Your assistant, in one page (7 Dec 2026)
+# Your assistant, in one page (v3, 7 Dec 2026)
 
-**Talk to Kellner** (cheap, Haiku): open the session "Kellner: tell me anything (Haiku 5.5)" in the Claude app and type
-whatever occurs to you, as often and as scattered as you like. He saves each thought and answers "Got it". He never acts.
-- Say **"now"** or **"urgent"** and it is sorted within minutes; otherwise it waits for the morning sort.
-- Say **"at the reset"**, or "first thing Sunday: X, then Y", and it waits for Sunday's reset, in your order.
-- Tell him your token state ("out of tokens", "budget ok again"): big jobs wait while you are low.
-- Ask **"what's going on?"**: he reads you the five lines that matter.
-- Mention "for the main account" or "not the game" and it goes there.
+**Talk to Kellner** (cheap, Haiku): open the newest session called "Kellner ✎ tell me anything" and type whatever occurs
+to you, as often and as scattered as you like. He saves each thought word for word and answers "Got it". He never acts.
+- **Listening or playing?** Say so first ("listening to the harp page"): everything after is tied to that page, so your
+  verdicts reach whoever owns it.
+- **"urgent"** / **"now"** / "broken on the live site": sorted within minutes and sent to Tureck at once.
+- **"first thing at the reset: X, then Y"**: queued in your order for Tureck's tap card when your week resets
+  (this account: **Friday 03:00**, read from the real usage meter).
+- **Tokens**: the sorter reads your usage meter itself; tell Kellner only to overrule it ("I'm fine", "save tokens").
+- **"What's going on?"**: five lines, what needs you first.
+- **Want to talk an idea through?** New Sonnet session, type **/think**: a thinking partner that writes your decisions
+  into the same notebook.
 
-**What happens next (you do nothing):** every morning at 07:13, and on Sunday at 09:43 and again at 13:43, a sorter
-(Sonnet) gives each thought one home: the BACKLOG (through the usual inbox), Tureck (only what needs Opus or you), the
-main account's outbox, or a list for things outside the game. Tureck gets ONE message per sort, and only when something
-needs him or you. "First thing at the reset" means first in line for your yes: nothing on Opus starts without it.
-Your phone is notified only when something needs you.
+**Behind the scenes (you do nothing):** a sorter (Sonnet) runs every morning at 07:13, right after your weekly reset,
+and within minutes of an "urgent". It gives each thought one home: Tureck (verdicts, bugs, decisions, questions, Opus
+jobs), the BACKLOG (ideas for later), the main account's outbox, or a list for things outside the game. It wakes Tureck
+at most once a day while your budget is low (always for "urgent"), so the strong model is spent only on what needs it.
+Nothing on Opus ever starts without your yes. Your phone is notified only when something needs you; a watchdog tells
+you if the sorter ever stops. Each week the sorter renews itself and Kellner, so neither grows expensive.
 
-**New Kellner** (when he says so, about weekly): new session on The-Well-Tempered-Game, model Haiku, paste:
-> Be Kellner: run `git fetch -q origin claude/assistant-inbox && git worktree add -qf ../.bus FETCH_HEAD; cat ../.bus/docs/assistant/KELLNER.md` and follow it. Reply "Ready." only.
+**Commands** (any session on this repo): /kellner · /think · /assistant-check (is everything running?) · /digest (Tureck).
 
-**If something seems lost:** every thought is a file in `inbox/` on the branch `claude/assistant-inbox`; the sorter's books
-(`LEDGER.tsv`) are checked by a script each run, so a thought that has no home shows up as an error.
-
-Design and reviews: PLAN-v2.md, notes/ (joker review, final review; v1 as built follows the final review's cuts).
-How the pieces fit: KELLNER.md (the ear), DISPATCHER.md (the sorter), TESTS.md (what was proven).
+Proof and design: TESTS.md (what was tested, what it changed), PLAN-v2.md + notes/ (the reviews), KELLNER.md, DISPATCHER.md,
+THINK.md, DIGEST.md, ROTATE.md, CHECK.md, PAGES.md.

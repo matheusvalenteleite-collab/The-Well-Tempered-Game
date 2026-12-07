@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 const root = new URL('../../', import.meta.url).pathname;
 const rd = (p) => (existsSync(root + p) ? readFileSync(root + p, 'utf8') : '');
 const STATES = new Set(['held', 'released', 'taken', 'done', 'dropped']);
-const OWNERS = new Set(['backlog', 'tureck', 'main', 'other', 'budget']);
+const OWNERS = new Set(['backlog', 'tureck', 'main', 'other', 'budget', 'context']);
 const captures = new Map();
 for (const f of readdirSync(root + 'inbox').filter((f) => f.endsWith('.md'))) {
   const t = readFileSync(root + 'inbox/' + f, 'utf8');
@@ -19,7 +19,8 @@ for (const line of rd('docs/assistant/LEDGER.tsv').split('\n').slice(1)) {
   if (!line.trim()) continue;
   const [id, state, owner, release, changed, note] = line.split('\t');
   if (rows.has(id)) errors.push(`duplicate ledger row ${id}`);
-  if (!captures.has(id)) errors.push(`ledger row without capture ${id}`);
+  // A derived row (one item his capture named, e.g. the 2nd thing of an order) is <capture id>.<n>.
+  if (!captures.has(id.replace(/\.\d+$/, ''))) errors.push(`ledger row without capture ${id}`);
   if (!STATES.has(state)) errors.push(`bad state ${state} for ${id}`);
   if (!OWNERS.has(owner)) errors.push(`bad owner ${owner} for ${id}`);
   rows.set(id, { state, owner, release, changed, note });
