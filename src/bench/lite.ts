@@ -61,14 +61,14 @@ export const BOOK_TWO_SEEN = "book2-open";
 export const bookTwoNews = (_st: Pick<LiteState, "beaten" | "seen"> = readLite()): boolean => false;
 /** D340: the MORE BACH tab's sections, in order, each its pieces (Contrapunctus 14, the unfinished fugue of pieces.json, closes the Art of Fugue). */
 /** D1131: a section's id: a collection, or a folder made of pieces taken from one ("organpf": BWV 582 from FANTASIAS AND FUGUES). */
-export type SectionId = Collection | "organpf" | `suite${number}`;
+export type SectionId = Collection | "organpf" | `suite${number | "1006a"}`;
 /** D1540: the keyboard suites of batch 1 (BWV 806-811, 812-815, 817, 825-830), one folder each, developer view only; the movements are taken by id prefix. */
-const SUITES_B1: readonly (readonly [number, string])[] = [
+const SUITES_B1: readonly (readonly [number | "1006a", string])[] = [
   [806, "ENGLISH SUITE 1"], [807, "ENGLISH SUITE 2"], [808, "ENGLISH SUITE 3"], [809, "ENGLISH SUITE 4"], [810, "ENGLISH SUITE 5"], [811, "ENGLISH SUITE 6"],
   [812, "FRENCH SUITE 1"], [813, "FRENCH SUITE 2"], [814, "FRENCH SUITE 3"], [815, "FRENCH SUITE 4"], [817, "FRENCH SUITE 6"],
   [971, "ITALIAN CONCERTO"], [910, "TOCCATA F♯ MINOR"], [994, "APPLICATIO"], [997, "LUTE SUITE 997"], [999, "LUTE PRELUDE 999"], [1042, "VIOLIN CONCERTO IN E"], [1047, "BRANDENBURG 2"], [1014, "VIOLIN SONATA 1014"], [1015, "VIOLIN SONATA 1015"],
   // D1700: the organ trio sonatas (batch 3, ALL-BACH-PLAN stage 3), one work each; BWV 528 and 529 first (Mutopia), the others as sources are found.
-  [525, "TRIO SONATA 1"], [526, "TRIO SONATA 2"], [527, "TRIO SONATA 3"], [528, "TRIO SONATA 4"], [529, "TRIO SONATA 5"], [530, "TRIO SONATA 6"], [1039, "TRIO SONATA (FLUTES)"], [1002, "PARTITA 1 (VIOLIN)"], [1001, "SONATA 1 (VIOLIN)"], [1003, "SONATA 2 (VIOLIN)"], [1004, "PARTITA 2 (VIOLIN)"], [1005, "SONATA 3 (VIOLIN)"], [1006, "PARTITA 3 (VIOLIN)"], [1007, "SUITE 1 (CELLO)"], [1008, "SUITE 2 (CELLO)"], [1009, "SUITE 3 (CELLO)"], [1010, "SUITE 4 (CELLO)"], [1011, "SUITE 5 (CELLO)"], [1012, "SUITE 6 (CELLO)"], [1030, "FLUTE SONATA 1030"], [1017, "VIOLIN SONATA 1017"],
+  [525, "TRIO SONATA 1"], [526, "TRIO SONATA 2"], [527, "TRIO SONATA 3"], [528, "TRIO SONATA 4"], [529, "TRIO SONATA 5"], [530, "TRIO SONATA 6"], [1039, "TRIO SONATA (FLUTES)"], [1002, "PARTITA 1 (VIOLIN)"], [1001, "SONATA 1 (VIOLIN)"], [1003, "SONATA 2 (VIOLIN)"], [1004, "PARTITA 2 (VIOLIN)"], [1005, "SONATA 3 (VIOLIN)"], [1006, "PARTITA 3 (VIOLIN)"], ["1006a", "SUITE 1006a (KEYBOARD)"], [1000, "LUTE FUGUE 1000"], [1027, "GAMBA SONATA 1027"], [1007, "SUITE 1 (CELLO)"], [1008, "SUITE 2 (CELLO)"], [1009, "SUITE 3 (CELLO)"], [1010, "SUITE 4 (CELLO)"], [1011, "SUITE 5 (CELLO)"], [1012, "SUITE 6 (CELLO)"], [1030, "FLUTE SONATA 1030"], [1017, "VIOLIN SONATA 1017"],
   [831, "FRENCH OVERTURE"], [825, "PARTITA 1"], [826, "PARTITA 2"], [827, "PARTITA 3"], [828, "PARTITA 4"], [829, "PARTITA 5"], [830, "PARTITA 6"],
 ];
 const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, string, readonly string[]])[] = [
