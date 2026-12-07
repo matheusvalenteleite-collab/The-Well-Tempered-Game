@@ -1,0 +1,31 @@
+[
+ {
+  "id": 1680,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1680",
+  "title": "Brandenburg Concerto No. 2",
+  "opus": "BWV 1047",
+  "source": "Rust, 1871. Bach Gesellschaft Volume 19",
+  "license": "Public Domain",
+  "maintainer": "Andy Vaught andy.vaught",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1047/brandenburg_2/brandenburg_2-lys.zip",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1047/brandenburg_2/brandenburg_2-mids.zip"
+  ],
+  "kept": [
+   "brandenburg_2-lys/flute.ly",
+   "brandenburg_2-lys/notes.ly",
+   "brandenburg_2-lys/oboe.ly",
+   "brandenburg_2-lys/score.ly",
+   "brandenburg_2-lys/tromba.ly",
+   "brandenburg_2-lys/viola.ly",
+   "brandenburg_2-lys/violino-1.ly",
+   "brandenburg_2-lys/violino-2.ly",
+   "brandenburg_2-lys/violino.ly",
+   "brandenburg_2-lys/violoncello.ly",
+   "brandenburg_2-lys/violone.ly",
+   "score-1.mid",
+   "score-2.mid",
+   "score.mid"
+  ]
+ }
+]

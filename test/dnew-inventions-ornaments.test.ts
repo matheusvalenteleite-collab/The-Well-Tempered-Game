@@ -1,5 +1,5 @@
 /**
- * Dnew-claude-inventions-ornaments-1: the Inventions and Sinfonias (BWV 772-801) already play the print's ornaments, through
+ * D2037: the Inventions and Sinfonias (BWV 772-801) already play the print's ornaments, through
  * ornament-play.ts's ORNAMENT_ALIAS (bwv772.. to inven01.., bwv787.. to sinfo01..) onto data/wtc/ornaments.json, so the MORE BACH specs
  * need no keepOrnaments. This locks the per-piece counts (none in Inventions 6, 8, 13, 14 and Sinfonias 3, 10, 12: none in the print).
  * Sinfonia 7's bar 43 and Sinfonia 13's bars 3 and 7 are Mutopia-only signs the Bach-Gesellschaft does not print (D874, ADDED): kept out.
