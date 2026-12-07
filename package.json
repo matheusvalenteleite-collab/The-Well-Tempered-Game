@@ -25,6 +25,7 @@
     "build": "node tools/sample-manifest.mjs && tsc --noEmit && vite build",
     "build:artifact": "node tools/sample-manifest.mjs && tsc --noEmit && vite build --mode artifact",
     "preview": "vite preview",
+    "deploy": "node tools/deploy.mjs",
     "chorales:concordance": "python3 tools/chorales/concordance.py",
     "chorales:analyse": "python3 tools/chorales/bach_analyse.py && python3 tools/chorales/kittel_analyse.py && python3 tools/chorales/principles.py"
   },
