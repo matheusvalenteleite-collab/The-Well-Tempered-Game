@@ -78,6 +78,12 @@ const REFERENCE: Record<string, number> = {
   bwv994: 92,
   // D1944: Lute Suite BWV 997 (editorial; the print marks 60 and 100 for the first two, no more; 6/8 and 3/4 movements by the dotted or written pulse).
   "bwv997-1": 60, "bwv997-2": 66, "bwv997-3": 56, "bwv997-4": 84, "bwv997-5": 84,
+  // Dnew-imports-dec7-6: BWV 999, 1042, 1047, 1014, 1015 (editorial, as the Italian Concerto's: the pulse of the written metre, 2/2 by the half note, 6/8 and 3/8 by the dotted pulse; the prints mark none).
+  bwv999: 76,
+  "bwv1042-1": 76, "bwv1042-2": 52, "bwv1042-3": 88,
+  "bwv1047-1": 76, "bwv1047-2": 58, "bwv1047-3": 104,
+  "bwv1014-1": 50, "bwv1014-2": 76, "bwv1014-3": 62, "bwv1014-4": 112,
+  "bwv1015-1": 52, "bwv1015-2": 112, "bwv1015-3": 58, "bwv1015-4": 84,
   // D1681: batch 2's other keyboard pieces (editorial, quarter notes a minute; the prints mark none; 3/8 and 9/8 pieces by the dotted pulse).
   "bwv924": 72,
   "bwv926": 88,
@@ -117,6 +123,7 @@ const REFERENCE: Record<string, number> = {
   "bwv1003-1": 48, "bwv1003-2": 84, "bwv1003-3": 60, "bwv1003-4": 88,
   "bwv1004-1": 80, "bwv1004-2": 72, "bwv1004-3": 56, "bwv1004-4": 66, "bwv1004-5": 60, // D1868, editorial guesses
   "bwv1005-1": 48, "bwv1005-2": 80, "bwv1005-3": 46, "bwv1005-4": 100, // D1869, editorial guesses
+  "bwv1006a-1": 100, "bwv1006a-2": 66, "bwv1006a-3": 104, "bwv1006a-4": 120, "bwv1006a-5": 120, "bwv1006a-6": 108, "bwv1006a-7": 100, "bwv1027-1": 54, "bwv1027-2": 108, "bwv1027-3": 60, "bwv1027-4": 76, "bwv1000-1": 80, // Dnew-imports-dec7b-1, editorial guesses, as 1006
   "bwv1006-1": 100, "bwv1006-2": 66, "bwv1006-3": 104, "bwv1006-4": 120, "bwv1006-5": 120, "bwv1006-6": 108, "bwv1006-7": 100, "bwv1007-1": 80, "bwv1007-2": 70, "bwv1007-3": 80, "bwv1007-4": 60, "bwv1007-5": 120, "bwv1007-6": 120, "bwv1007-7": 120, "bwv1008-1": 80, "bwv1008-2": 66, "bwv1008-3": 80, "bwv1008-4": 56, "bwv1008-5": 120, "bwv1008-6": 120, "bwv1008-7": 120, "bwv1009-1": 120, "bwv1009-2": 84, "bwv1009-3": 120, "bwv1009-4": 60, "bwv1009-5": 120, "bwv1009-6": 120, "bwv1010-1": 110, "bwv1010-2": 84, "bwv1010-3": 100, "bwv1010-4": 60, "bwv1010-5": 120, "bwv1010-6": 120, "bwv1010-7": 120, "bwv1011-1": 80, "bwv1011-2": 84, "bwv1011-3": 96, "bwv1011-4": 56, "bwv1011-5": 120, "bwv1011-6": 120, "bwv1011-7": 120, "bwv1012-1": 100, "bwv1012-2": 70, "bwv1012-3": 100, "bwv1012-4": 56, "bwv1012-5": 120, "bwv1012-6": 120, "bwv1012-7": 120, "bwv1030-1": 68, "bwv1030-2": 60, "bwv1030-3": 120, "bwv1017-1": 52, "bwv1017-2": 112, "bwv1017-3": 54, "bwv1017-4": 100, // D1872/D1876, editorial guesses (the print's MIDI tempi, 60/140/80, are placeholders)
   //  // D1871, the typesetter's MIDI tempi (editorial; the print marks none; quarter notes a minute)
   // D1870, editorial guesses (quarter notes a minute; the print marks none)
@@ -254,13 +261,12 @@ const DANCE_DEFAULT: Record<string, number> = { "bwv816-2": 104, "bwv806-3": 120
  * fastest 78.98, the reference 80).
  */
 // D2024 (owner, 6 Dec): Canon a 2 violini in unisono 1.4x the old default (60 -> 84); the reference stays 60.
-const OWNER_NORMAL: Record<string, number> = { "bwv1079-3b": 84 };
+const OWNER_NORMAL: Record<string, number> = { "bwv1079-3b": 84, "bwv998-2": 105 }; // (D2023/D2024: two sessions each declared this; merged into one)
 const RECORDED_MAX: Record<string, number> = { bwv780: 66, bwv790: 50, "bwv998-2": 78 };
 /**
  * D2023: NORMAL set by the owner's ear, overriding every rule above (6 Dec 2026, BWV 998's Fugue on SALSA:
  * "sounds nice", wants ♩ = 105, about x1.34 the 78 it had). The reference (`median`) stays 80.
  */
-const OWNER_NORMAL: Record<string, number> = { "bwv998-2": 105 };
 /**
  * D1175: pieces never slowed for playability (the owner, 1 Dec 2026: "slowing down a piece … to make it playable is prohibited"; "put 543
  * back at 72 with shared runs"): NORMAL is the reference; the runs too quick for the player are shared with the band instead (the

@@ -8,7 +8,14 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 ## 1. Live (most important first; 15 items)
 
+Concertos note, 7 Dec (docs only): docs/research/articulation/CONCERTOS-1052-1065-1043.md (743 trills counted per movement, 1043 has none in data though twin 1062 has 46; 7 proposed readings, 8 owner questions; builds on HARPSICHORD-CONCERTOS*.md). Awaiting the coordinator and the owner.
+
+Research docs, 7 Dec (docs only, no code or data change): docs/research/articulation/LEIPZIG-DUETS-FANTASIAS.md (Great Eighteen, Four Duets, 19 fantasias and fugues: ranked proposals, 10 owner questions; first job Duet trill data 803/805), docs/research/articulation/ORGAN-PDMX-NEWCOMERS.md (6 printed short trills missing from the data: 540 x2, 572 x4), FLUTE-TRIO-1039.md, NEW-IMPORTS-DEC7.md (tempo proposals for 999/1042/1047/1014/1015; unit question) and WTC-PRELUDES-UNREAD.md (26 readings). Awaiting the coordinator and the owner.
+
+Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no sound change. Part B (619 pedal octave, 525 ornaments) is on branch claude/organ-data-fixes, waiting for the owner's ear.
+
 1. **The instrument research project** (D1165; top priority, owner 6 Dec). Brief and every note: docs/INSTRUMENT-PROJECT.md; listening tools tools/touch/listening-session/. Opus queue (owner 6 Dec): ABBEY ROAD drums+bass redo first (item 2), then SALSA percussion, then this project.
+   - **NEXT instrument job: middle-voice clarity in 3-4 voice fugues** (owner 7 Dec): make the inner voices audible and distinct on every sound; start with a machine check of how well each inner voice is heard, then a listening page.
    - **HARPSICHORD**, the centre (owner 4 Dec: ornaments in French practice, one instrument in every piece; D246 conflict to rule on; French round two awaits the ear).
    - **PIANO** (owner 6 Dec: Türk's trial "underwhelming… go deeper"; branch claude/instrument-piano unmerged; next a cheap audit of limits, docs/coordinator/notes/piano-limits.md, then a round whose clips differ audibly). Order after: organ, brass, voices.
    - **Strings** (strings gameplay report to bring back). BWV 527/2 on STRING CONSORT: pairing works, sound "a bit off, stiff"; find why (bowing, vibrato, note shape) before refits.
@@ -28,15 +35,20 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - BEATLES fourth voice/double-tracking: current options sound "a bit out-dated"; he likes double-tracked voices if more Beatles-y (ADT-style). Opus sound job, after the ABBEY ROAD redo.
    - **SALSA percussion**: "really needs a substantial improvement". Design job (Opus), A/B page, queued next to the ABBEY ROAD redo.
 
-3. **Dances' default tempi** (owner 6 Dec): DONE on claude/dance-tempi (D2028), 52 dances at recording pace, awaiting the owner's ear (a deploy bumps the version).
 3. **Full tempo control: SHIP** (owner yes, 6 Dec evening). Built (D1480-D1481); seven stepped tempos (3 slow, default, fast, very fast, wild) replace the slider, with the follow-the-tempo drums (D1497). Explain to him what it entails; the page is in section 2.
 
 4. **Gestures that let the player improvise on the sound** (MEDIUM since owner 6 Dec; was top). Quantz's next round awaits his ear (section 2). Standing principles D1240 (the shake gives the most noticeable effect; "hold grows an echo" where an instrument lacks it). Batch 3 (SWITCHED-ON, GAME BOY, TOMITA) in 3.61; lab only: CLASSIC CHIP, SID 64, VOCAL SYNTH; not built: SUPER 16-BIT, BERLIN SCHOOL. Open: PSYCH's guitar plain at the tap with effects by gesture; TOMITA's throw and SWITCHED-ON's ladder unmeasured on a phone; tilt PARKED (D1071); trills on every instrument (D1286); the manual with playable animations. Design: docs/design/GESTURES-MAP.md; detail in the archive.
 
 5. **Articulation research** (HIGH, owner 1 and 4 Dec), by instrument beyond the WTC fugues and Art of Fugue; period rules docs/ARTICULATION-PERIOD-RULES.md; thin textures docs/research/thin-textures/. A medium-detailed report for the owner (4 Dec) is owed.
+   - **Engine reads printed slurs and dots** (owner 7 Dec, approved to try): offer it on a listening page first (A/B against the current reading); nothing ships without his ear.
+   - **BWV 971 (Italian Concerto) forte/piano = change of manual** on a two-manual harpsichord (owner 7 Dec, decided); an organ or piano reading is a separate question.
    - **Mass in B minor**: first target (docs/research/MASS-B-MINOR-ARTICULATION.md); Kyrie I's prototype (D1189) awaits the ear; next Et in terra pax. Voice colours fixed (D1222); CLEAR VOICE built, awaits the ear. Big pieces arranged for bands (Et in unum on PSYCH: "a lot of potential"): which lines each instrument takes, from Bach's own parts only.
    - **Ricercar a 3 (Musical Offering)** on harpsichord and piano (it defaults to piano; owner 6 Dec): study its articulation, reference Pierre Hantaï's recording, which he loves.
    - **Research dossiers (6 Dec, research only, owner: "research only for now")**: docs/research/articulation/ (GOLDBERG.md, KEYBOARD-SUITES.md, MUSICAL-OFFERING.md with Data fixes to check, then ORGELBUECHLEIN.md); nothing built, engine audit steps 1-2 first.
+   - **More dossiers (7 Dec, research only)**: docs/research/articulation/ CANTATAS-MOTETS.md (BWV 54, 228: words rule) and FOUR-DUETS.md (only Duet 2 has Bach slurs; trill data to check).
+   - **Three more dossiers (7 Dec, research only)**: docs/research/articulation/ WTC-PRELUDES-FIGURES.md, KEYBOARD-971-910-LITTLE-PRELUDES.md, ORGAN-PDMX-NEWCOMERS.md (updated; one key-label data fix, no sound change).
+   - **Harpsichord performance layer (7 Dec, research only)**: docs/research/HARPSICHORD-PERFORMANCE-LAYER.md (D2057); nothing built.
+   - **More dossiers (7 Dec, research only)**: LEIPZIG-CHORALES.md (27 organ chorales, three families), FANTASIAS-FUGUES.md (Italian Concerto f/p question for the owner; print unchecked) and LITTLE-PRELUDES.md (19 pieces); all sources unverified, flagged in each.
    - **LIVE GOAL (owner 6 Dec): good articulation for every important piece**, notes AND lengths AND articulation. Coverage (estimates): Mass 50%, WTC fugues 45%, Art of Fugue 40%, organ fugues 35%, Inventions/Sinfonias/Duets 30%, WTC preludes with figure rules 30%, other preludes 15%, the rest 10%. 460 of 545 MORE pieces have notes and lengths only (Orgelbüchlein 46, suites 139, other keyboard 132, Goldberg 31, Musical Offering 16...). The gap: per-instrument tables exist only for harpsichord, piano, organ. Cheapest first step: layer-2 "by the music" articulation on for all fugues. Order to propose: Goldberg, suites, Musical Offering, organ chorale books. Map: docs/PIECE-KNOWLEDGE-REPORT..md.
 
 6. **Atlas / LISTEN mixer: its own project** (owner yes, 6 Dec evening; brief docs/coordinator/reports/LISTEN-MIXER-BUILD-BRIEF.md; track panel step 1 DONE and merged, D2029-D2032: per-voice instrument/level/pan/M/S, DRUMS row with kit picker, drums fader fix). Atlas LISTEN is built (D2002, D2013-D2016, D2019-D2020): every piece on the game's engine, per-voice glass-strip mixer, folders, export/share.
@@ -55,7 +67,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - **TENOR/BASS picker options** (APPROVED): CHORINHO's picker omits the clarinet for the tenor (only its fixed `slots` are listed; octave-seats.ts); add it, survey every band preset for thin tenor/bass choices, widen them; defaults and sound unchanged; range check per line.
    - **Duet 1 (BWV 802): a new default sound**: BERLIN SCHOOL disappoints; a listening page with 3-4 candidates (a Sonnet helper can draft), he chooses.
    - **BOSSA NOVA tenor sax lead**: done, D2021; awaits his ear on the live site.
-   - **BWV numbers on the 48's cards**: Telemann built it (D1975-D1978); confirm it is in the next deploy.
+   - **BWV numbers on the 48's cards**: Telemann built it (D1975-D1978); confirm it is in the next deploy. Check: not found in RELEASES (3.89 is live); verify the live site.
 
 8. **Piece-selection folders** (APPROVED, owner 6 Dec; "folder structure of piece selection is not optimized… unnecessary folder entrance for some pieces"). Build after the Atlas track panel merges, no mock-up. Atlas browse.ts buildTree auto-skips single-child folders (52 now) plus one SUITES folder per collection; game MORE BACH more-browse.ts SUITE_SHELF misfiling (violin/cello/lute/flute/Italian Concerto/French Overture land in FRENCH SUITES) fixed. Map: docs/reviews/ or the folder-tree note; tests atlas-listen-browse, d1672-more-browse, d1131-organ-area, more-bach.
 
@@ -79,6 +91,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
    - **Fugal preludes**: 14 more with a strong signal need a score check (docs/reports/FUGAL-PRELUDES.md; E-flat I/7, BWV 852, first).
    - **Seven dances' repeats, skippable** (D1641): bwv807-4, 807-7, 808-4, 810-5, 825-3, 829-3, 830-4; the skip exists (MECH.repeat); the source files lack the half boundaries (needs a print, see Parked).
    - **Voice split round 2** (D2011-D2012, on dev): human check owed on 637, 939, 988-29, 944-1 (docs/reviews/VOICE-SPLIT-ROUND2.md). **Voice-count survey fixes**: 25 certain, 13 probable wrong counts (docs/reports/VOICE-COUNT-SURVEY.md, branch claude/voice-count-survey).
+   - **Imported 7 Dec, provisional, MORE tab only** (D2043..6; merger assigns numbers): BWV 999 (Mutopia 60), 1042 and 1047 (Mutopia 29, 1680), all Public Domain; 1014 and 1015 (PDMX 1078041, 1095476, CC0; written a semitone low, read up). To do: compare the ornaments with the print (no second source for any of them); owner to rule on the 1047 trumpet octave (it sounds F3-F4, not the clarino's register; the spec's `octaves` can raise it); tempi are editorial. BWV 1042 and 1047 (solo pieces) have no measured SOLO_LOUD row yet (needs the Playwright mix scan, tools/touch/player-lift/scan.cjs + solo.ts build); until then the player's level is D508's match without a trim (test/d851 lists them as UNCALIBRATED).
    - Blocked: organ BWV 531, 532, 540, 541, 546, 553/557, 564, 569, 572 have no free source. MORE BACH stays behind the ricercar.
 
 14. **Band room and band character picker; "Rate your experience"** (owner 5 Dec). Variant C, the band room, is the basis of the gameplay background (Mizler, claude/band-picker, D1770-D1799); band in the box: all designs rejected, fresh team from docs/briefs/BAND-AVATAR-BRIEF.md; default scenes (BEATLES/ABBEY ROAD rooftop, BERLIN discotheque; techno sounds D1810-D1819). Rating: one optional 1-5 star tap after a piece (Burney, D1740-D1749); the log's owner undecided.
@@ -96,6 +109,17 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - The night's instrument repairs, 8 before/after pairs, https://claude.ai/artifact/FNZCKUfgPeYshyMUUw6W42 (D1405-D1406; revert lines in slide-sound.ts / glenn.ts on a no).
 - Free breath B, the oboe and traverso: a new page owed before any change (the band-makes-room page, https://claude.ai/artifact/EbLEr82kV3NLkAUE7QxjSr, got "yes C" for room only).
 - CLEAR VOICE (player-distinct page) and Kyrie I's prototype (D1189); engine faults STOP_LAB.smooth and BREATH_LAB.air (https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs).
+- Organ trills, import tempi, https://claude.ai/artifact/MTr6RXEVhsB14xDgojg1GR
+- Harpsichord strike variation, https://claude.ai/artifact/3dh5yyt42vu6nVBYDVfgri
+- Classic chip, gentler, https://claude.ai/artifact/WvG7zEKuG5wcYZkFWanHn4
+- Organ data fixes (619 pedal octave, 525 ornaments; Part B), https://claude.ai/artifact/8DaTQf6Fvk86DMMDYizGH7
+- Brandenburg 2 trumpet, https://claude.ai/artifact/YLFPV3MfA5qhHeHZra7HaN
+- Orchestra and organ: the steal, https://claude.ai/artifact/YHNJ6EQG3ML2iibmKtxCvx
+- Balance candidates, https://claude.ai/artifact/Mt7BEKpXbve8KPe7jcnpJn
+- Picker bass refit, https://claude.ai/artifact/ECm1QtcsRY9vFi8i6XZysM
+- Duet print trills, https://claude.ai/artifact/MozT1ar2XKiqxCLrniwxdw
+- Piano layers and release, https://claude.ai/artifact/QoG3pnYeGFhcv8XnJbYX2Z
+- Dances' default tempi (owner 6 Dec): DONE on claude/dance-tempi (D2028), 52 dances at recording pace; a deploy bumps the version.
 - Organ works already approved by ear (CU III, Schübler): nothing waits here. Status of ornaments at will: shipped 3.81.
 
 ## 3. Parked / paused (the owner's word, with the date)

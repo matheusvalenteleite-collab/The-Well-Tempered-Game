@@ -418,7 +418,9 @@ export function readMovement(c: Concerto, mv: Movement): Read {
   }
   // The bars: from 1 in the movement (an upbeat, a short first measure, bar 0); a measure marked implicit not counted.
   const ms = x.measures.slice(begin, end);
-  const meter = x.measures.slice(0, begin + 1).reverse().find((q) => q.time)?.time ?? x.meter;
+  // Dnew-data-fixes-dec7-5: Ronzhin's file writes the 2/4 of BWV 1056/I as 4/8 (the bars are 3840 ticks either way): labelled 2/4.
+  const meter0 = x.measures.slice(0, begin + 1).reverse().find((q) => q.time)?.time ?? x.meter;
+  const meter = meter0 === "4/8" ? "2/4" : meter0;
   const barLen = ((Number(meter.split("/")[0]) * 4) / Number(meter.split("/")[1])) * TPQ;
   const firstLen = (ms[1]?.on ?? to) - ms[0].on;
   let bar = ms[0].implicit || firstLen < barLen || lead ? 0 : 1;
