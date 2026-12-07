@@ -1,0 +1,121 @@
+[
+ {
+  "id": 1476,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1476",
+  "title": "BWV 1006a - Prélude",
+  "opus": "BWV 1006a",
+  "source": "Bach-Gesellschaft Edition 1879 Band 42",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_1/bwv-1006a_1.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_1/bwv-1006a_1.mid"
+  ],
+  "kept": [
+   "bwv-1006a_1.ly",
+   "bwv-1006a_1.mid"
+  ]
+ },
+ {
+  "id": 1477,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1477",
+  "title": "BWV 1006a - Loure",
+  "opus": "BWV 1006a",
+  "source": "Bach-Gesellschaft Edition 1879 Band 42",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_2/bwv-1006a_2.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_2/bwv-1006a_2.mid"
+  ],
+  "kept": [
+   "bwv-1006a_2.ly",
+   "bwv-1006a_2.mid"
+  ]
+ },
+ {
+  "id": 1480,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1480",
+  "title": "BWV 1006a - Gavotte en Rondeau",
+  "opus": "BWV 1006a",
+  "source": "Bach-Gesellschaft Edition 1879 Band 42",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_3/bwv-1006a_3.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_3/bwv-1006a_3.mid"
+  ],
+  "kept": [
+   "bwv-1006a_3.ly",
+   "bwv-1006a_3.mid"
+  ]
+ },
+ {
+  "id": 1481,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1481",
+  "title": "BWV 1006a - Menuet I",
+  "opus": "BWV 1006a",
+  "source": "Bach-Gesellschaft Edition 1879 Band 42",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_4/bwv-1006a_4.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_4/bwv-1006a_4.mid"
+  ],
+  "kept": [
+   "bwv-1006a_4.ly",
+   "bwv-1006a_4.mid"
+  ]
+ },
+ {
+  "id": 1482,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1482",
+  "title": "BWV 1006a - Menuet II",
+  "opus": "BWV 1006a",
+  "source": "Bach-Gesellschaft Edition 1879 Band 42",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_5/bwv-1006a_5.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_5/bwv-1006a_5.mid"
+  ],
+  "kept": [
+   "bwv-1006a_5.ly",
+   "bwv-1006a_5.mid"
+  ]
+ },
+ {
+  "id": 1483,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1483",
+  "title": "BWV 1006a - Bourrée",
+  "opus": "BWV 1006a",
+  "source": "Bach-Gesellschaft Edition 1879 Band 42",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_6/bwv-1006a_6.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_6/bwv-1006a_6.mid"
+  ],
+  "kept": [
+   "bwv-1006a_6.ly",
+   "bwv-1006a_6.mid"
+  ]
+ },
+ {
+  "id": 1484,
+  "page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1484",
+  "title": "BWV 1006a - Gigue",
+  "opus": "BWV 1006a",
+  "source": "Bach-Gesellschaft Edition 1879 Band 42",
+  "license": "Creative Commons Attribution-ShareAlike 3.0",
+  "maintainer": "Hajo Dezelski",
+  "files": [
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_7/bwv-1006a_7.ly",
+   "https://www.mutopiaproject.org/ftp/BachJS/BWV1006a/bwv-1006a_7/bwv-1006a_7.mid"
+  ],
+  "kept": [
+   "bwv-1006a_7.ly",
+   "bwv-1006a_7.mid"
+  ]
+ }
+]
