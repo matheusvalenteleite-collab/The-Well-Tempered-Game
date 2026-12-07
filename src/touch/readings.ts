@@ -181,6 +181,7 @@ export const WHOLE_PERIOD = "period";
  */
 export const NOT_PERIOD: ReadonlySet<string> = new Set([
   "pianoSampled", // PIANO: the owner
+  "pianoB1", "pianoB2", // TRIAL
   "stringConsort", // STRING CONSORT: the owner ("a modern string quartet")
   "ddspStrings", "ddspYou", // D1376: the same strings
   "orchestraOrgan", // ORCHESTRA & ORGAN: opens with the same modern string quartet, then a modern orchestra's winds and horn

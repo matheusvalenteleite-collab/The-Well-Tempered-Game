@@ -39,7 +39,7 @@ export const GLENN = {
   /** Over-legato's cap (s): plucked (harpsichord, lute) and piano. */
   overHoldS: { plucked: 0.4, piano: 0.25 },
   /** Inside a slide's slur, the note given way to rings at least this long (s). */
-  slurRingS: { harpsichordSampled: 0.11, pianoSampled: 0.035, other: 0.015 } as Record<string, number>,
+  slurRingS: { harpsichordSampled: 0.11, pianoSampled: 0.035, pianoB1: 0.035, pianoB2: 0.035, other: 0.015 } as Record<string, number>,
   /** The piano's taper inside a slide's slur (dB by place: 0 the note slid from). */
   slurTaperDb: [0, -1.5, -2.5, -3.5, -4] as readonly number[],
   /** A slur ends after this many notes. */
@@ -74,7 +74,7 @@ export const glennOn = (): boolean => MECH.glenn;
 export type ExprFamily = "plucked" | "piano" | "organ" | "bowed" | "sung" | "synth";
 export function exprFamily(presetId: string): ExprFamily {
   if (presetId === "harpsichordSampled") return "plucked";
-  if (presetId === "pianoSampled") return "piano";
+  if ((/^piano(Sampled|B[12])$/.test(presetId))) return "piano";
   if (presetId === "chamberOrgan" || presetId === "organSampled") return "organ";
   // D430: BAROQUE BAND as the consort (its strings bowed, its oboe tongued: Patch.bow).
   // D504: ZELENKA TRIO likewise (its reeds tongued, its continuo cello bowed: Patch.bow); D502: BACH BRASS (tongued: BRASS_TONGUE).
@@ -352,7 +352,7 @@ export function slidePitch(from: number, to: number, y0: number, yTo: number, y:
 export type KeyboardSlide = "hairpin" | "coule";
 /** D426: what a slide does on a sound (null: D424's families, TRAVERSO, any other: as before). */
 export function keyboardSlide(presetId: string): KeyboardSlide | null {
-  if (presetId === "pianoSampled") return "hairpin";
+  if ((/^piano(Sampled|B[12])$/.test(presetId))) return "hairpin";
   if (presetId === "harpsichordSampled" || presetId === "chamberOrgan" || presetId === "organSampled") return "coule";
   return null;
 }

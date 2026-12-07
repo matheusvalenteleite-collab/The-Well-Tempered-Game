@@ -25,6 +25,8 @@ export const INSTRUMENT_TUNING: Readonly<Record<string, TuningAt>> = {
   chamberOrgan: { id: "werckmeister", a: 415 },
   organSampled: { id: "werckmeister", a: 415 },
   pianoSampled: { id: "equal", a: 440 },
+  pianoB1: { id: "equal", a: 440 },
+  pianoB2: { id: "equal", a: 440 },
   soloVoices: { id: "vallotti", a: 415 },
   vocalSynth: { id: "equal", a: 440 },
   // D358: the trial presets: a baroque string band at A = 415 (Vallotti, as the singers); a fretted lute near equal, at 415.

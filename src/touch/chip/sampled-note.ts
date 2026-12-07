@@ -116,6 +116,35 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     return g;
   };
   const g0 = play(set, near, rec, 1, 1);
+  // Dnew-piano-layers-release-1 (TRIAL, SampledInstrument.layers): the recordings of several strengths crossfaded at equal power by the
+  // note's level (dB; Play.layer soft/hard stand at the second/third layer's place); a layer not yet loaded is asked for and its weight
+  // goes to the loaded ones. The shared g0 carries the main layer's weight; each layer's own trim is its notes' `db`.
+  if (inst.layers && set === inst.set) {
+    const L = inst.layers;
+    const x = p.layer === "soft" ? L[1].at : p.layer === "hard" ? L[2].at : 20 * Math.log10(Math.max(1e-3, p.level ?? 1));
+    let w = L.map(() => 0);
+    if (x <= L[0].at) w[0] = 1;
+    else if (x >= L[L.length - 1].at) w[L.length - 1] = 1;
+    else {
+      const i = L.findIndex((l, k) => x < L[k + 1].at);
+      const f = (x - L[i].at) / (L[i + 1].at - L[i].at);
+      w[i] = Math.cos((f * Math.PI) / 2);
+      w[i + 1] = Math.sin((f * Math.PI) / 2);
+    }
+    const got = L.map((l) => (w[L.indexOf(l)] > 1e-3 ? (l.set === set ? rec : loaded(l.set, near)) : undefined));
+    L.forEach((l, k) => { if (w[k] > 1e-3 && !got[k]) loadOne(ctx, l.set, near); });
+    const sum = w.reduce((a, wk, k) => a + (got[k] ? wk * wk : 0), 0);
+    const norm = sum > 0 ? 1 / Math.sqrt(sum) : 1;
+    let mainW = 0;
+    L.forEach((l, k) => {
+      const r = got[k];
+      if (!r) return;
+      const wt = w[k] * norm;
+      if (l.set === set) mainW = wt;
+      else play(l.set, near, r, 1, wt * 10 ** ((noteInfo(l.set, near)?.db ?? 0) / 20));
+    });
+    g0.gain.value = mainW;
+  }
   // D1055/D1056: a bowed note (Play.bow): the same instrument's pp and ff recordings beside its mf, at the same pitch, entered
   // alike, crossfaded at equal power by the bow (bow.ts layerMix; at colour 0 the mf alone, today's); a layer not yet loaded is
   // asked for and its side left at today's colour.
@@ -327,7 +356,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
   const subj = !!(p.tone || p.crisp);
   // D339: a piano struck harder is brighter (SampledInstrument.velTone): the band's level as its model
   // gives it (Play.vel), the player's from its level (D365: no lift to take out any more).
-  const vt = inst.velTone;
+  const vt = inst.layers ? undefined : inst.velTone;
   const velDb = vt ? (p.vel ?? (p.lead ? 20 * Math.log10(Math.max(1e-3, p.level ?? 1)) : 0)) : 0;
   const velTone = vt ? Math.max(vt.min, Math.min(vt.max, vt.perDb * velDb)) : 0;
   src = self.shelf(src, subj ? Math.max(1200, Math.min(3500, baseHz * 4)) : vt ? vt.hz : 2500, t, Math.max(0, bright) * 5 + (p.tone ?? 0) + velTone, p.crisp ?? 0, bag);
@@ -661,7 +690,7 @@ export function sampledNote(self: Chip, midi: number, at: number, dur: number, v
     rs.buffer = r.buffer;
     rs.playbackRate.value = srcs[0].src.playbackRate.value;
     thunk = bag.add(ctx.createGain());
-    thunk.gain.value = peak * (inst.relGain ?? 0.9) * Math.max(0.2, Math.exp(-held / Math.max(0.5, life / 3)));
+    thunk.gain.value = peak * (inst.relGain ?? 0.9) * 10 ** ((noteInfo(inst.release!, near)?.db ?? 0) / 20) * Math.max(0.2, Math.exp(-held / Math.max(0.5, life / 3)));
     rs.connect(thunk).connect(dyn);
     rs.start(s, r.onset);
   };

@@ -31,7 +31,7 @@ export type Style = "plain" | "harpsichord" | "piano" | "organ" | "sung" | "solo
 export const styleOf = (soundId: string): Style =>
   // D358: the trial LUTE plucked as the harpsichord is (one player: the chord spread, the finger pedal). D501:
   // the CLAVICHORD played as a harpsichord is (its dynamics the player's touch and Busoni's, EXPRESSIVE_ALL).
-  soundId === "harpsichordSampled" ? "harpsichord" : soundId === "pianoSampled" ? "piano" : soundId === "chamberOrgan" || soundId === "organSampled" ? "organ" : soundId === "vocalSynth" ? "sung" : soundId === "soloVoices" ? "solo" : soundId === "analog" ? "switched" : "plain";
+  soundId === "harpsichordSampled" ? "harpsichord" : (/^piano(Sampled|B[12])$/.test(soundId)) ? "piano" : soundId === "chamberOrgan" || soundId === "organSampled" ? "organ" : soundId === "vocalSynth" ? "sung" : soundId === "soloVoices" ? "solo" : soundId === "analog" ? "switched" : "plain";
 
 /**
  * D294, the numbers (seconds, shares of the written length):

@@ -21,7 +21,7 @@ import { preset } from "./sound.ts";
 export type FamilyId = "harpsichord" | "strings" | "oboe" | "organ" | "piano";
 /** The sound ids that carry the lift, and the family each follows (D2008). */
 const SOUND_FAMILY: Readonly<Record<string, FamilyId>> = {
-  harpsichordSampled: "harpsichord", stringConsort: "strings", oboeTrio: "oboe", chamberOrgan: "organ", pianoSampled: "piano",
+  harpsichordSampled: "harpsichord", stringConsort: "strings", oboeTrio: "oboe", chamberOrgan: "organ", pianoSampled: "piano", pianoB1: "piano", pianoB2: "piano",
 };
 /** Level-neutralising factors per class of note (tools/touch/listening-session/lift-family/lv.json, D1967): colour changes no level. */
 const LV: Readonly<Record<FamilyId, { subj: number; other: number }>> = {

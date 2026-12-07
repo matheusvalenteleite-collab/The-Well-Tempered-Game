@@ -155,6 +155,8 @@ export const BAND_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3, oneLayer: 
  * D385-D390, plays its soft notes on it): 10.9 MB against 57.6.
  */
 export const KEYS_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3 };
+/** Dnew-piano-layers-release-1 (TRIAL): PIANO B1/B2, four layers: a shorter pluck so that all 22 keys of all four fit the cap (D540). */
+export const PLUS_SLIM: Slim = { rate: 24000, pluckedS: 2.5, stride: 3 };
 /* (D351's concertoLayouts, the concertos' layouts on NOCTURNE 32-BIT and TRACKER, gone with them: D510, D890.) */
 
 /** D1136: the Orgelbüchlein's line-ups on PIPE ORGAN (soprano, alto, tenor, pedal; the pans as the organ's own four). */
@@ -898,6 +900,9 @@ export const PRESETS: Preset[] = [
     // D642: the cello (chromatic) thinned to every fourth semitone: the concertos held to 25 MB (bwv1043-3 was 25.9).
     slim: { ...BAND_SLIM, strides: { consortCello: 4 } },
   },
+  // Dnew-piano-layers-release-1 (TRIAL): the grand's four layers crossfaded (B1), and with the key-release noises (B2); pluckedS 2.5 keeps the four layers of all 22 keys under the 25 MB cap.
+  { id: "pianoB1", name: "PIANO B1 (TRIAL: 4 LAYERS)", slots: ["pianoB1", "pianoB1", "pianoB1", "pianoB1", "pianoB1"], room: 0, fx: "salon", by: oneKeyboard("pianoB1"), slim: PLUS_SLIM, phoneGain: 0.74 },
+  { id: "pianoB2", name: "PIANO B2 (TRIAL: 4 LAYERS + RELEASE)", slots: ["pianoB2", "pianoB2", "pianoB2", "pianoB2", "pianoB2"], room: 0, fx: "salon", by: oneKeyboard("pianoB2"), slim: PLUS_SLIM, phoneGain: 0.74 },
 ];
 
 /**

@@ -3701,6 +3701,296 @@
    "fx": "cathedral"
   },
   {
+   "id": "pianoB1",
+   "name": "PIANO B1 (TRIAL: 4 LAYERS)",
+   "status": "picker",
+   "declaredIn": "PRESETS",
+   "chip": false,
+   "lineups": {
+    "slots": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by1": [
+     "pianoB1"
+    ],
+    "by2": [
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by3": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by4": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by5": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by6": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by7": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by8": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by9": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by10": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by11": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by12": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ],
+    "by13": [
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1",
+     "pianoB1"
+    ]
+   },
+   "also": [],
+   "instruments": [
+    "pianoB1"
+   ],
+   "credit": "PIANO: SALAMANDER GRAND PIANO V3 · ALEXANDER HOLM · CC BY 3.0",
+   "tuning": {
+    "id": "equal",
+    "a": 440
+   },
+   "gain": null,
+   "phoneGain": 0.74,
+   "fx": "salon"
+  },
+  {
+   "id": "pianoB2",
+   "name": "PIANO B2 (TRIAL: 4 LAYERS + RELEASE)",
+   "status": "picker",
+   "declaredIn": "PRESETS",
+   "chip": false,
+   "lineups": {
+    "slots": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by1": [
+     "pianoB2"
+    ],
+    "by2": [
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by3": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by4": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by5": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by6": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by7": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by8": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by9": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by10": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by11": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by12": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ],
+    "by13": [
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2",
+     "pianoB2"
+    ]
+   },
+   "also": [],
+   "instruments": [
+    "pianoB2"
+   ],
+   "credit": "PIANO: SALAMANDER GRAND PIANO V3 · ALEXANDER HOLM · CC BY 3.0",
+   "tuning": {
+    "id": "equal",
+    "a": 440
+   },
+   "gain": null,
+   "phoneGain": 0.74,
+   "fx": "salon"
+  },
+  {
    "id": "traverso",
    "name": "TRAVERSO",
    "status": "hidden (WITH KIMIKO's voice)",
@@ -7208,6 +7498,38 @@
     "pianoSampled"
    ]
   },
+  "pianoB1": {
+   "kind": "recorded",
+   "sample": "pianoB1",
+   "sets": [
+    "grand"
+   ],
+   "folders": [
+    "grand"
+   ],
+   "main": "grand",
+   "articulationFolders": [],
+   "family": "piano",
+   "usedBy": [
+    "pianoB1"
+   ]
+  },
+  "pianoB2": {
+   "kind": "recorded",
+   "sample": "pianoB2",
+   "sets": [
+    "grand"
+   ],
+   "folders": [
+    "grand"
+   ],
+   "main": "grand",
+   "articulationFolders": [],
+   "family": "piano",
+   "usedBy": [
+    "pianoB2"
+   ]
+  },
   "pianoBassSampled": {
    "kind": "recorded",
    "sample": "piano",
@@ -10646,6 +10968,8 @@
     "choPiano",
     "jqPiano",
     "krPiano",
+    "pianoB1",
+    "pianoB2",
     "pianoBassSampled",
     "pianoInnerSampled",
     "pianoSampled",
@@ -10653,6 +10977,8 @@
    ],
    "sounds": [
     "jazzQuartet",
+    "pianoB1",
+    "pianoB2",
     "pianoSampled"
    ],
    "family": "piano",
@@ -11716,10 +12042,14 @@
    ],
    "instruments": [
     "jqPiano",
+    "pianoB1",
+    "pianoB2",
     "pianoSampled"
    ],
    "sounds": [
     "jazzQuartet",
+    "pianoB1",
+    "pianoB2",
     "pianoSampled"
    ],
    "synthesized": [

@@ -15,7 +15,7 @@ import { ProtoGame } from "../src/bench/proto-game.ts";
 import { FAMILY, famEntryGain, type FamilyId } from "../src/touch/lift-family.ts";
 
 const ctxOf = installFakeAudio(5, true);
-const SOUNDS: Record<string, FamilyId> = { harpsichordSampled: "harpsichord", stringConsort: "strings", oboeTrio: "oboe", chamberOrgan: "organ", pianoSampled: "piano" };
+const SOUNDS: Record<string, FamilyId> = { harpsichordSampled: "harpsichord", stringConsort: "strings", oboeTrio: "oboe", chamberOrgan: "organ", pianoSampled: "piano", pianoB1: "piano", pianoB2: "piano" };
 type Call = { midi: number; at: number; dur: number; v: Voicing; p: Play };
 
 function run(piece: string, sound: string, force: FamilyId | null | undefined, seconds = 25) {

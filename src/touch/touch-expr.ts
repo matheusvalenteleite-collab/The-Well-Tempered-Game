@@ -24,6 +24,8 @@ export type TouchKind = "piano" | "harpsichord" | "organ" | "voice" | "singers" 
 /** Each preset's family (by its id; presets not named here, as TRAVERSO with KIMIKO, take no expression). */
 export const TOUCH_KINDS: Readonly<Record<string, TouchKind>> = {
   pianoSampled: "piano",
+  pianoB1: "piano",
+  pianoB2: "piano",
   harpsichordSampled: "harpsichord",
   chamberOrgan: "organ",
   vocalSynth: "voice",
@@ -83,7 +85,7 @@ export const TOUCH_KINDS: Readonly<Record<string, TouchKind>> = {
 /** D520/D522: the family a band instrument's touch is (by its recordings). */
 export function bandFamily(pt: Patch | null): "piano" | "brass" | "winds" | "jazz" {
   const inst = pt?.sample ? SAMPLED[pt.sample] : null;
-  if (pt?.sample === "piano") return "piano";
+  if ((pt?.sample === "piano" || pt?.sample === "pianoB1" || pt?.sample === "pianoB2")) return "piano";
   if (inst?.blend) return "brass";
   if (inst && !inst.plucked) return "winds";
   return "jazz";
@@ -211,6 +213,8 @@ export const TOUCH_SPAN_MIN_DB = 5;
 export const TOUCH_LEVEL_DB: Readonly<Record<string, readonly [soft: number, strong: number]>> = {
   // The piano's and the jazz quartet's three zones (±3 dB and their recordings' colour) already measured 6-9 dB.
   pianoSampled: [0, 0],
+  pianoB1: [0, 0],
+  pianoB2: [0, 0],
   jazzQuartet: [0, 0],
   // D520: the piano's zones, the brass's brassiness and the bass's zones carry their own.
   salsa: [0, 0],
@@ -418,7 +422,7 @@ export function landing(kind: TouchKind, x: number, midi: number, pt: Patch | nu
       // D503, JAZZ QUARTET: the piano's three zones about the line (pianoDb: Busoni's level, the zone's weight, an accent's
       // own), each instrument's recording by the zone: the vibraphone's soft, middle or hard mallet (pp, mf, ff), the bass's
       // lighter or stronger pluck (mf, ff), the grand's layers as the piano's; the level the zone's, the colour (vel) with it.
-      if (pt?.sample === "piano") return landing("piano", c, midi, pt, pulse, line);
+      if ((pt?.sample === "piano" || pt?.sample === "pianoB1" || pt?.sample === "pianoB2")) return landing("piano", c, midi, pt, pulse, line);
       const db = pianoDb(c, line);
       const z = line.hairpin ? (db < PIANO_ZONE_DB[0] / 2 ? 0 : db > PIANO_ZONE_DB[2] / 2 ? 2 : 1) : pianoZone(c);
       return { layer: z === 0 ? "soft" : z === 2 ? "hard" : "firm", level: 10 ** (db / 20), vel: db };

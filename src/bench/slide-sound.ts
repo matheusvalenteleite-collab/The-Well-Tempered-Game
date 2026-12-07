@@ -145,6 +145,8 @@ export function slideFamily(presetId: string, patch?: Patch | null): SlideFamily
     case "harpsichordSampled":
       return "plucked";
     case "pianoSampled":
+    case "pianoB1":
+    case "pianoB2":
       return "piano";
     case "chamberOrgan":
     case "organSampled":

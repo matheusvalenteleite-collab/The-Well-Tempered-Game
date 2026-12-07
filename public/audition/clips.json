@@ -190,6 +190,22 @@
    "strokes": 28,
    "bytes": 21429
   },
+  "pianoB1": {
+  "lufs": -23.1,
+  "peakDb": -1.1,
+  "gainDb": 10.4,
+  "drums": "rock",
+  "strokes": 15,
+  "bytes": 21429
+ },
+  "pianoB2": {
+  "lufs": -23.1,
+  "peakDb": -1.2,
+  "gainDb": 10.4,
+  "drums": "rock",
+  "strokes": 15,
+  "bytes": 21429
+ },
   "salsa": {
    "lufs": -23.1,
    "peakDb": -2.5,

@@ -304,3 +304,9 @@ capViolone/ capFluteNV/   VS Chamber Orchestra 2: Community Edition, Versilian S
          soft layer v1): sustained notes without vibrato. Changed: mono; renamed by the pitch each sounds (VSCO's names an octave
          under); onset kept 1 ms before the attack; held to 4.3 s on a made loop with a 0.3 s fade; each note's level evened
          (K-weighted); mono 44.1 kHz 80 kbit/s MP3. Script: tools/playback/capella/build_capella_vsco.py.
+
+grandPlus/, grandRel/ (Dnew-piano-layers-release-1, TRIAL sounds PIANO B1 and B2): Salamander Grand Piano V3, Alexander Holm. CC BY 3.0
+         (https://creativecommons.org/licenses/by/3.0/). Source: https://github.com/sfzinstruments/SalamanderGrandPiano
+         (Samples/<note>v3.flac and v15.flac, the velocity layers 3 and 15; Samples/rel<n>.flac, the key-release noises), the 22 keys A1..C7
+         the game uses; layers cut to 3.6 s with a 0.25 s fade, release noises 0.46 s with a fade; stereo MP3 (128 / 96 kbit/s). Credited in
+         PIANO_CREDIT (credits.ts) beside the existing grand/.

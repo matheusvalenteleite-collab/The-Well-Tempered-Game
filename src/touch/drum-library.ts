@@ -155,6 +155,8 @@ export const SOUND_STYLES: Readonly<Record<string, readonly StyleId[]>> = {
   chorinho: ["choro", "baiao", "bossa", "salsa"],
   jazzQuartet: ["brushes", "jazz", "bebop", "jazzWaltz", "bossa"],
   pianoSampled: ["jazz", "brushes", "jazzWaltz", "bebop", "ballad", "triphop"],
+  pianoB1: ["jazz", "brushes", "jazzWaltz", "bebop", "ballad", "triphop"],
+  pianoB2: ["jazz", "brushes", "jazzWaltz", "bebop", "ballad", "triphop"],
   // D892: CLASSIC CHIP without its drum (the owner): NO DRUMS its HOME, the chip kit out of its family (GAME BOY and SID 64 keep it).
   chip: ["none", "machine", "linn", "idm", "breakbeat"],
   gameboy: ["chip", "idm", "machine", "breakbeat"],

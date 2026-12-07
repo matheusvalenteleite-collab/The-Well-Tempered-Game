@@ -78,6 +78,8 @@
  "orchestraOrgan:orViola": "messa/bowed",
  "orchestraOrgan:orViolin1": "messa/bowed",
  "orchestraOrgan:orViolin2": "messa/bowed",
+ "pianoB1:pianoB1": "none/piano",
+ "pianoB2:pianoB2": "none/piano",
  "pianoSampled:pianoSampled": "none/piano",
  "salsa:s2Bass": "none/bass",
  "salsa:s2Tres": "none/plucked",

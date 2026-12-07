@@ -112,7 +112,7 @@ export function stylesFor(id: string): Readonly<Record<DrumCharacter, DrumStyle>
 /** The character that suits a piece's default sound (the first of its three). */
 export function firstCharacter(id: string): DrumCharacter {
   const s = factsOf(id).sound;
-  if (s === "jazzQuartet" || s === "pianoSampled") return "acoustic";
+  if (s === "jazzQuartet" || s === "pianoSampled" || s === "pianoB1" || s === "pianoB2") return "acoustic";
   if (CONSOLE_SOUNDS.has(s) || SYNTH_SOUNDS.has(s)) return "electronic";
   if (PERCUSSION_FIRST.has(s)) return "percussion";
   return "acoustic";

@@ -203,7 +203,7 @@ export function kindsOf(soundId: string, count: number): Kind[] {
   const pr = presetById(soundId);
   return Array.from({ length: count }, (_, v): Kind => {
     if (pr.id === "harpsichordSampled") return "harpsichord";
-    if (pr.id === "pianoSampled") return "piano";
+    if ((/^piano(Sampled|B[12])$/.test(pr.id))) return "piano";
     if (pr.id === "chamberOrgan" || pr.id === "organSampled") return "organ";
     if (pr.id === "vocalSynth") return "sung";
     if (pr.id === "soloVoices") return "solo";

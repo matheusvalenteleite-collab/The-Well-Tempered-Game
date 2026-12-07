@@ -15,6 +15,16 @@ const BLURBS: Readonly<Record<string, Readonly<Record<BlurbLang, string>>>> = {
     pt: "Cravo gravado em todas as vozes, numa sala de música",
     es: "Clave grabado en todas las voces, en una sala de música",
   },
+  pianoB1: {
+    en: "TRIAL: the grand, four recorded strengths blended by touch",
+    pt: "TESTE: piano com quatro intensidades gravadas",
+    es: "PRUEBA: piano con cuatro intensidades grabadas",
+  },
+  pianoB2: {
+    en: "TRIAL: four strengths, plus the soft noise of keys released",
+    pt: "TESTE: quatro intensidades, mais o som da tecla ao soltar",
+    es: "PRUEBA: cuatro intensidades, más el ruido al soltar la tecla",
+  },
   pianoSampled: {
     en: "Recorded grand piano on every voice, in a music room",
     pt: "Piano de cauda gravado em todas as vozes, numa sala",
@@ -208,7 +218,7 @@ export function soundBlurb(soundId: string, lang: BlurbLang = "en"): string {
  * phone mix with the sound's own drums, matched to -23 LUFS on the phone model; public/audition/clips.json the measurements).
  */
 export const AUDITION_SOUNDS: readonly string[] = [
-  "harpsichordSampled", "pianoSampled", "chamberOrgan",
+  "harpsichordSampled", "pianoSampled", "pianoB1", "pianoB2", "chamberOrgan",
   "stringConsort", "baroqueBand", "oboeTrio", "bachBrass", "jazzQuartet", "salsa", "chorinho", "abbeyRoad", "beatles", "krautrock", "bossaNova", "fluteHarp", "orchestraOrgan",
   "chip", "gameboy", "super16", "sid64",
   "analog", "berlinSchool", "berlinMinimal", "detroitTechno", "minimal", "tomita",

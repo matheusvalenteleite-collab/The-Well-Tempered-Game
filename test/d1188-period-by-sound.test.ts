@@ -19,7 +19,7 @@ test("D1188: the period reading withheld on PIANO and STRING CONSORT (and the mo
   const { playReading, wholeReadingOf, NOT_PERIOD, periodSound } = await import("../src/touch/readings.ts");
   const { PRESETS, TRIALS } = await import("../src/touch/sound/presets.ts");
   store.clear();
-  assert.deepEqual([...NOT_PERIOD].sort(), ["bachBrass", "ddspStrings", "ddspYou", "fluteHarp", "orchestraOrgan", "pianoSampled", "stringConsort", "trialWinds"]);
+  assert.deepEqual([...NOT_PERIOD].sort(), ["bachBrass", "ddspStrings", "ddspYou", "fluteHarp", "orchestraOrgan", "pianoB1", "pianoB2", "pianoSampled", "stringConsort", "trialWinds"]);
   const { PROTOTYPES } = await import("../src/touch/sound/presets.ts"); // D1376: DDSP STRINGS are prototypes offered on Fugue I/2
   const ids = new Set([...PRESETS, ...TRIALS, ...PROTOTYPES].map((p) => p.id));
   for (const s of NOT_PERIOD) assert.ok(ids.has(s), `${s}: a sound`);

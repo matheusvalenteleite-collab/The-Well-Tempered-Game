@@ -518,7 +518,7 @@ export class FreePlay {
   /** D335: the DYNAMICS mode in force: off unless chosen and the sound is the sampled piano. */
   dynMode(): DynMode {
     const m = this.o.dynamics?.mode ?? "off";
-    return m !== "off" && preset().id === "pianoSampled" ? m : "off";
+    return m !== "off" && (/^piano(Sampled|B[12])$/.test(preset().id)) ? m : "off";
   }
 
   /**

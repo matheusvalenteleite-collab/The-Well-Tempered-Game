@@ -12,7 +12,7 @@ export const HUMAN: Record<string, string> = {
   leadGuitar: "Electric guitar, lead", rhythmGuitar: "Electric guitar, rhythm", bassGuitar: "Electric bass", nylonGuitar: "Classical guitar (nylon)", uprightBass: "Double bass, upright", softBass: "Bass, soft",
   acidTop: "Synth, soft sine top (MINIMAL)", acid303sq: "Acid bass synth, square", acidStab: "Synth stab, short", acid303: "Acid bass synth, saw",
   mutedTrumpet: "Trumpet, muted", vibraphone: "Vibraphone", jazzPiano: "Piano, jazz", rhodes: "Electric piano (Rhodes)", bells: "Bells",
-  pianoFm: "Piano, FM synthesis", pianoFmBass: "Piano, bass register, FM synthesis", pianoSampled: "Piano, recorded", pianoBassSampled: "Piano, bass register, recorded", pianoInnerSampled: "Piano, inner voices, recorded",
+  pianoFm: "Piano, FM synthesis", pianoFmBass: "Piano, bass register, FM synthesis", pianoSampled: "Piano, recorded", pianoB1: "Piano, recorded, four layers (trial)", pianoB2: "Piano, recorded, four layers and key release (trial)", pianoBassSampled: "Piano, bass register, recorded", pianoInnerSampled: "Piano, inner voices, recorded",
   sopDah: "Soprano voice, “dah”", altoDoo: "Alto voice, “doo”", tenDah: "Tenor voice, “dah”", bassDm: "Bass voice, “dm”", choirOo: "Choir, “oo”",
   s16Violin: "Violin, recorded", s16Flute: "Flute, recorded", s16Harpsi: "Harpsichord, recorded (set 16)", s16Strings: "Viola, recorded", s16Cello: "Cello, recorded", s16Bassoon: "Bassoon, recorded",
   pwmLead: "Synthesizer lead, pulse-width", altoM3: "Oboe, alto line",

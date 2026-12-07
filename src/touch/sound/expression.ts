@@ -32,7 +32,7 @@ export const toneAll = (id: string): boolean => EXPRESSIVE_ALL && TONE_SOUNDS.ha
 export const REGISTER_SOUNDS: ReadonlySet<string> = new Set(["harpsichordSampled", "chamberOrgan"]);
 export const registerAll = (id: string): boolean => EXPRESSIVE_ALL && REGISTER_SOUNDS.has(id);
 /** D431: whether Busoni's reading reaches this sound's level, tone or registration (the piano always; the others by EXPRESSIVE_ALL). */
-export const busoniReaches = (id: string): boolean => id === "pianoSampled" || expressiveAll(id) || toneAll(id) || registerAll(id);
+export const busoniReaches = (id: string): boolean => (/^piano(Sampled|B[12])$/.test(id)) || expressiveAll(id) || toneAll(id) || registerAll(id);
 export const SWELL_TONE_DB = 2;
 /** The swell's brightness: 0.35 dB a dB of hairpin and weight, within ±SWELL_TONE_DB. */
 export const swellToneDb = (db: number) => Math.max(-SWELL_TONE_DB, Math.min(SWELL_TONE_DB, 0.35 * db));
