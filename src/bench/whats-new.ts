@@ -18,6 +18,11 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    v: "WTC 3.90",
+    date: "7 Dec",
+    p: ["LISTEN is now in the main game; developer mode has the drums; the selection's right column scrolls."],
+  },
+  {
     v: "WTC 3.89",
     date: "6 Dec",
     p: [

@@ -399,7 +399,7 @@ export function BenchApp() {
   };
   useEffect(() => {
     // D344: the friends' DRUMS (a backing track, off by default) on play.html; the full pages' as before.
-    if (APP.lite && !unlocked()) applyLiteDrums();
+    if (APP.lite) applyLiteDrums();
     else loadDrums();
   }, []);
   // D233: the MIDI inputs connected (MIDI CONTROLLER offered while there is one).
@@ -802,7 +802,7 @@ export function BenchApp() {
     // D219: failing always on (D225: in the lessons from the fourth on); WITH KIMIKO, the game sounds only the player's voice.
     setPaused(false);
     // D344: the friends' backing drums on a piece only (never in a lesson, a drill's click or TOOLS practice).
-    if (APP.lite && !full) applyLiteDrums(liteDrums() && !run && !prac);
+    if (APP.lite) applyLiteDrums(liteDrums() && !run && !prac);
     // D941: BASICS's beat (plan.ts beatFor): a stage's drums the library's own (ROCK; Act VI the station's sound's, as the
     // game plays them for the piece), set for this take and forgotten after (the player's own choice for the piece kept).
     const bBeat = bStage ? beatFor(bStage) : null;
@@ -2353,7 +2353,7 @@ export function BenchApp() {
           // D376: THE EXPRESSION LAB: a piece chosen opens its card at once (the instrument, the tempo, then PLAY).
           select={(id) => (stopHearing(), APP.glenn ? open(id) : setPick({ piece: id, share: 0, voice: -1 }))}
           play={() => (setOpened(f.id), start(true))}
-          {...(full ? { listen: (id?: string) => startListen(id ? { id } : undefined) } : {})}
+          {...{ listen: (id?: string) => startListen(id ? { id } : undefined) }}
           options={() => open(f.id)}
           open={open}
           hear={(id) => (setPick({ piece: id, share: 0, voice: -1 }), setHearing(id))}
@@ -2383,7 +2383,7 @@ export function BenchApp() {
           howTo={() => (stopHearing(), setHowTo(true))}
           // D450: DRUMS on the right column (moved from the pop-up): ON/OFF and the piece's presets.
           // D453: the whole drum library for this fugue in its sound (HOME first); the quick round HOME and the sound's family; MORE every style.
-          drums={!full ? { on: drumsOn, toggle: () => (setLiteDrums(!drumsOn), setDrumsOn(!drumsOn)), presets: drumMenuFor(f.id, presetById(sound).id), preset: drumPresetOf(f.id, presetById(sound).id), quick: quickDrums(f.id, presetById(sound).id), cycle: () => (cycleDrumPreset(f.id, presetById(sound).id, quickDrums(f.id, presetById(sound).id)), setDrumsOn(true), setDrumTick((t) => t + 1)), choose: (id: string) => (chooseDrumPreset(f.id, id), setDrumsOn(true), setDrumTick((t) => t + 1)) } : undefined}
+          drums={{ on: drumsOn, toggle: () => (setLiteDrums(!drumsOn), setDrumsOn(!drumsOn)), presets: drumMenuFor(f.id, presetById(sound).id), preset: drumPresetOf(f.id, presetById(sound).id), quick: quickDrums(f.id, presetById(sound).id), cycle: () => (cycleDrumPreset(f.id, presetById(sound).id, quickDrums(f.id, presetById(sound).id)), setDrumsOn(true), setDrumTick((t) => t + 1)), choose: (id: string) => (chooseDrumPreset(f.id, id), setDrumsOn(true), setDrumTick((t) => t + 1)) }}
           // D1223: CLEAR VOICE, on or off for the piece (from three lines).
           clear={clearKnob}
           // D458: the chosen fugue's SAVED PERFORMANCES.
@@ -2410,7 +2410,7 @@ export function BenchApp() {
       {APP.lite && platform !== "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && <LiteGrid soundOf={soundAt} beaten={lite.beaten} best={lite.best} scores={lite.scores} bestOld={lite.bestOld} scoresOld={lite.scoresOld} current={opened && pick.piece} open={open} hear={(id) => (setPick({ piece: id, share: 0, voice: -1 }), setHearing(id))} settings={() => setPhase({ kind: "settings" })} setLang={(l: Lang) => (setLang(l), setLite(readLite()))} />}
       {APP.lite && hearing && phase.kind === "home" && <HearSubject id={hearing} play={playSubject} stop={stopHearing} close={() => setHearing(null)} />}
       {phase.kind === "title" && (
-        <PlayPop id={f.id} voice={pick.voice} singing={voicesFrom(f, from)} setVoice={(v) => setPick({ voice: v })} play={() => start()} {...(full ? { listen: () => startListen() } : {})} close={home} rules={RULE_LEVELS[proto.id]} {...(APP.lite ? { sound, setSound, tuning: tuningShort(tuning), plain: !full } : {})} learn={APP.dev && TRACKS[platform].some((l) => l.mode === proto.id) ? () => setPhase({ kind: "lessons", focus: proto.id }) : undefined}>
+        <PlayPop id={f.id} voice={pick.voice} singing={voicesFrom(f, from)} setVoice={(v) => setPick({ voice: v })} play={() => start()} {...{ listen: () => startListen() }} close={home} rules={RULE_LEVELS[proto.id]} {...(APP.lite ? { sound, setSound, tuning: tuningShort(tuning), plain: !full } : {})} learn={APP.dev && TRACKS[platform].some((l) => l.mode === proto.id) ? () => setPhase({ kind: "lessons", focus: proto.id }) : undefined}>
           {/* D420: what each thumb piston holds (the single stops, TUTTI, ROOM, the pedal's 16′), set before the run. */}
           {hasStops(presetById(soundNow).id) && !lesson && <PistonSettings presetId={presetById(soundNow).id} piece={f.id} />}
           {opensTempo(f.id) && !lesson && (
