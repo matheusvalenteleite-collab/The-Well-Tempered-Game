@@ -1,6 +1,6 @@
 # State of the assistant (written by the dispatcher; Kellner reads the top 30 lines)
 
-Last run: 2026-12-07T18:09:27Z (reset)
+Last run: 2026-12-07T18:09:54Z (reset)
 Needs you: harp research session (Opus) and bow meter (Opus): Tureck asks you with the cost; harp bisbigliando needs your ear
 Held for the reset: nothing
 At the reset: released to Tureck: 1. deep harp research on Opus; 2. the bow meter
