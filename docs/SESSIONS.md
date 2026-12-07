@@ -7,6 +7,8 @@ another session messages it (the remote tools' send_message); the owner never ne
 
 | session (title) | id | works on | decision numbers |
 |---|---|---|---|
+| Kellner ✎ tell me anything (week of 7 Dec) (Haiku 5.5) | session_01BWv9XBNzsbGH2zu6b93fGu | STARTED 7 Dec: the owner's cheap ear; saves his thoughts verbatim to branch claude/assistant-inbox (docs/assistant/KELLNER.md); renewed weekly by the sorter. Not a builder. | none |
+| Sorter (Sonnet 5.5): the assistant's sorter, from 7 Dec | session_01BWv9X9NvMtwyzVcK8X33c2 | STARTED 7 Dec: sorts Kellner's captures daily 07:13, at the weekly reset (meter) and on "urgent"; files ideas to INBOX on dev, digests to Tureck (docs/assistant/DISPATCHER.md). Not a builder (one INBOX append a day, like /idea). | none |
 | Hasse 2: easy fixes and house cleaning (Sonnet 5.5) | session_01G74UPDiGwpxkEJWiiAvEQa | DONE 5 Dec (D1660-D1662, docs only; archived): checks confirmed; dance repeats need print bar numbers per dance (data only, open); 543-2 b.150 and 1065-2 b.37 left unchanged. | D1660-D1669 |
 | Forkel: Contrapunctus 14 video outline + research plan (Sonnet 5.5) | session_01G74UPBJjJ9Z2YM7zCar6GD | STARTED 5 Dec (D1644): outline only, on the fugue branch claude/wtc-fugue-composition-1hbjfb; owner: much more research before any video | none |
 | Film crew: daily archivist for a future documentary (Sonnet 5.5) | session_01G74UPEU7gkJScEQdbMJPYL | STARTED 5 Dec (D1670): woken nightly 23:47 Madrid (scheduled task trig_01YGmkn2w1SuKU2tfuoEpdog); writes docs/film/ on branch claude/film-archive only. Not a builder. |
