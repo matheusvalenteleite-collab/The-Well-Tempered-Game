@@ -312,6 +312,8 @@ export interface Read {
   length: number;
   /** D367: the trills of the lines offered, by voice: [voice, onset, sign, the edition's notes where it writes them out]. */
   ornaments: [voice: number, on: number, signs: string, written?: [number, number, number][]][];
+  /** Dnew-claude-print-articulation-trial-1: where the movement's tick 0 lies in the score (ticks), for reading the print's marks back onto it. */
+  origin: number;
 }
 
 const scores = new Map<string, XmlScore>();
@@ -421,7 +423,7 @@ export function readMovement(c: Concerto, mv: Movement): Read {
   const firstLen = (ms[1]?.on ?? to) - ms[0].on;
   let bar = ms[0].implicit || firstLen < barLen || lead ? 0 : 1;
   const bars = ms.map((q, i) => ({ n: i === 0 ? bar : q.implicit ? bar : ++bar, on: i === 0 ? 0 : q.on - from }));
-  return { voices, voiceNames: names, playable, spell, spelled, bars, meter, length: to - from, ornaments };
+  return { voices, voiceNames: names, playable, spell, spelled, bars, meter, length: to - from, ornaments, origin: from };
 }
 
 const keyWords = (k: string) => `${k[0].toUpperCase()}${k.slice(1).replace("b", "♭").replace("#", "♯")} ${k[0] === k[0].toLowerCase() ? "minor" : "major"}`;

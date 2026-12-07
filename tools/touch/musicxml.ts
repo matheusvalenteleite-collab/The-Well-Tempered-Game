@@ -48,6 +48,10 @@ export interface XmlPart {
   graces: { on: number; pitch: string; staff: number; voice: string; slash: boolean }[];
   /** D367: the notes marked with a trill sign (`<trill-mark/>`), as "staff:onset:pitch" (a tied note's first onset). */
   trills: Set<string>;
+  /** Dnew-claude-print-articulation-trial-1 (print reading trial): the printed articulation dots (staccato, staccatissimo) on notes as struck, by onset, pitch, staff and voice. */
+  dots: { on: number; pitch: string; staff: number; voice: string; art: string }[];
+  /** Dnew-claude-print-articulation-trial-1: the printed slurs by staff and voice: the onsets of the notes they start and stop on (both in). */
+  slurs: { staff: number; voice: string; from: number; to: number; pitch: string }[];
 }
 /** D348: a measure of the first part. */
 export interface XmlMeasure {
@@ -144,6 +148,9 @@ export function readMusicXml(path: string, fileTranspose?: Transpose, how: XmlRe
     const ornaments: XmlPart["ornaments"] = [];
     const graces: XmlPart["graces"] = [];
     const trills = new Set<string>();
+    const dots: XmlPart["dots"] = [];
+    const slurs: XmlPart["slurs"] = [];
+    const slurOpen = new Map<string, { on: number; pitch: string }>();
     const open = new Map<string, XmlPart["notes"][number]>();
     const pbars: { n: number; on: number }[] = [];
     const pmeasures: XmlMeasure[] = [];
@@ -218,6 +225,13 @@ export function readMusicXml(path: string, fileTranspose?: Transpose, how: XmlRe
         const stop = /<tie type="stop"\s*\/>/.test(body);
         const begin = /<tie type="start"\s*\/>/.test(body);
         const key = `${voice}:${name}`;
+        // Dnew-claude-print-articulation-trial-1: the slurs it opens or closes (in its staff and voice), before a tied continuation is left out.
+        for (const sm of body.matchAll(/<slur\b([^>]*)>/g)) {
+          const kind = /type="(start|stop)"/.exec(sm[1])?.[1];
+          const sk = `${staff}:${voice}:${/number="(\d+)"/.exec(sm[1])?.[1] ?? "1"}`;
+          if (kind === "start") slurOpen.set(sk, { on, pitch: name });
+          else if (kind === "stop" && slurOpen.has(sk)) (slurs.push({ staff, voice, from: slurOpen.get(sk)!.on, to: on, pitch: slurOpen.get(sk)!.pitch }), slurOpen.delete(sk));
+        }
         const prev = open.get(key);
         if (stop && prev && prev[0] + prev[1] === on) {
           prev[1] += dur;
@@ -233,6 +247,7 @@ export function readMusicXml(path: string, fileTranspose?: Transpose, how: XmlRe
           const signs = [...orn.matchAll(/<(trill-mark|mordent|inverted-mordent|turn|inverted-turn|delayed-turn|delayed-inverted-turn|shake|vertical-turn|schleifer|haydn)\b/g)].map((m) => m[1]);
           if (signs.length) ornaments.push({ on, pitch: name, staff, voice, signs });
         }
+        for (const dm of body.matchAll(/<(staccato|staccatissimo)\s*\/>/g)) dots.push({ on, pitch: name, staff, voice, art: dm[1] });
         if (/<trill-mark\b/.test(body)) trills.add(`${staff}:${on}:${name}`);
         if (syl && !chord) sung.set(n, syl);
         voiceOf.set(n, voice);
@@ -242,7 +257,7 @@ export function readMusicXml(path: string, fileTranspose?: Transpose, how: XmlRe
       at = Math.max(reach, start);
     }
     notes.sort((a, b) => a[0] - b[0]);
-    parts.push({ id: pm[1], name: names.get(pm[1]) ?? pm[1], notes, lyrics: melismas(notes, sung, voiceOf, lyricNotes), lyricNotes, ornaments, graces, trills });
+    parts.push({ id: pm[1], name: names.get(pm[1]) ?? pm[1], notes, lyrics: melismas(notes, sung, voiceOf, lyricNotes), lyricNotes, ornaments, graces, trills, dots, slurs });
     if (!bars.length) bars = pbars;
     if (!measures.length) measures = pmeasures;
     length = Math.max(length, at);

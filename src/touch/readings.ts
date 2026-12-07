@@ -19,6 +19,7 @@ import { decide, type Kind } from "./practice.ts";
 import type { Character } from "./character.ts";
 import { capellaReading } from "./capella-readings.ts";
 import { figureReading } from "./figure-readings.ts";
+import { printTrialReading } from "./print-trial.ts";
 
 export type Level = "pp" | "p" | "mp" | "mf" | "f" | "ff";
 export interface ReadingNote {
@@ -198,6 +199,9 @@ export const wholeReadingOf = (id: string, sound?: string | null): Reading | nul
   // D1584 (trial): FIGURE RULES where the developer view chose them, each family its values (figure-readings.ts).
   const fig = figureReading(id, sound, (s) => !periodSound(s));
   if (fig) return fig;
+  // Dnew-claude-print-articulation-trial-1: THE PRINT's slurs and dots for the trial movements whose flag is on (print-trial.ts; off for all today).
+  const prt = printTrialReading(id);
+  if (prt) return prt;
   const rs = readingsOf(id);
   return rs.find((r) => r.id === WHOLE_DEFAULT && r.whole) ?? rs.find((r) => r.id === WHOLE_FALLBACK && r.whole) ?? (periodSound(sound) ? rs.find((r) => r.id === WHOLE_PERIOD && r.whole) : undefined) ?? null;
 };
