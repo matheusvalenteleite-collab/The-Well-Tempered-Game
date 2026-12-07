@@ -70,4 +70,4 @@ line; that is what reaches his phone. Otherwise reply `Quiet run.`
 ## Fixed ids
 - Tureck (Opus coordinator, this account): `session_01BWv9XB6sWj6NPpTgYVzVk8` (if the owner names a new coordinator, the
   newest ACK-tureck.md header line overrides this).
-- Scheduled tasks: TRIGGER_DAILY (daily 07:13 Madrid, also poked by Kellner), TRIGGER_RESET (Sunday 09:43 and 13:43 Madrid).
+- Scheduled tasks: trig_013ivTQ8aLyS3vaaQg15NgYe (daily 07:13 Madrid, also poked by Kellner), trig_017ELi2fmYEgEytNqPCiRcDL (Sunday 09:43 and 13:43 Madrid).
