@@ -1,4 +1,0 @@
-- 2026-12-07 · Listening · medium · ok listening to the harp page now, the one with the damping · from #20261207-185622-1518
-- 2026-12-07 · Sounds · medium · B is clearly better than A. A rings on and gets muddy in the bass · from #20261207-185622-ddcc
-- 2026-12-07 · Sounds · medium · though in B the low strings sound a bit thin, dry maybe · from #20261207-185622-fe90
-- 2026-12-07 · Listening · high · oh and the drums in LISTEN are broken again on the live site, urgent · from #20261207-190203-dc03
