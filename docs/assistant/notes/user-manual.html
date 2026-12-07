@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Your Assistant: the User Manual</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+* { box-sizing: border-box; }
+body { font-family: "Georgia", "Times New Roman", serif; color: #1f1d1a; font-size: 10.6pt; line-height: 1.5; margin: 0; }
+h1, h2, h3, .sans { font-family: "Helvetica Neue", Arial, sans-serif; }
+h1 { font-size: 30pt; margin: 0 0 4mm; letter-spacing: -0.5px; }
+h2 { font-size: 15pt; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid #8a5a2b; color: #5b3a1a; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; color: #3a2a18; break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+.page { break-after: page; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; }
+.cover .kicker { font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 3px; color: #8a5a2b; font-size: 9pt; }
+.cover .sub { font-size: 14pt; color: #4a4036; max-width: 140mm; }
+.cover .meta { margin-top: 18mm; font-family: Arial, sans-serif; font-size: 9pt; color: #776; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.8pt; break-inside: auto; }
+th { font-family: Arial, sans-serif; text-align: left; background: #f1e8dc; color: #3a2a18; font-size: 8.8pt; text-transform: uppercase; letter-spacing: .5px; }
+th, td { padding: 1.8mm 2.2mm; border-bottom: 1px solid #e2d6c6; vertical-align: top; }
+tr { break-inside: avoid; }
+.say { font-family: Arial, sans-serif; font-weight: bold; color: #5b3a1a; white-space: nowrap; }
+.cmd { font-family: "Menlo", "Courier New", monospace; font-weight: bold; background: #f4efe7; padding: 0 1.2mm; border-radius: 1mm; color: #3a2a18; }
+.box { border: 1.5px solid #c9b296; border-radius: 3mm; padding: 3.5mm 4.5mm; margin: 3mm 0 4mm; background: #fbf8f3; break-inside: avoid; }
+.box.key { border-color: #8a5a2b; background: #f6eee3; }
+.box.warn { border-color: #b4532a; background: #fbefe9; }
+.box b.t { font-family: Arial, sans-serif; display: block; margin-bottom: 1mm; color: #5b3a1a; }
+ul, ol { margin: 0 0 3mm 5mm; padding-left: 4mm; }
+li { margin-bottom: 1mm; }
+.flow { display: flex; align-items: stretch; gap: 2.5mm; margin: 4mm 0 2mm; font-family: Arial, sans-serif; font-size: 9pt; }
+.flow .n { flex: 1; border-radius: 3mm; padding: 3mm; text-align: center; border: 1.5px solid #c9b296; background: #fff; }
+.flow .n b { display: block; font-size: 11pt; color: #3a2a18; }
+.flow .n i { color: #776; font-style: normal; font-size: 8pt; }
+.flow .a { align-self: center; color: #8a5a2b; font-size: 16pt; }
+.homes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; font-family: Arial, sans-serif; font-size: 8.6pt; margin-bottom: 4mm; }
+.homes div { border: 1px dashed #c9b296; border-radius: 2mm; padding: 2mm; text-align: center; }
+.homes b { display: block; color: #5b3a1a; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.small { font-size: 9pt; color: #5a5048; }
+.tag { display: inline-block; font-family: Arial, sans-serif; font-size: 7.8pt; padding: .3mm 1.6mm; border-radius: 2mm; background: #e9dfd1; color: #3a2a18; margin-right: 1mm; }
+.cheat { border: 2px solid #8a5a2b; border-radius: 4mm; padding: 5mm 6mm; }
+.cheat h2 { border: none; text-align: center; margin-bottom: 4mm; }
+.cheat table td:first-child { width: 48%; }
+.foot { font-family: Arial, sans-serif; font-size: 8pt; color: #998; margin-top: 4mm; }
+</style></head><body>
+
+<section class="page cover">
+  <div class="kicker">The Well-Tempered Game · Personal assistant</div>
+  <h1>Your Assistant<br>— the User Manual</h1>
+  <p class="sub">Talk whenever something occurs to you. Nothing is lost, the right person gets it at the right time,
+  and the expensive minds are only woken when they're needed.</p>
+  <div class="box key" style="max-width:140mm;margin-top:10mm">
+    <b class="t">If you read only one thing</b>
+    Open the chat called <b>“Kellner ✎ tell me anything”</b> and type. That is the whole habit.
+    Everything else in this manual happens without you.
+  </div>
+  <div class="meta">Version 1 · 7 December 2026 · second account (@uned)</div>
+</section>
+
+<section class="page">
+  <h2>1 · The idea in one minute</h2>
+  <p>You think in bursts: an idea while listening, a verdict while playing, a wish at 3 a.m., three unrelated things in
+  two minutes. Strong models are expensive and your weekly allowance is limited. So the work is split into a cheap
+  <b>notebook</b>, a careful <b>sorter</b>, and the strong <b>coordinator</b>.</p>
+
+  <div class="flow">
+    <div class="n"><b>You</b><i>any time, any words</i></div><div class="a">→</div>
+    <div class="n"><b>Kellner ✎</b><i>the ear · cheapest model<br>writes it down, word for word</i></div><div class="a">→</div>
+    <div class="n"><b>The Sorter</b><i>mid model · runs on its own<br>decides where & when</i></div><div class="a">→</div>
+    <div class="n"><b>Tureck</b><i>strong model · coordinator<br>acts, asks you</i></div>
+  </div>
+  <p class="small" style="text-align:center">The Sorter gives every thought exactly one home:</p>
+  <div class="homes">
+    <div><b>Tureck</b>bugs, verdicts, decisions, questions, big jobs</div>
+    <div><b>The backlog</b>ideas for later</div>
+    <div><b>Main account</b>things for the other account's coordinator</div>
+    <div><b>Not the game</b>life things, kept on a list for you</div>
+  </div>
+
+  <h3>Three promises</h3>
+  <ol>
+    <li><b>Nothing is lost.</b> Each thought is saved as you said it, and a check confirms every saved thought has a home.</li>
+    <li><b>Right place, right time.</b> Urgent things move within minutes; ordinary things the next morning; big jobs
+      wait for your weekly reset if your allowance is low, in the order you asked.</li>
+    <li><b>Cheap by design.</b> Talking to Kellner costs about a tenth of a cent per message. The strong model is woken
+      rarely, in batches, and nothing expensive ever starts without your “yes”.</li>
+  </ol>
+
+  <div class="box">
+    <b class="t">What it costs (measured on 7 December)</b>
+    Ten thoughts to Kellner: about <b>1.5 US cents</b> in total. One sorting run: about <b>10 cents</b>.
+    A day with a morning sort and twenty thoughts: roughly the price of one short message to the strong model.
+  </div>
+</section>
+
+<section class="page">
+  <h2>2 · Who's who: the chats you'll see</h2>
+  <p>Your session list will show these. Only the first two are for talking; the rest you can leave alone.</p>
+  <table>
+    <tr><th style="width:27%">Chat</th><th style="width:13%">Model</th><th>What it's for</th><th style="width:17%">You…</th></tr>
+    <tr><td><b>Kellner ✎ tell me anything</b> (week of …)</td><td>Haiku<br><span class="small">cheapest</span></td>
+      <td>Your notebook. Saves every thought word for word, answers “Got it”. Never does work, never decides.</td><td><b>talk here, all the time</b></td></tr>
+    <tr><td><b>Thinking partner</b> (any chat where you typed <span class="cmd">/think</span>)</td><td>Sonnet<br><span class="small">mid</span></td>
+      <td>For talking an idea through at length. Pushes back, gives the expert view, and writes your conclusions into the same notebook.</td><td>talk when you want a real conversation</td></tr>
+    <tr><td><b>Tureck: coordinator</b></td><td>Opus<br><span class="small">strong</span></td>
+      <td>Runs the project on this account. Receives the Sorter's batches, fixes urgent things, asks you with tap cards, starts workers.</td><td>answer his questions; talk for decisions</td></tr>
+    <tr><td><b>Sorter (Sonnet 5.5): the assistant's sorter</b></td><td>Sonnet</td>
+      <td>The engine. Sorts your thoughts each morning, after your weekly reset, and within minutes of “urgent”. Renews itself weekly.</td><td><b>leave it alone</b></td></tr>
+    <tr><td><b>Watchdog</b> <span class="small">(a scheduled task, not a chat)</span></td><td>Haiku</td>
+      <td>Checks every day at 10:37 that the Sorter is alive. Silent unless something is wrong.</td><td>nothing; it pings your phone if needed</td></tr>
+    <tr><td>Workers <span class="small">(titles like “Pisendel: …”, “Forkel: …”)</span></td><td>Sonnet / Opus</td>
+      <td>Builders and researchers that Tureck starts. They report to him, and to you only when something is ready to hear or decide.</td><td>listen to their pages when Tureck asks</td></tr>
+    <tr><td>Main-account coordinator <span class="small">(on your other account)</span></td><td>Opus</td>
+      <td>Gets the thoughts you mark “for the main account”, from its outbox.</td><td>as usual on that account</td></tr>
+  </table>
+  <div class="box"><b class="t">Which Kellner do I open?</b>
+  The newest one: “Kellner ✎ tell me anything (week of …)”. Each week the Sorter starts a fresh Kellner so the
+  chat stays small and cheap; Kellner's status answer tells you when there's a new one. Old ones can be archived.</div>
+</section>
+
+<section class="page">
+  <h2>3 · Talking to Kellner</h2>
+  <p>Type as you think. Short, long, half-sentences, five messages in a row: all fine. He saves your exact words; he
+  doesn't tidy them, and he doesn't guess. A few phrases help him help you:</p>
+  <table>
+    <tr><th style="width:36%">If you say…</th><th>…this happens</th></tr>
+    <tr><td><span class="say">“listening to the harp page”</span><br><span class="small">or “playing the C minor fugue”, “looking at the new menu”</span></td>
+      <td>Everything you say in the next 90 minutes is tied to that page or piece, so your verdicts reach whoever owns it.</td></tr>
+    <tr><td><span class="say">“done listening”</span></td><td>Ends that context early.</td></tr>
+    <tr><td><span class="say">“urgent”</span> · <span class="say">“now”</span> · <span class="say">“broken on the live site”</span></td>
+      <td>Sorted within minutes and sent to Tureck at once; your phone is pinged. <span class="small">(First time only: tap “Always allow”.)</span></td></tr>
+    <tr><td><span class="say">“first thing at the reset: X, second Y”</span></td>
+      <td>Queued in that order for the start of your next week. Tureck puts them on a tap card for your yes.</td></tr>
+    <tr><td><span class="say">“for the main account …”</span></td><td>Goes to the other account's coordinator.</td></tr>
+    <tr><td><span class="say">“not the game: …”</span> · or anything plainly personal</td><td>Kept on the “Other” list, which Kellner reads back to you.</td></tr>
+    <tr><td><span class="say">“I'm out of tokens”</span> · <span class="say">“save tokens”</span> · <span class="say">“budget's fine”</span></td>
+      <td>Overrules the usage meter for 24 hours (normally it is read automatically).</td></tr>
+    <tr><td><span class="say">“what's going on?”</span> · <span class="say">“anything for me?”</span></td>
+      <td>Five lines, starting with what waits for you.</td></tr>
+    <tr><td>A question <span class="small">(“is clip C just B with pedal?”)</span></td><td>Passed on; Tureck answers.</td></tr>
+    <tr><td><span class="say">“let's talk this through”</span></td><td>He suggests the thinking partner (<span class="cmd">/think</span>); short chat with him is fine too.</td></tr>
+  </table>
+
+  <h3>What Kellner answers</h3>
+  <table>
+    <tr><th style="width:36%">Reply</th><th>Meaning</th></tr>
+    <tr><td><b>Got it.</b> · <b>Got 3.</b></td><td>Saved, all of it.</td></tr>
+    <tr><td><b>Noted: listening to …</b></td><td>The context is set.</td></tr>
+    <tr><td><b>Got it — sorting now.</b></td><td>Urgent: the Sorter has been called.</td></tr>
+    <tr><td><b>NOT SAVED, please resend: …</b></td><td>Rare (a connection hiccup). Copy and send it again.</td></tr>
+    <tr><td><b>The sorter seems stopped; tell Tureck “restart the sorter”.</b></td><td>See Troubleshooting.</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>4 · Where each thought goes (the Sorter's classification)</h2>
+  <p>Every morning (and on “urgent”) the Sorter reads your new thoughts and gives each one <b>one</b> home. These are its rules, in order:</p>
+  <table>
+    <tr><th style="width:25%">Kind of thought</th><th style="width:30%">Example</th><th style="width:18%">Goes to</th><th>When</th></tr>
+    <tr><td><span class="tag">NOW</span> urgent / live-site bug</td><td>“drums in LISTEN broken on the site, urgent”</td><td><b>Tureck</b></td><td>within minutes, whatever your budget</td></tr>
+    <tr><td><span class="tag">VERDICT</span> what you heard, played or saw</td><td>“B is clearly better than A”, “the bass is thin”</td><td><b>Tureck</b>, filed under its page</td><td>next morning's batch</td></tr>
+    <tr><td><span class="tag">BUG</span> something wrong you noticed</td><td>“the menu overlaps at small size”</td><td><b>Tureck</b></td><td>next batch (or now, if you said urgent)</td></tr>
+    <tr><td><span class="tag">DECISION</span></td><td>“yes, go with B”, “stop the DUB work”</td><td><b>Tureck</b></td><td>next batch</td></tr>
+    <tr><td><span class="tag">Q</span> question</td><td>“is clip C just B with pedal?”</td><td><b>Tureck</b></td><td>next batch</td></tr>
+    <tr><td><span class="tag">OPUS</span> a big job (design, research, new instrument)</td><td>“a deep harp research session”</td><td><b>Tureck</b>, as a tap card</td><td>next batch, or <b>held until the reset</b> if your budget is low</td></tr>
+    <tr><td><span class="tag">IDEA</span> for later</td><td>“maybe a 12-string one day”</td><td><b>The backlog</b></td><td>next morning</td></tr>
+    <tr><td>For the main account</td><td>“tell main the Zelenka harp clicks”</td><td><b>Main outbox</b></td><td>next morning</td></tr>
+    <tr><td>Not the game</td><td>“buy guitar strings”</td><td><b>Other list</b></td><td>next morning</td></tr>
+    <tr><td>Context, budget, order, chat</td><td>“listening to…”, “I'm at 85%”, “ok”</td><td>bookkeeping</td><td>used, not passed on</td></tr>
+  </table>
+  <div class="box key"><b class="t">Your listening verdicts are the most valuable thing you give</b>
+  They never sit in the backlog: they always go to Tureck, grouped by page, with the page's link and the session
+  that made it. Say “listening to …” first and they can't go astray.</div>
+  <div class="box"><b class="t">The Sorter can be wrong, and that's fine</b>
+  Each batch shows Tureck what went to the backlog, so he can overrule it. If you see something misfiled, tell
+  Kellner “that harp idea was urgent, actually”: it's simply a new thought, and wins.</div>
+</section>
+
+<section class="page">
+  <h2>5 · Timing and your token budget</h2>
+  <table>
+    <tr><th style="width:32%">When</th><th>What happens</th></tr>
+    <tr><td><b>Every morning, 07:13</b></td><td>The Sorter sorts everything new, files ideas, sends Tureck his batch.</td></tr>
+    <tr><td><b>Minutes after “urgent”</b></td><td>An extra sort; Tureck is woken; your phone is pinged.</td></tr>
+    <tr><td><b>Friday 03:15</b> <span class="small">(just after your weekly reset)</span></td>
+      <td>The reset run: the jobs you queued (“first thing… second…”) and any held big jobs are released to Tureck, in your order.</td></tr>
+    <tr><td><b>Every day, 10:37</b></td><td>The watchdog checks the Sorter. Silent if all is well.</td></tr>
+  </table>
+
+  <h3>The budget, read from your real usage meter</h3>
+  <p>The Sorter reads the same usage meter you see in Settings → Usage: whether you're fine, in the warning zone, or
+  out, and exactly when the week resets. <b>On this account the week resets on Friday at 03:00</b> (Madrid time), and the
+  reset run follows the meter if that ever changes.</p>
+  <ul>
+    <li><b>Budget fine:</b> everything flows as above.</li>
+    <li><b>Budget low</b> (warning zone or empty): big Opus jobs wait for the reset; everything else still flows; Tureck is
+      woken at most once a day, except for urgent things.</li>
+    <li><b>Your words win for 24 hours:</b> “save tokens” or “budget's fine” to Kellner overrules the meter.</li>
+  </ul>
+  <div class="box warn"><b class="t">Nothing expensive starts by itself</b>
+  “First thing at the reset” means first on Tureck's tap card on Friday morning, never started unattended. Any Opus job
+  needs your yes, with the model and cost named.</div>
+
+  <h3>Your phone</h3>
+  <p>You get a notification only when: something urgent was sent to Tureck; something waits for your ear or your yes for
+  the first time; or the watchdog thinks the Sorter has stopped. Otherwise, silence.</p>
+</section>
+
+<section class="page">
+  <h2>6 · Commands and skills</h2>
+  <p>Type these in any chat on The Well-Tempered Game. The first five are new.</p>
+  <table>
+    <tr><th style="width:21%">Command</th><th style="width:20%">Best in</th><th>What it does</th></tr>
+    <tr><td><span class="cmd">/kellner</span></td><td>a new chat, model Haiku</td><td>Turns the chat into Kellner, your notebook. (Normally the Sorter makes Kellner for you each week.)</td></tr>
+    <tr><td><span class="cmd">/think</span></td><td>a new chat, model Sonnet</td><td>A thinking partner for a long talk; writes your conclusions into the notebook as you go, and offers a recap before you leave.</td></tr>
+    <tr><td><span class="cmd">/assistant-check</span></td><td>Tureck, or any chat</td><td>“Is the assistant working?” Five lines on the notebook, Sorter, watchdog and meter; restarts the Sorter if it stopped.</td></tr>
+    <tr><td><span class="cmd">/digest</span></td><td>Tureck</td><td>Tureck handles the Sorter's batch in one go and marks each item as taken. (He does this himself; you rarely type it.)</td></tr>
+    <tr><td><span class="cmd">/register-page</span></td><td>workers</td><td>A worker who publishes a listening page registers it, so your verdicts about it find their way back.</td></tr>
+    <tr><td><span class="cmd">/idea</span> …</td><td>Tureck</td><td>Drop a thought straight into the project's inbox (the older route; Kellner is cheaper).</td></tr>
+    <tr><td><span class="cmd">/now</span> …</td><td>Tureck</td><td>Ask the coordinator to do something right away.</td></tr>
+    <tr><td><span class="cmd">/brief</span></td><td>Tureck</td><td>“What's going on?”: at most three things, led by what needs you.</td></tr>
+    <tr><td><span class="cmd">/model haiku</span> · <span class="cmd">sonnet</span> · <span class="cmd">opus</span></td><td>any chat</td><td>Switches the chat's model: Haiku for Kellner, Sonnet for /think, Opus only for the coordinator.</td></tr>
+  </table>
+
+  <h3>Useful phrases for Tureck</h3>
+  <table>
+    <tr><td class="say" style="width:36%">“restart the sorter”</td><td>If the watchdog or Kellner says the Sorter stopped.</td></tr>
+    <tr><td class="say">“is the assistant working?”</td><td>Runs the health check.</td></tr>
+    <tr><td class="say">“what did Kellner send you?”</td><td>Tureck reads you the latest batch.</td></tr>
+    <tr><td class="say">“overrule: X was urgent”</td><td>Corrects a sorting decision.</td></tr>
+  </table>
+  <div class="box small"><b class="t">One-time step</b>
+  The five new commands appear in chats you start yourself once pull request #572 is merged (one tap on GitHub:
+  “Merge pull request”). Until then, the Kellner chat already made for you works as normal.</div>
+</section>
+
+<section class="page">
+  <h2>7 · Your week, and good habits</h2>
+  <h3>A typical week</h3>
+  <ul>
+    <li><b>Any moment:</b> drop thoughts into Kellner. Don't sort, don't polish, don't wait.</li>
+    <li><b>Before listening to a page:</b> “listening to &lt;page&gt;”, then react freely.</li>
+    <li><b>Mornings:</b> if your phone pinged, open Tureck and answer his tap cards.</li>
+    <li><b>Running low on tokens:</b> nothing to do; big jobs wait automatically. Add “first thing at the reset: …” for what matters most.</li>
+    <li><b>Friday morning:</b> Tureck shows you the reset queue, in your order, for a yes each.</li>
+    <li><b>Once a week:</b> open the newest Kellner (Kellner tells you when there is one).</li>
+  </ul>
+  <h3>Five habits that make it work</h3>
+  <ol>
+    <li>One place to drop things: Kellner. Talk to Tureck for decisions, not for capturing.</li>
+    <li>Say “listening to …” before verdicts.</li>
+    <li>Say “urgent” only when it is: it wakes the strong model.</li>
+    <li>Use /think for long thinking; Kellner is a notebook, not a partner.</li>
+    <li>When unsure whether something is worth saying: say it. A stray thought costs nothing; a lost one costs the idea.</li>
+  </ol>
+
+  <h2 style="margin-top:7mm">8 · Troubleshooting</h2>
+  <table>
+    <tr><th style="width:38%">If…</th><th>Do this</th></tr>
+    <tr><td>Kellner says <b>NOT SAVED, please resend</b></td><td>Send the same words again.</td></tr>
+    <tr><td>Kellner asks for <b>permission</b> on “urgent”</td><td>Tap “Always allow” (once per Kellner).</td></tr>
+    <tr><td>The phone says <b>“sorter seems stopped”</b></td><td>Open Tureck: “restart the sorter”.</td></tr>
+    <tr><td>Kellner seems to be <b>doing work</b> or giving long answers</td><td>Say “Kellner, just write it down.” If it persists, open a new Kellner.</td></tr>
+    <tr><td>You can't find Kellner</td><td>Search your chats for “Kellner ✎”; or start a new chat on the game, model Haiku, type <span class="cmd">/kellner</span>.</td></tr>
+    <tr><td>Something you said <b>was filed wrongly</b></td><td>Tell Kellner the correction; it's a new thought and wins.</td></tr>
+    <tr><td>You want to know <b>where a thought went</b></td><td>Ask Tureck: “where did my note about … go?”</td></tr>
+    <tr><td>The <b>new commands</b> don't appear</td><td>Pull request #572 needs merging (one tap on GitHub).</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <div class="cheat">
+    <h2>Cheat sheet</h2>
+    <table>
+      <tr><th>Say to Kellner</th><th>Result</th></tr>
+      <tr><td class="say">anything at all</td><td>Saved word for word: “Got it.”</td></tr>
+      <tr><td class="say">“listening to …”</td><td>Your next 90 minutes of verdicts are tied to it</td></tr>
+      <tr><td class="say">“urgent” / “now”</td><td>Tureck within minutes, phone pinged</td></tr>
+      <tr><td class="say">“first thing at the reset: X, then Y”</td><td>Friday morning, in that order, for your yes</td></tr>
+      <tr><td class="say">“for the main account …”</td><td>The other account's outbox</td></tr>
+      <tr><td class="say">“not the game: …”</td><td>Your “Other” list</td></tr>
+      <tr><td class="say">“save tokens” / “budget's fine”</td><td>Overrules the meter for 24 h</td></tr>
+      <tr><td class="say">“what's going on?”</td><td>Five lines, what needs you first</td></tr>
+    </table>
+    <table>
+      <tr><th>Chats</th><th>Model</th><th>Role</th></tr>
+      <tr><td><b>Kellner ✎</b></td><td>Haiku</td><td>notebook: talk here</td></tr>
+      <tr><td><b>/think</b></td><td>Sonnet</td><td>thinking partner</td></tr>
+      <tr><td><b>Tureck</b></td><td>Opus</td><td>coordinator: decisions</td></tr>
+      <tr><td><b>Sorter</b></td><td>Sonnet</td><td>engine: leave alone</td></tr>
+    </table>
+    <table>
+      <tr><th>Clock</th><th></th></tr>
+      <tr><td>07:13 daily</td><td>morning sort</td></tr>
+      <tr><td>Friday 03:15</td><td>reset run (your week resets Fri 03:00)</td></tr>
+      <tr><td>10:37 daily</td><td>watchdog check</td></tr>
+    </table>
+    <p class="foot">Nothing on Opus starts without your yes · Phone pings only when something needs you · Stopped? Tell Tureck “restart the sorter”.</p>
+  </div>
+</section>
+
+</body></html>
