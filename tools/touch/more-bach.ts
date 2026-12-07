@@ -3837,6 +3837,8 @@ const ORGAN_PDMX: Spec[] = [
     xmlRanges: [[1, 203]],
     // Très vitement 12/8 (bars 1-28), Gravement 2/2 (29-185 and on), Lentement from 186; bars 194-195 are written as half bars (2/4) in the file.
     meters: [{ bar: 1, meter: "12/8" }, { bar: 29, meter: "2/2" }, { bar: 194, meter: "2/4" }, { bar: 196, meter: "2/2" }],
+    // Dnew-organ-trills-tempi-1: the four printed short trills on the left hand's inner notes (bars 36, 70, 77, 122), which the band plays, stay on them.
+    bandOrnaments: true,
     credit: OP_CREDIT(5157919),
   }),
 ];
@@ -4010,15 +4012,21 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
     else for (const b of x.bars) if (b.on >= a && b.on < z) bars.push({ n: bars.length + 1, on: b.on - a + base });
     if (s.keepOrnaments) {
       const marks = new Map<string, { on: number; midi: number; signs: string; graces: string[] }>();
-      const mark = (on: number, pitch: string) => {
-        const k = `${on}:${pitch}`;
-        if (!marks.has(k)) marks.set(k, { on: on - a + base, midi: parsePitch(pitch).midi, signs: "", graces: [] });
+      // Dnew-organ-trills-tempi-1: a sign on a line moved by octaves (Spec.octaves: BWV 540's pedal, written at 16-foot pitch) is put on the
+      // note as moved, else build() finds no note at the written pitch and drops the sign (the Toccata's bars 272 and 336).
+      const mark = (on: number, pitch: string, shift = 0) => {
+        const k = `${on}:${pitch}:${shift}`;
+        if (!marks.has(k)) marks.set(k, { on: on - a + base, midi: parsePitch(pitch).midi + shift, signs: "", graces: [] });
         return marks.get(k)!;
+      };
+      const octShift = (o: { staff: number; voice: string }) => {
+        const vi = s.xmlVoices?.findIndex((v) => v.split("|").some((l) => l === `${o.staff}:${o.voice}` || l.endsWith(`:${o.staff}:${o.voice}`))) ?? -1;
+        return vi >= 0 ? 12 * (s.octaves?.[vi] ?? 0) : 0;
       };
       for (const o of [...keptParts.flatMap((pi) => x.parts[pi].ornaments), ...signsPut])
         if (o.on >= a && o.on < z)
           for (const g of o.signs) {
-            if (KERN_SIGN[g]) mark(o.on, o.pitch).signs += KERN_SIGN[g];
+            if (KERN_SIGN[g]) mark(o.on, o.pitch, octShift(o)).signs += KERN_SIGN[g];
             else unplayed.push({ on: o.on - a + base, midi: parsePitch(o.pitch).midi, sign: g });
           }
       // An appoggiatura: on the note it leads to (the same staff and voice; the top of a chord).

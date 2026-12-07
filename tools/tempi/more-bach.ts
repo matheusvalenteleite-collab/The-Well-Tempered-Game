@@ -78,12 +78,16 @@ const REFERENCE: Record<string, number> = {
   bwv994: 92,
   // D1944: Lute Suite BWV 997 (editorial; the print marks 60 and 100 for the first two, no more; 6/8 and 3/4 movements by the dotted or written pulse).
   "bwv997-1": 60, "bwv997-2": 66, "bwv997-3": 56, "bwv997-4": 84, "bwv997-5": 84,
-  // Dnew-imports-dec7-6: BWV 999, 1042, 1047, 1014, 1015 (editorial, as the Italian Concerto's: the pulse of the written metre, 2/2 by the half note, 6/8 and 3/8 by the dotted pulse; the prints mark none).
-  bwv999: 76,
-  "bwv1042-1": 76, "bwv1042-2": 52, "bwv1042-3": 88,
-  "bwv1047-1": 76, "bwv1047-2": 58, "bwv1047-3": 104,
-  "bwv1014-1": 50, "bwv1014-2": 76, "bwv1014-3": 62, "bwv1014-4": 112,
-  "bwv1015-1": 52, "bwv1015-2": 112, "bwv1015-3": 58, "bwv1015-4": 84,
+  // Dnew-imports-dec7-6, tempi set by Dnew-organ-trills-tempi-2: BWV 999, 1042, 1047, 1014, 1015 (editorial; the prints mark none). EVERY figure here is QUARTER NOTES A MINUTE,
+  // as everywhere in this table (the Italian Concerto's "𝅗𝅥 = 88" is written 176): beatUnit() below turns it into the metre's own pulse (unitBpm), 2/2 into half notes
+  // (quarters / 2), 6/8 and 3/8 into dotted quarters or eighths. The first import wrote the 2/2 figures as if they were half notes and so played them at half speed.
+  // The comment gives the pulse the figure means: 999 ♩ = 66; 1042 I 𝅗𝅥 = 66, II ♩ = 54, III ♩. = 84; 1047 I 𝅗𝅥 = 60, II ♩ = 60, III ♩ = 120; 1014 I ♩ = 52, II 𝅗𝅥 = 56,
+  // III ♩ = 62, IV ♩ = 112; 1015 I ♩. = 52, II ♩ = 112, III ♩ = 60, IV 𝅗𝅥 = 66 (docs/research/articulation/NEW-IMPORTS-DEC7.md).
+  bwv999: 66,
+  "bwv1042-1": 132, "bwv1042-2": 54, "bwv1042-3": 126 /* ♩. = 84 */,
+  "bwv1047-1": 120 /* 𝅗𝅥 = 60 */, "bwv1047-2": 60, "bwv1047-3": 120,
+  "bwv1014-1": 52, "bwv1014-2": 112 /* 𝅗𝅥 = 56 */, "bwv1014-3": 62, "bwv1014-4": 112,
+  "bwv1015-1": 78 /* ♩. = 52 */, "bwv1015-2": 112, "bwv1015-3": 60, "bwv1015-4": 132 /* 𝅗𝅥 = 66 */,
   // D1681: batch 2's other keyboard pieces (editorial, quarter notes a minute; the prints mark none; 3/8 and 9/8 pieces by the dotted pulse).
   "bwv924": 72,
   "bwv926": 88,
