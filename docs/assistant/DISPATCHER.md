@@ -78,7 +78,7 @@ Never merge two captures into one row; a later duplicate gets note `same as #<id
 Rewrite `docs/assistant/STATE.md` (≤30 lines, plain English, newest first):
 `Last run: <Madrid time> (<MODE>)` · `Needs you:` (what waits for his ear/yes, from digest items not yet acked) ·
 `Waiting for Tureck:` (released, unacked; flag those > 3 days) · `Held for the reset:` · `At the reset:` his order ·
-`Budget: ok|low — meter <status> (<type>, resets <Madrid day time>); his last words: "…" (<date>)` ·
+`Budget: <LOW if the meter status is anything but allowed, or his unexpired words say low; else ok> — meter <status> (<type>, resets <Madrid day time>); his last words: "…" (<date>)` ·
 `Other (not the game):` · `This week:` counts per owner. Then `node tools/assistant/reconcile.mjs` must show `new 0` and
 `errors 0`; commit ("Sort <MODE>: <counts>") and push to claude/assistant-inbox (rejected: `git pull --rebase`, 3 tries).
 
