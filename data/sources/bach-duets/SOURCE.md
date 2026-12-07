@@ -64,3 +64,16 @@ LilyPond-against-MIDI agreement is measured before the corrections).
 
 Mutopia kept where the print agrees with it (the arrangement differs): bars 20, 27, 32-33 (the arranger's octave),
 64, 66, 83 (the lower staff in the treble clef there), 89; and BWV 804, bar 21: G♯3 as printed.
+
+## Printed ornaments (Dnew-duet-print-trills-1, 7 Dec 2026)
+
+The data had dropped every ornament sign of the Duets; the Mutopia LilyPond files carry them. Now kept as signs on the printed notes (`keepOrnaments`; no note added, none written out). Bar numbers are the game's, which are the print's.
+
+| Duet | signs kept | bars (u upper, l lower) |
+|---|---|---|
+| 802 | 1 turn | 72u |
+| 803 | 16 (10 trills, 5 mordents, 1 turn) and 6 appoggiaturas | 7u 36u 44u 45l 52u 59l 60u 88l 89u 103u 104l 111u (two) 119u 148u; appoggiaturas 51u 52l 66l 95l 110u 111l |
+| 804 | 3 | 20u 21u 38u |
+| 805 | 32 (31 trills, 1 mordent) | 14l 16l 18u 19u 20u 22u 23u 24u 38l 40l 46u 48u 50l 51l 52l 54l 55l 56l 69u 75l 77l 79l 80l 81l 83u 84u 85u 92l 95l 101u 103u 107u |
+
+Witnesses: (1) the Mutopia LilyPond of each Duet (Peters for 803, Bach-Gesellschaft for 802, 804, 805), which names every sign; (2) the Bach-Gesellschaft plates, Band 3 (1853), https://archive.org/download/bach-gesellschaft-ausgabe/BGA%20Band%2003.pdf, Duet 1 on PDF pp. 258-260, Duet 2 on 261-263, Duet 3 on 264-266, Duet 4 on 267-269 (printed pages 242-253): the signs and the appoggiaturas are on the plates for 803 and 805 too, checked by eye page by page (a tally, not a pixel count). Peters was not opened (IMSLP refuses automated access); the 1739 print was not reached. In 805 four signs sit on notes the BG corrections above change (bars 16, 22, 46, 48): the sign goes with the corrected note (more-bach.ts `applyFixes`). 803: the earlier dossier counted 15 signs; the file has 16. Duet 3 (804) has 3, not none as the dossier said, and Duet 1 one turn. 803's appoggiaturas are Peters' reading; the BG plates show them too.

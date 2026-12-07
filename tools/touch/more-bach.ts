@@ -699,6 +699,8 @@ const DUETS: Spec[] = (
   lyVoices: ["upper", "lower"],
   voiceNames: TWO_HANDS,
   entries: true,
+  // Dnew-duet-print-trills-1: the print's ornament signs kept (the Mutopia LilyPond has them; the reader dropped them): never written out, no note added.
+  keepOrnaments: true,
   // D751: Duet 1's subject is the upper voice's opening run and its turn (15 notes), answered by the lower at bar 7.
   ...(n === 1 ? { theme: { subject: [0, 1, 15] as [number, number, number], answer: [1, 7, 15] as [number, number, number] } } : {}),
   // D751: Duet 4's twelve corrections, each read from the Bach-Gesellschaft print (Band 3, 1853, pp. 251-253; SOURCE.md).
@@ -4897,6 +4899,8 @@ export function applyFixes(r: Pick<Read, "voices" | "bars" | "length" | "spell">
       v.splice(i, 1);
     } else if (x.to) {
       const p = parsePitch(x.to);
+      // Dnew-duet-print-trills-1: a print sign sits on the note the print gives: where the pitch is corrected, the sign (read on the file's note) goes with it.
+      for (const o of (r as { orn?: { on: number; midi: number }[] }).orn ?? []) if (o.on === n[0] && o.midi === n[2]) o.midi = p.midi;
       n[2] = p.midi;
       n[3] = p.diatonic;
       r.spell[p.midi] ??= x.to;
