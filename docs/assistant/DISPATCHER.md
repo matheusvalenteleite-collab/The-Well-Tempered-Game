@@ -7,12 +7,15 @@ Quiet: your final reply is at most 3 lines. Steps are costly: do each numbered s
 
 Your prompt says `MODE=daily`, `MODE=reset` or `MODE=now` (a fire with text `MODE=now` is a poke from Kellner).
 
+You live in ONE long-lived session created with the repo attached (a fresh scheduled session cannot push: tested 7 Dec);
+the scheduled tasks fire into you. Each run is a new turn: forget earlier runs' details, trust only the files.
+
 ## 0. Checkouts (one Bash call)
 ```
-U=https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game
-git clone -q --depth 50 -b claude/assistant-inbox $U /tmp/bus && cd /tmp/bus && node tools/assistant/reconcile.mjs
+U=https://github.com/matheusvalenteleite-collab/The-Well-Tempered-Game; B=claude/assistant-inbox
+if [ -d /tmp/bus/.git ]; then cd /tmp/bus && git fetch -q origin $B && git reset -q --hard FETCH_HEAD; else git clone -q --depth 50 -b $B $U /tmp/bus && cd /tmp/bus; fi; node tools/assistant/reconcile.mjs
 ```
-If the clone fails, stop; reply "BUS UNREACHABLE: <error>" (that is the push notification).
+If that fails, stop; reply "BUS UNREACHABLE: <error>" and send a PushNotification with the same line.
 
 ## 1. Nothing to do? → exit
 reconcile says `new 0`, MODE is daily or now, and no HELD row is due (step 3) → append nothing, push nothing, but DO update
@@ -49,9 +52,10 @@ Decide **owner** and **release**; write one ledger row each (`docs/assistant/LED
   ```
   Tureck's filer files them into BACKLOG as it does every INBOX line.
 - `tureck`: append to `docs/assistant/DIGEST-tureck.md` under today's heading: `- #<id> · <owner's words> · <why him> · <cost guess: Sonnet job | Opus job | his ear>`.
-  Then, ONLY IF at least one released item needs Opus or the owner: `send_message` to Tureck (session id below), priority
-  `later`, one line: `Digest from Kellner: N items, M need you. docs/assistant/DIGEST-tureck.md on claude/assistant-inbox. Ack in ACK-tureck.md.`
-  At most one message per run. If send_message fails (session archived), say so in STATE's first line.
+  Then, ONLY IF at least one released item needs Opus or the owner: wake Tureck with `fire_trigger` on
+  **trig_01TMSLJhPHXSqcfPs8xT7EWR** (it fires into Tureck's session; load it with ToolSearch
+  "select:mcp__claude-code-remote__fire_trigger"), text: `N items, M need you (ids: #…)`. At most one fire per run, AFTER the
+  push of step 5. If it fails, say so in STATE's first line and in your final reply.
 - `main`: append to `docs/assistant/OUTBOX-main.md` (`- #<id> · <date> · <his words>`).
 - `other`: listed in STATE's "Other (not the game)".
 - Put in the digest one line "Filed to BACKLOG this run: #a, #b" so Tureck can overrule a sorting.
@@ -65,9 +69,10 @@ commit ("Dispatch <MODE>: <counts>") and push to claude/assistant-inbox (on reje
 
 ## 6. Final reply (≤3 lines)
 Only if something needs the owner (an item for his ear/decision released, reconcile errors, a push failed): say it in one
-line; that is what reaches his phone. Otherwise reply `Quiet run.`
+line AND send it with the PushNotification tool (status proactive). Otherwise reply `Quiet run.`
+Past ~150k tokens in this session: put `Sorter needs a fresh session (tell Tureck: rotate the sorter)` first in STATE.
 
 ## Fixed ids
-- Tureck (Opus coordinator, this account): `session_01BWv9XB6sWj6NPpTgYVzVk8` (if the owner names a new coordinator, the
-  newest ACK-tureck.md header line overrides this).
+- Tureck (Opus coordinator, this account): `session_01BWv9XB6sWj6NPpTgYVzVk8`, woken through trig_01TMSLJhPHXSqcfPs8xT7EWR
+  (a new coordinator: re-point that task with delete_trigger + create_trigger, persistent_session_id = the new session).
 - Scheduled tasks: trig_013ivTQ8aLyS3vaaQg15NgYe (daily 07:13 Madrid, also poked by Kellner), trig_017ELi2fmYEgEytNqPCiRcDL (Sunday 09:43 and 13:43 Madrid).
