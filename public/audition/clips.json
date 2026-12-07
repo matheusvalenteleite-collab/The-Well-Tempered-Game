@@ -148,9 +148,9 @@
    "bytes": 21429
   },
   "harpsichordLive": {
-   "lufs": -23,
-   "peakDb": -5.1,
-   "gainDb": 4.3,
+   "lufs": -23.1,
+   "peakDb": -4.2,
+   "gainDb": 4.4,
    "drums": "frame",
    "strokes": 12,
    "bytes": 21429
