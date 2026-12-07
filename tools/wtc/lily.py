@@ -520,6 +520,7 @@ class Parser:
         self.names = _DUTCH
         self.vars: dict[str, object] = {}
         self.last_dur = F(1, 4)
+        self.xpos = None  # Dnew-imports-dec7-2: a \transposition seen in the Voice being read
         self.scores: list = []
         self.warnings: list[str] = []
         self.version: tuple[int, ...] | None = None  # the file's \\version, once read
@@ -1060,7 +1061,18 @@ class Parser:
                     self.skip_braces()
                 else:
                     self.i += 1
-            return Context(ctype, name, self.parse_music(), c == "new")
+            saved, self.xpos = self.xpos, None
+            body = self.parse_music()
+            if self.xpos is not None:
+                c0 = Pitch(0, 0, 1)
+                ds, dm = self.xpos.steps() - c0.steps(), self.xpos.semitones() - c0.semitones()
+
+                def tr(p: Pitch) -> None:
+                    q = p.transposed(ds, dm)
+                    p.step, p.alter, p.octave = q.step, q.alter, q.octave
+                _walk_pitches(body, tr)
+            self.xpos = saved
+            return Context(ctype, name, body, c == "new")
         if c == "change":
             ctype = self.expect("word").value
             self.expect("sym", "=")
@@ -1089,6 +1101,10 @@ class Parser:
                 self.parse_pitch()
             if self.at("cmd"):
                 self.i += 1
+            return None
+        if c == "transposition":
+            # Dnew-imports-dec7-2: `\\transposition f` (pitch that sounds for a written c'): read as a pitch, never as a note; the enclosing Voice sounds there.
+            self.xpos = self.parse_pitch()
             return None
         if c == "clef":
             if self.at("str"):
