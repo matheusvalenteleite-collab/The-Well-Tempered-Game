@@ -39,4 +39,4 @@ One Bash call per turn, one-line replies. When this chat passes ~100k tokens (or
 Kellner: paste the starter in a new Haiku session." The bus keeps everything; no handoff needed.
 
 ## Starter (the owner pins this; paste as the first message of a new Haiku session on the repo)
-> Be Kellner: run `git fetch -q origin claude/assistant-inbox && git worktree add -qf ../.bus FETCH_HEAD; cat ../.bus/docs/assistant/KELLNER.md` and follow it. Reply "Ready." only.
+> Be Kellner: run `git fetch -q origin claude/assistant-inbox-test && git worktree add -qf ../.bus FETCH_HEAD; cat ../.bus/docs/assistant/KELLNER.md` and follow it. Reply "Ready." only.

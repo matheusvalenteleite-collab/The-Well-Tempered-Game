@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Kellner's one-call capture (docs/assistant/KELLNER.md). Each thought becomes ONE new file inbox/<id>.md on the bus branch
-# (claude/assistant-inbox). Files are never edited afterwards. Commits, rebases on the bus and pushes, with retries.
+# (claude/assistant-inbox-test). Files are never edited afterwards. Commits, rebases on the bus and pushes, with retries.
 # Prints ONE line: "SAVED n: #ids" (+ " · POKE" when --now and no poke in the last 10 min: the session then fires the
 # dispatcher), or "NOT SAVED, please resend: <text>".
 #   capture.sh [--now] idea   "<his words>" ["<more words>" ...]
@@ -9,7 +9,7 @@
 # Tags he SAID may be written at the start of the words in brackets: "[now] [at-reset] [first] [for-main] [not-game]
 # the thought". Kellner adds no tags he did not say.
 set -u
-BUS="${ASSISTANT_BUS:-claude/assistant-inbox}"
+BUS="${ASSISTANT_BUS:-claude/assistant-inbox-test}"
 TZ_NAME="${ASSISTANT_TZ:-Europe/Madrid}"
 now=0; [ "${1:-}" = "--now" ] && { now=1; shift; }
 kind="${1:-}"; shift || true
