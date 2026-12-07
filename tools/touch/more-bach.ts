@@ -156,6 +156,8 @@ interface Spec {
   /** D757: the edition's ornament signs and appoggiaturas kept, as kern's signs on their notes (TouchFugue.ornaments): never written out. */
   keepOrnaments?: boolean;
   /** D757: ornaments the print gives otherwise: at a bar's place and pitch, the signs set ("" none) and/or the appoggiaturas ("Q"/"q" + pitch). */
+  /** Dnew-imports-dec7b-2: an appoggiatura the file writes on the continuation of a tied note (no note is struck there to carry it) is left out and reported, not played (the game adds no notes). */
+  dropTiedGraces?: true;
   ornFixes?: { bar: number; at: string; pitch: string; signs?: string; graces?: string[]; voice?: number }[];
   fromBar?: number;
   toBar?: number;
@@ -1590,6 +1592,24 @@ const BWV1017: Spec[] = BWV1017_MOVEMENTS.map(([name, sh, key, v], i) => ({
     credit: PD_MUT("RYAN PRINCE", "THE BACH-GESELLSCHAFT EDITION (BAND 9, 1860)"),
   }),
   ...(i === 0 || i === 3 ? { unfold: true as const } : {}),
+}));
+
+
+/**
+ * Dnew-imports-dec7b-1: SUITE BWV 1006a, the keyboard version of the E major violin partita (seven movements, MORE only, provisional), from Mutopia's CC BY-SA LilyPond
+ * (Hajo Dezelski, Bach-Gesellschaft edition 1879, Band 42): seven pieces, one per movement, two staves. Extra voices fold into their staff or become band voices (D363).
+ */
+const BWV1006A_MOVEMENTS: [string, number, string, string, Spec["repeats"]?][] = [
+  ["Prélude", 1476, "bwv-1006a_1", "PRELUDE"], ["Loure", 1477, "bwv-1006a_2", "LOURE", [{ fromBar: 0, toBar: 12, upbeat: 2880 }, { fromBar: 13, toBar: 24, upbeat: 2880, fromUpbeat: true }]],
+  ["Gavotte en Rondeau", 1480, "bwv-1006a_3", "GAVOTTE EN RONDEAU"],
+  ["Menuet I", 1481, "bwv-1006a_4", "MENUET I", [{ fromBar: 1, toBar: 8 }, { fromBar: 9, toBar: 34 }]], ["Menuet II", 1482, "bwv-1006a_5", "MENUET II", [{ fromBar: 1, toBar: 16 }, { fromBar: 17, toBar: 32 }]],
+  ["Bourrée", 1483, "bwv-1006a_6", "BOURRÉE", [{ fromBar: 0, toBar: 16, upbeat: 1920 }, { fromBar: 17, toBar: 36, upbeat: 1920, fromUpbeat: true }]],
+  ["Gigue", 1484, "bwv-1006a_7", "GIGUE", [{ fromBar: 0, toBar: 16, upbeat: 960 }, { fromBar: 17, toBar: 32, upbeat: 960, fromUpbeat: true }]],
+];
+const BWV1006A: Spec[] = BWV1006A_MOVEMENTS.map(([name, mid, file, sh, repeats], i) => mutOne({
+  id: `bwv1006a-${i + 1}`, collection: "keyboard", number: 1220 + i, title: `Suite in E major for keyboard, BWV 1006a: ${name}`, short: `SUITE 1006a ${sh}`,
+  bwv: `1006a/${i + 1}`, key: "E", dir: "bach-1006a", mutopia: mid, lyDir: `mutopia/${mid}`, ly: `${file}.ly`, mid: `${file}.mid`, voices: ["upper", "lower"],
+  credit: SA_MUT("HAJO DEZELSKI", "THE BACH-GESELLSCHAFT EDITION (1879, BAND 42)"), ...(repeats ? { repeats } : {}),
 }));
 
 
@@ -3681,6 +3701,59 @@ const TRIO_SONATAS_1039: Spec[] = [
     credit: "PDMX · MUSESCORE SCORE 1666461 · CC0 · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
   })),
 ];
+// Dnew-imports-dec7b-2: BWV 1027 (viola da gamba and harpsichord, four movements) from PDMX, MuseScore file QmcGtmwTqQ... "Sonata for Viola da Gamba and Harpsichord" (CC0): the same
+// layout as the 1039 file (a rest bar at 29 and at 143 left out). Voices top first: the keyboard's right hand, the gamba, the keyboard's left hand.
+const GAMBA_SONATA_1027: Spec[] = (
+  [
+    ["I. Adagio", "G", [[1, 28]], "12/8"],
+    ["II. Allegro ma non presto", "G", [[30, 142]], "3/4"],
+    ["III. Andante", "e", [[144, 161]], "4/4"],
+    ["IV. Allegro moderato", "G", [[162, 304]], "2/2"],
+  ] as [string, string, [number, number][], string][]
+).map(([name, key, xmlRanges], i): Spec => ({
+  id: `bwv1027-${i + 1}`,
+  collection: "keyboard",
+  number: 1230 + i,
+  title: `Sonata for viola da gamba and harpsichord in G major, BWV 1027: ${name}`,
+  short: `GAMBA SONATA 1027 ${["I", "II", "III", "IV"][i]}`,
+  bwv: `1027/${i + 1}`,
+  key,
+  dir: "bach-1027",
+  mutopia: 0,
+  xml: "QmcGtmwTqQpgnuydsCY4f9eV16RyhhgVrscvAVmrQRtehV.mxl",
+  xmlDir: "pdmx",
+  page: "https://zenodo.org/records/15571083",
+  xmlParts: [0, 1],
+  xmlRanges,
+  xmlVoices: ["1:1:1", "0:1:1", "1:2:5"],
+  voiceNames: ["Harpsichord (right hand)", "Viola da gamba", "Harpsichord (left hand)"],
+  entries: false,
+  keepOrnaments: true,
+  dropTiedGraces: true,
+  credit: "PDMX · MUSESCORE SCORE (CC0) · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+}));
+// Dnew-imports-dec7b-3: BWV 1000, the fugue in G minor for lute, from PDMX (QmPdahBtCP...), one piece, four layers on two staves.
+const LUTE_FUGUE_1000: Spec[] = [{
+  id: "bwv1000-1",
+  collection: "keyboard",
+  number: 1240,
+  title: "Fugue in G minor for lute, BWV 1000",
+  short: "LUTE FUGUE 1000",
+  bwv: "1000/1",
+  key: "g",
+  dir: "bach-1000",
+  mutopia: 0,
+  xml: "QmPdahBtCPtq9N8Uo29PzDUhcckNzqBKdN5oSwiB7g1fQe.mxl",
+  xmlDir: "pdmx",
+  page: "https://zenodo.org/records/15571083",
+  xmlParts: [0],
+  xmlRanges: [[1, 96]],
+  xmlVoices: ["1:1", "1:2", "2:5", "2:6"],
+  voiceNames: ["Voice 1", "Voice 2", "Voice 3", "Voice 4"],
+  entries: false,
+  keepOrnaments: true,
+  credit: "PDMX · MUSESCORE SCORE (CC0) · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+}];
 // File bars of each Tobis movement (measure counts), and the first endings the game leaves out (527/II bar 8; 530/II bars 16 and 41, the pickup bar being 0).
 const TOBIS_SHAPE: Record<string, Partial<Spec>> = {
   "526/1": { xmlRanges: [[1, 78]] },
@@ -3843,7 +3916,7 @@ const ORGAN_PDMX: Spec[] = [
   }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BWV994, ...BWV997, ...BWV999, ...BWV1042, ...BWV1047, ...VIOLIN_SONATA_PDMX, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_PDMX, ...ORGAN_CHORALES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BWV1006A, ...GAMBA_SONATA_1027, ...LUTE_FUGUE_1000, ...BWV994, ...BWV997, ...BWV999, ...BWV1042, ...BWV1047, ...VIOLIN_SONATA_PDMX, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_PDMX, ...ORGAN_CHORALES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);
@@ -4033,6 +4106,10 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
       for (const g of keptParts.flatMap((pi) => x.parts[pi].graces)) {
         if (g.on < a || g.on >= z) continue;
         const host = part.filter((n) => n[0] === g.on && n[3] === g.staff && n[4] === g.voice).sort((p, q) => parsePitch(q[2]).midi - parsePitch(p[2]).midi)[0];
+        if (!host && s.dropTiedGraces) {
+          console.log(`${s.id}: appoggiatura ${g.pitch} on a tied-in note (no note struck at ${g.on}): left out, not played`);
+          continue;
+        }
         if (!host) throw new Error(`${s.id}: an appoggiatura ${g.pitch} with no note at ${g.on}`);
         mark(host[0], host[2]).graces.push(`${g.slash ? "q" : "Q"}${g.pitch}`);
       }

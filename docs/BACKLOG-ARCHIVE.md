@@ -3,6 +3,10 @@
 # Backlog archive: done, shipped and October-era sections, moved verbatim from BACKLOG.md (4 Dec 2026)
 
 
+## Done: imports of 7 Dec merged into dev (D2049-D2052)
+
+Imports, 7 Dec (claude/imports-dec7b, D2049..4): BWV 1006a (Mutopia, CC BY-SA 3.0), 1027 and 1000 (PDMX CC0) added as provisional MORE pieces; 1048, 1032, 1049, 1051 skipped (reasons in data/sources/bach-1000/SOURCE.md). Waits for merge into dev; ornaments to be checked against the print. Merged into dev 7 Dec.
+
 ## Done: the BUSONI'S MARKINGS switch removed, Busoni always on (owner, 4 December 2026)
 
 Already done by D1255 (the Settings button, busoniOn/setBusoniOn and the stored setting gone; an old saved "tb-busoni-v1" is never read). The night session found the item still open in BACKLOG on 4 Dec night and moved it here (D1400).

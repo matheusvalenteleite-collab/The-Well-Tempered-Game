@@ -24,6 +24,7 @@ const KNOWN: Record<string, [number, string]> = {
   bwv914: [37, "toccata's runs passed hand to hand as written (D1682; hand-overs counted, not yet read against the print)"],
   bwv910: [9, "toccata's runs and arpeggios passed hand to hand as written (D1680; hand-overs counted, not yet read against the print)"],
   "bwv988-29": [10, "variation 29's broken chords and runs passed hand to hand as written (D2011: re-split by line; hand-overs counted, not yet read against the print)"],
+  "bwv1006a-1": [5, "prelude's figuration passed hand to hand as written (D2049; hand-overs counted, not yet read against the print)"],
   "bwv998-2": [5, "broken-chord episodes passing between the fugue's voices (bars 55, 63)"],
 };
 
