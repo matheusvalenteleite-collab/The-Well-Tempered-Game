@@ -1698,6 +1698,9 @@ const BWV1047: Spec[] = (
   mid: `../${mid}`,
   lyVoices: [...lyVoices],
   voiceNames: [...voiceNames],
+  // Dnew-brandenburg2-trumpet-1: the clarino in F sounds a fourth ABOVE its written C (the violins' unison upbeat is F4 against the trumpet's written C4); the file's
+  // `\transposition f` is the F below middle C (a fifth down, as a horn in F), so the reader gives F3-G5. One octave up: F4-G6, the real range.
+  ...(voiceNames[0] === "Trumpet" ? { octaves: { 0: 1 } } : {}),
   entries: false,
   playable: [...playable],
   credit: PD_MUT("ANDY VAUGHT", "THE BACH-GESELLSCHAFT EDITION (1871)"),
