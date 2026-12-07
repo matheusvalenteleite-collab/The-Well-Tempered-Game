@@ -155,6 +155,8 @@ interface Spec {
   xmlByIndex?: boolean;
   /** D757: the edition's ornament signs and appoggiaturas kept, as kern's signs on their notes (TouchFugue.ornaments): never written out. */
   keepOrnaments?: boolean;
+  /** Dnew-data-fixes-dec7-6: with `keepOrnaments` on a whole-file MusicXML piece (no `xmlRanges`), the file's ornament signs kept. */
+  xmlOrnaments?: boolean;
   /** D757: ornaments the print gives otherwise: at a bar's place and pitch, the signs set ("" none) and/or the appoggiaturas ("Q"/"q" + pitch). */
   ornFixes?: { bar: number; at: string; pitch: string; signs?: string; graces?: string[]; voice?: number }[];
   fromBar?: number;
@@ -2391,7 +2393,7 @@ const ORGELBUECHLEIN: Spec[] = [
   obPiece({ number: 18, title: "Mit Fried und Freud ich fahr dahin", bwv: "616", key: "a", lyDir: "mutopia/BWV616/bwv616", ly: "bwv616.ly", lyVoices: ["right/v4", "right/v1|right/v2", "left/v5", "pedal"], lyAside: { "right/v3": "right/v1|right/v2" }, playable: [1, 2, 3], defaultVoice: 1, credit: OB_METZGER("616", "NO. 1089", "CC BY-SA 3.0") }),
   obPiece({ number: 19, title: "Herr Gott, nun schleuß den Himmel auf", bwv: "617", key: "a", lyDir: "mutopia/BWV617/bwv617", ly: "bwv617.ly", lyVoices: ["right/v2|right/v3", "right/v1", "left/v5", "pedal"], lyAside: { "right/v4": "right/v1" }, playable: [2, 3], defaultVoice: 2, unfold: true, credit: OB_METZGER("617", "NO. 1100", "CC BY-SA 3.0") }),
   obPiece({ number: 20, title: "O Lamm Gottes, unschuldig", bwv: "618", key: "F", lyDir: "mutopia/BWV618/bwv618", ly: "bwv618.ly", lyVoices: ["right/v2", "right/v1", "pedal/v4", "left/v3"], playable: [0, 3], defaultVoice: 0, unfold: true, credit: OB_METZGER("618", "NO. 723", "PUBLIC DOMAIN") }),
-  obPiece({ number: 21, title: "Christe, du Lamm Gottes", bwv: "619", key: "F", lyDir: "mutopia/BWV619/bwv619", ly: "bwv619.ly", lyVoices: ["right/v1", "right/v2", "left/v3", "left/v4", "pedal"], voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], playable: [1, 2, 4], defaultVoice: 1, credit: OB_METZGER("619", "NO. 697", "PUBLIC DOMAIN") }),
+  obPiece({ number: 21, title: "Christe, du Lamm Gottes", bwv: "619", key: "F", lyDir: "mutopia/BWV619/bwv619", ly: "bwv619.ly", lyVoices: ["right/v1", "right/v2", "left/v3", "left/v4", "pedal"], voiceNames: ["Soprano", "Alto", "Tenor I", "Tenor II", "Bass"], octaves: { 4: 1 } /* Dnew-data-fixes-dec7-7 */, playable: [1, 2, 4], defaultVoice: 1, credit: OB_METZGER("619", "NO. 697", "PUBLIC DOMAIN") }),
   obPiece({ number: 22, title: "Christus, der uns selig macht", bwv: "620", key: "a", lyDir: "mutopia/BWV620/bwv620", ly: "bwv620.ly", lyVoices: ["right/v2", "right/v1", "left/v3", "pedal"], lyAside: {"left/v4": "left/v3", "left/v5": "left/v3"}, playable: [1, 2], defaultVoice: 1, credit: OB_METZGER("620", "NO. 1131", "CC BY-SA 3.0") }),
   obPiece({ number: 23, title: "Da Jesus an dem Kreuze stund", bwv: "621", key: "a", lyDir: "mutopia/BWV621/Da_Jesus_an_dem_Kreuze_stund", ly: "Da_Jesus_an_dem_Kreuze_stund.ly", lyVoices: ["dessus:1", "dessus:2", "basse", "pedale"], playable: [1, 2], defaultVoice: 1, credit: OB_BYSA25("621", "NO. 735") }),
   obPiece({ number: 24, title: "O Mensch, bewein dein Sünde groß", bwv: "622", key: "Eb", lyDir: "mutopia/BWV622/OMenschMut", ly: "OMenschMut.ly", lyVoices: ["staff1", "staff2:2", "staff2:1", "staff3"], playable: [1, 2, 3], defaultVoice: 1, credit: "BWV 622: PIERRE POUILLON, MUTOPIA PROJECT NO. 1000 (AFTER FAURÉ'S 1917 EDITION) · PUBLIC DOMAIN" }),
@@ -3532,6 +3534,7 @@ const TRIO_SONATAS_PDMX: Spec[] = [
     voiceNames: ORGAN_THREE,
     entries: false,
     keepOrnaments: true,
+    xmlOrnaments: true,
     credit: "PDMX · MUSESCORE USER (SCORES 115160, 115448, 115603) · PUBLIC DOMAIN · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
   })),
 ];
@@ -4036,7 +4039,23 @@ export function readXmlPiece(s: Spec): Read {
     const inter = [...a].filter((v) => b.has(v)).length;
     agree = { midiInLy: inter / Math.max(1, b.size), lyInMidi: inter / Math.max(1, a.size), midiNotes: b.size, lyNotes: a.size };
   }
-  return { voices, spell, spelled, bars, meter: x.meter, length, agree, ...(lyrics.some((l) => l.length) ? { lyrics } : {}) };
+  // Dnew-data-fixes-dec7-6: the print's ornament signs of a whole-file piece (Spec.xmlOrnaments), as readXmlRanges keeps them: the file's inverted mordent
+  // is the game's short trill W (KERN_SIGN), on the note it marks; a sign the game cannot play is listed, not put.
+  const orn: NonNullable<Read["orn"]> = [];
+  const unplayed: NonNullable<Read["unplayed"]> = [];
+  if (s.xmlOrnaments) {
+    for (const o of kept.flatMap((i) => x.parts[i].ornaments)) {
+      if (o.on < from || o.on >= to) continue;
+      const midi = parsePitch(o.pitch).midi;
+      for (const g of o.signs) {
+        if (!KERN_SIGN[g]) { unplayed.push({ on: o.on - from, midi, sign: g }); continue; }
+        const at = orn.find((m) => m.on === o.on - from && m.midi === midi);
+        if (at) at.signs += KERN_SIGN[g];
+        else orn.push({ on: o.on - from, midi, signs: KERN_SIGN[g], graces: [] });
+      }
+    }
+  }
+  return { voices, spell, spelled, bars, meter: x.meter, length, agree, ...(lyrics.some((l) => l.length) ? { lyrics } : {}), ...(orn.length ? { orn } : {}), ...(unplayed.length ? { unplayed } : {}) };
 }
 
 /**
