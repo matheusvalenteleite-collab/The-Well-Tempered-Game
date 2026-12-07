@@ -1234,7 +1234,7 @@ const ITALIAN_CONCERTO: Spec[] = BWV971_MOVEMENTS.map(([name, , mid], i): Spec =
   title: `Italian Concerto in F major, BWV 971: ${["I", "II", "III"][i]}. ${name}`,
   short: `ITALIAN CONCERTO ${["I", "II", "III"][i]}`,
   bwv: `971/${i + 1}`,
-  key: "F",
+  key: i === 1 ? "d" : "F", // the Andante is in D minor (data/sources/bach-971/SOURCE.md)
   dir: "bach-971",
   mutopia: 1826,
   lyDir: "mutopia/1826",
