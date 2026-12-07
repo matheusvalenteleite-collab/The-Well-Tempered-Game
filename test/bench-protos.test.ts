@@ -88,6 +88,7 @@ function playThrough(id: string, piece: string, voices: number[], legato = false
   const clock = { t: 0 };
   const g = new ProtoGame(f, voices, startTick(f, 0), protoById(id), { bpm: 54, legato }, fakeChip(clock));
   g.rows = ROWS;
+  g.wall = () => 0; // Dnew-ladder-flake-1: the touches' timestamps are on a frozen clock, so machine load cannot shift a judged note
   const at = (tick: number) => g.timeAt(tick);
   const runTo = (t: number) => {
     while (clock.t < t - 0.05) (clock.t += 0.05), g.step();
@@ -117,8 +118,8 @@ function playThrough(id: string, piece: string, voices: number[], legato = false
   for (const e of evs) {
     runTo(e.t);
     g.step();
-    if (e.down) g.down(e.id, rightTouch(g, e.k, e.i), performance.now());
-    else g.up(e.id, performance.now());
+    if (e.down) g.down(e.id, rightTouch(g, e.k, e.i), 0);
+    else g.up(e.id, 0);
   }
   runTo(at(g.end + 1));
   g.step();

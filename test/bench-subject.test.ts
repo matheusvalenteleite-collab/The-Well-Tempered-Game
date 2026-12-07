@@ -46,6 +46,7 @@ function expected(f: TouchFugue, from: number): [string[], string[]] {
 const game = (f: TouchFugue, from: number, easy: EasyLevel = "timing", log?: { midi: number; at: number; v: Voicing; lead: boolean }[]) => {
   const clock = { t: 0 };
   const g = new ProtoGame(f, 0, from, protoById("subject"), { bpm: 60, legato: false, easy }, fakeChip(clock, log));
+  g.wall = () => 0; // Dnew-ladder-flake-1: frozen touch clock (touches are stamped 0): machine load cannot shift a judged note
   return { g, clock };
 };
 
@@ -126,8 +127,8 @@ test("D214, D217: a perfect two-row run through each testbench fugue is all hits
       for (const { k, i, n } of struckNotes(g)) {
         runTo(g.timeAt(n.on));
         const before = log.length;
-        g.down(++id2, touchOf(g, k, i), performance.now());
-        g.up(id2, performance.now());
+        g.down(++id2, touchOf(g, k, i), 0);
+        g.up(id2, 0);
         // D505: the touch's own subject layers (its second choir) are lead too, made before the note itself: the note is the last.
         const struck = log.slice(before).filter((e) => e.lead && e.midi === n.midi).at(-1);
         assert.ok(struck, `${id}: note ${k}/${i} sounded`);
@@ -186,8 +187,8 @@ test("D217: in a stretto a note is right only in its row; outside one either row
   for (const { k, i, n } of struckNotes(g).filter(({ n }) => n.on < s.on - g.opt.early)) {
     assert.equal(k, 0);
     runTo(g.timeAt(n.on));
-    g.down(++id, touchOf(g, 0, i, 1), performance.now());
-    g.up(id, performance.now());
+    g.down(++id, touchOf(g, 0, i, 1), 0);
+    g.up(id, 0);
     assert.equal(n.state, "hit", `lower row before the stretto: note ${i}`);
   }
   // In the stretto: the main line's notes in the upper row; the first lower-row note struck in the upper row is wrong (OTHER ROW), the stretto lost.
@@ -196,13 +197,13 @@ test("D217: in a stretto a note is right only in its row; outside one either row
   for (const { k, i, n } of struckNotes(g).filter(({ n }) => n.on >= s.on - g.opt.early && n.on <= n1.on)) {
     if (k !== 0) continue;
     runTo(g.timeAt(n.on));
-    g.down(++id, touchOf(g, 0, i, 0), performance.now());
-    g.up(id, performance.now());
+    g.down(++id, touchOf(g, 0, i, 0), 0);
+    g.up(id, 0);
     assert.equal(n.state, "hit", `upper row in the stretto: note ${i}`);
   }
   runTo(g.timeAt(n1.on));
-  g.down(++id, touchOf(g, 1, j, 0), performance.now());
-  g.up(id, performance.now());
+  g.down(++id, touchOf(g, 1, j, 0), 0);
+  g.up(id, 0);
   assert.equal(n1.state, "miss");
   assert.equal(g.grade?.why, "hand");
   runTo(g.timeAt(n1.on + g.beat));
@@ -262,8 +263,8 @@ test("D221: every Book I fugue's SUBJECT line is the stretto rule's (from the st
     for (const { k, i, n } of struckNotes(g)) {
       runTo(g.timeAt(n.on));
       const before = log.length;
-      g.down(++id2, touchOf(g, k, i), performance.now());
-      g.up(id2, performance.now());
+      g.down(++id2, touchOf(g, k, i), 0);
+      g.up(id2, 0);
       const struck = log.slice(before).filter((e) => e.lead && e.midi === n.midi).at(-1); // D505: the note after its own layers
       assert.ok(struck, `${id}: note ${k}/${i} sounded`);
       assert.deepEqual(struck.v, voicing(n.voice!, f.voices.length, true), `${id}: note ${i} in its voice ${n.voice}`);
