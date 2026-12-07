@@ -1,5 +1,5 @@
 # Ids the assistant runs on (the sorter keeps this current)
-sorter: (set at launch)
-kellner: (set at launch)
+sorter: session_01BWv9X9NvMtwyzVcK8X33c2 (from 2026-12-07)
+kellner: session_01BWv9XBNzsbGH2zu6b93fGu (week of 2026-12-07)
 tureck: session_01BWv9XB6sWj6NPpTgYVzVk8
-watchdog: trig_013ivTQ8aLyS3vaaQg15NgYe
+watchdog: trig_013ivTQ8aLyS3vaaQg15NgYe (daily 10:37 Madrid, Haiku, read-only)
