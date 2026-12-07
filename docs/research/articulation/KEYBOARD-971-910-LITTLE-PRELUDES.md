@@ -1,6 +1,6 @@
 # Italian Concerto 971, Toccata 910 and the Little Preludes: articulation dossier
 
-Researcher dossier, 7 Dec 2026. Research and docs only: no data, engine or sound changed. Same format as HARPSICHORD-CONCERTOS-2.md and WTC-PRELUDES-FIGURES.md. Decision row: `Dnew-claude-articulation-keyboard-misc-1`. Counts come from `data/touch/more-bach.json` (each hand or voice counted separately, bands counted apart) and from the LilyPond and MusicXML sources in `data/sources/`. Nothing here is quoted from a treatise or a facsimile I have not seen; claims I could not check are marked **uncertain**.
+Researcher dossier, 7 Dec 2026. Research and docs only: no data, engine or sound changed. Same format as HARPSICHORD-CONCERTOS-2.md and WTC-PRELUDES-FIGURES.md. Decision row: `D2053`. Counts come from `data/touch/more-bach.json` (each hand or voice counted separately, bands counted apart) and from the LilyPond and MusicXML sources in `data/sources/`. Nothing here is quoted from a treatise or a facsimile I have not seen; claims I could not check are marked **uncertain**.
 
 ## In plain words (for the owner)
 
