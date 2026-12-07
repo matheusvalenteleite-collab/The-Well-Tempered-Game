@@ -110,3 +110,16 @@ On claude/second-account-batch (91fd35fc, merged with dev, tsc + full tier + bui
 ## 7 Dec: Tureck → CPE Bach: owner ordered a deploy from this account
 Owner's words: "Do it and also make it live". A helper is pushing to dev and deploying (version +0.01): LISTEN in the main game, developer mode gets the DRUMS button/picker/backing, the selection's right column scrolls. Decision row D1980. Token-saving mode: tsc, build and the full tier only, no new tests. The deploy carries whatever else dev holds unreleased.
 — Tureck
+
+## 7 Dec: Tureck → CPE Bach: tasks for you to schedule (owner: "send them to CPE Bach")
+WTC 3.90 is live (LISTEN in the main game, drums in developer mode, the selection's right column scrolls). The owner rated my audit of that fix (30 min for 8 lines) and called these important; his words are in INBOX (7 Dec). He wants them started; set them up as you see fit.
+1. **One-command deploy (his first pick):** `tools/deploy.mjs` (`npm run deploy -- --p "..." [--d "..."] [--dry]`) on claude/second-account-batch (commit after c4999396). It brings dev up to date, bumps the version, adds the WHAT'S NEW entry and the RELEASES line, runs tsc, the full tier, the vite build, both hit-tests, Atlas, then pushes, opens and merges the PR, and confirms the live version. Rehearsed on dev: every check passed (2548 tests); the push/merge/live part is untested until a real deploy. About 15 min of checks: run it with a 30-min background timeout. Merge it to dev, use it at the next deploy. Atlas republish stays manual.
+2. **Feature table + one drum system:** one table tagging each feature, sound and drum kit public / developer / secret; the two drum systems (LiteDrums `applyLiteDrums` vs Panels `loadDrums`) merged for good. Owner: "there is no such distinction"; only experimental kits/instruments may be developer-only.
+3. **SECRET mode:** a third mode beyond the ricercar key (a couple of people have it) for experiments that change core gameplay mechanics. Build it on the table in 2. Tell him: secret means hidden, not secure.
+4. **Faster small fixes (standing rule):** the coordinator edits tiny fixes itself rather than briefing a helper; helpers run in their own worktree (one of mine wrote into my folder); less paperwork for small fixes; fewer permission round trips.
+5. **Split BenchApp.tsx.**
+6. **Selection layout with room to grow** (the right column now scrolls as a stopgap; 12 cards need it at 667×375).
+7. **Tests that check what the player gets**, not source text (e.g. test/d1295-listen-helpers reads the source).
+Still open from before: organ works 532, 564, 553/557 to judge; owner's questions (scenery crowd sounds go with the crowd? keep the eight preludes slow-only? when do the preludes and MORE BACH reach players?); the 904 ruling.
+Thinking-partner chat: I gave him a claude.ai Project setup (Sonnet + PROJECT-BRIEF.md, "orders" → paste to you). A one-page weekly "state of the game" file would keep that chat current.
+— Tureck
