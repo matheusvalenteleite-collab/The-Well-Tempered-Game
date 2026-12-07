@@ -266,6 +266,8 @@ export const CHORO_SEND = 0.16;
 export const CHORO_CAVACO_SHELF = { hz: 2200, db: 5 } as const;
 export const CHORO_CAVACO_HP = 150;
 export const CHORO_BASS_PHONE_LIFT = { hz: 500, db: 9 } as const;
+/** Dnew-claude-guitar-bass-refit-1: GUITAR QUARTET's bass guitars on a phone (the fundamental under the 600 Hz cut it only fed the limiter): the seventh string's upper partials lifted until the bass is within D645's 6 LU of the loudest line. */
+export const GQ_BASS_PHONE_LIFT = { hz: 400, db: 15, cut: 200 } as const;
 export const SALSA_SEND = 0.16;
 export const SALSA_PIANO_SHELF = { hz: 2500, db: 3 } as const;
 export const SALSA_BASS_ROUND = { hz: 700, db: -1 } as const;
