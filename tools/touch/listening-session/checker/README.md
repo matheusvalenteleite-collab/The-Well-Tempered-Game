@@ -1,4 +1,4 @@
-# The listening-page checker (Dnew-listening-checker-1)
+# The listening-page checker (Dnew-claude-listening-checker-1)
 
 Every listening page runs this before the owner hears it (CLAUDE.md; skill `listening-page`). Exit 1 on any FAIL.
 

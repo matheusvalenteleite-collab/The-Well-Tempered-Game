@@ -1,4 +1,4 @@
-// Dnew-listening-checker-1: the shared listening-page checker's detectors, on synthetic tones.
+// D2062: the shared listening-page checker's detectors, on synthetic tones.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 // @ts-ignore plain .mjs

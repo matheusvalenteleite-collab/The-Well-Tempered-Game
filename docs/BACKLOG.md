@@ -10,7 +10,7 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
 Concertos note, 7 Dec (docs only): docs/research/articulation/CONCERTOS-1052-1065-1043.md (743 trills counted per movement, 1043 has none in data though twin 1062 has 46; 7 proposed readings, 8 owner questions; builds on HARPSICHORD-CONCERTOS*.md). Awaiting the coordinator and the owner.
 
-Listening-page checker, 7 Dec: built on claude/listening-checker (tools/touch/listening-session/checker/, skill listening-page, Dnew-claude-listening-checker-1); awaiting merge by the coordinator. Next: wire render.cjs to emit the manifest, port old pages' check scripts onto it.
+Listening-page checker, 7 Dec: built on claude/listening-checker (tools/touch/listening-session/checker/, skill listening-page, D2062); awaiting merge by the coordinator. Next: wire render.cjs to emit the manifest, port old pages' check scripts onto it.
 
 Research docs, 7 Dec (docs only, no code or data change): docs/research/articulation/LEIPZIG-DUETS-FANTASIAS.md (Great Eighteen, Four Duets, 19 fantasias and fugues: ranked proposals, 10 owner questions; first job Duet trill data 803/805), docs/research/articulation/ORGAN-PDMX-NEWCOMERS.md (6 printed short trills missing from the data: 540 x2, 572 x4), FLUTE-TRIO-1039.md, NEW-IMPORTS-DEC7.md (tempo proposals for 999/1042/1047/1014/1015; unit question) and WTC-PRELUDES-UNREAD.md (26 readings). Awaiting the coordinator and the owner.
 
