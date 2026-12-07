@@ -3,6 +3,16 @@
 # Backlog archive: done, shipped and October-era sections, moved verbatim from BACKLOG.md (4 Dec 2026)
 
 
+## Moved at the rebuild, 7 Dec
+
+The 6 Dec rebuild had already moved the finished entries (see "Archived 6 Dec 2026, backlog rebuild" below). On 7 Dec only one change: the duplicate item number "3" was resolved by moving this line to section 2 of BACKLOG (it is waiting for the owner's ear, not live). Verbatim:
+
+3. **Dances' default tempi** (owner 6 Dec): DONE on claude/dance-tempi (D2028), 52 dances at recording pace, awaiting the owner's ear (a deploy bumps the version).
+
+## Done: imports of 7 Dec merged into dev (D2049-D2052)
+
+Imports, 7 Dec (claude/imports-dec7b, D2049..4): BWV 1006a (Mutopia, CC BY-SA 3.0), 1027 and 1000 (PDMX CC0) added as provisional MORE pieces; 1048, 1032, 1049, 1051 skipped (reasons in data/sources/bach-1000/SOURCE.md). Waits for merge into dev; ornaments to be checked against the print. Merged into dev 7 Dec.
+
 ## Done: the BUSONI'S MARKINGS switch removed, Busoni always on (owner, 4 December 2026)
 
 Already done by D1255 (the Settings button, busoniOn/setBusoniOn and the stored setting gone; an old saved "tb-busoni-v1" is never read). The night session found the item still open in BACKLOG on 4 Dec night and moved it here (D1400).

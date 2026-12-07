@@ -23,6 +23,9 @@ await loadExtras();
 // D366: the divisi of Rother's edition (one staff a voice; its chords and second lines on a staff) in 12 of the 48.
 const WITH_BAND: Record<string, number[]> = {
   "bwv997-1": [0], "bwv997-2": [0], "bwv997-3": [1], "bwv997-4": [0], "bwv997-5": [0], // D1944: the Lute Suite (chords as band voices)
+  "bwv999": [0], "bwv1014-1": [0, 1], "bwv1014-2": [0, 1], "bwv1015-4": [1], "bwv1042-1": [0], "bwv1042-2": [0], "bwv1042-3": [0], // Dnew-imports-dec7
+  // Dnew-imports-dec7b: BWV 1006a (Mutopia) and the lute fugue 1000 (PDMX): chord tones as band voices.
+  "bwv1000-1": [1, 2], "bwv1006a-1": [0, 1], "bwv1006a-2": [0, 1], "bwv1006a-3": [0, 1], "bwv1006a-4": [0, 1], "bwv1006a-5": [1], "bwv1006a-6": [1], "bwv1006a-7": [1],
   bwv994: [0, 1], // D1943: Applicatio (the upper staff has up to three voices)
   wtc1f06: [2],
   wtc1f07: [1],
