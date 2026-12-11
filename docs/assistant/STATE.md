@@ -1,6 +1,6 @@
 # State of the assistant (written by the dispatcher; Kellner reads the top 30 lines)
 
-Last run: 11 Dec 2026, 03:16 Madrid (reset)
+Last run: 11 Dec 2026, 07:14 Madrid (daily)
 Needs you: nothing
 Waiting for Tureck: nothing
 Held for the reset: nothing
