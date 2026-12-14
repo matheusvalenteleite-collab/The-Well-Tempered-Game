@@ -1,6 +1,6 @@
 # State of the assistant (written by the dispatcher; Kellner reads the top 30 lines)
 
-Last run: 13 Dec 2026, 07:14 Madrid (daily)
+Last run: 14 Dec 2026, 07:14 Madrid (daily; bus fetch failed 503, not verified)
 Needs you: nothing
 Waiting for Tureck: nothing
 Held for the reset: nothing
