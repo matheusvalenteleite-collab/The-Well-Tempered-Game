@@ -2,7 +2,7 @@
 
 **No session claims a block any more.** A branch writes each new decision as a row `Dnew-<branch>-<n>` in the right range file (the branch name with its slash made a dash, for example the slug of `claude/foo` is `claude-foo`; n counts 1, 2, 3 on that branch), and the code and tests cite the same placeholder. Placeholders never reach dev.
 
-**Whoever merges a branch into dev** (the coordinator's merge helper, or a session merging its own deploy PR) runs, after `git fetch` and the merge, before the commit is finished:
+**Whoever merges a branch into dev** (normally the session that did the work) runs, after `git fetch` and the merge, before the commit is finished:
 
 ```bash
 node tools/decisions/assign.mjs --dry   # prints the mapping
