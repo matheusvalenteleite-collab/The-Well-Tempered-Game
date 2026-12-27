@@ -13,7 +13,7 @@ Run from the repo root. `npm ci` first if `node_modules` is missing (otherwise t
 Prefer, in order: **Mutopia** (LilyPond + MIDI; signs and ornaments as printed), then **PDMX** MusicXML (CC0 MuseScore notes; see `tools/suites/pdmx_fetch.py`).
 - Find the Mutopia id: search `https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=BWV+<n>`; the piece page gives the FTP folder.
 - `python3 -I tools/addpiece/fetch_mutopia.py <bwv> <mutopia-id> <ftp-path>` (ftp-path like `BachJS/BWV971/piano/piano`). It unpacks to `data/sources/bach-<bwv>/mutopia/<id>/`, writes `mutopia.json` and **prints the LICENCE**.
-- Licence rules: public domain / CC0 → fine. **CC BY-SA 3.0** → fine with precedent: the credit line names typesetters, edition and "CC BY-SA 3.0", and SOURCE.md says so; **tell the coordinator** (share-alike). CC BY-NC (or anything non-commercial or no-derivatives) → a check only, never shipped. Unknown licence → stop and ask.
+- Licence rules: public domain / CC0 → fine. **CC BY-SA 3.0** → fine with precedent: the credit line names typesetters, edition and "CC BY-SA 3.0", and SOURCE.md says so; **tell the owner** (share-alike). CC BY-NC (or anything non-commercial or no-derivatives) → a check only, never shipped. Unknown licence → stop and ask.
 - Write `data/sources/bach-<bwv>/SOURCE.md` (model: `data/sources/bach-971/SOURCE.md`, `bach-903/SOURCE.md`): table game id / piece / page / typesetter / edition / licence; Rights; Read; Checked against. It must say "provisional" and the licence by name (a test reads it).
 
 ## 2. Spec: the notes in
@@ -45,7 +45,7 @@ node tools/touch/octaves/seats.ts
 - **Repeats:** grep the .ly for `\repeat volta`, `\alternative`; `\repeat unfold` is just a written-out figure. Set `repeats` on the Spec only for a real volta.
 - **Upbeat:** grep `\partial`; a pickup needs the first bar short (check `bars[0]`).
 - **Metre:** grep `\time`; compare with the bar count and the `meter` in the data.
-- **Disagreeing bars:** needs a second witness. `python3 -I tools/addpiece/pdmx_find.py PDMX.csv "BWV <n>" <expected notes>`; rows marked WHOLE (within 5 %) can be compared bar by bar (`tools/suites/align.py`), and the disagreements listed in SOURCE.md and read from the print (see BWV 903 in `data/sources/bach-903/SOURCE.md`). If none is whole, SOURCE.md says "no independent second source; no disagreeing bars could be listed" and the coordinator hears it.
+- **Disagreeing bars:** needs a second witness. `python3 -I tools/addpiece/pdmx_find.py PDMX.csv "BWV <n>" <expected notes>`; rows marked WHOLE (within 5 %) can be compared bar by bar (`tools/suites/align.py`), and the disagreements listed in SOURCE.md and read from the print (see BWV 903 in `data/sources/bach-903/SOURCE.md`). If none is whole, SOURCE.md says "no independent second source; no disagreeing bars could be listed" and the owner is told.
 
 ## 7. Tests
 Run singly with plain `node --test test/<file>.test.ts` (no tsx loader). Expect these to need updating:

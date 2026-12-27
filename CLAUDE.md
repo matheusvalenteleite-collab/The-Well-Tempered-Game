@@ -2,14 +2,20 @@
 
 Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web Audio). The owner is a philosophy professor, not a programmer: report in plain English, concisely, and lead with what they need to decide or hear.
 
+## How work runs (since 27 Dec 2026)
+**One session, one job, talking directly to the owner.** He says what he wants in ordinary words; that session does it from start to finish: works out what he means, does the work, checks it, shows him what there is to hear or see, and, once he has approved what he can hear or see, merges and deploys it. There is no coordinator, there are no named roles, and he has no commands to remember. The earlier coordinator system is retired; its files are in `docs/archive/coordinator-era/`, history only, never instructions.
+- **One list:** `docs/BACKLOG.md`. "What's going on?" or "what's next?": read its top, answer in chat in a few lines, recommend one thing. An idea he drops in passing: add it there in his words, confirm in one line, don't start it.
+- **One job at a time.** If a new idea would push aside something half-done, say so in one plain sentence, then do what he decides (he asked for this, 5 Dec).
+- **Ending a job:** its BACKLOG line is updated, and everything worth keeping is pushed. Nothing important lives only in a session's own scratch files.
+- **Before starting a topic,** check BACKLOG and `git branch -r` for earlier work on it; much is built but unmerged.
+
 ## Where things are
 - **Dev branch:** `claude/wtc-touchscreen-game-pzwxs4`. **Deploy branch (GitHub Pages):** `claude/fux-gradus-two-voice-dataset-ouu87h`; deploy = PR dev → deploy branch, merged.
 - **Live site:** https://matheusvalenteleite-collab.github.io/The-Well-Tempered-Game/play.html. The version mark is in `src/bench/version.ts` ("WTC x.yy"); bump it by 0.01 per deploy.
 - **docs/DECISIONS.md** is the index; the log is split by number into `docs/decisions/` (`grep -n "^| D123 " docs/decisions/*.md`). Every decision is a D-number row; the code cites them (`D123`). A branch writes its decisions as `Dnew-<branch>-<n>` and never claims a number; the merger into dev runs `node tools/decisions/assign.mjs` (docs/decisions/BLOCKS.md).
 - **Split files (code audit, 30 Nov):** `sound.ts`, `stage-bg.ts`, `chip.ts` and `proto-game.ts` are now hubs; most of their code lives in `src/touch/sound/`, `src/touch/stage/`, `src/touch/chip/` and `src/bench/game/` (big methods as functions taking `self`). A merge conflict there: take dev's hub and re-apply your change in the file that now holds the code (`grep -rn "function <name>" src/`). Tests read the source through `test/*-src.ts`.
 - **docs/INSTRUMENT-PROJECT.md:** the instrument research project (D1165, 1 Dec): the owner's notes on every instrument, to work through; researched articulation is a priority. Listening-page tools: `tools/touch/listening-session/`.
-- **docs/SESSIONS.md:** who does what (the owner talks mainly to the COORDINATOR session, brief docs/coordinator/COORDINATOR.md, D1372; he may hold one-on-ones with any session, which then tells the coordinator in one line what he decided). Keep it current.
-- **docs/BACKLOG.md:** what is approved, parked or paused, newest first. Read it before starting.
+- **docs/BACKLOG.md:** the one list of what is open, waiting for his ear, parked, or just an idea. Read its top before starting.
 - **docs/audits/CODE-AUDIT-PHASE1.md:** the code audit. Phase 2's quick wins are done (D1050-D1053); what remains is in BACKLOG. **docs/PROJECT-BRIEF.md:** a two-page description of the game to paste into Claude chat.
 
 ## Checks before any merge or deploy
@@ -32,20 +38,22 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 - **Nothing for the owner to try hides behind a settings switch** (the owner, 2 Dec: "I don't wanna have to go to settings to try out something"): a new sound goes straight into the sound picker, a new feature where he would use it; if it isn't ready for players, say so and ask, rather than hide it. Always give the exact path to it.
 - Plan and show prototypes before a big build. When the owner says "choose the best", choose, and say what you chose.
 
-## Working style (to save the owner's tokens)
-- **The coordinator is always Opus, never a cheaper model (owner, 6 Dec); an extra Opus worker beyond the cap is allowed when asked for.** **Session limits (owner approved, 4 Dec; replaces "one or two workers at most").** At most two builders at a time (any session that pushes to the dev branch, docs-only writers included, since they share one branch and decision numbers), and at most two Opus 5.5 sessions at once of any kind (six used the whole 5-hour allowance in 40 minutes, docs/SESSIONS.md). Read-only analysts and report writers don't count toward the builder cap. **The coordinator's own merge helpers (Sonnet, merging and checking workers' branches) don't count either (owner, 6 Dec: the coordinator must stay free to answer him; delegate).** Any Opus 5.5 job needs the owner's yes first, with the model named and the cost stated; Fable 5.2 only after asking. Sonnet and Haiku 5.5 helpers for reads and routine work, and small reads by the coordinator, need no approval. Workers report only when something is ready to see or decide, never with progress notes.
-- **Don't inspect every frame.** Look at screenshots or video frames only when the change is visual and the risk is real (new visuals, layout changes, a reported visual bug). For routine changes, passing tests and hit-tests are enough.
-- Use Opus 5.5 only for design and judgement; routine merges, refits and imports can use a cheaper model or lower effort.
-- Start fresh sessions rather than letting one run for days; this file plus BACKLOG carries the context.
+## Reading him
+- What he says about a sound is a description, not a diagnosis: turn it into concrete expert hypotheses yourself, and don't ask him to diagnose. Quote his words verbatim when you record them.
+- When he reports something from playing or listening, act on it: name the piece exactly (book, number, BWV), and ask at most one question, only if the answer changes what happens.
+- "Choose the best" = decide, and say what you chose. "For the backlog" = record it, spend nothing. "Go deeper" = start again from the sources. "By the music" = what the score and period practice say.
+- Clips on a listening page must differ *audibly*, not just measurably. A gesture report says which thumb, which direction, how fast, and what is heard.
+- Never say "done" or "live", give a path, or name a cause before checking it.
 
-## Reading cheaply
-- Read only BACKLOG's top section (up to the first `---` or the first 60 lines), not the whole file.
-- Pipe tests through `| tail -30`; grep decision rows with `| cut -c1-400`.
-- One task per session; write a handoff and start fresh before 150,000 tokens.
-- **Quiet chat (owner, 6 Dec): every session and helper writes only essentials in chat: no narration of steps, no progress notes, no restating the task. Text only when something is ready, blocked or needs a decision; then at most 5 lines.** Workers return at most 5 lines and put findings in files. Opus 5.5 only for design and anything the owner will hear.
-- One coordinator per account, both on docs/coordinator/COORDINATOR.md (D1372); misses logged in docs/coordinator/MISSES.md.
+## Working style (to save the owner's tokens)
+- **Quiet chat (owner, 6 Dec):** no narration of steps, no progress notes. Write when something is ready, blocked or needs a decision, in a few lines, in chat rather than as a page.
+- **Do the work in the one session.** Small helpers for reading or checking are fine. Opening further sessions, running several builders in parallel, or an expensive top-model job needs his yes first, with the cost stated (six at once used the whole 5-hour allowance in 40 minutes).
+- **Don't inspect every frame.** Look at screenshots or video frames only when the change is visual and the risk is real (new visuals, layout changes, a reported visual bug). Otherwise passing tests and hit-tests are enough.
+- Read only BACKLOG's top (section 0, then the first 60 lines after it); pipe tests through `| tail -30`; grep decision rows with `| cut -c1-400`.
+- A long job: before about 150,000 tokens, write where it stands in BACKLOG, push, and suggest a fresh session.
 
 ## Live, priority, waiting
 - **Live:** see `src/bench/version.ts` ("WTC x.yy"); release history in docs/RELEASES.md.  Each deploy also adds its digest entry in `src/bench/whats-new.ts` (D1721).
 - **Owner's top priority:** the instrument project (docs/INSTRUMENT-PROJECT.md); gestures for improvising on the sound are medium priority (owner, 6 Dec).
-- **Waiting for the owner's ear:** https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (kept by the gesture session; update when one is decided).
+- **Where work stopped (7 Dec 2026, paused by the owner):** docs/BACKLOG.md section 0. Resume only when he says so.
+- **Waiting for the owner's ear:** https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (update when one is decided).

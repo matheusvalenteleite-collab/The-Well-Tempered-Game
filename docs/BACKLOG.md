@@ -1,23 +1,59 @@
 # Backlog
 
-What is open, in five sections. Everything finished, superseded or handed off, and every verdict block of the owner's with his exact words, is in docs/BACKLOG-ARCHIVE.md under "Archived 6 Dec 2026, backlog rebuild" (the whole old file, verbatim). Process and coordination notes: docs/coordinator/PROCESS-NOTES.md. The plan this follows: docs/reports/BACKLOG-REVIEW.md.
+What is open: where work stopped, then five sections. Everything finished, superseded or handed off, and every verdict block of the owner's with his exact words, is in docs/BACKLOG-ARCHIVE.md under "Archived 6 Dec 2026, backlog rebuild" (the whole old file, verbatim). The plan this follows: docs/reports/BACKLOG-REVIEW.md.
 
-**Hygiene.** One line or a few per item: status · owner session · link. The session that merges an item to dev updates its line here in the same merge (CLAUDE.md checklist). A finished item leaves this file for the archive; it does not stay with "DONE". Live has at most 15 items, in the order below.
+**Hygiene.** One line or a few per item: status · branch or link. The session that merges an item to dev updates its line here in the same merge (CLAUDE.md checklist). A finished item leaves this file for the archive; it does not stay with "DONE". Live has at most 15 items, in the order below.
 
 Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
+## 0. Where work stopped, 7 Dec 2026 (start here when the owner resumes)
+
+The owner, 7 Dec: "Pause all work on the game for now." Nothing is running. His answers of that day, word for word, and the full queue: docs/owner/ANSWERS-7DEC-2026.md. This block wins over older lines below. Remove each line once done.
+
+**A. Built and heard by him, not yet in the game** (branches claude/...; merge one at a time with the full tier; no new listening needed unless noted):
+- duet-print-trills ("Definitely better"), organ-trills-import-tempi, brandenburg2-trumpet, organ-data-fixes, print-articulation-trial ("all B versions were improvements"), balance-candidates ("all ought to be accepted"; first find the stray low note in BACH BRASS, Fugue I/6, 0:03-0:04).
+- piano-layers-release: B2 ("I will trust you if you think this is an improvement"; the last session chose B2). orchestra-organ-steal: he asked for "a quick internal check" first, no new page.
+- harpsichord-strike-variation: he heard it as "subtle improvements but very subtle, almost inaudible"; no explicit yes, so ask before merging.
+- Not accepted as they stand: picker-bass-refit (DETROIT TECHNO, MINIMAL and ORCHESTRA ORGAN fine; BERLIN MINIMAL "too dirty/distorted"; an extension to more sounds stopped half-way), classic-chip-gentler (likes SOFT, wants an in-between, or harshness as something the play changes), guitar-bass-refit (unheard).
+- listening-checker: the machine check for listening pages plus a short skill; finished, unmerged. Merge it before the next listening page.
+
+**B. Two questions still open with him:** (1) may a rhythm guitar re-strike notes the voices already hold (new strokes, no new pitches), or is that adding notes? (2) restart the harpsichord room page (it stopped half-way), now with the old-against-new harpsichord clip he asked for?
+
+**C. What he asked for next, sound**
+- **BEATLES first**: the jangle set-up (ringing 12-string top, second bright guitar, punchy bass; "exactly what I was looking for, great, go on"). Then **ABBEY ROAD**: the rooftop set-up with vocals instead of Billy Preston's piano. Both learn from PSYCH.
+- **Harpsichord**: less detached (WTC II C major prelude's right hand, WTC I C minor fugue's subject), nicer room sound that stays clear on a phone, and every harpsichord piece moved to the better harpsichord.
+- **Middle voices** clearer in 3-4 voice fugues. **Which instruments a band uses for 2 and 3 parts** (then 4): BEATLES needs its Höfner bass, ABBEY ROAD was dull on the BWV 830 gigue.
+- **Electronic sounds**: BERLIN MINIMAL becomes BERLIN CLUB (Berghain); trills in each style's own idiom; the three must stop sounding alike; every instrument has its own drums (on for non-classical, off for classical; CLASSIC CHIP's reworked; MINIMAL's by listening page). SYNTH POP and DARKWAVE go past a genre-expert review before he gets a page.
+- **Organ**: other solo reeds and stops (cornet, krummhorn...) on the next page; organ fugues, a page to choose between historical, modern practice and one stop per voice; three-voice works piece by piece.
+- **Bands**: GUITAR QUARTET becomes GUITAR ENSEMBLE (line-up B); JAZZ QUARTET renamed (JAZZ COMBO chosen) with BOSSA NOVA's sax as fifth voice; STRING CONSORT gets distinct second violin, viola and cello; HEYWOOD DUO (father and daughter: two voices, piano, upright bass), prototype first; BACH BRASS less muddy on a phone; the lute must sound plucked, not bowed.
+- **Violin works on a real violin, flute works on a real flute** (yes to both).
+
+**D. What he asked for next, pieces and pages**
+- Import BWV 1013 (flute partita), then its Allemande in the style of MC Fioti. Ricercar a 6 for an instrumental ensemble.
+- Echoes wherever Bach marks them (1003, 1005, 1006; 971 as a change of manual). A page explaining dotted against triplet rhythms, at least three pieces (medium).
+- A DOUBTFUL category in the picker and Atlas; Atlas LISTEN's suites, partitas and sonatas folded into groups so MORE BACH is less cluttered.
+- An ornament trial MAY add notes, if it says so openly and a real player could play it.
+
+**E. Earlier ideas that were only in the coordinator's inbox (4-5 Dec)**
+- Generated-voices listening pages (DDSP strings and pop choir behind one live instrument, no game change); period-style rules for more pieces, after the harpsichord; an instrument report (what is done, plus bold new research; needs his yes on cost).
+- BOW METER for strings, "a bow meter, something similar to a kind of breath control meter" (medium, an advanced layer); TAP-AND-HOLD STRINGS, tapped notes die out sooner so bowing matters more (medium); BREATH METER for winds (low, after the bow).
+
+**F. Tell him when live:** the revised keyboard partitas (827-6, 830-1), and the organ trio sonatas in the developer game (an acquaintance is waiting). Check first whether they already are.
+
+**G. Old sessions that may hold unpushed work** (reopen before assuming it is lost): Clavier-Übung III St Anne (session_01G74UPBZMczCHX4pUvYXKaJ), WTG dev (session_01G74UPBRz7YnDGQxK3F86C6), CLAUDE.md/BACKLOG review (session_01G74UPDNdWYdabNCtfTt8BL), Instruments 2 piano, Instrument research setup.
+
 ## 1. Live (most important first; 15 items)
 
-Concertos note, 7 Dec (docs only): docs/research/articulation/CONCERTOS-1052-1065-1043.md (743 trills counted per movement, 1043 has none in data though twin 1062 has 46; 7 proposed readings, 8 owner questions; builds on HARPSICHORD-CONCERTOS*.md). Awaiting the coordinator and the owner.
+Concertos note, 7 Dec (docs only): docs/research/articulation/CONCERTOS-1052-1065-1043.md (743 trills counted per movement, 1043 has none in data though twin 1062 has 46; 7 proposed readings, 8 owner questions; builds on HARPSICHORD-CONCERTOS*.md). Awaiting the owner.
 
-Research docs, 7 Dec (docs only, no code or data change): docs/research/articulation/LEIPZIG-DUETS-FANTASIAS.md (Great Eighteen, Four Duets, 19 fantasias and fugues: ranked proposals, 10 owner questions; first job Duet trill data 803/805), docs/research/articulation/ORGAN-PDMX-NEWCOMERS.md (6 printed short trills missing from the data: 540 x2, 572 x4), FLUTE-TRIO-1039.md, NEW-IMPORTS-DEC7.md (tempo proposals for 999/1042/1047/1014/1015; unit question) and WTC-PRELUDES-UNREAD.md (26 readings). Awaiting the coordinator and the owner.
+Research docs, 7 Dec (docs only, no code or data change): docs/research/articulation/LEIPZIG-DUETS-FANTASIAS.md (Great Eighteen, Four Duets, 19 fantasias and fugues: ranked proposals, 10 owner questions; first job Duet trill data 803/805), docs/research/articulation/ORGAN-PDMX-NEWCOMERS.md (6 printed short trills missing from the data: 540 x2, 572 x4), FLUTE-TRIO-1039.md, NEW-IMPORTS-DEC7.md (tempo proposals for 999/1042/1047/1014/1015; unit question) and WTC-PRELUDES-UNREAD.md (26 readings). Awaiting the owner.
 
-Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no sound change. Part B (619 pedal octave, 525 ornaments) is on branch claude/organ-data-fixes, waiting for the owner's ear.
+Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no sound change. Part B (619 pedal octave, 525 ornaments) is on branch claude/organ-data-fixes, heard and accepted 7 Dec (section 0).
 
 1. **The instrument research project** (D1165; top priority, owner 6 Dec). Brief and every note: docs/INSTRUMENT-PROJECT.md; listening tools tools/touch/listening-session/. Opus queue (owner 6 Dec): ABBEY ROAD drums+bass redo first (item 2), then SALSA percussion, then this project.
    - **NEXT instrument job: middle-voice clarity in 3-4 voice fugues** (owner 7 Dec): make the inner voices audible and distinct on every sound; start with a machine check of how well each inner voice is heard, then a listening page.
    - **HARPSICHORD**, the centre (owner 4 Dec: ornaments in French practice, one instrument in every piece; D246 conflict to rule on; French round two awaits the ear).
-   - **PIANO** (owner 6 Dec: Türk's trial "underwhelming… go deeper"; branch claude/instrument-piano unmerged; next a cheap audit of limits, docs/coordinator/notes/piano-limits.md, then a round whose clips differ audibly). Order after: organ, brass, voices.
+   - **PIANO** (owner 6 Dec: Türk's trial "underwhelming… go deeper"; branch claude/instrument-piano unmerged; next a cheap audit of limits, docs/archive/coordinator-era/coordinator/notes/piano-limits.md, then a round whose clips differ audibly). Order after: organ, brass, voices.
    - **Strings** (strings gameplay report to bring back). BWV 527/2 on STRING CONSORT: pairing works, sound "a bit off, stiff"; find why (bowing, vibrato, note shape) before refits.
    - **BEATLES guitars** (owner 6 Dec): improve them; "the people working on this will soon know what to do better".
    - **CAVAQUINHO** (owner 6 Dec: "currently a lackluster instrument"): pick mechanics (strokes, tremolo, down/up picking) and rhythmic playing, never adding notes. Not started.
@@ -51,10 +87,10 @@ Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no s
    - **More dossiers (7 Dec, research only)**: LEIPZIG-CHORALES.md (27 organ chorales, three families), FANTASIAS-FUGUES.md (Italian Concerto f/p question for the owner; print unchecked) and LITTLE-PRELUDES.md (19 pieces); all sources unverified, flagged in each.
    - **LIVE GOAL (owner 6 Dec): good articulation for every important piece**, notes AND lengths AND articulation. Coverage (estimates): Mass 50%, WTC fugues 45%, Art of Fugue 40%, organ fugues 35%, Inventions/Sinfonias/Duets 30%, WTC preludes with figure rules 30%, other preludes 15%, the rest 10%. 460 of 545 MORE pieces have notes and lengths only (Orgelbüchlein 46, suites 139, other keyboard 132, Goldberg 31, Musical Offering 16...). The gap: per-instrument tables exist only for harpsichord, piano, organ. Cheapest first step: layer-2 "by the music" articulation on for all fugues. Order to propose: Goldberg, suites, Musical Offering, organ chorale books. Map: docs/PIECE-KNOWLEDGE-REPORT..md.
 
-6. **Atlas / LISTEN mixer: its own project** (owner yes, 6 Dec evening; brief docs/coordinator/reports/LISTEN-MIXER-BUILD-BRIEF.md; track panel step 1 DONE and merged, D2029-D2032: per-voice instrument/level/pan/M/S, DRUMS row with kit picker, drums fader fix). Atlas LISTEN is built (D2002, D2013-D2016, D2019-D2020): every piece on the game's engine, per-voice glass-strip mixer, folders, export/share.
+6. **Atlas / LISTEN mixer: its own project** (owner yes, 6 Dec evening; brief docs/archive/coordinator-era/coordinator/reports/LISTEN-MIXER-BUILD-BRIEF.md; track panel step 1 DONE and merged, D2029-D2032: per-voice instrument/level/pan/M/S, DRUMS row with kit picker, drums fader fix). Atlas LISTEN is built (D2002, D2013-D2016, D2019-D2020): every piece on the game's engine, per-voice glass-strip mixer, folders, export/share.
    - Track panel, step 2 (the game's own MusicBox in Atlas, fresh session) open; step 3 **EFFECTS** (fresh session) (owner: "an effects part to the mixer, where I can tweak the sound and experiment much more with configs"): per-track effects plus master, saved with the mix; game sound unchanged unless adopted.
    - **STARS** (owner 6 Dec): star pieces as promising, reusing the game's stars if possible; readable by sessions (artifact database, not browser storage); shown and filterable in the list.
-   - **COMMENTARY** (owner 6 Dec): a free-text box per piece beside the star, saved in the artifact database; the coordinator files notes into OWNER-IMPRESSIONS or BACKLOG. Plus a button copying the current set-up (see Ideas: feedback box).
+   - **COMMENTARY** (owner 6 Dec): a free-text box per piece beside the star, saved in the artifact database; a session files notes into OWNER-IMPRESSIONS or BACKLOG. Plus a button copying the current set-up (see Ideas: feedback box).
    - **Narrow windows**: keep the melody outline readable when the window is under half the screen width.
    - Movements held vs total ("3 of 6") for multi-movement works; TABS layout chosen 6 Dec, desktop first, phone later. Next edition: SIMPLE and ADVANCED views (D2007; plan and mock-up before any build).
 
@@ -100,8 +136,7 @@ Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no s
 
 ## 2. Waiting for the owner's ear
 
-The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (CLAUDE.md "Waiting for the owner's ear"). Titles; nothing ships on a sound without a yes.
-- (Dropped 6 Dec: the board link, a retired habit; the coordinator design was adopted 4 Dec, D1372.)
+The waiting page (update it when one is decided): https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (CLAUDE.md "Waiting for the owner's ear"). Titles; nothing ships on a sound without a yes.
 - Atlas LISTEN cuts drum strokes already scheduled before a jump (D2019, claude/atlas-seek-drift, on dev): built, awaiting the owner's ear in Atlas LISTEN.
 - Quantz's gesture improvisation page (round after the principles, D1240).
 - Full tempo control: today's vs the tempo-following drums/effects, https://claude.ai/artifact/2hnDsCeZQKTVrZzoHsyotN (D1480-D1481).
@@ -109,16 +144,7 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - The night's instrument repairs, 8 before/after pairs, https://claude.ai/artifact/FNZCKUfgPeYshyMUUw6W42 (D1405-D1406; revert lines in slide-sound.ts / glenn.ts on a no).
 - Free breath B, the oboe and traverso: a new page owed before any change (the band-makes-room page, https://claude.ai/artifact/EbLEr82kV3NLkAUE7QxjSr, got "yes C" for room only).
 - CLEAR VOICE (player-distinct page) and Kyrie I's prototype (D1189); engine faults STOP_LAB.smooth and BREATH_LAB.air (https://claude.ai/artifact/KkYgWWymNreQ3PXTcc8ZYs).
-- Organ trills, import tempi, https://claude.ai/artifact/MTr6RXEVhsB14xDgojg1GR
-- Harpsichord strike variation, https://claude.ai/artifact/3dh5yyt42vu6nVBYDVfgri
-- Classic chip, gentler, https://claude.ai/artifact/WvG7zEKuG5wcYZkFWanHn4
-- Organ data fixes (619 pedal octave, 525 ornaments; Part B), https://claude.ai/artifact/8DaTQf6Fvk86DMMDYizGH7
-- Brandenburg 2 trumpet, https://claude.ai/artifact/YLFPV3MfA5qhHeHZra7HaN
-- Orchestra and organ: the steal, https://claude.ai/artifact/YHNJ6EQG3ML2iibmKtxCvx
-- Balance candidates, https://claude.ai/artifact/Mt7BEKpXbve8KPe7jcnpJn
-- Picker bass refit, https://claude.ai/artifact/ECm1QtcsRY9vFi8i6XZysM
-- Duet print trills, https://claude.ai/artifact/MozT1ar2XKiqxCLrniwxdw
-- Piano layers and release, https://claude.ai/artifact/QoG3pnYeGFhcv8XnJbYX2Z
+- The ten pages of 7 Dec (organ trills, harpsichord strike, classic chip, organ data, Brandenburg 2, orchestra organ, balance, bass refit, duet trills, piano layers): heard and answered 7 Dec, see section 0. Links: docs/owner/ANSWERS-7DEC-2026.md.
 - Dances' default tempi (owner 6 Dec): DONE on claude/dance-tempi (D2028), 52 dances at recording pace; a deploy bumps the version.
 - Organ works already approved by ear (CU III, Schübler): nothing waits here. Status of ornaments at will: shipped 3.81.
 
@@ -127,13 +153,12 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - **Print access (IMSLP bot check)** is one root blocker: IMSLP's 1739 Clavier-Übung III print and other scans sit behind a bot check; archive.org's BG 3 lacks p. 178.
   - It blocks the dances' repeats (D1641), the CU III open bars (prelude bars 95-110, 676's bar 17 mark and bars 65/102, 684/686/688/689 against the print), the second-witness checks, French Overture licence (831), and any print-reading session.
   - Fix once: a licensed route to the prints or a manual download the owner gives.
-- **GUITAR QUARTET** (owner 4 Dec: "Park as an instrument issue; do NOT add it to the game or picker yet; not a priority").
+- **GUITAR QUARTET**: no longer parked (owner 7 Dec, now GUITAR ENSEMBLE, section 0). Earlier history:
   - The 2 Dec "jumps the queue" is superseded; line-up B with articulation sounded better; distinct guitars still needed (listening page MtajW2shoSnCMbpEKLAJLh is stale)
   - Plan: docs/design/GUITAR-QUARTET-PLAN.md.
 - **ACCORDION** until real sampled recordings exist (owner 2 Dec, D1263, D1265); VAUDEVILLE waits on it.
 - **Generated voices / "vocaloids"** (owner 4 Dec): paused for tokens; the group GENERATED VOICES (POP CHOIR, DDSP STRINGS +) approved; DDSP out of the picker, SID 64 to the developer view (done 3.81).
   - POP CHOIR live on 38 pieces (3.78, D1365); BEATLES double-tracked and fourth voice need an owner decision.
-- **Board professionals / board teams / second coordinator / consultant:** process, in docs/coordinator/PROCESS-NOTES.md ("PARKED: hire professionals for the board… start nothing"; "a smarter second coordinator… low priority").
 - **Piano trial** adopted nothing ("go deeper", 6 Dec).
   - **Tilt** parked for research (D1071)
   - **Keyboard suites print reading and the French/English suites** low priority since 1 Dec; organ work halted after CU III ("orgelbuchlein completion is now low priority", 1 Dec).
@@ -148,7 +173,7 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - **Three voices, three colours** (owner, 6 Dec): in three-part pieces, give each voice its own registration, as if on separate manuals with the bass on pedals, even when the piece is normally played on one or two manuals. Consider it for the ORGAN default and the HARPSICHORD default (e.g. 8' and 4' choirs, buff stop); not for piano yet. The owner made the same point earlier about the chip synth. A listening page before any default changes.
 - **JAZZ QUARTET drummer** (owner, 6 Dec): it still works sometimes, but often wants more variety and sophistication. Improve the drum patterns.
 - **Atlas LISTEN feedback box** (owner, 6 Dec, Atlas design): a text box for commentary on pieces as he hears them, plus a button that copies the current set-up (piece, sound, tempo, per-voice mix) so he can paste it into his note. Notes are saved where sessions can read them (artifact shared data) and go into docs/OWNER-IMPRESSIONS.md. Could share its store with the owner's backlog inbox below.
-- **Owner's backlog inbox** (owner, 6 Dec): a place where he can drop notes as they come, which pile up without interrupting the coordinator and are read in a batch later (when he sends them, or at a quiet moment). Probably a small artifact page with a shared list. Until then, the `/idea` skill files a note with a one-line reply.
+- **Owner's backlog inbox** (owner, 6 Dec): a place where he can drop notes as they come, which pile up without interrupting work and are read in a batch later (when he sends them, or at a quiet moment). Probably a small artifact page with a shared list. Until then he says it in any session, which adds it here.
 
 - **Subject-entry emphasis, piece by piece:** whether subject entrances deserve a boost, and of what character (loudness, touch, colour, style); may vary greatly between pieces. Owner-approved EXCEPTION TO STUDY to the rule that loudness is never tied to the score; nothing ships without the owner's ear. Low priority. (owner, 6 Dec)
 - **Atlas LISTEN tab** (owner goal, 6 Dec; D2002): BUILT and merged to dev (branch claude/atlas-listen): every piece on the game's LISTEN engine and sound picker, tempo, thumb-sized seek bar, voice buttons naming the instrument playing, a per-voice mixer (glass strips: add or remove the sound's own instruments that can play the voice, doubling allowed). Full sample packs (`npm run atlas:listen`, 155 MB). Published (Atlas version 5). **Next edition, owner's brief (6 Dec, D2007), plan and mock-up for his approval before any build:** LISTEN gets two views. SIMPLE (the default): minimal and friendly, with no layering; he finds LISTEN already more complex than it needs to be. ADVANCED, opened by an "Advanced" button inside LISTEN: full Ableton-like control over the voices and their sounds, including sub-instruments from other sources (any sound's instruments on any voice); the per-voice mixer and layering move here. Drums get their own control, independent of the instruments: SIMPLE a basic one (on/off, perhaps a style), ADVANCED fuller. Brief in docs/reviews/BUILD-ATLAS.md. **Fixed on dev (D2009): drums stay in sync when the sound changes mid-piece.** **Layout (owner, 6 Dec): the player controls (play/pause, seek bar, tempo) sit on top, above the instrument choice and other less relevant settings.**
@@ -174,7 +199,7 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - **Instruments and the print:** the Mass voice colours and CLEAR VOICE are built. Loudness control for every instrument is a standing item of the instrument project.
 - **Historical accuracy (owner 6 Dec):** "choose what's most historically accurate whenever there is a referential, otherwise choose best." Applied first to organ: trio sonatas B (contrasting manuals, Subbass 16' + Principal 8'), big preludes and fugues B (plenum, Posaune 16', Chorton A=465).
 - **Decision numbers** are assigned at merge (docs/decisions/BLOCKS.md; tools/decisions/assign.mjs); a branch writes `Dnew-<branch>-<n>`.
-- **Coordination and process:** docs/SESSIONS.md, docs/coordinator/COORDINATOR.md, docs/coordinator/PROCESS-NOTES.md.
+- **How work runs:** CLAUDE.md, first section (one session, one job, this one list).
 - **Checked on 6 Dec against SESSIONS/RELEASES/git log:** done and archived: voice split (Spitta), thin textures round 2 and FIGURE RULES (3.86, 3.87), NEW digest (D1721), batch 3, MORE BACH restructure, /add-piece, cello under harp (D1600), Prelude 15 (D1601), POP CHOIR (3.78), AI SOUNDS (GENERATED VOICES), night repairs, ornaments at will (3.81), the organ handoff and organ fugues (3.61).
   - **Status unverified (not found in SESSIONS/RELEASES/git log; kept live or noted above):** the catalogue by Dürr; LISTEN phase 1; "drums on every piece"; the Mass articulation's later steps; Schübler's deploy; the gesture batches 4-5.
 
@@ -184,6 +209,5 @@ The page the coordinator keeps current: https://claude.ai/artifact/WwjUhsuaPW7T5
 - Everything finished, superseded or handed off, plus the owner's verdict blocks in his words: docs/BACKLOG-ARCHIVE.md ("Archived 6 Dec 2026, backlog rebuild").
 - The review that shaped this file: docs/reports/BACKLOG-REVIEW.md.
 - The voice-count survey: docs/reports/VOICE-COUNT-SURVEY.md (branch claude/voice-count-survey).
-- Process and parked coordination notes: docs/coordinator/PROCESS-NOTES.md.
-- Who does what: docs/SESSIONS.md. Release history: docs/RELEASES.md. Decisions: docs/DECISIONS.md.
+- The retired coordinator system, for history only: docs/archive/coordinator-era/. Release history: docs/RELEASES.md. Decisions: docs/DECISIONS.md.
 - Import plan: docs/reports/ALL-BACH-PLAN.md. Instrument notes: docs/INSTRUMENT-PROJECT.md.
