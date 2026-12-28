@@ -13,14 +13,16 @@ The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it r
 - Step 1, make it safe: done 28 Dec. The mark is branch `claude/mark-clean-start-2026-12-28` (never push to it or delete it); the comparison is `tools/reference/`.
 - Step 2, the full audit: done 28 Dec. docs/audits/CLEAN-AUDIT.md. He accepted its removals table, A to G (D2064); carried out in step 6, not before.
 - Step 3, what "finished" means: done 28 Dec. docs/FINISHED.md, accepted by him (D2067); everything by Bach stays, with a front shelf he chooses (D2065).
-- **Step 4, close what is nearly done: open.** In: the listening checker, BACH BRASS's stray low note (D2069), the four balance changes (D2070), the Four Duets' printed ornaments (D2071), six organ trills and the 7 Dec imports' tempi (D2072, D2073). Next: brandenburg2-trumpet, then the rest of section 0.A, one at a time. Not deployed yet.
+- **Step 4, close what is nearly done: open.** In: the listening checker, BACH BRASS's stray low note (D2069), the four balance changes (D2070), the Four Duets' printed ornaments (D2071), six organ trills and the 7 Dec imports' tempi (D2072, D2073), the Brandenburg 2 trumpet at its real octave (D2075). Next: organ-data-fixes, then the rest of section 0.A, one at a time. Not deployed yet.
+
+**How to work (owner, 28 Dec):** "please don't ask me for permission at all short steps. don't deploy anything so far, keep track of what you're doing but continue working for a longer time before even considering deployment". So: item after item, stop only for his ear or a decision only he can make. In dev and not live: D2069-D2077 and after.
 
 ## 0. Where work stopped, 7 Dec 2026 (start here when the owner resumes)
 
 The owner, 7 Dec: "Pause all work on the game for now." Nothing is running. His answers of that day, word for word, and the full queue: docs/owner/ANSWERS-7DEC-2026.md. This block wins over older lines below. Remove each line once done.
 
 **A. Built and heard by him, not yet in the game** (branches claude/...; merge one at a time with the full tier; no new listening needed unless noted):
-- brandenburg2-trumpet, organ-data-fixes, print-articulation-trial ("all B versions were improvements").
+- organ-data-fixes, print-articulation-trial ("all B versions were improvements").
 - piano-layers-release: B2 ("I will trust you if you think this is an improvement"; the last session chose B2). orchestra-organ-steal: he asked for "a quick internal check" first, no new page.
 - harpsichord-strike-variation: he heard it as "subtle improvements but very subtle, almost inaudible"; no explicit yes, so ask before merging.
 - Not accepted as they stand: picker-bass-refit (DETROIT TECHNO, MINIMAL and ORCHESTRA ORGAN fine; BERLIN MINIMAL "too dirty/distorted"; an extension to more sounds stopped half-way), classic-chip-gentler (likes SOFT, wants an in-between, or harshness as something the play changes), guitar-bass-refit (unheard).
@@ -136,7 +138,7 @@ Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no s
    - **Fugal preludes**: 14 more with a strong signal need a score check (docs/reports/FUGAL-PRELUDES.md; E-flat I/7, BWV 852, first).
    - **Seven dances' repeats, skippable** (D1641): bwv807-4, 807-7, 808-4, 810-5, 825-3, 829-3, 830-4; the skip exists (MECH.repeat); the source files lack the half boundaries (needs a print, see Parked).
    - **Voice split round 2** (D2011-D2012, on dev): human check owed on 637, 939, 988-29, 944-1 (docs/reviews/VOICE-SPLIT-ROUND2.md). **Voice-count survey fixes**: 25 certain, 13 probable wrong counts (docs/reports/VOICE-COUNT-SURVEY.md, branch claude/voice-count-survey).
-   - **Imported 7 Dec, provisional, MORE tab only** (D2043..6; merger assigns numbers): BWV 999 (Mutopia 60), 1042 and 1047 (Mutopia 29, 1680), all Public Domain; 1014 and 1015 (PDMX 1078041, 1095476, CC0; written a semitone low, read up). To do: compare the ornaments with the print (no second source for any of them); owner to rule on the 1047 trumpet octave (it sounds F3-F4, not the clarino's register; the spec's `octaves` can raise it); tempi are editorial. BWV 1042 and 1047 (solo pieces) have no measured SOLO_LOUD row yet (needs the Playwright mix scan, tools/touch/player-lift/scan.cjs + solo.ts build); until then the player's level is D508's match without a trim (test/d851 lists them as UNCALIBRATED).
+   - **Imported 7 Dec, provisional, MORE tab only** (D2043..6; merger assigns numbers): BWV 999 (Mutopia 60), 1042 and 1047 (Mutopia 29, 1680), all Public Domain; 1014 and 1015 (PDMX 1078041, 1095476, CC0; written a semitone low, read up). To do: compare the ornaments with the print (no second source for any of them). The 1047 trumpet is raised to the clarino's F4-G6 (D2075). Flag: its violone is written at the cello's pitch though it sounds an octave lower (not changed).
    - Blocked: organ BWV 531, 532, 540, 541, 546, 553/557, 564, 569, 572 have no free source. MORE BACH stays behind the ricercar.
 
 14. **Band room and band character picker; "Rate your experience"** (owner 5 Dec). Variant C, the band room, is the basis of the gameplay background (Mizler, claude/band-picker, D1770-D1799); band in the box: all designs rejected, fresh team from docs/briefs/BAND-AVATAR-BRIEF.md; default scenes (BEATLES/ABBEY ROAD rooftop, BERLIN discotheque; techno sounds D1810-D1819). Rating: one optional 1-5 star tap after a piece (Burney, D1740-D1749); the log's owner undecided.

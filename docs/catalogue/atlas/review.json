@@ -1276,6 +1276,10 @@
    ],
    "reasons": [
     {
+     "d": "D2077",
+     "what": "Trumpet A/B listening page"
+    },
+    {
      "d": "D2057",
      "what": "Harpsichord performance-layer diagnosis (design note, no sound change; docs/research/HARPSICHORD-PERFORMANCE-LAYER.md)"
     },
@@ -1286,10 +1290,6 @@
     {
      "d": "D2049",
      "what": "BWV 1006a (the harpsichord version of the E major Partita, seven movements) added"
-    },
-    {
-     "d": "D2043",
-     "what": "BWV 999, Prelude in D minor for lute"
     }
    ],
    "justification": "",
