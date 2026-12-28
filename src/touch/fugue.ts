@@ -107,6 +107,8 @@ export interface TouchFugue {
   collection?: Collection;
   /** D1054: in the browser build's stubs only: what the entries hold (the grid asks before the notes arrive). */
   has?: { inverted: boolean; augmented: boolean; laterSubjects: boolean };
+  /** D2106: in the browser build's MORE BACH and CHORALES stubs only: what a card reads of the notes (tools/touch/extras-cards.ts). */
+  card?: { stars: number; entries: number };
   short?: string;
   credit?: string;
   source?: string;
@@ -223,18 +225,20 @@ export function loadPiece(id: string): Promise<void> {
   return f ? hydrate(f) : Promise.resolve();
 }
 
+/** A piece and, for the WTC's, its pair (MORE BACH's and the CHORALES' books, 3 and 4, have none in PIECES). */
+function withPair(id: string): TouchFugue[] {
+  const f = BY_ID.get(id);
+  return f ? [f, ...PIECES.filter((p) => p !== f && p.book === f.book && p.number === f.number)] : [];
+}
+
 /** D1054: whether this piece and its pair have their notes in (the player's page may ask for one that has not yet arrived). */
 export function pieceReady(id: string): boolean {
-  const f = BY_ID.get(id);
-  if (!f) return true;
-  return PIECES.filter((p) => p.id === id || (f.book && p.book === f.book && p.number === f.number)).every(isLoaded);
+  return withPair(id).every(isLoaded);
 }
 
 /** D1054: a piece and its pair (the prelude of a fugue, the fugue of a prelude), the two the game may move between. */
 export function loadPiecePair(id: string): Promise<void> {
-  const f = BY_ID.get(id);
-  const pair = f && f.book ? PIECES.filter((p) => p.book === f.book && p.number === f.number).map((p) => p.id) : [];
-  return Promise.all([id, ...pair].map(loadPiece)).then(() => undefined);
+  return Promise.all(withPair(id).map(hydrate)).then(() => undefined);
 }
 
 /** D1054: every WTC piece's notes (the developer pages, which read them all; the player's page asks for the ones it opens). */
@@ -279,6 +283,8 @@ let extras: Promise<void> | null = null;
 export const extrasLoaded = (): boolean => MORE_BACH.length > 0;
 /** D343: brings the MORE BACH and CHORALES notes (once; later calls share the first). */
 export function loadExtras(): Promise<void> {
+  // D2106: in the browser build the lists alone, each piece's notes coming with its work's when it is opened (loadPiece); in tests, tools and
+  // the developer's server the pieces whole.
   // D348: the HARPSICHORD CONCERTOS a chunk of their own (concertos-data.ts), fetched alongside.
   // D700: and their seats (extra-seats.ts), merged before any of their pieces is registered below.
   extras ??= Promise.all([import("./extras-data.ts"), import("./concertos-data.ts"), import("./extra-seats.ts").then((m) => m.loadExtraSeats())]).then(([{ MORE_DATA, CHORALE_DATA }, { CONCERTO_DATA }]) => {
@@ -290,6 +296,12 @@ export function loadExtras(): Promise<void> {
   });
   extras.catch(() => (extras = null));
   return extras;
+}
+
+/** D2106: a piece of any tab with its notes, its list fetched first where it is an extra's. */
+export async function loadAnyPiece(id: string): Promise<void> {
+  if (!BY_ID.has(id) && !MADE.has(id)) await loadExtras();
+  await loadPiece(id);
 }
 
 /**

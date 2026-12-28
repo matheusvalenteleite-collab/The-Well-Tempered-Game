@@ -13,7 +13,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { lang, tr } from "../i18n/index.ts";
-import { barStart, fugueById, loadExtras, type TouchFugue } from "../touch/fugue.ts";
+import { barStart, fugueById, loadAnyPiece, pieceReady, type TouchFugue } from "../touch/fugue.ts";
 import type { Chip } from "../touch/chip.ts";
 import { inkOf } from "../touch/MusicBox.tsx";
 import { ORN_PIXELS, formText, formWidth, ornText, pixRaw, pixText } from "../touch/box-fx.ts";
@@ -591,7 +591,7 @@ export function HowTo({ close, sound, chip, restore }: { close: () => void; soun
   useEffect(() => () => soundRef.current?.stop(), []);
   // The Art of Fugue's bars (chapter 5) are an extra: loaded with the guide.
   useEffect(() => {
-    if (fugueById("bwv1080-01").id !== "bwv1080-01") void loadExtras().then(() => loaded((n) => n + 1));
+    if (fugueById("bwv1080-01").id !== "bwv1080-01" || !pieceReady("bwv1080-01")) void loadAnyPiece("bwv1080-01").then(() => loaded((n) => n + 1));
   }, []);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && (e.stopPropagation(), pad ? setPad(null) : close());

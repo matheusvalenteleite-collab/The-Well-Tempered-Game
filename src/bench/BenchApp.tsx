@@ -68,7 +68,7 @@ import { BtWarn, btWarnNow } from "./BtWarn.tsx";
 import { RouteNotice, useRoute } from "./RouteWatch.tsx";
 import { latOfSetup } from "../touch/route.ts";
 import { Chip, openingOf, voicing, type Sounding } from "../touch/chip.ts";
-import { barAt, barStart, beatOf, fugueById, keyAt, keyName, type TouchFugue, fugueOnly, cadenceName, everyNote, loadExtras, loadPiecePair, pieceReady } from "../touch/fugue.ts";
+import { barAt, barStart, beatOf, fugueById, keyAt, keyName, type TouchFugue, fugueOnly, cadenceName, everyNote, loadAnyPiece, loadPiecePair, pieceReady } from "../touch/fugue.ts";
 import { bigLegend, type Family } from "../touch/families.ts";
 import { showFamilies } from "../touch/voice-inks.ts";
 import { arcOf } from "./arc.ts";
@@ -352,14 +352,15 @@ export function BenchApp() {
   // D1054: a new piece is taken up once its notes are in (the browser build fetches each piece's notes when it is first wanted;
   // prefetchPieces has usually brought them already, and the piece's pair, which sane() may choose instead, comes with it).
   const [fetching, setFetching] = useState(false);
-  const setPick = (p: Partial<Pick>) => {
-    if (p.piece === undefined || pieceReady(p.piece)) return setPickNow(p);
+  const setPick = (p: Partial<Pick>, then?: () => void) => {
+    if (p.piece === undefined || pieceReady(p.piece)) return void (setPickNow(p), then?.());
     // Not yet fetched (a slow connection, a tap before prefetchPieces got there): a see-through shield takes the taps meanwhile,
     // so the old piece's PLAY cannot be pressed while the new one is on its way.
     setFetching(true);
     void loadPiecePair(p.piece)
-      .catch(() => undefined)
-      .then(() => (setPickNow(p), setFetching(false)));
+      // Not to be had (no connection, and never opened before): the piece in hand stays.
+      .then(() => (setPickNow(p), then?.()), () => undefined)
+      .then(() => setFetching(false));
   };
   // D237, the minimal page: its own progress, instruction lines seen and volume (lite.ts).
   const [lite, setLite] = useState(readLite);
@@ -1297,6 +1298,8 @@ export function BenchApp() {
   };
   /** ♪ LISTEN on the selection: the piece from its start, the voice chosen on the card the one followed (never scored, nothing kept). */
   const startListen = (at?: { id?: string; tick?: number; voice?: number }) => {
+    // D2106: a piece whose notes are not in yet: taken up first, then listened to.
+    if (at?.id && !pieceReady(at.id)) return void setPick({ piece: at.id, share: 0, voice: -1 }, () => startListen(at));
     practice.current = null;
     stopHearing();
     const ch = ensureChip();
@@ -1474,9 +1477,9 @@ export function BenchApp() {
   };
   /** D237: CONTINUE, NEXT: straight into the count-in, no pop-up. */
   const begin = (piece: string) => {
-    if (piece !== pick.piece) setPick({ piece, share: 0, voice: -1 });
-    setOpened(piece);
-    start(true);
+    const go = () => (setOpened(piece), start(true));
+    if (piece === pick.piece) return go();
+    setPick({ piece, share: 0, voice: -1 }, go);
   };
   /** D237: the bench's NEXT: a prelude's fugue, then the next pair (the wheel's order), skipping what is locked; Book II in order. */
   function benchNext(id: string): string | null {
@@ -1578,7 +1581,7 @@ export function BenchApp() {
   function basicsTake(at: BasicsAt) {
     if (!basOn.current) return;
     const st = stageOf(at);
-    if (fugueById(st.piece).id !== st.piece) return void loadExtras().then(() => basicsTake(at));
+    if (fugueById(st.piece).id !== st.piece || !pieceReady(st.piece)) return void loadAnyPiece(st.piece).then(() => basicsTake(at));
     void askMotion();
     setHostView(null);
     basMiss.current = null;
@@ -2352,7 +2355,7 @@ export function BenchApp() {
           {...{ listen: (id?: string) => startListen(id ? { id } : undefined) }}
           options={() => open(f.id)}
           open={open}
-          hear={(id) => (setPick({ piece: id, share: 0, voice: -1 }), setHearing(id))}
+          hear={(id) => setPick({ piece: id, share: 0, voice: -1 }, () => setHearing(id))}
           beaten={lite.beaten}
           // D382: Book II just earned (every Book I fugue finished): a note on the selection until it is seen.
           bookTwo={!APP.glenn && bookTwoNews(lite) ? () => setLite(writeLite({ seen: [...readLite().seen, BOOK_TWO_SEEN] })) : undefined}
@@ -2403,7 +2406,7 @@ export function BenchApp() {
           <GlennFilm film={filmOf(film)!} chip={ensureChip} close={() => setFilm(null)} />
         </Suspense>
       )}
-      {APP.lite && platform !== "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && <LiteGrid soundOf={soundAt} beaten={lite.beaten} best={lite.best} scores={lite.scores} bestOld={lite.bestOld} scoresOld={lite.scoresOld} current={opened && pick.piece} open={open} hear={(id) => (setPick({ piece: id, share: 0, voice: -1 }), setHearing(id))} settings={() => setPhase({ kind: "settings" })} setLang={(l: Lang) => (setLang(l), setLite(readLite()))} />}
+      {APP.lite && platform !== "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && <LiteGrid soundOf={soundAt} beaten={lite.beaten} best={lite.best} scores={lite.scores} bestOld={lite.bestOld} scoresOld={lite.scoresOld} current={opened && pick.piece} open={open} hear={(id) => setPick({ piece: id, share: 0, voice: -1 }, () => setHearing(id))} settings={() => setPhase({ kind: "settings" })} setLang={(l: Lang) => (setLang(l), setLite(readLite()))} />}
       {APP.lite && hearing && phase.kind === "home" && <HearSubject id={hearing} play={playSubject} stop={stopHearing} close={() => setHearing(null)} />}
       {phase.kind === "title" && (
         <PlayPop id={f.id} voice={pick.voice} singing={voicesFrom(f, from)} setVoice={(v) => setPick({ voice: v })} play={() => start()} {...{ listen: () => startListen() }} close={home} rules={RULE_LEVELS[proto.id]} {...(APP.lite ? { sound, setSound, tuning: tuningShort(tuning), plain: !full } : {})} learn={APP.dev && TRACKS[platform].some((l) => l.mode === proto.id) ? () => setPhase({ kind: "lessons", focus: proto.id }) : undefined}>
