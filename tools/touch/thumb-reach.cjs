@@ -58,8 +58,8 @@ let failed = 0;
     console.log(`${W}x${H} ${name}: ${ok ? 'ok' : 'FAIL'} (each thumb 2 px above the lowest cover at y ${geo.yLow}; both thumbs at once${geo.btn ? '; a stop pressed while the other thumb holds' : ''}) ${ok ? '' : JSON.stringify({ hits: geo.hits, ...r })}`);
     await b.close();
   }
-  // D1081, REPEAT and D2097: the button in the pistons' innermost slot, both bars, on a real dance of MORE BACH (English Suite 3's
-  // Gavotte II, its first half of four bars). Waits for it (it shows from bar 3), then: it sits inside the bar's foot strip, is what a touch on it hits, and a thumb
+  // D1081, REPEAT and D2097: the button in the pistons' innermost slot, both bars, on a real dance of MORE BACH (English Suite 5's
+  // Passepied II, its first half of eight bars). Waits for it (it shows from bar 7), then: it sits inside the bar's foot strip, is what a touch on it hits, and a thumb
   // holding a note does not drop when the other presses it (it lights); pressed again it goes out (cancel); pressed once more it is lit again.
   for (const [W, H] of [[932, 430], [667, 375]]) {
     const b = await chromium.launch();
