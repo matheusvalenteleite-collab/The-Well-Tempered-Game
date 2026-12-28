@@ -42,35 +42,35 @@ const moveSpan = (s: Span, by: number): Span => ({ ...s, on: s.on + by, end: s.e
 
 /**
  * `d` with the section [from, to) laid again after its end ("ahead"), or before its start ("behind"; `was`: the player's notes as the
- * first pass left them, by the note).
+ * first pass left them, by the note). `other` (D2099): the lists the copies are of, where the other time round ends otherwise.
  */
-export function goneRound<D extends Drawn>(d: D, from: number, to: number, way: "ahead" | "behind", was?: Map<LaneNote, LaneNote>): D {
+export function goneRound<D extends Drawn>(d: D, from: number, to: number, way: "ahead" | "behind", was?: Map<LaneNote, LaneNote>, other: D = d): D {
   const ahead = way === "ahead";
   const by = ahead ? to - from : from - to;
   const inIt = (on: number) => on >= from && on < to;
   // What stays where it is: up to the sign, the copies after it; from the section's start on, the copies before it.
   const stays = (on: number) => (ahead ? on < to : on >= from);
   const join = <T>(own: T[], again: T[]) => (ahead ? [...own, ...again] : [...again, ...own]);
-  const list = <T extends { on: number }>(xs: T[], copy: (x: T) => T) => join(xs.filter((x) => stays(x.on)), xs.filter((x) => inIt(x.on)).map(copy));
+  const list = <T extends { on: number }>(xs: T[], ys: T[] | undefined, copy: (x: T) => T) => join(xs.filter((x) => stays(x.on)), (ys ?? []).filter((x) => inIt(x.on)).map(copy));
   const keyOn = (k: string) => Number(k.slice(k.indexOf(":") + 1));
   const keyBy = (k: string) => `${k.slice(0, k.indexOf(":"))}:${keyOn(k) + by}`;
-  const map = <V>(m: Map<string, V>) => new Map(join([...m].filter(([k]) => stays(keyOn(k))), [...m].filter(([k]) => inIt(keyOn(k))).map(([k, v]) => [keyBy(k), v] as [string, V])));
-  const at = d.notes.map((_, i) => i);
-  const own = at.filter((i) => stays(d.notes[i].on));
-  const again = at.filter((i) => inIt(d.notes[i].on));
+  const map = <V>(m: Map<string, V>, o?: Map<string, V>) => new Map(join([...m].filter(([k]) => stays(keyOn(k))), [...(o ?? [])].filter(([k]) => inIt(keyOn(k))).map(([k, v]) => [keyBy(k), v] as [string, V])));
+  const own = d.notes.map((_, i) => i).filter((i) => stays(d.notes[i].on));
+  const theirs = other.notes;
+  const again = theirs.map((_, i) => i).filter((i) => inIt(theirs[i].on));
   const out: D = {
     ...d,
-    notes: join(own.map((i) => d.notes[i]), again.map((i) => moveNote(ahead ? fresh(d.notes[i]) : (was?.get(d.notes[i]) ?? d.notes[i]), by))),
-    others: list(d.others, (n) => ({ ...n, on: n.on + by })),
+    notes: join(own.map((i) => d.notes[i]), again.map((i) => moveNote(ahead ? fresh(theirs[i]) : (was?.get(theirs[i]) ?? theirs[i]), by))),
+    others: list(d.others, other.others, (n) => ({ ...n, on: n.on + by })),
   };
   const arrows = d.arrows;
-  if (arrows) out.arrows = join(own.map((i) => arrows[i]), again.map((i) => arrows[i]));
-  if (d.subject) out.subject = new Set(map(new Map([...d.subject].map((k) => [k, 1]))).keys());
-  if (d.entries) out.entries = list(d.entries, (e) => ({ ...e, on: e.on + by }));
-  if (d.spans) out.spans = list(d.spans, (s) => moveSpan(s, by));
-  if (d.cadences) out.cadences = list(d.cadences, (c) => ({ ...c, on: c.on + by }));
-  if (d.ornaments) out.ornaments = map(d.ornaments);
-  if (d.readingMarks) out.readingMarks = map(d.readingMarks);
+  if (arrows) out.arrows = join(own.map((i) => arrows[i]), again.map((i) => other.arrows?.[i] ?? null));
+  if (d.subject) out.subject = new Set(map(new Map([...d.subject].map((k) => [k, 1])), new Map([...(other.subject ?? [])].map((k) => [k, 1]))).keys());
+  if (d.entries) out.entries = list(d.entries, other.entries, (e) => ({ ...e, on: e.on + by }));
+  if (d.spans) out.spans = list(d.spans, other.spans, (s) => moveSpan(s, by));
+  if (d.cadences) out.cadences = list(d.cadences, other.cadences, (c) => ({ ...c, on: c.on + by }));
+  if (d.ornaments) out.ornaments = map(d.ornaments, other.ornaments);
+  if (d.readingMarks) out.readingMarks = map(d.readingMarks, other.readingMarks);
   return out;
 }
 
@@ -80,8 +80,13 @@ export class RepeatDraw<D extends Drawn> {
   private rep: RepeatRun | null = null;
   private way: "ahead" | "behind" | null = null;
   private out: D;
-  constructor(d: D) {
-    this.d = d;
+  /** D2099: the lists as the first pass has them (a section whose first ending is not its second). */
+  private first: D;
+  private readonly now: () => Partial<D>;
+  /** `now`: what of the lists a first ending changes, as the game has it when asked. */
+  constructor(d: D, now: () => Partial<D> = () => ({})) {
+    this.d = this.first = d;
+    this.now = now;
     this.out = d;
   }
   view(r: RepeatRun | null): D {
@@ -89,7 +94,9 @@ export class RepeatDraw<D extends Drawn> {
     if (way !== this.way || (way && r !== this.rep)) {
       this.way = way;
       this.rep = r;
-      this.out = r && way ? goneRound(this.d, r.from, r.to, way, new Map(r.notes.map(({ n, was }) => [n, was]))) : this.d;
+      if (way === "ahead") this.first = r?.first ? { ...this.d, ...this.now() } : this.d;
+      const [own, other] = way === "ahead" ? [this.first, this.d] : [this.d, r?.first ? this.first : this.d];
+      this.out = r && way ? goneRound(own, r.from, r.to, way, new Map(r.notes.map(({ n, was }) => [n, was])), other) : this.d;
     }
     return this.out;
   }

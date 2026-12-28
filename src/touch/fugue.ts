@@ -140,9 +140,9 @@ export interface TouchFugue {
   ornaments?: [voice: number, on: number, signs: string, written?: [number, number, number][] | null, graces?: string[]][];
   /**
    * D1085: the sections the print repeats, each once more by the REPEAT button (D1081-D1082; for every player since D2097): its bars as the print numbers them
-   * and the ticks [from, to) (a section's end is before the next section's upbeat, which its last bar holds; none is given where the data leaves out a first ending, D2097).
+   * and the ticks [from, to) (a section's end is before the next section's upbeat, which its last bar holds; none is given where the data leaves out a first ending the print writes, D2097; `first` holds it where the data has it, D2099).
    */
-  repeats?: { fromBar: number; toBar: number; from: number; to: number }[];
+  repeats?: { fromBar: number; toBar: number; from: number; to: number; first?: FirstEnding }[];
   /**
    * D363: the band-only voices: where an edition writes two notes at once in one voice (the kern
    * encodings' split spines in 14 of the 48, Mutopia's extra voices on a staff in Contrapunctus 5-7),
@@ -159,6 +159,17 @@ export interface TouchFugue {
    * lines or fewer.
    */
   families?: Family[];
+}
+
+/**
+ * D2099: a repeated section's first ending where it is not the second, which the piece's own lines hold: what sounds from `from` to the section's
+ * end the first time, when the section comes again. `bandVoices` are one for one the piece's.
+ */
+export interface FirstEnding {
+  from: number;
+  voices: TouchNote[][];
+  bandVoices?: BandVoice[];
+  ornaments?: NonNullable<TouchFugue["ornaments"]>;
 }
 
 /** D363: a band-only voice: the notes a voice's divisi adds to its line, sounding as `of`. */

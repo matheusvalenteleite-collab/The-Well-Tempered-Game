@@ -77,6 +77,7 @@ import { SLIDE, SLIDE_CUE, type SlideMiss, slideReach } from "./slide-rule.ts";
 import { BOWED_SAMPLES } from "./slide-sound.ts";
 import { HARP_GLISS, harpDue, harpSpread } from "./harp-gliss.ts";
 import { harpRingEnds } from "../touch/harp-ring.ts";
+import { type Ending, endingNow, endingOf, setEnding, withFirstEnding } from "./game/first-endings.ts";
 import { between, glideAt } from "./drag.ts";
 import type { LensStats } from "./basics/lens.ts";
 import { repeatHalves } from "./echo.ts";
@@ -109,9 +110,10 @@ export class ProtoGame {
   /** The voices played: one, or two (TWO VOICES, one per thumb). The first's are also `voice`, `notes`, `moves`. */
   readonly tracks: Track[];
   readonly voice: number;
-  readonly notes: LaneNote[];
-  readonly moves: Move[];
-  readonly others: OtherNote[];
+  /** The first track's (D2099: a first ending changes them, first-endings.ts, as `others`, `shapes`, `ornaments` and `harpRing`). */
+  notes: LaneNote[];
+  moves: Move[];
+  others: OtherNote[];
   readonly start: number;
   readonly entry: number;
   readonly end: number;
@@ -197,9 +199,9 @@ export class ProtoGame {
   nextOther = 0;
   /** D2092: the doublings of the player's line due but its note not struck yet (indexes in `others`): sounded with the strike, dropped on a miss. `pass2`: due in a repeat whose first pass is not over. */
   doublingsDue: { k: number; pass2: boolean }[] = [];
-  readonly shapes: Shape[];
+  shapes: Shape[];
   /** D1880 (MECH.harpRing): where the band's harp rings past a written end, "voice:on" → its sounding end (ticks). */
-  readonly harpRing: Map<string, number>;
+  harpRing: Map<string, number>;
   held = new Map<number, Held>();
   rit: ReturnType<typeof ritard> = { warp: (t: number) => t, unwarp: (w: number) => w };
   /** D2097: `rit` without the piece's final slowing, and the tick that slowing begins at (Infinity: none). */
@@ -279,6 +281,10 @@ export class ProtoGame {
    * band, no subject effects, no click past a quiet count-in.
    */
   constructor(f: TouchFugue, voices: number | number[], from: number, proto: Proto, o: Options & { bpm: number; clock?: Clock }, chip: Chip) {
+    // D2099: the first endings of the sections that may be repeated, each made ready by a game of its own; before anything is set here, since a game also sets the sound for its piece.
+    if (MECH.repeat && !o.her && !o.demo)
+      for (const rp of o.repeat === undefined ? [] : Array.isArray(o.repeat) ? o.repeat : [o.repeat])
+        if (rp.first && rp.from >= from && (o.until === undefined || rp.to < o.until)) this.endings.push(endingOf(new ProtoGame(withFirstEnding(f, rp.first, rp.to), voices, from, proto, { ...o, repeat: undefined }, chip), rp, rp.first.from));
     this.f = f;
     // D1096: a big chorus is drawn in its families' colours (voice-inks.ts); any other piece in the voices' own.
     showFamilies(f.families);
@@ -2549,7 +2555,7 @@ export class ProtoGame {
     return { unison: { patch: PATCHES[u.patch], level: k.level, late: unisonLate(k, voice, tick), pan: to, ...(k.detune ? { detune: k.detune } : {}) } };
   }
   /** D205: the piece's ornaments ("voice:onset"), and each other voice's last note (for the snapped trill). */
-  readonly ornaments: Map<string, Ornament>;
+  ornaments: Map<string, Ornament>;
   lastOther = new Map<number, number>();
 
   /** D186: what the box draws of the player's playing: points, bursts, the zone. */
@@ -2669,8 +2675,23 @@ export class ProtoGame {
   rep: RepeatRun | null = null;
   /** D1085: the sections after the one in hand. */
   repQueue: { from: number; to: number }[] = [];
+  /** D2099: the first endings of this game's sections (first-endings.ts). */
+  readonly endings: Ending[] = [];
+  /** D2099: the note lists changed: what was worked out from them is worked out again. */
+  forgetLists() {
+    this.runsMemo = this.planMemo = this.marksMemo = null;
+    this.scaleMemo = this.cuesMemo = undefined;
+    this.leanMemo = [];
+    this.lanesMemo = [];
+    this.echoMemo = [];
+    this.repeatMemo = [];
+    this.readingMemo = null;
+  }
   newRepeatRun(rp: { from: number; to: number }): RepeatRun {
-    return { from: rp.from, to: rp.to, opens: this.slowsIn(rp) ? Math.max(rp.from, this.slowFrom - 2 * this.f.barTicks) : repeatOpensAt(this.f, rp), latched: false, pass: 1, seam: null, s1: null, notes: [], perf: null, levels: 0 };
+    const opens = this.slowsIn(rp) ? Math.max(rp.from, this.slowFrom - 2 * this.f.barTicks) : repeatOpensAt(this.f, rp);
+    // D2099: a bar and a beat before a first ending at the latest: the button is over a beat before it.
+    const e = this.endings.find((x) => x.from === rp.from && x.to === rp.to);
+    return { from: rp.from, to: rp.to, ...(e ? { first: true } : {}), opens: e ? Math.max(rp.from, Math.min(opens, e.at - this.beat - this.f.barTicks)) : opens, latched: false, pass: 1, seam: null, s1: null, notes: [], perf: null, levels: 0 };
   }
   /** D2097: the piece's final slowing falls in this section (its last). */
   private slowsIn(rp: { from: number; to: number }): boolean {
@@ -2690,7 +2711,9 @@ export class ProtoGame {
     if (!r) return -Infinity;
     // D2097: in the piece's last section, before the final slowing begins: pressed, the first pass goes on in time and only the repeat slows.
     const by = this.slowsIn(r) ? this.slowFrom : r.to;
-    return Math.min(this.slowsIn(r) ? by : r.to - this.beat, this.tickAt(this.timeAt(by) - this.lookS() - 0.05));
+    // D2099: and a beat before a first ending, which comes into its place as the button is pressed.
+    const e = endingNow(this)?.at ?? Infinity;
+    return Math.min(this.slowsIn(r) ? by : r.to - this.beat, e - this.beat, this.tickAt(this.timeAt(Math.min(by, e)) - this.lookS() - 0.05));
   }
   /** Which pass the repeat is in: 1 the first (or no repeat taken), 2 the repeated, 3 over (taken or not). 0: no repeat in this game. */
   get repeatPass(): number {
@@ -2704,6 +2727,8 @@ export class ProtoGame {
   repeatView(): RepeatView {
     const r = this.rep;
     if (!r || r.pass !== 1 || r.seam || this.pausedAt !== null) return "none";
+    // D2099: a recorded band has one ending only.
+    if ((this.recBand || this.prepLine) && endingNow(this)) return "none";
     const t = this.tickAt(this.chip.heard());
     if (t < r.opens || t >= this.repeatClosesAt()) return "none";
     return r.latched ? "latched" : "offered";
@@ -2719,6 +2744,7 @@ export class ProtoGame {
       else r.latched = false;
     } else r.latched = !r.latched;
     this.steady(r.latched && this.slowsIn(r));
+    setEnding(this, r.latched);
     return true;
   }
   /** D2097: the clock with the piece's final slowing, or without it: alike up to where it begins, so swapped before then nothing jumps. */

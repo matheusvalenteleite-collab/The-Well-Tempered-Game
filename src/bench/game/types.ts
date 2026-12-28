@@ -39,6 +39,8 @@ export const BT_LATE_MS = 25;
 export interface RepeatRun {
   from: number;
   to: number;
+  /** D2099: the section has a first ending of its own (first-endings.ts). */
+  first?: boolean;
   opens: number;
   latched: boolean;
   pass: 1 | 2 | 3;

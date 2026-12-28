@@ -28,6 +28,7 @@ import { applyPrintEdits, readPrintEdits } from "./print-edits.ts";
 import { TPQ } from "../../src/wtc/kern.ts";
 import { BIG_CHORUS, familiesOf } from "../../src/touch/families.ts";
 import type { WtcPiece } from "../../src/wtc/corpus.ts";
+import type { FirstEnding } from "../../src/touch/fugue.ts";
 import { findEntriesByHead, findTransformed, line, subjectAndAnswer, type Note as Line } from "../../src/wtc/fugue.ts";
 import { readMidi } from "./midi.ts";
 import { hyphensOf, readMusicXml, type XmlPart, type XmlRead, type XmlScore } from "./musicxml.ts";
@@ -106,6 +107,13 @@ interface Spec {
    * the section's last bar holds at its end (the repeat goes back before it). Stored in the piece as `repeats`, in ticks.
    */
   repeats?: { fromBar: number; toBar: number; upbeat?: number; fromUpbeat?: boolean }[];
+  /**
+   * D2099: a repeated section whose first time through ends in other notes (its first ending, "1."): the file's measure for the first time (`use`) in place
+   * of the one the piece holds (`of`, the second ending). Stored in the piece as the section's `first`.
+   */
+  firstEndings?: { repeat: number; use: number; of: number }[];
+  /** D2099: used by `build` alone, to read a first ending: the file's measure `of` holds what its measure `use` does, up to the next section's upbeat (ticks). */
+  xmlSplice?: { use: number; of: number; upbeat: number };
   /** D964: the file read transposed (the PDMX Musical Offering is written a semitone low, to sound at A = 415 Hz). */
   xmlTranspose?: { chromatic: number; diatonic: number };
   /** D1087: kuwitt's Mass: invisible notes read as rests, each part's own transposition applied (musicxml.ts XmlRead). */
@@ -1885,6 +1893,10 @@ const SUITE_METERS: Record<string, { bar: number; meter: string }[]> = {
   "bwv828-1": [{ bar: 1, meter: "2/2" }, { bar: 36, meter: "9/8" }],
   "bwv826-1": [{ bar: 1, meter: "4/4" }, { bar: 30, meter: "3/4" }],
 };
+/** D2099: the first endings the print writes otherwise than the second (Gavotte I: the bass falls back to G minor, C B flat A, where the second time it climbs on, F G A). */
+const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
+  "bwv808-5": [{ repeat: 0, use: 385, of: 393 }],
+};
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -1907,6 +1919,7 @@ const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   keepOrnaments: true,
   ...(existsSync(`${SRC}bach-${r.bwv}/signs/print/edits.tsv`) ? { printEdits: true as const, bandOrnaments: true as const } : {}),
   ...(r.repeats.length ? { repeats: r.repeats } : {}),
+  ...(SUITE_FIRST_ENDINGS[r.id] ? { firstEndings: SUITE_FIRST_ENDINGS[r.id] } : {}),
   ...(SUITE_METERS[r.id] ? { meters: SUITE_METERS[r.id] } : {}),
   voiceNames: SUITE_SPLIT[r.id]?.names ?? r.voiceNames,
   playable: SUITE_SPLIT[r.id]?.playable ?? (SUITE_SPLIT[r.id]?.names ?? r.voices).map((_, i) => i),
@@ -4099,6 +4112,22 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   }
   let graces: (XmlPart["graces"][number] & { host?: string })[] = keptParts.flatMap((pi) => x.parts[pi].graces);
   let fileSigns = keptParts.flatMap((pi) => x.parts[pi].ornaments);
+  if (s.xmlSplice) {
+    if (s.signsFrom) throw new Error(`${s.id}: a first ending with signs put in from a second file`);
+    const [use, of] = [x.measures[s.xmlSplice.use - 1].on, x.measures[s.xmlSplice.of - 1].on];
+    const span = (x.measures[s.xmlSplice.of]?.on ?? x.length) - of - s.xmlSplice.upbeat;
+    const kept = (on: number) => on < of || on >= of + span;
+    const lent = (on: number) => on >= use && on < use + span;
+    const notes = part.filter((n) => lent(n[0])).map((n) => {
+      const m = [n[0] - use + of, ...n.slice(1)] as unknown as typeof n;
+      partOf.set(m, partOf.get(n)!);
+      return m;
+    });
+    part = [...part.filter((n) => kept(n[0])), ...notes].sort((p, q) => p[0] - q[0]);
+    const moved = <T extends { on: number }>(l: T[]): T[] => [...l.filter((o) => kept(o.on)), ...l.filter((o) => lent(o.on)).map((o) => ({ ...o, on: o.on - use + of }))].sort((p, q) => p.on - q.on);
+    graces = moved(graces);
+    fileSigns = moved(fileSigns);
+  }
   // D2096: the print's readings of this movement (Spec.printEdits), before the notes are read into voices.
   if (s.printEdits) {
     if (!s.xmlByIndex || !s.xmlPrint) throw new Error(`${s.id}: printEdits wants bars counted as in the print`);
@@ -5172,6 +5201,14 @@ export function lastRepeatEnd(from: number, length: number, barTicks: number, vo
 }
 
 export function build(s0: Spec) {
+  const built = buildOnce(s0);
+  for (const e of s0.firstEndings ?? []) {
+    const rp = built.f.repeats![e.repeat];
+    (rp as { first?: FirstEnding }).first = firstEnding(built.f, buildOnce({ ...s0, firstEndings: undefined, xmlSplice: { use: e.use, of: e.of, upbeat: s0.repeats![e.repeat].upbeat ?? 0 } }).f, rp);
+  }
+  return built;
+}
+function buildOnce(s0: Spec) {
   const rs = RESPLIT[s0.id];
   const s: Spec = rs && !RESPLIT_PROBE.off ? { ...s0, voiceNames: rs.names, playable: rs.playable, defaultVoice: rs.defaultVoice } : s0;
   const r = s0.xml ? readXmlPiece(s0) : readPiece(s0);
@@ -5302,6 +5339,27 @@ export function build(s0: Spec) {
   if (s.reed16 !== undefined) band.push({ of: s.reed16, notes: r.voices[s.reed16].filter((n) => n[2] - 12 >= 24).map((n) => [n[0], n[1], n[2] - 12, n[3] - 7] as Note), as: { seat: f.voices.length + (s.doublings?.length ?? 0), gain: 1 } });
   const g = ornaments.length ? { ...f, ornaments } : f;
   return { f: band.length ? { ...g, bandVoices: band } : g, agree: r.agree, unplayed: r.unplayed ?? [], ornLost: (r.orn?.length ?? 0) - ornaments.length };
+}
+
+type Built = ReturnType<typeof buildOnce>["f"] & { ornaments?: NonNullable<FirstEnding["ornaments"]>; bandVoices?: NonNullable<FirstEnding["bandVoices"]> };
+/** D2099: what a section's first ending writes, from the first note that differs from the second ending to the section's end. The two builds must be the same everywhere else. */
+function firstEnding(second: Built, first: Built, rp: { from: number; to: number }): FirstEnding {
+  const lines = (f: Built) => [...f.voices, ...(f.bandVoices ?? []).map((b) => b.notes)];
+  const [p, q] = [lines(first), lines(second)];
+  if (p.length !== q.length || (first.bandVoices ?? []).some((b, i) => b.of !== second.bandVoices![i].of)) throw new Error(`${second.id}: the first ending has other voices`);
+  const key = (n: Note) => n.slice(0, 3).join(":");
+  const odd = p.flatMap((v, i) => [...v.filter((n) => !q[i].some((m) => key(m) === key(n))), ...q[i].filter((n) => !v.some((m) => key(m) === key(n)))]).map((n) => n[0]);
+  if (!odd.length) throw new Error(`${second.id}: a first ending the same as the second`);
+  const from = Math.min(...odd);
+  if (from < rp.to - 2 * second.barTicks || Math.max(...odd) >= rp.to) throw new Error(`${second.id}: the first ending differs outside its bars`);
+  const inside = (n: { 0: number }) => n[0] >= from && n[0] < rp.to;
+  const signs = (f: Built) => (f.ornaments ?? []).filter((o) => o[1] >= from && o[1] < rp.to);
+  return {
+    from,
+    voices: first.voices.map((v) => v.filter(inside)),
+    ...(first.bandVoices ? { bandVoices: first.bandVoices.map((b) => ({ ...b, notes: b.notes.filter(inside), ...(b.orn ? { orn: b.orn.filter((o) => o[0] >= from && o[0] < rp.to) } : {}) })) } : {}),
+    ...(signs(first).length ? { ornaments: signs(first) } : {}),
+  };
 }
 
 // --- Write ------------------------------------------------------------------------------------------

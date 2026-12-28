@@ -969,7 +969,13 @@ export function BenchApp() {
     // D399: the opening narrowed only if its way back out falls at a seam of the player's line.
     const zoomer = new BoxZoom(box.plan, prac ? prac.from : from, b.ticks, box.on, tpsFrom, aheadTicks);
     // D2097: the box's lists, the section laid again round its repeat sign while a repeat is taken.
-    const rounds = new RepeatDraw({ ...marks, notes: lsNotes, others: lsOthers, arrows });
+    // D2099: with a first ending in place, the lists as the game has them (its written ornaments signed as the piece's are).
+    const rounds = new RepeatDraw({ ...marks, notes: lsNotes, others: lsOthers, arrows }, () => ({
+      notes: g.notes,
+      others: g.others,
+      arrows: proto.id === "arrows" ? g.moves.map(arrowOf) : g.cues,
+      ornaments: new Map([...g.ornaments].map(([k, o]) => [k, marks.ornaments.get(k) ?? ornamentMark(o)])),
+    }));
     let raf = 0;
     const loop = () => {
       rec?.frame();

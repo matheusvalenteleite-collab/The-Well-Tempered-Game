@@ -9,13 +9,15 @@
  *
  * This file holds the sections a piece has and the pure window arithmetic; the jump is in proto-game.ts.
  */
-import { barAt, barStart, beatOf, type TouchFugue } from "../touch/fugue.ts";
+import { barAt, barStart, beatOf, type FirstEnding, type TouchFugue } from "../touch/fugue.ts";
 import { MECH } from "./mechanics.ts";
 
 /** A section that may be repeated: ticks, from its first bar's start to the start of the bar after its last (the repeat sign). */
 export interface RepeatSection {
   from: number;
   to: number;
+  /** D2099: how it ends the first time, where that is written apart. */
+  first?: FirstEnding;
 }
 
 /** Made-up sections, for the tests alone (they fill it; empty in the game). Bars as the print numbers them, `toBar` the last bar inside the section. */
@@ -30,7 +32,7 @@ export function repeatSectionsOf(f: TouchFugue): RepeatSection[] {
   if (!MECH.repeat) return [];
   const t = TEST_REPEATS[f.id];
   const own = f.repeats ?? (t ? [{ fromBar: t.fromBar, toBar: t.toBar, from: barStart(f, t.fromBar), to: barStart(f, t.toBar + 1) }] : []);
-  return own.filter((r) => r.to > r.from && r.to <= f.length + beatOf(f).ticks).map((r) => ({ from: r.from, to: r.to }));
+  return own.filter((r) => r.to > r.from && r.to <= f.length + beatOf(f).ticks).map((r) => ({ from: r.from, to: r.to, ...(r.first ? { first: r.first } : {}) }));
 }
 
 /** The first section this piece repeats, or undefined: none unless MECH.repeat. */

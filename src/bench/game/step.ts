@@ -1,4 +1,5 @@
 /** The game's frame step and the sweep of missed notes. Moved out of ProtoGame (proto-game.ts) as functions of the engine (code audit, Phase 2, D1145): each body as before, `this` written `self`; the method a one-line call. */
+import { endingsBack } from "./first-endings.ts";
 import { mixerActive } from "../../touch/chip/mixer.ts";
 import { beatOf, inBar, meterAt } from "../../touch/fugue.ts";
 import { fillsFor } from "../../touch/jazz-drums.ts";
@@ -498,6 +499,7 @@ export function step(self: ProtoGame): boolean {
   if (self.o.fail && self.crowd <= 0 && self.failedAt === null) {
     // D1081: lost in a repeat's second pass: the grade is the first pass's, the rest of the piece unplayed.
     self.failedAt = self.rep?.pass === 2 ? self.repeatSettle(true) : self.now;
+    endingsBack(self);
     self.stopAll();
     return true;
   }
@@ -509,6 +511,7 @@ export function step(self: ProtoGame): boolean {
   // D293: the zones are seen, not heard (the room, the drive: a change of sound earned by playing).
   if (self.now > self.end) {
     self.stopAll();
+    endingsBack(self);
     return true;
   }
   return false;
