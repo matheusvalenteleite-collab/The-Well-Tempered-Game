@@ -3,7 +3,7 @@
 Fetched 5 December 2026 from PDMX (the public MuseScore dataset, Zenodo 10.5281/zenodo.15571083), in `pdmx/`:
 the `.mxl` file and its `.metadata.json`. Read by `tools/touch/more-bach.ts` (`TRIO_SONATAS_PDMX`) into
 `data/touch/more-bach.json`, shown only in the developer view's MORE tab, section TRIO SONATA 1 (D1701), as `bwv525-1`, `-2`, `-3`.
-**Provisional until checked against the print.**
+**Ornaments checked against the print (below); the notes provisional until checked too.**
 
 | game id | movement | MuseScore score | licence |
 |---|---|---|---|
@@ -22,8 +22,13 @@ notes, which the reader joins). No note added.
 - The Allegro I opens with the left hand and pedal alone (the right hand rests two bars).
 
 ## Checked against
-Nothing yet: no second independent witness found (PDMX has only this uploader's three scores; kernscores, Bach Digital and
+The ornaments: the print (below). The notes: nothing yet, no second independent witness found (PDMX has only this uploader's three scores; kernscores, Bach Digital and
 MuseScore are unreachable from here). The bar count of I (58) is that of the file and should be set beside the print.
 
 ## Where II's first repeat begins (28 Dec 2026, D2097)
 Bar 1 of the file holds only the upbeat quaver, so the repeat goes back to that quaver, not to the rests before it: the game's sections are bars 2-13 with their upbeat, and 14-30.
+
+## Ornaments read against the print (28 December 2026, D2109)
+Every ornament sign and small note of the three movements was read by eye, bar by bar, against the Bach-Gesellschaft edition, vol. 15 (archive.org scan). What
+differs is in `print-signs.tsv`: signs the print has and the file lacks are now in the game; signs the file has beyond the print stay, listed there.
+The notes themselves were not read systematically, only where a sign stands.

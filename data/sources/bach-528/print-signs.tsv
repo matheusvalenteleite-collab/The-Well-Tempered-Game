@@ -1,0 +1,20 @@
+# BWV 528: ornament signs read by eye from the Bach-Gesellschaft print, vol. 15 (archive.org scan, PDF page = printed page + 36), 28 December 2026 (D2109). Only signs and small notes were read, not every note. Every sign not listed here is the same in the print and in the game. An empty hand or note: the reading noted the bar only. Bars as the source file counts them.
+movement	bar	hand	at	note	game has	why
+1	4	L		C#4	as the file	kept: the file has it, the print does not
+2	4				as the file	kept: the file has it, the print does not
+2	8				as the file	kept: the file has it, the print does not
+2	10	R, L		F4, Ab4	as the file	kept: the file has it, the print does not
+2	14	R		C#5	as the file	kept: the file has it, the print does not
+2	31				as the file	kept: the file has it, the print does not
+2	38	L	3/4	G4	T	changed to follow the print
+2	39	L	0	F#4	T	changed to follow the print
+2	39	L	1/4	E4	T	changed to follow the print
+2	39	L	1/2	D4	W	changed to follow the print
+2	39	L	3/4	C4	W	changed to follow the print
+2	42	R		C#5	as the file	kept: the file has it, the print does not
+2	44	L		C#5	as the file	kept: the file has it, the print does not
+2	45				as the file	kept: the file has it, the print does not
+3	57	L		Ab4	as the file	kept: the file has it, the print does not
+3	89	R		A4	as the file	kept: the file has it, the print does not
+3	91	R, L		F#4, Eb4	as the file	kept: the file has it, the print does not
+3	94	L		A3	as the file	kept: the file has it, the print does not

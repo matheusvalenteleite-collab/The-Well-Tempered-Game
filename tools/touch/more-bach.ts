@@ -3679,6 +3679,81 @@ const OVERTURE_831: Spec[] = [
  * organ's own sound (chamberOrgan, the existing default: nothing for the owner to hear first). PROVISIONAL UNTIL THE ORNAMENT CHECK: the credit says so.
  */
 const ORGAN_THREE = ["Right hand", "Left hand", "Pedal"];
+/**
+ * D2109: the trio sonatas' ornament signs read against the Bach-Gesellschaft print (vol. 15, pp. 3-78), bar by bar: the signs it has and the files lack,
+ * and three graces of the Tobis files that it lacks and no player could mean (removed). Signs the files have beyond the print stay (data/sources/bach-52x/print-signs.tsv).
+ * voice 0 right hand, 1 left hand, 2 pedal; `at` a fraction of a whole note from the bar's start.
+ */
+const TRIO_SIGNS: Record<string, NonNullable<Spec["ornFixes"]>> = {
+  "525/1": [
+    { voice: 0, bar: 4, at: "3/8", pitch: "Eb5", signs: "W" },
+    { voice: 0, bar: 58, at: "1/2", pitch: "Eb5", graces: ["QD5"] },
+    { voice: 1, bar: 58, at: "1/2", pitch: "G4", graces: ["QAb4"] },
+  ],
+  "525/2": [
+    { voice: 0, bar: 2, at: "1/4", pitch: "Eb5", signs: "L" },
+    { voice: 0, bar: 2, at: "3/8", pitch: "D5", graces: ["QEb5"] },
+    { voice: 1, bar: 4, at: "1/4", pitch: "Bb4", signs: "L" },
+    { voice: 0, bar: 24, at: "3/8", pitch: "D5", graces: ["QEb5"] },
+  ],
+  // In brackets in the print: the editor's own.
+  "525/3": [{ voice: 0, bar: 63, at: "1/2", pitch: "D5", signs: "W" }],
+  "526/1": [
+    { voice: 0, bar: 17, at: "3/4", pitch: "F5", signs: "W" },
+    { voice: 1, bar: 17, at: "3/4", pitch: "Ab4", signs: "W" },
+    { voice: 0, bar: 21, at: "0", pitch: "B4", signs: "T" },
+    { voice: 2, bar: 30, at: "5/8", pitch: "C3", graces: [] },
+    { voice: 1, bar: 67, at: "1/2", pitch: "Bb4", signs: "T" },
+    { voice: 1, bar: 68, at: "0", pitch: "B4", signs: "T" },
+    { voice: 0, bar: 69, at: "0", pitch: "E5", signs: "T" },
+    { voice: 0, bar: 69, at: "1/2", pitch: "F5", signs: "T" },
+    { voice: 0, bar: 70, at: "0", pitch: "F#5", signs: "T" },
+  ],
+  "526/3": [{ voice: 0, bar: 141, at: "0", pitch: "Ab4", signs: "T" }],
+  // Bars as the file and the print count them (2/4; the game joins them in pairs afterwards).
+  "527/1": [
+    { voice: 1, bar: 9, at: "1/4", pitch: "A4", signs: "W" },
+    { voice: 0, bar: 33, at: "1/4", pitch: "D5", signs: "W" },
+    { voice: 1, bar: 87, at: "0", pitch: "D4", signs: "W" },
+    { voice: 0, bar: 103, at: "3/16", pitch: "G4", graces: [] },
+    { voice: 2, bar: 111, at: "0", pitch: "Bb2", signs: "T" },
+    { voice: 1, bar: 121, at: "1/4", pitch: "A4", signs: "W" },
+    { voice: 0, bar: 145, at: "1/4", pitch: "D5", signs: "W" },
+  ],
+  "527/2": [
+    { voice: 1, bar: 2, at: "1/2", pitch: "F4", signs: "M" },
+    { voice: 0, bar: 11, at: "1/2", pitch: "C5", signs: "M" },
+    // A wavy line entered by a hook from below (Bach's Doppelt-Cadence).
+    { voice: 0, bar: 12, at: "0", pitch: "F#5", signs: "D" },
+    { voice: 1, bar: 13, at: "0", pitch: "G#4", signs: "D" },
+    { voice: 0, bar: 13, at: "0", pitch: "D5", signs: "W" },
+    { voice: 1, bar: 18, at: "1/2", pitch: "F4", signs: "W" },
+    { voice: 0, bar: 19, at: "1/8", pitch: "Bb4", signs: "W" },
+    { voice: 0, bar: 21, at: "3/8", pitch: "E5", signs: "W" },
+    { voice: 1, bar: 33, at: "3/8", pitch: "Bb3", signs: "W" },
+    { voice: 1, bar: 33, at: "1/2", pitch: "A3", signs: "" },
+    { voice: 1, bar: 34, at: "3/8", pitch: "Bb3", signs: "W" },
+    { voice: 1, bar: 34, at: "1/2", pitch: "A3", signs: "" },
+  ],
+  "527/3": [{ voice: 0, bar: 143, at: "1/4", pitch: "A4", signs: "TR" }],
+  // The long wavy line over the suspensions from bar 38's third quarter, and the two short signs it ends with.
+  "528/2": [
+    { voice: 1, bar: 38, at: "3/4", pitch: "G4", signs: "T" },
+    { voice: 1, bar: 39, at: "0", pitch: "F#4", signs: "T" },
+    { voice: 1, bar: 39, at: "1/4", pitch: "E4", signs: "T" },
+    { voice: 1, bar: 39, at: "1/2", pitch: "D4", signs: "W" },
+    { voice: 1, bar: 39, at: "3/4", pitch: "C4", signs: "W" },
+  ],
+  "529/2": [{ voice: 1, bar: 53, at: "5/8", pitch: "D#4", signs: "T" }],
+  "530/2": [{ voice: 1, bar: 24, at: "0", pitch: "C#5", signs: "T" }],
+  "530/3": [
+    { voice: 2, bar: 12, at: "7/8", pitch: "D3", graces: [] },
+    { voice: 0, bar: 54, at: "3/4", pitch: "F#5", signs: "T" },
+    { voice: 1, bar: 58, at: "1/4", pitch: "F#4", signs: "T" },
+    { voice: 0, bar: 59, at: "3/4", pitch: "C#5", signs: "T" },
+  ],
+};
+const trioSigns = (bwv: string): Partial<Spec> => (TRIO_SIGNS[bwv] ? { ornFixes: TRIO_SIGNS[bwv] } : {});
 const TRIO_SONATAS_MUTOPIA: Spec[] = [
   ...(
     [
@@ -3704,9 +3779,10 @@ const TRIO_SONATAS_MUTOPIA: Spec[] = [
     // The Adagio is four bars of 4/4, the Vivace 3/4 from bar 5 (the print's own change: \\time 3/4).
     ...(i === 0 ? { meters: [{ bar: 1, meter: "4/4" }, { bar: 5, meter: "3/4" }] } : {}),
     voiceNames: ORGAN_THREE,
+    ...trioSigns(`528/${i + 1}`),
     entries: false,
     keepOrnaments: true,
-    credit: "MUTOPIA PROJECT · TYPESET FROM THE NEUE BACH-AUSGABE (BA 5057) · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+    credit: "MUTOPIA PROJECT · TYPESET FROM THE NEUE BACH-AUSGABE (BA 5057) · PUBLIC DOMAIN · ORNAMENTS CHECKED AGAINST THE PRINT · NOTES PROVISIONAL",
   })),
   ...(
     [
@@ -3730,9 +3806,10 @@ const TRIO_SONATAS_MUTOPIA: Spec[] = [
     mid,
     lyVoices: [r, l, p],
     voiceNames: ORGAN_THREE,
+    ...trioSigns(`529/${i + 1}`),
     entries: false,
     keepOrnaments: true,
-    credit: "MUTOPIA PROJECT · TYPESET FROM THE EDITION PETERS 8656 · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
+    credit: "MUTOPIA PROJECT · TYPESET FROM THE EDITION PETERS 8656 · PUBLIC DOMAIN · ORNAMENTS CHECKED AGAINST THE PRINT · NOTES PROVISIONAL",
   })),
 ];
 const TRIO_SONATAS_PDMX: Spec[] = [
@@ -3760,10 +3837,11 @@ const TRIO_SONATAS_PDMX: Spec[] = [
     // The file's own repeat signs: II bars 1-13 (bar 1 holds only the upbeat quaver: D2097, the repeat goes back to it, not to the rests before it) and 14-30 (bar 14 is the second half's upbeat, a bar of its own in the file), III bars 1-32 and 33-64; I has none.
     ...(i === 1 ? { repeats: [{ fromBar: 2, toBar: 13, upbeat: 960, fromUpbeat: true }, { fromBar: 14, toBar: 30 }] } : i === 2 ? { repeats: [{ fromBar: 1, toBar: 32 }, { fromBar: 33, toBar: 64 }] } : {}),
     voiceNames: ORGAN_THREE,
+    ...trioSigns(`525/${i + 1}`),
     entries: false,
     keepOrnaments: true,
     xmlOrnaments: true,
-    credit: "PDMX · MUSESCORE USER (SCORES 115160, 115448, 115603) · PUBLIC DOMAIN · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+    credit: "PDMX · MUSESCORE USER (SCORES 115160, 115448, 115603) · PUBLIC DOMAIN · ORNAMENTS CHECKED AGAINST THE PRINT · NOTES PROVISIONAL",
   })),
 ];
 const TRIO_SONATAS_1039: Spec[] = [
@@ -3855,7 +3933,8 @@ const TOBIS_SHAPE: Record<string, Partial<Spec>> = {
   "526/1": { xmlRanges: [[1, 78]] },
   "526/2": { xmlRanges: [[1, 48]] },
   "526/3": { xmlRanges: [[1, 172]] },
-  "527/1": { xmlRanges: [[1, 160]], pairBars: true },
+  // D2109: the short trill on a tied-in note (print bars 9 and 121): the file has the sign there too; the note is struck again for it, as in bars 1 and 113.
+  "527/1": { xmlRanges: [[1, 160]], pairBars: true, fixes: [{ voice: 1, bar: 9, at: "1/4", from: "A4", strike: true }, { voice: 1, bar: 121, at: "1/4", from: "A4", strike: true }] },
   "527/2": { xmlByIndex: true, xmlRanges: [[1, 7], [9, 34]], repeats: [{ fromBar: 10, toBar: 33 }] },
   "527/3": { xmlRanges: [[1, 180]] },
   "530/1": { xmlRanges: [[1, 180]], pairBars: true },
@@ -3886,10 +3965,11 @@ const TRIO_SONATAS_TOBIS: Spec[] = [
       xmlParts: [0, 1],
       xmlVoices: ["0:1:1", "0:2:2", "1:1:1"],
       ...TOBIS_SHAPE[`${bwv}/${i + 1}`],
+      ...trioSigns(`${bwv}/${i + 1}`),
       voiceNames: ORGAN_THREE,
       entries: false,
       keepOrnaments: true,
-      credit: "TOBIS NOTENARCHIV · CC BY-NC 4.0 · PROVISIONAL UNTIL CHECKED AGAINST THE PRINT",
+      credit: "TOBIS NOTENARCHIV · CC BY-NC 4.0 · ORNAMENTS CHECKED AGAINST THE PRINT · NOTES PROVISIONAL",
     })),
   ),
 ];

@@ -29,7 +29,7 @@ test("D1700: MORE-only, provisional, three voices (hands and pedal)", () => {
   for (const id of Object.values(WORKS).flat()) {
     const f = fugueById(id);
     assert.equal(liteTabOf(id), "MORE", id);
-    assert.match(f.credit!, /PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK/, id);
+    assert.match(f.credit!, /PUBLIC DOMAIN · ORNAMENTS CHECKED AGAINST THE PRINT · NOTES PROVISIONAL/, id);
     assert.match(f.title, /^Trio Sonata No\. [45] in /, id);
     assert.equal(f.voices.length, 3, id);
   }
@@ -51,7 +51,7 @@ test("D1700: source folders carry their terms", () => {
 
 /** D1701, D1702: BWV 525 and 1039 from PDMX (public domain, CC0). Notes of the file at import (rests and graces out, ties joined by the reader). */
 const PDMX: Record<string, { ids: string[]; notes: number[]; credit: RegExp }> = {
-  "525": { ids: ["bwv525-1", "bwv525-2", "bwv525-3"], notes: [1540, 1042, 1208], credit: /PUBLIC DOMAIN · PROVISIONAL/ },
+  "525": { ids: ["bwv525-1", "bwv525-2", "bwv525-3"], notes: [1540, 1042, 1208], credit: /PUBLIC DOMAIN · ORNAMENTS CHECKED/ },
   "1039": { ids: ["bwv1039-1", "bwv1039-2", "bwv1039-3", "bwv1039-4"], notes: [998, 2175, 497, 2074], credit: /CC0 · PROVISIONAL/ },
 };
 
@@ -81,7 +81,8 @@ test("D1701: BWV 525's repeats and bar counts", () => {
 /** D1703: BWV 526, 527, 530 from the Tobis Notenarchiv (CC BY-NC 4.0). Notes of the file at import (rests and graces out, ties joined), the first endings the game leaves out not counted. */
 const TOBIS: Record<string, { ids: string[]; notes: number[] }> = {
   "526": { ids: ["bwv526-1", "bwv526-2", "bwv526-3"], notes: [2019, 899, 2182] },
-  "527": { ids: ["bwv527-1", "bwv527-2", "bwv527-3"], notes: [2097, 728, 2212] },
+  // D2109: 527-I has two tied-in notes struck again for the trill the print sets on them (2097 notes in the file).
+  "527": { ids: ["bwv527-1", "bwv527-2", "bwv527-3"], notes: [2097 + 2, 728, 2212] },
   "530": { ids: ["bwv530-1", "bwv530-2", "bwv530-3"], notes: [2337, 864, 2060] },
 };
 
@@ -92,7 +93,7 @@ test("D1703: BWV 526, 527 and 530 are shelves in order, MORE-only, provisional, 
     w.ids.forEach((id, i) => {
       const f = fugueById(id);
       assert.equal(liteTabOf(id), "MORE", id);
-      assert.match(f.credit!, /CC BY-NC 4\.0 · PROVISIONAL/, id);
+      assert.match(f.credit!, /CC BY-NC 4\.0 · ORNAMENTS CHECKED AGAINST THE PRINT · NOTES PROVISIONAL/, id);
       assert.equal(f.voices.length, 3, id);
       assert.equal(total(f), w.notes[i], id);
     });

@@ -1,0 +1,31 @@
+# BWV 530: ornament signs read by eye from the Bach-Gesellschaft print, vol. 15 (archive.org scan, PDF page = printed page + 36), 28 December 2026 (D2109). Only signs and small notes were read, not every note. Every sign not listed here is the same in the print and in the game. An empty hand or note: the reading noted the bar only. Bars as the source file counts them.
+movement	bar	hand	at	note	game has	why
+1	19				as the file	kept: the print has a short sign, the file a long trill
+1	179				as the file	kept: the print has a short sign, the file a long trill
+2	1	R		E5 small note	as the file	kept: the file has it, the print does not
+2	3	R		D5 small note	as the file	kept: the file has it, the print does not
+2	5	L		B4 small note	as the file	kept: the file has it, the print does not
+2	7	L		A4 small note	as the file	kept: the file has it, the print does not
+2	11	R, L		with a small note B4	as the file	kept: the file has it, the print does not
+2	13	R		B4	as the file	kept: the file has it, the print does not
+2	16	R, L		Bb4, C#4	as the file	kept: the file has it, the print does not
+2	23	R		Ab4	as the file	kept: the print has a short sign, the file a long trill
+2	24	L	0	C#5	T	changed to follow the print
+2	25	L		Ab4	as the file	kept: the file has it, the print does not
+2	27	L		F4	as the file	kept: the file has it, the print does not
+2	35	R, L		F5, D4	as the file	kept: the file has it, the print does not
+2	36			A5, C5, G5	as the file	kept: the file has it, the print does not
+2	37	R, L		G4, E4	as the file	kept: the file has it, the print does not
+2	40	R, L		F#4, Eb4	as the file	kept: the file has it, the print does not
+3	12	P	7/8	D3	no small note	the file has a small note here; the print has none; removed
+3	33	R		B4	as the file	kept: the file has it, the print does not
+3	33	L		E5	as the file	kept: the file has it, the print does not
+3	34	R		E5	as the file	kept: the file has it, the print does not
+3	53	R		D5, E5	as the file	kept: the file has it, the print does not
+3	54	R	3/4	F#5	T	changed to follow the print
+3	58	L	1/4	F#4	T	changed to follow the print
+3	58	R		A4	as the file	kept: the file has it, the print does not
+3	59	R	3/4	C#5	T	changed to follow the print
+3	59	L		E4	as the file	kept: the file has it, the print does not
+3	73	R		A4	as the file	kept: the file has it, the print does not
+3	74	L		A4	as the file	kept: the file has it, the print does not

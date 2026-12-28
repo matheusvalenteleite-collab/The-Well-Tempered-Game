@@ -1,0 +1,10 @@
+# BWV 525: ornament signs read by eye from the Bach-Gesellschaft print, vol. 15 (archive.org scan, PDF page = printed page + 36), 28 December 2026 (D2109). Only signs and small notes were read, not every note. Every sign not listed here is the same in the print and in the game. An empty hand or note: the reading noted the bar only. Bars as the source file counts them.
+movement	bar	hand	at	note	game has	why
+1	4	R	3/8	Eb5	W	changed to follow the print
+1	58	R	1/2	Eb5	small note D5	changed to follow the print
+1	58	L	1/2	G4	small note Ab4	changed to follow the print
+2	2	R	1/4	Eb5	L	changed to follow the print
+2	2	R	3/8	D5	small note Eb5	changed to follow the print
+2	4	L	1/4	Bb4	L	changed to follow the print
+2	24	R	3/8	D5	small note Eb5	changed to follow the print
+3	63	R	1/2	D5	W	changed to follow the print, where the sign is in brackets (the editor's own)
