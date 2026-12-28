@@ -13,14 +13,14 @@ The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it r
 - Step 1, make it safe: done 28 Dec. The mark is branch `claude/mark-clean-start-2026-12-28` (never push to it or delete it); the comparison is `tools/reference/`.
 - Step 2, the full audit: done 28 Dec. docs/audits/CLEAN-AUDIT.md. He accepted its removals table, A to G (D2064); carried out in step 6, not before.
 - Step 3, what "finished" means: done 28 Dec. docs/FINISHED.md, accepted by him (D2067); everything by Bach stays, with a front shelf he chooses (D2065).
-- **Step 4, close what is nearly done: open.** In: the listening checker, BACH BRASS's stray low note (D2069), the four balance changes (D2070), the Four Duets' printed ornaments (D2071). Next: organ-trills-import-tempi, then the rest of section 0.A, one at a time. Not deployed yet.
+- **Step 4, close what is nearly done: open.** In: the listening checker, BACH BRASS's stray low note (D2069), the four balance changes (D2070), the Four Duets' printed ornaments (D2071), six organ trills and the 7 Dec imports' tempi (D2072, D2073). Next: brandenburg2-trumpet, then the rest of section 0.A, one at a time. Not deployed yet.
 
 ## 0. Where work stopped, 7 Dec 2026 (start here when the owner resumes)
 
 The owner, 7 Dec: "Pause all work on the game for now." Nothing is running. His answers of that day, word for word, and the full queue: docs/owner/ANSWERS-7DEC-2026.md. This block wins over older lines below. Remove each line once done.
 
 **A. Built and heard by him, not yet in the game** (branches claude/...; merge one at a time with the full tier; no new listening needed unless noted):
-- organ-trills-import-tempi, brandenburg2-trumpet, organ-data-fixes, print-articulation-trial ("all B versions were improvements").
+- brandenburg2-trumpet, organ-data-fixes, print-articulation-trial ("all B versions were improvements").
 - piano-layers-release: B2 ("I will trust you if you think this is an improvement"; the last session chose B2). orchestra-organ-steal: he asked for "a quick internal check" first, no new page.
 - harpsichord-strike-variation: he heard it as "subtle improvements but very subtle, almost inaudible"; no explicit yes, so ask before merging.
 - Not accepted as they stand: picker-bass-refit (DETROIT TECHNO, MINIMAL and ORCHESTRA ORGAN fine; BERLIN MINIMAL "too dirty/distorted"; an extension to more sounds stopped half-way), classic-chip-gentler (likes SOFT, wants an in-between, or harshness as something the play changes), guitar-bass-refit (unheard).
@@ -28,6 +28,7 @@ The owner, 7 Dec: "Pause all work on the game for now." Nothing is running. His 
 **B. Two questions still open with him:** (1) may a rhythm guitar re-strike notes the voices already hold (new strokes, no new pitches), or is that adding notes? (2) restart the harpsichord room page (it stopped half-way), now with the old-against-new harpsichord clip he asked for?
 
 **C. What he asked for next, sound**
+- **BWV 999 needs a plucked sound** (he heard its tempo clip 7 Dec: "it currently sounds like a bowed instrument instead of a plucked instrument. It sounds nthing like a lute in the samples."). Cause, found 28 Dec: the clip, labelled "lute", was played on SUPER 16-BIT, which is also the sound the piece opens on (src/touch/piece-sound.ts); the game has no lute (withdrawn, D510). To do: choose a plucked sound for it, he listens first.
 - **BEATLES first**: the jangle set-up (ringing 12-string top, second bright guitar, punchy bass; "exactly what I was looking for, great, go on"). Then **ABBEY ROAD**: the rooftop set-up with vocals instead of Billy Preston's piano. Both learn from PSYCH.
 - **Harpsichord**: less detached (WTC II C major prelude's right hand, WTC I C minor fugue's subject), nicer room sound that stays clear on a phone, and every harpsichord piece moved to the better harpsichord.
 - **Middle voices** clearer in 3-4 voice fugues. **Which instruments a band uses for 2 and 3 parts** (then 4): BEATLES needs its Höfner bass, ABBEY ROAD was dull on the BWV 830 gigue.
