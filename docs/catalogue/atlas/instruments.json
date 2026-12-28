@@ -7192,19 +7192,15 @@
   },
   "pianoSampled": {
    "kind": "recorded",
-   "sample": "piano",
+   "sample": "pianoGrand",
    "sets": [
-    "grand",
-    "grandSoft"
+    "grand"
    ],
    "folders": [
-    "grand",
-    "grandSoft"
+    "grand"
    ],
    "main": "grand",
-   "articulationFolders": [
-    "grandSoft"
-   ],
+   "articulationFolders": [],
    "family": "piano",
    "usedBy": [
     "pianoSampled"
