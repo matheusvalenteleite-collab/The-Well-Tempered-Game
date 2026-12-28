@@ -1349,3 +1349,5 @@ The owner chose B (the new studio patterns, modelled on PSYCH's groove) for BEAT
 
 16. **SYNTHS FOR BIG PIECES** (owner, 6 Dec; live design item, Opus, "eventually"): synth sounds, and bands generally, must handle pieces of 6+ voices by design: give each extra voice a distinct timbre, register and pan from the sound's palette, instead of the bass-seat clamp. CLASSIC CHIP's per-voice distinct sounds (Osanna, BWV 232) are the model. MANY VOICES finding (6 Dec): voices 6+ all fall to the bass seat via the clamp in byOf/slotOf in src/touch/sound.ts; 71 pieces affected, ORCHESTRA & ORGAN fails on 8. Report: docs/reviews/MANY-VOICES.md. Owner informed; the fix is not yet asked for.
 
+
+**listening-checker** (done 28 Dec 2026, step 4 of the clean version; D2066 and -3): the machine check for listening pages and its skill, merged to dev, with its note-finding rebuilt after it refused good audio.

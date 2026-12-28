@@ -18,7 +18,8 @@ const STEP = process.env.STEP || '';
 // the JSON's `preroll` says how much (sample 0 = tick 0 - preroll).
 const PREROLL = +(process.env.PREROLL || 0);
 // D1280: PRE=<js> runs in the page before the render (an async body; a trial's patch change for this render only, the game untouched).
-const PRE = process.env.PRE || '';
+// WORLD_SFX=0: the scene's own sound effects (world-sfx.ts: crackle, murmur...) off for this render. A solo render needs it: they sound with every line muted.
+const PRE = (process.env.WORLD_SFX === '0' ? "(await import('/src/touch/world-sfx.ts')).setSfxLab({ on: false });\n" : '') + (process.env.PRE || '');
 // D1308: PLAYER=<voice> plays that voice as the player (the demonstration's thumbs through the player's own path: CAPELLA's sung line);
 // BEND=1 with it pushes each of its notes held past 0.3 s (alternately darker and brighter, in, held, eased back: vox-bend.ts's demonstration).
 const PLAYER = process.env.PLAYER === undefined ? -1 : +process.env.PLAYER, BEND = !!process.env.BEND;

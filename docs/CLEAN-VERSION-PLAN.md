@@ -10,7 +10,7 @@ The owner's words: "Every piece available but I'm not sure about sounds. These a
 
 The game is clean when:
 
-1. **Every piece is open to every player**, and meets a written standard or is plainly marked doubtful.
+1. **Every piece is open to every player**, and meets the written standard of docs/FINISHED.md; doubtful pieces leave the game.
 2. **Every sound in the player's list is there because he chose to keep it.** Which ones is left open.
 3. **The player's game is separate from the workshop** (test pages, listening pages, trial tools).
 4. **Nothing is unaccounted for:** no dead code, no finished work stranded outside the main version.
@@ -58,7 +58,7 @@ Reading and measuring only. **Broad before deep:** everything is listed and labe
 
 ## Step 3. Say what "finished" means
 
-The page: `docs/FINISHED.md` (a proposal until he agrees; it replaces the minimum below).
+The page: `docs/FINISHED.md` (accepted by him, 28 December; it replaces the minimum below).
 
 One page, agreed before any repairs. It starts from what he already decided on 6 December (D1979–D1988 on branch `claude/rules-controls-review`), above all the two gates: a machine check to enter, his ear for opening sound, speed and voices. Proposed minimum:
 
@@ -68,7 +68,7 @@ One page, agreed before any repairs. It starts from what he already decided on 6
 
 ## Step 4. Close what is nearly done
 
-- The listening checker first, so that every later listening page passes through it.
+- The listening checker first, so that every later listening page passes through it. **Done 28 December.**
 - Then the improvements he accepted by ear before the pause of 7 December, one at a time (named in section 0 of BACKLOG). BACH BRASS's stray low note in Fugue I/6 is found before the balance changes go in.
 - The branches that change notes go in one at a time, each with its data rebuilt: Four Duets, organ ornaments, organ data, Brandenburg 2.
 - The Fantasia BWV 904, which breaks off at bar 74: another source, or withdrawn until there is one.

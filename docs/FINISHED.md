@@ -1,6 +1,6 @@
 # What "finished" means
 
-**Proposal, second version, 28 December 2026: waiting for the owner's yes.** Rewritten after he thought aloud about the first version. Only one thing here is newly decided: everything by Bach stays, with a front shelf he chooses (D2065). Step 3 of docs/CLEAN-VERSION-PLAN.md. No repair begins before he agrees. The English Suites (step 5) test this page, and it is corrected there if it proves wrong.
+**Accepted by the owner, 28 December 2026** ("Accept and start step 4"; D2067). Rewritten after he thought aloud about the first version. Only one thing here is newly decided: everything by Bach stays, with a front shelf he chooses (D2065). Step 3 of docs/CLEAN-VERSION-PLAN.md. The English Suites (step 5) test this page, and it is corrected there if it proves wrong.
 
 It keeps his decision of 6 December (D1984): a machine decides whether a piece is *correct*, his ear decides whether it is *good*.
 
