@@ -33,13 +33,16 @@ The same user's twin "BWV 809: English Suite IV (A = 415 Hz) - Harpsichord sound
 
 No second source was found for the notes of this suite (Mutopia has none of its movements; no sign-bearing MuseScore file turned up). The notes rest on verits99's file alone, and the print must supply every ornament sign.
 
+(28 Dec 2026: it has. `signs/print/edits.tsv`, D2112.)
+
 ## Not verified
 
 - Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (28 Dec 2026: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 13.2, pp. 41-52: `signs/print/edits.tsv`, D2112. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026); read against the print 28 Dec 2026 (D2112)
 
 All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 775341 by verits99 (https://musescore.com/user/13172/scores/775341), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -52,3 +55,9 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv809-5 | Menuet I | 3/4 | {'half': 1, 'bars': [1, 16]}, {'half': 2, 'bars': [32]} | - |
 | bwv809-6 | Menuet II | 3/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [32]} | - |
 | bwv809-7 | Gigue | 12/8 | {'half': 1, 'bars': [24]}, {'half': 2, 'bars': [52]} | - |
+
+**Read against the print 28 Dec 2026 (D2112):** `signs/print/edits.tsv` lists every difference between the file and the print; the game plays the print. The passage above on ornament signs "not yet lined up" and the flags are the state before that. Left as the file has them: the Allemande's bar 16, left hand (the edition's own accidentals agree with the file); the Courante's bar 8, C3 (a half note in the file, a dotted half in the print).
+
+**First endings (D2110):** the bars where the two playings differ are the first and second endings of the print (Menuet I bars 16 and 32, Menuet II bars 8 and 32). Menuet I's bar 1 is the first playing's; the print writes it again, ornamented, inside the first ending, and the game's repeat goes back to bar 1 as first written.
+
+**Joined 28 Dec 2026 (D2112):** Menuet I, Menuet II and Menuet I again are one piece in the game (bwv809-5); bwv809-6 is only a building step. The return is Menuet I without its repeats.

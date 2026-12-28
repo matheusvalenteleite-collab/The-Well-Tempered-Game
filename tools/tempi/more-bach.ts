@@ -263,9 +263,10 @@ const DANCE_DEFAULT: Record<string, number> = { "bwv816-2": 104, "bwv806-3": 120
 /**
  * D2102, SUITES MEASURED FROM RECORDINGS: each movement's median over the performers of data/tempi/<bwv>-recordings.csv (track durations, the
  * quarter notes played by the repeats each takes), in place of the values above, which were from memory. All movements of the suite, by D2028's rule
- * and D1175's: never lowered for playability. One suite at a time (the English Suites: 808).
+ * and D1175's: never lowered for playability. One suite at a time (the English Suites: 808, 809).
  */
 Object.assign(DANCE_DEFAULT, { "bwv808-1": 97, "bwv808-2": 52, "bwv808-3": 152, "bwv808-4": 43, "bwv808-5": 169, "bwv808-7": 183 });
+Object.assign(DANCE_DEFAULT, { "bwv809-1": 94, "bwv809-2": 50, "bwv809-3": 142, "bwv809-4": 43, "bwv809-5": 137, "bwv809-7": 187 });
 /**
  * D733: where the reference (lowered for the load) is faster than every recording measured (data/tempi/inv-recordings.csv,
  * track durations on Apple Music's store pages, 14 complete sets of the Inventions and Sinfonias), NORMAL is the

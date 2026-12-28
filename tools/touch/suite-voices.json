@@ -94,6 +94,14 @@
    "Bass"
   ]
  },
+ "bwv809-1": {
+  "names": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ]
+ },
  "bwv809-4": {
   "names": [
    "Soprano",
@@ -150,6 +158,39 @@
   "playable": [
    0,
    1,
+   2
+  ]
+ },
+ "bwv809-3": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv809-6": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv809-7": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
    2
   ]
  },

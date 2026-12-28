@@ -1,5 +1,5 @@
 /**
- * D2096: English Suite 3 (BWV 808) as the print has it. Every reading in data/sources/bach-808/signs/print/edits.tsv is in the game's own
+ * D2096, D2112: English Suites 3 and 4 (BWV 808, 809) as the print has them. Every reading in data/sources/bach-80x/signs/print/edits.tsv is in the game's own
  * data: the note the print has is there, the ornament sign is on it, its neighbour notes are the ones the note file wrote out, and the
  * notes the file wrote out for an ornament are gone. And the reader stops at anything that does not fit.
  */
@@ -11,19 +11,21 @@ import { contextSteps, ornamentsOf } from "../src/touch/ornament-play.ts";
 import { parsePitch } from "../src/music/pitch.ts";
 import { applyPrintEdits, readPrintEdits } from "../tools/touch/print-edits.ts";
 
-const text = readFileSync(new URL("../data/sources/bach-808/signs/print/edits.tsv", import.meta.url), "utf8");
+const text = (bwv: string) => readFileSync(new URL(`../data/sources/bach-${bwv}/signs/print/edits.tsv`, import.meta.url), "utf8");
 const all = JSON.parse(readFileSync(new URL("../data/touch/more-bach.json", import.meta.url), "utf8")) as TouchFugue[];
-const rows = readPrintEdits(text);
-/** Where a row's bar is in the game: Gavotte II (bwv808-6 in the table) comes after Gavotte I's 34 bars in the joined piece (D2100), its upbeat where its section starts. */
+/** Where a row's bar is in the game: the second dance of a pair (Gavotte II, Menuet II) comes after the first's bars in the joined piece (D2100), its upbeat where its section starts. */
+const SECOND: Record<string, { in: string; after: number }> = { "bwv808-6": { in: "bwv808-5", after: 34 }, "bwv809-6": { in: "bwv809-5", after: 32 } };
 const placeOf = (r: { id: string; bar: number }) => {
-  const second = r.id === "bwv808-6";
-  const f = all.find((x) => x.id === (second ? "bwv808-5" : r.id))!;
+  const second = SECOND[r.id];
+  const f = all.find((x) => x.id === (second?.in ?? r.id))!;
   const at = (n: number) => f.bars.find((b) => b.n === n)!.on;
-  return { f, on: !second ? at(r.bar) : r.bar ? at(34 + r.bar) : f.sections![1].from, one: at(second ? 35 : 1), from: second ? f.sections![1].from : 0 };
+  return { f, on: !second ? at(r.bar) : r.bar ? at(second.after + r.bar) : f.sections![1].from, one: at(second ? second.after + 1 : 1), from: second ? f.sections![1].from : 0 };
 };
 const notesOf = (f: TouchFugue) => [...f.voices.flat(), ...(f.bandVoices ?? []).filter((b) => !b.as).flatMap((b) => b.notes)];
 
-test("every note and sign the table puts in is in the game", () => {
+for (const [bwv, count] of [["808", 75], ["809", 119]] as const) {
+const rows = readPrintEdits(text(bwv));
+test(`BWV ${bwv}: every note and sign the table puts in is in the game`, () => {
   let notes = 0;
   let signs = 0;
   for (const r of rows) {
@@ -49,11 +51,11 @@ test("every note and sign the table puts in is in the game", () => {
       }
     }
   }
-  assert.equal(signs, 75);
+  assert.equal(signs, count);
   assert.ok(notes > 100, `${notes}`);
 });
 
-test("the notes a file wrote out for an ornament are gone", () => {
+test(`BWV ${bwv}: the notes a file wrote out for an ornament are gone`, () => {
   for (const r of rows) {
     const bar = placeOf(r);
     const f = bar.f;
@@ -68,6 +70,8 @@ test("the notes a file wrote out for an ornament are gone", () => {
     }
   }
 });
+
+}
 
 test("the reader stops at a row that does not fit the notes", () => {
   const n = () => [0, 1920, "G4", 1, "1"] as never;

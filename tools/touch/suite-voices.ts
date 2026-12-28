@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parsePitch } from "../../src/music/pitch.ts";
 import type { XmlPart } from "./musicxml.ts";
-import { SPECS, build, VOICE_MAP_ORDER, VOICE_PROBE } from "./more-bach.ts";
+import { AOF_TABLE, SPECS, build, VOICE_MAP_ORDER, VOICE_PROBE } from "./more-bach.ts";
 
 type XNote = XmlPart["notes"][number];
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -34,6 +34,7 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv806-1": { n: 4, names: FOUR },
   "bwv830-1": { n: 4, names: FOUR },
   "bwv808-1": { n: 4, names: FOUR },
+  "bwv809-1": { n: 4, names: FOUR },
   // D1733: chordal dances, decided per piece (an inner line is playable when it moves on its own beats; lockstep chord fill is band-only)
   "bwv809-4": { n: 4, names: FOUR, playable: [0, 3] },
   "bwv811-4": { n: 4, names: FOUR, playable: [0, 3] },
@@ -41,6 +42,9 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv808-2": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv808-3": { n: 3, names: THREE, playable: [0, 2] }, // the middle voice sounds in 18 of 33 bars (D2104)
   "bwv809-2": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv809-3": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv809-6": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv809-7": { n: 3, names: THREE, playable: [0, 2] },
   "bwv807-4": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
   "bwv828-3": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv811-2": { n: 3, names: THREE, playable: [0, 1, 2] },
@@ -111,6 +115,34 @@ export const VOICES_READ: Record<string, VoiceRow[]> = {
   // The Courante (pp. 35-36), by the same rule; bars 5 and 32 keep the middle voice's printed entry over the bass's long G.
   "bwv808-3": [
     [6, 0, 9, 0, "2:5", 2], [9, 0, 10, 0, "1:1", 0], [17, 0, 18, 0, "1:5", 2], [19, 0, 19, 16, "2:5", 2], [24, 0, 25, 0, "2:5", 2],
+  ],
+  // English Suite 4 (vol. 13, pp. 41-52), by the same rule. The Prelude: two parts, and up to four where the print stacks them; the alto is the right hand's
+  // lower line, the tenor the left hand's upper one. Bar 44: the scale falling into the left hand is the tenor's (the print breaks the beam at the stave).
+  // Bar 64: the sixteenths under the soprano's held E-flat are the alto's, as the soprano's printed rests in bar 65 show.
+  "bwv809-1": [
+    [1, 0, 109, 0, "2:5", 3], [1, 0, 109, 0, "1:5", 3], [1, 0, 109, 0, "2:6", 3], [1, 0, 15, 12, "1:1", 0], [17, 0, 103, 12, "1:1", 0],
+    [105, 0, 109, 0, "1:1", 0], [1, 0, 109, 0, "2:1", 0], [1, 0, 109, 0, "2:2", 2], [18, 0, 25, 0, "1:2", 1], [28, 0, 57, 0, "1:2", 1],
+    [63, 0, 67, 0, "1:2", 1], [70, 0, 71, 0, "1:2", 1], [75, 0, 78, 0, "1:2", 1], [88, 0, 90, 0, "1:2", 1], [106, 0, 108, 0, "1:2", 1],
+    [19, 0, 20, 0, "2:6", 2], [107, 0, 108, 0, "2:6", 2], [21, 0, 22, 0, "2:5", 2], [22, 0, 22, 5, "2:5", 2], [24, 0, 25, 0, "2:6", 2],
+    [34, 0, 35, 0, "2:6", 2], [35, 8, 36, 13, "2:5", 2], [74, 14, 75, 13, "2:5", 2], [40, 4, 42, 0, "2:5", 2], [41, 14, 42, 0, "2:5", 3],
+    [44, 0, 46, 0, "2:6", 2], [54, 0, 54, 4, "1:2", 2], [54, 0, 56, 0, "1:3", 2], [61, 0, 63, 0, "2:5", 2], [64, 5, 64, 8, "1:2", 2],
+    [64, 8, 64, 9, "1:1", 2], [64, 9, 65, 0, "1:1", 1],
+  ],
+  // The Allemande (pp. 46-47): the left hand's single line in bars 1-2 and 21 is the bass; the line over the bass's C in bar 16 is the middle voice's to its end.
+  "bwv809-2": [[1, 0, 3, 0, "2:5", 2], [16, 15, 17, 0, "2:5", 1], [16, 15, 17, 0, "2:6", 1], [21, 0, 22, 0, "2:5", 2]],
+  // The Courante (p. 48): an inner line in bars 1 and 9 over the bass's long note, and in bars 10-13 and 19; the closing chords keep the search's reading.
+  "bwv809-3": [
+    [0, 0, 21, 0, "1:1", 0], [9, 0, 20, 0, "1:2", 1], [0, 0, 8, 0, "2:5", 2], [1, 0, 2, 0, "2:5", 1], [1, 0, 2, 0, "2:6", 2],
+    [9, 0, 20, 0, "2:5", 2], [9, 0, 10, 0, "2:5", 1], [9, 0, 10, 0, "2:6", 2],
+  ],
+  // The second Menuet (p. 50): the inner line is written in the left hand in bars 6, 10-11, 13-16 and 23, in the right in 7-9, 19-20, 29 and 31.
+  "bwv809-6": [
+    [1, 0, 33, 0, "1:1", 0], [1, 0, 33, 0, "1:2", 1], [1, 0, 33, 0, "2:5", 2], [1, 0, 33, 0, "2:6", 2], [6, 0, 7, 0, "2:5", 1],
+    [10, 0, 12, 0, "2:5", 1], [13, 0, 17, 0, "2:5", 1], [23, 0, 24, 0, "2:5", 1], [29, 0, 30, 0, "2:5", 1],
+  ],
+  // The Gigue (pp. 50-52), a fugue: the middle voice enters in bar 3 and is written until bar 8; after that the print has two parts.
+  "bwv809-7": [
+    [0, 0, 53, 0, "1:1", 0], [0, 0, 53, 0, "1:2", 1], [0, 0, 53, 0, "2:5", 2], [3, 0, 5, 0, "1:5", 1], [20, 0, 53, 0, "1:5", 2],
   ],
   // English Suite 3's Gigue, a fugue in three voices (Bach-Gesellschaft vol. 13, pp. 39-40, all 44 bars). Where the print writes one line in a hand,
   // it is one voice here. Bars 14-18: the treble line is the middle voice's, the soprano resting before it brings the subject at the end of bar 18 (a
@@ -274,43 +306,59 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const row = JSON.parse(readFileSync(new URL("./suite-specs.json", import.meta.url), "utf8")).find((r: { id: string }) => r.id === id);
     const s = { ...SPECS.find((x) => x.id === id)!, xmlVoiceMap: undefined, xmlVoices: row.voices as string[], voiceNames: row.voiceNames as string[] }; // the two-hand baseline, whatever the config now says
     const cfg = SPLIT[id];
-    VOICE_PROBE.on = true;
-    VOICE_PROBE.rows.length = 0;
-    const before = build({ ...s }).f as Built;
-    const rows = VOICE_PROBE.rows.filter((r) => r.id === id).slice();
-    VOICE_PROBE.on = false;
-    // The notes of every range, onsets shifted onto the movement's own ticks, each tied to its original.
-    const shifted: XNote[] = [];
-    const orig = new Map<XNote, XNote>();
-    const barOf = new Map<XNote, number>();
-    for (const r of rows)
-      for (const n of r.notes) {
-        const c = [n[0] + r.shift, Math.min(n[1], r.end - n[0] - r.shift), ...n.slice(2)] as XNote; // a note running past its range's end is cut there, as the build cuts it
-        shifted.push(c);
-        orig.set(c, n);
-        barOf.set(n, r.bar(n));
+    // An entries table (D1835) names the lines the split makes: the two-hand baseline is built without it.
+    const table = AOF_TABLE.get(id);
+    AOF_TABLE.delete(id);
+    const plain = { ...s, firstEndings: undefined };
+    const readBars = (spec: typeof s) => {
+      VOICE_PROBE.on = true;
+      VOICE_PROBE.rows.length = 0;
+      const before = build({ ...spec }).f as Built;
+      const rows = VOICE_PROBE.rows.filter((r) => r.id === id).slice();
+      VOICE_PROBE.on = false;
+      // The notes of every range, onsets shifted onto the movement's own ticks, each tied to its original.
+      const shifted: XNote[] = [];
+      const orig = new Map<XNote, XNote>();
+      const barOf = new Map<XNote, number>();
+      for (const r of rows)
+        for (const n of r.notes) {
+          const c = [n[0] + r.shift, Math.min(n[1], r.end - n[0] - r.shift), ...n.slice(2)] as XNote; // a note running past its range's end is cut there, as the build cuts it
+          shifted.push(c);
+          orig.set(c, n);
+          barOf.set(n, r.bar(n));
+        }
+      const barTicks = (before as unknown as { barTicks: number }).barTicks;
+      const handOf = (n: XNote) => s.xmlVoices!.findIndex((v) => v.split("|").some((l) => l.split("@")[0] === `${n[3]}:${n[4]}`));
+      const voice = assign(shifted, cfg.n, barTicks, handOf);
+      if (VOICES_READ[id])
+        for (const [n, v] of voice) {
+          if (v < 0 || v >= BAND) continue;
+          const b = barOf.get(orig.get(n)!)!, P = row.P as number;
+          const start = P ? (b ? P + (b - 1) * barTicks : 0) : (b - 1) * barTicks;
+          voice.set(n, readLine(VOICES_READ[id], b, (n[0] - start) / 480, `${n[3]}:${n[4]}`) ?? v);
+        }
+      const bars: Record<string, number[]> = {};
+      const byBar = new Map<number, XNote[]>();
+      for (const c of shifted) {
+        const n = orig.get(c)!;
+        (byBar.get(barOf.get(n)!) ?? byBar.set(barOf.get(n)!, []).get(barOf.get(n)!)!).push(n);
       }
-    const barTicks = (build({ ...s }).f as unknown as { barTicks: number }).barTicks;
-    const handOf = (n: XNote) => s.xmlVoices!.findIndex((v) => v.split("|").some((l) => l.split("@")[0] === `${n[3]}:${n[4]}`));
-    const voice = assign(shifted, cfg.n, barTicks, handOf);
-    if (VOICES_READ[id])
-      for (const [n, v] of voice) {
-        if (v < 0 || v >= BAND) continue;
-        const b = barOf.get(orig.get(n)!)!, P = row.P as number;
-        const start = P ? (b ? P + (b - 1) * barTicks : 0) : (b - 1) * barTicks;
-        voice.set(n, readLine(VOICES_READ[id], b, (n[0] - start) / 480, `${n[3]}:${n[4]}`) ?? v);
-      }
-    const bars: Record<string, number[]> = {};
-    const byBar = new Map<number, XNote[]>();
-    for (const c of shifted) {
-      const n = orig.get(c)!;
-      (byBar.get(barOf.get(n)!) ?? byBar.set(barOf.get(n)!, []).get(barOf.get(n)!)!).push(n);
+      const voiceOf = new Map<XNote, number>([...orig].map(([c, n]) => [n, voice.get(c)!]));
+      for (const [b, ns] of [...byBar].sort((a, c) => a[0] - c[0])) bars[String(b)] = ns.sort(VOICE_MAP_ORDER).map((n) => voiceOf.get(n)!);
+      return { before, shifted, orig, barOf, voice, bars };
+    };
+    const { before, shifted, orig, barOf, voice, bars } = readBars(plain);
+    // D2110: a first ending written otherwise than the second (Spec.firstEndings) has its own bar of notes, kept under its measure in the file.
+    const first: Record<string, Record<string, number[]>> = {};
+    for (const e of s.firstEndings ?? []) {
+      const r = s.repeats![e.repeat];
+      const other = readBars({ ...plain, xmlSplice: { use: e.use, of: e.of, upbeat: r.upbeat ?? 0 } } as typeof s).bars;
+      first[String(e.use)] = { [String(r.toBar)]: other[String(r.toBar)] };
     }
-    const voiceOf = new Map<XNote, number>([...orig].map(([c, n]) => [n, voice.get(c)!]));
-    for (const [b, ns] of [...byBar].sort((a, c) => a[0] - c[0])) bars[String(b)] = ns.sort(VOICE_MAP_ORDER).map((n) => voiceOf.get(n)!);
+    if (table) AOF_TABLE.set(id, table);
     const file = `${ROOT}data/sources/${s.dir}/pdmx/${id}-voices.json`;
     const about = `D1730: the line of each note of ${id}, by bar: ${cfg.names.map((n, i) => `${i} ${n}`).join(", ")}; 10 + a line: a chord tone (or a second notehead of one key) sounding as that line's band-only note (D363, D1144). In each bar the notes in more-bach.ts VOICE_MAP_ORDER. Written by tools/touch/suite-voices.ts; -1: an exact second notehead of one key (the two-hand build merges it too).`;
-    writeFileSync(file, JSON.stringify({ about, bars }).replace(/\],"/g, '],\n"') + "\n");
+    writeFileSync(file, JSON.stringify({ about, bars, ...(s.firstEndings ? { first } : {}) }).replace(/\],"/g, '],\n"') + "\n");
     const after = build({ ...s, xmlVoices: undefined, xmlVoiceMap: `${id}-voices.json`, voiceNames: cfg.names, playable: cfg.playable ?? cfg.names.map((_, i) => i) }).f as Built;
     const raw = shifted.filter((n) => voice.get(n)! >= 0).map((n) => `${n[0]}:${n[1]}:${parsePitch(n[2]).midi}`).sort().join("|");
     const same = key(after) === raw;

@@ -1893,6 +1893,18 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv808-6": [[14, 0, "G", "perfect"]],
   // Gigue: both halves close in the middle of the bar, after a dominant of one eighth, too short for the finder.
   "bwv808-7": [[20, 3, "d", "perfect"], [29, 0, "c", "imperfect"], [44, 3, "g", "perfect"]],
+  // English Suite 4 (D2111). The Prelude: the closes that end a passage; the links inside a solo or a sequence are not named.
+  "bwv809-1": [
+    [20, 0, "F", "perfect"], [27, 2, "C", "perfect"], [34, 2, "C", "perfect"], [40, 2, "d", "imperfect"], [45, 2, "d", "perfect"], [51, 2, "a", "perfect"],
+    [56, 0, "a", "perfect"], [60, 0, "d", "perfect"], [65, 0, "g", "perfect"], [78, 3, "F", "imperfect"], [89, 0, "F", "perfect"], [108, 0, "F", "perfect"],
+  ],
+  "bwv809-2": [[7, 0, "C", "imperfect"], [12, 2, "C", "perfect"], [18, 2, "d", "perfect"], [24, 2, "F", "perfect"]],
+  "bwv809-3": [[8, 0, "C", "perfect"], [13, 0, "g", "perfect"], [20, 0, "F", "perfect"]],
+  "bwv809-4": [[4, 2, "F", "perfect"], [8, 0, "C", "perfect"], [12, 2, "d", "perfect"], [16, 0, "g", "perfect"], [20, 2, "Bb", "perfect"], [24, 0, "F", "perfect"]],
+  // Menuet I, and Menuet II (its first part and its first phrase after it stay open on the dominant); joined, and I heard again, by DA_CAPO.
+  "bwv809-5": [[16, 0, "C", "perfect"], [20, 0, "F", "imperfect"], [24, 0, "d", "perfect"], [32, 0, "F", "perfect"]],
+  "bwv809-6": [[16, 0, "F", "half"], [20, 0, "F", "perfect"], [24, 0, "d", "half"], [32, 0, "d", "perfect"]],
+  "bwv809-7": [[24, 3, "C", "perfect"], [30, 0, "d", "half"], [35, 3, "d", "perfect"], [38, 3, "g", "perfect"], [43, 3, "g", "perfect"], [52, 3, "F", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -1929,12 +1941,15 @@ const SUITE_METERS: Record<string, { bar: number; meter: string }[]> = {
 /** D2099: the first endings the print writes otherwise than the second (Gavotte I: the bass falls back to G minor, C B flat A, where the second time it climbs on, F G A). */
 const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
   "bwv808-5": [{ repeat: 0, use: 385, of: 393 }],
+  "bwv809-5": [{ repeat: 0, use: 264, of: 280 }, { repeat: 1, use: 296, of: 312 }],
+  "bwv809-6": [{ repeat: 0, use: 320, of: 328 }, { repeat: 1, use: 352, of: 376 }],
 };
 /**
  * D2103: the line a movement offers the player first, where the easiest line (voice-ease.ts) may be a filling one: the tune. The Gigue too, though
- * it is a fugue and D369 would offer the second voice to enter: the middle voice is silent for the last 16 of its 44 bars. Suite by suite, as each is taken up.
+ * it is a fugue and D369 would offer the second voice to enter: the middle voice is silent for the last 16 of its 44 bars. So with 809's: its middle voice is written in bars 3 to 8 only. Suite by suite, as each is taken up.
  */
-const SUITE_FIRST_PART: Record<string, number> = { "bwv808-1": 0, "bwv808-2": 0, "bwv808-3": 0, "bwv808-4": 0, "bwv808-5": 0, "bwv808-7": 0 };
+const SUITE_FIRST_PART: Record<string, number> = { "bwv808-1": 0, "bwv808-2": 0, "bwv808-3": 0, "bwv808-4": 0, "bwv808-5": 0, "bwv808-7": 0,
+  "bwv809-1": 0, "bwv809-2": 0, "bwv809-3": 0, "bwv809-4": 0, "bwv809-5": 0, "bwv809-7": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -4189,12 +4204,12 @@ export const VOICE_MAP_ORDER = (p: XmlPart["notes"][number], q: XmlPart["notes"]
   p[0] - q[0] || p[3] - q[3] || Number(p[4]) - Number(q[4]) || parsePitch(q[2]).midi - parsePitch(p[2]).midi || q[1] - p[1];
 /** D1129: each note's voice from the piece's voice map (Spec.xmlVoiceMap), the notes of one range given with their bar's number. */
 function voiceMapped(s: Spec, notes: XmlPart["notes"], barOf: (n: XmlPart["notes"][number]) => number): Map<XmlPart["notes"][number], number> {
-  const file = JSON.parse(readFileSync(`${SRC}${s.dir}/${s.xmlDir ?? "imslp"}/${s.xmlVoiceMap}`, "utf8")) as { bars: Record<string, number[]> };
+  const file = JSON.parse(readFileSync(`${SRC}${s.dir}/${s.xmlDir ?? "imslp"}/${s.xmlVoiceMap}`, "utf8")) as { bars: Record<string, number[]>; first?: Record<string, Record<string, number[]>> };
   const byBar = new Map<number, XmlPart["notes"]>();
   for (const n of notes) (byBar.get(barOf(n)) ?? byBar.set(barOf(n), []).get(barOf(n))!).push(n);
   const out = new Map<XmlPart["notes"][number], number>();
   for (const [b, ns] of byBar) {
-    const vs = file.bars[String(b)];
+    const vs = (s.xmlSplice && file.first?.[String(s.xmlSplice.use)]?.[String(b)]) || file.bars[String(b)]; // D2110: a first ending's own bar
     if (!vs || vs.length !== ns.length) throw new Error(`${s.id}: the voice map has ${vs?.length ?? 0} notes in bar ${b}, the file ${ns.length}`);
     ns.sort(VOICE_MAP_ORDER).forEach((n, i) => out.set(n, vs[i]));
   }
@@ -5493,6 +5508,14 @@ const DA_CAPO: Readonly<Record<string, { second: string; title: string; short: s
     lines: [{ name: "Right hand", of: [0, 0] }, { name: "Left hand", of: [1, 1] }, { name: "Drone", of: [null, 2] }],
     playable: [0, 1],
     sections: ["GAVOTTE I", "GAVOTTE II", "GAVOTTE I AGAIN"],
+  },
+  "bwv809-5": {
+    second: "bwv809-6",
+    title: "English Suite No. 4 in F major, Menuets I and II",
+    short: "MENUETS I, II",
+    lines: [{ name: "Right hand", of: [0, 0] }, { name: "Middle voice", of: [null, 1] }, { name: "Left hand", of: [1, 2] }],
+    playable: [0, 2],
+    sections: ["MENUET I", "MENUET II", "MENUET I AGAIN"],
   },
 };
 /** D2100: the specs that are no piece of their own: a dance joined to the one before it. By the second dance's id, the first's. */

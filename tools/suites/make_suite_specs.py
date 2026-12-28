@@ -51,7 +51,7 @@ def upbeat_first(mv):
     return {**mv, "upbeat": True, "halves": out, "unrepeated_stretches": []}
 
 
-def sections(mv):
+def sections(mv, first_pass=frozenset()):
     """Ordered (first, last_exclusive) file-measure stretches for one pass of the movement, the bars' print numbers, repeats, notes."""
     s, e = mv["file_measures"]
     hs = mv["halves"]
@@ -79,7 +79,7 @@ def sections(mv):
         p0, p1 = h["print_bars"]
         f0, f1 = h["file_first_pass"]
         g0, g1 = h["file_second_pass"]
-        diff = set(h["print_bars_differing_between_passes"])
+        diff = set(h["print_bars_differing_between_passes"]) - first_pass
         idx = {}
         for k, i in enumerate(range(f0, f1)):
             idx[p0 + k] = i
@@ -96,6 +96,10 @@ def sections(mv):
 
 # 812-1, 813-1 and 815-1 joined them with their voice maps renumbered (D2097).
 IMPLICIT_UPBEAT = {"bwv812-1", "bwv813-1", "bwv814-1", "bwv815-1", "bwv817-1"}
+
+
+# D2110: a bar the two playings write otherwise is taken from the second; where the print's first bar is the first playing's, from the first (movement: bars).
+FIRST_PASS = {"bwv809-5": {1}}
 
 
 def ranges_of(idxs, skip):
@@ -125,7 +129,7 @@ def build(bwv):
         n += 1
         moved = upbeat_first(mv)
         mv = moved or mv
-        idxs, reps, flags = sections(mv)
+        idxs, reps, flags = sections(mv, FIRST_PASS.get(f"bwv{bwv}-{n}", frozenset()))
         first = ms[idxs[0]]
         nominal = F(first["nominal"]) if not isinstance(first["nominal"], F) else first["nominal"]
         bar = int(nominal * 7680)

@@ -24,7 +24,7 @@ const joined = new Set([...FOLDED].flat());
 const danceOf = (id: string) => (joined.has(id) ? (build(SPECS.find((s) => s.id === id)!).f as unknown as TouchFugue) : fugueById(id));
 
 /** Opened on the second playing's first bar, which differs from the first playing's: to settle against the print when their suite is done (BACKLOG). */
-const OPENS_ON_REPEAT = new Set(["bwv809-5", "bwv815-4"]);
+const OPENS_ON_REPEAT = new Set(["bwv815-4"]);
 
 /** D2096: the closing bar as the print has it: a trill the file writes out is one note with its sign, a drone already sounding is not struck again. */
 function asPrinted(r: Row, bar: number, ns: { at: number; midi: number }[]) {
