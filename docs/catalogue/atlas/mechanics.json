@@ -596,46 +596,6 @@
    "unit": ""
   },
   {
-   "key": "touchTolerance",
-   "group": "INTENTION",
-   "groupText": "Reading what the player meant",
-   "label": "Touch tolerance",
-   "text": "a note's hold within this share of the player's recent holds (same note value) is consistent: ARTICULATION credited, whatever the touch.",
-   "kind": "number",
-   "default": "0.15",
-   "classic": "0.15",
-   "file": "src/bench/mechanics.ts",
-   "line": 321,
-   "d": [
-    "D325"
-   ],
-   "onPage": false,
-   "min": 0,
-   "max": 0.6,
-   "step": 0.05,
-   "unit": ""
-  },
-  {
-   "key": "artCap",
-   "group": "INTENTION",
-   "groupText": "Reading what the player meant",
-   "label": "Articulation cap",
-   "text": "articulation's points at most this share of the run's.",
-   "kind": "number",
-   "default": "0.3",
-   "classic": "0.3",
-   "file": "src/bench/mechanics.ts",
-   "line": 323,
-   "d": [
-    "D325"
-   ],
-   "onPage": false,
-   "min": 0.05,
-   "max": 1,
-   "step": 0.05,
-   "unit": ""
-  },
-  {
    "key": "agogicShare",
    "group": "INTENTION",
    "groupText": "Reading what the player meant",
@@ -645,7 +605,7 @@
    "default": "0.15",
    "classic": "0.15",
    "file": "src/bench/mechanics.ts",
-   "line": 325,
+   "line": 321,
    "d": [],
    "onPage": false,
    "min": 0,
@@ -663,7 +623,7 @@
    "default": "120",
    "classic": "120",
    "file": "src/bench/mechanics.ts",
-   "line": 327,
+   "line": 323,
    "d": [],
    "onPage": false,
    "min": 0,
@@ -681,7 +641,7 @@
    "default": "0.2",
    "classic": "0.2",
    "file": "src/bench/mechanics.ts",
-   "line": 329,
+   "line": 325,
    "d": [],
    "onPage": false,
    "min": 0,
@@ -1326,7 +1286,7 @@
    "default": "50",
    "classic": "50",
    "file": "src/bench/mechanics.ts",
-   "line": 384,
+   "line": 380,
    "d": [
     "D1453"
    ],
@@ -1346,7 +1306,7 @@
    "default": "25",
    "classic": "25",
    "file": "src/bench/mechanics.ts",
-   "line": 380,
+   "line": 376,
    "d": [],
    "onPage": false,
    "min": 0,
@@ -1364,7 +1324,7 @@
    "default": "0.5",
    "classic": "0.5",
    "file": "src/bench/mechanics.ts",
-   "line": 386,
+   "line": 382,
    "d": [],
    "onPage": false,
    "min": 0.2,
@@ -1382,7 +1342,7 @@
    "default": "0.3",
    "classic": "0.3",
    "file": "src/bench/mechanics.ts",
-   "line": 388,
+   "line": 384,
    "d": [],
    "onPage": false,
    "min": 0.1,
@@ -1400,7 +1360,7 @@
    "default": "90",
    "classic": "90",
    "file": "src/bench/mechanics.ts",
-   "line": 390,
+   "line": 386,
    "d": [],
    "onPage": false,
    "min": 30,
@@ -1418,7 +1378,7 @@
    "default": "0.15",
    "classic": "0.15",
    "file": "src/bench/mechanics.ts",
-   "line": 392,
+   "line": 388,
    "d": [],
    "onPage": false,
    "min": 0.05,
@@ -1436,7 +1396,7 @@
    "default": "0.7",
    "classic": "0.7",
    "file": "src/bench/mechanics.ts",
-   "line": 382,
+   "line": 378,
    "d": [],
    "onPage": false,
    "min": 0.3,
@@ -2300,7 +2260,7 @@
    "default": "0",
    "classic": "0",
    "file": "src/bench/mechanics.ts",
-   "line": 332,
+   "line": 328,
    "d": [],
    "onPage": false,
    "min": 0,
@@ -2318,7 +2278,7 @@
    "default": "30",
    "classic": "30",
    "file": "src/bench/mechanics.ts",
-   "line": 334,
+   "line": 330,
    "d": [],
    "onPage": false,
    "min": 10,
@@ -2336,7 +2296,7 @@
    "default": "1000",
    "classic": "1000",
    "file": "src/bench/mechanics.ts",
-   "line": 337,
+   "line": 333,
    "d": [
     "D335"
    ],
@@ -2356,7 +2316,7 @@
    "default": "12",
    "classic": "12",
    "file": "src/bench/mechanics.ts",
-   "line": 339,
+   "line": 335,
    "d": [
     "D335"
    ],
@@ -2376,7 +2336,7 @@
    "default": "off",
    "classic": "off",
    "file": "src/bench/mechanics.ts",
-   "line": 341,
+   "line": 337,
    "d": [
     "D335"
    ],
@@ -2392,7 +2352,7 @@
    "default": "35",
    "classic": "35",
    "file": "src/bench/mechanics.ts",
-   "line": 343,
+   "line": 339,
    "d": [
     "D335"
    ],
@@ -2412,7 +2372,7 @@
    "default": "off",
    "classic": "off",
    "file": "src/bench/mechanics.ts",
-   "line": 348,
+   "line": 344,
    "d": [
     "D506",
     "D425"
@@ -2429,7 +2389,7 @@
    "default": "fixed",
    "classic": "fixed",
    "file": "src/bench/mechanics.ts",
-   "line": 351,
+   "line": 347,
    "d": [
     "D328"
    ],
@@ -2459,7 +2419,7 @@
    "default": "400",
    "classic": "400",
    "file": "src/bench/mechanics.ts",
-   "line": 353,
+   "line": 349,
    "d": [],
    "onPage": false,
    "min": 0,
@@ -2477,7 +2437,7 @@
    "default": "0.3",
    "classic": "0.3",
    "file": "src/bench/mechanics.ts",
-   "line": 355,
+   "line": 351,
    "d": [],
    "onPage": false,
    "min": 0.05,
@@ -2495,7 +2455,7 @@
    "default": "4",
    "classic": "4",
    "file": "src/bench/mechanics.ts",
-   "line": 357,
+   "line": 353,
    "d": [],
    "onPage": false,
    "min": 0,
@@ -2513,7 +2473,7 @@
    "default": "250",
    "classic": "250",
    "file": "src/bench/mechanics.ts",
-   "line": 359,
+   "line": 355,
    "d": [],
    "onPage": false,
    "min": 50,
@@ -2531,7 +2491,7 @@
    "default": "pandeiro",
    "classic": "pandeiro",
    "file": "src/bench/mechanics.ts",
-   "line": 409,
+   "line": 405,
    "d": [
     "D1183",
     "D1181"
@@ -2558,7 +2518,7 @@
    "default": "new",
    "classic": "new",
    "file": "src/bench/mechanics.ts",
-   "line": 411,
+   "line": 407,
    "d": [
     "D1186",
     "D522"
@@ -2585,7 +2545,7 @@
    "default": "piece",
    "classic": "piece",
    "file": "src/bench/mechanics.ts",
-   "line": 413,
+   "line": 409,
    "d": [
     "D1177",
     "D1174"
@@ -2620,7 +2580,7 @@
    "default": "piece",
    "classic": "piece",
    "file": "src/bench/mechanics.ts",
-   "line": 416,
+   "line": 412,
    "d": [
     "D1183",
     "D1182"
@@ -2647,7 +2607,7 @@
    "default": "on",
    "classic": "off",
    "file": "src/bench/mechanics.ts",
-   "line": 363,
+   "line": 359,
    "d": [
     "D378",
     "D376"

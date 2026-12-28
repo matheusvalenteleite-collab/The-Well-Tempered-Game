@@ -2725,6 +2725,12 @@
      "c2Cavaco",
      "c27"
     ],
+    "piece:wtc1f17.4": [
+     "c2Flute",
+     "c2Clarinet",
+     "c2Cavaco",
+     "c27"
+    ],
     "piece:wtc1f15.3": [
      "c2Clarinet",
      "c2Bandolim",
@@ -2893,6 +2899,12 @@
      "a3Vox",
      "a3Bass"
     ],
+    "piece:bwv54-3.4": [
+     "a3Vox",
+     "a3John",
+     "a2Guitar",
+     "a3Bass"
+    ],
     "piece:wtc1f22.5": [
      "a2Guitar",
      "a3John",
@@ -3019,6 +3031,11 @@
      "b2Flute",
      "b2Guitar",
      "b2Bass"
+    ],
+    "piece:wtc2f18.3": [
+     "b2FluteGuitar",
+     "b2Sax",
+     "b2BassRhodes"
     ],
     "piece:wtc1f01.4": [
      "b2Flute",
@@ -3211,11 +3228,6 @@
      "b2Guitar",
      "b2Bass"
     ],
-    "piece:wtc2f18.3": [
-     "b2Flute",
-     "b2Guitar",
-     "b2Bass"
-    ],
     "piece:wtc2f19.3": [
      "b2Flute",
      "b2Guitar",
@@ -3266,7 +3278,9 @@
    "also": [],
    "instruments": [
     "b2Bass",
+    "b2BassRhodes",
     "b2Flute",
+    "b2FluteGuitar",
     "b2Guitar",
     "b2Rhodes",
     "b2Sax"
@@ -10596,6 +10610,38 @@
     "capellaChoir",
     "capellaRec"
    ]
+  },
+  "b2FluteGuitar": {
+   "kind": "recorded",
+   "sample": "bossaAltoFlute",
+   "sets": [
+    "bossaAltoFlute"
+   ],
+   "folders": [
+    "altoFlute"
+   ],
+   "main": "altoFlute",
+   "articulationFolders": [],
+   "family": "flute",
+   "usedBy": [
+    "bossaNova"
+   ]
+  },
+  "b2BassRhodes": {
+   "kind": "recorded",
+   "sample": "jazzBass",
+   "sets": [
+    "jazzBass"
+   ],
+   "folders": [
+    "jazzBass"
+   ],
+   "main": "jazzBass",
+   "articulationFolders": [],
+   "family": "piano",
+   "usedBy": [
+    "bossaNova"
+   ]
   }
  },
  "recordings": {
@@ -11290,6 +11336,7 @@
    ],
    "instruments": [
     "b2Bass",
+    "b2BassRhodes",
     "bnBass",
     "jqBass",
     "s2Bass",
@@ -11410,6 +11457,7 @@
    ],
    "instruments": [
     "b2Flute",
+    "b2FluteGuitar",
     "seaFlute"
    ],
    "sounds": [
@@ -11764,6 +11812,7 @@
    ],
    "instruments": [
     "b2Flute",
+    "b2FluteGuitar",
     "c2Flute",
     "capFlute",
     "k2Tron",
@@ -11962,6 +12011,7 @@
     "a2Bass",
     "a3Bass",
     "b2Bass",
+    "b2BassRhodes",
     "jqBass",
     "s2Bass",
     "singB"
