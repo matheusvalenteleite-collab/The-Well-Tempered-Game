@@ -26,7 +26,7 @@ import { buildTree } from "./browse.ts";
 import { Browser } from "./browser.tsx";
 import { Tracks, type TrackRow } from "./tracks.tsx";
 import { download, encodeWav, exportName, renderPiece } from "./export.ts";
-import { fitFor, shortName } from "./ranges.ts";
+import { fitFor, partsOf, shortName } from "./ranges.ts";
 import { SeekBar } from "./seek.tsx";
 import "../bench/fonts/press-start-2p.css";
 import "../touch/touch.css";
@@ -93,7 +93,7 @@ function App() {
     if (mix.length) setMixState([]);
   }
   const own = useMemo(() => (st ? engine.ownInstruments() : []), [mixKey]);
-  const playing = (v: number): PatchId[] => mix[v] ?? (own[v] ? [own[v]!] : []);
+  const playing = (v: number): PatchId[] => mix[v] ?? (own[v] ? partsOf(own[v]!) : []);
   const nameOf = (v: number) => {
     const ids = playing(v);
     return ids.length ? ids.map(shortName).join(" + ") : (f?.voiceNames[v] ?? `VOICE ${v + 1}`);
@@ -107,7 +107,7 @@ function App() {
     const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
     if (!next.length) return;
     const m = f!.voices.map((_, i) => (i === v ? next : (mix[i] ?? null)));
-    const clean = m.map((ids, i) => (ids && !(ids.length === 1 && ids[0] === own[i]) ? ids : null));
+    const clean = m.map((ids, i) => (ids && !(own[i] && ids.join() === partsOf(own[i]!).join()) ? ids : null));
     setMixState(clean);
     void engine.setMix(clean.some(Boolean) ? clean : null);
   };

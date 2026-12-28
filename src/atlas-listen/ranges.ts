@@ -5,7 +5,8 @@
  * human name (tools/atlas/human-names.ts), the most specific first. The sound's own instrument on a voice is always kept.
  */
 import { humanName } from "../../tools/atlas/human-names.ts";
-import { PRESETS, presetById, type PatchId } from "../touch/sound.ts";
+import { guestsOf } from "../touch/sound/guests.ts";
+import { JOINED, PRESETS, presetById, type PatchId } from "../touch/sound.ts";
 
 /** [word in the human name, lowest, highest]: the first match wins. */
 const RANGES: readonly [RegExp, number, number][] = [
@@ -18,6 +19,8 @@ const RANGES: readonly [RegExp, number, number][] = [
   [/vibraphone/i, 53, 89],
   [/marimba/i, 45, 96],
   [/bells/i, 60, 96],
+  [/^bass \((bach brass)/i, 24, 65],
+  [/höfner|^bass \((jazz|salsa|bossa|abbey)/i, 28, 67],
   [/double bass|violone|electric bass|bass guitar|upright/i, 28, 67],
   [/bass viol|gamba/i, 26, 74],
   [/cello/i, 36, 81],
@@ -61,11 +64,14 @@ export function shortName(id: PatchId): string {
     .replace(/,\s*(recorded|synthesized)$/i, "");
 }
 
+/** The instruments of a voice as the mixer shows them: a joined one (BWV 887's flute with the guitar) as its two. */
+export const partsOf = (id: PatchId): PatchId[] => [...((JOINED as Partial<Record<PatchId, readonly PatchId[]>>)[id] ?? [id])];
+
 /** Every instrument the sound plays (its slots, its seats for every number of voices, its pieces' own line-ups), high to low as listed. */
 export function rosterOf(soundId: string): PatchId[] {
   const pr = presetById(soundId);
   const out: PatchId[] = [];
-  const add = (id: PatchId) => !out.includes(id) && out.push(id);
+  const add = (one: PatchId) => partsOf(one).forEach((id) => !out.includes(id) && out.push(id));
   for (const id of pr.slots ?? []) add(id);
   for (const k of Object.keys(pr.by ?? {}).sort((a, b) => Number(b) - Number(a))) for (const s of pr.by?.[Number(k)] ?? []) add(s[0]);
   for (const pc of Object.values(pr.pieces ?? {})) for (const l of Object.values(pc ?? {})) for (const s of l ?? []) add(s[0]);
@@ -80,8 +86,8 @@ export function fitFor(soundId: string, own: PatchId | null, pitches: readonly n
     const c = compassOf(id);
     return !c || (lo >= c[0] && hi <= c[1]);
   };
-  const out = own ? [own] : [];
-  for (const id of rosterOf(soundId)) if (id !== own && fits(id) && !out.includes(id)) out.push(id);
+  const out = own ? partsOf(own) : [];
+  for (const id of [...rosterOf(soundId), ...guestsOf(presetById(soundId).id)]) if (fits(id) && !out.includes(id)) out.push(id);
   return out;
 }
 

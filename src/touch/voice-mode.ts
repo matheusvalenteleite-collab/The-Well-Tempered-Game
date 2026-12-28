@@ -79,6 +79,8 @@ export interface OtherNote {
   band?: true;
   /** D1088: a doubling instrument's note (BandVoice.as): its seat in the piece's line-up, its gain; `pan` where several are merged into one (proto-game.ts mergeDoublings). */
   as?: { seat: number; gain: number; pan?: number };
+  /** D2092: the voices a merged doubling (mergeDoublings) sounds with, where they are more than `voice`. */
+  with?: number[];
   /** D1102: a band-only note's own ornament signs (BandVoice.orn). */
   orn?: string;
   /** D1292: begun before the run's start tick and still sounding there: sounded from the start tick for what is left of it (LISTEN's jumps). */

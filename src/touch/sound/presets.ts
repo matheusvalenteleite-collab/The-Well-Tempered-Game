@@ -683,6 +683,8 @@ export const PRESETS: Preset[] = [
     // D560: +2.1 dB over its pre-promotion level on the phone model (the mean of I/21 b. 1-8, II/9 b. 1-5, I/2 b. 3-14): matched back.
     phoneGain: 0.64,
     slots: ["c2Flute", "c2Bandolim", "c2Bandolim", "c2Cavaco", "c27"],
+    // D2091 (the owner, 6 Dec): BWV 862's fugue: flute, clarinet, cavaquinho, seven-string guitar.
+    pieces: { wtc1f17: { 4: [["c2Flute", -0.18, CHORO_FLUTE_SEAT], ["c2Clarinet", 0.12], ["c2Cavaco", 0.24], ["c27", -0.04]] } },
     groove: "choroBand",
     kit: "latin",
     room: 0,
@@ -750,7 +752,9 @@ export const PRESETS: Preset[] = [
       5: [["a2Guitar", 0], ["a3John", 0], ["a3Vox", 0], ["a3Hofner", 0], ["a3Bass", 0, 1.78]],
     },
     // I/4's five voices (today's band has John and the bass 8.3 LU under the loudest voice alone, D645's 6): John +8.5 dB, the third guitar +3.5, the bass +5 (D1266: re-measured with the Hofner fuzzed: John 6.0, bass 6.1 LU under on a phone).
-    pieces: { wtc1f04: { 5: [["a2Guitar", 0], ["a3John", 0, 2.7], ["a3Hofner", 0, 1.5], ["a3Vox", 0], ["a3Bass", 0, 1.78]] } },
+    pieces: { wtc1f04: { 5: [["a2Guitar", 0], ["a3John", 0, 2.7], ["a3Hofner", 0, 1.5], ["a3Vox", 0], ["a3Bass", 0, 1.78]] },
+      // D2093 (the owner, 6 Dec: "almost starting to sound like the Beatles"): "Wer Sünde tut", the violins sung, the violas and the alto on two guitars, the Höfner under.
+      "bwv54-3": { 4: [["a3Vox", 0], ["a3John", 0], ["a2Guitar", 0], ["a3Bass", 0, 1.2]] } },
     chain: BAND_CHAINS.beatles,
     // D1262: the plucked notes cut at 2 s, not 3 (BAND_SLIM's): with the piano and two guitars the worst piece held 26.6 MB decoded (D540: 25); 20.3 so (D1266: the piano gone, a third guitar in: re-checked).
     slim: { ...BAND_SLIM, pluckedS: 2 },
@@ -797,6 +801,8 @@ export const PRESETS: Preset[] = [
     // D645: the bass's exciter on a phone (BOSSA2_BASS_PHONE_EXCITE), the rest a little under it there: II/7's phone mix where it was.
     // D703: and its fugues re-matched to the base after the balance was rebuilt (renders, both paths).
     levels: { wtc2f07: { gain: 1.07, phoneGain: 0.95 } },
+    // D2090 (the owner, 6 Dec): BWV 887's fugue as he set it in Atlas: flute and guitar on the soprano, the saxophone on the alto, bass and Rhodes under.
+    pieces: { wtc2f18: { 3: [["b2FluteGuitar", -0.12], ["b2Sax", 0.06], ["b2BassRhodes", -0.02]] } },
     groove: "bossaNova",
     kit: "bossa",
     room: 0,
@@ -864,8 +870,6 @@ export const PRESETS: Preset[] = [
   // voices the viola above the harp (a second harp's line in five). Seated as Debussy's trio, the harp in the middle.
   {
     id: "fluteHarp",
-    // D703: the fugue's own level re-matched to the base after the balance was rebuilt (renders, both paths).
-    levels: { wtc2f18: { gain: 0.92, phoneGain: 1.08 } },
     name: "FLUTE & HARP",
     // D586-D590: matched to the median of twelve offered sounds (D436's way: I/21 b. 1-8, II/9 b. 1-5, Herr Bach on top; measured).
     gain: 1,

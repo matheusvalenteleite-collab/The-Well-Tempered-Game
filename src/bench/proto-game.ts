@@ -195,6 +195,8 @@ export class ProtoGame {
   anchorTick: number;
   nextBeat: number;
   nextOther = 0;
+  /** D2092: the doublings of the player's line due but its note not struck yet (indexes in `others`): sounded with the strike, dropped on a miss. `pass2`: due in a repeat whose first pass is not over. */
+  doublingsDue: { k: number; pass2: boolean }[] = [];
   readonly shapes: Shape[];
   /** D1880 (MECH.harpRing): where the band's harp rings past a written end, "voice:on" → its sounding end (ticks). */
   readonly harpRing: Map<string, number>;

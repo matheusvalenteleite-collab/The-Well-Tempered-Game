@@ -119,6 +119,7 @@ export function stopAll(self: ProtoGame) {
   for (const p of self.pedalList) for (const sd of p.sounds) sd.stop();
   for (const b of self.band) b.sd.stop();
   self.band = [];
+  self.doublingsDue = [];
   for (const sd of self.pedalled) sd.stop();
   self.pedalled = [];
   for (const h of self.held.values()) for (const sd of [...h.sounds, ...(h.fx ?? [])]) sd.stop();

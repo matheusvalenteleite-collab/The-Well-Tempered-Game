@@ -146,7 +146,7 @@ const OWN_SOUND: Readonly<Record<string, string>> = {
   wtc1p16: "chip",
   wtc1f16: "abbeyRoad",
   wtc1p17: "chip",
-  wtc1f17: "fluteHarp",
+  wtc1f17: "chorinho", // D2091: the owner, as he set it in Atlas
   wtc1p18: "harpsichordSampled",
   wtc1f18: "pianoSampled",
   wtc1p19: "harpsichordSampled",
@@ -197,7 +197,7 @@ const OWN_SOUND: Readonly<Record<string, string>> = {
   wtc2p17: "chip",
   wtc2f17: "chip",
   wtc2p18: "harpsichordSampled",
-  wtc2f18: "fluteHarp",
+  wtc2f18: "bossaNova", // D2090: the owner, as he set it in Atlas
   wtc2p19: "harpsichordSampled",
   wtc2f19: "super16",
   wtc2p20: "harpsichordSampled",

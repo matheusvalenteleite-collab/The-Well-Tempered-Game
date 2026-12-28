@@ -202,7 +202,6 @@ export const OCTAVE_SEATS: Readonly<Record<string, Readonly<Record<string, Parti
     wtc2f13: { 3: [["b2Flute", -0.12], ["b2Guitar", 0.06], ["b2Bass", -0.02]] },
     wtc2f15: { 3: [["b2Guitar", -0.12], ["b2Guitar", 0.06], ["b2Bass", -0.02]] },
     wtc2f17: { 4: [["b2Flute", -0.12], ["b2Rhodes", 0.16], ["b2Guitar", 0.04], ["b2Bass", -0.02]] },
-    wtc2f18: { 3: [["b2Flute", -0.12], ["b2Guitar", 0.06], ["b2Bass", -0.02]] },
     wtc2f19: { 3: [["b2Flute", -0.12], ["b2Guitar", 0.06], ["b2Bass", -0.02]] },
     wtc2f20: { 3: [["b2Flute", -0.12], ["b2Guitar", 0.06], ["b2Bass", -0.02]] },
     wtc2f21: { 3: [["b2Flute", -0.12], ["b2Guitar", 0.06], ["b2Bass", -0.02]] },

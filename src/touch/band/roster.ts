@@ -30,6 +30,9 @@ export const BAND_PLAYERS: Readonly<Record<string, BandPlayer>> = {
   b2Sax: p("SAX", "TENOR SAX", { skin: SK.d, hair: "afro", hc: "#17121c", shirt: "#e8574c", pants: "#e9e4d8", inst: "sax", pal: { N: "#d8b050" } }),
   b2Guitar: p("GUITAR", "NYLON GUITAR", { skin: SK.a, hc: "#5a3a22", shirt: "#3f9a6b", pants: "#e9e4d8", inst: "guitar", pal: { G: "#c8873a", N: "#4a2c1a", D: "#2a1a08" } }),
   b2Bass: p("BASS", "BASS", { skin: SK.e, hc: "#2a2018", shirt: "#f0902f", pants: "#2b2b3b", inst: "bass", pal: { B: "#8a4a2a", N: "#4a2c1a" } }),
+  // D2090: two on one line (BWV 887): the player of the line's own instrument, both names
+  b2FluteGuitar: p("FLUTE+GTR", "ALTO FLUTE AND NYLON GUITAR", { skin: SK.c, hc: "#1d1a22", shirt: "#f2d84a", pants: "#3b5a3a", inst: "flute" }),
+  b2BassRhodes: p("BASS+RHODES", "BASS AND RHODES PIANO", { skin: SK.e, hc: "#2a2018", shirt: "#f0902f", pants: "#2b2b3b", inst: "bass", pal: { B: "#8a4a2a", N: "#4a2c1a" } }),
   // ABBEY ROAD
   a2Moog: p("MOOG", "MOOG", { skin: SK.a, hair: "long", hc: "#3a2418", shirt: "#e9e4d8", pants: "#e9e4d8", inst: "moog", pal: { K: "#c8c3b4" } }),
   a2Guitar: p("LEAD", "LEAD GUITAR", { skin: SK.b, hair: "long", hc: "#1d1a22", shirt: "#c9b27a", pants: "#3a3a4a", inst: "guitar", pal: { G: "#c0402f", N: "#c89a5a", D: "#401010" } }),

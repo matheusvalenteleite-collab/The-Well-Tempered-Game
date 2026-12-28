@@ -39,7 +39,7 @@ test("D585-D590: the fugues' own sounds and drums as the owner's verdicts set th
     wtc1f15: ["berlinSchool", "scoreSynth"], // D893-D894: MEGA FM withdrawn; its other pick, the synth kit; D910: BERLIN SCHOOL (the owner: electronic)
     wtc2f24: ["analog", "arcade"],
     wtc1f19: ["oboeTrio", "stooges"], // D1265: VAUDEVILLE retired; ZELENKA TRIO, the slapstick kit kept as its drums
-    wtc2f18: ["fluteHarp", "swell"],
+    // D2090: II/18 on BOSSA NOVA with its own groove (below), no longer on FLUTE & HARP with the swells.
     // D594, D596: I/24 then on SID 64 with SYNTH KIT's staged build (the owner: "too slow and boring … change its instrument").
     wtc1f24: ["sid64", "scoreSynth"],
     wtc1f20: ["krautrock", "liebezeit"],
@@ -49,6 +49,12 @@ test("D585-D590: the fugues' own sounds and drums as the owner's verdicts set th
   for (const [id, [sound, style]] of Object.entries(want)) {
     assert.equal(PIECE_SOUND[id], sound, id);
     assert.equal(FUGUE_STYLES[id], style, id);
+  }
+  // D2090, D2091: II/18 and I/17 play their sounds' own grooves; I/17 on FLUTE & HARP keeps no drums.
+  for (const [id, sound] of [["wtc2f18", "bossaNova"], ["wtc1f17", "chorinho"]]) {
+    assert.equal(PIECE_SOUND[id], sound, id);
+    assert.equal(FUGUE_STYLES[id], undefined, id);
+    assert.equal(homeFor(id, sound), homeStyleFor(sound), id);
   }
   // I/13 unchanged (the owner: keep its default).
   assert.equal(PIECE_SOUND.wtc1f13, "oboeTrio");
