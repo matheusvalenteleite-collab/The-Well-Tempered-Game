@@ -27,7 +27,7 @@ const KEYS = ["C", "G", "D", "A", "E", "B", "F#", "F", "Bb", "Eb", "Ab", "Db", "
 
 test("the second dances and middle movements carry their own key", () => {
   const want: Record<string, string> = {
-    "bwv806-9": "a", "bwv807-6": "A", "bwv808-5": "g", "bwv808-6": "G", "bwv809-6": "d", "bwv810-6": "E", "bwv811-7": "D",
+    "bwv806-9": "a", "bwv807-6": "A", "bwv808-5": "g", "bwv809-6": "d", "bwv810-6": "E", "bwv811-7": "D",
     "bwv831-4": "D", "bwv831-6": "B", "bwv831-9": "b", "bwv1001-3": "Bb", "bwv1005-1": "C", "bwv1005-3": "F", "bwv1006-1": "E", "bwv1007-6": "g",
     "bwv1014-3": "D", "bwv1015-3": "f#", "bwv925": "D", "bwv651": "F",
   };

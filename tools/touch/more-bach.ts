@@ -5362,12 +5362,100 @@ function firstEnding(second: Built, first: Built, rp: { from: number; to: number
   };
 }
 
+/**
+ * D2100: two dances the print plays as one piece, the first again after the second (its "da capo"; D1148): built apart from their own specs, then joined under the first's
+ * id. `lines`: the joined piece's lines, each named by the line of either dance it holds (null: silent in that dance). The return is played straight through, as printed.
+ */
+const DA_CAPO: Readonly<Record<string, { second: string; title: string; short: string; lines: { name: string; of: [number | null, number | null] }[]; playable: number[]; sections: [string, string, string] }>> = {
+  "bwv808-5": {
+    second: "bwv808-6",
+    title: "English Suite No. 3 in G minor, Gavottes I and II",
+    short: "GAVOTTES I, II",
+    lines: [{ name: "Right hand", of: [0, 0] }, { name: "Left hand", of: [1, 1] }, { name: "Drone", of: [null, 2] }],
+    playable: [0, 1],
+    sections: ["GAVOTTE I", "GAVOTTE II", "GAVOTTE I AGAIN"],
+  },
+};
+/** D2100: the specs that are no piece of their own: a dance joined to the one before it. By the second dance's id, the first's. */
+export const FOLDED: ReadonlyMap<string, string> = new Map(Object.entries(DA_CAPO).map(([first, d]) => [d.second, first]));
+
+function daCapo(one: Built, two: Built, d: (typeof DA_CAPO)[string]) {
+  if (one.meter !== two.meter || one.barTicks !== two.barTicks || one.entries.length || two.entries.length) throw new Error(`${one.id}: cannot be joined to ${two.id}`);
+  for (const [i, f] of [one, two].entries()) if (f.voices.some((_, v) => d.lines.filter((l) => l.of[i] === v).length !== 1)) throw new Error(`${f.id}: a line left out of the joined piece`);
+  const parts = [{ f: one, i: 0 }, { f: two, i: 1 }, { f: one, i: 0 }].map((p, k) => ({ ...p, at: [0, one.length, one.length + two.length][k], name: d.sections[k] }));
+  // The bars numbered on: an upbeat completes the bar the dance before it left short.
+  const bars: { n: number; on: number }[] = [];
+  const barAdd: number[] = [];
+  for (const p of parts) {
+    const prev = bars.at(-1);
+    const upbeat = prev !== undefined && p.f.bars[0].n === 0;
+    if (prev && upbeat !== p.at - prev.on < one.barTicks) throw new Error(`${one.id}: the dances do not meet at a bar`);
+    if (upbeat && p.at - prev.on + p.f.bars[1].on !== one.barTicks) throw new Error(`${one.id}: the upbeat does not fill the bar before it`);
+    const add = prev ? prev.n + (upbeat ? 0 : 1 - p.f.bars[0].n) : 0;
+    barAdd.push(add);
+    bars.push(...p.f.bars.slice(upbeat ? 1 : 0).map((b) => ({ n: b.n + add, on: b.on + p.at })));
+  }
+  const note = (n: Note, at: number) => [n[0] + at, ...n.slice(1)] as Note;
+  const lineOf = (i: number, v: number) => d.lines.findIndex((l) => l.of[i] === v);
+  const lay = (vs: Note[][], i: number, at: number) => d.lines.map((l) => (l.of[i] === null ? [] : vs[l.of[i]!].map((n) => note(n, at))));
+  const layBand = (bs: Built["bandVoices"], i: number, at: number) => (bs ?? []).map((b) => ({ ...b, of: lineOf(i, b.of), notes: (b.notes as Note[]).map((n) => note(n, at)), ...(b.orn ? { orn: b.orn.map(([on, m, g]) => [on + at, m, g] as [number, number, string]) } : {}) }));
+  const laySigns = (os: Built["ornaments"], i: number, at: number) => (os ?? []).map(([v, on, g, w, gr]) => {
+    if (w) throw new Error(`${one.id}: a written-out ornament in a joined piece`);
+    return (gr ? [lineOf(i, v), on + at, g, null, gr] : [lineOf(i, v), on + at, g, null]) as NonNullable<Built["ornaments"]>[number];
+  });
+  const bandVoices = parts.flatMap((p) => layBand(p.f.bandVoices, p.i, p.at));
+  const ornaments = parts.flatMap((p) => laySigns(p.f.ornaments, p.i, p.at));
+  // The repeats are the first playing's: the return is printed without them.
+  const repeats = parts.slice(0, 2).flatMap((p, k) => (p.f.repeats ?? []).map((rp) => {
+    const first = (rp as { first?: FirstEnding }).first;
+    // A first ending's band-only voices are one for one the piece's; those of the other dance have nothing there.
+    const before = parts.slice(0, k).reduce((t, q) => t + (q.f.bandVoices?.length ?? 0), 0);
+    const own = layBand(first?.bandVoices as Built["bandVoices"], p.i, p.at);
+    const band = own.length ? { bandVoices: bandVoices.map((b, j) => own[j - before] ?? { ...b, notes: [] }) } : {};
+    return { ...span(rp, p.at, barAdd[k]), ...(first ? { first: { ...firstAt(first, p), ...band } } : {}) };
+  }));
+  function span(rp: { fromBar: number; toBar: number; from: number; to: number }, at: number, add: number) {
+    return { fromBar: rp.fromBar + add, toBar: rp.toBar + add, from: rp.from + at, to: rp.to + at };
+  }
+  function firstAt(e: FirstEnding, p: { i: number; at: number }): FirstEnding {
+    return { from: e.from + p.at, voices: lay(e.voices as Note[][], p.i, p.at), ...(e.ornaments ? { ornaments: laySigns(e.ornaments, p.i, p.at) } : {}) };
+  }
+  return {
+    ...one,
+    title: d.title,
+    short: d.short,
+    length: 2 * one.length + two.length,
+    bars,
+    voiceNames: d.lines.map((l) => l.name),
+    spell: { ...two.spell, ...one.spell },
+    voices: d.lines.map((_, v) => parts.flatMap((p) => lay(p.f.voices, p.i, p.at)[v])),
+    keys: parts.flatMap((p) => [...(p.f.keys[0]?.on ? [{ on: p.at, key: p.f.key }] : []), ...p.f.keys.map((k) => ({ on: k.on + p.at, key: k.key }))]),
+    signatures: parts.map((p) => ({ on: p.at, key: p.f.key })),
+    sections: parts.map((p, k) => ({ name: p.name, fromBar: p.f.bars[0].n + barAdd[k], toBar: p.f.bars.at(-1)!.n + barAdd[k], from: p.at, to: p.at + p.f.length })),
+    cadences: parts.flatMap((p, k) => p.f.cadences.map((c) => ({ ...c, on: c.on + p.at, bar: c.bar + barAdd[k] }))),
+    playable: d.playable,
+    ...(repeats.length ? { repeats } : {}),
+    ...(ornaments.length ? { ornaments } : {}),
+    ...(bandVoices.length ? { bandVoices } : {}),
+  };
+}
+
+/** D2100: the piece a spec gives the game: itself, or joined to its second dance. None for the second dance. */
+export function pieceOf(s: Spec) {
+  if (FOLDED.has(s.id)) return null;
+  const b = build(s);
+  const d = DA_CAPO[s.id];
+  return d ? { ...b, f: daCapo(b.f as Built, build(SPECS.find((x) => x.id === d.second)!).f as Built, d) } : b;
+}
+
 // --- Write ------------------------------------------------------------------------------------------
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const out = [];
   for (const s of SPECS) {
-    const { f, agree } = build(s);
+    const piece = pieceOf(s);
+    if (!piece) continue;
+    const { f, agree } = piece;
     out.push(f);
     const lastBar = f.bars.at(-1)?.n ?? 0;
     console.log(

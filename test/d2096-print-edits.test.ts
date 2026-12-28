@@ -14,22 +14,28 @@ import { applyPrintEdits, readPrintEdits } from "../tools/touch/print-edits.ts";
 const text = readFileSync(new URL("../data/sources/bach-808/signs/print/edits.tsv", import.meta.url), "utf8");
 const all = JSON.parse(readFileSync(new URL("../data/touch/more-bach.json", import.meta.url), "utf8")) as TouchFugue[];
 const rows = readPrintEdits(text);
-const piece = (id: string) => all.find((f) => f.id === id)!;
+/** Where a row's bar is in the game: Gavotte II (bwv808-6 in the table) comes after Gavotte I's 34 bars in the joined piece (D2100), its upbeat where its section starts. */
+const placeOf = (r: { id: string; bar: number }) => {
+  const second = r.id === "bwv808-6";
+  const f = all.find((x) => x.id === (second ? "bwv808-5" : r.id))!;
+  const at = (n: number) => f.bars.find((b) => b.n === n)!.on;
+  return { f, on: !second ? at(r.bar) : r.bar ? at(34 + r.bar) : f.sections![1].from, one: at(second ? 35 : 1), from: second ? f.sections![1].from : 0 };
+};
 const notesOf = (f: TouchFugue) => [...f.voices.flat(), ...(f.bandVoices ?? []).filter((b) => !b.as).flatMap((b) => b.notes)];
 
 test("every note and sign the table puts in is in the game", () => {
   let notes = 0;
   let signs = 0;
   for (const r of rows) {
-    const f = piece(r.id);
-    const bar = f.bars.find((b) => b.n === r.bar)!;
+    const bar = placeOf(r);
+    const f = bar.f;
     for (const it of r.in) {
       const m = /^([\d.]+):([A-G][#b]*\d)(?::([\d.]+|=))?(?:\*([A-Za-z]+))?(?:\/\d+)?$/.exec(it);
       if (!m) continue; // a small note or a chord sign
       const on = bar.on + Math.round(Number(m[1]) * f.tpq);
       const p = parsePitch(m[2]);
       // The upbeat's places are counted from the start of the file's bar, the game's from its first note: there only the pitch is asked for.
-      assert.ok(notesOf(f).some((n) => (r.bar ? Math.abs(n[0] - on) <= 2 : n[0] < f.bars[1].on) && n[2] === p.midi), `${r.id} bar ${r.bar}: ${it}`);
+      assert.ok(notesOf(f).some((n) => (r.bar ? Math.abs(n[0] - on) <= 2 : n[0] >= bar.from && n[0] < bar.one) && n[2] === p.midi), `${r.id} bar ${r.bar}: ${it}`);
       notes++;
       if (!m[4]) continue;
       const own = [...ornamentsOf(f)].some(([k, o]) => k.endsWith(`:${on}`) && o.signs.includes(m[4]));
@@ -49,8 +55,8 @@ test("every note and sign the table puts in is in the game", () => {
 
 test("the notes a file wrote out for an ornament are gone", () => {
   for (const r of rows) {
-    const f = piece(r.id);
-    const bar = f.bars.find((b) => b.n === r.bar)!;
+    const bar = placeOf(r);
+    const f = bar.f;
     const back = new Set(r.in.map((q) => /^([\d.]+):([A-G][#b]*\d)/.exec(q)).filter((q) => !!q).map((q) => `${bar.on + Math.round(Number(q![1]) * f.tpq)}:${parsePitch(q![2]).midi}`));
     for (const o of r.out) {
       const m = /^([\d.]+)\.\.([\d.]+):(\S+)$/.exec(o);

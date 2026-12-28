@@ -70,3 +70,5 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 **Corrected 28 Dec 2026 (D2095):** Gavotte I (bwv808-5) is an upbeat and 34 bars; Gavotte II (bwv808-6) is an upbeat and 16 bars. The table of movements above still counts from one measure too early for them (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.
 
 **Read against the print 28 Dec 2026 (D2096):** `signs/print/edits.tsv` lists every difference between the file and the print; the game plays the print. The passage above on ornament signs "not yet lined up" and the flags are the state before that.
+
+**Joined 28 Dec 2026 (D2100):** Gavotte I, Gavotte II and Gavotte I again are one piece in the game (bwv808-5); bwv808-6 is only a building step. The return is Gavotte I without its repeats.

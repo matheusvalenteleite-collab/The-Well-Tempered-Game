@@ -6,9 +6,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { fugueById, loadExtras } from "../src/touch/fugue.ts";
+import { fugueById, loadExtras, type TouchFugue } from "../src/touch/fugue.ts";
 import { parsePitch } from "../src/music/pitch.ts";
 import { readPrintEdits } from "../tools/touch/print-edits.ts";
+import { build, FOLDED, SPECS } from "../tools/touch/more-bach.ts";
 import { readMusicXml, type XmlScore } from "../tools/touch/musicxml.ts";
 
 await loadExtras();
@@ -17,6 +18,10 @@ const ROOT = new URL("../", import.meta.url);
 type Row = { id: string; bwv: string; number: number; xml: string; ranges: [number, number, number?][]; P: number; bar: number; bars: number; repeats: unknown[] };
 type Movement = { name: string; file_measures: [number, number] };
 const ROWS: Row[] = JSON.parse(readFileSync(new URL("tools/touch/suite-specs.json", ROOT), "utf8"));
+
+/** D2100: two dances joined into one piece are checked each by itself, as built before the joining (test/d2100-da-capo.test.ts checks the joined piece). */
+const joined = new Set([...FOLDED].flat());
+const danceOf = (id: string) => (joined.has(id) ? (build(SPECS.find((s) => s.id === id)!).f as unknown as TouchFugue) : fugueById(id));
 
 /** Opened on the second playing's first bar, which differs from the first playing's: to settle against the print when their suite is done (BACKLOG). */
 const OPENS_ON_REPEAT = new Set(["bwv809-5", "bwv815-4"]);
@@ -68,7 +73,7 @@ test("D2095: each suite movement opens on the source's first measure and ends on
     // The end: the last sounding measure, or that same bar in the half's other playing; a source file may add an empty measure after it.
     const silent = to > last && to < end;
     assert.ok(silent || key(notesOf(to)) === key(notesOf(last)), `${r.id}: ends on measure ${to + 1}, the source on ${last + 1}`);
-    const f = fugueById(r.id);
+    const f = danceOf(r.id);
     const all = [...f.voices.flat(), ...(f.bandVoices ?? []).flatMap((b) => b.notes)] as readonly (readonly number[])[];
     const on = f.bars.at(silent ? -1 - (to - last) : -1)!.on;
     const struck = all.filter((n) => n[0] >= on).map((n) => ({ at: n[0] - on, midi: n[2] }));
@@ -80,7 +85,7 @@ test("D2095: each suite movement opens on the source's first measure and ends on
 test("D2095: the number of bars and the bar's length are the source's", () => {
   for (const r of ROWS) {
     const { first, end } = source(r);
-    const f = fugueById(r.id);
+    const f = danceOf(r.id);
     assert.equal(f.bars.length, r.bars, r.id);
     assert.equal(f.barTicks, r.bar, `${r.id}: the bar's length`);
     if (r.repeats.length !== 2) continue; // written once, or its repeats only partly found

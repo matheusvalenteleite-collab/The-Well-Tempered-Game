@@ -143,6 +143,8 @@ export interface TouchFugue {
    * and the ticks [from, to) (a section's end is before the next section's upbeat, which its last bar holds; none is given where the data leaves out a first ending the print writes, D2097; `first` holds it where the data has it, D2099).
    */
   repeats?: { fromBar: number; toBar: number; from: number; to: number; first?: FirstEnding }[];
+  /** D2100: the key signatures in force, each from its tick, in a piece whose second dance has another (absent: the piece's own `key` throughout). */
+  signatures?: { on: number; key: string }[];
   /**
    * D363: the band-only voices: where an edition writes two notes at once in one voice (the kern
    * encodings' split spines in 14 of the 48, Mutopia's extra voices on a staff in Contrapunctus 5-7),
@@ -336,6 +338,11 @@ export function fugueOnly(id: string): string {
 /** The tick where bar n starts (the end of the piece past the last bar). */
 export function barStart(f: TouchFugue, n: number): number {
   return f.bars.find((b) => b.n === n)?.on ?? f.length;
+}
+
+/** D2100: the key whose signature is printed at a tick: the piece's own, but in a dance joined to one in another key. */
+export function signatureKeyAt(f: Pick<TouchFugue, "key" | "signatures">, tick: number): string {
+  return f.signatures?.filter((k) => k.on <= tick).at(-1)?.key ?? f.key;
 }
 
 /** The key the music is in at a tick: the last reached (an entry begun, a cadence), the piece's own before the first. */

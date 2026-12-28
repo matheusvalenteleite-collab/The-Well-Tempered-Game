@@ -11,7 +11,7 @@ import { keySteps, MORDENT_NOTE_S, mordentUnit, ornamentUnit, realise, TRILL_SET
 import { MECH } from "../bench/mechanics.ts";
 import { parsePitch } from "../music/pitch.ts";
 import { FRENCH, frenchParts, frenchPerformed, type TrillPlace } from "./french-manner.ts";
-import { beatOf, type TouchFugue, type TouchNote } from "./fugue.ts";
+import { beatOf, signatureKeyAt, type TouchFugue, type TouchNote } from "./fugue.ts";
 import type { FreeKind } from "./free-ornament.ts";
 
 type Row = [number, number, string, string, string[]?];
@@ -399,14 +399,14 @@ export function contextSteps(f: TouchFugue, on: number, midi: number, signs = ""
 }
 
 function readSteps(f: TouchFugue, on: number, midi: number, signs: string): { stepAbove(m: number): number; stepBelow(m: number): number } {
-  const sig = keySteps(signature(f.key));
+  const sig = keySteps(signature(signatureKeyAt(f, on)));
   let step: number | null = null;
   for (const v of f.voices) for (const n of v) if (n[0] === on && n[2] === midi) step = n[3];
   // D2096: a sign on a band-only note (BandVoice.orn): its letter from that note, so its steps are read from the bar like any other's.
   if (step === null) for (const b of f.bandVoices ?? []) for (const n of b.notes) if (n[0] === on && n[2] === midi) step = n[3];
   if (step === null) return sig;
   const barOn = [...f.bars].reverse().find((b) => b.on <= on)?.on ?? 0;
-  const alter = signature(f.key);
+  const alter = signature(signatureKeyAt(f, on));
   const pcOf = (m: number) => ((m % 12) + 12) % 12;
   const neighbour = (dir: 1 | -1): number | null => {
     const letter = ((((step as number) + dir) % 7) + 7) % 7;

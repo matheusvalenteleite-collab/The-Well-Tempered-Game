@@ -71,8 +71,8 @@ let failed = 0;
     for (let i = 0; i < 30 && (await p.$('#intro')); i++) { await p.mouse.click(W / 2, H / 2); await p.waitForTimeout(1200); } await p.waitForTimeout(500);
     const x = await p.$('#install-hint-x'); if (x) await x.click().catch(() => {});
     await p.click('#tab-book-MORE'); await p.waitForTimeout(500);
-    for (const id of ['#family-keyboard', '#work-bwv808-1']) { await p.waitForSelector(id, { timeout: 60000 }); await p.$eval(id, (el) => { el.scrollIntoView({ block: 'center' }); el.click(); }); await p.waitForTimeout(400); }
-    await p.$eval('#card-bwv808-6', (el) => { el.scrollIntoView({ block: 'center' }); el.click(); }); await p.waitForTimeout(400);
+    for (const id of ['#family-keyboard', '#work-bwv810-1']) { await p.waitForSelector(id, { timeout: 60000 }); await p.$eval(id, (el) => { el.scrollIntoView({ block: 'center' }); el.click(); }); await p.waitForTimeout(400); }
+    await p.$eval('#card-bwv810-6', (el) => { el.scrollIntoView({ block: 'center' }); el.click(); }); await p.waitForTimeout(400);
     await p.click((await p.$('#sel-play')) ? '#sel-play' : '#play');
     // Nothing is played while it waits: the crowd stays (the developer view's handle on the game).
     await p.waitForFunction(() => window.__wtgGame, null, { timeout: 60000 }); await p.evaluate(() => { window.__wtgGame.o.fail = false; });

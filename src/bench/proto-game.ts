@@ -13,7 +13,7 @@
  */
 import type { RecordedBand } from "./game/recorded-band.ts";
 import type { PreparedLine } from "./game/prepared-line.ts";
-import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type TouchFugue } from "../touch/fugue.ts";
+import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, signatureKeyAt, type TouchFugue } from "../touch/fugue.ts";
 import { SHARED_RUNS, sharedRunNotes } from "./shared-runs.ts";
 import { articulationFor, musicLengths } from "../touch/music-articulation.ts";
 import { chordOf, type LaneNote, laneNotes, type LaneOptions, options, strike, windowOf } from "../touch/lanes.ts";
@@ -1821,7 +1821,7 @@ export class ProtoGame {
     for (const v of this.f.voices) for (const n of v) if (n[0] >= barOn && n[0] <= on && ((n[3] % 7) + 7) % 7 === letter && (!best || n[0] >= best[0])) best = [n[0], n[2]];
     const nat = [0, 2, 4, 5, 7, 9, 11][letter];
     if (best) return ((((best[1] % 12) + 12) % 12) - nat + 18) % 12 - 6;
-    return keySignature(local ? keyAt(this.f, on) : this.f.key)["CDEFGAB"[letter]] ?? 0;
+    return keySignature(local ? keyAt(this.f, on) : signatureKeyAt(this.f, on))["CDEFGAB"[letter]] ?? 0;
   }
   /** D376: a slide arrived early sounds from here: half the note's PERFECT window before it. */
   glennOpen(k: number, n: LaneNote): number {

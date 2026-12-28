@@ -66,8 +66,8 @@ function play(f: TouchFugue, o: { repeat?: boolean; press?: number[]; strike?: (
 }
 const heard = (r: Run) => r.notes.map((n) => [n.midi, +n.at.toFixed(6), +n.len.toFixed(6)]);
 
-/** Dances whose last section ends a little before the last note's written end (808-2, 808-3, 808-7), at it (808-6), and a beat past it (1002-3). */
-const LAST = ["bwv808-2", "bwv808-3", "bwv808-6", "bwv808-7", "bwv1002-3"];
+/** Dances whose last section ends a little before the last note's written end (808-2, 808-3, 808-7), at it (810-6), and a beat past it (1002-3). */
+const LAST = ["bwv808-2", "bwv808-3", "bwv810-6", "bwv808-7", "bwv1002-3"];
 
 for (const id of LAST) {
   const f = fugueById(id);
@@ -131,7 +131,7 @@ for (const id of LAST) {
 }
 
 test("D2097: all of a dance's repeats taken: each section twice, in time, and the dance ends", () => {
-  const f = fugueById("bwv808-6");
+  const f = fugueById("bwv810-6");
   const r = play(f, { press: [0, 1] });
   assert.ok(r.over);
   assert.equal(r.seen.filter((e, i) => i > 0 && e.now < r.seen[i - 1].now - 100).length, 2, "two jumps back");
@@ -142,7 +142,7 @@ test("D2097: all of a dance's repeats taken: each section twice, in time, and th
 });
 
 test("D2097, D1079: the last section's second pass leaves the grade as the first pass made it", () => {
-  const f = fugueById("bwv808-6");
+  const f = fugueById("bwv810-6");
   const last = f.repeats!.at(-1)!;
   const patchy = (i: number) => i % 3 !== 0;
   const score = (r: Run) => { const x = r.g.results(); return { right: x.right, wrong: x.wrong, missed: x.missed, of: x.of, score: x.score, grade: x.grade }; };

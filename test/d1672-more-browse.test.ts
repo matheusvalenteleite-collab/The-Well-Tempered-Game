@@ -26,7 +26,7 @@ test("D1672: counts per family and in all", () => {
   assert.deepEqual(["keyboard", "organ", "concertos", "vocal", "learned"].map(n), [85, 46, 15, 3, 13]);
   assert.equal(n("trio"), 7); // D1703: BWV 525-530 and 1039
   assert.equal(fams.reduce((a, f) => a + f.nWorks, 0), 169);
-  assert.equal(fams.reduce((a, f) => a + f.nPieces, 0), 535) // D2003, D1856: + 8 PDMX organ pieces, BWV 734, 735, 751; D1855-D1854: + 693, 721, 727. D1944: BWV 997 (5 movements). D1943: BWV 994. D1878: BWV 1017. D1853: + BWV 720, 723, 724. D1845: and BWV 618-644;
+  assert.equal(fams.reduce((a, f) => a + f.nPieces, 0), 534) // D2100: 808 Gavottes one piece. D2003, D1856: + 8 PDMX organ pieces, BWV 734, 735, 751; D1855-D1854: + 693, 721, 727. D1944: BWV 997 (5 movements). D1943: BWV 994. D1878: BWV 1017. D1853: + BWV 720, 723, 724. D1845: and BWV 618-644;
 });
 
 test("D1673: the Orgelbüchlein is one work; the Mass is one work in four parts", () => {
