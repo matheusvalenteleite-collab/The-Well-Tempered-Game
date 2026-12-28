@@ -54,4 +54,4 @@ This would replace the DOUBTFUL category he asked for on 7 December. Known wrong
 - The game never adds notes. A trial of added ornaments is allowed if it says so openly and a real player could play it (7 December).
 - Loudness isn't tied to the score. Bach's own *p* and *f* are played as modest steps, whatever the player gets right or wrong (1 December).
 - The held pedal in Prelude I/1 is held, not struck again (D253, D254).
-- The new way of scoring, the end page and Gould's sentences (D1980–D1983) are approved but new. They wait until step 5 is closed and aren't part of "finished".
+- The new way of scoring, the end page and Gould's sentences (D2085, D1981-D1983) are approved but new. They wait until step 5 is closed and aren't part of "finished".

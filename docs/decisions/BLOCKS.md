@@ -109,3 +109,5 @@ Take the next number from the end of the newest range file (it was D1210 when th
 **6 Dec (Fasch, MINIMAL):** one decision, placeholder numbered at merge: D2006.
 **6 Dec (ornaments + lift study):** D1963-D1969 entered (carried from claude/study-ornaments-lift: ornament P1-P4a, the performer's lift per instrument, C for five instruments, chip no lift). D1970 released.
 **7 Dec (live fix):** D1980 used.
+
+**28 Dec (clean version, step 4):** claude/rules-controls-review brought in: D1938-D1942, D1972-D1974, D1979, D1981-D1988 as the branch has them; its D1980 (the score is one %) is D2085, because dev's D1980 is another decision. Next free: D2086.

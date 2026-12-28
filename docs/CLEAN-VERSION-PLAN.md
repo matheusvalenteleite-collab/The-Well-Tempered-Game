@@ -60,7 +60,7 @@ Reading and measuring only. **Broad before deep:** everything is listed and labe
 
 The page: `docs/FINISHED.md` (accepted by him, 28 December; it replaces the minimum below).
 
-One page, agreed before any repairs. It starts from what he already decided on 6 December (D1979–D1988 on branch `claude/rules-controls-review`), above all the two gates: a machine check to enter, his ear for opening sound, speed and voices. Proposed minimum:
+One page, agreed before any repairs. It starts from what he already decided on 6 December (D1979, D1981-D1988, D2085), above all the two gates: a machine check to enter, his ear for opening sound, speed and voices. Proposed minimum:
 
 - **A piece:** complete; notes checked against a source; ornaments and repeats as the source gives them; a fitting opening sound; a part worth playing; no voice lost or buried; title, number and source shown. Good articulation is a goal beyond the minimum, met first in the important pieces.
 - **A sound:** every voice audible at the written pitch in the pieces that offer it; it plays as its instrument can; he has heard it and kept it.
