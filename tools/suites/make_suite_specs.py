@@ -27,6 +27,30 @@ def pretty(name):
     return " ".join(NAMES.get(w, w) for w in name.split(" "))
 
 
+def upbeat_first(mv):
+    """D2095: eight movements whose upbeat the sources pass missed. The file writes them "upbeat, bars 1-7, bar 8 with the upbeat back, bars 1-7,
+    bar 8 with the next half's upbeat, ...", so equal stretches are found one measure early: the upbeat is taken for bar 1, "bar 1" differs between
+    the passes, and one measure is left over at the end (the true closing bar). Here each stretch is moved on by that one measure. Returns the
+    movement put right, or None when it isn't one of these."""
+    hs = mv["halves"]
+    s, e = mv["file_measures"]
+    if mv["upbeat"] or not mv["halves_status"].startswith("found") or len(hs) != 2:
+        return None
+    if [u["file_range"] for u in mv["unrepeated_stretches"]] != [[e - 1, e]] or hs[0]["file_first_pass"][0] != s:
+        return None
+    if hs[0]["print_bars_differing_between_passes"] != [1] or hs[1]["file_second_pass"][1] != e - 1:
+        return None
+    out = []
+    for i, h in enumerate(hs):
+        p0, p1 = h["print_bars"]
+        a, b = h["file_first_pass"]
+        c, d = h["file_second_pass"]
+        inner = [x - 1 for x in h["print_bars_differing_between_passes"] if x != p0]
+        out.append({**h, "print_bars": [0 if i == 0 else p0, p1], "file_first_pass": [a if i == 0 else a + 1, b + 1], "file_second_pass": [c + 1, d + 1],
+                    "print_bars_differing_between_passes": sorted({*inner, p1})})
+    return {**mv, "upbeat": True, "halves": out, "unrepeated_stretches": []}
+
+
 def sections(mv):
     """Ordered (first, last_exclusive) file-measure stretches for one pass of the movement, the bars' print numbers, repeats, notes."""
     s, e = mv["file_measures"]
@@ -98,6 +122,8 @@ def build(bwv):
         if "da capo" in mv["name"].lower():
             continue
         n += 1
+        moved = upbeat_first(mv)
+        mv = moved or mv
         idxs, reps, flags = sections(mv)
         first = ms[idxs[0]]
         nominal = F(first["nominal"]) if not isinstance(first["nominal"], F) else first["nominal"]
@@ -106,7 +132,13 @@ def build(bwv):
         ons = [n_["in"] for n_ in first["notes"] if not n_.get("grace")]
         P = 0
         skip = 0
-        if mv["upbeat"] and ons:
+        meter = None
+        full = F(ms[idxs[1]]["nominal"])
+        if moved and nominal < full:  # the upbeat alone in a measure with a time signature of its own (1/4 before 4/4)
+            P = int(nominal * 7680)
+            bar = int(full * 7680)
+            meter = "%d/%d" % tuple(ms[idxs[1]]["metre"])  # the piece's metre, which more-bach.ts would else read off the upbeat's
+        elif mv["upbeat"] and ons:
             P = int((nominal - min(ons)) * 7680)
             if P <= 0 or P >= bar:
                 P = 0
@@ -140,7 +172,7 @@ def build(bwv):
         out.append({
             "id": f"bwv{bwv}-{n}", "bwv": str(bwv), "suiteNo": suite_no, "kind": kind, "number": n, "movement": pretty(mv["name"]),
             "key": KEY[bwv], "keyWords": KEYWORD[KEY[bwv]], "xml": notes["file"].split("/")[1], "xmlUrl": notes["url"], "xmlUser": notes["user"],
-            "xmlId": notes["id"], "ranges": rg, "voices": voices, "voiceNames": names, "pickup": bool(P), "P": P, "bar": bar,
+            "xmlId": notes["id"], "ranges": rg, "voices": voices, "voiceNames": names, "pickup": bool(P), "P": P, "bar": bar, **({"meter": meter} if meter else {}),
             "repeats": rp, "bars": len(idxs), "metres": metres, "flags": flags, "halves_status": mv["halves_status"],
             "differing": [{"half": h["half"], "bars": h["print_bars_differing_between_passes"]} for h in mv["halves"]],
         })

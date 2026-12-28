@@ -1,0 +1,70 @@
+/**
+ * D2095: every movement of the keyboard suites is whole: it opens on the source's first measure, ends on its last sounding one, and has as many bars
+ * as the source says (each half written twice, the upbeat once). Eight dances had opened on a cadence and lost their last bar, the sources pass having
+ * taken the upbeat for bar 1 (tools/suites/make_suite_specs.py, upbeat_first).
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fugueById, loadExtras } from "../src/touch/fugue.ts";
+import { parsePitch } from "../src/music/pitch.ts";
+import { readMusicXml, type XmlScore } from "../tools/touch/musicxml.ts";
+
+await loadExtras();
+const ROOT = new URL("../", import.meta.url);
+type Row = { id: string; bwv: string; number: number; xml: string; ranges: [number, number, number?][]; P: number; bar: number; bars: number; repeats: unknown[] };
+type Movement = { name: string; file_measures: [number, number] };
+const ROWS: Row[] = JSON.parse(readFileSync(new URL("tools/touch/suite-specs.json", ROOT), "utf8"));
+
+/** Opened on the second playing's first bar, which differs from the first playing's: to settle against the print when their suite is done (BACKLOG). */
+const OPENS_ON_REPEAT = new Set(["bwv809-5", "bwv815-4"]);
+/** The upbeat's own short measure is counted as bar 1 here, not 0 (make_suite_specs.py, IMPLICIT_UPBEAT). */
+const UPBEAT_IS_BAR_1 = new Set(["bwv812-1", "bwv813-1", "bwv815-1"]);
+
+const files = new Map<string, { x: XmlScore; movements: Movement[] }>();
+const source = (r: Row) => {
+  if (!files.has(r.bwv))
+    files.set(r.bwv, {
+      x: readMusicXml(new URL(`data/sources/bach-${r.bwv}/pdmx/${r.xml}`, ROOT).pathname),
+      movements: (JSON.parse(readFileSync(new URL(`data/sources/bach-${r.bwv}/manifest.json`, ROOT), "utf8")).movements as Movement[]).filter((m) => !/da capo/i.test(m.name)),
+    });
+  const { x, movements } = files.get(r.bwv)!;
+  const notesOf = (i: number) => {
+    const a = x.measures[i].on, z = x.measures[i + 1]?.on ?? x.length;
+    return x.parts[0].notes.filter((n) => n[0] >= a && n[0] < z).map((n) => ({ at: n[0] - a, midi: parsePitch(n[2]).midi }));
+  };
+  const [first, end] = movements[r.number - 1].file_measures;
+  let last = end - 1;
+  while (last > first && !notesOf(last).length) last--; // a last measure of rests, or of tied-over notes only, strikes nothing
+  return { notesOf, first, last, end };
+};
+const key = (ns: { at: number; midi: number }[]) => [...new Set(ns.map((n) => `${n.at}:${n.midi}`))].sort().join(" ");
+
+test("D2095: each suite movement opens on the source's first measure and ends on its last sounding one", () => {
+  for (const r of ROWS) {
+    const { notesOf, first, last, end } = source(r);
+    const from = r.ranges[0][0] - 1, to = r.ranges.at(-1)![1] - 1;
+    if (!OPENS_ON_REPEAT.has(r.id)) assert.equal(key(notesOf(from)), key(notesOf(first)), `${r.id}: opens on measure ${from + 1}, the source on ${first + 1}`);
+    // The end: the last sounding measure, or that same bar in the half's other playing; a source file may add an empty measure after it.
+    const silent = to > last && to < end;
+    assert.ok(silent || key(notesOf(to)) === key(notesOf(last)), `${r.id}: ends on measure ${to + 1}, the source on ${last + 1}`);
+    const f = fugueById(r.id);
+    const all = [...f.voices.flat(), ...(f.bandVoices ?? []).flatMap((b) => b.notes)] as readonly (readonly number[])[];
+    const on = f.bars.at(silent ? -1 - (to - last) : -1)!.on;
+    const struck = all.filter((n) => n[0] >= on).map((n) => ({ at: n[0] - on, midi: n[2] }));
+    assert.equal(key(struck), key(notesOf(last)), `${r.id}: the closing bar in the game`);
+  }
+});
+
+test("D2095: the number of bars and the bar's length are the source's", () => {
+  for (const r of ROWS) {
+    const { first, end } = source(r);
+    const f = fugueById(r.id);
+    assert.equal(f.bars.length, r.bars, r.id);
+    assert.equal(f.barTicks, r.bar, `${r.id}: the bar's length`);
+    if (r.repeats.length !== 2) continue; // written once, or its repeats only partly found
+    const upbeat = r.P > 0 || UPBEAT_IS_BAR_1.has(r.id) ? 1 : 0;
+    const twice = 2 * (r.bars - upbeat) + upbeat;
+    assert.ok(end - first === twice || end - first === twice + 1, `${r.id}: ${r.bars} bars, upbeat ${upbeat}: ${twice} measures written out, ${end - first} in the source`);
+  }
+});

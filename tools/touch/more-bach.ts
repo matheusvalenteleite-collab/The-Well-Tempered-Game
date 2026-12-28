@@ -1862,7 +1862,7 @@ const FRENCH_SUITE_5: Spec[] = [
 type SuiteRow = {
   id: string; bwv: string; suiteNo: number; kind: string; number: number; movement: string; key: string; keyWords: string; xml: string;
   xmlUrl: string; xmlUser: string; xmlId: number; ranges: [number, number, number?][]; voices: string[]; voiceNames: string[]; pickup: boolean;
-  P: number; bar: number; repeats: NonNullable<Spec["repeats"]>; bars: number; flags: string[];
+  P: number; bar: number; meter?: string; repeats: NonNullable<Spec["repeats"]>; bars: number; flags: string[];
 };
 const SUITE_ROWS: SuiteRow[] = JSON.parse(readFileSync(new URL("./suite-specs.json", import.meta.url), "utf8"));
 /** D1730: the movements split into their real voices (tools/touch/suite-voices.ts writes this file): id -> {names, playable?}; the notes' lines are in data/sources/bach-<bwv>/pdmx/<id>-voices.json. */
@@ -1889,6 +1889,7 @@ const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   xmlPrint: true,
   ...(r.pickup ? { xmlPickup: true as const } : {}),
   xmlRanges: r.ranges,
+  ...(r.meter ? { xmlMeter: r.meter } : {}),
   ...(SUITE_SPLIT[r.id] ? { xmlVoiceMap: `${r.id}-voices.json` } : { xmlVoices: r.voices }),
   keepOrnaments: true,
   ...(r.repeats.length ? { repeats: r.repeats } : {}),

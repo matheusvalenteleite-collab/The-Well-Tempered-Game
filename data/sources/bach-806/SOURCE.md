@@ -63,5 +63,7 @@ All 10 movements are in the developer view's MORE tab only (never in play; nothi
 | bwv806-6 | Double II | 3/2 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [24]} | - |
 | bwv806-7 | Sarabande | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv806-8 | Bourrée I | 3/4, 4/4 | {'half': 1, 'bars': [1, 16]}, {'half': 2, 'bars': [48]} | metres in the file: 3/4, 4/4 |
-| bwv806-9 | Bourrée II | 1/4, 3/4, 4/4 | {'half': 1, 'bars': [1]}, {'half': 2, 'bars': [17]} | metres in the file: 1/4, 3/4, 4/4 |
+| bwv806-9 | Bourrée II | 1/4, 3/4, 4/4 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [36]} | metres in the file: 1/4, 3/4, 4/4 |
 | bwv806-10 | Gigue | 6/8 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [40]} | - |
+
+**Corrected 28 Dec 2026 (D2095):** Bourrée II (bwv806-9) is an upbeat and 36 bars. The table of movements above still counts from one measure too early for it (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.

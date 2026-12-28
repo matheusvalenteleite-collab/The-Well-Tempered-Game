@@ -566,20 +566,16 @@
   "xmlId": 770056,
   "ranges": [
    [
-    469,
-    469
-   ],
-   [
-    454,
+    453,
     468
    ],
    [
-    505,
-    505
+    485,
+    504
    ],
    [
-    486,
-    504
+    525,
+    525
    ]
   ],
   "voices": [
@@ -590,20 +586,24 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 1920,
   "bar": 7680,
+  "meter": "4/4",
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 16
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 1920
    },
    {
     "fromBar": 17,
-    "toBar": 36
+    "toBar": 36,
+    "upbeat": 1920,
+    "fromUpbeat": true
    }
   ],
-  "bars": 36,
+  "bars": 37,
   "metres": [
    "1/4",
    "3/4",
@@ -617,13 +617,13 @@
    {
     "half": 1,
     "bars": [
-     1
+     16
     ]
    },
    {
     "half": 2,
     "bars": [
-     17
+     36
     ]
    }
   ]
@@ -1020,20 +1020,16 @@
   "xmlId": 770546,
   "ranges": [
    [
-    441,
-    441
-   ],
-   [
-    434,
+    433,
     440
    ],
    [
-    465,
-    465
+    449,
+    464
    ],
    [
-    450,
-    464
+    481,
+    481
    ]
   ],
   "voices": [
@@ -1044,20 +1040,24 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 1920,
   "bar": 7680,
+  "meter": "4/4",
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 8
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 1920
    },
    {
     "fromBar": 9,
-    "toBar": 24
+    "toBar": 24,
+    "upbeat": 1920,
+    "fromUpbeat": true
    }
   ],
-  "bars": 24,
+  "bars": 25,
   "metres": [
    "1/4",
    "3/4",
@@ -1071,13 +1071,13 @@
    {
     "half": 1,
     "bars": [
-     1
+     8
     ]
    },
    {
     "half": 2,
     "bars": [
-     9
+     24
     ]
    }
   ]
@@ -1389,20 +1389,17 @@
   "xmlId": 774921,
   "ranges": [
    [
-    385,
-    385
+    377,
+    384,
+    3840
    ],
    [
-    378,
-    384
-   ],
-   [
-    419,
-    419
-   ],
-   [
-    394,
+    393,
     418
+   ],
+   [
+    445,
+    445
    ]
   ],
   "voices": [
@@ -1413,20 +1410,23 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 3840,
   "bar": 7680,
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 8
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 3840
    },
    {
     "fromBar": 9,
-    "toBar": 34
+    "toBar": 34,
+    "upbeat": 3840,
+    "fromUpbeat": true
    }
   ],
-  "bars": 34,
+  "bars": 35,
   "metres": [
    "2/4",
    "4/4"
@@ -1439,13 +1439,13 @@
    {
     "half": 1,
     "bars": [
-     1
+     8
     ]
    },
    {
     "half": 2,
     "bars": [
-     9
+     34
     ]
    }
   ]
@@ -1465,20 +1465,16 @@
   "xmlId": 774921,
   "ranges": [
    [
-    450,
-    450
-   ],
-   [
-    447,
+    446,
     449
    ],
    [
-    466,
-    466
+    454,
+    465
    ],
    [
-    455,
-    465
+    478,
+    478
    ]
   ],
   "voices": [
@@ -1489,20 +1485,24 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 3840,
   "bar": 7680,
+  "meter": "4/4",
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 4
+    "fromBar": 0,
+    "toBar": 4,
+    "upbeat": 3840
    },
    {
     "fromBar": 5,
-    "toBar": 16
+    "toBar": 16,
+    "upbeat": 3840,
+    "fromUpbeat": true
    }
   ],
-  "bars": 16,
+  "bars": 17,
   "metres": [
    "2/4",
    "4/4"
@@ -1515,13 +1515,13 @@
    {
     "half": 1,
     "bars": [
-     1
+     4
     ]
    },
    {
     "half": 2,
     "bars": [
-     5
+     16
     ]
    }
   ]
@@ -2370,20 +2370,16 @@
   "xmlId": 778371,
   "ranges": [
    [
-    401,
-    401
-   ],
-   [
-    394,
+    393,
     400
    ],
    [
-    425,
-    425
+    409,
+    424
    ],
    [
-    410,
-    424
+    441,
+    441
    ]
   ],
   "voices": [
@@ -2394,20 +2390,24 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 960,
   "bar": 2880,
+  "meter": "3/8",
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 8
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 960
    },
    {
     "fromBar": 9,
-    "toBar": 24
+    "toBar": 24,
+    "upbeat": 960,
+    "fromUpbeat": true
    }
   ],
-  "bars": 24,
+  "bars": 25,
   "metres": [
    "1/8",
    "2/8",
@@ -2421,13 +2421,13 @@
    {
     "half": 1,
     "bars": [
-     1
+     8
     ]
    },
    {
     "half": 2,
     "bars": [
-     9
+     24
     ]
    }
   ]
@@ -2907,16 +2907,16 @@
   "xmlId": 779796,
   "ranges": [
    [
-    481,
-    481
-   ],
-   [
-    474,
+    473,
     480
    ],
    [
     489,
     504
+   ],
+   [
+    521,
+    521
    ]
   ],
   "voices": [
@@ -2927,20 +2927,24 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 3840,
   "bar": 7680,
+  "meter": "2/2",
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 8
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 3840
    },
    {
     "fromBar": 9,
-    "toBar": 24
+    "toBar": 24,
+    "upbeat": 3840,
+    "fromUpbeat": true
    }
   ],
-  "bars": 24,
+  "bars": 25,
   "metres": [
    "2/2",
    "2/4"
@@ -2953,12 +2957,14 @@
    {
     "half": 1,
     "bars": [
-     1
+     8
     ]
    },
    {
     "half": 2,
-    "bars": []
+    "bars": [
+     24
+    ]
    }
   ]
  },
@@ -6188,20 +6194,17 @@
   "xmlId": 789831,
   "ranges": [
    [
-    129,
-    129
+    121,
+    128,
+    5760
    ],
    [
-    122,
-    128
-   ],
-   [
-    145,
-    145
-   ],
-   [
-    138,
+    137,
     144
+   ],
+   [
+    153,
+    153
    ]
   ],
   "voices": [
@@ -6212,20 +6215,23 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 1920,
   "bar": 7680,
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 8
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 1920
    },
    {
     "fromBar": 9,
-    "toBar": 16
+    "toBar": 16,
+    "upbeat": 1920,
+    "fromUpbeat": true
    }
   ],
-  "bars": 16,
+  "bars": 17,
   "metres": [
    "4/4"
   ],
@@ -6235,13 +6241,13 @@
    {
     "half": 1,
     "bars": [
-     1
+     8
     ]
    },
    {
     "half": 2,
     "bars": [
-     9
+     16
     ]
    }
   ]
@@ -6334,19 +6340,12 @@
   "xmlId": 789831,
   "ranges": [
    [
-    280,
-    280
+    268,
+    279,
+    2880
    ],
    [
-    269,
-    279
-   ],
-   [
-    308,
-    308
-   ],
-   [
-    293,
+    292,
     301
    ],
    [
@@ -6356,6 +6355,10 @@
    [
     303,
     307
+   ],
+   [
+    324,
+    324
    ]
   ],
   "voices": [
@@ -6366,20 +6369,23 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 2880,
   "bar": 5760,
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 12
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 2880
    },
    {
     "fromBar": 13,
-    "toBar": 28
+    "toBar": 28,
+    "upbeat": 2880,
+    "fromUpbeat": true
    }
   ],
-  "bars": 28,
+  "bars": 29,
   "metres": [
    "3/4"
   ],
@@ -6389,14 +6395,14 @@
    {
     "half": 1,
     "bars": [
-     1
+     12
     ]
    },
    {
     "half": 2,
     "bars": [
-     13,
-     23
+     22,
+     28
     ]
    }
   ]

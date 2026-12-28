@@ -50,5 +50,7 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv810-3 | Courante | 3/2 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [28]} | - |
 | bwv810-4 | Sarabande | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv810-5 | Passepied I | 2/8, 3/8 | - | no repeat found: the file's measures once as written (not found (the file may write each half once, or vary its repeats)); metres in the file: 2/8, 3/8 |
-| bwv810-6 | Passepied II | 1/8, 2/8, 3/8 | {'half': 1, 'bars': [1]}, {'half': 2, 'bars': [9]} | metres in the file: 1/8, 2/8, 3/8 |
+| bwv810-6 | Passepied II | 1/8, 2/8, 3/8 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [24]} | metres in the file: 1/8, 2/8, 3/8 |
 | bwv810-7 | Gigue | 3/8 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+
+**Corrected 28 Dec 2026 (D2095):** Passepied II (bwv810-6) is an upbeat and 24 bars. The table of movements above still counts from one measure too early for it (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.

@@ -68,9 +68,11 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 | id | movement | metre | disagreeing bars (second source) | flags |
 |---|---|---|---|---|
 | bwv827-1 | Fantasia | 3/8 | - | no repeat found: the file's measures once as written (free movement (no halves expected)) |
-| bwv827-2 | Allemande | 4/4 | {'half': 1, 'bars': [1]}, {'half': 2, 'bars': [9]} | - |
+| bwv827-2 | Allemande | 4/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [16]} | - |
 | bwv827-3 | Corrente | 3/4 | {'half': 1, 'bars': [20]}, {'half': 2, 'bars': [56]} | - |
-| bwv827-4 | Sarabande | 3/4 | {'half': 1, 'bars': [1]}, {'half': 2, 'bars': [13, 23]} | - |
+| bwv827-4 | Sarabande | 3/4 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [22, 28]} | - |
 | bwv827-5 | Burlesca | 3/4 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [17]} | - |
 | bwv827-6 | Scherzo | 2/4 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [32]} | - |
 | bwv827-7 | Gigue | 12/8 | {'half': 1, 'bars': [24]}, {'half': 2, 'bars': [50]} | - |
+
+**Corrected 28 Dec 2026 (D2095):** Allemande (bwv827-2) is an upbeat and 16 bars; Sarabande (bwv827-4) is an upbeat and 28 bars. The table of movements above still counts from one measure too early for them (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.

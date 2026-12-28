@@ -67,7 +67,7 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv814-6": { n: 3, names: THREE, playable: [0, 2] },
   "bwv814-3": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv808-4": { n: 4, names: FOUR, playable: [0, 2, 3] },
-  "bwv808-6": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv808-6": { n: 3, names: THREE, playable: [0, 1] }, // a musette: the lowest line is one held G (D2095)
   "bwv812-4": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv825-6": { n: 4, names: FOUR, playable: [0, 2, 3] },
   "bwv811-6": { n: 3, names: THREE, playable: [0, 1, 2] },

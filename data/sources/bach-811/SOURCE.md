@@ -52,5 +52,7 @@ All 8 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv811-4 | Sarabande | 3/2, 6/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | metres in the file: 3/2, 6/4 |
 | bwv811-5 | Double | 3/2 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [24]} | - |
 | bwv811-6 | Gavotte I | 2/2, 2/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [32]} | metres in the file: 2/2, 2/4 |
-| bwv811-7 | Gavotte II | 2/2, 2/4 | {'half': 1, 'bars': [1]}, {'half': 2, 'bars': []} | metres in the file: 2/2, 2/4 |
+| bwv811-7 | Gavotte II | 2/2, 2/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [24]} | metres in the file: 2/2, 2/4 |
 | bwv811-8 | Gigue | 12/16 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+
+**Corrected 28 Dec 2026 (D2095):** Gavotte II (bwv811-7) is an upbeat and 24 bars. The table of movements above still counts from one measure too early for it (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.
