@@ -115,6 +115,7 @@ import { filmOf } from "./films.ts";
 const GlennFilm = lazy(() => import("./GlennFilm.tsx").then((m) => ({ default: m.GlennFilm })));
 import { keepRun, LabRecorder } from "./lab/log.ts";
 import type { ReactNode } from "react";
+import { barTitle } from "./more-browse.ts";
 import { bookTwoNews, bookTwoOpen, BOOK_TWO_SEEN, LITE_HINT, liteVoice, saveLastVoice, forgetLastVoice, liteExtra, liteNextOrder, litePlatform, liteTabOf, liteTabs, litePlatformPref, readLite, saveLitePlatform, recordLite, recordLiteBest, recordLiteSlow, RULE_LEVELS, soundUnlocked, startHere, writeLite } from "./lite.ts";
 import { GRADE_INK, LiteGrid } from "./LiteGrid.tsx";
 import { pieceTitle, Selection } from "./Selection.tsx";
@@ -2519,7 +2520,8 @@ export function VoiceLegend({ names, played, ink, alone = false, families }: { n
  * formal title ("THE IMP · FUGUE 2 IN C MINOR"); the map that ran through it now stands at the left bar's foot.
  */
 function liteTitle(f: TouchFugue): string {
-  const formal = lang() === "en" || f.collection ? f.title.toUpperCase() : pieceName(f.kind, f.key, f.number);
+  const title = barTitle(f);
+  const formal = lang() === "en" || f.collection ? title.toUpperCase() : pieceName(f.kind, f.key, f.number);
   // D980: a ready prelude by its world's name too (THE SPARROW · PRELUDE 9 IN E MAJOR).
   const name = f.kind === "fugue" ? fugueName(f.id, lang()) : preludeReady(f.id) ? fugueName(fugueOfPrelude(f.id), lang()) : null;
   return name ? `${name.toUpperCase()} · ${formal}` : formal;

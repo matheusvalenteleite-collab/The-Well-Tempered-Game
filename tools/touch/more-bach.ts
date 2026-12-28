@@ -28,7 +28,7 @@ import { applyPrintEdits, readPrintEdits } from "./print-edits.ts";
 import { TPQ } from "../../src/wtc/kern.ts";
 import { BIG_CHORUS, familiesOf } from "../../src/touch/families.ts";
 import type { WtcPiece } from "../../src/wtc/corpus.ts";
-import type { FirstEnding } from "../../src/touch/fugue.ts";
+import type { FirstEnding, TouchCadence } from "../../src/touch/fugue.ts";
 import { findEntriesByHead, findTransformed, line, subjectAndAnswer, type Note as Line } from "../../src/wtc/fugue.ts";
 import { readMidi } from "./midi.ts";
 import { hyphensOf, readMusicXml, type XmlPart, type XmlRead, type XmlScore } from "./musicxml.ts";
@@ -1872,6 +1872,39 @@ const FRENCH_SUITE_5: Spec[] = [
 ];
 
 /**
+ * D2101: the cadences read from the notes by hand, where the finder (analysis.ts) named passing chords or missed the
+ * real closes: [bar, quarters into it, key, kind]. A piece here takes these and no others.
+ */
+const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind: TouchCadence["kind"]][]> = {
+  // Prelude: the finder's, less the links of a sequence (19, 199) and the first chord of the solo after a close, or the
+  // step before one (55, 56, 66, 150, 160); bar 33 is in G minor, not major.
+  "bwv808-1": [
+    [7, 0, "g", "half"], [33, 0, "g", "perfect"], [49, 0, "c", "imperfect"], [53, 0, "Bb", "imperfect"], [59, 0, "Eb", "imperfect"],
+    [67, 0, "Bb", "perfect"], [73, 0, "Bb", "half"], [99, 0, "Bb", "perfect"], [109, 0, "d", "half"], [115, 0, "d", "half"],
+    [125, 0, "d", "perfect"], [143, 0, "f", "imperfect"], [147, 0, "Eb", "imperfect"], [153, 0, "Ab", "imperfect"],
+    [161, 0, "Eb", "perfect"], [187, 0, "g", "half"], [213, 0, "g", "perfect"],
+  ],
+  // Sarabande (each half, then its agréments): the close at bar 24 is in E flat, the upper voices resolving on the second beat.
+  "bwv808-4": [
+    [8, 0, "g", "half"], [16, 0, "g", "half"], [24, 0, "Eb", "perfect"], [32, 0, "g", "perfect"], [40, 0, "Eb", "perfect"], [48, 0, "g", "perfect"],
+  ],
+  // Gavotte I, and Gavotte II (over a drone, so only its last close is named); joined, and I heard again, by DA_CAPO.
+  "bwv808-5": [[8, 0, "Bb", "perfect"], [18, 0, "d", "perfect"], [26, 0, "g", "half"], [34, 0, "g", "perfect"]],
+  "bwv808-6": [[14, 0, "G", "perfect"]],
+  // Gigue: both halves close in the middle of the bar, after a dominant of one eighth, too short for the finder.
+  "bwv808-7": [[20, 3, "d", "perfect"], [29, 0, "c", "imperfect"], [44, 3, "g", "perfect"]],
+};
+function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
+  return (
+    CADENCES_READ[id]?.map(([bar, at, key, kind]) => {
+      const b = bars.find((x) => x.n === bar);
+      if (!b) throw new Error(`${id}: no bar ${bar} for a cadence`);
+      return { on: b.on + at * TPQ, bar, key, kind };
+    }) ?? found
+  );
+}
+
+/**
  * D1540, THE KEYBOARD SUITES, BATCH 1 (D1501; the developer view only: the MORE tab behind the unlock): the English Suites BWV 806-811, the French
  * Suites BWV 812-815 and 817, the Partitas BWV 825-830, every movement, from MuseScore user verits99's whole-suite files (PDMX, CC0;
  * data/sources/bach-<bwv>/SOURCE.md). The list is tools/touch/suite-specs.json, written by tools/suites/make_suite_specs.py from the sources
@@ -1897,6 +1930,11 @@ const SUITE_METERS: Record<string, { bar: number; meter: string }[]> = {
 const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
   "bwv808-5": [{ repeat: 0, use: 385, of: 393 }],
 };
+/**
+ * D2103: the line a movement offers the player first, where the easiest line (voice-ease.ts) may be a filling one: the tune. The Gigue too, though
+ * it is a fugue and D369 would offer the second voice to enter: the middle voice is silent for the last 16 of its 44 bars. Suite by suite, as each is taken up.
+ */
+const SUITE_FIRST_PART: Record<string, number> = { "bwv808-1": 0, "bwv808-2": 0, "bwv808-3": 0, "bwv808-4": 0, "bwv808-5": 0, "bwv808-7": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -1923,6 +1961,7 @@ const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   ...(SUITE_METERS[r.id] ? { meters: SUITE_METERS[r.id] } : {}),
   voiceNames: SUITE_SPLIT[r.id]?.names ?? r.voiceNames,
   playable: SUITE_SPLIT[r.id]?.playable ?? (SUITE_SPLIT[r.id]?.names ?? r.voices).map((_, i) => i),
+  ...(r.id in SUITE_FIRST_PART ? { defaultVoice: SUITE_FIRST_PART[r.id] } : {}),
   entries: false,
   credit: `PDMX · MUSESCORE SCORE ${r.xmlId} BY ${r.xmlUser.toUpperCase()} · CC0 · ${existsSync(`${SRC}bach-${r.bwv}/signs/print/edits.tsv`) ? "READ AGAINST THE BACH-GESELLSCHAFT PRINT" : "PROVISIONAL UNTIL ORNAMENT CHECK"}`,
 }));
@@ -5239,7 +5278,7 @@ function buildOnce(s0: Spec) {
   const piece = { tpq: TPQ, meter: r.meter, bars: r.bars, length: r.length, voices: r.voices, key: s.key };
   const speller = keySpeller(r.spelled);
   const entries = s.entries || AOF_TABLE.has(s.id) ? entriesOf(s, r, piece, speller) : [];
-  const cadences = findCadences(piece, speller);
+  const cadences = readCadences(s.id, r.bars, findCadences(piece, speller));
   const f = {
     id: s.id,
     kind: "fugue" as const,

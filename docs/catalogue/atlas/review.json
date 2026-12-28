@@ -1165,9 +1165,11 @@
     "bwv807-5",
     "bwv807-6",
     "bwv807-7",
+    "bwv808-1",
     "bwv808-2",
     "bwv808-3",
     "bwv808-4",
+    "bwv808-5",
     "bwv808-7",
     "bwv809-1",
     "bwv809-2",
@@ -1275,6 +1277,10 @@
    ],
    "reasons": [
     {
+     "d": "D2102",
+     "what": "ENGLISH SUITE 3'S SPEEDS ARE MEASURED FROM RECORDINGS"
+    },
+    {
      "d": "D2086",
      "what": "The legato pair is built as heard, except on the organ"
     },
@@ -1285,10 +1291,6 @@
     {
      "d": "D2077",
      "what": "Trumpet A/B listening page"
-    },
-    {
-     "d": "D2057",
-     "what": "Harpsichord performance-layer diagnosis (design note, no sound change; docs/research/HARPSICHORD-PERFORMANCE-LAYER.md)"
     }
    ],
    "justification": "Decision rows naming it: D1640 (THE THUMB'S KEYS OFF FOR EVERYONE, THE DEVELOPER VIEW TOO); D1588 (ROUND 2'S LISTENING PAGE); D1583 (EACH FAMILY ITS VALUES); D1550 (ARTICULATION FOR FEW-VOICE PIECES: ONE FIGURE ENGINE, VALUES BY INSTRU).",

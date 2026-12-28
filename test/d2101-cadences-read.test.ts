@@ -1,0 +1,35 @@
+/**
+ * D2101: BWV 808's cadences are read from the notes by hand (`CADENCES_READ`, tools/touch/more-bach.ts), because the finder named passing chords, took a half close
+ * for a full one and missed the close of most sections. Each full close is checked here against the notes that sound on it: its root in the bass, its third the mode named.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadExtras, MORE_BACH, type TouchNote } from "../src/touch/fugue.ts";
+
+await loadExtras();
+const of = (id: string) => MORE_BACH.find((f) => f.id === id)!;
+const said = (id: string) => of(id).cadences.map((c) => `${c.bar}${c.key} ${c.kind}`);
+const PC: Record<string, number> = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+const root = (key: string) => (PC[key[0].toLowerCase()] + (key[1] === "b" ? 11 : key[1] === "#" ? 1 : 0)) % 12;
+
+test("the cadences of the Prelude, Sarabande, Gavottes and Gigue are the ones read", () => {
+  assert.deepEqual(said("bwv808-1").slice(0, 3), ["7g half", "33g perfect", "49c imperfect"]);
+  assert.equal(said("bwv808-1").at(-1), "213g perfect");
+  assert.deepEqual(said("bwv808-4"), ["8g half", "16g half", "24Eb perfect", "32g perfect", "40Eb perfect", "48g perfect"]);
+  assert.deepEqual(said("bwv808-5"), ["8Bb perfect", "18d perfect", "26g half", "34g perfect", "48G perfect", "58Bb perfect", "68d perfect", "76g half", "84g perfect"]);
+  assert.deepEqual(said("bwv808-7"), ["20d perfect", "29c imperfect", "44g perfect"]);
+});
+
+test("every full close stands on its key's root in the bass, and no third sounds against its mode", () => {
+  for (const id of ["bwv808-1", "bwv808-2", "bwv808-3", "bwv808-4", "bwv808-5", "bwv808-7"]) {
+    const f = of(id);
+    const notes = [...f.voices.flat(), ...(f.bandVoices ?? []).flatMap((b) => b.notes)] as TouchNote[];
+    for (const c of f.cadences.filter((c) => c.kind === "perfect")) {
+      const now = notes.filter((n) => n[0] <= c.on && n[0] + n[1] > c.on);
+      const low = Math.min(...now.map((n) => n[2]));
+      assert.equal(low % 12, root(c.key), `${id} bar ${c.bar}: the bass`);
+      const third = (root(c.key) + (c.key[0] === c.key[0].toUpperCase() ? 3 : 4)) % 12;
+      assert.ok(!now.some((n) => n[2] % 12 === third), `${id} bar ${c.bar}: the third of the other mode`);
+    }
+  }
+});

@@ -12,6 +12,8 @@ import { VOICE_SCORES } from "./voice-ease.ts";
  */
 export function defaultVoice(f: TouchFugue, singing: readonly number[], o: { fresh?: boolean } = {}): number {
   if (!singing.length) return 0;
+  // D2103: a dance named its tune by hand (more-bach.ts SUITE_FIRST_PART) offers it, before the easiest: the easiest of a dance is often a filling line.
+  if (f.collection === "suite" && f.defaultVoice !== undefined && singing.includes(f.defaultVoice)) return f.defaultVoice;
   // D454 (the owner, on II/6: don't default the player to the alto, "its subject is tricky"): a WTC fugue offers
   // its easiest voice (voice-ease.ts, difficulty.ts voiceDifficulty: busy, quick and leaping lines harder; the
   // voice opening the fugue alone harder still, D369's reason). Ties to the higher voice. Supersedes D369's

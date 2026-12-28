@@ -208,3 +208,6 @@ export function findWorks(families: readonly Family[], query: string): { family:
   }
   return out;
 }
+
+/** D2105: the title in the bar during play: a suite's movement without its key, or the dance's name, at the title's end, was cut off. */
+export const barTitle = (f: { title: string; collection?: string }): string => (f.collection === "suite" ? f.title.replace(/ in [A-G](?:[- ](?:flat|sharp))? (?:major|minor)(?=, )/, "") : f.title);

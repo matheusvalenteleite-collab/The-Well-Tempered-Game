@@ -39,7 +39,7 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv811-4": { n: 4, names: FOUR, playable: [0, 3] },
   // D2096: English Suite 3's Allemande and Courante, three lines in the print too.
   "bwv808-2": { n: 3, names: THREE, playable: [0, 1, 2] },
-  "bwv808-3": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv808-3": { n: 3, names: THREE, playable: [0, 2] }, // the middle voice sounds in 18 of 33 bars (D2104)
   "bwv809-2": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv807-4": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
   "bwv828-3": { n: 3, names: THREE, playable: [0, 1, 2] },
@@ -79,6 +79,58 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv812-3": { n: 4, names: FOUR, playable: [0, 3] },
   "bwv827-6": { n: 3, names: THREE, playable: [0, 1, 2] },
 };
+
+/**
+ * D2104: THE VOICES READ FROM THE PRINT, where the search over the notes alone goes against it. Each row: from bar and place, to bar and place (the end
+ * not included), the file's layers it covers ("*" all), the line. A place is counted in sixteenths from the bar's start (the upbeat bar 0 from its own).
+ * Later rows win over earlier ones; doubled noteheads and chord tones (-1, 10 + v) keep what the search gave them.
+ */
+export type VoiceRow = [fromBar: number, from: number, toBar: number, to: number, layers: string, line: number];
+export const VOICES_READ: Record<string, VoiceRow[]> = {
+  // English Suite 3's Prelude (vol. 13, pp. 30-33). The print writes four voices only where several lines meet. A right hand written as one line is the
+  // soprano, a left hand written as one line the bass (also in the treble clef: layer 1:5), except where printed rests show an inner entry (bars 3, 69, 110).
+  "bwv808-1": [
+    [17, 0, 22, 0, "2:5", 3], [21, 0, 22, 0, "2:2", 1], [22, 0, 23, 0, "2:5", 3],
+    [35, 0, 60, 0, "1:5", 3], [40, 0, 60, 0, "2:5", 3], [53, 0, 54, 0, "2:2", 1],
+    [55, 0, 64, 0, "1:2", 1], [61, 0, 63, 0, "1:1", 0],
+    [75, 0, 76, 2, "1:1", 0],
+    [82, 0, 89, 0, "2:5", 3], [86, 0, 89, 0, "1:2", 1],
+    [100, 0, 101, 0, "1:5", 3], [101, 0, 109, 0, "1:1", 0], [109, 0, 110, 0, "1:5", 3],
+    [111, 0, 112, 0, "2:5", 2],
+    [123, 0, 138, 0, "1:1", 0], [123, 0, 126, 0, "1:2", 1], [127, 0, 137, 0, "2:5", 3],
+    [141, 0, 148, 0, "1:1", 0], [147, 0, 149, 0, "2:5", 3], [151, 0, 157, 0, "1:1", 0],
+    [161, 0, 184, 0, "2:5", 3], [161, 0, 184, 0, "1:5", 3], [173, 0, 184, 0, "1:1", 0],
+    [197, 0, 202, 0, "2:5", 3], [201, 0, 202, 0, "2:2", 1], [202, 0, 203, 0, "2:5", 3],
+  ],
+  // The Allemande (pp. 34-35), by the same rule. Bars 10-11: the run that falls into the left hand is the middle voice's (the soprano's rests are printed)
+  // and hands over to the bass at the second beat of bar 11 (a judgement: one line in the print).
+  "bwv808-2": [
+    [11, 0, 12, 0, "1:1", 0], [11, 4, 12, 0, "2:5", 2],
+    [14, 0, 17, 0, "2:5", 2], [17, 0, 18, 0, "1:1", 0], [18, 0, 18, 8, "2:5", 2], [23, 0, 24, 0, "1:1", 0],
+  ],
+  // The Courante (pp. 35-36), by the same rule; bars 5 and 32 keep the middle voice's printed entry over the bass's long G.
+  "bwv808-3": [
+    [6, 0, 9, 0, "2:5", 2], [9, 0, 10, 0, "1:1", 0], [17, 0, 18, 0, "1:5", 2], [19, 0, 19, 16, "2:5", 2], [24, 0, 25, 0, "2:5", 2],
+  ],
+  // English Suite 3's Gigue, a fugue in three voices (Bach-Gesellschaft vol. 13, pp. 39-40, all 44 bars). Where the print writes one line in a hand,
+  // it is one voice here. Bars 14-18: the treble line is the middle voice's, the soprano resting before it brings the subject at the end of bar 18 (a
+  // judgement: the print writes one line there). Bars 20-26: the second half's first entry is the middle voice's, as the soprano's printed rests in bar 26 show.
+  "bwv808-7": [
+    [0, 0, 45, 0, "1:1", 0],
+    [0, 0, 45, 0, "2:1", 0],
+    [0, 0, 45, 0, "1:2", 1],
+    [0, 0, 45, 0, "1:5", 1],
+    [0, 0, 45, 0, "2:2", 1],
+    [0, 0, 45, 0, "2:5", 2],
+    [3, 0, 5, 0, "2:5", 1],
+    [14, 0, 18, 21, "1:1", 1],
+    [20, 21, 26, 21, "*", 1],
+    [20, 21, 26, 21, "2:5", 2],
+  ],
+};
+/** The line read for a note at `place` sixteenths into its bar, or undefined where nothing was read. */
+export const readLine = (rows: VoiceRow[], bar: number, place: number, layer: string): number | undefined =>
+  [...rows].reverse().find(([b0, p0, b1, p1, l]) => (l === "*" || l === layer) && (bar > b0 || (bar === b0 && place >= p0)) && (bar < b1 || (bar === b1 && place < p1)))?.[5];
 
 const W_BAND = 30, W_OUTER = 45, W_CROSS = 10, W_RECENT = 4, W_UNISON = 3, W_LAYER = 1.5, W_CHAIN = 9, BEAM = 300;
 
@@ -241,6 +293,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const barTicks = (build({ ...s }).f as unknown as { barTicks: number }).barTicks;
     const handOf = (n: XNote) => s.xmlVoices!.findIndex((v) => v.split("|").some((l) => l.split("@")[0] === `${n[3]}:${n[4]}`));
     const voice = assign(shifted, cfg.n, barTicks, handOf);
+    if (VOICES_READ[id])
+      for (const [n, v] of voice) {
+        if (v < 0 || v >= BAND) continue;
+        const b = barOf.get(orig.get(n)!)!, P = row.P as number;
+        const start = P ? (b ? P + (b - 1) * barTicks : 0) : (b - 1) * barTicks;
+        voice.set(n, readLine(VOICES_READ[id], b, (n[0] - start) / 480, `${n[3]}:${n[4]}`) ?? v);
+      }
     const bars: Record<string, number[]> = {};
     const byBar = new Map<number, XNote[]>();
     for (const c of shifted) {

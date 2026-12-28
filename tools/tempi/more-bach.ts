@@ -259,7 +259,13 @@ const REFERENCE: Record<string, number> = {
  * They are NEVER lowered for playability (neither the 5.5 notes-a-second cap nor the 75% floor): the busiest ones pass 10 notes a second at the
  * default, the owner's choice. The slider's ceiling stays by load (150% at least). Pieces already at recording pace (nine) are not listed.
  */
-const DANCE_DEFAULT: Record<string, number> = { "bwv816-2": 104, "bwv806-3": 120, "bwv806-4": 120, "bwv807-3": 112, "bwv808-3": 112, "bwv809-3": 112, "bwv810-3": 112, "bwv811-3": 112, "bwv812-2": 120, "bwv813-2": 104, "bwv814-2": 120, "bwv815-2": 104, "bwv817-2": 104, "bwv826-3": 112, "bwv828-3": 112, "bwv1007-3": 100, "bwv1008-3": 100, "bwv1010-3": 104, "bwv1011-3": 108, "bwv1012-3": 112, "bwv825-3": 126, "bwv827-3": 126, "bwv829-3": 112, "bwv830-3": 96, "bwv1004-2": 108, "bwv816-4": 120, "bwv808-5": 120, "bwv811-6": 120, "bwv811-7": 120, "bwv815-4": 120, "bwv817-4": 120, "bwv830-6": 120, "bwv1006-3": 132, "bwv1011-6": 120, "bwv1012-5": 128, "bwv1012-6": 128, "bwv816-5": 132, "bwv806-8": 132, "bwv806-9": 132, "bwv807-5": 132, "bwv807-6": 132, "bwv817-7": 132, "bwv1006-6": 132, "bwv1009-5": 132, "bwv1010-5": 132, "bwv1010-6": 132, "bwv810-5": 100, "bwv810-6": 100, "bwv829-6": 100, "bwv831-5": 100, "bwv831-6": 100 };
+const DANCE_DEFAULT: Record<string, number> = { "bwv816-2": 104, "bwv806-3": 120, "bwv806-4": 120, "bwv807-3": 112, "bwv809-3": 112, "bwv810-3": 112, "bwv811-3": 112, "bwv812-2": 120, "bwv813-2": 104, "bwv814-2": 120, "bwv815-2": 104, "bwv817-2": 104, "bwv826-3": 112, "bwv828-3": 112, "bwv1007-3": 100, "bwv1008-3": 100, "bwv1010-3": 104, "bwv1011-3": 108, "bwv1012-3": 112, "bwv825-3": 126, "bwv827-3": 126, "bwv829-3": 112, "bwv830-3": 96, "bwv1004-2": 108, "bwv816-4": 120, "bwv811-6": 120, "bwv811-7": 120, "bwv815-4": 120, "bwv817-4": 120, "bwv830-6": 120, "bwv1006-3": 132, "bwv1011-6": 120, "bwv1012-5": 128, "bwv1012-6": 128, "bwv816-5": 132, "bwv806-8": 132, "bwv806-9": 132, "bwv807-5": 132, "bwv807-6": 132, "bwv817-7": 132, "bwv1006-6": 132, "bwv1009-5": 132, "bwv1010-5": 132, "bwv1010-6": 132, "bwv810-5": 100, "bwv810-6": 100, "bwv829-6": 100, "bwv831-5": 100, "bwv831-6": 100 };
+/**
+ * D2102, SUITES MEASURED FROM RECORDINGS: each movement's median over the performers of data/tempi/<bwv>-recordings.csv (track durations, the
+ * quarter notes played by the repeats each takes), in place of the values above, which were from memory. All movements of the suite, by D2028's rule
+ * and D1175's: never lowered for playability. One suite at a time (the English Suites: 808).
+ */
+Object.assign(DANCE_DEFAULT, { "bwv808-1": 97, "bwv808-2": 52, "bwv808-3": 152, "bwv808-4": 43, "bwv808-5": 169, "bwv808-7": 183 });
 /**
  * D733: where the reference (lowered for the load) is faster than every recording measured (data/tempi/inv-recordings.csv,
  * track durations on Apple Music's store pages, 14 complete sets of the Inventions and Sinfonias), NORMAL is the

@@ -94,7 +94,7 @@ test("D340: what the pipeline computes for the WTC: entries in the fugues, inven
     assert.ok(f.keys.length > 0 && f.keys.every((k, i) => i === 0 || f.keys[i - 1].on <= k.on), `${f.id}: keys`);
     assert.ok(f.cadences.every((c) => c.on >= 0 && c.on <= f.length), f.id);
     const t = MORE_TEMPO[f.id];
-    assert.ok(t && t.normal >= 40 && t.normal <= 165 /* D1100: Patrem, 𝅗𝅥 = 80 in 2/2, is 160 quarter notes a minute, Et expecto 165 (𝅗𝅥 = 83);  D1091: Kyrie II, 𝅗𝅥 = 72 in 4/2, is 144 quarter notes a minute; D1094: the Confiteor, 𝅗𝅥 = 76 in 2/2, 152 */ && tempoOf(f.id) === (OPENING_STEP[f.id] === "fast" ? fastTempo(t) : t.normal) && standardTempo(f.id) === t.median, `${f.id}: tempo`);
+    assert.ok(t && t.normal >= 40 && t.normal <= 183 /* D2102: BWV 808's Gavottes, 169 quarter notes a minute (two beats of 85 in the bar), and its Gigue, 183 (four dotted beats of 122), the medians of nine recordings; D1100: Patrem, 𝅗𝅥 = 80 in 2/2, is 160 quarter notes a minute, Et expecto 165 (𝅗𝅥 = 83);  D1091: Kyrie II, 𝅗𝅥 = 72 in 4/2, is 144 quarter notes a minute; D1094: the Confiteor, 𝅗𝅥 = 76 in 2/2, 152 */ && tempoOf(f.id) === (OPENING_STEP[f.id] === "fast" ? fastTempo(t) : t.normal) && standardTempo(f.id) === t.median, `${f.id}: tempo`);
     assert.ok(PIECE_SOUND[f.id], `${f.id}: sound`);
     assert.ok(["antico", "neutral", "lively"].includes(characterOf(f.id)));
   }
