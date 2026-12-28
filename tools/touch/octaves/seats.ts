@@ -83,6 +83,8 @@ export const SUBS: Readonly<Record<string, Partial<Record<PatchId, { near: reado
 export const STRETCH_SEATS: ReadonlySet<string> = new Set(["super16", "soloVoices", "baroqueBand"]);
 /** D637: an instrument kept on its line though some notes are read past STRETCH_MAX (a band's own colour: test/d635's allow-list). */
 export const STRETCH_KEPT: Readonly<Record<string, readonly PatchId[]>> = { vaudeville: ["vdXylo"] };
+/** D2093: the owner's own line-ups, kept as he set them by ear although an instrument reads past its recordings (BWV 54/3's violins on the BEATLES' tenor, up to an octave over his top recording). */
+export const OWNER_LINE_UPS: Readonly<Record<string, readonly string[]>> = { beatles: ["bwv54-3"] };
 /**
  * D781 → D900: A LOWEST LINE THAT CLIMBS INTO THE TREBLE is seated like an upper voice (the band's instrument that leaves
  * fewest notes stretched, then misses its compass least), on every sound. The rule: more than LOW_TREBLE_MAX of its notes
@@ -303,7 +305,7 @@ export function seatsForPieces(sound: string, pieces: readonly TouchFugue[]) {
   const basses = new Set(Object.values(p.by ?? {}).map((sl) => sl?.[sl.length - 1]?.[0]).filter(Boolean));
   for (const f of pieces) {
     const count = f.voices.length;
-    if (count < 2) continue;
+    if (count < 2 || OWNER_LINE_UPS[sound]?.includes(f.id)) continue;
     const own = OWN_PIECES[sound]?.[f.id]?.[count];
     if (synthFamilies && !(f.families?.length === count)) continue;
     // D1096: a big chorus (ten lines or more, TouchFugue.families) seats each line on an instrument of its family (family-seats.ts), whatever

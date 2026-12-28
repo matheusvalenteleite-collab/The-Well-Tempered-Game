@@ -22,7 +22,7 @@ The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it r
 The owner, 7 Dec: "Pause all work on the game for now." Nothing is running. His answers of that day, word for word, and the full queue: docs/owner/ANSWERS-7DEC-2026.md. This block wins over older lines below. Remove each line once done.
 
 **A. Built and heard by him, not yet in the game** (branches claude/...; merge one at a time with the full tier; no new listening needed unless noted):
-- print-articulation-trial: in (D2080), except BWV 1056 II, whose six slurs were not on his page: a clip for his ear.
+- print-articulation-trial: in (D2080), except BWV 1056 II, whose six slurs were not on his page. Awaits his ear (28 Dec): https://claude.ai/artifact/4RVmiso9ZMfGNHQCgGsuN5 (bar 21, the two violins alone on STRING CONSORT; if B, set `enabled` in data/touch/print-trial.json). On SUPER 16-BIT, the piece's own sound, Violin I fails the checker with and without the slurs (17-25% of its energy on the written harmonics): a false alarm: measured alone, 75-98% of its energy lies within about 50 cents of the written harmonics; its vibrato moves the high notes off the exact pitch the checker reads.
 - piano-layers-release: B2 in (D2083). orchestra-organ-steal: in (D2081), after the internal check he asked for.
 - harpsichord-strike-variation: he heard it as "subtle improvements but very subtle, almost inaudible"; no explicit yes, so ask before merging.
 - Not accepted as they stand: picker-bass-refit (DETROIT TECHNO, MINIMAL and ORCHESTRA ORGAN fine; BERLIN MINIMAL "too dirty/distorted"; an extension to more sounds stopped half-way), classic-chip-gentler (likes SOFT, wants an in-between, or harshness as something the play changes), guitar-bass-refit (unheard).
@@ -108,7 +108,7 @@ Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no s
 7. **Small jobs for a free builder slot** (all owner 6 Dec; no listening page needed where he heard it in Atlas).
    - Left open from the finished ones (D2091, D2093): how the BWV 862 prelude uses all of CHORINHO's instruments (a test case for the lift study, item 12); a BACKING VOCAL for BEATLES (with the double-tracked voices job).
    - **Check** (28 Dec: the BWV 998 tempo override is there, not lost): Musical Offering canons 3b-3e, fuga canonica, 2, 6, 9 and the trio sonata still unchecked against the print.
-   - **Duet 1 (BWV 802): a new default sound**: BERLIN SCHOOL disappoints; a listening page with 3-4 candidates (a Sonnet helper can draft), he chooses.
+   - **Duet 1 (BWV 802): a new default sound**: BERLIN SCHOOL disappoints. Awaits his ear (28 Dec): https://claude.ai/artifact/BqQxgcX48M2TL6gJQZdmdJ (A today, B HARPSICHORD, C BAROQUE BAND, D JAZZ QUARTET; all pass the checker). SWITCHED-ON, CHORINHO, ABBEY ROAD and PIANO failed it and were left out.
    - **BOSSA NOVA tenor sax lead**: done, D2021; awaits his ear on the live site.
 
 8. **Piece-selection folders** (APPROVED, owner 6 Dec; "folder structure of piece selection is not optimized… unnecessary folder entrance for some pieces"). Build after the Atlas track panel merges, no mock-up. Atlas browse.ts buildTree auto-skips single-child folders (52 now) plus one SUITES folder per collection; game MORE BACH more-browse.ts SUITE_SHELF misfiling (violin/cello/lute/flute/Italian Concerto/French Overture land in FRENCH SUITES) fixed. Map: docs/reviews/ or the folder-tree note; tests atlas-listen-browse, d1672-more-browse, d1131-organ-area, more-bach.
