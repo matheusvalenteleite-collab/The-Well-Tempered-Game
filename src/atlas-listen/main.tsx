@@ -7,7 +7,6 @@ import { StrictMode, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { APP } from "../bench/config.ts";
 import { applyGuitarTilt, applyNewMech, applySlurs, applySynth } from "../bench/new-mech.ts";
-import { applyRepeat } from "../bench/repeat.ts";
 import { applyTempoMap } from "../bench/tempo-map-flag.ts";
 import { applyLiteDrums } from "../bench/LiteDrums.tsx";
 import { SoundSelect } from "../bench/SoundSelect.tsx";
@@ -40,7 +39,6 @@ applyNewMech();
 applyGuitarTilt();
 applySynth();
 applySlurs();
-applyRepeat();
 applyTempoMap();
 // D2029: the game's own DRUMS switch, read (never written); the DRUMS row overrides it for this visit only.
 applyLiteDrums();

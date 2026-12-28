@@ -20,8 +20,6 @@ const ROWS: Row[] = JSON.parse(readFileSync(new URL("tools/touch/suite-specs.jso
 
 /** Opened on the second playing's first bar, which differs from the first playing's: to settle against the print when their suite is done (BACKLOG). */
 const OPENS_ON_REPEAT = new Set(["bwv809-5", "bwv815-4"]);
-/** The upbeat's own short measure is counted as bar 1 here, not 0 (make_suite_specs.py, IMPLICIT_UPBEAT). */
-const UPBEAT_IS_BAR_1 = new Set(["bwv812-1", "bwv813-1", "bwv815-1"]);
 
 /** D2096: the closing bar as the print has it: a trill the file writes out is one note with its sign, a drone already sounding is not struck again. */
 function asPrinted(r: Row, bar: number, ns: { at: number; midi: number }[]) {
@@ -86,7 +84,7 @@ test("D2095: the number of bars and the bar's length are the source's", () => {
     assert.equal(f.bars.length, r.bars, r.id);
     assert.equal(f.barTicks, r.bar, `${r.id}: the bar's length`);
     if (r.repeats.length !== 2) continue; // written once, or its repeats only partly found
-    const upbeat = r.P > 0 || UPBEAT_IS_BAR_1.has(r.id) ? 1 : 0;
+    const upbeat = r.P > 0 ? 1 : 0;
     const twice = 2 * (r.bars - upbeat) + upbeat;
     assert.ok(end - first === twice || end - first === twice + 1, `${r.id}: ${r.bars} bars, upbeat ${upbeat}: ${twice} measures written out, ${end - first} in the source`);
   }

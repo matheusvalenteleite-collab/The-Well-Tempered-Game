@@ -67,6 +67,14 @@ export function repeatLand(self: ProtoGame) {
   for (const [k, p] of [...self.performed]) if (p.on >= r.from && p.on < r.to) self.performed.delete(k);
   self.slLifted = [];
   self.runDue = [];
+  // D2097: what the box shows of the first pass's end stays behind the thumbs as the music goes round (repeat-view.ts).
+  const span = r.to - r.from;
+  for (const m of self.marks) m.tick -= span;
+  for (const p of self.pops) {
+    p.tick -= span;
+    if (p.from) p.from.tick -= span;
+  }
+  for (const b of self.bursts) for (const p of b.points) p.tick -= span;
   r.seam = null;
   r.pass = 2;
   self.now = self.tickAt(self.chip.heard());

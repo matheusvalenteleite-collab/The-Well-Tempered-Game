@@ -394,7 +394,7 @@ export const MECH_DEFAULTS = {
   // THE SYNTHESIZERS' AND CHIPS' HANDS (D1158-D1159: src/touch/synth-hands.ts, src/bench/synthing.ts, src/touch/chip/hands.ts). D1190: play.html's default for SWITCHED-ON, GAME BOY and TOMITA (new-mech.ts applySynth); off in the Lab.
   /** Batch 3: the player's notes on SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH (then the rest): a flick the attack's bite, a push the tone knob, a shake the motion. Only the developer view's SYNTH & CHIP HANDS switch turns it on. */
   synth: false,
-  // REPEAT (D1081: src/bench/repeat.ts): developer-only, off for every player; the developer view's REPEAT (DEV) switch turns it on.
+  // REPEAT (D1081: src/bench/repeat.ts): play.html's default for every player (D2097: new-mech.ts applyNewMech); off in the Lab.
   /** A section of a piece may be repeated once by a REPEAT button in its second-last bar (the clock jumps back to its start). Off: nothing changes, nothing is drawn. */
   repeat: false,
   // THE TEMPO MAP (D1083: src/touch/tempo-map.ts, data/tempi/tempo-maps.json): developer-only, off for every player; the developer view's TEMPO MAP (DEV) switch turns it on.

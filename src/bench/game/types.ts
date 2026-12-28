@@ -3,6 +3,7 @@ import type { FreeKind } from "../../touch/free-ornament.ts";
 import type { LaneNote } from "../../touch/lanes.ts";
 import type { Sounding } from "../../touch/chip.ts";
 import type { Side } from "../../touch/thumbs.ts";
+import type { Warp } from "../../touch/phrasing.ts";
 
 /**
  * D353: an ornament as performed, the player's (written or free) or the band's: what it became, whose,
@@ -41,7 +42,8 @@ export interface RepeatRun {
   opens: number;
   latched: boolean;
   pass: 1 | 2 | 3;
-  seam: { te: number; at: number; tick: number } | null;
+  /** `rit`: the first pass's clock (D2097: without the final slowing in the piece's last section). */
+  seam: { te: number; at: number; tick: number; rit: Warp } | null;
   /** The grade's counters as the first pass left them. */
   s1: Map<string, number> | null;
   /** The section's notes as the first pass left them (and the objects). */

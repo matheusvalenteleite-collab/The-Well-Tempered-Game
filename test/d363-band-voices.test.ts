@@ -124,7 +124,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv811-6": [0, 1],
   "bwv807-6": [0, 1, 2],
   "bwv810-6": [1, 2],
-  "bwv808-6": [0, 1], // D2095: its real last bar has a chord
+  "bwv808-6": [0], // D2095: its real last bar has a chord
   "bwv812-3": [0, 1, 2, 3],
   // D2011: the re-split pieces (tools/touch/voice-resplit.ts) and BWV 827 Menuet/Gigue 6: twins and chord tones on a line's own voice.
   "bwv827-6": [1, 2],
@@ -132,7 +132,7 @@ const WITH_BAND: Record<string, number[]> = {
   bwv939: [0, 2],
   "bwv902-2": [2, 3],
   "bwv808-2": [0, 1],
-  "bwv808-3": [0, 1],
+  "bwv808-3": [0, 1, 2],
   "bwv808-7": [1],
   "bwv809-1": [0, 1],
   "bwv809-3": [0, 1],

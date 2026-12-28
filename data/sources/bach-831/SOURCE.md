@@ -43,3 +43,6 @@ PDMX alone; no second witness yet. Repeats and metre as printed in the file.
 ## Checked against: second witness (Altnikol, 6 Dec)
 
 - 831: second witness PDMX 6286907, 12 differing bars, print not reachable so unresolved (docs/reports/WITNESS-BATCH2.md)
+
+## Repeats in play (28 Dec 2026, D2097)
+The Ouverture offers none for now: its first ending is left out of the game, and the second leads straight into the fugue, so the music would come back a quarter early. Passepied I takes its upbeat from the file's second time (an eighth); the first time writes it as a quarter, in the bar left over from the Gavotte.

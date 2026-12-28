@@ -13,3 +13,6 @@ note of the file is in the game (ties joined, rests and graces not counted), see
 Nothing independent: the file does not name its edition and no second free witness was found (Mutopia and PDMX lack this work). Bar numbers are the file's:
 the Tobis files write 527/I, 530/I (and others) in a shorter bar than the print (2/4 for a 4/4 print), so the game's bar numbers are not the print's there.
 Bars where the parts disagree on the metre: 526/III, pedal 4/4 from bar 121 against the manuals' 2/2 (the same length; no note affected).
+
+## Repeats in play (28 Dec 2026, D2097)
+II offers its second section (game bars 10-33) again. The first section offers none for now: its first ending (file bar 8) is left out of the game, and without it the music would come back a bar short.

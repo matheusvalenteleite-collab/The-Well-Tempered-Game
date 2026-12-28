@@ -206,7 +206,7 @@ export function step(self: ProtoGame): boolean {
     const counting = self.nextBeat < self.entry || (self.resumeAt !== null && self.nextBeat < self.resumeAt);
     // D503: and what the rhythm section may follow: the tick and the beat (JAZZ QUARTET's scripted fills), the piece, Busoni's level here;
     // D521: the piece itself (BOSSA NOVA's drums read its form). D520/D522: SALSA's and CHORINHO's plan (latin-drums.ts: the pulse, the entries, the moments).
-    const band = !counting && (!self.o.solo || !!self.o.band) && !kimiko && ch.groove?.(self.timeAt(self.nextBeat), beatS, inBarBeat, Math.floor(n / PB), PB, compound, { tick: self.nextBeat, beat: B, fills: fillsFor(self.f, B, PB), end: self.f.length, dynDb: self.bandDynAt(self.nextBeat), piece: self.f, ...(LATIN_SOUNDS[preset().id] ? { latin: latinPlan(self.f, B, PB) } : {}) });
+    const band = !counting && (!self.o.solo || !!self.o.band) && !kimiko && ch.groove?.(self.timeAt(self.nextBeat), beatS, inBarBeat, Math.floor(n / PB), PB, compound, { tick: self.nextBeat, beat: B, fills: fillsFor(self.f, B, PB), end: self.goesRound ? Infinity : self.f.length, dynDb: self.bandDynAt(self.nextBeat), piece: self.f, ...(LATIN_SOUNDS[preset().id] ? { latin: latinPlan(self.f, B, PB) } : {}) });
     // D342: a drill's click (THE MANUAL), fading out where it asks.
     const ck = self.o.click;
     // D346: past the count-in, no click at all (the owner: "this metronome beating in every piece"); only a drill asks for one.
@@ -228,7 +228,7 @@ export function step(self: ProtoGame): boolean {
       if (fate === "go") struck.push(d);
       return fate === "wait";
     });
-  const clock = { at: self.anchorAt, tick: self.anchorTick };
+  const clock = { at: self.anchorAt, tick: self.anchorTick, rit: self.rit };
   while (struck.length || (self.nextOther < self.others.length && self.others[self.nextOther].on <= horizon)) {
     const late = struck.shift();
     const waited = !!late;
@@ -237,6 +237,7 @@ export function step(self: ProtoGame): boolean {
     const old = late && !late.pass2 && self.rep?.seam;
     self.anchorAt = old ? old.at : clock.at;
     self.anchorTick = old ? old.tick : clock.tick;
+    self.rit = old ? old.rit : clock.rit;
     const n = self.others[kn];
     if (gated && n.as && !waited) {
       const pass2 = !!self.rep?.seam;
@@ -470,6 +471,7 @@ export function step(self: ProtoGame): boolean {
   }
   self.anchorAt = clock.at;
   self.anchorTick = clock.tick;
+  self.rit = clock.rit;
   // D494: BLUETOOTH MODE no longer puts the player's notes on the schedule (arm): a note of the player's
   // voice sounds only from a touch, under any audio setting (the owner: "it was playing the first note of
   // the player's voice automatically even if I didn't tap").

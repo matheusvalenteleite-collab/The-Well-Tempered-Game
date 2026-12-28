@@ -1,5 +1,5 @@
 /**
- * D1081, REPEAT (developer-only; MECH.repeat): the button, at the feet of both bars in the pistons' innermost slot (the one nearest the
+ * D1081, REPEAT (MECH.repeat; every player's since D2097): the button, at the feet of both bars in the pistons' innermost slot (the one nearest the
  * middle, either thumb). It shows from the second-last bar of the section to one beat before its end (ProtoGame.repeatView), lights
  * when pressed and cancels when pressed again; its face is the musician's printed repeat sign (two dots, a thin and a thick barline),
  * no letters. It acts on pointerdown, as the pistons do (a thumb holding a note never stops the other pressing it), and takes no touch

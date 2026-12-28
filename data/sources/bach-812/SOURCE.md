@@ -60,3 +60,6 @@ All 6 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv812-4 | Menuet I | 3/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': []} | - |
 | bwv812-5 | Menuet II | 2/2, 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | metres in the file: 2/2, 3/4 |
 | bwv812-6 | Gigue | 2/2 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+
+## The Allemande's upbeat (28 Dec 2026, D2097)
+The Allemande opens on its upbeat, which the file does not mark as one; it is now bar 0, and every bar after it has the print's number (each was one too high). The voice table's bar numbers moved with it. No note changed.

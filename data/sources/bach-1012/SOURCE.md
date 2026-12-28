@@ -31,3 +31,6 @@
 | bwv1012-5 | 257 | 258 (1 grace as ornament) |
 | bwv1012-6 | 215 | 215 |
 | bwv1012-7 | 655 | 656 (one merged unison, D363) |
+
+## A doubled silence taken out (28 Dec 2026, D2097)
+The LilyPond file fills the first section's last bar with a silent skip and then gives the next section its own upbeat (`\partial`), so everything after the sign came an upbeat late, off its barlines. `cutSilence` in `tools/touch/more-bach.ts` takes that silence out (Allemande, a semiquaver; Courante and Gigue, a quaver; Gavottes I and II, a half note). No note is added, removed or changed in length. This replaces what is said above about these gaps, and the repeats' turning points above are now those of the game's own data (`data/touch/more-bach.json`): each section a whole number of bars.

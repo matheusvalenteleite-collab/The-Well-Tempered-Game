@@ -139,8 +139,8 @@ export interface TouchFugue {
    */
   ornaments?: [voice: number, on: number, signs: string, written?: [number, number, number][] | null, graces?: string[]][];
   /**
-   * D1085: the sections the print repeats, each once more by the REPEAT button (D1081-D1082, developer-only): its bars as the print numbers them
-   * and the ticks [from, to) (a section's end is before the next section's upbeat, which its last bar holds).
+   * D1085: the sections the print repeats, each once more by the REPEAT button (D1081-D1082; for every player since D2097): its bars as the print numbers them
+   * and the ticks [from, to) (a section's end is before the next section's upbeat, which its last bar holds; none is given where the data leaves out a first ending, D2097).
    */
   repeats?: { fromBar: number; toBar: number; from: number; to: number }[];
   /**

@@ -58,19 +58,24 @@ let failed = 0;
     console.log(`${W}x${H} ${name}: ${ok ? 'ok' : 'FAIL'} (each thumb 2 px above the lowest cover at y ${geo.yLow}; both thumbs at once${geo.btn ? '; a stop pressed while the other thumb holds' : ''}) ${ok ? '' : JSON.stringify({ hits: geo.hits, ...r })}`);
     await b.close();
   }
-  // D1081, REPEAT (developer-only; the flag on): the button in the pistons' innermost slot, both bars, on the test fugue (I/2, its made-up
-  // section, bars 2-5). Waits for it (it shows from bar 4), then: it sits inside the bar's foot strip, is what a touch on it hits, and a thumb
+  // D1081, REPEAT and D2097: the button in the pistons' innermost slot, both bars, on a real dance of MORE BACH (English Suite 3's
+  // Gavotte II, its first half of four bars). Waits for it (it shows from bar 3), then: it sits inside the bar's foot strip, is what a touch on it hits, and a thumb
   // holding a note does not drop when the other presses it (it lights); pressed again it goes out (cancel); pressed once more it is lit again.
   for (const [W, H] of [[932, 430], [667, 375]]) {
     const b = await chromium.launch();
     const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
-    await ctx.addInitScript(() => { try { localStorage.setItem('tb-unlock-all', '1'); localStorage.setItem('tg-repeat-dev-v1', 'on'); } catch (e) {} });
+    await ctx.addInitScript(() => { try { localStorage.setItem('tb-unlock-all', '1'); } catch (e) {} });
     const p = await ctx.newPage();
     p.on('pageerror', e => console.log('ERR', e.message));
     await p.goto(URL + '?unlock=all');
     for (let i = 0; i < 30 && (await p.$('#intro')); i++) { await p.mouse.click(W / 2, H / 2); await p.waitForTimeout(1200); } await p.waitForTimeout(500);
     const x = await p.$('#install-hint-x'); if (x) await x.click().catch(() => {});
-    await p.click('#tile-wtc1f02'); await p.waitForTimeout(300); await p.click('#sel-play');
+    await p.click('#tab-book-MORE'); await p.waitForTimeout(500);
+    for (const id of ['#family-keyboard', '#work-bwv808-1']) { await p.waitForSelector(id, { timeout: 60000 }); await p.$eval(id, (el) => { el.scrollIntoView({ block: 'center' }); el.click(); }); await p.waitForTimeout(400); }
+    await p.$eval('#card-bwv808-6', (el) => { el.scrollIntoView({ block: 'center' }); el.click(); }); await p.waitForTimeout(400);
+    await p.click((await p.$('#sel-play')) ? '#sel-play' : '#play');
+    // Nothing is played while it waits: the crowd stays (the developer view's handle on the game).
+    await p.waitForFunction(() => window.__wtgGame, null, { timeout: 60000 }); await p.evaluate(() => { window.__wtgGame.o.fail = false; });
     let shown = false;
     for (let i = 0; i < 400 && !shown; i++) { await p.waitForTimeout(250); shown = !!(await p.$('#repeat-left')); }
     const cdp = await ctx.newCDPSession(p);
@@ -102,7 +107,7 @@ let failed = 0;
     }
     const ok = !!g && g.left.w >= 40 && g.left.h === 28 && g.right.h === 28 && g.left.hit && g.right.hit && g.left.bottom <= H && g.right.bottom <= H && g.left.bottom > g.play[3] - 40 && r.lit && r.holding >= 1 && r.cancelled && r.litAgain;
     if (!ok) failed++;
-    console.log(`${W}x${H} REPEAT key (flag on): ${ok ? 'ok' : 'FAIL'}${g ? ` (key ${g.left.w} x ${g.left.h} px at the foot of each bar, inner edge ${g.left.inner}/${g.right.inner}; a touch on it hits it; pressed while the other thumb holds: lit ${r.lit}, thumb still holding ${r.holding}; pressed again: cancelled ${r.cancelled}; pressed once more: lit ${r.litAgain})` : ' (the key never appeared)'}`);
+    console.log(`${W}x${H} REPEAT key: ${ok ? 'ok' : 'FAIL'}${g ? ` (key ${g.left.w} x ${g.left.h} px at the foot of each bar, inner edge ${g.left.inner}/${g.right.inner}; a touch on it hits it; pressed while the other thumb holds: lit ${r.lit}, thumb still holding ${r.holding}; pressed again: cancelled ${r.cancelled}; pressed once more: lit ${r.litAgain})` : ' (the key never appeared)'}`);
     await b.close();
   }
   // D1295, LISTEN (phase 1, the developer view): on I/1 (four voices) and the Mass-sized worst case, at both small sizes: every control of the

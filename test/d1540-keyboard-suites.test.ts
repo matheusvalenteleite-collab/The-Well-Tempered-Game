@@ -14,6 +14,9 @@ import { SPECS } from "../tools/touch/more-bach.ts";
 await loadExtras();
 const ROOT = new URL("../", import.meta.url);
 const COUNTS: Record<string, number> = { "806": 10, "807": 7, "808": 7, "809": 7, "810": 7, "811": 8, "812": 6, "813": 6, "814": 7, "815": 7, "817": 8, "825": 7, "826": 6, "827": 7, "828": 7, "829": 7, "830": 7 };
+/** D2096: BWV 808 is read against the print, note by note (test/d2096-print-edits.test.ts): no longer provisional, and its notes differ from the file's where the print does. */
+const READ = new Set(["808"]);
+const read = (id: string) => READ.has(id.slice(3, 6));
 const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).reduce((t, b) => t + b.notes.length, 0);
 
 test("D1540: 121 movements in 17 suites, each its own MORE section, the movements in order", () => {
@@ -32,7 +35,8 @@ test("D1540: every movement is MORE-only, real name, provisional label in the cr
   for (const s of SPECS.filter((q) => q.collection === "suite" && !q.id.startsWith("bwv816-") && !q.id.startsWith("bwv831-"))) {
     const f = fugueById(s.id);
     assert.equal(liteTabOf(s.id), "MORE", s.id);
-    assert.match(f.credit!, /CC0 · PROVISIONAL UNTIL ORNAMENT CHECK/, s.id);
+    assert.match(f.credit!, read(s.id) ? /READ AGAINST THE BACH-GESELLSCHAFT PRINT/ : /CC0 · PROVISIONAL UNTIL ORNAMENT CHECK/, s.id);
+    if (read(s.id)) assert.doesNotMatch(f.credit!, /PROVISIONAL/, s.id);
     assert.match(f.title, /^(English Suite|French Suite|Partita) No\. \d in /, s.id);
     assert.ok(f.bars.length > 0 && f.length > 0, s.id);
   }
@@ -40,7 +44,7 @@ test("D1540: every movement is MORE-only, real name, provisional label in the cr
 
 test("D1540: no note added: the game holds at most the source's notes, losing only unisons of layers struck together", () => {
   const cache = new Map<string, ReturnType<typeof readMusicXml>>();
-  for (const s of SPECS.filter((q) => q.collection === "suite" && !q.id.startsWith("bwv816-") && !q.id.startsWith("bwv831-"))) {
+  for (const s of SPECS.filter((q) => q.collection === "suite" && !q.id.startsWith("bwv816-") && !q.id.startsWith("bwv831-") && !read(q.id))) {
     const path = new URL(`data/sources/${s.dir}/pdmx/${s.xml}`, ROOT).pathname;
     const x = cache.get(path) ?? readMusicXml(path);
     cache.set(path, x);
@@ -61,6 +65,7 @@ test("D1540: no note added: the game holds at most the source's notes, losing on
 test("D1540: each suite's SOURCE.md carries the provisional label", () => {
   for (const bwv of Object.keys(COUNTS)) {
     const t = readFileSync(new URL(`data/sources/bach-${bwv}/SOURCE.md`, ROOT), "utf8");
-    assert.match(t, /PROVISIONAL UNTIL ORNAMENT CHECK/, bwv);
+    if (READ.has(bwv)) assert.doesNotMatch(t, /PROVISIONAL UNTIL ORNAMENT CHECK/, bwv);
+    else assert.match(t, /PROVISIONAL UNTIL ORNAMENT CHECK/, bwv);
   }
 });

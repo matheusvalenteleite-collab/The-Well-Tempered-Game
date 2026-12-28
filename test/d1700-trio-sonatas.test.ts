@@ -70,10 +70,11 @@ test("D1701, D1702: BWV 525 and 1039 are shelves in order, MORE-only, provisiona
   }
 });
 
+// D2097: the slow movement's bar 1 holds only the upbeat quaver; its first repeat goes back to that upbeat, so it is written from bar 2 with an upbeat.
 test("D1701: BWV 525's repeats and bar counts", () => {
   assert.deepEqual(["bwv525-1", "bwv525-2", "bwv525-3"].map((id) => fugueById(id).bars.length), [58, 30, 64]);
   assert.equal(fugueById("bwv525-1").repeats, undefined);
-  assert.deepEqual(fugueById("bwv525-2").repeats!.map((r) => [r.fromBar, r.toBar]), [[1, 13], [14, 30]]);
+  assert.deepEqual(fugueById("bwv525-2").repeats!.map((r) => [r.fromBar, r.toBar]), [[2, 13], [14, 30]]);
   assert.deepEqual(fugueById("bwv525-3").repeats!.map((r) => [r.fromBar, r.toBar]), [[1, 32], [33, 64]]);
 });
 
@@ -101,8 +102,9 @@ test("D1703: BWV 526, 527 and 530 are shelves in order, MORE-only, provisional, 
 
 test("D1703: first endings left out, repeats kept (527/II bar 8; 530/II bars 16 and 41, the upbeat bar 0)", () => {
   assert.deepEqual(["bwv527-2", "bwv530-2"].map((id) => fugueById(id).bars.length), [33, 41]);
-  assert.deepEqual(fugueById("bwv527-2").repeats!.map((r) => [r.fromBar, r.toBar]), [[1, 7], [10, 33]]);
-  assert.deepEqual(fugueById("bwv530-2").repeats!.map((r) => [r.fromBar, r.toBar]), [[0, 15], [17, 39]]);
+  // D2097: a half whose first ending is left out can't go round on the second ending, so it is not offered until first endings are played.
+  assert.deepEqual(fugueById("bwv527-2").repeats!.map((r) => [r.fromBar, r.toBar]), [[10, 33]]);
+  assert.equal(fugueById("bwv530-2").repeats, undefined);
   assert.equal(fugueById("bwv530-2").bars[0].n, 0);
 });
 

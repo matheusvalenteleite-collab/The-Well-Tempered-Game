@@ -3064,26 +3064,27 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 480,
   "bar": 7680,
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 12
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 480
    },
    {
     "fromBar": 13,
-    "toBar": 24
+    "toBar": 24,
+    "upbeat": 480,
+    "fromUpbeat": true
    }
   ],
   "bars": 25,
   "metres": [
    "4/4"
   ],
-  "flags": [
-   "upbeat flagged but not found in the first measure"
-  ],
+  "flags": [],
   "halves_status": "found",
   "differing": [
    {
@@ -3459,17 +3460,20 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 480,
   "bar": 7680,
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 8
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 480
    },
    {
     "fromBar": 9,
-    "toBar": 18
+    "toBar": 18,
+    "upbeat": 480,
+    "fromUpbeat": true
    }
   ],
   "bars": 19,
@@ -3478,7 +3482,6 @@
    "4/4"
   ],
   "flags": [
-   "upbeat flagged but not found in the first measure",
    "metres in the file: 3/4, 4/4"
   ],
   "halves_status": "found",
@@ -4342,26 +4345,27 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 480,
   "bar": 7680,
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 10
+    "fromBar": 0,
+    "toBar": 10,
+    "upbeat": 480
    },
    {
     "fromBar": 11,
-    "toBar": 20
+    "toBar": 20,
+    "upbeat": 480,
+    "fromUpbeat": true
    }
   ],
   "bars": 21,
   "metres": [
    "4/4"
   ],
-  "flags": [
-   "upbeat flagged but not found in the first measure"
-  ],
+  "flags": [],
   "halves_status": "found",
   "differing": [
    {

@@ -43,9 +43,10 @@ import { playFrom, prevSectionTick, nextSectionTick, scrubX, sectionAt, sections
 import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
 import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSlurs, saveSynth, saveTilt, slursStored, synthMode, tiltStored } from "./new-mech.ts";
 import { handsOf } from "../touch/synth-hands.ts";
-import { repeatSectionsOf, repeatStored, saveRepeat } from "./repeat.ts";
+import { repeatSectionsOf } from "./repeat.ts";
 import { pieceExtraSounds, soundsFor } from "./capella-sounds.ts";
 import { saveTempoMap, tempoMapSpecOf, tempoMapStored } from "./tempo-map-flag.ts";
+import { entriesRound, RepeatDraw } from "./repeat-view.ts";
 import { RepeatKey } from "./RepeatKey.tsx";
 import { TestScenes } from "./TestScenes.tsx";
 import { keepPendingScene, takePendingScene, type TestScene } from "./test-scenes.ts";
@@ -967,6 +968,8 @@ export function BenchApp() {
     const aheadTicks = (1 - BOX_PLAYHEAD) * box.bars * f.barTicks;
     // D399: the opening narrowed only if its way back out falls at a seam of the player's line.
     const zoomer = new BoxZoom(box.plan, prac ? prac.from : from, b.ticks, box.on, tpsFrom, aheadTicks);
+    // D2097: the box's lists, the section laid again round its repeat sign while a repeat is taken.
+    const rounds = new RepeatDraw({ ...marks, notes: lsNotes, others: lsOthers, arrows });
     let raf = 0;
     const loop = () => {
       rec?.frame();
@@ -975,7 +978,7 @@ export function BenchApp() {
       const ended = lsHeld ? false : g.step();
       const done = ended;
       const ms = performance.now();
-      zoomer.update(g.now, ms, g.tpsNow, aheadTicks);
+      zoomer.update(g.now, ms, g.tpsNow, aheadTicks, g.rep?.pass === 1 && g.rep.latched ? g.rep : null);
       const zv = zoomer.view(ms);
       frame.current = {
         now: lsHeld ? ls!.tick : g.viewNow,
@@ -993,13 +996,10 @@ export function BenchApp() {
         ...(proto.id === "ladder" ? { spill: stepRange(f), ...study } : {}),
         voice: ls ? ls.voice : voice,
         ...(ls ? { listen: true as const } : {}),
-        notes: lsNotes,
-        others: lsOthers,
-        ...marks,
+        ...rounds.view(g.rep),
         piece: f.id,
         marks: g.marks,
-        entryState: new Map(g.entries.map((e) => [`${e.voice}:${e.on}`, e.state])),
-        arrows,
+        entryState: entriesRound(new Map(g.entries.map((e) => [`${e.voice}:${e.on}`, e.state])), g.rep, "open"),
         // D208: no bosses in LADDER for now.
         bossFight: proto.id !== "ladder",
         // D359: THE MANUAL's practice room: no points or words rising from the notes, no bursts.
@@ -1925,7 +1925,7 @@ export function BenchApp() {
     <div className={`tg-app${wide ? " tg-wide" : ""}${own}${onBars ? "" : " tg-away"}${(stopsOn && layout === "bars" && playing) || consortOn ? " tb-has-side-stops" : ""}`}>
       {consortOn && <ConsortStops presetId={presetById(soundNow).id} piece={f.id} />}
       {stopsOn && layout === "bars" && playing && <RegistrationStops sides presetId={presetById(soundNow).id} patch={voicePatch(soundNow, played[0] ?? 0, f.voices.length)} piece={f.id} voice={played[0] ?? 0} barNow={() => (phaseRef.current === "play" ? barAt(f, frame.current.now) : null)} />}
-      {/* D1081: REPEAT (developer-only, MECH.repeat; nothing at all while it is off). */}
+      {/* D1081: REPEAT (MECH.repeat; shown near the end of a section the print repeats). */}
       {MECH.repeat && layout === "bars" && playing && !lesson && <RepeatKey game={game} />}
       <MusicBox
         frame={frame}
@@ -2262,17 +2262,6 @@ export function BenchApp() {
                 value={tiltStored() ? "on" : "off"}
                 set={(v: "on" | "off") => {
                   saveTilt(v === "on");
-                  window.location.reload();
-                }}
-              />
-              {/* D1081: REPEAT (the developer view only, OFF by default; the made-up section of the test fugue, WTC I no. 2): the page reloads. */}
-              <Choice
-                id="repeat-dev"
-                label="REPEAT (DEV)"
-                options={[["off", "OFF"], ["on", "ON · TEST FUGUE BARS 2-5"]]}
-                value={repeatStored() ? "on" : "off"}
-                set={(v: "on" | "off") => {
-                  saveRepeat(v === "on");
                   window.location.reload();
                 }}
               />

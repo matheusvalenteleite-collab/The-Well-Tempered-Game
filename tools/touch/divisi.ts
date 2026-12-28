@@ -38,8 +38,8 @@ export interface Split {
 
 const end = (n: Note) => n[0] + n[1];
 
-/** A voice's notes as one line (`main`) and the rest (`band`); `bass` picks the lower line where the higher would be picked. */
-export function splitDivisi(notes: SubNote[], bass: boolean, subject: Set<string> = new Set()): Split {
+/** A voice's notes as one line (`main`) and the rest (`band`); `bass` picks the lower line where the higher would be picked. `apart`: a repeat sign here, no passage runs across it (D2097). */
+export function splitDivisi(notes: SubNote[], bass: boolean, subject: Set<string> = new Set(), apart?: number): Split {
   const ns = [...notes].sort((a, b) => a.n[0] - b.n[0] || b.n[2] - a.n[2]);
   const count = ns.length;
   // Groups of notes linked by sounding together (union-find over overlaps, by a sweep).
@@ -74,8 +74,8 @@ export function splitDivisi(notes: SubNote[], bass: boolean, subject: Set<string
     const r = regions++;
     regionOf[g] = r;
     // Backward and forward along touching chords/divisi.
-    for (let k = g - 1; k >= 0 && list[k].end === list[k + 1].on && regionOf[k] < 0; k--) regionOf[k] = r;
-    for (let k = g + 1; k < list.length && list[k].on === list[k - 1].end; k++) regionOf[k] = r;
+    for (let k = g - 1; k >= 0 && list[k].end === list[k + 1].on && list[k].end !== apart && regionOf[k] < 0; k--) regionOf[k] = r;
+    for (let k = g + 1; k < list.length && list[k].on === list[k - 1].end && list[k].on !== apart; k++) regionOf[k] = r;
   }
   const lastEnd = Math.max(...ns.map((x) => end(x.n)));
   const inMain = new Array<boolean>(count).fill(true);

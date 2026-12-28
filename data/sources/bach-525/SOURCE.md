@@ -24,3 +24,6 @@ notes, which the reader joins). No note added.
 ## Checked against
 Nothing yet: no second independent witness found (PDMX has only this uploader's three scores; kernscores, Bach Digital and
 MuseScore are unreachable from here). The bar count of I (58) is that of the file and should be set beside the print.
+
+## Where II's first repeat begins (28 Dec 2026, D2097)
+Bar 1 of the file holds only the upbeat quaver, so the repeat goes back to that quaver, not to the rests before it: the game's sections are bars 2-13 with their upbeat, and 14-30.

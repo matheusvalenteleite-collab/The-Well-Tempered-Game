@@ -1,5 +1,5 @@
 /**
- * D1081, REPEAT (developer-only, off by default): the game clock jumps back to a section's start exactly once, and no layer breaks:
+ * D1081, REPEAT (behind MECH.repeat, which play.html opens for every player, D2097): the game clock jumps back to a section's start exactly once, and no layer breaks:
  * the band's notes and the player's sounds (nothing stuck, nothing doubled), the scheduler's look-ahead (nothing past the section's end
  * scheduled when the jump is pressed; the repeated bars scheduled in its place), the click and the drums (the same beats and bars as
  * the first time, then the piece's own again), and the judging (the second pass never counts toward the grade, D1079).
@@ -12,9 +12,10 @@ import type { Chip } from "../src/touch/chip.ts";
 import { MECH } from "../src/bench/mechanics.ts";
 import { ProtoGame } from "../src/bench/proto-game.ts";
 import { KEY_ROWS, protoById } from "../src/bench/protos.ts";
-import { repeatSectionOf, repeatOpensAt, applyRepeat, saveRepeat, repeatStored } from "../src/bench/repeat.ts";
+import { repeatSectionOf, repeatOpensAt, TEST_REPEATS } from "../src/bench/repeat.ts";
 
 const F = fugueById("wtc1f02");
+TEST_REPEATS.wtc1f02 = { fromBar: 2, toBar: 5 };
 const HOME = KEY_ROWS.find((r) => r.codes.includes("KeyA"))!.codes;
 const BPM = 120;
 const UNTIL = 52000;
@@ -150,11 +151,6 @@ test("D1081: REPEAT is off by default: no section, no button, the game exactly a
   assert.ok(withOption.events.every((e) => e.view === "none"));
   assert.equal(withOption.g.pressRepeat(), false);
   assert.deepEqual(withOption.log.notes.map((n) => [n.midi, n.at, n.len]), without.log.notes.map((n) => [n.midi, n.at, n.len]));
-  // The page's switch: stored OFF unless set; only an unlocked device reads it (applyRepeat).
-  assert.equal(repeatStored(), false);
-  assert.equal(applyRepeat(), false);
-  assert.equal(MECH.repeat, false);
-  saveRepeat(false);
 });
 
 test("D1081: with the flag on, a made-up section exists for the test fugue only; its window starts in the second-last bar", () => {
