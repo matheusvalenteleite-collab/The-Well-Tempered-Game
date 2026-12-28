@@ -3478,8 +3478,33 @@ const CU3_CANTUS: Spec[] = [
 ];
 
 /**
+ * D2084: THE FANTASIA AND FUGUE IN A MINOR, BWV 904, whole: 111 and 80 bars, from Davide Madrisan's LilyPond (open-scores, after the Bach-Gesellschaft edition, Band 36, 1890;
+ * CC BY-NC-SA 4.0, NON-COMMERCIAL, as the chorales; data/sources/bach-904/SOURCE.md). It takes the place of D1683's PDMX file, which ended at bar 85 of the Fantasia. Every note is read;
+ * bar 5's two inner E3 halves, missing in the typesetting, are restored from the print (as bar 104 has them); bar 106's D5, written twice by the typesetting, is once, held, as printed. The Fugue's entries: data/touch/904-entries.txt.
+ */
+const BWV904_BASE = {
+  collection: "keyboard" as const, key: "a", dir: "bach-904", mutopia: 0, page: "https://github.com/madrisan/open-scores", lyDir: "open-scores/parts", score: 0, keepOrnaments: true as const,
+  credit: "OPEN-SCORES · TYPESET BY DAVIDE MADRISAN (2022-2024) FROM THE BACH-GESELLSCHAFT EDITION (BAND 36, 1890) · CC BY-NC-SA 4.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+};
+const BWV904: Spec[] = [
+  {
+    ...BWV904_BASE, id: "bwv904", number: 210, title: "Fantasia in A minor, BWV 904", short: "FANTASIA A MINOR (904)", bwv: "904/1",
+    ly: "fantasie-und-fuge-BWV904-1-fantasie.ly", meters: [{ bar: 1, meter: "2/2" }], entries: false,
+    lyVoices: ["one", "two|three|upper:1|upper:2", "four|lower:1|lower:2", "five"],
+    voiceNames: ["Upper", "Upper inner", "Lower inner", "Bass"],
+    fixes: [{ voice: 2, bar: 5, at: "0", add: "E3", dur: "1/2", chord: true }, { voice: 2, bar: 5, at: "1/2", add: "E3", dur: "1/2", chord: true },
+      { voice: 0, bar: 106, at: "0", until: "1/4", pitch: "D5", remove: true, chord: true } /* a stem trick of the typesetting: the print holds this D from bar 105, in the inner voice; bar 7 has it so */],
+  },
+  {
+    ...BWV904_BASE, id: "bwv904-2", number: 210.5, title: "Fugue in A minor, BWV 904", short: "FUGUE A MINOR (904)", bwv: "904/2",
+    ly: "fantasie-und-fuge-BWV904-2-fuge.ly", entries: true,
+    lyVoices: ["one", "two", "three", "four"], voiceNames: ["Soprano", "Alto", "Tenor", "Bass"],
+  },
+];
+
+/**
  * D1682: batch 2, works with no Mutopia file, from PDMX MusicXML (CC0, MuseScore users' notes; data/sources/bach-<bwv>/pdmx/). Every note the file holds, MORE tab only, PROVISIONAL
- * UNTIL ORNAMENT CHECK. BWV 953 (Fugue in C, three parts), 914 (Toccata in E minor), 917 (Fantasia in G minor), 927, 929, 931 (little preludes), 961 (Fughetta in C minor); D1683: 904 (Fantasia in A minor), 902 (Prelude and Fughetta in G), 925 (Prelude in D minor).
+ * UNTIL ORNAMENT CHECK. BWV 953 (Fugue in C, three parts), 914 (Toccata in E minor), 917 (Fantasia in G minor), 927, 929, 931 (little preludes), 961 (Fughetta in C minor); D1683: 902 (Prelude and Fughetta in G), 925 (Prelude in D minor).
  */
 const PDMX_B2: Spec[] = [
   {
@@ -3524,13 +3549,7 @@ const PDMX_B2: Spec[] = [
     xmlParts: [0, 1], xmlRanges: [[1, 27]], xmlVoices: ["0:1:1", "1:1:1"], voiceNames: ["Upper", "Lower"], entries: false, keepOrnaments: true,
     credit: "PDMX · MUSESCORE SCORE 4575288 BY TRENDYJUMP · PUBLIC DOMAIN · PROVISIONAL UNTIL ORNAMENT CHECK",
   },
-  // D1683: BWV 904 (Fantasia), 902 (Prelude and Fughetta) and 925 (Prelude in D minor), from PDMX.
-  {
-    id: "bwv904", collection: "keyboard", number: 210, title: "Fantasia in A minor, BWV 904", short: "FANTASIA A MINOR (904)", bwv: "904", key: "a",
-    dir: "bach-904", mutopia: 0, xml: "5611031.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/30760930/scores/5611031",
-    xmlRanges: [[1, 85]], xmlVoices: ["1:1", "1:2|1:3|1:4", "2:5", "2:6|2:7"], voiceNames: ["Upper", "Upper inner", "Lower", "Lower inner"], entries: false, keepOrnaments: true,
-    credit: "PDMX · MUSESCORE SCORE 5611031 BY NILIANOFTS1 · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK",
-  },
+  // D1683: 902 (Prelude and Fughetta) and 925 (Prelude in D minor), from PDMX.
   ...[0, 1].map((i): Spec => ({
     id: `bwv902-${i + 1}`, collection: "keyboard", number: 211 + i, title: `${["Prelude", "Fughetta"][i]} in G major, BWV 902`, short: `${["PRELUDE", "FUGHETTA"][i]} G MAJOR (902)`, bwv: `902/${i + 1}`, key: "G",
     dir: "bach-902", mutopia: 0, xml: "4938215.mxl", xmlDir: "pdmx", page: "https://musescore.com/user/20144407/scores/4938215",
@@ -3924,7 +3943,7 @@ const ORGAN_PDMX: Spec[] = [
   }),
 ];
 
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BWV1006A, ...GAMBA_SONATA_1027, ...LUTE_FUGUE_1000, ...BWV994, ...BWV997, ...BWV999, ...BWV1042, ...BWV1047, ...VIOLIN_SONATA_PDMX, ...BATCH2, ...BATCH2_MUTOPIA, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_PDMX, ...ORGAN_CHORALES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BWV1006A, ...GAMBA_SONATA_1027, ...LUTE_FUGUE_1000, ...BWV994, ...BWV997, ...BWV999, ...BWV1042, ...BWV1047, ...VIOLIN_SONATA_PDMX, ...BATCH2, ...BATCH2_MUTOPIA, ...BWV904, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_PDMX, ...ORGAN_CHORALES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);
@@ -4730,6 +4749,9 @@ for (const [id, ex] of FUGUE903_TABLE) AOF_TABLE.set(id, ex);
 /** D779: and the Albinoni Fugue's (data/touch/951-entries.txt). */
 export const FUGUE951_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/951-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
 for (const [id, ex] of FUGUE951_TABLE) AOF_TABLE.set(id, ex);
+/** D2084: and the A minor Fugue's, BWV 904 (data/touch/904-entries.txt). */
+export const FUGUE904_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/904-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
+for (const [id, ex] of FUGUE904_TABLE) AOF_TABLE.set(id, ex);
 /** D964: and the Musical Offering's canons (data/touch/mo-entries.txt: each canon's leader and follower). */
 export const MO_TABLE: Map<string, ExpertFugue> = parseExpert(readFileSync(`${ROOT}data/touch/mo-entries.txt`, "utf8"), (id) => SPECS.find((x) => x.id === id)?.voiceNames.length ?? 0);
 for (const [id, ex] of MO_TABLE) AOF_TABLE.set(id, ex);

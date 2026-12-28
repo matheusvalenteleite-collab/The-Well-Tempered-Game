@@ -110,8 +110,11 @@ const REFERENCE: Record<string, number> = {
   "bwv929": 76,
   "bwv931": 72,
   "bwv961": 84,
+  // D2084: BWV 904 whole (editorial, quarter notes a minute): the 2/2 Fantasia at half = 60 (3:42) and the Fugue at 72 (4:27), 8:09 together, inside the seven to eleven minutes
+  // of the harpsichord recordings a web search reports from bach-cantatas.com (the page itself not read). The fragment's 72 was the half note's speed read as the quarter's.
+  "bwv904": 120, "bwv904-2": 72,
   // D1683: editorial guesses (quarter notes a minute; the 3/8 fughetta by its eighths in threes).
-  "bwv904": 72, "bwv902-1": 80, "bwv902-2": 96, "bwv925": 88,
+  "bwv902-1": 80, "bwv902-2": 96, "bwv925": 88,
   "bwv895-1": 80,
   "bwv895-2": 72,
   "bwv944-1": 60,

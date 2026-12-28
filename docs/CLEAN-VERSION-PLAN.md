@@ -71,7 +71,7 @@ One page, agreed before any repairs. It starts from what he already decided on 6
 - The listening checker first, so that every later listening page passes through it. **Done 28 December.**
 - Then the improvements he accepted by ear before the pause of 7 December, one at a time (named in section 0 of BACKLOG). BACH BRASS's stray low note in Fugue I/6 is found before the balance changes go in.
 - The branches that change notes go in one at a time, each with its data rebuilt: Four Duets, organ ornaments, organ data, Brandenburg 2.
-- The Fantasia BWV 904, which breaks off at bar 74: another source, or withdrawn until there is one.
+- The Fantasia BWV 904, which broke off at bar 74: done (D2084), the Fantasia and its Fugue whole, from another source.
 - Then whatever else the audit labelled "nearly finished" and he wants.
 - What he heard and did not accept, or never heard, stays out and waits for its sound's turn.
 

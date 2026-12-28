@@ -1,0 +1,34 @@
+# THE A MINOR FUGUE'S ENTRIES (D2084): every statement of the two subjects of the Fugue of the Fantasia and Fugue in A minor
+# (BWV 904-2), the table the game's entries are built from (tools/touch/more-bach.ts places it with tools/touch/expert.ts
+# placeExpert, as the Inventions', Duets' and Chromatic Fugue's tables, D730, D740, D770). Read off the notes by a scan of every
+# voice for each subject's onsets and intervals, prime and inverted, and reviewed; no published analysis was consulted. The first
+# subject (soprano, b. 1) ten times; the second, descending by semitones (bass, last beat of b. 36), fourteen times. They are
+# stated apart (1-36, 36-60) and then together: 61, 64-68, 68, 74. No inverted statement of either was found.
+# Grammar as data/touch/aof-entries.txt.
+
+== bwv904-2 | S multi
+% a double fugue: 49, 54 and 64 change the second subject's close (7 of its 8 notes in place)
+1+0 S len=14
+5+0 A
+10+2 T
+14+2 B
+22+2 B
+25+2 T
+33+0 S
+36+3 B t2 len=9
+37+1 A t2
+41+3 S t2
+42+1 T t2
+47+3 B t2
+49+1 A t2
+54+3 T t2
+56+3 S t2
+58+3 A t2
+61+0 B
+62+1 A t2
+64+3 B t2
+65+3 T t2
+68+0 T
+69+1 B t2
+74+2 S
+75+3 A t2

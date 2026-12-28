@@ -32,7 +32,7 @@ There are two levels: *open* (correct, with sensible defaults) and *finished* (h
 
 This would replace the DOUBTFUL category he asked for on 7 December. Known wrong notes are repaired before a piece opens.
 
-**Pieces from editions that allow only non-commercial use** open like the others, with the licence shown, but outside the front shelf: the 370 chorales, the motet BWV 228, two arias from Cantata 54, and the trio sonatas BWV 526, 527 and 530. This matters only if the game is ever sold. Finding freer editions is later work.
+**Pieces from editions that allow only non-commercial use** open like the others, with the licence shown, but outside the front shelf: the 370 chorales, the motet BWV 228, two arias from Cantata 54, the Fantasia and Fugue in A minor BWV 904, and the trio sonatas BWV 526, 527 and 530. This matters only if the game is ever sold. Finding freer editions is later work.
 
 **Beyond the minimum:** articulation where the print is silent. That is interpretation: it comes first in the important pieces and holds no piece back.
 

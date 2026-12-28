@@ -1,27 +1,38 @@
-# Source: Bach, Fantasia in A minor, BWV 904
+# Source: Bach, Fantasia and Fugue in A minor, BWV 904 (whole)
 
-Fetched 5 December 2026 from PDMX, "PDMX: A Large-Scale Public Domain MusicXML Dataset for Symbolic Music
-Processing" (Zenodo, 2025-06-01, DOI 10.5281/zenodo.15571083; the dataset CC BY 4.0), its file kept as
-`pdmx/5611031.mxl` with its MuseScore metadata as `pdmx/5611031.json`. Read by `tools/touch/more-bach.ts` into
-`data/touch/more-bach.json` (play.html's MORE BACH, developer tab only, D1683) as `bwv904`.
+`open-scores/`: the LilyPond of Davide Madrisan's *open-scores* (https://github.com/madrisan/open-scores, folder
+`src/johann-sebastian-bach/fantasie-und-fuge-BWV904/`, commit ae12fa76bb26014b91df036662feea458eb4e6b7), copied 28 December
+2026 unchanged. Typeset 2022-2024; its header says it is based on the Bach-Gesellschaft Ausgabe (Leipzig: Breitkopf und
+Härtel, 1890). Read by `tools/touch/more-bach.ts` into `data/touch/more-bach.json` (D2084).
 
-| game id | piece | score page | typeset by | source edition | licence |
-|---|---|---|---|---|---|
-| bwv904 | Fantasia, A minor, 2/2, 85 bars, four voices | https://musescore.com/user/30760930/scores/5611031 | MuseScore user "nilianofts1" | not named | the uploader's CC0 mark (metadata `license`: `cc-zero`) |
+| game id | piece | file | metre, bars | attacks |
+|---|---|---|---|---|
+| bwv904 | Fantasia | `parts/fantasie-und-fuge-BWV904-1-fantasie.ly` | 2/2, 111 | 1268 (1267 in the file, 2 restored, 1 duplicate out) |
+| bwv904-2 | Fugue | `parts/fantasie-und-fuge-BWV904-2-fuge.ly` | 4/4, 80 | 1812 |
 
-**Provisional until the ornament check.** Every note of the file is read; none is added. Only the Fantasia: the
-Fugue BWV 904/2 has no licensed source found, so it is not in.
+**Licence: Creative Commons BY-NC-SA 4.0** (the repository's README), https://creativecommons.org/licenses/by-nc-sa/4.0/:
+credit, **non-commercial use only**, and what is made from it shared under the same licence. So the game's note data for BWV 904
+is under CC BY-NC-SA 4.0 too, and must be taken out, or a freer edition found, if the game is ever sold. Whether an earlier
+version of the repository carried a freer licence was not checked.
 
-## Read
+**Provisional until the ornament check.** Its signs (Fantasia: 4 short trills, bars 11, 41, 79, 110; Fugue: 9 trills and one
+short trill) agree with the print, but no autograph or early copy was consulted. The arpeggio signs of the Fantasia's bar 21 are
+in the print and not played.
 
-One piano part on two staves in layers: upper `1:1`, upper inner `1:2|1:3|1:4`, lower `2:5`, lower inner `2:6|2:7`.
-927 note heads in the file, 112 of them tie continuations: 815 attacks, all 815 in the game (760 in the four lines,
-55 band notes of the chords, D363).
+## Changed
+
+Fantasia, bar 5: the lower inner voice's two half notes E3 are missing in the typesetting. The print has them, so does the same
+bar when the opening returns (bar 104), and so does the PDMX file below. Restored as chord notes. Bar 106: the
+D5 held over from bar 105 is written a second time in the top line, a typesetting device for the stem; the print has one held note,
+as bar 7 has, so the second is left out. Nothing else is changed, and no note is added that the print lacks.
 
 ## Checked against
 
-PDMX alone; no second witness was found, so no bars are compared. Repeats and metre as printed in the file (none).
-
-## Checked against: second witness (Altnikol, 6 Dec)
-
-- no second free score found (searched PDMX, Mutopia); docs/reports/WITNESS-BATCH2.md
+- **The print**: Bach-Gesellschaft Ausgabe, Band 36 (1890), pp. 81-87 (IMSLP scan): metres, bar counts, ornament signs, and every
+  bar where the witnesses disagree. Not a note-by-note reading of all 191 bars.
+- **Itself**: Fantasia bars 1-10 return as 100-109 with the same notes, but for the two places
+  above; bars 7-11 return transposed as 37-41.
+- **PDMX, 5611031** (`pdmx/`, the file used until D2084; MuseScore user "nilianofts1", CC0; second witness for the Fantasia
+  only): its 85 bars stop sounding at bar 74 of 111 and it has no fugue; it was wrongly presented as the whole Fantasia (D1683).
+  Where the two differ (bars 3, 11, 12, 33, 39, 57, 66) the print agrees with open-scores; only in bar 5 with PDMX.
+- The Fugue has no second digital witness.

@@ -1351,3 +1351,7 @@ The owner chose B (the new studio patterns, modelled on PSYCH's groove) for BEAT
 
 
 **listening-checker** (done 28 Dec 2026, step 4 of the clean version; D2066 and -3): the machine check for listening pages and its skill, merged to dev, with its note-finding rebuilt after it refused good audio.
+
+## Done in step 4 of the clean version, 28 Dec 2026
+
+- **BWV 904** (LOW): look for a free source of the fugue 904/2; if none, use any source found; then import the whole work. **Done: D2084.**

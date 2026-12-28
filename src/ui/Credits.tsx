@@ -34,7 +34,10 @@ export function Credits({ onClose }: { onClose(): void }) {
           game's note data for them is shared under the same licence. The CHORALES tab: Craig Stuart Sapp, bach-370-chorales
           (github.com/craigsapp/bach-370-chorales), CC BY-NC-SA 4.0; the game's note data for them under the same licence. The motet
           BWV 228: Fritz Brodersen's WIMA edition (IMSLP), CC BY-NC 3.0. The cantata BWV 54: Ramon Casadesus-Masanell's edition
-          (IMSLP, 2021), CC BY-NC-SA 4.0, the game's note data for it under the same licence. These three for non-commercial use only.
+          (IMSLP, 2021), CC BY-NC-SA 4.0, the game's note data for it under the same licence. The
+          Fantasia and Fugue in A minor, BWV 904 (D2084): Davide Madrisan's open-scores (github.com/madrisan/open-scores, 2022-2024),
+          after the Bach-Gesellschaft edition of 1890, CC BY-NC-SA 4.0, two notes restored from that edition, the game's note data for
+          it under the same licence. These four for non-commercial use only.
         </p>
         <p>
           The HARPSICHORD CONCERTOS, BWV 1052-1065 (D348): scores from musescore.com dedicated to the public domain
