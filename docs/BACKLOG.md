@@ -12,7 +12,7 @@ The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it r
 
 - Step 1, make it safe: done 28 Dec. The mark is branch `claude/mark-clean-start-2026-12-28` (never push to it or delete it); the comparison is `tools/reference/`.
 - Step 2, the full audit: done 28 Dec. docs/audits/CLEAN-AUDIT.md. He accepted its removals table, A to G (D2064); carried out in step 6, not before.
-- **Step 3, what "finished" means: open.** The page is written, docs/FINISHED.md, and waits for his yes. Then step 4, the listening checker first.
+- **Step 3, what "finished" means: open.** The page, docs/FINISHED.md (second version, 28 Dec), waits for his yes. Decided already: everything by Bach stays, with a front shelf he chooses (D2065). Then step 4, the listening checker first.
 
 ## 0. Where work stopped, 7 Dec 2026 (start here when the owner resumes)
 
