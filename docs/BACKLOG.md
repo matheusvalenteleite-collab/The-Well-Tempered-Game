@@ -6,6 +6,13 @@ What is open: where work stopped, then five sections. Everything finished, super
 
 Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 
+## The clean version (adopted by the owner, 28 Dec 2026): this comes first
+
+The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it runs: one job open at a time, and no new features, sounds or pieces until step 5 is finished (his new ideas are written here and wait, unless he says otherwise). Section 0 below is taken up in step 4, not before.
+
+- Step 1, make it safe: done 28 Dec. The mark is branch `claude/mark-clean-start-2026-12-28` (never push to it or delete it); the comparison is `tools/reference/`.
+- **Step 2, the full audit: open.** Read and measure only, no repairs. Report: docs/audits/CLEAN-AUDIT.md.
+
 ## 0. Where work stopped, 7 Dec 2026 (start here when the owner resumes)
 
 The owner, 7 Dec: "Pause all work on the game for now." Nothing is running. His answers of that day, word for word, and the full queue: docs/owner/ANSWERS-7DEC-2026.md. This block wins over older lines below. Remove each line once done.

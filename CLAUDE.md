@@ -55,5 +55,6 @@ Bach played on a sideways phone with two thumbs (Vite + React + TypeScript, Web 
 ## Live, priority, waiting
 - **Live:** see `src/bench/version.ts` ("WTC x.yy"); release history in docs/RELEASES.md.  Each deploy also adds its digest entry in `src/bench/whats-new.ts` (D1721).
 - **Owner's top priority:** the instrument project (docs/INSTRUMENT-PROJECT.md); gestures for improvising on the sound are medium priority (owner, 6 Dec).
-- **Where work stopped (7 Dec 2026, paused by the owner):** docs/BACKLOG.md section 0. Resume only when he says so.
+- **The current project (adopted by the owner, 28 Dec 2026): the clean version.** Plan: docs/CLEAN-VERSION-PLAN.md; where it stands: top of docs/BACKLOG.md. The work that stopped on 7 Dec (BACKLOG section 0) is taken up in its step 4.
+- **Did a change alter any sound or screen?** tools/reference/README.md: compare with the marked version.
 - **Waiting for the owner's ear:** https://claude.ai/artifact/WwjUhsuaPW7T52LZ6my2Jz (update when one is decided).
