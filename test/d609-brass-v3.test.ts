@@ -6,7 +6,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { OWN_PIECES, PATCHES, presetById, setPreset, setPieceLayout, pieceLineUp, sampledNow } from "../src/touch/sound.ts";
+import { OWN_PIECES, PATCHES, patchIdFor, presetById, setPreset, setPieceLayout, pieceLineUp, sampledNow } from "../src/touch/sound.ts";
 import { SAMPLED, reachOf, sampledMidis } from "../src/touch/sampled.ts";
 import { BAND_CHAINS, BRASS_CLEAR, BRASS_HORN_LANE, BRASS_LOW_LANE, BRASS_TRUMPET_LANE } from "../src/touch/band-fx.ts";
 import { BRASS_GROWTH, BRASS_LENGTHS, BRASS_MUTE, BRASS_UNISON, growthAt, lengthCaps, unisonLate, unisonSpans } from "../src/touch/band-growth.ts";
@@ -182,4 +182,26 @@ test("D618: BACH BRASS's calm fugues (busiest voice under 3 notes a second) on T
   assert.equal(homeFor("wtc1f05", "bachBrass"), "march");
   // Another sound's HOME on those fugues as before (the fugue's own on its own sound, else the sound's).
   for (const id of Object.keys(homes)) for (const snd of ["chip", "pianoSampled", "jazzQuartet"]) if (PIECE_SOUND[id] !== snd) assert.equal(homeFor(id, snd), homeStyleFor(snd), `${id} on ${snd}`);
+});
+
+test("D2069: every entry's double and the episodes' mute have their recordings loaded, in every fugue, with a line-up of its own too (no synthesized stand-in)", () => {
+  setPreset("bachBrass");
+  const check = (f: (typeof FUGUES)[number], what: string) => {
+    const now = new Set(sampledNow());
+    const ids = f.voices.map((_, v) => patchIdFor(v, f.voices.length));
+    for (const s of unisonSpans(f, ids, BRASS_UNISON)) assert.ok(now.has(PATCHES[s.patch].sample!), `${f.id} ${what}: ${s.patch}`);
+    if (ids.includes(BRASS_MUTE.from)) assert.ok(now.has(PATCHES[BRASS_MUTE.to].sample!), `${f.id} ${what}: the mute`);
+  };
+  for (const f of FUGUES) {
+    setPieceLayout(pieceLineUp("bachBrass", f));
+    check(f, "in the game");
+    // As a render adds the player's stand-in voice (render.cjs): the sound's seats as the piece's own line-up.
+    const by = p.pieces?.[f.id]?.[f.voices.length] ?? p.by?.[f.voices.length];
+    if (by) {
+      setPieceLayout({ preset: "bachBrass", count: f.voices.length, slots: by, only: true });
+      check(f, "with a line-up of its own");
+    }
+  }
+  setPieceLayout(null);
+  setPreset("chip");
 });

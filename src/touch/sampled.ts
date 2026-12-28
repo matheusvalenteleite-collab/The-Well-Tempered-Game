@@ -207,6 +207,8 @@ export const PERIOD: Record<string, Bake> = {
   // D522, CHORINHO's guitars: the classical guitar's recordings (guitar/, Freesound 11573 via tonejs-instruments, CC BY 3.0)
   // at full fidelity, played through: the seven-string on Bach's bass and the cavaquinho's voice (its own brightness: sound.ts).
   choroGuitar: { folder: "guitar", rate: 32000, lp: 11000, bits: 16 },
+  // D2070: GUITAR QUARTET's second player: the same guitar without its A4 recording (a sharp attack that stuck out); SALSA and CHORINHO keep it.
+  gqGuitar: { folder: "guitar", only: ["A2", "As5", "B1", "B3", "Cs3", "Cs5", "D2", "Ds4", "E3", "E5", "Fs2", "Fs4", "G3", "G5"], rate: 32000, lp: 11000, bits: 16 },
   // D504, ZELENKA TRIO (tools/playback/trio/build_trio.py): Iowa's oboe and bassoon, every semitone, a fortissimo and a
   // mezzoforte layer and short notes cut from the same player's sustains; VSCO's vibrato oboe (its loud layer the
   // trials' oboe/, its soft layer and its staccato); at full fidelity as the consort's, the held ones on a made loop
@@ -766,7 +768,7 @@ export const TIMP_MIDIS: readonly number[] = [41, 47, 49, 52, 55];
 /** The folder of public/samples a set's files are in (D297: a period set's, its folder's; D514: a kit's, drums/<kit>; D523: the rock kit's). */
 export const folderOf = (set: string) => (set === ROCK_KIT_SET ? "drums/bigRusty" : (KIT_FOLDER[set as KitSet] ?? LAYER_SET[set]?.folder ?? PERIOD[set]?.folder ?? set));
 
-export type SampledId = "cvGuitar" | "cvGuitarLow" | "rhodesKeys" | "rockGuitar3" | "rockBassHeld" | "paulBass" | "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp" | "capViolin" | "capViola" | "capViolone" | "capFlute" | "capSC" | "capAC" | "capTC" | "capBC" | "capCello" | "capVln" | "capVla" | "capFl" | "capTpt";
+export type SampledId = "gqGuitar" | "cvGuitar" | "cvGuitarLow" | "rhodesKeys" | "rockGuitar3" | "rockBassHeld" | "paulBass" | "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp" | "capViolin" | "capViola" | "capViolone" | "capFlute" | "capSC" | "capAC" | "capTC" | "capBC" | "capCello" | "capVln" | "capVla" | "capFl" | "capTpt";
 
 export interface SampledInstrument {
   /** The recordings (a folder of public/samples). */
@@ -1028,6 +1030,7 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D522, CHORINHO: the classical guitar (recorded every minor third or so, B1-A#5), plucked, its fingers' damping by the note's
   // length (a short note stopped at once, a longer one let ring a little into the next), retuned 3 semitones at most.
   choroGuitar: { extend: { up: 5, down: 5 }, set: "choroGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 3 },
+  gqGuitar: { set: "gqGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 3 },
   // D1285 (GUITAR QUARTET's candidates; no sound plays them yet): the classical guitar recorded at every fret, string by string:
   // cvGuitar the note where a guitarist takes it in the lowest position (bright, open strings), cvGuitarLow on the lowest string
   // that reaches it (a bass line on the bass strings: warmer). Below E2 the quartertone guitar's seventh string (B1, D2).

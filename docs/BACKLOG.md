@@ -13,14 +13,14 @@ The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it r
 - Step 1, make it safe: done 28 Dec. The mark is branch `claude/mark-clean-start-2026-12-28` (never push to it or delete it); the comparison is `tools/reference/`.
 - Step 2, the full audit: done 28 Dec. docs/audits/CLEAN-AUDIT.md. He accepted its removals table, A to G (D2064); carried out in step 6, not before.
 - Step 3, what "finished" means: done 28 Dec. docs/FINISHED.md, accepted by him (D2067); everything by Bach stays, with a front shelf he chooses (D2065).
-- **Step 4, close what is nearly done: open.** The listening checker is in. Next: the four balance changes he accepted, once BACH BRASS's stray low note (Fugue I/6, 0:03-0:04) is found; then the rest of section 0.A, one at a time.
+- **Step 4, close what is nearly done: open.** In: the listening checker, BACH BRASS's stray low note (D2069), the four balance changes (D2070). Next: duet-print-trills, then the rest of section 0.A, one at a time. Not deployed yet.
 
 ## 0. Where work stopped, 7 Dec 2026 (start here when the owner resumes)
 
 The owner, 7 Dec: "Pause all work on the game for now." Nothing is running. His answers of that day, word for word, and the full queue: docs/owner/ANSWERS-7DEC-2026.md. This block wins over older lines below. Remove each line once done.
 
 **A. Built and heard by him, not yet in the game** (branches claude/...; merge one at a time with the full tier; no new listening needed unless noted):
-- duet-print-trills ("Definitely better"), organ-trills-import-tempi, brandenburg2-trumpet, organ-data-fixes, print-articulation-trial ("all B versions were improvements"), balance-candidates ("all ought to be accepted"; first find the stray low note in BACH BRASS, Fugue I/6, 0:03-0:04).
+- duet-print-trills ("Definitely better"), organ-trills-import-tempi, brandenburg2-trumpet, organ-data-fixes, print-articulation-trial ("all B versions were improvements").
 - piano-layers-release: B2 ("I will trust you if you think this is an improvement"; the last session chose B2). orchestra-organ-steal: he asked for "a quick internal check" first, no new page.
 - harpsichord-strike-variation: he heard it as "subtle improvements but very subtle, almost inaudible"; no explicit yes, so ask before merging.
 - Not accepted as they stand: picker-bass-refit (DETROIT TECHNO, MINIMAL and ORCHESTRA ORGAN fine; BERLIN MINIMAL "too dirty/distorted"; an extension to more sounds stopped half-way), classic-chip-gentler (likes SOFT, wants an in-between, or harshness as something the play changes), guitar-bass-refit (unheard).

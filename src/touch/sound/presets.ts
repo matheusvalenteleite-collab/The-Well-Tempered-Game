@@ -433,7 +433,8 @@ export const PRESETS: Preset[] = [
       1: [["singS", 0]],
       2: [["singS", -0.1], ["singB", 0.1]],
       3: [["singS", -0.15], ["singA", 0], ["singB", 0.15]],
-      4: [["singS", -0.18], ["singA", -0.06], ["singT", 0.06], ["singB", 0.18]],
+      // D2070: the tenor 2 dB under, so the alto beside it is heard.
+      4: [["singS", -0.18], ["singA", -0.06], ["singT", 0.06, 0.8], ["singB", 0.18]],
       5: [["singS", -0.2], ["singS2", -0.1], ["singA", 0], ["singT", 0.1], ["singB", 0.2]],
       // D341: eight voices, BWV 228's two choirs (S A T B each), choir I on the left, choir II on the right.
       8: [["singS", -0.3], ["singA", -0.2], ["singT", -0.15], ["singB", -0.1], ["singS", 0.3], ["singA", 0.2], ["singT", 0.15], ["singB", 0.1]],
@@ -583,12 +584,13 @@ export const PRESETS: Preset[] = [
     by: {
       1: [["bachTrumpet", 0]],
       2: [["bachTrumpet", -0.1], ["bachBass", 0.08]],
-      3: [["bachTrumpet", -0.14], ["bachHorn", 0], ["bachBass", 0.1]],
+      // D2070: the horn of three and four voices 2 dB under.
+      3: [["bachTrumpet", -0.14], ["bachHorn", 0, 0.794], ["bachBass", 0.1]],
       // D579: the tenor on the tenor trombone (was the horn: its low register broad and dark in the tenor's compass, the
       // church's low mids its mud), the horn the entries' double (band-growth.ts).
       // D613 (v3): the alto on the horn (the quintet's horn place: four-voice altos lie G3-F#5, median G4, the horn's singing
       // register), not a second ff trumpet beside the first; the open trumpet II its entries' double (band-growth.ts).
-      4: [["bachTrumpet", -0.18], ["bachHorn", -0.06], ["bachTrombone", 0.08], ["bachBass", 0.12]],
+      4: [["bachTrumpet", -0.18], ["bachHorn", -0.06, 0.794], ["bachTrombone", 0.08], ["bachBass", 0.12]],
       // D614 (v3): the second trumpet of five straight-muted throughout (the two top voices apart by colour).
       5: [["bachTrumpet", -0.2], ["bachTrumpetMute", -0.08], ["bachHorn", 0.02], ["bachTrombone", 0.16], ["bachBass", 0.1]],
     },
@@ -598,8 +600,9 @@ export const PRESETS: Preset[] = [
     // D613: the two four-voice altos over the horn's top (F5 and three semitones: I/24's A5, II/17's A#5, which it would play
     // an octave down) keep the second trumpet.
     pieces: { wtc1f24: { 4: TRUMPET_ALTO }, wtc2f17: { 4: TRUMPET_ALTO } },
-    // (The entries' doubles' horn loaded with those line-ups too.)
-    also: ["bachHorn"],
+    // (The entries' doubles and the episodes' mute (band-growth.ts) loaded with a piece's own line-up too: without the tenor
+    // trombone's recordings a synthesized stand-in played the first doubled bass notes, D2069.)
+    also: ["bachHorn", "bachTrombone", "bachTrumpetMute"],
     chain: BAND_CHAINS.bachBrass,
     slim: BAND_SLIM,
   },
@@ -771,7 +774,8 @@ export const PRESETS: Preset[] = [
       1: [["k2Synth", 0]],
       2: [["k2Synth", -0.05], ["k2Moog", 0]],
       3: [["k2Synth", -0.1], ["k2Fuzz", 0], ["k2Moog", 0]],
-      4: [["k2Tron", 0], ["k2Synth", -0.1], ["k2Fuzz", 0], ["k2Moog", 0]],
+      // D2070: the fuzz 3 dB under, the Mellotron and the synth 1 dB over.
+      4: [["k2Tron", 0, 1.122], ["k2Synth", -0.1, 1.122], ["k2Fuzz", 0, 0.708], ["k2Moog", 0]],
       5: [["k2Tron", 0], ["k2Synth", -0.1], ["k2Clean", 0], ["k2Fuzz", 0], ["k2Moog", 0]],
     },
     chain: BAND_CHAINS.krautrock,

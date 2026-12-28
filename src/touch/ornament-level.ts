@@ -10,7 +10,7 @@
 import type { Play, Voicing } from "./chip.ts";
 import { GUITAR_SAMPLES } from "./touch-expr.ts";
 
-export const GUITAR_ORNAMENT_DB: Readonly<Record<string, number>> = { rockGuitar: -8, rockGuitar2: -20, choroGuitar: -9, bossaGuitar: -15 };
+export const GUITAR_ORNAMENT_DB: Readonly<Record<string, number>> = { rockGuitar: -8, rockGuitar2: -20, choroGuitar: -9, gqGuitar: -9, bossaGuitar: -15 };
 /** D1043: the Play an ornament's notes take on the player's voice `v` (a guitar's: softer; any other: the same object). */
 export function ornamentPlay(v: Voicing, play: Play): Play {
   const smp = v.patch?.sample;

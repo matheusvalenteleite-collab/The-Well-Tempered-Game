@@ -486,7 +486,7 @@ export type HoldMode = "none" | "messa" | "vibrato" | "wah" | "trem" | "breath" 
  * guitar) swayed either way across its bar shakes the string: a vibrato of up to GUITAR_VIB.cents at GUITAR_VIB.rate,
  * symmetric about the written pitch (the note's mean within 1.4 cents, measured); still, the plain pluck (none of it).
  */
-export const GUITAR_SAMPLES: ReadonlySet<string> = new Set(["rockGuitar", "rockGuitar2", "choroGuitar", "bossaGuitar"]);
+export const GUITAR_SAMPLES: ReadonlySet<string> = new Set(["rockGuitar", "rockGuitar2", "choroGuitar", "gqGuitar", "bossaGuitar"]);
 export const GUITAR_VIB = { cents: 24, rate: 5.6 } as const;
 /** D1014: the finger vibrato's depth (cents) at sustain value s (either way). */
 export const fingerVib = (s: number) => GUITAR_VIB.cents * Math.abs(clampS(s));

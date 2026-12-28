@@ -1276,20 +1276,20 @@
    ],
    "reasons": [
     {
-     "d": "D2008",
-     "what": "The family lift ships (owner chose C on the listening page; study D1968, chip excluded D1969)"
+     "d": "D2057",
+     "what": "Harpsichord performance-layer diagnosis (design note, no sound change; docs/research/HARPSICHORD-PERFORMANCE-LAYER.md)"
     },
     {
-     "d": "D1966",
-     "what": "A sideways flick gives the turn on plucked sounds (P4a)"
+     "d": "D2050",
+     "what": "BWV 1027 (gamba sonata, four movements) added"
     },
     {
-     "d": "D1878",
-     "what": "BWV 1017, SONATA NO. 4 IN C MINOR FOR VIOLIN AND HARPSICHORD, ALL FOUR MOVEMENTS (Siciliano, Allegro, Adagio, Allegro) IN THE MORE TAB (DEVELOPER ONLY), PROVISIONAL"
+     "d": "D2049",
+     "what": "BWV 1006a (the harpsichord version of the E major Partita, seven movements) added"
     },
     {
-     "d": "D1877",
-     "what": "BWV 1030, SONATA IN B MINOR FOR FLUTE AND HARPSICHORD, ALL THREE MOVEMENTS (Andante, Largo e dolce, Presto) IN THE MORE TAB (DEVELOPER ONLY), PROVISIONAL"
+     "d": "D2043",
+     "what": "BWV 999, Prelude in D minor for lute"
     }
    ],
    "justification": "",
@@ -5285,7 +5285,7 @@
     "onDiskAllFormats": "1.0 MB",
     "fileFormat": "80 kbit/s mono MP3, 44100 Hz (lossy: no bit depth)",
     "inGame": "32000 Hz, 16 bits",
-    "bakes": 1
+    "bakes": 2
    },
    "instruments": [
     "c27",
@@ -7548,6 +7548,7 @@
      "name": "BACH BRASS",
      "status": "picker",
      "seats": [
+      "extra",
       "inner"
      ]
     }
@@ -7942,6 +7943,7 @@
      "name": "BACH BRASS",
      "status": "picker",
      "seats": [
+      "extra",
       "inner"
      ]
     }

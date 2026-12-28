@@ -2231,7 +2231,9 @@
     ]
    },
    "also": [
-    "bachHorn"
+    "bachHorn",
+    "bachTrombone",
+    "bachTrumpetMute"
    ],
    "instruments": [
     "bachBass",
@@ -9317,9 +9319,9 @@
   },
   "gqPlayer2": {
    "kind": "recorded",
-   "sample": "choroGuitar",
+   "sample": "gqGuitar",
    "sets": [
-    "choroGuitar"
+    "gqGuitar"
    ],
    "folders": [
     "guitar"
@@ -11337,7 +11339,8 @@
   },
   "guitar": {
    "sets": [
-    "choroGuitar"
+    "choroGuitar",
+    "gqGuitar"
    ],
    "instruments": [
     "c27",

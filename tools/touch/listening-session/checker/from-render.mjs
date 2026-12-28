@@ -8,7 +8,9 @@ const [out, a, specF] = process.argv.slice(2), spec = JSON.parse(readFileSync(sp
 const clips = spec.map((c) => ({ id: c.id, label: c.label, file: c.mix, differsFromA: !!c.differsFromA, sameAsA: !!c.sameAsA,
   parts: (c.parts ?? []).map((p) => {
     // every written note but the silent stand-in's (render-check/standin.cjs: one tick long); `others`: the other lines' notes, which must not sound in the solo
-    const lines = JSON.parse(readFileSync(resolve(base, p.json), 'utf8')).score.map((v) => v.filter(([s, e]) => e - s >= 0.03).map(([s, e, m]) => ({ at: s, dur: e - s, midi: m })));
+    const r = JSON.parse(readFileSync(resolve(base, p.json), 'utf8'));
+    if (r.standIns?.length) { console.error(`${p.json}: ${r.standIns.length} note(s) played by a synthesized stand-in, their recordings not loaded: ${r.standIns.slice(0, 5).map(([m, at, s]) => `${s} ${m} at ${at} s`).join(', ')}`); process.exit(1); }
+    const lines = r.score.map((v) => v.filter(([s, e]) => e - s >= 0.03).map(([s, e, m]) => ({ at: s, dur: e - s, midi: m })));
     return { name: p.name, solo: p.solo, rest: p.rest, notes: lines[p.voice], others: lines.filter((_, v) => v !== p.voice).flat() };
   }) }));
 const o = resolve(out); writeFileSync(o, JSON.stringify({ sampleRate: 32000, a, clips }, null, 1));
