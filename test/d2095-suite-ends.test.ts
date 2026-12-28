@@ -90,7 +90,9 @@ test("D2095: the number of bars and the bar's length are the source's", () => {
     assert.equal(f.barTicks, r.bar, `${r.id}: the bar's length`);
     if (r.repeats.length !== 2) continue; // written once, or its repeats only partly found
     const upbeat = r.P > 0 ? 1 : 0;
-    const twice = 2 * (r.bars - upbeat) + upbeat;
+    // BWV 807's Gigue is played once more, without its repeats, after both halves twice (the print's "Da Capo dal Segno (senza repetizione) al Fine"): that return is written once (D2114).
+    const again = r.id === "bwv807-7" ? 74 : 0;
+    const twice = 2 * (r.bars - upbeat - again) + again + upbeat;
     assert.ok(end - first === twice || end - first === twice + 1, `${r.id}: ${r.bars} bars, upbeat ${upbeat}: ${twice} measures written out, ${end - first} in the source`);
   }
 });

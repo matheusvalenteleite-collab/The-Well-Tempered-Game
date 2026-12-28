@@ -9,7 +9,7 @@ Fetched 30 November 2026 from PDMX, "PDMX: A Large-Scale Public Domain MusicXML 
 | `pdmx/770546.mxl` | notes (D1148 (1)) | cc-zero (PDMX record; license_conflict=False) | BWV 807: English Suite II (A = 415 Hz) by verits99 (user 13172), updated 2019-12-03 |
 | `mutopia/bach-english-suite-2-bourree-1.ly` | signs | Public Domain | Bach-Gesellschaft; Mutopia Mutopia-2008/06/17-82, last updated 2008/Jun/17 |
 | `mutopia/bach-english-suite-2-bourree-2.ly` | signs | Public Domain | Bach-Gesellschaft; Mutopia Mutopia-2008/06/17-83, last updated 2008/Jun/17 |
-| `mutopia/bach-english-suite-2-prelude.ly` | signs | Public Domain | Bach-Gesellschaft; Mutopia Mutopia-2008/06/17-84, last updated 2008/Jun/17 |
+| `mutopia/bach-english-suite-2-prelude.ly` (the name misleads: it is the Gigue) | signs | Public Domain | Bach-Gesellschaft; Mutopia Mutopia-2008/06/17-84, last updated 2008/Jun/17 |
 | `pdmx-signs/5671038.mxl` | signs (Prelude) | cc-zero (PDMX record; license_conflict=False) | J.S. Bach: English Suite No.2 In A Minor, BWV 807 - 1. Prelude by McDonaldTrump (user 29342556), updated 2022-04-26 |
 
 MuseScore's own pages answered 403 to this machine, so the licence was **not re-read live**; the record is the dataset's (`license`, `license_conflict`). verits99's file: score page https://musescore.com/user/13172/scores/770546.
@@ -46,11 +46,11 @@ The same user's twin "BWV 807: English Suite II (A = 415 Hz) - Harpsichord sound
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (28 Dec 2026: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 13.2, pp. 16-29: `signs/print/edits.tsv`, D2114. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026); read against the print 28 Dec 2026 (D2114)
 
 All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 770546 by verits99 (https://musescore.com/user/13172/scores/770546), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -65,3 +65,14 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv807-7 | Gigue | 6/8 | {'half': 1, 'bars': [34]}, {'half': 2, 'bars': [35, 74]} | repeats only partly found: partly found: 74 bars sit in no written-out repeat |
 
 **Corrected 28 Dec 2026 (D2095):** Bourrée II (bwv807-6) is an upbeat and 24 bars. The table of movements above still counts from one measure too early for it (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.
+
+**Read against the print 28 Dec 2026 (D2114):** `signs/print/edits.tsv` lists every difference between the file and the print; the game plays the print. The passage above on ornament signs "not yet lined up", the flags and "partly found" are the state before that. What the file writes and the print does not have was taken out: Bourrée I's trills in bars 23, 27, 45, 46 and 55, Bourrée II's in bar 23. Bourrée II bar 15, left hand, beat 3, is C sharp 3 in the print (D3 in the file). Left as they are:
+- the Prelude's bar 164: a C4 the edition prints in brackets, its editor's, is left out;
+- the Sarabande keeps the file's order: first half plain, then with its agréments; second half plain, then with its agréments (bars 1-12, 13-24, 25-40, 41-56). The print gives the agréments separately after the plain dance;
+- the Gigue's bar 109 (bar 35 when it returns): the left hand has the octave C2 and C3 where the print, going back, has E3 F3 G3 C3: a small known difference;
+- the order of two small notes before one note (Courante 14; Sarabande 7 and 38) is the likelier reading of the print, not certain.
+Three signs stand in E minor where the file wrote out the neighbour in A minor (Allemande 8, D; Gigue 54 and 128, F natural): the print has the sign alone, the game takes D sharp and F sharp from the music around it.
+
+**First endings (D2114):** Bourrée I bar 24 (its second half ends alike both times); the Gigue's bars 34 and 74. The Gigue's repeats are all found: each half twice, then the whole once more without repeats ("Da Capo dal Segno (senza repetizione) al Fine"), bars 75 to 148.
+
+**Joined 28 Dec 2026 (D2114):** Bourrée I, Bourrée II and Bourrée I again are one piece in the game (bwv807-5, 136 bars); bwv807-6 is only a building step. The return is Bourrée I without its repeats.

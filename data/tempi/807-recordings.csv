@@ -1,0 +1,49 @@
+id,performer,instrument,release,duration,quarters,url,used,note
+bwv807-1,Gustav Leonhardt,harpsichord,1985,5:11,492,https://classical.music.apple.com/us/album/1491765533,yes,
+bwv807-2,Gustav Leonhardt,harpsichord,1985,2:20,96,https://classical.music.apple.com/us/album/1491765533,yes,no repeats (by the length)
+bwv807-3,Gustav Leonhardt,harpsichord,1985,0:58,144,https://classical.music.apple.com/us/album/1491765533,yes,no repeats (by the length)
+bwv807-4,Gustav Leonhardt,harpsichord,1985,3:52,168,https://classical.music.apple.com/us/album/1491765533,yes,
+bwv807-5,Gustav Leonhardt,harpsichord,1985,2:57,544,https://classical.music.apple.com/us/album/1491765533,yes,no repeats (by the length)
+bwv807-7,Gustav Leonhardt,harpsichord,1985,1:23,222,https://classical.music.apple.com/us/album/1491765533,yes,no repeats and no da capo (by the length)
+bwv807-1,Bob van Asperen,harpsichord,1996,5:00,492,https://classical.music.apple.com/us/album/1450941434,yes,
+bwv807-2,Bob van Asperen,harpsichord,1996,4:25,192,https://classical.music.apple.com/us/album/1450941434,yes,
+bwv807-3,Bob van Asperen,harpsichord,1996,1:46,288,https://classical.music.apple.com/us/album/1450941434,yes,
+bwv807-4,Bob van Asperen,harpsichord,1996,3:41,168,https://classical.music.apple.com/us/album/1450941434,yes,
+bwv807-5,Bob van Asperen,harpsichord,1996,4:24,864,https://classical.music.apple.com/us/album/1450941434,yes,the tracks of the Bourrees added together
+bwv807-7,Bob van Asperen,harpsichord,1996,3:29,666,https://classical.music.apple.com/us/album/1450941434,yes,
+bwv807-1,Paolo Zanzu,harpsichord,2020,4:36,492,https://classical.music.apple.com/us/album/1502687068,yes,
+bwv807-2,Paolo Zanzu,harpsichord,2020,3:59,192,https://classical.music.apple.com/us/album/1502687068,yes,
+bwv807-3,Paolo Zanzu,harpsichord,2020,1:43,288,https://classical.music.apple.com/us/album/1502687068,yes,
+bwv807-4,Paolo Zanzu,harpsichord,2020,3:37,168,https://classical.music.apple.com/us/album/1502687068,yes,
+bwv807-5,Paolo Zanzu,harpsichord,2020,4:18,864,https://classical.music.apple.com/us/album/1502687068,yes,the tracks of the Bourrees added together
+bwv807-7,Paolo Zanzu,harpsichord,2020,3:21,666,https://classical.music.apple.com/us/album/1502687068,yes,
+bwv807-1,Christophe Rousset,harpsichord,2005,4:37,492,https://classical.music.apple.com/us/album/307025241,yes,
+bwv807-2,Christophe Rousset,harpsichord,2005,3:45,192,https://classical.music.apple.com/us/album/307025241,yes,
+bwv807-3,Christophe Rousset,harpsichord,2005,1:41,288,https://classical.music.apple.com/us/album/307025241,yes,
+bwv807-4,Christophe Rousset,harpsichord,2005,3:58,168,https://classical.music.apple.com/us/album/307025241,yes,
+bwv807-5,Christophe Rousset,harpsichord,2005,3:59,864,https://classical.music.apple.com/us/album/307025241,yes,
+bwv807-7,Christophe Rousset,harpsichord,2005,3:19,666,https://classical.music.apple.com/us/album/307025241,yes,
+bwv807-1,Richard Egarr,harpsichord,2013,5:10,492,https://classical.music.apple.com/us/album/1610937634,yes,
+bwv807-2,Richard Egarr,harpsichord,2013,3:54,192,https://classical.music.apple.com/us/album/1610937634,yes,
+bwv807-3,Richard Egarr,harpsichord,2013,2:02,288,https://classical.music.apple.com/us/album/1610937634,yes,
+bwv807-4,Richard Egarr,harpsichord,2013,4:17,168,https://classical.music.apple.com/us/album/1610937634,yes,
+bwv807-5,Richard Egarr,harpsichord,2013,4:54,864,https://classical.music.apple.com/us/album/1610937634,yes,the tracks of the Bourrees added together
+bwv807-7,Richard Egarr,harpsichord,2013,2:49,,https://classical.music.apple.com/us/album/1610937634,no,which repeats are played cannot be told from the length
+bwv807-1,Andras Schiff,piano,1988,4:54,492,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv807-2,Andras Schiff,piano,1988,3:16,192,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv807-3,Andras Schiff,piano,1988,1:38,288,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv807-4,Andras Schiff,piano,1988,3:48,168,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv807-5,Andras Schiff,piano,1988,4:01,864,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv807-7,Andras Schiff,piano,1988,3:23,666,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv807-1,Angela Hewitt,piano,2003,4:10,492,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv807-2,Angela Hewitt,piano,2003,4:05,192,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv807-3,Angela Hewitt,piano,2003,2:15,288,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv807-4,Angela Hewitt,piano,2003,3:31,168,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv807-5,Angela Hewitt,piano,2003,4:05,864,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv807-7,Angela Hewitt,piano,2003,3:11,666,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv807-1,Glenn Gould,piano,1971,4:31,492,https://classical.music.apple.com/us/album/557250210,yes,
+bwv807-2,Glenn Gould,piano,1971,1:34,96,https://classical.music.apple.com/us/album/557250210,yes,no repeats (by the length)
+bwv807-3,Glenn Gould,piano,1971,1:11,144,https://classical.music.apple.com/us/album/557250210,yes,no repeats (by the length)
+bwv807-4,Glenn Gould,piano,1971,3:03,168,https://classical.music.apple.com/us/album/557250210,yes,
+bwv807-5,Glenn Gould,piano,1971,3:27,544,https://classical.music.apple.com/us/album/557250210,yes,no repeats (by the length)
+bwv807-7,Glenn Gould,piano,1971,2:17,444,https://classical.music.apple.com/us/album/557250210,yes,each half once and the da capo, or the repeats without it (by the length; the same number of beats)

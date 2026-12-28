@@ -1098,15 +1098,15 @@
   "ranges": [
    [
     539,
-    573,
+    572,
     4800
    ],
    [
-    608,
-    647
+    607,
+    646
    ],
    [
-    688,
+    687,
     761
    ]
   ],
@@ -1121,14 +1121,21 @@
   "pickup": true,
   "P": 960,
   "bar": 5760,
-  "repeats": [],
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 34
+   },
+   {
+    "fromBar": 35,
+    "toBar": 74
+   }
+  ],
   "bars": 149,
   "metres": [
    "6/8"
   ],
-  "flags": [
-   "repeats only partly found: partly found: 74 bars sit in no written-out repeat"
-  ],
+  "flags": [],
   "halves_status": "partly found: 74 bars sit in no written-out repeat",
   "differing": [
    {

@@ -102,6 +102,11 @@ IMPLICIT_UPBEAT = {"bwv812-1", "bwv813-1", "bwv814-1", "bwv815-1", "bwv817-1"}
 FIRST_PASS = {"bwv809-5": {1}}
 
 
+# D2114: a movement whose endings the manifest's halves do not give rightly, by the print (file measures from 0, last exclusive; the repeated bars, upbeats left in the endings).
+# 807's Gigue: bars 1-33 and a second ending of two bars, the second half and its second ending, then the da capo dal segno without repeats.
+BY_HAND = {"bwv807-7": ([(538, 572), (606, 646), (686, 761)], [(1, 34), (35, 74)])}
+
+
 def ranges_of(idxs, skip):
     out = []
     for i in idxs:
@@ -130,6 +135,9 @@ def build(bwv):
         moved = upbeat_first(mv)
         mv = moved or mv
         idxs, reps, flags = sections(mv, FIRST_PASS.get(f"bwv{bwv}-{n}", frozenset()))
+        hand = BY_HAND.get(f"bwv{bwv}-{n}")
+        if hand:
+            idxs, reps, flags = [i for a, b in hand[0] for i in range(a, b)], [], []
         first = ms[idxs[0]]
         nominal = F(first["nominal"]) if not isinstance(first["nominal"], F) else first["nominal"]
         bar = int(nominal * 7680)
@@ -173,6 +181,8 @@ def build(bwv):
             b = reps[1][1] - reps[1][0] + 1
             rp = [{"fromBar": 0 if P else 1, "toBar": a, **({"upbeat": P} if P else {})},
                   {"fromBar": a + 1, "toBar": a + b, **({"upbeat": P, "fromUpbeat": True} if P else {})}]
+        if hand:
+            rp = [{"fromBar": a, "toBar": b} for a, b in hand[1]]
         out.append({
             "id": f"bwv{bwv}-{n}", "bwv": str(bwv), "suiteNo": suite_no, "kind": kind, "number": n, "movement": pretty(mv["name"]),
             "key": KEY[bwv], "keyWords": KEYWORD[KEY[bwv]], "xml": notes["file"].split("/")[1], "xmlUrl": notes["url"], "xmlUser": notes["user"],

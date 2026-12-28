@@ -1,5 +1,5 @@
 /**
- * D2096, D2112: English Suites 3 and 4 (BWV 808, 809) as the print has them. Every reading in data/sources/bach-80x/signs/print/edits.tsv is in the game's own
+ * D2096, D2112, D2114: English Suites 2, 3 and 4 (BWV 807, 808, 809) as the print has them. Every reading in data/sources/bach-80x/signs/print/edits.tsv is in the game's own
  * data: the note the print has is there, the ornament sign is on it, its neighbour notes are the ones the note file wrote out, and the
  * notes the file wrote out for an ornament are gone. And the reader stops at anything that does not fit.
  */
@@ -14,7 +14,12 @@ import { applyPrintEdits, readPrintEdits } from "../tools/touch/print-edits.ts";
 const text = (bwv: string) => readFileSync(new URL(`../data/sources/bach-${bwv}/signs/print/edits.tsv`, import.meta.url), "utf8");
 const all = JSON.parse(readFileSync(new URL("../data/touch/more-bach.json", import.meta.url), "utf8")) as TouchFugue[];
 /** Where a row's bar is in the game: the second dance of a pair (Gavotte II, Menuet II) comes after the first's bars in the joined piece (D2100), its upbeat where its section starts. */
-const SECOND: Record<string, { in: string; after: number }> = { "bwv808-6": { in: "bwv808-5", after: 34 }, "bwv809-6": { in: "bwv809-5", after: 32 } };
+/**
+ * D2114: signs in E minor whose neighbour the note file wrote out in the signature's A minor (D, F natural), where the music around has D sharp and F sharp (in the same bar or the next):
+ * the print has only the sign, and the game takes the key of the place.
+ */
+const FILE_NATURAL = new Set(["bwv807-2:8:2:E3:1.25*M", "bwv807-7:54:1.5:E4:0.5*W", "bwv807-7:128:1.5:E4:0.5*W"]);
+const SECOND: Record<string, { in: string; after: number }> = { "bwv807-6": { in: "bwv807-5", after: 56 }, "bwv808-6": { in: "bwv808-5", after: 34 }, "bwv809-6": { in: "bwv809-5", after: 32 } };
 const placeOf = (r: { id: string; bar: number }) => {
   const second = SECOND[r.id];
   const f = all.find((x) => x.id === (second?.in ?? r.id))!;
@@ -23,7 +28,7 @@ const placeOf = (r: { id: string; bar: number }) => {
 };
 const notesOf = (f: TouchFugue) => [...f.voices.flat(), ...(f.bandVoices ?? []).filter((b) => !b.as).flatMap((b) => b.notes)];
 
-for (const [bwv, count] of [["808", 75], ["809", 119]] as const) {
+for (const [bwv, count] of [["807", 70], ["808", 75], ["809", 119]] as const) {
 const rows = readPrintEdits(text(bwv));
 test(`BWV ${bwv}: every note and sign the table puts in is in the game`, () => {
   let notes = 0;
@@ -44,6 +49,7 @@ test(`BWV ${bwv}: every note and sign the table puts in is in the game`, () => {
       const band = (f.bandVoices ?? []).some((b) => b.orn?.some(([t, midi, s]) => t === on && midi === p.midi && s === m[4]));
       assert.ok(own || band, `${r.id} bar ${r.bar}: the sign of ${it}`);
       signs++;
+      if (FILE_NATURAL.has(`${r.id}:${r.bar}:${it}`)) continue;
       const steps = contextSteps(f, on, p.midi, m[4]);
       for (const o of r.out.filter((q) => q.includes(".."))) for (const w of o.split(":")[1].split(",").map((q) => parsePitch(q))) {
         if (w.diatonic === p.diatonic + 1 && /[WTDU]/.test(m[4])) assert.equal(p.midi + steps.stepAbove(p.midi), w.midi, `${r.id} bar ${r.bar}: the upper note of ${it}`);

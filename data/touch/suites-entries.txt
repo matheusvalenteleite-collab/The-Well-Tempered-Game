@@ -2,30 +2,30 @@
 # BWV 852/877/879/880/889 (data/touch/prelude-entries.txt). Read off the notes by the motif search in docs/reports/FUGAL-PRELUDES.md
 # section 5 (the subject's intervals recurring in either hand, with at most one interval wrong for "mod"); no printed score checked.
 # All three are two-part writing (3 or more notes sound at 0-5% of onsets), so the two hands ARE the two voices: no voice split (D1835).
-# But for BWV 809-1 since D2110: read against the print it is in four voices where the print stacks them, so its letters are S (the right hand) and B (the left).
+# But for BWV 809-1 since D2110 and 807-1 since D2114: read against the print they are in four voices where the print stacks them, so their letters are S (the right hand) and B (the left).
 == bwv807-1 | G
 % the subject: the left hand answers it at once an octave lower (b.2), then again two octaves down (b.4); the right hand's
 % returns at the same pitch (b.19, 47, 110, 156) are the ritornello's.
-1+0.5 U len=2.75 ; G
-2+0.5 L ; G
-4+0.5 L ; G
-14+0.5 L mod ; G
-19+0.5 U mod ; G
-20+0.5 L ; G
-47+0.5 U ; G
-51+0.5 L ; G
-59+0.5 U ; G
-60+0.5 L ; G
-82+0.5 L ; G
-87+0.5 U ; G
-91+0.5 L ; G
-110+0.5 U ; G
-113+0.5 L ; G
-123+0.5 L mod ; G
-128+0.5 U mod ; G
-129+0.5 L ; G
-156+0.5 U ; G
-160+0.5 L ; G
+1+0.5 S len=2.75 ; G
+2+0.5 B ; G
+4+0.5 B ; G
+14+0.5 B mod ; G
+19+0.5 S mod ; G
+20+0.5 B ; G
+47+0.5 S ; G
+51+0.5 B ; G
+59+0.5 S ; G
+60+0.5 B ; G
+82+0.5 B ; G
+87+0.5 S ; G
+91+0.5 B ; G
+110+0.5 S ; G
+113+0.5 B ; G
+123+0.5 B mod ; G
+128+0.5 S mod ; G
+129+0.5 B ; G
+156+0.5 S ; G
+160+0.5 B ; G
 
 == bwv809-1 | G
 % the subject: a rising scale (C D E F G A) and its turn, 13 notes, right hand b.1, left hand b.2 an octave lower.

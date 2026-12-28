@@ -12,6 +12,7 @@ test("D2105: a suite's movement is titled in play by its work and its dance, wit
     assert.doesNotMatch(barTitle(f), / (major|minor)/, f.id);
     assert.ok(barTitle(f).endsWith(f.title.split(", ").at(-1)!), f.id);
   }
+  assert.equal(barTitle(suites.find((f) => f.id === "bwv807-5")!), "English Suite No. 2, Bourrées I and II");
   assert.equal(barTitle(suites.find((f) => f.id === "bwv808-5")!), "English Suite No. 3, Gavottes I and II");
   assert.equal(barTitle(suites.find((f) => f.id === "bwv809-5")!), "English Suite No. 4, Menuets I and II");
   for (const f of [...PIECES, ...MORE_BACH.filter((x) => x.collection !== "suite")]) assert.equal(barTitle(f), f.title);

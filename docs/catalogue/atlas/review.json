@@ -1162,8 +1162,8 @@
     "bwv807-1",
     "bwv807-2",
     "bwv807-3",
+    "bwv807-4",
     "bwv807-5",
-    "bwv807-6",
     "bwv807-7",
     "bwv808-1",
     "bwv808-2",
@@ -1277,6 +1277,10 @@
    ],
    "reasons": [
     {
+     "d": "D2113",
+     "what": "ENGLISH SUITE 4'S SPEEDS ARE MEASURED FROM RECORDINGS, AND IT OFFERS THE TUNE FIRST"
+    },
+    {
      "d": "D2108",
      "what": "MORE BACH PUTS EACH WORK WHERE ITS OWN KIND IS"
     },
@@ -1287,10 +1291,6 @@
     {
      "d": "D2086",
      "what": "The legato pair is built as heard, except on the organ"
-    },
-    {
-     "d": "D2084",
-     "what": "THE FANTASIA AND FUGUE IN A MINOR, BWV 904, IS WHOLE"
     }
    ],
    "justification": "Decision rows naming it: D1640 (THE THUMB'S KEYS OFF FOR EVERYONE, THE DEVELOPER VIEW TOO); D1588 (ROUND 2'S LISTENING PAGE); D1583 (EACH FAMILY ITS VALUES); D1550 (ARTICULATION FOR FEW-VOICE PIECES: ONE FIGURE ENGINE, VALUES BY INSTRU).",

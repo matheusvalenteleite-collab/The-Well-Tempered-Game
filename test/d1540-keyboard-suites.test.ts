@@ -13,14 +13,14 @@ import { FOLDED, SPECS } from "../tools/touch/more-bach.ts";
 
 await loadExtras();
 const ROOT = new URL("../", import.meta.url);
-const COUNTS: Record<string, number> = { "806": 10, "807": 7, "808": 6 /* D2100: the Gavottes one piece */, "809": 6 /* D2112: the Menuets one piece */, "810": 7, "811": 8, "812": 6, "813": 6, "814": 7, "815": 7, "817": 8, "825": 7, "826": 6, "827": 7, "828": 7, "829": 7, "830": 7 };
+const COUNTS: Record<string, number> = { "806": 10, "807": 6 /* D2114: the Bourrées one piece */, "808": 6 /* D2100: the Gavottes one piece */, "809": 6 /* D2112: the Menuets one piece */, "810": 7, "811": 8, "812": 6, "813": 6, "814": 7, "815": 7, "817": 8, "825": 7, "826": 6, "827": 7, "828": 7, "829": 7, "830": 7 };
 /** D2096: BWV 808 is read against the print, note by note (test/d2096-print-edits.test.ts): no longer provisional, and its notes differ from the file's where the print does. */
-const READ = new Set(["808", "809"]);
+const READ = new Set(["807", "808", "809"]);
 const read = (id: string) => READ.has(id.slice(3, 6));
 const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).reduce((t, b) => t + b.notes.length, 0);
 
-test("D1540, D2100: 119 pieces (121 movements, two pairs of dances joined) in 17 suites, each its own MORE section, the movements in order", () => {
-  assert.equal(Object.values(COUNTS).reduce((a, b) => a + b, 0), 119);
+test("D1540, D2100: 118 pieces (121 movements, three pairs of dances joined) in 17 suites, each its own MORE section, the movements in order", () => {
+  assert.equal(Object.values(COUNTS).reduce((a, b) => a + b, 0), 118);
   for (const [bwv, n] of Object.entries(COUNTS)) {
     const ids = MORE_BACH.filter((f) => f.id.startsWith(`bwv${bwv}-`)).map((f) => f.id);
     assert.deepEqual(ids, Array.from({ length: n + [...FOLDED.keys()].filter((id) => id.startsWith(`bwv${bwv}-`)).length }, (_, i) => `bwv${bwv}-${i + 1}`).filter((id) => !FOLDED.has(id)), bwv);

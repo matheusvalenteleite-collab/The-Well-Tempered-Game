@@ -1,5 +1,5 @@
 /**
- * D2101, D2111: the cadences of BWV 808 and 809 are read from the notes by hand (`CADENCES_READ`, tools/touch/more-bach.ts), because the finder named passing chords, took a half close
+ * D2101, D2111, D2115: the cadences of BWV 807, 808 and 809 are read from the notes by hand (`CADENCES_READ`, tools/touch/more-bach.ts), because the finder named passing chords, took a half close
  * for a full one and missed the close of most sections. Each full close is checked here against the notes that sound on it: its root in the bass, its third the mode named.
  */
 import { test } from "node:test";
@@ -21,7 +21,7 @@ test("the cadences of the Prelude, Sarabande, Gavottes and Gigue are the ones re
 });
 
 test("every full close stands on its key's root in the bass, and no third sounds against its mode", () => {
-  for (const id of ["bwv808-1", "bwv808-2", "bwv808-3", "bwv808-4", "bwv808-5", "bwv808-7", "bwv809-1", "bwv809-2", "bwv809-3", "bwv809-4", "bwv809-5", "bwv809-7"]) {
+  for (const id of ["bwv807-1", "bwv807-2", "bwv807-3", "bwv807-4", "bwv807-5", "bwv807-7", "bwv808-1", "bwv808-2", "bwv808-3", "bwv808-4", "bwv808-5", "bwv808-7", "bwv809-1", "bwv809-2", "bwv809-3", "bwv809-4", "bwv809-5", "bwv809-7"]) {
     const f = of(id);
     const notes = [...f.voices.flat(), ...(f.bandVoices ?? []).flatMap((b) => b.notes)] as TouchNote[];
     for (const c of f.cadences.filter((c) => c.kind === "perfect")) {

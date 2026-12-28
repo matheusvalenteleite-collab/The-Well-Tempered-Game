@@ -45,6 +45,11 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv809-3": { n: 3, names: THREE, playable: [0, 2] },
   "bwv809-6": { n: 3, names: THREE, playable: [0, 2] },
   "bwv809-7": { n: 3, names: THREE, playable: [0, 2] },
+  // D2114: English Suite 2. The middle lines sound in part of the bars only; the Gigue's left hand is written in the right hand's stave for a few bars.
+  "bwv807-1": { n: 4, names: FOUR, playable: [0, 3] },
+  "bwv807-2": { n: 4, names: FOUR, playable: [0, 3] },
+  "bwv807-3": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv807-7": { n: 2, names: ["Soprano", "Bass"] },
   "bwv807-4": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
   "bwv828-3": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv811-2": { n: 3, names: THREE, playable: [0, 1, 2] },
@@ -144,6 +149,26 @@ export const VOICES_READ: Record<string, VoiceRow[]> = {
   "bwv809-7": [
     [0, 0, 53, 0, "1:1", 0], [0, 0, 53, 0, "1:2", 1], [0, 0, 53, 0, "2:5", 2], [3, 0, 5, 0, "1:5", 1], [20, 0, 53, 0, "1:5", 2],
   ],
+  // English Suite 2 (vol. 13, pp. 16-29), by the same rule. The Prelude: two parts, and three or four where the print stacks them. The middle line that takes
+  // up the subject's beginning (bars 31, 140, 143) or beats with the soprano (62-66) is the alto's whichever stave it stands in; so are bars 88-90, which
+  // answer 48-50 a fourth lower. Bars 47, 50 and 128: the left hand's upper line is the tenor's, over the bass's own stems.
+  "bwv807-1": [
+    [1, 0, 165, 0, "1:1", 0], [1, 0, 165, 0, "2:1", 0], [1, 0, 165, 0, "1:2", 1], [1, 0, 165, 0, "1:3", 2], [1, 0, 165, 0, "1:5", 3], [1, 0, 165, 0, "2:5", 3],
+    [1, 0, 165, 0, "2:2", 2], [1, 0, 165, 0, "2:6", 2], [31, 0, 32, 0, "2:6", 1], [140, 0, 141, 0, "2:6", 1], [143, 0, 144, 0, "2:2", 1],
+    [62, 0, 67, 0, "2:2", 1], [88, 6, 91, 0, "2:2", 1], [47, 0, 48, 0, "2:5", 2], [47, 0, 48, 0, "2:6", 3], [50, 4, 51, 0, "2:5", 2], [50, 4, 51, 0, "2:6", 3],
+    [128, 0, 129, 0, "2:5", 2], [128, 0, 129, 0, "2:6", 3],
+  ],
+  // The Allemande (pp. 22-23).
+  "bwv807-2": [
+    [0, 0, 25, 0, "1:1", 0], [0, 0, 25, 0, "1:2", 1], [0, 0, 25, 0, "1:3", 2], [0, 0, 25, 0, "1:5", 3], [0, 0, 25, 0, "2:5", 3], [0, 0, 25, 0, "2:2", 2],
+    [0, 0, 25, 0, "2:3", 2], [2, 0, 3, 0, "2:6", 2], [9, 8, 10, 0, "2:5", 2], [9, 8, 10, 0, "2:6", 3],
+  ],
+  // The Courante (p. 24): an inner line in bar 9 over the bass's dotted C.
+  "bwv807-3": [
+    [0, 0, 25, 0, "1:1", 0], [0, 0, 25, 0, "1:2", 1], [0, 0, 25, 0, "2:5", 2], [9, 0, 9, 8, "2:5", 1], [9, 0, 10, 0, "2:6", 2],
+  ],
+  // The Gigue (pp. 27-29), two parts throughout.
+  "bwv807-7": [[0, 0, 150, 0, "1:1", 0], [0, 0, 150, 0, "1:5", 1], [0, 0, 150, 0, "2:5", 1]],
   // English Suite 3's Gigue, a fugue in three voices (Bach-Gesellschaft vol. 13, pp. 39-40, all 44 bars). Where the print writes one line in a hand,
   // it is one voice here. Bars 14-18: the treble line is the middle voice's, the soprano resting before it brings the subject at the end of bar 18 (a
   // judgement: the print writes one line there). Bars 20-26: the second half's first entry is the middle voice's, as the soprano's printed rests in bar 26 show.
