@@ -24,6 +24,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parsePitch } from "../../src/music/pitch.ts";
+import { applyPrintEdits, readPrintEdits } from "./print-edits.ts";
 import { TPQ } from "../../src/wtc/kern.ts";
 import { BIG_CHORUS, familiesOf } from "../../src/touch/families.ts";
 import type { WtcPiece } from "../../src/wtc/corpus.ts";
@@ -96,6 +97,8 @@ interface Spec {
    * game's own signs (KERN_SIGN; with `keepOrnaments`). A figure that no sign names stays as written (unrealiseOrnaments' report lists it).
    */
   signsFrom?: { xml: string; xmlDir?: string };
+  /** D2096: the print's own readings, put into the file's notes (data/sources/<dir>/signs/print/edits.tsv; tools/touch/print-edits.ts). */
+  printEdits?: true;
   /** D1102: the print's signs on notes the band took (a divisi's inner notes) kept and played by the band (BandVoice.orn); else dropped, as before. */
   bandOrnaments?: true;
   /**
@@ -1892,12 +1895,13 @@ const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   ...(r.meter ? { xmlMeter: r.meter } : {}),
   ...(SUITE_SPLIT[r.id] ? { xmlVoiceMap: `${r.id}-voices.json` } : { xmlVoices: r.voices }),
   keepOrnaments: true,
+  ...(existsSync(`${SRC}bach-${r.bwv}/signs/print/edits.tsv`) ? { printEdits: true as const, bandOrnaments: true as const } : {}),
   ...(r.repeats.length ? { repeats: r.repeats } : {}),
   ...(SUITE_METERS[r.id] ? { meters: SUITE_METERS[r.id] } : {}),
   voiceNames: SUITE_SPLIT[r.id]?.names ?? r.voiceNames,
   playable: SUITE_SPLIT[r.id]?.playable ?? (SUITE_SPLIT[r.id]?.names ?? r.voices).map((_, i) => i),
   entries: false,
-  credit: `PDMX · MUSESCORE SCORE ${r.xmlId} BY ${r.xmlUser.toUpperCase()} · CC0 · PROVISIONAL UNTIL ORNAMENT CHECK`,
+  credit: `PDMX · MUSESCORE SCORE ${r.xmlId} BY ${r.xmlUser.toUpperCase()} · CC0 · ${existsSync(`${SRC}bach-${r.bwv}/signs/print/edits.tsv`) ? "READ AGAINST THE BACH-GESELLSCHAFT PRINT" : "PROVISIONAL UNTIL ORNAMENT CHECK"}`,
 }));
 
 /**
@@ -4071,6 +4075,26 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
     signsPut = u.signs;
     unrealised = u.report;
   }
+  let graces: (XmlPart["graces"][number] & { host?: string })[] = keptParts.flatMap((pi) => x.parts[pi].graces);
+  let fileSigns = keptParts.flatMap((pi) => x.parts[pi].ornaments);
+  // D2096: the print's readings of this movement (Spec.printEdits), before the notes are read into voices.
+  if (s.printEdits) {
+    if (!s.xmlByIndex || !s.xmlPrint) throw new Error(`${s.id}: printEdits wants bars counted as in the print`);
+    const inBar = s.xmlRanges!.flatMap(([fb, tb]) => Array.from({ length: tb - fb + 1 }, (_, i) => fb + i));
+    const barAt = (n: number) => {
+      const i = inBar[n - (s.xmlPickup ? 0 : 1)];
+      if (!i) throw new Error(`${s.id}: print edits name bar ${n}, which the movement does not have`);
+      return { on: x.measures[i - 1].on, end: x.measures[i]?.on ?? x.length };
+    };
+    const e = applyPrintEdits(readPrintEdits(readFileSync(`${SRC}${s.dir}/signs/print/edits.tsv`, "utf8")).filter((r) => r.id === s.id), part, graces, barAt, TPQ);
+    for (const n of e.made) partOf.set(n, keptParts[0]);
+    fileSigns = fileSigns.filter((o) => ![...e.gone].some((n) => n[0] === o.on && n[2] === o.pitch && n[3] === o.staff && n[4] === o.voice));
+    part = e.notes;
+    graces = e.graces;
+    signsPut = [...signsPut, ...e.signs];
+    console.log(`${s.id}: print edits: ${e.report.out} notes out, ${e.report.in} in, ${e.report.signs} signs`);
+    for (const w of e.report.warn) console.log(`  ${w}`);
+  }
   // A layer may be qualified by the (new) bars where it is that voice ("2:5@3-10"): those read before the plain ones.
   const rules = (s.xmlVoices ?? []).flatMap((v, vi) =>
     v.split("|").map((l) => {
@@ -4124,16 +4148,17 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
         const vi = s.xmlVoices?.findIndex((v) => v.split("|").some((l) => l === `${o.staff}:${o.voice}` || l.endsWith(`:${o.staff}:${o.voice}`))) ?? -1;
         return vi >= 0 ? 12 * (s.octaves?.[vi] ?? 0) : 0;
       };
-      for (const o of [...keptParts.flatMap((pi) => x.parts[pi].ornaments), ...signsPut])
+      for (const o of [...fileSigns, ...signsPut])
         if (o.on >= a && o.on < z)
           for (const g of o.signs) {
-            if (KERN_SIGN[g]) mark(o.on, o.pitch, octShift(o)).signs += KERN_SIGN[g];
+            const sign = g.startsWith("@") ? g.slice(1) : KERN_SIGN[g];
+            if (sign) mark(o.on, o.pitch, octShift(o)).signs += sign;
             else unplayed.push({ on: o.on - a + base, midi: parsePitch(o.pitch).midi, sign: g });
           }
       // An appoggiatura: on the note it leads to (the same staff and voice; the top of a chord).
-      for (const g of keptParts.flatMap((pi) => x.parts[pi].graces)) {
+      for (const g of graces) {
         if (g.on < a || g.on >= z) continue;
-        const host = part.filter((n) => n[0] === g.on && n[3] === g.staff && n[4] === g.voice).sort((p, q) => parsePitch(q[2]).midi - parsePitch(p[2]).midi)[0];
+        const host = part.filter((n) => n[0] === g.on && n[3] === g.staff && (g.host ? n[2] === g.host : n[4] === g.voice)).sort((p, q) => parsePitch(q[2]).midi - parsePitch(p[2]).midi)[0];
         if (!host && s.dropTiedGraces) {
           console.log(`${s.id}: appoggiatura ${g.pitch} on a tied-in note (no note struck at ${g.on}): left out, not played`);
           continue;

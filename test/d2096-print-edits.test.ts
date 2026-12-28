@@ -1,0 +1,77 @@
+/**
+ * D2096: English Suite 3 (BWV 808) as the print has it. Every reading in data/sources/bach-808/signs/print/edits.tsv is in the game's own
+ * data: the note the print has is there, the ornament sign is on it, its neighbour notes are the ones the note file wrote out, and the
+ * notes the file wrote out for an ornament are gone. And the reader stops at anything that does not fit.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import type { TouchFugue } from "../src/touch/fugue.ts";
+import { contextSteps, ornamentsOf } from "../src/touch/ornament-play.ts";
+import { parsePitch } from "../src/music/pitch.ts";
+import { applyPrintEdits, readPrintEdits } from "../tools/touch/print-edits.ts";
+
+const text = readFileSync(new URL("../data/sources/bach-808/signs/print/edits.tsv", import.meta.url), "utf8");
+const all = JSON.parse(readFileSync(new URL("../data/touch/more-bach.json", import.meta.url), "utf8")) as TouchFugue[];
+const rows = readPrintEdits(text);
+const piece = (id: string) => all.find((f) => f.id === id)!;
+const notesOf = (f: TouchFugue) => [...f.voices.flat(), ...(f.bandVoices ?? []).filter((b) => !b.as).flatMap((b) => b.notes)];
+
+test("every note and sign the table puts in is in the game", () => {
+  let notes = 0;
+  let signs = 0;
+  for (const r of rows) {
+    const f = piece(r.id);
+    const bar = f.bars.find((b) => b.n === r.bar)!;
+    for (const it of r.in) {
+      const m = /^([\d.]+):([A-G][#b]*\d)(?::([\d.]+|=))?(?:\*([A-Za-z]+))?(?:\/\d+)?$/.exec(it);
+      if (!m) continue; // a small note or a chord sign
+      const on = bar.on + Math.round(Number(m[1]) * f.tpq);
+      const p = parsePitch(m[2]);
+      // The upbeat's places are counted from the start of the file's bar, the game's from its first note: there only the pitch is asked for.
+      assert.ok(notesOf(f).some((n) => (r.bar ? Math.abs(n[0] - on) <= 2 : n[0] < f.bars[1].on) && n[2] === p.midi), `${r.id} bar ${r.bar}: ${it}`);
+      notes++;
+      if (!m[4]) continue;
+      const own = [...ornamentsOf(f)].some(([k, o]) => k.endsWith(`:${on}`) && o.signs.includes(m[4]));
+      const band = (f.bandVoices ?? []).some((b) => b.orn?.some(([t, midi, s]) => t === on && midi === p.midi && s === m[4]));
+      assert.ok(own || band, `${r.id} bar ${r.bar}: the sign of ${it}`);
+      signs++;
+      const steps = contextSteps(f, on, p.midi, m[4]);
+      for (const o of r.out.filter((q) => q.includes(".."))) for (const w of o.split(":")[1].split(",").map((q) => parsePitch(q))) {
+        if (w.diatonic === p.diatonic + 1 && /[WTDU]/.test(m[4])) assert.equal(p.midi + steps.stepAbove(p.midi), w.midi, `${r.id} bar ${r.bar}: the upper note of ${it}`);
+        if (w.diatonic === p.diatonic - 1 && /[MDUR]/.test(m[4])) assert.equal(p.midi - steps.stepBelow(p.midi), w.midi, `${r.id} bar ${r.bar}: the lower note of ${it}`);
+      }
+    }
+  }
+  assert.equal(signs, 75);
+  assert.ok(notes > 100, `${notes}`);
+});
+
+test("the notes a file wrote out for an ornament are gone", () => {
+  for (const r of rows) {
+    const f = piece(r.id);
+    const bar = f.bars.find((b) => b.n === r.bar)!;
+    const back = new Set(r.in.map((q) => /^([\d.]+):([A-G][#b]*\d)/.exec(q)).filter((q) => !!q).map((q) => `${bar.on + Math.round(Number(q![1]) * f.tpq)}:${parsePitch(q![2]).midi}`));
+    for (const o of r.out) {
+      const m = /^([\d.]+)\.\.([\d.]+):(\S+)$/.exec(o);
+      if (!m || !r.in.some((q) => q.includes("*"))) continue;
+      const [a, z] = [bar.on + Number(m[1]) * f.tpq, bar.on + Number(m[2]) * f.tpq];
+      // Written-out quick notes: any left of these pitches, between the first and the end, that is not one the table put back.
+      const left = notesOf(f).filter((n) => n[0] > a + 2 && n[0] < z - 2 && n[1] <= f.tpq / 8 && m[3].split(",").some((q) => parsePitch(q).midi === n[2]) && !back.has(`${n[0]}:${n[2]}`));
+      assert.deepEqual(left, [], `${r.id} bar ${r.bar}: ${o}`);
+    }
+  }
+});
+
+test("the reader stops at a row that does not fit the notes", () => {
+  const n = () => [0, 1920, "G4", 1, "1"] as never;
+  const at = () => ({ on: 0, end: 1920 * 3 });
+  const row = (out: string, into: string) => readPrintEdits(`x-1\t1\tR\t${out}\t${into}\ty\t`);
+  assert.throws(() => applyPrintEdits(row("1:G4", ""), [n()], [], at, 1920), /0 notes/);
+  assert.throws(() => applyPrintEdits(row("", "0:A4*W"), [n()], [], at, 1920), /0 notes for the sign/);
+  assert.throws(() => applyPrintEdits(row("", "4:A4:1"), [n()], [], at, 1920), /no place/);
+  assert.throws(() => readPrintEdits("x-1\t1\tR\t\t"), /not a row/);
+  const e = applyPrintEdits(row("0:G4", "0:A4:=*W"), [n(), [1920, 1920, "B4", 1, "1"] as never], [], at, 1920);
+  assert.deepEqual(e.notes.map((q) => [q[0], q[1], q[2]]), [[0, 1920, "A4"], [1920, 1920, "B4"]]);
+  assert.deepEqual(e.signs[0].signs, ["@W"]);
+});

@@ -5,12 +5,14 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fugueById, loadExtras } from "../src/touch/fugue.ts";
 import { parsePitch } from "../src/music/pitch.ts";
+import { readPrintEdits } from "../tools/touch/print-edits.ts";
 import { readMusicXml, type XmlScore } from "../tools/touch/musicxml.ts";
 
 await loadExtras();
+const QUARTER = 1920;
 const ROOT = new URL("../", import.meta.url);
 type Row = { id: string; bwv: string; number: number; xml: string; ranges: [number, number, number?][]; P: number; bar: number; bars: number; repeats: unknown[] };
 type Movement = { name: string; file_measures: [number, number] };
@@ -20,6 +22,26 @@ const ROWS: Row[] = JSON.parse(readFileSync(new URL("tools/touch/suite-specs.jso
 const OPENS_ON_REPEAT = new Set(["bwv809-5", "bwv815-4"]);
 /** The upbeat's own short measure is counted as bar 1 here, not 0 (make_suite_specs.py, IMPLICIT_UPBEAT). */
 const UPBEAT_IS_BAR_1 = new Set(["bwv812-1", "bwv813-1", "bwv815-1"]);
+
+/** D2096: the closing bar as the print has it: a trill the file writes out is one note with its sign, a drone already sounding is not struck again. */
+function asPrinted(r: Row, bar: number, ns: { at: number; midi: number }[]) {
+  const table = new URL(`data/sources/bach-${r.bwv}/signs/print/edits.tsv`, ROOT);
+  if (!existsSync(table)) return ns;
+  let out = ns;
+  for (const e of readPrintEdits(readFileSync(table, "utf8")).filter((e) => e.id === r.id && e.bar === bar)) {
+    for (const t of e.out) {
+      const [when, what] = t.split(":");
+      const [a, z] = when.split("..").map((q) => Number(q) * QUARTER);
+      const gone = what.replace("(g)", "").split(",").map((q) => parsePitch(q).midi);
+      out = out.filter((n) => !(gone.includes(n.midi) && (z === undefined ? n.at === a : n.at >= a && n.at < z)));
+    }
+    for (const t of e.in) {
+      const m = /^([\d.]+):([A-G][#b]*\d)(?!.*\(g\))/.exec(t);
+      if (m) out = [...out, { at: Number(m[1]) * QUARTER, midi: parsePitch(m[2]).midi }];
+    }
+  }
+  return out;
+}
 
 const files = new Map<string, { x: XmlScore; movements: Movement[] }>();
 const source = (r: Row) => {
@@ -52,7 +74,8 @@ test("D2095: each suite movement opens on the source's first measure and ends on
     const all = [...f.voices.flat(), ...(f.bandVoices ?? []).flatMap((b) => b.notes)] as readonly (readonly number[])[];
     const on = f.bars.at(silent ? -1 - (to - last) : -1)!.on;
     const struck = all.filter((n) => n[0] >= on).map((n) => ({ at: n[0] - on, midi: n[2] }));
-    assert.equal(key(struck), key(notesOf(last)), `${r.id}: the closing bar in the game`);
+    const want = asPrinted(r, f.bars.at(silent ? -1 - (to - last) : -1)!.n, notesOf(last));
+    assert.equal(key(struck), key(want), `${r.id}: the closing bar in the game`);
   }
 });
 

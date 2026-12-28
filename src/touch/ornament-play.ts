@@ -402,6 +402,8 @@ function readSteps(f: TouchFugue, on: number, midi: number, signs: string): { st
   const sig = keySteps(signature(f.key));
   let step: number | null = null;
   for (const v of f.voices) for (const n of v) if (n[0] === on && n[2] === midi) step = n[3];
+  // D2096: a sign on a band-only note (BandVoice.orn): its letter from that note, so its steps are read from the bar like any other's.
+  if (step === null) for (const b of f.bandVoices ?? []) for (const n of b.notes) if (n[0] === on && n[2] === midi) step = n[3];
   if (step === null) return sig;
   const barOn = [...f.bars].reverse().find((b) => b.on <= on)?.on ?? 0;
   const alter = signature(f.key);

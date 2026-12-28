@@ -37,6 +37,9 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   // D1733: chordal dances, decided per piece (an inner line is playable when it moves on its own beats; lockstep chord fill is band-only)
   "bwv809-4": { n: 4, names: FOUR, playable: [0, 3] },
   "bwv811-4": { n: 4, names: FOUR, playable: [0, 3] },
+  // D2096: English Suite 3's Allemande and Courante, three lines in the print too.
+  "bwv808-2": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv808-3": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv809-2": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv807-4": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
   "bwv828-3": { n: 3, names: THREE, playable: [0, 1, 2] },
