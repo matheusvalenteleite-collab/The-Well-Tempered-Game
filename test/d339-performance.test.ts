@@ -97,15 +97,15 @@ test("D339: the piano's dynamics wider (a note's spread nearer the pianists'), i
   assert.ok(hp.every((s) => joins(s).vel === undefined && s.level === 1));
 });
 
-test("D339: a piano note struck harder is brighter: one high shelf, its gain with the level, none on the harpsichord", async () => {
-  setPreset("pianoSampled");
+test("D339: a piano note struck harder is brighter: one high shelf, its gain with the level, none on the harpsichord (D2083: the bands' pianos; PIANO's own colour is its four recorded strengths')", async () => {
+  setPreset("jazzQuartet");
   const chip = new Chip();
   await chip.prepare([60]);
   const ctx = ctxOf();
   const shelfOf = (p: Play) => {
     const before = new Set(ctx.nodes);
     chip.note(60, ctx.currentTime + 0.1, 0.5, voicing(1, 3, false), p);
-    const f = [...ctx.nodes].filter((x) => !before.has(x) && x.kind === "filter" && x.type === "highshelf");
+    const f = [...ctx.nodes].filter((x) => !before.has(x) && x.kind === "filter" && x.type === "highshelf" && (x.frequency as FakeParam).value === SAMPLED.piano.velTone!.hz /* not the patch's own fixed shelf */);
     return f.length ? (f[0].gain as FakeParam).value : 0;
   };
   const vt = SAMPLED.piano.velTone!;
@@ -113,6 +113,7 @@ test("D339: a piano note struck harder is brighter: one high shelf, its gain wit
   assert.ok(Math.abs(shelfOf({ vel: -3 }) + 3 * vt.perDb) < 1e-9);
   assert.equal(shelfOf({ vel: -20 }), vt.min);
   assert.equal(SAMPLED.harpsichord.velTone, undefined);
+  assert.equal(SAMPLED.pianoGrand.velTone, undefined);
 });
 
 test("D339: the piano's dampers: the player's staccato crisp (D308 kept), a slur's end set down more softly than a plain lift, a handover the register's damper, an undamped string ringing", async () => {

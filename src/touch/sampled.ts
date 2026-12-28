@@ -939,7 +939,6 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // against layer 12 at C4, level matched, is 8.6 dB darker at 2-4 kHz and 14.6 at 4-8 kHz for about 4
   // dB of level (measured here): about 1.5 dB of brightness a dB, as a shelf, within -8..+5.
   piano: {
-    extend: { down: 5 },
     set: "grand",
     plucked: true,
     gain: 3.8,
