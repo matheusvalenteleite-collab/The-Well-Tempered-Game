@@ -141,11 +141,14 @@ test("D540: a slimmed band lets go of the layers it holds off (the soft grand lo
   setPreset("pianoSampled");
 });
 
-test("D560: the slim keyboards: the piano keeps its soft layer (Busoni's soft playing), the harpsichord one layer; both 24 kHz, 3 s, every third semitone", () => {
+test("D560: the slim keyboards: the piano keeps its layers (D2083: four, 2.5 s, and its release), the harpsichord one layer, 3 s; both 24 kHz, every third semitone", () => {
   setPreset("pianoSampled");
   const piano = soundPlans([48, 60, 72], [60], null).flat();
-  assert.ok(piano.some((e) => e.set === "grandSoft" && e.notes.length && e.slim?.rate === 24000), "the soft grand kept, slimmed");
-  assert.ok(piano.filter((e) => e.set === "grand").every((e) => e.slim?.rate === 24000 && e.slim.maxS === 3));
+  for (const set of ["grand", "grandV3", "grandSoftB", "grandV15", "grandRel"]) {
+    const es = piano.filter((e) => e.set === set && e.notes.length);
+    assert.ok(es.length && es.every((e) => e.slim?.rate === 24000 && e.slim.maxS! <= 3), `${set}: kept, slimmed`);
+  }
+  assert.ok(piano.filter((e) => e.set === "grand").every((e) => e.slim?.maxS === 2.5));
   setPreset("harpsichordSampled");
   const harpsi = soundPlans([48, 60, 72], [60], null).flat();
   assert.ok(harpsi.filter((e) => e.set === "harpsichord" && e.notes.length).every((e) => e.slim?.rate === 24000 && e.slim.maxS === 3));

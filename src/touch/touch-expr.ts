@@ -83,7 +83,7 @@ export const TOUCH_KINDS: Readonly<Record<string, TouchKind>> = {
 /** D520/D522: the family a band instrument's touch is (by its recordings). */
 export function bandFamily(pt: Patch | null): "piano" | "brass" | "winds" | "jazz" {
   const inst = pt?.sample ? SAMPLED[pt.sample] : null;
-  if (pt?.sample === "piano") return "piano";
+  if ((pt?.sample === "piano" || pt?.sample === "pianoGrand")) return "piano";
   if (inst?.blend) return "brass";
   if (inst && !inst.plucked) return "winds";
   return "jazz";
@@ -410,15 +410,16 @@ export function landing(kind: TouchKind, x: number, midi: number, pt: Patch | nu
     case "piano": {
       // D385: three zones about the line's level (pianoDb); the softer recording under PIANO_SOFT_BELOW_DB, which
       // is already about 2 dB under: the level makes up the rest, so the loudness runs evenly.
+      // D2083: PIANO's own grand (SampledInstrument.layers) is trimmed level by level already: nothing to make up.
       const db = pianoDb(c, line);
       const soft = db < PIANO_SOFT_BELOW_DB;
-      return { layer: soft ? "soft" : "firm", level: 10 ** ((db - (soft ? PIANO_SOFT_NET_DB : 0)) / 20), vel: db };
+      return { layer: soft ? "soft" : "firm", level: 10 ** ((db - (soft && pt?.sample !== "pianoGrand" ? PIANO_SOFT_NET_DB : 0)) / 20), vel: db };
     }
     case "jazz": {
       // D503, JAZZ QUARTET: the piano's three zones about the line (pianoDb: Busoni's level, the zone's weight, an accent's
       // own), each instrument's recording by the zone: the vibraphone's soft, middle or hard mallet (pp, mf, ff), the bass's
       // lighter or stronger pluck (mf, ff), the grand's layers as the piano's; the level the zone's, the colour (vel) with it.
-      if (pt?.sample === "piano") return landing("piano", c, midi, pt, pulse, line);
+      if ((pt?.sample === "piano" || pt?.sample === "pianoGrand")) return landing("piano", c, midi, pt, pulse, line);
       const db = pianoDb(c, line);
       const z = line.hairpin ? (db < PIANO_ZONE_DB[0] / 2 ? 0 : db > PIANO_ZONE_DB[2] / 2 ? 2 : 1) : pianoZone(c);
       return { layer: z === 0 ? "soft" : z === 2 ? "hard" : "firm", level: 10 ** (db / 20), vel: db };

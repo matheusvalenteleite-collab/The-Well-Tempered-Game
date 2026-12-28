@@ -85,7 +85,7 @@ test("D405 regression, I/2 on the piano with BUSONI: every note the band and the
   const piano = run("pianoSampled");
   assert.ok(piano.length > 100, `${piano.length} notes`);
   assert.ok(new SubjectCues(f).notes.size > 20, "the subject's notes are there to be belled");
-  const bad = piano.filter((x) => x.v.patch?.sample !== "piano");
+  const bad = piano.filter((x) => x.v.patch?.sample !== "pianoGrand");
   assert.equal(bad.length, 0, `synthesized on the piano: ${bad.slice(0, 5).map((x) => x.midi).join(", ")}`);
   assert.ok(Math.max(...piano.map((x) => x.midi)) <= 84, "nothing an octave over the soprano's C6");
   const harp = run("harpsichordSampled");
@@ -115,7 +115,9 @@ async function struck(midi: number, play: Play, dur = 0.3) {
   const made = [...ctx.nodes].filter((x) => !before.has(x));
   const srcs = made.filter((x): x is FakeSource => x instanceof FakeSource && x.kind === "buffer");
   const taus = made.filter((x) => x.kind === "gain").flatMap((x) => (x.gain as FakeParam).events.filter((e) => e.type === "target" && e.v === 0 && e.t >= 1 + dur - 0.02).map((e) => e.tau ?? 0));
-  return { rates: srcs.map((s) => (s.playbackRate as FakeParam).value), stop: Math.max(...srcs.map((s) => s.stopCall)), end: 1 + dur, taus };
+  // D2083: the key-release noise runs out by itself (0.46 s); every string is halted.
+  const halted = srcs.map((s) => s.stopCall).filter(Number.isFinite);
+  return { rates: srcs.map((s) => (s.playbackRate as FakeParam).value), stop: Math.max(...halted), loose: srcs.length - halted.length, end: 1 + dur, taus };
 }
 
 test("D405: a note above the top recording is never a glockenspiel: its recording read within maxShift (D631: within the compass's reach, C7 + 3; past it the written pitch, read fast, never an octave down)", async () => {
@@ -135,12 +137,13 @@ test("D405: the dampers capped: a palette or a trill never slows them past ×1.8
   assert.equal(dampMulFor(86, 1.8), DAMP_MUL_HIGH);
   assert.equal(dampMulFor(60, 1.3), 1.3);
   assert.equal(dampMulFor(60, 0.8), 0.8);
-  const dm = SAMPLED.piano.damper!;
+  const dm = SAMPLED.pianoGrand.damper!;
   for (const m of [40, 60, 79, 86]) {
     const plain = await struck(m, {});
     const wild = await struck(m, { dampMul: 10 });
     const cap = m >= 84 ? DAMP_MUL_HIGH : DAMP_MUL_MAX;
     assert.ok(Math.max(...wild.taus) <= Math.max(...plain.taus) * cap * 1.0001, `${m}: ${Math.max(...wild.taus).toFixed(3)} against ${Math.max(...plain.taus).toFixed(3)}`);
+    assert.ok(wild.loose <= 1, `${m}: ${wild.loose} sources never halted (the release noise only)`);
     assert.ok(wild.stop - wild.end <= RELEASE_MAX_S + 0.03, `${m}: halted ${(wild.stop - wild.end).toFixed(2)} s after its release`);
   }
   assert.ok(dm.undamped > 84, "the top's undamped strings untouched");

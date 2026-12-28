@@ -140,9 +140,9 @@ test("D190: the sampled presets play every voice on their instrument", () => {
     const p = presetById("pianoSampled");
     assert.equal(p.id, "pianoSampled");
     assert.ok(PRESETS.includes(p));
-    for (const s of p.slots!) assert.equal(PATCHES[s].sample, "piano");
+    for (const s of p.slots!) assert.equal(PATCHES[s].sample, "pianoGrand"); // D2083
     setPreset("pianoSampled");
-    assert.deepEqual(sampledNow(), ["piano"]);
+    assert.deepEqual(sampledNow(), ["pianoGrand"]);
   }
   // D249: the organ withdrawn from the choices (kept as a preset object for the new organs).
   assert.ok(!PRESETS.some((p) => p.id === "organSampled"));

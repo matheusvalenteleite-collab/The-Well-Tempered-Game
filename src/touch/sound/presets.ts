@@ -155,6 +155,8 @@ export const BAND_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3, oneLayer: 
  * D385-D390, plays its soft notes on it): 10.9 MB against 57.6.
  */
 export const KEYS_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3 };
+/** D2083: PIANO, four layers of all 22 keys and their release noises: a shorter pluck, so that they fit the cap (D540). */
+export const PLUS_SLIM: Slim = { rate: 24000, pluckedS: 2.5, stride: 3 };
 /* (D351's concertoLayouts, the concertos' layouts on NOCTURNE 32-BIT and TRACKER, gone with them: D510, D890.) */
 
 /** D1136: the Orgelbüchlein's line-ups on PIPE ORGAN (soprano, alto, tenor, pedal; the pans as the organ's own four). */
@@ -202,7 +204,7 @@ export const PRESETS: Preset[] = [
   // D560: slimmed (KEYS_SLIM), the soft layer kept; on a phone -2.6 dB (phoneGain 0.74): the slim fold keeps the stereo
   // recording's level through the middle seat's panner (sampled.ts slimData, +3 dB), where D421's phone fold (toMono) did not,
   // and D436's phone levels were set on that. The harpsichord, never folded on a phone (under BUDGET.phone), 1 dB under: +1 dB.
-  { id: "pianoSampled", levels: { wtc1f18: { gain: 1.07 } }, name: "PIANO (SAMPLED)", slots: ["pianoSampled", "pianoSampled", "pianoSampled", "pianoSampled", "pianoSampled"], room: 0, fx: "salon", by: oneKeyboard("pianoSampled"), slim: KEYS_SLIM, phoneGain: 0.74 },
+  { id: "pianoSampled", levels: { wtc1f18: { gain: 1.07 } }, name: "PIANO (SAMPLED)", slots: ["pianoSampled", "pianoSampled", "pianoSampled", "pianoSampled", "pianoSampled"], room: 0, fx: "salon", by: oneKeyboard("pianoSampled"), slim: PLUS_SLIM, phoneGain: 0.74 },
   // D294: ANALOG SYNTH (in place of D292's PIANO (FM)): WENDY CARLOS's patches (D209) revived, after Switched-On Bach.
   // D297: remade as SWITCHED-ON (the owner: "lackluster"; the id kept, so a stored choice keeps it): the
   // ladder's spit and resonance, the drift, a bass that snaps; the D294 patches kept above (carlos*).

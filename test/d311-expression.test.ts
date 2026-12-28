@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import { FakeAudioContext, FakeNode, FakeParam, FakeSource, installFakeAudio } from "./fake-audio.ts";
 import { Chip, voicing, type Play, type Sounding } from "../src/touch/chip.ts";
 import { PATCHES, setPreset, PRESETS } from "../src/touch/sound.ts";
+import { nearestSample, noteInfo, SAMPLED } from "../src/touch/sampled.ts";
 import { fugueById } from "../src/touch/fugue.ts";
 import { ProtoGame, type Rows } from "../src/bench/proto-game.ts";
 import { barDynamic, BAR, protoById } from "../src/bench/protos.ts";
@@ -22,7 +23,6 @@ import {
   LUTE_BELOW,
   MESSA_DB,
   TOUCH_LEVEL_DB,
-  PIANO_SOFT_NET_DB,
   pulseWidth,
   STRONG_SIDE,
   strengthOf,
@@ -107,12 +107,12 @@ test("D311: the landing's numbers at the extremes, the middle the sound as it wa
   assert.equal(lo.layer, "soft");
   assert.equal(mid.layer, "firm");
   assert.equal(hi.layer, "firm");
-  assert.ok(Math.abs(db(lo.level!) + PIANO_SOFT_NET_DB - PIANO_ZONE_DB[0]) < 1e-9);
+  assert.ok(Math.abs(db(lo.level!) - PIANO_ZONE_DB[0]) < 1e-9);
   assert.ok(Math.abs(db(mid.level!)) < 1e-9);
   assert.ok(Math.abs(db(hi.level!) - PIANO_ZONE_DB[2]) < 1e-9);
   for (let x = 0; x <= 1; x += 0.05) {
     const l = landing("piano", x, 64, PATCHES.pianoSampled);
-    const net = db(l.level!) + (l.layer === "soft" ? PIANO_SOFT_NET_DB : 0);
+    const net = db(l.level!); // D2083: the four layers trimmed alike: nothing made up
     assert.ok(PIANO_ZONE_DB.some((z) => Math.abs(net - z) < 1e-9), `piano ${x}: ${net.toFixed(2)} dB`);
   }
   // HARPSICHORD (D511: by strength, the piano's zones): the lute in the soft zone, darker to the soft edge; the plain
@@ -136,13 +136,18 @@ test("D311: the landing's numbers at the extremes, the middle the sound as it wa
   assert.equal(landing("synth", 0.5, 64, PATCHES.solLead).bright, 0);
 });
 
-test("D311, D385: PIANO (SAMPLED): soft to strong 6 dB edge to edge (three zones) on the two recordings; the middle as before", async () => {
+test("D311, D385: PIANO (SAMPLED): soft to strong 6 dB edge to edge (three zones) on its recordings; the middle as before", async () => {
   const soft = await strike("pianoSampled", { touch: 0 });
   const mid = await strike("pianoSampled", { touch: 0.5 });
   const firm = await strike("pianoSampled", { touch: 1 });
   const plain = await strike("pianoSampled", {});
-  // The fake's recordings are alike; the real layer 7 is 5 dB under layer 12 as recorded.
-  const net = db(firm.peak) - (db(soft.peak) - 5);
+  // D2083: the fake's recordings are alike, so each layer's own trim (its notes' `db`, which evens the real recordings) is taken off:
+  // the soft edge is layer 7 alone (−3 dB); the strong edge mostly layer 15 (level() reads the loudest source).
+  const L = SAMPLED.pianoGrand.layers!;
+  const near = nearestSample("grand", 64)!;
+  const trim = (set: string) => 10 ** ((noteInfo(set, near)?.db ?? 0) / 20);
+  const f = ((PIANO_ZONE_DB[2] - L[2].at) / (L[3].at - L[2].at)) * (Math.PI / 2);
+  const net = db(firm.peak / (Math.sin(f) * trim("grandV15"))) - db(soft.peak / trim("grandSoftB"));
   assert.ok(Math.abs(net - (PIANO_ZONE_DB[2] - PIANO_ZONE_DB[0])) < 0.2, `range ${net.toFixed(2)} dB`);
   assert.ok(Math.abs(db(mid.peak) - db(plain.peak)) < 0.05, "the bar's middle: as the player's note was");
   // Holding: nothing (a struck note cannot swell).
