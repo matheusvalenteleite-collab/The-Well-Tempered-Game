@@ -11,7 +11,8 @@ Last rebuilt 6 Dec 2026 (Agricola 2, from docs/reports/BACKLOG-REVIEW.md).
 The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it runs: one job open at a time, and no new features, sounds or pieces until step 5 is finished (his new ideas are written here and wait, unless he says otherwise). Section 0 below is taken up in step 4, not before.
 
 - Step 1, make it safe: done 28 Dec. The mark is branch `claude/mark-clean-start-2026-12-28` (never push to it or delete it); the comparison is `tools/reference/`.
-- Step 2, the full audit: done 28 Dec. docs/audits/CLEAN-AUDIT.md. **Waiting for his yes or no on its removals table, A to G**; nothing is removed or repaired before that. Then step 3.
+- Step 2, the full audit: done 28 Dec. docs/audits/CLEAN-AUDIT.md. He accepted its removals table, A to G (D2064); carried out in step 6, not before.
+- **Step 3, what "finished" means: open.** The page is written, docs/FINISHED.md, and waits for his yes. Then step 4, the listening checker first.
 
 ## 0. Where work stopped, 7 Dec 2026 (start here when the owner resumes)
 

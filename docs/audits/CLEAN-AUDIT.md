@@ -17,6 +17,8 @@
 
 ### What may be removed? Yes or no
 
+**Answered 28 December: the owner accepted every recommendation, A to G (D2064).** Carried out in step 6.
+
 The code and documents stay recoverable in the project's history; a removed line of work (B, C) does not, unless it is marked first, so each is marked before it goes. Nothing is removed before step 6, except where you say so.
 
 | | What | Recommendation | Why |
@@ -64,7 +66,7 @@ The code and documents stay recoverable in the project's history; a removed line
 - **Possibly missing repeats:** 807-4, 807-7, 808-4, 810-5, 825-3, 829-3, 830-4.
 - **Never checked against the print:** Musical Offering canons 3b–3e, fuga canonica, 2, 6, 9 and the trio sonata; 1042, 1047, 999, 1014, 1015. Clavier-Übung III has open bars. 1043 has no trills.
 - **Hymn voice unsettled:** 720, 723, 655, 657, 664, 668. BWV 751's attribution is doubtful.
-- **I/1 Prelude:** the held pedal notes are not struck again as the print has it (19 notes). A choice (D250, D253, D254), not a fault; one to confirm in step 3.
+- **I/1 Prelude:** the held pedal notes are not struck again as the print has it (19 notes). A choice (D250, D253, D254), not a fault.
 - **Licences:** 370 chorales, 2 motets, 2 cantatas and 9 keyboard pieces are for non-commercial use only. That matters only if the game is ever sold.
 
 | Collection | Pieces | Provisional | No ornament data |
@@ -106,7 +108,7 @@ The code and documents stay recoverable in the project's history; a removed line
 - **Cited but missing:** the voice survey, the backlog review, the instrument how-to, the piano and trio-sonata reports, the Ledbetter score check. They sit on branches.
 - **To the archive (D above):** HANDOFF.md, imports/, prompts/, handoffs/, briefs/, analysis/, screens/, share/, mockups/, progression/, design/shots (14 MB). References are corrected in the same step.
 - **Must not move:** fux/, wtc/, decisions/, catalogue/, chorales-lab, m1, research/handoff/orgelbuechlein-pieces.json, sound/REPORT.json, touch/AUDIT.md: programs read them.
-- **Rules that contradict each other, for step 3:** "never add notes" against the ornament trials; "loudness never tied to the score" against the terraced loudness in Kyrie I and BWV 971; "MORE BACH behind the ricercar" against every piece open (the plan already settles this one).
+- **Rules that seem to contradict each other** are in fact settled by his own later words: ornament trials (7 Dec), Bach's *p* and *f* (D1189), the held pedal of Prelude I/1 (D254). See docs/FINISHED.md. "MORE BACH behind the ricercar" is settled by the plan.
 
 ## Branches
 
