@@ -13,7 +13,7 @@ The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it r
 - Step 1, make it safe: done 28 Dec. The mark is branch `claude/mark-clean-start-2026-12-28` (never push to it or delete it); the comparison is `tools/reference/`.
 - Step 2, the full audit: done 28 Dec. docs/audits/CLEAN-AUDIT.md. He accepted its removals table, A to G (D2064); carried out in step 6, not before.
 - Step 3, what "finished" means: done 28 Dec. docs/FINISHED.md, accepted by him (D2067); everything by Bach stays, with a front shelf he chooses (D2065).
-- **Step 4, close what is nearly done: open.** In: the listening checker, BACH BRASS's stray low note (D2069), the four balance changes (D2070), the Four Duets' printed ornaments (D2071), six organ trills and the 7 Dec imports' tempi (D2072, D2073), the Brandenburg 2 trumpet at its real octave (D2075). Next: organ-data-fixes, then the rest of section 0.A, one at a time. Not deployed yet.
+- **Step 4, close what is nearly done: open.** In: the listening checker, BACH BRASS's stray low note (D2069), the four balance changes (D2070), the Four Duets' printed ornaments (D2071), six organ trills and the 7 Dec imports' tempi (D2072, D2073), the Brandenburg 2 trumpet at its real octave (D2075). the two organ fixes (D2078, D2079). Next: print-articulation-trial, then the rest of section 0.A, one at a time. Not deployed yet.
 
 **How to work (owner, 28 Dec):** "please don't ask me for permission at all short steps. don't deploy anything so far, keep track of what you're doing but continue working for a longer time before even considering deployment". So: item after item, stop only for his ear or a decision only he can make. In dev and not live: D2069-D2077 and after.
 
@@ -22,7 +22,7 @@ The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it r
 The owner, 7 Dec: "Pause all work on the game for now." Nothing is running. His answers of that day, word for word, and the full queue: docs/owner/ANSWERS-7DEC-2026.md. This block wins over older lines below. Remove each line once done.
 
 **A. Built and heard by him, not yet in the game** (branches claude/...; merge one at a time with the full tier; no new listening needed unless noted):
-- organ-data-fixes, print-articulation-trial ("all B versions were improvements").
+- print-articulation-trial ("all B versions were improvements").
 - piano-layers-release: B2 ("I will trust you if you think this is an improvement"; the last session chose B2). orchestra-organ-steal: he asked for "a quick internal check" first, no new page.
 - harpsichord-strike-variation: he heard it as "subtle improvements but very subtle, almost inaudible"; no explicit yes, so ask before merging.
 - Not accepted as they stand: picker-bass-refit (DETROIT TECHNO, MINIMAL and ORCHESTRA ORGAN fine; BERLIN MINIMAL "too dirty/distorted"; an extension to more sounds stopped half-way), classic-chip-gentler (likes SOFT, wants an in-between, or harshness as something the play changes), guitar-bass-refit (unheard).
@@ -59,7 +59,7 @@ Concertos note, 7 Dec (docs only): docs/research/articulation/CONCERTOS-1052-106
 
 Research docs, 7 Dec (docs only, no code or data change): docs/research/articulation/LEIPZIG-DUETS-FANTASIAS.md (Great Eighteen, Four Duets, 19 fantasias and fugues: ranked proposals, 10 owner questions; first job Duet trill data 803/805), docs/research/articulation/ORGAN-PDMX-NEWCOMERS.md (6 printed short trills missing from the data: 540 x2, 572 x4), FLUTE-TRIO-1039.md, NEW-IMPORTS-DEC7.md (tempo proposals for 999/1042/1047/1014/1015; unit question) and WTC-PRELUDES-UNREAD.md (26 readings). Awaiting the owner.
 
-Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no sound change. Part B (619 pedal octave, 525 ornaments) is on branch claude/organ-data-fixes, heard and accepted 7 Dec (section 0).
+Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no sound change. Part B (619 pedal octave, 525 ornaments) heard, approved and in dev (D2078, D2079).
 
 1. **The instrument research project** (D1165; top priority, owner 6 Dec). Brief and every note: docs/INSTRUMENT-PROJECT.md; listening tools tools/touch/listening-session/. Opus queue (owner 6 Dec): ABBEY ROAD drums+bass redo first (item 2), then SALSA percussion, then this project.
    - **NEXT instrument job: middle-voice clarity in 3-4 voice fugues** (owner 7 Dec): make the inner voices audible and distinct on every sound; start with a machine check of how well each inner voice is heard, then a listening page.
