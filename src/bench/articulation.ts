@@ -55,12 +55,7 @@ export interface ArtStats {
   /** Rests respected, of the rests after notes struck right. */
   clean: number;
   cleanOf: number;
-  /**
-   * D325: the joins judged by intention (intention.ts): consistent with the player's own touch, or as
-   * the reading marks them; and the touch the player was found to use (absent: before D325).
-   */
-  touchOk?: number;
-  touchOf?: number;
+  /** D325: the touch the player was found to use (absent: before D325). Joins are counted, never judged (D1974). */
   touch?: "LEGATO" | "ORDINARY" | "DETACHED" | null;
 }
 
@@ -112,13 +107,10 @@ export function releaseVerdict(len: number, held: number, rest: number, bounds: 
   return { hold, rest: restV, deadline };
 }
 
-/** The result screen's line: legato, holds and rests respected, as shares (a part with nothing to judge left out). */
+/** The result screen's line: holds and rests respected, as shares (a part with nothing to judge left out). */
 export function artLine(a: ArtStats): string {
   const pc = (x: number, of: number) => `${Math.round((100 * x) / Math.max(1, of))}%`;
   const parts: string[] = [];
-  // D325: the touch judged by intention, where it was.
-  if (a.touchOf) parts.push(`${a.touch ?? "TOUCH"} ${pc(a.touchOk ?? 0, a.touchOf)}`);
-  else if (a.legatoOf) parts.push(`LEGATO ${pc(a.legato, a.legatoOf)}${a.chain > 1 ? ` (CHAIN ${a.chain})` : ""}`);
   if (a.heldOf) parts.push(`HELD ${pc(a.held, a.heldOf)}`);
   if (a.cleanOf) parts.push(`RESTS ${pc(a.clean, a.cleanOf)}`);
   return parts.join(" · ");

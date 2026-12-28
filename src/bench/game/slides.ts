@@ -17,8 +17,8 @@ import { between, dragFamily, dragFill, fillNoteMs, glideAt, glideMs, scaleOfKey
 import { keyAt } from "../../touch/fugue.ts";
 import { HOLD_MAX } from "./constants.ts";
 import { guitarNow, guitarSlide } from "../guitaring.ts";
-import { LEGATO_INK, legatoGapMs } from "../articulation.ts";
-import { artBonus, artRoom, valueClass } from "../intention.ts";
+import { legatoGapMs } from "../articulation.ts";
+import { valueClass } from "../intention.ts";
 
 /** D486: note i of track k went by unplayed: a slide that set off toward it and fell short is told so; one hardly begun may yet arrive late. */
 export function slideMissed(self: ProtoGame, k: number, i: number) {
@@ -471,24 +471,10 @@ export function slideTaken(self: ProtoGame, id: number, h: Held, c: Contact, tk:
     self.chain = st.chain + 1;
     self.art.legato++;
     self.art.chain = Math.max(self.art.chain, self.chain);
-    // D325: the join judged by intention as a strike's, joined (a hold of 1).
-    let text = self.chain > 1 ? `LEGATO ×${self.chain}` : "LEGATO";
-    if (!self.breathAt(st.i, h.k)) {
-      const ok = askJoin === true || self.sense.judge(valueClass(notes[p].dur, self.beat), 1);
-      self.art.touchOf = (self.art.touchOf ?? 0) + 1;
-      if (ok) {
-        self.art.touchOk = (self.art.touchOk ?? 0) + 1;
-        self.artChain++;
-        const bonus = artRoom(artBonus(h.pts, self.artChain), self.score, self.earned.articulation);
-        h.pts += bonus;
-        self.earn("articulation", bonus);
-        text = self.artChain > 1 ? `SAME TOUCH ×${self.artChain}` : "LEGATO";
-      } else self.artChain = 0;
-    }
-    self.flash = { text, at, good: true, kind: "legato" };
+    // D1974: the join counted, never graded; the touch learnt from it (a hold of 1).
+    if (!self.breathAt(st.i, h.k) && askJoin !== true) self.sense.learn(valueClass(notes[p].dur, self.beat), 1);
     self.ties.push({ k: h.k, a: p, b: st.i, at });
     if (self.ties.length > 12) self.ties.splice(0, 6);
-    self.pops.push({ tick: n.on, step: n.step, text, at, gold: false, from: { tick: notes[p].on, step: notes[p].step }, ink: LEGATO_INK });
   }
   self.thumbNote(h.side, n.on, h.d0);
   return true;

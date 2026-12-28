@@ -317,10 +317,6 @@ export const MECH_DEFAULTS = {
   trillJitter: 0.04,
   brassTrillPerSecond: 7,
   // INTENTION (D325: the musicians' panel; intention.ts).
-  /** A hold within this share of the player's recent median (same kind of note) is a consistent touch. */
-  touchTolerance: 0.15,
-  /** Articulation's points: at most this share of the run's. */
-  artCap: 0.3,
   /** D325b: a strong beat or a dissonance may come this share of a beat late and be PERFECT (the next note back on the pulse). */
   agogicShare: 0.15,
   /** D325b: a re-entry after a rest or a cadence may come this late and be PERFECT (ms). */
@@ -567,8 +563,6 @@ export const MECH_SPEC: readonly MechSpec[] = [
   { key: "runOwnShare", group: "LADDER", label: "Run: own rule at least", help: "D369 (the owner: fast passages \"a little bit more difficult … without simply reverting\"): RUN ✓ also needs at least this share of the run's struck notes right by the ladder's own rule (each thumb judged from its own last touch, with the line's travel), not by the run's leniency alone; else RUN ✗ and the notes right only by leniency are re-judged WRONG. 0: D332's rule. The owner's logs: D332 8.3% of run notes wrong, strict 16.7%, the game's (0.85, either thumb off) 12.8%.", kind: "number", min: 0, max: 1, step: 0.05 },
   { key: "runTravelMaxRows", group: "LADDER", label: "Run: travel at most", help: "D332, LENIENT: …and at most this many drawn rows per step it spans: landings flung far beyond the run's drawn distance are no run played (random taps fit large travels either way): RUN ✗.", kind: "number", min: 1, max: 6, step: 0.25, unit: "rows/step" },
   { key: "edgeShare", group: "LADDER", label: "Bar end (EDGE_SHARE)", help: "A thumb that travelled into the bar's end (this share of its height) may stay there.", kind: "number", min: 0, max: 0.4, step: 0.01 },
-  { key: "touchTolerance", group: "INTENTION", label: "Touch tolerance", help: "D325: a note's hold within this share of the player's recent holds (same note value) is consistent: ARTICULATION credited, whatever the touch.", kind: "number", min: 0, max: 0.6, step: 0.05 },
-  { key: "artCap", group: "INTENTION", label: "Articulation cap", help: "D325: articulation's points at most this share of the run's.", kind: "number", min: 0.05, max: 1, step: 0.05 },
   { key: "agogicShare", group: "INTENTION", label: "Agogic delay", help: "D325b: a strong beat or a dissonance this share of a beat late is still PERFECT, if the next note is back on the pulse.", kind: "number", min: 0, max: 0.4, step: 0.01 },
   { key: "breathLateMs", group: "INTENTION", label: "Breath re-entry", help: "D325b: a note after a rest or a cadence this late is still PERFECT.", kind: "number", min: 0, max: 300, step: 10, unit: "ms" },
   { key: "broadenShare", group: "INTENTION", label: "Final broadening", help: "D325b: in the last two bars, late by up to this share of a beat (growing to the end) is still PERFECT.", kind: "number", min: 0, max: 0.5, step: 0.05 },

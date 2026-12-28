@@ -11,7 +11,7 @@ import type { Chip } from "../src/touch/chip.ts";
 import { ProtoGame } from "../src/bench/proto-game.ts";
 import { protoById } from "../src/bench/protos.ts";
 import { releaseVerdict } from "../src/bench/articulation.ts";
-import { afterCadence, artBonus, artRoom, dissonantAt, graceMs, heldBounds, holdOf, JOIN_HAIR_MS, strongBeat, TouchSense, touchStyle, valueClass } from "../src/bench/intention.ts";
+import { afterCadence, dissonantAt, graceMs, heldBounds, holdOf, JOIN_HAIR_MS, strongBeat, TouchSense, touchStyle, valueClass } from "../src/bench/intention.ts";
 import { windowOf, type LaneNote } from "../src/touch/lanes.ts";
 import { RULES } from "../src/bench/lite.ts";
 import { MECH_DEFAULTS } from "../src/bench/mechanics.ts";
@@ -76,30 +76,20 @@ test("D325: the touch's pure rules: three touches by the hold, a hair's gap join
   assert.equal(holdOf(170, 200, JOIN_HAIR_MS - 20, true), 0.9, "a hair's gap: joined");
   assert.equal(holdOf(250, 200, 0), 1, "still down at the next strike");
   assert.deepEqual([valueClass(120, 480), valueClass(240, 480), valueClass(480, 480), valueClass(960, 480)], [0, 1, 2, 3]);
-  // A steady half-value touch is as consistent as a steady legato.
+  // D1974: the touch is learnt (HELD's bounds follow it), never judged.
   for (const h of [0.55, 1]) {
     const s = new TouchSense();
-    const oks = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => s.judge(1, h + (k % 2 ? 0.05 : -0.05) * (h < 1 ? 1 : 0)));
-    assert.ok(oks.every(Boolean), `steady ${h}`);
+    for (let k = 0; k < 8; k++) s.learn(1, h + (k % 2 ? 0.05 : -0.05) * (h < 1 ? 1 : 0));
     assert.equal(s.touch, h < 1 ? "DETACHED" : "LEGATO");
   }
-  // Each note value its own touch: semiquavers slurred, quavers detached, interleaved, all consistent.
+  // Each note value its own touch: semiquavers slurred, quavers detached, interleaved.
   const mixed = new TouchSense();
-  assert.ok([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].every((k) => (k % 2 ? mixed.judge(0, 1) : mixed.judge(1, 0.5))));
+  for (let k = 0; k < 10; k++) k % 2 ? mixed.learn(0, 1) : mixed.learn(1, 0.5);
   assert.equal(mixed.touchFor(0), "LEGATO");
   assert.equal(mixed.touchFor(1), "DETACHED");
-  // A careless touch, all over the place, is not.
-  const careless = new TouchSense();
-  const holds = [1, 0.4, 0.95, 0.3, 0.8, 0.35, 1, 0.45, 0.75, 0.3];
-  const ok = holds.map((h) => careless.judge(1, h)).filter(Boolean).length;
-  assert.ok(ok <= 5, `careless: ${ok} of ${holds.length} consistent`);
 });
 
-test("D325: articulation's bonus is the same for every touch, grows along a run, and is capped", () => {
-  assert.deepEqual([1, 2, 3, 4, 9].map((c) => artBonus(4, c)), [1, 2, 3, 4, 4], "×0.25 a note, at most ×1 (D218's legato: ×0.5, at most ×2)");
-  assert.equal(artRoom(10, 1000, 100), 10);
-  assert.equal(artRoom(10, 300, 90), 0, "at the cap already (30%)");
-  assert.equal(artRoom(10, 1000, 300, 1), 10, "no cap");
+test("D325: HELD's bounds follow the player's touch", () => {
   // HELD by the touch: a half-value note is held for a detached player, not for a legato one.
   assert.equal(releaseVerdict(1000, 520, 0, heldBounds("DETACHED")).hold, "held");
   assert.equal(releaseVerdict(1000, 520, 0, heldBounds("LEGATO")).hold, "off");
@@ -107,14 +97,12 @@ test("D325: articulation's bonus is the same for every touch, grows along a run,
   assert.equal(releaseVerdict(1000, 250, 0, heldBounds("DETACHED")).hold, "short");
 });
 
-test("D325: in play, a consistently detached touch scores as a legato one; LEGATO no longer scores more", () => {
+test("D325: (D1974) in play, joined, detached or mixed: the joins are never judged, bonused or named", () => {
   const g0 = probe();
   const idx = joinedRun(g0, 10);
   const legato = run(played(g0, idx, () => 1));
   const detached = run(played(g0, idx, () => 0.5));
   for (const g of [legato, detached]) assert.ok(idx.every((i) => g.notes[i].state === "hit"), "all right");
-  assert.deepEqual([legato.art.touchOk, legato.art.touchOf], [9, 9]);
-  assert.deepEqual([detached.art.touchOk, detached.art.touchOf], [9, 9]);
   assert.equal(legato.sense.touch, "LEGATO");
   assert.equal(detached.sense.touch, "DETACHED");
   assert.equal(detached.art.legato, 0, "the legato count (the lessons') as before");
@@ -122,14 +110,12 @@ test("D325: in play, a consistently detached touch scores as a legato one; LEGAT
   const ls = legato.results().sheet;
   const ds = detached.results().sheet;
   assert.ok(Math.abs(ls.final - ds.final) <= 0.1 * ls.final, `legato ${ls.final} ≈ detached ${ds.final}`);
-  assert.match(ds.qualities.find((q) => q.key === "touch")!.detail, /DETACHED TOUCH 9\/9/);
-  assert.match(ls.qualities.find((q) => q.key === "touch")!.detail, /LEGATO TOUCH 9\/9/);
-  // A careless touch scores less than either.
+  for (const s of [ls, ds]) assert.doesNotMatch(s.qualities.find((q) => q.key === "touch")!.detail, /LEGATO|DETACHED|TOUCH \d/);
+  // A mixed touch: no bonus either, and the note points the same.
   const careless = run(played(g0, idx, (k) => [1, 0.3, 0.9, 0.35, 1, 0.4, 0.85, 0.3, 1, 0.5][k]));
-  assert.ok((careless.art.touchOk ?? 0) < 7, `careless ${careless.art.touchOk}/${careless.art.touchOf}`);
-  assert.ok(careless.score < Math.min(legato.score, detached.score));
-  // Legato's share of the points is capped.
-  assert.ok(legato.earned.articulation <= 0.3 * legato.score + 1, `${legato.earned.articulation} of ${legato.score}`);
+  assert.deepEqual([legato, detached, careless].map((g) => g.earned.articulation), [0, 0, 0]);
+  assert.equal(careless.earned.notes, legato.earned.notes);
+  assert.equal(detached.earned.notes, legato.earned.notes);
 });
 
 test("D325b: the pure rules of expressive time: strong beats, dissonances, breaths, the broadening", () => {
@@ -199,7 +185,7 @@ test("D325b: a breath: the lift before a re-entry is never NOT JOINED, and the r
   assert.deepEqual([g.perfects, g.goods], [2, 0]);
   // The lift there not judged (the first note's own join, from a note not played, as before).
   const first = run(played(g0, idx.slice(0, 1), () => 0.5));
-  assert.deepEqual([g.art.legatoOf - first.art.legatoOf, g.art.touchOf ?? 0], [0, 0], "the lift there not judged");
+  assert.equal(g.art.legatoOf - first.art.legatoOf, 0, "the lift there not counted");
   const late = run(played(g0, idx, (x) => (x === 0 ? 0.5 : 1), (x) => (x === 1 ? 160 : 0)));
   assert.deepEqual([late.perfects, late.goods], [1, 1], "bounded");
 });

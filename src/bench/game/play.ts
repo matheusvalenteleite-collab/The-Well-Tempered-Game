@@ -3,9 +3,9 @@ import type { Held } from "./held.ts";
 import { ECHO_DARK, ECHO_LEVEL, ptsText, RELATIVE_SHARE, SLUR_DB, slurHandoverS, SWEEP_GAP_S, type Verdict } from "./scoring.ts";
 import { chordOf } from "../../touch/lanes.ts";
 import type { LegatoWhy } from "../lab/events.ts";
-import { LEGATO_INK, legatoGapMs } from "../articulation.ts";
+import { legatoGapMs } from "../articulation.ts";
 import { MECH } from "../mechanics.ts";
-import { exprFamily, GLENN, isKeyboard, joinedByEar, joinedSound, overHoldS, SLIDE_TRACK_TAU, slideGlideTau, slurRingS, touchFamily } from "../glenn.ts";
+import { exprFamily, GLENN, isKeyboard, joinedByEar, joinedSound, overHoldS, rearticulates, SLIDE_TRACK_TAU, slideGlideTau, slurRingS, touchFamily } from "../glenn.ts";
 import { type Play, type Sounding, voicing } from "../../touch/chip.ts";
 import { barAcross, dynamic, stepNear } from "../protos.ts";
 import { growthAt } from "../../touch/band-growth.ts";
@@ -28,7 +28,7 @@ import { contextSteps, realiseNote, shakeOf } from "../../touch/ornament-play.ts
 import { PIANO_TRILL, TRILL_CHARACTERS, trillCharacter } from "../../touch/piano-trill.ts";
 import { ShakeReader } from "../../touch/free-ornament.ts";
 import { GOOD_WORTH, STREAK_STEP_NOTES, STREAK_STEPS, streakFactor, WRONG_WORTH } from "../scoring.ts";
-import { artBonus, artRoom, type Grace, holdOf, touchStyle, valueClass } from "../intention.ts";
+import { type Grace, holdOf, valueClass } from "../intention.ts";
 import { type AccentBy, accentSeparated, accentTimely, accentWeighted } from "../accent.ts";
 import type { ProtoGame } from "../proto-game.ts";
 
@@ -362,8 +362,11 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
     } else {
       // D376 (MECH.glenn): on a voice or a wind, two thumbs re-articulate (a soft new syllable or tongue); a slide glides.
       // D424: not on a SET-AND-RELEASE (the slur on one vowel: no consonant, no new onset).
-      const rearticulate = MECH.glenn && fam === "sung" && !slide && legato && !piano && !(touchFam && setRelease);
-      const play: Play = rearticulate ? { ...expr, legato: false, soft: Math.max(expr.soft ?? 0, GLENN.rearticSoft) } : joinPlay(expr, legato);
+      // D1988 (D2086): on every other sound too (glenn.ts rearticulates): two thumbs joining re-attack softly, at the level of any other note.
+      const rearticulate = MECH.glenn && rearticulates(fam) && !slide && legato && !piano && !(touchFam && setRelease);
+      const play: Play = rearticulate
+        ? { ...expr, legato: false, soft: Math.max(expr.soft ?? 0, GLENN.rearticSoft) }
+        : joinPlay(expr, legato);
       // D1063: the guitar's left hand on a join (the note before held by the other thumb, or let go within the legato gap).
       const gLh = gJoin && legato ? lhOf(gFrom ?? (pv >= 0 && notes[pv].state === "hit" ? notes[pv].midi : undefined), pitches[0], setRelease) : null;
       const now = self.chip.ctx.currentTime;
@@ -485,7 +488,6 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
   // D218: a note joined in the score, struck legato: counted (the lessons, the LEGATO CHAIN feat, the
   // slur drawn), along an unbroken chain. D325: it no longer scores more (intention.ts, below).
   const step = Math.max(...chord.map((j) => notes[j].step));
-  let artAdd = 0;
   // D272: the reading: what it asks of this subject note (its place in the subject), and of the join into it.
   const rd = v.ok && !slide ? self.o.reading : null;
   // D391: a whole-piece reading asks every note of the line as the box draws it (whole-marks.ts wholeAsk), the subject's too.
@@ -521,52 +523,26 @@ export function play(self: ProtoGame, id: number, h: Held, i: number, v: Verdict
       if (self.ties.length > 12) self.ties.splice(0, 6);
     } else self.chain = 0;
   }
-  // D325: ARTICULATION by intention: the join into this note as the reading marks it, else consistent
-  // with the player's own touch on notes of that value; a bonus the same for every touch, capped.
-  if (self.joinedAt(i, h.k) && !breath && !slide && pv >= 0 && notes[pv].state === "hit" && !notes[i - 1]?.ride) {
-    let ok: boolean | null = null;
-    let word = "";
-    if (askJoin === true) (ok = over), (word = "LEGATO");
-    else if (askJoin === false) (ok = !over), (word = "DETACHED");
-    else if (hold) {
-      const raw = holdOf(hold.sounded, hold.toNext, hold.gap);
-      const eff = holdOf(hold.sounded, hold.toNext, hold.gap, true);
-      ok = self.sense.judge(valueClass(notes[pv].dur, self.beat), eff, raw);
-      word = touchStyle(eff);
-    }
-    if (ok !== null) {
-      self.art.touchOf = (self.art.touchOf ?? 0) + 1;
-      if (ok) {
-        self.art.touchOk = (self.art.touchOk ?? 0) + 1;
-        self.artChain++;
-        artAdd = artRoom(artBonus(h.pts, self.artChain), self.score + h.pts, self.earned.articulation);
-        h.pts += artAdd;
-        // D419 (the audit): the streak of one touch kept is SAME TOUCH ×n; LEGATO ×n is the legato chain alone (the left bar).
-        const text = self.artChain > 1 ? `SAME TOUCH ×${self.artChain}` : word;
-        self.flash = { text, at, good: true, kind: "legato" };
-        self.pops.push({ tick: n.on, step, text, at, gold: false, from: { tick: notes[pv].on, step: notes[pv].step }, ink: LEGATO_INK });
-      } else self.artChain = 0;
-    }
-  } else if (legatoNow) {
-    const text = self.chain > 1 ? `LEGATO ×${self.chain}` : "LEGATO";
-    self.flash = { text, at, good: true, kind: "legato" };
-  }
+  // D1974: a join is never graded, bonused or named (it was, D325). The player's touch is still learnt from it: HELD's bounds
+  // follow the touch (intention.ts heldBounds).
+  if (askJoin !== true && askJoin !== false && hold && self.joinedAt(i, h.k) && !breath && !slide && pv >= 0 && notes[pv].state === "hit" && !notes[i - 1]?.ride)
+    self.sense.learn(valueClass(notes[pv].dur, self.beat), holdOf(hold.sounded, hold.toNext, hold.gap, true), holdOf(hold.sounded, hold.toNext, hold.gap));
   // D268: the score sheet: the note's own points and its articulation's apart; its timing counted.
-  self.earn("notes", h.pts - artAdd);
-  self.earn("articulation", artAdd);
+  self.earn("notes", h.pts);
   if (perfect) self.perfects++;
   else self.goods++;
   // D332: a note right only by the run rule: its points kept aside, should the run's trend fail.
-  if (!slide && self.runOnly) self.runAccepted.set(`${h.k}:${i}`, { pts: h.pts - artAdd, art: artAdd, perfect, side: h.side, legatoOf: lw.judged, legato: legatoNow, held: 0, heldN: 0, heldOfN: 0, clean: 0, cleanOf: 0 });
+  if (!slide && self.runOnly) self.runAccepted.set(`${h.k}:${i}`, { pts: h.pts, art: 0, perfect, side: h.side, legatoOf: lw.judged, legato: legatoNow, held: 0, heldN: 0, heldOfN: 0, clean: 0, cleanOf: 0 });
   self.runOnly = false;
   if (!slide) self.thumbNote(h.side, n.on, d);
   if (rd) {
     if (place !== undefined || whole) {
       // Joined or detached into it as the reading says; its accent. D338: loudness is never judged
       // (the subject's level and the reading's dynamics sound, they are not asked of the thumbs).
-      if (askJoin === true) self.styled(legatoNow, at);
+      // D1974: counted for THE MANUAL's lessons, never graded.
+      if (askJoin === true) self.joinAsked("joined", legatoNow);
       // D419 (the audit): DETACHED asked only where the score has no rest already (a free ✓ before).
-      if (askJoin === false && self.joinedAt(i, h.k)) self.styled(!over, at, "DETACHED ✓");
+      if (askJoin === false && self.joinedAt(i, h.k)) self.joinAsked("apart", !over);
       // D338: the accent by time (accent.ts): on time or leaned, the note before let go; held, judged at its end.
       if (ask?.accent) {
         const joinedBefore = self.joinedAt(i, h.k) && pv >= 0 && notes[pv].state === "hit";

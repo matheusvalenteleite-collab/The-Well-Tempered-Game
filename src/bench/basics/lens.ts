@@ -72,8 +72,8 @@ export interface LensStats {
   runs: { ok: number; of: number; notesRight: number; notesOf: number; spreadMs: number | null; badBars?: number[] };
   /** Leaps (a fourth or more) judged: right, and by which thumb. */
   leaps: { ok: number; of: number; left: number; right: number };
-  /** D325's touch inferred and the joins consistent with it. */
-  touch: { style: string | null; ok: number; of: number };
+  /** D325's touch inferred (never judged: D1974). */
+  touch: { style: string | null };
   /** Each note's release word (HELD, SHORT, CLEAN, REST!, HELD · CLEAN), by its index. */
   words: Record<number, string>;
   /** The passage's last note: struck right, and its release word (null: not judged before the passage ended). */
@@ -430,7 +430,7 @@ export class LensTally {
       prep: { pullOffs: this.pullOffs, hammerOns: this.hammerOns, rests: this.rests, letGo: this.letGo, earlyMs: [...this.earlyMs] },
       runs: { ok: this.runEvents.filter((e) => e.ok).length, of: this.runEvents.length, notesRight, notesOf, spreadMs: runOffs.length > 1 ? Math.round(sd(runOffs)) : null, badBars: this.runEvents.filter((e) => !e.ok && ns[e.i]).map((e) => barAt(f, ns[e.i - e.notes + 1]?.on ?? ns[e.i].on)) },
       leaps: { ok: leapEvs.filter((e) => e.ok).length, of: leapEvs.length, left: leapEvs.filter((e) => e.side === "left").length, right: leapEvs.filter((e) => e.side === "right").length },
-      touch: { style: r.art.touch ?? null, ok: r.art.touchOk ?? 0, of: r.art.touchOf ?? 0 },
+      touch: { style: r.art.touch ?? null },
       words: { ...this.words },
       last: { hit: heads.at(-1)?.n.state === "hit", word: heads.length ? (this.words[heads.at(-1)!.i] ?? null) : null },
       per,

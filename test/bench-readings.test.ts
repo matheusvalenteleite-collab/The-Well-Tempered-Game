@@ -94,12 +94,12 @@ test("D272: in play, a subject note detached where the reading says so scores TH
   };
   const apart = run(false);
   const joined = run(true);
-  assert.ok(apart.style.of > 5);
-  assert.ok(apart.style.hit / apart.style.of > 0.9, `detached: ${apart.style.hit}/${apart.style.of}`);
-  assert.ok(apart.earned.reading > 0);
-  assert.equal(joined.style.hit, 0, "joined where it asks detached");
-  assert.equal(joined.earned.articulation, 0, "and no articulation credit there (D325: the mark is what is judged)");
-  assert.ok(apart.earned.articulation > 0, "detached as marked: credited");
-  // D445: the reading's signs counted in TOUCH, and kept apart for the lessons that ask them.
-  assert.ok((apart.results().sheet.signs ?? 0) > 0.9);
+  // D1974: the joins a reading marks are counted (THE MANUAL's lessons ask them), never graded.
+  const by = apart.styleBy.apart;
+  assert.ok(by.of > 5);
+  assert.ok(by.hit / by.of > 0.9, `detached: ${by.hit}/${by.of}`);
+  assert.equal(joined.styleBy.apart.hit, 0, "joined where it asks detached");
+  for (const g of [apart, joined]) assert.deepEqual([g.style.of, g.earned.reading, g.earned.articulation], [0, 0, 0]);
+  assert.ok((apart.results().sheet.signs ?? 0) > 0.9, "the lesson's share of the marks: the joins too");
+  assert.ok((joined.results().sheet.signs ?? 1) < 0.1);
 });

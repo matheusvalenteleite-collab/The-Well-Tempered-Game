@@ -35,13 +35,8 @@ export const TOUCHES: readonly TouchStyle[] = ["LEGATO", "ORDINARY", "DETACHED"]
 export const LEGATO_FROM = 0.9;
 /** …of this or more ORDINARY (Marpurg's ordinary touch), less DETACHED (C. P. E. Bach's half value). */
 export const ORDINARY_FROM = 0.62;
-/** A hold within this of the player's recent median is consistent (MECH.touchTolerance). */
-export const TOUCH_TOLERANCE = 0.15;
-/** The recent holds a touch is inferred from (by kind of note), and how many are taken as they come before judging. */
+/** The recent holds a touch is inferred from (by kind of note) */
 export const TOUCH_WINDOW = 6;
-export const TOUCH_FREE = 2;
-/** Articulation's points: at most this share of the run's (MECH.artCap). */
-export const ART_CAP = 0.3;
 /** D325b's bounds (MECH.agogicShare, breathLateMs, broadenShare). */
 export const AGOGIC_SHARE = 0.15;
 export const BREATH_LATE_MS = 120;
@@ -112,33 +107,14 @@ export class TouchSense {
     const best = TOUCHES.reduce((a, b) => (this.tally[b] > this.tally[a] ? b : a));
     return this.tally[best] ? best : null;
   }
-  /** A hold judged (`raw` the hold as played, before the legato window lifts it): consistent with the player's touch for that kind of note (the first ones are). */
-  judge(cls: number, hold: number, raw = hold, tolerance = MECH.touchTolerance): boolean {
+  /** A hold learnt (`raw` the hold as played, before the legato window lifts it): never judged (D1974). */
+  learn(cls: number, hold: number, raw = hold): void {
     const h = this.holds[cls] ?? (this.holds[cls] = []);
-    let ok = true;
-    if (h.length >= TOUCH_FREE) {
-      const m = median(h.slice(-TOUCH_WINDOW));
-      ok = Math.abs(hold - m) <= tolerance;
-    }
     h.push(hold);
     if (h.length > 4 * TOUCH_WINDOW) h.splice(0, h.length - TOUCH_WINDOW);
-    // The touch shown is the hold as played (a joined note's lifted to LEGATO only for the judging).
+    // The touch shown is the hold as played (a joined note's lifted to LEGATO only for the learning).
     this.tally[touchStyle(raw)]++;
-    return ok;
   }
-}
-
-/** Articulation's bonus on a note's points along a run of `chain` consistent notes (1 the first). */
-export function artBonus(pts: number, chain: number): number {
-  return Math.max(1, Math.round(pts * Math.min(0.25 * chain, 1)));
-}
-
-/** How many of `want` articulation points fit under the cap, the run's points `score` (articulation's `art` among them). */
-export function artRoom(want: number, score: number, art: number, cap = MECH.artCap): number {
-  if (cap >= 1) return want;
-  // art + x <= cap * (score + x)
-  const room = Math.floor((cap * score - art) / (1 - cap));
-  return Math.max(0, Math.min(want, room));
 }
 
 /**

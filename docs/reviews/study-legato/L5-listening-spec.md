@@ -41,7 +41,7 @@ Every row: slide and hand-over are two distinct joins, both right (yes on violin
 
 ## The build (as heard)
 The page's hook (`globalThis.__legatoC` in `src/bench/game/play.ts`, page-only) becomes the game's behaviour, and the hook goes:
-1. **Hand-over = A2 on every instrument** (`cHand` always on): C's soft re-attack, the piano's 0.85 level on a hand-over.
+1. **Hand-over = A2 on every instrument** (`cHand` always on): C's soft re-attack. (Built in D2086, except the organ, whose clip was a harpsichord, and the piano's 0.85, which in the clip lowered every note alike.)
 2. **Slide = B (C's slur) only on the sustaining instruments and the guitar** (bowed strings, voices, winds and brass, guitar). On harpsichord, organ, piano and harp the slide stays exactly today's (T): ornament where it applies, today's ring elsewhere; none of the page's keyboard/harp slide changes (`cSlide` ring times, piano 0.7) ship.
 3. **D1974:** slides and hand-overs are not judged; `slideTaken` (D318) no longer re-grades a slide. If the scoring build (S4) lands first, this is already done by removing the articulation judging; otherwise do it here.
 4. **Test that it is as heard:** re-render the page's clips through the built game code (the page's `legato-render.cjs`, without the hook) and check each matches the clip the owner chose (A2 for hand-overs everywhere; B on sustaining and guitar; T on keyboards and harp) within a small tolerance. Plus the full tier, tsc, build, and both hit-tests.

@@ -87,12 +87,10 @@ function scoreboard(c: CanvasRenderingContext2D, w: number, h: number, g: ProtoG
   }
   // D445: the streak bonus (+10% every 16 right notes in a row, up to +50%) under the score; no COMBO count.
   if (g.streakLevel > 0 && !desk) label(c, `+${g.streakLevel * 10}%`, x, y + 16, g.streakLevel >= 5 ? t.gold : t.shine, 9);
-  const below = 0;
   // D268: the right bar's live sheet: the share of right notes so far, the subject's entries captured, the crowd.
   if (bars) liveSheet(c, w, h, g, t);
   if (!full) return;
-  // D218: the legato chain under way. D445: ORGANO PLENO no longer doubles the points (its light and banner stay).
-  if (g.chain >= 2) label(c, `LEGATO ×${g.chain}`, x, bars ? h * 0.12 + 30 + below : desk ? y + 16 + below : y + 32 + below, LEGATO_INK, 6);
+  // D1974: no LEGATO ×n. D445: ORGANO PLENO no longer doubles the points (its light and banner stay).
   // CON FUOCO: embers rising along the edges while the run lasts.
   if (g.streak >= 24) {
     const now = performance.now() / 1000;

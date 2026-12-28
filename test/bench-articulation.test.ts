@@ -80,10 +80,10 @@ test("D218: the pure rules: the legato bonus grows along a chain (capped); HELD,
   assert.equal(releaseVerdict(200, 20, 0).hold, "none", "too short to judge");
   assert.equal(releaseVerdict(500, 560, 400).rest, "clean");
   assert.equal(releaseVerdict(500, 620, 400).rest, "over", "past 100 ms (a quarter of the rest)");
-  assert.equal(artLine({ legato: 3, legatoOf: 4, chain: 3, held: 1, heldOf: 2, clean: 0, cleanOf: 0 }), "LEGATO 75% (CHAIN 3) · HELD 50%");
+  assert.equal(artLine({ legato: 3, legatoOf: 4, chain: 3, held: 1, heldOf: 2, clean: 0, cleanOf: 0 }), "HELD 50%", "D1974: the joins never named");
 });
 
-test("D218: an overlapped legato run scores more than the same run played detached; the chain grows and resets", () => {
+test("D218: (D1974) an overlapped legato run scores as the same run played detached; the chain grows and resets", () => {
   const g0 = probe();
   const idx = joinedRun(g0, 6);
   const leg = run(phrase(g0, idx, true));
@@ -93,7 +93,8 @@ test("D218: an overlapped legato run scores more than the same run played detach
   assert.equal(leg.art.chain, 5);
   assert.equal(det.art.legato, 0);
   assert.equal(det.art.legatoOf, 5);
-  assert.ok(leg.score > det.score, `legato ${leg.score} > detached ${det.score}`);
+  assert.equal(leg.earned.notes, det.earned.notes);
+  assert.deepEqual([leg.earned.articulation, det.earned.articulation], [0, 0]);
   // The chain counted strike by strike; a detached strike on a joined note breaks it (no slip).
   const evs = phrase(g0, idx, true);
   // The fourth note's strike comes after the third is let go (detached).

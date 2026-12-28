@@ -2097,7 +2097,6 @@ export class ProtoGame {
   chain = 0;
   /** D325: the player's touch, inferred; the run of joins consistent with it (or with the reading's marks). */
   readonly sense = new TouchSense();
-  artChain = 0;
   /** D325b: the strikes PERFECT by expressive time, by grace; agogic delays taken back (the next note not back on the pulse). */
   readonly graces = { agogic: 0, breath: 0, broaden: 0, revoked: 0 };
   /** D325b: an agogic delay waiting for the next strike in its voice to come back on the pulse (its points' PERFECT half, to take back). */
@@ -2824,9 +2823,8 @@ export class ProtoGame {
     if (acc === null) return null;
     const W = PERFORMANCE_WEIGHTS;
     const a = this.art;
-    const byTouch = a.touchOf !== undefined;
-    const tHit = (byTouch ? (a.touchOk ?? 0) : a.legato) + a.held + a.clean + this.style.hit;
-    const tOf = (byTouch ? (a.touchOf ?? 0) : a.legatoOf) + a.heldOf + a.cleanOf + this.style.of;
+    const tHit = a.held + a.clean + this.style.hit;
+    const tOf = a.heldOf + a.cleanOf + this.style.of;
     const paid = this.entries.filter((e) => e.paid !== undefined).map((e) => e.paid as number);
     const parts: [number, number | null][] = [
       [W.notes, acc],
@@ -2969,10 +2967,15 @@ export class ProtoGame {
     return place === undefined ? null : slurRole(this.o.reading, place);
   }
   /** D272: one of the reading's asks judged (met or not). */
+  /** D1974: a join the reading marks, counted for THE MANUAL's lessons alone: no points, no word, no share of the TOUCH. */
+  joinAsked(how: "joined" | "apart", met: boolean) {
+    this.styleBy[how].of++;
+    if (met) this.styleBy[how].hit++;
+  }
   styled(met: boolean, at: number, word?: string) {
     this.style.of++;
     // D359: the same asks by the mark they answer (THE MANUAL's lessons on articulation read them apart).
-    const by = this.styleBy[word === "DETACHED ✓" ? "apart" : word === "ACCENT ✓" ? "accent" : word === "SHORT ✓" ? "short" : "joined"];
+    const by = this.styleBy[word === "SHORT ✓" ? "short" : "accent"];
     by.of++;
     if (met) by.hit++;
     if (!met) return;
