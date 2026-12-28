@@ -54,9 +54,11 @@ Reading and measuring only. **Broad before deep:** everything is listed and labe
 
 **Finished when** every item has a label, or an explicit "could not be checked, because". The later steps are then corrected in the light of it.
 
+**Done 28 December.** Report: `docs/audits/CLEAN-AUDIT.md`. The steps below are corrected by it.
+
 ## Step 3. Say what "finished" means
 
-One page, agreed before any repairs. Proposed minimum:
+One page, agreed before any repairs. It starts from what he already decided on 6 December (D1979–D1988 on branch `claude/rules-controls-review`), above all the two gates: a machine check to enter, his ear for opening sound, speed and voices. Proposed minimum:
 
 - **A piece:** complete; notes checked against a source; ornaments and repeats as the source gives them; a fitting opening sound; a part worth playing; no voice lost or buried; title, number and source shown. Good articulation is a goal beyond the minimum, met first in the important pieces.
 - **A sound:** every voice audible at the written pitch in the pieces that offer it; it plays as its instrument can; he has heard it and kept it.
@@ -66,6 +68,8 @@ One page, agreed before any repairs. Proposed minimum:
 
 - The listening checker first, so that every later listening page passes through it.
 - Then the improvements he accepted by ear before the pause of 7 December, one at a time (named in section 0 of BACKLOG). BACH BRASS's stray low note in Fugue I/6 is found before the balance changes go in.
+- The branches that change notes go in one at a time, each with its data rebuilt: Four Duets, organ ornaments, organ data, Brandenburg 2.
+- The Fantasia BWV 904, which breaks off at bar 74: another source, or withdrawn until there is one.
 - Then whatever else the audit labelled "nearly finished" and he wants.
 - What he heard and did not accept, or never heard, stays out and waits for its sound's turn.
 
@@ -75,6 +79,7 @@ One page, agreed before any repairs. Proposed minimum:
 
 **The trial: the English Suites**, 46 movements in six suites. They suit it because they are alike, have only two to four voices, and lack things most of the hidden pieces lack: their ornaments are still to be checked, and none has a chosen part for the player.
 
+0. **The lost closing bars first.** Six movements of the English Suites (806-9, 807-6, 808-5, 808-6, 810-6, 811-7) and two of Partita 3 end a bar early although the source has it. The fault in the import is found and an automatic check added: last bar and bar count against the source.
 1. **One suite first**, taken through everything: notes, ornaments, repeats, the player's part, opening sound, its place in the menu, fast loading, a try on his phone.
 2. **He plays it** and says whether this is what "finished" should feel like. The standard of step 3 is corrected if not.
 3. **Then the other five**, the same way.
@@ -94,13 +99,14 @@ After the trial, because by then we know where the code gets in the way. One kin
 2. Separate the workshop from the game. The workshop keeps working for him; links to listening pages he still needs are checked first.
 3. Split the main screen's file and give files names that say what they are.
 4. One automatic formatting pass, plus a standing checker for common mistakes.
-5. Tests for the rules that have none.
+5. An error screen, a message when an instrument can't be downloaded, and a screen that stays lit in play. These the player does notice, so he sees them first.
+6. Tests for the rules that have none.
 
-**He sees and hears** nothing new; that is the test.
+**He sees and hears** nothing new, apart from point 5; that is the test.
 
 ## Step 7. The other families, one at a time
 
-The same routine as step 5: repair, check, he hears a small selection, open. One family is closed before the next begins. Proposed order, from the easier to the harder:
+The same routine as step 5, including the check of bar counts: repair, check, he hears a small selection, open. One family is closed before the next begins. Proposed order, from the easier to the harder:
 
 1. French Suites, Partitas and the other suites
 2. Fantasias, fugues, little preludes, duets
@@ -128,7 +134,7 @@ Pieces with an unresolved doubt open plainly marked; known wrong notes are repai
 
 | When | The question |
 |---|---|
-| After step 2 | What may be removed, including the old counterpoint game |
+| After step 2 | What may be removed: the table in `docs/audits/CLEAN-AUDIT.md`, A to G |
 | Step 3 | What "finished" means |
 | Step 5 | Whether the first suite feels finished, on his phone |
 | Step 7 | A small listening selection from each family, and the sounds as they come up |

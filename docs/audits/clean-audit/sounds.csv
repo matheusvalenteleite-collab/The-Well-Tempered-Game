@@ -1,0 +1,29 @@
+sound,pieces it opens,"least clear voice, 3 voices (%)",4 voices (%),5 voices (%),"of 71 pieces with 6+ voices, in how many a voice shares another's instrument",label,open points
+CLASSIC CHIP,12,80,88,63,0,nearly finished,he wants it gentler; version not settled
+GAME BOY,13,87,88,62,71,no fault found (up to five voices),
+HARPSICHORD,194,90,92,81,0,nearly finished,"he wants it less detached, with a nicer room"
+PIANO,10,92,94,90,0,nearly finished,"richer version B2 chosen, on a branch"
+SWITCHED-ON,12,85,94,61,59,no fault found (up to five voices),
+SUPER 16-BIT,162,90,92,68,1,nearly finished,alto 10 dB weaker alone
+SID 64,16,87,91,73,59,no fault found (up to five voices),
+PIPE ORGAN,511,89,92,67,70,nearly finished,more solo stops wanted
+VOCAL SYNTH,8,89,92,67,68,no fault found (up to five voices),
+SOLO VOICES,7,87,92,56,1,no fault found (up to five voices),
+TOMITA,12,93,95,72,71,no fault found (up to five voices),
+STRING CONSORT,5,70,92,34,3,nearly finished,"viola covered in most of its notes with five; he wants second violin, viola and cello distinct"
+BAROQUE BAND,7,73,92,50,10,nearly finished,viola 10 dB weaker alone with five
+ZELENKA TRIO,9,84,92,58,8,nearly finished,"10-11 dB between voices alone; one oboe plus bassoons in 31 of the 48 fugues"
+BACH BRASS,6,74,92,41,5,nearly finished,trumpet and trombone partly covered with five; muddy on a phone; stray low note in Fugue I/6
+JAZZ QUARTET,13,83,94,81,8,nearly finished,to be renamed JAZZ COMBO; saxophone almost never heard
+SALSA,8,87,46,35,2,nearly finished,"second voice (tres) partly covered with four voices, middle voice with five; 13 dB weaker alone"
+CHORINHO,8,85,92,71,38,no fault found (up to five voices),
+ABBEY ROAD,11,87,92,69,20,nearly finished,"rooftop set-up approved, not built"
+BEATLES,0,88,92,56,9,nearly finished,"jangle set-up approved, not built"
+PSYCH,12,80,92,75,44,no fault found (up to five voices),
+BOSSA NOVA,9,83,92,65,8,no fault found (up to five voices),
+BERLIN SCHOOL,15,94,85,64,71,no fault found (up to five voices),
+BERLIN MINIMAL,0,89,84,56,71,nearly finished,"an inner voice partly covered with five; he found one version ""too dirty/distorted""; he wants it to become BERLIN CLUB"
+DETROIT TECHNO,0,88,87,56,71,nearly finished,an inner voice partly covered with five
+MINIMAL,0,92,90,78,71,nearly finished,12-15 dB between voices when each plays alone
+FLUTE & HARP,6,84,92,78,13,no fault found (up to five voices),
+ORCHESTRA & ORGAN,15,88,67,49,8,nearly finished,"viola partly covered with five; notes cut off on phones, repair on a branch"
