@@ -13,7 +13,7 @@ The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it r
 - Step 1, make it safe: done 28 Dec. The mark is branch `claude/mark-clean-start-2026-12-28` (never push to it or delete it); the comparison is `tools/reference/`.
 - Step 2, the full audit: done 28 Dec. docs/audits/CLEAN-AUDIT.md. He accepted its removals table, A to G (D2064); carried out in step 6, not before.
 - Step 3, what "finished" means: done 28 Dec. docs/FINISHED.md, accepted by him (D2067); everything by Bach stays, with a front shelf he chooses (D2065).
-- **Step 4, close what is nearly done: open.** In: the listening checker, BACH BRASS's stray low note (D2069), the four balance changes (D2070), the Four Duets' printed ornaments (D2071), six organ trills and the 7 Dec imports' tempi (D2072, D2073), the Brandenburg 2 trumpet at its real octave (D2075), the two organ fixes (D2078, D2079), the printed dots and slurs in BWV 1052 I and 1056 I and III (D2080; 1056 II waits for his ear). Next: orchestra-organ-steal, then the rest of section 0.A, one at a time. Not deployed yet.
+- **Step 4, close what is nearly done: open.** In: the listening checker, BACH BRASS's stray low note (D2069), the four balance changes (D2070), the Four Duets' printed ornaments (D2071), six organ trills and the 7 Dec imports' tempi (D2072, D2073), the Brandenburg 2 trumpet at its real octave (D2075), the two organ fixes (D2078, D2079), the printed dots and slurs in BWV 1052 I and 1056 I and III (D2080; 1056 II waits for his ear), ORCHESTRA & ORGAN no longer cutting sounding notes on a phone (D2081). Next: piano-layers-release (B2), then the rest of section 0.A, one at a time. Not deployed yet.
 
 **How to work (owner, 28 Dec):** "please don't ask me for permission at all short steps. don't deploy anything so far, keep track of what you're doing but continue working for a longer time before even considering deployment". So: item after item, stop only for his ear or a decision only he can make. In dev and not live: D2069-D2077 and after.
 
@@ -23,7 +23,7 @@ The owner, 7 Dec: "Pause all work on the game for now." Nothing is running. His 
 
 **A. Built and heard by him, not yet in the game** (branches claude/...; merge one at a time with the full tier; no new listening needed unless noted):
 - print-articulation-trial: in (D2080), except BWV 1056 II, whose six slurs were not on his page: a clip for his ear.
-- piano-layers-release: B2 ("I will trust you if you think this is an improvement"; the last session chose B2). orchestra-organ-steal: he asked for "a quick internal check" first, no new page.
+- piano-layers-release: B2 ("I will trust you if you think this is an improvement"; the last session chose B2). orchestra-organ-steal: in (D2081), after the internal check he asked for.
 - harpsichord-strike-variation: he heard it as "subtle improvements but very subtle, almost inaudible"; no explicit yes, so ask before merging.
 - Not accepted as they stand: picker-bass-refit (DETROIT TECHNO, MINIMAL and ORCHESTRA ORGAN fine; BERLIN MINIMAL "too dirty/distorted"; an extension to more sounds stopped half-way), classic-chip-gentler (likes SOFT, wants an in-between, or harshness as something the play changes), guitar-bass-refit (unheard).
 
