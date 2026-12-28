@@ -34,7 +34,7 @@ These are standing rules, useful to know before suggesting anything:
 
 ## State of play
 
-Live now: Book I and II fugues, *The Art of Fugue*, Inventions and Sinfonias, Goldberg Variations, the BASICS guide, sound choices, the pixel worlds. Behind the secret: the 48 preludes (played by hands rather than voices), more Bach, the chorales, and developer tools. Approved but not built: slurred ornaments ("shakes") for each instrument's own way of trilling, and a morph for the crab canon of the *Musical Offering*. Open design questions: a visual redesign of the music box, fewer fermata slowdowns in the chorales, special challenges for the 48 fugues. The site's front page (`index.html`) now simply sends visitors to the game.
+Live now: Book I and II fugues, *The Art of Fugue*, Inventions and Sinfonias, Goldberg Variations, the BASICS guide, sound choices, the pixel worlds. Behind the secret: the 48 preludes (played by hands rather than voices), more Bach, the chorales, and developer tools. Approved but not built: slurred ornaments ("shakes") for each instrument's own way of trilling. Open design questions: a visual redesign of the music box, fewer fermata slowdowns in the chorales, special challenges for the 48 fugues. The site's front page (`index.html`) now simply sends visitors to the game.
 
 ## The people and the shape of the work
 

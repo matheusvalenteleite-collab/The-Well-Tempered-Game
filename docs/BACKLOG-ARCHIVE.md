@@ -166,7 +166,7 @@ All worker sessions were stopped at the owner's request; resume only when the ow
   for the owner's ear; defaults stay off.
 - **Crab canon morph, option A ("the turn"), APPROVED.** The Canons prototype on `claude/crab-proto` (D977,
   `play.html?fm=crab`): each forward segment appears as a contour over its landing and turns back to front as it
-  drops, colour in step. The owner: "I like the crab canon suggestion, build A."
+  drops, colour in step. The owner: "I like the crab canon suggestion, build A." BUILT 28 Dec (D2087).
 - **Retiring FLUTE & HARP and ZELENKA: DROPPED (D1067).** Both stay; PR #499 closed. A player loves ZELENKA TRIO and BACH BRASS.
 - **Prelude II/1's plucked bass line on a sustaining instrument:** an A/B the owner wants to hear ("Maybe yes. Try it out."). Not started.
 - **Strings.** Synthesized strings REJECTED ("I hate the synthesized strings, they're pointless"); STRING CONSORT
