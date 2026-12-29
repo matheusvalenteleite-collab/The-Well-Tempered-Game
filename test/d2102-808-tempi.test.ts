@@ -1,14 +1,14 @@
-/** D2102, D2113, D2116, D2119: the speeds of English Suites 1 to 4 are the medians of the recordings listed in data/tempi/806- to 809-recordings.csv, not numbers from memory. */
+/** D2102, D2113, D2116, D2119, D2122: the speeds of English Suites 1 to 5 are the medians of the recordings listed in data/tempi/806- to 810-recordings.csv, not numbers from memory. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const J = JSON.parse(read("data/tempi/more-bach.json")) as Record<string, { normal: number; median: number }>;
-const rows = ["806", "807", "808", "809"].flatMap((s) => read(`data/tempi/${s}-recordings.csv`).trim().split("\n").slice(1).map((l) => l.split(",")));
+const rows = ["806", "807", "808", "809", "810"].flatMap((s) => read(`data/tempi/${s}-recordings.csv`).trim().split("\n").slice(1).map((l) => l.split(",")));
 
-test("each movement of BWV 806 to 809 opens at the median of its recordings", () => {
-  for (const id of ["bwv806-1", "bwv806-2", "bwv806-3", "bwv806-4", "bwv806-5", "bwv806-6", "bwv806-7", "bwv806-8", "bwv806-10", "bwv807-1", "bwv807-2", "bwv807-3", "bwv807-4", "bwv807-5", "bwv807-7", "bwv808-1", "bwv808-2", "bwv808-3", "bwv808-4", "bwv808-5", "bwv808-7", "bwv809-1", "bwv809-2", "bwv809-3", "bwv809-4", "bwv809-5", "bwv809-7"]) {
+test("each movement of BWV 806 to 810 opens at the median of its recordings", () => {
+  for (const id of ["bwv806-1", "bwv806-2", "bwv806-3", "bwv806-4", "bwv806-5", "bwv806-6", "bwv806-7", "bwv806-8", "bwv806-10", "bwv807-1", "bwv807-2", "bwv807-3", "bwv807-4", "bwv807-5", "bwv807-7", "bwv808-1", "bwv808-2", "bwv808-3", "bwv808-4", "bwv808-5", "bwv808-7", "bwv809-1", "bwv809-2", "bwv809-3", "bwv809-4", "bwv809-5", "bwv809-7", "bwv810-1", "bwv810-2", "bwv810-3", "bwv810-4", "bwv810-5", "bwv810-7"]) {
     const bpm = rows
       .filter((r) => r[0] === id && r[7] === "yes")
       .map((r) => (Number(r[5]) * 60) / (Number(r[4].split(":")[0]) * 60 + Number(r[4].split(":")[1])))

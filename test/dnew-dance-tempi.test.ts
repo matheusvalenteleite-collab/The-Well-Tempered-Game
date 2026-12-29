@@ -13,7 +13,7 @@ const PINS: Record<string, number> = {
   "bwv825-3": 126, "bwv830-3": 96, "bwv829-3": 112, // correntes (3/4, busy 3/8, 3/8)
   "bwv816-4": 120, "bwv811-7": 120, "bwv1006-3": 132, // gavottes (the last a busy one)
   "bwv816-5": 132, "bwv1010-5": 132, // bourrées
-  "bwv810-5": 100, "bwv831-5": 100, // passepieds
+  "bwv831-5": 100, // passepieds (D2122: 810-5 is 94 now, from recordings)
 };
 test("dance defaults are the recording tempi, not lowered by the cap", () => {
   for (const [id, t] of Object.entries(PINS)) {

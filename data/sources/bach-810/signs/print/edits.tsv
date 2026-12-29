@@ -1,0 +1,111 @@
+# English Suite 5 (BWV 810), read by eye from the Bach-Gesellschaft print, Band 13.2, pp. 53-67 (archive.org PDF pages 228-242). 29 December 2026, D1151.
+# Every place where the print differs from the note file (verits99's 778371). This table drives the game's data (tools/touch/print-edits.ts, which explains the columns).
+movement	bar	staff	out	in	sure	note
+bwv810-1	16	R	2.25:A4	2.25:A#4:0.25	y	sharp in print
+bwv810-1	22	L	0.25:C3	0.25:B2:0.25	y	
+bwv810-1	24	R	1.25:E5	1.25:B4:0.25	y	
+bwv810-1	36	L	0:F#3	0:F#3:0.5	y	an eighth in print
+bwv810-1	38	L	0.5..1.25:A3,G#3	0.5:G#3:0.75*W	y	
+bwv810-1	39	R	2..2.75:G5,F#5	2:F#5:0.75*W	y	
+bwv810-1	46	R	1:G4		y	not in print
+bwv810-1	48	R		0:G4:0.5/2	y	printed, missing in the file
+bwv810-1	55	L	2.75:F#3	2.75:E3:0.25	y	
+bwv810-1	67	R	1.25:A5	1.25:F#5:0.25	y	
+bwv810-1	67	L	0.5..1.25:C4,B3	0.5:B3:0.75*W	y	
+bwv810-1	70	R	2..2.75:B4,A4	2:A4:0.75	y	trill written out in the file, no sign in print
+bwv810-1	71	R	2..2.75:D5,C#5	2:C#5:0.75	y	trill written out in the file, no sign in print
+bwv810-1	72	R	2..2.75:F#5,E5	2:E5:0.75	y	trill written out in the file, no sign in print
+bwv810-1	84	L	2.75:C#3	2.75:C3:0.25	y	natural in print
+bwv810-1	93	R	0.5:D4 0.5:F#4 0.5:G#4		y	not in print
+bwv810-1	93	L	1.25:F#3	1.25:F3:0.25	y	natural in print
+bwv810-1	96	R	0.5:E4	0.5:D4:0.25	y	
+bwv810-1	104	R	2..2.75:C5,B4	2:B4:0.75	y	trill written out in the file, no sign in print
+bwv810-1	105	R	2..2.75:F#5,E5	2:E5:0.75*W	y	
+bwv810-1	106	R	2..2.75:B5,A5	2:A5:0.75	y	trill written out in the file, no sign in print
+bwv810-1	129	R	2..3:F#4,E4,C#4	2:F#4:0.25/2 2.25:E4:0.25/2 2.5:F#4:0.25/2 2.75:C#4:0.25/2	y	written twice in the file
+bwv810-1	129	L	0..1.9:A#3,C#4,F#3	0:A#3:0.5/2 0.5:C#4:0.75/2 1.25:C#4:0.25/2 1.5:F#3:0.5/2	y	written twice in the file
+bwv810-1	132	R	2.25:A4	2.25:A#4:0.25	y	sharp in print
+bwv810-1	138	L	0.25:C3	0.25:B2:0.25	y	
+bwv810-1	140	R	1.25:E5	1.25:B4:0.25	y	
+bwv810-1	152	R	0:F#4	0:F#4:0.5	y	an eighth in print
+bwv810-1	152	R	0:D#4	0:D#4:0.5	y	an eighth in print
+bwv810-1	152	L	0:F#3	0:F#3:0.5	y	an eighth in print
+bwv810-1	154	L	0.5..1.25:A3,G#3	0.5:G#3:0.75*W	y	
+bwv810-1	155	R	2..2.75:G5,F#5	2:F#5:0.75*W	y	
+bwv810-2	2	R	3..3.75:E5,D#5	3:D#5:0.75	y	trill written out in the file, no sign in print
+bwv810-2	3	R	2:D5 2.125:C5	2:C5:0.25*W	y	
+bwv810-2	4	R	0:B4 0.125:A4	0:A4:0.25	y	trill written out in the file, no sign in print
+bwv810-2	4	R	2..2.1:F#4	2:F#4:0.25/1	y	one F# in print
+bwv810-2	6	R	3.125..3.75:D#5,E5	3.125:D5:0.125 3.375:D5:0.125 3.5:D#5:0.25*W	y	
+bwv810-2	6	L	3.25:G4	3.25:E4:0.25	y	
+bwv810-2	7	R	1..1.5:B4,A#4	1:A#4:0.5*W	y	
+bwv810-2	7	R	2..2.75:G5,F#5	2:G5:0.75*M	y	
+bwv810-2	8	R	0..0.75:F#5,E5	0:E5:0.75*W	y	
+bwv810-2	8	R	2..2.75:D5,C#5	2:C#5:0.75*W	y	
+bwv810-2	9	R	0..0.75:B4,A#4	0:A#4:0.75*W	y	
+bwv810-2	9	L	2.5:A3	2.5:A#3:0.5	y	sharp in print
+bwv810-2	10	L	1.5:E4	1.5:E#4:0.5	y	sharp in print
+bwv810-2	11	R	1..1.75:E5,D5	1:E5:0.75*M	y	
+bwv810-2	11	R	3..3.75:D5,C#5	3:C#5:0.75*W	y	
+bwv810-2	12	L	0.5:D3	0.5:D#3:0.5	y	sharp in print (both endings)
+bwv810-2	18	R	3.5..4:D5,C5,B4	3.5:C5:0.125*W 3.625:B4:0.125 3.75:C5:0.25	y	
+bwv810-2	20	R	0:G4 0.125:F#4	0:F#4:0.25*W	y	
+bwv810-2	20	R	2:B4 2.125:A4	2:A4:0.25*W	y	
+bwv810-2	20	L	3.75:G3	3.75:A3:0.25	y	
+bwv810-2	21	R	0:D5 0.125:C5	0:C5:0.25*W	y	
+bwv810-2	22	R	0.75:D#5	0.75:D5:0.25	y	natural in print
+bwv810-2	23	R	3..3.75:G5,F#5	3:F#5:0.75*W	y	
+bwv810-3	2	R	4..5.5:F#5,E5	4:E5:1.5*T	y	
+bwv810-3	3	R	2..5.5:E5,F#5,D5,G5	2:E5:1.5 3.5:F#5:0.5 4:F#5:1.5*T	y	
+bwv810-3	4	R	4..5.5:D5,C5	4:C5:1.5*W	y	
+bwv810-3	5	R	4..5.5:A4,G4	4:G4:1.5*T	y	
+bwv810-3	9	R	0..1.5:C5,B4	0:B4:1.5*W	y	
+bwv810-3	9	R	4..5.5:B4,A4	4:A4:1.5*W	y	
+bwv810-3	10	R	2..3.5:E5,D5	2:E5:1.5*M	y	
+bwv810-3	11	R	4..5.5:D5,C#5	4:C#5:1.5	y	trill written out in the file, no sign in print
+bwv810-3	13	R	5..5.75:G5,F#5	5:F#5:0.75*W	y	
+bwv810-3	15	R	0:D5(g)		y	no small note in print
+bwv810-3	15	R	0..2:C5,D5,B4	0:C5:1.5 1.5:D5:0.5	y	turn written out in the file, no sign in print
+bwv810-3	15	R	4..5.5:C5,B4	4:B4:1.5*T	y	
+bwv810-3	17	R	5..5.75:E5,D5	5:D5:0.75*W	y	
+bwv810-3	18	R	2..5.5:D5,C#5	2:C#5:3.5*T	y	
+bwv810-3	19	R	0..5.5:E5,D5	0:D5:5.5*T	y	
+bwv810-3	20	R	4..5.5:D5,C#5	4:C#5:1.5*T	y	
+bwv810-3	20	L	4..5.5:F#3,E3	4:E3:1.5*T	y	
+bwv810-3	22	L	3.5:D#3	3.5:D3:0.5	y	no sharp in print
+bwv810-3	23	R	4..5.5:A4,G4	4:G4:1.5*T	y	
+bwv810-3	25	R	0..1.5:B4,A4	0:A4:1.5*W	y	
+bwv810-3	27	R	0:C#5(g)	0:E5(g)>D#5	y	
+bwv810-3	27	R	4..5.5:G5,F#5	4:F#5:1.5*T	y	
+bwv810-3	27	R	4:D5	4:D#5:2	y	sharp in print
+bwv810-4	1	R	0:G4	0:G4:1	y	a quarter in print
+bwv810-4	2	R	0.5:A4 0.625:G4	0.5:G4:0.25	y	trill written out in the file, no sign in print
+bwv810-4	5	R	1.75:C5	1.75:C#5:0.25	y	sharp in print
+bwv810-4	5	R	2.5:C5	2.5:C#5:0.5	y	sharp in print
+bwv810-4	8	R	0..0.7:D5,C#5,B4	0:C#5:0.25*W/1 0.25:B4:0.25/1 0.5:C#5:0.25/1	y	
+bwv810-4	8	R	2..3:E4,D#4	2:D#4:1*W	y	
+bwv810-4	13	R	2.5:F#5	2.5:F5:0.125	y	natural in print
+bwv810-4	14	R	1.5:E5 1.625:D5	1.5:D5:0.25*W	y	
+bwv810-4	16	R	0.5:D5 0.625:C5	0.5:C5:0.25	y	trill written out in the file, no sign in print
+bwv810-4	16	R	1:B4(g) 1:G#4(g)		y	no small notes in print
+bwv810-4	24	R	0:G4 0.125:F#4	0:F#4:0.25*W	y	
+bwv810-5	11	L	1:E4	1:F#4:0.5	y	
+bwv810-5	13	L	0.5:G4 1:F#4	0.5:F#4:0.5 1:D4:0.5	y	
+bwv810-5	15	R	0.5..1.25:G5,F#5	0.5:F#5:0.75*T	y	
+bwv810-5	21	L	0:C3	0:C#3:0.25	y	sharp in print
+bwv810-5	22	L	0.75:C3	0.75:C#3:0.25	y	sharp in print
+bwv810-5	31	R	0.5..1.25:D5,C#5	0.5:C#5:0.75*T	y	in brackets in the print (an addition of the Bach-Gesellschaft editors)
+bwv810-5	43	L	1:E4	1:F#4:0.5	y	
+bwv810-5	45	L	0.5:G4 1:F#4	0.5:F#4:0.5 1:D4:0.5	y	
+bwv810-5	47	R	0.5..1.25:G5,F#5	0.5:F#5:0.75*T	y	
+bwv810-5	75	L	1:E4	1:F#4:0.5	y	
+bwv810-5	77	L	0.5:G4 1:F#4	0.5:F#4:0.5 1:D4:0.5	y	
+bwv810-5	79	R	0.5..1.25:G5,F#5	0.5:F#5:0.75*T	y	
+bwv810-6	3	L	1..1.5:F#4,E4	1:D#4:0.5*W	y	the file trills E4
+bwv810-6	15	R	0.5..1.25:D#5,C#5	0.5:C#5:0.75*W	y	in brackets in the print (an addition of the Bach-Gesellschaft editors)
+bwv810-7	6	R	0.5:F5	0.5:E#5:0.25	y	same key, print spelling
+bwv810-7	21	L	0..0.1:E4	0:E4:0.5/5	y	one E in print
+bwv810-7	26	L	1:C4	1:C#4:0.25	y	sharp in print
+bwv810-7	41	R	1.25:F4	1.25:E#4:0.25	y	same key, print spelling
+bwv810-7	43	R	0.5..1.25:B4,A#4	0.5:A#4:0.75*W	y	
+bwv810-7	44	L	0..0.1:B2	0:B2:0.5/6	y	one B in print

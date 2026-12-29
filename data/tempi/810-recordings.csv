@@ -1,0 +1,49 @@
+id,performer,instrument,release,duration,quarters,url,used,note
+bwv810-1,Gustav Leonhardt,harpsichord,1985,5:23,468,https://classical.music.apple.com/us/album/1491765533,yes,
+bwv810-2,Gustav Leonhardt,harpsichord,1985,2:26,96,https://classical.music.apple.com/us/album/1491765533,yes,no repeats (by the length)
+bwv810-3,Gustav Leonhardt,harpsichord,1985,1:12,168,https://classical.music.apple.com/us/album/1491765533,yes,no repeats (by the length)
+bwv810-4,Gustav Leonhardt,harpsichord,1985,1:57,72,https://classical.music.apple.com/us/album/1491765533,yes,no repeats (by the length)
+bwv810-5,Gustav Leonhardt,harpsichord,1985,2:19,,https://classical.music.apple.com/us/album/1491765533,no,one track for both Passepieds and the da capo; which repeats are played cannot be told from the length
+bwv810-7,Gustav Leonhardt,harpsichord,1985,1:40,144,https://classical.music.apple.com/us/album/1491765533,yes,no repeats (by the length)
+bwv810-1,Bob van Asperen,harpsichord,1996,5:01,468,https://classical.music.apple.com/us/album/1450941434,yes,
+bwv810-2,Bob van Asperen,harpsichord,1996,4:32,192,https://classical.music.apple.com/us/album/1450941434,yes,
+bwv810-3,Bob van Asperen,harpsichord,1996,1:56,336,https://classical.music.apple.com/us/album/1450941434,yes,
+bwv810-4,Bob van Asperen,harpsichord,1996,3:40,144,https://classical.music.apple.com/us/album/1450941434,yes,
+bwv810-5,Bob van Asperen,harpsichord,1996,3:34,312,https://classical.music.apple.com/us/album/1450941434,yes,three tracks added together
+bwv810-7,Bob van Asperen,harpsichord,1996,3:04,288,https://classical.music.apple.com/us/album/1450941434,yes,
+bwv810-1,Paolo Zanzu,harpsichord,2020,4:30,468,https://classical.music.apple.com/us/album/1502687068,yes,
+bwv810-2,Paolo Zanzu,harpsichord,2020,4:10,192,https://classical.music.apple.com/us/album/1502687068,yes,
+bwv810-3,Paolo Zanzu,harpsichord,2020,2:15,336,https://classical.music.apple.com/us/album/1502687068,yes,
+bwv810-4,Paolo Zanzu,harpsichord,2020,2:53,144,https://classical.music.apple.com/us/album/1502687068,yes,
+bwv810-5,Paolo Zanzu,harpsichord,2020,3:21,312,https://classical.music.apple.com/us/album/1502687068,yes,three tracks added together
+bwv810-7,Paolo Zanzu,harpsichord,2020,2:56,288,https://classical.music.apple.com/us/album/1502687068,yes,
+bwv810-1,Christophe Rousset,harpsichord,2005,4:37,468,https://classical.music.apple.com/us/album/307025241,yes,
+bwv810-2,Christophe Rousset,harpsichord,2005,3:41,192,https://classical.music.apple.com/us/album/307025241,yes,
+bwv810-3,Christophe Rousset,harpsichord,2005,2:03,336,https://classical.music.apple.com/us/album/307025241,yes,
+bwv810-4,Christophe Rousset,harpsichord,2005,3:05,144,https://classical.music.apple.com/us/album/307025241,yes,
+bwv810-5,Christophe Rousset,harpsichord,2005,2:51,312,https://classical.music.apple.com/us/album/307025241,yes,one track for both Passepieds and the da capo
+bwv810-7,Christophe Rousset,harpsichord,2005,2:56,288,https://classical.music.apple.com/us/album/307025241,yes,
+bwv810-1,Richard Egarr,harpsichord,2013,5:27,468,https://classical.music.apple.com/us/album/1610937634,yes,
+bwv810-2,Richard Egarr,harpsichord,2013,4:23,192,https://classical.music.apple.com/us/album/1610937634,yes,
+bwv810-3,Richard Egarr,harpsichord,2013,2:28,336,https://classical.music.apple.com/us/album/1610937634,yes,
+bwv810-4,Richard Egarr,harpsichord,2013,2:57,144,https://classical.music.apple.com/us/album/1610937634,yes,
+bwv810-5,Richard Egarr,harpsichord,2013,1:29,120,https://classical.music.apple.com/us/album/1610937634,yes,Passepied I alone
+bwv810-7,Richard Egarr,harpsichord,2013,3:36,288,https://classical.music.apple.com/us/album/1610937634,yes,
+bwv810-1,Andras Schiff,piano,1988,5:51,468,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv810-2,Andras Schiff,piano,1988,3:27,192,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv810-3,Andras Schiff,piano,1988,1:59,336,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv810-4,Andras Schiff,piano,1988,3:33,144,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv810-5,Andras Schiff,piano,1988,3:19,312,https://classical.music.apple.com/us/album/1452180392,yes,one track for both Passepieds and the da capo
+bwv810-7,Andras Schiff,piano,1988,3:18,288,https://classical.music.apple.com/us/album/1452180392,yes,
+bwv810-1,Angela Hewitt,piano,2003,4:37,468,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv810-2,Angela Hewitt,piano,2003,4:19,192,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv810-3,Angela Hewitt,piano,2003,2:31,336,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv810-4,Angela Hewitt,piano,2003,3:02,144,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv810-5,Angela Hewitt,piano,2003,3:20,312,https://classical.music.apple.com/us/album/1721139713,yes,one track for both Passepieds and the da capo
+bwv810-7,Angela Hewitt,piano,2003,2:46,288,https://classical.music.apple.com/us/album/1721139713,yes,
+bwv810-1,Glenn Gould,piano,1971,4:44,468,https://classical.music.apple.com/us/album/557250210,yes,
+bwv810-2,Glenn Gould,piano,1971,2:58,,https://classical.music.apple.com/us/album/557250210,no,which repeats are played cannot be told from the length
+bwv810-3,Glenn Gould,piano,1971,1:51,,https://classical.music.apple.com/us/album/557250210,no,which repeats are played cannot be told from the length
+bwv810-4,Glenn Gould,piano,1971,1:59,,https://classical.music.apple.com/us/album/557250210,no,which repeats are played cannot be told from the length
+bwv810-5,Glenn Gould,piano,1971,1:07,120,https://classical.music.apple.com/us/album/557250210,yes,Passepied I alone
+bwv810-7,Glenn Gould,piano,1971,2:05,,https://classical.music.apple.com/us/album/557250210,no,which repeats are played cannot be told from the length

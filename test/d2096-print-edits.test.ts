@@ -1,5 +1,5 @@
 /**
- * D2096, D2112, D2114, D2117: English Suites 1 to 4 (BWV 806 to 809) as the print has them. Every reading in data/sources/bach-80x/signs/print/edits.tsv is in the game's own
+ * D2096, D2112, D2114, D2117, D2120: English Suites 1 to 5 (BWV 806 to 810) as the print has them. Every reading in data/sources/bach-80x/signs/print/edits.tsv is in the game's own
  * data: the note the print has is there, the ornament sign is on it, its neighbour notes are the ones the note file wrote out, and the
  * notes the file wrote out for an ornament are gone. And the reader stops at anything that does not fit.
  */
@@ -21,7 +21,7 @@ const all = JSON.parse(readFileSync(new URL("../data/touch/more-bach.json", impo
  * Gigue 21 and 22, naturals the print sets over the signs.
  */
 const FILE_NATURAL = new Set(["bwv806-1:13:3:E#2:1.5*M", "bwv806-4:16:4:B4:1.5*M", "bwv806-5:11:4:A5:1.5*UR", "bwv806-6:6:4:C#5:1.5*W", "bwv806-7:13:2:F#3:1*W", "bwv806-10:21:2:F#5:0.75*w", "bwv806-10:22:2:B3:0.75*w", "bwv807-2:8:2:E3:1.25*M", "bwv807-7:54:1.5:E4:0.5*W", "bwv807-7:128:1.5:E4:0.5*W"]);
-const SECOND: Record<string, { in: string; after: number }> = { "bwv806-9": { in: "bwv806-8", after: 48 }, "bwv807-6": { in: "bwv807-5", after: 56 }, "bwv808-6": { in: "bwv808-5", after: 34 }, "bwv809-6": { in: "bwv809-5", after: 32 } };
+const SECOND: Record<string, { in: string; after: number }> = { "bwv806-9": { in: "bwv806-8", after: 48 }, "bwv807-6": { in: "bwv807-5", after: 56 }, "bwv808-6": { in: "bwv808-5", after: 34 }, "bwv809-6": { in: "bwv809-5", after: 32 }, "bwv810-6": { in: "bwv810-5", after: 80 } };
 const placeOf = (r: { id: string; bar: number }) => {
   const second = SECOND[r.id];
   const f = all.find((x) => x.id === (second?.in ?? r.id))!;
@@ -30,7 +30,7 @@ const placeOf = (r: { id: string; bar: number }) => {
 };
 const notesOf = (f: TouchFugue) => [...f.voices.flat(), ...(f.bandVoices ?? []).filter((b) => !b.as).flatMap((b) => b.notes)];
 
-for (const [bwv, count] of [["806", 209], ["807", 70], ["808", 75], ["809", 119]] as const) {
+for (const [bwv, count] of [["806", 209], ["807", 70], ["808", 75], ["809", 119], ["810", 48]] as const) {
 const rows = readPrintEdits(text(bwv));
 test(`BWV ${bwv}: every note and sign the table puts in is in the game`, () => {
   let notes = 0;
