@@ -1996,6 +1996,7 @@ const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
   "bwv811-5": [{ repeat: 0, use: 367, of: 375 }, { repeat: 1, use: 391, of: 407 }],
   "bwv811-6": [{ repeat: 0, use: 416, of: 424 }],
   "bwv811-7": [{ repeat: 0, use: 481, of: 489 }, { repeat: 1, use: 505, of: 521 }],
+  "bwv812-4": [{ repeat: 0, use: 156, of: 164 }],
 };
 /**
  * D2103: the line a movement offers the player first, where the easiest line (voice-ease.ts) may be a filling one: the tune. The Gigue too, though
@@ -2024,7 +2025,7 @@ const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   xmlPrint: true,
   ...(r.pickup ? { xmlPickup: true as const } : {}),
   xmlRanges: r.ranges,
-  ...(r.meter ?? (r.id === "bwv811-4" ? "3/2" /* D2123: the print; the file marks 6/4 */ : "") ? { xmlMeter: r.meter ?? "3/2" } : {}),
+  ...(r.meter ?? (r.id === "bwv811-4" || r.id === "bwv812-2" ? "3/2" /* D2123, D2126: the print; the file marks 6/4 */ : "") ? { xmlMeter: r.meter ?? "3/2" } : {}),
   ...(SUITE_SPLIT[r.id] ? { xmlVoiceMap: `${r.id}-voices.json` } : { xmlVoices: r.voices }),
   keepOrnaments: true,
   ...(existsSync(`${SRC}bach-${r.bwv}/signs/print/edits.tsv`) ? { printEdits: true as const, bandOrnaments: true as const } : {}),
