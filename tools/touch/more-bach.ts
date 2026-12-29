@@ -1940,6 +1940,17 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv810-5": [[16, 0, "e", "perfect"], [32, 0, "b", "perfect"], [48, 0, "e", "perfect"], [56, 0, "e", "half"], [64, 0, "G", "perfect"], [80, 0, "e", "perfect"]],
   "bwv810-6": [[8, 0, "E", "imperfect"], [16, 0, "B", "perfect"], [24, 0, "E", "perfect"]],
   "bwv810-7": [[44, 0, "b", "perfect"], [74, 0, "G", "imperfect"], [92, 0, "E", "perfect"]],
+  // English Suite 6 (D2124). The Prelude: the slow opening's close in A minor and its half close, then the fast part's full closes; the theme comes back after the half close at bar 147.
+  "bwv811-1": [[11, 0, "a", "imperfect"], [38, 0, "d", "half"], [48, 0, "F", "perfect"], [57, 0, "C", "perfect"], [86, 0, "d", "perfect"], [110, 0, "a", "imperfect"], [113, 0, "A", "perfect"], [143, 0, "g", "perfect"], [147, 0, "d", "half"], [157, 0, "F", "perfect"], [166, 0, "C", "perfect"], [195, 0, "d", "perfect"]],
+  "bwv811-2": [[4, 2, "F", "imperfect"], [12, 0, "A", "perfect"], [24, 0, "d", "perfect"]],
+  "bwv811-3": [[10, 0, "F", "perfect"], [16, 0, "A", "perfect"], [21, 0, "g", "perfect"], [26, 0, "Bb", "perfect"], [32, 0, "d", "perfect"]],
+  "bwv811-4": [[8, 0, "d", "half"], [16, 0, "F", "perfect"], [24, 0, "d", "perfect"]],
+  "bwv811-5": [[8, 0, "d", "half"], [16, 0, "F", "imperfect"], [24, 0, "d", "perfect"]],
+  "bwv811-6": [[8, 0, "d", "half"], [20, 0, "g", "perfect"], [24, 0, "d", "half"], [32, 0, "d", "perfect"]],
+  // Gavotte II stands over a held D throughout; its closes are the upper voices'.
+  "bwv811-7": [[8, 0, "D", "imperfect"], [12, 0, "G", "imperfect"], [16, 0, "D", "half"], [24, 0, "D", "perfect"]],
+  // The Gigue's two halves close without the bass's step from fifth to first: the first over a held A, the last on the raised leading note.
+  "bwv811-8": [[24, 2.25, "A", "imperfect"], [56, 2.25, "D", "imperfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -1982,6 +1993,9 @@ const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
   "bwv809-5": [{ repeat: 0, use: 264, of: 280 }, { repeat: 1, use: 296, of: 312 }],
   "bwv809-6": [{ repeat: 0, use: 320, of: 328 }, { repeat: 1, use: 352, of: 376 }],
   "bwv810-2": [{ repeat: 0, use: 169, of: 181 }],
+  "bwv811-5": [{ repeat: 0, use: 367, of: 375 }, { repeat: 1, use: 391, of: 407 }],
+  "bwv811-6": [{ repeat: 0, use: 416, of: 424 }],
+  "bwv811-7": [{ repeat: 0, use: 481, of: 489 }, { repeat: 1, use: 505, of: 521 }],
 };
 /**
  * D2103: the line a movement offers the player first, where the easiest line (voice-ease.ts) may be a filling one: the tune. The Gigue too, though
@@ -1991,7 +2005,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv807-1": 0, "bwv807-2": 0, "bwv807-3": 0, "bwv807-4": 0, "bwv807-5": 0, "bwv807-7": 0,
   "bwv808-1": 0, "bwv808-2": 0, "bwv808-3": 0, "bwv808-4": 0, "bwv808-5": 0, "bwv808-7": 0,
   "bwv809-1": 0, "bwv809-2": 0, "bwv809-3": 0, "bwv809-4": 0, "bwv809-5": 0, "bwv809-7": 0,
-  "bwv810-1": 0, "bwv810-2": 0, "bwv810-3": 0, "bwv810-4": 0, "bwv810-5": 0, "bwv810-7": 0 };
+  "bwv810-1": 0, "bwv810-2": 0, "bwv810-3": 0, "bwv810-4": 0, "bwv810-5": 0, "bwv810-7": 0,
+  "bwv811-1": 0, "bwv811-2": 0, "bwv811-3": 0, "bwv811-4": 0, "bwv811-5": 0, "bwv811-6": 0, "bwv811-8": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -2009,7 +2024,7 @@ const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   xmlPrint: true,
   ...(r.pickup ? { xmlPickup: true as const } : {}),
   xmlRanges: r.ranges,
-  ...(r.meter ? { xmlMeter: r.meter } : {}),
+  ...(r.meter ?? (r.id === "bwv811-4" ? "3/2" /* D2123: the print; the file marks 6/4 */ : "") ? { xmlMeter: r.meter ?? "3/2" } : {}),
   ...(SUITE_SPLIT[r.id] ? { xmlVoiceMap: `${r.id}-voices.json` } : { xmlVoices: r.voices }),
   keepOrnaments: true,
   ...(existsSync(`${SRC}bach-${r.bwv}/signs/print/edits.tsv`) ? { printEdits: true as const, bandOrnaments: true as const } : {}),
@@ -4291,7 +4306,8 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
   if (s.xmlSplice) {
     if (s.signsFrom) throw new Error(`${s.id}: a first ending with signs put in from a second file`);
     const [use, of] = [x.measures[s.xmlSplice.use - 1].on, x.measures[s.xmlSplice.of - 1].on];
-    const span = (x.measures[s.xmlSplice.of]?.on ?? x.length) - of - s.xmlSplice.upbeat;
+    const whole = (x.measures[s.xmlSplice.of]?.on ?? x.length) - of;
+    const span = whole > s.xmlSplice.upbeat ? whole - s.xmlSplice.upbeat : whole; // D2123: a last bar the file writes short, without the upbeat it gives back
     const kept = (on: number) => on < of || on >= of + span;
     const lent = (on: number) => on >= use && on < use + span;
     const notes = part.filter((n) => lent(n[0])).map((n) => {
@@ -4313,7 +4329,8 @@ function readXmlRanges(s: Spec, x: XmlScore): Read {
       if (!i) throw new Error(`${s.id}: print edits name bar ${n}, which the movement does not have`);
       return { on: x.measures[i - 1].on, end: x.measures[i]?.on ?? x.length };
     };
-    const e = applyPrintEdits(readPrintEdits(readFileSync(`${SRC}${s.dir}/signs/print/edits.tsv`, "utf8")).filter((r) => r.id === s.id), part, graces, barAt, TPQ);
+    const e = applyPrintEdits(readPrintEdits(readFileSync(`${SRC}${s.dir}/signs/print/edits.tsv`, "utf8")).filter((r) => r.id === s.id
+      && !(r.note.startsWith("second ending only") && s.xmlSplice && barAt(r.bar).on === x.measures[s.xmlSplice.of - 1].on)), part, graces, barAt, TPQ);
     for (const n of e.made) partOf.set(n, keptParts[0]);
     fileSigns = fileSigns.filter((o) => ![...e.gone].some((n) => n[0] === o.on && n[2] === o.pitch && n[3] === o.staff && n[4] === o.voice));
     part = e.notes;
@@ -5582,6 +5599,14 @@ const DA_CAPO: Readonly<Record<string, { second: string; title: string; short: s
     lines: [{ name: "Right hand", of: [0, 0] }, { name: "Middle voice", of: [null, 1] }, { name: "Left hand", of: [1, 2] }],
     playable: [0, 2],
     sections: ["PASSEPIED I", "PASSEPIED II", "PASSEPIED I AGAIN"],
+  },
+  "bwv811-6": {
+    second: "bwv811-7",
+    title: "English Suite No. 6 in D minor, Gavottes I and II",
+    short: "GAVOTTES I, II",
+    lines: [{ name: "Soprano", of: [0, 0] }, { name: "Middle voice", of: [1, null] }, { name: "Bass", of: [2, 1] }],
+    playable: [0, 1, 2],
+    sections: ["GAVOTTE I", "GAVOTTE II", "GAVOTTE I AGAIN"],
   },
 };
 /** D2100: the specs that are no piece of their own: a dance joined to the one before it. By the second dance's id, the first's. */

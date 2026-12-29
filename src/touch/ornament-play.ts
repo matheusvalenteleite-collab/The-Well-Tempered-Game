@@ -398,6 +398,9 @@ export function contextSteps(f: TouchFugue, on: number, midi: number, signs = ""
   return up === 1 || up === 2 ? { stepAbove: () => up, stepBelow: read.stepBelow } : read;
 }
 
+/** D2123: a trill whose upper note the print marks a whole step above, where the bar before it and the signature say a half: 811's Gigue 30, B natural over A (the natural stands by the sign). */
+const WHOLE_ABOVE = new Set(["bwv811-8:167040"]);
+
 function readSteps(f: TouchFugue, on: number, midi: number, signs: string): { stepAbove(m: number): number; stepBelow(m: number): number } {
   const sig = keySteps(signature(signatureKeyAt(f, on)));
   let step: number | null = null;
@@ -414,6 +417,7 @@ function readSteps(f: TouchFugue, on: number, midi: number, signs: string): { st
     const letter = ((((step as number) + dir) % 7) + 7) % 7;
     const dist = (pc: number) => (dir > 0 ? (pc - pcOf(midi) + 12) % 12 : (pcOf(midi) - pc + 12) % 12);
     if (byHand && (dir > 0 ? /[tw]/ : /m/).test(signs)) return 1;
+    if (dir > 0 && WHOLE_ABOVE.has(`${f.id}:${on}`)) return 2;
     let best: [number, number] | null = null;
     for (const v of f.voices) for (const n of v) if (n[0] >= barOn && n[0] <= on && (((n[3] % 7) + 7) % 7) === letter && !(n[0] === on && n[2] === midi) && (!best || n[0] >= best[0])) best = [n[0], pcOf(n[2])];
     if (best && (dist(best[1]) === 1 || dist(best[1]) === 2)) return dist(best[1]);

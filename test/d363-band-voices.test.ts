@@ -87,11 +87,11 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv808-1": [0, 1, 2, 3],
   // D1733: the chordal dances (FS5 rule): inner chord tones band-only
   "bwv809-4": [0, 1, 2, 3],
-  "bwv811-4": [1, 2, 3],
+  "bwv811-4": [1],
   "bwv809-2": [0, 1, 2, 2], // D2110: as printed
   "bwv807-4": [1, 2, 3],
   "bwv828-3": [0, 1, 2],
-  "bwv811-2": [0, 1, 2],
+  "bwv811-2": [0, 1, 2, 2],
   "bwv812-1": [0, 1, 2],
   "bwv815-3": [0, 1, 2],
   "bwv827-2": [0, 1, 2],
@@ -107,7 +107,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv806-3": [0, 1, 2, 2],
   "bwv826-3": [0, 1, 2],
   "bwv830-5": [0, 1, 2, 3],
-  "bwv811-5": [0, 1, 2, 3],
+  "bwv811-5": [1, 2],
   "bwv806-2": [0, 1, 2, 3, 3],
   "bwv806-7": [0, 1, 2],
   "bwv813-3": [1],
@@ -119,7 +119,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv808-4": [0, 1, 2, 3],
   "bwv812-4": [1],
   "bwv825-6": [2],
-  "bwv811-6": [0, 1],
+
   "bwv808-5": [0], // D2095, D2100: Gavotte II's real last bar has a chord
   "bwv812-3": [0, 1, 2, 3],
   // D2011: the re-split pieces (tools/touch/voice-resplit.ts) and BWV 827 Menuet/Gigue 6: twins and chord tones on a line's own voice.
@@ -138,9 +138,9 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv810-2": [1, 2],
   "bwv810-3": [1, 2],
   "bwv810-7": [1, 2],
-  "bwv811-1": [0, 1],
-  "bwv811-3": [0, 1],
-  "bwv811-8": [0, 1],
+  "bwv811-1": [1, 2, 2],
+  "bwv811-3": [1, 0, 2],
+  "bwv811-8": [1, 2],
   "bwv812-6": [2],
   "bwv813-2": [0],
   "bwv814-1": [0, 1],
@@ -256,7 +256,7 @@ const WITH_BAND: Record<string, number[]> = {
   bwv651: [0, 1], bwv652: [1], bwv653: [1, 3], bwv655: [1], bwv656: [1, 2], bwv657: [2], bwv658: [2], bwv659: [2], bwv660: [2], bwv662: [2], bwv663: [0, 1, 2], bwv664: [1, 2], bwv665: [1, 3], bwv666: [2, 3], bwv668: [1],
 };
 // D1733: the chordal dances (FS5 rule) keep lockstep inner chord tones as band-only notes of lines no one may take (decided per piece, D1733): those always sound.
-const DANCES = new Set(["bwv810-2", "bwv810-3", "bwv810-4" /* D2120: likewise */, "bwv806-1", "bwv806-2", "bwv806-4", "bwv806-5", "bwv806-6", "bwv806-7" /* D2117: likewise */, "bwv807-1", "bwv807-2", "bwv807-3", "bwv807-5" /* D2114: likewise */, "bwv809-3", "bwv809-7" /* D2110: likewise */, "bwv808-3" /* D2104: its middle voice as printed is too thin to offer */, "bwv809-4", "bwv811-4", "bwv809-2", "bwv807-4", "bwv828-3", "bwv811-2", "bwv812-1", "bwv815-3", "bwv827-2", "bwv813-1", "bwv828-6", "bwv825-1", "bwv827-4", "bwv815-1", "bwv812-2", "bwv806-4", "bwv828-2", "bwv829-4", "bwv806-3", "bwv826-3", "bwv830-5", "bwv811-5", "bwv806-2", "bwv806-7", "bwv813-3", "bwv817-4", "bwv817-3", "bwv812-5", "bwv810-4", "bwv814-6", "bwv814-3", "bwv808-4", "bwv808-5", "bwv812-4", "bwv825-6", "bwv811-6", "bwv807-6", "bwv812-3"]);
+const DANCES = new Set(["bwv811-3" /* D2123: likewise */, "bwv810-2", "bwv810-3", "bwv810-4" /* D2120: likewise */, "bwv806-1", "bwv806-2", "bwv806-4", "bwv806-5", "bwv806-6", "bwv806-7" /* D2117: likewise */, "bwv807-1", "bwv807-2", "bwv807-3", "bwv807-5" /* D2114: likewise */, "bwv809-3", "bwv809-7" /* D2110: likewise */, "bwv808-3" /* D2104: its middle voice as printed is too thin to offer */, "bwv809-4", "bwv811-4", "bwv809-2", "bwv807-4", "bwv828-3", "bwv811-2", "bwv812-1", "bwv815-3", "bwv827-2", "bwv813-1", "bwv828-6", "bwv825-1", "bwv827-4", "bwv815-1", "bwv812-2", "bwv806-4", "bwv828-2", "bwv829-4", "bwv806-3", "bwv826-3", "bwv830-5", "bwv811-5", "bwv806-2", "bwv806-7", "bwv813-3", "bwv817-4", "bwv817-3", "bwv812-5", "bwv810-4", "bwv814-6", "bwv814-3", "bwv808-4", "bwv808-5", "bwv812-4", "bwv825-6", "bwv811-6", "bwv807-6", "bwv812-3"]);
 const ALL = [...PIECES, ...MORE_BACH];
 const overlaps = (ns: TouchNote[]) => ns.some((n, i) => ns.some((m, j) => i !== j && m[0] < n[0] && n[0] < m[0] + m[1]));
 

@@ -741,5 +741,28 @@
    0,
    2
   ]
+ },
+ "bwv811-1": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   1,
+   2
+  ]
+ },
+ "bwv811-3": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
  }
 }

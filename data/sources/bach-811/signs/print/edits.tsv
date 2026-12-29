@@ -1,0 +1,312 @@
+# English Suite 6 (BWV 811), read by eye from the Bach-Gesellschaft print, Band 13.2, pp. 68-86 (archive.org PDF pages 243-261). 29 December 2026, D1151.
+# Every place where the print differs from the note file (verits99's 779796). This table drives the game's data (tools/touch/print-edits.ts, which explains the columns).
+movement	bar	staff	out	in	sure	note
+bwv811-1	6	R	1.5..3:F5,E5	1.5:F5:1.5*M	y	
+bwv811-1	7	R	0..4.5:G5,F5	0:F5:9.5*T/1	y	one trill to the first eighth of bar 9
+bwv811-1	8	R	0..4.5:G5,F5		y	
+bwv811-1	9	R	0..0.5:G5,F5		y	
+bwv811-1	13	R	1.5:B4	1.5:B4:3	y	
+bwv811-1	14	R		0:B4:1/1	y	
+bwv811-1	15	L		0:A3:1.5/6	y	missing in the file
+bwv811-1	20	R	1..1.1:A3	1:A3:0.5/1	y	written twice in the file
+bwv811-1	23	R	0..0.1:B3	0:Bb3:0.5/1 0:Bb3:1.5/2	y	
+bwv811-1	24	R	0:C4	0:C4:0.5*W	y	
+bwv811-1	24	R	1.5..3:C5,B4	1.5:C5:1.5*W	y	
+bwv811-1	24	L	0:A2 1.75:B2 2:C3 2.25:D3 2.5:E3 3:G2 3.5:B2 4:E3	0:A2:1.5 2:A2:0.25 2.25:Bb2:0.25 2.5:C3:0.25 2.75:D3:0.25 3:Eb3:0.5 3.5:C3:0.5 4:A2:0.5	y	
+bwv811-1	25	R	0..4.5:D5,C5	0:C5:5.5*T/1	y	one trill to the second eighth of bar 26
+bwv811-1	25	L	1..4.5:C3,E3,F#3,G3,D#3	1:D3:0.5 1.5:F#3:0.5 2:A3:0.5 2.5:C4:0.5 3:Eb4:0.5 3.5:D4:0.5 4:C4:0.5	y	
+bwv811-1	26	R	0..1.5:D5,C5		y	
+bwv811-1	26	R	2.5:D#5	2.5:Eb5:0.5/1	y	same key, spelled as in print
+bwv811-1	27	R	1.5..3:Bb5,A5	1.5:Bb5:1.5*M	y	
+bwv811-1	28	R	0..4.5:C6,Bb5	0:Bb5:5*T/1	y	one trill to the first eighth of bar 29
+bwv811-1	29	R	0..0.5:C6,Bb5		y	
+bwv811-1	33	L	0:Cb3	0:B2:1.5/5	y	same key, spelled as in print
+bwv811-1	34	R	0..4.5:D5,C#5,E5	0:C#5:3*W 3:D5:1.75*TR	y	
+bwv811-1	35	R	0..0.25:E5,D5		y	tied from the bar before
+bwv811-1	35	R	1.5..4.5:F5,G#5,A5	1.5:G#5:3*DR	y	
+bwv811-1	37	R	1.25:C#5 1.5:E5 1.625:D5 1.75:E5 1.875:D5 2:E5 2.125:D5 2.25:E5 2.375:D5 2.5:E5 2.625:D5 2.75:E5 2.875:D5 3:E5 3.125:D5 3.25:E5 3.375:D5 3.5:E5 3.625:D5 3.75:E5 3.875:D5	1.25:C5:0.125 1.5:D5:2.5*T	y	
+bwv811-1	39	R	0:D4 2:D4	0:D4:2.5	y	one note in print (tied)
+bwv811-1	39	L	4:F3	4:F#3:0.5/5	y	
+bwv811-1	47	R	1.5:F4 2.5:G4	1.5:F4:1.5	y	one note in print (tied)
+bwv811-1	47	R	1.5:C4 2.5:D4	1.5:C4:1.5	y	one note in print (tied)
+bwv811-1	47	R	3..4.125:A4,G4	3:G4:1.125*W	y	
+bwv811-1	49	L	0:A3 1.5:A3	0:A3:2.25	y	one note in print (tied)
+bwv811-1	49	L	0:F3 1.5:F3	0:F3:1.75	y	one note in print (tied)
+bwv811-1	50	R	0:C5 3:C5	0:C5:8.5	y	one note in print (tied)
+bwv811-1	50	L	1.75..1.8:G3	1.75:G3:0.5/5	y	written twice in the file
+bwv811-1	55	R	3.25:B4	3.25:A4:0.25/1	y	
+bwv811-1	55	R	3.5:C5	3.5:B4:0.25/1	y	
+bwv811-1	55	R	3.75:E5	3.75:Eb5:0.25/1	y	
+bwv811-1	56	R	1.5:D#4	1.5:Eb4:0.25/1	y	same key, spelled as in print
+bwv811-1	56	L	2.5:G3	2.5:A3:0.5/6	y	
+bwv811-1	56	L	0:Bb3	0:B3:0.5/6	y	
+bwv811-1	68	R	0:A4	0:C5:0.25/5	y	
+bwv811-1	71	R	2.5:G4	2.5:F4:0.25/1	y	
+bwv811-1	71	R	2.75:F4	2.75:E4:0.25/1	y	
+bwv811-1	77	L	3:C3	3:C#3:0.25/5	y	
+bwv811-1	77	L	4:C3	4:C#3:0.25/5	y	
+bwv811-1	77	L	4.25:Bb2	4.25:B2:0.25/5	y	
+bwv811-1	78	R	3.5:A#4	3.5:Bb4:0.25/1	y	same key, spelled as in print
+bwv811-1	78	R	4:A#4	4:Bb4:0.25/1	y	same key, spelled as in print
+bwv811-1	79	R	0.75:E#4	0.75:F4:0.25/1	y	same key, spelled as in print
+bwv811-1	79	R	1.75:A#4	1.75:Bb4:0.25/1	y	same key, spelled as in print
+bwv811-1	79	R	2.75:A#4	2.75:Bb4:0.25/1	y	same key, spelled as in print
+bwv811-1	82	R	2.5:E4	2.5:F4:0.25/1	y	
+bwv811-1	82	L	0:Ab2	0:G#2:1.5/5	y	same key, spelled as in print
+bwv811-1	83	L	4:C3	4:C#3:0.5/5	y	
+bwv811-1	89	R	3:B4	3:Bb4:0.25/1	y	
+bwv811-1	89	R	4.25:B4	4.25:Bb4:0.25/1	y	
+bwv811-1	92	L	2.75:G#3	2.75:G3:0.25/5	y	
+bwv811-1	103	L		0:G3:1/6 1:G3:.5/6 1.5:F3:1.5/6 3:E3:1/6 4:E3:.5/6	y	the tenor is missing in the file
+bwv811-1	106	R	2.25:F4	2.25:D4:0.25/1	y	
+bwv811-1	106	R	2.5:G4	2.5:E4:0.25/1	y	
+bwv811-1	106	R	2.75:A4	2.75:F4:0.25/1	y	
+bwv811-1	108	R	2.5..3.1:E4	2.5:E4:.5/1 2.5:E4:2/2	y	one note in print (tied)
+bwv811-1	108	L	0.5..1.5:A3,G3,F3,E3	0.5:B3:0.25 0.75:A3:0.25 1:G3:0.25 1.25:F3:0.25	y	
+bwv811-1	109	R	2:Bb3	2:B3:0.25/1	y	
+bwv811-1	109	R		2.5:D4:.5/2 3:D4:.5/2 3.5:C4:.5/2 4:B3:.5/2	y	missing in the file
+bwv811-1	109	L	3:G#3	3:G#3:1	y	
+bwv811-1	111	L	0:Ab2	0:G#2:0.25/5	y	same key, spelled as in print
+bwv811-1	112	L	3..3.1:E3	3:E3:1.5/5	y	written twice in the file
+bwv811-1	113	R	0:C#4	0:C#4:.25/1 .25:A3:.25/1	y	
+bwv811-1	114	L	4:C3	4:C#3:0.5/5	y	
+bwv811-1	115	L	0:A2	0:D3:0.5/6	y	D in print
+bwv811-1	115	L	0.5:A2	0.5:D3:0.5/6	y	D in print
+bwv811-1	115	L	1:A2	1:D3:0.5/6	y	D in print
+bwv811-1	115	L	1.5:A2	1.5:D3:0.5/6	y	D in print
+bwv811-1	115	L	2:A2	2:D3:0.5/6	y	D in print
+bwv811-1	115	L	2.5:A2	2.5:D3:0.5/6	y	D in print
+bwv811-1	115	L	3:A2	3:D3:0.5/6	y	D in print
+bwv811-1	115	L	3.5:A2	3.5:D3:0.5/6	y	D in print
+bwv811-1	115	L	4:A2	4:D3:0.5/6	y	D in print
+bwv811-1	119	R	0:E4	0:Eb4:1/5	y	
+bwv811-1	119	R	0:G4 1.5:G4	0:G4:2.5	y	one note in print (tied)
+bwv811-1	122	R	3.5:E#5	3.5:F5:0.5/1	y	same key, spelled as in print
+bwv811-1	122	R	4:A#5	4:Bb5:0.5/1	y	same key, spelled as in print
+bwv811-1	123	R	1:A#5	1:Bb5:0.5/1	y	same key, spelled as in print
+bwv811-1	123	R	2.5:A#5	2.5:Bb5:0.5/1	y	same key, spelled as in print
+bwv811-1	125	L	0..1:E3,D3	0:D3:1*W	y	the file writes E natural; E flat here
+bwv811-1	127	R	2:Bb4	2:D5:0.5/2	y	D in print
+bwv811-1	127	R	2.5:Bb4	2.5:D5:0.5/2	y	D in print
+bwv811-1	127	R	3:Bb4	3:D5:0.5/2	y	D in print
+bwv811-1	127	R	3.5:Bb4	3.5:D5:0.5/2	y	D in print
+bwv811-1	127	R	4:Bb4	4:D5:0.5/2	y	D in print
+bwv811-1	130	L	2.75:D#3	2.75:Eb3:0.25/5	y	same key, spelled as in print
+bwv811-1	131	R	3.25:D#5	3.25:E5:0.25/1	y	
+bwv811-1	131	R	4:D#5	4:E5:0.25/1	y	
+bwv811-1	132	R	0.75:A#5	0.75:Bb5:0.25/1	y	same key, spelled as in print
+bwv811-1	135	L	4:D#3	4:Eb3:0.25/5	y	same key, spelled as in print
+bwv811-1	142	L	0:E3	0:Eb3:2/6	y	
+bwv811-1	142	L	3:E3	3:D3:0.5/6	y	
+bwv811-1	143	R	2:A#4	2:Bb4:0.5/1	y	same key, spelled as in print
+bwv811-1	143	R	2.5:A#4	2.5:Bb4:0.5/1	y	same key, spelled as in print
+bwv811-1	148	R	0:D4 2:D4	0:D4:2.5	y	one note in print (tied)
+bwv811-1	148	L	4:F3	4:F#3:0.5/5	y	
+bwv811-1	154	L	3:F3	3:F3:1.5	y	
+bwv811-1	155	L		0:F3:.25/5	y	
+bwv811-1	156	R	1.5:F4 2.5:G4	1.5:F4:1.5	y	one note in print (tied)
+bwv811-1	156	R	1.5:C4 2.5:D4	1.5:C4:1.5	y	one note in print (tied)
+bwv811-1	156	R	3..4.125:A4,G4	3:G4:1.125*W	y	
+bwv811-1	159	R	0:C5 3:C5	0:C5:8.5	y	one note in print (tied)
+bwv811-1	159	L	1.75..1.8:G3	1.75:G3:0.5/5	y	written twice in the file
+bwv811-1	164	R	3.25:B4	3.25:A4:0.25/1	y	
+bwv811-1	164	R	3.5:C5	3.5:B4:0.25/1	y	
+bwv811-1	164	R	3.75:E5	3.75:Eb5:0.25/1	y	
+bwv811-1	165	R	1.5:D#4	1.5:Eb4:0.25/1	y	same key, spelled as in print
+bwv811-1	165	L	2.5:G3	2.5:A3:0.5/6	y	
+bwv811-1	165	L	0:Bb3	0:B3:0.5/6	y	
+bwv811-1	177	R	0:A4	0:C5:0.25/5	y	
+bwv811-1	180	R	2.5:G4	2.5:F4:0.25/1	y	
+bwv811-1	180	R	2.75:F4	2.75:E4:0.25/1	y	
+bwv811-1	186	L	3:C3	3:C#3:0.25/5	y	
+bwv811-1	186	L	4:C3	4:C#3:0.25/5	y	
+bwv811-1	186	L	4.25:Bb2	4.25:B2:0.25/5	y	
+bwv811-1	187	R	3.5:A#4	3.5:Bb4:0.25/1	y	same key, spelled as in print
+bwv811-1	187	R	4:A#4	4:Bb4:0.25/1	y	same key, spelled as in print
+bwv811-1	188	R	0.75:E#4	0.75:F4:0.25/1	y	same key, spelled as in print
+bwv811-1	188	R	1.75:A#4	1.75:Bb4:0.25/1	y	same key, spelled as in print
+bwv811-1	188	R	2.75:A#4	2.75:Bb4:0.25/1	y	same key, spelled as in print
+bwv811-1	191	R	2.5:E4	2.5:F4:0.25/1	y	
+bwv811-1	191	L	0:Ab2	0:G#2:1.5/5	y	same key, spelled as in print
+bwv811-1	192	L	4:C3	4:C#3:0.5/5	y	
+bwv811-2	1	R	2:D5 2.125:C#5	2:C#5:0.25*W	y	the file writes the sign out
+bwv811-2	1	R	3..3.75:C5,Bb4	3:C5:0.75*M	y	the file writes the sign out
+bwv811-2	2	R	2..2.5:C5,Bb4	2:Bb4:0.5*W	y	the file writes the sign out
+bwv811-2	2	R		3:arp	y	arpeggio sign
+bwv811-2	3	R	0..0.75:D5,C#5	0:C#5:0.75*W	y	the file writes the sign out
+bwv811-2	3	L	0.75:A#3	0.75:Bb3:0.25/5	y	same key, spelled as in print
+bwv811-2	3	L	3:B3	3:Bb3:0.25/5	y	
+bwv811-2	3	L	1..1.75:D4,C#4	1:C#4:0.75*W	y	the file writes the sign out
+bwv811-2	5	R	3..3.75:C5,B4	3:C5:0.75*m	y	the file writes the sign out
+bwv811-2	5	L	3:D4	3:F4:1.5/5	y	F in print
+bwv811-2	5	L	2..4:F3,E3,D3,C3,Bb2,A2	2:A3:1.25 3.25:C4:0.25 3.5:B3:0.25 3.75:A3:0.25	y	the print has another line
+bwv811-2	6	R	2:C5	2:C#5:0.25/1	y	
+bwv811-2	6	R		1:Bb4:.75/2 2:A4:.75/2	y	missing in the file
+bwv811-2	6	L	0:G3	0:G#3:0.25/6	y	
+bwv811-2	6	L	1:E4	1:E4:=*M	y	sign in print
+bwv811-2	6	L	2:E4 2:C4	2:G4:.75/5 2:E4:.75/6	y	G over E in print
+bwv811-2	7	R	3..3.75:D5,C5	3:C5:0.75*W	y	the file writes the sign out
+bwv811-2	7	R	2:E4	2:E4:.75	y	dotted in print
+bwv811-2	7	L	2:G3	2:G#3:0.75/6	y	
+bwv811-2	8	L	0:C#3	0:C#3:1	y	a quarter in print
+bwv811-2	9	R	3.75..3.8:G4	3.75:G4:.25/1	y	written twice in the file
+bwv811-2	9	L	1..1.75:A3,G3	1:G#3:0.75*W	y	the file writes the sign out
+bwv811-2	10	L	2:Bb2	2:B2:1/2	y	
+bwv811-2	11	R	0..0.75:F5,G#5,A5	0:G#5:0.75*W	y	the file writes the sign out
+bwv811-2	11	R	0:C5	0:E5:1/2	y	E in print
+bwv811-2	11	R	2..2.75:D5,C5	2:C5:0.75*W	y	the file writes the sign out
+bwv811-2	11	R	3..3.75:C5,B4	3:B4:0.75*W	y	the file writes the sign out
+bwv811-2	11	R	1.75:B4	1.75:B4:.25 2:B4:.5	y	two notes in print, no tie
+bwv811-2	12	R	2:A4 2:C4 2:E4	2:A4:1.5/1 2:C#4:1.5/2 2:E4:1.5/3	y	C sharp, and dotted quarters, in print
+bwv811-2	12	L	0:A2 2:E3	0:A2:3.5 2:E3:1.5 3.75:A3:.25/5	y	upbeat missing in the file
+bwv811-2	14	R	1..1.75:G5,F5	1:F5:0.75*W	y	the file writes the sign out
+bwv811-2	15	R	0:G5 0.125:F5	0:F5:0.25	y	no sign in print
+bwv811-2	15	R	1..1.75:Eb5,D5	1:Eb5:0.75*M	y	the file writes the sign out
+bwv811-2	15	R		1:C5:1/2	y	missing in the file
+bwv811-2	15	R	2..2.75:G4,F#4	2:F#4:0.75*W	y	the file writes the sign out
+bwv811-2	17	R	1.75:C5	1.75:C5:.25 2:C5:.25	y	two notes in print, no tie
+bwv811-2	17	R	3..3.75:Bb4,A4	3:A4:0.75*W	y	the file writes the sign out
+bwv811-2	18	R	3..3.75:G4,F4	3:F4:0.75	y	the file writes a trill; none in print
+bwv811-2	20	R	1.5:Bb4 1.625:A4	1.5:A4:0.25*W	y	the file writes the sign out
+bwv811-2	20	R	3..3.75:G4,F4	3:F4:0.75*W	y	the file writes the sign out
+bwv811-2	20	L	0.75:D3	0.75:E3:0.25/5	y	
+bwv811-2	20	L	1..1.75:Bb2,A2	1:Bb2:0.75*M	y	the file writes the sign out
+bwv811-2	21	R	0.75:F5	0.75:G5:0.25/1	y	
+bwv811-2	23	R	3..3.75:F4,E4	3:E4:0.75	y	the file writes a trill; none in print
+bwv811-2	23	L	0:C4	0:C#4:0.5/5	y	
+bwv811-2	24	R	2:D5 2:F#4 2:A4	2:D5:1.5 2:F#4:1.5 2:A4:1.5	y	dotted quarters in print
+bwv811-2	24	L	2:A3 3:D2	2:A3:1.5 3:D2:.5	y	as in print
+bwv811-3	1	R	4..5.5:A4,G4	4:G4:1.5*W	y	the file writes the sign out
+bwv811-3	1	L	1.5:F#3	1.5:F3:0.5/5	y	no sharp in print till the next F
+bwv811-3	3	R	4..5.5:F5,E5	4:E5:1.5*W	y	the file writes the sign out
+bwv811-3	8	R	0..1.5:F5,E5	0:E5:1.5*W	y	the file writes the sign out
+bwv811-3	8	R	4..5.5:Bb4,A4	4:Bb4:1.5*M	y	the file writes the sign out
+bwv811-3	9	R	0..1.5:F4,E4	0:E4:1.5*W	y	the file writes the sign out
+bwv811-3	9	R	4..5.5:A4,G4	4:G4:1.5*W	y	the file writes the sign out
+bwv811-3	11	R	0..1.5:D5,C#5	0:D5:1.5*m	y	the file writes the sign out
+bwv811-3	12	R	0..1.5:E5,D5	0:E5:1.5*M	y	the file writes the sign out
+bwv811-3	12	R	4..5.5:A4,G4	4:G#4:1.5*W	y	G sharp in print; the file writes the sign out
+bwv811-3	13	R	0..1.5:C5,B4	0:B4:1.5*W	y	the file writes the sign out
+bwv811-3	13	R	4..5.5:D5,C#5	4:C#5:1.5*W	y	the file writes the sign out
+bwv811-3	14	R	0..1.5:F5,E5	0:E5:1.5*W	y	the file writes the sign out
+bwv811-3	14	R	4..5.5:G5,F#5	4:F#5:1.5*W	y	the file writes the sign out
+bwv811-3	15	R	0..1.5:A5,G#5	0:G#5:1.5*W	y	the file writes the sign out
+bwv811-3	15	R	3.5:F5	3.5:F#5:0.5/1	y	
+bwv811-3	15	R		4:G#4:2/2	y	missing in the file
+bwv811-3	16	R	0:A4 3:C#4 3:E4	0:A4:5 3:C#4:2 3:E4:2	y	lengths as printed
+bwv811-3	16	L	0:A3 1:A2 3:A3	0:A3:3 1:A2:4 3:A3:2	y	lengths as printed
+bwv811-3	17	R	3..3.5:G5,F5	3:F5:0.5	y	the file writes a trill; none in print
+bwv811-3	18	R	0..1.5:F5,E5	0:F5:1.5	y	the file writes a mordent; none in print
+bwv811-3	19	R	4..5.5:Bb5,A5	4:A5:1.5*W	y	the file writes the sign out
+bwv811-3	20	R	4..5.5:Bb5,A5	4:A5:1.5	y	the file writes a trill; none in print
+bwv811-3	22	R	0..1.5:F5,E5	0:E5:1.5*W	y	the file writes the sign out
+bwv811-3	25	R	2..3.5:E5,D5	2:D5:1.5*W	y	the file writes the sign out
+bwv811-3	25	R	4..5.5:D5,C5	4:C5:1.5*W	y	the file writes the sign out
+bwv811-3	25	R		4:A4:2/2	y	missing in the file
+bwv811-3	28	R	4..5.5:D5,C#5	4:C#5:1.5*W	y	the file writes the sign out
+bwv811-3	29	R	0..1.5:F5,E5	0:E5:1.5*W	y	the file writes the sign out
+bwv811-3	29	R	4..5.5:G5,F#5	4:F#5:1.5*W	y	the file writes the sign out
+bwv811-3	30	R	0..1.5:Bb5,A5	0:A5:1.5*W	y	the file writes the sign out
+bwv811-3	31	R	2..3.5:D5,E5,C#5	2:D5:1.5	y	the file writes a trill; none in print
+bwv811-3	31	R	4..5.5:F5,E5	4:E5:1.5	y	the file writes a trill; none in print
+bwv811-3	32	R	0:D5 3:F4 3:A4	0:D5:5 3:F4:2 3:A4:2	y	lengths as printed
+bwv811-3	32	L	0:D3 1:D2 3:D3	0:D3:3 1:D2:4 3:D3:2	y	lengths as printed
+bwv811-4	2	R	0..1.5:G5,A5,F5	0:G5:1.5*S	y	the file writes the sign out
+bwv811-4	2	R	2..5:G5,F#5	2:F#5:3*W	y	the file writes the sign out
+bwv811-4	6	R	2..5:D5,C#5	2:C#5:3*W	y	the file writes the sign out
+bwv811-4	7	R	2..5:G5,F5	2:F5:3*M	y	a stroked sign in print; the file writes a trill
+bwv811-4	10	L	2..5:G3,A3,Bb3	2:A3:3*D	y	the file writes the sign out
+bwv811-4	15	R	0:G5	0:F5:1/1	y	
+bwv811-4	15	R	2..5:D5,E5,F5	2:E5:3*D	y	the file writes the sign out
+bwv811-4	19	R		2:C#5*W	y	sign in print
+bwv811-4	21	R	2:C5	2:C#5:1/1	y	
+bwv811-4	23	R	2..5:F5,E5	2:E5:3*W	y	the file writes the sign out
+bwv811-5	1	R	0:E#5	0:F5:2/1	y	spelling
+bwv811-5	5	R	0..0.5:C5,B4	0:C5:0.5*m	y	the file writes the sign out
+bwv811-5	7	R	2..5:G5,F5	2:F5:3*W	y	the file writes the sign out
+bwv811-5	7	L	2:D3	2:D3:2	y	a half note in print
+bwv811-5	15	L	2:C4 4..4.5:C4	2:C4:3/6 4:C4:2/5	y	one dotted half in print
+bwv811-5	16	R	0..0.5:Bb4,A4	0:A4:0.5*W	y	the file writes the sign out
+bwv811-5	20	L	0:C#3	0:C#3:3	y	a dotted half in print
+bwv811-5	21	L	1:F3	1:F#3:3/8	y	
+bwv811-5	22	R	5.5:C5	5.5:C#5:0.5/1	y	
+bwv811-5	24	R	1:F4	1:F#4:0.5/2	y	second ending only: major there, minor in the first
+bwv811-5	24	R	2:F4	2:F#4:4/2	y	second ending only: major there, minor in the first
+bwv811-6	1	R	0..1.5:Bb5,A5	0:A5:1.5*W	y	sharp in print
+bwv811-6	4	R	0..1:F5,E5	0:E5:1*W	y	sharp in print
+bwv811-6	5	R	0..1.5:Bb5,A5	0:A5:1.5	y	the file writes a trill; none in print
+bwv811-6	7	R	2..3.5:A5,G5	2:G5:1.5	y	the file writes a trill; none in print
+bwv811-6	9	R	0..1.5:F5,E5	0:E5:1.5	y	the file writes a trill; none in print
+bwv811-6	11	R	0..1.5:F5,E5	0:E5:1.5	y	the file writes a trill; none in print
+bwv811-6	13	R	0..1.5:G5,F#5	0:F#5:1.5	y	the file writes a trill; none in print
+bwv811-6	22	L	2:C3	2:C#3:1/5	y	
+bwv811-6	25	R		0:A4*T	y	tr in print
+bwv811-6	26	L	3.5:B#2	3.5:D3:0.5/5	y	
+bwv811-6	27	L	0..1.5:C#3,D3	0:C#3:1.5*W/5	y	sharp in print
+bwv811-6	27	L	2.5:C3	2.5:C#3:0.5/5	y	
+bwv811-6	28	R	0..1:F4,E4	0:E4:1*W	y	sharp in print
+bwv811-6	29	R	0..1.5:Bb5,A5	0:A5:1.5	y	the file writes a trill; none in print
+bwv811-6	29	L	1.5:C3	1.5:C#3:0.5/5	y	
+bwv811-7	1	R	0..1.5:E5,F#5,G5	0:F#5:1.5*W	y	sharp in print
+bwv811-7	3	R	0..1.5:D5,E5,F#5	0:E5:1.5	y	the file writes a trill; none in print
+bwv811-7	5	R	0..1.5:E5,F#5,G5	0:F#5:1.5*W	y	sharp in print
+bwv811-7	9	R	0..1.5:G5,A5,B5	0:A5:1.5*W	y	sign in brackets in print
+bwv811-7	17	R	0..1.5:E5,F#5,G5	0:F#5:1.5*W	y	sign in brackets in print
+bwv811-8	4	L	1.5:B#3	1.5:C4:0.25/5	y	same key, spelled as in print
+bwv811-8	5	R	0.75..1.25:G4,F#4	0.75:F#4:0.5*W	y	sharp in print
+bwv811-8	6	R	0..3:Bb4,A4	0:A4:3.5*T/1	y	long trill, the file writes it out
+bwv811-8	7	R	0..0.5:Bb4,A4		y	long trill, the file writes it out (ends)
+bwv811-8	8	R	0..3:F4,E4	0:E4:3.5*T/2	y	long trill, the file writes it out
+bwv811-8	9	R	0..0.5:F4,E4		y	long trill, the file writes it out (ends)
+bwv811-8	10	R	0:D4	0:E4:0.5/2	y	
+bwv811-8	10	R	2.25:E4	2.25:E4:0.5/2	y	in brackets in the print (an addition of the Bach-Gesellschaft editors)
+bwv811-8	10	L	1.5:F##3	1.5:G3:0.5/5	y	same key, spelled as in print
+bwv811-8	11	L	0..3:E3,D3	0:D3:6*T/5	y	long trill, the file writes it out
+bwv811-8	12	R		0:F4:0.5/2 0.75:F#4:0.5/2 1.5:G4:0.5/2 2.25:C#4:0.5/2	y	middle voice, left out of the file
+bwv811-8	12	L	0..3:E3,D3		y	long trill, the file writes it out (goes on)
+bwv811-8	13	R	0..3:Bb3,A3	0:A3:3.5*T/2	y	long trill, the file writes it out
+bwv811-8	14	R	0..0.5:Bb3,A3		y	long trill, the file writes it out (ends)
+bwv811-8	15	L	0:B#2	0:C3:0.25/5	y	same key, spelled as in print
+bwv811-8	17	L	1.5:Bb3	1.5:B3:0.5/5	y	
+bwv811-8	20	L	0..3:F#3,E3	0:E3:9*t/5	y	long trill, the file writes it out
+bwv811-8	21	L	0..3:F#3,E3		y	long trill, the file writes it out (goes on)
+bwv811-8	22	L	0..3:F#3,E3		y	long trill, the file writes it out (goes on)
+bwv811-8	23	L	0..3:B3,A3	0:A3:6/6 0.25:B3:0.25/5 1:B3:0.25/5 1.75:B3:0.25/5	y	plain held note over two bars in print; the file writes a trill
+bwv811-8	24	R		1.25:G#4:0.25/2 1.5:A4:1.5/2	y	middle voice, left out of the file
+bwv811-8	24	L	0..3:B3,A3	0.25:B3:0.25/5	y	the held A goes on
+bwv811-8	27	L	0:E#3	0:F3:0.5/5	y	same key, spelled as in print
+bwv811-8	27	L	0.75:A#3	0.75:Bb3:0.5/5	y	same key, spelled as in print
+bwv811-8	28	L	0:E#3	0:F3:0.5/5	y	same key, spelled as in print
+bwv811-8	29	R	0..0.5:D4,C4	0:D4:0.5*M/1	y	the file writes the sign out
+bwv811-8	29	L	0.75..1.5:C4,B3	0.75:C4:0.75*m/5	y	the file writes the sign out
+bwv811-8	30	L	0..3:C4,B3	0:A3:3.5*T/5	y	long trill on A in print, with B natural; the file writes it a step too high
+bwv811-8	31	L	0..0.5:C4,B3		y	the trill ends
+bwv811-8	31	L	0.75:Bb3	0.75:B3:0.25/2	y	
+bwv811-8	31	L	1.75:Bb3	1.75:B3:0.25/2	y	
+bwv811-8	32	R	0..3:E4,D4	0:D4:3.5*t/2	y	long trill, the file writes it out
+bwv811-8	32	L	1:E3	1:Eb3:0.25/5	y	
+bwv811-8	32	L	1.75:E3	1.75:Eb3:0.25/5	y	
+bwv811-8	32	L	2.5:E3	2.5:Eb3:0.25/5	y	
+bwv811-8	33	R	0..0.5:E4,D4		y	long trill, the file writes it out (ends)
+bwv811-8	34	R	0:F4	0:G4:0.5/2	y	
+bwv811-8	35	R	0..3:E5,D5	0:D5:3.5*T/1	y	long trill, the file writes it out
+bwv811-8	36	R	0..0.5:E5,D5		y	long trill, the file writes it out (ends)
+bwv811-8	37	L	0.75..3:E4,D4	0:A3:0.5/2 0.75:D4:2.75*T/2	y	the file leaves out the first A and writes the long trill out
+bwv811-8	38	R	2.25:E5	2.25:Eb5:0.25/1	y	
+bwv811-8	38	L	0..0.5:E4,D4		y	the trill ends
+bwv811-8	41	L	0..3:Bb3,A3	0:A3:3.5*t/2	y	long trill, the file writes it out
+bwv811-8	41	L	1:A#2	1:Bb2:0.25/5	y	same key, spelled as in print
+bwv811-8	42	L	0..0.5:Bb3,A3		y	long trill, the file writes it out (ends)
+bwv811-8	44	R	0..3:Bb5,A5	0:A5:9.25*t/1	y	long trill, the file writes it out
+bwv811-8	44	L	0:E#3	0:F3:0.5/5	y	same key, spelled as in print
+bwv811-8	45	R	0..3:Bb5,A5		y	long trill, the file writes it out (goes on)
+bwv811-8	45	L	1.5:A#3	1.5:Bb3:0.5/5	y	same key, spelled as in print
+bwv811-8	45	L	2.25:A#3	2.25:B3:0.5/5	y	
+bwv811-8	46	R	0..3:Bb5,A5		y	long trill, the file writes it out (goes on)
+bwv811-8	46	L	0:B#3	0:C4:0.5/5	y	same key, spelled as in print
+bwv811-8	47	R	0..0.25:Bb5,A5		y	long trill, the file writes it out (ends)
+bwv811-8	51	R	1.25:C5	1.25:C#5:0.25/5	y	
+bwv811-8	51	R	2:D5	2:D5:0.75/2	y	a tied eighth in print
+bwv811-8	53	L	0..3:Bb2,A2	0:A2:6*t/5	y	long trill, the file writes it out
+bwv811-8	54	L	0..3:Bb2,A2		y	long trill, the file writes it out (goes on)
+bwv811-8	56	R	2.25:F4	2.25:F#4:0.75/2	y	the sharp is in the print: the piece ends in D major
