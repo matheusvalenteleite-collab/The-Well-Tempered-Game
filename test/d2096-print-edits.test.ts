@@ -1,5 +1,5 @@
 /**
- * D2096, D2112, D2114: English Suites 2, 3 and 4 (BWV 807, 808, 809) as the print has them. Every reading in data/sources/bach-80x/signs/print/edits.tsv is in the game's own
+ * D2096, D2112, D2114, D2117: English Suites 1 to 4 (BWV 806 to 809) as the print has them. Every reading in data/sources/bach-80x/signs/print/edits.tsv is in the game's own
  * data: the note the print has is there, the ornament sign is on it, its neighbour notes are the ones the note file wrote out, and the
  * notes the file wrote out for an ornament are gone. And the reader stops at anything that does not fit.
  */
@@ -16,10 +16,12 @@ const all = JSON.parse(readFileSync(new URL("../data/touch/more-bach.json", impo
 /** Where a row's bar is in the game: the second dance of a pair (Gavotte II, Menuet II) comes after the first's bars in the joined piece (D2100), its upbeat where its section starts. */
 /**
  * D2114: signs in E minor whose neighbour the note file wrote out in the signature's A minor (D, F natural), where the music around has D sharp and F sharp (in the same bar or the next):
- * the print has only the sign, and the game takes the key of the place.
+ * the print has only the sign, and the game takes the key of the place. D2117: likewise BWV 806's Prelude 13, in F sharp minor, D sharp under E sharp (the file: D);
+ * Courante II 16, in B minor, A sharp; Double I 11, G natural as in the bass; Double II 6, in E major, D sharp; Sarabande 13, G natural as in the voice above;
+ * Gigue 21 and 22, naturals the print sets over the signs.
  */
-const FILE_NATURAL = new Set(["bwv807-2:8:2:E3:1.25*M", "bwv807-7:54:1.5:E4:0.5*W", "bwv807-7:128:1.5:E4:0.5*W"]);
-const SECOND: Record<string, { in: string; after: number }> = { "bwv807-6": { in: "bwv807-5", after: 56 }, "bwv808-6": { in: "bwv808-5", after: 34 }, "bwv809-6": { in: "bwv809-5", after: 32 } };
+const FILE_NATURAL = new Set(["bwv806-1:13:3:E#2:1.5*M", "bwv806-4:16:4:B4:1.5*M", "bwv806-5:11:4:A5:1.5*UR", "bwv806-6:6:4:C#5:1.5*W", "bwv806-7:13:2:F#3:1*W", "bwv806-10:21:2:F#5:0.75*w", "bwv806-10:22:2:B3:0.75*w", "bwv807-2:8:2:E3:1.25*M", "bwv807-7:54:1.5:E4:0.5*W", "bwv807-7:128:1.5:E4:0.5*W"]);
+const SECOND: Record<string, { in: string; after: number }> = { "bwv806-9": { in: "bwv806-8", after: 48 }, "bwv807-6": { in: "bwv807-5", after: 56 }, "bwv808-6": { in: "bwv808-5", after: 34 }, "bwv809-6": { in: "bwv809-5", after: 32 } };
 const placeOf = (r: { id: string; bar: number }) => {
   const second = SECOND[r.id];
   const f = all.find((x) => x.id === (second?.in ?? r.id))!;
@@ -28,7 +30,7 @@ const placeOf = (r: { id: string; bar: number }) => {
 };
 const notesOf = (f: TouchFugue) => [...f.voices.flat(), ...(f.bandVoices ?? []).filter((b) => !b.as).flatMap((b) => b.notes)];
 
-for (const [bwv, count] of [["807", 70], ["808", 75], ["809", 119]] as const) {
+for (const [bwv, count] of [["806", 209], ["807", 70], ["808", 75], ["809", 119]] as const) {
 const rows = readPrintEdits(text(bwv));
 test(`BWV ${bwv}: every note and sign the table puts in is in the game`, () => {
   let notes = 0;
@@ -52,8 +54,8 @@ test(`BWV ${bwv}: every note and sign the table puts in is in the game`, () => {
       if (FILE_NATURAL.has(`${r.id}:${r.bar}:${it}`)) continue;
       const steps = contextSteps(f, on, p.midi, m[4]);
       for (const o of r.out.filter((q) => q.includes(".."))) for (const w of o.split(":")[1].split(",").map((q) => parsePitch(q))) {
-        if (w.diatonic === p.diatonic + 1 && /[WTDU]/.test(m[4])) assert.equal(p.midi + steps.stepAbove(p.midi), w.midi, `${r.id} bar ${r.bar}: the upper note of ${it}`);
-        if (w.diatonic === p.diatonic - 1 && /[MDUR]/.test(m[4])) assert.equal(p.midi - steps.stepBelow(p.midi), w.midi, `${r.id} bar ${r.bar}: the lower note of ${it}`);
+        if (w.diatonic === p.diatonic + 1 && /[WTDUwt]/.test(m[4])) assert.equal(p.midi + steps.stepAbove(p.midi), w.midi, `${r.id} bar ${r.bar}: the upper note of ${it}`);
+        if (w.diatonic === p.diatonic - 1 && /[MDURm]/.test(m[4])) assert.equal(p.midi - steps.stepBelow(p.midi), w.midi, `${r.id} bar ${r.bar}: the lower note of ${it}`);
       }
     }
   }

@@ -31,7 +31,7 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv808-7": { n: 3, names: THREE },
   "bwv826-6": { n: 3, names: THREE },
   "bwv828-1": { n: 4, names: FOUR },
-  "bwv806-1": { n: 4, names: FOUR },
+  "bwv806-1": { n: 4, names: FOUR, playable: [0, 3] },
   "bwv830-1": { n: 4, names: FOUR },
   "bwv808-1": { n: 4, names: FOUR },
   "bwv809-1": { n: 4, names: FOUR },
@@ -69,8 +69,10 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv826-3": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv830-5": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
   "bwv811-5": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
-  "bwv806-2": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
-  "bwv806-7": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
+  "bwv806-2": { n: 4, names: FOUR, playable: [0, 3] },
+  "bwv806-7": { n: 4, names: FOUR, playable: [0, 1, 3] },
+  "bwv806-5": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv806-6": { n: 3, names: THREE, playable: [0, 2] },
   "bwv813-3": { n: 3, names: THREE, playable: [0, 2] },
   "bwv817-4": { n: 3, names: THREE, playable: [0, 2] },
   "bwv817-3": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
@@ -92,7 +94,8 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
 /**
  * D2104: THE VOICES READ FROM THE PRINT, where the search over the notes alone goes against it. Each row: from bar and place, to bar and place (the end
  * not included), the file's layers it covers ("*" all), the line. A place is counted in sixteenths from the bar's start (the upbeat bar 0 from its own).
- * Later rows win over earlier ones; doubled noteheads and chord tones (-1, 10 + v) keep what the search gave them.
+ * Later rows win over earlier ones; doubled noteheads and chord tones (-1, 10 + v) keep what the search gave them, except where a row says "!1:1" (that
+ * layer's note belongs to the line whatever the search said: of two noteheads on one key, the outer line, which the player may have, keeps its own; D2117).
  */
 export type VoiceRow = [fromBar: number, from: number, toBar: number, to: number, layers: string, line: number];
 export const VOICES_READ: Record<string, VoiceRow[]> = {
@@ -183,6 +186,64 @@ export const VOICES_READ: Record<string, VoiceRow[]> = {
     [14, 0, 18, 21, "1:1", 1],
     [20, 21, 26, 21, "*", 1],
     [20, 21, 26, 21, "2:5", 2],
+  ],
+  // English Suite 1's Prelude (vol. 13, pp. 3-4). The answer that falls from the right hand into the left (bars 10, 14, 17, 31) is the alto as far as the
+  // middle of the bar, where the tenor takes it over; bars 5-6: the held A is the alto's, the notes under it the tenor's; bar 37's thirds: the upper note.
+  "bwv806-1": [
+    [1, 0, 38, 0, "1:1", 0], [1, 0, 2, 0, "1:5", 0], [2, 0, 38, 0, "1:2", 1], [2, 0, 37, 0, "1:3", 1], [1, 0, 38, 0, "2:5", 3], [1, 0, 38, 0, "2:6", 3],
+    [5, 0, 6, 0, "1:2", 2], [6, 0, 7, 0, "2:5", 2], [8, 0, 10, 4, "2:5", 2],
+    [10, 0, 10, 12, "2:2", 1], [10, 12, 12, 0, "2:2", 2], [14, 12, 15, 0, "1:2", 2], [15, 0, 16, 0, "2:2", 2],
+    [16, 0, 18, 0, "2:5", 2], [17, 6, 17, 12, "2:5", 1], [23, 0, 24, 0, "2:2", 2], [23, 22, 24, 0, "1:2", 2], [24, 0, 27, 0, "2:5", 2],
+    [31, 0, 31, 12, "2:2", 1], [31, 12, 32, 0, "2:2", 2], [32, 0, 33, 0, "2:5", 2], [34, 0, 38, 0, "2:5", 2],
+    [37, 0, 38, 0, "!1:5", 2], [37, 0, 38, 0, "1:3", 1], [37, 0, 38, 0, "1:2", 11],
+    // Held tones of a chord, and two noteheads on one key.
+    [2, 0, 3, 0, "1:3", 11], [3, 0, 4, 0, "!2:5", 3], [4, 12, 5, 0, "!2:5", 3], [4, 12, 4, 13, "!1:2", 11], [22, 18, 22, 19, "!1:1", 0], [22, 18, 22, 19, "!1:2", 11],
+    [23, 18, 23, 19, "!1:3", 1], [36, 0, 37, 0, "!1:1", 0], [36, 0, 36, 1, "!1:2", 11], [36, 18, 36, 19, "!1:3", 11],
+  ],
+  // The Allemande (pp. 5-6), four voices in broken style. A tone the file writes twice (once in the arpeggio, once held) is one voice's; the held chord
+  // tones no voice takes are the band's. Bar 11: the run the print stems upwards is the soprano's.
+  "bwv806-2": [
+    [0, 0, 33, 0, "1:1", 0], [0, 0, 33, 0, "1:2", 1], [0, 0, 33, 0, "1:3", 11], [0, 0, 33, 0, "1:4", 11], [0, 0, 33, 0, "1:5", 2], [0, 0, 33, 0, "2:2", 2], [0, 0, 33, 0, "2:3", 2], [0, 0, 33, 0, "2:5", 2], [0, 0, 33, 0, "2:6", 3], [0, 0, 33, 0, "2:7", 13], [0, 0, 33, 0, "2:8", 13],
+    [1, 3, 1, 4, "1:3", 1], [1, 8, 1, 9, "1:3", 2], [2, 0, 3, 0, "1:4", 1], [2, 0, 3, 0, "2:2", 12], [4, 0, 4, 1, "!2:6", 3], [4, 0, 4, 1, "!2:5", 12], [5, 0, 6, 0, "2:5", 3], [5, 0, 6, 0, "2:6", 13],
+    [6, 0, 7, 0, "1:3", 1], [6, 0, 6, 12, "2:5", 3], [6, 8, 6, 9, "2:6", 13], [7, 0, 8, 0, "1:3", 1], [7, 0, 7, 12, "2:5", 3], [7, 8, 7, 9, "2:6", 13], [8, 0, 9, 0, "2:7", 2], [8, 12, 8, 13, "!2:6", 3], [8, 12, 8, 13, "!2:5", 12],
+    [9, 0, 10, 0, "2:5", 3], [10, 0, 11, 0, "1:3", 1], [10, 0, 10, 8, "2:5", 3], [10, 8, 10, 9, "!2:6", 3], [10, 8, 10, 9, "!2:5", 12], [11, 4, 11, 8, "1:2", 0], [11, 12, 11, 13, "!2:6", 3], [11, 12, 11, 13, "2:5", 12],
+    [13, 4, 13, 5, "!1:1", 0], [13, 0, 13, 1, "2:5", 3], [13, 2, 13, 3, "!2:5", 3], [13, 3, 13, 4, "!2:5", 2], [13, 0, 15, 0, "2:7", 12], [14, 0, 15, 0, "1:3", 1], [15, 0, 16, 0, "2:7", 12],
+    [16, 7, 16, 8, "2:7", 2], [16, 8, 16, 16, "2:7", 3], [17, 8, 17, 9, "1:2", 2], [17, 8, 17, 9, "1:3", 1], [18, 0, 18, 1, "!2:6", 3], [18, 12, 18, 13, "!2:6", 3], [18, 0, 19, 0, "2:7", 12], [18, 0, 18, 4, "1:3", 1],
+    [19, 0, 20, 0, "1:3", 2], [19, 0, 20, 0, "2:5", 3], [20, 0, 20, 1, "1:2", 11], [20, 0, 20, 1, "1:3", 1], [20, 0, 20, 1, "!2:6", 3], [20, 0, 20, 1, "!2:5", 12], [20, 8, 20, 16, "2:5", 3], [21, 0, 29, 0, "2:5", 3], [23, 5, 23, 16, "2:5", 2], [23, 0, 23, 1, "!2:6", 3], [23, 12, 23, 13, "!2:6", 3],
+    [29, 0, 29, 1, "!2:6", 3], [29, 0, 30, 0, "2:7", 12], [30, 0, 31, 0, "1:3", 1], [31, 0, 32, 0, "2:7", 12], [32, 0, 33, 0, "1:3", 2], [32, 8, 32, 16, "2:5", 3],
+    [0, 0, 33, 0, "!1:1", 0], [1, 2, 1, 3, "!2:5", 2], [1, 3, 1, 4, "1:3", 11], [4, 1, 4, 4, "!2:6", 3], [5, 4, 5, 16, "!2:5", 3], [6, 8, 6, 12, "!2:5", 3], [7, 8, 7, 12, "!2:5", 3], [8, 0, 9, 0, "!2:7", 2], [10, 9, 10, 12, "!2:6", 3], [10, 13, 10, 14, "!2:5", 2], [12, 11, 12, 12, "!2:2", 2],
+    [15, 1, 15, 2, "!2:5", 2], [16, 7, 16, 8, "!2:7", 2], [16, 9, 16, 12, "!2:7", 3], [17, 2, 17, 4, "!2:5", 2], [18, 1, 18, 2, "!2:5", 2], [18, 4, 18, 5, "!2:5", 2], [20, 1, 20, 8, "!2:5", 2], [20, 1, 20, 8, "2:5", 2], [29, 1, 29, 4, "!2:5", 2], [31, 1, 31, 2, "!2:5", 2], [32, 9, 32, 12, "!2:6", 3],
+    [32, 12, 32, 13, "!2:5", 2], [32, 12, 32, 13, "2:5", 2],
+  ],
+  // The first Courante (p. 7), three voices: where the left hand is printed with stems both ways, the upper stems are the middle voice and the
+  // lower the bass; a fourth part under a middle voice that is already moving is held chord, the band's.
+  "bwv806-3": [
+    [0, 0, 21, 0, "1:1", 0], [0, 0, 21, 0, "!1:1", 0], [0, 0, 21, 0, "1:2", 1], [0, 0, 21, 0, "1:3", 11], [0, 0, 21, 0, "2:2", 1], [0, 0, 21, 0, "2:5", 2], [0, 0, 21, 0, "2:6", 2], [0, 0, 21, 0, "!2:6", 2], [1, 0, 10, 0, "2:5", 1],
+    [1, 0, 2, 0, "1:2", 11], [2, 0, 3, 0, "2:2", 11], [3, 0, 4, 0, "2:5", 12], [4, 0, 5, 0, "2:5", 12], [5, 8, 5, 16, "2:5", 2], [5, 0, 6, 0, "1:2", 11], [6, 0, 6, 16, "2:5", 2], [7, 0, 8, 0, "2:5", 12], [8, 0, 9, 0, "2:5", 12], [9, 0, 9, 16, "2:5", 2], [9, 16, 9, 17, "2:5", 12],
+    [10, 8, 10, 24, "2:5", 12], [11, 0, 13, 0, "2:5", 1], [11, 0, 12, 0, "1:2", 11], [13, 16, 13, 24, "2:5", 1], [15, 0, 16, 0, "2:5", 1], [15, 0, 16, 0, "1:2", 11], [16, 16, 16, 24, "2:5", 1], [17, 0, 17, 6, "2:5", 1], [18, 16, 18, 17, "2:5", 12], [19, 16, 19, 17, "2:5", 12], [20, 8, 20, 24, "2:5", 12], [20, 4, 20, 5, "2:6", 2],
+    [3, 0, 4, 0, "!2:2", 1], [7, 0, 8, 0, "!2:2", 1], [4, 0, 5, 0, "!1:2", 1], [8, 0, 9, 0, "!1:2", 1], [9, 0, 10, 0, "!1:2", 1], [13, 0, 14, 0, "!1:2", 1], [14, 0, 15, 0, "!1:2", 1], [18, 0, 19, 0, "!1:2", 1], [2, 0, 3, 0, "!2:5", 1],
+  ],
+  // The second Courante (p. 8), three voices: the stems-down notes under the melody are the middle voice, wherever they are written; chord tones below it are the band's.
+  "bwv806-4": [
+    [0, 0, 25, 0, "1:1", 0], [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "1:2", 1], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "1:3", 11], [0, 0, 25, 0, "1:4", 11], [0, 0, 25, 0, "1:6", 11], [0, 0, 25, 0, "2:2", 1], [0, 0, 25, 0, "2:5", 2], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "2:6", 2], [0, 0, 25, 0, "!2:6", 2],
+    [4, 12, 4, 24, "!2:5", 1], [5, 0, 6, 0, "2:2", 11], [7, 16, 7, 17, "!2:5", 2], [8, 12, 8, 13, "!2:5", 12], [14, 0, 14, 24, "!2:5", 1], [18, 16, 18, 17, "!2:5", 12], [23, 16, 23, 17, "!2:5", 12], [24, 12, 24, 13, "!2:5", 12],
+    [8, 4, 8, 24, "!2:5", 12], [24, 4, 24, 24, "!2:5", 12], [24, 12, 24, 13, "!1:2v", 11],
+  ],
+  // The first Double (p. 9), three voices like the Courante it varies: the held chords the left hand's figure runs under are the band's.
+  "bwv806-5": [
+    [0, 0, 25, 0, "1:1", 0], [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "1:2", 1], [0, 0, 25, 0, "1:3", 11], [0, 0, 25, 0, "1:4", 11], [0, 0, 25, 0, "2:2", 11], [0, 0, 25, 0, "2:5", 2], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "2:6", 2], [0, 0, 25, 0, "!2:6", 2],
+    [8, 0, 9, 0, "!2:5", 12], [13, 0, 14, 0, "!2:5", 1], [14, 16, 14, 17, "!2:5", 12], [17, 0, 18, 0, "!2:5", 1], [21, 0, 21, 16, "!2:5", 1], [22, 0, 23, 0, "!2:5", 1], [24, 0, 25, 0, "!2:5", 12],
+  ],
+  // The second Double (p. 10), "avec la basse simple": the left hand is one running line, bars 5 and 6 written on the upper staff.
+  "bwv806-6": [
+    [0, 0, 25, 0, "1:1", 0], [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "1:2", 1], [0, 0, 25, 0, "1:3", 11], [0, 0, 25, 0, "!1:5", 2], [0, 0, 25, 0, "1:5", 2], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "2:5", 2], [0, 0, 25, 0, "!2:6", 12],
+    [12, 16, 12, 17, "!1:1v", 11], [13, 12, 13, 13, "!1:1v", 11], [20, 16, 20, 17, "!1:1v", 11], [20, 16, 20, 17, "!1:2v", 11], [22, 12, 22, 13, "!1:1v", 11], [13, 10, 13, 12, "!1:1", 1], [13, 8, 13, 9, "!1:2", 11],
+  ],
+  // The Sarabande (p. 11), four voices where the print writes four parts, fewer where it writes fewer.
+  "bwv806-7": [
+    [0, 0, 34, 0, "!1:1", 0], [0, 0, 34, 0, "1:1", 0], [0, 0, 34, 0, "!1:2", 1], [0, 0, 34, 0, "1:2", 1], [0, 0, 34, 0, "1:3", 2], [0, 0, 34, 0, "2:3", 2], [0, 0, 34, 0, "!2:6", 3], [0, 0, 34, 0, "2:6", 3], [0, 0, 34, 0, "!2:7", 3], [0, 0, 34, 0, "!2:5", 3],
+    [1, 0, 2, 0, "!2:5", 12], [1, 0, 2, 0, "!2:6", 12], [2, 0, 3, 0, "!2:5", 12], [2, 0, 3, 0, "!2:6", 12], [3, 0, 6, 0, "!2:5", 2], [9, 0, 10, 0, "!2:5", 2], [10, 0, 10, 1, "!2:5", 2], [11, 0, 12, 0, "!2:5", 2], [12, 0, 13, 0, "!2:5", 2], [19, 0, 20, 0, "!2:5", 2], [8, 0, 8, 4, "!2:5", 2], [8, 4, 8, 5, "!2:5", 2],
+    [3, 0, 3, 8, "!1:2v", 11], [32, 4, 32, 5, "!1:1v", 11], [32, 4, 32, 5, "!1:2v", 11], [32, 0, 33, 0, "!2:5", 2],
   ],
 };
 /** The line read for a note at `place` sixteenths into its bar, or undefined where nothing was read. */
@@ -357,10 +418,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const voice = assign(shifted, cfg.n, barTicks, handOf);
       if (VOICES_READ[id])
         for (const [n, v] of voice) {
-          if (v < 0 || v >= BAND) continue;
+          if (v < 0) continue;
           const b = barOf.get(orig.get(n)!)!, P = row.P as number;
           const start = P ? (b ? P + (b - 1) * barTicks : 0) : (b - 1) * barTicks;
-          voice.set(n, readLine(VOICES_READ[id], b, (n[0] - start) / 480, `${n[3]}:${n[4]}`) ?? v);
+          const at = (n[0] - start) / 480;
+          const forced = VOICES_READ[id].filter((r) => r[4].startsWith("!"));
+          // "!1:1v" (D2117): the lower note where two of one layer start together, as in a chord written on one stem.
+          const lower = shifted.some((o) => o[0] === n[0] && o[3] === n[3] && o[4] === n[4] && parsePitch(o[2]).midi > parsePitch(n[2]).midi);
+          const own = (lower ? readLine(forced, b, at, `!${n[3]}:${n[4]}v`) : undefined) ?? readLine(forced, b, at, `!${n[3]}:${n[4]}`);
+          voice.set(n, own ?? (v >= BAND ? v : (readLine(VOICES_READ[id], b, at, `${n[3]}:${n[4]}`) ?? v)));
         }
       const bars: Record<string, number[]> = {};
       const byBar = new Map<number, XNote[]>();

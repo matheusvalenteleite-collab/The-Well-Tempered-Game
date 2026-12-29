@@ -25,7 +25,7 @@ test("the piece is Gavotte I, Gavotte II, Gavotte I again: every note of each, n
 });
 
 test("Gavotte II is no piece of its own any more, and the Gigue keeps its id", () => {
-  assert.deepEqual([...FOLDED], [["bwv807-6", "bwv807-5"], ["bwv808-6", "bwv808-5"], ["bwv809-6", "bwv809-5"]]);
+  assert.deepEqual([...FOLDED], [["bwv806-9", "bwv806-8"], ["bwv807-6", "bwv807-5"], ["bwv808-6", "bwv808-5"], ["bwv809-6", "bwv809-5"]]);
   assert.ok(!MORE_BACH.some((x) => x.id === "bwv808-6"));
   assert.deepEqual(MORE_INDEX.map(([id]) => id).filter((id) => id.startsWith("bwv808-")), ["bwv808-1", "bwv808-2", "bwv808-3", "bwv808-4", "bwv808-5", "bwv808-7"]);
   assert.match(fugueById("bwv808-7").title, /Gigue/);

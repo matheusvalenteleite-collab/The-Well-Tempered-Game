@@ -405,12 +405,15 @@ function readSteps(f: TouchFugue, on: number, midi: number, signs: string): { st
   // D2096: a sign on a band-only note (BandVoice.orn): its letter from that note, so its steps are read from the bar like any other's.
   if (step === null) for (const b of f.bandVoices ?? []) for (const n of b.notes) if (n[0] === on && n[2] === midi) step = n[3];
   if (step === null) return sig;
+  // D2117: in the English Suites a small letter was set by hand from the print (data/sources/bach-80x/signs/print/edits.tsv), against what the bar says.
+  const byHand = /^bwv8(0[6-9]|1[01])-/.test(f.id);
   const barOn = [...f.bars].reverse().find((b) => b.on <= on)?.on ?? 0;
   const alter = signature(signatureKeyAt(f, on));
   const pcOf = (m: number) => ((m % 12) + 12) % 12;
   const neighbour = (dir: 1 | -1): number | null => {
     const letter = ((((step as number) + dir) % 7) + 7) % 7;
     const dist = (pc: number) => (dir > 0 ? (pc - pcOf(midi) + 12) % 12 : (pcOf(midi) - pc + 12) % 12);
+    if (byHand && (dir > 0 ? /[tw]/ : /m/).test(signs)) return 1;
     let best: [number, number] | null = null;
     for (const v of f.voices) for (const n of v) if (n[0] >= barOn && n[0] <= on && (((n[3] % 7) + 7) % 7) === letter && !(n[0] === on && n[2] === midi) && (!best || n[0] >= best[0])) best = [n[0], pcOf(n[2])];
     if (best && (dist(best[1]) === 1 || dist(best[1]) === 2)) return dist(best[1]);

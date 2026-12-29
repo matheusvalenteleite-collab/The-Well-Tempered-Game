@@ -76,6 +76,10 @@
    "Alto",
    "Tenor",
    "Bass"
+  ],
+  "playable": [
+   0,
+   3
   ]
  },
  "bwv830-1": {
@@ -477,8 +481,6 @@
   ],
   "playable": [
    0,
-   1,
-   2,
    3
   ]
  },
@@ -492,7 +494,6 @@
   "playable": [
    0,
    1,
-   2,
    3
   ]
  },
@@ -682,6 +683,28 @@
   "playable": [
    0,
    1,
+   2
+  ]
+ },
+ "bwv806-5": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv806-6": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
    2
   ]
  }

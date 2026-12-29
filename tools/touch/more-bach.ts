@@ -1876,6 +1876,17 @@ const FRENCH_SUITE_5: Spec[] = [
  * real closes: [bar, quarters into it, key, kind]. A piece here takes these and no others.
  */
 const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind: TouchCadence["kind"]][]> = {
+  // English Suite 1 (D2118): Prelude, Allemande, Courante I, Courante II with its two Doubles (the same closes three times), Sarabande, Bourrées I and II, Gigue.
+  "bwv806-1": [[9, 3, "E", "perfect"], [15, 0, "f#", "deceptive"], [16, 3, "f#", "perfect"], [35, 0, "A", "perfect"]],
+  "bwv806-2": [[16, 0, "E", "perfect"], [19, 0, "b", "imperfect"], [21, 2, "f#", "perfect"], [24, 0, "c#", "perfect"], [29, 0, "A", "half"], [32, 0, "A", "perfect"]],
+  "bwv806-3": [[5, 0, "A", "perfect"], [10, 0, "E", "perfect"], [15, 0, "f#", "perfect"], [20, 0, "A", "perfect"]],
+  "bwv806-4": [[8, 0, "E", "perfect"], [15, 0, "D", "perfect"], [19, 0, "b", "perfect"], [24, 0, "A", "perfect"]],
+  "bwv806-5": [[8, 0, "E", "perfect"], [15, 0, "D", "perfect"], [19, 0, "b", "perfect"], [24, 0, "A", "perfect"]],
+  "bwv806-6": [[8, 0, "E", "perfect"], [15, 0, "D", "perfect"], [19, 0, "b", "perfect"], [24, 0, "A", "perfect"]],
+  "bwv806-7": [[8, 0, "E", "perfect"], [12, 0, "b", "imperfect"], [16, 0, "b", "perfect"], [20, 0, "D", "imperfect"], [24, 0, "E", "imperfect"], [32, 0, "A", "perfect"]],
+  "bwv806-8": [[16, 0, "E", "perfect"], [24, 0, "b", "perfect"], [40, 0, "A", "perfect"], [44, 0, "A", "perfect"], [48, 0, "A", "perfect"]],
+  "bwv806-9": [[8, 0, "a", "half"], [16, 0, "e", "perfect"], [20, 0, "d", "imperfect"], [24, 0, "C", "imperfect"], [36, 0, "a", "perfect"]],
+  "bwv806-10": [[16, 0, "E", "perfect"], [36, 0, "A", "perfect"], [40, 0, "A", "perfect"]],
   // English Suite 2 (D2115). The Prelude: the closes that end a passage, and the two long stays on the dominant before the opening comes back on top.
   "bwv807-1": [
     [43, 0, "a", "half"], [55, 0, "a", "perfect"], [66, 0, "b", "imperfect"], [95, 0, "e", "perfect"], [110, 0, "C", "perfect"], [152, 0, "a", "half"], [164, 0, "a", "perfect"],
@@ -1955,6 +1966,7 @@ const SUITE_METERS: Record<string, { bar: number; meter: string }[]> = {
 };
 /** D2099: the first endings the print writes otherwise than the second (Gavotte I: the bass falls back to G minor, C B flat A, where the second time it climbs on, F G A). */
 const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
+  "bwv806-8": [{ repeat: 0, use: 372, of: 388 }], // D2117: bar 1's left hand, which the print brings in the second time only, is there both times
   "bwv807-5": [{ repeat: 0, use: 344, of: 368 }],
   "bwv807-7": [{ repeat: 0, use: 573, of: 607 }, { repeat: 1, use: 647, of: 687 }], // D2114: a repeat takes up at bar 35 (left hand C2, where the print's first ending has E3 F3 G3 leading in)
   "bwv808-5": [{ repeat: 0, use: 385, of: 393 }],
@@ -1965,7 +1977,8 @@ const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
  * D2103: the line a movement offers the player first, where the easiest line (voice-ease.ts) may be a filling one: the tune. The Gigue too, though
  * it is a fugue and D369 would offer the second voice to enter: the middle voice is silent for the last 16 of its 44 bars. So with 809's: its middle voice is written in bars 3 to 8 only. Suite by suite, as each is taken up.
  */
-const SUITE_FIRST_PART: Record<string, number> = { "bwv807-1": 0, "bwv807-2": 0, "bwv807-3": 0, "bwv807-4": 0, "bwv807-5": 0, "bwv807-7": 0,
+const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0, "bwv806-3": 0, "bwv806-4": 0, "bwv806-5": 0, "bwv806-6": 0, "bwv806-7": 0, "bwv806-8": 0, "bwv806-10": 0,
+  "bwv807-1": 0, "bwv807-2": 0, "bwv807-3": 0, "bwv807-4": 0, "bwv807-5": 0, "bwv807-7": 0,
   "bwv808-1": 0, "bwv808-2": 0, "bwv808-3": 0, "bwv808-4": 0, "bwv808-5": 0, "bwv808-7": 0,
   "bwv809-1": 0, "bwv809-2": 0, "bwv809-3": 0, "bwv809-4": 0, "bwv809-5": 0, "bwv809-7": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
@@ -5519,6 +5532,14 @@ function firstEnding(second: Built, first: Built, rp: { from: number; to: number
  * id. `lines`: the joined piece's lines, each named by the line of either dance it holds (null: silent in that dance). The return is played straight through, as printed.
  */
 const DA_CAPO: Readonly<Record<string, { second: string; title: string; short: string; lines: { name: string; of: [number | null, number | null] }[]; playable: number[]; sections: [string, string, string] }>> = {
+  "bwv806-8": {
+    second: "bwv806-9",
+    title: "English Suite No. 1 in A major, Bourrées I and II",
+    short: "BOURRÉES I, II",
+    lines: [{ name: "Right hand", of: [0, 0] }, { name: "Left hand", of: [1, 1] }],
+    playable: [0, 1],
+    sections: ["BOURRÉE I", "BOURRÉE II", "BOURRÉE I AGAIN"],
+  },
   "bwv807-5": {
     second: "bwv807-6",
     title: "English Suite No. 2 in A minor, Bourrées I and II",

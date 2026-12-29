@@ -45,11 +45,11 @@ The same user's twin "BWV 806: English Suite I (A = 415 Hz) - Harpsichord sound"
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (28 Dec 2026: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 13.2, pp. 3-15: `signs/print/edits.tsv`, D2117. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 28 Dec 2026 (D2117)
 
 All 10 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 770056 by verits99 (https://musescore.com/user/13172/scores/770056), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -67,3 +67,14 @@ All 10 movements are in the developer view's MORE tab only (never in play; nothi
 | bwv806-10 | Gigue | 6/8 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [40]} | - |
 
 **Corrected 28 Dec 2026 (D2095):** Bourrée II (bwv806-9) is an upbeat and 36 bars. The table of movements above still counts from one measure too early for it (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.
+
+**Read against the print 28 Dec 2026 (D2117):** `signs/print/edits.tsv` lists every difference between the file and the print (295 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is the state before that. Inner notes the print has and the file lacks were put in (Double I bar 2; Double II bars 18, 19, 23; Sarabande bar 28; Courante II bar 7). Left as they are, or not certain:
+- Bourrée I, bar 1: the print brings the left hand in only the second time; the game has it both times: a small known difference;
+- Courante I: whether the E5 of bar 10 is tied into the last chord, and the C sharp 5 of bar 13;
+- Double II bar 15: the small note is read as A5;
+- the Gigue's word "piano" (bars 12 and 36) is not shown in the game.
+Eight signs whose neighbour note the file wrote out differently from what the print or the music around them says: listed as `FILE_NATURAL` in `test/d2096-print-edits.test.ts`; the game plays the print's (Gigue 21 and 22, naturals over the signs) or the key of the place.
+
+**First ending (D2117):** Bourrée I bar 16 only. Every other half in the suite ends alike both times.
+
+**Joined 28 Dec 2026 (D2117):** Bourrée I, Bourrée II and Bourrée I again are one piece in the game (bwv806-8, 132 bars); bwv806-9 is only a building step. The return is Bourrée I without its repeats. The second Courante's two Doubles stay cards of their own.
