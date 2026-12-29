@@ -112,16 +112,15 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv806-7": [0, 1, 2],
   "bwv813-3": [1],
   "bwv817-3": [0, 1, 2],
-  "bwv812-5": [1],
   "bwv810-4": [1, 2],
   "bwv814-6": [1],
   "bwv814-3": [0, 1, 2],
   "bwv808-4": [0, 1, 2, 3],
-  "bwv812-4": [1],
+  "bwv812-4": [2, 2],
   "bwv825-6": [2],
 
   "bwv808-5": [0], // D2095, D2100: Gavotte II's real last bar has a chord
-  "bwv812-3": [0, 1, 2, 3],
+  "bwv812-3": [1, 2, 3],
   // D2011: the re-split pieces (tools/touch/voice-resplit.ts) and BWV 827 Menuet/Gigue 6: twins and chord tones on a line's own voice.
   "bwv827-6": [1, 2],
   bwv637: [0, 1, 2],

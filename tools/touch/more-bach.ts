@@ -1951,6 +1951,13 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv811-7": [[8, 0, "D", "imperfect"], [12, 0, "G", "imperfect"], [16, 0, "D", "half"], [24, 0, "D", "perfect"]],
   // The Gigue's two halves close without the bass's step from fifth to first: the first over a held A, the last on the raised leading note.
   "bwv811-8": [[24, 2.25, "A", "imperfect"], [56, 2.25, "D", "imperfect"]],
+  // French Suite 1 (D2127). Read at the print's chords: the Allemande's and the Courante's first halves end on the dominant; the Gigue's first half closes in A, its last chord major.
+  "bwv812-1": [[9, 0, "d", "imperfect"], [12, 2, "d", "half"], [17, 2, "g", "imperfect"], [21, 2, "Bb", "imperfect"], [24, 0, "d", "perfect"]],
+  "bwv812-2": [[9, 0, "d", "imperfect"], [10, 0, "d", "half"], [16, 0, "g", "perfect"], [24, 0, "d", "perfect"]],
+  "bwv812-3": [[8, 1, "d", "half"], [16, 0, "g", "perfect"], [24, 1, "D", "perfect"]],
+  "bwv812-4": [[4, 0, "d", "half"], [8, 0, "a", "perfect"], [16, 0, "F", "perfect"], [20, 1, "d", "half"], [24, 0, "d", "perfect"]],
+  "bwv812-5": [[8, 0, "d", "imperfect"], [16, 0, "d", "perfect"], [24, 0, "d", "half"], [32, 0, "d", "imperfect"], [40, 0, "d", "perfect"]],
+  "bwv812-6": [[5, 0, "d", "imperfect"], [12, 0, "A", "perfect"], [17, 0, "a", "imperfect"], [22, 0, "d", "half"], [28, 0, "d", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -1996,6 +2003,7 @@ const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
   "bwv811-5": [{ repeat: 0, use: 367, of: 375 }, { repeat: 1, use: 391, of: 407 }],
   "bwv811-6": [{ repeat: 0, use: 416, of: 424 }],
   "bwv811-7": [{ repeat: 0, use: 481, of: 489 }, { repeat: 1, use: 505, of: 521 }],
+  "bwv812-4": [{ repeat: 0, use: 156, of: 164 }],
 };
 /**
  * D2103: the line a movement offers the player first, where the easiest line (voice-ease.ts) may be a filling one: the tune. The Gigue too, though
@@ -2006,7 +2014,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv808-1": 0, "bwv808-2": 0, "bwv808-3": 0, "bwv808-4": 0, "bwv808-5": 0, "bwv808-7": 0,
   "bwv809-1": 0, "bwv809-2": 0, "bwv809-3": 0, "bwv809-4": 0, "bwv809-5": 0, "bwv809-7": 0,
   "bwv810-1": 0, "bwv810-2": 0, "bwv810-3": 0, "bwv810-4": 0, "bwv810-5": 0, "bwv810-7": 0,
-  "bwv811-1": 0, "bwv811-2": 0, "bwv811-3": 0, "bwv811-4": 0, "bwv811-5": 0, "bwv811-6": 0, "bwv811-8": 0 };
+  "bwv811-1": 0, "bwv811-2": 0, "bwv811-3": 0, "bwv811-4": 0, "bwv811-5": 0, "bwv811-6": 0, "bwv811-8": 0,
+  "bwv812-1": 0, "bwv812-2": 0, "bwv812-3": 0, "bwv812-4": 0, "bwv812-6": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -2024,7 +2033,7 @@ const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   xmlPrint: true,
   ...(r.pickup ? { xmlPickup: true as const } : {}),
   xmlRanges: r.ranges,
-  ...(r.meter ?? (r.id === "bwv811-4" ? "3/2" /* D2123: the print; the file marks 6/4 */ : "") ? { xmlMeter: r.meter ?? "3/2" } : {}),
+  ...(r.meter ?? (r.id === "bwv811-4" || r.id === "bwv812-2" ? "3/2" /* D2123, D2126: the print; the file marks 6/4 */ : "") ? { xmlMeter: r.meter ?? "3/2" } : {}),
   ...(SUITE_SPLIT[r.id] ? { xmlVoiceMap: `${r.id}-voices.json` } : { xmlVoices: r.voices }),
   keepOrnaments: true,
   ...(existsSync(`${SRC}bach-${r.bwv}/signs/print/edits.tsv`) ? { printEdits: true as const, bandOrnaments: true as const } : {}),
@@ -5607,6 +5616,14 @@ const DA_CAPO: Readonly<Record<string, { second: string; title: string; short: s
     lines: [{ name: "Soprano", of: [0, 0] }, { name: "Middle voice", of: [1, null] }, { name: "Bass", of: [2, 1] }],
     playable: [0, 1, 2],
     sections: ["GAVOTTE I", "GAVOTTE II", "GAVOTTE I AGAIN"],
+  },
+  "bwv812-4": {
+    second: "bwv812-5",
+    title: "French Suite No. 1 in D minor, Menuets I and II",
+    short: "MENUETS I, II",
+    lines: [{ name: "Soprano", of: [0, 0] }, { name: "Middle voice", of: [1, 1] }, { name: "Bass", of: [2, 2] }],
+    playable: [0, 1, 2],
+    sections: ["MENUET I", "MENUET II", "MENUET I AGAIN"],
   },
 };
 /** D2100: the specs that are no piece of their own: a dance joined to the one before it. By the second dance's id, the first's. */

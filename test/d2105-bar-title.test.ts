@@ -15,6 +15,7 @@ test("D2105: a suite's movement is titled in play by its work and its dance, wit
   assert.equal(barTitle(suites.find((f) => f.id === "bwv806-8")!), "English Suite No. 1, Bourrées I and II");
   assert.equal(barTitle(suites.find((f) => f.id === "bwv810-5")!), "English Suite No. 5, Passepieds I and II");
   assert.equal(barTitle(suites.find((f) => f.id === "bwv811-6")!), "English Suite No. 6, Gavottes I and II");
+  assert.equal(barTitle(suites.find((f) => f.id === "bwv812-4")!), "French Suite No. 1, Menuets I and II");
   assert.equal(barTitle(suites.find((f) => f.id === "bwv807-5")!), "English Suite No. 2, Bourrées I and II");
   assert.equal(barTitle(suites.find((f) => f.id === "bwv808-5")!), "English Suite No. 3, Gavottes I and II");
   assert.equal(barTitle(suites.find((f) => f.id === "bwv809-5")!), "English Suite No. 4, Menuets I and II");

@@ -398,8 +398,8 @@ export function contextSteps(f: TouchFugue, on: number, midi: number, signs = ""
   return up === 1 || up === 2 ? { stepAbove: () => up, stepBelow: read.stepBelow } : read;
 }
 
-/** D2123: a trill whose upper note the print marks a whole step above, where the bar before it and the signature say a half: 811's Gigue 30, B natural over A (the natural stands by the sign). */
-const WHOLE_ABOVE = new Set(["bwv811-8:167040"]);
+/** D2123: a trill whose upper note the print marks a whole step above, where the bar before it and the signature say a half: 811's Gigue 30, B natural over A (the natural stands by the sign). D2126: 812's Gigue 21, C over B flat, where the bar's only C so far is another voice's C sharp. */
+const WHOLE_ABOVE = new Set(["bwv811-8:167040", "bwv812-6:157440"]);
 
 function readSteps(f: TouchFugue, on: number, midi: number, signs: string): { stepAbove(m: number): number; stepBelow(m: number): number } {
   const sig = keySteps(signature(signatureKeyAt(f, on)));
@@ -408,8 +408,8 @@ function readSteps(f: TouchFugue, on: number, midi: number, signs: string): { st
   // D2096: a sign on a band-only note (BandVoice.orn): its letter from that note, so its steps are read from the bar like any other's.
   if (step === null) for (const b of f.bandVoices ?? []) for (const n of b.notes) if (n[0] === on && n[2] === midi) step = n[3];
   if (step === null) return sig;
-  // D2117: in the English Suites a small letter was set by hand from the print (data/sources/bach-80x/signs/print/edits.tsv), against what the bar says.
-  const byHand = /^bwv8(0[6-9]|1[01])-/.test(f.id);
+  // D2117, D2126: in the English Suites and French Suite 1 a small letter was set by hand from the print (data/sources/bach-<bwv>/signs/print/edits.tsv), against what the bar says.
+  const byHand = /^bwv8(0[6-9]|1[0-2])-/.test(f.id);
   const barOn = [...f.bars].reverse().find((b) => b.on <= on)?.on ?? 0;
   const alter = signature(signatureKeyAt(f, on));
   const pcOf = (m: number) => ((m % 12) + 12) % 12;

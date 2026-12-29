@@ -44,11 +44,11 @@ The same user's twin "BWV 812: French Suite I (A = 415 Hz) - Harpsichord sound" 
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (2 Jan 2027: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 13.2, pp. 89-93: `signs/print/edits.tsv`, D2126. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 2 Jan 2027 (D2126)
 
 All 6 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 757631 by verits99 (https://musescore.com/user/13172/scores/757631), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -63,3 +63,13 @@ All 6 movements are in the developer view's MORE tab only (never in play; nothin
 
 ## The Allemande's upbeat (28 Dec 2026, D2097)
 The Allemande opens on its upbeat, which the file does not mark as one; it is now bar 0, and every bar after it has the print's number (each was one too high). The voice table's bar numbers moved with it. No note changed.
+
+**Read against the print 2 Jan 2027 (D2126):** `signs/print/edits.tsv` lists every difference between the file and the print (108 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- Allemande bar 11: a sign of three waves, read as the long trill; Menuet I bars 3 and 11 likewise (another typesetter, pental, reads those two as short);
+- Courante bar 22: B flat 4, as printed; both note files have B natural;
+- Gigue bars 17 and 18: a note held, where the file has a rest;
+- the signs rest on this one print; pental's files were compared, no manuscript was.
+
+**First ending (D2126):** Menuet I's first half, compared with the print.
+
+**Joined 2 Jan 2027 (D2126):** Menuet I, Menuet II and Menuet I again are one piece in the game (bwv812-4); bwv812-5 is only a building step. The da capo is the print's.
