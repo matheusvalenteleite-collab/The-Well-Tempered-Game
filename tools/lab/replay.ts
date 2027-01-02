@@ -9,7 +9,7 @@
  *   --all        with --verdicts, also the original's lines beside
  *   --json       the replay's tally, summary and changed notes as JSON
  *   --keys       list the parameters, their defaults and the log's values
- *   --preset C   D329: the CONFIG preset's parameters (src/bench/lab/presets.ts) instead of the log's
+ *   --preset C   D329: the CONFIG preset's parameters (src/workshop/lab/presets.ts) instead of the log's
  *                (--set still applies on top)
  *   --presets    D329: the log re-judged under every preset, one row each (right, wrong, missed, stray,
  *                joined, waits, doubles, PERFECT), the notes the player reached only
@@ -20,12 +20,12 @@
  */
 import { readFileSync } from "node:fs";
 import { MECH_DEFAULTS, MECH_SPEC, setMech, MECH, resetMech, asRecorded, type Mech } from "../../src/bench/mechanics.ts";
-import { parseLog } from "../../src/bench/lab/log.ts";
-import { diff, replay } from "../../src/bench/lab/replay.ts";
-import { describe } from "../../src/bench/lab/describe.ts";
-import { CONFIGS, configById, configMech } from "../../src/bench/lab/presets.ts";
-import { presetRow } from "../../src/bench/lab/preset-table.ts";
-import { parseStudy, takeOf } from "../../src/bench/lab/study.ts";
+import { parseLog } from "../../src/bench/run-log/log.ts";
+import { diff, replay } from "../../src/workshop/lab/replay.ts";
+import { describe } from "../../src/workshop/lab/describe.ts";
+import { CONFIGS, configById, configMech } from "../../src/workshop/lab/presets.ts";
+import { presetRow } from "../../src/workshop/lab/preset-table.ts";
+import { parseStudy, takeOf } from "../../src/workshop/lab/study.ts";
 
 const args = process.argv.slice(2);
 const file = args.find((a, i) => !a.startsWith("--") && !(args[i - 1] === "--set" || args[i - 1] === "--preset" || args[i - 1] === "--take"));

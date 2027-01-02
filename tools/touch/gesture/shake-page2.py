@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# D1076: the clips and traces for public/dev/shake-slur2/ (the ornament slurs of the winds, the sung voices and the strings, and the
+# D1076: the clips and traces for workshop/listening/shake-slur2/ (the ornament slurs of the winds, the sung voices and the strings, and the
 # sway onto the brass's lip vibrato and the organ's tremulant). Reads <dir>/<name>.wav and <name>.json of render.cjs's jobs
 # (<inst>-today and <inst>-slur for the trills; lip-today / lip-sway and trem-today / trem-sway for the sways), cuts the window round
 # the ornament (or the held notes), writes <out>/<name>.mp3 and <out>/traces.json, in the shape of shake-page.py's:

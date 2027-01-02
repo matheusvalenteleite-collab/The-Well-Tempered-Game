@@ -15,7 +15,7 @@
  */
 import type { TouchFugue } from "../touch/fugue.ts";
 import type { Options } from "./protos.ts";
-import { passageSpan } from "./lab/game.ts";
+import { passageSpan } from "./run-log/game.ts";
 
 export const TOOLS_KEY = "tg-tools-v1";
 export const TEMPO_MIN = 50;

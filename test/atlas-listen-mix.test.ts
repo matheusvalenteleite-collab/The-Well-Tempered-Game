@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MIX_DOUBLE_LEVEL, PATCHES, PRESETS, ownPatchIdFor, patchFor, patchIdFor, sampledNow, setPreset, setVoiceMix, type PatchId } from "../src/touch/sound.ts";
-import { compassOf, fitFor, rosterOf, shortName } from "../src/atlas-listen/ranges.ts";
+import { compassOf, fitFor, rosterOf, shortName } from "../src/workshop/atlas-listen/ranges.ts";
 
 test("atlas mixer: no mix, every sound's voices as before", () => {
   setVoiceMix(null);

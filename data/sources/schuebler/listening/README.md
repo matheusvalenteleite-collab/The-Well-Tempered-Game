@@ -1,4 +1,4 @@
-# How the Schübler registration listening page was made (public/dev/schuebler-organ/; 30 November 2026; D1134)
+# How the Schübler registration listening page was made (workshop/listening/schuebler-organ/; 30 November 2026; D1134)
 
 1. `npx vite --port 5321 --strictPort` (the dev server: render.cjs imports the game's own modules).
 2. `node render.cjs 5321 clips.json <scratch>/r` and `node render.cjs 5321 solos.json <scratch>/r` (and `solos2.json`, 646 and 647):
@@ -8,7 +8,7 @@
    A `solo` clip is one line alone (every other seat 80 dB down, every note still played).
 3. `python3 -I measure.py <scratch>/r`: each render's loudness full range and through the phone model (tools/touch/bass-phone/measure.py's:
    mono, two 600 Hz high-passes, ebur128), and for each clip the bass gap (the loudest other line alone minus the bass alone, LU).
-4. `node encode.cjs <scratch>/r public/dev/schuebler-organ 645-A-principal 645-B-trompete 645-C-cornet 649 650 648`: -20 LUFS integrated,
+4. `node encode.cjs <scratch>/r workshop/listening/schuebler-organ 645-A-principal 645-B-trompete 645-C-cornet 649 650 648`: -20 LUFS integrated,
    a limiter at -1 dBFS, a 1.5 s fade-out, MP3 96 kbps stereo.
 
 Measured (phone LUFS of each line alone, top line first; bass gap):

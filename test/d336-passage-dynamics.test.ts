@@ -1,5 +1,5 @@
 /**
- * D336: THE LAB's DYNAMICS in PASSAGE (src/bench/lab/passage-dyn.ts, ProtoGame.noteDyn): the player's own
+ * D336: THE LAB's DYNAMICS in PASSAGE (src/workshop/lab/passage-dyn.ts, ProtoGame.noteDyn): the player's own
  * notes (struck, hammer-ons, pull-offs) shaped as in FREE PLAY, the verdicts and points untouched; one
  * calibration, ADAPTIVE (dynamics.ts AdaptiveCal); the strike's curve trusting a firm tap more than a
  * soft one.
@@ -7,12 +7,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ADAPT_MIN_RATIO, ADAPT_N, AdaptiveCal, DEFAULT_CAL, DYN_MAX_DB, dynLevel, loadDynCal, logStrength, refsText, saveDynCal, saveZoneCal, SOFT_CUT_DB, strikeDb } from "../src/bench/lab/dynamics.ts";
-import { PassageDynamics, type StrikeReader } from "../src/bench/lab/passage-dyn.ts";
-import { replay } from "../src/bench/lab/replay.ts";
-import { configById, configMech } from "../src/bench/lab/presets.ts";
-import type { LabPassage } from "../src/bench/lab/log.ts";
-import type { LabEvent } from "../src/bench/lab/events.ts";
+import { ADAPT_MIN_RATIO, ADAPT_N, AdaptiveCal, DEFAULT_CAL, DYN_MAX_DB, dynLevel, loadDynCal, logStrength, refsText, saveDynCal, saveZoneCal, SOFT_CUT_DB, strikeDb } from "../src/bench/run-log/dynamics.ts";
+import { PassageDynamics, type StrikeReader } from "../src/workshop/lab/passage-dyn.ts";
+import { replay } from "../src/workshop/lab/replay.ts";
+import { configById, configMech } from "../src/workshop/lab/presets.ts";
+import type { LabPassage } from "../src/bench/run-log/log.ts";
+import type { LabEvent } from "../src/bench/run-log/events.ts";
 import type { NoteDynAsk } from "../src/bench/proto-game.ts";
 import type { Sounding } from "../src/touch/chip.ts";
 import { synthPreparer, synthRun } from "../tools/lab/lab-synth.ts";
@@ -202,7 +202,7 @@ test("D336: in the game: every note of the player's asked (struck, hammer-ons, p
 });
 
 test("D336: the lab wires it: PASSAGE with the sampled piano, never BLUETOOTH; one setting shown in both tabs", () => {
-  const src = readFileSync(new URL("../src/bench/lab/LabApp.tsx", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../src/workshop/lab/LabApp.tsx", import.meta.url), "utf8");
   assert.match(src, /const dynOn = s\.dynMode !== "off" && presetById\(sound\)\.id === "pianoSampled" && !passage\.bt;/);
   assert.match(src, /<DynPick id="lab-passage-dyn"/);
   assert.match(src, /<DynPick id="lab-free-dyn"/);

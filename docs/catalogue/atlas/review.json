@@ -832,7 +832,7 @@
     },
     {
      "d": "D1134",
-     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
+     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
     {
      "d": "D423",
@@ -843,7 +843,7 @@
      "what": "Diagnosis"
     }
    ],
-   "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D423 (THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPA); D349 (Diagnosis).",
+   "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble); D423 (THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPA); D349 (Diagnosis).",
    "improvement": "Most prominent sound in the game (the organ manuals of 280+ pieces). Synthesised stops (D349, D423); the recorded VCSL organ exists (pipeOrgan) but carries few pieces. Next step: A/B the synthesised plenum against pipeOrgan on 3 organ chorales and a trio sonata (M), and measure onset/chiff consistency across the compass. Do not replace without the owner's ear."
   },
   {
@@ -2062,14 +2062,14 @@
     },
     {
      "d": "D1134",
-     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
+     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
     {
      "d": "D349",
      "what": "Diagnosis"
     }
    ],
-   "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D349 (Diagnosis).",
+   "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble); D349 (Diagnosis).",
    "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
@@ -2560,7 +2560,7 @@
     },
     {
      "d": "D1156",
-     "what": "THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in the game until the owner picks): https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (public/dev/organ-fugues/)"
+     "what": "THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in the game until the owner picks): https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (workshop/listening/organ-fugues/)"
     },
     {
      "d": "D1139",
@@ -3783,7 +3783,7 @@
    "reasons": [
     {
      "d": "D1134",
-     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
+     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
     {
      "d": "D357",
@@ -3794,7 +3794,7 @@
      "what": "Diagnosis"
     }
    ],
-   "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D357 (1. The stops one touch away); D349 (Diagnosis).",
+   "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble); D357 (1. The stops one touch away); D349 (Diagnosis).",
    "improvement": "Synthesised organ stop; part of the registration (D349). Keep."
   },
   {
@@ -5177,7 +5177,7 @@
     },
     {
      "d": "D1156",
-     "what": "THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in the game until the owner picks): https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (public/dev/organ-fugues/)"
+     "what": "THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in the game until the owner picks): https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (workshop/listening/organ-fugues/)"
     },
     {
      "d": "D1139",
@@ -6671,10 +6671,10 @@
     },
     {
      "d": "D1134",
-     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
+     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     }
    ],
-   "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble).",
+   "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble).",
    "improvement": "Synthesised organ stop; part of the registration (D349). Keep."
   },
   {
@@ -7632,14 +7632,14 @@
    "reasons": [
     {
      "d": "D1134",
-     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
+     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
     {
      "d": "D349",
      "what": "Diagnosis"
     }
    ],
-   "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D349 (Diagnosis).",
+   "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble); D349 (Diagnosis).",
    "improvement": "Synthesised organ stop; part of the registration (D349). Keep."
   },
   {

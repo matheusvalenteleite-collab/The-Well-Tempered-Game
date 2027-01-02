@@ -5,11 +5,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FAMILIES, FUGUE_STYLES, fits, homeFor, isStyle, PLANNED_STYLES, styleIds } from "../src/touch/drum-library.ts";
-import { padChoice, padGroups, padStyle } from "../src/bench/soundlab/drum-pad.ts";
-import { changeKind, defaults, linkOf, parseLink } from "../src/bench/soundlab/lab-state.ts";
-import { FUGUES, LAB_SOUNDS, planOf } from "../src/bench/soundlab/lab-engine.ts";
-import { DROPPED, IDEAS, ideaPlayable, ideaSettings } from "../src/bench/soundlab/ideas.ts";
-import { summaryOf } from "../src/bench/soundlab/summary.ts";
+import { padChoice, padGroups, padStyle } from "../src/workshop/soundlab/drum-pad.ts";
+import { changeKind, defaults, linkOf, parseLink } from "../src/workshop/soundlab/lab-state.ts";
+import { FUGUES, LAB_SOUNDS, planOf } from "../src/workshop/soundlab/lab-engine.ts";
+import { DROPPED, IDEAS, ideaPlayable, ideaSettings } from "../src/workshop/soundlab/ideas.ts";
+import { summaryOf } from "../src/workshop/soundlab/summary.ts";
 import { fugueById } from "../src/touch/fugue.ts";
 import { PIECE_SOUND } from "../src/touch/piece-sound.ts";
 

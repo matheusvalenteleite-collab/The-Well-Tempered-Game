@@ -90,7 +90,7 @@ test("D2009: a run begun off the beat puts its drums on the bar's beat grid", ()
 
 test("D2009: the engine hands the clock on for a change of sound, mix and tempo, never a jump", async () => {
   const { readFileSync } = await import("node:fs");
-  const src = readFileSync(new URL("../src/atlas-listen/engine.ts", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../src/workshop/atlas-listen/engine.ts", import.meta.url), "utf8");
   // D2031: setSound and setDrums go through swapSound, which carries on.
   for (const m of ["private async swapSound", "async setMix", "private restartHere"]) {
     const body = src.slice(src.indexOf(`${m}(`), src.indexOf("\n  }\n", src.indexOf(`${m}(`)));

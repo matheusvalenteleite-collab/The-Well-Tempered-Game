@@ -95,7 +95,7 @@ test("D393: BUSONI on the harpsichord and the organ: articulation, the box and t
     }
   }
   // The Lab's own reading picker unchanged: every reading the fugue has.
-  const lab = src("src/bench/lab/LabApp.tsx");
+  const lab = src("src/workshop/lab/LabApp.tsx");
   assert.match(lab, /id="lab-reading"/);
   assert.match(lab, /readingsOf\(/);
 });

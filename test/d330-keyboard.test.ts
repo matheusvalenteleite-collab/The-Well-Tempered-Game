@@ -1,12 +1,12 @@
 /**
- * D330, FREE PLAY's KEYBOARD (src/bench/lab/free.ts Keyboard): a piano stood on end on each bar, black
+ * D330, FREE PLAY's KEYBOARD (src/workshop/lab/free.ts Keyboard): a piano stood on end on each bar, black
  * keys inner, white keys outer and running on between the blacks; a weighted nearest-centre hit test
  * (centres, the black key's slanted tip, mirror symmetry); IN THE KEY's white keys; a touch and a
  * sideways slide on the keyboard struck and logged.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FreePlay, freeRows, Keyboard, KB_DEFAULT, PIANO_WHITES, whitePcs, whiteShare } from "../src/bench/lab/free.ts";
+import { FreePlay, freeRows, Keyboard, KB_DEFAULT, PIANO_WHITES, whitePcs, whiteShare } from "../src/workshop/lab/free.ts";
 import { FUGUES, fugueById } from "../src/touch/fugue.ts";
 import { resetMech } from "../src/bench/mechanics.ts";
 import { BAR } from "../src/bench/protos.ts";

@@ -12,11 +12,11 @@ import { barAt, bandNotes, everyNote, fugueById, loadExtras, MORE_BACH, PIECES, 
 import { accompaniment, DULL_VOICES, stepRange, voicesFrom } from "../src/touch/voice-mode.ts";
 import { parsePitch } from "../src/music/pitch.ts";
 import { splitDivisi } from "../tools/touch/divisi.ts";
-import { labGame } from "../src/bench/lab/game.ts";
-import { silentChip } from "../src/bench/lab/replay.ts";
+import { labGame } from "../src/bench/run-log/game.ts";
+import { silentChip } from "../src/workshop/lab/replay.ts";
 import { kindsOf } from "../src/touch/practice.ts";
 import { voicing, type Chip } from "../src/touch/chip.ts";
-import type { LabPassage } from "../src/bench/lab/log.ts";
+import type { LabPassage } from "../src/bench/run-log/log.ts";
 
 await loadExtras();
 

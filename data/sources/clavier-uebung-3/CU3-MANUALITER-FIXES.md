@@ -72,7 +72,7 @@ PIPE ORGAN, registration B (D1149): the flutes on every moving line, a hymn in o
 render.cjs `solo` clips, phone model of measure.py): **672 5.4, 673 5.4, 674 5.3, 675 5.3, 679 5.3, 681 5.4, 683 5.2, 685 5.3, 687 5.4, 689 5.3 LU** (first 50-90 s of each piece, the gaps before the raise:
 8.6, 8.6, 9.1, 7.5, 9.2, 6.7, 11.7, 9.1, 13.1, 10.5). The bass levels (×1.17 to ×1.95) are in `presets.ts`. Tempi editorial, `tools/tempi/more-bach.ts`.
 
-Listening page: `public/dev/cu3-manualiter/` (clips from `listening/clips-manualiter.json` rendered with the Schübler harness: the Clavier-Übung III harness `listening/render.cjs` stopped
+Listening page: `workshop/listening/cu3-manualiter/` (clips from `listening/clips-manualiter.json` rendered with the Schübler harness: the Clavier-Übung III harness `listening/render.cjs` stopped
 working on 30 Nov/1 Dec with "not on the organ: chamberOrgan pianoSampled" even for 676 and 677's own jobs: not looked into).
 
 ## 684, 686, 688 (D1203) and 689's bar 66, closed (1 Dec 2026)

@@ -135,7 +135,7 @@ test("D1480: the rate is kept per piece on the device and forgotten when the pie
 });
 
 test("D1480, the audit: every module that turns ticks into seconds reads the played tempo, not tempoOf", () => {
-  for (const f of ["src/touch/score-drums.ts", "src/touch/drum-presets.ts", "src/touch/rock-drums.ts", "src/touch/chip/texture.ts", "src/touch/canon-ribbon.ts", "src/touch/fugue-morph.ts", "src/touch/world-sfx.ts", "src/bench/soundlab/summary.ts", "src/bench/HearSubject.tsx"]) {
+  for (const f of ["src/touch/score-drums.ts", "src/touch/drum-presets.ts", "src/touch/rock-drums.ts", "src/touch/chip/texture.ts", "src/touch/canon-ribbon.ts", "src/touch/fugue-morph.ts", "src/touch/world-sfx.ts", "src/workshop/soundlab/summary.ts", "src/bench/HearSubject.tsx"]) {
     const s = src(f);
     assert.doesNotMatch(s, /\btempoOf\b/, `${f} still reads the default tempo`);
     assert.match(s, /\bplayedTempo\b/, f);

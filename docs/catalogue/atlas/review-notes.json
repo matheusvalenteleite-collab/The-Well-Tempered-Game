@@ -2,7 +2,7 @@
  "orgPrincipal": {
   "quality": "B (ear)",
   "merits": "yes",
-  "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D423 (THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPA); D349 (Diagnosis).",
+  "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble); D423 (THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPA); D349 (Diagnosis).",
   "improvement": "Most prominent sound in the game (the organ manuals of 280+ pieces). Synthesised stops (D349, D423); the recorded VCSL organ exists (pipeOrgan) but carries few pieces. Next step: A/B the synthesised plenum against pipeOrgan on 3 organ chorales and a trio sonata (M), and measure onset/chiff consistency across the compass. Do not replace without the owner's ear.",
   "evidence": "Synthesised: no artefacts to measure; idiom by design (registration as an organist draws it, D322/D349)."
  },
@@ -30,7 +30,7 @@
  "orgFlute": {
   "quality": "B (ear)",
   "merits": "no",
-  "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D349 (Diagnosis).",
+  "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble); D349 (Diagnosis).",
   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies.",
   "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
  },
@@ -163,7 +163,7 @@
  "orgTrompete": {
   "quality": "B (ear)",
   "merits": "no",
-  "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D357 (1. The stops one touch away); D349 (Diagnosis).",
+  "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble); D357 (1. The stops one touch away); D349 (Diagnosis).",
   "improvement": "Synthesised organ stop; part of the registration (D349). Keep.",
   "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
  },
@@ -408,7 +408,7 @@
  "orgSubbass": {
   "quality": "B (ear)",
   "merits": "no",
-  "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble).",
+  "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble).",
   "improvement": "Synthesised organ stop; part of the registration (D349). Keep.",
   "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
  },
@@ -520,7 +520,7 @@
  "orgPedal8": {
   "quality": "B (ear)",
   "merits": "no",
-  "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D349 (Diagnosis).",
+  "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble); D349 (Diagnosis).",
   "improvement": "Synthesised organ stop; part of the registration (D349). Keep.",
   "evidence": "Synthesised: judged by idiom and by whether a decision chose it."
  },

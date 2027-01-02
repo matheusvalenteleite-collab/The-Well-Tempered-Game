@@ -18,8 +18,8 @@ import { wholeReadingOf } from "../src/touch/readings.ts";
 import { PT } from "../src/i18n/pt.ts";
 import { ES } from "../src/i18n/es.ts";
 import { MECH } from "../src/bench/mechanics.ts";
-import { replay } from "../src/bench/lab/replay.ts";
-import type { LabPassage } from "../src/bench/lab/log.ts";
+import { replay } from "../src/workshop/lab/replay.ts";
+import type { LabPassage } from "../src/bench/run-log/log.ts";
 import type { Chip, Play } from "../src/touch/chip.ts";
 import { synthEvents, type SynthEvent, type SynthNote } from "../tools/lab/lab-synth.ts";
 

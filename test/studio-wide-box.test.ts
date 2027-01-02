@@ -60,7 +60,7 @@ test("the box runs under the bars with the time scale and play line of the part 
   // The judging geometry and the hint read the roll between the bars, as the box draws it.
   const app = src("src/bench/BenchApp.tsx");
   assert.ok(!app.includes('document.querySelector(".tg-roll")'));
-  assert.ok(!src("src/bench/lab/LabApp.tsx").includes('document.querySelector(".tg-roll")'));
+  assert.ok(!src("src/workshop/lab/LabApp.tsx").includes('document.querySelector(".tg-roll")'));
   const veil = Number(/const BAR_VEIL = ([\d.]+);/.exec(src("src/bench/paint-proto.ts"))?.[1]);
   assert.ok(veil > 0.3 && veil < 0.7, `the bars translucent (${veil})`);
 });

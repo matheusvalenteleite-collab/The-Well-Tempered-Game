@@ -308,7 +308,7 @@ export const PRESETS: Preset[] = [
     also: ["orgPleno", "orgPedalPleno"],
     // D1134, D1142: the Schübler Chorales, registered as historically informed organists and Bach's stop marks (D1110): one colour per
     // manual, each line at its marked octave (the notes moved by the import, so the pedal here sounds as written: orgSubbass, no 16′ of its own).
-    // B on the listening page (public/dev/schuebler-organ/), chosen at the owner's "choose the best" (D1142). The obbligato a flute 8' and 4', the hymn the Trompete (a solo
+    // B on the listening page (workshop/listening/schuebler-organ/), chosen at the owner's "choose the best" (D1142). The obbligato a flute 8' and 4', the hymn the Trompete (a solo
     // reed; 646, 647, 650's at 4 Fuß in the pedal), a second manual's line the Principal, the pedal Subbass 16' with Octavbass 8'. Levels set once
     // per piece: 648's "Dextra forte" +2 dB; the bass +2 dB (648) and +4 dB (646, its left hand at 16 Fuß; D1142: was +3, 6.4 LU) to stay within 6 LU on a phone (D1046).
     pieces: {
@@ -352,7 +352,7 @@ export const PRESETS: Preset[] = [
       "bwv552-2": { 5: [["orgPleno", 0.08], ["orgPleno", -0.04], ["orgPleno", 0.04], ["orgPleno", -0.08], ["orgPedalPleno", 0]] },
       // D1144: the St Anne prelude ("Praeludium pro Organo pleno") on the fugue's full organ, one colour throughout: its echoes' "piano"/"forte" are registration, and loudness is never tied to the score.
       "bwv552-1": { 5: [["orgPleno", 0.08], ["orgPleno", -0.04], ["orgPleno", 0.04], ["orgPleno", -0.08], ["orgPedalPleno", 0]] },
-      // D1143: Clavier-Übung III's "Allein Gott" settings, CHOSEN (B on public/dev/cu3-chorales/, D1149), registered as
+      // D1143: Clavier-Übung III's "Allein Gott" settings, CHOSEN (B on workshop/listening/cu3-chorales/, D1149), registered as
       // historically informed organists do (D1110, D1118). 676 "a 2 Clav. e Pedale": each manual its own colour, fixed for the piece: the right hand a
       // flute 8′ and 4′, the left hand the Principal 8′ (the two lines cross: two colours keep them apart), the pedal soft, Subbass 16′ with Gedackt 8′.
       // 677 manualiter (no pedal): one colour, the flutes, on all three lines (the bass on the manual's flute too, not a pedal stop).

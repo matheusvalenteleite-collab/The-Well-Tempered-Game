@@ -8,7 +8,7 @@ import { fugueById, loadExtras } from "../src/touch/fugue.ts";
 import { PIECE_SOUND } from "../src/touch/piece-sound.ts";
 import { JOINED, PATCHES, PRESETS, patchFor, pieceLineUp, presetById, setPreset, setVoiceMix, type PatchId } from "../src/touch/sound.ts";
 import { GUESTS, guestGain, guestsOf } from "../src/touch/sound/guests.ts";
-import { compassOf, fitFor, rosterOf, shortName } from "../src/atlas-listen/ranges.ts";
+import { compassOf, fitFor, rosterOf, shortName } from "../src/workshop/atlas-listen/ranges.ts";
 
 await loadExtras();
 const seats = (sound: string, id: string) => {

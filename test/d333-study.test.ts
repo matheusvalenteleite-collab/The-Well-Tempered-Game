@@ -14,12 +14,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { barStart, beatOf, fugueById, inBar } from "../src/touch/fugue.ts";
 import { tempoOf } from "../src/touch/tempi.ts";
-import { labGame } from "../src/bench/lab/game.ts";
-import { replay, silentChip, tally } from "../src/bench/lab/replay.ts";
-import { configById, configMech } from "../src/bench/lab/presets.ts";
-import { STUDY_EXCERPTS, pieceShort, type StudyExcerpt } from "../src/bench/lab/study-excerpts.ts";
-import { addTake, newStudy, parseStudy, studyMech, takeOf, STUDY_PRESET } from "../src/bench/lab/study.ts";
-import { excerptReport, studyMarkdown, takeStats } from "../src/bench/lab/study-report.ts";
+import { labGame } from "../src/bench/run-log/game.ts";
+import { replay, silentChip, tally } from "../src/workshop/lab/replay.ts";
+import { configById, configMech } from "../src/workshop/lab/presets.ts";
+import { STUDY_EXCERPTS, pieceShort, type StudyExcerpt } from "../src/workshop/lab/study-excerpts.ts";
+import { addTake, newStudy, parseStudy, studyMech, takeOf, STUDY_PRESET } from "../src/workshop/lab/study.ts";
+import { excerptReport, studyMarkdown, takeStats } from "../src/workshop/lab/study-report.ts";
 import { synthStudy } from "../tools/lab/study-synth.ts";
 
 /** The notes the player strikes in an excerpt (not riding, one per onset), with their times (s). */

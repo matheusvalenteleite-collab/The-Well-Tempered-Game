@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# D1070: the listening page's clips and traces for public/dev/shake-slur/ (the ornament slurs: brass, GAME BOY, SWITCHED-ON, guitar).
+# D1070: the listening page's clips and traces for workshop/listening/shake-slur/ (the ornament slurs: brass, GAME BOY, SWITCHED-ON, guitar).
 # Reads <dir>/<name>.wav and <name>.json of render.cjs's jobs (<inst>-today and <inst>-slur / guitar-hammer), cuts the window
 # round the ornament, writes <out>/<name>.mp3 and <out>/traces.json (the written notes, the pitch heard, the loudness):
 # the same shape as the strings slide page (D1072): pitch (autocorrelation, 25 ms frames every 10 ms, within 150 cents of the

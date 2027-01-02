@@ -12,9 +12,9 @@
 import type { Chip } from "../../src/touch/chip.ts";
 import { fugueById } from "../../src/touch/fugue.ts";
 import { tempoOf } from "../../src/touch/tempi.ts";
-import { labGame } from "../../src/bench/lab/game.ts";
-import type { LabEvent } from "../../src/bench/lab/events.ts";
-import type { LabPassage } from "../../src/bench/lab/log.ts";
+import { labGame } from "../../src/bench/run-log/game.ts";
+import type { LabEvent } from "../../src/bench/run-log/events.ts";
+import type { LabPassage } from "../../src/bench/run-log/log.ts";
 import type { Rows } from "../../src/bench/proto-game.ts";
 import { waitPoints } from "../../src/bench/band-time.ts";
 import { withMech } from "../../src/bench/mechanics.ts";

@@ -1,5 +1,5 @@
 /**
- * Atlas LISTEN, EXPORT (src/atlas-listen/export.ts): the piece rendered offline by the game's own engine; every note of the piece is struck in
+ * Atlas LISTEN, EXPORT (src/workshop/atlas-listen/export.ts): the piece rendered offline by the game's own engine; every note of the piece is struck in
  * the render, at the written length; the file is a 16-bit stereo WAV of that render. (The browser's own render of real sound is checked by
  * tools/atlas/export-check.cjs on the built page.)
  */
@@ -7,7 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Chip } from "../src/touch/chip.ts";
 import { everyNote, fugueById, loadPiece } from "../src/touch/fugue.ts";
-import { encodeWav, exportName, renderPiece } from "../src/atlas-listen/export.ts";
+import { encodeWav, exportName, renderPiece } from "../src/workshop/atlas-listen/export.ts";
 import { FakeAudioContext, installFakeAudio } from "./fake-audio.ts";
 
 /** A browser's OfflineAudioContext, enough for the export: time moves from one suspend to the next. */

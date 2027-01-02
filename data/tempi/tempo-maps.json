@@ -42,7 +42,7 @@
       "reference": "section I (4/2, stile antico): half note 56",
       "own": true,
       "entries": [
-        { "bar": 37, "factor": 1.25, "source": "editorial", "edition": "D1138: setting 3 on the listening page (public/dev/st-anne/), chosen at the owner's \"choose the best\": section II (6/4), quarter notes a quarter faster" },
+        { "bar": 37, "factor": 1.25, "source": "editorial", "edition": "D1138: setting 3 on the listening page (workshop/listening/st-anne/), chosen at the owner's \"choose the best\": section II (6/4), quarter notes a quarter faster" },
         { "bar": 82, "factor": 1.1, "source": "editorial", "edition": "D1138: section III (12/8), quarter notes a tenth faster than section I's" }
       ]
     },

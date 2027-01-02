@@ -12,9 +12,9 @@ import { DOUBLE_MS, EDGE_SHARE, LADDER_ROW_MIN, OWN_FRESH_S, PERFECT_MS, SLIDE_M
 import { LEGATO_GAP_MS, LEGATO_GAP_SHARE, legatoGapMs } from "../src/bench/articulation.ts";
 import { options } from "../src/touch/lanes.ts";
 import { CLASSIC_VALUES, MECH, MECH_CLASSIC, MECH_DEFAULTS, MECH_SPEC, mechChanges, PAGE_MECH, resetMech, setMech, withMech } from "../src/bench/mechanics.ts";
-import { diff, replay, tally } from "../src/bench/lab/replay.ts";
-import { describe as lines } from "../src/bench/lab/describe.ts";
-import { parseLog, logText, type LabPassage } from "../src/bench/lab/log.ts";
+import { diff, replay, tally } from "../src/workshop/lab/replay.ts";
+import { describe as lines } from "../src/workshop/lab/describe.ts";
+import { parseLog, logText, type LabPassage } from "../src/bench/run-log/log.ts";
 import { synthRun } from "../tools/lab/lab-synth.ts";
 
 const II12: LabPassage = { piece: "wtc2f12", voice: 0, fromBar: 1, toBar: 6, bpm: 79, tempoPct: 100, proto: "ladder", wait: false, bt: false, reading: null };

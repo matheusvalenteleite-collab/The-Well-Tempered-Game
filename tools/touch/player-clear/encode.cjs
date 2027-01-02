@@ -1,4 +1,4 @@
-// D1223: render.cjs's wavs as public/dev/player-distinct/<name>.mp3, the other dev pages' way (data/sources/schuebler/listening/
+// D1223: render.cjs's wavs as workshop/listening/player-distinct/<name>.mp3, the other dev pages' way (data/sources/schuebler/listening/
 // encode.cjs): matched to -20 LUFS integrated (ffmpeg ebur128), a limiter at -1 dBFS, a 1.5 s fade-out, MP3 96 kbps stereo;
 // measured again as encoded.
 // usage: node encode.cjs <render dir> <out dir> <name>...

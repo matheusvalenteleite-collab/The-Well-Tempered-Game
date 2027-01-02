@@ -37,7 +37,7 @@ export const CLEAR_MAX_DB = 1;
 export const CLEAR_MAX_CUT_DB = 3;
 
 /**
- * The candidates measured and put on the listening page (public/dev/player-distinct/): A the presence alone; B presence,
+ * The candidates measured and put on the listening page (workshop/listening/player-distinct/): A the presence alone; B presence,
  * clarity and a little focus; C the same, stronger. Each one's makeup measured so that the player's line alone is as loud as
  * without it (tools/touch/player-clear/measure.py: the mean over seven seats, full range for a computer, the phone model for a
  * phone). D1223: C chosen (the measure in docs/decisions/D1200-D1299.md).

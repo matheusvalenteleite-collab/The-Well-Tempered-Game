@@ -8,9 +8,9 @@
  * value early), resting there until its time. D332: `scatterPx` (a landing's height, normally spread)
  * and `randomY` (a random tapper: any height on the bar).
  */
-import { silentChip } from "../../src/bench/lab/replay.ts";
-import { labGame } from "../../src/bench/lab/game.ts";
-import { LabRecorder, type LabLog, type LabPassage } from "../../src/bench/lab/log.ts";
+import { silentChip } from "../../src/workshop/lab/replay.ts";
+import { labGame } from "../../src/bench/run-log/game.ts";
+import { LabRecorder, type LabLog, type LabPassage } from "../../src/bench/run-log/log.ts";
 import type { Rows } from "../../src/bench/proto-game.ts";
 
 export interface SynthStyle {

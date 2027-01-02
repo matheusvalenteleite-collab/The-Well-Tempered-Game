@@ -12,9 +12,9 @@ import { MECH, MECH_DEFAULTS, MECH_SPEC, withMech } from "../src/bench/mechanics
 import { exprFamily, GLENN, glennParam, labPlayParam, isKeyboard, joinedByEar, nextStrongBeat, overHoldS, RingList, SLIDE_TRACK_TAU, slideGlideTau, slidePhase, SlideSlur, slurRingS, slurTaperDb } from "../src/bench/glenn.ts";
 import { ShakeReader, shakeThresholds } from "../src/touch/free-ornament.ts";
 import { accentHeld, accentVerdict } from "../src/bench/accent.ts";
-import { replay } from "../src/bench/lab/replay.ts";
-import type { LabPassage } from "../src/bench/lab/log.ts";
-import type { LabEvent } from "../src/bench/lab/events.ts";
+import { replay } from "../src/workshop/lab/replay.ts";
+import type { LabPassage } from "../src/bench/run-log/log.ts";
+import type { LabEvent } from "../src/bench/run-log/events.ts";
 import type { Chip, Play } from "../src/touch/chip.ts";
 import type { ProtoGame } from "../src/bench/proto-game.ts";
 import { setPreset } from "../src/touch/sound.ts";
@@ -53,7 +53,7 @@ test("D376/D378: the flag a Lab parameter; on in the game (D378); lab.html?glenn
   // play.html's entry sets nothing: the defaults are Glenn's. The Lab's reads the page's address.
   const lite = readFileSync(new URL("../src/bench/lite-main.tsx", import.meta.url), "utf8");
   assert.ok(!/glenn/i.test(lite));
-  const lab = readFileSync(new URL("../src/bench/lab/lab-main.tsx", import.meta.url), "utf8");
+  const lab = readFileSync(new URL("../src/workshop/lab/lab-main.tsx", import.meta.url), "utf8");
   assert.ok(lab.includes("labPlayParam(location.search)"));
 });
 

@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { asRecorded, CLASSIC_VALUES, MECH, MECH_CLASSIC, MECH_DEFAULTS, withMech } from "../src/bench/mechanics.ts";
-import { configById, configMech } from "../src/bench/lab/presets.ts";
+import { configById, configMech } from "../src/workshop/lab/presets.ts";
 import { labPlayParam } from "../src/bench/glenn.ts";
 import { beatOf, fugueById } from "../src/touch/fugue.ts";
 import { ShakeReader, shakeThresholds } from "../src/touch/free-ornament.ts";
@@ -20,9 +20,9 @@ import { ProtoGame, type Rows } from "../src/bench/proto-game.ts";
 import { protoById } from "../src/bench/protos.ts";
 import { tempoOf } from "../src/touch/tempi.ts";
 import type { Chip } from "../src/touch/chip.ts";
-import { replay } from "../src/bench/lab/replay.ts";
-import { parseLog, type LabLog } from "../src/bench/lab/log.ts";
-import { parseStudy } from "../src/bench/lab/study.ts";
+import { replay } from "../src/workshop/lab/replay.ts";
+import { parseLog, type LabLog } from "../src/bench/run-log/log.ts";
+import { parseStudy } from "../src/workshop/lab/study.ts";
 import { RULES } from "../src/bench/lite.ts";
 import type { Material } from "./d342-sim.ts";
 import { gameFor, ROWS as GROWS } from "./d342-sim.ts";
@@ -39,10 +39,10 @@ test("D378: Glenn's mechanics are the default (play.html, the tutorial, the Lab)
   assert.equal(labPlayParam("?glenn=0"), null, "MECHANICS: CLASSIC's page removed");
   assert.equal(labPlayParam("?glenn=1"), "glenn");
   // The Lab's play page: no badge but the way back; the Lab links it (no CLASSIC page).
-  const main = src("src/bench/lab/lab-main.tsx");
+  const main = src("src/workshop/lab/lab-main.tsx");
   assert.doesNotMatch(main, /GLENN MECHANICS ON|MECHANICS: CLASSIC/);
   assert.match(main, /setMech\(\{ glenn: true \}\)/);
-  const lab = src("src/bench/lab/LabApp.tsx");
+  const lab = src("src/workshop/lab/LabApp.tsx");
   assert.match(lab, /href="\?glenn=1"[^]*PLAY ALL PIECES/);
   assert.doesNotMatch(lab, /\?glenn=0|MECHANICS: CLASSIC/);
   // HOW TO PLAY: joined by ear, over-legato, the slide's slur; the accent asks no hold.

@@ -1,5 +1,5 @@
 /**
- * D320, THE LAB's FREE PLAY (src/bench/lab/free.ts): the rows (the key's notes or every semitone round
+ * D320, THE LAB's FREE PLAY (src/workshop/lab/free.ts): the rows (the key's notes or every semitone round
  * the voice's range), a touch striking the row under it with its place across the bar as the attack,
  * the other thumb still down joining, a shake becoming a mordent or a trill, a slide after its dwell;
  * MECH switches obeyed. A fake chip records what would sound.
@@ -7,7 +7,7 @@
 import { BAR } from "../src/bench/protos.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FreePlay, freeRows, keyOf, SLIDE_DWELL_MS } from "../src/bench/lab/free.ts";
+import { FreePlay, freeRows, keyOf, SLIDE_DWELL_MS } from "../src/workshop/lab/free.ts";
 import { fugueById } from "../src/touch/fugue.ts";
 import { MECH, resetMech } from "../src/bench/mechanics.ts";
 import { barDynamic } from "../src/bench/protos.ts";

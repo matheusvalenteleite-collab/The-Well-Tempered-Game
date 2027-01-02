@@ -6,7 +6,7 @@ import { REVOKED_SPAN_S, STRAY_SPAN_S, WRONG_WORTH } from "../scoring.ts";
 import type { Contact, KeyPress } from "./types.ts";
 import { PAD_SPLIT, PRELUDE_TAP_MS, type RunResults, type Verdict } from "./scoring.ts";
 import { contourOk, keyPlace, laneOk, stepNear, stepPitch } from "../protos.ts";
-import type { LadderWhy } from "../lab/events.ts";
+import type { LadderWhy } from "../run-log/events.ts";
 import { ladderMove } from "../ladder-rule.ts";
 import { pianoKey } from "../placed.ts";
 import { ENTRY_POINTS } from "./constants.ts";

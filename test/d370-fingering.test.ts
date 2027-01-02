@@ -12,8 +12,8 @@ import { readingsOf, type Reading } from "../src/touch/readings.ts";
 import { tempoOf } from "../src/touch/tempi.ts";
 import { intentsOf, PLAN_K, pattern, planCost, planFingerings, planTouches, SAME_THUMB_MIN_S, type Fingering, type PlanNote, type Thumb } from "../src/bench/fingering.ts";
 import { MECH_DEFAULTS } from "../src/bench/mechanics.ts";
-import { presetRow } from "../src/bench/lab/preset-table.ts";
-import type { LabPassage } from "../src/bench/lab/log.ts";
+import { presetRow } from "../src/workshop/lab/preset-table.ts";
+import type { LabPassage } from "../src/bench/run-log/log.ts";
 import { synthEvents, type SynthEvent, type SynthNote } from "../tools/lab/lab-synth.ts";
 import { allReadingsOf } from "./book-readings.ts";
 

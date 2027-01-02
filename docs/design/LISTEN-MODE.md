@@ -20,7 +20,7 @@ Line numbers are those of the dev branch on 1 Dec 2026 (after "Merge dev", 396d6
 
 1. **Most of the engine already exists.** The developer-only SOUND LAB (D497, `soundlab.html`) runs the real game by itself,
    every voice sounding, with play/pause, seek by bar, loop and a scrub strip drawn from the fugue's form
-   (`src/bench/soundlab/lab-engine.ts:1-13`, `:215-298`; `SoundLab.tsx:138-155`, `:301-340`). LISTEN is, at its core, the Sound
+   (`src/workshop/soundlab/lab-engine.ts:1-13`, `:215-298`; `SoundLab.tsx:138-155`, `:301-340`). LISTEN is, at its core, the Sound
    Lab's engine given a player's screen. It is not a new player, and it is not a recording.
 2. **Three real engine gaps** must be closed before LISTEN is good: (a) a seek drops every note already sounding at the seek
    point (`src/touch/voice-mode.ts:91-96` keeps only notes with `on >= from`), so a suspension tied over the bar line vanishes;
@@ -315,7 +315,7 @@ picks A or C: `jumpOut(0.06)`; after 60 ms `game.stopAll()`; build the game at t
 the gate calls. Decision numbers left: D1295-D1299 (then ask the coordinator).
 
 **Phase 1: the MVP, in the developer view only (`full` in BenchApp.tsx:403); players get nothing until the owner has tried it.**
-1. **The engine** (`src/bench/listen.ts`, new, modelled on `src/bench/soundlab/lab-engine.ts:215-298`): play, pause (stopAll,
+1. **The engine** (`src/bench/listen.ts`, new, modelled on `src/workshop/soundlab/lab-engine.ts:215-298`): play, pause (stopAll,
    keep the tick), seek(tick) = the jump above, the end (back to the selection, nothing recorded). Pure helpers, unit-tested:
    sections (`f.sections` where more than one, else `formOf(f).seams` from `src/touch/form-points.ts:38`, else cadences, else
    none), bar↔tick (`barStart`, `barAt` in `src/touch/fugue.ts:326`, `:402`), the scrubber's position↔bar (snap to bars), previous

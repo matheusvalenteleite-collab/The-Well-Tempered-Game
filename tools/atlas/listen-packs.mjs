@@ -1,6 +1,6 @@
 // The Atlas LISTEN tab's sounds as the artifact's own files (an artifact page reaches no other host): the game's samples and
 // recorded bands packed into packs/pNNN.mp3 (≤ 14 MB each, the artifact's limit is 15 MB a binary file; named .mp3 and opening with an ID3 tag, so that the host serves every pack as the same audio type) with packs/index.json
-// mapping each "samples/…" or "recorded/…" path to [pack, offset, length] (src/atlas-listen/assets.ts reads them).
+// mapping each "samples/…" or "recorded/…" path to [pack, offset, length] (src/workshop/atlas-listen/assets.ts reads them).
 // MP3 only (the page sets the game's wire to MP3); Opus/AAC copies and Ogg left out. Left out on purpose:
 //   recorded/popchoir (145 MB: POP CHOIR's band falls back to the live band), recorded/bwv232-04's -phone mixes (a computer page).
 // Everything is packed (the published Atlas carries the full packs, 6 Dec). `--few` packs only SHIPPED below (HARPSICHORD, GRAND

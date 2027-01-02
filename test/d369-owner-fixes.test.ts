@@ -125,8 +125,8 @@ test("D369 (8): fast runs a little stricter (own rule share, own thumb only), in
   assert.equal(old.runOtherThumb, true);
   // Measured on the owner's logs of 27 October (one lab log here, the rest in the report): stricter, not strict.
   const { gunzipSync } = await import("node:zlib");
-  const { parseLog } = await import("../src/bench/lab/log.ts");
-  const { replay } = await import("../src/bench/lab/replay.ts");
+  const { parseLog } = await import("../src/bench/run-log/log.ts");
+  const { replay } = await import("../src/workshop/lab/replay.ts");
   const log = parseLog(gunzipSync(readFileSync(new URL("./fixtures/owner-2026-10-27/wtc-lab-wtc2f07-2026-10-27T17-29-19-756Z.json.gz", import.meta.url))).toString("utf8"));
   const wrongIn = (m: Record<string, unknown>) => {
     const r = replay(log, { ...MECH_DEFAULTS, ...m });

@@ -34,9 +34,9 @@ import { GENERIC, TAILORED, SYNTH_LAYERS, LAB_DEFAULT } from "../../src/touch/su
 import { FUGUE_NAMES } from "../../src/touch/fugue-names.ts";
 import { VERSION } from "../../src/bench/version.ts";
 import { COLOURS } from "./colour-plans/index.ts";
-import { FUGUES, bachVoice } from "../../src/bench/soundlab/lab-engine.ts";
-import { defaults } from "../../src/bench/soundlab/lab-state.ts";
-import { patchName, seatsOf, voiceName } from "../../src/bench/soundlab/facts.ts";
+import { FUGUES, bachVoice } from "../../src/workshop/soundlab/lab-engine.ts";
+import { defaults } from "../../src/workshop/soundlab/lab-state.ts";
+import { patchName, seatsOf, voiceName } from "../../src/workshop/soundlab/facts.ts";
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
 const r2 = (x: number) => Math.round(x * 100) / 100;

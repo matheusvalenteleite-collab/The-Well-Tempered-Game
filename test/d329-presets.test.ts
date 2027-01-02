@@ -10,10 +10,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CLASSIC_VALUES, MECH, MECH_CLASSIC, MECH_DEFAULTS, MECH_SPEC, REL_KEYS, ownFreshSeconds, relMs, withMech, type Mech } from "../src/bench/mechanics.ts";
 import { legatoGapMs } from "../src/bench/articulation.ts";
-import { CONFIGS, DEFAULT_CONFIG, configById, configEdits, configLabel, configMech } from "../src/bench/lab/presets.ts";
-import { presetRow } from "../src/bench/lab/preset-table.ts";
-import { replay } from "../src/bench/lab/replay.ts";
-import { parseLog, logText, type LabPassage } from "../src/bench/lab/log.ts";
+import { CONFIGS, DEFAULT_CONFIG, configById, configEdits, configLabel, configMech } from "../src/workshop/lab/presets.ts";
+import { presetRow } from "../src/workshop/lab/preset-table.ts";
+import { replay } from "../src/workshop/lab/replay.ts";
+import { parseLog, logText, type LabPassage } from "../src/bench/run-log/log.ts";
 import { synthRun } from "../tools/lab/lab-synth.ts";
 
 const II18: LabPassage = { piece: "wtc2f18", voice: 0, fromBar: 1, toBar: 8, bpm: 83, tempoPct: 100, proto: "ladder", wait: false, bt: false, reading: null };

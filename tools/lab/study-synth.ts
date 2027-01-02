@@ -1,5 +1,5 @@
 /**
- * D333: a synthetic STUDY (src/bench/lab/study.ts) for checking tools/lab/study-report.ts: every take
+ * D333: a synthetic STUDY (src/workshop/lab/study.ts) for checking tools/lab/study-report.ts: every take
  * played by lab-synth's simulated player under the study's parameters, its timing scatter shrinking
  * from take to take (a player learning), its wrong-way touches and strays thinning out, and one habit
  * that stays (every `stuckEvery`-th note of an excerpt landed the wrong way in every take).
@@ -8,8 +8,8 @@
  */
 import { writeFileSync } from "node:fs";
 import { withMech } from "../../src/bench/mechanics.ts";
-import { addTake, newStudy, type StudyFile } from "../../src/bench/lab/study.ts";
-import type { LabPassage } from "../../src/bench/lab/log.ts";
+import { addTake, newStudy, type StudyFile } from "../../src/workshop/lab/study.ts";
+import type { LabPassage } from "../../src/bench/run-log/log.ts";
 import { tempoOf } from "../../src/touch/tempi.ts";
 import { synthRun } from "./lab-synth.ts";
 

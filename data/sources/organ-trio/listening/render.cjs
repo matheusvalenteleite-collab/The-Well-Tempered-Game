@@ -1,5 +1,5 @@
-// Dnew-claude-organ-trio-colours-1: a copy of data/sources/organ-fugues/listening/render.cjs for the organ trio page (public/dev/organ-trio/).
-// D1155: the organ fugues' listening page (public/dev/organ-fugues/): the Schübler harness (data/sources/schuebler/listening/render.cjs, D1134, D1140:
+// Dnew-claude-organ-trio-colours-1: a copy of data/sources/organ-fugues/listening/render.cjs for the organ trio page (workshop/listening/organ-trio/).
+// D1155: the organ fugues' listening page (workshop/listening/organ-fugues/): the Schübler harness (data/sources/schuebler/listening/render.cjs, D1134, D1140:
 // every line by the band, a silent stand-in line the player's), with per clip: `preset` (the sound), `tuning` [temperament, A in Hz] set after the
 // sound, `reed` (the pedal doubled an octave down on a 16' reed seat: registration, no note added to the score), `detached` (the band's notes
 // released early, a fraction of their length: the organ's articulated touch). `solo`: that line alone (every other seat 80 dB down).

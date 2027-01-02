@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 
 // The Atlas's LISTEN tab (docs/catalogue/atlas/listen/): the game's listen mode as one page with one script, every piece inside
-// (no pieces-split; chunks kept under the artifact's 16 MB a file), its samples and recordings from the packs beside it (src/atlas-listen/assets.ts).
+// (no pieces-split; chunks kept under the artifact's 16 MB a file), its samples and recordings from the packs beside it (src/workshop/atlas-listen/assets.ts).
 export default defineConfig({
   base: "./",
   plugins: [react()],

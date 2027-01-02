@@ -3275,7 +3275,7 @@ const BWV543_FIXES: NonNullable<Spec["fixes"]> = [
 ];
 /**
  * D1155: BWV 543's prelude (the same PDMX file, bars 1-53), NOT in the game yet: the owner sees a prototype of its single running line first
- * (tools/touch/bwv543-prelude-line.ts; public/dev/bwv543-prelude/). Its layers as four streams (the line is joined from them by the prototype),
+ * (tools/touch/bwv543-prelude-line.ts; workshop/listening/bwv543-prelude/). Its layers as four streams (the line is joined from them by the prototype),
  * the pedal an octave up, NBA-CHECK's eleven fixes (stray doubled notes, three wrong notes; no ornament signs in the prelude).
  */
 export const BWV543_PRELUDE: Spec = {

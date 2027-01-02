@@ -1,5 +1,5 @@
 /**
- * D1125: THE BIG CHORUSES ON THE TWO SYNTHESIZED SOUNDS (a listening page, public/dev/mass-chorus-sound/; no default changes): SWITCHED-ON
+ * D1125: THE BIG CHORUSES ON THE TWO SYNTHESIZED SOUNDS (a listening page, workshop/listening/mass-chorus-sound/; no default changes): SWITCHED-ON
  * ("analog") and SID 64 seat every line of the Mass's ten-to-twenty-line choruses on a simple timbre of its family (sound.ts anaVoice… and
  * sidVoice…, tools/touch/octaves/family-seats.ts FAMILY_SEATS and FAMILY_PLACES), in an orderly spread: the voices in the middle, the strings
  * left, the winds right, the brass (and the timpani) behind on the right, the continuo in the middle. Nothing else uses the new patches.

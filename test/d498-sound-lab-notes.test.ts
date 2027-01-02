@@ -4,10 +4,10 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { summaryLine, summaryOf } from "../src/bench/soundlab/summary.ts";
-import { issueUrl, MAX_NOTE, noteBody, REPO } from "../src/bench/soundlab/notes.ts";
-import { defaults } from "../src/bench/soundlab/lab-state.ts";
-import { FUGUES, soundOf } from "../src/bench/soundlab/lab-engine.ts";
+import { summaryLine, summaryOf } from "../src/workshop/soundlab/summary.ts";
+import { issueUrl, MAX_NOTE, noteBody, REPO } from "../src/workshop/soundlab/notes.ts";
+import { defaults } from "../src/workshop/soundlab/lab-state.ts";
+import { FUGUES, soundOf } from "../src/workshop/soundlab/lab-engine.ts";
 import { fugueById } from "../src/touch/fugue.ts";
 import { formOf } from "../src/touch/form-points.ts";
 import { loadColours } from "../src/touch/colour.ts";

@@ -1,6 +1,6 @@
 /**
  * D333 (WTC 1.49): the owner's STUDY file (THE LAB › STUDY › SAVE FILE, wtc-study-YYYY-MM-DD.json) read
- * for the developer, as markdown (src/bench/lab/study-report.ts): per excerpt the learning curve over its
+ * for the developer, as markdown (src/workshop/lab/study-report.ts): per excerpt the learning curve over its
  * ten takes, the first three against the last three, the persistent errors and those that went away;
  * overall what improved and what plateaued.
  *
@@ -10,8 +10,8 @@
  *                                                                         replay.ts --take 3:4 does too)
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { parseStudy, takeOf } from "../../src/bench/lab/study.ts";
-import { studyMarkdown } from "../../src/bench/lab/study-report.ts";
+import { parseStudy, takeOf } from "../../src/workshop/lab/study.ts";
+import { studyMarkdown } from "../../src/workshop/lab/study-report.ts";
 
 const args = process.argv.slice(2);
 const file = args.find((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"));

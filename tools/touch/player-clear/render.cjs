@@ -1,5 +1,5 @@
 // D1223, CLEAR VOICE: the player's line, the band and the mix rendered through the real engine offline, stereo, for the
-// measure (measure.py) and the listening page (public/dev/player-distinct/). bass-phone/render.cjs's way (D645): an
+// measure (measure.py) and the listening page (workshop/listening/player-distinct/). bass-phone/render.cjs's way (D645): an
 // OfflineAudioContext stepped by suspend every 512 samples, ProtoGame with play.html's reading, the player's voice driven note
 // by note (rows matched to its steps: every tap right), a mobile context, DRUMS off, the player's level on its bus as BenchApp
 // sets it; CLEAR VOICE off or one candidate (chip/player-clear.ts CLEAR_CANDIDATES) on the player's bus (Chip.setClear).

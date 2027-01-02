@@ -181,7 +181,7 @@ voices. Check bars 1-40 of the violin I, oboe d'amore I and soprano I parts agai
 Compute the words' slurs for the five sung lines. Write the result as wtc-reading/2 files under docs/wtc/readings/mass/, outside
 the game's readings, as D1166 did.
 
-**The listening page** (public/dev/mass-kyrie-articulation/, linked from the waiting-for-your-ear page). Two passages: bars 1-12
+**The listening page** (workshop/listening/mass-kyrie-articulation/, linked from the waiting-for-your-ear page). Two passages: bars 1-12
 (the Adagio and the instruments' fugue opening) and bars 28-40 (the tenor's and alto's entries with the words). Each is rendered
 on SWITCHED-ON at the game's tempo, in the phone mix with headphones noted (the project's rule), at matched loudness:
 - **A** today.

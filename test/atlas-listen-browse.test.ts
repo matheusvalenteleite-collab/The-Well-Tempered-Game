@@ -1,8 +1,8 @@
-/** Atlas LISTEN's folder browser (src/atlas-listen/browse.ts): every piece once in the tree, the works folded, paths that lead back. */
+/** Atlas LISTEN's folder browser (src/workshop/atlas-listen/browse.ts): every piece once in the tree, the works folded, paths that lead back. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildTree, leaves, pathOf, walk } from "../src/atlas-listen/browse.ts";
-import { listenGroups } from "../src/atlas-listen/pieces.ts";
+import { buildTree, leaves, pathOf, walk } from "../src/workshop/atlas-listen/browse.ts";
+import { listenGroups } from "../src/workshop/atlas-listen/pieces.ts";
 
 const groups = listenGroups();
 const root = buildTree(groups, (id) => id.toUpperCase());

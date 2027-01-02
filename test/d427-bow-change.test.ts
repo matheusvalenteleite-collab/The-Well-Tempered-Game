@@ -9,9 +9,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { bowEntry, giveWayFall, setPreset, STRING_BOW, STRING_BOW_CHANGE, STRING_SLUR, PATCHES, type BowEntry, type GiveWay } from "../src/touch/sound.ts";
 import { MECH } from "../src/bench/mechanics.ts";
-import { replay } from "../src/bench/lab/replay.ts";
-import type { LabPassage } from "../src/bench/lab/log.ts";
-import type { LabEvent } from "../src/bench/lab/events.ts";
+import { replay } from "../src/workshop/lab/replay.ts";
+import type { LabPassage } from "../src/bench/run-log/log.ts";
+import type { LabEvent } from "../src/bench/run-log/events.ts";
 import type { Chip, Play } from "../src/touch/chip.ts";
 import { synthEvents, type SynthEvent, type SynthNote } from "../tools/lab/lab-synth.ts";
 

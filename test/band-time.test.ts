@@ -8,10 +8,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MECH, MECH_DEFAULTS, withMech } from "../src/bench/mechanics.ts";
 import { waitPoints } from "../src/bench/band-time.ts";
-import { describe as lines } from "../src/bench/lab/describe.ts";
-import { labGame } from "../src/bench/lab/game.ts";
-import { silentChip } from "../src/bench/lab/replay.ts";
-import type { LabPassage } from "../src/bench/lab/log.ts";
+import { describe as lines } from "../src/workshop/lab/describe.ts";
+import { labGame } from "../src/bench/run-log/game.ts";
+import { silentChip } from "../src/workshop/lab/replay.ts";
+import type { LabPassage } from "../src/bench/run-log/log.ts";
 import { bandRun, PLAYERS, type TimePlayer } from "../tools/lab/band-sim.ts";
 
 const II = (piece: string, voice: number, fromBar: number, toBar: number, bpm: number): LabPassage => ({ piece, voice, fromBar, toBar, bpm, tempoPct: 100, proto: "ladder", wait: false, bt: false, reading: null });

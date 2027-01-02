@@ -7,7 +7,7 @@ Read this, then `CLAUDE.md`, `docs/BACKLOG.md` ("Instrument gestures, by batches
 ## Where things stand
 - Batch 3 (flick = the attack's bite, push = the tone knob, shake = the motion) is built on dev for SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH, behind `MECH.synth` (developer view: SETTINGS › SYNTH & CHIP HANDS, off for players). Not deployed. Not built: GAME BOY, SUPER 16-BIT, BERLIN SCHOOL, TOMITA.
 - Code: `src/touch/synth-hands.ts` (the reader and the numbers), `src/touch/chip/hands.ts` (the sounds), `src/bench/synthing.ts` (the thumbs), test scenes in `src/bench/test-scenes.ts`.
-- Listening page the owner heard (private): https://claude.ai/artifact/GDVr66jTdYUGxrUawzG3cr (source `public/dev/batch3-gestures/`).
+- Listening page the owner heard (private): https://claude.ai/artifact/GDVr66jTdYUGxrUawzG3cr (source `workshop/listening/batch3-gestures/`).
 - Tools: `tools/touch/gesture/calib-synth.cjs` (measures every gesture on the phone model and a computer), `render-hands.cjs` (renders clips through the real game), `batch3-page.cjs` (builds the page).
 - Two tests in `test/d640-all-pieces.test.ts` fail on dev; they are not ours (the organ-fugue merge; `tools/touch/octaves/seats.ts` needs re-running).
 

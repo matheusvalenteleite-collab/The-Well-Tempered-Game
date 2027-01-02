@@ -5,7 +5,7 @@
  * game's (same windows, same MECH). Also kept as the run goes: what the lessons' visual aids draw (the
  * timing dial's last strikes, the move trace, the run trend line, each note's hold).
  */
-import type { LabEvent, LadderWhy } from "../lab/events.ts";
+import type { LabEvent, LadderWhy } from "../run-log/events.ts";
 import type { ProtoGame, RunResults } from "../proto-game.ts";
 import { isRepeat } from "../protos.ts";
 import type { Side } from "../../touch/thumbs.ts";

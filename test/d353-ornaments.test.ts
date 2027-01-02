@@ -13,10 +13,10 @@ import { ProtoGame, type Rows } from "../src/bench/proto-game.ts";
 import { protoById } from "../src/bench/protos.ts";
 import { tempoOf } from "../src/touch/tempi.ts";
 import type { Chip, Play } from "../src/touch/chip.ts";
-import { outcomes, replay } from "../src/bench/lab/replay.ts";
-import { parseLog, type LabLog } from "../src/bench/lab/log.ts";
-import { parseStudy } from "../src/bench/lab/study.ts";
-import type { LabEvent } from "../src/bench/lab/events.ts";
+import { outcomes, replay } from "../src/workshop/lab/replay.ts";
+import { parseLog, type LabLog } from "../src/bench/run-log/log.ts";
+import { parseStudy } from "../src/workshop/lab/study.ts";
+import type { LabEvent } from "../src/bench/run-log/events.ts";
 import { gameSource } from "./game-src.ts";
 
 test("D353: MORE BACH's Inventions and Sinfonias find their 314 written ornaments, each on its note (D875: Sinfonia 5's 93 from the Bach-Gesellschaft print, Invention 3's two turns on tied notes, Sinfonia 7's unprinted trill gone; D877: Invention 9's mordent in bar 33; D366: the Mutopia editions' own signs, less three the BGA does not print and plus two it does (docs/audits/ORNAMENTS-NON-WTC.md); 310 from the kern encodings before, Sinfonia 5's ornamented version among them)", async () => {

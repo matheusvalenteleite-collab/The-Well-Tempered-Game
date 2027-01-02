@@ -5,7 +5,7 @@ were chosen at the owner's "choose the best" (D1153).
 
 **Status (Step 2, D1158-D1159, 1 Dec 2026): built for SWITCHED-ON, CLASSIC CHIP, SID 64 and VOCAL SYNTH**, behind one developer
 switch (SETTINGS › SYNTH & CHIP HANDS, `MECH.synth`), OFF for every player, with a TEST SCENE for each and the listening page
-public/dev/batch3-gestures/. **Not built (stopped after the first four, as the brief allowed): GAME BOY, SUPER 16-BIT, BERLIN SCHOOL
+workshop/listening/batch3-gestures/. **Not built (stopped after the first four, as the brief allowed): GAME BOY, SUPER 16-BIT, BERLIN SCHOOL
 (neither the plain push nor option B, the lingering knob) and TOMITA (the echo push or the phaser's depth).** The reader (flick, push,
 shake) and the engine's parts (`src/touch/synth-hands.ts`, `chip/hands.ts`, `src/bench/synthing.ts`) are built for them to reuse.
 **Changed from the design below, and why** (each measured on the phone model, tools/touch/gesture/calib-synth.cjs):

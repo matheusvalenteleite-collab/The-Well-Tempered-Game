@@ -14,8 +14,8 @@
  * was judged: its score is the run's (the test of D457).
  */
 import type { Play, Sounding, Voicing } from "../../touch/chip.ts";
-import type { LabEvent } from "../lab/events.ts";
-import type { LabLog } from "../lab/log.ts";
+import type { LabEvent } from "../run-log/events.ts";
+import type { LabLog } from "../run-log/log.ts";
 
 /** A note asked for: its index (the order asked), tick, MIDI, length in ticks (-1: held until a `stop`), the voicing's own parts, the touch. */
 export type TakeNote = [i: number, tick: number, midi: number, len: number, voice: TakeVoicing, play: Record<string, unknown>];

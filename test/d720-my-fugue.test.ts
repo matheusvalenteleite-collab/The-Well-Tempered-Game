@@ -6,9 +6,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { replay, silentChip } from "../src/bench/lab/replay.ts";
-import { labGame } from "../src/bench/lab/game.ts";
-import { parseLog } from "../src/bench/lab/log.ts";
+import { replay, silentChip } from "../src/workshop/lab/replay.ts";
+import { labGame } from "../src/bench/run-log/game.ts";
+import { parseLog } from "../src/bench/run-log/log.ts";
 import { backingFor, clampLevel, flatMix, gains, starred } from "../src/bench/takes/myfugue.ts";
 import { outcomesOf, TakePlayer, type Take } from "../src/bench/takes/take.ts";
 import type { Play } from "../src/touch/chip.ts";

@@ -19,9 +19,9 @@ const { scorePlan, TWEAKS } = await import("../src/touch/score-drums.ts");
 const { GRID_TAILORS } = await import("../src/touch/drum-tailor.ts");
 const { fugueById, barAt } = await import("../src/touch/fugue.ts");
 const { formOf } = await import("../src/touch/form-points.ts");
-const lab = await import("../src/bench/soundlab/lab-state.ts");
-const { bpmOf } = await import("../src/bench/soundlab/lab-engine.ts");
-const { IDEAS } = await import("../src/bench/soundlab/ideas.ts");
+const lab = await import("../src/workshop/soundlab/lab-state.ts");
+const { bpmOf } = await import("../src/workshop/soundlab/lab-engine.ts");
+const { IDEAS } = await import("../src/workshop/soundlab/ideas.ts");
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const FUGUES = [1, 2].flatMap((b) => Array.from({ length: 24 }, (_, i) => `wtc${b}f${String(i + 1).padStart(2, "0")}`));

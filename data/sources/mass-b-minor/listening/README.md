@@ -1,4 +1,4 @@
-# How the Kyrie II listening page was made (public/dev/mass-kyrie-sound/; 29 November 2026; no game code changed)
+# How the Kyrie II listening page was made (workshop/listening/mass-kyrie-sound/; 29 November 2026; no game code changed)
 
 1. `python3 -I strip_hidden.py ../pdmx/4266076.mxl <scratch>/clean/p1.xml`: kuwitt's Part 1 without its 372 invisible
    placeholder notes (the game's reader would play them; a reader fix is for the build).

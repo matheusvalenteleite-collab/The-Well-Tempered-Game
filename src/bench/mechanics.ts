@@ -5,7 +5,7 @@
  * no waiting slur, the same thumb's 40 ms double, lenient runs, prepared notes and the pull-off); the
  * WTC 1.51 game is MECH_CLASSIC (the lab's preset A, test/lab-mechanics.test.ts holding it equal to the
  * constants the engine read before). The lab (lab.html) changes them live, and a run's log replays
- * through the engine with any of them changed (src/bench/lab/replay.ts, tools/lab/replay.ts).
+ * through the engine with any of them changed (src/workshop/lab/replay.ts, tools/lab/replay.ts).
  *
  * To add a parameter: a field in MECH_DEFAULTS, a row in MECH_SPEC (the lab draws its control from the
  * row: a number's slider, a switch, a choice), and the engine reading `MECH.<key>`. A choice's options

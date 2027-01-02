@@ -9,8 +9,8 @@ import { ProtoGame, type Rows } from "../src/bench/proto-game.ts";
 import { protoById } from "../src/bench/protos.ts";
 import { accentHeld, accentSeparated, accentTimely, accentVerdict } from "../src/bench/accent.ts";
 import { MECH, MECH_DEFAULTS, withMech } from "../src/bench/mechanics.ts";
-import { rushLine, rushWord, timingThirds } from "../src/bench/lab/rush.ts";
-import type { LabEvent } from "../src/bench/lab/events.ts";
+import { rushLine, rushWord, timingThirds } from "../src/workshop/lab/rush.ts";
+import type { LabEvent } from "../src/bench/run-log/events.ts";
 import { gameSource } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -164,7 +164,7 @@ test("D338: the rush readout: thirds of the right notes by time, rushing or drag
   // Wrong notes left out; under three right notes nothing.
   assert.equal(rushLine([note(0, -10), note(1, -20), note(2, 500, false)]), "");
   // Shown in the Lab's run line and the RUNS list (timingLine).
-  assert.match(src("src/bench/lab/LabApp.tsx"), /const rush = rushLine\(verdicts, short\)/);
+  assert.match(src("src/workshop/lab/LabApp.tsx"), /const rush = rushLine\(verdicts, short\)/);
 });
 
 // ---- 6. The count-in by time ----

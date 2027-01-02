@@ -7,12 +7,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MECH_CLASSIC, MECH_DEFAULTS, MECH_SPEC, type Mech } from "../src/bench/mechanics.ts";
-import { CONFIGS, configById, configMech } from "../src/bench/lab/presets.ts";
-import { presetRow } from "../src/bench/lab/preset-table.ts";
-import { replay } from "../src/bench/lab/replay.ts";
-import { describe } from "../src/bench/lab/describe.ts";
-import { parseLog, logText, type LabPassage } from "../src/bench/lab/log.ts";
-import type { LabEvent } from "../src/bench/lab/events.ts";
+import { CONFIGS, configById, configMech } from "../src/workshop/lab/presets.ts";
+import { presetRow } from "../src/workshop/lab/preset-table.ts";
+import { replay } from "../src/workshop/lab/replay.ts";
+import { describe } from "../src/workshop/lab/describe.ts";
+import { parseLog, logText, type LabPassage } from "../src/bench/run-log/log.ts";
+import type { LabEvent } from "../src/bench/run-log/events.ts";
 import { synthEvents, synthPreparer, synthTapper, type SynthEvent } from "../tools/lab/lab-synth.ts";
 
 const II18: LabPassage = { piece: "wtc2f18", voice: 0, fromBar: 1, toBar: 8, bpm: 83, tempoPct: 100, proto: "ladder", wait: false, bt: false, reading: null };

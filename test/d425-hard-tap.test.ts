@@ -14,7 +14,7 @@ import { setPreset } from "../src/touch/sound.ts";
 import { PLAYER_ACCENT_DB } from "../src/touch/whole-reading.ts";
 import { MotionReader, tapPeak, windowEnd, type MotionSample } from "../src/touch/motion.ts";
 import { DEFAULT_HARD_CAL, HARD_ACCENT_FROM, HARD_CAL_KEY, HARD_RAMP_MS, HARD_WEIGHT_FROM, hardCalibration, hardDb, hardForAccent, hardForWeight, loadHardCal, logStrength, motionStrikes, peakAt, saveHardCal, StrikeSlot, type StrikeSource } from "../src/touch/hard-tap.ts";
-import { logStrength as labLogStrength } from "../src/bench/lab/dynamics.ts";
+import { logStrength as labLogStrength } from "../src/bench/run-log/dynamics.ts";
 import { gameSource } from "./game-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");

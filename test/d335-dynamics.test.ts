@@ -1,5 +1,5 @@
 /**
- * D335: FREE PLAY's DYNAMICS on the sampled piano (src/bench/lab/dynamics.ts): the three designs'
+ * D335: FREE PLAY's DYNAMICS on the sampled piano (src/bench/run-log/dynamics.ts): the three designs'
  * levels (A place × strike, B pedal + strike, C strike only) within 16 dB, the strike's strength by the
  * zone's calibration (log scale), the pedal's average, the late correction's ramp (chip.ts rampTrim),
  * the zone report and storage, and FREE PLAY striking at the touchdown's level then correcting.
@@ -7,10 +7,10 @@
 import { BAR } from "../src/bench/protos.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { baseDb, correctionRamp, dynLevel, dynLine, DYN_MAX_DB, loadZoneCal, logStrength, Pedal, pianoOnset, saveZoneCal, strikeDb, strikeWord, zoneOf, zoneReport, type ZoneTap } from "../src/bench/lab/dynamics.ts";
+import { baseDb, correctionRamp, dynLevel, dynLine, DYN_MAX_DB, loadZoneCal, logStrength, Pedal, pianoOnset, saveZoneCal, strikeDb, strikeWord, zoneOf, zoneReport, type ZoneTap } from "../src/bench/run-log/dynamics.ts";
 import { landing, PIANO_SOFT_NET_DB } from "../src/touch/touch-expr.ts";
 import { rampTrim, type Chip, type TrimParam } from "../src/touch/chip.ts";
-import { FreePlay } from "../src/bench/lab/free.ts";
+import { FreePlay } from "../src/workshop/lab/free.ts";
 import { fugueById } from "../src/touch/fugue.ts";
 import { setPreset } from "../src/touch/sound.ts";
 import { MECH, MECH_DEFAULTS, resetMech } from "../src/bench/mechanics.ts";

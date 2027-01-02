@@ -15,10 +15,10 @@ import type { Chip } from "../src/touch/chip.ts";
 import { ProtoGame } from "../src/bench/proto-game.ts";
 import { protoById } from "../src/bench/protos.ts";
 import { setPreset } from "../src/touch/sound.ts";
-import { FreePlay, SLIDE_DWELL_MS } from "../src/bench/lab/free.ts";
-import { auc, calibrate, median, posture, pressureKind, recentCalibration, separability, sizeOf, stats, tapPeak, medianInterval, type MotionSample } from "../src/bench/lab/sensor.ts";
-import type { LabEvent } from "../src/bench/lab/events.ts";
-import { describe as lines } from "../src/bench/lab/describe.ts";
+import { FreePlay, SLIDE_DWELL_MS } from "../src/workshop/lab/free.ts";
+import { auc, calibrate, median, posture, pressureKind, recentCalibration, separability, sizeOf, stats, tapPeak, medianInterval, type MotionSample } from "../src/bench/run-log/sensor.ts";
+import type { LabEvent } from "../src/bench/run-log/events.ts";
+import { describe as lines } from "../src/workshop/lab/describe.ts";
 
 const C_MAJOR = keyScale(0, false);
 

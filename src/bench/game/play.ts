@@ -2,7 +2,7 @@
 import type { Held } from "./held.ts";
 import { ECHO_DARK, ECHO_LEVEL, ptsText, RELATIVE_SHARE, SLUR_DB, slurHandoverS, SWEEP_GAP_S, type Verdict } from "./scoring.ts";
 import { chordOf } from "../../touch/lanes.ts";
-import type { LegatoWhy } from "../lab/events.ts";
+import type { LegatoWhy } from "../run-log/events.ts";
 import { legatoGapMs } from "../articulation.ts";
 import { MECH } from "../mechanics.ts";
 import { exprFamily, GLENN, isKeyboard, joinedByEar, joinedSound, overHoldS, rearticulates, SLIDE_TRACK_TAU, slideGlideTau, slurRingS, touchFamily } from "../glenn.ts";

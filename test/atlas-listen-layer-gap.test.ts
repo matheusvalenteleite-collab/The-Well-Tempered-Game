@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { swapMix } from "../src/atlas-listen/mix-swap.ts";
+import { swapMix } from "../src/workshop/atlas-listen/mix-swap.ts";
 
 test("the old mix sounds while the new instruments load; the new one is set only after", async () => {
   let mix = "old";
@@ -35,7 +35,7 @@ test("a later change takes over; a failed load still ends on a mix, never a half
 });
 
 test("the engine sets the mix only through swapMix (no setVoiceMix before the await)", () => {
-  const s = readFileSync(new URL("../src/atlas-listen/engine.ts", import.meta.url), "utf8");
+  const s = readFileSync(new URL("../src/workshop/atlas-listen/engine.ts", import.meta.url), "utf8");
   const body = s.slice(s.indexOf("async setMix("), s.indexOf("/** Each voice's instrument now"));
   assert.match(body, /swapMix\(/);
   assert.doesNotMatch(body, /\bsetVoiceMix\(\s*voices/);

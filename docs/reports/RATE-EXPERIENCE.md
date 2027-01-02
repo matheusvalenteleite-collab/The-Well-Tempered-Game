@@ -3,7 +3,7 @@
 **Owner's ask (5 Dec 2026):** after a piece played to the end, 1 to 5 stars on the score screen, logged "somewhere handled by the feedback people".
 
 ## The constraint
-The game is a static GitHub Pages site: no server, no database, no inbox. The only existing outward paths are (a) the Sound Lab's pre-filled GitHub new-issue link (`src/bench/soundlab/notes.ts`; needs a GitHub account), (b) COPY REPORT to the clipboard (D259), and (c) files the player saves or shares (takes, `saveFile`/`sendTake`). Nothing sends anything by itself, so a rating cannot reach the coordinator unless a service is added.
+The game is a static GitHub Pages site: no server, no database, no inbox. The only existing outward paths are (a) the Sound Lab's pre-filled GitHub new-issue link (`src/workshop/soundlab/notes.ts`; needs a GitHub account), (b) COPY REPORT to the clipboard (D259), and (c) files the player saves or shares (takes, `saveFile`/`sendTake`). Nothing sends anything by itself, so a rating cannot reach the coordinator unless a service is added.
 
 ## Options
 1. **On the device + export (built).** The rating is kept in the browser (`localStorage`, newest 500). A developer-view button SEND RATINGS saves `wtc-ratings.csv`. Costs nothing, sends nothing, fully private. Weakness: it only gathers the owner's own devices' ratings, not the friends'. Fine for the prototype; useless as "feedback from players".

@@ -10,9 +10,9 @@ import { Chip } from "../src/touch/chip.ts";
 import { backingOn } from "../src/touch/sound.ts";
 import { DRUMS, resetMixer, setStrip } from "../src/touch/chip/mixer.ts";
 import { NO_DRUMS, STYLES, chosenStyle, drumStyleFor, styleInfo } from "../src/touch/drum-library.ts";
-import { BAND_KITS, GAME_DRUMS_KEY, applyDrumChoice, drumOptions, gameDrumsLabel } from "../src/atlas-listen/drums.ts";
-import { ListenEngine } from "../src/atlas-listen/engine.ts";
-import { renderPiece } from "../src/atlas-listen/export.ts";
+import { BAND_KITS, GAME_DRUMS_KEY, applyDrumChoice, drumOptions, gameDrumsLabel } from "../src/workshop/atlas-listen/drums.ts";
+import { ListenEngine } from "../src/workshop/atlas-listen/engine.ts";
+import { renderPiece } from "../src/workshop/atlas-listen/export.ts";
 import { loadPiece } from "../src/touch/fugue.ts";
 import { FakeAudioContext, installFakeAudio } from "./fake-audio.ts";
 
@@ -75,11 +75,11 @@ test("atlas drums: the row offers as the game, OFF, the seven bands' drummers an
 });
 
 test("atlas drums: a choice other than the game's gives way the recorded take; the export carries it", async () => {
-  const eng = src("src/atlas-listen/engine.ts");
+  const eng = src("src/workshop/atlas-listen/engine.ts");
   assert.match(eng, /voiceMixNow\(\) \|\| mixerActive\(\) \|\| this\.drums !== null \? null : recordedUrl/);
   assert.match(eng, /!mixerActive\(\) && this\.drums === null \? recordedUrl/);
-  assert.match(src("src/atlas-listen/main.tsx"), /drums: engine\.drums/);
-  assert.match(src("src/atlas-listen/export.ts"), /e\.drums = s\.drums \?\? null/);
+  assert.match(src("src/workshop/atlas-listen/main.tsx"), /drums: engine\.drums/);
+  assert.match(src("src/workshop/atlas-listen/export.ts"), /e\.drums = s\.drums \?\? null/);
   // And the engine puts the choice into the sound state on the piece.
   spyStorage();
   installFakeAudio(0);
@@ -166,18 +166,18 @@ test("atlas drums: each band's drummer strikes under another sound in the export
 });
 
 test("atlas tracks: a row a voice with instrument, level, pan, M and S, and a DRUMS row, on the mixer's own state", () => {
-  const t = src("src/atlas-listen/tracks.tsx");
+  const t = src("src/workshop/atlas-listen/tracks.tsx");
   assert.match(t, /from "\.\.\/touch\/chip\/mixer\.ts"/, "reuses mixer.ts");
   for (const w of ["level", "pan", "mute", "solo"]) assert.match(t, new RegExp(`aria-label=\\{\`\\$\\{name\\} ${w}\``), `${w} control`);
   assert.match(t, /className="al-track al-drums"/);
   assert.match(t, /<select\s+id="al-drums"/);
-  const m = src("src/atlas-listen/main.tsx");
+  const m = src("src/workshop/atlas-listen/main.tsx");
   assert.doesNotMatch(m, /applyLiteDrums\(false\)/, "Atlas no longer forces the drums off");
   assert.doesNotMatch(m + t, /setLiteDrums|chooseDrumPreset|localStorage/, "never writes the game's stored drums choice");
 });
 
 test("atlas sound and drums changes use the no-gap swap like the mix (D2031)", () => {
-  const s = src("src/atlas-listen/engine.ts");
+  const s = src("src/workshop/atlas-listen/engine.ts");
   const sound = s.slice(s.indexOf("async setSound("), s.indexOf("/** The listener's mixer changed"));
   const drums = s.slice(s.indexOf("async setDrums("), s.indexOf("/** Each voice's instrument now"));
   assert.match(s, /await swapMix\(port, next/);

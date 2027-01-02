@@ -1,5 +1,5 @@
 /**
- * The Atlas LISTEN tab (src/atlas-listen/, docs/catalogue/atlas/listen/ built by `npm run atlas:listen`):
+ * The Atlas LISTEN tab (src/workshop/atlas-listen/, docs/catalogue/atlas/listen/ built by `npm run atlas:listen`):
  * its piece list is the game's (every piece once), its instrument picker is the game's (the lite card's `soundsFor`), and its
  * sample packs are built the same way twice (byte for byte).
  */
@@ -10,7 +10,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { listenGroups } from "../src/atlas-listen/pieces.ts";
+import { listenGroups } from "../src/workshop/atlas-listen/pieces.ts";
 import { SET_ASIDE } from "../src/bench/lite.ts";
 import { CHORALE_INDEX, MORE_INDEX, PIECES } from "../src/touch/fugue.ts";
 
@@ -26,13 +26,13 @@ test("atlas listen: every piece of the game, once", () => {
 });
 
 test("atlas listen: the instrument picker is the game's (soundsFor, own sound)", () => {
-  const page = read("src/atlas-listen/main.tsx");
+  const page = read("src/workshop/atlas-listen/main.tsx");
   assert.match(page, /<SoundSelect id="al-sound".*sounds={sounds} own={ownSoundFor\(f\.id\)} \/>/);
   assert.match(page, /const sounds = f \? soundsFor\(f\.id\) : \[\]/);
   // The game's lite card offers the same list.
   assert.match(read("src/bench/BenchApp.tsx"), /sounds: soundsFor\(f\.id\), own: ownSoundFor\(f\.id\)/);
   // No sound of its own: the engine only drives the game's Chip and ProtoGame.
-  const eng = read("src/atlas-listen/engine.ts");
+  const eng = read("src/workshop/atlas-listen/engine.ts");
   assert.doesNotMatch(eng, /createOscillator|createBufferSource|new AudioContext/);
 });
 
@@ -53,7 +53,7 @@ test("atlas listen: the sample packs build the same twice", () => {
 
 test("atlas listen: in sync with the game (its sounds, every sample file, its pieces)", () => {
   // Sounds: the page's picker reads the game's own list (soundsFor) and the game's PRESETS; nothing of its own.
-  assert.doesNotMatch(read("src/atlas-listen/main.tsx"), /PRESETS\s*=|const SOUNDS\b/);
+  assert.doesNotMatch(read("src/workshop/atlas-listen/main.tsx"), /PRESETS\s*=|const SOUNDS\b/);
   // Samples: every file the game can fetch under public/samples is packed (MP3 wire; Opus/AAC/Ogg copies aside).
   const out = mkdtempSync(join(tmpdir(), "al-sync-"));
   try {
@@ -69,11 +69,11 @@ test("atlas listen: in sync with the game (its sounds, every sample file, its pi
 });
 
 test("atlas listen: each piece says where it lives in the game (main, developer mode, or not at all)", async () => {
-  const { whereInGame } = await import("../src/atlas-listen/pieces.ts");
+  const { whereInGame } = await import("../src/workshop/atlas-listen/pieces.ts");
   const groups = listenGroups();
   const more = groups.find((g) => g.sectionId)!;
   assert.equal(whereInGame("wtc1f01"), "In the main game");
   assert.equal(whereInGame(more.ids[0]), "Developer mode only");
   assert.equal(whereInGame("bwv99999-not-in-the-game"), "Not in the game");
-  assert.match(read("src/atlas-listen/main.tsx"), /whereInGame\(f\.id\)/);
+  assert.match(read("src/workshop/atlas-listen/main.tsx"), /whereInGame\(f\.id\)/);
 });

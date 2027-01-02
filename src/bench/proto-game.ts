@@ -50,7 +50,7 @@ import { oneLine } from "../touch/one-line.ts";
 import { LEVEL_D, readingMarks, slurRole, type SlurRole } from "../touch/readings.ts";
 import { type BandEvent, BandTime, waitPoints } from "./band-time.ts";
 import { pianoKey, pianoKeys } from "./placed.ts";
-import type { LabEvent, LadderWhy } from "./lab/events.ts";
+import type { LabEvent, LadderWhy } from "./run-log/events.ts";
 import { hardForAccent, type StrikeSource } from "../touch/hard-tap.ts";
 import { bowedNow, freeBowNow } from "./bowing.ts";
 import { guitarNow, guitarPlay } from "./guitaring.ts";

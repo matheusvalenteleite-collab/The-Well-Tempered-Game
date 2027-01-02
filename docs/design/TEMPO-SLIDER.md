@@ -5,7 +5,7 @@
 **What you would see:** on the piece card (right column), the TEMPO button becomes a slider. Its centre is the tempo the game plays today; drag left for slower, right for faster, or tap ‹ › for one small step. It reads the number in the piece's own beat ("♩. 53 · 108%"); tapping the number puts it back at the centre.
 **Range:** from 40% (very slow, study) to up to 200% of today's tempo, in steps of 5% (steps of a percentage, not ±5 BPM: 5 BPM is 10% of a slow fugue and 4% of a fast one). Today's SLOW and FAST stay as small marks on the bar. The right end stops earlier on busy pieces, where the busiest line would pass 10 notes a second; the bar is tinted where it passes 5.5 and 7.5 notes a second.
 **Pre-made sounds (POP CHOIR, CAPELLA · RECORDED, DDSP):** a recording cannot be stretched, so for those the slider turns into today's three buttons SLOW · NORMAL · FAST. Preludes get the slider too (they have no tempo control now).
-**Try it:** https://matheusvalenteleite-collab.github.io/The-Well-Tempered-Game/dev/tempo-slider/ once the dev branch is deployed; until then it is `public/dev/tempo-slider/index.html` on the dev branch. It is a mock-up beside the game, not in it: no sound, no gameplay change.
+**Try it:** in `workshop/listening/tempo-slider/index.html` on the dev branch. It is a mock-up beside the game, not in it: no sound, no gameplay change.
 **My recommendation:** build it as described; scoring and the drums follow the played tempo (section 5). Slower runs on drums and fast runs need your ear before they ship (section 7).
 **One question:** should a run slower than 85% of the default stay apart from your best score, as SLOW does now for the fugues (D356)? I recommend yes.
 
@@ -54,7 +54,7 @@ About ten call sites compute from `tempoOf(f.id)` instead of the bpm of the run:
 | gap between SOUND and PLAY | 23 px | 8 px |
 | overlaps / outside the column | none | none |
 
-At 667 the bar is only 61 px wide, so dragging is coarse (about 2 px a stop): drag to the neighbourhood, then ‹ › for the exact stop. That is a real limit of the card, not of the design; the slider block cannot widen without taking the column from the picture and the voices. The hit-test run is in `public/dev/tempo-slider` (it measures the real card CSS with the slider in place); the build runs `selection-overlap.cjs` and `thumb-reach.cjs` as usual. The mock-up's ‹ › are 20 px wide (the card's own small knobs are 22 px high at 5-7 px type); if you find them too small to hit on the phone, the answer is a single wider pair at the cost of a shorter bar, not a taller block.
+At 667 the bar is only 61 px wide, so dragging is coarse (about 2 px a stop): drag to the neighbourhood, then ‹ › for the exact stop. That is a real limit of the card, not of the design; the slider block cannot widen without taking the column from the picture and the voices. The hit-test run is in `workshop/listening/tempo-slider` (it measures the real card CSS with the slider in place); the build runs `selection-overlap.cjs` and `thumb-reach.cjs` as usual. The mock-up's ‹ › are 20 px wide (the card's own small knobs are 22 px high at 5-7 px type); if you find them too small to hit on the phone, the answer is a single wider pair at the cost of a shorter bar, not a taller block.
 
 Screenshots (this folder, `docs/design/tempo-slider/`): `default-932.png`, `default-667.png` (opened on I/1); `fast-drag-*.png` (I/10 dragged to the right end: 180%, ♩ 149, the bar's red zone); `study-*.png` (the left end, STUDY); `recorded-*.png` (a pre-made sound chosen: three steps).
 
@@ -88,7 +88,7 @@ Claimed D1460-D1469 (BLOCKS.md). D1460 is the design row in `docs/decisions/D140
 ## Files
 
 - `docs/design/TEMPO-SLIDER.md` (this note), `docs/design/tempo-slider/*.png` (screenshots).
-- `public/dev/tempo-slider/` : `index.html` (the mock-up; the slider's CSS block marked "THE SLIDER" is what moves into `selection.css`), `touch.css`, `bench.css`, `selection.css` and the two font files, copied from the build (they are the real stylesheets, so the card is the real card). Reopen after a CSS change by copying the build's files again.
+- `workshop/listening/tempo-slider/` : `index.html` (the mock-up; the slider's CSS block marked "THE SLIDER" is what moves into `selection.css`), `touch.css`, `bench.css`, `selection.css` and the two font files, copied from the build (they are the real stylesheets, so the card is the real card). Reopen after a CSS change by copying the build's files again.
 
 ## 9. Build notes and the audit (D1480, 5 Dec 2026)
 

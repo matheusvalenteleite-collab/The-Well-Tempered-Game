@@ -4,9 +4,9 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { audible, changeKind, defaults, linkOf, parseLink, voiceGain } from "../src/bench/soundlab/lab-state.ts";
-import { FUGUES, bachVoice, planOf, soundOf } from "../src/bench/soundlab/lab-engine.ts";
-import { seatsOf } from "../src/bench/soundlab/facts.ts";
+import { audible, changeKind, defaults, linkOf, parseLink, voiceGain } from "../src/workshop/soundlab/lab-state.ts";
+import { FUGUES, bachVoice, planOf, soundOf } from "../src/workshop/soundlab/lab-engine.ts";
+import { seatsOf } from "../src/workshop/soundlab/facts.ts";
 import { fugueById } from "../src/touch/fugue.ts";
 import { climaxLayerOn, climaxRamp, formAt, formOf, setClimaxLayer } from "../src/touch/fugue-form.ts";
 import { ColourPlan, colourPlansOn, setColourPlansOn } from "../src/touch/colour.ts";

@@ -6,13 +6,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { replay, silentChip } from "../src/bench/lab/replay.ts";
-import { labGame } from "../src/bench/lab/game.ts";
-import { parseLog, type LabLog, type LabPassage } from "../src/bench/lab/log.ts";
+import { replay, silentChip } from "../src/workshop/lab/replay.ts";
+import { labGame } from "../src/bench/run-log/game.ts";
+import { parseLog, type LabLog, type LabPassage } from "../src/bench/run-log/log.ts";
 import { synthRun } from "../tools/lab/lab-synth.ts";
 import { outcomesOf, plainPlay, takeName, TakePlayer, takeBytes, type Take, type TakeNote } from "../src/bench/takes/take.ts";
 import type { Chip, Play, Sounding } from "../src/touch/chip.ts";
-import type { LabEvent } from "../src/bench/lab/events.ts";
+import type { LabEvent } from "../src/bench/run-log/events.ts";
 
 const II12: LabPassage = { piece: "wtc2f12", voice: 0, fromBar: 1, toBar: 6, bpm: 79, tempoPct: 100, proto: "ladder", wait: false, bt: false, reading: null };
 

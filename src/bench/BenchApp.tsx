@@ -113,7 +113,7 @@ import { glennShown } from "./glenn-host.ts";
 import { filmOf } from "./films.ts";
 // Code audit, Phase 2: Glenn's film is the developer view's, so its code is fetched only when a film is opened.
 const GlennFilm = lazy(() => import("./GlennFilm.tsx").then((m) => ({ default: m.GlennFilm })));
-import { keepRun, LabRecorder } from "./lab/log.ts";
+import { keepRun, LabRecorder } from "./run-log/log.ts";
 import type { ReactNode } from "react";
 import { barTitle } from "./more-browse.ts";
 import { bookTwoNews, bookTwoOpen, BOOK_TWO_SEEN, LITE_HINT, liteVoice, saveLastVoice, forgetLastVoice, liteExtra, liteNextOrder, litePlatform, liteTabOf, liteTabs, litePlatformPref, readLite, saveLitePlatform, recordLite, recordLiteBest, recordLiteSlow, RULE_LEVELS, soundUnlocked, startHere, writeLite } from "./lite.ts";
