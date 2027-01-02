@@ -294,13 +294,13 @@ I could not listen to recordings, and found no published analysis of the named p
 | bwv827-5 | P3 | Burlesca | character | 3/4 | 40 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2150). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv827-6 | P3 | Scherzo | character | 2/4 | 33 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2150). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv827-7 | P3 | Gigue | gigue | 12/8 | 51 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2150). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
-| bwv828-1 | P4 | Ouverture | overture | 2/2 | 128 | BG read: slow section cut time (b.1-18), then 9/8 fugal section; about 18 short trills, small notes, fermata. No tempo word. | no reading; instrument table only; 9 ornament sign(s) in game data |
-| bwv828-2 | P4 | Allemande | allemande | 4/4 | 57 | BG read: 4 trills, 1 mordent (b.28); sixteenth triplets marked "3". | no reading; instrument table only; 0 ornament sign(s) in game data |
-| bwv828-3 | P4 | Courante | courante | 3/2 | 41 | BG read: about 21 trills, 1 mordent (b.5). BG scan read 3/4 but blurred: unverified, do not rely on it (data says 3/2). | no reading; instrument table only; 10 ornament sign(s) in game data |
-| bwv828-4 | P4 | Aria | air | 2/4 | 53 | BG read: 7 trills, all on the first note of a bar. | no reading; instrument table only; 0 ornament sign(s) in game data |
-| bwv828-5 | P4 | Sarabande | sarabande | 3/4 | 38 | BG read: 4 trills on the dotted figure; a printed figured-bass "6" (b.14). | no reading; instrument table only; 1 ornament sign(s) in game data |
-| bwv828-6 | P4 | Menuet | minuet | 3/4 | 28 | BG read: 5 trills (one a long trill under a slur, b.4). | no reading; instrument table only; 1 ornament sign(s) in game data |
-| bwv828-7 | P4 | Gigue | gigue | 9/16 | 96 | BG read: no wavy signs; about 75 small notes; 9/16. | no reading; instrument table only; 0 ornament sign(s) in game data |
+| bwv828-1 | P4 | Ouverture | overture | 2/2 | 128 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2153). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv828-2 | P4 | Allemande | allemande | 4/4 | 57 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2153). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv828-3 | P4 | Courante | courante | 3/2 | 41 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2153). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv828-4 | P4 | Aria | air | 2/4 | 53 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2153). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv828-5 | P4 | Sarabande | sarabande | 3/4 | 38 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2153). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv828-6 | P4 | Menuet | minuet | 3/4 | 28 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2153). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv828-7 | P4 | Gigue | gigue | 9/16 | 96 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2153). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv829-1 | P5 | Praeambulum | prelude | 3/4 | 95 | BG: only heading and metre (3/4) checked; signs unread. | no reading; instrument table only; 0 ornament sign(s) in game data |
 | bwv829-2 | P5 | Allemande | allemande | 4/4 | 29 | BG checked sign by sign: 11 signs (mordents and short trills). | no reading; instrument table only; 3 ornament sign(s) in game data |
 | bwv829-3 | P5 | Corrente | corrente | 3/8 | 98 | BG: heading only; signs unread. | no reading; instrument table only; 0 ornament sign(s) in game data |
@@ -320,8 +320,8 @@ I could not listen to recordings, and found no published analysis of the named p
 
 All of these are noted for the owner to decide; none was changed.
 
-1. **Overture metre (828-1).** One metre label for a piece that changes metre; the label should be checked against the print.
-2. **Partita 4 Courante (828-3).** The game says 3/2; the earlier BG scan read recorded 3/4 but called the scan blurred. I could not check the 1731 print (IMSLP blocked) and found no reachable text giving the metre, so the scan reading is **unverified and should not be used**; 3/2 is plausible for a French courante and I do not call it an error.
+1. **Overture metre (828-1).** Settled (2 Jan 2027): the Bach-Gesellschaft print opens in the slow metre and turns to 9/8 for the quick part, and the game does the same.
+2. **Partita 4 Courante (828-3).** Settled (2 Jan 2027): the Bach-Gesellschaft print has 3/2, as the game does.
 3. **Sinfonia (826-1).** A single 4/4 label for three sections; since D2149 each has its own speed (23, 46, 100 quarter notes a minute).
 4. **Gavotta and Gigue labels.** 830-6 is "Tempo di Gavotta" but typed 4/4 while 830-4 Air is 2/2 and gavottes elsewhere are 2/2 or 4/4; 830-7 Gigue is typed 8/4, which looks like a data oddity (check the print). 825-7 Giga is typed 4/4; the dance is skipping, so check.
 5. **Dance type by title only.** The Partita 1, 3, 5 and 6 "Corrente" and the Partita 2 and 4 "Courante" follow the titles. The two types were not set from the music.

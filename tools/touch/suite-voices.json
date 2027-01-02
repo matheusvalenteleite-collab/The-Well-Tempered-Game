@@ -65,8 +65,7 @@
  "bwv828-1": {
   "names": [
    "Soprano",
-   "Alto",
-   "Tenor",
+   "Middle voice",
    "Bass"
   ]
  },
@@ -901,6 +900,18 @@
   ]
  },
  "bwv827-5": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv828-4": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv828-5": {
   "names": [
    "Right hand",
    "Left hand"

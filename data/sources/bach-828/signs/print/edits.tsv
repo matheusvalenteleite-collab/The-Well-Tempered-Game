@@ -1,0 +1,182 @@
+# Partita 4 (BWV 828), read by eye from the Bach-Gesellschaft print, Band 3, pp. 82-101. 2 January 2027, D2153.
+# Every place where the print differs from the note file (verits99's 790836). This table drives the game's data (tools/touch/print-edits.ts, which explains the columns).
+movement	bar	staff	out	in	sure	note
+bwv828-1	1	R	0..2.75:D5,C#5	0:D5:2.75	y	plain in print; the file writes an ornament out
+bwv828-1	1	R	3..3.75:G5,F#5	3:G5:0.75*m	y	sign in print; the file writes it out
+bwv828-1	2	R	3..3.75:A4,G#4	3:G#4:0.75*w	y	sign in print; the file writes it out
+bwv828-1	4	R	2..2.75:D5,C#5	2:C#5:0.75*w	y	sign in print; the file writes it out
+bwv828-1	4	R		3:arp	y	sign in print
+bwv828-1	5	R	2..4:D5,C#5	2:D5:1.5*m	y	sign in print; the file writes it out
+bwv828-1	6	L	3..4:G2,F#2,E2	3:F#2:0.75 3.75:E2:0.25*W	y	sign in print; the file writes it out
+bwv828-1	7	R	1..2:E5,D5,C#5	1:D5:0.75 1.75:C#5:0.25*w	y	sign in print; the file writes it out
+bwv828-1	8	R	1..2:C#5,B4,D5	1:C#5:0.75 1.75:D5:0.25*m	y	sign in print; the file writes it out
+bwv828-1	9	R	0..1.25:G#5,F#5	0:G#5:1.25*M	y	sign in print; the file writes it out
+bwv828-1	10	R	0:D5 0:G#5 0.25..1:B4,C#5,D5,A4,G#4	0:D5:0.375 0:G#5:0.375 0.375:B4:0.0417 0.4167:C#5:0.0417 0.4583:D5:0.0417 0.5:C#5:0.125 0.625:B4:0.125 0.75:A4:0.125 0.875:G#4:0.125	y	the rhythm of the print
+bwv828-1	12	R	1..1.625:A5,G#5	1:G#5:0.625*D	y	sign in print; the file writes it out
+bwv828-1	12	R	2..3.5:C#5,B4	2:B4:1.5*W	y	sign in print; the file writes it out
+bwv828-1	17	R	2..3.5:A5,G#5,F#5	2:G#5:1.5*w	y	sign in print; the file writes it out
+bwv828-1	17	L	1:C#4	1:C4:0.25/6	y	as the print has it
+bwv828-1	24	R	3.5..4.25:E5,D5	3.5:D5:0.75*T	y	sign in print; the file writes it out
+bwv828-1	32	R	3..4:A4,G#4	3:G#4:1*w	y	sign in print; the file writes it out
+bwv828-1	33	R	3..4:A4,G#4	3:G#4:1*w	y	sign in print; the file writes it out
+bwv828-1	34	R		0:A4:0.5/1 0.5:E4:0.5/1 1:G4:0.5/1 1.5:F#4:0.25/1 1.75:G#4:0.25/1 2:A4:0.5/1 2.5:F#4:0.5/1 3:E4:0.5/1 3.5:G#4:0.5/1 4:A4:0.5/1	y	bar in the print, missing in the file
+bwv828-1	34	L		0:C#4:1/5 0:A3:1/5 0:E3:1/5 0:A2:1/5 1.5:D4:1/5 3:C#4:1/5	y	bar in the print, missing in the file
+bwv828-1	35	R		0:D4:0.5/1 0.5:E4:0.25/1 0.75:D4:0.25/1 1:C#4:0.25/1 1.25:D4:0.25/1 1.5:E4:0.25/1 1.75:G#4:0.25/1 2:A4:0.5/1 2.5:E4:0.5/1 3:D4:0.5/1 3.5:G#4:0.5/1 4:A4:0.5/1	y	bar in the print, missing in the file
+bwv828-1	35	L		0:B3:1/5 0:G#3:1/5 0:A2:1/5 1.5:C#4:1/5 3:B3:1/5	y	bar in the print, missing in the file
+bwv828-1	36	R		4.25:C#5:0.25	y	note in the print, missing in the file
+bwv828-1	37	R	1.5:D5	1.5:D5:1.5	y	as the print has it
+bwv828-1	37	R	3.125..4:C#5,D5	3:C#5:1*w	y	sign in print; the file writes it out
+bwv828-1	40	R	3.25:C4 3.5:D4 3.75:E4 4:F#4	3.5:C4:0.25/1 3.75:D4:0.25/1 4:E4:0.25/1 4.25:F#4:0.25/1	y	the run starts after a semiquaver rest in print
+bwv828-1	40	L	0:D2 0.25:E2 0.5:F#2 0.75:G2 1:A2 1.25:B2 1.5:C#3 1.75:D3 2:E3 2.25:F#3 2.5:G3 2.75:A3 3:B3	0.25:D2:0.25/5 0.5:E2:0.25/5 0.75:F#2:0.25/5 1:G2:0.25/5 1.25:A2:0.25/5 1.5:B2:0.25/5 1.75:C#3:0.25/5 2:D3:0.25/5 2.25:E3:0.25/5 2.5:F#3:0.25/5 2.75:G3:0.25/5 3:A3:0.25/5 3.25:B3:0.25/5	y	the run starts after a semiquaver rest in print
+bwv828-1	42	L	1.5:B2	1.5:A2:1/6	y	as the print has it
+bwv828-1	47	R	1.5:C5	1.5:C#5:1/2	y	as the print has it
+bwv828-1	53	L	1.5:C4	1.5:C#4:0.25/5	y	as the print has it
+bwv828-1	53	L	2:C4	2:C#4:0.25/5	y	as the print has it
+bwv828-1	53	L	2.5:C4	2.5:C#4:0.25/5	y	as the print has it
+bwv828-1	56	R	3:C#6		y	not in the print
+bwv828-1	62	L	1:D3	1:C#3:0.5/5	y	as the print has it
+bwv828-1	66	R	3:D5	3:D#5:1.75/2	y	as the print has it
+bwv828-1	72	L	0:B2	0:B2:1.75 1.75:B2:0.25	y	as the print has it
+bwv828-1	74	L	2.75:G#3	2.75:G3:0.25	n	no sharp in print; bar 72 has one in the same figure
+bwv828-1	84	R		0.25:C#4:0.25	y	note in the print, missing in the file
+bwv828-1	85	R		0.25:F#4:0.25	y	note in the print, missing in the file
+bwv828-1	86	R		0.25:A4:0.25	y	note in the print, missing in the file
+bwv828-1	87	R		0.25:D5:0.25	y	note in the print, missing in the file
+bwv828-1	93	R	3..4:A4,G4	3:G4:1*W	y	sign in print; the file writes it out
+bwv828-1	94	R	3..4:G4,F#4	3:F#4:1*w	y	sign in print; the file writes it out
+bwv828-1	95	R	3..4:F#4,E4	3:E4:1*W	y	sign in print; the file writes it out
+bwv828-1	96	R	3..4:E4,D4	3:D4:1*W	y	sign in print; the file writes it out
+bwv828-1	103	R	3.5..4.25:A4,G4	3.5:G4:0.75*T	y	sign in print; the file writes it out
+bwv828-1	111	R	3..4:D5,C#5	3:C#5:1*w	y	sign in print; the file writes it out
+bwv828-1	111	R		3:A4:1.5	y	note in the print, missing in the file
+bwv828-2	4	R	1..2.25:G4,F#4	1:F#4:1.25*w	y	sign in print; the file writes it out
+bwv828-2	8	R	2.3333:A4	2.3333:A#4:0.1667/1	y	as the print has it
+bwv828-2	13	L	1:E3	1:E3:6.5/6	y	tied over the bar line in print; the file strikes it again
+bwv828-2	14	L	0:E3		y	tied over the bar line in print; the file strikes it again
+bwv828-2	14	L	2.5:B3	2.5:B3:2/2	y	tied over the bar line in print; the file strikes it again
+bwv828-2	14	L	3:G#3	3:G#3:1.5/5	y	tied over the bar line in print; the file strikes it again
+bwv828-2	15	L	0:B3		y	tied over the bar line in print; the file strikes it again
+bwv828-2	15	L	0:G#3		y	tied over the bar line in print; the file strikes it again
+bwv828-2	15	L	0.5:B3	0.5:G#3:0.5/5	y	as the print has it
+bwv828-2	16	R	3.8333:G5	3.8333:G#5:0.6667/1	y	as the print has it
+bwv828-2	17	R	0:G#5		y	tied over the bar line in print; the file strikes it again
+bwv828-2	20	R	1:D4	1:D4:1.5/5	y	as the print has it
+bwv828-2	20	R		2.5:D4:0.5	y	note in the print, missing in the file
+bwv828-2	24	R	0.6..0.95:F#4,E4,D4	0.625:F#4:0.125 0.75:E4:0.125 0.875:D4:0.125	y	three demisemiquavers after the dot in print
+bwv828-2	28	R	0:E5	0:E5:1*T	y	sign in print; the file writes it out
+bwv828-2	28	R	1..2.25:F#5,E5	1:F#5:1.25*M	y	sign in print; the file writes it out
+bwv828-2	28	R	2.5..3:G5,F#5,E5	2.5:F#5:0.125*w 2.625:E5:0.125 2.75:F#5:0.25	y	sign in print; the file writes it out
+bwv828-2	29	R	0.5..1:D5,C5,B4	0.5:C5:0.125*W 0.625:B4:0.125 0.75:C5:0.25	y	sign in print; the file writes it out
+bwv828-2	29	L	3:B3	3:B3:1.5/5	y	as the print has it
+bwv828-2	30	R	0.5..1.25:G5,F#5	0.5:G5:0.75*m	y	sign in print; the file writes it out
+bwv828-2	30	L		0.5:B3:0.5	y	note in the print, missing in the file
+bwv828-2	31	L	3.5:E4	3.5:E4:1/5	y	tied over the bar line in print; the file strikes it again
+bwv828-2	32	L	0:E4		y	tied over the bar line in print; the file strikes it again
+bwv828-2	32	L	0:F#3	0:F#3:7.5/6	y	tied over the bar line in print; the file strikes it again
+bwv828-2	33	L	0:F#3		y	tied over the bar line in print; the file strikes it again
+bwv828-2	33	L	2.5:C#4	2.5:C#4:2/2	y	tied over the bar line in print; the file strikes it again
+bwv828-2	33	L	3:A#3	3:A#3:1.5/5	y	tied over the bar line in print; the file strikes it again
+bwv828-2	34	R	0.875:D5	0.875:D5:0.75/1	y	as the print has it
+bwv828-2	34	R	1:D5		y	tied in print
+bwv828-2	34	L	0:C#4		y	tied over the bar line in print; the file strikes it again
+bwv828-2	34	L	0:A#3		y	tied over the bar line in print; the file strikes it again
+bwv828-2	39	R	3..3.875:D5,C#5	3:D5:0.5 3.5:C#5:0.375*w	y	sign in print; the file writes it out
+bwv828-2	40	R	0:B4	0:B4:2/1	y	as the print has it
+bwv828-2	40	L	0:B2	0:B2:2/6	y	as the print has it
+bwv828-2	45	R	2..2.5:A4,G4,F#4	2:A4:0.25 2.25:G4:0.125 2.375:F#4:0.125	y	no triplet in print
+bwv828-2	51	R	0.75:B4	0.75:B4:0.5/1	y	as the print has it
+bwv828-2	51	R		1.25:B4:0.125	y	note in the print, missing in the file
+bwv828-2	53	R	0:A#5	0:Bb5:0.25/1	y	same key, spelled as in print
+bwv828-2	55	R		3.5:C#4:0.5/5	y	note in the print, missing in the file
+bwv828-2	56	R	0.6..0.95:B3,A3,G3	0.625:B3:0.125 0.75:A3:0.125 0.875:G3:0.125	y	three demisemiquavers after the dot in print
+bwv828-2	56	L	0:E3	0:D3:0.5/6	y	as the print has it
+bwv828-3	1	R	4..5:B4,A4	4:B4:1*M	y	sign in print; the file writes it out
+bwv828-3	4	R	0..1.5:D5,C#5	0:C#5:1.5*w	y	sign in print; the file writes it out
+bwv828-3	5	R	2..3.5:B4,A#4	2:B4:1.5*m	y	sign in print; the file writes it out
+bwv828-3	6	R	4..5.5:G#5,F#5	4:G#5:1.5*M	y	sign in print; the file writes it out
+bwv828-3	7	R	0..1.5:G#5,F#5	0:G#5:1.5*w	y	sign in print; the file writes it out
+bwv828-3	8	R	1..1.5:D5,C#5	1:C#5:0.5*w	y	sign in print; the file writes it out
+bwv828-3	8	R	4..5.5:F#5,E5	4:F#5:1.5*M	y	sign in print; the file writes it out
+bwv828-3	9	R	2:C#5 2.125:B4	2:B4:0.25*W	y	sign in print; the file writes it out
+bwv828-3	10	R	1:G4 1.125:F#4	1:F#4:0.25*w	y	sign in print; the file writes it out
+bwv828-3	11	R	1:B4	1:B4:0.5*W/1	y	sign in print
+bwv828-3	11	L	0:B3 0.125:A3	0:A3:0.25*W	y	sign in print; the file writes it out
+bwv828-3	11	L	0:D3	0:D3:4/6	y	tied over the bar line in print; the file strikes it again
+bwv828-3	11	L	3:D3		y	tied over the bar line in print; the file strikes it again
+bwv828-3	12	R	5.75:D5	5.75:E5:0.25/1	y	
+bwv828-3	15	R	5..5.5:C#5,B4	5:B4:0.5*W	y	sign in print; the file writes it out
+bwv828-3	16	R	0:A4	0:A4:3/1	y	as the print has it
+bwv828-3	16	R		3:A4:2	y	struck again in print
+bwv828-3	18	R	0.5:A4	0.5:A4:2.5/2	y	tied over the bar line in print; the file strikes it again
+bwv828-3	18	R	1:A4		y	tied over the bar line in print; the file strikes it again
+bwv828-3	20	R	3..4:E5,D#5	3:E5:1*m	y	sign in print; the file writes it out
+bwv828-3	21	R	0..1.5:C5,B4	0:C5:1.5*m	y	sign in print; the file writes it out
+bwv828-3	22	R	0..1.5:B4,A4	0:B4:1.5*M	y	sign in print; the file writes it out
+bwv828-3	25	R	3.5:D5	3.5:E5:0.25/2	y	
+bwv828-3	33	R	2:F#4 2.125:E4	2:E4:0.25*W	y	sign in print; the file writes it out
+bwv828-3	34	R	1:C#4 1.125:B3	1:B3:0.25*W	y	sign in print; the file writes it out
+bwv828-3	35	R	1..1.5:F#4,E4	1:E4:0.5*W	y	sign in print; the file writes it out
+bwv828-3	35	L	0:E3 0.125:D3	0:D3:0.25*W	y	sign in print; the file writes it out
+bwv828-3	36	R	1:F#4(g)		y	no small note in print
+bwv828-3	37	R	1:B4(g)		y	no small note in print
+bwv828-3	39	R	3.5:D4	3.5:D4:1.5/1	y	as the print has it
+bwv828-3	39	R	5..5.5:F#4,E4	5:E4:0.5*W	y	sign in print; the file writes it out
+bwv828-3	39	R		5:C#4:1/5	y	note in the print, missing in the file
+bwv828-3	39	L		0:C#3:1/5 1:A2:1/5 2:G2:1/5 3:F#2:1/5 4:G2:1/5 5:A2:1/5	y	note in the print, missing in the file
+bwv828-3	40	L	0:D3	0:D3:3/6	y	as the print has it
+bwv828-3	40	L	1:D2	1:D2:1/7	y	as the print has it
+bwv828-3	40	L		3:D2:2/5	y	note in the print, missing in the file
+bwv828-4	1	R	0..0.5:G4,F#4	0:F#4:0.5*w	y	sign in print; the file writes it out
+bwv828-4	4	R	0..0.5:G4,F#4	0:F#4:0.5*w	y	sign in print; the file writes it out
+bwv828-4	8	R	0..0.5:G4,F#4	0:F#4:0.5*w	y	sign in print; the file writes it out
+bwv828-4	17	R	0..0.5:D5,C#5	0:C#5:0.5*w	y	sign in print; the file writes it out
+bwv828-4	21	R	0..0.5:E5,D5	0:D5:0.5*W	y	sign in print; the file writes it out
+bwv828-4	24	R	0..0.5:F#5,E5	0:E5:0.5*W	y	sign in print; the file writes it out
+bwv828-4	30	R	1.5:F5	1.5:E#5:0.5/1	y	as the print has it
+bwv828-4	40	R	0..0.5:G4,F#4	0:F#4:0.5*w	y	sign in print; the file writes it out
+bwv828-5	1	R	0.25:D5	0.25:D5:1.75/1	y	tied over the bar line in print; the file strikes it again
+bwv828-5	1	R	1:D5		y	tied over the bar line in print; the file strikes it again
+bwv828-5	1	R	2..2.75:D5,C#5	2:C#5:0.75*w	y	sign in print; the file writes it out
+bwv828-5	13	R	0.25:A4	0.25:A4:1.75/1	y	tied over the bar line in print; the file strikes it again
+bwv828-5	13	R	1:A4		y	tied over the bar line in print; the file strikes it again
+bwv828-5	13	R	2..2.5:A4,G4	2:G4:0.5*W	y	sign in print; the file writes it out
+bwv828-5	15	R	0.25:D5 0.375:C#5 0.5:B4	0.25:C#5:0.25 0.5:B4:0.25*W	n	sign in print over the third note; the file writes it out on the second
+bwv828-5	20	R	0:B3	0:B3:0.625/1	y	tied over the bar line in print; the file strikes it again
+bwv828-5	20	R	0.5:B3		y	tied over the bar line in print; the file strikes it again
+bwv828-5	28	R	0.25:C#5	0.25:C#5:0.875/1	y	tied over the bar line in print; the file strikes it again
+bwv828-5	28	R	1:C#5		y	tied over the bar line in print; the file strikes it again
+bwv828-5	29	R	0.25:D5 1..2.74:D5,C#5	0.25:D5:1.75 2:C#5:0.75*w	y	sign in print; the file writes it out
+bwv828-5	36	R	1.25:E4	1.25:D4:0.125/1	y	as the print has it
+bwv828-6	1	R	0..1.5:F#5,E5	0:F#5:1.5*M	y	sign in print; the file writes it out
+bwv828-6	2	R	1..3:A5,G5	1:A5:2*M	y	sign in print; the file writes it out
+bwv828-6	3	L	2:D4	2:D4:1/5	y	as the print has it
+bwv828-6	4	R	0..2:F#5,E5,D5	0:E5:2*TR	y	sign in print; the file writes it out
+bwv828-6	4	L		0:D4:1/5	y	struck again in print
+bwv828-6	5	R	0..1.5:F#5,E5	0:F#5:1.5*M	y	sign in print; the file writes it out
+bwv828-6	6	R	1..3:A5,G5	1:A5:2	y	plain in print; the file writes an ornament out
+bwv828-6	8	R	0:F#5(g)		y	no small note in print
+bwv828-6	15	L		1:F#3:1/5 2:F#3:1/5	y	note in the print, missing in the file
+bwv828-6	19	R	2..3:B4,A#4,G#4	2:A#4:1	y	plain in print; the file writes an ornament out
+bwv828-6	20	R	0.3333:D4	0.3333:F#4:0.3333/2	y	as the print has it
+bwv828-6	20	R	0.6667:B3	0.6667:D4:0.3333/2	y	as the print has it
+bwv828-6	21	R	0..1.5:F#4,E4	0:F#4:1.5*M	y	sign in print; the file writes it out
+bwv828-6	24	R	2.6667:F#5	2.6667:E5:0.3333/1	y	as the print has it
+bwv828-6	25	R	0..1.5:A5,G5	0:A5:1.5	y	plain in print; the file writes an ornament out
+bwv828-6	28	L	2:D3		y	not in the print
+bwv828-7	6	R	1:G4	1:G#4:0.25/1	y	as the print has it
+bwv828-7	18	R	1:F#4 1.25:G4 1.5:A4 1.75:B4 2:C#5	1:E4:0.25/2 1.25:F#4:0.25/2 1.5:G4:0.25/2 1.75:A4:0.25/2 2:B4:0.25/2	y	as the print has it
+bwv828-7	29	R	0.5:B4	0.5:B4:0.5/1	y	tied over the bar line in print; the file strikes it again
+bwv828-7	29	R	0.75:B4		y	tied over the bar line in print; the file strikes it again
+bwv828-7	29	R		1.5:A#4:0.75/2	y	note in the print, missing in the file
+bwv828-7	30	R	0.5:G4	0.5:G4:0.5/1	y	tied over the bar line in print; the file strikes it again
+bwv828-7	30	R	0.75:G4		y	tied over the bar line in print; the file strikes it again
+bwv828-7	30	R		1.5:F#4:0.75/2	y	note in the print, missing in the file
+bwv828-7	63	L	2:F3	2:E#3:0.25/5	y	the print spells it E sharp
+bwv828-7	67	L	0.75:E3	0.75:D3:0.75/5	y	as the print has it
+bwv828-7	68	L	0:C#3 0.75:D#3 1.5:B2	0:G2:0.75/5 0.75:E3:0.75/5 1.5:D3:0.75/5	y	as the print has it
+bwv828-7	79	R	0.75:G4	0.75:G#4:1.75/2	y	as the print has it
+bwv828-7	81	R		1:E5:0.25/1	y	note in the print, missing in the file
+bwv828-7	82	R	0:D5	0:D5:3.25/1	y	tied over the bar line in print; the file strikes it again
+bwv828-7	83	R	0.75:D5		y	tied over the bar line in print; the file strikes it again
+bwv828-7	92	L	1:C#3	1:D3:0.25/5	y	as the print has it
+bwv828-7	92	L	2:C#3	2:D3:0.25/5	y	as the print has it

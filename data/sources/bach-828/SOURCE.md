@@ -45,11 +45,11 @@ The same user's twin "BWV 828: Partita IV (A = 415 Hz) - Harpsichord sound" (sco
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (2 Jan 2027: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 3, pp. 82-101: `signs/print/edits.tsv`, D2153. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 2 Jan 2027 (D2153)
 
 All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 790836 by verits99 (https://musescore.com/user/13172/scores/790836), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -62,3 +62,13 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv828-5 | Sarabande | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv828-6 | Menuet | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv828-7 | Gigue | 9/16 | {'half': 1, 'bars': []}, {'half': 2, 'bars': [67, 68, 81]} | - |
+
+**Read against the print 2 Jan 2027 (D2153):** `signs/print/edits.tsv` lists every difference between the file and the print (179 rows); the game plays the print. The file has 110 bars of the Ouverture where the print has 112: bars 34 and 35 are missing from it and were restored from the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- Courante bar 30, beat 5: the C sharp;
+- Sarabande bar 15: which note the sign belongs to;
+- Ouverture bar 74, left hand: G natural in the print, G sharp in the file;
+- Ouverture bars 24 and 103, and the Allemande's bar 28: three-wave signs are read as long trills;
+- Ouverture bars 6-8: the placing of the signs;
+- the signs rest on this one edition; the first print of 1728 and the 1731 collection were not compared.
+
+**First endings:** none is needed. The two playings of each half agree but for the upbeats and the Gigue's bars 67, 68 and 81, where the print decides.

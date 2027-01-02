@@ -54,6 +54,14 @@
         { "bar": 8, "factor": 0.46, "source": "recording", "edition": "D2149: Nils Anders Mortensen's recording (LAWO, 2026) gives the three parts a track each: the Andante, 88 quarter notes in 1:48" },
         { "bar": 30, "factor": 1, "source": "recording", "edition": "D2149: Nils Anders Mortensen's recording (LAWO, 2026) gives the three parts a track each: the Allegro, 186 quarter notes in 1:44" }
       ]
+    },
+    "bwv828-1": {
+      "reference": "the fast part (9/8, from bar 18)",
+      "own": true,
+      "entries": [
+        { "bar": 1, "factor": 0.3333, "source": "editorial", "edition": "D2155: the slow opening, its quarter note 44 (an eighth note lasts as long as a dotted quarter of the fast part). The proportion is ours; with it, the opening played twice and the fast part once last as long as the median of 15 recordings" },
+        { "bar": 18, "factor": 1, "source": "recording", "edition": "D2155: the fast part, so that the whole lasts as long as the median of 15 recordings (data/tempi/828-recordings.csv)" }
+      ]
     }
   }
 }

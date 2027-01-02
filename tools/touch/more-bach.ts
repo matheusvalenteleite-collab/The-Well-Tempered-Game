@@ -1934,6 +1934,14 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv827-5": [[8, 0, "a", "half"], [16, 0, "e", "perfect"], [24, 0, "d", "perfect"], [32, 0, "a", "half"], [40, 0, "a", "perfect"]],
   "bwv827-6": [[8, 0, "C", "half"], [12, 0, "C", "perfect"], [20, 0, "d", "perfect"], [32, 0, "a", "perfect"]],
   "bwv827-7": [[24, 3, "a", "half"], [36, 0, "a", "imperfect"], [50, 3, "a", "perfect"]],
+  // D2154: Partita 4's, read bar by bar against the print.
+  "bwv828-1": [[18, 0, "A", "perfect"], [33, 0, "A", "perfect"], [54, 0, "e", "perfect"], [72, 0, "b", "perfect"], [112, 0, "D", "perfect"]],
+  "bwv828-2": [[24, 0, "A", "perfect"], [32, 0, "b", "half"], [56, 0, "D", "perfect"]],
+  "bwv828-3": [[6, 0, "b", "imperfect"], [16, 0, "A", "perfect"], [25, 0, "e", "perfect"], [40, 0, "D", "perfect"]],
+  "bwv828-4": [[16, 0, "A", "perfect"], [32, 0, "b", "perfect"], [52, 0, "D", "perfect"]],
+  "bwv828-5": [[12, 0, "A", "perfect"], [20, 0, "b", "perfect"], [38, 0, "D", "perfect"]],
+  "bwv828-6": [[8, 0, "D", "half"], [20, 0, "b", "perfect"], [28, 0, "D", "perfect"]],
+  "bwv828-7": [[48, 0, "A", "perfect"], [66, 0, "b", "imperfect"], [70, 0, "e", "imperfect"], [96, 0, "D", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -1964,7 +1972,7 @@ const SUITE_ROWS: SuiteRow[] = JSON.parse(readFileSync(new URL("./suite-specs.js
 const SUITE_SPLIT: Record<string, { names: string[]; playable?: number[] }> = existsSync(new URL("./suite-voices.json", import.meta.url)) ? JSON.parse(readFileSync(new URL("./suite-voices.json", import.meta.url), "utf8")) : {};
 /** Dnew-data-fixes-dec7-3: the metres the files leave unmarked (label only, no note moves): the Ouverture's fugue in 9/8 from bar 36; the Sinfonia's 3/4 from bar 30. */
 const SUITE_METERS: Record<string, { bar: number; meter: string }[]> = {
-  "bwv828-1": [{ bar: 1, meter: "2/2" }, { bar: 36, meter: "9/8" }],
+  "bwv828-1": [{ bar: 1, meter: "2/2" }, { bar: 18, meter: "9/8" }],
   "bwv826-1": [{ bar: 1, meter: "4/4" }, { bar: 30, meter: "3/4" }],
 };
 /** D2099: the first endings the print writes otherwise than the second (Gavotte I: the bass falls back to G minor, C B flat A, where the second time it climbs on, F G A). */
@@ -2007,7 +2015,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv817-1": 0, "bwv817-2": 0, "bwv817-3": 0, "bwv817-4": 0, "bwv817-5": 0, "bwv817-6": 0, "bwv817-7": 0, "bwv817-8": 0,
   "bwv825-1": 0, "bwv825-2": 0, "bwv825-3": 0, "bwv825-4": 0, "bwv825-5": 0, "bwv825-7": 0,
   "bwv826-1": 0, "bwv826-2": 0, "bwv826-3": 0, "bwv826-4": 0, "bwv826-5": 0, "bwv826-6": 0,
-  "bwv827-1": 0, "bwv827-2": 0, "bwv827-3": 0, "bwv827-4": 0, "bwv827-5": 0, "bwv827-6": 0, "bwv827-7": 0 };
+  "bwv827-1": 0, "bwv827-2": 0, "bwv827-3": 0, "bwv827-4": 0, "bwv827-5": 0, "bwv827-6": 0, "bwv827-7": 0,
+  "bwv828-1": 0, "bwv828-2": 0, "bwv828-3": 0, "bwv828-4": 0, "bwv828-5": 0, "bwv828-6": 0, "bwv828-7": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",

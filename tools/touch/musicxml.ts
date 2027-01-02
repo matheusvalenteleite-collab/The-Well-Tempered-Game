@@ -131,7 +131,52 @@ function partShift(body: string, base: Transpose | undefined): Transpose | undef
   return chromatic || diatonic ? { chromatic, diatonic } : undefined;
 }
 
+/**
+ * D2153: BWV 828's file writes the overture's figure of a dotted quaver and three demisemiquavers (nine demisemiquavers in the time of eight, as
+ * Bach wrote it) as ninths of a beat, rounded: its bars come out 4 to 16 ticks short, and everything after them early. The three are played as
+ * demisemiquavers up to the next beat, and each such bar is whole again.
+ */
+const UNEVEN_FILES = /\/790836\.mxl$/;
+function squared(x: XmlScore): XmlScore {
+  const G = TPQ / 8;
+  const ends = x.measures.map((m, i) => x.measures[i + 1]?.on ?? x.length);
+  const off = x.measures.map((m, i) => (ends[i] - m.on) % G !== 0);
+  const ons: number[] = [];
+  let at = 0;
+  x.measures.forEach((m, i) => (ons.push(at), (at += off[i] ? Math.round((ends[i] - m.on) / G) * G : ends[i] - m.on)));
+  const grid = (t: number): number => (Math.abs(t - Math.round(t / G) * G) <= TPQ / 320 ? Math.round(t / G) * G : t); // a second voice begins a hair before the bar line
+  const to = (t0: number): number => {
+    let i = x.measures.length - 1;
+    while (i > 0 && x.measures[i].on > t0 + TPQ / 320) i--;
+    const d = grid(t0 - x.measures[i].on);
+    return ons[i] + (off[i] ? Math.round(d / G) * G : d);
+  };
+  const moved = <T extends { on: number }>(xs: T[]): T[] => xs.map((v) => ({ ...v, on: to(v.on) }));
+  // Two bars of the overture's quick part (34 and 35) are missing from the file: two empty ones stand at its end, for the print's notes.
+  const lost = [0, 1].map((k) => ({ on: at + k * 4.5 * TPQ, n: String(x.measures.length + 1 + k), implicit: false }));
+  return {
+    ...x,
+    bars: [...moved(x.bars), ...lost.map((m) => ({ n: Number(m.n), on: m.on }))],
+    measures: [...x.measures.map((m, i) => ({ ...m, on: ons[i] })), ...lost],
+    length: at + lost.length * 4.5 * TPQ,
+    parts: x.parts.map((p) => ({
+      ...p,
+      notes: p.notes.map(([on, dur, ...rest]) => [to(on), to(on + dur) - to(on), ...rest] as XmlPart["notes"][number]),
+      lyrics: p.lyrics.map((l) => ({ ...l, on: to(l.on), end: to(l.end) })),
+      ornaments: moved(p.ornaments),
+      graces: moved(p.graces),
+      trills: new Set([...p.trills].map((k) => k.split(":")).map(([st, on, pitch]) => `${st}:${to(Number(on))}:${pitch}`)),
+      dots: moved(p.dots),
+      slurs: p.slurs.map((l) => ({ ...l, from: to(l.from), to: to(l.to) })),
+    })),
+  };
+}
+
 export function readMusicXml(path: string, fileTranspose?: Transpose, how: XmlRead = {}): XmlScore {
+  const x = readScore(path, fileTranspose, how);
+  return UNEVEN_FILES.test(path) ? squared(x) : x;
+}
+function readScore(path: string, fileTranspose?: Transpose, how: XmlRead = {}): XmlScore {
   const t = xmlText(path);
   const names = new Map<string, string>();
   for (const m of t.matchAll(/<score-part id="([^"]+)">([\s\S]*?)<\/score-part>/g)) names.set(m[1], (tag(m[2], "part-name") ?? m[1]).trim());
