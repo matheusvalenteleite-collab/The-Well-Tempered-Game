@@ -7724,8 +7724,16 @@
   "ranges": [
    [
     153,
-    246,
+    176,
     1440
+   ],
+   [
+    178,
+    185
+   ],
+   [
+    218,
+    246
    ],
    [
     279,
@@ -7743,26 +7751,25 @@
   "pickup": true,
   "P": 1440,
   "bar": 2880,
-  "repeats": [],
-  "bars": 98,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 32,
+    "upbeat": 1440
+   },
+   {
+    "fromBar": 33,
+    "toBar": 64,
+    "upbeat": 1440,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 65,
   "metres": [
    "3/8"
   ],
-  "flags": [
-   "repeats only partly found: partly found: 65 bars sit in no written-out repeat"
-  ],
-  "halves_status": "partly found: 65 bars sit in no written-out repeat",
-  "differing": [
-   {
-    "half": 1,
-    "bars": [
-     62,
-     63,
-     64,
-     65
-    ]
-   }
-  ]
+  "flags": [],
+  "halves_status": "found"
  },
  {
   "id": "bwv829-4",

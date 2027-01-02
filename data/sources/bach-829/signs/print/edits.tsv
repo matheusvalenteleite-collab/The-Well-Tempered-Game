@@ -1,0 +1,110 @@
+# Partita 4 (BWV 829), read by eye from the Bach-Gesellschaft print, Band 3, pp. 82-101. 2 January 2027, D2153.
+# Every place where the print differs from the note file (verits99's 790836). This table drives the game's data (tools/touch/print-edits.ts, which explains the columns).
+movement	bar	staff	out	in	sure	note
+bwv829-1	40	L	0:D3	0:D#3:0.5/5	y	sharp in print
+bwv829-1	49	R	0:Eb5	0:D#5:0.25/1	y	spelling as the print has it
+bwv829-1	84	R	1.25:A#4	1.25:Bb4:0.25/1	y	spelling as the print has it
+bwv829-1	84	L	1:A#2	1:Bb2:0.5/5	y	spelling as the print has it
+bwv829-1	85	R	1.25:A#4	1.25:Bb4:0.25/1	y	spelling as the print has it
+bwv829-2	1	R	3..4:D5,C5	3:D5:0.75 3.75:D5:0.25*M	y	sign in print; the file writes it out
+bwv829-2	1	R		0:arp	y	sign in print
+bwv829-2	1	L		0.5:G2:0.5/5	y	note in the print, missing in the file
+bwv829-2	1	L		1:B2:0.5/5	y	note in the print, missing in the file
+bwv829-2	1	L		1.5:D3:0.5/5	y	note in the print, missing in the file
+bwv829-2	2	R	2..2.875:G5,F#5	2:G5:0.5 2.5:F#5:0.375*w	y	sign in print; the file writes it out
+bwv829-2	3	L		0:E4(g)>D#4	y	sign in print
+bwv829-2	6	R	0.5..1.1667:D5,C#5	0.5:C#5:0.667*w	y	sign in print; the file writes it out
+bwv829-2	6	L		0:arp	y	sign in print
+bwv829-2	10	R	2..2.375:G#5,F#5	2:G#5:0.375*M	y	sign in print; the file writes it out
+bwv829-2	10	R	3..3.875:F#5,E5	3:F#5:0.5 3.5:E5:0.375*W	y	sign in print; the file writes it out
+bwv829-2	14	R	2..3:E5,D#5	2:E5:0.5 2.5:D#5:0.5*w	y	sign in print; the file writes it out
+bwv829-2	14	R	3..4:B5,A5	3:B5:1.167*M	y	sign in print; the file writes it out
+bwv829-2	15	L	0:A3(g)		y	no small note in the print
+bwv829-2	17	R	2.833:G4	2.833:G#4:0.1667/1	y	as the print has it
+bwv829-2	18	R	2:G5	2:F#5:0.1667/1	y	as the print has it
+bwv829-2	20	R		2:arp	y	sign in print
+bwv829-2	22	R	1.5..1.875:E4,F4	1.5:E4:0.375	y	plain in print; the file writes an ornament out
+bwv829-2	22	R	2..2.75:E4,D4	2:E4:0.75*M	y	sign in print; the file writes it out
+bwv829-2	22	R	3..4:C5,B4	3:C5:1.167	y	plain in print; the file writes an ornament out
+bwv829-2	22	L	0:A2 0.1667:B2 0.3333:C#3 0.5:A2 0.6667:B2 0.8333:C#3 1:A2 1.1667:B2 1.3333:C#3 1.5:A2 1.6667:B2 1.8333:C#3 2:A2 2.1667:B2 2.3333:C#3 2.5:A2 2.6667:B2 2.8333:C#3 3:A2 3.1667:B2 3.3333:C#3 3.5:A2 3.6667:B2 3.8333:C#3	0:G3:0.1667 0.1667:A3:0.1667 0.3333:B3:0.1667 0.5:A3:0.1667 0.6667:B3:0.1667 0.8333:C4:0.1667 1:B3:0.1667 1.167:C4:0.1667 1.333:D4:0.1667 1.5:G3:0.1667 1.667:A3:0.1667 1.833:B3:0.1667 2:C4:0.1667 2.167:B3:0.1667 2.333:A3:0.1667 2.5:G#3:0.1667 2.667:A3:0.1667 2.833:B3:0.1667 3:A3:0.1667 3.167:G3:0.1667 3.333:F#3:0.1667 3.5:E3:0.1667 3.667:F#3:0.1667 3.833:G3:0.1667	y	the file repeats another bar here; as the print has it
+bwv829-2	24	R	3.5:C5	3.5:C#5:0.375/1	y	as the print has it
+bwv829-2	24	L	0.5:C2	0.5:C2:0.667/5	y	tied over the bar line in print; the file strikes it again
+bwv829-2	24	L	1:C2		y	tied over the bar line in print; the file strikes it again
+bwv829-2	26	R	2..2.375:C#5,B4	2:C#5:0.375*M	y	sign in print; the file writes it out
+bwv829-2	26	R	3.5..3.875:A4,B4	3.5:A4:0.375*W	y	sign in print; the file writes it out
+bwv829-2	27	R	3..3.75:G4,F#4	3:F#4:0.75*t	y	sign in print; the file writes it out
+bwv829-2	27	R		3:G4(g)>F#4	y	sign in print
+bwv829-2	28	L	2.5:F#2	2.5:G2:0.1667/5	y	as the print has it
+bwv829-3	23	R	1..1.5:F#5,E5,D5	1:E5:0.5*M	y	sign in print; the file writes it out
+bwv829-3	35	R	0.5..1.25:B5,A5	0.5:A5:0.75*T	y	sign in print; the file writes it out
+bwv829-3	40	L	1.25:Eb3	1.25:D#3:0.25/5	y	as the print has it
+bwv829-3	58	R	1:A4	1:A#4:0.25/1	y	as the print has it
+bwv829-4	4	R	0:A4	0:A4:1.75	y	as the print has it
+bwv829-4	4	R	0:F#4	0:F#4:1.75	y	as the print has it
+bwv829-4	4	R	1.5:F#5	1.75:F#5:0.25	y	as the print has it
+bwv829-4	4	R	1.5:A4	1.75:A4:0.25	y	as the print has it
+bwv829-4	10	R	0:E5	0:E5:1.5 1.5:E5:0.5	y	repeated in print, one long note in the file
+bwv829-4	11	R	1..2.5:A5,G#5	1:G#5:1.5*w	y	sign in print; the file writes it out
+bwv829-4	11	R		1:A5(g)>G#5	y	sign in print
+bwv829-4	11	L	0:D4	0:D4:1.75	y	as the print has it
+bwv829-4	11	L	1.5:B3	1.75:B3:0.25	y	as the print has it
+bwv829-4	15	R	1..2.75:D5,C#5	1:D5:1 2:C#5:0.75	y	plain in print; the file writes an ornament out
+bwv829-4	18	L	0:E4(g)		y	not in print
+bwv829-4	19	R	2..2.75:G5,F#5	2:F#5:0.75*w	y	sign in print; the file writes it out
+bwv829-4	20	R	0:D5	0:D#5:1.75	y	as the print has it
+bwv829-4	20	R	0:B4	0:B4:1.75	y	as the print has it
+bwv829-4	20	R	1.5:F#5	1.75:F#5:0.25	y	as the print has it
+bwv829-4	20	R	1.5:D#5	1.75:D#5:0.25	y	as the print has it
+bwv829-4	20	R	2..2.75:E5,D#5	2:D#5:0.75*w	y	sign in print; the file writes it out
+bwv829-4	22	R	0:F#5	0:F#5:1.75	y	as the print has it
+bwv829-4	22	R	0:D#5	0:D#5:1.75	y	as the print has it
+bwv829-4	22	R	1.5:F#5	1.75:F#5:0.25	y	as the print has it
+bwv829-4	22	R	1.5:D5	1.75:D#5:0.25	y	as the print has it
+bwv829-4	23	R	1.75:F#5	1.75:F5:0.25/2	y	as the print has it
+bwv829-4	26	R	1.75:D5	1.75:D#5:0.25/1	y	as the print has it
+bwv829-4	26	L	1:Eb4	1:D#4:0.25/5	y	as the print has it
+bwv829-4	27	R	1..2.75:E5,D#5	1:E5:1 2:D#5:0.75	y	plain in print; the file writes an ornament out
+bwv829-4	29	L	1.5:F#4	1.5:F4:0.5/2	y	as the print has it
+bwv829-4	31	R	0:B5	0:B5:0.625	y	the print puts a third note, A5, before G5 and F#5
+bwv829-4	31	R		0.625:A5:0.125	y	note in the print, missing in the file
+bwv829-4	39	R	1..2.74:B4,A4	1:B4:1 2:A4:0.75*W	y	sign in print; the file writes it out
+bwv829-4	39	R		2:F#4:0.75	y	note in the print, missing in the file
+bwv829-5	4	R	0..2:C6,B5	0:B5:2*w	y	sign in print; the file writes it out
+bwv829-5	24	R	1.5..1.74:Eb5	1.5:D#5:0.5/1 1.5:D#5:0.5/5	y	as the print has it
+bwv829-5	48	R	1.5..1.74:F#4	1.5:E4:0.5/1 1.5:E4:0.5/5	y	as the print has it
+bwv829-6	1	R	0..1:G4,F#4	0:G4:1*m	y	sign in print; the file writes it out
+bwv829-6	2	R		0:B4(g)>A4	y	note in the print, missing in the file
+bwv829-6	7	R	0..0.5:D5,C5	0:C5:0.5*W	y	sign in print; the file writes it out
+bwv829-6	9	R	0..1:A4,G4	0:G4:1*m	y	sign in print; the file writes it out a step too high
+bwv829-6	17	R	0..1:D5,C#5	0:D5:1*m	y	sign in print; the file writes it out
+bwv829-6	26	L	0:B2	0:A2:0.5/5	y	as the print has it
+bwv829-6	28	R	0:B4(g)		y	no small note in the print
+bwv829-6	29	R	0..1:G5,F#5	0:G5:1*m	y	sign in print; the file writes it out
+bwv829-6	39	R	0..1:G4,F#4	0:E4:1*M	y	sign in print; the file writes it out on the wrong note
+bwv829-6	45	L	1:G3	1:G3:1/2	y	tied over the bar line in print; the file strikes it again
+bwv829-6	46	L	0:G3		y	tied over the bar line in print; the file strikes it again
+bwv829-7	13	R	2.75:C5	2.75:C#5:0.25/2	y	as the print has it
+bwv829-7	34	L	0.5..1.25:D3,C#3	0.5:C#3:0.75*U	y	sign in print; the file writes it out
+bwv829-7	36	L	0.5..1.25:G3,F#3	0.5:F#3:0.75*U	y	sign in print; the file writes it out
+bwv829-7	36	L	2..2.75:A3,G#3	2:G#3:0.75*U	y	sign in print; the file writes it out
+bwv829-7	37	L	0.5..1.25:E3,D#3	0.5:D#3:0.75*U	y	sign in print; the file writes it out
+bwv829-7	37	L	2..2.75:G3,F#3	2:F#3:0.75*U	y	sign in print; the file writes it out
+bwv829-7	39	R	0.5..1.25:D4,C#4	0.5:C#4:0.75*U	y	sign in print; the file writes it out
+bwv829-7	39	L	2..2.75:A3,G#3	2:G#3:0.75*U	y	sign in print; the file writes it out
+bwv829-7	40	R	0.5..1.25:E4,D#4	0.5:D#4:0.75*U	y	sign in print; the file writes it out
+bwv829-7	40	L	1.25:F2	1.25:F#2:0.25/5	y	as the print has it
+bwv829-7	41	R	0.5..1.25:A4,G#4	0.5:G#4:0.75*U	y	sign in print; the file writes it out
+bwv829-7	43	L	0.5..1.25:A3,G#3	0.5:G#3:0.75*U	y	sign in print; the file writes it out
+bwv829-7	45	R	0.5..1.25:F#5,E5	0.5:E5:0.75*U	y	sign in print; the file writes it out
+bwv829-7	47	R	0.5..1.25:E5,D#5	0.5:D#5:0.75*U	y	sign in print; the file writes it out
+bwv829-7	49	L	0:G3	0:G#3:0.5/5	y	as the print has it
+bwv829-7	51	R	0.5..1.25:A4,G#4	0.5:G#4:0.75*U	y	sign in print; the file writes it out
+bwv829-7	53	R	0.5..1.25:D5,C#5	0.5:C#5:0.75*U	y	sign in print; the file writes it out
+bwv829-7	53	R	2..2.75:C#5,B4	2:B4:0.75*U	y	sign in print; the file writes it out
+bwv829-7	54	R	0.5..1.25:G4,F#4	0.5:F#4:0.75*U	y	sign in print; the file writes it out
+bwv829-7	56	R	0.5..1.25:G4,F#4	0.5:F#4:0.75*U	y	sign in print; the file writes it out
+bwv829-7	61	L	0.5..1.25:G2,F#2	0.5:F#2:0.75*U	y	sign in print; the file writes it out
+bwv829-7	62	L	0.5..1.25:C3,B2	0.5:B2:0.75*U	y	sign in print; the file writes it out
+bwv829-7	62	L	2..2.75:D3,C#3	2:C#3:0.75*U	y	sign in print; the file writes it out
+bwv829-7	63	L	0.5..1.25:E3,D#3	0.5:D#3:0.75*U	y	sign in print; the file writes it out
+bwv829-7	63	L	2..2.75:G3,F#3	2:F#3:0.75*U	y	sign in print; the file writes it out

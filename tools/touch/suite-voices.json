@@ -916,5 +916,38 @@
    "Right hand",
    "Left hand"
   ]
+ },
+ "bwv829-2": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv829-6": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   1,
+   2
+  ]
+ },
+ "bwv829-1": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv829-5": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ],
+  "playable": [
+   0
+  ]
  }
 }

@@ -51,11 +51,11 @@ The same user's twin "BWV 829: Partita V (A = 415 hz) - Harpsichord sound" (scor
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (2 Jan 2027: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 3, pp. 102-115: `signs/print/edits.tsv`, D2156. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 2 Jan 2027 (D2156)
 
 All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 792431 by verits99 (https://musescore.com/user/13172/scores/792431), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -68,3 +68,13 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv829-5 | Tempo di Minuetto | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv829-6 | Passepied | 3/8 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [48]} | - |
 | bwv829-7 | Gigue | 6/8 | {'half': 1, 'bars': [32]}, {'half': 2, 'bars': [64]} | - |
+
+**Read against the print 2 Jan 2027 (D2156):** `signs/print/edits.tsv` lists every difference between the file and the print (107 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- Sarabande bar 10: a slanting stroke between C sharp and E, not entered;
+- Sarabande bar 31: the rhythm of the run after the dotted B;
+- Allemande bar 1: the mordent's place;
+- Allemande bar 27 and Corrente bar 35: three-wave signs are read as long trills; Corrente bar 23: a wave with a stroke, read as a mordent;
+- Gigue: the hooked signs are read as trills that begin from above, from their shape;
+- the signs rest on this one edition; the first print of 1730 and the 1731 collection were not compared.
+
+**First endings:** none is needed. The two playings of each half agree but for the upbeats.

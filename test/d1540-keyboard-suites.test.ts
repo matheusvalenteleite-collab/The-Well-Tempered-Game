@@ -15,7 +15,7 @@ await loadExtras();
 const ROOT = new URL("../", import.meta.url);
 const COUNTS: Record<string, number> = { "806": 9 /* D2117: the Bourrées one piece */, "807": 6 /* D2114: the Bourrées one piece */, "808": 6 /* D2100: the Gavottes one piece */, "809": 6 /* D2112: the Menuets one piece */, "810": 6 /* D2120: the Passepieds one piece */, "811": 7 /* D2123: the Gavottes one piece */, "812": 5 /* D2126: the Menuets one piece */, "813": 6, "814": 6 /* D2132: the Menuet and Trio one piece */, "815": 7, "817": 8, "825": 6 /* D2144: the Menuets one piece */, "826": 6, "827": 7, "828": 7, "829": 7, "830": 7 };
 /** D2096: BWV 808 is read against the print, note by note (test/d2096-print-edits.test.ts): no longer provisional, and its notes differ from the file's where the print does. */
-const READ = new Set(["828", "827", "826", "825", "817", "816", "815", "814", "813", "812", "806", "807", "808", "809", "810", "811"]);
+const READ = new Set(["829", "828", "827", "826", "825", "817", "816", "815", "814", "813", "812", "806", "807", "808", "809", "810", "811"]);
 const read = (id: string) => READ.has(id.slice(3, 6));
 const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).reduce((t, b) => t + b.notes.length, 0);
 

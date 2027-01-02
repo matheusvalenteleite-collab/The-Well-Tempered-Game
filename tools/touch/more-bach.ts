@@ -1942,6 +1942,13 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv828-5": [[12, 0, "A", "perfect"], [20, 0, "b", "perfect"], [38, 0, "D", "perfect"]],
   "bwv828-6": [[8, 0, "D", "half"], [20, 0, "b", "perfect"], [28, 0, "D", "perfect"]],
   "bwv828-7": [[48, 0, "A", "perfect"], [66, 0, "b", "imperfect"], [70, 0, "e", "imperfect"], [96, 0, "D", "perfect"]],
+  "bwv829-1": [[17, 0, "D", "imperfect"], [41, 0, "e", "imperfect"], [65, 0, "C", "imperfect"], [95, 0, "G", "perfect"]],
+  "bwv829-2": [[12, 0, "D", "perfect"], [20, 2, "e", "perfect"], [28, 0, "G", "perfect"]],
+  "bwv829-3": [[16, 0, "D", "half"], [32, 0, "D", "perfect"], [40, 0, "e", "half"], [48, 0, "e", "perfect"], [64, 0, "G", "perfect"]],
+  "bwv829-4": [[4, 0, "G", "half"], [8, 1, "G", "imperfect"], [16, 0, "D", "perfect"], [20, 0, "e", "half"], [28, 0, "e", "perfect"], [34, 0, "G", "half"], [40, 0, "G", "perfect"]],
+  "bwv829-5": [[12, 2, "D", "perfect"], [20, 2, "a", "imperfect"], [32, 1, "e", "perfect"], [52, 2, "G", "perfect"]],
+  "bwv829-6": [[8, 0, "G", "imperfect"], [16, 0, "D", "perfect"], [20, 0, "e", "imperfect"], [32, 0, "a", "imperfect"], [48, 0, "G", "perfect"]],
+  "bwv829-7": [[32, 1.5, "D", "perfect"], [48, 0, "e", "imperfect"], [64, 1.5, "G", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -2016,7 +2023,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv825-1": 0, "bwv825-2": 0, "bwv825-3": 0, "bwv825-4": 0, "bwv825-5": 0, "bwv825-7": 0,
   "bwv826-1": 0, "bwv826-2": 0, "bwv826-3": 0, "bwv826-4": 0, "bwv826-5": 0, "bwv826-6": 0,
   "bwv827-1": 0, "bwv827-2": 0, "bwv827-3": 0, "bwv827-4": 0, "bwv827-5": 0, "bwv827-6": 0, "bwv827-7": 0,
-  "bwv828-1": 0, "bwv828-2": 0, "bwv828-3": 0, "bwv828-4": 0, "bwv828-5": 0, "bwv828-6": 0, "bwv828-7": 0 };
+  "bwv828-1": 0, "bwv828-2": 0, "bwv828-3": 0, "bwv828-4": 0, "bwv828-5": 0, "bwv828-6": 0, "bwv828-7": 0,
+  "bwv829-1": 0, "bwv829-2": 0, "bwv829-3": 0, "bwv829-4": 0, "bwv829-5": 0, "bwv829-6": 0, "bwv829-7": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
