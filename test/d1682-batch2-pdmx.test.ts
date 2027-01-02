@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { fugueById, loadExtras } from "../src/touch/fugue.ts";
-import { liteTabOf, MORE_SECTIONS } from "../src/bench/lite.ts";
+import { liteTabOf, MORE_SECTIONS, SET_ASIDE } from "../src/bench/lite.ts";
 
 await loadExtras();
 // id, notes (voices + band voices), source folder, licence
@@ -14,8 +14,10 @@ const P: [string, number, string, string][] = [
 test("D1682: in the MORE tab, provisional, with credit", () => {
   const ids = MORE_SECTIONS.flatMap((s) => s.ids);
   for (const [id] of P) {
-    assert.ok(ids.includes(id), id);
-    assert.equal(liteTabOf(id), "MORE");
+    if (!SET_ASIDE.includes(id)) { // D2168
+      assert.ok(ids.includes(id), id);
+      assert.equal(liteTabOf(id), "MORE");
+    }
     assert.match(fugueById(id).credit!, /PROVISIONAL UNTIL ORNAMENT CHECK/);
   }
 });

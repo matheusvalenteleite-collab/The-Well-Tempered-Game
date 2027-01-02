@@ -29,7 +29,7 @@ The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it r
 - **Step 6, clean the code: begun 2 Jan 2027.** Item 1: the old counterpoint game (D2166), leftover files and outdated documents (D2167): out. Still to do in item 1: the pieces that are probably not Bach's; the overtaken branches (a session can't delete them). Then items 2 to 6 of the plan.
 - **Credits:** the game has no full list of its sounds' sources; the scores' are in MORE, the sounds' only in `public/samples/LICENSES.txt`. Some licences ask for the names to be shown to players. To be made before "finished".
 
-**How to work (owner, 28 Dec):** "please don't ask me for permission at all short steps. don't deploy anything so far, keep track of what you're doing but continue working for a longer time before even considering deployment". So: item after item, stop only for his ear or a decision only he can make. Live: 3.91 (English Suites and French Suite 1). In dev and not live: everything from D2129 on.
+**How to work (owner, 28 Dec):** "please don't ask me for permission at all short steps. don't deploy anything so far, keep track of what you're doing but continue working for a longer time before even considering deployment". So: item after item, stop only for his ear or a decision only he can make. Live: 3.91 (English Suites and French Suite 1). In dev and not live: everything from D2129 on, the clean-up (D2165-D2167) and the six pieces set aside as probably not Bach's (D2168). Next: step 6, the workshop apart from the game; then the great mature works (order in docs/CLEAN-VERSION-PLAN.md, step 7).
 
 ## 0. Where work stopped, 7 Dec 2026 (start here when the owner resumes)
 

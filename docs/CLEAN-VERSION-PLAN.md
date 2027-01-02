@@ -108,15 +108,16 @@ After the trial, because by then we know where the code gets in the way. One kin
 
 ## Step 7. The other families, one at a time
 
-The same routine as step 5, including the check of bar counts: repair, check, he hears a small selection, open. One family is closed before the next begins. Notes are checked by D2165's rule, not bar by bar from the start. Proposed order, from the easier to the harder:
+The same routine as step 5, including the check of bar counts: repair, check, he hears a small selection, open. One family is closed before the next begins. Notes are checked by D2165's rule, not bar by bar from the start. Order since 2 Jan 2027 (the owner: "I'd rather focus on more important mature pieces by Bach"; D2168), the great late works first:
 
-1. French Suites, Partitas and the other suites
-2. Fantasias, fugues, little preludes, duets
-3. Organ works
-4. Musical Offering and chamber works
-5. Chorales
-6. Motet and cantata
-7. Concertos and the Mass, last, because of their many voices
+1. French Suites, Partitas and the other suites (done)
+2. The great keyboard works: the Chromatic Fantasia and Fugue, the Fantasias BWV 904 and 906, the Italian Concerto, the Four Duets, BWV 997 and 998
+3. The Musical Offering
+4. The mature organ works: Clavier-Übung III, the Passacaglia, the Schübler and Leipzig chorales, the large preludes and fugues, the trio sonatas
+5. The works for solo violin and cello, and the chamber works
+6. Chorales, motet and cantata
+7. Concertos and the Mass, because of their many voices
+8. Early works and teaching pieces (the toccatas, early organ works, little preludes), low priority
 
 **Sounds are settled along the way.** When a family brings a sound to his attention, he says *keep*, *improve* or *workshop* (off the player's list, not deleted), and it is recorded. ZELENKA TRIO, FLUTE & HARP and BACH BRASS stay in any case, by his earlier decision.
 

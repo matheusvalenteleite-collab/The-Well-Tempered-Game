@@ -25,7 +25,8 @@ const PIECES: Record<string, { n: number; meter: string; voices: number }> = {
 test("D1853: the section ORGAN CHORALES holds them, MORE only", () => {
   const sec = MORE_SECTIONS.find((s) => s.id === "ochorale")!;
   assert.equal(sec.title, "ORGAN CHORALES");
-  assert.deepEqual(sec.ids, ["bwv693", "bwv720", "bwv721", "bwv723", "bwv724", "bwv727", "bwv734", "bwv735", "bwv751"]);
+  // D2168: 693, 723 and 751 set aside.
+  assert.deepEqual(sec.ids, ["bwv720", "bwv721", "bwv724", "bwv727", "bwv734", "bwv735"]);
   for (const id of sec.ids) {
     assert.equal(liteTabOf(id), "MORE");
     assert.equal(fugueById(id).collection, "ochorale");

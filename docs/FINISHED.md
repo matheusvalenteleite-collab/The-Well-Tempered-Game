@@ -24,13 +24,12 @@ There are two levels: *open* (correct, with sensible defaults) and *finished* (h
 
 **Which pieces.** Everything by Bach that meets the conditions for *open*. In front stands a small shelf of pieces he vouches for and chooses himself; the rest is one step behind it (D2065).
 
-**Doubtful pieces.** What is probably not Bach's leaves the game; what is only disputed stays. The candidates, from reference lists, each to be checked in the scholarly catalogue before anything is removed (step 6):
-- probably not his: BWV 693, 723, 751;
-- doubtful: 568, 925, 931, 932;
+**Doubtful pieces.** What is probably not Bach's is out of the game for the time being (the owner, 2 Jan 2027; D2168); what is only disputed stays. The files are kept, so a piece can return (`SET_ASIDE` in `src/bench/lite.ts`).
+- set aside: BWV 693 (by J. G. Walther), 723 and 751 (probably by J. M. Bach), 568 (doubtful), 925 and 931 (sometimes attributed to Wilhelm Friedemann Bach);
 - disputed, stays: 565;
-- not settled yet: 895, 939-942.
+- stays, nothing found against them in what was read, low priority: 720 (one list has "by J. Mich. Bach?"), 895, 939-942.
 
-Checked 2 Jan 2027: bach-digital.de refuses automated reading, so the catalogue itself is not yet consulted and nothing is removed. Wikipedia only (partly a machine's summary of it): 693 by J. G. Walther; 723 under J. M. Bach's name in the Neumeister manuscript; 751 J. M. Bach or Walther; 568 doubtful; nothing found on 895, 939-942.
+What this rests on: Wikipedia's lists only, partly read by machine. The scholarly catalogue (bach-digital.de) refuses automated reading and was not consulted.
 
 This would replace the DOUBTFUL category he asked for on 7 December. Known wrong notes are repaired before a piece opens.
 

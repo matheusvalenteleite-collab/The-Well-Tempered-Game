@@ -62,6 +62,13 @@ export const bookTwoNews = (_st: Pick<LiteState, "beaten" | "seen"> = readLite()
 /** D340: the MORE BACH tab's sections, in order, each its pieces (Contrapunctus 14, the unfinished fugue of pieces.json, closes the Art of Fugue). */
 /** D1131: a section's id: a collection, or a folder made of pieces taken from one ("organpf": BWV 582 from FANTASIAS AND FUGUES). */
 export type SectionId = Collection | "organpf" | `suite${number | "1006a"}`;
+/**
+ * D2168: pieces probably not by Bach, set aside for the time being (the owner, 2 Jan 2027): listed nowhere, so not in MORE BACH, its search,
+ * NEXT or the Atlas. Their notes and sources stay in the repository; to bring one back, take it off this list.
+ * BWV 693 (J. G. Walther), 723 and 751 (probably J. M. Bach), 568 (doubtful: Williams), 925 and 931 (perhaps Wilhelm Friedemann Bach).
+ */
+export const SET_ASIDE: readonly string[] = ["bwv693", "bwv723", "bwv751", "bwv568", "bwv925", "bwv931"];
+const LISTED = MORE_INDEX.filter(([f]) => !SET_ASIDE.includes(f));
 /** D1540: the keyboard suites of batch 1 (BWV 806-811, 812-815, 817, 825-830), one folder each, developer view only; the movements are taken by id prefix. */
 const SUITES_B1: readonly (readonly [number | "1006a", string])[] = [
   [806, "ENGLISH SUITE 1"], [807, "ENGLISH SUITE 2"], [808, "ENGLISH SUITE 3"], [809, "ENGLISH SUITE 4"], [810, "ENGLISH SUITE 5"], [811, "ENGLISH SUITE 6"],
@@ -98,8 +105,8 @@ const SECTION_OF: readonly (readonly [SectionId, string] | readonly [SectionId, 
   // D757: the Goldberg Variations, BWV 988 (in MORE BACH first, the owner: "If I like it, it'll be promoted").
   ["goldberg", "GOLDBERG VARIATIONS"],
   // D1085: the keyboard suites (developer view only: the MORE tab is behind the unlock), the first French Suite 5, BWV 816.
-  ["suite", "FRENCH SUITE 5", MORE_INDEX.filter(([f]) => f.startsWith("bwv816-")).map(([f]) => f)],
-  ...SUITES_B1.map(([n, t]): readonly [SectionId, string, readonly string[]] => [`suite${n}`, t, MORE_INDEX.filter(([f]) => f === `bwv${n}` || f.startsWith(`bwv${n}-`)).map(([f]) => f)]),
+  ["suite", "FRENCH SUITE 5", LISTED.filter(([f]) => f.startsWith("bwv816-")).map(([f]) => f)],
+  ...SUITES_B1.map(([n, t]): readonly [SectionId, string, readonly string[]] => [`suite${n}`, t, LISTED.filter(([f]) => f === `bwv${n}` || f.startsWith(`bwv${n}-`)).map(([f]) => f)]),
   ["concerto", "CONCERTO"],
   // D348: BWV 1052-1058 and 1060-1065, every movement (D351: and BWV 1059 as a reconstruction) (tools/touch/concertos.ts; MuseScore editions, CC0).
   ["hconcerto", "HARPSICHORD CONCERTOS"],
@@ -113,7 +120,7 @@ const TAKEN = new Set(SECTION_OF.flatMap((x) => x[2] ?? []));
 export const MORE_SECTIONS: readonly { id: SectionId; title: string; ids: string[] }[] = SECTION_OF.map(([id, title, take]) => ({
   id,
   title,
-  ids: take ? MORE_INDEX.filter(([f]) => take.includes(f)).map(([f]) => f) : [...MORE_INDEX.filter(([f, c]) => c === id && !TAKEN.has(f)).map(([f]) => f), ...(id === "aof" ? ["bwv1080-14"] : [])],
+  ids: take ? LISTED.filter(([f]) => take.includes(f)).map(([f]) => f) : [...LISTED.filter(([f, c]) => c === id && !TAKEN.has(f)).map(([f]) => f), ...(id === "aof" ? ["bwv1080-14"] : [])],
 }));
 /**
  * D1131: areas of the MORE tab whose contents are folders: ORGAN holds the organ works, each collection a sub-folder,

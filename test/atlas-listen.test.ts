@@ -11,6 +11,7 @@ import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { listenGroups } from "../src/atlas-listen/pieces.ts";
+import { SET_ASIDE } from "../src/bench/lite.ts";
 import { CHORALE_INDEX, MORE_INDEX, PIECES } from "../src/touch/fugue.ts";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -18,7 +19,7 @@ const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "u
 test("atlas listen: every piece of the game, once", () => {
   const ids = listenGroups().flatMap((g) => g.ids);
   assert.equal(new Set(ids).size, ids.length, "a piece listed twice");
-  const game = new Set([...PIECES.map((p) => p.id), ...MORE_INDEX.map(([id]) => id), ...CHORALE_INDEX]);
+  const game = new Set([...PIECES.map((p) => p.id), ...MORE_INDEX.map(([id]) => id).filter((id) => !SET_ASIDE.includes(id)), ...CHORALE_INDEX]);
   const mine = new Set(ids);
   assert.deepEqual([...game].filter((id) => !mine.has(id)), [], "pieces of the game missing from LISTEN");
   assert.deepEqual([...mine].filter((id) => !game.has(id)), [], "pieces in LISTEN the game does not hold");

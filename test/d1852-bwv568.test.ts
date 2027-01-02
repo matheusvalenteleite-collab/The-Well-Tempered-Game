@@ -6,13 +6,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { fugueById, loadExtras, type TouchFugue } from "../src/touch/fugue.ts";
-import { liteTabOf } from "../src/bench/lite.ts";
 
 await loadExtras();
 const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).filter((b) => !b.as).reduce((t, b) => t + b.notes.length, 0); // D2022: a 16′ reed seat (bandVoices .as) is a stop, not notes of the score
 
-test("D1852: MORE tab only, in the organ-fugues section", () => {
-  assert.equal(liteTabOf("bwv568"), "MORE");
+test("D1852: an organ piece (D2168: set aside, listed nowhere)", () => {
   assert.equal(fugueById("bwv568").collection, "ofugue");
 });
 
