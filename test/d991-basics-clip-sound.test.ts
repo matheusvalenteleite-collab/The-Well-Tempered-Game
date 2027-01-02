@@ -13,6 +13,7 @@ import { basicsRun } from "../src/bench/basics/runner.ts";
 import { ClipSound, clipScore, CLIP_LEAD } from "../src/bench/basics/clip-sound.ts";
 import { BASICS_PT } from "../src/i18n/basics-pt.ts";
 import { BASICS_ES } from "../src/i18n/basics-es.ts";
+import { benchSource } from "./bench-src.ts";
 
 const stage = (id: string): Stage => ACTS.flatMap((a) => a.stages).find((s) => s.id === id)!;
 
@@ -68,7 +69,7 @@ test("the clip is left on a touch only (no timer, no end), signalled TOUCH TO PL
   const css = readFileSync(new URL("../src/bench/bench.css", import.meta.url), "utf8");
   const m = /\.basics2-touch \{[^}]*animation: basics2-breathe ([\d.]+)s/.exec(css);
   assert.ok(m && Number(m[1]) >= 1, "the breath at least a second");
-  const app = readFileSync(new URL("../src/bench/BenchApp.tsx", import.meta.url), "utf8");
+  const app = benchSource();
   assert.equal((app.match(/kind: "clip", stage: st\.id, done: [^}]*sound: clipSoundFor\(st\)/g) ?? []).length, 2);
 });
 
@@ -86,7 +87,7 @@ test("D994: the ● ○ introduced at 3.2 by Glenn's line (translated), on from 
   assert.ok(s32.intro && BASICS_PT[s32.intro] && BASICS_ES[s32.intro]);
   assert.deepEqual(all.filter((s) => s.intro).map((s) => s.id), ["3.2"]);
   assert.deepEqual(all.filter((s) => s.noProve).map((s) => s.id), ["1.1", "1.2", "2.1", "2.2", "2.3", "2.4", "2.5", "5.2"]);
-  const app = readFileSync(new URL("../src/bench/BenchApp.tsx", import.meta.url), "utf8");
+  const app = benchSource();
   assert.match(app, /at\.phase === "do" && !st\.light && !st\.noProve\) return basicsTake\(\{ \.\.\.at, phase: "prove"/);
   assert.match(app, /if \(st\.intro\) setHostView\(\{ kind: "note", line: st\.intro, done: show \}\)/);
 });

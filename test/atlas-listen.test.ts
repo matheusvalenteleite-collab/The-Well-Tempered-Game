@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { listenGroups } from "../src/workshop/atlas-listen/pieces.ts";
 import { SET_ASIDE } from "../src/bench/lite.ts";
 import { CHORALE_INDEX, MORE_INDEX, PIECES } from "../src/touch/fugue.ts";
+import { benchSource } from "./bench-src.ts";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -30,7 +31,7 @@ test("atlas listen: the instrument picker is the game's (soundsFor, own sound)",
   assert.match(page, /<SoundSelect id="al-sound".*sounds={sounds} own={ownSoundFor\(f\.id\)} \/>/);
   assert.match(page, /const sounds = f \? soundsFor\(f\.id\) : \[\]/);
   // The game's lite card offers the same list.
-  assert.match(read("src/bench/BenchApp.tsx"), /sounds: soundsFor\(f\.id\), own: ownSoundFor\(f\.id\)/);
+  assert.match(benchSource(), /sounds: soundsFor\(f\.id\), own: ownSoundFor\(f\.id\)/);
   // No sound of its own: the engine only drives the game's Chip and ProtoGame.
   const eng = read("src/workshop/atlas-listen/engine.ts");
   assert.doesNotMatch(eng, /createOscillator|createBufferSource|new AudioContext/);

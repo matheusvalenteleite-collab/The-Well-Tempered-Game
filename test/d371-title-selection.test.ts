@@ -8,6 +8,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -34,7 +35,7 @@ test("D371: the intro's subject is Contrapunctus XIV's B♭–A–C–B♮, read
   assert.deepEqual(notes.slice(0, 4).map((n) => n.at), [...INTRO_ONSETS_S]);
   assert.ok(INTRO_S >= 8.5 && INTRO_S <= 10, "about nine seconds to the selection (D935: the tenor's six notes at ♩ = 80)");
   // Through the game's own sound (BenchApp's chip), every touch after the first skipping.
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /const introBegin = async/);
   assert.match(app, /\{APP\.lite && intro && <Intro begin=\{introBegin\} end=\{introEnd\} \/>\}/);
   const intro = src("src/bench/Intro.tsx");
@@ -178,14 +179,14 @@ test("D371: an Invention's voices are UPPER and LOWER (SUPERIOR, INFERIOR), a pr
     assert.equal(i18n.partName("fugue", "Left hand"), "INFERIOR");
     const { createElement } = await import("react");
     const { renderToStaticMarkup } = await import("react-dom/server");
-    const { VoiceLegend } = await import("../src/bench/BenchApp.tsx");
+    const { VoiceLegend } = await import("../src/bench/main-screen/VoiceLegend.tsx");
     const html = renderToStaticMarkup(createElement(VoiceLegend, { names: ["Upper", "Lower"], played: [0], ink: (i: number) => (i ? "#0f0" : "#00f") }));
     assert.match(html, /id="legend-you" style="background:#00f[^"]*"[^>]*><span>TÚ · SUPERIOR<\/span>/);
     assert.match(html, /■ INFERIOR/);
   } finally {
     i18n.useLang("en");
   }
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /<VoiceLegend names=\{f\.voiceNames\.map\(\(n\) => partKey\(f\.kind, n\)\)\}/);
   assert.match(src("src/bench/PlayPop.tsx"), /\{partName\(f\.kind, name\)\}/);
   // The thumb bars' inner edge in the player's voice colour (the report's 8 C, 4 px).

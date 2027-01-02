@@ -4,7 +4,6 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { barStart, fugueById } from "../src/touch/fugue.ts";
 import type { Chip } from "../src/touch/chip.ts";
 import { ProtoGame, type Rows } from "../src/bench/proto-game.ts";
@@ -12,6 +11,7 @@ import { protoById } from "../src/bench/protos.ts";
 import { balanceGain, mineGain, practiceOptions, practiceRun, readTools, saneTools, saveTools, silenced, toolsDefault, TOOLS_KEY } from "../src/bench/practice.ts";
 import { TOOLS_ES, TOOLS_PT, tt } from "../src/bench/tools-i18n.ts";
 import { useLang } from "../src/i18n/index.ts";
+import { benchSource } from "./bench-src.ts";
 
 interface Rec {
   midi: number;
@@ -196,7 +196,7 @@ test("D326: TOOLS' words in Portuguese and Spanish, the same blanks; every tt() 
   const vars = (x: string) => [...x.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
   assert.deepEqual(Object.keys(TOOLS_PT).sort(), Object.keys(TOOLS_ES).sort());
   for (const [k, v] of [...Object.entries(TOOLS_PT), ...Object.entries(TOOLS_ES)]) assert.equal(vars(v), vars(k), k);
-  for (const m of readFileSync("src/bench/BenchApp.tsx", "utf8").matchAll(/\btt\(\s*"((?:[^"\\]|\\.)*)"/g)) assert.ok(TOOLS_PT[m[1]], `pt lacks: ${m[1]}`);
+  for (const m of benchSource().matchAll(/\btt\(\s*"((?:[^"\\]|\\.)*)"/g)) assert.ok(TOOLS_PT[m[1]], `pt lacks: ${m[1]}`);
   useLang("pt");
   assert.equal(tt("PRACTICE · BARS {bars}", { bars: "3-6" }), "PRÁTICA · COMPASSOS 3-6");
   useLang("es");

@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { fugueById, loadExtras, PIECES, type TouchEntry } from "../src/touch/fugue.ts";
 import { CANONS } from "../src/touch/canon-echo.ts";
 import { fugueMorphs, fromNeighbour, morphedKeys } from "../src/touch/fugue-morph.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const formKey = (e: TouchEntry) => `${e.theme ?? 1}:${!!e.inverted}:${e.scale ?? 1}`;
@@ -90,7 +91,7 @@ test("the morph replaces the subject effect on the entry it builds; in the box's
   assert.ok(!/score|grade|"hit"|"miss"/.test(e));
   assert.match(e, /if \(canonsMode\(\) === "off"\) return;/);
   // ⚙ CANONS & FUGUES
-  assert.match(src("src/bench/BenchApp.tsx"), /<Choice id="canons" label="CANONS & FUGUES"/);
+  assert.match(benchSource(), /<Choice id="canons" label="CANONS & FUGUES"/);
   for (const l of ["pt", "es"]) for (const k of ["CANONS & FUGUES"]) assert.ok(src(`src/i18n/${l}.ts`).includes(`"${k}": "`), `${l} ${k}`);
 });
 

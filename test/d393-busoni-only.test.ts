@@ -8,6 +8,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -31,7 +32,7 @@ test("D393, D394: BUSONI on by default for all 48 fugues on every instrument; th
   assert.ok(bare.length > 0 && bare.every((x) => !ALL.includes(x.id)), "every fugue of the 48 has BUSONI");
   for (const f of bare) assert.equal(playReading(f.id), null, `${f.id}: no reading`);
   // The play page takes the reading by playReading, not by the sound (every instrument alike).
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   // D1187: not only a fugue: a prelude with a reading (II/1's PERIOD RULES) too. D1188: the sound passed (it withholds
   // only a PERIOD RULES reading, on PIANO and STRING CONSORT: BUSONI stays on every instrument, checked below).
   assert.match(app, /APP\.lite && !run \? playReading\(f\.id, soundNow\) : null;/);
@@ -45,7 +46,7 @@ test("D393, D394: BUSONI on by default for all 48 fugues on every instrument; th
 });
 
 test("D393/D1255: no BUSONI switch anywhere (the markings are always on); HEAR THE SUBJECT shows BUSONI and no chooser", async () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.doesNotMatch(app, /setBusoniOn|busoniOn|<Choice id="busoni"|BUSONI_SWITCH/, "the switch is gone");
   assert.doesNotMatch(src("src/touch/readings.ts"), /busoniOn|setBusoniOn/);
   assert.doesNotMatch(src("src/bench/HearSubject.tsx"), /busoniOn|setBusoniOn/);

@@ -10,11 +10,12 @@ import { PT } from "../src/i18n/pt.ts";
 import { ES } from "../src/i18n/es.ts";
 import { BASICS_PT } from "../src/i18n/basics-pt.ts";
 import { BASICS_ES } from "../src/i18n/basics-es.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("BASICS for every player; the old tutorial gone", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /basics=\{\{ beginner: beginner\(lite\.best\), start: \(\) => basicsAct\(0\), soon: unlocked\(\) \}\}/);
   assert.doesNotMatch(app, /startManual|manualProgress|tutorial=\{/);
   const sel = src("src/bench/Selection.tsx");

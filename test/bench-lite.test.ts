@@ -13,6 +13,7 @@ import { defaultVoice, nextIn } from "../src/bench/flow.ts";
 import { devFlag } from "../src/bench/config.ts";
 import { LITE_KEY, liteLine, liteOrder, litePieces, liteTiers, liteToGo, readLite, recordLite, START_HERE } from "../src/bench/lite.ts";
 import { VOICE_SCORES } from "../src/bench/voice-ease.ts";
+import { benchSource } from "./bench-src.ts";
 
 
 const store = new Map<string, string>();
@@ -132,7 +133,7 @@ test("D251: a prelude's pop-up offers no hand to choose; the game starts on the 
   }
   // The pick: a prelude's left hand chosen (or kept) before gives its own part; on the bench and on play.html.
   const { APP } = await import("../src/bench/config.ts");
-  const { sane } = await import("../src/bench/BenchApp.tsx");
+  const { sane } = await import("../src/bench/main-screen/choice.ts");
   const was = { proto: "ladder", piece: "wtc1p01", voice: 1, share: 0, legato: false, her: false, mine: "on", keys: "home" } as Parameters<typeof sane>[0];
   assert.equal(sane(was).voice, 0);
   assert.equal(sane({ ...was, voice: -1 }).voice, 0);
@@ -163,7 +164,7 @@ test("D251: a prelude's pop-up offers no hand to choose; the game starts on the 
 });
 
 test("D237: CONTINUE and NEXT start the game at once; a card opens the pop-up; the tutorial only with ?dev=1", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /const begin = \(piece: string\) => \{\s*const go = \(\) => \(setOpened\(piece\), start\(true\)\);\s*if \(piece === pick\.piece\) return go\(\);\s*setPick\(\{ piece, [^}]*\}, go\);/, "begin: straight into the count-in, once the piece\'s notes are in (D2106)");
   assert.match(app, /<Home\s+current=\{pick\.piece\}\s+on=\{\{ play: begin,/, "HOME's CONTINUE begins");
   assert.match(app, /id="next"[^>]*onClick=\{\(\) => begin\(phase\.next!\)\}/, "NEXT begins");

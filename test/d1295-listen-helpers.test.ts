@@ -79,8 +79,8 @@ import { practiceOptions } from "../src/bench/practice.ts";
 const read = (p: string) => readFileSync(p, "utf8");
 
 test("D1295: LISTEN records nothing: its end returns before any best, seal, take or lite record; no take is recorded; it is a developer-view entry only", () => {
-  const app = read("src/bench/BenchApp.tsx");
-  const loop = app.slice(app.indexOf("const loop = () => {\n      rec?.frame();"));
+  const app = benchSource();
+  const loop = app.slice(app.search(/const loop = \(\) => \{\n\s+rec\?\.frame\(\);/));
   const end = loop.indexOf("// D1295: LISTEN to its end");
   assert.ok(end > 0, "LISTEN's own end");
   for (const rec of ["recordLite(", "recordBest(", "recordSeal(", "recordFugue(", "recordPrelude(", "recordLiteBest(", "recordLesson("]) {
@@ -94,7 +94,7 @@ test("D1295: LISTEN records nothing: its end returns before any best, seal, take
 test("D1295: no words on LISTEN's roll: the YOU label is skipped in its frame; the transport's words are DOM, in the columns", () => {
   const box = read("src/touch/MusicBox.tsx");
   assert.match(box, /if \(!fr\.listen\) \{\n\s+let n: LaneNote/);
-  assert.match(read("src/bench/BenchApp.tsx"), /\.\.\.\(ls \? \{ listen: true as const \} : \{\}\)/);
+  assert.match(benchSource(), /\.\.\.\(ls \? \{ listen: true as const \} : \{\}\)/);
 });
 
 test("D1295: PLAY FROM HERE's unscored run: from the bar, to the end, the same tempo, no failing, no crowd, nobody listening-only", () => {
@@ -108,7 +108,7 @@ test("D1295: PLAY FROM HERE's unscored run: from the bar, to the end, the same t
   assert.equal(o.demo, false);
   assert.equal(pf.from, barStart(f, 9));
   assert.equal(pf.scored, false);
-  const app = read("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /practice\.current = \{ piece: f\.id, from: pf\.from, until: f\.length, bpm: rateBpm\(bpm, ls\.rate\),/, "the tempo heard in LISTEN (D1336)");
   assert.match(app, /if \(pf\.scored\) \{\n\s+setPick\(\{ share: 0, voice: v \}\);\n\s+return start\(true\);/, "bar 1: the ordinary scored PLAY");
 });
@@ -150,7 +150,7 @@ test("D1300: HEAR IT FROM BAR n: two bars before the failing bar", () => {
 });
 
 test("D1300, D1336: LISTEN's tempo, the result card's HEAR IT FROM BAR n, the pop-up's and the pair's buttons: developer view only, in the sources", () => {
-  const app = read("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /full && phase\.failedBar !== null && \(/, "HEAR IT FROM BAR n: after the crowd left, the developer view");
   assert.match(app, /startListen\(\{ tick: hearFrom\(f, phase\.failedBar!\)/);
   assert.match(app, /listen: \(\) => startListen\(\)/, "the MORE BACH pop-up's LISTEN");
@@ -160,7 +160,7 @@ test("D1300, D1336: LISTEN's tempo, the result card's HEAR IT FROM BAR n, the po
 });
 
 test("D1302-D1304: LISTEN has no LOOP; the selection's actions stand in a reserved footer; the overlap check over every piece card exists", () => {
-  const app = read("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.doesNotMatch(app, /lsLoop|ls\.loop/, "LOOP is gone");
   assert.doesNotMatch(read("src/bench/ListenTransport.tsx"), /ls-loop/);
   const sel = read("src/bench/Selection.tsx");
@@ -175,6 +175,7 @@ test("D1302-D1304: LISTEN has no LOOP; the selection's actions stand in a reserv
 });
 
 import { liteLevel, measuredLevel } from "../src/bench/lite.ts";
+import { benchSource } from "./bench-src.ts";
 test("D1337: a stub piece (the browser build's notes-not-yet-loaded WTC prelude) gets a level without reading its voices: no blank desktop page", () => {
   const stub = { id: "wtc1p03", kind: "prelude" } as { voices?: unknown };
   assert.equal(measuredLevel(stub, "wtc1p03"), null, "no notes: no measured stars, no throw");

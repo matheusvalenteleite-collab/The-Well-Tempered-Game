@@ -8,6 +8,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -42,7 +43,7 @@ test("D1188: the period reading withheld on PIANO and STRING CONSORT (and the mo
 });
 
 test("D1188: every caller that plays names the sound (the play page, the Sound Lab, the render harness, the probe)", () => {
-  assert.match(src("src/bench/BenchApp.tsx"), /playReading\(f\.id, soundNow\)/);
+  assert.match(benchSource(), /playReading\(f\.id, soundNow\)/);
   assert.match(src("src/workshop/soundlab/lab-engine.ts"), /this\.s\.busoni \? wholeReadingOf\(f\.id, soundOf\(this\.s\)\) : null/);
   assert.match(src("tools/touch/listening-session/render.cjs"), /const reading = playReading\(f\.id, sound\);/);
   assert.match(src("tools/playback/cpu/probe.ts"), /reading: playReading\(f\.id, o\.sound\)/);

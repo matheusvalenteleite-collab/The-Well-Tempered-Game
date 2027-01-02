@@ -14,6 +14,7 @@ import { PATCHES, setPreset } from "../src/touch/sound.ts";
 import { SAMPLED, SPEAK_MAX, speakFrom, speechOf } from "../src/touch/sampled.ts";
 import { clearStopChanges, cueMet, DEFAULT_REG, onLiveRegistration, organPatch, PEDAL_PLENO_8, pedalPatch, recordStopChange, setLiveRegistration, stopChanges, type StopChange } from "../src/touch/registration.ts";
 import { DEFAULT_ROOM, liveRoom, nextRoom, resetRoom, ROOM_KEY, ROOMS, setRoom } from "../src/touch/room.ts";
+import { benchSource } from "./bench-src.ts";
 
 register("./tsx-hooks.mjs", import.meta.url);
 
@@ -196,7 +197,7 @@ test("D357: one touch (no fold, no long press), shown while playing for the frie
   assert.doesNotMatch(harpsi, /id="pop-piston-room"/, "ROOM for the organ");
   const src = readFileSync(new URL("../src/touch/RegistrationStops.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(src, /setTimeout\([^)]*TUTTI/, "no long press");
-  const app = readFileSync(new URL("../src/bench/BenchApp.tsx", import.meta.url), "utf8");
+  const app = benchSource();
   // D369: the condition kept (stopsOn); on the two bars the row moves to the bars' feet (test/d369-owner-fixes.test.ts).
   // D402: in the tutorial only from THE REAL THING on (its dressing), never in an older lesson.
   assert.match(app, /const stopsOn = hasStops\(presetById\(soundNow\)\.id\) && !lesson && !bStage && \(full \|\| playing\);/);

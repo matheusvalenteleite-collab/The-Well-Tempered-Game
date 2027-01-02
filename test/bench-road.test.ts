@@ -7,6 +7,7 @@ import { fugueById } from "../src/touch/fugue.ts";
 import type { Chip } from "../src/touch/chip.ts";
 import { ProtoGame } from "../src/bench/proto-game.ts";
 import { protoById, PROTOS, roadAlone } from "../src/bench/protos.ts";
+import { benchSource } from "./bench-src.ts";
 
 // The painters import MusicBox.tsx (its colours): loaded transpiled (test/tsx-hooks.mjs).
 register("./tsx-hooks.mjs", import.meta.url);
@@ -68,7 +69,7 @@ test("the computer's HIGHWAY plays on its road alone: the music box hidden while
   for (const p of PROTOS.filter((p) => p.id !== "keys")) assert.equal(roadAlone(p, true), false, p.id);
   const css = readFileSync(new URL("../src/bench/bench.css", import.meta.url), "utf8");
   assert.match(css, /\.tb-road \.tg-box \{ display: none; \}/);
-  const app = readFileSync(new URL("../src/bench/BenchApp.tsx", import.meta.url), "utf8");
+  const app = benchSource();
   assert.match(app, /roadAlone\(proto, playing\) \? " tb-road"/);
 });
 

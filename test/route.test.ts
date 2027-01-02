@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { latencyOf, setupKey } from "../src/touch/headphones.ts";
 import { latOfSetup, REREAD_MS, routeDecision, routeSign, tells, type RouteInput, type RouteSignal } from "../src/touch/route.ts";
 import { chipSource } from "./chip-src.ts";
+import { benchSource } from "./bench-src.ts";
 
 /** A mocked AudioContext: its reported output latency, changed by the "route". */
 class MockCtx {
@@ -86,7 +87,7 @@ test("D381: the signs, the re-reads after them, and the setup's latency", () => 
 
 test("D381: play.html wires the watch, its notice and chip translated, and the keep-alive is watched", () => {
   const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /useRoute\(/);
   assert.match(app, /<RouteNotice /);
   assert.match(chipSource(), /get keepAliveAudio\(\)/);

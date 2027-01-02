@@ -11,6 +11,7 @@ import { protoById } from "../src/bench/protos.ts";
 import { ACTS, beatFor, type Stage } from "../src/bench/basics/plan.ts";
 import { basicsRun, versionAt } from "../src/bench/basics/runner.ts";
 import { fakeChip, ROWS } from "./d342-sim.ts";
+import { benchSource } from "./bench-src.ts";
 
 const stage = (id: string): Stage => ACTS.flatMap((a) => a.stages).find((s) => s.id === id)!;
 const line = (piece: string) => fugueById(piece).voices[0];
@@ -113,7 +114,7 @@ test("the take is over the moment the last note is judged (no tail), and no clic
 });
 
 test("the stage's line kept on in play, plain (no box), in a strip kept clear at the foot", () => {
-  const app = readFileSync(new URL("../src/bench/BenchApp.tsx", import.meta.url), "utf8");
+  const app = benchSource();
   assert.match(app, /const boxFloor = bStage \? BASICS_STRIP/);
   assert.match(app, /paintInstruction\(ctx, w, h, tr\(bs\.st\.hint\)/);
   const aids = readFileSync(new URL("../src/bench/basics/aids2.ts", import.meta.url), "utf8");

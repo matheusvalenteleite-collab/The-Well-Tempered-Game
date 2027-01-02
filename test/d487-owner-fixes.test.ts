@@ -25,6 +25,7 @@ import { OWN_LOUD, SOUND_LOUD } from "../src/touch/player-lift-data.ts";
 import { ProtoGame } from "../src/bench/proto-game.ts";
 import { protoById } from "../src/bench/protos.ts";
 import type { Chip } from "../src/touch/chip.ts";
+import { benchSource } from "./bench-src.ts";
 
 const IDS = [1, 2].flatMap((b) => Array.from({ length: 24 }, (_, i) => `wtc${b}f${String(i + 1).padStart(2, "0")}`));
 const css = readFileSync(new URL("../src/bench/bench.css", import.meta.url), "utf8");
@@ -112,7 +113,7 @@ test("D487 (3): the game carries the lift for its run (the piece, the voice, the
   s.streak = 999;
   s.score = 1e6;
   assert.ok(Math.abs(g.lift - liftGain("wtc1f03", "gameboy", 0, 3)) < 1e-12);
-  const app = readFileSync(new URL("../src/bench/BenchApp.tsx", import.meta.url), "utf8");
+  const app = benchSource();
   assert.ok(/ch\.mine\.gain\.value = mineGain\(readTools\(f\)\.balance, prac\) \* g\.lift/.test(app));
 });
 

@@ -6,6 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { benchSource } from "./bench-src.ts";
 
 const g0 = globalThis as unknown as Record<string, unknown>;
 const store = new Map<string, string>();
@@ -50,7 +51,7 @@ test("D594: the button keeps all three; a player's DEFAULT is kept on a fugue th
   steps.saveStep("wtc1f01", "default");
   assert.deepEqual(steps.readSteps(), {});
   // The game: where nothing is chosen or the button is shut, the opening step.
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   // D1480: the centre of the slider is tempoOf (the opening step's tempo); a rate over it, none chosen = 1.
   assert.match(app, /const tempoCentre = tempoOf\(f\.id\);/);
   assert.match(app, /tempoRates\[f\.id\] \?\? 1/);

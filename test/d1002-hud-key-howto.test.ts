@@ -5,10 +5,10 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { PLAY, REF } from "../src/bench/howto-text.ts";
+import { benchSource } from "./bench-src.ts";
 
-const app = readFileSync(new URL("../src/bench/BenchApp.tsx", import.meta.url), "utf8");
+const app = benchSource();
 
 test("D1002: the header reads the key from state; every new frame sets it (the loop, the preview)", () => {
   assert.match(app, /keyWordsIn\(bStage \? f\.key : hudKey\) : keyName\(bStage \? f\.key : hudKey\)/);

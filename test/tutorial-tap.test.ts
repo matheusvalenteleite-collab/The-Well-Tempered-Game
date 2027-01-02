@@ -10,11 +10,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("his card is drawn inside the roll (so the roll's pointer-events reach it)", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   const open = app.indexOf("<MusicBox");
   const close = app.indexOf("</MusicBox>");
   // D1050: THE MANUAL's low card (tb-bach-low) deleted; the lesson's BachTalk still sits in the roll.

@@ -6,6 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -29,7 +30,7 @@ test("wired at the bars' feet in a game, chosen on pointerdown, the pistons' flo
   assert.match(c, /onPointerDown=\{press\(s\)\}/);
   assert.match(c, /chooseConsortStop\(piece, presetId, s\)/);
   assert.match(c, /--tb-stop-rows: \$\{CONSORT_ROWS\}/);
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /\{consortOn && <ConsortStops presetId=\{presetById\(soundNow\)\.id\} piece=\{f\.id\} \/>\}/);
   assert.match(src("src/bench/bench.css"), /\.tb-consort \.tg-piston:nth-child\(n \+ 5\) \{ grid-column: span 3; \}/);
 });

@@ -6,6 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { benchSource } from "./bench-src.ts";
 
 // The browser the modules expect: storage.
 const g0 = globalThis as unknown as Record<string, unknown>;
@@ -111,7 +112,7 @@ test("D351, D434: every tempo the piece's own sound (the owner: \"keep each fugu
   // (D351's concertos on TRACKER: withdrawn with it, D890.)
   setPreset("chip");
   // The page: the piece's own sound, or the one chosen for it, at every tempo; the card shows the sound in force.
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   // D434: one sound at every tempo (no sound by step); D463: the friends' choice counts once the fugue is unlocked (soundUnlocked).
   assert.match(app, /const mine = full \? chosen : Object\.fromEntries\(Object\.entries\(chosen\)\.filter\(\(\[p\]\) => soundUnlocked\(p, lite\)\)\);\s*return soundFor\(id, mine, DEFAULT_SOUND\);/);
   assert.doesNotMatch(app, /stepSound/);

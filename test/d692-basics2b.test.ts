@@ -18,6 +18,7 @@ import { BASICS_ES } from "../src/i18n/basics-es.ts";
 import { PT } from "../src/i18n/pt.ts";
 import { ES } from "../src/i18n/es.ts";
 import { fakeChip, ROWS } from "./d342-sim.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -112,7 +113,7 @@ test("Act VI: seven light stations (piano three, harpsichord, voices, GAME BOY, 
   assert.deepEqual(six.map((s) => s.sound), ["pianoSampled", "pianoSampled", "pianoSampled", "harpsichordSampled", "soloVoices", "gameboy", "krautrock"]);
   assert.deepEqual(six.slice(0, 5).map((s) => s.clip), ["strong", "legato", "short", "shake", "slide"]);
   assert.ok(six[1].aids.includes("join"));
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /basicsPassed\(st, r\) \|\| \(st\.light && takes >= 3\)/);
   assert.match(app, /at\.phase === "do" && !st\.light/);
   // After the last station, the finale.
@@ -140,11 +141,11 @@ test("the cue, NO GAP and the new selection line in Portuguese and Spanish; the 
 });
 
 test("D696: BASICS shows no registration stops (the harpsichord's I · II · III), the main game keeps them", () => {
-  assert.match(src("src/bench/BenchApp.tsx"), /const stopsOn = hasStops\(presetById\(soundNow\)\.id\) && !lesson && !bStage && /);
+  assert.match(benchSource(), /const stopsOn = hasStops\(presetById\(soundNow\)\.id\) && !lesson && !bStage && /);
 });
 
 test("D700: a BASICS passage names the piece's key in the header (6.4: D MINOR, not bar 50's C major)", () => {
-  assert.match(src("src/bench/BenchApp.tsx"), /key: bStage \? f\.key : keyAt\(f, from\),/);
-  assert.match(src("src/bench/BenchApp.tsx"), /key: bStage \? f\.key : g\.keyNow\(\),/);
-  assert.match(src("src/bench/BenchApp.tsx"), /keyName\(bStage \? f\.key : hudKey\)/); // D1002: the header's key from state
+  assert.match(benchSource(), /key: bStage \? f\.key : keyAt\(f, from\),/);
+  assert.match(benchSource(), /key: bStage \? f\.key : g\.keyNow\(\),/);
+  assert.match(benchSource(), /keyName\(bStage \? f\.key : hudKey\)/); // D1002: the header's key from state
 });

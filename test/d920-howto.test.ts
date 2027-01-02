@@ -8,6 +8,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -140,5 +141,5 @@ test("D920: the rules the cards state are the code's", async () => {
   assert.equal(pulseWidth(1 - strengthOf(1)), 0.5);
   assert.equal(pulseWidth(1 - 1), 0.125);
   // The guide's pads leave the piece its sound (the restore wired in BenchApp).
-  assert.match(src("src/bench/BenchApp.tsx"), /<HowTo sound=\{\{ play: playClip, stop: stopHearing \}\} chip=\{ensureChip\} restore=\{\(\) => \(setPreset\(presetById\(soundNow\)\.id\), prepareSound\(\)\)\}/);
+  assert.match(benchSource(), /<HowTo sound=\{\{ play: playClip, stop: stopHearing \}\} chip=\{ensureChip\} restore=\{\(\) => \(setPreset\(presetById\(soundNow\)\.id\), prepareSound\(\)\)\}/);
 });

@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { fugueById } from "../src/touch/fugue.ts";
 import { BURSTS_PER_S, FX_MAX, fxState, keepBursts } from "../src/touch/event-fx.ts";
 import { scoreEvents, setOutputLevel, type MusicEvent } from "../src/touch/music-events.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -68,5 +69,5 @@ test("D477: QUIET keeps only the slow effects; the drums' strokes pulse the edge
   assert.match(mb, /if \(staged\) \{\s*const mode = stageMode\(\);\s*paintFx\(/);
   const s = src("src/touch/event-fx.ts").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   assert.ok(!/"hit"|"miss"|score\(|streak|judge/.test(s));
-  assert.match(src("src/bench/BenchApp.tsx"), /game\.current = g;\s*\/\/ D477[^\n]*\n\s*resetLive\(\);/);
+  assert.match(benchSource(), /game\.current = g;\s*\/\/ D477[^\n]*\n\s*resetLive\(\);/);
 });

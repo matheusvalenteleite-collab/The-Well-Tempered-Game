@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -31,5 +32,5 @@ test("D492: the playback stops on every close and on unmount; the play screen pa
   assert.match(hs, /className="tb-hear-wrap"[^>]*onClick=\{close\}/);
   assert.match(hs, /aria-label="Close" onClick=\{close\}/);
   assert.match(hs, /ev\.key === "Escape"\) close\(\)/);
-  assert.match(src("src/bench/BenchApp.tsx"), /<HearSubject [^>]*stop=\{stopHearing\}/);
+  assert.match(benchSource(), /<HearSubject [^>]*stop=\{stopHearing\}/);
 });

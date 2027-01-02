@@ -1,8 +1,6 @@
 import "./drum-presets-link.ts";
-import { createPortal } from "react-dom";
-import { PLAYER_LIFT_DB, RecordedBand, bandFor, playsPreparedLine, isStems, loadRecorded, recordedFailed, recordedReady, recordedSeconds, recordedUrl, type BandAudio } from "./game/recorded-band.ts";
-import { PreparedLine } from "./game/prepared-line.ts";
-import { recordedVoicesNow, setRecordedVoices } from "../touch/sound.ts";
+import { bandFor, loadRecorded, recordedFailed, recordedUrl } from "./game/recorded-band.ts";
+import { setRecordedVoices } from "../touch/sound.ts";
 /**
  * The testbench (D170; D175; D178; D179-D180): prototypes of the instrument tried on the game itself,
  * judged. ⚙ chooses the prototype (protos.ts), the piece (D192: a wheel of the fugues' cards,
@@ -22,277 +20,116 @@ import { recordedVoicesNow, setRecordedVoices } from "../touch/sound.ts";
  * friends (play.html, `APP.lite`): the card grid (LiteGrid.tsx) instead of HOME, the platform as
  * detected, its own progress (lite.ts), ⚙ with the volume, the sound's delay and (phone only) the interface.
  */
-import { keyWordsIn, lang, LANGS, partKey, pieceName, setLang, tr, voiceName, type Lang } from "../i18n/index.ts";
+import { keyWordsIn, lang, partKey, setLang, tr, type Lang } from "../i18n/index.ts";
 import { ornamentMark, ornamentsOf } from "../touch/ornament-play.ts";
 import { BachTalk } from "./Bach.tsx";
-import { accuracy, passed, TRACKS, type Line, type Run } from "./lessons.ts";
-import { answer, askFirst, nextLesson, recordLesson, skipLesson, triesAt } from "./tutorial.ts";
+import { TRACKS, type Line, type Run } from "./lessons.ts";
+import { answer, askFirst, nextLesson, skipLesson, triesAt } from "./tutorial.ts";
 import { LessonMap, PlayedBefore } from "./LessonMap.tsx";
 import { tempoOf } from "../touch/tempi.ts";
-import { fugueOfPrelude, preludeReady } from "../touch/prelude-plan.ts";
 import { presetById, setBacking, setPreset } from "../touch/sound.ts";
-import { needsPicker } from "../touch/band/picks.ts";
-import { ownSoundFor, soundFor } from "../touch/piece-sound.ts";
+import { soundFor } from "../touch/piece-sound.ts";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LegendMap } from "./LegendMap.tsx";
-import { resetLive } from "../touch/music-events.ts";
 import { builds } from "./journey.ts";
-import { floorOf, ladderGeometry, MusicBox, rollFoot, rollRect, inkOf, type Frame } from "../touch/MusicBox.tsx";
+import { floorOf, ladderGeometry, MusicBox, rollRect, inkOf, type Frame } from "../touch/MusicBox.tsx";
 import { ListenMap, ListenSides, type ListenView } from "./ListenTransport.tsx";
-import { playFrom, prevSectionTick, nextSectionTick, scrubX, sectionAt, sectionsOf, rateBpm, hearFrom, RECORDED_SOUNDS } from "./listen.ts";
+import { playFrom, prevSectionTick, nextSectionTick, scrubX, sectionsOf, rateBpm, RECORDED_SOUNDS } from "./listen.ts";
 import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
-import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSlurs, saveSynth, saveTilt, slursStored, synthMode, tiltStored } from "./new-mech.ts";
+import { saveGuitarTilt, saveNewMech, saveSynth } from "./new-mech.ts";
 import { handsOf } from "../touch/synth-hands.ts";
-import { repeatSectionsOf } from "./repeat.ts";
-import { pieceExtraSounds, soundsFor } from "./capella-sounds.ts";
-import { saveTempoMap, tempoMapSpecOf, tempoMapStored } from "./tempo-map-flag.ts";
-import { entriesRound, RepeatDraw } from "./repeat-view.ts";
+import { tempoMapSpecOf } from "./tempo-map-flag.ts";
 import { RepeatKey } from "./RepeatKey.tsx";
-import { TestScenes } from "./TestScenes.tsx";
 import { keepPendingScene, takePendingScene, type TestScene } from "./test-scenes.ts";
 import { askTilt } from "./guitaring.ts";
-import { AUTO, BOXV, variantRows } from "../touch/box-variants.ts";
-import { BOX_PLAYHEAD, BOX_PX, BoxZoom, aheadBars, chooseBars, initialRange, planZoom, ZOOM, type ZoomView } from "../touch/box-zoom.ts";
+import { BOXV, variantRows } from "../touch/box-variants.ts";
+import { BOX_PLAYHEAD, BOX_PX, aheadBars, chooseBars, initialRange, planZoom, ZOOM, type ZoomView } from "../touch/box-zoom.ts";
 import { MECH } from "./mechanics.ts";
 import { PlayArea, type Painter, type ThumbEvents } from "../touch/PlayArea.tsx";
-import { Choice, loadDrums, Panel, Tapper } from "../touch/Panels.tsx";
-import { saveStageMode, stageMode as stageBgMode } from "../touch/stage-bg.ts";
-import { canonsMode, saveCanonsMode } from "../touch/canon-ribbon.ts";
-import { setSfxOn, sfxOn } from "../touch/world-sfx.ts";
-import { fugueName } from "../touch/fugue-names.ts";
-import { SoundFold } from "./SoundFold.tsx";
+import { loadDrums, Panel, Tapper } from "../touch/Panels.tsx";
+import { stageMode as stageBgMode } from "../touch/stage-bg.ts";
+import { canonsMode } from "../touch/canon-ribbon.ts";
+import { sfxOn } from "../touch/world-sfx.ts";
 import { Home } from "./Home.tsx";
-import { detectedPlatform, midiInputNames, platformOf, type PlatformPref } from "./home.ts";
-import { BtLite, HeadphonesFold, keepBtLag, useHeadphones } from "./Headphones.tsx";
+import { detectedPlatform, platformOf, type PlatformPref } from "./home.ts";
+import { keepBtLag, useHeadphones } from "./Headphones.tsx";
 import { BtWarn, btWarnNow } from "./BtWarn.tsx";
 import { RouteNotice, useRoute } from "./RouteWatch.tsx";
 import { latOfSetup } from "../touch/route.ts";
 import { Chip, openingOf, voicing, type Sounding } from "../touch/chip.ts";
-import { barAt, barStart, beatOf, fugueById, keyAt, keyName, type TouchFugue, fugueOnly, cadenceName, everyNote, loadAnyPiece, loadPiecePair, pieceReady } from "../touch/fugue.ts";
-import { bigLegend, type Family } from "../touch/families.ts";
+import { barAt, beatOf, fugueById, keyAt, keyName, cadenceName, everyNote, loadAnyPiece, loadPiecePair, pieceReady } from "../touch/fugue.ts";
 import { showFamilies } from "../touch/voice-inks.ts";
 import { arcOf } from "./arc.ts";
 import { laneNotes } from "../touch/lanes.ts";
 import { setTuning } from "../touch/tuning.ts";
-import { accompaniment, type OtherNote, startTick, stepRange, subjectMarks, entrySpans, voicesFrom } from "../touch/voice-mode.ts";
-import { paintProto } from "./paint-proto.ts";
-import { laneLine, ProtoGame, type KeyPress } from "./proto-game.ts";
+import { accompaniment, startTick, stepRange, subjectMarks, entrySpans } from "../touch/voice-mode.ts";
+import { ProtoGame, type KeyPress } from "./proto-game.ts";
 import { lineKey, subjectLine } from "./subject-line.ts";
 import { FuguePicker } from "./FuguePicker.tsx";
-import { TuningSelect } from "./TuningSelect.tsx";
-import { resolveTuning, tuningPrefOf, tuningShort, type TuningPref } from "../touch/instrument-tuning.ts";
+import { resolveTuning, tuningPrefOf, type TuningPref } from "../touch/instrument-tuning.ts";
 import { SideHint, SideLegend } from "./SideNotes.tsx";
-import { firstOn, glossLine, wholeBox } from "../touch/whole-marks.ts";
-import { ModeHow } from "./ModeDiagram.tsx";
-import { herClock, herMap } from "./her-clock.ts";
-import { Her, HER_FADE, herBuffer, herState, loadHer, releaseHer } from "./with-her.ts";
-import { cardById, readBest, recordBest } from "./cards.ts";
-import { beatenFugues, fugueOf, herUnlocked, isPrelude, locked, paired, preludeOf, recordFugue, recordPrelude, stageMode } from "./stages.ts";
-import type { Tier } from "./tiers.ts";
-import { judgeSeal, readSeals, recordSeal } from "./seals.ts";
-import { earnFeats, type FeatId } from "./feats.ts";
-import { Achievements, FeatToast } from "./Achievements.tsx";
-import type { ArtStats } from "./articulation.ts";
-import { VERSION } from "./version.ts";
+import { wholeBox } from "../touch/whole-marks.ts";
+import { herMap } from "./her-clock.ts";
+import { herState, loadHer, releaseHer } from "./with-her.ts";
+import { cardById } from "./cards.ts";
+import { herUnlocked, locked, paired, preludeOf, stageMode } from "./stages.ts";
+import { Achievements } from "./Achievements.tsx";
 import { APP } from "./config.ts";
-import { defaultVoice, nextIn } from "./flow.ts";
-import { SheetCard } from "./SheetCard.tsx";
-import type { Sheet } from "./score-sheet.ts";
+import { nextIn } from "./flow.ts";
 import { HearSubject, type Performed } from "./HearSubject.tsx";
-import { applyDrumPreset, applyLiteDrums, chooseDrumPreset, forgetDrumPreset, cycleDrumPreset, drumPresetOf, liteDrums, setLiteDrums } from "./LiteDrums.tsx";
-import { curatedFor, drumMenuFor, forgetDrumStyle, homeFor, setDrumStyle } from "../touch/drum-library.ts";
+import { applyDrumPreset, applyLiteDrums, forgetDrumPreset, liteDrums } from "./LiteDrums.tsx";
+import { homeFor, setDrumStyle } from "../touch/drum-library.ts";
 import { ornamented } from "./hear-sound.ts";
 import { markOf, playReading, readingsOf, type MarkNote } from "../touch/readings.ts";
-import { LensTally } from "./basics/lens.ts";
 import { ACTS, ACTS_READY, FINALE, beatFor, stagePassed as basicsPassed, type Stage } from "./basics/plan.ts";
-import { basicsRun, nextAt, stageOf, versionAt, type BasicsAt } from "./basics/runner.ts";
-import { paintBasics2, paintCue, paintInstruction, type MissShown } from "./basics/aids2.ts";
+import { basicsRun, nextAt, stageOf, type BasicsAt } from "./basics/runner.ts";
+import { type MissShown } from "./basics/aids2.ts";
 import { BasicsHost, type HostView } from "./basics/BasicsHost.tsx";
 import { ClipSound, clipScore } from "./basics/clip-sound.ts";
 import { glennShown } from "./glenn-host.ts";
 import { filmOf } from "./films.ts";
 // Code audit, Phase 2: Glenn's film is the developer view's, so its code is fetched only when a film is opened.
 const GlennFilm = lazy(() => import("./GlennFilm.tsx").then((m) => ({ default: m.GlennFilm })));
-import { keepRun, LabRecorder } from "./run-log/log.ts";
-import type { ReactNode } from "react";
-import { barTitle } from "./more-browse.ts";
-import { bookTwoNews, bookTwoOpen, BOOK_TWO_SEEN, LITE_HINT, liteVoice, saveLastVoice, forgetLastVoice, liteExtra, liteNextOrder, litePlatform, liteTabOf, liteTabs, litePlatformPref, readLite, saveLitePlatform, recordLite, recordLiteBest, recordLiteSlow, RULE_LEVELS, soundUnlocked, startHere, writeLite } from "./lite.ts";
-import { GRADE_INK, LiteGrid } from "./LiteGrid.tsx";
-import { pieceTitle, Selection } from "./Selection.tsx";
+import { LabRecorder } from "./run-log/log.ts";
+import { LITE_HINT, forgetLastVoice, litePlatform, readLite, soundUnlocked, startHere, writeLite } from "./lite.ts";
+import { LiteGrid } from "./LiteGrid.tsx";
 import { HowTo, type ClipNote } from "./HowTo.tsx";
 import { oneLine } from "../touch/one-line.ts";
 import { Intro } from "./Intro.tsx";
-import { InstallButton, InstallHint } from "./InstallHint.tsx";
+import { InstallHint } from "./InstallHint.tsx";
 import { INTRO_LOAD_WAIT_MS, INTRO_PRESET, introPitches, playIntro, type IntroPlaying } from "./intro-sound.ts";
-import { setUnlocked, unlocked } from "./unlock.ts";
-import { VersionTap } from "./Secret.tsx";
+import { unlocked } from "./unlock.ts";
 import { UPRIGHT_QUERY } from "./Sideways.tsx";
-import { PlayPop, popTitle } from "./PlayPop.tsx";
-import { hymnLink } from "./hymn-links.ts";
-import { isWtcFugue, stepBeat, stepTempi } from "./tempo-steps.ts";
-import { TempoBar } from "./TempoBar.tsx";
-import { bpmAtRate, forgetRate, hasTempoRange, keptApart, nearestStep, rangeOf, rateOfBpm, readRates, saveRate, shareOfNormal, usesSteps } from "./tempo-range.ts";
+import { stepTempi } from "./tempo-steps.ts";
+import { bpmAtRate, forgetRate, hasTempoRange, nearestStep, rangeOf, rateOfBpm, readRates, usesSteps } from "./tempo-range.ts";
 import { setPlayedTempo } from "../touch/played-tempo.ts";
-import { mineGain, practiceOptions, practiceRun, readTools, type PracticeRun, type ToolsState } from "./practice.ts";
+import { practiceRun, readTools, type PracticeRun, type ToolsState } from "./practice.ts";
 import { tt } from "./tools-i18n.ts";
 import { tierCards } from "./tiers.ts";
 import { bookCards } from "./cards.ts";
 import { btAuto, latencyOf, setupKey } from "../touch/headphones.ts";
-import { LagSetting } from "../touch/Panels.tsx";
-import { askMotion, gameMotion, hardTapDevice } from "../touch/motion.ts";
-import { calOffered, loadHardCal, markCalOffered, motionStrikes } from "../touch/hard-tap.ts";
-import { HardTapCalibrate, HardTapSetting } from "../touch/HardTapPanel.tsx";
-import { PistonSettings, RegistrationStops } from "../touch/RegistrationStops.tsx";
+import { askMotion } from "../touch/motion.ts";
+import { HardTapCalibrate } from "../touch/HardTapPanel.tsx";
+import { RegistrationStops } from "../touch/RegistrationStops.tsx";
 import { ConsortStops } from "../touch/ConsortStops.tsx";
 import { hasConsortStops } from "../touch/consort-stops.ts";
-import { TakePlayer, type Take } from "./takes/take.ts";
-import { gains, readMix } from "./takes/myfugue.ts";
-import { saveFile } from "./save-file.ts";
-import { RateStars } from "./RateStars.tsx";
-import { dayOf, readRatings, ratingsCsv } from "./ratings.ts";
+import { type Take } from "./takes/take.ts";
 import { clearStopChanges, hasStops, voicePatch } from "../touch/registration.ts";
 import { CLEAR, clearOffered, clearOn, setClearOn } from "../touch/chip/player-clear.ts";
-import { ARROW_KEYS, arrowOf, dynamic, easyOf, KEY_ROWS, type KeysLayout, keyId, keyRow, menuOf, midiId, moveOf, offered, PROTOS, protoById, roadAlone, takesHer, type Platform, type ProtoId } from "./protos.ts";
-/** D453: the DRUMS row's quick round: HOME, then the sound's family and the fugue's own picks. */
-const quickDrums = (piece: string, sound: string) => 1 + curatedFor(piece, sound).filter((s) => s !== homeFor(piece, sound)).length;
-
-/** D314: how long (s, from the start of play) the reading's marks are explained in the box. */
-const LEGEND_S = 6;
-const PICK_KEY = "tb-pick-v2";
-/** D233: ⚙ PLAY ON: AUTO (from the pointer) or a platform chosen. */
-const PLATFORM_KEY = "tb-platform-v1";
-const LAG_KEY = "tg-lag";
-const LAG_SETUP_KEY = "tg-lag-setup";
-// D203: a new key, so that every player starts on the fugue's own sound.
-// D208: a new key, so every player starts on the sampled harpsichord.
-// D246: each piece its own sound (piece-sound.ts), the player's choice kept per piece.
-const SOUND_KEY = "tg-sound-by-piece-v1";
-/** D686: a beginner (BASICS's card glows): no piece finished with a B or better yet. */
-/** D691: BASICS's play screen: no verdict words, no score, no accuracy, no crowd (the aids speak instead). */
-const BASICS_DRESS: readonly string[] = ["voices", "bar", "marks", "subjects"];
-const beginner = (best: Readonly<Record<string, string>>) => !Object.values(best).some((g) => g === "S" || g === "A" || g === "B");
-const DEFAULT_SOUND = "harpsichordSampled";
-const TUNING_KEY = "tg-tuning";
-/** D327: play.html's ⚙ TUNING (INSTRUMENT DEFAULT where nothing is kept). */
-const LITE_TUNING_KEY = "tb-lite-tuning-v1";
-// D219: WITH KIMIKO ISHIZAKA, the player's voice has its own sound (over her piano), kept apart.
-const HER_SOUND_KEY = "tb-her-sound-v1";
-/**
- * D219: the player's voice over her piano: TRAVERSO (sound.ts), a breathy, sustained baroque flute (an
- * organ's stopped flute for the lower voices). A piano's note is struck and dies away; a flute's holds
- * steady with no hammer, so the player hears their own line apart from hers without covering her, and
- * a note held (or let go too soon) is heard as such; its sine-like tone adds few partials to clash
- * with hers. ⚙ SOUND overrides it.
- */
-const HER_SOUND = "traverso";
-
-interface Pick {
-  proto: ProtoId;
-  piece: string;
-  voice: number;
-  share: number;
-  /** Unused since D208 (SIDEWAYS withdrawn). */
-  legato: boolean;
-  /** D219: WITH KIMIKO ISHIZAKA (D233: once unlocked; LADDER and the computer's modes, where her recording exists). */
-  her: boolean;
-  /** D216, KIMIKO: the player's own notes over her recording: a little under her, softer, or silent (judged only). */
-  mine: Mine;
-  /** D230: the computer HIGHWAY's keys: the home row's lanes, or SCALE KEYS (the experiment). */
-  keys: KeysLayout;
-}
-type Mine = "on" | "soft" | "off";
-/** D216: YOUR VOICE's levels (the player's notes' gain; 1 elsewhere). */
-const MINE: Record<Mine, number> = { on: 0.75, soft: 0.4, off: 0 };
-const DEFAULT: Pick = { proto: "ladder", piece: "wtc1f02", voice: 1, share: 0, legato: false, her: false, mine: "on", keys: "home" };
-
-function load<T>(key: string, fallback: T): T {
-  try {
-    const v = localStorage.getItem(key);
-    return v === null ? fallback : (JSON.parse(v) as T);
-  } catch {
-    return fallback;
-  }
-}
-function save(key: string, value: unknown) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    /* no storage */
-  }
-}
-/** D260: the minimal page's headphones' delay, for this visit only (sessionStorage). */
-function sessionLag(): number | null {
-  try {
-    localStorage.removeItem(LAG_KEY);
-    const v = sessionStorage.getItem(LAG_KEY);
-    return v === null ? null : (JSON.parse(v) as number | null);
-  } catch {
-    return null;
-  }
-}
-function saveSessionLag(l: number | null, setup?: string) {
-  try {
-    if (l === null) sessionStorage.removeItem(LAG_KEY);
-    else sessionStorage.setItem(LAG_KEY, JSON.stringify(l));
-    // D308: the output it was tapped with (BLUETOOTH MODE's AUTO counts it only there: headphones.ts btAuto).
-    if (l === null || setup === undefined) sessionStorage.removeItem(LAG_SETUP_KEY);
-    else sessionStorage.setItem(LAG_SETUP_KEY, setup);
-  } catch {
-    /* this page only */
-  }
-}
-function sessionLagSetup(): string | undefined {
-  try {
-    return sessionStorage.getItem(LAG_SETUP_KEY) ?? undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-export function sane(p: Pick): Pick {
-  const known = fugueById(p.piece).id === p.piece ? p.piece : DEFAULT.piece;
-  // D229: Book I's preludes are stage 1 (stages.ts); a locked fugue gives its prelude; Book II's preludes still give their fugues.
-  const pair = paired(known) && isPrelude(known) ? known : fugueOnly(known);
-  // D232: a piece whose tier is closed gives I/1's prelude. D237: the minimal page has its own unlocking (lite.ts), Book I only.
-  // D263: on a phone the minimal page has no preludes: a prelude gives its fugue.
-  const mob = APP.lite && litePlatform() === "mobile";
-  // D275: and Book II's fugues. D343: those and the MORE BACH and CHORALES pieces only once unlocked (unlock.ts).
-  // Main board (2.70): a piece whose tab is shown to everyone (THE ART OF FUGUE, THE INVENTIONS AND SINFONIAS) is
-  // chosen as any book's fugue: the owner found their tiles "not selectable, and thus unplayable".
-  // D980 (reverses D263 for the planned preludes): a ready prelude (prelude-plan.ts `preludeReady`) is played on a phone
-  // too, Book II's included; one not ready still gives its fugue.
-  // D988: the developer view only for now (unlock.ts `unlocked`); the normal view as before.
-  const readyPrelude = unlocked() && preludeReady(known) && (known.startsWith("wtc1") || bookTwoOpen());
-  const piece = APP.lite && readyPrelude ? known : APP.lite ? (paired(pair) ? (mob && isPrelude(pair) && !APP.glennPilot ? fugueOf(pair) : pair) : ((unlocked() || liteTabs().some(([t]) => t === liteTabOf(pair))) && liteExtra(pair)) || (/^wtc2f\d\d$/.test(pair) && bookTwoOpen()) ? pair : startHere(mob)) : locked(pair) ? (locked(preludeOf(pair)) ? "wtc1p01" : preludeOf(pair)) : pair;
-  const f = fugueById(piece);
-  const share = Math.min(0.99, Math.max(0, p.share || 0));
-  const singing = voicesFrom(f, startTick(f, share));
-  // D237: a fugue's voice of the first entry by default (flow.ts). D251: a prelude always its own part
-  // (stages.ts `preludePart`), whatever was chosen or kept before.
-  // D369: on play.html an unfinished fugue offers the second voice to enter; a finished one the voice last played.
-  // D980 (reverses D251 on play.html): a ready prelude's voice is the player's choice among PRELUDE_PLAN's offered.
-  const voice = (f.kind !== "prelude" || (APP.lite && preludeReady(f.id))) && singing.includes(p.voice) ? p.voice : APP.lite ? liteVoice(f, singing, readLite().beaten.includes(f.id)) : defaultVoice(f, singing);
-  // D219: a stored mode withdrawn (HIGHWAY, TWO VOICES, KIMIKO on a phone) falls back to LADDER; a stored KIMIKO as LADDER WITH KIMIKO.
-  const was = p.proto as string;
-  const proto = PROTOS.some((x) => x.id === was) ? p.proto : DEFAULT.proto;
-  // D233: EASY's level no longer chosen (protos.ts easyOf).
-  const { voice2: _v2, fail: _fail, easy: _easy, ...rest } = p as Pick & { voice2?: number; fail?: boolean; easy?: string };
-  return { ...DEFAULT, ...rest, piece, share, voice, proto, legato: !!p.legato, her: was === "kimiko" || p.her === true, mine: p.mine in MINE ? p.mine : DEFAULT.mine, keys: p.keys === "scale" ? "scale" : "home" };
-}
-
-/** D237: "title" is the pop-up over the cards (HOME, the wheel, the minimal page's grid). */
-type Phase = { kind: "home" } | { kind: "title" } | { kind: "play" } | { kind: "result"; stage?: { won: boolean; fugue: string }; her?: boolean; right: number; wrong: number; missed: number; stray: number; of: number; score: number; grade: string; captured: number; entries: number; maxStreak: number; failedBar: number | null; lastBar?: number; free?: { mordents: number; shorts: number; trills: number }; progress?: number; sheet?: Sheet; best?: { before: number | null; fresh: boolean; old?: number | null } | null; art?: ArtStats; lanes?: { exact: number; relative: number }; report?: string; seal: { kind: string; earned: boolean; why: string } | null; tempo?: { beat: string; pct: number; apart: boolean }; feats?: FeatId[]; opened?: Tier[]; next?: string | null } | { kind: "settings" } | { kind: "achievements"; fresh?: FeatId[] } | { kind: "lessons"; focus?: ProtoId } | { kind: "talk"; lines: Line[]; next: "play" | "again" | "advance" | "watch" } | { kind: "mtalk"; title: string; lines: Line[]; choices?: { label: string; act: () => void }[]; extra?: ReactNode; done?: () => void };
-
-/** D375: a lesson's box holds at least this many staff steps (a passage of a few notes still reads as a tune). */
-const ZOOM_ROWS = 10;
-/** D375: a lesson's box shows at most this many of the passage's typical notes across. */
-const ZOOM_NOTES = 16;
-/** D375: the share of the box's height under the tutorial's speech bubble. */
-const TUT_FLOOR = 0.3;
-/** D941: BASICS's strip at the box's foot (a share of its height), the stage's line in it, the legend under it. */
-const BASICS_STRIP = 0.2;
-/** D941: and, in a piece with cadences, the room their names take at the strip's foot (box-fx cadenceMarks). */
-const CADENCE_ROOM = 18;
+import { dynamic, offered, protoById, roadAlone, takesHer, type Platform } from "./protos.ts";
+import { VoiceLegend } from "./main-screen/VoiceLegend.tsx";
+import { BASICS_STRIP, TUT_FLOOR, ZOOM_NOTES, ZOOM_ROWS } from "./main-screen/box-layout.ts";
+import { DEFAULT, DEFAULT_SOUND, HER_SOUND, HER_SOUND_KEY, HINTS_KEY, LAG_KEY, LITE_TUNING_KEY, load, type Phase, type Pick, PICK_KEY, PLATFORM_KEY, sane, save, saveSessionLag, sessionLag, sessionLagSetup, SOUND_KEY, TUNING_KEY } from "./main-screen/choice.ts";
+import { liteTitle } from "./main-screen/words.ts";
+import { playTake } from "./main-screen/play-take.ts";
+import { resultScreen } from "./main-screen/result-screen.tsx";
+import { settingsScreen } from "./main-screen/settings-screen.tsx";
+import { workshopSettings } from "./main-screen/workshop-settings.tsx";
+import { pauseScreen } from "./main-screen/pause-screen.tsx";
+import { titleCard } from "./main-screen/title-card.tsx";
+import { selectionScreen } from "./main-screen/selection-screen.tsx";
+import { listenToMidi } from "./main-screen/midi-input.ts";
+import { listenToKeys } from "./main-screen/computer-keys.ts";
 
 export function BenchApp() {
   // D233: the game opens on HOME.
@@ -787,396 +624,7 @@ export function BenchApp() {
 
   useEffect(wantHer, [phase.kind, f.id, hm]);
 
-  useEffect(() => {
-    if (phase.kind !== "play" || !chip.current) return;
-    // D216, KIMIKO: on her time and at her pitch (equal temperament, her A), her track from the
-    // count-in; the player's notes at YOUR VOICE's level; all restored after.
-    const ch = chip.current;
-    const prac = practice.current;
-    // D1295: LISTEN: nobody plays, every voice the band's; begun at `ls.tick` (a jump, or the start).
-    const ls = lstn.current;
-    // D457: a take listened to: its own span and tempo, nothing judged, nothing kept.
-    const lt = listening.current;
-    const herBuf = herBuffer(hm);
-    if (kimiko && (!hm || !herBuf)) return setPhase({ kind: "title" });
-    const clock = hm && herBuf ? herClock(hm, f, from) : undefined;
-    if (hm) setTuning("equal", hm.a);
-    ch.mine.gain.value = kimiko ? MINE[pick.mine] : mineGain(readTools(f).balance, prac);
-    // D219: failing always on (D225: in the lessons from the fourth on); WITH KIMIKO, the game sounds only the player's voice.
-    setPaused(false);
-    // D344: the friends' backing drums on a piece only (never in a lesson, a drill's click or TOOLS practice).
-    if (APP.lite) applyLiteDrums(liteDrums() && !run && !prac);
-    // D941: BASICS's beat (plan.ts beatFor): a stage's drums the library's own (ROCK; Act VI the station's sound's, as the
-    // game plays them for the piece), set for this take and forgotten after (the player's own choice for the piece kept).
-    const bBeat = bStage ? beatFor(bStage) : null;
-    for (const id of basDrums.current) if (id !== f.id || bBeat?.kind !== "drums") forgetDrumStyle(id);
-    basDrums.current = [];
-    if (bStage) {
-      setBacking(bBeat?.kind === "drums");
-      if (bBeat?.kind === "drums") {
-        setDrumStyle(f.id, bBeat.style === "home" ? homeFor(f.id, sound) : bBeat.style);
-        basDrums.current = [f.id];
-      }
-    }
-    // D369: the voice played kept for the piece (offered again once it is finished).
-    if (APP.lite && !run && !prac && !lt && !ls) saveLastVoice(f.id, voice);
-    // D720: MY FUGUE's takes behind (theirs the voices muted in the band).
-    const backs = lt ? listenBacking.current : (overTakes.current ?? []);
-    // D1129: a piece's own tempo map (its metre changes: the St Anne fugue) in every mode but KIMIKO and BASICS; other maps in the game proper only (D1083).
-    const g = new ProtoGame(f, ls ? [ls.voice] : played, ls ? ls.tick : lt ? lt.from : prac ? prac.from : from, proto, { bpm: lt ? (listenBpm.current ?? lt.bpm) : bpm, legato: pick.legato, easy: run?.easy ?? easyOf(proto.id), fail: run ? run.fail : true, her: kimiko, bt: APP.lite ? btLite(ch.ctx) : hp.btFor(lag), scale: false, ...(run ? { until: run.until, wait: run.wait, solo: run.solo, coach: run.coach, demo: watching, guide: !watching && run.proto === "ladder" && lesson?.pl === "mobile", ...(run.click ? { click: run.click } : {}), ...(run.demoStyle ? { demoStyle: run.demoStyle } : {}), ...(run.quiet ? { quiet: run.quiet } : {}), ...(run.tut ?? {}), ...(bStage ? { dress: BASICS_DRESS } : {}) } : {}), reading, ornHint: run ? !!run.ornHint : !hintSeen.includes("ornament"), ...(clock ? { clock } : {}), ...(prac ? practiceOptions(prac) : {}), ...(lt ? { fail: false, until: lt.until, ornHint: false } : {}), ...(backs.length ? { mute: backs.map((t) => t.voice) } : {}), ...(lt && backs.length ? { until: f.length } : {}), ...(!run && !prac && !lt && !watching && !kimiko && !bStage && !ls && !backs.length && repeatSectionsOf(f).length ? { repeat: repeatSectionsOf(f) } : {}), ...(((!run && !prac && !lt && !watching && !backs.length) || tempoMapSpecOf(f.id)?.own) && !kimiko && !bStage && tempoMapSpecOf(f.id) ? { tempoMap: { spec: tempoMapSpecOf(f.id)!, defaultBpm: (opensTempo(f.id) && stepTempi(f.id)?.default) || tempoOf(f.id) } } : {}), ...(ls ? { allBand: true, carry: true, fail: false, ornHint: false, bpm: rateBpm(bpm, ls.rate) } : {}) }, ch);
-    // D457: LISTEN: the take as the player's voice.
-    if (lt) g.listen = new TakePlayer(lt);
-    // D720: MY FUGUE: the other voices' takes, and the mixer (the takes', the band's, the live voice's levels).
-    const myFugue = backs.length > 0 || (!!overTakes.current && !lt);
-    const mixGains = myFugue ? gains(readMix(f.id, f.voices.length)) : null;
-    if (myFugue && mixGains) {
-      g.backing = backs.map((t) => new TakePlayer(t));
-      g.mix = mixGains;
-      g.labGain = mixGains;
-    }
-    // D485: the game open to the hit-tests (`?dev=1` only).
-    // D487: the player's voice never quieter than the others: its lift on the player's own bus, with TOOLS' balance.
-    if (!kimiko) ch.mine.gain.value = mineGain(readTools(f).balance, prac) * g.lift * (mixGains && !lt ? (mixGains[played[0] ?? voice] ?? 1) : 1);
-    // D1223: CLEAR VOICE as set for the piece (not WITH KIMIKO: her recording is the band); the lowest line keeps its bottom.
-    clearLowest.current = played.length === 1 && played[0] === f.voices.length - 1;
-    ch.setClear(!kimiko && clearOn(f.id, f.voices.length) ? CLEAR.spec : null, clearLowest.current);
-    // D862: and under the TWO HANDS prototype's flag (its live check reads the thumbs held).
-    if (APP.dev || (APP.lite && unlocked())) (window as unknown as { __wtgGame?: ProtoGame }).__wtgGame = g;
-    const h = hm && herBuf ? new Her(ch, hm) : null;
-    if (h && herBuf) h.begin(g, herBuf);
-    // For the measurements (the bench's own checks): the game and her playing.
-    (globalThis as { __kimiko?: unknown }).__kimiko = h ? { g, her: h, ctx: ch.ctx, map: hm } : undefined;
-    const arrows = proto.id === "arrows" ? g.moves.map(arrowOf) : g.cues;
-    game.current = g;
-    // D477: a new run: the sound's reported events (music-events.ts) start again with its ticks.
-    resetLive();
-    // D1318: the band as a recording (CAPELLA · RECORDED on the Gloria; recorded-band.ts): at once where it has arrived, else from
-    // where the game is when it arrives (the live band until then). Not under KIMIKO, a take, MY FUGUE's takes or a tempo map.
-    const rurl = !kimiko && !lt && !backs.length && !tempoMapSpecOf(f.id) ? recordedUrl(f.id, presetById(soundNow).id, g.bpm, ls ? null : played, ch.phone, { mute: g.o.mute }) : null;
-    // D1319: a run the recording cannot play (a practice speed, a muted voice) while only the player's instruments are loaded: all of them now.
-    if (!rurl && recordedVoicesNow()) {
-      setRecordedVoices(null);
-      prepared.current();
-    }
-    if (rurl) {
-      const take = (buf: BandAudio | null, late: boolean) => {
-        if (!buf || game.current !== g || g.recBand) return;
-        g.recBand = new RecordedBand(ch, buf, recordedSeconds(f.id, g.bpm, presetById(soundNow).id), late ? g.tickAt(ch.ctx.currentTime + g.lookS()) : -Infinity);
-        if (!ls) ch.mine.gain.value *= 10 ** (PLAYER_LIFT_DB / 20);
-        // D1360, D1364: the player's line sung in advance (prepared-line.ts), its own track in the set (until it arrives, the live singer).
-        // D1381: only on a sound that plays it prepared; an `also` sound (DDSP STRINGS + YOU) keeps the player's line live over the band.
-        if (!ls && isStems(buf) && buf.skip !== null && playsPreparedLine(f.id, presetById(soundNow).id)) g.prepLine = new PreparedLine(ch, buf, buf.skip);
-      };
-      const ready = recordedReady(rurl, ch.phone);
-      if (ready) take(ready, false);
-      else void loadRecorded(rurl, ch.ctx, ch.phone).then((b) => take(b, true));
-    }
-    // D425, THE HARD TAP: each touchdown's strength from the motion sensor (by the calibration kept); none: the strong zone.
-    const hardCal = loadHardCal();
-    // D506: only with the Lab's hard tap on (MECH.hardTap); off (the game's), the strong zone and no sensor at all.
-    if (platform === "mobile" && MECH.hardTap) g.strikes = motionStrikes(gameMotion(), () => hardCal);
-    // D425: the calibration offered once, at the start of the first run with accents on a phone whose sensor answers.
-    if (platform === "mobile" && !watching && !prac && hardCal.from === "default" && hardTapDevice() && gameMotion().live && !calOffered() && g.asksAccents()) {
-      markCalOffered();
-      g.pause();
-      setCalOffer(true);
-    }
-    // D220: the game under way, for the bench's own checks (driving the keys in a browser).
-    (globalThis as { __bench?: unknown }).__bench = g;
-    // D223: drawn with the screen's delay taken in.
-    // D376: THE EXPRESSION LAB records every take too (the Lab's log, tagged GLENN, kept with the Lab's RUNS).
-    const glennTake = APP.glenn && !watching;
-    // D1975: play.html no longer records its runs as takes (the saved performances are retired; only the Lab's GLENN log is kept).
-    const rec =
-      glennTake && !watching
-        ? new LabRecorder(
-            g,
-            () => ch.heard(),
-            {
-              app: VERSION,
-              at: new Date().toISOString(),
-              passage: { piece: f.id, voice, fromBar: barAt(f, from), toBar: barAt(f, Math.max(from, (run?.until ?? f.length) - 1)), bpm, tempoPct: Math.round((100 * bpm) / tempoOf(f.id)), proto: proto.id === "ladder" ? "ladder" : "keys", wait: !!run?.wait, bt: !!g.bt, reading: reading?.id ?? null, sound: soundNow, },
-              device: { w: window.innerWidth, h: window.innerHeight, dpr: window.devicePixelRatio || 1, ua: navigator.userAgent, lag: ch.lag },
-              area: { w: 0, h: 0 },
-            },
-          )
-        : null;
-    // D378: a take with Glenn's mechanics (the game's) tagged so; one with MECHANICS: CLASSIC not.
-    if (rec && glennTake && MECH.glenn) rec.log.glenn = true;
-    let glennKept = false;
-    const keepGlenn = (stopped: boolean) => {
-      if (!rec || !glennTake || glennKept) return;
-      glennKept = true;
-      const log = rec.finish(stopped);
-      const t = log.result;
-      keepRun(log, `${MECH.glenn ? "PLAY" : "CLASSIC"} · ${popTitle(f.id)} · ${presetById(soundNow).name} · ♩ ${Math.round(bpm)}${t ? ` · ${t.right}/${t.of} right · ${t.legato}/${t.legatoOf} joined · ${t.slides} slides` : ""}${stopped ? " · stopped" : ""}`);
-    };
-    recRef.current = rec;
-    // D689, BASICS v2: the take's lens (its pass rule reads it); each miss counted (the help steps), and the move
-    // made against the move needed kept for a moment (the aids show them side by side).
-    const bs = bStage && bas ? { st: bStage, at: bas } : null;
-    if (bs) {
-      const bLens = new LensTally(g);
-      g.lens = bLens;
-      basMisses.current = bs.at.misses;
-      g.tap = (e) => {
-        bLens.feed(e);
-        // D693: a join credited (thumb to thumb, no gap): the bridge lit a moment (6.2).
-        if (e.kind === "note" && e.ok && e.legato?.ok) basJoin.current = { at: performance.now(), y: g.lastBySide[e.side]?.y ?? 0 };
-        if (!(e.kind === "miss" || (e.kind === "note" && !e.ok))) return;
-        basMisses.current += 1;
-        if (e.kind === "note" && e.ladder?.steps !== undefined && e.ladder.movedPx !== undefined) {
-          const last = g.lastBySide[e.side];
-          const made = Math.abs(e.ladder.movedPx) < (e.ladder.needPx ?? 6) ? 0 : Math.sign(e.ladder.movedPx);
-          // The touch before: the ring the arrows start from (movedPx is + up; the screen's y runs down).
-          const y = last?.y ?? 0;
-          basMiss.current = { side: e.side, needed: Math.sign(e.ladder.steps), made, y0: y + e.ladder.movedPx, y, at: performance.now() };
-        }
-      };
-    }
-    // D1295: LISTEN's box is drawn from the whole piece: the followed voice's notes before the jump (played), the others' too, then the game's from
-    // the jump on (the followed voice is the band's too under allBand: not drawn twice). Built once per build.
-    let lsNotes = g.notes;
-    let lsOthers = g.others;
-    if (ls) {
-      const before = laneNotes(f.voices[ls.voice].filter(([on]) => on < ls.tick), beatOf(f).ticks, ls.voice);
-      for (const n of before) ((n.state = "hit"), (n.at = n.on));
-      lsNotes = [...before, ...g.notes];
-      const earlier: OtherNote[] = accompaniment(f, 0, ls.voice).filter((n) => n.on < ls.tick);
-      lsOthers = [...earlier, ...g.others.filter((n) => (n.band || n.voice !== ls.voice) && !n.carried)];
-      // The jump lands: the output's gate open again just before the new bar (it was faded out for the jump).
-      if (ls.fade) {
-        ch.jumpIn(g.timeAt(ls.tick) - 0.04, 0.03);
-        ls.fade = false;
-      }
-    }
-    paint.current = ls ? (ctx, w, h) => ctx.clearRect(0, 0, w, h) : (ctx, w, h) =>
-      g.view(() => {
-        paintProto(ctx, w, h, g, marks.subject);
-        // D687: BASICS's aids, on in DO, fading over PROVE's first notes.
-        if (bs) paintBasics2(ctx, w, h, g, { aids: bs.st.aids, alpha: bs.at.phase === "do" ? 1 : Math.max(0, 1 - g.tracks[0].notes.filter((n) => n.state !== "pending").length / 3), ...(bs.st.side ? { side: bs.st.side } : {}), miss: basMiss.current, join: basJoin.current, beat: beatOf(f).ticks });
-        // D941: the cue at its version's bar (a later take, a later entry); the stage's line kept on at the foot meanwhile.
-        const cueOn = bs?.st.cue ? (f.bars[(versionAt(bs.st, bs.at.v ?? 0).cueBar ?? bs.st.cue.bar) - 1]?.on ?? 0) : null;
-        const cueing = cueOn !== null && g.now >= cueOn && g.now <= cueOn + 3 * f.barTicks;
-        if (bs?.st.cue && cueOn !== null) paintCue(ctx, w, h, g, { text: tr(bs.st.cue.text), on: cueOn, off: cueOn + 3 * f.barTicks });
-        if (bs && !cueing) paintInstruction(ctx, w, h, tr(bs.st.hint), { top: h * (1 - BASICS_STRIP), bottom: h - rollFoot() - (f.cadences?.length ? CADENCE_ROOM : 0) });
-      });
-    const b = beatOf(f);
-    const auto = { id: 9000, held: null as { id: number; end: number } | null, last: -1 };
-    // D377: the box's zoom for this round (its width fixed; its range eased rarely; drawing and touch alike).
-    // D1083: the tempo map: the box is sized for the tempo where play begins (no map: g.tps).
-    const tpsFrom = g.tps * g.rate(prac ? prac.from : from);
-    const box = prac ? zoomBox(prac.from, tpsFrom) : { ...boxPlan, bars: zoomBox(from, tpsFrom).bars };
-    const aheadTicks = (1 - BOX_PLAYHEAD) * box.bars * f.barTicks;
-    // D399: the opening narrowed only if its way back out falls at a seam of the player's line.
-    const zoomer = new BoxZoom(box.plan, prac ? prac.from : from, b.ticks, box.on, tpsFrom, aheadTicks);
-    // D2097: the box's lists, the section laid again round its repeat sign while a repeat is taken.
-    // D2099: with a first ending in place, the lists as the game has them (its written ornaments signed as the piece's are).
-    const rounds = new RepeatDraw({ ...marks, notes: lsNotes, others: lsOthers, arrows }, () => ({
-      notes: g.notes,
-      others: g.others,
-      arrows: proto.id === "arrows" ? g.moves.map(arrowOf) : g.cues,
-      ornaments: new Map([...g.ornaments].map(([k, o]) => [k, marks.ornaments.get(k) ?? ornamentMark(o)])),
-    }));
-    let raf = 0;
-    const loop = () => {
-      rec?.frame();
-      // D1295: LISTEN held (paused): the clock stands, nothing steps or sounds.
-      const lsHeld = !!ls && ls.paused;
-      const ended = lsHeld ? false : g.step();
-      const done = ended;
-      const ms = performance.now();
-      zoomer.update(g.now, ms, g.tpsNow, aheadTicks, g.rep?.pass === 1 && g.rep.latched ? g.rep : null);
-      const zv = zoomer.view(ms);
-      frame.current = {
-        now: lsHeld ? ls!.tick : g.viewNow,
-        tps: g.tpsNow,
-        key: bStage ? f.key : g.keyNow(),
-        barTicks: f.barTicks,
-        beatTicks: b.ticks,
-        count: f.voices.length,
-        // D377: the range as eased now (the touch rows below the same).
-        lo: zv.lo,
-        hi: zv.hi,
-        bars: box.bars,
-        floor: boxFloor,
-        ...(zv.from ? { zoomFrom: zv.from, zoomMix: zv.mix } : {}),
-        ...(proto.id === "ladder" ? { spill: stepRange(f), ...study } : {}),
-        voice: ls ? ls.voice : voice,
-        ...(ls ? { listen: true as const } : {}),
-        ...rounds.view(g.rep),
-        piece: f.id,
-        marks: g.marks,
-        entryState: entriesRound(new Map(g.entries.map((e) => [`${e.voice}:${e.on}`, e.state])), g.rep, "open"),
-        // D208: no bosses in LADDER for now.
-        bossFight: proto.id !== "ladder",
-        // D359: THE MANUAL's practice room: no points or words rising from the notes, no bursts.
-        pops: bs ? [] : g.pops,
-        bursts: bs ? [] : g.bursts,
-        zone: g.zone,
-        // D353: the ornaments performed, drawn over their notes (the overlay).
-        performed: g.overlay(),
-        // D314: the ornament's first-time hint as one comes; the reading's marks explained at the start.
-        banner: g.ornHintOn && g.ornamentNear() ? tr("A SIGN OVER A NOTE: TOUCH IT, THEN SHAKE YOUR THUMB") : undefined,
-        // D327: on the two bars the legend stands in the right side bar (SideLegend), off the first subject.
-        ...(proto.layout === "bars" ? {} : { legendUntil: from + LEGEND_S * tpsFrom }),
-      };
-      keyShown(frame.current.key);
-      // D1295: LISTEN: where the music is (the scrubber's handle, the bar, the section); the view moves only when a bar or section does.
-      if (ls) {
-        const at = lsHeld ? ls.tick : Math.max(ls.tick, g.now);
-        ls.now = at;
-        lsPos.current = scrubX(f, at);
-        const bar = barAt(f, at);
-        const sec = sectionAt(sectionsOf(f), at)?.name ?? "";
-        setLsView((v) => {
-          if (v && v.bar === bar && v.section === sec && v.playing === !ls.paused && v.voice === ls.voice && v.rate === ls.rate && v.base === bpm) return v;
-          return { bar, section: sec, playing: !ls.paused, voice: ls.voice, named: v ? v.named || (!!sec && sec !== v.section) : false, rate: ls.rate, base: bpm, steps: RECORDED_SOUNDS.has(soundNow) };
-        });
-        if (sec && lsSec.current !== sec) {
-          lsSec.current = sec;
-          lsShowName();
-        }
-      }
-      // D442, THE REVEAL: Glenn's word for each new step, from a bar before it to a bar and a half into it.
-      if (hintRef.current && proto.layout === "bars" && revealPlan) {
-        placeHint(hintRef.current, g, from, true);
-        const ahead = revealPlan.steps.find((s) => g.now >= barStart(f, s.bar) - f.barTicks && g.now < barStart(f, s.bar) + 1.5 * f.barTicks);
-        if (ahead?.cue && hintRef.current.textContent !== ahead.cue) hintRef.current.textContent = ahead.cue;
-        hintRef.current.style.opacity = ahead ? "1" : "0";
-      } else if (hintRef.current && proto.layout === "bars") placeHint(hintRef.current, g, from, false);
-      if (legendRef.current) legendRef.current.style.opacity = String(Math.max(0, Math.min(1, (from + LEGEND_S * tpsFrom - g.now) / (2 * tpsFrom))));
-      // D391: the word in force on the player's line, translated in the side bar (changed only when another word is passed).
-      if (glossRef.current && marks.whole) {
-        const ws = (marks.whole.lines[0]?.words ?? []).filter((w) => !w.tempo); // D1080: no tempo words
-        const wi = firstOn(ws, g.now + 1) - 1;
-        if (wi !== glossAt.current || (wi >= 0 && !glossRef.current.textContent)) {
-          glossAt.current = wi;
-          glossRef.current.textContent = wi >= 0 ? glossLine(ws[wi]) : "";
-        }
-      }
-      if (proto.layout === "bars") g.rows = boxRows(f.barTicks, g.now, zv, box.bars);
-      if (rec && g.rows) rec.rows(g.rows.yOf(0), g.rows.rowH);
-      if (AUTO) autoplay(g, auto);
-      // D249: the centre holds the count-in only; the combo is by the score (paint-proto.ts scoreboard).
-      // D379: no big count digit over his demonstration in a tutorial WATCH (it hid the first note and his arrow).
-      if (count.current) count.current.textContent = g.countIn() ? String(g.countIn()) : "";
-      if (tempoWordRef.current) {
-        const word = g.tempoWord() ?? "";
-        if (tempoWordRef.current.textContent !== word) tempoWordRef.current.textContent = word;
-        tempoWordRef.current.style.opacity = word ? "0.85" : "0";
-      }
-      if (done) {
-        // D376: THE EXPRESSION LAB's take kept.
-        keepGlenn(false);
-        // D216: a lost run: she fades out over a second; the end: her last chord rings on.
-        h?.stop(g.failedAt !== null ? HER_FADE.fail : HER_FADE.end);
-        game.current = null;
-        paint.current = null;
-        if (ls) {
-          // D1295: LISTEN to its end: back to the selection; nothing recorded, nothing judged.
-          lstn.current = null;
-          setLsView(null);
-          setPhase({ kind: platform === "mobile" ? "home" : "title" });
-          return;
-        }
-        if (prac) {
-          if (prac.fromListen) {
-            // D1295: PLAY FROM HERE's unscored run to its end: back to the selection (nothing kept).
-            practice.current = null;
-            setPhase({ kind: platform === "mobile" ? "home" : "title" });
-            return;
-          }
-          // D326: a practice run keeps nothing (no grade, no best, no retuned delay): again at once (LOOP), else home. D1975: no TOOLS panel any more.
-          if (prac.loop) return void setPhase({ kind: "play" });
-          practice.current = null;
-          setPhase({ kind: "home" });
-          return;
-        }
-        if (lt) {
-          // D457: a take listened to its end: back to its fugue's saved performances.
-          listening.current = null;
-          listenBacking.current = [];
-          setPhase({ kind: platform === "mobile" ? "home" : "title" });
-          return;
-        }
-        const r = g.results();
-        // D314: an ornament shaken: its first-time hint is done.
-        if (r.shakes.hit > 0 && !run) seenId("ornament");
-        // D299's retune of a Bluetooth delay after each run: D494, gone (the delay stays as the player tapped it).
-        if (bs) {
-          // D689, BASICS v2: on success the next phase or idea; else the help earned, and the same take again.
-          basicsDone(r);
-        } else if (lesson && watching) {
-          // D280: the demonstration over: now the player, guided.
-          setWatching(false);
-          setPhase({ kind: "talk", lines: [{ text: "Now you. A thumb on the bars shows where each note lands, and which thumb." }], next: "play" });
-        } else if (lesson) {
-          // A lesson passed (its rule: by default the share right, a stray strike half a note) goes on; else once more.
-          const l = TRACKS[lesson.pl][lesson.n];
-          const ok = passed(l, r);
-          recordLesson(lesson.pl, l.id, accuracy(r), ok);
-          // D282: a step not passed says what fell short, in numbers.
-          setPhase({ kind: "talk", lines: ok ? l.praise : [...l.again, ...(l.short ? [{ text: l.short(r) }] : [])], next: ok ? "advance" : "again" });
-        } else if (APP.lite) {
-          // D237: the minimal page keeps only the pieces finished (its own key), nothing of the bench's.
-          // D264: nothing to unlock (all open): the piece kept as finished, no toast.
-          // D356, D1480: a WTC fugue played under 85% of the tempo PLAY plays today (was: at SLOW): kept as finished, its grade and score apart (never its best, never what opens the tempo).
-          const apart = keptApart(isWtcFugue(f.id), shareOfNormal(f.id, playedRate));
-          // D376: THE EXPRESSION LAB's runs (Glenn's judging) never touch play.html's progress or bests.
-          if (!APP.glenn) recordLite(f.id, r.failedBar !== null, platform === "mobile", apart ? undefined : r.grade);
-          const opened: Tier[] = [];
-          // D268: a whole piece finished: its final score against the best.
-          const whole = r.failedBar === null && from === 0 && !APP.glenn;
-          const best = whole ? (apart ? recordLiteSlow(f.id, r.grade, r.sheet.final) : recordLiteBest(f.id, r.sheet.final, played[0] ?? voice)) : null;
-          // D356: the tempo played, on the result.
-          const tempo = opensTempo(f.id) ? { beat: stepBeat(f.id, bpm), pct: Math.round(playedRate * 100), apart } : undefined;
-          // D308: read after the best score is kept (the cards show it; it was read before, so they did not until a reload).
-          setLite(readLite());
-          setPhase({ kind: "result", ...r, best, seal: null, tempo, opened, next: nextIn(liteNextOrder(f.id, platform === "mobile"), f.id) });
-        } else {
-          // D214: SUBJECT's grade is not any one voice's.
-          if (r.failedBar === null && !subjectMode) recordBest(f.id, played, r.grade);
-          // D229: a prelude reached to its end is beaten: its fugue unlocked (no seal, no feats: those are the fugues').
-          if (prelude) {
-            const won = recordPrelude(f.id, r.grade, r.failedBar !== null);
-            setPhase({ kind: "result", ...r, seal: null, stage: { won, fugue: fugueOf(f.id) }, next: benchNext(f.id) });
-            return;
-          }
-          // D196: the fugue's seal, judged over the whole run.
-          const card = cardById(f.id);
-          const seal = card
-            ? judgeSeal(card, { f, tracks: subjectMode ? played.map((v) => ({ voice: v, notes: g.tracks.flatMap((t) => t.notes).filter((n) => n.voice === v).sort((a, c) => a.on - c.on) })) : g.tracks.map((t) => ({ voice: t.voice, notes: t.notes })), entries: g.entries, beat: b.ticks, grade: r.grade, tuning: tuning.id, whole: from === 0 && r.failedBar === null })
-            : null;
-          if (seal?.earned) recordSeal(f.id, played);
-          // D232: a Book I fugue beaten (whole, to its end) is kept; the tiers it opened toasted (before the feats, which remember it too).
-          const opened = recordFugue(f.id, r.grade, r.failedBar !== null, from === 0);
-          // D224: the feats, judged over the run and what is kept.
-          const feats = earnFeats({ piece: f.id, mode: proto.id, whole: from === 0 && r.failedBar === null, ...r, strettos: g.strettoState.filter((s) => s === "cleared").length, her: !!h, tuning: hm ? "equal" : tuning.id }, readBest(), readSeals(), [...beatenFugues()]);
-          setPhase({ kind: "result", ...r, her: !!h, seal: card && seal ? { kind: card.seal.kind, ...seal } : null, feats, opened, next: benchNext(f.id) });
-        }
-        return;
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      // D376: a take left before its end (QUIT, back to the cards) kept as stopped.
-      keepGlenn(true);
-      recRef.current = null;
-      g.stopAll();
-      h?.stop();
-      if (hm) setTuning(tuning.id, tuning.a);
-      ch.mine.gain.value = 1;
-      ch.setClear(null);
-      game.current = null;
-      paint.current = null;
-      if (count.current) count.current.textContent = "";
-      // D1295: LISTEN left (not a jump's rebuild): the output's gate open again, whatever fade was under way.
-      if (ls && !lstn.current) ch.jumpIn(ch.ctx.currentTime, 0.01);
-    };
-  }, [phase]);
+  useEffect(() => playTake({ bas, basDrums, basicsDone, basJoin, basMiss, basMisses, benchNext, boxFloor, boxPlan, boxRows, bpm, bStage, btLite, chip, clearLowest, count, f, frame, from, game, glossAt, glossRef, hintRef, hintSeen, hm, hp, keyShown, kimiko, lag, legendRef, lesson, listenBacking, listenBpm, listening, lsPos, lsSec, lsShowName, lstn, marks, opensTempo, overTakes, paint, phase, pick, placeHint, platform, played, playedRate, practice, prelude, prepared, proto, reading, recRef, revealPlan, run, seenId, setCalOffer, setLite, setLsView, setPaused, setPhase, setWatching, sound, soundNow, study, subjectMode, tempoWordRef, tuning, voice, watching, zoomBox }), [phase]);
 
   /** The music box's rows and time, in the play area's coordinates (the bars line up with them). */
   function boxRows(barTicks: number, now: number, zv: ZoomView, bars: number) {
@@ -1760,44 +1208,7 @@ export function BenchApp() {
     if (g) (layout !== "bars" && seen(), g.keyDown(id, k, ts));
     else if (phase.kind === "title" || phase.kind === "result") start();
   };
-  useEffect(() => {
-    const nav = navigator as Navigator & { requestMIDIAccess?: () => Promise<MIDIAccess> };
-    // MIDI: a computer's (D182).
-    // D237: not on the minimal page (no permission asked of a friend).
-    if (!nav.requestMIDIAccess || platform !== "computer" || APP.lite) return setMidi([]);
-    let access: MIDIAccess | null = null;
-    // D191: a promise resolving after the effect is gone (StrictMode, a quick switch of platform)
-    // attaches nothing, and a device plugged in later re-attaches nothing.
-    let alive = true;
-    const listen = () => {
-      if (!alive) return;
-      access?.inputs.forEach((input) => {
-        input.onmidimessage = (e: MIDIMessageEvent) => {
-          const [st, n, vel] = e.data ?? [];
-          const kind = st & 0xf0;
-          if (kind === 0x90 && vel > 0) keyDownRef.current(midiId(n), { midi: n, velocity: vel / 127, touch: vel / 127, side: n < 60 ? "left" : "right" }, e.timeStamp);
-          else if (kind === 0x80 || (kind === 0x90 && vel === 0)) game.current?.keyUp(midiId(n), e.timeStamp);
-        };
-      });
-      // D233: MIDI CONTROLLER shown or hidden as inputs come and go.
-      setMidi(midiInputNames(access));
-    };
-    nav
-      .requestMIDIAccess()
-      .then((a) => {
-        if (!alive) return;
-        access = a;
-        listen();
-        a.onstatechange = listen;
-      })
-      .catch(() => alive && setMidi([]));
-    return () => {
-      alive = false;
-      if (!access) return;
-      access.onstatechange = null;
-      access.inputs.forEach((i) => (i.onmidimessage = null));
-    };
-  }, [platform]);
+  useEffect(() => listenToMidi({ game, keyDownRef, platform, setMidi }), [platform]);
 
   // The phone held the wrong way while playing (the notice up): the game paused with its sound, until
   // it is turned (D184).
@@ -1846,74 +1257,7 @@ export function BenchApp() {
   }, [phase.kind]);
 
   // The computer's keys; Escape quits.
-  useEffect(() => {
-    const press = (e: KeyboardEvent): KeyPress | null => {
-      if (proto.platform !== "computer") return e.code === "Space" ? {} : null;
-      // D233, MIDI CONTROLLER: the MIDI keyboard plays (the letters no longer a piano); any key starts.
-      if (proto.id === "piano") return game.current ? null : { velocity: 0.6 };
-      if (proto.id === "arrows") {
-        const a = ARROW_KEYS[e.code];
-        return a ? { side: e.code.startsWith("Key") ? "left" : "right", move: moveOf(a), velocity: 0.6 } : null;
-      }
-      if (e.code === "Space") return { velocity: 0.5, code: "Space" };
-      const r = keyRow(e.code);
-      // D230, SCALE KEYS: the rows are degrees, not dynamics (one level; no trill row).
-      if (r >= 0 && game.current?.scale) return r === 0 ? null : { velocity: 0.6, code: e.code };
-      return r < 0 ? null : { velocity: KEY_ROWS[r].dyn, trill: KEY_ROWS[r].trill, code: e.code };
-    };
-    const down = (e: KeyboardEvent) => {
-      // D308: paused, the keys are the overlay's (Escape quits, Enter or Space resumes); playing, Enter or Pause pauses.
-      if (phase.kind === "play" && paused) {
-        if (e.code === "Escape") return quit();
-        if (e.code === "Enter" || e.code === "Space" || e.code === "Pause") return (e.preventDefault(), resumeNow());
-        return;
-      }
-      if (phase.kind === "play" && (e.code === "Enter" || e.code === "Pause") && canPause && !e.repeat) return (e.preventDefault(), pauseNow());
-      if (e.code === "Escape" && phase.kind === "play") return quit();
-      // Keys meant for a control (the FROM slider; space or enter on a button off the game) or the
-      // first screen are theirs (D184).
-      const tgt = e.target instanceof Element ? e.target : null;
-      if (asking || (phase.kind !== "play" && (phase.kind === "home" || wheel)) || tgt?.closest("input, select, textarea") || (phase.kind !== "play" && tgt?.closest("button") && (e.code === "Space" || e.code === "Enter"))) return;
-      const g = game.current;
-      if (proto.id === "keys" && g) {
-        if (e.code === "ShiftLeft" || e.code === "ShiftRight") return g.pedal(true);
-        if (e.code === "ArrowUp" || e.code === "ArrowDown") return (e.preventDefault(), g.bendHeld(e.code === "ArrowUp" ? 60 : -60));
-        // TIMING: space a note, or the swoosh while one sounds; DIRECTION: space the repeated note.
-        if (e.code === "Space" && phase.kind === "play" && !e.repeat && run?.easy === "timing") {
-          e.preventDefault();
-          // Space: a note if none sounds, else the swoosh.
-          if (g.keysDown.size) return g.swooshNow();
-        }
-      }
-      const k = press(e);
-      if (!k) return;
-      // A key held repeats: nothing more to play, but a game's keys (space, the arrows) must not scroll the page (D191).
-      if (e.repeat) return void (g && e.preventDefault());
-      // D237: off the game the keys start nothing (the pop-up's PLAY, the result's AGAIN take Enter).
-      if (!g) return;
-      e.preventDefault();
-      // A phone's prototype: the keys only start it.
-      if (proto.platform !== "computer") return void (g ? null : keyDownRef.current(0, k, e.timeStamp));
-      if (proto.id === "piano" && !g) return void keyDownRef.current(0, k, e.timeStamp);
-      g?.keysDown.add(e.code);
-      keyDownRef.current(keyId(e.keyCode), k, e.timeStamp);
-    };
-    const up = (e: KeyboardEvent) => {
-      const g = game.current;
-      if (!g) return;
-      if (e.code === "ShiftLeft" || e.code === "ShiftRight") return g.pedal(false);
-      if (e.code === "ArrowUp" || e.code === "ArrowDown") return g.bendHeld(0);
-      g.keysDown.delete(e.code);
-      g.keyUp(keyId(e.keyCode), e.timeStamp);
-    };
-
-    window.addEventListener("keydown", down);
-    window.addEventListener("keyup", up);
-    return () => {
-      window.removeEventListener("keydown", down);
-      window.removeEventListener("keyup", up);
-    };
-  });
+  useEffect(() => listenToKeys({ asking, canPause, game, keyDownRef, paused, pauseNow, phase, proto, quit, resumeNow, run, wheel }));
 
   const playing = phase.kind === "play";
   phaseRef.current = phase.kind;
@@ -1976,101 +1320,7 @@ export function BenchApp() {
         {phase.kind === "mtalk" && (
           <BachTalk key={`m-${phase.title}-${phase.lines.map((l) => l.text).join("|")}`} title={phase.title} lines={phase.lines} onLine={demo} onDone={() => phase.done?.()} choices={phase.choices} extra={phase.extra} />
         )}
-        {phase.kind === "result" && createPortal(
-          // D237: the result, minimal: the grade (or where the crowd left), the score, AGAIN, NEXT, ✕ back to the cards.
-          // D499b (main board; the owner, again: the score screen "leaves a gap in the bottom of screen"): drawn on the
-          // page itself (a portal to <body>), never inside the music box, so no ancestor can bound it on any browser.
-          <div className="tg-card tg-card-low tb-result" role="dialog" aria-label="Result">
-            <button type="button" id="result-close" className="tg-x tb-result-x" aria-label="Back to the cards" onClick={home}>
-              ✕
-            </button>
-            <div className="tb-result-body" ref={resultBody}>
-            {phase.sheet ? (
-              <SheetCard
-                head={phase.failedBar !== null ? <h1 className="tb-grade tb-failed">{tr("THE CROWD LEFT")}</h1> : <h1 className="tb-grade" style={{ color: GRADE_INK[phase.grade] }}>{phase.grade}</h1>}
-                sheet={phase.sheet}
-                score={phase.score}
-                failed={phase.failedBar !== null}
-                failedBar={phase.failedBar}
-                lastBar={phase.lastBar ?? 0}
-                progress={phase.progress ?? 1}
-                maxStreak={phase.maxStreak}
-                best={phase.best}
-                free={phase.free}
-              />
-            ) : (
-              <>
-                {phase.failedBar !== null ? <h1 className="tb-grade tb-failed">{tr("THE CROWD LEFT")}</h1> : <h1 className="tb-grade" style={{ color: GRADE_INK[phase.grade] }}>{phase.grade}</h1>}
-                {phase.failedBar !== null && <p className="tg-card-sub">{tr("BAR {n}", { n: phase.failedBar })}</p>}
-                <p className="tb-score">{phase.score.toLocaleString("en")}</p>
-              </>
-            )}
-            {phase.lanes && laneLine(phase.lanes) && (
-              <p className="tb-lane-line" id="lane-line" title="LANE: the note's own lane (full points) · DIRECTION: another lane the right way (half)">
-                {laneLine(phase.lanes)}
-              </p>
-            )}
-            {phase.tempo && (
-              // D356: the tempo the run was played at; at SLOW (a WTC fugue) its best kept apart.
-              <p className="tb-lane-line tb-result-tempo" id="result-tempo">
-                {tr("TEMPO")} · {phase.tempo.beat} · {phase.tempo.pct}%
-                {phase.tempo.apart ? ` · ${tr("KEPT APART FROM YOUR BEST")}` : ""}
-              </p>
-            )}
-            {phase.stage?.won && <p className="tb-result-seal tb-stage-line earned">PRELUDE BEATEN · FUGUE UNLOCKED</p>}
-            {phase.opened?.map((t) => (
-              <p key={t} id={`tier-toast-${t.toLowerCase()}`} className={`tb-tier-toast tb-tier-${t.toLowerCase()}`} role="status">
-                {tr("{tier} UNLOCKED!", { tier: tr(t) })}
-              </p>
-            ))}
-            {!APP.lite && phase.feats && phase.feats.length > 0 && <FeatToast fresh={phase.feats} open={() => setPhase({ kind: "achievements", fresh: phase.feats })} />}
-            {phase.report && full && (
-              // D259: what went wrong, to copy and send (the owner's reports from the phone).
-              <button
-                type="button"
-                id="copy-report"
-                className="tb-report"
-                onClick={(e) => {
-                  const btn = e.currentTarget;
-                  const text = `${VERSION} · ${navigator.userAgent}\n${phase.report}`;
-                  navigator.clipboard?.writeText(text).then(
-                    () => (btn.textContent = tr("REPORT COPIED")),
-                    () => window.prompt("Copy the report:", text),
-                  ) ?? window.prompt("Copy the report:", text);
-                }}
-              >
-                {tr("COPY REPORT")}
-              </button>
-            )}
-            {/* D1740: RATE YOUR EXPERIENCE: only a piece played whole to its end; one optional tap, kept on the device. */}
-            {phase.failedBar === null && from === 0 && !run && !lesson && !APP.glenn && (
-              <RateStars
-                key={`${f.id}-${phase.score}-${phase.right}`}
-                full={full}
-                make={(stars) => ({ stars, piece: f.id, voice: played[0] ?? voice, sound: soundNow, bpm, tempoPct: Math.round((100 * bpm) / tempoOf(f.id)), app: VERSION, day: dayOf(new Date()) })}
-                send={() => saveFile("wtc-ratings.csv", ratingsCsv(readRatings()), "text/csv")}
-              />
-            )}
-            <div className="tb-result-nav">
-              <button type="button" id="again" className="tb-play" autoFocus onClick={() => start()}>
-                ▶ {tr("AGAIN")}
-              </button>
-              {full && phase.failedBar !== null && (
-                // D1300 (LISTEN, developer view): after the crowd left, the piece heard from two bars before, the voice just played followed.
-                <button type="button" id="hear-from" className="tb-play ls-hear" onClick={() => startListen({ tick: hearFrom(f, phase.failedBar!), voice: played[0] ?? voice })}>
-                  {tr("♪ HEAR IT FROM BAR {n}", { n: Math.max(1, phase.failedBar - 2) })}
-                </button>
-              )}
-              {phase.next && (
-                <button type="button" id="next" className="tb-play" onClick={() => begin(phase.next!)}>
-                  {/* D980: a prelude's NEXT is its fugue, named so. */}
-                  ▶ {f.kind === "prelude" && phase.next === fugueOfPrelude(f.id) ? tr("FUGUE") : tr("NEXT")}
-                </button>
-              )}
-            </div>
-            </div>
-          </div>
-        , document.body)}
+        {resultScreen({ begin, bpm, f, from, full, home, lesson, phase, played, resultBody, run, setPhase, soundNow, start, startListen, voice })}
       </MusicBox>
       <PlayArea events={events} paint={paint} hint="" />
       {/* D1295: LISTEN's transport over the thumbs' columns (the scrubber is the box's legend slot, above). */}
@@ -2094,26 +1344,7 @@ export function BenchApp() {
           ❚❚
         </button>
       )}
-      {playing && paused && (
-        // D308: the round paused: RESUME (a bar of count-in, then on from the beat it stopped in) or QUIT.
-        <div className="tb-pop-veil tb-pause-veil" role="dialog" aria-label={tr("PAUSED")}>
-          <div className="tb-pop tb-pause-box">
-            <h1 className="tb-pause-title">{tr("PAUSED")}</h1>
-            <button type="button" id="resume" className="tb-play" autoFocus onClick={resumeNow}>
-              ▶ {tr("RESUME")}
-            </button>
-            {clearKnob && !kimiko && (
-              // D1223: CLEAR VOICE from the pause too (heard from RESUME on).
-              <button type="button" id="pause-clear" className={`tb-pause-clear${clearKnob.on ? " on" : ""}`} role="switch" aria-checked={clearKnob.on} onClick={clearKnob.toggle}>
-                {tr("CLEAR VOICE")}: <b>{clearKnob.on ? tr("ON") : tr("OFF")}</b>
-              </button>
-            )}
-            <button type="button" id="pause-quit" className="tb-pause-quit" onClick={quit}>
-              ✕ {tr("QUIT")}
-            </button>
-          </div>
-        </div>
-      )}
+      {playing && paused && pauseScreen({ clearKnob, kimiko, quit, resumeNow })}
       {/* D380: iPhone Safari, not installed: ADD TO HOME SCREEN, once, on the selection only (never in play). */}
       {fetching && <div className="tb-fetching" aria-hidden="true" />}
       {APP.lite && !APP.glenn && <InstallHint busy={intro || phase.kind !== "home" || calib || !!film} />}
@@ -2147,192 +1378,8 @@ export function BenchApp() {
           <Tapper chip={ensureChip} done={(l) => (l !== null && setLag(l), setCalib(false), hp.dismiss())} />
         </Panel>
       )}
-      {phase.kind === "settings" && APP.lite && (
-        // D237: the minimal page's ⚙: the volume, on a phone the interface (D241), and the sound's delay (headphones); BLUETOOTH MODE on AUTO, unseen.
-        // D343: ordered by need: the language first (each named in its own tongue), the volume, the headphones'
-        // delay; the owner's items (PLAY ON, DISPLAY, TUNING, THE LAB, LOCK AGAIN) only once unlocked; the
-        // version last (seven taps on it: unlock.ts, Secret.tsx).
-        <Panel title="SETTINGS" close={back} className="tb-lite-settings">
-          <div className="tg-set tb-lang-set">
-            <span>{tr("LANGUAGE")}</span>
-            <div className="tg-seg" role="group" aria-label="Language">
-              {LANGS.map(([l, name]) => (
-                <button key={l} type="button" id={`lang-${l}`} className={l === lang() ? "on" : ""} aria-pressed={l === lang()} onClick={() => (setLang(l), setLite(readLite()))}>
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
-          <label className="tg-from tb-volume">
-            <span>{tr("VOLUME")} {Math.round(lite.volume * 100)}%</span>
-            <input
-              type="range"
-              id="volume"
-              min={0}
-              max={100}
-              step={5}
-              value={Math.round(lite.volume * 100)}
-              onChange={(e) => {
-                const v = Number(e.target.value) / 100;
-                setLite(writeLite({ volume: v }));
-                chip.current?.setVolume(v);
-              }}
-            />
-          </label>
-          {/* D462 (design studio): each fugue's world behind its box. */}
-          <Choice id="stage" label="STAGE" options={STAGE_SWITCH[lang()] ?? STAGE_SWITCH.en} value={stageBg} set={(v) => (saveStageMode(v), setStageBg(v))} />
-          {/* D970 (canons session): the canons' rolling ribbon (canon-ribbon.ts): the leader's line morphing into the follower. */}
-          <Choice id="canons" label="CANONS & FUGUES" options={CANONS_SWITCH[lang()] ?? CANONS_SWITCH.en} value={canons} set={(v) => (saveCanonsMode(v), setCanons(v))} />
-          {/* D623 (instruments): the pilot worlds' sound effects (world-sfx.ts), heard only with STAGE FULL; their own off switch. */}
-          <Choice id="world-sounds" label="WORLD SOUNDS" options={SFX_SWITCH[lang()] ?? SFX_SWITCH.en} value={sfx ? "on" : "off"} set={(v) => (setSfxOn(v === "on"), setSfx(v === "on"))} />
-          {/* D265: one look (CLASSIC): the other interfaces withdrawn on play.html. */}
-          {/* D452: the chosen fugue's PISTONS (D420), moved from the pop-up the selection no longer opens: only where its sound has stops. */}
-          {hasStops(presetById(soundNow).id) && (
-            <section className="tb-set-pistons" id="settings-pistons" aria-label={tr("PISTONS")}>
-              <p className="tb-owner-head">
-                {tr("PISTONS")} · {pieceTitle(f.id)}
-              </p>
-              <PistonSettings presetId={presetById(soundNow).id} piece={f.id} />
-            </section>
-          )}
-          <LagSetting lag={lag} setLag={setLag} chip={ensureChip} />
-          {/* D425: the hard tap's calibration (a phone with a motion sensor). */}
-          {platform === "mobile" && MECH.hardTap && <HardTapSetting />}
-          <p className="tg-panel-note">{tr("With headphones on, tap along to the clicks so the music and your taps line up.")}</p>
-          {/* D299: BLUETOOTH MODE explained when on, the clearest sounds, the check, the last Bluetooth delay. */}
-          <BtLite lag={lag} setLag={setLag} chip={ensureChip} on={btLite()} />
-          {/* D380: Android's Chrome: INSTALL while the browser offers it. */}
-          <InstallButton />
-          {full && (
-            // D343: the owner's (unlocked on this device): left in English.
-            <section className="tb-owner-set" id="owner-settings" aria-label="Unlocked">
-              <p className="tb-owner-head">UNLOCKED ON THIS DEVICE</p>
-              {/* D263: the platform, should the guess be wrong (the page reloads in the other's modes). */}
-              <Choice
-                id="lite-platform"
-                label="PLAY ON"
-                options={[["auto", `AUTO · ${detected === "mobile" ? "MOBILE" : "COMPUTER"}`], ["mobile", "MOBILE"], ["computer", "COMPUTER"]]}
-                value={litePlatformPref()}
-                set={(p: PlatformPref) => {
-                  saveLitePlatform(p);
-                  window.location.reload();
-                }}
-              />
-              {/* D1069: TEST SCENES: one tap to a piece, its sound, a voice and a moment worth testing. */}
-              <TestScenes run={runScene} ready={sceneReady} />
-              {/* D1059/D1060: NEW MECHANICS (the strings' bow, MECH.bow), kept on this device, ON by default (the game's); the page reloads. */}
-              <Choice
-                id="new-mechanics"
-                label="NEW MECHANICS"
-                options={[["off", "OFF"], ["on", "ON · STRING CONSORT BOWED"]]}
-                value={newMechStored() ? "on" : "off"}
-                set={(v: "on" | "off") => {
-                  saveNewMech(v === "on");
-                  window.location.reload();
-                }}
-              />
-              {/* D1066: GUITAR HANDS (MECH.guitar), kept on this device, ON by default (the game's); the page reloads. */}
-              <Choice
-                id="guitar-tilt"
-                label="GUITAR HANDS"
-                options={[["off", "OFF"], ["on", "ON · EVERY GUITAR"]]}
-                value={guitarTiltStored() ? "on" : "off"}
-                set={(v: "on" | "off") => {
-                  saveGuitarTilt(v === "on");
-                  window.location.reload();
-                }}
-              />
-              {/* D1158-D1159, D1190: SYNTH & CHIP HANDS (MECH.synth): every player has SWITCHED-ON's, GAME BOY's and TOMITA's; ALL SIX adds round one's CLASSIC CHIP, SID 64 and VOCAL SYNTH (the lab); OFF none; the page reloads. */}
-              <Choice
-                id="synth-hands"
-                label="SYNTH & CHIP HANDS"
-                options={[["off", "OFF"], ["players", "PLAYERS' THREE"], ["all", "ALL SIX (LAB)"]]}
-                value={synthMode()}
-                set={(v: "off" | "players" | "all") => {
-                  saveSynth(v);
-                  window.location.reload();
-                }}
-              />
-              {/* D1193: the ornament slurs and the instruments' own sway, on for every player; the page reloads. */}
-              <Choice
-                id="ornament-slurs"
-                label="ORNAMENT SLURS"
-                options={[["on", "ON"], ["off", "OFF"]]}
-                value={slursStored() ? "on" : "off"}
-                set={(v: "on" | "off") => {
-                  saveSlurs(v === "on");
-                  window.location.reload();
-                }}
-              />
-              {/* D1071: the tilt retired for now (PSYCH's lean and steer, MECH.tilt); kept here for research, OFF by default; the page reloads. */}
-              <Choice
-                id="tilt-research"
-                label="TILT (PARKED)"
-                options={[["off", "OFF"], ["on", "ON · PSYCH LEAN & STEER"]]}
-                value={tiltStored() ? "on" : "off"}
-                set={(v: "on" | "off") => {
-                  saveTilt(v === "on");
-                  window.location.reload();
-                }}
-              />
-              {/* D1083: THE TEMPO MAP (the developer view only, OFF by default; the made-up slowdown of the test fugue, WTC I no. 2, bars 3-6): the page reloads. */}
-              <Choice
-                id="tempomap-dev"
-                label="TEMPO MAP (DEV)"
-                options={[["off", "OFF"], ["on", "ON · TEST FUGUE SLOWS AT BAR 3"]]}
-                value={tempoMapStored() ? "on" : "off"}
-                set={(v: "on" | "off") => {
-                  saveTempoMap(v === "on");
-                  window.location.reload();
-                }}
-              />
-              {/* D327: the tuning, INSTRUMENT DEFAULT first. */}
-              <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow, f.id)} />
-              {/* D317: THE LAB, for the owner only (once opened, or ?lab in the address). */}
-              {labLinkOn() && (
-                <a className="tb-lab-link" id="lab-link" href="./lab.html">
-                  LAB
-                </a>
-              )}
-              <button type="button" id="lock-again" className="tb-lock-again" onClick={() => (setUnlocked(false), window.location.reload())}>
-                LOCK AGAIN · THE FRIENDS' VIEW
-              </button>
-            </section>
-          )}
-          <p className="tb-set-version">
-            <VersionTap className="tb-version-tap">{VERSION}</VersionTap>
-          </p>
-        </Panel>
-      )}
-      {phase.kind === "settings" && !APP.lite && (
-        <Panel title="SETTINGS" close={back}>
-          <Choice id="platform" label="PLAY ON" options={[["auto", `AUTO · ${detected === "mobile" ? "PHONE" : "COMPUTER"}`], ["mobile", "PHONE"], ["computer", "COMPUTER"]]} value={pref} set={setPref} />
-          {menuOf(platform, midi.length > 0).length > 1 && !prelude && (
-            <div className="tg-grid3 tb-modes" role="group" aria-label="Mode">
-              {menuOf(platform, midi.length > 0).map((p) => (
-                <button key={p.id} type="button" id={`proto-${p.id}`} className={p.id === proto.id ? "on" : ""} onClick={() => setPick({ proto: p.id })} aria-pressed={p.id === proto.id}>
-                  {p.name}
-                </button>
-              ))}
-            </div>
-          )}
-          {prelude && <p className="tg-panel-note tb-note">PRELUDE · PLAYED ON HIGHWAY</p>}
-          <ModeHow id={proto.id} scale={scaleOn} />
-          <From f={f} pick={pick} setPick={setPick} from={from} />
-          <SoundFold key={kimiko ? "her" : "all"} value={soundNow} set={setSound} own={kimiko ? undefined : ownSoundFor(f.id)} extra={kimiko ? [] : pieceExtraSounds(f.id)} />
-          {kimiko && <p className="tg-panel-note tb-note">WITH KIMIKO: this sets your voice only; equal temperament at her A.</p>}
-          <TuningSelect value={tuningPref} set={changeTuning} own={resolveTuning("instrument", soundNow, f.id)} />
-          <HeadphonesFold hp={hp} lag={lag} setLag={setLag} chip={ensureChip} />
-          {/* D425: the hard tap's calibration (a phone with a motion sensor). */}
-          {platform === "mobile" && MECH.hardTap && <HardTapSetting />}
-          {platform === "computer" && (
-            <div className="tg-set">
-              <span>MIDI</span>
-              <span className="tg-panel-val">{midi.join(", ") || "NONE FOUND"}</span>
-            </div>
-          )}
-        </Panel>
-      )}
+      {phase.kind === "settings" && APP.lite && settingsScreen({ back, btLite, canons, changeTuning, chip, detected, ensureChip, f, full, lag, lite, platform, runScene, sceneReady, setCanons, setLag, setLite, setSfx, setStageBg, sfx, soundNow, stageBg, tuningPref })}
+      {phase.kind === "settings" && !APP.lite && workshopSettings({ back, changeTuning, detected, ensureChip, f, from, hp, kimiko, lag, midi, pick, platform, pref, prelude, proto, scaleOn, setLag, setPick, setPref, setSound, soundNow, tuningPref })}
       {(phase.kind === "home" || phase.kind === "title") && !asking && !APP.lite && !wheel && (
         <Home
           current={pick.piece}
@@ -2342,63 +1389,7 @@ export function BenchApp() {
       {wheel && !APP.lite && (phase.kind === "home" || phase.kind === "title") && <FuguePicker current={pick.piece} close={() => setWheel(false)} pick={open} paused={phase.kind === "title"} />}
       {/* D308: ⚙ opens over the cards, which stay behind it (not the music box). */}
       {/* D371: on a phone (every device of the friends') the selection screen in three columns (Selection.tsx); the list where unlocked on a computer. */}
-      {APP.lite && platform === "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && (
-        <Selection
-          piece={f.id}
-          current={opened}
-          voice={pick.voice}
-          singing={voicesFrom(f, from)}
-          setVoice={(v) => setPick({ voice: v })}
-          // D376: THE EXPRESSION LAB: a piece chosen opens its card at once (the instrument, the tempo, then PLAY).
-          select={(id) => (stopHearing(), APP.glenn ? open(id) : setPick({ piece: id, share: 0, voice: -1 }))}
-          play={() => (setOpened(f.id), start(true))}
-          {...{ listen: (id?: string) => startListen(id ? { id } : undefined) }}
-          options={() => open(f.id)}
-          open={open}
-          hear={(id) => setPick({ piece: id, share: 0, voice: -1 }, () => setHearing(id))}
-          beaten={lite.beaten}
-          // D382: Book II just earned (every Book I fugue finished): a note on the selection until it is seen.
-          bookTwo={!APP.glenn && bookTwoNews(lite) ? () => setLite(writeLite({ seen: [...readLite().seen, BOOK_TWO_SEEN] })) : undefined}
-          best={lite.best}
-          scores={lite.scores}
-          bestOld={lite.bestOld}
-          scoresOld={lite.scoresOld}
-          soundOf={soundAt}
-          settings={() => setPhase({ kind: "settings" })}
-          setLang={(l: Lang) => (setLang(l), setLite(readLite()))}
-          // D686 (design studio): BASICS v2, the owner's plan, in the old TUTORIAL slot, the developer view only for now; glowing while a beginner (no B or better yet).
-          // D1004 (the owner: "add it to main game for all players"): BASICS in the TUTORIAL slot for everyone; D1005: its
-          // INTERMEDIATE and ADVANCED (under construction) in the developer view only.
-          basics={{ beginner: beginner(lite.best), start: () => basicsAct(0), soon: unlocked() }}
-          // D441, the Glenn pilot: LEARN, Glenn's film of the piece.
-          learn={glennShown() ? (id: string) => (stopHearing(), setFilm(id)) : undefined}
-          // D442, the Glenn pilot: every prelude open, each fugue opened by finishing its prelude.
-          playPiece={APP.glennPilot ? (id: string) => (stopHearing(), begin(id)) : undefined}
-          // D988: PRELUDE | FUGUE in the developer view only, for now.
-          preludes={unlocked()}
-          // D449: HEAR THE SUBJECT inside ABOUT THIS FUGUE, silenced when the box closes.
-          subject={{ play: playSubject, stop: stopHearing }}
-          // D452: HOW TO PLAY, the guide, under SETTINGS.
-          howTo={() => (stopHearing(), setHowTo(true))}
-          // D450: DRUMS on the right column (moved from the pop-up): ON/OFF and the piece's presets.
-          // D453: the whole drum library for this fugue in its sound (HOME first); the quick round HOME and the sound's family; MORE every style.
-          drums={{ on: drumsOn, toggle: () => (setLiteDrums(!drumsOn), setDrumsOn(!drumsOn)), presets: drumMenuFor(f.id, presetById(sound).id), preset: drumPresetOf(f.id, presetById(sound).id), quick: quickDrums(f.id, presetById(sound).id), cycle: () => (cycleDrumPreset(f.id, presetById(sound).id, quickDrums(f.id, presetById(sound).id)), setDrumsOn(true), setDrumTick((t) => t + 1)), choose: (id: string) => (chooseDrumPreset(f.id, id), setDrumsOn(true), setDrumTick((t) => t + 1)) }}
-          // D1223: CLEAR VOICE, on or off for the piece (from three lines).
-          clear={clearKnob}
-          // D458: the chosen fugue's SAVED PERFORMANCES.
-          // D463 (design studio): TEMPO and SOUND on the selection's right column.
-          // D980: a prelude offered at the slow tempo only (I/5, I/21) shows it, fixed; other preludes no TEMPO (D861).
-          tempo={hasTempoRange(f.id) ? { id: f.id, rate, steps: premade && !!stepTempi(f.id), locked: !APP.lite, set: (r) => setTempoRates(saveRate(f.id, r)) } : undefined}
-          sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: ownSoundFor(f.id), ownName: ownSoundFor(f.id) ? presetById(ownSoundFor(f.id)!).name : undefined, set: setSound, band: (sid) => (needsPicker(presetById(sid), f.voices.length, f.id) ? { preset: sid, count: f.voices.length } : null) } : undefined}
-          note={
-            lag !== null && lag > 0.02 ? (
-              <p className="tg-note tb-lag-note sel-lag" id="sel-lag-note">
-                {tr("HEADPHONE DELAY {ms} MS IS ON", { ms: Math.round(lag * 1000) })}
-              </p>
-            ) : undefined
-          }
-        />
-      )}
+      {APP.lite && platform === "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && selectionScreen({ basicsAct, begin, clearKnob, drumsOn, f, from, full, lag, lite, open, opened, pick, playSubject, premade, rate, setDrumsOn, setDrumTick, setFilm, setHearing, setHowTo, setLite, setOpened, setPhase, setPick, setSound, setTempoRates, sound, soundAt, start, startListen, stopHearing })}
       {APP.lite && intro && <Intro begin={introBegin} end={introEnd} />}
       {APP.lite && howTo && <HowTo sound={{ play: playClip, stop: stopHearing }} chip={ensureChip} restore={() => (setPreset(presetById(soundNow).id), prepareSound())} close={() => (stopHearing(), setHowTo(false))} />}
       {film && filmOf(film) && (
@@ -2408,47 +1399,7 @@ export function BenchApp() {
       )}
       {APP.lite && platform !== "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && <LiteGrid soundOf={soundAt} beaten={lite.beaten} best={lite.best} scores={lite.scores} bestOld={lite.bestOld} scoresOld={lite.scoresOld} current={opened && pick.piece} open={open} hear={(id) => setPick({ piece: id, share: 0, voice: -1 }, () => setHearing(id))} settings={() => setPhase({ kind: "settings" })} setLang={(l: Lang) => (setLang(l), setLite(readLite()))} />}
       {APP.lite && hearing && phase.kind === "home" && <HearSubject id={hearing} play={playSubject} stop={stopHearing} close={() => setHearing(null)} />}
-      {phase.kind === "title" && (
-        <PlayPop id={f.id} voice={pick.voice} singing={voicesFrom(f, from)} setVoice={(v) => setPick({ voice: v })} play={() => start()} {...{ listen: () => startListen() }} close={home} rules={RULE_LEVELS[proto.id]} {...(APP.lite ? { sound, setSound, tuning: tuningShort(tuning), plain: !full } : {})} learn={APP.dev && TRACKS[platform].some((l) => l.mode === proto.id) ? () => setPhase({ kind: "lessons", focus: proto.id }) : undefined}>
-          {/* D420: what each thumb piston holds (the single stops, TUTTI, ROOM, the pedal's 16′), set before the run. */}
-          {hasStops(presetById(soundNow).id) && !lesson && <PistonSettings presetId={presetById(soundNow).id} piece={f.id} />}
-          {opensTempo(f.id) && !lesson && (
-            // D1480: the card's TEMPO slider, here too (D351's one button cycling three steps before).
-            <div id="pop-tempo" className="tb-pop-tempo-bar">
-              <TempoBar id={f.id} rate={rate} steps={premade && !!stepTempi(f.id)} set={(r) => setTempoRates(saveRate(f.id, r))} />
-            </div>
-          )}
-          {clearKnob && !kimiko && !lesson && (
-            // D1223: CLEAR VOICE before the run (MORE BACH's pieces: the Mass's choruses), TEMPO's dress; also in the pause.
-            <button type="button" id="pop-clear" className={`tb-pop-tempo tb-pop-clear${clearKnob.on ? " on" : ""}`} role="switch" aria-checked={clearKnob.on} aria-label={`${tr("CLEAR VOICE")}: ${clearKnob.on ? tr("ON") : tr("OFF")}`} onClick={clearKnob.toggle}>
-              <span className="tb-pop-tempo-k">{tr("CLEAR VOICE")}</span> <b>{clearKnob.on ? tr("ON") : tr("OFF")}</b>
-            </button>
-          )}
-          {APP.lite && !lesson && (() => {
-            // D1115: the hymn first: an Orgelbüchlein prelude's plain hymn in CHORALES, and the hymn's prelude back.
-            const link = hymnLink(f.id, liteExtra);
-            return link ? (
-              <button type="button" id="pop-hymn" className="tb-pop-help tb-pop-hymn" onClick={() => open(link.to)}>
-                ♪ {tr(link.kind === "hymn" ? "THE HYMN FIRST" : "ITS ORGAN PRELUDE")} · {popTitle(link.to)}
-              </button>
-            ) : null;
-          })()}
-          {herHere && <HerSwitch pick={pick} setPick={setPick} />}
-          {kimiko && <p className="tg-card-sub tb-her">{herLine(hm ? herState(hm) : null)}</p>}
-          {kimiko && <p className="tg-card-sub tb-her-credit">{HER_CREDIT}</p>}
-          {note && <p className="tg-note">{note}</p>}
-          {lag !== null && lag > 0.02 && (
-            // D260: a delay in force is never hidden: shown where the game is started, with a way out.
-            <p className="tg-note tb-lag-note" id="lag-note">
-              {tr("HEADPHONE DELAY {ms} MS IS ON", { ms: Math.round(lag * 1000) })}
-              {(APP.lite ? btLite() : hp.btFor(lag)) ? ` · ${tr("BLUETOOTH MODE")}` : ""} ·{" "}
-              <button type="button" id="lag-off" className="tg-link" onClick={() => setLag(null)}>
-                {tr("TURN OFF")}
-              </button>
-            </p>
-          )}
-        </PlayPop>
-      )}
+      {phase.kind === "title" && titleCard({ btLite, clearKnob, f, from, full, herHere, hm, home, hp, kimiko, lag, lesson, note, open, opensTempo, pick, platform, premade, proto, rate, setLag, setPhase, setPick, setSound, setTempoRates, sound, soundNow, start, startListen, tuning })}
       {phase.kind === "achievements" && <Achievements close={back} tab={phase.fresh?.length ? "feats" : "seals"} fresh={phase.fresh} />}
       {phase.kind === "lessons" && <LessonMap platform={platform} focus={phase.focus} play={beginLesson} close={back} />}
       {asking && (
@@ -2474,150 +1425,4 @@ export function BenchApp() {
       </div>
     </div>
   );
-}
-
-/**
- * D369: the voice legend (the owner: "we can do better than 'MÃO DIREITO · VOCÊ · MÃO ESQUERDA' … not
- * obvious whether 'VOCÊ' is attached to the right or left"): the player's voice first, unmistakable, a chip
- * of its own with the voice's colour block ("VOCÊ: MÃO ESQUERDA"); the others after it, dimmer, each with
- * its colour. Room above the capitals for their accents (MÃO, VOCÊ: the tilde is never clipped).
- * D371 (Mario and Luigi's report, 8 A): the chip FILLED with the voice's colour, its name inside in dark
- * ink ("VOCÊ · SOPRANO"; two voices played: the chip split between their colours). `names` as shown
- * (partKey: an Invention's Upper and Lower).
- */
-export function VoiceLegend({ names, played, ink, alone = false, families }: { names: string[]; played: number[]; ink: (i: number) => string; alone?: boolean; families?: Family[] }) {
-  const mine = played.filter((i) => i < names.length);
-  // D402: the tutorial before 1.5: your voice's label alone (the others named once another voice plays).
-  const others = alone ? [] : names.map((_, i) => i).filter((i) => !mine.includes(i));
-  // D1096: a big chorus (ten lines or more): the sung voices and the continuo one by one, the instruments by group (families.ts legendGroups), so that it fits two lines.
-  const groups = bigLegend(names, families, names.map((_, i) => ink(i)), (i) => others.includes(i));
-  const fill = mine.length > 1 ? `linear-gradient(90deg, ${mine.map((i, k) => `${ink(i)} ${(100 * k) / mine.length}% ${(100 * (k + 1)) / mine.length}%`).join(", ")})` : ink(mine[0] ?? 0);
-  return (
-    <>
-      <span className="tb-you-chip" id="legend-you" style={{ background: fill, borderColor: ink(mine[0] ?? 0) }}>
-        {/* D691: a voice with no name (BASICS's exercises): YOU alone, not "YOU · YOU". */}
-        <span>{mine.some((i) => names[i]) ? tr("YOU · {voice}", { voice: mine.filter((i) => names[i]).map((i) => voiceName(names[i])).join(" + ") }) : tr("YOU")}</span>
-      </span>
-      {groups
-        ? groups.map((g) => (
-            <span key={g.voices[0]} className="tb-legend-other" style={{ color: g.ink, opacity: 0.6 }}>
-              {g.swatches ? null : "■ "}
-              {g.swatches ? <span style={{ color: "#ecead9" }}>{g.label}</span> : g.group ? g.label : voiceName(names[g.voices[0]])}
-              {/* D1100: a choir named as one (the Osanna's): its singers' colours after it. */}
-              {g.swatches?.map((c, k) => (
-                <span key={k} style={{ color: c }}> ■</span>
-              ))}
-            </span>
-          ))
-        : others.map((i) => (
-            <span key={names[i]} className="tb-legend-other" style={{ color: ink(i), opacity: 0.6 }}>
-              ■ {voiceName(names[i])}
-            </span>
-          ))}
-    </>
-  );
-}
-
-/**
- * D469 (design studio; the owner: the fugue's title in the box's top bar during play): the fugue's name before its
- * formal title ("THE IMP · FUGUE 2 IN C MINOR"); the map that ran through it now stands at the left bar's foot.
- */
-function liteTitle(f: TouchFugue): string {
-  const title = barTitle(f);
-  const formal = lang() === "en" || f.collection ? title.toUpperCase() : pieceName(f.kind, f.key, f.number);
-  // D980: a ready prelude by its world's name too (THE SPARROW · PRELUDE 9 IN E MAJOR).
-  const name = f.kind === "fugue" ? fugueName(f.id, lang()) : preludeReady(f.id) ? fugueName(fugueOfPrelude(f.id), lang()) : null;
-  return name ? `${name.toUpperCase()} · ${formal}` : formal;
-}
-/** D462: the words of Settings' STAGE switch (the fugue's world behind the box). */
-const STAGE_SWITCH: Record<string, ["full" | "quiet" | "off", string][]> = {
-  en: [["full", "FULL"], ["quiet", "QUIET"], ["off", "OFF"]],
-  pt: [["full", "CHEIO"], ["quiet", "DISCRETO"], ["off", "DESLIGADO"]],
-  es: [["full", "COMPLETO"], ["quiet", "DISCRETO"], ["off", "APAGADO"]],
-};
-/** D970, D972: the words of Settings' CANONS & FUGUES switch (canons and fugues: masculine plural in Portuguese and Spanish, the mixed pair). */
-const CANONS_SWITCH: Record<string, ["morph" | "off", string][]> = {
-  en: [["morph", "MORPH"], ["off", "OFF"]],
-  pt: [["morph", "ANIMADOS"], ["off", "DESLIGADOS"]],
-  es: [["morph", "ANIMADOS"], ["off", "APAGADOS"]],
-};
-/** D623: the words of Settings' WORLD SOUNDS switch (the sounds, masculine plural in Portuguese and Spanish). */
-const SFX_SWITCH: Record<string, ["on" | "off", string][]> = {
-  en: [["on", "ON"], ["off", "OFF"]],
-  pt: [["on", "LIGADOS"], ["off", "DESLIGADOS"]],
-  es: [["on", "ACTIVADOS"], ["off", "DESACTIVADOS"]],
-};
-/** D239: the bench's modes whose first-game rule has been played past. */
-const HINTS_KEY = "tb-hints-v1";
-/** D317: the lab's link in ⚙: where the lab has been opened on this device (`tb-lab`), or `?lab` is in the address (kept from then on). */
-function labLinkOn(): boolean {
-  try {
-    if (new URLSearchParams(location.search).has("lab")) localStorage.setItem("tb-lab", "1");
-    return localStorage.getItem("tb-lab") === "1";
-  } catch {
-    return false;
-  }
-}
-/** D216, KIMIKO: the credit, on the title card and the result. */
-const HER_CREDIT = "KIMIKO ISHIZAKA, THE OPEN WELL-TEMPERED CLAVIER (2015), CC0";
-/** D216: KIMIKO's title-card line (null: no recording of this piece). */
-function herLine(state: "none" | "loading" | "ready" | "failed" | null): string {
-  if (state === null) return "NO RECORDING OF THIS PIECE";
-  if (state === "failed") return "HER RECORDING CANNOT BE REACHED · TAP TO TRY AGAIN";
-  if (state === "ready") return "♪ READY · HER TEMPO, HER A";
-  return "LOADING HER RECORDING…";
-}
-
-/** D219: WITH KIMIKO ISHIZAKA (D233: once unlocked; where her recording exists), and then YOUR VOICE. */
-function HerSwitch({ pick, setPick }: { pick: Pick; setPick: (p: Partial<Pick>) => void }) {
-  return (
-    <>
-      <Choice id="her" label="WITH KIMIKO ISHIZAKA" options={[["on", "ON"], ["off", "OFF"]]} value={pick.her ? "on" : "off"} set={(v) => setPick({ her: v === "on" })} />
-      {pick.her && <Choice id="mine" label="YOUR VOICE" options={[["on", "ON"], ["soft", "SOFT"], ["off", "OFF"]]} value={pick.mine} set={(mine) => setPick({ mine })} />}
-    </>
-  );
-}
-
-function From({ f, pick, setPick, from }: { f: TouchFugue; pick: Pick; setPick: (p: Partial<Pick>) => void; from: number }) {
-  return (
-    <label className="tg-from">
-      <span>
-        PRACTICE FROM {Math.round(pick.share * 100)}% · BAR {barAt(f, from)}
-      </span>
-      <input type="range" id="from" min={0} max={99} step={1} value={Math.round(pick.share * 100)} onChange={(e) => setPick({ share: Number(e.target.value) / 100 })} />
-    </label>
-  );
-}
-
-/**
- * The design study's `&auto=1` (screenshots only): the voice plays itself on the bars, each note touched
- * at its row as it comes and let go near its end.
- */
-function autoplay(g: ProtoGame, st: { id: number; held: { id: number; end: number } | null; last: number; shake?: { id: number; until: number; k: number; legs: number; x: number; y: number; w: number; h: number; side: "left" | "right" } }) {
-  const area = document.querySelector(".tg-play")?.getBoundingClientRect();
-  if (!g.rows || !area) return;
-  const ts = performance.now();
-  // D353: a written ornament shaken as the contour reader reads it (small, quick legs; a trill through 60% of its note).
-  const sh = st.shake;
-  if (sh && st.held?.id === sh.id && g.now < sh.until && sh.k < sh.legs) {
-    sh.k++;
-    g.move(sh.id, { side: sh.side, x: sh.x, y: sh.y + (sh.k % 2 ? 5 : 0), w: sh.w, h: sh.h }, ts);
-  }
-  if (st.held && g.now >= st.held.end) {
-    g.up(st.held.id, ts);
-    st.held = null;
-  }
-  const i = g.next();
-  if (i < 0 || i === st.last) return;
-  const n = g.notes[i];
-  if (g.now < n.on) return;
-  if (st.held) g.up(st.held.id, ts);
-  st.last = i;
-  st.id++;
-  const side = st.id % 2 ? "left" : "right";
-  const c = { side, x: st.id % 2 ? 20 : area.width - 20, y: g.rows.yOf(n.step), w: area.width, h: area.height } as const;
-  g.down(st.id, c, ts);
-  st.held = { id: st.id, end: n.on + n.dur * 0.85 };
-  const orn = g.shakeAt(0, i);
-  if (orn) st.shake = { id: st.id, until: n.on + n.dur * 0.6, k: 0, legs: orn.kind === "trill" ? 999 : 2, x: c.x, y: c.y, w: c.w, h: c.h, side };
 }

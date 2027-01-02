@@ -8,6 +8,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -89,5 +90,5 @@ test("D450: DRUMS on the right column: ON/OFF; the piece's presets cycled, kept,
   // D453: the style's name (no count: the round is HOME and the sound's family, MORE every style).
   // D940: without a grid (no `choose`) the style's knob still cycles.
   assert.match(three, /id="sel-drums-preset"[^>]*>.*STYLE.*SWING ↻/s);
-  assert.doesNotMatch(src("src/bench/BenchApp.tsx"), /<LiteDrumsSwitch/, "moved, not doubled");
+  assert.doesNotMatch(benchSource(), /<LiteDrumsSwitch/, "moved, not doubled");
 });

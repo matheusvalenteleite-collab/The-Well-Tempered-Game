@@ -14,6 +14,7 @@ import { bowedNow } from "../src/bench/bowing.ts";
 import { BOWED_PRESETS } from "../src/bench/bowing.ts";
 
 import { forceUnlocked } from "../src/bench/unlock.ts";
+import { benchSource } from "./bench-src.ts";
 
 const P = "wtc1f02";
 // D1373: DDSP STRINGS and its twin are the developer view's now: these checks run on an unlocked device (a player's is in d1373-developer-only.test.ts).
@@ -76,6 +77,6 @@ test("D1381: the game's gate: DDSP STRINGS + YOU's player line is live, DDSP STR
   assert.equal(playsPreparedLine(P, "ddspYou"), false, "YOU: no PreparedLine, the live instrument");
   assert.equal(playsPreparedLine(P, "stringConsort"), false);
   assert.equal(playsPreparedLine("wtc1f01", "popChoir"), true);
-  const src = readFileSync("src/bench/BenchApp.tsx", "utf8");
+  const src = benchSource();
   assert.match(src, /buf\.skip !== null && playsPreparedLine\(f\.id, presetById\(soundNow\)\.id\)\) g\.prepLine = new PreparedLine/, "BenchApp gates the prepared line by the sound");
 });

@@ -9,6 +9,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chipSource } from "./chip-src.ts";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -186,7 +187,7 @@ test("D935: the alternatives are Bach's same line (render-only), each a differen
     const dbl = m.introNotes(v).filter((x) => x.double);
     if (v.double) assert.deepEqual(dbl.map((x) => x.midi - v.double!.octave), want, `${name}: its doubling the same line`);
   }
-  assert.ok(!src("src/bench/BenchApp.tsx").includes("INTRO_VARIANTS"));
+  assert.ok(!benchSource().includes("INTRO_VARIANTS"));
 });
 
 test("D935: the picture on the notes as heard: each image on B, A, C, H (not a fixed beat), the cross-fade from the D", async () => {
@@ -198,6 +199,6 @@ test("D935: the picture on the notes as heard: each image on B, A, C, H (not a f
   for (const k of [2, 3, 4]) assert.match(intro, new RegExp(`\\["--n${k}" as string\\]: \`\\$\\{INTRO_ONSETS_S\\[${k - 1}\\]\\}s\``));
   const css = src("src/bench/selection.css");
   for (const k of [2, 3, 4]) assert.match(css, new RegExp(`\\.tb-intro-n${k} \\{ animation-delay: var\\(--n${k}`));
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /return introPlaying\.current\.t0 - ch\.ctx\.currentTime \+ \(ch\.lag \?\? 0\);/, "the picture waits for the first note, the breath included");
 });

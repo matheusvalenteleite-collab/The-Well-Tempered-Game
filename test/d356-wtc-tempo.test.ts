@@ -5,6 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { benchSource } from "./bench-src.ts";
 
 const g0 = globalThis as unknown as Record<string, unknown>;
 const store = new Map<string, string>();
@@ -37,7 +38,7 @@ test("D356, D434: the sounds: every step the fugue's own (the owner: \"keep each
   assert.equal((steps as Record<string, unknown>).stepSound, undefined);
   assert.equal((steps as Record<string, unknown>).WTC_SOUND_ELSE, undefined);
   for (const id of FUGUES) assert.ok(PRESETS.some((x) => x.id === PIECE_SOUND[id]), `${id}: ${PIECE_SOUND[id]} a player's sound`);
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   // D438: D434's one sound at every step, with D463's friends' choice once the fugue is unlocked (soundUnlocked).
   assert.match(app, /const mine = full \? chosen : Object\.fromEntries\(Object\.entries\(chosen\)\.filter\(\(\[p\]\) => soundUnlocked\(p, lite\)\)\);\s*return soundFor\(id, mine, DEFAULT_SOUND\);/);
 });
@@ -90,7 +91,7 @@ test("D356: a SLOW run is kept apart (never replaces the A nor the best score); 
   assert.ok(lite.readLite().beaten.includes("wtc1f02"));
   assert.equal(lite.readLite().best.wtc1f02, undefined);
   // The page: SLOW on a WTC fugue goes apart, any other run as before; the tempo on the result; the hint, translated.
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /const apart = keptApart\(isWtcFugue\(f\.id\), shareOfNormal\(f\.id, playedRate\)\);/);
   assert.match(app, /recordLite\(f\.id, r\.failedBar !== null, platform === "mobile", apart \? undefined : r\.grade\)/);
   assert.match(app, /apart \? recordLiteSlow\(f\.id, r\.grade, r\.sheet\.final\) : recordLiteBest\(f\.id, r\.sheet\.final, played\[0\] \?\? voice\)/);

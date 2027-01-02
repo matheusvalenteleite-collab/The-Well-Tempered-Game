@@ -13,6 +13,7 @@ import { PT } from "../src/i18n/pt.ts";
 import { ES } from "../src/i18n/es.ts";
 import { BAND_ENTRY_DB, PLAYER_ENTRY_DB } from "../src/touch/player-lift.ts";
 import { gameSource } from "./game-src.ts";
+import { benchSource } from "./bench-src.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const src = (p: string) => readFileSync(join(root, p), "utf8");
@@ -29,7 +30,7 @@ test("D496: no OBBLIGATO in the game's code: its modules gone, no offer, boost, 
   assert.doesNotMatch(g, /\boffer\b\s*:/, "no offer on the game");
   assert.doesNotMatch(g, /obbStep|obbFx|obbPlans|obbGrade/);
   assert.doesNotMatch(src("src/bench/protos.ts"), /obbligato\?|obbRng/);
-  assert.doesNotMatch(src("src/bench/BenchApp.tsx"), /obbligato: true/);
+  assert.doesNotMatch(benchSource(), /obbligato: true/);
 });
 
 test("D496: the foot measures only what covers it (the legend, the stops): no invisible slot", () => {

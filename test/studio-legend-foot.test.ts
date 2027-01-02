@@ -6,6 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ladderHeight, ladderRows } from "../src/touch/box-zoom.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -21,7 +22,7 @@ test("D473: MusicBox measures what lies over the foot; the drawing and the touch
   const mb = src("src/touch/MusicBox.tsx");
   assert.match(mb, /const FOOT_OVER = "\.tg-legend, \.tb-stops-side";/);
   assert.match(mb, /ladderHeight\(cssH, floorOf\(cssH, fr\.floor \?\? 0, fr\.foot \?\? 0\)\)/);
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /const fl = floorOf\(r\.height, boxFloor\);/);
   assert.match(app, /ladderGeometry\(zv\.lo, zv\.hi, r\.height, fl, zv\.from, zv\.mix\)/);
   assert.doesNotMatch(app, /tb-obbligato-slot/);

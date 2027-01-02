@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gameSource } from "./game-src.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -29,7 +30,7 @@ test("slides drawn in the box: from the note slid from, or from a slide-in's sta
 });
 
 test("the title bar: the fugue's name before its title; the map in the music box's foot (D651)", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /return name \? `\$\{name\.toUpperCase\(\)\} · \$\{formal\}` : formal;/);
   // D651: off the left bar, a strip over the voice legend (LegendMap.tsx).
   assert.ok(!src("src/bench/paint-proto.ts").includes("buildMap("));
@@ -38,7 +39,7 @@ test("the title bar: the fugue's name before its title; the map in the music box
 });
 
 test("no legend, no instructions at a game's start (the tutorial keeps them; the gloss stays)", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /glossOnly \/>/);
   assert.match(app, /\{hintLine && \(layout !== "bars" \|\| revealPlan\)/);
   assert.match(src("src/bench/SideNotes.tsx"), /if \(glossOnly\) return whole \?/);

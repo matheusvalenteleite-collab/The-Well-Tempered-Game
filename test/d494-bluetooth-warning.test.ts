@@ -14,6 +14,7 @@ import { ProtoGame } from "../src/bench/proto-game.ts";
 import { protoById } from "../src/bench/protos.ts";
 import { btAuto, btOn, btSeen, btWarnGate, latencyOf } from "../src/touch/headphones.ts";
 import { chipSource } from "./chip-src.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const AIRPODS = 0.18;
@@ -100,7 +101,7 @@ test("D494 (the owner's report): Bluetooth detected, then calibrated to wired 0 
 });
 
 test("D494: play.html wires the warning before PLAY and the TUTORIAL; nothing is restored or retuned by itself", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /if \(!warned && warnFirst\(\(\) => start\(true, true\)\)\) return;/, "PLAY, CONTINUE, NEXT");
   // D1050: THE MANUAL (the TUTORIAL it warned before) deleted.
   assert.match(app, /<BtWarn/);

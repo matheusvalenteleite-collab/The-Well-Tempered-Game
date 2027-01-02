@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { fugueById, loadExtras } from "../src/touch/fugue.ts";
 import { CANONS, echoPairs } from "../src/touch/canon-echo.ts";
 import { ribbonShapes, unitOf, canonsMode } from "../src/touch/canon-ribbon.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const IDS = ["bwv988-03", "bwv988-06", "bwv988-09", "bwv988-12", "bwv988-15", "bwv988-18", "bwv988-21", "bwv988-24", "bwv988-27", "bwv773", "bwv779"];
@@ -77,7 +78,7 @@ test("drawing only, under the notes, no canvas blur; ⚙ CANONS: MORPH by defaul
   assert.ok(!/shadowBlur|filter\s*=/.test(e));
   assert.ok(!/score|grade|"hit"|"miss"/.test(e));
   assert.equal(canonsMode(), "morph");
-  const b = src("src/bench/BenchApp.tsx");
+  const b = benchSource();
   assert.match(b, /<Choice id="canons" label="CANONS & FUGUES"/);
   for (const l of ["pt", "es"]) assert.match(src(`src/i18n/${l}.ts`), /CANONS: "/);
 });

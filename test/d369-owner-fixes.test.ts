@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -33,7 +34,7 @@ test("D369 (2): play.html sideways only: the turn screen over everything, the ru
   assert.match(sw, /UPRIGHT_QUERY = "\(orientation: portrait\) and \(pointer: coarse\)"/);
   assert.match(sw, /lock\?\.\("landscape"\)\.catch/);
   assert.match(sw, /requestFullscreen/);
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /if \(q\.matches && APP\.lite\) \{\s*pauseNow\(true\);/);
   const man = JSON.parse(src("public/play-app/manifest.webmanifest"));
   assert.equal(man.orientation, "landscape");
@@ -58,7 +59,7 @@ test("D369 (4): on the two bars the stops leave the title bar for the bars' feet
   assert.deepEqual([...left.matchAll(/id="piston-left-([IV]+)"/g)].map((m) => m[1]), ["I", "II", "III"]);
   assert.deepEqual([...right.matchAll(/id="piston-right-([IV]+)"/g)].map((m) => m[1]), ["I", "II", "III"]);
   assert.doesNotMatch(html, /id="stop-/);
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /\{stopsOn && layout === "bars" && playing && <RegistrationStops sides /);
   const css = src("src/bench/bench.css");
   // D471: back at the bars' feet (D469's move undone), each name fitting inside its piston.
@@ -72,7 +73,7 @@ test("D369 (5): the voice legend: the player's voice a chip of its own (VOCÊ: M
   const React = await import("react");
   const { renderToStaticMarkup } = await import("react-dom/server");
   const i18n = await import("../src/i18n/index.ts");
-  const { VoiceLegend } = await import("../src/bench/BenchApp.tsx");
+  const { VoiceLegend } = await import("../src/bench/main-screen/VoiceLegend.tsx");
   i18n.setLang("pt");
   const html = renderToStaticMarkup(React.createElement(VoiceLegend, { names: ["Right hand", "Left hand"], played: [1], ink: (i: number) => (i ? "#0f0" : "#00f") }));
   i18n.setLang("en");
@@ -110,7 +111,7 @@ test("D369 (7), as D454 left it: the voice offered first is the fugue's easiest,
     assert.equal(liteVoice(f, s, false), other, `${id}: unfinished: the last played too (D454)`);
   }
   store.clear();
-  assert.match(src("src/bench/BenchApp.tsx"), /APP\.lite \? liteVoice\(f, singing, readLite\(\)\.beaten\.includes\(f\.id\)\)/);
+  assert.match(benchSource(), /APP\.lite \? liteVoice\(f, singing, readLite\(\)\.beaten\.includes\(f\.id\)\)/);
 });
 
 test("D369 (8): fast runs a little stricter (own rule share, own thumb only), in the Lab; the owner's logs: run notes wrong 8.4% → 12.9% (strict 16.8%)", async () => {

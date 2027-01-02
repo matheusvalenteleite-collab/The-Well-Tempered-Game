@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { entryMarks, type Span } from "../src/touch/box-fx.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -58,7 +59,7 @@ test("the box runs under the bars with the time scale and play line of the part 
   assert.match(box, /const t0 = fr\.now - PLAYHEAD \* vis - \(cl \/ wi\) \* vis;/);
   assert.match(src("src/bench/bench.css"), /\.tb-bars \.tg-box-wide \.tg-roll \{ margin: 0 calc\(-100% \* var\(--tb-bar\) \/ \(1 - 2 \* var\(--tb-bar\)\)\); pointer-events: none; \}/);
   // The judging geometry and the hint read the roll between the bars, as the box draws it.
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.ok(!app.includes('document.querySelector(".tg-roll")'));
   assert.ok(!src("src/workshop/lab/LabApp.tsx").includes('document.querySelector(".tg-roll")'));
   const veil = Number(/const BAR_VEIL = ([\d.]+);/.exec(src("src/bench/paint-proto.ts"))?.[1]);

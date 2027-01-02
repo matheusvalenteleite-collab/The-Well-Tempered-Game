@@ -5,6 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { benchSource } from "./bench-src.ts";
 
 const g0 = globalThis as unknown as Record<string, unknown>;
 const store = new Map<string, string>();
@@ -81,7 +82,7 @@ test("D1480: the 85% rule: a WTC fugue under 85% of the centre is kept apart, fr
   // 85% is exact however the tempo rounds: the rate decides, not the whole-number tempo
   const c = R.rangeOf("wtc1f01").centre;
   assert.equal(R.keptApart(true, R.rateOfBpm(c, R.bpmAtRate(c, 0.85))), R.rateOfBpm(c, R.bpmAtRate(c, 0.85)) < 0.85);
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /const apart = keptApart\(isWtcFugue\(f\.id\), shareOfNormal\(f\.id, playedRate\)\);/);
 });
 
@@ -116,7 +117,7 @@ test("D1480: pre-made sounds keep SLOW · NORMAL · FAST: the nearest step to an
   for (const w of ["slow", "default", "fast"] as const) assert.equal(R.nearestStep(id, c, Math.round((st[w] / c) * 100) / 100).bpm, st[w], w);
   // a piece with no steps (a prelude) stays at the centre
   assert.equal(R.nearestStep("wtc1p01", tempoOf("wtc1p01"), 1.4).bpm, tempoOf("wtc1p01"));
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /const premade = !run && usesSteps\(sound\);/);
 });
 

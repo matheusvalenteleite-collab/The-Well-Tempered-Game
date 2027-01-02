@@ -18,6 +18,7 @@ import { EXERCISES } from "../src/bench/basics/exercises.ts";
 import { BASICS_PT } from "../src/i18n/basics-pt.ts";
 import { BASICS_ES } from "../src/i18n/basics-es.ts";
 import { fakeChip, ROWS } from "./d342-sim.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -127,13 +128,13 @@ test("every line and label in Portuguese and Spanish; the developer view only; n
     for (const s of [a.title, a.glenn, ...a.stages.map((x) => x.hint), ...a.stages.flatMap((x) => (x.cue ? [x.cue.text] : []))]) assert.ok(BASICS_PT[s] && BASICS_ES[s], s);
   }
   for (const w of ["CONTINUE", "I KNOW THIS", "TO THE GAME", "LIFT"]) assert.ok(BASICS_PT[w] && BASICS_ES[w], w);
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /basics=\{\{ beginner: beginner\(lite\.best\), start: \(\) => basicsAct\(0\), soon: unlocked\(\) \}\}/); // D1004: for every player
   assert.doesNotMatch(app, /GlennPiano|BASICS_FLOOR|SURPRISE_SOUNDS/);
 });
 
 test("D691: the review's fixes: no verdict words, YOU alone in the legend, exactly two labelled arrows after a miss", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /const BASICS_DRESS: readonly string\[\] = \["voices", "bar", "marks", "subjects"\];/);
   assert.match(app, /names\[i\]\) \? tr\("YOU · \{voice\}"/);
   for (const f of EXERCISES) assert.deepEqual(f.voiceNames, [""]);

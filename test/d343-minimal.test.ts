@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -80,7 +81,7 @@ test("D343: the first screen: SETTINGS labelled, EN · PT · ES at hand, the tut
   assert.match(html, /id="bwv-wtc1f01"[^>]*>\s*BWV(<!-- -->)? (<!-- -->)?846</, "D1975: the BWV number shown on the card");
   assert.equal(html.match(/class="tb-lite-bwv"/g)?.length, 24, "one on each of Book I's 24 cards");
   assert.equal(html.match(/class="tb-lite-card/g)?.length, 25, "the tutorial and Book I's 24 fugues");
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.doesNotMatch(app, /ToolsButton|ToolsPanel|toolsOpen/, "D1975: the TOOLS panel is retired");
 });
 
@@ -103,7 +104,7 @@ test("D343: the pop-up for the friends: the piece's name, the voice, PLAY; no BW
 });
 
 test("D343: settings: the language first, named in its own tongue; the owner's items and LOCK AGAIN only unlocked; the version last, tappable", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   const lite = app.slice(app.indexOf('<Panel title="SETTINGS" close={back} className="tb-lite-settings">'), app.indexOf('{phase.kind === "settings" && !APP.lite && ('));
   const order = ['id={`lang-${l}`}', 'id="volume"', "<LagSetting", "{full && (", 'id="lite-platform"', "<TuningSelect", 'id="lock-again"', "<VersionTap"].map((s) => lite.indexOf(s));
   assert.ok(order.every((i) => i >= 0), String(order));

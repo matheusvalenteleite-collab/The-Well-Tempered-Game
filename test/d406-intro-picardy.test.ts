@@ -9,6 +9,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -74,7 +75,7 @@ test("D406: the title page cross-fades on the D; BenchApp plays the intro on its
   const intro = src("src/bench/Intro.tsx");
   assert.match(intro, /\["--resolve" as string\]: `\$\{INTRO_RESOLVE_S\}s`/);
   assert.match(intro, /if \(stage !== "touch"\) return finish\(true\);/);
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /setPreset\(INTRO_PRESET\)/);
   assert.match(app, /if \(skipped\) introPlaying\.current\?\.fadeOut\(\);/);
 });

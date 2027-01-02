@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -21,7 +22,7 @@ test("D452: no text enlarged by iOS; no OPTIONS link; HOW TO PLAY under SETTINGS
   const html = renderToStaticMarkup(createElement(Selection, { piece: "wtc1f04", current: "wtc1f04", voice: 1, singing: [0, 1, 2, 3, 4], setVoice: () => {}, select: () => {}, play: () => {}, options: () => {}, open: () => {}, hear: () => {}, settings: () => {}, howTo: () => {}, beaten: [] }));
   assert.doesNotMatch(html, /id="sel-options"/);
   assert.match(html, /id="lite-settings".*id="lite-howto"/s, "HOW TO PLAY after SETTINGS");
-  assert.match(src("src/bench/BenchApp.tsx"), /id="settings-pistons"/);
+  assert.match(benchSource(), /id="settings-pistons"/);
 });
 
 test("D452 (D920): the guide: every word in three languages; every example real bars, its flags the experts' entries", async () => {

@@ -42,6 +42,7 @@ import {
   type Registration,
 } from "../src/touch/registration.ts";
 import { setColours } from "../src/touch/colour.ts";
+import { benchSource } from "./bench-src.ts";
 
 register("./tsx-hooks.mjs", import.meta.url);
 
@@ -262,7 +263,7 @@ test("D420: the pistons act at touch-down (a tap while the other thumb holds a n
   assert.match(s, /onPointerDown=\{\(e: ReactPointerEvent\) => \{\s*if \(!actsOn\("pointerdown", 0, e\.button\)\) return;\s*e\.preventDefault\(\);\s*press\(i\);/);
   assert.match(s, /onClick=\{\(e: ReactMouseEvent\) => actsOn\("click", e\.detail\) && press\(i\)\}/);
   // The pop-up holds the single stops; the game's PlayPop shows it for the two instruments.
-  assert.match(src("src/bench/BenchApp.tsx"), /<PistonSettings presetId=\{presetById\(soundNow\)\.id\} piece=\{f\.id\} \/>/);
+  assert.match(benchSource(), /<PistonSettings presetId=\{presetById\(soundNow\)\.id\} piece=\{f\.id\} \/>/);
   for (const f of ["src/i18n/pt.ts", "src/i18n/es.ts"]) {
     const d = src(f);
     for (const k of ["PISTONS", "PISTON", "FLUTES", "PRINCIPALS", "PLENUM", "DEFAULTS"]) assert.match(d, new RegExp(`\\n  ${k}: "`), `${f} ${k}`);

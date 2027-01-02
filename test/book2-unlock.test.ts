@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { BOOK_ONE_FUGUES, bookTwoEarned, bookTwoNews, bookTwoOpen, LITE_KEY, liteNextOrder, liteTabs, writeLite } from "../src/bench/lite.ts";
 import { setUnlocked, UNLOCK_KEY } from "../src/bench/unlock.ts";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -48,7 +49,7 @@ test("D382: the selection shows the note and play.html lets Book II's fugues be 
   const sel = src("src/bench/Selection.tsx");
   assert.match(sel, /id="book2-news"/);
   assert.match(sel, /BOOK II UNLOCKED!/);
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /\/\^wtc2f\\d\\d\$\/\.test\(pair\) && bookTwoOpen\(\)/);
   for (const d of ["pt", "es"]) {
     const dict = src(`src/i18n/${d}.ts`);

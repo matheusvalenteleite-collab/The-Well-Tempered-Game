@@ -12,6 +12,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { FakeNode, installFakeAudio } from "./fake-audio.ts";
+import { benchSource } from "./bench-src.ts";
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, String(v)), removeItem: (k: string) => void store.delete(k) };
@@ -107,7 +108,7 @@ test("D1223: the engine: off, the player's bus as before; on, through the chain;
 });
 
 test("D1223: the switch is in the selection's right column, MORE BACH's pop-up and the pause, worded in every language", () => {
-  const app = readFileSync(new URL("../src/bench/BenchApp.tsx", import.meta.url), "utf8");
+  const app = benchSource();
   const sel = readFileSync(new URL("../src/bench/Selection.tsx", import.meta.url), "utf8");
   assert.match(app, /id="pause-clear"/);
   assert.match(app, /id="pop-clear"/);

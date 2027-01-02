@@ -16,6 +16,7 @@ import { TUTORIAL_LESSONS } from "../src/bench/lessons.ts";
 import { legendLines } from "../src/bench/side-notes.ts";
 import { useLang } from "../src/i18n/index.ts";
 import { gameSource } from "./game-src.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -85,7 +86,7 @@ test("D327: the free ornaments on the score sheet, each note once, no points", (
 });
 
 test("D327 (D463: from a B for the friends): the sound chosen on play.html; the tuning shown where the sound is chosen", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   // D463 (the owner: "friends can change the sound after earning B on the fugue"): the friends' choice counts from a B.
   assert.match(app, /filter\(\(\[p\]\) => soundUnlocked\(p, lite\)\)/);
   assert.match(app, /locked: !full && !soundUnlocked\(f\.id, lite\)/);
@@ -97,7 +98,7 @@ test("D327 (D463: from a B for the friends): the sound chosen on play.html; the 
 });
 
 test("D327: the opening's words off the first subject: on the bars, the hint and the legend in the side bars", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /layout === "bars" \? <SideHint/);
   assert.match(app, /proto\.layout === "bars" \? \{\} : \{ legendUntil/);
   useLang("en");

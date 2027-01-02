@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gameSource } from "./game-src.ts";
+import { benchSource } from "./bench-src.ts";
 
 const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const store = new Map<string, string>();
@@ -38,7 +39,7 @@ test("D506: the hard tap off by default (a Lab switch); with it off no motion pe
 });
 
 test("D506: the game's pages gate the sensor, the calibration and the settings row on the switch; the demonstration lands accents in the strong zone", () => {
-  const app = src("src/bench/BenchApp.tsx");
+  const app = benchSource();
   assert.match(app, /if \(platform === "mobile" && MECH\.hardTap\) g\.strikes = motionStrikes/);
   assert.equal((app.match(/\{platform === "mobile" && MECH\.hardTap && <HardTapSetting \/>\}/g) ?? []).length, 2);
   assert.doesNotMatch(app, /\{platform === "mobile" && <HardTapSetting \/>\}/);
