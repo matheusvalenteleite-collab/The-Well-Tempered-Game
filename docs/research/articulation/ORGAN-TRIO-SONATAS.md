@@ -19,7 +19,7 @@ Proposal in one line: the two upper voices share one articulation set, stated by
 ## What the print adds (what the game data shows)
 
 - Sources, all provisional: 525 PDMX/MuseScore (unchecked); 526, 527, 530 Tobis Notenarchiv (CC BY-NC 4.0, nothing independent); 528 Mutopia (NBA BA 5057); 529 Mutopia (Peters 8656).
-- Ornament signs in the data: 525 has none and 529-I has none (probably missing from the data, as the print has ornaments). Other movements carry W (short trill), M (mordent), T and TR. 527-I has 46 W.
+- Ornament signs in the data: read against the Bach-Gesellschaft print on 28 Dec 2026 (D2109; `data/sources/bach-525` to `bach-530`, print-signs.tsv): 525's missing signs were added; 529-I has none in the print either. Other movements carry W (short trill), M (mordent), T and TR. 527-I has 46 W.
 - Wikipedia tempo table: 525: Allegro, Adagio, Allegro. 526: Vivace, Largo, Allegro. 527: Andante, Adagio e dolce, Vivace. 528: Adagio-Vivace, Andante, Un poco Allegro. 529: Allegro, Largo, Allegro. 530: Vivace, Lento, Allegro.
 - Origin (Wikipedia): assembled in Leipzig in the late 1720s (autograph about 1727-1730). Earlier organ versions survive for 525-I, 527-I and the slow movements of 528 and 529. 527-II derives from a lost instrumental trio. 528-I transcribes a sinfonia from Cantata BWV 76. 530 was entirely newly composed. Forkel's 1802 account says they were written for W. F. Bach. Written for two manuals and obbligato pedal.
 

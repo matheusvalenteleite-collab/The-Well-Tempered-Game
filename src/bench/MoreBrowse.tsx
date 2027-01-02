@@ -36,7 +36,7 @@ export function storeNav(n: MoreNav) {
 /** What the grouping reads of a loaded piece. */
 export function pieceInfo(id: string): PieceInfo {
   const f = fugueById(id);
-  return { title: f.title, short: f.short, key: f.key, voices: f.playable?.length ?? f.voices.length, bwv: f.bwv };
+  return { title: f.title, short: f.short, key: f.key, voices: f.playable?.length ?? f.voiceNames.length, bwv: f.bwv };
 }
 export const useFamilies = (ready: boolean): Family[] | null => useMemo(() => (ready ? browseMore(pieceInfo) : null), [ready]);
 

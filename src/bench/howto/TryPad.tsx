@@ -9,7 +9,7 @@
  */
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { Chip } from "../../touch/chip.ts";
-import { beatOf, fugueById, loadExtras } from "../../touch/fugue.ts";
+import { beatOf, fugueById, loadAnyPiece } from "../../touch/fugue.ts";
 import { inkOf } from "../../touch/MusicBox.tsx";
 import { pixText } from "../../touch/box-fx.ts";
 import { setPreset } from "../../touch/sound.ts";
@@ -91,7 +91,7 @@ export function TryPad({ t, title, chip, restore, close }: { t: Try; title: stri
     setTouched(false);
     miss.current = null;
     void (async () => {
-      if (fugueById(st.piece).id !== st.piece) await loadExtras();
+      await loadAnyPiece(st.piece);
       if (off) return;
       const ch = chip();
       setPreset(st.sound ?? "pianoSampled");

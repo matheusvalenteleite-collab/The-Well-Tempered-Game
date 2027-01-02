@@ -30,6 +30,17 @@ const GRAND_SHORT: Record<string, number> = { A6: 6.766, C6: 6.296, C7: 4.519, D
 const GRAND_NOTES = Object.fromEntries((SAMPLE_MANIFEST.grand?.notes ?? []).map((n) => [n, { cents: 0, len: GRAND_SHORT[n] ?? 7.027 }]));
 
 /**
+ * D2083, PIANO: the same Salamander Grand's other layers, each at the grand's keys: layers 3 and 15 (public/samples/grandPlus,
+ * 3.6 s each, 0.25 s fade) beside layers 7 and 12, and the key-release noises (public/samples/grandRel, rel<n>, 0.46 s).
+ * `db`: each recording's trim to layer 12's level (RMS over 0.6 s from the onset, measured per key), so that the crossfade
+ * changes the colour and the level stays the phrasing model's alone (D309). The release noises' trim brings each to layer 12's
+ * level too; SampledInstrument.relGain then sets how far under it.
+ */
+const PLUS_DB = { v3: {"A1":7.0,"A2":6.8,"A3":10.6,"A4":10.6,"A5":13.0,"A6":13.0,"C2":6.9,"C3":7.1,"C4":9.7,"C5":9.1,"C6":11.8,"C7":14.8,"Ds2":4.8,"Ds3":5.8,"Ds4":7.3,"Ds5":7.7,"Ds6":13.1,"Fs2":6.1,"Fs3":8.6,"Fs4":9.4,"Fs5":9.2,"Fs6":11.8}, v7: {"A1":3.2,"A2":2.9,"A3":5.1,"A4":4.1,"A5":4.2,"A6":7.5,"C2":3.3,"C3":3.6,"C4":5.0,"C5":4.4,"C6":7.7,"C7":6.6,"Ds2":2.1,"Ds3":2.4,"Ds4":3.2,"Ds5":4.8,"Ds6":3.8,"Fs2":2.7,"Fs3":3.2,"Fs4":3.8,"Fs5":4.4,"Fs6":6.0}, v15: {"A1":-3.2,"A2":-3.9,"A3":-3.8,"A4":-3.2,"A5":-3.5,"A6":-4.2,"C2":-3.4,"C3":-3.2,"C4":-2.3,"C5":-4.3,"C6":-2.6,"C7":-6.0,"Ds2":-3.2,"Ds3":-3.4,"Ds4":-3.1,"Ds5":-5.9,"Ds6":-4.5,"Fs2":-3.4,"Fs3":-3.6,"Fs4":-3.9,"Fs5":-4.7,"Fs6":-3.5}, rel: {"A1":4.8,"A2":3.8,"A3":-3.7,"A4":-2.6,"A5":-5.0,"A6":-7.1,"C2":2.3,"C3":1.6,"C4":2.6,"C5":-8.1,"C6":-3.0,"C7":-5.7,"Ds2":2.5,"Ds3":2.6,"Ds4":-0.2,"Ds5":-4.0,"Ds6":-6.5,"Fs2":2.6,"Fs3":-3.9,"Fs4":2.9,"Fs5":-0.6,"Fs6":-3.3} } as const;
+const plusNotes = (db: Readonly<Record<string, number>>, len: number | ((n: string) => number)) =>
+  Object.fromEntries(Object.entries(db).map(([n, d]) => [n, { cents: 0, len: typeof len === "number" ? len : len(n), db: d }]));
+
+/**
  * D297, the period presets' recordings (sound.ts SUPER 16-BIT; NOCTURNE 32-BIT's until D510): a set of its own per
  * voice, the files of `folder` made over once decoded (`bake`) as a console's sound memory held them:
  * mono; band-limited and resampled to `rate` (a 4-pole lowpass at 0.45 of it, then read back by linear
@@ -207,6 +218,8 @@ export const PERIOD: Record<string, Bake> = {
   // D522, CHORINHO's guitars: the classical guitar's recordings (guitar/, Freesound 11573 via tonejs-instruments, CC BY 3.0)
   // at full fidelity, played through: the seven-string on Bach's bass and the cavaquinho's voice (its own brightness: sound.ts).
   choroGuitar: { folder: "guitar", rate: 32000, lp: 11000, bits: 16 },
+  // D2070: GUITAR QUARTET's second player: the same guitar without its A4 recording (a sharp attack that stuck out); SALSA and CHORINHO keep it.
+  gqGuitar: { folder: "guitar", only: ["A2", "As5", "B1", "B3", "Cs3", "Cs5", "D2", "Ds4", "E3", "E5", "Fs2", "Fs4", "G3", "G5"], rate: 32000, lp: 11000, bits: 16 },
   // D504, ZELENKA TRIO (tools/playback/trio/build_trio.py): Iowa's oboe and bassoon, every semitone, a fortissimo and a
   // mezzoforte layer and short notes cut from the same player's sustains; VSCO's vibrato oboe (its loud layer the
   // trials' oboe/, its soft layer and its staccato); at full fidelity as the consort's, the held ones on a made loop
@@ -727,6 +740,10 @@ const SAMPLED_NOTES: Record<string, Record<string, { cents: number; len: number;
   ...HARPSI_ORGAN,
   grand: GRAND_NOTES,
   grandSoft: GRAND_NOTES,
+  grandSoftB: plusNotes(PLUS_DB.v7, (n) => GRAND_SHORT[n] ?? 7.027),
+  grandV3: plusNotes(PLUS_DB.v3, 3.6),
+  grandV15: plusNotes(PLUS_DB.v15, 3.6),
+  grandRel: plusNotes(PLUS_DB.rel, 0.46),
   ...PERIOD_NOTES,
   ...JAZZ_NOTES,
   ...ROCK_NOTES,
@@ -739,7 +756,7 @@ const SAMPLED_NOTES: Record<string, Record<string, { cents: number; len: number;
  * the grand's softer layer 7 as "grandSoft". Its own bank, plan and mono fold; the folder's manifest.
  */
 // D514: and the timpani's loud hits (VSCO-2 CE, public/samples/timpani; their soft layer is uneven, -26 to -54 dB), for TIMPANI.
-const LAYER_SET: Record<string, { folder: string; layer: number }> = { grandSoft: { folder: "grand", layer: 7 }, timpLoud: { folder: "timpani", layer: 2 } };
+const LAYER_SET: Record<string, { folder: string; layer: number }> = { grandSoft: { folder: "grand", layer: 7 }, grandSoftB: { folder: "grand", layer: 7 }, grandV3: { folder: "grandPlus", layer: 3 }, grandV15: { folder: "grandPlus", layer: 15 }, timpLoud: { folder: "timpani", layer: 2 } };
 /**
  * D514, the drum presets' recorded kits (drum-presets.ts): the one-shots of public/samples/drums/<kit>/ (D107's, each
  * piece soft "-1" and loud "-2"), read in place as a set: piece i of KIT_VOICES at MIDI 24 + 2i (soft) and 25 + 2i
@@ -766,7 +783,7 @@ export const TIMP_MIDIS: readonly number[] = [41, 47, 49, 52, 55];
 /** The folder of public/samples a set's files are in (D297: a period set's, its folder's; D514: a kit's, drums/<kit>; D523: the rock kit's). */
 export const folderOf = (set: string) => (set === ROCK_KIT_SET ? "drums/bigRusty" : (KIT_FOLDER[set as KitSet] ?? LAYER_SET[set]?.folder ?? PERIOD[set]?.folder ?? set));
 
-export type SampledId = "cvGuitar" | "cvGuitarLow" | "rhodesKeys" | "rockGuitar3" | "rockBassHeld" | "paulBass" | "harpsichord" | "organ" | "piano" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp" | "capViolin" | "capViola" | "capViolone" | "capFlute" | "capSC" | "capAC" | "capTC" | "capBC" | "capCello" | "capVln" | "capVla" | "capFl" | "capTpt";
+export type SampledId = "gqGuitar" | "cvGuitar" | "cvGuitarLow" | "rhodesKeys" | "rockGuitar3" | "rockBassHeld" | "paulBass" | "harpsichord" | "organ" | "piano" | "pianoGrand" | "violin16" | "flute16" | "harpsi16" | "strings16" | "bassoon16" | "consortViolinSpicc" | "consortViolaSpicc" | "consortCelloSpicc" | "consortViolinPizz" | "consortViolaPizz" | "consortCelloPizz" | "voiceS" | "voiceA" | "voiceT" | "voiceB" | "choirAah" | "organPedal" | "organPleno" | "cello16" | "consortViolin" | "consortViola" | "consortCello" | "consortViolinSolo" | "consortCelloSolo" | "baroqueOboe" | "trialOboe" | "trialFlute" | "trialClarinet" | "trialHorn" | "trialBassoon" | "trialTrumpet" | "trialTrombone" | "trialBassPizz" | "trioOboe1" | "trioOboe2" | "trioBassoon" | "brassTrumpet" | "brassHorn" | "brassTrombone" | "brassBass" | "brassTrumpetMf" | "brassTromboneMf" | "brassTrumpetMute" | "jazzVibes" | "jazzBass" | "choroGuitar" | "rockGuitar" | "rockGuitar2" | "rockBass" | "bossaGuitar" | "bossaAltoFlute" | "bossaSax" | "vaudXylo" | "seaHarp" | "capS" | "capA" | "capT" | "capB" | "capTimp" | "capViolin" | "capViola" | "capViolone" | "capFlute" | "capSC" | "capAC" | "capTC" | "capBC" | "capCello" | "capVln" | "capVla" | "capFl" | "capTpt";
 
 export interface SampledInstrument {
   /** The recordings (a folder of public/samples). */
@@ -834,6 +851,13 @@ export interface SampledInstrument {
   damper?: { low: number; high: number; undamped: number; tail: number; stacc: number; crisp: number; slur: number };
   /** D339: dB of brightness (a high shelf at `hz`) per dB of level struck (Play.vel), within [min, max]. */
   velTone?: { perDb: number; hz: number; min: number; max: number };
+  /**
+   * D2083: recordings of several strengths, crossfaded by the note's level: each layer `at` the level (dB,
+   * practice.ts pianoLevels' p.level) it sounds alone, ascending; between two, equal power by the level's place between them
+   * (Play.layer "soft": the second at most, "hard": the third at least). A layer not yet loaded is asked for and its weight given to the others.
+   * The set's own (`set`) is one of them; each layer's trim is its notes' `db`.
+   */
+  layers?: { set: string; at: number }[];
   /**
    * D502, BACH BRASS: a second dynamic layer recorded at the same pitches (`set`: the piano recordings), played with the
    * main (the forte) and crossfaded by the note's brassiness (Play.brass, 0 the piano layer to 1 the forte: equal power,
@@ -915,7 +939,6 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // against layer 12 at C4, level matched, is 8.6 dB darker at 2-4 kHz and 14.6 at 4-8 kHz for about 4
   // dB of level (measured here): about 1.5 dB of brightness a dB, as a shelf, within -8..+5.
   piano: {
-    extend: { down: 5 },
     set: "grand",
     plucked: true,
     gain: 3.8,
@@ -924,6 +947,25 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
     damper: { low: 0.045, high: 0.016, undamped: 89, tail: 2.5, stacc: 0.16, crisp: 0.02, slur: 1.25 },
     velTone: { perDb: 1.5, hz: 1800, min: -8, max: 5 },
     // D405: recorded every minor third, so 1.5 semitones at most to the nearest and 2 to a trill's other neighbour (Play.altSample).
+    maxShift: 3,
+  },
+  // D2083: PIANO's grand: its four recorded strengths (layers 3, 7, 12, 15) crossfaded by the level (no soft switch, no velocity
+  // shelf: the colour is the recordings'), and the key-release noise (grandRel) at the let-go. The bands' pianos stay on `piano`.
+  pianoGrand: {
+    extend: { down: 5 },
+    set: "grand",
+    plucked: true,
+    gain: 3.8,
+    layer: 12,
+    layers: [
+      { set: "grandV3", at: -6 },
+      { set: "grandSoftB", at: -3 },
+      { set: "grand", at: 0.5 },
+      { set: "grandV15", at: 4 },
+    ],
+    release: "grandRel",
+    relGain: 0.05,
+    damper: { low: 0.045, high: 0.016, undamped: 89, tail: 2.5, stacc: 0.16, crisp: 0.02, slur: 1.25 },
     maxShift: 3,
   },
   // D297: the period presets' instruments (PERIOD's sets); the winds and strings held on their made
@@ -1028,6 +1070,7 @@ export const SAMPLED: Record<SampledId, SampledInstrument> = {
   // D522, CHORINHO: the classical guitar (recorded every minor third or so, B1-A#5), plucked, its fingers' damping by the note's
   // length (a short note stopped at once, a longer one let ring a little into the next), retuned 3 semitones at most.
   choroGuitar: { extend: { up: 5, down: 5 }, set: "choroGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 3 },
+  gqGuitar: { set: "gqGuitar", plucked: true, gain: 2.2, pedal: { short: 0.2, shortTau: 0.04, tau: 0.09 }, velTone: { perDb: 0.5, hz: 2000, min: -2.5, max: 2.5 }, maxShift: 3 },
   // D1285 (GUITAR QUARTET's candidates; no sound plays them yet): the classical guitar recorded at every fret, string by string:
   // cvGuitar the note where a guitarist takes it in the lowest position (bright, open strings), cvGuitarLow on the lowest string
   // that reaches it (a bass line on the bass strings: warmer). Below E2 the quartertone guitar's seventh string (B1, D2).
@@ -1090,7 +1133,7 @@ export const fileOf = (set: string, m: number) => {
 };
 
 /** Sets recorded in stereo (the struck string's image); the rest are mono. */
-const STEREO = new Set(["harpsichord", "grand", "grandSoft"]);
+const STEREO = new Set(["harpsichord", "grand", "grandSoft", "grandSoftB", "grandV3", "grandV15", "grandRel"]);
 
 const PCS: Record<string, number> = { C: 0, Cs: 1, D: 2, Ds: 3, E: 4, F: 5, Fs: 6, G: 7, Gs: 8, A: 9, As: 10, B: 11 };
 const NAMES = Object.keys(PCS);
@@ -1269,6 +1312,7 @@ export function planFor(inst: SampledInstrument, pitches: Iterable<number>, lead
     if (ps.length) plan.push({ set: z.set, notes: notesFor(z.set, ps, 0) });
   }
   // D503: a layer's own notes (the jazz sets' pp and ff every whole tone; the grand's layers the same keys).
+  for (const l of inst.layers ?? []) if (l.set !== inst.set) plan.push({ set: l.set, notes }); // D2083: the grand's keys
   if (inst.soft) plan.push({ set: inst.soft.set, notes: inst.soft.set === "grandSoft" ? notes : notesFor(inst.soft.set, wanted) });
   if (inst.hard) plan.push({ set: inst.hard.set, notes: notesFor(inst.hard.set, wanted) });
   // D504: the short notes' own recordings, for the same pitches.

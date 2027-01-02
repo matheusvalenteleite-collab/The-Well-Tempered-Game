@@ -25,7 +25,7 @@ Not yet compared with a second source (PDMX); repeats and metre are as printed.
 | 952 Fugue C | Mutopia 254 | Public Domain | in |
 | 904 Fantasia A minor | PDMX 5611031 (Nilianofts1) | CC0 | in (D1683); fugue BWV 904/2 has no licensed source; no second witness |
 | 902 Prelude and Fughetta G | PDMX 4938215 (Quintin Moreno) | Public Domain | in (D1683), two pieces; file labelled "902a", prelude version unchecked; no second witness |
-| 925 Prelude D minor | PDMX 4698251 (TempoValued) | Public Domain | in (D1683); whole work NOT verified against a print; no second witness |
+| 925 Prelude D major | PDMX 4698251 (TempoValued) | Public Domain | in (D1683); whole work NOT verified against a print; no second witness |
 | 916 | no PDMX row found | | no source |
 | 903, 906, 930, 951, 971, 825-830 | earlier batches | | already in |
 | 831 French Overture | PDMX 5103414 (E. J. Maurath) | CC0 in metadata (CSV `license_conflict` true) | **DONE (D1684): 11 movements `bwv831-1`..`-11`, provisional, ornament check pending** |

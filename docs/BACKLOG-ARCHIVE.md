@@ -166,7 +166,7 @@ All worker sessions were stopped at the owner's request; resume only when the ow
   for the owner's ear; defaults stay off.
 - **Crab canon morph, option A ("the turn"), APPROVED.** The Canons prototype on `claude/crab-proto` (D977,
   `play.html?fm=crab`): each forward segment appears as a contour over its landing and turns back to front as it
-  drops, colour in step. The owner: "I like the crab canon suggestion, build A."
+  drops, colour in step. The owner: "I like the crab canon suggestion, build A." BUILT 28 Dec (D2087).
 - **Retiring FLUTE & HARP and ZELENKA: DROPPED (D1067).** Both stay; PR #499 closed. A player loves ZELENKA TRIO and BACH BRASS.
 - **Prelude II/1's plucked bass line on a sustaining instrument:** an A/B the owner wants to hear ("Maybe yes. Try it out."). Not started.
 - **Strings.** Synthesized strings REJECTED ("I hate the synthesized strings, they're pointless"); STRING CONSORT
@@ -1349,3 +1349,15 @@ The owner chose B (the new studio patterns, modelled on PSYCH's groove) for BEAT
 
 16. **SYNTHS FOR BIG PIECES** (owner, 6 Dec; live design item, Opus, "eventually"): synth sounds, and bands generally, must handle pieces of 6+ voices by design: give each extra voice a distinct timbre, register and pan from the sound's palette, instead of the bass-seat clamp. CLASSIC CHIP's per-voice distinct sounds (Osanna, BWV 232) are the model. MANY VOICES finding (6 Dec): voices 6+ all fall to the bass seat via the clamp in byOf/slotOf in src/touch/sound.ts; 71 pieces affected, ORCHESTRA & ORGAN fails on 8. Report: docs/reviews/MANY-VOICES.md. Owner informed; the fix is not yet asked for.
 
+
+**listening-checker** (done 28 Dec 2026, step 4 of the clean version; D2066 and -3): the machine check for listening pages and its skill, merged to dev, with its note-finding rebuilt after it refused good audio.
+
+## Done in step 4 of the clean version, 28 Dec 2026
+
+- **BWV 904** (LOW): look for a free source of the fugue 904/2; if none, use any source found; then import the whole work. **Done: D2084.**
+- **BWV 887 default**: the G# minor fugue (Book II) opens in BOSSA NOVA: soprano Flute+Guitar, alto Saxophone, bass Bass+Electric piano (Rhodes), x1.00, 83 BPM. His words: "the first time I saw any promise to this fugue in our game". Candidate star. **Done: D2090.**
+- **BWV 862 default** (A-flat, Book I no. 17): Prelude and Fugue open in CHORINHO; fugue: soprano Flute, alto Clarinet, tenor Cavaquinho, bass Seven-string guitar. How the prelude uses all of CHORINHO's instruments is open: a test case for the lift study (item 12). **Done: D2091.**
+- **Doubling goes silent on a missed note** (owner 6 Dec, decided): missed notes stay silent; when a game-played instrument doubles the player's line, it is silent for that missed note too. Small build; test: a miss silences every game voice doubling it, that note only. **Done: D2092.**
+- **BEATLES reference set-up (BWV 54/3 "Wer Sünde tut")**: Violins = Voice, Violas = Guitar, Alto = Guitar (another), Continuo = Höfner bass ("almost starting to sound like the Beatles"): make it this aria's BEATLES default and the reference for the BEATLES voices job; new BACKING VOCAL sub-instrument (joins the double-tracked voices job). **Done: D2093.**
+- **TENOR/BASS picker options** (APPROVED): CHORINHO's picker omits the clarinet for the tenor (only its fixed `slots` are listed; octave-seats.ts); add it, survey every band preset for thin tenor/bass choices, widen them; defaults and sound unchanged; range check per line. **Done: D2094.**
+- **BWV numbers on the 48's cards**: Telemann built it (D1975-D1978); confirm it is in the next deploy. Check: not found in RELEASES (3.89 is live); verify the live site. **Checked 28 Dec: in the code since D1975.**

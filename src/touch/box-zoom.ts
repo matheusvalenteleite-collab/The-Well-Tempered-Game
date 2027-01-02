@@ -305,13 +305,18 @@ export class BoxZoom {
     this.held = start;
     this.v = { lo: this.cur.lo, hi: this.cur.hi, from: undefined, mix: 1 };
   }
-  update(now: number, nowMs: number, tps: number, aheadTicks: number) {
+  /** `goes`: the music goes round at `goes.to`, back to `goes.from` (REPEAT pressed, D2097). */
+  update(now: number, nowMs: number, tps: number, aheadTicks: number, goes?: { from: number; to: number } | null) {
     if (!this.on) return;
     const slot = Math.floor((2 * now) / this.beatTicks);
     if (slot === this.slot) return;
     this.slot = slot;
     if (this.prev && nowMs - this.t0 < ZOOM.easeS * 1000) return;
-    const to = decide(this.plan, this.cur, this.held, now, tps, aheadTicks);
+    // D2097: back at a section's start: the hold counts from there.
+    if (now < this.held) this.held = now;
+    // D2097: the section's start coming into the box after its end: what it needs shown by then, else as ever.
+    const back = goes && now + aheadTicks + ZOOM.easeS * tps >= goes.to ? needAt(this.plan, Math.floor(goes.from / this.plan.barTicks)) : null;
+    const to = back ? (back.lo < this.cur.lo || back.hi > this.cur.hi ? this.plan.full : null) : decide(this.plan, this.cur, this.held, now, tps, aheadTicks);
     if (!to || (to.lo === this.cur.lo && to.hi === this.cur.hi)) return;
     this.prev = this.cur;
     this.cur = to;

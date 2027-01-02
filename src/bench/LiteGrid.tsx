@@ -11,7 +11,7 @@ import { presetById } from "../touch/sound.ts";
 import { Emblem } from "./FuguePicker.tsx";
 import { keyLabel } from "./emblem.ts";
 import { pieceWord } from "./piece-word.ts";
-import { BEFORE_JUDGING, bestScore, CHORALE_IDS, foldOf, foldsOf, liteAll, liteExtra, liteLevel, liteTabOf, liteTabs, startHere, type LiteTab } from "./lite.ts";
+import { BEFORE_JUDGING, bestScore, CHORALE_IDS, foldOf, foldsOf, gridIds, liteAll, liteExtra, liteLevel, liteTabOf, liteTabs, startHere, type LiteTab } from "./lite.ts";
 import { popTitle } from "./PlayPop.tsx";
 import { keyTint } from "../touch/MusicBox.tsx";
 import { MoreBar, MoreBody, navOf, storeNav, storedNav, useFamilies, validNav, type MoreNav } from "./MoreBrowse.tsx";
@@ -82,6 +82,8 @@ export const MORE_CREDITS: readonly string[] = [
   // D341.
   "MOTET BWV 228, FÜRCHTE DICH NICHT: FRITZ BRODERSEN, WIMA EDITION (IMSLP.ORG), CC BY-NC 3.0 (CREATIVECOMMONS.ORG/LICENSES/BY-NC/3.0), FOR NON-COMMERCIAL USE.",
   "CANTATA BWV 54, WIDERSTEHE DOCH DER SÜNDE: RAMON CASADESUS-MASANELL (IMSLP.ORG, 2021), CC BY-NC-SA 4.0 (CREATIVECOMMONS.ORG/LICENSES/BY-NC-SA/4.0); THE GAME'S NOTE DATA FOR IT IS SHARED UNDER THE SAME LICENCE, FOR NON-COMMERCIAL USE.",
+  // D2084.
+  "FANTASIA AND FUGUE IN A MINOR, BWV 904: DAVIDE MADRISAN, OPEN-SCORES (GITHUB.COM/MADRISAN/OPEN-SCORES, 2022-2024), FROM THE BACH-GESELLSCHAFT EDITION (1890), CC BY-NC-SA 4.0 (CREATIVECOMMONS.ORG/LICENSES/BY-NC-SA/4.0), TWO NOTES RESTORED FROM THAT EDITION; THE GAME'S NOTE DATA FOR IT IS SHARED UNDER THE SAME LICENCE, FOR NON-COMMERCIAL USE.",
 ];
 /** D366: the editions the 48 are made from (CC BY 4.0 for the fugues: credit). */
 export const WTC_CREDITS: readonly string[] = [
@@ -162,7 +164,7 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
   };
   // Remember where the list was scrolled, per tab (this visit), and return there once the tab's cards are drawn.
   const restored = useRef<string | null>(null);
-  const extraTabShown = tab === "MORE" || tab === "CHORALES";
+  const extraTabShown = tab !== "I" && tab !== "II";
   const drawn = !extraTabShown || extrasLoaded();
   // D1672: MORE BACH keeps a scroll place per screen of the drill-down (the family, the work, the search), the other tabs one each.
   const families = useFamilies(tab === "MORE" && drawn);
@@ -215,7 +217,7 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
   };
   const start = learning ? null : startHere(fuguesOnly);
   // D343: the MORE BACH and CHORALES notes come only when one of their tabs is open (a chunk of their own).
-  const extra = tab === "MORE" || tab === "CHORALES";
+  const extra = tab !== "I" && tab !== "II";
   const [, loaded] = useState(0);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -274,6 +276,17 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
         // D727, D750: THE ART OF FUGUE and THE INVENTIONS AND SINFONIAS have their own tabs. The ricercar gate (liteTabs) is unchanged.
         <>
           <MoreBody families={families} nav={nav} setNav={setNav} q={q} won={won} best={best} open={open} sound={soundOf} />
+          <Credits lines={MORE_CREDITS} />
+        </>
+      )}
+      {(tab === "AOF" || tab === "INV" || tab === "GOLD") && !waiting && (
+        // D2107: a computer's list for the three tabs a phone draws as tiles (Selection.tsx); they were empty here.
+        <>
+          <ol className="tb-lite-list">
+            {gridIds(tab).map((id, k) => (
+              <ExtraCard key={id} id={id} n={tab !== "GOLD" ? k + 1 : k || "A"} done={won.has(id)} grade={best[id]} score={bestScore(scores, id)} open={open} sound={soundOf?.(id)} />
+            ))}
+          </ol>
           <Credits lines={MORE_CREDITS} />
         </>
       )}
@@ -407,7 +420,7 @@ export function LiteGrid({ soundOf, beaten, best = {}, scores = {}, bestOld = {}
 const chunks = <T,>(xs: readonly T[], n: number): T[][] => Array.from({ length: Math.ceil(xs.length / n) }, (_, k) => xs.slice(k * n, k * n + n));
 
 /** D340: a MORE BACH or CHORALES card: as Book I's, or (a chorale) compact, a chip in the key's colour for the picture. */
-function ExtraCard({ id, n, done, grade, score, open, hear, compact = false, sound }: { id: string; n: number; done: boolean; grade?: string; score?: number; open: (id: string) => void; hear?: (id: string) => void; compact?: boolean; sound?: string }) {
+function ExtraCard({ id, n, done, grade, score, open, hear, compact = false, sound }: { id: string; n: number | string; done: boolean; grade?: string; score?: number; open: (id: string) => void; hear?: (id: string) => void; compact?: boolean; sound?: string }) {
   const f = fugueById(id);
   const lv = liteLevel(id);
   // D351: the picture's word after the key: FUGA for a fugue, else the piece's own (ALLEGRO, SINFONIA, CHORAL…).
@@ -436,7 +449,7 @@ function ExtraCard({ id, n, done, grade, score, open, hear, compact = false, sou
           <span className="tb-lite-title">{name}</span>
           <span className="tb-lite-meta">{sub}</span>
           <span className="tb-lite-meta">
-            BWV {f.bwv.split("/")[0] || "—"} · {keyLabel(f.key, word).split(" · ")[0]}{compact ? ` · ${word}` : ""} · {f.collection === "concerto" ? tr("{n} SOLO PARTS", { n: f.playable?.length ?? 2 }) : f.collection === "hconcerto" ? tr("{n} PARTS", { n: f.playable?.length ?? 2 }) : tr("{n} VOICES", { n: f.playable?.length ?? f.voices.length })}
+            BWV {f.bwv.split("/")[0] || "—"} · {keyLabel(f.key, word).split(" · ")[0]}{compact ? ` · ${word}` : ""} · {f.collection === "concerto" ? tr("{n} SOLO PARTS", { n: f.playable?.length ?? 2 }) : f.collection === "hconcerto" ? tr("{n} PARTS", { n: f.playable?.length ?? 2 }) : tr("{n} VOICES", { n: f.playable?.length ?? f.voiceNames.length })}
           </span>
           <span className="tb-lite-level" style={{ color: lv.ink }}>
             {tr(lv.label)}
@@ -449,7 +462,7 @@ function ExtraCard({ id, n, done, grade, score, open, hear, compact = false, sou
           )}
         </span>
       </button>
-      {hear && (f.entries?.length ?? 0) > 0 && (
+      {hear && (f.card?.entries ?? f.entries?.length ?? 0) > 0 && (
         <button type="button" id={`hear-${id}`} className="tb-hear-btn" onClick={() => hear(id)}>
           ♪ {tr("HEAR THE SUBJECT")}
         </button>

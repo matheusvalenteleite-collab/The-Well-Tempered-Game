@@ -7,18 +7,19 @@
  * A patch is played by chip.ts; the player's own voice takes its patch, shaped by the touch.
  * D292: the players now choose among five sounds only (PRESETS); the other patches are kept for later.
  */
+import { guestGain } from "./sound/guests.ts";
 import { CAPELLA_READING_SOUNDS, loadCapellaReadings, setCapellaSoundNow } from "./capella-readings.ts";
 import type { SampledId } from "./sampled.ts";
 import { CREDITS, RETIRED } from "./sound/credits.ts";
 import { type Groove, type Kit, type Preset, PRESETS, type Slot, TRAVERSO, TRIALS, PROTOTYPES } from "./sound/presets.ts";
 import type { Patch } from "./sound/patch-types.ts";
-import { PATCHES, type PatchId } from "./sound/patches.ts";
+import { MIX_DOUBLE_LEVEL, PATCHES, type PatchId } from "./sound/patches.ts";
 import { PIECE_TRIALS, pieceTrial } from "./sound/trials.ts";
 import { bandBy } from "./band/picks.ts";
 export { type Wave, SHAPES, type ShapedWave, isShaped, harmonicsOf } from "./sound/waves.ts";
 export { type Osc, type Patch, type ContinuoPart, type Sing, type Vowel, type VoiceType, VOWELS, CONSONANTS } from "./sound/patch-types.ts";
 export { SALON_SEND, ORGAN_SEND, STRING_BOW, STRING_BOW_CHANGE, STRING_SLUR, type GiveWay, type BowEntry, bowEntry, giveWayFall, CONSORT_SEND, CELLO_PHONE_LIFT, CONSORT_CELLO_PHONE_LIFT, PIANO_PHONE_LIFT, VOICE_SEND, HARPSI_ONE, PIANO_ONE, TRIAL_SEND, WIND_TONGUE, BASS_PHONE_LIFT, LOW_PHONE_LIFT, PIZZ_PHONE_LIFT, BAND_SEND, CONTINUO, CONSOLE_CELLO_PHONE_LIFT, BAND_CELLO_PHONE_LIFT, TRIO_SEND, TRIO_JOIN, TRIO_TONGUE, TRIO_SWELL, TRIO_COMPASS, TRIO_CONTINUO, inCompass, TRIO_BASSOON_PHONE_LIFT, TRIO_CELLO_PHONE_LIFT, CONTINUO_CELLO, CONTINUO_HARPSI, BRASS_SEND, TRUMPET_ALTO, BRASS_BASS_SEND, BRASS_BASS_R, BRASS_BASS_PHONE_HP, BRASS_BASS_PHONE_LIFT, BRASS_HORN_PHONE_LIFT, BRASS_TONGUE, JAZZ_SEND, JAZZ_MOTOR, JAZZ_PIANO_SHELF, JAZZ_I6_LEVEL, JAZZ_SAX_SHELF, JAZZ_GUITAR_SHELF, JAZZ_BASS_PHONE_LIFT, BASS_PHONE_EXCITE, JAZZ_BASS_PHONE_EXCITE, BOSSA2_BASS_PHONE_EXCITE, SALSA2_BASS_PHONE_EXCITE, ABBEY2_BASS_PHONE_EXCITE, KRAUT2_MOOG_PHONE_LIFT, SALSA2_BASS_LEVEL, JAZZ_BASS_WOOD, ABBEY_SEND, ABBEY_PIANO_SHELF, ABBEY_GUITAR_SHELF, ROCK_BASS_PHONE_LIFT, ROCK_BASS_WOOD, KRAUT_SEND, KRAUT_ECHO, KRAUT_GUITAR_SHELF, CHORO_SEND, CHORO_CAVACO_SHELF, CHORO_CAVACO_HP, CHORO_BASS_PHONE_LIFT, SALSA_SEND, SALSA_PIANO_SHELF, SALSA_BASS_ROUND, SALSA_BASS_PHONE_LIFT, BOSSA_SEND, SALSA2_SEND, SALSA2_TRUMPET_LEVEL, SALSA2_BITE, SALSA2_TRES_COURSES, SALSA2_TRES_SHELF, BOSSA2_SEND, BOSSA2_SUBTONE, BOSSA2_THUMB, CHORO2_SEND, CHORO2_COURSES, CHORO2_TREMOLO, CHORO2_BANDOLIM_SHELF, CHORO2_FLUTE_SHELF, BOSSA_GUITAR_PHONE_LIFT, BOSSA_PIANO_SHELF, KRAUT2_SEND, KRAUT2_LEVEL, ABBEY2_SEND, ABBEY2_LEVEL, BERLIN_SEND, VAUD_SEND, SEA_SEND, ORCH_SEND, ORCH_STAGE_DB } from "./sound/patch-tuning.ts";
-export { PATCHES, type PatchId } from "./sound/patches.ts";
+export { JOINED, MIX_DOUBLE_LEVEL, PATCHES, type PatchId } from "./sound/patches.ts";
 export { type Groove, type Kit, type FxKind, type Preset, BAND_SLIM, KEYS_SLIM, PRESETS, TRAVERSO, TRIALS, PROTOTYPES, OWN_PIECES, type SeatTable, mergeSeats } from "./sound/presets.ts";
 export { type PieceTrial, PIECE_TRIALS, setPieceTrial, pieceTrialNow, trialSoundFor } from "./sound/trials.ts";
 export { AOF_LEVELS, INV_LEVELS, DUET_LEVELS, F903_LEVELS, F906_LEVELS, RETIRE_LEVELS, GOLD_LEVELS, MO_LEVELS } from "./sound/piece-levels.ts";
@@ -269,18 +270,25 @@ const mixOf = (voice: number, count: number): readonly PatchId[] | null => {
 };
 /** The mixer's instrument for a voice: one alone is the patch itself; more, the first alone (doublingPatch) with the others joined. */
 function mixPatch(ids: readonly PatchId[]): Patch {
-  if (ids.length === 1) return PATCHES[ids[0]];
+  // D2094: a guest from another band at its trim here.
+  const trimmed = (pt: Patch, id: PatchId): Patch => {
+    const g = guestGain(current.id, id);
+    return g === 1 ? pt : { ...pt, level: (pt.level ?? 1) * g };
+  };
+  if (ids.length === 1 && guestGain(current.id, ids[0]) === 1) return PATCHES[ids[0]];
   const key = ids.join("+");
   let p = MIX_PATCHES.get(key);
   if (!p) {
-    const { sub: _s, under: _u, ...main } = doublingPatch(ids[0]);
-    p = { ...main, continuo: ids.slice(1).map((id) => ({ patch: doublingPatch(id), level: MIX_DOUBLE_LEVEL, from: -1 })) } as Patch;
+    if (ids.length === 1) {
+      MIX_PATCHES.set(key, (p = trimmed(PATCHES[ids[0]], ids[0])));
+      return p;
+    }
+    const { sub: _s, under: _u, ...main } = trimmed(doublingPatch(ids[0]), ids[0]);
+    p = { ...main, continuo: ids.slice(1).map((id) => ({ patch: trimmed(doublingPatch(id), id), level: MIX_DOUBLE_LEVEL, from: -1 })) } as Patch;
     MIX_PATCHES.set(key, p);
   }
   return p;
 }
-/** An instrument joining a voice in the mixer: a little under the voice's own (two in unison sound louder than one). */
-export const MIX_DOUBLE_LEVEL = 0.8;
 /** D576: a voice's instrument (its patch's id) in the ensemble now, or null (the classic chip). */
 export function patchIdFor(voice: number, count: number): PatchId | null {
   const mx = mixOf(voice, count);

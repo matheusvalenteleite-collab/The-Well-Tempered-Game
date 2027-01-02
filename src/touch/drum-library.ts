@@ -266,7 +266,6 @@ export const FUGUE_STYLES: Readonly<Record<string, string>> = {
   wtc2f04: "idm",
   wtc2f05: "march",
   wtc2f12: "bebop",
-  wtc2f18: "swell",
   // D603: II/6 (the owner: the drums "don't fit … it wants something energetic and dancey"): HOUSE 909, four on the floor at
   // 106 (its eighth's pulse), its hats on the music's straight semiquavers: 82% of its strokes on the score's own onsets
   // (BREAKBEAT 46%, IDM 39%, ARCADE 47%), 5.2 strokes a second against the chip kit's 2.7.
@@ -357,7 +356,6 @@ export const FUGUE_STYLES: Readonly<Record<string, string>> = {
   wtc2f15: "castanets", // on ABBEY ROAD (D893), 3/8: its own pick, the castanets, 100 % (ABBEY ROAD's own does not fit 3/8; PSYCH's pulse out of its band)
   wtc2f16: NO_DRUMS, // BAROQUE BAND, calm (2.3 notes a second)
   wtc2f21: NO_DRUMS, // BAROQUE BAND, calm (2.1)
-  wtc1f17: NO_DRUMS, // on FLUTE & HARP (D893), solemnly slow
   // D902: the Goldberg Variations, a keyboard work kept close to it: no drums on any (D892's NO DRUMS), on whatever sound.
   "bwv988-00": NO_DRUMS,
   "bwv988-01": NO_DRUMS,
@@ -441,6 +439,8 @@ export const SOUND_FUGUE_HOME: Readonly<Record<string, Readonly<Record<string, S
     wtc2f18: NO_DRUMS,
     wtc2f22: NO_DRUMS,
   },
+  // D894's no drums for I/17, solemnly slow, kept where it was chosen: on FLUTE & HARP, no longer its own sound (D2091).
+  fluteHarp: { wtc1f17: NO_DRUMS },
 };
 /** D585: the style a fugue's DRUMS play with nothing chosen: the fugue's own on its own sound, else (D618) the sound's HOME for that fugue, else the sound's HOME. */
 // D984: and a sound's NO DRUMS for a fugue (SOUND_FUGUE_HOME) its prelude's too, by world.

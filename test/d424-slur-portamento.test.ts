@@ -150,12 +150,13 @@ test("D424: a pull-off is the slur on strings, voices and synths; a join is not"
     assert.ok(ev[1]?.ok, `${sound}: the second note right`);
     return { p: r.heard[1].p, ev };
   };
-  // STRINGS: the pull-off the same bow (legato, a slur: no Patch.bow stroke); the join a new bow (legato, no slur).
+  // STRINGS: the pull-off the same bow (legato, a slur: no Patch.bow stroke); the join re-attacked softly (D1988).
   const sPull = second("stringConsort", setRelease);
   assert.equal(sPull.ev[1].gesture, "pull-off");
   assert.deepEqual([sPull.p.legato, sPull.p.slur], [true, true]);
   const sJoin = second("stringConsort", join).p;
-  assert.deepEqual([sJoin.legato, sJoin.slur], [true, undefined]);
+  assert.deepEqual([sJoin.legato, sJoin.slur], [false, undefined]);
+  assert.ok((sJoin.soft ?? 0) >= GLENN.rearticSoft);
   // VOICES: the pull-off on one vowel (legato, no new syllable); the join a soft new syllable.
   for (const v of ["vocalSynth", "soloVoices"]) {
     const pull = second(v, setRelease).p;
@@ -177,14 +178,23 @@ test("D424: a pull-off is the slur on strings, voices and synths; a join is not"
   assert.equal(key(second("pianoSampled", setRelease).ev), key(sPull.ev));
 });
 
-test("D424: keyboards and the lute unchanged: a pull-off and a join sound alike (joined, no slur)", () => {
+test("D424: keyboards: a pull-off and a join sound alike, no slur; re-attacked softly (D1988), the organ joined until its own clip is heard (D2086)", () => {
   for (const k of ["harpsichordSampled", "chamberOrgan"]) {
     const pull = run(k, setRelease).heard[1].p;
     const j = run(k, join).heard[1].p;
     assert.equal(pull.slur, undefined, k);
     assert.equal(pull.legato, j.legato, k);
-    assert.equal(pull.legato, true, k);
+    assert.equal(pull.legato, k === "chamberOrgan", k);
   }
+});
+
+test("D1988 (D2086): two thumbs joining re-attack softly on every family but the organ", () => {
+  for (const s of ["stringConsort", "soloVoices", "traverso", "harpsichordSampled", "pianoSampled", "guitarQuartet", "fluteHarp", "tomita"]) {
+    const j = run(s, join).heard[1].p;
+    assert.equal(j.legato, false, s);
+    assert.ok((j.soft ?? 0) >= GLENN.rearticSoft, s);
+  }
+  assert.equal(run("chamberOrgan", join).heard[1].p.legato, true);
 });
 
 test("D424: a slide's portamento follows the thumb on strings, voices and synths, landing on the note; keyboards strike", () =>

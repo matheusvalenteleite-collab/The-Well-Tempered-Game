@@ -76,6 +76,10 @@
    "Alto",
    "Tenor",
    "Bass"
+  ],
+  "playable": [
+   0,
+   3
   ]
  },
  "bwv830-1": {
@@ -87,6 +91,14 @@
   ]
  },
  "bwv808-1": {
+  "names": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ]
+ },
+ "bwv809-1": {
   "names": [
    "Soprano",
    "Alto",
@@ -118,6 +130,29 @@
    3
   ]
  },
+ "bwv808-2": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   1,
+   2
+  ]
+ },
+ "bwv808-3": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
  "bwv809-2": {
   "names": [
    "Soprano",
@@ -128,6 +163,80 @@
    0,
    1,
    2
+  ]
+ },
+ "bwv809-3": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv809-6": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv809-7": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv807-1": {
+  "names": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   3
+  ]
+ },
+ "bwv807-2": {
+  "names": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   3
+  ]
+ },
+ "bwv807-3": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv807-7": {
+  "names": [
+   "Soprano",
+   "Bass"
   ]
  },
  "bwv807-4": {
@@ -372,8 +481,6 @@
   ],
   "playable": [
    0,
-   1,
-   2,
    3
   ]
  },
@@ -387,7 +494,6 @@
   "playable": [
    0,
    1,
-   2,
    3
   ]
  },
@@ -428,6 +534,40 @@
   ]
  },
  "bwv812-5": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv810-1": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   1,
+   2
+  ]
+ },
+ "bwv810-2": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv810-3": {
   "names": [
    "Soprano",
    "Middle voice",
@@ -493,8 +633,7 @@
   ],
   "playable": [
    0,
-   1,
-   2
+   1
   ]
  },
  "bwv812-4": {
@@ -578,6 +717,51 @@
   "playable": [
    0,
    1,
+   2
+  ]
+ },
+ "bwv806-5": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv806-6": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv811-1": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   1,
+   2
+  ]
+ },
+ "bwv811-3": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
    2
   ]
  }

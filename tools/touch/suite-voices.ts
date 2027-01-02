@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parsePitch } from "../../src/music/pitch.ts";
 import type { XmlPart } from "./musicxml.ts";
-import { SPECS, build, VOICE_MAP_ORDER, VOICE_PROBE } from "./more-bach.ts";
+import { AOF_TABLE, SPECS, build, VOICE_MAP_ORDER, VOICE_PROBE } from "./more-bach.ts";
 
 type XNote = XmlPart["notes"][number];
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -31,16 +31,30 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv808-7": { n: 3, names: THREE },
   "bwv826-6": { n: 3, names: THREE },
   "bwv828-1": { n: 4, names: FOUR },
-  "bwv806-1": { n: 4, names: FOUR },
+  "bwv806-1": { n: 4, names: FOUR, playable: [0, 3] },
   "bwv830-1": { n: 4, names: FOUR },
   "bwv808-1": { n: 4, names: FOUR },
+  "bwv809-1": { n: 4, names: FOUR },
   // D1733: chordal dances, decided per piece (an inner line is playable when it moves on its own beats; lockstep chord fill is band-only)
   "bwv809-4": { n: 4, names: FOUR, playable: [0, 3] },
   "bwv811-4": { n: 4, names: FOUR, playable: [0, 3] },
+  // D2096: English Suite 3's Allemande and Courante, three lines in the print too.
+  "bwv808-2": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv808-3": { n: 3, names: THREE, playable: [0, 2] }, // the middle voice sounds in 18 of 33 bars (D2104)
   "bwv809-2": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv809-3": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv809-6": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv809-7": { n: 3, names: THREE, playable: [0, 2] },
+  // D2114: English Suite 2. The middle lines sound in part of the bars only; the Gigue's left hand is written in the right hand's stave for a few bars.
+  "bwv807-1": { n: 4, names: FOUR, playable: [0, 3] },
+  "bwv807-2": { n: 4, names: FOUR, playable: [0, 3] },
+  "bwv807-3": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv807-7": { n: 2, names: ["Soprano", "Bass"] },
   "bwv807-4": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
   "bwv828-3": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv811-1": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv811-2": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv811-3": { n: 3, names: THREE, playable: [0, 2] },
   "bwv812-1": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv815-3": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv827-2": { n: 3, names: THREE, playable: [0, 1, 2] },
@@ -57,17 +71,22 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv826-3": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv830-5": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
   "bwv811-5": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
-  "bwv806-2": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
-  "bwv806-7": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
+  "bwv806-2": { n: 4, names: FOUR, playable: [0, 3] },
+  "bwv806-7": { n: 4, names: FOUR, playable: [0, 1, 3] },
+  "bwv806-5": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv806-6": { n: 3, names: THREE, playable: [0, 2] },
   "bwv813-3": { n: 3, names: THREE, playable: [0, 2] },
   "bwv817-4": { n: 3, names: THREE, playable: [0, 2] },
   "bwv817-3": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
   "bwv812-5": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv810-1": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv810-2": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv810-3": { n: 3, names: THREE, playable: [0, 2] },
   "bwv810-4": { n: 3, names: THREE, playable: [0, 2] },
   "bwv814-6": { n: 3, names: THREE, playable: [0, 2] },
   "bwv814-3": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv808-4": { n: 4, names: FOUR, playable: [0, 2, 3] },
-  "bwv808-6": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv808-6": { n: 3, names: THREE, playable: [0, 1] }, // a musette: the lowest line is one held G (D2095)
   "bwv812-4": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv825-6": { n: 4, names: FOUR, playable: [0, 2, 3] },
   "bwv811-6": { n: 3, names: THREE, playable: [0, 1, 2] },
@@ -76,6 +95,279 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv812-3": { n: 4, names: FOUR, playable: [0, 3] },
   "bwv827-6": { n: 3, names: THREE, playable: [0, 1, 2] },
 };
+
+/**
+ * D2104: THE VOICES READ FROM THE PRINT, where the search over the notes alone goes against it. Each row: from bar and place, to bar and place (the end
+ * not included), the file's layers it covers ("*" all), the line. A place is counted in sixteenths from the bar's start (the upbeat bar 0 from its own).
+ * Later rows win over earlier ones; doubled noteheads and chord tones (-1, 10 + v) keep what the search gave them, except where a row says "!1:1" (that
+ * layer's note belongs to the line whatever the search said: of two noteheads on one key, the outer line, which the player may have, keeps its own; D2117).
+ */
+export type VoiceRow = [fromBar: number, from: number, toBar: number, to: number, layers: string, line: number];
+export const VOICES_READ: Record<string, VoiceRow[]> = {
+  // English Suite 3's Prelude (vol. 13, pp. 30-33). The print writes four voices only where several lines meet. A right hand written as one line is the
+  // soprano, a left hand written as one line the bass (also in the treble clef: layer 1:5), except where printed rests show an inner entry (bars 3, 69, 110).
+  "bwv808-1": [
+    [17, 0, 22, 0, "2:5", 3], [21, 0, 22, 0, "2:2", 1], [22, 0, 23, 0, "2:5", 3],
+    [35, 0, 60, 0, "1:5", 3], [40, 0, 60, 0, "2:5", 3], [53, 0, 54, 0, "2:2", 1],
+    [55, 0, 64, 0, "1:2", 1], [61, 0, 63, 0, "1:1", 0],
+    [75, 0, 76, 2, "1:1", 0],
+    [82, 0, 89, 0, "2:5", 3], [86, 0, 89, 0, "1:2", 1],
+    [100, 0, 101, 0, "1:5", 3], [101, 0, 109, 0, "1:1", 0], [109, 0, 110, 0, "1:5", 3],
+    [111, 0, 112, 0, "2:5", 2],
+    [123, 0, 138, 0, "1:1", 0], [123, 0, 126, 0, "1:2", 1], [127, 0, 137, 0, "2:5", 3],
+    [141, 0, 148, 0, "1:1", 0], [147, 0, 149, 0, "2:5", 3], [151, 0, 157, 0, "1:1", 0],
+    [161, 0, 184, 0, "2:5", 3], [161, 0, 184, 0, "1:5", 3], [173, 0, 184, 0, "1:1", 0],
+    [197, 0, 202, 0, "2:5", 3], [201, 0, 202, 0, "2:2", 1], [202, 0, 203, 0, "2:5", 3],
+  ],
+  // The Allemande (pp. 34-35), by the same rule. Bars 10-11: the run that falls into the left hand is the middle voice's (the soprano's rests are printed)
+  // and hands over to the bass at the second beat of bar 11 (a judgement: one line in the print).
+  "bwv808-2": [
+    [11, 0, 12, 0, "1:1", 0], [11, 4, 12, 0, "2:5", 2],
+    [14, 0, 17, 0, "2:5", 2], [17, 0, 18, 0, "1:1", 0], [18, 0, 18, 8, "2:5", 2], [23, 0, 24, 0, "1:1", 0],
+  ],
+  // The Courante (pp. 35-36), by the same rule; bars 5 and 32 keep the middle voice's printed entry over the bass's long G.
+  "bwv808-3": [
+    [6, 0, 9, 0, "2:5", 2], [9, 0, 10, 0, "1:1", 0], [17, 0, 18, 0, "1:5", 2], [19, 0, 19, 16, "2:5", 2], [24, 0, 25, 0, "2:5", 2],
+  ],
+  // English Suite 4 (vol. 13, pp. 41-52), by the same rule. The Prelude: two parts, and up to four where the print stacks them; the alto is the right hand's
+  // lower line, the tenor the left hand's upper one. Bar 44: the scale falling into the left hand is the tenor's (the print breaks the beam at the stave).
+  // Bar 64: the sixteenths under the soprano's held E-flat are the alto's, as the soprano's printed rests in bar 65 show.
+  "bwv809-1": [
+    [1, 0, 109, 0, "2:5", 3], [1, 0, 109, 0, "1:5", 3], [1, 0, 109, 0, "2:6", 3], [1, 0, 15, 12, "1:1", 0], [17, 0, 103, 12, "1:1", 0],
+    [105, 0, 109, 0, "1:1", 0], [1, 0, 109, 0, "2:1", 0], [1, 0, 109, 0, "2:2", 2], [18, 0, 25, 0, "1:2", 1], [28, 0, 57, 0, "1:2", 1],
+    [63, 0, 67, 0, "1:2", 1], [70, 0, 71, 0, "1:2", 1], [75, 0, 78, 0, "1:2", 1], [88, 0, 90, 0, "1:2", 1], [106, 0, 108, 0, "1:2", 1],
+    [19, 0, 20, 0, "2:6", 2], [107, 0, 108, 0, "2:6", 2], [21, 0, 22, 0, "2:5", 2], [22, 0, 22, 5, "2:5", 2], [24, 0, 25, 0, "2:6", 2],
+    [34, 0, 35, 0, "2:6", 2], [35, 8, 36, 13, "2:5", 2], [74, 14, 75, 13, "2:5", 2], [40, 4, 42, 0, "2:5", 2], [41, 14, 42, 0, "2:5", 3],
+    [44, 0, 46, 0, "2:6", 2], [54, 0, 54, 4, "1:2", 2], [54, 0, 56, 0, "1:3", 2], [61, 0, 63, 0, "2:5", 2], [64, 5, 64, 8, "1:2", 2],
+    [64, 8, 64, 9, "1:1", 2], [64, 9, 65, 0, "1:1", 1],
+  ],
+  // The Allemande (pp. 46-47): the left hand's single line in bars 1-2 and 21 is the bass; the line over the bass's C in bar 16 is the middle voice's to its end.
+  "bwv809-2": [[1, 0, 3, 0, "2:5", 2], [16, 15, 17, 0, "2:5", 1], [16, 15, 17, 0, "2:6", 1], [21, 0, 22, 0, "2:5", 2]],
+  // The Courante (p. 48): an inner line in bars 1 and 9 over the bass's long note, and in bars 10-13 and 19; the closing chords keep the search's reading.
+  "bwv809-3": [
+    [0, 0, 21, 0, "1:1", 0], [9, 0, 20, 0, "1:2", 1], [0, 0, 8, 0, "2:5", 2], [1, 0, 2, 0, "2:5", 1], [1, 0, 2, 0, "2:6", 2],
+    [9, 0, 20, 0, "2:5", 2], [9, 0, 10, 0, "2:5", 1], [9, 0, 10, 0, "2:6", 2],
+  ],
+  // The second Menuet (p. 50): the inner line is written in the left hand in bars 6, 10-11, 13-16 and 23, in the right in 7-9, 19-20, 29 and 31.
+  "bwv809-6": [
+    [1, 0, 33, 0, "1:1", 0], [1, 0, 33, 0, "1:2", 1], [1, 0, 33, 0, "2:5", 2], [1, 0, 33, 0, "2:6", 2], [6, 0, 7, 0, "2:5", 1],
+    [10, 0, 12, 0, "2:5", 1], [13, 0, 17, 0, "2:5", 1], [23, 0, 24, 0, "2:5", 1], [29, 0, 30, 0, "2:5", 1],
+  ],
+  // The Gigue (pp. 50-52), a fugue: the middle voice enters in bar 3 and is written until bar 8; after that the print has two parts.
+  "bwv809-7": [
+    [0, 0, 53, 0, "1:1", 0], [0, 0, 53, 0, "1:2", 1], [0, 0, 53, 0, "2:5", 2], [3, 0, 5, 0, "1:5", 1], [20, 0, 53, 0, "1:5", 2],
+  ],
+  // English Suite 2 (vol. 13, pp. 16-29), by the same rule. The Prelude: two parts, and three or four where the print stacks them. The middle line that takes
+  // up the subject's beginning (bars 31, 140, 143) or beats with the soprano (62-66) is the alto's whichever stave it stands in; so are bars 88-90, which
+  // answer 48-50 a fourth lower. Bars 47, 50 and 128: the left hand's upper line is the tenor's, over the bass's own stems.
+  "bwv807-1": [
+    [1, 0, 165, 0, "1:1", 0], [1, 0, 165, 0, "2:1", 0], [1, 0, 165, 0, "1:2", 1], [1, 0, 165, 0, "1:3", 2], [1, 0, 165, 0, "1:5", 3], [1, 0, 165, 0, "2:5", 3],
+    [1, 0, 165, 0, "2:2", 2], [1, 0, 165, 0, "2:6", 2], [31, 0, 32, 0, "2:6", 1], [140, 0, 141, 0, "2:6", 1], [143, 0, 144, 0, "2:2", 1],
+    [62, 0, 67, 0, "2:2", 1], [88, 6, 91, 0, "2:2", 1], [47, 0, 48, 0, "2:5", 2], [47, 0, 48, 0, "2:6", 3], [50, 4, 51, 0, "2:5", 2], [50, 4, 51, 0, "2:6", 3],
+    [128, 0, 129, 0, "2:5", 2], [128, 0, 129, 0, "2:6", 3],
+  ],
+  // The Allemande (pp. 22-23).
+  "bwv807-2": [
+    [0, 0, 25, 0, "1:1", 0], [0, 0, 25, 0, "1:2", 1], [0, 0, 25, 0, "1:3", 2], [0, 0, 25, 0, "1:5", 3], [0, 0, 25, 0, "2:5", 3], [0, 0, 25, 0, "2:2", 2],
+    [0, 0, 25, 0, "2:3", 2], [2, 0, 3, 0, "2:6", 2], [9, 8, 10, 0, "2:5", 2], [9, 8, 10, 0, "2:6", 3],
+  ],
+  // The Courante (p. 24): an inner line in bar 9 over the bass's dotted C.
+  "bwv807-3": [
+    [0, 0, 25, 0, "1:1", 0], [0, 0, 25, 0, "1:2", 1], [0, 0, 25, 0, "2:5", 2], [9, 0, 9, 8, "2:5", 1], [9, 0, 10, 0, "2:6", 2],
+  ],
+  // The Gigue (pp. 27-29), two parts throughout.
+  "bwv807-7": [[0, 0, 150, 0, "1:1", 0], [0, 0, 150, 0, "1:5", 1], [0, 0, 150, 0, "2:5", 1]],
+  // English Suite 3's Gigue, a fugue in three voices (Bach-Gesellschaft vol. 13, pp. 39-40, all 44 bars). Where the print writes one line in a hand,
+  // it is one voice here. Bars 14-18: the treble line is the middle voice's, the soprano resting before it brings the subject at the end of bar 18 (a
+  // judgement: the print writes one line there). Bars 20-26: the second half's first entry is the middle voice's, as the soprano's printed rests in bar 26 show.
+  "bwv808-7": [
+    [0, 0, 45, 0, "1:1", 0],
+    [0, 0, 45, 0, "2:1", 0],
+    [0, 0, 45, 0, "1:2", 1],
+    [0, 0, 45, 0, "1:5", 1],
+    [0, 0, 45, 0, "2:2", 1],
+    [0, 0, 45, 0, "2:5", 2],
+    [3, 0, 5, 0, "2:5", 1],
+    [14, 0, 18, 21, "1:1", 1],
+    [20, 21, 26, 21, "*", 1],
+    [20, 21, 26, 21, "2:5", 2],
+  ],
+  // English Suite 1's Prelude (vol. 13, pp. 3-4). The answer that falls from the right hand into the left (bars 10, 14, 17, 31) is the alto as far as the
+  // middle of the bar, where the tenor takes it over; bars 5-6: the held A is the alto's, the notes under it the tenor's; bar 37's thirds: the upper note.
+  "bwv806-1": [
+    [1, 0, 38, 0, "1:1", 0], [1, 0, 2, 0, "1:5", 0], [2, 0, 38, 0, "1:2", 1], [2, 0, 37, 0, "1:3", 1], [1, 0, 38, 0, "2:5", 3], [1, 0, 38, 0, "2:6", 3],
+    [5, 0, 6, 0, "1:2", 2], [6, 0, 7, 0, "2:5", 2], [8, 0, 10, 4, "2:5", 2],
+    [10, 0, 10, 12, "2:2", 1], [10, 12, 12, 0, "2:2", 2], [14, 12, 15, 0, "1:2", 2], [15, 0, 16, 0, "2:2", 2],
+    [16, 0, 18, 0, "2:5", 2], [17, 6, 17, 12, "2:5", 1], [23, 0, 24, 0, "2:2", 2], [23, 22, 24, 0, "1:2", 2], [24, 0, 27, 0, "2:5", 2],
+    [31, 0, 31, 12, "2:2", 1], [31, 12, 32, 0, "2:2", 2], [32, 0, 33, 0, "2:5", 2], [34, 0, 38, 0, "2:5", 2],
+    [37, 0, 38, 0, "!1:5", 2], [37, 0, 38, 0, "1:3", 1], [37, 0, 38, 0, "1:2", 11],
+    // Held tones of a chord, and two noteheads on one key.
+    [2, 0, 3, 0, "1:3", 11], [3, 0, 4, 0, "!2:5", 3], [4, 12, 5, 0, "!2:5", 3], [4, 12, 4, 13, "!1:2", 11], [22, 18, 22, 19, "!1:1", 0], [22, 18, 22, 19, "!1:2", 11],
+    [23, 18, 23, 19, "!1:3", 1], [36, 0, 37, 0, "!1:1", 0], [36, 0, 36, 1, "!1:2", 11], [36, 18, 36, 19, "!1:3", 11],
+  ],
+  // The Allemande (pp. 5-6), four voices in broken style. A tone the file writes twice (once in the arpeggio, once held) is one voice's; the held chord
+  // tones no voice takes are the band's. Bar 11: the run the print stems upwards is the soprano's.
+  "bwv806-2": [
+    [0, 0, 33, 0, "1:1", 0], [0, 0, 33, 0, "1:2", 1], [0, 0, 33, 0, "1:3", 11], [0, 0, 33, 0, "1:4", 11], [0, 0, 33, 0, "1:5", 2], [0, 0, 33, 0, "2:2", 2], [0, 0, 33, 0, "2:3", 2], [0, 0, 33, 0, "2:5", 2], [0, 0, 33, 0, "2:6", 3], [0, 0, 33, 0, "2:7", 13], [0, 0, 33, 0, "2:8", 13],
+    [1, 3, 1, 4, "1:3", 1], [1, 8, 1, 9, "1:3", 2], [2, 0, 3, 0, "1:4", 1], [2, 0, 3, 0, "2:2", 12], [4, 0, 4, 1, "!2:6", 3], [4, 0, 4, 1, "!2:5", 12], [5, 0, 6, 0, "2:5", 3], [5, 0, 6, 0, "2:6", 13],
+    [6, 0, 7, 0, "1:3", 1], [6, 0, 6, 12, "2:5", 3], [6, 8, 6, 9, "2:6", 13], [7, 0, 8, 0, "1:3", 1], [7, 0, 7, 12, "2:5", 3], [7, 8, 7, 9, "2:6", 13], [8, 0, 9, 0, "2:7", 2], [8, 12, 8, 13, "!2:6", 3], [8, 12, 8, 13, "!2:5", 12],
+    [9, 0, 10, 0, "2:5", 3], [10, 0, 11, 0, "1:3", 1], [10, 0, 10, 8, "2:5", 3], [10, 8, 10, 9, "!2:6", 3], [10, 8, 10, 9, "!2:5", 12], [11, 4, 11, 8, "1:2", 0], [11, 12, 11, 13, "!2:6", 3], [11, 12, 11, 13, "2:5", 12],
+    [13, 4, 13, 5, "!1:1", 0], [13, 0, 13, 1, "2:5", 3], [13, 2, 13, 3, "!2:5", 3], [13, 3, 13, 4, "!2:5", 2], [13, 0, 15, 0, "2:7", 12], [14, 0, 15, 0, "1:3", 1], [15, 0, 16, 0, "2:7", 12],
+    [16, 7, 16, 8, "2:7", 2], [16, 8, 16, 16, "2:7", 3], [17, 8, 17, 9, "1:2", 2], [17, 8, 17, 9, "1:3", 1], [18, 0, 18, 1, "!2:6", 3], [18, 12, 18, 13, "!2:6", 3], [18, 0, 19, 0, "2:7", 12], [18, 0, 18, 4, "1:3", 1],
+    [19, 0, 20, 0, "1:3", 2], [19, 0, 20, 0, "2:5", 3], [20, 0, 20, 1, "1:2", 11], [20, 0, 20, 1, "1:3", 1], [20, 0, 20, 1, "!2:6", 3], [20, 0, 20, 1, "!2:5", 12], [20, 8, 20, 16, "2:5", 3], [21, 0, 29, 0, "2:5", 3], [23, 5, 23, 16, "2:5", 2], [23, 0, 23, 1, "!2:6", 3], [23, 12, 23, 13, "!2:6", 3],
+    [29, 0, 29, 1, "!2:6", 3], [29, 0, 30, 0, "2:7", 12], [30, 0, 31, 0, "1:3", 1], [31, 0, 32, 0, "2:7", 12], [32, 0, 33, 0, "1:3", 2], [32, 8, 32, 16, "2:5", 3],
+    [0, 0, 33, 0, "!1:1", 0], [1, 2, 1, 3, "!2:5", 2], [1, 3, 1, 4, "1:3", 11], [4, 1, 4, 4, "!2:6", 3], [5, 4, 5, 16, "!2:5", 3], [6, 8, 6, 12, "!2:5", 3], [7, 8, 7, 12, "!2:5", 3], [8, 0, 9, 0, "!2:7", 2], [10, 9, 10, 12, "!2:6", 3], [10, 13, 10, 14, "!2:5", 2], [12, 11, 12, 12, "!2:2", 2],
+    [15, 1, 15, 2, "!2:5", 2], [16, 7, 16, 8, "!2:7", 2], [16, 9, 16, 12, "!2:7", 3], [17, 2, 17, 4, "!2:5", 2], [18, 1, 18, 2, "!2:5", 2], [18, 4, 18, 5, "!2:5", 2], [20, 1, 20, 8, "!2:5", 2], [20, 1, 20, 8, "2:5", 2], [29, 1, 29, 4, "!2:5", 2], [31, 1, 31, 2, "!2:5", 2], [32, 9, 32, 12, "!2:6", 3],
+    [32, 12, 32, 13, "!2:5", 2], [32, 12, 32, 13, "2:5", 2],
+  ],
+  // The first Courante (p. 7), three voices: where the left hand is printed with stems both ways, the upper stems are the middle voice and the
+  // lower the bass; a fourth part under a middle voice that is already moving is held chord, the band's.
+  "bwv806-3": [
+    [0, 0, 21, 0, "1:1", 0], [0, 0, 21, 0, "!1:1", 0], [0, 0, 21, 0, "1:2", 1], [0, 0, 21, 0, "1:3", 11], [0, 0, 21, 0, "2:2", 1], [0, 0, 21, 0, "2:5", 2], [0, 0, 21, 0, "2:6", 2], [0, 0, 21, 0, "!2:6", 2], [1, 0, 10, 0, "2:5", 1],
+    [1, 0, 2, 0, "1:2", 11], [2, 0, 3, 0, "2:2", 11], [3, 0, 4, 0, "2:5", 12], [4, 0, 5, 0, "2:5", 12], [5, 8, 5, 16, "2:5", 2], [5, 0, 6, 0, "1:2", 11], [6, 0, 6, 16, "2:5", 2], [7, 0, 8, 0, "2:5", 12], [8, 0, 9, 0, "2:5", 12], [9, 0, 9, 16, "2:5", 2], [9, 16, 9, 17, "2:5", 12],
+    [10, 8, 10, 24, "2:5", 12], [11, 0, 13, 0, "2:5", 1], [11, 0, 12, 0, "1:2", 11], [13, 16, 13, 24, "2:5", 1], [15, 0, 16, 0, "2:5", 1], [15, 0, 16, 0, "1:2", 11], [16, 16, 16, 24, "2:5", 1], [17, 0, 17, 6, "2:5", 1], [18, 16, 18, 17, "2:5", 12], [19, 16, 19, 17, "2:5", 12], [20, 8, 20, 24, "2:5", 12], [20, 4, 20, 5, "2:6", 2],
+    [3, 0, 4, 0, "!2:2", 1], [7, 0, 8, 0, "!2:2", 1], [4, 0, 5, 0, "!1:2", 1], [8, 0, 9, 0, "!1:2", 1], [9, 0, 10, 0, "!1:2", 1], [13, 0, 14, 0, "!1:2", 1], [14, 0, 15, 0, "!1:2", 1], [18, 0, 19, 0, "!1:2", 1], [2, 0, 3, 0, "!2:5", 1],
+  ],
+  // The second Courante (p. 8), three voices: the stems-down notes under the melody are the middle voice, wherever they are written; chord tones below it are the band's.
+  "bwv806-4": [
+    [0, 0, 25, 0, "1:1", 0], [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "1:2", 1], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "1:3", 11], [0, 0, 25, 0, "1:4", 11], [0, 0, 25, 0, "1:6", 11], [0, 0, 25, 0, "2:2", 1], [0, 0, 25, 0, "2:5", 2], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "2:6", 2], [0, 0, 25, 0, "!2:6", 2],
+    [4, 12, 4, 24, "!2:5", 1], [5, 0, 6, 0, "2:2", 11], [7, 16, 7, 17, "!2:5", 2], [8, 12, 8, 13, "!2:5", 12], [14, 0, 14, 24, "!2:5", 1], [18, 16, 18, 17, "!2:5", 12], [23, 16, 23, 17, "!2:5", 12], [24, 12, 24, 13, "!2:5", 12],
+    [8, 4, 8, 24, "!2:5", 12], [24, 4, 24, 24, "!2:5", 12], [24, 12, 24, 13, "!1:2v", 11],
+  ],
+  // The first Double (p. 9), three voices like the Courante it varies: the held chords the left hand's figure runs under are the band's.
+  "bwv806-5": [
+    [0, 0, 25, 0, "1:1", 0], [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "1:2", 1], [0, 0, 25, 0, "1:3", 11], [0, 0, 25, 0, "1:4", 11], [0, 0, 25, 0, "2:2", 11], [0, 0, 25, 0, "2:5", 2], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "2:6", 2], [0, 0, 25, 0, "!2:6", 2],
+    [8, 0, 9, 0, "!2:5", 12], [13, 0, 14, 0, "!2:5", 1], [14, 16, 14, 17, "!2:5", 12], [17, 0, 18, 0, "!2:5", 1], [21, 0, 21, 16, "!2:5", 1], [22, 0, 23, 0, "!2:5", 1], [24, 0, 25, 0, "!2:5", 12],
+  ],
+  // The second Double (p. 10), "avec la basse simple": the left hand is one running line, bars 5 and 6 written on the upper staff.
+  "bwv806-6": [
+    [0, 0, 25, 0, "1:1", 0], [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "1:2", 1], [0, 0, 25, 0, "1:3", 11], [0, 0, 25, 0, "!1:5", 2], [0, 0, 25, 0, "1:5", 2], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "2:5", 2], [0, 0, 25, 0, "!2:6", 12],
+    [12, 16, 12, 17, "!1:1v", 11], [13, 12, 13, 13, "!1:1v", 11], [20, 16, 20, 17, "!1:1v", 11], [20, 16, 20, 17, "!1:2v", 11], [22, 12, 22, 13, "!1:1v", 11], [13, 10, 13, 12, "!1:1", 1], [13, 8, 13, 9, "!1:2", 11],
+  ],
+  // The Sarabande (p. 11), four voices where the print writes four parts, fewer where it writes fewer.
+  "bwv806-7": [
+    [0, 0, 34, 0, "!1:1", 0], [0, 0, 34, 0, "1:1", 0], [0, 0, 34, 0, "!1:2", 1], [0, 0, 34, 0, "1:2", 1], [0, 0, 34, 0, "1:3", 2], [0, 0, 34, 0, "2:3", 2], [0, 0, 34, 0, "!2:6", 3], [0, 0, 34, 0, "2:6", 3], [0, 0, 34, 0, "!2:7", 3], [0, 0, 34, 0, "!2:5", 3],
+    [1, 0, 2, 0, "!2:5", 12], [1, 0, 2, 0, "!2:6", 12], [2, 0, 3, 0, "!2:5", 12], [2, 0, 3, 0, "!2:6", 12], [3, 0, 6, 0, "!2:5", 2], [9, 0, 10, 0, "!2:5", 2], [10, 0, 10, 1, "!2:5", 2], [11, 0, 12, 0, "!2:5", 2], [12, 0, 13, 0, "!2:5", 2], [19, 0, 20, 0, "!2:5", 2], [8, 0, 8, 4, "!2:5", 2], [8, 4, 8, 5, "!2:5", 2],
+    [3, 0, 3, 8, "!1:2v", 11], [32, 4, 32, 5, "!1:1v", 11], [32, 4, 32, 5, "!1:2v", 11], [32, 0, 33, 0, "!2:5", 2],
+  ],
+  // English Suite 5 (vol. 13, pp. 53-67), D2120, by the same rule. The Prelude, a fugue in three voices: a left hand written as one line is the bass, also on the
+  // upper staff; where printed stems part it (bars 8, 13), the upper stems are the middle voice. The chords struck against a running hand are the band's, bar their outer note.
+  "bwv810-1": [
+    [0, 0, 156, 0, "!1:1", 0], [0, 0, 156, 0, "!1:2", 1], [0, 0, 156, 0, "!1:3", 11], [0, 0, 156, 0, "!1:4", 11], [0, 0, 156, 0, "!1:6", 11], [0, 0, 156, 0, "!2:2", 1], [0, 0, 156, 0, "!2:5", 2], [0, 0, 156, 0, "!1:5", 2],
+    [0, 0, 51, 0, "!2:6", 2], [51, 0, 52, 0, "2:6", 2], [52, 0, 156, 0, "!2:6", 2],
+    [8, 0, 9, 0, "!2:5", 1], [8, 0, 9, 0, "!2:5v", 11], [124, 0, 125, 0, "!2:5", 1], [124, 0, 125, 0, "!2:5v", 11], [13, 0, 14, 0, "!2:5", 1], [13, 0, 14, 0, "!1:5", 1], [13, 0, 14, 0, "!1:1v", 11], [129, 0, 130, 0, "!1:1v", 11],
+    [20, 0, 22, 0, "!1:2v", 11], [136, 0, 138, 0, "!1:2v", 11], [25, 0, 27, 0, "!1:1v", 11], [141, 0, 143, 0, "!1:1v", 11],
+    [34, 0, 36, 0, "!2:5", 12], [34, 0, 35, 0, "!2:2", 12], [36, 0, 36, 2, "!2:5", 12], [150, 0, 152, 0, "!2:5", 12], [150, 0, 151, 0, "!2:2", 12], [152, 0, 152, 2, "!2:5", 12],
+    [40, 0, 49, 0, "!1:2", 11], [40, 0, 42, 0, "!2:2", 12], [42, 0, 44, 0, "!1:1v", 11], [46, 0, 48, 0, "!1:1v", 11], [44, 0, 46, 0, "!2:5", 12], [48, 0, 52, 0, "!2:5", 12], [48, 0, 49, 0, "!2:6", 12], [48, 0, 49, 0, "!2:6v", 2],
+    [52, 0, 54, 0, "!1:2v", 11], [52, 0, 53, 0, "!2:3", 12],
+    [81, 0, 86, 0, "!1:2", 11], [81, 0, 82, 0, "!1:1v", 11], [84, 0, 86, 0, "!1:1v", 11], [82, 0, 84, 0, "!2:5", 12], [86, 0, 88, 0, "!2:5", 12], [92, 0, 93, 0, "!1:2", 11], [117, 0, 118, 0, "!1:2", 11],
+  ],
+  // The Allemande (pp. 58-59): in the two closing bars the long bass note is the band's, the line that runs up from it the left hand's.
+  "bwv810-2": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!1:3", 11], [0, 0, 25, 0, "!1:4", 11], [0, 0, 25, 0, "!1:6", 11], [0, 0, 25, 0, "!2:2", 1], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!1:5", 2],
+    [0, 0, 25, 0, "!2:6", 12], [0, 0, 25, 0, "!2:7", 12],
+  ],
+  // The Courante (pp. 59-60): where two left-hand lines are stemmed apart, the lower is the bass, the upper the band's; the notes it holds under a run are the band's.
+  "bwv810-3": [
+    [0, 0, 29, 0, "!1:1", 0], [0, 0, 29, 0, "!1:2", 1], [0, 0, 29, 0, "!1:3", 11], [0, 0, 29, 0, "!1:4", 11], [0, 0, 29, 0, "!1:6", 11], [0, 0, 29, 0, "!2:2", 1], [0, 0, 29, 0, "!2:5", 2], [0, 0, 29, 0, "!1:5", 2],
+    [0, 0, 29, 0, "!2:6", 2], [4, 0, 5, 0, "!2:2", 12], [3, 0, 4, 0, "!2:6", 12], [5, 0, 6, 0, "!2:6", 12], [13, 0, 14, 0, "!2:6", 12], [28, 0, 29, 0, "!2:6", 12],
+    [10, 20, 10, 24, "!2:5", 12], [11, 0, 13, 0, "!2:5", 12], [14, 20, 14, 24, "!2:5", 12], [15, 0, 16, 0, "!2:5", 12], [18, 18, 18, 24, "!2:5", 12], [19, 0, 19, 6, "!2:5", 12], [19, 18, 19, 24, "!2:5", 12], [20, 0, 21, 0, "!2:5", 12], [21, 0, 21, 6, "!2:5", 12],
+    [21, 0, 22, 0, "!1:2v", 11], [25, 0, 26, 0, "!1:2v", 11],
+    [20, 0, 21, 0, "!2:5", 1], [20, 16, 21, 0, "!1:2", 11],
+  ],
+  // The Sarabande (p. 61): where the left hand has two lines (bars 8, 11-14, 24) the lower is the bass.
+  "bwv810-4": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!1:3", 11], [0, 0, 25, 0, "!1:4", 11], [0, 0, 25, 0, "!1:6", 11], [0, 0, 25, 0, "!2:2", 1], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!1:5", 2],
+    [0, 0, 25, 0, "!2:6", 2], [8, 8, 8, 12, "!2:5", 12], [11, 4, 11, 12, "!2:5", 12], [12, 0, 12, 4, "!2:5", 12], [13, 0, 15, 0, "!2:5", 12], [24, 8, 24, 12, "!2:5", 12],
+    [23, 0, 23, 1, "!1:2v", 11],
+  ],
+  // Passepied II (p. 63): three voices throughout, as stemmed.
+  "bwv810-6": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!2:5", 2],
+  ],
+  // The Gigue (pp. 64-65), a fugue in three voices: where the left hand has two lines (bars 44-46, 54-56, 60-69, 74-78) the upper is the middle voice.
+  "bwv810-7": [
+    [0, 0, 97, 0, "!1:1", 0], [0, 0, 97, 0, "!1:2", 1], [0, 0, 97, 0, "!1:3", 11], [0, 0, 97, 0, "!1:4", 11], [0, 0, 97, 0, "!1:6", 11], [0, 0, 97, 0, "!2:2", 1], [0, 0, 97, 0, "!2:5", 2], [0, 0, 97, 0, "!1:5", 2],
+    [0, 0, 97, 0, "!2:6", 2], [44, 0, 47, 0, "!2:5", 1], [45, 0, 47, 0, "!2:6", 12], [45, 0, 47, 0, "!2:6v", 2], [61, 0, 69, 0, "!2:5", 1], [92, 0, 95, 0, "!1:2v", 11],
+   
+  ],
+  // The Prelude (pp. 66-71): in the slow opening the held notes of the broken chords are the band's; in the fugue the right hand's lower line, or the upper of two in the left, is the middle voice, and a fourth part is the band's.
+  "bwv811-1": [
+    [0, 0, 195, 0, "!1:1", 0], [0, 0, 195, 0, "!1:2", 1], [0, 0, 195, 0, "!1:3", 11], [0, 0, 195, 0, "!1:4", 11], [0, 0, 195, 0, "!1:7", 11], [0, 0, 195, 0, "!1:5", 2], [0, 0, 195, 0, "!2:1", 0], [0, 0, 195, 0, "!2:2", 1], [0, 0, 195, 0, "!2:3", 12], [0, 0, 195, 0, "!2:5", 2], [0, 0, 195, 0, "!2:6", 2], [0, 0, 195, 0, "!2:7", 12], [0, 0, 195, 0, "!2:8", 12],
+    [1, 0, 6, 0, "!2:5", 1], [1, 0, 6, 0, "!1:2", 11], [6, 0, 7, 0, "!2:5", 12], [8, 0, 11, 0, "!2:5", 1], [12, 0, 15, 0, "!2:5", 1], [13, 0, 15, 0, "!1:2", 11], [15, 0, 15, 6, "!2:5", 12], [19, 0, 24, 0, "!2:5", 1],
+    [19, 0, 24, 0, "!1:2", 11], [24, 0, 25, 0, "!2:5", 12], [26, 0, 27, 0, "!1:2", 11], [37, 0, 38, 0, "!1:2v", 11], [37, 0, 38, 2, "!2:5", 12], [42, 0, 46, 4, "!2:5", 1], [47, 0, 48, 2, "!2:5", 12], [48, 0, 49, 0, "!1:2v", 11],
+    [49, 0, 50, 0, "!2:5", 1], [50, 0, 52, 7, "!2:5", 12], [53, 0, 57, 0, "!2:5", 1], [84, 0, 85, 10, "!2:5", 1], [85, 10, 86, 10, "!2:5", 12], [88, 0, 89, 16, "!2:5", 1], [89, 16, 90, 2, "!2:5", 12], [89, 16, 90, 0, "!1:1", 1],
+    [89, 0, 90, 0, "!1:2", 0], [96, 0, 98, 6, "!2:5", 12], [103, 0, 104, 0, "!2:6", 1], [104, 0, 105, 0, "!2:5", 1], [106, 0, 108, 0, "!2:6", 12], [106, 0, 107, 0, "!1:2v", 11], [109, 10, 110, 0, "!2:5", 12],
+    [113, 0, 113, 7, "!2:5", 12], [113, 7, 114, 0, "!2:5", 1], [113, 10, 114, 0, "!1:2", 11], [115, 0, 116, 0, "!2:5", 1], [115, 10, 116, 0, "!1:2", 11], [141, 0, 144, 0, "!2:5", 1], [143, 0, 145, 0, "!2:5v", 12],
+    [144, 0, 145, 0, "!2:5", 12], [145, 0, 147, 0, "!2:5", 1], [151, 0, 155, 4, "!2:5", 1], [156, 0, 157, 2, "!2:5", 12], [157, 0, 158, 0, "!1:2v", 11], [158, 0, 159, 0, "!2:5", 1], [159, 0, 161, 7, "!2:5", 12],
+    [162, 0, 166, 0, "!2:5", 1], [193, 0, 194, 10, "!2:5", 1], [194, 10, 196, 0, "!2:5", 12],
+  ],
+  // The Allemande (pp. 72-73): three voices; the held notes of the broken chords are the band's; where the left hand is written as two lines the lower is the bass.
+  "bwv811-2": [
+    [0, 0, 24, 0, "!1:1", 0], [0, 0, 24, 0, "!1:2", 1], [0, 0, 24, 0, "!1:3", 11], [0, 0, 24, 0, "!1:4", 11], [0, 0, 24, 0, "!1:5", 1], [0, 0, 24, 0, "!2:2", 1], [0, 0, 24, 0, "!2:3", 12], [0, 0, 24, 0, "!2:5", 2], [0, 0, 24, 0, "!2:6", 2],
+    [1, 0, 2, 0, "!2:6", 12], [4, 6, 4, 12, "!2:5", 12], [5, 10, 6, 0, "!2:5", 1], [6, 0, 7, 0, "!2:5", 12], [7, 8, 7, 12, "!2:5", 12], [10, 0, 11, 0, "!2:2", 12], [11, 0, 12, 0, "!2:6", 12], [12, 0, 12, 15, "!2:5", 1],
+    [12, 8, 13, 0, "!2:6", 12], [15, 8, 16, 0, "!2:5", 1], [18, 0, 19, 0, "!2:5", 1], [20, 0, 21, 0, "!2:2", 12], [21, 0, 23, 12, "!1:2", 11], [21, 0, 24, 0, "!2:5", 1], [24, 0, 25, 0, "!1:1v", 11],
+  ],
+  // The Courante (pp. 72-73): two lines, the left hand's in the upper staff for a bar and a half; the notes added at the chords are the band's.
+  "bwv811-3": [
+    [0, 0, 33, 0, "!1:1", 0], [0, 0, 33, 0, "!1:2", 1], [0, 0, 33, 0, "!1:3", 11], [0, 0, 33, 0, "!1:5", 2], [0, 0, 33, 0, "!2:5", 2],
+    [16, 0, 17, 0, "!1:1v", 11], [32, 0, 33, 0, "!1:1v", 11],
+  ],
+  // The Sarabande (pp. 74-75): four voices, the fifth note of a chord the band's.
+  "bwv811-4": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!1:3", 11], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!2:6", 3],
+    [3, 8, 4, 0, "!1:3", 2], [3, 8, 4, 0, "!2:5", 3],
+  ],
+  // The Double (pp. 74-75): the Sarabande's four voices broken into quavers; the moving notes are the voice, the notes held under them the band's.
+  "bwv811-5": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!1:3", 11], [0, 0, 25, 0, "!1:4", 11], [0, 0, 25, 0, "!1:5", 11], [0, 0, 25, 0, "!1:6", 11], [0, 0, 25, 0, "!2:2", 12], [0, 0, 25, 0, "!2:3", 12], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!2:6", 3], [0, 0, 25, 0, "!2:7", 12], [0, 0, 25, 0, "!2:8", 12],
+    [1, 0, 2, 0, "!1:2", 11], [1, 0, 2, 0, "!1:3", 1], [3, 0, 4, 0, "!2:5", 3], [3, 8, 4, 0, "!1:2", 11], [3, 0, 4, 0, "!1:3", 1], [3, 0, 4, 0, "!2:3", 1], [6, 8, 7, 0, "!2:5", 3], [7, 20, 8, 0, "!2:5", 3], [13, 0, 14, 0, "!2:5", 3],
+    [16, 0, 16, 16, "!2:5", 3], [16, 0, 17, 0, "!1:2", 11], [16, 0, 17, 0, "!1:4", 1], [17, 0, 18, 0, "!2:5", 3], [17, 0, 18, 0, "!2:2", 2], [20, 16, 21, 0, "!2:5", 3],
+  ],
+  // Gavotte I (p. 76): two voices in the right hand over the bass.
+  "bwv811-6": [
+    [0, 0, 33, 0, "!1:1", 0], [0, 0, 33, 0, "!1:2", 1], [0, 0, 33, 0, "!2:5", 2],
+  ],
+  // The Gigue (pp. 78-79): a fugue in three voices; the middle one passes between the hands.
+  "bwv811-8": [
+    [0, 0, 57, 0, "!1:1", 0], [0, 0, 57, 0, "!1:2", 1], [0, 0, 57, 0, "!1:3", 11], [0, 0, 57, 0, "!1:4", 11], [0, 0, 57, 0, "!1:5", 1], [0, 0, 57, 0, "!2:2", 1], [0, 0, 57, 0, "!2:3", 12], [0, 0, 57, 0, "!2:5", 2], [0, 0, 57, 0, "!2:6", 2],
+    [23, 0, 25, 0, "!2:5", 1], [24, 0, 25, 0, "!1:2", 11], [44, 0, 48, 0, "!2:5", 1], [44, 0, 45, 0, "!1:2", 11], [51, 0, 52, 0, "!1:2", 11], [52, 0, 53, 0, "!1:5", 11],
+  ],
+  // BWV 812 Allemande (D2126): three voices, read against the print (BG 13.2, p. 89). Fourth parts, chord notes and the held last chords by the band.
+  "bwv812-1": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!1:3", 11], [0, 0, 25, 0, "!1:4", 11], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!2:6", 2],
+    [10, 14, 10, 15, "!1:2", 11], [11, 0, 12, 0, "!2:5", 12], [12, 0, 13, 0, "!1:1v", 10], [13, 0, 15, 0, "!2:5", 1], [13, 0, 15, 0, "!1:2", 11], [16, 0, 17, 12, "!2:5", 1], [16, 0, 17, 0, "!1:2", 11], [18, 0, 18, 12, "!2:5", 1],
+    [20, 0, 21, 0, "!2:5", 12], [23, 9, 24, 0, "!2:5", 1], [24, 0, 25, 0, "!2:5", 12], [24, 11, 24, 12, "!1:1", 10], [24, 0, 25, 0, "!1:2v", 11],
+  ],
+  // BWV 812 Courante (D2126): three voices, read against the print (BG 13.2, p. 90); fourth and fifth parts by the band.
+  "bwv812-2": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!1:3", 11], [0, 0, 25, 0, "!1:5", 11], [0, 0, 25, 0, "!2:2", 1], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!2:6", 2], [0, 0, 25, 0, "!2:7", 2],
+    [1, 0, 2, 0, "!2:6", 12], [1, 0, 2, 0, "!1:3", 1], [1, 0, 2, 0, "!1:2", 11], [3, 0, 3, 20, "!2:5", 1], [3, 0, 3, 20, "!1:2", 11], [6, 0, 7, 22, "!2:5", 12], [9, 0, 12, 0, "!2:5", 12], [11, 18, 12, 0, "!2:6", 12],
+    [12, 18, 13, 8, "!2:5", 12], [17, 0, 17, 16, "!1:2", 11], [17, 0, 17, 16, "!2:5", 1], [19, 0, 20, 6, "!2:5", 1], [20, 16, 21, 0, "!2:5", 1], [24, 0, 25, 0, "!2:5", 12], [24, 10, 24, 12, "!1:1", 10],
+  ],
+  // BWV 812 Sarabande (D2126): four voices, read against the print (BG 13.2, p. 91): the bass alone in the left hand in bars 9 to 16.
+  "bwv812-3": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!1:3", 2], [0, 0, 25, 0, "!1:5", 2], [0, 0, 25, 0, "!2:3", 2], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!2:6", 3], [0, 0, 25, 0, "!2:7", 13],
+    [8, 0, 9, 0, "!1:3", 11], [9, 0, 17, 0, "!2:5", 3], [9, 0, 10, 0, "!1:2v", 11], [12, 0, 13, 0, "!2:3v", 13], [23, 0, 24, 0, "!2:3", 12], [24, 0, 25, 0, "!2:5", 12],
+  ],
+  // BWV 812 Menuet I (D2126): three voices; the middle one passes from the right hand to the left, as printed.
+  "bwv812-4": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!2:2", 1], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!2:6", 2],
+    [24, 0, 25, 0, "!2:5", 12],
+  ],
+  // BWV 812 Menuet II (D2126): three voices; in bars 18 to 20 the middle one is the left hand's upper part.
+  "bwv812-5": [
+    [0, 0, 41, 0, "!1:1", 0], [0, 0, 41, 0, "!1:2", 1], [0, 0, 41, 0, "!2:5", 2], [0, 0, 41, 0, "!2:6", 1],
+  ],
+  // BWV 812 Gigue (D2126): a fugue in three voices; the middle voice opens both halves (bars 1 and 13), as its line runs on in the print.
+  "bwv812-6": [
+    [0, 0, 29, 0, "!1:1", 0], [0, 0, 29, 0, "!1:2", 1], [0, 0, 29, 0, "!2:2", 1], [0, 0, 29, 0, "!2:5", 2], [0, 0, 29, 0, "!2:6", 2],
+    [1, 0, 2, 0, "!1:1", 1], [12, 0, 13, 0, "!2:5", 12], [13, 0, 15, 0, "!1:1", 1], [28, 0, 29, 0, "!2:5", 12],
+  ],
+};
+/** The line read for a note at `place` sixteenths into its bar, or undefined where nothing was read. */
+export const readLine = (rows: VoiceRow[], bar: number, place: number, layer: string): number | undefined =>
+  [...rows].reverse().find(([b0, p0, b1, p1, l]) => (l === "*" || l === layer) && (bar > b0 || (bar === b0 && place >= p0)) && (bar < b1 || (bar === b1 && place < p1)))?.[5];
 
 const W_BAND = 30, W_OUTER = 45, W_CROSS = 10, W_RECENT = 4, W_UNISON = 3, W_LAYER = 1.5, W_CHAIN = 9, BEAM = 300;
 
@@ -219,36 +511,64 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const row = JSON.parse(readFileSync(new URL("./suite-specs.json", import.meta.url), "utf8")).find((r: { id: string }) => r.id === id);
     const s = { ...SPECS.find((x) => x.id === id)!, xmlVoiceMap: undefined, xmlVoices: row.voices as string[], voiceNames: row.voiceNames as string[] }; // the two-hand baseline, whatever the config now says
     const cfg = SPLIT[id];
-    VOICE_PROBE.on = true;
-    VOICE_PROBE.rows.length = 0;
-    const before = build({ ...s }).f as Built;
-    const rows = VOICE_PROBE.rows.filter((r) => r.id === id).slice();
-    VOICE_PROBE.on = false;
-    // The notes of every range, onsets shifted onto the movement's own ticks, each tied to its original.
-    const shifted: XNote[] = [];
-    const orig = new Map<XNote, XNote>();
-    const barOf = new Map<XNote, number>();
-    for (const r of rows)
-      for (const n of r.notes) {
-        const c = [n[0] + r.shift, Math.min(n[1], r.end - n[0] - r.shift), ...n.slice(2)] as XNote; // a note running past its range's end is cut there, as the build cuts it
-        shifted.push(c);
-        orig.set(c, n);
-        barOf.set(n, r.bar(n));
+    // An entries table (D1835) names the lines the split makes: the two-hand baseline is built without it.
+    const table = AOF_TABLE.get(id);
+    AOF_TABLE.delete(id);
+    const plain = { ...s, firstEndings: undefined };
+    const readBars = (spec: typeof s) => {
+      VOICE_PROBE.on = true;
+      VOICE_PROBE.rows.length = 0;
+      const before = build({ ...spec }).f as Built;
+      const rows = VOICE_PROBE.rows.filter((r) => r.id === id).slice();
+      VOICE_PROBE.on = false;
+      // The notes of every range, onsets shifted onto the movement's own ticks, each tied to its original.
+      const shifted: XNote[] = [];
+      const orig = new Map<XNote, XNote>();
+      const barOf = new Map<XNote, number>();
+      for (const r of rows)
+        for (const n of r.notes) {
+          const c = [n[0] + r.shift, Math.min(n[1], r.end - n[0] - r.shift), ...n.slice(2)] as XNote; // a note running past its range's end is cut there, as the build cuts it
+          shifted.push(c);
+          orig.set(c, n);
+          barOf.set(n, r.bar(n));
+        }
+      const barTicks = (before as unknown as { barTicks: number }).barTicks;
+      const handOf = (n: XNote) => s.xmlVoices!.findIndex((v) => v.split("|").some((l) => l.split("@")[0] === `${n[3]}:${n[4]}`));
+      const voice = assign(shifted, cfg.n, barTicks, handOf);
+      if (VOICES_READ[id])
+        for (const [n, v] of voice) {
+          if (v < 0) continue;
+          const b = barOf.get(orig.get(n)!)!, P = row.P as number;
+          const start = P ? (b ? P + (b - 1) * barTicks : 0) : (b - 1) * barTicks;
+          const at = (n[0] - start) / 480;
+          const forced = VOICES_READ[id].filter((r) => r[4].startsWith("!"));
+          // "!1:1v" (D2117): the lower note where two of one layer start together, as in a chord written on one stem.
+          const lower = shifted.some((o) => o[0] === n[0] && o[3] === n[3] && o[4] === n[4] && parsePitch(o[2]).midi > parsePitch(n[2]).midi);
+          const own = (lower ? readLine(forced, b, at, `!${n[3]}:${n[4]}v`) : undefined) ?? readLine(forced, b, at, `!${n[3]}:${n[4]}`);
+          voice.set(n, own ?? (v >= BAND ? v : (readLine(VOICES_READ[id], b, at, `${n[3]}:${n[4]}`) ?? v)));
+        }
+      const bars: Record<string, number[]> = {};
+      const byBar = new Map<number, XNote[]>();
+      for (const c of shifted) {
+        const n = orig.get(c)!;
+        (byBar.get(barOf.get(n)!) ?? byBar.set(barOf.get(n)!, []).get(barOf.get(n)!)!).push(n);
       }
-    const barTicks = (build({ ...s }).f as unknown as { barTicks: number }).barTicks;
-    const handOf = (n: XNote) => s.xmlVoices!.findIndex((v) => v.split("|").some((l) => l.split("@")[0] === `${n[3]}:${n[4]}`));
-    const voice = assign(shifted, cfg.n, barTicks, handOf);
-    const bars: Record<string, number[]> = {};
-    const byBar = new Map<number, XNote[]>();
-    for (const c of shifted) {
-      const n = orig.get(c)!;
-      (byBar.get(barOf.get(n)!) ?? byBar.set(barOf.get(n)!, []).get(barOf.get(n)!)!).push(n);
+      const voiceOf = new Map<XNote, number>([...orig].map(([c, n]) => [n, voice.get(c)!]));
+      for (const [b, ns] of [...byBar].sort((a, c) => a[0] - c[0])) bars[String(b)] = ns.sort(VOICE_MAP_ORDER).map((n) => voiceOf.get(n)!);
+      return { before, shifted, orig, barOf, voice, bars };
+    };
+    const { before, shifted, orig, barOf, voice, bars } = readBars(plain);
+    // D2110: a first ending written otherwise than the second (Spec.firstEndings) has its own bar of notes, kept under its measure in the file.
+    const first: Record<string, Record<string, number[]>> = {};
+    for (const e of s.firstEndings ?? []) {
+      const r = s.repeats![e.repeat];
+      const other = readBars({ ...plain, xmlSplice: { use: e.use, of: e.of, upbeat: r.upbeat ?? 0 } } as typeof s).bars;
+      first[String(e.use)] = { [String(r.toBar)]: other[String(r.toBar)] };
     }
-    const voiceOf = new Map<XNote, number>([...orig].map(([c, n]) => [n, voice.get(c)!]));
-    for (const [b, ns] of [...byBar].sort((a, c) => a[0] - c[0])) bars[String(b)] = ns.sort(VOICE_MAP_ORDER).map((n) => voiceOf.get(n)!);
+    if (table) AOF_TABLE.set(id, table);
     const file = `${ROOT}data/sources/${s.dir}/pdmx/${id}-voices.json`;
     const about = `D1730: the line of each note of ${id}, by bar: ${cfg.names.map((n, i) => `${i} ${n}`).join(", ")}; 10 + a line: a chord tone (or a second notehead of one key) sounding as that line's band-only note (D363, D1144). In each bar the notes in more-bach.ts VOICE_MAP_ORDER. Written by tools/touch/suite-voices.ts; -1: an exact second notehead of one key (the two-hand build merges it too).`;
-    writeFileSync(file, JSON.stringify({ about, bars }).replace(/\],"/g, '],\n"') + "\n");
+    writeFileSync(file, JSON.stringify({ about, bars, ...(s.firstEndings ? { first } : {}) }).replace(/\],"/g, '],\n"') + "\n");
     const after = build({ ...s, xmlVoices: undefined, xmlVoiceMap: `${id}-voices.json`, voiceNames: cfg.names, playable: cfg.playable ?? cfg.names.map((_, i) => i) }).f as Built;
     const raw = shifted.filter((n) => voice.get(n)! >= 0).map((n) => `${n[0]}:${n[1]}:${parsePitch(n[2]).midi}`).sort().join("|");
     const same = key(after) === raw;

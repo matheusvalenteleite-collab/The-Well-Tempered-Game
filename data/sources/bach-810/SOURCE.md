@@ -35,11 +35,11 @@ No second source was found for the notes of this suite (Mutopia has none of its 
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (29 Dec 2026: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 13.2, pp. 53-67: `signs/print/edits.tsv`, D2120. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 29 Dec 2026 (D2120)
 
 All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 778371 by verits99 (https://musescore.com/user/13172/scores/778371), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -50,5 +50,18 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv810-3 | Courante | 3/2 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [28]} | - |
 | bwv810-4 | Sarabande | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv810-5 | Passepied I | 2/8, 3/8 | - | no repeat found: the file's measures once as written (not found (the file may write each half once, or vary its repeats)); metres in the file: 2/8, 3/8 |
-| bwv810-6 | Passepied II | 1/8, 2/8, 3/8 | {'half': 1, 'bars': [1]}, {'half': 2, 'bars': [9]} | metres in the file: 1/8, 2/8, 3/8 |
+| bwv810-6 | Passepied II | 1/8, 2/8, 3/8 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [24]} | metres in the file: 1/8, 2/8, 3/8 |
 | bwv810-7 | Gigue | 3/8 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+
+**Corrected 28 Dec 2026 (D2095):** Passepied II (bwv810-6) is an upbeat and 24 bars. The table of movements above still counts from one measure too early for it (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.
+
+**Read against the print 29 Dec 2026 (D2120):** `signs/print/edits.tsv` lists every difference between the file and the print (108 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is the state before that. Left as it is, or not certain:
+- Sarabande bar 19, left hand, second half of the last beat but one: the game keeps the file's G sharp and A sharp; the print shows no sharps there, but the bar repeats bar 18 a step higher, and the inner voice has A sharp at the same place;
+- two trills stand in brackets in the print, additions of the Bach-Gesellschaft's editors: Passepied I bar 31, Passepied II bar 15. The game plays them;
+- the signs rest on this one print: no second source for them was found.
+
+**Passepied I has no repeat signs in the print** (p. 64-65: a rondeau, its refrain written out each time), as the file has it. Passepied II repeats both halves.
+
+**First ending (D2120):** Allemande bar 12 only. Every other half in the suite ends alike both times.
+
+**Joined 29 Dec 2026 (D2120):** Passepied I, Passepied II and Passepied I again are one piece in the game (bwv810-5, 184 bars and an upbeat); bwv810-6 is only a building step.

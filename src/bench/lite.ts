@@ -316,11 +316,12 @@ const extraLevels = new Map<string, { label: string; ink: string }>();
  * stubs without `voices`, D1054; the computer's grid lists the preludes before their notes arrive: `difficultyOf` read `.length` of undefined and the page
  * went blank). The caller then shows the paired fugue's tier, not remembered, until the notes are in.
  */
-export function measuredLevel(f: { voices?: unknown }, id: string): { label: string; ink: string } | null {
-  if (!Array.isArray(f.voices)) return null;
+export function measuredLevel(f: { voices?: unknown; card?: TouchFugue["card"] }, id: string): { label: string; ink: string } | null {
+  // D2106: MORE BACH's and the CHORALES' stubs carry their stars.
+  if (!f.card && !Array.isArray(f.voices)) return null;
   const hit = extraLevels.get(id);
   if (hit) return hit;
-  const s = difficultyOf(f as TouchFugue).stars;
+  const s = f.card?.stars ?? difficultyOf(f as TouchFugue).stars;
   const lv = s <= 2 ? LITE_LEVELS.EASY : s === 3 ? LITE_LEVELS.NORMAL : LITE_LEVELS.HARD;
   extraLevels.set(id, lv);
   return lv;
@@ -568,3 +569,6 @@ export function foldsOf(id: string): string[] {
   const a = s ? areaOf(s.id) : null;
   return [...(a ? [`area-${a.id}`] : []), ...(f ? [f] : [])];
 }
+
+/** The grid's pieces for a book tab (on a phone the fugues only). */
+export const gridIds = (tab: LiteTab): string[] => (tab === "AOF" ? [...AOF_IDS] : tab === "INV" ? [...INV_IDS] : tab === "GOLD" ? [...GOLD_IDS] : liteAll(true).filter((id) => (id.startsWith("wtc2") ? "II" : "I") === tab));

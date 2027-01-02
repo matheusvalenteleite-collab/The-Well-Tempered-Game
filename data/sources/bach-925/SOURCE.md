@@ -1,4 +1,4 @@
-# Source: Bach, Prelude in D minor, BWV 925
+# Source: Bach, Prelude in D major, BWV 925
 
 Fetched 5 December 2026 from PDMX, "PDMX: A Large-Scale Public Domain MusicXML Dataset for Symbolic Music
 Processing" (Zenodo, 2025-06-01, DOI 10.5281/zenodo.15571083; the dataset CC BY 4.0), its file kept as
@@ -7,7 +7,7 @@ Processing" (Zenodo, 2025-06-01, DOI 10.5281/zenodo.15571083; the dataset CC BY 
 
 | game id | piece | score page | typeset by | source edition | licence |
 |---|---|---|---|---|---|
-| bwv925 | Prelude, D minor, 4/4, 18 bars, four voices | https://musescore.com/user/9008147/scores/4698251 | MuseScore user "TempoValued" | not named | the uploader's public-domain mark (metadata `license`: `publicdomain`) |
+| bwv925 | Prelude, D major, 4/4, 18 bars, four voices | https://musescore.com/user/9008147/scores/4698251 | MuseScore user "TempoValued" | not named | the uploader's public-domain mark (metadata `license`: `publicdomain`) |
 
 **Provisional until the ornament check.** Every note of the file is read; none is added. The file is titled
 "Praeludium ex d" (subtitle "(Prelude) BWV 925"); that it is the whole work is **not verified against a print**.
@@ -24,3 +24,5 @@ PDMX alone; no second witness was found. Repeats and metre as printed in the fil
 ## Checked against: second witness (Altnikol, 6 Dec)
 
 - no second free score found (searched PDMX, Mutopia); docs/reports/WITNESS-BATCH2.md
+
+**Key (D2098, 28 Dec 2026):** the game called this prelude D minor until now, after the uploader's heading "Praeludium ex d". Its notes are in D major (F sharp and C sharp throughout, a close on D with F sharp), and it is named so now.

@@ -412,9 +412,9 @@ export const BOOK1: Record<string, PieceColours> = {
     },
   },
   wtc1f17: {
-    // D893: FLUTE & HARP (was PET SOUNDS, withdrawn: D890).
-    sound: "fluteHarp",
-    soundWhy: "D893: 'noble and warm … solemnly slow' (Keller): A flat major in 4/4 at a crotchet of 54, four voices on FLUTE & HARP's alto flute, harp, viola and cello in a hall, the slow lines sustained (the voice probe's closest pair 1.94 against PET SOUNDS' 0.87; SUPER 16-BIT's 2.18 near, its alto a harpsichord's pluck); no drums.",
+    // D2091: CHORINHO (was FLUTE & HARP, D893; PET SOUNDS, withdrawn: D890).
+    sound: "chorinho",
+    soundWhy: "D2091 (the owner's own setting in Atlas): the flute, the clarinet, the cavaquinho and the seven-string guitar, a voice each. Before it, D893: 'noble and warm … solemnly slow' (Keller): A flat major in 4/4 at a crotchet of 54, four voices on FLUTE & HARP's alto flute, harp, viola and cello in a hall, the slow lines sustained (the voice probe's closest pair 1.94 against PET SOUNDS' 0.87; SUPER 16-BIT's 2.18 near, its alto a harpsichord's pluck); no drums.",
     character: "A solo at 8-9 and episodes 11-12, 14-15, 19-20 (Ledbetter), a cadence in E♭ (23), the reprise 27-35.",
     plans: {
       chamberOrgan: [

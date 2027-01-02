@@ -36,11 +36,11 @@ No second source was found for the notes of this suite (Mutopia has none of its 
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (29 Dec 2026: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 13.2, pp. 68-86: `signs/print/edits.tsv`, D2123. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 29 Dec 2026 (D2123)
 
 All 8 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 779796 by verits99 (https://musescore.com/user/13172/scores/779796), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -52,5 +52,16 @@ All 8 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv811-4 | Sarabande | 3/2, 6/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | metres in the file: 3/2, 6/4 |
 | bwv811-5 | Double | 3/2 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [24]} | - |
 | bwv811-6 | Gavotte I | 2/2, 2/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [32]} | metres in the file: 2/2, 2/4 |
-| bwv811-7 | Gavotte II | 2/2, 2/4 | {'half': 1, 'bars': [1]}, {'half': 2, 'bars': []} | metres in the file: 2/2, 2/4 |
+| bwv811-7 | Gavotte II | 2/2, 2/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [24]} | metres in the file: 2/2, 2/4 |
 | bwv811-8 | Gigue | 12/16 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
+
+**Corrected 28 Dec 2026 (D2095):** Gavotte II (bwv811-7) is an upbeat and 24 bars. The table of movements above still counts from one measure too early for it (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.
+
+**Read against the print 29 Dec 2026 (D2123):** `signs/print/edits.tsv` lists every difference between the file and the print (309 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is the state before that. The Gigue needed most: the file leaves out inner notes in bars 12, 24 and 37, puts the long trill of bar 30 on the wrong note, writes whole trills a step too high, and lacks the F sharp of the last chord (the suite ends in D major). Left as it is, or not certain:
+- Gigue bar 44, left hand: B flat, as printed; the print's natural there is a bracketed suggestion of its editors;
+- Allemande bar 18, left hand, F sharp 3: read so, the print is not quite clear;
+- the signs rest on this one print: no second source for them was found.
+
+**First endings (D2123):** the Double's two halves, Gavotte I's first half, Gavotte II's two halves; each compared with the print (the Double ends in minor the first time, in major the second).
+
+**Joined 29 Dec 2026 (D2123):** Gavotte I, Gavotte II and Gavotte I again are one piece in the game (bwv811-6, 88 bars and an upbeat); bwv811-7 is only a building step.

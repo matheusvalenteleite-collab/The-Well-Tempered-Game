@@ -155,6 +155,8 @@ export const BAND_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3, oneLayer: 
  * D385-D390, plays its soft notes on it): 10.9 MB against 57.6.
  */
 export const KEYS_SLIM: Slim = { rate: 24000, pluckedS: 3, stride: 3 };
+/** D2083: PIANO, four layers of all 22 keys and their release noises: a shorter pluck, so that they fit the cap (D540). */
+export const PLUS_SLIM: Slim = { rate: 24000, pluckedS: 2.5, stride: 3 };
 /* (D351's concertoLayouts, the concertos' layouts on NOCTURNE 32-BIT and TRACKER, gone with them: D510, D890.) */
 
 /** D1136: the Orgelbüchlein's line-ups on PIPE ORGAN (soprano, alto, tenor, pedal; the pans as the organ's own four). */
@@ -202,7 +204,7 @@ export const PRESETS: Preset[] = [
   // D560: slimmed (KEYS_SLIM), the soft layer kept; on a phone -2.6 dB (phoneGain 0.74): the slim fold keeps the stereo
   // recording's level through the middle seat's panner (sampled.ts slimData, +3 dB), where D421's phone fold (toMono) did not,
   // and D436's phone levels were set on that. The harpsichord, never folded on a phone (under BUDGET.phone), 1 dB under: +1 dB.
-  { id: "pianoSampled", levels: { wtc1f18: { gain: 1.07 } }, name: "PIANO (SAMPLED)", slots: ["pianoSampled", "pianoSampled", "pianoSampled", "pianoSampled", "pianoSampled"], room: 0, fx: "salon", by: oneKeyboard("pianoSampled"), slim: KEYS_SLIM, phoneGain: 0.74 },
+  { id: "pianoSampled", levels: { wtc1f18: { gain: 1.07 } }, name: "PIANO (SAMPLED)", slots: ["pianoSampled", "pianoSampled", "pianoSampled", "pianoSampled", "pianoSampled"], room: 0, fx: "salon", by: oneKeyboard("pianoSampled"), slim: PLUS_SLIM, phoneGain: 0.74 },
   // D294: ANALOG SYNTH (in place of D292's PIANO (FM)): WENDY CARLOS's patches (D209) revived, after Switched-On Bach.
   // D297: remade as SWITCHED-ON (the owner: "lackluster"; the id kept, so a stored choice keeps it): the
   // ladder's spit and resonance, the drift, a bass that snaps; the D294 patches kept above (carlos*).
@@ -433,7 +435,8 @@ export const PRESETS: Preset[] = [
       1: [["singS", 0]],
       2: [["singS", -0.1], ["singB", 0.1]],
       3: [["singS", -0.15], ["singA", 0], ["singB", 0.15]],
-      4: [["singS", -0.18], ["singA", -0.06], ["singT", 0.06], ["singB", 0.18]],
+      // D2070: the tenor 2 dB under, so the alto beside it is heard.
+      4: [["singS", -0.18], ["singA", -0.06], ["singT", 0.06, 0.8], ["singB", 0.18]],
       5: [["singS", -0.2], ["singS2", -0.1], ["singA", 0], ["singT", 0.1], ["singB", 0.2]],
       // D341: eight voices, BWV 228's two choirs (S A T B each), choir I on the left, choir II on the right.
       8: [["singS", -0.3], ["singA", -0.2], ["singT", -0.15], ["singB", -0.1], ["singS", 0.3], ["singA", 0.2], ["singT", 0.15], ["singB", 0.1]],
@@ -583,12 +586,13 @@ export const PRESETS: Preset[] = [
     by: {
       1: [["bachTrumpet", 0]],
       2: [["bachTrumpet", -0.1], ["bachBass", 0.08]],
-      3: [["bachTrumpet", -0.14], ["bachHorn", 0], ["bachBass", 0.1]],
+      // D2070: the horn of three and four voices 2 dB under.
+      3: [["bachTrumpet", -0.14], ["bachHorn", 0, 0.794], ["bachBass", 0.1]],
       // D579: the tenor on the tenor trombone (was the horn: its low register broad and dark in the tenor's compass, the
       // church's low mids its mud), the horn the entries' double (band-growth.ts).
       // D613 (v3): the alto on the horn (the quintet's horn place: four-voice altos lie G3-F#5, median G4, the horn's singing
       // register), not a second ff trumpet beside the first; the open trumpet II its entries' double (band-growth.ts).
-      4: [["bachTrumpet", -0.18], ["bachHorn", -0.06], ["bachTrombone", 0.08], ["bachBass", 0.12]],
+      4: [["bachTrumpet", -0.18], ["bachHorn", -0.06, 0.794], ["bachTrombone", 0.08], ["bachBass", 0.12]],
       // D614 (v3): the second trumpet of five straight-muted throughout (the two top voices apart by colour).
       5: [["bachTrumpet", -0.2], ["bachTrumpetMute", -0.08], ["bachHorn", 0.02], ["bachTrombone", 0.16], ["bachBass", 0.1]],
     },
@@ -598,8 +602,9 @@ export const PRESETS: Preset[] = [
     // D613: the two four-voice altos over the horn's top (F5 and three semitones: I/24's A5, II/17's A#5, which it would play
     // an octave down) keep the second trumpet.
     pieces: { wtc1f24: { 4: TRUMPET_ALTO }, wtc2f17: { 4: TRUMPET_ALTO } },
-    // (The entries' doubles' horn loaded with those line-ups too.)
-    also: ["bachHorn"],
+    // (The entries' doubles and the episodes' mute (band-growth.ts) loaded with a piece's own line-up too: without the tenor
+    // trombone's recordings a synthesized stand-in played the first doubled bass notes, D2069.)
+    also: ["bachHorn", "bachTrombone", "bachTrumpetMute"],
     chain: BAND_CHAINS.bachBrass,
     slim: BAND_SLIM,
   },
@@ -678,6 +683,8 @@ export const PRESETS: Preset[] = [
     // D560: +2.1 dB over its pre-promotion level on the phone model (the mean of I/21 b. 1-8, II/9 b. 1-5, I/2 b. 3-14): matched back.
     phoneGain: 0.64,
     slots: ["c2Flute", "c2Bandolim", "c2Bandolim", "c2Cavaco", "c27"],
+    // D2091 (the owner, 6 Dec): BWV 862's fugue: flute, clarinet, cavaquinho, seven-string guitar.
+    pieces: { wtc1f17: { 4: [["c2Flute", -0.18, CHORO_FLUTE_SEAT], ["c2Clarinet", 0.12], ["c2Cavaco", 0.24], ["c27", -0.04]] } },
     groove: "choroBand",
     kit: "latin",
     room: 0,
@@ -745,7 +752,9 @@ export const PRESETS: Preset[] = [
       5: [["a2Guitar", 0], ["a3John", 0], ["a3Vox", 0], ["a3Hofner", 0], ["a3Bass", 0, 1.78]],
     },
     // I/4's five voices (today's band has John and the bass 8.3 LU under the loudest voice alone, D645's 6): John +8.5 dB, the third guitar +3.5, the bass +5 (D1266: re-measured with the Hofner fuzzed: John 6.0, bass 6.1 LU under on a phone).
-    pieces: { wtc1f04: { 5: [["a2Guitar", 0], ["a3John", 0, 2.7], ["a3Hofner", 0, 1.5], ["a3Vox", 0], ["a3Bass", 0, 1.78]] } },
+    pieces: { wtc1f04: { 5: [["a2Guitar", 0], ["a3John", 0, 2.7], ["a3Hofner", 0, 1.5], ["a3Vox", 0], ["a3Bass", 0, 1.78]] },
+      // D2093 (the owner, 6 Dec: "almost starting to sound like the Beatles"): "Wer Sünde tut", the violins sung, the violas and the alto on two guitars, the Höfner under.
+      "bwv54-3": { 4: [["a3Vox", 0], ["a3John", 0], ["a2Guitar", 0], ["a3Bass", 0, 1.2]] } },
     chain: BAND_CHAINS.beatles,
     // D1262: the plucked notes cut at 2 s, not 3 (BAND_SLIM's): with the piano and two guitars the worst piece held 26.6 MB decoded (D540: 25); 20.3 so (D1266: the piano gone, a third guitar in: re-checked).
     slim: { ...BAND_SLIM, pluckedS: 2 },
@@ -771,7 +780,8 @@ export const PRESETS: Preset[] = [
       1: [["k2Synth", 0]],
       2: [["k2Synth", -0.05], ["k2Moog", 0]],
       3: [["k2Synth", -0.1], ["k2Fuzz", 0], ["k2Moog", 0]],
-      4: [["k2Tron", 0], ["k2Synth", -0.1], ["k2Fuzz", 0], ["k2Moog", 0]],
+      // D2070: the fuzz 3 dB under, the Mellotron and the synth 1 dB over.
+      4: [["k2Tron", 0, 1.122], ["k2Synth", -0.1, 1.122], ["k2Fuzz", 0, 0.708], ["k2Moog", 0]],
       5: [["k2Tron", 0], ["k2Synth", -0.1], ["k2Clean", 0], ["k2Fuzz", 0], ["k2Moog", 0]],
     },
     chain: BAND_CHAINS.krautrock,
@@ -791,6 +801,8 @@ export const PRESETS: Preset[] = [
     // D645: the bass's exciter on a phone (BOSSA2_BASS_PHONE_EXCITE), the rest a little under it there: II/7's phone mix where it was.
     // D703: and its fugues re-matched to the base after the balance was rebuilt (renders, both paths).
     levels: { wtc2f07: { gain: 1.07, phoneGain: 0.95 } },
+    // D2090 (the owner, 6 Dec): BWV 887's fugue as he set it in Atlas: flute and guitar on the soprano, the saxophone on the alto, bass and Rhodes under.
+    pieces: { wtc2f18: { 3: [["b2FluteGuitar", -0.12], ["b2Sax", 0.06], ["b2BassRhodes", -0.02]] } },
     groove: "bossaNova",
     kit: "bossa",
     room: 0,
@@ -858,8 +870,6 @@ export const PRESETS: Preset[] = [
   // voices the viola above the harp (a second harp's line in five). Seated as Debussy's trio, the harp in the middle.
   {
     id: "fluteHarp",
-    // D703: the fugue's own level re-matched to the base after the balance was rebuilt (renders, both paths).
-    levels: { wtc2f18: { gain: 0.92, phoneGain: 1.08 } },
     name: "FLUTE & HARP",
     // D586-D590: matched to the median of twelve offered sounds (D436's way: I/21 b. 1-8, II/9 b. 1-5, Herr Bach on top; measured).
     gain: 1,

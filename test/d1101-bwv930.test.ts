@@ -147,7 +147,7 @@ test("D1101: after the signs and the four readings the file's notes agree with T
   assert.deepEqual(own, [key(9, 8 * U, 38), key(9, 20 * U, 48), key(20, 16 * U, 74)].sort());
 });
 
-test("D1101: each half repeats once more by REPEAT (bars 1-16, 17-42), by the print's bars; the first half's button works, the last half's waits for the final slowing", () => {
+test("D1101: each half repeats once more by REPEAT (bars 1-16, 17-42), by the print's bars; both halves' buttons work", () => {
   assert.equal(f.repeats!.length, 2);
   const [r1, r2] = f.repeats!;
   assert.deepEqual([r1.fromBar, r1.toBar, r1.from, r1.to], [1, 16, 0, 16 * BAR]);
@@ -157,7 +157,7 @@ test("D1101: each half repeats once more by REPEAT (bars 1-16, 17-42), by the pr
     MECH.repeat = false;
     assert.deepEqual(repeatSectionsOf(f), []);
     MECH.repeat = true;
-    assert.deepEqual(repeatSectionsOf(f), [{ from: 0, to: 16 * BAR }]);
+    assert.deepEqual(repeatSectionsOf(f), [{ from: 0, to: 16 * BAR }, { from: 16 * BAR, to: 42 * BAR }]);
   } finally {
     MECH.repeat = was;
   }

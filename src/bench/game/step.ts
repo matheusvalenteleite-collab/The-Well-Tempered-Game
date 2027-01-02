@@ -1,4 +1,5 @@
 /** The game's frame step and the sweep of missed notes. Moved out of ProtoGame (proto-game.ts) as functions of the engine (code audit, Phase 2, D1145): each body as before, `this` written `self`; the method a one-line call. */
+import { endingsBack } from "./first-endings.ts";
 import { mixerActive } from "../../touch/chip/mixer.ts";
 import { beatOf, inBar, meterAt } from "../../touch/fugue.ts";
 import { fillsFor } from "../../touch/jazz-drums.ts";
@@ -13,6 +14,7 @@ import { ORGAN_TRILL_PIECES, organistTrill, realiseHeld, trillPlan } from "../..
 const TRILL_KEY_OVERLAP = 0.015;
 import { follow, joins } from "../../touch/phrasing.ts";
 import { MECH } from "../mechanics.ts";
+import { doublingFate } from "./doublings.ts";
 import { isHarp } from "../harp-gliss.ts";
 import { HARP_DAMP_TAU } from "../../touch/harp-ring.ts";
 import { SYNTH_TRILL, VOICE_LAB } from "../../touch/synth-lab.ts";
@@ -205,7 +207,7 @@ export function step(self: ProtoGame): boolean {
     const counting = self.nextBeat < self.entry || (self.resumeAt !== null && self.nextBeat < self.resumeAt);
     // D503: and what the rhythm section may follow: the tick and the beat (JAZZ QUARTET's scripted fills), the piece, Busoni's level here;
     // D521: the piece itself (BOSSA NOVA's drums read its form). D520/D522: SALSA's and CHORINHO's plan (latin-drums.ts: the pulse, the entries, the moments).
-    const band = !counting && (!self.o.solo || !!self.o.band) && !kimiko && ch.groove?.(self.timeAt(self.nextBeat), beatS, inBarBeat, Math.floor(n / PB), PB, compound, { tick: self.nextBeat, beat: B, fills: fillsFor(self.f, B, PB), end: self.f.length, dynDb: self.bandDynAt(self.nextBeat), piece: self.f, ...(LATIN_SOUNDS[preset().id] ? { latin: latinPlan(self.f, B, PB) } : {}) });
+    const band = !counting && (!self.o.solo || !!self.o.band) && !kimiko && ch.groove?.(self.timeAt(self.nextBeat), beatS, inBarBeat, Math.floor(n / PB), PB, compound, { tick: self.nextBeat, beat: B, fills: fillsFor(self.f, B, PB), end: self.goesRound ? Infinity : self.f.length, dynDb: self.bandDynAt(self.nextBeat), piece: self.f, ...(LATIN_SOUNDS[preset().id] ? { latin: latinPlan(self.f, B, PB) } : {}) });
     // D342: a drill's click (THE MANUAL), fading out where it asks.
     const ck = self.o.click;
     // D346: past the count-in, no click at all (the owner: "this metronome beating in every piece"); only a drill asks for one.
@@ -217,8 +219,33 @@ export function step(self: ProtoGame): boolean {
     if (!band && clickGain > 0.004) ch.tick(self.timeAt(self.nextBeat), accent, clickGain);
     self.nextBeat += B;
   }
-  while (self.nextOther < self.others.length && self.others[self.nextOther].on <= horizon) {
-    const n = self.others[self.nextOther++];
+  // D2092: a doubling of the player's line waits for the player's note: struck, it sounds with it; missed, it is silent (LISTEN and a take played back: as written).
+  const gated = !self.o.allBand && !self.listen;
+  const struck: { k: number; pass2: boolean }[] = [];
+  if (self.doublingsDue.length)
+    self.doublingsDue = self.doublingsDue.filter((d) => {
+      if (d.pass2 && self.rep?.seam) return true;
+      const fate = doublingFate(self, self.others[d.k]);
+      if (fate === "go") struck.push(d);
+      return fate === "wait";
+    });
+  const clock = { at: self.anchorAt, tick: self.anchorTick, rit: self.rit };
+  while (struck.length || (self.nextOther < self.others.length && self.others[self.nextOther].on <= horizon)) {
+    const late = struck.shift();
+    const waited = !!late;
+    const kn = late ? late.k : self.nextOther++;
+    // One of the first pass's, struck once the scheduler is in the repeat (Repeat's seam): on the first pass's clock.
+    const old = late && !late.pass2 && self.rep?.seam;
+    self.anchorAt = old ? old.at : clock.at;
+    self.anchorTick = old ? old.tick : clock.tick;
+    self.rit = old ? old.rit : clock.rit;
+    const n = self.others[kn];
+    if (gated && n.as && !waited) {
+      const pass2 = !!self.rep?.seam;
+      const fate = pass2 ? "wait" : doublingFate(self, n);
+      if (fate === "wait") self.doublingsDue.push({ k: kn, pass2 });
+      if (fate !== "go") continue;
+    }
     if (!self.rep?.seam && n.on < self.now - self.beat) continue;
     // D326: a voice muted (TOOLS) is not sounded.
     if (self.o.mute?.includes(n.voice)) continue;
@@ -232,7 +259,7 @@ export function step(self: ProtoGame): boolean {
     if (bp && n.midi === bp.midi && n.on >= bp.on && n.on < bp.end && bp.id === null) continue;
     // D1273: a note already sung within a run (voxRun: the voice moved to it on the run's one tone).
     if (MERGED.get(self)?.delete(`${n.voice}:${n.on}`)) continue;
-    const sh0 = self.shapes[self.nextOther - 1];
+    const sh0 = self.shapes[kn];
     // D612: a low brass note's length capped (never a joined one: the reading's slurs and ties as they are).
     const cap = !n.band && sh0.art !== "join" && sh0.art !== "syllable" && !sh0.over ? self.lengthCaps?.get(`${n.voice}:${n.on}`) : undefined;
     const sh1 = cap !== undefined && cap < sh0.hold ? { ...sh0, hold: cap } : sh0;
@@ -246,8 +273,11 @@ export function step(self: ProtoGame): boolean {
     const len0 = self.timeAt(n.on + n.dur * sh.hold) - self.timeAt(n.on) + sh.over + sh.stretch;
     // D2008: the family lift (harpsichord, strings, oboe, organ, piano sounds only): each instrument's lift at the entries (lift-family.ts).
     const fb = FAMILY.on && !n.band ? famBand(self.f, self.subj.cues, (t) => self.timeAt(t), n.voice, n.on, len0) : null;
-    const len = len0 + (fb ? fb.extS + fb.earlyS - fb.cutS - fb.lateS : 0);
-    const at = Math.max(ch.ctx.currentTime, self.timeAt(n.on) + sh.nudge - (fb?.earlyS ?? 0) + (fb?.lateS ?? 0));
+    const due = self.timeAt(n.on) + sh.nudge - (fb?.earlyS ?? 0) + (fb?.lateS ?? 0);
+    const at = Math.max(ch.ctx.currentTime, due);
+    const len1 = len0 + (fb ? fb.extS + fb.earlyS - fb.cutS - fb.lateS : 0);
+    // D2092: a doubling begun with a late strike still ends where it is written to.
+    const len = waited ? Math.max(Math.min(len1, 0.08), len1 - (at - due)) : len1;
     // D213: the subject brighter and crisper, the others duller during an entry; the fugue's effect on the subject.
     const sv0 = self.subj.shape(n.voice, n.on, voicing(n.voice, self.f.voices.length, false));
     const sv1 = fb ? { ...sv0, play: { ...sv0.play, ...fb.play, level: (sv0.play.level ?? 1) * (fb.play.level ?? 1) } } : sv0;
@@ -440,6 +470,9 @@ export function step(self: ProtoGame): boolean {
       if (ext) self.bandT!.hold(hx, sd, n.on + n.dur * sh.hold, sh.over + sh.nudge);
     }
   }
+  self.anchorAt = clock.at;
+  self.anchorTick = clock.tick;
+  self.rit = clock.rit;
   // D494: BLUETOOTH MODE no longer puts the player's notes on the schedule (arm): a note of the player's
   // voice sounds only from a touch, under any audio setting (the owner: "it was playing the first note of
   // the player's voice automatically even if I didn't tap").
@@ -466,6 +499,7 @@ export function step(self: ProtoGame): boolean {
   if (self.o.fail && self.crowd <= 0 && self.failedAt === null) {
     // D1081: lost in a repeat's second pass: the grade is the first pass's, the rest of the piece unplayed.
     self.failedAt = self.rep?.pass === 2 ? self.repeatSettle(true) : self.now;
+    endingsBack(self);
     self.stopAll();
     return true;
   }
@@ -477,6 +511,7 @@ export function step(self: ProtoGame): boolean {
   // D293: the zones are seen, not heard (the room, the drive: a change of sound earned by playing).
   if (self.now > self.end) {
     self.stopAll();
+    endingsBack(self);
     return true;
   }
   return false;

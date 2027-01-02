@@ -11,7 +11,7 @@ import { keySteps, MORDENT_NOTE_S, mordentUnit, ornamentUnit, realise, TRILL_SET
 import { MECH } from "../bench/mechanics.ts";
 import { parsePitch } from "../music/pitch.ts";
 import { FRENCH, frenchParts, frenchPerformed, type TrillPlace } from "./french-manner.ts";
-import { beatOf, type TouchFugue, type TouchNote } from "./fugue.ts";
+import { beatOf, signatureKeyAt, type TouchFugue, type TouchNote } from "./fugue.ts";
 import type { FreeKind } from "./free-ornament.ts";
 
 type Row = [number, number, string, string, string[]?];
@@ -398,17 +398,26 @@ export function contextSteps(f: TouchFugue, on: number, midi: number, signs = ""
   return up === 1 || up === 2 ? { stepAbove: () => up, stepBelow: read.stepBelow } : read;
 }
 
+/** D2123: a trill whose upper note the print marks a whole step above, where the bar before it and the signature say a half: 811's Gigue 30, B natural over A (the natural stands by the sign). D2126: 812's Gigue 21, C over B flat, where the bar's only C so far is another voice's C sharp. */
+const WHOLE_ABOVE = new Set(["bwv811-8:167040", "bwv812-6:157440"]);
+
 function readSteps(f: TouchFugue, on: number, midi: number, signs: string): { stepAbove(m: number): number; stepBelow(m: number): number } {
-  const sig = keySteps(signature(f.key));
+  const sig = keySteps(signature(signatureKeyAt(f, on)));
   let step: number | null = null;
   for (const v of f.voices) for (const n of v) if (n[0] === on && n[2] === midi) step = n[3];
+  // D2096: a sign on a band-only note (BandVoice.orn): its letter from that note, so its steps are read from the bar like any other's.
+  if (step === null) for (const b of f.bandVoices ?? []) for (const n of b.notes) if (n[0] === on && n[2] === midi) step = n[3];
   if (step === null) return sig;
+  // D2117, D2126: in the English Suites and French Suite 1 a small letter was set by hand from the print (data/sources/bach-<bwv>/signs/print/edits.tsv), against what the bar says.
+  const byHand = /^bwv8(0[6-9]|1[0-2])-/.test(f.id);
   const barOn = [...f.bars].reverse().find((b) => b.on <= on)?.on ?? 0;
-  const alter = signature(f.key);
+  const alter = signature(signatureKeyAt(f, on));
   const pcOf = (m: number) => ((m % 12) + 12) % 12;
   const neighbour = (dir: 1 | -1): number | null => {
     const letter = ((((step as number) + dir) % 7) + 7) % 7;
     const dist = (pc: number) => (dir > 0 ? (pc - pcOf(midi) + 12) % 12 : (pcOf(midi) - pc + 12) % 12);
+    if (byHand && (dir > 0 ? /[tw]/ : /m/).test(signs)) return 1;
+    if (dir > 0 && WHOLE_ABOVE.has(`${f.id}:${on}`)) return 2;
     let best: [number, number] | null = null;
     for (const v of f.voices) for (const n of v) if (n[0] >= barOn && n[0] <= on && (((n[3] % 7) + 7) % 7) === letter && !(n[0] === on && n[2] === midi) && (!best || n[0] >= best[0])) best = [n[0], pcOf(n[2])];
     if (best && (dist(best[1]) === 1 || dist(best[1]) === 2)) return dist(best[1]);

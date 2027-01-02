@@ -53,7 +53,7 @@ test("the drawn join is the judge's; DETACHED asked only where the score has no 
   assert.match(src("src/touch/MusicBox.tsx"), /nx\.at <= n\.up \|\| nx\.joinedIn/);
   const g = gameSource();
   assert.match(g, /if \(!slide\) notes\[i\]\.joinedIn = over;/);
-  assert.match(g, /askJoin === false && this\.joinedAt\(i, h\.k\)\) this\.styled\(!over, at, "DETACHED ✓"\)/);
+  assert.match(g, /askJoin === false && this\.joinedAt\(i, h\.k\)\) this\.joinAsked\("apart", !over\)/);
   assert.equal(cadenceName({ on: 0, bar: 1, key: "g", kind: "perfect" }), "FULL CADENCE · G MINOR");
 });
 

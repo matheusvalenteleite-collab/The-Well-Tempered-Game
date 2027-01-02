@@ -18,7 +18,8 @@ const STEP = process.env.STEP || '';
 // the JSON's `preroll` says how much (sample 0 = tick 0 - preroll).
 const PREROLL = +(process.env.PREROLL || 0);
 // D1280: PRE=<js> runs in the page before the render (an async body; a trial's patch change for this render only, the game untouched).
-const PRE = process.env.PRE || '';
+// WORLD_SFX=0: the scene's own sound effects (world-sfx.ts: crackle, murmur...) off for this render. A solo render needs it: they sound with every line muted.
+const PRE = (process.env.WORLD_SFX === '0' ? "(await import('/src/touch/world-sfx.ts')).setSfxLab({ on: false });\n" : '') + (process.env.PRE || '');
 // D1308: PLAYER=<voice> plays that voice as the player (the demonstration's thumbs through the player's own path: CAPELLA's sung line);
 // BEND=1 with it pushes each of its notes held past 0.3 s (alternately darker and brighter, in, held, eased back: vox-bend.ts's demonstration).
 const PLAYER = process.env.PLAYER === undefined ? -1 : +process.env.PLAYER, BEND = !!process.env.BEND;
@@ -115,6 +116,8 @@ const INJECT = process.env.READING ? (() => {
       const Real = window.AudioContext; let ac = null;
       window.AudioContext = function () { ac = new OfflineAudioContext(2, Math.ceil(SR * dur), SR); return ac; };
       const ch = new chipM.Chip(); window.AudioContext = Real; ch.lag = 0;
+      // Every note a synthesized stand-in played for a recording that was not loaded (voice-note.ts): a fault in a clip (BACH BRASS I/6's stray low note).
+      const standIns = [], pn0 = ch.patchNote; ch.patchNote = function (m, at, d, v, pt, ...r) { if (pt?.sample) standIns.push([m, +at.toFixed(3), pt.sample]); return pn0.call(this, m, at, d, v, pt, ...r); };
       await ch.prepare(f.voices.flat().map((n) => n[2]), f.voices[voice].map((n) => n[2]), chipM.openingOf(f));
       const SM = await import('/src/touch/sampled.ts'); const sets = process_sets.length ? Object.fromEntries(process_sets.map((k) => [k, SM.loadedMidis(k).length])) : undefined;
       const proto = protoById(window.__renderProto || 'ladder');
@@ -244,7 +247,7 @@ const INJECT = process.env.READING ? (() => {
       // D1382: PROTO=<id> plays the demonstration in that mode (keys: a tap a note, no slides; default ladder).
       // D1382: SCORE=1 returns every line's written notes in the passage (`score[v]`; `fromS`: the clip's sample 0 on the recording's clock less PRE_S) (start and end in the clip's seconds, pitch): the machine check's truth.
       const score = window.__renderScore ? f.voices.map((vn) => vn.filter((n) => n[0] >= from && n[0] < until).map((n) => [g.timeAt(n[0]) - first + pre, g.timeAt(n[0] + n[1]) - first + pre, n[2]])) : null;
-      return { brDbg: window.__brDbg ?? null, room: window.__roomDbg ?? null, bowDbg: window.__bowDbg, passes: window.__passes ?? null, turnSpot: window.__turnSpot ?? null, bowLen: blState ? blState.BOWM.BOW_LENGTH.mode : null, passAt: window.__passAt ?? null, bowLog: window.__bowLog ?? null, ...(score ? { score, player: voice, fromS: g.timeAt(from) - g.timeAt(0) - pre } : {}), ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), ...(window.__recInfo ? { rec: window.__recInfo } : {}), preroll: pre, sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, pcm: btoa(s) };
+      return { brDbg: window.__brDbg ?? null, room: window.__roomDbg ?? null, bowDbg: window.__bowDbg, passes: window.__passes ?? null, turnSpot: window.__turnSpot ?? null, bowLen: blState ? blState.BOWM.BOW_LENGTH.mode : null, passAt: window.__passAt ?? null, bowLog: window.__bowLog ?? null, ...(score ? { score, player: voice, fromS: g.timeAt(from) - g.timeAt(0) - pre } : {}), ...(notes ? { notes, first, t0: g.timeAt(0) } : {}), ...(window.__recInfo ? { rec: window.__recInfo } : {}), preroll: pre, sets, tempo: TEMPO, tmap: !!mwarp, reading: reading ? reading.work : null, artic: ARTIC, fromBar: FROM_BAR || 1, id, sound, name: f.name, voices: n0, drums, bpm, toBar, secs: z - first, check, stolen: ch.stolen, stolenOwn: ch.stolenOwn, stolenSounding: ch.stolenSounding, stolenAny: ch.stolenAnySounding, cap: ch.cap, failed: ch.failed, standIns, pcm: btoa(s) };
     }, [sound, id, SR, MAXS, force, UNSLIM, INJECT, NO_READING, FROM_BAR, TO_BAR, ARTIC, PAD, TEMPO, PRE, DRUMS, TUNING, MUTE, (process.env.SETS || '').split(',').filter(Boolean), UNSET, PLAYER, BEND, PREROLL, process.env.BOW || '', process.env.BOWLINE ? { voice: process.env.BOWLINE, gest: process.env.BOWLINE_GEST === '1', pass: process.env.BOWLINE_PASS || '' } : null, process.env.BREATHLINE ? { voice: process.env.BREATHLINE, gest: process.env.BREATH_GEST !== '0' } : null]).catch((e) => ({ error: String(e) }));
     if (r.error) { console.log(id, 'ERROR', r.error); await ctx.close(); continue; }
     fs.writeFileSync(`${outDir}/${key}.f32`, Buffer.from(r.pcm, 'base64')); delete r.pcm;

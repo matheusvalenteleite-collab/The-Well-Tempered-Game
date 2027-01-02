@@ -1,0 +1,80 @@
+{
+ "ok": true,
+ "res": [
+  {
+   "name": "the trumpet holds its notes in A and B alone (same count, at least 20)",
+   "ok": true,
+   "detail": "A 72 B 72 notes"
+  },
+  {
+   "name": "the band clips hold every line, the same notes in A and B, and all nine lines of the score",
+   "ok": true,
+   "detail": "A 72,127,153,180,120,94,81,105,140 B 72,127,153,180,120,94,81,105,140"
+  },
+  {
+   "name": "every note found where the game puts it (right = all), band A and B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no clipping (peak under 0.99)",
+   "ok": true,
+   "detail": "0.27 0.27 0.44 0.44"
+  },
+  {
+   "name": "B differs from A (the trumpet alone differs by at least 10% of its level)",
+   "ok": true,
+   "detail": "difference 106% of A"
+  },
+  {
+   "name": "the band without the trumpet is the same in A and B (to -35 dB)",
+   "ok": true,
+   "detail": "difference -36 dB"
+  },
+  {
+   "name": "the trumpet does not mask the band (at most 3 dB over the rest of the band), A and B",
+   "ok": true,
+   "detail": "trumpet over band: A -11.8 dB, B -12.4 dB"
+  },
+  {
+   "name": "B's trumpet level within 3 dB of A's",
+   "ok": true,
+   "detail": "-0.6 dB"
+  },
+  {
+   "name": "A (octave low, as imported): a clear fundamental at the written pitches (58 long notes; the written pitch or its octave within 15 dB of the strongest peak, in at least 80%)",
+   "ok": true,
+   "detail": "58/58 pitched"
+  },
+  {
+   "name": "A (octave low, as imported): little noise (median spectral flatness at most 0.2)",
+   "ok": true,
+   "detail": "median flatness 0.003"
+  },
+  {
+   "name": "A (octave low, as imported): the written range is 53-79",
+   "ok": true,
+   "detail": "lowest 53, highest 72 of 72 notes"
+  },
+  {
+   "name": "B (octave up, the clarino): a clear fundamental at the written pitches (58 long notes; the written pitch or its octave within 15 dB of the strongest peak, in at least 80%)",
+   "ok": true,
+   "detail": "58/58 pitched"
+  },
+  {
+   "name": "B (octave up, the clarino): little noise (median spectral flatness at most 0.2)",
+   "ok": true,
+   "detail": "median flatness 0.002"
+  },
+  {
+   "name": "B (octave up, the clarino): the written range is 65-91",
+   "ok": true,
+   "detail": "lowest 65, highest 84 of 72 notes"
+  },
+  {
+   "name": "B is exactly A up an octave (same notes and times, every pitch +12)",
+   "ok": true,
+   "detail": "72 notes in A, 72 in B"
+  }
+ ]
+}

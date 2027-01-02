@@ -32,6 +32,9 @@ export function pieceWord(f: Pick<TouchFugue, "id" | "kind" | "collection" | "sh
       return "INVENTIO";
     case "sin":
       return "SINFONIA";
+    case "goldberg":
+      // D2107: the print's own headings ("Aria", "Variatio 1.").
+      return f.id === "bwv988-00" ? "ARIA" : "VARIATIO";
     case "motet":
       return /fugue/i.test(f.title) ? "FUGA" : "MOTETTE";
     case "keyboard":

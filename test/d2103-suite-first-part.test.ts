@@ -1,0 +1,16 @@
+/** D2103: English Suites 3 and 4 offer the tune first; the rule is for the suites taken up by hand and changes no other piece. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadExtras, MORE_BACH } from "../src/touch/fugue.ts";
+import { defaultVoice } from "../src/bench/flow.ts";
+
+await loadExtras();
+const of = (id: string) => MORE_BACH.find((f) => f.id === id)!;
+const all = (id: string) => of(id).playable ?? of(id).voices.map((_, v) => v);
+
+test("every movement of BWV 806 to 811 offers its top line first", () => {
+  for (const id of ["bwv806-1", "bwv806-2", "bwv806-3", "bwv806-4", "bwv806-5", "bwv806-6", "bwv806-7", "bwv806-8", "bwv806-10", "bwv807-1", "bwv807-2", "bwv807-3", "bwv807-4", "bwv807-5", "bwv807-7", "bwv808-1", "bwv808-2", "bwv808-3", "bwv808-4", "bwv808-5", "bwv808-7", "bwv809-1", "bwv809-2", "bwv809-3", "bwv809-4", "bwv809-5", "bwv809-7", "bwv810-1", "bwv810-2", "bwv810-3", "bwv810-4", "bwv810-5", "bwv810-7", "bwv811-1", "bwv811-2", "bwv811-3", "bwv811-4", "bwv811-5", "bwv811-6", "bwv811-8", "bwv812-1", "bwv812-2", "bwv812-3", "bwv812-4", "bwv812-6"]) assert.equal(defaultVoice(of(id), all(id)), 0, id);
+});
+test("only suites with a part named by hand are touched", () => {
+  assert.deepEqual([...new Set(MORE_BACH.filter((f) => f.collection === "suite" && f.defaultVoice !== undefined).map((f) => f.id.split("-")[0]))], ["bwv806", "bwv807", "bwv808", "bwv809", "bwv810", "bwv811", "bwv812"]);
+});

@@ -33,6 +33,8 @@ export function saveNewMech(on: boolean) {
 /** At the page's start (play.html): the new mechanics on for every player (D1060), unless an unlocked device switched them off. Returns whether they are. */
 export function applyNewMech(): boolean {
   const on = !unlocked() || newMechStored();
+  // D2097: REPEAT for every player (the owner's rulings D1078/D1079), where the print marks repeats, whatever the switch says.
+  lockMech({ repeat: true });
   if (on) {
     // D1474: the developer view's STRING CONSORT bowed freely (THE FREE BOW, a prototype for the owner); every player as before.
     // D1453: and its harpsichord's ornaments plucked by the thumb's own moves (THE THUMB'S KEYS). D1510: and REPEAT shown there
@@ -41,7 +43,7 @@ export function applyNewMech(): boolean {
     // D1640 (owner, 5 Dec: "ornaments are bugged on harpsichord. urgent"): THE THUMB'S KEYS OFF for everyone, the developer view too
     // (keysMore needs them, so gestures 3-8 rest with them): a flick plays the whole printed ornament again, as before D1530.
     // D1750-D1751: and the band making room under a loud line, the winds' free breath (developer view only, for the owner's ear).
-    lockMech({ bow: true, thumbKeys: false, drumFeel: true, ...(unlocked() ? { freeBow: true, repeat: true, bandRoom: true, freeBreath: true } : {}) });
+    lockMech({ bow: true, thumbKeys: false, drumFeel: true, ...(unlocked() ? { freeBow: true, bandRoom: true, freeBreath: true } : {}) });
     setBowLayersWanted(true);
   }
   return on;

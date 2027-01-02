@@ -34,3 +34,6 @@
 | bwv1006-5 | 32 | 157 + 21 = 178 | 180 (two unisons merged, D363) |
 | bwv1006-6 | 37 | 269 + 6 = 275 | 275 |
 | bwv1006-7 | 33 | 333 | 333 |
+
+## A doubled silence taken out (28 Dec 2026, D2097)
+The LilyPond file fills the first section's last bar with a silent skip and then gives the next section its own upbeat (`\partial`), so everything after the sign came an upbeat late, off its barlines. `cutSilence` in `tools/touch/more-bach.ts` takes that silence out (Loure, a dotted quarter; Gavotte en Rondeau, a whole bar's worth; Bourrée, a quarter; Gigue, a quaver). No note is added, removed or changed in length. This replaces what is said above about these gaps, and the repeats' turning points above are now those of the game's own data (`data/touch/more-bach.json`): each section a whole number of bars.

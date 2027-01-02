@@ -4,6 +4,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { AOF_FOR_ALL, AOF_IDS, LITE_TABS, liteNextOrder, liteTabOf, liteTabs } from "../src/bench/lite.ts";
 import { aofLabel } from "../src/bench/aof-label.ts";
 
@@ -28,4 +29,14 @@ test("D727: a tile says its number and kind", () => {
   assert.equal(aofLabel("bwv1080-12i").sub, "INVERSUS");
   assert.equal(aofLabel("bwv1080-c15").n, "CANON");
   assert.equal(aofLabel("bwv1080-14").sub, "UNFINISHED");
+});
+
+test("D2107: on a computer THE ART OF FUGUE, the INVENTIONS and the GOLDBERG VARIATIONS list their pieces (they were empty)", async () => {
+  const { gridIds } = await import("../src/bench/lite.ts");
+  const src = readFileSync(new URL("../src/bench/LiteGrid.tsx", import.meta.url), "utf8");
+  assert.match(src, /tab === "AOF" \|\| tab === "INV" \|\| tab === "GOLD"\) && !waiting/);
+  assert.deepEqual([gridIds("AOF"), gridIds("INV"), gridIds("GOLD")].map((x) => x.length), [AOF_IDS.length, 30, 31]);
+  const { pieceWord } = await import("../src/bench/piece-word.ts");
+  const g = (id: string) => pieceWord({ id, kind: "fugue", collection: "goldberg", title: "" } as never);
+  assert.deepEqual([g("bwv988-00"), g("bwv988-07")], ["ARIA", "VARIATIO"]);
 });

@@ -7,7 +7,7 @@ import { CAPELLA_PATCHES } from "./capella.ts";
 const TWELVE_COURSES = { split: 59, unison: { gain: 0.85, cents: 5, delay: 0.006, shelf: 2.5 }, octave: { gain: 0.9, shelf: 4, cents: 3 } } as const;
 /** D1390: the quartet's plucks a little apart (D1289's C: each player's own hand; the band's notes only). */
 const GQ_HUMANIZE = { ms: 8, cents: 1.5, db: 0.5, tone: 0.4 };
-export const PATCHES = {
+const BASE_PATCHES = {
   // Strings and winds (ACOUSTIC).
   violin: P({ osc: [{ wave: "saw", gain: 0.7 }, { wave: "sine", gain: 0.6 }, { wave: "saw", detune: 7, gain: 0.3 }], filter: { freq: 4.5, q: 0.7, env: 1.4, envDecay: 0.2 }, amp: { a: 0.06, d: 0.2, s: 0.85, r: 0.14 }, vib: { depth: 10, rate: 5.2, delay: 0.3 }, level: 0.42 }),
   violin2: P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "sine", gain: 0.6 }], filter: { freq: 3.8, q: 0.7, env: 1.6, envDecay: 0.15 }, amp: { a: 0.03, d: 0.55, s: 0.45, r: 0.12 }, vib: { depth: 7, rate: 5, delay: 0.35 }, level: 0.4 }),
@@ -171,7 +171,7 @@ export const PATCHES = {
   // D292, PIANO (SAMPLED): the Salamander Grand (sampled.ts); the FM piano stands in for a note until its recording has loaded.
   // D358: one piano (SOUND-PRINCIPLES.md): every voice on it (pianoBassSampled and pianoInnerSampled no longer
   // played: the balance is the player's touch, practice.ts pianoLevels), placed by its key (PIANO_ONE).
-  pianoSampled: P({ osc: [{ wave: "fmPiano" }, { wave: "sine", detune: 3, gain: 0.35 }], filter: { freq: 5, q: 0.6, env: 2.6, envDecay: 0.25 }, amp: { a: 0.002, d: 1.3, s: 0, r: 0.12 }, send: SALON_SEND, level: 0.3, sample: "piano", one: PIANO_ONE, phoneLift: PIANO_PHONE_LIFT }),
+  pianoSampled: P({ osc: [{ wave: "fmPiano" }, { wave: "sine", detune: 3, gain: 0.35 }], filter: { freq: 5, q: 0.6, env: 2.6, envDecay: 0.25 }, amp: { a: 0.002, d: 1.3, s: 0, r: 0.12 }, send: SALON_SEND, level: 0.3, sample: "pianoGrand", one: PIANO_ONE, phoneLift: PIANO_PHONE_LIFT }),
   pianoBassSampled: P({ osc: [{ wave: "fmPianoBass" }, { wave: "sine", detune: 3, gain: 0.3 }], filter: { freq: 7, q: 0.6, env: 2, envDecay: 0.3 }, amp: { a: 0.002, d: 1.5, s: 0, r: 0.12 }, send: SALON_SEND * 0.75, level: 0.36, sample: "piano" }),
   // D294: the inner voices a shade lighter (-1 dB) than the top and the bass, so each line is heard as a line.
   pianoInnerSampled: P({ osc: [{ wave: "fmPiano" }, { wave: "sine", detune: 3, gain: 0.35 }], filter: { freq: 5, q: 0.6, env: 2.6, envDecay: 0.25 }, amp: { a: 0.002, d: 1.3, s: 0, r: 0.12 }, send: SALON_SEND, level: 0.267, sample: "piano" }),
@@ -648,7 +648,7 @@ export const PATCHES = {
   gqUpper: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.5, envDecay: 0.12 }, amp: { a: 0.003, d: 0.9, s: 0, r: 0.08 }, send: CHORO2_SEND * 0.6, level: 0.19, shelf: { hz: 3000, db: 1.5 }, humanize: GQ_HUMANIZE, sample: "cvGuitar", one: {}, phoneLift: CHORO_BASS_PHONE_LIFT, lane: "plucked" }),
   gqLow: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.5, envDecay: 0.12 }, amp: { a: 0.003, d: 0.9, s: 0, r: 0.08 }, send: CHORO2_SEND * 0.6, level: 0.19, shelf: { hz: 2500, db: -2 }, humanize: GQ_HUMANIZE, sample: "cvGuitarLow", one: {}, phoneLift: CHORO_BASS_PHONE_LIFT, lane: "plucked" }),
   // D1390 (round 2): one RECORDING per player, not one sample for three: gqUpper = Vaquero's lowest position, gqPlayer2 = the other classical guitar (choroGuitar), gqPlayer4 = the bossa nylon guitar, gqLow = Vaquero's lowest string, gqLow2 = the same strings darker (the fifth voice).
-  gqPlayer2: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.5, envDecay: 0.12 }, amp: { a: 0.003, d: 0.9, s: 0, r: 0.08 }, send: CHORO2_SEND * 0.6, level: 0.19, shelf: { hz: 3000, db: 1 }, humanize: GQ_HUMANIZE, sample: "choroGuitar", one: {}, phoneLift: CHORO_BASS_PHONE_LIFT, lane: "plucked" }),
+  gqPlayer2: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.5, envDecay: 0.12 }, amp: { a: 0.003, d: 0.9, s: 0, r: 0.08 }, send: CHORO2_SEND * 0.6, level: 0.19, shelf: { hz: 3000, db: 1 }, humanize: GQ_HUMANIZE, sample: "gqGuitar", one: {}, phoneLift: CHORO_BASS_PHONE_LIFT, lane: "plucked" }),
   gqPlayer4: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.5, envDecay: 0.12 }, amp: { a: 0.003, d: 0.9, s: 0, r: 0.08 }, send: CHORO2_SEND * 0.6, level: 0.19, shelf: { hz: 2500, db: -1.5 }, humanize: GQ_HUMANIZE, sample: "bossaGuitar", one: {}, phoneLift: CHORO_BASS_PHONE_LIFT, lane: "plucked" }),
   gqLow2: P({ osc: [{ wave: "triangle" }, { wave: "sine", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.5, envDecay: 0.12 }, amp: { a: 0.003, d: 0.9, s: 0, r: 0.08 }, send: CHORO2_SEND * 0.6, level: 0.19, shelf: { hz: 2000, db: -4 }, humanize: GQ_HUMANIZE, sample: "cvGuitarLow", one: {}, phoneLift: CHORO_BASS_PHONE_LIFT, lane: "plucked" }),
   // D543, KRAUTROCK v2 (STUDY.md §1): the combo organ (synthesised: comboOrgan at 8' and 4', no attack but the key's click,
@@ -759,6 +759,19 @@ export const PATCHES = {
   orCello: P({ osc: [{ wave: "saw", gain: 0.6 }, { wave: "triangle", gain: 0.6 }], filter: { freq: 3, q: 0.8, env: 1.6, envDecay: 0.15 }, amp: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, rec: { a: 0.05, d: 0.2, s: 0.9, r: 0.12 }, send: ORCH_SEND, level: 0.4, sample: "consortCello", bow: STRING_BOW, one: {}, phoneLift: CELLO_PHONE_LIFT, continuo: [stagePart(OR_BASSOON, ORCH_STAGE_DB.winds, 1, 0.08, 3), stagePart(OR_PEDAL, ORCH_STAGE_DB.pedal, 3, 0)] }),
   // D1270 (trial): CAPELLA's singers and orchestra (capella.ts).
   ...CAPELLA_PATCHES,
+} satisfies Record<string, Patch>;
+
+/** An instrument joining a voice in unison: a little under the voice's own (two in unison sound louder than one). The Atlas mixer's too (sound.ts mixPatch). */
+export const MIX_DOUBLE_LEVEL = 0.8;
+/** D2090: two of a band's instruments on one line, in unison, as the Atlas mixer joins them: the first in the voice's own seat, the second always with it. */
+const joined = (main: Patch, other: Patch): Patch => ({ ...main, continuo: [{ patch: other, level: MIX_DOUBLE_LEVEL, from: -1 }] });
+/** The instruments inside a joined one (the Atlas mixer shows and changes them apart). */
+export const JOINED = { b2FluteGuitar: ["b2Flute", "b2Guitar"], b2BassRhodes: ["b2Bass", "b2Rhodes"] } as const;
+export const PATCHES = {
+  ...BASE_PATCHES,
+  // D2090, BWV 887's fugue on BOSSA NOVA as the owner set it in Atlas: the flute with the guitar, the bass with the Rhodes.
+  b2FluteGuitar: joined(BASE_PATCHES.b2Flute, BASE_PATCHES.b2Guitar),
+  b2BassRhodes: joined(BASE_PATCHES.b2Bass, BASE_PATCHES.b2Rhodes),
 } satisfies Record<string, Patch>;
 
 export type PatchId = keyof typeof PATCHES;

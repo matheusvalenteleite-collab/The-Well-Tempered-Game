@@ -21,14 +21,14 @@ const base: SheetInput = {
   progress: 1,
 };
 
-test("D445: the performance's four parts, weighed 60/15/15/10 (timing a GOOD 0.75, touch the joins, holds, rests and signs together, entries by share); the grade from it; the final the points times it", () => {
+test("D445: the performance's four parts, weighed 60/15/15/10 (timing a GOOD 0.75, touch the holds, rests and signs together, entries by share); the grade from it; the final the points times it", () => {
   const s = scoreSheet({ ...base, entryShares: [1, 1, 1, 0.5] });
   const by = Object.fromEntries(s.qualities.map((q) => [q.key, q.share]));
   assert.equal(by.notes, 0.9);
   assert.ok(Math.abs((by.timing as number) - (60 + 0.75 * 30) / 90) < 1e-9);
-  assert.ok(Math.abs((by.touch as number) - 14 / 20) < 1e-9, "legato 8/10 and held 6/10, counted together; no rests, no signs");
+  assert.ok(Math.abs((by.touch as number) - 6 / 10) < 1e-9, "held 6/10; the joins (8/10) never counted (D1974); no rests, no signs");
   assert.equal(by.entries, 0.875, "three whole, one half: partial credit");
-  const perf = Math.round((60 * 0.9 + 15 * ((60 + 0.75 * 30) / 90) + 15 * 0.7 + 10 * 0.875) / 100 * 100);
+  const perf = Math.round((60 * 0.9 + 15 * ((60 + 0.75 * 30) / 90) + 15 * 0.6 + 10 * 0.875) / 100 * 100);
   assert.equal(s.performance, perf);
   assert.equal(s.grade, perf >= 95 ? "S" : perf >= 90 ? "A" : perf >= 80 ? "B" : perf >= 70 ? "C" : "D");
   assert.equal(s.final, Math.round((1000 * s.performance) / 100));
@@ -40,7 +40,7 @@ test("D445: the performance's four parts, weighed 60/15/15/10 (timing a GOOD 0.7
 test("D445: a part with nothing to judge is left out of the weighing", () => {
   const s = scoreSheet({ ...base, entryShares: [] });
   assert.equal(s.qualities.find((q) => q.key === "entries")!.share, null);
-  assert.equal(s.performance, Math.round((100 * (60 * 0.9 + 15 * ((60 + 0.75 * 30) / 90) + 15 * 0.7)) / 90));
+  assert.equal(s.performance, Math.round((100 * (60 * 0.9 + 15 * ((60 + 0.75 * 30) / 90) + 15 * 0.6)) / 90));
 });
 
 test("D445: a failed run: the performance scaled by how far it went, the final by it, what cost it most", () => {

@@ -286,3 +286,12 @@ Files: `data/sources/bach-809/signs/print/read.tsv` (132 rows) and `signs.json` 
 - **The Gigue's brackets (a ruling for the owner, not entered as a decision):** in the second half nine of the print's signs are printed in parentheses, "(tr)" (bars 31, 33, 34, 39, 40, 41). The Bach-Gesellschaft brackets what the editors added by analogy, not what the source has. They are the print's signs and are in `read.tsv` as `prall`, flagged in the note; the build can play them or not. My recommendation: play them (they sit on the same figures as the plain ones in the half's first bars and the bracket only says who wrote them).
 - **Method that worked here and is faster:** `python3 -I tools/suites/print_signs.py dump BWV "Movement"` once per movement, then list verits99's written-out trills with a small scan (notes alternating X Y X within an eighth: a scratch script; the pattern is "pos pitch pitch pitch…"); the print's signs are an ordered subset of those candidates, so reading a page means matching each wavy mark to the next candidate. 131 of the 132 rows resolved onto verits99's notes this way. Page layout is not a bar count (BG pages have 21-23 bars here and some systems have 2 bars): count from the candidates, not from the page.
 - **Not done in this suite:** the print's small notes (none clearly seen; the small flagged stems on pp. 43-44 are the right hand's second voice, real notes).
+
+## English Suite 3 (BWV 808), 28 December 2026: every page read by eye, notes and signs (D2096)
+
+File: `data/sources/bach-808/signs/print/edits.tsv`. BG 13.2 pp. 30-40, PDF = page + 175 (205-215). This suite uses a new kind of table: not the signs alone, but **every place where the print differs from verits99's file**, which drives the game's data directly (`tools/touch/print-edits.ts` explains the columns). It replaces `read.tsv` for suites still to be read.
+- A row says what goes out (the file's written-out ornament or wrong note) and what comes in (the print's note, its length and its sign). The reader stops the build when a row does not match the file, so a mistyped row cannot pass unseen.
+- The Prelude's trills at bars 22 and 202 carry a closing mordent sign, with the lower step a half tone.
+- The Sarabande's second playing (bars 33-48 in the game) is Bach's own *Les agréments de la même Sarabande*, not a repeat.
+- Gavotte I, bar 8: the print has two endings; the game has the second only.
+- **Unsure:** the Sarabande, bar 41 (sign on G4), and Gavotte I, bar 18 (left hand, beat 2).

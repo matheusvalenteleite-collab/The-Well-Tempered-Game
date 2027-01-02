@@ -34,6 +34,8 @@ export interface SheetInput {
   progress: number;
   /** D272: the reading's asks met, of those judged (absent: no reading). */
   style?: { hit: number; of: number };
+  /** D1974: every mark of the reading asked and met, its joins too: for THE MANUAL's lesson on the marks, never graded. */
+  asked?: { hit: number; of: number };
   /** D325b: the strikes PERFECT by expressive time (absent: before D325). */
   graces?: { agogic: number; breath: number; broaden: number; revoked?: number };
   /** D445: each judged entry's share of its notes right (partial credit). */
@@ -86,16 +88,11 @@ export function scoreSheet(r: SheetInput): Sheet {
   // A stray tap weighs half a note (as the grade).
   const accOf = r.of + r.stray / 2;
   const art = r.art;
-  // D325: the joins judged by intention (consistent with the player's own touch, or as the reading marks them), where they were; else D218's legato.
-  const byTouch = art.touchOf !== undefined;
-  const joins = byTouch ? share(art.touchOk ?? 0, art.touchOf ?? 0) : share(art.legato, art.legatoOf);
-  const artParts = [joins];
-  const joinsDetail = byTouch ? art.touchOf && `${art.touch ?? "TOUCH"} TOUCH ${art.touchOk ?? 0}/${art.touchOf}` : art.legatoOf && `LEGATO ${art.legato}/${art.legatoOf}`;
-  const artDetail = [joinsDetail, art.heldOf && `HELD ${art.held}/${art.heldOf}`, art.cleanOf && `RESTS ${art.clean}/${art.cleanOf}`].filter(Boolean).join(" · ");
+  const artDetail = [art.heldOf && `HELD ${art.held}/${art.heldOf}`, art.cleanOf && `RESTS ${art.clean}/${art.cleanOf}`].filter(Boolean).join(" · ");
   const expressive = r.graces ? r.graces.agogic + r.graces.breath + r.graces.broaden : 0;
-  // TOUCH: the joins, holds and rests (D218, D325) and the reading's asks (D272), each judged one counted alike.
-  const touchHit = (byTouch ? (art.touchOk ?? 0) : art.legato) + art.held + art.clean + (r.style?.hit ?? 0);
-  const touchOf = (byTouch ? (art.touchOf ?? 0) : art.legatoOf) + art.heldOf + art.cleanOf + (r.style?.of ?? 0);
+  // TOUCH: the holds and rests (D218; the joins never, D1974) and the reading's asks (D272), each judged one counted alike.
+  const touchHit = art.held + art.clean + (r.style?.hit ?? 0);
+  const touchOf = art.heldOf + art.cleanOf + (r.style?.of ?? 0);
   const touchDetail = [artDetail, r.style?.of ? `SIGNS ${r.style.hit}/${r.style.of}` : ""].filter(Boolean).join(" · ");
   const shares = r.entryShares ?? [];
   const W = PERFORMANCE_WEIGHTS;
@@ -105,14 +102,13 @@ export function scoreSheet(r: SheetInput): Sheet {
     { key: "touch", label: "TOUCH", share: share(touchHit, touchOf), detail: touchDetail || "NOTHING TO JUDGE", weight: W.touch },
     { key: "entries", label: "ENTRIES", share: shares.length ? shares.reduce((a, b) => a + b, 0) / shares.length : null, detail: shares.length ? `${shares.filter((x) => x === 1).length} OF ${shares.length} WHOLE` : "NONE IN YOUR VOICE", weight: W.entries },
   ];
-  void artParts;
   const judged = qualities.filter((q) => q.share !== null);
   const wsum = judged.reduce((a, q) => a + q.weight, 0);
   let performance = wsum ? Math.round((100 * judged.reduce((a, q) => a + q.weight * (q.share as number), 0)) / wsum) : 0;
   // A failed run is judged on what it played, scaled by how far it went.
   if (r.failed) performance = Math.round(performance * Math.max(0, Math.min(1, r.progress)));
   const final = Math.round((r.score * performance) / 100);
-  return { points, qualities, performance, grade: gradeFor(performance), final, signs: share(r.style?.hit ?? 0, r.style?.of ?? 0), advice: r.failed ? adviceOf(r) : "" };
+  return { points, qualities, performance, grade: gradeFor(performance), final, signs: share(r.asked?.hit ?? 0, r.asked?.of ?? 0), advice: r.failed ? adviceOf(r) : "" };
 }
 
 /** What cost a failed run most: the largest of the misses, the wrong notes and the stray taps; else the timing. */

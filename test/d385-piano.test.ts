@@ -193,10 +193,12 @@ test("D385: the piano's three zones across the strip: soft −3, normal 0, stron
   assert.equal(landing("piano", 0.5, 64, PATCHES.pianoSampled, true, { lineDb: -6.5 }).layer, "soft");
   assert.equal(landing("piano", 0.9, 64, PATCHES.pianoSampled, true, {}).layer, "firm");
   assert.ok(PIANO_SOFT_BELOW_DB === -1.5);
-  // The loudness is the dB asked, the soft recording's own −2 dB made up.
+  // The loudness is the dB asked; the bands' two-recording grand makes up the soft recording's own −2 dB (D2083: PIANO's four layers are trimmed alike).
   for (const [x, line] of [[0.1, -6.5], [0.5, 0], [0.9, 3.5]] as const) {
     const l = landing("piano", x, 64, PATCHES.pianoSampled, true, { lineDb: line });
-    near(20 * Math.log10(l.level!) + (l.layer === "soft" ? PIANO_SOFT_NET_DB : 0), pianoDb(x, { lineDb: line }), 1e-9);
+    near(20 * Math.log10(l.level!), pianoDb(x, { lineDb: line }), 1e-9);
+    const b = landing("piano", x, 64, PATCHES.jqPiano, true, { lineDb: line });
+    near(20 * Math.log10(b.level!) + (b.layer === "soft" ? PIANO_SOFT_NET_DB : 0), pianoDb(x, { lineDb: line }), 1e-9);
   }
   // Three steps only: nothing between (the ±4 dB smear gone).
   const dbs = new Set(Array.from({ length: 101 }, (_, k) => pianoDb(k / 100).toFixed(3)));

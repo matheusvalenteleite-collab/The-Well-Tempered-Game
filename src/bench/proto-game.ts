@@ -13,7 +13,7 @@
  */
 import type { RecordedBand } from "./game/recorded-band.ts";
 import type { PreparedLine } from "./game/prepared-line.ts";
-import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, type TouchFugue } from "../touch/fugue.ts";
+import { barAt, barStart, beatOf, cadenceName, countInStart, inBar, keyAt, signatureKeyAt, type TouchFugue } from "../touch/fugue.ts";
 import { SHARED_RUNS, sharedRunNotes } from "./shared-runs.ts";
 import { articulationFor, musicLengths } from "../touch/music-articulation.ts";
 import { chordOf, type LaneNote, laneNotes, type LaneOptions, options, strike, windowOf } from "../touch/lanes.ts";
@@ -38,7 +38,7 @@ import { hasManualScript, manualScript } from "../touch/harpsi-manuals.ts";
 import { busoniLeads, ColourPlan, colourPlanFor, coloursLoaded, loadColours } from "../touch/colour.ts";
 import { FormLayer, OWN_HAND_STOPS } from "../touch/fugue-form.ts";
 import { continuoFor, type ContinuoScript, TRIO_ID, trioLayout } from "../touch/trio.ts";
-import { stageFor, type StageScript } from "../touch/stage.ts";
+import { STAGED_SOUNDS, stageFor, type StageScript } from "../touch/stage.ts";
 import { BAND_GROWTH, type GrowthSpec, lengthCaps, type MuteSpec, PIECE_GROWTH, unisonAt, unisonLate, type UnisonSpan, unisonSpans, type UnisonSpec } from "../touch/band-growth.ts";
 import { BREAKS_OFF } from "../touch/tempi.ts";
 import { choroStyleOf, setChoroStyle } from "../touch/choro-flute.ts";
@@ -77,6 +77,7 @@ import { SLIDE, SLIDE_CUE, type SlideMiss, slideReach } from "./slide-rule.ts";
 import { BOWED_SAMPLES } from "./slide-sound.ts";
 import { HARP_GLISS, harpDue, harpSpread } from "./harp-gliss.ts";
 import { harpRingEnds } from "../touch/harp-ring.ts";
+import { type Ending, endingNow, endingOf, setEnding, withFirstEnding } from "./game/first-endings.ts";
 import { between, glideAt } from "./drag.ts";
 import type { LensStats } from "./basics/lens.ts";
 import { repeatHalves } from "./echo.ts";
@@ -109,9 +110,10 @@ export class ProtoGame {
   /** The voices played: one, or two (TWO VOICES, one per thumb). The first's are also `voice`, `notes`, `moves`. */
   readonly tracks: Track[];
   readonly voice: number;
-  readonly notes: LaneNote[];
-  readonly moves: Move[];
-  readonly others: OtherNote[];
+  /** The first track's (D2099: a first ending changes them, first-endings.ts, as `others`, `shapes`, `ornaments` and `harpRing`). */
+  notes: LaneNote[];
+  moves: Move[];
+  others: OtherNote[];
   readonly start: number;
   readonly entry: number;
   readonly end: number;
@@ -195,11 +197,16 @@ export class ProtoGame {
   anchorTick: number;
   nextBeat: number;
   nextOther = 0;
-  readonly shapes: Shape[];
+  /** D2092: the doublings of the player's line due but its note not struck yet (indexes in `others`): sounded with the strike, dropped on a miss. `pass2`: due in a repeat whose first pass is not over. */
+  doublingsDue: { k: number; pass2: boolean }[] = [];
+  shapes: Shape[];
   /** D1880 (MECH.harpRing): where the band's harp rings past a written end, "voice:on" → its sounding end (ticks). */
-  readonly harpRing: Map<string, number>;
+  harpRing: Map<string, number>;
   held = new Map<number, Held>();
-  readonly rit: ReturnType<typeof ritard> = { warp: (t: number) => t, unwarp: (w: number) => w };
+  rit: ReturnType<typeof ritard> = { warp: (t: number) => t, unwarp: (w: number) => w };
+  /** D2097: `rit` without the piece's final slowing, and the tick that slowing begins at (Infinity: none). */
+  private ritSteady: ReturnType<typeof ritard> = { warp: (t: number) => t, unwarp: (w: number) => w };
+  private slowFrom = Infinity;
   /**
    * D1083, THE TEMPO MAP (developer-only; null: one tempo, the game exactly as it was). The map is one more stretch of `rit`
    * (the clock, the band, the click, the drums, the count-in all follow it). Every window in milliseconds is turned into ticks
@@ -274,6 +281,10 @@ export class ProtoGame {
    * band, no subject effects, no click past a quiet count-in.
    */
   constructor(f: TouchFugue, voices: number | number[], from: number, proto: Proto, o: Options & { bpm: number; clock?: Clock }, chip: Chip) {
+    // D2099: the first endings of the sections that may be repeated, each made ready by a game of its own; before anything is set here, since a game also sets the sound for its piece.
+    if (MECH.repeat && !o.her && !o.demo)
+      for (const rp of o.repeat === undefined ? [] : Array.isArray(o.repeat) ? o.repeat : [o.repeat])
+        if (rp.first && rp.from >= from && (o.until === undefined || rp.to < o.until)) this.endings.push(endingOf(new ProtoGame(withFirstEnding(f, rp.first, rp.to), voices, from, proto, { ...o, repeat: undefined }, chip), rp, rp.first.from));
     this.f = f;
     // D1096: a big chorus is drawn in its families' colours (voice-inks.ts); any other piece in the voices' own.
     showFamilies(f.families);
@@ -320,6 +331,8 @@ export class ProtoGame {
     this.continuo = o.her ? null : continuoFor(f, preset().id);
     // D590: a staged sound's stages (stage.ts: by the form alone): its doubling parts join the lines from theirs.
     this.stage = o.her ? null : stageFor(f, preset().id);
+    // D2081: the staged sound's cap counts the notes started, not the ones scheduled ahead (chip.ts startedCap).
+    chip.startedCap = STAGED_SOUNDS.has(preset().id);
     // D576/D577: BACH BRASS's entries doubled in unison and its colour by the form (band-growth.ts), a fugue's only.
     const bg = o.her || f.kind !== "fugue" ? null : BAND_GROWTH[preset().id];
     this.unisons = bg?.unison ? unisonSpans(f, f.voices.map((_, v) => patchIdFor(v, f.voices.length)), bg.unison) : [];
@@ -344,8 +357,14 @@ export class ProtoGame {
       // and the fermatas it marks held (the only other place the time moves).
       const end = this.whole?.ending;
       // D710: none where the text breaks off (Contrapunctus 14).
-      if ((o.until === undefined || o.until >= f.length) && !BREAKS_OFF.has(f.id)) this.rit = end ? ritard(f.length, f.barTicks, end.from, end.end) : ritard(f.length, f.barTicks);
-      if (this.whole?.fermatas.length) this.rit = withHolds(this.rit, this.whole.fermatas);
+      const slows = (o.until === undefined || o.until >= f.length) && !BREAKS_OFF.has(f.id);
+      if (slows) this.rit = end ? ritard(f.length, f.barTicks, end.from, end.end) : ritard(f.length, f.barTicks);
+      // D2097: the same clock without that slowing, for the last section's first pass once REPEAT is pressed (alike up to `slowFrom`).
+      if (slows) this.slowFrom = Math.max(0, Math.min(f.length - 1, end?.from ?? f.length - 2 * f.barTicks));
+      if (this.whole?.fermatas.length) {
+        this.rit = withHolds(this.rit, this.whole.fermatas);
+        this.ritSteady = withHolds(this.ritSteady, this.whole.fermatas);
+      }
       // D1083: the tempo map, one more stretch of the same clock (developer-only: o.tempoMap is set only with MECH.tempoMap).
       // D1129: a piece's own map (its metre changes) whatever the switch.
       if (o.tempoMap && (MECH.tempoMap || o.tempoMap.spec.own) && MECH.bandTime === "fixed" && !f.bandTime) {
@@ -353,6 +372,7 @@ export class ProtoGame {
         if (m.moves) {
           this.tmap = m;
           this.rit = m.over(this.rit, f.length);
+          this.ritSteady = m.over(this.ritSteady, f.length);
         }
       }
     }
@@ -362,6 +382,7 @@ export class ProtoGame {
     if (arc?.tempo && !(o.clock && o.her)) {
       const tempo = arc.tempo;
       this.rit = withSpeed(this.rit, (t) => lineAt(f, tempo, t), f.length, f.tpq / 4);
+      this.ritSteady = withSpeed(this.ritSteady, (t) => lineAt(f, tempo, t), f.length, f.tpq / 4);
     }
     // D214, SUBJECT: one line, the subject's notes in every entry, whichever voice (subject-line.ts).
     const line = proto.id === "subject" ? subjectLine(f, from, o.until) : null;
@@ -569,10 +590,11 @@ export class ProtoGame {
       };
       this.bandT = new BandTime(bandMode, host, waits, { t: this.anchorAt, tick: this.start, tps: this.tps });
     }
-    // D1081: REPEAT (developer-only, MECH.repeat): one section that may be repeated once; not where the band waits, KIMIKO plays, the lessons wait, or a demonstration plays.
+    // D1081: REPEAT (MECH.repeat; every player's since D2097): one section that may be repeated once; not where the band waits, KIMIKO plays, the lessons wait, or a demonstration plays.
+    // D2097: the last section too, unless it is over before the piece's final slowing begins (then there is no steady stretch to press in).
     // D1085: a piece may have several sections (a dance's two halves), offered one after another: each one's button once the one before it is over.
     const rps = o.repeat === undefined ? [] : Array.isArray(o.repeat) ? o.repeat : [o.repeat];
-    const rpOk = MECH.repeat && !this.bandT && !o.her && !o.wait && !o.waitFirst && !o.demo ? rps.filter((rp) => rp.from >= from && rp.to > rp.from && rp.to + this.beat < this.end && (o.until === undefined || rp.to < o.until)).sort((a, b) => a.from - b.from) : [];
+    const rpOk = MECH.repeat && !this.bandT && !o.her && !o.wait && !o.waitFirst && !o.demo ? rps.filter((rp) => rp.from >= from && rp.to > rp.from && (this.endsPiece(rp) ? o.until === undefined && rp.to <= this.end && rp.from < Math.min(this.slowFrom, f.length - this.beat) : rp.to + this.beat < this.end && (o.until === undefined || rp.to < o.until))).sort((a, b) => a.from - b.from) : [];
     this.repQueue = rpOk.slice(1).map((rp) => ({ from: rp.from, to: rp.to }));
     if (rpOk.length) this.rep = this.newRepeatRun(rpOk[0]);
     // D250: THE PEDAL (the right hand's game only): its own lane, the figure around it, free at both ends.
@@ -668,7 +690,7 @@ export class ProtoGame {
     if (this.bandT) return this.rit.unwarp(this.bandT.wAt(t));
     // D1081: before a repeat's jump is reached, the clock as it was (the scheduler has already run on into the repeated section).
     const sm = this.rep?.seam;
-    if (sm && t < sm.te) return this.rit.unwarp(this.rit.warp(sm.tick) + (t - sm.at) * this.tps);
+    if (sm && t < sm.te) return sm.rit.unwarp(sm.rit.warp(sm.tick) + (t - sm.at) * this.tps);
     return this.rit.unwarp(this.rit.warp(this.anchorTick) + (t - this.anchorAt) * this.tps);
   }
   /** The tick sounding at a time on the audio clock (D216: KIMIKO paints its road by time). */
@@ -1799,7 +1821,7 @@ export class ProtoGame {
     for (const v of this.f.voices) for (const n of v) if (n[0] >= barOn && n[0] <= on && ((n[3] % 7) + 7) % 7 === letter && (!best || n[0] >= best[0])) best = [n[0], n[2]];
     const nat = [0, 2, 4, 5, 7, 9, 11][letter];
     if (best) return ((((best[1] % 12) + 12) % 12) - nat + 18) % 12 - 6;
-    return keySignature(local ? keyAt(this.f, on) : this.f.key)["CDEFGAB"[letter]] ?? 0;
+    return keySignature(local ? keyAt(this.f, on) : signatureKeyAt(this.f, on))["CDEFGAB"[letter]] ?? 0;
   }
   /** D376: a slide arrived early sounds from here: half the note's PERFECT window before it. */
   glennOpen(k: number, n: LaneNote): number {
@@ -2095,7 +2117,6 @@ export class ProtoGame {
   chain = 0;
   /** D325: the player's touch, inferred; the run of joins consistent with it (or with the reading's marks). */
   readonly sense = new TouchSense();
-  artChain = 0;
   /** D325b: the strikes PERFECT by expressive time, by grace; agogic delays taken back (the next note not back on the pulse). */
   readonly graces = { agogic: 0, breath: 0, broaden: 0, revoked: 0 };
   /** D325b: an agogic delay waiting for the next strike in its voice to come back on the pulse (its points' PERFECT half, to take back). */
@@ -2534,7 +2555,7 @@ export class ProtoGame {
     return { unison: { patch: PATCHES[u.patch], level: k.level, late: unisonLate(k, voice, tick), pan: to, ...(k.detune ? { detune: k.detune } : {}) } };
   }
   /** D205: the piece's ornaments ("voice:onset"), and each other voice's last note (for the snapped trill). */
-  readonly ornaments: Map<string, Ornament>;
+  ornaments: Map<string, Ornament>;
   lastOther = new Map<number, number>();
 
   /** D186: what the box draws of the player's playing: points, bursts, the zone. */
@@ -2649,23 +2670,50 @@ export class ProtoGame {
     return resume(this);
   }
 
-  // ---- D1081, REPEAT (developer-only; the design: docs/research/TEMPO-AND-REPEAT-DESIGN.md) -----------------------------------
+  // ---- D1081, REPEAT (the design: docs/research/TEMPO-AND-REPEAT-DESIGN.md) -----------------------------------
   /** The repeat in hand, or null (the flag off, or no section: the game is exactly as it was). */
   rep: RepeatRun | null = null;
   /** D1085: the sections after the one in hand. */
   repQueue: { from: number; to: number }[] = [];
+  /** D2099: the first endings of this game's sections (first-endings.ts). */
+  readonly endings: Ending[] = [];
+  /** D2099: the note lists changed: what was worked out from them is worked out again. */
+  forgetLists() {
+    this.runsMemo = this.planMemo = this.marksMemo = null;
+    this.scaleMemo = this.cuesMemo = undefined;
+    this.leanMemo = [];
+    this.lanesMemo = [];
+    this.echoMemo = [];
+    this.repeatMemo = [];
+    this.readingMemo = null;
+  }
   newRepeatRun(rp: { from: number; to: number }): RepeatRun {
-    return { from: rp.from, to: rp.to, opens: repeatOpensAt(this.f, rp), latched: false, pass: 1, seam: null, s1: null, notes: [], perf: null, levels: 0 };
+    const opens = this.slowsIn(rp) ? Math.max(rp.from, this.slowFrom - 2 * this.f.barTicks) : repeatOpensAt(this.f, rp);
+    // D2099: a bar and a beat before a first ending at the latest: the button is over a beat before it.
+    const e = this.endings.find((x) => x.from === rp.from && x.to === rp.to);
+    return { from: rp.from, to: rp.to, ...(e ? { first: true } : {}), opens: e ? Math.max(rp.from, Math.min(opens, e.at - this.beat - this.f.barTicks)) : opens, latched: false, pass: 1, seam: null, s1: null, notes: [], perf: null, levels: 0 };
+  }
+  /** D2097: the piece's final slowing falls in this section (its last). */
+  private slowsIn(rp: { from: number; to: number }): boolean {
+    return this.endsPiece(rp) && this.slowFrom < rp.to;
+  }
+  /** D2097: the piece's last section: its repeat sign an upbeat before the last note's written end, at it, or up to a beat past it (a last bar the print completes with a rest). */
+  private endsPiece(rp: { from: number; to: number }): boolean {
+    return rp.to > this.f.length - this.f.barTicks;
   }
   /** The scheduler's look-ahead (s). */
   lookS(): number {
     return isPhone() ? 0.5 : 0.25;
   }
-  /** The tick after which REPEAT can no longer be pressed or cancelled: a beat before the section's end, or the look-ahead (plus a frame) before it if that is sooner. */
+  /** The tick after which REPEAT can no longer be pressed or cancelled: a beat before the section's end (D2097: in the last section, the piece's final slowing), or the look-ahead (plus a frame) before it if that is sooner. */
   repeatClosesAt(): number {
     const r = this.rep;
     if (!r) return -Infinity;
-    return Math.min(r.to - this.beat, this.tickAt(this.timeAt(r.to) - this.lookS() - 0.05));
+    // D2097: in the piece's last section, before the final slowing begins: pressed, the first pass goes on in time and only the repeat slows.
+    const by = this.slowsIn(r) ? this.slowFrom : r.to;
+    // D2099: and a beat before a first ending, which comes into its place as the button is pressed.
+    const e = endingNow(this)?.at ?? Infinity;
+    return Math.min(this.slowsIn(r) ? by : r.to - this.beat, e - this.beat, this.tickAt(this.timeAt(Math.min(by, e)) - this.lookS() - 0.05));
   }
   /** Which pass the repeat is in: 1 the first (or no repeat taken), 2 the repeated, 3 over (taken or not). 0: no repeat in this game. */
   get repeatPass(): number {
@@ -2679,6 +2727,8 @@ export class ProtoGame {
   repeatView(): RepeatView {
     const r = this.rep;
     if (!r || r.pass !== 1 || r.seam || this.pausedAt !== null) return "none";
+    // D2099: a recorded band has one ending only.
+    if ((this.recBand || this.prepLine) && endingNow(this)) return "none";
     const t = this.tickAt(this.chip.heard());
     if (t < r.opens || t >= this.repeatClosesAt()) return "none";
     return r.latched ? "latched" : "offered";
@@ -2692,10 +2742,20 @@ export class ProtoGame {
       if (!r.latched) (r.latched = true), (this.repOrn = 1);
       else if (this.repOrn < 3) this.repOrn = (this.repOrn + 1) as 1 | 2 | 3;
       else r.latched = false;
-      return true;
-    }
-    r.latched = !r.latched;
+    } else r.latched = !r.latched;
+    this.steady(r.latched && this.slowsIn(r));
+    setEnding(this, r.latched);
     return true;
+  }
+  /** D2097: the clock with the piece's final slowing, or without it: alike up to where it begins, so swapped before then nothing jumps. */
+  private slowing: ReturnType<typeof ritard> | null = null;
+  /** D2097: the first pass of the piece's last section, REPEAT pressed: the music goes round, so nothing ends here (the drums' closing neither). */
+  get goesRound(): boolean {
+    return this.slowing !== null;
+  }
+  private steady(on: boolean) {
+    if (on && !this.slowing) (this.slowing = this.rit), (this.rit = this.ritSteady);
+    else if (!on && this.slowing) (this.rit = this.slowing), (this.slowing = null);
   }
   /**
    * D1510, the repeat's way with the printed ornaments (the developer view's harpsichord): 1 the print's ornaments on both passes; 2 on
@@ -2724,7 +2784,8 @@ export class ProtoGame {
   repeatSeam() {
     const r = this.rep!;
     const te = this.timeAt(r.to);
-    r.seam = { te, at: this.anchorAt, tick: this.anchorTick };
+    r.seam = { te, at: this.anchorAt, tick: this.anchorTick, rit: this.rit };
+    this.steady(false);
     this.anchorAt = te;
     this.anchorTick = r.from;
     for (const b of this.band) if (b.end !== undefined && b.end > te + 1e-3) b.sd.stop(te);
@@ -2822,9 +2883,8 @@ export class ProtoGame {
     if (acc === null) return null;
     const W = PERFORMANCE_WEIGHTS;
     const a = this.art;
-    const byTouch = a.touchOf !== undefined;
-    const tHit = (byTouch ? (a.touchOk ?? 0) : a.legato) + a.held + a.clean + this.style.hit;
-    const tOf = (byTouch ? (a.touchOf ?? 0) : a.legatoOf) + a.heldOf + a.cleanOf + this.style.of;
+    const tHit = a.held + a.clean + this.style.hit;
+    const tOf = a.heldOf + a.cleanOf + this.style.of;
     const paid = this.entries.filter((e) => e.paid !== undefined).map((e) => e.paid as number);
     const parts: [number, number | null][] = [
       [W.notes, acc],
@@ -2967,10 +3027,15 @@ export class ProtoGame {
     return place === undefined ? null : slurRole(this.o.reading, place);
   }
   /** D272: one of the reading's asks judged (met or not). */
+  /** D1974: a join the reading marks, counted for THE MANUAL's lessons alone: no points, no word, no share of the TOUCH. */
+  joinAsked(how: "joined" | "apart", met: boolean) {
+    this.styleBy[how].of++;
+    if (met) this.styleBy[how].hit++;
+  }
   styled(met: boolean, at: number, word?: string) {
     this.style.of++;
     // D359: the same asks by the mark they answer (THE MANUAL's lessons on articulation read them apart).
-    const by = this.styleBy[word === "DETACHED ✓" ? "apart" : word === "ACCENT ✓" ? "accent" : word === "SHORT ✓" ? "short" : "joined"];
+    const by = this.styleBy[word === "SHORT ✓" ? "short" : "accent"];
     by.of++;
     if (met) by.hit++;
     if (!met) return;

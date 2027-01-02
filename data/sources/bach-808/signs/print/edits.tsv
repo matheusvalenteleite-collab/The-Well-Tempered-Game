@@ -1,0 +1,132 @@
+# English Suite 3 (BWV 808), read by eye from the Bach-Gesellschaft print, Band 13.2, pp. 30-40 (archive.org PDF pages 205-215). 28 December 2026, D1151.
+# Every place where the print differs from the note file (verits99's 774921). This table drives the game's data (tools/touch/print-edits.ts, which explains the columns).
+movement	bar	staff	out	in	sure	note
+bwv808-1	6	L	1:F3	0.5:D3:0.5 1:D3:0.5	y	
+bwv808-1	22	R	0..1.5:F#4,G4,A4	0:G4:1.5*DRm	y	
+bwv808-1	32	R		0:Eb4:0.5/2	y	missing in the file
+bwv808-1	40	R	0:C5(g) 0..0.5:C5,B4	0:B4:0.5*W	y	
+bwv808-1	40	L	1.25:D4	1.25:Eb4:=	y	
+bwv808-1	43	R	1:G4	1:A4:=	y	
+bwv808-1	45	R	1.25:A5	1.25:G5:=	y	
+bwv808-1	66	R	0.5..1.25:D5,C5	0.5:C5:0.75*W	y	
+bwv808-1	76	R		0.5:Eb5:0.5 1:Eb5:0.5	y	missing in the file
+bwv808-1	82	R	1.25:A4	1.25:G4:=	y	
+bwv808-1	88	R	0..1.5:A4,Bb4,C5	0:Bb4:1.5*DR/1	y	
+bwv808-1	98	R	0.5..1.25:Bb4,A4	0.5:A4:0.75*W	y	
+bwv808-1	99	R	1:Eb4	1:F4:=	y	
+bwv808-1	132	R	0..0.5:G4,F#4	0:F#4:0.5*W	y	
+bwv808-1	139	R	1.25:D5	1.25:C5:=	y	
+bwv808-1	147	R	0:Bb4	0:G4:=	y	
+bwv808-1	148	R		0.5:Eb5:0.5 1:Eb5:0.5	y	missing in the file
+bwv808-1	149	R	1:G4	1:A4:=	y	
+bwv808-1	160	R	0.5..1.25:G4,F4	0.5:F4:0.75*W	y	
+bwv808-1	162	R	0..1.5:C5,Bb4	0:Bb4:3.25*T	y	"tr" over one note tied through bar 163 to the first sixteenth of bar 164
+bwv808-1	163	R	0..1.5:C5,Bb4		y	
+bwv808-1	164	R	0..0.25:C5,Bb4		y	
+bwv808-1	166	R	0..1.5:Bb4,Ab4	0:Ab4:3.25*T	y	"tr" over one note tied to bar 168
+bwv808-1	167	R	0..1.5:Bb4,Ab4		y	
+bwv808-1	168	R	0..0.25:Bb4,Ab4		y	
+bwv808-1	170	R	0..1.5:D5,C5	0:C5:3.25*T	y	"tr" over one note tied to bar 172
+bwv808-1	171	R	0..1.5:D5,C5		y	
+bwv808-1	172	R	0..0.25:D5,C5		y	
+bwv808-1	186	L	0.5:F3 1:F3	0.5:D3:0.5 1:D3:0.5	y	
+bwv808-1	202	R	0..1.5:F#4,G4,A4	0:G4:1.5*DRm	y	
+bwv808-1	211	R		1:C5(g)>Bb4	y	
+bwv808-1	212	R		0:Eb4:0.5/2	y	missing in the file
+bwv808-2	5	R	3.5..3.75:F5,Eb5	3.5:Eb5:0.25*W	y	
+bwv808-2	6	R	1.5..1.75:D5,C5 2.5..2.75:F5,Eb5	1.5:C5:0.25*W/2 2.5:Eb5:0.25*W/1	y	
+bwv808-2	11	R	1.5..2:D5,C#5 3..3.75:F5,E5	1.5:C#5:0.5*W 3:E5:0.75*W	y	
+bwv808-2	14	R	0..0.5:F5,Eb5 1..1.75:G5,F5 3..3.25:C5,Bb4	0:Eb5:0.5*W 1:G5:0.75*M 3:Bb4:0.25*W	y	
+bwv808-2	15	R	0:E5(g) 0..0.75:F5,E5	0:F5:0.75	y	
+bwv808-2	16	R	3..3.75:D5,C5	3:C5:0.75	y	
+bwv808-2	19	R	3..3.75:Ab5,G5	3:Ab5:0.75*M	y	
+bwv808-2	20	R	3:Ab4	3:Ab4:1.25/2	y	tied into bar 21
+bwv808-2	21	R	0:Ab4 0.25:Ab4 0..1:C5,B4 1..1.75:Eb5,D5	0:B4:1/1 0.25:A4:0.25/2 1:Eb5:0.75*M/1	y	
+bwv808-2	22	R	1..1.75:A4,G4	1:A4:0.75*M	y	
+bwv808-2	23	L	3..3.75:D3,C3 3.75:D2	3:D3:0.5 3.5:D2:0.5	y	
+bwv808-3	4	R	0..1:G4,F#4	0:F#4:1*W	y	
+bwv808-3	5	R	4..5.5:F5,Eb5	4:Eb5:1.5*W	y	
+bwv808-3	9	R	0..2.5:C5,D5,Bb4,Eb5 2.5:D5 2.5:G5 2.5:Bb5	0:C5(g)>D5 0:D5:1 1:Bb4:1 2:D5:1.5 2:G5:1.5 2:Bb5:1.5 2:arp	y	
+bwv808-3	10	R	0..1.5:F5,Eb5	0:Eb5:1.5*W	y	
+bwv808-3	12	R	2..3.5:G5,F5	2:G5:1.5	y	
+bwv808-3	15	R	2..3.5:G5,F5 4..5.5:F5,E5	2:F5:1.5*W 4:E5:1.5*W	y	
+bwv808-3	16	L	1:F2	1:D2:=	y	
+bwv808-3	18	R	0:A5(g)		y	
+bwv808-3	19	R	4..5.5:A5,G5 4:Eb5	4:G5:1.5*W/1 4:E5:2/2	y	
+bwv808-3	22	R	4..5.5:Ab5,G5	4:G5:1.5*W	y	a flat stands on the sign: its upper note is A flat
+bwv808-3	22	L	3:D4	3:Db4:=	y	
+bwv808-3	23	R	0:G5(g) 2:B4(g) 4..5.5:Eb5,D5,C5	4:D5:1.5	y	
+bwv808-3	25	R	4..5.5:D5,C5	4:C5:1.5*W	y	
+bwv808-3	28	R	4..6:D4,C#4	4:C#4:2*W	y	
+bwv808-3	29	R	0..3:G4,F#4	0:F#4:3*W	y	
+bwv808-3	31	R	2..3.5:C5,Bb4 4..5.5:Bb4,A4	2:Bb4:1.5*W 4:A4:1.5*W	y	
+bwv808-4	1	L	2:Eb3	1:Eb3:6	y	one note tied into bar 2
+bwv808-4	2	L	0:Eb3		y	
+bwv808-4	3	R	2..2.75:Eb4,D4	2:D4:0.75*W	y	
+bwv808-4	4	R	0..1.5:C4,Bb3	0:Bb3:1.5	y	
+bwv808-4	6	L	1:Eb3	1:Eb3:3	y	tied into bar 7, where E natural is struck
+bwv808-4	7	L		1:E3:2/6	y	
+bwv808-4	7	R	1..2.5:F#4,G4,A4	1:G4:1.5*W	y	
+bwv808-4	9	R	1..3:A4,G4,C5,Bb4,D5	1:A4:1.125*M 2.125:C5:0.125 2.25:Bb4:0.125 2.375:A4:0.125 2.5:C5:0.125 2.625:Bb4:0.125 2.75:D5:0.125 2.875:C5:0.125 0:arp	y	
+bwv808-4	10	R	2..3:G4,F#4,A4	2:F#4:0.75*W 2.75:A4:0.125 2.875:G4:0.125	y	
+bwv808-4	11	R	2..2.75:Eb4,D4,C4	2:D4:0.75*D	y	
+bwv808-4	12	R	0..1.5:C4,Bb3,A3	0:Bb3:1.5*D	y	
+bwv808-4	13	R	1..2.5:F4,E4	1:F4:1.5*M	y	
+bwv808-4	14	R	1..2.5:G4,F#4	1:G4:1.5*M	y	
+bwv808-4	14	L	1:Eb3	1:Eb3:3	y	tied into bar 15, where E natural is struck
+bwv808-4	15	L		1:E3:2/6	y	
+bwv808-4	15	R	1..2.5:A4,G4,F#4	1:G4:1.5*D	y	
+bwv808-4	16	R	1..3:D4,C#4	1:D4:2*M	y	
+bwv808-4	16	L	1..3:F#3,E3	1:F#3:2*M	y	
+bwv808-4	17	R		1:arp	y	
+bwv808-4	18	R	1:Ab4(g)		y	
+bwv808-4	19	R	2..2.5:Ab5,G5	2:G5:0.5*W	y	
+bwv808-4	19	L	2..2.5:F3,Eb3	2:Eb3:0.5*W	y	
+bwv808-4	21	L	2..2.5:A2,G2	2:G2:0.5*W	y	
+bwv808-4	22	L	2..2.5:Bb2,Ab2	2:Ab2:0.5*W	y	
+bwv808-4	23	L	2..2.5:Cb3,Bb2	2:Bb2:0.5*W	y	
+bwv808-4	25	R	0.5:Bb4 1..2.5:Cb5,Bb4	0.5:Bb4:2	y	
+bwv808-4	25	L	0:Eb2	0:E2:=	y	
+bwv808-4	27	R	1..2.5:F4,E4	1:E4:1.5*W	y	
+bwv808-4	28	R	2..2.75:G4,F#4	2:F#4:0.75*W	y	
+bwv808-4	31	R	2..2.75:A4,G4	2:G4:0.75*W	y	
+bwv808-4	33	R	1:F5 2:F5	1:F5:1.125 1:arp	y	one note tied across the beat
+bwv808-4	35	R	2..2.5:Ab5,G5	2:G5:0.5*W	y	
+bwv808-4	35	L	2..2.5:F3,Eb3	2:Eb3:0.5*W	y	
+bwv808-4	36	R	0..1.5:F5,Eb5,D5	0:Eb5:1.5*D	y	
+bwv808-4	39	R	2:Cb5	2:Bb4:0.5 2.5:Cb5:0.5	y	
+bwv808-4	39	L	2..3:Cb3,Bb2,Ab2	2:Cb3:0.5 2.5:Bb2:0.25*W 2.75:Cb3:0.125 2.875:Ab2:0.125	y	
+bwv808-4	40	R	1:Ab4(g) 1..3:Bb4,Ab4	1:Ab4(g)>G4 1:Bb4:2*M	y	
+bwv808-4	41	R	1..2:Cb5,Bb4 2.5..2.75:Bb4,Ab4	1:Bb4:1 2.5:Ab4:0.25*W	y	
+bwv808-4	41	R		1:G4*W	n	the short sign stands below the small note
+bwv808-4	41	L	0:Eb2	0:E2:=	y	
+bwv808-4	42	R	0.75..1:G4 2.25:G4 2.875:F4	0.75:G4:0.125/2 0.75:G4:1.25/1 2:G4:0.5/1 2.875:G4:0.125/1	y	the half-note G held to the third beat, struck again there as a quaver
+bwv808-4	43	R	1..2.25:D4,C#4 1:Bb3	1:C#4:1.25*W/1 1:G3:2/2	y	
+bwv808-4	44	R	1:D4 2..2.75:G4,F#4	1:D4:0.625/3 1.625:D4:0.125/3 2:F#4:0.75*W/1	y	
+bwv808-4	47	R	2..2.75:A4,G4,F#4	2:G4:0.75*D	y	
+bwv808-4	47	L		2:D3:1/5	y	missing in the file
+bwv808-4	48	R		1:arp	y	
+bwv808-5	0	R	2..3:G5,F#5	2:G5:1	y	
+bwv808-5	1	R	2..3:A5,G5	2:A5:1	y	
+bwv808-5	2	L	3.5:Bb3	3.5:C4:=	y	
+bwv808-5	3	L	3.5:Eb3	3.5:D3:=	y	
+bwv808-5	4	R	1..1.5:Bb4,A4 2..3:G5,F#5	1:A4:0.5 2:G5:1	y	
+bwv808-5	8	R	2..3:Eb5,D5	2:D5:1	y	
+bwv808-5	14	L	2..3:D4,C#4	2:D4:1	y	
+bwv808-5	15	R	0..4:Bb5,A5	0:A5:4.5*T	y	tied into bar 16
+bwv808-5	16	R	0..0.5:Bb5,A5		y	
+bwv808-5	18	L	2..3:G3,F3 3..4:G3,F3	2:G3:1*M 3:G3:1*M	n	on beat 2 the stroke of the mordent is not clear in the print
+bwv808-5	19	L	0..4:F3,G3,A3	0:G3:6*T	y	tied into bar 20
+bwv808-5	20	L	0..2:A3,G3 2..3:G3,F3 3..4:G3,F3	2:G3:1*M 3:G3:1*M	y	
+bwv808-5	21	L	0..2:G3,F3 2..3:G3,F3 3..4:G3,F3	0:G3:2 2:G3:1*M 3:G3:1	y	
+bwv808-5	22	L	0..2:G3,F3	0:G3:2	y	
+bwv808-5	26	R	2..3:G4,F4	2:G4:1	y	
+bwv808-5	33	R	2..3:C5,Bb4	2:Bb4:1*W	y	
+bwv808-6	6	L	0..1:C4,B3	0:B3:1	y	
+bwv808-6	12	R	0:D4	0:D4:2 2:D4:1	y	
+bwv808-6	16	L	0:G3		y	the drone struck in bar 4 still sounds through it
+bwv808-7	2	R		5.5:G4:0.5/2	y	missing in the file
+bwv808-7	11	L	1.5..3:C3,Bb2	1.5:Bb2:1.5*W	y	
+bwv808-7	28	L	4.5..6:C4,B3	4.5:B3:1.5*W	y	
+bwv808-7	29	R	1.5..3:F5,E5	1.5:E5:1.5*W	y	
+bwv808-7	44	R	1.5..2:C5,Bb4	1.5:Bb4:0.5*W	y	

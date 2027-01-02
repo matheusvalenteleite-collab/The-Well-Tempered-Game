@@ -138,8 +138,9 @@ test("D214, D217: a perfect two-row run through each testbench fugue is all hits
       const r = g.results();
       assert.equal(r.right, r.of, `${id} ${easy}: ${r.right}/${r.of} (wrong ${r.wrong}, missed ${r.missed}, stray ${r.stray})`);
       assert.equal(r.captured, r.entries, `${id} ${easy}: ${r.captured}/${r.entries} entries`);
-      // D445: every note right and on time; its touch (each note let go at once) keeps it from S.
-      assert.ok(["S", "A"].includes(r.grade), `${id} ${easy}: grade ${r.grade}`);
+      // D445: every note right and on time; its touch (each note let go at once, nothing HELD) costs it: B at the least since
+      // joins are no longer graded (D2086, D2089); held, the same run is S (the test at the end).
+      assert.ok(["S", "A", "B"].includes(r.grade), `${id} ${easy}: grade ${r.grade}`);
       const ss = g.line!.strettos;
       assert.ok(ss.every((_, j) => g.strettoState[j] === "cleared"), `${id} ${easy}: strettos ${g.strettoState.filter((x) => x === "cleared").length}/${ss.length} cleared`);
       // The riding notes (the second line's quick ones among them) all sounded, played for the player.
@@ -273,9 +274,31 @@ test("D221: every Book I fugue's SUBJECT line is the stretto rule's (from the st
     const r = g.results();
     assert.equal(r.right, r.of, `${id}: ${r.right}/${r.of} (wrong ${r.wrong}, missed ${r.missed}, stray ${r.stray})`);
     assert.equal(r.captured, r.entries, `${id}: ${r.captured}/${r.entries} entries`);
-    // D445: every note right and on time; its touch (each note let go at once) keeps it from S.
-    assert.ok(["S", "A"].includes(r.grade), `${id}: grade ${r.grade}`);
+    // D445: every note right and on time; its touch (each note let go at once, nothing HELD) costs it: B at the least since
+      // joins are no longer graded (D2086, D2089); held, the same run is S (the test at the end).
+    assert.ok(["S", "A", "B"].includes(r.grade), `${id}: grade ${r.grade}`);
     assert.ok(g.strettoState.every((x) => x === "cleared"), `${id}: strettos ${g.strettoState.join(",")}`);
     assert.ok(g.tracks.every((t) => t.notes.every((n) => n.state === "hit")), `${id}: every note sounded`);
   }
+});
+
+test("D2089: with no join graded (D2086), a perfect run held even a little over half of each note, or all of it, is S", () => {
+  for (const id of ["wtc1f01", "wtc1f12"])
+    for (const share of [0.55, 1]) {
+      const { g, clock } = game(fugueById(id), 0, "exact", []);
+      const runTo = (t: number) => {
+        while (clock.t < t - 0.05) (clock.t += 0.05), g.step();
+        clock.t = Math.max(clock.t, t);
+        g.step();
+      };
+      const events = struckNotes(g).flatMap(({ k, i, n }, q) => [
+        { t: g.timeAt(n.on), down: 1, act: () => g.down(q + 1, touchOf(g, k, i), 0) },
+        { t: g.timeAt(n.on + n.dur * share) - (share === 1 ? 0.005 : 0), down: 0, act: () => g.up(q + 1, 0) },
+      ]);
+      for (const e of events.sort((a, b) => a.t - b.t || a.down - b.down)) runTo(e.t), e.act();
+      runTo(g.timeAt(g.end + 1));
+      const r = g.results();
+      assert.equal(r.right, r.of, `${id} held ${share}`);
+      assert.equal(r.grade, "S", `${id} held ${share}`);
+    }
 });

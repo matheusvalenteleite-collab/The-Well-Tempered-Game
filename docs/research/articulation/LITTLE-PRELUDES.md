@@ -25,7 +25,7 @@ Researcher dossier, 7 Dec 2026. Research and docs only: no code changed. Same fo
 | Piece | Metre, bars | Signs | Notes |
 |---|---|---|---|
 | 924 C | 4/4, 18 | 12 | broken chords with trills |
-| 925 D minor | 4/4, 18, four voices | 1 | PDMX |
+| 925 D major | 4/4, 18, four voices | 1 | PDMX |
 | 926 D minor | 3/4, 48 | 14 | authenticity flagged (BWV-930 doc) |
 | 927 F | 4/4, 15 | 0 | CC0 PDMX |
 | 928 F | 4/4, 24 | 1 | |

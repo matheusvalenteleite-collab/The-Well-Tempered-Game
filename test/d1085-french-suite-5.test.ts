@@ -171,7 +171,7 @@ test("D1085: the ornament signs of the print (Mutopia's list, public domain) sit
   assert.equal((piece("bwv816-3").ornaments ?? []).filter((o) => o[4]?.length).length, 1);
 });
 
-test("D1085: each half's repeat is defined by the print's bars (REPEAT, D1081/D1082), the halves tiling the dance; the first half's button works, the last half's waits for the final slowing", () => {
+test("D1085: each half's repeat is defined by the print's bars (REPEAT, D1081/D1082), the halves tiling the dance; both halves' buttons work", () => {
   for (const id of IDS) {
     const f = piece(id);
     const { a, b, P } = PRINT[id];
@@ -182,17 +182,19 @@ test("D1085: each half's repeat is defined by the print's bars (REPEAT, D1081/D1
     assert.equal(r1.from, 0, id);
     assert.equal(r1.to, f.bars.find((x) => x.n === a + 1)!.on - P, `${id}: first half ends before the upbeat`);
     assert.equal(r2.from, r1.to, `${id}: the second half begins with its upbeat`);
-    assert.equal(r2.to, f.length, id);
+    // D2097: the last half turns back after a whole number of bars, so before the upbeat the last bar is short of; no note begins after the turn.
+    assert.equal((r2.to - r2.from) % f.barTicks, 0, `${id}: the second half is whole bars`);
+    assert.ok(f.length - r2.to >= 0 && f.length - r2.to <= P, id);
     assert.ok(r1.to > r1.from && r2.to > r2.from);
     // The upbeat itself is in the bar before (a note or notes struck there), unless there is none.
     if (P) assert.ok(f.voices.some((v) => v.some((n) => n[0] >= r1.to && n[0] < r1.to + P)), `${id}: the second half's upbeat sounds`);
-    // The button: on with the flag, the first half only (the last half ends at the end of the piece).
+    // The button: on with the flag, both halves (D2097: the last one too, which ends the dance only on its second pass).
     const was = MECH.repeat;
     try {
       MECH.repeat = false;
       assert.deepEqual(repeatSectionsOf(f), []);
       MECH.repeat = true;
-      assert.deepEqual(repeatSectionsOf(f), [{ from: r1.from, to: r1.to }], id);
+      assert.deepEqual(repeatSectionsOf(f), [r1, r2].map(({ from, to }) => ({ from, to })), id);
     } finally {
       MECH.repeat = was;
     }
@@ -330,7 +332,7 @@ test("D1085: REPEAT on the real dances: pressed in the first half, the clock goe
 test("D1085: two sections of one piece are offered one after the other: each pressed, two jumps; the second's button only after the first is over", () => {
   const f = piece("bwv816-1");
   const [r1] = f.repeats!;
-  // The second half made shorter for the test (its real end is the piece's, which waits for the final slowing).
+  // The second half made shorter for the test (its real end is the piece's: D2097 tests that).
   const second = { from: r1.to, to: r1.to + 6 * f.barTicks };
   const both = repeatRun("bwv816-1", [{ from: r1.from, to: r1.to }, second], [true, true]);
   assert.equal(both.jumps.length, 2, "two jumps back");

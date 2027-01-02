@@ -294,7 +294,7 @@ test("D376: the piano's slide-slur carries the joins after it; a detach ends it 
   // checked in the engine by d426-keyboard-slides.test.ts; here under SLIDE_SOUND "instruments", where it is struck at once.)
   withSlideSound("instruments", () => assert.equal(run("pianoSampled", slidePlan({}), ON).heard[1].p.hairpin, true, "the slid note: the hairpin"));
   assert.equal(third.p.hairpin, undefined);
-  assert.equal(third.p.level ?? 1, joined.heard[0].p.level ?? 1, "no taper");
+  assert.ok(Math.abs((third.p.level ?? 1) - (joined.heard[0].p.level ?? 1)) < 1e-9, "no taper: the other thumb's soft re-attack (D1988)");
   const detached = run("pianoSampled", slidePlan({ gapS: 0.1 }), ON);
   assert.equal(detached.heard.at(-1)?.p.group, undefined, "a detach: plain");
   // Off: the piano's slide bends nothing here either way: no group without a reading.
@@ -319,9 +319,10 @@ test("D376: a real gap is not joined and re-attacks on a sustaining sound; off: 
 });
 
 test("D376: strings re-bow and voices re-sing on two thumbs; a slide glides, timed by the slide", () => withFollow(() => {
-  // Two thumbs: the string's new bow stroke (legato: its bow change), the voice a soft new syllable.
+  // Two thumbs: the string re-attacked softly too (D1988; its joined bow change before), the voice a soft new syllable.
   const strings = run("stringConsort", handover(0.02), ON).heard[1].p;
-  assert.equal(strings.legato, true);
+  assert.equal(strings.legato, false);
+  assert.ok((strings.soft ?? 0) >= GLENN.rearticSoft);
   const voice = run("vocalSynth", handover(0.02), ON).heard[1].p;
   assert.equal(voice.legato, false);
   assert.ok((voice.soft ?? 0) >= GLENN.rearticSoft);

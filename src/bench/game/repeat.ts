@@ -1,5 +1,6 @@
 /** Resume, repeats and stopping. Moved out of ProtoGame (proto-game.ts) as functions of the engine (code audit, Phase 2, D1145): each body as before, `this` written `self`; the method a one-line call. */
 import { END_RING_S } from "./recorded-band.ts";
+import { endingNow, inEnding, setEnding } from "./first-endings.ts";
 import { RESUME_COUNT_MIN_S, RESUME_COUNTS } from "./constants.ts";
 import type { LaneNote } from "../../touch/lanes.ts";
 import type { ProtoGame } from "../proto-game.ts";
@@ -65,8 +66,24 @@ export function repeatLand(self: ProtoGame) {
         n.state = "pending";
       }
   for (const [k, p] of [...self.performed]) if (p.on >= r.from && p.on < r.to) self.performed.delete(k);
+  // D2099: the first pass over with its first ending: the second time the section ends as it goes on.
+  const e = endingNow(self);
+  if (e) {
+    e.round = true;
+    // A doubling still waiting on a note of the first ending goes with it (the list it counts in is given back).
+    self.doublingsDue = self.doublingsDue.filter((d) => !inEnding(e, self.others[d.k]));
+  }
+  setEnding(self, false);
   self.slLifted = [];
   self.runDue = [];
+  // D2097: what the box shows of the first pass's end stays behind the thumbs as the music goes round (repeat-view.ts).
+  const span = r.to - r.from;
+  for (const m of self.marks) m.tick -= span;
+  for (const p of self.pops) {
+    p.tick -= span;
+    if (p.from) p.from.tick -= span;
+  }
+  for (const b of self.bursts) for (const p of b.points) p.tick -= span;
   r.seam = null;
   r.pass = 2;
   self.now = self.tickAt(self.chip.heard());
@@ -79,6 +96,8 @@ export function repeatLand(self: ProtoGame) {
  */
 export function repeatSettle(self: ProtoGame, failed: boolean): number {
   const r = self.rep!;
+  // D2099: a first ending's notes have places of their own.
+  const e = endingNow(self);
   if (!failed) {
     self.sweepMisses(Infinity, r.to);
     self.judgeEntries();
@@ -95,7 +114,7 @@ export function repeatSettle(self: ProtoGame, failed: boolean): number {
     Object.assign(n, w);
   }
   for (const [k, p] of [...self.performed]) if (p.on >= r.from && p.on < r.to) self.performed.delete(k);
-  for (const [k, p] of r.perf ?? []) if (p.on >= r.from && p.on < r.to) self.performed.set(k, p);
+  for (const [k, p] of r.perf ?? []) if (p.on >= r.from && p.on < r.to) self.performed.set(inEnding(e, p) ? `${k}:first` : k, p);
   const keep = self.levels.filter((e, i) => i < r.levels || e.on < r.from || e.on >= r.to);
   self.levels.length = 0;
   self.levels.push(...keep);
@@ -119,6 +138,7 @@ export function stopAll(self: ProtoGame) {
   for (const p of self.pedalList) for (const sd of p.sounds) sd.stop();
   for (const b of self.band) b.sd.stop();
   self.band = [];
+  self.doublingsDue = [];
   for (const sd of self.pedalled) sd.stop();
   self.pedalled = [];
   for (const h of self.held.values()) for (const sd of [...h.sounds, ...(h.fx ?? [])]) sd.stop();

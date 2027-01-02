@@ -32,7 +32,7 @@ import { filmOf } from "./films.ts";
 import { TempoBar, type TempoBarProps } from "./TempoBar.tsx";
 import { SOUND_GROUPS } from "./SoundSelect.tsx";
 import { aofLabel, invOf } from "./aof-label.ts";
-import { AOF_IDS, GOLD_IDS, INV_IDS, BEFORE_JUDGING, bestScore, liteAll, liteFirstVisit, liteLevel, liteSuggested, liteTabs, liteTabOf, type LiteTab } from "./lite.ts";
+import { BEFORE_JUDGING, bestScore, liteFirstVisit, liteLevel, liteSuggested, liteTabs, liteTabOf, gridIds, type LiteTab } from "./lite.ts";
 
 /** A piece named as the list names it (D283: in the language chosen; no BWV, D343). */
 export function pieceTitle(id: string): string {
@@ -48,8 +48,7 @@ export function pieceTitle(id: string): string {
   return f.short ?? popTitle(id).split(" · ").at(-1) ?? f.title.toUpperCase();
 }
 
-/** The grid's pieces for a book tab (on a phone the fugues only). */
-export const gridIds = (tab: LiteTab): string[] => (tab === "AOF" ? [...AOF_IDS] : tab === "INV" ? [...INV_IDS] : tab === "GOLD" ? [...GOLD_IDS] : liteAll(true).filter((id) => (id.startsWith("wtc2") ? "II" : "I") === tab));
+export { gridIds };
 /** D727: the tabs laid out as a grid of tiles (the books, THE ART OF FUGUE); the others as lists. */
 export const gridTab = (t: LiteTab): boolean => t === "I" || t === "II" || t === "AOF" || t === "INV" || t === "GOLD";
 /** D750: the grid tabs whose notes come with the extras (loaded when the tab opens). */

@@ -1,0 +1,56 @@
+id,performer,instrument,release,duration,quarters,url,used,note
+bwv812-1,Andrew Arthur,harpsichord,2026,4:42,192,https://classical.music.apple.com/us/album/6766967309,yes,
+bwv812-2,Andrew Arthur,harpsichord,2026,2:02,288,https://classical.music.apple.com/us/album/6766967309,yes,
+bwv812-3,Andrew Arthur,harpsichord,2026,3:17,144,https://classical.music.apple.com/us/album/6766967309,yes,
+bwv812-4,Andrew Arthur,harpsichord,2026,3:05,456,https://classical.music.apple.com/us/album/6766967309,yes,one track for both Menuets and the da capo
+bwv812-6,Andrew Arthur,harpsichord,2026,4:27,224,https://classical.music.apple.com/us/album/6766967309,yes,
+bwv812-1,Christopher Hogwood,harpsichord,1984,4:24,192,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452827544,yes,
+bwv812-2,Christopher Hogwood,harpsichord,1984,2:20,288,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452827544,yes,
+bwv812-3,Christopher Hogwood,harpsichord,1984,3:26,144,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452827544,yes,
+bwv812-4,Christopher Hogwood,harpsichord,1984,1:18,,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452827544,no,"the page's titles look mislabelled from here on, so not used"
+bwv812-6,Christopher Hogwood,harpsichord,1984,2:45,,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452827544,no,"the page's titles look mislabelled, so not used"
+bwv812-1,Keith Jarrett,harpsichord,1993,4:05,192,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452318952,yes,
+bwv812-2,Keith Jarrett,harpsichord,1993,2:36,288,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452318952,yes,
+bwv812-3,Keith Jarrett,harpsichord,1993,3:32,144,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452318952,yes,
+bwv812-4,Keith Jarrett,harpsichord,1993,1:17+2:26,384,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452318952,yes,"two tracks: Menuet I with repeats, Menuet II with repeats"
+bwv812-6,Keith Jarrett,harpsichord,1993,2:53,224,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452318952,yes,
+bwv812-1,András Schiff,piano,1993,3:11,192,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452165618,yes,
+bwv812-2,András Schiff,piano,1993,1:45,288,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452165618,yes,
+bwv812-3,András Schiff,piano,1993,2:40,144,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452165618,yes,
+bwv812-4,András Schiff,piano,1993,1:01+1:49,384,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452165618,yes,"two tracks: Menuet I with repeats, Menuet II with repeats"
+bwv812-6,András Schiff,piano,1993,2:06,224,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1452165618,yes,
+bwv812-1,Glenn Gould,piano,1973,1:33,96,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1016580740,yes,no repeats (by the length)
+bwv812-2,Glenn Gould,piano,1973,1:03,144,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1016580740,yes,no repeats (by the length)
+bwv812-3,Glenn Gould,piano,1973,2:50,144,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1016580740,yes,
+bwv812-4,Glenn Gould,piano,1973,1:12+2:27,384,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1016580740,yes,"two tracks: Menuet I with repeats, Menuet II with repeats"
+bwv812-6,Glenn Gould,piano,1973,2:14,,https://classical.music.apple.com/us/recording/johann-sebastian-bach-1685-pp464-1016580740,no,which repeats are played cannot be told from the length
+bwv812-1,Murray Perahia,piano,2016,3:31,192,https://classical.music.apple.com/us/album/1440762426,yes,
+bwv812-2,Murray Perahia,piano,2016,1:55,288,https://classical.music.apple.com/us/album/1440762426,yes,
+bwv812-3,Murray Perahia,piano,2016,2:54,144,https://classical.music.apple.com/us/album/1440762426,yes,
+bwv812-4,Murray Perahia,piano,2016,3:02,456,https://classical.music.apple.com/us/album/1440762426,yes,one track for both Menuets and the da capo
+bwv812-6,Murray Perahia,piano,2016,2:58,224,https://classical.music.apple.com/us/album/1440762426,yes,
+bwv812-1,Colin Tilney,harpsichord or clavichord (the page does not say which),2013,4:13,192,https://classical.music.apple.com/us/album/602407378,yes,
+bwv812-2,Colin Tilney,harpsichord or clavichord (the page does not say which),2013,2:55,288,https://classical.music.apple.com/us/album/602407378,yes,
+bwv812-3,Colin Tilney,harpsichord or clavichord (the page does not say which),2013,3:25,144,https://classical.music.apple.com/us/album/602407378,yes,
+bwv812-4,Colin Tilney,harpsichord or clavichord (the page does not say which),2013,3:32,456,https://classical.music.apple.com/us/album/602407378,yes,one track for both Menuets and the da capo
+bwv812-6,Colin Tilney,harpsichord or clavichord (the page does not say which),2013,3:09,224,https://classical.music.apple.com/us/album/602407378,yes,
+bwv812-1,Davitt Moroney,harpsichord,1991,4:35,192,https://classical.music.apple.com/us/album/695448675,yes,
+bwv812-2,Davitt Moroney,harpsichord,1991,2:22,288,https://classical.music.apple.com/us/album/695448675,yes,
+bwv812-3,Davitt Moroney,harpsichord,1991,3:53,144,https://classical.music.apple.com/us/album/695448675,yes,
+bwv812-4,Davitt Moroney,harpsichord,1991,3:20,456,https://classical.music.apple.com/us/album/695448675,yes,one track for both Menuets and the da capo
+bwv812-6,Davitt Moroney,harpsichord,1991,3:34,224,https://classical.music.apple.com/us/album/695448675,yes,
+bwv812-1,David Cates,not stated on the page,2011,3:37,192,https://classical.music.apple.com/us/album/456432773,yes,
+bwv812-2,David Cates,not stated on the page,2011,1:44,288,https://classical.music.apple.com/us/album/456432773,yes,
+bwv812-3,David Cates,not stated on the page,2011,2:50,144,https://classical.music.apple.com/us/album/456432773,yes,
+bwv812-4,David Cates,not stated on the page,2011,2:18,,https://classical.music.apple.com/us/album/456432773,no,which repeats are played cannot be told from the length
+bwv812-6,David Cates,not stated on the page,2011,2:06,,https://classical.music.apple.com/us/album/456432773,no,which repeats are played cannot be told from the length
+bwv812-1,Ignacio Prego,not stated on the page,2014,4:40,192,https://classical.music.apple.com/us/album/1003639968,yes,
+bwv812-2,Ignacio Prego,not stated on the page,2014,2:16,288,https://classical.music.apple.com/us/album/1003639968,yes,
+bwv812-3,Ignacio Prego,not stated on the page,2014,3:29,144,https://classical.music.apple.com/us/album/1003639968,yes,
+bwv812-4,Ignacio Prego,not stated on the page,2014,3:36,456,https://classical.music.apple.com/us/album/1003639968,yes,one track for both Menuets and the da capo
+bwv812-6,Ignacio Prego,not stated on the page,2014,4:06,224,https://classical.music.apple.com/us/album/1003639968,yes,
+bwv812-1,Christiane Jaccottet,harpsichord,2006,3:25,192,https://classical.music.apple.com/us/album/963195510,yes,
+bwv812-2,Christiane Jaccottet,harpsichord,2006,2:23,288,https://classical.music.apple.com/us/album/963195510,yes,
+bwv812-3,Christiane Jaccottet,harpsichord,2006,2:58,144,https://classical.music.apple.com/us/album/963195510,yes,
+bwv812-4,Christiane Jaccottet,harpsichord,2006,2:56,456,https://classical.music.apple.com/us/album/963195510,yes,one track for both Menuets and the da capo
+bwv812-6,Christiane Jaccottet,harpsichord,2006,2:33,224,https://classical.music.apple.com/us/album/963195510,yes,

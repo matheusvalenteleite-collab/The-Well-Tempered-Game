@@ -216,15 +216,16 @@ export const BOOK2: Record<string, PieceColours> = {
     },
   },
   wtc2f18: {
-    // D589: FLUTE & HARP (was JAZZ QUARTET, D510: the owner, "you've turned one of my favorite fugues into this mess").
-    sound: "fluteHarp",
-    soundWhy: "D589 (the owner: \"let's try something different … flow like the sea. It's beautiful but also not overly assuming\"): galant, 'not exceeding mf' (Keller), 143 bars of 6/8 in G♯ minor: Debussy's trio's colours, the alto flute on top, the harp's ringing strings on the middle voice, the cello on the bass, in a dark hall; with DRUMS on, mallets on the toms and the cymbal's swells, the snare at a few structural moments only.",
+    // D2090: BOSSA NOVA (was FLUTE & HARP, D589; JAZZ QUARTET, D510: the owner, "you've turned one of my favorite fugues into this mess").
+    sound: "bossaNova",
+    soundWhy: "D2090 (the owner, who set it in Atlas: \"the first time I saw any promise to this fugue in our game\"): the alto flute with the nylon guitar on the soprano, the tenor saxophone on the alto, the bass with the Rhodes underneath, a dotted crotchet of 1.08 s in 6/8. Before it, FLUTE & HARP, D589 (the owner: \"let's try something different … flow like the sea. It's beautiful but also not overly assuming\"): galant, 'not exceeding mf' (Keller), 143 bars of 6/8 in G♯ minor: Debussy's trio's colours, the alto flute on top, the harp's ringing strings on the middle voice, the cello on the bass, in a dark hall; with DRUMS on, mallets on the toms and the cymbal's swells, the snare at a few structural moments only.",
     character: "Section 1 on the first subject (1-61), section 2 on the second (61-97), the double fugue (97-143) (Ledbetter); Bodky's 8″ (pp), 8′ (p), 8″+4″ (f) by section.",
     plans: {
       pianoSampled: [at(1, { layer: "soft" }, "Bodky's pp and p (1-97): the soft layer."), at(97, OWN, "The double fugue (97) in the full tone.")],
       harpsichordSampled: [at(1, HLUTE, "Bodky's softest register for the first section: here the buff."), at(61.625, H8, "Bodky: 8′ for the second subject (61⅝)."), at(97, H84, "Bodky: 8″+4″ for both subjects (97).")],
       chamberOrgan: [at(1, OFLUTE, "The flutes for the two single fugues."), at(97, OPRIN, "The double fugue on the principals.")],
       tomita: [at(61.625, { room: 0.15 }, "The second subject in the space echo."), at(97, OWN, "Closer for the double fugue.")],
+      bossaNova: [at(61.625, { tone: -1.5 }, "The second subject (61⅝, Bodky's p) a shade darker."), at(97, OWN, "The double fugue (97) in the full colour.")],
       fluteHarp: [at(61.625, { tone: -1.5 }, "D589: the second subject (61⅝, Bodky's p) a shade darker."), at(97, OWN, "The double fugue (97) in the full colour."), at(135, { room: 0.26 }, "The final entries (135-143) further into the hall.")],
     },
   },

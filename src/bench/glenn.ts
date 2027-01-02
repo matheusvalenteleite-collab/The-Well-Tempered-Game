@@ -97,6 +97,11 @@ export function exprFamily(presetId: string): ExprFamily {
   if (presetId === "vocalSynth" || presetId === "soloVoices" || presetId === "traverso") return "sung";
   return "synth";
 }
+/**
+ * D1988: whether two thumbs joining re-attack the note softly on this family. Every one but the organ: its clip on the
+ * owner's page was the harpsichord (the preset named was retired), so its hand-over waits for his ear (D2086).
+ */
+export const rearticulates = (fam: ExprFamily): boolean => fam !== "organ";
 /** A keyboard: a slide strikes the next note (no bend) and begins a slur. */
 export const isKeyboard = (presetId: string): boolean => ["plucked", "piano", "organ"].includes(exprFamily(presetId));
 

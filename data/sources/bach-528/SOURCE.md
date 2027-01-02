@@ -2,7 +2,7 @@
 
 Fetched 5 December 2026 from the Mutopia Project, in `mutopia/780/` (`mutopia/mutopia.json` keeps the page's fields).
 Read by `tools/touch/more-bach.ts` (`TRIO_SONATAS_MUTOPIA`) into `data/touch/more-bach.json`, shown only in the developer
-view's MORE tab, section TRIO SONATA 4 (D1700), as `bwv528-1`, `bwv528-2`, `bwv528-3`. **Provisional until ornament check.**
+view's MORE tab, section TRIO SONATA 4 (D1700), as `bwv528-1`, `bwv528-2`, `bwv528-3`. **Ornaments checked against the print (below); the notes provisional.**
 
 | game id | movement | Mutopia page | source edition | licence |
 |---|---|---|---|---|
@@ -21,3 +21,8 @@ MIDI (`SonataIV.mid`, `-1.mid`, `-2.mid`) agrees 99.9-100 %; it comes from the s
 
 ## Checked against
 Not yet: a second witness (a PDMX file) is looked for in docs/reports/BWV-IMPORT-BATCH3.md.
+
+## Ornaments read against the print (28 December 2026, D2109)
+Every ornament sign and small note of the three movements was read by eye, bar by bar, against the Bach-Gesellschaft edition, vol. 15 (archive.org scan). What
+differs is in `print-signs.tsv`: signs the print has and the file lacks are now in the game; signs the file has beyond the print stay, listed there.
+The notes themselves were not read systematically, only where a sign stands.

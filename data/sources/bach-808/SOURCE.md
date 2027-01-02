@@ -49,11 +49,11 @@ The same user's twin "BWV 808: English Suite III (A = 415 Hz) - Harpsichord soun
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (28 Dec 2026: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 13.2, pp. 30-40: `signs/print/edits.tsv`, D2096. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026); read against the print 28 Dec 2026 (D2096)
 
 All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 774921 by verits99 (https://musescore.com/user/13172/scores/774921), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -63,6 +63,12 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv808-2 | Allemande | 4/4 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [24]} | - |
 | bwv808-3 | Courante | 3/2 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [32]} | - |
 | bwv808-4 | Sarabande | 3/4 | - | no repeat found: the file's measures once as written (not found (the file may write each half once, or vary its repeats)) |
-| bwv808-5 | Gavotte I | 2/4, 4/4 | {'half': 1, 'bars': [1]}, {'half': 2, 'bars': [9]} | metres in the file: 2/4, 4/4 |
-| bwv808-6 | Gavotte II | 2/4, 4/4 | {'half': 1, 'bars': [1]}, {'half': 2, 'bars': [5]} | metres in the file: 2/4, 4/4 |
+| bwv808-5 | Gavotte I | 2/4, 4/4 | {'half': 1, 'bars': [8]}, {'half': 2, 'bars': [34]} | metres in the file: 2/4, 4/4 |
+| bwv808-6 | Gavotte II | 2/4, 4/4 | {'half': 1, 'bars': [4]}, {'half': 2, 'bars': [16]} | metres in the file: 2/4, 4/4 |
 | bwv808-7 | Gigue | 12/8 | {'half': 1, 'bars': [20]}, {'half': 2, 'bars': [44]} | - |
+
+**Corrected 28 Dec 2026 (D2095):** Gavotte I (bwv808-5) is an upbeat and 34 bars; Gavotte II (bwv808-6) is an upbeat and 16 bars. The table of movements above still counts from one measure too early for them (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.
+
+**Read against the print 28 Dec 2026 (D2096):** `signs/print/edits.tsv` lists every difference between the file and the print; the game plays the print. The passage above on ornament signs "not yet lined up" and the flags are the state before that.
+
+**Joined 28 Dec 2026 (D2100):** Gavotte I, Gavotte II and Gavotte I again are one piece in the game (bwv808-5); bwv808-6 is only a building step. The return is Gavotte I without its repeats.

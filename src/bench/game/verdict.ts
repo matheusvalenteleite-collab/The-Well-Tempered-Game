@@ -371,7 +371,7 @@ export function results(self: ProtoGame): RunResults {
   const failed = self.failedAt !== null;
   const art = { ...self.art, touch: self.sense.touch };
   const progress = failed ? self.progressAt(self.failedAt as number) : 1;
-  const sheet = scoreSheet({ ...r, art, earned: { ...self.earned }, perfects: self.perfects, goods: self.goods, failed, progress, style: { ...self.style }, graces: { ...self.graces }, entryShares: self.entryShares() });
+  const sheet = scoreSheet({ ...r, art, earned: { ...self.earned }, perfects: self.perfects, goods: self.goods, failed, progress, style: { ...self.style }, asked: Object.values(self.styleBy).reduce((a, b) => ({ hit: a.hit + b.hit, of: a.of + b.of }), { hit: 0, of: 0 }), graces: { ...self.graces }, entryShares: self.entryShares() });
   // D445: the grade follows from the performance alone.
   r.grade = sheet.grade;
   const lens = self.lens?.stats({ ...r, art, thumbs: self.thumbs });

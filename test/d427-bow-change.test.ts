@@ -136,7 +136,8 @@ test("D427: on STRING CONSORT a join gives way as a bow change at the onset, a p
   const first = j.heard[0].stops[0];
   assert.equal(first.how, "bow");
   assert.ok(Math.abs((first.at ?? first.now) - j.heard[1].at) < 0.005, "stopped at the new note's onset, not 30 ms on");
-  assert.deepEqual([j.heard[1].p.legato, j.heard[1].p.slur], [true, undefined], "a new bow");
+  // D2086 (D1988): the new bow is a soft re-attack, no longer joined.
+  assert.deepEqual([j.heard[1].p.legato, j.heard[1].p.slur], [false, undefined], "a new bow");
   const s = run("stringConsort", setRelease);
   assert.equal(notesOf(s.events)[1].gesture, "pull-off");
   assert.equal(s.heard[0].stops[0].how, "slur");

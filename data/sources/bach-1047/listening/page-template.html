@@ -1,0 +1,74 @@
+<title>Brandenburg 2 Trumpet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f4f1ea;--surface:#fffdf8;--fg:#211d19;--muted:#6a6258;--line:#dcd4c6;--accent:#9c3b1d;--accent-fg:#fff;--tab:#ebe5d8;
+--display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--surface:#211e17;--fg:#ece6d8;--muted:#a39a89;--line:#3a352a;--accent:#e49b73;--accent-fg:#17150f;--tab:#2d2920;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17150f;--surface:#211e17;--fg:#ece6d8;--muted:#a39a89;--line:#3a352a;--accent:#e49b73;--accent-fg:#17150f;--tab:#2d2920;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+main{max-width:680px;margin:0 auto}
+h1{font:600 30px/1.1 var(--display);margin:0 0 8px;text-wrap:balance}
+h2{font:600 19px/1.2 var(--display);margin:30px 0 4px}
+p{margin:0 0 12px;max-width:62ch}
+.lede{color:var(--muted)}
+.kicker{font:600 12px var(--body);letter-spacing:.1em;color:var(--accent);margin-bottom:6px}
+.pair{display:grid;gap:10px;margin-top:10px}
+.clip{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.clip.cur{border-color:var(--accent)}
+button.play{grid-row:1/3;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-size:16px;cursor:pointer}
+.clip.cur button.play{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.which{font-weight:600}
+.range{display:inline-block;margin-left:8px;background:var(--tab);border-radius:4px;padding:1px 7px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.seek{grid-column:2;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seek input{flex:1;min-width:0;accent-color:var(--accent)}
+.sub{font-size:13.5px;color:var(--muted)}
+.why{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:14.5px}
+.why b{color:var(--fg)}
+.ask{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin-top:26px}
+.checks{font-size:13px;color:var(--muted);margin-top:26px}
+.checks summary{cursor:pointer}
+@media (max-width:480px){h1{font-size:25px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600&display=swap">
+<main>
+<div class="kicker">BRANDENBURG CONCERTO NO. 2, BWV 1047, FIRST MOVEMENT</div>
+<h1>Which octave is the trumpet?</h1>
+<p class="lede">The imported score put the trumpet at F3 to G5, down among the violas and the cello. Bach wrote it for a high natural trumpet in F, the clarino, which sounds a fourth above its written notes. Played at the right height it should sit above the violins and shine out. Listen to both, bars 1 to 14, same notes, same band; only the trumpet's octave differs.</p>
+
+<h2>In the band</h2>
+<p class="sub">The whole concerto group on SUPER 16 as the game plays it. Listen for whether the trumpet leads the texture or hides in it.</p>
+<div class="pair">
+<div class="clip" data-k="0"><button class="play" aria-label="Play A, in the band">▶</button><div><span class="which">A. Old octave</span><span class="range">trumpet F3 to C5 in these bars</span></div><div class="seek"><span class="t">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position"><span>0:47</span></div></div>
+<div class="clip" data-k="1"><button class="play" aria-label="Play B, in the band">▶</button><div><span class="which">B. New octave (a clarino)</span><span class="range">trumpet F4 to C6 in these bars</span></div><div class="seek"><span class="t">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position"><span>0:47</span></div></div>
+</div>
+
+<h2>The trumpet alone</h2>
+<p class="sub">The same line with every other part taken out, so that you can judge the height and the tone by itself.</p>
+<div class="pair">
+<div class="clip" data-k="2"><button class="play" aria-label="Play A, trumpet alone">▶</button><div><span class="which">A. Old octave</span><span class="range">F3 to C5 in these bars</span></div><div class="seek"><span class="t">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position"><span>0:47</span></div></div>
+<div class="clip" data-k="3"><button class="play" aria-label="Play B, trumpet alone">▶</button><div><span class="which">B. New octave (a clarino)</span><span class="range">F4 to C6 in these bars</span></div><div class="seek"><span class="t">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position"><span>0:47</span></div></div>
+</div>
+
+<div class="why"><b>Why B is the likely answer.</b> The score file says "transposition f", which for LilyPond means a written C sounds the F below middle C: right for a horn in F, wrong for a natural trumpet in F, which sounds a fourth <i>above</i> its written notes. Bach's part is written C4 to D6 (the natural trumpet's clarino compass); sounded a fourth up it runs F4 to G6, the famous top of the part. The file's reading would put the lowest notes at F3, below anything such a trumpet can play. The opening upbeat agrees: the trumpet's written C stands against the violins' F, a fourth apart.</div>
+
+<div class="ask"><p><b>What I need from you:</b> A or B for the trumpet. If B, nothing else changes: the same notes, one octave up. The game's trumpet in BRANDENBURG 2 (MORE tab, behind the ricercar) is still on A until you say.</p></div>
+
+<details class="checks"><summary>What the machine checked before you heard it</summary>
+<p>The trumpet has the same 72 notes in A and B, every pitch exactly 12 semitones higher in B. The band clips hold all nine lines of the score, identical in A and B apart from the trumpet. Played alone, each trumpet note's written pitch (or its octave) stands within 15 dB of the strongest peak in 58 of 58 long notes in both versions, and the tone is clean (spectral flatness 0.003). The trumpet sits 12 dB under the rest of the band in both, so it does not drown the strings; no clipping. All four clips are matched to -20 LUFS, so loudness will not tell A from B.</p></details>
+</main>
+<script>
+const SRC=/*SRC*/[];
+const au=new Audio();au.preload='auto';let cur=null;
+const clipsEl=[...document.querySelectorAll('.clip')];
+const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function setCur(k){if(cur!==k){cur=k;au.src=SRC[k]}clipsEl.forEach((e,i)=>e.classList.toggle('cur',i===k))}
+function sync(){clipsEl.forEach((e,i)=>{e.querySelector('button.play').textContent=(i===cur&&!au.paused)?'❚❚':'▶'})}
+clipsEl.forEach((e,i)=>{
+ e.querySelector('button.play').addEventListener('click',()=>{if(cur===i&&!au.paused){au.pause()}else{setCur(i);au.play().catch(()=>{})}});
+ e.querySelector('input').addEventListener('input',ev=>{setCur(i);const go=()=>{au.currentTime=au.duration*ev.target.value/1000};if(au.duration)go();else au.addEventListener('loadedmetadata',go,{once:true})});
+});
+au.addEventListener('timeupdate',()=>{if(cur===null)return;const e=clipsEl[cur];e.querySelector('.t').textContent=fmt(au.currentTime);if(au.duration)e.querySelector('input').value=au.currentTime/au.duration*1000});
+au.addEventListener('play',sync);au.addEventListener('pause',sync);au.addEventListener('ended',sync);
+</script>

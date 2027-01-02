@@ -18,6 +18,21 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    v: "WTC 3.91",
+    date: "2 Jan",
+    p: [
+      "PIANO is now a concert grand recorded at four strengths: a harder strike changes its tone, not only its loudness.",
+      "Passing a note from thumb to thumb joins it softly, and joins are no longer graded.",
+      "Repeats can be played by everyone, with their first and second endings; the Four Duets have the ornaments of Bach's print.",
+    ],
+    d: [
+      "MORE BACH, keyboard suites: English Suites 1 to 6 and French Suite 1 follow the old print note by note (ornaments, voices, endings), open at the pace of recordings, and play their paired dances as one piece.",
+      "The six organ trio sonatas have the print's trills; BWV 904 is whole (Fantasia and Fugue).",
+      "MORE BACH puts each work on the shelf of its own kind and loads it only when you open it.",
+      "BACH BRASS and ORCHESTRA & ORGAN: a stray low note and cut-off notes fixed; Brandenburg 2's trumpet is an octave higher.",
+    ],
+  },
+  {
     v: "WTC 3.90",
     date: "7 Dec",
     p: ["LISTEN is now in the main game; developer mode has the drums; the selection's right column scrolls."],

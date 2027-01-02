@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { piecesSplit, HEAVY } from "../tools/touch/pieces-split.ts";
-import { PIECES, entryKinds, loadPiece, loadPiecePair, pieceReady } from "../src/touch/fugue.ts";
+import { chunksOf, EXTRA_HEAVY, extrasSplit } from "../tools/touch/extras-split.ts";
+import { difficultyOf } from "../src/bench/difficulty.ts";
+import { PIECES, entryKinds, fugueById, loadExtras, loadPiece, loadPiecePair, pieceReady } from "../src/touch/fugue.ts";
 
 // D1054: the browser build's split of pieces.json (stubs + a chunk of notes per piece) must give back exactly the file.
 type Hook = (this: unknown, id: string, importer?: string) => string | null | undefined;
@@ -56,4 +58,48 @@ test("in Node (tests, tools) the pieces are whole at once and loadPiece changes 
   await loadPiece("wtc1f02");
   await loadPiecePair("wtc1p02");
   assert.deepEqual(entryKinds(PIECES[1]), entryKinds(PIECES[1]));
+});
+
+// D2106: the same for MORE BACH, the concertos and the chorales, whose notes come a work at a time.
+const extras = extrasSplit();
+const tabs = Object.fromEntries((["more-bach", "chorales", "concertos"] as const).map((f, i) => [(["more", "chorales", "concertos"] as const)[i], JSON.parse(readFileSync(new URL(`../data/touch/${f}.json`, import.meta.url), "utf8"))])) as Parameters<typeof chunksOf>[0];
+const loadExtra = (id: string) => (extras.load as unknown as Hook).call({}, `\0${id}`);
+
+test("MORE BACH, concertos and chorales: stubs plus the works' notes are exactly the files, and the stubs are light", () => {
+  const stubs = asJson(loadExtra("virtual:extras-stub")) as Record<string, Record<string, unknown>[]>;
+  const loaders = loadExtra("virtual:extras-loaders")!;
+  const chunks = chunksOf(tabs);
+  const seen = new Map<string, Record<string, unknown>>();
+  for (const [name, ps] of chunks) {
+    const code = asJson(loadExtra(`virtual:extra-notes/${name}`)) as Record<string, Record<string, unknown>>;
+    assert.deepEqual(Object.keys(code), ps.map((p) => p.id), name);
+    for (const [id, notes] of Object.entries(code)) {
+      assert.ok(!seen.has(id), `${id} is in one chunk only`);
+      seen.set(id, notes);
+    }
+  }
+  let heavy = 0;
+  let light = 0;
+  for (const [tab, ps] of Object.entries(tabs)) {
+    assert.deepEqual(stubs[tab].map((s) => s.id), ps.map((p) => p.id), `${tab}: same order`);
+    for (const [i, p] of ps.entries()) {
+      const { card, ...rest } = stubs[tab][i];
+      assert.ok(!Object.keys(rest).some((k) => (EXTRA_HEAVY as readonly string[]).includes(k)), `${p.id}: no notes in the stub`);
+      assert.deepEqual({ ...rest, ...seen.get(p.id) }, p, `${p.id} is whole again`);
+      assert.ok(loaders.includes(`out[${JSON.stringify(p.id)}] =`), `${p.id} has a loader`);
+      assert.ok(card, `${p.id} has its card's figures`);
+      heavy += JSON.stringify(seen.get(p.id)).length;
+      light += JSON.stringify(rest).length;
+    }
+  }
+  assert.ok(light < heavy / 5, `stubs are light (${light} against ${heavy})`);
+});
+
+test("a stub's card says the stars and entries the whole piece gives", async () => {
+  await loadExtras();
+  const stubs = asJson(loadExtra("virtual:extras-stub")) as Record<string, { id: string; card: { stars: number; entries: number } }[]>;
+  for (const s of Object.values(stubs).flat()) {
+    const f = fugueById(s.id);
+    assert.deepEqual(s.card, { stars: difficultyOf(f).stars, entries: f.entries?.length ?? 0 }, s.id);
+  }
 });

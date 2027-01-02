@@ -78,12 +78,16 @@ const REFERENCE: Record<string, number> = {
   bwv994: 92,
   // D1944: Lute Suite BWV 997 (editorial; the print marks 60 and 100 for the first two, no more; 6/8 and 3/4 movements by the dotted or written pulse).
   "bwv997-1": 60, "bwv997-2": 66, "bwv997-3": 56, "bwv997-4": 84, "bwv997-5": 84,
-  // Dnew-imports-dec7-6: BWV 999, 1042, 1047, 1014, 1015 (editorial, as the Italian Concerto's: the pulse of the written metre, 2/2 by the half note, 6/8 and 3/8 by the dotted pulse; the prints mark none).
-  bwv999: 76,
-  "bwv1042-1": 76, "bwv1042-2": 52, "bwv1042-3": 88,
-  "bwv1047-1": 76, "bwv1047-2": 58, "bwv1047-3": 104,
-  "bwv1014-1": 50, "bwv1014-2": 76, "bwv1014-3": 62, "bwv1014-4": 112,
-  "bwv1015-1": 52, "bwv1015-2": 112, "bwv1015-3": 58, "bwv1015-4": 84,
+  // Dnew-imports-dec7-6, tempi set by D2073: BWV 999, 1042, 1047, 1014, 1015 (editorial; the prints mark none). EVERY figure here is QUARTER NOTES A MINUTE,
+  // as everywhere in this table (the Italian Concerto's "𝅗𝅥 = 88" is written 176): beatUnit() below turns it into the metre's own pulse (unitBpm), 2/2 into half notes
+  // (quarters / 2), 6/8 and 3/8 into dotted quarters or eighths. The first import wrote the 2/2 figures as if they were half notes and so played them at half speed.
+  // The comment gives the pulse the figure means: 999 ♩ = 66; 1042 I 𝅗𝅥 = 66, II ♩ = 54, III ♩. = 84; 1047 I 𝅗𝅥 = 60, II ♩ = 60, III ♩ = 120; 1014 I ♩ = 52, II 𝅗𝅥 = 56,
+  // III ♩ = 62, IV ♩ = 112; 1015 I ♩. = 52, II ♩ = 112, III ♩ = 60, IV 𝅗𝅥 = 66 (docs/research/articulation/NEW-IMPORTS-DEC7.md).
+  bwv999: 66,
+  "bwv1042-1": 132, "bwv1042-2": 54, "bwv1042-3": 126 /* ♩. = 84 */,
+  "bwv1047-1": 120 /* 𝅗𝅥 = 60 */, "bwv1047-2": 60, "bwv1047-3": 120,
+  "bwv1014-1": 52, "bwv1014-2": 112 /* 𝅗𝅥 = 56 */, "bwv1014-3": 62, "bwv1014-4": 112,
+  "bwv1015-1": 78 /* ♩. = 52 */, "bwv1015-2": 112, "bwv1015-3": 60, "bwv1015-4": 132 /* 𝅗𝅥 = 66 */,
   // D1681: batch 2's other keyboard pieces (editorial, quarter notes a minute; the prints mark none; 3/8 and 9/8 pieces by the dotted pulse).
   "bwv924": 72,
   "bwv926": 88,
@@ -106,8 +110,11 @@ const REFERENCE: Record<string, number> = {
   "bwv929": 76,
   "bwv931": 72,
   "bwv961": 84,
+  // D2084: BWV 904 whole (editorial, quarter notes a minute): the 2/2 Fantasia at half = 60 (3:42) and the Fugue at 72 (4:27), 8:09 together, inside the seven to eleven minutes
+  // of the harpsichord recordings a web search reports from bach-cantatas.com (the page itself not read). The fragment's 72 was the half note's speed read as the quarter's.
+  "bwv904": 120, "bwv904-2": 72,
   // D1683: editorial guesses (quarter notes a minute; the 3/8 fughetta by its eighths in threes).
-  "bwv904": 72, "bwv902-1": 80, "bwv902-2": 96, "bwv925": 88,
+  "bwv902-1": 80, "bwv902-2": 96, "bwv925": 88,
   "bwv895-1": 80,
   "bwv895-2": 72,
   "bwv944-1": 60,
@@ -252,7 +259,19 @@ const REFERENCE: Record<string, number> = {
  * They are NEVER lowered for playability (neither the 5.5 notes-a-second cap nor the 75% floor): the busiest ones pass 10 notes a second at the
  * default, the owner's choice. The slider's ceiling stays by load (150% at least). Pieces already at recording pace (nine) are not listed.
  */
-const DANCE_DEFAULT: Record<string, number> = { "bwv816-2": 104, "bwv806-3": 120, "bwv806-4": 120, "bwv807-3": 112, "bwv808-3": 112, "bwv809-3": 112, "bwv810-3": 112, "bwv811-3": 112, "bwv812-2": 120, "bwv813-2": 104, "bwv814-2": 120, "bwv815-2": 104, "bwv817-2": 104, "bwv826-3": 112, "bwv828-3": 112, "bwv1007-3": 100, "bwv1008-3": 100, "bwv1010-3": 104, "bwv1011-3": 108, "bwv1012-3": 112, "bwv825-3": 126, "bwv827-3": 126, "bwv829-3": 112, "bwv830-3": 96, "bwv1004-2": 108, "bwv816-4": 120, "bwv808-5": 120, "bwv808-6": 120, "bwv811-6": 120, "bwv811-7": 120, "bwv815-4": 120, "bwv817-4": 120, "bwv830-6": 120, "bwv1006-3": 132, "bwv1011-6": 120, "bwv1012-5": 128, "bwv1012-6": 128, "bwv816-5": 132, "bwv806-8": 132, "bwv806-9": 132, "bwv807-5": 132, "bwv807-6": 132, "bwv817-7": 132, "bwv1006-6": 132, "bwv1009-5": 132, "bwv1010-5": 132, "bwv1010-6": 132, "bwv810-5": 100, "bwv810-6": 100, "bwv829-6": 100, "bwv831-5": 100, "bwv831-6": 100 };
+const DANCE_DEFAULT: Record<string, number> = { "bwv816-2": 104, "bwv807-3": 112, "bwv809-3": 112, "bwv813-2": 104, "bwv814-2": 120, "bwv815-2": 104, "bwv817-2": 104, "bwv826-3": 112, "bwv828-3": 112, "bwv1007-3": 100, "bwv1008-3": 100, "bwv1010-3": 104, "bwv1011-3": 108, "bwv1012-3": 112, "bwv825-3": 126, "bwv827-3": 126, "bwv829-3": 112, "bwv830-3": 96, "bwv1004-2": 108, "bwv816-4": 120, "bwv811-6": 120, "bwv811-7": 120, "bwv815-4": 120, "bwv817-4": 120, "bwv830-6": 120, "bwv1006-3": 132, "bwv1011-6": 120, "bwv1012-5": 128, "bwv1012-6": 128, "bwv816-5": 132, "bwv806-8": 132, "bwv806-9": 132, "bwv807-5": 132, "bwv807-6": 132, "bwv817-7": 132, "bwv1006-6": 132, "bwv1009-5": 132, "bwv1010-5": 132, "bwv1010-6": 132, "bwv810-5": 100, "bwv810-6": 100, "bwv829-6": 100, "bwv831-5": 100, "bwv831-6": 100 };
+/**
+ * D2102, SUITES MEASURED FROM RECORDINGS: each movement's median over the performers of data/tempi/<bwv>-recordings.csv (track durations, the
+ * quarter notes played by the repeats each takes), in place of the values above, which were from memory. All movements of the suite, by D2028's rule
+ * and D1175's: never lowered for playability. One suite at a time (the English Suites: 806 to 811; French Suite 1: 812).
+ */
+Object.assign(DANCE_DEFAULT, { "bwv806-1": 102, "bwv806-2": 56, "bwv806-3": 137, "bwv806-4": 133, "bwv806-5": 133, "bwv806-6": 133, "bwv806-7": 45, "bwv806-8": 200, "bwv806-10": 90 }); // Courante II and its Doubles: one speed, one piece in the print
+Object.assign(DANCE_DEFAULT, { "bwv807-1": 103, "bwv807-2": 49, "bwv807-3": 156, "bwv807-4": 45, "bwv807-5": 199, "bwv807-7": 197 });
+Object.assign(DANCE_DEFAULT, { "bwv808-1": 97, "bwv808-2": 52, "bwv808-3": 152, "bwv808-4": 43, "bwv808-5": 169, "bwv808-7": 183 });
+Object.assign(DANCE_DEFAULT, { "bwv809-1": 94, "bwv809-2": 50, "bwv809-3": 142, "bwv809-4": 43, "bwv809-5": 137, "bwv809-7": 187 });
+Object.assign(DANCE_DEFAULT, { "bwv810-1": 96, "bwv810-2": 44, "bwv810-3": 149, "bwv810-4": 47, "bwv810-5": 94, "bwv810-7": 94 });
+Object.assign(DANCE_DEFAULT, { "bwv811-1": 104, "bwv811-2": 44, "bwv811-3": 160, "bwv811-4": 105, "bwv811-5": 105, "bwv811-6": 144, "bwv811-8": 92 });
+Object.assign(DANCE_DEFAULT, { "bwv812-1": 47, "bwv812-2": 127, "bwv812-3": 44, "bwv812-4": 136, "bwv812-6": 73 });
 /**
  * D733: where the reference (lowered for the load) is faster than every recording measured (data/tempi/inv-recordings.csv,
  * track durations on Apple Music's store pages, 14 complete sets of the Inventions and Sinfonias), NORMAL is the

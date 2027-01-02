@@ -43,9 +43,10 @@ import { playFrom, prevSectionTick, nextSectionTick, scrubX, sectionAt, sections
 import { chromaLiftPx, signatureOf } from "../touch/chroma.ts";
 import { guitarTiltStored, newMechStored, saveGuitarTilt, saveNewMech, saveSlurs, saveSynth, saveTilt, slursStored, synthMode, tiltStored } from "./new-mech.ts";
 import { handsOf } from "../touch/synth-hands.ts";
-import { repeatSectionsOf, repeatStored, saveRepeat } from "./repeat.ts";
+import { repeatSectionsOf } from "./repeat.ts";
 import { pieceExtraSounds, soundsFor } from "./capella-sounds.ts";
 import { saveTempoMap, tempoMapSpecOf, tempoMapStored } from "./tempo-map-flag.ts";
+import { entriesRound, RepeatDraw } from "./repeat-view.ts";
 import { RepeatKey } from "./RepeatKey.tsx";
 import { TestScenes } from "./TestScenes.tsx";
 import { keepPendingScene, takePendingScene, type TestScene } from "./test-scenes.ts";
@@ -67,7 +68,7 @@ import { BtWarn, btWarnNow } from "./BtWarn.tsx";
 import { RouteNotice, useRoute } from "./RouteWatch.tsx";
 import { latOfSetup } from "../touch/route.ts";
 import { Chip, openingOf, voicing, type Sounding } from "../touch/chip.ts";
-import { barAt, barStart, beatOf, fugueById, keyAt, keyName, type TouchFugue, fugueOnly, cadenceName, everyNote, loadExtras, loadPiecePair, pieceReady } from "../touch/fugue.ts";
+import { barAt, barStart, beatOf, fugueById, keyAt, keyName, type TouchFugue, fugueOnly, cadenceName, everyNote, loadAnyPiece, loadPiecePair, pieceReady } from "../touch/fugue.ts";
 import { bigLegend, type Family } from "../touch/families.ts";
 import { showFamilies } from "../touch/voice-inks.ts";
 import { arcOf } from "./arc.ts";
@@ -114,6 +115,7 @@ import { filmOf } from "./films.ts";
 const GlennFilm = lazy(() => import("./GlennFilm.tsx").then((m) => ({ default: m.GlennFilm })));
 import { keepRun, LabRecorder } from "./lab/log.ts";
 import type { ReactNode } from "react";
+import { barTitle } from "./more-browse.ts";
 import { bookTwoNews, bookTwoOpen, BOOK_TWO_SEEN, LITE_HINT, liteVoice, saveLastVoice, forgetLastVoice, liteExtra, liteNextOrder, litePlatform, liteTabOf, liteTabs, litePlatformPref, readLite, saveLitePlatform, recordLite, recordLiteBest, recordLiteSlow, RULE_LEVELS, soundUnlocked, startHere, writeLite } from "./lite.ts";
 import { GRADE_INK, LiteGrid } from "./LiteGrid.tsx";
 import { pieceTitle, Selection } from "./Selection.tsx";
@@ -350,14 +352,15 @@ export function BenchApp() {
   // D1054: a new piece is taken up once its notes are in (the browser build fetches each piece's notes when it is first wanted;
   // prefetchPieces has usually brought them already, and the piece's pair, which sane() may choose instead, comes with it).
   const [fetching, setFetching] = useState(false);
-  const setPick = (p: Partial<Pick>) => {
-    if (p.piece === undefined || pieceReady(p.piece)) return setPickNow(p);
+  const setPick = (p: Partial<Pick>, then?: () => void) => {
+    if (p.piece === undefined || pieceReady(p.piece)) return void (setPickNow(p), then?.());
     // Not yet fetched (a slow connection, a tap before prefetchPieces got there): a see-through shield takes the taps meanwhile,
     // so the old piece's PLAY cannot be pressed while the new one is on its way.
     setFetching(true);
     void loadPiecePair(p.piece)
-      .catch(() => undefined)
-      .then(() => (setPickNow(p), setFetching(false)));
+      // Not to be had (no connection, and never opened before): the piece in hand stays.
+      .then(() => (setPickNow(p), then?.()), () => undefined)
+      .then(() => setFetching(false));
   };
   // D237, the minimal page: its own progress, instruction lines seen and volume (lite.ts).
   const [lite, setLite] = useState(readLite);
@@ -967,6 +970,14 @@ export function BenchApp() {
     const aheadTicks = (1 - BOX_PLAYHEAD) * box.bars * f.barTicks;
     // D399: the opening narrowed only if its way back out falls at a seam of the player's line.
     const zoomer = new BoxZoom(box.plan, prac ? prac.from : from, b.ticks, box.on, tpsFrom, aheadTicks);
+    // D2097: the box's lists, the section laid again round its repeat sign while a repeat is taken.
+    // D2099: with a first ending in place, the lists as the game has them (its written ornaments signed as the piece's are).
+    const rounds = new RepeatDraw({ ...marks, notes: lsNotes, others: lsOthers, arrows }, () => ({
+      notes: g.notes,
+      others: g.others,
+      arrows: proto.id === "arrows" ? g.moves.map(arrowOf) : g.cues,
+      ornaments: new Map([...g.ornaments].map(([k, o]) => [k, marks.ornaments.get(k) ?? ornamentMark(o)])),
+    }));
     let raf = 0;
     const loop = () => {
       rec?.frame();
@@ -975,7 +986,7 @@ export function BenchApp() {
       const ended = lsHeld ? false : g.step();
       const done = ended;
       const ms = performance.now();
-      zoomer.update(g.now, ms, g.tpsNow, aheadTicks);
+      zoomer.update(g.now, ms, g.tpsNow, aheadTicks, g.rep?.pass === 1 && g.rep.latched ? g.rep : null);
       const zv = zoomer.view(ms);
       frame.current = {
         now: lsHeld ? ls!.tick : g.viewNow,
@@ -993,13 +1004,10 @@ export function BenchApp() {
         ...(proto.id === "ladder" ? { spill: stepRange(f), ...study } : {}),
         voice: ls ? ls.voice : voice,
         ...(ls ? { listen: true as const } : {}),
-        notes: lsNotes,
-        others: lsOthers,
-        ...marks,
+        ...rounds.view(g.rep),
         piece: f.id,
         marks: g.marks,
-        entryState: new Map(g.entries.map((e) => [`${e.voice}:${e.on}`, e.state])),
-        arrows,
+        entryState: entriesRound(new Map(g.entries.map((e) => [`${e.voice}:${e.on}`, e.state])), g.rep, "open"),
         // D208: no bosses in LADDER for now.
         bossFight: proto.id !== "ladder",
         // D359: THE MANUAL's practice room: no points or words rising from the notes, no bursts.
@@ -1290,6 +1298,8 @@ export function BenchApp() {
   };
   /** ♪ LISTEN on the selection: the piece from its start, the voice chosen on the card the one followed (never scored, nothing kept). */
   const startListen = (at?: { id?: string; tick?: number; voice?: number }) => {
+    // D2106: a piece whose notes are not in yet: taken up first, then listened to.
+    if (at?.id && !pieceReady(at.id)) return void setPick({ piece: at.id, share: 0, voice: -1 }, () => startListen(at));
     practice.current = null;
     stopHearing();
     const ch = ensureChip();
@@ -1467,9 +1477,9 @@ export function BenchApp() {
   };
   /** D237: CONTINUE, NEXT: straight into the count-in, no pop-up. */
   const begin = (piece: string) => {
-    if (piece !== pick.piece) setPick({ piece, share: 0, voice: -1 });
-    setOpened(piece);
-    start(true);
+    const go = () => (setOpened(piece), start(true));
+    if (piece === pick.piece) return go();
+    setPick({ piece, share: 0, voice: -1 }, go);
   };
   /** D237: the bench's NEXT: a prelude's fugue, then the next pair (the wheel's order), skipping what is locked; Book II in order. */
   function benchNext(id: string): string | null {
@@ -1571,7 +1581,7 @@ export function BenchApp() {
   function basicsTake(at: BasicsAt) {
     if (!basOn.current) return;
     const st = stageOf(at);
-    if (fugueById(st.piece).id !== st.piece) return void loadExtras().then(() => basicsTake(at));
+    if (fugueById(st.piece).id !== st.piece || !pieceReady(st.piece)) return void loadAnyPiece(st.piece).then(() => basicsTake(at));
     void askMotion();
     setHostView(null);
     basMiss.current = null;
@@ -1925,7 +1935,7 @@ export function BenchApp() {
     <div className={`tg-app${wide ? " tg-wide" : ""}${own}${onBars ? "" : " tg-away"}${(stopsOn && layout === "bars" && playing) || consortOn ? " tb-has-side-stops" : ""}`}>
       {consortOn && <ConsortStops presetId={presetById(soundNow).id} piece={f.id} />}
       {stopsOn && layout === "bars" && playing && <RegistrationStops sides presetId={presetById(soundNow).id} patch={voicePatch(soundNow, played[0] ?? 0, f.voices.length)} piece={f.id} voice={played[0] ?? 0} barNow={() => (phaseRef.current === "play" ? barAt(f, frame.current.now) : null)} />}
-      {/* D1081: REPEAT (developer-only, MECH.repeat; nothing at all while it is off). */}
+      {/* D1081: REPEAT (MECH.repeat; shown near the end of a section the print repeats). */}
       {MECH.repeat && layout === "bars" && playing && !lesson && <RepeatKey game={game} />}
       <MusicBox
         frame={frame}
@@ -2265,17 +2275,6 @@ export function BenchApp() {
                   window.location.reload();
                 }}
               />
-              {/* D1081: REPEAT (the developer view only, OFF by default; the made-up section of the test fugue, WTC I no. 2): the page reloads. */}
-              <Choice
-                id="repeat-dev"
-                label="REPEAT (DEV)"
-                options={[["off", "OFF"], ["on", "ON · TEST FUGUE BARS 2-5"]]}
-                value={repeatStored() ? "on" : "off"}
-                set={(v: "on" | "off") => {
-                  saveRepeat(v === "on");
-                  window.location.reload();
-                }}
-              />
               {/* D1083: THE TEMPO MAP (the developer view only, OFF by default; the made-up slowdown of the test fugue, WTC I no. 2, bars 3-6): the page reloads. */}
               <Choice
                 id="tempomap-dev"
@@ -2356,7 +2355,7 @@ export function BenchApp() {
           {...{ listen: (id?: string) => startListen(id ? { id } : undefined) }}
           options={() => open(f.id)}
           open={open}
-          hear={(id) => (setPick({ piece: id, share: 0, voice: -1 }), setHearing(id))}
+          hear={(id) => setPick({ piece: id, share: 0, voice: -1 }, () => setHearing(id))}
           beaten={lite.beaten}
           // D382: Book II just earned (every Book I fugue finished): a note on the selection until it is seen.
           bookTwo={!APP.glenn && bookTwoNews(lite) ? () => setLite(writeLite({ seen: [...readLite().seen, BOOK_TWO_SEEN] })) : undefined}
@@ -2407,7 +2406,7 @@ export function BenchApp() {
           <GlennFilm film={filmOf(film)!} chip={ensureChip} close={() => setFilm(null)} />
         </Suspense>
       )}
-      {APP.lite && platform !== "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && <LiteGrid soundOf={soundAt} beaten={lite.beaten} best={lite.best} scores={lite.scores} bestOld={lite.bestOld} scoresOld={lite.scoresOld} current={opened && pick.piece} open={open} hear={(id) => (setPick({ piece: id, share: 0, voice: -1 }), setHearing(id))} settings={() => setPhase({ kind: "settings" })} setLang={(l: Lang) => (setLang(l), setLite(readLite()))} />}
+      {APP.lite && platform !== "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && <LiteGrid soundOf={soundAt} beaten={lite.beaten} best={lite.best} scores={lite.scores} bestOld={lite.bestOld} scoresOld={lite.scoresOld} current={opened && pick.piece} open={open} hear={(id) => setPick({ piece: id, share: 0, voice: -1 }, () => setHearing(id))} settings={() => setPhase({ kind: "settings" })} setLang={(l: Lang) => (setLang(l), setLite(readLite()))} />}
       {APP.lite && hearing && phase.kind === "home" && <HearSubject id={hearing} play={playSubject} stop={stopHearing} close={() => setHearing(null)} />}
       {phase.kind === "title" && (
         <PlayPop id={f.id} voice={pick.voice} singing={voicesFrom(f, from)} setVoice={(v) => setPick({ voice: v })} play={() => start()} {...{ listen: () => startListen() }} close={home} rules={RULE_LEVELS[proto.id]} {...(APP.lite ? { sound, setSound, tuning: tuningShort(tuning), plain: !full } : {})} learn={APP.dev && TRACKS[platform].some((l) => l.mode === proto.id) ? () => setPhase({ kind: "lessons", focus: proto.id }) : undefined}>
@@ -2524,7 +2523,8 @@ export function VoiceLegend({ names, played, ink, alone = false, families }: { n
  * formal title ("THE IMP · FUGUE 2 IN C MINOR"); the map that ran through it now stands at the left bar's foot.
  */
 function liteTitle(f: TouchFugue): string {
-  const formal = lang() === "en" || f.collection ? f.title.toUpperCase() : pieceName(f.kind, f.key, f.number);
+  const title = barTitle(f);
+  const formal = lang() === "en" || f.collection ? title.toUpperCase() : pieceName(f.kind, f.key, f.number);
   // D980: a ready prelude by its world's name too (THE SPARROW · PRELUDE 9 IN E MAJOR).
   const name = f.kind === "fugue" ? fugueName(f.id, lang()) : preludeReady(f.id) ? fugueName(fugueOfPrelude(f.id), lang()) : null;
   return name ? `${name.toUpperCase()} · ${formal}` : formal;

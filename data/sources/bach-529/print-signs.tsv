@@ -1,0 +1,6 @@
+# BWV 529: ornament signs read by eye from the Bach-Gesellschaft print, vol. 15 (archive.org scan, PDF page = printed page + 36), 28 December 2026 (D2109). Only signs and small notes were read, not every note. Every sign not listed here is the same in the print and in the game. An empty hand or note: the reading noted the bar only. Bars as the source file counts them.
+movement	bar	hand	at	note	game has	why
+2	53	L	5/8	D#4	T	changed to follow the print
+3	12	R		F#5	as the file	kept: the print has a short sign, the file a long trill
+3	72	R		F#4	as the file	kept: the print has a short sign, the file a long trill
+3	118	L		E4	as the file	kept: the file has it, the print does not

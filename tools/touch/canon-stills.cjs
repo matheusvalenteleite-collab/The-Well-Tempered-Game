@@ -57,15 +57,13 @@ let failed = 0;
 async function shot([file, id, tab, bar, bpm, qpb], W, H) {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
-  await ctx.addInitScript((repeatDev) => {
+  await ctx.addInitScript(() => {
     // every tab open (the owner's unlock, unlock.ts UNLOCK_KEY): MORE BACH's pieces too
     try { localStorage.setItem('tb-unlock-all', '1'); } catch {}
-    // D1085: the developer view's REPEAT (DEV) switch
-    try { if (repeatDev) localStorage.setItem('tg-repeat-dev-v1', 'on'); } catch {}
     window.__skip = 0;
     const d = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'currentTime');
     Object.defineProperty(BaseAudioContext.prototype, 'currentTime', { get() { return d.get.call(this) + window.__skip; } });
-  }, !!process.env.REPEAT_DEV);
+  });
   const p = await ctx.newPage();
   p.on('pageerror', (e) => console.log('ERR', e.message));
   await p.goto(URL + '?unlock=all');

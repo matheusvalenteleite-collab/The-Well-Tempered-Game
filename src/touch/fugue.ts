@@ -107,6 +107,8 @@ export interface TouchFugue {
   collection?: Collection;
   /** D1054: in the browser build's stubs only: what the entries hold (the grid asks before the notes arrive). */
   has?: { inverted: boolean; augmented: boolean; laterSubjects: boolean };
+  /** D2106: in the browser build's MORE BACH and CHORALES stubs only: what a card reads of the notes (tools/touch/extras-cards.ts). */
+  card?: { stars: number; entries: number };
   short?: string;
   credit?: string;
   source?: string;
@@ -139,10 +141,12 @@ export interface TouchFugue {
    */
   ornaments?: [voice: number, on: number, signs: string, written?: [number, number, number][] | null, graces?: string[]][];
   /**
-   * D1085: the sections the print repeats, each once more by the REPEAT button (D1081-D1082, developer-only): its bars as the print numbers them
-   * and the ticks [from, to) (a section's end is before the next section's upbeat, which its last bar holds).
+   * D1085: the sections the print repeats, each once more by the REPEAT button (D1081-D1082; for every player since D2097): its bars as the print numbers them
+   * and the ticks [from, to) (a section's end is before the next section's upbeat, which its last bar holds; none is given where the data leaves out a first ending the print writes, D2097; `first` holds it where the data has it, D2099).
    */
-  repeats?: { fromBar: number; toBar: number; from: number; to: number }[];
+  repeats?: { fromBar: number; toBar: number; from: number; to: number; first?: FirstEnding }[];
+  /** D2100: the key signatures in force, each from its tick, in a piece whose second dance has another (absent: the piece's own `key` throughout). */
+  signatures?: { on: number; key: string }[];
   /**
    * D363: the band-only voices: where an edition writes two notes at once in one voice (the kern
    * encodings' split spines in 14 of the 48, Mutopia's extra voices on a staff in Contrapunctus 5-7),
@@ -159,6 +163,17 @@ export interface TouchFugue {
    * lines or fewer.
    */
   families?: Family[];
+}
+
+/**
+ * D2099: a repeated section's first ending where it is not the second, which the piece's own lines hold: what sounds from `from` to the section's
+ * end the first time, when the section comes again. `bandVoices` are one for one the piece's.
+ */
+export interface FirstEnding {
+  from: number;
+  voices: TouchNote[][];
+  bandVoices?: BandVoice[];
+  ornaments?: NonNullable<TouchFugue["ornaments"]>;
 }
 
 /** D363: a band-only voice: the notes a voice's divisi adds to its line, sounding as `of`. */
@@ -210,18 +225,20 @@ export function loadPiece(id: string): Promise<void> {
   return f ? hydrate(f) : Promise.resolve();
 }
 
+/** A piece and, for the WTC's, its pair (MORE BACH's and the CHORALES' books, 3 and 4, have none in PIECES). */
+function withPair(id: string): TouchFugue[] {
+  const f = BY_ID.get(id);
+  return f ? [f, ...PIECES.filter((p) => p !== f && p.book === f.book && p.number === f.number)] : [];
+}
+
 /** D1054: whether this piece and its pair have their notes in (the player's page may ask for one that has not yet arrived). */
 export function pieceReady(id: string): boolean {
-  const f = BY_ID.get(id);
-  if (!f) return true;
-  return PIECES.filter((p) => p.id === id || (f.book && p.book === f.book && p.number === f.number)).every(isLoaded);
+  return withPair(id).every(isLoaded);
 }
 
 /** D1054: a piece and its pair (the prelude of a fugue, the fugue of a prelude), the two the game may move between. */
 export function loadPiecePair(id: string): Promise<void> {
-  const f = BY_ID.get(id);
-  const pair = f && f.book ? PIECES.filter((p) => p.book === f.book && p.number === f.number).map((p) => p.id) : [];
-  return Promise.all([id, ...pair].map(loadPiece)).then(() => undefined);
+  return Promise.all(withPair(id).map(hydrate)).then(() => undefined);
 }
 
 /** D1054: every WTC piece's notes (the developer pages, which read them all; the player's page asks for the ones it opens). */
@@ -266,6 +283,8 @@ let extras: Promise<void> | null = null;
 export const extrasLoaded = (): boolean => MORE_BACH.length > 0;
 /** D343: brings the MORE BACH and CHORALES notes (once; later calls share the first). */
 export function loadExtras(): Promise<void> {
+  // D2106: in the browser build the lists alone, each piece's notes coming with its work's when it is opened (loadPiece); in tests, tools and
+  // the developer's server the pieces whole.
   // D348: the HARPSICHORD CONCERTOS a chunk of their own (concertos-data.ts), fetched alongside.
   // D700: and their seats (extra-seats.ts), merged before any of their pieces is registered below.
   extras ??= Promise.all([import("./extras-data.ts"), import("./concertos-data.ts"), import("./extra-seats.ts").then((m) => m.loadExtraSeats())]).then(([{ MORE_DATA, CHORALE_DATA }, { CONCERTO_DATA }]) => {
@@ -277,6 +296,12 @@ export function loadExtras(): Promise<void> {
   });
   extras.catch(() => (extras = null));
   return extras;
+}
+
+/** D2106: a piece of any tab with its notes, its list fetched first where it is an extra's. */
+export async function loadAnyPiece(id: string): Promise<void> {
+  if (!BY_ID.has(id) && !MADE.has(id)) await loadExtras();
+  await loadPiece(id);
 }
 
 /**
@@ -325,6 +350,11 @@ export function fugueOnly(id: string): string {
 /** The tick where bar n starts (the end of the piece past the last bar). */
 export function barStart(f: TouchFugue, n: number): number {
   return f.bars.find((b) => b.n === n)?.on ?? f.length;
+}
+
+/** D2100: the key whose signature is printed at a tick: the piece's own, but in a dance joined to one in another key. */
+export function signatureKeyAt(f: Pick<TouchFugue, "key" | "signatures">, tick: number): string {
+  return f.signatures?.filter((k) => k.on <= tick).at(-1)?.key ?? f.key;
 }
 
 /** The key the music is in at a tick: the last reached (an entry begun, a cadence), the piece's own before the first. */

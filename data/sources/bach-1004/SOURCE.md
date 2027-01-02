@@ -29,3 +29,6 @@
 | bwv1004-3 | 30 | 217 + 90 = 307 | 307 (patched copy; the original reads 287) |
 | bwv1004-4 | 41 | 908 | 908 |
 | bwv1004-5 | 257 | 2193 + 895 = 3088 | 3123 (35 unisons struck together merge, D363) |
+
+## A doubled silence taken out (28 Dec 2026, D2097)
+The LilyPond file fills the first section's last bar with a silent skip and then gives the next section its own upbeat (`\partial`), so everything after the sign came an upbeat late, off its barlines. `cutSilence` in `tools/touch/more-bach.ts` takes that silence out (Allemanda and Corrente, a semiquaver each). No note is added, removed or changed in length. This replaces what is said above about these gaps, and the repeats' turning points above are now those of the game's own data (`data/touch/more-bach.json`): each section a whole number of bars.

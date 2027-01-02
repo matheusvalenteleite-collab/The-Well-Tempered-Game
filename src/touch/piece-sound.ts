@@ -146,7 +146,7 @@ const OWN_SOUND: Readonly<Record<string, string>> = {
   wtc1p16: "chip",
   wtc1f16: "abbeyRoad",
   wtc1p17: "chip",
-  wtc1f17: "fluteHarp",
+  wtc1f17: "chorinho", // D2091: the owner, as he set it in Atlas
   wtc1p18: "harpsichordSampled",
   wtc1f18: "pianoSampled",
   wtc1p19: "harpsichordSampled",
@@ -197,7 +197,7 @@ const OWN_SOUND: Readonly<Record<string, string>> = {
   wtc2p17: "chip",
   wtc2f17: "chip",
   wtc2p18: "harpsichordSampled",
-  wtc2f18: "fluteHarp",
+  wtc2f18: "bossaNova", // D2090: the owner, as he set it in Atlas
   wtc2p19: "harpsichordSampled",
   wtc2f19: "super16",
   wtc2p20: "harpsichordSampled",
@@ -401,7 +401,7 @@ function moreBachSounds(): Record<string, string> {
     "bwv929": "harpsichordSampled",
     "bwv931": "harpsichordSampled",
     "bwv961": "harpsichordSampled",
-    "bwv904": "harpsichordSampled", "bwv902-1": "harpsichordSampled", "bwv902-2": "harpsichordSampled", "bwv925": "harpsichordSampled",
+    "bwv904": "harpsichordSampled", "bwv904-2": "harpsichordSampled", "bwv902-1": "harpsichordSampled", "bwv902-2": "harpsichordSampled", "bwv925": "harpsichordSampled",
     "bwv895-1": "harpsichordSampled",
     "bwv895-2": "harpsichordSampled",
     "bwv944-1": "harpsichordSampled",

@@ -50,6 +50,8 @@ export interface Shape {
   A: EchoNote[];
   T: EchoNote[];
   contrary: boolean;
+  /** D977: a crab canon's shape: it turns about a vertical axis as it drops (time reversed). */
+  retro?: boolean;
   /** The block's slide in staff steps, and the leader group's centre line (steps). */
   dS: number;
   c: number;
@@ -122,7 +124,11 @@ export function ribbonShapes(f: TouchFugue): Shape[] {
     }
     for (const s of segs) parts.push({ list: s, big: false });
     // every segment flies (D971: no thinning)
-    for (const part of parts) shapes.push(shape(f, li, part.list, part.big, L.contrary, part.big ? 2.5 * q : flight));
+    for (const part of parts) {
+      const sh = shape(f, li, part.list, part.big, L.contrary, part.big ? 2.5 * q : flight);
+      if (L.retro) sh.retro = true;
+      shapes.push(sh);
+    }
   });
   shapes.sort((a, b) => a.start - b.start);
   memo.set(f, { bpm: playedTempo(f.id), v: shapes });
@@ -190,7 +196,7 @@ function place(s: Shape, i: number, ph: Phase, k: EchoGeo): Place {
  * tab), holds about a beat, then drops onto the follower's notes, turning over in contrary motion, its colour going from
  * the leader's to the follower's in step.
  */
-export const isFar = (s: Shape, k: { now: number; t0: number }) => s.tA0 < s.start - (k.now - k.t0);
+export const isFar = (s: Shape, k: { now: number; t0: number }) => !!s.retro || s.tA0 < s.start - (k.now - k.t0);
 /** A far shape's appearing: from a beat and a quarter before its flight. */
 const farFrom = (s: Shape, q: number) => s.fly - 1.25 * q;
 function placeFar(s: Shape, i: number, ph: Phase, k: EchoGeo, top: number): Place {
@@ -206,8 +212,16 @@ function placeFar(s: Shape, i: number, ph: Phase, k: EchoGeo, top: number): Plac
     ey = cE + (ey - cE) * c;
     h *= Math.max(0.4, Math.abs(c));
   }
-  const x = k.xOf(b.on);
-  return { x, w: Math.max(2, k.xOf(b.on + b.dur) - x - 1), y: ey + (k.yOf(b.step) + k.bh / 2 - ey) * u, h };
+  const x = k.xOf(b.on), w = Math.max(2, k.xOf(b.on + b.dur) - x - 1);
+  if (s.retro) {
+    // D977: the contour first in the leader's order (the target span read forwards), then turned about its vertical
+    // centre line as it drops, each note's centre folding through the half-turn to its place backwards
+    let T0 = Infinity, T1 = -Infinity;
+    for (const n of s.T) (T0 = Math.min(T0, n.on)), (T1 = Math.max(T1, n.on + n.dur));
+    const xc = (k.xOf(T0) + k.xOf(T1)) / 2, cs = k.xOf(T0 + T1 - b.on - b.dur / 2), cx = xc + (cs - xc) * Math.cos(Math.PI * u);
+    return { x: cx - w / 2, w: Math.max(1, w * Math.max(0.35, Math.abs(Math.cos(Math.PI * u)))), y: ey + (k.yOf(b.step) + k.bh / 2 - ey) * u, h };
+  }
+  return { x, w, y: ey + (k.yOf(b.step) + k.bh / 2 - ey) * u, h };
 }
 /**
  * A shape's colour at a phase: the leader's ink to the follower's (each shape is one leader voice into one follower voice),

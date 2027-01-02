@@ -3,13 +3,14 @@
 // small chunks loaded on demand, under SMALL_CHUNK; their styles and fonts; the manifest and icons from
 // public/play-app) and a version: VERSION (src/bench/version.ts) and a hash of the build, so every
 // deploy is a new worker with a new cache. The large on-demand chunks (MORE BACH, the chorales, the
-// concertos: behind the unlock) are cached by the worker when first loaded instead.
+// concertos: behind the unlock), and each of their works' notes (D2106), are cached by the worker when first loaded instead.
 import type { Plugin } from "vite";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pageFiles } from "../bench/sw-plugin.ts";
+import { EXTRA_NOTES } from "../touch/extras-split.ts";
 import { VERSION } from "../../src/bench/version.ts";
 
 /** Files of public/ the page links to (play.html's head and the manifest). */
@@ -33,7 +34,7 @@ export function playServiceWorker(): Plugin {
     writeBundle(_options, bundle) {
       const html = bundle["play.html"];
       if (!html || html.type !== "asset") return;
-      const list = pageFiles(bundle, "play.html", (_name, chunk) => chunk.code.length <= SMALL_CHUNK);
+      const list = pageFiles(bundle, "play.html", (_name, chunk) => chunk.code.length <= SMALL_CHUNK && !chunk.facadeModuleId?.startsWith(EXTRA_NOTES));
       const hash = createHash("sha256").update(VERSION).update(String(html.source));
       for (const f of list) hash.update(f);
       for (const f of PLAY_PUBLIC) hash.update(readFileSync(path.join(publicDir, f)));

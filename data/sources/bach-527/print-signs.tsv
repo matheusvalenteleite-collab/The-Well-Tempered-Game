@@ -1,0 +1,25 @@
+# BWV 527: ornament signs read by eye from the Bach-Gesellschaft print, vol. 15 (archive.org scan, PDF page = printed page + 36), 28 December 2026 (D2109). Only signs and small notes were read, not every note. Every sign not listed here is the same in the print and in the game. An empty hand or note: the reading noted the bar only. Bars as the source file counts them.
+movement	bar	hand	at	note	game has	why
+1	9	L	1/4	A4	W	changed to follow the print; the sign stands on a tied note, struck again for it as in bars 1 and 113
+1	33	R	1/4	D5	W	changed to follow the print
+1	87	L	0	D4	W	changed to follow the print
+1	92	L		Ab3	as the file	kept: the print has a short sign, the file a long trill
+1	103	R	3/16	G4	no small note	the file has a small note here; the print has none; removed
+1	111	P	0	Bb2	T	changed to follow the print
+1	121	L	1/4	A4	W	changed to follow the print; the sign stands on a tied note, struck again for it as in bars 1 and 113
+1	145	R	1/4	D5	W	changed to follow the print
+2	2	L	1/2	F4	M	changed to follow the print
+2	11	R	1/2	C5	M	changed to follow the print
+2	12	R	0	F#5	D	changed to follow the print
+2	13	L	0	G#4	D	changed to follow the print
+2	13	R	0	D5	W	changed to follow the print
+2	14	R		D5 small note C#5	as the file	kept: the file has it, the print does not
+2	18	L	1/2	F4	W	changed to follow the print
+2	19	R	1/8	Bb4	W	changed to follow the print
+2	21	R	3/8	E5	W	changed to follow the print
+2	24	R		Ab4	as the file	kept: the file has it, the print does not
+2	33	L	3/8	Bb3	W	changed to follow the print
+2	33	L	1/2	A3	no sign	changed to follow the print
+2	34	L	3/8	Bb3	W	changed to follow the print
+2	34	L	1/2	A3	no sign	changed to follow the print
+3	143	R	1/4	A4	TR	changed to follow the print

@@ -164,7 +164,7 @@ test("D251: a prelude's pop-up offers no hand to choose; the game starts on the 
 
 test("D237: CONTINUE and NEXT start the game at once; a card opens the pop-up; the tutorial only with ?dev=1", () => {
   const app = src("src/bench/BenchApp.tsx");
-  assert.match(app, /const begin = \(piece: string\) => \{[\s\S]{0,160}?start\(true\);/, "begin: straight into the count-in");
+  assert.match(app, /const begin = \(piece: string\) => \{\s*const go = \(\) => \(setOpened\(piece\), start\(true\)\);\s*if \(piece === pick\.piece\) return go\(\);\s*setPick\(\{ piece, [^}]*\}, go\);/, "begin: straight into the count-in, once the piece\'s notes are in (D2106)");
   assert.match(app, /<Home\s+current=\{pick\.piece\}\s+on=\{\{ play: begin,/, "HOME's CONTINUE begins");
   assert.match(app, /id="next"[^>]*onClick=\{\(\) => begin\(phase\.next!\)\}/, "NEXT begins");
   assert.match(app, /pick=\{open\}/, "the wheel's card opens the pop-up");

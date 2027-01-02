@@ -843,8 +843,8 @@
      "what": "Diagnosis"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D423 (THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPA); D349 (Diagnosis).",
+   "improvement": "Most prominent sound in the game (the organ manuals of 280+ pieces). Synthesised stops (D349, D423); the recorded VCSL organ exists (pipeOrgan) but carries few pieces. Next step: A/B the synthesised plenum against pipeOrgan on 3 organ chorales and a trio sonata (M), and measure onset/chiff consistency across the compass. Do not replace without the owner's ear."
   },
   {
    "id": "harpsichord",
@@ -1158,13 +1158,13 @@
     "bwv806-6",
     "bwv806-7",
     "bwv806-8",
-    "bwv806-9",
     "bwv807-1",
     "bwv807-2",
     "bwv807-3",
+    "bwv807-4",
     "bwv807-5",
-    "bwv807-6",
     "bwv807-7",
+    "bwv808-1",
     "bwv808-2",
     "bwv808-3",
     "bwv808-4",
@@ -1173,28 +1173,26 @@
     "bwv809-1",
     "bwv809-2",
     "bwv809-3",
+    "bwv809-4",
     "bwv809-5",
-    "bwv809-6",
     "bwv809-7",
     "bwv810-1",
     "bwv810-2",
     "bwv810-3",
     "bwv810-4",
     "bwv810-5",
-    "bwv810-6",
     "bwv810-7",
     "bwv811-1",
     "bwv811-2",
     "bwv811-3",
     "bwv811-4",
+    "bwv811-5",
     "bwv811-6",
-    "bwv811-7",
     "bwv811-8",
     "bwv812-1",
     "bwv812-2",
     "bwv812-3",
     "bwv812-4",
-    "bwv812-5",
     "bwv812-6",
     "bwv813-1",
     "bwv813-2",
@@ -1276,24 +1274,24 @@
    ],
    "reasons": [
     {
-     "d": "D2008",
-     "what": "The family lift ships (owner chose C on the listening page; study D1968, chip excluded D1969)"
+     "d": "D2113",
+     "what": "ENGLISH SUITE 4'S SPEEDS ARE MEASURED FROM RECORDINGS, AND IT OFFERS THE TUNE FIRST"
     },
     {
-     "d": "D1966",
-     "what": "A sideways flick gives the turn on plucked sounds (P4a)"
+     "d": "D2108",
+     "what": "MORE BACH PUTS EACH WORK WHERE ITS OWN KIND IS"
     },
     {
-     "d": "D1878",
-     "what": "BWV 1017, SONATA NO. 4 IN C MINOR FOR VIOLIN AND HARPSICHORD, ALL FOUR MOVEMENTS (Siciliano, Allegro, Adagio, Allegro) IN THE MORE TAB (DEVELOPER ONLY), PROVISIONAL"
+     "d": "D2102",
+     "what": "ENGLISH SUITE 3'S SPEEDS ARE MEASURED FROM RECORDINGS"
     },
     {
-     "d": "D1877",
-     "what": "BWV 1030, SONATA IN B MINOR FOR FLUTE AND HARPSICHORD, ALL THREE MOVEMENTS (Andante, Largo e dolce, Presto) IN THE MORE TAB (DEVELOPER ONLY), PROVISIONAL"
+     "d": "D2086",
+     "what": "The legato pair is built as heard, except on the organ"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1640 (THE THUMB'S KEYS OFF FOR EVERYONE, THE DEVELOPER VIEW TOO); D1588 (ROUND 2'S LISTENING PAGE); D1583 (EACH FAMILY ITS VALUES); D1550 (ARTICULATION FOR FEW-VOICE PIECES: ONE FIGURE ENGINE, VALUES BY INSTRU).",
+   "improvement": "Samples are clean (below). What limits it is the instrument model, not the recording: one recorded 8′ choir; the second 8′ and the 4′ are the same choir retuned from the neighbouring key (registration.ts D322), no plucking-point or quill variety, no round-robins (a repeated note is the identical waveform), flat levels (correct for a harpsichord). Work, in order: (1) a second recorded choir and a real 4′ from a CC0/CC-BY multi-stop harpsichord (L, 10-15 MB more on phones unless the 8′ set is thinned), (2) 2-3 round-robins per key from the same set (M), (3) the articulation and timing work in INSTRUMENT-REVIEW.md §W1 (M, a listening page). Tuning is already period (Werckmeister III at a = 415, instrument-tuning.ts)."
   },
   {
    "id": "orgPedal",
@@ -1725,8 +1723,8 @@
      "what": "Diagnosis"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D423 (THE ORGAN'S PEDAL LIGHTER AT 16′, ITS MANUALS' 4′ AND 2′ REAL PRINCIPA); D349 (Diagnosis).",
+   "improvement": "Synthesised pedal (Subbass 16′ / Octavbass 8′, D423 lightened). Keep; check its loudness against each band's bass (§Loudness), S."
   },
   {
    "id": "cello",
@@ -1950,8 +1948,8 @@
      "what": "THE SOLO OVER THE RIPIENO: A BALANCE OF ITS OWN FOR A SOLOIST OVER AN ORCHESTRA"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1899 (FLUTE & HARP's BASS IS THE BASSOON, NOT THE CELLO); D1275 (CAPELLA'S ORCHESTRA: PERIOD PLAYERS CHOSEN BY MEASUREMENT); D1031 (BAROQUE BAND'S OWN OBOE, ON TINYSOL); D852 (THE SOLO OVER THE RIPIENO: A BALANCE OF ITS OWN FOR A SOLOIST OVER AN).",
+   "improvement": "34 pitches, close sampling (gap 2), clean onsets. Two notes are 17-38 c off (listed below): retune those files or add per-sample corrections (S, a pure tuning fix, still needs a listening check). One layer: no bow-pressure change; an mf/f layer from the same or a CC0 section set (M)."
   },
   {
    "id": "orgFlute",
@@ -2066,8 +2064,8 @@
      "what": "Diagnosis"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D349 (Diagnosis).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "violaSus",
@@ -2172,8 +2170,8 @@
      "what": "THREE SOUNDS WITHDRAWN, THE FUGUES REALLOCATED, THE UPRIGHT BASS MENDED"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D855 (BWV 54: WHAT CHANGED); D510 (THREE SOUNDS WITHDRAWN, THE FUGUES REALLOCATED, THE UPRIGHT BASS MENDE).",
+   "improvement": "13 pitches for its whole range (gap 4 semitones): notes are stretched up to two semitones, which shifts formants (a viola sounding like a cello or a violin). Fill the gaps from the same VSCO2 CE set (it has more pitches; M, about +0.5 MB)."
   },
   {
    "id": "violin",
@@ -2356,8 +2354,8 @@
      "what": "BAROQUE BAND, ONE OF THE GAME'S SOUNDS"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1031 (BAROQUE BAND'S OWN OBOE, ON TINYSOL); D430 (BAROQUE BAND, ONE OF THE GAME'S SOUNDS).",
+   "improvement": "Only 11 pitches across the range (gap 5 semitones): every note is stretched up to ±2.5 semitones; E5 sits 18 c sharp. It leads 117-weight worth of pieces. Replace with a denser CC0/CC-BY set (VSCO2 CE solo violin, or TinySOL violin already in the game as violinSolo, which has 17 pitches and three dynamics) and A/B (M)."
   },
   {
    "id": "grand",
@@ -2470,8 +2468,8 @@
      "what": "A WRONG STATEMENT OF MINE, CORRECTED, AND A BROKEN HARNESS NOTED (1 Dec 2026)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1266 (BEATLES: THREE GUITARS, BASS AND RINGO'S DRUMS ON FOUR VOICES (the own); D1262 (BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYE); D1162 (A WRONG STATEMENT OF MINE, CORRECTED, AND A BROKEN HARNESS NOTED (1 De); D735 (THE INVENTIONS' AND SINFONIAS' HOME DRUMS, BY THE FIT CRITERIA; NONE O).",
+   "improvement": "Salamander, two layers, 44 pitches; two notes 20+ c off (listed): per-sample correction (S). Piano is not a Bach-period instrument; it is a player's choice, so its quality matters less here."
   },
   {
    "id": "pipeOrgan",
@@ -2548,6 +2546,10 @@
    ],
    "reasons": [
     {
+     "d": "D2086",
+     "what": "The legato pair is built as heard, except on the organ"
+    },
+    {
      "d": "D1173",
      "what": "THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner, 1 Dec 2026: organ 2, D1156; the lines apart, D; articulation E, then \"SM for organ, SM for brass\", D1169; brass 4 \"without the p"
     },
@@ -2558,14 +2560,10 @@
     {
      "d": "D1139",
      "what": "BWV 582, THE PASSACAGLIA AND FUGUE: THE FULL ORGAN THROUGHOUT (the owner, 30 Nov 2026, on the listening page https://claude.ai/artifact/Tmnf9C6eaoShHjXhWiv4T6: \"B for the passacaglia, full organ throu"
-    },
-    {
-     "d": "D1138",
-     "what": "THE ST ANNE FUGUE: FULL ORGAN, TEMPO SETTING 3; THE ORGAN AREA KEPT (the owner, 30 Nov 2026: \"choose the best\", on the listening page https://claude.ai/artifact/XHWt2DEHtgPpw7EVuo78FQ)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1173 (THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner); D1156 (THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in); D1139 (BWV 582, THE PASSACAGLIA AND FUGUE: THE FULL ORGAN THROUGHOUT (the own); D1138 (THE ST ANNE FUGUE: FULL ORGAN, TEMPO SETTING 3; THE ORGAN AREA KEPT (t).",
+   "improvement": "Recorded VCSL organ, clean (1 c). Candidate to carry more of the organ repertoire (see orgPrincipal)."
   },
   {
    "id": "jazzBass",
@@ -2593,6 +2591,7 @@
    },
    "instruments": [
     "b2Bass",
+    "b2BassRhodes",
     "bnBass",
     "jqBass",
     "s2Bass",
@@ -2671,6 +2670,10 @@
    ],
    "reasons": [
     {
+     "d": "D2090",
+     "what": "BWV 887 OPENS IN BOSSA NOVA"
+    },
+    {
      "d": "D1095",
      "what": "THE PLUCKED BASS'S LONG NOTES HELD"
     },
@@ -2681,14 +2684,10 @@
     {
      "d": "D633",
      "what": "THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS"
-    },
-    {
-     "d": "D547",
-     "what": "BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1095 (THE PLUCKED BASS'S LONG NOTES HELD); D645 (THE BASS AUDIBLE ON A PHONE: EVERY FUGUE'S BASS WITHIN 6 LU OF ITS LOU); D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D547 (BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO).",
+   "improvement": "Close sampling (gap 1); 3 files >15 c and one onset of 422 ms in the Hard layer: trim (S)."
   },
   {
    "id": "flute",
@@ -2850,8 +2849,8 @@
      "what": "CHORINHO: BACH'S VOICES ON FLUTE, CLARINET, CAVAQUINHO, PIANO AND THE SEVEN-STRING, THE REGIONAL'S PERCUSSION READ FROM THE FUGUE'S FORM"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1177 (CHORINHO'S FLUTE PLAYED BY THE PIECE, AND PSYCH'S FLUTE'S ONSETS, THE); D1174 (CHORINHO'S FLUTE \"PUFFED\" ON II/1: THE CAUSE MEASURED, AND A CHORO FLA); D548 (CHORINHO v2: A REGIONAL ON THE RADIO: THE BANDOLIM'S TREMOLO, NO PIANO); D522 (CHORINHO: BACH'S VOICES ON FLUTE, CLARINET, CAVAQUINHO, PIANO AND THE).",
+   "improvement": "10 pitches (gap 5) and two late onsets (≥60 ms: the note sounds after the beat). Trim onsets (S); replace with a denser set when the traverso project lands (D1588/9)."
   },
   {
    "id": "sidLead",
@@ -2918,8 +2917,8 @@
     "wtc2p13"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "bsLead",
@@ -2990,8 +2989,8 @@
      "what": "I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1030 (THE SYNTHESIZERS' GLIDES SETTLED AS PSYCH'S (D1018)); D586 (I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "gbLead",
@@ -3059,8 +3058,8 @@
      "what": "THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1015 (GAME BOY'S DUTY STEP); D1010 (THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "jazzVibes",
@@ -3141,8 +3140,8 @@
      "what": "JAZZ QUARTET, WITH ITS BRUSHES"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D549 (JAZZ QUARTET v2: THE MJQ ON ATLANTIC, THE PIANO KEPT); D503 (JAZZ QUARTET, WITH ITS BRUSHES).",
+   "improvement": "+10 c throughout, spread 0.6 c: vibraphones are tuned to A = 442, so this is the instrument, not an error. Keep."
   },
   {
    "id": "violaSolo",
@@ -3330,8 +3329,8 @@
      "what": " (the owner approved finishing them), and D358's proposals the owner said yes to. "
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1013 (STRING CONSORT: THE VIOLA A SHADE BRIGHTER THAN THE CELLO); D430 (BAROQUE BAND, ONE OF THE GAME'S SOUNDS); D365 ((the owner approved finishing them), and D358's proposals the owner s).",
+   "improvement": "TinySOL viola, close sampling (gap 2), three dynamics in sister folders (Pp, Ff); the Pp folder has 12 late onsets (>60 ms; a slow bow): trim or offset those (S)."
   },
   {
    "id": "solLead",
@@ -3395,8 +3394,8 @@
      "what": "THE SYNTHESIZERS' GLIDES SETTLED AS PSYCH'S (D1018)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1030 (THE SYNTHESIZERS' GLIDES SETTLED AS PSYCH'S (D1018)).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "tomWhistle",
@@ -3461,8 +3460,8 @@
      "what": "THE SYNTHESIZERS' GLIDES SETTLED AS PSYCH'S (D1018)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1191 (TOMITA'S FLUTE AND WHISTLE: THE BREATH AS AIR, AND MUCH LESS OF IT (th); D1030 (THE SYNTHESIZERS' GLIDES SETTLED AS PSYCH'S (D1018)).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "sidBass",
@@ -3522,8 +3521,8 @@
     "bwv796"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "a2Moog",
@@ -3578,8 +3577,8 @@
     "wtc1p16"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "bsBass",
@@ -3647,8 +3646,8 @@
      "what": "I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D586 (I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "orgPedalSoft",
@@ -3709,8 +3708,8 @@
      "what": "Diagnosis"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D349 (Diagnosis).",
+   "improvement": "Synthesised organ stop; part of the registration (D349). Keep."
   },
   {
    "id": "orgTrompete",
@@ -3790,8 +3789,8 @@
      "what": "Diagnosis"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D357 (1. The stops one touch away); D349 (Diagnosis).",
+   "improvement": "Synthesised organ stop; part of the registration (D349). Keep."
   },
   {
    "id": "k2Synth",
@@ -3860,8 +3859,8 @@
      "what": "KRAUTROCK: THE GUITAR'S ECHO A COLOUR, AND A MINIMOOG-STYLE LEAD IN THE COMBO ORGAN'S PLACE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1017 (PSYCH'S SYNTHESIZER AND MOOG SLIDE AS THEMSELVES); D575 (KRAUTROCK: THE GUITAR'S ECHO A COLOUR, AND A MINIMOOG-STYLE LEAD IN TH).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "trioBassoon",
@@ -3993,8 +3992,8 @@
      "what": "ZELENKA TRIO: TWO OBOES, A BASSOON, AND A CONTINUO THAT ENTERS WHERE THE MUSIC ASKS"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1899 (FLUTE & HARP's BASS IS THE BASSOON, NOT THE CELLO); D1135 (CHIP.TS, THE AUDIO ENGINE, SPLIT); D636 (THE FILLS: ANOTHER RECORDING OF THE SAME INSTRUMENT ALREADY IN THE REP); D504 (ZELENKA TRIO: TWO OBOES, A BASSOON, AND A CONTINUO THAT ENTERS WHERE T).",
+   "improvement": "Iowa, 40 files, 0.7 c, three articulations (Mf, Short). Keep."
   },
   {
    "id": "gbBass",
@@ -4053,8 +4052,8 @@
      "what": "THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1010 (THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "trioOboe",
@@ -4197,8 +4196,8 @@
      "what": "BWV 54: THE SUNG ALTO AND THE OBOE LAYERED (TRIALS m1-m3); v1 DROPPED"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D912 (BWV 54's alto: the oboe leading, a sung voice 3 dB under it. The owner); D1275 (CAPELLA's oboes play the ZELENKA TRIO's oboe I recording (Iowa), brigh); D1277 (CAPELLA's oboes play the ZELENKA TRIO's oboe I recording (Iowa), brigh); D1920 (THE GAME ATLAS: a living reference of the whole game, built in phases;); D859 (BWV 54: THE SUNG ALTO AND THE OBOE LAYERED (TRIALS m1-m3); v1 DROPPED).",
+   "improvement": "Iowa, 0.4 c, gap 1, three articulations. Keep."
   },
   {
    "id": "brassTrumpet",
@@ -4290,8 +4289,8 @@
      "what": "SALSA: BACH'S VOICES ON TRUMPET, PIANO, TROMBONE AND BABY BASS, THE AFRO-CUBAN PERCUSSION READ FROM THE FUGUE'S FORM"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D609 (BACH BRASS V3: THE MAIN SETS AT MF); D546 (SALSA v2: FANIA'S NEW YORK, TROMBONE-LED, NO PIANO); D520 (SALSA: BACH'S VOICES ON TRUMPET, PIANO, TROMBONE AND BABY BASS, THE AF).",
+   "improvement": "Iowa, gap 3, a 7 c offset (Iowa's reference pitch); the P layer has 3 late onsets. Keep."
   },
   {
    "id": "cleanGuitar",
@@ -4419,8 +4418,8 @@
      "what": "BEATLES: THE FUZZ WITHDRAWN, THE TROPHY SEAT A ROCK VOICE ON FIVE VOICES, A TWELVE-STRING AND BILLY PRESTON'S RHODES OFFERED (the owner on D1266's build: \"black hofner club fuzz is bugged or something"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1347 (BEATLES: A TWELVE-STRING THIRD GUITAR AND PAUL'S HOFNER BASS REBUILT (); D1269 (THE HOFNER SEAT WAS HISS: A CORRUPTED IMPORT, FOUND, FIXED AND GUARDED); D1267 (BEATLES: THE FUZZ WITHDRAWN, THE TROPHY SEAT A ROCK VOICE ON FIVE VOIC); D1262 (BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYE).",
+   "improvement": "16 pitches (gap 4), a 10 c offset. Keep; one global detune would fix the offset (S)."
   },
   {
    "id": "sax",
@@ -4501,8 +4500,8 @@
      "what": "BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D578 (JAZZ QUARTET'S I/6 WITHOUT THE PIANO: THE TENOR SAXOPHONE INSIDE); D547 (BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO).",
+   "improvement": "Karoryfer, clean (0.2 c). Keep for the jazz bands."
   },
   {
    "id": "k2Moog",
@@ -4566,8 +4565,8 @@
      "what": "PSYCH'S SYNTHESIZER AND MOOG SLIDE AS THEMSELVES"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1033 (PSYCH'S MOOG LIFTED ON A COMPUTER (I/20'S BASS HEARD)); D1017 (PSYCH'S SYNTHESIZER AND MOOG SLIDE AS THEMSELVES).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "solBass",
@@ -4622,8 +4621,8 @@
     "bwv779"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "soloSoprano",
@@ -4704,8 +4703,8 @@
      "what": "The principles"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1178 (BATCH 3, ROUND THREE: THE OWNER'S PICKS AS DEFAULTS, WHAT WAS SHY REDO); D358 (The principles).",
+   "improvement": "1 c, gap 1. Keep."
   },
   {
    "id": "tomBass",
@@ -4763,8 +4762,8 @@
     "wtc1f11"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "vocLa",
@@ -4822,8 +4821,8 @@
      "what": "VOCAL SYNTH, articulation"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D305 (VOCAL SYNTH, articulation).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "rickBass",
@@ -4903,8 +4902,8 @@
      "what": "ABBEY ROAD: TWO GUITARS, A ROCK PIANO, A PICKED BASS AND A DRUMMER WHO READS THE FUGUE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1348 (BEATLES: THE OWNER CHOSE THE TWELVE-STRING ONLY (page Var2BToPZZtwb6aN); D1347 (BEATLES: A TWELVE-STRING THIRD GUITAR AND PAUL'S HOFNER BASS REBUILT (); D1262 (BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYE); D1261 (ABBEY ROAD AS THE BEATLES BUILT BEHIND A SWITCH: THE CHOICES ON D1260').",
+   "improvement": "Keep."
   },
   {
    "id": "altoFlute",
@@ -4932,6 +4931,7 @@
    },
    "instruments": [
     "b2Flute",
+    "b2FluteGuitar",
     "seaFlute"
    ],
    "sounds": [
@@ -4975,6 +4975,10 @@
    ],
    "reasons": [
     {
+     "d": "D2090",
+     "what": "BWV 887 OPENS IN BOSSA NOVA"
+    },
+    {
      "d": "D776",
      "what": "ITS PLAYER LIFT (D703'S WAY)"
     },
@@ -4983,8 +4987,8 @@
      "what": "BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D776 (ITS PLAYER LIFT (D703'S WAY)); D547 (BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO).",
+   "improvement": "Pitch scattered: 8 of 12 files more than 15 c off, spread ±17 c (a per-sample error, not one offset); 3 late onsets. Per-sample tuning correction plus onset trim (S), or replace."
   },
   {
    "id": "brassTrumpetMf",
@@ -5094,8 +5098,8 @@
      "what": "BACH BRASS V3: THE MAIN SETS AT MF"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D610 (BACH BRASS V3: THE EQ AND THE ROOM (AIR MEANS DISTANCE, NOT TREBLE)); D609 (BACH BRASS V3: THE MAIN SETS AT MF).",
+   "improvement": "Layer of brassTrumpet; keep."
   },
   {
    "id": "pipePedal",
@@ -5175,8 +5179,8 @@
      "what": "BWV 582, THE PASSACAGLIA AND FUGUE: THE FULL ORGAN THROUGHOUT (the owner, 30 Nov 2026, on the listening page https://claude.ai/artifact/Tmnf9C6eaoShHjXhWiv4T6: \"B for the passacaglia, full organ throu"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1173 (THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner); D1156 (THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in); D1139 (BWV 582, THE PASSACAGLIA AND FUGUE: THE FULL ORGAN THROUGHOUT (the own); D1138 (THE ST ANNE FUGUE: FULL ORGAN, TEMPO SETTING 3; THE ORGAN AREA KEPT (t).",
+   "improvement": "Recorded pedal; HNR 7.6 dB is the wind noise of real pipes, not a defect. Keep."
   },
   {
    "id": "violinSolo",
@@ -5260,8 +5264,8 @@
      "what": "STRING CONSORT'S OWN VIOLIN AND CELLO, ON TINYSOL (PHASE D, ITEM 1, THE PILOT)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1011 (STRING CONSORT'S OWN VIOLIN AND CELLO, ON TINYSOL (PHASE D, ITEM 1, TH).",
+   "improvement": "17 pitches, three dynamics; HNR 18 dB (bow noise, natural). Candidate to replace `violin` (see there)."
   },
   {
    "id": "guitar",
@@ -5285,7 +5289,7 @@
     "onDiskAllFormats": "1.0 MB",
     "fileFormat": "80 kbit/s mono MP3, 44100 Hz (lossy: no bit depth)",
     "inGame": "32000 Hz, 16 bits",
-    "bakes": 1
+    "bakes": 2
    },
    "instruments": [
     "c27",
@@ -5359,8 +5363,8 @@
      "what": "CHORINHO: BACH'S VOICES ON FLUTE, CLARINET, CAVAQUINHO, PIANO AND THE SEVEN-STRING, THE REGIONAL'S PERCUSSION READ FROM THE FUGUE'S FORM"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D548 (CHORINHO v2: A REGIONAL ON THE RADIO: THE BANDOLIM'S TREMOLO, NO PIANO); D546 (SALSA v2: FANIA'S NEW YORK, TROMBONE-LED, NO PIANO); D522 (CHORINHO: BACH'S VOICES ON FLUTE, CLARINET, CAVAQUINHO, PIANO AND THE).",
+   "improvement": "Keep."
   },
   {
    "id": "vocDa",
@@ -5413,8 +5417,8 @@
     "bwv988-25"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "soloBass",
@@ -5483,8 +5487,8 @@
     "wtc1f10"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "Keep; no decision row found for the bass singer itself (it came with the SOLO VOICES set, D358/D1178)."
   },
   {
    "id": "bassoon",
@@ -5558,8 +5562,8 @@
      "what": "THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS).",
+   "improvement": "Only 7 pitches (gap 7 semitones: up to 3.5 semitones of stretch) and 4 late onsets (median 83 ms). The Iowa trioBassoon set (40 files, gap 2, clean) already in the game is better in every measure: point this sound at it (S) and A/B."
   },
   {
    "id": "gbHarm",
@@ -5632,8 +5636,8 @@
      "what": "THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1015 (GAME BOY'S DUTY STEP); D1010 (THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "gbThin",
@@ -5696,8 +5700,8 @@
      "what": "THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1015 (GAME BOY'S DUTY STEP); D1010 (THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "gbWave",
@@ -5756,8 +5760,8 @@
      "what": "THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1010 (THE BRIGHT SYNTH SOUNDS' TOP ROLLED GENTLY; GAME BOY MEASURED).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "bossaGuitar",
@@ -5851,8 +5855,8 @@
      "what": "BOSSA NOVA: THE FLUTE, THE GRAND, A NYLON GUITAR, THE UPRIGHT BASS, AND A BOSSA THAT READS THE FUGUE'S FORM"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1014 (THE GUITARIST'S FINGER VIBRATO); D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D547 (BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO); D521 (BOSSA NOVA: THE FLUTE, THE GRAND, A NYLON GUITAR, THE UPRIGHT BASS, AN).",
+   "improvement": "The whole set sits 21 c flat (35 of 42 files beyond 15 c, spread ±7 c): one global correction of +21 c fixes it (S, a tuning fix; play it to the owner once)."
   },
   {
    "id": "brassBass",
@@ -5921,8 +5925,8 @@
      "what": "BACH BRASS, ITS OWN RECORDINGS, AND THE PLAYER'S FREEDOM ON IT"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D502 (BACH BRASS, ITS OWN RECORDINGS, AND THE PLAYER'S FREEDOM ON IT).",
+   "improvement": "Two files 20-28 c off; its P layer (brassBassP) has 9 of 12 onsets late (median 72 ms): in a bass that drags the band. Trim and retune (S)."
   },
   {
    "id": "celloSolo",
@@ -6007,8 +6011,8 @@
      "what": "THE INTRO ON THE CONSORT'S CELLO, CLOSED BY BAROQUE BAND'S CADENCE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1011 (STRING CONSORT'S OWN VIOLIN AND CELLO, ON TINYSOL (PHASE D, ITEM 1, TH); D500 (THE INTRO ON THE CONSORT'S CELLO, CLOSED BY BAROQUE BAND'S CADENCE).",
+   "improvement": "14 pitches, three dynamics. Keep."
   },
   {
    "id": "sidSaw",
@@ -6068,8 +6072,8 @@
      "what": "II/6: THE ALTO ON THE TRIANGLE, THE DRUMS HOUSE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D603 (II/6: THE ALTO ON THE TRIANGLE, THE DRUMS HOUSE).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "tomFlute",
@@ -6133,8 +6137,8 @@
      "what": "TOMITA'S FLUTE AND WHISTLE: THE BREATH AS AIR, AND MUCH LESS OF IT (the owner, 1 Dec 2026, on round three's breath clips: \"still too much air in the flute and whistle, i think. it might be fucking up "
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1191 (TOMITA'S FLUTE AND WHISTLE: THE BREATH AS AIR, AND MUCH LESS OF IT (th).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "eguitar",
@@ -6228,8 +6232,8 @@
      "what": "PSYCH'S GUITAR PLAIN AT THE TAP, ITS EFFECTS BY GESTURE (the owner, 28 Nov 2026: \"Things like delay and big effects ought to be such that you can add them by doing horizontal and vertical things, but "
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1262 (BEATLES: THE LINE-UP A SOUND OF ITS OWN IN THE PICKER, FOR EVERY PLAYE); D1261 (ABBEY ROAD AS THE BEATLES BUILT BEHIND A SWITCH: THE CHOICES ON D1260'); D1199 (PSYCH'S GUITAR PLAIN AT THE TAP, ITS EFFECTS BY GESTURE (the owner, 28); D525 (KRAUTROCK: THE MOTORIK BEAT UNDER BACH, THE GUITAR'S ECHO BEHIND HIM).",
+   "improvement": "Keep."
   },
   {
    "id": "oboeSolo",
@@ -6310,8 +6314,8 @@
      "what": "BAROQUE BAND, ONE OF THE GAME'S SOUNDS"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1031 (BAROQUE BAND's own oboe, on TinySOL's recording (not the trio's)); D1920 (THE GAME ATLAS: a living reference of the whole game, built in phases;); D430 (BAROQUE BAND, ONE OF THE GAME'S SOUNDS).",
+   "improvement": "TinySOL oboe, 11 pitches; keep."
   },
   {
    "id": "orgPosaune16",
@@ -6366,8 +6370,8 @@
      "what": "THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner, 1 Dec 2026: organ 2, D1156; the lines apart, D; articulation E, then \"SM for organ, SM for brass\", D1169; brass 4 \"without the p"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1173 (THE ORGAN FUGUES' SOUND, AS THE OWNER CHOSE IT, IN THE GAME (the owner).",
+   "improvement": "Synthesised organ stop; part of the registration (D349). Keep."
   },
   {
    "id": "solBloop",
@@ -6419,8 +6423,8 @@
     "wtc2f20"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "soloAlto",
@@ -6498,8 +6502,8 @@
      "what": "BWV 54: THREE VERSIONS OF THE ALTO, NOT OFFERED"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1340 (POP CHOIR: THE PLAYER'S LINE LIVE IN A PREPARED AI CHOIR, A PROTOTYPE); D856 (BWV 54: THREE VERSIONS OF THE ALTO, NOT OFFERED).",
+   "improvement": "Keep."
   },
   {
    "id": "bsSeq",
@@ -6559,8 +6563,8 @@
      "what": "I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1777 (Pickable allowlist); D586 (I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "vocRo",
@@ -6611,8 +6615,8 @@
     "wtc1f23"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "orgSubbass",
@@ -6665,8 +6669,8 @@
      "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble).",
+   "improvement": "Synthesised organ stop; part of the registration (D349). Keep."
   },
   {
    "id": "soloTenor",
@@ -6702,7 +6706,8 @@
      "name": "BEATLES",
      "status": "picker",
      "seats": [
-      "inner"
+      "inner",
+      "lead"
      ]
     },
     {
@@ -6742,8 +6747,8 @@
      "what": "BEATLES: THE FUZZ WITHDRAWN, THE TROPHY SEAT A ROCK VOICE ON FIVE VOICES, A TWELVE-STRING AND BILLY PRESTON'S RHODES OFFERED (the owner on D1266's build: \"black hofner club fuzz is bugged or something"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1267 (BEATLES: THE FUZZ WITHDRAWN, THE TROPHY SEAT A ROCK VOICE ON FIVE VOIC).",
+   "improvement": "Keep."
   },
   {
    "id": "tomChoir",
@@ -6790,8 +6795,8 @@
    ],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "b2Rhodes",
@@ -6846,8 +6851,8 @@
      "what": "BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D547 (BOSSA NOVA v2: A&R NEW YORK, 1963: THE ALTO FLUTE, A RHODES, NO PIANO).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "brassTrombone",
@@ -6924,8 +6929,8 @@
      "what": "SALSA v2: FANIA'S NEW YORK, TROMBONE-LED, NO PIANO"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D631 (NO NOTE IN ANOTHER OCTAVE FROM THE ONE WRITTEN: THE FOLDS WITHDRAWN); D609 (BACH BRASS V3: THE MAIN SETS AT MF); D546 (SALSA v2: FANIA'S NEW YORK, TROMBONE-LED, NO PIANO).",
+   "improvement": "3 files >15 c (worst 27 c); P layer 6 late onsets. Retune and trim (S)."
   },
   {
    "id": "sidTri",
@@ -6976,8 +6981,8 @@
      "what": "II/6: THE ALTO ON THE TRIANGLE, THE DRUMS HOUSE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D603 (II/6: THE ALTO ON THE TRIANGLE, THE DRUMS HOUSE).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "solNasal",
@@ -7023,8 +7028,8 @@
    ],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "vocNe",
@@ -7072,8 +7077,8 @@
     "bwv988-29"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "brassHorn",
@@ -7173,8 +7178,8 @@
      "what": "THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D636 (THE FILLS: ANOTHER RECORDING OF THE SAME INSTRUMENT ALREADY IN THE REP); D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS).",
+   "improvement": "Pitch spread ±17 c (4 files >15 c, one 48 c): per-sample correction (S)."
   },
   {
    "id": "bsStrings",
@@ -7227,8 +7232,8 @@
      "what": "I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D586 (I/2 ON BERLIN SCHOOL: ANALOG SYNTHESIZERS, THE KIT READ FROM THE SCORE).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "harp",
@@ -7296,8 +7301,8 @@
      "what": "II/18 ON FLUTE & HARP: FLOWING, NOT ASSERTIVE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D776 (ITS PLAYER LIFT (D703'S WAY)); D589 (II/18 ON FLUTE & HARP: FLOWING, NOT ASSERTIVE).",
+   "improvement": "22 files (gap 5), 3 files 15-30 c off; a harp never slides (D1108): check the slide tables exclude it (S)."
   },
   {
    "id": "oboe",
@@ -7370,8 +7375,8 @@
      "what": "THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS).",
+   "improvement": "9 pitches (gap 5); the trio oboe is better: retire or merge into trioOboe (S)."
   },
   {
    "id": "solSquare",
@@ -7416,8 +7421,8 @@
    ],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "sidThin",
@@ -7466,8 +7471,8 @@
      "what": "II/6: THE ALTO ON THE TRIANGLE, THE DRUMS HOUSE"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D603 (II/6: THE ALTO ON THE TRIANGLE, THE DRUMS HOUSE).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "a2Hammond",
@@ -7512,8 +7517,8 @@
     "wtc1f16"
    ],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "brassTromboneMf",
@@ -7548,6 +7553,7 @@
      "name": "BACH BRASS",
      "status": "picker",
      "seats": [
+      "extra",
       "inner"
      ]
     }
@@ -7574,8 +7580,8 @@
      "what": "BACH BRASS V3: THE MAIN SETS AT MF"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS); D609 (BACH BRASS V3: THE MAIN SETS AT MF).",
+   "improvement": "Layer; keep."
   },
   {
    "id": "orgPedal8",
@@ -7628,8 +7634,8 @@
      "what": "Diagnosis"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schueble); D349 (Diagnosis).",
+   "improvement": "Synthesised organ stop; part of the registration (D349). Keep."
   },
   {
    "id": "accBass",
@@ -7674,8 +7680,8 @@
      "what": "ACCORDION: A CONCERT ACCORDION IN THE PICKER (the owner, 1 Dec: VAUDEVILLE \"a pointless instrument; its one interest is the accordion's first appearance\" → \"a solo instrument as a classical accordioni"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1263 (ACCORDION: A CONCERT ACCORDION IN THE PICKER (the owner, 1 Dec: VAUDEV).",
+   "improvement": "Parked by the owner with the accordion (D1263, D1265): leave parked, do not retire without asking."
   },
   {
    "id": "accClar",
@@ -7721,8 +7727,8 @@
      "what": "ACCORDION: A CONCERT ACCORDION IN THE PICKER (the owner, 1 Dec: VAUDEVILLE \"a pointless instrument; its one interest is the accordion's first appearance\" → \"a solo instrument as a classical accordioni"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1263 (ACCORDION: A CONCERT ACCORDION IN THE PICKER (the owner, 1 Dec: VAUDEV).",
+   "improvement": "Parked by the owner with the accordion (D1263, D1265): leave parked, do not retire without asking."
   },
   {
    "id": "acid303",
@@ -7942,6 +7948,7 @@
      "name": "BACH BRASS",
      "status": "picker",
      "seats": [
+      "extra",
       "inner"
      ]
     }
@@ -7961,8 +7968,8 @@
      "what": "BACH BRASS V3: THE STRAIGHT-MUTED TRUMPET"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D614 (BACH BRASS V3: THE STRAIGHT-MUTED TRUMPET).",
+   "improvement": "Keep."
   },
   {
    "id": "celloPizz",
@@ -8069,8 +8076,8 @@
      "what": "STRING CONSORT'S ARTICULATION STOPS: ARCO, SPICCATO, PIZZICATO, CON SORDINO, TREMOLO (DATA AND API)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1278 (CAPELLA'S ORCHESTRA FOR THE WHOLE MASS: A LINE-UP FOR EVERY MOVEMENT); D512 (STRING CONSORT'S ARTICULATION STOPS: ARCO, SPICCATO, PIZZICATO, CON SO).",
+   "improvement": "Pizzicato section, two layers; keep."
   },
   {
    "id": "celloStac",
@@ -8135,8 +8142,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found; keep only if a band uses it (developer status)."
   },
   {
    "id": "clarinet",
@@ -8199,24 +8206,24 @@
    "ownVoiceIn": [],
    "reasons": [
     {
+     "d": "D2094",
+     "what": "GUESTS IN THE ATLAS MIXER"
+    },
+    {
+     "d": "D2091",
+     "what": "BWV 862 OPENS IN CHORINHO"
+    },
+    {
      "d": "D1280",
      "what": "THE BREATH AS AIR, SOUND BY SOUND: FAR FEWER THAN THOUGHT; SEVEN UNUSED PATCHES DELETED; THE CLICK CHECK DONE (the owner, 2 Dec 2026: \"approved, delete the unused patches, go ahead with both\")"
     },
     {
      "d": "D1265",
      "what": "VAUDEVILLE RETIRED FOR EVERY PLAYER; ACCORDION PARKED (the owner, 2 Dec 2026: \"VAUDEVILLE ought to be retired immediately. These ACCORDION options are sounding very badly and poor. Either we put some "
-    },
-    {
-     "d": "D1263",
-     "what": "ACCORDION: A CONCERT ACCORDION IN THE PICKER (the owner, 1 Dec: VAUDEVILLE \"a pointless instrument; its one interest is the accordion's first appearance\" → \"a solo instrument as a classical accordioni"
-    },
-    {
-     "d": "D1194",
-     "what": "THE CLICK FIX ON FOR EVERY NOTE (the owner, 1 Dec 2026: \"all waiting for my ear is approved, and wherever there's doubt choose best\")"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1280 (THE BREATH AS AIR, SOUND BY SOUND: FAR FEWER THAN THOUGHT; SEVEN UNUSE); D1265 (VAUDEVILLE RETIRED FOR EVERY PLAYER; ACCORDION PARKED (the owner, 2 De); D1263 (ACCORDION: A CONCERT ACCORDION IN THE PICKER (the owner, 1 Dec: VAUDEV); D1194 (THE CLICK FIX ON FOR EVERY NOTE (the owner, 1 Dec 2026: \"all waiting f).",
+   "improvement": "Weight 0, 5 late onsets (median 54 ms). Parked with the accordion (D1265); retire unless a band adopts it."
   },
   {
    "id": "cvGuitar",
@@ -8278,8 +8285,8 @@
      "what": "GUITAR QUARTET ROUND 5: A FULLY RECORDED CLASSICAL GUITAR, AND THE GUITARISTS' HANDS (the owner, 2 Dec 2026: \"yes, non-commercial is fine, build the page\")"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1289 (GUITAR QUARTET ROUND 6: A CLASSICAL GUITARIST'S VIBRATO ON LONG NOTES,); D1286 (THE OWNER'S PICKS (2 Dec 2026: \"3 is best; traverso C, drums B. watch); D1285 (GUITAR QUARTET ROUND 5: A FULLY RECORDED CLASSICAL GUITAR, AND THE GUI).",
+   "improvement": "Hidden; cvGuitarLow 16 c sharp on average with 18 files >15 c. Fix only if the hidden sound returns."
   },
   {
    "id": "cvGuitarLow",
@@ -8343,8 +8350,8 @@
      "what": "GUITAR QUARTET ROUND 5: A FULLY RECORDED CLASSICAL GUITAR, AND THE GUITARISTS' HANDS (the owner, 2 Dec 2026: \"yes, non-commercial is fine, build the page\")"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1289 (GUITAR QUARTET ROUND 6: A CLASSICAL GUITARIST'S VIBRATO ON LONG NOTES,); D1286 (THE OWNER'S PICKS (2 Dec 2026: \"3 is best; traverso C, drums B. watch); D1285 (GUITAR QUARTET ROUND 5: A FULLY RECORDED CLASSICAL GUITAR, AND THE GUI).",
+   "improvement": "As cvGuitar."
   },
   {
    "id": "dtBass",
@@ -8393,8 +8400,8 @@
      "what": "Patches (src/touch/sound/patches.ts)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "dtLead",
@@ -8443,8 +8450,8 @@
      "what": "Patches (src/touch/sound/patches.ts)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "dtSeq",
@@ -8493,8 +8500,8 @@
      "what": "Patches (src/touch/sound/patches.ts)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "dtStrings",
@@ -8543,8 +8550,8 @@
      "what": "Patches (src/touch/sound/patches.ts)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "hofnerBass",
@@ -8671,8 +8678,8 @@
      "what": "THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1182 (EVERY WIND PLAYED AS ITS PLAYERS PLAY IT, BY THE PIECE, BEHIND ONE SWI); D633 (THE SETS EXTENDED, AND THE ROCK BASS OVER A#3 ON ITS OWN RECORDINGS).",
+   "improvement": "Weight 0, hidden, 10 pitches with a 14-semitone gap. Retire (brassHorn replaces it)."
   },
   {
    "id": "mnBass",
@@ -8721,8 +8728,8 @@
      "what": "Patches (src/touch/sound/patches.ts)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "mnLead",
@@ -8771,8 +8778,8 @@
      "what": "Patches (src/touch/sound/patches.ts)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "mnPad",
@@ -8821,8 +8828,8 @@
      "what": "Patches (src/touch/sound/patches.ts)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "mnSeq",
@@ -8871,8 +8878,8 @@
      "what": "Patches (src/touch/sound/patches.ts)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1812 (Presets (src/touch/sound/presets.ts)); D1811 (Patches (src/touch/sound/patches.ts)).",
+   "improvement": "Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "organFlute",
@@ -8926,8 +8933,8 @@
      "what": "49 designated sounds"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1286 (THE OWNER'S PICKS (2 Dec 2026: \"3 is best; traverso C, drums B. watch); D1280 (THE BREATH AS AIR, SOUND BY SOUND: FAR FEWER THAN THOUGHT; SEVEN UNUSE); D200 (49 designated sounds).",
+   "improvement": "Hidden, weight 0; superseded by orgFlute in the registration. Retire (S)."
   },
   {
    "id": "timpLoud",
@@ -9000,8 +9007,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "Pitch reading is not meaningful for timpani (ignore the cents). Mis-filed as family 'voice' in the Atlas: correct the family to percussion."
   },
   {
    "id": "tomStrings",
@@ -9041,8 +9048,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "traverso",
@@ -9084,6 +9091,10 @@
    "ownVoiceIn": [],
    "reasons": [
     {
+     "d": "D2086",
+     "what": "The legato pair is built as heard, except on the organ"
+    },
+    {
      "d": "D1589",
      "what": "TWO FIXES BEFORE THE PAGE"
     },
@@ -9094,14 +9105,10 @@
     {
      "d": "D1286",
      "what": "THE OWNER'S PICKS (2 Dec 2026: \"3 is best; traverso C, drums B. watch out how trills are sounding in TOMITA, they were horrible. we keep on finding problems with trills in the game\")"
-    },
-    {
-     "d": "D1280",
-     "what": "THE BREATH AS AIR, SOUND BY SOUND: FAR FEWER THAN THOUGHT; SEVEN UNUSED PATCHES DELETED; THE CLICK CHECK DONE (the owner, 2 Dec 2026: \"approved, delete the unused patches, go ahead with both\")"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1589 (TWO FIXES BEFORE THE PAGE); D1588 (ROUND 2'S LISTENING PAGE); D1286 (THE OWNER'S PICKS (2 Dec 2026: \"3 is best; traverso C, drums B. watch); D1280 (THE BREATH AS AIR, SOUND BY SOUND: FAR FEWER THAN THOUGHT; SEVEN UNUSE).",
+   "improvement": "The period-flute project (D1280, D1286, D1588-9): synthesised, hidden. A recorded traverso (none CC0 found yet) would serve the flute repertoire better than the modern VSO2 flute; keep hidden until a set is found (L)."
   },
   {
    "id": "violaPizz",
@@ -9166,8 +9173,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found; developer status; retire with its siblings unless a band adopts it."
   },
   {
    "id": "violaStac",
@@ -9232,8 +9239,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found; developer status."
   },
   {
    "id": "violinPizz",
@@ -9298,8 +9305,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found; developer status."
   },
   {
    "id": "violinStac",
@@ -9369,8 +9376,8 @@
      "what": "STRING CONSORT'S ARTICULATION STOPS: ARCO, SPICCATO, PIZZICATO, CON SORDINO, TREMOLO (DATA AND API)"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D512 (STRING CONSORT'S ARTICULATION STOPS: ARCO, SPICCATO, PIZZICATO, CON SO).",
+   "improvement": "Used by D512 for short bow strokes; keep."
   },
   {
    "id": "vocMi",
@@ -9410,8 +9417,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "No decision row found. Retro / chip voice; free to be anything (D1108). Quality is the owner's taste; no measurement applies."
   },
   {
    "id": "voxAlt_a",
@@ -9484,8 +9491,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "Vowel sets for the choir (offered/hidden); pitch 1-3 c, clean. Keep while a choir sound uses them; else retire with the choir (saves ~12 MB across 20 vowel folders)."
   },
   {
    "id": "voxBas_a",
@@ -9560,8 +9567,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "Vowel sets for the choir (offered/hidden); pitch 1-3 c, clean. Keep while a choir sound uses them; else retire with the choir (saves ~12 MB across 20 vowel folders)."
   },
   {
    "id": "voxChoirA_a",
@@ -9618,8 +9625,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "Choir vowels; licence reads 'see source text': confirm it before any wider release. Weight 0."
   },
   {
    "id": "voxChoirB_a",
@@ -9678,8 +9685,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "Choir vowels; licence reads 'see source text': confirm it before any wider release. Weight 0."
   },
   {
    "id": "voxChoirS_a",
@@ -9738,8 +9745,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "Choir vowels; licence reads 'see source text': confirm it before any wider release. Weight 0."
   },
   {
    "id": "voxChoirT_a",
@@ -9796,8 +9803,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "Choir vowels; licence reads 'see source text': confirm it before any wider release. Weight 0."
   },
   {
    "id": "voxSop_a",
@@ -9877,8 +9884,8 @@
      "what": "CAPELLA, A BAROQUE CHURCH ENSEMBLE WITH SINGERS WHO SING THE WORDS: THE FIRST PROTOTYPE (trial, not offered; the owner's TOP PRIORITY of 1 Dec, the plan approved D1251; the Baroque ensemble session, s"
     }
    ],
-   "justification": "",
-   "improvement": ""
+   "justification": "Decision rows naming it: D1270 (CAPELLA, A BAROQUE CHURCH ENSEMBLE WITH SINGERS WHO SING THE WORDS: TH).",
+   "improvement": "Vowel sets for the choir (offered/hidden); pitch 1-3 c, clean. Keep while a choir sound uses them; else retire with the choir (saves ~12 MB across 20 vowel folders)."
   },
   {
    "id": "voxTen_a",
@@ -9951,8 +9958,8 @@
    "defaultIn": [],
    "ownVoiceIn": [],
    "reasons": [],
-   "justification": "",
-   "improvement": ""
+   "justification": "No decision row found: nothing in the log says why it was chosen.",
+   "improvement": "Vowel sets for the choir (offered/hidden); pitch 1-3 c, clean. Keep while a choir sound uses them; else retire with the choir (saves ~12 MB across 20 vowel folders)."
   }
  ],
  "pieceNames": {
