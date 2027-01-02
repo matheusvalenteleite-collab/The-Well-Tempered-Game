@@ -364,6 +364,15 @@ export const VOICES_READ: Record<string, VoiceRow[]> = {
     [0, 0, 29, 0, "!1:1", 0], [0, 0, 29, 0, "!1:2", 1], [0, 0, 29, 0, "!2:2", 1], [0, 0, 29, 0, "!2:5", 2], [0, 0, 29, 0, "!2:6", 2],
     [1, 0, 2, 0, "!1:1", 1], [12, 0, 13, 0, "!2:5", 12], [13, 0, 15, 0, "!1:1", 1], [28, 0, 29, 0, "!2:5", 12],
   ],
+  // BWV 813 Allemande (D2129): three voices, read against the print (BG 45.1, p. 94); where the right hand's middle voice rests, the left hand's upper part goes on with it (bars 2, 12, 17). Chord notes by the band.
+  "bwv813-1": [
+    [0, 0, 19, 0, "!1:1", 0], [0, 0, 19, 0, "!1:2", 1], [0, 0, 19, 0, "!1:3", 11], [0, 0, 19, 0, "!2:5", 12], [0, 0, 19, 0, "!2:6", 2],
+    [2, 0, 2, 12, "!2:5", 1], [2, 12, 8, 0, "!2:5", 2], [9, 14, 11, 0, "!2:5", 2], [12, 0, 13, 0, "!2:5", 1], [14, 0, 17, 0, "!2:5", 2], [17, 0, 18, 0, "!2:5", 1],
+  ],
+  // BWV 813 Sarabande (D2129): three voices, as the print writes them (BG 45.1, p. 96).
+  "bwv813-3": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!2:5", 1], [0, 0, 25, 0, "!2:6", 2],
+  ],
 };
 /** The line read for a note at `place` sixteenths into its bar, or undefined where nothing was read. */
 export const readLine = (rows: VoiceRow[], bar: number, place: number, layer: string): number | undefined =>

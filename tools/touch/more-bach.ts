@@ -31,6 +31,7 @@ import type { WtcPiece } from "../../src/wtc/corpus.ts";
 import type { FirstEnding, TouchCadence } from "../../src/touch/fugue.ts";
 import { findEntriesByHead, findTransformed, line, subjectAndAnswer, type Note as Line } from "../../src/wtc/fugue.ts";
 import { readMidi } from "./midi.ts";
+import { rebar, type Rebar } from "./rebar.ts";
 import { hyphensOf, readMusicXml, type XmlPart, type XmlRead, type XmlScore } from "./musicxml.ts";
 import { buildEntries, findCadences, homeward, keySpeller, type Note, type RawEntry } from "./analysis.ts";
 import { splitDivisi } from "./divisi.ts";
@@ -74,6 +75,8 @@ interface Spec {
    * first range's. Instead of fromBar/toBar.
    */
   xmlRanges?: [from: number, to: number, skip?: number, cut?: number][];
+  /** D2129: the file's measures barred again as the print has them, before the ranges are read (tools/touch/rebar.ts). */
+  xmlRebar?: Rebar;
   /** D1684: the piece's metre where the first range starts at a label bar whose own time signature is the previous dance's. */
   xmlMeter?: string;
   /**
@@ -1958,6 +1961,12 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv812-4": [[4, 0, "d", "half"], [8, 0, "a", "perfect"], [16, 0, "F", "perfect"], [20, 1, "d", "half"], [24, 0, "d", "perfect"]],
   "bwv812-5": [[8, 0, "d", "imperfect"], [16, 0, "d", "perfect"], [24, 0, "d", "half"], [32, 0, "d", "imperfect"], [40, 0, "d", "perfect"]],
   "bwv812-6": [[5, 0, "d", "imperfect"], [12, 0, "A", "perfect"], [17, 0, "a", "imperfect"], [22, 0, "d", "half"], [28, 0, "d", "perfect"]],
+  "bwv813-1": [[6, 2, "Eb", "perfect"], [8, 0, "G", "perfect"], [9, 2, "c", "imperfect"], [13, 2, "f", "perfect"], [18, 2, "c", "perfect"]],
+  "bwv813-2": [[16, 0, "Eb", "imperfect"], [24, 0, "G", "perfect"], [29, 0, "c", "imperfect"], [38, 0, "f", "perfect"], [57, 0, "c", "perfect"]],
+  "bwv813-3": [[8, 0, "Eb", "perfect"], [16, 0, "G", "perfect"], [20, 0, "f", "imperfect"], [24, 0, "c", "perfect"]],
+  "bwv813-4": [[4, 2, "Eb", "perfect"], [8, 2, "g", "perfect"], [9, 2, "f", "imperfect"], [10, 2, "Eb", "imperfect"], [16, 2, "c", "perfect"]],
+  "bwv813-5": [[8, 0, "Eb", "perfect"], [16, 0, "f", "perfect"], [24, 0, "c", "half"], [32, 0, "c", "perfect"]],
+  "bwv813-6": [[15, 0, "Ab", "imperfect"], [31, 0, "g", "perfect"], [75, 0, "c", "deceptive"], [83, 0, "c", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -1981,7 +1990,7 @@ function readCadences(id: string, bars: { n: number; on: number }[], found: Touc
 type SuiteRow = {
   id: string; bwv: string; suiteNo: number; kind: string; number: number; movement: string; key: string; keyWords: string; xml: string;
   xmlUrl: string; xmlUser: string; xmlId: number; ranges: [number, number, number?][]; voices: string[]; voiceNames: string[]; pickup: boolean;
-  P: number; bar: number; meter?: string; repeats: NonNullable<Spec["repeats"]>; bars: number; flags: string[];
+  P: number; bar: number; meter?: string; repeats: NonNullable<Spec["repeats"]>; bars: number; flags: string[]; rebar?: Rebar;
 };
 const SUITE_ROWS: SuiteRow[] = JSON.parse(readFileSync(new URL("./suite-specs.json", import.meta.url), "utf8"));
 /** D1730: the movements split into their real voices (tools/touch/suite-voices.ts writes this file): id -> {names, playable?}; the notes' lines are in data/sources/bach-<bwv>/pdmx/<id>-voices.json. */
@@ -2004,6 +2013,8 @@ const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
   "bwv811-6": [{ repeat: 0, use: 416, of: 424 }],
   "bwv811-7": [{ repeat: 0, use: 481, of: 489 }, { repeat: 1, use: 505, of: 521 }],
   "bwv812-4": [{ repeat: 0, use: 156, of: 164 }],
+  "bwv813-4": [{ repeat: 0, use: 206, of: 210 }],
+  "bwv813-5": [{ repeat: 0, use: 243, of: 251 }],
 };
 /**
  * D2103: the line a movement offers the player first, where the easiest line (voice-ease.ts) may be a filling one: the tune. The Gigue too, though
@@ -2015,7 +2026,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv809-1": 0, "bwv809-2": 0, "bwv809-3": 0, "bwv809-4": 0, "bwv809-5": 0, "bwv809-7": 0,
   "bwv810-1": 0, "bwv810-2": 0, "bwv810-3": 0, "bwv810-4": 0, "bwv810-5": 0, "bwv810-7": 0,
   "bwv811-1": 0, "bwv811-2": 0, "bwv811-3": 0, "bwv811-4": 0, "bwv811-5": 0, "bwv811-6": 0, "bwv811-8": 0,
-  "bwv812-1": 0, "bwv812-2": 0, "bwv812-3": 0, "bwv812-4": 0, "bwv812-6": 0 };
+  "bwv812-1": 0, "bwv812-2": 0, "bwv812-3": 0, "bwv812-4": 0, "bwv812-6": 0,
+  "bwv813-1": 0, "bwv813-2": 0, "bwv813-3": 0, "bwv813-4": 0, "bwv813-5": 0, "bwv813-6": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -2033,6 +2045,7 @@ const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   xmlPrint: true,
   ...(r.pickup ? { xmlPickup: true as const } : {}),
   xmlRanges: r.ranges,
+  ...(r.rebar ? { xmlRebar: r.rebar } : {}),
   ...(r.meter ?? (r.id === "bwv811-4" || r.id === "bwv812-2" ? "3/2" /* D2123, D2126: the print; the file marks 6/4 */ : "") ? { xmlMeter: r.meter ?? "3/2" } : {}),
   ...(SUITE_SPLIT[r.id] ? { xmlVoiceMap: `${r.id}-voices.json` } : { xmlVoices: r.voices }),
   keepOrnaments: true,
@@ -4502,7 +4515,7 @@ export function readXmlPiece(s: Spec): Read {
   const from = s.fromBar ? x.bars.find((b) => b.n === s.fromBar)!.on : 0;
   const toBar = s.toBar;
   const to = toBar ? (x.bars.find((b) => b.n === toBar + 1)?.on ?? x.length) : x.length;
-  if (s.xmlRanges) return readXmlRanges(s, x);
+  if (s.xmlRanges) return readXmlRanges(s, s.xmlRebar ? rebar(x, s.xmlRebar) : x);
   const spell: Record<number, string> = {};
   const spelled: string[] = [];
   const kept = s.xmlParts ?? x.parts.map((_, i) => i);

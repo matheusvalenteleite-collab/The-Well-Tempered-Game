@@ -1,0 +1,137 @@
+# French Suite 2 (BWV 813), read by eye from the revised Bach-Gesellschaft print, Band 45.1 (Naumann), pp. 94-99. 2 January 2027, D2129.
+# Every place where the print differs from the note file (verits99's 759376). This table drives the game's data (tools/touch/print-edits.ts, which explains the columns).
+movement	bar	staff	out	in	sure	note
+bwv813-1	1	R	2:F4 2.125:Eb4	2:Eb4:0.25*W	y	sign in print; the file writes it out
+bwv813-1	7	R	0:F#4	0:F#4:0.5/2	y	as the print has it
+bwv813-1	10	L	3.5:C4	3.5:C4:0.5/5	y	as the print has it
+bwv813-1	11	L	0:Bb2 0.5:Bb3 2:Ab2 2.5:Ab3	0:Bb2:0.5/6 0.5:Bb3:0.5/6 2:Ab2:0.5/6 2.5:Ab3:0.5/6	y	plain quavers in print
+bwv813-1	13	R	3..3.1:F4	3:F4:1/2	y	twice in the file, once in print
+bwv813-1	15	R	3..4:Ab4,G4	3:Ab4:1.25*m	y	sign in print; the file writes it out
+bwv813-1	17	R		0:C4:1/2 1.25:C4:0.5/2 1.75:C4:0.25/2	y	the middle voice, left out of the file
+bwv813-2	2	R		0:Eb4*W	y	sign in print
+bwv813-2	3	L	1..3:Bb3,Ab3	1:Ab3:2*T	y	sign in print; the file writes it out
+bwv813-2	4	L		2:Eb4*W	y	sign in print
+bwv813-2	6	L		2:D4*w	y	sign in print
+bwv813-2	16	R		0:G4*w	y	sign in print
+bwv813-2	16	L		2:F3*W	y	sign in print
+bwv813-2	29	R	0..3:F5,Eb5	0:Eb5:3.5*T/1 0:F5(g)>Eb5	y	sign in print; the file writes it out; tied into the next bar; small hook before the note in print: an appoggiatura
+bwv813-2	30	R	0..0.49:F5,Eb5		y	tied from the bar before
+bwv813-2	31	R	0..3:Bb5,Ab5	0:Ab5:7*T/1 0:Bb5(g)>Ab5	n	sign in print; the file writes it out; tied through the next two bars; small hook before the note in print: an appoggiatura (drawn a little low)
+bwv813-2	32	R	0..3:Bb5,Ab5		y	tied from the bar before
+bwv813-2	33	R	0..1.1:Bb5,Ab5	1:G5:1/1	y	the trill ends on the tied A flat; then G in print
+bwv813-2	34	R	2:C#5	2:Db5:2/1	y	same key, spelled as in print
+bwv813-2	36	R	0:E4	0:E4:1.5/2	y	as the print has it
+bwv813-2	37	R	1..2:Bb4,Ab4	1:Ab4:1*W	y	sign in print; the file writes it out
+bwv813-2	39	R		2:Ab4*m	y	sign in print
+bwv813-2	41	R		2:Bb4*M	y	sign in print
+bwv813-3	1	R	2:C5(g)	0:Eb5*m	y	sign in print; no small note
+bwv813-3	2	R	1:E5(g)	1:F5*m	y	sign in print; no small note
+bwv813-3	2	L		2:C4*m	y	sign in print
+bwv813-3	4	R		1:B4*M	y	sign in print
+bwv813-3	5	R		0:Eb5*W	y	sign in print
+bwv813-3	6	R	1:C5(g)		y	no small note in print
+bwv813-3	8	R	0..3:F5,Eb5	0:Eb5:3*T/1 0:F5(g)>Eb5	y	sign in print; the file writes it out
+bwv813-3	14	R		1:C5*m	y	sign in print
+bwv813-3	14	L		2:G3*m	y	sign in print
+bwv813-3	16	R	1..1.3:G4,F#4	1:G4:2*m/1	y	sign in print; the file writes it out
+bwv813-3	16	L		1:B3*w	y	sign in print
+bwv813-3	17	L	0:C3 0.5:G3 1:F3 1.5:Eb3 2:D3 2.5:C3	0:C3:3/6 0.5:G3:0.5/5 1:F3:0.5/5 1.5:Eb3:0.5/5 2:D3:0.5/5 2.5:C3:0.5/5	y	the held bass of the main text; the file has the variant
+bwv813-3	23	R	2..2.49:F5,Eb5	2:Eb5:0.5*T/1	y	sign in print; the file writes it out
+bwv813-3	24	R	0..0.3:C5,B4	0:C5:3*m/1	y	sign in print; the file writes it out
+bwv813-4	2	R	0..0.3:Ab5,G5	0:Ab5:0.75*M/1 0:G5(g)>Ab5 2:B4*w	y	sign in print; the file writes it out; small hook before the note in print: an appoggiatura
+bwv813-4	3	R		2:Ab4*W	y	sign in print
+bwv813-4	4	R		2:Eb5*m 2:D5(g)>Eb5	y	sign in print; small hook before the note in print: an appoggiatura
+bwv813-4	5	R		3.5:F5*M	y	sign in print
+bwv813-4	8	R		0:Bb5*W 0:C6(g)>Bb5 1:A5*DR	y	signs in print; small hook before the note in print: an appoggiatura
+bwv813-4	9	R		2:Ab5*m	y	sign in print
+bwv813-4	10	R		2:G5*M	y	sign in print, in brackets
+bwv813-4	13	R		0:Eb4*W	y	sign in print
+bwv813-4	13	L	2.5:G2	2.5:Ab2:0.5/5	y	
+bwv813-4	13	L	3:G2	3:Ab2:0.5/5	y	
+bwv813-4	16	R		1:Eb5*W	y	sign in print
+bwv813-5	7	R	2..3:Eb5,D5	2:D5:1*T/1 1:F5(g)>Eb5	y	sign in print; the file writes it out; small hook before the note in print: an appoggiatura
+bwv813-5	8	R		0:Eb5*m 0:D5(g)>Eb5	y	sign in print; small hook before the note in print: an appoggiatura
+bwv813-5	8	L	0..3:Eb3,G3,F3,D3	0:Eb3:1/5 1:Bb2:1/5 2:Eb2:1/5	y	second ending only: the closing bar as printed
+bwv813-5	16	R		0:F5*m 0:E5(g)>F5	y	sign in print; small hook before the note in print: an appoggiatura
+bwv813-5	25	R	0..3:Eb5,F5,G5	0:F5:6.5*T/1	y	sign in print; the file writes it out; tied through the next bar
+bwv813-5	26	R	0..3:F5,G5		y	tied from the bar before
+bwv813-5	27	R	0..0.49:F5,G5		y	tied from the bar before
+bwv813-5	31	R		0:Ab5(g)>G5	y	small hook before the note in print: an appoggiatura
+bwv813-5	32	R		0:C5*m 0:D5(g)>C5	y	sign in print; small hook before the note in print: an appoggiatura
+bwv813-5	32	L	0:C3	0:C3:1/5 1:G2:1/5 2:C2:1/5	y	the closing bar as printed
+bwv813-6	1	R		0:C5*m	y	sign in print
+bwv813-6	2	L		0:F3*M	y	sign in print
+bwv813-6	3	R		0:B4*w	y	sign in print
+bwv813-6	4	L		0:Eb3*W	y	sign in print
+bwv813-6	5	R		0:F5*M	y	sign in print
+bwv813-6	6	L		0:G3*M	y	sign in print
+bwv813-6	7	R		0:Eb5*W	y	sign in print
+bwv813-6	8	L		0:B3*w	y	sign in print
+bwv813-6	10	R		0:F5*M	y	sign in print
+bwv813-6	11	R		0:D5*w	y	sign in print
+bwv813-6	12	L		0:A3*w	y	sign in print
+bwv813-6	14	R		0:Eb5*m	y	sign in print
+bwv813-6	15	L		0:Ab3*m	y	sign in print
+bwv813-6	16	R		0:Ab4*W	y	sign in print
+bwv813-6	17	L		0:D3*w	y	sign in print
+bwv813-6	18	R		0:F4*M	y	sign in print
+bwv813-6	19	R		0:D4*w	y	sign in print
+bwv813-6	20	R		0:Bb4*M	y	sign in print
+bwv813-6	21	L		0:G3*M	y	sign in print
+bwv813-6	22	R		0:G4*w	y	sign in print
+bwv813-6	23	R		0:Eb4*W	y	sign in print
+bwv813-6	24	R		0:C5*m	y	sign in print
+bwv813-6	26	R		0:Eb5*m	y	sign in print
+bwv813-6	27	L		0:A2*M	y	sign in print
+bwv813-6	28	R		0:F#5*M	y	sign in print
+bwv813-6	29	R		0:G5*m	y	sign in print
+bwv813-6	29	L		0:Bb2*W	y	sign in print
+bwv813-6	31	R		0:G5*m 0:F#5(g)>G5	y	sign in print; small hook before the note in print: an appoggiatura
+bwv813-6	32	L		0:G3*M	y	sign in print
+bwv813-6	33	R		0:B4*w	y	sign in print
+bwv813-6	34	R		0:F5*M	y	sign in print
+bwv813-6	34	L		0:B3*w	y	sign in print
+bwv813-6	35	L		0:C4*m	n	sign in print
+bwv813-6	36	R		0:Eb5*m	y	sign in print
+bwv813-6	37	L		0:E3*w	y	sign in print
+bwv813-6	38	R		0:E5*w	y	sign in print
+bwv813-6	38	L		0:Bb3*M	y	sign in print
+bwv813-6	39	R		0:F5*m	y	sign in print
+bwv813-6	41	R		0:D5*w	y	sign in print
+bwv813-6	42	R		0:Eb5*m	y	sign in print
+bwv813-6	42	L		0:G3*w	y	sign in print
+bwv813-6	43	L		0:Ab3*m	y	sign in print
+bwv813-6	44	R		0:F5*m	y	sign in print
+bwv813-6	45	R		0:Eb5*W	y	sign in print
+bwv813-6	46	R		0:F5*m	y	sign in print
+bwv813-6	46	L		0:Ab3*W	y	sign in print
+bwv813-6	47	L		0:C4*m	y	sign in print
+bwv813-6	48	R		0:Ab5*m	y	sign in print
+bwv813-6	49	R		0:G5*w	y	sign in print
+bwv813-6	50	R		0:Ab5*m	y	sign in print
+bwv813-6	52	R		0:B5(g)>C6	n	small hook before the note in print: an appoggiatura; drawn at the height of the C itself
+bwv813-6	53	R		0:F5*m	y	sign in print
+bwv813-6	55	R		0:B4*w	y	sign in print
+bwv813-6	57	R		0:E5*w	y	sign in print
+bwv813-6	58	R		0:Bb5*M	y	sign in print
+bwv813-6	58	L		0:E3*w	y	sign in print
+bwv813-6	59	L		0:F3*m	y	sign in print
+bwv813-6	60	R		0:Ab5*m	y	sign in print
+bwv813-6	61	R		0:D5*w	y	sign in print
+bwv813-6	62	R		0:Ab5*m	y	sign in print
+bwv813-6	62	L		0:D3*w	y	sign in print
+bwv813-6	63	L		0:Eb3*m	y	sign in print
+bwv813-6	64	R		0:G5*M	y	sign in print
+bwv813-6	65	R		0:A4*w 0:Bb4(g)>A4	y	sign in print; small hook before the note in print: an appoggiatura
+bwv813-6	67	R		0:B4*w 0:C5(g)>B4	y	sign in print; small hook before the note in print: an appoggiatura
+bwv813-6	68	L		0:G3*w	y	sign in print
+bwv813-6	70	R	1.25:C#5	1.25:Db5:0.25/1	y	same key, spelled as in print
+bwv813-6	73	R		0:Eb5*W	y	sign in print
+bwv813-6	75	R		0:C5*m 0:B4(g)>C5	y	sign in print; small hook before the note in print: an appoggiatura
+bwv813-6	75	L	0:Ab2 0.75:C3 1:D3 1.25:E3	0:Ab2:0.25/5 0.25:Bb2:0.25/5 0.5:Ab2:0.25/5 0.75:G2:0.25/5 1:Ab2:0.25/5 1.25:F2:0.25/5	y	the main text of the print; the file has another reading
+bwv813-6	76	L		0:F3*M	y	sign in print
+bwv813-6	77	R		0:D5*M	y	sign in print
+bwv813-6	78	L		0:Ab3*m	y	sign in print
+bwv813-6	80	R		0:Ab5*m	y	sign in print
+bwv813-6	82	R		0:F5(g)>Eb5	y	small hook before the note in print: an appoggiatura
+bwv813-6	83	R		0:C5*m 0:D5(g)>C5	y	sign in print; small hook before the note in print: an appoggiatura

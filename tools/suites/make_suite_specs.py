@@ -107,6 +107,18 @@ FIRST_PASS = {"bwv809-5": {1}}
 BY_HAND = {"bwv807-7": ([(538, 572), (606, 646), (686, 761)], [(1, 34), (35, 74)])}
 
 
+# D2129: a dance the file bars wrongly, barred again as the print has it (tools/touch/rebar.ts); the ranges count the new measures (from 1).
+# 813's Courante stands half a bar out (its upbeat is half a bar); its Menuet, in 3/4, is written in bars of four quarters.
+REBAR = {
+    "bwv813-2": {"rebar": {"from": 38, "to": 152, "shift": 2880, "bar": 5760, "time": "3/4", "upbeat": True},
+                 "ranges": [[39, 62], [87, 119], [153, 153]], "pickup": True, "P": 2880, "bar": 5760, "bars": 58,
+                 "repeats": [{"fromBar": 0, "toBar": 24, "upbeat": 2880}, {"fromBar": 25, "toBar": 57, "upbeat": 2880, "fromUpbeat": True}]},
+    "bwv813-5": {"rebar": {"from": 235, "to": 284, "shift": 3840, "bar": 5760, "time": "3/4"},
+                 "ranges": [[236, 242], [251, 275]], "pickup": False, "P": 0, "bar": 5760, "bars": 32, "metres": ["3/4"], "flags": [],
+                 "repeats": [{"fromBar": 1, "toBar": 8}, {"fromBar": 9, "toBar": 32}]},
+}
+
+
 def ranges_of(idxs, skip):
     out = []
     for i in idxs:
@@ -189,6 +201,7 @@ def build(bwv):
             "xmlId": notes["id"], "ranges": rg, "voices": voices, "voiceNames": names, "pickup": bool(P), "P": P, "bar": bar, **({"meter": meter} if meter else {}),
             "repeats": rp, "bars": len(idxs), "metres": metres, "flags": flags, "halves_status": mv["halves_status"],
             "differing": [{"half": h["half"], "bars": h["print_bars_differing_between_passes"]} for h in mv["halves"]],
+            **REBAR.get(f"bwv{bwv}-{n}", {}),
         })
     return out
 

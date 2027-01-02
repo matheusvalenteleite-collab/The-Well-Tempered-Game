@@ -12,7 +12,7 @@ const SOUNDS = (process.argv[3] || 'chip,sid64,analog').split(',');
 const PIECES = (process.argv[4] || 'wtc1f01,wtc2p05,chor001').split(',');
 const MIX = process.argv[5] ? JSON.parse(process.argv[5]) : null;
 const SR = 32000, SECONDS = 8;
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.bin': 'application/octet-stream' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 const server = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
   const f = path.join(dir, u === '/' ? 'index.html' : u);

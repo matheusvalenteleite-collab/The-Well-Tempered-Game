@@ -10,12 +10,13 @@ import { fugueById, loadExtras, type TouchFugue } from "../src/touch/fugue.ts";
 import { parsePitch } from "../src/music/pitch.ts";
 import { readPrintEdits } from "../tools/touch/print-edits.ts";
 import { build, FOLDED, SPECS } from "../tools/touch/more-bach.ts";
+import { rebar, type Rebar } from "../tools/touch/rebar.ts";
 import { readMusicXml, type XmlScore } from "../tools/touch/musicxml.ts";
 
 await loadExtras();
 const QUARTER = 1920;
 const ROOT = new URL("../", import.meta.url);
-type Row = { id: string; bwv: string; number: number; xml: string; ranges: [number, number, number?][]; P: number; bar: number; bars: number; repeats: unknown[] };
+type Row = { id: string; bwv: string; number: number; xml: string; ranges: [number, number, number?][]; P: number; bar: number; bars: number; repeats: unknown[]; rebar?: Rebar };
 type Movement = { name: string; file_measures: [number, number] };
 const ROWS: Row[] = JSON.parse(readFileSync(new URL("tools/touch/suite-specs.json", ROOT), "utf8"));
 
@@ -53,12 +54,13 @@ const source = (r: Row) => {
       x: readMusicXml(new URL(`data/sources/bach-${r.bwv}/pdmx/${r.xml}`, ROOT).pathname),
       movements: (JSON.parse(readFileSync(new URL(`data/sources/bach-${r.bwv}/manifest.json`, ROOT), "utf8")).movements as Movement[]).filter((m) => !/da capo/i.test(m.name)),
     });
-  const { x, movements } = files.get(r.bwv)!;
+  const { x: file, movements } = files.get(r.bwv)!;
+  const x = r.rebar ? rebar(file, r.rebar) : file; // D2129: barred as the print has it
   const notesOf = (i: number) => {
     const a = x.measures[i].on, z = x.measures[i + 1]?.on ?? x.length;
     return x.parts[0].notes.filter((n) => n[0] >= a && n[0] < z).map((n) => ({ at: n[0] - a, midi: parsePitch(n[2]).midi }));
   };
-  const [first, end] = movements[r.number - 1].file_measures;
+  const [first, end] = r.rebar ? [r.rebar.from, r.rebar.to + x.measures.length - file.measures.length] : movements[r.number - 1].file_measures;
   let last = end - 1;
   while (last > first && !notesOf(last).length) last--; // a last measure of rests, or of tied-over notes only, strikes nothing
   return { notesOf, first, last, end };

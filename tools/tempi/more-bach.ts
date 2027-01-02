@@ -272,6 +272,7 @@ Object.assign(DANCE_DEFAULT, { "bwv809-1": 94, "bwv809-2": 50, "bwv809-3": 142, 
 Object.assign(DANCE_DEFAULT, { "bwv810-1": 96, "bwv810-2": 44, "bwv810-3": 149, "bwv810-4": 47, "bwv810-5": 94, "bwv810-7": 94 });
 Object.assign(DANCE_DEFAULT, { "bwv811-1": 104, "bwv811-2": 44, "bwv811-3": 160, "bwv811-4": 105, "bwv811-5": 105, "bwv811-6": 144, "bwv811-8": 92 });
 Object.assign(DANCE_DEFAULT, { "bwv812-1": 47, "bwv812-2": 127, "bwv812-3": 44, "bwv812-4": 136, "bwv812-6": 73 });
+Object.assign(DANCE_DEFAULT, { "bwv813-1": 46, "bwv813-2": 158, "bwv813-3": 43, "bwv813-4": 87, "bwv813-5": 125, "bwv813-6": 101 });
 /**
  * D733: where the reference (lowered for the load) is faster than every recording measured (data/tempi/inv-recordings.csv,
  * track durations on Apple Music's store pages, 14 complete sets of the Inventions and Sinfonias), NORMAL is the

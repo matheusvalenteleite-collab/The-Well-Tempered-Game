@@ -1,5 +1,5 @@
 // The Atlas LISTEN tab's sounds as the artifact's own files (an artifact page reaches no other host): the game's samples and
-// recorded bands packed into packs/pNNN.bin (≤ 14 MB each, the artifact's limit is 15 MB a binary file) with packs/index.json
+// recorded bands packed into packs/pNNN.mp3 (≤ 14 MB each, the artifact's limit is 15 MB a binary file; named .mp3 and opening with an ID3 tag, so that the host serves every pack as the same audio type) with packs/index.json
 // mapping each "samples/…" or "recorded/…" path to [pack, offset, length] (src/atlas-listen/assets.ts reads them).
 // MP3 only (the page sets the game's wire to MP3); Opus/AAC copies and Ogg left out. Left out on purpose:
 //   recorded/popchoir (145 MB: POP CHOIR's band falls back to the live band), recorded/bwv232-04's -phone mixes (a computer page).
@@ -33,11 +33,13 @@ const files = ["samples", "recorded"]
 const dir = path.join(out, "packs");
 fs.rmSync(dir, { recursive: true, force: true });
 fs.mkdirSync(dir, { recursive: true });
+/** An empty ID3v2.4 tag: the offsets in the index step over it. */
+const EMPTY_ID3 = Buffer.from([0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 0]);
 const index = {};
 let pack = 0, parts = [], size = 0, folder = "";
 const flush = () => {
   if (!parts.length) return;
-  fs.writeFileSync(path.join(dir, `p${String(pack).padStart(3, "0")}.bin`), Buffer.concat(parts));
+  fs.writeFileSync(path.join(dir, `p${String(pack).padStart(3, "0")}.mp3`), Buffer.concat(parts));
   pack++, (parts = []), (size = 0);
 };
 for (const rel of files) {
@@ -46,6 +48,7 @@ for (const rel of files) {
   // A pack holds one instrument's files where it can (one instrument's notes fetched together), never more than MAX.
   if (size + buf.length > MAX || (top !== folder && size > MAX / 2)) flush();
   folder = top;
+  if (!parts.length && buf.toString("latin1", 0, 3) !== "ID3") parts.push(EMPTY_ID3), (size = EMPTY_ID3.length);
   index[rel] = [pack, size, buf.length];
   parts.push(buf), (size += buf.length);
 }

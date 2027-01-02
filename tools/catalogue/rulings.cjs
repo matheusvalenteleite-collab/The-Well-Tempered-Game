@@ -26,7 +26,7 @@ const RULES = [
     why: "Prelude in 24/16 whose game bars (4 quarters) and kern measures agree; the checker's 6-quarter bar assumes the nominal signature. Flagged for the print check of its bar numbering only." },
   { id: "dance-halves-unmarked", test: (id, f) => f.check === "second source" && has(/two halves, but the game data marks no repeats/, f), ruling: PK,
     why: "Marking the halves as repeats would double what plays (a live-playback change). Whether the print repeats each half is the print check's question; owner to decide." },
-  { id: "written-out-ending-bar", test: (id, f) => /^(bwv813-5|bwv825-3|bwv826-5)$/.test(id), ruling: FA,
+  { id: "written-out-ending-bar", test: (id, f) => /^(bwv825-3|bwv826-5)$/.test(id), ruling: FA,
     why: "The game's last bar holds only the closing silence after the final note (the length covers the printed final bar's duration); no note is missing. The source's bar count excludes it." },
   { id: "drift-repeat", test: (id, f) => /^(bwv828-2|bwv830-5)$/.test(id) && f.check === "repeats", ruling: FA, why: "Upbeat-repeat convention (D1620)." },
   { id: "suite-bar-count", test: (id, f) => f.check === "second source" && has(/reads \d+ bars once through, but the game data has \d+/, f), ruling: FA,

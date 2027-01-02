@@ -3524,6 +3524,10 @@
    [
     87,
     119
+   ],
+   [
+    153,
+    153
    ]
   ],
   "voices": [
@@ -3534,20 +3538,23 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": false,
-  "P": 0,
+  "pickup": true,
+  "P": 2880,
   "bar": 5760,
   "repeats": [
    {
-    "fromBar": 1,
-    "toBar": 24
+    "fromBar": 0,
+    "toBar": 24,
+    "upbeat": 2880
    },
    {
     "fromBar": 25,
-    "toBar": 57
+    "toBar": 57,
+    "upbeat": 2880,
+    "fromUpbeat": true
    }
   ],
-  "bars": 57,
+  "bars": 58,
   "metres": [
    "3/4"
   ],
@@ -3562,7 +3569,15 @@
     "half": 2,
     "bars": []
    }
-  ]
+  ],
+  "rebar": {
+   "from": 38,
+   "to": 152,
+   "shift": 2880,
+   "bar": 5760,
+   "time": "3/4",
+   "upbeat": true
+  }
  },
  {
   "id": "bwv813-3",
@@ -3707,16 +3722,11 @@
   "ranges": [
    [
     236,
-    241,
-    3840
+    242
    ],
    [
-    248,
-    265
-   ],
-   [
-    284,
-    284
+    251,
+    275
    ]
   ],
   "voices": [
@@ -3727,30 +3737,24 @@
    "Right hand",
    "Left hand"
   ],
-  "pickup": true,
-  "P": 3840,
-  "bar": 7680,
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
   "repeats": [
    {
-    "fromBar": 0,
-    "toBar": 6,
-    "upbeat": 3840
+    "fromBar": 1,
+    "toBar": 8
    },
    {
-    "fromBar": 7,
-    "toBar": 24,
-    "upbeat": 3840,
-    "fromUpbeat": true
+    "fromBar": 9,
+    "toBar": 32
    }
   ],
-  "bars": 25,
+  "bars": 32,
   "metres": [
-   "2/2",
-   "3/8"
+   "3/4"
   ],
-  "flags": [
-   "metres in the file: 2/2, 3/8"
-  ],
+  "flags": [],
   "halves_status": "found",
   "differing": [
    {
@@ -3765,7 +3769,14 @@
      24
     ]
    }
-  ]
+  ],
+  "rebar": {
+   "from": 235,
+   "to": 284,
+   "shift": 3840,
+   "bar": 5760,
+   "time": "3/4"
+  }
  },
  {
   "id": "bwv813-6",

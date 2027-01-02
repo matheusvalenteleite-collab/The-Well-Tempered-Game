@@ -8,7 +8,7 @@ const LIMIT = 62 * 1024 * 1024; // a margin under 64 MB
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const rel = (p) => path.relative(root, p).split(path.sep).join("/");
 const all = walk(path.join(root, "listen")).map(rel).sort();
-const isPack = (p) => /^listen\/packs\/p\d+\.bin$/.test(p);
+const isPack = (p) => /^listen\/packs\/p\d+\.mp3$/.test(p);
 const order = [...all.filter((p) => !isPack(p)), ...all.filter(isPack)];
 const size = (p) => fs.statSync(path.join(root, p)).size;
 const batches = [];

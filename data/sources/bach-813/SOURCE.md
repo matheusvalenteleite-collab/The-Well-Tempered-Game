@@ -31,11 +31,11 @@ No second source was found for the notes of this suite (Mutopia has none of its 
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (2 Jan 2027: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 45.1 (the revised edition, E. Naumann), pp. 94-99: `signs/print/edits.tsv`, D2129. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 2 Jan 2027 (D2129)
 
 All 6 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 759376 by verits99 (https://musescore.com/user/13172/scores/759376), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -50,3 +50,15 @@ All 6 movements are in the developer view's MORE tab only (never in play; nothin
 
 ## The Allemande's upbeat (28 Dec 2026, D2097)
 The Allemande opens on its upbeat, which the file does not mark as one; it is now bar 0, and every bar after it has the print's number (each was one too high). The voice table's bar numbers moved with it. No note changed.
+
+**Read against the print 2 Jan 2027 (D2129):** `signs/print/edits.tsv` lists every difference between the file and the print (134 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- Courante bar 31: a hook sign read as a small B flat before A flat; it is drawn a little low;
+- Gigue bar 52: a hook sign read as a small B natural before C; it is drawn at the C's own height;
+- Gigue bar 35, left hand: a mordent or a short trill (read as printed in the table);
+- Courante from bar 38: the longer ending is the file's; the edition prints another, so these bars were not compared with a print;
+- a second Menuet (one source only, printed in the Bach-Gesellschaft's vol. 36) is not in this edition's suite and not in the game;
+- the signs rest on this one edition; no manuscript was compared.
+
+**First endings (D2129):** the first halves of the Air and the Menuet, compared with the print.
+
+**Bars put right (D2129):** the file bars the Courante and the Menuet differently from the print; `tools/touch/rebar.ts` restores the print's bars when the piece is built. No note moves.

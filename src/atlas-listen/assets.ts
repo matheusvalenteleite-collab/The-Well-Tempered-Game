@@ -23,7 +23,7 @@ export function installPacks(base = new URL("packs/", document.baseURI)): void {
   const packOf = (n: number) => {
     let p = packs.get(n);
     if (!p) {
-      p = real(new URL(`p${String(n).padStart(3, "0")}.bin`, base)).then((r) => {
+      p = real(new URL(`p${String(n).padStart(3, "0")}.mp3`, base)).then((r) => {
         if (!r.ok) throw new Error(`pack ${n}: ${r.status}`);
         return r.arrayBuffer();
       });
