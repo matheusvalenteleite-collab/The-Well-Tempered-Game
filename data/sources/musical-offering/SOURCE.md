@@ -52,7 +52,7 @@ each score's MusicXML kept as `pdmx/<musescore id>.mxl`, with its PDMX metadata 
   data/source/bwv1079/; read as a check only). Where the solution is set by octaves, as printed: the crab canon at
   the unison (Bouman's file has its partner an octave down), the Canon a 4's second and fourth entries an octave
   below the first and third (verits99's has all four at one pitch). Rodrigues notes his keyboard version raises the
-  left hand an octave; the Bach-Gesellschaft (BG 31.2) would settle the Canon a 4's octaves, and is not read yet.
+  left hand an octave; for the Bach-Gesellschaft's octaves (BG 31.2), see the last section.
 - **Rounds**: the perpetual canons once through with the print's repeat, ending where Rodrigues ends, taken from
   the files' written-out rounds (Spec `xmlRanges`; Canon 9's last bar its first chord, `endChord`); the canon per
   tonos its six rising rounds; Quaerendo invenietis its first solution (the file holds two).
@@ -71,3 +71,29 @@ second note is B flat (tools/touch/more-bach.ts CANON4_FIXES). The other canons 
 trio sonata: the automatic comparison could not align their printed solution layouts reliably, so they are NOT verified
 bar by bar; they stay unverified (listed in the BACKLOG line). The non-shifted verits99 pieces (English suites, 998,
 1039, Schubler, concertos) have no print reachable here beyond the Mutopia / Bach-Gesellschaft checks already noted.
+
+## Read whole against the print (2 Jan 2027, D2175)
+Every bar of the ricercars, canons and sonata read by eye against the Bach-Gesellschaft Ausgabe, Band 31.2 (1885; the page images at
+archive.org, `BgaBand31`), and the pitches changed looked at again in Rodrigues's edition (IMSLP 936489, 2022; a check only). One page
+of the sonata (p. 23) is missing from that scan: it was read in Rodrigues's edition alone. This replaces the "NOT verified" above. Corrections live in `MO_PRINT` in tools/touch/more-bach.ts. Bar numbers are the game's.
+
+- **Ricercar a 3**: trills at bars 8 and 102, the two appoggiaturas at 185. **Ricercar a 6**: the bass D of bars 97-99 held as one note.
+- **Canons 3b and 2, sonata I**: the two closing notes the print writes out after a trill had been swallowed by the trill; they are back. Canon 2, theme, bars 5 and 10: the turn before the trill.
+- **Canon 3d (augmentation)**: E natural in the upper voice (bars 4, 10 and their returns), the bass's E flat at each return (25, 33), bar 36's close.
+- **Fuga canonica**: bass bar 72, first note E natural; two trills not in the print removed (46, 56).
+- **Canon 9**: the last B of bars 23 and 53 natural. **Canon 6**: F natural at 15 and 30, A natural at 17 and 32.
+- **Sonata I, Largo**: bass bar 5 F sharp with its appoggiatura; grace notes that the file wrote as short main notes (17, 19, 25, 26); lengths at 27, 28, 38, 42.
+- **Sonata II, Allegro**: the violin's upbeat; flute A natural at 44 and 205; violin 127, 128, 156, 167; flute 155; bass 72 and 233 held over the bar; appoggiaturas at 57, 58, 64, 74, their returns, and 158; the chain of trills at 126-135.
+- **Sonata III, Andante**: bar 7, flute D natural, violin G; the runs of bars 6 and 23; the appoggiatura at 23.
+- **Sonata IV, Allegro**: flute 66, 67, 101; violin 77; bass 50 and 102 held; the two equal halves of bars 14, 28, 58, 74.
+
+**Left as the game had them, where the old print stands alone** against Rodrigues and the file: Fuga canonica bar 15 (bass: the print
+has E flat and F the other way round); sonata II bar 134 (bass A flat C B flat E flat, flute's second note E flat) and bar 136 (bass's
+second beat C), where Sapp's copy, made from that print, has its bass; sonata IV bar 9 (bass D, E flat) and bar 82 (violin F).
+In sonata III the two sixty-fourths in the runs of bars 6 and 23 stand on the last notes, as in the old print; Rodrigues has some a note earlier.
+**Kept:** the trill of sonata IV bar 83, which only Rodrigues prints. **Not taken over:** the print's bracketed trill at sonata II bar 151;
+staccato marks and the Andante's forte and piano, which the game doesn't record.
+
+**Open: the Canon a 4's octaves.** The print gives one line with two clefs (G on the lowest line, F on the fourth): the lower pair of voices
+starts on G2, two octaves below the upper pair's G4, and Rodrigues's notes say the same. The game has G3, the octave he
+raised it to so that two hands can play it. Not changed: it alters the sound, so the owner hears it first.

@@ -19,7 +19,7 @@ const where = (p: P) =>
   });
 
 const WANT: Record<string, { notes: string; signs: number; graces: number; at: string }> = {
-  bwv802: { notes: "498/491", signs: 1, graces: 0, at: "72u" },
+  bwv802: { notes: "497/491", signs: 1, graces: 0, at: "72u" },
   bwv803: {
     notes: "719/683", signs: 16, graces: 6,
     at: "7u 36u 44u 45l 51u+ 52u 52l+ 52u 59l 60u 66l+ 88l 89u 95l+ 103u 104l 110u+ 111u 111l+ 111u 119u 148u",

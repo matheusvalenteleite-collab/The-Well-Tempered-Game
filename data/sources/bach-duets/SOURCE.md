@@ -34,8 +34,8 @@ opening run and turn, 15 notes, answered by the lower at bar 7: 26 entries.
 
 | piece | witness | licence | result |
 |---|---|---|---|
-| 804 | MuseScore score 5857390 ("DUETTO No. 3, BWV 804.", user 7789841), from the PDMX dataset (https://zenodo.org/records/15571083, record `license` cc-zero) | CC0 (as PDMX records it) | 715/715 and 648/649 notes agree in pitch; bar 21, lower voice, 6th group, 2nd sixteenth: Mutopia G♯3, witness G3 (to settle against the Bach-Gesellschaft print); rhythm differs in bars 16-19 and the last bar's length |
-| 802, 803 | none independent found (KernScores offline on the day; IMSLP PDFs only; the copies on GitHub and Wikimedia are Mutopia's own) | | each LilyPond agrees with its own MIDI as above |
+| 804 | MuseScore score 5857390 ("DUETTO No. 3, BWV 804.", user 7789841), from the PDMX dataset (https://zenodo.org/records/15571083, record `license` cc-zero) | CC0 (as PDMX records it) | 715/715 and 648/649 notes agree in pitch; bar 21, lower voice, 6th group, 2nd sixteenth: Mutopia G♯3, witness G3 (G♮ in the print: settled below, D2174); rhythm differs in bars 16-19 and the last bar's length |
+| 802, 803 | none independent found; read whole from the print, below (D2174) (KernScores offline on the day; IMSLP PDFs only; the copies on GitHub and Wikimedia are Mutopia's own) | | each LilyPond agrees with its own MIDI as above |
 | 805 | an independent LilyPond arrangement for flute and cello (github.com/cellist/Lilypond-Sheet-Music, "Duett BWV 805"; no licence stated: a check only, never shipped) | UNCONFIRMED | about twenty pitches differ; each settled from the print below |
 
 ## BWV 805 (and 804, bar 21) read from the Bach-Gesellschaft print
@@ -63,7 +63,7 @@ LilyPond-against-MIDI agreement is measured before the corrections).
 | 90-91 | lower | E♭4 tied to E4 | E♭4 held |
 
 Mutopia kept where the print agrees with it (the arrangement differs): bars 20, 27, 32-33 (the arranger's octave),
-64, 66, 83 (the lower staff in the treble clef there), 89; and BWV 804, bar 21: G♯3 as printed.
+64, 66, 83 (the lower staff in the treble clef there), 89. (BWV 804, bar 21 was kept here by mistake as G♯3; corrected below, D2174.)
 
 ## Printed ornaments (D2071, 7 Dec 2026)
 
@@ -77,3 +77,23 @@ The data had dropped every ornament sign of the Duets; the Mutopia LilyPond file
 | 805 | 32 (31 trills, 1 mordent) | 14l 16l 18u 19u 20u 22u 23u 24u 38l 40l 46u 48u 50l 51l 52l 54l 55l 56l 69u 75l 77l 79l 80l 81l 83u 84u 85u 92l 95l 101u 103u 107u |
 
 Witnesses: (1) the Mutopia LilyPond of each Duet (Peters for 803, Bach-Gesellschaft for 802, 804, 805), which names every sign; (2) the Bach-Gesellschaft plates, Band 3 (1853), https://archive.org/download/bach-gesellschaft-ausgabe/BGA%20Band%2003.pdf, Duet 1 on PDF pp. 258-260, Duet 2 on 261-263, Duet 3 on 264-266, Duet 4 on 267-269 (printed pages 242-253): the signs and the appoggiaturas are on the plates for 803 and 805 too, checked by eye page by page (a tally, not a pixel count). Peters was not opened (IMSLP refuses automated access); the 1739 print was not reached. In 805 four signs sit on notes the BG corrections above change (bars 16, 22, 46, 48): the sign goes with the corrected note (more-bach.ts `applyFixes`). 803: the earlier dossier counted 15 signs; the file has 16. Duet 3 (804) has 3, not none as the dossier said, and Duet 1 one turn. 803's appoggiaturas are Peters' reading; the BG plates show them too.
+
+## Checked against the print (D2174, 2 January 2027)
+
+Bach-Gesellschaft Band 3 (1853), printed pp. 242-250 (the scan used for the Italian Concerto). Duets 1, 2 and 3 read whole, every note and sign of both voices.
+Duet 4, compared with its second copy before (above), was read again at bars 1-37: no difference.
+
+| piece | bar | voice, place | the typed copy | the print |
+|---|---|---|---|---|
+| 802 | 11 | lower, 6th sixteenth | C♮4 | C♯4 |
+| 802 | 30 | lower, 2nd and 3rd notes | C3, A2 | A2, G2 |
+| 802 | 71 | upper, 1st note | D♮5, struck | D♯5, tied from bar 70 |
+| 803 | 109 | lower, 4th sixteenth | E♭3 | E♮3 (as in bar 50) |
+| 804 | 15 | lower, last note | D♮3 | D♯3 (the sharp of the same bar holds) |
+| 804 | 21 | lower, last but one | G♯3 | G♮3 (printed; the second copy has it) |
+| 804 | 29 | lower, first sixteenth after the rests | D3 | B2 |
+
+In 804 the second copy had the same D♮ in bar 15 and the same D3 in bar 29: two typed copies can share a mistake, so comparing them would never have shown these.
+
+Kept against the print: 802, bar 51, lower voice, 4th sixteenth. The print has no natural there, which makes it F♯3; the parallel place (bar 9) prints the natural, and the
+sequence wants it. The game plays F♮3.

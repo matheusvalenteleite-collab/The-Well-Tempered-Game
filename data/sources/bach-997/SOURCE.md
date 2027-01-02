@@ -17,3 +17,4 @@
 - **Repeats.** Sarabande, Gigue and Double repeat written sections (with alternative endings): read unfolded (D1120), every pass played, no REPEAT.
 - **Tempo.** Editorial (the print marks 60 and 100 for the first two movements only).
 - **Checked against** nothing independent: no second source; no disagreeing bars could be listed.
+- **Reading notes** of the print's Prelude and Fuga (2 Jan 2027, unfinished, unused): `READING-NOTES.md`.

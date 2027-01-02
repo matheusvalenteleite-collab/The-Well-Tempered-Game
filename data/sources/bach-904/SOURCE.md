@@ -28,8 +28,10 @@ as bar 7 has, so the second is left out. Nothing else is changed, and no note is
 
 ## Checked against
 
-- **The print**: Bach-Gesellschaft Ausgabe, Band 36 (1890), pp. 81-87 (IMSLP scan): metres, bar counts, ornament signs, and every
-  bar where the witnesses disagree. Not a note-by-note reading of all 191 bars.
+- **The print**: Bach-Gesellschaft Ausgabe, Band 36 (1890), pp. 81-87 (IMSLP scan): metres, bar counts, ornament signs. Since D2174
+  (2 Jan 2027) every note of all 191 bars, read by eye against the page images. Two places were wrong in the typesetting and are
+  corrected: Fantasia bar 89, upper voice, third eighth, D4 (the file has C4); Fugue bar 10, alto, beats 2 and 3, G sharp (the
+  file has G natural; the print has the sharp on beat 2). The arpeggio sign at Fantasia bar 21 is not played.
 - **Itself**: Fantasia bars 1-10 return as 100-109 with the same notes, but for the two places
   above; bars 7-11 return transposed as 37-41.
 - **PDMX, 5611031** (`pdmx/`, the file used until D2084; MuseScore user "nilianofts1", CC0; second witness for the Fantasia

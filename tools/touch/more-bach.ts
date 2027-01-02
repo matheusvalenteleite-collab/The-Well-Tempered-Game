@@ -169,6 +169,8 @@ interface Spec {
   /** Dnew-imports-dec7b-2: an appoggiatura the file writes on the continuation of a tied note (no note is struck there to carry it) is left out and reported, not played (the game adds no notes). */
   dropTiedGraces?: true;
   ornFixes?: { bar: number; at: string; pitch: string; signs?: string; graces?: string[]; voice?: number }[];
+  /** D2175: an upbeat the edition leaves out, as printed: one note of one voice, `dur` of a whole note. */
+  addUpbeat?: { voice: number; pitch: string; dur: string };
   fromBar?: number;
   toBar?: number;
   page?: string;
@@ -352,6 +354,140 @@ const AOF: Spec[] = [
   ),
 ];
 
+/**
+ * D2175: the Musical Offering read against the Bach-Gesellschaft's print (BG 31.2, 1885): what the files have wrong, put as printed
+ * (data/sources/musical-offering/SOURCE.md lists every place). `n` places in thirty-seconds of a whole note. No note is added that the print lacks.
+ */
+type Fixes = NonNullable<Spec["fixes"]>;
+type OrnFixes = NonNullable<Spec["ornFixes"]>;
+const moTo = (voice: number, bar: number, n: number, from: string, to: string): Fixes[number] => ({ voice, bar, at: `${n}/32`, from, to });
+const moLen = (voice: number, bar: number, n: number, from: string, len: number): Fixes[number] => ({ voice, bar, at: `${n}/32`, from, length: `${len}/32` });
+const moStart = (voice: number, bar: number, n: number, from: string, start: number): Fixes[number] => ({ voice, bar, at: `${n}/32`, from, start: `${start}/32` });
+const moAdd = (voice: number, bar: number, n: number, add: string, dur: number): Fixes[number] => ({ voice, bar, at: `${n}/32`, add, dur: `${dur}/32` });
+const moOut = (voice: number, bar: number, n: number, pitch: string): Fixes[number] => ({ voice, bar, at: `${n}/32`, until: `${n + 0.5}/32`, pitch, remove: true });
+const moTie = (voice: number, bar: number, n: number, from: string): Fixes[number] => ({ voice, bar, at: `${n}/32`, from, tie: true });
+const moSign = (voice: number, bar: number, n: number, pitch: string, signs: string): OrnFixes[number] => ({ voice, bar, at: `${n}/32`, pitch, signs });
+const moGrace = (voice: number, bar: number, n: number, pitch: string, grace: string): OrnFixes[number] => ({ voice, bar, at: `${n}/32`, pitch, graces: [`Q${grace}`] });
+/** A note the file writes twice over (two layers at one pitch), once. */
+const moOnce = (voice: number, bar: number, n: number, pitch: string, len: number): Fixes => [moOut(voice, bar, n, pitch), moAdd(voice, bar, n, pitch, len)];
+// D2179: BWV 536 as the Bach-Gesellschaft print (Band 15) has it; every place in data/sources/bach-536/SOURCE.md.
+const BWV536_PRELUDE: Pick<Spec, "fixes" | "ornFixes"> = {
+  fixes: [moOut(1, 30, 22, "D5"), moOut(1, 30, 28, "D5"), { ...moAdd(1, 30, 22, "E5", 2), chord: true }, { ...moAdd(1, 30, 24, "D5", 6), chord: true }, { ...moAdd(1, 30, 30, "D5", 2), chord: true }],
+};
+const BWV536_FUGUE: Pick<Spec, "fixes" | "ornFixes"> = {
+  fixes: [moTo(2, 29, 0, "D3", "F#3"), moTo(2, 177, 0, "E3", "E4")],
+  ornFixes: [moSign(0, 88, 8, "A4", "W"), moSign(0, 96, 16, "E#4", "T"), moSign(2, 96, 8, "G#3", "T"), moSign(0, 114, 8, "E5", "W")],
+};
+// The old print alone differs at these places, against Rodrigues's edition and the game's file, which agree, so the game's notes stay
+// (Sapp's typed copy, made from that print, has its bass in the first Allegro):
+// Fuga canonica bar 15 (bass), first Allegro bars 134 and 136 (bass, flute), last Allegro bars 9 (bass) and 82 (violin). See SOURCE.md.
+const MO_PRINT: Record<string, Pick<Spec, "fixes" | "ornFixes" | "addUpbeat">> = {
+  "bwv1079-ric3": { ornFixes: [moSign(0, 8, 16, "D5", "T"), moSign(2, 102, 16, "D3", "T"), moGrace(0, 185, 0, "C5", "B4"), moGrace(1, 185, 0, "E4", "F4")] },
+  "bwv1079-ric6": { fixes: [moTie(5, 99, 0, "D3")] },
+  // The bass's opening note at the two returns; the last round's upper voice as in the other two; its E natural.
+  "bwv1079-3d": {
+    fixes: [
+      ...[25, 33].map((b) => moAdd(2, b, 0, "Eb3", 6)),
+      moLen(0, 36, 8, "D5", 10),
+      moAdd(0, 36, 18, "G5", 2),
+      ...[4, 20, 36].map((b) => moTo(0, b, 22, "Eb5", "E5")),
+      ...[10, 26].map((b) => moTo(0, b, 20, "Eb5", "E5")),
+    ],
+  },
+  // Two trills the file adds (bars 46 and 56), not printed.
+  "bwv1079-4": { fixes: [moTo(2, 72, 0, "Eb2", "E2")], ornFixes: [moSign(1, 46, 16, "G4", ""), moSign(0, 56, 16, "D5", "")] },
+  // The theme's three small notes before its trilled D, read as one long trill.
+  "bwv1079-2": {
+    fixes: [5, 10].flatMap((b) => [moLen(1, b, 21, "D4", 1), moAdd(1, b, 22, "C4", 1), moAdd(1, b, 23, "D4", 1), moAdd(1, b, 24, "D4", 8)]),
+    ornFixes: [5, 10].flatMap((b) => [moSign(1, b, 21, "D4", ""), moSign(1, b, 24, "D4", "T")]),
+  },
+  "bwv1079-9": { fixes: [moTo(0, 23, 28, "Bb4", "B4"), moTo(0, 53, 28, "Bb4", "B4")] },
+  "bwv1079-6": { fixes: [moTo(0, 15, 0, "F#3", "F3"), moTo(0, 30, 0, "F#3", "F3"), moTo(1, 17, 16, "Ab3", "A3"), moTo(1, 32, 16, "Ab3", "A3")] },
+  "bwv1079-8a": {
+    fixes: [
+      moTo(2, 5, 8, "F3", "F#3"),
+      { voice: 0, bar: 5, at: "8/32", from: "Eb5", strike: true },
+      { voice: 1, bar: 5, at: "8/32", from: "C5", strike: true },
+      // Three small notes from below, then the long note with its shake (the sign D): the third was read into the trill's own first note.
+      ...([[0, 17, "C5", "Db5"], [1, 19, "D5", "Eb5"], [1, 25, "Eb5", "F5"], [0, 26, "A4", "Bb4"]] as [number, number, string, string][]).flatMap(([v, b, small, main]) => [moOut(v, b, 8, small), moStart(v, b, 9, main, 8)]),
+      moOut(1, 27, 16, "D4"),
+      moLen(1, 27, 8, "Eb4", 14),
+      ...([[0, 28, "Bb4", "A4"], [1, 28, "G5", "F#5"], [0, 42, "C5", "B4"], [1, 42, "Eb4", "D4"]] as [number, number, string, string][]).flatMap(([v, b, long, main]) => [moLen(v, b, 8, long, 8), moStart(v, b, 17, main, 16)]),
+      moLen(0, 38, 8, "E5", 12),
+      ...moOnce(1, 1, 20, "C5", 4),
+      ...moOnce(0, 17, 20, "C5", 4),
+      ...moOnce(1, 19, 20, "D5", 4),
+      ...moOnce(1, 23, 0, "G4", 12),
+    ],
+    ornFixes: [
+      moGrace(2, 5, 8, "F#3", "G3"),
+      moSign(0, 5, 7, "Eb5", ""),
+      moSign(0, 5, 8, "Eb5", "T"),
+      moSign(1, 5, 7, "C5", ""),
+      moSign(1, 5, 8, "C5", "T"),
+      moSign(0, 17, 8, "Db5", "D"),
+      moSign(1, 19, 8, "Eb5", "D"),
+      moSign(1, 25, 8, "F5", "D"),
+      moSign(0, 26, 8, "Bb4", "D"),
+      moGrace(0, 40, 8, "D5", "Eb5"),
+      moGrace(0, 41, 8, "B4", "C5"),
+    ],
+  },
+  "bwv1079-8b": {
+    fixes: [
+      // Bars 11-88 come again as 172-249.
+      ...[0, 161].flatMap((o) => [moTo(0, 44 + o, 12, "Ab4", "A4"), moLen(2, 72 + o, 8, "Eb3", 12)]),
+      moTo(1, 127, 14, "Ab4", "A4"),
+      moTo(1, 128, 0, "Ab4", "A4"),
+      moTo(1, 128, 12, "Ab4", "A4"),
+      moStart(0, 155, 6, "F5", 8),
+      moAdd(0, 155, 6, "G5", 1),
+      moAdd(0, 155, 7, "F5", 1),
+      moTo(0, 155, 14, "F5", "Eb5"),
+      moStart(1, 156, 6, "F4", 8),
+      moTo(1, 156, 0, "G4", "Ab4"),
+      moAdd(1, 156, 6, "G4", 1),
+      moAdd(1, 156, 7, "F4", 1),
+      moOut(1, 167, 0, "Ab4"),
+      moStart(1, 167, 4, "G4", 0),
+    ],
+    ornFixes: [
+      ...[0, 161].flatMap((o) => [moGrace(1, 57 + o, 0, "G4", "Ab4"), moGrace(0, 58 + o, 0, "Ab4", "Bb4"), moGrace(0, 64 + o, 0, "Ab4", "Bb4"), moGrace(0, 74 + o, 0, "G4", "Ab4")]),
+      moGrace(0, 158, 0, "Eb4", "F4"),
+      moSign(1, 156, 0, "Ab4", "T"),
+      moGrace(1, 167, 0, "G4", "Ab4"),
+      ...([[0, 126, "C5", "Bb4"], [0, 128, "F5", "Eb5"], [0, 130, "Bb5", "Ab5"], [0, 132, "Eb6", "Db6"], [1, 134, "Eb5", "Db5"], [0, 135, "Ab5", "G5"]] as [number, number, string, string][]).flatMap(([v, b, a, c]) => [moSign(v, b, 0, a, "T"), moSign(v, b, 8, c, "T")]),
+    ],
+    addUpbeat: { voice: 1, pitch: "G4", dur: "1/8" },
+  },
+  "bwv1079-8c": {
+    fixes: [
+      moTo(0, 7, 20, "Db5", "D5"),
+      moTo(1, 7, 24, "F#4", "G4"),
+      // The runs' last three notes: two sixty-fourths and a thirty-second, one of them lost in the file.
+      ...([[0, 6, 30, "A4", "Bb4"], [1, 6, 14, "E4", "F4"], [0, 23, 14, "A4", "Bb4"], [1, 23, 30, "D4", "Eb4"]] as [number, number, number, string, string][]).flatMap(([v, b, n, a, c]) => [moLen(v, b, n, a, 0.5), moAdd(v, b, n + 0.5, c, 0.5)]),
+      moOut(1, 23, 16, "Eb4"),
+      moStart(1, 23, 17, "B4", 16),
+    ],
+    ornFixes: [moGrace(1, 23, 16, "B4", "Eb4")],
+  },
+  "bwv1079-8d": {
+    fixes: [
+      ...([[0, 14, "E5", "Eb5"], [1, 28, "A4", "Ab4"], [1, 58, "G5", "Gb5"], [0, 74, "D5", "Db5"]] as [number, number, string, string][]).flatMap(([v, b, a, c]) => [moLen(v, b, 0, a, 12), moStart(v, b, 13, c, 12)]),
+      moTie(2, 50, 4, "Ab3"),
+      moLen(0, 66, 12, "Bb4", 14),
+      moStart(0, 67, 4, "Db5", 2),
+      moLen(0, 67, 2, "Db5", 2),
+      moAdd(0, 67, 4, "C5", 2),
+      moOut(1, 77, 0, "Bb3"),
+      moStart(1, 77, 4, "Ab3", 0),
+      moOut(0, 101, 16, "Ab4"),
+      moStart(0, 101, 18, "Ab4", 16),
+      moTie(2, 102, 12, "C3"),
+    ],
+    ornFixes: [moGrace(1, 77, 0, "Ab3", "Bb3")],
+  },
+};
 const MO: Spec[] = [
   {
     id: "bwv1079-ric3",
@@ -369,6 +505,7 @@ const MO: Spec[] = [
     voiceNames: THREE,
     entries: true,
     credit: AOF_CREDIT,
+    ...MO_PRINT["bwv1079-ric3"],
   },
   {
     id: "bwv1079-ric6",
@@ -386,6 +523,7 @@ const MO: Spec[] = [
     voiceNames: ["Soprano", "Mezzo", "Alto", "Tenor", "Baritone", "Bass"],
     entries: true,
     credit: AOF_CREDIT,
+    ...MO_PRINT["bwv1079-ric6"],
   },
 ];
 
@@ -411,6 +549,7 @@ const moPiece = (o: Partial<Spec> & Pick<Spec, "id" | "number" | "title" | "shor
   keepOrnaments: true,
   entries: false,
   credit: MO_PDMX,
+  ...MO_PRINT[o.id],
   ...o,
 });
 /**
@@ -674,9 +813,22 @@ const VOCAL: Spec[] = [
 /**
  * D751: the Four Duets of Clavier-Übung III, BWV 802-805 (data/sources/bach-duets/SOURCE.md): two voices,
  * fugal (entries found). BWV 804's file as fetched leaves its \paper block open: read from a copy closed.
- * BWV 805 is held until its Mutopia notes are checked against the Bach-Gesellschaft print (a second
- * edition disagrees in about twenty places).
+ * All four corrected from the Bach-Gesellschaft print (Band 3, 1853, pp. 242-253): Duet 4 by D751, the others by D2174
+ * (Duets 1, 2 and 3 read whole; the bars and notes are in SOURCE.md).
  */
+const DUET1_FIXES: NonNullable<Spec["fixes"]> = [
+  { voice: 1, bar: 11, at: "5/16", from: "C4", to: "C#4" },
+  { voice: 1, bar: 30, at: "1/32", from: "C3", to: "A2" },
+  { voice: 1, bar: 30, at: "1/16", from: "A2", to: "G2" },
+  { voice: 0, bar: 71, at: "0", from: "D5", to: "D#5" },
+  { voice: 0, bar: 71, at: "0", from: "D#5", tie: true },
+];
+const DUET2_FIXES: NonNullable<Spec["fixes"]> = [{ voice: 1, bar: 109, at: "3/16", from: "Eb3", to: "E3" }];
+const DUET3_FIXES: NonNullable<Spec["fixes"]> = [
+  { voice: 1, bar: 15, at: "23/16", from: "D3", to: "D#3" },
+  { voice: 1, bar: 21, at: "11/8", from: "G#3", to: "G3" },
+  { voice: 1, bar: 29, at: "19/16", from: "D3", to: "B2" },
+];
 const DUET4_FIXES: NonNullable<Spec["fixes"]> = [
   { voice: 1, bar: 16, nth: 1, to: "D#4" },
   { voice: 1, bar: 19, nth: 5, to: "C#3" },
@@ -695,9 +847,9 @@ const DUET4_FIXES: NonNullable<Spec["fixes"]> = [
 const DUET_GILLIS = "MUTOPIA PROJECT · TYPESET BY H. GILLIS FROM THE BACH-GESELLSCHAFT EDITION";
 const DUETS: Spec[] = (
   [
-    [1, "e", 1596, "Bach-Duet1.ly", "Bach-Duet1.mid", `${DUET_GILLIS} · CC BY-SA 3.0`],
-    [2, "F", 360, "duetto.ly", "duetto.mid", "MUTOPIA PROJECT · TYPESET BY VIT REICHEL FROM EDITION PETERS · PUBLIC DOMAIN"],
-    [3, "G", 1597, "Bach-Duet3.closed.ly", "Bach-Duet3.mid", `${DUET_GILLIS} · PUBLIC DOMAIN`],
+    [1, "e", 1596, "Bach-Duet1.ly", "Bach-Duet1.mid", `${DUET_GILLIS}, CORRECTED FROM THE BACH-GESELLSCHAFT PRINT · CC BY-SA 3.0`],
+    [2, "F", 360, "duetto.ly", "duetto.mid", "MUTOPIA PROJECT · TYPESET BY VIT REICHEL FROM EDITION PETERS, CORRECTED FROM THE BACH-GESELLSCHAFT PRINT · PUBLIC DOMAIN"],
+    [3, "G", 1597, "Bach-Duet3.closed.ly", "Bach-Duet3.mid", `${DUET_GILLIS}, CORRECTED FROM THE BACH-GESELLSCHAFT PRINT · PUBLIC DOMAIN`],
     [4, "a", 1598, "Bach-Duet4.ly", "Bach-Duet4.mid", `${DUET_GILLIS}, CORRECTED FROM THE BACH-GESELLSCHAFT PRINT · PUBLIC DOMAIN`],
   ] as const
 ).map(([n, key, mutopia, ly, mid, credit]): Spec => ({
@@ -720,7 +872,8 @@ const DUETS: Spec[] = (
   // D751: Duet 1's subject is the upper voice's opening run and its turn (15 notes), answered by the lower at bar 7.
   ...(n === 1 ? { theme: { subject: [0, 1, 15] as [number, number, number], answer: [1, 7, 15] as [number, number, number] } } : {}),
   // D751: Duet 4's twelve corrections, each read from the Bach-Gesellschaft print (Band 3, 1853, pp. 251-253; SOURCE.md).
-  ...(n === 4 ? { fixes: DUET4_FIXES } : {}),
+  // D2174: Duets 1-3 likewise (pp. 242-250).
+  fixes: { 1: DUET1_FIXES, 2: DUET2_FIXES, 3: DUET3_FIXES, 4: DUET4_FIXES }[n],
   credit,
 }));
 
@@ -1242,9 +1395,61 @@ const GOLDBERG: Spec[] = [
  * D1590: the ITALIAN CONCERTO, BWV 971, all three movements: the first piece added by the /add-piece skill (.claude/skills/add-piece/SKILL.md; developer MORE tab only).
  * Mutopia 1826 (Boris Dušek and Jay Anderson, from the Bach-Gesellschaft, Band 3, 1853; CC BY-SA 3.0; data/sources/bach-971/SOURCE.md), read as printed; its
  * own MIDI (made from the same LilyPond) lines up the ticks and is no second witness. The print marks no tempo for the first movement (the word is the usual
- * title, in brackets); its repeats: none (the LilyPond has no \repeat volta). PROVISIONAL UNTIL THE ORNAMENT CHECK AND A SECOND WITNESS: the credit says so.
+ * title, in brackets); its repeats: none (the LilyPond has no \repeat volta). Compared with a second copy and corrected, signs included, from the Bach-Gesellschaft print (D2174).
  */
 const BWV971_MOVEMENTS: readonly (readonly [name: string, meterNote: string, mid: string])[] = [["[Allegro]", "2/4", "piano.mid"], ["Andante", "3/4", "piano-1.mid"], ["Presto", "2/2", "piano-2.mid"]];
+/**
+ * D2174: the Italian Concerto read whole against the Bach-Gesellschaft print (Band 3, 1853, printed pp. 139-153): where the Mutopia file has another note, another length or a
+ * missing one, the print's reading (data/sources/bach-971/SOURCE.md lists them). Voice 0 is the right hand, 1 the left. The signs the file lacks: `BWV971_ORN`.
+ */
+const BWV971_FIXES: NonNullable<Spec["fixes"]>[] = [
+  [
+    { voice: 0, bar: 16, at: "7/16", from: "Bb4", to: "C5" },
+    { voice: 1, bar: 52, at: "0", until: "1/16", pitch: "G2", remove: true }, // one C3 with two stems
+    { voice: 0, bar: 72, at: "0", from: "F4", to: "G4" },
+    { voice: 1, bar: 96, at: "0", from: "E4", length: "1/16" },
+    { voice: 0, bar: 178, at: "7/16", from: "Bb4", to: "C5" },
+  ],
+  [
+    { voice: 1, bar: 6, at: "5/8", from: "C4", to: "C#4" },
+    { voice: 1, bar: 9, at: "1/8", from: "E3", to: "C3" },
+    { voice: 1, bar: 9, at: "1/4", from: "E3", to: "C3" },
+    { voice: 0, bar: 17, at: "1/2", from: "F5", strike: true }, // the shake stands on the tied F's second half: it begins there (as D1121)
+    { voice: 0, bar: 20, at: "1/16", from: "C5", to: "A4" },
+    { voice: 0, bar: 26, at: "11/16", from: "D4", to: "F4" },
+    { voice: 1, bar: 30, at: "5/8", from: "C4", to: "C#4" },
+    { voice: 0, bar: 32, at: "1/2", from: "G5", tie: true },
+    ...["17/32", "19/32", "21/32", "23/32"].map((at) => ({ voice: 0, bar: 34, at, from: "E5", to: "Eb5" })),
+    ...["19/32", "23/32"].map((at) => ({ voice: 0, bar: 36, at, from: "F4", to: "F#4" })),
+    ...["5/16", "7/16"].map((at) => ({ voice: 0, bar: 37, at, from: "C5", to: "C#5" })),
+    { voice: 0, bar: 46, at: "5/32", from: "F4", to: "D4" },
+    { voice: 0, bar: 48, at: "0", from: "C#5", to: "G#4" },
+  ],
+  [
+    { voice: 0, bar: 22, at: "3/8", from: "F4", to: "G4" },
+    ...[69, 70, 71, 72].map((bar) => ({ voice: 0, bar, at: "7/8", add: "C5", dur: "1/8", chord: true as const })),
+    { voice: 0, bar: 75, at: "3/4", add: "B4", dur: "1/4", chord: true },
+    { voice: 0, bar: 103, at: "3/4", from: "C5", to: "C#5" },
+    { voice: 0, bar: 110, at: "0", from: "C6", to: "A5" },
+    { voice: 0, bar: 137, at: "3/4", from: "A5", to: "C6" },
+    { voice: 1, bar: 139, at: "1/2", from: "G3", to: "G#3" },
+    { voice: 0, bar: 149, at: "3/4", add: "G#4", dur: "1/4", chord: true },
+    { voice: 0, bar: 153, at: "0", add: "F4", dur: "1/8", chord: true },
+    { voice: 0, bar: 191, at: "0", until: "1/8", pitch: "F5", remove: true },
+  ],
+];
+const BWV971_ORN: NonNullable<Spec["ornFixes"]>[] = [
+  // The print's long shake opening with a hook from below (Doppelt-Cadence); the file has a plain trill. The one in II, bar 17, is hooked from above.
+  [112, 116, 135, 137].map((bar) => ({ bar, at: "0", pitch: bar === 112 ? "D5" : bar === 116 ? "C5" : "Bb4", signs: "D" })),
+  [
+    { bar: 17, at: "1/2", pitch: "F5", signs: "U" },
+    { bar: 17, at: "1/2", pitch: "Bb3", signs: "W" },
+  ],
+  [
+    { bar: 105, at: "3/4", pitch: "F#4", signs: "M" },
+    { bar: 117, at: "3/4", pitch: "F#4", signs: "M" },
+  ],
+];
 const ITALIAN_CONCERTO: Spec[] = BWV971_MOVEMENTS.map(([name, , mid], i): Spec => ({
   id: `bwv971-${i + 1}`,
   collection: "keyboard",
@@ -1263,7 +1468,10 @@ const ITALIAN_CONCERTO: Spec[] = BWV971_MOVEMENTS.map(([name, , mid], i): Spec =
   voiceNames: TWO_HANDS,
   entries: false,
   keepOrnaments: true,
-  credit: "MUTOPIA PROJECT · TYPESET BY BORIS DUŠEK AND JAY ANDERSON FROM THE BACH-GESELLSCHAFT EDITION (1853) · CC BY-SA 3.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  bandOrnaments: true,
+  fixes: BWV971_FIXES[i],
+  ornFixes: BWV971_ORN[i],
+  credit: "MUTOPIA PROJECT · TYPESET BY BORIS DUŠEK AND JAY ANDERSON FROM THE BACH-GESELLSCHAFT EDITION (1853), CORRECTED FROM THE BACH-GESELLSCHAFT PRINT · CC BY-SA 3.0",
 }));
 
 /**
@@ -2772,6 +2980,10 @@ const PASSACAGLIA: Spec[] = [
     voiceNames: ["Soprano", "Alto", "Tenor", "Bass"],
     entries: true,
     keepOrnaments: true,
+    // D2176: where the old print (Bach-Gesellschaft, Band 15) and the second typed copy correct the file: the left hand's C under its
+    // E flat, the two long trills of bars 269-270 (the file writes them in a way the reader passes over; the upper one is the alto's), and the left hand's tied F.
+    fixes: [moTo(2, 24, 0, "Eb3", "C3"), { voice: 0, bar: 269, at: "0", until: "1/32", pitch: "Ab4", toVoice: 1 }, moTie(2, 271, 0, "F3")],
+    ornFixes: [moSign(1, 269, 0, "Ab4", "T"), moSign(2, 269, 0, "F3", "T")],
     defaultVoice: 0,
     credit: "MUTOPIA PROJECT · TYPESET BY URS METZGER FROM EDITION PETERS 8656 · PUBLIC DOMAIN",
   },
@@ -3184,26 +3396,15 @@ const BWV537_FIXES: NonNullable<Spec["fixes"]> = [
   { voice: 2, bar: 31, at: q(2), from: "E3", to: "Eb3" },
   { voice: 2, bar: 33, at: q(2), from: "G#3", to: "G3" },
   { voice: 1, bar: 40, at: q(2.5), from: "G#4", to: "A4" },
-  { voice: 1, bar: 64, at: q(2), from: "A4", to: "Bb4" },
-  { voice: 1, bar: 64, at: q(3), from: "A4", to: "C5" },
-  // the three high notes after it are strays (the left hand's line E♭4 D4 C4 B♭3 A3 is the tenor's)
-  { voice: 1, bar: 64, at: q(3.5), until: q(5), remove: true },
   { voice: 0, bar: 90, at: q(1.5), from: "B4", to: "Bb4" },
   { voice: 3, bar: 114, at: q(4), from: "B2", to: "Bb2" },
-  { voice: 0, bar: 121, at: q(1.5), from: "Eb5", to: "F5" },
-  { voice: 0, bar: 121, at: q(2), from: "D5", to: "Eb5" },
-  { voice: 0, bar: 121, at: q(2.5), from: "C5", to: "D5" },
-  { voice: 0, bar: 121, at: q(3), from: "D5", to: "Eb5" },
+  // D2177: the corrections once made in bars 64 and 121 were misreadings: the file and the Bach-Gesellschaft agree there (and the sequence does too).
 ];
 // D1155: BWV 543's fugue (6/8; NBA-CHECK's bars as numbered from the fugue's first, beats in quarters).
 const BWV543_FIXES: NonNullable<Spec["fixes"]> = [
   // Notes a step or a third off.
   { voice: 0, bar: 19, at: q(2), from: "E5", to: "C5" },
   { voice: 0, bar: 19, at: q(2.25), from: "F5", to: "D5" },
-  { voice: 2, bar: 19, at: q(2.5), from: "C4", to: "D4" },
-  { voice: 2, bar: 19, at: q(2.75), from: "B3", to: "C4" },
-  { voice: 2, bar: 19, at: q(3), from: "C4", to: "D4" },
-  { voice: 2, bar: 19, at: q(3.75), from: "C4", to: "D4" },
   { voice: 1, bar: 19, at: q(3.75), from: "B4", to: "A4" },
   // Bar 26: the alto strikes E4 on the downbeat (a semiquaver); bar 27: its E4 tied over from bar 26.
   { voice: 1, bar: 26, at: q(1), from: "E4", strike: true },
@@ -3223,11 +3424,11 @@ const BWV543_FIXES: NonNullable<Spec["fixes"]> = [
   { voice: 0, bar: 87, at: q(3.75), from: "B4", to: "A4" },
   { voice: 0, bar: 109, at: q(1.25), from: "C5", to: "A4" },
   { voice: 1, bar: 121, at: q(3.5), from: "D4", to: "E4" },
-  { voice: 2, bar: 122, at: q(1), from: "D3", length: "3/8", to: "F3" },
+  { voice: 2, bar: 122, at: q(1), from: "D3", length: "1/2", to: "F3" },
   { voice: 3, bar: 122, at: q(3.75), from: "G2", to: "A2" },
   { voice: 1, bar: 132, at: q(1.5), from: "G4", to: "E4" },
   { voice: 0, bar: 135, at: q(3), from: "F5", to: "E5" },
-  { voice: 2, bar: 135, at: q(3.75), from: "G#3", to: "D3" },
+  { voice: 2, bar: 135, at: q(3.75), from: "G#3", to: "E3" },
   { voice: 0, bar: 136, at: q(2.5), from: "C#5", to: "C5" },
   { voice: 0, bar: 136, at: q(3), from: "F5", to: "F#5" },
   { voice: 0, bar: 136, at: q(3.5), from: "C#5", to: "C5" },
@@ -3237,13 +3438,11 @@ const BWV543_FIXES: NonNullable<Spec["fixes"]> = [
   { voice: 2, bar: 51, at: q(1.5), until: q(1.75), pitch: "B3", remove: true },
   { voice: 1, bar: 51, at: q(1.75), until: q(2), pitch: "D#4", remove: true },
   ...[63, 64, 65].map((bar) => ({ voice: 2, bar, at: q(3.5), until: q(3.75), pitch: "B3", remove: true as const })),
-  ...([[66, "G4"], [67, "A4"], [68, "B4"]] as const).flatMap(([bar, next]) => [
-    { voice: 1, bar, at: q(3.5), until: q(3.75), pitch: "D4", remove: true as const },
-    { voice: 1, bar, at: q(3.75), from: next, start: q(3.5) },
-  ]),
+  ...[66, 67, 68].map((bar) => ({ voice: 1, bar, at: q(3.5), until: q(3.75), pitch: "D4", remove: true as const })),
   { voice: 2, bar: 83, at: q(3), until: q(3.25), pitch: "Bb3", remove: true },
   { voice: 2, bar: 84, at: q(3), until: q(3.25), pitch: "B3", remove: true },
   { voice: 1, bar: 85, at: q(3), from: "D4", tie: true },
+  moLen(1, 85, 0, "D4", 16),
   ...[91, 92, 93].flatMap((bar) => [
     { voice: 2, bar, at: q(1.25), until: q(1.5), pitch: "B3", remove: true as const },
     { voice: 1, bar, at: q(1.5), until: q(1.75), pitch: "D4", remove: true as const },
@@ -3252,13 +3451,16 @@ const BWV543_FIXES: NonNullable<Spec["fixes"]> = [
   ]),
   { voice: 2, bar: 94, at: q(1.25), until: q(1.5), pitch: "B3", remove: true },
   ...[114, 120, 121].map((bar) => ({ voice: 1, bar, at: q(1.5), until: q(1.75), pitch: "D4", remove: true as const })),
-  // Bar 69: the soprano's C5 held to 1.75 (the file's E5 tied in from bar 68 instead), then E5 D5 C5 B4 A4 B4 half a beat later than the file has them.
-  { voice: 0, bar: 68, at: q(2.5), from: "E5", length: "3/8" },
+  // Bar 69: the soprano's E5 tied in from bar 68 (a dotted eighth in all), then E5 D5 C5 B4 A4, then B4 held into bar 70 (D2177).
+  moLen(0, 68, 12, "E5", 18),
   ...([[2.5, "B4"], [2.25, "A4"], [2, "B4"], [1.75, "C5"], [1.5, "D5"], [1.25, "E5"]] as const).flatMap(([b, pitch]) => [
     { voice: 0, bar: 69, at: q(b), from: pitch, length: "3/16" },
     { voice: 0, bar: 69, at: q(b), from: pitch, start: q(b + 0.5) },
   ]),
-  { voice: 0, bar: 69, at: q(1), add: "C5", dur: "3/16" },
+  moLen(0, 69, 16, "B4", 14),
+  // Read against the Bach-Gesellschaft's print (D2177).
+  moOut(2, 115, 4, "B3"),
+  moTo(2, 123, 16, "G3", "G#3"),
   // Bar 150: from 2.5 three sextuplet groups (six notes to an eighth: G♯3 B3 E4 D♯4 B4 F4), not thirty-seconds spilling into the last bar; the
   // file's B3s beside each group's E4 are not printed.
   ...[0, 1, 2].map((g) => ({ voice: 2, bar: 150, at: q(2.75 + 0.75 * g), until: q(2.875 + 0.75 * g), pitch: "B3", remove: true as const })),
@@ -3374,6 +3576,8 @@ const ORGAN_FUGUES: Spec[] = [
     keepOrnaments: true,
     // D1155: the print's trill over bar 77's long G5 (NBA-CHECK), which Mutopia lacks.
     ornFixes: [{ bar: 77, at: "0", pitch: "G5", signs: "T" }],
+    // D2177: the old print's C4 in the tenor at bar 86, which Mutopia lacks (its B♭ is a crotchet), and the alto's G♯ of bar 41.
+    fixes: [moLen(2, 86, 0, "Bb3", 8), moAdd(2, 86, 12, "C4", 4), moTo(1, 41, 28, "Ab4", "G#4")],
     voiceNames: ["Soprano", "Alto", "Tenor", "Pedal"],
     entries: true,
     defaultVoice: 0,
@@ -3462,6 +3666,8 @@ const ORGAN_FUGUES: Spec[] = [
       { bar: 27, at: q(4), pitch: "D3", signs: "M" },
       { bar: 65, at: q(3), pitch: "D4", signs: "M" },
     ],
+    // D2177: the subject's entry in C minor begins on C5, as its plan requires: the Bach-Gesellschaft's text, its list of variants (none here among 17 sources) and the two other files.
+    fixes: [moTo(0, 50, 16, "A4", "C5")],
     voiceNames: ["Soprano", "Alto", "Tenor", "Pedal"],
     entries: true,
     defaultVoice: 0,
@@ -3537,7 +3743,8 @@ const ORGAN_FUGUES: Spec[] = [
     entries: false,
     defaultVoice: 0,
     playable: [0, 1, 2],
-    credit: "MUTOPIA PROJECT · TYPESET BY GÉRARD GRÉCO FROM THE BACH-GESELLSCHAFT EDITION · CC BY-SA 3.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+    ...BWV536_PRELUDE,
+    credit: "MUTOPIA PROJECT · TYPESET BY GÉRARD GRÉCO FROM THE BACH-GESELLSCHAFT EDITION, CORRECTED FROM IT · CC BY-SA 3.0",
   },
   {
     id: "bwv536-2",
@@ -3559,7 +3766,8 @@ const ORGAN_FUGUES: Spec[] = [
     entries: false,
     defaultVoice: 0,
     playable: [0, 1, 2],
-    credit: "MUTOPIA PROJECT · TYPESET BY GÉRARD GRÉCO FROM THE BACH-GESELLSCHAFT EDITION · CC BY-SA 3.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+    ...BWV536_FUGUE,
+    credit: "MUTOPIA PROJECT · TYPESET BY GÉRARD GRÉCO FROM THE BACH-GESELLSCHAFT EDITION, CORRECTED FROM IT · CC BY-SA 3.0",
   },
   {
     id: "bwv565",
@@ -3669,7 +3877,7 @@ const CU3_CANTUS: Spec[] = [
  */
 const BWV904_BASE = {
   collection: "keyboard" as const, key: "a", dir: "bach-904", mutopia: 0, page: "https://github.com/madrisan/open-scores", lyDir: "open-scores/parts", score: 0, keepOrnaments: true as const,
-  credit: "OPEN-SCORES · TYPESET BY DAVIDE MADRISAN (2022-2024) FROM THE BACH-GESELLSCHAFT EDITION (BAND 36, 1890) · CC BY-NC-SA 4.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
+  credit: "OPEN-SCORES · TYPESET BY DAVIDE MADRISAN (2022-2024) FROM THE BACH-GESELLSCHAFT EDITION (BAND 36, 1890) · CORRECTED FROM THE SAME PRINT · CC BY-NC-SA 4.0 · PROVISIONAL UNTIL ORNAMENT CHECK",
 };
 const BWV904: Spec[] = [
   {
@@ -3678,12 +3886,14 @@ const BWV904: Spec[] = [
     lyVoices: ["one", "two|three|upper:1|upper:2", "four|lower:1|lower:2", "five"],
     voiceNames: ["Upper", "Upper inner", "Lower inner", "Bass"],
     fixes: [{ voice: 2, bar: 5, at: "0", add: "E3", dur: "1/2", chord: true }, { voice: 2, bar: 5, at: "1/2", add: "E3", dur: "1/2", chord: true },
-      { voice: 0, bar: 106, at: "0", until: "1/4", pitch: "D5", remove: true, chord: true } /* a stem trick of the typesetting: the print holds this D from bar 105, in the inner voice; bar 7 has it so */],
+      { voice: 0, bar: 106, at: "0", until: "1/4", pitch: "D5", remove: true, chord: true } /* a stem trick of the typesetting: the print holds this D from bar 105, in the inner voice; bar 7 has it so */,
+      { voice: 0, bar: 89, at: "1/4", from: "C4", to: "D4" } /* D2174: the print */],
   },
   {
     ...BWV904_BASE, id: "bwv904-2", number: 210.5, title: "Fugue in A minor, BWV 904", short: "FUGUE A MINOR (904)", bwv: "904/2",
     ly: "fantasie-und-fuge-BWV904-2-fuge.ly", entries: true,
     lyVoices: ["one", "two", "three", "four"], voiceNames: ["Soprano", "Alto", "Tenor", "Bass"],
+    fixes: [{ voice: 1, bar: 10, at: "6/16", from: "G4", to: "G#4" }, { voice: 1, bar: 10, at: "10/16", from: "G4", to: "G#4" }], // D2174: the print's sharp, missing in the typesetting
   },
 ];
 
@@ -4144,11 +4354,38 @@ const opPiece = (o: Partial<Spec> & Pick<Spec, "id" | "number" | "title" | "shor
   playable: [0, 1, 2],
   ...o,
 });
+/**
+ * D2178: the Toccata and Fugue in F read whole against the Bach-Gesellschaft's print (Band 15): the typed copy's wrong notes, put as printed
+ * (data/sources/bach-540/SOURCE.md lists every place). `n` places in thirty-seconds of a whole note.
+ */
+const BWV540_TOCCATA: Pick<Spec, "fixes" | "ornFixes"> = {
+  fixes: [
+    moTo(0, 14, 6, "G4", "F4"), moTo(2, 16, 6, "G3", "F3"), moTo(2, 27, 6, "G3", "F3"), moTo(2, 48, 6, "D3", "C3"), moTo(2, 107, 6, "D3", "C3"),
+    moTo(0, 109, 6, "D4", "C4"), moTo(0, 112, 10, "D4", "A3"), moOut(2, 112, 10, "A3"), moTo(0, 117, 0, "D4", "C4"), moTo(2, 117, 0, "C4", "E3"),
+    moTo(2, 120, 6, "F3", "E3"), moTo(2, 120, 8, "G3", "F3"), moTo(2, 120, 10, "E3", "D3"), moTo(3, 139, 6, "A2", "C3"),
+    moOut(2, 178, 4, "Bb3"), moOut(1, 178, 6, "D4"), moOut(2, 186, 4, "A3"), moOut(1, 186, 6, "C4"), moTo(3, 192, 4, "C3", "Bb2"),
+    moLen(1, 196, 0, "Bb4", 4), moLen(1, 262, 0, "F4", 4), moTo(2, 271, 6, "C3", "E3"), moTo(0, 272, 0, "G5", "F5"), moTo(2, 272, 6, "D3", "E3"),
+    moTo(3, 273, 6, "C3", "E3"), moTo(3, 274, 6, "D3", "E3"),
+    { voice: 2, bar: 288, at: "11/32", from: "C4", to: "D4" }, { voice: 2, bar: 288, at: "23/64", from: "D4", to: "E4" },
+    moLen(1, 310, 0, "Eb5", 4), moTo(0, 316, 4, "E5", "Eb5"), moTo(0, 359, 0, "E5", "Eb5"),
+    moTo(2, 393, 0, "F4", "D4"), moTo(2, 393, 2, "D4", "B3"), moTo(2, 393, 4, "B3", "G3"), moTo(2, 393, 6, "D4", "B3"),
+    moOut(0, 413, 0, "D4"), moOut(0, 413, 2, "D4"), moOut(0, 413, 4, "D4"), moOut(0, 413, 6, "D4"),
+    moTo(3, 433, 0, "A2", "Bb2"), moTo(3, 433, 2, "F#2", "Ab2"), moTo(3, 433, 4, "A2", "Bb2"),
+  ],
+  ornFixes: [moSign(0, 225, 0, "A5", "W")],
+};
+const BWV540_FUGUE: Pick<Spec, "fixes" | "ornFixes"> = {
+  fixes: [moTo(0, 21, 0, "D5", "C5"), moTo(0, 122, 8, "A5", "G5"), moTo(2, 122, 4, "Bb3", "B3"), moOut(2, 164, 0, "Bb3"), moOut(1, 165, 12, "D4")],
+  // The subject's first two entries: a mordent, then the long shake hooked from below and ending with a mordent; the print has both in brackets.
+  ornFixes: [
+    moSign(2, 5, 0, "G3", "DR"), moSign(1, 10, 0, "D4", "DR"), moSign(0, 43, 16, "F5", "D"), moSign(1, 54, 0, "A4", "W"), moSign(0, 142, 16, "G#4", "W"), moSign(0, 169, 16, "G4", ""),
+  ],
+};
 const ORGAN_PDMX: Spec[] = [
   opPiece({ id: "bwv531-1", reed16: 3, number: 13, title: "Prelude and Fugue in C major, BWV 531, Prelude", short: "PRELUDE IN C MAJOR", bwv: "531/1", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[1, 40]], credit: OP_CREDIT(5244939) }),
   opPiece({ id: "bwv531-2", reed16: 3, number: 14, title: "Prelude and Fugue in C major, BWV 531, Fugue", short: "FUGUE IN C MAJOR", bwv: "531/2", key: "C", xml: "QmYgvAtSJVjiha5VFV9LRu1ruXqSX1vY1aF9kzrHMJ46SJ.mxl", xmlRanges: [[41, 114]], credit: OP_CREDIT(5244939) }),
-  opPiece({ id: "bwv540-1", reed16: 3, number: 15, title: "Toccata and Fugue in F major, BWV 540, Toccata", short: "TOCCATA IN F MAJOR", bwv: "540/1", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[1, 438]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
-  opPiece({ id: "bwv540-2", reed16: 3, number: 16, title: "Toccata and Fugue in F major, BWV 540, Fugue", short: "FUGUE IN F MAJOR", bwv: "540/2", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[439, 608]], octaves: { 3: 1 }, credit: OP_CREDIT(5170793) }),
+  opPiece({ id: "bwv540-1", reed16: 3, number: 15, title: "Toccata and Fugue in F major, BWV 540, Toccata", short: "TOCCATA IN F MAJOR", bwv: "540/1", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[1, 438]], octaves: { 3: 1 }, ...BWV540_TOCCATA, credit: "MUSESCORE SCORE 5170793 (PDMX) · CC0 · CORRECTED FROM THE PRINT" }),
+  opPiece({ id: "bwv540-2", reed16: 3, number: 16, title: "Toccata and Fugue in F major, BWV 540, Fugue", short: "FUGUE IN F MAJOR", bwv: "540/2", key: "F", xml: "QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl", xmlRanges: [[439, 608]], octaves: { 3: 1 }, ...BWV540_FUGUE, credit: "MUSESCORE SCORE 5170793 (PDMX) · CC0 · CORRECTED FROM THE PRINT" }),
   opPiece({ id: "bwv549-1", reed16: 3, number: 17, title: "Prelude and Fugue in C minor, BWV 549, Prelude", short: "PRELUDE IN C MINOR", bwv: "549/1", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[1, 29]], credit: OP_CREDIT(5205642) }),
   opPiece({ id: "bwv549-2", reed16: 3, number: 18, title: "Prelude and Fugue in C minor, BWV 549, Fugue", short: "FUGUE IN C MINOR", bwv: "549/2", key: "c", xml: "QmeDefga1epDMEpKRLQTecx1ywhcuVEhchg6uPjxGZMmgH.mxl", xmlParts: [0], xmlRanges: [[30, 88]], credit: OP_CREDIT(5205642) }),
   opPiece({ id: "bwv569", reed16: 3, number: 19, title: "Prelude in A minor, BWV 569", short: "PRELUDE IN A MINOR", bwv: "569", key: "a", xml: "QmWhkTLwi6GrHwC5TJb1gaevLunCwMBGihWqzQJpLcWkqD.mxl", xmlRanges: [[1, 152]], xmlVoices: ["1:1", "1:2|1:3", "2:1|2:2|2:5|2:6", "3:9|3:10"], credit: OP_CREDIT(5249065) }),
@@ -4224,7 +4461,7 @@ export function sungLine(x: XmlScore, i: number, kept: readonly number[]): { not
 /**
  * D964: a written-out trill folded back into its main note (Spec.foldTrills): a run of at least four notes of a
  * thirty-second or less, each starting where the last ends, alternating between two notes a semitone or a tone apart
- * (and its termination, the note below the main note and the main note); the main note is the lower, and takes the
+ * (the closing notes after it stay notes, as the print has them: D2175); the main note is the lower, and takes the
  * run's time. Checked against Sapp's kern of the trio sonata, whose trills are signs (D964).
  */
 export function foldTrills(v: Note[], short = TPQ / 8): { notes: Note[]; trills: { on: number; midi: number }[] } {
@@ -4238,7 +4475,6 @@ export function foldTrills(v: Note[], short = TPQ / 8): { notes: Note[]; trills:
       while (j < v.length && ok(j) && v[j][2] === v[j - 2][2]) j++;
       const lo = Math.min(v[i][2], v[i + 1][2]);
       const main = v.slice(i, j).find((n) => n[2] === lo)!;
-      if (j + 1 < v.length && ok(j) && ok(j + 1) && near(lo, v[j][2]) && v[j][2] < lo && v[j + 1][2] === lo) j += 2;
       const end = v[j - 1][0] + v[j - 1][1];
       out.push([v[i][0], end - v[i][0], main[2], main[3]]);
       trills.push({ on: v[i][0], midi: main[2] });
@@ -4677,7 +4913,7 @@ export interface Read {
  * mordent M, the turn S; the hooked signs (Doppelt-Cadence, from below D or above U, "und Mordant" R) as AOF_HOOKS reads
  * them on the print; others unplayed (listed).
  */
-const KERN_SIGN: Record<string, string> = { "trill-mark": "T", trill: "T", startTrillSpan: "T", downprall: "U", downmordent: "UR", lineprall: "U", prallprall: "T", prallmordent: "TR", mordent: "M", "inverted-mordent": "W", prall: "W", turn: "S", "inverted-turn": "$", reverseturn: "$" };
+const KERN_SIGN: Record<string, string> = { "trill-mark": "T", trill: "T", startTrillSpan: "T", downprall: "U", downmordent: "UR", upprall: "D", upmordent: "DR", lineprall: "U", prallprall: "T", prallmordent: "TR", mordent: "M", "inverted-mordent": "W", prall: "W", turn: "S", "inverted-turn": "$", reverseturn: "$" };
 
 export function readPiece(s: Spec): Read {
   const dir = s.lyDir ? `${SRC}${s.dir}/${s.lyDir}/` : `${SRC}${s.dir}/mutopia/${s.mutopia}/`;
@@ -4841,6 +5077,20 @@ export function readPiece(s: Spec): Read {
 }
 
 /** D757: the ornament fixes (Spec.ornFixes): a note's signs and appoggiaturas as the print gives them. */
+/** D2175: an upbeat the edition leaves out (Spec.addUpbeat): everything moved on by its length, its note in a bar 0. */
+function addUpbeat(r: Read, u: NonNullable<Spec["addUpbeat"]>) {
+  if (r.bars[0].n !== 1 || r.bars[0].on !== 0) throw new Error("upbeat: the piece does not begin with bar 1");
+  const [a, b] = u.dur.split("/").map(Number);
+  const by = (a / b) * 4 * TPQ;
+  for (const n of r.voices.flat()) n[0] += by;
+  for (const o of r.orn ?? []) o.on += by;
+  r.bars = [{ n: 0, on: 0 }, ...r.bars.map((x) => ({ n: x.n, on: x.on + by }))];
+  r.length += by;
+  const p = parsePitch(u.pitch);
+  r.voices[u.voice].unshift([0, by, p.midi, p.diatonic]);
+  r.spell[p.midi] ??= u.pitch;
+}
+
 export function applyOrnFixes(r: Read, fixes: NonNullable<Spec["ornFixes"]>) {
   r.orn ??= [];
   for (const x of fixes) {
@@ -5174,6 +5424,8 @@ export function applyFixes(r: Pick<Read, "voices" | "bars" | "length" | "spell">
       // D754: struck later than the edition has it (a rest before it), its end kept.
       if (x.start) {
         const end = m[0] + m[1];
+        // D2175: a print sign goes with its note.
+        for (const o of (r as { orn?: { on: number; midi: number }[] }).orn ?? []) if (o.on === on && o.midi === m[2]) o.on = place(x.start);
         m[0] = place(x.start);
         m[1] = end - m[0];
         if (m[1] <= 0) throw new Error(`fix: bar ${x.bar} ${x.at}: ${x.from} moved past its end`);
@@ -5374,6 +5626,7 @@ function buildOnce(s0: Spec) {
     r.voices = joinCanon(r.voices, s.canonJoin === true ? undefined : { ...s.canonJoin, delay: s.canonJoin.bars * barTicks }).voices;
   }
   if (s.ornFixes) applyOrnFixes(r, s.ornFixes);
+  if (s.addUpbeat) addUpbeat(r, s.addUpbeat);
   if (s.rhythmFromMidi) rhythmFromMidi(s, r, s.rhythmFromMidi);
   if (s.ret) applyReturn(r, s.ret);
   if (rs && !RESPLIT_PROBE.off) resplit(s, r);

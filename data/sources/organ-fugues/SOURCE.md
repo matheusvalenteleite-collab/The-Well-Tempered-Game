@@ -79,6 +79,38 @@ Results (onset + pitch; "shared" = in both files):
 | 532 | PDMX 2064621 (piano) | MIDI (Dave's J.S. Bach Page) | 71.8% (the piano version's added octaves) |
 | 531, 536, 540, 544 | | no second witness found | not cross-checked |
 
+## Against the old print (Bach-Gesellschaft, Band 15, 1867; rule D2165)
+
+**BWV 542, fugue** (2 Jan 2027). `compare_copies.py` finds 19 of 115 bars where the game (Mutopia) and PDMX 3901996 differ. All were
+read in the print (pp. 180-186), with a random sample of 14 bars where the two agree (10, 11, 13, 24, 26, 27, 41, 49, 50, 52, 54, 76, 104, 106).
+- **Corrected (D2177):** bar 86, the tenor: the print, PDMX and both MIDI files have a crotchet B♭ and an upbeat C before the F; Mutopia has
+  a minim B♭ and no C. Bar 41, the alto's last note is spelled G♯ (the same key as the file's A♭).
+- **The print alone differs; the game's notes stay:** bar 50 (the tenor's end F G A, the soprano's last note G); bar 55 (the soprano's end E D C);
+  bar 77 (the pedal's second group C E♭ D C, where the copies have C D C D); bar 103 (the soprano's third note E♭, printed with a flat sign,
+  where the copies have E♮); bar 106 (the alto B♭ C A B♭ … F♯ G E F♯, where the copies have B♭ C B♭ A … F♯ G F♯ E).
+  Bars 77 and 103 deserve a look in a critical edition: the print's reading is at least as natural.
+- Bar 64, the soprano's sixth note: the print and PDMX have B♭, Mutopia A; the modern critical edition was read for D1155 as agreeing with Mutopia. A stays.
+- Signs: the print has the long trill of bar 77 (in brackets) and none at bar 110, whose sign rests on the modern editions.
+- The print sets the soprano's D B♭ C of bar 68 and D of bar 69 small, in brackets: an editor's completion. The game plays them.
+
+**BWV 544, fugue** (2 Jan 2027). No second copy to compare, so the whole piece (88 bars, every voice, every sign) was read in the
+print (pp. 206-211) beside the game's notes: no difference in pitch or length.
+
+**BWV 543, fugue** (2 Jan 2027). Read whole. Bars 1-133 in the print; its next page (printed p. 198, bars 134-151) is missing from the scan
+used, so those bars were compared with Liszt's transcription (open-scores) and looked at in the Best/Hull edition (Augener), closely only at 135 and 146.
+- **Corrected (D2177):** several of the corrections of 30 Nov and 1 Dec had been misread. Bar 19, the tenor (C B C G♯ A C); bars 66-68, the alto's last note
+  is a semiquaver; bars 69-70, the soprano's E tied in and its B held; bar 85, the D's length; bar 115, a stray B out; bar 122, the F's length;
+  bar 123, G♯; bar 135, the last left-hand note E (the game had D).
+- Bar 146, G♮ in the soprano: Best/Hull agrees with the game; Liszt alone has G♯.
+
+**BWV 537, fugue** (2 Jan 2027). Read whole (131 bars; Band 15, pp. 132-135). **Corrected (D2177):** the changes once made in bars 64 (alto) and 121 (soprano)
+were misreadings; PDMX's file and the print agree there, and the file's notes are back. Everything else agrees, the two long trills (101-102) included.
+
+**BWV 578** (2 Jan 2027; Bach-Gesellschaft, Band 38, pp. 116-120). Read whole, 68 bars. **Corrected (D2177):** bar 50, the subject's entry in C minor begins on C, not A
+(the print, both other typed copies, and no variant noted there in the editor's list of 17 sources). Everything else agrees.
+- Signs: the print has no shake on bar 2's A and a *tr* in brackets for the pedal's D in bar 27 and the D of bar 65; the game keeps the modern edition's.
+- The editor's list (p. XXXVIII) says many sources leap a third where this text, and the game, have a second in the repeated figure of bars 8-9 and its like.
+
 ## Checked against (not kept here; rights unclear)
 
 All in the public GitHub repository github.com/ianbacus/midi-and-guitar-tabs, folder `tabber/data/input_files/`:

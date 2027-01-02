@@ -832,7 +832,7 @@
     },
     {
      "d": "D1134",
-     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schuebler-organ/ (D1110; nothing ships before the owner listens)"
+     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
     {
      "d": "D423",
@@ -2062,7 +2062,7 @@
     },
     {
      "d": "D1134",
-     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schuebler-organ/ (D1110; nothing ships before the owner listens)"
+     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
     {
      "d": "D349",
@@ -2184,7 +2184,7 @@
    "kind": "recorded",
    "family": "violin",
    "provenance": {
-    "source": "violin/ flute/ bassoon/ horn/ trumpet/ harp/ contrabass/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).",
+    "source": "violin/ flute/ bassoon/ horn/ trumpet/ harp/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).",
     "licence": "CC BY 3.0",
     "where": "public/samples/violin/",
     "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
@@ -2560,7 +2560,7 @@
     },
     {
      "d": "D1156",
-     "what": "THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in the game until the owner picks): https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (workshop/listening/organ-fugues/)"
+     "what": "THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in the game until the owner picks): https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (public/dev/organ-fugues/)"
     },
     {
      "d": "D1139",
@@ -2700,7 +2700,7 @@
    "kind": "recorded",
    "family": "flute",
    "provenance": {
-    "source": "violin/ flute/ bassoon/ horn/ trumpet/ harp/ contrabass/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).",
+    "source": "violin/ flute/ bassoon/ horn/ trumpet/ harp/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).",
     "licence": "CC BY 3.0",
     "where": "public/samples/flute/",
     "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
@@ -3783,7 +3783,7 @@
    "reasons": [
     {
      "d": "D1134",
-     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schuebler-organ/ (D1110; nothing ships before the owner listens)"
+     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
     {
      "d": "D357",
@@ -5177,7 +5177,7 @@
     },
     {
      "d": "D1156",
-     "what": "THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in the game until the owner picks): https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (workshop/listening/organ-fugues/)"
+     "what": "THE ORGAN FUGUES' LISTENING PAGE (organ and brass; nothing changes in the game until the owner picks): https://claude.ai/artifact/WiwFqbNUY3SRUfTdEzAT4X (public/dev/organ-fugues/)"
     },
     {
      "d": "D1139",
@@ -5501,7 +5501,7 @@
    "kind": "recorded",
    "family": "bassoon",
    "provenance": {
-    "source": "violin/ flute/ bassoon/ horn/ trumpet/ harp/ contrabass/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).",
+    "source": "violin/ flute/ bassoon/ horn/ trumpet/ harp/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).",
     "licence": "CC BY 3.0",
     "where": "public/samples/bassoon/",
     "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
@@ -6671,7 +6671,7 @@
     },
     {
      "d": "D1134",
-     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schuebler-organ/ (D1110; nothing ships before the owner listens)"
+     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     }
    ],
    "justification": "Decision rows naming it: D1142 (THE SCHÜBLER CHORALES: REGISTRATION B FOR ALL SIX, OUT OF THE DEVELOPE); D1134 (SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schueble).",
@@ -7246,7 +7246,7 @@
    "kind": "recorded",
    "family": "plucked",
    "provenance": {
-    "source": "violin/ flute/ bassoon/ horn/ trumpet/ harp/ contrabass/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).",
+    "source": "violin/ flute/ bassoon/ horn/ trumpet/ harp/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).",
     "licence": "CC BY 3.0",
     "where": "public/samples/harp/",
     "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"
@@ -7632,7 +7632,7 @@
    "reasons": [
     {
      "d": "D1134",
-     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE workshop/listening/schuebler-organ/ (D1110; nothing ships before the owner listens)"
+     "what": "SCHÜBLER REGISTRATION PROPOSED; THE LISTENING PAGE public/dev/schuebler-organ/ (D1110; nothing ships before the owner listens)"
     },
     {
      "d": "D349",
@@ -8631,7 +8631,7 @@
    "kind": "recorded",
    "family": "horn",
    "provenance": {
-    "source": "violin/ flute/ bassoon/ horn/ trumpet/ harp/ contrabass/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).",
+    "source": "violin/ flute/ bassoon/ horn/ trumpet/ harp/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).",
     "licence": "CC BY 3.0",
     "where": "public/samples/horn/",
     "code": "src/touch/sampled.ts (SAMPLED, PERIOD), src/audio/sample-manifest.ts"

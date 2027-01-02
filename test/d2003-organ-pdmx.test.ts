@@ -15,7 +15,7 @@ const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).f
 // id: [notes kept, bars, meter]
 const PIECES: Record<string, [number, number, string]> = {
   "bwv531-1": [1009, 40, "4/4"], "bwv531-2": [1898, 74, "4/4"],
-  "bwv540-1": [4535, 438, "3/8"], "bwv540-2": [2032, 170, "2/2"],
+  "bwv540-1": [4525, /* D2178 */ 438, "3/8"], "bwv540-2": [2030 /* D2178 */, 170, "2/2"],
   "bwv549-1": [545, 29, "4/4"], "bwv549-2": [1509, 59, "4/4"],
   "bwv569": [1759, 152, "3/4"], "bwv572": [3129, 203, "12/8"],
 };
@@ -25,7 +25,7 @@ test("D2003: MORE tab only, in the organ-fugues section, provisional credit", ()
     assert.equal(liteTabOf(id), "MORE", id);
     const f = fugueById(id);
     assert.equal(f.collection, "ofugue", id);
-    assert.match(f.credit ?? "", /PDMX.*CC0.*PROVISIONAL/i, id);
+    assert.match(f.credit ?? "", id.startsWith("bwv540") ? /PDMX.*CC0.*CORRECTED FROM THE PRINT/i : /PDMX.*CC0.*PROVISIONAL/i, id);
     assert.equal(f.voices.length, 4, id);
   }
 });

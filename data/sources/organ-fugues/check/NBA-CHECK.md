@@ -11,6 +11,11 @@ and notes every other witness has and the reference lacks, octave doublings left
 at 110-400 dpi. Bars are the files' own bars (for 537 the file counts the opening upbeat as bar 1: **file bar N = NBA bar N−1**).
 Beats in quarters from 1. "Ref" = the file proposed as the game's source.
 
+
+**Corrected 2 Jan 2027 (D2177), against the Bach-Gesellschaft's print:** these readings below were mistaken and are no longer followed.
+BWV 578 bar 50 (C, not A). BWV 537 file bars 65 and 122 (the file is right). BWV 543 bars 19 (inner part), 66-68 (the alto's last note is a semiquaver),
+69, 85 (the D's length), 122 (the F's length), 135 (the left hand's last note is E). See "Against the old print" in ../SOURCE.md.
+
 ## BWV 578 (ref: PDMX 4197871, Antoine Portes, CC0) — confirmed
 
 All 15 disputed bars read. **The reference is right at every one**: the other two files (2604101, 633296) write trills out as

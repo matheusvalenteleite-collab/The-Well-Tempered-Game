@@ -31,7 +31,8 @@ test("BWV 540 and 572: every inverted-mordent of the PDMX file is in the data", 
   const x540 = wCount(`${SRC}bach-540/pdmx/QmZh8gAN36jJZ8JnoV41U3ZiaQYaSPzkX7Knc8i1hJ7CuY.mxl`);
   assert.equal(x540, 32);
   // 540 holds one note with a doubled sign (WT): its W counts once, as in the file.
-  assert.equal(w540, 32);
+  // D2178: three signs the print has and the file lacks or writes otherwise (Toccata 225, Fugue 54 and 142), less Fugue 169's, which is not there.
+  assert.equal(w540, 34);
   const f = fugueById("bwv572");
   const own = f.ornaments!.reduce((s, o) => s + (o[2].match(/W/g)?.length ?? 0), 0);
   const band = (f.bandVoices ?? []).reduce((s, b) => s + (b.orn ?? []).filter((o) => o[2] === "W").length, 0);
