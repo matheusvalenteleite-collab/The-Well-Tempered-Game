@@ -1913,6 +1913,13 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv817-6": [[4, 0, "E", "imperfect"], [8, 1, "B", "perfect"], [16, 0, "E", "half"], [24, 0, "E", "perfect"]],
   "bwv817-7": [[12, 0, "B", "perfect"], [18, 0, "c#", "imperfect"], [24, 0, "f#", "perfect"], [32, 0, "B", "imperfect"], [38, 0, "E", "deceptive"], [42, 0, "E", "perfect"]],
   "bwv817-8": [[8, 0, "E", "perfect"], [16, 0, "B", "perfect"], [24, 0, "B", "perfect"], [33, 0, "f#", "imperfect"], [48, 0, "E", "perfect"]],
+  "bwv825-1": [[4, 2, "F", "imperfect"], [11, 0, "g", "imperfect"], [14, 0, "F", "perfect"], [19, 0, "Bb", "perfect"], [21, 0, "Bb", "perfect"]],
+  "bwv825-2": [[18, 2, "F", "perfect"], [23, 0, "g", "imperfect"], [32, 0, "c", "perfect"], [38, 2, "Bb", "perfect"]],
+  "bwv825-3": [[28, 0, "F", "perfect"], [46, 0, "g", "perfect"], [60, 0, "Bb", "perfect"]],
+  "bwv825-4": [[4, 1, "Bb", "imperfect"], [8, 1, "F", "half"], [12, 0, "F", "perfect"], [16, 0, "Bb", "imperfect"], [20, 0, "c", "perfect"], [28, 0, "Bb", "perfect"]],
+  "bwv825-5": [[8, 0, "Bb", "half"], [16, 0, "F", "perfect"], [21, 0, "c", "perfect"], [32, 0, "Bb", "half"], [38, 0, "Bb", "perfect"]],
+  "bwv825-6": [[4, 0, "Bb", "half"], [8, 0, "Bb", "half"], [12, 2, "g", "perfect"], [16, 0, "Bb", "perfect"]],
+  "bwv825-7": [[16, 0, "F", "perfect"], [28, 0, "g", "perfect"], [48, 0, "Bb", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -1963,6 +1970,7 @@ const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
   "bwv813-5": [{ repeat: 0, use: 243, of: 251 }],
   "bwv814-5": [{ repeat: 0, use: 237, of: 253 }],
   "bwv815-4": [{ repeat: 0, use: 172, of: 180 }], // D2135: bar 1's left hand E flat, which the print brings in the second time only, is there both times (D2095)
+  "bwv825-5": [{ repeat: 0, use: 321, of: 337 }, { repeat: 1, use: 359, of: 381 }],
   "bwv815-5": [{ repeat: 0, use: 217, of: 225 }, { repeat: 1, use: 233, of: 241 }],
   "bwv815-6": [{ repeat: 0, use: 248, of: 254 }],
 };
@@ -1981,7 +1989,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv814-1": 0, "bwv814-2": 0, "bwv814-3": 0, "bwv814-4": 0, "bwv814-5": 0, "bwv814-7": 0,
   "bwv815-1": 0, "bwv815-2": 0, "bwv815-3": 0, "bwv815-4": 0, "bwv815-5": 0, "bwv815-6": 0, "bwv815-7": 0,
   "bwv816-1": 0, "bwv816-2": 0, "bwv816-3": 0, "bwv816-4": 0, "bwv816-5": 0, "bwv816-6": 0, "bwv816-7": 0,
-  "bwv817-1": 0, "bwv817-2": 0, "bwv817-3": 0, "bwv817-4": 0, "bwv817-5": 0, "bwv817-6": 0, "bwv817-7": 0, "bwv817-8": 0 };
+  "bwv817-1": 0, "bwv817-2": 0, "bwv817-3": 0, "bwv817-4": 0, "bwv817-5": 0, "bwv817-6": 0, "bwv817-7": 0, "bwv817-8": 0,
+  "bwv825-1": 0, "bwv825-2": 0, "bwv825-3": 0, "bwv825-4": 0, "bwv825-5": 0, "bwv825-7": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -5545,6 +5554,14 @@ const DA_CAPO: Readonly<Record<string, { second: string; title: string; short: s
     short: "MENUETS I, II",
     lines: [{ name: "Soprano", of: [0, 0] }, { name: "Middle voice", of: [1, 1] }, { name: "Bass", of: [2, 2] }],
     playable: [0, 1, 2],
+    sections: ["MENUET I", "MENUET II", "MENUET I AGAIN"],
+  },
+  "bwv825-5": {
+    second: "bwv825-6",
+    title: "Partita No. 1 in B-flat major, Menuets I and II",
+    short: "MENUETS I, II",
+    lines: [{ name: "Right hand", of: [0, 0] }, { name: "Alto", of: [null, 1] }, { name: "Tenor", of: [null, 2] }, { name: "Left hand", of: [1, 3] }],
+    playable: [0, 3],
     sections: ["MENUET I", "MENUET II", "MENUET I AGAIN"],
   },
   "bwv814-5": {

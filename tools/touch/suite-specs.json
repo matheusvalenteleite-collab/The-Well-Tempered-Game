@@ -5953,12 +5953,16 @@
   "ranges": [
    [
     99,
-    180,
+    126,
     4800
    ],
    [
-    241,
-    248
+    155,
+    155
+   ],
+   [
+    216,
+    247
    ]
   ],
   "voices": [
@@ -5972,27 +5976,35 @@
   "pickup": true,
   "P": 960,
   "bar": 5760,
-  "repeats": [],
-  "bars": 90,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 28,
+    "upbeat": 960
+   },
+   {
+    "fromBar": 29,
+    "toBar": 60,
+    "upbeat": 960,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 61,
   "metres": [
    "3/4"
   ],
-  "flags": [
-   "repeats only partly found: partly found: 28 bars sit in no written-out repeat"
-  ],
-  "halves_status": "partly found: 28 bars sit in no written-out repeat",
+  "flags": [],
+  "halves_status": "read from the print (the file writes the first half three times and the second twice)",
   "differing": [
    {
     "half": 1,
     "bars": [
-     22,
-     23,
-     24,
-     25,
-     26,
-     27,
      28
     ]
+   },
+   {
+    "half": 2,
+    "bars": []
    }
   ]
  },

@@ -679,9 +679,9 @@
    },
    "halves_found": true,
    "expects_halves": true,
-   "bars_not_in_a_written_out_repeat": 28,
+   "bars_not_in_a_written_out_repeat": 0,
    "structure_search": "strict",
-   "halves_status": "partly found: 28 bars sit in no written-out repeat",
+   "halves_status": "settled against the print: halves of 28 and 32 bars (D2144)",
    "tempo_candidates": [],
    "sources": {
     "mutopia-474": {

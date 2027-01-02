@@ -30,7 +30,7 @@ The same user's twin "BWV 825: Partita I (A = 415 Hz) - harpsichord sound" (scor
 |---|---|---|---|---|---|---|
 | Praeludium | 0-20 | 21 | 21 | none written out | 4/4 | 1:1 47%, 1:2 20%, 2:5 33% |
 | Allemande | 21-97 | 77 | 38 + upbeat | 18 (bars 0-18) + 20 (bars 19-38) | 4/4 | 1:1 66%, 2:5 34% |
-| Corrente | 98-247 | 150 | 88 + upbeat | 60 (bars 0-81) [partly found: 28 bars sit in no written-out repeat] | 3/4 | 1:1 59%, 2:5 41% |
+| Corrente | 98-247 | 150 | 60 + upbeat | 60 (two halves of 28 and 32 bars, each written out twice in the file; settled against the print, D2144) | 3/4 | 1:1 59%, 2:5 41% |
 | Sarabande | 248-304 | 57 | 28 | 12 (bars 1-12) + 16 (bars 13-28) | 3/4 | 1:1 74%, 2:5 26% |
 | Menuet I | 305-380 | 76 | 38 | 16 (bars 1-16) + 22 (bars 17-38) | 3/4 | 1:1 67%, 2:5 33% |
 | Menuet II | 381-412 | 32 | 16 | 8 (bars 1-8) + 8 (bars 9-16) | 3/4, 3/4 | 1:1 32%, 1:2 23%, 2:5 26%, 2:6 20% |
@@ -72,11 +72,11 @@ The same user's twin "BWV 825: Partita I (A = 415 Hz) - harpsichord sound" (scor
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (2 Jan 2027: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 3, pp. 46-55: `signs/print/edits.tsv`, D2144. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 2 Jan 2027 (D2144)
 
 All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 785016 by verits99 (https://musescore.com/user/13172/scores/785016), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -84,8 +84,17 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 |---|---|---|---|---|
 | bwv825-1 | Praeludium | 4/4 | - | no repeat found: the file's measures once as written (free movement (no halves expected)) |
 | bwv825-2 | Allemande | 4/4 | {'half': 1, 'bars': [1, 2, 3, 6, 13, 14, 18]}, {'half': 2, 'bars': [38]} | - |
-| bwv825-3 | Corrente | 3/4 | {'half': 1, 'bars': [22, 23, 24, 25, 26, 27, 28]} | repeats only partly found: partly found: 28 bars sit in no written-out repeat |
 | bwv825-4 | Sarabande | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv825-5 | Menuet I | 3/4 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': [38]} | - |
 | bwv825-6 | Menuet II | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv825-7 | Giga | 4/4 | {'half': 1, 'bars': [5]}, {'half': 2, 'bars': []} | - |
+
+**Read against the print 2 Jan 2027 (D2144):** `signs/print/edits.tsv` lists every difference between the file and the print (96 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- Corrente left hand, bars 47, 49 and 55-58, and Sarabande left hand, bars 15, 16, 20 and 23, with the runs of bars 15, 16 and 20: looked at, not compared note by note;
+- Corrente bars 13-15 and 50-52: dotted figures against triplets, entered on the file's triplet grid; bar 59 likewise;
+- Allemande bar 1 and a few others: the file's two playings differ; the second agrees with the print;
+- the signs rest on this one edition; the 1731 print was not compared.
+
+**First endings (D2144):** both halves of Menuet I, compared with the print.
+
+**Joined 2 Jan 2027 (D2144):** Menuet I, Menuet II and Menuet I again are one piece in the game (bwv825-5); bwv825-6 is only a building step. The da capo is the print's.

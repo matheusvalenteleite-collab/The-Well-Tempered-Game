@@ -97,7 +97,9 @@ test("D2095: the number of bars and the bar's length are the source's", () => {
     const upbeat = r.P > 0 ? 1 : 0;
     // BWV 807's Gigue is played once more, without its repeats, after both halves twice (the print's "Da Capo dal Segno (senza repetizione) al Fine"): that return is written once (D2114).
     const again = r.id === "bwv807-7" ? 74 : 0;
-    const twice = 2 * (r.bars - upbeat - again) + again + upbeat;
+    // BWV 825's Corrente: the file writes its first half out twice more and breaks off and restarts the second; the print has 28 and 32 bars, each twice (D2144).
+    const loose = r.id === "bwv825-3" ? 29 : 0;
+    const twice = 2 * (r.bars - upbeat - again) + again + upbeat + loose;
     assert.ok(end - first === twice || end - first === twice + 1, `${r.id}: ${r.bars} bars, upbeat ${upbeat}: ${twice} measures written out, ${end - first} in the source`);
   }
 });

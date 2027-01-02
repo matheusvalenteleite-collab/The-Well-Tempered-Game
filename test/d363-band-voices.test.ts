@@ -116,7 +116,6 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv814-3": [0, 1, 2, 1],
   "bwv808-4": [0, 1, 2, 3],
   "bwv812-4": [2, 2],
-  "bwv825-6": [2],
 
   "bwv808-5": [0], // D2095, D2100: Gavotte II's real last bar has a chord
   "bwv812-3": [1, 2, 3],
@@ -152,8 +151,7 @@ const WITH_BAND: Record<string, number[]> = {
   "bwv825-2": [0, 1],
   "bwv825-3": [0, 1],
   "bwv825-4": [0, 1],
-  "bwv825-5": [0],
-  "bwv825-7": [0, 1],
+  "bwv825-5": [0, 3, 0],
   "bwv826-1": [0, 1],
   "bwv826-2": [0, 1],
   "bwv826-4": [0],

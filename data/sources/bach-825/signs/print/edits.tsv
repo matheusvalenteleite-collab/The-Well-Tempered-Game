@@ -1,0 +1,99 @@
+# Partita 1 (BWV 825), read by eye from the Bach-Gesellschaft print, Band 3, pp. 46-55. 2 January 2027, D2144.
+# Every place where the print differs from the note file (verits99's 785016). This table drives the game's data (tools/touch/print-edits.ts, which explains the columns).
+movement	bar	staff	out	in	sure	note
+bwv825-1	1	R	0.5:C5 0.5625:Bb4	0.5:Bb4:0.125*W	y	sign in print; the file writes it out
+bwv825-1	1	R	2.5:C5 2.5625:Bb4	2.5:Bb4:0.125*W	y	sign in print; the file writes it out
+bwv825-1	2	R	0.5:C5 0.5625:Bb4	0.5:Bb4:0.125*W	y	sign in print; the file writes it out
+bwv825-1	4	L	2.5:G3 2.5625:F3	2.5:F3:0.125*W	y	sign in print; the file writes it out
+bwv825-1	5	L	0.5:G3 0.5625:F3	0.5:F3:0.125*W	y	sign in print; the file writes it out
+bwv825-1	5	L	2.5:G3 2.5625:F3	2.5:F3:0.125*W	y	sign in print; the file writes it out
+bwv825-1	9	R	0.5..0.75:E4,D4,C4	0.5:D4:0.125*W 0.625:C#4:0.125	y	sign in print; the file writes it out
+bwv825-1	9	R	2.5..2.75:E4,D4,C4	2.5:D4:0.125*W 2.625:C#4:0.125	y	sign in print; the file writes it out
+bwv825-1	9	R	2.5:F#5	2.5:G5:0.5/1	y	as the print has it
+bwv825-1	10	L	0.5:Eb3 0.5625:D3	0.5:D3:0.125*w	y	sign in print; the file writes it out
+bwv825-1	11	R	0.5:Eb5 0.5625:D5	0.5:D5:0.125*w	y	sign in print; the file writes it out
+bwv825-1	11	R	1.5:Eb5 1.5625:D5	1.5:D5:0.125*w	y	sign in print; the file writes it out
+bwv825-1	12	R	0.5:D5 0.5625:C5	0.5:C5:0.125*W	y	sign in print; the file writes it out
+bwv825-1	12	R	2.5:D5 2.5625:C5	2.5:C5:0.125*W	y	sign in print; the file writes it out
+bwv825-1	13	R	3..3.75:F5,E5	3:E5:0.75*t	y	sign in print; the file writes it out
+bwv825-1	17	L	0.5..0.75:G2,F2,Eb2	0.5:F2:0.125*W 0.625:E2:0.125	y	sign in print; the file writes it out
+bwv825-1	17	L	2.5..2.75:G2,F2,Eb2	2.5:F2:0.125*W 2.625:E2:0.125	y	sign in print; the file writes it out
+bwv825-1	18	R	3.5..3.875:Bb4,A4	3.5:A4:0.375*t	y	sign in print; the file writes it out
+bwv825-1	18	L	0.5..0.75:G2,F2,Eb2	0.5:F2:0.125*W 0.625:E2:0.125	y	sign in print; the file writes it out
+bwv825-1	19	R	0.5:C5 0.5625:Bb4	0.5:Bb4:0.125*W	y	sign in print; the file writes it out
+bwv825-1	19	R	2.5:C5 2.5625:Bb4	2.5:Bb4:0.125*W	y	sign in print; the file writes it out
+bwv825-1	20	R	0.5:C5 0.5625:Bb4	0.5:Bb4:0.125*W	y	sign in print; the file writes it out
+bwv825-2	1	L	2..3.25:D4,F4,Bb3		y	struck once in print; the file writes it in both staves
+bwv825-2	2	L	2..3.25:Eb4,G4,Bb3		y	struck once in print; the file writes it in both staves
+bwv825-2	3	L	2..3.25:Eb4,A4,C4		y	struck once in print; the file writes it in both staves
+bwv825-2	6	R	2:Gb4	2:F#4:0.25/1	y	same key, spelled as in print
+bwv825-2	6	L	2:Gb4 2.25:A4		y	struck once in print; the file writes it in both staves
+bwv825-2	12	R	0..1:F4,E4	0:E4:1*t	y	sign in print; the file writes it out
+bwv825-2	12	R	3.5:Bb4 3.625:A4	3.5:A4:0.25*w	y	sign in print; the file writes it out
+bwv825-2	13	L	1..2:C4,Bb3,A3,G3	1:C4:0.25/5 1.25:Bb3:0.25/5 1.5:A3:0.25/5 1.75:G3:0.25/5	y	struck once in print; the file writes it twice
+bwv825-2	14	R	3.5:F5 3.625:E5	3.5:E5:0.25*w	y	sign in print; the file writes it out
+bwv825-2	14	L	1:E4 1.25:D4 1.5:C4 1.75:Bb3		y	struck once in print; the file writes it in both staves
+bwv825-2	14	L	3:G#3	3:Ab3:0.25/5	y	same key, spelled as in print
+bwv825-2	15	R	1.5:Ab5 1.625:G5	1.5:G5:0.25*w	y	sign in print; the file writes it out
+bwv825-2	15	R	3.5:C6 3.625:Bb5	3.5:Bb5:0.25*W	y	sign in print; the file writes it out
+bwv825-2	15	L	2:Fb3	2:E3:0.25/5	y	same key, spelled as in print
+bwv825-2	25	R	1.5:G#4	1.5:Ab4:0.25/1	y	same key, spelled as in print
+bwv825-2	27	R		0:B3*t	y	sign in print
+bwv825-2	27	R	3.5:F4 3.625:Eb4	3.5:Eb4:0.25*W	y	sign in print; the file writes it out
+bwv825-2	28	L	3:Gb2	3:F#2:0.25/5	y	same key, spelled as in print
+bwv825-2	29	R	3.5:C5 3.625:B4	3.5:B4:0.25*w	y	sign in print; the file writes it out
+bwv825-2	30	R	1.5:Eb5 1.625:D5	1.5:D5:0.25*w	y	sign in print; the file writes it out
+bwv825-2	30	R	3.5:G5 3.625:F5	3.5:F5:0.25*W	y	sign in print; the file writes it out
+bwv825-2	30	L	2:Cb4	2:B3:0.25/5	y	same key, spelled as in print
+bwv825-3	13	R	2..2.6667:F5,E5	2:E5:0.6667*t	y	sign in print; the file writes it out
+bwv825-3	14	R	2..2.6667:G5,F5	2:F5:0.6667*T	y	sign in print; the file writes it out
+bwv825-3	15	R	2..2.6667:A5,G5	2:G5:0.6667*T	y	sign in print; the file writes it out
+bwv825-3	16	L	0:C3	0:B2:1/5	y	as the print has it
+bwv825-3	22	R	0..2:C4,Bb3	0:Bb3:2*T	y	sign in print; the file writes it out
+bwv825-3	27	R	1..2.6667:F4,E4	1:E4:1.6667*w	y	sign in print; the file writes it out
+bwv825-3	28	R	0:A3 0:C4 0:F4 2.667:F4	0:A3:2/1 0:C4:2/1 0:F4:2/1 2.5:F4:0.5/1	y	the half ends on a half note and the next upbeat is a plain eighth, as at the opening
+bwv825-3	28	L	0:F2	0:F2:2/5	y	a half note in print
+bwv825-3	31	R	1.333:G4	1.333:A4:0.3333/1	y	as the print has it
+bwv825-3	33	R	0..1.3333:G5,F#5	0:F#5:1.3333*w	y	sign in print; the file writes it out
+bwv825-3	35	R	0..1.3333:F5,Eb5	0:Eb5:1.3333	y	plain in print; the file writes out a trill
+bwv825-3	37	R	0..1.3333:Eb5,D5	0:D5:1.3333	y	plain in print; the file writes out a trill
+bwv825-3	39	L	2.333:Bb3	2.333:B3:0.3333/5	y	as the print has it
+bwv825-3	40	L	1:F3	1:F#3:0.3333/5	y	as the print has it
+bwv825-3	43	L	0.6667:A#2	0.6667:C#3:0.3333/5	y	as the print has it
+bwv825-3	43	L	1.667:A#2	1.667:C#3:0.3333/5	y	as the print has it
+bwv825-3	43	L	2.667:A#2	2.667:C#3:0.3333/5	y	as the print has it
+bwv825-3	50	R	0..1:Bb4,A4	0:A4:1*w	y	sign in print; the file writes it out
+bwv825-3	50	R	2..3:Bb4,A4	2:A4:0.6667*t 2.6667:G4:0.1667 2.8333:A4:0.1666	y	sign in print; the file writes it out
+bwv825-3	51	R	2..3:C5,Bb4	2:Bb4:0.6667*T 2.6667:A4:0.1667 2.8333:Bb4:0.1666	y	sign in print; the file writes it out
+bwv825-3	52	R	2..3:D5,C5	2:C5:0.6667*T 2.6667:Bb4:0.1667 2.8333:C5:0.1666	y	sign in print; the file writes it out
+bwv825-3	54	R	0:Bb4 0.1667:A4	0:A4:0.3333*w	y	sign in print; the file writes it out
+bwv825-3	55	R	2:F4 2.1667:Eb4	2:Eb4:0.3333*W	y	sign in print; the file writes it out
+bwv825-3	59	R	1..3:Bb4,A4	1:A4:1.6667*w 2.6667:Bb4:0.3333	y	sign in print; the file writes it out
+bwv825-4	2	R	0..0.75:Ab4,G4	0:Ab4:0.75*T	y	sign in print; the file writes it out
+bwv825-4	4	R	0..0.75:F4,Eb4	0:Eb4:0.75*W	y	sign in print; the file writes it out
+bwv825-4	8	R	2.5:C5 2.625:Bb4	2.5:Bb4:0.25*W	y	sign in print; the file writes it out
+bwv825-4	11	R	2..2.75:F4,E4	2:E4:0.75*t	y	sign in print; the file writes it out
+bwv825-4	17	R	2..2.625:Ab5,G5	2:G5:0.625*w	y	sign in print; the file writes it out
+bwv825-4	18	R	2..2.75:Eb5,D5	2:D5:0.75*t	y	sign in print; the file writes it out
+bwv825-4	19	R	0.5..1:F4,Eb4,D4	0.5:Eb4:0.125*W 0.625:D4:0.125 0.75:Eb4:0.25	y	sign in print; the file writes it out
+bwv825-4	19	R	1.5..2:F#4,E4,D4	1.5:F#4:0.125*w 1.625:E4:0.125 1.75:F#4:0.25	y	sign in print; the file writes it out
+bwv825-4	19	R	2.5..3:C5,B4,A4	2.5:B4:0.125*w 2.625:A4:0.125 2.75:B4:0.25	y	sign in print; the file writes it out
+bwv825-4	21	R	0..3:F5,Eb5	0:Eb5:6.25*U	y	sign in print, a trill from the note above; the file writes it out; held for two bars and into the third
+bwv825-4	22	R	0..3:F5,Eb5		y	the trill of the bar before is held over
+bwv825-4	23	R	0:F5 0.125:Eb5		y	the trill of bar 21 is held over
+bwv825-4	24	R	0.5:Bb4 0.5625:A4	0.5:A4:0.125*w	y	sign in print; the file writes it out
+bwv825-4	24	L	2:F3 2.188:Eb3 2.375:D3 2.562:Eb3	2:Eb3:0.75*D/5	y	sign in print, a trill from the note below; the file writes it out
+bwv825-4	25	L	2:Bb2 2.188:C3 2.375:D3 2.562:C3	2:C3:0.75*U/5	y	sign in print, a trill from the note above; the file writes it out
+bwv825-4	26	L	1:D3 1.125..2.75:E3,F3	1:E3:1.75*U/5	y	sign in print, a trill from the note above; the file writes it out
+bwv825-4	27	R	2.5..2.75:A4,G4	2.5:A4:0.25*w	y	sign in print; the file writes it out
+bwv825-5	21	R	1:Gb5	1:F#5:0.5/1	y	same key, spelled as in print
+bwv825-5	22	R	1:Gb4	1:F#4:0.5/1	y	same key, spelled as in print
+bwv825-5	22	L	0:Gb3	0:F#3:1/5	y	same key, spelled as in print
+bwv825-5	22	L	2:Gb3	2:F#3:1/5	y	same key, spelled as in print
+bwv825-6	13	R	2..3:D5,Eb5	2:D5:1	y	plain in print; the file writes out a trill
+bwv825-6	14	R	0..1:Eb5,D5,F5,G5	0:G5:1	y	plain in print; the file writes out a trill
+bwv825-7	4	R	3:G5	3:D5:1/1	y	as the print has it
+bwv825-7	5	R	2:A4 2.125:G4 2.25:A4 2.375:G4 2.5:A4 2.625:G4 2.75:A4 2.875:G4	2:G4:1*W	y	sign in print; the file writes it out
+bwv825-7	5	R	3.333:G4	3.333:Bb4:0.3333/5	y	as the print has it
+bwv825-7	6	R	3.333:A4	3.333:Bb4:0.3333/5	y	as the print has it
+bwv825-7	7	R	2..3:G4,F4	2:F4:1*W	y	sign in print; the file writes it out

@@ -95,7 +95,9 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv808-4": { n: 4, names: FOUR, playable: [0, 2, 3] },
   "bwv808-6": { n: 3, names: THREE, playable: [0, 1] }, // a musette: the lowest line is one held G (D2095)
   "bwv812-4": { n: 3, names: THREE, playable: [0, 1, 2] },
-  "bwv825-6": { n: 4, names: FOUR, playable: [0, 2, 3] },
+  "bwv825-6": { n: 4, names: FOUR, playable: [0, 3] },
+  "bwv825-4": { n: 2, names: ["Right hand", "Left hand"] },
+  "bwv825-7": { n: 2, names: ["Crossing hand", "Triplets"] },
   "bwv811-6": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv807-6": { n: 3, names: THREE, playable: [0, 2] },
   "bwv810-6": { n: 3, names: THREE, playable: [0, 1, 2] },
@@ -445,6 +447,22 @@ export const VOICES_READ: Record<string, VoiceRow[]> = {
   // BWV 817 Menuet (D2141): three voices, as the print writes them, read against the print (BG 45.1, pp. 120-127); the middle one sounds in ten bars of 24.
   "bwv817-6": [
     [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!2:5", 2],
+  ],
+  // BWV 825 Sarabande (D2144): a melody over a bass, read against the print (BG 3, pp. 46-55); the chords' other notes and the inner line of a few bars are the band's.
+  "bwv825-4": [
+    [0, 0, 29, 0, "!1:1", 0], [0, 0, 29, 0, "!1:2", 10], [0, 0, 29, 0, "!1:3", 10], [0, 0, 29, 0, "!1:4", 10], [0, 0, 29, 0, "!2:2", 11], [0, 0, 29, 0, "!2:5", 1], [0, 0, 29, 0, "!2:6", 11],
+    [1, 0, 3, 0, "!1:2v", 10], [1, 0, 3, 0, "!2:5", 11], [1, 0, 3, 0, "!2:5v", 1], [4, 0, 5, 0, "!2:2v", 11], [5, 0, 7, 8, "!2:5", 11], [5, 0, 9, 0, "!2:5v", 1], [8, 0, 9, 0, "!2:5", 11], [8, 0, 9, 0, "!1:2v", 10],
+    [12, 0, 13, 0, "!1:1v", 10], [13, 0, 15, 0, "!2:5", 11], [13, 0, 15, 0, "!2:5v", 1], [16, 0, 17, 0, "!1:2v", 10], [16, 4, 19, 4, "!2:5", 11], [16, 0, 21, 0, "!2:5v", 1], [19, 8, 20, 0, "!2:5", 11], [20, 0, 21, 0, "!1:2v", 10],
+    [20, 4, 21, 0, "!2:5", 11], [21, 0, 22, 0, "!1:1v", 10], [28, 0, 29, 0, "!1:1v", 10],
+  ],
+  // BWV 825 Menuet II (D2144): four voices, as the print stems them, read against the print (BG 3, pp. 46-55).
+  "bwv825-6": [
+    [0, 0, 17, 0, "!1:1", 0], [0, 0, 17, 0, "!1:2", 1], [0, 0, 17, 0, "!2:5", 2], [0, 0, 17, 0, "!2:6", 3],
+    [16, 0, 17, 0, "!2:6v", 13],
+  ],
+  // BWV 825 Giga (D2144): two lines, read against the print (BG 3, pp. 46-55): one hand leaps over the other, from the treble to the bass and back; the other plays the triplets in between.
+  "bwv825-7": [
+    [0, 0, 49, 0, "!1:1", 0], [0, 0, 49, 0, "!2:1", 0], [0, 0, 49, 0, "!1:5", 1], [0, 0, 49, 0, "!2:5", 1],
   ],
 };
 /** The line read for a note at `place` sixteenths into its bar, or undefined where nothing was read. */
