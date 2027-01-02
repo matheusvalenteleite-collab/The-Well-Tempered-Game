@@ -167,7 +167,7 @@ test("atlas drums: each band's drummer strikes under another sound in the export
 
 test("atlas tracks: a row a voice with instrument, level, pan, M and S, and a DRUMS row, on the mixer's own state", () => {
   const t = src("src/workshop/atlas-listen/tracks.tsx");
-  assert.match(t, /from "\.\.\/touch\/chip\/mixer\.ts"/, "reuses mixer.ts");
+  assert.match(t, /from "(?:\.\.\/)+touch\/chip\/mixer\.ts"/, "reuses mixer.ts");
   for (const w of ["level", "pan", "mute", "solo"]) assert.match(t, new RegExp(`aria-label=\\{\`\\$\\{name\\} ${w}\``), `${w} control`);
   assert.match(t, /className="al-track al-drums"/);
   assert.match(t, /<select\s+id="al-drums"/);

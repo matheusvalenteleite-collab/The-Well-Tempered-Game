@@ -537,6 +537,8 @@ function contrapunctus() {
     title: "Contrapunctus XIV (unfinished)",
     key: "d",
     bwv: "1080",
+    credit: "MUTOPIA PROJECT · TYPESET BY ARNAUD GOSSART FROM BREITKOPF & HÄRTEL 1885 · PUBLIC DOMAIN",
+    source: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=766",
     meter: "4/4",
     tpq: TPQ,
     length,
