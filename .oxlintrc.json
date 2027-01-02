@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "oxc",
+    "react"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "no-fallthrough": "error",
+    "no-duplicate-case": "error",
+    "no-self-compare": "error",
+    "no-constant-binary-expression": "error",
+    "react/exhaustive-deps": "off",
+    "no-unused-expressions": "off",
+    "no-unused-vars": "off",
+    "no-unused-private-class-members": "off",
+    "oxc/erasing-op": "off",
+    "react/refs": "off",
+    "react/immutability": "off",
+    "react/set-state-in-effect": "off",
+    "react/use-memo": "off",
+    "react/preserve-manual-memoization": "off",
+    "react/purity": "off",
+    "typescript/no-this-alias": "off"
+  }
+}

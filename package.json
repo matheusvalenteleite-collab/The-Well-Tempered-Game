@@ -11,6 +11,7 @@
     "chorales:fetch": "tools/chorales/fetch_bach.sh",
     "chorales:bach": "python3 tools/chorales/bach_import.py && python3 tools/chorales/bach_validate.py",
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint src",
     "test": "node tools/run-tests.mjs quick",
     "test:full": "node tools/run-tests.mjs full",
     "atlas:listen": "vite build -c vite.atlas-listen.config.ts && node tools/atlas/listen-post.mjs && node tools/atlas/listen-packs.mjs",
@@ -24,6 +25,7 @@
     "@types/react": "18.3.23",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "4.4.1",
+    "oxlint": "1.100.0",
     "typescript": "^5.8.3",
     "vite": "6.3.5"
   },

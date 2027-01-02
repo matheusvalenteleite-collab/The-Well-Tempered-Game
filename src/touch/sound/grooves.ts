@@ -68,6 +68,7 @@ export function grooveHits(g: Groove, b: number, bar: number, per: number, compo
     case "choroBand":
       for (const s of subs) out.push({ drum: "shaker", at: s, vel: s ? 0.3 : 0.45 });
       if (back) out.push({ drum: "kick", at: 0, vel: 0.4 });
+      break;
     // D524: PET SOUNDS' drums, synthesized where the recordings are not loaded (chip.ts petDrums plays pet-drums.ts on them).
     case "petSounds":
       if (b === 0 || (per === 4 && b === 2)) out.push({ drum: "kick", at: 0, vel: 0.55 });
