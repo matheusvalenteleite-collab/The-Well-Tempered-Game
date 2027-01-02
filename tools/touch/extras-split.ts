@@ -16,6 +16,7 @@ import type { Plugin } from "vite";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { asData } from "./pieces-split.ts";
 
 /** The fields fetched with the notes: everything nothing asks for until the piece is opened. */
 export const EXTRA_HEAVY = ["voices", "entries", "bandVoices", "bars", "cadences", "keys", "ornaments", "lyrics", "lyricsSecond", "spell", "firstEndings"] as const;
@@ -77,8 +78,9 @@ export function extrasSplit(): Plugin {
         const cards = JSON.parse(execFileSync(process.execPath, ["--no-warnings", fileURLToPath(new URL("./extras-cards.ts", import.meta.url))], { encoding: "utf8", maxBuffer: 1 << 26 })) as Record<string, unknown>;
         const trap = !!process.env.PIECES_TRAP;
         const stub = (p: Piece) => ({ ...Object.fromEntries(Object.entries(p).filter(([k]) => !heavy(k))), card: cards[p.id], ...(trap ? { trapped: Object.keys(p).filter(heavy) } : {}) });
-        const stubs = JSON.stringify(Object.fromEntries(Object.entries(all()).map(([k, ps]) => [k, ps.map(stub)])));
-        if (!trap) return `export default ${stubs};`;
+        const light = Object.fromEntries(Object.entries(all()).map(([k, ps]) => [k, ps.map(stub)]));
+        if (!trap) return asData(light);
+        const stubs = JSON.stringify(light);
         return (
           `const stubs = ${stubs};\n` +
           `for (const s of Object.values(stubs).flat()) for (const k of s.trapped) Object.defineProperty(s, k, { configurable: true, enumerable: true, ` +
@@ -92,7 +94,7 @@ export function extrasSplit(): Plugin {
       }
       if (id.startsWith(EXTRA_NOTES)) {
         const ps = works().get(id.slice(EXTRA_NOTES.length));
-        return ps ? `export default ${JSON.stringify(Object.fromEntries(ps.map((p) => [p.id, notesOf(p)])))};` : null;
+        return ps ? asData(Object.fromEntries(ps.map((p) => [p.id, notesOf(p)]))) : null;
       }
       return null;
     },

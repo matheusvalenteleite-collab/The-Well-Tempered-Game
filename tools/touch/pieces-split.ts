@@ -23,6 +23,9 @@ const STUB = "\0virtual:pieces-stub";
 const LOADERS = "\0virtual:pieces-loaders";
 const NOTES = "\0virtual:piece-notes/";
 
+/** A module that hands `value` over as text for JSON.parse, not as program code: as code, the bundler needs over 4 GB for the library's notes, more than GitHub's build machine gives it, and a phone reads it slower. */
+export const asData = (value: unknown): string => `export default JSON.parse(${JSON.stringify(JSON.stringify(value))});`;
+
 export function piecesSplit(): Plugin {
   type Piece = Record<string, unknown> & { id: string };
   let all: Piece[] | null = null;
@@ -47,7 +50,7 @@ export function piecesSplit(): Plugin {
           const has = { inverted: es.some((e) => e.inverted), augmented: es.some((e) => e.scale === 2), laterSubjects: es.some((e) => e.theme) };
           return { ...Object.fromEntries(Object.entries(p).filter(([k]) => !(HEAVY as readonly string[]).includes(k))), has };
         });
-        if (!process.env.PIECES_TRAP) return `export default ${JSON.stringify(stubs)};`;
+        if (!process.env.PIECES_TRAP) return asData(stubs);
         return (
           `const stubs = ${JSON.stringify(stubs)};\n` +
           `for (const s of stubs) if (!("voices" in s)) for (const k of ${JSON.stringify(HEAVY)}) Object.defineProperty(s, k, { configurable: true, enumerable: true, ` +
@@ -62,7 +65,7 @@ export function piecesSplit(): Plugin {
       if (id.startsWith(NOTES)) {
         const p = pieces().find((x) => x.id === id.slice(NOTES.length));
         if (!p) return null;
-        return `export default ${JSON.stringify(Object.fromEntries(HEAVY.map((k) => [k, p[k]])))};`;
+        return asData(Object.fromEntries(HEAVY.map((k) => [k, p[k]])));
       }
       return null;
     },
