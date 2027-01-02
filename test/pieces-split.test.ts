@@ -12,7 +12,12 @@ const plugin = piecesSplit();
 const resolve = plugin.resolveId as unknown as Hook;
 const load = plugin.load as unknown as Hook;
 const whole: Record<string, unknown>[] = JSON.parse(readFileSync(new URL("../data/touch/pieces.json", import.meta.url), "utf8"));
-const asJson = (code: string | null | undefined) => JSON.parse(code!.replace(/^export default /, "").replace(/;$/, ""));
+/** The module's value, which must come as text for JSON.parse (as program code the library's notes need over 4 GB to bundle, more than GitHub's build machine gives). */
+const asJson = (code: string | null | undefined) => {
+  const text = /^export default JSON\.parse\((".*")\);$/s.exec(code ?? "")?.[1];
+  assert.ok(text, `not handed over as data: ${code?.slice(0, 60)}`);
+  return JSON.parse(JSON.parse(text));
+};
 
 test("stubs plus notes are exactly pieces.json, and the stubs are light", () => {
   const stubCode = load.call({}, resolve.call({}, "virtual:pieces-stub")!)!;
