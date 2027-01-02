@@ -1536,6 +1536,27 @@ export function residentBytes(): number {
 export const loaded = (set: string, m: number): Loaded | undefined => banks.get(set)?.get(m);
 export const setUnreachable = (set: string) => unreachable.has(set);
 
+/**
+ * D2172: of a plan's sets, those that could not be had: fewer than half of the notes asked for are there, and some of
+ * them failed (a stray note missing is covered by its neighbour, retuned).
+ */
+export function missingSets(plan: Plan): string[] {
+  return plan
+    .filter(({ set, notes }) => {
+      if (!notes.length || heldOff.has(set)) return false;
+      const bank = banks.get(set);
+      const have = notes.filter((m) => bank?.has(m)).length;
+      return have * 2 < notes.length && (unreachable.has(set) || notes.some((m) => failedAt.has(`${set}:${m}`)));
+    })
+    .map(({ set }) => set);
+}
+/** D2172: what failed forgotten, so that the next load asks for it again (TRY AGAIN, or the connection back). */
+export function forgetFailures() {
+  failedAt.clear();
+  failures.clear();
+  unreachable.clear();
+}
+
 /** Every decoded recording of a set, for picking the nearest one ready. */
 export const loadedMidis = (set: string): number[] => [...(banks.get(set)?.keys() ?? [])];
 

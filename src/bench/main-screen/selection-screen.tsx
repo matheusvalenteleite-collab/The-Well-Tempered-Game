@@ -1,4 +1,5 @@
 /** The phone's selection screen (Selection.tsx), with everything the main screen hands it. */
+import { MissingSound } from "../MissingSound.tsx";
 import type { Dispatch, SetStateAction } from "react";
 import { type Lang, setLang, tr } from "../../i18n/index.ts";
 import { needsPicker } from "../../touch/band/picks.ts";
@@ -22,6 +23,9 @@ import { quickDrums } from "./small-parts.tsx";
 
 /** What it is given by the main screen (src/bench/BenchApp.tsx), under the same names. */
 export interface SelectionScreen {
+  missing: { sets: string[]; trying: boolean };
+  fetchMissing: () => void;
+  note: string;
   basicsAct: (act: number) => void;
   begin: (piece: string) => void;
   clearKnob: { on: boolean; toggle: () => void; } | undefined;
@@ -55,7 +59,7 @@ export interface SelectionScreen {
   stopHearing: () => void;
 }
 
-export const selectionScreen = ({ basicsAct, begin, clearKnob, drumsOn, f, from, full, lag, lite, open, opened, pick, playSubject, premade, rate, setDrumsOn, setDrumTick, setFilm, setHearing, setHowTo, setLite, setOpened, setPhase, setPick, setSound, setTempoRates, sound, soundAt, start, startListen, stopHearing }: SelectionScreen) =>
+export const selectionScreen = ({ missing, fetchMissing, note, basicsAct, begin, clearKnob, drumsOn, f, from, full, lag, lite, open, opened, pick, playSubject, premade, rate, setDrumsOn, setDrumTick, setFilm, setHearing, setHowTo, setLite, setOpened, setPhase, setPick, setSound, setTempoRates, sound, soundAt, start, startListen, stopHearing }: SelectionScreen) =>
   <Selection
     piece={f.id}
     current={opened}
@@ -104,10 +108,14 @@ export const selectionScreen = ({ basicsAct, begin, clearKnob, drumsOn, f, from,
     tempo={hasTempoRange(f.id) ? { id: f.id, rate, steps: premade && !!stepTempi(f.id), locked: !APP.lite, set: (r) => setTempoRates(saveRate(f.id, r)) } : undefined}
     sound={APP.lite ? { locked: !full && !soundUnlocked(f.id, lite), value: sound, name: tr(presetById(sound).name.replace(/ \(SAMPLED\)$/, "")) /* D1401: " · RECORDED" kept (CAPELLA · RECORDED was shown as CAPELLA) */, sounds: soundsFor(f.id), own: ownSoundFor(f.id), ownName: ownSoundFor(f.id) ? presetById(ownSoundFor(f.id)!).name : undefined, set: setSound, band: (sid) => (needsPicker(presetById(sid), f.voices.length, f.id) ? { preset: sid, count: f.voices.length } : null) } : undefined}
     note={
-      lag !== null && lag > 0.02 ? (
-        <p className="tg-note tb-lag-note sel-lag" id="sel-lag-note">
-          {tr("HEADPHONE DELAY {ms} MS IS ON", { ms: Math.round(lag * 1000) })}
-        </p>
-      ) : undefined
+      <>
+        {lag !== null && lag > 0.02 && (
+          <p className="tg-note tb-lag-note sel-lag" id="sel-lag-note">
+            {tr("HEADPHONE DELAY {ms} MS IS ON", { ms: Math.round(lag * 1000) })}
+          </p>
+        )}
+        {note && <p className="tg-note sel-note">{note}</p>}
+        {missing.sets.length > 0 && <MissingSound again={fetchMissing} trying={missing.trying} />}
+      </>
     }
   />;

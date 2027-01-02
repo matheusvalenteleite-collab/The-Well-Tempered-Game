@@ -15,7 +15,7 @@ import { SmoothClock } from "./headphones.ts";
 import { heldChange, isPedal, liveRegistration, onLiveRegistration, organPatchOf, type Registration } from "./registration.ts";
 import { bandRegistration } from "./colour.ts";
 import { loadConsCuts } from "./chip/vox-cons-load.ts";
-import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument, setVowelsWanted, TAMB_FILES } from "./sampled.ts";
+import { BOSSA_KIT_FILES, BOSSA_KIT_SET, BRUSH_FILES, BRUSH_SET, LATIN_FILES, LATIN_SET, loaded, type Loaded, loadedMidis, loadOne, loadPlanStaged, missingSets, MAX_SHIFT_ANY, nearestSample, ROCK_KIT_RMS, ROCK_KIT_SET, rockKitMidi, SAMPLED, type SampledInstrument, setVowelsWanted, TAMB_FILES } from "./sampled.ts";
 import { bowGain, bowTone, brassMix, breathGain, breathTone, breathVib, freeBreathDb, freeBreathTone, type BreathRange, BRIGHT_SPAN, fingerVib, holdMode, landing, messaGain, pulseWave, swellBrass, swellGain, TOUCH_NEUTRAL, TOUCH_TAU, touchKind, touchLevelDb, tremRate, vibDepth, wahAt, widthOf } from "./touch-expr.ts";
 import { fuzzCurve, isGuitarSample, pickLanding } from "./guitar.ts";
 import { lipVib, swayHold, TREMULANT_SWAY, tremulantAt } from "./shake-voice.ts";
@@ -1046,9 +1046,9 @@ export class Chip {
   /**
    * D190: load the recordings the ensemble needs for a piece: every voice's pitches, and the player's
    * own an octave either side (ORGANO PLENO). A phone keeps less (sampled.ts BUDGET). Notes played
-   * before their recording arrives are synthesized.
+   * before their recording arrives are synthesized. D2172: answers with the sets that could not be had (sampled.ts missingSets).
    */
-  prepare(pitches: number[], lead: number[] = [], opening?: Opening): Promise<void> {
+  prepare(pitches: number[], lead: number[] = [], opening?: Opening): Promise<string[]> {
     // D1170: SWITCHED-ON's analog filters (an audio worklet) loaded where the sound has hands (used only under MECH.synth).
     const vcf = HANDS_OF[preset().id] ? vcfLoad(this.ctx) : Promise.resolve(false);
     const phone = typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
@@ -1069,7 +1069,7 @@ export class Chip {
     // D1273: the singers' recorded consonants, for a sound with singers who sing the words (Patch.vox).
     const cons = [...new Set(Object.values(PATCHES).filter((pt) => pt.vox && pt.sample && SAMPLED[pt.sample as keyof typeof SAMPLED]?.cons).map((pt) => SAMPLED[pt.sample as keyof typeof SAMPLED].cons!))];
     const wantCons = (preset()?.slots ?? []).some((id) => !!id && !!(PATCHES[id as keyof typeof PATCHES] as Patch | null | undefined)?.vox);
-    return Promise.all([...staged.map((x) => x.all), vcf, ...(wantCons ? cons.map((f) => loadConsCuts(this.ctx, f)) : [])]).then(() => {});
+    return Promise.all([...staged.map((x) => x.all), vcf, ...(wantCons ? cons.map((f) => loadConsCuts(this.ctx, f)) : [])]).then(() => [...new Set(plans.flatMap(missingSets))]);
   }
   /** D542: the last prepare's opening zones loaded (resolved at once where no `opening` was given). */
   openingReady: Promise<void> = Promise.resolve();

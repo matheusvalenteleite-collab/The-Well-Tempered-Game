@@ -64,6 +64,8 @@ import { laneNotes } from "../touch/lanes.ts";
 import { setTuning } from "../touch/tuning.ts";
 import { accompaniment, startTick, stepRange, subjectMarks, entrySpans } from "../touch/voice-mode.ts";
 import { ProtoGame, type KeyPress } from "./proto-game.ts";
+import { forgetFailures } from "../touch/sampled.ts";
+import { useScreenLit } from "./screen-lit.ts";
 import { lineKey, subjectLine } from "./subject-line.ts";
 import { FuguePicker } from "./FuguePicker.tsx";
 import { resolveTuning, tuningPrefOf, type TuningPref } from "../touch/instrument-tuning.ts";
@@ -584,18 +586,36 @@ export function BenchApp() {
 
   // D190: a recorded ensemble loads the piece's recordings (every voice's pitches; the player's an
   // octave either side for ORGANO PLENO) once there is a sound to decode them into.
+  const prepareTurn = useRef(0);
   function prepareSound() {
     // D1319: where the band will be a recording (recorded-band.ts), only the player's own instruments load, at full rate.
     const ch = chip.current;
     const ru = ch ? recordedUrl(f.id, soundNow, bpm, played, ch.phone) : null;
     setRecordedVoices(ru && !recordedFailed(ru) ? played : null);
-    void chip.current?.prepare(
+    // D2172: what could not be downloaded is said on the piece's box (the last asked for has the say).
+    const turn = ++prepareTurn.current;
+    void ch?.prepare(
       everyNote(f).map((n) => n[2]),
       played.flatMap((v) => (f.voices[v] ?? []).map((n) => n[2])),
       // D542: the opening bars' recordings first.
       openingOf(f),
-    );
+    ).then((sets) => turn === prepareTurn.current && setMissing({ sets, trying: false }));
   }
+  /** D2172: the sound's recordings that could not be downloaded, and whether they are being asked for again. */
+  const [missing, setMissing] = useState<{ sets: string[]; trying: boolean }>({ sets: [], trying: false });
+  const fetchMissing = () => {
+    forgetFailures();
+    setMissing((m) => ({ ...m, trying: true }));
+    prepared.current();
+  };
+  const missingNow = useRef(missing);
+  missingNow.current = missing;
+  // The connection back: asked for again by itself.
+  useEffect(() => {
+    const back = () => missingNow.current.sets.length > 0 && fetchMissing();
+    window.addEventListener("online", back);
+    return () => window.removeEventListener("online", back);
+  }, []);
   // (ensureChip may run from the first render's listener: it reaches this render's piece through a ref.)
   const prepared = useRef(prepareSound);
   prepared.current = prepareSound;
@@ -722,8 +742,8 @@ export function BenchApp() {
     }
     if (ch.ctx.state === "running") return go();
     ch.resume()
-      .then(() => (ch.ctx.state === "running" ? go() : setNote("The sound is still off: tap once more.")))
-      .catch(() => setNote("The sound is still off: tap once more."));
+      .then(() => (ch.ctx.state === "running" ? go() : setNote(tr("The sound is still off: tap once more."))))
+      .catch(() => setNote(tr("The sound is still off: tap once more.")));
   };
   /** D326, TOOLS: PRACTICE (unscored) or HEAR THE OTHERS, straight into the run. */
   const practise = (s: ToolsState, listen: boolean) => {
@@ -763,8 +783,8 @@ export function BenchApp() {
     setLsView({ bar: barAt(lf, first), section: "", playing: true, voice: v, named: false, rate: 1, base: bpm, steps: RECORDED_SOUNDS.has(soundNow) });
     setNote("");
     ch.resume()
-      .then(() => (ch.ctx.state === "running" ? setPhase({ kind: "play" }) : (lstn.current = null, setLsView(null), setNote("The sound is still off: tap once more."))))
-      .catch(() => (lstn.current = null, setLsView(null), setNote("The sound is still off: tap once more.")));
+      .then(() => (ch.ctx.state === "running" ? setPhase({ kind: "play" }) : (lstn.current = null, setLsView(null), setNote(tr("The sound is still off: tap once more.")))))
+      .catch(() => (lstn.current = null, setLsView(null), setNote(tr("The sound is still off: tap once more."))));
   };
   /**
    * A jump (a seek, a section, a voice changed): B of the jump page (D1294): the output faded out over 60 ms, the game stopped and built again at the
@@ -1260,6 +1280,8 @@ export function BenchApp() {
   useEffect(() => listenToKeys({ asking, canPause, game, keyDownRef, paused, pauseNow, phase, proto, quit, resumeNow, run, wheel }));
 
   const playing = phase.kind === "play";
+  // D2172: the phone does not dim while a piece plays.
+  useScreenLit(playing && !paused);
   phaseRef.current = phase.kind;
   /** D230: SCALE KEYS chosen for the computer's HIGHWAY. */
   // D236: SCALE KEYS withdrawn from play (the owner: "a complete failure"); the home row only.
@@ -1344,7 +1366,7 @@ export function BenchApp() {
           ❚❚
         </button>
       )}
-      {playing && paused && pauseScreen({ clearKnob, kimiko, quit, resumeNow })}
+      {playing && paused && pauseScreen({ missing, fetchMissing, clearKnob, kimiko, quit, resumeNow })}
       {/* D380: iPhone Safari, not installed: ADD TO HOME SCREEN, once, on the selection only (never in play). */}
       {fetching && <div className="tb-fetching" aria-hidden="true" />}
       {APP.lite && !APP.glenn && <InstallHint busy={intro || phase.kind !== "home" || calib || !!film} />}
@@ -1389,7 +1411,7 @@ export function BenchApp() {
       {wheel && !APP.lite && (phase.kind === "home" || phase.kind === "title") && <FuguePicker current={pick.piece} close={() => setWheel(false)} pick={open} paused={phase.kind === "title"} />}
       {/* D308: ⚙ opens over the cards, which stay behind it (not the music box). */}
       {/* D371: on a phone (every device of the friends') the selection screen in three columns (Selection.tsx); the list where unlocked on a computer. */}
-      {APP.lite && platform === "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && selectionScreen({ basicsAct, begin, clearKnob, drumsOn, f, from, full, lag, lite, open, opened, pick, playSubject, premade, rate, setDrumsOn, setDrumTick, setFilm, setHearing, setHowTo, setLite, setOpened, setPhase, setPick, setSound, setTempoRates, sound, soundAt, start, startListen, stopHearing })}
+      {APP.lite && platform === "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && selectionScreen({ missing, fetchMissing, note, basicsAct, begin, clearKnob, drumsOn, f, from, full, lag, lite, open, opened, pick, playSubject, premade, rate, setDrumsOn, setDrumTick, setFilm, setHearing, setHowTo, setLite, setOpened, setPhase, setPick, setSound, setTempoRates, sound, soundAt, start, startListen, stopHearing })}
       {APP.lite && intro && <Intro begin={introBegin} end={introEnd} />}
       {APP.lite && howTo && <HowTo sound={{ play: playClip, stop: stopHearing }} chip={ensureChip} restore={() => (setPreset(presetById(soundNow).id), prepareSound())} close={() => (stopHearing(), setHowTo(false))} />}
       {film && filmOf(film) && (
@@ -1399,7 +1421,7 @@ export function BenchApp() {
       )}
       {APP.lite && platform !== "mobile" && (phase.kind === "home" || phase.kind === "title" || phase.kind === "settings") && <LiteGrid soundOf={soundAt} beaten={lite.beaten} best={lite.best} scores={lite.scores} bestOld={lite.bestOld} scoresOld={lite.scoresOld} current={opened && pick.piece} open={open} hear={(id) => setPick({ piece: id, share: 0, voice: -1 }, () => setHearing(id))} settings={() => setPhase({ kind: "settings" })} setLang={(l: Lang) => (setLang(l), setLite(readLite()))} />}
       {APP.lite && hearing && phase.kind === "home" && <HearSubject id={hearing} play={playSubject} stop={stopHearing} close={() => setHearing(null)} />}
-      {phase.kind === "title" && titleCard({ btLite, clearKnob, f, from, full, herHere, hm, home, hp, kimiko, lag, lesson, note, open, opensTempo, pick, platform, premade, proto, rate, setLag, setPhase, setPick, setSound, setTempoRates, sound, soundNow, start, startListen, tuning })}
+      {phase.kind === "title" && titleCard({ missing, fetchMissing, btLite, clearKnob, f, from, full, herHere, hm, home, hp, kimiko, lag, lesson, note, open, opensTempo, pick, platform, premade, proto, rate, setLag, setPhase, setPick, setSound, setTempoRates, sound, soundNow, start, startListen, tuning })}
       {phase.kind === "achievements" && <Achievements close={back} tab={phase.fresh?.length ? "feats" : "seals"} fresh={phase.fresh} />}
       {phase.kind === "lessons" && <LessonMap platform={platform} focus={phase.focus} play={beginLesson} close={back} />}
       {asking && (

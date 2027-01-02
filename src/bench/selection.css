@@ -156,6 +156,8 @@
 .sel-link { padding: 3px 0; font-family: var(--tg-pixel); font-size: 6px; line-height: 1.4; text-align: left; color: #a8a6c8; background: none; border: 0; cursor: pointer; }
 .sel-hint { flex: 1 1 auto; margin: 10px 0 0; font-family: var(--tg-pixel); font-size: 7px; line-height: 1.9; color: #a8a6c8; }
 .sel-lag { flex: none; margin: 0; font-size: 5px; }
+.sel-note, .sel-right .tb-missing-sound { flex: none; margin: 0; font-family: var(--tg-pixel); font-size: 6px; line-height: 1.5; }
+.sel-right .tb-missing-sound .tg-link { display: block; font-size: 7px; padding: 0; white-space: nowrap; }
 .sel-play { flex: none; width: 100%; min-height: 40px; padding: 8px 0; font-size: 12px; }
 .sel-play:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #b8322a; }
 

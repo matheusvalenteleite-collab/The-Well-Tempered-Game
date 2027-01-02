@@ -581,6 +581,13 @@ export const PT: Record<string, string> = {
   "This mode needs the phone held sideways.": "Este modo precisa do celular de lado.",
   "This mode needs the phone held upright.": "Este modo precisa do celular em pé.",
   "BACK TO THE CARDS": "VOLTAR ÀS PEÇAS",
+  // D2172: the error screen, the instrument that could not be downloaded.
+  "The sound is still off: tap once more.": "O som ainda está desligado: toque mais uma vez.",
+  "SOMETHING WENT WRONG": "ALGO DEU ERRADO",
+  "The game has stopped. Your records and settings are safe.": "O jogo parou. Seus recordes e ajustes estão a salvo.",
+  "START AGAIN": "COMEÇAR DE NOVO",
+  "DOWNLOADING THE INSTRUMENT…": "BAIXANDO O INSTRUMENTO…",
+  "THE INSTRUMENT IS NOT DOWNLOADED: A SIMPLER SOUND PLAYS.": "O INSTRUMENTO NÃO FOI BAIXADO: TOCA UM SOM MAIS SIMPLES.",
   "MOBILE ONLY": "SÓ NO CELULAR",
   "The Well-Tempered Game is played with two thumbs on a phone or tablet, held sideways. Open this page there.": "O Jogo Bem Temperado se joga com dois polegares, num celular ou tablet de lado. Abra esta página lá.",
   // D344 (WTC 1.57): HOW TO PLAY's levels, the friends' DRUMS and single reading.

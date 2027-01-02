@@ -7,6 +7,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { APP } from "./config.ts";
 import { BenchApp } from "./BenchApp.tsx";
+import { ErrorScreen } from "./ErrorScreen.tsx";
 import { markVersion } from "./version.ts";
 import { isSurelyComputer } from "./home.ts";
 import { unlocked } from "./unlock.ts";
@@ -55,8 +56,10 @@ void Promise.all([loadPiecePair(first), loadPiecePair("wtc1f02")])
   .then(() => {
     createRoot(document.getElementById("root")!).render(
       <StrictMode>
-        {isSurelyComputer() && !unlocked() ? <MobileOnly /> : <BenchApp />}
-        <Sideways />
+        <ErrorScreen>
+          {isSurelyComputer() && !unlocked() ? <MobileOnly /> : <BenchApp />}
+          <Sideways />
+        </ErrorScreen>
       </StrictMode>,
     );
     setTimeout(() => prefetchPieces(first), 1500);

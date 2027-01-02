@@ -1,4 +1,5 @@
 /** The card of the piece chosen, before play: its voices, sound, tempo and PLAY. */
+import { MissingSound } from "../MissingSound.tsx";
 import type { Dispatch, SetStateAction } from "react";
 import { tr } from "../../i18n/index.ts";
 import { PistonSettings } from "../../touch/RegistrationStops.tsx";
@@ -26,6 +27,8 @@ import { HER_CREDIT, herLine } from "./words.ts";
 
 /** What it is given by the main screen (src/bench/BenchApp.tsx), under the same names. */
 export interface TitleCard {
+  missing: { sets: string[]; trying: boolean };
+  fetchMissing: () => void;
   btLite: (ctx?: AudioContext | undefined) => boolean;
   clearKnob: { on: boolean; toggle: () => void; } | undefined;
   f: TouchFugue;
@@ -58,7 +61,7 @@ export interface TitleCard {
   tuning: { id: string; a: number; };
 }
 
-export const titleCard = ({ btLite, clearKnob, f, from, full, herHere, hm, home, hp, kimiko, lag, lesson, note, open, opensTempo, pick, platform, premade, proto, rate, setLag, setPhase, setPick, setSound, setTempoRates, sound, soundNow, start, startListen, tuning }: TitleCard) =>
+export const titleCard = ({ missing, fetchMissing, btLite, clearKnob, f, from, full, herHere, hm, home, hp, kimiko, lag, lesson, note, open, opensTempo, pick, platform, premade, proto, rate, setLag, setPhase, setPick, setSound, setTempoRates, sound, soundNow, start, startListen, tuning }: TitleCard) =>
   <PlayPop id={f.id} voice={pick.voice} singing={voicesFrom(f, from)} setVoice={(v) => setPick({ voice: v })} play={() => start()} {...{ listen: () => startListen() }} close={home} rules={RULE_LEVELS[proto.id]} {...(APP.lite ? { sound, setSound, tuning: tuningShort(tuning), plain: !full } : {})} learn={APP.dev && TRACKS[platform].some((l) => l.mode === proto.id) ? () => setPhase({ kind: "lessons", focus: proto.id }) : undefined}>
     {/* D420: what each thumb piston holds (the single stops, TUTTI, ROOM, the pedal's 16′), set before the run. */}
     {hasStops(presetById(soundNow).id) && !lesson && <PistonSettings presetId={presetById(soundNow).id} piece={f.id} />}
@@ -87,6 +90,7 @@ export const titleCard = ({ btLite, clearKnob, f, from, full, herHere, hm, home,
     {kimiko && <p className="tg-card-sub tb-her">{herLine(hm ? herState(hm) : null)}</p>}
     {kimiko && <p className="tg-card-sub tb-her-credit">{HER_CREDIT}</p>}
     {note && <p className="tg-note">{note}</p>}
+    {missing.sets.length > 0 && !kimiko && <MissingSound again={fetchMissing} trying={missing.trying} />}
     {lag !== null && lag > 0.02 && (
       // D260: a delay in force is never hidden: shown where the game is started, with a way out.
       <p className="tg-note tb-lag-note" id="lag-note">

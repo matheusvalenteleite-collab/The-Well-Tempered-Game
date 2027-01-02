@@ -4,6 +4,7 @@
  * is named in its voice's colour. The game gets every tap, slide and lift with the event's time; a
  * finished tap (lift) is also reported, since phones let a page start its sound only then.
  */
+import { safely } from "./fatal.ts";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { cancelled, onSide, touchDown, touchMove, touchUp, type Side, type Touches } from "./thumbs.ts";
 
@@ -65,9 +66,10 @@ export function PlayArea(p: {
         g.clearRect(0, 0, w, h);
         paint.current?.(g, w, h);
       }
-      raf = requestAnimationFrame(loop);
+      raf = requestAnimationFrame(turn);
     };
-    raf = requestAnimationFrame(loop);
+    const turn = safely(loop); // D2172
+    raf = requestAnimationFrame(turn);
     return () => cancelAnimationFrame(raf);
   }, [paint]);
 

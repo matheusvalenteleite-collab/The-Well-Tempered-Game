@@ -1,4 +1,5 @@
 /** One run of play (a game, a lesson, a practice run, LISTEN or a take heard again): builds the game for it, draws it frame by frame, ends it; what it returns undoes it all when play is left. The main screen's effect on `phase`. */
+import { safely } from "../../touch/fatal.ts";
 import type { Dispatch, MutableRefObject, RefObject, SetStateAction } from "react";
 import { tr } from "../../i18n/index.ts";
 import { type Frame, rollFoot } from "../../touch/MusicBox.tsx";
@@ -510,9 +511,11 @@ export function playTake({ bas, basDrums, basicsDone, basJoin, basMiss, basMisse
       }
       return;
     }
-    raf = requestAnimationFrame(loop);
+    raf = requestAnimationFrame(turn);
   };
-  raf = requestAnimationFrame(loop);
+  // D2172: a fault in the loop froze the game without a word: the error screen.
+  const turn = safely(loop);
+  raf = requestAnimationFrame(turn);
   return () => {
     cancelAnimationFrame(raf);
     // D376: a take left before its end (QUIT, back to the cards) kept as stopped.
