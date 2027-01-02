@@ -57,11 +57,11 @@ The same user's twin "BWV 827: Partita III (A = 415 Hz) - Harpsichord sound" (sc
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (2 Jan 2027: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 3, pp. 70-81: `signs/print/edits.tsv`, D2150. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 2 Jan 2027 (D2150)
 
 All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 789831 by verits99 (https://musescore.com/user/13172/scores/789831), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -76,3 +76,11 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv827-7 | Gigue | 12/8 | {'half': 1, 'bars': [24]}, {'half': 2, 'bars': [50]} | - |
 
 **Corrected 28 Dec 2026 (D2095):** Allemande (bwv827-2) is an upbeat and 16 bars; Sarabande (bwv827-4) is an upbeat and 28 bars. The table of movements above still counts from one measure too early for them (the first pass took the upbeat for bar 1); the game follows the corrected count, checked by test/d2095-suite-ends.test.ts.
+
+**Read against the print 2 Jan 2027 (D2150):** `signs/print/edits.tsv` lists every difference between the file and the print (122 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- Corrente bar 52, beat 3: the D is natural in the file, and no sharp is seen in the print;
+- Corrente bar 17: the three-wave signs are read as long trills;
+- Allemande bar 6: a hook stands before the mordent, read as a short appoggiatura;
+- the signs rest on this one edition; the first print of 1727, the 1731 collection and the early version in Anna Magdalena's book of 1725 were not compared.
+
+**First endings:** the Burlesca's first half has one (the file's measure 340), now played. The two playings of the other halves agree but for the upbeat, the Sarabande's bar 23 and the Burlesca's bar 17, where the print decides.

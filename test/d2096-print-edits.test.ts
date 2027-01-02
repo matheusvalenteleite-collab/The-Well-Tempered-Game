@@ -20,7 +20,7 @@ const all = JSON.parse(readFileSync(new URL("../data/touch/more-bach.json", impo
  * Courante II 16, in B minor, A sharp; Double I 11, G natural as in the bass; Double II 6, in E major, D sharp; Sarabande 13, G natural as in the voice above;
  * Gigue 21 and 22, naturals the print sets over the signs. 811's Prelude 35: F sharp under the G sharp, no augmented second; Courante 25, going to B flat, E flat; Gigue 20, F natural, and 32, E flat (the print's flat by the sign).
  */
-const FILE_NATURAL = new Set(["bwv825-1:9:0.5:D4:0.125*W" /* E natural only in the file; the print writes its natural a beat later */, "bwv816-3:22:0:D#5:1.5*w", "bwv816-3:23:1:D#5:1.5*t" /* the file spells its D sharp E flat, so its own note looks like the upper one */, "bwv811-1:35:1.5:G#5:3*DR", "bwv811-3:25:2:D5:1.5*W", "bwv811-8:20:0:E3:9*t/5", "bwv811-8:32:0:D4:3.5*t/2", "bwv806-1:13:3:E#2:1.5*M", "bwv806-4:16:4:B4:1.5*M", "bwv806-5:11:4:A5:1.5*UR", "bwv806-6:6:4:C#5:1.5*W", "bwv806-7:13:2:F#3:1*W", "bwv806-10:21:2:F#5:0.75*w", "bwv806-10:22:2:B3:0.75*w", "bwv807-2:8:2:E3:1.25*M", "bwv807-7:54:1.5:E4:0.5*W", "bwv807-7:128:1.5:E4:0.5*W"]);
+const FILE_NATURAL = new Set(["bwv827-4:0:2:G#4:0.5*M", "bwv827-4:1:2:G#3:0.5*M", "bwv827-4:2:2:G#4:0.5*M", "bwv827-4:3:2:G#4:0.5*M", "bwv827-4:22:2:G#5:0.5*M", "bwv827-4:26:2:G#5:0.5*M" /* the file writes F natural under the G sharp, an augmented second; the game plays F sharp, as everywhere under a leading note */, "bwv825-1:9:0.5:D4:0.125*W" /* E natural only in the file; the print writes its natural a beat later */, "bwv816-3:22:0:D#5:1.5*w", "bwv816-3:23:1:D#5:1.5*t" /* the file spells its D sharp E flat, so its own note looks like the upper one */, "bwv811-1:35:1.5:G#5:3*DR", "bwv811-3:25:2:D5:1.5*W", "bwv811-8:20:0:E3:9*t/5", "bwv811-8:32:0:D4:3.5*t/2", "bwv806-1:13:3:E#2:1.5*M", "bwv806-4:16:4:B4:1.5*M", "bwv806-5:11:4:A5:1.5*UR", "bwv806-6:6:4:C#5:1.5*W", "bwv806-7:13:2:F#3:1*W", "bwv806-10:21:2:F#5:0.75*w", "bwv806-10:22:2:B3:0.75*w", "bwv807-2:8:2:E3:1.25*M", "bwv807-7:54:1.5:E4:0.5*W", "bwv807-7:128:1.5:E4:0.5*W"]);
 const SECOND: Record<string, { in: string; after: number }> = { "bwv806-9": { in: "bwv806-8", after: 48 }, "bwv807-6": { in: "bwv807-5", after: 56 }, "bwv808-6": { in: "bwv808-5", after: 34 }, "bwv809-6": { in: "bwv809-5", after: 32 }, "bwv810-6": { in: "bwv810-5", after: 80 }, "bwv811-7": { in: "bwv811-6", after: 32 }, "bwv812-5": { in: "bwv812-4", after: 24 }, "bwv814-6": { in: "bwv814-5", after: 36 }, "bwv825-6": { in: "bwv825-5", after: 38 } };
 const placeOf = (r: { id: string; bar: number }) => {
   const second = SECOND[r.id];
@@ -30,7 +30,7 @@ const placeOf = (r: { id: string; bar: number }) => {
 };
 const notesOf = (f: TouchFugue) => [...f.voices.flat(), ...(f.bandVoices ?? []).filter((b) => !b.as).flatMap((b) => b.notes)];
 
-for (const [bwv, count] of [["806", 209], ["807", 70], ["808", 75], ["809", 119], ["810", 48], ["811", 90], ["812", 43], ["813", 113], ["814", 87], ["815", 60], ["816", 55], ["817", 65], ["825", 61], ["826", 26]] as const) {
+for (const [bwv, count] of [["806", 209], ["807", 70], ["808", 75], ["809", 119], ["810", 48], ["811", 90], ["812", 43], ["813", 113], ["814", 87], ["815", 60], ["816", 55], ["817", 65], ["825", 61], ["826", 26], ["827", 66]] as const) {
 const rows = readPrintEdits(text(bwv));
 test(`BWV ${bwv}: every note and sign the table puts in is in the game`, () => {
   let notes = 0;
@@ -47,7 +47,7 @@ test(`BWV ${bwv}: every note and sign the table puts in is in the game`, () => {
       assert.ok(notesOf(f).some((n) => (r.bar ? Math.abs(n[0] - on) <= 2 : n[0] >= bar.from && n[0] < bar.one) && n[2] === p.midi), `${r.id} bar ${r.bar}: ${it}`);
       notes++;
       if (!m[4]) continue;
-      const own = [...ornamentsOf(f)].some(([k, o]) => k.endsWith(`:${on}`) && o.signs.includes(m[4]));
+      const own = [...ornamentsOf(f)].some(([k, o]) => (r.bar ? k.endsWith(`:${on}`) : Number(k.split(":").pop()) < bar.one) && o.signs.includes(m[4]));
       const band = (f.bandVoices ?? []).some((b) => b.orn?.some(([t, midi, s]) => t === on && midi === p.midi && s === m[4]));
       assert.ok(own || band, `${r.id} bar ${r.bar}: the sign of ${it}`);
       signs++;

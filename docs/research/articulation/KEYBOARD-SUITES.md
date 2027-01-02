@@ -165,7 +165,7 @@ I could not listen to recordings, and found no published analysis of the named p
 - **Dancer's step and metre:** various.
 - **Period rule (from memory, unverified unless marked; see section V):** These are titled character pieces: Bach gives the title, which suggests a mood (burlesque, jest, capricious) but not an articulation. No period source I know prescribes one.
 - **Hold proposal:** step 90%; leap 80%; repeated note 65%.
-- **Exceptions:** Burlesca (827-5) and Scherzo (827-6) have signs unread in the repo (b.19-20 and two open points).
+- **Exceptions:** none left: the Burlesca's and the Scherzo's signs are read since D2150 (2 Jan 2027).
 
 ### Anglaise (1 movements)
 
@@ -287,13 +287,13 @@ I could not listen to recordings, and found no published analysis of the named p
 | bwv826-4 | P2 | Sarabande | sarabande | 3/4 | 24 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2147). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv826-5 | P2 | Rondeaux | character | 3/8 | 113 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2147). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv826-6 | P2 | Capriccio | character | 2/4 | 192 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2147). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
-| bwv827-1 | P3 | Fantasia | fantasia | 3/8 | 120 | BG spot check: 5 signs (b.52, 54, 65, 78, 96), fermata. No tempo word. | no reading; instrument table only; 2 ornament sign(s) in game data |
-| bwv827-2 | P3 | Allemande | allemande | 4/4 | 16 | BG spot check: about 15 short trills; open at b.1 and b.7. | no reading; instrument table only; 0 ornament sign(s) in game data |
-| bwv827-3 | P3 | Corrente | corrente | 3/4 | 57 | BG spot check: 6 signs (b.24, 30, 32, 40, 54, 55); heading "Courante", 3/4. | no reading; instrument table only; 0 ornament sign(s) in game data |
-| bwv827-4 | P3 | Sarabande | sarabande | 3/4 | 28 | BG spot check: about 30 short trills (the print's plain wavy line, not mordents). | no reading; instrument table only; 0 ornament sign(s) in game data |
-| bwv827-5 | P3 | Burlesca | character | 3/4 | 40 | BG spot check: about 18 short trills. | no reading; instrument table only; 0 ornament sign(s) in game data |
-| bwv827-6 | P3 | Scherzo | character | 2/4 | 33 | BG spot check: signs b.19-20; open: b.12 and b.32. | no reading; instrument table only; 0 ornament sign(s) in game data |
-| bwv827-7 | P3 | Gigue | gigue | 12/8 | 51 | BG spot check: 1 short trill (b.44), fermata; heading "Gique", 12/8. | no reading; instrument table only; 0 ornament sign(s) in game data |
+| bwv827-1 | P3 | Fantasia | fantasia | 3/8 | 120 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2150). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv827-2 | P3 | Allemande | allemande | 4/4 | 16 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2150). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv827-3 | P3 | Corrente | corrente | 3/4 | 57 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2150). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv827-4 | P3 | Sarabande | sarabande | 3/4 | 28 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2150). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv827-5 | P3 | Burlesca | character | 3/4 | 40 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2150). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv827-6 | P3 | Scherzo | character | 2/4 | 33 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2150). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv827-7 | P3 | Gigue | gigue | 12/8 | 51 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2150). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv828-1 | P4 | Ouverture | overture | 2/2 | 128 | BG read: slow section cut time (b.1-18), then 9/8 fugal section; about 18 short trills, small notes, fermata. No tempo word. | no reading; instrument table only; 9 ornament sign(s) in game data |
 | bwv828-2 | P4 | Allemande | allemande | 4/4 | 57 | BG read: 4 trills, 1 mordent (b.28); sixteenth triplets marked "3". | no reading; instrument table only; 0 ornament sign(s) in game data |
 | bwv828-3 | P4 | Courante | courante | 3/2 | 41 | BG read: about 21 trills, 1 mordent (b.5). BG scan read 3/4 but blurred: unverified, do not rely on it (data says 3/2). | no reading; instrument table only; 10 ornament sign(s) in game data |

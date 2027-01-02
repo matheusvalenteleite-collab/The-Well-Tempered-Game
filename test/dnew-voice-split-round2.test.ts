@@ -11,16 +11,15 @@ import { loadExtras, MORE_BACH, type TouchFugue } from "../src/touch/fugue.ts";
 
 await loadExtras();
 const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).reduce((t, b) => t + b.notes.length, 0);
-const SATB = ["Soprano", "Alto", "Tenor", "Bass"], SMB = ["Soprano", "Middle voice", "Bass"];
+const SATB = ["Soprano", "Alto", "Tenor", "Bass"];
 const PIECES: Record<string, [number, string[], number[]]> = {
-  "bwv827-6": [388, SMB, [0, 1, 2]],
   bwv637: [503, SATB, [0, 1, 2, 3]],
   bwv939: [180, ["Soprano", "Middle voice", "Bass"], [0, 1, 2]],
   "bwv902-2": [643, SATB, [0, 1, 2, 3]],
   "bwv988-29": [717, SATB, [0, 1, 2, 3]],
 };
 
-test("D2011: five pieces split by line, every note kept, every line carrying notes", () => {
+test("D2011: four pieces (827-6 is two hands since D2150) split by line, every note kept, every line carrying notes", () => {
   for (const [id, [notes, names, playable]] of Object.entries(PIECES)) {
     const f = MORE_BACH.find((x) => x.id === id)!;
     assert.ok(f, id);
