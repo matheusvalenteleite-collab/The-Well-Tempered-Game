@@ -50,11 +50,11 @@ The same user's twin "BWV 814: French Suite III (A = 415 Hz) - Harpsichord sound
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (2 Jan 2027: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 45.1 (the revised edition, E. Naumann), pp. 100-105: `signs/print/edits.tsv`, D2132. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 2 Jan 2027 (D2132)
 
 All 7 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 762581 by verits99 (https://musescore.com/user/13172/scores/762581), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -67,3 +67,16 @@ All 7 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv814-5 | Menuet | 3/4 | {'half': 1, 'bars': [16]}, {'half': 2, 'bars': []} | - |
 | bwv814-6 | Trio | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv814-7 | Gigue | 3/8 | {'half': 1, 'bars': [34]}, {'half': 2, 'bars': [68]} | - |
+
+**Read against the print 2 Jan 2027 (D2132):** `signs/print/edits.tsv` lists every difference between the file and the print (118 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- Allemande bar 12: a mordent printed between the two left-hand voices, read on the C sharp;
+- Allemande bar 10: a small low F sharp printed as an alternative, not entered;
+- Courante bar 1: a bracketed C sharp, not entered;
+- Trio bar 1: a short trill, or a trill with a line running up;
+- Sarabande bar 22 and Menuet bars 22 and 29: the edition prints variants; the main text is taken;
+- Anglaise bars 17 and 19, Trio bar 18: signs the edition puts in brackets, played;
+- the signs rest on this one edition; no manuscript was compared.
+
+**First ending (D2132):** the Menuet's first half, compared with the print.
+
+**Joined 2 Jan 2027 (D2132):** The Menuet, the Trio and the Menuet again are one piece in the game (bwv814-5); bwv814-6 is only a building step. The da capo is the print's.

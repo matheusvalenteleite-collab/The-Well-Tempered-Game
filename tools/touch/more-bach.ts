@@ -1967,6 +1967,14 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv813-4": [[4, 2, "Eb", "perfect"], [8, 2, "g", "perfect"], [9, 2, "f", "imperfect"], [10, 2, "Eb", "imperfect"], [16, 2, "c", "perfect"]],
   "bwv813-5": [[8, 0, "Eb", "perfect"], [16, 0, "f", "perfect"], [24, 0, "c", "half"], [32, 0, "c", "perfect"]],
   "bwv813-6": [[15, 0, "Ab", "imperfect"], [31, 0, "g", "perfect"], [75, 0, "c", "deceptive"], [83, 0, "c", "perfect"]],
+  // French Suite 3 (D2133). The first halves of the Allemande and the Courante close on an F sharp major chord.
+  "bwv814-1": [[6, 0, "D", "perfect"], [12, 0, "F#", "perfect"], [16, 2, "e", "imperfect"], [24, 0, "b", "perfect"]],
+  "bwv814-2": [[5, 0, "b", "imperfect"], [12, 0, "F#", "perfect"], [16, 0, "G", "imperfect"], [19, 0, "e", "perfect"], [28, 0, "b", "perfect"]],
+  "bwv814-3": [[4, 2, "b", "half"], [8, 0, "D", "perfect"], [16, 0, "f#", "perfect"], [21, 0, "b", "imperfect"], [24, 0, "b", "perfect"]],
+  "bwv814-4": [[8, 2, "D", "perfect"], [12, 2, "A", "imperfect"], [16, 0, "f#", "perfect"], [27, 2, "b", "deceptive"], [32, 0, "b", "perfect"]],
+  "bwv814-5": [[8, 0, "b", "half"], [16, 0, "D", "perfect"], [24, 0, "f#", "perfect"], [28, 0, "b", "half"], [36, 0, "b", "perfect"]],
+  "bwv814-6": [[8, 0, "b", "half"], [16, 0, "D", "perfect"], [20, 2, "b", "half"], [24, 0, "b", "perfect"]],
+  "bwv814-7": [[8, 0, "D", "imperfect"], [34, 0, "f#", "perfect"], [68, 0, "b", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -2015,6 +2023,7 @@ const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
   "bwv812-4": [{ repeat: 0, use: 156, of: 164 }],
   "bwv813-4": [{ repeat: 0, use: 206, of: 210 }],
   "bwv813-5": [{ repeat: 0, use: 243, of: 251 }],
+  "bwv814-5": [{ repeat: 0, use: 237, of: 253 }],
 };
 /**
  * D2103: the line a movement offers the player first, where the easiest line (voice-ease.ts) may be a filling one: the tune. The Gigue too, though
@@ -2027,7 +2036,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv810-1": 0, "bwv810-2": 0, "bwv810-3": 0, "bwv810-4": 0, "bwv810-5": 0, "bwv810-7": 0,
   "bwv811-1": 0, "bwv811-2": 0, "bwv811-3": 0, "bwv811-4": 0, "bwv811-5": 0, "bwv811-6": 0, "bwv811-8": 0,
   "bwv812-1": 0, "bwv812-2": 0, "bwv812-3": 0, "bwv812-4": 0, "bwv812-6": 0,
-  "bwv813-1": 0, "bwv813-2": 0, "bwv813-3": 0, "bwv813-4": 0, "bwv813-5": 0, "bwv813-6": 0 };
+  "bwv813-1": 0, "bwv813-2": 0, "bwv813-3": 0, "bwv813-4": 0, "bwv813-5": 0, "bwv813-6": 0,
+  "bwv814-1": 0, "bwv814-2": 0, "bwv814-3": 0, "bwv814-4": 0, "bwv814-5": 0, "bwv814-7": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -5637,6 +5647,14 @@ const DA_CAPO: Readonly<Record<string, { second: string; title: string; short: s
     lines: [{ name: "Soprano", of: [0, 0] }, { name: "Middle voice", of: [1, 1] }, { name: "Bass", of: [2, 2] }],
     playable: [0, 1, 2],
     sections: ["MENUET I", "MENUET II", "MENUET I AGAIN"],
+  },
+  "bwv814-5": {
+    second: "bwv814-6",
+    title: "French Suite No. 3 in B minor, Menuet and Trio",
+    short: "MENUET, TRIO",
+    lines: [{ name: "Right hand", of: [0, 0] }, { name: "Middle voice", of: [null, 1] }, { name: "Left hand", of: [1, 2] }],
+    playable: [0, 2],
+    sections: ["MENUET", "TRIO", "MENUET AGAIN"],
   },
 };
 /** D2100: the specs that are no piece of their own: a dance joined to the one before it. By the second dance's id, the first's. */
