@@ -1920,6 +1920,13 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv825-5": [[8, 0, "Bb", "half"], [16, 0, "F", "perfect"], [21, 0, "c", "perfect"], [32, 0, "Bb", "half"], [38, 0, "Bb", "perfect"]],
   "bwv825-6": [[4, 0, "Bb", "half"], [8, 0, "Bb", "half"], [12, 2, "g", "perfect"], [16, 0, "Bb", "perfect"]],
   "bwv825-7": [[16, 0, "F", "perfect"], [28, 0, "g", "perfect"], [48, 0, "Bb", "perfect"]],
+  // D2148: Partita 2's, read bar by bar against the print.
+  "bwv826-1": [[19, 2, "f", "perfect"], [23, 2, "g", "perfect"], [30, 0, "G", "perfect"], [91, 0, "c", "perfect"]],
+  "bwv826-2": [[6, 2, "c", "perfect"], [8, 2, "Bb", "imperfect"], [16, 2, "G", "perfect"], [22, 2, "f", "perfect"], [32, 2, "c", "perfect"]],
+  "bwv826-3": [[6, 0, "c", "imperfect"], [8, 0, "Bb", "imperfect"], [9, 0, "g", "half"], [12, 0, "G", "perfect"], [16, 0, "c", "imperfect"], [19, 0, "f", "imperfect"], [24, 0, "c", "perfect"]],
+  "bwv826-4": [[8, 1, "Eb", "imperfect"], [16, 0, "f", "perfect"], [24, 0, "c", "perfect"]],
+  "bwv826-5": [[16, 0, "c", "perfect"], [32, 0, "c", "half"], [48, 0, "c", "perfect"], [56, 0, "Eb", "half"], [64, 0, "Eb", "imperfect"], [80, 0, "c", "perfect"], [96, 0, "g", "perfect"], [112, 0, "c", "perfect"]],
+  "bwv826-6": [[4, 0, "c", "imperfect"], [8, 0, "g", "perfect"], [31, 0, "g", "perfect"], [45, 0, "f", "imperfect"], [48, 0, "c", "half"], [54, 0, "f", "perfect"], [77, 0, "G", "perfect"], [81, 0, "f", "imperfect"], [96, 0, "c", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -1990,7 +1997,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv815-1": 0, "bwv815-2": 0, "bwv815-3": 0, "bwv815-4": 0, "bwv815-5": 0, "bwv815-6": 0, "bwv815-7": 0,
   "bwv816-1": 0, "bwv816-2": 0, "bwv816-3": 0, "bwv816-4": 0, "bwv816-5": 0, "bwv816-6": 0, "bwv816-7": 0,
   "bwv817-1": 0, "bwv817-2": 0, "bwv817-3": 0, "bwv817-4": 0, "bwv817-5": 0, "bwv817-6": 0, "bwv817-7": 0, "bwv817-8": 0,
-  "bwv825-1": 0, "bwv825-2": 0, "bwv825-3": 0, "bwv825-4": 0, "bwv825-5": 0, "bwv825-7": 0 };
+  "bwv825-1": 0, "bwv825-2": 0, "bwv825-3": 0, "bwv825-4": 0, "bwv825-5": 0, "bwv825-7": 0,
+  "bwv826-1": 0, "bwv826-2": 0, "bwv826-3": 0, "bwv826-4": 0, "bwv826-5": 0, "bwv826-6": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",

@@ -45,6 +45,15 @@
         { "bar": 37, "factor": 1.25, "source": "editorial", "edition": "D1138: setting 3 on the listening page (public/dev/st-anne/), chosen at the owner's \"choose the best\": section II (6/4), quarter notes a quarter faster" },
         { "bar": 82, "factor": 1.1, "source": "editorial", "edition": "D1138: section III (12/8), quarter notes a tenth faster than section I's" }
       ]
+    },
+    "bwv826-1": {
+      "reference": "the Allegro (3/4, from bar 30)",
+      "own": true,
+      "entries": [
+        { "bar": 1, "factor": 0.23, "source": "recording", "edition": "D2149: Nils Anders Mortensen's recording (LAWO, 2026) gives the three parts a track each: the Grave adagio, 28 quarter notes in 1:09" },
+        { "bar": 8, "factor": 0.46, "source": "recording", "edition": "D2149: Nils Anders Mortensen's recording (LAWO, 2026) gives the three parts a track each: the Andante, 88 quarter notes in 1:48" },
+        { "bar": 30, "factor": 1, "source": "recording", "edition": "D2149: Nils Anders Mortensen's recording (LAWO, 2026) gives the three parts a track each: the Allegro, 186 quarter notes in 1:44" }
+      ]
     }
   }
 }

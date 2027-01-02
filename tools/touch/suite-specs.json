@@ -6536,7 +6536,7 @@
   "ranges": [
    [
     256,
-    368
+    367
    ]
   ],
   "voices": [
@@ -6551,7 +6551,7 @@
   "P": 0,
   "bar": 2880,
   "repeats": [],
-  "bars": 113,
+  "bars": 112,
   "metres": [
    "3/8"
   ],
@@ -6577,7 +6577,11 @@
   "ranges": [
    [
     369,
-    560
+    416
+   ],
+   [
+    465,
+    512
    ]
   ],
   "voices": [
@@ -6591,15 +6595,22 @@
   "pickup": false,
   "P": 0,
   "bar": 3840,
-  "repeats": [],
-  "bars": 192,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 48
+   },
+   {
+    "fromBar": 49,
+    "toBar": 96
+   }
+  ],
+  "bars": 96,
   "metres": [
    "2/4"
   ],
-  "flags": [
-   "no repeat found: the file's measures once as written (free movement; written-out repeats found, check)"
-  ],
-  "halves_status": "free movement; written-out repeats found, check",
+  "flags": [],
+  "halves_status": "read from the print (the file writes each half twice)",
   "differing": [
    {
     "half": 1,

@@ -44,11 +44,11 @@ The same user's twin "BWV 826: Partita II (A = 415 Hz) - Harpsichord sound" (sco
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (2 Jan 2027: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 3, pp. 56-69: `signs/print/edits.tsv`, D2147. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 2 Jan 2027 (D2147)
 
 All 6 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 787496 by verits99 (https://musescore.com/user/13172/scores/787496), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -60,3 +60,11 @@ All 6 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv826-4 | Sarabande | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv826-5 | Rondeaux | 3/8 | - | no repeat found: the file's measures once as written (free movement (no halves expected)) |
 | bwv826-6 | Capriccio | 2/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | no repeat found: the file's measures once as written (free movement; written-out repeats found, check) |
+
+**Read against the print 2 Jan 2027 (D2147):** `signs/print/edits.tsv` lists every difference between the file and the print (81 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- Sinfonia bar 19: a smudged sign, read as a short trill;
+- Allemande bar 10: the file writes an ornament out on the second F sharp; no sign seen in the print, so the note is plain;
+- Allemande bar 32: the last chord is held only to where the repeat's upbeat enters;
+- the signs rest on this one edition; the first print of 1727 and the 1731 collection were not compared.
+
+**First endings:** none. The two playings of every repeated half agree but for the upbeat.

@@ -30,6 +30,7 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv830-7": { n: 3, names: THREE },
   "bwv808-7": { n: 3, names: THREE },
   "bwv826-6": { n: 3, names: THREE },
+  "bwv826-1": { n: 2, names: ["Right hand", "Left hand"] },
   "bwv828-1": { n: 4, names: FOUR },
   "bwv806-1": { n: 4, names: FOUR, playable: [0, 3] },
   "bwv830-1": { n: 4, names: FOUR },
@@ -73,7 +74,10 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv828-2": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv829-4": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv806-3": { n: 3, names: THREE, playable: [0, 1, 2] },
-  "bwv826-3": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv826-2": { n: 2, names: ["Right hand", "Left hand"] },
+  "bwv826-4": { n: 2, names: ["Right hand", "Left hand"] },
+  "bwv826-5": { n: 2, names: ["Right hand", "Left hand"] },
+  "bwv826-3": { n: 4, names: FOUR, playable: [0, 1, 3] },
   "bwv830-5": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
   "bwv811-5": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
   "bwv806-2": { n: 4, names: FOUR, playable: [0, 3] },
@@ -463,6 +467,40 @@ export const VOICES_READ: Record<string, VoiceRow[]> = {
   // BWV 825 Giga (D2144): two lines, read against the print (BG 3, pp. 46-55): one hand leaps over the other, from the treble to the bass and back; the other plays the triplets in between.
   "bwv825-7": [
     [0, 0, 49, 0, "!1:1", 0], [0, 0, 49, 0, "!2:1", 0], [0, 0, 49, 0, "!1:5", 1], [0, 0, 49, 0, "!2:5", 1],
+  ],
+  // BWV 826 Sinfonia (D2147): a melody over a bass, then a fugue in two parts, read against the print (BG 3, pp. 56-69); the chords of the opening and of the last bars are the band's but for their outer notes.
+  "bwv826-1": [
+    [0, 0, 92, 0, "!1:1", 0], [0, 0, 92, 0, "!1:2", 10], [0, 0, 92, 0, "!1:3", 10], [0, 0, 92, 0, "!1:5", 1], [0, 0, 92, 0, "!2:5", 1], [0, 0, 92, 0, "!2:6", 11], [0, 0, 92, 0, "!2:7", 11],
+    [1, 0, 5, 0, "!2:6", 1], [1, 0, 8, 0, "!2:5", 11], [1, 0, 5, 0, "!2:5v", 11], [1, 0, 3, 0, "!1:2v", 10], [4, 0, 5, 0, "!1:2v", 10], [5, 0, 7, 0, "!2:7", 1], [5, 13, 6, 4, "!2:6", 1], [6, 7, 6, 9.5, "!1:2", 0],
+    [6, 0, 7, 0, "!1:1v", 10], [7, 0, 8, 0, "!2:6", 1], [7, 0, 8, 0, "!2:5v", 11], [7, 0, 8, 0, "!1:3v", 10], [28, 0, 29, 0, "!2:6", 1], [28, 0, 29, 0, "!2:5", 11], [28, 0, 29, 0, "!2:5v", 11], [29, 13, 31, 0, "!2:5", 11],
+    [30, 0, 31, 0, "!2:6", 1], [30, 0, 31, 0, "!2:5v", 11], [59, 0, 60, 0, "!1:2", 1], [90, 0, 92, 0, "!1:2v", 10],
+  ],
+  // BWV 826 Allemande (D2147): a voice in each hand, read against the print (BG 3, pp. 56-69); the second line of the right hand in a few bars is the band's.
+  "bwv826-2": [
+    [0, 0, 34, 0, "!1:1", 0], [0, 0, 34, 0, "!1:2", 10], [0, 0, 34, 0, "!1:3", 10], [0, 0, 34, 0, "!1:6", 10], [0, 0, 34, 0, "!2:5", 1], [0, 0, 34, 0, "!2:6", 11],
+    [15, 0, 16, 0, "!2:5v", 11], [32, 0, 33, 0, "!1:2v", 10], [32, 0, 33, 0, "!2:5v", 11],
+  ],
+  // BWV 826 Courante (D2147): four voices, as the print stems them, read against the print (BG 3, pp. 56-69).
+  "bwv826-3": [
+    [0, 0, 26, 0, "!1:1", 0], [0, 0, 26, 0, "!1:2", 1], [0, 0, 26, 0, "!1:3", 11], [0, 0, 26, 0, "!1:5", 1], [0, 0, 26, 0, "!2:2", 2], [0, 0, 26, 0, "!2:5", 3], [0, 0, 26, 0, "!2:6", 3], [0, 0, 26, 0, "!2:7", 2],
+    [1, 0, 2, 0, "!2:5", 2], [5, 0, 6, 12, "!2:5", 2], [7, 0, 8, 0, "!1:2v", 11], [7, 0, 8, 5, "!2:5", 2], [9, 0, 11, 4, "!2:5", 2], [11, 0, 12, 0, "!1:1v", 10], [11, 16, 13, 0, "!2:5", 2], [12, 0, 13, 0, "!2:7", 3],
+    [12, 0, 13, 0, "!2:6", 12], [12, 0, 13, 0, "!1:2v", 11], [13, 0, 14, 0, "!2:6", 2], [14, 0, 15, 0, "!1:1v", 10], [14, 0, 15, 0, "!2:2", 3], [15, 0, 16, 0, "!2:6", 2], [21, 0, 25, 0, "!2:5", 2], [24, 0, 25, 0, "!2:7", 12],
+    [24, 0, 25, 0, "!1:2v", 11],
+  ],
+  // BWV 826 Sarabande (D2147): a voice in each hand, read against the print (BG 3, pp. 56-69); the chords' lower notes are the band's.
+  "bwv826-4": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 10], [0, 0, 25, 0, "!2:5", 1],
+    [7, 0, 9, 0, "!1:1v", 10], [24, 0, 25, 0, "!1:1v", 10],
+  ],
+  // BWV 826 Rondeaux (D2147): a voice in each hand, read against the print (BG 3, pp. 56-69), also where a hand plays on the other's staff.
+  "bwv826-5": [
+    [0, 0, 113, 0, "!1:1", 0], [0, 0, 113, 0, "!2:1", 0], [0, 0, 113, 0, "!1:2", 10], [0, 0, 113, 0, "!1:5", 1], [0, 0, 113, 0, "!2:5", 1],
+    [111, 0, 113, 0, "!2:1v", 10],
+  ],
+  // BWV 826 Capriccio (D2147): three voices, as the print stems them, read against the print (BG 3, pp. 56-69); the middle one moves between the hands.
+  "bwv826-6": [
+    [0, 0, 97, 0, "!1:1", 0], [0, 0, 97, 0, "!1:2", 1], [0, 0, 97, 0, "!1:5", 1], [0, 0, 97, 0, "!2:2", 1], [0, 0, 97, 0, "!2:5", 2], [0, 0, 97, 0, "!2:6", 2],
+    [1, 0, 5, 0, "!2:5", 1], [28, 0, 35, 0, "!2:5", 1], [54, 0, 55, 0, "!1:2", 11], [55, 0, 56, 0, "!1:5", 11], [94, 0, 97, 0, "!1:1v", 10], [96, 0, 97, 0, "!2:5v", 12],
   ],
 };
 /** The line read for a note at `place` sixteenths into its bar, or undefined where nothing was read. */
