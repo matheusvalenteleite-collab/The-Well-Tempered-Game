@@ -62,6 +62,15 @@
         { "bar": 1, "factor": 0.3333, "source": "editorial", "edition": "D2155: the slow opening, its quarter note 44 (an eighth note lasts as long as a dotted quarter of the fast part). The proportion is ours; with it, the opening played twice and the fast part once last as long as the median of 15 recordings" },
         { "bar": 18, "factor": 1, "source": "recording", "edition": "D2155: the fast part, so that the whole lasts as long as the median of 15 recordings (data/tempi/828-recordings.csv)" }
       ]
+    },
+    "bwv830-1": {
+      "reference": "the fugue (from bar 27)",
+      "own": true,
+      "entries": [
+        { "bar": 1, "factor": 0.75, "source": "editorial", "edition": "D2161: the free opening, its quarter note 46. The proportion is ours; with it, the whole lasts as long as the median of 14 recordings" },
+        { "bar": 27, "factor": 1, "source": "recording", "edition": "D2161: the fugue, so that the whole lasts as long as the median of 14 recordings (data/tempi/830-recordings.csv)" },
+        { "bar": 89, "factor": 0.75, "source": "editorial", "edition": "D2161: the opening's music returns, and its speed with it" }
+      ]
     }
   }
 }

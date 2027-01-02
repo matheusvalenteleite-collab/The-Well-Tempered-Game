@@ -308,13 +308,13 @@ I could not listen to recordings, and found no published analysis of the named p
 | bwv829-5 | P5 | Tempo di Minuetto | minuet | 3/4 | 52 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2156). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv829-6 | P5 | Passepied | passepied | 3/8 | 49 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2156). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv829-7 | P5 | Gigue | gigue | 6/8 | 65 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2156). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
-| bwv830-1 | P6 | Toccata | toccata | 2/2 | 108 | BG read: 22 short trills, fermata; cut time, no tempo word. | no reading; instrument table only; 3 ornament sign(s) in game data |
-| bwv830-2 | P6 | Allemanda | allemande | 4/4 | 21 | BG read (heading "Allemande"): 19 sign rows incl. 6 arpeggios, 2 mordents; fermata. | no reading; instrument table only; 3 ornament sign(s) in game data |
-| bwv830-3 | P6 | Corrente | corrente | 3/8 | 117 | BG read: 1 short trill (b.28); slashed stems b.113-115 (repeat shorthand, open). | no reading; instrument table only; 0 ornament sign(s) in game data |
-| bwv830-4 | P6 | Air | air | 2/2 | 33 | BG read: 1 three-humped trill (b.3), fermata; cut time. | no reading; instrument table only; 1 ornament sign(s) in game data |
-| bwv830-5 | P6 | Sarabande | sarabande | 3/4 | 37 | BG read: 27 short trills, 4 arpeggios, small notes (second half only partly entered). | no reading; instrument table only; 10 ornament sign(s) in game data |
-| bwv830-6 | P6 | Tempo di Gavotta | gavotte | 4/4 | 32 | BG heading "Tempo di Gavotta", cut time; 1 short trill; the print has the dotted rhythm. | no reading; instrument table only; 1 ornament sign(s) in game data |
-| bwv830-7 | P6 | Gigue | gigue | 8/4 | 52 | BG read (heading "Gique"): 13 short trills, fermata; no tempo word. | no reading; instrument table only; 0 ornament sign(s) in game data |
+| bwv830-1 | P6 | Toccata | toccata | 2/2 | 108 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2159). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv830-2 | P6 | Allemanda | allemande | 4/4 | 20 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2159). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv830-3 | P6 | Corrente | corrente | 3/8 | 116 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2159). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv830-4 | P6 | Air | air | 2/2 | 32 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2159). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv830-5 | P6 | Sarabande | sarabande | 3/4 | 36 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2159). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv830-6 | P6 | Tempo di Gavotta | gavotte | 2/2 | 32 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2159). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv830-7 | P6 | Gigue | gigue | 8/4 | 52 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2159). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 
 ## 4. What looks wrong or odd in the game's data
 

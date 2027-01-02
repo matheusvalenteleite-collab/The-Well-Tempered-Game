@@ -151,30 +151,62 @@ function squared(x: XmlScore): XmlScore {
     const d = grid(t0 - x.measures[i].on);
     return ons[i] + (off[i] ? Math.round(d / G) * G : d);
   };
-  const moved = <T extends { on: number }>(xs: T[]): T[] => xs.map((v) => ({ ...v, on: to(v.on) }));
   // Two bars of the overture's quick part (34 and 35) are missing from the file: two empty ones stand at its end, for the print's notes.
   const lost = [0, 1].map((k) => ({ on: at + k * 4.5 * TPQ, n: String(x.measures.length + 1 + k), implicit: false }));
+  const y = retimed(x, to, ons, at + lost.length * 4.5 * TPQ);
+  return { ...y, bars: [...y.bars, ...lost.map((m) => ({ n: Number(m.n), on: m.on }))], measures: [...y.measures, ...lost] };
+}
+/** A score with its times put through `to` (by staff where that matters), its measures at `ons`. */
+function retimed(x: XmlScore, to: (t: number, staff?: number) => number, ons: number[], length: number): XmlScore {
+  const moved = <T extends { on: number; staff?: number }>(xs: T[]): T[] => xs.map((v) => ({ ...v, on: to(v.on, v.staff) }));
   return {
     ...x,
-    bars: [...moved(x.bars), ...lost.map((m) => ({ n: Number(m.n), on: m.on }))],
-    measures: [...x.measures.map((m, i) => ({ ...m, on: ons[i] })), ...lost],
-    length: at + lost.length * 4.5 * TPQ,
+    bars: moved(x.bars),
+    measures: x.measures.map((m, i) => ({ ...m, on: ons[i] })),
+    length,
     parts: x.parts.map((p) => ({
       ...p,
-      notes: p.notes.map(([on, dur, ...rest]) => [to(on), to(on + dur) - to(on), ...rest] as XmlPart["notes"][number]),
+      notes: p.notes.map(([on, dur, pitch, staff, voice]) => [to(on, staff), to(on + dur, staff) - to(on, staff), pitch, staff, voice] as XmlPart["notes"][number]),
       lyrics: p.lyrics.map((l) => ({ ...l, on: to(l.on), end: to(l.end) })),
       ornaments: moved(p.ornaments),
       graces: moved(p.graces),
-      trills: new Set([...p.trills].map((k) => k.split(":")).map(([st, on, pitch]) => `${st}:${to(Number(on))}:${pitch}`)),
+      trills: new Set([...p.trills].map((k) => k.split(":")).map(([st, on, pitch]) => `${st}:${to(Number(on), Number(st))}:${pitch}`)),
       dots: moved(p.dots),
-      slurs: p.slurs.map((l) => ({ ...l, from: to(l.from), to: to(l.to) })),
+      slurs: p.slurs.map((l) => ({ ...l, from: to(l.from, l.staff), to: to(l.to, l.staff) })),
     })),
   };
 }
 
+/**
+ * D2159: BWV 830's file rounds its runs of seven notes in a half bar (the Toccata) up, and two runs of the Sarabande (seven in a beat; nine in a
+ * beat), so that those bars come out 12 or 48 ticks wrong and everything after them late. The runs are played evenly and each bar is whole again.
+ */
+const UNEVEN_RUNS = /\/795281\.mxl$/;
+function evened(x: XmlScore): XmlScore {
+  const B = TPQ / 4;
+  const S = TPQ / 7;
+  const wide = 276; // the file's seventh
+  const lengths = x.measures.map((m, i) => (x.measures[i + 1]?.on ?? x.length) - m.on);
+  const ons: number[] = [];
+  let at = 0;
+  for (const l of lengths) (ons.push(at), (at += Math.round(l / B) * B));
+  const inBar = (d: number, l: number, staff: number): number => {
+    if (l === 7728) return Math.round(Math.round(d / wide) * S);
+    if (l === 5772) return staff === 2 ? Math.max(0, d - 12) : d <= 3840 ? d : 3840 + Math.round(Math.round((d - 3840) / wide) * S);
+    if (l === 5748) return d <= 1908 ? Math.round((d * TPQ) / 1908) : d + 12;
+    return d;
+  };
+  const to = (t: number, staff = 1): number => {
+    let i = x.measures.length - 1;
+    while (i > 0 && x.measures[i].on > t) i--;
+    return ons[i] + inBar(t - x.measures[i].on, lengths[i], staff);
+  };
+  return retimed(x, to, ons, at);
+}
+
 export function readMusicXml(path: string, fileTranspose?: Transpose, how: XmlRead = {}): XmlScore {
   const x = readScore(path, fileTranspose, how);
-  return UNEVEN_FILES.test(path) ? squared(x) : x;
+  return UNEVEN_FILES.test(path) ? squared(x) : UNEVEN_RUNS.test(path) ? evened(x) : x;
 }
 function readScore(path: string, fileTranspose?: Transpose, how: XmlRead = {}): XmlScore {
   const t = xmlText(path);

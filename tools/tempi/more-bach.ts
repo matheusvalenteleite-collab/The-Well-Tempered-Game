@@ -282,6 +282,7 @@ Object.assign(DANCE_DEFAULT, { "bwv826-1": 100, "bwv826-2": 48, "bwv826-3": 118,
 Object.assign(DANCE_DEFAULT, { "bwv827-1": 73, "bwv827-2": 34, "bwv827-3": 104, "bwv827-4": 40, "bwv827-5": 113, "bwv827-6": 113, "bwv827-7": 157 }); // D2152: the medians of data/tempi/827-recordings.csv
 Object.assign(DANCE_DEFAULT, { "bwv828-1": 133, "bwv828-2": 47, "bwv828-3": 132, "bwv828-4": 95, "bwv828-5": 36, "bwv828-6": 116, "bwv828-7": 114 }); // D2155: the medians of data/tempi/828-recordings.csv
 Object.assign(DANCE_DEFAULT, { "bwv829-1": 112, "bwv829-2": 46, "bwv829-3": 107, "bwv829-4": 53, "bwv829-5": 157, "bwv829-6": 85, "bwv829-7": 91 }); // D2158: the medians of data/tempi/829-recordings.csv
+Object.assign(DANCE_DEFAULT, { "bwv830-1": 61, "bwv830-2": 41, "bwv830-3": 72, "bwv830-4": 152, "bwv830-5": 30, "bwv830-6": 124, "bwv830-7": 133 }); // D2161: the medians of data/tempi/830-recordings.csv
 /**
  * D733: where the reference (lowered for the load) is faster than every recording measured (data/tempi/inv-recordings.csv,
  * track durations on Apple Music's store pages, 14 complete sets of the Inventions and Sinfonias), NORMAL is the

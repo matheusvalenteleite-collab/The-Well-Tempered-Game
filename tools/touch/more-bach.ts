@@ -1949,6 +1949,14 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv829-5": [[12, 2, "D", "perfect"], [20, 2, "a", "imperfect"], [32, 1, "e", "perfect"], [52, 2, "G", "perfect"]],
   "bwv829-6": [[8, 0, "G", "imperfect"], [16, 0, "D", "perfect"], [20, 0, "e", "imperfect"], [32, 0, "a", "imperfect"], [48, 0, "G", "perfect"]],
   "bwv829-7": [[32, 1.5, "D", "perfect"], [48, 0, "e", "imperfect"], [64, 1.5, "G", "perfect"]],
+  // D2160: Partita 6's, read bar by bar against the print.
+  "bwv830-1": [[26, 2, "e", "perfect"], [67, 0, "a", "imperfect"], [89, 0, "b", "perfect"], [108, 2, "e", "perfect"]],
+  "bwv830-2": [[8, 0, "B", "perfect"], [14, 0, "a", "perfect"], [20, 0, "e", "perfect"]],
+  "bwv830-3": [[18, 0, "e", "perfect"], [38, 0, "G", "perfect"], [54, 0, "B", "perfect"], [74, 0, "a", "perfect"], [99, 0, "C", "perfect"], [116, 0, "e", "perfect"]],
+  "bwv830-4": [[12, 0, "e", "half"], [20, 0, "G", "perfect"], [28, 0, "e", "perfect"], [32, 0, "e", "perfect"]],
+  "bwv830-5": [[4, 1, "e", "half"], [12, 1, "B", "perfect"], [24, 0, "a", "perfect"], [36, 1, "e", "perfect"]],
+  "bwv830-6": [[12, 0, "G", "perfect"], [32, 1, "e", "perfect"]],
+  "bwv830-7": [[15, 4, "b", "perfect"], [18, 4, "e", "perfect"], [24, 4, "e", "half"], [35, 4, "C", "imperfect"], [47, 0, "e", "perfect"], [52, 4, "e", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -2003,6 +2011,8 @@ const SUITE_FIRST_ENDINGS: Record<string, Spec["firstEndings"]> = {
   "bwv815-5": [{ repeat: 0, use: 217, of: 225 }, { repeat: 1, use: 233, of: 241 }],
   "bwv815-6": [{ repeat: 0, use: 248, of: 254 }],
   "bwv827-5": [{ repeat: 0, use: 340, of: 356 }],
+  "bwv830-4": [{ repeat: 1, use: 423, of: 439 }],
+  "bwv830-6": [{ repeat: 0, use: 529, of: 541 }], // D2159: the bass leads back with A B the first time, with D B the second
 };
 /**
  * D2103: the line a movement offers the player first, where the easiest line (voice-ease.ts) may be a filling one: the tune. The Gigue too, though
@@ -2024,7 +2034,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv826-1": 0, "bwv826-2": 0, "bwv826-3": 0, "bwv826-4": 0, "bwv826-5": 0, "bwv826-6": 0,
   "bwv827-1": 0, "bwv827-2": 0, "bwv827-3": 0, "bwv827-4": 0, "bwv827-5": 0, "bwv827-6": 0, "bwv827-7": 0,
   "bwv828-1": 0, "bwv828-2": 0, "bwv828-3": 0, "bwv828-4": 0, "bwv828-5": 0, "bwv828-6": 0, "bwv828-7": 0,
-  "bwv829-1": 0, "bwv829-2": 0, "bwv829-3": 0, "bwv829-4": 0, "bwv829-5": 0, "bwv829-6": 0, "bwv829-7": 0 };
+  "bwv829-1": 0, "bwv829-2": 0, "bwv829-3": 0, "bwv829-4": 0, "bwv829-5": 0, "bwv829-6": 0, "bwv829-7": 0,
+  "bwv830-1": 0, "bwv830-2": 0, "bwv830-3": 0, "bwv830-4": 0, "bwv830-5": 0, "bwv830-6": 0, "bwv830-7": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",

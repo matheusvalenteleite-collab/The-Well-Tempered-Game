@@ -84,9 +84,12 @@
  "bwv830-1": {
   "names": [
    "Soprano",
-   "Alto",
-   "Tenor",
+   "Middle voice",
    "Bass"
+  ],
+  "playable": [
+   0,
+   2
   ]
  },
  "bwv808-1": {
@@ -446,16 +449,32 @@
  },
  "bwv830-5": {
   "names": [
-   "Soprano",
-   "Alto",
-   "Tenor",
-   "Bass"
-  ],
-  "playable": [
-   0,
-   1,
-   2,
-   3
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv830-2": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv830-3": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv830-4": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv830-6": {
+  "names": [
+   "Right hand",
+   "Left hand"
   ]
  },
  "bwv811-5": {
