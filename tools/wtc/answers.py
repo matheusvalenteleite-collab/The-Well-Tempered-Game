@@ -17,8 +17,7 @@ is not the question here): real, the textbook tonal answer, or a tonal answer of
 mutation). Fugues whose computed subject is doubtful (more than 20 notes, docs/wtc/FUGUES.md)
 are left out of the game but counted in the report.
 
-Output: data/wtc/answers.json (the game's data; subjects and answers as pitch names) and
-docs/wtc/ANSWERS.md. Run: python3 tools/wtc/answers.py
+Output: docs/wtc/ANSWERS.md. Run: python3 tools/wtc/answers.py
 """
 from __future__ import annotations
 
@@ -27,7 +26,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FUGUES = ROOT / "data" / "wtc" / "fugue-analysis.json"
-OUT = ROOT / "data" / "wtc" / "answers.json"
 REPORT = ROOT / "docs" / "wtc" / "ANSWERS.md"
 STEPS = "CDEFGAB"
 PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
@@ -106,7 +104,6 @@ def main() -> None:
             out.append({"id": f["id"], "book": f["book"], "number": f["number"], "key": f["key"], "voices": f["voices"],
                         "subject": f["subject"]["notes"], "durations": f["subject"]["durations"],
                         "subjectVoice": f["subject"]["voice"], "answerVoice": f["answer"]["voice"], **a})
-    OUT.write_text(json.dumps({"generated_by": "tools/wtc/answers.py", "fugues": out}, ensure_ascii=False, indent=1) + "\n")
     from collections import Counter
     c = Counter(a["kind"] for _, a, _ in rows)
     own = c["tonal, Bach's own mutation"]

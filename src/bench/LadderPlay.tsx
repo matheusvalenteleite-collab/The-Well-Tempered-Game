@@ -1,5 +1,5 @@
 /**
- * D233: the phone LADDER's rules as an animation (after docs/mockups/finger-play.html): the phone held
+ * D233: the phone LADDER's rules as an animation (after docs/archive/before-clean-version/mockups/finger-play.html): the phone held
  * sideways, ghost thumbs on the two side bars playing a short rising run, left and right in turn; under
  * it a timeline of what sounds, LEGATO ×n counted as they come. D480 (the play screen's glossary, D419):
  * each thumb lands as the other lifts, no gap (the judge's 25 ms), a gold tick at each join; no overlap. CSS keyframes (bench.css .tb-fp), a 4 s loop; still under reduced motion.

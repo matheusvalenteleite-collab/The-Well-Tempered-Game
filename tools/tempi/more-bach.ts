@@ -9,7 +9,7 @@
  * historically informed tempo for each, about what harpsichord, organ and period-instrument recordings
  * take (the Art of Fugue: Leonhardt, Koopman, Musica Antiqua Köln, Akademie für Alte Musik; the
  * Inventions and Sinfonias: harpsichordists' usual pace; the concerto: period bands, a little under
- * their usual speed; the chorales: the chorale mode's own tempo, ♩ = 60, src/ui/ChoraleStudy.tsx).
+ * their usual speed; the chorales: the chorale mode's own tempo, ♩ = 60).
  * NORMAL, the tempo played, is then made as compute.ts makes it (D312): the reference, lowered so that
  * the busiest voice keeps to 5.5 notes a second, but never under 75% of the reference (standing in for
  * "never under the slowest recording"). SLOW as compute.ts. `median` holds the reference (difficulty

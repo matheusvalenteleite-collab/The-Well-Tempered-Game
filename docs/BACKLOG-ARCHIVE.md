@@ -284,7 +284,7 @@ and compared each choice with Fux's, bar by bar, given Fux's previous bar.
 to try; nothing in the game uses them yet, and no decision number is taken until the owner rules.**
 Code: `src/counterpoint/choices/` (audit, score vector, habits, generators), `src/lab/` (the page,
 `vite.lab.config.ts`, `tools/build-lab-artifact.mjs`), `test/choices.test.ts`; report:
-`node tools/lab/choices-report.ts` → `docs/fux/choices-audit.md`. Two-voice species 1-5, and three
+`node tools/lab/choices-report.ts` → `docs/archive/old-game/fux/choices-audit.md`. Two-voice species 1-5, and three
 voices in first species (`choices/trio.ts`, on the game's `evaluateTrio`): the audit of Fux's 16
 solutions, and "Add a third voice" (above, between, below) to a generated first-species exercise.
 Fifth species since added (below). Not yet: three voices beyond first species (the game has no rules for them yet).
@@ -307,7 +307,7 @@ Findings and points for the owner:
 - Generator settings: counsel weight 0 and variety 1 by default, i.e. each move drawn about as
   often as Fux makes it (Gumbel-max sampling); generated first-species lines then match his
   rates of repetition, leaps and spacing (14%, 32%, 7.4 semitones; Fux 11%, 32%, 7.1).
-- Fux's habits, measured (docs/fux/habits-study.md; the lab's "Fux's habits" tab): of eleven
+- Fux's habits, measured (docs/archive/old-game/fux/habits-study.md; the lab's "Fux's habits" tab): of eleven
   candidate habits, five predict his notes once the others are in, each exercise judged by a model
   learnt without it: the melodic move by voice position, the interval with the cantus, pairs of
   successive moves, how a downbeat is reached, the same fifth or octave on successive downbeats.
@@ -319,7 +319,7 @@ Findings and points for the owner:
   than by step. The audit and both generators use this model; the generator's variety is
   calibrated at 0.75 on his rates of leaps and spacing. Not yet modelled: first-species repeated
   notes (3% generated against his 11%).
-- Three voices, the same method (docs/fux/trio-habits-study.md; same tab): of twelve candidate
+- Three voices, the same method (docs/archive/old-game/fux/trio-habits-study.md; same tab): of twelve candidate
   features, six predict Fux's notes once the others are in: the sonority (by far the strongest),
   the melodic move (pooled over staves: by staff adds nothing once the rest is in), pairs of moves,
   the chord member the voice takes, its motion with each other voice, and the opening sonority.
@@ -327,20 +327,20 @@ Findings and points for the owner:
   choice). Spacing and the final chord's top note add nothing once these are in; the generated
   third voices still end with the final on top 84% of the time (Fux 88%), with his rates of leaps
   (47% against 43%) and repeated notes (14%). The audit and the third-voice generator use it.
-- After a leap (docs/fux/leap-study.md): tested against von Hippel & Huron's regression to the
+- After a leap (docs/archive/old-game/fux/leap-study.md): tested against von Hippel & Huron's regression to the
   mean (Music Perception 18/1, 2000). In whole-note lines (first species, three voices) the turn
   after a leap is accounted for by where the leap lands relative to the line's middle; leap size
   adds nothing measurable. In the running lines of species 2-5 leaps turn back far more than steps
   landing alike, even counting only consonant landings; whether that is a rule for leaps or the
   inertia of steps in scales, these data cannot say. The "habit" of the habits study is to be read
   accordingly.
-- Independence of the precepts (docs/fux/independence-study.md): every precept of species 1-4 has
+- Independence of the precepts (docs/archive/old-game/fux/independence-study.md): every precept of species 1-4 has
   a witness (a line, usually Fux's own with one or two notes changed, that breaks it alone), except
   `fs.final-octave-or-unison`, which the first-species cadence rule already contains (an encoding
   redundancy). Fifth species: the three rhythm precepts untested (pitches varied only). The
   witnesses show the precepts allow leaps beyond the octave (a thirteenth): check whether Fux
   forbids them.
-- Motives and imitation (docs/fux/motives-study.md): Fux's species solutions imitate the cantus
+- Motives and imitation (docs/archive/old-game/fux/motives-study.md): Fux's species solutions imitate the cantus
   (displaced 1-4 bars, straight or inverted, at any transposition) and repeat their own
   three-interval figures no more than counterpoints generated without any notion of either
   (percentiles 33-69% against the generator's, mostly about 50%; the 3-interval "imitations" found
@@ -355,7 +355,7 @@ Findings and points for the owner:
   is soft (Fux's G does not turn once); outlined sixths allowed when they arpeggiate a triad
   (Fux's G: G-C-E); length 9-14 accepted (Fux's C variant has 9; generator default 10-14); and
   Ewing's antepenultimate degree 1 or 3 (true of all Fux's) added. Approved by the owner,
-  9 October 2026 (docs/fux/cantus-constraints-amendment.md); decision number to be assigned.
+  9 October 2026 (docs/archive/old-game/fux/cantus-constraints-amendment.md); decision number to be assigned.
 - Fifth species, two voices (`choices/florid.ts`): the audit now covers Fux's twelve florid
   solutions (his note legal at all 299 choices; first where free 74% with the full score vector,
   habits learnt on his florid lines with the weights fitted on species 1-4). The generator draws
@@ -391,7 +391,7 @@ Findings and points for the owner:
   steps first), so that a passing note is not read as a last note. Writing Fux's own lines left
   to right, his note is legal at every step in all four species. `hintAt` / `legalCounts` are
   ready for the game.
-- Difficulty (docs/fux/difficulty.md; `choices/difficulty.ts`): freedom per choice, log2 of the
+- Difficulty (docs/archive/old-game/fux/difficulty.md; `choices/difficulty.ts`): freedom per choice, log2 of the
   legal pitches with the rest of a good line in place. Fux's species tighten steadily (2.17 bits in
   first species, 1.67, 1.57, 0.89 in fourth, where 53% of choices are forced; fifth loosens again
   per note, 1.75, its rhythm not counted); within a species his
@@ -404,7 +404,7 @@ Findings and points for the owner:
 
 - Fig. 110, bar 6 (and Figs. 169, 170, bar 6): an unmarked B repeats the B♭ of bar 5 in the same
   voice. The dataset reads B♮ (a chromatic step found nowhere else in Fux); B♭ is far more likely.
-  Decide the reading before three or four voices are built. (Now item 7 of docs/fux/open-questions.md.)
+  Decide the reading before three or four voices are built. (Now item 7 of docs/archive/old-game/fux/open-questions.md.)
 - The hint "leap a minor sixth (upward)" (pp. 59-60): the Latin gives no direction ("per saltum
   Sextae minoris, (qui licitus est)"), and Fux leaps a minor sixth downward 8 times. Check the
   examples on p. 60 and reword if needed.
@@ -417,7 +417,7 @@ Findings and points for the owner:
 
 ## Data
 
-- Report the upstream defects listed in docs/fux/open-questions.md, and the B♮ readings of
+- Report the upstream defects listed in docs/archive/old-game/fux/open-questions.md, and the B♮ readings of
   Figs. 110, 169, 170, bar 6 (see Rules above) once decided.
 - Check Fig. 42's A cantus against 1725 p. 62.
 
@@ -573,7 +573,7 @@ Source: the lead designer's branch claude/lead-designer (not merged: its decisio
 - G2: harpsichord on that voice is not a smart choice. Experiments: bassoon in place of harpsichord; another instrument in place of harpsichord; different instruments for both bass and tenor.
 - G3 starts at the bass entrance; it should include the whole thing.
 - G2 needs per-voice renders (Glimpses has one SOUND per piece): queued for a Sonnet builder with the listening-session tools when a builder slot frees; clips to Glimpses to cut.
-- Multiplayer: overview docs/analysis/MULTIPLAYER.md (first prototype: take-and-pass); live two phones docs/analysis/MULTIPLAYER-LIVE.md (viable on wifi, about 13-15 builder-days, 1-2 day sync test first). Nothing queued until the owner says.
+- Multiplayer: overview docs/archive/before-clean-version/analysis/MULTIPLAYER.md (first prototype: take-and-pass); live two phones docs/archive/before-clean-version/analysis/MULTIPLAYER-LIVE.md (viable on wifi, about 13-15 builder-days, 1-2 day sync test first). Nothing queued until the owner says.
 
 ## Owner, 6 Dec, instrument review + rules review (both HIGH priority, filed by CPE Bach)
 - Owner: the Atlas lacks provenance, tech specs, quality, prominence, pieces with each instrument by default, pieces with it as the player's default voice, the justification of the choice, whether it merits improvement. Wants an instrument review as the first stage of a structured plan (priorities, organisation, optimisation, what a top professional would add).
@@ -590,7 +590,7 @@ Source: the lead designer's branch claude/lead-designer (not merged: its decisio
 - **Save settings per piece:** the player may lock his own setup for a piece (instrument, tempo, voice, everything), only when he chooses; not automatic.
 - **Grade in 1% steps from 0 to 100,** so beating 91% with 92% feels like progress.
 - **Remove the crowd completely** (one can reach a fugue's end without a tap).
-- **Band in the box: all designs rejected (G/N/S and A/B/C).** Old teams stood down; a fresh top team starts from docs/briefs/BAND-AVATAR-BRIEF.md (the player is the avatar; musicians lined up at the yellow line, music arriving from the right).
+- **Band in the box: all designs rejected (G/N/S and A/B/C).** Old teams stood down; a fresh top team starts from docs/archive/before-clean-version/briefs/BAND-AVATAR-BRIEF.md (the player is the avatar; musicians lined up at the yellow line, music arriving from the right).
 - **Rules review:** his comments part 2 in docs/coordinator/RULES-FEEDBACK-OWNER-2.md; he wants an expert reviewer given real time for it.
 
 ## Owner, 6 Dec (filed by CPE Bach)
@@ -1325,7 +1325,7 @@ The owner chose B (the new studio patterns, modelled on PSYCH's groove) for BEAT
 
 12. **Band room as the gameplay background + band character picker** (owner 5 Dec: variant C, the band room; "this is the basis for the visual background of gameplay"; "band makes room … yes C", 6 Dec).
     - Mizler, claude/band-picker, D1770-D1799; mock-ups of the playing band with the player among them, the playable layer legible, no words, no strobe.
-    - Band in the box: all designs rejected; a fresh team starts from docs/briefs/BAND-AVATAR-BRIEF.md.
+    - Band in the box: all designs rejected; a fresh team starts from docs/archive/before-clean-version/briefs/BAND-AVATAR-BRIEF.md.
     - Default scenes: BEATLES/ABBEY ROAD a rooftop concert, BERLIN (reworked minimal techno) a discotheque; techno sounds by Telemann, claude/techno-sounds, D1810-D1819 (BERLIN MINIMAL and DETROIT TECHNO rejected).
 
 13. **"Rate your experience"** on the score screen (owner 5 Dec): after a piece played to the end, one optional tap, 1-5 stars, logged with piece, voice, sound, tempo, version and date.

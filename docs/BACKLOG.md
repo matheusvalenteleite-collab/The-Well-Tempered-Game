@@ -25,7 +25,11 @@ The plan: **docs/CLEAN-VERSION-PLAN.md**, eight steps, one at a time. While it r
   - Cadences: check each suite's by hand as 808's (D2101). 30 cadence labels in the whole collection probably name major for minor or the reverse: 1080-01:69, 1080-10:120, 790:13, 803:112, 988-15:16, 1017-3:60, 1017-4:54, 1000-1:47, 1042-1:58 and 60, 1014-4:22 and 45, 1015-1:17, 934:32, 938:20, 917:26, 526-3:134, 615:17, 664:20, 682:91 (piece:bar).
   - A first part named by hand but overridden by the easiest-line rule (D2103), to be decided piece by piece: 988-15, -21, -22, -23, -24, -30; 602-606, 609, 611-613, 616-619, 622, 625, 633-635, 637, 638; 645-648, 650; 651-656, 662-664; 582, 721, 727, 734, 735, 751.
 
-**How to work (owner, 28 Dec):** "please don't ask me for permission at all short steps. don't deploy anything so far, keep track of what you're doing but continue working for a longer time before even considering deployment". So: item after item, stop only for his ear or a decision only he can make. In dev and not live: D2069-D2125.
+- **Step 5's work is done** (English Suites), and so are the French Suites, the Partitas and the French Overture (step 7's first family): closed when he has played one and is content.
+- **Step 6, clean the code: begun 2 Jan 2027.** Item 1: the old counterpoint game (D2166), leftover files and outdated documents (D2167): out. Still to do in item 1: the pieces that are probably not Bach's; the overtaken branches (a session can't delete them). Then items 2 to 6 of the plan.
+- **Credits:** the game has no full list of its sounds' sources; the scores' are in MORE, the sounds' only in `public/samples/LICENSES.txt`. Some licences ask for the names to be shown to players. To be made before "finished".
+
+**How to work (owner, 28 Dec):** "please don't ask me for permission at all short steps. don't deploy anything so far, keep track of what you're doing but continue working for a longer time before even considering deployment". So: item after item, stop only for his ear or a decision only he can make. Live: 3.91 (English Suites and French Suite 1). In dev and not live: everything from D2129 on.
 
 ## 0. Where work stopped, 7 Dec 2026 (start here when the owner resumes)
 
@@ -145,7 +149,7 @@ Data label fixes (D2038..5; metres, bar pairing, 527/II repeat) are in dev; no s
    - **Imported 7 Dec, provisional, MORE tab only** (D2043..6; merger assigns numbers): BWV 999 (Mutopia 60), 1042 and 1047 (Mutopia 29, 1680), all Public Domain; 1014 and 1015 (PDMX 1078041, 1095476, CC0; written a semitone low, read up). To do: compare the ornaments with the print (no second source for any of them). The 1047 trumpet is raised to the clarino's F4-G6 (D2075). Flag: its violone is written at the cello's pitch though it sounds an octave lower (not changed).
    - Blocked: organ BWV 531, 532, 540, 541, 546, 553/557, 564, 569, 572 have no free source. MORE BACH stays behind the ricercar.
 
-14. **Band room and band character picker; "Rate your experience"** (owner 5 Dec). Variant C, the band room, is the basis of the gameplay background (Mizler, claude/band-picker, D1770-D1799); band in the box: all designs rejected, fresh team from docs/briefs/BAND-AVATAR-BRIEF.md; default scenes (BEATLES/ABBEY ROAD rooftop, BERLIN discotheque; techno sounds D1810-D1819). Rating: one optional 1-5 star tap after a piece (Burney, D1740-D1749); the log's owner undecided.
+14. **Band room and band character picker; "Rate your experience"** (owner 5 Dec). Variant C, the band room, is the basis of the gameplay background (Mizler, claude/band-picker, D1770-D1799); band in the box: all designs rejected, fresh team from docs/archive/before-clean-version/briefs/BAND-AVATAR-BRIEF.md; default scenes (BEATLES/ABBEY ROAD rooftop, BERLIN discotheque; techno sounds D1810-D1819). Rating: one optional 1-5 star tap after a piece (Burney, D1740-D1749); the log's owner undecided.
 
 15. **Musical Offering** (owner 6 Dec). (a) **Accidentals**: Canon a 4 has obvious wrong accidentals, likely recurring in BWV 1079 and other canons; investigation running. (b) **Visuals**: design distinctive visual things for each piece; e.g. Canon per tonos, something visible changes as each iteration rises a tone, perhaps the music also speeds up in that one case. Respect: no words or tags in play, no strobe, whole works, no added notes.
 
@@ -178,7 +182,7 @@ The waiting page (update it when one is decided): https://claude.ai/artifact/Wwj
   - **Tilt** parked for research (D1071)
   - **Keyboard suites print reading and the French/English suites** low priority since 1 Dec; organ work halted after CU III ("orgelbuchlein completion is now low priority", 1 Dec).
 - **Save settings per piece / recordings**: retired and hidden for now ("put to the wardrobe", 6 Dec; D1977); `src/bench/takes/*` kept; "a band follows the player" mechanic (D1978) not in the game.
-- **Multiplayer:** docs/analysis/MULTIPLAYER.md and MULTIPLAYER-LIVE.md; nothing queued until the owner says. **Film and documentary:** Glimpses (D1800), film archive (D1670), Contrapunctus 14 on YouTube (D1644): standing long runs.
+- **Multiplayer:** docs/archive/before-clean-version/analysis/MULTIPLAYER.md and MULTIPLAYER-LIVE.md; nothing queued until the owner says. **Film and documentary:** Glimpses (D1800), film archive (D1670), Contrapunctus 14 on YouTube (D1644): standing long runs.
 
 ## 4. Ideas / low
 

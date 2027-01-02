@@ -1,7 +1,7 @@
 # Band-room gameplay stage: mock-ups (D1790-D1795, 5 Dec 2026, Mizler)
 
 Mock-ups only; nothing is built. Artifact: https://claude.ai/artifact/U6hUAEfc1nwFThwtSQHqDh
-Shots: `docs/design/shots/stage-{A,B,C}-{932,667}[-world].png` (`-world` adds the piece's imp / rain).
+Shots: `docs/archive/before-clean-version/design/shots/stage-{A,B,C}-{932,667}[-world].png` (`-world` adds the piece's imp / rain).
 
 ## Owner's brief (5 Dec)
 The band room is the basis of the future gameplay background: you see the group playing, yourself included, without getting in the way of the lanes. Long term the picture changes dramatically: the chosen instruments are always the background, in sync with the music including the player's part. The imp can stand on the stage with the band; on the rain piece it rains on the band.
@@ -40,10 +40,10 @@ The imp stands with the band in the wing (height about 10% of the frame), never 
 
 ## Default scenes per sound (owner, 5 Dec night)
 ### Rooftop: BEATLES and ABBEY ROAD (D1796)
-Grey winter sky, terraced London roofs and chimney pots in the distance, two brick stacks flanking the wings, a parapet, combo amps with cloth grilles, cables across the leads, the drummer on a small plywood riser. Wing layout of variant A; the middle stays still and dark (veil .95 in the box area), the clouds drift very slowly. Invented pixel players only: no likenesses, logos or band names. Shots: `docs/design/shots/scene-rooftop-{932,667}.png`. Orange note vs brightest 1% of the background: 6.3:1 (932) and 6.1:1 (667); worst pixel 4.5/4.3 (the chimney-top edge by the box).
+Grey winter sky, terraced London roofs and chimney pots in the distance, two brick stacks flanking the wings, a parapet, combo amps with cloth grilles, cables across the leads, the drummer on a small plywood riser. Wing layout of variant A; the middle stays still and dark (veil .95 in the box area), the clouds drift very slowly. Invented pixel players only: no likenesses, logos or band names. Shots: `docs/archive/before-clean-version/design/shots/scene-rooftop-{932,667}.png`. Orange note vs brightest 1% of the background: 6.3:1 (932) and 6.1:1 (667); worst pixel 4.5/4.3 (the chimney-top edge by the box).
 
 ### Clubs: BERLIN SCHOOL and the other synths (D1797-D1799)
-Two looks, both in the wing layout with the box area dark under the veil (about .93). Shots: `docs/design/shots/scene-berlin-{932,667}.png`, `scene-detroit-{932,667}.png`.
+Two looks, both in the wing layout with the box area dark under the veil (about .93). Shots: `docs/archive/before-clean-version/design/shots/scene-berlin-{932,667}.png`, `scene-detroit-{932,667}.png`.
 - **Berlin minimal:** bare concrete panels, polished floor, two long cool strip lights, a pale beam in each wing, a modular case on a table. Sparse and cold. Contrast 7.7:1 (both sizes), worst pixel 4.0-4.1.
 - **Detroit:** brick warehouse, steel beams, bare warm bulbs on cords, concrete floor, trestle tables with drum machines and sequencers, hanging cables. Warmer and busier, all of it in the wings. Contrast 7.6:1, worst pixel 4.1-4.3.
 - **Lights are slow:** the strip lights and bulbs breathe at about 0.12 Hz (one swell every eight seconds), never a flash; no strobe, no light synchronised to the beat faster than the player's own note glow. The Detroit machines' LEDs are static.
@@ -51,7 +51,7 @@ Two looks, both in the wing layout with the box area dark under the veil (about 
 
 ## Band inside the notes box (5 Dec night, owner: "the player is never looking at the thumb buttons; the band should be inside the music box, in the background but still visible")
 
-Mock-up only; page https://claude.ai/artifact/2pRziNYz9uaEK2z3G9ZXwG, shots `docs/design/shots/inbox-<treatment><scene>-<932|667>.png` (treatment G/N/S, scene R rooftop, B Berlin club, D Detroit warehouse).
+Mock-up only; page https://claude.ai/artifact/2pRziNYz9uaEK2z3G9ZXwG, shots `docs/archive/before-clean-version/design/shots/inbox-<treatment><scene>-<932|667>.png` (treatment G/N/S, scene R rooftop, B Berlin club, D Detroit warehouse).
 
 The scene and the band move from the wings into the box (x 22-78%), behind the notes. Every treatment is capped so the brightest 1% of the box is at or below about #282828, which keeps the orange note at 6:1 or better. A gamma tone-cap (SVG filter on the room) squeezes the picture into the dark range; it keeps dark detail visible, which a plain dark veil does not.
 

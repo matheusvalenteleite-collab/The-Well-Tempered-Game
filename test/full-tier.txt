@@ -10,7 +10,6 @@ test/d445-scoring.test.ts
 test/bench-relative.test.ts
 test/kimiko.test.ts
 test/subject-fx.test.ts
-test/choices.test.ts
 test/d860-crowd-time.test.ts
 test/d308-release.test.ts
 test/d631-octaves.test.ts

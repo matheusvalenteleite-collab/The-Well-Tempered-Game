@@ -53,7 +53,6 @@ test("D351: BWV 1059, verits99's reconstruction from Cantata 35: three movements
   assert.match(src("src/bench/PlayPop.tsx"), /f\.reconstruction && [\s\S]*id="pop-reconstruction"[\s\S]*tr\(f\.reconstruction\)/);
   for (const d of ["src/i18n/pt.ts", "src/i18n/es.ts"]) assert.match(src(d), new RegExp(`"${fugueById("bwv1059-1").reconstruction}": "`));
   assert.match(src("src/bench/LiteGrid.tsx"), /BWV 1059 IS A RECONSTRUCTION/);
-  assert.match(src("src/ui/Credits.tsx"), /BWV 1059 \(D351\) is a reconstruction/);
 });
 
 test("D351: the pictures' words: a fugue keeps FUGA, every other MORE BACH and CHORALES piece its own; every glyph drawn, every label discreet", () => {

@@ -108,7 +108,7 @@ After the trial, because by then we know where the code gets in the way. One kin
 
 ## Step 7. The other families, one at a time
 
-The same routine as step 5, including the check of bar counts: repair, check, he hears a small selection, open. One family is closed before the next begins. Proposed order, from the easier to the harder:
+The same routine as step 5, including the check of bar counts: repair, check, he hears a small selection, open. One family is closed before the next begins. Notes are checked by D2165's rule, not bar by bar from the start. Proposed order, from the easier to the harder:
 
 1. French Suites, Partitas and the other suites
 2. Fantasias, fugues, little preludes, duets

@@ -5,8 +5,7 @@ grand/   Salamander Grand Piano V3, Alexander Holm. CC BY 3.0 (https://creativec
 organ/   Versilian Studios Orchestra 2 Community Edition, via https://github.com/nbrosowsky/tonejs-instruments (CC BY 3.0).
 sackbut/ Trombone, same source as organ/.
 cello/   Freesound 12408 (flcellogrl, real cello notes), via tonejs-instruments (CC BY 3.0).
-violin/ flute/ bassoon/ horn/ trumpet/ harp/ contrabass/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).
-harmonium/  Freesound 330410 (donyaquick, harmonium samples), via tonejs-instruments (CC BY 3.0).
+violin/ flute/ bassoon/ horn/ trumpet/ harp/   Versilian Studios Orchestra 2 Community Edition, via tonejs-instruments (CC BY 3.0).
 guitar/     Freesound 11573 (quartertone, classical guitar multisampled), via tonejs-instruments (CC BY 3.0).
             Also the touch game's CHORINHO cavaquinho and seven-string (D522, D548) and SALSA's tres (D546), credited in their SOUND choices.
 eguitar/ ebass/ sax/   Karoryfer Samples, via tonejs-instruments (CC BY 3.0).
@@ -19,15 +18,6 @@ drums/virtuosity/  Virtuosity Drums, Versilian Studios & Karoryfer Samples (drum
          Source: https://github.com/sfzinstruments/virtuosity_drums
 drums/bigRusty/    Big Rusty Drums, Karoryfer Samples (vintage Polish kit by Zygmunt Szpaderski). CC0 1.0.
          Source: https://github.com/sfzinstruments/karoryfer.big-rusty-drums
-drums/naked/       Naked Drums, Wilkinson Audio (SFZ port by kinwie). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-         Source: https://github.com/sfzinstruments/WilkinsonAudio.NakedDrums
-drums/drskit/      DRSKit, Lars Muldjord, Bent Bisballe Nyeng, Jes Eiler (DRSDrums) and the DrumGizmo team (SFZ port by kinwie). CC BY 4.0.
-         Source: https://github.com/sfzinstruments/DrumGizmo.DRSKit
-drums/retro/       Retro Drum Sample Set 1, Seven Graylands / The Tic Tok Men (from the GigaSampler version by S. Christian Collins);
-         Sequential Drumtraks, Casio RZ-1 and Roland CR-8000 samples. "Free use" per the source README (no formal license named).
-         Source: https://github.com/sfzinstruments/TicTokMen.RetroDrums1
-drums/unruly/      Unruly Drums, Karoryfer Samples. CC0 1.0.
-         Source: https://github.com/sfzinstruments/karoryfer.unruly-drums
 drums/period/      D532, the period kit (the touch game's score-driven TIMPANI, FRAME DRUM, SIDE DRUM, TABOR, CASTANETS, JANISSARY and
          FIELD DRUM styles, src/touch/score-drums.ts). All CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
          sideDrum, fieldDrum, tabor, drumStick (Snare Drum, Rope Tension: high head snares on; low head snares on; low head
@@ -50,8 +40,8 @@ violaSus/ violaStac/ violaPizz/   Viola section, sustain with vibrato, spiccato,
          Source: https://github.com/sgossner/VSCO-2-CE (Strings/Viola Section/susvib, spic, pizz)
 celloStac/ celloPizz/   Cello section, spiccato and pizzicato. VSCO 2 CE, as above. CC0 1.0.
          Source: https://github.com/sgossner/VSCO-2-CE (Strings/Cello Section/spic, pizzT)
-bassPizz/ bassStac/   Solo contrabass, pizzicato and spiccato. VSCO 2 CE, as above. CC0 1.0.
-         Source: https://github.com/sgossner/VSCO-2-CE (Strings/Solo Contrabass/Pizz, Spic)
+bassPizz/   Solo contrabass, pizzicato. VSCO 2 CE, as above. CC0 1.0.
+         Source: https://github.com/sgossner/VSCO-2-CE (Strings/Solo Contrabass/Pizz)
 oboe/ clarinet/   Oboe (sustain with vibrato) and clarinet (long sustain). VSCO 2 CE, as above. CC0 1.0.
          Source: https://github.com/sgossner/VSCO-2-CE (Woodwinds/Oboe/Vib, Woodwinds/Clarinet/susLong)
 timpani/   Timpani single hits, five drums, two dynamics. VSCO 2 CE, as above. CC0 1.0.
@@ -72,10 +62,6 @@ one gain per set so its loudest note peaks at about -1 dBFS; mono 44.1 kHz 80 kb
 sounds F and is named F6.
 
 Choirs for the chorales (P13; kept on the website, not in the claude.ai page):
-choirUpper/ choirLower/  Sonatina Symphonic Orchestra (Mattias Westlund; github.com/peastman/sso), Chorus: female (G4-C6) and male
-         (G2-F#4) choir samples, one about every whole tone. Creative Commons Sampling Plus 1.0
-         (https://creativecommons.org/licenses/sampling+/1.0/): non-commercial redistribution of the samples; credit.
-         choirUpper/D4.mp3 and F4.mp3 are FluidR3's (below), for the soprano's lowest notes.
 choirAahs/  FluidR3_GM "Choir Aahs" (Frank Wen; MIT licence), as rendered per note by gleitz/midi-js-soundfonts (CC BY 3.0),
          every minor third F3-F5.
 All: leading silence removed, 7 s with a 1 s fade (FluidR3's 3.2 s as rendered), mono 96 kbit/s MP3; looped over their steady middle when held.

@@ -133,6 +133,6 @@ not all of them are rival readings rather than errors, so counting them as agree
 Not every disagreement is the reader's error. The six-four chord is the clearest case: the analyst
 writes a cadential I64 (root: the tonic), while a thoroughbass reading puts the fundamental on the bass
 (the dominant, the 6 and 4 suspensions before 5 and 3), the reading this project ascribes to Kirnberger
-(to verify against his text, docs/chorales/KIRNBERGER.md). Likewise the diminished seventh: the analyst
+(to verify against his text, docs/archive/old-game/chorales/KIRNBERGER.md). Likewise the diminished seventh: the analyst
 names the leading-tone chord (viio7, root the leading tone); a dominant reading puts the root a third
 lower. These are rival theories of the fundamental, not misreadings, and they are counted apart.

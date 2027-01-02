@@ -444,7 +444,7 @@
 .tg-title .tb-title-play { flex: none; align-self: center; width: auto; font-size: 12px; padding: 12px 34px; margin-top: 4px; }
 .tb-result-nav { display: flex; gap: 10px; justify-content: center; }
 
-/* D233: LADDER's rules as an animation (LadderPlay.tsx; docs/mockups/finger-play.html): a 4 s loop. */
+/* D233: LADDER's rules as an animation (LadderPlay.tsx; docs/archive/before-clean-version/mockups/finger-play.html): a 4 s loop. */
 .tb-fp { display: grid; gap: 6px; justify-items: center; margin: 0; padding: 8px; background: rgba(0, 0, 0, 0.18); border: 1px solid var(--tg-barline); }
 .tb-fp svg { width: 100%; max-width: 340px; height: auto; display: block; }
 .tb-fp-phone { fill: #1b1726; stroke: #3a3446; stroke-width: 2; }

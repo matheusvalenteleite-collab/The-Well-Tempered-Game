@@ -126,6 +126,6 @@ the upper voices, a pedal stop on the bass.
 
 ## Next steps already planned
 
-- Three session prompts were written in `docs/prompts/`: a full instruments audit, a POP CHOIR + YOU analysis (the choir sings
+- Three session prompts were written in `docs/archive/before-clean-version/prompts/`: a full instruments audit, a POP CHOIR + YOU analysis (the choir sings
   every line but yours, which you play live on an instrument), and the coordinator setup.
 - The first POP CHOIR + YOU would use one fixed instrument on the 38 POP CHOIR pieces; a chooser among several comes later.

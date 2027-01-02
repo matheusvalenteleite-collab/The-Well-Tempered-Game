@@ -11,7 +11,7 @@ There are two levels: *open* (correct, with sensible defaults) and *finished* (h
 **Open, checked by machine or by a fresh reader:**
 
 1. It is whole: first bar to last, with the repeats the source gives.
-2. Every note agrees with a named source. Where the source is doubtful, or two sources disagree, the print decides.
+2. Every note agrees with a named source. Where the source is doubtful, or two sources disagree, the print decides. How it is checked: a machine compares two independent copies, and the print is read where they disagree, for the ornaments, and for a small random sample of the rest; if the sample turns up errors, or there is no second copy, the whole piece is read (D2165).
 3. Its ornaments are those of the source: played by the game on the other lines, offered on the player's own.
 4. Its voices are divided as the music has them, and each one sounds.
 5. The part the player gets first is worth playing and within reach of two thumbs.
@@ -29,6 +29,8 @@ There are two levels: *open* (correct, with sensible defaults) and *finished* (h
 - doubtful: 568, 925, 931, 932;
 - disputed, stays: 565;
 - not settled yet: 895, 939-942.
+
+Checked 2 Jan 2027: bach-digital.de refuses automated reading, so the catalogue itself is not yet consulted and nothing is removed. Wikipedia only (partly a machine's summary of it): 693 by J. G. Walther; 723 under J. M. Bach's name in the Neumeister manuscript; 751 J. M. Bach or Walther; 568 doubtful; nothing found on 895, 939-942.
 
 This would replace the DOUBTFUL category he asked for on 7 December. Known wrong notes are repaired before a piece opens.
 

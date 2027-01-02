@@ -1,0 +1,1 @@
+Outdated handover notes, prompts, briefs, sketches and screenshots, moved here from `docs/` on 2 Jan 2027 (D2167). History only, never instructions. Older documents and decision rows cite them by their old address: put `docs/archive/before-clean-version/` where they say `docs/`.

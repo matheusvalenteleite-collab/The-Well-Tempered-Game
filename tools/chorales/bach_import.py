@@ -21,7 +21,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fux_import"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pitch import Pitch, frac  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]

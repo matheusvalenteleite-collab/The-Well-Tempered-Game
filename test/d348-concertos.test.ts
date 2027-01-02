@@ -170,7 +170,6 @@ test("D348: credits: each movement's (CC0, its MuseScore page), the tab's, the s
   }
   for (const c of CONCERTOS) assert.ok(existsSync(new URL(`../data/sources/bach-harpsichord-concertos/musescore/${c.score}.mxl`, import.meta.url)), c.score);
   assert.match(src("src/bench/LiteGrid.tsx"), /"HARPSICHORD CONCERTOS, BWV 1052-1065: .*CC0 1\.0.*VERITS99.*RONZHIN.*BWV 1059 IS A RECONSTRUCTION/, "the tab's SOURCES & CREDITS");
-  assert.match(src("src/ui/Credits.tsx"), /HARPSICHORD CONCERTOS[\s\S]*verits99[\s\S]*Ronzhin/);
   assert.match(sourceMd, /BWV 1059/);
 });
 

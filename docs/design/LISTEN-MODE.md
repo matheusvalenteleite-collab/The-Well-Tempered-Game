@@ -136,7 +136,7 @@ Section names are words (WTC's are English and descriptive, untranslated). See q
 **What is in force.** The pair lock (beat the prelude to open the fugue, D229, `src/bench/stages.ts:2-8`) lives only in the old
 wheel picker (`FuguePicker.tsx:121-130`, mounted only off play.html, `BenchApp.tsx:2169`) and the developer view's pair mode
 (`Selection.tsx:270-281`). On play.html everything is open (D264), Book II too (D489), sounds and tempi too (D863). The only gate
-is the passphrase on MORE BACH and the chorales (`lite.ts:46`, `unlock.ts`). The PROGRESSION-PROPOSAL (docs/progression/) is
+is the passphrase on MORE BACH and the chorales (`lite.ts:46`, `unlock.ts`). The PROGRESSION-PROPOSAL (docs/archive/before-clean-version/progression/) is
 an unimplemented proposal.
 
 **What the rule protects**, at its strongest: a fugue is a thing one comes to know from inside a voice; hearing it first as a

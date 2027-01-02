@@ -45,6 +45,7 @@ node tools/touch/octaves/seats.ts
 - **Repeats:** grep the .ly for `\repeat volta`, `\alternative`; `\repeat unfold` is just a written-out figure. Set `repeats` on the Spec only for a real volta.
 - **Upbeat:** grep `\partial`; a pickup needs the first bar short (check `bars[0]`).
 - **Metre:** grep `\time`; compare with the bar count and the `meter` in the data.
+- **How much of the print to read (D2165):** the disagreeing bars, the ornaments, and a random sample of the agreeing bars; the whole piece only if the sample shows errors, or the two copies aren't independent, or there is only one.
 - **Disagreeing bars:** needs a second witness. `python3 -I tools/addpiece/pdmx_find.py PDMX.csv "BWV <n>" <expected notes>`; rows marked WHOLE (within 5 %) can be compared bar by bar (`tools/suites/align.py`), and the disagreements listed in SOURCE.md and read from the print (see BWV 903 in `data/sources/bach-903/SOURCE.md`). If none is whole, SOURCE.md says "no independent second source; no disagreeing bars could be listed" and the owner is told.
 
 ## 7. Tests

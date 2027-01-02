@@ -1,0 +1,1 @@
+Research and documents of the species-counterpoint game this project began as (Fux, the chorales, the M1 milestone), moved here on 2 Jan 2027 when its code was removed (D2166). Older documents cite them as `docs/fux/`, `docs/chorales/`, `docs/chorales-lab/`, `docs/m1/`. The code is whole on the branch `claude/mark-clean-start-2026-12-28`.

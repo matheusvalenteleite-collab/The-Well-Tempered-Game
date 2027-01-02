@@ -4,7 +4,7 @@ Written overnight (9-10 October 2026) by the Choices lab session, after the owne
 goal of the whole game is a Well-Tempered Clavier mode; everything so far is construction towards
 it.* This is a proposal for the owner to amend, not a decision. It should be read beside the game's
 own conception (Stage I, Fux's species counterpoint; then the stages towards Bach) and the chorale
-mode's (docs/chorales/CONCEPT.md, on the chorale branch), and reconciled with them.
+mode's (docs/archive/old-game/chorales/CONCEPT.md, on the chorale branch), and reconciled with them.
 
 ## 1. What the mode is for
 
@@ -71,7 +71,7 @@ Following the chorale mode's conception (boundaries, idiom, comparison), adapted
 
 What the Fux work contributes here is the method: rules checked against the master's own solutions,
 habits measured on pieces the model has not seen, confounds tested before a habit becomes a norm
-(docs/fux/leap-study.md), independence of the precepts (docs/fux/independence-study.md).
+(docs/archive/old-game/fux/leap-study.md), independence of the precepts (docs/archive/old-game/fux/independence-study.md).
 
 ## 5. What exists (branch claude/beautiful-mccarthy-7li5nv)
 

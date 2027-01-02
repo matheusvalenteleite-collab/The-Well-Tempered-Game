@@ -3,30 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A game for learning and practising species counterpoint.",
+  "description": "The Well-Tempered Game: Bach played on a sideways phone with two thumbs.",
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
-    "data:fetch": "tools/fux_import/fetch_source.sh",
-    "data:build": "python3 tools/fux_import/build_dataset.py",
-    "data:validate": "python3 tools/fux_import/validate.py",
-    "data": "npm run data:build && npm run data:validate",
     "chorales:fetch": "tools/chorales/fetch_bach.sh",
     "chorales:bach": "python3 tools/chorales/bach_import.py && python3 tools/chorales/bach_validate.py",
-    "chorales:kittel": "python3 tools/chorales/kittel_extract.py && python3 tools/chorales/kittel_check.py && python3 tools/chorales/kittel_musicxml.py",
     "typecheck": "tsc --noEmit",
     "test": "node tools/run-tests.mjs quick",
     "test:full": "node tools/run-tests.mjs full",
     "atlas:listen": "vite build -c vite.atlas-listen.config.ts && node tools/atlas/listen-post.mjs && node tools/atlas/listen-packs.mjs",
     "atlas": "node tools/atlas/build-instruments.ts && node tools/atlas/build-pieces.ts && node tools/atlas/build-review.ts && node tools/atlas/build-mechanics.ts && node tools/atlas/build-collections.ts && node tools/atlas/build-page.ts",
-    "report:m1": "node tools/m1/report.ts",
     "dev": "vite",
     "build": "node tools/sample-manifest.mjs && tsc --noEmit && vite build",
-    "build:artifact": "node tools/sample-manifest.mjs && tsc --noEmit && vite build --mode artifact",
-    "preview": "vite preview",
-    "chorales:concordance": "python3 tools/chorales/concordance.py",
-    "chorales:analyse": "python3 tools/chorales/bach_analyse.py && python3 tools/chorales/kittel_analyse.py && python3 tools/chorales/principles.py"
+    "preview": "vite preview"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
@@ -37,10 +28,8 @@
     "vite": "6.3.5"
   },
   "dependencies": {
-    "@breezystack/lamejs": "^1.2.7",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "smplr": "0.16.4",
-    "vexflow": "4.2.5"
+    "smplr": "0.16.4"
   }
 }
