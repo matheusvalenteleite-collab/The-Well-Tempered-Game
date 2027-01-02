@@ -82,7 +82,9 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv806-6": { n: 3, names: THREE, playable: [0, 2] },
   "bwv813-3": { n: 3, names: THREE, playable: [0, 2] },
   "bwv817-4": { n: 3, names: THREE, playable: [0, 2] },
-  "bwv817-3": { n: 4, names: FOUR, playable: [0, 1, 2, 3] },
+  "bwv817-3": { n: 4, names: FOUR, playable: [0, 3] },
+  "bwv817-2": { n: 2, names: ["Right hand", "Left hand"] },
+  "bwv817-6": { n: 3, names: THREE, playable: [0, 2] },
   "bwv812-5": { n: 3, names: THREE, playable: [0, 2] },
   "bwv810-1": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv810-2": { n: 3, names: THREE, playable: [0, 2] },
@@ -424,6 +426,25 @@ export const VOICES_READ: Record<string, VoiceRow[]> = {
   "bwv816-7": [
     [0, 0, 57, 0, "!1:1", 0], [0, 0, 57, 0, "!1:2", 1], [0, 0, 57, 0, "!1:3", 11], [0, 0, 57, 0, "!1:4", 11], [0, 0, 57, 0, "!1:5", 1], [0, 0, 57, 0, "!2:1", 1], [0, 0, 57, 0, "!2:2", 1], [0, 0, 57, 0, "!2:5", 2], [0, 0, 57, 0, "!2:6", 2],
     [22, 0, 23, 0, "!2:5", 1], [24, 0, 25, 0, "!2:6", 12], [24, 9, 25, 0, "!1:2", 11], [27, 0, 32, 0, "!1:1", 1], [32, 0, 34, 0, "!2:5", 1], [34, 0, 35, 0, "!2:6", 12], [56, 0, 57, 0, "!2:6", 12],
+  ],
+  // BWV 817 Courante (D2141): two lines, read against the print (BG 45.1, pp. 120-127); the left hand plays on the upper staff in bars 1 to 4, 7 to 10, 17 and 18. The held notes of broken chords are the band's.
+  "bwv817-2": [
+    [0, 0, 33, 0, "!1:1", 0], [0, 0, 33, 0, "!1:2", 0], [0, 0, 33, 0, "!1:5", 1], [0, 0, 33, 0, "!2:2", 1], [0, 0, 33, 0, "!2:5", 1],
+    [10, 0, 12, 0, "!1:2", 10], [11, 0, 11, 5, "!2:5", 11], [16, 0, 17, 0, "!1:2", 10], [18, 0, 18, 1, "!1:2", 10], [32, 0, 33, 0, "!1:2", 10],
+  ],
+  // BWV 817 Sarabande (D2141): four voices, read against the print (BG 45.1, pp. 120-127); the tenor is in the left hand, then the right, and is silent in bars 15 and 17 to 20. Full chords' other notes are the band's.
+  "bwv817-3": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!1:3", 2], [0, 0, 25, 0, "!1:5", 2], [0, 0, 25, 0, "!2:2", 2], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!2:6", 3],
+    [1, 0, 2, 0, "!2:5v", 12], [1, 4, 2, 0, "!2:5", 12], [2, 0, 3, 0, "!1:1v", 10], [3, 0, 4, 0, "!2:5v", 12], [8, 0, 9, 0, "!1:3", 11], [9, 0, 11, 0, "!1:2v", 11], [12, 0, 13, 0, "!1:2v", 11], [13, 0, 23, 0, "!2:5", 3],
+    [16, 0, 17, 0, "!1:2v", 2], [18, 0, 19, 0, "!1:1v", 10], [21, 0, 23, 0, "!1:2v", 2], [24, 0, 25, 0, "!1:1v", 1], [24, 0, 25, 0, "!1:2", 12],
+  ],
+  // BWV 817 Gavotte (D2141): three voices, as the print writes them, read against the print (BG 45.1, pp. 120-127).
+  "bwv817-4": [
+    [0, 0, 21, 0, "!1:1", 0], [0, 0, 21, 0, "!1:2", 1], [0, 0, 21, 0, "!2:5", 2],
+  ],
+  // BWV 817 Menuet (D2141): three voices, as the print writes them, read against the print (BG 45.1, pp. 120-127); the middle one sounds in ten bars of 24.
+  "bwv817-6": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!2:5", 2],
   ],
 };
 /** The line read for a note at `place` sixteenths into its bar, or undefined where nothing was read. */

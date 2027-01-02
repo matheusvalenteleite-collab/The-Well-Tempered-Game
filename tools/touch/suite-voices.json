@@ -528,8 +528,6 @@
   ],
   "playable": [
    0,
-   1,
-   2,
    3
   ]
  },
@@ -816,6 +814,23 @@
   "playable": [
    0,
    1,
+   2
+  ]
+ },
+ "bwv817-2": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv817-6": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
    2
   ]
  }

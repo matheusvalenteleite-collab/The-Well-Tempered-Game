@@ -30,7 +30,7 @@ const placeOf = (r: { id: string; bar: number }) => {
 };
 const notesOf = (f: TouchFugue) => [...f.voices.flat(), ...(f.bandVoices ?? []).filter((b) => !b.as).flatMap((b) => b.notes)];
 
-for (const [bwv, count] of [["806", 209], ["807", 70], ["808", 75], ["809", 119], ["810", 48], ["811", 90], ["812", 43], ["813", 113], ["814", 87], ["815", 60], ["816", 55]] as const) {
+for (const [bwv, count] of [["806", 209], ["807", 70], ["808", 75], ["809", 119], ["810", 48], ["811", 90], ["812", 43], ["813", 113], ["814", 87], ["815", 60], ["816", 55], ["817", 65]] as const) {
 const rows = readPrintEdits(text(bwv));
 test(`BWV ${bwv}: every note and sign the table puts in is in the game`, () => {
   let notes = 0;
@@ -60,7 +60,7 @@ test(`BWV ${bwv}: every note and sign the table puts in is in the game`, () => {
     }
   }
   assert.equal(signs, count);
-  assert.ok(notes > 100, `${notes}`);
+  assert.ok(notes > 75 /* BWV 817: 81 */, `${notes}`);
 });
 
 test(`BWV ${bwv}: the notes a file wrote out for an ornament are gone`, () => {

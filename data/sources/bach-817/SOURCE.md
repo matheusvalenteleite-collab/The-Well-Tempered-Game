@@ -47,11 +47,11 @@ The same user's twin "BWV 817: French Suite VI (A = 415 Hz) - Harpsichord sound"
 
 ## Not verified
 
-- Any note, bar count, half or ornament sign against the print itself (Bach-Gesellschaft, or the 1731 print for the Partitas); only files against files.
+- (2 Jan 2027: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 45.1 (the revised edition, E. Naumann), pp. 120-127: `signs/print/edits.tsv`, D2141. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
 - Which version of the text the typesetter followed; the movement words are the typesetter's.
 
-## Imported into the game (D1540, 5 Dec 2026): PROVISIONAL UNTIL ORNAMENT CHECK
+## Imported into the game (D1540, 5 Dec 2026): read against the print 2 Jan 2027 (D2141)
 
 All 8 movements are in the developer view's MORE tab only (never in play; nothing drawn in the game). Notes: MuseScore score 765086 by verits99 (https://musescore.com/user/13172/scores/765086), CC0 (PDMX record). Written-out ornaments are notes and sound; no notes added. The Mutopia ornament signs are **not yet lined up** on these pieces. Repeats and upbeats flagged below need review before any release.
 
@@ -65,3 +65,14 @@ All 8 movements are in the developer view's MORE tab only (never in play; nothin
 | bwv817-6 | Menuet | 3/4 | {'half': 1, 'bars': []}, {'half': 2, 'bars': []} | - |
 | bwv817-7 | Bourrée | 4/4 | {'half': 1, 'bars': [12]}, {'half': 2, 'bars': [42]} | - |
 | bwv817-8 | Gigue | 6/8 | {'half': 1, 'bars': [24]}, {'half': 2, 'bars': [48]} | - |
+
+**Read against the print 2 Jan 2027 (D2141):** `signs/print/edits.tsv` lists every difference between the file and the print (87 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- turns: the print has them between two notes in Sarabande bars 1, 3 and 17; the game's turn is played on the note (no code for a turn after it). The turn after the sign in Allemande bar 8 is left out;
+- Sarabande bars 7, 11, 14 and 20, Gigue bar 4: signs of three waves, read as long trills;
+- Sarabande bar 5: the first sign's stroke is faint, read as a mordent; bar 10: the F#5 in the smudged broken chord is read from its three stems;
+- Courante bar 29 and Gigue bar 32, left hand: the print gives two readings; the one the file has is kept;
+- Gavotte bars 2 and 6: the edition's footnote on a sharper dotted rhythm is not adopted;
+- the small hooks before notes are read as appoggiaturas on the line or space they are centred on;
+- the signs rest on this one edition; no manuscript was compared.
+
+**First endings (D2141):** none needed: every half's last bar differs from its second time only in the upbeat it leads to, which the game takes from the right playing.

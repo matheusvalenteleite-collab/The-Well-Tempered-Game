@@ -1551,7 +1551,7 @@ export const SEATS: Readonly<Record<string, Readonly<Record<string, Partial<Reco
     "bwv815-3": { 3: [["singS", -0.15], ["singS2", 0], ["singB", 0.15]] },
     "bwv816-3": { 3: [["singS", -0.15], ["singT", 0], ["singB", 0.15]] },
     "bwv816-4": { 3: [["singS", -0.15], ["singS2", 0], ["singB", 0.15]] },
-    "bwv817-3": { 4: [["singS", -0.18], ["singA", -0.06], ["singA", 0.06, 0.8], ["singB", 0.18]] },
+    "bwv817-3": { 4: [["singS", -0.18], ["singS2", -0.06], ["singT", 0.06, 0.8], ["singB", 0.18]] },
     "bwv827-6": { 3: [["singS", -0.15], ["singT", 0], ["singB", 0.15]] },
     "bwv828-1": { 4: [["singS", -0.18], ["singS2", -0.06], ["singT", 0.06, 0.8], ["singB", 0.18]] },
     "bwv828-2": { 3: [["singS", -0.15], ["singT", 0], ["singB", 0.15]] },

@@ -1905,6 +1905,14 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv816-5": [[10, 0, "D", "perfect"], [18, 0, "e", "perfect"], [22, 0, "a", "imperfect"], [30, 0, "G", "perfect"]],
   "bwv816-6": [[4, 0, "G", "imperfect"], [8, 0, "D", "perfect"], [12, 0, "a", "imperfect"], [16, 0, "G", "perfect"]],
   "bwv816-7": [[24, 1.5, "D", "perfect"], [44, 0, "e", "perfect"], [56, 1.5, "G", "perfect"]],
+  "bwv817-1": [[4, 2, "E", "perfect"], [8, 2, "B", "perfect"], [12, 0, "B", "perfect"], [15, 2, "c#", "imperfect"], [16, 2, "A", "imperfect"], [20, 2, "c#", "perfect"], [28, 2, "E", "perfect"]],
+  "bwv817-2": [[16, 0, "B", "perfect"], [24, 0, "c#", "imperfect"], [32, 0, "E", "perfect"]],
+  "bwv817-3": [[4, 0, "E", "half"], [8, 0, "B", "perfect"], [12, 0, "f#", "half"], [16, 0, "f#", "perfect"], [20, 0, "B", "imperfect"], [24, 0, "E", "perfect"]],
+  "bwv817-4": [[4, 2, "E", "imperfect"], [8, 0, "B", "perfect"], [12, 0, "c#", "half"], [16, 2, "E", "imperfect"], [20, 0, "E", "perfect"]],
+  "bwv817-5": [[4, 1, "E", "imperfect"], [8, 0, "B", "perfect"], [12, 0, "c#", "half"], [16, 0, "c#", "perfect"], [20, 0, "E", "half"], [24, 0, "E", "perfect"]],
+  "bwv817-6": [[4, 0, "E", "imperfect"], [8, 1, "B", "perfect"], [16, 0, "E", "half"], [24, 0, "E", "perfect"]],
+  "bwv817-7": [[12, 0, "B", "perfect"], [18, 0, "c#", "imperfect"], [24, 0, "f#", "perfect"], [32, 0, "B", "imperfect"], [38, 0, "E", "deceptive"], [42, 0, "E", "perfect"]],
+  "bwv817-8": [[8, 0, "E", "perfect"], [16, 0, "B", "perfect"], [24, 0, "B", "perfect"], [33, 0, "f#", "imperfect"], [48, 0, "E", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -1972,7 +1980,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv813-1": 0, "bwv813-2": 0, "bwv813-3": 0, "bwv813-4": 0, "bwv813-5": 0, "bwv813-6": 0,
   "bwv814-1": 0, "bwv814-2": 0, "bwv814-3": 0, "bwv814-4": 0, "bwv814-5": 0, "bwv814-7": 0,
   "bwv815-1": 0, "bwv815-2": 0, "bwv815-3": 0, "bwv815-4": 0, "bwv815-5": 0, "bwv815-6": 0, "bwv815-7": 0,
-  "bwv816-1": 0, "bwv816-2": 0, "bwv816-3": 0, "bwv816-4": 0, "bwv816-5": 0, "bwv816-6": 0, "bwv816-7": 0 };
+  "bwv816-1": 0, "bwv816-2": 0, "bwv816-3": 0, "bwv816-4": 0, "bwv816-5": 0, "bwv816-6": 0, "bwv816-7": 0,
+  "bwv817-1": 0, "bwv817-2": 0, "bwv817-3": 0, "bwv817-4": 0, "bwv817-5": 0, "bwv817-6": 0, "bwv817-7": 0, "bwv817-8": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
