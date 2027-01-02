@@ -47,12 +47,15 @@ function asPrinted(r: Row, bar: number, ns: { at: number; midi: number }[]) {
   return out;
 }
 
+/** French Suite 5 came in before the sources pass and has no manifest (D1085): its movements in the file, read from the file's own bars. */
+const NO_MANIFEST_816: Movement[] = [0, 49, 115, 196, 245, 306, 339].map((from, i, a) => ({ name: `${i + 1}`, file_measures: [from, a[i + 1] ?? 452] }));
+
 const files = new Map<string, { x: XmlScore; movements: Movement[] }>();
 const source = (r: Row) => {
   if (!files.has(r.bwv))
     files.set(r.bwv, {
       x: readMusicXml(new URL(`data/sources/bach-${r.bwv}/pdmx/${r.xml}`, ROOT).pathname),
-      movements: (JSON.parse(readFileSync(new URL(`data/sources/bach-${r.bwv}/manifest.json`, ROOT), "utf8")).movements as Movement[]).filter((m) => !/da capo/i.test(m.name)),
+      movements: (r.bwv === "816" ? NO_MANIFEST_816 : (JSON.parse(readFileSync(new URL(`data/sources/bach-${r.bwv}/manifest.json`, ROOT), "utf8")).movements as Movement[])).filter((m) => !/da capo/i.test(m.name)),
     });
   const { x: file, movements } = files.get(r.bwv)!;
   const x = r.rebar ? rebar(file, r.rebar) : file; // D2129: barred as the print has it

@@ -4804,6 +4804,449 @@
   ]
  },
  {
+  "id": "bwv816-1",
+  "bwv": "816",
+  "suiteNo": 5,
+  "kind": "French",
+  "number": 1,
+  "movement": "Allemande",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "764746.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/764746",
+  "xmlUser": "verits99",
+  "xmlId": 764746,
+  "ranges": [
+   [
+    1,
+    1
+   ],
+   [
+    14,
+    14
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    25,
+    25
+   ],
+   [
+    26,
+    35
+   ],
+   [
+    48,
+    49
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 12,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 13,
+    "toBar": 24,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found (by hand, D1085)",
+  "differing": []
+ },
+ {
+  "id": "bwv816-2",
+  "bwv": "816",
+  "suiteNo": 5,
+  "kind": "French",
+  "number": 2,
+  "movement": "Courante",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "764746.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/764746",
+  "xmlUser": "verits99",
+  "xmlId": 764746,
+  "ranges": [
+   [
+    50,
+    65,
+    5280
+   ],
+   [
+    82,
+    82
+   ],
+   [
+    83,
+    96
+   ],
+   [
+    113,
+    114
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 16,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 17,
+    "toBar": 32,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 33,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found (by hand, D1085)",
+  "differing": []
+ },
+ {
+  "id": "bwv816-3",
+  "bwv": "816",
+  "suiteNo": 5,
+  "kind": "French",
+  "number": 3,
+  "movement": "Sarabande",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "764746.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/764746",
+  "xmlUser": "verits99",
+  "xmlId": 764746,
+  "ranges": [
+   [
+    116,
+    131
+   ],
+   [
+    148,
+    171
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": false,
+  "P": 0,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 1,
+    "toBar": 16
+   },
+   {
+    "fromBar": 17,
+    "toBar": 40
+   }
+  ],
+  "bars": 40,
+  "metres": [
+   "3/4"
+  ],
+  "flags": [],
+  "halves_status": "found (by hand, D1085)",
+  "differing": []
+ },
+ {
+  "id": "bwv816-4",
+  "bwv": "816",
+  "suiteNo": 5,
+  "kind": "French",
+  "number": 4,
+  "movement": "Gavotte",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "764746.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/764746",
+  "xmlUser": "verits99",
+  "xmlId": 764746,
+  "ranges": [
+   [
+    197,
+    204,
+    3840
+   ],
+   [
+    213,
+    213
+   ],
+   [
+    214,
+    227
+   ],
+   [
+    244,
+    245
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 3840,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 3840
+   },
+   {
+    "fromBar": 9,
+    "toBar": 24,
+    "upbeat": 3840,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 25,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found (by hand, D1085)",
+  "differing": []
+ },
+ {
+  "id": "bwv816-5",
+  "bwv": "816",
+  "suiteNo": 5,
+  "kind": "French",
+  "number": 5,
+  "movement": "Bourrée",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "764746.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/764746",
+  "xmlUser": "verits99",
+  "xmlId": 764746,
+  "ranges": [
+   [
+    246,
+    255,
+    5760
+   ],
+   [
+    266,
+    266
+   ],
+   [
+    267,
+    284
+   ],
+   [
+    305,
+    306
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 1920,
+  "bar": 7680,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 10,
+    "upbeat": 1920
+   },
+   {
+    "fromBar": 11,
+    "toBar": 30,
+    "upbeat": 1920,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 31,
+  "metres": [
+   "4/4"
+  ],
+  "flags": [],
+  "halves_status": "found (by hand, D1085)",
+  "differing": []
+ },
+ {
+  "id": "bwv816-6",
+  "bwv": "816",
+  "suiteNo": 5,
+  "kind": "French",
+  "number": 6,
+  "movement": "Loure",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "764746.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/764746",
+  "xmlUser": "verits99",
+  "xmlId": 764746,
+  "ranges": [
+   [
+    307,
+    314,
+    8640
+   ],
+   [
+    323,
+    323
+   ],
+   [
+    324,
+    329
+   ],
+   [
+    338,
+    339
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 2880,
+  "bar": 11520,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 8,
+    "upbeat": 2880
+   },
+   {
+    "fromBar": 9,
+    "toBar": 16,
+    "upbeat": 2880,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 17,
+  "metres": [
+   "6/4"
+  ],
+  "flags": [],
+  "halves_status": "found (by hand, D1085)",
+  "differing": []
+ },
+ {
+  "id": "bwv816-7",
+  "bwv": "816",
+  "suiteNo": 5,
+  "kind": "French",
+  "number": 7,
+  "movement": "Gigue",
+  "key": "G",
+  "keyWords": "G major",
+  "xml": "764746.mxl",
+  "xmlUrl": "https://musescore.com/user/13172/scores/764746",
+  "xmlUser": "verits99",
+  "xmlId": 764746,
+  "ranges": [
+   [
+    340,
+    363,
+    5280
+   ],
+   [
+    388,
+    388
+   ],
+   [
+    389,
+    418
+   ],
+   [
+    451,
+    452
+   ]
+  ],
+  "voices": [
+   "1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8",
+   "2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8"
+  ],
+  "voiceNames": [
+   "Right hand",
+   "Left hand"
+  ],
+  "pickup": true,
+  "P": 480,
+  "bar": 5760,
+  "repeats": [
+   {
+    "fromBar": 0,
+    "toBar": 24,
+    "upbeat": 480
+   },
+   {
+    "fromBar": 25,
+    "toBar": 56,
+    "upbeat": 480,
+    "fromUpbeat": true
+   }
+  ],
+  "bars": 57,
+  "metres": [
+   "12/16"
+  ],
+  "flags": [],
+  "halves_status": "found (by hand, D1085)",
+  "differing": []
+ },
+ {
   "id": "bwv817-1",
   "bwv": "817",
   "suiteNo": 6,

@@ -89,12 +89,6 @@ interface Spec {
   /** D1100: the print's number of the bar before the first (with `xmlByIndex`): the bars numbered from this + 1 (Et in terra pax from 101, the Pleni sunt coeli from 48), where the movement is part of a larger one. Unset: from 1. */
   xmlBarBase?: number;
   /**
-   * D1085: the print's ornament signs from the Mutopia Project's public-domain LilyPond (data/sources/bach-suites-ornaments/): a sign is put on the
-   * file's note at the same place (the file's measure, the place in it, the pitch and the note's length) where the file has the note plain; where the
-   * file has the ornament written out as notes (or no such note) nothing is added: the notes stay as written, and always sound.
-   */
-  mutopiaSigns?: { movement: string; firstMeasure: number };
-  /**
    * D1101: the print's ornament signs from a second MusicXML file (data/sources/<dir>/<xmlDir>/<xml>, its measures one to one with the main file's bars as
    * taken: BWV 930's TempoValued) where the main file writes its ornaments out as short notes: at each sign, the main file's written-out figure (a run of
    * notes in one layer, a thirty-second or less among them, filling the signed note's length) is replaced by ONE main note carrying the sign, as the
@@ -269,6 +263,7 @@ const SIN_PD = "MUTOPIA PROJECT · TYPESET BY OLIVIER VERMERSCH · PUBLIC DOMAIN
 
 const FOUR = ["Soprano", "Alto", "Tenor", "Bass"];
 const THREE = ["Soprano", "Alto", "Bass"];
+const THREE_PARTS = ["Soprano", "Middle voice", "Bass"];
 const TWO_HANDS = ["Right hand", "Left hand"];
 const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX"];
 
@@ -1794,87 +1789,6 @@ const VIOLIN_SONATA_PDMX: Spec[] = [
 ];
 
 /**
- * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances (the developer view only: the MORE tab), from MuseScore user verits99's whole-suite
- * file (PDMX, score 764746, CC0; data/sources/bach-816/SOURCE.md). The file writes every repeat out (452 measures); each movement is put together
- * as the print plays it ONCE through (each half once, the second ending's last bars, which carry the next half's upbeat), the bars numbered as the
- * print numbers them (the upbeat bar 0), and the repeats the print has kept as `repeats` for the REPEAT button (D1081, D1082). Its ornament signs
- * from Mutopia's public-domain LilyPond (`mutopiaSigns`); the notes are the file's, none added, the written-out ornaments always sound.
- * `a` and `b`: the bars of the first and the second half; `P`: the upbeat's ticks (0: none); `bar`: the bar's ticks.
- */
-const FS5_CREDIT = "PDMX · MUSESCORE SCORE 764746 BY VERITS99 · CC0 · SIGNS FROM THE MUTOPIA PROJECT (PUBLIC DOMAIN)";
-const fs5 = (o: {
-  id: string;
-  n: number;
-  name: string;
-  short: string;
-  start: number;
-  a: number;
-  b: number;
-  P: number;
-  bar: number;
-  voices: string[];
-  names: string[];
-  movement: string;
-  ranges?: [number, number, number?][];
-  playable?: number[];
-  defaultVoice?: number;
-}): Spec => {
-  const { start, a, b, P, bar } = o;
-  const g = (i: number) => start + i - 1;
-  // The file's measures (global numbers) for one pass through: each half's bars from its first time through, but its last bars from the
-  // second time (the last bar of the first half holds the upbeat to the second half).
-  const ranges: [number, number, number?][] =
-    o.ranges ??
-    (P
-      ? [[g(1), g(a), bar - P], [g(1 + 2 * a), g(1 + 2 * a)], [g(2 + 2 * a), g(2 * a + b - 1)], [g(2 * a + 2 * b), g(2 * a + 2 * b + 1)]]
-      : [[g(1), g(a)], [g(2 * a + 1), g(2 * a + b)]]);
-  return {
-    id: o.id,
-    collection: "suite",
-    number: o.n,
-    title: `French Suite No. 5 in G major, ${o.name}`,
-    short: o.short,
-    bwv: "816",
-    key: "G",
-    dir: "bach-816",
-    mutopia: 0,
-    xml: "764746.mxl",
-    xmlDir: "pdmx",
-    page: "https://musescore.com/user/13172/scores/764746",
-    xmlByIndex: true,
-    xmlPrint: true,
-    ...(P ? { xmlPickup: true as const } : {}),
-    xmlRanges: ranges,
-    xmlVoices: o.voices,
-    keepOrnaments: true,
-    mutopiaSigns: { movement: o.movement, firstMeasure: start },
-    repeats: [
-      { fromBar: P ? 0 : 1, toBar: a, ...(P ? { upbeat: P } : {}) },
-      { fromBar: a + 1, toBar: a + b, ...(P ? { upbeat: P, fromUpbeat: true } : {}) },
-    ],
-    voiceNames: o.names,
-    ...(o.playable ? { playable: o.playable } : {}),
-    ...(o.defaultVoice !== undefined ? { defaultVoice: o.defaultVoice } : {}),
-    entries: false,
-    credit: FS5_CREDIT,
-  };
-};
-// The voices offered, by the research's two-thumb fit (docs/research/KEYBOARD-SUITES.md): A (the Allemande, Courante, Sarabande, Bourrée, Gigue): the
-// soprano and the bass (each hand of a two-line dance; the Gigue's middle voice too, a real line of its own); B (the Gavotte, the Loure): the top
-// line only. D1733: decided per piece, not by a blanket rule: the Allemande and Sarabande middle voices move on their own beats but run under one note a second (dull, D1085), the Gavotte and Loure ones are lockstep chord fill; none is offered, all sound.
-const THREE_PARTS = ["Soprano", "Middle voice", "Bass"];
-const FRENCH_SUITE_5: Spec[] = [
-  // The Allemande's first bar from the file's second time: its first time lacks a G3 (the middle voice's first note) that the second time, and Mutopia's print, have.
-  fs5({ id: "bwv816-1", n: 1, name: "Allemande", short: "ALLEMANDE", start: 1, a: 12, b: 12, P: 480, bar: 7680, movement: "allemande", voices: ["1:1", "1:2|1:3|2:2|2:3", "2:5|2:6"], names: THREE_PARTS, playable: [0, 2], ranges: [[1, 1], [14, 14], [3, 12], [25, 25], [26, 35], [48, 49]] }),
-  fs5({ id: "bwv816-2", n: 2, name: "Courante", short: "COURANTE", start: 50, a: 16, b: 16, P: 480, bar: 5760, movement: "courante", voices: ["1:1|1:2|1:3|1:5", "2:5|2:6"], names: TWO_HANDS, playable: [0, 1] }),
-  fs5({ id: "bwv816-3", n: 3, name: "Sarabande", short: "SARABANDE", start: 116, a: 16, b: 24, P: 0, bar: 5760, movement: "sarabande", voices: ["1:1", "2:5", "2:6"], names: THREE_PARTS, playable: [0, 2] }),
-  fs5({ id: "bwv816-4", n: 4, name: "Gavotte", short: "GAVOTTE", start: 197, a: 8, b: 16, P: 3840, bar: 7680, movement: "gavotte", voices: ["1:1", "1:2", "2:5"], names: THREE_PARTS, playable: [0] }),
-  fs5({ id: "bwv816-5", n: 5, name: "Bourrée", short: "BOURRÉE", start: 246, a: 10, b: 20, P: 1920, bar: 7680, movement: "bourree", voices: ["1:1", "2:5|2:6"], names: TWO_HANDS, playable: [0, 1] }),
-  fs5({ id: "bwv816-6", n: 6, name: "Loure", short: "LOURE", start: 307, a: 8, b: 8, P: 2880, bar: 11520, movement: "loure", voices: ["1:1|1:3|1:4", "1:2|2:2|1:5", "2:5|2:6"], names: THREE_PARTS, playable: [0] }),
-  fs5({ id: "bwv816-7", n: 7, name: "Gigue", short: "GIGUE", start: 340, a: 24, b: 32, P: 480, bar: 5760, movement: "gigue", voices: ["1:1|1:3", "1:2|1:4|1:5|2:1|2:2", "2:5|2:6"], names: THREE_PARTS, playable: [0, 1, 2] }),
-];
-
-/**
  * D2101: the cadences read from the notes by hand, where the finder (analysis.ts) named passing chords or missed the
  * real closes: [bar, quarters into it, key, kind]. A piece here takes these and no others.
  */
@@ -1983,6 +1897,14 @@ const CADENCES_READ: Record<string, [bar: number, at: number, key: string, kind:
   "bwv815-5": [[8, 0, "Bb", "perfect"], [16, 0, "Eb", "perfect"]],
   "bwv815-6": [[6, 2, "Bb", "perfect"], [22, 2, "Eb", "perfect"]],
   "bwv815-7": [[26, 0, "Bb", "perfect"], [60, 0, "Eb", "perfect"]],
+  // French Suite 5 (D2139), read against the scores.
+  "bwv816-1": [[5, 2, "e", "imperfect"], [9, 0, "G", "imperfect"], [12, 0, "D", "perfect"], [14, 2, "e", "imperfect"], [18, 2, "e", "perfect"], [24, 0, "G", "perfect"]],
+  "bwv816-2": [[9, 0, "e", "imperfect"], [16, 0, "D", "perfect"], [24, 0, "e", "perfect"], [32, 0, "G", "perfect"]],
+  "bwv816-3": [[4, 0, "G", "half"], [8, 0, "G", "imperfect"], [16, 0, "D", "perfect"], [20, 0, "a", "imperfect"], [24, 0, "e", "perfect"], [28, 2, "C", "perfect"], [32, 0, "G", "half"], [40, 0, "G", "perfect"]],
+  "bwv816-4": [[4, 0, "G", "imperfect"], [8, 0, "D", "perfect"], [12, 0, "e", "half"], [16, 0, "e", "perfect"], [20, 0, "G", "half"], [24, 0, "G", "perfect"]],
+  "bwv816-5": [[10, 0, "D", "perfect"], [18, 0, "e", "perfect"], [22, 0, "a", "imperfect"], [30, 0, "G", "perfect"]],
+  "bwv816-6": [[4, 0, "G", "imperfect"], [8, 0, "D", "perfect"], [12, 0, "a", "imperfect"], [16, 0, "G", "perfect"]],
+  "bwv816-7": [[24, 1.5, "D", "perfect"], [44, 0, "e", "perfect"], [56, 1.5, "G", "perfect"]],
 };
 function readCadences(id: string, bars: { n: number; on: number }[], found: TouchCadence[]): TouchCadence[] {
   return (
@@ -1996,7 +1918,7 @@ function readCadences(id: string, bars: { n: number; on: number }[], found: Touc
 
 /**
  * D1540, THE KEYBOARD SUITES, BATCH 1 (D1501; the developer view only: the MORE tab behind the unlock): the English Suites BWV 806-811, the French
- * Suites BWV 812-815 and 817, the Partitas BWV 825-830, every movement, from MuseScore user verits99's whole-suite files (PDMX, CC0;
+ * Suites BWV 812-817, the Partitas BWV 825-830, every movement, from MuseScore user verits99's whole-suite files (PDMX, CC0;
  * data/sources/bach-<bwv>/SOURCE.md). The list is tools/touch/suite-specs.json, written by tools/suites/make_suite_specs.py from the sources
  * pass's manifests: each movement put together as the print plays it once through (each half from its first pass, the bars that differ between
  * the passes from the second), the written-out da capo copies left out (the REPEAT button and the da capo are the game's); each hand one voice;
@@ -2049,7 +1971,8 @@ const SUITE_FIRST_PART: Record<string, number> = { "bwv806-1": 0, "bwv806-2": 0,
   "bwv812-1": 0, "bwv812-2": 0, "bwv812-3": 0, "bwv812-4": 0, "bwv812-6": 0,
   "bwv813-1": 0, "bwv813-2": 0, "bwv813-3": 0, "bwv813-4": 0, "bwv813-5": 0, "bwv813-6": 0,
   "bwv814-1": 0, "bwv814-2": 0, "bwv814-3": 0, "bwv814-4": 0, "bwv814-5": 0, "bwv814-7": 0,
-  "bwv815-1": 0, "bwv815-2": 0, "bwv815-3": 0, "bwv815-4": 0, "bwv815-5": 0, "bwv815-6": 0, "bwv815-7": 0 };
+  "bwv815-1": 0, "bwv815-2": 0, "bwv815-3": 0, "bwv815-4": 0, "bwv815-5": 0, "bwv815-6": 0, "bwv815-7": 0,
+  "bwv816-1": 0, "bwv816-2": 0, "bwv816-3": 0, "bwv816-4": 0, "bwv816-5": 0, "bwv816-6": 0, "bwv816-7": 0 };
 const SUITES_B1: Spec[] = SUITE_ROWS.map((r): Spec => ({
   id: r.id,
   collection: "suite",
@@ -3750,7 +3673,7 @@ const PDMX_B2: Spec[] = [
 
 /**
  * D1684: the French Overture in B minor, BWV 831, from PDMX score 5103414 (edward.maurath, metadata cc-zero): the whole suite in one file (931 measures,
- * repeats written out only in part), cut into its movements the way BWV 816 is (FRENCH_SUITE_5): each half from its first pass, the bars that differ
+ * repeats written out only in part), cut into its movements the way BWV 816 is (D1085): each half from its first pass, the bars that differ
  * between the passes from the second, the da capo copies of the Gavotte, Passepied and Bourrée left out. The dances' upbeats sit in the tail of a "label
  * bar" that also holds the previous dance's last chord (skip = the ticks of that chord left out; cut = the ticks kept of the last bar, where a
  * movement's final chord stands in the next dance's label bar). PROVISIONAL UNTIL THE ORNAMENT CHECK; the notes are the file's, none added.
@@ -4217,7 +4140,7 @@ const MOVEMENT_KEY: Readonly<Record<string, string>> = {
   "bwv831-4": "D", "bwv831-6": "B", "bwv1007-6": "g",
   "bwv525-2": "c", "bwv528-2": "b", "bwv529-2": "a", "bwv1001-3": "Bb", "bwv1005-3": "F", "bwv1014-3": "D", "bwv1015-3": "f#", "bwv1079-8c": "Eb",
 };
-const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...FRENCH_SUITE_5, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BWV1006A, ...GAMBA_SONATA_1027, ...LUTE_FUGUE_1000, ...BWV994, ...BWV997, ...BWV999, ...BWV1042, ...BWV1047, ...VIOLIN_SONATA_PDMX, ...BATCH2, ...BATCH2_MUTOPIA, ...BWV904, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_PDMX, ...ORGAN_CHORALES];
+const SPECS_RAW: Spec[] = [...AOF, ...MO, ...MO_CANONS, ...MO_TRIO, ...INV, ...SIN, ...DUETS, ...KEYBOARD, ...GOLDBERG, ...SUITES_B1, ...ITALIAN_CONCERTO, ...BWV1002, ...BWV1001, ...BWV1003, ...BWV1004, ...BWV1005, ...BWV1006, ...BWV1007, ...BWV1008, ...BWV1009, ...BWV1010, ...BWV1011, ...BWV1012, ...BWV1030, ...BWV1017, ...BWV1006A, ...GAMBA_SONATA_1027, ...LUTE_FUGUE_1000, ...BWV994, ...BWV997, ...BWV999, ...BWV1042, ...BWV1047, ...VIOLIN_SONATA_PDMX, ...BATCH2, ...BATCH2_MUTOPIA, ...BWV904, ...PDMX_B2, ...OVERTURE_831, ...TRIO_SONATAS, ...CONCERTO, ...VOCAL, ...MASS, ...LITTLE_PRELUDES, ...ORGELBUECHLEIN, ...LEIPZIG, ...SCHUEBLER, ...PASSACAGLIA, ...[...ST_ANNE, ...CU3_CHORALES, ...CU3_MANUALITER, ...CU3_CANTUS].sort((a, b) => a.number - b.number) /* D1143, D1144, D1160: Clavier-Übung III in the 1739 book's order */, ...ORGAN_FUGUES, ...ORGAN_PDMX, ...ORGAN_CHORALES];
 /** The little preludes sit in BWV order (D1101): 927 and 929 are defined in BATCH2, after 924-943, so hoist them to their place. */
 export const SPECS: Spec[] = (() => {
   const hoist = new Map([["bwv926", "bwv927"], ["bwv928", "bwv929"]]);
@@ -4956,50 +4879,6 @@ export function unrealiseOrnaments(notes: XmlPart["notes"], sx: XmlScore, fileBa
   return { notes: out, signs, report };
 }
 
-/**
- * D1085: the print's ornament signs from the Mutopia list (Spec.mutopiaSigns), put on the file's plain notes. The sign names are the game's
- * (KERN_SIGN); a sign the game cannot play (LilyPond's upprall) is listed, not put. Returns how each of the list's signs went.
- */
-export function applyMutopiaSigns(s: Spec, r: Read): { put: number; written: number; unplayed: string[]; outside: number } {
-  const m = s.mutopiaSigns!;
-  const list = JSON.parse(readFileSync(`${SRC}bach-suites-ornaments/french-suite-5.ornaments.json`, "utf8")).movements[m.movement] as {
-    first_bar: number;
-    signs: [number, string, string, string[], boolean, string, string][];
-  };
-  const frac = (t: string) => {
-    const [a, b] = t.split("/").map(Number);
-    return b ? a / b : a;
-  };
-  const res = { put: 0, written: 0, unplayed: [] as string[], outside: 0 };
-  r.orn ??= [];
-  for (const [bar, , pitch, signs, small, place, len] of list.signs) {
-    if (small) continue;
-    const idx = m.firstMeasure + (bar - list.first_bar);
-    const on = r.at!(idx, frac(place));
-    if (on === null) {
-      res.outside++;
-      continue;
-    }
-    const midi = parsePitch(pitch).midi;
-    const dur = Math.round(frac(len) * 4 * TPQ);
-    // The file's plain note: a note of the pitch at the place whose length is the print's (else the ornament is written out, or the notes differ).
-    if (!r.voices.some((v) => v.some((n) => n[0] === on && n[2] === midi && n[1] === dur))) {
-      res.written++;
-      continue;
-    }
-    const g = signs.map((k) => KERN_SIGN[k] ?? "").join("");
-    if (!g || signs.some((k) => !KERN_SIGN[k])) {
-      res.unplayed.push(`${bar}:${pitch}:${signs.join("+")}`);
-      continue;
-    }
-    let o = r.orn.find((q) => q.on === on && q.midi === midi);
-    if (!o) r.orn.push((o = { on, midi, signs: "", graces: [] }));
-    o.signs = g;
-    res.put++;
-  }
-  return res;
-}
-
 // --- Analysis -------------------------------------------------------------------------------------
 
 /** A fugue's (an invention's, a sinfonia's) entries, as Contrapunctus XIV's first subject's (extract.ts contrapunctusAnalysis). */
@@ -5456,7 +5335,6 @@ function buildOnce(s0: Spec) {
     r.voices = joinCanon(r.voices, s.canonJoin === true ? undefined : { ...s.canonJoin, delay: s.canonJoin.bars * barTicks }).voices;
   }
   if (s.ornFixes) applyOrnFixes(r, s.ornFixes);
-  if (s.mutopiaSigns) applyMutopiaSigns(s, r);
   if (s.rhythmFromMidi) rhythmFromMidi(s, r, s.rhythmFromMidi);
   if (s.ret) applyReturn(r, s.ret);
   if (rs && !RESPLIT_PROBE.off) resplit(s, r);

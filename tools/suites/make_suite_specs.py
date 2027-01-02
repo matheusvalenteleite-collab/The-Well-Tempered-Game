@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """D1540: turns data/sources/bach-<bwv>/manifest.json (the sources pass) into tools/touch/suite-specs.json, the movement list
 that tools/touch/more-bach.ts reads to build the keyboard suites (English 806-811, French 812-815 and 817, Partitas 825-830).
+French Suite 5 (816) came in by hand before this script (D1085), without a manifest: its seven rows in suite-specs.json are kept as they stand (D2138).
 A movement is put together as the print plays it once through; each half from its first pass, a bar that differs between the
 passes (the second ending, which carries the next half's upbeat) from the second pass. Notes only from the file; none added.
 Run:  python3 tools/suites/make_suite_specs.py [bwv ...]"""
@@ -212,7 +213,7 @@ if __name__ == "__main__":
     for b in want:
         res += build(b)
     dst = f"{ROOT}/tools/touch/suite-specs.json"
-    old = json.load(open(dst)) if os.path.exists(dst) and sys.argv[1:] else []
+    old = json.load(open(dst)) if os.path.exists(dst) else []
     keep = [o for o in old if int(o["bwv"]) not in want]
     allr = sorted(keep + res, key=lambda o: (int(o["bwv"]), o["number"]))
     json.dump(allr, open(dst, "w"), indent=1, ensure_ascii=False)

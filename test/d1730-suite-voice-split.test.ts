@@ -11,7 +11,7 @@ import { loadExtras, MORE_BACH, type TouchFugue } from "../src/touch/fugue.ts";
 await loadExtras();
 const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).reduce((t, b) => t + b.notes.length, 0);
 /** id: [notes in the two-hand import, notes now] (the difference is the exact doubled noteheads the two-hand build kept). */
-/** BWV 808's counts are those after its reading against the print (D2096: written-out trills back to signs, wrong notes corrected; test/d2096-print-edits.test.ts holds every change); BWV 806's, 807's, 809's, 810's and 811's likewise (D2117, D2114, D2112, D2120, D2123; BWV 812's, D2126; BWV 813's, D2129; BWV 814's, D2132; BWV 815's, D2135). */
+/** BWV 808's counts are those after its reading against the print (D2096: written-out trills back to signs, wrong notes corrected; test/d2096-print-edits.test.ts holds every change); BWV 806's, 807's, 809's, 810's and 811's likewise (D2117, D2114, D2112, D2120, D2123; BWV 812's, D2126; BWV 813's, D2129; BWV 814's, D2132; BWV 815's, D2135; BWV 816's, D2138). */
 /** the movements split into four lines (Soprano, Alto, Tenor, Bass). */
 const FOUR = new Set(["bwv828-1", "bwv808-1", "bwv809-1", "bwv830-1", "bwv806-1"]);
 const NOTES: Record<string, [number, number]> = { "bwv812-6": [553, 553], "bwv811-8": [1006, 1006], "bwv810-7": [860, 860], "bwv827-7": [1024, 1024], "bwv828-7": [1191, 1191], "bwv829-7": [1286, 1286], "bwv830-7": [1388, 1388], "bwv808-7": [835, 835], "bwv826-6": [2384, 2384], "bwv828-1": [2933, 2932], "bwv808-1": [2254, 2254], "bwv830-1": [2706, 2706], "bwv806-1": [770, 770] };

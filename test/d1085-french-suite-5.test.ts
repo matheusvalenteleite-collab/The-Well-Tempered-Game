@@ -1,14 +1,14 @@
 /**
  * D1085: FRENCH SUITE NO. 5 IN G MAJOR, BWV 816, all seven dances, in the developer view's MORE tab (never in the main game): the notes of
  * MuseScore user verits99's CC0 file put together as the print plays them once through (the file writes every repeat out), the bars
- * numbered as the print numbers them, the ornament signs from Mutopia's public-domain LilyPond lined up on the file's plain notes (the
- * written-out ornaments stay notes and always sound), each half's repeat defined for the REPEAT button (D1081, D1082), the voices offered
+ * numbered as the print numbers them, notes and ornament signs from the Bach-Gesellschaft print since D2138 (before: Mutopia's list of
+ * signs; test/d2096-print-edits.test.ts), each half's repeat defined for the REPEAT button (D1081, D1082), the voices offered
  * by the two-thumb fit, and every dance played through in the engine.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { beatOf, fugueById, loadExtras, MORE_BACH, type TouchFugue } from "../src/touch/fugue.ts";
+import { beatOf, fugueById, loadExtras, MORE_BACH } from "../src/touch/fugue.ts";
 import type { Chip } from "../src/touch/chip.ts";
 import { MECH } from "../src/bench/mechanics.ts";
 import { ProtoGame, type Contact, type Rows } from "../src/bench/proto-game.ts";
@@ -18,8 +18,7 @@ import { LITE_TABS, liteTabOf, liteTabs, MORE_SECTIONS } from "../src/bench/lite
 import { MORE_TEMPO, tempoOf } from "../src/touch/tempi.ts";
 import { PIECE_SOUND } from "../src/touch/piece-sound.ts";
 import { startTick, voicesFrom } from "../src/touch/voice-mode.ts";
-import { readMusicXml } from "../tools/touch/musicxml.ts";
-import { applyMutopiaSigns, readXmlPiece, SPECS } from "../tools/touch/more-bach.ts";
+import { SPECS } from "../tools/touch/more-bach.ts";
 import { VOICE_SCORES } from "../src/bench/voice-ease.ts";
 
 await loadExtras();
@@ -49,7 +48,6 @@ const START: Record<string, [first: number, measures: number]> = {
 };
 
 const piece = (id: string) => fugueById(id);
-const total = (f: TouchFugue) => f.voices.flat().length + (f.bandVoices ?? []).reduce((t, b) => t + b.notes.length, 0);
 
 test("D1085: seven dances, the real names, in the MORE tab's own section and nowhere in the main game", () => {
   assert.deepEqual(MORE_BACH.filter((f) => f.collection === "suite" && f.id.startsWith("bwv816-")).map((f) => f.id), IDS);
@@ -64,7 +62,7 @@ test("D1085: seven dances, the real names, in the MORE tab's own section and now
     assert.equal(f.number, i + 1);
     assert.equal(f.meter, PRINT[id].meter);
     assert.equal(liteTabOf(id), "MORE", `${id}: only under MORE`);
-    assert.match(f.credit!, /VERITS99.*CC0.*MUTOPIA/);
+    assert.match(f.credit!, /VERITS99.*CC0.*BACH-GESELLSCHAFT/);
     assert.equal(f.source, "https://musescore.com/user/13172/scores/764746");
   });
   // MORE is behind the unlock: without it the tab bar never lists it.
@@ -88,28 +86,12 @@ test("D1085: the file's repeats are taken once, the bars numbered as the print n
   }
 });
 
-test("D1085: every source note is in the game (the notes of the file, counted per dance, bar by bar), none added", () => {
-  const x = readMusicXml(new URL("data/sources/bach-816/pdmx/764746.mxl", ROOT).pathname);
-  const notes = x.parts[0].notes;
-  // The print's bars (each half's last bars from the file's second time, which carries the next half's upbeat), by the file's measures.
-  const lost: Record<string, number> = { "bwv816-1": 1, "bwv816-7": 1 };
+test("D1085: the file writes every half twice, and the game takes each of the print's bars once (the notes against the file and the print: d2096)", () => {
   for (const s of SPECS.filter((q) => q.id.startsWith("bwv816"))) {
-    let source = 0;
-    let bars = 0;
-    for (const [fb, tb, skip] of s.xmlRanges!) {
-      const a = x.measures[fb - 1].on + (skip ?? 0);
-      const z = x.measures[tb]?.on ?? x.length;
-      source += notes.filter((n) => n[0] >= a && n[0] < z).length;
-      bars += tb - fb + 1;
-    }
-    const f = piece(s.id);
-    assert.equal(bars, f.bars.length, `${s.id}: the ranges' measures are the piece's bars`);
-    // The only notes not kept: the unison of two layers struck together (D363's rule: nothing sounds twice as loud).
-    assert.equal(source - total(f), lost[s.id] ?? 0, `${s.id}: ${source} source notes, ${total(f)} in the game`);
-    // And the measures counted are what the file writes for the dance less its repeats: the file's measures, the print's once through.
-    const [, measures] = START[s.id];
+    const bars = s.xmlRanges!.reduce((t, [fb, tb]) => t + tb - fb + 1, 0);
+    assert.equal(bars, piece(s.id).bars.length, `${s.id}: the ranges' measures are the piece's bars`);
     const { a, b, P } = PRINT[s.id];
-    assert.equal(measures, (P ? 1 : 0) + 2 * a + 2 * b, `${s.id}: the file writes both halves twice`);
+    assert.equal(START[s.id][1], (P ? 1 : 0) + 2 * a + 2 * b, `${s.id}: the file writes both halves twice`);
   }
 });
 
@@ -124,51 +106,6 @@ test("D1085: where the file writes a half twice, the game plays it once: the not
   assert.ok(f.voices[2].some((n) => n[0] === last + 3840 && n[2] === 43), "G2 held in the bass at the end");
   // The Allemande's bar 1 has the middle voice's first G3 (the file's second time, as Mutopia's print).
   assert.ok(f.voices[1].some((n) => n[0] === 480 && n[2] === 55), "G3 at the start of bar 1");
-});
-
-test("D1085: the ornament signs of the print (Mutopia's list, public domain) sit on the file's plain notes; written-out ornaments stay notes, nothing is added", () => {
-  const list = JSON.parse(readFileSync(new URL("data/sources/bach-suites-ornaments/french-suite-5.ornaments.json", ROOT), "utf8")).movements as Record<string, { signs: [number, string, string, string[], boolean, string, string][] }>;
-  const names = ["allemande", "courante", "sarabande", "gavotte", "bourree", "loure", "gigue"];
-  // [signs put on a plain note, signs on notes the file writes out, signs in the second time through only]: per dance.
-  const WANT: Record<string, [number, number, number]> = {
-    "bwv816-1": [1, 7, 8],
-    "bwv816-2": [0, 0, 0],
-    "bwv816-3": [0, 27, 27],
-    "bwv816-4": [1, 0, 1],
-    "bwv816-5": [2, 6, 8],
-    "bwv816-6": [0, 4, 4],
-    "bwv816-7": [1, 0, 1],
-  };
-  IDS.forEach((id, i) => {
-    const s = SPECS.find((q) => q.id === id)!;
-    const r = readXmlPiece(s);
-    const res = applyMutopiaSigns(s, r);
-    const signs = list[names[i]].signs.filter((row) => !row[4]);
-    assert.deepEqual([res.put, res.written, res.outside], WANT[id], id);
-    assert.equal(res.put + res.written + res.outside + res.unplayed.length, signs.length, `${id}: every sign of the list accounted for`);
-    // In the game: each sign on a note of the voice it names, at its place; nothing else carries a sign but the file's own small notes.
-    const f = piece(id);
-    for (const [v, on, g] of f.ornaments ?? []) {
-      assert.ok(f.voices[v].some((n) => n[0] === on), `${id}: an ornament on a note (voice ${v}, ${on})`);
-      assert.ok(typeof g === "string");
-    }
-    const withSign = (f.ornaments ?? []).filter((o) => o[2]).length;
-    assert.equal(withSign, res.put, `${id}: the signs in the piece are those put`);
-  });
-  // The signs the print has that play: the Allemande's trill on C#5 (bar 8), the Gavotte's short trill on F#5 (bar 23), the Bourrée's turn on D#5 (bar 17) and short trill on A4 (bar 29), the Gigue's short trill on C#5 (bar 6).
-  const sign = (id: string, bar: number, midi: number) => {
-    const f = piece(id);
-    const on = f.bars.find((b) => b.n === bar)!.on;
-    return (f.ornaments ?? []).filter((o) => o[1] >= on && o[1] < on + f.barTicks && f.voices[o[0]].some((n) => n[0] === o[1] && n[2] === midi)).map((o) => o[2]);
-  };
-  assert.deepEqual(sign("bwv816-1", 8, 73), ["T"]);
-  assert.deepEqual(sign("bwv816-4", 23, 78), ["W"]);
-  assert.deepEqual(sign("bwv816-5", 17, 75), ["S"]);
-  assert.deepEqual(sign("bwv816-5", 29, 69), ["W"]);
-  assert.deepEqual(sign("bwv816-7", 6, 73), ["W"]);
-  // The Loure's seven small notes (appoggiaturas) come with the file, as the print's small notes.
-  assert.equal((piece("bwv816-6").ornaments ?? []).filter((o) => o[4]?.length).length, 7);
-  assert.equal((piece("bwv816-3").ornaments ?? []).filter((o) => o[4]?.length).length, 1);
 });
 
 test("D1085: each half's repeat is defined by the print's bars (REPEAT, D1081/D1082), the halves tiling the dance; both halves' buttons work", () => {
@@ -206,11 +143,11 @@ test("D1085: tempo: one pace a dance, no tempo map; the real names; the default 
   for (const id of IDS) {
     assert.ok(!(id in maps), `${id}: no tempo map`);
     const t = MORE_TEMPO[id];
-    assert.ok(t && t.flag === "editorial" && t.normal >= 40 && t.normal <= 140 && tempoOf(id) === t.normal, id);
+    assert.ok(t && t.flag === "editorial" && t.normal >= 40 && t.normal <= 200 && tempoOf(id) === t.normal, id);
     assert.equal(PIECE_SOUND[id], "harpsichordSampled", `${id}: the existing sound, no new voicing`);
     assert.ok(VOICE_SCORES[id]?.length === piece(id).voices.length, `${id}: voice scores baked`);
   }
-  assert.deepEqual(IDS.map((id) => MORE_TEMPO[id].median), [66, 104, 60, 120, 132, 56, 132]);
+  assert.deepEqual(IDS.map((id) => MORE_TEMPO[id].median), [50, 100, 51, 158, 169, 87, 91]);
 });
 
 test("D1085: the voices offered are the two-thumb fit's: both hands where the fit is A, the top line where it is B; no lockstep inner filler (D1733: the Allemande and Sarabande middle voices are too sparse to offer, 0.8 and 0.9 notes a second)", () => {
@@ -219,7 +156,8 @@ test("D1085: the voices offered are the two-thumb fit's: both hands where the fi
     const f = piece(id);
     for (const v of voicesFrom(f, 0)) {
       const sec = (f.length / f.tpq) * (60 / tempoOf(id));
-      assert.ok(f.voices[v].length / sec > 1, `${id} voice ${v}: not a dull line (${(f.voices[v].length / sec).toFixed(2)} notes a second)`);
+      // The Sarabande's bass has 0.85 notes a second at the recordings' slower speed (D2140: 51, was 60); it is a whole hand of the piece and stays offered.
+      assert.ok(f.voices[v].length / sec > (id === "bwv816-3" ? 0.8 : 1), `${id} voice ${v}: not a dull line (${(f.voices[v].length / sec).toFixed(2)} notes a second)`);
     }
   }
 });

@@ -187,13 +187,13 @@ I could not listen to recordings, and found no published analysis of the named p
 
 | id | suite | movement | dance type | metre | bars | print / source marks | game now |
 |---|---|---|---|---|---|---|---|
-| bwv816-1 | FS5 | Allemande | allemande | 4/4 | 25 | Mutopia file (source field "Unknown"); signs not re-read against the print or a manuscript. Marks: unverified. | no reading; instrument table only; 1 ornament sign(s) in game data |
-| bwv816-2 | FS5 | Courante | courante | 3/4 | 33 | Mutopia file (source field "Unknown"); signs not re-read against the print or a manuscript. Marks: unverified. | no reading; instrument table only; 0 ornament sign(s) in game data |
-| bwv816-3 | FS5 | Sarabande | sarabande | 3/4 | 40 | Mutopia file (source field "Unknown"); signs not re-read against the print or a manuscript. Marks: unverified. | no reading; instrument table only; 1 ornament sign(s) in game data |
-| bwv816-4 | FS5 | Gavotte | gavotte | 4/4 | 25 | Mutopia file (source field "Unknown"); signs not re-read against the print or a manuscript. Marks: unverified. | no reading; instrument table only; 1 ornament sign(s) in game data |
-| bwv816-5 | FS5 | Bourrée | bourree | 4/4 | 31 | Mutopia file (source field "Unknown"); signs not re-read against the print or a manuscript. Marks: unverified. | no reading; instrument table only; 2 ornament sign(s) in game data |
-| bwv816-6 | FS5 | Loure | loure | 6/4 | 17 | Mutopia file (source field "Unknown"); signs not re-read against the print or a manuscript. Marks: unverified. | no reading; instrument table only; 7 ornament sign(s) in game data |
-| bwv816-7 | FS5 | Gigue | gigue | 12/16 | 57 | Mutopia file (source field "Unknown"); signs not re-read against the print or a manuscript. Marks: unverified. | no reading; instrument table only; 1 ornament sign(s) in game data |
+| bwv816-1 | FS5 | Allemande | allemande | 4/4 | 25 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2138). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv816-2 | FS5 | Courante | courante | 3/4 | 33 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2138). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv816-3 | FS5 | Sarabande | sarabande | 3/4 | 40 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2138). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv816-4 | FS5 | Gavotte | gavotte | 4/4 | 25 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2138). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv816-5 | FS5 | Bourrée | bourree | 4/4 | 31 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2138). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv816-6 | FS5 | Loure | loure | 6/4 | 17 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2138). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
+| bwv816-7 | FS5 | Gigue | gigue | 12/16 | 57 | BG read by eye (2 Jan 2027, notes and signs all in the game, D2138). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv806-1 | ES1 | Prelude | prelude | 12/8 | 37 | BG read by eye (28 Dec 2026, notes and signs all in the game, D2117). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv806-2 | ES1 | Allemande | allemande | 4/4 | 33 | BG read by eye (28 Dec 2026, notes and signs all in the game, D2117). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |
 | bwv806-3 | ES1 | Courante I | courante | 6/4 | 21 | BG read by eye (28 Dec 2026, notes and signs all in the game, D2117). Slurs and staccato: not listed. | no reading; instrument table only; ornament signs in the game as printed |

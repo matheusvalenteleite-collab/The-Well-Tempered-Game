@@ -41,6 +41,8 @@ repeat unless REPEAT is pressed (D1081, D1082, D1086); a half's repeat goes back
 
 ## Voices (the file's written layers, `staff:voice`)
 
+**Since 2 Jan 2027 (D2138) the voices of the Allemande, Sarabande, Gavotte, Loure and Gigue follow the print bar by bar (`VOICES_READ`, tools/touch/suite-voices.ts); the table is the older, coarser division.**
+
 Staff 1 is the right hand (layers 1:1 top, 1:2, 1:3, 1:5 inner), staff 2 the left hand (2:5 the bass line, 2:6 its lower notes, 2:2, 2:3 an upper left-hand layer in the Allemande).
 
 | dance | voices (layers) | offered to the player |
@@ -60,6 +62,8 @@ not offered.
 
 ## Ornaments
 
+**Since 2 Jan 2027 (D2138) the signs, small notes and written-out ornaments are the Bach-Gesellschaft print's (`signs/print/edits.tsv`), not Mutopia's; what follows is how it was done before.**
+
 verits99's file has no ornament marks: the ornaments are written out as notes (the 32nds of a mordent or short trill), which the game plays as notes, always.
 The print's signs come from the Mutopia Project's French Suite 5 LilyPond (public domain, typeset by Joel Mayes; source edition "Unknown"), by
 `tools/suites/mutopia_ornaments.py`; its derived lists are in `data/sources/bach-suites-ornaments/` (SOURCE.md there; each sign with its bar, place in the
@@ -72,7 +76,15 @@ ornament out, 49 in passes not used. The small notes (7 in the Loure, 1 in the S
 
 ## Not verified
 
-- Any note against the print itself (the Bach-Gesellschaft edition or an early source on IMSLP) or a second edition; only the file against Mutopia (97 to 99 per cent of the notes agree in bar, place and pitch, research/KEYBOARD-SUITES.md section 1; the differences are mostly written-out ornaments and some accidentals, not read bar by bar here).
+- (2 Jan 2027: the notes, bar counts, halves and ornament signs HAVE since been read against the Bach-Gesellschaft print, Band 45.1 (the revised edition, E. Naumann), pp. 112-119: `signs/print/edits.tsv`, D2138. Not compared: the manuscripts, or a modern critical edition.)
 - The licence on MuseScore's own page (403 from this machine).
-- Whether the print has more ornament signs in the Courante, Gavotte and Gigue.
-- The Allemande's G3 in bar 1 (taken from the second time on Mutopia's evidence).
+- (The Allemande's G3 in bar 1, taken from the second time on Mutopia's evidence, is in the Bach-Gesellschaft print too: D2138.)
+
+**Read against the print 2 Jan 2027 (D2138):** `signs/print/edits.tsv` lists every difference between the file and the print (98 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- Loure bars 3 and 4: signs of three waves, read as long trills; bar 5: the G5's sign read as a mordent, its stroke being broken in the scan;
+- Allemande bar 15: the first sign's stroke is broken in the scan, read as a mordent;
+- Allemande bar 21: the edition points to a variant of the left hand's D2 in its preface; the main text is taken;
+- Allemande bar 3: the right hand's E4 is a quarter note in print; not entered (the key's length only);
+- the signs rest on this one edition; no manuscript was compared.
+
+**First endings (D2138):** none needed: every half's last bar differs from its second time only in the upbeat it leads to, which the game takes from the right playing.

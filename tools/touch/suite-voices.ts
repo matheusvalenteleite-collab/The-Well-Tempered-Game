@@ -63,6 +63,11 @@ export const SPLIT: Record<string, { n: number; names: string[]; playable?: numb
   "bwv825-1": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv827-4": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv815-1": { n: 3, names: THREE, playable: [0, 1, 2] },
+  "bwv816-1": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv816-3": { n: 3, names: THREE, playable: [0, 2] },
+  "bwv816-4": { n: 3, names: THREE, playable: [0] },
+  "bwv816-6": { n: 3, names: THREE, playable: [0] },
+  "bwv816-7": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv812-2": { n: 3, names: THREE, playable: [0, 1, 2] },
   "bwv806-4": { n: 3, names: THREE, playable: [0, 2] },
   "bwv828-2": { n: 3, names: THREE, playable: [0, 1, 2] },
@@ -393,6 +398,32 @@ export const VOICES_READ: Record<string, VoiceRow[]> = {
     [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!1:3", 11], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!2:6", 2], [0, 0, 25, 0, "!2:7", 2],
     [3, 4, 4, 0, "!2:5", 1], [3, 0, 5, 0, "!2:6", 12], [4, 4, 5, 0, "!2:5", 1], [8, 0, 9, 0, "!2:6", 12], [8, 0, 9, 0, "!2:5", 12], [13, 0, 15, 0, "!2:5", 1], [16, 0, 17, 0, "!2:6", 12], [16, 0, 17, 0, "!2:5", 12],
     [17, 0, 18, 0, "!2:5", 1], [18, 0, 19, 0, "!2:6", 12], [19, 0, 20, 0, "!2:6", 1], [24, 0, 25, 0, "!2:6", 12], [24, 0, 25, 0, "!2:5", 12],
+  ],
+  // BWV 816 Allemande (D2138): three voices, read against the print (BG 45.1, pp. 112-119); the middle voice passes between the hands. What sounds beyond three is the band's.
+  "bwv816-1": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!1:3", 11], [0, 0, 25, 0, "!2:2", 1], [0, 0, 25, 0, "!2:3", 1], [0, 0, 25, 0, "!2:5", 2], [0, 0, 25, 0, "!2:6", 2],
+    [8, 0, 9, 0, "!2:5", 1], [11, 0, 12, 0, "!1:2", 10], [11, 0, 12, 0, "!1:3", 1], [12, 0, 13, 0, "!2:5", 12], [13, 0, 14, 0, "!1:2", 10], [14, 0, 14, 13, "!2:5", 1], [17, 5, 18, 0, "!2:5", 1], [17, 0, 18, 0, "!1:2", 11],
+    [18, 0, 18, 12, "!2:5", 12], [21, 0, 22, 0, "!2:6", 12], [23, 0, 24, 0, "!1:2", 10], [24, 0, 25, 0, "!2:5", 12],
+  ],
+  // BWV 816 Sarabande (D2138): three voices, as the print writes them, read against the print (BG 45.1, pp. 112-119): the left hand has two.
+  "bwv816-3": [
+    [0, 0, 41, 0, "!1:1", 0], [0, 0, 41, 0, "!2:5", 1], [0, 0, 41, 0, "!2:6", 2],
+    [21, 0, 22, 0, "!2:5v", 11],
+  ],
+  // BWV 816 Gavotte (D2138): three voices, as the print writes them, read against the print (BG 45.1, pp. 112-119).
+  "bwv816-4": [
+    [0, 0, 25, 0, "!1:1", 0], [0, 0, 25, 0, "!1:2", 1], [0, 0, 25, 0, "!2:5", 2],
+    [8, 0, 11, 0, "!1:1v", 10],
+  ],
+  // BWV 816 Loure (D2138): three voices, read against the print (BG 45.1, pp. 112-119); the middle voice passes to the left hand in bars 10 to 12. Broken and full chords' other notes are the band's.
+  "bwv816-6": [
+    [0, 0, 17, 0, "!1:1", 0], [0, 0, 17, 0, "!1:2", 1], [0, 0, 17, 0, "!1:3", 11], [0, 0, 17, 0, "!1:4", 11], [0, 0, 17, 0, "!1:5", 11], [0, 0, 17, 0, "!2:2", 1], [0, 0, 17, 0, "!2:5", 2], [0, 0, 17, 0, "!2:6", 2],
+    [4, 0, 6, 0, "!1:2v", 11], [7, 0, 8, 0, "!2:6", 12], [8, 0, 9, 0, "!1:2v", 11], [10, 0, 10, 18, "!2:5", 12], [10, 18, 12, 12, "!2:5", 1], [11, 0, 13, 0, "!1:2", 11], [15, 0, 16, 0, "!2:5", 12],
+  ],
+  // BWV 816 Gigue (D2138): a fugue in three voices, read against the print (BG 45.1, pp. 112-119). In the second half the bass enters first, then the middle voice (bar 27), then the soprano (bar 32).
+  "bwv816-7": [
+    [0, 0, 57, 0, "!1:1", 0], [0, 0, 57, 0, "!1:2", 1], [0, 0, 57, 0, "!1:3", 11], [0, 0, 57, 0, "!1:4", 11], [0, 0, 57, 0, "!1:5", 1], [0, 0, 57, 0, "!2:1", 1], [0, 0, 57, 0, "!2:2", 1], [0, 0, 57, 0, "!2:5", 2], [0, 0, 57, 0, "!2:6", 2],
+    [22, 0, 23, 0, "!2:5", 1], [24, 0, 25, 0, "!2:6", 12], [24, 9, 25, 0, "!1:2", 11], [27, 0, 32, 0, "!1:1", 1], [32, 0, 34, 0, "!2:5", 1], [34, 0, 35, 0, "!2:6", 12], [56, 0, 57, 0, "!2:6", 12],
   ],
 };
 /** The line read for a note at `place` sixteenths into its bar, or undefined where nothing was read. */
