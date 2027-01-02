@@ -13,7 +13,7 @@ const PINS: Record<string, number> = {
   "bwv825-3": 121, "bwv830-3": 72 /* D2161 */, "bwv829-3": 107, // correntes (3/4, busy 3/8, 3/8; the last two D2158 and D2161, from recordings)
   "bwv816-4": 158, "bwv1006-3": 132, // gavottes (the first D2140, from recordings; the last a busy one)
   "bwv816-5": 169, "bwv1010-5": 132, // bourrées (the first D2140, from recordings)
-  "bwv831-5": 100, // passepieds (D2122: 810-5 is 94 now, from recordings)
+  "bwv831-5": 81, // passepieds (D2164, from recordings)
 };
 test("dance defaults are the recording tempi, not lowered by the cap", () => {
   for (const [id, t] of Object.entries(PINS)) {
@@ -23,6 +23,6 @@ test("dance defaults are the recording tempi, not lowered by the cap", () => {
   assert.ok(J["bwv830-3"].busiest > 5.5 /* the old cap; D2161: no dance passes 10 any more, 830-3 came down from 96 to 72 */, "a busy one may pass the old cap of 5.5 notes a second at the default");
 });
 test("the nine already at recording pace are unchanged, and the cap code exempts the dances", () => {
-  for (const [id, t] of Object.entries({ "bwv1009-3": 120, "bwv831-2": 108, "bwv1002-3": 120, "bwv1011-5": 120, "bwv831-3": 120, "bwv831-4": 120, "bwv831-8": 144, "bwv831-9": 144 })) assert.equal(J[id].normal, t, id);
+  for (const [id, t] of Object.entries({ "bwv1009-3": 120, "bwv831-2": 127, "bwv1002-3": 120, "bwv1011-5": 120, "bwv831-3": 140, "bwv831-8": 186 })) assert.equal(J[id].normal, t, id);
   assert.match(src, /NEVER_SLOWED\.has\(f\.id\) \|\| f\.id in DANCE_DEFAULT \? ref/);
 });

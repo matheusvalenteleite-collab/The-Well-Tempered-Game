@@ -28,7 +28,7 @@ const KEYS = ["C", "G", "D", "A", "E", "B", "F#", "F", "Bb", "Eb", "Ab", "Db", "
 test("the second dances and middle movements carry their own key", () => {
   const want: Record<string, string> = {
     "bwv806-8": "A", "bwv807-5": "a", "bwv808-5": "g", "bwv810-5": "e", "bwv811-6": "d",
-    "bwv831-4": "D", "bwv831-6": "B", "bwv831-9": "b", "bwv1001-3": "Bb", "bwv1005-1": "C", "bwv1005-3": "F", "bwv1006-1": "E", "bwv1007-6": "g",
+    "bwv1001-3": "Bb", "bwv1005-1": "C", "bwv1005-3": "F", "bwv1006-1": "E", "bwv1007-6": "g",
     "bwv1014-3": "D", "bwv1015-3": "f#", "bwv925": "D", "bwv651": "F",
   };
   for (const [id, key] of Object.entries(want)) assert.equal(piece(id).key, key, id);
@@ -45,9 +45,9 @@ test("no suite, sonata or partita movement uses the notes of another signature c
   }
 });
 
-test("a trill takes its neighbour from that key: the French Overture's Passepied II, bar 19, G sharp to A sharp", () => {
-  const f = piece("bwv831-6");
-  const bar = f.bars.find((b) => b.n === 19)!;
+test("a trill takes its neighbour from that key: the French Overture's Passepied II, bar 19 (bar 51 of the joined Passepieds), G sharp to A sharp", () => {
+  const f = piece("bwv831-5");
+  const bar = f.bars.find((b) => b.n === 32 + 19)!;
   const next = f.bars.find((b) => b.on > bar.on)!;
   const o = f.ornaments!.find(([, on]) => on >= bar.on && on < next.on)!;
   const n = f.voices[o[0]].find((x) => x[0] === o[1])!;

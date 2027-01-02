@@ -326,7 +326,7 @@ All of these are noted for the owner to decide; none was changed.
 4. **Gavotta and Gigue labels.** 830-6 is "Tempo di Gavotta" but typed 4/4 while 830-4 Air is 2/2 and gavottes elsewhere are 2/2 or 4/4; 830-7 Gigue is typed 8/4, which looks like a data oddity (check the print). 825-7 Giga is typed 4/4; the dance is skipping, so check.
 5. **Dance type by title only.** The Partita 1, 3, 5 and 6 "Corrente" and the Partita 2 and 4 "Courante" follow the titles. The two types were not set from the music.
 6. **Bourrees.** 807-5/6: one piece since D2114, Bourree I returning without its repeats.
-7. **Counts.** The set in the data has 128 movements for BWV 806-830 (46 English Suite, 41 French Suite, 41 Partita), not 125; BWV 816 is the French Suite 5 in G (7 movements). BWV 831 (the French Overture) is out of scope.
+7. **Counts.** The set in the data has 128 movements for BWV 806-830 (46 English Suite, 41 French Suite, 41 Partita), not 125; BWV 816 is the French Suite 5 in G (7 movements). BWV 831 (the French Overture) is out of scope here; its speeds and voices are in D2162-D2164.
 8. **Signs in the print not in the game data.** For many movements the reading counted more printed signs than the ornament field holds (for example 825-1 and 830-2). That is the larger risk: the owner's rule is that written trills are always played.
 
 ## 5. Sources and what is still needed

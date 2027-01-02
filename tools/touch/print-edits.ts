@@ -15,7 +15,8 @@
  *         1:arp              a chord sign, which the game lists but does not play
  * Signs are the game's letters (more-bach.ts, KERN_SIGN); a small m after a hooked sign makes its lower note a half step, where the
  * bar itself does not show it (the Prelude's bars 22 and 202: G with F sharp). A note that begins "second ending only" keeps the row out of
- * the first ending (D2123: 811's Double ends in minor the first time, in major the second). Anything that does not match the file exactly stops the build.
+ * the first ending (D2123: 811's Double ends in minor the first time, in major the second); "first ending only" keeps
+ * it out of the second (D2162). Anything that does not match the file exactly stops the build.
  */
 import { parsePitch } from "../../src/music/pitch.ts";
 import type { XmlPart } from "./musicxml.ts";

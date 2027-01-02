@@ -18,7 +18,8 @@ const QUARTER = 1920;
 const ROOT = new URL("../", import.meta.url);
 type Row = { id: string; bwv: string; number: number; xml: string; ranges: [number, number, number?][]; P: number; bar: number; bars: number; repeats: unknown[]; rebar?: Rebar };
 type Movement = { name: string; file_measures: [number, number] };
-const ROWS: Row[] = JSON.parse(readFileSync(new URL("tools/touch/suite-specs.json", ROOT), "utf8"));
+// D2162: not the French Overture: its source has no manifest, and its dances share a measure with the next one's upbeat; test/d1684-bwv831 holds its bars and notes.
+const ROWS: Row[] = (JSON.parse(readFileSync(new URL("tools/touch/suite-specs.json", ROOT), "utf8")) as Row[]).filter((r) => r.bwv !== "831");
 
 /** D2100: two dances joined into one piece are checked each by itself, as built before the joining (test/d2100-da-capo.test.ts checks the joined piece). */
 const joined = new Set([...FOLDED].flat());

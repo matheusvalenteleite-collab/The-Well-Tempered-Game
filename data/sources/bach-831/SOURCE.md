@@ -13,11 +13,9 @@ developer view only, D1684) as `bwv831-1` to `bwv831-11`.
 | Licence | CC0 1.0 (metadata `cc-zero`). The dataset itself is CC BY 4.0 (credited). |
 | Notation | One harpsichord part, two staves, 931 measures, repeats of the dances written out, da capo returns written out; title "BWV 831: French Overture in b minor". No source edition is named. |
 
-**Provisional until the ornament check.** Every note of the file's first statement of each movement is read; none is
-added; ornament signs are kept as printed in the file (`keepOrnaments`). Whether the file is note-for-note the print
-is **not verified**.
+The notes, bar counts, halves and ornament signs were read against the Bach-Gesellschaft print on 2 Jan 2027 (D2162; the last section below). Not compared: the first print of 1735, the manuscripts, or a modern critical edition.
 
-## Movements (one game piece each)
+## Movements (one building step each; the paired dances are joined in the game, see below)
 
 | game id | movement | file measures (from 1) | notes |
 |---|---|---|---|
@@ -38,11 +36,25 @@ a dance's last chord that sits in the next dance's bar is read up to the chord (
 
 ## Checked against
 
-PDMX alone; no second witness yet. Repeats and metre as printed in the file.
+The Bach-Gesellschaft print, 2 Jan 2027 (D2162; below).
 
 ## Checked against: second witness (Altnikol, 6 Dec)
 
-- 831: second witness PDMX 6286907, 12 differing bars, print not reachable so unresolved (docs/reports/WITNESS-BATCH2.md)
+- 831: second witness PDMX 6286907, 12 differing bars, left open then (docs/reports/WITNESS-BATCH2.md); the print has since decided every bar (D2162)
 
 ## Repeats in play (28 Dec 2026, D2097)
 The Ouverture offers none for now: its first ending is left out of the game, and the second leads straight into the fugue, so the music would come back a quarter early. Passepied I takes its upbeat from the file's second time (an eighth); the first time writes it as a quarter, in the bar left over from the Gavotte.
+
+**Read against the print 2 Jan 2027 (D2162):** `signs/print/edits.tsv` lists every difference between the file and the print (292 rows); the game plays the print. The passage above on ornament signs "not yet lined up" is history. Small uncertain readings:
+- Gigue bar 16, right hand: a hooked sign, read as a mordent;
+- Gigue bar 48: a faint sign, read as a short trill;
+- Courante bar 21, left hand: a smudge over the E, not read as a sign;
+- Sarabande bar 4: the print's sharp sits on the G line, the game keeps the file's A sharp.
+
+**First endings:** both halves of the Sarabande and of Bourrée I, and the first half of the Echo (`SUITE_FIRST_ENDINGS`). The Ouverture's slow opening is played once, with no REPEAT button; its second part's repeat is not offered either (it holds two metres and two speeds).
+
+**Recordings** (`data/tempi/831-recordings.csv`): fifteen; lengths from the albums' pages, releases' years as the pages give them. Repeats are worked out from the lengths, not heard. Hewitt's Passepied and Gould's Bourrées and Echo are listed and not used.
+
+The Echo's printed piano and forte marks are not used in the game.
+
+**Joined (D2162):** Gavotte I and II (bwv831-3), Passepied I and II (-5), Bourrée I and II (-8), each followed by the first dance again, as the print asks; -4, -6 and -9 are only building steps.

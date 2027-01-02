@@ -968,5 +968,78 @@
   "playable": [
    0
   ]
+ },
+ "bwv831-1": {
+  "names": [
+   "Soprano",
+   "Middle voice",
+   "Bass"
+  ],
+  "playable": [
+   0,
+   2
+  ]
+ },
+ "bwv831-2": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv831-3": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv831-4": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv831-5": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv831-6": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv831-7": {
+  "names": [
+   "Soprano",
+   "Alto",
+   "Tenor",
+   "Bass"
+  ]
+ },
+ "bwv831-8": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv831-9": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv831-10": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
+ },
+ "bwv831-11": {
+  "names": [
+   "Right hand",
+   "Left hand"
+  ]
  }
 }

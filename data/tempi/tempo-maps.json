@@ -63,6 +63,15 @@
         { "bar": 18, "factor": 1, "source": "recording", "edition": "D2155: the fast part, so that the whole lasts as long as the median of 15 recordings (data/tempi/828-recordings.csv)" }
       ]
     },
+    "bwv831-1": {
+      "reference": "the fast part (6/8, from bar 20)",
+      "own": true,
+      "entries": [
+        { "bar": 1, "factor": 0.3333, "source": "editorial", "edition": "D2164: the slow opening, its quarter note 44 (an eighth note lasts as long as a dotted quarter of the fast part). The proportion is ours; with it, the whole with its repeats lasts as long as the median of 15 recordings" },
+        { "bar": 20, "factor": 1, "source": "recording", "edition": "D2164: the fast part, so that the whole lasts as long as the median of 15 recordings (data/tempi/831-recordings.csv)" },
+        { "bar": 144, "factor": 0.3333, "source": "editorial", "edition": "D2164: the slow close, at the speed of the opening" }
+      ]
+    },
     "bwv830-1": {
       "reference": "the fugue (from bar 27)",
       "own": true,
